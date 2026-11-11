@@ -48,6 +48,7 @@ import { werkEigenschappenBij } from "./tekst/info/opslaan";
 import { registreerVeldNaam, werkDocumentVeldenBij } from "./tekst/veldenDocument/opdrachten";
 import type { Serialiseerder } from "./opslag";
 import { koppelEditor } from "./export/editorKoppeling";
+import { registreerActieveEditor } from "./assistent/actieveEditor";
 import { lettertypeModule } from "./lettertypen/provider";
 import { lettertypeBasis } from "./lettertypen/catalogus";
 import { DocumentLettertypen } from "./lettertypen/context";
@@ -300,6 +301,18 @@ export default function OfficeEditor(props: EditorProps) {
     presentatieApi,
     herladen.api,
   ]);
+  // De assistent van de SuperCloud-werkplek leest en bewerkt het zichtbare document (src/assistent/appTools.ts).
+  useEffect(() => {
+    if (props.zichtbaar === false) return;
+    return registreerActieveEditor({
+      soort: props.soort,
+      naam: props.naam,
+      alleenLezen: props.inactief || meekijken,
+      tekst: documentGereed ? docx.current : null,
+      rekenblad: rekenbladApi,
+      presentatie: presentatieApi,
+    });
+  }, [props.soort, props.zichtbaar, props.naam, props.inactief, meekijken, documentGereed, rekenbladApi, presentatieApi]);
   const zoomKoppeling = useMemo(
     () => ({
       sleutel: `${props.soort}:${props.naam}:${props.bytes.byteLength}`,
