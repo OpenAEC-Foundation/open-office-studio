@@ -1,0 +1,267 @@
+{
+  "datum": "2026-11-28",
+  "status": "Afzonderlijke Linux/Wasm-controle van openen zonder bewerken en daadwerkelijke readOnly-achtergrondtabbladen; productbron ongewijzigd. Ernstige Writer-vertraging en migratie blijven open.",
+  "integratiecommit": "32fab3b5",
+  "versie": "2026.45.52",
+  "platform": "Linux Tauri/WebKitGTK met eigen Xvfb/XDG/dbus; twee rijke documenten in één eigen proces per ronde",
+  "bronroute": "src/editors.tsx geeft readOnly={props.inactief}; src/OfficeStudio.tsx geeft inactief={!zichtbaar || editorInactief}. Geen aparte permanente alleen-lezen-openroute nagebootst. readOnly is een React-eigenschap; open_docx seed_stories=false is geen equivalent en is hier niet als alleen-lezen voorgesteld.",
+  "proef": "Vier onafhankelijke appprocessen in A/B/B/A. Eigen kopieën van dezelfde bron met 128 tabellen. Open eerste document zonder bewerken, open tweede zonder bewerken; eerste verborgen/readOnly=true. Wacht 35 s over gewone hersteltermijn. Volledige storysegmenten en versies van beide sessies exact, geen herstelbinair bestand. Klik fysiek eerste tab terug, readOnly-vlaggen keren om. Sluit beide fysiek zonder opslaanvraag. Beide bestanden bytegelijk aan bronfixture. Geen fysieke documentinvoer, Save of Undo/Redo in deze proef.",
+  "herzien_harnas": "Eerste ronde vóór tweede opening afgekeurd: harnas eiste één readOnly-prop, maar beide React-lagen gaven dezelfde false-waarde. Alleen deduplicatie van gelijke booleans toegevoegd; tegenstrijdige waarden blijven afkeuren. Alle vier ronden opnieuw; eerste rapport/log/harnas bewaard en uitgesloten. Standalone Node-proef was tijdens de afgekeurde ronde; niet tijdens herziene A/B/B/A. Afgeleide helper bevat ongebruikte invoerhulpen/algemene oude docstring; uitgevoerde handelingen staan in dit verslag.",
+  "native": {
+    "geslaagd": true,
+    "rows": [
+      {
+        "label": "a-herzien",
+        "variant": "basis",
+        "open_ms": 11496.995612978935,
+        "tweede_ms": 7417.874606093392,
+        "geheugen": {
+          "eerste_frame": 1135.6181640625,
+          "een_onbewerkt": 1176.689453125,
+          "tweede_frame": 1684.908203125,
+          "twee_onbewerkt": 1618.541015625,
+          "eerste_gesloten": 1607.9990234375,
+          "beide_gesloten": 1213.4560546875
+        }
+      },
+      {
+        "label": "b-herzien",
+        "variant": "product",
+        "open_ms": 11487.609419040382,
+        "tweede_ms": 7619.4886669982225,
+        "geheugen": {
+          "eerste_frame": 1177.224609375,
+          "een_onbewerkt": 1239.494140625,
+          "tweede_frame": 1688.984375,
+          "twee_onbewerkt": 1603.3837890625,
+          "eerste_gesloten": 1526.0888671875,
+          "beide_gesloten": 1273.0263671875
+        }
+      },
+      {
+        "label": "b2-herzien",
+        "variant": "product",
+        "open_ms": 11548.05342387408,
+        "tweede_ms": 7636.243154061958,
+        "geheugen": {
+          "eerste_frame": 1173.705078125,
+          "een_onbewerkt": 1226.916015625,
+          "tweede_frame": 1656.931640625,
+          "twee_onbewerkt": 1574.1044921875,
+          "eerste_gesloten": 1659.87109375,
+          "beide_gesloten": 1222.0078125
+        }
+      },
+      {
+        "label": "a2-herzien",
+        "variant": "basis",
+        "open_ms": 11470.808648038656,
+        "tweede_ms": 7213.2760330569,
+        "geheugen": {
+          "eerste_frame": 1177.6474609375,
+          "een_onbewerkt": 1221.6357421875,
+          "tweede_frame": 1677.7841796875,
+          "twee_onbewerkt": 1586.2705078125,
+          "eerste_gesloten": 1576.6220703125,
+          "beide_gesloten": 1271.2001953125
+        }
+      }
+    ],
+    "medianen": {
+      "basis": {
+        "open_ms": 11483.902130508795,
+        "tweede_ms": 7315.575319575146,
+        "PSS_MiB": {
+          "eerste_frame": 1156.6328125,
+          "een_onbewerkt": 1199.16259765625,
+          "tweede_frame": 1681.34619140625,
+          "twee_onbewerkt": 1602.40576171875,
+          "eerste_gesloten": 1592.310546875,
+          "beide_gesloten": 1242.328125
+        }
+      },
+      "product": {
+        "open_ms": 11517.831421457231,
+        "tweede_ms": 7627.86591053009,
+        "PSS_MiB": {
+          "eerste_frame": 1175.46484375,
+          "een_onbewerkt": 1233.205078125,
+          "tweede_frame": 1672.9580078125,
+          "twee_onbewerkt": 1588.744140625,
+          "eerste_gesloten": 1592.97998046875,
+          "beide_gesloten": 1247.51708984375
+        }
+      }
+    },
+    "grens": "Twee ronden per variant in A/B/B/A; indicatieve lokale proces-tot-eerste-tekstlijst/font-ready/65-paginahint plus twee rAFs, geen fysieke paint. Tweede opening in hetzelfde proces. PSS-som van eigen app en afstammelingen, momentopnamen; geen lek-/GC-/platformgarantie. Geen overlappende Node-proef in deze herziene ronden."
+  },
+  "Wasm_onbewerkt": {
+    "geslaagd": true,
+    "rows": [
+      {
+        "mode": "basis",
+        "wasm_sha256": "03ff0e87c3804c89ba89d67d7a796f0ec0b6e71851f63b18caa296b50b16ebbf",
+        "cycles": [
+          {
+            "ronde": 0,
+            "voor_bytes": 0,
+            "een_onbewerkt_bytes": 22103956,
+            "twee_onbewerkt_bytes": 44207332,
+            "na_een_free_bytes": 22103952,
+            "na_beide_free_bytes": 576,
+            "piek_bytes": 73254873
+          },
+          {
+            "ronde": 1,
+            "voor_bytes": 576,
+            "een_onbewerkt_bytes": 22103956,
+            "twee_onbewerkt_bytes": 44207332,
+            "na_een_free_bytes": 22103952,
+            "na_beide_free_bytes": 576,
+            "piek_bytes": 73254873
+          },
+          {
+            "ronde": 2,
+            "voor_bytes": 576,
+            "een_onbewerkt_bytes": 22103956,
+            "twee_onbewerkt_bytes": 44207332,
+            "na_een_free_bytes": 22103952,
+            "na_beide_free_bytes": 576,
+            "piek_bytes": 73254873
+          }
+        ],
+        "groei_na_eerste_free_bytes": 0
+      },
+      {
+        "mode": "kandidaat",
+        "wasm_sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81",
+        "cycles": [
+          {
+            "ronde": 0,
+            "voor_bytes": 0,
+            "een_onbewerkt_bytes": 29986687,
+            "twee_onbewerkt_bytes": 59972794,
+            "na_een_free_bytes": 29986683,
+            "na_beide_free_bytes": 576,
+            "piek_bytes": 81137604
+          },
+          {
+            "ronde": 1,
+            "voor_bytes": 576,
+            "een_onbewerkt_bytes": 29986687,
+            "twee_onbewerkt_bytes": 59972794,
+            "na_een_free_bytes": 29986683,
+            "na_beide_free_bytes": 576,
+            "piek_bytes": 81137604
+          },
+          {
+            "ronde": 2,
+            "voor_bytes": 576,
+            "een_onbewerkt_bytes": 29986687,
+            "twee_onbewerkt_bytes": 59972794,
+            "na_een_free_bytes": 29986683,
+            "na_beide_free_bytes": 576,
+            "piek_bytes": 81137604
+          }
+        ],
+        "groei_na_eerste_free_bytes": 0
+      }
+    ],
+    "bronnen_exact": true,
+    "grens": "Echte Wasm, twee volledig geopende rijke documenten zonder invoer of saveplan. Rust-allocatietellers; geen UI-readOnly-vlag, JS-heap/RSS of browser-GC uit deze proef afgeleid. App-readOnly is een afzonderlijke React-eigenschap."
+  },
+  "visueel": {
+    "vier_hele_beelden_bekeken": [
+      "b-herzien/twee-onbewerkt.png",
+      "b-herzien/eerste-terug.png",
+      "a-herzien/eerste-terug.png",
+      "b-herzien/beide-gesloten.png"
+    ],
+    "pixelparen": [
+      {
+        "basis": "a-herzien",
+        "product": "b-herzien",
+        "beeld": "een-onbewerkt",
+        "verschillende_pixels": 0,
+        "verschilvak": null
+      },
+      {
+        "basis": "a-herzien",
+        "product": "b-herzien",
+        "beeld": "twee-onbewerkt",
+        "verschillende_pixels": 3,
+        "verschilvak": [
+          1174,
+          995,
+          1176,
+          997
+        ]
+      },
+      {
+        "basis": "a-herzien",
+        "product": "b-herzien",
+        "beeld": "eerste-terug",
+        "verschillende_pixels": 2179,
+        "verschilvak": [
+          3,
+          208,
+          14,
+          978
+        ]
+      },
+      {
+        "basis": "a2-herzien",
+        "product": "b2-herzien",
+        "beeld": "een-onbewerkt",
+        "verschillende_pixels": 0,
+        "verschilvak": null
+      },
+      {
+        "basis": "a2-herzien",
+        "product": "b2-herzien",
+        "beeld": "twee-onbewerkt",
+        "verschillende_pixels": 30,
+        "verschilvak": [
+          397,
+          292,
+          399,
+          307
+        ]
+      },
+      {
+        "basis": "a2-herzien",
+        "product": "b2-herzien",
+        "beeld": "eerste-terug",
+        "verschillende_pixels": 2179,
+        "verschilvak": [
+          3,
+          208,
+          14,
+          978
+        ]
+      }
+    ],
+    "grens": "Beperkte controle van beginpagina, twee tabs, terugkeer en werkruimte na sluiten. Bij terugkeer staat in zowel basis als product een zwart rechthoekig vlak links naast de pagina. Oorzaak niet vastgesteld; deze beelden zijn geen foutloze volledige UI-acceptatie. Geen fysieke paint/FPS of gehele glyph-/greepdekking."
+  },
+  "geheugengrens": "Wasm: Rust-allocatieteller voor twee onbewerkte EditSessions, zonder saveplan of invoer; bronhashes exact tussen kernen, drie open/free-ronden, nul groei na eerste free en nul mislukte allocaties. Desktop: PSS van eigen app+netwerk+WebKit-afstammelingen, momentopnamen zonder gedwongen GC. Achtergebleven procesgeheugen na sluiten bewijst geen lek of vrijgave van alle JS-/layoutgeheugen. Geen vermenigvuldiging van standalone Wasm-kosten tot algemene app-kosten.",
+  "behoud": {
+    "desktop_ELFs_SHA_exact": 64,
+    "oudere_onderzoeksbinaries_SHA_exact": 5,
+    "standaarddist_byte_mode_mtime_exact": 529,
+    "vendor_Wasm_SHA_exact": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81",
+    "productbron_niet_gewijzigd": true
+  },
+  "archief": {
+    "bestand": "2026-11-28-writer-onbewerkt-achtergrond.tar.gz",
+    "sha256": "c4747dba573e39b4070c77ed6506d26e7322140355fe7746a7d553099127d738",
+    "bestanden": 47,
+    "bytes": 2775755
+  },
+  "niet_gecontroleerd": [
+    "Andere documenten/formaatgroottes, revisievoorvertoningen met readOnly en permanente leesmodi niet algemeen geaccepteerd",
+    "Geen fysieke paint/FPS, lange duur of gehele JS/Rust/layout-GC-/lekdekking",
+    "Geen nieuwe productbuild, volledige frontend/native/SDK-suites of CI; productbron ongewijzigd",
+    "Windows/macOS, andere edities, installers, hosted/releases niet gecontroleerd"
+  ],
+  "vervolg": "Gebruik de afgebakende open-/geheugenkosten als expliciete trade-off van de geïntegreerde cache. Profiel vervolgens de resterende circa 3 s invoerpiek, met gescheiden materialisatie/projectie/render en werkwachtrij; behoud gewone opslag en sessiegrenzen. Database laatst."
+}
