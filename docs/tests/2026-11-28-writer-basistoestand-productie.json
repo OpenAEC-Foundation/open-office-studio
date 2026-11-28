@@ -1,0 +1,631 @@
+{
+  "datum": "2026-11-28",
+  "status": "Getoetste basistoestand-Wasm opgenomen in productbron, checksumketen en normale Vite/Linux-desktopbundel. Ernstige Writer-invoervertraging en migratie blijven open.",
+  "voorgaande_Wasm_proeven": "2026-11-28-writer-basistoestand-wasm.json",
+  "basiscommit": "7a51b807",
+  "wasm_sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81",
+  "desktop_sha256": "d7c576c53fa349491e5306882b9d55ea866a715c8d1a57c52fffd4926748a61b",
+  "versie": "2026.45.52",
+  "platform": "Linux Tauri/WebKitGTK; eigen Xvfb/XDG/dbus; gewone schema-2-opslagroute",
+  "wijzigingen": "Afzonderlijke bronpatch op bestaande noot-/digestcacheketen. Bronrecept standaard/expliciet met nieuwe laag; --zonder-basistoestand behoudt oude digestcache, --zonder-digestcache slaat beide over. Guard weigert afwijkende bron, voorliggende patch of Wasm. Geen wijziging aan timers, invoerwachtrij, hersteltermijn, bron-/sessiegrenzen of npm-pakketten.",
+  "bronrecept": {
+    "geslaagd": true,
+    "bronvoorbereiding": [
+      {
+        "variant": "standaard",
+        "flags": [],
+        "procescode": 0,
+        "bronbestanden_exact": 4418,
+        "bronhergebruik_geweigerd": true,
+        "voorbereid": {
+          "alleenVoorbereid": true,
+          "bronCommit": "4e982c3aea0065578604c3fe7727938533888f66",
+          "patchSha256": "0f9d3f73ff4e6a5405e8773e26191800bfe74a3cf7580d92d65933e083826356",
+          "digestcachePatchSha256": "ef90f8e7de9f16085d7a74b26ede55e1f7caa5759bdbac44880b9531c2d86a93",
+          "basistoestandPatchSha256": "a0bbd8ba6d1cb24ff92056c6cba687af5758a431b11b3cf98e5545eac471140c"
+        }
+      },
+      {
+        "variant": "expliciet",
+        "flags": [
+          "--digestcache",
+          "--basistoestand"
+        ],
+        "procescode": 0,
+        "bronbestanden_exact": 4418,
+        "bronhergebruik_geweigerd": true,
+        "voorbereid": {
+          "alleenVoorbereid": true,
+          "bronCommit": "4e982c3aea0065578604c3fe7727938533888f66",
+          "patchSha256": "0f9d3f73ff4e6a5405e8773e26191800bfe74a3cf7580d92d65933e083826356",
+          "digestcachePatchSha256": "ef90f8e7de9f16085d7a74b26ede55e1f7caa5759bdbac44880b9531c2d86a93",
+          "basistoestandPatchSha256": "a0bbd8ba6d1cb24ff92056c6cba687af5758a431b11b3cf98e5545eac471140c"
+        }
+      },
+      {
+        "variant": "digestcache",
+        "flags": [
+          "--zonder-basistoestand"
+        ],
+        "procescode": 0,
+        "bronbestanden_exact": 4418,
+        "bronhergebruik_geweigerd": true,
+        "voorbereid": {
+          "alleenVoorbereid": true,
+          "bronCommit": "4e982c3aea0065578604c3fe7727938533888f66",
+          "patchSha256": "0f9d3f73ff4e6a5405e8773e26191800bfe74a3cf7580d92d65933e083826356",
+          "digestcachePatchSha256": "ef90f8e7de9f16085d7a74b26ede55e1f7caa5759bdbac44880b9531c2d86a93",
+          "basistoestandPatchSha256": null
+        }
+      },
+      {
+        "variant": "zonder",
+        "flags": [
+          "--zonder-digestcache"
+        ],
+        "procescode": 0,
+        "bronbestanden_exact": 4417,
+        "bronhergebruik_geweigerd": true,
+        "voorbereid": {
+          "alleenVoorbereid": true,
+          "bronCommit": "4e982c3aea0065578604c3fe7727938533888f66",
+          "patchSha256": "0f9d3f73ff4e6a5405e8773e26191800bfe74a3cf7580d92d65933e083826356",
+          "digestcachePatchSha256": null,
+          "basistoestandPatchSha256": null
+        }
+      }
+    ],
+    "conflicterende_vlaggen_geweigerd": 4,
+    "verkeerde_basistoestandketen_geweigerd": [
+      "bronCommit",
+      "bronarchiefSha256",
+      "nootpatchSha256",
+      "digestcachePatchSha256",
+      "basisWasmSha256",
+      "patchSha256"
+    ],
+    "grens": "Voorbereiding bytegelijk aan eerder gecompileerde en getoetste bronnen; geen nieuwe volledige CLI-herbouw van beide Wasm-modules."
+  },
+  "guard": {
+    "geslaagd": true,
+    "groepen": [
+      "actieve bronketen, kernen en interfaces",
+      "digestcache: bronCommit geweigerd",
+      "digestcache: bronarchiefSha256 geweigerd",
+      "digestcache: nootpatchSha256 geweigerd",
+      "digestcache: basisWasmSha256 geweigerd",
+      "digestcache: patchSha256 geweigerd",
+      "digestcache: gewijzigde patchbytes geweigerd",
+      "basistoestand: bronCommit geweigerd",
+      "basistoestand: bronarchiefSha256 geweigerd",
+      "basistoestand: nootpatchSha256 geweigerd",
+      "basistoestand: basisWasmSha256 geweigerd",
+      "basistoestand: patchSha256 geweigerd",
+      "basistoestand: digestcachePatchSha256 geweigerd",
+      "basistoestand: gewijzigde patchbytes geweigerd",
+      "digestcache: wasmSha256 geweigerd",
+      "digestcache: actiefInProduct geweigerd",
+      "basistoestand: wasmSha256 geweigerd",
+      "basistoestand: actiefInProduct geweigerd"
+    ]
+  },
+  "frontend": {
+    "typescript": "tsc --noEmit: procescode 0",
+    "vitest": "233 bestanden, 2396 tests groen; 1 bestand met 4 hosttests overgeslagen; 192,06 s",
+    "vite": "Gewone Vite-config, eigen outDir, procescode 0; definitief na opnieuw genereren licenties. Bestaande waarschuwingen voor use-client, gemengde imports/JSON-attributen en chunkgrootte.",
+    "bundel": {
+      "bestanden": 529,
+      "wijzigingen": [
+        {
+          "basis": "index.html",
+          "product": "index.html",
+          "basis_sha256": "56ead7e39bf0da4aab769361333020c787a141baedc56a96a8bb106cb3714849",
+          "product_sha256": "5cf337f12378489beea02c1061c19c44982268c27ba161161be8a187c0bc09bc",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/index-D3gC7_jv.js",
+          "product": "assets/index-C-QZ5aFr.js",
+          "basis_sha256": "0e9c841403de31673a392ba56c864d471340846e0c0dd0aa8962018bbd5e9b3e",
+          "product_sha256": "aaacb4de4820cb1eb6c00c9578df12766066bfcad8dc05d55555c34cc4a8c387",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/chunk-YTGFUEEE-CWz7SArg.js",
+          "product": "assets/chunk-YTGFUEEE-DDH-jqGZ.js",
+          "basis_sha256": "d5bcd1be8d65edda2b43b1fc26fda2538b0abac286b6522a64b9281fda9bb2b6",
+          "product_sha256": "93c7eaff52573d53f80425f161f7536ae59f342748bf8a66c3bbea812b806b24",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/bronPresentatie-BD3-kj3E.js",
+          "product": "assets/bronPresentatie-CtkwQ5FN.js",
+          "basis_sha256": "8482b7243ac4e96c6973a7e98298b9fc8c312826f3ef9c16c515ea63df0e2b2f",
+          "product_sha256": "8cf439c18f91ed1c60ad4511461b89fc54f36a3ce7098fb64a28bcb587edfb66",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/chunk-H7EYGRJO-Dxrgrqs6.js",
+          "product": "assets/chunk-H7EYGRJO-NVYNBnky.js",
+          "basis_sha256": "dbd3bb9792f51e920a7388f53ba6d0def5ba4c4cb8b838fc7f52bdcce11f719a",
+          "product_sha256": "ceff6fd41684a609335d45dc0d47b823b0437009b4d344575f68a24c4fa4ed37",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/chunk-XUXC3ZKS-DWl8Y4N8.js",
+          "product": "assets/chunk-XUXC3ZKS-Bq4iylTd.js",
+          "basis_sha256": "ca46617a51844da1f30afba19c52dcae7d3d6d85264c1f9b53a0e93dafb5e30e",
+          "product_sha256": "06c87d05aa2910e76679fb57c900fcfe62bac7e3b0e126614259da250173ed47",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/index-Bu1M6kpr.js",
+          "product": "assets/index-DRS_v667.js",
+          "basis_sha256": "26b7c732b99af7ad8993f9d1d9038f68b3d4c19883bd457b19cd95340a5bbf30",
+          "product_sha256": "d07a74d259dcbd641da7831260c9a134ebe60461950085d70f85985c3f0dc1a3",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/NotitiesStudio-BTXxRfNi.js",
+          "product": "assets/NotitiesStudio-BRTfTCII.js",
+          "basis_sha256": "ff39ac5eac02f3530c118056ae1812dc9c4e6f61404e1d710f200aa7c6a31880",
+          "product_sha256": "df189c4c66a5e150985dc4110c6af00fac671b7fc5a862f94b38cb53da9f1c38",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/tauriVensters-DZinF0IJ.js",
+          "product": "assets/tauriVensters-Dpd7k_Z5.js",
+          "basis_sha256": "b2f0ed3a6e9c812b3e68589df15b2ac5cedfd9a9c80f11d3241e014fdd9ee730",
+          "product_sha256": "5b1c51d1334c553aad338d7c57b1fb5d6e2c03c1c24f4d4b60030f2351c6409b",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/rotate-cw-CzcoKHEN.js",
+          "product": "assets/rotate-cw-cghhIO7R.js",
+          "basis_sha256": "8142339d55ae4c782a779e4f8b45175e4d0c4ae9734935186b0e8c4528911796",
+          "product_sha256": "4ff900fdb4a799198a0f61323243dd82df3c7e621508ee0b4e09ab2d5a0d5aeb",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/EmailStudio-XqzJFL2A.js",
+          "product": "assets/EmailStudio-z2_xy1dm.js",
+          "basis_sha256": "ab728df5b4c5607dae1d32bdd77db99ae5b52bcde26d69ff3a875445cd38add7",
+          "product_sha256": "28fae83c094c3251e2a4fbe84cac29d99bf56fa4bf15c44b321af030586898c3",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/voorstelling-C3xKArPI.js",
+          "product": "assets/voorstelling-C2YqNrVL.js",
+          "basis_sha256": "ec127fece0255de30d493848ea71be5189799127966a703dfd9b4827f98d9fae",
+          "product_sha256": "d1b358f7146d25649d5f893127ca83c73fd1fe1753ce2032f858ec8433940ebf",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/backend-CAy2w46z.js",
+          "product": "assets/backend-D44eK39b.js",
+          "basis_sha256": "43980b0ac9f944978dd2b65811717e0a63281431370404ebaf4040a1cd4e8552",
+          "product_sha256": "f87652c6c33da93edaf9a7b1c5ff6ba58d36ea941dbefe6a28e8ffe312556238",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/tekenhulp-OsX91Deq.js",
+          "product": "assets/tekenhulp-BWpJjqH8.js",
+          "basis_sha256": "e2b2154ae8d4c11c533d9e5837123c7a62bb1df63e06168c6493963727688c46",
+          "product_sha256": "787e32e99be875cd606c63083ead094d0ac91e0012a4dc08e55879b1abf5108e",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/bronRapport-DHmQ-H1u.js",
+          "product": "assets/bronRapport-ClRbpXTt.js",
+          "basis_sha256": "25b6925b8388aa776931e5e666e20db3ede64ad64713b07f45e4ec26b72a4b47",
+          "product_sha256": "6176d0ad9233c53a63f1ef9fd6aad7b1dda029be6abe2fa447eb3254a406b5ac",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/chunk-2S2QUCJE-CpQw2DbX.js",
+          "product": "assets/chunk-2S2QUCJE-T3wLariG.js",
+          "basis_sha256": "35b8b47d8736f28c29a6e645fe82d8da7800c0667f6cdec66095503cd7e615bc",
+          "product_sha256": "41aee62df93305fb2fab5b1ffd894fde4238a53fa6be2db4e183ed140bbd5eb3",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/index-CbSdAVP0.js",
+          "product": "assets/index-DywByJhV.js",
+          "basis_sha256": "e2a4c46eb9e796b5f186069338edf3095969b7cfcb154d5622766c1271e52c39",
+          "product_sha256": "016188e020604ef7151415c4b8f2a8dd686751e9bf7a15cfb2e92a01f2b0177f",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/Voorstelling-CQdusfy0.js",
+          "product": "assets/Voorstelling-CTfasDx5.js",
+          "basis_sha256": "f027bcfda8ea2027e102c7d86eca4c1d3513f4e5eb2bc7eef5915cf926628968",
+          "product_sha256": "ef158a23cae97f1c3f7f06a34a86743a064d10508b7391b616415512e4f3fb55",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/ovba-BQ6zD5zL.js",
+          "product": "assets/ovba-BlBI8Yhu.js",
+          "basis_sha256": "34b2b23590ee8035559b9d7ba6ffd7b2e097054b8b1107bbaaeb0be3489e8390",
+          "product_sha256": "c389a211b9a88408c4c631a231567cd2c65cda78b9f603bd87574793a43bb0ea",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/text-cursor-input-CBg6V8rr.js",
+          "product": "assets/text-cursor-input-z_N0DFKe.js",
+          "basis_sha256": "f3b0801c697bbda63e4cf08efd8bfda0c0d162cd8442f671758fa394c7db39c4",
+          "product_sha256": "74521a4e92268ad393b39bf8f07207363fdf2715f8bf14f075d0f5b1ca2f9e47",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/folder-plus-CDIFDFPF.js",
+          "product": "assets/folder-plus-3pJ5vIjA.js",
+          "basis_sha256": "880f07c9352eb27f8f11e6c4d1a93b5904cc5df286dcfca19b554cd74f02138f",
+          "product_sha256": "f64ffc07dc44e0794fa0d729d6875c0f73a46775ab43970c0d54a2eea7fde335",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/list-CS0kJ0NY.js",
+          "product": "assets/list-BlMDmYnE.js",
+          "basis_sha256": "1d00ed61b2581d918d58fe27f359bcabcacf27d4f09167b5822c2fbdfb43b378",
+          "product_sha256": "94152a4444b2cfafb3c8bd91ba14a8f56ba875d1fcb441067f3391f20e77b8b4",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/underline-Ctk4aOqO.js",
+          "product": "assets/underline-VLJW0aQX.js",
+          "basis_sha256": "ac7ad87c40acb5a94cf5471cfa0ef36c97f7d8f19eebd3255fa0cf1716354961",
+          "product_sha256": "e8dbab85975f78f89ce5d0cb932852f8d2219cd9e99cc3859af951bcbeb8b87b",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/chunk-37HBONPF-DX93GNgI.js",
+          "product": "assets/chunk-37HBONPF-Brk0xGfm.js",
+          "basis_sha256": "b4d32465c94323c96a51feeee1a8ed101c9b028643440c524c7f17e4ce57d97d",
+          "product_sha256": "320024102f3ba80041c3bc996ee7641e7b55f92bd5ae16b5152b4ba8bf696623",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/chunk-HEKHBVSH-DnpZ3AG0.js",
+          "product": "assets/chunk-HEKHBVSH-BNKrKsm_.js",
+          "basis_sha256": "ac5422b8b6964f19d9909084b54d18f309d2fa02895f4fe9e65a1397d41e9a01",
+          "product_sha256": "ef1dcd3d3e00b2f547daa4dde165c218bb6003d7c755eb2e818e700d3596a67b",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/chunk-4ZGDANBA-CBdSlSQO.js",
+          "product": "assets/chunk-4ZGDANBA-DPbNqhTH.js",
+          "basis_sha256": "d37ae896fa02bc59948496138c3041fae2fb6f5340f3f0137eacef908a9b5b56",
+          "product_sha256": "d069b8067118a1202e7d01958eca2d27939e431178c44b0e9cfdd8436a60bab9",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/chunk-5FFUQOQU-BVnbE3Np.js",
+          "product": "assets/chunk-5FFUQOQU-DwxK-TBv.js",
+          "basis_sha256": "6f8311827c6ddca9418fd549ce977a0b4985483391dae9d00f1f7836a25b2e0c",
+          "product_sha256": "e97c3faec9da4f2f61995f12df0fc96605b18e2435507d54fdd218c8d03a5b9c",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/markdown-CLFEBEIU.js",
+          "product": "assets/markdown-CsVrXEe0.js",
+          "basis_sha256": "2f17ccfd2648365cac45d72f3e356c78ee36825a33facf91a1581f46fad81c6e",
+          "product_sha256": "d3afeb2a73ea4e732c8e0b7dac05401a05ee5cf3d5517acd8cca0b4cb6819a14",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/chunk-Q7OC7M5Q-CYo4lz-m.js",
+          "product": "assets/chunk-Q7OC7M5Q-BMG1ST4Z.js",
+          "basis_sha256": "0ccb35446a02d6d406a8770b28c0c4bd497985f9de87b03409e5f8b578f60f4e",
+          "product_sha256": "3cd87465e6906e3f1ff56ec43c56764f1771f2d2bbbfd1f64be99d740d696aa9",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/editors-BmjE6Shq.js",
+          "product": "assets/editors-C4chgLIe.js",
+          "basis_sha256": "e732fee3868e50d12afe8d7fba4c409bf0ea3f31afbff74f3aaed3c4c55effe7",
+          "product_sha256": "67736e929c20b97629a5e3452df046c890184a3a8b74e332d7bfcad0cb93a922",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/rekenblad-logica-BMVXlPHO.js",
+          "product": "assets/rekenblad-logica-N6epOm0z.js",
+          "basis_sha256": "a38866335b948ae4976a91539e2412b3d11de241ee5456a20c94d8ca419b190b",
+          "product_sha256": "1c1c009eebecd31694fff372887a2b1ef35f4caf11809749c1b2b3e1d606328f",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/chunk-YEDZERHF-pQnI8XH_.js",
+          "product": "assets/chunk-YEDZERHF-BibMqgU-.js",
+          "basis_sha256": "6b523e5245cf0c72c8ed1669ef9f3ac3b83f7b0e1dc0387aea8e84348e932fd9",
+          "product_sha256": "63d08c4ddfc2f3b8f13c9d688541d25d023bc2a102c4eb18ee28d75f774e3833",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/email-C6rA2biq.js",
+          "product": "assets/email-DD0_7gHv.js",
+          "basis_sha256": "61cc427e305fb5ff0b7ddd0876ca490fb62c6839fa966fda6a2c7df39d68150e",
+          "product_sha256": "b28e0826752c82fc5ec165b7c0529311032f20938545229d913f313410ae4e21",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/index-Dj6E3JPu.js",
+          "product": "assets/index-BVGn2UBf.js",
+          "basis_sha256": "dd1a7ceb99c3c7f882cced728371c23813dfef9e257502b0211c15309c44b746",
+          "product_sha256": "c4c874b405b82edacd0a6788b2bc672113e00b9d992a2cbe22642fe6dc4ddda3",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/rekenbladInstellingen-B0vd5sjA.js",
+          "product": "assets/rekenbladInstellingen-Dro7BnFx.js",
+          "basis_sha256": "6e79f76ffc07b37c64a7fb3113ba5b46da64ec35c67b709f9642c00ac707c128",
+          "product_sha256": "f58877247eb6e86cae24a4baa8bbddab31aa626bdd4923a5d13ec7ef889ac5ae",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/bronRekenblad-CTfP0B1B.js",
+          "product": "assets/bronRekenblad-DZU9SF0j.js",
+          "basis_sha256": "dbebcc6ba014e8d7ec0941a461ca8c2f679cd042ef74736e8032603a91395192",
+          "product_sha256": "047aa46e8713cd6835cfb48996050fb9d37301caac394da409bdc5ff48501f8b",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/diabeeld-B6GDSY80.js",
+          "product": "assets/diabeeld-kPO2i6JC.js",
+          "basis_sha256": "104fc210e26783b949aee3f1af434fc70202d2bf39f451358769c66a209332c1",
+          "product_sha256": "c5f36593495f7ab2fca8299c54f167fca90079b0e8ac344dbe64ee709c9c142d",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/chunk-P4QPIGM3-B_CL1Jvt.js",
+          "product": "assets/chunk-P4QPIGM3-CQmhXpb2.js",
+          "basis_sha256": "096748301189e0816568fd3ac76835caf78c1b092b6a235631744dca768b695d",
+          "product_sha256": "d9f3842fd6d15589b91a6c0a2983b669351d4f09af1967f47a02752c564c7b3e",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/bewaren-DBQNiOrh.js",
+          "product": "assets/bewaren-Dqbf8a6d.js",
+          "basis_sha256": "f06d51fb7ed11dd372f86ac3aa79caace943fee213986275b83bbebb8e4cac73",
+          "product_sha256": "c344d19521f88ae26e05acc27447463ab2fd52e5d3559080515ab05194cc2950",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/chunk-O76C72EQ-DIToX3YM.js",
+          "product": "assets/chunk-O76C72EQ-BTgp_rx3.js",
+          "basis_sha256": "9d59811312aa53da6b359585bfd11bf9a6d10582ea08e53c436d464fa432aa8d",
+          "product_sha256": "c1a55680acfa5d636e0265f6e6492e0d75fe46d75e8d9491c9a640bceeb31af8",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/VerzendAlsBijlage-BfiBg6Zo.js",
+          "product": "assets/VerzendAlsBijlage-BDZCcmZx.js",
+          "basis_sha256": "8d26718e529654a41b9b62ed1ece14c63176bc5189868f1d6c36809188ec74a6",
+          "product_sha256": "176e91436632dae12cd374c7a7c527fe5bfa0aceb902885cc5a05bb7cd6927ad",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/chunk-SBPJ3YLZ-DbQM6jPU.js",
+          "product": "assets/chunk-SBPJ3YLZ-QkHO72Az.js",
+          "basis_sha256": "a8e0e028be259b47624c034840e2869f34dd6975d8fa6cab498166b567aad549",
+          "product_sha256": "d972fa67c1251a4fe928defb02b8566f70ee215b220b22be4114b825d0b4aac8",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/Afdrukvoorbeeld-DG0RztED.js",
+          "product": "assets/Afdrukvoorbeeld-DNyv6jJL.js",
+          "basis_sha256": "c92a6673c12f4fce0c1bcaa1713b24345e35cbaf4dce0c9b49822e37befc5e85",
+          "product_sha256": "286fef0c16b98301f62cc6ce499e5cffa29037ed2eada90914aba1ee89ae78f3",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/DiaSorteerder-ClBczxKC.js",
+          "product": "assets/DiaSorteerder-C7CL3WMD.js",
+          "basis_sha256": "fbec8e268d4e333ea0a7a5acb55f8e5af0af1ae38417f5bdeff127db46cbebfb",
+          "product_sha256": "6339c185e8c2efc17d991903fdfafcfbf15270f2e831f5b202f2965642b78563",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/document-CkuZsTkp.js",
+          "product": "assets/document-Df-OY7Eq.js",
+          "basis_sha256": "3b144af7a72f679de7a29f4027d9bd1040cba3334455e87c1ef749ac4523466b",
+          "product_sha256": "37b0974c550a71317f0160bea6c2910ea6fa4255d1feba836f76a8ca6ef97613",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/rekenbladcontrole-gMtQ-U4_.js",
+          "product": "assets/rekenbladcontrole-BsDdPFwv.js",
+          "basis_sha256": "a74ec91baaa3d803eb271ce0794dd2aae743f7d1984c74a4accc82ebe49920c4",
+          "product_sha256": "98d2c27f7e692dd4d2c3dbd09114fc46f86d2b761bfdc2f0f7e8fbec353661a9",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/ToeschouwerVenster-CZ9-m6qp.js",
+          "product": "assets/ToeschouwerVenster-CbfVzKp5.js",
+          "basis_sha256": "706806183519f633808ef1adf1f731aa6067dc1f60200fee864ae04f586bf806",
+          "product_sha256": "50bb82e290a2fc4959d2c90e58c3f8816b96df25a0f4dc82f554842ddcec2050",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/zoom-out-TsjxAfEo.js",
+          "product": "assets/zoom-out-BEyco9PY.js",
+          "basis_sha256": "9fdb554ce51618cf01b8659d20f21103bbc67b1b2e27999c57fd62e92827b422",
+          "product_sha256": "ed0cce99b42671c6e005d4e1e4e247c423c2787741a7898a91ec7e42f184b920",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/chunk-GZ5VPNVM-CZyLQ5B9.js",
+          "product": "assets/chunk-GZ5VPNVM-xtkQHgh5.js",
+          "basis_sha256": "e69b9dbe96a28b93b11f181101c657098f32d5a3a8009948230a0ca807f6fbff",
+          "product_sha256": "5d42b3386b13efcb7e9a01dbdb6d142fc839a17636ef903f8acfd69b21031432",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/afdrukframe-DGNZx6IZ.js",
+          "product": "assets/afdrukframe-CL8ah15E.js",
+          "basis_sha256": "6602e73356a6938f72adbb9677f4e596df08c586e97e845a8954c33e1a7d39c7",
+          "product_sha256": "61ede71d1e096ee481b9549236364c6037fb91f355c553f3d39e8593fc43fa88",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/chunk-XUXC3ZKS-CCw_geB2.js",
+          "product": "assets/chunk-XUXC3ZKS-XFtLt0w4.js",
+          "basis_sha256": "997fc160bc03db0e769a25b0ed5341e1ac744d32aeba893c921beafa2302f046",
+          "product_sha256": "9cee382ab63ad94594b7d39ee188b1d5fe3186b3786bbb7e915638abd4c94ff2",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/panel-left-DcOOPMUy.js",
+          "product": "assets/panel-left-DKyEVkeF.js",
+          "basis_sha256": "62575347b4b3372d90443e8d5ca5a1b62862668e3c11c47a51962f746d3155ec",
+          "product_sha256": "ef89f9d1f241632d4275d350dfa45d9e14a282ce133a33956a87e215e73ad29e",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/chunk-CKSVLZJJ-BLG7XHB5.js",
+          "product": "assets/chunk-CKSVLZJJ-B_2HzCR1.js",
+          "basis_sha256": "260622897731b3264ba1291f44f14d7c45450ff8f2fa8aa755747f5c3017d6eb",
+          "product_sha256": "fb5c4d2ddaf3939de79733b2f9b52e513ceb452a116acfbdb7130b02e1326b81",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/zoom-in-DR1wQ-ps.js",
+          "product": "assets/zoom-in-DvWqeGe_.js",
+          "basis_sha256": "4ca741d51d99218db63a23e9704a8bbeb4ec2a7e605fec8cf690924b676db2c8",
+          "product_sha256": "8f6ee365e78e4f7f3abd3f9e4101d568872be9cfffd86871f54c690659b274cc",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/bronTekst-BRt-kszr.js",
+          "product": "assets/bronTekst-CIEwXQTQ.js",
+          "basis_sha256": "5b64d52a0867f65cbdae2f63619f2543a86128b03fffc908b79878fb40061c5a",
+          "product_sha256": "1e1c2f77a277121692d56b24f0819b35aaac81a461a19681b6541e7484863e18",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "assets/docxWorker-DbSIv1X2.js",
+          "product": "assets/docxWorker-B3t0keQC.js",
+          "basis_sha256": "2ca76d85e30da21c1988876b74c35b732bfbaf8ac0ba855fae5ca3272f287d20",
+          "product_sha256": "5e7f44a0af2fae408275a02292e2baa9bac11d2c100818528031ca31e811861c",
+          "uitsluitend_assetverwijzingen": true
+        },
+        {
+          "basis": "licenses/Writer-Rust-docx-edit-WIJZIGINGEN.md",
+          "product": "licenses/Writer-Rust-docx-edit-WIJZIGINGEN.md",
+          "basis_sha256": "a1f735c348ee8d174211a790710a697309c8c3a7921cf8d99fe3533d2f13544b",
+          "product_sha256": "ac506ce3192d16ad370a302b8f55f5e636eba3b06f5c353dc4cd7cae381cf617",
+          "bijgewerkte_native_bronverantwoording_exact": true
+        },
+        {
+          "basis": "licenses/tekstengine-NOTICE.txt",
+          "product": "licenses/tekstengine-NOTICE.txt",
+          "basis_sha256": "e8158832ea82831ac0ec17c55b5e7a9b950dc445212a788f1aa55d90ae182e3a",
+          "product_sha256": "e06280784b09c6939c57f2b3c1474bae6464d1b71ae903696bcfbb641de41fb5"
+        }
+      ],
+      "rest_bytegelijk": 471,
+      "notice_exact": true
+    }
+  },
+  "native": [
+    {
+      "label": "definitief",
+      "code": 0,
+      "seconden": 120.84079838986509,
+      "opdracht": [
+        "cargo",
+        "build",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "--release",
+        "--locked",
+        "--offline",
+        "--features",
+        "tauri/custom-protocol,writer-bronjournaal"
+      ],
+      "programma": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/basistoestand-productie/open-office-studio-basistoestand-productie-definitief",
+      "sha256": "d7c576c53fa349491e5306882b9d55ea866a715c8d1a57c52fffd4926748a61b"
+    }
+  ],
+  "functioneel": {
+    "runs": [
+      {
+        "script": "start-metadata.py",
+        "code": 0,
+        "duur_s": 74.94349481188692
+      },
+      {
+        "script": "start-functie.py",
+        "code": 0,
+        "duur_s": 61.160460584796965
+      },
+      {
+        "script": "start-heropen.py",
+        "code": 0,
+        "duur_s": 28.697781956056133
+      }
+    ],
+    "herstel": {
+      "titel": "Eigen herstelproef",
+      "revisie": 1,
+      "body_exact": true,
+      "tabellen": 128,
+      "origineel_ongewijzigd": true,
+      "voorlopige_minuten": 0,
+      "sha256": "f7468f30a455a43a2b87615f56461c12743b724852c93666e1bcc4816e0abddf"
+    },
+    "normaal_bewaren": {
+      "titel": "Eigen herstelproef",
+      "revisie": 2,
+      "minuten": 0,
+      "woorden": 13826,
+      "tekens": 90381,
+      "body_exact": true,
+      "tabellen": 128
+    },
+    "rijk": "Ongewijzigd oorspronkelijke harnas: 1052 fysieke tekens, selectie/vervangen, bronexact Undo/Redo, Save vóór laat antwoord, onafhankelijke DOCX-teruglezing met 128 tabellen, verwerpen/nieuw document en laat antwoord.",
+    "heropenen": "Nieuw opgeslagen bestand SHA-exact in nieuw proces, body/128 tabellen/768 celstories exact, titel behouden. Foutlijsten leeg in geobserveerde intervallen."
+  },
+  "visueel": "Vier hele definitieve beelden bekeken: rijke invoer na bewaren, document na metadata-opslag, Info na heropenen en nieuw document na laat antwoord. Geen algemene glyph-/greep-/paginadekking of fysieke paint/FPS.",
+  "prestatiegrens": "Geen nieuwe A/B-snelheidsclaim. Wasm bytes exact aan eerder gemeten kandidaat; eerdere lokale eerste-herstelwinst circa 24%, opentijd +150 ms en extra heap bij openen blijven afgebakend in het eerdere verslag. Warme invoerpiek circa 3 s blijft open.",
+  "afkeuringen": "Bundelvergelijking eerst afgekeurd: globale normalisatie van hashbestandsnamen veroorzaakte botsende sleutels; daarna ook dubbele index-chunks niet uniek. Gecorrigeerd naar behoud van gelijke paden, unieke inhoudsvergelijking van overige chunks en daarna exacte vervanging van alle concrete assetverwijzingen. Twee verdere afkeuringen wezen op onvolledige regex in het harnas en werkelijk bijgewerkte native bronverantwoording; die laatste onafhankelijk bytegelijk aan native/vendor/docx-edit/OPENAEC-WIJZIGINGEN.md gecontroleerd. Geen productbron gewijzigd om een vergelijking te laten slagen.\nEerste Vite/native-bouw had nog de oude gegenereerde NOTICE. Licenties opnieuw gegenereerd; definitieve Vite naar aparte outDir en definitieve native bouw naar apart target. Eerste bouw niet gebruikt voor GUI-acceptatie.\n",
+  "behoud": {
+    "oude_desktop_ELFs_SHA_exact": 62,
+    "oude_native_onderzoeksbinaries_SHA_exact": 5,
+    "standaarddist_byte_mode_mtime_exact": 529,
+    "basisdist_SHA_exact": 529,
+    "nieuwe_vendor_SHA_exact_aan_kandidaat": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81",
+    "inbedding": {
+      "asset": "assets/docx_edit_bg-CeLmWuKk.wasm",
+      "wasm_sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81",
+      "cache_bytes": 6275773,
+      "brotli": true,
+      "in_ELF_exact": true
+    },
+    "nieuwe_desktopreferentie": 64,
+    "desktop_sha256": "d7c576c53fa349491e5306882b9d55ea866a715c8d1a57c52fffd4926748a61b",
+    "vermeldingen_in_ELF": {
+      "tekstengine-NOTICE.txt": {
+        "sha256": "e06280784b09c6939c57f2b3c1474bae6464d1b71ae903696bcfbb641de41fb5",
+        "in_ELF_exact": true
+      },
+      "Writer-Rust-docx-edit-WIJZIGINGEN.md": {
+        "sha256": "ac506ce3192d16ad370a302b8f55f5e636eba3b06f5c353dc4cd7cae381cf617",
+        "in_ELF_exact": true
+      }
+    },
+    "opgeslagen_en_heropend_SHA": "f80828f757e4bba58c536143cfcf452d8c65d60d69deccc82e32b222d4b2f35c"
+  },
+  "archief": {
+    "bestand": "2026-11-28-writer-basistoestand-productie.tar.gz",
+    "sha256": "3bdb978ebafe299217b4707b4d9107edd2a479bc79e3d6090a38a8d5a24349f6",
+    "bestanden": 69,
+    "bytes": 1376061
+  },
+  "niet_gecontroleerd": [
+    "Geen volledige CLI-hercompilatie van beide Wasm-modules; bronvoorbereiding wel exact aan eerder gebouwde/testte bron",
+    "Geen nieuwe volledige native/SDK-Rust-suites of CI",
+    "Schema-3-runtime, read-only-/achtergrondvarianten, meerdere documenten en thread-races niet volledig geaccepteerd",
+    "Windows/macOS, losse edities, installers, hosted of releases niet gebouwd/geaccepteerd"
+  ],
+  "vervolg": "Meet extra opentijd/geheugen bij read-only en openen zonder bewerken apart. Onderzoek daarna de resterende ernstige invoerpiek in materialisatie/projectie/render en werkwachtrij. Sluit geen Writer-issue of migratiegebied op basis van deze deelstap. Database laatst."
+}
