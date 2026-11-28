@@ -30,6 +30,9 @@ def main():
     cachekeuze = parser.add_mutually_exclusive_group()
     cachekeuze.add_argument('--digestcache', action='store_true', help='Pas ook de gecontroleerde bodydigestcache toe.')
     cachekeuze.add_argument('--zonder-digestcache', action='store_true', help='Bouw de eerdere kern zonder bodydigestcache.')
+    basiskeuze = parser.add_mutually_exclusive_group()
+    basiskeuze.add_argument('--basistoestand', action='store_true', help='Bereid de bewaakte oorspronkelijke basistoestand voor.')
+    basiskeuze.add_argument('--zonder-basistoestand', action='store_true', help='Bouw zonder voorbereiding van de basistoestand.')
     parser.add_argument('--alleen-voorbereiden', action='store_true', help='Verifieer en patch de bron zonder te compileren.')
     args = parser.parse_args()
     if args.controle and args.alleen_voorbereiden:
@@ -52,6 +55,22 @@ def main():
         cachepatch = repo / 'patches' / cache['patch']
         if sha256(cachepatch) != cache['patchSha256']:
             raise SystemExit('De digestcachepatch wijkt af van de vastgelegde checksum.')
+    basis = None
+    basispatch = None
+    basisgegevens = json.loads((repo / 'patches/tekstengine-basistoestand.json').read_text())
+    if args.basistoestand and cache is None:
+        parser.error('--basistoestand vereist de digestcache')
+    if cache is not None and (args.basistoestand or (basisgegevens.get('actiefInProduct') is True and not args.zonder_basistoestand)):
+        basis = basisgegevens
+        if (basis['bronCommit'] != metadata['commit']
+                or basis['bronarchiefSha256'] != metadata['bronarchiefSha256']
+                or basis['nootpatchSha256'] != metadata['patchSha256']
+                or basis['digestcachePatchSha256'] != cache['patchSha256']
+                or basis['basisWasmSha256'] != cache['wasmSha256']):
+            raise SystemExit('De basistoestand hoort bij een andere basisbron of digestcachepatch.')
+        basispatch = repo / 'patches' / basis['patch']
+        if sha256(basispatch) != basis['patchSha256']:
+            raise SystemExit('De basistoestandpatch wijkt af van de vastgelegde checksum.')
     rustc = subprocess.check_output(['rustc', '--version'], text=True).strip()
     if not rustc.startswith('rustc ' + metadata['rustc'] + ' '):
         raise SystemExit('Gebruik de vastgelegde Rust-versie: ' + metadata['rustc'])
@@ -96,12 +115,15 @@ def main():
     subprocess.run(['patch', '-p1', '--fuzz=0', '--batch', '--forward', '-i', str(patch)], cwd=bronmap, check=True)
     if cachepatch is not None:
         subprocess.run(['patch', '-p1', '--fuzz=0', '--batch', '--forward', '-i', str(cachepatch)], cwd=bronmap, check=True)
+    if basispatch is not None:
+        subprocess.run(['patch', '-p1', '--fuzz=0', '--batch', '--forward', '-i', str(basispatch)], cwd=bronmap, check=True)
     if args.alleen_voorbereiden:
         uitvoer = args.uitvoer.resolve()
         uitvoer.mkdir(parents=True, exist_ok=True)
         resultaat = {'alleenVoorbereid': True, 'bronCommit': metadata['commit'],
                      'patchSha256': metadata['patchSha256'],
-                     'digestcachePatchSha256': cache['patchSha256'] if cache else None}
+                     'digestcachePatchSha256': cache['patchSha256'] if cache else None,
+                     'basistoestandPatchSha256': basis['patchSha256'] if basis else None}
         (uitvoer / 'voorbereid.json').write_text(json.dumps(resultaat, indent=2) + '\n')
         print(json.dumps(resultaat, indent=2))
         return
@@ -126,8 +148,9 @@ def main():
         tijdelijk = uitvoer / f'{naam}_bg-geoptimaliseerd.wasm'
         subprocess.run([args.wasm_opt, '-O3', str(kern), '-o', str(tijdelijk)], check=True)
         tijdelijk.replace(kern)
-        if cache is not None and naam == 'docx_edit' and sha256(kern) != cache['wasmSha256']:
-            raise SystemExit('De digestcachekern wijkt af van de gecontroleerde herbouw.')
+        verwacht = basis if basis is not None else cache
+        if verwacht is not None and naam == 'docx_edit' and sha256(kern) != verwacht['wasmSha256']:
+            raise SystemExit('De bewerkingskern wijkt af van de gecontroleerde herbouw.')
         origineel = repo / f'node_modules/@betteroffice/docx/dist/generated/{soort}/{naam}_bg.wasm'
         if sha256(origineel) != metadata[sleutel]:
             raise SystemExit('De oorspronkelijke npm-kern wijkt af van de vastgezette versie: ' + soort)
@@ -148,6 +171,8 @@ if (contract(process.argv[1]) !== contract(process.argv[2]))
     resultaat = {'bronCommit': metadata['commit'], 'patchSha256': metadata['patchSha256'], 'rustc': rustc, 'wasmBindgen': bindgen, 'wasmOpt': optimizer, 'kernen': kernen}
     if cache is not None:
         resultaat['digestcachePatchSha256'] = cache['patchSha256']
+    if basis is not None:
+        resultaat['basistoestandPatchSha256'] = basis['patchSha256']
     (uitvoer / 'bouw.json').write_text(json.dumps(resultaat, indent=2) + '\n')
     print(json.dumps(resultaat, indent=2))
 

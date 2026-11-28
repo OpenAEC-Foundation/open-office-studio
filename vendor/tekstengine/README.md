@@ -40,7 +40,17 @@ deelt de daarbij gecontroleerde unitgrenzen met de digestlezer. Onzekere
 wijzigingen worden volledig herberekend. De ernstige invoervertraging is hiermee
 nog niet opgelost. Tijdens een lopende schrijftransactie geeft de alinealezer
 een gewone fout terug; na de update blijven de sessie en lezingen bruikbaar.
-Met `--zonder-digestcache` wordt de eerdere kern gebouwd;
+De afzonderlijke [basistoestandpatch](../../patches/tekstengine-basistoestand.json)
+vult na bewezen oorspronkelijke seeding één keer de bestaande broncache. De
+ongewijzigde epoch, eigen pakketdigest en pakket-/media-/metadata-identiteit
+blijven voorwaarden; bij twijfel blijft de bestaande terugvalroute gelden.
+Dit verschuift werk naar openen en gebruikt daar extra geheugen. De lokale
+Linux-proef verkortte de eerste herstelopslag; de ernstige invoerpiek blijft open.
+Zie [de afgebakende proeven](../../docs/tests/2026-11-28-writer-basistoestand-wasm.json).
+
+Met `--zonder-basistoestand` blijft alleen de eerdere digestcache over;
+`--basistoestand` kiest de voorbereiding expliciet en vereist de digestcache.
+Met `--zonder-digestcache` worden beide cachepatches overgeslagen;
 `--digestcache` kiest de cache expliciet. Met
 `--alleen-voorbereiden` verifieert en patcht het script de bron zonder
 compilatie; de uitvoermap krijgt dan `voorbereid.json`.
@@ -63,7 +73,7 @@ of gereedschappen. Er wordt geen bytegelijke compilatie op andere systemen
 verondersteld.
 
 Voor vervanging van de meegeleverde kern: vergelijk eerst imports en exports met
-de oorspronkelijke 0.5.1-kern, werk beide checksums bij en draai de kernproeven,
+de oorspronkelijke 0.5.1-kern, werk de betreffende herkomstgegevens bij en draai de kernproeven,
 Office-tests en een productiebuild. De Vite-aansluiting controleert de checksums
 en de volledige lijst van imports en exports bij het bouwen. Node-tests laden
 dezelfde kern uit deze map.
@@ -71,6 +81,7 @@ dezelfde kern uit deze map.
 ## Gerichte controles
 
 ```sh
+node scripts/test-tekstkern-keten.mjs
 pnpm exec vitest run src/tekst/pagina/nootnummering-engine.test.ts
 pnpm exec vitest run src/tekst/tabel/splitsen-geometrie-engine.test.ts src/tekst/tabel/splitsen-dialoog.test.ts
 pnpm exec vitest run src/tekst/tabel/voorkeursbreedte-opslag-engine.test.ts

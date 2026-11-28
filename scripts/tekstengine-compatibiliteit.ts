@@ -32,6 +32,16 @@ export function controleerNootKern(): void {
       || cache.basisWasmSha256 !== meta.wasmSha256
       || som(lees("../patches/tekstengine-digestcache.patch")) !== cache.patchSha256))
     throw new Error("De digestcache wijkt af van de gecontroleerde bron en patch.");
+  const basis = JSON.parse(lees("../patches/tekstengine-basistoestand.json").toString());
+  const basisActief = basis.actiefInProduct === true;
+  if (basisActief && (!cacheActief
+      || basis.bronCommit !== meta.commit
+      || basis.bronarchiefSha256 !== meta.bronarchiefSha256
+      || basis.nootpatchSha256 !== meta.patchSha256
+      || basis.digestcachePatchSha256 !== cache.patchSha256
+      || basis.basisWasmSha256 !== cache.wasmSha256
+      || som(lees("../patches/tekstengine-basistoestand.patch")) !== basis.patchSha256))
+    throw new Error("De basistoestand wijkt af van de gecontroleerde bron en digestcachepatch.");
   const contract = (bytes: Uint8Array) => {
     const module = new WebAssembly.Module(Uint8Array.from(bytes));
     return JSON.stringify({
@@ -40,7 +50,7 @@ export function controleerNootKern(): void {
     });
   };
   for (const [soort, naam, nieuw, oud] of [
-    ["edit", "docx_edit", cacheActief ? cache.wasmSha256 : meta.wasmSha256, meta.oorspronkelijkWasmSha256],
+    ["edit", "docx_edit", basisActief ? basis.wasmSha256 : cacheActief ? cache.wasmSha256 : meta.wasmSha256, meta.oorspronkelijkWasmSha256],
     ["layout", "docx_layout", meta.layoutWasmSha256, meta.oorspronkelijkLayoutWasmSha256],
   ]) {
     const kern = lees(`../vendor/tekstengine/${naam}_bg.wasm`);

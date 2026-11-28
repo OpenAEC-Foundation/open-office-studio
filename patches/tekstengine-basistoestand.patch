@@ -1,0 +1,41 @@
+--- a/crates/docx-edit/src/identity.rs
++++ b/crates/docx-edit/src/identity.rs
+@@ -2870,6 +2870,28 @@
+     /// story seeded from it, nested ones included, gives the save projection
+     /// exactly what it gave as seeded (see [`StoryState`]), so that its source
+     /// bytes are what a save would write, IDs aside.
++    /// Alleen na voltooide, oorspronkelijke seeding; bewaart de basistoestand één keer.
++    pub(crate) fn prepare_seeded_save_baseline(&self) -> bool {
++        if !self.unchanged_since_seeded() { return false; }
++        let Some(source) = self.source_index() else { return false; };
++        if source.seed_states.get().is_some() || !source.opened_under_own_digest() { return false; }
++        let txn = self.yrs_doc().transact();
++        if !self.unchanged_since_seeded() { return false; }
++        let metadata = self.source_metadata();
++        let media = self.media_table();
++        let stories = story_states_in(self, &txn);
++        let patch_table_styles = metadata.as_ref().map(|m| m.patch_table_styles().clone()).unwrap_or_default();
++        // Zelfde pakket, media, metadata en commitgrens vasthouden tot het vullen van de cache.
++        let current_media = self.media.lock().unwrap();
++        let current_source = self.source.lock().unwrap();
++        let current_metadata = self.metadata.lock().unwrap();
++        let same = |a: &Option<Arc<crate::seed::SourceMetadata>>, b: &Option<Arc<crate::seed::SourceMetadata>>| match (a,b) { (Some(a),Some(b)) => Arc::ptr_eq(a,b), (None,None)=>true, _=>false };
++        let same_media = match (&media, &*current_media) { (Some(a),Some(b)) => Arc::ptr_eq(a,b), (None,None)=>true, _=>false };
++        if !self.unchanged_since_seeded() || !same(&metadata, &current_metadata) || !same_media || !matches!(&*current_source, Some(SourcePackage::Ready(current)) if Arc::ptr_eq(current, &source)) { return false; }
++        source.seed_states_or(|| SeedStates { stories, patch_table_styles });
++        true
++    }
++
+     pub fn paragraph_save_plan(&self) -> ParagraphSavePlan {
+         let Some(source) = self.source_index() else {
+             return ParagraphSavePlan::default();
+--- a/crates/docx-edit/src/wasm.rs
++++ b/crates/docx-edit/src/wasm.rs
+@@ -1433,6 +1433,7 @@
+         self.engine.doc().rotate_version(js_entropy());
+         if fresh_seed {
+             self.engine.doc().mark_seeded();
++            self.engine.doc().prepare_seeded_save_baseline();
+         }
+         Ok(json)
+     }
