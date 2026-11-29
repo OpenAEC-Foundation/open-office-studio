@@ -1,0 +1,241 @@
+{
+  "datum": "2026-11-29",
+  "onderwerp": "Beperkte body-/sync-projectie in de echte workerbundel",
+  "basis_commit": "8bf917fe",
+  "productwijziging": {
+    "bestanden": [
+      "scripts/tekstengine-compatibiliteit.ts",
+      "src/tekst/gedeeld/bodyProjectie.ts",
+      "src/tekst/gedeeld/bodyProjectie.test.ts"
+    ],
+    "gedrag": "Na geslaagde volledige verwerking mag dezelfde workersessie bij exact dezelfde client/font/layout/JSON-omgeving de ene body-renderInput weglaten. De echte state/delta blijft identiek. Bootstrap blijft volledig; andere verhalen, metingen, fonts, gedeeltelijke/authoritatieve snapshots en onzekere context vallen terug. Fouten wissen de basis.",
+    "module_identiteit": "Oorspronkelijke worker-URL en bestaande Blob-import behouden; geen moduleverplaatsing. De vastgezette sync- en functieankers moeten elk exact eenmaal voorkomen.",
+    "normalisatie": "Basis wordt na de echte SDK-aanroep bepaald. Wijzigt layoutInput door SDK-normalisatie, dan blijft de niet overeenkomende volgende snapshot op de volledige route."
+  },
+  "controles": {
+    "gerichte_tests": "31 groen in 3 bestanden; later 23 bodytests opnieuw groen na uitbreiding echte SDK-tabel invoegen/verwijderen. Eerste uitbreiding bevatte een foutieve test-API-aanroep, gecorrigeerd; ruwe foutlog bewaard.",
+    "volledige_suite_definitief": "2429 groen, 4 overgeslagen; 235 bestanden groen, 1 overgeslagen. Log opgenomen.",
+    "typescript": "tsc --noEmit groen, ook na uitbreiding structurele test.",
+    "frontend": "Normale Vite-build en aparte proefbuild groen; standaarddist bewaard.",
+    "linux_native": "Twee afzonderlijke offline releasebuilds: standaard tauri/custom-protocol zonder journal-feature; proef met writer-bronjournaal. Hoofd- en worker-JS via Brotli-cache en werkelijke ELF exact geverifieerd. Proefbuild telt alleen de echte routekeuzes; normale build bevat geen teller. Binaries niet in archief, wel SHA en behoudreferentie.",
+    "native_processen": [
+      {
+        "naam": "context-controle",
+        "script_geslaagd": false,
+        "definitief_geaccepteerd": false,
+        "schema": 2,
+        "binary_sha256": "5cd017622b739a124d4c158b3c4596c4b6aa78969521e9834fbdfa2be0d15db6",
+        "fout": "AssertionError('Invoerprofiel overlapt herstel')",
+        "rapport": "onderzoek/context-controle/rapport.json"
+      },
+      {
+        "naam": "normaal-selectie",
+        "script_geslaagd": true,
+        "definitief_geaccepteerd": false,
+        "schema": 2,
+        "binary_sha256": "2138f95f2a0273c7983b8436a0d0c7ca9bf9b4ed96ad4fbfb6ef71bdd8200c79",
+        "fout": null,
+        "rapport": "onderzoek/normaal-selectie/rapport.json"
+      },
+      {
+        "naam": "normaal-selectie-stabiel",
+        "script_geslaagd": false,
+        "definitief_geaccepteerd": false,
+        "schema": 2,
+        "binary_sha256": "2138f95f2a0273c7983b8436a0d0c7ca9bf9b4ed96ad4fbfb6ef71bdd8200c79",
+        "fout": "AssertionError()",
+        "rapport": "onderzoek/normaal-selectie-stabiel/rapport.json"
+      },
+      {
+        "naam": "normaal-selectie-stabiel-v2",
+        "script_geslaagd": true,
+        "definitief_geaccepteerd": true,
+        "schema": 2,
+        "binary_sha256": "2138f95f2a0273c7983b8436a0d0c7ca9bf9b4ed96ad4fbfb6ef71bdd8200c79",
+        "fout": null,
+        "rapport": "onderzoek/normaal-selectie-stabiel-v2/rapport.json"
+      },
+      {
+        "naam": "normaal-tabel",
+        "script_geslaagd": true,
+        "definitief_geaccepteerd": true,
+        "schema": 2,
+        "binary_sha256": "2138f95f2a0273c7983b8436a0d0c7ca9bf9b4ed96ad4fbfb6ef71bdd8200c79",
+        "fout": null,
+        "rapport": "onderzoek/normaal-tabel/rapport.json"
+      },
+      {
+        "naam": "paar-body-optimalisatie",
+        "script_geslaagd": true,
+        "definitief_geaccepteerd": true,
+        "schema": 2,
+        "binary_sha256": "1a105cb06cdcd5a42ac7207279dfc6f879517b8486fa09c54c90915ec843816d",
+        "fout": null,
+        "rapport": "onderzoek/paar-body-optimalisatie/rapport.json"
+      },
+      {
+        "naam": "paar-volledige-route",
+        "script_geslaagd": true,
+        "definitief_geaccepteerd": true,
+        "schema": 2,
+        "binary_sha256": "1a105cb06cdcd5a42ac7207279dfc6f879517b8486fa09c54c90915ec843816d",
+        "fout": null,
+        "rapport": "onderzoek/paar-volledige-route/rapport.json"
+      },
+      {
+        "naam": "proef-selectie-schema2",
+        "script_geslaagd": true,
+        "definitief_geaccepteerd": true,
+        "schema": 2,
+        "binary_sha256": "1a105cb06cdcd5a42ac7207279dfc6f879517b8486fa09c54c90915ec843816d",
+        "fout": null,
+        "rapport": "onderzoek/proef-selectie-schema2/rapport.json"
+      },
+      {
+        "naam": "proef-tabel-schema3",
+        "script_geslaagd": true,
+        "definitief_geaccepteerd": true,
+        "schema": 3,
+        "binary_sha256": "1a105cb06cdcd5a42ac7207279dfc6f879517b8486fa09c54c90915ec843816d",
+        "fout": null,
+        "rapport": "onderzoek/proef-tabel-schema3/rapport.json"
+      }
+    ]
+  },
+  "functioneel": {
+    "definitieve_processen": 6,
+    "vroeg_script_groen_render_afgekeurd": 1,
+    "afgekeurde_processen": 2,
+    "selectie": "Vier fysieke bodytekens; fysieke Shift-selectie/vervangen, bronexact Undo/Redo/Undo, Return/ALINEA met extra alinea en bronexacte geschiedenis; vier tekens vet en exacte normale/vette glyphgeometrie; gewone Save na terugdraaien. Laatste drie rondes eisen ook volledige renderhandtekening na alinea-Undo.",
+    "tabel_en_bronwissel": "Standaard binary/schema2 en proefbinary/schema3 elk body-invoer/Save, echte SDK/Yrs-caret naar cel, fysieke CEL-invoer, Save, sluiten/A→B→A. Geen fysieke celklik geclaimd.",
+    "onafhankelijke_pakketten": "Volledige body plus mnop, 128 tabellen exact en styles/settings bytegelijk na selectie. Celbewerking wijzigt uitsluitend tabel9/rij2/kolom1, overige127 tabellen/cellen/structuur exact. Bron B eigen tekst en nul tabellen. A/B na heropenen bytegelijk aan opgeslagen kopieën. Bronvergelijking sluit uitsluitend _originalRunBoundaries uit; onafhankelijke ruwe vergelijking eist precies twee administratieve verschillen."
+  },
+  "render_en_beeld": {
+    "definitieve_selectievergelijkingen": 42,
+    "referentie": "Eerdere oorspronkelijke schema2-native controle; 3 definitieve processen × 14 standen exact, zonder lege primitief weg te filteren. Eerdere proefselectie ook14 exact.",
+    "pagina_grens": "Alleen gemeenschappelijk opgebouwde tekstpagina’s, doorgaans indices58–64 of60–64, steeds documenteinde; 65 totale pagina’s. Tabel/bronwissel 6 vergelijkingen exact op eigen gemeenschappelijke pagina’s.",
+    "bekeken": [
+      "normaal-selectie-stabiel-v2/selectie.png",
+      "paar-body-optimalisatie/alinea.png",
+      "paar-body-optimalisatie/vet.png",
+      "proef-tabel-schema3/tabelcel.png",
+      "proef-tabel-schema3/tweede-bron.png"
+    ],
+    "waarnemingen": "Selectie, ALINEA op aparte regel, vette mnop, CEL in tabelcel en eigen tekst B zichtbaar. B houdt Table Design-tab zichtbaar ondanks nul tabellen; oorzaak niet onderzocht. Geen volledige lint-/caret-/scroll-/selectietelleracceptatie."
+  },
+  "meting": {
+    "opstelling": "Dezelfde proefbinary, opeenvolgend volledige route en kandidaat, eigen Xvfb/XDG/dbus, geen gelijktijdige build. Alleen volledige route krijgt env-eigenschap met undefined; JSON.stringify(env) blijft exact identiek voor WASM, strict helper valt terug. Echte bronbytes/transfers ongewijzigd.",
+    "paar": {
+      "paar-volledige-route": {
+        "schema": 2,
+        "programma_sha256": "1a105cb06cdcd5a42ac7207279dfc6f879517b8486fa09c54c90915ec843816d",
+        "keyup_tot_renderlijst_plus_twee_rAF_ms": [
+          1483.0000000000036,
+          966,
+          958,
+          888
+        ],
+        "mutatie_tot_renderlijst_ms": [
+          867,
+          826,
+          820,
+          747
+        ],
+        "body_telling_begin": {
+          "keuzes": 0,
+          "overgeslagen": 0
+        },
+        "body_telling_eind": {
+          "keuzes": 4,
+          "overgeslagen": 0
+        },
+        "controle_omgeving": {
+          "aantal": 4,
+          "jsonExact": true
+        },
+        "alinea_bron_wacht": {
+          "samples": [
+            {
+              "ms": 91,
+              "aantal": 898,
+              "verwacht": 898,
+              "eind": "eek de keuzes.mnopALINEA"
+            }
+          ],
+          "wacht": 91
+        }
+      },
+      "paar-body-optimalisatie": {
+        "schema": 2,
+        "programma_sha256": "1a105cb06cdcd5a42ac7207279dfc6f879517b8486fa09c54c90915ec843816d",
+        "keyup_tot_renderlijst_plus_twee_rAF_ms": [
+          1183.0000000000036,
+          723,
+          702,
+          657
+        ],
+        "mutatie_tot_renderlijst_ms": [
+          853,
+          565,
+          544,
+          500
+        ],
+        "body_telling_begin": {
+          "keuzes": 0,
+          "overgeslagen": 0
+        },
+        "body_telling_eind": {
+          "keuzes": 4,
+          "overgeslagen": 3
+        },
+        "controle_omgeving": null,
+        "alinea_bron_wacht": {
+          "samples": [
+            {
+              "ms": 94,
+              "aantal": 898,
+              "verwacht": 898,
+              "eind": "eek de keuzes.mnopALINEA"
+            }
+          ],
+          "wacht": 94
+        }
+      }
+    },
+    "interpretatie": "Drie van vier herhaalde bodyprojecties werkelijk overgeslagen versus nul bij controle. Laatste drie toetsen 657–723 ms versus888–966 ms keyup tot renderlijst plus2rAF in deze reeks. Eerste toets blijft volledig. Geen omgekeerde herhaling, fysieke paint/FPS of brede causale snelheidsacceptatie; resterende vertraging aanzienlijk.",
+    "herstelgrens": "De oude geen_herstel_tijdens_invoer-marker is in normale productfrontend niet aanwezig en bewijst geen herstelvrije invoer. Normale eerste rondes liepen deels naast native build; uitsluitend functionele acceptatie. Schema3 heeft geen afzonderlijke Rust-voorbereidingstijd; generieke nul is geen nul-ms-bewijs."
+  },
+  "afkeuringen_en_open": [
+    "context-controle op oudere binary faalt wegens hersteloverlap; alleen contextdiagnose, uitgesloten van snelheidsacceptatie.",
+    "normaal-selectie: script groen, maar twee vroege alinea-Undo-captures bevatten één extra lege nulbrede tekstprimitief. Niet weggefilterd of als exact geaccepteerd. Sterkere volledige geometrie-gates gebruikt in drie latere groene rondes; geen bewijs dat ieder tussenframe correct is.",
+    "normaal-selectie-stabiel: directe bronassertie na Return/ALINEA faalt; staarttekst lijkt correct, aantallen toen niet vastgelegd, precieze oorzaak onbekend. Nieuwe proef wacht op exacte bron én aantal, met monsters. Geen algemene stabiliteitsoplossing geclaimd.",
+    "Ernstige Writer-lag blijft open. Geen issue/migratiegebied gesloten. Volgende stap: resterende hoofdthread-/fontverzoek-/sync-/antwoordpublicatiekosten profileren; daarna andere open issues en Rustgebieden, Database laatst."
+  ],
+  "behoud": {
+    "bestaande_desktop_ELFs_sha_exact": 73,
+    "oudere_onderzoeksbinaries_sha_exact": 5,
+    "standaarddist_byte_mode_mtime_exact": 529,
+    "actieve_vendor_wasm_exact": true,
+    "productbron_gewijzigd": [
+      "scripts/tekstengine-compatibiliteit.ts",
+      "src/tekst/gedeeld/bodyProjectie.ts",
+      "src/tekst/gedeeld/bodyProjectie.test.ts"
+    ],
+    "nieuwe_binaries_bewaard": 2,
+    "totaal_referenties_na_toevoegen": 75
+  },
+  "niet_gecontroleerd": [
+    "Alle65 pagina’s volledig, borders/afbeeldingen/vormen en volledige selectieoverlay/pixels",
+    "IME, grote plakacties, langdurig geheugen-/sessiegebruik, alle opmaak- en structurele handelingen",
+    "Windows/macOS/andere Linuxomgevingen, installers, andere edities, hosted/CI",
+    "Geïnstalleerde startkoppeling/release niet gewijzigd; geen promotie naar gebruikersprofiel"
+  ],
+  "archief": {
+    "bestand": "2026-11-29-writer-body-sync.tar.gz",
+    "sha256": "688206f292e02b32fbe897bb0b8af6bc3c5ca0deffe895b3bbb57cf16e395b4e",
+    "bestanden": 164,
+    "manifest_sha256": "01501e92ad10397f8788897ebacb98012b7a1b0a0223636e0bbcd3d088eff4f0",
+    "teruggelezen_en_ieder_bestand_sha256_exact": true,
+    "uitgesloten": "ELF-binaries, buildtarget, volledige dist en Wasm; primaire JS-ingangen, hashes/bouwlog wel opgenomen."
+  }
+}

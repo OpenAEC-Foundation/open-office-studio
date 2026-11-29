@@ -221,6 +221,19 @@ export function herstelTabelPaginaVakken(bron: string): string {
     .replace(pagina, 'let o=[],a=we(e,t,i);for(let s of e.pages){if(i.pageIndex!==undefined&&s.pageIndex!==i.pageIndex)continue;let l=Ze(s,i);');
 }
 
+/** Herhaal de bodyprojectie alleen wanneer de workeromgeving dat nodig heeft. */
+export function herstelBodySyncProjectie(bron: string): string {
+  const sync = 'zr(e$1.snapshot,e$1.provisionalPages,e$1.layoutExtras!==void 0,true,e$1.layoutReply,e$1.headersFootersEpoch)';
+  const functie = 'function zr(e,n,t=true,r=true,s,o,a,i=true){';
+  if (bron.split(sync).length !== 2 || bron.split(functie).length !== 2)
+    throw new Error("De tekstengine is gewijzigd; controleer eerst de aansluiting voor bodyprojectie.");
+  // De oorspronkelijke module-identiteit blijft behouden, ook bij luie opslagimports.
+  return 'import { BodyProjectie as OosBodyProjectie } from "openaec-tekst-bodyprojectie";\n'
+    + 'const oosBodyProjectie = new OosBodyProjectie();\n'
+    + bron.replace(sync, sync.replace('zr(e$1.snapshot', 'zr(oosBodyProjectie.kies(S,e$1.snapshot)'))
+    + '\nconst oosVolledigeProjectie = zr; zr = function(...args) { try { const uit = oosVolledigeProjectie(...args); oosBodyProjectie.uitgevoerd(S,args[0]); return uit; } catch(fout) { if(S) oosBodyProjectie.mislukt(S); throw fout; } };\n';
+}
+
 /** Aansluiting voor de synchrone editorroute van de vastgezette engine. */
 export function tekstengineCompatibiliteit(): Plugin {
   return {
@@ -228,6 +241,8 @@ export function tekstengineCompatibiliteit(): Plugin {
     enforce: "pre",
     buildStart() { controleerNootKern(); },
     resolveId(id) {
+      if (id === "openaec-tekst-bodyprojectie")
+        return fileURLToPath(new URL("../src/tekst/gedeeld/bodyProjectie.ts", import.meta.url));
       if (id === "openaec-tekst-bewaarprojectie")
         return fileURLToPath(new URL("../src/tekst/gedeeld/bewaarProjectie.ts", import.meta.url));
       if (id === "openaec-tekst-nootkern")
@@ -244,6 +259,8 @@ export function tekstengineCompatibiliteit(): Plugin {
         return fileURLToPath(new URL("../src/tekst/tabel/klik.ts", import.meta.url));
     },
     transform(bron, id) {
+      if (/\/@betteroffice\/docx\/dist\/yrs\/docxWorker\.mjs(?:\?.*)?$/.test(id))
+        return { code: herstelBodySyncProjectie(bron), map: null };
       if (/\/@betteroffice\/docx\/dist\/chunk-EOFVNRML\.mjs(?:\?.*)?$/.test(id))
         return { code: herstelTabelPaginaVakken(bron), map: null };
       if (/\/@betteroffice\/docx\/dist\/utils\/index\.mjs(?:\?.*)?$/.test(id))
