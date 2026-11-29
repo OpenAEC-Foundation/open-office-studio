@@ -1,0 +1,653 @@
+{
+  "datum": "2026-11-29",
+  "basis_commit": "1a44da370357f4c3fd62303657c6f986446daf16",
+  "onderwerp": "Concrete DOM-opbouw in de idle-fallbackwachtrij, geen productwijziging",
+  "native": [
+    {
+      "naam": "controle",
+      "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+      "geslaagd": true,
+      "wrappers_hersteld": true
+    },
+    {
+      "naam": "dom",
+      "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+      "geslaagd": true,
+      "wrappers_hersteld": true
+    },
+    {
+      "naam": "pagina-inhoud",
+      "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+      "geslaagd": true,
+      "wrappers_hersteld": true
+    }
+  ],
+  "variant": "Bewaarde normale Linux-binary zonder journaalfeature, echte schema2-aanvragen. Geen nieuwe binary/frontend, installer of geïnstalleerde koppeling.",
+  "methode": "Drie opeenvolgende eigen native scenario’s met eigen Xvfb/XDG/dbus en bronkopieën. Controle zonder extra callback-/DOM-waarnemer, gerichte DOM-waarnemer en herhaling met pagina-JSON-monsters buiten de toetsgrens. Bestaande invoer-/worker-/bronwaarnemers blijven aanwezig. Oorspronkelijke worker-module-identiteit en berichtbytes/transfers behouden. Alleen bestaande prototypefuncties/setters omhuld; originele resultaten/argumenten doorgegeven en descriptors hersteld.",
+  "bevinding": {
+    "wachtrij": "21 callbacks in _Q, samen circa500ms met waarnemer.8 zware callbacks van54–74ms, samen492ms. Elke zwarecallback vervangt de canvas-page-mirror van pagina58 of59, nulgebaseerd, na elk van4 fysieke toetsen aan documenteinde.",
+    "dom": "Per zwarecallback1499 createElement,1400 createTextNode en2774 textContent-setters. Cumulatief72268 geschreven textContent-tekens; geen unieke bronlengte. Tellingen zijn JavaScript-aanroepen, niet alle interne browsernodes of afzonderlijke CPUtijd.",
+    "bron": "Werkelijke bundel en geïnstalleerde SDK: fallback bouwt eerst de pagina-DOM en stript die daarna. Aangrenzende tekstknopen worden stapsgewijs samengevoegd.8ms coöperatief wachtrijbudget controleert pas na de eerste volledige work()-taak en preëmpt die taak niet.",
+    "paginas": "Voor en na iedere toets,5 monsters: complete JSON-pagina-inhoud en topniveau-veldlijsten van58/59 exact gelijk. Pagina64 heeft5 verschillende hashes, dus de lezing volgt werkelijk veranderende inhoud. Geen topniveau niet-enumerabele velden gezien in deze monsters; geen bewijs van gelijke externe frame-/anker-/reserverings-/sessiecontext.",
+    "geen_brede_snelheidsclaim": "Alle8 zwarecallbacks buiten de geobserveerde eerste-toetshandler→twee-rAF-vensters.492ms is geen aangetoonde invoerwinst of verklaring van de huidige invoerwachttijd; keyboardwachttijd vóór de handler niet apart gekalibreerd. Registratie-/DOM-wrappers en pagina-JSON-monsters voegen meetlast toe."
+  },
+  "analyse": {
+    "rondes": {
+      "controle": {
+        "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+        "keyup_tot_twee_raf_ms": [
+          1021,
+          494,
+          538,
+          457
+        ],
+        "bronexact": true
+      },
+      "dom": {
+        "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+        "keyup_tot_twee_raf_ms": [
+          1037,
+          591.9999999999964,
+          473.00000000000364,
+          427
+        ],
+        "bronexact": true
+      },
+      "pagina-inhoud": {
+        "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+        "keyup_tot_twee_raf_ms": [
+          860,
+          478.00000000000364,
+          472,
+          418
+        ],
+        "bronexact": true
+      }
+    },
+    "gemeten_wachtrij": {
+      "wachtrij": {
+        "aantal": 21,
+        "totaal_ms": 500.0000000000073,
+        "max_ms": 74
+      },
+      "overig": {
+        "aantal": 302,
+        "totaal_ms": 52.999999999992724,
+        "max_ms": 10
+      }
+    },
+    "zware_callbacks": [
+      {
+        "id": 105,
+        "naam": "setTimeout",
+        "begin": 23308,
+        "periode": 50,
+        "idle_wachtrij": true,
+        "stack": "@\ntPe@tauri://localhost/assets/index-DLbw-lZd.js:289:49177\n_Q@tauri://localhost/assets/index-DLbw-lZd.js:289:50089\naPe@tauri://localhost/assets/index-DLbw-lZd.js:289:50430\nQ_@tauri://localhost/assets/index-DLbw-lZd.js:289:50927\nMp@tauri://localhost/assets/index-DLbw-lZd.js:9:97259\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120860\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120881\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:121848\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:121610\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120881\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120906\nh1@tauri://localhost/assets/index-DLbw-lZd.js:9:135931",
+        "tellingen": {
+          "createElement": 1499,
+          "tag:div": 73,
+          "appendChild": 1454,
+          "tag:span": 1426,
+          "textContent": 2774,
+          "textContent:tekens": 72268,
+          "insertBefore": 44,
+          "createTextNode": 1400,
+          "teksttekens": 1412,
+          "replaceChildren": 1
+        },
+        "lang": [],
+        "vervangingen": [
+          {
+            "tijd": 23381,
+            "doel": {
+              "tag": "DIV",
+              "klasse": "canvas-page-mirror",
+              "pagina": "58"
+            },
+            "kinderen": [
+              {
+                "tag": "DIV",
+                "klasse": "layout-page layout-page-mirror",
+                "pagina": "58"
+              }
+            ]
+          }
+        ],
+        "eind": 23382,
+        "duur": 74,
+        "overlap_invoer_handler_tot_twee_raf_ms": 0
+      },
+      {
+        "id": 107,
+        "naam": "setTimeout",
+        "begin": 23385,
+        "periode": 0,
+        "idle_wachtrij": true,
+        "stack": "@\ntPe@tauri://localhost/assets/index-DLbw-lZd.js:289:49177\n_Q@tauri://localhost/assets/index-DLbw-lZd.js:289:50089\n@tauri://localhost/assets/index-DLbw-lZd.js:289:50270\ns@tauri://localhost/assets/index-DLbw-lZd.js:289:49090\n@",
+        "tellingen": {
+          "createElement": 1499,
+          "tag:div": 73,
+          "appendChild": 1454,
+          "tag:span": 1426,
+          "textContent": 2774,
+          "textContent:tekens": 72268,
+          "insertBefore": 44,
+          "createTextNode": 1400,
+          "teksttekens": 1412,
+          "replaceChildren": 1
+        },
+        "lang": [],
+        "vervangingen": [
+          {
+            "tijd": 23445,
+            "doel": {
+              "tag": "DIV",
+              "klasse": "canvas-page-mirror",
+              "pagina": "59"
+            },
+            "kinderen": [
+              {
+                "tag": "DIV",
+                "klasse": "layout-page layout-page-mirror",
+                "pagina": "59"
+              }
+            ]
+          }
+        ],
+        "eind": 23445,
+        "duur": 60,
+        "overlap_invoer_handler_tot_twee_raf_ms": 0
+      },
+      {
+        "id": 171,
+        "naam": "setTimeout",
+        "begin": 24329,
+        "periode": 50,
+        "idle_wachtrij": true,
+        "stack": "@\ntPe@tauri://localhost/assets/index-DLbw-lZd.js:289:49177\n_Q@tauri://localhost/assets/index-DLbw-lZd.js:289:50089\naPe@tauri://localhost/assets/index-DLbw-lZd.js:289:50430\nQ_@tauri://localhost/assets/index-DLbw-lZd.js:289:50927\nMp@tauri://localhost/assets/index-DLbw-lZd.js:9:97259\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120860\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120881\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:121848\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:121610\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120881\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120906\nh1@tauri://localhost/assets/index-DLbw-lZd.js:9:135931",
+        "tellingen": {
+          "createElement": 1499,
+          "tag:div": 73,
+          "appendChild": 1454,
+          "tag:span": 1426,
+          "textContent": 2774,
+          "textContent:tekens": 72268,
+          "insertBefore": 44,
+          "createTextNode": 1400,
+          "teksttekens": 1412,
+          "replaceChildren": 1
+        },
+        "lang": [],
+        "vervangingen": [
+          {
+            "tijd": 24382,
+            "doel": {
+              "tag": "DIV",
+              "klasse": "canvas-page-mirror",
+              "pagina": "58"
+            },
+            "kinderen": [
+              {
+                "tag": "DIV",
+                "klasse": "layout-page layout-page-mirror",
+                "pagina": "58"
+              }
+            ]
+          }
+        ],
+        "eind": 24383,
+        "duur": 54,
+        "overlap_invoer_handler_tot_twee_raf_ms": 0
+      },
+      {
+        "id": 174,
+        "naam": "setTimeout",
+        "begin": 24420,
+        "periode": 0,
+        "idle_wachtrij": true,
+        "stack": "@\ntPe@tauri://localhost/assets/index-DLbw-lZd.js:289:49177\n_Q@tauri://localhost/assets/index-DLbw-lZd.js:289:50089\n@tauri://localhost/assets/index-DLbw-lZd.js:289:50270\ns@tauri://localhost/assets/index-DLbw-lZd.js:289:49090\n@",
+        "tellingen": {
+          "createElement": 1499,
+          "tag:div": 73,
+          "appendChild": 1454,
+          "tag:span": 1426,
+          "textContent": 2774,
+          "textContent:tekens": 72268,
+          "insertBefore": 44,
+          "createTextNode": 1400,
+          "teksttekens": 1412,
+          "replaceChildren": 1
+        },
+        "lang": [],
+        "vervangingen": [
+          {
+            "tijd": 24476,
+            "doel": {
+              "tag": "DIV",
+              "klasse": "canvas-page-mirror",
+              "pagina": "59"
+            },
+            "kinderen": [
+              {
+                "tag": "DIV",
+                "klasse": "layout-page layout-page-mirror",
+                "pagina": "59"
+              }
+            ]
+          }
+        ],
+        "eind": 24476,
+        "duur": 56,
+        "overlap_invoer_handler_tot_twee_raf_ms": 0
+      },
+      {
+        "id": 221,
+        "naam": "setTimeout",
+        "begin": 25281,
+        "periode": 50,
+        "idle_wachtrij": true,
+        "stack": "@\ntPe@tauri://localhost/assets/index-DLbw-lZd.js:289:49177\n_Q@tauri://localhost/assets/index-DLbw-lZd.js:289:50089\naPe@tauri://localhost/assets/index-DLbw-lZd.js:289:50430\nQ_@tauri://localhost/assets/index-DLbw-lZd.js:289:50927\nMp@tauri://localhost/assets/index-DLbw-lZd.js:9:97259\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120860\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120881\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:121848\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:121610\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120881\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120906\nh1@tauri://localhost/assets/index-DLbw-lZd.js:9:135931",
+        "tellingen": {
+          "createElement": 1499,
+          "tag:div": 73,
+          "appendChild": 1454,
+          "tag:span": 1426,
+          "textContent": 2774,
+          "textContent:tekens": 72268,
+          "insertBefore": 44,
+          "createTextNode": 1400,
+          "teksttekens": 1412,
+          "replaceChildren": 1
+        },
+        "lang": [],
+        "vervangingen": [
+          {
+            "tijd": 25342.000000000004,
+            "doel": {
+              "tag": "DIV",
+              "klasse": "canvas-page-mirror",
+              "pagina": "58"
+            },
+            "kinderen": [
+              {
+                "tag": "DIV",
+                "klasse": "layout-page layout-page-mirror",
+                "pagina": "58"
+              }
+            ]
+          }
+        ],
+        "eind": 25342.000000000004,
+        "duur": 61.00000000000364,
+        "overlap_invoer_handler_tot_twee_raf_ms": 0
+      },
+      {
+        "id": 224,
+        "naam": "setTimeout",
+        "begin": 25359,
+        "periode": 0,
+        "idle_wachtrij": true,
+        "stack": "@\ntPe@tauri://localhost/assets/index-DLbw-lZd.js:289:49177\n_Q@tauri://localhost/assets/index-DLbw-lZd.js:289:50089\n@tauri://localhost/assets/index-DLbw-lZd.js:289:50270\ns@tauri://localhost/assets/index-DLbw-lZd.js:289:49090\n@",
+        "tellingen": {
+          "createElement": 1499,
+          "tag:div": 73,
+          "appendChild": 1454,
+          "tag:span": 1426,
+          "textContent": 2774,
+          "textContent:tekens": 72268,
+          "insertBefore": 44,
+          "createTextNode": 1400,
+          "teksttekens": 1412,
+          "replaceChildren": 1
+        },
+        "lang": [],
+        "vervangingen": [
+          {
+            "tijd": 25422,
+            "doel": {
+              "tag": "DIV",
+              "klasse": "canvas-page-mirror",
+              "pagina": "59"
+            },
+            "kinderen": [
+              {
+                "tag": "DIV",
+                "klasse": "layout-page layout-page-mirror",
+                "pagina": "59"
+              }
+            ]
+          }
+        ],
+        "eind": 25422,
+        "duur": 63,
+        "overlap_invoer_handler_tot_twee_raf_ms": 0
+      },
+      {
+        "id": 294,
+        "naam": "setTimeout",
+        "begin": 26393,
+        "periode": 50,
+        "idle_wachtrij": true,
+        "stack": "@\ntPe@tauri://localhost/assets/index-DLbw-lZd.js:289:49177\n_Q@tauri://localhost/assets/index-DLbw-lZd.js:289:50089\naPe@tauri://localhost/assets/index-DLbw-lZd.js:289:50430\nQ_@tauri://localhost/assets/index-DLbw-lZd.js:289:50927\nMp@tauri://localhost/assets/index-DLbw-lZd.js:9:97259\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120860\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120881\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:121848\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:121610\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120881\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120840\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:122093\npo@tauri://localhost/assets/index-DLbw-lZd.js:9:120633\nmM@tauri://localhost/assets/index-DLbw-lZd.js:9:120906\nh1@tauri://localhost/assets/index-DLbw-lZd.js:9:135931",
+        "tellingen": {
+          "createElement": 1499,
+          "tag:div": 73,
+          "appendChild": 1454,
+          "tag:span": 1426,
+          "textContent": 2774,
+          "textContent:tekens": 72268,
+          "insertBefore": 44,
+          "createTextNode": 1400,
+          "teksttekens": 1412,
+          "replaceChildren": 1
+        },
+        "lang": [],
+        "vervangingen": [
+          {
+            "tijd": 26457,
+            "doel": {
+              "tag": "DIV",
+              "klasse": "canvas-page-mirror",
+              "pagina": "58"
+            },
+            "kinderen": [
+              {
+                "tag": "DIV",
+                "klasse": "layout-page layout-page-mirror",
+                "pagina": "58"
+              }
+            ]
+          }
+        ],
+        "eind": 26457,
+        "duur": 64,
+        "overlap_invoer_handler_tot_twee_raf_ms": 0
+      },
+      {
+        "id": 297,
+        "naam": "setTimeout",
+        "begin": 26473,
+        "periode": 0,
+        "idle_wachtrij": true,
+        "stack": "@\ntPe@tauri://localhost/assets/index-DLbw-lZd.js:289:49177\n_Q@tauri://localhost/assets/index-DLbw-lZd.js:289:50089\n@tauri://localhost/assets/index-DLbw-lZd.js:289:50270\ns@tauri://localhost/assets/index-DLbw-lZd.js:289:49090\n@",
+        "tellingen": {
+          "createElement": 1499,
+          "tag:div": 73,
+          "appendChild": 1454,
+          "tag:span": 1426,
+          "textContent": 2774,
+          "textContent:tekens": 72268,
+          "insertBefore": 44,
+          "createTextNode": 1400,
+          "teksttekens": 1412,
+          "replaceChildren": 1
+        },
+        "lang": [],
+        "vervangingen": [
+          {
+            "tijd": 26533,
+            "doel": {
+              "tag": "DIV",
+              "klasse": "canvas-page-mirror",
+              "pagina": "59"
+            },
+            "kinderen": [
+              {
+                "tag": "DIV",
+                "klasse": "layout-page layout-page-mirror",
+                "pagina": "59"
+              }
+            ]
+          }
+        ],
+        "eind": 26533,
+        "duur": 60,
+        "overlap_invoer_handler_tot_twee_raf_ms": 0
+      }
+    ],
+    "zware_callbacks_ms": 492.00000000000364,
+    "elementen_per_zware_callback": 1499,
+    "tekstknopen_per_zware_callback": 1400,
+    "charakterdata_schrijfacties_per_zware_callback": 2774,
+    "som_geschreven_textContent_tekens_per_zware_callback": 72268,
+    "page_json_monsters": {
+      "58": {
+        "sha256_per_monster": [
+          "cabfadec4ebc828a77da8a666811ff61ada62812bc3992cf4edb715a8655023a",
+          "cabfadec4ebc828a77da8a666811ff61ada62812bc3992cf4edb715a8655023a",
+          "cabfadec4ebc828a77da8a666811ff61ada62812bc3992cf4edb715a8655023a",
+          "cabfadec4ebc828a77da8a666811ff61ada62812bc3992cf4edb715a8655023a",
+          "cabfadec4ebc828a77da8a666811ff61ada62812bc3992cf4edb715a8655023a"
+        ],
+        "topniveau_velden": [
+          {
+            "naam": "pageIndex",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "number"
+          },
+          {
+            "naam": "width",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "number"
+          },
+          {
+            "naam": "height",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "number"
+          },
+          {
+            "naam": "contentBounds",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "object"
+          },
+          {
+            "naam": "columnBounds",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "object"
+          },
+          {
+            "naam": "sectionId",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "string"
+          },
+          {
+            "naam": "sectionIndex",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "number"
+          },
+          {
+            "naam": "sectionPageIndex",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "number"
+          },
+          {
+            "naam": "primitives",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "object"
+          }
+        ],
+        "json_data_en_topniveau_veldlijst_gelijk": true
+      },
+      "59": {
+        "sha256_per_monster": [
+          "a31f5d7405ac8aa2c69c8cfe869db456e2ab7de9cafd861e17f31b565f2b8797",
+          "a31f5d7405ac8aa2c69c8cfe869db456e2ab7de9cafd861e17f31b565f2b8797",
+          "a31f5d7405ac8aa2c69c8cfe869db456e2ab7de9cafd861e17f31b565f2b8797",
+          "a31f5d7405ac8aa2c69c8cfe869db456e2ab7de9cafd861e17f31b565f2b8797",
+          "a31f5d7405ac8aa2c69c8cfe869db456e2ab7de9cafd861e17f31b565f2b8797"
+        ],
+        "topniveau_velden": [
+          {
+            "naam": "pageIndex",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "number"
+          },
+          {
+            "naam": "width",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "number"
+          },
+          {
+            "naam": "height",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "number"
+          },
+          {
+            "naam": "contentBounds",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "object"
+          },
+          {
+            "naam": "columnBounds",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "object"
+          },
+          {
+            "naam": "sectionId",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "string"
+          },
+          {
+            "naam": "sectionIndex",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "number"
+          },
+          {
+            "naam": "sectionPageIndex",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "number"
+          },
+          {
+            "naam": "primitives",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "object"
+          }
+        ],
+        "json_data_en_topniveau_veldlijst_gelijk": true
+      },
+      "64": {
+        "sha256_per_monster": [
+          "a7f5fc52e6888dbb8959615a7fcaa6f36b70724b110b46afbf6fde7aa0e563cc",
+          "838252566574bf8c447f2ab4f903165ed7d1fcff6dec27d28e8f3ef446bf02b5",
+          "c2f10bea36f4a27eba3633a34b195dbc43724b4359c233ccb84bc255c7b255d9",
+          "da3439fd623e3db5a8d4a228dc3eee76d3dfbca309496af811f5cefeb21c8949",
+          "b9e0bb9b18a4346351d8830aea3ec539b6b7dc61e825e85784b081d49825884a"
+        ],
+        "topniveau_velden": [
+          {
+            "naam": "pageIndex",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "number"
+          },
+          {
+            "naam": "width",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "number"
+          },
+          {
+            "naam": "height",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "number"
+          },
+          {
+            "naam": "contentBounds",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "object"
+          },
+          {
+            "naam": "columnBounds",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "object"
+          },
+          {
+            "naam": "sectionId",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "string"
+          },
+          {
+            "naam": "sectionIndex",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "number"
+          },
+          {
+            "naam": "sectionPageIndex",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "number"
+          },
+          {
+            "naam": "primitives",
+            "symbool": false,
+            "enumerable": true,
+            "soort": "object"
+          }
+        ],
+        "json_data_en_topniveau_veldlijst_gelijk": false
+      }
+    },
+    "golflijnen_drie_eindstanden_exact": true,
+    "grens": "Alle8 zwarecallbacks buiten geobserveerde eerste-toetshandler→twee-rAF-vensters. Geen bewijs dat492ms van de huidige invoerlatentie hiermee verklaard of bespaard wordt; eventuele keyboardwachttijd vóór de handler niet apart gekalibreerd. Callbackduur inclusief DOM-waarnemer; tellingen alleen JavaScript-aanroepen, niet alle interne browsernodes/CPU. Som textContent-tekens is cumulatief, geen unieke bronlengte. Paginasampling buiten de toetsgrens; JSON geen bewijs van gelijkheid van externe frame-/anker-/reserverings-/sessiecontext."
+  },
+  "sdk_contract": {
+    "bestand": "node_modules/@betteroffice/docx-react/dist/index.d.mts",
+    "regel": 1467,
+    "duiding": "pageMirror full biedt on-page posities. text bewaart leesbare tekst/links/tabellen maar mist on-page posities voor ondersteunende technologie en elementen voor plugin-DOM-rangequeries. Geen modus in product gewijzigd."
+  },
+  "functioneel": {
+    "rondes": 3,
+    "pakketten": "Fysieke4 toetsen, selectie/vervangen, Return/ALINEA, vet, bronexact Undo/Redo/Undo, gewone Save. Onafhankelijke ZIP/XML bevestigt volledige body+mnop,128 tabellen exact en styles/settings bytegelijk.",
+    "renderstanden": 42,
+    "rendergrens": "Alleen gemeenschappelijk opgebouwde tekst-/glyphpagina’s inclusief documenteinde. Geen volledige65pagina-/border-/media-/selectieoverlay-/pixelacceptatie.",
+    "golflijnen": "Drie uiteindelijke standen hebben exact dezelfde drie golflijnrechthoeken.",
+    "visueel": "pagina-inhoud/golflijnen.png bekeken: normale slottekst metmnop en rode golflijnen zichtbaar; geen volledige UI-/toegankelijkheidsacceptatie."
+  },
+  "behoud": {
+    "desktopreferenties_exact": 78,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false
+  },
+  "niet_gedaan": [
+    "Geen productbron of pageMirror-modus gewijzigd; geen volledige testsuite/TypeScript/frontend/native build herhaald.",
+    "Geen nieuwe journaalfeaturevariant/schema3, andere platforms/edities/installers/hosted/CI.",
+    "Geen nieuwe cel-/A→B→A-/sleep-/stijlbewerk-/IME-/groteplak-/langelevensduuracceptatie.",
+    "Normale frontend mist oude herstelmarker; geen herstelvrije-invoeracceptatie.",
+    "Geen issue/migratiegebied gesloten; ernstige Writer-lag en algemene stabiliteit blijven open."
+  ],
+  "vervolg": "Eerst fontrequest-/sync-/antwoordpublicatiewachttijd binnen de invoergrens verder scheiden tussen worker en hoofdthread. Daarnaast alleen een gerichte hergebruik-/batchbouwproef voor bewezen ongewijzigde fallbackpagina’s, met behoud van a11y-/pluginposities, links, tabellen, inhoudsbesturing, focus en bronwissels. pageMirror=text is geen gratis vervanging: mist volgens SDK-contract on-page posities en plugin-DOM-range-elementen. Database blijft laatst.",
+  "archief": {
+    "bestand": "2026-11-29-writer-idle-dom.tar.gz",
+    "sha256": "267c24e20bbd1ef4484e70169227e94a1d807d3fecbac301865359b78f2d7fc7",
+    "bestanden": 69,
+    "manifest_sha256": "dfefce175b9580d0afe01a832cfc46a0951936b72ae378040280ba04debf19e4",
+    "alle_bestanden_teruggelezen_en_sha_exact": true,
+    "uitgesloten": "ELF/Wasm-binaries en volledige dist; relevante bundel-JS, bronnen, scripts, logs, rapporten, pagina-JSON en beelden wel opgenomen."
+  }
+}
