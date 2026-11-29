@@ -132,6 +132,7 @@ interface SegmentCache {
   sessie: YrsSession;
   versie: string;
   lengtes: Map<string, Map<string, number>>;
+  eenheden: Map<string, Map<string, number>>;
   gelezen: Set<string>;
   per: Map<string, Segment[]>;
 }
@@ -594,8 +595,18 @@ export class SpellingSessie {
   /** Alleen binnen één synchrone leesbewerking gebruiken; er wordt niet bewerkt. */
   offsetLezer() {
     const context = this.segmentenContext();
-    if (!context) return this.rauw.bind(this);
-    return (alinea: Alinea, offset: number, eind = false) => this.rauwInContext(alinea, offset, eind, context);
+    const rauw = context
+      ? (alinea: Alinea, offset: number, eind = false) => this.rauwInContext(alinea, offset, eind, context)
+      : this.rauw.bind(this);
+    return Object.assign(rauw, {
+      // De volledige ruwe alinea omvat ook verwijderingen en een tabelanker.
+      // Dit is een ruime grens: buiten beeld kunnen de woordoffsets niet liggen.
+      grenzen: (alinea: Alinea): readonly [number, number] | null => {
+        if (!context) return null;
+        const lengte = this.alinealengtes(alinea.story, context)?.get(alinea.paraId);
+        return lengte === undefined ? null : [0, lengte];
+      },
+    });
   }
 
   private rauwInContext(alinea: Alinea, offset: number, eind: boolean, context: SegmentCache | null): number {
@@ -609,11 +620,43 @@ export class SpellingSessie {
     try {
       const versie = String(sessie.version());
       if (this.segmentCache?.sessie !== sessie || this.segmentCache.versie !== versie)
-        this.segmentCache = { sessie, versie, lengtes: new Map(), gelezen: new Set(), per: new Map() };
+        this.segmentCache = { sessie, versie, lengtes: new Map(), eenheden: new Map(), gelezen: new Set(), per: new Map() };
       return this.segmentCache;
     } catch {
       return null;
     }
+  }
+
+  /** Ruwe alinealengtes en eenheidsindices, eenmaal per sessieversie/verhaal. */
+  private alinealengtes(story: string, cache: SegmentCache) {
+    const sessie = cache.sessie;
+    let lengtes = cache.lengtes.get(story);
+    if (!lengtes) {
+      try {
+        lengtes = new Map();
+        const dubbel = new Set<string>(), eenheden = new Map<string, number>();
+        let eenheid = 0;
+        // De Rust-kern leest deze compacte index in één verhaaldoorloop.
+        // Geen volledige alinea-opzoeking voor iedere woord- en alineagrens.
+        for (const p of sessie.paragraphSpans(story)) {
+          if (lengtes.has(p.paraId) || dubbel.has(p.paraId)) {
+            lengtes.delete(p.paraId);
+            dubbel.add(p.paraId);
+            eenheden.delete(p.paraId);
+          } else if (Number.isSafeInteger(p.length) && p.length >= 0) {
+            lengtes.set(p.paraId, p.length);
+            eenheden.set(p.paraId, eenheid);
+          }
+          eenheid++;
+        }
+        cache.lengtes.set(story, lengtes);
+        cache.eenheden.set(story, eenheden);
+      } catch {
+        // Een nog onbeschikbare index verandert de oorspronkelijke route niet.
+        lengtes = undefined;
+      }
+    }
+    return lengtes;
   }
 
   /**
@@ -624,25 +667,7 @@ export class SpellingSessie {
     if (!cache) return null;
     const sessie = cache.sessie;
     try {
-      let lengtes = cache.lengtes.get(story);
-      if (!lengtes) {
-        try {
-          lengtes = new Map();
-          const dubbel = new Set<string>();
-          // De Rust-kern leest deze compacte index in één verhaaldoorloop.
-          // Geen volledige alinea-opzoeking voor iedere woord- en alineagrens.
-          for (const p of sessie.paragraphSpans(story)) {
-            if (lengtes.has(p.paraId) || dubbel.has(p.paraId)) {
-              lengtes.delete(p.paraId);
-              dubbel.add(p.paraId);
-            } else if (Number.isSafeInteger(p.length) && p.length >= 0) lengtes.set(p.paraId, p.length);
-          }
-          cache.lengtes.set(story, lengtes);
-        } catch {
-          // Een nog onbeschikbare index verandert de oorspronkelijke route niet.
-          lengtes = undefined;
-        }
-      }
+      const lengtes = this.alinealengtes(story, cache);
       let rauweLengte = lengtes?.get(paraId);
       if (rauweLengte === undefined) {
         const span = sessie.locateParagraph(story, paraId);
@@ -650,8 +675,28 @@ export class SpellingSessie {
       }
       if (rauweLengte === lengte) return null;
       const sleutel = `${story}\u0000${paraId}`;
+      if (cache.per.has(sleutel)) return cache.per.get(sleutel)!;
       if (!cache.gelezen.has(story)) {
-        // Eén keer per versie en verhaal: alle alinea's van het verhaal opdelen.
+        const eenheid = cache.eenheden.get(story)?.get(paraId);
+        // Lees alleen deze alinea, inclusief een eventueel voorafgaand tabelanker.
+        // De compacte index en het antwoord moeten bij dezelfde bronversie horen.
+        if (eenheid !== undefined && typeof sessie.storySegmentUnits === "function") {
+          try {
+            if (sessie.version() === cache.versie) {
+              const antwoord = sessie.storySegmentUnits(story, [eenheid]);
+              const delen = antwoord[0], einde = delen?.at(-1);
+              if (antwoord.length === 1 && einde?.kind === "pilcrow" && einde.paraId === paraId
+                && delen.slice(0, -1).every(d => d.kind !== "pilcrow")
+                && delen.slice(0, -1).reduce((n, d) => n + segmentLengte(d), 0) === rauweLengte
+                && sessie.version() === cache.versie) {
+                const uit = delen.slice(0, -1);
+                cache.per.set(sleutel, uit);
+                return uit;
+              }
+            }
+          } catch { /* Onzekere of onbeschikbare alinealezing: oorspronkelijke route. */ }
+        }
+        // Terugval: één keer per versie/verhaal alle alinea's opdelen.
         let huidig: Segment[] = [];
         for (const d of sessie.storySegments(story) as Segment[]) {
           if (d.kind === "pilcrow") {

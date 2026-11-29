@@ -1,0 +1,467 @@
+{
+  "datum": "2026-11-29",
+  "onderwerp": "Spelling-offsets: eerst ruime zichtbare alineagrenzen, daarna begrensde segmenten",
+  "basis_commit": "e286b903",
+  "productwijziging": {
+    "bestanden": [
+      "src/spelling/tekst/sessie.ts",
+      "src/spelling/tekst/bereik.ts",
+      "src/spelling/tekst/segment-cache.test.ts"
+    ],
+    "werking": "Compacte paragraphSpans-index bewaart naast ruwe lengtes de eenheidsindex. De overlay begrenst alinea’s met de volledige ruwe lengte, inclusief verwijderingen en tabelanker. Alleen benodigde precieze woord-/cursoroffsets lezen storySegmentUnits voor één alinea. Antwoord moet precies één eenheid met de juiste afsluitende paraId, geen interne pilcrow, juiste totale ruwe lengte en dezelfde versie vóór/na de lezing hebben. Ontbrekende API/index, dubbele ids, fouten, onzekere antwoorden of versiewissel behouden de volledige verhaalroute. Bestaande cache blijft gebonden aan sessie en versie.",
+    "zichtbaarheid": "Ruwe begin/eind zijn een ruime grens; onbeschikbare geometrie behoudt de woordroute. Het volledige foutenoverzicht blijft bestaan. Alleen de overlay beperkt welke precieze offsets nodig zijn.",
+    "worker": "Geen workerwijziging in deze patch; werkelijke worker-JS bytegelijk aan de vorige normale binary."
+  },
+  "tests": {
+    "gericht": "Eerste segment-/cursorreeks27 groen; na zichtbaarheidbegrenzing97 spellingtests in10 bestanden groen.",
+    "echte_sdk": "Unicode, bijgehouden verwijderingen, tabelanker/lege alinea en celverhalen; alle begin/eind-offsets vergeleken met de oorspronkelijke volledige segmentroute, ook na echte invoer/Undo/Redo. Geen volledige storySegments-aanroep door de nieuwe echte offsetroute.",
+    "guards": "500 verborgen/zichtbare alinea’s met tabelankers: precies de zichtbare eenheid gelezen; daarnaast sessie/versie, foutieve id/lengte, twee/lege antwoorden, interne alineagrens, leesfout en versiewissel getoetst.",
+    "volledige_suite": "2439 geslaagd,4 overgeslagen;235 bestanden groen,1 overgeslagen. Definitieve bron vastgezet tijdens deze run.",
+    "typescript_frontend": [
+      {
+        "naam": "typescript",
+        "code": 0,
+        "seconden": 59.961451065028086,
+        "opdracht": [
+          "/home/aia01/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ]
+      },
+      {
+        "naam": "frontend",
+        "code": 0,
+        "seconden": 37.99201060482301,
+        "opdracht": [
+          "/home/aia01/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+          "node_modules/vite/bin/vite.js",
+          "build",
+          "--outDir",
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/spelling-alineasegmenten/dist-normaal"
+        ]
+      }
+    ],
+    "afgekeurde_tussenrun": "De eerste volledige run overlapte de interne API-aanpassing en gaf8 fouten rond rauw.grenzen is not a function. Niet gebruikt voor acceptatie; ruwe log behouden. Daarna de definitieve bron opnieuw volledig groen getest."
+  },
+  "bouw": {
+    "native": {
+      "code": 0,
+      "seconden": 325.6609632759355,
+      "opdracht": [
+        "cargo",
+        "build",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "--release",
+        "--locked",
+        "--offline",
+        "--features",
+        "tauri/custom-protocol"
+      ],
+      "programma_sha256": "318267b1ecfcfc19961fc8f5bc13ed1d552ddb7df85fe42bf5c9e8a957184f4b"
+    },
+    "bundel": {
+      "hoofd_editor_worker": {
+        "index-Bg65XyJZ.js": {
+          "sha256": "943e8b28bf9910c219cb7c3399df2f80c11dd7daf09a27827e7deb743d064609",
+          "in_ELF_exact": true
+        },
+        "chunk-Q7OC7M5Q-hSWNb2B7.js": {
+          "sha256": "cdbc4e8e33c45204c6a081ff6121dde4c6b6ec7a03fde8b70877fee26a9fee36",
+          "in_ELF_exact": true
+        },
+        "editors-BUUSCBCn.js": {
+          "sha256": "2b17417cf8b2730d789660d077a86e67c0ee5af2dd51b06c75457df244b85c8a",
+          "in_ELF_exact": true
+        }
+      },
+      "normale_bundel_zonder_meetteller": true,
+      "vendor_wasm_exact": true
+    },
+    "omgeving": {
+      "platform": "Linux 7.0.0-38-generic x86_64 GNU/Linux",
+      "rust": "rustc 1.98.1 (48a229cea 2026-09-01)\nbinary: rustc\ncommit-hash: 48a229ceaefd4985c50990b14116b6d856af0985\ncommit-date: 2026-09-01\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.1\nLLVM version: 22.1.8",
+      "node": "v24.22.3"
+    },
+    "variant": "Uitsluitend normale Linux-release zonder writer-bronjournaal-feature; echte Rust-schema2-aanvragen. Geen experimentele teller in de normale bundel. Primaire hoofd/editor/worker-JS via Brotli-cache en werkelijke ELF exact gecontroleerd, vendor-Wasm gelijk.",
+    "bron_en_binaries": "Nieuwe binary alleen als eigen proefreferentie bewaard; geïnstalleerde koppeling/release niet gewijzigd. Oude normale binary2138f95f2a0273c7983b8436a0d0c7ca9bf9b4ed96ad4fbfb6ef71bdd8200c79 als controle, nieuwe hash in native.json."
+  },
+  "native_processen": [
+    {
+      "naam": "controle",
+      "programma_sha256": "2138f95f2a0273c7983b8436a0d0c7ca9bf9b4ed96ad4fbfb6ef71bdd8200c79",
+      "schema": 2,
+      "geslaagd": true
+    },
+    {
+      "naam": "selectie",
+      "programma_sha256": "318267b1ecfcfc19961fc8f5bc13ed1d552ddb7df85fe42bf5c9e8a957184f4b",
+      "schema": 2,
+      "geslaagd": true
+    },
+    {
+      "naam": "tabel-bronwissel",
+      "programma_sha256": "318267b1ecfcfc19961fc8f5bc13ed1d552ddb7df85fe42bf5c9e8a957184f4b",
+      "schema": 2,
+      "geslaagd": true
+    },
+    {
+      "naam": "selectie-herhaling",
+      "programma_sha256": "318267b1ecfcfc19961fc8f5bc13ed1d552ddb7df85fe42bf5c9e8a957184f4b",
+      "schema": 2,
+      "geslaagd": true
+    },
+    {
+      "naam": "controle-v2",
+      "programma_sha256": "2138f95f2a0273c7983b8436a0d0c7ca9bf9b4ed96ad4fbfb6ef71bdd8200c79",
+      "schema": 2,
+      "geslaagd": true
+    },
+    {
+      "naam": "selectie-v2",
+      "programma_sha256": "318267b1ecfcfc19961fc8f5bc13ed1d552ddb7df85fe42bf5c9e8a957184f4b",
+      "schema": 2,
+      "geslaagd": true
+    }
+  ],
+  "afwijkende_toolafsluitingen": {
+    "bron": "Geobserveerde uitvoer van de toolwachtprocessen en afzonderlijke nacontroles",
+    "native_na_bouw_tool_exit": 0,
+    "native_volgorde_v2_tool_exit": 143,
+    "nacontrole_tool_exit": 143,
+    "native_individueel": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "afzonderlijk_opnieuw_uitgevoerd": {
+      "controle-selectie.py": 0,
+      "controle-tabel.py": 0,
+      "analyse.py": 0,
+      "controle-golflijnen.py": 0,
+      "behoud.py": 0
+    },
+    "duiding": "Oorzaak van beide143-afsluitingen niet vastgesteld. Die toolwachtprocessen worden niet als foutloos afgesloten geclaimd. Hun individuele native-rapporten en herhaalde onafhankelijke nacontroles zijn afzonderlijk getoetst; geen productcrash uit de wachtprocesstatus afgeleid."
+  },
+  "functioneel": {
+    "opstelling": "Zes opeenvolgende verse eigen Xvfb/XDG/dbus-processen; twee oude normale controles en vier nieuwe normale rondes. Geen gelijktijdige build tijdens de invoer. Alleen eigen bronkopieën, echte worker/module-URL en ongewijzigde echte berichtbytes/transfers.",
+    "selectie_alinea_opmaak": "Vijf selectierondes met fysieke vervanging/Return/ALINEA/vet en bronexact Undo/Redo/Undo plus strengere volledige glyphgeometrie-gates.",
+    "rendervergelijkingen": 70,
+    "rendergrens": "Vijf ×14 standen exact tegen de eerdere oorspronkelijke native controle. Alleen gemeenschappelijk opgebouwde tekstpagina’s inclusief documenteinde; geen volledige65pagina-/border-/media-/selectieoverlay-/pixelacceptatie.",
+    "golflijnen": {
+      "referentie": "controle",
+      "golflijnen": [
+        {
+          "sleutel": "591CA43E:62:0",
+          "left": 688.678,
+          "top": 67695.043,
+          "width": 83.115,
+          "height": 3
+        },
+        {
+          "sleutel": "2671FBB5:62:0",
+          "left": 688.678,
+          "top": 68153.7,
+          "width": 83.115,
+          "height": 3
+        },
+        {
+          "sleutel": "60638A83:62:0",
+          "left": 688.678,
+          "top": 68767.043,
+          "width": 64.688,
+          "height": 3
+        }
+      ],
+      "vergelijkingen": {
+        "selectie": {
+          "aantal": 3,
+          "volledig_exact": true
+        },
+        "selectie-herhaling": {
+          "aantal": 3,
+          "volledig_exact": true
+        },
+        "controle-v2": {
+          "aantal": 3,
+          "volledig_exact": true
+        },
+        "selectie-v2": {
+          "aantal": 3,
+          "volledig_exact": true
+        }
+      }
+    },
+    "golflijngrens": "Vijf uiteindelijke standen, elk dezelfde drie rechthoeken op de opgenomen documenteindpagina’s. Geen alle woorden/alle pagina’s-/pixel-/alle tussenstandenacceptatie.",
+    "pakketten": "Vijf selectie-Saves onafhankelijk volledige body plusmnop,128 tabellen exact, styles/settings bytegelijk. Nieuwe tabel-/A→B→A-proef wijzigt uitsluitend tabel9/rij2/kolom1 met CEL; overige127 tabellen/cellen/structuur exact. B eigen tekst/nul tabellen, A/B na heropening bytegelijk aan opslagkopieën. Alleen precies de reeds aangetoonde twee administratieve _originalRunBoundaries-verschillen uitgezonderd van semantische heropeningscontrole.",
+    "celpositie": "Caret via echte SDK/Yrs-locatie, daarna fysieke invoer; geen fysieke celklik geclaimd."
+  },
+  "meting": {
+    "definitief": {
+      "rondes": {
+        "controle-v2": {
+          "programma_sha256": "2138f95f2a0273c7983b8436a0d0c7ca9bf9b4ed96ad4fbfb6ef71bdd8200c79",
+          "schema": 2,
+          "profiel": {
+            "paragraphSpans": {
+              "aantal": 88,
+              "totaal_ms": 37.99999999999636,
+              "max_ms": 9
+            },
+            "storySegmentUnits": {
+              "aantal": 7,
+              "totaal_ms": 5.000000000003638,
+              "max_ms": 1.000000000003638
+            },
+            "storySegments": {
+              "aantal": 773,
+              "totaal_ms": 211.99999999998545,
+              "max_ms": 37
+            }
+          },
+          "hele_verhaallezingen_spelling": 4,
+          "hele_spelling_ms": [
+            37,
+            34,
+            33.99999999999636,
+            32
+          ],
+          "gerichte_spelling_segmentlezingen": 0,
+          "gerichte_spelling_ms": 0,
+          "gerichte_segmentlezingen": 7,
+          "eenheden": [
+            [
+              896
+            ],
+            [
+              896
+            ],
+            [
+              896
+            ],
+            [
+              896
+            ],
+            [
+              896
+            ],
+            [
+              896
+            ],
+            [
+              896
+            ]
+          ],
+          "keyup_tot_twee_rAF_ms": [
+            1150,
+            620,
+            599,
+            529
+          ],
+          "poll_ms": [
+            8.999999999996362,
+            3.999999999996362,
+            6,
+            5.000000000003638
+          ],
+          "golflijnen": [
+            {
+              "sleutel": "591CA43E:62:0",
+              "left": 688.678,
+              "top": 67695.043,
+              "width": 83.115,
+              "height": 3
+            },
+            {
+              "sleutel": "2671FBB5:62:0",
+              "left": 688.678,
+              "top": 68153.7,
+              "width": 83.115,
+              "height": 3
+            },
+            {
+              "sleutel": "60638A83:62:0",
+              "left": 688.678,
+              "top": 68767.043,
+              "width": 64.688,
+              "height": 3
+            }
+          ]
+        },
+        "selectie-v2": {
+          "programma_sha256": "318267b1ecfcfc19961fc8f5bc13ed1d552ddb7df85fe42bf5c9e8a957184f4b",
+          "schema": 2,
+          "profiel": {
+            "paragraphSpans": {
+              "aantal": 88,
+              "totaal_ms": 46.00000000000364,
+              "max_ms": 11
+            },
+            "storySegmentUnits": {
+              "aantal": 17,
+              "totaal_ms": 9.000000000003638,
+              "max_ms": 1.000000000003638
+            },
+            "storySegments": {
+              "aantal": 769,
+              "totaal_ms": 69.99999999999636,
+              "max_ms": 32
+            }
+          },
+          "hele_verhaallezingen_spelling": 0,
+          "hele_spelling_ms": [],
+          "gerichte_spelling_segmentlezingen": 10,
+          "gerichte_spelling_ms": 5.0,
+          "gerichte_segmentlezingen": 17,
+          "eenheden": [
+            [
+              896
+            ],
+            [
+              882
+            ],
+            [
+              889
+            ],
+            [
+              896
+            ],
+            [
+              896
+            ],
+            [
+              896
+            ],
+            [
+              882
+            ],
+            [
+              889
+            ],
+            [
+              896
+            ],
+            [
+              896
+            ],
+            [
+              882
+            ],
+            [
+              889
+            ],
+            [
+              896
+            ],
+            [
+              896
+            ],
+            [
+              882
+            ],
+            [
+              889
+            ],
+            [
+              896
+            ]
+          ],
+          "keyup_tot_twee_rAF_ms": [
+            996,
+            629,
+            574,
+            523
+          ],
+          "poll_ms": [
+            7.000000000010914,
+            3.000000000003638,
+            7.000000000003638,
+            4.000000000003638
+          ],
+          "golflijnen": [
+            {
+              "sleutel": "591CA43E:62:0",
+              "left": 688.678,
+              "top": 67695.043,
+              "width": 83.115,
+              "height": 3
+            },
+            {
+              "sleutel": "2671FBB5:62:0",
+              "left": 688.678,
+              "top": 68153.7,
+              "width": 83.115,
+              "height": 3
+            },
+            {
+              "sleutel": "60638A83:62:0",
+              "left": 688.678,
+              "top": 68767.043,
+              "width": 64.688,
+              "height": 3
+            }
+          ]
+        }
+      },
+      "golflijnvergelijking": {
+        "selectie-v2": {
+          "controle_aantal": 3,
+          "kandidaat_aantal": 3,
+          "gemeenschappelijke_sleutels": [
+            "2671FBB5:62:0",
+            "591CA43E:62:0",
+            "60638A83:62:0"
+          ],
+          "ontbreekt": [],
+          "extra": [],
+          "verschillend": [],
+          "volledig_exact": true
+        }
+      }
+    },
+    "grens": "Lichte last-page-tekstpoll plus2rAF; geen fysieke paint/FPS. Wandklokmethodetijden kunnen geneste wrappers/GC omvatten; niet optellen als onafhankelijke CPUtijd. Geen brede causale snelheidsacceptatie uit beperkte opeenvolgende rondes.",
+    "eerste_profiel": "De eerste profielversie bereikte512 logregels door storySegments van de afzonderlijke getDocument-route. Die stacks zijn afgekort en niet gebruikt om de hele spellingreeks te accepteren. Functionele/pakket/renderresultaten blijven afzonderlijk geldig. Daarna twee verse rondes met alleen bodyaanroepen,4096-grens en expliciete niet-afgekort-assertie.",
+    "herstel": "Herstelmarker ontbreekt in normale frontend; geen herstelvrije invoer of selectie tijdens herstel geaccepteerd."
+  },
+  "visueel": {
+    "bekeken": [
+      "selectie/golflijnen.png",
+      "selectie/alinea.png",
+      "selectie/vet.png",
+      "tabel-bronwissel/tabelcel.png",
+      "tabel-bronwissel/tweede-bron.png"
+    ],
+    "waarneming": "Rode golflijnen en gewijzigde slottekst, aparte ALINEA-regel, vette mnop, CEL in de cel en eigen tekst van B zichtbaar. Geen algemene lint-/caret-/scrollacceptatie.",
+    "open": "Bestaande selectieteller-/lintcontext-/scrollwaarnemingen niet als opgelost geaccepteerd."
+  },
+  "behoud": {
+    "bestaande_desktop_ELFs_sha_exact": 75,
+    "oudere_onderzoeksbinaries_sha_exact": 5,
+    "standaarddist_byte_mode_mtime_exact": 529,
+    "actieve_vendor_wasm_exact": true,
+    "productbron_gewijzigd": [
+      "src/spelling/tekst/bereik.ts",
+      "src/spelling/tekst/segment-cache.test.ts",
+      "src/spelling/tekst/sessie.ts"
+    ],
+    "nieuwe_binary_bewaard": 1,
+    "totaal_referenties": 76
+  },
+  "niet_gecontroleerd": [
+    "Nieuwe variant met writer-bronjournaal-feature/schema3, andere platforms/edities/installers/hosted/CI.",
+    "IME, grote plakacties, langelevensduur/geheugen, alle opmaak/structuurhandelingen en alle foutenoverzicht-/spellingsmenu-acties.",
+    "Geen volledige Writer-stabiliteits- of migratieacceptatie; geen issue of migratiegebied gesloten."
+  ],
+  "volgende_stap": "Resterende invoerlatentie met dezelfde lichte meetgrens verder uitsplitsen: async-/hoofdthreadwachttijd rond hash, fontverzoek, sync en antwoordpublicatie, inclusief de afzonderlijke stijlen/getDocument-route. Ernstige Writer-lag blijft open; overige issues/Rustgebieden daarna, Database laatst.",
+  "archief": {
+    "bestand": "2026-11-29-writer-spelling-alineasegmenten.tar.gz",
+    "sha256": "f2843ec210f700258bcfef0f3e863c967dcbee1ef1dfff2a409e9d68d1f2a21b",
+    "bestanden": 137,
+    "manifest_sha256": "27e3f724f000827971e62981875ae4115e679c41d53ce6b293bb70d782ec303e",
+    "teruggelezen_en_alle_bestandshashes_exact": true,
+    "uitgesloten": "ELF/Wasm-binaries, buildtargets en volledige dist; relevante JS, hashes, bron en bouwlogs wel opgenomen."
+  }
+}

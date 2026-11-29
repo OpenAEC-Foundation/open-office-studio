@@ -17,11 +17,12 @@ export function foutenInBereik(
   const rauw = sessie.offsetLezer();
   const zichtbaar = (alinea: Alinea) => {
     if (!bereik) return true;
+    const grenzen = rauw.grenzen(alinea);
     const punt = (offset: number, eind = false) =>
       editor.yrsLocToDisplayPosition({
         story: alinea.story,
         paraId: alinea.paraId,
-        offset: rauw(alinea, offset, eind),
+        offset: grenzen ? (eind ? grenzen[1] : grenzen[0]) : rauw(alinea, offset, eind),
       });
     let van: number | null, tot: number | null;
     try {

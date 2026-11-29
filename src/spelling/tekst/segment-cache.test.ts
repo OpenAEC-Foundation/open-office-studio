@@ -29,6 +29,54 @@ function proef(aantal = 500) {
 }
 
 describe("spellingoffsets per native sessie en versie", () => {
+  it("vertaalt verborgen alinea’s met tabelankers niet naar losse segmenten", () => {
+    const p = proef(500), lees = vi.fn((_story: string, ids: number[]) => ids.map(i => [{ kind: "embed", embedKind: "table" }, { kind: "text", text: "abcdefghijklmnopqrs" }, { kind: "pilcrow", paraId: String(i) }]));
+    Object.assign(p.native, { storySegmentUnits: lees });
+    p.sessie.alineas = Array.from({ length: 500 }, (_, i) => ({ ...p.alinea(String(i), "abcdefghijklmnopqrs"), fouten: [{ tekst: "abcde", start: 0, eind: 5, taal: "nl" as const, punt: false }] }));
+    const uit = foutenInBereik(p.sessie, { yrsLocToDisplayPosition: p => Number(p.paraId) * 100 + p.offset }, [49900, 49920]);
+    expect(uit.map(x => [x.alinea.paraId, x.van, x.tot])).toEqual([["499", 49901, 49906]]);
+    expect(lees.mock.calls).toEqual([["body", [499]]]);
+    expect(p.native.paragraphSpans).toHaveBeenCalledTimes(1);
+    expect(p.native.storySegments).not.toHaveBeenCalled();
+  });
+
+  it("leest alleen de aangewezen alinea en deelt die lezing tussen offsetgrenzen", () => {
+    const p = proef(500), delen = [{ kind: "embed", embedKind: "table" }, { kind: "text", text: "abcdefghijklmnopqrs" }, { kind: "pilcrow", paraId: "499" }];
+    const lees = vi.fn(() => [delen]); Object.assign(p.native, { storySegmentUnits: lees });
+    const a = p.alinea("499", "abcdefghijklmnopqrs");
+    for (const n of [0, 5, 19]) for (const eind of [false, true]) expect(p.sessie.rauw(a, n, eind)).toBe(n+1);
+    expect(lees.mock.calls).toEqual([["body", [499]]]);
+    expect(p.native.storySegments).not.toHaveBeenCalled();
+  });
+
+  it.each(["andere id", "verkeerde lengte", "twee antwoorden", "lege lijst", "interne alineagrens", "fout", "versiewissel"])("valt volledig terug bij een onzekere compacte lezing: %s", geval => {
+    const p = proef(1), goed = [{ kind: "text", text: "abc" }, { kind: "text", text: "weg ", attributes: { del: true } }, { kind: "text", text: "def" }, { kind: "pilcrow", paraId: "0" }];
+    p.lengtes.set("body", [{ paraId: "0", length: 10 }]); p.segmenten.set("body", goed);
+    const lees = vi.fn(() => {
+      if (geval === "fout") throw Error("Niet beschikbaar");
+      if (geval === "versiewissel") p.versie("2");
+      if (geval === "andere id") return [[...goed.slice(0, -1), { kind: "pilcrow", paraId: "ander" }]];
+      if (geval === "verkeerde lengte") return [[{ kind: "text", text: "a" }, goed.at(-1)!]];
+      if (geval === "twee antwoorden") return [goed, goed];
+      if (geval === "lege lijst") return [];
+      if (geval === "interne alineagrens") return [[goed.at(-1)!, ...goed]];
+      return [goed];
+    });
+    Object.assign(p.native, { storySegmentUnits: lees });
+    expect(p.sessie.rauw(p.alinea("0", "abcdef"), 3)).toBe(7);
+    expect(p.native.storySegments).toHaveBeenCalledTimes(1);
+  });
+
+  it("hergebruikt compacte antwoorden niet na sessie- of versiewissel", () => {
+    const p = proef(1), a = p.alinea("0", "abc"); p.lengtes.set("body", [{ paraId: "0", length: 4 }]);
+    const voor = [{ kind: "embed", embedKind: "table" }, { kind: "text", text: "abc" }, { kind: "pilcrow", paraId: "0" }];
+    const lees = vi.fn(() => [voor]); Object.assign(p.native, { storySegmentUnits: lees });
+    expect(p.sessie.rauw(a, 0)).toBe(1); p.versie("2"); expect(p.sessie.rauw(a, 0)).toBe(1); expect(lees).toHaveBeenCalledTimes(2);
+    const andere = vi.fn(() => [[{ kind: "text", text: "abc" }, { kind: "text", text: "x", attributes: { del: true } }, { kind: "pilcrow", paraId: "0" }]]);
+    p.vervang({ ...p.native, ...{ storySegmentUnits: andere } });
+    expect(p.sessie.rauw(a, 0)).toBe(0); expect(andere).toHaveBeenCalledTimes(1); expect(p.native.storySegments).not.toHaveBeenCalled();
+  });
+
   it("vraagt de native versie maar eenmaal op tijdens één zichtbare-foutenberekening", () => {
     const p = proef();
     p.sessie.alineas = Array.from({ length: 500 }, (_, i) => ({ ...p.alinea(String(i)), fouten: [{ tekst: "abcde", start: 0, eind: 5, taal: "nl" as const, punt: false }] }));
@@ -51,14 +99,15 @@ describe("spellingoffsets per native sessie en versie", () => {
       const editor = { getEditorRef: () => ({ getYrsSession: () => native }) } as unknown as DocxEditorRef;
       const sessie = new SpellingSessie(() => editor, () => ({}) as Controleur);
       expect(native.storyIds().length).toBeGreaterThan(1);
+      const volledig = native.storySegments.bind(native), heel = vi.spyOn(native, "storySegments"), beperkt = vi.spyOn(native, "storySegmentUnits");
       let getoetst = 0;
-      for (const story of native.storyIds()) {
+      const vergelijk = () => { for (const story of native.storyIds()) {
         const gelezen = native.readParagraphs({ view: "accepted", story });
         expect(gelezen.ok).toBe(true);
         if (!gelezen.ok) continue;
         const perAlinea = new Map<string, Segment[]>();
         let delen: Segment[] = [];
-        for (const d of native.storySegments(story)) {
+        for (const d of volledig(story)) {
           if (d.kind === "pilcrow") { perAlinea.set(d.paraId, delen); delen = []; }
           else delen.push(d as Segment);
         }
@@ -71,8 +120,14 @@ describe("spellingoffsets per native sessie en versie", () => {
             getoetst++;
           }
         }
-      }
-      expect(getoetst).toBeGreaterThan(30);
+      } };
+      vergelijk();
+      const laatste = native.paragraphs("body").at(-1)!;
+      native.insertText({ story: "body", paraId: laatste.paraId, offset: 1 }, "X");
+      vergelijk(); native.undo(); vergelijk(); native.redo(); vergelijk();
+      expect(getoetst).toBeGreaterThan(120);
+      expect(heel).not.toHaveBeenCalled();
+      expect(beperkt).toHaveBeenCalled();
     } finally { native.destroy(); }
   });
 
