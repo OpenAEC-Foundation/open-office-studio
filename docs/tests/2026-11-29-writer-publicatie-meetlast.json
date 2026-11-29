@@ -1,0 +1,554 @@
+{
+  "datum": "2026-11-29",
+  "onderwerp": "Resterende invoer/publicatie: meetlast, hoofdthreadhandlers, bronlezingen en hashwachttijd",
+  "basis_commit": "bf5b13df",
+  "productbron_gewijzigd": false,
+  "native": {
+    "processen": [
+      {
+        "naam": "licht-schema2",
+        "schema": 2,
+        "geslaagd": true,
+        "programma_sha256": "1a105cb06cdcd5a42ac7207279dfc6f879517b8486fa09c54c90915ec843816d",
+        "letters": 4,
+        "handlermax_ms": 0,
+        "herstelflag_aanwezig": false
+      },
+      {
+        "naam": "breed-schema2",
+        "schema": 2,
+        "geslaagd": true,
+        "programma_sha256": "1a105cb06cdcd5a42ac7207279dfc6f879517b8486fa09c54c90915ec843816d",
+        "letters": 4,
+        "handlermax_ms": 1,
+        "herstelflag_aanwezig": false
+      },
+      {
+        "naam": "licht-schema3",
+        "schema": 3,
+        "geslaagd": true,
+        "programma_sha256": "1a105cb06cdcd5a42ac7207279dfc6f879517b8486fa09c54c90915ec843816d",
+        "letters": 4,
+        "handlermax_ms": 1,
+        "herstelflag_aanwezig": false
+      },
+      {
+        "naam": "bron-hash-schema2",
+        "schema": 2,
+        "geslaagd": true,
+        "programma_sha256": "1a105cb06cdcd5a42ac7207279dfc6f879517b8486fa09c54c90915ec843816d",
+        "letters": 4,
+        "handlermax_ms": 1,
+        "herstelflag_aanwezig": false
+      },
+      {
+        "naam": "rustige-hash-schema2",
+        "schema": 2,
+        "geslaagd": true,
+        "programma_sha256": "1a105cb06cdcd5a42ac7207279dfc6f879517b8486fa09c54c90915ec843816d",
+        "letters": 4,
+        "handlermax_ms": 0,
+        "herstelflag_aanwezig": false
+      }
+    ],
+    "opstelling": "Vijf opeenvolgende verse eigen native Linux-processen, eigen Xvfb/XDG/dbus en vaste 65-pagina-/128-tabellenbron. Bestaande proefbinary, oorspronkelijke worker-URL/module en echte bronbytes/transfers behouden. Geen rebuild tijdens de proeven.",
+    "binary_sha256": "1a105cb06cdcd5a42ac7207279dfc6f879517b8486fa09c54c90915ec843816d",
+    "teller": "De reeds getoetste echte body-/sync-optimalisatie staat in alle vijf rondes aan; het brede geval is dus geen volledige-projectiecontrole.",
+    "schema3": "Werkelijke vier Rust-aanvragen en bronbinding expliciet schema3 gecontroleerd; het geërfde algemene --tekstschema2-argument kiest deze querygestuurde route niet.",
+    "instrumentatie": "Tijdelijke eigen constructorproxy omhult onmessage en message-listeners van de eigen docx-worker met dezelfde this/args/return. Alleen synchrone callbackduur; Promise-continuaties vallen erbuiten. Prototypepost-/sessiewrappers en constructor hersteld; eigen processen afgesloten. Herinstallatievolgorde van listeners na de meetfase niet als oorspronkelijke browserinterne volgorde geaccepteerd.",
+    "herstelgrens": "Oude herstelmarker is in alle vijf rondes afwezig en vormt geen bewijs voor herstelvrije invoer."
+  },
+  "belangrijkste_bevindingen": [
+    "De eerdere brede rAF-poll roept __renderProef aan: hij kopieert bij iedere poll tekstpresentatie/glyphgegevens van alle pagina’s. Deze meting voegt substantieel hoofdthreadwerk toe en is geen zuivere productlatentie.",
+    "De lichtere poll zoekt dezelfde actuele renderbron maar leest uitsluitend tekst van de laatste pagina en dezelfde endsWith-staart. Per toets 4–9ms totale waarneming in de eerste lichte schema2-ronde, 4–9ms bij schema3; brede schema2-ronde 299–553ms. Geen brede pollkosten aftrekken alsof alle kosten rechtstreeks op het kritieke pad lagen.",
+    "Met lichte poll blijven honderden ms bestaan: schema2 eerste ronde laatste drie toetsen 803/605/562ms, schema3 638/639/640ms. Dit is keyup tot geobserveerde renderlijst plus2rAF, geen fysieke paint/FPS. Opeenvolgende beperkte rondes, geen algemene causale snelheidsacceptatie.",
+    "Synchrone hoofdthread-onmessage/listenercallbacks duren 0–1ms in deze reeks. Geen verklaring van de hele async-publicatieketen of uitsluiting van later Promise-/React-werk. De observatielistener kan ná de onmessage-callback en microtasks komen; oude ontvangstmomenten waren dus geen zuivere callbackstart.",
+    "Callstacks wijzen herhaalde body-storySegments van 31–37ms toe aan spelling: afwijkendeSegmenten→rauwInContext→zichtbareFouten. Bestaande cache leest eenmaal per sessieversie/verhaal, maar een nieuwe versie kan opnieuw de volledige body lezen. Exacte tijden en stacks in ruwe rapporten; geen alle extra latency aan deze lezing toegeschreven.",
+    "Een afzonderlijke body-storySegments→storyToBlocks→getDocument-route bestaat ook. De vier paragraphs/body-lezingen met anonieme inspectiestack zijn bronasserties van de proef ná de waargenomen frames en worden niet als oorzaak van voorafgaande productlag aangewezen.",
+    "Echte digest-aanroepen tijdens invoer: eerste snapshot3017829bytes circa70ms, volgende snapshots2320/2318/2318bytes circa93/92/91ms totdat de Promise-callback loopt. Dat is wandklokwachttijd, geen SHA-CPUtijd.",
+    "Rustige digestcontrole in hetzelfde eigen native programma: 0/64/2048bytes 0–1ms, 2097152bytes 3–5ms; alle12 SHA-256-uitkomsten onafhankelijk met hashlib geverifieerd. Geen onderbouwing om nu het hashalgoritme te vervangen. De invoergebonden async-/hoofdthreadwachttijd blijft te verklaren."
+  ],
+  "fasen": {
+    "licht-schema2": {
+      "schema": 2,
+      "programma_sha256": "1a105cb06cdcd5a42ac7207279dfc6f879517b8486fa09c54c90915ec843816d",
+      "lichte_poll": true,
+      "fasen": [
+        {
+          "letter": "m",
+          "keyup_tot_twee_rAF_ms": 1012,
+          "poll_ms": 9.000000000003638,
+          "poll_aantal": 33,
+          "mutatie_tot_font_uit_ms": 73,
+          "font_tot_hoofdhandler_ms": 103,
+          "font_hoofdhandler_tot_sync_uit_ms": 7,
+          "sync_tot_hoofdhandler_ms": 318,
+          "sync_hoofdhandler_tot_renderlijst_ms": 189,
+          "font_handler_ms": 0,
+          "sync_handler_ms": 0
+        },
+        {
+          "letter": "n",
+          "keyup_tot_twee_rAF_ms": 803,
+          "poll_ms": 4.999999999992724,
+          "poll_aantal": 20,
+          "mutatie_tot_font_uit_ms": 76,
+          "font_tot_hoofdhandler_ms": 129.00000000000364,
+          "font_hoofdhandler_tot_sync_uit_ms": 3.0,
+          "sync_tot_hoofdhandler_ms": 183.99999999999636,
+          "sync_hoofdhandler_tot_renderlijst_ms": 193,
+          "font_handler_ms": 0,
+          "sync_handler_ms": 0
+        },
+        {
+          "letter": "o",
+          "keyup_tot_twee_rAF_ms": 605.0000000000036,
+          "poll_ms": 7.999999999992724,
+          "poll_aantal": 33,
+          "mutatie_tot_font_uit_ms": 78,
+          "font_tot_hoofdhandler_ms": 99,
+          "font_hoofdhandler_tot_sync_uit_ms": 4,
+          "sync_tot_hoofdhandler_ms": 110,
+          "sync_hoofdhandler_tot_renderlijst_ms": 169,
+          "font_handler_ms": 0,
+          "sync_handler_ms": 0
+        },
+        {
+          "letter": "p",
+          "keyup_tot_twee_rAF_ms": 562,
+          "poll_ms": 3.999999999996362,
+          "poll_aantal": 36,
+          "mutatie_tot_font_uit_ms": 77,
+          "font_tot_hoofdhandler_ms": 91,
+          "font_hoofdhandler_tot_sync_uit_ms": 3,
+          "sync_tot_hoofdhandler_ms": 103,
+          "sync_hoofdhandler_tot_renderlijst_ms": 148,
+          "font_handler_ms": 0,
+          "sync_handler_ms": 0
+        }
+      ],
+      "handlers_max_ms": 0,
+      "herstelmarker_aanwezig": false,
+      "bron_hash_profiel": null,
+      "body_telling_eind": {
+        "keuzes": 4,
+        "overgeslagen": 3
+      }
+    },
+    "breed-schema2": {
+      "schema": 2,
+      "programma_sha256": "1a105cb06cdcd5a42ac7207279dfc6f879517b8486fa09c54c90915ec843816d",
+      "lichte_poll": false,
+      "fasen": [
+        {
+          "letter": "m",
+          "keyup_tot_twee_rAF_ms": 1448,
+          "poll_ms": 553,
+          "poll_aantal": 29,
+          "mutatie_tot_font_uit_ms": 88,
+          "font_tot_hoofdhandler_ms": 144,
+          "font_hoofdhandler_tot_sync_uit_ms": 3,
+          "sync_tot_hoofdhandler_ms": 351,
+          "sync_hoofdhandler_tot_renderlijst_ms": 320,
+          "font_handler_ms": 0,
+          "sync_handler_ms": 0
+        },
+        {
+          "letter": "n",
+          "keyup_tot_twee_rAF_ms": 734,
+          "poll_ms": 299,
+          "poll_aantal": 21,
+          "mutatie_tot_font_uit_ms": 71.00000000000364,
+          "font_tot_hoofdhandler_ms": 93.99999999999636,
+          "font_hoofdhandler_tot_sync_uit_ms": 3,
+          "sync_tot_hoofdhandler_ms": 161,
+          "sync_hoofdhandler_tot_renderlijst_ms": 235,
+          "font_handler_ms": 0,
+          "sync_handler_ms": 0
+        },
+        {
+          "letter": "o",
+          "keyup_tot_twee_rAF_ms": 920,
+          "poll_ms": 440.99999999998545,
+          "poll_aantal": 30,
+          "mutatie_tot_font_uit_ms": 102,
+          "font_tot_hoofdhandler_ms": 108,
+          "font_hoofdhandler_tot_sync_uit_ms": 3.000000000003638,
+          "sync_tot_hoofdhandler_ms": 184.99999999999636,
+          "sync_hoofdhandler_tot_renderlijst_ms": 380,
+          "font_handler_ms": 0,
+          "sync_handler_ms": 0
+        },
+        {
+          "letter": "p",
+          "keyup_tot_twee_rAF_ms": 665,
+          "poll_ms": 305.00000000000364,
+          "poll_aantal": 28,
+          "mutatie_tot_font_uit_ms": 78,
+          "font_tot_hoofdhandler_ms": 108,
+          "font_hoofdhandler_tot_sync_uit_ms": 3,
+          "sync_tot_hoofdhandler_ms": 123,
+          "sync_hoofdhandler_tot_renderlijst_ms": 210.00000000000364,
+          "font_handler_ms": 1,
+          "sync_handler_ms": 0
+        }
+      ],
+      "handlers_max_ms": 1,
+      "herstelmarker_aanwezig": false,
+      "bron_hash_profiel": null,
+      "body_telling_eind": {
+        "keuzes": 4,
+        "overgeslagen": 3
+      }
+    },
+    "licht-schema3": {
+      "schema": 3,
+      "programma_sha256": "1a105cb06cdcd5a42ac7207279dfc6f879517b8486fa09c54c90915ec843816d",
+      "lichte_poll": true,
+      "fasen": [
+        {
+          "letter": "m",
+          "keyup_tot_twee_rAF_ms": 969,
+          "poll_ms": 9,
+          "poll_aantal": 34,
+          "mutatie_tot_font_uit_ms": 70,
+          "font_tot_hoofdhandler_ms": 104.00000000000364,
+          "font_hoofdhandler_tot_sync_uit_ms": 3.999999999996362,
+          "sync_tot_hoofdhandler_ms": 337,
+          "sync_hoofdhandler_tot_renderlijst_ms": 264,
+          "font_handler_ms": 0,
+          "sync_handler_ms": 0
+        },
+        {
+          "letter": "n",
+          "keyup_tot_twee_rAF_ms": 637.9999999999964,
+          "poll_ms": 3.999999999996362,
+          "poll_aantal": 24,
+          "mutatie_tot_font_uit_ms": 77.00000000000364,
+          "font_tot_hoofdhandler_ms": 116.99999999999636,
+          "font_hoofdhandler_tot_sync_uit_ms": 3,
+          "sync_tot_hoofdhandler_ms": 142,
+          "sync_hoofdhandler_tot_renderlijst_ms": 180,
+          "font_handler_ms": 0,
+          "sync_handler_ms": 0
+        },
+        {
+          "letter": "o",
+          "keyup_tot_twee_rAF_ms": 639,
+          "poll_ms": 6,
+          "poll_aantal": 29,
+          "mutatie_tot_font_uit_ms": 78,
+          "font_tot_hoofdhandler_ms": 101,
+          "font_hoofdhandler_tot_sync_uit_ms": 2.000000000003638,
+          "sync_tot_hoofdhandler_ms": 108.99999999999636,
+          "sync_hoofdhandler_tot_renderlijst_ms": 162,
+          "font_handler_ms": 0,
+          "sync_handler_ms": 1
+        },
+        {
+          "letter": "p",
+          "keyup_tot_twee_rAF_ms": 640,
+          "poll_ms": 4.999999999996362,
+          "poll_aantal": 29,
+          "mutatie_tot_font_uit_ms": 67,
+          "font_tot_hoofdhandler_ms": 109,
+          "font_hoofdhandler_tot_sync_uit_ms": 3,
+          "sync_tot_hoofdhandler_ms": 109,
+          "sync_hoofdhandler_tot_renderlijst_ms": 160,
+          "font_handler_ms": 0,
+          "sync_handler_ms": 0
+        }
+      ],
+      "handlers_max_ms": 1,
+      "herstelmarker_aanwezig": false,
+      "bron_hash_profiel": null,
+      "body_telling_eind": {
+        "keuzes": 4,
+        "overgeslagen": 3
+      }
+    },
+    "bron-hash-schema2": {
+      "schema": 2,
+      "programma_sha256": "1a105cb06cdcd5a42ac7207279dfc6f879517b8486fa09c54c90915ec843816d",
+      "lichte_poll": true,
+      "fasen": [
+        {
+          "letter": "m",
+          "keyup_tot_twee_rAF_ms": 968,
+          "poll_ms": 7.999999999989086,
+          "poll_aantal": 33,
+          "mutatie_tot_font_uit_ms": 71,
+          "font_tot_hoofdhandler_ms": 114.00000000000364,
+          "font_hoofdhandler_tot_sync_uit_ms": 5.999999999996362,
+          "sync_tot_hoofdhandler_ms": 313,
+          "sync_hoofdhandler_tot_renderlijst_ms": 199,
+          "font_handler_ms": 0,
+          "sync_handler_ms": 0
+        },
+        {
+          "letter": "n",
+          "keyup_tot_twee_rAF_ms": 766.0000000000036,
+          "poll_ms": 7.000000000003638,
+          "poll_aantal": 22,
+          "mutatie_tot_font_uit_ms": 83,
+          "font_tot_hoofdhandler_ms": 191,
+          "font_hoofdhandler_tot_sync_uit_ms": 3,
+          "sync_tot_hoofdhandler_ms": 154,
+          "sync_hoofdhandler_tot_renderlijst_ms": 160,
+          "font_handler_ms": 0,
+          "sync_handler_ms": 0
+        },
+        {
+          "letter": "o",
+          "keyup_tot_twee_rAF_ms": 621,
+          "poll_ms": 5,
+          "poll_aantal": 34,
+          "mutatie_tot_font_uit_ms": 71,
+          "font_tot_hoofdhandler_ms": 112,
+          "font_hoofdhandler_tot_sync_uit_ms": 3,
+          "sync_tot_hoofdhandler_ms": 123,
+          "sync_hoofdhandler_tot_renderlijst_ms": 174.00000000000364,
+          "font_handler_ms": 0,
+          "sync_handler_ms": 0
+        },
+        {
+          "letter": "p",
+          "keyup_tot_twee_rAF_ms": 552,
+          "poll_ms": 8.000000000007276,
+          "poll_aantal": 36,
+          "mutatie_tot_font_uit_ms": 73.0,
+          "font_tot_hoofdhandler_ms": 102.99999999999636,
+          "font_hoofdhandler_tot_sync_uit_ms": 4,
+          "sync_tot_hoofdhandler_ms": 90,
+          "sync_hoofdhandler_tot_renderlijst_ms": 152,
+          "font_handler_ms": 0,
+          "sync_handler_ms": 1
+        }
+      ],
+      "handlers_max_ms": 1,
+      "herstelmarker_aanwezig": false,
+      "bron_hash_profiel": {
+        "methoden": [
+          {
+            "naam": "storyIds",
+            "begin": 22728,
+            "eind": 22729,
+            "duur": 1,
+            "story": null,
+            "stack": "w@\nverhalen@tauri://localhost/assets/editors-CUMdqC1T.js:72:146852\nvoerControleUit@tauri://localhost/assets/editors-CUMdqC1T.js:72:147865\ncontroleer@tauri://localhost/assets/editors-CUMdqC1T.js:72:147487\n@tauri://localhost/assets/editors-CUMdqC1T.js:72:145751"
+          },
+          {
+            "naam": "storySegments",
+            "begin": 22980,
+            "eind": 23016,
+            "duur": 36,
+            "story": "body",
+            "stack": "w@\nafwijkendeSegmenten@tauri://localhost/assets/editors-CUMdqC1T.js:72:153570\nrauwInContext@tauri://localhost/assets/editors-CUMdqC1T.js:72:152657\nl@tauri://localhost/assets/editors-CUMdqC1T.js:72:136423\na@tauri://localhost/assets/editors-CUMdqC1T.js:72:136448\nzichtbareFouten@tauri://localhost/assets/editors-CUMdqC1T.js:72:151596\nFue@tauri://localhost/assets/editors-CUMdqC1T.js:72:136630\n@tauri://localhost/assets/editors-CUMdqC1T.js:72:139210\nfD@tauri://localhost/assets/index-RoyIE4g-.js:9:59752\n@tauri://localhost/assets/editors-CUMdqC1T.js:72:139093\nhx@tauri://localhost/assets/index-RoyIE4g-.js:9:50669\nMx@tauri://localhost/assets/index-RoyIE4g-.js:9:73844\nRM@tauri://localhost/assets/index-RoyIE4g-.js:9:130956\nZte@tauri://localhost/assets/index-RoyIE4g-.js:9:129984\nd1@tauri://localhost/assets/index-RoyIE4g-.js:9:129811\nSM@tauri://localhost/assets/index-RoyIE4g-.js:9:126046\nzM@tauri://localhost/assets/index-RoyIE4g-.js:9:139352\nBp@tauri://localhost/assets/index-RoyIE4g-.js:9:137889\np1@tauri://localhost/assets/index-RoyIE4g-.js:9:135519\nXte@tauri://localhost/assets/index-RoyIE4g-.js:9:132995\nDM@tauri://localhost/assets/index-RoyIE4g-.js:9:132445\n_M@tauri://localhost/assets/index-RoyIE4g-.js:9:127747\nSM@tauri://localhost/assets/index-RoyIE4g-.js:9:126994\nFM@tauri://localhost/assets/index-RoyIE4g-.js:9:139231\nI@tauri://localhost/assets/index-RoyIE4g-.js:2:13209"
+          },
+          {
+            "naam": "storyIds",
+            "begin": 23194,
+            "eind": 23196,
+            "duur": 2,
+            "story": null,
+            "stack": "w@\nMJ@tauri://localhost/assets/editors-CUMdqC1T.js:34:3387\nLJ@tauri://localhost/assets/editors-CUMdqC1T.js:34:4851\n@tauri://localhost/assets/editors-CUMdqC1T.js:34:5317\n@tauri://localhost/assets/editors-CUMdqC1T.js:34:5221"
+          },
+          {
+            "naam": "paragraphs",
+            "begin": 23285,
+            "eind": 23350,
+            "duur": 65,
+            "story": "body",
+            "stack": "w@\n@\n@"
+          },
+          {
+            "naam": "storyIds",
+            "begin": 23463,
+            "eind": 23465,
+            "duur": 2,
+            "story": null,
+            "stack": "w@\nW_e@tauri://localhost/assets/index-RoyIE4g-.js:163:55146\nDZ@tauri://localhost/assets/index-RoyIE4g-.js:163:66706\n@tauri://localhost/assets/editors-CUMdqC1T.js:8:49255\ngetDocument@tauri://localhost/assets/index-RoyIE4g-.js:266:77542\n@tauri://localhost/assets/index-RoyIE4g-.js:291:47685"
+          },
+          {
+            "naam": "storySegments",
+            "begin": 23483,
+            "eind": 23522.000000000004,
+            "duur": 39.00000000000364,
+            "story": "body",
+            "stack": "w@\nstoryToBlocks@tauri://localhost/assets/index-RoyIE4g-.js:163:62629\nK_e@tauri://localhost/assets/index-RoyIE4g-.js:163:67068\nDZ@tauri://localhost/assets/index-RoyIE4g-.js:163:66730\n@tauri://localhost/assets/editors-CUMdqC1T.js:8:49255\ngetDocument@tauri://localhost/assets/index-RoyIE4g-.js:266:77542\n@tauri://localhost/assets/index-RoyIE4g-.js:291:47685"
+          },
+          {
+            "naam": "storyIds",
+            "begin": 24289,
+            "eind": 24291,
+            "duur": 2,
+            "story": null,
+            "stack": "w@\nverhalen@tauri://localhost/assets/editors-CUMdqC1T.js:72:146852\nvoerControleUit@tauri://localhost/assets/editors-CUMdqC1T.js:72:147865\ncontroleer@tauri://localhost/assets/editors-CUMdqC1T.js:72:147487\n@tauri://localhost/assets/editors-CUMdqC1T.js:72:145751"
+          },
+          {
+            "naam": "storySegments",
+            "begin": 24451,
+            "eind": 24488,
+            "duur": 37,
+            "story": "body",
+            "stack": "w@\nafwijkendeSegmenten@tauri://localhost/assets/editors-CUMdqC1T.js:72:153570\nrauwInContext@tauri://localhost/assets/editors-CUMdqC1T.js:72:152657\nl@tauri://localhost/assets/editors-CUMdqC1T.js:72:136423\na@tauri://localhost/assets/editors-CUMdqC1T.js:72:136448\nzichtbareFouten@tauri://localhost/assets/editors-CUMdqC1T.js:72:151596\nFue@tauri://localhost/assets/editors-CUMdqC1T.js:72:136630\n@tauri://localhost/assets/editors-CUMdqC1T.js:72:139210\nfD@tauri://localhost/assets/index-RoyIE4g-.js:9:59752\n@tauri://localhost/assets/editors-CUMdqC1T.js:72:139093\nhx@tauri://localhost/assets/index-RoyIE4g-.js:9:50669\nMx@tauri://localhost/assets/index-RoyIE4g-.js:9:73844\nRM@tauri://localhost/assets/index-RoyIE4g-.js:9:130956\nZte@tauri://localhost/assets/index-RoyIE4g-.js:9:129984\nd1@tauri://localhost/assets/index-RoyIE4g-.js:9:129811\nSM@tauri://localhost/assets/index-RoyIE4g-.js:9:126046\nzM@tauri://localhost/assets/index-RoyIE4g-.js:9:139352\nBp@tauri://localhost/assets/index-RoyIE4g-.js:9:137889\np1@tauri://localhost/assets/index-RoyIE4g-.js:9:135519\nXte@tauri://localhost/assets/index-RoyIE4g-.js:9:132995\nDM@tauri://localhost/assets/index-RoyIE4g-.js:9:132445\n_M@tauri://localhost/assets/index-RoyIE4g-.js:9:127747\nSM@tauri://localhost/assets/index-RoyIE4g-.js:9:126994\nFM@tauri://localhost/assets/index-RoyIE4g-.js:9:139231\nI@tauri://localhost/assets/index-RoyIE4g-.js:2:13209"
+          },
+          {
+            "naam": "storyIds",
+            "begin": 24564,
+            "eind": 24564,
+            "duur": 0,
+            "story": null,
+            "stack": "w@\nMJ@tauri://localhost/assets/editors-CUMdqC1T.js:34:3387\nLJ@tauri://localhost/assets/editors-CUMdqC1T.js:34:4851\n@tauri://localhost/assets/editors-CUMdqC1T.js:34:5317\n@tauri://localhost/assets/editors-CUMdqC1T.js:34:5221"
+          },
+          {
+            "naam": "paragraphs",
+            "begin": 24622,
+            "eind": 24670,
+            "duur": 48,
+            "story": "body",
+            "stack": "w@\n@\n@"
+          },
+          {
+            "naam": "storySegments",
+            "begin": 25646,
+            "eind": 25679.000000000004,
+            "duur": 33.00000000000364,
+            "story": "body",
+            "stack": "w@\nafwijkendeSegmenten@tauri://localhost/assets/editors-CUMdqC1T.js:72:153570\nrauwInContext@tauri://localhost/assets/editors-CUMdqC1T.js:72:152657\nl@tauri://localhost/assets/editors-CUMdqC1T.js:72:136423\na@tauri://localhost/assets/editors-CUMdqC1T.js:72:136448\nzichtbareFouten@tauri://localhost/assets/editors-CUMdqC1T.js:72:151596\nFue@tauri://localhost/assets/editors-CUMdqC1T.js:72:136630\n@tauri://localhost/assets/editors-CUMdqC1T.js:72:139210\nfD@tauri://localhost/assets/index-RoyIE4g-.js:9:59752\n@tauri://localhost/assets/editors-CUMdqC1T.js:72:139093\nhx@tauri://localhost/assets/index-RoyIE4g-.js:9:50669\nMx@tauri://localhost/assets/index-RoyIE4g-.js:9:73844\nRM@tauri://localhost/assets/index-RoyIE4g-.js:9:130956\nZte@tauri://localhost/assets/index-RoyIE4g-.js:9:129984\nd1@tauri://localhost/assets/index-RoyIE4g-.js:9:129811\nSM@tauri://localhost/assets/index-RoyIE4g-.js:9:126046\nzM@tauri://localhost/assets/index-RoyIE4g-.js:9:139352\nBp@tauri://localhost/assets/index-RoyIE4g-.js:9:137889\np1@tauri://localhost/assets/index-RoyIE4g-.js:9:135519\nXte@tauri://localhost/assets/index-RoyIE4g-.js:9:132995\nDM@tauri://localhost/assets/index-RoyIE4g-.js:9:132445\n_M@tauri://localhost/assets/index-RoyIE4g-.js:9:127747\nSM@tauri://localhost/assets/index-RoyIE4g-.js:9:126994\nFM@tauri://localhost/assets/index-RoyIE4g-.js:9:139231\nI@tauri://localhost/assets/index-RoyIE4g-.js:2:13209"
+          },
+          {
+            "naam": "storyIds",
+            "begin": 25743.000000000004,
+            "eind": 25744,
+            "duur": 0.999999999996362,
+            "story": null,
+            "stack": "w@\nverhalen@tauri://localhost/assets/editors-CUMdqC1T.js:72:146852\nvoerControleUit@tauri://localhost/assets/editors-CUMdqC1T.js:72:147865\ncontroleer@tauri://localhost/assets/editors-CUMdqC1T.js:72:147487\n@tauri://localhost/assets/editors-CUMdqC1T.js:72:145751"
+          },
+          {
+            "naam": "paragraphs",
+            "begin": 25804.000000000004,
+            "eind": 25848,
+            "duur": 43.99999999999636,
+            "story": "body",
+            "stack": "w@\n@\n@"
+          },
+          {
+            "naam": "storyIds",
+            "begin": 25858,
+            "eind": 25858,
+            "duur": 0,
+            "story": null,
+            "stack": "w@\nMJ@tauri://localhost/assets/editors-CUMdqC1T.js:34:3387\nLJ@tauri://localhost/assets/editors-CUMdqC1T.js:34:4851\n@tauri://localhost/assets/editors-CUMdqC1T.js:34:5317\n@tauri://localhost/assets/editors-CUMdqC1T.js:34:5221"
+          },
+          {
+            "naam": "storySegments",
+            "begin": 26724,
+            "eind": 26755,
+            "duur": 31,
+            "story": "body",
+            "stack": "w@\nafwijkendeSegmenten@tauri://localhost/assets/editors-CUMdqC1T.js:72:153570\nrauwInContext@tauri://localhost/assets/editors-CUMdqC1T.js:72:152657\nl@tauri://localhost/assets/editors-CUMdqC1T.js:72:136423\na@tauri://localhost/assets/editors-CUMdqC1T.js:72:136448\nzichtbareFouten@tauri://localhost/assets/editors-CUMdqC1T.js:72:151596\nFue@tauri://localhost/assets/editors-CUMdqC1T.js:72:136630\n@tauri://localhost/assets/editors-CUMdqC1T.js:72:139210\nfD@tauri://localhost/assets/index-RoyIE4g-.js:9:59752\n@tauri://localhost/assets/editors-CUMdqC1T.js:72:139093\nhx@tauri://localhost/assets/index-RoyIE4g-.js:9:50669\nMx@tauri://localhost/assets/index-RoyIE4g-.js:9:73844\nRM@tauri://localhost/assets/index-RoyIE4g-.js:9:130956\nZte@tauri://localhost/assets/index-RoyIE4g-.js:9:129984\nd1@tauri://localhost/assets/index-RoyIE4g-.js:9:129811\nSM@tauri://localhost/assets/index-RoyIE4g-.js:9:126046\nzM@tauri://localhost/assets/index-RoyIE4g-.js:9:139352\nBp@tauri://localhost/assets/index-RoyIE4g-.js:9:137889\np1@tauri://localhost/assets/index-RoyIE4g-.js:9:135519\nXte@tauri://localhost/assets/index-RoyIE4g-.js:9:132995\nDM@tauri://localhost/assets/index-RoyIE4g-.js:9:132445\n_M@tauri://localhost/assets/index-RoyIE4g-.js:9:127747\nSM@tauri://localhost/assets/index-RoyIE4g-.js:9:126994\nFM@tauri://localhost/assets/index-RoyIE4g-.js:9:139231\nI@tauri://localhost/assets/index-RoyIE4g-.js:2:13209"
+          },
+          {
+            "naam": "storyIds",
+            "begin": 26815,
+            "eind": 26816,
+            "duur": 1,
+            "story": null,
+            "stack": "w@\nverhalen@tauri://localhost/assets/editors-CUMdqC1T.js:72:146852\nvoerControleUit@tauri://localhost/assets/editors-CUMdqC1T.js:72:147865\ncontroleer@tauri://localhost/assets/editors-CUMdqC1T.js:72:147487\n@tauri://localhost/assets/editors-CUMdqC1T.js:72:145751"
+          },
+          {
+            "naam": "paragraphs",
+            "begin": 26869,
+            "eind": 26909,
+            "duur": 40,
+            "story": "body",
+            "stack": "w@\n@\n@"
+          },
+          {
+            "naam": "storyIds",
+            "begin": 27004,
+            "eind": 27005,
+            "duur": 1,
+            "story": null,
+            "stack": "w@\nMJ@tauri://localhost/assets/editors-CUMdqC1T.js:34:3387\nLJ@tauri://localhost/assets/editors-CUMdqC1T.js:34:4851\n@tauri://localhost/assets/editors-CUMdqC1T.js:34:5317\n@tauri://localhost/assets/editors-CUMdqC1T.js:34:5221"
+          }
+        ],
+        "hash": [
+          {
+            "begin": 22118.000000000004,
+            "bytes": 3017829,
+            "algoritme": "SHA-256",
+            "terug": 22120,
+            "gereed": 22188,
+            "duur": 69.99999999999636
+          },
+          {
+            "begin": 23758,
+            "bytes": 2320,
+            "algoritme": "SHA-256",
+            "terug": 23758,
+            "gereed": 23851,
+            "duur": 93
+          },
+          {
+            "begin": 25084,
+            "bytes": 2318,
+            "algoritme": "SHA-256",
+            "terug": 25084,
+            "gereed": 25176.000000000004,
+            "duur": 92.00000000000364
+          },
+          {
+            "begin": 26223,
+            "bytes": 2318,
+            "algoritme": "SHA-256",
+            "terug": 26223,
+            "gereed": 26314,
+            "duur": 91
+          }
+        ]
+      },
+      "body_telling_eind": {
+        "keuzes": 4,
+        "overgeslagen": 3
+      }
+    }
+  },
+  "functioneel": {
+    "rondes_met_selectie_alinea_opmaak": 4,
+    "geschiedenis": "Fysieke Shift-selectie/vervangen, Return/ALINEA en vet; bronexact Undo/Redo/Undo en de strengere volledige alinea-/opmaakglyphcontrole.",
+    "opslaan": "Alle vijf gewone Saves: onafhankelijke ZIP/XML volledige body plusmnop, 128 tabellen exact, styles.xml/settings.xml bytegelijk.",
+    "rendervergelijkingen": 56,
+    "rendergrens": "Vier rondes ×14 tekst/glyph-/geometriestanden exact tegen eerdere oorspronkelijke native controle; uitsluitend gemeenschappelijk opgebouwde pagina’s, steeds documenteinde. Geen volledige65pagina-/border-/media-/selectieoverlay-/pixelacceptatie.",
+    "beelden_bekeken": [
+      "licht-schema2/selectie.png",
+      "licht-schema3/vet.png"
+    ],
+    "visuele_waarneming": "Vier tekens zichtbaar geselecteerd en schema3-vet zichtbaar. Schema2-footer meldt opnieuw2characters bij vier geselecteerde tekens, reeds bekende open waarneming; geen correcte teller geclaimd.",
+    "rustige_hash_ronde": "Alleen vier fysieke bodytekens, aparte12digestproeven en Save; geen selectie/alinea/opmaak in deze vijfde ronde."
+  },
+  "uitgesloten": [
+    "Geen gewijzigde productcode of nieuwe native/frontendbuild; volledige suites en TypeScript niet herhaald voor uitsluitend meetonderzoek/documentatie.",
+    "Geen standaardbinary zonder journal-feature opnieuw getest; deze ronde uitsluitend de bestaande proefbinary met aparte schema2/schema3-aanvragen.",
+    "Geen andere platforms/edities/installers/hosted/CI, IME, grote plakacties, langelevensduur of algemene stabiliteitsacceptatie.",
+    "Geen celbewerking, bronwissel of hersteltijdensinvoeracceptatie in deze ronde.",
+    "Ernstige Writer-lag blijft open; geen issue of migratiegebied gesloten."
+  ],
+  "behoud": {
+    "bestaande_desktop_ELFs_sha_exact": 75,
+    "oudere_onderzoeksbinaries_sha_exact": 5,
+    "standaarddist_byte_mode_mtime_exact": 529,
+    "actieve_vendor_wasm_exact": true,
+    "productbron_ongewijzigd": true
+  },
+  "volgende_stap": "Volledige body-segmentlezing in spelling-offsetvertaling onderzoeken voor begrensde alinea-opvraging, met behoud van tabel/verwijdering-offsets en sessieversieguards; eerst gerichte echte-SDK-regressies en dezelfde lichte native meetgrens. Async-/hoofdthreadwerk rond hash/font-/sync-publicatie verder profileren.",
+  "archief": {
+    "bestand": "2026-11-29-writer-publicatie-meetlast.tar.gz",
+    "sha256": "74493ea3bcbac4f949ef386e58c9bc5167eee4cdd4f3952e3c8495805a3b98a4",
+    "bestanden": 79,
+    "manifest_sha256": "a417a779d08255c9d2ec4fa788fe1b1aa8e162bbff9332afbb7873836e440e75",
+    "teruggelezen_en_alle_bestandshashes_exact": true,
+    "uitgesloten": "Binaries/dist/buildtargets; dezelfde gepinde binary en primaire bundel staan bij de vorige body-sync-proef geregistreerd."
+  }
+}
