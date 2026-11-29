@@ -1,0 +1,889 @@
+{
+  "datum": "2026-11-29",
+  "status": "Grotere vaste bron functioneel getoetst op private metadata-guard; ernstige invoervertraging blijft open, geen productpromotie of prestatie-/geheugenacceptatie.",
+  "basis_commit": "787f48a0c650248b740bb57b9c2aaa0d2160e780",
+  "implementatie": [
+    "Nieuwe eigen native binary voegt alleen de vaste 128-tabellenbron toe aan de twee kleine proefhashes van de eerdere hostmetadata-guard. Noten blijven uitgesloten. Aanvullende worker-/capturetijdmetingen onderscheiden bronparsing en hostvergelijking. Productcode ongewijzigd.",
+    "De bewaarde voorrangs-/publicatiegrensbinary zonder extra bronparsing dient als controle. Haar helper-/worker-/manager-/Vite-bron is bytegelijk bevestigd tegen het eerder vastgelegde bewijsarchief; de binaryhash is ongewijzigd."
+  ],
+  "methode": [
+    "Eén verse controle en één verse kandidaat, achtereenvolgens in vaste volgorde. Zelfde proefscript en rijke DOCX; eigen Xvfb/XDG/dbus, Linux Tauri/WebKit 2026.45.52 en schema 2. Geen andere schrijver in de checkout, geen gebruikersdocumenten of profielen.",
+    "Acht afzonderlijke fysieke toetsen, native Rust-tekstantwoorden zonder kunstmatige vertraging en waargenomen renderlijst plus twee rAFs. Latentie is geen fysieke scherm-/paint-/FPS-meting. Volledige story-structuur bewaakt bij selectie/vervangen, Undo, Redo en opnieuw Undo.",
+    "De selectieproef wordt na de acht toetsen gestart. Beide eerste exports waren op dat moment al gereed: selectiecorrectheid is dus bewezen na de export, niet tijdens een actieve herstelworker. De extra invoergroepen zijn apart geteld; de oorspronkelijke acht toetsgroepen blijven exact vereist.",
+    "De ondersteunde herstelintervalvoorkeur wordt uitsluitend in de eigen tijdelijke profielen op één minuut gezet. De gewone 30-secondencontrole blijft intact. De tweede export komt hier rond 120 seconden: geen exacte 90-secondenbelofte uit de intervalinstelling afgeleid.",
+    "Beide werkelijke automatische herstelkopieën worden uit de eigen Tauri-gegevensmap gekopieerd. Tweede kopie en fysieke gewone Save moeten alle acht toetsen bevatten. Daarna nieuwe wijzigingen en sluiten/verwerpen tijdens de derde capture/export; nieuw document typen, elf seconden plus beeldstabilisatie observeren. Geen laat gereed antwoord of overschrijven van het nieuwe document gezien.",
+    "Eigen app en afstammelingen iedere halve seconde via /proc bemonsterd. Fasevelden zijn grove scriptlabels. Alleen het eigen proces wordt gestopt bij >3500000 KiB RSS of drie samples met systeem-MemAvailable <1500000 KiB. Geen grens geraakt; geen algemene geheugenlimietacceptatie."
+  ],
+  "resultaten": {
+    "functioneel": "Beide rondes groen: echte koude/warme herstelkopieën, fysieke invoer, exact herstelde selectie/Undo/Redo, fysieke Save, 128 tabellen en styles.xml/settings.xml exact, verwerpen tijdens derde opdracht en nieuw document behouden. Native foutlijsten leeg.",
+    "pakketten": {
+      "geslaagd": true,
+      "rondes": [
+        {
+          "ronde": "controle",
+          "documenten": {
+            "werkelijke-herstelkopie.docx": {
+              "bodycodepunten": 65669,
+              "tabellen_exact": 128,
+              "styles_settings_exact": true,
+              "sha256": "07772598b8481af9adcd4bfe86836f266dd0b7abca8952721d7277ee956eb2c7"
+            },
+            "tweede-herstelkopie.docx": {
+              "bodycodepunten": 65672,
+              "tabellen_exact": 128,
+              "styles_settings_exact": true,
+              "sha256": "929bbf6d29b09400508a1df25964af03b1d2f1784e7a2cc79fba5fc124dba481"
+            },
+            "gewone-opslag.docx": {
+              "bodycodepunten": 65672,
+              "tabellen_exact": 128,
+              "styles_settings_exact": true,
+              "sha256": "abc0ac06f1228eabc9c802936b0d865e2ac0ec768af4908ec0e5a1bcbcb5992a"
+            },
+            "Ontwerpnotitie.docx": {
+              "bodycodepunten": 65672,
+              "tabellen_exact": 128,
+              "styles_settings_exact": true,
+              "sha256": "abc0ac06f1228eabc9c802936b0d865e2ac0ec768af4908ec0e5a1bcbcb5992a"
+            }
+          },
+          "selectie": {
+            "begin": 37430,
+            "worker_bezig": false,
+            "eind": 41698,
+            "extra_groepen": 2,
+            "worker_gereed_na": true,
+            "bronexact": true,
+            "undo_groepen": 1
+          },
+          "twee_opdrachten": [
+            {
+              "capture_ms": 111,
+              "start": 31122,
+              "versie": "9ad08ef49c0ab9b4-7",
+              "worker_ms": 5281,
+              "gereed": true,
+              "workerStarts": 1,
+              "opdracht": 1
+            },
+            {
+              "capture_ms": 93.00000000001455,
+              "start": 121112.00000000001,
+              "versie": "9ad08ef49c0ab9b4-16",
+              "worker_ms": 2040,
+              "gereed": true,
+              "workerStarts": 1,
+              "opdracht": 2
+            }
+          ]
+        },
+        {
+          "ronde": "guard",
+          "documenten": {
+            "werkelijke-herstelkopie.docx": {
+              "bodycodepunten": 65669,
+              "tabellen_exact": 128,
+              "styles_settings_exact": true,
+              "sha256": "ae21201e39f63e902d91d81eaf12dc119a80593793d46bc56886325c3577e1c8"
+            },
+            "tweede-herstelkopie.docx": {
+              "bodycodepunten": 65672,
+              "tabellen_exact": 128,
+              "styles_settings_exact": true,
+              "sha256": "8e79f7dfbd952d08fdf9a18f36c6f7f80c191399440975aa850f6a818b1a9e3c"
+            },
+            "gewone-opslag.docx": {
+              "bodycodepunten": 65672,
+              "tabellen_exact": 128,
+              "styles_settings_exact": true,
+              "sha256": "3990057f5e579fe4214ecde7d8baf792634b1dbcf0a2c0393bbd0644bb7dd016"
+            },
+            "Ontwerpnotitie.docx": {
+              "bodycodepunten": 65672,
+              "tabellen_exact": 128,
+              "styles_settings_exact": true,
+              "sha256": "3990057f5e579fe4214ecde7d8baf792634b1dbcf0a2c0393bbd0644bb7dd016"
+            }
+          },
+          "selectie": {
+            "begin": 37607,
+            "worker_bezig": false,
+            "eind": 41868,
+            "extra_groepen": 2,
+            "worker_gereed_na": true,
+            "bronexact": true,
+            "undo_groepen": 1
+          },
+          "twee_opdrachten": [
+            {
+              "capture_ms": 110.99999999999636,
+              "start": 31110,
+              "versie": "0b32cb7dfa4165b8-7",
+              "worker_ms": 6211,
+              "gereed": true,
+              "stop": 37436,
+              "duur_ms": 6326,
+              "bron_parse_ms": 2061,
+              "host_controle_ms": 43.000000000000455,
+              "bron_parses": 1,
+              "workerStarts": 1,
+              "opdracht": 1
+            },
+            {
+              "capture_ms": 93,
+              "start": 121154,
+              "versie": "0b32cb7dfa4165b8-16",
+              "worker_ms": 2087,
+              "gereed": true,
+              "stop": 123289,
+              "duur_ms": 2135,
+              "bron_parse_ms": 0,
+              "host_controle_ms": 35.99999999998545,
+              "bron_parses": 1,
+              "workerStarts": 1,
+              "opdracht": 2
+            }
+          ]
+        }
+      ]
+    },
+    "analyse": {
+      "rondes": [
+        {
+          "ronde": "controle",
+          "samples": 344,
+          "webproces_RSS_min_kib": 43312,
+          "webproces_RSS_max_kib": 2388700,
+          "fases": {
+            "openen": {
+              "samples": 51,
+              "min_kib": 43312,
+              "max_kib": 1347580,
+              "laatste_kib": 1347580
+            },
+            "acht-fysieke-toetsen": {
+              "samples": 25,
+              "min_kib": 1260568,
+              "max_kib": 1704992,
+              "laatste_kib": 1677332
+            },
+            "koude-export-en-selectie": {
+              "samples": 10,
+              "min_kib": 1627300,
+              "max_kib": 1782584,
+              "laatste_kib": 1782584
+            },
+            "wachten-warme-export": {
+              "samples": 163,
+              "min_kib": 1504148,
+              "max_kib": 1653268,
+              "laatste_kib": 1588240
+            },
+            "gewone-opslag": {
+              "samples": 54,
+              "min_kib": 1652372,
+              "max_kib": 2388700,
+              "laatste_kib": 1842876
+            },
+            "sluiten-tijdens-derde": {
+              "samples": 15,
+              "min_kib": 1085280,
+              "max_kib": 1916744,
+              "laatste_kib": 1085996
+            },
+            "nieuw-document-rust": {
+              "samples": 25,
+              "min_kib": 1070436,
+              "max_kib": 1085336,
+              "laatste_kib": 1071144
+            }
+          },
+          "jobs": [
+            {
+              "capture_ms": 111,
+              "start": 31122,
+              "versie": "9ad08ef49c0ab9b4-7",
+              "worker_ms": 5281,
+              "gereed": true,
+              "workerStarts": 1,
+              "opdracht": 1
+            },
+            {
+              "capture_ms": 93.00000000001455,
+              "start": 121112.00000000001,
+              "versie": "9ad08ef49c0ab9b4-16",
+              "worker_ms": 2040,
+              "gereed": true,
+              "workerStarts": 1,
+              "opdracht": 2
+            }
+          ],
+          "keyup_tot_twee_raf_ms": {
+            "waarden": [
+              1047,
+              1010,
+              699.0000000000036,
+              854,
+              963.0000000000036,
+              929.9999999999964,
+              1191,
+              984
+            ],
+            "mediaan": 973.5000000000018,
+            "max": 1191
+          },
+          "invoer_volledig_voor_eerste_capture": {
+            "aantal": 4,
+            "waarden_ms": [
+              1047,
+              1010,
+              699.0000000000036,
+              854
+            ],
+            "mediaan_ms": 932.0
+          },
+          "selectie": {
+            "begin": 37430,
+            "worker_bezig": false,
+            "eind": 41698,
+            "extra_groepen": 2,
+            "worker_gereed_na": true,
+            "bronexact": true,
+            "undo_groepen": 1
+          }
+        },
+        {
+          "ronde": "guard",
+          "samples": 343,
+          "webproces_RSS_min_kib": 43184,
+          "webproces_RSS_max_kib": 2291056,
+          "fases": {
+            "openen": {
+              "samples": 50,
+              "min_kib": 43184,
+              "max_kib": 1318132,
+              "laatste_kib": 1227976
+            },
+            "acht-fysieke-toetsen": {
+              "samples": 26,
+              "min_kib": 1249212,
+              "max_kib": 1673004,
+              "laatste_kib": 1673004
+            },
+            "koude-export-en-selectie": {
+              "samples": 10,
+              "min_kib": 1617952,
+              "max_kib": 1818332,
+              "laatste_kib": 1818332
+            },
+            "wachten-warme-export": {
+              "samples": 163,
+              "min_kib": 1427288,
+              "max_kib": 1676180,
+              "laatste_kib": 1525708
+            },
+            "gewone-opslag": {
+              "samples": 54,
+              "min_kib": 1567184,
+              "max_kib": 2291056,
+              "laatste_kib": 1817952
+            },
+            "sluiten-tijdens-derde": {
+              "samples": 14,
+              "min_kib": 1098348,
+              "max_kib": 1901124,
+              "laatste_kib": 1122720
+            },
+            "nieuw-document-rust": {
+              "samples": 25,
+              "min_kib": 1110556,
+              "max_kib": 1124360,
+              "laatste_kib": 1110876
+            }
+          },
+          "jobs": [
+            {
+              "capture_ms": 110.99999999999636,
+              "start": 31110,
+              "versie": "0b32cb7dfa4165b8-7",
+              "worker_ms": 6211,
+              "gereed": true,
+              "stop": 37436,
+              "duur_ms": 6326,
+              "bron_parse_ms": 2061,
+              "host_controle_ms": 43.000000000000455,
+              "bron_parses": 1,
+              "workerStarts": 1,
+              "opdracht": 1
+            },
+            {
+              "capture_ms": 93,
+              "start": 121154,
+              "versie": "0b32cb7dfa4165b8-16",
+              "worker_ms": 2087,
+              "gereed": true,
+              "stop": 123289,
+              "duur_ms": 2135,
+              "bron_parse_ms": 0,
+              "host_controle_ms": 35.99999999998545,
+              "bron_parses": 1,
+              "workerStarts": 1,
+              "opdracht": 2
+            }
+          ],
+          "keyup_tot_twee_raf_ms": {
+            "waarden": [
+              1067,
+              817.9999999999964,
+              854,
+              734.9999999999964,
+              981.0000000000036,
+              1901,
+              893,
+              1249
+            ],
+            "mediaan": 937.0000000000018,
+            "max": 1901
+          },
+          "invoer_volledig_voor_eerste_capture": {
+            "aantal": 4,
+            "waarden_ms": [
+              1067,
+              817.9999999999964,
+              854,
+              734.9999999999964
+            ],
+            "mediaan_ms": 835.9999999999982
+          },
+          "selectie": {
+            "begin": 37607,
+            "worker_bezig": false,
+            "eind": 41868,
+            "extra_groepen": 2,
+            "worker_gereed_na": true,
+            "bronexact": true,
+            "undo_groepen": 1
+          }
+        }
+      ],
+      "grenzen": [
+        "Eén verse controle en één verse kandidaat, vaste volgorde. Geen omgekeerde herhalingen, causaliteits-/snelheidsgoedkeuring of fysieke paint-/FPS-meting.",
+        "RSS van het gehele WebKit-webproces met gedeelde pagina’s, UI/layout/fonts/JIT/authoring- en herstelworkers. Geen afzonderlijke workerheap, USS/PSS, GC- of lekacceptatie.",
+        "Inspectie en proefhooks houden referenties vast; beeldstabilisatie leest canvasbeelden. Fases zijn grove scriptlabels en geen precieze worker-CPU-attributie. Sampler start kort na processtart; vroegste piek kan ontbreken.",
+        "Eén extra bron wordt na sluiten bewerkt; geen lange gebruiksduur, meerdere grote documenten of algemene geheugenlimietacceptatie."
+      ]
+    },
+    "guard_cache": "Eén bronparse voor beide exports in dezelfde worker. Eerste bronparse 2061 ms, warme bronparse nul; hostvergelijking circa 43/36 ms. Capture 111/93 ms. Werk in de worker 6211/2087 ms; hoofdthread van workerstart tot antwoord 6326/2135 ms. Dit zijn verschillende koude/warme standen, geen causale snelheidsverdeling.",
+    "controle_timing": "Capture 111/93 ms, workerwerk 5281/2040 ms. Mediaan van acht keyup-tot-twee-rAF-metingen 973,5 ms, piek 1191 ms. Kandidaat mediaan 937 ms, piek 1901 ms. Geen snelheidsverbetering aangetoond en geen uitrol als oplossing van Writer-lag.",
+    "belangrijkste_bevinding": "Vier toetsen per ronde waren volledig afgehandeld vóór het begin van de eerste capture. Hun medianen zijn 932 ms en 836 ms. De aanhoudende invoervertraging bestaat dus al vóór deze herstelactiviteit; de volgende prioriteit is het geïsoleerde invoer-/selectiepad profileren.",
+    "geheugen": "WebKit-webprocespiek controle 2388700 KiB, guard 2291056 KiB, circa 2,28/2,19 GiB. Na sluiten en nieuw document circa 1071144/1110876 KiB aan het einde van de rustfase. Hele proces-RSS inclusief gedeelde pagina’s/layout/fonts/JIT/authoring- en herstelworkers, niet de heap van de herstelworker. Inspectie houdt referenties vast en beeldstabilisatie leest canvassen; geen lek- of GC-goedkeuring en geen causale geheugenverbetering uit één paar.",
+    "visueel": {
+      "bekeken": {
+        "controle/twee-herstelkopieen.png": "3bb05f7ac9530228df3136acb8e79b93828b79ef23ca7018419e321b35a41698",
+        "controle/nieuw-na-afbreken.png": "12017204e92ce54a73c450258661e528c1a51f0f547de63c33c275864f50394d",
+        "guard/twee-herstelkopieen.png": "3bb05f7ac9530228df3136acb8e79b93828b79ef23ca7018419e321b35a41698",
+        "guard/nieuw-na-afbreken.png": "12017204e92ce54a73c450258661e528c1a51f0f547de63c33c275864f50394d"
+      },
+      "bereik": "Beide rijke eindstanden en beide nieuwe documenten zichtbaar gecontroleerd; geen volledige 65-pagina-/glyph-/selectieoverlay-/pixelacceptatie."
+    },
+    "rondes": {
+      "controle": {
+        "geslaagd": true,
+        "programma_sha256": "5cd017622b739a124d4c158b3c4596c4b6aa78969521e9834fbdfa2be0d15db6",
+        "letters": [
+          {
+            "letter": "m",
+            "eerste": 24927,
+            "laatste": 24927,
+            "voorMutatie": 25397.000000000004,
+            "naMutatie": 25406,
+            "renderlijst": 25980,
+            "frame": 26277,
+            "keyup": 25230,
+            "eersteTotMutatie": 479,
+            "eersteTotRenderlijst": 1053,
+            "eersteTotFrame": 1350,
+            "keyupTotFrame": 1047,
+            "mutatieVoorFrame": true,
+            "leesAantal": 33,
+            "leesTijd": 16.999999999985448,
+            "bronExact": true
+          },
+          {
+            "letter": "n",
+            "eerste": 26644.000000000004,
+            "laatste": 26644.000000000004,
+            "voorMutatie": 26762,
+            "naMutatie": 26768,
+            "renderlijst": 27462,
+            "frame": 27677,
+            "keyup": 26667,
+            "eersteTotMutatie": 123.99999999999636,
+            "eersteTotRenderlijst": 817.9999999999964,
+            "eersteTotFrame": 1032.9999999999964,
+            "keyupTotFrame": 1010,
+            "mutatieVoorFrame": true,
+            "leesAantal": 21,
+            "leesTijd": 12.999999999992724,
+            "bronExact": true
+          },
+          {
+            "letter": "o",
+            "eerste": 28156.000000000004,
+            "laatste": 28156.000000000004,
+            "voorMutatie": 28302,
+            "naMutatie": 28306,
+            "renderlijst": 28791,
+            "frame": 28961.000000000004,
+            "keyup": 28262,
+            "eersteTotMutatie": 149.99999999999636,
+            "eersteTotRenderlijst": 634.9999999999964,
+            "eersteTotFrame": 805,
+            "keyupTotFrame": 699.0000000000036,
+            "mutatieVoorFrame": true,
+            "leesAantal": 47,
+            "leesTijd": 33.000000000010914,
+            "bronExact": true
+          },
+          {
+            "letter": "p",
+            "eerste": 29396,
+            "laatste": 29396,
+            "voorMutatie": 29572,
+            "naMutatie": 29574,
+            "renderlijst": 30184,
+            "frame": 30267,
+            "keyup": 29413,
+            "eersteTotMutatie": 178,
+            "eersteTotRenderlijst": 788,
+            "eersteTotFrame": 871,
+            "keyupTotFrame": 854,
+            "mutatieVoorFrame": true,
+            "leesAantal": 33,
+            "leesTijd": 19.999999999996362,
+            "bronExact": true
+          },
+          {
+            "letter": "q",
+            "eerste": 30611,
+            "laatste": 30611,
+            "voorMutatie": 30733,
+            "naMutatie": 30736,
+            "renderlijst": 31502,
+            "frame": 31592.000000000004,
+            "keyup": 30629,
+            "eersteTotMutatie": 125,
+            "eersteTotRenderlijst": 891,
+            "eersteTotFrame": 981.0000000000036,
+            "keyupTotFrame": 963.0000000000036,
+            "mutatieVoorFrame": true,
+            "leesAantal": 17,
+            "leesTijd": 5.999999999992724,
+            "bronExact": true
+          },
+          {
+            "letter": "r",
+            "eerste": 32284,
+            "laatste": 32284,
+            "voorMutatie": 32487.000000000004,
+            "naMutatie": 32490.000000000004,
+            "renderlijst": 33221,
+            "frame": 33359,
+            "keyup": 32429.000000000004,
+            "eersteTotMutatie": 206.00000000000364,
+            "eersteTotRenderlijst": 937,
+            "eersteTotFrame": 1075,
+            "keyupTotFrame": 929.9999999999964,
+            "mutatieVoorFrame": true,
+            "leesAantal": 32,
+            "leesTijd": 20,
+            "bronExact": true
+          },
+          {
+            "letter": "s",
+            "eerste": 33793,
+            "laatste": 33793,
+            "voorMutatie": 34079,
+            "naMutatie": 34083,
+            "renderlijst": 35039,
+            "frame": 35194,
+            "keyup": 34003,
+            "eersteTotMutatie": 290,
+            "eersteTotRenderlijst": 1246,
+            "eersteTotFrame": 1401,
+            "keyupTotFrame": 1191,
+            "mutatieVoorFrame": true,
+            "leesAantal": 35,
+            "leesTijd": 24.999999999992724,
+            "bronExact": true
+          },
+          {
+            "letter": "t",
+            "eerste": 35771,
+            "laatste": 35771,
+            "voorMutatie": 36037,
+            "naMutatie": 36040,
+            "renderlijst": 36808,
+            "frame": 36942,
+            "keyup": 35958,
+            "eersteTotMutatie": 269,
+            "eersteTotRenderlijst": 1037,
+            "eersteTotFrame": 1171,
+            "keyupTotFrame": 984,
+            "mutatieVoorFrame": true,
+            "leesAantal": 37,
+            "leesTijd": 25.99999999996362,
+            "bronExact": true
+          }
+        ],
+        "selectie_bij_export": {
+          "begin": 37430,
+          "worker_bezig": false,
+          "eind": 41698,
+          "extra_groepen": 2,
+          "worker_gereed_na": true,
+          "bronexact": true,
+          "undo_groepen": 1
+        },
+        "twee_opdrachten": [
+          {
+            "capture_ms": 111,
+            "start": 31122,
+            "versie": "9ad08ef49c0ab9b4-7",
+            "worker_ms": 5281,
+            "gereed": true,
+            "workerStarts": 1,
+            "opdracht": 1
+          },
+          {
+            "capture_ms": 93.00000000001455,
+            "start": 121112.00000000001,
+            "versie": "9ad08ef49c0ab9b4-16",
+            "worker_ms": 2040,
+            "gereed": true,
+            "workerStarts": 1,
+            "opdracht": 2
+          }
+        ],
+        "meting_bij_einde": [
+          {
+            "capture_ms": 111,
+            "start": 31122,
+            "versie": "9ad08ef49c0ab9b4-7",
+            "worker_ms": 5281,
+            "gereed": true,
+            "workerStarts": 1,
+            "opdracht": 1
+          },
+          {
+            "capture_ms": 93.00000000001455,
+            "start": 121112.00000000001,
+            "versie": "9ad08ef49c0ab9b4-16",
+            "worker_ms": 2040,
+            "gereed": true,
+            "workerStarts": 1,
+            "opdracht": 2
+          },
+          {
+            "capture_ms": 91,
+            "start": 151153,
+            "versie": "9ad08ef49c0ab9b4-19",
+            "worker_ms": null,
+            "gereed": false
+          }
+        ],
+        "nieuw_na_afbreken": {
+          "tekst_exact": true,
+          "oude_export_niet_gepubliceerd": true
+        },
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        },
+        "geheugen_afgebroken": []
+      },
+      "guard": {
+        "geslaagd": true,
+        "programma_sha256": "0f22ff0812f46acab03fdfe52d01f7a58235d7ae98aaaab447fd41bbea9f5224",
+        "letters": [
+          {
+            "letter": "m",
+            "eerste": 24718,
+            "laatste": 24718,
+            "voorMutatie": 25119,
+            "naMutatie": 25124,
+            "renderlijst": 25837,
+            "frame": 26000,
+            "keyup": 24933,
+            "eersteTotMutatie": 406,
+            "eersteTotRenderlijst": 1119,
+            "eersteTotFrame": 1282,
+            "keyupTotFrame": 1067,
+            "mutatieVoorFrame": true,
+            "leesAantal": 32,
+            "leesTijd": 22.000000000007276,
+            "bronExact": true
+          },
+          {
+            "letter": "n",
+            "eerste": 26601,
+            "laatste": 26601,
+            "voorMutatie": 26715,
+            "naMutatie": 26718,
+            "renderlijst": 27355,
+            "frame": 27436,
+            "keyup": 26618.000000000004,
+            "eersteTotMutatie": 117,
+            "eersteTotRenderlijst": 754,
+            "eersteTotFrame": 835,
+            "keyupTotFrame": 817.9999999999964,
+            "mutatieVoorFrame": true,
+            "leesAantal": 29,
+            "leesTijd": 14.000000000007276,
+            "bronExact": true
+          },
+          {
+            "letter": "o",
+            "eerste": 27819,
+            "laatste": 27819,
+            "voorMutatie": 27967.000000000004,
+            "naMutatie": 27972,
+            "renderlijst": 28669,
+            "frame": 28777,
+            "keyup": 27923,
+            "eersteTotMutatie": 153,
+            "eersteTotRenderlijst": 850,
+            "eersteTotFrame": 958,
+            "keyupTotFrame": 854,
+            "mutatieVoorFrame": true,
+            "leesAantal": 53,
+            "leesTijd": 29.000000000010914,
+            "bronExact": true
+          },
+          {
+            "letter": "p",
+            "eerste": 29204,
+            "laatste": 29204,
+            "voorMutatie": 29349,
+            "naMutatie": 29352,
+            "renderlijst": 29804.000000000004,
+            "frame": 30042,
+            "keyup": 29307.000000000004,
+            "eersteTotMutatie": 148,
+            "eersteTotRenderlijst": 600.0000000000036,
+            "eersteTotFrame": 838,
+            "keyupTotFrame": 734.9999999999964,
+            "mutatieVoorFrame": true,
+            "leesAantal": 48,
+            "leesTijd": 19.000000000010914,
+            "bronExact": true
+          },
+          {
+            "letter": "q",
+            "eerste": 30529,
+            "laatste": 30529,
+            "voorMutatie": 30650.000000000004,
+            "naMutatie": 30652,
+            "renderlijst": 31226,
+            "frame": 31531.000000000004,
+            "keyup": 30550,
+            "eersteTotMutatie": 123,
+            "eersteTotRenderlijst": 697,
+            "eersteTotFrame": 1002.0000000000036,
+            "keyupTotFrame": 981.0000000000036,
+            "mutatieVoorFrame": true,
+            "leesAantal": 12,
+            "leesTijd": 3.000000000007276,
+            "bronExact": true
+          },
+          {
+            "letter": "r",
+            "eerste": 31975,
+            "laatste": 31975,
+            "voorMutatie": 32125,
+            "naMutatie": 32131,
+            "renderlijst": 33725,
+            "frame": 33896,
+            "keyup": 31995,
+            "eersteTotMutatie": 156,
+            "eersteTotRenderlijst": 1750,
+            "eersteTotFrame": 1921,
+            "keyupTotFrame": 1901,
+            "mutatieVoorFrame": true,
+            "leesAantal": 29,
+            "leesTijd": 25.999999999996362,
+            "bronExact": true
+          },
+          {
+            "letter": "s",
+            "eerste": 34383,
+            "laatste": 34383,
+            "voorMutatie": 34534,
+            "naMutatie": 34538.00000000001,
+            "renderlijst": 35340,
+            "frame": 35426,
+            "keyup": 34533,
+            "eersteTotMutatie": 155.00000000000728,
+            "eersteTotRenderlijst": 957,
+            "eersteTotFrame": 1043,
+            "keyupTotFrame": 893,
+            "mutatieVoorFrame": true,
+            "leesAantal": 31,
+            "leesTijd": 20.000000000021828,
+            "bronExact": true
+          },
+          {
+            "letter": "t",
+            "eerste": 35857,
+            "laatste": 35857,
+            "voorMutatie": 36021,
+            "naMutatie": 36024,
+            "renderlijst": 37140,
+            "frame": 37269,
+            "keyup": 36020,
+            "eersteTotMutatie": 167,
+            "eersteTotRenderlijst": 1283,
+            "eersteTotFrame": 1412,
+            "keyupTotFrame": 1249,
+            "mutatieVoorFrame": true,
+            "leesAantal": 29,
+            "leesTijd": 22.999999999992724,
+            "bronExact": true
+          }
+        ],
+        "selectie_bij_export": {
+          "begin": 37607,
+          "worker_bezig": false,
+          "eind": 41868,
+          "extra_groepen": 2,
+          "worker_gereed_na": true,
+          "bronexact": true,
+          "undo_groepen": 1
+        },
+        "twee_opdrachten": [
+          {
+            "capture_ms": 110.99999999999636,
+            "start": 31110,
+            "versie": "0b32cb7dfa4165b8-7",
+            "worker_ms": 6211,
+            "gereed": true,
+            "stop": 37436,
+            "duur_ms": 6326,
+            "bron_parse_ms": 2061,
+            "host_controle_ms": 43.000000000000455,
+            "bron_parses": 1,
+            "workerStarts": 1,
+            "opdracht": 1
+          },
+          {
+            "capture_ms": 93,
+            "start": 121154,
+            "versie": "0b32cb7dfa4165b8-16",
+            "worker_ms": 2087,
+            "gereed": true,
+            "stop": 123289,
+            "duur_ms": 2135,
+            "bron_parse_ms": 0,
+            "host_controle_ms": 35.99999999998545,
+            "bron_parses": 1,
+            "workerStarts": 1,
+            "opdracht": 2
+          }
+        ],
+        "meting_bij_einde": [
+          {
+            "capture_ms": 110.99999999999636,
+            "start": 31110,
+            "versie": "0b32cb7dfa4165b8-7",
+            "worker_ms": 6211,
+            "gereed": true,
+            "stop": 37436,
+            "duur_ms": 6326,
+            "bron_parse_ms": 2061,
+            "host_controle_ms": 43.000000000000455,
+            "bron_parses": 1,
+            "workerStarts": 1,
+            "opdracht": 1
+          },
+          {
+            "capture_ms": 93,
+            "start": 121154,
+            "versie": "0b32cb7dfa4165b8-16",
+            "worker_ms": 2087,
+            "gereed": true,
+            "stop": 123289,
+            "duur_ms": 2135,
+            "bron_parse_ms": 0,
+            "host_controle_ms": 35.99999999998545,
+            "bron_parses": 1,
+            "workerStarts": 1,
+            "opdracht": 2
+          },
+          {
+            "capture_ms": 94.0000000000291,
+            "start": 151164.00000000003,
+            "versie": "0b32cb7dfa4165b8-18",
+            "worker_ms": null,
+            "gereed": false
+          }
+        ],
+        "nieuw_na_afbreken": {
+          "tekst_exact": true,
+          "oude_export_niet_gepubliceerd": true
+        },
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        },
+        "geheugen_afgebroken": []
+      }
+    }
+  },
+  "bronpinnen": {
+    "nieuwe_native_binary_sha256": "0f22ff0812f46acab03fdfe52d01f7a58235d7ae98aaaab447fd41bbea9f5224",
+    "proefscript_sha256": "f84c1a621de7adb4bf7c2473ae62e8c27a5d1fefc4298b5aca9372ef73ddce6b",
+    "metadata_helper_sha256": "165fdace74b169ebf2f969b0efeeb940d4699209a13994b21a916a1d1ac6e224",
+    "worker_sha256": "d59fb16a17a04e0e8675750e30ff6990744c6219746ce274af86c9783f36109f",
+    "rijke_bron_sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "actieve_vendor_wasm_sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81"
+  },
+  "inbedding": {
+    "hoofdthread_en_worker": {
+      "editors-C0RtiaFc.js": {
+        "sha256": "45ac14092940972dce923240f7a0c8077672baa1f89240341a6428078df37a5c",
+        "in_ELF_exact": true
+      },
+      "herstel.worker-BV5pnUfP.js": {
+        "sha256": "f8e86f5a410e5d44416e4a2ad3ce08d904c9c354d7a3a9148190ad11a09c15e1",
+        "in_ELF_exact": true
+      },
+      "index-DYNjk0No.js": {
+        "sha256": "edec08b794c0b91ca877103f2b699119aa574b98eb28b267cf19f65e7210cf6e",
+        "in_ELF_exact": true
+      }
+    },
+    "vendor_wasm_exact": true
+  },
+  "behoud": {
+    "bestaande_desktop_ELFs_sha_exact": 72,
+    "oudere_onderzoeksbinaries_sha_exact": 5,
+    "standaarddist_byte_mode_mtime_exact": 529,
+    "actieve_vendor_wasm_exact": true,
+    "productbron_ongewijzigd": true,
+    "nieuwe_eigen_native_binary": "0f22ff0812f46acab03fdfe52d01f7a58235d7ae98aaaab447fd41bbea9f5224"
+  },
+  "niet_getoetst": [
+    "Selecteren tijdens daadwerkelijk actieve herstelworker niet behaald: beide rondes begonnen na diens antwoord. Geen overlappende selectielatentieacceptatie of volledige 65-pagina-/glyph-/selectieoverlay-/pixelacceptatie.",
+    "Geen omgekeerde herhalingen, meerdere gelijktijdige grote documenten, langdurig gebruik, afzonderlijke workerheap/USS/PSS, gedwongen GC of lekacceptatie. Eerdere metadata-/opmerkinggrenzen blijven afzonderlijk bewijs; deze grotere fixture bevat geen opmerkingen/noten.",
+    "Productcode, normale desktopkoppeling, release en gebruikersprofielen ongewijzigd. Volledige frontend-/Rust-suites en normale frontend niet opnieuw uitgevoerd; private TypeScript/frontend/native build wel. Andere platforms/edities/schema 3/installers/hosted/CI niet afzonderlijk gecontroleerd. Geen issue/migratiegebied gesloten of worker gepromoveerd."
+  ],
+  "volgende_stap": "Eerst het invoerpad vóór herstel geïsoleerd profileren op dezelfde grote bron: verdeling tussen inputflush, Rust-rondreis, sessie-update en layout/renderlijst. Daarna alleen een aantoonbare bottleneck wijzigen en fysieke invoer/selectie/bewaren opnieuw controleren. Koude bronparsing zonder overbodige verhaal-seeding en langere geheugenproeven blijven afzonderlijk open.",
+  "archief": {
+    "pad": "docs/tests/2026-11-29-writer-herstel-rijk-host.tar.gz",
+    "sha256": "0c2a96d39d679c1c7e9237b1e6da8834c68fed73ab04b7e8338ae6beb3f99164",
+    "bestanden": 70,
+    "manifest_teruggelezen": true
+  }
+}
