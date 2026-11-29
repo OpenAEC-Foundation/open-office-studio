@@ -60,6 +60,24 @@ function auteur() {
   }
 }
 
+/** Legt Info-wijzigingen en voorlopige minuten vast zonder de levende staat te verbruiken. */
+export function legHerstelEigenschappenVast(handle: object): (bytes: Uint8Array) => Uint8Array {
+  const s = staten.get(handle);
+  const kern = { ...(s?.kern ?? {}) };
+  const minuten = Math.round((s?.actief ?? 0) / 60000);
+  return (bytes) => {
+    if (!minuten && !Object.keys(kern).length) return bytes;
+    try {
+      const wijziging: Parameters<typeof schrijfEigenschappen>[1] = { ...kern };
+      if (minuten) wijziging.bewerkingstijd = (leesEigenschappen(bytes).bewerkingstijd ?? 0) + minuten;
+      return schrijfEigenschappen(bytes, wijziging);
+    } catch (fout) {
+      console.warn("Documenteigenschappen niet bijgewerkt:", fout);
+      return bytes;
+    }
+  };
+}
+
 /**
  * Werkt de eigenschappen in de opgeslagen bytes bij. `volledig` bij echt
  * opslaan (statistieken, revisie, bewerkingstijd); anders (herladen na een
@@ -74,15 +92,12 @@ export async function werkEigenschappenBij(
   bytes: Uint8Array,
   volledig: boolean | "herstel",
 ): Promise<Uint8Array> {
+  if (volledig === "herstel") return legHerstelEigenschappenVast(handle)(bytes);
   const s = staten.get(handle);
   const echtOpslaan = volledig === true;
-  const herstelMinuten = volledig === "herstel" ? Math.round((s?.actief ?? 0) / 60000) : 0;
-  if (!echtOpslaan && !herstelMinuten && (!s || !Object.keys(s.kern).length)) return bytes;
+  if (!echtOpslaan && (!s || !Object.keys(s.kern).length)) return bytes;
   try {
     const wijziging: Parameters<typeof schrijfEigenschappen>[1] = { ...(s?.kern ?? {}) };
-    if (herstelMinuten) {
-      wijziging.bewerkingstijd = (leesEigenschappen(bytes).bewerkingstijd ?? 0) + herstelMinuten;
-    }
     if (echtOpslaan) {
       const naam = auteur();
       if (naam) wijziging.laatstGewijzigdDoor = naam;

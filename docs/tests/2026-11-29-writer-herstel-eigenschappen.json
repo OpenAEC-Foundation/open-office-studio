@@ -1,0 +1,166 @@
+{
+  "datum": "2026-11-29",
+  "status": "Gerichte implementatiestap op integratiebranch: herstel-eigenschappen vastgelegd vóór export. Algemene workerpromotie en migratieacceptatie blijven open.",
+  "basis_commit": "e51a4d6507a44f346724558e27e37ed1b9e20ec7",
+  "productbron_sha256": {
+    "src/editors.tsx": "cd8a7422a13371294835f2610b98182a52a8997e367a44dee18be49a1921a17d",
+    "src/tekst/info/opslaan.ts": "c10454e2faa99396739a73901fa357b4d04f7d681a5c73721c89c3861f572826",
+    "src/tekst/info/opslaan.test.ts": "f07cddd972a349b72673dcbee383a5d28a146bc10a0539f662f05de85d87abea"
+  },
+  "wijziging": [
+    "legHerstelEigenschappenVast maakt een eigen kopie van wachtende kern-eigenschappen en afgeronde voorlopige activiteit. De teruggegeven bytebewerking leest later geen levende staat en verbruikt geen activiteit of Info-wijzigingen.",
+    "De gewone herstelserializer legt dit na de invoerflush en vóór await ref.save vast en past de vaste gegevens daarna op de geëxporteerde bytes toe. De gewone Save behoudt de bestaande statistiek-/revisie-/datumroute. De bestaande werkEigenschappenBij-herstelmodus gebruikt dezelfde helper op haar eigen aanroepmoment.",
+    "De private workerproef roept dezelfde helper synchroon op bij CRDT-state/peer-metadata/bron/host/comments-capture ná de laatste gewone flush en past de kopie na het workerantwoord toe. Dit workerpad blijft uitsluitend eigen onderzoek met de vaste fixturehash; niet als productfunctie geactiveerd.",
+    "Geen nieuwe afhankelijkheid of UI toegevoegd. De drie gewijzigde productbestanden zijn op de hoofdbranch inhoudelijk anders dan de eerdere integratiebron; daarop wordt alleen documentatie/bewijs gespiegeld, niet blind productcode gekopieerd."
+  ],
+  "tests": {
+    "gericht": "8 opslaanproeven groen. Twee nieuwe regressies toetsen vaste titel/trefwoorden/twee voorlopige minuten na latere Info-/tijdwijziging en gewone Save, herhaald toepassen op dezelfde bron zonder bronmutatie, niet verbruiken van nieuwe staat, lege capture vóór later toegevoegde gegevens en fouttolerante kapotte bytes.",
+    "volledig": {
+      "testbestanden_geslaagd": 233,
+      "testbestanden_overgeslagen": 1,
+      "tests_geslaagd": 2398,
+      "tests_overgeslagen": 4,
+      "typescript_product": true,
+      "productie_frontend": true,
+      "productbundel_bestanden": 529,
+      "proefhooks_in_productbundel": false
+    },
+    "native": {
+      "native-worker": {
+        "programma_sha256": "d4e8b434df558a1f2d9f5834dcff79da49ff2354ae1785fcf4cc363accc08cd8",
+        "herstel_info": {
+          "titel": "VAST",
+          "trefwoorden": "eerste",
+          "nieuwere_info_wachtend": true
+        },
+        "gewone_opslag_info": {
+          "titel": "LATER",
+          "trefwoorden": "tweede",
+          "tekst_en_128_tabellen_exact": true
+        },
+        "snapshotproef": [
+          {
+            "capture_ms": 111.99999999999636,
+            "start": 31140,
+            "versie": "8151dd404e76c0b9-7",
+            "worker_ms": 5318,
+            "gereed": true,
+            "workerStarts": 1,
+            "opdracht": 1
+          }
+        ],
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      },
+      "native-gewoon": {
+        "programma_sha256": "d4e8b434df558a1f2d9f5834dcff79da49ff2354ae1785fcf4cc363accc08cd8",
+        "herstel_info": {
+          "titel": "VAST",
+          "trefwoorden": "eerste",
+          "nieuwere_info_wachtend": true
+        },
+        "gewone_opslag_info": {
+          "titel": "LATER",
+          "trefwoorden": "tweede",
+          "tekst_en_128_tabellen_exact": true
+        },
+        "snapshotproef": null,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      }
+    },
+    "native_methode": [
+      "Twee verse eigen Xvfb/XDG/dbus-processen op private Linux Tauri/WebKit-binary 2026.45.52, native tekstschema 2; geen gebruikersprofiel of venster gebruikt. Acht fysieke toetsen met bronexacte tekst, herstelkopie en gewone Ctrl+S-opslag.",
+      "Beide proeven zetten titel VAST/trefwoorden eerste via de echte applicatiefunctie zetEigenschappen. Bij de worker wordt na de vastgelegde tuple de titel LATER/trefwoorden tweede gezet. De herstelkopie bewaart VAST/eerste, de levende staat blijft LATER/tweede en een latere gewone Save bewaart LATER/tweede met alle acht toetsen en 128 tabellen exact.",
+      "De tweede proef verandert alleen de ZIP-comment van haar eigen bronkopie. Daardoor weigert de private fixturehash-route aantoonbaar en loopt de gewone herstelserializer. Een wrapper rond de echte openbare save-methode houdt het echte resultaat 50 ms vast en zet ondertussen de nieuwere Info-gegevens. Geen SDK-export vervangen of fictieve bytes gebruikt. Ook daar herstel VAST/eerste en gewone Save LATER/tweede; er is geen private snapshotworker uitgevoerd.",
+      "De properties zijn via dezelfde echte applicatiefuncties als de Info-bediening gewijzigd, niet door fysiek in het Info-venster te typen. Twee documenteindbeelden na gewone opslag bekeken; geen visuele controle van alle Info-velden of volledige glyph-/65-pagina-/pixelacceptatie.",
+      "Python ZIP/XML-controle van alle vier pakketten bevestigt titels, trefwoorden, geldige XML/ZIP en 128 tabellen. De harnassen controleren bovendien alle oorspronkelijke tabellen structureel exact en volledige actuele tekst bij normale opslag. GUI-/engine-/consolefoutlijsten leeg.",
+      "Positieve voorlopige minuten zijn gericht in de unitproeven gecontroleerd. In deze korte native proeven staat TotalTime op nul; geen native positieve-minuten- of cumulatieve-tijdacceptatie geclaimd."
+    ]
+  },
+  "pakketcontrole": {
+    "geslaagd": true,
+    "documenten": [
+      {
+        "route": "native-worker",
+        "bestand": "werkelijke-herstelkopie.docx",
+        "titel": "VAST",
+        "trefwoorden": "eerste",
+        "tabellen": 128,
+        "bewerkingstijd": "0",
+        "sha256": "21708cb2449c550c7fcdc959ee0fc6caf5a482cc13078040cb05812ef91142ac"
+      },
+      {
+        "route": "native-worker",
+        "bestand": "gewone-opslag.docx",
+        "titel": "LATER",
+        "trefwoorden": "tweede",
+        "tabellen": 128,
+        "bewerkingstijd": "0",
+        "sha256": "075fe65cc02e06b68ecd6ba705b60ad04e8b974fee4e03748258150d5df99a65"
+      },
+      {
+        "route": "native-gewoon",
+        "bestand": "werkelijke-herstelkopie.docx",
+        "titel": "VAST",
+        "trefwoorden": "eerste",
+        "tabellen": 128,
+        "bewerkingstijd": "0",
+        "sha256": "65fc94f4d483c0001266b4f50f413591f8f07334aa08c1d7aa4acf9e38e9a052"
+      },
+      {
+        "route": "native-gewoon",
+        "bestand": "gewone-opslag.docx",
+        "titel": "LATER",
+        "trefwoorden": "tweede",
+        "tabellen": 128,
+        "bewerkingstijd": "0",
+        "sha256": "87fa101d39f277dd4912d6bec61eec63f9d6409e6d198920ab84d06c649dcaf8"
+      }
+    ]
+  },
+  "inbedding": {
+    "hoofdthread_en_worker": {
+      "herstel.worker-Xh_0qXz1.js": {
+        "sha256": "a2ccb49d61231d353e4a5ca4d52f80b673f331d5d5fcc5e6899205512cdab0b1",
+        "in_ELF_exact": true
+      },
+      "editors-CqBJBuiS.js": {
+        "sha256": "5edab99d35aeb31abc08aaa7d7377eefd9acdd1bd4274f66780ce6e5b8c8be8e",
+        "in_ELF_exact": true
+      }
+    },
+    "vendor_wasm_exact": true
+  },
+  "behoud": {
+    "bestaande_desktop_ELFs_sha_exact": 67,
+    "oudere_onderzoeksbinaries_sha_exact": 5,
+    "nieuwe_eigen_onderzoeksbinary": "d4e8b434df558a1f2d9f5834dcff79da49ff2354ae1785fcf4cc363accc08cd8",
+    "standaarddist_byte_mode_mtime_exact": 529,
+    "actieve_vendor_wasm_exact": true,
+    "productwijzigingen": [
+      "src/editors.tsx",
+      "src/tekst/info/opslaan.ts",
+      "src/tekst/info/opslaan.test.ts"
+    ]
+  },
+  "niet_getoetst": [
+    "Native standaardbinary zonder proefinstrumentatie is niet apart gebouwd/gedraaid; de gewone route is functioneel via de echte terugval in dezelfde private binary getoetst. Product-TypeScript en normale productiefrontend zonder proefhooks zijn wel afzonderlijk gecontroleerd.",
+    "Herstel na eerdere gewone Save/bronvervanging, cumulatieve bewerkingstijd over meerdere opslagen, opslag annuleren/mislukken en alle host-/comment-/app-metadata in samenhang blijven afzonderlijk te toetsen.",
+    "Gewone Save terwijl herstel nog loopt, alle tekst-/Info-/commentraces, meerdere documenten, workercrash/timeout in WebKit en langdurig/geïsoleerd geheugenonderzoek ontbreken. Geen nieuwe prestatie-A/B of snelheidsgoedkeuring uit de geïnstrumenteerde propertyproeven afgeleid.",
+    "De volledige frontendtests dekken geen volledige functiegelijkheid. Andere platforms, edities, native schema 3, installers, hosted/releasevarianten en CI niet afzonderlijk gecontroleerd. Geen issue of migratiegebied voltooid verklaard; geen startkoppeling of release veranderd."
+  ],
+  "volgende_stap": "Gewone Save overlappend met herstel onderzoeken, vervolgens eerdere Save/bronvervanging en gecombineerde app-/host-/commentmetadata en geheugen/levensduur verder toetsen. Worker pas na algemene geschiktheidscontrole en passende functionele/visuele verificatie naar product promoveren.",
+  "archief": {
+    "pad": "docs/tests/2026-11-29-writer-herstel-eigenschappen.tar.gz",
+    "sha256": "4bee975f8b65ebd96f7d4aa5e1ea2f1e530067689e34ebbb1cecd9da959a4e8a",
+    "bestanden": 52,
+    "manifest_teruggelezen": true
+  }
+}

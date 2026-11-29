@@ -3,7 +3,7 @@ import { strToU8, zipSync } from "fflate";
 import type { Document } from "@betteroffice/docx/types/document";
 import { leesEigenschappen, schrijfEigenschappen } from "./docprops";
 import type { DocxEditorRef } from "@betteroffice/docx-react";
-import { noteerActiviteit, sessieMinuten, wachtendeEigenschappen, werkEigenschappenBij, zetEigenschappen } from "./opslaan";
+import { legHerstelEigenschappenVast, noteerActiviteit, sessieMinuten, wachtendeEigenschappen, werkEigenschappenBij, zetEigenschappen } from "./opslaan";
 import { taalNaam, taalOpCursor } from "./taal";
 import { leesBlokken } from "./Leesmodus";
 
@@ -15,6 +15,45 @@ const leeg = () =>
   });
 
 describe("eigenschappen bij opslaan", () => {
+  it("houdt herstel vast vóór latere Info-, tijd- en opslagwijzigingen", async () => {
+    const handle = {};
+    const bytes = schrijfEigenschappen(leeg(), { titel: "Bron", bewerkingstijd: 7, revisieOphogen: true, gewijzigd: "2025-01-02T03:04:05Z" });
+    const bron = bytes.slice();
+    zetEigenschappen(handle, { titel: "Vast", trefwoorden: "eerste" });
+    noteerActiviteit(handle, 0);
+    noteerActiviteit(handle, 120_000);
+    const herstel = legHerstelEigenschappenVast(handle);
+    zetEigenschappen(handle, { titel: "Later", trefwoorden: "tweede" });
+    noteerActiviteit(handle, 240_000);
+    // Een gewone opslag mag de al vastgelegde herstelstand niet veranderen.
+    const opgeslagen = await werkEigenschappenBij(handle, null, bytes, true);
+    expect(leesEigenschappen(opgeslagen)).toMatchObject({ titel: "Later", bewerkingstijd: 11, revisie: 2 });
+    expect(sessieMinuten(handle)).toBe(0);
+    for (let i = 0; i < 2; i++) {
+      expect(leesEigenschappen(herstel(bytes))).toMatchObject({ titel: "Vast", trefwoorden: "eerste", bewerkingstijd: 9, revisie: 1, gewijzigd: "2025-01-02T03:04:05Z" });
+      expect(bytes).toEqual(bron);
+    }
+    expect(wachtendeEigenschappen(handle)).toEqual({ titel: "Later", trefwoorden: "tweede" });
+    expect(sessieMinuten(handle)).toBe(0);
+  });
+
+  it("blijft leeg na vastleggen zonder wijzigingen en laat kapotte bytes door", () => {
+    const handle = {}, bytes = leeg();
+    const leegHerstel = legHerstelEigenschappenVast(handle);
+    zetEigenschappen(handle, { titel: "Na vastleggen" });
+    noteerActiviteit(handle, 0);
+    noteerActiviteit(handle, 60_000);
+    expect(leegHerstel(bytes)).toBe(bytes);
+    const waarschuwing = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      const kapot = new Uint8Array([1, 2, 3]);
+      expect(legHerstelEigenschappenVast(handle)(kapot)).toBe(kapot);
+      expect(waarschuwing).toHaveBeenCalledTimes(1);
+      expect(wachtendeEigenschappen(handle)).toEqual({ titel: "Na vastleggen" });
+      expect(sessieMinuten(handle)).toBe(1);
+    } finally { waarschuwing.mockRestore(); }
+  });
+
   it("zet wachtende eigenschappen, revisie, datum en bewerkingstijd", async () => {
     const handle = {};
     zetEigenschappen(handle, { titel: "Plan", trefwoorden: "a, b" });

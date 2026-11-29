@@ -25,7 +25,7 @@ import { intlLocale } from "./i18n/config";
 import { useHerladen } from "./grafieken/ui/herladen";
 import { laadFiltersUitBestand, maakRekenbladLaag } from "./lint/rekenblad-laag";
 import { werkboekBytes } from "./lint/rekenblad-filter";
-import { werkEigenschappenBij } from "./tekst/info/opslaan";
+import { legHerstelEigenschappenVast, werkEigenschappenBij } from "./tekst/info/opslaan";
 import { maakInterneOpslag } from "./tekst/gedeeld/interneOpslag";
 import type { Serialiseerder } from "./opslag";
 import { koppelEditor } from "./export/editorKoppeling";
@@ -270,10 +270,13 @@ export default function OfficeEditor(props: EditorProps) {
         exporteren.current = true;
         try {
           await ref.flushPendingInput();
+          const herstelEigenschappen = bijwerken === "herstel" ? legHerstelEigenschappenVast(herladen.api) : null;
           const bytes = await ref.save();
           if (!bytes) throw new Error(i18next.t("shell:errors.documentSaveFailed"));
           // docProps (Bestand › Info, statistieken, bewerkingstijd) bijwerken.
-          return await werkEigenschappenBij(herladen.api, ref, new Uint8Array(bytes), bijwerken);
+          return herstelEigenschappen
+            ? herstelEigenschappen(new Uint8Array(bytes))
+            : await werkEigenschappenBij(herladen.api, ref, new Uint8Array(bytes), bijwerken);
         } finally {
           exporteren.current = false;
         }
