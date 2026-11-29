@@ -1,0 +1,1452 @@
+{
+  "datum": "2026-11-29",
+  "status": "Bronsleutelvariant afzonderlijk native getoetst op twee kleine proefbronnen; geen productpromotie of brede metadata-/Writer-acceptatie.",
+  "basis_commit": "2ce83484a0ac345f9ed085c566fc70c46c872023",
+  "implementatie": [
+    "Private Vite-transformatie registreert de serializer en neemt oorspronkelijke SDK-bronsleutels tegelijk met state/peer-metadata/bron/host/opmerkingen mee. De worker bootstrapt met oorspronkelijke bronopmerkingen en controleert alle SDK-bronsleutels exact, waarna actuele host en losse opmerkingen voor export gelden.",
+    "Uitsluitend twee bytevast gepinde eigen DOCX-bronnen zijn toegelaten. Noten blijven uitgesloten. De eerdere brede opmerkingenweigering wordt alleen in deze nieuwe onderzoeksbinary vervangen door de bronsleutelroute; normale productserializer en bewaarde vorige binaries blijven ongewijzigd.",
+    "De eerste echte workerreply wordt in de hoofdthread tijdelijk vastgehouden. Daarna wijzigen Info en reacties en volgt fysieke tekstinvoer. De eigen proef roept de echte herstelserializer rechtstreeks aan en leest haar echte bytes terug; geen vervangende exportbytes, geen herkeuring van automatische timer/publicatie/I/O.",
+    "Een oude misleidende commentaarregel in de nieuwe helper is na bouwen gecorrigeerd. Beide bronvarianten bewaard; TypeScript-emit zonder commentaar bytegelijk. Geen runtimewijziging uit deze tekstcorrectie."
+  ],
+  "controles": {
+    "bouwen": "Private frontend, afzonderlijke hoofdthread-/worker-TypeScript en offline Linux-native releasebouw met tauri/custom-protocol,writer-bronjournaal groen. Drie JS-ingangen via gedecomprimeerde Brotli-cache én werkelijke ELF exact bevestigd; actieve vendor-Wasm exact.",
+    "native_bewerken": {
+      "geslaagd": true,
+      "versie": "2026.45.52",
+      "programma_sha256": "998e2de8b9a02ada198ef449e96541aee9accb570151d9f025c7af6f423e04be",
+      "script_sha256": "02567b7e218c7b6ceafc842e743f5ddbc3aacac30a63319b55d7fd8705b8e664",
+      "stappen": [],
+      "grenzen": "Eigen native bronbasisproef met twee kleine opmerkingdocumenten.\nFysieke tekstinvoer/Ctrl+S; reacties via de werkelijke React-commentcallback,\nInfo via de echte appfunctie. Directe private herstelserializer, geen automatische\ntimeracceptatie. Het eerste echte workerantwoord wordt tijdelijk vastgehouden.\n",
+      "startprogramma_sha256": "998e2de8b9a02ada198ef449e96541aee9accb570151d9f025c7af6f423e04be",
+      "eerste_opmerkingen": [
+        {
+          "id": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "sourceOrdinal": 0,
+              "content": [
+                {
+                  "type": "run",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Bronopmerking"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "author": "Bron"
+        },
+        {
+          "id": 2,
+          "parentId": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "formatting": {},
+              "content": [
+                {
+                  "type": "run",
+                  "formatting": {},
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Vastgelegde reactie"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "author": "Unknown author"
+        }
+      ],
+      "latere_opmerkingen": [
+        {
+          "id": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "sourceOrdinal": 0,
+              "content": [
+                {
+                  "type": "run",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Bronopmerking"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "author": "Bron"
+        },
+        {
+          "id": 2,
+          "parentId": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "formatting": {},
+              "content": [
+                {
+                  "type": "run",
+                  "formatting": {},
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Vastgelegde reactie"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "author": "Unknown author"
+        },
+        {
+          "id": 3,
+          "parentId": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "formatting": {},
+              "content": [
+                {
+                  "type": "run",
+                  "formatting": {},
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Nieuwere reactie"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "author": "Unknown author"
+        }
+      ],
+      "actueel_na_capture": {
+        "tekst": "VAST Alfa bèta m",
+        "info": {
+          "titel": "LATER",
+          "trefwoorden": "tweede"
+        },
+        "opmerkingen": [
+          {
+            "id": 1,
+            "author": "Bron",
+            "date": "2026-10-01T00:00:00Z",
+            "content": [
+              {
+                "type": "paragraph",
+                "sourceOrdinal": 0,
+                "content": [
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Bronopmerking"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "status": "active",
+            "paletteIndex": 0,
+            "blockContent": [
+              {
+                "type": "paragraph",
+                "sourceOrdinal": 0,
+                "content": [
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Bronopmerking"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "author": "Unknown author",
+            "date": "2026-11-29T08:59:41.995Z",
+            "content": [
+              {
+                "type": "paragraph",
+                "formatting": {},
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {},
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Vastgelegde reactie"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "parentId": 1
+          },
+          {
+            "id": 3,
+            "author": "Unknown author",
+            "date": "2026-11-29T08:59:42.800Z",
+            "content": [
+              {
+                "type": "paragraph",
+                "formatting": {},
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {},
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Nieuwere reactie"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "parentId": 1
+          }
+        ]
+      },
+      "voor_tweede": "{\"body\":[{\"attributes\":{},\"kind\":\"text\",\"text\":\"VAST Alfa bèta\"},{\"attributes\":{},\"embedKind\":\"field\",\"kind\":\"embed\",\"payload\":{\"commentId\":1,\"dirty\":false,\"displayMode\":\"result\",\"displayText\":\"\",\"fieldKind\":\"simple\",\"fieldType\":\"COMMENT\",\"fldLock\":false,\"hasCachedResult\":false,\"instruction\":\"\",\"modelKind\":\"commentReference\"}},{\"attributes\":{},\"kind\":\"text\",\"text\":\" m\"},{\"attributes\":{},\"kind\":\"pilcrow\",\"paraId\":\"0000B001\",\"properties\":{\"hangingIndent\":false}}]}",
+      "beeldstabiliteit": {
+        "eind-a": {
+          "wachtMs": 7594.999999999999,
+          "taal": "Language unknown · no spelling errors",
+          "bron": "{\"body\":[{\"attributes\":{},\"kind\":\"text\",\"text\":\"VAST Alfa bèta\"},{\"attributes\":{},\"embedKind\":\"field\",\"kind\":\"embed\",\"payload\":{\"commentId\":1,\"dirty\":false,\"displayMode\":\"result\",\"displayText\":\"\",\"fieldKind\":\"simple\",\"fieldType\":\"COMMENT\",\"fldLock\":false,\"hasCachedResult\":false,\"instruction\":\"\",\"modelKind\":\"commentReference\"}},{\"attributes\":{},\"kind\":\"text\",\"text\":\" m\"},{\"attributes\":{},\"kind\":\"pilcrow\",\"paraId\":\"0000B001\",\"properties\":{\"hangingIndent\":false}}]}",
+          "selectie": {
+            "anchor": {
+              "offset": 17,
+              "paraId": "0000B001",
+              "story": "body"
+            },
+            "head": {
+              "offset": 17,
+              "paraId": "0000B001",
+              "story": "body"
+            }
+          }
+        },
+        "eind-b": {
+          "wachtMs": 7770,
+          "taal": "Language unknown · no spelling errors",
+          "bron": "{\"body\":[{\"attributes\":{},\"kind\":\"text\",\"text\":\"BRONB LATER VAST Alfa bèta\"},{\"attributes\":{},\"embedKind\":\"field\",\"kind\":\"embed\",\"payload\":{\"commentId\":1,\"dirty\":false,\"displayMode\":\"result\",\"displayText\":\"\",\"fieldKind\":\"simple\",\"fieldType\":\"COMMENT\",\"fldLock\":false,\"hasCachedResult\":false,\"instruction\":\"\",\"modelKind\":\"commentReference\"}},{\"attributes\":{},\"kind\":\"pilcrow\",\"paraId\":\"0000B001\",\"properties\":{\"hangingIndent\":false}}]}",
+          "selectie": {
+            "anchor": {
+              "offset": 6,
+              "paraId": "0000B001",
+              "story": "body"
+            },
+            "head": {
+              "offset": 6,
+              "paraId": "0000B001",
+              "story": "body"
+            }
+          }
+        }
+      },
+      "native_a": {
+        "tekst": "VAST Alfa bèta m",
+        "opmerkingen": [
+          {
+            "id": 1,
+            "author": "Bron",
+            "date": "2026-10-01T00:00:00Z",
+            "content": [
+              {
+                "type": "paragraph",
+                "sourceOrdinal": 0,
+                "content": [
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Bronopmerking"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "status": "active",
+            "paletteIndex": 0,
+            "blockContent": [
+              {
+                "type": "paragraph",
+                "sourceOrdinal": 0,
+                "content": [
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Bronopmerking"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "author": "Unknown author",
+            "date": "2026-11-29T08:59:41.995Z",
+            "content": [
+              {
+                "type": "paragraph",
+                "formatting": {},
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {},
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Vastgelegde reactie"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "parentId": 1
+          },
+          {
+            "id": 3,
+            "author": "Unknown author",
+            "date": "2026-11-29T08:59:42.800Z",
+            "content": [
+              {
+                "type": "paragraph",
+                "formatting": {},
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {},
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Nieuwere reactie"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "parentId": 1
+          }
+        ],
+        "info": {
+          "titel": "LATER",
+          "trefwoorden": "tweede"
+        },
+        "jobs": [
+          {
+            "capture_ms": 3,
+            "start": 5117,
+            "versie": "e7031fbb3a16eab3-7",
+            "worker_ms": 876,
+            "gereed": true,
+            "workerStarts": 1,
+            "opdracht": 1
+          },
+          {
+            "capture_ms": 1.0000000000009095,
+            "start": 6882.000000000001,
+            "versie": "e7031fbb3a16eab3-9",
+            "worker_ms": 52,
+            "gereed": true,
+            "workerStarts": 1,
+            "opdracht": 2
+          }
+        ]
+      },
+      "tweede_bron_opmerkingen": [
+        {
+          "id": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "paraId": "27BA826F",
+              "sourceOrdinal": 0,
+              "content": [
+                {
+                  "type": "run",
+                  "formatting": {
+                    "styleId": "CommentReference"
+                  },
+                  "content": []
+                },
+                {
+                  "type": "run",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Nieuwere opmerking"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "author": "Later"
+        },
+        {
+          "id": 2,
+          "parentId": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "formatting": {},
+              "content": [
+                {
+                  "type": "run",
+                  "formatting": {},
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Reactie tweede bron"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "author": "Unknown author"
+        }
+      ],
+      "native_b": {
+        "tekst": "BRONB LATER VAST Alfa bèta",
+        "opmerkingen": [
+          {
+            "id": 1,
+            "author": "Later",
+            "initials": "",
+            "date": "2026-10-01T00:00:00Z",
+            "content": [
+              {
+                "type": "paragraph",
+                "paraId": "27BA826F",
+                "sourceOrdinal": 0,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Nieuwere opmerking"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "status": "active",
+            "durableId": "357CDCCC",
+            "paraId": "27BA826F",
+            "paletteIndex": 0,
+            "blockContent": [
+              {
+                "type": "paragraph",
+                "paraId": "27BA826F",
+                "sourceOrdinal": 0,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Nieuwere opmerking"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "author": "Unknown author",
+            "date": "2026-11-29T08:59:54.542Z",
+            "content": [
+              {
+                "type": "paragraph",
+                "formatting": {},
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {},
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Reactie tweede bron"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "parentId": 1
+          }
+        ],
+        "info": {
+          "titel": "TWEEDE BRON",
+          "trefwoorden": "derde"
+        },
+        "jobs": [
+          {
+            "capture_ms": 3,
+            "start": 5117,
+            "versie": "e7031fbb3a16eab3-7",
+            "worker_ms": 876,
+            "gereed": true,
+            "workerStarts": 1,
+            "opdracht": 1
+          },
+          {
+            "capture_ms": 1.0000000000009095,
+            "start": 6882.000000000001,
+            "versie": "e7031fbb3a16eab3-9",
+            "worker_ms": 52,
+            "gereed": true,
+            "workerStarts": 1,
+            "opdracht": 2
+          },
+          {
+            "capture_ms": 2,
+            "start": 18698,
+            "versie": "d66ba6f34c73a6a1-8",
+            "worker_ms": 956,
+            "gereed": true,
+            "workerStarts": 2,
+            "opdracht": 1
+          }
+        ]
+      },
+      "fouten": {
+        "gui": [],
+        "engine": [],
+        "console": []
+      }
+    },
+    "native_heropenen": {
+      "geslaagd": true,
+      "a": {
+        "tekst": "VAST Alfa bèta m",
+        "opmerkingen": [
+          {
+            "id": 1,
+            "author": "Bron",
+            "initials": "",
+            "date": "2026-10-01T00:00:00Z",
+            "content": [
+              {
+                "type": "paragraph",
+                "paraId": "27BA826F",
+                "sourceOrdinal": 0,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Bronopmerking"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "status": "active",
+            "durableId": "357CDCCC",
+            "paraId": "27BA826F",
+            "paletteIndex": 0,
+            "blockContent": [
+              {
+                "type": "paragraph",
+                "paraId": "27BA826F",
+                "sourceOrdinal": 0,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Bronopmerking"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "author": "Unknown author",
+            "initials": "",
+            "date": "2026-11-29T08:59:41Z",
+            "content": [
+              {
+                "type": "paragraph",
+                "paraId": "6E9E7736",
+                "sourceOrdinal": 1,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Vastgelegde reactie"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "parentId": 1,
+            "status": "active",
+            "durableId": "7250DC9A",
+            "paraId": "6E9E7736",
+            "paletteIndex": 1,
+            "blockContent": [
+              {
+                "type": "paragraph",
+                "paraId": "6E9E7736",
+                "sourceOrdinal": 1,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Vastgelegde reactie"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "author": "Unknown author",
+            "initials": "",
+            "date": "2026-11-29T08:59:42Z",
+            "content": [
+              {
+                "type": "paragraph",
+                "paraId": "35826C0F",
+                "sourceOrdinal": 2,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Nieuwere reactie"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "parentId": 1,
+            "status": "active",
+            "durableId": "51B28779",
+            "paraId": "35826C0F",
+            "paletteIndex": 1,
+            "blockContent": [
+              {
+                "type": "paragraph",
+                "paraId": "35826C0F",
+                "sourceOrdinal": 2,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Nieuwere reactie"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "b": {
+        "tekst": "BRONB LATER VAST Alfa bèta",
+        "opmerkingen": [
+          {
+            "id": 1,
+            "author": "Later",
+            "initials": "",
+            "date": "2026-10-01T00:00:00Z",
+            "content": [
+              {
+                "type": "paragraph",
+                "paraId": "27BA826F",
+                "sourceOrdinal": 0,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Nieuwere opmerking"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "status": "active",
+            "durableId": "357CDCCC",
+            "paraId": "27BA826F",
+            "paletteIndex": 0,
+            "blockContent": [
+              {
+                "type": "paragraph",
+                "paraId": "27BA826F",
+                "sourceOrdinal": 0,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Nieuwere opmerking"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "author": "Unknown author",
+            "initials": "",
+            "date": "2026-11-29T08:59:54Z",
+            "content": [
+              {
+                "type": "paragraph",
+                "paraId": "6E9E7736",
+                "sourceOrdinal": 1,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Reactie tweede bron"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "parentId": 1,
+            "status": "active",
+            "durableId": "388581F7",
+            "paraId": "6E9E7736",
+            "paletteIndex": 1,
+            "blockContent": [
+              {
+                "type": "paragraph",
+                "paraId": "6E9E7736",
+                "sourceOrdinal": 1,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Reactie tweede bron"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "fouten": {
+        "gui": [],
+        "engine": [],
+        "console": []
+      }
+    },
+    "native_uitklappen": {
+      "geslaagd": true,
+      "a": {
+        "tekst": "VAST Alfa bèta m",
+        "opmerkingen": [
+          {
+            "id": 1,
+            "author": "Bron",
+            "initials": "",
+            "date": "2026-10-01T00:00:00Z",
+            "content": [
+              {
+                "type": "paragraph",
+                "paraId": "27BA826F",
+                "sourceOrdinal": 0,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Bronopmerking"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "status": "active",
+            "durableId": "357CDCCC",
+            "paraId": "27BA826F",
+            "paletteIndex": 0,
+            "blockContent": [
+              {
+                "type": "paragraph",
+                "paraId": "27BA826F",
+                "sourceOrdinal": 0,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Bronopmerking"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "author": "Unknown author",
+            "initials": "",
+            "date": "2026-11-29T08:59:41Z",
+            "content": [
+              {
+                "type": "paragraph",
+                "paraId": "6E9E7736",
+                "sourceOrdinal": 1,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Vastgelegde reactie"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "parentId": 1,
+            "status": "active",
+            "durableId": "7250DC9A",
+            "paraId": "6E9E7736",
+            "paletteIndex": 1,
+            "blockContent": [
+              {
+                "type": "paragraph",
+                "paraId": "6E9E7736",
+                "sourceOrdinal": 1,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Vastgelegde reactie"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "author": "Unknown author",
+            "initials": "",
+            "date": "2026-11-29T08:59:42Z",
+            "content": [
+              {
+                "type": "paragraph",
+                "paraId": "35826C0F",
+                "sourceOrdinal": 2,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Nieuwere reactie"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "parentId": 1,
+            "status": "active",
+            "durableId": "51B28779",
+            "paraId": "35826C0F",
+            "paletteIndex": 1,
+            "blockContent": [
+              {
+                "type": "paragraph",
+                "paraId": "35826C0F",
+                "sourceOrdinal": 2,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Nieuwere reactie"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "b": {
+        "tekst": "BRONB LATER VAST Alfa bèta",
+        "opmerkingen": [
+          {
+            "id": 1,
+            "author": "Later",
+            "initials": "",
+            "date": "2026-10-01T00:00:00Z",
+            "content": [
+              {
+                "type": "paragraph",
+                "paraId": "27BA826F",
+                "sourceOrdinal": 0,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Nieuwere opmerking"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "status": "active",
+            "durableId": "357CDCCC",
+            "paraId": "27BA826F",
+            "paletteIndex": 0,
+            "blockContent": [
+              {
+                "type": "paragraph",
+                "paraId": "27BA826F",
+                "sourceOrdinal": 0,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Nieuwere opmerking"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "author": "Unknown author",
+            "initials": "",
+            "date": "2026-11-29T08:59:54Z",
+            "content": [
+              {
+                "type": "paragraph",
+                "paraId": "6E9E7736",
+                "sourceOrdinal": 1,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Reactie tweede bron"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "parentId": 1,
+            "status": "active",
+            "durableId": "388581F7",
+            "paraId": "6E9E7736",
+            "paletteIndex": 1,
+            "blockContent": [
+              {
+                "type": "paragraph",
+                "paraId": "6E9E7736",
+                "sourceOrdinal": 1,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Reactie tweede bron"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "fouten": {
+        "gui": [],
+        "engine": [],
+        "console": []
+      }
+    },
+    "methode": [
+      "Drie verse eigen Xvfb/XDG/dbus-processen, 2026.45.52 Linux Tauri/WebKit, schema 2. Eerste proces bewerkt bron A, bewaart, sluit en opent eigen bron B. Tweede proces heropent beide echt opgeslagen bestanden. Derde proces herhaalt dit en klikt fysiek op de verborgen-reactieknop van A.",
+      "Tekstinvoer en Ctrl+S fysiek via X11. Info via de echte appfunctie. Reacties via de werkelijke React-onCommentReply-callback, niet via fysieke bediening van een reactie-invoerveld. Geen directe vervanging van getComments of hostmetadata. Beide callbacks blijven afzonderlijke dekkingsgrenzen.",
+      "A: eerste snapshot VAST/eerste met oorspronkelijke opmerking plus eerste reactie. Terwijl het echte workerantwoord wacht: LATER/tweede, tweede reactie en latere fysieke tekst. Eerste export houdt de eerdere stand; tweede export en gewone Save behouden alle drie opmerkingen en actuele tekst/Info.",
+      "B: nieuwe bron met eigen oorspronkelijke opmerking, eigen reactie, TWEEDE BRON/derde en fysieke BRONB-prefix. Geen reacties van A in B. Drie workerjobs met workerstarts 1/1/2: hergebruik binnen A, nieuwe worker na sluiten/bronwissel. Dit bewijst geen algemene geheugen-/lekgrens."
+    ],
+    "onafhankelijke_pakketten": {
+      "geslaagd": true,
+      "documenten": [
+        {
+          "bestand": "herstel-vast-a.docx",
+          "body": "VAST Alfa bèta",
+          "titel": "VAST",
+          "trefwoorden": "eerste",
+          "opmerkingen": [
+            "Bronopmerking",
+            "Vastgelegde reactie"
+          ],
+          "ids": [
+            "1",
+            "2"
+          ],
+          "ankers": {
+            "commentRangeStart": [
+              "1",
+              "2"
+            ],
+            "commentRangeEnd": [
+              "1",
+              "2"
+            ],
+            "commentReference": [
+              "2",
+              "1"
+            ]
+          },
+          "draadrelaties_exact": true,
+          "reacties_via_bereik_of_bestaande_draadrelatie": true,
+          "sha256": "fe16595afbf0f50ba3c019e85836eea03b40a5294da9fa419c8b0b026b9a0ec7"
+        },
+        {
+          "bestand": "herstel-later-a.docx",
+          "body": "VAST Alfa bèta m",
+          "titel": "LATER",
+          "trefwoorden": "tweede",
+          "opmerkingen": [
+            "Bronopmerking",
+            "Vastgelegde reactie",
+            "Nieuwere reactie"
+          ],
+          "ids": [
+            "1",
+            "2",
+            "3"
+          ],
+          "ankers": {
+            "commentRangeStart": [
+              "1",
+              "2",
+              "3"
+            ],
+            "commentRangeEnd": [
+              "1",
+              "2",
+              "3"
+            ],
+            "commentReference": [
+              "2",
+              "3",
+              "1"
+            ]
+          },
+          "draadrelaties_exact": true,
+          "reacties_via_bereik_of_bestaande_draadrelatie": true,
+          "sha256": "566c20e33fba9f6584ad49b4a1f48f5d39c3ce319d1a4c72fe4cd58eedf9d3ce"
+        },
+        {
+          "bestand": "gewoon-a.docx",
+          "body": "VAST Alfa bèta m",
+          "titel": "LATER",
+          "trefwoorden": "tweede",
+          "opmerkingen": [
+            "Bronopmerking",
+            "Vastgelegde reactie",
+            "Nieuwere reactie"
+          ],
+          "ids": [
+            "1",
+            "2",
+            "3"
+          ],
+          "ankers": {
+            "commentRangeStart": [
+              "1",
+              "2",
+              "3"
+            ],
+            "commentRangeEnd": [
+              "1",
+              "2",
+              "3"
+            ],
+            "commentReference": [
+              "2",
+              "3",
+              "1"
+            ]
+          },
+          "draadrelaties_exact": true,
+          "reacties_via_bereik_of_bestaande_draadrelatie": true,
+          "sha256": "34983feb99318be273f141b375cc9fcffa710820f5bc6c7c3c2b75aeea20c8ba"
+        },
+        {
+          "bestand": "herstel-b.docx",
+          "body": "BRONB LATER VAST Alfa bèta",
+          "titel": "TWEEDE BRON",
+          "trefwoorden": "derde",
+          "opmerkingen": [
+            "Nieuwere opmerking",
+            "Reactie tweede bron"
+          ],
+          "ids": [
+            "1",
+            "2"
+          ],
+          "ankers": {
+            "commentRangeStart": [
+              "1"
+            ],
+            "commentRangeEnd": [
+              "1"
+            ],
+            "commentReference": [
+              "1"
+            ]
+          },
+          "draadrelaties_exact": true,
+          "reacties_via_bereik_of_bestaande_draadrelatie": true,
+          "sha256": "c9f213dd77a3aca37adb746672ef8ae82e5b0eabcc17daf88b18173da642e0d6"
+        },
+        {
+          "bestand": "gewoon-b.docx",
+          "body": "BRONB LATER VAST Alfa bèta",
+          "titel": "TWEEDE BRON",
+          "trefwoorden": "derde",
+          "opmerkingen": [
+            "Nieuwere opmerking",
+            "Reactie tweede bron"
+          ],
+          "ids": [
+            "1",
+            "2"
+          ],
+          "ankers": {
+            "commentRangeStart": [
+              "1"
+            ],
+            "commentRangeEnd": [
+              "1"
+            ],
+            "commentReference": [
+              "1"
+            ]
+          },
+          "draadrelaties_exact": true,
+          "reacties_via_bereik_of_bestaande_draadrelatie": true,
+          "sha256": "654ba8935a5a0273e4b291609f83cc33eb1ec4e595baee7acb3062843beee289"
+        }
+      ],
+      "drie_echte_workerexports": true,
+      "fysieke_invoer_en_CtrlS": true,
+      "reacties_via_echte_React_callback": true,
+      "automatische_timer_niet_herkeurd": true
+    },
+    "ankercontrole_correctie": [
+      "De eerste XML-controle eiste een eigen bereikmarkering voor iedere reactie en keurde bron B af. De oorspronkelijke checker en foutlog zijn behouden. De gewone Save had exact hetzelfde markerbeeld; geen workerfout uit die eis afgeleid.",
+      "De nadere onafhankelijke controle vereist unieke comment-/paragraaf-id’s, alle drie bestaande hoofdbereikmarkeringen, geen vreemde/dubbele verwijzingen en een sluitende commentsExtended-ouderrelatie voor iedere reactie. A schrijft ook eigen reactiebereiken; B koppelt de reactie via de bestaande draad. Beide vormen zijn expliciet vastgelegd, geen algemene formaatconformiteit geclaimd.",
+      "Twee aanvullende native heropeningen bevestigen dezelfde ouder-kindrelaties in de werkelijk geladen editor. De standaard ingeklapte kaart toont slechts de laatste reactie; SDK-ReplyThread-bron en test verklaren de knop voor één verborgen reactie. Fysiek uitklappen toont beide teksten. Geen verborgen gegevensverlies uit de eerste ingeklapte opname afgeleid."
+    ],
+    "visueel": {
+      "bekeken": {
+        "native/eind-a.png": "a8ee38e7098c5f6daeb24ae3a41b2865e7eb115f56182e678076fed3f0d01d65",
+        "native/eind-b.png": "234e44750ccc7ab8dd1a3a44db2a1a15b93ed3480acf5b1c1c445811ead81a75",
+        "heropenen/heropend-a.png": "1bde1c50ca7ea847eb3f6f5b26d473b1b1c41a1ede230ffa39beeae48b51f1f7",
+        "heropenen/heropend-b.png": "2081d58c63466d11f33ef1c10194a0cf9434e1fe85fd4729f5b0b9e5d455b50c",
+        "uitklappen/heropend-a.png": "1717d405a28c9837f99bb783359103186156d45a5d005ba5aca10579bcdbc628"
+      },
+      "bevinding": "Tekst en commentaarkaarten zichtbaar. A toont ingeklapt de nieuwste reactie en knop voor één verborgen reactie; fysiek uitklappen toont beide reacties. B toont zijn eigen reactie. Font-/stijlbediening toont bij deze minimale proefbronnen lege velden/Loading styles; geen volledige lint- of lettertypeacceptatie."
+    }
+  },
+  "bronnen": {
+    "native_programma_sha256": "998e2de8b9a02ada198ef449e96541aee9accb570151d9f025c7af6f423e04be",
+    "helper_sha256": "2ccc8b42c931b8fb5a54f68be0953a7dca4b3ddd74ae3c2ca8d983ca8fcbf186",
+    "helper_bij_bouw_sha256": "1c613a23bef9915b525409daa1a26fb9f8e0f5d0b16e99cae28ac26bfd67d501",
+    "worker_sha256": "d952d4a3734e76fc96dab7ae6026d0ce240015973d45bbe1900c5c180b8bccbf",
+    "bron_a_sha256": "615ee66e2d07011a3f9e3797605f97c3fb795decca71f9aaaf9b6c5480ab0839",
+    "bron_b_sha256": "a984e3471fbeb78fcc64945c192c8182f79ef8d65adb2c8cdb6c986cbcce2cc2",
+    "product_editor_sha256": "70cc4e4d5e08e763d955b149a85422ebd0d9ea3d8040d577f64d30109f3e5e27",
+    "app_eigenschappen_sha256": "c10454e2faa99396739a73901fa357b4d04f7d681a5c73721c89c3861f572826"
+  },
+  "inbedding": {
+    "hoofdthread_en_worker": {
+      "index-BGTEg8ro.js": {
+        "sha256": "64fa889687af6eabb9d1768e4af9c6deb0d72ce062011622462822357af24eb2",
+        "in_ELF_exact": true
+      },
+      "herstel.worker-CNEgrx-u.js": {
+        "sha256": "0834195caa6d8c24439efa396aee43da9d96396bd9f7c8593382bf7cf35446e3",
+        "in_ELF_exact": true
+      },
+      "editors-BOvjShFE.js": {
+        "sha256": "c8def86e5cc073b65b8ed9723a43c3056830f6e4b196a19a0c561bdde633f6dc",
+        "in_ELF_exact": true
+      }
+    },
+    "vendor_wasm_exact": true
+  },
+  "behoud": {
+    "bestaande_desktop_ELFs_sha_exact": 70,
+    "oudere_onderzoeksbinaries_sha_exact": 5,
+    "standaarddist_byte_mode_mtime_exact": 529,
+    "actieve_vendor_wasm_exact": true,
+    "productbron_ongewijzigd": true,
+    "nieuwe_eigen_native_binary": "998e2de8b9a02ada198ef449e96541aee9accb570151d9f025c7af6f423e04be"
+  },
+  "niet_getoetst": [
+    "Geen automatische herstelkopie/Tauri-herstelbestandpublicatie opnieuw getoetst; exportbestanden zijn eigen testuitvoer van de directe serializer. De eerdere automatische bewaarraces/voorrangsproeven blijven afzonderlijk bewijs.",
+    "Geen fysieke invoer van reactie- of Info-formulieren; wel echte callback/appfunctie en zichtbaar commentaarvenster. De minimale bronnen tonen lege fontvelden/Loading styles; geen volledige lint-/lettertype-/glyph-/pixelacceptatie.",
+    "Geen algemene toelating van bronbestanden, gewijzigde hostinstellingen/stijlen/thema’s/secties/header/footer/noten, complexe/nestelde/afgehandelde reacties, cumulatieve tijd/revisie of metadata-wijzigingsdatum. SDK-bronsleutels dekken niet alle hosteigenschappen; de eerdere datumbevinding blijft open.",
+    "Geen grote-document-/geheugen-/levensduur-/prestatieacceptatie. Kleine captures 3/1/2 ms en workerwerk 876/52/956 ms zijn verschillende standen/cachetoestanden, geen gecontroleerde snelheidsvergelijking of paintmeting.",
+    "Productcode ongewijzigd; volledige frontend-/Rust-suites en normale productfrontend niet herhaald. Andere platforms/edities/schema 3/installers/hosted/CI niet afzonderlijk gecontroleerd. Geen startkoppeling/release gewijzigd, worker gepromoveerd of issue/migratiegebied gesloten."
+  ],
+  "volgende_stap": "Expliciete geschiktheidscontrole voor niet door SDK-bronsleutels gedekte hostmetadata onderzoeken, met echte bewerkingscontroles en behoud van weigering bij twijfel. Daarna grote documenten, geheugen en langere workerlevensduur toetsen vóór productpromotie.",
+  "archief": {
+    "pad": "docs/tests/2026-11-29-writer-herstel-bronbasis-native.tar.gz",
+    "sha256": "e676e7071aa6d1d8ae1c527bf62dceeed2ed321a008e8df65ee222b4069a6aee",
+    "bestanden": 72,
+    "manifest_teruggelezen": true
+  }
+}
