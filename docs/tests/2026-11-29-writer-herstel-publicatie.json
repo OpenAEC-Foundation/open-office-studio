@@ -1,0 +1,199 @@
+{
+  "datum": "2026-11-29",
+  "status": "Gerichte veiligheidsgrens geïmplementeerd op integratiebranch; worker nog niet naar product gepromoveerd.",
+  "basis_commit": "7f263c91461ac46fbb56e4b0e667cd6b6cd32bdd",
+  "productbron_sha256": {
+    "src/OfficeStudio.tsx": "49dc558f4638665fbb8833343e396b48bfa98cfd9f6608b26c08c0557e21ef4b",
+    "src/useHerstel.tsx": "b25b8ff847a934391acd0578ec6b21d732164ecdffff3a16f16011db503c26fd",
+    "src/herstelPublicatie.ts": "40c2d88afcf2b6b929de3ae498899d90fa452d6e3084b14752fe534c8539ff6b",
+    "src/herstelPublicatie.test.ts": "aba7ac13efea7a06c9cc287daf28e634841bc51d4ad13271f11eece2b4a69c71",
+    "src/editors.tsx": "70cc4e4d5e08e763d955b149a85422ebd0d9ea3d8040d577f64d30109f3e5e27"
+  },
+  "bevindingen": [
+    "maakInterneOpslag telt gelijktijdige exports en serialiseert ze niet. De bestaande test start twee taken voordat de eerste klaar is. Eerdere verwijzingen naar een app-opslagrij/wachtrij waren onjuist. De SDK heeft wel haar eigen authoring-savewachtrij. De misleidende editorcommentaarregel en levende voortgang worden gecorrigeerd; oude bewijsarchieven blijven ongewijzigd.",
+    "De globale useTabSneltoetsen-listener behandelt Ctrl+S in de capturefase, vóór de editor. De bestaande onSaveRequest-guard is in deze fysieke Ctrl+S-proef dus geen blokkade. De eerste gewone opslag tijdens de herstelworker slaagt; nieuwere invoer blijft terecht onopgeslagen.",
+    "Toch bleef vóór de wijziging een oudere herstelkopie bestaan nadat het bestand al een nieuwere tekstprefix had: herstel 65.668 bodycodepunten/VAST, vroege gewone opslag 65.669/LATER en levende/uiteindelijk opgeslagen tekst 65.672. De oorspronkelijke controles gingen alleen over prefixbehoud. De aanvullende veiligheidsbeoordeling wijst de oudere aangeboden kopie af; geen daadwerkelijke gebruikersdocumenten of herstelkeuze overschreven."
+  ],
+  "implementatie": [
+    "useHerstel houdt per tabblad een opslagmoment bij. Alleen na een geslaagde actuele handmatige opslag meldt OfficeStudio dit, ook als er inmiddels nieuwere onopgeslagen invoer is. De bestaande kopie/intervalregistratie wordt verwijderd en de momentmarkering verandert.",
+    "Een herstelopdracht bindt zich aan DocumentOpslag-object, documentId en opslagmoment. publiceerHerstel controleert geldigheid vóór en na de schijfopdracht; een ingehaalde late kopie wordt verwijderd. De hook controleert opnieuw vóór registratie. Nieuwere gewone invoer alleen maakt de coherente snapshot niet ongeldig; een nieuwere geslaagde opslag doet dat wel.",
+    "De gewone opslag wacht op haar best-effort opruiming voordat de globale bezig-vlag wordt vrijgegeven; de herstelronde houdt haar loopt-vlag tot haar eigen I/O klaar is. Dit voorkomt dat een nieuwere herstelronde door een oude nog lopende verwijdering wordt ingehaald.",
+    "Geen export- of workerprioriteitsbeleid toegevoegd en geen timers gewijzigd. src/editors.tsx verandert alleen commentaar: geëmiteerde JavaScript zonder comments bytegelijk. De overige vier bestanden bevatten de functionele grens en de gerichte proeven."
+  ],
+  "controles": {
+    "gericht": "Vijf nieuwe proeven groen: bewaren overslaan na handmatig opslaan ondanks nog vuile invoer; late schijfkopie verwijderen en volgende actuele kopie toestaan; sluiten tijdens schrijven; geldige kopie/schrijffout; mislukte verwijdering niet als bewaard behandelen.",
+    "volledig": {
+      "testbestanden_geslaagd": 234,
+      "testbestanden_overgeslagen": 1,
+      "tests_geslaagd": 2403,
+      "tests_overgeslagen": 4,
+      "typescript_product": true,
+      "normale_frontend_zonder_proefhooks": true,
+      "normale_frontend_bestanden": 529
+    },
+    "native_voor": {
+      "geslaagd": true,
+      "programma_sha256": "d4e8b434df558a1f2d9f5834dcff79da49ff2354ae1785fcf4cc363accc08cd8",
+      "CtrlS_ms": 32947,
+      "worker_bij_CtrlS": {
+        "capture_ms": 100,
+        "start": 31138,
+        "versie": "7092a27775f6e690-6",
+        "worker_ms": null,
+        "gereed": false
+      },
+      "opslag_na_CtrlS": {
+        "opgeslagen_tekens": 65669,
+        "actuele_tekens": 65672,
+        "volledig": false,
+        "status": "LocalOpen Tekst StudioPage 64 of 6513,825 words, 90,376 charactersDutch (Netherlands) · 127 spelling errorsTrack Changes: off100%Unsaved changesCtrl+S",
+        "nieuwere_invoer_gewijzigd": true
+      },
+      "workeropdrachten": [
+        {
+          "capture_ms": 100,
+          "start": 31138,
+          "versie": "7092a27775f6e690-6",
+          "worker_ms": 14207,
+          "gereed": true,
+          "workerStarts": 1,
+          "opdracht": 1
+        }
+      ],
+      "fouten": {
+        "gui": [],
+        "engine": [],
+        "console": []
+      }
+    },
+    "native_na": {
+      "geslaagd": true,
+      "programma_sha256": "a10f84db1bfdee9772af116398de2259ffe0073d3da47294a7e7e437353ecea2",
+      "CtrlS_ms": 32433,
+      "worker_bij_CtrlS": {
+        "capture_ms": 105,
+        "start": 31106,
+        "versie": "fcffcf0def73b381-6",
+        "worker_ms": null,
+        "gereed": false
+      },
+      "opslag_na_CtrlS": {
+        "opgeslagen_tekens": 65669,
+        "actuele_tekens": 65672,
+        "volledig": false,
+        "status": "LocalOpen Tekst StudioPage 64 of 6513,825 words, 90,376 charactersDutch (Netherlands) · 127 spelling errorsTrack Changes: off100%Unsaved changesCtrl+S",
+        "nieuwere_invoer_gewijzigd": true
+      },
+      "workeropdrachten": [
+        {
+          "capture_ms": 105,
+          "start": 31106,
+          "versie": "fcffcf0def73b381-6",
+          "worker_ms": 13624,
+          "gereed": true,
+          "workerStarts": 1,
+          "opdracht": 1
+        },
+        {
+          "capture_ms": 93.00000000000728,
+          "start": 61111.00000000001,
+          "versie": "fcffcf0def73b381-10",
+          "worker_ms": 2189.9999999999964,
+          "gereed": true,
+          "workerStarts": 1,
+          "opdracht": 2
+        }
+      ],
+      "fouten": {
+        "gui": [],
+        "engine": [],
+        "console": []
+      }
+    },
+    "onafhankelijke_zip_xml": {
+      "geslaagd": true,
+      "vergelijking": [
+        {
+          "ronde": "definitief",
+          "herstel_tekens": 65668,
+          "vroeg_opgeslagen_tekens": 65669,
+          "uiteindelijk_opgeslagen_tekens": 65672,
+          "herstel_titel": "VAST",
+          "vroege_titel": "LATER",
+          "tabellen_exact": 128,
+          "sha256": {
+            "werkelijke-herstelkopie.docx": "b86c467c03a40cb2a39c9f3cb8ad3a92c23587e40ac75d3aec587eb6d044cbb9",
+            "vroeg-opgeslagen.docx": "0742d311bcacd1b97695ce7f9d6569a90324c91588d22ae6fead53bf9cd9d3fe",
+            "gewone-opslag.docx": "fb49442ba88002356c7741bc1ea60504b94f7a2d46ecf1f260ab5106eed0e725"
+          }
+        },
+        {
+          "ronde": "na-barriere",
+          "herstel_tekens": 65672,
+          "vroeg_opgeslagen_tekens": 65669,
+          "uiteindelijk_opgeslagen_tekens": 65672,
+          "herstel_titel": "LATER",
+          "vroege_titel": "LATER",
+          "tabellen_exact": 128,
+          "sha256": {
+            "werkelijke-herstelkopie.docx": "20795210034d8644412c60d117efae3caf42f264de0e37883964acb70937c9fb",
+            "vroeg-opgeslagen.docx": "0f64287123136ca071bb8f77fd863e5f82cb20b02c9aad196ada47777ce11ab6",
+            "gewone-opslag.docx": "b3a3eed762728f299eac246d7fcf47b94237837f570949524c7d07dd08ddc5fc"
+          }
+        }
+      ]
+    },
+    "native_methode": [
+      "Bestaande private Linux-binary d4e8b434 vóór wijziging, nieuwe eigen a10f84db erna, beide 2026.45.52 met dezelfde actieve vendor-Wasm en native tekstschema 2. Eigen Xvfb/XDG/dbus-profielen; geen gebruikersvensters/data. Geen nieuwe algemene performance-A/B.",
+      "Fysiek Ctrl+S terwijl de eerste herstelworker aantoonbaar nog niet gereed is. De vroege gewone opslag bevat de bevestigde prefix en 128 tabellen exact. Daarna nog drie tekens in de levende editor: echte statusbalk bevestigt Unsaved changes. Een laatste gewone opslag bewaart alle acht toetsen en de latere Info-gegevens.",
+      "Na wijziging komt geen oude herstelkopie beschikbaar na het voltooien van de eerste export en de geslaagde normale opslag. De volgende echte 30-secondencontrole voert een tweede herstelopdracht uit. Die kopie bevat alle acht toetsen en 128 tabellen exact, titel LATER in plaats van de inmiddels ingehaalde VAST. Default kopie-interval vijf minuten en controletimer ongewijzigd: de geslaagde gewone opslag maakt de oude intervalregistratie ongeldig.",
+      "De eerste basisronde slaagt op haar oorspronkelijke deelcontroles; een extra statusronde faalt op mijn verkeerde selector .statusbalk. De echte footer is .office-statusbalk en het bewaarde afkeurbeeld toont al Unsaved changes. Gecorrigeerd en opnieuw uitgevoerd; geen productfout of versoepelde opslagvoorwaarde uit die lege selectie afgeleid.",
+      "Voor en na worden alle oorspronkelijke tabellen structureel en de prefixen/uiteindelijke tekst gecontroleerd. Onafhankelijke Python ZIP/XML vergelijkt de echte herstel-/vroege-/eindbestanden. Het nieuwe herstelbestand is gelijk aan de volledige uiteindelijk opgeslagen tekst. Native foutlijsten leeg; afkeurbeeld en twee eindbeelden bekeken. Geen volledige glyph-/greep-/65-pagina-/pixelacceptatie."
+    ]
+  },
+  "prestatiegrens": "De oude overlappende exports duren in de basisrondes 14.158/13.565/14.207 ms in de herstelworker. Na de veiligheidswijziging: eerste 13.624 ms en tweede 2.190 ms. Dit zijn verschillende toestanden en geïnstrumenteerde processen, geen causale timingverdeling of prestatiegoedkeuring. De eerste export blijft onacceptabel lang; achtergrondwerk heeft nog geen voorrangsonderbreking bij expliciete Save.",
+  "inbedding": {
+    "hoofdthread_en_worker": {
+      "index-CMaPEXdr.js": {
+        "sha256": "b30cb34555d9114c2be4ca104bb8cd86bc48cce102d7334a92cbab8a5cda6904",
+        "in_ELF_exact": true
+      },
+      "editors-BttZbTqH.js": {
+        "sha256": "95b69808c824147192b8d678b4caf714d2f129e8916237a6def68df4e4b000eb",
+        "in_ELF_exact": true
+      },
+      "herstel.worker-Xh_0qXz1.js": {
+        "sha256": "a2ccb49d61231d353e4a5ca4d52f80b673f331d5d5fcc5e6899205512cdab0b1",
+        "in_ELF_exact": true
+      }
+    },
+    "vendor_wasm_exact": true
+  },
+  "behoud": {
+    "bestaande_desktop_ELFs_sha_exact": 68,
+    "oudere_onderzoeksbinaries_sha_exact": 5,
+    "nieuwe_eigen_onderzoeksbinary": "a10f84db1bfdee9772af116398de2259ffe0073d3da47294a7e7e437353ecea2",
+    "standaarddist_byte_mode_mtime_exact": 529,
+    "actieve_vendor_wasm_exact": true,
+    "productwijzigingen": [
+      "src/editors.tsx",
+      "src/OfficeStudio.tsx",
+      "src/useHerstel.tsx",
+      "src/herstelPublicatie.ts",
+      "src/herstelPublicatie.test.ts"
+    ]
+  },
+  "niet_getoetst": [
+    "Werkelijke fout tijdens Tauri-bestandverwijdering: de bestaande Rust-backend verwijdert best-effort en negeert remove_file-fouten. De frontendfouttak is met een gecontroleerde afwijzing getest; geen gegarandeerde verwijdering bij echte I/O-/rechtenfouten of stroomuitval geclaimd.",
+    "De race waarin een herstel-schijfopdracht al loopt is gericht met uitgestelde I/O getest; de native vergelijking toont vooral de oudere export die vóór publicatie wordt ingehaald. Niet alle I/O-interleavings/native vertragingen doorlopen.",
+    "Save annuleren/mislukken/export/download, meerdere documenten, bron-/tabhergebruik, cumulatieve tijd/revisie, alle host-/comment-/appmetadata en geheugen/levensduur blijven nader te toetsen. De nieuwe gewone-opslagmelding is in code beperkt tot status opgeslagen en actueel; niet alle overige uitkomsten native doorlopen.",
+    "Native standaardbinary zonder proefinstrumentatie niet apart gedraaid; normale frontend en product-TypeScript wel afzonderlijk groen. Andere platforms, edities, native schema 3, installers, hosted/release/CI niet afzonderlijk gecontroleerd. Geen issue/migratiegebied voltooid, startkoppeling of release gewijzigd."
+  ],
+  "volgende_stap": "Achtergrondexport bij expliciete gewone opslag veilig onderbreken of voorrang geven, met onderscheid tussen verwachte onderbreking en echte fout. Eerst behoud bij mislukte/geannuleerde Save en nieuwe herstelronde toetsen; daarna bredere bron-/metadata-/geheugen-/platformverificatie vóór workerpromotie.",
+  "archief": {
+    "pad": "docs/tests/2026-11-29-writer-herstel-publicatie.tar.gz",
+    "sha256": "fa8e446f9c64eb921107adec4bcc2675c7783eb0afd8c5f9c7a67f17d9b00166",
+    "bestanden": 75,
+    "manifest_teruggelezen": true
+  }
+}
