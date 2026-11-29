@@ -1,0 +1,975 @@
+{
+  "datum": "2026-11-29",
+  "status": "Extra hostmetadata-grens in afzonderlijke Node-/native proefroute getoetst; productcode en twee-bronnenbeperking behouden.",
+  "basis_commit": "30f567d2e0e22e91fe600910eb89eeef5164129a",
+  "bevinding": "Dezelfde SDK-bronsleutels bij werkelijk verschillende stijlen en instellingen zijn in Node bevestigd. Alleen die sleutels vergelijken is dus geen algemene geschiktheidscontrole.",
+  "implementatie": [
+    "De worker leest de oorspronkelijke bron zelf met dezelfde SDK/Wasm en bewaart één bronbasis per worker, geïdentificeerd door bron-SHA256. Bij een nieuwe bron vervangt hij die cache. De tijdelijke bronsessie wordt vernietigd vóór de peersessie wordt opgebouwd. Geen geheugen-/lekgarantie uit deze levensduurstructuur afgeleid.",
+    "Hostmetadata wordt vergeleken via hostSaveMetadata; alleen expliciet door Yrs beheerde verhaalinhoud en afzonderlijk vastgelegde opmerkingen vallen buiten de vergelijking. Instellingen, stijlen, thema, fontTable en overige geselecteerde hostmetadata blijven erin. Getagde structuur onderscheidt Map/object/array, undefined/null en getaltypen. Cycli, functies, niet-eindige getallen en onbekende klassen weigeren veilig.",
+    "Alle oorspronkelijke SDK-bronsleutels moeten eveneens exact passen. Bij bekende metadata-afwijking of onbekend metadatatype geeft de worker een expliciete ongeschikt-uitkomst zonder documentbytes. De manager laat de worker leven. De private serializer retourneert null zodat de bestaande gewone SDK-serializer wordt gebruikt; onverwachte fouten blijven fouten.",
+    "Alleen de private proefroute is aangepast. Zij blijft twee vaste kleine native bronnen toelaten en noten weigeren. Een extra parsed-source-cache en vergelijking zijn geen bewijs dat willekeurige documenten of toekomstige SDK-velden geschikt zijn."
+  ],
+  "controles": {
+    "node": "Vijf proeven groen: werkelijk gewijzigde stijl/instelling buiten SDK-sleutels herkennen; gemengde tuple weigeren zonder bytes en zonder mutatie van levende bron/state; bron heropenen en geldige export opnieuw toestaan; structurele typen/onbekende data veilig behandelen; warme worker na geldige weigering; twee varianten van ongeldig protocolantwoord afwijzen.",
+    "node_methode": "Productpakketfuncties bewerkStijlOnderdelen/wijzigStijl en zetEvenOnevenAnders genereren de bewerkingen; daarna echte SDK-heropening. Dit is geen fysieke bediening van de stijl-/instellingenvensters of volledige React-herlaadroute. De negatieve gemengde tuple combineert bewust actuele metadata uit een andere bewerkte bron met de oorspronkelijke bron/state; geen gewone UI-bug geclaimd.",
+    "node_resultaat": {
+      "geslaagd": true,
+      "rondes": [
+        {
+          "naam": "stijl",
+          "SDK_bronsleutels_gelijk": true,
+          "eigen_metadata_verschil_herkend": true
+        },
+        {
+          "naam": "instelling",
+          "SDK_bronsleutels_gelijk": true,
+          "eigen_metadata_verschil_herkend": true
+        },
+        {
+          "naam": "gemengde-stijl-tuple",
+          "geweigerd_zonder_export": true,
+          "bron_parses": 1
+        },
+        {
+          "naam": "gemengde-instelling-tuple",
+          "geweigerd_zonder_export": true,
+          "bron_parses": 1
+        }
+      ],
+      "worker_starts": 1,
+      "bron_parses": [
+        1,
+        2,
+        3
+      ],
+      "actieve_toestand_en_bron_behouden": true,
+      "onbekend_type_geweigerd": true
+    },
+    "node_onafhankelijk_xml": {
+      "geslaagd": true,
+      "documenten": [
+        {
+          "bestand": "export-basis.docx",
+          "bron": "bron-basis.docx",
+          "body": "ROND1 Hostproef",
+          "styles_xml_bytegelijk": true,
+          "settings_xml_bytegelijk": true,
+          "bewerking_16pt_rood_evenoneven_behouden": false,
+          "sha256": "4a34c1103d53b73ab650f0e52b54228ec82d9255584ffc9a1fa849121493876f"
+        },
+        {
+          "bestand": "export-bewerkt.docx",
+          "bron": "bron-beide.docx",
+          "body": "NIEUW Hostproef",
+          "styles_xml_bytegelijk": true,
+          "settings_xml_bytegelijk": true,
+          "bewerking_16pt_rood_evenoneven_behouden": true,
+          "sha256": "6e556d25d5d63410035fff2670547e4648aaf779a9c2faabeea8fd5ad60233f8"
+        },
+        {
+          "bestand": "export-terug.docx",
+          "bron": "bron-basis.docx",
+          "body": "ROND1 Hostproef",
+          "styles_xml_bytegelijk": true,
+          "settings_xml_bytegelijk": true,
+          "bewerking_16pt_rood_evenoneven_behouden": false,
+          "sha256": "660d7977d4f1ea9f4796772a8e80b4499372a0cee5c8b15500e17c19e1f85d0f"
+        }
+      ],
+      "geen_native_UI_of_volledige_formaatacceptatie": true
+    },
+    "cachecontrole": "Eén Node-worker: oorspronkelijke bron eenmaal geparsed; weigeringen hergebruiken die basis; na de bewerkte bron en terugwisseling volgen parses 2/3. Echte exports behouden styles.xml/settings.xml bytegelijk, inclusief Normal 16 pt, C00000 en evenAndOddHeaders. Eerste vierproevenronde vóór de extra typetest afzonderlijk behouden.",
+    "native_bouwen": "Afzonderlijke private frontend, hoofdthread-/worker-TypeScript en offline Linux-native releasebouw groen. Hoofdindex/editor/worker exact via Brotli-cache én ELF bevestigd. Geen normale productbuild of volledige frontend-/Rust-suite herhaald: productcode ongewijzigd.",
+    "native_positief": {
+      "geslaagd": true,
+      "jobs": [
+        {
+          "capture_ms": 5,
+          "start": 5160,
+          "versie": "54f7fdfbe597226d-7",
+          "worker_ms": 1040,
+          "gereed": true,
+          "bron_parses": 1,
+          "workerStarts": 1,
+          "opdracht": 1
+        },
+        {
+          "capture_ms": 2,
+          "start": 6998,
+          "versie": "54f7fdfbe597226d-9",
+          "worker_ms": 41,
+          "gereed": true,
+          "bron_parses": 1,
+          "workerStarts": 1,
+          "opdracht": 2
+        },
+        {
+          "capture_ms": 1.999999999996362,
+          "start": 18896,
+          "versie": "3ec41e698d41a656-8",
+          "worker_ms": 841,
+          "gereed": true,
+          "bron_parses": 1,
+          "workerStarts": 2,
+          "opdracht": 1
+        }
+      ],
+      "fouten": {
+        "gui": [],
+        "engine": [],
+        "console": []
+      },
+      "pakketten": {
+        "geslaagd": true,
+        "documenten": [
+          {
+            "bestand": "herstel-vast-a.docx",
+            "body": "VAST Alfa bèta",
+            "titel": "VAST",
+            "trefwoorden": "eerste",
+            "opmerkingen": [
+              "Bronopmerking",
+              "Vastgelegde reactie"
+            ],
+            "ids": [
+              "1",
+              "2"
+            ],
+            "ankers": {
+              "commentRangeStart": [
+                "1",
+                "2"
+              ],
+              "commentRangeEnd": [
+                "1",
+                "2"
+              ],
+              "commentReference": [
+                "2",
+                "1"
+              ]
+            },
+            "draadrelaties_exact": true,
+            "reacties_via_bereik_of_bestaande_draadrelatie": true,
+            "sha256": "4afffb0072366fd652068a4553244c836bd926dd79eb587c213f0496e220c418"
+          },
+          {
+            "bestand": "herstel-later-a.docx",
+            "body": "VAST Alfa bèta m",
+            "titel": "LATER",
+            "trefwoorden": "tweede",
+            "opmerkingen": [
+              "Bronopmerking",
+              "Vastgelegde reactie",
+              "Nieuwere reactie"
+            ],
+            "ids": [
+              "1",
+              "2",
+              "3"
+            ],
+            "ankers": {
+              "commentRangeStart": [
+                "1",
+                "2",
+                "3"
+              ],
+              "commentRangeEnd": [
+                "1",
+                "2",
+                "3"
+              ],
+              "commentReference": [
+                "2",
+                "3",
+                "1"
+              ]
+            },
+            "draadrelaties_exact": true,
+            "reacties_via_bereik_of_bestaande_draadrelatie": true,
+            "sha256": "69d5ae33e54a9ffc77b707c1f432ec5c5b48e49d95a90a68c81c6bc81541530c"
+          },
+          {
+            "bestand": "gewoon-a.docx",
+            "body": "VAST Alfa bèta m",
+            "titel": "LATER",
+            "trefwoorden": "tweede",
+            "opmerkingen": [
+              "Bronopmerking",
+              "Vastgelegde reactie",
+              "Nieuwere reactie"
+            ],
+            "ids": [
+              "1",
+              "2",
+              "3"
+            ],
+            "ankers": {
+              "commentRangeStart": [
+                "1",
+                "2",
+                "3"
+              ],
+              "commentRangeEnd": [
+                "1",
+                "2",
+                "3"
+              ],
+              "commentReference": [
+                "2",
+                "3",
+                "1"
+              ]
+            },
+            "draadrelaties_exact": true,
+            "reacties_via_bereik_of_bestaande_draadrelatie": true,
+            "sha256": "8089cc4acf57b0f71288d6810c9c5b432c366ffcf6db6f6f0debb45455097c00"
+          },
+          {
+            "bestand": "herstel-b.docx",
+            "body": "BRONB LATER VAST Alfa bèta",
+            "titel": "TWEEDE BRON",
+            "trefwoorden": "derde",
+            "opmerkingen": [
+              "Nieuwere opmerking",
+              "Reactie tweede bron"
+            ],
+            "ids": [
+              "1",
+              "2"
+            ],
+            "ankers": {
+              "commentRangeStart": [
+                "1"
+              ],
+              "commentRangeEnd": [
+                "1"
+              ],
+              "commentReference": [
+                "1"
+              ]
+            },
+            "draadrelaties_exact": true,
+            "reacties_via_bereik_of_bestaande_draadrelatie": true,
+            "sha256": "31fca73590d815f779feac39f4f6f95083268d4f24112b21bee90be1efbc4779"
+          },
+          {
+            "bestand": "gewoon-b.docx",
+            "body": "BRONB LATER VAST Alfa bèta",
+            "titel": "TWEEDE BRON",
+            "trefwoorden": "derde",
+            "opmerkingen": [
+              "Nieuwere opmerking",
+              "Reactie tweede bron"
+            ],
+            "ids": [
+              "1",
+              "2"
+            ],
+            "ankers": {
+              "commentRangeStart": [
+                "1"
+              ],
+              "commentRangeEnd": [
+                "1"
+              ],
+              "commentReference": [
+                "1"
+              ]
+            },
+            "draadrelaties_exact": true,
+            "reacties_via_bereik_of_bestaande_draadrelatie": true,
+            "sha256": "b3a8516c4a931369dbb2d80bd5810f74623422faa4f75a27368ca303b1e46230"
+          }
+        ],
+        "drie_echte_workerexports": true,
+        "fysieke_invoer_en_CtrlS": true,
+        "reacties_via_echte_React_callback": true,
+        "automatische_timer_niet_herkeurd": true
+      }
+    },
+    "native_heropenen": {
+      "geslaagd": true,
+      "a": {
+        "tekst": "VAST Alfa bèta m",
+        "opmerkingen": [
+          {
+            "id": 1,
+            "author": "Bron",
+            "initials": "",
+            "date": "2026-10-01T00:00:00Z",
+            "content": [
+              {
+                "type": "paragraph",
+                "paraId": "27BA826F",
+                "sourceOrdinal": 0,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Bronopmerking"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "status": "active",
+            "durableId": "357CDCCC",
+            "paraId": "27BA826F",
+            "paletteIndex": 0,
+            "blockContent": [
+              {
+                "type": "paragraph",
+                "paraId": "27BA826F",
+                "sourceOrdinal": 0,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Bronopmerking"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "author": "Unknown author",
+            "initials": "",
+            "date": "2026-11-29T10:03:31Z",
+            "content": [
+              {
+                "type": "paragraph",
+                "paraId": "6E9E7736",
+                "sourceOrdinal": 1,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Vastgelegde reactie"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "parentId": 1,
+            "status": "active",
+            "durableId": "7250DC9A",
+            "paraId": "6E9E7736",
+            "paletteIndex": 1,
+            "blockContent": [
+              {
+                "type": "paragraph",
+                "paraId": "6E9E7736",
+                "sourceOrdinal": 1,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Vastgelegde reactie"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "author": "Unknown author",
+            "initials": "",
+            "date": "2026-11-29T10:03:32Z",
+            "content": [
+              {
+                "type": "paragraph",
+                "paraId": "35826C0F",
+                "sourceOrdinal": 2,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Nieuwere reactie"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "parentId": 1,
+            "status": "active",
+            "durableId": "51B28779",
+            "paraId": "35826C0F",
+            "paletteIndex": 1,
+            "blockContent": [
+              {
+                "type": "paragraph",
+                "paraId": "35826C0F",
+                "sourceOrdinal": 2,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Nieuwere reactie"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "b": {
+        "tekst": "BRONB LATER VAST Alfa bèta",
+        "opmerkingen": [
+          {
+            "id": 1,
+            "author": "Later",
+            "initials": "",
+            "date": "2026-10-01T00:00:00Z",
+            "content": [
+              {
+                "type": "paragraph",
+                "paraId": "27BA826F",
+                "sourceOrdinal": 0,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Nieuwere opmerking"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "status": "active",
+            "durableId": "357CDCCC",
+            "paraId": "27BA826F",
+            "paletteIndex": 0,
+            "blockContent": [
+              {
+                "type": "paragraph",
+                "paraId": "27BA826F",
+                "sourceOrdinal": 0,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Nieuwere opmerking"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "author": "Unknown author",
+            "initials": "",
+            "date": "2026-11-29T10:03:44Z",
+            "content": [
+              {
+                "type": "paragraph",
+                "paraId": "6E9E7736",
+                "sourceOrdinal": 1,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Reactie tweede bron"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "parentId": 1,
+            "status": "active",
+            "durableId": "388581F7",
+            "paraId": "6E9E7736",
+            "paletteIndex": 1,
+            "blockContent": [
+              {
+                "type": "paragraph",
+                "paraId": "6E9E7736",
+                "sourceOrdinal": 1,
+                "content": [
+                  {
+                    "type": "run",
+                    "formatting": {
+                      "styleId": "CommentReference"
+                    },
+                    "content": []
+                  },
+                  {
+                    "type": "run",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Reactie tweede bron"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "fouten": {
+        "gui": [],
+        "engine": [],
+        "console": []
+      }
+    },
+    "native_weigering": {
+      "geslaagd": true,
+      "injectie": {
+        "injectie": true,
+        "protocolhersteld": true,
+        "laatste": {
+          "capture_ms": 2,
+          "start": 19795,
+          "versie": "ee70f781a985d2e7-8",
+          "worker_ms": null,
+          "gereed": false,
+          "ongeschikt": true,
+          "reden": "hostmetadata-afwijkend",
+          "bron_parses": 1
+        }
+      },
+      "jobs": [
+        {
+          "capture_ms": 2,
+          "start": 5338,
+          "versie": "3b65b6910ae8bee6-7",
+          "worker_ms": 866,
+          "gereed": true,
+          "bron_parses": 1,
+          "workerStarts": 1,
+          "opdracht": 1
+        },
+        {
+          "capture_ms": 1,
+          "start": 7002,
+          "versie": "3b65b6910ae8bee6-9",
+          "worker_ms": 45,
+          "gereed": true,
+          "bron_parses": 1,
+          "workerStarts": 1,
+          "opdracht": 2
+        },
+        {
+          "capture_ms": 2,
+          "start": 18724,
+          "versie": "ee70f781a985d2e7-8",
+          "worker_ms": 952,
+          "gereed": true,
+          "bron_parses": 1,
+          "workerStarts": 2,
+          "opdracht": 1
+        },
+        {
+          "capture_ms": 2,
+          "start": 19795,
+          "versie": "ee70f781a985d2e7-8",
+          "worker_ms": null,
+          "gereed": false,
+          "ongeschikt": true,
+          "reden": "hostmetadata-afwijkend",
+          "bron_parses": 1
+        },
+        {
+          "capture_ms": 1,
+          "start": 20161,
+          "versie": "ee70f781a985d2e7-8",
+          "worker_ms": 39,
+          "gereed": true,
+          "bron_parses": 1,
+          "workerStarts": 2,
+          "opdracht": 3
+        }
+      ],
+      "fouten": {
+        "gui": [],
+        "engine": [],
+        "console": []
+      },
+      "pakketten": {
+        "geslaagd": true,
+        "documenten": [
+          {
+            "bestand": "herstel-vast-a.docx",
+            "body": "VAST Alfa bèta",
+            "titel": "VAST",
+            "trefwoorden": "eerste",
+            "opmerkingen": [
+              "Bronopmerking",
+              "Vastgelegde reactie"
+            ],
+            "ids": [
+              "1",
+              "2"
+            ],
+            "ankers": {
+              "commentRangeStart": [
+                "1",
+                "2"
+              ],
+              "commentRangeEnd": [
+                "1",
+                "2"
+              ],
+              "commentReference": [
+                "2",
+                "1"
+              ]
+            },
+            "draadrelaties_exact": true,
+            "reacties_via_bereik_of_bestaande_draadrelatie": true,
+            "sha256": "df1517ba7b3fe862dfa491e0497fb712f6ff2c38ee6e5f56db59b7ddd5b6d93a"
+          },
+          {
+            "bestand": "herstel-later-a.docx",
+            "body": "VAST Alfa bèta m",
+            "titel": "LATER",
+            "trefwoorden": "tweede",
+            "opmerkingen": [
+              "Bronopmerking",
+              "Vastgelegde reactie",
+              "Nieuwere reactie"
+            ],
+            "ids": [
+              "1",
+              "2",
+              "3"
+            ],
+            "ankers": {
+              "commentRangeStart": [
+                "1",
+                "2",
+                "3"
+              ],
+              "commentRangeEnd": [
+                "1",
+                "2",
+                "3"
+              ],
+              "commentReference": [
+                "2",
+                "3",
+                "1"
+              ]
+            },
+            "draadrelaties_exact": true,
+            "reacties_via_bereik_of_bestaande_draadrelatie": true,
+            "sha256": "f951a4ebb645046708a62f6ea654018b19326ba74afb6884fef54c85b1f08e7f"
+          },
+          {
+            "bestand": "gewoon-a.docx",
+            "body": "VAST Alfa bèta m",
+            "titel": "LATER",
+            "trefwoorden": "tweede",
+            "opmerkingen": [
+              "Bronopmerking",
+              "Vastgelegde reactie",
+              "Nieuwere reactie"
+            ],
+            "ids": [
+              "1",
+              "2",
+              "3"
+            ],
+            "ankers": {
+              "commentRangeStart": [
+                "1",
+                "2",
+                "3"
+              ],
+              "commentRangeEnd": [
+                "1",
+                "2",
+                "3"
+              ],
+              "commentReference": [
+                "2",
+                "3",
+                "1"
+              ]
+            },
+            "draadrelaties_exact": true,
+            "reacties_via_bereik_of_bestaande_draadrelatie": true,
+            "sha256": "4953031f39dc38fa391cb7cf66497cd3179ae1dbab20e2f8fd9d76425c7a9d49"
+          },
+          {
+            "bestand": "herstel-b.docx",
+            "body": "BRONB LATER VAST Alfa bèta",
+            "titel": "TWEEDE BRON",
+            "trefwoorden": "derde",
+            "opmerkingen": [
+              "Nieuwere opmerking",
+              "Reactie tweede bron"
+            ],
+            "ids": [
+              "1",
+              "2"
+            ],
+            "ankers": {
+              "commentRangeStart": [
+                "1"
+              ],
+              "commentRangeEnd": [
+                "1"
+              ],
+              "commentReference": [
+                "1"
+              ]
+            },
+            "draadrelaties_exact": true,
+            "reacties_via_bereik_of_bestaande_draadrelatie": true,
+            "sha256": "04aafcfb5b06652c0ed316bc5a935c59fba02d2170acd2035064800761e145b6"
+          },
+          {
+            "bestand": "herstel-fallback-b.docx",
+            "body": "BRONB LATER VAST Alfa bèta",
+            "titel": "TWEEDE BRON",
+            "trefwoorden": "derde",
+            "opmerkingen": [
+              "Nieuwere opmerking",
+              "Reactie tweede bron"
+            ],
+            "ids": [
+              "1",
+              "2"
+            ],
+            "ankers": {
+              "commentRangeStart": [
+                "1"
+              ],
+              "commentRangeEnd": [
+                "1"
+              ],
+              "commentReference": [
+                "1"
+              ]
+            },
+            "draadrelaties_exact": true,
+            "reacties_via_bereik_of_bestaande_draadrelatie": true,
+            "sha256": "d3e566ec699d22de1d4fd0651b8ff7703dbbf5537a81dee232a526ef98c6c40a"
+          },
+          {
+            "bestand": "herstel-na-weigering-b.docx",
+            "body": "BRONB LATER VAST Alfa bèta",
+            "titel": "TWEEDE BRON",
+            "trefwoorden": "derde",
+            "opmerkingen": [
+              "Nieuwere opmerking",
+              "Reactie tweede bron"
+            ],
+            "ids": [
+              "1",
+              "2"
+            ],
+            "ankers": {
+              "commentRangeStart": [
+                "1"
+              ],
+              "commentRangeEnd": [
+                "1"
+              ],
+              "commentReference": [
+                "1"
+              ]
+            },
+            "draadrelaties_exact": true,
+            "reacties_via_bereik_of_bestaande_draadrelatie": true,
+            "sha256": "ce63965a547c82a74ec1425dc4f6053e0a49168104850d0e4073501918c71a3a"
+          },
+          {
+            "bestand": "gewoon-b.docx",
+            "body": "BRONB LATER VAST Alfa bèta",
+            "titel": "TWEEDE BRON",
+            "trefwoorden": "derde",
+            "opmerkingen": [
+              "Nieuwere opmerking",
+              "Reactie tweede bron"
+            ],
+            "ids": [
+              "1",
+              "2"
+            ],
+            "ankers": {
+              "commentRangeStart": [
+                "1"
+              ],
+              "commentRangeEnd": [
+                "1"
+              ],
+              "commentReference": [
+                "1"
+              ]
+            },
+            "draadrelaties_exact": true,
+            "reacties_via_bereik_of_bestaande_draadrelatie": true,
+            "sha256": "40235f28121120b6ce557e8124b93c901b0003a653f4bd323afa61e314275e65"
+          }
+        ],
+        "vier_echte_workerexports_en_een_gecontroleerde_fallback": true,
+        "fysieke_invoer_en_CtrlS": true,
+        "reacties_via_echte_React_callback": true,
+        "automatische_timer_niet_herkeurd": true
+      }
+    },
+    "native_methode": [
+      "Drie verse eigen Linux Tauri/WebKit-processen op Xvfb/XDG/dbus, schema 2. Twee vaste kleine opmerkingbronnen. Fysieke tekstinvoer en Ctrl+S; Info via de echte appfunctie en reacties via de echte React-callback. Eerste echte workerreply tijdelijk vastgehouden, zodat latere invoer/Info/reacties aantoonbaar ná capture vallen.",
+      "Drie gewone workerexports bewaren de eerdere en latere coherente standen en nieuwe bron B. Workerstarts 1/1/2 en telkens één parse per betreffende worker/bron. Een nieuw native proces heropent beide opgeslagen bestanden en klapt fysiek de draad open: beide reacties zichtbaar, ouder-kindrelaties behouden.",
+      "Afzonderlijke native weigering: éénmalige Worker.prototype.postMessage-wrapper verandert uitsluitend de gekloonde herstelpayload met een extra instellingenveld. De levende editor wordt niet veranderd. De injectie is aantoonbaar geraakt en herstelt zichzelf vóór verzenden. Dit is een gecontroleerde protocol-/metadataproef, geen fysieke instellingenbewerking of echte schijffout.",
+      "De worker geeft hostmetadata-afwijkend zonder bytes; de echte gewone SDK-serializer levert vervolgens de DOCX. De volgende geldige workerexport slaagt in dezelfde worker (opdrachtnummer 3), zonder nieuwe parse. Onafhankelijke XML controleert alle zeven export-/bewaarbestanden uit dit proces; tekst/Info/reacties/draadrelaties exact. Foutlijsten leeg."
+    ],
+    "visueel": {
+      "bekeken": {
+        "native/eind-a.png": "9f810aeb6f8255dba8dc0ef0aff94b8ef9ba5aabbaf850b16a629feff477cf9c",
+        "native/eind-b.png": "6a2a3cdd2e9dd8294d81b5fd4f7a014c8fe6a4773ac4cae07b77980ce32d2d14",
+        "uitklappen/heropend-a.png": "37fc938350747333110328b4cf98be7d622c4dcfce57762028ee708579afbd8d",
+        "uitklappen/heropend-b.png": "6120f2f0bca72eb4347c220fe32bf1754ecdf681bb82d46f212aa779459608e1",
+        "weigering/eind-b.png": "9cfa58f42ffdc3e24dfadead8157d6079041b38b31ece47bf7be8bb0e9f2c246"
+      },
+      "bevinding": "Tekst, reacties en uitgeklapte draad behouden. De twee kleine opmerkingbronnen tonen nog lege fontvelden/Loading styles. De 16-punts rode stijlbewerking is alleen met pakketfuncties en XML gecontroleerd, niet visueel in een native stijlvenster."
+    }
+  },
+  "bronnen": {
+    "sdk_versie": "0.5.1",
+    "actieve_vendor_wasm_sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81",
+    "metadata_helper_sha256": "165fdace74b169ebf2f969b0efeeb940d4699209a13994b21a916a1d1ac6e224",
+    "manager_sha256": "36ad00bd6c6a4466c8763b18d8ae3523058c56385850a0c19d5b9417295168d5",
+    "native_worker_sha256": "c055b5a725e8fb0b805df5c4a086bfed0c16357d56dbad9b4dc49888a14add44",
+    "native_programma_sha256": "54b4c74b077d3998d433140e54adb47d9c4315dbae5e39490c9ff57cbf978925",
+    "product_editor_sha256": "70cc4e4d5e08e763d955b149a85422ebd0d9ea3d8040d577f64d30109f3e5e27"
+  },
+  "inbedding": {
+    "hoofdthread_en_worker": {
+      "index-BUVSSRHj.js": {
+        "sha256": "86bee5bf03e0d357bf7bf925fa720d1425c88ce9483bfe88e45c46b14ba9496d",
+        "in_ELF_exact": true
+      },
+      "editors-Cc_03VFw.js": {
+        "sha256": "86ac47b0a31025845a030370526f1d809a5d9a2298c20182428e9da238579b63",
+        "in_ELF_exact": true
+      },
+      "herstel.worker-DSAU0JyM.js": {
+        "sha256": "410c320cc54a936bf181bb4b4feaf54885d2fa69102994bdeeb9d5b3fb9afb06",
+        "in_ELF_exact": true
+      }
+    },
+    "vendor_wasm_exact": true
+  },
+  "behoud": {
+    "bestaande_desktop_ELFs_sha_exact": 71,
+    "oudere_onderzoeksbinaries_sha_exact": 5,
+    "standaarddist_byte_mode_mtime_exact": 529,
+    "actieve_vendor_wasm_exact": true,
+    "productbron_ongewijzigd": true,
+    "nieuwe_eigen_native_binary": "54b4c74b077d3998d433140e54adb47d9c4315dbae5e39490c9ff57cbf978925"
+  },
+  "niet_getoetst": [
+    "Automatische hersteltimer/Tauri-herstelpublicatie niet opnieuw geaccepteerd: directe herstelserializer met eigen exportbestanden. Native weigering is gecontroleerd geïnjecteerd; fysieke stijl-/instellingenformulieren en echte schijf-/verwijderfouten blijven apart te toetsen.",
+    "Geen volledige metadata-, noten-, header/footer-, geneste/afgehandelde-reactie-, onbekende pakketdeel-, cumulatieve-tijd-/revisie-/wijzigingsdatumacceptatie. Er worden alleen velden vergeleken die de huidige SDK-hostmetadatafunctie selecteert.",
+    "Geen grote-document-/geheugen-/langelevensduur-/prestatieacceptatie. Extra bronparsing kan kosten en piekgeheugen toevoegen. De kleine koude/warme exportmetingen vormen geen gecontroleerde snelheidsvergelijking of fysieke paint-/FPS-meting. Ernstige Writer-invoer-/selectievertraging blijft open.",
+    "De vier reguliere beelden en het fallbackeindbeeld zijn bekeken. Minimale native bronnen tonen lege fontvelden/Loading styles; geen volledige lint-/lettertype-/glyph-/pixelacceptatie. Rode 16-punts stijl alleen met onafhankelijke XML getoetst.",
+    "Productcode, release, startkoppeling en gebruikersprofielen ongewijzigd. Andere platforms/edities/schema 3/installers/hosted/CI niet afzonderlijk gecontroleerd. Geen issue/migratiegebied gesloten of worker gepromoveerd."
+  ],
+  "volgende_stap": "De grotere vaste 128-tabellenbron in deze guardvariant onderzoeken: koude/warme bronparsing en export, fysieke invoer/selectie, bronexact bewaren en geheugen/levensduur. Fysieke stijl-/instellingenbediening blijft afzonderlijk open vóór bredere producttoelating.",
+  "archief": {
+    "pad": "docs/tests/2026-11-29-writer-herstel-hostmetadata.tar.gz",
+    "sha256": "7696680ac61f4ed20b97c97864c9c1136146f0e20fa9284472442459ace26232",
+    "bestanden": 116,
+    "manifest_teruggelezen": true
+  }
+}
