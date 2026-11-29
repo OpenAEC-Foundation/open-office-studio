@@ -1,0 +1,174 @@
+{
+  "datum": "2026-11-29",
+  "status": "Onderzoeksstap: herbruikbare worker en native afbreken getoetst; geen productpromotie.",
+  "basis_commit": "6f210fe080a13283d8711c5ea8d7d502e76ff0f3",
+  "ontwerp": [
+    "Private Vite-aansluiting, uitsluitend vaste rijke proefbron. Eén manager per eigenaar van het serialisatie-effect, hooguit één worker en één opdracht tegelijk per eigenaar. Dit is geen globale geheugenlimiet of algemene geschiktheidscontrole.",
+    "Wasm/modules blijven warm, maar iedere export krijgt een nieuwe SDK-sessie. Die begint met behoud van verwijderde CRDT-structuren, bootstrapt de eigen state/peer-metadata/bron/host en wordt na export vernietigd. Geen live sessie of bewaar-ID-updates uit de kopie terugschrijven.",
+    "Na de asynchrone bronhashcontrole volgt opnieuw de gewone invoerflush; daarna synchrone capture met controles op sessie, bronbuffer en versie. Actuele comments-lijst afzonderlijk gekloond, maar native opmerkingen/noten nog uitgesloten.",
+    "Oplopend opdrachtnummer; bezet of gesloten weigert. Time-out, annulering, crash, onleesbaar/verkeerd/leeg/foutantwoord en postMessage-fout beëindigen de worker en wijzen de opdracht af. Daarna kan een volgende opdracht een nieuwe worker maken; sluiten blijft definitief. Oude callbacks kunnen een vervangende opdracht niet vervullen.",
+    "Opruimen van het serialisatie-effect sluit de manager. Gewone Save, app-opslagrij, hersteltimers en productcode blijven ongewijzigd. Bestaande bruikbare desktop/startkoppeling niet vervangen."
+  ],
+  "controles": {
+    "manager": {
+      "geslaagd": true,
+      "aantal": 14,
+      "proeven": [
+        "twee opdrachten hergebruiken één worker en oplopend nummer",
+        "drukke worker weigert tweede opdracht zonder eerste te beschadigen",
+        "verkeerd ruimt op en weigert of vervangt worker",
+        "leeg ruimt op en weigert of vervangt worker",
+        "error ruimt op en weigert of vervangt worker",
+        "messageerror ruimt op en weigert of vervangt worker",
+        "crash ruimt op en weigert of vervangt worker",
+        "post ruimt op en weigert of vervangt worker",
+        "timeout ruimt op en weigert of vervangt worker",
+        "abort ruimt op en weigert of vervangt worker",
+        "sluiten ruimt op en weigert of vervangt worker",
+        "vooraf annuleren maakt geen worker",
+        "constructorfout kan worden hersteld",
+        "annuleren tijdens workerstart voorkomt verzenden"
+      ]
+    },
+    "echte_sdk_in_node": {
+      "geslaagd": true,
+      "rondes": [
+        {
+          "opdracht": 1,
+          "worker_ms": 2437.3681899999997,
+          "state_vector_verhalen_exact": true,
+          "actieve_toestand_behouden": true
+        },
+        {
+          "opdracht": 2,
+          "worker_ms": 1772.0920569999998,
+          "state_vector_verhalen_exact": true,
+          "actieve_toestand_behouden": true
+        },
+        {
+          "opdracht": 3,
+          "nieuwe_bron_exact": true,
+          "worker_ms": 15.422919000000547
+        }
+      ],
+      "worker_starts": 1
+    },
+    "onafhankelijke_zip_xml": {
+      "geslaagd": true,
+      "documenten": [
+        {
+          "opdracht": 1,
+          "tabellen": 128,
+          "pakketdelen": 14,
+          "tekst": "POOL0 OPENAEC   /   ONTWERPNOTITIE 01"
+        },
+        {
+          "opdracht": 2,
+          "tabellen": 128,
+          "pakketdelen": 14,
+          "tekst": "POOL1 LATER0 POOL0 OPENAEC   /   ONTWERPNOTITIE 01"
+        },
+        {
+          "opdracht": 3,
+          "tabellen": 0,
+          "tekst": "BRONNIEUW Alfa bèta",
+          "opmerking_exact": true
+        }
+      ]
+    },
+    "node_uitleg": [
+      "Twee rijke exports met 769 verhalen in dezelfde worker. State/vector/alle verhalen vóór export exact, nieuwere actieve toestand ongewijzigd. De twee pakketten behouden 128 tabellen en overige pakketdelen behalve document/core; de huidige LATER-marker blijft buiten de eigen snapshot.",
+      "Derde opdracht in dezelfde worker met een verse sessie en een andere kleine bron: geen oude tabellen of tekst, juiste nieuwe body en oorspronkelijke opmerking. De eerste poging probeerde opnieuw te seeden in een bestaande sessie en werd terecht geweigerd met story body already exists. Afkeuring en afhankelijke XML-fout bewaard; herhaald met een verse bronsessie. Geen actieve resident bronvervanging geclaimd."
+    ],
+    "bouw": "Eigen hoofdthread en worker afzonderlijk TypeScript-groen; private Vite-productiebouw en aparte offline native Linux-releasebouw groen. Beide gewijzigde JS-ingangen via Brotli-cache en ELF exact bevestigd, vendor-Wasm exact behouden. Geen volledige frontend-/Rust-suites herhaald.",
+    "native": {
+      "programma_sha256": "a2f2b21e8e0477293768413b1fab4eba4705154b4895b5737d0c793cdc5cd569",
+      "versie": "2026.45.52",
+      "schema": 2,
+      "jobs": [
+        {
+          "capture_ms": 230,
+          "start": 31372,
+          "versie": "666be8446f9c81a3-7",
+          "worker_ms": 5348,
+          "gereed": true,
+          "workerStarts": 1,
+          "opdracht": 1
+        },
+        {
+          "capture_ms": 87,
+          "start": 91069,
+          "versie": "666be8446f9c81a3-10",
+          "worker_ms": 2046,
+          "gereed": true,
+          "workerStarts": 1,
+          "opdracht": 2
+        },
+        {
+          "capture_ms": 91.9999999999709,
+          "start": 151137,
+          "versie": "666be8446f9c81a3-13",
+          "worker_ms": null,
+          "gereed": false
+        }
+      ],
+      "eerste_acht_toetsen_piek_renderlijst_plus_twee_rAF_ms": 1449,
+      "tweede_kopie": {
+        "alle_acht_toetsen_exact": true,
+        "tabellen": 128,
+        "sha256": "92c9ead282e097418bebeaaaca5f036439698a299e3361171688776a6593855f"
+      },
+      "sluiten": {
+        "tekst_exact": true,
+        "oude_export_niet_gepubliceerd": true
+      },
+      "fouten": {
+        "gui": [],
+        "engine": [],
+        "console": []
+      },
+      "uitleg": [
+        "Eén afgeschermd Xvfb/XDG/dbus-proces, acht fysieke toetsen elk bronexact. De eerste echte herstelkopie bewaart de bevestigde prefix en 128 tabellen; tweede echte kopie bevat alle acht toetsen en alle 128 tabellen structureel exact.",
+        "Twee volledige automatische exports met dezelfde worker, nummers 1 en 2. Capture 230/87 ms, workerwerk 5.348/2.046 ms. Eerste en tweede documentstand en cachetoestand verschillen; dit is geen zuivere koude/warme A/B of algemene versnellingsclaim. Eerste acht-toetsenpiek 1.449 ms, geen fysieke paintmeting en geen nieuwe gepaarde vergelijking.",
+        "Tijdens de derde echte automatische export Ctrl+W en Niet opslaan gekozen. Vervolgens nieuw document getypt. Drie seconden later exact Nieuw document, oude export niet als gereed gepubliceerd, GUI-/engine-/consolefoutlijsten leeg. De manager/cleanup is in deze ene native sluitcasus functioneel gecontroleerd; geen alle-races-acceptatie.",
+        "De eerste native poging wachtte ten onrechte op een tweede export na dertig seconden: de app controleert dan wel opnieuw, maar wacht standaard vijf minuten tussen kopieën. Die proef faalt en blijft bewaard. De herhaling kiest de ondersteunde éénminuutinstelling in uitsluitend haar eigen tijdelijke profiel. De 30-secondencontroletimer, klok en productie-instelling zijn niet veranderd.",
+        "Geen gewone Save tijdens een lopende export, terugkeer naar dezelfde bron, overlappende metadatawijziging of meerdere documenten in deze native proef. De eerdere rijke Save-/Undo-/selectieproef betrof een andere onderzoeksbinary."
+      ]
+    }
+  },
+  "geheugen": {
+    "samples": 273,
+    "webproces_RSS_kib_min": 995076,
+    "webproces_RSS_kib_max": 1765948,
+    "grens": "Observationele proces-RSS/HWM en threads; inclusief alle app-/layout-/JIT-/font-/workerlast. Geen afzonderlijke workerheap, lekproef, geheugenlimiet of GC-acceptatie. Sampler start nadat de app al actief is."
+  },
+  "geheugengrens": "273 observaties tijdens reeds actieve app. WebKit-webproces RSS 995.076–1.765.948 KiB, inclusief renderer, layout, lettertypen, JIT, inspector en worker. Geen uitsplitsing per worker, controleproces, geforceerde GC, langdurige lekproef, limiet of geheugenacceptatie. Hoog gebruik blijft te onderzoeken.",
+  "visueel": {
+    "bekeken": [
+      "native-2/twee-herstelkopieen.png",
+      "native-2/nieuw-na-afbreken.png"
+    ],
+    "waarneming": "Tabel-/teksteindbeeld met alle acht letters en daarna schone nieuwe pagina met Nieuw document bekeken. Geen volledige glyph-/greep-/65-pagina-/pixelacceptatie."
+  },
+  "behoud": {
+    "bestaande_desktop_ELFs_sha_exact": 66,
+    "oudere_onderzoeksbinaries_sha_exact": 5,
+    "nieuwe_eigen_onderzoeksbinary": "a2f2b21e8e0477293768413b1fab4eba4705154b4895b5737d0c793cdc5cd569",
+    "standaarddist_byte_mode_mtime_exact": 529,
+    "actieve_vendor_wasm_exact": true,
+    "productbron_ongewijzigd": true
+  },
+  "open": [
+    "App-eigenschappen uit Bestand › Info worden nog na export gelezen: eerst op dezelfde capturegrens vastleggen en beproeven. Algemene metadata-/bron-/versiegeschiktheid en autoritatieve workergrens verder bewaken.",
+    "Opmerkingen/replies/revisies/media/noten/kop-/voetteksten/stijlen/settings en actuele resident bronvervanging blijven buiten de native toelating. Geen productinzet met uitsluitend de fixturehash.",
+    "Gewone Save tijdens herstel, annuleren zonder sluiten, echte workercrash/time-out in WebKit, meerdere documenten en langere geheugenreeksen nog testen. De fouten/annuleringen zijn nu alleen gericht op de manager getest.",
+    "Ernstige inputvertraging nog niet opgelost; nieuwe pool niet breed op selectie/Undo/Redo/bewaren getoetst. Alleen Linux schema 2 en gewone private desktopvariant; geen overige platforms/edities/installers/hosted/release/CI-acceptatie. Geen issue of migratiegebied gesloten."
+  ],
+  "volgende_stap": "Vaste app-eigenschappen en comment-/hostmetadata op capturegrens; daarna gewone Save overlappend met herstel en herhaalde native geheugen-/fout-/levensduurproeven. Promotie naar product pas na strikte geschiktheidscontrole en passende brede verificatie.",
+  "archief": {
+    "pad": "docs/tests/2026-11-29-writer-herstel-hergebruik.tar.gz",
+    "sha256": "5ff2cbcacdc1f84a38b853d2cc178fd636d64c6081a80186648307a21b0a21c4",
+    "bestanden": 69,
+    "manifest_teruggelezen": true
+  }
+}
