@@ -1,0 +1,1580 @@
+{
+  "datum": "2026-11-29",
+  "basis_commit": "d00863c947d5844060e2b577a9fb95b448b5582a",
+  "status": "Invoer vóór herstel gelokaliseerd in de layout/publicatieketen; productcode ongewijzigd, Writer-vertraging niet opgelost.",
+  "methode": [
+    "Zes opeenvolgende verse eigen Linux Tauri/WebKit-processen, bestaande private binary 2026.45.52, eigen Xvfb/XDG/dbus en vaste 128-tabellenbron. Vier fysieke toetsen mnop per proces, geen kunstmatige vertraging van Rust-antwoorden. Alle invoer voltooid vóór de eerste geregistreerde herstelcapture. Daarna fysieke Ctrl+S en onafhankelijke ZIP/XML-controle. Schema 2 vier processen en echte schema 3 twee processen; geen andere editie/platformacceptatie.",
+    "Eerste drie processen meten bestaande invoerfasen en synchrone sessiemethoden. Daarna twee processen met Worker.prototype.postMessage-observatie, gevolgd door één aparte schema-2-ronde met bestaande engineMs/workerTotalMs-antwoordvelden. Alle wrappers worden gecontroleerd hersteld. Geen berichtinhoud/bytes gewijzigd. Workerlisteners zijn na SDK-handlers geregistreerd; ontvangsttijd kan SDK-hoofdthreadwerk omvatten. MessageEvent.timeStamp is alleen ruwe diagnostiek.",
+    "Tijden zijn wall-clock in de eigen virtuele X11-proef. Renderlijst plus twee rAFs bewijst geen fysieke paint/FPS. Synchrone tijden bevatten geneste aanroepen; paragraphs()-tekstcontrole volgt ná het gemeten frame en mag niet als oorzaak van de voorafgaande wachttijd worden gerekend. Instrumentatie/polling kan overhead toevoegen; kleine vaste reeks, geen causaliteits- of prestatieacceptatie.",
+    "Het geërfde proefscript noemt in zijn docstring en algemene grenzen nog selectie/verwerpen. Die takken worden in deze afgeslankte ronde NIET uitgevoerd. Deze rapportage begrenst het bewijs expliciet tot vier toetsen, waargenomen renderlijst, gewone Save en foutcontrole. Geen nieuwe selectie-/Undo-/herstelacceptatie."
+  ],
+  "bevindingen": [
+    "Eerste drie rondes: applyLocalUpdate 2–6 ms per toets; daarna 478–832 ms tot waargenomen renderlijst. locateParagraph in gemeten reeks nul ms; geen rechtvaardiging om die cursorfunctie nu te wijzigen.",
+    "Schema 2 verzendt eerst circa 4,02 miljoen JSON-tekens bronstate, daarna circa 3,1 duizend snapshottekens via een delta. Niet iedere toets encodeert de volledige bron. Eerste encodeStateAsUpdate circa 41 ms. Native Rust-binnenwerk schema 2 37–121 ms. Schema 3 levert dit veld niet; de nulwaarde in de generieke invoermeting is géén nul-millisecond-Rustbewijs.",
+    "Alle twaalf geobserveerde toetsketens met workerinstrumentatie verzenden fontRequirements en sync na applyUpdate. Mutatie tot fontverzoek 53–85 ms, fontverzoek tot sync-uit 91–135 ms, sync-rondreis 269–383 ms, antwoordobservatie tot renderlijst 21–209 ms. buildPages volgt ook na de al waargenomen renderlijst: niet de hele buildPages-duur vóór die renderlijst toeschrijven.",
+    "In de aparte detailronde meldt de sync-worker zelf 74–101 ms totaal, engine 72–99 ms, tegenover 285–346 ms geobserveerde rondreis. Dat verschil is nog niet uitgesplitst: berichtklonen, wachtrij, antwoordbehandeling en hoofdthread/publicatie kunnen bijdragen. Geen gelijkstelling van volledige rondreis met worker-CPU of bewijs van één concrete oorzaak."
+  ],
+  "resultaten": {
+    "schema2-a": {
+      "geslaagd": true,
+      "schemas": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "bodycodepunten": 65668,
+      "tabellen_exact": 128,
+      "styles_settings_exact": true,
+      "mutatie_ms": [
+        6.000000000003638,
+        3,
+        4,
+        3.0
+      ],
+      "mutatie_tot_renderlijst_ms": [
+        567.0,
+        573.0000000000036,
+        640,
+        575.9999999999964
+      ],
+      "keyup_tot_twee_raf_ms": [
+        1051,
+        958.0000000000036,
+        790.0000000000036,
+        694
+      ],
+      "native_aanvragen": [
+        {
+          "fetchStartMs": 21983,
+          "schema": 2,
+          "levensduur": null,
+          "volgnummer": null,
+          "requestId": "bf2a6301-b93d-4bc5-ae27-f05d80d7a64b",
+          "position": {
+            "story": "body",
+            "paraId": "60638A83",
+            "offset": 70
+          },
+          "text": "m",
+          "gereed": true,
+          "wacht": false,
+          "requestBytes": 4024158,
+          "snapshotChars": 4023772,
+          "heeftBasis": false,
+          "headersMs": 22167,
+          "jsonBeginMs": 22167,
+          "jsonEindMs": 22168,
+          "rustBinnenMs": 121,
+          "bronbinding": true,
+          "antwoordMs": 22168,
+          "caret": {
+            "offset": 71,
+            "paraId": "60638A83",
+            "story": "body"
+          },
+          "vertragingMs": 0
+        },
+        {
+          "fetchStartMs": 23439,
+          "schema": 2,
+          "levensduur": null,
+          "volgnummer": null,
+          "requestId": "45fdfc8e-2c92-43a3-bf30-1f91761a6fb3",
+          "position": {
+            "story": "body",
+            "paraId": "60638A83",
+            "offset": 71
+          },
+          "text": "n",
+          "gereed": true,
+          "wacht": false,
+          "requestBytes": 3565,
+          "snapshotChars": 3096,
+          "heeftBasis": true,
+          "headersMs": 23538,
+          "jsonBeginMs": 23538,
+          "jsonEindMs": 23538,
+          "rustBinnenMs": 37,
+          "bronbinding": true,
+          "antwoordMs": 23538,
+          "caret": {
+            "offset": 72,
+            "paraId": "60638A83",
+            "story": "body"
+          },
+          "vertragingMs": 0
+        },
+        {
+          "fetchStartMs": 24982,
+          "schema": 2,
+          "levensduur": null,
+          "volgnummer": null,
+          "requestId": "1907548a-8a39-4176-998b-41c31599e17b",
+          "position": {
+            "story": "body",
+            "paraId": "60638A83",
+            "offset": 72
+          },
+          "text": "o",
+          "gereed": true,
+          "wacht": false,
+          "requestBytes": 3561,
+          "snapshotChars": 3092,
+          "heeftBasis": true,
+          "headersMs": 25026,
+          "jsonBeginMs": 25026,
+          "jsonEindMs": 25026,
+          "rustBinnenMs": 37,
+          "bronbinding": true,
+          "antwoordMs": 25026,
+          "caret": {
+            "offset": 73,
+            "paraId": "60638A83",
+            "story": "body"
+          },
+          "vertragingMs": 0
+        },
+        {
+          "fetchStartMs": 26319,
+          "schema": 2,
+          "levensduur": null,
+          "volgnummer": null,
+          "requestId": "dd659977-e52a-4026-880c-238c8e0f71a8",
+          "position": {
+            "story": "body",
+            "paraId": "60638A83",
+            "offset": 73
+          },
+          "text": "p",
+          "gereed": true,
+          "wacht": false,
+          "requestBytes": 3561,
+          "snapshotChars": 3092,
+          "heeftBasis": true,
+          "headersMs": 26364,
+          "jsonBeginMs": 26364,
+          "jsonEindMs": 26365.000000000004,
+          "rustBinnenMs": 38,
+          "bronbinding": true,
+          "antwoordMs": 26365.000000000004,
+          "caret": {
+            "offset": 74,
+            "paraId": "60638A83",
+            "story": "body"
+          },
+          "vertragingMs": 0
+        }
+      ],
+      "invoermeting": {
+        "grens": 1024,
+        "overgeslagen": 0,
+        "monsters": [
+          {
+            "sessie": 1,
+            "levensduur": 1,
+            "beginMs": 85,
+            "duurMs": 337,
+            "stappen": {
+              "cursor": 2,
+              "bron": 46,
+              "hash": 80,
+              "aanvraag": 3,
+              "transport": 194,
+              "binding": 2,
+              "mutatie": 6.000000000003638,
+              "selectie": 3.999999999996362
+            },
+            "rustBinnenMs": 121,
+            "pogingen": 1,
+            "uitkomst": "rust"
+          },
+          {
+            "sessie": 1,
+            "levensduur": 1,
+            "beginMs": 1677,
+            "duurMs": 112,
+            "stappen": {
+              "cursor": 0,
+              "bron": 1,
+              "hash": 3,
+              "aanvraag": 0,
+              "transport": 99,
+              "binding": 1,
+              "mutatie": 3,
+              "selectie": 5
+            },
+            "rustBinnenMs": 37,
+            "pogingen": 1,
+            "uitkomst": "rust"
+          },
+          {
+            "sessie": 1,
+            "levensduur": 1,
+            "beginMs": 3111,
+            "duurMs": 167,
+            "stappen": {
+              "cursor": 0,
+              "bron": 0,
+              "hash": 112,
+              "aanvraag": 1,
+              "transport": 44,
+              "binding": 1,
+              "mutatie": 4,
+              "selectie": 5
+            },
+            "rustBinnenMs": 37,
+            "pogingen": 1,
+            "uitkomst": "rust"
+          },
+          {
+            "sessie": 1,
+            "levensduur": 1,
+            "beginMs": 4465,
+            "duurMs": 149,
+            "stappen": {
+              "cursor": 0,
+              "bron": 1,
+              "hash": 95,
+              "aanvraag": 0,
+              "transport": 46.00000000000364,
+              "binding": 0,
+              "mutatie": 3,
+              "selectie": 3.999999999996362
+            },
+            "rustBinnenMs": 38,
+            "pogingen": 1,
+            "uitkomst": "rust"
+          }
+        ],
+        "grensomschrijving": "Transport en hash bevatten wachttijd op de hoofdthread; rustBinnenMs is alleen de bestaande Rust-binnenmeting. Geen volledige CPU-, SDK-publicatie- of tekentijd."
+      }
+    },
+    "schema2-b": {
+      "geslaagd": true,
+      "schemas": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "bodycodepunten": 65668,
+      "tabellen_exact": 128,
+      "styles_settings_exact": true,
+      "mutatie_ms": [
+        6,
+        3,
+        3,
+        2
+      ],
+      "mutatie_tot_renderlijst_ms": [
+        832,
+        525.0000000000036,
+        488,
+        541
+      ],
+      "keyup_tot_twee_raf_ms": [
+        1201,
+        795,
+        703.0000000000036,
+        780
+      ],
+      "native_aanvragen": [
+        {
+          "fetchStartMs": 21822,
+          "schema": 2,
+          "levensduur": null,
+          "volgnummer": null,
+          "requestId": "0397b26e-9386-49ae-ad42-be399e895438",
+          "position": {
+            "story": "body",
+            "paraId": "60638A83",
+            "offset": 70
+          },
+          "text": "m",
+          "gereed": true,
+          "wacht": false,
+          "requestBytes": 4024158,
+          "snapshotChars": 4023772,
+          "heeftBasis": false,
+          "headersMs": 22023,
+          "jsonBeginMs": 22023,
+          "jsonEindMs": 22024,
+          "rustBinnenMs": 118,
+          "bronbinding": true,
+          "antwoordMs": 22024,
+          "caret": {
+            "offset": 71,
+            "paraId": "60638A83",
+            "story": "body"
+          },
+          "vertragingMs": 0
+        },
+        {
+          "fetchStartMs": 23587,
+          "schema": 2,
+          "levensduur": null,
+          "volgnummer": null,
+          "requestId": "dec3373d-4085-4f1a-9b59-3847448acdb4",
+          "position": {
+            "story": "body",
+            "paraId": "60638A83",
+            "offset": 71
+          },
+          "text": "n",
+          "gereed": true,
+          "wacht": false,
+          "requestBytes": 3565,
+          "snapshotChars": 3096,
+          "heeftBasis": true,
+          "headersMs": 23682.000000000004,
+          "jsonBeginMs": 23682.000000000004,
+          "jsonEindMs": 23682.000000000004,
+          "rustBinnenMs": 43,
+          "bronbinding": true,
+          "antwoordMs": 23682.000000000004,
+          "caret": {
+            "offset": 72,
+            "paraId": "60638A83",
+            "story": "body"
+          },
+          "vertragingMs": 0
+        },
+        {
+          "fetchStartMs": 24982,
+          "schema": 2,
+          "levensduur": null,
+          "volgnummer": null,
+          "requestId": "93dcc540-ebc0-40db-b36a-f736e9ded511",
+          "position": {
+            "story": "body",
+            "paraId": "60638A83",
+            "offset": 72
+          },
+          "text": "o",
+          "gereed": true,
+          "wacht": false,
+          "requestBytes": 3561,
+          "snapshotChars": 3092,
+          "heeftBasis": true,
+          "headersMs": 25026,
+          "jsonBeginMs": 25026,
+          "jsonEindMs": 25026,
+          "rustBinnenMs": 38,
+          "bronbinding": true,
+          "antwoordMs": 25026,
+          "caret": {
+            "offset": 73,
+            "paraId": "60638A83",
+            "story": "body"
+          },
+          "vertragingMs": 0
+        },
+        {
+          "fetchStartMs": 26156,
+          "schema": 2,
+          "levensduur": null,
+          "volgnummer": null,
+          "requestId": "0a40637a-46f7-40a5-bacf-cafb4529f8a0",
+          "position": {
+            "story": "body",
+            "paraId": "60638A83",
+            "offset": 73
+          },
+          "text": "p",
+          "gereed": true,
+          "wacht": false,
+          "requestBytes": 3561,
+          "snapshotChars": 3092,
+          "heeftBasis": true,
+          "headersMs": 26317,
+          "jsonBeginMs": 26317,
+          "jsonEindMs": 26317,
+          "rustBinnenMs": 45,
+          "bronbinding": true,
+          "antwoordMs": 26317,
+          "caret": {
+            "offset": 74,
+            "paraId": "60638A83",
+            "story": "body"
+          },
+          "vertragingMs": 0
+        }
+      ],
+      "invoermeting": {
+        "grens": 1024,
+        "overgeslagen": 0,
+        "monsters": [
+          {
+            "sessie": 1,
+            "levensduur": 1,
+            "beginMs": 137,
+            "duurMs": 522,
+            "stappen": {
+              "cursor": 2,
+              "bron": 41,
+              "hash": 253,
+              "aanvraag": 1,
+              "transport": 212,
+              "binding": 2,
+              "mutatie": 6,
+              "selectie": 5
+            },
+            "rustBinnenMs": 118,
+            "pogingen": 1,
+            "uitkomst": "rust"
+          },
+          {
+            "sessie": 1,
+            "levensduur": 1,
+            "beginMs": 2205.0000000000036,
+            "duurMs": 110.99999999999636,
+            "stappen": {
+              "cursor": 0,
+              "bron": 0.999999999996362,
+              "hash": 3,
+              "aanvraag": 0,
+              "transport": 95.00000000000364,
+              "binding": 0.999999999996362,
+              "mutatie": 3,
+              "selectie": 8
+            },
+            "rustBinnenMs": 43,
+            "pogingen": 1,
+            "uitkomst": "rust"
+          },
+          {
+            "sessie": 1,
+            "levensduur": 1,
+            "beginMs": 3506,
+            "duurMs": 151,
+            "stappen": {
+              "cursor": 0,
+              "bron": 1,
+              "hash": 96,
+              "aanvraag": 1,
+              "transport": 44,
+              "binding": 1,
+              "mutatie": 3,
+              "selectie": 5
+            },
+            "rustBinnenMs": 38,
+            "pogingen": 1,
+            "uitkomst": "rust"
+          },
+          {
+            "sessie": 1,
+            "levensduur": 1,
+            "beginMs": 4773,
+            "duurMs": 174,
+            "stappen": {
+              "cursor": 0,
+              "bron": 1,
+              "hash": 4,
+              "aanvraag": 0,
+              "transport": 161,
+              "binding": 1,
+              "mutatie": 2,
+              "selectie": 5
+            },
+            "rustBinnenMs": 45,
+            "pogingen": 1,
+            "uitkomst": "rust"
+          }
+        ],
+        "grensomschrijving": "Transport en hash bevatten wachttijd op de hoofdthread; rustBinnenMs is alleen de bestaande Rust-binnenmeting. Geen volledige CPU-, SDK-publicatie- of tekentijd."
+      }
+    },
+    "schema3": {
+      "geslaagd": true,
+      "schemas": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "bodycodepunten": 65668,
+      "tabellen_exact": 128,
+      "styles_settings_exact": true,
+      "mutatie_ms": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "mutatie_tot_renderlijst_ms": [
+        725,
+        539,
+        624,
+        478
+      ],
+      "keyup_tot_twee_raf_ms": [
+        1059,
+        810,
+        741,
+        656.0000000000036
+      ],
+      "native_aanvragen": [
+        {
+          "fetchStartMs": 22246.000000000004,
+          "schema": 3,
+          "levensduur": "1",
+          "volgnummer": 1,
+          "requestId": "eb074388-132b-4869-918b-c8b25b607ca3",
+          "position": {
+            "story": "body",
+            "paraId": "60638A83",
+            "offset": 70
+          },
+          "text": "m",
+          "gereed": true,
+          "wacht": false,
+          "requestBytes": 4024268,
+          "snapshotChars": 4023772,
+          "heeftBasis": false,
+          "headersMs": 22407,
+          "jsonBeginMs": 22408,
+          "jsonEindMs": 22408,
+          "rustBinnenMs": null,
+          "bronbinding": true,
+          "antwoordMs": 22408,
+          "caret": {
+            "offset": 71,
+            "paraId": "60638A83",
+            "story": "body"
+          },
+          "vertragingMs": 0
+        },
+        {
+          "fetchStartMs": 23974,
+          "schema": 3,
+          "levensduur": "1",
+          "volgnummer": 2,
+          "requestId": "a865e585-0301-465f-9cd5-7fba3d7d08dd",
+          "position": {
+            "story": "body",
+            "paraId": "60638A83",
+            "offset": 71
+          },
+          "text": "n",
+          "gereed": true,
+          "wacht": false,
+          "requestBytes": 3675,
+          "snapshotChars": 3096,
+          "heeftBasis": true,
+          "headersMs": 24068,
+          "jsonBeginMs": 24068,
+          "jsonEindMs": 24068,
+          "rustBinnenMs": null,
+          "bronbinding": true,
+          "antwoordMs": 24068,
+          "caret": {
+            "offset": 72,
+            "paraId": "60638A83",
+            "story": "body"
+          },
+          "vertragingMs": 0
+        },
+        {
+          "fetchStartMs": 25398,
+          "schema": 3,
+          "levensduur": "1",
+          "volgnummer": 3,
+          "requestId": "5e2021f6-ea4a-4c5e-81e6-c4c131f0d3bc",
+          "position": {
+            "story": "body",
+            "paraId": "60638A83",
+            "offset": 72
+          },
+          "text": "o",
+          "gereed": true,
+          "wacht": false,
+          "requestBytes": 3671,
+          "snapshotChars": 3092,
+          "heeftBasis": true,
+          "headersMs": 25419,
+          "jsonBeginMs": 25420,
+          "jsonEindMs": 25420,
+          "rustBinnenMs": null,
+          "bronbinding": true,
+          "antwoordMs": 25420,
+          "caret": {
+            "offset": 73,
+            "paraId": "60638A83",
+            "story": "body"
+          },
+          "vertragingMs": 0
+        },
+        {
+          "fetchStartMs": 26593,
+          "schema": 3,
+          "levensduur": "1",
+          "volgnummer": 4,
+          "requestId": "683cc899-e6a0-406b-b7ac-16a7060bb55c",
+          "position": {
+            "story": "body",
+            "paraId": "60638A83",
+            "offset": 73
+          },
+          "text": "p",
+          "gereed": true,
+          "wacht": false,
+          "requestBytes": 3671,
+          "snapshotChars": 3092,
+          "heeftBasis": true,
+          "headersMs": 26613,
+          "jsonBeginMs": 26613,
+          "jsonEindMs": 26614,
+          "rustBinnenMs": null,
+          "bronbinding": true,
+          "antwoordMs": 26614,
+          "caret": {
+            "offset": 74,
+            "paraId": "60638A83",
+            "story": "body"
+          },
+          "vertragingMs": 0
+        }
+      ],
+      "invoermeting": {
+        "grens": 1024,
+        "overgeslagen": 0,
+        "monsters": [
+          {
+            "sessie": 1,
+            "levensduur": 1,
+            "beginMs": 88,
+            "duurMs": 349,
+            "stappen": {
+              "cursor": 2,
+              "bron": 43,
+              "hash": 118,
+              "aanvraag": 1,
+              "transport": 173,
+              "binding": 3,
+              "mutatie": 5,
+              "selectie": 4
+            },
+            "rustBinnenMs": 0,
+            "pogingen": 1,
+            "uitkomst": "rust"
+          },
+          {
+            "sessie": 1,
+            "levensduur": 1,
+            "beginMs": 1986,
+            "duurMs": 107,
+            "stappen": {
+              "cursor": 0,
+              "bron": 1,
+              "hash": 3,
+              "aanvraag": 0,
+              "transport": 94,
+              "binding": 0,
+              "mutatie": 4,
+              "selectie": 5
+            },
+            "rustBinnenMs": 0,
+            "pogingen": 1,
+            "uitkomst": "rust"
+          },
+          {
+            "sessie": 1,
+            "levensduur": 1,
+            "beginMs": 3320.0000000000036,
+            "duurMs": 122.99999999999636,
+            "stappen": {
+              "cursor": 0,
+              "bron": 0.999999999996362,
+              "hash": 93,
+              "aanvraag": 0,
+              "transport": 22,
+              "binding": 0,
+              "mutatie": 3,
+              "selectie": 4
+            },
+            "rustBinnenMs": 0,
+            "pogingen": 1,
+            "uitkomst": "rust"
+          },
+          {
+            "sessie": 1,
+            "levensduur": 1,
+            "beginMs": 4516,
+            "duurMs": 120,
+            "stappen": {
+              "cursor": 0,
+              "bron": 0,
+              "hash": 92.00000000000364,
+              "aanvraag": 0,
+              "transport": 21.999999999996362,
+              "binding": 0,
+              "mutatie": 2,
+              "selectie": 4
+            },
+            "rustBinnenMs": 0,
+            "pogingen": 1,
+            "uitkomst": "rust"
+          }
+        ],
+        "grensomschrijving": "Transport en hash bevatten wachttijd op de hoofdthread; rustBinnenMs is alleen de bestaande Rust-binnenmeting. Geen volledige CPU-, SDK-publicatie- of tekentijd."
+      }
+    },
+    "werkers-schema2": {
+      "geslaagd": true,
+      "schemas": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "bodycodepunten": 65668,
+      "tabellen_exact": 128,
+      "styles_settings_exact": true,
+      "mutatie_ms": [
+        7,
+        3,
+        3.0,
+        2
+      ],
+      "mutatie_tot_renderlijst_ms": [
+        705,
+        559,
+        583.9999999999964,
+        463
+      ],
+      "keyup_tot_twee_raf_ms": [
+        1047,
+        838,
+        818,
+        664
+      ],
+      "native_aanvragen": [
+        {
+          "fetchStartMs": 21805,
+          "schema": 2,
+          "levensduur": null,
+          "volgnummer": null,
+          "requestId": "9ac932b8-eaad-41fa-b235-2bc96b079e1a",
+          "position": {
+            "story": "body",
+            "paraId": "60638A83",
+            "offset": 70
+          },
+          "text": "m",
+          "gereed": true,
+          "wacht": false,
+          "requestBytes": 4024157,
+          "snapshotChars": 4023772,
+          "heeftBasis": false,
+          "headersMs": 21972,
+          "jsonBeginMs": 21972,
+          "jsonEindMs": 21972,
+          "rustBinnenMs": 118,
+          "bronbinding": true,
+          "antwoordMs": 21972,
+          "caret": {
+            "offset": 71,
+            "paraId": "60638A83",
+            "story": "body"
+          },
+          "vertragingMs": 0
+        },
+        {
+          "fetchStartMs": 23541,
+          "schema": 2,
+          "levensduur": null,
+          "volgnummer": null,
+          "requestId": "fc1e06cc-0ccd-40cd-b53a-37c1abffdb2a",
+          "position": {
+            "story": "body",
+            "paraId": "60638A83",
+            "offset": 71
+          },
+          "text": "n",
+          "gereed": true,
+          "wacht": false,
+          "requestBytes": 3564,
+          "snapshotChars": 3096,
+          "heeftBasis": true,
+          "headersMs": 23641,
+          "jsonBeginMs": 23641,
+          "jsonEindMs": 23641,
+          "rustBinnenMs": 57,
+          "bronbinding": true,
+          "antwoordMs": 23641,
+          "caret": {
+            "offset": 72,
+            "paraId": "60638A83",
+            "story": "body"
+          },
+          "vertragingMs": 0
+        },
+        {
+          "fetchStartMs": 24917,
+          "schema": 2,
+          "levensduur": null,
+          "volgnummer": null,
+          "requestId": "f295f897-9376-4386-9ddb-d8f8114c405e",
+          "position": {
+            "story": "body",
+            "paraId": "60638A83",
+            "offset": 72
+          },
+          "text": "o",
+          "gereed": true,
+          "wacht": false,
+          "requestBytes": 3560,
+          "snapshotChars": 3092,
+          "heeftBasis": true,
+          "headersMs": 24961.000000000004,
+          "jsonBeginMs": 24961.000000000004,
+          "jsonEindMs": 24961.000000000004,
+          "rustBinnenMs": 38,
+          "bronbinding": true,
+          "antwoordMs": 24961.000000000004,
+          "caret": {
+            "offset": 73,
+            "paraId": "60638A83",
+            "story": "body"
+          },
+          "vertragingMs": 0
+        },
+        {
+          "fetchStartMs": 26296,
+          "schema": 2,
+          "levensduur": null,
+          "volgnummer": null,
+          "requestId": "645f9f3b-1157-4af9-a6f6-0895b05b389b",
+          "position": {
+            "story": "body",
+            "paraId": "60638A83",
+            "offset": 73
+          },
+          "text": "p",
+          "gereed": true,
+          "wacht": false,
+          "requestBytes": 3560,
+          "snapshotChars": 3092,
+          "heeftBasis": true,
+          "headersMs": 26345,
+          "jsonBeginMs": 26345,
+          "jsonEindMs": 26345,
+          "rustBinnenMs": 42,
+          "bronbinding": true,
+          "antwoordMs": 26345,
+          "caret": {
+            "offset": 74,
+            "paraId": "60638A83",
+            "story": "body"
+          },
+          "vertragingMs": 0
+        }
+      ],
+      "invoermeting": {
+        "grens": 1024,
+        "overgeslagen": 0,
+        "monsters": [
+          {
+            "sessie": 1,
+            "levensduur": 1,
+            "beginMs": 236.99999999999636,
+            "duurMs": 321.00000000000364,
+            "stappen": {
+              "cursor": 2,
+              "bron": 45,
+              "hash": 81,
+              "aanvraag": 1,
+              "transport": 177,
+              "binding": 4,
+              "mutatie": 7,
+              "selectie": 4.000000000003638
+            },
+            "rustBinnenMs": 118,
+            "pogingen": 1,
+            "uitkomst": "rust"
+          },
+          {
+            "sessie": 1,
+            "levensduur": 1,
+            "beginMs": 2106.9999999999964,
+            "duurMs": 115,
+            "stappen": {
+              "cursor": 0,
+              "bron": 1,
+              "hash": 4,
+              "aanvraag": 0,
+              "transport": 100,
+              "binding": 1,
+              "mutatie": 3,
+              "selectie": 6
+            },
+            "rustBinnenMs": 57,
+            "pogingen": 1,
+            "uitkomst": "rust"
+          },
+          {
+            "sessie": 1,
+            "levensduur": 1,
+            "beginMs": 3394.9999999999964,
+            "duurMs": 144,
+            "stappen": {
+              "cursor": 0,
+              "bron": 1,
+              "hash": 91,
+              "aanvraag": 0,
+              "transport": 45.00000000000364,
+              "binding": 0,
+              "mutatie": 3,
+              "selectie": 3.999999999996362
+            },
+            "rustBinnenMs": 38,
+            "pogingen": 1,
+            "uitkomst": "rust"
+          },
+          {
+            "sessie": 1,
+            "levensduur": 1,
+            "beginMs": 4776,
+            "duurMs": 145.99999999999636,
+            "stappen": {
+              "cursor": 0.999999999996362,
+              "bron": 0,
+              "hash": 89,
+              "aanvraag": 0,
+              "transport": 50,
+              "binding": 1,
+              "mutatie": 2,
+              "selectie": 3
+            },
+            "rustBinnenMs": 42,
+            "pogingen": 1,
+            "uitkomst": "rust"
+          }
+        ],
+        "grensomschrijving": "Transport en hash bevatten wachttijd op de hoofdthread; rustBinnenMs is alleen de bestaande Rust-binnenmeting. Geen volledige CPU-, SDK-publicatie- of tekentijd."
+      },
+      "werker_verdeling": [
+        {
+          "letter": "m",
+          "na_mutatie_tot_font_uit_ms": 77,
+          "font_tot_sync_uit_ms": 135,
+          "sync_rondreis_ms": 320,
+          "sync_antwoord_tot_renderlijst_ms": 173,
+          "workerTotalMs": null,
+          "engineMs": null
+        },
+        {
+          "letter": "n",
+          "na_mutatie_tot_font_uit_ms": 71,
+          "font_tot_sync_uit_ms": 127,
+          "sync_rondreis_ms": 340,
+          "sync_antwoord_tot_renderlijst_ms": 21,
+          "workerTotalMs": null,
+          "engineMs": null
+        },
+        {
+          "letter": "o",
+          "na_mutatie_tot_font_uit_ms": 58.0,
+          "font_tot_sync_uit_ms": 131.0,
+          "sync_rondreis_ms": 353.99999999999636,
+          "sync_antwoord_tot_renderlijst_ms": 41,
+          "workerTotalMs": null,
+          "engineMs": null
+        },
+        {
+          "letter": "p",
+          "na_mutatie_tot_font_uit_ms": 58,
+          "font_tot_sync_uit_ms": 111,
+          "sync_rondreis_ms": 269,
+          "sync_antwoord_tot_renderlijst_ms": 25,
+          "workerTotalMs": null,
+          "engineMs": null
+        }
+      ]
+    },
+    "werkers-schema3": {
+      "geslaagd": true,
+      "schemas": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "bodycodepunten": 65668,
+      "tabellen_exact": 128,
+      "styles_settings_exact": true,
+      "mutatie_ms": [
+        7,
+        3,
+        2.999999999996362,
+        2
+      ],
+      "mutatie_tot_renderlijst_ms": [
+        779.0000000000036,
+        631,
+        612,
+        450
+      ],
+      "keyup_tot_twee_raf_ms": [
+        1072.9999999999964,
+        729,
+        760,
+        620.0000000000036
+      ],
+      "native_aanvragen": [
+        {
+          "fetchStartMs": 22009,
+          "schema": 3,
+          "levensduur": "1",
+          "volgnummer": 1,
+          "requestId": "28ec6ddd-2ec6-463e-a443-b79d941c0f34",
+          "position": {
+            "story": "body",
+            "paraId": "60638A83",
+            "offset": 70
+          },
+          "text": "m",
+          "gereed": true,
+          "wacht": false,
+          "requestBytes": 4024269,
+          "snapshotChars": 4023772,
+          "heeftBasis": false,
+          "headersMs": 22141,
+          "jsonBeginMs": 22142,
+          "jsonEindMs": 22142,
+          "rustBinnenMs": null,
+          "bronbinding": true,
+          "antwoordMs": 22142,
+          "caret": {
+            "offset": 71,
+            "paraId": "60638A83",
+            "story": "body"
+          },
+          "vertragingMs": 0
+        },
+        {
+          "fetchStartMs": 23630,
+          "schema": 3,
+          "levensduur": "1",
+          "volgnummer": 2,
+          "requestId": "8b8b735b-8d06-458a-917e-a2e5f8beb9b4",
+          "position": {
+            "story": "body",
+            "paraId": "60638A83",
+            "offset": 71
+          },
+          "text": "n",
+          "gereed": true,
+          "wacht": false,
+          "requestBytes": 3676,
+          "snapshotChars": 3096,
+          "heeftBasis": true,
+          "headersMs": 23723,
+          "jsonBeginMs": 23723,
+          "jsonEindMs": 23723,
+          "rustBinnenMs": null,
+          "bronbinding": true,
+          "antwoordMs": 23723,
+          "caret": {
+            "offset": 72,
+            "paraId": "60638A83",
+            "story": "body"
+          },
+          "vertragingMs": 0
+        },
+        {
+          "fetchStartMs": 25007,
+          "schema": 3,
+          "levensduur": "1",
+          "volgnummer": 3,
+          "requestId": "0bf4c62e-9eda-4204-9948-d20463fa3e1f",
+          "position": {
+            "story": "body",
+            "paraId": "60638A83",
+            "offset": 72
+          },
+          "text": "o",
+          "gereed": true,
+          "wacht": false,
+          "requestBytes": 3672,
+          "snapshotChars": 3092,
+          "heeftBasis": true,
+          "headersMs": 25027,
+          "jsonBeginMs": 25027,
+          "jsonEindMs": 25027,
+          "rustBinnenMs": null,
+          "bronbinding": true,
+          "antwoordMs": 25027,
+          "caret": {
+            "offset": 73,
+            "paraId": "60638A83",
+            "story": "body"
+          },
+          "vertragingMs": 0
+        },
+        {
+          "fetchStartMs": 26311,
+          "schema": 3,
+          "levensduur": "1",
+          "volgnummer": 4,
+          "requestId": "dc7bbc06-34c9-4a07-83f7-d40ce0639c4d",
+          "position": {
+            "story": "body",
+            "paraId": "60638A83",
+            "offset": 73
+          },
+          "text": "p",
+          "gereed": true,
+          "wacht": false,
+          "requestBytes": 3672,
+          "snapshotChars": 3092,
+          "heeftBasis": true,
+          "headersMs": 26343,
+          "jsonBeginMs": 26344,
+          "jsonEindMs": 26344,
+          "rustBinnenMs": null,
+          "bronbinding": true,
+          "antwoordMs": 26344,
+          "caret": {
+            "offset": 74,
+            "paraId": "60638A83",
+            "story": "body"
+          },
+          "vertragingMs": 0
+        }
+      ],
+      "invoermeting": {
+        "grens": 1024,
+        "overgeslagen": 0,
+        "monsters": [
+          {
+            "sessie": 1,
+            "levensduur": 1,
+            "beginMs": 144,
+            "duurMs": 278,
+            "stappen": {
+              "cursor": 2,
+              "bron": 40,
+              "hash": 79,
+              "aanvraag": 1,
+              "transport": 143,
+              "binding": 3,
+              "mutatie": 7,
+              "selectie": 3
+            },
+            "rustBinnenMs": 0,
+            "pogingen": 1,
+            "uitkomst": "rust"
+          },
+          {
+            "sessie": 1,
+            "levensduur": 1,
+            "beginMs": 1891,
+            "duurMs": 107,
+            "stappen": {
+              "cursor": 0,
+              "bron": 1,
+              "hash": 4,
+              "aanvraag": 0,
+              "transport": 93,
+              "binding": 1,
+              "mutatie": 3,
+              "selectie": 5
+            },
+            "rustBinnenMs": 0,
+            "pogingen": 1,
+            "uitkomst": "rust"
+          },
+          {
+            "sessie": 1,
+            "levensduur": 1,
+            "beginMs": 3181,
+            "duurMs": 120,
+            "stappen": {
+              "cursor": 0,
+              "bron": 1,
+              "hash": 90,
+              "aanvraag": 0,
+              "transport": 21,
+              "binding": 1.000000000003638,
+              "mutatie": 2.999999999996362,
+              "selectie": 4
+            },
+            "rustBinnenMs": 0,
+            "pogingen": 1,
+            "uitkomst": "rust"
+          },
+          {
+            "sessie": 1,
+            "levensduur": 1,
+            "beginMs": 4486,
+            "duurMs": 129,
+            "stappen": {
+              "cursor": 0,
+              "bron": 1,
+              "hash": 89.00000000000364,
+              "aanvraag": 0.999999999996362,
+              "transport": 33,
+              "binding": 0,
+              "mutatie": 2,
+              "selectie": 3
+            },
+            "rustBinnenMs": 0,
+            "pogingen": 1,
+            "uitkomst": "rust"
+          }
+        ],
+        "grensomschrijving": "Transport en hash bevatten wachttijd op de hoofdthread; rustBinnenMs is alleen de bestaande Rust-binnenmeting. Geen volledige CPU-, SDK-publicatie- of tekentijd."
+      },
+      "werker_verdeling": [
+        {
+          "letter": "m",
+          "na_mutatie_tot_font_uit_ms": 85,
+          "font_tot_sync_uit_ms": 102,
+          "sync_rondreis_ms": 383,
+          "sync_antwoord_tot_renderlijst_ms": 209.00000000000364,
+          "workerTotalMs": null,
+          "engineMs": null
+        },
+        {
+          "letter": "n",
+          "na_mutatie_tot_font_uit_ms": 62,
+          "font_tot_sync_uit_ms": 107,
+          "sync_rondreis_ms": 298,
+          "sync_antwoord_tot_renderlijst_ms": 164,
+          "workerTotalMs": null,
+          "engineMs": null
+        },
+        {
+          "letter": "o",
+          "na_mutatie_tot_font_uit_ms": 68,
+          "font_tot_sync_uit_ms": 95,
+          "sync_rondreis_ms": 289,
+          "sync_antwoord_tot_renderlijst_ms": 160,
+          "workerTotalMs": null,
+          "engineMs": null
+        },
+        {
+          "letter": "p",
+          "na_mutatie_tot_font_uit_ms": 53,
+          "font_tot_sync_uit_ms": 101,
+          "sync_rondreis_ms": 273,
+          "sync_antwoord_tot_renderlijst_ms": 23,
+          "workerTotalMs": null,
+          "engineMs": null
+        }
+      ]
+    },
+    "werkers-detail-schema2": {
+      "geslaagd": true,
+      "schemas": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "bodycodepunten": 65668,
+      "tabellen_exact": 128,
+      "styles_settings_exact": true,
+      "mutatie_ms": [
+        5,
+        4,
+        2,
+        2
+      ],
+      "mutatie_tot_renderlijst_ms": [
+        558,
+        670.0000000000036,
+        506,
+        581
+      ],
+      "keyup_tot_twee_raf_ms": [
+        1001,
+        825,
+        781,
+        722
+      ],
+      "native_aanvragen": [
+        {
+          "fetchStartMs": 22161,
+          "schema": 2,
+          "levensduur": null,
+          "volgnummer": null,
+          "requestId": "0139d6ac-1e2b-4ca6-8ed6-27e10a77779e",
+          "position": {
+            "story": "body",
+            "paraId": "60638A83",
+            "offset": 70
+          },
+          "text": "m",
+          "gereed": true,
+          "wacht": false,
+          "requestBytes": 4024158,
+          "snapshotChars": 4023772,
+          "heeftBasis": false,
+          "headersMs": 22339.000000000004,
+          "jsonBeginMs": 22340,
+          "jsonEindMs": 22340,
+          "rustBinnenMs": 126,
+          "bronbinding": true,
+          "antwoordMs": 22340,
+          "caret": {
+            "offset": 71,
+            "paraId": "60638A83",
+            "story": "body"
+          },
+          "vertragingMs": 0
+        },
+        {
+          "fetchStartMs": 23961.000000000004,
+          "schema": 2,
+          "levensduur": null,
+          "volgnummer": null,
+          "requestId": "6315fbca-b3eb-4b18-9fea-aedd243917be",
+          "position": {
+            "story": "body",
+            "paraId": "60638A83",
+            "offset": 71
+          },
+          "text": "n",
+          "gereed": true,
+          "wacht": false,
+          "requestBytes": 3565,
+          "snapshotChars": 3096,
+          "heeftBasis": true,
+          "headersMs": 24006,
+          "jsonBeginMs": 24007,
+          "jsonEindMs": 24007,
+          "rustBinnenMs": 39,
+          "bronbinding": true,
+          "antwoordMs": 24007,
+          "caret": {
+            "offset": 72,
+            "paraId": "60638A83",
+            "story": "body"
+          },
+          "vertragingMs": 0
+        },
+        {
+          "fetchStartMs": 25172,
+          "schema": 2,
+          "levensduur": null,
+          "volgnummer": null,
+          "requestId": "86cc0036-2147-4c24-b41f-75582e0689a3",
+          "position": {
+            "story": "body",
+            "paraId": "60638A83",
+            "offset": 72
+          },
+          "text": "o",
+          "gereed": true,
+          "wacht": false,
+          "requestBytes": 3561,
+          "snapshotChars": 3092,
+          "heeftBasis": true,
+          "headersMs": 25264,
+          "jsonBeginMs": 25264,
+          "jsonEindMs": 25264,
+          "rustBinnenMs": 35,
+          "bronbinding": true,
+          "antwoordMs": 25264,
+          "caret": {
+            "offset": 73,
+            "paraId": "60638A83",
+            "story": "body"
+          },
+          "vertragingMs": 0
+        },
+        {
+          "fetchStartMs": 26493.000000000004,
+          "schema": 2,
+          "levensduur": null,
+          "volgnummer": null,
+          "requestId": "90adb443-a0c6-4cc7-bcf3-d7da9d4030de",
+          "position": {
+            "story": "body",
+            "paraId": "60638A83",
+            "offset": 73
+          },
+          "text": "p",
+          "gereed": true,
+          "wacht": false,
+          "requestBytes": 3561,
+          "snapshotChars": 3092,
+          "heeftBasis": true,
+          "headersMs": 26558,
+          "jsonBeginMs": 26558,
+          "jsonEindMs": 26558,
+          "rustBinnenMs": 38,
+          "bronbinding": true,
+          "antwoordMs": 26558,
+          "caret": {
+            "offset": 74,
+            "paraId": "60638A83",
+            "story": "body"
+          },
+          "vertragingMs": 0
+        }
+      ],
+      "invoermeting": {
+        "grens": 1024,
+        "overgeslagen": 0,
+        "monsters": [
+          {
+            "sessie": 1,
+            "levensduur": 1,
+            "beginMs": 224,
+            "duurMs": 429,
+            "stappen": {
+              "cursor": 1,
+              "bron": 42,
+              "hash": 185.00000000000364,
+              "aanvraag": 0.999999999996362,
+              "transport": 189,
+              "binding": 2,
+              "mutatie": 5,
+              "selectie": 4
+            },
+            "rustBinnenMs": 126,
+            "pogingen": 1,
+            "uitkomst": "rust"
+          },
+          {
+            "sessie": 1,
+            "levensduur": 1,
+            "beginMs": 2172,
+            "duurMs": 148,
+            "stappen": {
+              "cursor": 0,
+              "bron": 1.000000000003638,
+              "hash": 90,
+              "aanvraag": 0,
+              "transport": 45.99999999999636,
+              "binding": 1,
+              "mutatie": 4,
+              "selectie": 6
+            },
+            "rustBinnenMs": 39,
+            "pogingen": 1,
+            "uitkomst": "rust"
+          },
+          {
+            "sessie": 1,
+            "levensduur": 1,
+            "beginMs": 3470,
+            "duurMs": 106,
+            "stappen": {
+              "cursor": 0,
+              "bron": 1,
+              "hash": 3,
+              "aanvraag": 0,
+              "transport": 92,
+              "binding": 1,
+              "mutatie": 2,
+              "selectie": 7
+            },
+            "rustBinnenMs": 35,
+            "pogingen": 1,
+            "uitkomst": "rust"
+          },
+          {
+            "sessie": 1,
+            "levensduur": 1,
+            "beginMs": 4701,
+            "duurMs": 165,
+            "stappen": {
+              "cursor": 0,
+              "bron": 0,
+              "hash": 94.00000000000364,
+              "aanvraag": 0,
+              "transport": 64.99999999999636,
+              "binding": 1,
+              "mutatie": 2,
+              "selectie": 3
+            },
+            "rustBinnenMs": 38,
+            "pogingen": 1,
+            "uitkomst": "rust"
+          }
+        ],
+        "grensomschrijving": "Transport en hash bevatten wachttijd op de hoofdthread; rustBinnenMs is alleen de bestaande Rust-binnenmeting. Geen volledige CPU-, SDK-publicatie- of tekentijd."
+      },
+      "werker_verdeling": [
+        {
+          "letter": "m",
+          "na_mutatie_tot_font_uit_ms": 67,
+          "font_tot_sync_uit_ms": 114,
+          "sync_rondreis_ms": 346,
+          "sync_antwoord_tot_renderlijst_ms": 31,
+          "workerTotalMs": 77,
+          "engineMs": 73
+        },
+        {
+          "letter": "n",
+          "na_mutatie_tot_font_uit_ms": 81,
+          "font_tot_sync_uit_ms": 91,
+          "sync_rondreis_ms": 319,
+          "sync_antwoord_tot_renderlijst_ms": 179.00000000000364,
+          "workerTotalMs": 101,
+          "engineMs": 99
+        },
+        {
+          "letter": "o",
+          "na_mutatie_tot_font_uit_ms": 81,
+          "font_tot_sync_uit_ms": 109,
+          "sync_rondreis_ms": 289.00000000000364,
+          "sync_antwoord_tot_renderlijst_ms": 26.999999999996362,
+          "workerTotalMs": 74,
+          "engineMs": 72
+        },
+        {
+          "letter": "p",
+          "na_mutatie_tot_font_uit_ms": 68,
+          "font_tot_sync_uit_ms": 110,
+          "sync_rondreis_ms": 285,
+          "sync_antwoord_tot_renderlijst_ms": 118,
+          "workerTotalMs": 77,
+          "engineMs": 75
+        }
+      ]
+    }
+  },
+  "behoud": {
+    "bestaande_desktop_ELFs_sha_exact": 73,
+    "oudere_onderzoeksbinaries_sha_exact": 5,
+    "standaarddist_byte_mode_mtime_exact": 529,
+    "actieve_vendor_wasm_exact": true,
+    "productbron_ongewijzigd": true
+  },
+  "bronpinnen": {
+    "src/tekst/bewerken/rustPlakken.ts": "51154fab14b0386f460bd2959117ea34ca343b6ce952537269bde8f4c7f1eb9a",
+    "src/tekst/bewerken/rustTekst.ts": "f0123c882af4e65e67acb3bccced8541e1381b5b2e853363816ade45b490a5a0",
+    "src/tekst/bewerken/rustBron.ts": "0b01cc65988f6d4c9d202ddd52d686acf4fc913cdb44931a12e0f776a1c21cbd",
+    "src/tekst/bewerken/invoerMeting.ts": "6bbc3c2fa9477fc3375d7c6b082c75b3b5b659e799f68075c1c18dced3acc597",
+    "scripts/test-writer-lang-native.py": "63c2e910996a8c7f80bc79deebe5190315f66bbc48ff2dfacb57e77df4ba45e0",
+    "scripts/gui/webkit_inspector.py": "91b9140e133162cac2e2c22a3b91884c13c6855f9bd0e7c49f6bebc25e35fe43",
+    "node_modules/@betteroffice/docx-react/dist/index.mjs": "85a8d0fd2c1f45b1a1fc5b9b7e9fa0065ffee4dd6ad423939798f421fe9bffbb",
+    "node_modules/@betteroffice/docx-react/dist/chunk-4ZGDANBA.mjs": "be9a8f6738e622a910521f8484af27c3b6e4448a0835389708ac036b83f8b6a8"
+  },
+  "binary_sha256": "5cd017622b739a124d4c158b3c4596c4b6aa78969521e9834fbdfa2be0d15db6",
+  "visueel": {
+    "bekeken": [
+      "schema2-a/invoer-bewaard.png",
+      "schema3/invoer-bewaard.png",
+      "werkers-detail-schema2/invoer-bewaard.png"
+    ],
+    "grens": "Documenteinde met mnop, lint en opgeslagen venster beoordeeld. Zes originele opnamen bewaard. Geen volledige pagina-/glyph-/pixelacceptatie."
+  },
+  "niet_getoetst": [
+    "Productcode, standaarddesktopkoppeling, release en gebruikersprofielen ongewijzigd. Geen nieuwe binary, productfrontendbuild of volledige suites uitgevoerd: alleen onderzoeksinstrumentatie en bewijsdocumentatie.",
+    "Geen brede selectie-/stabiliteits-/langelevensduur-/geheugenacceptatie. Geen andere platforms, releasevarianten, installers, hosted of CI geaccepteerd. Geen issue/migratiegebied gesloten of worker gepromoveerd."
+  ],
+  "volgende_stap": "Profileer hoofdthreadwerk vóór fontRequirements, snapshot/berichtvorming vóór sync en antwoordpublicatie afzonderlijk; splits de 285–346 ms rondreis van het 74–101 ms workerwerk. Wijzig daarna alleen een aangetoonde bottleneck en toets fysieke invoer/selectie/bewaren opnieuw.",
+  "archief": {
+    "pad": "docs/tests/2026-11-29-writer-invoer-voor-herstel.tar.gz",
+    "sha256": "1470bd2b14bca3a429a98f21cfecea93ddbe2b895b4db36e10d7502b83bbb4bc",
+    "bestanden": 62,
+    "manifest_teruggelezen": true
+  }
+}
