@@ -1,0 +1,109 @@
+{
+  "datum": "2026-11-29",
+  "basis_commit": "e9ccd25709a50d4ea935875c07f72d86e5b99de3",
+  "onderwerp": "Gedeelde klok voor callbacks, digest, workerberichten en documentlezing; geen productwijziging",
+  "native": [
+    {
+      "naam": "controle",
+      "programma_sha256": "5367e6eac0ab671919b5ef9ad78f58edf056dd9dd4863c022918615afbb18927",
+      "toetsen_keyup_tot_twee_raf_ms": [
+        947,
+        584.0000000000036,
+        472,
+        538.9999999999964
+      ],
+      "herstelmarker": false,
+      "meetinstrumentatie_hersteld": true
+    },
+    {
+      "naam": "klok",
+      "programma_sha256": "5367e6eac0ab671919b5ef9ad78f58edf056dd9dd4863c022918615afbb18927",
+      "toetsen_keyup_tot_twee_raf_ms": [
+        1084.0000000000036,
+        977.0000000000036,
+        513,
+        547
+      ],
+      "herstelmarker": false,
+      "meetinstrumentatie_hersteld": true
+    },
+    {
+      "naam": "document-v2",
+      "programma_sha256": "5367e6eac0ab671919b5ef9ad78f58edf056dd9dd4863c022918615afbb18927",
+      "toetsen_keyup_tot_twee_raf_ms": [
+        949.0000000000036,
+        585,
+        602,
+        574
+      ],
+      "herstelmarker": false,
+      "meetinstrumentatie_hersteld": true
+    }
+  ],
+  "variant": "Bewaarde normale Linux-release zonder journaalfeature; echte schema2-aanvragen. Geen nieuwe binary, frontend, installer of geïnstalleerde koppeling.",
+  "bewijs_stijlen": {
+    "getDocument": {
+      "naam": "callback.getDocument",
+      "begin": 23136,
+      "eind": 23307.000000000004,
+      "stack": "getDoc@\n@tauri://localhost/assets/index-C4CU9AS6.js:291:47685\n@"
+    },
+    "timer": {
+      "naam": "setTimeout",
+      "gepland": 22111,
+      "begin": 23135,
+      "eind": 23307.000000000004,
+      "duur": 172.00000000000364,
+      "periode": 1000,
+      "stack": "wrap@\n@tauri://localhost/assets/index-C4CU9AS6.js:291:47570\n@tauri://localhost/assets/editors-DvdupkAB.js:12:258434\n@tauri://localhost/assets/editors-DvdupkAB.js:12:260090\n@tauri://localhost/assets/editors-DvdupkAB.js:12:135838\n@tauri://localhost/assets/editors-DvdupkAB.js:8:77886\n@tauri://localhost/assets/editors-DvdupkAB.js:8:78315\n@tauri://localhost/assets/editors-DvdupkAB.js:11:94"
+    },
+    "duur_document_ms": 171.00000000000364,
+    "duur_timer_ms": 172.00000000000364,
+    "positie": "Tussen eerste twee gemeten invoer-/renderstappen; geen verklaring van alle toetsvertragingen.",
+    "bron": "src/tekst/stijlen/volgen.ts:56-68",
+    "bundel": "index-C4CU9AS6.js:291:47570/47685"
+  },
+  "callbackmeting": {
+    "eerste_ronde": "Stijlen-timer252ms tussen de eerste twee toetsen. requestAnimationFrame maximaal11ms, setTimeout maximaal252ms; alleen bestaande callbacks gemeten. Geen volledige hoofdthread-CPU-acceptatie.",
+    "herhaling": "Gerichte callback.getDocument-wrapper:171ms binnen172ms stijlen-timer, tussen eerste twee gemeten stappen. API vóór/na callback exact hersteld. Maximaal12ms rAF; overige timeoutcallbacks tot44ms binnen een toets, zonder werkfunctie verder te isoleren.",
+    "hash": "Eerste callbackronde digest151/4/4/109ms, gerichte herhaling88/97/3/3ms. Asyncduur bevat scheduling, geen cryptografische CPUtijd.",
+    "font_sync": "Fasen.json koppelt echte request-id aan eerste SDK-handler en late observer op dezelfde performance.now-klok. Fontreq→handler98–129ms; sync→handler97–369ms; gemelde workerTotal64–110ms is geen verklaring van het hele traject. Geen verschillende klokken afgetrokken om CPUtijd te verzinnen.",
+    "grens": "Registratiestacks en wrappers voegen meetlast toe; baseline zonder deze extra callbacks blijft zelf geïnstrumenteerd. Promise-/microtask-, browserlayout-, paint- en alle CPUkosten niet volledig gedekt. Geen causale snelheidsclaim."
+  },
+  "afgekeurd": {
+    "naam": "document",
+    "code": 1,
+    "oorzaak": "Meetcode maakte ontbrekende requestIdleCallback zichtbaar als functie; daarop orig.call op undefined, render-timeout. Console/GUI-fout, ruwe rapporten en opname behouden. Geen productfout uit deze ingreep afgeleid.",
+    "correctie": "Alleen reeds bestaande functies omhullen; ontbrekende API blijft ontbreken. Lokale VM-controle op capability, timer-id/context/argumenten, documentresultaat, promise en herstel groen. Nieuwe eigen native ronde document-v2 groen."
+  },
+  "functioneel": {
+    "rondes": 3,
+    "pakketten": "Per ronde volledige body plusmnop,128 tabellen exact en styles/settings bytegelijk. Fysieke selectie/vervangen, alinea, vet en bronexact Undo/Redo/Undo plus Save.",
+    "renderstanden": 42,
+    "rendergrens": "Alleen gemeenschappelijk opgebouwde tekst-/glyphpagina’s inclusief documenteinde; geen volledige65pagina-/border-/media-/selectieoverlay-/pixelacceptatie.",
+    "golflijnen": "Drie uiteindelijke standen hebben exact dezelfde drie golflijnrechthoeken.",
+    "visueel": "klok/golflijnen.png bekeken: gewijzigde slottekst en rode golflijnen zichtbaar. Geen nieuwe volledige visuele moduleacceptatie."
+  },
+  "behoud": {
+    "desktopreferenties_exact": 77,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false
+  },
+  "niet_gedaan": [
+    "Geen productcode gewijzigd; volledige testsuite, TypeScript, frontend/native builds niet herhaald.",
+    "Geen nieuwe journaalfeaturevariant/schema3, andere platforms/edities/installers/hosted/CI.",
+    "Geen nieuwe cel-/A→B→A-/sleep-/IME-/groteplak-/langelevensduuracceptatie.",
+    "Normale frontend mist oude herstelmarker; geen herstelvrije-invoeracceptatie. Geen issue of migratiegebied gesloten."
+  ],
+  "vervolg": "Stijlenobserver bij navigatie/para-id-wissel gerichter maken zonder catalogus, gebruikte stijlen, daadwerkelijke opmaakupdates, herstel of bronwissel te verliezen; echte SDK-regressies en native vergelijking nodig. Resterende font/sync/publicatiewachttijd en callbackwerk verder isoleren. Ernstige Writer-lag blijft open, Database laatst.",
+  "archief": {
+    "bestand": "2026-11-29-writer-publicatie-klok.tar.gz",
+    "sha256": "a39d32365f586078a61048c16c4b83552c0a0638fc5a669af07be2452679ea39",
+    "bestanden": 85,
+    "manifest_sha256": "c55f840fb4b59d4b13e06be8dede6fa46191d670a1c76c712522b3eb5bbca65a",
+    "alle_bestanden_teruggelezen_en_sha_exact": true,
+    "grens": "Geen ELF/Wasm-binaries of volledige dist; relevante JS, bronnen, scripts, rapporten, ruwe mislukking en beelden wel opgenomen."
+  }
+}
