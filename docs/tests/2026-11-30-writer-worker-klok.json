@@ -1,0 +1,830 @@
+{
+  "datum": "2026-11-30",
+  "basis_commit": "373312ea7f889966be4f8e3604c85aa79fdf1e21",
+  "onderwerp": "Font- en synctijden in oorspronkelijke documentworker afgebakend; geen productwijziging",
+  "native": [
+    {
+      "naam": "verkennen",
+      "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+      "geslaagd": true
+    },
+    {
+      "naam": "meting",
+      "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+      "geslaagd": true
+    },
+    {
+      "naam": "herhaling",
+      "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+      "geslaagd": true
+    },
+    {
+      "naam": "wachtrij",
+      "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+      "geslaagd": true
+    }
+  ],
+  "variant": "Bewaarde normale Linux-binary zonder journaalfeature; echte schema2-aanvragen. Geen nieuwe binary/frontend, installer of geïnstalleerde koppeling.",
+  "methode": {
+    "protocol": "Primaire protocolregistratie en WorkerManager uit lokale WebKit-GResource gelezen. Worker.enable/sendMessageToWorker/initialized/disable en Runtime.evaluate gebruikt op uitsluitend de eigen testapp. Eén unieke documentworker op naam betteroffice-docx-worker geselecteerd, eigen spellingworker alleen tijdens verkenning gelezen.",
+    "identiteit": "Oorspronkelijke module/Blob-URL/importidentiteit behouden. Geen vervangende workerbundel of verplaatste import. Alleen oorspronkelijke onmessage/postMessage-hooks en in laatste ronde queueMicrotask tijdelijk omhuld, originele argumenten/resultaten/transferlists behouden. Geen Debugger-pauzes of breakpoints geplaatst.",
+    "kalibratie": "Per meetproces5 hoofdthread→worker→hoofdthread-brackets vóór en5 na invoer, met performance.timeOrigin+now en2ms afrondmarge. Offsetonzekerheid ongeveer[-24,+3]ms, in laatste ronde[-25,+2]ms. Geen precieze nul-ms-transit of exact gesynchroniseerde klokken geclaimd. Lokale workerduren hebben die offset niet nodig.",
+    "grens": "Ontvangst→post omvat queue+uitvoering. Buitenste onmessage doet alleen cn.submit en retourneert vrijwel direct; die nulmeting betekent geen nul werk. Synchrone callbackwandtijd is geen pure CPUtijd. Interne query-/versiecache-/Wasm-/GC-kosten nog niet afzonderlijk gemeten."
+  },
+  "bevinding": {
+    "font": "12 echte aanvragen in3 verse processen: workerontvangst→antwoordpost82–127ms. De afgebakende hoofdthread-post→eerste SDK-handler-vensters liggen daar dichtbij; overige tijd omvat transport/publicatie/hoofdthread en is niet als pure hoofdthread-CPU aangemerkt.",
+    "wachtrij": "Extra ronde:4 fontcallbacks starten bij de resolutie van de workerklok direct na ontvangst en lopen synchroon127/98/100/88ms. Ze omvatten de bijbehorende antwoordpost. Oorspronkelijke queuecallbackbron vastgelegd. Dit is een synchrone worker-taak; interne CPU-/GC-kosten en eventuele importkosten zijn niet afzonderlijk gemeten. Geen afzonderlijke netwerk-/fontdownloadmeting.",
+    "bronroute": "Fontjob roept mg→layoutFontRequirementsJson(Ro(...)) aan. Cache is per bronversie; bronwijziging maakt opnieuw opvragen mogelijk. Gemeten inputs bevatten geen reservationSets, zodat Ro hier direct teruggeeft. Geen query over bronversies heen overgeslagen; nieuwe tekens/opmaak kunnen andere fontbehoeften introduceren.",
+    "sync": "Eerste sync in3 meetprocessen: ontvangst→post318/311/303ms tegenover SDK-workerTotal83/82/77ms. Bron plaatst de doorgegeven begintijd ná Un(snapshotvoorbereiding). Dit SDK-veld bestrijkt dus niet de hele aanvraag; verschil is geen bewezen zuivere transport- of hoofdthreadtijd. Latere syncs afzonderlijk in analyse.json,90–177ms ontvangst→post."
+  },
+  "analyse": {
+    "rondes": {
+      "meting": {
+        "klokoffset_worker_minus_main_bracket_ms": [
+          -23.999755859375,
+          3.000244140625
+        ],
+        "jobs": [
+          {
+            "type": "fontRequirements",
+            "id": 13,
+            "worker_ontvangst_tot_postbegin_ms": 120.99999999999818,
+            "worker_postaanroep_ms": 0,
+            "buitenste_onmessage_synchroon_ms": 0.0,
+            "main_post_tot_eerste_sdkhandler_ms": 134.00000000000364,
+            "verschil_vensters_ms": 13.000000000005457,
+            "workerTotalMs": null,
+            "engineMs": null,
+            "main_naar_worker_bracket_ms": [
+              -3.0,
+              24.0
+            ],
+            "worker_naar_main_bracket_ms": [
+              -11.0,
+              16.0
+            ]
+          },
+          {
+            "type": "sync",
+            "id": 14,
+            "worker_ontvangst_tot_postbegin_ms": 318,
+            "worker_postaanroep_ms": 3,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 321.99999999999636,
+            "verschil_vensters_ms": 3.999999999996362,
+            "workerTotalMs": 82.99999999999818,
+            "engineMs": 75.99999999999818,
+            "main_naar_worker_bracket_ms": [
+              -3.0,
+              24.0
+            ],
+            "worker_naar_main_bracket_ms": [
+              -20.0,
+              7.0
+            ]
+          },
+          {
+            "type": "buildPages",
+            "id": 15,
+            "worker_ontvangst_tot_postbegin_ms": 71,
+            "worker_postaanroep_ms": 0,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 87,
+            "verschil_vensters_ms": 16,
+            "workerTotalMs": 71,
+            "engineMs": 54,
+            "main_naar_worker_bracket_ms": [
+              -3.0,
+              24.0
+            ],
+            "worker_naar_main_bracket_ms": [
+              -8.0,
+              19.0
+            ]
+          },
+          {
+            "type": "fontRequirements",
+            "id": 17,
+            "worker_ontvangst_tot_postbegin_ms": 110.00000000000182,
+            "worker_postaanroep_ms": 0.0,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 111,
+            "verschil_vensters_ms": 0.999999999998181,
+            "workerTotalMs": null,
+            "engineMs": null,
+            "main_naar_worker_bracket_ms": [
+              -2.0,
+              25.0
+            ],
+            "worker_naar_main_bracket_ms": [
+              -24.0,
+              3.0
+            ]
+          },
+          {
+            "type": "sync",
+            "id": 18,
+            "worker_ontvangst_tot_postbegin_ms": 119,
+            "worker_postaanroep_ms": 3,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 123,
+            "verschil_vensters_ms": 4,
+            "workerTotalMs": 84,
+            "engineMs": 82,
+            "main_naar_worker_bracket_ms": [
+              -2.0,
+              25.0
+            ],
+            "worker_naar_main_bracket_ms": [
+              -21.0,
+              6.0
+            ]
+          },
+          {
+            "type": "buildPages",
+            "id": 19,
+            "worker_ontvangst_tot_postbegin_ms": 75.00000000000182,
+            "worker_postaanroep_ms": 0.0,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 80,
+            "verschil_vensters_ms": 4.999999999998181,
+            "workerTotalMs": 74,
+            "engineMs": 62.00000000000182,
+            "main_naar_worker_bracket_ms": [
+              -3.0,
+              24.0
+            ],
+            "worker_naar_main_bracket_ms": [
+              -19.0,
+              8.0
+            ]
+          },
+          {
+            "type": "fontRequirements",
+            "id": 21,
+            "worker_ontvangst_tot_postbegin_ms": 101.00000000000182,
+            "worker_postaanroep_ms": 0.999999999998181,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 103,
+            "verschil_vensters_ms": 1.999999999998181,
+            "workerTotalMs": null,
+            "engineMs": null,
+            "main_naar_worker_bracket_ms": [
+              -2.0,
+              25.0
+            ],
+            "worker_naar_main_bracket_ms": [
+              -23.0,
+              4.0
+            ]
+          },
+          {
+            "type": "sync",
+            "id": 22,
+            "worker_ontvangst_tot_postbegin_ms": 115,
+            "worker_postaanroep_ms": 2,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 118,
+            "verschil_vensters_ms": 3,
+            "workerTotalMs": 75,
+            "engineMs": 73,
+            "main_naar_worker_bracket_ms": [
+              -2.0,
+              25.0
+            ],
+            "worker_naar_main_bracket_ms": [
+              -22.0,
+              5.0
+            ]
+          },
+          {
+            "type": "buildPages",
+            "id": 23,
+            "worker_ontvangst_tot_postbegin_ms": 61.99999999999818,
+            "worker_postaanroep_ms": 0,
+            "buitenste_onmessage_synchroon_ms": 0.0,
+            "main_post_tot_eerste_sdkhandler_ms": 92.00000000000364,
+            "verschil_vensters_ms": 30.000000000005457,
+            "workerTotalMs": 61,
+            "engineMs": 48,
+            "main_naar_worker_bracket_ms": [
+              -3.0,
+              24.0
+            ],
+            "worker_naar_main_bracket_ms": [
+              6.0,
+              33.0
+            ]
+          },
+          {
+            "type": "fontRequirements",
+            "id": 25,
+            "worker_ontvangst_tot_postbegin_ms": 99,
+            "worker_postaanroep_ms": 0,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 100,
+            "verschil_vensters_ms": 1,
+            "workerTotalMs": null,
+            "engineMs": null,
+            "main_naar_worker_bracket_ms": [
+              -2.0,
+              25.0
+            ],
+            "worker_naar_main_bracket_ms": [
+              -24.0,
+              3.0
+            ]
+          },
+          {
+            "type": "sync",
+            "id": 26,
+            "worker_ontvangst_tot_postbegin_ms": 92.00000000000182,
+            "worker_postaanroep_ms": 3.0,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 96,
+            "verschil_vensters_ms": 3.999999999998181,
+            "workerTotalMs": 66.00000000000182,
+            "engineMs": 65,
+            "main_naar_worker_bracket_ms": [
+              -2.0,
+              25.0
+            ],
+            "worker_naar_main_bracket_ms": [
+              -21.0,
+              6.0
+            ]
+          },
+          {
+            "type": "buildPages",
+            "id": 27,
+            "worker_ontvangst_tot_postbegin_ms": 54,
+            "worker_postaanroep_ms": 0,
+            "buitenste_onmessage_synchroon_ms": 1.000000000001819,
+            "main_post_tot_eerste_sdkhandler_ms": 70,
+            "verschil_vensters_ms": 16,
+            "workerTotalMs": 52.99999999999818,
+            "engineMs": 38.99999999999818,
+            "main_naar_worker_bracket_ms": [
+              -3.0,
+              24.0
+            ],
+            "worker_naar_main_bracket_ms": [
+              -8.0,
+              19.0
+            ]
+          }
+        ],
+        "keyup_tot_twee_raf_ms": [
+          941,
+          604,
+          591.9999999999964,
+          505
+        ],
+        "hersteld": true
+      },
+      "herhaling": {
+        "klokoffset_worker_minus_main_bracket_ms": [
+          -24,
+          3
+        ],
+        "jobs": [
+          {
+            "type": "fontRequirements",
+            "id": 13,
+            "worker_ontvangst_tot_postbegin_ms": 108,
+            "worker_postaanroep_ms": 0,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 109,
+            "verschil_vensters_ms": 1,
+            "workerTotalMs": null,
+            "engineMs": null,
+            "main_naar_worker_bracket_ms": [
+              -2,
+              25
+            ],
+            "worker_naar_main_bracket_ms": [
+              -24,
+              3
+            ]
+          },
+          {
+            "type": "sync",
+            "id": 14,
+            "worker_ontvangst_tot_postbegin_ms": 311,
+            "worker_postaanroep_ms": 2,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 314,
+            "verschil_vensters_ms": 3,
+            "workerTotalMs": 82,
+            "engineMs": 77,
+            "main_naar_worker_bracket_ms": [
+              -2,
+              25
+            ],
+            "worker_naar_main_bracket_ms": [
+              -22,
+              5
+            ]
+          },
+          {
+            "type": "buildPages",
+            "id": 15,
+            "worker_ontvangst_tot_postbegin_ms": 100,
+            "worker_postaanroep_ms": 0,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 107,
+            "verschil_vensters_ms": 7,
+            "workerTotalMs": 100,
+            "engineMs": 81,
+            "main_naar_worker_bracket_ms": [
+              -2,
+              25
+            ],
+            "worker_naar_main_bracket_ms": [
+              -18,
+              9
+            ]
+          },
+          {
+            "type": "fontRequirements",
+            "id": 17,
+            "worker_ontvangst_tot_postbegin_ms": 112,
+            "worker_postaanroep_ms": 1,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 113,
+            "verschil_vensters_ms": 1,
+            "workerTotalMs": null,
+            "engineMs": null,
+            "main_naar_worker_bracket_ms": [
+              -2,
+              25
+            ],
+            "worker_naar_main_bracket_ms": [
+              -24,
+              3
+            ]
+          },
+          {
+            "type": "sync",
+            "id": 18,
+            "worker_ontvangst_tot_postbegin_ms": 177,
+            "worker_postaanroep_ms": 1,
+            "buitenste_onmessage_synchroon_ms": 1,
+            "main_post_tot_eerste_sdkhandler_ms": 179.00000000000364,
+            "verschil_vensters_ms": 2.000000000003638,
+            "workerTotalMs": 130,
+            "engineMs": 127,
+            "main_naar_worker_bracket_ms": [
+              -3,
+              24
+            ],
+            "worker_naar_main_bracket_ms": [
+              -22.0,
+              5.0
+            ]
+          },
+          {
+            "type": "buildPages",
+            "id": 19,
+            "worker_ontvangst_tot_postbegin_ms": 62.00000000000182,
+            "worker_postaanroep_ms": 0.0,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 72,
+            "verschil_vensters_ms": 9.999999999998181,
+            "workerTotalMs": 62.00000000000182,
+            "engineMs": 48,
+            "main_naar_worker_bracket_ms": [
+              -2,
+              25
+            ],
+            "worker_naar_main_bracket_ms": [
+              -15.0,
+              12.0
+            ]
+          },
+          {
+            "type": "fontRequirements",
+            "id": 21,
+            "worker_ontvangst_tot_postbegin_ms": 82,
+            "worker_postaanroep_ms": 0,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 83,
+            "verschil_vensters_ms": 1,
+            "workerTotalMs": null,
+            "engineMs": null,
+            "main_naar_worker_bracket_ms": [
+              -2,
+              25
+            ],
+            "worker_naar_main_bracket_ms": [
+              -24,
+              3
+            ]
+          },
+          {
+            "type": "sync",
+            "id": 22,
+            "worker_ontvangst_tot_postbegin_ms": 118,
+            "worker_postaanroep_ms": 2,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 126,
+            "verschil_vensters_ms": 8,
+            "workerTotalMs": 82,
+            "engineMs": 80,
+            "main_naar_worker_bracket_ms": [
+              -2,
+              25
+            ],
+            "worker_naar_main_bracket_ms": [
+              -17,
+              10
+            ]
+          },
+          {
+            "type": "buildPages",
+            "id": 23,
+            "worker_ontvangst_tot_postbegin_ms": 73,
+            "worker_postaanroep_ms": 0,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 90.0,
+            "verschil_vensters_ms": 17.0,
+            "workerTotalMs": 73,
+            "engineMs": 59,
+            "main_naar_worker_bracket_ms": [
+              -2.0,
+              25.0
+            ],
+            "worker_naar_main_bracket_ms": [
+              -8.0,
+              19.0
+            ]
+          },
+          {
+            "type": "fontRequirements",
+            "id": 25,
+            "worker_ontvangst_tot_postbegin_ms": 93,
+            "worker_postaanroep_ms": 0,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 94,
+            "verschil_vensters_ms": 1,
+            "workerTotalMs": null,
+            "engineMs": null,
+            "main_naar_worker_bracket_ms": [
+              -2,
+              25
+            ],
+            "worker_naar_main_bracket_ms": [
+              -24,
+              3
+            ]
+          },
+          {
+            "type": "sync",
+            "id": 26,
+            "worker_ontvangst_tot_postbegin_ms": 90,
+            "worker_postaanroep_ms": 2,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 93,
+            "verschil_vensters_ms": 3,
+            "workerTotalMs": 64,
+            "engineMs": 63,
+            "main_naar_worker_bracket_ms": [
+              -2,
+              25
+            ],
+            "worker_naar_main_bracket_ms": [
+              -22,
+              5
+            ]
+          },
+          {
+            "type": "buildPages",
+            "id": 27,
+            "worker_ontvangst_tot_postbegin_ms": 77,
+            "worker_postaanroep_ms": 0,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 78,
+            "verschil_vensters_ms": 1,
+            "workerTotalMs": 76,
+            "engineMs": 62.00000000000182,
+            "main_naar_worker_bracket_ms": [
+              -3,
+              24
+            ],
+            "worker_naar_main_bracket_ms": [
+              -23,
+              4
+            ]
+          }
+        ],
+        "keyup_tot_twee_raf_ms": [
+          843.9999999999964,
+          617,
+          594.9999999999964,
+          454
+        ],
+        "hersteld": true
+      },
+      "wachtrij": {
+        "klokoffset_worker_minus_main_bracket_ms": [
+          -25.0,
+          2
+        ],
+        "jobs": [
+          {
+            "type": "fontRequirements",
+            "id": 13,
+            "worker_ontvangst_tot_postbegin_ms": 127,
+            "worker_postaanroep_ms": 0,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 134.99999999999636,
+            "verschil_vensters_ms": 7.999999999996362,
+            "workerTotalMs": null,
+            "engineMs": null,
+            "main_naar_worker_bracket_ms": [
+              -2.0,
+              25.0
+            ],
+            "worker_naar_main_bracket_ms": [
+              -17.0,
+              10
+            ],
+            "synchrone_wachtrijcallback_ms": 127,
+            "ontvangst_tot_callback_ms": 0,
+            "callbackbron": "()=>{d=!1,k()}",
+            "layoutInput_met_reservationSets": false
+          },
+          {
+            "type": "sync",
+            "id": 14,
+            "worker_ontvangst_tot_postbegin_ms": 303,
+            "worker_postaanroep_ms": 3.000000000001819,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 307,
+            "verschil_vensters_ms": 4,
+            "workerTotalMs": 76.99999999999818,
+            "engineMs": 72.99999999999818,
+            "main_naar_worker_bracket_ms": [
+              -2,
+              25.0
+            ],
+            "worker_naar_main_bracket_ms": [
+              -21.0,
+              6
+            ]
+          },
+          {
+            "type": "buildPages",
+            "id": 15,
+            "worker_ontvangst_tot_postbegin_ms": 83,
+            "worker_postaanroep_ms": 0,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 84,
+            "verschil_vensters_ms": 1,
+            "workerTotalMs": 83,
+            "engineMs": 66,
+            "main_naar_worker_bracket_ms": [
+              -2,
+              25.0
+            ],
+            "worker_naar_main_bracket_ms": [
+              -24.0,
+              3
+            ]
+          },
+          {
+            "type": "fontRequirements",
+            "id": 17,
+            "worker_ontvangst_tot_postbegin_ms": 97.00000000000182,
+            "worker_postaanroep_ms": 0.999999999998181,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 99,
+            "verschil_vensters_ms": 1.999999999998181,
+            "workerTotalMs": null,
+            "engineMs": null,
+            "main_naar_worker_bracket_ms": [
+              -2,
+              25.0
+            ],
+            "worker_naar_main_bracket_ms": [
+              -23.0,
+              4.0
+            ],
+            "synchrone_wachtrijcallback_ms": 98,
+            "ontvangst_tot_callback_ms": 0,
+            "callbackbron": "()=>{d=!1,k()}",
+            "layoutInput_met_reservationSets": false
+          },
+          {
+            "type": "sync",
+            "id": 18,
+            "worker_ontvangst_tot_postbegin_ms": 153,
+            "worker_postaanroep_ms": 1,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 155.00000000000364,
+            "verschil_vensters_ms": 2.000000000003638,
+            "workerTotalMs": 90.99999999999818,
+            "engineMs": 88.99999999999818,
+            "main_naar_worker_bracket_ms": [
+              -3,
+              24.0
+            ],
+            "worker_naar_main_bracket_ms": [
+              -22.0,
+              5.0
+            ]
+          },
+          {
+            "type": "buildPages",
+            "id": 19,
+            "worker_ontvangst_tot_postbegin_ms": 82,
+            "worker_postaanroep_ms": 0,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 83,
+            "verschil_vensters_ms": 1,
+            "workerTotalMs": 82,
+            "engineMs": 67,
+            "main_naar_worker_bracket_ms": [
+              -2,
+              25.0
+            ],
+            "worker_naar_main_bracket_ms": [
+              -24.0,
+              3
+            ]
+          },
+          {
+            "type": "fontRequirements",
+            "id": 21,
+            "worker_ontvangst_tot_postbegin_ms": 99,
+            "worker_postaanroep_ms": 1,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 100,
+            "verschil_vensters_ms": 1,
+            "workerTotalMs": null,
+            "engineMs": null,
+            "main_naar_worker_bracket_ms": [
+              -2,
+              25.0
+            ],
+            "worker_naar_main_bracket_ms": [
+              -24.0,
+              3
+            ],
+            "synchrone_wachtrijcallback_ms": 100,
+            "ontvangst_tot_callback_ms": 0,
+            "callbackbron": "()=>{d=!1,k()}",
+            "layoutInput_met_reservationSets": false
+          },
+          {
+            "type": "sync",
+            "id": 22,
+            "worker_ontvangst_tot_postbegin_ms": 132,
+            "worker_postaanroep_ms": 2.000000000001819,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 135.00000000000364,
+            "verschil_vensters_ms": 3.000000000003638,
+            "workerTotalMs": 90.99999999999818,
+            "engineMs": 87.99999999999818,
+            "main_naar_worker_bracket_ms": [
+              -2,
+              25.0
+            ],
+            "worker_naar_main_bracket_ms": [
+              -22.0,
+              5.0
+            ]
+          },
+          {
+            "type": "buildPages",
+            "id": 23,
+            "worker_ontvangst_tot_postbegin_ms": 64,
+            "worker_postaanroep_ms": 0,
+            "buitenste_onmessage_synchroon_ms": 1.000000000001819,
+            "main_post_tot_eerste_sdkhandler_ms": 68.00000000000364,
+            "verschil_vensters_ms": 4.000000000003638,
+            "workerTotalMs": 62.99999999999818,
+            "engineMs": 50.99999999999818,
+            "main_naar_worker_bracket_ms": [
+              -3,
+              24.0
+            ],
+            "worker_naar_main_bracket_ms": [
+              -20.0,
+              7.0
+            ]
+          },
+          {
+            "type": "fontRequirements",
+            "id": 25,
+            "worker_ontvangst_tot_postbegin_ms": 87.99999999999818,
+            "worker_postaanroep_ms": 0,
+            "buitenste_onmessage_synchroon_ms": 0.0,
+            "main_post_tot_eerste_sdkhandler_ms": 90,
+            "verschil_vensters_ms": 2.000000000001819,
+            "workerTotalMs": null,
+            "engineMs": null,
+            "main_naar_worker_bracket_ms": [
+              -3.0,
+              24.0
+            ],
+            "worker_naar_main_bracket_ms": [
+              -22.0,
+              5
+            ],
+            "synchrone_wachtrijcallback_ms": 87.99999999999818,
+            "ontvangst_tot_callback_ms": 0.0,
+            "callbackbron": "()=>{d=!1,k()}",
+            "layoutInput_met_reservationSets": false
+          },
+          {
+            "type": "sync",
+            "id": 26,
+            "worker_ontvangst_tot_postbegin_ms": 95.00000000000182,
+            "worker_postaanroep_ms": 1.999999999998181,
+            "buitenste_onmessage_synchroon_ms": 0,
+            "main_post_tot_eerste_sdkhandler_ms": 99,
+            "verschil_vensters_ms": 3.999999999998181,
+            "workerTotalMs": 70.00000000000182,
+            "engineMs": 68,
+            "main_naar_worker_bracket_ms": [
+              -2,
+              25.0
+            ],
+            "worker_naar_main_bracket_ms": [
+              -21.0,
+              6.0
+            ]
+          },
+          {
+            "type": "buildPages",
+            "id": 27,
+            "worker_ontvangst_tot_postbegin_ms": 55,
+            "worker_postaanroep_ms": 0,
+            "buitenste_onmessage_synchroon_ms": 1,
+            "main_post_tot_eerste_sdkhandler_ms": 71,
+            "verschil_vensters_ms": 16,
+            "workerTotalMs": 54,
+            "engineMs": 44,
+            "main_naar_worker_bracket_ms": [
+              -3,
+              24.0
+            ],
+            "worker_naar_main_bracket_ms": [
+              -8.0,
+              19
+            ]
+          }
+        ],
+        "keyup_tot_twee_raf_ms": [
+          944,
+          599,
+          609,
+          470
+        ],
+        "hersteld": true
+      }
+    },
+    "font_worker_ontvangst_tot_post_ms_minmax": [
+      82,
+      127
+    ],
+    "sync_worker_ontvangst_tot_post_ms_minmax": [
+      90,
+      318
+    ],
+    "grens": "Clocks met10 protocolbrackets per proces en2ms afrondmarge, geen exacte kloksynchronisatie. Negatieve bracketgrenzen zijn onzekerheid, geen negatieve transporttijd. Workerontvangst→post bevat queue+uitvoering, geen pure CPUtijd. Buitenste onmessage retourneert direct na cn.submit; die nulduur is geen nultijd voor verwerking. Wachtrijcallback is synchrone wandtijd; interne Ro/font-/Wasm-/GC-kosten niet afzonderlijk gemeten. SDK workerTotalMs begint in sync ná Un-voorbereiding; geen totale aanvraagduur."
+  },
+  "functioneel": {
+    "rondes": 4,
+    "pakketten": "Fysieke4 toetsen, selectie/vervangen, Return/ALINEA, vet, bronexact Undo/Redo/Undo en gewone Save. Onafhankelijke ZIP/XML bevestigt volledige body+mnop,128 tabellen exact en styles/settings bytegelijk.",
+    "renderstanden": 56,
+    "rendergrens": "Alleen gemeenschappelijk opgebouwde tekst-/glyphpagina’s inclusief documenteinde. Geen volledige65pagina-/border-/media-/selectieoverlay-/pixelacceptatie.",
+    "golflijnen": "Vier uiteindelijke standen hebben exact dezelfde drie golflijnrechthoeken.",
+    "herstel_hooks": "Alle gemeten oorspronkelijke workerhooks en descriptors hersteld, integriteit vóór herstel gecontroleerd; geen overgeslagen workerregels.",
+    "visueel": "wachtrij/golflijnen.png bekeken: normale slottekst metmnop en rode golflijnen zichtbaar. Geen nieuwe volledige UI-/toegankelijkheidsacceptatie."
+  },
+  "behoud": {
+    "desktopreferenties_exact": 78,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false
+  },
+  "niet_gedaan": [
+    "Geen productbron veranderd; volledige testsuite/TypeScript/frontend/native builds niet herhaald.",
+    "Geen nieuwe journaalfeaturevariant/schema3, andere platforms/edities/installers/hosted/CI.",
+    "Geen nieuwe cel-/A→B→A-/sleep-/stijl-/IME-/Unicode-fontfallback-/groteplak-/langelevensduuracceptatie.",
+    "Normale frontend mist oude herstelmarker; geen herstelvrije-invoeracceptatie.",
+    "Geen issue/migratiegebied gesloten. Ernstige Writer-lag en algemene stabiliteit blijven open."
+  ],
+  "vervolg": "Interne fontrequirementsquery in dezelfde actieve SDK/Wasm-facade verder uitsplitsen en een semantisch veilige optimalisatie ontwerpen, inclusief gewijzigde tekens/opmaak/fontfallback; geen blinde bronversie-overschrijdende cache. Daarnaast syncvoorbereiding vóór de SDK-timer opsplitsen in state-/bron-/layoutwerk. Afzonderlijk vastgesteld DOM-achtergrondwerk blijft bestaan. Overige issues/Rustgebieden daarna, Database laatst.",
+  "archief": {
+    "bestand": "2026-11-30-writer-worker-klok.tar.gz",
+    "sha256": "41ecd8b3d3ce0dd3be3668a5f83af522a9485e8e961ed4fe734412c63d8ed515",
+    "bestanden": 88,
+    "manifest_sha256": "34036ecc23fdd786c3c6e6cb7936c1d0906315395be9b60193e7dc939b5a65f4",
+    "alle_bestanden_teruggelezen_en_sha_exact": true,
+    "uitgesloten": "ELF/Wasm-binaries en volledige dist; relevante bundel-JS, primaire protocolbron, scripts, kalibratie-/workerregels, rapporten en beelden wel opgenomen."
+  }
+}
