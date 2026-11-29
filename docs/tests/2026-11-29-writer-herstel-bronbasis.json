@@ -1,0 +1,290 @@
+{
+  "datum": "2026-11-29",
+  "status": "Onderzoeksgrens vastgesteld en afzonderlijke Node-variant getoetst; geen product-/native workerwijziging of gebiedsacceptatie.",
+  "basis_commit": "26afce90016fe69b8bd93c49be0b56fd6401051f",
+  "bevindingen": [
+    "Een geslaagde vergelijking van de doorgestuurde state/vector/verhalen en host-/opmerkingenhashes bewees geen correct exportbestand. De eerste gecombineerde proef slaagde intern maar onafhankelijke ZIP/XML wees de tweede export af: Later/Nieuwere opmerking was weer Bron/Bronopmerking. De oudere eerste export had de vastgelegde opmerking wel behouden.",
+    "bootstrapPeer initialiseert de opslagvergelijkingssleutels uit de meegegeven hostdocumentmetadata. Die host kan al de nieuwere opmerkingen bevatten, terwijl de bronbytes nog de oorspronkelijke opmerking bevatten. De export ziet dan schijnbaar ongewijzigde opmerkingen en kan het oorspronkelijke onderdeel hergebruiken. De bewaarde SDK-bronlezing verklaart de waargenomen uitkomst; dit is geen native UI-reproductie of bewezen fout in de gewone levende Save-route.",
+    "De eerdere helperproef met onveranderde wijzigingsdatum gold voor de app-eigenschappenbewerker op aangeleverde bytes. De volledige SDK-export vernieuwt de wijzigingsdatum al vóór die bewerker: zowel een gewone SDK-controle als de Node-worker doet dit. Bronbytes blijven ongewijzigd. Geen datumbeleid gekozen of productfix toegepast."
+  ],
+  "onderzoeksvariant": [
+    "Capture kopieert nu ook sessionSourcePackage(session).keys: oorspronkelijke metadata-, opmerkingen- en id-sleutels, gebonden aan dezelfde bronbytes/state/peer-metadata.",
+    "De losse worker kloont de host en gebruikt bij bootstrap uitsluitend de oorspronkelijke opmerkingen uit de bronsleutel als basis. De actuele host en losse opmerkingen blijven bestemd voor de uiteindelijke projectie/export. Na bootstrap moeten alle bronsleutels exact overeenkomen; anders weigert de worker. Geen globale force-full-save of mutatie van interne SDK-registers.",
+    "Dit is alleen een Node-proef naast de bewaarde desktopvariant. Andere gewijzigde hostmetadata wordt nog niet gereconstrueerd: een synthetisch gewijzigde sectiebasis wordt gecontroleerd geweigerd. De huidige native proefserializer blijft opmerkingen/noten uitsluiten en de vaste rijke fixturehash eisen."
+  ],
+  "controles": {
+    "gecombineerde_proef": "Eén scenario met vier echte workerexports, één gewone SDK-controle, echte opslag/heropening naar tweede bron en twee afwijzingen. Werkelijke actieve vendor-Wasm, geen fictieve exportbytes. Geen timer/klok gemanipuleerd; alleen expliciete activiteitsmomenten voor de app-minuten.",
+    "snapshot": "State, vector, alle verhalen en ontvangen host-/opmerkingenhashes exact; overgedragen buffers aantoonbaar detached; latere tekst/opmerkingen/Info/tijd en oorspronkelijke bronbytes blijven in het levende document behouden.",
+    "eigenschappen": "Eerste snapshot VAST/eerste/9 minuten, volgende LATER/tweede/11 minuten. Heropening heeft eigen Info-handle; TWEEDE BRON/derde blijft vast ondanks latere titel NOG LATER. Voorlopige minuten worden niet verbruikt door herstel. Geen algemene cumulatieve-tijd-/revisieacceptatie.",
+    "foutgrenzen": "Afwijkende host-bronbasis en tuple met verkeerde bron worden geweigerd. De manager beëindigt de betreffende worker; een volgende geldige export slaagt in een nieuwe. Drie workerstarts totaal; vier geslaagde exports.",
+    "onafhankelijke_zip_xml": {
+      "geslaagd": true,
+      "documenten": [
+        {
+          "bestand": "sdk-controle.docx",
+          "body": "VAST Alfa bèta",
+          "titel": "VAST",
+          "trefwoorden": "eerste",
+          "minuten": 9,
+          "opmerking": "Vastgelegde opmerking",
+          "auteur": "Vast",
+          "ankers_exact": true,
+          "bestaande_tabstop_720_behouden": true,
+          "sha256": "5f237219ebebf18573b836638879e9e542f3bc2ab37d22a04786865e25f738f8"
+        },
+        {
+          "bestand": "vast-a.docx",
+          "body": "VAST Alfa bèta",
+          "titel": "VAST",
+          "trefwoorden": "eerste",
+          "minuten": 9,
+          "opmerking": "Vastgelegde opmerking",
+          "auteur": "Vast",
+          "ankers_exact": true,
+          "bestaande_tabstop_720_behouden": true,
+          "sha256": "dfa6007fc8b14ef89e72e9630267384af1268777debf6cecb770f44aa7f5af28"
+        },
+        {
+          "bestand": "later-a.docx",
+          "body": "LATER VAST Alfa bèta",
+          "titel": "LATER",
+          "trefwoorden": "tweede",
+          "minuten": 11,
+          "opmerking": "Nieuwere opmerking",
+          "auteur": "Later",
+          "ankers_exact": true,
+          "bestaande_tabstop_720_behouden": true,
+          "sha256": "2200eeea8029f31888923d44fa016f7abd274779d76ee85027fd4b12aea35247"
+        },
+        {
+          "bestand": "bron-b.docx",
+          "body": "LATER VAST Alfa bèta",
+          "titel": "LATER",
+          "trefwoorden": "tweede",
+          "minuten": 11,
+          "opmerking": "Nieuwere opmerking",
+          "auteur": "Later",
+          "ankers_exact": true,
+          "bestaande_tabstop_720_behouden": true,
+          "sha256": "a984e3471fbeb78fcc64945c192c8182f79ef8d65adb2c8cdb6c986cbcce2cc2"
+        },
+        {
+          "bestand": "vast-b.docx",
+          "body": "BRONB LATER VAST Alfa bèta",
+          "titel": "TWEEDE BRON",
+          "trefwoorden": "derde",
+          "minuten": 11,
+          "opmerking": "Nieuwere opmerking",
+          "auteur": "Later",
+          "ankers_exact": true,
+          "bestaande_tabstop_720_behouden": true,
+          "sha256": "38abd743b3cba37bc11aa9981bc68b7eb5070c191c7e343586fd844f6ad7c14a"
+        },
+        {
+          "bestand": "na-afwijzing-b.docx",
+          "body": "BRONB LATER VAST Alfa bèta",
+          "titel": "NOG LATER",
+          "trefwoorden": "derde",
+          "minuten": 11,
+          "opmerking": "Nieuwere opmerking",
+          "auteur": "Later",
+          "ankers_exact": true,
+          "bestaande_tabstop_720_behouden": true,
+          "sha256": "4b1bfd89c2c85370d62961ccf4c82f6c04cc463a7c8baa03a491c608b8251f78"
+        }
+      ],
+      "sdk_en_worker_alle_pakketdelen_exact_behalve_wijzigingsdatum": 11,
+      "datumcontrole": {
+        "bron": "2025-01-02T03:04:05Z",
+        "gewone_sdk_export": "2026-11-29T07:55:03.767Z",
+        "worker_export": "2026-11-29T07:55:04.151Z"
+      },
+      "grens": "Broninstelling 720 behouden; geen gewijzigde hostinstelling getoetst. Geen native UI-/geheugenacceptatie."
+    },
+    "negatieve_vergelijking": {
+      "oude_variant_afgekeurd": true,
+      "oude_variant_tweede_export": {
+        "auteur": "Bron",
+        "tekst": "Bronopmerking"
+      },
+      "variant_met_bronbasis_tweede_export": {
+        "auteur": "Later",
+        "tekst": "Nieuwere opmerking"
+      },
+      "geen_productpromotie": true
+    },
+    "ruwe_resultaten": {
+      "geslaagd": true,
+      "rondes": [
+        {
+          "naam": "vast-a",
+          "opdracht": 1,
+          "worker_ms": 66.30991800000015,
+          "bron_sha256": "615ee66e2d07011a3f9e3797605f97c3fb795decca71f9aaaf9b6c5480ab0839",
+          "state_vector_verhalen_host_comments_exact": true,
+          "actieve_toestand_behouden": true,
+          "eigenschappen": {
+            "titel": "VAST",
+            "onderwerp": "",
+            "auteur": "",
+            "trefwoorden": "eerste",
+            "opmerkingen": "",
+            "categorie": "",
+            "status": "",
+            "laatstGewijzigdDoor": "",
+            "revisie": 1,
+            "aangemaakt": null,
+            "gewijzigd": "2026-11-29T07:55:04.151Z",
+            "paginas": null,
+            "woorden": null,
+            "tekens": null,
+            "tekensMetSpaties": null,
+            "alineas": null,
+            "regels": null,
+            "bewerkingstijd": 9,
+            "toepassing": "",
+            "bedrijf": "",
+            "manager": ""
+          }
+        },
+        {
+          "naam": "later-a",
+          "opdracht": 2,
+          "worker_ms": 12.721941000000015,
+          "bron_sha256": "615ee66e2d07011a3f9e3797605f97c3fb795decca71f9aaaf9b6c5480ab0839",
+          "state_vector_verhalen_host_comments_exact": true,
+          "actieve_toestand_behouden": true,
+          "eigenschappen": {
+            "titel": "LATER",
+            "onderwerp": "",
+            "auteur": "",
+            "trefwoorden": "tweede",
+            "opmerkingen": "",
+            "categorie": "",
+            "status": "",
+            "laatstGewijzigdDoor": "",
+            "revisie": 1,
+            "aangemaakt": null,
+            "gewijzigd": "2026-11-29T07:55:04.179Z",
+            "paginas": null,
+            "woorden": null,
+            "tekens": null,
+            "tekensMetSpaties": null,
+            "alineas": null,
+            "regels": null,
+            "bewerkingstijd": 11,
+            "toepassing": "",
+            "bedrijf": "",
+            "manager": ""
+          }
+        },
+        {
+          "naam": "vast-b",
+          "opdracht": 3,
+          "worker_ms": 35.23846400000002,
+          "bron_sha256": "a984e3471fbeb78fcc64945c192c8182f79ef8d65adb2c8cdb6c986cbcce2cc2",
+          "state_vector_verhalen_host_comments_exact": true,
+          "actieve_toestand_behouden": true,
+          "eigenschappen": {
+            "titel": "TWEEDE BRON",
+            "onderwerp": "",
+            "auteur": "",
+            "trefwoorden": "derde",
+            "opmerkingen": "",
+            "categorie": "",
+            "status": "",
+            "laatstGewijzigdDoor": "",
+            "revisie": 2,
+            "aangemaakt": null,
+            "gewijzigd": "2026-11-29T07:55:04.229Z",
+            "paginas": null,
+            "woorden": null,
+            "tekens": null,
+            "tekensMetSpaties": null,
+            "alineas": null,
+            "regels": null,
+            "bewerkingstijd": 11,
+            "toepassing": "",
+            "bedrijf": "",
+            "manager": ""
+          }
+        },
+        {
+          "naam": "na-afwijzing-b",
+          "opdracht": 6,
+          "worker_ms": 70.073805,
+          "bron_sha256": "a984e3471fbeb78fcc64945c192c8182f79ef8d65adb2c8cdb6c986cbcce2cc2",
+          "state_vector_verhalen_host_comments_exact": true,
+          "actieve_toestand_behouden": true,
+          "eigenschappen": {
+            "titel": "NOG LATER",
+            "onderwerp": "",
+            "auteur": "",
+            "trefwoorden": "derde",
+            "opmerkingen": "",
+            "categorie": "",
+            "status": "",
+            "laatstGewijzigdDoor": "",
+            "revisie": 2,
+            "aangemaakt": null,
+            "gewijzigd": "2026-11-29T07:55:04.744Z",
+            "paginas": null,
+            "woorden": null,
+            "tekens": null,
+            "tekensMetSpaties": null,
+            "alineas": null,
+            "regels": null,
+            "bewerkingstijd": 11,
+            "toepassing": "",
+            "bedrijf": "",
+            "manager": ""
+          }
+        }
+      ],
+      "datumcontrole": {
+        "bron": "2025-01-02T03:04:05Z",
+        "gewone_sdk_export": "2026-11-29T07:55:03.767Z",
+        "worker_export": "2026-11-29T07:55:04.151Z"
+      },
+      "niet_ondersteunde_hostbasis_geweigerd": true,
+      "verkeerde_bronsamenstelling_geweigerd": true,
+      "worker_starts": 3
+    },
+    "testcorrecties": [
+      "Eerste runnerfout: de hashfunctie bood Node een ArrayBuffer aan in plaats van een TypedArray; vóór export afgekeurd. Script/log/bron behouden.",
+      "Daarna faalde de verwachting van behoud van de oude wijzigingsdatum. Niet stil verwijderd: aparte gewone SDK-controle bevestigt hetzelfde vernieuwen van datum. Dit blijft expliciete onderzoeksgrens.",
+      "Vervolgens slaagde de snapshotproef intern maar de onafhankelijke XML-proef keurde de tweede opmerking af. De complete variant zonder bronsleutels en haar uitvoer staan onder zonder-bronbasis. De gecorrigeerde variant slaagt op dezelfde onafhankelijke tekst-/Info-/opmerkingen-/ankervoorwaarden.",
+      "Een eerste geslaagde correctieronde zonder extra negatieve hostcasus is onder basis-correctie behouden. De definitieve ronde voegt gecontroleerde weigering van afwijkende sectiebasis toe. Geen producttests, native scripts of exportvoorwaarden versoepeld."
+    ]
+  },
+  "bronnen": {
+    "sdk_versie": "0.5.1",
+    "actieve_vendor_wasm_sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81",
+    "test_script_sha256": "c62d73d8e9261fbe2c569f7aa86f26b738de0a87671b791e1e1f022a5735491e",
+    "node_worker_sha256": "61381bfeda284b53bb0764b15c2f6945b5704fc4caec53b9e5de348fde9f480c",
+    "app_eigenschappen_sha256": "c10454e2faa99396739a73901fa357b4d04f7d681a5c73721c89c3861f572826",
+    "geinstalleerde_sdk_bootstrap_sha256": "cf28b0aa5f4d73a4eefd11a98023b0289a3d54d9e1551617529a34b027113d20",
+    "geinstalleerde_sdk_export_sha256": "02c5cf1606f5301306004c9a33696f5183cd8df8a8785bf95517f92180868799"
+  },
+  "behoud": {
+    "bestaande_desktop_ELFs_sha_exact": 70,
+    "oudere_onderzoeksbinaries_sha_exact": 5,
+    "standaarddist_byte_mode_mtime_exact": 529,
+    "actieve_vendor_wasm_exact": true,
+    "productbron_ongewijzigd": true,
+    "nieuwe_native_binary": false
+  },
+  "niet_getoetst": [
+    "Geen native venster, fysieke invoer/selectie, visuele layout of Linux-WebKit-proef met deze nieuwe bronsleutelvariant. De eerdere native commentaarloze veiligheidsproeven blijven afzonderlijk geldig; dit resultaat verruimt hun bereik niet.",
+    "Geen algemene hostmetadata-, noten-, sectie-, header/footer-, reply-/opmerkingstypeacceptatie. Alleen de aanwezige broninstelling defaultTabStop=720 is onafhankelijk behouden; geen gewijzigde tabstop bewezen.",
+    "Geen grote-document-, geheugen-/levensduur- of prestatieacceptatie. Kleine Node-exporttijden niet naar UI/paint vertaald.",
+    "Productcode ongewijzigd; frontend-/Rust-suites en builds niet opnieuw uitgevoerd voor deze documentatie-/onderzoeksstap. Andere platforms/edities/schema 3/installers/hosted/CI niet afzonderlijk gecontroleerd. Geen release/startkoppeling gewijzigd of issue/migratiegebied gesloten."
+  ],
+  "volgende_stap": "Bronsleutels gecontroleerd in een nieuwe private native worker meenemen en de gecombineerde opmerking/Info/bronwissel met onafhankelijke XML én zichtbaar venster toetsen. De bestaande toelatingsgrens behouden tot dit is aangetoond; daarna bredere host-/geheugen-/levensduurproeven.",
+  "archief": {
+    "pad": "docs/tests/2026-11-29-writer-herstel-bronbasis.tar.gz",
+    "sha256": "2694d6bf362117751e88655d687e09b9ed80c0cf633bb51ced6e7762fc103773",
+    "bestanden": 72,
+    "manifest_teruggelezen": true
+  }
+}
