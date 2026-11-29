@@ -1,0 +1,155 @@
+{
+  "datum": "2026-11-29",
+  "status": "Onderzoeksstap afgerond; geen productaansluiting of desktopversnelling geaccepteerd.",
+  "basis_commit": "dbb44f38af12566d95fe96666444b2e98cb2f227",
+  "actieve_wasm_sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81",
+  "omgeving": "Linux, Node v24.22.3, geïnstalleerde SDK 0.5.1 en actieve vendor-Wasm; node:worker_threads, geen WebKit-worker.",
+  "bevindingen": [
+    "De bestaande autoriteit houdt de invoerwachtrij gedurende de gehele save-task en de navolgende mirrorsnapshot vast. De bestaande captureSessionSave bewaart alleen alinea-identiteiten en bewaarplan; dit is geen volledige immutable documentstand.",
+    "De eigen proef legt synchroon state, peer-metadata, een eigen kopie van sessionSourcePackage.buffer en een gekloonde host vast. Een verse sessie bootstrapt bronexact; geen reseed-plus-loadState of mutatie van de actieve sessie voor export.",
+    "De eerste eenvoudige proef bewaart alleen VAST terwijl de actieve sessie LATER VAST bevat. De actieve toestand en vector veranderen niet door het opslaan van de kopie.",
+    "De workerproef toetst twee standen van 769 verhalen: bodytekst, eerste tabelcel, liggende sectie, marges en kopafstand. De tweede ronde volgt na een normale saveYrsDocx; die behoudt dezelfde oorspronkelijke bronpackage. Dit toetst geen vervangen bronpackage na een resident worker-save of heropening.",
+    "In beide definitieve workerrondes zijn state, statevector, alle storySegments, secties en alinea-identiteiten exact gelijk op de kopie vóór export. Nieuwere invoer blijft exact op de actieve sessie en haar Undo/Redo blijft bruikbaar.",
+    "De eerste twee workerrondes faalden na normaal opslaan op de state-SHA, ondanks gelijke vector, verhalen en secties. De engine bewaart verwijderde structuren voor Undo en ruimt die anders op bij laden. Alleen beginUndoCapture vóór bootstrapPeer op de verse kopie toegevoegd: de strenge state-SHA-controle slaagt daarna zonder versoepeling. Afkeuringen en tussentijdse geslaagde ronde blijven in het archief.",
+    "De worker gebruikt yrsToDocument met mergeDocxHostMetadata en saveEditorDocument. Een kale saveYrsDocx materialiseert de oorspronkelijke bron en is geen bewijs dat alle actuele hostmetadata worden meegenomen.",
+    "Vijf negatieve peercontroles weigeren bad-magic, unsupported-version, shape-mismatch, source-mismatch en non-empty-document zonder state/vectorwijziging. Na de eerste vier werkt bootstrap met de juiste tuple op dezelfde lege kopie.",
+    "Onafhankelijke Python ZIP/XML-controle van drie snapshots: 128 tabellen, 768 cellen, 14 pakketdelen; alle overige pakketdelen behalve document.xml/core.xml bytegelijk. Niet-bewerkte cellen structureel gelijk. De huidige LATER-marker ontbreekt steeds in de bijbehorende snapshot; eerdere bevestigde markers blijven aanwezig. Sectiemarges, kopafstand en liggende pagina staan in de OOXML."
+  ],
+  "metingen": [
+    {
+      "ronde": 0,
+      "capture_ms": 78.81440700000007,
+      "post_ms": 2.885563999999704,
+      "worker_ms": 3866.800628,
+      "ticks": 373,
+      "max_timer_gap_ms": 136.45911000000024,
+      "identities_exact": true,
+      "undo_redo_exact": true,
+      "stories": 769,
+      "bytes": 54995,
+      "source_sha": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+      "section": {
+        "closingParagraphId": "final",
+        "firstParagraph": 1,
+        "lastParagraph": 897,
+        "authored": {
+          "columnSpace": 720,
+          "docGrid": {
+            "linePitch": 360
+          },
+          "footerDistance": 720,
+          "gutter": 0,
+          "headerDistance": 600,
+          "marginBottom": 850,
+          "marginLeft": 1800,
+          "marginRight": 1134,
+          "marginTop": 907,
+          "orientation": "landscape",
+          "pageHeight": 12240,
+          "pageWidth": 15840
+        },
+        "resolved": {
+          "columnCount": 1,
+          "columnSpace": 720,
+          "docGrid": {
+            "linePitch": 360
+          },
+          "equalWidth": true,
+          "footerDistance": 720,
+          "gutter": 0,
+          "headerDistance": 600,
+          "marginBottom": 850,
+          "marginLeft": 1800,
+          "marginRight": 1134,
+          "marginTop": 907,
+          "orientation": "landscape",
+          "pageHeight": 12240,
+          "pageWidth": 15840,
+          "sectionStart": "nextPage",
+          "verticalAlign": "top"
+        }
+      }
+    },
+    {
+      "ronde": 1,
+      "capture_ms": 58.229027999999744,
+      "post_ms": 2.1454670000002807,
+      "worker_ms": 2333.669697000001,
+      "ticks": 221,
+      "max_timer_gap_ms": 132.3271160000004,
+      "identities_exact": true,
+      "undo_redo_exact": true,
+      "stories": 769,
+      "bytes": 55004,
+      "source_sha": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+      "section": {
+        "closingParagraphId": "final",
+        "firstParagraph": 1,
+        "lastParagraph": 897,
+        "authored": {
+          "columnSpace": 720,
+          "docGrid": {
+            "linePitch": 360
+          },
+          "footerDistance": 720,
+          "gutter": 0,
+          "headerDistance": 600,
+          "marginBottom": 850,
+          "marginLeft": 1920,
+          "marginRight": 1134,
+          "marginTop": 907,
+          "orientation": "landscape",
+          "pageHeight": 12240,
+          "pageWidth": 15840
+        },
+        "resolved": {
+          "columnCount": 1,
+          "columnSpace": 720,
+          "docGrid": {
+            "linePitch": 360
+          },
+          "equalWidth": true,
+          "footerDistance": 720,
+          "gutter": 0,
+          "headerDistance": 600,
+          "marginBottom": 850,
+          "marginLeft": 1920,
+          "marginRight": 1134,
+          "marginTop": 907,
+          "orientation": "landscape",
+          "pageHeight": 12240,
+          "pageWidth": 15840,
+          "sectionStart": "nextPage",
+          "verticalAlign": "top"
+        }
+      }
+    }
+  ],
+  "meetgrenzen": [
+    "Capturetijd omvat alleen de tuplecapture; niet de voorafgaande flushPendingInput, wachtrijbarrière, metadata-/alinea-inspectie, werkeraanmaak of Wasm-initialisatie.",
+    "Workerduur omvat bootstrap en export, plus bewijsuitlezingen vóór export. Deze uitlezingen zijn geen productieontwerp.",
+    "De 10-ms Node-timer blijft lopen tijdens werk. Grootste gaten omvatten ook synchrone testinvoer en volledige bewijsuitlezingen op de hoofdthread; dit is geen native toets-tot-frame-/paintmeting.",
+    "Geen representatieve prestatie-A/B of fysieke desktopinvoer. Capture en postMessage kosten nog hoofdthreadtijd; geheugen/overlap/workerstart niet geaccepteerd."
+  ],
+  "niet_getoetst": [
+    "Aansluiting op echte autoritatieve worker na normale invoerflush; synchrone getDocument-kosten; bewaken van bron/generatie/vector/host/comment-epoch bij capture; eigenschapsbewerking bij herstel.",
+    "Werkelijke herstelbestandsregistratie, save/discard/new-document/late-response/worker-crash/cancel/close-races en terugval naar normale opslag. Gewone Save en bestaande wachtrij zijn niet aangepast.",
+    "Nieuwe opmerkingen/replies/revisies, voet-/eindnoten, kop-/voetteksten, media, ingevoegde alinea’s/tabellen, host-only stijlen/settings en bewaaridentiteiten bij bronvervanging. Alleen aanwezige bronpakketdelen in deze fixture gecontroleerd.",
+    "Native GUI, visueel bewijs, volledige frontend-/Rust-suites, productie-/releasebouw, CI, overige platforms, edities, installers en hosted uitvoering. Geen issue of migratiegebied voltooid verklaard."
+  ],
+  "volgende_stap": "Eerst tuple-eligibiliteit/host- en commentmetadata en vervangen-broncasus bewaken; daarna een eigen WebKit/native herstelworker aansluiten buiten de authoring-savewachtrij, met normale Save als terugval, en echte invoer-/herstel-/levensduurproeven uitvoeren.",
+  "behoud": {
+    "desktopreferenties_sha_exact": 65,
+    "nieuwe_native_binaries": 0,
+    "vendor_wasm_sha_exact": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81",
+    "onderzoeksmap": ".local/integratiecontrole/herstelsnapshot",
+    "productbestanden_gewijzigd": false
+  },
+  "archief": {
+    "pad": "docs/tests/2026-11-29-writer-herstelsnapshot-node.tar.gz",
+    "sha256": "823eac26146924fa2aca7102ae855067d2eb2e0986db3bbc89ea228ef1ec1dd5",
+    "bestanden": 44,
+    "manifest": "herstelsnapshot-node/manifest.json",
+    "manifest_teruggelezen": true
+  }
+}
