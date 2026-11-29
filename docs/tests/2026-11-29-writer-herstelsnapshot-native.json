@@ -1,0 +1,187 @@
+{
+  "datum": "2026-11-29",
+  "status": "Verkennende native herstelworker met lagere invoerpiek; uitsluitend eigen onderzoeksbinary, geen productpromotie.",
+  "basis_commit": "489858da9860e18b4c576cc58b800fe019aba395",
+  "omgeving": "Linux Tauri/WebKitGTK 2026.45.52, eigen Xvfb/XDG/dbus per proef, native tekstschema 2; dezelfde actieve vendor-Wasm en Rustfeatures tauri/custom-protocol,writer-bronjournaal als basis.",
+  "aansluiting": [
+    "Private Vite-transformatie van uitsluitend de herstelserializer in src/editors.tsx; geen getrackt productbestand aangepast. Alleen de vaste rijke bron-SHA wordt toegelaten, opmerkingen en voet-/eindnoten vallen terug. Dit is een proefbeperking, geen algemene geschiktheidscontrole.",
+    "Na de gewone invoerflush legt de hoofdthread CRDT-state, peer-metadata, eigen bronkopie, gekloonde hostmetadata en aparte getComments-lijst vast. Bij veranderde sessie, versie of bron tijdens synchrone capture wordt geweigerd. Alleen de export op een verse bronexacte kopie draait in de nieuwe worker buiten de authoring-savewachtrij.",
+    "De kopie begint vóór bootstrap met behoud van verwijderde structuren; gewone Save, interne app-opslagrij en hersteltimer blijven bestaan. Worker per export gestart en beëindigd; terugantwoord van een vervangen sessie wordt geweigerd. Geen productiebeleid voor uitval, pool, geheugen of meerdere documenten geaccepteerd.",
+    "Hoofdthread- en nieuwe worker-JS via Brotli-cache en ELF byteexact bevestigd. De gebundelde edit-Wasm is exact de actieve vendor-Wasm. Een geslaagde build op zichzelf is geen functieacceptatie."
+  ],
+  "metingen": {
+    "vier_rondes_groen": true,
+    "rondes": [
+      {
+        "ronde": "controle-2",
+        "programma_sha256": "d7c576c53fa349491e5306882b9d55ea866a715c8d1a57c52fffd4926748a61b",
+        "piek_toets_tot_renderlijst_plus_twee_rAF_ms": 2446,
+        "herstel_start_tot_bestand_ms": 2537.21337890625,
+        "snapshot": null,
+        "bronexact": true,
+        "tabellen": 128,
+        "fouten_leeg": true
+      },
+      {
+        "ronde": "snapshot-1",
+        "programma_sha256": "18944eed43fe024ef5d03e0703dbe09d5bab812475d56f004bae1a46bcdfd015",
+        "piek_toets_tot_renderlijst_plus_twee_rAF_ms": 1327,
+        "herstel_start_tot_bestand_ms": 5802.52099609375,
+        "snapshot": [
+          {
+            "capture_ms": 116,
+            "start": 31177,
+            "versie": "219ac0434bb0b8c2-7",
+            "worker_ms": 5337,
+            "gereed": true
+          }
+        ],
+        "bronexact": true,
+        "tabellen": 128,
+        "fouten_leeg": true
+      },
+      {
+        "ronde": "snapshot-2",
+        "programma_sha256": "18944eed43fe024ef5d03e0703dbe09d5bab812475d56f004bae1a46bcdfd015",
+        "piek_toets_tot_renderlijst_plus_twee_rAF_ms": 1502,
+        "herstel_start_tot_bestand_ms": 5698.81005859375,
+        "snapshot": [
+          {
+            "capture_ms": 114,
+            "start": 31202,
+            "versie": "59160a2d6eef1a5b-7",
+            "worker_ms": 5290,
+            "gereed": true
+          }
+        ],
+        "bronexact": true,
+        "tabellen": 128,
+        "fouten_leeg": true
+      },
+      {
+        "ronde": "controle-3",
+        "programma_sha256": "d7c576c53fa349491e5306882b9d55ea866a715c8d1a57c52fffd4926748a61b",
+        "piek_toets_tot_renderlijst_plus_twee_rAF_ms": 3052,
+        "herstel_start_tot_bestand_ms": 2373.075927734375,
+        "snapshot": null,
+        "bronexact": true,
+        "tabellen": 128,
+        "fouten_leeg": true
+      }
+    ],
+    "piek_mediaan_controle_ms": 2749.0,
+    "piek_mediaan_snapshot_ms": 1414.5,
+    "piek_verandering_pct": -48.544925427428154,
+    "herstel_mediaan_controle_ms": 2455.1446533203125,
+    "herstel_mediaan_snapshot_ms": 5750.66552734375,
+    "grens": "Kleine verkennende A/B/B/A op eigen Linux/WebKit-binary, schema 2; geen fysieke paintmeting of algemene acceptatie."
+  },
+  "functionele_proeven": [
+    "Vier verse native processen in A/B/B/A-volgorde, na voltooiing van de bouw: ieder acht echte fysieke toetsen met bronexacte tekst en renderlijst plus twee rAFs. Werkelijke herstelbestanden gelezen; bevestigde tekstprefix exact en alle 128 tabellen structureel gelijk aan de bron. De kopie bevat niet steeds de laatste inmiddels ingetypte letter; geen actuele-standgarantie geclaimd.",
+    "Beide kandidaatprocessen bevestigen één werkelijk uitgevoerde, voltooide herstelworker. De controle heeft geen snapshotproefmarker; onbedoelde terugval telt niet als kandidaatresultaat.",
+    "Aanvullend rijk native kandidaatproces: 1.052 fysieke tekens, Shift-selectie/vervangen, bronexacte Undo/Redo, gewone Save vóór een vastgehouden tekstantwoord, onafhankelijke DOCX-teruglezing met 128 ongewijzigde tabellen en verwerpen/nieuw document/laat antwoord. Een herstelworker met capture 102 ms en workerduur 5.530 ms is daadwerkelijk voltooid. De later uitgevoerde Save/verwerpstappen bewijzen geen overlappende herstelworker/Save-/sluitrace.",
+    "Alle vijf geaccepteerde native processen eindigen groen met lege GUI-/engine-/consolefoutlijsten in de geobserveerde intervallen. De eerste controlepoging stopte vóór invoermeting wegens mijn onjuiste CLI-versielabel basis; dezelfde proef is met de echte versie 2026.45.52 opnieuw uitgevoerd. Afkeuring bewaard, niet als prestatiemeting gebruikt.",
+    "Eigen prototype afzonderlijk met DOM-types voor hoofdthread en WebWorker-types voor worker gecontroleerd, beide groen. Eerste gezamenlijk Window-typeproject wees terecht de transferlijstoverload af; configuratiefout bewaard, runtimebron ongewijzigd. Productiefrontend en afzonderlijke native offline releasebouw groen; geen volledige suites herhaald."
+  ],
+  "metadataonderzoek": {
+    "bron": ".local/integratiecontrole/herstelsnapshot-metadata",
+    "node_resultaat": {
+      "geslaagd": true,
+      "rondes": [
+        {
+          "naam": "vastgelegde-host-en-losse-comments",
+          "bron": "2155c0cce7ec3ce8698fe6b01ff6caa05fbfd45f2a6c65a53be3347ec111a86e",
+          "state_exact": true,
+          "vector_exact": true,
+          "nieuwere_toestand_behouden": true
+        },
+        {
+          "naam": "nieuwe-bron-na-heropening",
+          "bron": "c042729013d285162ab5db276e8676f3eea40cd983256bef31e2980ccadce37b",
+          "state_exact": true
+        }
+      ],
+      "verouderde_tuple_geweigerd": "source-mismatch"
+    },
+    "onafhankelijke_xml": {
+      "opmerking_en_bronwissel_groen": true,
+      "host_tabstop_afgekeurd": true,
+      "documenten": [
+        {
+          "bestand": "metadata-vast.docx",
+          "auteur": "Vast",
+          "opmerking": "Vastgelegde opmerking",
+          "tabstop_gevraagd": "960",
+          "tabstop_werkelijk": "720",
+          "hostwijziging_niet_bewaard": true,
+          "tekst": "Alfa bèta",
+          "opmerkingankers": 1
+        },
+        {
+          "bestand": "nieuwe-bron.docx",
+          "auteur": "Later",
+          "opmerking": "Nieuwere opmerking",
+          "tabstop_gevraagd": "1200",
+          "tabstop_werkelijk": "720",
+          "hostwijziging_niet_bewaard": true,
+          "tekst": "Alfa bèta",
+          "opmerkingankers": 1
+        },
+        {
+          "bestand": "metadata-bron-b.docx",
+          "auteur": "Later",
+          "opmerking": "Nieuwere opmerking",
+          "tabstop_gevraagd": "1200",
+          "tabstop_werkelijk": "720",
+          "hostwijziging_niet_bewaard": true,
+          "tekst": "BRONB Alfa bèta",
+          "opmerkingankers": 1
+        }
+      ]
+    },
+    "uitleg": [
+      "Een losse gekloonde actuele comments-lijst bewaart auteur, inhoud en precies één anker terwijl nieuwere sessie-/hostwijzigingen achterblijven. De getypeerde host bevat niet vanzelf dezelfde lijst als de gewone SDK-save-invoer.",
+      "Na werkelijk opslaan en heropenen is de bron-SHA anders. Oude state/peer-metadata met de nieuwe bron worden als source-mismatch geweigerd. Een nieuwe tuple met nieuwe bron bewaart BRONB en de eerdere opmerking bronexact.",
+      "De rechtstreekse host-tabstopwijziging 720→960/1200 ontbreekt in zowel snapshot-OOXML als gewone lage saveEditorDocument-opslag. De eerste onafhankelijke XML-controle faalt hier terecht en blijft als afkeuring bewaard. Latere controle bevestigt dit negatieve resultaat expliciet; geen algemene metadata-acceptatie of fout in een gewone UI-opdracht geclaimd."
+    ]
+  },
+  "visueel": {
+    "bekeken": [
+      "rustig-snapshot-1/rustige-invoer.png",
+      "rijk-snapshot-1/invoer-redo.png",
+      "rijk-snapshot-1/snel-getypt-bewaard.png",
+      "rijk-snapshot-1/nieuw-na-laat-antwoord.png"
+    ],
+    "rustige_eindbeelden": {
+      "rustig-controle-3/rustige-invoer.png": "398c22705dfcd4ca8b122381c65273b6be70cdd17725d3675b31550784cdc13f",
+      "rustig-snapshot-1/rustige-invoer.png": "398c22705dfcd4ca8b122381c65273b6be70cdd17725d3675b31550784cdc13f",
+      "rustig-snapshot-2/rustige-invoer.png": "398c22705dfcd4ca8b122381c65273b6be70cdd17725d3675b31550784cdc13f",
+      "rustig-controle-2/rustige-invoer.png": "398c22705dfcd4ca8b122381c65273b6be70cdd17725d3675b31550784cdc13f"
+    },
+    "rustige_eindbeelden_bytegelijk": true,
+    "grens": "Eén rustige viewport van 1440×1000 en drie rijke eindbeelden bekeken: tabelvakken, tekst, bewaarde invoer en schone nieuwe pagina zichtbaar. Geen volledige 65-pagina-, glyph-, greep-, selectieoverlay- of pixelacceptatie."
+  },
+  "niet_geaccepteerd": [
+    "Algemene productinzet: vaste fixturehash is geen dekking voor opmerkingen, replies, revisies, media, noten, kop-/voetteksten, host-only stijlen/settings of bronvervanging in de actieve resident sessie. De Node-heropening is geen live resident bronvervangingsproef.",
+    "Na de asynchrone bronhashcontrole moet voor productie opnieuw de gewone invoerflush volgen en een exact autoritatief capturepunt worden bewezen. App-eigenschappen uit Bestand › Info worden nu nog na workerexport gelezen en moeten aan de capturegrens worden verbonden.",
+    "Herstelduur verslechtert van mediaan circa 2,46 s naar 5,75 s; de herstelworker opnieuw starten en Wasm laden/kopiëren vergroot werk en levensduur. Geheugen, constante worker, modulehergebruik en normale Save-wachttijd niet geaccepteerd.",
+    "Invoerpiek blijft circa 1,3–1,5 s in de twee kandidaatproeven. Slechts twee processen per variant, geen algemene snelheidsclaim of fysieke paint/FPS.",
+    "Overlappende herstel-/Save-/verwerp-/sluit-/metadatawijzigingsraces, timeouts, gecrashte worker, annulering en meerdere documenten ontbreken. De standaard rich-proef dekt wel haar bestaande late tekstantwoordcasus.",
+    "Volledige frontend-/Rust-suites, native schema 3, overige platforms/edities/installers/hosted/releasevarianten/CI niet afzonderlijk gecontroleerd. Geen issue, migratiegebied of volledige Writer-vertraging opgelost verklaard."
+  ],
+  "volgende_stap": "Begrensde herbruikbare herstelworker met bron-/sessie-/opdrachtnummer en expliciete fouten/annulering onderzoeken. Eerst normale invoerflush ná async geschiktheidscontrole en vastgelegde app-/commentmetadata; daarna gelijktijdige Save/verwerpen/sluiten en geheugen/workerstart toetsen. Geen productpromotie zonder deze waarborgen.",
+  "behoud": {
+    "bestaande_desktop_ELFs_sha_exact": 65,
+    "oudere_onderzoeksbinaries_sha_exact": 5,
+    "nieuwe_eigen_onderzoeksbinary": "18944eed43fe024ef5d03e0703dbe09d5bab812475d56f004bae1a46bcdfd015",
+    "standaarddist_byte_mode_mtime_exact": 529,
+    "actieve_vendor_wasm_exact": true,
+    "productbron_ongewijzigd": true
+  },
+  "archief": {
+    "pad": "docs/tests/2026-11-29-writer-herstelsnapshot-native.tar.gz",
+    "sha256": "c8f9456299b57f67c44d0909040424ed43ada872fe61f197d2d035f5f596662d",
+    "bestanden": 84,
+    "manifest_teruggelezen": true
+  }
+}
