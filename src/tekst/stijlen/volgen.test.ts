@@ -5,7 +5,10 @@ function proef() {
   const maakSessie = (naam: string) => ({
     naam,
     stijl: "Normal",
-    selection: () => ({ head: { story: "body", paraId: "p1", offset: 0 } }),
+    bronversie: "v1",
+    paraId: "p1",
+    version() { return this.bronversie; },
+    selection() { return { head: { story: "body", paraId: this.paraId, offset: 0 } }; },
     selectionContext() { return { styleId: this.stijl }; },
   });
   const a = maakSessie("a"), b = maakSessie("b");
@@ -113,5 +116,63 @@ describe("stijlenobserver tijdens herstel en documentwisseling", () => {
     expect(p.lees).toHaveBeenCalledTimes(2);
     expect(p.meldDocument).toHaveBeenLastCalledWith({ naam: "a" });
     stop();
+  });
+});
+
+
+describe("stijlen volgen bij navigatie zonder bronwijziging", () => {
+  it("leest na verplaatsen naar een anders opgemaakte alinea en gewone invoer geen volledig document", () => {
+    const p = proef(); p.staat.sessie = p.a; const stop = p.start();
+    p.a.paraId = "p2"; p.a.stijl = "Heading1";
+    for (const fn of p.selectie) fn({ head: p.a.selection().head });
+    p.a.bronversie = "v2";
+    for (const fn of p.inhoud) fn();
+    vi.advanceTimersByTime(1500);
+    expect(p.lees).toHaveBeenCalledOnce();
+    expect(p.meldVersie).not.toHaveBeenCalled();
+    expect(p.meldSelectie).toHaveBeenLastCalledWith({ head: p.a.selection().head });
+    // Ook na de eerste gewone invoer mag volgende navigatie zonder bronwijziging.
+    p.a.paraId = "p3"; p.a.stijl = "Normal";
+    for (const fn of p.selectie) fn({});
+    p.a.bronversie = "v3";
+    for (const fn of p.inhoud) fn();
+    vi.advanceTimersByTime(1500);
+    expect(p.lees).toHaveBeenCalledOnce(); stop();
+  });
+
+  it.each(["selectie-eerst", "inhoud-eerst"])("behoudt een echte stijlwijziging bij %s", volgorde => {
+    const p = proef(); p.staat.sessie = p.a; const stop = p.start();
+    p.a.bronversie = "v2"; p.a.stijl = "Heading1";
+    const selectie = () => { for (const fn of p.selectie) fn({}); };
+    const inhoud = () => { for (const fn of p.inhoud) fn(); };
+    if (volgorde === "selectie-eerst") { selectie(); inhoud(); } else { inhoud(); selectie(); }
+    vi.advanceTimersByTime(1000);
+    expect(p.lees).toHaveBeenCalledTimes(2); expect(p.meldVersie).toHaveBeenCalledOnce(); stop();
+  });
+
+  it("houdt een geplande opmaaklezing vast bij navigatie en verdere invoer", () => {
+    const p = proef(); p.staat.sessie = p.a; const stop = p.start();
+    p.a.bronversie = "v2"; p.a.stijl = "Heading1";
+    for (const fn of p.inhoud) fn();
+    vi.advanceTimersByTime(500);
+    p.a.paraId = "p2"; p.a.stijl = "Normal";
+    for (const fn of p.selectie) fn({});
+    p.a.bronversie = "v3";
+    for (const fn of p.inhoud) fn();
+    vi.advanceTimersByTime(1000);
+    expect(p.lees).toHaveBeenCalledTimes(2); stop();
+  });
+
+  it.each(["ontbreekt", "leeg", "fout"])("behoudt oorspronkelijke lezing bij bronversie %s", soort => {
+    const p = proef(); p.staat.sessie = p.a;
+    if (soort === "ontbreekt") Object.assign(p.a, { version: undefined });
+    if (soort === "leeg") p.a.bronversie = "";
+    if (soort === "fout") p.a.version = () => { throw Error("versie niet beschikbaar"); };
+    const stop = p.start();
+    p.a.paraId = "p2";
+    for (const fn of p.selectie) fn({});
+    for (const fn of p.inhoud) fn();
+    vi.advanceTimersByTime(1000);
+    expect(p.lees).toHaveBeenCalledTimes(2); stop();
   });
 });

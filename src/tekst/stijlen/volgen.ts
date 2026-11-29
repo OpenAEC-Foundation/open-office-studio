@@ -20,7 +20,14 @@ export function volgStijlen(
     const c = s.selectionContext({ story: head.story, start: head, end: head });
     return JSON.stringify([head.story, head.paraId, c.styleId, c.fontFamily, c.fontSize, c.bold, c.italic]);
   };
+  const bronVersie = () => {
+    try {
+      const versie = api()?.getEditorRef()?.getYrsSession()?.version();
+      return typeof versie === "string" && versie.length ? versie : null;
+    } catch { return null; }
+  };
   let vorigeStijl = "";
+  let vorigeBronversie: string | null = null;
   const koppel = () => {
     const ref = api();
     const huidig = ref?.getEditorRef()?.getYrsSession() ?? null;
@@ -37,6 +44,7 @@ export function volgStijlen(
     const doc = huidig ? ref?.getDocument() ?? null : null;
     laatste = doc;
     vorigeStijl = stijlSleutel();
+    vorigeBronversie = bronVersie();
     meldDocument(doc);
     meldSelectie(null);
     if (!ref || !doc) {
@@ -45,12 +53,24 @@ export function volgStijlen(
     opruimen = [
       // De cursor verschuift bij elke letter, terwijl de stijlopmaak gelijk blijft.
       // Houd dezelfde staat aan zodat de galerij niet steeds opnieuw wordt opgebouwd.
-      ref.onSelectionChange((staat) => meldSelectie(staat)),
+      ref.onSelectionChange((staat) => {
+        // Navigatie verandert de opmaak op de cursor, maar niet de bron.
+        // Na een echte bronwijziging moet de inhoudswaarnemer eerst vergelijken.
+        const versie = bronVersie();
+        if (api()?.getEditorRef()?.getYrsSession() === sessie && versie !== null && versie === vorigeBronversie) {
+          const sleutel = stijlSleutel();
+          if (sleutel) vorigeStijl = sleutel;
+        }
+        meldSelectie(staat);
+      }),
       ref.onDocumentChange(() => {
         // Gewone tekstinvoer verandert geen stijl: daarvoor is geen volledige
         // documentprojectie nodig. Het stijlenvenster leest bij openen actueel.
         const sleutel = stijlSleutel();
-        if (sleutel === vorigeStijl) return;
+        if (sleutel === vorigeStijl) {
+          vorigeBronversie = bronVersie();
+          return;
+        }
         clearTimeout(wachten);
         const bron = sessie;
         wachten = setTimeout(() => {
@@ -63,6 +83,7 @@ export function volgStijlen(
           }
           vorigeStijl = stijlSleutel();
           laatste = ref.getDocument();
+          vorigeBronversie = bronVersie();
           meldDocument(laatste);
           meldVersie();
         }, 1000);
