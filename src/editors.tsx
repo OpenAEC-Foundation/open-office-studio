@@ -290,7 +290,7 @@ export default function OfficeEditor(props: EditorProps) {
         await ref.flushPendingInput();
       },
     }));
-    // Alleen de browser warmt de opslagmodule vooraf op; alle exports delen dezelfde rij.
+    // Alleen de browser warmt de opslagmodule vooraf op; de teller omvat alle interne exports.
     let proef = 0;
     if (!("__TAURI_INTERNALS__" in window))
       proef = window.setTimeout(() => {

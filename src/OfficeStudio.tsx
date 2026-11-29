@@ -470,6 +470,8 @@ export function OfficeStudio() {
           werkbestand: uitkomst.werkbestand,
           naam: uitkomst.werkbestand.naam,
         });
+      if (uitkomst.status === "opgeslagen" && resultaat.actueel)
+        await herstel.opgeslagen(tabblad.id);
       if (resultaat.schoon) tabs.werkBij(tabblad.id, { gewijzigd: false });
       // In de browser is een aangevraagde download het beste dat we weten.
       return resultaat.schoon || uitkomst.status === "download";

@@ -9,6 +9,7 @@ import {
   type HerstelItem,
   type HerstelOpslag,
 } from "./herstel";
+import { publiceerHerstel } from "./herstelPublicatie";
 import { HerstelDialoog } from "./HerstelDialoog";
 import i18next from "./i18n/config";
 import { formatDatumTijd } from "./i18n/opmaak";
@@ -50,6 +51,7 @@ export function useHerstel({ tabs, bezig, opslaanAls }: Opties) {
   const [aanbod, setAanbod] = useState<HerstelItem[]>([]);
   const [werkt, setWerkt] = useState(false);
   const bewaard = useRef(new Map<number, { versie: string; tijd: number }>());
+  const opslagMoment = useRef(new Map<number, number>());
   const gemeld = useRef(false);
   const naGereed = useRef<number | null>(null);
   const recent = useRef({ tabs, bezig, opslaanAls });
@@ -93,6 +95,11 @@ export function useHerstel({ tabs, bezig, opslaanAls }: Opties) {
           const serialiseer = tabs.serialiseerder(tabblad.id);
           if (!document || !serialiseer || document.bezig) continue;
           const versie = document.versie;
+          const documentId = document.documentId;
+          const moment = opslagMoment.current.get(tabblad.id) ?? 0;
+          const geldig = () => tabs.opslag(tabblad.id) === document &&
+            document.documentId === documentId && tabs.isGewijzigd(tabblad) &&
+            (opslagMoment.current.get(tabblad.id) ?? 0) === moment;
           const nu = Date.now();
           if (
             !kopieNodig(bewaard.current.get(tabblad.id), versie, nu, interval)
@@ -111,19 +118,25 @@ export function useHerstel({ tabs, bezig, opslaanAls }: Opties) {
                     })
                   ).bytes
                 : inhoud;
-            // Intussen opgeslagen of gesloten: geen kopie meer nodig.
-            if (!tabs.isGewijzigd(tabblad)) continue;
-            await opslag.bewaar(
-              `tab-${tabblad.id}`,
-              {
-                naam: tabblad.naam,
-                soort: tabblad.soort,
-                exportFormaat: tabblad.exportFormaat,
-                datum: nu,
-              },
-              bytes,
+            const verwijder = () => opslag.verwijder(sessie().id, `tab-${tabblad.id}`);
+            const gepubliceerd = await publiceerHerstel(
+              geldig,
+              () => opslag.bewaar(
+                `tab-${tabblad.id}`,
+                {
+                  naam: tabblad.naam,
+                  soort: tabblad.soort,
+                  exportFormaat: tabblad.exportFormaat,
+                  datum: nu,
+                },
+                bytes,
+              ),
+              verwijder,
             );
-            bewaard.current.set(tabblad.id, { versie, tijd: nu });
+            // Ook tussen het afronden van de helper en deze voortzetting kan
+            // een gewone opslag zijn afgerond.
+            if (gepubliceerd && geldig()) bewaard.current.set(tabblad.id, { versie, tijd: nu });
+            else if (gepubliceerd) await verwijder();
           } catch (fout) {
             if (!gemeld.current) {
               gemeld.current = true;
@@ -215,7 +228,16 @@ export function useHerstel({ tabs, bezig, opslaanAls }: Opties) {
     setAanbod((a) => a.filter((i) => i !== item));
   }
 
+  /** Ook bij nieuwere invoer vervalt een kopie van vóór deze geslaagde opslag. */
+  async function opgeslagen(id: number): Promise<void> {
+    opslagMoment.current.set(id, (opslagMoment.current.get(id) ?? 0) + 1);
+    bewaard.current.delete(id);
+    const { id: sessieId, opslag, gestart } = sessie();
+    await gestart.then(() => opslag.verwijder(sessieId, `tab-${id}`)).catch(() => undefined);
+  }
+
   return {
+    opgeslagen,
     open: aanbod.length > 0,
     dialoog: aanbod.length ? (
       <HerstelDialoog
