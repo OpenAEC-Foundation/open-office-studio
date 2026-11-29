@@ -12,6 +12,49 @@ const bytes = new Uint8Array([1, 2, 3]);
 const opgeslagen = { status: "opgeslagen", pad: "kopie.docx" } as const;
 
 describe("Opslag van de geopende documentrevisie", () => {
+  it("onderbreekt optioneel herstel vóór de invoerflush en bewaart normaal", async () => {
+    const opslag = new DocumentOpslag();
+    opslag.wijzig(opslag.wissel());
+    const volgorde: string[] = [];
+    const serialiseer = Object.assign(async () => { volgorde.push("export"); return bytes; }, {
+      onderbreekHerstel: () => { volgorde.push("herstel onderbroken"); },
+      bereidVoor: async () => { volgorde.push("invoerflush"); },
+    });
+    expect(await opslag.opslaan(serialiseer, async () => { volgorde.push("schijf"); return opgeslagen; })).toMatchObject({ status: "afgerond", schoon: true });
+    expect(volgorde).toEqual(["herstel onderbroken", "invoerflush", "export", "schijf"]);
+  });
+
+  it("houdt wijzigingen vast bij geannuleerde of mislukte Save na onderbreking", async () => {
+    for (const mislukt of [false, true]) {
+      const opslag = new DocumentOpslag();
+      opslag.wijzig(opslag.wissel());
+      const onderbreekHerstel = vi.fn();
+      const serialiseer = Object.assign(async () => bytes, { onderbreekHerstel });
+      const resultaat = await opslag.opslaan(serialiseer, async () => {
+        if (mislukt) throw Error("schijf vol");
+        return { status: "geannuleerd" as const };
+      });
+      expect(onderbreekHerstel).toHaveBeenCalledTimes(1);
+      expect(opslag.gewijzigd).toBe(true);
+      expect(opslag.bezig).toBe(false);
+      expect(resultaat.status).toBe(mislukt ? "mislukt" : "afgerond");
+      expect(await opslag.opslaan(async () => bytes, async () => opgeslagen)).toMatchObject({ schoon: true });
+    }
+  });
+
+  it("onderbreekt niet opnieuw als een handmatige opslag al loopt", async () => {
+    const opslag = new DocumentOpslag();
+    opslag.wijzig(opslag.wissel());
+    let klaar!: (bytes: Uint8Array) => void;
+    const onderbreekHerstel = vi.fn();
+    const serialiseer = Object.assign(() => new Promise<Uint8Array>((resolve) => { klaar = resolve; }), { onderbreekHerstel });
+    const eerste = opslag.opslaan(serialiseer, async () => opgeslagen);
+    expect(await opslag.opslaan(serialiseer, async () => opgeslagen)).toEqual({ status: "bezig" });
+    expect(onderbreekHerstel).toHaveBeenCalledTimes(1);
+    klaar(bytes);
+    await eerste;
+  });
+
   it("neemt al wachtende invoer op vóór het bewaken van de snapshotrevisie (#153)", async () => {
     const opslag = new DocumentOpslag();
     const id = opslag.wissel();

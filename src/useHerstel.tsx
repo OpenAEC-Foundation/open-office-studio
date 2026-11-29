@@ -9,7 +9,7 @@ import {
   type HerstelItem,
   type HerstelOpslag,
 } from "./herstel";
-import { publiceerHerstel } from "./herstelPublicatie";
+import { HerstelOnderbroken, publiceerHerstel } from "./herstelPublicatie";
 import { HerstelDialoog } from "./HerstelDialoog";
 import i18next from "./i18n/config";
 import { formatDatumTijd } from "./i18n/opmaak";
@@ -138,6 +138,7 @@ export function useHerstel({ tabs, bezig, opslaanAls }: Opties) {
             if (gepubliceerd && geldig()) bewaard.current.set(tabblad.id, { versie, tijd: nu });
             else if (gepubliceerd) await verwijder();
           } catch (fout) {
+            if (fout instanceof HerstelOnderbroken) continue;
             if (!gemeld.current) {
               gemeld.current = true;
               tabs.meld(

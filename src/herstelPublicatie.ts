@@ -1,3 +1,11 @@
+/** Verwachte onderbreking om een handmatige opslag voorrang te geven. */
+export class HerstelOnderbroken extends Error {
+  constructor() {
+    super("Herstel onderbroken voor handmatige opslag");
+    this.name = "HerstelOnderbroken";
+  }
+}
+
 /** Bewaart alleen zolang de herstelstand nog bij het levende document hoort. */
 export async function publiceerHerstel(
   geldig: () => boolean,

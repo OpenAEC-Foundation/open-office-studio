@@ -6,6 +6,8 @@ export type Serialiseerder = (() => Promise<Uint8Array>) & {
   bereidVoor?: () => Promise<void>;
   /** Herstelkopie, zonder een handmatige opslag af te ronden. */
   herstel?: () => Promise<Uint8Array>;
+  /** Alleen een losstaande herstel-export onderbreken; nooit de levende opslag. */
+  onderbreekHerstel?: () => void;
 };
 
 export type BewaarUitkomst = (
@@ -77,6 +79,7 @@ export class DocumentOpslag {
     this.actief = true;
     const documentId = this.documentId;
     try {
+      serialiseer.onderbreekHerstel?.();
       if (serialiseer.bereidVoor) await serialiseer.bereidVoor();
       if (documentId !== this.documentId) return { status: "verouderd" };
       const revisie = this.revisie;
