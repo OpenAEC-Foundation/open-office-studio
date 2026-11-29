@@ -381,6 +381,63 @@ export function tabelBeelden(
   versie: string,
 ): TabelBeeld[] {
   const lijst = displayLijst(geometrie);
+  const layout = geometrie?.layout;
+  // De engine geeft ieder getekend frame een nieuwe id. Zonder die zekerheid
+  // blijft ook bij dezelfde bron de volledige geometrieberekening nodig.
+  let sleutel: string | null = null;
+  try {
+    if (lijst && layout && typeof layout.id === "string" && layout.id.length
+      && typeof layout.version === "string" && layout.version.length
+      && Number.isSafeInteger(layout.previewVersion) && layout.previewVersion >= 0
+      && (layout.reservationsVersion == null || typeof layout.reservationsVersion === "string")
+      && Number.isFinite(layout.zoom) && layout.zoom > 0 && Number.isSafeInteger(layout.pageCount) && layout.pageCount >= 0
+      && Number.isSafeInteger(van) && Number.isSafeInteger(tot) && van >= 0 && tot >= van && tot < lijst.pages.length
+      && typeof versie === "string" && versie.length && sessie.version() === versie) {
+      sleutel = JSON.stringify([layout.id, layout.version, layout.previewVersion, layout.reservationsVersion, layout.zoom, layout.pageCount]);
+    }
+  } catch { /* Onzekere bron-/framegegevens worden niet hergebruikt. */ }
+  let cache = tabelBeeldCache.get(weergave);
+  const bereik = `${van}:${tot}`;
+  if (sleutel !== null && lijst) {
+    if (!cache || cache.sessie !== sessie || cache.versie !== versie || cache.lijst !== lijst || cache.frame !== sleutel) {
+      cache = { sessie, versie, lijst, frame: sleutel, bereiken: new Map() };
+      tabelBeeldCache.set(weergave, cache);
+    }
+    const oud = cache.bereiken.get(bereik);
+    if (oud) return kopieTabelBeelden(oud);
+  } else {
+    tabelBeeldCache.delete(weergave);
+  }
+  const uit = berekenTabelBeelden(weergave, sessie, lijst, paginas, van, tot, versie);
+  if (sleutel !== null && cache) {
+    try {
+      if (sessie.version() === versie) {
+        if (cache.bereiken.size >= 8) cache.bereiken.clear();
+        cache.bereiken.set(bereik, kopieTabelBeelden(uit));
+      }
+    } catch { /* Het berekende beeld blijft bruikbaar, maar wordt niet bewaard. */ }
+  }
+  return uit;
+}
+
+interface TabelBeeldCache {
+  sessie: Sessie;
+  versie: string;
+  lijst: DisplayList;
+  frame: string;
+  bereiken: Map<string, TabelBeeld[]>;
+}
+const tabelBeeldCache = new WeakMap<Weergave, TabelBeeldCache>();
+
+/** Kopieer de geometrie; bronmetadata blijft de bestaande gedeelde lezing. */
+function kopieTabelBeelden(beelden: readonly TabelBeeld[]): TabelBeeld[] {
+  return beelden.map(b => ({ ...b, raster: [...b.raster], lijnen: [...b.lijnen], rijen: b.rijen.map(r => ({ ...r })) }));
+}
+
+function berekenTabelBeelden(
+  weergave: Weergave, sessie: Sessie, lijst: DisplayList | null,
+  paginas: readonly IndelingPagina[], van: number, tot: number, versie: string,
+): TabelBeeld[] {
   const uit: TabelBeeld[] = [];
   const posCache = new Map<number, string | null>();
   const tabelPerSleutel = new Map<string, TabelPlekInfo>();

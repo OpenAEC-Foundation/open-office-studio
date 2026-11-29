@@ -1,0 +1,339 @@
+{
+  "datum": "2026-11-29",
+  "onderwerp": "Tabelgeometrie binnen hetzelfde getekende frame hergebruiken",
+  "basis_commit": "b9d01428",
+  "productwijziging": {
+    "bestanden": [
+      "src/tekst/liniaal/geometrie.ts",
+      "src/tekst/liniaal/tabelbeelden-cache.test.ts"
+    ],
+    "werking": "Geometrie blijft per weergaveobject, sessie, bronversie, displaylijstidentiteit, frame-id, layoutversie, preview, reserveringen, zoom, paginatal en paginabereik gescheiden. Zonder betrouwbare metadata/bronversie of bij ongereedheid blijft de oorspronkelijke berekening nodig. Een bronwijziging tijdens het lezen wordt niet bewaard. Maximaal8 bereikuitkomsten per frame, met gekopieerde raster/lijnen/rijgeometrie; bronmetadata behoudt de bestaande gedeelde lezing.",
+    "contract": {
+      "bestand": "node_modules/@betteroffice/docx-react/dist/index.d.mts",
+      "sha256": "71180d26f7d522d790f3bc33fff76f01a8f90761861c290e467c8c5bdb4d7554",
+      "regel": 993,
+      "id_betekenis": "Changes with every rendered frame; unrelated to document versions."
+    }
+  },
+  "aanleiding": {
+    "scriptprofiler": "Echte WebKit ScriptProfiler.startTracking/stopTracking geaccepteerd.3053 stackwaarnemingen; alle tijdstempels0. Frequente TabelGrepen/tabelBeelden/positievertaling en hasStory-validatie, alleen als richtingaanwijzer gebruikt. Geen ms/CPU-aandelen of plaatsing in een specifieke hash/font/sync-wachtperiode uit deze nul-tijdstempels afgeleid.",
+    "ongeprofileerde_methodeproef": "Daarna120278 hasStory-aanroepen tijdens4 fysieke toetsen, circa189ms synchrone methodetijd binnen de meetwrapper. Beide voorafgaande eigen native profielrondes geslaagd; onafhankelijke pakketten en28 renderstanden exact.",
+    "lokale_startfout": "Eén lokale uitvoerbestandsbotsing vóór de positieproef; geen app gestart. Foutlog behouden, nieuwe uitvoernaam gebruikt."
+  },
+  "tests": {
+    "gericht": "69 tests groen in7 bestanden, waaronder18 nieuwe cachetests.",
+    "echte_sdk": "65-pagina/128-tabellenbron, ongewijzigde geometrie op pagina0/32/64 tegen niet-hergebruikte route; cachehits vermijden bronpositie-opvragingen. Nieuwe frame-id rekent opnieuw; source-state en statevector bytegelijk.",
+    "guards": "Bron/frame/layout/preview/reserveringen/zoom/displaylijst/paginatal/bereik, andere editor/sessie, ontbrekende of afwijkende versie, ongereedheid en versie tijdens lezen. Wijzigen van teruggegeven geometrie tast het volgende resultaat niet aan.",
+    "volledige_suite": "2457 geslaagd,4 overgeslagen;236 bestanden groen,1 overgeslagen.",
+    "typescript_frontend": [
+      {
+        "naam": "typescript",
+        "code": 0,
+        "seconden": 41.80674373009242,
+        "opdracht": [
+          "/home/aia01/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ]
+      },
+      {
+        "naam": "frontend",
+        "code": 0,
+        "seconden": 35.33910526195541,
+        "opdracht": [
+          "/home/aia01/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+          "node_modules/vite/bin/vite.js",
+          "build",
+          "--outDir",
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/tabelbeeld-hergebruik/dist-normaal"
+        ]
+      }
+    ]
+  },
+  "bouw": {
+    "native": {
+      "code": 0,
+      "seconden": 158.61484099784866,
+      "opdracht": [
+        "cargo",
+        "build",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "--release",
+        "--locked",
+        "--offline",
+        "--features",
+        "tauri/custom-protocol"
+      ],
+      "programma_sha256": "5367e6eac0ab671919b5ef9ad78f58edf056dd9dd4863c022918615afbb18927"
+    },
+    "bundel": {
+      "hoofd_editor_worker": {
+        "index-C4CU9AS6.js": {
+          "sha256": "e90703a665611d97664479206f0027e1c468261e76409e9d46489900a8473183",
+          "in_ELF_exact": true
+        },
+        "chunk-Q7OC7M5Q-hSWNb2B7.js": {
+          "sha256": "cdbc4e8e33c45204c6a081ff6121dde4c6b6ec7a03fde8b70877fee26a9fee36",
+          "in_ELF_exact": true
+        },
+        "editors-DvdupkAB.js": {
+          "sha256": "4671f70220c80d2ca9beb426cc130e7127732680f70d217bb43600760044a08d",
+          "in_ELF_exact": true
+        }
+      },
+      "geen_nieuwe_cache_of_profielinjectie": true,
+      "vendor_wasm_exact": true
+    },
+    "omgeving": {
+      "platform": "Linux 7.0.0-38-generic x86_64 GNU/Linux",
+      "rust": "rustc 1.98.1 (48a229cea 2026-09-01)\nbinary: rustc\ncommit-hash: 48a229ceaefd4985c50990b14116b6d856af0985\ncommit-date: 2026-09-01\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.1\nLLVM version: 22.1.8",
+      "node": "v24.22.3"
+    },
+    "variant": "Normale Linux-release zonder journaalfeature, echte schema2-aanvragen. Hoofd/editor/worker-JS via Brotli-cache en ELF exact bevestigd. Worker bytegelijk aan de vorige normale binary, vendor-Wasm gelijk. Geen nieuwe cache-/profielcounter meegebundeld."
+  },
+  "native_verificaties": [
+    {
+      "naam": "controle",
+      "geslaagd": true,
+      "programma_sha256": "318267b1ecfcfc19961fc8f5bc13ed1d552ddb7df85fe42bf5c9e8a957184f4b",
+      "grens": "Eigen bron: vergelijking van observatiekosten bij invoer en rendergereedheid.\n\nDe gewone invoermeting voegt geen antwoordvertraging toe. Daarna worden\nselectie/bewaren/verwerpen afzonderlijk met vastgehouden echte antwoorden getest.\nAlle tijden gelden voor deze eigen virtuele X11-proef, niet fysieke scherm-FPS.\nOFFICE_TEST_JOURNAAL=1 kiest de echte schema-3-route; standaard schema 2.\n"
+    },
+    {
+      "naam": "kandidaat",
+      "geslaagd": true,
+      "programma_sha256": "5367e6eac0ab671919b5ef9ad78f58edf056dd9dd4863c022918615afbb18927",
+      "grens": "Eigen bron: vergelijking van observatiekosten bij invoer en rendergereedheid.\n\nDe gewone invoermeting voegt geen antwoordvertraging toe. Daarna worden\nselectie/bewaren/verwerpen afzonderlijk met vastgehouden echte antwoorden getest.\nAlle tijden gelden voor deze eigen virtuele X11-proef, niet fysieke scherm-FPS.\nOFFICE_TEST_JOURNAAL=1 kiest de echte schema-3-route; standaard schema 2.\n"
+    },
+    {
+      "naam": "slepen",
+      "geslaagd": true,
+      "programma_sha256": "5367e6eac0ab671919b5ef9ad78f58edf056dd9dd4863c022918615afbb18927",
+      "grens": "Echte tabelrand slepen, Undo/Redo en DOCX bewaren/heropenen in een eigen profiel."
+    },
+    {
+      "naam": "tabel-bronwissel",
+      "geslaagd": true,
+      "programma_sha256": "5367e6eac0ab671919b5ef9ad78f58edf056dd9dd4863c022918615afbb18927",
+      "grens": "Eigen rijke bron: lange fysieke invoer, rendergereedheid en gegevensbehoud.\n\nDe gewone invoermeting voegt geen antwoordvertraging toe. Daarna worden\nselectie/bewaren/verwerpen afzonderlijk met vastgehouden echte antwoorden getest.\nAlle tijden gelden voor deze eigen virtuele X11-proef, niet fysieke scherm-FPS.\nOFFICE_TEST_JOURNAAL=1 kiest de echte schema-3-route; standaard schema 2.\n"
+    },
+    {
+      "naam": "slepen-controle",
+      "geslaagd": true,
+      "programma_sha256": "318267b1ecfcfc19961fc8f5bc13ed1d552ddb7df85fe42bf5c9e8a957184f4b",
+      "grens": "Echte tabelrand slepen, Undo/Redo en DOCX bewaren/heropenen in een eigen profiel."
+    }
+  ],
+  "functioneel": {
+    "opstelling": "Vijf opeenvolgende eigen native scenario’s na de build; beide sleepproeven bewaren/sluiten en starten een nieuw eigen proces voor heropening. Twee voorafgaande profielrondes apart. Eigen Xvfb/XDG/dbus en bronkopieën; geen gebruikersprofiel of geïnstalleerde koppeling/release gewijzigd.",
+    "selectie": "Controle en kandidaat fysiek typen/selecteren/vervangen, Return/ALINEA, vet en bronexact Undo/Redo/Undo met volledige geometrie-gates, Save. Onafhankelijk body+mnop,128 tabellen en styles/settings exact.28 verificatierenderstanden exact, naast28 van de voorafgaande profielrondes.",
+    "golflijnen": "Dezelfde drie uiteindelijke golflijnrechthoeken bij controle en kandidaat; sleutels/posities/afmetingen exact.",
+    "cel_en_bronwissel": "Nieuwe binary: uitsluitend cel tabel9/rij2/kolom1 verandert met CEL, overige127 tabellen/cellen/structuur exact. Caret via echte SDK/Yrs-locatie, fysieke tekstinvoer; geen fysieke celklik. A→B→A en gewone Save; alleen de reeds aangetoonde2 administratieve _originalRunBoundaries-verschillen uitgezonderd van semantische heropeningscontrole. Drie rendervergelijkingen exact.",
+    "kolomslepen": {
+      "geslaagd": true,
+      "bron_grids": [
+        [
+          624,
+          9014
+        ]
+      ],
+      "opgeslagen_grids": [
+        [
+          907,
+          8731
+        ]
+      ],
+      "totaal_breedte_behouden": true,
+      "alle_celbreedtes_exact": true,
+      "document_xml_canoniek_exact_oude_normale_binary": true,
+      "niet_tabelinhoud_en_alle_alinea_opmaak_exact": true,
+      "vaste_indeling_en_totale_absoluutbreedte_bevestigd": true,
+      "meer_dan_alleen_breedtes": "Ook auto→dxa, vaste indeling en expliciet shd/clear; dezelfde opgeslagen XML bij oude normale binary. Ruwe verschillen en afgekeurde breedtes-only-aanname bewaard.",
+      "styles_settings_byteexact": true,
+      "geen_pakketdelen_toegevoegd_of_verwijderd": true,
+      "gewijzigde_pakketdelen": [
+        "docProps/core.xml",
+        "docProps/app.xml",
+        "word/document.xml"
+      ],
+      "alle_overige_pakketdelen_byteexact": true,
+      "greep_links": {
+        "voor": 427.5,
+        "na": 446.359375,
+        "undo_redo_binnen_een_pixel": true
+      }
+    },
+    "xml_nacontrole": "De eerste aanname dat alleen gridCol/tcW-waarden veranderen was onjuist en is afgekeurd. De bestaande setter kiest ook vaste indeling en absolute totale breedte; export expliciteert shd/clear. Exact dezelfde canonieke document-XML bij oude normale binary. Ruwe XML-verschillen, eerste afkeuring en afzonderlijke controle behouden; geen onbekende verschillen weggefilterd. Geen algehele tabel-/exportgebiedacceptatie."
+  },
+  "meting": {
+    "vergelijking": {
+      "controle": {
+        "programma_sha256": "318267b1ecfcfc19961fc8f5bc13ed1d552ddb7df85fe42bf5c9e8a957184f4b",
+        "cache": {
+          "herkende_bronnen": 0,
+          "kaartlezingen": 0,
+          "hergebruik": 0
+        },
+        "positie_methodeprofiel": {
+          "hasStory": {
+            "aantal": 119108,
+            "totaal_ms": 170.9999999999709,
+            "max_ms": 1.000000000003638
+          },
+          "version": {
+            "aantal": 375,
+            "totaal_ms": 4.999999999996362,
+            "max_ms": 1
+          },
+          "displayPositionToYrsLoc": {
+            "aantal": 5204,
+            "totaal_ms": 44,
+            "max_ms": 1.000000000003638
+          },
+          "selectionContext": {
+            "aantal": 65,
+            "totaal_ms": 6.999999999996362,
+            "max_ms": 1.000000000003638
+          }
+        },
+        "keyup_tot_twee_rAF_ms": [
+          1058,
+          564,
+          631,
+          593
+        ],
+        "poll_ms": [
+          7,
+          6,
+          8.999999999996362,
+          8.999999999992724
+        ],
+        "golflijnen": [
+          {
+            "sleutel": "591CA43E:62:0",
+            "left": 688.678,
+            "top": 67695.043,
+            "width": 83.115,
+            "height": 3
+          },
+          {
+            "sleutel": "2671FBB5:62:0",
+            "left": 688.678,
+            "top": 68153.7,
+            "width": 83.115,
+            "height": 3
+          },
+          {
+            "sleutel": "60638A83:62:0",
+            "left": 688.678,
+            "top": 68767.043,
+            "width": 64.688,
+            "height": 3
+          }
+        ]
+      },
+      "kandidaat": {
+        "programma_sha256": "5367e6eac0ab671919b5ef9ad78f58edf056dd9dd4863c022918615afbb18927",
+        "cache": {
+          "herkende_bronnen": 17,
+          "kaartlezingen": 83,
+          "hergebruik": 83
+        },
+        "positie_methodeprofiel": {
+          "version": {
+            "aantal": 525,
+            "totaal_ms": 8,
+            "max_ms": 1.000000000003638
+          },
+          "hasStory": {
+            "aantal": 31183,
+            "totaal_ms": 47.999999999974534,
+            "max_ms": 1.000000000003638
+          },
+          "displayPositionToYrsLoc": {
+            "aantal": 580,
+            "totaal_ms": 30.999999999989086,
+            "max_ms": 1.000000000003638
+          },
+          "selectionContext": {
+            "aantal": 65,
+            "totaal_ms": 8.999999999996362,
+            "max_ms": 1.000000000003638
+          }
+        },
+        "keyup_tot_twee_rAF_ms": [
+          1070.9999999999964,
+          508,
+          567,
+          497
+        ],
+        "poll_ms": [
+          4.999999999996362,
+          3.999999999996362,
+          6.000000000007276,
+          6
+        ],
+        "golflijnen": [
+          {
+            "sleutel": "591CA43E:62:0",
+            "left": 688.678,
+            "top": 67695.043,
+            "width": 83.115,
+            "height": 3
+          },
+          {
+            "sleutel": "2671FBB5:62:0",
+            "left": 688.678,
+            "top": 68153.7,
+            "width": 83.115,
+            "height": 3
+          },
+          {
+            "sleutel": "60638A83:62:0",
+            "left": 688.678,
+            "top": 68767.043,
+            "width": 64.688,
+            "height": 3
+          }
+        ]
+      }
+    },
+    "duiding": "83 echte cachehits op de nieuwe normale binary. hasStory119108→31183 aanroepen, circa171→48ms binnen de meetwrapper. Laatste3 keyup-tot-renderlijst-plus2rAF-metingen564/631/593 tegenover508/567/497ms; eerste1058/1071ms. Eén opeenvolgende vergelijking, meetwrappers kunnen uitvoering beïnvloeden. Geen algemene causale snelheids- of fysieke paint/FPS-acceptatie. Ernstige Writer-lag blijft open.",
+    "herstel": "Normale frontend mist de oude herstelmarker; geen herstelvrije-invoeracceptatie."
+  },
+  "visueel": {
+    "bekeken": [
+      "slepen/na-slepen.png",
+      "slepen/heropend.png",
+      "kandidaat/golflijnen.png"
+    ],
+    "grens": "Kolomtekst/grids na slepen en heropening zichtbaar gelijk; drie golflijnen en gewijzigde slottekst zichtbaar. Alleen opgenomen pagina’s/gemeenschappelijk opgebouwde tekstpagina’s inclusief documenteinde, geen volledige65pagina-/border-/media-/selectieoverlay-/pixelacceptatie."
+  },
+  "behoud": {
+    "bestaande_desktop_ELFs_sha_exact": 76,
+    "oudere_onderzoeksbinaries_sha_exact": 5,
+    "standaarddist_byte_mode_mtime_exact": 529,
+    "actieve_vendor_wasm_exact": true,
+    "productbron_gewijzigd": [
+      "src/tekst/liniaal/geometrie.ts",
+      "src/tekst/liniaal/tabelbeelden-cache.test.ts"
+    ],
+    "nieuwe_binary_bewaard": 1,
+    "totaal_referenties": 77
+  },
+  "niet_gecontroleerd": [
+    "Nieuwe journaalfeaturevariant/schema3, andere platforms/edities/installers/hosted/CI.",
+    "Fysiek rijhoogte slepen, alle sleepmodi/zoom-/complexe geneste tabelgevallen, alle verborgen/gelezen weergaven native.",
+    "IME, grote plakacties, langelevensduur/geheugen en algemene Writer-stabiliteit.",
+    "Geen issue/migratiegebied gesloten, geïnstalleerde startkoppeling niet veranderd."
+  ],
+  "volgende_stap": "Resterende async-/hoofdthreadwachttijd rond hash/fontverzoek/sync/antwoordpublicatie verder uitsplitsen met lichte meetgrens. Stijlen/getDocument-route blijft een afzonderlijk onderzoekspunt. Overige issues/Rustgebieden daarna, Database laatst.",
+  "archief": {
+    "bestand": "2026-11-29-writer-tabelbeeld-hergebruik.tar.gz",
+    "sha256": "b04c2eddd6438b2817d1a985ab46c37a6b819621a62a0408418a0cf8e519d60e",
+    "bestanden": 156,
+    "manifest_sha256": "cb2cfc666d4b3c2d0862eeb9349264ba3c2b17c79f8d506574a49a22136f4311",
+    "teruggelezen_en_alle_bestandshashes_exact": true,
+    "uitgesloten": "ELF/Wasm-binaries, buildtargets en volledige dist; relevante JS, hashes, bron en bouwlogs wel opgenomen."
+  }
+}
