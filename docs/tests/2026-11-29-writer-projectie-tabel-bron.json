@@ -1,0 +1,779 @@
+{
+  "datum": "2026-11-29",
+  "basis_commit": "699add36722c8f9728cc9553af91ab334f08f198",
+  "status": "Tabelcel en bronwissel functioneel onderzocht; meetopstelling met dubbele module-identiteit gecorrigeerd; vijf definitieve native rondes groen. Geen productpatch of volledige Writer-acceptatie.",
+  "methode": [
+    "Alle processen achtereenvolgens in eigen Xvfb/XDG/dbus/profielen, bestaande private Linux Tauri/WebKit-binary 2026.45.52 en uitsluitend eigen bronkopieën. Vijftien processen: vijf definitief groen, tien afgekeurd tijdens uitwerken van de proefopstelling. Geen gebruikersdocument of andere schrijver geraakt. Alle afkeuringen met scripts/logs/uitvoer bewaard.",
+    "Bron A: vaste 128-tabellenbron, vier fysieke toetsen mnop en werkelijke gewone Save. Cel via echte editor-API/Yrs-locatie geselecteerd, dus geen fysieke muisklik voor de caretpositie; daarna fysieke invoer CEL. Volledige verhaalstructuur bewaakt: alleen de gekozen cel verandert. De daadwerkelijke Rust-aanvragen richten zich op body:t9:r2c1. Werkelijke Save, sluiten zonder verwerpen, bron B openen via native bestandsroute.",
+    "Bron B: eigen kleine DOCX met één bodyverhaal, gemaakt uit dezelfde pakketbasis. Geen tabellen of A-tekst in de sessie. Fysiek NIEUW toevoegen en bewaren, sluiten, bron A heropenen. De twee bewaarde bestanden blijven bytegelijk aan hun eigen opslagkopie bij terugkeer. Drie echte docx-workers per geslaagde ronde, geen oude antwoorden/broninhoud in de andere sessie bevestigd.",
+    "Definitieve cohorten: twee controles met oorspronkelijke worker; één controle en twee kandidaten schema 2/3 met de volledige worker als enkelvoudige module. De kandidaat behoudt de eerder onderzochte conditie: alleen bij precies één renderInput wordt de kopie leeg. Twee renderInputs bij de celbewerking blijven via de oorspronkelijke route lopen; dit is dus bewijs van veilige terugval voor deze cel, geen bewijs om celprojecties ook over te slaan.",
+    "Enkelvoudige modules uit exact gepinde oorspronkelijke worker gebundeld met esbuild, nul waarschuwingen en geen resterende statische/dynamische importexpressies. Eigen constructor telt precies drie workers en wordt na afloop hersteld; hoofdthreadwaarnemers eveneens. De grote modulebron in kleine inspectieopdrachten overgedragen. Geen nieuwe native binary of standaarddistwijziging."
+  ],
+  "belangrijkste_correcties": [
+    "Eerste proef vroeg na Ctrl+W nog api().flushPendingInput() op een al gesloten editor; terecht afgekeurd en de sluitstap apart behandeld.",
+    "Tweede proef eiste rauwe verhaal-JSON-gelijkheid na heropening. Aparte echte SDK-heropening toont exact twee verschillen, beide uitsluitend _originalRunBoundaries/text voor de bewerkte body-/celparagraaf. Dit veld beschrijft de bron-XML-rungrenzen en wordt bij herimport bijgewerkt. Definitieve controle sorteert objectkeys en sluit alleen _originalRunBoundaries uit; onafhankelijke vergelijking eist vervolgens precies die twee rauwe afwijkingen en alle overige inhoud/opmaak exact. Geen algemene normalisatie van opmaak of andere oorspronkelijke velden.",
+    "Vijf verplaatste meer-module-Blobvarianten geven na gewone Save bij een latere buildPages een fout Document worker is not initialized, ook zonder optimalisatie of interne meetwrappers. Twee oorspronkelijke workers zijn foutvrij. Alle drie dynamische modules verwijzen terug naar de oorspronkelijke worker, die zelf onmessage installeert: verplaatsen naar een andere module-URL kan dezelfde worker nogmaals evalueren en de berichtafhandeling vervangen. De bronstructuur, verdwenen extra meetvelden in het late foutantwoord en gecontroleerde varianten ondersteunen deze verklaring. Geen productbug uit deze proefopstellingsfout afgeleid.",
+    "Drie eerste overdrachten van de enkelvoudige module verbreken de inspectieverbinding vóór workerproef/inhoudsbewerking. Geen exacte transportlimiet vastgesteld. De herhaling draagt dezelfde bron in stukken van 24000 base64tekens over en slaagt in drie processen.",
+    "Alle vijf definitieve rondes zijn foutvrij. De foutgevende meer-modulevarianten behouden ook de geëxporteerde inhoud en semantische bronwisseling, maar tellen nadrukkelijk niet als geslaagde stabiliteitsproeven."
+  ],
+  "resultaten": {
+    "rondes": {
+      "v4-native-controle": {
+        "geslaagd": true,
+        "tabel_doel": {
+          "story": "body:t9:r2c1",
+          "paraId": "62A4EE26",
+          "tekst": "Denk vooruit  Kies materialen die lang meegaan en opnieuw bruikbaar zijn.",
+          "verhalen": 769,
+          "opties": 128
+        },
+        "gewijzigde_tabel": 9,
+        "andere_127_tabellen_exact": true,
+        "overige_cellen_en_tabelstructuur_exact": true,
+        "body_exact": true,
+        "styles_settings_exact": true,
+        "bron_b_exact": true,
+        "A_B_bestanden_na_heropenen_ongewijzigd": true,
+        "heropen_semantiek_exact": true,
+        "heropen_raw_verschillen": [
+          {
+            "pad": "/body/1923/properties/_originalRunBoundaries/0/text",
+            "voor": "VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes.",
+            "na": "VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes.mnop"
+          },
+          {
+            "pad": "/body:t9:r2c1/2/properties/_originalRunBoundaries/2/text",
+            "voor": "Kies materialen die lang meegaan en opnieuw bruikbaar zijn.",
+            "na": "Kies materialen die lang meegaan en opnieuw bruikbaar zijn.CEL"
+          }
+        ],
+        "worker_starts": 3,
+        "sync_renderInput_aantallen": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bestanden_sha256": {
+          "gewone-opslag.docx": "7d9ee2cb2db920757f949e8d93022db2099a60037df55f57c490ed6497fccf63",
+          "tabel-opslag.docx": "15ce87ab1011d7f1214a09484111401c09ddb9efbfeccdf82869681bdd8d2a5b",
+          "bron-b-opslag.docx": "058b142f06cc2e6d8fe60af692b8690b447de51d38666255e26a936c3fed1c1b"
+        }
+      },
+      "v4-native-herhaling": {
+        "geslaagd": true,
+        "tabel_doel": {
+          "story": "body:t9:r2c1",
+          "paraId": "62A4EE26",
+          "tekst": "Denk vooruit  Kies materialen die lang meegaan en opnieuw bruikbaar zijn.",
+          "verhalen": 769,
+          "opties": 128
+        },
+        "gewijzigde_tabel": 9,
+        "andere_127_tabellen_exact": true,
+        "overige_cellen_en_tabelstructuur_exact": true,
+        "body_exact": true,
+        "styles_settings_exact": true,
+        "bron_b_exact": true,
+        "A_B_bestanden_na_heropenen_ongewijzigd": true,
+        "heropen_semantiek_exact": true,
+        "heropen_raw_verschillen": [
+          {
+            "pad": "/body/1923/properties/_originalRunBoundaries/0/text",
+            "voor": "VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes.",
+            "na": "VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes.mnop"
+          },
+          {
+            "pad": "/body:t9:r2c1/2/properties/_originalRunBoundaries/2/text",
+            "voor": "Kies materialen die lang meegaan en opnieuw bruikbaar zijn.",
+            "na": "Kies materialen die lang meegaan en opnieuw bruikbaar zijn.CEL"
+          }
+        ],
+        "worker_starts": 3,
+        "sync_renderInput_aantallen": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bestanden_sha256": {
+          "gewone-opslag.docx": "2034ad8d4457b5010f44b44708e7e72cd172bb6fadd8f7a704a9148f4f2c4378",
+          "tabel-opslag.docx": "279492b6efaa4480303f673ef38a4503ebc3f43168bce69ee7299ce920d39d3b",
+          "bron-b-opslag.docx": "62f2829695ea8f2a00a44a2a5851605860a2cccdaec8e78d6a5e7b88953fac1b"
+        }
+      },
+      "v8-controle": {
+        "geslaagd": true,
+        "tabel_doel": {
+          "story": "body:t9:r2c1",
+          "paraId": "62A4EE26",
+          "tekst": "Denk vooruit  Kies materialen die lang meegaan en opnieuw bruikbaar zijn.",
+          "verhalen": 769,
+          "opties": 128
+        },
+        "gewijzigde_tabel": 9,
+        "andere_127_tabellen_exact": true,
+        "overige_cellen_en_tabelstructuur_exact": true,
+        "body_exact": true,
+        "styles_settings_exact": true,
+        "bron_b_exact": true,
+        "A_B_bestanden_na_heropenen_ongewijzigd": true,
+        "heropen_semantiek_exact": true,
+        "heropen_raw_verschillen": [
+          {
+            "pad": "/body/1923/properties/_originalRunBoundaries/0/text",
+            "voor": "VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes.",
+            "na": "VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes.mnop"
+          },
+          {
+            "pad": "/body:t9:r2c1/2/properties/_originalRunBoundaries/2/text",
+            "voor": "Kies materialen die lang meegaan en opnieuw bruikbaar zijn.",
+            "na": "Kies materialen die lang meegaan en opnieuw bruikbaar zijn.CEL"
+          }
+        ],
+        "worker_starts": 3,
+        "sync_renderInput_aantallen": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bestanden_sha256": {
+          "gewone-opslag.docx": "c7de9d20a9f4e122f4615c74a336bd0a89cb4717f9a478e7fa46e708d66e6c22",
+          "tabel-opslag.docx": "97055b0d4ee2f89e3a870e69bf7e763292762ff12cbab01ca4145be902dfba4c",
+          "bron-b-opslag.docx": "4c756b22dff3dd4a18e615936b3fc388b76a25b4f6e13f841de6470922d6aa60"
+        }
+      },
+      "v8-kandidaat-schema2": {
+        "geslaagd": true,
+        "tabel_doel": {
+          "story": "body:t9:r2c1",
+          "paraId": "62A4EE26",
+          "tekst": "Denk vooruit  Kies materialen die lang meegaan en opnieuw bruikbaar zijn.",
+          "verhalen": 769,
+          "opties": 128
+        },
+        "gewijzigde_tabel": 9,
+        "andere_127_tabellen_exact": true,
+        "overige_cellen_en_tabelstructuur_exact": true,
+        "body_exact": true,
+        "styles_settings_exact": true,
+        "bron_b_exact": true,
+        "A_B_bestanden_na_heropenen_ongewijzigd": true,
+        "heropen_semantiek_exact": true,
+        "heropen_raw_verschillen": [
+          {
+            "pad": "/body/1923/properties/_originalRunBoundaries/0/text",
+            "voor": "VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes.",
+            "na": "VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes.mnop"
+          },
+          {
+            "pad": "/body:t9:r2c1/2/properties/_originalRunBoundaries/2/text",
+            "voor": "Kies materialen die lang meegaan en opnieuw bruikbaar zijn.",
+            "na": "Kies materialen die lang meegaan en opnieuw bruikbaar zijn.CEL"
+          }
+        ],
+        "worker_starts": 3,
+        "sync_renderInput_aantallen": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bestanden_sha256": {
+          "gewone-opslag.docx": "e7b60f919dffe2e80422de9436193398a5c825d4048d07cd6c133cfe8b35367d",
+          "tabel-opslag.docx": "8c1a00d9bd39419cebee45228a679cba7996c512dce539f6c356185a91c93339",
+          "bron-b-opslag.docx": "288905e7c00bb17e6b5c241cffae30e76af668908205e71f4f6ee1f772704237"
+        }
+      },
+      "v8-kandidaat-schema3": {
+        "geslaagd": true,
+        "tabel_doel": {
+          "story": "body:t9:r2c1",
+          "paraId": "62A4EE26",
+          "tekst": "Denk vooruit  Kies materialen die lang meegaan en opnieuw bruikbaar zijn.",
+          "verhalen": 769,
+          "opties": 128
+        },
+        "gewijzigde_tabel": 9,
+        "andere_127_tabellen_exact": true,
+        "overige_cellen_en_tabelstructuur_exact": true,
+        "body_exact": true,
+        "styles_settings_exact": true,
+        "bron_b_exact": true,
+        "A_B_bestanden_na_heropenen_ongewijzigd": true,
+        "heropen_semantiek_exact": true,
+        "heropen_raw_verschillen": [
+          {
+            "pad": "/body/1923/properties/_originalRunBoundaries/0/text",
+            "voor": "VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes.",
+            "na": "VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes.mnop"
+          },
+          {
+            "pad": "/body:t9:r2c1/2/properties/_originalRunBoundaries/2/text",
+            "voor": "Kies materialen die lang meegaan en opnieuw bruikbaar zijn.",
+            "na": "Kies materialen die lang meegaan en opnieuw bruikbaar zijn.CEL"
+          }
+        ],
+        "worker_starts": 3,
+        "sync_renderInput_aantallen": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bestanden_sha256": {
+          "gewone-opslag.docx": "63fa5fad5a5eef8d030282393f3bdc531fea2629414668d09c01477da6c6768b",
+          "tabel-opslag.docx": "c3aaf8060a3f53874dfbcd0006b5803450e4ec0fc56d76daa5b2cc3116039283",
+          "bron-b-opslag.docx": "0a7a7186556784f1c2d01a5561bca7b39707cdedabd14533c2797c3bc7fbf177"
+        }
+      }
+    },
+    "rendervergelijking": {
+      "v4-native-controle": {
+        "tabel_render": {
+          "controle_paginas": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "proef_paginas": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "vergeleken": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "afwijkend": [],
+          "exact": true
+        },
+        "bron_b_render": {
+          "controle_paginas": [
+            0
+          ],
+          "proef_paginas": [
+            0
+          ],
+          "vergeleken": [
+            0
+          ],
+          "afwijkend": [],
+          "exact": true
+        },
+        "heropen_render": {
+          "controle_paginas": [
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "proef_paginas": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "vergeleken": [
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "afwijkend": [],
+          "exact": true
+        }
+      },
+      "v4-native-herhaling": {
+        "tabel_render": {
+          "controle_paginas": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "proef_paginas": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "vergeleken": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "afwijkend": [],
+          "exact": true
+        },
+        "bron_b_render": {
+          "controle_paginas": [
+            0
+          ],
+          "proef_paginas": [
+            0
+          ],
+          "vergeleken": [
+            0
+          ],
+          "afwijkend": [],
+          "exact": true
+        },
+        "heropen_render": {
+          "controle_paginas": [
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "proef_paginas": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "vergeleken": [
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "afwijkend": [],
+          "exact": true
+        }
+      },
+      "v8-kandidaat-schema2": {
+        "tabel_render": {
+          "controle_paginas": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "proef_paginas": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "vergeleken": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "afwijkend": [],
+          "exact": true
+        },
+        "bron_b_render": {
+          "controle_paginas": [
+            0
+          ],
+          "proef_paginas": [
+            0
+          ],
+          "vergeleken": [
+            0
+          ],
+          "afwijkend": [],
+          "exact": true
+        },
+        "heropen_render": {
+          "controle_paginas": [
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "proef_paginas": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "vergeleken": [
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "afwijkend": [],
+          "exact": true
+        }
+      },
+      "v8-kandidaat-schema3": {
+        "tabel_render": {
+          "controle_paginas": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "proef_paginas": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "vergeleken": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "afwijkend": [],
+          "exact": true
+        },
+        "bron_b_render": {
+          "controle_paginas": [
+            0
+          ],
+          "proef_paginas": [
+            0
+          ],
+          "vergeleken": [
+            0
+          ],
+          "afwijkend": [],
+          "exact": true
+        },
+        "heropen_render": {
+          "controle_paginas": [
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "proef_paginas": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "vergeleken": [
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "afwijkend": [],
+          "exact": true
+        }
+      }
+    }
+  },
+  "rondematrix": {
+    "controle-schema2": {
+      "geslaagd": false,
+      "fout": "RuntimeError(\"TypeError: null is not an object (evaluating 'api().flushPendingInput')\")",
+      "consolefouten": [
+        "[CanvasRenderer] Building display pages failed; falling back to the main-thread engine"
+      ],
+      "bronwissel_semantisch_exact": false
+    },
+    "v2-controle-schema2": {
+      "geslaagd": false,
+      "fout": "RuntimeError('Error: Eerste bron niet exact heropend')",
+      "consolefouten": [
+        "[CanvasRenderer] Building display pages failed; falling back to the main-thread engine"
+      ],
+      "bronwissel_semantisch_exact": false
+    },
+    "v3-controle-schema2": {
+      "geslaagd": false,
+      "fout": "AssertionError()",
+      "consolefouten": [
+        "[CanvasRenderer] Building display pages failed; falling back to the main-thread engine"
+      ],
+      "bronwissel_semantisch_exact": true
+    },
+    "v4-kandidaat-schema2": {
+      "geslaagd": false,
+      "fout": "AssertionError()",
+      "consolefouten": [
+        "[CanvasRenderer] Building display pages failed; falling back to the main-thread engine"
+      ],
+      "bronwissel_semantisch_exact": true
+    },
+    "v4-native-controle": {
+      "geslaagd": true,
+      "fout": null,
+      "consolefouten": [],
+      "bronwissel_semantisch_exact": true
+    },
+    "v4-native-herhaling": {
+      "geslaagd": true,
+      "fout": null,
+      "consolefouten": [],
+      "bronwissel_semantisch_exact": true
+    },
+    "v6-blob-controle": {
+      "geslaagd": false,
+      "fout": "AssertionError()",
+      "consolefouten": [
+        "[CanvasRenderer] Building display pages failed; falling back to the main-thread engine"
+      ],
+      "bronwissel_semantisch_exact": true
+    },
+    "v6-minimaal-schema2": {
+      "geslaagd": false,
+      "fout": "AssertionError()",
+      "consolefouten": [
+        "[CanvasRenderer] Building display pages failed; falling back to the main-thread engine"
+      ],
+      "bronwissel_semantisch_exact": true
+    },
+    "v6-minimaal-schema3": {
+      "geslaagd": false,
+      "fout": "AssertionError()",
+      "consolefouten": [
+        "[CanvasRenderer] Building display pages failed; falling back to the main-thread engine"
+      ],
+      "bronwissel_semantisch_exact": true
+    },
+    "v7-controle": {
+      "geslaagd": false,
+      "fout": "ConnectionClosedError(None, None, None)",
+      "consolefouten": [],
+      "bronwissel_semantisch_exact": false
+    },
+    "v7-kandidaat-schema2": {
+      "geslaagd": false,
+      "fout": "ConnectionClosedError(None, None, None)",
+      "consolefouten": [],
+      "bronwissel_semantisch_exact": false
+    },
+    "v7-kandidaat-schema3": {
+      "geslaagd": false,
+      "fout": "ConnectionClosedError(None, None, None)",
+      "consolefouten": [],
+      "bronwissel_semantisch_exact": false
+    },
+    "v8-controle": {
+      "geslaagd": true,
+      "fout": null,
+      "consolefouten": [],
+      "bronwissel_semantisch_exact": true
+    },
+    "v8-kandidaat-schema2": {
+      "geslaagd": true,
+      "fout": null,
+      "consolefouten": [],
+      "bronwissel_semantisch_exact": true
+    },
+    "v8-kandidaat-schema3": {
+      "geslaagd": true,
+      "fout": null,
+      "consolefouten": [],
+      "bronwissel_semantisch_exact": true
+    }
+  },
+  "pakketten": "Per geslaagde ronde drie echte opslagbestanden onafhankelijk gecontroleerd: gewone A met bodytekst plus mnop en alle oorspronkelijke tabellen, daarna precies tabel 9/cel rij 2 kolom 1 met CEL, daarna B met Tweede eigen bron. NIEUW en nul tabellen. Andere 127 tabellen en alle overige cellen/structuur in de gewijzigde tabel exact. Body buiten de cel en styles.xml/settings.xml exact. Geen onbedoelde bestandswijziging bij heropenen.",
+  "renderdekking": "Twaalf vergelijkingen met de enkelvoudige controle: beide oorspronkelijke controles en kandidaten schema 2/3, elk celbeeld/B/heropende A. Alle opgenomen tekst-/glyphgeometrie exact op gemeenschappelijk opgebouwde pagina’s: A-cel indices 3–8, B index 0, heropende A indices 60–64. Geen volledige 65-pagina-, border-/afbeelding-/selectieoverlay-/pixelacceptatie.",
+  "visueel": {
+    "bekeken": [
+      "v8-kandidaat-schema2/tabelcel.png",
+      "v8-kandidaat-schema2/tweede-bron.png",
+      "v8-kandidaat-schema2/heropend.png"
+    ],
+    "bevinding": "CEL zichtbaar in gekozen cel, bron B toont eigen tekst en één pagina, teruggekeerde A toont weer de eigen naam/rijke pagina’s. Originele vensteropnamen bewaard.",
+    "grenzen": [
+      "Op B blijft het linttabblad Table Design zichtbaar terwijl de sessie geen tabellen bevat. Oorzaak/contextactualisering niet onderzocht; geen volledige lintcontext-acceptatie.",
+      "Na terugkeer naar A valt de laatste regel op de opname onder de viewport. De renderlijst bevat mnop en is vergeleken; geen visuele caret-/scroll-/documenteindeacceptatie uit deze opname."
+    ]
+  },
+  "modulegraaf": {
+    "worker": "chunk-Q7OC7M5Q-BMG1ST4Z.js",
+    "opnieuw_registratie_onmessage": 1,
+    "dynamische_modules": {
+      "./chunk-XUXC3ZKS-XFtLt0w4.js": {
+        "terugverwijzing_naar_worker": true,
+        "imports": [
+          "./chunk-Q7OC7M5Q-BMG1ST4Z.js"
+        ]
+      },
+      "./chunk-YEDZERHF-BibMqgU-.js": {
+        "terugverwijzing_naar_worker": true,
+        "imports": [
+          "./chunk-Q7OC7M5Q-BMG1ST4Z.js",
+          "./chunk-Q7OC7M5Q-BMG1ST4Z.js"
+        ]
+      },
+      "./chunk-YTGFUEEE-DDH-jqGZ.js": {
+        "terugverwijzing_naar_worker": true,
+        "imports": [
+          "./chunk-YEDZERHF-BibMqgU-.js",
+          "./chunk-Q7OC7M5Q-BMG1ST4Z.js"
+        ]
+      }
+    }
+  },
+  "bundeling": {
+    "controle": {
+      "pad": ".local/integratiecontrole/projectie-tabel-bron/worker-eenmodule-controle.js",
+      "sha256": "4f2a27600aa620c24a6c7462d8b4cefe38fa43cf3a631c81ce285ed87d6ffdcb",
+      "bytes": 963984,
+      "waarschuwingen": [],
+      "dynamische_import_expressies": 0,
+      "statische_importregels": 0
+    },
+    "kandidaat": {
+      "pad": ".local/integratiecontrole/projectie-tabel-bron/worker-eenmodule-kandidaat.js",
+      "sha256": "26588cd039380f820be87f119bc36b54fbca4ad0836f2925f2ff4750791a85d1",
+      "bytes": 964181,
+      "waarschuwingen": [],
+      "dynamische_import_expressies": 0,
+      "statische_importregels": 0
+    },
+    "bron_sha256": "3cd87465e6906e3f1ff56ec43c56764f1771f2d2bbbfd1f64be99d740d696aa9",
+    "esbuild_versie": "0.28.2"
+  },
+  "SDK_heropening": {
+    "rauwe_verschillen": 2,
+    "semantisch_gelijk": true,
+    "verschillen": [
+      {
+        "pad": "/body/1923/properties/_originalRunBoundaries/0/text",
+        "voor": "VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes.",
+        "na": "VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes.mnop"
+      },
+      {
+        "pad": "/body:t9:r2c1/2/properties/_originalRunBoundaries/2/text",
+        "voor": "Kies materialen die lang meegaan en opnieuw bruikbaar zijn.",
+        "na": "Kies materialen die lang meegaan en opnieuw bruikbaar zijn.CEL"
+      }
+    ]
+  },
+  "behoud": {
+    "bestaande_desktop_ELFs_sha_exact": 73,
+    "oudere_onderzoeksbinaries_sha_exact": 5,
+    "standaarddist_byte_mode_mtime_exact": 529,
+    "actieve_vendor_wasm_exact": true,
+    "productbron_ongewijzigd": true
+  },
+  "bronpinnen": {
+    ".local/integratiecontrole/invoer-berichtwachttijd/meting.js": "2046072beeed91292d3b647cae76efcc6404ae957c0c39f0f8347d86ddab8009",
+    ".local/integratiecontrole/invoer-berichtwachttijd/werkermeting-binnen.js": "51d2c3dd55c67206344214ebf7a609e0f8f8c5d12c53bc4da8a8c4a39cde1883",
+    ".local/integratiecontrole/invoer-berichtwachttijd/werker-injectie-zonder-render.js": "239cbe0aec9c158220f5129130a1b54ac31dd07ab3b6e0a6a3b964a6d1e99e4f",
+    ".local/integratiecontrole/invoer-berichtwachttijd/werker-injectie-volledig-v3.js": "e35420d62b201120e6dd19a7a4b625270eed5808afd2fde1574d816d5e765d9b",
+    ".local/integratiecontrole/projectie-selectie/render.js": "4bcb8290b75bc84a2f771aa13fed28524d550aac140025df300c87bd1c9360bd",
+    "scripts/test-writer-lang-native.py": "63c2e910996a8c7f80bc79deebe5190315f66bbc48ff2dfacb57e77df4ba45e0",
+    "scripts/gui/webkit_inspector.py": "91b9140e133162cac2e2c22a3b91884c13c6855f9bd0e7c49f6bebc25e35fe43",
+    ".local/integratiecontrole/herstel-voorrang/dist/assets/chunk-Q7OC7M5Q-BMG1ST4Z.js": "3cd87465e6906e3f1ff56ec43c56764f1771f2d2bbbfd1f64be99d740d696aa9",
+    ".local/integratiecontrole/herstel-voorrang/dist/assets/chunk-XUXC3ZKS-XFtLt0w4.js": "9cee382ab63ad94594b7d39ee188b1d5fe3186b3786bbb7e915638abd4c94ff2",
+    ".local/integratiecontrole/herstel-voorrang/dist/assets/chunk-YEDZERHF-BibMqgU-.js": "63d08c4ddfc2f3b8f13c9d688541d25d023bc2a102c4eb18ee28d75f774e3833",
+    ".local/integratiecontrole/herstel-voorrang/dist/assets/chunk-YTGFUEEE-DDH-jqGZ.js": "93c7eaff52573d53f80425f161f7536ae59f342748bf8a66c3bbea812b806b24"
+  },
+  "binary_sha256": "5cd017622b739a124d4c158b3c4596c4b6aa78969521e9834fbdfa2be0d15db6",
+  "niet_getoetst": [
+    "Geen productcode, native release, koppeling of gebruikersprofiel gewijzigd. Volledige suites, normale frontend en native builds niet opnieuw uitgevoerd voor runtimeonderzoek/documentatie. Andere platforms/edities/installers/hosted/CI niet geaccepteerd.",
+    "Geen algemene toelating voor andere verhalen, kopteksten/noten/opmerkingen, verwijderen/verplaatsen van tabellen, complexe opmaak/media, veel gelijktijdige documenten, langdurig geheugen of alle import-/exportvarianten. Geen nieuwe algemene snelheidsclaim.",
+    "Eerdere selectie/opmaakproeven gebruiken de oude Blobroute: hun gemeten beperkte correcte standen blijven afzonderlijk bewijs, maar vormen geen bewijs van workerlevensduur na dynamisch laden. De enkelvoudige variant is in deze ronde op cel/bronwissel getoetst; nog geen productpromotie of gesloten issue/migratiegebied."
+  ],
+  "volgende_stap": "Ontwerp de smalle body-/sync-optimalisatie in de werkelijke workerbundel met behoud van bootstrap-/andere-verhaalroute en expliciete terugval. Toets de echte bundel met gerichte regressies en native invoer/selectie/opmaak/cellen/bronwissel vóór productpromotie; open lint-/scrollobservaties apart onderzoeken.",
+  "archief": {
+    "pad": "docs/tests/2026-11-29-writer-projectie-tabel-bron.tar.gz",
+    "sha256": "a1bf9a4aebc03481a5b43223cf7d48d41214a66c34e30a9c4f2b8265e4c99d7d",
+    "bestanden": 222,
+    "manifest_teruggelezen": true
+  }
+}
