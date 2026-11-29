@@ -1,0 +1,394 @@
+{
+  "datum": "2026-11-29",
+  "basis_commit": "0b1f2d5c310c61ff7eb66650e046de437c774e71",
+  "onderwerp": "Navigatie zonder bronwijziging herijkt de stijlenvergelijking zonder volledige documentkopie",
+  "productwijziging": {
+    "bestanden": [
+      "src/tekst/stijlen/volgen.ts",
+      "src/tekst/stijlen/volgen.test.ts",
+      "src/tekst/stijlen/volgen-echt.test.ts"
+    ],
+    "werking": "Alleen in dezelfde sessie en bij een bekende gelijke bronversie wordt de stijlsleutel op een selectiepublicatie herijkt. Echte bronwijziging moet eerst de inhoudsvergelijking doorlopen. Gewone invoer met dezelfde stijl bewaart de nieuwe bronversie; echte opmaakverschillen behouden de bestaande vertraagde documentlezing. Ontbrekende/lege/falende versie behoudt de oorspronkelijke route. Alinea/verhaal blijven in de stijlsleutel; herstel-/sessiegrenzen en geplande opmaaklezingen blijven bestaan."
+  },
+  "tests": {
+    "gericht": "14 groen in2 bestanden:12 observertests,2 echte SDK-regressies. Negen tests toegevoegd aan de vijf bestaande.",
+    "echte_sdk": "Rijke128-tabellenbron. Navigatie verandert bronversie/statevector niet; daarop echte tekstinvoer zonder documentlezing. Echte alineastijlwijziging geeft gewijzigde bronversie en wordt bij beide publicatievolgordes wel geprojecteerd. Actuele volledige projectie, catalogus en aantallen gebruikte stijlen vergeleken.",
+    "volledig": "2466 geslaagd,4 overgeslagen;237 bestanden groen,1 overgeslagen.",
+    "verificatie": [
+      {
+        "naam": "gericht-definitief",
+        "code": 0,
+        "seconden": 6.692460644990206,
+        "opdracht": [
+          "/home/aia01/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+          "node_modules/vitest/vitest.mjs",
+          "run",
+          "src/tekst/stijlen/volgen.test.ts",
+          "src/tekst/stijlen/volgen-echt.test.ts"
+        ]
+      },
+      {
+        "naam": "typescript-na-tests",
+        "code": 0,
+        "seconden": 28.938304014969617,
+        "opdracht": [
+          "/home/aia01/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ]
+      },
+      {
+        "naam": "volledig-definitief",
+        "code": 0,
+        "seconden": 109.37745593604632,
+        "opdracht": [
+          "/home/aia01/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+          "node_modules/vitest/vitest.mjs",
+          "run"
+        ]
+      },
+      {
+        "naam": "bundelcontrole",
+        "code": 0,
+        "seconden": 1.2041801388841122,
+        "opdracht": [
+          "/usr/bin/python3",
+          ".local/integratiecontrole/stijlen-navigatie/controle-bundel.py"
+        ]
+      },
+      {
+        "naam": "native-proeven",
+        "code": 0,
+        "seconden": 202.79830694710836,
+        "opdracht": [
+          "/usr/bin/python3",
+          ".local/integratiecontrole/stijlen-navigatie/native-volgorde.py"
+        ]
+      }
+    ],
+    "opbouwfouten": "Eerste mockverwachting miste het opnieuw uitstellen van de bestaande debounce; test aangepast. Eén foutieve lokale testimport gecorrigeerd. Eerste SDK-proef gebruikte materializeDocx als actuele projectie; dat is de geopende basis. Twee tellingasserties terecht afgekeurd, daarna de echte publieke yrsToDocument-projectie gebruikt. Eerste volledige suite gaf twee5s-timeouts bij de rijke nieuwe SDK-tests naast de build. Testgrens30s; definitieve suite na de build volledig groen. Geen asserties verwijderd om een afkeuring te accepteren; alle logs bewaard."
+  },
+  "bouw": {
+    "typescript_frontend": [
+      {
+        "naam": "typescript",
+        "code": 0,
+        "seconden": 95.28521482110955,
+        "opdracht": [
+          "/home/aia01/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ]
+      },
+      {
+        "naam": "frontend",
+        "code": 0,
+        "seconden": 46.60455199284479,
+        "opdracht": [
+          "/home/aia01/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+          "node_modules/vite/bin/vite.js",
+          "build",
+          "--outDir",
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/stijlen-navigatie/dist-normaal"
+        ]
+      }
+    ],
+    "native": {
+      "code": 0,
+      "seconden": 126.13980567688122,
+      "opdracht": [
+        "cargo",
+        "build",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "--release",
+        "--locked",
+        "--offline",
+        "--features",
+        "tauri/custom-protocol"
+      ],
+      "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643"
+    },
+    "bundel": {
+      "hoofd_editor_worker": {
+        "chunk-Q7OC7M5Q-hSWNb2B7.js": {
+          "sha256": "cdbc4e8e33c45204c6a081ff6121dde4c6b6ec7a03fde8b70877fee26a9fee36",
+          "in_ELF_exact": true
+        },
+        "editors-DpMZ9kU_.js": {
+          "sha256": "36cd70306c404c854a5a380534af5dab3c9748b270351137b8d603e70fa91286",
+          "in_ELF_exact": true
+        },
+        "index-DLbw-lZd.js": {
+          "sha256": "dc2674adea673b4e1a2e935ca2a43bb77eb200d72435707d52217cf9c1cfb069",
+          "in_ELF_exact": true
+        }
+      },
+      "geen_nieuwe_cache_of_profielinjectie": true,
+      "vendor_wasm_exact": true
+    },
+    "variant": "Nieuwe eigen normale Linux-release zonder journaalfeature. Hoofd/editor/worker-JS exact via Brotli-cache én ELF gecontroleerd; workerbytegelijk aan de vorige normale versie. Actieve vendor-Wasm exact. Geen nieuwe meetcode ingebed. Geïnstalleerde koppeling/release ongewijzigd."
+  },
+  "native": [
+    {
+      "naam": "controle",
+      "programma_sha256": "5367e6eac0ab671919b5ef9ad78f58edf056dd9dd4863c022918615afbb18927",
+      "geslaagd": true
+    },
+    {
+      "naam": "kandidaat",
+      "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+      "geslaagd": true
+    },
+    {
+      "naam": "tabel-bronwissel",
+      "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+      "geslaagd": true
+    }
+  ],
+  "meting_en_stijlen": {
+    "vergelijking": {
+      "controle": {
+        "programma_sha256": "5367e6eac0ab671919b5ef9ad78f58edf056dd9dd4863c022918615afbb18927",
+        "documentlezingen_tijdens_vier_toetsen": 1,
+        "documentlees_ms": [
+          181.00000000000364
+        ],
+        "sleutels": [
+          {
+            "letter": "m",
+            "keyup_tot_twee_raf_ms": 881.9999999999964,
+            "bronexact": true
+          },
+          {
+            "letter": "n",
+            "keyup_tot_twee_raf_ms": 472,
+            "bronexact": true
+          },
+          {
+            "letter": "o",
+            "keyup_tot_twee_raf_ms": 516,
+            "bronexact": true
+          },
+          {
+            "letter": "p",
+            "keyup_tot_twee_raf_ms": 510,
+            "bronexact": true
+          }
+        ],
+        "callbackprofiel_overgeslagen": 0
+      },
+      "kandidaat": {
+        "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+        "documentlezingen_tijdens_vier_toetsen": 0,
+        "documentlees_ms": [],
+        "sleutels": [
+          {
+            "letter": "m",
+            "keyup_tot_twee_raf_ms": 969,
+            "bronexact": true
+          },
+          {
+            "letter": "n",
+            "keyup_tot_twee_raf_ms": 543.9999999999964,
+            "bronexact": true
+          },
+          {
+            "letter": "o",
+            "keyup_tot_twee_raf_ms": 459,
+            "bronexact": true
+          },
+          {
+            "letter": "p",
+            "keyup_tot_twee_raf_ms": 475,
+            "bronexact": true
+          }
+        ],
+        "callbackprofiel_overgeslagen": 0
+      }
+    },
+    "stijlen": {
+      "voor": {
+        "gebruikt": 2,
+        "versie": "97fb31ec55250f3d-28",
+        "head": {
+          "story": "body",
+          "paraId": "60638A83",
+          "offset": 74
+        }
+      },
+      "toegepast": {
+        "gebruikt": 3,
+        "versie": "97fb31ec55250f3d-30",
+        "context": {
+          "alignment": null,
+          "bold": true,
+          "color": "7D8996",
+          "embedKind": null,
+          "fontFamily": "Carlito",
+          "fontSize": 18,
+          "hasSelection": false,
+          "highlight": null,
+          "inDeletion": false,
+          "inInsertion": false,
+          "inTable": false,
+          "isImage": false,
+          "isMultiParagraph": false,
+          "isSingleEmbed": false,
+          "italic": false,
+          "paraId": "60638A83",
+          "paragraphProperties": {
+            "_originalFormatting": {
+              "spaceBefore": 360,
+              "spacingExplicit": {
+                "before": true
+              }
+            },
+            "_originalRunBoundaries": [
+              {
+                "formatting": {
+                  "color": {
+                    "rgb": "7D8996"
+                  },
+                  "fontSize": 18,
+                  "fontSizeCs": 18
+                },
+                "marksKey": "fontFamily:{\"ascii\":\"Carlito\",\"hAnsi\":\"Carlito\",\"eastAsia\":\"ＭＳ 明朝\",\"cs\":\"\",\"asciiTheme\":null,\"hAnsiTheme\":null,\"eastAsiaTheme\":\"minorEastAsia\",\"csTheme\":\"minorBidi\"}|fontSize:{\"size\":18,\"sizeCs\":18}|textColor:{\"rgb\":\"7D8996\",\"themeColor\":null,\"themeTint\":null,\"themeShade\":null}",
+                "text": "VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes."
+              }
+            ],
+            "defaultTextFormatting": {
+              "bold": true,
+              "boldCs": true,
+              "color": {
+                "rgb": "28384B"
+              },
+              "fontFamily": {
+                "ascii": "Carlito",
+                "asciiTheme": "majorHAnsi",
+                "cs": "",
+                "csTheme": "majorBidi",
+                "eastAsia": "ＭＳ ゴシック",
+                "eastAsiaTheme": "majorEastAsia",
+                "hAnsi": "Carlito",
+                "hAnsiTheme": "majorHAnsi"
+              },
+              "fontSize": 36,
+              "fontSizeCs": 28,
+              "language": {
+                "bidi": "ar-SA",
+                "eastAsia": "en-US",
+                "latin": "nl-NL"
+              }
+            },
+            "hangingIndent": false,
+            "lineSpacing": 288,
+            "lineSpacingRule": "auto",
+            "pStyle": "Heading1",
+            "spaceAfter": 180,
+            "spaceBefore": 360,
+            "spacingExplicit": {
+              "before": true
+            }
+          },
+          "strike": false,
+          "styleId": "Heading1",
+          "subscript": false,
+          "superscript": false,
+          "underline": false
+        }
+      },
+      "undo": {
+        "bronexact": true,
+        "rendervergelijking": {
+          "exact": true,
+          "gemeenschappelijk": [
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "paginas": 65
+        },
+        "gebruikt": 2
+      },
+      "werkelijke_documentlezingen_bij_stijl_en_undo": 2,
+      "documentlees_ms": [
+        141.00000000000728,
+        86
+      ],
+      "wrappers_hersteld": true
+    },
+    "golflijnen_eindstanden_exact": true,
+    "golflijnen": [
+      {
+        "sleutel": "591CA43E:62:0",
+        "left": 688.678,
+        "top": 67695.043,
+        "width": 83.115,
+        "height": 3
+      },
+      {
+        "sleutel": "2671FBB5:62:0",
+        "left": 688.678,
+        "top": 68153.7,
+        "width": 83.115,
+        "height": 3
+      },
+      {
+        "sleutel": "60638A83:62:0",
+        "left": 688.678,
+        "top": 68767.043,
+        "width": 64.688,
+        "height": 3
+      }
+    ],
+    "grens": "Vier toetsen per normale binary, één opeenvolgende vergelijking. Registratiewrappers voegen meetlast toe. Geen algemene causale snelheidsclaim, fysieke paint/FPS of herstelvrije invoer."
+  },
+  "functioneel": {
+    "opstelling": "Drie opeenvolgende eigen scenario’s na alle builds/tests, eigen Xvfb/XDG/dbus en bronkopieën. Oude/nieuwe normale binary en nieuwe cel-/A→B→A-proef, echte schema2-aanvragen.",
+    "selectie": "Fysieke vier toetsen, selectie/vervangen, Return/ALINEA, vet en bronexact Undo/Redo/Undo, gewone Save. Onafhankelijk volledige body+mnop,128 tabellen exact en styles/settings bytegelijk.28 renderstanden exact tegen de eerdere oorspronkelijke controle.",
+    "stijlen": "Op de kandidaat na de gewone opslag fysieke klik op Heading1 in de galerij; echte bronversie/context en gebruikte-stijlentelling+1. Catalogus exact behouden. Fysieke Undo bronexact, gebruikte telling terug en gemeenschappelijk opgebouwde tekst/glyphpagina’s inclusief documenteinde exact. Twee echte documentlezingen bij deze noodzakelijke opmaakupdates, wrappers hersteld. Eigen opgeslagen bronkopie niet verder gewijzigd.",
+    "cel_bronwissel": "Uitsluitend cel tabel9/rij2/kolom1 met CEL na SDK/Yrs-caretplaatsing; geen fysieke celklik. Overige127 tabellen/cellen/structuur exact, B eigen tekst/nul tabellen, A/B na heropenen bytegelijk aan opslagkopieën. Alleen de reeds bewezen2 administratieve _originalRunBoundaries-verschillen uitgezonderd van semantische heropening. Drie rendervergelijkingen exact."
+  },
+  "visueel": {
+    "bekeken": [
+      "kandidaat/stijl-toegepast.png",
+      "kandidaat/stijl-undo.png"
+    ],
+    "waarneming": "Heading1 actief en slottekst groter/vet; na Undo Normal en oorspronkelijke tekstgeometrie. In het eerste beeld is ook een zwart rechthoekig vlak over een deel van het lint zichtbaar terwijl de muis bij de stijlknop staat. Oorzaak niet onderzocht of aan deze patch toegeschreven; Undo-beeld is daar vrij van. Geen volledige lint-/tooltipacceptatie.",
+    "grens": "Alleen opgenomen beelden en gemeenschappelijk opgebouwde tekstpagina’s; geen volledige65pagina-/border-/media-/selectieoverlay-/pixelacceptatie."
+  },
+  "behoud": {
+    "bestaande_desktop_ELFs_sha_exact": 77,
+    "oudere_onderzoeksbinaries_sha_exact": 5,
+    "standaarddist_byte_mode_mtime_exact": 529,
+    "actieve_vendor_wasm_exact": true,
+    "productbron_gewijzigd": [
+      "src/tekst/stijlen/volgen.ts",
+      "src/tekst/stijlen/volgen.test.ts",
+      "src/tekst/stijlen/volgen-echt.test.ts"
+    ],
+    "nieuwe_binary_bewaard": 1,
+    "totaal_referenties": 78
+  },
+  "grenzen": [
+    "Eén opeenvolgende controle/kandidaatvergelijking, meetwrappers voegen last toe. Geen algemene causale snelheidsclaim of fysieke paint/FPS. Ernstige Writer-lag blijft open.",
+    "Normale frontend mist oude herstelmarker; geen herstelvrije-invoeracceptatie.",
+    "Nieuwe journaalfeaturevariant/schema3, andere platforms/edities/installers/hosted/CI niet gecontroleerd.",
+    "Geen afzonderlijke Save/heropening van de toegepaste Heading1-stijl in deze ronde; stijl-Undo vóór verder opslaan. Geen nieuwe acceptatie van alle stijldefinitie-/thema-/tekenstijlbewerkingen, sleepmodi/complexe tabellen, IME, grote plakacties of langelevensduur.",
+    "Geen issue/migratiegebied gesloten; Database blijft laatst."
+  ],
+  "vervolg": "Resterende fontrequest-/sync-/antwoordpublicatiewachttijd en concreet werk binnen de idle-fallbackcallbacks verder isoleren. Open Writer-stabiliteits-/lintcontext-/selectieteller-/caret-/scrollwaarnemingen blijven afzonderlijk nodig.",
+  "archief": {
+    "bestand": "2026-11-29-writer-stijlen-navigatie.tar.gz",
+    "sha256": "8690ee98706d9e31ba3ed6f3d22c6751540773533518706a34c47116504f2280",
+    "bestanden": 110,
+    "manifest_sha256": "f65285ec63b79cfcaa801388b1aec860c28da731ac847f669348712841fd0163",
+    "alle_bestanden_teruggelezen_en_sha_exact": true,
+    "uitgesloten": "ELF/Wasm-binaries, buildtargets en volledige dist; relevante JS, bronnen, scripts, rapporten, opbouwfouten en beelden wel opgenomen."
+  }
+}
