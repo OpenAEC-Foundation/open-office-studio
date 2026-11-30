@@ -4,10 +4,10 @@ import { useTranslation } from "react-i18next";
 import { Modal } from "../werkruimte/Modal";
 import { studio } from "../studios/gekozen";
 import versie from "../../versie.json";
-import { FeedbackError, fallbackUrl, feedbackMessage, platformLabel, sendFeedback, validateFeedback, type Category, type FeedbackInput } from "./service";
+import { FeedbackError, feedbackMessage, platformLabel, sendFeedback, validateFeedback, type Category, type FeedbackInput, type FeedbackReceipt } from "./service";
 import "./feedback.css";
 
-const empty = (): FeedbackInput => ({ category: "general", title: "", description: "", name: "", email: "", images: [] });
+const empty = (): FeedbackInput => ({ category: "general", title: "", description: "", name: "", email: "" });
 
 /** Small shared shell control; Database imports this without loading OfficeStudio. */
 export function FeedbackKnop() {
@@ -15,9 +15,8 @@ export function FeedbackKnop() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState<FeedbackInput>(empty);
   const [sending, setSending] = useState(false);
-  const [sent, setSent] = useState<{ issue: string | null } | null>(null);
+  const [sent, setSent] = useState<FeedbackReceipt | null>(null);
   const [error, setError] = useState<FeedbackError | null>(null);
-  const [imageError, setImageError] = useState(false);
   const inFlight = useRef<AbortController | null>(null);
   const receipt = useRef<HTMLDivElement>(null);
   const failure = useRef<HTMLParagraphElement>(null);
@@ -35,12 +34,12 @@ export function FeedbackKnop() {
     if (error?.kind === "validation") setError(null);
   };
   const close = () => { inFlight.current?.abort(); setOpen(false); };
-  const reset = () => { setInput(empty()); setSent(null); setError(null); setImageError(false); };
+  const reset = () => { setInput(empty()); setSent(null); setError(null); };
   const submit = async () => {
     if (inFlight.current || validateFeedback(input, context) || error?.kind === "uncertain") return;
     const controller = new AbortController();
     inFlight.current = controller; setSending(true); setError(null);
-    try { setSent({ issue: await sendFeedback(input, context, { signal: controller.signal, online: navigator.onLine }) }); }
+    try { setSent(await sendFeedback(input, context, { signal: controller.signal, online: navigator.onLine })); }
     catch (e) { setError(e instanceof FeedbackError ? e : new FeedbackError("uncertain")); }
     finally { inFlight.current = null; setSending(false); }
   };
@@ -53,17 +52,15 @@ export function FeedbackKnop() {
     </button>
     {open && <Modal titel={t("open")} sluit={close} breedte={560} className="office-feedback" voet={<>
       {(received || error?.kind === "uncertain") && <button type="button" className="oa-knop" onClick={reset}>{t("new")}</button>}
-      {error?.kind === "failed" && <a className="oa-knop" href={fallbackUrl(input, context)} target="_blank" rel="noopener noreferrer">{t("fallback")}</a>}
       <button type="button" className="oa-knop" onClick={close}>{t(received ? "close" : "cancel")}</button>
       {!received && <button type="submit" form={`${id}-form`} className="oa-knop is-primair"
-        disabled={sending || imageError || !!validateFeedback(input, context) || error?.kind === "uncertain"}>{t(sending ? "sending" : "send")}</button>}
+        disabled={sending || !!validateFeedback(input, context) || error?.kind === "uncertain"}>{t(sending ? "sending" : "send")}</button>}
     </>}>
       {received ? <div className="office-feedback-form" role="status" ref={receipt} tabIndex={-1}>
-        <p>{t(sent.issue ? "receivedIssue" : "received")}</p>
-        {sent.issue && <a href={sent.issue} target="_blank" rel="noopener noreferrer" data-autofocus>{t("viewIssue")}</a>}
-      </div> : <form id={`${id}-form`} className="office-feedback-form" onSubmit={event => { event.preventDefault(); void submit(); }}>
+        <p>{t(sent === "duplicate" ? "duplicate" : "received")}</p>
+      </div> : <form id={`${id}-form`} className="office-feedback-form" autoComplete="off" onSubmit={event => { event.preventDefault(); void submit(); }}>
         <p className="office-feedback-context">{context.product} · {context.version} · {context.platform}</p>
-        <p id={`${id}-notice`}>{t("publicNotice")}</p>
+        <p id={`${id}-notice`}>{t("reviewNotice")}</p>
         <fieldset disabled={sending}>
           <legend>{t("category")}</legend>
           <div className="office-feedback-categories">{(["general", "bug", "feature"] as Category[]).map(category => <label key={category}>
@@ -74,22 +71,10 @@ export function FeedbackKnop() {
         <label>{t("description")}<textarea rows={5} maxLength={5000} value={input.description} disabled={sending} aria-describedby={`${id}-notice ${id}-length`} onChange={event => set({ description: event.target.value })} /></label>
         <small id={`${id}-length`}>{t("length", { count: length })}</small>
         <div className="office-feedback-contact">
-          <label>{t("name")}<input maxLength={200} value={input.name} disabled={sending} autoComplete="name" onChange={event => set({ name: event.target.value })} /></label>
-          <label>{t("email")}<input type="email" maxLength={254} value={input.email} disabled={sending} autoComplete="email" onChange={event => set({ email: event.target.value })} /></label>
+          <label>{t("name")}<input maxLength={200} value={input.name} disabled={sending} autoComplete="off" onChange={event => set({ name: event.target.value })} /></label>
+          <label>{t("email")}<input type="email" maxLength={254} value={input.email} disabled={sending} autoComplete="off" onChange={event => set({ email: event.target.value })} /></label>
         </div>
         <small>{t("contactNotice")}</small>
-        <label>{t("images")}<input type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple disabled={sending}
-          onChange={event => {
-            const images = [...event.target.files ?? []];
-            const invalid = validateFeedback({ ...input, title: "Valid title", description: "", email: "", name: "", images }, context) === "images";
-            setImageError(invalid); if (!invalid) set({ images });
-            event.target.value = "";
-          }} /></label>
-        <small>{t("imageHelp")}</small>
-        {imageError && <p role="alert">{t("imageError")} <button type="button" onClick={() => { set({ images: [] }); setImageError(false); }}>{t("remove")}</button></p>}
-        {input.images.length > 0 && <ul>{input.images.map((file, index) => <li key={`${index}-${file.name}`}>{file.name}
-          <button type="button" disabled={sending} onClick={() => { set({ images: input.images.filter((_, n) => n !== index) }); setImageError(false); }}>{t("remove")}</button>
-        </li>)}</ul>}
         {error && <p role="alert" ref={failure} tabIndex={-1} className="office-feedback-error">{t(`errors.${error.kind}`)}</p>}
       </form>}
     </Modal>}

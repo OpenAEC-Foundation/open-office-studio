@@ -2,7 +2,7 @@
 .office-feedback-form p { margin: 0; }
 .office-feedback-context, .office-feedback-form small { color: var(--theme-dialog-content-secondary); }
 .office-feedback-form label { display: flex; flex-direction: column; gap: 4px; }
-.office-feedback-form input:not([type=radio]):not([type=file]), .office-feedback-form textarea {
+.office-feedback-form input:not([type=radio]), .office-feedback-form textarea {
   box-sizing: border-box; width: 100%; padding: 6px 8px; border: 1px solid var(--theme-dialog-input-border);
   border-radius: 2px; background: var(--theme-dialog-input-bg); color: var(--theme-dialog-input-text); font: inherit;
 }
@@ -11,11 +11,6 @@
 .office-feedback-categories { display: flex; flex-wrap: wrap; gap: 16px; }
 .office-feedback-categories label { flex-direction: row; align-items: center; }
 .office-feedback-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.office-feedback-form input[type=file] { max-width: 100%; font: inherit; }
-.office-feedback-form ul { margin: 0; padding-inline-start: 20px; }
-.office-feedback-form li { overflow-wrap: anywhere; }
-.office-feedback-form li button { margin-inline-start: 8px; font: inherit; }
-.office-feedback-form a { color: var(--theme-dialog-header-text); }
 .office-feedback .oa-knop { text-align: center; text-decoration: none; }
 .office-feedback-error { border-inline-start: 3px solid var(--theme-dialog-header-text); padding-inline-start: 8px; }
 .office-feedback-form :focus-visible { outline: 2px solid var(--theme-focus-color); outline-offset: 2px; }
