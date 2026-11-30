@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { isPresentatieWoordWissen, vorigPresentatieWoord } from "./presentatie-woordwissen";
 
 // Echte Windows Chromium 151-inputwaarnemingen, QA391009cb, 30 november 2026.
@@ -21,6 +21,7 @@ const controls = [
 ] as const;
 
 describe("Presentation-woordwissen", () => {
+  afterEach(() => vi.unstubAllGlobals());
   it.each(controls)("volgt native invoer: %s", (voor, na) => {
     expect(voor.slice(0, vorigPresentatieWoord(voor, voor.length))).toBe(na);
   });
@@ -40,5 +41,61 @@ describe("Presentation-woordwissen", () => {
     expect(isPresentatieWoordWissen(toets(false, true), "MacIntel")).toBe(true);
     for (const k of [toets(), toets(true), toets(true, true), toets(false, true, true)])
       expect(isPresentatieWoordWissen(k, "MacIntel")).toBe(false);
+  });
+  const webkit = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15";
+  const runtime = (native: boolean, platform = "Linux x86_64", userAgent = webkit) => {
+    vi.stubGlobal("window", native ? { __TAURI_INTERNALS__: {} } : {});
+    vi.stubGlobal("navigator", { platform, userAgent });
+  };
+  it.each([
+    ["Een mooi woord", 14, "Een mooi "],
+    ["Een mooi woord  ", 16, "Een mooi "],
+    ["woord!!!", 8, ""],
+    ["één café", 8, "één "],
+    ["cafe\u0301", 5, ""],
+    ["Hoi 👩‍👩‍👧‍👦", 15, ""],
+    ["Een mooi woord", 12, "Een mooi rd"],
+    ["Een mooi woord", 0, "Een mooi woord"],
+  ])("volgt de sealed Linux WebKitGTK-cursorreferentie %s/%i", (tekst, positie, na) => {
+    runtime(true);
+    expect(tekst.slice(0, vorigPresentatieWoord(tekst, positie)) + tekst.slice(positie)).toBe(na);
+  });
+  it.each([
+    [false, "Linux x86_64", webkit],
+    [false, "Win32", webkit],
+    [true, "Win32", webkit],
+    [true, "MacIntel", webkit],
+    [true, "Linux x86_64", webkit + " Chrome/151.0.0.0"],
+    [true, "Linux x86_64", webkit + " Chromium/151.0.0.0"],
+    [true, "Linux x86_64", webkit + " Edg/151.0.0.0"],
+    [true, "Linux x86_64", webkit + " Firefox/145.0"],
+    [true, "Linux x86_64", "Mozilla/5.0 Gecko/20100101 Firefox/145.0"],
+  ])("wijzigt de bestaande grenzen niet buiten native Linux WebKit (%s/%s/%s)", (native, platform, userAgent) => {
+    runtime(native, platform, userAgent);
+    for (const [voor, na] of controls)
+      expect(voor.slice(0, vorigPresentatieWoord(voor, voor.length))).toBe(na);
+  });
+  it("behoudt UTF-16/graphemegrenzen bij alle geldige cursorposities", () => {
+    runtime(true);
+    const tekst = "één cafe\u0301 👩‍👩‍👧‍👦 woord!!!";
+    const grenzen = new Set([...new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(tekst)].map(s => s.index));
+    grenzen.add(tekst.length);
+    for (const positie of grenzen) {
+      const begin = vorigPresentatieWoord(tekst, positie);
+      expect(grenzen.has(begin)).toBe(true);
+      expect(begin).toBeGreaterThanOrEqual(0);
+      expect(begin).toBeLessThanOrEqual(positie);
+    }
+    expect(vorigPresentatieWoord(tekst, -1)).toBe(0);
+    expect(vorigPresentatieWoord(tekst, tekst.length + 99)).toBe(vorigPresentatieWoord(tekst, tekst.length));
+  });
+  it.each([
+    ["Hoi _woord", ""],
+    ["Hoi ١٢٣", "Hoi "],
+    ["Hoi café", "Hoi "],
+    ["Hoi 𐐀", ""],
+  ])("volgt de bron-afgeleide alnum-code-eenheid, geen extra native meting: %s", (voor, na) => {
+    runtime(true);
+    expect(voor.slice(0, vorigPresentatieWoord(voor, voor.length))).toBe(na);
   });
 });
