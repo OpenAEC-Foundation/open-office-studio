@@ -1,0 +1,732 @@
+{
+  "datum": "2026-11-30",
+  "basis_commit": "079122a8c28b0c2ecba0ddcd3976b632b33721d9",
+  "onderwerp": "Private eenmalige fontresultaatcache met strikt mutatiebewijs en exacte paragraafbijdrage; slechts één corpus-hit, geen productpromotie",
+  "basis": {
+    "voorgaand_verslag": "2026-11-30-writer-font-paragraafbijdrage.json",
+    "sha256": "a673f9b061b183d35ecc5ab582c567e46eb4190ad1f8ffe4294dafb31973fb4d",
+    "private_basis_kern": "f2b9750607212012464c669112e4e5b0326fa5a56c6087cceacbff257e67f564",
+    "componentreferentie_actieve_kern": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81"
+  },
+  "bron": {
+    "basis_manifest_bestanden": 4418,
+    "definitieve_manifest_bestanden": 4421,
+    "wijzigingen": [
+      {
+        "bestand": "crates/docx-edit/src/bridge/local.rs",
+        "voor": "aa730e521cf63962eef52d3d16b570a7abbc576cd1ef8ba16dfd47bf014173f0",
+        "na": "3793c6c501fb1755c887f621cf96cf5929e05a2574aec55cc6c5beaeab69fcb0"
+      },
+      {
+        "bestand": "crates/docx-edit/src/engine.rs",
+        "voor": "5e475d25cc987acf00b9241473f0cb3658b6f9f5d071da3549b08ba0d157c5f6",
+        "na": "791f63100685b37a895dfdb542f56edf26e01a511231641500d844f3fd0e69c6"
+      },
+      {
+        "bestand": "crates/docx-edit/src/engine/font_reuse.rs",
+        "voor": null,
+        "na": "788c3f5748831395a07634c5e3c1e9b0134553bdf41ecd7a3928a1b17ded0a6c"
+      },
+      {
+        "bestand": "crates/docx-edit/src/engine/font_reuse_tests.rs",
+        "voor": null,
+        "na": "e6c41444a572344b68746a12b343f015acb6770b079c5f6c180dad29c321082f"
+      },
+      {
+        "bestand": "crates/docx-edit/src/lib.rs",
+        "voor": "f366c6fa1897d14f44ad5f2904e7ed318e95ffad114a3fefc1d9a27963ad7e68",
+        "na": "acf496161da0e8140c47a56544b7a1d290d709e7f268f4b03722318c2ca8f2d8"
+      },
+      {
+        "bestand": "crates/docx-edit/src/mutation_proof.rs",
+        "voor": null,
+        "na": "ce5eb863024327dd9d4409b3ed89c5c55e8f32c43bc132865738d68c2d615602"
+      },
+      {
+        "bestand": "crates/docx-edit/src/wasm.rs",
+        "voor": "24c25f8fbfe6215c5f1b0720c0fbb46ed056fd9e6213ef2a77fa9c72c55785e1",
+        "na": "7c5833ce6a7ead4e51c387d79bf066d8484f0556e41c41a73ce095140e9bd3e8"
+      }
+    ],
+    "Cargo_lock_exact": true,
+    "alle_zeven_rustfmt_groen": true,
+    "mutatiebewijs_alleen_rustfmtverschil_met_bewaarde_proef": true,
+    "mutatiebewijs_basis_sha256": "ce5eb863024327dd9d4409b3ed89c5c55e8f32c43bc132865738d68c2d615602"
+  },
+  "implementatie": "Eén entry uit een volledige gewone fontquery. Voor remote apply wordt die entry genomen; alleen bij hetzelfde actuele document/token/epoch, source-Weak, resident-generatie/env/media en één bewezen tekstinvoeging kan de bestaande read-only paragraafherbouw haar volledige named/implicit/used-fontbijdrage vergelijken. Geen caret-inference als bewijs. Gelijke bijdrage mag resultaat voor exact dezelfde request naar de volgende epoch certificeren. Eén query consumeert de entry; mismatch/fout/vervolgupdate valt terug. Geen resident-body of paginacache over epochs hergebruikt. Profielvelden font_certified en cumulatieve font_reuse_hits via bestaande diagnose-JSON; geen nieuwe Wasm-export.",
+  "grenzen": {
+    "maximale_entry_aantallen": 1,
+    "request_json_en_scheidingsnoten_ieder_max_bytes": 1048576,
+    "normale_query": "bodyStory body; local_lowering aan; geen gedeeltelijk document/pending update/preview; exacte requeststring, RenderEnv, bronidentiteit en opaque documentversie.",
+    "mutatie": "Bewaard strikt mutatiebewijs alleen Rustfmt aangepast: één commit/één tekst-event/één contiguous insert van maximaal4096 UTF16-eenheden, geen newline/delete/andere roots/retained-format/revisieattributen/pending, paragraph/rootset behouden. Lokale offset moet exact passen en can_patch/rebuild moeten slagen.",
+    "extra_retentie": "Alleen hit zolang interactive_pending true is; anders volledige query met bestaande retentiebijwerking.",
+    "extra_metadata": "Mediabronnen en exacte scheidingsnootbytes afzonderlijk opgeslagen en gecontroleerd vóór en na apply en vóór hit. Hun loaders kunnen veranderen zonder gewijzigde documentversie. Fouten of te grote scheidingsnoten geven volledige terugval."
+  },
+  "rusttests": {
+    "v1_volledige_host_editorlib": {
+      "geslaagd": 1051,
+      "ignored": 2,
+      "filtered_out": 0,
+      "log": "editorlib.log",
+      "bron": "bron-v1",
+      "genegeerd": [
+        "perf_probe_region_apply_input",
+        "preview_probe"
+      ],
+      "grens": "V1 zonder latere retentie-/metadata-aanvullingen; geen volledige-v3-acceptatie hieruit afgeleid."
+    },
+    "v2_gericht": [
+      {
+        "naam": "v2-hergebruik",
+        "code": 0,
+        "seconden": 26.697491999017075,
+        "opdracht": [
+          "cargo",
+          "test",
+          "-p",
+          "betteroffice-docx-edit",
+          "--lib",
+          "--features",
+          "wasm,tiff,metafile,heap-stats",
+          "--locked",
+          "--offline",
+          "certified_font_reuse",
+          "--",
+          "--test-threads=2"
+        ]
+      },
+      {
+        "naam": "v2-triggerroutes",
+        "code": 0,
+        "seconden": 6.1758117789868265,
+        "opdracht": [
+          "cargo",
+          "test",
+          "-p",
+          "betteroffice-docx-edit",
+          "--lib",
+          "--features",
+          "wasm,tiff,metafile,heap-stats",
+          "--locked",
+          "--offline",
+          "trigger_routing_tests",
+          "--",
+          "--test-threads=2"
+        ]
+      }
+    ],
+    "definitief_gericht": {
+      "gegevens": [
+        {
+          "naam": "definitief-hergebruik",
+          "code": 0,
+          "seconden": 78.61244610790163,
+          "opdracht": [
+            "cargo",
+            "test",
+            "-p",
+            "betteroffice-docx-edit",
+            "--lib",
+            "--features",
+            "wasm,tiff,metafile,heap-stats",
+            "--locked",
+            "--offline",
+            "certified_font_reuse",
+            "--",
+            "--test-threads=2"
+          ]
+        },
+        {
+          "naam": "definitief-triggerroutes",
+          "code": 0,
+          "seconden": 5.605686406837776,
+          "opdracht": [
+            "cargo",
+            "test",
+            "-p",
+            "betteroffice-docx-edit",
+            "--lib",
+            "--features",
+            "wasm,tiff,metafile,heap-stats",
+            "--locked",
+            "--offline",
+            "trigger_routing_tests",
+            "--",
+            "--test-threads=2"
+          ]
+        }
+      ],
+      "hergebruik_tests": 4,
+      "triggerroutetests": 10,
+      "invoeggevallen": 13,
+      "request_en_levensduur_grenzen": 11,
+      "waaronder": "Verschillende scripts/opmaak; exact volledige fontquery; bron/vector/EngineStats bij hit onveranderd; geen tweede hit; geen ontbrekend mutatiebewijs of voorbereiding voor tweede ongerenderde update; gewijzigde aanvraag/token/epoch/local/partial/preview/fout/retentiestatus; ongewijzigde versie bij media- en scheidingsnootsetter; request/resultaat/scheidingsnootbounds.",
+      "grens": "Definitieve volledige hostlib/Rustworkspace/clippy niet opnieuw uitgevoerd. Voorgaande26 layout-fonttests ongewijzigd, niet herhaald. Wasm32-only tests niet door host-cargo geaccepteerd."
+    }
+  },
+  "bouw": {
+    "v1": {
+      "sha256": "eb6a0215b0ff0dcc0211aa8f4b6e942917c5285d6cfd0eefeda7b2625e424ecb",
+      "bytes": 24414117,
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "basis_actieve_wasm_sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81"
+    },
+    "v2": {
+      "sha256": "839d30fb707a55abdfd6d614742d6176a6282fac5a1bbf39d5b05bd70df1182a",
+      "bytes": 24413791,
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "basis_actieve_wasm_sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81"
+    },
+    "definitief": {
+      "sha256": "a6d239183535d4dbfe0474a9d27dba330f810d6aa711d3e6bffa6253beabe1d2",
+      "bytes": 24666032,
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "basis_actieve_wasm_sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81"
+    },
+    "definitieve_stappen": [
+      {
+        "naam": "wasm",
+        "code": 0,
+        "seconden": 226.89112415583804,
+        "opdracht": [
+          "cargo",
+          "build",
+          "-p",
+          "betteroffice-docx-edit",
+          "--lib",
+          "--features",
+          "wasm,tiff,metafile,heap-stats",
+          "--target",
+          "wasm32-unknown-unknown",
+          "--release",
+          "--locked",
+          "--offline"
+        ]
+      },
+      {
+        "naam": "bindgen",
+        "code": 0,
+        "seconden": 7.539878678973764,
+        "opdracht": [
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/font-hergebruik/gereedschap/bindgen/wasm-bindgen",
+          "--target",
+          "web",
+          "--out-name",
+          "docx_edit",
+          "--out-dir",
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/font-enkelvoudig-hergebruik/kern-definitief",
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/font-enkelvoudig-hergebruik/target-wasm/wasm32-unknown-unknown/release/docx_edit.wasm"
+        ]
+      },
+      {
+        "naam": "optimalisatie",
+        "code": 0,
+        "seconden": 79.6744822030887,
+        "opdracht": [
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/font-hergebruik/gereedschap/binaryen/bin/wasm-opt",
+          "-O3",
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/font-enkelvoudig-hergebruik/kern-definitief/docx_edit_bg.wasm",
+          "-o",
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/font-enkelvoudig-hergebruik/kern-definitief/opt.wasm"
+        ]
+      }
+    ],
+    "interface": {
+      "zelfde_namen_en_soorten": true,
+      "imports": 30,
+      "exports": 298,
+      "grens": "Geen volledige functietypesignaturen of native instantiatie; bestaande SDK-glue wordt afzonderlijk in corpus gebruikt."
+    },
+    "rustfmt": "Zeven gewijzigde/toegevoegde Rustbestanden groen; Cargo.lock exact."
+  },
+  "corpus": {
+    "geslaagd": true,
+    "gevallen": 30,
+    "updates": 43,
+    "velden": [
+      "font_sha256",
+      "blokken_sha256",
+      "layout_sha256",
+      "frame_sha256",
+      "layout_fout",
+      "staat_sha256"
+    ],
+    "alle_layouts_en_frames_gelukt": true,
+    "bron_en_vector_na_font_en_layout_exact": true,
+    "referentie_wasm": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81",
+    "kandidaat_wasm": "a6d239183535d4dbfe0474a9d27dba330f810d6aa711d3e6bffa6253beabe1d2",
+    "grens": "Componenthashes, geen native of pixelacceptatie."
+  },
+  "corpus_dekking": {
+    "updates": 43,
+    "mutatiebewijs_geaccepteerd": 19,
+    "font_gecertificeerd": 1,
+    "hit_geval": "begin-alinea",
+    "alle_stappen": [
+      {
+        "geval": "latin",
+        "stap": 0,
+        "mutatiebewijs": true,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "unicode",
+        "stap": 0,
+        "mutatiebewijs": true,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "leeg-tekst",
+        "stap": 0,
+        "mutatiebewijs": false,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "herhaling",
+        "stap": 0,
+        "mutatiebewijs": true,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "herhaling",
+        "stap": 1,
+        "mutatiebewijs": false,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "andere-font",
+        "stap": 0,
+        "mutatiebewijs": false,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "andere-uitlijning",
+        "stap": 0,
+        "mutatiebewijs": false,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "andere-delete",
+        "stap": 0,
+        "mutatiebewijs": false,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "andere-split",
+        "stap": 0,
+        "mutatiebewijs": false,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "marges",
+        "stap": 0,
+        "mutatiebewijs": false,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "documentmetadata",
+        "stap": 0,
+        "mutatiebewijs": false,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "commentaar",
+        "stap": 0,
+        "mutatiebewijs": false,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "nieuwe-story",
+        "stap": 0,
+        "mutatiebewijs": false,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "headertekst",
+        "stap": 0,
+        "mutatiebewijs": false,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "twee-posities",
+        "stap": 0,
+        "mutatiebewijs": false,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "te-groot",
+        "stap": 0,
+        "mutatiebewijs": false,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "zelfde-opmaak",
+        "stap": 0,
+        "mutatiebewijs": false,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "pending",
+        "stap": 0,
+        "mutatiebewijs": false,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "pending",
+        "stap": 1,
+        "mutatiebewijs": false,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "pending",
+        "stap": 2,
+        "mutatiebewijs": false,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "fout-na-goed",
+        "stap": 0,
+        "mutatiebewijs": true,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "fout-na-goed",
+        "stap": 1,
+        "mutatiebewijs": false,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "alleen-delete",
+        "stap": 0,
+        "mutatiebewijs": false,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "alleen-opmaak",
+        "stap": 0,
+        "mutatiebewijs": false,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "twee-auteurs",
+        "stap": 0,
+        "mutatiebewijs": false,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "lege-update",
+        "stap": 0,
+        "mutatiebewijs": false,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "wijzigingsvoorstel",
+        "stap": 0,
+        "mutatiebewijs": false,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "acht-opeenvolgend",
+        "stap": 0,
+        "mutatiebewijs": true,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "acht-opeenvolgend",
+        "stap": 1,
+        "mutatiebewijs": true,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "acht-opeenvolgend",
+        "stap": 2,
+        "mutatiebewijs": true,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "acht-opeenvolgend",
+        "stap": 3,
+        "mutatiebewijs": true,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "acht-opeenvolgend",
+        "stap": 4,
+        "mutatiebewijs": true,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "acht-opeenvolgend",
+        "stap": 5,
+        "mutatiebewijs": true,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "acht-opeenvolgend",
+        "stap": 6,
+        "mutatiebewijs": true,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "acht-opeenvolgend",
+        "stap": 7,
+        "mutatiebewijs": true,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "opmaak-vet",
+        "stap": 0,
+        "mutatiebewijs": true,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "opmaak-lettertype",
+        "stap": 0,
+        "mutatiebewijs": true,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "opmaak-hyperlink",
+        "stap": 0,
+        "mutatiebewijs": true,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "positief-gemengd-positief",
+        "stap": 0,
+        "mutatiebewijs": true,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "positief-gemengd-positief",
+        "stap": 1,
+        "mutatiebewijs": false,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "positief-gemengd-positief",
+        "stap": 2,
+        "mutatiebewijs": true,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      },
+      {
+        "geval": "begin-alinea",
+        "stap": 0,
+        "mutatiebewijs": true,
+        "font_gecertificeerd": true,
+        "hits_cumulatief": 1
+      },
+      {
+        "geval": "midden-alinea",
+        "stap": 0,
+        "mutatiebewijs": true,
+        "font_gecertificeerd": false,
+        "hits_cumulatief": 0
+      }
+    ],
+    "grens": "Geen reden-funnel van overige snapshot-/lokale-herbouw-/bijdrageguards; oorzaak van afgewezen eind-/middeninvoegingen nog niet vastgesteld."
+  },
+  "levensduur": {
+    "geslaagd": true,
+    "gevallen": [
+      {
+        "kind": "eenmalig",
+        "font_en_layout_en_frame_en_bron_en_vector_exact": true,
+        "vooraf_gecertificeerd": true,
+        "hits": 1
+      },
+      {
+        "kind": "opnieuw-laden",
+        "font_en_layout_en_frame_en_bron_en_vector_exact": true,
+        "vooraf_gecertificeerd": true,
+        "hits": 0
+      },
+      {
+        "kind": "opnieuw-openen",
+        "font_en_layout_en_frame_en_bron_en_vector_exact": true,
+        "vooraf_gecertificeerd": true,
+        "hits": 0
+      },
+      {
+        "kind": "lokaal-uit",
+        "font_en_layout_en_frame_en_bron_en_vector_exact": true,
+        "vooraf_gecertificeerd": true,
+        "hits": 0
+      },
+      {
+        "kind": "andere-omgeving",
+        "font_en_layout_en_frame_en_bron_en_vector_exact": true,
+        "vooraf_gecertificeerd": true,
+        "hits": 0
+      },
+      {
+        "kind": "foute-update",
+        "font_en_layout_en_frame_en_bron_en_vector_exact": true,
+        "vooraf_gecertificeerd": true,
+        "hits": 0
+      },
+      {
+        "kind": "layout-voor-font",
+        "font_en_layout_en_frame_en_bron_en_vector_exact": true,
+        "vooraf_gecertificeerd": true,
+        "hits": 0
+      },
+      {
+        "kind": "mediabronnen",
+        "font_en_layout_en_frame_en_bron_en_vector_exact": true,
+        "vooraf_gecertificeerd": true,
+        "hits": 0
+      },
+      {
+        "kind": "scheidingsnoten",
+        "font_en_layout_en_frame_en_bron_en_vector_exact": true,
+        "vooraf_gecertificeerd": true,
+        "hits": 0
+      }
+    ],
+    "bron_en_vector_ook_na_tweede_fontvraag_en_layout_exact": true,
+    "grens": "Echte Wasm via bestaande SDK-glue; geen native GUI, pixelvergelijking of langelevensduuracceptatie."
+  },
+  "component_ABBA": {
+    "rondes": [
+      {
+        "naam": "proef-a-een",
+        "ms": {
+          "apply_ms": 169.016,
+          "font_ms": 2507.37,
+          "blocks_ms": 327.905,
+          "layout_ms": 781.037,
+          "frame_ms": 1874.561
+        },
+        "som_vijf_fasen_ms": 5659.888,
+        "gecertificeerd": 0,
+        "hits": 0,
+        "updates": 43,
+        "alle_zes_componentvelden_exact": true
+      },
+      {
+        "naam": "proef-b-een",
+        "ms": {
+          "apply_ms": 252.086,
+          "font_ms": 2409.694,
+          "blocks_ms": 381.076,
+          "layout_ms": 792.192,
+          "frame_ms": 1824.868
+        },
+        "som_vijf_fasen_ms": 5659.916,
+        "gecertificeerd": 1,
+        "hits": 1,
+        "updates": 43,
+        "alle_zes_componentvelden_exact": true
+      },
+      {
+        "naam": "proef-b-twee",
+        "ms": {
+          "apply_ms": 256.426,
+          "font_ms": 2424.707,
+          "blocks_ms": 377.274,
+          "layout_ms": 770.981,
+          "frame_ms": 1868.422
+        },
+        "som_vijf_fasen_ms": 5697.81,
+        "gecertificeerd": 1,
+        "hits": 1,
+        "updates": 43,
+        "alle_zes_componentvelden_exact": true
+      },
+      {
+        "naam": "proef-a-twee",
+        "ms": {
+          "apply_ms": 169.446,
+          "font_ms": 2511.894,
+          "blocks_ms": 325.079,
+          "layout_ms": 787.143,
+          "frame_ms": 1848.247
+        },
+        "som_vijf_fasen_ms": 5641.81,
+        "gecertificeerd": 0,
+        "hits": 0,
+        "updates": 43,
+        "alle_zes_componentvelden_exact": true
+      }
+    ],
+    "methode": "Vier verse Node-processen A/B/B/A, 43 updates per ronde met exacte corpusbewaking. API-intervallen apply_update_with_inference, fontquery, expliciete bloklezing, retained-layout en displayframe. Bron/hash/asserts buiten meetintervallen. Geen compilers, hosttests of behoudshashes tijdens definitieve vier rondes.",
+    "grens": "Componenten, geen native typing/feedback/FPS of algemene causale snelheidsclaim. Expliciete bloklezing is een corpuslezer; werkelijke native planner kan meerdere fontvragen vóór één sync/layout doen."
+  },
+  "proefproblemen": [
+    "Codecontrole vóór acceptatie vond een bestaande retentiebijwerking en twee niet-versionerende invoeren (media/scheidingsnoten). De eerste twee private kernen zijn bewaard, definitieve kern bevat extra guards en gerichte negatieve controles. Geen onafhankelijk gereproduceerde productfout afgeleid.",
+    "Eerste definitieve teststart gebeurde vóór het generatorscript bestond; Python startte geen tests. Foutlog bewaard, daarna nieuw gecompileerde definitieve testuitkomsten groen. Ook één tussenanalyse te vroeg gestart vóór de vierde ABBA-JSON bestond; na bevestigde voltooiing definitieve analyse groen.",
+    "Eerste levensduurfixture gebruikte het latin-corpusgeval dat zelf niet werd gecertificeerd; verplichte positieve controle faalde terecht. Alle negen eerste uitvoeringen/logs behouden, niet als cache-acceptatie geteld. Dezelfde strikte controles daarna met het aantoonbaar geaccepteerde begin-alinea-geval opnieuw uitgevoerd; geen guard of hashassert versoepeld."
+  ],
+  "besluit": {
+    "productpromotie": false,
+    "native_kandidaat_gebouwd": false,
+    "algemene_snelheidsclaim": false,
+    "reden": "Slechts één van43 corpusupdates hergebruikt. Netto componentkosten en gebruiksdekking moeten samen beoordeeld worden; geen bewezen native verbetering.",
+    "writer_lag_open": true,
+    "issues_of_migratiegebieden_gesloten": false
+  },
+  "behoud": {
+    "desktopreferenties_exact": 79,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 79
+  },
+  "niet_gedaan": [
+    "Geen native GUI-/tussenfeedback-/typen/selectie/UndoRedo/bewaren/IME-/langelevensduur- of pixelacceptatie voor nieuwe kern. Geen nieuwe Tauri-binary, installer of geïnstalleerde koppeling.",
+    "Geen journaalfeature/schema3, andere platforms/edities/hosted/CI of volledige producttestsuite/TypeScript/frontend/native build. Getrackte productcode/vendor/dist ongewijzigd.",
+    "Gelijke Wasm-componentframebytes zijn geen volledige visuele dekking. ABI alleen namen/soorten, geen volledige statische signaturescan. Geen reden-funnel voor alle afgewezen gewone invoegplekken gemeten."
+  ],
+  "volgende_concrete_stap": "Splits de afwijzing van gewone corpusinvoegingen uit in snapshot/bron/env/epoch, lokale offset/pilcrow/can_patch/herbouw en volledige bijdragevelden. Leg voor dezelfde echte oude/nieuwe paragraaf herbouw en volledige lowering exact naast elkaar, vooral de gewone eind- en middenalinea en acht opeenvolgende invoegingen. Geen guard blind verwijderen voor meer hits. Alleen een aantoonbaar correcte, bruikbare en lichtere route verder op native tussenfeedback en korte/rijke ABBA toetsen. Ernstige Writer-lag eerst; overige issues/Rustgebieden daarna, Database laatst.",
+  "archief": {
+    "bestand": "2026-11-30-writer-font-enkelvoudig-hergebruik.tar.gz",
+    "sha256": "2c903711b062cbbe3b14b75851e505dcb2278209ca102f6e4f9e6d15fecb4be8",
+    "bestanden": 115,
+    "manifest_sha256": "70c149b78610267bf03019603a301ae46d4dddefa3d69644a4f3d36656edb94d",
+    "alle_manifestbestanden_teruggelezen_en_exact": true,
+    "uitgesloten": "Volledige bronkopie, targets en drie Wasm/gluebundels. Volledige zeven gewijzigde bronbestanden van alle drie varianten, patches, bronpinnen, scripts, oorspronkelijke mislukte proef/logs en alle uitkomsten opgenomen. Drie eigen kernen lokaal behouden."
+  }
+}
