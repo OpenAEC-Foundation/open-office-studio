@@ -329,3 +329,55 @@ The bounded #397 UI scope completed: actual open/required-title-empty/Send-disab
 Escape/reopen/Cancel, unchanged before/after exact-origin abort guard with zero
 requests, and saved Writer document isolation. No submit/backend/transport pass.
 No routine pixels or visual/render/font acceptance inferred. #27/#380/#401 NOTRUN.
+
+## Existing issue evidence and disabled table-caret follow-up
+
+On30November the bounded open+closed searches for backspace/punctuation/emoji
+and descriptions were read. #398/#399 are the existing separate editor word-delete
+issues; closed #326 is a different whole-word-search enhancement. No new issue.
+Exact English evidence comments, duplicate-check witness and mutation receipts are
+in issue-updates/. Published [Writer evidence](https://github.com/OpenAEC-Foundation/open-office-studio/issues/398#issuecomment-7277927230)
+and [Presentation evidence](https://github.com/OpenAEC-Foundation/open-office-studio/issues/399#issuecomment-7277927825)
+record C2/package/WebKit2.50.4,9sealed native references, the four qualified saved
+punctuation/emoji mismatches, and33actual owned wait0 exits across both modules.
+Post-write reread confirmed original titles/bodies/states/labels/assignees unchanged.
+The fifth raw table mismatch is explicitly unqualified as a product bug. Product
+fix ownership remains with integration; C2 remains frozen, any next source is C3.
+
+The new table-caret.mjs is a review-only controller, NOT imported into native.mjs
+or any workflow. table-caret-plan.json has ready=false, allocation/application/
+package=NULL and no future source borrowed from C2. Four historical C2 UI source
+pins document the genuine CtrlG/GoTo/Table1 implementation; future source equality
+and actual package/root allocation need independent review. The actual entrypoint
+rejects disabled use before UI and remains blocked even if flags are manually set,
+until the future gated intake/native adapter binding is implemented and reviewed.
+No host/download/driver/app/build/CI/capture is started by this preparation.
+
+The pure controller proposes only ordinary UI: CtrlG, actual visible Table option,
+real numeric1 input, real GoTo click (numeric input is required to close this
+dialog), closed-dialog/actual Writer input focus, lineEnd and ONE real Q. The
+original QA fixture is copied unchanged from run46413205060's **input**, not a
+saved mismatch, as fixtures/table398-original.docx/36662B/SHA
+c32de032ca5ba726e9092a6d5fe52342fea9af6136cbbab20c5c023c1fdaf690.
+No engine/model/DOM content setter or diagnostic editor API is used. Read-only
+DOM observations inspect only the ordinary dialog and actual keyboard sink.
+
+Before any separate CtrlBackspace, independent table-oracle.py must read actual
+saved DOCX ZIP/XML: exact table1/row1/cell1/paragraph1 source `Een mooi woord`
+with Q ONLY at offset14; unchanged main-body outside paragraphs and table/row/
+cell/paragraph structure. It then requires real Undo and another actual save
+restoring the exact source cell/main-body text. Original fixture hash stays fixed.
+This proves a position through persisted cell content, not the hidden sink's0..0
+selection. Full formatting, rendered geometry and byte-identical rewritten DOCX
+are outside this limited oracle. Marker/restore/target/focus failure is STOP;
+there is no word-delete instruction or retry in this probe.
+
+Pure review-table-caret.mjs rejects wrong table/number/focus, unqualified marker,
+wrong cell/offset/fixture/SHA/XML, and missing restoration; verifies oneQ, Undo
+only after positive independent save control, no Backspace and disabled entry.
+review-table-oracle.py uses disposable mutations of the actual fixture: positive
+marker/restored snapshots and7 wrong-offset/missing/extra/outside-Q/extra-cell/
+unrelated-body-change/unrestored negatives. It also accepts the already preserved
+native pre-delete table save as a structural/restored-text control; no new native
+position or word-delete PASS follows from this static check. Adapter/actual native
+case remain OPEN/NOTRUN pending the future C3 source/package/allocation.
