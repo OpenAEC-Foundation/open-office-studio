@@ -1,0 +1,312 @@
+{
+  "datum": "2026-11-30",
+  "integratie_head": "e942a5f5728792e3ccddfbe24f78cac38a3c90b0",
+  "status": "Werkelijke raw-inputs voor fonts/substituties/media/noten/layout/window/raster gefingerprint;18 stabiele native waarnemingen. Begintoestand/hostlevensduur blijft onvolledig en alle certificaten uit. Geen productfix.",
+  "basis": "Private e53dc-kern plus eerdere niet overgenomen uitstel-/rendererdiagnose; normale Linux/schema2 zonder journaalfeature.",
+  "native_build": {
+    "code": 0,
+    "seconden": 120.27747999597341,
+    "opdracht": [
+      "cargo",
+      "build",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "--release",
+      "--locked",
+      "--offline",
+      "--features",
+      "tauri/custom-protocol"
+    ],
+    "programma_sha256": "95946ce1f2e4e154f18ab3f640fd382ba60199ab6f6517432924977716fef456",
+    "journaalfeature": false,
+    "alleen_prive_kandidaat": true
+  },
+  "niet_geaccepteerde_builds": {
+    "eerste": {
+      "code": 0,
+      "seconden": 120.1982451628428,
+      "opdracht": [
+        "cargo",
+        "build",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "--release",
+        "--locked",
+        "--offline",
+        "--features",
+        "tauri/custom-protocol"
+      ],
+      "programma_sha256": "3519abb066e363f23d967e3f2c80b6f7d22d38294c0b38e175173e878455874e",
+      "journaalfeature": false,
+      "alleen_prive_kandidaat": true
+    },
+    "begrensd": {
+      "code": 0,
+      "seconden": 121.1648711678572,
+      "opdracht": [
+        "cargo",
+        "build",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "--release",
+        "--locked",
+        "--offline",
+        "--features",
+        "tauri/custom-protocol"
+      ],
+      "programma_sha256": "56ac124b0c436393ec22f2e37a9bcff9ca50855d8c8148a5041269fc48674fb5",
+      "journaalfeature": false,
+      "alleen_prive_kandidaat": true
+    }
+  },
+  "bundel": {
+    "bestanden": 529,
+    "gewijzigd": [
+      "assets/chunk-Q7OC7M5Q-hSWNb2B7.js"
+    ],
+    "overige_bytegelijk": 528,
+    "patch_exact_omkeerbaar": true,
+    "worker_sha256": "e1a00f204d9f180778d24bb63c6f9d1f19a59d8f020015d090afba32f38a4c88",
+    "basis_worker_sha256": "526c542dd054edcd2e28266087b72fc9df9c74160fc1e16627da04849a25d255"
+  },
+  "bevroren_input": {
+    "worker_sha256": "e1a00f204d9f180778d24bb63c6f9d1f19a59d8f020015d090afba32f38a4c88",
+    "omgeving_helper_sha256": "8828b4ecf9e08d7c485784f8f31073cd98747ee4098c732a0f114950118a230a",
+    "raster_semantiek": "Werkelijke bron: or=new Set(e.activePageIds),Pr=e.devicePixelRatio,Er=e.zoom; Pr*Er is effectieve rasterfactor.",
+    "raster_bronfragment": "or=new Set(e.activePageIds),Pr=e.devicePixelRatio,Er=e.zoom",
+    "vorige_binaries": "Eerste inputs tijdens build aangescherpt; tweede had omgekeerde rasterlabels. Beide niet als native bewijs gebruikt, wel behouden."
+  },
+  "gerichte_tests": {
+    "omgeving-proef": {
+      "geslaagd": true,
+      "bytekopie_exact": true,
+      "layoutinput_exact": true,
+      "identieke_setters_zelfde_hash": true,
+      "font_media_noot_wijziging_herkend": true,
+      "raster_wijziging_herkend": true,
+      "resultaat_en_foutidentiteit": true,
+      "bytegrens_fallback": true,
+      "unknown_getter_niet_gelezen": true,
+      "onbekende_substitutiebasis_fallback": true,
+      "reset_wist_frames": true,
+      "onbekende_begintoestand_geen_certificaat": true
+    },
+    "retentie-proef": {
+      "geslaagd": true,
+      "registraties_max64": true,
+      "fontbytes_max32MiB": true,
+      "gedeeld_geheugen_terugval": true,
+      "utf8_bytegrens_ook_bij_minder_tekens": true,
+      "frames_max64": true,
+      "resultaten_ongemoeid": true,
+      "certificering_uit": true
+    },
+    "wachtrij-proef": {
+      "geslaagd": true,
+      "wachtende_bytebuffers_max32MiB": true,
+      "vijfde_8MiB_call_niet_gehasht": true,
+      "raw_resultaten_ongemoeid": true,
+      "asynchrone_hashfout_veilige_terugval": true,
+      "certificering_uit": true
+    },
+    "echte-omgeving-actief": {
+      "geslaagd": true,
+      "wasm_sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81",
+      "echte_fontbytes_sha256": [
+        "4659bc0c58c5028dd488ec928d41d9265db43d9b669fc14ca8b0832daca7b144",
+        "3973aa5054fb467dd5627245d3dc82e37bf16fe075756156a570455871351582"
+      ],
+      "font_ids": [
+        0
+      ],
+      "font_substitutie_geregistreerd": true,
+      "genormaliseerde_raw_layoutinput_sha256": "3e744f2c9922506f617cf763bd0cd3d01df442fcbbf6b526a3f48a7c3f52bc02",
+      "source_version_state_vector_body_ongewijzigd": true,
+      "identieke_media_noot_venster_calls_zelfde_omgevingshash": true,
+      "nieuwe_font_na_layout_hashverschil": true,
+      "raster_wijziging_herkend": true,
+      "certificering_uit": true
+    },
+    "echte-omgeving-kandidaat": {
+      "geslaagd": true,
+      "wasm_sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01",
+      "echte_fontbytes_sha256": [
+        "4659bc0c58c5028dd488ec928d41d9265db43d9b669fc14ca8b0832daca7b144",
+        "3973aa5054fb467dd5627245d3dc82e37bf16fe075756156a570455871351582"
+      ],
+      "font_ids": [
+        0
+      ],
+      "font_substitutie_geregistreerd": true,
+      "genormaliseerde_raw_layoutinput_sha256": "3e744f2c9922506f617cf763bd0cd3d01df442fcbbf6b526a3f48a7c3f52bc02",
+      "source_version_state_vector_body_ongewijzigd": true,
+      "identieke_media_noot_venster_calls_zelfde_omgevingshash": true,
+      "nieuwe_font_na_layout_hashverschil": true,
+      "raster_wijziging_herkend": true,
+      "certificering_uit": true
+    },
+    "helper-proef": {
+      "geslaagd": true,
+      "zonder_vlag_geen_bronlezing": true,
+      "resultaat_en_foutidentiteit": true,
+      "werkelijke_input_hash": true,
+      "oude_layoutbron_blijft_oud": true,
+      "fout_invalideert": true,
+      "load_wist_framebinding": true,
+      "certificering_altijd_uit": true
+    },
+    "dekking-proef": {
+      "geslaagd": true,
+      "prototype_en_eigen_methoden": true,
+      "getters_niet_gelezen": true,
+      "primitivetekst_hash_exact": true,
+      "unknown_herbouw_invalideert": true,
+      "incomplete_layout_invalideert": true,
+      "foutidentiteit_en_invalidatie": true,
+      "preview_reset_wist_frames": true,
+      "geen_certificering": true
+    },
+    "mutatie-proef": {
+      "geslaagd": true,
+      "gevallen": 10,
+      "mutaties": [
+        "apply_host_update",
+        "apply_update",
+        "apply_update_with_inference",
+        "apply_local_update",
+        "apply_update_chunks"
+      ],
+      "bronmutaties_met_en_zonder_proefvlag_invalideren": true,
+      "zonder_extra_bronlezing": true,
+      "lastObservedLayout_blijft_alleen_diagnose": true,
+      "geen_certificering": true
+    }
+  },
+  "grenzen": {
+    "per_input_bytes": 8388608,
+    "fontregistraties": 64,
+    "substituties": 64,
+    "font_input_bytes_totaal": 33554432,
+    "wachtende_hashbytes": 33554432,
+    "wachtende_hashjobs": 256,
+    "framebewijzen": 64,
+    "gedrag": "Vóór nieuwe retentie/hashkopieën begrenzen; onbekende/shared input, onbekende substitutiebasis, hashfouten en grenzen leveren alleen ongeldig/onvolledig bewijs op, raw-resultaat/foutidentiteit behouden."
+  },
+  "native": {
+    "geslaagd": true,
+    "antwoorden": 18,
+    "geobserveerd": 18,
+    "frameomgeving_stabiel": 18,
+    "actuele_omgeving_stabiel": 18,
+    "raster_stabiel": 18,
+    "layoutomgeving_gelijk": 16,
+    "layoutinput_fingerprint": 18,
+    "canvasbericht_beschikbaar": 0,
+    "fonts_per_antwoord": [
+      4
+    ],
+    "substituties_per_antwoord": [
+      4
+    ],
+    "fouten": {
+      "gui": [],
+      "engine": [],
+      "console": []
+    },
+    "certificaten": 0,
+    "grens": "Fingerprints van werkelijk waargenomen raw-inputs, onvolledige begintoestand/hostlevensduur blijft expliciet onbekend. Geen volledige residentomgeving-/pixel-/native-admissiecertificering.",
+    "onbekende_kanalen": [
+      "mediaTokens"
+    ],
+    "fontbegintoestand_alle_onbekend": true,
+    "hostcaptures": 72,
+    "max_bronlezen_ms": 166,
+    "types": {
+      "sync": 9,
+      "buildFrame": 7,
+      "buildPages": 2
+    },
+    "autocorrectie": false,
+    "schema": 2,
+    "geserveerde_worker": {
+      "url": "tauri://localhost/assets/chunk-Q7OC7M5Q-hSWNb2B7.js",
+      "bytes": 702613,
+      "sha256": "e1a00f204d9f180778d24bb63c6f9d1f19a59d8f020015d090afba32f38a4c88"
+    },
+    "geserveerde_kern": {
+      "url": "tauri://localhost/assets/docx_edit_bg-CeLmWuKk.wasm",
+      "bytes": 24666017,
+      "sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01"
+    },
+    "lange_invoer": {
+      "tekens": 1110,
+      "interval_ms": 2,
+      "laatste_keyup_ms": 36831,
+      "begin_tot_bron_ms": 13993,
+      "laatste_keyup_tot_bron_ms": 363,
+      "laatste_keyup_tot_frame_ms": 1353,
+      "begin_tot_frame_ms": 14983,
+      "paginas": 65,
+      "laatste_frame_tekst": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+      "wall_begin_tot_frame_ms": 15143,
+      "wall_verzonden_tot_frame_ms": 13315,
+      "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+    },
+    "stappen": [
+      "Afzonderlijke fysieke delete-only en herstel exact in bron en render, met bron/vectorbewijscaptures",
+      "Lange fysieke tekstinvoer zonder antwoordvertraging, renderframe en bronexacte Undo/Redo-groepen",
+      "Fysiek typen, Shift-selectie, vervangen en Save vóór tekstantwoord; DOCX onafhankelijk exact teruggelezen",
+      "Niet opslaan zonder tekstantwoord; nieuw document en laat antwoord behouden bron en invoer"
+    ],
+    "delete_vector_gelijk": true,
+    "bewaarde_tabellen_exact": 128,
+    "tussenframes": {
+      "polls": 111,
+      "pending": 69,
+      "nieuw_voor_laatste_keyup": 0,
+      "overgeslagen": 0
+    }
+  },
+  "betekenis": "Vier werkelijke geregistreerde fontbytebuffers en vier substituties; media/noot-leegte, partial/local-lowering/window/retain-flags en genormaliseerde raw-layoutinput staan met bytehashes/waarden vast. De18 frame/current/rasterfingerprints blijven rond bestaande paint/replay gelijk,16 frameomgevingen gelijk aan laatste layoutomgeving. Geen volledige residentomgeving-equivalentie: fontbegintoestand blijft onbekend, mediaTokens niet gezien, geen relevante canvas-acks tijdens proofvenster. Rasterlabels juist via gepinde echte bron; geen native niet-default zoom/DPR-acceptatie.",
+  "voorpogingen": {
+    "eerste_syntaxfout": "Eén ontbrekende sluitaccolade vóór build met node --check ontdekt en hersteld; eerste helper bewaard.",
+    "retentietest": "Na toevoegen hashwachtrijgrens verwachtte de test ten onrechte meteen een current-object bij verzadigde wachtrij. Veilige observed=false-terugval plus herstel na aflopen jobs expliciet getoetst.",
+    "eerste_build": "Private input werd tijdens de eerste build aangescherpt; ELF3519 niet voor native acceptatie gebruikt.",
+    "testkopie": "Drie herkomsttests misten een losse helpertekst. Bytegelijke helper gekopieerd, definitieve ingebedde inputhash bleef exact gelijk. Tests daarna groen.",
+    "tweede_build": "Pr/Er waren aanvankelijk als zoom/DPR omgekeerd benoemd. Gecontroleerd tegen echte canvastoewijzing: Pr=devicePixelRatio, Er=zoom, or=activePageIds. ELF56ac niet als native bewijs gebruikt.",
+    "definitief": "Alleen ELF9594 uit opnieuw bevroren, correct benoemde inputs native getoetst; werkelijk geserveerde workerbytes/SHA verplicht en exact.",
+    "productgewijzigd": false
+  },
+  "behoud": {
+    "desktopreferenties_exact": 89,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 89
+  },
+  "referenties": {
+    "bestaand_exact": 89,
+    "nieuw_behouden": 3,
+    "totaal": 92,
+    "lijst": ".local/integratiecontrole/native-frameomgeving-geijkt/referenties-nacontrole.json"
+  },
+  "visueel_bekeken": [
+    "Delete zonder slotpunt, tekst en tabelrijen leesbaar",
+    "Herstelde/bewaarde selectievervanging, Ready na bewaren"
+  ],
+  "niet_getoetst": [
+    "Volledige oorspronkelijke fontstore/media-token-default en host-owner/load/canvaslevensduur",
+    "Oorspronkelijke canvasoverdracht vóór routehook, niet-default native zoom/DPR, echte gewijzigde media/nootinhoud in GUI",
+    "Certificerende native ontvanger, immutable paint-only buffer, fysieke paint/FPS, volledige65pagina-/IME-/langelevensduuracceptatie",
+    "Schone ABBA of snelheidswinst, volledige producttestsuite/TypeScript/frontendherbouw/Rustworkspace",
+    "Andere platforms/schema3/edities/installers/hosted/CI"
+  ],
+  "volgende_stap": "Begintoestand en setters vanaf echte raw-constructie/workerbootstrap transitiegericht auditten; defaults niet raden. Host-owner/load/worker/canvasoverdracht vanaf constructie volgen, inclusief reset/cancel/late antwoorden en niet-default zoom/DPR. Alleen met volledige omgevings-/levensduurbinding immutable paint-only snapshot vóór bronmutaties vastleggen; actuele queries/guards behouden.",
+  "archief": {
+    "bestand": "2026-11-30-writer-native-frameomgeving.tar.gz",
+    "sha256": "078846c56a5f33eb32d7bb86c51890c4b595bf19b5869dc6cac7ba4b796f4041",
+    "bytes": 1780960,
+    "inhoud": "Niet geaccepteerde voorpogingen en definitieve helper/tests/patches, freeze/runtimeshás, native rapport/synthetisch DOCX/beelden, analyses/buildlogs en manifest; geen target/dist/ELF."
+  }
+}
