@@ -4,10 +4,11 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import http from 'node:http';
 import { createRequire } from 'node:module';
+import { assertSupervised } from './db-contract.mjs';
 import { hash,git,inventory,products,privateEndpoint,verifyRequest,verifyPackage,verifyFixture } from './contracts.mjs';
 const [requestFile,requestSha256]=process.argv.slice(2);
 assert(requestFile&&requestSha256,'Usage: node run-hosted.mjs APPROVED_REQUEST.json EXACT_REQUEST_SHA256');
-const request=await verifyRequest(requestFile,requestSha256);assert.deepEqual(request.selectedShells,['database']);assert.equal(request.combinedWordDelete,false);assert.equal(request.packages.database.route,'/');
+const request=await verifyRequest(requestFile,requestSha256);assertSupervised(request);assert.deepEqual(request.selectedShells,['database']);assert.equal(request.combinedWordDelete,false);assert.equal(request.packages.database.route,'/');
 const require=createRequire(path.join(request.repo,'package.json'));
 const {chromium}=require('playwright'),{unzipSync}=require('fflate'),{DOMParser}=require('@xmldom/xmldom');
 const mod=process.platform==='darwin'?'Meta':'Control',wordKey=process.platform==='darwin'?'Alt+Backspace':'Control+Backspace';
@@ -79,7 +80,7 @@ async function save(p,kind,name,expected){
 async function feedback(p,pkg){
   const before=mockRequests.length,button=p.getByRole('button',{name:'Send feedback',exact:true});assert.equal(await button.count(),1);await button.click();
   const d=p.getByRole('dialog',{name:'Send feedback',exact:true});await d.waitFor();
-  const contextText=await d.locator('.office-feedback-context').innerText();assert.equal(contextText,products[pkg.key]+' Ã‚Â· '+request.version+' Ã‚Â· '+os+' Ã‚Â· browser');
+  const contextText=await d.locator('.office-feedback-context').innerText();assert.equal(contextText,products[pkg.key]+' \u00b7 '+request.version+' \u00b7 '+os+' \u00b7 browser');
   assert((await d.innerText()).includes('private review inbox'));assert.equal(await d.locator('input[type=file]').count(),0);assert.equal(await d.getByRole('link').count(),0);
   const title=d.getByLabel('Title',{exact:true}),description=d.getByLabel('Description',{exact:true});assert(await title.evaluate(e=>e===document.activeElement));
   const beforeCancel=mockRequests.length;await title.fill('Cancelled DB draft');await description.fill('Synthetic cancelled draft; no submission.');await d.locator('.oa-modal-voet').getByRole('button',{name:'Cancel',exact:true}).click();await d.waitFor({state:'hidden'});assert.equal(mockRequests.length,beforeCancel);assert(await button.evaluate(e=>e===document.activeElement));await button.click();await d.waitFor();assert.equal(await title.inputValue(),'Cancelled DB draft');
@@ -88,7 +89,7 @@ async function feedback(p,pkg){
   await d.getByRole('button',{name:'Send feedback',exact:true}).click();const status=d.getByRole('status');await status.waitFor();assert((await status.innerText()).includes('private review inbox'));assert.equal(await d.getByRole('link').count(),0);
   assert.equal(mockRequests.length,before+1);const req=mockRequests.at(-1),body=req.body;assert.deepEqual(Object.keys(body).sort(),['app','appVersion','category','message','website']);
   assert.equal(body.app,'open-office-studio');assert.equal(body.appVersion,request.version);assert.equal(body.website,'');assert.equal(body.category,'general');
-  assert.equal(body.message,`Hosted private feedback\n\nSynthetic intercepted integration check only. No real inbox submission.\n\nProduct: ${products[pkg.key]}\nPlatform: ${os} Ã‚Â· browser`);
+  assert.equal(body.message,`Hosted private feedback\n\nSynthetic intercepted integration check only. No real inbox submission.\n\nProduct: ${products[pkg.key]}\nPlatform: ${os} \u00b7 browser`);
   const close=d.locator('.oa-modal-voet').getByRole('button',{name:'Close',exact:true});assert.equal(await close.count(),1);await close.click();await d.waitFor({state:'hidden'});
   pkg.feedback={buttonCount:1,context:contextText,cancelSentNothing:true,cancelRestoredFocus:true,cancelDraftRetained:true,privateMockRequests:1,payloadKeys:Object.keys(body).sort(),livePost:false};
 }

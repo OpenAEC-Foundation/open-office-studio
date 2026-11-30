@@ -40,7 +40,7 @@ bytes must exactly match Q; the receipt records their actual SHA256. Other QA fi
 are explicitly verified copies, not all claimed to have executed in the producer.
 Root fills the finalized Q/file hashes into fresh request copies after review.
 
-To keep the application workspace at C, copy the five actual QA module files from
+To keep the application workspace at C, copy the six actual QA module files from
 their Q Git blobs to an ignored `.local/db-qa-Q/` directory. Do not run a dirty Q
 worktree as though it were application C. Requests require exact hashes, a fresh
 deadline and unique artifact/browser directories. No application helper is modified.
@@ -65,26 +65,50 @@ or Presentation case runs. New UI assertions are:
 - exact allowlisted payload/private receipt and no attachment/GitHub/public fallback;
 - owned browser/server cleanup; no backend/storage privacy claim from a mock.
 
-The shared 15-minute deadline is passed to the producer and consumer. Producer
-steps leave two minutes; the browser guard closes its own resources before the
-deadline and preserves failure if it expires. Timeout/failure never authorizes a
-retry or a native run. Actual child/resource cleanup on any timeout must be
-checked, not assumed from a green status.
+The same allocationStartEpochMs/deadlineEpochMs is required for both phases;
+the span cannot exceed 900 seconds and the producer receipt must match it exactly.
+The external supervisor records its own PID and only the PID/tree from its spawn.
+It pins its own reviewed bytes, then launches the producer or consumer as a child.
+Every Git/source/QA check, build, inventory and browser finalization is therefore
+inside that separately killable child, not before the supervisor's clock. Both
+children refuse direct unsupervised invocation and bind the actual parent PID.
 
-## Preparation checks and next commands
+Producer steps reserve 120 seconds, the consumer requests cleanup 10 seconds
+before the shared deadline, and the external supervisor stops only its own child
+tree 5 seconds before that deadline. Timeout status is written before termination;
+stdout/stderr and kill-result bytes are retained. A second independent controller
+timer forces controller exit at the absolute deadline even if a child's finally
+or exit observation hangs. At timeout the controller exits explicitly after its
+receipt rather than relying on idle handles. Unknown resource cleanup remains an
+explicit limitation, never PASS. Each phase receipt and allocation cannot be
+overwritten; the second phase must reuse the original epochs and Q identity.
 
-Nine synthetic receipt/HTML guard tests PASS: correct root assets accepted;
-borrowed `/office/`, invented `/database/`, stale C, borrowed producer hash, wrong
-entry/missing checker, changed source binding, external/unknown assets, dev HTML
-and failed end-source audit rejected. Five `node --check` calls PASS. These are
-only QA contract/parser checks; there is no new frontend/browser/native PASS.
+## Review correction and preparation checks
 
-After root review and a fresh bounded allocation (not now):
+The unexecuted prior Q 8d520188 contained four actual mojibake sequences
+U+00C3/U+201A/U+00C2/U+00B7 from accidental cp1252 re-decoding. Product C and the
+six successfully executed original Office driver use U+00B7 correctly. This
+revision reconstructs the DB driver from the original immutable UTF-8 bytes and
+uses explicit JavaScript \u00b7 escapes; neither C nor the six proofs changes.
+The actual context-expression test evaluates that driver expression against an
+independent expected context string and rejects those mojibake codepoints.
+
+Fifteen checks PASS: eleven synthetic receipt/HTML/context guards and four
+supervisor checks. The supervisor checks actually run tiny owned Node processes,
+including a parent with a hanging finally and a grandchild writing a pulse file.
+The timeout terminates that own tree, the pulse stops and the grandchild PID is
+absent. Original child success/failure/stdout/stderr and budget-uplift rejection
+are checked. Eight node --check parser checks PASS. No Database frontend, browser,
+Office engine or native app is executed by these QA checks.
+
+After root review and a fresh bounded allocation (not now), copy all six module
+blobs from the final Q and fill one shared start/deadline plus unique supervisor
+directory in both fresh requests. Enable only the reviewed exact request copies:
 
 ```text
-node <copied-Q>/producer.mjs <enabled-build-request.json> <exact-request-sha256>
+node <copied-Q>/supervisor.mjs build <enabled-build-request.json> <exact-request-sha256>
 # Only after schema-2 producer/checker/full inventory/source gates PASS:
-node <copied-Q>/run-database.mjs <enabled-browser-request.json> <exact-request-sha256>
+node <copied-Q>/supervisor.mjs browser <enabled-browser-request.json> <exact-request-sha256>
 ```
 
 Native Database builds already reported by other owners are not borrowed as

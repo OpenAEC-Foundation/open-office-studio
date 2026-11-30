@@ -37,6 +37,23 @@
       "new": "browser=await chromium.launch({headless:true});report.browserVersion=await browser.version();context="
     }
   ],
-  "derivedDriverSha256": "c6a70c9c7d9ecaefeb47e425e989523cac0a346d6403aa030a8f0395352ac761",
-  "runtimeValidated": false
+  "derivedDriverSha256": "e13ad832be45c028201edd940c167db508433fb6138eca7cdd88bcbf04b095d4",
+  "runtimeValidated": false,
+  "encodingCorrection": {
+    "old": "\u00b7",
+    "new": "\\u00b7",
+    "occurrences": 4
+  },
+  "mandatorySupervisionGuard": {
+    "old": "const request=await verifyRequest(requestFile,requestSha256);",
+    "new": "const request=await verifyRequest(requestFile,requestSha256);assertSupervised(request);"
+  },
+  "mandatorySupervisionImport": "import { assertSupervised } from './db-contract.mjs';",
+  "oldUnexecutedDriverCommit": "8d52018816b0671b156a9b53706c3650b0eef702",
+  "oldDriverMalformedCodepoints": [
+    "U+00C3",
+    "U+201A",
+    "U+00C2",
+    "U+00B7"
+  ]
 }

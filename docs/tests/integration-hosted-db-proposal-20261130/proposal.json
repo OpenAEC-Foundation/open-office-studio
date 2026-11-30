@@ -1,5 +1,5 @@
 {
-  "status": "QA_ONLY_PREPARED_REVIEW_PENDING_EXECUTION_DISABLED",
+  "status": "QA_ONLY_REVIEW_CORRECTED_EXECUTION_DISABLED",
   "applicationSource": "7d34e682694dd5c9f4afaf525abd1627863e9883",
   "applicationTree": "5a2a8a1008183a8c88ad7f7fcdbfba9fd211f064",
   "version": "2026.48.2",
@@ -14,29 +14,29 @@
   "livePost": false,
   "priorSixBuildsRepeated": false,
   "sourceFunctionFilesChanged": false,
-  "guardsPassed": 9,
-  "syntaxChecksPassed": 5,
-  "guardLogSha256": "41b0602018fa0ab47814ad5999100762ac4cdacfab0445471d1eb1cf683c8000",
+  "guardsPassed": 15,
+  "syntaxChecksPassed": 8,
+  "guardLogSha256": "55797106c307a7df8e19efb9d99fe7a8de9ebf2db431e1bb45121832e3749e0e",
   "files": [
     {
       "path": "qa/hosted-database-20261130/.gitattributes",
-      "bytes": 37,
-      "sha256": "4d38de9387fac6b5142720dc95f954a18a256d7da777fff6d20541fd059901a3"
+      "bytes": 39,
+      "sha256": "9a73bfd05139fd49aa5ec39eb200ebbba8ab905974d2edfa85f84649b0e0ac42"
     },
     {
       "path": "qa/hosted-database-20261130/browser-request.template.json",
-      "bytes": 3284,
-      "sha256": "ca03c5d3aa0ab9a353abf7d5e14da476bc095703d3a416afa8ebc1dfdc640829"
+      "bytes": 3502,
+      "sha256": "b65154980bda39e33b1714ffed306130cc33950ee3ff8e70bfb751e526126462"
     },
     {
       "path": "qa/hosted-database-20261130/build-request.template.json",
-      "bytes": 1950,
-      "sha256": "2d2551d5e6045a929e90af80282904ac5b94329acf6035f1c0451f06ad0877ed"
+      "bytes": 2168,
+      "sha256": "8ac7d32c24551203c2b69c464478ec503522712a332898e08357bd8d4c25713b"
     },
     {
       "path": "qa/hosted-database-20261130/contract.node-test.mjs",
-      "bytes": 3023,
-      "sha256": "6e28f19c5c7c6b620496d597f890ad8cfe545325eed507631c9d3c8f8fd305c0"
+      "bytes": 4052,
+      "sha256": "9de41ddaabcaa022571e9a3f0a34d275ab88f5c4af675e85d506cddb952e30c8"
     },
     {
       "path": "qa/hosted-database-20261130/contracts.mjs",
@@ -45,13 +45,13 @@
     },
     {
       "path": "qa/hosted-database-20261130/db-contract.mjs",
-      "bytes": 6235,
-      "sha256": "eb1544c7e388a149840c380cfc560dbc8f452aaa2bf0c0dda587909ed24427ef"
+      "bytes": 6936,
+      "sha256": "b867454665cf6419b5d9dd18b9e2c9735d1f0717f2a672c558fb608fc9fbab05"
     },
     {
       "path": "qa/hosted-database-20261130/driver-delta.json",
-      "bytes": 3116,
-      "sha256": "f8c40c13de0394afdb1533f43e1481a6ba4eef982b2bc926c5fc539a6c486fc4"
+      "bytes": 3686,
+      "sha256": "2e668dedfb3b1ac1f966ef943595c3296156f2365410a8cdea539bec7163f734"
     },
     {
       "path": "qa/hosted-database-20261130/office-contracts.mjs",
@@ -60,18 +60,46 @@
     },
     {
       "path": "qa/hosted-database-20261130/producer.mjs",
-      "bytes": 4029,
-      "sha256": "514df66e0a1fe4814f19dd8c6b4fd157e65f52e8b4d2aa169233d37e61441110"
+      "bytes": 4175,
+      "sha256": "f06990e4f62b7503b276924c20d38831f129c88d22eca0e09554fdd5e4f63950"
     },
     {
       "path": "qa/hosted-database-20261130/run-database.mjs",
-      "bytes": 16182,
-      "sha256": "c6a70c9c7d9ecaefeb47e425e989523cac0a346d6403aa030a8f0395352ac761"
+      "bytes": 16250,
+      "sha256": "e13ad832be45c028201edd940c167db508433fb6138eca7cdd88bcbf04b095d4"
     },
     {
       "path": "qa/hosted-database-20261130/source-inputs.json",
       "bytes": 937,
       "sha256": "d392ed602676edcf9616124d0c9478b2a3f64725fe032e52738ffdf8ed37cc16"
+    },
+    {
+      "path": "qa/hosted-database-20261130/supervisor.mjs",
+      "bytes": 6830,
+      "sha256": "a23dc4f9f29cb6ef6d540e67ccfd5cfb4b283b53d804caf54cee6d07585d849d"
+    },
+    {
+      "path": "qa/hosted-database-20261130/supervisor.node-test.mjs",
+      "bytes": 3220,
+      "sha256": "d0d344064155da9d2e968edba656616d090afbb6c583d98aae20d93803ef26b3"
     }
-  ]
+  ],
+  "reviewCorrection": {
+    "priorQaCommit": "8d52018816b0671b156a9b53706c3650b0eef702",
+    "priorDbDriverExecuted": false,
+    "productMiddleDot": "U+00B7",
+    "oldMalformedCodepoints": [
+      "U+00C3",
+      "U+201A",
+      "U+00C2",
+      "U+00B7"
+    ],
+    "driverReconstructedFromImmutableOriginal": true,
+    "externalSupervisorMaximumMs": 900000,
+    "sharedEpochsAcrossPhases": true,
+    "supervisorCleanupReserveMs": 5000,
+    "directUnsupervisedChildRefused": true,
+    "tinyNodeOnlyTimeoutTest": true,
+    "actualDatabaseBuildOrBrowserStarted": false
+  }
 }

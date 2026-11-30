@@ -8,11 +8,19 @@ export const SOURCE='7d34e682694dd5c9f4afaf525abd1627863e9883';
 export const TREE='5a2a8a1008183a8c88ad7f7fcdbfba9fd211f064';
 export const OUT='apps/database-studio/dist';
 export const QA_ROOT='qa/hosted-database-20261130/';
-export const QA_FILES=['producer.mjs','db-contract.mjs','contracts.mjs','office-contracts.mjs','run-database.mjs'];
+export const QA_FILES=['producer.mjs','db-contract.mjs','contracts.mjs','office-contracts.mjs','run-database.mjs','supervisor.mjs'];
 export const SOURCE_INPUTS=['package.json','pnpm-lock.yaml','versie.json','apps/database-studio/vite.config.ts','apps/database-studio/index.html','apps/database-studio/src/main.tsx','scripts/kopieer-licenties.mjs','scripts/controleer-database-bundel.mjs'];
 export const hash=b=>createHash('sha256').update(b).digest('hex');
 export const git=(repo,...args)=>execFileSync('git',args,{cwd:repo,encoding:'utf8'}).trim();
 export const gitBytes=(repo,commit,file)=>execFileSync('git',['show',commit+':'+file],{cwd:repo});
+export function assertSupervised(r){
+  assert.equal(process.env.OOS_DB_QA_SUPERVISED,'1','External reviewed supervisor is mandatory');
+  assert.equal(process.env.OOS_DB_QA_PARENT_PID,String(process.ppid));
+  assert.equal(process.env.OOS_DB_QA_DEADLINE_MS,String(r.deadlineEpochMs));
+  assert(Number.isSafeInteger(r.allocationStartEpochMs)&&Number.isSafeInteger(r.deadlineEpochMs));
+  assert(r.allocationStartEpochMs<=Date.now()&&r.deadlineEpochMs>Date.now());
+  assert(r.deadlineEpochMs-r.allocationStartEpochMs<=900000,'No per-phase deadline uplift');
+}
 export async function inventory(root){
   assert(!(await fs.lstat(root)).isSymbolicLink());const files={};
   async function visit(dir,prefix=''){for(const e of (await fs.readdir(dir,{withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name))){assert(!e.isSymbolicLink());const name=prefix+e.name,p=path.join(dir,e.name);if(e.isDirectory())await visit(p,name+'/');else{assert(e.isFile());files[name]=hash(await fs.readFile(p));}}}
@@ -38,6 +46,7 @@ export function qualifyRootHtml(html,files){
   }
 }
 export function validateReceipt(receipt,r){
+  assert.equal(receipt.allocationStartEpochMs,r.allocationStartEpochMs);assert.equal(receipt.deadlineEpochMs,r.deadlineEpochMs);
   assert.equal(receipt.schemaVersion,2);assert.equal(receipt.kind,'DATABASE_ROOT_PRODUCTION_FRONTEND');
   assert.equal(receipt.source,SOURCE);assert.equal(receipt.tree,TREE);assert.equal(receipt.version,'2026.48.2');assert.equal(receipt.route,'/');assert.equal(receipt.base,'/');assert.equal(receipt.outDir,OUT);assert.equal(receipt.entryConfig,'apps/database-studio/vite.config.ts');
   assert.equal(receipt.producer.qaCommit,r.qaCommit);assert.equal(receipt.producer.entryPath,QA_ROOT+'producer.mjs');assert.equal(receipt.producer.executedEntrySha256,r.qaFileSha256[QA_ROOT+'producer.mjs']);assert.equal(receipt.producer.executedModuleSha256,r.qaFileSha256[QA_ROOT+'db-contract.mjs']);

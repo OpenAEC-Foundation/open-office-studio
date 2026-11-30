@@ -6,11 +6,12 @@
   "version": "2026.48.2",
   "qaCommit": null,
   "qaFileSha256": {
-    "qa/hosted-database-20261130/producer.mjs": "514df66e0a1fe4814f19dd8c6b4fd157e65f52e8b4d2aa169233d37e61441110",
-    "qa/hosted-database-20261130/db-contract.mjs": "eb1544c7e388a149840c380cfc560dbc8f452aaa2bf0c0dda587909ed24427ef",
+    "qa/hosted-database-20261130/producer.mjs": "f06990e4f62b7503b276924c20d38831f129c88d22eca0e09554fdd5e4f63950",
+    "qa/hosted-database-20261130/db-contract.mjs": "b867454665cf6419b5d9dd18b9e2c9735d1f0717f2a672c558fb608fc9fbab05",
     "qa/hosted-database-20261130/contracts.mjs": "09ca481cea3ed1951cb07fd8110a4e8efe30d70182d55dee043f677964140a3c",
     "qa/hosted-database-20261130/office-contracts.mjs": "eda83be47a712d81bb6d26ff7b83ad7db04ce63b24547ff6a0d85587ea013f92",
-    "qa/hosted-database-20261130/run-database.mjs": "c6a70c9c7d9ecaefeb47e425e989523cac0a346d6403aa030a8f0395352ac761"
+    "qa/hosted-database-20261130/run-database.mjs": "e13ad832be45c028201edd940c167db508433fb6138eca7cdd88bcbf04b095d4",
+    "qa/hosted-database-20261130/supervisor.mjs": "a23dc4f9f29cb6ef6d540e67ccfd5cfb4b283b53d804caf54cee6d07585d849d"
   },
   "sourceInputSha256": {
     "package.json": "95c696318570db9c9d7234a05a5c82801b96a36cf21ff1e50c8afb740b94b70d",
@@ -27,5 +28,7 @@
   "route": "/",
   "base": "/",
   "outDir": "apps/database-studio/dist",
-  "artifactDir": ".local/database-producer-ALLOCATION_NONCE"
+  "artifactDir": ".local/database-producer-ALLOCATION_NONCE",
+  "allocationStartEpochMs": null,
+  "supervisorDir": ".local/database-supervisor-ALLOCATION_NONCE"
 }
