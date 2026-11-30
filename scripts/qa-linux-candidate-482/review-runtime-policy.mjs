@@ -5,8 +5,9 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {buildPolicyProbe,qualifyPolicyObservation,policyPaths} from './runtime-policy.mjs';
-const commits=['cdbd970f','2399716c'];
-const inputs=policyPaths.map((path,i)=>{const bytes=execFileSync('git',['show',commits[i]+':'+path]);return {path,bytes,sha256:createHash('sha256').update(bytes).digest('hex')};});
+const plan=JSON.parse(await readFile(new URL('./plan.json',import.meta.url)));
+assert.equal(plan.application.commit,'9a9bdbab5692ea444030a2e8e5ba7a9be7e58280');
+const inputs=policyPaths.map(path=>{const bytes=execFileSync('git',['show',plan.application.commit+':'+path]),pin=plan.runtimePolicy.sources.find(p=>p.path===path);assert.equal(createHash('sha256').update(bytes).digest('hex'),pin.sha256);return {path,bytes,sha256:pin.sha256};});
 const probe=buildPolicyProbe(inputs),webkit='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 Version/60.5 Safari/605.1.15';
 function observed({platform='Linux x86_64',userAgent=webkit,native=true,invoke=true}={}){
  const context=vm.createContext({window:native?{__TAURI_INTERNALS__:invoke?{invoke(){}}:{}}:{},navigator:{platform,userAgent}});

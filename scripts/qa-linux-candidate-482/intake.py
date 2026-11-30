@@ -11,8 +11,9 @@ assert os.environ['GITHUB_ACTIONS']=='true' and os.environ['RUNNER_ENVIRONMENT']
 assert os.environ['OOS_ALLOCATION_TOKEN']==allocation['token']
 assert os.environ['GITHUB_WORKFLOW_REF']==allocation['workflowRef']
 if allocation.get('executionRun'):assert os.environ['GITHUB_RUN_ID']==str(allocation['executionRun'])
-assert app==dict(commit='fe4796f778524115e3769fcb88059b0588684d52',tree='51d9867740b7cafc461dd9729d336f4c52001d9b',version='2026.48.2')
-assert p['run']==46400351205 and isinstance(p['job'],int) and p['job']>0 and isinstance(p['attempt'],int) and p['attempt']>0
+assert config['candidateLabel']=='C3'
+assert app==dict(commit='9a9bdbab5692ea444030a2e8e5ba7a9be7e58280',tree='10d9689f84d53f30118a1a5f06a8dd086a5d9854',version='2026.48.2')
+assert p['run']==46420878522 and p['job']==141855423259 and p['attempt']==1
 for key in ('artifactZipSha256','packageSha256','canonicalReportSha256','centralDirectorySha256'):assert re.fullmatch('[0-9a-f]{64}',p[key] or '')
 assert isinstance(p['artifactId'],int) and p['artifactId']>0 and isinstance(p['packageMember'],str)
 repo='OpenAEC-Foundation/open-office-studio';assert os.environ['GITHUB_REPOSITORY']==repo

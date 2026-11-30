@@ -9,9 +9,11 @@ if(plan.candidateLabel==='C3-pending'){
  assert.equal(process.argv.slice(2).join(' '),'--inspect','BLOCKED: C3 source/package/allocation not available');
  console.log(JSON.stringify({status:'prepared-disabled-pending-C3',source:null,package:null,allocation:null,tableAdapter:'review-required',nativeResult:'NOTRUN; historical C2 not borrowed'},null,2));process.exit(0);
 }
-assert.equal(plan.application.commit, 'fe4796f778524115e3769fcb88059b0588684d52');
-assert.equal(plan.application.tree, '51d9867740b7cafc461dd9729d336f4c52001d9b');
+assert.equal(plan.candidateLabel,'C3');
+assert.equal(plan.application.commit, '9a9bdbab5692ea444030a2e8e5ba7a9be7e58280');
+assert.equal(plan.application.tree, '10d9689f84d53f30118a1a5f06a8dd086a5d9854');
 assert.equal(plan.application.version, '2026.48.2');
+assert.equal(plan.producer.run,46420878522);assert.equal(plan.producer.job,141855423259);assert.equal(plan.producer.attempt,1);
 assert.equal(plan.ready, false);
 assert.equal(typeof plan.executionImplemented, 'boolean');
 assert(plan.allocation===null||plan.allocation.approved===false,'No active allocation in disabled inspection');
@@ -22,7 +24,9 @@ for (const input of plan.sourceInputs) {
   assert.equal(createHash('sha256').update(bytes).digest('hex'), input.sha256);
   assert.equal(createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex'), input.gitBlob);
 }
+assert.equal(plan.sourceInputs.length,14);
+for(const pin of [...plan.runtimePolicy.sources,...plan.tableCaretProbe.uiSourceInputs])assert(plan.sourceInputs.some(v=>v.path===pin.path&&v.sha256===pin.sha256),'All actual candidate helper/UI pins independently checked');
 if (process.argv.slice(2).join(' ') !== '--inspect') {
   throw new Error('BLOCKED: preparation-only harness; no reviewed activation, exact package binding or root host allocation. No native action performed.');
 }
-console.log(JSON.stringify({status:'prepared-disabled', source:plan.application, verifiedGitInputs:plan.sourceInputs.length, executionImplemented:plan.executionImplemented, ready:false, packageBindingPresent:Boolean(plan.producer.artifactId && plan.producer.packageSha256 && plan.producer.canonicalReportSha256), allocationPresent:Boolean(plan.allocation?.approved), historicalAllocationPresent:Boolean(plan.allocation), nativeResult:'NOT RUN BY THIS INSPECTION'}, null, 2));
+console.log(JSON.stringify({status:'prepared-disabled', source:plan.application, verifiedGitInputs:plan.sourceInputs.length, executionImplemented:plan.executionImplemented, ready:false, packageBindingPresent:Boolean(plan.producer.artifactId && plan.producer.packageSha256 && plan.producer.canonicalReportSha256), allocationPresent:Boolean(plan.allocation?.approved), nativeResult:'NOT RUN BY THIS INSPECTION'}, null, 2));

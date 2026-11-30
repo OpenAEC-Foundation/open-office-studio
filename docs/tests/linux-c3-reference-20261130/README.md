@@ -6,13 +6,21 @@ owner. Isolated QA branch codex/linux-c3-reference-20261130 starts from the reta
 f00909ad C2 proof/disabled-probe head. Product bytes have not changed here. Runtime
 application checkout is separate from QA HEAD when explicitly allocated later.
 
-No C3 pin/package/runner allocation has been received at this preparation point.
-plan.json has application/producer/allocation=NULL, ready=false, C3-pending and
-tableCaretProbe.enabled=false. Old tuples are historicalC2 only, never C3 input.
+Frozen C3 source is now9a9bdbab5692ea444030a2e8e5ba7a9be7e58280 /
+tree10d9689f84d53f30118a1a5f06a8dd086a5d9854 /2026.48.2. The exact official
+Desktop producer46420878522/attempt1 has own Linux job141855423259 in progress.
+No official C3 archive/member/report/manifest bytes or runner allocation yet.
+plan.json has ready=false, allocation=NULL and tableCaretProbe.enabled=false;
+all current package ID/hash/size/member/report fields remain NULL. Old tuples
+are historicalC2 only, never C3 input. Actual source bytes/tree and14 source pins
+were independently checked from Git, including both helpers and four ordinary
+GoTo/dialog/translation source files. Intake requires this exact C3 producer/job/a1.
 No workflow registration/dispatch/host/download/app/native/capture is authorized
 by these files. Old consumed allocations and all C2 failures stay unchanged.
-Intake/source inspector exact product constants and package-member manifest must
-be repinned/reviewed once root supplies actual C3 bytes, not guessed now.
+Intake/source inspector exact product constants are rebound to this C3. Current
+member/report files are explicit pending placeholders; old C2 manifests cannot be
+accepted as current C3 bytes. Root must supply/review the actual official C3
+package-member manifest and hashes, never guessed from the prior archive.
 
 Reviewable table wiring is added only in the existing owned QA scripts. The
 prepared source fixture is the unchanged pinned original table input, SHA
@@ -43,20 +51,20 @@ are rejected; oneQ/save/independent-cell/Undo/saved-restore order is required be
 word-delete. Existing pure table controller/XML negatives and exact lifecycle/
 diagnostic regressions pass. These do not imply C3 native or product acceptance.
 
-Still OPEN: root immutable C3 source/tree/version/producer/Linuxjob/attempt,
-official Office ZIP/member/report hashes+sizes+member manifest, source pin review,
+Still OPEN: official Office ZIP/member/report hashes+sizes+member manifest, final QA review,
 one disposable Ubuntu22.04 allocation and canonical administrative activation.
 No new appbuild, no main/tag/publication, no #27/#380/#401 scope.
 
 ## Pending C3 actual runtime/policy receipt
 
-Root has selected Writer cdbd970f and Presentation2399716c for combined intake;
-these are provisional helper inputs, not a frozen C3 source/package/native GO.
+Frozen C3 includes Writer cdbd970f and Presentation2399716c, whose exact canonical
+helper hashes are163ed30ce03ba02f62e818003ebfb3d52015a5a5038f6c6810884ac39c38e768
+and1338bdbf2ec9e8c1a1f3b3a3fd922f973de5ffe9974d99401c3f493394f3bc72.
 runtime-policy.mjs adds only a small read-only probe. Before driver startup it
 requires exact candidate helper paths and full source SHA256, extracts the one
 nativeLinuxWebKit predicate from each actual checked-out helper, and stores the
-exact combined observation script+hash. Final C3 helper SHA pins are still empty
-in the disabled plan until root supplies/reviews the immutable combined source.
+exact combined observation script+hash. Those actual C3 helper SHA pins are now
+bound in the disabled plan; the offline test reads the frozen C3 Git bytes directly.
 
 Every actual launched module will record navigator.userAgent and navigator.platform,
 the actual Tauri internals presence/invoke type, and BOTH exact pinned source

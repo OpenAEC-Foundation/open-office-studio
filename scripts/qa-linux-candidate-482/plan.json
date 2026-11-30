@@ -2,9 +2,32 @@
   "schemaVersion": 1,
   "ready": false,
   "executionImplemented": true,
-  "reason": "New user-requested C3 Linux retest preparation; no C3 source/package/runner allocation received; old C2 allocations consumed",
-  "application": null,
-  "producer": null,
+  "reason": "Frozen C3 source rebound; own Linux producer running; all actual C3 archive/member/report/manifest/hash fields NULL and no runner allocation",
+  "application": {
+    "commit": "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280",
+    "tree": "10d9689f84d53f30118a1a5f06a8dd086a5d9854",
+    "version": "2026.48.2"
+  },
+  "producer": {
+    "run": 46420878522,
+    "job": 141855423259,
+    "attempt": 1,
+    "artifactId": null,
+    "artifactZipSha256": null,
+    "artifactBytes": null,
+    "packageMember": null,
+    "packageSha256": null,
+    "packageBytes": null,
+    "canonicalReportSha256": null,
+    "installedPayloadSha256": null,
+    "reportArtifact": {
+      "id": null,
+      "bytes": null,
+      "sha256": null
+    },
+    "reportMember": null,
+    "centralDirectorySha256": null
+  },
   "allocation": null,
   "host": {
     "required": "disposable Linux CI VM, exclusive operator, no user GUI",
@@ -16,7 +39,92 @@
     "399": "Suite Presentation direct title canvas CtrlBackspace, boundaries/selection/rapid/ordinaryBackspace, UndoRedo/native save/fullquit/newPID/reopen and PPTX XML",
     "397": "Native feedback UI open/cancel + visibly disabled invalid Send only; no valid submit, no POST"
   },
-  "sourceInputs": [],
+  "sourceInputs": [
+    {
+      "path": "scripts/proef-native-linux-basis.mjs",
+      "bytes": 14471,
+      "sha256": "10be1e73a26e0bbaffabacdb272ca7563c1b9d892df39b203f6e6647dcb50868",
+      "gitBlob": "9be775c94fa988d7a3d18c189a4d5a8c8de9c6d2"
+    },
+    {
+      "path": "docs/tests/ctrl-backspace-20261130/preflight.docx",
+      "bytes": 36620,
+      "sha256": "0ade183fe9fae3e871b0590996afba8338f02e7fa59d2cf1699a0857d688c6dd",
+      "gitBlob": "c756393355133cd783e9ef23384b0a0fdae2dab3"
+    },
+    {
+      "path": "docs/tests/ctrl-backspace-20261130/pptx-baseline.pptx",
+      "bytes": 28316,
+      "sha256": "b0460aae3ae5fc7dd43a87e902da38471c9bb68206eaf2d289433e1bd19c97a2",
+      "gitBlob": "acc68df10b861e1f76634b4c1f64c284329dd72a"
+    },
+    {
+      "path": "docs/tests/ctrl-backspace-20261130/ctrl-backspace-baseline.docx",
+      "bytes": 36620,
+      "sha256": "93d117f4fb26f0d14a01adf2dd4459944aa9a003469fa4e787e4842d05ca980e",
+      "gitBlob": "d43e4f164cef3bb48d3458e8f8abeee74f3251fa"
+    },
+    {
+      "path": "docs/tests/ctrl-backspace-20261130/fixed-writer/report.json",
+      "bytes": 4043,
+      "sha256": "9fccf2ac576971a64085df79485afe12373a53b6ee82c77f31646c853712ff7e",
+      "gitBlob": "f14fb86b171c4435e7b0f2c0a382ffc25fff1570"
+    },
+    {
+      "path": "docs/tests/issue399-20261130/retained/browser4/executed-browser.mjs",
+      "bytes": 6888,
+      "sha256": "db8d6aedbf9f86dd0b9330eafe10adab965ed91370f01bb7b045f852a926661a",
+      "gitBlob": "822113c41f94c2b84f126e98fd1d65e8b6b0ae28"
+    },
+    {
+      "path": "src/feedback/FeedbackKnop.tsx",
+      "bytes": 5472,
+      "sha256": "548a722173338eaab59da9849b7d57920fc6c0d00022b5509e62042e0a825b10",
+      "gitBlob": "6e3559532e46b66931c6cf4e388ce82554555bc2"
+    },
+    {
+      "path": "src/feedback/service.ts",
+      "bytes": 4671,
+      "sha256": "85e24fa677519ea390f3fc7b4ffc5861c57b44e830c732118e68dcd436e437fb",
+      "gitBlob": "65216e1f3fb447d393b6f4d3e6f0cba79c7660b8"
+    },
+    {
+      "path": "src/tekst/zoeken/ZoekPaneel.tsx",
+      "bytes": 24901,
+      "sha256": "cbe9adf3c4532bd6c05a222e8f6d1de40bd1b25be14355c462b09d2e168ec1c0",
+      "gitBlob": "7ffb717f7f8a697f4dfa44c9e3cf3ea2361dc318"
+    },
+    {
+      "path": "src/tekst/zoeken/ganaar.ts",
+      "bytes": 12566,
+      "sha256": "8961e3fcd79e7eea1435bdd38d3c2c5c491b67ddb760e27e3cdb2ee922a2e8df",
+      "gitBlob": "8b1f64d2ae3c6f0ec6577b0c8f8c04ac2547af85"
+    },
+    {
+      "path": "src/werkruimte/Dialoog.tsx",
+      "bytes": 3988,
+      "sha256": "2a17f5ea5d139233d101a1fdfcb3ae66f9921597614addff5412f8b66fb82e8e",
+      "gitBlob": "e629aa21c89ef15f759a790ffa1294ddd7994cf6"
+    },
+    {
+      "path": "src/i18n/locales/en/writer.json",
+      "bytes": 86269,
+      "sha256": "8999478c618ccba7f864066b6eee9d31df5862cc7d7163704653a7c2da8befb0",
+      "gitBlob": "a3a863e3b6ebb7ab77d9ecb69f0e8cafb6e9d503"
+    },
+    {
+      "path": "src/tekst/bewerken/woordwissen.ts",
+      "bytes": 1775,
+      "sha256": "163ed30ce03ba02f62e818003ebfb3d52015a5a5038f6c6810884ac39c38e768",
+      "gitBlob": "a6bd16eba8c8d6b46773683394346c13f9efd9f1"
+    },
+    {
+      "path": "scripts/presentatie-woordwissen.ts",
+      "bytes": 1847,
+      "sha256": "1338bdbf2ec9e8c1a1f3b3a3fd922f973de5ffe9974d99401c3f493394f3bc72",
+      "gitBlob": "231b1441cc25e0fcf880e71299ebdd630f622853"
+    }
+  ],
   "preflight": [
     "Verify attempt-specific successful Linux job/source/tree/version and official unexpired artifact metadata; entire actual archive and exact package/report hash binding before install",
     "Compare independently extracted DEB ELF==installed==actual running executable; app identity/version, own XDG profile, no unrelated app/session, dependencies and bundled runtime independently recorded",
@@ -58,7 +166,7 @@
     "precheckBeforeInstallerDownload": true,
     "localClipboardAllowed": false
   },
-  "candidateLabel": "C3-pending",
+  "candidateLabel": "C3",
   "historicalC2": {
     "application": {
       "commit": "fe4796f778524115e3769fcb88059b0588684d52",
@@ -154,15 +262,53 @@
   },
   "tableCaretProbe": {
     "enabled": false,
-    "uiSourceInputs": [],
+    "uiSourceInputs": [
+      {
+        "path": "src/tekst/zoeken/ZoekPaneel.tsx",
+        "bytes": 24901,
+        "sha256": "cbe9adf3c4532bd6c05a222e8f6d1de40bd1b25be14355c462b09d2e168ec1c0",
+        "gitBlob": "7ffb717f7f8a697f4dfa44c9e3cf3ea2361dc318"
+      },
+      {
+        "path": "src/tekst/zoeken/ganaar.ts",
+        "bytes": 12566,
+        "sha256": "8961e3fcd79e7eea1435bdd38d3c2c5c491b67ddb760e27e3cdb2ee922a2e8df",
+        "gitBlob": "8b1f64d2ae3c6f0ec6577b0c8f8c04ac2547af85"
+      },
+      {
+        "path": "src/werkruimte/Dialoog.tsx",
+        "bytes": 3988,
+        "sha256": "2a17f5ea5d139233d101a1fdfcb3ae66f9921597614addff5412f8b66fb82e8e",
+        "gitBlob": "e629aa21c89ef15f759a790ffa1294ddd7994cf6"
+      },
+      {
+        "path": "src/i18n/locales/en/writer.json",
+        "bytes": 86269,
+        "sha256": "8999478c618ccba7f864066b6eee9d31df5862cc7d7163704653a7c2da8befb0",
+        "gitBlob": "a3a863e3b6ebb7ab77d9ecb69f0e8cafb6e9d503"
+      }
+    ],
     "fixtureSha256": "c32de032ca5ba726e9092a6d5fe52342fea9af6136cbbab20c5c023c1fdaf690",
     "positionControl": "Actual GoToTable1/End/Q/saved cell1:1:1offset14 then Undo/saved mainbody restored before word delete",
     "sourcePackageHostReviewRequired": true
   },
   "runtimePolicy": {
-    "sources": [],
+    "sources": [
+      {
+        "path": "src/tekst/bewerken/woordwissen.ts",
+        "bytes": 1775,
+        "sha256": "163ed30ce03ba02f62e818003ebfb3d52015a5a5038f6c6810884ac39c38e768",
+        "gitBlob": "a6bd16eba8c8d6b46773683394346c13f9efd9f1"
+      },
+      {
+        "path": "scripts/presentatie-woordwissen.ts",
+        "bytes": 1847,
+        "sha256": "1338bdbf2ec9e8c1a1f3b3a3fd922f973de5ffe9974d99401c3f493394f3bc72",
+        "gitBlob": "231b1441cc25e0fcf880e71299ebdd630f622853"
+      }
+    ],
     "requiredBeforeReferenceAndEngine": true,
     "actualUserAgentAndPlatformRequired": true,
-    "pendingExactC3SourcePins": true
+    "pendingExactC3SourcePins": false
   }
 }
