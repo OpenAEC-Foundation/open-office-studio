@@ -1,0 +1,124 @@
+{
+  "datum": "2026-11-30",
+  "integratie_head": "4b43f13b8d0df9fe641e5916394dc647db2b3ad8",
+  "status": "Gerichte consumentenaudit en private presentatiebuffer als modelcomponent afgerond; geen native integratie of productpromotie.",
+  "audit": {
+    "afbakening": "Gerichte statische audit van actieve editorbundle; leesbare SDK-bron alleen navigatiehulp, geen volledige editor-/consumentenaudit.",
+    "routes": [
+      {
+        "route": "Puntlezing voor host/plugin",
+        "observatie": "Actieve NP controleert gepresenteerde pixels, bronversie gelijk aan sessie en geen pending invoer vóór displaypositieprojectie.",
+        "bewijs": "actieve-functies.json punt; 7 grensgevallen in VM."
+      },
+      {
+        "route": "Querypublicatie en verticale navigatie",
+        "observatie": "useDisplayList publiceert querysnapshot alleen bij eigen snapshot/contentEpoch en ready; YrsInput vraagt via resolver minimumFrameEpoch en gebruikt daarna verticalMove. Actieve framepoort heeft timeoutfallback en laat null-frame-epoch toe; hij vergelijkt geen bronversietag.",
+        "bewijs": "actieve-functies.json framepoort; 5 VM-gevallen; actieve-snippets.json."
+      },
+      {
+        "route": "Gebufferde body-muisselectie",
+        "observatie": "Actieve YW bewaart query/gebarenpositie, gebruikt replicaPending/isReady/whenReady en scope voor capture/rebind. Geen host-bronversievergelijking in het onderzochte begin-/capturepad. Dit pad vertrouwt mede op renderer-publicatie-invariant.",
+        "bewijs": "actieve-pointer-snippets.json; geen nieuwe native muisreplayacceptatie."
+      },
+      {
+        "route": "Hostzoekactie en viewerlezingen",
+        "observatie": "Leesbare bron gebruikt sourceVersionOf voor zoekactieplaatsing en presentedWorkerVersion/expectVersion voor viewerpunten. Alleen hostpuntfunctie, framepoort en exportversievertaling tevens actief gepind; overige helpers niet volledig dynamisch getoetst.",
+        "bewijs": "leesbare-bronpinnen.json."
+      }
+    ],
+    "versiedomeinen": {
+      "bestaande_sync_antwoorden": 10,
+      "bestaande_buildFrame_antwoorden": 9,
+      "documentVersion_aanwezig": 19,
+      "sync_gelijk_aan_hostversie_bij_post": 0,
+      "sync_gelijk_aan_hostversie_bij_antwoord": 0,
+      "bron": "Vorige eigen native schema2-trace; geen nieuwe native run. Actieve exportadapter behandelt peer- en workerversies afzonderlijk, inclusief owner/load-generatie. Ongelijkheid alleen bewijst niet dat hun documenten inhoudelijk verschillen."
+    },
+    "besluit": "Geen renderer-epochguard verwijderen of voorlopige pixels in bestaande queries/inputQueries publiceren. Private buffer scheidt immutable Blob van geometrie en faalt gesloten zonder expliciete genormaliseerde bronversie. Volgende adapter moet bronbinding daadwerkelijk bewijzen; alleen modelcomponent en audit getoetst."
+  },
+  "beeldbuffer_tests": {
+    "geslaagd": true,
+    "gevallen": 36,
+    "checks": [
+      "actueel frame geeft alleen exact bijbehorende geometrie",
+      "doorgaande tekstinvoer geeft alleen voorlopige pixels",
+      "nog niet toegepaste invoer houdt geometrie tegen",
+      "andere binding document",
+      "andere binding sessie",
+      "andere binding worker",
+      "andere binding load",
+      "andere binding omgeving",
+      "andere binding fonts",
+      "andere binding media",
+      "andere binding preview",
+      "andere binding reserveringen",
+      "andere binding viewport",
+      "gewijzigde bron opmaak",
+      "gewijzigde bron veldinhoud",
+      "gewijzigde bron tekst verwijderen",
+      "gewijzigde bron andere bronversie",
+      "nieuwe context wist ook al ontvangen pixels",
+      "laat ouder antwoord kan nieuwer beeld niet vervangen",
+      "bronvervanging en reset wijzen oud antwoord af",
+      "aanvraagtoken is eigen en eenmalig",
+      "tegenstrijdige antwoordprovenance versie",
+      "tegenstrijdige antwoordprovenance lijst",
+      "tegenstrijdige antwoordprovenance queries",
+      "tegenstrijdige antwoordprovenance beeldbinding",
+      "onbekende bronversie sluit buffer",
+      "queryfout maakt beeld niet tot geometrie",
+      "latere queryherbinding wordt opnieuw gecontroleerd",
+      "geen geldige pixels undefined",
+      "geen geldige pixels 0",
+      "geen geldige pixels 5",
+      "reset en herbinden op gelijke sleutels herleven oud verzoek niet",
+      "omgeving heen en terug herleeft oud verzoek niet",
+      "ruwe workerversie wordt niet als hostversie geaccepteerd",
+      "ongemapte lijst- en querydomeinen worden geweigerd",
+      "zonder expliciete lege invoerbuffer geen geometrie"
+    ],
+    "grens": "Private component met immutable Blob, mock-queryobjecten en door caller aangeleverde bindingssleutels. Geen native canvasexport of volledige invoerintegratie; bronversiegetters, bewezen host-/worker-versievertaling en sleutelgeneratie moeten nog aan werkelijke SDK gekoppeld worden; voorbeeld-Blob is geen gedecodeerde PNG-acceptatie."
+  },
+  "actieve_guardtests": {
+    "geslaagd": true,
+    "gevallen": 12,
+    "checks": [
+      "puntlezing actueel",
+      "puntlezing oude versie",
+      "puntlezing geen versie",
+      "puntlezing pending invoer",
+      "puntlezing andere pixels",
+      "puntlezing bronfout",
+      "puntlezing selectiefout",
+      "invalideren houdt oude queries tegen",
+      "framepoort leest geen bronversietag",
+      "tijdgrens kan huidige oudere frame-epoch teruggeven",
+      "frameloze publicatie passeert bestaande epochgrens",
+      "clear geeft null aan wachtende lezer"
+    ],
+    "grens": "Exacte actieve puntfunctie en framepoort in VM; helpers/querygeometrie gemockt. Geen volledige editor, pointerreplay of native GUI-acceptatie. Timeout/null-framegedrag is bestaand beleid, geen nieuw bewezen productdefect."
+  },
+  "behoud": {
+    "desktopreferenties_exact": 84,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 84
+  },
+  "model": "Eigen aanvraagtokens en generatiegrens; document/sessie/worker/load/env/fonts/media/preview/reserveringen/viewport vastgelegd, antwoordvolgorde bewaakt. Immutable Blob blijft gescheiden van queries. Alleen gelijke genormaliseerde bronversie, expliciet geen pending invoer, actuele tags/lijstbinding en ready/foutvrije queries leveren geometrie. Bij oudere bron uitsluitend voorlopig beeld, geometrie null.",
+  "grenzen": [
+    "Alleen private Node/VM-componenten, voorbeeld-Blob zonder PNG-decode of canvasexport. Geen nieuwe GUI/visuele/snelheidsacceptatie, native binary of platform/releasevariant.",
+    "Caller-bindingssleutels en genormaliseerde versies zijn nog niet met echte SDK geverifieerd. Adapter moet iedere bron/contextwisseling verwerken en actualiteit bij geometrielezing borgen.",
+    "Bestaande worker-versies mogen niet rechtstreeks met host-versies worden gelijkgesteld. Exportadapter is actief gepind, niet hergebruikt of voor deze route geaccepteerd.",
+    "Puntfunctie/framepoort met gemockte helpers, geen volledige queryengine of pointer-/drag-/IME-/verticale navigatieacceptatie. Onderzochte snippets tonen afhankelijkheden, geen compleet bewijs van onbeschermde consumenten of zelfstandig productdefect.",
+    "Geen nieuwe volledige producttestsuite/TypeScript/frontend/native/Rustworkspace/build/CI, andere platforms/edities/schema3/installers/hosted.",
+    "Alle bestaande renderer/contentEpoch-guards, productbron en geïnstalleerde koppeling ongewijzigd; Writer-lag blijft open."
+  ],
+  "volgende_stap": "Bouw privé een bronbindingsadapter voor normale host-sync: bewijs koppeling van worker-resultaat/frame/lijst/queries aan host-bronstaat via bestaande statevector/request/load/owner/context en versievertaling. Gebruik geen prefixverwijdering of aanname dat postversie de antwoordbron is. Voed de buffer pas na positief en negatief componentbewijs; routeer voorlopige Blob uitsluitend als paintlaag en laat queries/inputQueries/queryEpochGate actueel-only. Daarna native pixels, pointer/verticale selectie, late antwoorden/documentbehoud en tussenfeedback; pas daarna schone ABBA.",
+  "archief": {
+    "bestand": "2026-11-30-writer-voorlopig-beeld-contract.tar.gz",
+    "sha256": "270dcb1d0a31bde37e67c47c6e7235a25f9a59365e752444c481b5bea86d1c21",
+    "bestanden": 17
+  }
+}
