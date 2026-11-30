@@ -289,3 +289,43 @@ changed closed-file SHA reject. These replace the older lifecycle mocks formerly
 inside review-controls.mjs; feedback/deadline controller negatives remain intact.
 No new CI/native run is part of this review delta, no product bytes or expectations
 changed. Another run requires explicit root review plus a fresh allocation.
+
+## Completed C2 core run: functional FAIL retained
+
+The separately released lifecycle correction ran as46413205060/job141829172458/a1
+on QA4d4d557b (immutable code2e3ca728), same exact C2/Office/DEB/report binding.
+All allocated native work completed: 27 cases,22PASS/5persisted XML mismatches.
+Original run remains FAILURE, no automatic retry. Full official small proof
+15374463759/3062451B/SHA
+1a89fea0dfe1c71299f36fbb2fab3f627aec9057f57505a47041fc008fd6c3f1,
+expiry2027-02-28T11:52:02Z, raw metadata/logs and review/inventory retained in
+evidence/46413205060. Allocation consumed; ready=false/approved=false.
+
+Nine ordinary native Linux references were sealed before engine cases, SHA
+e1d1608698a6a19c8b53479bb094361147afce6844393e932ab2b2672942a3b2.
+Actual Writer and Presentation focus/type/save/normal close/newPID/reopen/type
+preflights completed.33 normal exits have actual same-owned child.wait0/noSignals
+and unchanged saved-file hashes. Lost W3C replies remain commandPass=false with
+original body/stack, never relabeled command successes. Own app/driver/profile and
+package cleanup completed inside reserve without forced app termination or
+residual own processes. No local GUI/capture/clipboard was started.
+
+The five independently read saved mismatches remain failures:
+
+- Writer punctuation and Presentation punctuation: saved `woord`, Linux field EMPTY.
+- Writer emoji and Presentation emoji: saved `Hoi `, Linux field EMPTY.
+- Writer table: saved `Een mooi woord`, expected `Een mooi `. This is an unqualified
+  table-caret/UI-route boundary: actual internal table position has not been
+  independently proved by the keyboard-sink textarea0..0. No table product bug claim.
+
+All failures had clean intended save terminal, actual changed file bytes/mtime,
+complete valid XML and actual normal exit before the next fresh source/PID.
+29 source fixtures rehashed unchanged;65 saved comparisons independently read,
+including exact non-target PPTX drawing identity/order/text controls. Expectations
+were not changed to match engine outputs. Product registration/fix remains a
+separate scope decision with integration, not automatic intake.
+
+The bounded #397 UI scope completed: actual open/required-title-empty/Send-disabled/
+Escape/reopen/Cancel, unchanged before/after exact-origin abort guard with zero
+requests, and saved Writer document isolation. No submit/backend/transport pass.
+No routine pixels or visual/render/font acceptance inferred. #27/#380/#401 NOTRUN.
