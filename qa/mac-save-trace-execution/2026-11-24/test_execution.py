@@ -169,11 +169,25 @@ class SafetyTests(unittest.TestCase):
     def test_cleanup_refuses_known_mounted_child(self):
         from ops import remove_owned
         with tempfile.TemporaryDirectory() as td:
-            root=Path(td);owned=root/'own';owned.mkdir();(owned/'mount').mkdir()
+            root=Path(td).resolve();owned=root/'own';owned.mkdir();(owned/'mount').mkdir()
             original=Path.is_mount
             with patch.object(Path,'is_mount',lambda p: p==owned/'mount'):
                 with self.assertRaises(ValueError):remove_owned(owned,root)
             self.assertTrue(owned.exists())
+    def test_cleanup_mount_guard_with_explicit_resolved_alias(self):
+        from ops import remove_owned
+        with tempfile.TemporaryDirectory() as td:
+            base=Path(td).resolve();physical=base/'physical';physical.mkdir()
+            (physical/'own/mount').mkdir(parents=True)
+            literal=base/'synthetic-alias';original_resolve=Path.resolve
+            def resolve(path,*args,**kwargs):
+                if path==literal or path.is_relative_to(literal):return physical/path.relative_to(literal)
+                return original_resolve(path,*args,**kwargs)
+            # A controlled resolver alias, not an actual macOS filesystem claim.
+            # The mount predicate still sees only the canonical physical path.
+            with patch.object(Path,'resolve',resolve),patch.object(Path,'is_mount',lambda p:p==physical/'own/mount'):
+                with self.assertRaises(ValueError):remove_owned(literal/'own',literal)
+            self.assertTrue((physical/'own').exists())
     def test_exact_one_q_one_save_and_no_quit_replay(self):
         import native
         with tempfile.TemporaryDirectory() as td:

@@ -13,7 +13,7 @@ release. The identity is `org.openaec.office-studio.qa-save-trace`, version
 unchanged and the historical cause remains open.
 
 The producer uses `.github/workflows/release.yml` on the isolated immutable
-`codex/mac-save-trace-producer-20261124` branch. It has only `workflow_dispatch`,
+`codex/mac-save-trace-producer-20261130` branch. It has only `workflow_dispatch`,
 default stage `disabled`, read-only repository permissions, no publisher and no
 automatic transition from build to native. An existing workflow path is used
 because [GitHub requires the dispatch workflow to exist on the default branch](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch).
