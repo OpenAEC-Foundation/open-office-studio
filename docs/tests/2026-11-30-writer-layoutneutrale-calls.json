@@ -1,0 +1,366 @@
+{
+  "datum": "2026-11-30",
+  "integratie_head": "4c71a8ea5a02910ecf13ec27444dbe4320cbc24d",
+  "status": "Drie calls uitsluitend voor private layoutbinding geclassificeerd; mutaties ook buiten proefvlag invalideren. 112 echte kerngevallen plus20 echte mutatiegrenzen en één native documentproef groen. Geen frameadmissie/productfix.",
+  "audit": {
+    "opgenomen_calls": [
+      "set_selection",
+      "apply_input_profile_json",
+      "resident_deleted_units"
+    ],
+    "uitsluitend_layoutbinding": true,
+    "set_selection": "loc_index → find_para_span → epochgebonden paragraph_index/readtxn; cached_sticky_index gebruikt readtxn en begrensde stickycache; set_resident_caret_head/LocalSelection/Undo-story buiten bron/layout. Caret/selectie en Undo-capturebarrière kunnen wel veranderen: geen geometriecertificaat.",
+    "apply_input_profile_json": "Kopie van opgeslagen timing-JSON plus uitlezing font_reuse_hits, geen nieuwe layout.",
+    "resident_deleted_units": "Uitlezing Cell-get van laatste deleteaantal.",
+    "niet_opgenomen": "yrs_blocks_for_story → lower_story_json → with_resident_story/with_lowered_story_observed → lower_story_into_cache. Kan onder meer pagination.measurement_patch en certified_measurement_epoch wissen en residentprojectie wijzigen. Positieve eindframegevallen bewijzen geen neutraliteit tijdens pending mutaties.",
+    "bronmutaties": "Alle vijf eerdere sourceOnly-methoden invalideren voortaan ook de layoutbinding, ook buiten gemarkeerde aanvragen. lastObservedLayout blijft alleen diagnostisch.",
+    "fouten": "Iedere raw-fout, ook van een geclassificeerde selectie/uitlezing, invalideert binding.",
+    "grens": "Gerichte transitieve audit van deze drie routes en conservatieve afwijzing van de blokprojectieroute; geen volledige Rust-/Wasm-interneaudit.",
+    "bron": {
+      "wasm.rs": {
+        "sha256": "7c5833ce6a7ead4e51c387d79bf066d8484f0556e41c41a73ce095140e9bd3e8",
+        "fragmenten": [
+          {
+            "regel": 197,
+            "bron": "}\n\n/// Resolves a paragraph to its story span via the committed paragraph index.\n/// Story-scoped: a `para_id` that lives in another story is \"not found\".\nfn find_para_span(doc: &EditingDoc, story: &str, para_id: &str) -> Result<ParaSpan, JsValue> {\n    doc.paragraph_index(story)\n        .map_err(js_err)?\n        .para_span(para_id)\n        .map(|(start, pilcrow)| ParaSpan { start, pilcrow })\n        .ok_or_else(|| {\n            js_err(format!(\n                \"paragraph {para_id:?} was not found in story {story:?}\"\n            ))\n        })\n}\n\n/// `Loc { story, paraId, offset }` -> transient story-global index.\nfn loc_index(doc: &EditingDoc, story: &str, para_id: &str, offset: u32) -> Result<u32, JsValue> {\n    let span = find_para_span(doc, story, para_id)?;\n    let para_len = span.pilcrow - span.start;\n    if offset > para_len {\n        return Err(js_err(format!(\n            \"offset {offset} exceeds the length {para_len} of paragraph {para_id:?}\"\n        )));\n    }\n    Ok(span.start + offset)"
+          },
+          {
+            "regel": 2209,
+            "bron": "            .map_err(js_err)\n    }\n\n    /// Characters the last [`EditSession::apply_delete`] removed.\n    pub fn resident_deleted_units(&self) -> u32 {\n        self.resident_deleted_units.get()\n    }\n\n    /// Instrumented twin of [`EditSession::apply_delete`]: identical arguments,"
+          },
+          {
+            "regel": 2268,
+            "bron": "    /// \"displayInputMs\",\"displayBuildMs\",\"displayFinalizeMs\",\"displayMs\",\n    /// \"encodeMs\"}`. `{}` before the first profiled call.\n    pub fn apply_input_profile_json(&self) -> String {\n        let json = self.last_apply_profile_json.borrow().clone();\n        if let Ok(mut value) = serde_json::from_str::<serde_json::Value>(&json)\n            && value.get(\"font_certified\").is_some()\n        {\n            value[\"font_reuse_hits\"] = json!(self.engine.font_reuse_hits());\n            return value.to_string();\n        }\n        json\n    }\n\n    /// Region-aware hit test against the resident display list, so no\n    /// display-list JSON crosses the boundary. `x`/`y` are page-local px.\n    /// Returns\n    /// `{\"region\":\"body\"|\"header\"|\"footer\"|\"footnote\"|\"endnote\",\"rId\"?,`"
+          },
+          {
+            "regel": 3052,
+            "bron": "    /// or carried in an update. `Assoc::After` makes a collapsed caret advance\n    /// with text inserted at it.\n    #[allow(clippy::too_many_arguments)]\n    pub fn set_selection(\n        &self,\n        story: &str,\n        anchor_para: &str,\n        anchor_offset: u32,\n        head_para: &str,\n        head_offset: u32,\n    ) -> Result<(), JsValue> {\n        let anchor_index = loc_index(self.engine.doc(), story, anchor_para, anchor_offset)?;\n        let head_index = loc_index(self.engine.doc(), story, head_para, head_offset)?;\n        self.select_indexes(story, anchor_index, head_index)\n    }\n\n    /// Typing with the caret inside a surrogate pair lands before the pair,\n    /// while the sticky head stays inside it: collapse the selection after the\n    /// inserted text instead."
+          },
+          {
+            "regel": 3087,
+            "bron": "    fn select_indexes(\n        &self,\n        story: &str,\n        anchor_index: u32,\n        head_index: u32,\n    ) -> Result<(), JsValue> {\n        let doc = self.engine.doc();\n        let anchor = doc\n            .cached_sticky_index(story, anchor_index, Assoc::After)\n            .map_err(js_err)?\n            .ok_or_else(|| js_err(\"selection anchor could not be made sticky\"))?;\n        let head = if anchor_index == head_index {\n            anchor.clone()\n        } else {\n            doc.cached_sticky_index(story, head_index, Assoc::After)\n                .map_err(js_err)?\n                .ok_or_else(|| js_err(\"selection head could not be made sticky\"))?\n        };\n        self.engine.set_resident_caret_head(\n            (story == \"body\" || story.starts_with(\"body:\"))\n                .then(|| (story.to_owned(), head.clone())),\n        );\n        *self.selection.borrow_mut() = Some(LocalSelection {\n            story: story.to_owned(),\n            anchor,\n            head,\n        });\n        self.undo.select_story(story);\n        Ok(())\n    }\n\n    /// Encodes one Loc as opaque sticky-position bytes that keep pointing at\n    /// the same content as the story is edited. Publish them over an awareness\n    /// transport and resolve them with"
+          },
+          {
+            "regel": 5266,
+            "bron": "    /// \"defaultParagraphStyleId\":string,\n    /// \"revisionPreview\":{revisionId: \"accepted\"|\"rejected\"}}`, all\n    /// optional. Errors when the story does not end in a pilcrow, holds a\n    /// malformed table, references itself through a cell story, or contains an\n    /// embed lowering does not support.\n    pub fn yrs_blocks_for_story(&self, story: &str, env_json: &str) -> Result<String, JsValue> {\n        let _fonts = self.fonts.enter();\n        let env = parse_render_env(env_json)?;\n        self.engine.lower_story_json(story, &env).map_err(js_err)\n    }\n\n    /// `[{\"paraId\",\"text\",\"properties\"}, …]` in document order. `text` is the\n    /// paragraph's plain text without its pilcrow; `properties` is the"
+          }
+        ]
+      },
+      "sticky_positions.rs": {
+        "sha256": "f09aeb545e289759fa0756d777b84cac8a7a88f0da09ff13be92c3803905520b",
+        "fragmenten": [
+          {
+            "regel": 50,
+            "bron": "}\n\nimpl EditingDoc {\n    pub(crate) fn cached_sticky_index(\n        &self,\n        story: &str,\n        index: u32,\n        assoc: Assoc,\n    ) -> Result<Option<StickyIndex>, String> {\n        let txn = self\n            .yrs_doc()\n            .try_transact()\n            .map_err(|error| error.to_string())?;\n        let text = story_ref(&txn, story).map_err(|error| error.to_string())?;\n        let mut cache = self.sticky_positions.lock().unwrap();\n        let cache = cache.story(story, self.committed_epoch());\n        let key = (index, assoc);\n        if let Some(position) = cache.indexes.get(&key) {\n            return Ok(position.clone());\n        }\n        let position = sticky_index(&text, &txn, index, assoc);\n        if cache.indexes.len() >= POSITIONS_PER_STORY {\n            cache.indexes.clear();\n        }\n        cache.indexes.insert(key, position.clone());\n        Ok(position)\n    }\n\n    pub(crate) fn cached_sticky_offset(\n        &self,\n        story: &str,"
+          }
+        ]
+      },
+      "lib.rs": {
+        "sha256": "acf496161da0e8140c47a56544b7a1d290d709e7f268f4b03722318c2ca8f2d8",
+        "fragmenten": [
+          {
+            "regel": 924,
+            "bron": "    }\n\n    pub(crate) fn paragraph_index(&self, story_id: &str) -> EditResult<Arc<ParagraphIndex>> {\n        let epoch = self.committed_epoch();\n        if let Some(index) = self.paragraph_indexes.lock().unwrap().get(story_id, epoch) {\n            return Ok(index);\n        }\n        self.build_story_indexes(story_id)\n            .map(|(_, paragraphs)| paragraphs)\n    }\n\n    fn build_story_indexes(\n        &self,\n        story_id: &str,\n    ) -> EditResult<(Arc<SegmentIndex>, Arc<ParagraphIndex>)> {\n        let txn = self.doc.transact();\n        // Commits bump the epoch while they hold the store's write lock, so this read txn pins it\n        // to the snapshot being indexed.\n        let epoch = self.committed_epoch();\n        let story = story_ref(&txn, story_id)?;\n        let (segments, paragraphs) = build_indexes(&story, &txn);\n        drop(txn);\n        let segments = Arc::new(segments);\n        let paragraphs = Arc::new(paragraphs);\n        self.segment_indexes\n            .lock()\n            .unwrap()\n            .insert(story_id, epoch, Arc::clone(&segments));\n        self.paragraph_indexes\n            .lock()\n            .unwrap()\n            .insert(story_id, epoch, Arc::clone(&paragraphs));\n        Ok((segments, paragraphs))\n    }\n\n    pub(crate) fn advance_indexes_after_text_insert(\n        &self,\n        story_id: &str,"
+          }
+        ]
+      },
+      "undo.rs": {
+        "sha256": "d82d69907b963997535ba9f6f5bab17ce4e1c60e8b5f41f4e13155f98f68fc9c",
+        "fragmenten": [
+          {
+            "regel": 793,
+            "bron": "\n    /// Story switches close capture unless manual grouping is selected.\n    pub fn select_story(&self, story: &str) {\n        if self.story.borrow().as_deref() == Some(story) {\n            return;\n        }\n        *self.story.borrow_mut() = Some(story.to_owned());\n        if self.mode.get() != UndoCaptureMode::Manual {\n            self.add_undo_barrier();\n        }\n    }\n\n    pub fn capture_mode(&self) -> UndoCaptureMode {\n        self.mode.get()\n    }\n\n    /// Pins the input span used to measure the next capture gap."
+          },
+          {
+            "regel": 858,
+            "bron": "            .map(DocUndoManager::changed_stories)\n            .unwrap_or_default()\n    }\n\n    pub fn add_undo_barrier(&self) {\n        if let Some(manager) = self.manager.borrow_mut().as_mut() {\n            manager.add_undo_barrier();\n        }\n    }\n}\n\n#[cfg(test)]\nmod tests {\n    use std::sync::atomic::{AtomicU64, Ordering};\n\n    use super::*;\n    use crate::{EditCtx, FormatPolicy, Position, StoryRange};"
+          }
+        ]
+      },
+      "engine.rs": {
+        "sha256": "791f63100685b37a895dfdb542f56edf26e01a511231641500d844f3fd0e69c6",
+        "fragmenten": [
+          {
+            "regel": 5447,
+            "bron": "    }\n\n    fn with_resident_story<T>(\n        &self,\n        story: &str,\n        env: &RenderEnv,\n        read: impl FnOnce(&[Rc<LayoutBlock>]) -> T,\n    ) -> Result<T, BridgeError> {\n        self.with_lowered_story_observed(story, env, &mut || {}, read)\n    }\n\n    /// Whether `story` is already lowered for this document epoch and\n    /// environment.\n    fn story_is_resident(&self, story: &str, epoch: u64, env: &RenderEnv) -> bool {\n        self.render"
+          },
+          {
+            "regel": 5472,
+            "bron": "\n    fn lower_story_into_cache(\n        &self,\n        story: &str,\n        epoch: u64,\n        env: &RenderEnv,\n    ) -> Result<(), BridgeError> {\n        if story == \"body\" {\n            self.pagination.borrow_mut().measurement_patch = None;\n            self.certified_measurement_epoch.set(None);\n        }\n        let typing = self.typing_epoch.get() == Some(epoch)\n            && self\n                .render"
+          },
+          {
+            "regel": 5654,
+            "bron": "\n    /// Serializes resident lowered blocks.\n    pub fn lower_story_json(&self, story: &str, env: &RenderEnv) -> Result<String, BridgeError> {\n        self.with_resident_story(story, env, |_| ())?;\n        let mut render = self.render.borrow_mut();\n        let lowered = render\n            .stories\n            .get_mut(story)\n            .expect(\"resident story exists after lowering\");\n        Ok(lowered\n            .serialized_blocks\n            .get_or_insert_with(|| {\n                serde_json::to_string(&lowered.blocks)\n                    .expect(\"LayoutBlock serialization is infallible after lowering\")\n            })\n            .clone())\n    }\n\n    pub fn stats(&self) -> EngineStats {\n        let render = self.render.borrow();\n        let measurement = self.measurement.borrow();"
+          },
+          {
+            "regel": 10965,
+            "bron": "    pub fn set_windowed_incremental_builds(&self, enabled: bool) {\n        self.display.borrow_mut().windowed_incremental_builds = enabled;\n    }\n\n    #[cfg_attr(not(feature = \"wasm\"), allow(dead_code))]\n    pub(crate) fn set_resident_caret_head(&self, head: Option<(String, StickyIndex)>) {\n        *self.resident_caret_head.borrow_mut() = head;\n    }\n\n    /// Build the requested pages that are still unbuilt and return a\n    /// FrameDelta v1 carrying them. `expected_frame_epoch` works as for"
+          }
+        ]
+      }
+    }
+  },
+  "componenten": {
+    "helper-proef": {
+      "geslaagd": true,
+      "zonder_vlag_geen_bronlezing": true,
+      "resultaat_en_foutidentiteit": true,
+      "werkelijke_input_hash": true,
+      "oude_layoutbron_blijft_oud": true,
+      "fout_invalideert": true,
+      "load_wist_framebinding": true,
+      "certificering_altijd_uit": true
+    },
+    "dekking-proef": {
+      "geslaagd": true,
+      "prototype_en_eigen_methoden": true,
+      "getters_niet_gelezen": true,
+      "primitivetekst_hash_exact": true,
+      "unknown_herbouw_invalideert": true,
+      "incomplete_layout_invalideert": true,
+      "foutidentiteit_en_invalidatie": true,
+      "preview_reset_wist_frames": true,
+      "geen_certificering": true
+    },
+    "mutatie-proef": {
+      "geslaagd": true,
+      "gevallen": 10,
+      "mutaties": [
+        "apply_host_update",
+        "apply_update",
+        "apply_update_with_inference",
+        "apply_local_update",
+        "apply_update_chunks"
+      ],
+      "bronmutaties_met_en_zonder_proefvlag_invalideren": true,
+      "zonder_extra_bronlezing": true,
+      "lastObservedLayout_blijft_alleen_diagnose": true,
+      "geen_certificering": true
+    },
+    "neutraal-actief": {
+      "geslaagd": true,
+      "wasm_sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81",
+      "gevallen": 56,
+      "grens": "Echte rich-body/cel-selecties en uitlezingen vóór/na corpusupdates; geen volledige consumer-/native selectieacceptatie. yrs_blocks blijft onbekend ondanks positieve frames, omdat residentprojectie en measurement_patch wijzigen."
+    },
+    "neutraal-kandidaat": {
+      "geslaagd": true,
+      "wasm_sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01",
+      "gevallen": 56,
+      "grens": "Echte rich-body/cel-selecties en uitlezingen vóór/na corpusupdates; geen volledige consumer-/native selectieacceptatie. yrs_blocks blijft onbekend ondanks positieve frames, omdat residentprojectie en measurement_patch wijzigen."
+    },
+    "raw-mutatie-actief": {
+      "geslaagd": true,
+      "wasm_sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81",
+      "gevallen": 10
+    },
+    "raw-mutatie-kandidaat": {
+      "geslaagd": true,
+      "wasm_sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01",
+      "gevallen": 10
+    }
+  },
+  "native_build": {
+    "code": 0,
+    "seconden": 122.02588683995418,
+    "opdracht": [
+      "cargo",
+      "build",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "--release",
+      "--locked",
+      "--offline",
+      "--features",
+      "tauri/custom-protocol"
+    ],
+    "programma_sha256": "8a69ac12c84efa8c21fed8733664f2dded136d6e464138643f05ea57298b22d8",
+    "journaalfeature": false,
+    "alleen_prive_kandidaat": true
+  },
+  "bundel": {
+    "bestanden": 529,
+    "gewijzigd": [
+      "assets/chunk-Q7OC7M5Q-hSWNb2B7.js"
+    ],
+    "overige_bytegelijk": 528,
+    "patch_exact_omkeerbaar": true,
+    "worker_sha256": "526c542dd054edcd2e28266087b72fc9df9c74160fc1e16627da04849a25d255",
+    "basis_worker_sha256": "ca9146edb0d0b0f53060a2c905a529090565ac6561a42ebe7384f5e66abfc66f"
+  },
+  "native": {
+    "geslaagd": true,
+    "antwoorden": 18,
+    "types": {
+      "sync": 9,
+      "buildFrame": 7,
+      "buildPages": 2
+    },
+    "kandidaatbinding_met_passende_bron": 10,
+    "kandidaatbinding_is_geen_certificaat": true,
+    "kandidaat_types": {
+      "sync": 9,
+      "buildPages": 1
+    },
+    "binding_ongeldig": 8,
+    "invalidatoren": {
+      "apply_update_with_inference": 7,
+      "apply_delete": 1
+    },
+    "laatst_geobserveerde_layoutbron_verschillend": 8,
+    "rawepochs_en_proof_sluiten_aan": 18,
+    "stabiliteit_rond_paint": 18,
+    "certificaten": 0,
+    "raw_methods": 224,
+    "raw_counts": {
+      "set_direct_batches": 1,
+      "open_docx": 1,
+      "list_comments": 1,
+      "has_story": 3,
+      "paragraphs": 1,
+      "encode_state_vector": 60,
+      "version": 257,
+      "set_update_observer": 1,
+      "layout_font_requirements_json": 50,
+      "set_display_window": 20,
+      "set_display_retain_built_pages": 20,
+      "set_windowed_incremental_builds": 26,
+      "set_partial_document": 10,
+      "load_media_sources": 10,
+      "load_note_separators": 10,
+      "clear_measure_fonts": 1,
+      "register_measure_font": 4,
+      "register_substitute_measure_font": 4,
+      "part_metadata_json": 12,
+      "document_properties_json": 11,
+      "section_margins_json": 12,
+      "layout_document_with_regions_prefix_retained_json": 1,
+      "retained_headers_footers_json": 12,
+      "build_display_list_frame": 18,
+      "resident_caret_snapshot_json": 25,
+      "selection": 26,
+      "outline_glyph_json": 87,
+      "build_display_pages_frame": 5,
+      "begin_region_layout": 1,
+      "resume_region_layout": 14,
+      "encode_state": 35,
+      "encode_peer_metadata": 1,
+      "release_display_pages_frame": 1,
+      "resident_section_revision": 138,
+      "apply_update_with_inference": 69,
+      "apply_input_profile_json": 49,
+      "load": 9,
+      "yrs_blocks_for_story": 1,
+      "layout_document_with_regions_retained_json": 9,
+      "set_selection": 10,
+      "materialize_docx": 1,
+      "story_ids": 1,
+      "story_paragraph_ids": 769,
+      "story_segments": 769,
+      "run_inheritance": 1,
+      "list_sections_json": 2,
+      "paragraph_identities": 1,
+      "paragraph_save_plan": 1,
+      "written_paragraph_ids": 1,
+      "record_saved_paragraph_ids": 1,
+      "encode_diff": 1,
+      "track_undo": 1,
+      "apply_delete": 1,
+      "resident_deleted_units": 1
+    },
+    "unknown": {
+      "set_direct_batches": 1,
+      "list_comments": 1,
+      "set_update_observer": 1,
+      "outline_glyph_json": 87,
+      "encode_peer_metadata": 1,
+      "yrs_blocks_for_story": 1,
+      "materialize_docx": 1,
+      "run_inheritance": 1,
+      "paragraph_save_plan": 1,
+      "record_saved_paragraph_ids": 1,
+      "track_undo": 1,
+      "apply_delete": 1
+    },
+    "hostcaptures": 72,
+    "max_bronlezen_ms": 162,
+    "overgeslagen_bron": 0,
+    "tussenframes": {
+      "polls": 113,
+      "pending": 71,
+      "nieuw_voor_laatste_keyup": 0,
+      "overgeslagen": 0
+    },
+    "lange_invoer": {
+      "tekens": 1110,
+      "interval_ms": 2,
+      "laatste_keyup_ms": 36080,
+      "begin_tot_bron_ms": 13651.999999999996,
+      "laatste_keyup_tot_bron_ms": 350,
+      "laatste_keyup_tot_frame_ms": 1298,
+      "begin_tot_frame_ms": 14599.999999999996,
+      "paginas": 65,
+      "laatste_frame_tekst": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+      "wall_begin_tot_frame_ms": 14771,
+      "wall_verzonden_tot_frame_ms": 12918,
+      "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+    },
+    "stappen": [
+      "Afzonderlijke fysieke delete-only en herstel exact in bron en render, met bron/vectorbewijscaptures",
+      "Lange fysieke tekstinvoer zonder antwoordvertraging, renderframe en bronexacte Undo/Redo-groepen",
+      "Fysiek typen, Shift-selectie, vervangen en Save vóór tekstantwoord; DOCX onafhankelijk exact teruggelezen",
+      "Niet opslaan zonder tekstantwoord; nieuw document en laat antwoord behouden bron en invoer"
+    ],
+    "fouten": {
+      "gui": [],
+      "engine": [],
+      "console": []
+    },
+    "delete_vector_gelijk": true,
+    "bewaarde_tabellen_exact": 128,
+    "autocorrectie": false,
+    "schema": 2,
+    "kern_runtime": {
+      "url": "tauri://localhost/assets/docx_edit_bg-CeLmWuKk.wasm",
+      "bytes": 24666017,
+      "sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01"
+    }
+  },
+  "behoud": {
+    "desktopreferenties_exact": 88,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 88
+  },
+  "referenties": {
+    "bestaand_exact": 88,
+    "nieuw_behouden": 1,
+    "totaal": 89,
+    "lijst": ".local/integratiecontrole/native-layoutclassificatie/referenties-nacontrole.json"
+  },
+  "harnasfout": {
+    "fout": "story_ids levert een JS-array; de eerste proef probeerde JSON.parse op die array.",
+    "herstel": "Array direct gebruikt; eerste script/log behouden; definitieve 56 gevallen per kern groen.",
+    "productfout": false
+  },
+  "visueel_bekeken": [
+    "Delete zonder slotpunt: tekst/tabelrijen leesbaar",
+    "Herstelde/bewaarde selectievervanging: Ready na bewaren"
+  ],
+  "niet_getoetst": [
+    "Volledige bestaande leesclassificatie transitief herauditten; pending-bridge/cache/measurement-matrix voor yrs_blocks",
+    "Werkelijke font/media/noot/preview/viewportinhoud, rasterpixelratio en owner/load/cancel-admissie",
+    "Certificerende native ontvanger/immutable pixelbuffer, fysieke paint/FPS, volledige65pagina-/IME-/langelevensduuracceptatie",
+    "Schone ABBA of bewezen sneller typen/selecteren",
+    "Volledige producttestsuite/TypeScript/frontendherbouw/Rustworkspace, andere platforms/schema3/edities/installers/hosted/CI"
+  ],
+  "volgende_stap": "Werkelijke font-/substitutie-/media-/nootinputs en genormaliseerde layoutinput fingerprinten met begrensde fallback; viewport/raster en host-owner/load/worker koppelen. Resterende live leesclassificaties vóór certificering controleren. Daarna immutable paint-only snapshot vóór bronmutaties vastleggen, met eigen oude bronbinding en actuele queries behouden. Native tussenfeedback/documentbehoud vóór ABBA/promotie.",
+  "archief": {
+    "bestand": "2026-11-30-writer-layoutneutrale-calls.tar.gz",
+    "sha256": "4cf38dabba2384bd98529752db8aa76209de560bb430edc3651e96816698d186",
+    "bytes": 1629733,
+    "inhoud": "Auditfragmenten/hashes, helper/patches/gerichte tests inclusief eerste harnasfout, native rapport/synthetisch DOCX/beelden, buildlog, analyse en manifest; geen target/dist/ELF."
+  }
+}
