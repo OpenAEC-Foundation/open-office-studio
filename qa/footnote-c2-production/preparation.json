@@ -32,6 +32,11 @@
       "sha256": "a47e6562800e2faf6e62f26ed6f63c1186b8b9cc80642609a496358f9bf554d9",
       "workingSourceEquivalentIgnoringOnlyCrLf": true
     },
+    "src/tekst/pagina/ooxml.ts": {
+      "blob": "1ed682b58e8f7cf8adc18cea508cc817a4b45159",
+      "sha256": "153be39ff6fad54e6c5888b31d3a03044b355c68784236b41ff793aa78abb1a3",
+      "workingSourceEquivalentIgnoringOnlyCrLf": true
+    },
     "src/grafieken/ui/herladen.ts": {
       "blob": "43a2c4c066b83bf96007762cb77752bd4971b1a0",
       "sha256": "b6dce555d9dfd4124c0bf74f11a5113497c0f03fbdd67abf66846061055c688c",
@@ -46,10 +51,11 @@
   "sharedReviewedConsumer": "06ae040fb6e788b915da936900c2394c21675782",
   "scope": "New footnote insertion plus subsequent ordinary body-edit history/download/freshcontext-reimport only; deliberate insertion-reload history reset preserved",
   "checks": {
-    "oracleAndDisabledGuardsPassed": 14,
+    "oracleAndDisabledGuardsPassed": 15,
     "failed": 0,
     "sourceAndReceiptReadOnly": true,
-    "appBrowserServerStarted": false
+    "appBrowserServerStarted": false,
+    "actualC2PackageHelperChecksPassed": 2
   },
   "runtimeFileSha256": {
     "qa/bookmarks401-production/contracts.mjs": "d19f25cd4568a8f21d6889fcda20c1efa8638d156c250fcc636f4856fef85986",
@@ -66,7 +72,7 @@
     "qa/footnote-c2-production/runner.mjs": "f0b4c805c963c1ca2645a9b8823228d803700dc96e22f35178c0693f29ebda18",
     "qa/footnote-c2-production/supervisor.mjs": "e522d27b460a80ec142ef9c155ce86eb6843a1413a3fee42f6e5fd03fc6d2023",
     "qa/footnote-c2-production/cases.mjs": "b10a3c3522e2bee633ce9b6e39363dce37ab4e916f88b9db05d5d61d918acbaa",
-    "qa/footnote-c2-production/oracle.mjs": "4fb677c00b344d2c1148422d46621699704fe0a8c28cb60dbc68b237ea3ed436"
+    "qa/footnote-c2-production/oracle.mjs": "17c73a87cc9f14a280c1f2a72babf244e3573ce65e6375b3b5c481d30fa7c241"
   },
   "pending": [
     "Independent root code/criteria/deadline review",
@@ -76,5 +82,10 @@
     "Historical note insertion acceptance exists; only current C2 production UI gap is targeted.",
     "Original source overall joint FAIL and priorPrintXmlAuditPending are preserved; this is not C3 or whole-platform acceptance.",
     "No issue or product fix before independently qualified actual failure."
-  ]
+  ],
+  "rejectedPreparation": {
+    "source": "801ade9de020b276ccde12ac69c8ea7f33924d39",
+    "reason": "QA confused package relationship XML namespace with officeDocument footnote Type URI; no application execution",
+    "correctedBy": "Separate namespace/Type; actual exact-C2 package-helper positive and corrupt-Type rejection"
+  }
 }

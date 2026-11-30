@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import {DOMParser} from '@xmldom/xmldom';
 import {unzipSync,strFromU8} from 'fflate';
-const W='http://schemas.openxmlformats.org/wordprocessingml/2006/main',R='http://schemas.openxmlformats.org/package/2006/relationships',C='http://schemas.openxmlformats.org/package/2006/content-types';
+const W='http://schemas.openxmlformats.org/wordprocessingml/2006/main',R='http://schemas.openxmlformats.org/package/2006/relationships',FOOTNOTE_TYPE='http://schemas.openxmlformats.org/officeDocument/2006/relationships/footnotes',C='http://schemas.openxmlformats.org/package/2006/content-types';
 const nodes=(el,name,ns=W)=>Array.from(el.getElementsByTagNameNS(ns,name));
 const value=(el,name)=>el.getAttributeNS(W,name);
 const text=el=>nodes(el,'t').map(t=>t.textContent).join('');
@@ -16,7 +16,7 @@ export function assertFootnote(bytes,{body,note=false}){
   const ordinary=nodes(b,'r').filter(r=>!nodes(r,'footnoteReference').length);
   for(const r of ordinary){assert(!nodes(r,'rStyle').some(n=>/^(Footnote|Endnote)Reference$/.test(value(n,'val'))));assert(!nodes(r,'vertAlign').some(n=>value(n,'val')==='superscript'));}
   const relationships=nodes(parse('word/_rels/document.xml.rels'),'Relationship',R),relIds=relationships.map(r=>r.getAttribute('Id'));assert.equal(new Set(relIds).size,relIds.length);
-  const footRels=relationships.filter(r=>r.getAttribute('Type')===R+'/footnotes');
+  const footRels=relationships.filter(r=>r.getAttribute('Type')===FOOTNOTE_TYPE);
   if(!note){assert.equal(refs.length,0);assert.equal(footRels.length,0);assert(!zip['word/footnotes.xml']);return {body,notes:0};}
   assert.equal(refs.length,1);assert.equal(value(refs[0],'id'),'1');assert.equal(footRels.length,1);assert.notEqual(footRels[0].getAttribute('TargetMode'),'External');
   const target=footRels[0].getAttribute('Target');assert(target&&!target.includes('\\')&&!target.includes(':')&&!target.startsWith('/'));
