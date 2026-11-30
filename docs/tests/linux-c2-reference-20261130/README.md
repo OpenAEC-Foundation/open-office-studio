@@ -120,3 +120,38 @@ Chord XLSX source SHA matches root7b3410fa3b5cb0897bf6a4caf61390e65199aa5e9f5c1f
 Existing dev-browser printcanvas imports and IDB mutation tests are explicitly
 not portable native acceptance routes. Root must review footprint, actual C2
 package and remaining controller gaps before any execution allocation.
+
+
+## Released C2 run46404309647 — original FAIL preserved
+
+Actual QA6239d26cfb7a33ba8805dfb8442902fc549158bf/job141798538315/attempt1
+passed C2 allocation/code/whole813MB ZIP/30members/DEB/report/installed==running
+payload gates. Actual ELF SHA80eedf13f9eec4dfc738e89557067e0c25bf57423d43a5bdbd8fbc73139df6b2.
+Native Writer focus/type/CtrlS saved `Een mooi woord!`, independently checked XML
+and actual PNG. Complete ordinary before/after references were obtained for word,
+spaces, punctuation (EMPTYcaret0), Dutch accents and combining accent. The old
+Windows punctuation expectation is no longer substituted for the Linux value.
+
+The emoji setup failed BEFORE reference deletion: W3C element/value produced
+`Hoi ` plus three ZWJ, losing all four astral characters. Caret/selection7 instead
+of intended15UTF16 units; raw tail has8 Unidentified keydowns and3 ZWJ keys. This
+is a reference-input setup boundary, not a Writer/Presentation delete result.
+No9-case seal exists, no engine word-delete matrix ran, no Presentation or full
+#397 invalid/cancel/afterguard acceptance. Middle/start/selection not reached.
+No Unicode expectation was lowered, no product patch or new issue was made.
+
+Original proof15369899007,2326580B, whole SHA
+0d4e2efe32784f8e840c8ee7eec86d4c0daf87ed16b5a8edb257ce9bb0b45738,
+expiry2027-02-28T10:54:21Z, retained unchanged with official run/job/artifact
+metadata and failed log in evidence/46404309647. Separate review/inventory bind
+raw Git bytes. Four actual PNGs were viewed: saved Writer exclamation, source
+punctuation, empty punctuation result, failed emoji field. Font-substitution notice
+retained without font/render approval. Underlying launcher4287/app4289 records
+exit-15 and forwardedSIGTERM; no normalquit/newPID pass. Forced failure cleanup
+exited app/driver, no residual profile processes, removed own profile/package
+within reserve. No local GUI/capture/clipboard/app was opened in this chat.
+
+The one allocation is consumed and approved=false/ready=false. Root explicitly
+requested a disabled minimal OS-clipboard correction, with fixed one-route UTF8
+stdin/readback/actualCtrlV and exact ordinary-field source readback before delete.
+No retry or new host is authorized by this request. #27/#380/#401 remain OPEN.

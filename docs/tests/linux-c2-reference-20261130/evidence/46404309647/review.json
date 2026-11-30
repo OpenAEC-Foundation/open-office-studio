@@ -1,0 +1,648 @@
+{
+  "status": "FAIL retained: emoji reference setup lacked astral characters before deletion; all issue native acceptance OPEN",
+  "application": {
+    "commit": "fe4796f778524115e3769fcb88059b0588684d52",
+    "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+    "version": "2026.48.2"
+  },
+  "harness": "6239d26cfb7a33ba8805dfb8442902fc549158bf",
+  "run": 46404309647,
+  "job": 141798538315,
+  "attempt": 1,
+  "originalConclusion": "failure",
+  "artifact": {
+    "id": 15369899007,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM2OTg5OTAwNw==",
+    "name": "linux-c2-398-399-397-native-proof",
+    "size_in_bytes": 2326580,
+    "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15369899007",
+    "archive_download_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15369899007/zip",
+    "expired": false,
+    "digest": "sha256:0d4e2efe32784f8e840c8ee7eec86d4c0daf87ed16b5a8edb257ce9bb0b45738",
+    "created_at": "2026-11-30T10:56:47Z",
+    "updated_at": "2026-11-30T10:56:47Z",
+    "expires_at": "2027-02-28T10:54:21Z",
+    "workflow_run": {
+      "id": 46404309647,
+      "repository_id": 1427673882,
+      "head_repository_id": 1427673882,
+      "head_branch": "codex/linux-c2-reference-20261130",
+      "head_sha": "6239d26cfb7a33ba8805dfb8442902fc549158bf"
+    }
+  },
+  "verifiedInput": {
+    "status": "verified-original-artifacts-deb-report-payload",
+    "application": {
+      "commit": "fe4796f778524115e3769fcb88059b0588684d52",
+      "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+      "version": "2026.48.2"
+    },
+    "producer": {
+      "run": 46400351205,
+      "job": 141784911945,
+      "attempt": 1,
+      "artifactId": 15370461630,
+      "artifactZipSha256": "f17e39863bc9b619cb5bea0b3f4308f5f34bcfa409d72212d95ece4b69797c09",
+      "artifactBytes": 813030583,
+      "packageMember": "deb/Open Office Studio_2026.48.2_amd64.deb",
+      "packageSha256": "a09b7f91ef3d52924e15f38d82e93056c62791dc9c0e32f77c0e4b4996970a5a",
+      "canonicalReportSha256": "262867ff031f0c79da028fee6bb5130670c6b36b6f405f3699a31486472601a8",
+      "installedPayloadSha256": null,
+      "packageBytes": 384440812,
+      "reportArtifact": {
+        "id": 15370331722,
+        "bytes": 674,
+        "sha256": "e22ca40a312d7ddac821d0b447b54884b6e376f6f3dd4204b38284cf5814f6d7"
+      },
+      "reportMember": "pakketcontrole-Linux.json",
+      "centralDirectorySha256": "d4ecaa6872051313ace31419e00cd4c9c4638e2167e8fe89b6b452d03575cedc"
+    },
+    "payloadSha256": "80eedf13f9eec4dfc738e89557067e0c25bf57423d43a5bdbd8fbc73139df6b2",
+    "canonicalReportSha256": "262867ff031f0c79da028fee6bb5130670c6b36b6f405f3699a31486472601a8",
+    "desktop": "[Desktop Entry]\n# Gemaakt door scripts/maak-desktopbestanden.mjs uit src/i18n/locales/*/desktop.json; niet met de hand bewerken.\n# Tauri vult de Handlebars-variabelen in (bundle.linux.deb/rpm.desktopTemplate in tauri.conf.json).\nType=Application\nName=Open Office Studio\nGenericName=Office suite\nGenericName[nl]=Kantoorpakket\nGenericName[de]=Office-Paket\nGenericName[fr]=Suite bureautique\nGenericName[es]=Paquete ofimático\nGenericName[it]=Suite per ufficio\nGenericName[pt_BR]=Pacote de escritório\nGenericName[zh_CN]=办公套件\nComment=Local OpenAEC office environment\nComment[nl]=Lokale OpenAEC-kantooromgeving\nComment[de]=Lokale OpenAEC-Büroumgebung\nComment[fr]=Environnement bureautique local OpenAEC\nComment[es]=Entorno ofimático local de OpenAEC\nComment[it]=Ambiente per ufficio locale di OpenAEC\nComment[pt_BR]=Ambiente de escritório local da OpenAEC\nComment[zh_CN]=本地 OpenAEC 办公环境\nKeywords=word processor;spreadsheet;presentation;database;email;office;\nKeywords[nl]=tekstverwerker;rekenblad;presentatie;database;e-mail;kantoor;\nKeywords[de]=Textverarbeitung;Tabellenkalkulation;Präsentation;Datenbank;E-Mail;Büro;Office;\nKeywords[fr]=traitement de texte;tableur;présentation;base de données;courriel;bureautique;\nKeywords[es]=procesador de textos;hoja de cálculo;presentación;base de datos;correo;ofimática;\nKeywords[it]=elaboratore di testi;foglio di calcolo;presentazione;database;email;ufficio;\nKeywords[pt_BR]=processador de texto;planilha;apresentação;banco de dados;e-mail;escritório;\nKeywords[zh_CN]=文字处理;电子表格;演示文稿;数据库;电子邮件;办公;office;\nExec=open-office-studio %F\nStartupWMClass=open-office-studio\nIcon=open-office-studio\nTerminal=false\nCategories=Office;\nMimeType=application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/vnd.ms-word.document.macroEnabled.12;application/vnd.openxmlformats-officedocument.wordprocessingml.template;application/vnd.ms-word.template.macroEnabled.12;application/msword;application/msword-template;application/vnd.oasis.opendocument.text;application/vnd.oasis.opendocument.text-template;application/rtf;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;application/vnd.ms-excel.sheet.macroEnabled.12;application/vnd.openxmlformats-officedocument.spreadsheetml.template;application/vnd.ms-excel.template.macroEnabled.12;application/vnd.ms-excel.sheet.binary.macroEnabled.12;application/vnd.ms-excel;application/vnd.oasis.opendocument.spreadsheet;application/vnd.oasis.opendocument.spreadsheet-template;application/vnd.openxmlformats-officedocument.presentationml.presentation;application/vnd.ms-powerpoint.presentation.macroEnabled.12;application/vnd.openxmlformats-officedocument.presentationml.template;application/vnd.ms-powerpoint.template.macroEnabled.12;application/vnd.openxmlformats-officedocument.presentationml.slideshow;application/vnd.ms-powerpoint;application/vnd.oasis.opendocument.presentation;application/vnd.oasis.opendocument.presentation-template;application/vnd.ms-access;application/x-openaec-office-ifcx\n",
+    "package": "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-input/Open Office Studio_2026.48.2_amd64.deb",
+    "executionRun": "46404309647",
+    "harness": "6239d26cfb7a33ba8805dfb8442902fc549158bf"
+  },
+  "writerSubset": {
+    "visibleInputAndSave": true,
+    "independentXML": {
+      "kind": "writer",
+      "text": "Een mooi woord!",
+      "paragraphs": [
+        "Een mooi woord!"
+      ],
+      "structuralZipXmlValidated": true
+    },
+    "normalQuit": false,
+    "newPid": false,
+    "sourceSha256": "8fd8d0de64dae3b2bfe03f73517cb146d5b521fa2c71b5ce87a7d2160eda1bb5"
+  },
+  "qualifiedUnsealedReferences": [
+    {
+      "name": "word",
+      "sourceText": "Een mooi woord",
+      "navigation": [],
+      "before": {
+        "sendDisabled": true,
+        "focused": true,
+        "start": 14,
+        "value": "Een mooi woord",
+        "requiredTitle": "",
+        "end": 14,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "after": {
+        "sendDisabled": true,
+        "focused": true,
+        "start": 9,
+        "value": "Een mooi ",
+        "requiredTitle": "",
+        "end": 9,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "events": [
+        {
+          "target": "TEXTAREA",
+          "inputType": null,
+          "role": null,
+          "ctrl": true,
+          "shift": false,
+          "alt": false,
+          "type": "keydown",
+          "key": "Control",
+          "prevented": false
+        },
+        {
+          "target": "TEXTAREA",
+          "inputType": null,
+          "role": null,
+          "ctrl": true,
+          "shift": false,
+          "alt": false,
+          "type": "keydown",
+          "key": "Backspace",
+          "prevented": false
+        },
+        {
+          "target": "TEXTAREA",
+          "inputType": "deleteWordBackward",
+          "role": null,
+          "ctrl": null,
+          "shift": null,
+          "alt": null,
+          "type": "beforeinput",
+          "key": null,
+          "prevented": false
+        },
+        {
+          "target": "TEXTAREA",
+          "inputType": "deleteWordBackward",
+          "role": null,
+          "ctrl": null,
+          "shift": null,
+          "alt": null,
+          "type": "input",
+          "key": null,
+          "prevented": false
+        },
+        {
+          "target": "TEXTAREA",
+          "inputType": null,
+          "role": null,
+          "ctrl": true,
+          "shift": false,
+          "alt": false,
+          "type": "keyup",
+          "key": "Backspace",
+          "prevented": false
+        },
+        {
+          "target": "TEXTAREA",
+          "inputType": null,
+          "role": null,
+          "ctrl": false,
+          "shift": false,
+          "alt": false,
+          "type": "keyup",
+          "key": "Control",
+          "prevented": false
+        }
+      ],
+      "expected": "Een mooi ",
+      "kind": "ordinary-native-field-reference",
+      "capturedAt": "2026-11-30T10:56:30.811Z"
+    },
+    {
+      "name": "spaces",
+      "sourceText": "Een mooi woord  ",
+      "navigation": [],
+      "before": {
+        "sendDisabled": true,
+        "focused": true,
+        "start": 16,
+        "value": "Een mooi woord  ",
+        "requiredTitle": "",
+        "end": 16,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "after": {
+        "sendDisabled": true,
+        "focused": true,
+        "start": 9,
+        "value": "Een mooi ",
+        "requiredTitle": "",
+        "end": 9,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "events": [
+        {
+          "target": "TEXTAREA",
+          "inputType": null,
+          "role": null,
+          "ctrl": true,
+          "shift": false,
+          "alt": false,
+          "type": "keydown",
+          "key": "Control",
+          "prevented": false
+        },
+        {
+          "target": "TEXTAREA",
+          "inputType": null,
+          "role": null,
+          "ctrl": true,
+          "shift": false,
+          "alt": false,
+          "type": "keydown",
+          "key": "Backspace",
+          "prevented": false
+        },
+        {
+          "target": "TEXTAREA",
+          "inputType": "deleteWordBackward",
+          "role": null,
+          "ctrl": null,
+          "shift": null,
+          "alt": null,
+          "type": "beforeinput",
+          "key": null,
+          "prevented": false
+        },
+        {
+          "target": "TEXTAREA",
+          "inputType": "deleteWordBackward",
+          "role": null,
+          "ctrl": null,
+          "shift": null,
+          "alt": null,
+          "type": "input",
+          "key": null,
+          "prevented": false
+        },
+        {
+          "target": "TEXTAREA",
+          "inputType": null,
+          "role": null,
+          "ctrl": true,
+          "shift": false,
+          "alt": false,
+          "type": "keyup",
+          "key": "Backspace",
+          "prevented": false
+        },
+        {
+          "target": "TEXTAREA",
+          "inputType": null,
+          "role": null,
+          "ctrl": false,
+          "shift": false,
+          "alt": false,
+          "type": "keyup",
+          "key": "Control",
+          "prevented": false
+        }
+      ],
+      "expected": "Een mooi ",
+      "kind": "ordinary-native-field-reference",
+      "capturedAt": "2026-11-30T10:56:32.572Z"
+    },
+    {
+      "name": "punctuation",
+      "sourceText": "woord!!!",
+      "navigation": [],
+      "before": {
+        "sendDisabled": true,
+        "focused": true,
+        "start": 8,
+        "value": "woord!!!",
+        "requiredTitle": "",
+        "end": 8,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "after": {
+        "sendDisabled": true,
+        "focused": true,
+        "start": 0,
+        "value": "",
+        "requiredTitle": "",
+        "end": 0,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "events": [
+        {
+          "target": "TEXTAREA",
+          "inputType": null,
+          "role": null,
+          "ctrl": true,
+          "shift": false,
+          "alt": false,
+          "type": "keydown",
+          "key": "Control",
+          "prevented": false
+        },
+        {
+          "target": "TEXTAREA",
+          "inputType": null,
+          "role": null,
+          "ctrl": true,
+          "shift": false,
+          "alt": false,
+          "type": "keydown",
+          "key": "Backspace",
+          "prevented": false
+        },
+        {
+          "target": "TEXTAREA",
+          "inputType": "deleteWordBackward",
+          "role": null,
+          "ctrl": null,
+          "shift": null,
+          "alt": null,
+          "type": "beforeinput",
+          "key": null,
+          "prevented": false
+        },
+        {
+          "target": "TEXTAREA",
+          "inputType": "deleteWordBackward",
+          "role": null,
+          "ctrl": null,
+          "shift": null,
+          "alt": null,
+          "type": "input",
+          "key": null,
+          "prevented": false
+        },
+        {
+          "target": "TEXTAREA",
+          "inputType": null,
+          "role": null,
+          "ctrl": true,
+          "shift": false,
+          "alt": false,
+          "type": "keyup",
+          "key": "Backspace",
+          "prevented": false
+        },
+        {
+          "target": "TEXTAREA",
+          "inputType": null,
+          "role": null,
+          "ctrl": false,
+          "shift": false,
+          "alt": false,
+          "type": "keyup",
+          "key": "Control",
+          "prevented": false
+        }
+      ],
+      "expected": "",
+      "kind": "ordinary-native-field-reference",
+      "capturedAt": "2026-11-30T10:56:34.425Z"
+    },
+    {
+      "name": "dutch",
+      "sourceText": "één café",
+      "navigation": [],
+      "before": {
+        "sendDisabled": true,
+        "focused": true,
+        "start": 8,
+        "value": "één café",
+        "requiredTitle": "",
+        "end": 8,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "after": {
+        "sendDisabled": true,
+        "focused": true,
+        "start": 4,
+        "value": "één ",
+        "requiredTitle": "",
+        "end": 4,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "events": [
+        {
+          "target": "TEXTAREA",
+          "inputType": null,
+          "role": null,
+          "ctrl": true,
+          "shift": false,
+          "alt": false,
+          "type": "keydown",
+          "key": "Control",
+          "prevented": false
+        },
+        {
+          "target": "TEXTAREA",
+          "inputType": null,
+          "role": null,
+          "ctrl": true,
+          "shift": false,
+          "alt": false,
+          "type": "keydown",
+          "key": "Backspace",
+          "prevented": false
+        },
+        {
+          "target": "TEXTAREA",
+          "inputType": "deleteWordBackward",
+          "role": null,
+          "ctrl": null,
+          "shift": null,
+          "alt": null,
+          "type": "beforeinput",
+          "key": null,
+          "prevented": false
+        },
+        {
+          "target": "TEXTAREA",
+          "inputType": "deleteWordBackward",
+          "role": null,
+          "ctrl": null,
+          "shift": null,
+          "alt": null,
+          "type": "input",
+          "key": null,
+          "prevented": false
+        },
+        {
+          "target": "TEXTAREA",
+          "inputType": null,
+          "role": null,
+          "ctrl": true,
+          "shift": false,
+          "alt": false,
+          "type": "keyup",
+          "key": "Backspace",
+          "prevented": false
+        },
+        {
+          "target": "TEXTAREA",
+          "inputType": null,
+          "role": null,
+          "ctrl": false,
+          "shift": false,
+          "alt": false,
+          "type": "keyup",
+          "key": "Control",
+          "prevented": false
+        }
+      ],
+      "expected": "één ",
+      "kind": "ordinary-native-field-reference",
+      "capturedAt": "2026-11-30T10:56:36.143Z"
+    },
+    {
+      "name": "combining",
+      "sourceText": "café",
+      "navigation": [],
+      "before": {
+        "sendDisabled": true,
+        "focused": true,
+        "start": 5,
+        "value": "café",
+        "requiredTitle": "",
+        "end": 5,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "after": {
+        "sendDisabled": true,
+        "focused": true,
+        "start": 0,
+        "value": "",
+        "requiredTitle": "",
+        "end": 0,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "events": [
+        {
+          "target": "TEXTAREA",
+          "inputType": null,
+          "role": null,
+          "ctrl": true,
+          "shift": false,
+          "alt": false,
+          "type": "keydown",
+          "key": "Control",
+          "prevented": false
+        },
+        {
+          "target": "TEXTAREA",
+          "inputType": null,
+          "role": null,
+          "ctrl": true,
+          "shift": false,
+          "alt": false,
+          "type": "keydown",
+          "key": "Backspace",
+          "prevented": false
+        },
+        {
+          "target": "TEXTAREA",
+          "inputType": "deleteWordBackward",
+          "role": null,
+          "ctrl": null,
+          "shift": null,
+          "alt": null,
+          "type": "beforeinput",
+          "key": null,
+          "prevented": false
+        },
+        {
+          "target": "TEXTAREA",
+          "inputType": "deleteWordBackward",
+          "role": null,
+          "ctrl": null,
+          "shift": null,
+          "alt": null,
+          "type": "input",
+          "key": null,
+          "prevented": false
+        },
+        {
+          "target": "TEXTAREA",
+          "inputType": null,
+          "role": null,
+          "ctrl": true,
+          "shift": false,
+          "alt": false,
+          "type": "keyup",
+          "key": "Backspace",
+          "prevented": false
+        },
+        {
+          "target": "TEXTAREA",
+          "inputType": null,
+          "role": null,
+          "ctrl": false,
+          "shift": false,
+          "alt": false,
+          "type": "keyup",
+          "key": "Control",
+          "prevented": false
+        }
+      ],
+      "expected": "",
+      "kind": "ordinary-native-field-reference",
+      "capturedAt": "2026-11-30T10:56:38.003Z"
+    }
+  ],
+  "failedReference": {
+    "name": "emoji",
+    "intended": "Hoi 👩‍👩‍👧‍👦",
+    "actualFromAssertion": "Hoi ‍‍‍",
+    "actualUTF16Length": 7,
+    "intendedUTF16Length": 15,
+    "focus": {
+      "active": {
+        "connected": true,
+        "role": null,
+        "testid": null,
+        "readOnly": false,
+        "contentEditable": false,
+        "tag": "TEXTAREA"
+      },
+      "start": 7,
+      "end": 7,
+      "selection": "",
+      "documentHasFocus": true
+    },
+    "causalBoundary": "Before ordinary-field CtrlBackspace, source readback already mismatched; tail shows8 Unidentified keydowns for astral halves,3 ZWJ keys, actualcaret7. No engine delete result obtained."
+  },
+  "sealPresent": false,
+  "engineCasesReached": 0,
+  "presentationReached": false,
+  "feedbackFullAcceptance": false,
+  "remainingReferences": [
+    "emoji setup",
+    "middle",
+    "start",
+    "selection"
+  ],
+  "ownedLauncher": {
+    "command": [
+      "/usr/bin/open-office-studio",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/writer-working.docx"
+    ],
+    "launcherPid": 4287,
+    "started": 1796036183.791167,
+    "forwardedSignals": [
+      15
+    ],
+    "state": "exited",
+    "pid": 4289,
+    "exitCode": -15,
+    "ended": 1796036199.4896817,
+    "normalExit": false
+  },
+  "cleanup": {
+    "forcedOwnedApplication": [
+      4289
+    ],
+    "ownedApplicationExited": true,
+    "driverExited": true,
+    "residualProfileProcesses": [],
+    "finishedAt": 1796036199604,
+    "insideReserve": true,
+    "ownedProfileDisposed": true
+  },
+  "screenshotsReviewed": [
+    {
+      "name": "writer-preflight-save.png",
+      "sha256": "7ab17140fba9306227bd4020ec614bad73a3cae3fe706c817465a293ae65474b"
+    },
+    {
+      "name": "reference-punctuation-before.png",
+      "sha256": "68fbbff614e7f1a1581a1df58c5aafb68fb9c5321a1fad26f8ab5c2144e4aa57"
+    },
+    {
+      "name": "reference-punctuation-after.png",
+      "sha256": "94a75ebef7b2443dbee521626ef19f1b24bd9aea33a6f44f81a3da89dedbdebf"
+    },
+    {
+      "name": "failure.png",
+      "sha256": "e18481de5a016638451830e1d784498ba2a3861d19e839e3c6e875b8738fcdac"
+    }
+  ],
+  "limits": [
+    "Five values do not constitute a9case sealed reference set",
+    "No broad398/399/397 native pass or C2 full acceptance",
+    "Normal quit/newPID not reached; forced failurecleanup is separate",
+    "No productcause/newissue/productpatch; no automatic retry",
+    "27/380/401 explicitlyNOTRUN"
+  ],
+  "noRetry": true
+}
