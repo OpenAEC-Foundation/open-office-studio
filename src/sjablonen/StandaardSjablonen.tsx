@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { Soort } from "../editors";
-import { eigenSjablonen, haalSjabloon, laadCatalogus, sjabloonTaal, type Catalogus, type EigenSjabloon } from "./catalogus";
+import { bijWijziging, eigenSjablonen, haalSjabloon, laadCatalogus, sjabloonTaal, type Catalogus, type EigenSjabloon } from "./catalogus";
 import { bewaarStandaard, standaardNaam, volgStandaarden, wisStandaard, MAX_SJABLOON_BYTES, STANDAARD_MODULES } from "./standaard";
 import "./standaard.css";
 
@@ -31,8 +31,9 @@ export function StandaardSjablonen({ soorten = STANDAARD_MODULES, bezig = false 
     };
     ververs();
     const stop = volgStandaarden(ververs);
+    const stopEigen = bijWijziging(ververs);
     window.addEventListener("focus", ververs);
-    return () => { actief = false; stop(); window.removeEventListener("focus", ververs); };
+    return () => { actief = false; stop(); stopEigen(); window.removeEventListener("focus", ververs); };
   }, []);
   const taal = sjabloonTaal(i18n.language, catalogus?.talen ?? ["en"]);
   const naam = (r: Record<string, string>) => r[taal] ?? r.en ?? Object.values(r)[0] ?? "";
