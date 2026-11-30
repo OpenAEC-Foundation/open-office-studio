@@ -1,0 +1,88 @@
+{
+  "status": "OWNED_DIALOG_PROVED_FILENAME_CONTROL_UNQUALIFIED_NO_PRODUCT_CAUSE",
+  "root": {
+    "uia": {
+      "pid": 9532,
+      "hwnd": 131644,
+      "controlType": "ControlType.Window",
+      "focus": true,
+      "name": "Save as",
+      "enabled": true,
+      "class": "#32770",
+      "offscreen": false
+    },
+    "hwnd": 131644,
+    "visible": true,
+    "title": "Save as",
+    "ownerChain": [],
+    "class": "#32770",
+    "pid": 9532
+  },
+  "discoveryStatus": "QUALIFIED_OWNED_DIALOG",
+  "error": "Unique owned native filename field unavailable",
+  "physicalInputAllowed": false,
+  "focusChecks": [],
+  "editControls": [
+    {
+      "pid": 9532,
+      "hwnd": 0,
+      "controlType": "ControlType.Edit",
+      "automationId": "System.ItemNameDisplay",
+      "name": "Name",
+      "focus": false,
+      "enabled": true,
+      "offscreen": false
+    },
+    {
+      "pid": 9532,
+      "hwnd": 0,
+      "controlType": "ControlType.Edit",
+      "automationId": "System.DateModified",
+      "name": "Date modified",
+      "focus": false,
+      "enabled": true,
+      "offscreen": false
+    },
+    {
+      "pid": 9532,
+      "hwnd": 0,
+      "controlType": "ControlType.Edit",
+      "automationId": "System.ItemTypeText",
+      "name": "Type",
+      "focus": false,
+      "enabled": true,
+      "offscreen": false
+    },
+    {
+      "pid": 9532,
+      "hwnd": 0,
+      "controlType": "ControlType.Edit",
+      "automationId": "System.Size",
+      "name": "Size",
+      "focus": false,
+      "enabled": true,
+      "offscreen": true
+    },
+    {
+      "pid": 9532,
+      "hwnd": 0,
+      "controlType": "ControlType.Edit",
+      "automationId": "SearchEditBox",
+      "name": "Search Box",
+      "focus": false,
+      "enabled": true,
+      "offscreen": false
+    }
+  ],
+  "ownSaveButtons": [],
+  "facts": [
+    "Actual owned visible Save as top-level HWND131644/PID9532/class#32770 Win32/UIA title/class/PID/HWND consistent. Native dialog existed in this C3 run.",
+    "Helper correctly stopped before field.SetFocus, selectall, path typing or Save because own-PID Edit AutomationId1001 count was not1.",
+    "UIA own-PID edit/button summary recorded only file-list metadata edits/SearchBox and no Save button.",
+    "This does not establish absence of filename control: all control types and other provider-PID descendants/parentchains were not retained.",
+    "Previous C2 missing-root/title error did not preserve this audit; no retroactive same-cause claim."
+  ],
+  "nextReviewableObservation": "If root later allocates, preserve read-only UIA full descendants with actual providerPID/controltype/automationId/name/parentchain plus own-dialog Win32 child identity/class/controlID before any input. Establish exact filename edit and Save mapping from actual own dialog; retain existing ownership/title/foreground/expected filename criteria. No blind alternative selector, Retry or workingfile SaveAs autofill.",
+  "appCause": "OPEN",
+  "noNewIssue": true
+}
