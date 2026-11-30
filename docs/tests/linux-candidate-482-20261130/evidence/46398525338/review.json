@@ -1,0 +1,209 @@
+{
+  "status": "FAIL retained: Linux native-field punctuation reference differs from Windows-derived comparator; native product acceptance remains OPEN",
+  "application": {
+    "commit": "7d34e682694dd5c9f4afaf525abd1627863e9883",
+    "tree": "5a2a8a1008183a8c88ad7f7fcdbfba9fd211f064",
+    "version": "2026.48.2"
+  },
+  "harness": "18fecd2358d32a7994c4db320686035cb951dd2e",
+  "run": 46398525338,
+  "job": 141778629399,
+  "attempt": 1,
+  "originalConclusion": "failure",
+  "artifact": {
+    "id": 15368577239,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM2ODU3NzIzOQ==",
+    "name": "linux-c1-398-399-397-native-proof",
+    "size_in_bytes": 1224318,
+    "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15368577239",
+    "archive_download_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15368577239/zip",
+    "expired": false,
+    "digest": "sha256:deb1b01d2dceb5331dcb874b4edfa11be0f2b3a59b5ad3708de488013f7b2589",
+    "created_at": "2026-11-30T10:19:21Z",
+    "updated_at": "2026-11-30T10:19:21Z",
+    "expires_at": "2027-02-28T10:17:00Z",
+    "workflow_run": {
+      "id": 46398525338,
+      "repository_id": 1427673882,
+      "head_repository_id": 1427673882,
+      "head_branch": "codex/linux-candidate-482-extended-20261130",
+      "head_sha": "18fecd2358d32a7994c4db320686035cb951dd2e"
+    }
+  },
+  "verifiedInput": {
+    "status": "verified-original-artifacts-deb-report-payload",
+    "application": {
+      "commit": "7d34e682694dd5c9f4afaf525abd1627863e9883",
+      "tree": "5a2a8a1008183a8c88ad7f7fcdbfba9fd211f064",
+      "version": "2026.48.2"
+    },
+    "producer": {
+      "run": 46390319892,
+      "job": 141750862925,
+      "attempt": 1,
+      "artifactId": 15364018334,
+      "artifactZipSha256": "07b1dc4f1e682ac3a574235156be52e4ffb665a5f4189ac970abcad61416f992",
+      "artifactBytes": 812993182,
+      "packageMember": "deb/Open Office Studio_2026.48.2_amd64.deb",
+      "packageSha256": "14bd0ec3cad10b2807cec4b9252cb484418ff519aecd419bbb48e5c2fff58cc2",
+      "canonicalReportSha256": "2a91db31a388f3f42a3f772f032cba9f0a54dec413a5fdf9dd7de578b765b57e",
+      "installedPayloadSha256": null,
+      "packageBytes": 384417328,
+      "reportArtifact": {
+        "id": 15364113030,
+        "sha256": "c099e829f1abb3345f41335a5d84921c4f251091267e7f64101b960255aad4b3",
+        "bytes": 674
+      },
+      "reportMember": "pakketcontrole-Linux.json",
+      "centralDirectorySha256": "fd84b155f96dbfd317e848ca212eb633fbb0e6b73a859b75d11a82df42fa9128"
+    },
+    "payloadSha256": "5d1010424321589ec2f2f65e601e177e3976a3b42ddabf53f534300b26040e3e",
+    "canonicalReportSha256": "2a91db31a388f3f42a3f772f032cba9f0a54dec413a5fdf9dd7de578b765b57e",
+    "desktop": "[Desktop Entry]\n# Gemaakt door scripts/maak-desktopbestanden.mjs uit src/i18n/locales/*/desktop.json; niet met de hand bewerken.\n# Tauri vult de Handlebars-variabelen in (bundle.linux.deb/rpm.desktopTemplate in tauri.conf.json).\nType=Application\nName=Open Office Studio\nGenericName=Office suite\nGenericName[nl]=Kantoorpakket\nGenericName[de]=Office-Paket\nGenericName[fr]=Suite bureautique\nGenericName[es]=Paquete ofimático\nGenericName[it]=Suite per ufficio\nGenericName[pt_BR]=Pacote de escritório\nGenericName[zh_CN]=办公套件\nComment=Local OpenAEC office environment\nComment[nl]=Lokale OpenAEC-kantooromgeving\nComment[de]=Lokale OpenAEC-Büroumgebung\nComment[fr]=Environnement bureautique local OpenAEC\nComment[es]=Entorno ofimático local de OpenAEC\nComment[it]=Ambiente per ufficio locale di OpenAEC\nComment[pt_BR]=Ambiente de escritório local da OpenAEC\nComment[zh_CN]=本地 OpenAEC 办公环境\nKeywords=word processor;spreadsheet;presentation;database;email;office;\nKeywords[nl]=tekstverwerker;rekenblad;presentatie;database;e-mail;kantoor;\nKeywords[de]=Textverarbeitung;Tabellenkalkulation;Präsentation;Datenbank;E-Mail;Büro;Office;\nKeywords[fr]=traitement de texte;tableur;présentation;base de données;courriel;bureautique;\nKeywords[es]=procesador de textos;hoja de cálculo;presentación;base de datos;correo;ofimática;\nKeywords[it]=elaboratore di testi;foglio di calcolo;presentazione;database;email;ufficio;\nKeywords[pt_BR]=processador de texto;planilha;apresentação;banco de dados;e-mail;escritório;\nKeywords[zh_CN]=文字处理;电子表格;演示文稿;数据库;电子邮件;办公;office;\nExec=open-office-studio %F\nStartupWMClass=open-office-studio\nIcon=open-office-studio\nTerminal=false\nCategories=Office;\nMimeType=application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/vnd.ms-word.document.macroEnabled.12;application/vnd.openxmlformats-officedocument.wordprocessingml.template;application/vnd.ms-word.template.macroEnabled.12;application/msword;application/msword-template;application/vnd.oasis.opendocument.text;application/vnd.oasis.opendocument.text-template;application/rtf;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;application/vnd.ms-excel.sheet.macroEnabled.12;application/vnd.openxmlformats-officedocument.spreadsheetml.template;application/vnd.ms-excel.template.macroEnabled.12;application/vnd.ms-excel.sheet.binary.macroEnabled.12;application/vnd.ms-excel;application/vnd.oasis.opendocument.spreadsheet;application/vnd.oasis.opendocument.spreadsheet-template;application/vnd.openxmlformats-officedocument.presentationml.presentation;application/vnd.ms-powerpoint.presentation.macroEnabled.12;application/vnd.openxmlformats-officedocument.presentationml.template;application/vnd.ms-powerpoint.template.macroEnabled.12;application/vnd.openxmlformats-officedocument.presentationml.slideshow;application/vnd.ms-powerpoint;application/vnd.oasis.opendocument.presentation;application/vnd.oasis.opendocument.presentation-template;application/vnd.ms-access;application/x-openaec-office-ifcx\n",
+    "package": "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-input/Open Office Studio_2026.48.2_amd64.deb",
+    "executionRun": "46398525338",
+    "harness": "18fecd2358d32a7994c4db320686035cb951dd2e"
+  },
+  "nativeSubset": {
+    "writerVisibleRealTypeAndCtrlSave": true,
+    "independentSavedText": "Een mooi woord!",
+    "savedBytesSha256": "27e3e513b54bab3fd6c007b66dda60362e85952d27c0cd2d1fe2a4681aaae135",
+    "normalExit": false,
+    "newPidReopen": false,
+    "writerWordDeleteEngineTested": false,
+    "presentationTested": false
+  },
+  "ordinaryFieldReferences": [
+    {
+      "name": "word",
+      "input": "Een mooi woord",
+      "before": {
+        "active": {
+          "connected": true,
+          "role": null,
+          "testid": null,
+          "readOnly": false,
+          "contentEditable": false,
+          "tag": "TEXTAREA"
+        },
+        "start": 14,
+        "end": 14,
+        "selection": "",
+        "documentHasFocus": true
+      },
+      "after": {
+        "title": "",
+        "disabled": true,
+        "value": "Een mooi "
+      },
+      "historicalExpected": "Een mooi "
+    },
+    {
+      "name": "spaces",
+      "input": "Een mooi woord  ",
+      "before": {
+        "active": {
+          "connected": true,
+          "role": null,
+          "testid": null,
+          "readOnly": false,
+          "contentEditable": false,
+          "tag": "TEXTAREA"
+        },
+        "start": 16,
+        "end": 16,
+        "selection": "",
+        "documentHasFocus": true
+      },
+      "after": {
+        "title": "",
+        "disabled": true,
+        "value": "Een mooi "
+      },
+      "historicalExpected": "Een mooi "
+    },
+    {
+      "name": "punctuation",
+      "input": "woord!!!",
+      "before": {
+        "active": {
+          "connected": true,
+          "role": null,
+          "testid": null,
+          "readOnly": false,
+          "contentEditable": false,
+          "tag": "TEXTAREA"
+        },
+        "start": 8,
+        "end": 8,
+        "selection": "",
+        "documentHasFocus": true
+      },
+      "after": {
+        "title": "",
+        "disabled": true,
+        "value": ""
+      },
+      "historicalExpected": "woord"
+    }
+  ],
+  "punctuationActualAfterFocus": {
+    "active": {
+      "connected": true,
+      "role": null,
+      "testid": null,
+      "readOnly": false,
+      "contentEditable": false,
+      "tag": "TEXTAREA"
+    },
+    "start": 0,
+    "end": 0,
+    "selection": "",
+    "documentHasFocus": true
+  },
+  "normalLifecycle": "NOT PASS: current failed preflight required forced cleanup; launcher reports actual child exit-15",
+  "cleanup": {
+    "forcedOwnedApplication": [
+      4267
+    ],
+    "ownedApplicationExited": true,
+    "driverExited": true,
+    "residualProfileProcesses": [],
+    "finishedAt": 1796033953055,
+    "insideReserve": true,
+    "ownedProfileDisposed": true
+  },
+  "feedback": {
+    "beforeGuardInstalled": true,
+    "beforeGuardAttempts": 0,
+    "invalidRequiredTitleEmpty": true,
+    "sendDisabled": true,
+    "afterGuardAndCancel": "NOT REACHED; no full397 acceptance",
+    "noSubmitAction": true,
+    "backendAcceptance": false
+  },
+  "screenshotsReviewed": [
+    {
+      "name": "writer-1-loaded.png",
+      "sha256": "dd27683f8da73041481bc93ce362bbb84141e99a618deb07a40e043ce7b050b7"
+    },
+    {
+      "name": "writer-preflight-save.png",
+      "sha256": "07cb1db490ead78df7037bf05f2deb2cb3355f343e8f131730c0a3d3cbaffeb8"
+    },
+    {
+      "name": "failure.png",
+      "sha256": "27db0b8d3296737722e833f601590b07f79abb8e5ff38853041c70101a6dd355"
+    }
+  ],
+  "visualObservations": "Actual Writer source phrase and saved phrase with ! visible; failure PNG shows empty focused description, empty title, invalid form and intended Linux desktop context. Existing font substitutions visible; no font/layout acceptance.",
+  "noNewProductIssue": true,
+  "noRetry": true,
+  "limits": [
+    "All three issue native acceptance gates remain OPEN",
+    "No Writer/Presentation deletion result at punctuation or other matrix case was obtained",
+    "No normal-exit/newPID/reopen pass inferred from forced cleanup",
+    "Only punctuation aftercaret directly retained in failureFocus; word/spaces aftercaret not independently captured",
+    "Windows-reference historical comparison failure remains FAIL; no expected value replaced to turn this run green"
+  ]
+}

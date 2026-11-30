@@ -1,0 +1,63 @@
+# REVIEW ONLY: outside .github/workflows; no registration or dispatch.
+name: Linux C2 sealed reference native allocated QA
+on:
+  workflow_dispatch:
+    inputs:
+      allocation_token:
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: linux-c1-native-extended-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OOS_ALLOCATION_TOKEN: ${{ inputs.allocation_token }}
+      PYTHONUTF8: '1'
+      OOS_CANDIDATE_SOURCE: ${{ github.workspace }}/.local/application-source
+      OOS_DRIVER_INSTALL_ROOT: ${{ github.workspace }}/.local/qa-tauri-driver
+    steps:
+      - name: Absolute host clock before checkout and dependencies
+        run: echo "OOS_JOB_START_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        timeout-minutes: 2
+      - uses: actions/checkout@v4
+        timeout-minutes: 2
+        with:
+          ref: fe4796f778524115e3769fcb88059b0588684d52
+          path: .local/application-source
+      - name: All prep ends by original jobstart plus7min; no appbuild
+        run: python3 scripts/qa-linux-candidate-482/budget.py prepare bash scripts/qa-linux-candidate-482/prepare-host.sh
+      - name: Native work15min maximum and original jobstart plus22min cutoff
+        run: python3 scripts/qa-linux-candidate-482/budget.py work dbus-run-session -- xvfb-run -a timeout --signal=TERM --kill-after=20s 15m node scripts/qa-linux-candidate-482/native.mjs .local/linux-candidate-482-native
+      - name: Owned package removal inside original jobstart plus23min cleanup reserve
+        if: always()
+        run: |
+          if test -f .local/linux-candidate-482-input/verified.json; then
+            python3 scripts/qa-linux-candidate-482/budget.py cleanup sudo apt-get remove -y open-office-studio
+          fi
+      - name: Verify upload reserve remains before collecting proof
+        id: reserve
+        if: always()
+        run: python3 scripts/qa-linux-candidate-482/budget.py upload
+      - name: Preserve raw execution and small input binding without product binaries or live profiles
+        if: always() && steps.reserve.outcome == 'success'
+        timeout-minutes: 2
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-c2-398-399-397-native-proof
+          include-hidden-files: true
+          if-no-files-found: warn
+          path: |
+            .local/linux-candidate-482-native
+            !.local/linux-candidate-482-native/profile/**
+            .local/linux-candidate-482-input/*-metadata.json
+            .local/linux-candidate-482-input/producer-*.json
+            .local/linux-candidate-482-input/canonical-report.json
+            .local/linux-candidate-482-input/verified.json
