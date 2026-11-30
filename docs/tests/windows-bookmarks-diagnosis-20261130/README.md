@@ -15,3 +15,5 @@ Run the independent oracle/coordinate controls with:
 `review.json` and `engine-proof/` retain the four exact output DOCX files, original red test result, audit and source/kernel/fixture binding. `source.docx` is the unchanged original synthetic fixture, SHA b738970e9a07f801dfac273640a01e6d01840f8a69f65dfdf5a64baec226272d; prior-offset4.docx is the retained actual Windows result. Source/kernel inputs are C-equivalent; no product code, native app, installer, main, tag or release was changed.
 
 The three-route/body-cell native C matrix is planned but NOT RUN and has no host allocation. Original P5 failure remains unchanged. No bookmark CRUD support, different navigation families or platform acceptance is inferred.
+
+Tracked as [issue401](https://github.com/OpenAEC-Foundation/open-office-studio/issues/401), labels tekst/bug/ui. No product fix is included; native candidate7d34 verification remains pending.
