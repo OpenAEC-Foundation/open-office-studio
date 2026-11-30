@@ -1,107 +1,145 @@
-name: Office browser regressions
+# Manual-only QA branch entry using the workflow already registered on main; no main edit.
+name: Joint C2 optimized browser QA manual entry
 on:
-  pull_request:
-    paths:
-      - "src/OfficeStudio.tsx"
-      - "src/TabBalk.tsx"
-      - "src/export/koppeling.ts"
-      - "src/export/editorKoppeling.ts"
-      - "src/export/**"
-      - "src/lint/**"
-      - "src/tekst/stijlen/**"
-      - "src/import/**"
-      - "src/stijl/openaec-office.css"
-      - "src/presentatie/**"
-      - "scripts/test-presentatie-zoeklimiet.mjs"
-      - "scripts/proef-presentatie-media-pauze.mjs"
-      - "scripts/proef-presentatie-poster-capture.mjs"
-      - "scripts/test-presentatie-odf-volume.mjs"
-      - "scripts/test-writer-pdf-interne-links.mjs"
-      - "scripts/test-office-tab-undo.mjs"
-      - "scripts/writer-*.mjs"
-      - "scripts/proef-writer-*.mjs"
-      - "scripts/proef-epub356-hosted.mjs"
-      - ".github/workflows/office-tab-focus.yml"
   workflow_dispatch:
+    inputs:
+      request_json:
+        description: Reviewed exact allocation JSON; no nulls or approval inference
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:
-  browser:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-22.04, windows-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 35
+  joint:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.actor == 'jungle-diff' && github.run_attempt == 1 && fromJSON(inputs.request_json).executionApproved == true }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    env:
+      JOINT_REQUEST: ${{ inputs.request_json }}
     steps:
+      - name: FIRST process starts immutable shared clock
+        env:
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json,os,re,time
+          from pathlib import Path
+          REGISTERED_REF = 'OpenAEC-Foundation/open-office-studio/.github/workflows/office-tab-focus.yml@refs/heads/codex/joint-c2-browser-admin-20261130'
+          def require(value,message):
+              if not value: raise ValueError(message)
+          def start_gate(r, env, now):
+              require(r.get('executionApproved') is True and r.get('reviewApproved') is True, 'Disabled root allocation')
+              require(env.get('GITHUB_EVENT_NAME')=='workflow_dispatch' and env.get('GITHUB_ACTOR')=='jungle-diff' and env.get('GITHUB_RUN_ATTEMPT')=='1', 'Manual sole-actor attempt1 required')
+              require(env.get('GITHUB_WORKFLOW_REF')==REGISTERED_REF, 'Wrong registered workflow/branch')
+              require(env.get('GITHUB_REF')=='refs/heads/codex/joint-c2-browser-admin-20261130', 'Wrong execution ref')
+              require(env.get('WORKFLOW_SHA')==env.get('GITHUB_SHA')==r['admin']['source'] and re.fullmatch('[a-f0-9]{40}',env.get('WORKFLOW_SHA') or '') is not None, 'Workflow SHA/source mismatch')
+              require(re.fullmatch('[a-f0-9]{32}',r.get('nonce') or '') is not None, 'Fresh 32hex nonce required')
+              a=r.get('authority') or {}
+              require(type(a.get('issuedAtEpochMs')) is int and type(a.get('startNotAfterEpochMs')) is int, 'Missing absolute root authority')
+              require(0<=a['issuedAtEpochMs']<=now, 'Authority not yet issued')
+              require(a['startNotAfterEpochMs']>=now+1200000, 'Less than original20min authority remains')
+              return True
+          r=json.loads(os.environ['JOINT_REQUEST'])
+          start=time.time_ns()//1000000
+          start_gate(r,os.environ,start)
+          for role in ('application','producer','consumer','admin'):
+              for key in ('source','tree'): assert re.fullmatch('[a-f0-9]{40}',r[role][key])
+          p=Path(os.environ['GITHUB_WORKSPACE'])/'.chord380-supervisor';p.mkdir()
+          c=dict(schema='chord380-absolute-budget-v2',profile='joint20',startedAtMs=start,phaseCapsMs=dict(setup=360000,build=240000,consumers=360000,audit=60000),workStopAtMs=start+1020000,cleanupStopAtMs=start+1140000,uploadStopAtMs=start+1200000,runId=os.environ['GITHUB_RUN_ID'],attempt=os.environ['GITHUB_RUN_ATTEMPT'],source=r['application']['source'],tree=r['application']['tree'],harnessSource=r['producer']['source'],harnessTree=r['producer']['tree'])
+          with (p/'absolute-clock.json').open('x') as f:json.dump(c,f)
+          # This runtime field is derived only from the FIRST immutable clock.
+          assert r['expiresAtEpochMs'] is None
+          r['expiresAtEpochMs']=c['uploadStopAtMs']
+          with (p/'allocation.json').open('x') as f:json.dump(r,f)
+          with open(os.environ['GITHUB_ENV'],'a') as f:f.write('CHORD380_BUDGET='+str(p/'absolute-clock.json')+'\nWORKFLOW_SHA='+os.environ['WORKFLOW_SHA']+'\n')
+          PY
       - uses: actions/checkout@v4
+        timeout-minutes: 1
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.sha }}
+          path: qa-admin
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        timeout-minutes: 1
+        with:
+          ref: ${{ fromJSON(inputs.request_json).producer.source }}
+          path: qa-producer
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        timeout-minutes: 1
+        with:
+          ref: ${{ fromJSON(inputs.request_json).consumer.source }}
+          path: qa-consumer
+          fetch-depth: 1
+          persist-credentials: false
       - uses: actions/setup-node@v4
+        timeout-minutes: 2
         with:
           node-version: 22
       - uses: pnpm/action-setup@v4
+        timeout-minutes: 1
         with:
           version: 11.25.0
-      - uses: dtolnay/rust-toolchain@stable
+          run_install: false
+          package_json_file: qa-admin/package.json
+      - uses: actions/checkout@v4
+        timeout-minutes: 1
         with:
-          targets: wasm32-unknown-unknown
-      - run: pnpm install --frozen-lockfile --ignore-scripts
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm exec tsc --noEmit
-      - run: pnpm exec vitest run src/useTabSneltoetsen.test.ts src/tabbladen.test.ts src/lint/sneltoetsen.test.ts
-      - run: pnpm exec vitest run scripts/writer-proefbuild.test.mjs scripts/writer-363-resources.test.mjs scripts/proef-writer-363-labels.test.mjs scripts/tekstnavigatie-macos.test.ts src/lint/tekst-kolomfocus.test.ts src/tekst/stijlen/StijlBeheerGroep.test.tsx src/import/epubbestand.test.ts
-      - run: node --test scripts/proef-epub356-hosted-startup.node-test.mjs
-      - name: Build source-bound production frontend
-        run: node scripts/writer-proefbuild.mjs build .local/dist-focus /
-        env:
-          OFFICE_TEST_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
-      - name: Production frontend and document-tab regression
-        run: |
-          node scripts/test-office-tab-undo.mjs
-        env:
-          OOS_TEST_DIST: .local/dist-focus
-          OOS_TEST_UIT: .local/tab-focus
-      - name: Combined Writer issues 356, 361, 362 and 363
-        run: node scripts/writer-combinatie-proef.mjs .local/dist-focus /
-        env:
-          OFFICE_TEST_BUILD_RECEIPT: .local/dist-focus.build.json
-      - name: Presentation and Writer production regressions
-        if: runner.os == 'Linux'
-        run: |
-          node scripts/test-presentatie-odf-volume.mjs prepare
-          node scripts/proef-presentatie-media-pauze.mjs .local/dist-focus
-          node scripts/proef-presentatie-poster-capture.mjs .local/dist-focus
-          node scripts/test-presentatie-zoeklimiet.mjs
-          node scripts/test-writer-pdf-interne-links.mjs
-        env:
-          OFFICE_TEST_DIST: .local/dist-focus
-      - name: Build source-bound hosted frontend
-        run: node scripts/writer-proefbuild.mjs build .local/dist-focus-hosted /office/
-        env:
-          OFFICE_TEST_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
-      - name: Standalone hosted browser route
-        run: node scripts/test-office-tab-undo.mjs
-        env:
-          OOS_TEST_DIST: .local/dist-focus-hosted
-          OOS_TEST_ROUTE: /office/
-          OOS_TEST_UIT: .local/tab-focus-hosted
-      - name: Combined Writer issues on the supported hosted route
-        run: node scripts/writer-combinatie-proef.mjs .local/dist-focus-hosted /office/
-        env:
-          OFFICE_TEST_BUILD_RECEIPT: .local/dist-focus-hosted.build.json
-      - uses: actions/upload-artifact@v4
+          ref: ${{ fromJSON(inputs.request_json).cache.provider.source }}
+          path: qa-resources
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: qa
+      - name: One supervisor, one Suite output, two consumers
+        shell: bash
+        run: python3 -B qa-admin/qa/joint-c2/admin.py .chord380-supervisor/allocation.json
+      - name: Clip complete Suite output upload to original +20 minute boundary
+        id: upload_guard
         if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json,os,time
+          from pathlib import Path
+          c=json.loads(Path(os.environ['CHORD380_BUDGET']).read_bytes())
+          assert time.time_ns()//1000000 < c['uploadStopAtMs']-60000
+          PY
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.upload_guard.outcome == 'success' }}
+        timeout-minutes: 1
         with:
-          name: office-tab-focus-${{ runner.os }}
-          path: |
-            .local/tab-focus/
-            .local/tab-focus-hosted/
-            .local/presentatie-media-pauze/
-            .local/presentatie-poster-capture/
-            .local/presentation-truncation-fixed/
-            .local/writer-pdf-interne-links/
-            .local/dist-focus.build.json
-            .local/dist-focus-hosted.build.json
-            .local/writer-combination-*/
+          name: joint-c2-complete-suite-output
           include-hidden-files: true
+          if-no-files-found: error
+          path: |
+            application/.local/chord380-optimized-office/
+            application/.local/chord380-optimized-office.build.json
+            application/.local/chord380-optimized-office.office-envelope.json
+      - name: Clip proof upload to same original +20 minute boundary
+        id: proof_upload_guard
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json,os,time
+          from pathlib import Path
+          c=json.loads(Path(os.environ['CHORD380_BUDGET']).read_bytes())
+          assert time.time_ns()//1000000 < c['uploadStopAtMs']-60000
+          PY
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.proof_upload_guard.outcome == 'success' }}
+        timeout-minutes: 1
+        with:
+          name: joint-c2-browser-proof
+          include-hidden-files: true
+          path: |
+            .chord380-supervisor/
+            application/.local/chord380-approved.json
+            application/.local/chord380-*.build.json
+            application/.local/chord380-*.office-envelope.json
+            application/.local/chord380-print-component.input/
+            application/.local/chord380-optimized-proof/
+            qa-consumer/.local/joint-c2-default27/

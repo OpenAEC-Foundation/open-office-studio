@@ -1,5 +1,6 @@
 """Contract-only tests. No checkout/install/build/app/browser/CI operations."""
 import copy
+import ast
 import importlib.util
 import json
 from pathlib import Path
@@ -19,7 +20,7 @@ class AdminContracts(unittest.TestCase):
             r[role]['source']=r[role]['source'] or 'd'*40;r[role]['tree']=r[role]['tree'] or 'e'*40
         r['admin'].update(reviewReceiptPath='qa/joint-c2/root-review.json',reviewReceiptSha256='f'*64,filesSha256='f'*64)
         r['cache'].update(reviewApproved=True,derivationReviewed=True,manifestSha256='a'*64)
-        r['cache']['provider'].update(source='b'*40,tree='c'*40,archivePath='qa/cache/resources.zip',manifestPath='qa/cache/manifest.json',derivationReceiptPath='qa/cache/eol.json',originReceiptPath='qa/cache/origin.json')
+        r['authority']=dict(issuedAtEpochMs=0,startNotAfterEpochMs=99999999)
         return r
     def clock(self,r):
         return dict(schema='chord380-absolute-budget-v2',profile='joint20',phaseCapsMs=admin.CAPS,startedAtMs=1000,workStopAtMs=1021000,cleanupStopAtMs=1141000,uploadStopAtMs=1201000,source=r['application']['source'],tree=r['application']['tree'],harnessSource=r['producer']['source'],harnessTree=r['producer']['tree'],runId='123',attempt='1')
@@ -105,7 +106,7 @@ class AdminContracts(unittest.TestCase):
         with zipfile.ZipFile(base/'resources.zip','w') as z:
             z.writestr('CACHE-MANIFEST.json',b'original provenance metadata')
             for name,data in payload.items():z.writestr(name,data)
-        contract=self.request()['cache'];p=contract['provider'];p.update(archiveBytes=(base/'resources.zip').stat().st_size,archiveSha256=admin.digest((base/'resources.zip').read_bytes()),embeddedManifestSha256=admin.digest(b'original provenance metadata'),derivationReceiptSha256=admin.digest((base/'eol.json').read_bytes()))
+        contract=self.request()['cache'];p=contract['provider'];p.update(archivePath='qa/cache/resources.zip',manifestPath='qa/cache/manifest.json',derivationReceiptPath='qa/cache/eol.json',archiveBytes=(base/'resources.zip').stat().st_size,archiveSha256=admin.digest((base/'resources.zip').read_bytes()),embeddedManifestSha256=admin.digest(b'original provenance metadata'),derivationReceiptSha256=admin.digest((base/'eol.json').read_bytes()))
         contract['manifestSha256']=admin.digest((base/'manifest.json').read_bytes())
         return provider,contract
     def test_provider_zip_exact_payloads_no_alias(self):
@@ -122,10 +123,11 @@ class AdminContracts(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'entryset'):admin.restore_bundle(provider,app,contract)
             self.assertEqual(list(app.iterdir()),[])
     def test_eol_review_and_provider_pin_required(self):
-        for mutation in ['review','pin','receipt']:
+        for mutation in ['review','pin','wrongpin','receipt']:
             r=self.request()
             if mutation=='review':r['cache']['derivationReviewed']=False
             if mutation=='pin':r['cache']['provider']['source']=None
+            if mutation=='wrongpin':r['cache']['provider']['source']='0'*40
             if mutation=='receipt':r['cache']['provider']['derivationReceiptSha256']=None
             with self.subTest(mutation=mutation),self.assertRaises(ValueError):admin.validate_request(r)
     def test_provider_digests_reject_before_app_write(self):
@@ -147,5 +149,35 @@ class AdminContracts(unittest.TestCase):
     def test_provider_file_cannot_escape_checkout(self):
         with tempfile.TemporaryDirectory() as folder:
             with self.assertRaisesRegex(ValueError,'Unsafe provider'):admin.provider_file(Path(folder),'../outside')
+    def gate_env(self,r):
+        return dict(GITHUB_EVENT_NAME='workflow_dispatch',GITHUB_ACTOR='jungle-diff',GITHUB_RUN_ATTEMPT='1',GITHUB_WORKFLOW_REF=admin.REGISTERED_REF,GITHUB_REF='refs/heads/codex/joint-c2-browser-admin-20261130',WORKFLOW_SHA=r['admin']['source'],GITHUB_SHA=r['admin']['source'])
+    def actual_inline_gate(self):
+        text=(Path(__file__).resolve().parents[2]/'.github/workflows/office-tab-focus.yml').read_text()
+        start=text.index("          import json,os,re,time\n");end=text.index('          PY\n',start)
+        script='\n'.join(line[10:] for line in text[start:end].splitlines())
+        parsed=ast.parse(script);function=next(n for n in parsed.body if isinstance(n,ast.FunctionDef) and n.name=='start_gate')
+        own=next(n for n in ast.parse(Path(__file__).with_name('admin.py').read_text()).body if isinstance(n,ast.FunctionDef) and n.name=='start_gate')
+        self.assertEqual(ast.dump(function,include_attributes=False),ast.dump(own,include_attributes=False))
+        context=dict(require=admin.require,re=admin.re,REGISTERED_REF=admin.REGISTERED_REF)
+        exec(compile(ast.Module(body=[function],type_ignores=[]),'actual-first-inline-gate','exec'),context)
+        return context['start_gate']
+    def test_actual_inline_context_gate_accepts_exact_route_only(self):
+        r=self.request();env=self.gate_env(r);gate=self.actual_inline_gate();self.assertTrue(gate(r,env,1000))
+        for key,value in [('GITHUB_EVENT_NAME','push'),('GITHUB_ACTOR','another-user'),('GITHUB_RUN_ATTEMPT','2'),('GITHUB_WORKFLOW_REF',admin.REGISTERED_REF.replace('office-tab-focus.yml','joint-c2-browser-admin.yml')),('GITHUB_REF','refs/heads/main'),('GITHUB_WORKFLOW_REF',admin.REGISTERED_REF.replace('refs/heads/codex/joint-c2-browser-admin-20261130','refs/heads/main')),('WORKFLOW_SHA','0'*40),('GITHUB_SHA','0'*40)]:
+            wrong=dict(env);wrong[key]=value
+            with self.subTest(key=key,value=value),self.assertRaises(ValueError):gate(r,wrong,1000)
+    def test_actual_inline_nonce_and_stale_authority(self):
+        gate=self.actual_inline_gate();r=self.request();env=self.gate_env(r)
+        for mutate in [lambda q:q.update(nonce='old'),lambda q:q.update(reviewApproved=False),lambda q:q['authority'].update(issuedAtEpochMs=1001),lambda q:q['authority'].update(startNotAfterEpochMs=1200999),lambda q:q['authority'].update(startNotAfterEpochMs=None)]:
+            wrong=copy.deepcopy(r);mutate(wrong)
+            with self.assertRaises(ValueError):gate(wrong,env,1000)
+        r['authority'].update(issuedAtEpochMs=1000,startNotAfterEpochMs=1201000);self.assertTrue(gate(r,env,1000))
+    def test_registered_entry_is_manual_only_and_null_authority_is_not_go(self):
+        text=(Path(__file__).resolve().parents[2]/'.github/workflows/office-tab-focus.yml').read_text()
+        self.assertIn('  workflow_dispatch:',text);self.assertNotIn('pull_request:',text);self.assertNotIn('  push:',text)
+        self.assertIn("github.actor == 'jungle-diff'",text);self.assertIn('github.run_attempt == 1',text)
+        self.assertLess(text.index('start_gate(r,os.environ,start)'),text.index('actions/checkout'))
+        self.assertIn('WORKFLOW_SHA: ${{ github.workflow_sha }}',text)
+        r=admin.read(Path(__file__).with_name('request.disabled.json'));self.assertIsNone(r['nonce']);self.assertEqual(r['authority'],dict(issuedAtEpochMs=None,startNotAfterEpochMs=None))
 
 if __name__=='__main__':unittest.main(verbosity=2)

@@ -17,12 +17,26 @@ PRODUCER = '89e605584eb9016c8bab2c43f4d99854affb9273'
 CONSUMER = 'afb59e8886e2e43c9de7d20b398c71d552c4e426'
 C2 = 'fe4796f778524115e3769fcb88059b0588684d52'
 CAPS = dict(setup=360000, build=240000, consumers=360000, audit=60000)
+REGISTERED_REF = 'OpenAEC-Foundation/open-office-studio/.github/workflows/office-tab-focus.yml@refs/heads/codex/joint-c2-browser-admin-20261130'
 
 def digest(raw): return hashlib.sha256(raw).hexdigest()
 def read(path): return json.loads(Path(path).read_bytes())
 def require(value, message):
     if not value: raise ValueError(message)
 def git(root, *args): return subprocess.check_output(['git', *args], cwd=root, text=True).strip()
+
+def start_gate(r, env, now):
+    require(r.get('executionApproved') is True and r.get('reviewApproved') is True, 'Disabled root allocation')
+    require(env.get('GITHUB_EVENT_NAME')=='workflow_dispatch' and env.get('GITHUB_ACTOR')=='jungle-diff' and env.get('GITHUB_RUN_ATTEMPT')=='1', 'Manual sole-actor attempt1 required')
+    require(env.get('GITHUB_WORKFLOW_REF')==REGISTERED_REF, 'Wrong registered workflow/branch')
+    require(env.get('GITHUB_REF')=='refs/heads/codex/joint-c2-browser-admin-20261130', 'Wrong execution ref')
+    require(env.get('WORKFLOW_SHA')==env.get('GITHUB_SHA')==r['admin']['source'] and re.fullmatch('[a-f0-9]{40}',env.get('WORKFLOW_SHA') or '') is not None, 'Workflow SHA/source mismatch')
+    require(re.fullmatch('[a-f0-9]{32}',r.get('nonce') or '') is not None, 'Fresh 32hex nonce required')
+    a=r.get('authority') or {}
+    require(type(a.get('issuedAtEpochMs')) is int and type(a.get('startNotAfterEpochMs')) is int, 'Missing absolute root authority')
+    require(0<=a['issuedAtEpochMs']<=now, 'Authority not yet issued')
+    require(a['startNotAfterEpochMs']>=now+1200000, 'Less than original20min authority remains')
+    return True
 
 def validate_request(r):
     require(r.get('schema') == 'joint-c2-admin-v1', 'Unknown admin schema')
@@ -44,12 +58,15 @@ def validate_request(r):
     require(re.fullmatch('[a-f0-9]{64}', r['cache']['manifestSha256']) is not None, 'Cache manifest digest')
     provider=r['cache']['provider']
     for field in ['source','tree']: require(re.fullmatch('[a-f0-9]{40}',provider.get(field) or '') is not None,'Missing provider '+field)
+    require(provider['source']=='fb34044e620f6dae85e19d4be8b223e671e2f030' and provider['tree']=='4a84b8bbb22f2f4ccaac0ea5e9602df2c27a9071','Provider frozen source/tree changed')
     for field in ['archiveSha256','embeddedManifestSha256','derivationReceiptSha256','originReceiptSha256']: require(re.fullmatch('[a-f0-9]{64}',provider.get(field) or '') is not None,'Missing provider '+field)
     require(provider['derivationReceiptSha256']=='48b77a75f470a5994d44f46d9cb274aead60420eaf4b1aef807b049f58ea4ed2','Only reviewed exact EOL receipt allowed')
     require(provider['originReceiptSha256']=='ff8eb692ca9291455d9a3a1a795fd627e03ded7909c17fe030c6261a2af97ac9','Original C1 WASM provenance required')
     for field in ['archivePath','manifestPath','derivationReceiptPath','originReceiptPath']:
         p=Path(provider.get(field) or '')
         require(not p.is_absolute() and '..' not in p.parts and len(p.parts)>2 and p.parts[0]=='qa','Unsafe provider path')
+    for key,name in [('archivePath','private-c2-cache-663989181ec0cd4b.zip'),('manifestPath','joint-cache-manifest.original.json'),('derivationReceiptPath','eol-only-derivation.proposed.json'),('originReceiptPath','origin-c1-build-office.json')]:
+        require(provider[key]=='qa/joint-c2-cache-provider-20261130/'+name,'Provider frozen path changed')
     require(isinstance(provider.get('archiveBytes'),int) and 0<provider['archiveBytes']<64000000,'Bounded exact archive size required')
     require(r['cache'].get('derivationReviewed') is True,'Explicit EOL-only cache derivation review required')
     require(provider['archiveSha256']=='79440c678a86db64b07761a4ebbedb8905d0b64a2e1b610254a3ac7f9d93fb39' and provider['archiveBytes']==11366529,'Only original110 cache ZIP allowed')
@@ -67,6 +84,7 @@ def validate_clock(c, r, env=os.environ, now=None):
     require(c['harnessSource'] == r['producer']['source'] and c['harnessTree'] == r['producer']['tree'], 'Wrong producer clock')
     require(c['runId'] == env['GITHUB_RUN_ID'] and c['attempt'] == env['GITHUB_RUN_ATTEMPT'] == '1', 'Fresh attempt1 required')
     require(r['expiresAtEpochMs'] == c['uploadStopAtMs'], 'Allocation expiry must equal original +20min')
+    require(r['authority']['issuedAtEpochMs']<=c['startedAtMs'] and r['authority']['startNotAfterEpochMs']>=c['uploadStopAtMs'],'Original clock exceeds root authority')
     return c
 
 def verify_checkout(root, pin):
@@ -177,6 +195,7 @@ def main(request_path):
     clockpath=workspace/'.chord380-supervisor/absolute-clock.json'
     require(Path(os.environ['CHORD380_BUDGET']).resolve()==clockpath, 'Wrong original clock path')
     c=validate_clock(read(clockpath),r)
+    start_gate(r,os.environ,c['startedAtMs'])
     # Qualify every existing producer/runtime input BEFORE importing Python helper.
     review_raw=(producer/'qa/sxc-chord-render/optimized/review-manifest.json').read_bytes()
     require(digest(review_raw)==r['producer']['reviewManifestSha256'], 'Producer review manifest changed')

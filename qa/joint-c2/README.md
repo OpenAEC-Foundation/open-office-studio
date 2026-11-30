@@ -1,8 +1,10 @@
 # Disabled C2 joint browser administration
 
 This is a root-owned **administrative proposal**, not an allocation, build, test
-result or workflow activation. Only this new QA folder and its disabled workflow
-are changed; C2 application files remain byte-identical.
+result or workflow dispatch. Only this QA folder and QA-branch workflow entries
+are changed; C2 application files remain byte-identical. On this own branch,
+the already registered `office-tab-focus.yml` path becomes manual-only joint QA.
+No main workflow is modified. The new `joint-c2-browser-admin.yml` stays disabled.
 
 Fixed inputs:
 
@@ -11,7 +13,9 @@ Fixed inputs:
 - #27 consumer `afb59e8886e2e43c9de7d20b398c71d552c4e426`.
 
 The request remains `executionApproved=false`, `reviewApproved=false`, cache
-provider unallocated, and admin review/source fields null. Root must independently review
+use/derivation unapproved, and admin review/source, nonce and authority fields
+null. Provider `fb34044e…` and its exact paths are recorded metadata, not permission
+or a transfer. Root must independently review
 the final admin bytes, the actual source and producer manifests, and the exact
 cache provenance. A separate future runtime JSON binds that review, a fresh
 nonce, run/attempt1, actual roots and input hashes. No author flags imply approval.
@@ -32,6 +36,18 @@ The proof artifact has a second guard on the **same** original cutoff. If either
 upload cannot fit, the guard/job fails; upload duration and completeness are not
 inferred as passed from this proposal. Two serial uploads are not guaranteed to
 fit if work/cleanup consume the full allowance.
+
+The job gate permits only manual `workflow_dispatch`, actor `jungle-diff`,
+attempt1 and a root `executionApproved` request. The **first inline gate**, before
+all actions, additionally checks the exact own-branch `office-tab-focus.yml`
+workflow ref and execution ref; `WORKFLOW_SHA == GITHUB_SHA == admin.source`;
+review approval; and fresh 32hex nonce format. Absolute root authority timestamps
+must be present: `issuedAtEpochMs <= firstStart`, with at least20 minutes left
+before `startNotAfterEpochMs`. Thus the original +20 upload cutoff is contained
+within that authority. Those timestamps are never inferred from elapsed setup.
+The adapter rechecks the context against the **same** firstStart, not a later
+new20-minute window. Actual inline-gate AST execution has positive and wrong
+actor/event/attempt/ref/SHA/nonce/future/stale-authority negatives.
 
 The unchanged producer supervisor is imported only after clean exact checkouts
 and helper hashes. The adapter exposes exactly two command adjustments, with
@@ -56,8 +72,9 @@ Production mode requires complete hash-pinned extra-font and dictionary caches.
 `bouw-spelling-wasm.mjs` would invoke Cargo if its computed source-key cache were
 absent. This proposal **does not grant a cold Cargo build or hide that condition**.
 
-The provider is a separate exact, shallow, sparse QA-only Git checkout, presently
-unallocated. Its source/tree, ZIP path/size/hash, embedded metadata digest, external
+The provider is a separate exact, shallow, sparse QA-only Git checkout at
+`fb34044e620f6dae85e19d4be8b223e671e2f030`; no cache transfer was performed here.
+Its source/tree, ZIP path/size/hash, embedded metadata digest, external
 manifest path/hash and EOL derivation receipt path/hash must all be bound by root.
 No default key, prefix fallback or artifact search is implemented. The external
 manifest schema is `joint-c2-prerequisite-cache-v1`, with a complete `files` map
@@ -98,13 +115,15 @@ claim that a browser, spellchecker or app function has run.
 `admin_test.py` is pure contract/file-fixture QA. It never performs a checkout,
 install, app build, live network request, workflow dispatch or app/browser start.
 Cache fixtures are deliberately synthetic and confer no real resource acceptance.
-The 20 Python admin contracts and 7 Node derivation contracts pass locally.
+The 23 Python admin contracts and 7 Node derivation contracts pass locally.
 The latter read only three canonical Git source blobs plus synthetic six-file
 fixtures; **no original cache/WASM was copied or derived locally**. The exact
 48b77 receipt is retained unchanged as `reference-eol-receipt.json` for replay.
-`node --check` validates syntax only. No local YAML parser was available (PyYAML
-and Node yaml resolution both absent); workflow structure was checked manually
-and by its bounded static contracts. Linux process behavior,
+`node --check` validates syntax only. An existing YAML parser was found in the
+primary runtime's `playwright-core/lib/utilsBundle.js` utility export; both
+workflow files parse with unique keys and zero errors, without a browser start
+or installing dependencies. `yaml-parse.json` records parser/file hashes and
+selected structure checks, not live GitHub workflow acceptance. Linux process behavior,
 actual first-step clock/setup timing, apt/Playwright installation, full valid
 cache provenance/derivation, Node/pnpm/C2 build, both real consumers and official uploaded
 artifact review all remain pending. No native Windows/Linux/macOS test is claimed.
