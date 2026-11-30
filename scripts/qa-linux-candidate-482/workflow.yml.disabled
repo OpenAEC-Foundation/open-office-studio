@@ -1,5 +1,5 @@
 # REVIEW ONLY: outside .github/workflows; no registration or dispatch.
-name: Linux C2 sealed reference native allocated QA
+name: Linux C3 sealed reference and table native allocated QA
 on:
   workflow_dispatch:
     inputs:
@@ -10,7 +10,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: linux-c1-native-extended-${{ github.ref }}
+  group: linux-c3-native-core-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   native:
@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@v4
         timeout-minutes: 2
         with:
-          ref: fe4796f778524115e3769fcb88059b0588684d52
+          ref: 9a9bdbab5692ea444030a2e8e5ba7a9be7e58280
           path: .local/application-source
       - name: All prep ends by original jobstart plus7min; no appbuild
         run: python3 scripts/qa-linux-candidate-482/budget.py prepare bash scripts/qa-linux-candidate-482/prepare-host.sh
@@ -51,7 +51,7 @@ jobs:
         timeout-minutes: 2
         uses: actions/upload-artifact@v4
         with:
-          name: linux-c2-398-399-397-native-proof
+          name: linux-c3-398-399-table-native-proof
           include-hidden-files: true
           if-no-files-found: warn
           path: |
