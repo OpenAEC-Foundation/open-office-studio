@@ -1,0 +1,131 @@
+{
+  "kind": "INDEPENDENT FINAL C1 INPUT MODULE SOURCE/PURE-PLANNER REVIEW ONLY",
+  "recordedAtUTC": "2026-11-30T10:27:29.498651+00:00",
+  "reviewer": "/root/independent_save_observer_review",
+  "candidateCommit": "2f356f4794f49ab6c9598d337c68de5fc0d2ddfb",
+  "candidateTree": "b081a2ecd5308114117745408e1636a09fce6587",
+  "baseC1": {
+    "source": "7d34e682694dd5c9f4afaf525abd1627863e9883",
+    "tree": "5a2a8a1008183a8c88ad7f7fcdbfba9fd211f064",
+    "version": "2026.48.2"
+  },
+  "canonicalGitFileBindings": {
+    "qa/mac-c1-input/.gitattributes": {
+      "bytes": 107,
+      "sha256": "17e85d8b424e6ad6b149785ccbac1394f46f3cc4ca3ea61771220d2bf52d5aef"
+    },
+    "qa/mac-c1-input/NativeInput.swift": {
+      "bytes": 32276,
+      "sha256": "2cd8d09e46dab976a886fc4bf9b9976ea64dc28d302659ac7e05bc3d4e230997"
+    },
+    "qa/mac-c1-input/author-checks.json": {
+      "bytes": 870,
+      "sha256": "2025fa860ca3532837f2243d2ca62ca7d12180bb0db9d848d40f0b3425bd1b92"
+    },
+    "qa/mac-c1-input/author-tests.log": {
+      "bytes": 3827,
+      "sha256": "d387bbc16dec1139c8455534c29c4741e39b5b3592588c821f5b025a3aa4cbb2"
+    },
+    "qa/mac-c1-input/initial-review.json": {
+      "bytes": 5892,
+      "sha256": "910a0122e1d57566b7b96ac23b152d89d19b9aee074bcaca3b85347a41649812"
+    },
+    "qa/mac-c1-input/interim-review.json": {
+      "bytes": 3944,
+      "sha256": "7310a907cbe096c3f62f137d4925760efa8c9aceb2cfbdfa6fe48ea69b98f26f"
+    },
+    "qa/mac-c1-input/manifest.json": {
+      "bytes": 5940,
+      "sha256": "539043a1a5ecca71403868e39f5942838209a4d289aeb5564633d34da981d53c"
+    },
+    "qa/mac-c1-input/policy.py": {
+      "bytes": 9940,
+      "sha256": "b28f63fb893165c0df66014fbbc051a0bb3f153e336bc21c2efe17bf21d960a2"
+    },
+    "qa/mac-c1-input/request.disabled.json": {
+      "bytes": 767,
+      "sha256": "6a60a07466dbb4bcd834581e9b1a05041688af14d9ff6b77c374dd3e58de0819"
+    },
+    "qa/mac-c1-input/test_policy.py": {
+      "bytes": 11280,
+      "sha256": "60c83d9e2ee41a46bb32e01be90cd532016082a944a9fb030d0cf86f1e442865"
+    }
+  },
+  "manifestSha256": "539043a1a5ecca71403868e39f5942838209a4d289aeb5564633d34da981d53c",
+  "verdict": "PASS_STATIC_SOURCE_AND_PURE_PLANNER_ONLY; SWIFT_COMPILE_AND_NATIVE_NOT_RUN",
+  "blockingFindings": [],
+  "checks": {
+    "canonicalFiles": 10,
+    "manifestAllHashesVerified": true,
+    "onlyQaModuleDeltaFromC1": true,
+    "purePlannerTests": {
+      "count": 37,
+      "passed": 37,
+      "failed": 0,
+      "exitCode": 0,
+      "stderrSha256": "eb0ac83a4f71d7101bbf9456ea02c7c432c2c8eb737333820cedab82def9f1ce"
+    },
+    "testScope": "Real Python guard planner, synthetic observations, disabled CLI and regular-file isolated Python stdin; no OS/AX/Swift input",
+    "priorReviewBytesRetained": true,
+    "allCurrentAuthorityFalse": true
+  },
+  "findingDispositions": [
+    {
+      "id": "planner-stdin-deadline",
+      "status": "CLOSED_SOURCE_REVIEW",
+      "detail": "Bounded create-new owned regular payload file feeds stdin; no synchronous pipe write before5s child wait. Isolated Python-I-S and bounded TERM/KILL attempts; payload retained under own nonce root and input handle closed. No assertion that actual Mac child shutdown was observed."
+    },
+    {
+      "id": "stale-target-modal",
+      "status": "CLOSED_SOURCE_REVIEW",
+      "detail": "Every mouse/key/modifier down calls complete strict fresh modal scan; feedback binds original sole modal/current focus ancestry and current target role/label/frame/enabled/secure/hit/CGtopwindow/cursor. Unknown/new modal blocks body keys even if focus/window stayed. Final PID/birth/frontmost/window/focus and own-only modifier fence runs after expensive scan immediately before caller posts down."
+    },
+    {
+      "id": "unclassified-ax-node",
+      "status": "CLOSED_SOURCE_AND_PURE_REVIEW",
+      "detail": "Required nonempty role and complete modal discriminator observations; strict AX reads distinguish unsupported/noValue from transport/type failure. Original empty-node counterexample now rejected."
+    },
+    {
+      "id": "held-fn",
+      "status": "CLOSED_SOURCE_AND_PURE_REVIEW",
+      "detail": "Fn is in initial/planner and every-down unsafe modifier checks, including post-scan fence; only already-posted own Command/Option/Shift flags are allowed during compound keys. Own up events remain balanced on abort without claiming OS release-state proof."
+    },
+    {
+      "id": "secure-subrole-consistency",
+      "status": "CLOSED_SOURCE_AND_PURE_REVIEW",
+      "detail": "One strict subrole read supplies serialized subrole/secure/value-read eligibility. Planner rejects secure subrole even with contradictory securefalse, including focus/cancel. Fresh click and keyboard focus reject secure subrole."
+    },
+    {
+      "id": "final-ownership-fence",
+      "status": "CLOSED_SOURCE_REVIEW",
+      "detail": "Explicit repeated stillOwned and unsafe physical-modifier check after full scan/control checks closes the demonstrated long-scan ownership gap. Native event routing remains unverified."
+    }
+  ],
+  "routeReview": [
+    "Writer exact Document input with separate genuine body OCR/click proof; no proxy visibility claim",
+    "Presentation exact Slide text expected from SDK source, no Outline/notes/arbitrary textarea fallback",
+    "Feedback exact Title/Cancel in sole original active Send feedback modal; fixed synthetic marker and no Send/Enter/save/Undo route",
+    "Bounded HID cursor/button/key down/up source and own release on abort; no AX value/focus/size setters, activation or grants"
+  ],
+  "runtimeAndInterfaceLimits": [
+    "Swift compiler is unavailable on this Windows review host. Swift compile/API/cast/CF bridge correctness NOT_RUN; no native capability, focus or event result",
+    "Whole package/source/signature qualification and frozen native consumer/workflow are not implemented by this module. packageGatesVerified and supplied policySHA are external preconditions, not acceptance evidence",
+    "Actual opened document binding and original untouched body capture/OCR/proof must be established by the future reviewed consumer; requested-path existence or1px input proxy is not such evidence",
+    "Slide text remains SDK-source expectation until exact C1 AX observation confirms it",
+    "Source guards and Python PASS do not prove native delivery, functional deletion/Undo/feedback result, OS release state, cleanup or a platform acceptance pass",
+    "No build/host/download/CI/native/GUI/AX/security/main/release action authorized or performed; all requests remain disabled"
+  ],
+  "executed": {
+    "swiftCompile": false,
+    "appBuild": false,
+    "host": false,
+    "nativeInput": false,
+    "networkOrAPI": false,
+    "GUIorAX": false,
+    "securityGrant": false,
+    "mainOrReleaseWrite": false
+  },
+  "executionAuthorized": false,
+  "authorFilesModified": false,
+  "reviewerWrites": "Only own .local/independent-c1-input-review scratch and receipt"
+}
