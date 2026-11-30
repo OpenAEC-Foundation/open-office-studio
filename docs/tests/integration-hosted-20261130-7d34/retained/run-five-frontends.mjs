@@ -1,0 +1,13 @@
+import fs from 'node:fs';import path from 'node:path';import {spawnSync,execFileSync} from 'node:child_process';import {createHash,randomBytes} from 'node:crypto';
+const source='7d34e682694dd5c9f4afaf525abd1627863e9883',repo=process.cwd(),sha=b=>createHash('sha256').update(b).digest('hex');
+const records=[];const deadline=Date.parse('2026-11-30T10:27:45Z');
+for(const key of ['writer','spreadsheet','presentation','email','notition']){
+ if(Date.now()>deadline-300000)throw Error('No new package inside cleanup reserve');
+ const outDir='.local/hosted-'+key+'-7d34-20261130';const log='.local/build-'+key+'.log';const fd=fs.openSync(log,'wx');
+ const build=spawnSync(process.execPath,['scripts/writer-proefbuild.mjs','build',outDir,'/office/'],{cwd:repo,env:{...process.env,OFFICE_TEST_SOURCE:source,VITE_STUDIO_VARIANT:key,OOS_LETTERTYPEN_OFFLINE:'1',OOS_WOORDENBOEKEN_OFFLINE:'1'},stdio:['ignore',fd,fd],timeout:Math.min(600000,deadline-Date.now()-300000)});fs.closeSync(fd);if(build.status!==0)throw Error(key+' build failed: '+build.status+' '+String(build.error??''));
+ const r=JSON.parse(fs.readFileSync('.local/approved-suite-attempt2.json'));r.selectedShells=[key];r.combinedWordDelete=false;r.output=path.join(repo,'.local/hosted-'+key+'-proof');r.allocation.nonce=randomBytes(12).toString('hex');delete r.qaCorrection;
+ Object.assign(r.packages[key],{outDir,receipt:outDir+'.build.json',receiptSha256:sha(fs.readFileSync(outDir+'.build.json'))});const request='.local/approved-'+key+'.json';fs.writeFileSync(request,JSON.stringify(r,null,2)+'\n');
+ const testfd=fs.openSync('.local/test-'+key+'.log','wx');const test=spawnSync(process.execPath,['.local/hosted-suite-driver-attempt2/run-hosted.mjs',request,sha(fs.readFileSync(request))],{cwd:repo,stdio:['ignore',testfd,testfd],timeout:Math.min(180000,deadline-Date.now()-180000)});fs.closeSync(testfd);if(test.status!==0)throw Error(key+' hosted context failed: '+test.status+' '+String(test.error??''));
+ const reportFile=path.join(r.output,'report.json'),report=JSON.parse(fs.readFileSync(reportFile));records.push({key,source,buildReceipt:outDir+'.build.json',buildReceiptSha256:r.packages[key].receiptSha256,report:reportFile,reportSha256:sha(fs.readFileSync(reportFile)),status:report.status});fs.writeFileSync('.local/variant-progress.json',JSON.stringify(records,null,2)+'\n');console.log('PACKAGE_PASS',key);
+}
+fs.writeFileSync('.local/variant-completion.json',JSON.stringify({source,records,completed:new Date().toISOString(),actualNative:false,livePost:false,database:'NOT_ALLOCATED_OPEN'},null,2)+'\n');console.log('FIVE_FRONTENDS_COMPLETE');

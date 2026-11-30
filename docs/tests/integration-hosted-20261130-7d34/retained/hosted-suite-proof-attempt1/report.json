@@ -1,0 +1,44 @@
+{
+  "status": "FAIL",
+  "source": "7d34e682694dd5c9f4afaf525abd1627863e9883",
+  "tree": "5a2a8a1008183a8c88ad7f7fcdbfba9fd211f064",
+  "version": "2026.48.2",
+  "requestSha256": "92118499f8ed8a9a9050dc37a0fbd55c2fa287b0508fc1649d4bbf7504288ee6",
+  "platform": "win32",
+  "route": "/office/",
+  "native": false,
+  "wordDeleteScope": "REQUESTED",
+  "packages": [],
+  "packagesNotRun": [
+    "writer",
+    "spreadsheet",
+    "presentation",
+    "email",
+    "notition",
+    "database"
+  ],
+  "liveFeedbackPost": false,
+  "liveFeedbackBackendValidated": false,
+  "cleanup": [
+    "owned browser close completed",
+    "owned static server closed"
+  ],
+  "failurePhase": "combined-functional-cases",
+  "failure": "locator.click: Error: strict mode violation: getByRole('dialog', { name: 'Send feedback', exact: true }).getByRole('button', { name: 'Close', exact: true }) resolved to 2 elements:\n    1) <button type=\"button\" aria-label=\"Close\" title=\"Close · Esc\" class=\"oa-modal-sluit\">×</button> aka getByRole('button', { name: 'Close', description: 'Close · Esc' })\n    2) <button type=\"button\" class=\"oa-knop\">Close</button> aka getByText('Close')\n\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Send feedback', exact: true }).getByRole('button', { name: 'Close', exact: true })\u001b[22m\n\n    at feedback (C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-hosted-integration-20261130-7d34\\.local\\hosted-suite-driver-attempt1\\run-hosted.mjs:89:57)\n    at async combined (C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-hosted-integration-20261130-7d34\\.local\\hosted-suite-driver-attempt1\\run-hosted.mjs:107:25)\n    at async file:///C:/Users/alper/Desktop/Documents/ChatGPT/code%20slaafjes/work/oos-hosted-integration-20261130-7d34/.local/hosted-suite-driver-attempt1/run-hosted.mjs:119:51",
+  "mockRequests": [
+    {
+      "shell": "office",
+      "url": "https://open-feedback-studio.pages.dev/api/private-feedback",
+      "method": "POST",
+      "body": {
+        "app": "open-office-studio",
+        "category": "general",
+        "message": "Hosted private feedback\n\nSynthetic intercepted integration check only. No real inbox submission.\n\nProduct: Open Office Studio\nPlatform: Windows · browser",
+        "appVersion": "2026.48.2",
+        "website": ""
+      }
+    }
+  ],
+  "blockedExternal": [],
+  "errors": []
+}

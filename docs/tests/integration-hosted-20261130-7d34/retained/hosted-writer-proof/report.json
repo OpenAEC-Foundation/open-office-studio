@@ -1,0 +1,68 @@
+{
+  "status": "PASS_SELECTED_PACKAGES_OTHER_SHELLS_OPEN",
+  "source": "7d34e682694dd5c9f4afaf525abd1627863e9883",
+  "tree": "5a2a8a1008183a8c88ad7f7fcdbfba9fd211f064",
+  "version": "2026.48.2",
+  "requestSha256": "07408783fdd46c53342c031dd1f181b22b804065ffa6817d1a5cf913ec124d85",
+  "platform": "win32",
+  "route": "/office/",
+  "native": false,
+  "wordDeleteScope": "NOT_REQUESTED",
+  "packages": [
+    {
+      "key": "writer",
+      "product": "Open Writer Studio",
+      "route": "/office/",
+      "receiptSha256": "14e0aef380218de836066626f769e2c1c254b1e5f9951a82b5dd6d2533f590cb",
+      "cases": [],
+      "feedback": {
+        "buttonCount": 1,
+        "context": "Open Writer Studio · 2026.48.2 · Windows · browser",
+        "privateMockRequests": 1,
+        "payloadKeys": [
+          "app",
+          "appVersion",
+          "category",
+          "message",
+          "website"
+        ],
+        "livePost": false
+      },
+      "browserPids": [
+        40432
+      ],
+      "gracefulBrowserCloses": 1,
+      "passed": true
+    }
+  ],
+  "packagesNotRun": [
+    "office",
+    "spreadsheet",
+    "presentation",
+    "email",
+    "notition",
+    "database"
+  ],
+  "liveFeedbackPost": false,
+  "liveFeedbackBackendValidated": false,
+  "cleanup": [
+    "owned browser close completed",
+    "owned static server closed"
+  ],
+  "mockRequests": [
+    {
+      "shell": "writer",
+      "url": "https://open-feedback-studio.pages.dev/api/private-feedback",
+      "method": "POST",
+      "body": {
+        "app": "open-office-studio",
+        "category": "general",
+        "message": "Hosted private feedback\n\nSynthetic intercepted integration check only. No real inbox submission.\n\nProduct: Open Writer Studio\nPlatform: Windows · browser",
+        "appVersion": "2026.48.2",
+        "website": ""
+      }
+    }
+  ],
+  "blockedExternal": [],
+  "errors": []
+}
