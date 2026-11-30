@@ -1,4 +1,4 @@
-name: Disabled C2 CI as-is functional check (signature FAIL)
+name: Disabled C3 native transport and bounded baseline preparation
 on:
   workflow_dispatch:
     inputs:
@@ -33,7 +33,7 @@ jobs:
           OOS_C2_APPROVAL_JSON: ${{ inputs.approval_json }}
         run: python producer/qa/mac-c2-native/gate.py
   native:
-    name: Mac native C2 core
+    name: Mac native C3 core
     needs: gate
     runs-on: macos-latest
     timeout-minutes: 20
@@ -50,13 +50,14 @@ jobs:
           path: producer
           persist-credentials: false
       - uses: actions/setup-python@v5
+        id: planner-python
         with:
           python-version: '3.12'
       - name: Bind actual Mac allocation and current source/package gates
         run: python producer/qa/mac-c2-native/gate.py --mac
       - uses: actions/checkout@v4
         with:
-          ref: fe4796f778524115e3769fcb88059b0588684d52
+          ref: 9a9bdbab5692ea444030a2e8e5ba7a9be7e58280
           path: application
           persist-credentials: false
       - name: Pure guard and oracle checks before compile or input
@@ -64,6 +65,9 @@ jobs:
           python -m unittest discover -s producer/qa/mac-c2-native/input -p 'test_*.py' -v
           python -m unittest discover -s producer/qa/mac-c2-native -p 'test_*.py' -v
       - name: Whole package then real Swift/capability and native baseline
+        env:
+          OOS_PLANNER_PYTHON_PATH: ${{ steps.planner-python.outputs.python-path }}
+          OOS_PLANNER_PYTHON_VERSION: ${{ steps.planner-python.outputs.python-version }}
         run: python producer/qa/mac-c2-native/native.py "$RUNNER_TEMP/mac-c2-approval.json" "$GITHUB_WORKSPACE/application" "$PROOF"
       - name: Always close only this nonce resources and seal evidence
         if: always() && env.OOS_C2_ALLOCATION_END != ''

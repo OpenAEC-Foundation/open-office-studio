@@ -5,9 +5,9 @@ import hashlib, json, os, re, subprocess, time, urllib.request, urllib.error
 
 HERE = Path(__file__).resolve().parent
 REPO = "OpenAEC-Foundation/open-office-studio"
-APP = "fe4796f778524115e3769fcb88059b0588684d52"
-TREE = "51d9867740b7cafc461dd9729d336f4c52001d9b"
-BRANCH = "codex/mac-c2-darwin-xattr-20261130"
+APP = "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280"
+TREE = "10d9689f84d53f30118a1a5f06a8dd086a5d9854"
+BRANCH = "codex/mac-c3-planner-transport-20261130"
 CI_MODE = "UNSEALED_BUNDLE_SIGNATURE_FAIL_CI_AS_IS_FUNCTIONAL_ONLY"
 WORKFLOW = ".github/workflows/release.yml"
 CASES = ["writer-word-delete", "presentation-word-delete", "feedback-local-cancel"]

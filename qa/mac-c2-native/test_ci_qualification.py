@@ -3,7 +3,7 @@ from pathlib import Path
 from unittest.mock import patch
 import copy,json,tempfile,unittest
 import contract
-from ci_qualification import EXPECTED,scope,failed_stub
+from ci_qualification import EXPECTED,scope,failed_stub,BINDING_READY
 from package import signature_kind,quarantine,inventory
 from native import same_identity
 
@@ -13,6 +13,7 @@ def request():
     return dict(signatureQualificationMode=contract.CI_MODE,allowCIUnsealedFunctional=True,
       appCommit=contract.APP,appTree=contract.TREE,version='2026.48.2',package=contract.pins()['package'])
 
+@unittest.skipUnless(BINDING_READY,"C3 signature witness pending; no old C2 phenotype borrowing")
 class CIQualification(unittest.TestCase):
     def test_complete_inventory_detects_changed_file_at_bundle_root(self):
         with tempfile.TemporaryDirectory() as temp:

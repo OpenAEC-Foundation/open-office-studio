@@ -97,6 +97,14 @@ do {
     case "identity-cleanup":result=try cleanupIdentity(request)
     case "inspect": result=try C1NativeInput.observe(request).value
     case "maximize-once":result=try maximize(request)
+    case "planner-transport-preflight":
+        try C1NativeInput.require(args.count==5 && request["syntheticTransportOnly"] as? Bool==true,"Explicit synthetic transport-only preflight required")
+        let sample:[String:Any]=["request":["approved":false,"allowInput":false],"observation":[:],"syntheticTransportOnly":true,"inertPadding":String(repeating:"x",count:102904)]
+        let payload=try JSONSerialization.data(withJSONObject:sample)
+        let (data,code,record)=try PlannerTransport.run(payload,request:request,policy:URL(fileURLWithPath:args[3]),policySHA:args[4],synthetic:true)
+        let denial=try C1NativeInput.json(data)
+        try C1NativeInput.require(code==3 && denial["allowed"] as? Bool==false,"Synthetic disabled request must produce a denied plan")
+        result=["status":"synthetic-transport-denial-only","functionalPass":false,"noNativeInput":true,"expectedDenial":denial,"transport":record]
     case "perform":
         try C1NativeInput.require(args.count==5,"Explicit frozen policy path/hash required")
         result=try C1NativeInput.perform(data,policy:URL(fileURLWithPath:args[3]),policySHA:args[4])

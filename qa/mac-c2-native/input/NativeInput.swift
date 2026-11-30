@@ -33,7 +33,7 @@ final class C2DownLedger: @unchecked Sendable {
     }
 }
 enum C1NativeInput {
-    static let source = "fe4796f778524115e3769fcb88059b0588684d52"
+    static let source = "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280"
     static func require(_ ok: Bool, _ why: String) throws {
         if !ok { throw C1InputError.blocked(why) }
     }
@@ -208,49 +208,9 @@ enum C1NativeInput {
         return Live(value: value, elements: elements, app: app, window: window, focus: focus)
     }
     static func guardedPlan(_ request: [String: Any], _ live: Live, policy: URL, policySHA: String) throws -> [String: Any] {
-        // The future reviewed consumer must pin BOTH this module and the policy SHA.
-        try require(try sha(policy) == policySHA, "Planner source hash differs")
-        let payload = try JSONSerialization.data(withJSONObject: ["request": request, "observation": live.value])
-        try require(payload.count <= 8*1024*1024, "Oversized live state")
-        let process = Process(); process.executableURL = URL(fileURLWithPath: "/usr/bin/python3")
-        process.arguments = ["-I", "-S", policy.path]
-        process.environment = ["PATH": "/usr/bin:/bin", "LANG": "en_US.UTF-8", "PYTHONNOUSERSITE": "1", "PYTHONDONTWRITEBYTECODE": "1"]
-        guard let rootPath = request["root"] as? String else { throw C1InputError.blocked("Missing own root") }
-        let own = canonical(rootPath), folder = own.appendingPathComponent("guard")
-        try require(canonical(folder.path).path == folder.path && inside(folder, own), "Guard directory is not owned")
-        var directory: ObjCBool = false
-        if FileManager.default.fileExists(atPath: folder.path, isDirectory: &directory) {
-            try require(directory.boolValue, "Guard path is not an owned directory")
-        } else { try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false) }
-        let payloadURL = folder.appendingPathComponent(UUID().uuidString + ".json")
-        try payload.write(to: payloadURL, options: .withoutOverwriting)
-        // A regular finite file cannot pipe-block before the child deadline.
-        // Retain original payload under own nonce root for case evidence/cleanup.
-        let input = try FileHandle(forReadingFrom: payloadURL)
-        defer { try? input.close() }
-        let output = Pipe(), errors = Pipe()
-        process.standardInput = input; process.standardOutput = output; process.standardError = errors
-        let done = DispatchSemaphore(value: 0); process.terminationHandler = { _ in done.signal() }
-        try process.run()
-        defer {
-            if process.isRunning {
-                process.terminate()
-                if done.wait(timeout: .now()+0.5) != .success {
-                    _ = Darwin.kill(process.processIdentifier, SIGKILL)
-                    _ = done.wait(timeout: .now()+0.5)
-                }
-            }
-        }
-        if done.wait(timeout: .now()+5) != .success {
-            process.terminate()
-            if done.wait(timeout: .now()+0.5) != .success {
-                _ = Darwin.kill(process.processIdentifier, SIGKILL)
-                _ = done.wait(timeout: .now()+0.5)
-            }
-            throw C1InputError.blocked("Own pure planner timeout; no input sent")
-        }
-        let data = try output.fileHandleForReading.read(upToCount: 8193) ?? Data()
-        try require(data.count < 8192 && process.terminationStatus == 0, "Pure planner rejected live state")
+        let payload = try JSONSerialization.data(withJSONObject:["request":request,"observation":live.value])
+        let (data,code,_)=try PlannerTransport.run(payload,request:request,policy:policy,policySHA:policySHA)
+        try require(data.count<8192 && code==0,"Pure planner rejected live state; see own transport receipt")
         let result = try json(data)
         guard result["allowed"] as? Bool == true, let plan = result["plan"] as? [String: Any] else { throw C1InputError.blocked("No exact input plan") }
         return plan

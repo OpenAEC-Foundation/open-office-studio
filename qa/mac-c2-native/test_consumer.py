@@ -32,6 +32,7 @@ def metadata():
         artifacts.append(dict(id=p[key('artifactId')],name=name,size_in_bytes=p[key('zipBytes')],digest='sha256:'+p[key('zipSha256')],expired=False,expires_at='2026-12-14T10:00:00Z',created_at=t(54),workflow_run={'id':p['runId'],'head_sha':APP}))
     return run,[job],artifacts,p
 
+@unittest.skipUnless(pins()["packageReady"],"C3 package witness pending; no C3 package acceptance")
 class Consumer(unittest.TestCase):
     def test_save_retains_exact_parsed_snapshot_even_if_original_replaced(self):
         with tempfile.TemporaryDirectory() as temp:

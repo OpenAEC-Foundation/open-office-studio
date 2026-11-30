@@ -9,9 +9,9 @@ import re
 import sys
 import time
 
-SOURCE = "fe4796f778524115e3769fcb88059b0588684d52"
-TREE = "51d9867740b7cafc461dd9729d336f4c52001d9b"
-PACKAGE_SHA = "55ad10c32dac6c076ef5e9d06187ef44e52e2362770ce1c0986488d9e04fa8f1"
+SOURCE = "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280"
+TREE = "10d9689f84d53f30118a1a5f06a8dd086a5d9854"
+PACKAGE_SHA = None  # C3 parent digest pending; production input remains disabled
 CI_MODE = "UNSEALED_BUNDLE_SIGNATURE_FAIL_CI_AS_IS_FUNCTIONAL_ONLY"
 MARKER = "C1 feedback marker"
 LABELS = {"writer": "Document input", "presentation": "Slide text"}
@@ -66,7 +66,7 @@ def label(node, value):
 def plan(request, observation, now=None):
     now = time.time() if now is None else now
     need(request.get("approved") is True and request.get("allowInput") is True, "Input request disabled")
-    need(re.fullmatch(r"[a-f0-9]{64}", PACKAGE_SHA) is not None, "Actual C2 package binding pending")
+    need(isinstance(PACKAGE_SHA,str) and re.fullmatch(r"[a-f0-9]{64}", PACKAGE_SHA) is not None, "Actual C2 package binding pending")
     need(request.get("source") == SOURCE and request.get("tree") == TREE, "Wrong C1 source")
     need(re.fullmatch(r"[a-f0-9]{32}", request.get("nonce", "")) is not None, "Bad nonce")
     issued, expiry = request.get("issued"), request.get("expires")

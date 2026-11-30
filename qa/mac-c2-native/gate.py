@@ -18,7 +18,7 @@ def main():
         run=api(ownbase,token);jobs=api(ownbase+'/jobs?per_page=100',token)
         require(run['head_sha']==a['producerCommit'] and run['run_attempt']==1 and run['event']=='workflow_dispatch','Own allocated run differs')
         require(jobs['total_count']<=100,'Ambiguous own Mac allocation')
-        matches=[job for job in jobs['jobs'] if job['name']=='Mac native C2 core']
+        matches=[job for job in jobs['jobs'] if job['name']=='Mac native C3 core']
         require(len(matches)==1 and matches[0]['status']=='in_progress' and matches[0]['runner_id']>0,'Own actual runner allocation required')
         start=utc(matches[0]['started_at']);end=min(start+20*60,HARD_END)
         work=min(end-5*60,utc(a['expiresUTC']))
