@@ -1,0 +1,103 @@
+{
+  "kind": "INDEPENDENT C2 STAGE A PACKAGE/CONTRACT/COMMANDS/ORACLE STATIC/SYNTHETIC REVIEW ONLY",
+  "recordedAtUTC": "2026-11-30T11:07:22.848794+00:00",
+  "reviewer": "/root/independent_save_observer_review",
+  "candidateCommit": "87d3440d793b92b1e5342ad88a8a1d1ae4f80f48",
+  "candidateTree": "a356452ec0c92ad5cddadaa62f742cd759f7e2cd",
+  "canonicalGitFileBindings": {
+    "qa/mac-c2-native/commands.py": {
+      "bytes": 5283,
+      "sha256": "58c817bf6fbae8f49b5e13f54990fabc8fcd0db1b218fc432bc297a466a660b7"
+    },
+    "qa/mac-c2-native/contract.py": {
+      "bytes": 9895,
+      "sha256": "e720d02031538b8fc614b748547ed7f5999530ad74fc5093159377eeb215d115"
+    },
+    "qa/mac-c2-native/fixtures/bookmarks401.docx": {
+      "bytes": 36839,
+      "sha256": "b738970e9a07f801dfac273640a01e6d01840f8a69f65dfdf5a64baec226272d"
+    },
+    "qa/mac-c2-native/oracles.py": {
+      "bytes": 1464,
+      "sha256": "92ef341b14540ffc34e0f8f9175ff407d9108dc2ce71d34e5c8201e9d6fdf8ba"
+    },
+    "qa/mac-c2-native/package.py": {
+      "bytes": 7385,
+      "sha256": "62add94d302ac8bb8a133dd1d9a8299baace857d724cbfef3125df4c9b539501"
+    },
+    "qa/mac-c2-native/pins.json": {
+      "bytes": 2741,
+      "sha256": "1612b35e040ec19238b33f30b89a3cf90c5f80f5d3696f909045965de23b28f9"
+    },
+    "qa/mac-c2-native/request.disabled.json": {
+      "bytes": 612,
+      "sha256": "3e3119885dc9f1c74baeb94ed315d4c804269bfdb4ec5c69ac86181a51c9075c"
+    }
+  },
+  "verdict": "CHANGES_REQUIRED_STAGE_A; NOT A COMPLETE CONSUMER OR NATIVE REVIEW",
+  "blockingFindings": [
+    {
+      "id": "signature-timeout-classification",
+      "priority": 2,
+      "file": "qa/mac-c2-native/package.py",
+      "line": 72,
+      "detail": "None timeout and negative signal exits satisfy !=0; with unsigned text they are accepted as actual unsigned. Require normally completed expected codes and consistent signature-error classification; timeout/crash/ambiguity must block.",
+      "syntheticResults": [
+        {
+          "codesignVerifyExit": 1,
+          "codesignDisplayExit": 1,
+          "actualAcceptedClassification": "unsigned",
+          "notAnActualAppOrCodeSign": true
+        },
+        {
+          "codesignVerifyExit": null,
+          "codesignDisplayExit": 1,
+          "actualAcceptedClassification": "unsigned",
+          "notAnActualAppOrCodeSign": true
+        },
+        {
+          "codesignVerifyExit": -9,
+          "codesignDisplayExit": 1,
+          "actualAcceptedClassification": "unsigned",
+          "notAnActualAppOrCodeSign": true
+        }
+      ]
+    },
+    {
+      "id": "ambiguous-output-xml",
+      "priority": 2,
+      "file": "qa/mac-c2-native/oracles.py",
+      "line": 14,
+      "detail": "Duplicate targetXML members are silently selected by ZipFile getinfo/read; an ambiguous file can satisfy exact text oracle. Require unique archive names/one target part before XML extraction.",
+      "syntheticDuplicateTargetAccepted": true,
+      "notNativeOrFullOOXMLConformanceClaim": true
+    }
+  ],
+  "checks": {
+    "canonicalStageAFiles": 7,
+    "pythonAstJsonParse": true,
+    "appTreeAndAllFixtureHashesVerified": true,
+    "bookmark401CanonicalBlobVerified": true,
+    "commandsCopy": "active_group/drain_group/Commands AST identical to reviewed008 ops after removing only safe_env default branch; no real command invoked",
+    "safeEnvironmentSecretsExcluded": true,
+    "metadataOwnMacSuccessWhileGlobalRunInProgressAccepted": true,
+    "metadataAttemptGateStatusTimeDigestNegativesRejected": 5,
+    "manualReview": [
+      "own-platform source/job/three Mac gates and matching uploads, no other-OS wait",
+      "attempt-specific API reads and artifact ID/size/digest/expiry/times",
+      "separate header-free blob GET and bounded wholeZIP before selective DMG member emission",
+      "safe directory/member checks and producer report→actual Info hash join",
+      "unsigned/ad-hoc vs DeveloperID/hardened/notarized qualification with no release acceptance or security changes",
+      "independent XML text/subtitle route and explicit extended-case OPEN coverage"
+    ]
+  },
+  "limits": [
+    "Stage A excludes native/session/mainSwift WIP; no complete consumer/workflow/file-manifest or execution readiness accepted",
+    "packageReady=false and null artifact pins are deliberately disabled; actual root metadata must be frozen and re-reviewed later",
+    "No API/network/download/host/app/build/Swift/native/GUI/security/main or author-file mutation",
+    "Synthetic codesign outcomes are mock data only; no actual signature type or native acceptance established",
+    "C2 extended27/380/401 cases remain OPEN per current explicit cases"
+  ],
+  "executionAuthorized": false,
+  "reviewerWrites": "Only own .local/independent-c2-consumer-review scratch/receipts"
+}

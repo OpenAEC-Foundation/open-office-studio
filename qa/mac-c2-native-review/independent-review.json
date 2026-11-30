@@ -1,0 +1,195 @@
+{
+  "kind": "INDEPENDENT COMPLETE C2 BASELINE CONSUMER STATIC/PURE-MOCK REVIEW; NOT NATIVE ACCEPTANCE",
+  "recordedAtUTC": "2026-11-30T11:22:38.171549+00:00",
+  "reviewer": "/root/independent_save_observer_review",
+  "candidateCommit": "b9492147e01ec7811f6c857e6bae50d67feac716",
+  "candidateTree": "b2962525fc6385adc0edcc7e0f73b157013ab6f6",
+  "sourceApp": {
+    "commit": "fe4796f778524115e3769fcb88059b0588684d52",
+    "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+    "version": "2026.48.2"
+  },
+  "filesManifestSha256": "8c1faf8493ec25974d915205d8453322cc1253b5d65c127de57d39a15a341828",
+  "workflowSha256": "3fc0b14a45f0da8c7cdb353828eb3eeecc502d702fe840080420dcf26bac42f8",
+  "canonicalGitFileBindings": {
+    ".github/workflows/release.yml": {
+      "bytes": 2909,
+      "sha256": "3fc0b14a45f0da8c7cdb353828eb3eeecc502d702fe840080420dcf26bac42f8"
+    },
+    "qa/mac-c2-native/.gitattributes": {
+      "bytes": 97,
+      "sha256": "ef0b8e2cb6d42124f5eb9e8ba91243c45a0184f94c5dcb5c682b41077d9dbc31"
+    },
+    "qa/mac-c2-native/cleanup.py": {
+      "bytes": 6388,
+      "sha256": "d4304a01b5fb46313b3d96fbe54bb27b8c62e63ddaf8cee3532d04a8f6832ddb"
+    },
+    "qa/mac-c2-native/commands.py": {
+      "bytes": 5283,
+      "sha256": "58c817bf6fbae8f49b5e13f54990fabc8fcd0db1b218fc432bc297a466a660b7"
+    },
+    "qa/mac-c2-native/contract.py": {
+      "bytes": 9875,
+      "sha256": "99f44e06ae5ff758c8bfeb0166d56c321b9fd37999b6954eb39f67a15945b9a7"
+    },
+    "qa/mac-c2-native/fixtures/bookmarks401.docx": {
+      "bytes": 36839,
+      "sha256": "b738970e9a07f801dfac273640a01e6d01840f8a69f65dfdf5a64baec226272d"
+    },
+    "qa/mac-c2-native/gate.py": {
+      "bytes": 2135,
+      "sha256": "61194364b4063b2a094a7f0e146033633fee25dd5933639dae45689f075a7483"
+    },
+    "qa/mac-c2-native/input/NativeInput.swift": {
+      "bytes": 33878,
+      "sha256": "3bb2c92c688de29d1a785996c82349322cb652445e084cfc8ffafd7300a21413"
+    },
+    "qa/mac-c2-native/input/policy.py": {
+      "bytes": 10841,
+      "sha256": "2663bf6ef25c27517ca7a05c4ab91fb52ea6a338a4422213ffedb3be21068421"
+    },
+    "qa/mac-c2-native/input/test_policy.py": {
+      "bytes": 12280,
+      "sha256": "ed2581a907f40342544f7b443d6db51970a5ce0acc211f82f2618c63e8742f89"
+    },
+    "qa/mac-c2-native/main.swift": {
+      "bytes": 8943,
+      "sha256": "7fa884d3622137f3a2c00f1b8b3b2a86fcec0818e9dd5dc5d4361f0169f4cac8"
+    },
+    "qa/mac-c2-native/native.py": {
+      "bytes": 18269,
+      "sha256": "4bf3fd900bab100499db6611a4686d6bf67736f39cd7798228bf8d3dbca22109"
+    },
+    "qa/mac-c2-native/oracles.py": {
+      "bytes": 1657,
+      "sha256": "0abf1ed7d88d800563deb5e92e2870f14a649287dba4e92fc5ad2a7deab49b9e"
+    },
+    "qa/mac-c2-native/package.py": {
+      "bytes": 8039,
+      "sha256": "860a7c9864c8a0cf5488b61e1ef63d19eb3faeccc4203f565ef055211a47837e"
+    },
+    "qa/mac-c2-native/pins.json": {
+      "bytes": 3758,
+      "sha256": "8b781f9b48401d6e02bc0723b37e036fd29970ab20b46d31e1a239f6b9d7ecbe"
+    },
+    "qa/mac-c2-native/request.disabled.json": {
+      "bytes": 612,
+      "sha256": "3e3119885dc9f1c74baeb94ed315d4c804269bfdb4ec5c69ac86181a51c9075c"
+    },
+    "qa/mac-c2-native/test_consumer.py": {
+      "bytes": 10926,
+      "sha256": "6429b268d31d7de84fc7f6a8b531351e9dcd9ee41bb637e1b9efc115885299c0"
+    },
+    "qa/mac-c2-native/vendor/body-ocr.swift": {
+      "bytes": 2514,
+      "sha256": "97fff21fd71fc40db46c6560681ce2fed814e22ac5dbbade1df3b98429372a7c"
+    },
+    "qa/mac-c2-native/vendor/body-target.py": {
+      "bytes": 3020,
+      "sha256": "6599c101e8cfa6895ace2728748265b0af24142a13b58a09cff8acf57e7b8f02"
+    }
+  },
+  "verdict": "PASS_STATIC_SOURCE_AND_52_PURE_TESTS; ACTUAL_SWIFT_PACKAGE_NATIVE_NOT_RUN",
+  "blockingFindings": [],
+  "reviewHistory": {
+    "stageACommit": "87d3440d793b92b1e5342ad88a8a1d1ae4f80f48",
+    "stageAReceiptSha256": "cd55c7e607c94f0b1ebcaf7789e44d2949ad9fa8b138abe8190d3294bb573fd8",
+    "completeBaseReviewed": "8808823cf3759fc5df309c266ca2ab13d3a4ca52",
+    "finalDeltaFiles": [
+      ".github/workflows/release.yml",
+      "qa/mac-c2-native/files.json",
+      "qa/mac-c2-native/native.py",
+      "qa/mac-c2-native/test_consumer.py"
+    ]
+  },
+  "findingDispositions": [
+    {
+      "id": "signature-timeout-classification",
+      "status": "CLOSED_STATIC_AND_PURE_TEST",
+      "detail": "Only exact completed integer exitcodes classify ad-hoc/DeveloperID or unsigned1/1 with separate signed-object absence messages. Timeout/crash/boolean/ambiguous outputs reject; assessment command incompleteness also rejects."
+    },
+    {
+      "id": "ambiguous-output-xml",
+      "status": "CLOSED_STATIC_AND_PURE_TEST",
+      "detail": "OOXML archive names must be unique and target XML occurs exactly once. Exact whitespace and independent PPTX two-shape/subtitle checks retained."
+    },
+    {
+      "id": "mutable-policy-expected-sha",
+      "status": "CLOSED_STATIC_AND_PURE_TEST",
+      "detail": "Caller verifies authenticated files manifest, takes expected policySHA from that immutable manifest, checks actual policy and compiled helper bytes before process invocation, passes frozen SHA to Swift; changedpolicy rejects before helperprocess."
+    },
+    {
+      "id": "retained-save-snapshot",
+      "status": "CLOSED_STATIC_AND_PURE_TEST",
+      "detail": "Retained output uses exact independently parsed raw snapshot with create-new write and digest join, not a later source reread. Synthetic atomicreplace regression passes."
+    },
+    {
+      "id": "runner-architecture-qualification",
+      "status": "RESOLVED_CONFIGURATION_WITH_RUNTIME_GATE_PENDING",
+      "detail": "Consumer uses same macos-latest label as actual producer; real platform.machine arm64 and lipo actualARM64 checks remain hard prerequisites, no architecturePASS from label alone."
+    }
+  ],
+  "checks": {
+    "canonicalManifestFilesVerified": 19,
+    "pythonAstJsonParse": true,
+    "actualYamlParser": {
+      "version": "6.0.3",
+      "loader": "BaseLoader",
+      "result": "PASS manual-only/defaultdisabled/readpermissions/gate/native20min"
+    },
+    "tests": [
+      {
+        "module": "test_policy",
+        "count": 39,
+        "passed": 39,
+        "exitCode": 0,
+        "stderrSha256": "2a850f60d2d895be5625292eee3c0a334edf77c538e4f6ab302de291eb92e6e1"
+      },
+      {
+        "module": "test_consumer",
+        "count": 13,
+        "passed": 13,
+        "exitCode": 0,
+        "stderrSha256": "51b3f65b30cf43681375d9dbdd73a939605cd471f468e784b770b72396749c60"
+      }
+    ],
+    "totalPureTestsPassed": 52,
+    "immutableFixtureHashesAnd401CopyVerified": true,
+    "manualWholeChainReview": [
+      "Actor/ref/source/tree/workflow/request/filesManifest/expiry and hard14:25UTC allocation gates",
+      "Own Mac producer job and actual three Mac gates/upload times with no dependency on other platform completion",
+      "Authenticated whole ZIP before unique DMG emission; report archive and exact Info hash join; actual source/ARM64/signature assessment required",
+      "Commands own POSIX sessions/drain/redaction and scrubbed default env, no bearer-forwarded blob request",
+      "Normal LaunchServices-only open and recent-path+unchanged source check, actual PID/birth/executable and native windowtitle",
+      "Untouched native screencapture/Vision OCR/body bounds/focusproxy distinction and fresh field/modal/hit/topwindow/ownership/modifier checks",
+      "PlainBackspace/save/Undo/save/normalCmdQ/newPID preflight followed by OptionDelete/Undo/Redo exactXML/save/newPID visible readback",
+      "Native feedback opener only without modal, Title fixedmarker/OptionDelete and ownCancel only; no submit/Enter path",
+      "Swift own-down ledger + signal abort releases, no OS delivery/physical-release claims; quit receipt only keys then independent lifecycle query",
+      "Always cleanup owned PID/birth/exe/marker/profile/mount paths; fallback termination marks normalLifecyclefalse; unsealed evidence excluded; bounded cleanup/upload reserve"
+    ]
+  },
+  "actualPackageMetadataBinding": {
+    "run": 46400351205,
+    "attempt": 1,
+    "job": 141784912246,
+    "artifactId": 15371702613,
+    "zipBytes": 374318546,
+    "zipSha256": "55ad10c32dac6c076ef5e9d06187ef44e52e2362770ce1c0986488d9e04fa8f1",
+    "metadataReadyOnly": true,
+    "wholeZipReviewedOrDownloaded": false
+  },
+  "remainingRuntimeAndScopeLimits": [
+    "No Swift compiler on Windows; Swift/API/CF cast/Dispatch behavior and signal-release behavior NOT_RUN. Actual compile and capabilities must pass before any app input",
+    "Reviewer performed no API/network/download/build/host/native/GUI/AX/security operation. Future consumer must independently verify live metadata, full archives, actual DMG/MachO/signature, native focus/save/reopen/cleanup",
+    "Unsigned/ad-hoc functional evidence cannot establish a DeveloperID/notarized release pass; script reports signedReleaseAcceptancefalse",
+    "StageA code/contract review, pure tests and pinned metadata do not themselves prove package bytes or native function",
+    "Only writer-word-delete, presentation-word-delete and feedback-local-cancel are implemented; fullC2Acceptance=false; extended#27/#380/#401 and additional module coverage remain OPEN",
+    "Workflow declares actions by version tags; this review pins workflow declarations and consumer Git bytes, not independent upstream action code snapshots",
+    "Live requests stay disabled by default. Root remains sole dispatcher/allocation owner under actual user consent, current queue/nonce/expiry/source/package constraints. This receipt grants no execution authority"
+  ],
+  "allRequestTemplateAuthoritiesFalse": true,
+  "executionAuthorizedByReviewer": false,
+  "runtimePass": false,
+  "authorFilesModified": false,
+  "reviewerWrites": "Only own .local/independent-c2-consumer-review canonical scratch and receipts"
+}

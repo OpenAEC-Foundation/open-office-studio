@@ -1,0 +1,109 @@
+{
+  "kind": "C2 baseline consumer reviewed preparation; execution disabled until sole coordinator allocation",
+  "recordedUTC": "2026-11-30T11:24:19.051955+00:00",
+  "sourceBranch": "codex/mac-c2-native-20261130",
+  "producerCommit": "b9492147e01ec7811f6c857e6bae50d67feac716",
+  "producerTree": "b2962525fc6385adc0edcc7e0f73b157013ab6f6",
+  "appCommit": "fe4796f778524115e3769fcb88059b0588684d52",
+  "appTree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+  "version": "2026.48.2",
+  "workflow": ".github/workflows/release.yml",
+  "workflowSha256": "3fc0b14a45f0da8c7cdb353828eb3eeecc502d702fe840080420dcf26bac42f8",
+  "filesManifest": "qa/mac-c2-native/files.json",
+  "filesManifestSha256": "8c1faf8493ec25974d915205d8453322cc1253b5d65c127de57d39a15a341828",
+  "independentReviewSha256": "c380eaef5f68b5c971c92e324b9c4fe2d0e9cc517b50dbb8091eca313996eef9",
+  "verdict": "PASS_STATIC_SOURCE_AND_52_PURE_TESTS; ACTUAL_SWIFT_PACKAGE_NATIVE_NOT_RUN",
+  "tests": {
+    "inputPlanner": 39,
+    "consumerSynthetic": 13,
+    "runtimeMeaning": "Pure local mocks only; no Swift/OS/AX/native acceptance"
+  },
+  "packageMetadata": {
+    "runId": 46400351205,
+    "attempt": 1,
+    "jobId": 141784912246,
+    "event": "workflow_dispatch",
+    "branch": "codex/integratie-20261130-c2",
+    "artifactId": 15371702613,
+    "zipBytes": 374318546,
+    "zipSha256": "55ad10c32dac6c076ef5e9d06187ef44e52e2362770ce1c0986488d9e04fa8f1",
+    "dmgMember": "dmg/Open Office Studio_2026.48.2_aarch64.dmg",
+    "dmgBytes": 374319830,
+    "dmgSha256": null,
+    "reportArtifactId": 15371128107,
+    "reportZipBytes": 820,
+    "reportZipSha256": "f4b4e7da77768a5a95735950646a271d820d287e2fc258849663a0b1710edb14",
+    "infoPlistSha256": "8b20e08322ebd50cd095cbf7784ce0b0148afe79c6410efdf2053c05359f2e13",
+    "expectedDeveloperIDTeam": null,
+    "dmgCRC32": 1061517404
+  },
+  "actualPackageBytesReadLocally": false,
+  "actualDMGHash": null,
+  "actualMachOHash": null,
+  "actualSigningType": null,
+  "baselineCases": [
+    "writer-word-delete",
+    "presentation-word-delete",
+    "feedback-local-cancel"
+  ],
+  "openCoverage": {
+    "27": "Plan only: real module-default UI -> new unsaved copy -> firstSaveAs ->edit/history ->existingCmdS/newPID; three document modules. Needs extra exact UI/file-panel actions.",
+    "380": "Plan only: modern XLSX chordvisible/no placeholder, realI1=40+2/H1marker, objectparts unchanged/save/newPID. Needs spreadsheet-cell/shape targets.",
+    "401": "Plan only: exact originalb738 fixture, bodyGoTo aftertable+cellGoTo insertionoffsets/UndoRedo/save/newPID. Needs exact bookmark/navigation targets."
+  },
+  "fullC2Acceptance": false,
+  "authority": {
+    "approved": false,
+    "allowNative": false,
+    "allowHost": false,
+    "allowDownload": false,
+    "allowBuild": false,
+    "allowMain": false,
+    "allowPublish": false,
+    "allowRetry": false,
+    "allowFeedbackSubmit": false,
+    "nonce": null,
+    "issuedUTC": null,
+    "expiresUTC": null
+  },
+  "executionBoundary": {
+    "soleDispatcher": "integration chat 01a1bf9c-9635-7733-aa46-eb3bd68262aa",
+    "workflowDispatchInput": "approval_json",
+    "exactRef": "refs/heads/codex/mac-c2-native-20261130",
+    "actor": "jungle-diff",
+    "attempt": 1,
+    "maximumMinutesIncludingCleanupUpload": 20,
+    "reservedCleanupUploadMinutes": 5,
+    "hardEndUTC": "2026-11-30T14:25:00Z",
+    "newRootAllocationRequired": true,
+    "automaticRetry": false,
+    "buildsApplication": false
+  },
+  "preInputGates": [
+    "Frozen source/workflow/files/package and current official own Mac producer gates",
+    "One whole official Office ZIP size/hash before selected DMG emission; vendor EXEs never executed",
+    "Actual DMG/arm64 MachO/CF identity/Info hash/signature type/copy inventory equality",
+    "Real Swift helper and OCR compile; current AX/event/capture preflight before app start; no grants or OS bypass",
+    "Own fresh profiles, normal LaunchServices open/recent-document path, true visible OCR plus actual focus",
+    "Ordinary delete/save/normal CmdQ/new PID before wider baseline; strict saved XML and untouched native captures"
+  ],
+  "cleanup": {
+    "localGUIOrComputerUseStarted": false,
+    "localWatchersServersStarted": false,
+    "localTestCommandsCompleted": true,
+    "CIResourcesAllocated": false,
+    "remoteTrialRun": null
+  },
+  "historicalEvidence": {
+    "original45355259350": "FAIL cause OPEN, unchanged",
+    "sixDiagnosticPasses45358252707": "unchanged",
+    "research46389793245": "separate derived008/c513 bounded observation, not C2 or historical cause fix",
+    "offOnResearchProposal": "disabled, quota0, separate from C2"
+  },
+  "limitations": [
+    "Actions version tags declaratively pinned; no independent upstream SHA snapshots",
+    "Actual Swift/API casting/signal/capability/window applicability not established by static review",
+    "Only baseline398/399/397; extra27/380/401 need separate actual UI wiring/acceptance",
+    "No main/release/tag/published-asset change; QA workflow branch must not be merged as product source"
+  ]
+}
