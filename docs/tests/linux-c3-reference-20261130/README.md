@@ -47,3 +47,35 @@ Still OPEN: root immutable C3 source/tree/version/producer/Linuxjob/attempt,
 official Office ZIP/member/report hashes+sizes+member manifest, source pin review,
 one disposable Ubuntu22.04 allocation and canonical administrative activation.
 No new appbuild, no main/tag/publication, no #27/#380/#401 scope.
+
+## Pending C3 actual runtime/policy receipt
+
+Root has selected Writer cdbd970f and Presentation2399716c for combined intake;
+these are provisional helper inputs, not a frozen C3 source/package/native GO.
+runtime-policy.mjs adds only a small read-only probe. Before driver startup it
+requires exact candidate helper paths and full source SHA256, extracts the one
+nativeLinuxWebKit predicate from each actual checked-out helper, and stores the
+exact combined observation script+hash. Final C3 helper SHA pins are still empty
+in the disabled plan until root supplies/reviews the immutable combined source.
+
+Every actual launched module will record navigator.userAgent and navigator.platform,
+the actual Tauri internals presence/invoke type, and BOTH exact pinned source
+predicates evaluated against those same unmodified native globals. Both must be
+true, with actual Linux+AppleWebKit and no Chromium/Firefox/iOS-Opera UA substitute,
+before any field references or engine word-delete. First module receipts are
+stored separately; every later launch also requalifies actual observations.
+New nine-field sealed identity includes the actual Writer runtime receipt, so
+older C2 references lacking UA cannot be borrowed as the new C3 reference set.
+
+No UA/platform override, global/property setter, model/content/SDK invocation or
+browser substitute is used. The predicate copy observes only the condition; it
+does not call a word-delete helper or prove a successful engine result. Genuine
+native key/input/saved XML comparison remains mandatory to prove the behavior.
+
+review-runtime-policy.mjs uses the selected Gitbytes only with synthetic offline
+globals: qualified Linux/Tauri/WebKit case, wrong/non-native/missing invoke,
+Windows/macOS/empty platform, non-WebKit, Chrome/Chromium/Edge/Firefox/FxiOS/OPR,
+false Writer/Presentation gate, source hash mismatch and tampered script all
+reject. Real environment/app/policy execution remains NOTRUN. Table adapter and
+reference controller regressions still pass. No product bytes, download, host,
+workflow registration, package pin or runner allocation is changed by this patch.

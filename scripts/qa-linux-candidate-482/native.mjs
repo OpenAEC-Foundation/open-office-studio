@@ -12,6 +12,7 @@ import {withUtf8Clipboard,toolIdentity} from './clipboard.mjs';
 import {targetGuard} from './clipboard-contract.mjs';
 import {optionalScreenshot} from './diagnostics.mjs';
 import {tableCaretSteps,qualifyGoTo} from './table-caret.mjs';
+import {buildPolicyProbe,qualifyPolicyObservation,policyPaths} from './runtime-policy.mjs';
 import {SavedXmlMismatch,persistedMismatch,isolatedAfterClose} from './isolation.mjs';
 import {names as referenceNames,qualify,seal,expectedFromSeal} from './references.mjs';
 const here=dirname(fileURLToPath(import.meta.url)), sha=b=>createHash('sha256').update(b).digest('hex');
@@ -44,6 +45,7 @@ assert.equal(env.OPENAEC_CONVERSIE_PROGRAMMA,undefined);assert.equal(env.OPENAEC
 const report={status:'running',application:config.application,harness:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),contract,steps:[],cases:[],lifecycle:[],cleanup:{},limits:['Suite DEB only; Xvfb/software graphics; no standalone/AppImage/otherOS/browser pass','#397 UI invalid/cancel only; never feedback POST or successful transport claim']};
 report.visualEvidence={routineScreenshots:false,status:'not-collected',functionalAcceptance:false,visualAcceptance:false,reason:'Optional pixels only on failure inside original separate diagnostic reserve; actual UI state/input/XML/lifecycle gates remain mandatory'};
 let clipboardPrecheck;
+let runtimePolicyProbe;const runtimePolicyByKind={};
 let session,driver,port,driverLog='',currentKind,currentFile,primaryError,referenceSeal,lastClosedPid,firstFunctionalError,currentBaseline;
 const jobStart=Number(process.env.OOS_JOB_START_EPOCH)*1000;assert(Number.isFinite(jobStart));
 const workDeadline=Math.min(jobStart+22*60*1000,Date.now()+15*60*1000),cleanupDeadline=jobStart+23*60*1000;
@@ -107,6 +109,10 @@ async function launch(kind,file){
  currentReceipt=await wait(async()=>{for(const n of await readdir(receipts)){if(!n.endsWith('.json'))continue;const path=join(receipts,n);const value=JSON.parse(await readFile(path));if(value.pid===pid&&value.state==='running')return path;}},'Actual owned launcher PID receipt');
  record({launcherReceipt:JSON.parse(await readFile(currentReceipt)),launcherSha256:sha(await readFile(join(here,'launcher.py')))});
  report.lifecycle.push({event:'launch',pid,file,kind,actualExecutable:await realpath(`/proc/${pid}/exe`),ownProfile:env.XDG_CONFIG_HOME});
+ const runtimePolicy=qualifyPolicyObservation(await evaluate(runtimePolicyProbe.script),runtimePolicyProbe);
+ record({runtimePolicy:{kind,pid,...runtimePolicy}});
+ if(!runtimePolicyByKind[kind]){runtimePolicyByKind[kind]=runtimePolicy;await writeFile(join(out,'runtime-policy-'+kind+'.json'),JSON.stringify({kind,pid,...runtimePolicy},null,2));}
+ else assert.deepEqual(runtimePolicy.sourcePins,runtimePolicyByKind[kind].sourcePins);
  await focus(kind);return pid;
 }
 async function closeNormally(){
@@ -202,6 +208,7 @@ async function feedbackControls(referenceCases,matrix){
  const afterGuard=await evaluate(feedbackInspect);record({feedbackAbortGuardAfter:afterGuard});assert(afterGuard?.installed&&!afterGuard.unexpected&&afterGuard.attempts.length===0&&afterGuard.guardSource===beforeGuard.guardSource);
  record({feedbackScope:'open/invalid-disabled/Escape/reopen/Cancel',noSubmitAction:true,transportAcceptance:false});
  const identity={referenceRoute:'ordinary-native-textarea',engineWordDeleteObserved:false,preflightAlreadyObserved:true,application:config.application,harness:report.harness,executionRun:process.env.GITHUB_RUN_ID,producer:config.producer,payloadSha256:contract.payloadSha256,pid:(await pids())[0],node:process.version,webkit:execFileSync('dpkg-query',['-W','libwebkit2gtk-4.1-0','webkit2gtk-driver'],{encoding:'utf8'}).trim(),fixtures:matrix.map(x=>({kind:x.kind,name:x.name,sha256:x.sha256})),source:'prior real ordinary native textarea; no editor/converter expectation'};
+ assert(runtimePolicyByKind.writer,'Actual native runtime/policy receipt must precede new reference seal');identity.runtimePolicy=runtimePolicyByKind.writer;
  const sealed=seal(rows,identity),path=join(out,'references.sealed.json');
  await writeFile(path,sealed.bytes,{flag:'wx'});
  assert.equal(sha(await readFile(path)),sealed.sha256);
@@ -237,6 +244,9 @@ async function qualifyNativeTableCaret(item){
 }
 
 try{
+ assert.deepEqual(config.runtimePolicy?.sources?.map(p=>p.path),policyPaths,'C3 needs exact independently pinned policy sources before driver/app');
+ runtimePolicyProbe=buildPolicyProbe(await Promise.all(config.runtimePolicy.sources.map(async pin=>({...pin,bytes:await readFile(join(sourceDir,pin.path))}))));
+ await writeFile(join(out,'runtime-policy-script.js'),runtimePolicyProbe.script);
  clipboardPrecheck=JSON.parse(await readFile('.local/clipboard-precheck.json'));assert.equal(clipboardPrecheck.status,'passed-cli-UTF8-only');assert.equal(clipboardPrecheck.executionRun,process.env.GITHUB_RUN_ID);assert.equal(clipboardPrecheck.harness,report.harness);assert.deepEqual(await toolIdentity(),clipboardPrecheck.tool);record({clipboardPrecheck});
  assert.deepEqual(await pids(),[]);assert(process.env.OOS_DRIVER_INSTALL_ROOT);assert.equal(execFileSync('cargo',['install','--list','--root',process.env.OOS_DRIVER_INSTALL_ROOT],{encoding:'utf8'}).split('\n').find(x=>x.startsWith('tauri-driver ')),'tauri-driver v2.1.0:');
  await mkdir(join(env.XDG_CONFIG_HOME,'org.openaec.office-studio'),{recursive:true});await writeFile(join(env.XDG_CONFIG_HOME,'org.openaec.office-studio','voorkeuren.json'),JSON.stringify({taal:'en',updates:{automatisch:false}}));
