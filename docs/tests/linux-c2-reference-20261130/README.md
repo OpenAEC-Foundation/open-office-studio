@@ -246,3 +246,46 @@ loopback hanging-request abort25ms, endpoint/invalid pixels/storage errors, expi
 original reserve, no routine screenshot calls and unchanged mandatory gate sites.
 This is a disabled review delta: no new CI run, host, download, app or capture.
 New execution needs root code review and one NEW allocation. #27/#380/#401 NOTRUN.
+
+## Sealed references and disabled native close-reply correction
+
+The released diagnostic correction ran as46411937372/job141824803543/a1,
+QA4312204d. Original FAILURE is retained unchanged in evidence/46411937372:
+proof15375915775/1042340B/SHA
+f57378a493a4b806503771df3fd73874fe76405728205b493f3fa31256744746,
+expiry2027-02-28T11:43:34Z. All nine native references now qualified and were sealed
+before product word-delete, SHA27a8e4f0aaaf7d94fa17e934c4e1201a177f8eb6861b0b6e78c40cedc96e2094.
+Actual feedback open/invalid/Escape/reopen/Cancel, unchanged before/after abort
+guard with zero requests, and exact saved Writer document isolation completed.
+No feedback backend/send acceptance is claimed. No routine capture was requested;
+failure-only image was explicitly unavailable because the session had closed.
+
+The first explicit enabled/visible titlebar Close request returned original W3C
+`unknown error` with empty message; the subsequent session was invalid. Actual
+owned launcher4778/app4780 recorded real child.wait exit0, normalExit=true and no
+forwarded signal. No forced app cleanup, no remaining own app/WebKit processes,
+package/profile removal inside original reserve. Nevertheless strict old driver
+reply handling stopped before accepting normal lifecycle or newPID. Product word-
+delete matrix and Presentation NOTRUN. This is not a proven app crash or a full
+core PASS. Allocation consumed, ready=false/approved=false. Original raw error,
+process receipt and whole proof remain immutable.
+
+Root authorized only a minimal disabled close-controller correction. Current
+owned running PID/command/no-signal receipt, last independently saved file SHA,
+and actual visible/enabled Close control are checked BEFORE the click catch.
+Only an error returned from that precise actual Close request is recorded as
+REPLY_LOST_AFTER_VERIFIED_CLOSE_REQUEST with commandPass=false and the original
+error/stack. No error is translated into no-such-window or command success.
+Native acceptance then independently requires no Suite/WebKit child, the SAME
+owned PID/launcher/start/command actual wait0/noSignal/normalExit receipt and
+unchanged saved file bytes before session disposal. Missing/nonzero/forced/wrong
+identity/residual/timeout means FAIL. A later fresh PID remains mandatory.
+
+review-lifecycle.mjs executes the exact controller with synthetic observations:
+true wait0 after a lost reply and acknowledged wait0 succeed; prelookup, invisible,
+disabled, wrong-currentPID/command, failed-click-alive, nonzero, signal, forced,
+wrong-exitedPID/launcher/start, residual WebKit, timeout, unexited receipt and
+changed closed-file SHA reject. These replace the older lifecycle mocks formerly
+inside review-controls.mjs; feedback/deadline controller negatives remain intact.
+No new CI/native run is part of this review delta, no product bytes or expectations
+changed. Another run requires explicit root review plus a fresh allocation.

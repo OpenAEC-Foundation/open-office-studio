@@ -110,19 +110,29 @@ async function launch(kind,file){
 }
 async function closeNormally(){
  const ids=await pids();assert.equal(ids.length,1);
- // Lookup/visibility failures are outside the narrow post-close error allowance.
+ const launched=JSON.parse(await readFile(currentReceipt));
+ assert.equal(launched.state,'running');assert.equal(launched.pid,ids[0],'Current owned launcher PID before Close');
+ assert.deepEqual(launched.command,[app,currentFile]);assert.deepEqual(launched.forwardedSignals,[]);
+ const closedFileSha256=sha(await readFile(currentFile));
+ assert.equal(report.steps.findLast(v=>v.checkpoint)?.persistence.actual.sha256,closedFileSha256,'Close only the actual last independently saved file');
+ // Lookup/visibility/ownership/save guards are outside the post-request reply allowance.
  const id=await element('.office-vensterknop-sluiten');
  const control=await evaluate(`const e=document.querySelector('.office-vensterknop-sluiten');return e?{visible:!!e.getClientRects().length,disabled:e.disabled,label:e.getAttribute('aria-label'),className:e.className}:null`);
  assert(control?.visible&&!control.disabled&&control.className.includes('office-vensterknop-sluiten'));
  record({closeControl:control,pid:ids[0],explicitCloseRequest:true});
- let reply='W3C click returned';
+ let reply={status:'ACKNOWLEDGED',commandPass:true};
  try{await request('POST',`/session/${session}/element/${id}/click`,{});}
- catch(error){if(error.webdriverError!=='no such window')throw error;reply='Qualified no-such-window after explicit verified Close click';}
+ catch(error){
+  reply={status:'REPLY_LOST_AFTER_VERIFIED_CLOSE_REQUEST',commandPass:false,webdriverError:error.webdriverError??null,originalError:String(error),originalStack:error.stack??null};
+  record({closeDriverReply:reply,pid:ids[0]});
+ }
  await wait(async()=>!(await pids()).length,'Normal titlebar close did not fully exit owned Suite',15000);
  await wait(async()=>!(await profileProcesses()).some(p=>/WebKit(Web|Network|GPU)Process/.test(p.executable)),'Owned app WebKit children did not exit normally',10000);
  const receipt=await wait(async()=>{const value=JSON.parse(await readFile(currentReceipt));return value.state==='exited'&&value;},'Owned launcher exit receipt',5000);
- assert.equal(receipt.pid,ids[0]);assert.equal(receipt.exitCode,0);assert(receipt.normalExit&&receipt.forwardedSignals.length===0,'No forced or inferred normal exit');
- report.lifecycle.push({event:'normal-exit-before-session-dispose',pid:ids[0],closeReply:reply,receipt});
+ assert.equal(receipt.pid,ids[0]);assert.equal(receipt.launcherPid,launched.launcherPid);assert.equal(receipt.started,launched.started);assert.deepEqual(receipt.command,launched.command);
+ assert.equal(receipt.exitCode,0);assert(receipt.normalExit&&receipt.forwardedSignals.length===0,'No forced or inferred normal exit');
+ assert.equal(sha(await readFile(currentFile)),closedFileSha256,'Normal close must preserve actual saved file bytes');
+ report.lifecycle.push({event:'normal-exit-before-session-dispose',pid:ids[0],closeReply:reply,receipt,closedFile:{path:currentFile,sha256:closedFileSha256}});
  try{await request('DELETE',`/session/${session}`);}catch(e){record({disposeAfterProvenExit:String(e)});}session=undefined;lastClosedPid=ids[0];return receipt;
 }
 
