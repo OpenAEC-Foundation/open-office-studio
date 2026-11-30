@@ -81,7 +81,7 @@ jobs:
       - name: One supervisor, one Suite output, two consumers
         shell: bash
         run: python3 -B qa-admin/qa/joint-c2/admin.py .chord380-supervisor/allocation.json
-      - name: Clip upload to original +20 minute boundary
+      - name: Clip complete Suite output upload to original +20 minute boundary
         id: upload_guard
         if: always()
         shell: bash
@@ -94,6 +94,28 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         if: ${{ always() && steps.upload_guard.outcome == 'success' }}
+        timeout-minutes: 1
+        with:
+          name: joint-c2-complete-suite-output
+          include-hidden-files: true
+          if-no-files-found: error
+          path: |
+            application/.local/chord380-optimized-office/
+            application/.local/chord380-optimized-office.build.json
+            application/.local/chord380-optimized-office.office-envelope.json
+      - name: Clip proof upload to same original +20 minute boundary
+        id: proof_upload_guard
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json,os,time
+          from pathlib import Path
+          c=json.loads(Path(os.environ['CHORD380_BUDGET']).read_bytes())
+          assert time.time_ns()//1000000 < c['uploadStopAtMs']-60000
+          PY
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.proof_upload_guard.outcome == 'success' }}
         timeout-minutes: 1
         with:
           name: joint-c2-browser-proof

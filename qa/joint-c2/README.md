@@ -25,7 +25,13 @@ and pnpm11.25 are explicitly installed and version-checked. Those actions consum
 the **same original setup allowance**, so an overlong checkout/tool/cache setup
 fails before the producer starts. Job timeout20 is an outer ceiling, not a new
 consumer allowance. Upload only runs after its guard confirms one original
-minute remains; the action itself is capped at one minute.
+minute remains; each action itself is capped at one minute. The complete Suite
+output, its build receipt and exact Office envelope are retained in a separate
+`joint-c2-complete-suite-output` artifact for later tests on the same bytes.
+The proof artifact has a second guard on the **same** original cutoff. If either
+upload cannot fit, the guard/job fails; upload duration and completeness are not
+inferred as passed from this proposal. Two serial uploads are not guaranteed to
+fit if work/cleanup consume the full allowance.
 
 The unchanged producer supervisor is imported only after clean exact checkouts
 and helper hashes. The adapter exposes exactly two command adjustments, with
@@ -69,10 +75,21 @@ font/dictionary validators run offline without copying, and `bronHash()` selects
 the spelling cache. The existing WASM header and dependency-license files must
 exist before the builder may start. A CRLF-versus-LF source-hash difference is a
 **blocker unless separately reviewed as an explicit cache derivation**. The
-provider must retain the original `663989181ec0cd4b` tree and supply the separate
-`f3518dadbbf2a045` tree with the root-reviewed derivation receipt. The adapter
-performs no derivation, folder alias or Cargo fallback. Original metadata and the
-external payload manifest are pinned and retained by allocation; a passed qualification reports actual hashes/tool
+provider must supply the original110-payload ZIP unchanged (SHA `79440c67…`),
+the exact proposed EOL receipt (SHA `48b77a75…`) and original C1 WASM provenance
+(SHA `ff8eb692…`). `derive-cache.mjs` is a separate supervised administrative
+stage. Before copying anything, it compares all three actual LF Rust inputs to
+canonical C2 Git blobs, reconstructs and verifies the recorded original CRLF
+hashes, verifies the recorded 663/f351 fingerprints and actual production
+`bronHash()`, and checks the absence of byte-includes/raw literals/build scripts.
+Only then, and only with explicit root derivation approval, it may create an
+absent `f3518dadbbf2a045` directory and exclusively copy exactly the six named
+WASM/license files. All original110 payloads and source bytes must remain equal;
+the complete resulting inventory must be exactly116 files. This is labelled
+`DERIVED_CACHE_LOCATION_FROM_EOL_EQUIVALENT_INPUTS_NOT_REBUILT`, with unknown
+original compiler identity and no reproducible-build claim. It is no generic
+cache alias or Cargo fallback. Original metadata and the external payload
+manifest are pinned and retained by allocation; a passed qualification reports actual hashes/tool
 versions and Chromium `ldd` libraries. That is prerequisite qualification, not a
 claim that a browser, spellchecker or app function has run.
 
@@ -81,7 +98,13 @@ claim that a browser, spellchecker or app function has run.
 `admin_test.py` is pure contract/file-fixture QA. It never performs a checkout,
 install, app build, live network request, workflow dispatch or app/browser start.
 Cache fixtures are deliberately synthetic and confer no real resource acceptance.
-`node --check prerequisites.mjs` validates syntax only. Linux process behavior,
+The 20 Python admin contracts and 7 Node derivation contracts pass locally.
+The latter read only three canonical Git source blobs plus synthetic six-file
+fixtures; **no original cache/WASM was copied or derived locally**. The exact
+48b77 receipt is retained unchanged as `reference-eol-receipt.json` for replay.
+`node --check` validates syntax only. No local YAML parser was available (PyYAML
+and Node yaml resolution both absent); workflow structure was checked manually
+and by its bounded static contracts. Linux process behavior,
 actual first-step clock/setup timing, apt/Playwright installation, full valid
 cache provenance/derivation, Node/pnpm/C2 build, both real consumers and official uploaded
 artifact review all remain pending. No native Windows/Linux/macOS test is claimed.

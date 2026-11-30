@@ -44,12 +44,16 @@ def validate_request(r):
     require(re.fullmatch('[a-f0-9]{64}', r['cache']['manifestSha256']) is not None, 'Cache manifest digest')
     provider=r['cache']['provider']
     for field in ['source','tree']: require(re.fullmatch('[a-f0-9]{40}',provider.get(field) or '') is not None,'Missing provider '+field)
-    for field in ['archiveSha256','embeddedManifestSha256','derivationReceiptSha256']: require(re.fullmatch('[a-f0-9]{64}',provider.get(field) or '') is not None,'Missing provider '+field)
-    for field in ['archivePath','manifestPath','derivationReceiptPath']:
+    for field in ['archiveSha256','embeddedManifestSha256','derivationReceiptSha256','originReceiptSha256']: require(re.fullmatch('[a-f0-9]{64}',provider.get(field) or '') is not None,'Missing provider '+field)
+    require(provider['derivationReceiptSha256']=='48b77a75f470a5994d44f46d9cb274aead60420eaf4b1aef807b049f58ea4ed2','Only reviewed exact EOL receipt allowed')
+    require(provider['originReceiptSha256']=='ff8eb692ca9291455d9a3a1a795fd627e03ded7909c17fe030c6261a2af97ac9','Original C1 WASM provenance required')
+    for field in ['archivePath','manifestPath','derivationReceiptPath','originReceiptPath']:
         p=Path(provider.get(field) or '')
         require(not p.is_absolute() and '..' not in p.parts and len(p.parts)>2 and p.parts[0]=='qa','Unsafe provider path')
     require(isinstance(provider.get('archiveBytes'),int) and 0<provider['archiveBytes']<64000000,'Bounded exact archive size required')
     require(r['cache'].get('derivationReviewed') is True,'Explicit EOL-only cache derivation review required')
+    require(provider['archiveSha256']=='79440c678a86db64b07761a4ebbedb8905d0b64a2e1b610254a3ac7f9d93fb39' and provider['archiveBytes']==11366529,'Only original110 cache ZIP allowed')
+    require(provider['embeddedManifestSha256']=='d9beb586cb27efe9bbd41ad74853847363dd8c9808a0e07332b02b02c482c8a6','Original embedded provenance required')
     return r
 
 def validate_clock(c, r, env=os.environ, now=None):
@@ -106,7 +110,7 @@ def restore_bundle(provider, app, cache_contract):
         path=Path(name)
         require(not path.is_absolute() and '..' not in path.parts and '\\' not in name and any(name.startswith(prefix+'/') for prefix in roots),'Unsafe provider member')
     require(any(n.startswith('.local/spelling-wasm/663989181ec0cd4b/') for n in expected),'Original cache tree must be retained')
-    require(any(n.startswith('.local/spelling-wasm/f3518dadbbf2a045/') for n in expected),'Explicit reviewed LF derivation missing')
+    require(not any(n.startswith('.local/spelling-wasm/f3518dadbbf2a045/') for n in expected),'Original archive must not silently supply a derived alias')
     for prefix in roots: require(not (app/prefix).exists(),'Fresh application caches required')
     with zipfile.ZipFile(archive) as z:
         members=z.infolist();names=[i.filename for i in members]
@@ -192,6 +196,7 @@ def main(request_path):
             for path,sha in review['inputs']['application'].items(): require(digest((app/path).read_bytes())==sha, 'C2 prerequisite source changed '+path)
             # Files come ONLY from exact approved cache, never another app checkout.
             raw_stage([sys.executable,'-B',str(BASE/'admin.py'),'--bundle-worker',str(provider),str(app),str(request_path)],app,'cache-restore',clock,logs,env,stage_stop)
+            raw_stage([shutil.which('node'),str(BASE/'derive-cache.mjs'),str(app),str(provider),str(request_path)],app,'cache-eol-derivation',clock,logs,env,stage_stop)
         if name=='chromium':
             raw_stage([shutil.which('node'),str(BASE/'prerequisites.mjs'),str(app),r['cache']['manifestSha256']],app,'prerequisites',clock,logs,env,stage_stop)
         return result

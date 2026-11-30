@@ -1,0 +1,125 @@
+{
+  "status": "EOL_ONLY_DERIVATION_RECEIPT_PROPOSED_NO_OUTPUT_ALIAS_CREATED",
+  "rootReviewRequiredBeforeUse": true,
+  "source": "fe4796f778524115e3769fcb88059b0588684d52",
+  "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+  "scope": "Proposed reuse of unchanged original cached WASM and all five licenses under expected canonical-LF cache directory only after root review; no compiler invocation or source edit",
+  "inputs": [
+    {
+      "path": "src/spelling/rust/Cargo.toml",
+      "actualBytes": 511,
+      "canonicalBytes": 487,
+      "crlfPairs": 24,
+      "standaloneCrCount": 0,
+      "actualSha256": "2d7bec3c1d4a9dcb41680d4d75f41f62e0f41ee4b4b12917fec36215af7b0311",
+      "canonicalSha256": "bcd9a5565385225c96d5517d62d00f78fcb144b2b0e8a60f1ba94c1907bc14c5",
+      "actualCrlfToLfExactlyCanonical": true
+    },
+    {
+      "path": "src/spelling/rust/Cargo.lock",
+      "actualBytes": 846,
+      "canonicalBytes": 814,
+      "crlfPairs": 32,
+      "standaloneCrCount": 0,
+      "actualSha256": "a7a9e1b74e7d80c3905b287de9c0e3ad38a740d97244ddbcb39604381b5e9713",
+      "canonicalSha256": "f695fcd0d34fcbefc49969f8ae20a7e283a7201d36d341a70a387f72b97e030c",
+      "actualCrlfToLfExactlyCanonical": true
+    },
+    {
+      "path": "src/spelling/rust/src/lib.rs",
+      "actualBytes": 5659,
+      "canonicalBytes": 5492,
+      "crlfPairs": 167,
+      "standaloneCrCount": 0,
+      "actualSha256": "2a54dc5d4902fcd594eb1f9e83c569cec862e11dc62cdd2647a4ad916a9adcf7",
+      "canonicalSha256": "06dfd410b27e3bdfe0d367dcce939b5e91cb351a18a16e03a28e74e209ec8849",
+      "actualCrlfToLfExactlyCanonical": true
+    }
+  ],
+  "actualWorkingFingerprint": "663989181ec0cd4b",
+  "canonicalGitLfFingerprint": "f3518dadbbf2a045",
+  "cargoTomlAndLockOnlyEolDifference": true,
+  "libRsNoIncludeStrOrIncludeBytes": true,
+  "libRsNoRawOrRawByteStringLiteral": true,
+  "noBuildRsOrPackageBuildScriptOrBuildDependency": true,
+  "primaryReference": {
+    "url": "https://doc.rust-lang.org/stable/reference/input-format.html#crlf-normalization",
+    "checkedUTC": "2026-11-30T11:38:28.239686+00:00",
+    "method": "web.open primary Rust Reference",
+    "rule": "The lexer normalizes each CR immediately followed by LF to one LF before tokenization; include_str/include_bytes do not perform that normalization. Neither macro occurs in the pinned lib.rs."
+  },
+  "payloadWasmSha256": "df537c45d45e504f3bc448b0b110137f47955866af596dc925f25604ab6ff103",
+  "originalOrigin": {
+    "commit": "8d1abfc16bb9457cb5286b128f544170b60c7128",
+    "path": "docs/tests/integration-hosted-20261130-7d34/retained/build-office.json",
+    "sha256": "ff8eb692ca9291455d9a3a1a795fd627e03ded7909c17fe030c6261a2af97ac9",
+    "allSixCacheEntriesEqualReceipt": true
+  },
+  "originalCompilerIdentityKnown": false,
+  "toolchainExecutedOrChanged": false,
+  "bitReproducibleBuildClaim": false,
+  "newWasmBytesCreated": false,
+  "outputAliasCreated": false,
+  "proposedSixCopyMappingsNotExecuted": [
+    {
+      "from": ".local/spelling-wasm/663989181ec0cd4b/licenties/BRONNEN.txt",
+      "to": ".local/spelling-wasm/f3518dadbbf2a045/licenties/BRONNEN.txt",
+      "size": 267,
+      "sha256": "71edf1953322dda57dd723d9aa4a17cfdd104892613c5673b5371f9c7200ce98"
+    },
+    {
+      "from": ".local/spelling-wasm/663989181ec0cd4b/licenties/foldhash-0.2.0-LICENSE",
+      "to": ".local/spelling-wasm/f3518dadbbf2a045/licenties/foldhash-0.2.0-LICENSE",
+      "size": 856,
+      "sha256": "b1181a40b2a7b25cf66fd01481713bc1005df082c53ef73e851e55071b102744"
+    },
+    {
+      "from": ".local/spelling-wasm/663989181ec0cd4b/licenties/hashbrown-0.17.1-LICENSE-APACHE",
+      "to": ".local/spelling-wasm/f3518dadbbf2a045/licenties/hashbrown-0.17.1-LICENSE-APACHE",
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "from": ".local/spelling-wasm/663989181ec0cd4b/licenties/hashbrown-0.17.1-LICENSE-MIT",
+      "to": ".local/spelling-wasm/f3518dadbbf2a045/licenties/hashbrown-0.17.1-LICENSE-MIT",
+      "size": 1060,
+      "sha256": "ff8f68cb076caf8cefe7a6430d4ac086ce6af2ca8ce2c4e5a2004d4552ef52a2"
+    },
+    {
+      "from": ".local/spelling-wasm/663989181ec0cd4b/licenties/spellbook-0.4.2-LICENSE",
+      "to": ".local/spelling-wasm/f3518dadbbf2a045/licenties/spellbook-0.4.2-LICENSE",
+      "size": 16725,
+      "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+    },
+    {
+      "from": ".local/spelling-wasm/663989181ec0cd4b/oos_spelling.wasm",
+      "to": ".local/spelling-wasm/f3518dadbbf2a045/oos_spelling.wasm",
+      "size": 328545,
+      "sha256": "df537c45d45e504f3bc448b0b110137f47955866af596dc925f25604ab6ff103"
+    }
+  ],
+  "originalArchiveUnchanged": {
+    "status": "COMPLETE_CACHE_BUNDLE_VERIFIED_LOCAL_WINDOWS_READY_LINUX_EOL_PENDING",
+    "source": "fe4796f778524115e3769fcb88059b0588684d52",
+    "archivePath": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-hosted-integration-20261130-7d34\\.local\\hosted-c2-ready-71eb3cab8660\\private-c2-cache-663989181ec0cd4b.zip",
+    "archiveBytes": 11366529,
+    "archiveSha256": "79440c678a86db64b07761a4ebbedb8905d0b64a2e1b610254a3ac7f9d93fb39",
+    "embeddedManifestSha256": "d9beb586cb27efe9bbd41ad74853847363dd8c9808a0e07332b02b02c482c8a6",
+    "inputPayloadFiles": 110,
+    "zipMembers": 111,
+    "allMemberHashesAndCrcPass": true,
+    "cacheRoots": [
+      ".local/lettertypen-cache",
+      ".local/woordenboeken-cache",
+      ".local/spelling-wasm/663989181ec0cd4b"
+    ],
+    "windowsExpectedRustFingerprint": "663989181ec0cd4b",
+    "canonicalLfExpectedRustFingerprint": "f3518dadbbf2a045",
+    "noLinuxKeyAlias": true,
+    "copiedOrModifiedSourceCacheFiles": 0,
+    "newBuildsDownloadsHosts": 0,
+    "originManifestQualificationSha256": "9267aa98734e957b0db0da5f43addebb2c885c29abbae4b084a5625865c32be4"
+  },
+  "currentArchiveContainsOriginal663Only": true,
+  "finalFilesystemWouldHave116PayloadFilesOnlyIfReviewedSixAliasesAreLaterMaterialized": 116
+}

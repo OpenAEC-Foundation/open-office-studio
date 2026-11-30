@@ -19,7 +19,7 @@ class AdminContracts(unittest.TestCase):
             r[role]['source']=r[role]['source'] or 'd'*40;r[role]['tree']=r[role]['tree'] or 'e'*40
         r['admin'].update(reviewReceiptPath='qa/joint-c2/root-review.json',reviewReceiptSha256='f'*64,filesSha256='f'*64)
         r['cache'].update(reviewApproved=True,derivationReviewed=True,manifestSha256='a'*64)
-        r['cache']['provider']=dict(source='b'*40,tree='c'*40,archivePath='qa/cache/resources.zip',archiveBytes=123,archiveSha256='f'*64,manifestPath='qa/cache/manifest.json',embeddedManifestSha256='e'*64,derivationReceiptPath='qa/cache/eol.json',derivationReceiptSha256='d'*64)
+        r['cache']['provider'].update(source='b'*40,tree='c'*40,archivePath='qa/cache/resources.zip',manifestPath='qa/cache/manifest.json',derivationReceiptPath='qa/cache/eol.json',originReceiptPath='qa/cache/origin.json')
         return r
     def clock(self,r):
         return dict(schema='chord380-absolute-budget-v2',profile='joint20',phaseCapsMs=admin.CAPS,startedAtMs=1000,workStopAtMs=1021000,cleanupStopAtMs=1141000,uploadStopAtMs=1201000,source=r['application']['source'],tree=r['application']['tree'],harnessSource=r['producer']['source'],harnessTree=r['producer']['tree'],runId='123',attempt='1')
@@ -99,7 +99,7 @@ class AdminContracts(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,'complete contract'):admin.counter_request(template,r,clock,(app,producer,consumer))
     def make_provider_bundle(self,root):
         provider=root/'provider';base=provider/'qa/cache';base.mkdir(parents=True)
-        payload={'.local/lettertypen-cache/font.ttf':b'font','.local/woordenboeken-cache/dict':b'dict','.local/spelling-wasm/663989181ec0cd4b/oos_spelling.wasm':b'wasm','.local/spelling-wasm/f3518dadbbf2a045/oos_spelling.wasm':b'wasm'}
+        payload={'.local/lettertypen-cache/font.ttf':b'font','.local/woordenboeken-cache/dict':b'dict','.local/spelling-wasm/663989181ec0cd4b/oos_spelling.wasm':b'wasm'}
         external=dict(schema='joint-c2-prerequisite-cache-v1',files={k:dict(size=len(v),sha256=admin.digest(v)) for k,v in payload.items()})
         (base/'manifest.json').write_text(json.dumps(external));(base/'eol.json').write_text('synthetic reviewed receipt; NOT real EOL/cache acceptance')
         with zipfile.ZipFile(base/'resources.zip','w') as z:
@@ -112,8 +112,8 @@ class AdminContracts(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder);provider,contract=self.make_provider_bundle(root);app=root/'app';app.mkdir()
             result=admin.restore_bundle(provider,app,contract)
-            self.assertFalse(result['aliasCreated']);self.assertFalse(result['cargo']);self.assertEqual(result['payloadCount'],4)
-            self.assertEqual((app/'.local/spelling-wasm/663989181ec0cd4b/oos_spelling.wasm').read_bytes(),(app/'.local/spelling-wasm/f3518dadbbf2a045/oos_spelling.wasm').read_bytes())
+            self.assertFalse(result['aliasCreated']);self.assertFalse(result['cargo']);self.assertEqual(result['payloadCount'],3)
+            self.assertFalse((app/'.local/spelling-wasm/f3518dadbbf2a045').exists())
     def test_provider_unknown_member_blocks_before_app_write(self):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder);provider,contract=self.make_provider_bundle(root);app=root/'app';app.mkdir();path=provider/'qa/cache/resources.zip'
