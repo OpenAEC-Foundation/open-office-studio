@@ -1,0 +1,721 @@
+{
+  "status": "failed",
+  "identity": {
+    "executeNative": true,
+    "focusedCase": "issue388-20261130",
+    "applicationCommit": "55f303a170221ff518917cf0129149d9de842b42",
+    "applicationTree": "229acc7e2df25daa42396ffc53ed12774b18b4b9",
+    "version": "2026.48.2",
+    "developmentBuild": true,
+    "requireSigned": false,
+    "expectedSignatureStatus": "NotSigned",
+    "runId": 46356709477,
+    "producerRunAttempt": 1,
+    "producerJobId": 141642403061,
+    "artifactId": 15350071471,
+    "archiveBytes": 385148390,
+    "archiveSha256": "70cb5545ab239722e2d7418e7c7aa9fb78c57068d561eec9bdd6fc7eea4a6d81",
+    "packageMember": "nsis/Open Office Studio_2026.48.2_x64-setup.exe",
+    "packageBytes": 385047251,
+    "packageSha256": "b5d03bfe1438c08f69a3d9fc72542179ad6a0ecb3fd69321c20427abf7286b3e",
+    "reportArtifactId": 15349343567,
+    "reportArchiveBytes": 524,
+    "reportArchiveSha256": "6cc7928cb2c2bc25e3d23a8a7dc7a6c08624ee3f88767d31941aab98864abf3e",
+    "reportSha256": "bfdc425b78d6da220d52e55e7d666657f87ea20b42084cd3afa80b8170561c6c",
+    "authorization": {
+      "date": "2026-11-30",
+      "scope": "Integration GO for one bounded #388 Windows native run; no automatic retry",
+      "reuseExistingOfficeArtifactOnly": true
+    }
+  },
+  "harnessCommit": "e3f4b1d2510ff89b814526426a200397cc8961e0",
+  "harnessSha256": "18141ddcc4e2ad4056424629c26e9341143a1b296a0b35bd00d02613eb9ccf01",
+  "checks": [
+    {
+      "name": "Exact source/tree/fix ancestry/selected successful Windows attempt/job/archive/report binding"
+    },
+    {
+      "name": "Full official Office ZIP and NSIS hashes; independently extracted x64 payload equals installed PE/version; explicit unsigned status"
+    }
+  ],
+  "errors": [],
+  "cleanup": {
+    "ownedAppsClosed": true,
+    "policyRestored": true,
+    "uninstallerExited": true,
+    "localComputerUseOrRecordingStarted": false,
+    "limit": "Uninstaller exit is recorded; no separate remaining-file inventory is claimed."
+  },
+  "signatureObservations": [
+    {
+      "label": "unsigned Desktop installer",
+      "status": "NotSigned",
+      "timestampThumbprint": null,
+      "signerSubject": null,
+      "timestampSubject": null,
+      "signerThumbprint": null
+    },
+    {
+      "label": "unsigned independent NSIS payload",
+      "timestampThumbprint": null,
+      "signerThumbprint": null,
+      "signerSubject": null,
+      "timestampSubject": null,
+      "status": "NotSigned"
+    },
+    {
+      "label": "unsigned installed application",
+      "signerSubject": null,
+      "status": "NotSigned",
+      "signerThumbprint": null,
+      "timestampThumbprint": null,
+      "timestampSubject": null
+    },
+    {
+      "label": "unsigned installed uninstaller",
+      "timestampSubject": null,
+      "status": "NotSigned",
+      "timestampThumbprint": null,
+      "signerSubject": null,
+      "signerThumbprint": null
+    }
+  ],
+  "platform": "Isolated github-hosted Windows / installed unsigned Desktop NSIS / actual WebView2 pointer and keyboard",
+  "limits": [
+    "Unsigned DEV build only; not signed release acceptance",
+    "Only #388, not broad Writer acceptance"
+  ],
+  "issue388FixAncestorVerified": "83c99f94e46a00955d408e332d992f1ad233ac0d",
+  "producerBinding": {
+    "run": {
+      "id": 46356709477,
+      "head_sha": "55f303a170221ff518917cf0129149d9de842b42",
+      "path": ".github/workflows/desktop.yml",
+      "run_attempt": 1
+    },
+    "job": {
+      "id": 141642403061,
+      "run_id": 46356709477,
+      "workflow_name": "Kantooromgeving controleren en bouwen",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/runs/46356709477",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVRiTGs8AAAAg-ouM9Q",
+      "head_sha": "55f303a170221ff518917cf0129149d9de842b42",
+      "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/jobs/141642403061",
+      "html_url": "https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/46356709477/job/141642403061",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T05:00:05Z",
+      "started_at": "2026-11-30T05:00:07Z",
+      "completed_at": "2026-11-30T05:25:41Z",
+      "name": "desktop (windows-latest)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-30T05:00:07Z",
+          "completed_at": "2026-11-30T05:00:09Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-30T05:00:09Z",
+          "completed_at": "2026-11-30T05:00:18Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-30T05:00:18Z",
+          "completed_at": "2026-11-30T05:00:21Z"
+        },
+        {
+          "name": "Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-30T05:00:21Z",
+          "completed_at": "2026-11-30T05:00:23Z"
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@stable",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-30T05:00:23Z",
+          "completed_at": "2026-11-30T05:00:42Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-30T05:00:42Z",
+          "completed_at": "2026-11-30T05:00:42Z"
+        },
+        {
+          "name": "Linux-bouwafhankelijkheden",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-11-30T05:00:42Z",
+          "completed_at": "2026-11-30T05:00:42Z"
+        },
+        {
+          "name": "Conversieruntime installeren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-11-30T05:00:42Z",
+          "completed_at": "2026-11-30T05:00:42Z"
+        },
+        {
+          "name": "Run pnpm install --frozen-lockfile",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-30T05:00:42Z",
+          "completed_at": "2026-11-30T05:00:47Z"
+        },
+        {
+          "name": "Cache van de vastgepinde kantoorruntime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-11-30T05:00:47Z",
+          "completed_at": "2026-11-30T05:00:52Z"
+        },
+        {
+          "name": "Run node scripts/voorbereiden-kantoorruntime.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-11-30T05:00:52Z",
+          "completed_at": "2026-11-30T05:01:41Z"
+        },
+        {
+          "name": "Lettertypencache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-11-30T05:01:41Z",
+          "completed_at": "2026-11-30T05:01:42Z"
+        },
+        {
+          "name": "Run node scripts/haal-lettertypen.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-11-30T05:01:42Z",
+          "completed_at": "2026-11-30T05:01:42Z"
+        },
+        {
+          "name": "Woordenboekencache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-11-30T05:01:42Z",
+          "completed_at": "2026-11-30T05:01:43Z"
+        },
+        {
+          "name": "Run node scripts/haal-woordenboeken.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-30T05:01:43Z",
+          "completed_at": "2026-11-30T05:01:43Z"
+        },
+        {
+          "name": "Run cargo test --manifest-path src/spelling/rust/Cargo.toml --locked --lib",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-30T05:01:43Z",
+          "completed_at": "2026-11-30T05:01:48Z"
+        },
+        {
+          "name": "Run node scripts/bouw-spelling-wasm.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-30T05:01:48Z",
+          "completed_at": "2026-11-30T05:01:54Z"
+        },
+        {
+          "name": "Run pnpm versie:check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-11-30T05:01:54Z",
+          "completed_at": "2026-11-30T05:01:55Z"
+        },
+        {
+          "name": "Vastgelegde versleutelde proefbestanden ophalen",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-11-30T05:01:55Z",
+          "completed_at": "2026-11-30T05:01:55Z"
+        },
+        {
+          "name": "Run pnpm test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-11-30T05:01:55Z",
+          "completed_at": "2026-11-30T05:05:06Z"
+        },
+        {
+          "name": "Run python -m unittest discover -s tests -v",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-11-30T05:05:06Z",
+          "completed_at": "2026-11-30T05:05:10Z"
+        },
+        {
+          "name": "Run node scripts/test-kantoor-engines.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-11-30T05:05:10Z",
+          "completed_at": "2026-11-30T05:05:10Z"
+        },
+        {
+          "name": "Run pnpm test:opdrachten",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-11-30T05:05:10Z",
+          "completed_at": "2026-11-30T05:05:18Z"
+        },
+        {
+          "name": "Experimenteel IFCX-bewaarvoorstel controleren",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-11-30T05:05:18Z",
+          "completed_at": "2026-11-30T05:05:18Z"
+        },
+        {
+          "name": "Windows-loader voorbereiden",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-11-30T05:05:18Z",
+          "completed_at": "2026-11-30T05:05:57Z"
+        },
+        {
+          "name": "Run pnpm build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-11-30T05:05:57Z",
+          "completed_at": "2026-11-30T05:06:43Z"
+        },
+        {
+          "name": "Chromium voor offline Writer-opslag",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 27,
+          "started_at": "2026-11-30T05:06:43Z",
+          "completed_at": "2026-11-30T05:06:43Z"
+        },
+        {
+          "name": "Writer werkelijk offline bewerken, opslaan en heropenen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 28,
+          "started_at": "2026-11-30T05:06:43Z",
+          "completed_at": "2026-11-30T05:06:43Z"
+        },
+        {
+          "name": "Native document-link path regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-11-30T05:06:43Z",
+          "completed_at": "2026-11-30T05:08:42Z"
+        },
+        {
+          "name": "Vastgelegde MDB-, ACCDB- en Strict-proefbestanden ophalen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 30,
+          "started_at": "2026-11-30T05:08:42Z",
+          "completed_at": "2026-11-30T05:08:42Z"
+        },
+        {
+          "name": "Gebouwde databaseparser controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 31,
+          "started_at": "2026-11-30T05:08:42Z",
+          "completed_at": "2026-11-30T05:08:42Z"
+        },
+        {
+          "name": "Run cargo test --manifest-path src-tauri/Cargo.toml --locked",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-11-30T05:08:42Z",
+          "completed_at": "2026-11-30T05:08:47Z"
+        },
+        {
+          "name": "ODF, oudere formaten en PDF werkelijk converteren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 33,
+          "started_at": "2026-11-30T05:08:47Z",
+          "completed_at": "2026-11-30T05:08:47Z"
+        },
+        {
+          "name": "Geconverteerde inhoud onafhankelijk controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 34,
+          "started_at": "2026-11-30T05:08:47Z",
+          "completed_at": "2026-11-30T05:08:47Z"
+        },
+        {
+          "name": "Linux-pakket bouwen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 35,
+          "started_at": "2026-11-30T05:08:47Z",
+          "completed_at": "2026-11-30T05:08:47Z"
+        },
+        {
+          "name": "Windows-pakket bouwen",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 36,
+          "started_at": "2026-11-30T05:08:47Z",
+          "completed_at": "2026-11-30T05:24:44Z"
+        },
+        {
+          "name": "macOS-pakket bouwen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 37,
+          "started_at": "2026-11-30T05:24:44Z",
+          "completed_at": "2026-11-30T05:24:44Z"
+        },
+        {
+          "name": "Bestandskoppelingen in de gebouwde macOS-app controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 38,
+          "started_at": "2026-11-30T05:24:44Z",
+          "completed_at": "2026-11-30T05:24:44Z"
+        },
+        {
+          "name": "Bestanden native via macOS openen bij starten en in de draaiende app",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 39,
+          "started_at": "2026-11-30T05:24:44Z",
+          "completed_at": "2026-11-30T05:24:44Z"
+        },
+        {
+          "name": "Linux-installers werkelijk uitpakken en controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 40,
+          "started_at": "2026-11-30T05:24:44Z",
+          "completed_at": "2026-11-30T05:24:44Z"
+        },
+        {
+          "name": "Windows-installer werkelijk uitpakken en controleren",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 41,
+          "started_at": "2026-11-30T05:24:44Z",
+          "completed_at": "2026-11-30T05:25:26Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 42,
+          "started_at": "2026-11-30T05:25:26Z",
+          "completed_at": "2026-11-30T05:25:35Z"
+        },
+        {
+          "name": "Pakketrapport bewaren",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 43,
+          "started_at": "2026-11-30T05:25:35Z",
+          "completed_at": "2026-11-30T05:25:36Z"
+        },
+        {
+          "name": "Native Linux Writer edit, save and full application reopen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 44,
+          "started_at": "2026-11-30T05:25:36Z",
+          "completed_at": "2026-11-30T05:25:36Z"
+        },
+        {
+          "name": "Preserve actual native Linux roundtrip proof",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 45,
+          "started_at": "2026-11-30T05:25:36Z",
+          "completed_at": "2026-11-30T05:25:36Z"
+        },
+        {
+          "name": "Post Woordenboekencache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 84,
+          "started_at": "2026-11-30T05:25:36Z",
+          "completed_at": "2026-11-30T05:25:37Z"
+        },
+        {
+          "name": "Post Lettertypencache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 85,
+          "started_at": "2026-11-30T05:25:37Z",
+          "completed_at": "2026-11-30T05:25:37Z"
+        },
+        {
+          "name": "Post Cache van de vastgepinde kantoorruntime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 86,
+          "started_at": "2026-11-30T05:25:37Z",
+          "completed_at": "2026-11-30T05:25:37Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 87,
+          "started_at": "2026-11-30T05:25:37Z",
+          "completed_at": "2026-11-30T05:25:37Z"
+        },
+        {
+          "name": "Post Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 88,
+          "started_at": "2026-11-30T05:25:37Z",
+          "completed_at": "2026-11-30T05:25:37Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 89,
+          "started_at": "2026-11-30T05:25:37Z",
+          "completed_at": "2026-11-30T05:25:37Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 90,
+          "started_at": "2026-11-30T05:25:37Z",
+          "completed_at": "2026-11-30T05:25:39Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 91,
+          "started_at": "2026-11-30T05:25:39Z",
+          "completed_at": "2026-11-30T05:25:39Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/check-runs/141642403061",
+      "labels": [
+        "windows-latest"
+      ],
+      "runner_id": 1000164084,
+      "runner_name": "GitHub Actions 1000164084",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    "packageArtifact": {
+      "id": 15350071471,
+      "node_id": "MDg6QXJ0aWZhY3QxNTM1MDA3MTQ3MQ==",
+      "name": "open-office-studio-Windows",
+      "size_in_bytes": 385148390,
+      "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15350071471",
+      "archive_download_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15350071471/zip",
+      "expired": false,
+      "digest": "sha256:70cb5545ab239722e2d7418e7c7aa9fb78c57068d561eec9bdd6fc7eea4a6d81",
+      "created_at": "2026-11-30T05:25:35Z",
+      "updated_at": "2026-11-30T05:25:35Z",
+      "expires_at": "2027-02-28T05:00:04Z",
+      "workflow_run": {
+        "id": 46356709477,
+        "repository_id": 1427673882,
+        "head_repository_id": 1427673882,
+        "head_branch": "main",
+        "head_sha": "55f303a170221ff518917cf0129149d9de842b42"
+      }
+    },
+    "reportArtifact": {
+      "id": 15349343567,
+      "node_id": "MDg6QXJ0aWZhY3QxNTM0OTM0MzU2Nw==",
+      "name": "pakketcontrole-Windows",
+      "size_in_bytes": 524,
+      "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15349343567",
+      "archive_download_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15349343567/zip",
+      "expired": false,
+      "digest": "sha256:6cc7928cb2c2bc25e3d23a8a7dc7a6c08624ee3f88767d31941aab98864abf3e",
+      "created_at": "2026-11-30T05:25:36Z",
+      "updated_at": "2026-11-30T05:25:36Z",
+      "expires_at": "2027-02-28T05:00:04Z",
+      "workflow_run": {
+        "id": 46356709477,
+        "repository_id": 1427673882,
+        "head_repository_id": 1427673882,
+        "head_branch": "main",
+        "head_sha": "55f303a170221ff518917cf0129149d9de842b42"
+      }
+    },
+    "receipt": {
+      "platform": "windows",
+      "programma": "open-office-studio",
+      "versie": "2026.48.2",
+      "pakketten": [
+        {
+          "naam": "Open Office Studio_2026.48.2_x64-setup.exe",
+          "bytes": 385047251,
+          "sha256": "b5d03bfe1438c08f69a3d9fc72542179ad6a0ecb3fd69321c20427abf7286b3e",
+          "controles": [
+            "NSIS-archief leesbaar",
+            "programma en WebView2-loader x64",
+            "WebView2-bootstrapper aanwezig",
+            "installer- en programma-iconen bytegelijk aan goedgekeurde bron"
+          ]
+        }
+      ],
+      "installatie_en_native_bediening": "niet_gecontroleerd"
+    }
+  },
+  "payloadExecutableSha256": "a3ad9a30e433a4a8a14eae705b27f2665af39759324be951c00b5bc12aa0e6d4",
+  "installedExecutableSha256": "a3ad9a30e433a4a8a14eae705b27f2665af39759324be951c00b5bc12aa0e6d4",
+  "fileVersion": "2026.48.2",
+  "issue388Case": {
+    "plan": {
+      "mode": "issue388-20261130",
+      "issue": 388,
+      "scope": "Only fixed #388 table-cell manual-break replacement, single/bulk, Undo/Redo, exact control structure and save/normalquit/newPID reopen",
+      "requiredFixAncestor": "83c99f94e46a00955d408e332d992f1ad233ac0d",
+      "baseline": [
+        "plain alpha",
+        "bold control",
+        "ASCII token",
+        "hard\u000bline",
+        "left\tright",
+        "split\nparagraph",
+        "keep six",
+        "keep seven",
+        "keep eight"
+      ],
+      "single": [
+        "plain alpha",
+        "bold control",
+        "ASCII token",
+        "hard\tline",
+        "left\tright",
+        "split\nparagraph",
+        "keep six",
+        "keep seven",
+        "keep eight"
+      ],
+      "bulk": [
+        "plain alpha",
+        "bold control",
+        "ASCII token",
+        "hard\tline",
+        "left\tright",
+        "split\nparagraph",
+        "keep six",
+        "keep seven",
+        "keep eight"
+      ],
+      "ariaWhitespaceProjection": true,
+      "reopenQuery": "hard^tline",
+      "reopenCount": 1,
+      "sourcePinStatus": "Integration approved exact55f303 Desktop Windows attempt1; unsigned DEV acceptance only",
+      "sourceCommit": "55f303a170221ff518917cf0129149d9de842b42",
+      "sourceTree": "229acc7e2df25daa42396ffc53ed12774b18b4b9"
+    },
+    "steps": [],
+    "fixtureSha256": "74184a314dc97ba2fdc025c5789391f5a44fd68a39a1a3ef26f712ba230c9bd7",
+    "screenshots": [],
+    "lastRawAccessibleCells": [
+      "plain alpha",
+      "bold control",
+      "ASCII token",
+      "hardline",
+      "leftright",
+      "splitparagraph",
+      "keep six",
+      "keep seven",
+      "keep eight"
+    ]
+  },
+  "error": "Error: Real native CtrlS must persist exact DOCX cell text\n    at waitFor (file:///D:/a/open-office-studio/open-office-studio/scripts/windows-issue388-native-20261130.mjs:59:9)\n    at async save (file:///D:/a/open-office-studio/open-office-studio/scripts/windows-find-replace-case-20261124.mjs:67:19)\n    at async testNativeFindReplace (file:///D:/a/open-office-studio/open-office-studio/scripts/windows-find-replace-case-20261124.mjs:88:86)\n    at async testIssue388 (file:///D:/a/open-office-studio/open-office-studio/scripts/windows-issue388-case-20261130.mjs:21:3)\n    at async file:///D:/a/open-office-studio/open-office-studio/scripts/windows-issue388-native-20261130.mjs:180:3",
+  "failureState": {
+    "title": "Issue388 native.docx • — Open Office Studio (Text)",
+    "active": "<input spellcheck=\"false\" type=\"text\" value=\"Issue388 native\">",
+    "dialogs": [
+      "Save asFile name.docxOffice runtime: LibreOffice 26.8.2.2 9dea406ab7695df6325b11b0e19fdca8db4b7276 (included with the app, safe profile: macros off)FormatNative formatWord document .docxeditablein the appIFCX Office .ifcxEditable Office source stored in an IFCX file; password protection encrypts the embedded source.in the appOpenDocumentOpenDocument Text .odteditable; formatting may differvia office runtimeOpenDocument Text (flat XML) .fodteditable; formatting may differvia office runtimeOlder Office formatsWord 97–2003 document .doceditable; formatting may differvia office runtimeTemplatesWord template .dotxeditable; formatting may differin the appWord 97–2003 template .doteditable; formatting may differvia office runtimeOpenDocument Text template .otteditable; formatting may differvia office runtimeWeb and textRich Text Format .rtfeditable; formatting may differvia office runtimePlain text (UTF-8) .txttext only; formatting, tables and images are lostvia office runtimeWeb page (HTML) .htmlformatting may differ; images embeddedvia office runtimeXHTML web page .xhtmlformatting may differvia office runtimeEPUB e-book .epubread-only; page layout is lostvia office runtimeMarkdown .mdtext and structure; page layout, images and revisions are lostin the appPDF and imagePDF document .pdflooks as in the print preview; text searchablein the appPNG image (first page) .pngview only; first page onlyvia office runtimeProtect with a password to openThis is not write or sheet protection: without the tick the file is saved unencrypted.Cancel Save"
+    ]
+  },
+  "processes": [
+    {
+      "pid": 6260,
+      "executable": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-388-native\\installed\\open-office-studio.exe",
+      "stdout": "",
+      "stderr": "",
+      "appIdentifier": "org.openaec.office-studio",
+      "runtimeStatus": {
+        "bron": "meegeleverd",
+        "gekozen": null,
+        "gevonden": true,
+        "pad": "\\\\?\\D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-388-native\\installed\\kantoorruntime\\program\\soffice.com",
+        "profiel": "veilig",
+        "versie": "LibreOffice 26.8.2.2 9dea406ab7695df6325b11b0e19fdca8db4b7276"
+      },
+      "exit": {
+        "code": 0,
+        "signal": null
+      }
+    },
+    {
+      "pid": 7536,
+      "executable": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-388-native\\installed\\open-office-studio.exe",
+      "stdout": "",
+      "stderr": "",
+      "appIdentifier": "org.openaec.office-studio",
+      "runtimeStatus": {
+        "bron": "meegeleverd",
+        "gekozen": null,
+        "gevonden": true,
+        "pad": "\\\\?\\D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-388-native\\installed\\kantoorruntime\\program\\soffice.com",
+        "profiel": "veilig",
+        "versie": "LibreOffice 26.8.2.2 9dea406ab7695df6325b11b0e19fdca8db4b7276"
+      },
+      "forcedCleanup": true,
+      "exit": {
+        "code": null,
+        "signal": "SIGTERM"
+      }
+    }
+  ]
+}
