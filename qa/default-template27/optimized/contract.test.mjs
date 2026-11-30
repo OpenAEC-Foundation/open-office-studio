@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile,mkdtemp,mkdir,writeFile,symlink,rm} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {validateRequest,inspectOutput,below} from './contract.mjs';
+import {validateRequest,inspectOutput,below,assertOutputParents} from './contract.mjs';
 const closed=JSON.parse(await readFile(new URL('./request.disabled.json',import.meta.url)));
 const now=Date.parse('2026-11-30T11:00:00Z');
 function request(){
@@ -47,5 +47,14 @@ test('own inventory rejects symlink/junction rather than following it',async t=>
   try{await writeFile(join(root,'index.html'),'synthetic');await mkdir(join(root,'target'));
     try{await symlink(join(root,'target'),join(root,'linked'),process.platform==='win32'?'junction':'dir');}catch(error){if(['EPERM','EACCES','ENOTSUP'].includes(error.code)){t.skip('Host did not permit own symlink/junction creation');return;}throw error;}
     await assert.rejects(inspectOutput(root),/symlink/);
+  }finally{assert(below(resolve('.local'),root),'Own temporary cleanup must remain inside QA .local');await rm(root,{recursive:true});}
+});
+test('fresh QA output permits absent .local but rejects ancestor links',async t=>{
+  await mkdir('.local',{recursive:true});const root=await mkdtemp(resolve('.local/default27-output-'));
+  try{
+    await assertOutputParents(root,join(root,'.local','fresh'));
+    await mkdir(join(root,'other'));
+    try{await symlink(join(root,'other'),join(root,'.local'),process.platform==='win32'?'junction':'dir');}catch(error){if(['EPERM','EACCES','ENOTSUP'].includes(error.code)){t.skip('Host did not permit own symlink/junction creation');return;}throw error;}
+    await assert.rejects(assertOutputParents(root,join(root,'.local','fresh')),/symlink/);
   }finally{assert(below(resolve('.local'),root),'Own temporary cleanup must remain inside QA .local');await rm(root,{recursive:true});}
 });

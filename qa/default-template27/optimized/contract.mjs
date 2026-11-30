@@ -13,6 +13,18 @@ const sha = value => typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
 const commit = value => typeof value==='string'&&/^[a-f0-9]{40}$/.test(value);
 const git = (root,...args) => execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();
 
+export async function assertOutputParents(qaRoot,target){
+  assert(below(resolve(qaRoot,'.local'),target),'Output must be inside own QA .local');
+  let current=qaRoot;
+  for(const part of relative(qaRoot,target).split(sep)){
+    current=join(current,part);
+    let stat;
+    try{stat=await lstat(current);}catch(error){if(error.code==='ENOENT')return;throw error;}
+    assert(!stat.isSymbolicLink(),'Output ancestor must not be a symlink/junction');
+    assert(stat.isDirectory(),'Output ancestor must be a directory');
+  }
+}
+
 /** Runs before importing a verifier, starting HTTP, or importing Playwright. */
 export function validateRequest(r,now=Date.now()){
   assert.equal(r?.schema,SCHEMA,'Unknown request schema');

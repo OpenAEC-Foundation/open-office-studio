@@ -3,16 +3,12 @@ import {createServer} from 'node:http';
 import {readFile,mkdir,writeFile,lstat,realpath} from 'node:fs/promises';
 import {resolve,join,dirname,relative} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
-import {validateRequest,verifyInputs,inspectOutput,sha256,below} from './contract.mjs';
+import {validateRequest,verifyInputs,inspectOutput,sha256,assertOutputParents} from './contract.mjs';
 
 const qaRoot=resolve(dirname(fileURLToPath(import.meta.url)),'../../..');
 const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript','.mjs':'application/javascript','.json':'application/json','.css':'text/css','.wasm':'application/wasm','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2','.ttf':'font/ttf','.otf':'font/otf'};
 async function safeOutput(target){
-  let ancestor=dirname(target);
-  while(true){
-    try{const actual=await realpath(ancestor);assert(below(qaRoot,actual),'QA output ancestor escapes QAroot');break;}
-    catch(error){if(error.code!=='ENOENT')throw error;const next=dirname(ancestor);assert(next!==ancestor);ancestor=next;}
-  }
+  await assertOutputParents(qaRoot,target);
   await mkdir(target,{recursive:true});
 }
 async function staticServer(bound,report,live){
