@@ -60,13 +60,15 @@ custom document or source-engine mutation. Actual keyboard types FN_BODY_C2.
 Oracle negatives reject wrong/duplicate ID, missing reference style/superscript,
 wrong relationship, changed note text, extra tab/field, same-text moved reference
 and leaked style. The synthetic positive only validates the checker; it is not
-a product result. Source/read-only Node checks15 PASS; two additional Vitest
+a product result. Source/read-only Node checks17 PASS; two additional Vitest
 checks use the actual C2 `voegNootIn` package helper (noten.ts and ooxml.ts
 Git-source qualified), accepting its real output and rejecting the formerly
 confused package-namespace Type URI. Relationship XML namespace is
 `.../package/2006/relationships`; footnote Type is separately
 `.../officeDocument/2006/relationships/footnotes` from C2 WREL.footnotes.
-Original801 QA-oracle rejection is retained in history; it never ran an app.
+Original801 QA-oracle rejection is retained verbatim in review-801-blocked.json;
+it never ran an app. Both body and internal marker runs must contain no ordinary
+text; two same-text merged-run negatives reject the second review counterexample.
 No functional result yet.
 
 ## Execution boundaries

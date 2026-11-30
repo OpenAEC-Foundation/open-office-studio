@@ -51,7 +51,7 @@
   "sharedReviewedConsumer": "06ae040fb6e788b915da936900c2394c21675782",
   "scope": "New footnote insertion plus subsequent ordinary body-edit history/download/freshcontext-reimport only; deliberate insertion-reload history reset preserved",
   "checks": {
-    "oracleAndDisabledGuardsPassed": 15,
+    "oracleAndDisabledGuardsPassed": 17,
     "failed": 0,
     "sourceAndReceiptReadOnly": true,
     "appBrowserServerStarted": false,
@@ -72,7 +72,7 @@
     "qa/footnote-c2-production/runner.mjs": "f0b4c805c963c1ca2645a9b8823228d803700dc96e22f35178c0693f29ebda18",
     "qa/footnote-c2-production/supervisor.mjs": "e522d27b460a80ec142ef9c155ce86eb6843a1413a3fee42f6e5fd03fc6d2023",
     "qa/footnote-c2-production/cases.mjs": "b10a3c3522e2bee633ce9b6e39363dce37ab4e916f88b9db05d5d61d918acbaa",
-    "qa/footnote-c2-production/oracle.mjs": "17c73a87cc9f14a280c1f2a72babf244e3573ce65e6375b3b5c481d30fa7c241"
+    "qa/footnote-c2-production/oracle.mjs": "d7d7cf6e2154e85cf633c22df180f59b59a6305868852080275e69b35aa5bc83"
   },
   "pending": [
     "Independent root code/criteria/deadline review",
@@ -86,6 +86,9 @@
   "rejectedPreparation": {
     "source": "801ade9de020b276ccde12ac69c8ea7f33924d39",
     "reason": "QA confused package relationship XML namespace with officeDocument footnote Type URI; no application execution",
-    "correctedBy": "Separate namespace/Type; actual exact-C2 package-helper positive and corrupt-Type rejection"
+    "correctedBy": "Separate namespace/Type; actual exact-C2 package-helper positive and corrupt-Type rejection",
+    "secondReason": "Oracle allowed ordinary text merged in the styled reference run",
+    "markerRunCorrection": "Both marker runs must contain no ordinary text; two same-text merged-run rejects",
+    "independentOriginalReceiptSha256": "4d1553f1fb4eec3c86d7c8412c773872eb419e0eccadee14fae5bac96feb8310"
   }
 }

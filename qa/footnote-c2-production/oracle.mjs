@@ -28,7 +28,7 @@ export function assertFootnote(bytes,{body,note=false}){
   const n=notes.find(n=>value(n,'id')==='1');assert.equal(text(n),' FN_NOTE_C2');assert.equal(nodes(n,'p').length,1);
   runControls(n,'footnoteRef');
   assert.equal(value(nodes(n,'pStyle')[0],'val'),'FootnoteText');assert.equal(nodes(n,'footnoteRef').length,1);
-  function referenceStyle(run){assert(run);assert.equal(value(nodes(run,'rStyle')[0],'val'),'FootnoteReference');assert.equal(value(nodes(run,'vertAlign')[0],'val'),'superscript');}
+  function referenceStyle(run){assert(run);assert.equal(nodes(run,'t').length,0,'Marker run must not contain ordinary text');assert.equal(value(nodes(run,'rStyle')[0],'val'),'FootnoteReference');assert.equal(value(nodes(run,'vertAlign')[0],'val'),'superscript');}
   referenceStyle(refs[0].parentNode);referenceStyle(nodes(n,'footnoteRef')[0].parentNode);
   let offset=0,refOffset;for(const node of nodes(b,'p')[0].childNodes){if(node.nodeType!==1)continue;for(const child of node.childNodes){if(child.nodeType!==1)continue;if(child.localName==='t'&&child.namespaceURI===W)offset+=child.textContent.length;if(child.localName==='footnoteReference'&&child.namespaceURI===W)refOffset=offset;}}
   assert.equal(refOffset,body.length,'Footnote at exact end of body text');
