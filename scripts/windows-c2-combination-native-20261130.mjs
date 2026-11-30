@@ -86,7 +86,7 @@ async function captureOwnership(pid) {
 
 async function startApplication(exe, port, path = documentPath, tableBaseline = false, arm = "owner-observed") {
   assert(["fast","owner-observed"].includes(arm));
-  assert(processes.length<8,"At most eight own processes");
+  assert(processes.length<16,"At most sixteen own process lifetimes");
   interactionBudget?.check();
   // A real visible native window is intentional on this disposable test host.
   app = spawn(exe, [path], { env, cwd: dirname(exe), stdio: ["ignore", "pipe", "pipe"] });
@@ -131,7 +131,7 @@ async function startApplication(exe, port, path = documentPath, tableBaseline = 
   run.feedbackRequests=await installNoFeedbackSendGuard(page.context(),()=>{report.errors.push('Feedback network attempt blocked: NO SEND test');});run.feedbackGuardReady=true;
   await page.waitForFunction(() => typeof window.__TAURI_INTERNALS__?.invoke === "function");
   assert.equal(await page.evaluate(() => Boolean(window.__writerApis || window.__writerWarmup)), false, "No compiled diagnostic editor bridge");
-  await page.waitForFunction(table => document.fonts.status === "loaded" && Boolean(document.querySelector(table==='pptx'?'[data-testid=pptx-slide-canvas]':'.canvas-page canvas')) && (table!==true || [...document.querySelectorAll('[role="table"]')].some(e => !e.closest("[hidden],[inert]") && e.getAttribute("aria-colcount") === "3")), tableBaseline);
+  await page.waitForFunction(table => document.fonts.status === "loaded" && Boolean(document.querySelector(table==='pptx'?'[data-testid=pptx-slide-canvas]':table==='xlsx'?'[data-testid=xlsx-formula-input]':'.canvas-page canvas')) && (table!==true || [...document.querySelectorAll('[role="table"]')].some(e => !e.closest("[hidden],[inert]") && e.getAttribute("aria-colcount") === "3")), tableBaseline);
   await page.waitForFunction(() => { const b = document.querySelector(".office-snelknop:has(.lucide-save-all)"); return b && !b.disabled; });
   run.appIdentifier = await page.evaluate(() => window.__TAURI_INTERNALS__.invoke("plugin:app|identifier"));
   assert.equal(run.appIdentifier, "org.openaec.office-studio");
@@ -237,8 +237,8 @@ try {
   execFileSync('pwsh',['-NoProfile','-File','scripts/windows-c2-combination-webview2-20261130.ps1','-Phase','Enable','-StateFile',policy,'-Port',String(port)],{env,windowsHide:true,stdio:'inherit',timeout:prepTimeout(15000)});
   assert(Date.now()+11*60000<=nativeDeadline,'Reserve full interaction plus cleanup before opening app');
   async function observeFile(path){const a=await stat(path);const windows=JSON.parse(ps(`$f=Get-Item -LiteralPath '${path.replaceAll("'", "''")}';@{attributes=$f.Attributes.ToString();readonly=$f.IsReadOnly}|ConvertTo-Json -Compress`));return{at:Date.now(),bytes:a.size,mtimeMs:a.mtimeMs,birthtimeMs:a.birthtimeMs,windowsAttributes:windows.attributes,windowsReadonly:windows.readonly};}
-  const result=await testCombination({out,exe,port,getSaveObserver:()=>currentSaveObserver,observeFile,startApplication,closeApplication,getPage:()=>page,waitFor,report,captureOwnership,profileBinding:{APPDATA:env.APPDATA,LOCALAPPDATA:env.LOCALAPPDATA,webview:env.WEBVIEW2_USER_DATA_FOLDER},setInteractionBudget:b=>{interactionBudget=b;},abortInteraction,assertFeedbackGuard:()=>assertFeedbackGuardReady(page.context(),processes.at(-1).record.feedbackRequests)});
-  assert.deepEqual(report.errors,[]);assert(processes.length<=8);assert(processes.every(p=>p.record.feedbackRequests.length===0),'No feedback network attempt is allowed');
+  const result=await testCombination({out,exe,port,getSaveObserver:()=>currentSaveObserver,observeFile,completeInitialNativeSave:(target,expectedName)=>{interactionBudget.check();const log=join(out,expectedName+'.native-dialog.json');execFileSync('powershell.exe',['-NoProfile','-NonInteractive','-File','scripts/windows-c2-new-save-dialog-20261130.ps1','-Mode','NEW_UNSAVED_INITIAL_SAVEAS','-OwnedPid',String(app.pid),'-ExpectedExe',exe,'-Target',target,'-ExpectedName',expectedName,'-DeadlineMs',String(interactionBudget.expiresAt),'-ReportPath',log],{env,windowsHide:true,timeout:interactionBudget.timeout(20000),stdio:'inherit'});interactionBudget.check();},startApplication,closeApplication,getPage:()=>page,waitFor,report,captureOwnership,profileBinding:{APPDATA:env.APPDATA,LOCALAPPDATA:env.LOCALAPPDATA,webview:env.WEBVIEW2_USER_DATA_FOLDER},setInteractionBudget:b=>{interactionBudget=b;},abortInteraction,assertFeedbackGuard:()=>assertFeedbackGuardReady(page.context(),processes.at(-1).record.feedbackRequests)});
+  assert.deepEqual(report.errors,[]);assert(processes.length<=16);assert(processes.every(p=>p.record.feedbackRequests.length===0),'No feedback network attempt is allowed');
   for(const p of processes){assert.equal(p.record.exit.code,0);assert(!p.record.forcedCleanup);}
   report.status=result.status;
 } catch(error) {

@@ -1,5 +1,5 @@
 {
-  "status": "REVIEWABLE_PLAN_ONLY_NOT_WIRED_OR_EXECUTABLE",
+  "status": "IMPLEMENTED_DISABLED_PENDING_INDEPENDENT_REVIEW_AND_PACKAGE",
   "candidate": "fe4796f778524115e3769fcb88059b0588684d52",
   "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
   "version": "2026.48.2",
@@ -21,24 +21,25 @@
       "src/sjablonen/standaard.ts",
       "src/i18n/locales/en/defaultTemplates.json"
     ],
-    "fixtures": "Three module-specific ASCII synthetic documents A plus independently generated B snapshots, frozen before execution; exact input hashes still pending.",
+    "fixtures": "template-fixtures.json: six frozen independent DOCX/PPTX/XLSX A/B target maps",
     "steps": [
-      "Open Settings Default templates through actual visible UI in own persistent profile. Use real filechooser upload via Choose file for Writer/Spreadsheet/Presentation, never call bewaarStandaard or inject IDB.",
+      "Open actual Start gallery Default templates in own persistent profile; real filechooser upload via Choose file for Text/Spreadsheet/Presentation. No bewaarStandaard call or direct IDB mutation.",
       "Freeze chosen source file A hash; select it as default and await local-copy saved status. Replace only the own external fixture file with distinct B bytes after the UI snapshot is committed.",
       "Use actual New document / New spreadsheet / New presentation. Verify rendered A content; choose explicit first SaveAs because this is a new unsaved document, not an existing workingfile. Save to a distinct owned output path through normal dialog.",
       "Independently verify saved main OOXML contains A, not B. Source fixture remains B with exact precomputed hash; original A bytes retained.",
       "Real edit, Undo/Redo, existing-file CtrlS must use terminal-first strict save path with no SaveAs. Normal fullquit/newPID reopen verifies persisted content/profile default.",
-      "Clear each module default through actual Clear default button; verify built-in default without leaking module selections."
+      "After normal restart,check persisted default name,create another actual New and native-save exact A again; external source remains B. Clear each default and verify built-in label."
     ],
     "contractModes": {
       "newUnsavedTemplate": "Expected first SaveAs explicitly allowed and recorded as NEW_UNSAVED_INITIAL_SAVEAS; choose new own output only.",
       "existingWorkingfile": "Any SaveAs/readonly/error remains FAIL. Never autofill this dialog, retry or fall back to toolbar Save."
     },
     "remainingBeforeActivation": [
-      "Freeze3A/3B fixtures and independent XML oracles",
-      "Implement/review template UI/saveas controller and exact native chooser focus",
-      "Wire bounded processcount and preserve same absolute10min interaction budget"
-    ]
+      "Independent review of code/fixtures/native UI helper",
+      "Actual C2 Windows package/source/job/artifact/hash binding",
+      "Fresh explicit allocation and request"
+    ],
+    "implementation": "testExtensions: actual Start gallery chooser uploads sourceA, only own external source changes toB, real New/firstnativeSaveAs + edit/Undo/Redo/normalclose/newPID; persisted-defaultNew serializesA again afterrestart, clear default; no IDB/engine setter."
   },
   "chord380": {
     "sourcePath": "qa/sxc-chord-render/fixtures/calcshapes-converted.xlsx",
@@ -56,9 +57,9 @@
       "Normal titlebar close/full process exit then newPID reopen; verify marker/formula42/C13 and chord UI retained, independent saved XML/objectpart audit."
     ],
     "remainingBeforeActivation": [
-      "Implement/review own native cell focus/edit driver and independent XLSX parser",
-      "Wire Spreadsheet readiness selector into host launcher; current core uses only Writer/Presentation selectors"
-    ]
+      "Independent review and same C2 package/allocation"
+    ],
+    "implementation": "Native module readiness, real namebox/formula keyboard editing, actual grid-focus Undo/Redo, exact SVG endpoints/chord and objectparts, strict save/normalquit/newPID."
   },
   "budget": {
     "jobMinutes": 25,
@@ -68,7 +69,7 @@
     "uploadReserveMinutes": 2,
     "baselineStart": "First workflow step before checkout/dependencies; no reset at each case",
     "sharedCap": "Extension cases must fit the SAME10min interaction budget; no per-module reset, no successor host or auto retry.",
-    "processEstimate": "Core6 + template6 + chord2 =14 max normal processes after reviewed wiring; current core driver cap8 intentionally unchanged until extension code review."
+    "processEstimate": "Core6 + templates6 + chord2 =14 planned normal process lifetimes, hard maximum16; no PID reuse or reset of shared10min budget."
   },
   "readyForHost": false
 }
