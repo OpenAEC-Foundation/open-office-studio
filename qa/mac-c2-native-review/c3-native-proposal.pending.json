@@ -1,0 +1,88 @@
+{
+  "status": "DISABLED_PENDING_ACTUAL_C3_PACKAGE_AND_FINAL_INDEPENDENT_REVIEW",
+  "authorities": {
+    "approved": false,
+    "allowHost": false,
+    "allowDownload": false,
+    "allowNative": false,
+    "allowBuild": false,
+    "allowMain": false,
+    "allowPublish": false,
+    "allowRetry": false
+  },
+  "nonce": null,
+  "issuedUTC": null,
+  "expiresUTC": null,
+  "app": {
+    "commit": "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280",
+    "tree": "10d9689f84d53f30118a1a5f06a8dd086a5d9854",
+    "version": "2026.48.2"
+  },
+  "producer": {
+    "run": 46420878522,
+    "attempt": 1,
+    "job": 141855423378,
+    "officeArtifact": null,
+    "officeZipSha256": null,
+    "exactDmgMember": null,
+    "dmgSha256": null,
+    "reportArtifact": null,
+    "reportZipSha256": null,
+    "producerIdentityWitnessSha256": null
+  },
+  "consumer": {
+    "transportReviewedCommit": "0a4cbc3c8832133ae89663b3cb6b1c4196f2897e",
+    "finalCommit": null,
+    "finalTree": null,
+    "finalManifestSha256": null,
+    "finalWorkflowSha256": null,
+    "finalReviewSha256": null,
+    "decoderReviewedCommit": "fb38ee3c5a2576b9569cddb3d53a0b0f51406b3b",
+    "decoderOnlyReviewSha256": "001290ae686f84c930a702b381610c57a544f301dbc3cd984024d27ca747ae39"
+  },
+  "proposedAllocation": {
+    "hostCount": 1,
+    "platform": "fresh ARM64 macOS CI host",
+    "totalMinutes": 20,
+    "workMinutes": 15,
+    "cleanupUploadReserveMinutes": 5,
+    "dispatcher": "integration chat only, after new explicit human GO",
+    "automaticRetry": false
+  },
+  "preInputHardGates": [
+    "Revalidate exact producer run/attempt/job/source/tree and own successful upload gates; authenticate original Office ZIP and exact unique DMG member before emission.",
+    "Retain actual inner DMG SHA before attach; exact unknown digest remains NULL until truly read. Never borrow C2 identity.",
+    "Validate all three authenticated original report members including raw C3 identity witness and before/after full app-root path/mode/link/file/MachO/Info hashes.",
+    "Actual Swift compilation and setup-python3.12 role/denied synthetic transport preflight must pass before package download. Inner planner budget stays5.0sec.",
+    "Normal LaunchServices as-is, actual capability/focus/visible OCR/body/own fresh profile checks; no grant, resign, xattr change, debugger, Tauri stub or direct app executable."
+  ],
+  "cases": [
+    {
+      "issue": "398",
+      "module": "Writer",
+      "criteria": "Ordinary Backspace and Option-Backspace with real body focus, exact text/UndoRedo/DOCX/CmdS, normal CmdQ and new PID visible cold reopen."
+    },
+    {
+      "issue": "399",
+      "module": "Presentation",
+      "criteria": "Visible body focus and ordinary/Option-Backspace, UndoRedo, exact title/subtitle PPTX/CmdS, normal CmdQ and new PID visible cold reopen."
+    },
+    {
+      "issue": "397",
+      "module": "Feedback",
+      "criteria": "Real native UI title focus; synthetic text/deletion; empty submit-disabled observation; cancel, no live submit/send."
+    }
+  ],
+  "openCoverage": [
+    "27 module-template paths",
+    "380 spreadsheet modern chord",
+    "401 bookmark insertion paths"
+  ],
+  "historicalEvidence": {
+    "originalMacSave45355259350": "FAIL preserved; cause OPEN. This proposal is C3 functional QA, not a causal OFF/ON trial.",
+    "C2Signature": "FAIL preserved; no valid-ad-hoc or signed-release claim.",
+    "C2Planner46419683198": "FAIL preserved, forced cleanup is not normal lifecycle acceptance."
+  },
+  "failurePolicy": "Fail closed; preserve original failure and only own cleanup; no automatic fix or retry. New findings registered separately after duplicate/claim coordination.",
+  "completion": "Preserve raw evidence/index/hash provenance; full identity/quarantine postcheck, normal own CmdQ/PID exit and own group/profile/mount cleanup. Build success alone is no native PASS."
+}

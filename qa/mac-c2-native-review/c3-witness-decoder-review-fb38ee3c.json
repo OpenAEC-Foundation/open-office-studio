@@ -1,0 +1,272 @@
+{
+  "kind": "Independent C3 producer witness decoder/source-schema preparation review",
+  "recordedUTC": "2026-11-30T13:19:34.830092+00:00",
+  "reviewer": "/root/independent_save_observer_review",
+  "candidateCommit": "fb38ee3c5a2576b9569cddb3d53a0b0f51406b3b",
+  "candidateTree": "f5d0043f4ade8aebb92f92ef76179831b6033cc5",
+  "parent": "3d250e1875f2efdc50ceb8fa265af501ccc4ea71",
+  "verdict": "PASS_DECODER_SOURCE_SCHEMA_AND_7_PURE_TESTS_ONLY; UNWIRED_NULL_PACKAGE_NO_EXECUTION",
+  "blockingFindings": [],
+  "originalFindingReceipt": {
+    "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-mac-c1-input-20261130-6f92\\.local\\independent-c3-package-review\\review-prep-3d250e18.json",
+    "sha256": "f224352b7ad17a05fd3abe884ddeb67b5460f0704f7c519109e352d59c6fac05",
+    "preserved": true,
+    "locationNote": "Original schema-version finding approximate line51: exact original guard is line52. Info inventory guard is line70."
+  },
+  "findingDispositions": [
+    {
+      "priority": 2,
+      "path": "qa/mac-c2-native/producer_witness.py",
+      "originalLine": 70,
+      "status": "CLOSED_ON_FB38",
+      "finding": "Incorrect Info inventory byte count accepted with correctly rehashed synthetic envelope.",
+      "closure": "Info row must be regular file; strict integer report bytes, inventory count and decoded raw length all equal; raw hash also joins. Original repinned counterexample now rejects."
+    },
+    {
+      "priority": 3,
+      "path": "qa/mac-c2-native/producer_witness.py",
+      "originalLine": 52,
+      "status": "CLOSED_ON_FB38",
+      "finding": "Boolean true accepted as schemaVersion1.",
+      "closure": "Exact type(value.schemaVersion) is int and supported value1 required; original boolean counterexample now rejects."
+    }
+  ],
+  "filesManifestSha256": "76c99425a6f1e7f0bdc317564338e07227802fe942df2e4ba8ecb4f77adb2785",
+  "workflowSha256": "c9a17efb97358fb3ac4cd6b58364235ec62372078fb4767c6cc667bf7d598419",
+  "canonicalGitFiles": [
+    {
+      "path": ".github/workflows/release.yml",
+      "bytes": 3297,
+      "sha256": "c9a17efb97358fb3ac4cd6b58364235ec62372078fb4767c6cc667bf7d598419",
+      "gitBlob": "33638a745eb72627d5b930d4dea8c4134c1bd29c"
+    },
+    {
+      "path": "qa/mac-c2-native/.gitattributes",
+      "bytes": 97,
+      "sha256": "ef0b8e2cb6d42124f5eb9e8ba91243c45a0184f94c5dcb5c682b41077d9dbc31",
+      "gitBlob": "209551a915868a01600cc9afa1b8cc2ffeaba7c4"
+    },
+    {
+      "path": "qa/mac-c2-native/ci_qualification.py",
+      "bytes": 3341,
+      "sha256": "191651e21be1293e5412aa4b3e15cb9fd5aa96388299155178821b23b5e71ef9",
+      "gitBlob": "dd57290efcf16ea80aaf23677d8af75c0f53a096"
+    },
+    {
+      "path": "qa/mac-c2-native/cleanup.py",
+      "bytes": 6388,
+      "sha256": "d4304a01b5fb46313b3d96fbe54bb27b8c62e63ddaf8cee3532d04a8f6832ddb",
+      "gitBlob": "f965633a7f74475ff21040da91343d936e01e155"
+    },
+    {
+      "path": "qa/mac-c2-native/commands.py",
+      "bytes": 5283,
+      "sha256": "58c817bf6fbae8f49b5e13f54990fabc8fcd0db1b218fc432bc297a466a660b7",
+      "gitBlob": "f67b90d609ed163e7dceb0c5a72ec0c4b7e91a3b"
+    },
+    {
+      "path": "qa/mac-c2-native/contract.py",
+      "bytes": 10444,
+      "sha256": "88920b207b045069cdfb428d2c895f8b5b485ce2f8df49804e33ad3be0a2dea8",
+      "gitBlob": "7b0968f65c231fb9357265a26a4d670e9677e4ea"
+    },
+    {
+      "path": "qa/mac-c2-native/darwin_xattr.py",
+      "bytes": 4183,
+      "sha256": "0082b3d59b5bcc2c3c2f6405237a3940e8e9a264d5d38dd06fe0f0cc1960b56e",
+      "gitBlob": "390f8b42917d98e90f7ffbfa25c648ace23a8602"
+    },
+    {
+      "path": "qa/mac-c2-native/fixtures/bookmarks401.docx",
+      "bytes": 36839,
+      "sha256": "b738970e9a07f801dfac273640a01e6d01840f8a69f65dfdf5a64baec226272d",
+      "gitBlob": "45dae014c89d388cd0ecb55ff3217bbef4b4de0d"
+    },
+    {
+      "path": "qa/mac-c2-native/fixtures/signature-failure-46411130489.json",
+      "bytes": 1677,
+      "sha256": "141b586f501d462969fa5b21664482109fbb685ae35ffa109c96285d4ab0a3b1",
+      "gitBlob": "6867f8761c4359d2a04a1753f19921496de7cd14"
+    },
+    {
+      "path": "qa/mac-c2-native/gate.py",
+      "bytes": 2135,
+      "sha256": "a8b58c96b94625ebfd4d5cdef9581551cccbe62ec25247908b6c2814e74099d6",
+      "gitBlob": "e30053915330d8eee530b11ec3cd42737583c12b"
+    },
+    {
+      "path": "qa/mac-c2-native/input/NativeInput.swift",
+      "bytes": 31354,
+      "sha256": "a7752e585920bbb9da21cd52069969179f696ef385463a77765a71269d1d7e07",
+      "gitBlob": "e85e570c758e0f570bb7d031d04388cebefa3f88"
+    },
+    {
+      "path": "qa/mac-c2-native/input/PlannerTransport.swift",
+      "bytes": 7477,
+      "sha256": "9ef6645948f1b669b05d63def0204dc7c3b52f73e1ce6b67a800d668022cabf6",
+      "gitBlob": "07ec91787e7fc368a4fe6340324be34e57420cb5"
+    },
+    {
+      "path": "qa/mac-c2-native/input/policy.py",
+      "bytes": 11192,
+      "sha256": "e5150ba9688c079aede8f9244bb62886807483ea4be05d9da7f15f4b2a72d89e",
+      "gitBlob": "188ec38f5ebbddc0b7b0f28fa610d4c4e28c342e"
+    },
+    {
+      "path": "qa/mac-c2-native/input/test_policy.py",
+      "bytes": 12898,
+      "sha256": "c0545a1105487bee94cc22313724adbd3494d8e4a4039c477d02064acac0ef06",
+      "gitBlob": "2dfca75eeb7769eec2f64e042df8c24fe9b92b9f"
+    },
+    {
+      "path": "qa/mac-c2-native/main.swift",
+      "bytes": 9870,
+      "sha256": "91939d8925f9c991762463b26047c5840cdefec8246120e3c543a8b8b9b0359f",
+      "gitBlob": "24c7a1174ef765da0a6680ef924794ba9f1fb362"
+    },
+    {
+      "path": "qa/mac-c2-native/native.py",
+      "bytes": 21702,
+      "sha256": "6d882401060bb5ec3b18aaf5f81b0215198aff5f09c192491286da86fcaf2bdf",
+      "gitBlob": "a81259109d96af8e49abe6e3c04090599ac90863"
+    },
+    {
+      "path": "qa/mac-c2-native/oracles.py",
+      "bytes": 1657,
+      "sha256": "0abf1ed7d88d800563deb5e92e2870f14a649287dba4e92fc5ad2a7deab49b9e",
+      "gitBlob": "e831007dd738200c4637d7fab6ef69e75b6433ac"
+    },
+    {
+      "path": "qa/mac-c2-native/package.py",
+      "bytes": 9948,
+      "sha256": "7414d3562a3e12e693a862b2262e2f618565bc0619f3508ee6172e41f263fc57",
+      "gitBlob": "424f52b4a6418f009f84019517e2c5697cc809c9"
+    },
+    {
+      "path": "qa/mac-c2-native/pins.json",
+      "bytes": 3176,
+      "sha256": "15d5b91f0d237bb464da12e83a52a8b141c2d5aa0ed7f500758ec0466595eaba",
+      "gitBlob": "680ee656ae3e3b731395dc383e97b00207fcb2e2"
+    },
+    {
+      "path": "qa/mac-c2-native/planner_role.py",
+      "bytes": 1300,
+      "sha256": "6ac6070e39567713aab5b065ee98b61962dbe061242929f96b9a5aec626e378d",
+      "gitBlob": "a2b744f7a229cf50dc4b5a4194797610be8e9d12"
+    },
+    {
+      "path": "qa/mac-c2-native/producer_witness.py",
+      "bytes": 6689,
+      "sha256": "35c98879e4783d8920f731468f900a160a4ec8c545c2b30abc4d3b2acfb4b730",
+      "gitBlob": "ed818d43949123bfb4919e85d932c9f9c9d91a38"
+    },
+    {
+      "path": "qa/mac-c2-native/request.disabled.json",
+      "bytes": 813,
+      "sha256": "636c0986e0d7e59d6d0a17e2d8ea010d0eb6b415068d60292aa4d85f3c434a92",
+      "gitBlob": "b15876c8eda2c12cbb13da80d93fabfaff62fc79"
+    },
+    {
+      "path": "qa/mac-c2-native/test_ci_qualification.py",
+      "bytes": 5911,
+      "sha256": "7b6bee5fca07ba7e001d7d48bfa8cc73f3514c1835560e68884afc5b10fee8fb",
+      "gitBlob": "df5349e9c6edd1c7f6e66534688148a425558395"
+    },
+    {
+      "path": "qa/mac-c2-native/test_consumer.py",
+      "bytes": 12670,
+      "sha256": "d156a926f7f60157d0c8a48d663b55c1922c0e9f3556817a34202819f8443343",
+      "gitBlob": "ca3d6c1e2e3fc3322d378181f7369e908ebd1df3"
+    },
+    {
+      "path": "qa/mac-c2-native/test_darwin_xattr.py",
+      "bytes": 5575,
+      "sha256": "8db86af44bd462263700bf210dca63377f8af9b45c2dab3d80ecc16d2e6f6442",
+      "gitBlob": "25cfcd1d3baf47c2e96da5a7a9e367dbbbe635f6"
+    },
+    {
+      "path": "qa/mac-c2-native/test_planner_role.py",
+      "bytes": 3389,
+      "sha256": "6d5cd05bb8666a2e9e7261e6eda3ea70a78511a5bfedb3b4fef31ce8a24e6083",
+      "gitBlob": "4e9e07d625076f39f8676432675c5d2f69dc132a"
+    },
+    {
+      "path": "qa/mac-c2-native/test_producer_witness.py",
+      "bytes": 6311,
+      "sha256": "3c1347710711be02baa5d73ecb150680e42026b438682476645e091f4974d201",
+      "gitBlob": "6c6f59957f33be047e6c8f572932c2a2d3b830b1"
+    },
+    {
+      "path": "qa/mac-c2-native/vendor/body-ocr.swift",
+      "bytes": 2514,
+      "sha256": "97fff21fd71fc40db46c6560681ce2fed814e22ac5dbbade1df3b98429372a7c",
+      "gitBlob": "35029b00381ddd456e0f8e45aa192b769af8e0ca"
+    },
+    {
+      "path": "qa/mac-c2-native/vendor/body-target.py",
+      "bytes": 3020,
+      "sha256": "6599c101e8cfa6895ace2728748265b0af24142a13b58a09cff8acf57e7b8f02",
+      "gitBlob": "844fe7dd4053b8d830074bfd8ffdafbf61b96ccd"
+    }
+  ],
+  "closureDeltaFiles": [
+    "qa/mac-c2-native/files.json",
+    "qa/mac-c2-native/producer_witness.py",
+    "qa/mac-c2-native/test_producer_witness.py"
+  ],
+  "actualProducerSourceGitBindingsRead": [
+    {
+      "appCommit": "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280",
+      "path": "scripts/registreer-macos-pakketidentiteit.py",
+      "bytes": 11344,
+      "sha256": "5caf82e18424b5395be6e6fed9f76d335b720503724e2861533653c8e822ed19",
+      "gitBlob": "51133b7bad2c02b9960eade4f89a3b7102ff7e3a"
+    },
+    {
+      "appCommit": "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280",
+      "path": "src-tauri/tauri.conf.json",
+      "bytes": 2214,
+      "sha256": "aa7ea69d236298c20fbdf96d38260ba3043552201cf078cf398bfe6301cd0cf6",
+      "gitBlob": "5d36bdcf6edb2a4b91909ea5fc7de946f9b34a32"
+    }
+  ],
+  "schemaReview": [
+    "Inspected exact C3 source producer collect/main schema. Producer writes separate raw report; inventory recursively includes app-root row, directories, modes, link target text and every regular file byte/hash, with before/after inventory join.",
+    "Decoder requires externally frozen original raw member count/SHA and complete script/config/inventory/whole-main hashes. Base64 streams strictly decode and join count/SHA/replacement-decoded UTF8 to exact raw command bytes.",
+    "Source HEAD/tree commands require exact argv, completed integer exit0, timedOutfalse/no error, exact APP/tree newline stdout and empty stderr. Producer environment requires exact APP, configured run, attempt1, jobdesktop/macOS/ARM64.",
+    "Collection complete, no errors, unchanged entries and expected identity must all be positive; native/signature acceptance and appwrite/launch flags must remain false, raw commands explicitly not classified.",
+    "Original Info bytes base64/hash/length are parsed as plist and actual CFidentifier/version/executable join expected fixed identity and reported fields. Final fix also joins actual byte count and hash to regular-file inventory row.",
+    "Inventory validates root dot directory, canonical relative unique paths, mode integer range, regular row key/count/hash schema, directory key schema and symlink target string. Canonical ensure_ascii JSON hash joins before/after/frozen pin.",
+    "Main path and reported recognized magic plus full byte hash/count join expected main hash and inventory row; CodeDirectory hash is not substituted for whole MachO.",
+    "No downloads, extraction, native launches, signature classifier or acceptance writes occur in this module. It is not imported/wired into package execution on this pin."
+  ],
+  "checks": {
+    "canonicalManifestFiles": 29,
+    "PythonAST": "PASS",
+    "tests": {
+      "pureMethods": 7,
+      "exitCode": 0,
+      "stderrSha256": "cc2d7c37da90bb563a503a7dce2a64509bfaf1cdc8baec9b05a9c969d52f706d"
+    },
+    "independentCounterexamples": {
+      "incorrectInfoInventoryByteCountRejected": true,
+      "booleanSchemaVersionRejected": true
+    },
+    "initialSixPureTests": "PASS on3d before findings; not enough to exclude the two counterexamples",
+    "runtimeDeltaVersusReviewed0a": "Only new decoder/test plus manifest, followed by exact closure3-file delta. Existing producer/consumer/workflow transport bytes retained."
+  },
+  "remainingBoundaries": [
+    "No actual C3 artifact/report/member was supplied or reviewed. Existing packageReadyfalse, artifact/hash NULL, policy PACKAGE_SHANone, CI BINDING_READYfalse and disabled request stay closed.",
+    "Module is not production-wired. Actual signature/lipo command parsing, authentic official run/job/attempt/artifact upload/digest join and original package report join remain a separate future review/freeze.",
+    "script/config hashes above are independently read canonical APP source facts; decode currently compares witness to external pins only. Future package sealing must supply those real source-derived pins, never echo a hash from the witness itself.",
+    "Reported inventory/modes/links/Info/MachO are parser joins, not a fresh read of bundle bytes. Link containment and producer-to-actual mounted/copied/full-mode inventory equality require later package/native consumer checks.",
+    "Synthetic fixture deliberately uses non-executable bytes with recognized-magic report marker. A passing decoder fixture is no actual MachO, native function or signature acceptance.",
+    "Earlier14 local applicable transport/reader tests and63 pending package tests are not converted into new package PASS. Final C3 binding must restore/run all applicable checks before root allocation.",
+    "No API/download/build/host/Swift/native/GUI/main/release action or execution authority in this review."
+  ],
+  "authorFilesChanged": false,
+  "actualPackagePass": false,
+  "actualSwiftMacTransportPass": false,
+  "executionAuthority": false,
+  "writes": "Only own .local/independent-c3-package-review"
+}
