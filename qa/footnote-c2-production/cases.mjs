@@ -4,27 +4,37 @@ import path from 'node:path';
 import {hash,FIXTURE_SHA} from './contracts.mjs';
 import {assertFootnote} from './oracle.mjs';
 
+export function assertInputWitness(w){
+  assert.equal(w.tagName,'TEXTAREA');assert.equal(w.testId,'yrs-input');assert.equal(w.label,'Document input');assert.equal(w.story,'body');
+  assert.equal(w.editorClass,true);assert.equal(w.readOnly,false);assert.equal(w.disabled,false);assert.equal(w.inDialog,false);
+}
+
 export async function runCases({browser,url,output,fixture,budget,report}){
   assert.equal(hash(fixture),FIXTURE_SHA);assertFootnote(fixture,{body:'',note:false});
   const contexts=new Set(),savedPages=new WeakSet(),accelerator=process.platform==='darwin'?'Meta':'Control';
-  report.scope='writer-footnote-insert-only';report.files=[];report.externalHTTP=[];report.webSockets=[];report.pageErrors=[];
-  const input=page=>page.locator('.office-tabpaneel:not([hidden]) [data-testid="yrs-input"]');
+  report.scope='writer-footnote-insert-only';report.files=[];report.externalHTTP=[];report.webSockets=[];report.pageErrors=[];report.focusWitnesses=[];
+  // Actual canvas clicks establish input focus; no assumption about portal ancestry.
   async function close(context){
     if(!context)return;let timer;
     try{await Promise.race([context.close(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Own context close timeout')),5000);})]);contexts.delete(context);}finally{clearTimeout(timer);}
   }
-  async function focus(page){await input(page).focus();assert.equal(await page.evaluate(()=>document.activeElement?.getAttribute('data-testid')),'yrs-input','Actual document input focus');}
+  async function focus(page){
+    const witness=await page.evaluate(()=>{const e=document.activeElement;return {tagName:e?.tagName,testId:e?.getAttribute('data-testid'),label:e?.getAttribute('aria-label'),story:e?.getAttribute('data-yrs-story'),editorClass:e?.classList.contains('paged-editor__yrs-input'),readOnly:e?.readOnly,disabled:e?.disabled,inDialog:Boolean(e?.closest('[role="dialog"]'))};});
+    assertInputWitness(witness);report.focusWitnesses.push(witness);
+  }
   async function open(bytes,name){
     const context=await browser.newContext({viewport:{width:1440,height:1200},locale:'en-US',serviceWorkers:'block',acceptDownloads:true});contexts.add(context);
     const origin=new URL(url).origin;
     await context.route('**/*',route=>{const u=new URL(route.request().url());if(['blob:','data:'].includes(u.protocol)||(u.origin===origin&&u.pathname.startsWith('/office/')))return route.continue();report.externalHTTP.push({method:route.request().method(),origin:u.origin,path:u.pathname});return route.abort('blockedbyclient');});
     await context.routeWebSocket('**/*',socket=>{report.webSockets.push(socket.url());socket.close({code:1008,reason:'Synthetic offline QA'});});
     const page=await context.newPage();page.setDefaultTimeout(budget.timeout(20000));page.on('pageerror',e=>report.pageErrors.push(String(e)));
+    current={context,page}; // Keep the actual owned page available even if preflight fails.
     await page.addInitScript(()=>localStorage.setItem('openaec-office-instellingen',JSON.stringify({taal:'en',thema:'light',spelling:{controleren:false,autocorrectie:false}})));
     await page.goto(url);assert.equal(await page.evaluate(()=>Boolean(window.__TAURI_INTERNALS__||window.__writerApis||window.__writerWarmup)),false);
     await page.locator('.office input[type=file]').first().setInputFiles({name,mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',buffer:bytes});
     await page.locator('.office-tabpaneel:not([hidden]) .canvas-page canvas').first().waitFor({timeout:budget.timeout(60000)});await page.evaluate(()=>document.fonts.ready);
-    await page.getByRole('tab',{name:'Home',exact:true}).click();await focus(page);return {context,page};
+    await page.getByRole('tab',{name:'Home',exact:true}).click();await page.locator('.office-tabpaneel:not([hidden]) .canvas-page canvas').first().click({position:{x:200,y:100}});
+    await focus(page);await page.keyboard.press(`${accelerator}+Home`);return {context,page};
   }
   async function save(page,label,expected){
     const pending=page.waitForEvent('download',{timeout:budget.timeout(20000)});pending.catch(()=>{});
@@ -47,7 +57,7 @@ export async function runCases({browser,url,output,fixture,budget,report}){
     assert.match(warning,/Earlier changes can no longer be reverted with Undo\./);report.reloadWarning=warning;
     await current.page.screenshot({path:path.join(output,'reload-warning.png'),timeout:budget.timeout(5000)});await reload.getByRole('button',{name:'Continue',exact:true}).click();
     await current.page.getByRole('status').filter({hasText:'Footnote inserted'}).waitFor({timeout:budget.timeout(60000)});
-    await current.page.getByRole('tab',{name:'Home',exact:true}).click();await focus(current.page);
+    await current.page.getByRole('tab',{name:'Home',exact:true}).click();await current.page.locator('.office-tabpaneel:not([hidden]) .canvas-page canvas').first().click({position:{x:200,y:100}});await focus(current.page);
     report.insertionUndoScope='Package insertion reload explicitly clears earlier history; only subsequent ordinary body-edit Undo/Redo is accepted here.';
     await save(current.page,'footnote-inserted',{body:'FN_BODY_C2',note:true});
     await current.page.screenshot({path:path.join(output,'footnote-inserted.png'),timeout:budget.timeout(5000)});

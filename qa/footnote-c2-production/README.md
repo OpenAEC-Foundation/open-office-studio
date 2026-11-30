@@ -69,7 +69,20 @@ confused package-namespace Type URI. Relationship XML namespace is
 Original801 QA-oracle rejection is retained verbatim in review-801-blocked.json;
 it never ran an app. Both body and internal marker runs must contain no ordinary
 text; two same-text merged-run negatives reject the second review counterexample.
-No functional result yet.
+Initial actual allocation1796045222407 stopped on a driver selector timeout
+before typing: the production input is portalled to document.body and cannot
+have the requested tab-pane ancestor. Its original FAIL/exit1 and complete
+input/package PASS receipts remain in docs/tests/writer-footnote-c2-20261130/attempt-1.
+Zero downloads/no footnote action; no screenshot was captured before open()
+returned. The pinned production asset proves the portal boundary independently.
+The small proposed driver correction uses the already-proven C2 canvas
+click/Ctrl+Home and records passive active-body-input focus
+witnesses rejecting other stories/dialog/read-only/non-editor inputs. An early
+open failure now retains its own page/context before focus and attempts one
+bounded screenshot without new input. No locator.focus or DOM/model setter.
+Source/read-only Node checks22 PASS, plus the two existing actual-helper checks.
+Footnote functionality remains NOT_RUN pending new independent review/allocation;
+this is no automatic retry or product issue.
 
 ## Execution boundaries
 

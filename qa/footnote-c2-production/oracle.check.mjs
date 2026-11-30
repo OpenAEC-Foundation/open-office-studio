@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {zipSync,unzipSync,strFromU8,strToU8} from 'fflate';
 import {hash,FIXTURE_SHA,validateRequest} from './contracts.mjs';
 import {assertFootnote} from './oracle.mjs';
+import {assertInputWitness} from './cases.mjs';
 const W='http://schemas.openxmlformats.org/wordprocessingml/2006/main',R='http://schemas.openxmlformats.org/package/2006/relationships';
 const FOOTNOTE_TYPE='http://schemas.openxmlformats.org/officeDocument/2006/relationships/footnotes';
 const fixture=readFileSync(new URL('../../public/templates/nieuw.docx',import.meta.url));
@@ -37,3 +38,6 @@ test('same body text merged into the styled reference run is rejected',()=>{cons
 test('same note text merged into the styled internal marker run is rejected',()=>{const z=inserted();const p='word/footnotes.xml';z[p]=strToU8(strFromU8(z[p]).replace('<w:r><w:t> FN_NOTE_C2</w:t></w:r>','').replace('<w:footnoteRef/>','<w:t> FN_NOTE_C2</w:t><w:footnoteRef/>'));assert.throws(()=>assertFootnote(zipSync(z),{body:'FN_BODY_C2',note:true}),/Marker run/);});
 test('disabled request cannot authorize any execution',()=>assert.throws(()=>validateRequest(JSON.parse(readFileSync(new URL('./request.pending.json',import.meta.url))))));
 test('pending CLI exits before browser/server/output creation',()=>{const file=fileURLToPath(new URL('./request.pending.json',import.meta.url)),raw=readFileSync(file);const result=spawnSync(process.execPath,[fileURLToPath(new URL('./supervisor.mjs',import.meta.url)),file,hash(raw)],{encoding:'utf8'});assert.notEqual(result.status,0);assert.match(result.stderr,/Disabled: actual output/);});
+const witness=()=>({tagName:'TEXTAREA',testId:'yrs-input',label:'Document input',story:'body',editorClass:true,readOnly:false,disabled:false,inDialog:false});
+test('body input portal witness qualifies without assuming a tab-pane ancestor',()=>assertInputWitness(witness()));
+for(const [name,change] of [['another story',w=>{w.story='fn:1';}],['read-only input',w=>{w.readOnly=true;}],['dialog input',w=>{w.inDialog=true;}],['non-editor textarea',w=>{w.editorClass=false;}]])test(`reject focus witness ${name}`,()=>{const w=witness();change(w);assert.throws(()=>assertInputWitness(w));});

@@ -51,7 +51,7 @@
   "sharedReviewedConsumer": "06ae040fb6e788b915da936900c2394c21675782",
   "scope": "New footnote insertion plus subsequent ordinary body-edit history/download/freshcontext-reimport only; deliberate insertion-reload history reset preserved",
   "checks": {
-    "oracleAndDisabledGuardsPassed": 17,
+    "oracleAndDisabledGuardsPassed": 22,
     "failed": 0,
     "sourceAndReceiptReadOnly": true,
     "appBrowserServerStarted": false,
@@ -71,7 +71,7 @@
     "qa/footnote-c2-production/contracts.mjs": "3ae2cf263219fcae6396f5b56109106ceb5eb18ff96408045dbf4c0efe626a2a",
     "qa/footnote-c2-production/runner.mjs": "f0b4c805c963c1ca2645a9b8823228d803700dc96e22f35178c0693f29ebda18",
     "qa/footnote-c2-production/supervisor.mjs": "e522d27b460a80ec142ef9c155ce86eb6843a1413a3fee42f6e5fd03fc6d2023",
-    "qa/footnote-c2-production/cases.mjs": "b10a3c3522e2bee633ce9b6e39363dce37ab4e916f88b9db05d5d61d918acbaa",
+    "qa/footnote-c2-production/cases.mjs": "dead58c645f77762ae96a4b050f2816d2722ce7e28e5153b835975a9e60d8550",
     "qa/footnote-c2-production/oracle.mjs": "d7d7cf6e2154e85cf633c22df180f59b59a6305868852080275e69b35aa5bc83"
   },
   "pending": [
@@ -83,6 +83,14 @@
     "Original source overall joint FAIL and priorPrintXmlAuditPending are preserved; this is not C3 or whole-platform acceptance.",
     "No issue or product fix before independently qualified actual failure."
   ],
+  "previousActualAllocation": {
+    "startedAtMs": 1796045222407,
+    "status": "FAIL",
+    "footnoteFunctionalResult": "NOT_RUN",
+    "reason": "Driver required a tab-pane ancestor for the document.body input portal",
+    "proof": "docs/tests/writer-footnote-c2-20261130/attempt-1",
+    "newExecutionApproved": false
+  },
   "rejectedPreparation": {
     "source": "801ade9de020b276ccde12ac69c8ea7f33924d39",
     "reason": "QA confused package relationship XML namespace with officeDocument footnote Type URI; no application execution",
