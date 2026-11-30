@@ -1,0 +1,148 @@
+{
+  "kind": "DISABLED exact-C2 CI functional qualification proposal; no code applied or execution authority",
+  "recordedUTC": "2026-11-30T11:49:18.469766+00:00",
+  "sourceConsumerCommit": "2536557db7f9c2dfa3eb7d90fd68d424f812deba",
+  "app": {
+    "sha": "fe4796f778524115e3769fcb88059b0588684d52",
+    "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+    "version": "2026.48.2"
+  },
+  "preservedFailure": {
+    "runId": 46411130489,
+    "attempt": 1,
+    "nativeJobId": 141822203170,
+    "proofArtifactId": 15375585168,
+    "proofBytes": 15958,
+    "proofSha256": "fbba384c78a45a929c2ea0c870c566ce154d0afeba1364c95ad2b92878b83a64",
+    "members": 24,
+    "independentlyVerifiedIndexRows": 22,
+    "verdict": "SIGNATURE_QUALIFICATION_FAIL_BEFORE_SWIFT_OR_INPUT",
+    "cleanup": "CLEANUP_PASS no forced app stop, no app started"
+  },
+  "authenticatedCIBytes": {
+    "producerRun": 46400351205,
+    "attempt": 1,
+    "macJob": 141784912246,
+    "artifactId": 15371702613,
+    "parentBytes": 374318546,
+    "parentSha256": "55ad10c32dac6c076ef5e9d06187ef44e52e2362770ce1c0986488d9e04fa8f1",
+    "member": "dmg/Open Office Studio_2026.48.2_aarch64.dmg",
+    "dmgBytes": 374319830,
+    "dmgSha256": "955440b030cfb53080e4dcce3b70fd5c8368f8ae028b8f86d9dcdc776938eb35",
+    "InfoPlistSha256": "8b20e08322ebd50cd095cbf7784ce0b0148afe79c6410efdf2053c05359f2e13",
+    "MachOFullSha256": null,
+    "completeBundleInventorySha256": null,
+    "missingHashMeaning": "Not recorded: current qualify throws before inventory/return. CDHash is not a whole MachO SHA256. Future host must actually derive those from the authenticated frozen DMG before any input, then mounted/copy/posttest equality."
+  },
+  "actualSigningObservation": {
+    "verifyExit": 1,
+    "verifyError": "code has no resources but signature indicates they must be present",
+    "displayExit": 0,
+    "identifier": "open_office_studio",
+    "format": "app bundle with Mach-O thin (arm64)",
+    "flags": "0x20002(adhoc,linker-signed)",
+    "Signature": "adhoc",
+    "InfoPlist": "not bound",
+    "TeamIdentifier": "not set",
+    "SealedResources": "none",
+    "InternalRequirements": "none",
+    "CandidateCDHashFull": "335fd0e54fb71973e281f183f2b86db46f9857fed2695ba242f0dfc7d2b5cddd",
+    "signatureVerificationPassed": false,
+    "validAdhocBundle": false
+  },
+  "primarySourceAssessment": {
+    "actualCommand": "pnpm desktop:build --bundles app,dmg -> package.json tauri build",
+    "explicitNoSignFlag": false,
+    "frozenInstall": "pnpm install --frozen-lockfile",
+    "lockedNpmCLI": "2.12.3",
+    "lockedDarwinArm64CLI": "2.12.3",
+    "declaredSignerInDesktopWorkflowOrAppConfig": false,
+    "sourceChain": [
+      {
+        "url": "https://raw.githubusercontent.com/tauri-apps/tauri/tauri-cli-v2.12.3/crates/tauri-cli/src/interface/rust.rs",
+        "lines": "1345-1353",
+        "meaning": "Identity from APPLE_SIGNING_IDENTITY else config"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/tauri-apps/tauri/tauri-cli-v2.12.3/crates/tauri-bundler/src/bundle/macos/sign.rs",
+        "lines": "17-42",
+        "meaning": "Certificate pair or explicit identity yields keychain; neither yields None"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/tauri-apps/tauri/tauri-cli-v2.12.3/crates/tauri-bundler/src/bundle/macos/app.rs",
+        "lines": "104-139",
+        "meaning": "Without a keychain, final app bundle signing/notarization branch is not entered. Separate explicit no-sign branch is not proven active for C2."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/apple-oss-distributions/ld64/main/doc/man/man1/ld-classic.1",
+        "meaning": "Apple documents linker-level adhoc defaults on Apple Silicon; this does not seal app resources."
+      },
+      {
+        "url": "https://v2.tauri.app/distribute/sign/macos/#ad-hoc-signing",
+        "meaning": "Explicit identity - is the documented Tauri ad-hoc bundle signing route; C2 does not configure it."
+      }
+    ],
+    "inference": "Observed unsealed linker-stub signature is consistent with a CI build without configured app-bundle signer. This is not a validated bundle signature and does not prove actual internal build environment/branch execution.",
+    "notClaimed": [
+      "C2 used --no-sign",
+      "Complete producer environment/keychain trace",
+      "Binary reproducibility of published npmCLI from version-tag source",
+      "An exact runner linker version",
+      "Distribution/signature/old Mac save-cause acceptance"
+    ]
+  },
+  "proposedBoundedLane": {
+    "classification": "UNSEALED_BUNDLE_SIGNATURE_FAIL_CI_AS_IS_FUNCTIONAL_ONLY",
+    "modeMustBeExplicitInNewRequest": true,
+    "ordinarySignatureClassifier": "Unchanged: still rejects unknown/inconsistent signature; no generic fallback",
+    "exceptionScope": "Only exact frozen Appfe/C2 producer run/job/a1, official artifactID/wholeparentSHA/exactDMG member+SHA/InfoSHA and exact observed linker-stub phenotype; never other artifacts or released signed builds",
+    "futureMandatoryBeforeInput": [
+      "Current exact source/official metadata gates, independent new source/workflow/manifest review and coordinator allocation",
+      "Reverify whole parent and exact DMG hash955; derive actual CFidentity/Info, full MachO SHA256, full bundle inventory including symlink ownership before classification can throw",
+      "Retain every original verification/display/spctl/stapler/entitlement output and actual exitcode; mark signatureVerification FAIL explicitly, no timeout/unknown/inconsistent output allowance",
+      "Require exact verify1/resource-seal failure and display0/0x20002/linker-signed/Info notbound/SealedResourcesnone/CDHashFull observed above. Any changed reason/flags/hash/identity blocks this lane",
+      "Copy only own app, require actual mounted vs installed MachO/Info/inventory/signature phenotype equality, record actual quarantine metadata read-only; no xattr/signature/security mutation",
+      "Real Swiftcompile and current AX/event/capture preflight remain hard gates without grants",
+      "Only ordinary LaunchServices open -n -a ownApp ownDocument as-is. If OS refuses, stop. No binary-direct fallback/OpenAnyway/whitelist/attach/debugger/security change",
+      "Same own profiles/visible OCR/focus/key guards/exact DOCX-PPTX XML/normalCmdQ/newPID/cleanup; full byte identity unchanged after trial"
+    ],
+    "resultAxes": {
+      "signatureVerification": "FAIL_ALWAYS_FOR_THIS_LANE",
+      "signedReleaseAcceptance": false,
+      "functionalBaseline": "PASS only from actual complete native content/lifecycle evidence; otherwise FAIL/NOT_RUN",
+      "fullC2Acceptance": false,
+      "openCases": [
+        "27",
+        "380",
+        "401"
+      ]
+    },
+    "scope": "Existing Writer398/Presentation399 deletion+save lifecycles and Feedback397 cancel/noSend only. No extra formats, causalOFFON, app build or P5 acceptance.",
+    "maximumHostMinutesIncludingCleanupUpload": 20,
+    "hardEndUTC": "2026-11-30T14:25:00Z"
+  },
+  "nextClosedStages": [
+    "Coordinator reviews this concrete proposal",
+    "Only then implement smallest separate CI-only qualifier/identity-receipt delta and negative guards on own QA branch; independent review/freeze",
+    "Only then coordinator may authorize/dispatch a new current exact request; no automatic retry from this proposal"
+  ],
+  "authority": {
+    "approved": false,
+    "allowNative": false,
+    "allowHost": false,
+    "allowDownload": false,
+    "allowBuild": false,
+    "allowMain": false,
+    "allowPublish": false,
+    "allowRetry": false,
+    "allowResign": false,
+    "allowQuarantineChange": false,
+    "allowPrivacyGrant": false
+  },
+  "nonce": null,
+  "issuedUTC": null,
+  "expiresUTC": null,
+  "runtimeFilesChanged": false,
+  "mainOrReleaseChanged": false,
+  "oldEvidencePreserved": true
+}
