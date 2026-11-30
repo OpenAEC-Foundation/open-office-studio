@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "recordedUTC": "2026-11-30T09:33:05.713792+00:00",
+  "currentObservation": "BOUNDED_DERIVED_RESEARCH_PROBE_PASS",
+  "producerCommit": "008ce44ce332131c6fd4293b3a384472887d4b29",
+  "researchSource": "c5138fb47a76e2adaddad3037f63a39ebb2b447c",
+  "build": {
+    "runId": 46384495839,
+    "jobId": 141731518827,
+    "conclusion": "SUCCESS",
+    "evidenceReview": "build-audit.json",
+    "reviewSha256": "c096fb596a27fa0921975409f4430e4d10840c9ac6462846fb2e317f208367fa"
+  },
+  "native": {
+    "runId": 46389793245,
+    "jobId": 141749313040,
+    "conclusion": "SUCCESS",
+    "review": "review.json",
+    "reviewSha256": "d011c7e8e71bc2263d4948427fa957d125581fc6a2980b5bce893855b23027e6",
+    "functional": "One Q persisted; independent bodytext XML oracle; normal exit then newPID3844to5000; original reopen image shows EERQSTE; normal final exit/cleanup",
+    "trace": "45 rows; all four observer boundaries captured in one successful chain; serializer/IPC/native/saved hashes join"
+  },
+  "historicalFailuresRetained": {
+    "originalSaveFailure45355259350": "FAIL_CAUSE_OPEN",
+    "firstResearchBuild46380745085": "FAIL_QA_FIXTURE_BEFORE_COMPILE",
+    "additionalGate46384093300": "FAIL_REQUEST_LIFETIME_NO_MAC"
+  },
+  "researchAuthorityNow": {
+    "buildQuotaRemaining": 0,
+    "nativeQuotaRemaining": 0,
+    "approvedNewBuild": false,
+    "approvedNewNative": false,
+    "approvedRetry": false,
+    "approvedMain": false,
+    "approvedPublish": false,
+    "automaticContinuation": false,
+    "requests": "CLOSED_FOR_THIS_COMPLETED_SCOPE; retained approved originals are historical receipts only"
+  },
+  "scopeLimits": [
+    "No original historical cause or product fix established.",
+    "Instrumentation overhead/timing disturbance not measured; intermittent product save failure not excluded.",
+    "Derived2026.48.101 is not the published signed P5 release; no new release/platform acceptance.",
+    "Mac-only research; Windows/Linux/browser product comparison is not part of this isolated observer session.",
+    "No main/tag/publication/asset modifications; no local CUA/recording session or persistent helper created.",
+    "Further reproduction or instrumentation requires separately agreed scope; no automatic execution."
+  ],
+  "rawEvidenceRetention": "Full original native ZIP and small original build ZIP retained byte-exact on own QA branch; selected untouched PNG/XML/DOCX/trace receipts also retained."
+}

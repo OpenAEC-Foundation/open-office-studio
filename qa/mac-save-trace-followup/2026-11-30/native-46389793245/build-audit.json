@@ -1,0 +1,298 @@
+{
+  "schema": 1,
+  "reviewedUTC": "2026-11-30T09:21:49.932568+00:00",
+  "status": "BUILD_EVIDENCE_PASS_NATIVE_NOT_RUN",
+  "producerCommit": "008ce44ce332131c6fd4293b3a384472887d4b29",
+  "appCommit": "c5138fb47a76e2adaddad3037f63a39ebb2b447c",
+  "packageBinding": {
+    "runId": 46384495839,
+    "attempt": 1,
+    "jobId": 141731518827,
+    "artifactId": 15361088582,
+    "zipBytes": 377668815,
+    "zipSha256": "dd6255b6702c67e7b08b2015fd944bec5266ccf6ae7db475057a2c1b0c9ef027",
+    "buildNonce": "5ce94bda917aa5320e8092a5d1925699",
+    "buildRequestSha256": "b64f5e0ea2020f554c3a9f76b11a042b30a1ae3c4f89907f20d7ea435b1dac3d"
+  },
+  "artifactExpiryUTC": "2026-12-14T09:18:10Z",
+  "buildEvidence": {
+    "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\.local\\mac-save-dispatch-20261130-corrected-time\\build-evidence.zip",
+    "artifactId": 15361662594,
+    "bytes": 47580,
+    "sha256": "a31e7bfff1feab64616e99da1dbb1a3f2215a9c23a8c303ebf9c76968de5b501",
+    "members": 63,
+    "indexedPayloads": 64,
+    "retainedPayloadHashesVerified": 62,
+    "excludedPackageRecordsNotLocallyRead": [
+      {
+        "file": "package/research.dmg",
+        "bytes": 373252172,
+        "sha256": "f20e857c8d114ac4f7455eaaa08c2270dac89cdbc18775bbacd92e0e7224bdc8"
+      },
+      {
+        "file": "package/witness.json",
+        "bytes": 4416389,
+        "sha256": "0e5925a3b0a7938c2427f8aaeeb2c9da9cbb305873b37399fe32e84438007ffe"
+      }
+    ]
+  },
+  "originalAPIBindings": {
+    "final-run-api.json": "1173bdca8051547b0327ac807f419db2768eefe649f4834e93fabebd683550b1",
+    "final-jobs-api.json": "463b76c0db519655bdd202ef29ec349e5f526fda158ac4224d3d1b87da9ff591",
+    "artifacts-api.json": "45e7b0acd7c316783d13146ac1ab23d016d668a2d1df415ed88f3820791148ee",
+    "build-approval.json": "b64f5e0ea2020f554c3a9f76b11a042b30a1ae3c4f89907f20d7ea435b1dac3d"
+  },
+  "compile": {
+    "featureOff": true,
+    "featureOn": true,
+    "typescriptNoEmit": true,
+    "appCommit": "c5138fb47a76e2adaddad3037f63a39ebb2b447c"
+  },
+  "commands": [
+    {
+      "file": "commands/command-001.json",
+      "argv": [
+        "node",
+        "--version"
+      ],
+      "exitCode": 0,
+      "processGroupDrained": true
+    },
+    {
+      "file": "commands/command-002.json",
+      "argv": [
+        "pnpm",
+        "--version"
+      ],
+      "exitCode": 0,
+      "processGroupDrained": true
+    },
+    {
+      "file": "commands/command-003.json",
+      "argv": [
+        "rustc",
+        "--version"
+      ],
+      "exitCode": 0,
+      "processGroupDrained": true
+    },
+    {
+      "file": "commands/command-004.json",
+      "argv": [
+        "cargo",
+        "--version"
+      ],
+      "exitCode": 0,
+      "processGroupDrained": true
+    },
+    {
+      "file": "commands/command-005.json",
+      "argv": [
+        "sw_vers"
+      ],
+      "exitCode": 0,
+      "processGroupDrained": true
+    },
+    {
+      "file": "commands/command-006.json",
+      "argv": [
+        "node",
+        "scripts/haal-lettertypen.mjs"
+      ],
+      "exitCode": 0,
+      "processGroupDrained": true
+    },
+    {
+      "file": "commands/command-007.json",
+      "argv": [
+        "node",
+        "scripts/haal-woordenboeken.mjs"
+      ],
+      "exitCode": 0,
+      "processGroupDrained": true
+    },
+    {
+      "file": "commands/command-008.json",
+      "argv": [
+        "node",
+        "scripts/voorbereiden-kantoorruntime.mjs"
+      ],
+      "exitCode": 0,
+      "processGroupDrained": true
+    },
+    {
+      "file": "commands/command-009.json",
+      "argv": [
+        "node",
+        "scripts/kopieer-assets.mjs"
+      ],
+      "exitCode": 0,
+      "processGroupDrained": true
+    },
+    {
+      "file": "commands/command-010.json",
+      "argv": [
+        "pnpm",
+        "exec",
+        "tsc",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "processGroupDrained": true
+    },
+    {
+      "file": "commands/command-011.json",
+      "argv": [
+        "cargo",
+        "check",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "--locked",
+        "--no-default-features"
+      ],
+      "exitCode": 0,
+      "processGroupDrained": true
+    },
+    {
+      "file": "commands/command-012.json",
+      "argv": [
+        "cargo",
+        "check",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "--locked",
+        "--no-default-features",
+        "--features",
+        "qa-save-trace"
+      ],
+      "exitCode": 0,
+      "processGroupDrained": true
+    },
+    {
+      "file": "package-commands/command-001.json",
+      "argv": [
+        "pnpm",
+        "desktop:build",
+        "--bundles",
+        "dmg",
+        "--features",
+        "qa-save-trace",
+        "--config",
+        "/Users/runner/work/open-office-studio/open-office-studio/application/qa/mac-save-trace-identity/derived-tauri-overlay.json"
+      ],
+      "exitCode": 0,
+      "processGroupDrained": true
+    },
+    {
+      "file": "verify-commands/command-001.json",
+      "argv": [
+        "hdiutil",
+        "attach",
+        "-readonly",
+        "-nobrowse",
+        "-mountpoint",
+        "/Users/runner/work/_temp/mac-save-verify-5ce94bda917aa5320e8092a5d1925699/mount",
+        "/Users/runner/work/open-office-studio/open-office-studio/application/src-tauri/target/release/bundle/dmg/Open Office Studio Save Trace QA_2026.48.101_aarch64.dmg"
+      ],
+      "exitCode": 0,
+      "processGroupDrained": true
+    },
+    {
+      "file": "verify-commands/command-002.json",
+      "argv": [
+        "codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "--verbose=2",
+        "/Users/runner/work/_temp/mac-save-verify-5ce94bda917aa5320e8092a5d1925699/mount/Open Office Studio Save Trace QA.app"
+      ],
+      "exitCode": 0,
+      "processGroupDrained": true
+    },
+    {
+      "file": "verify-commands/command-003.json",
+      "argv": [
+        "codesign",
+        "--display",
+        "--verbose=4",
+        "/Users/runner/work/_temp/mac-save-verify-5ce94bda917aa5320e8092a5d1925699/mount/Open Office Studio Save Trace QA.app"
+      ],
+      "exitCode": 0,
+      "processGroupDrained": true
+    },
+    {
+      "file": "verify-commands/command-004.json",
+      "argv": [
+        "spctl",
+        "--assess",
+        "--type",
+        "execute",
+        "--verbose=4",
+        "/Users/runner/work/_temp/mac-save-verify-5ce94bda917aa5320e8092a5d1925699/mount/Open Office Studio Save Trace QA.app"
+      ],
+      "exitCode": 0,
+      "processGroupDrained": true
+    },
+    {
+      "file": "verify-commands/command-005.json",
+      "argv": [
+        "xcrun",
+        "stapler",
+        "validate",
+        "/Users/runner/work/_temp/mac-save-verify-5ce94bda917aa5320e8092a5d1925699/mount/Open Office Studio Save Trace QA.app"
+      ],
+      "exitCode": 0,
+      "processGroupDrained": true
+    },
+    {
+      "file": "verify-commands/command-006.json",
+      "argv": [
+        "codesign",
+        "--display",
+        "--entitlements",
+        "-",
+        "/Users/runner/work/_temp/mac-save-verify-5ce94bda917aa5320e8092a5d1925699/mount/Open Office Studio Save Trace QA.app"
+      ],
+      "exitCode": 0,
+      "processGroupDrained": true
+    },
+    {
+      "file": "verify-commands/command-007.json",
+      "argv": [
+        "hdiutil",
+        "detach",
+        "/Users/runner/work/_temp/mac-save-verify-5ce94bda917aa5320e8092a5d1925699/mount"
+      ],
+      "exitCode": 0,
+      "processGroupDrained": true
+    }
+  ],
+  "signing": {
+    "strictDeepVerify": true,
+    "arm64": true,
+    "qaIdentifier": true,
+    "expectedTeam": true,
+    "hardenedRuntime": true,
+    "developerID": true,
+    "gatekeeperNotarized": true,
+    "staplerValidation": true,
+    "entitlementStdoutBytes": 0,
+    "entitlementLimit": "Empty entitlement stdout is only a limited observation; no claim about unavailable grants."
+  },
+  "cleanup": {
+    "fallbackUsed": false,
+    "errors": [],
+    "normalLifecycleProvenByThisScript": false,
+    "noInputSent": true,
+    "ownRootsRemoved": true
+  },
+  "limits": [
+    "No app started or native save accepted by this audit.",
+    "Official 377668815-byte package not downloaded again by this reviewer. Whole ZIP/DMG/witness/identity checks are mandatory on the native CI host before input.",
+    "Two package records are indexed but intentionally excluded from the small evidence ZIP by the frozen workflow. Their bytes are not claimed locally verified.",
+    "Derived research source is not the published P5 package.",
+    "Original historical save failure and six diagnostic passes remain unchanged; original cause OPEN.",
+    "No dispatch, retry, main, tag, release or asset write by this reviewer."
+  ]
+}

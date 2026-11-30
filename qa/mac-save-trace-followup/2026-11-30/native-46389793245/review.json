@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "reviewedUTC": "2026-11-30T09:32:07.995196+00:00",
+  "status": "BOUNDED_DERIVED_RESEARCH_PROBE_PASS",
+  "runId": 46389793245,
+  "attempt": 1,
+  "jobId": 141749313040,
+  "producerCommit": "008ce44ce332131c6fd4293b3a384472887d4b29",
+  "producerTree": "ba16e0c9fb9f85cb8cb9b741b622082f732f6080",
+  "appCommit": "c5138fb47a76e2adaddad3037f63a39ebb2b447c",
+  "appTree": "35a4a7f7af2ac3c460fac106c48f2845c3dc4c2b",
+  "workflowSha256": "01babb503c300c91427d28b5624a73f7b6462291dabe17caffb395f0afff7244",
+  "approvalSha256": "6935252455f6494ff153600851fd844cceaa9ca5dcaeb08c76708015db9b1ac8",
+  "nativeNonce": "be68a413e7e9dc76de861ee8a53279f4",
+  "proof": {
+    "artifactId": 15362981096,
+    "bytes": 3685146,
+    "sha256": "f73799c62f38013e218d31da15e8c0f35ce64dea976e3e89332cae6f9bdb7e23",
+    "expiresUTC": "2026-12-14T09:27:15Z",
+    "members": 203,
+    "indexedPayloadHashesVerified": 202
+  },
+  "packageBinding": {
+    "runId": 46384495839,
+    "attempt": 1,
+    "jobId": 141731518827,
+    "artifactId": 15361088582,
+    "zipBytes": 377668815,
+    "zipSha256": "dd6255b6702c67e7b08b2015fd944bec5266ccf6ae7db475057a2c1b0c9ef027",
+    "buildNonce": "5ce94bda917aa5320e8092a5d1925699",
+    "buildRequestSha256": "b64f5e0ea2020f554c3a9f76b11a042b30a1ae3c4f89907f20d7ea435b1dac3d"
+  },
+  "actualDMG": {
+    "bytes": 373252172,
+    "sha256": "f20e857c8d114ac4f7455eaaa08c2270dac89cdbc18775bbacd92e0e7224bdc8",
+    "identifier": "org.openaec.office-studio.qa-save-trace",
+    "version": "2026.48.101",
+    "executableSha256": "c3a94561ab9822493c0b79de012b7f268229bf6b97fd014cd46d30c401393988",
+    "inventorySha256": "31cb944ffd70cb2807b116b270bdc1972e9da8d6461bed5ad245d8d021bdc020",
+    "inventoryJoinVerified": true,
+    "originalBuildIndexWitnessByteHashJoin": true
+  },
+  "scopeBind": {
+    "pid": 3844,
+    "nonce": "be68a413e7e9dc76de861ee8a53279f4",
+    "nativeEvent90": true,
+    "frontend91": true,
+    "zeroLoss99": true,
+    "preInput": true
+  },
+  "input": {
+    "exactOneQ": true,
+    "exactOneCommandS": true,
+    "focus": "Owned frontmost3844 / Document input AXTextArea, real OCR-targeted bodyclick",
+    "actionFiles": [
+      "action-013.json",
+      "action-014.json"
+    ],
+    "fullAXTreeLimit": "Some action receipts report childListsTruncated; no complete AX tree claim. Body evidence is the untouched original capture plus OCR, trace and persisted XML."
+  },
+  "independentDocxOracle": {
+    "sourceBytes": 7480,
+    "sourceSha256": "c28b963a6094108cdf6cc412bca58302e731a7810ee81772831a0c621748e52d",
+    "sourceXmlSha256": "90d45fca497b211200babec56df9251cfd33e24a0eab1a716376b1740af73adb",
+    "savedBytes": 7454,
+    "savedSha256": "0bdf2817c7a0be740174b9d06333b2c324616021a41ef0d58a2fffbf1c3053f9",
+    "savedXmlSha256": "66b5aeec8d54ad2bc7b5ee3a940cb3c9ca6f0471f24230d9b3ef83b7219e0177",
+    "sourceChars": 201,
+    "savedChars": 202,
+    "insertedCharacter": "Q",
+    "zeroBasedInsertionOffset": 8,
+    "otherwiseExactBodyText": true,
+    "prefixWasNotAnAcceptanceCriterion": true
+  },
+  "traceOracleOfflineRerun": {
+    "complete": true,
+    "status": "ONE_OWNED_WRITE_CHAIN_OBSERVED",
+    "errors": [],
+    "limits": [
+      "Session-global native events need one unambiguous owned request chain",
+      "Missing terminal71 is not evidence that a command was not received",
+      "A matching hash proves bytes only; external DOCX semantic oracle is separate"
+    ],
+    "joinedSavedSha256": "0bdf2817c7a0be740174b9d06333b2c324616021a41ef0d58a2fffbf1c3053f9",
+    "rows": 45,
+    "jsRows": 33,
+    "cutoffNativeSeq": 45,
+    "semanticQRequiresIndependentDocxOracle": true
+  },
+  "phaseJoins": {
+    "keydownListener": true,
+    "saveHandlerAndReadiness": true,
+    "actualFinalSerializerBuffer": true,
+    "nativeRequestAndSuccessfulWriteResult": true,
+    "finalSerializerIPCNativeSavedSHA256": "0bdf2817c7a0be740174b9d06333b2c324616021a41ef0d58a2fffbf1c3053f9",
+    "bytes": 7454,
+    "nativeLost": 0,
+    "oneUnambiguousOwnedRequest": true
+  },
+  "lifecycle": {
+    "firstPid": 3844,
+    "secondPid": 5000,
+    "normalQuits": [
+      {
+        "pid": 3844,
+        "normalCommandQ": true,
+        "exitCode": 0
+      },
+      {
+        "pid": 5000,
+        "normalCommandQ": true,
+        "exitCode": 0
+      }
+    ],
+    "reopenWithoutObserverEnvironment": true,
+    "reopenDidNotModifySavedFilePerFrozenProtocol": true
+  },
+  "visual": {
+    "originalBefore": "89d93807cb0143a477f6cd65e3bfec424cbcc4cdbe4c720cd38abd0544a0dc1b",
+    "originalAfterSave": "ff6f4df1a6dbcbaa5053e72ebec35607852a325b79125e7d36b7ef32129aca07",
+    "originalReopen": "ce7db373494069d7f4f0cdb2494e9255a2a3d989a0814d56cdbccbba39deffb6",
+    "beforeText": "EERSTE",
+    "reopenedText": "EERQSTE",
+    "reopenOCRConfidence": 1,
+    "originalsViewedByMacOwner": true,
+    "visualObservation": "Original heading EERSTE becomes EERQSTE after save and remains EERQSTE on cold reopen; body/table remain visible. No image transformation was used.",
+    "fullRendererAcceptance": false
+  },
+  "capabilityPreflight": {
+    "observations": {
+      "accessibility": true,
+      "eventPosting": true,
+      "screenCapture": true
+    },
+    "helperSHA256": "a5801173ac47104b774547dc22b6a6019a0dec9b53924daae47c116822e944b6",
+    "ocrSHA256": "f5fa4d6ff41d788812c884085358248749d88066553398e850b857ceb29d7ea3",
+    "compiledBeforeLaunch": true
+  },
+  "cleanup": {
+    "normalLifecycle": true,
+    "errors": [],
+    "allOwnResourcesRemoved": true,
+    "localComputerUseOrRecordingSession": false,
+    "forcedOwnTerminationDoesNotCountAsNormalQuit": false
+  },
+  "alwaysRunTeardown": {
+    "fallbackUsed": false,
+    "errors": [],
+    "normalLifecycleProvenByThisScript": false,
+    "noInputSent": true,
+    "ownRootsRemoved": true
+  },
+  "immutableFixtureUnchanged": true,
+  "originalEvidence": {
+    "failure45355259350": "505cdc29339ee220ffb27c86ccff4ea9d177f4731720b368e13b87e2dd9d2308",
+    "sixDiagnostics45358252707": "09894d8ea1ee01349d88c26245450f88c03c86d09675bab75f2f5e7c7c1a11aa",
+    "preservationVerification": "Previously rehashed unchanged30Nov; raw copies not modified by this audit."
+  },
+  "retainedSelectedMembers": [
+    {
+      "file": "report.json",
+      "bytes": 1521,
+      "sha256": "b045d4c180adee62699e7bb1f1f921687e100105c830426a644278520780a827"
+    },
+    {
+      "file": "trace-before-cleanup.jsonl",
+      "bytes": 14210,
+      "sha256": "4091d1c848e32d4e85eab94fd35ccc885bb5db498008abf2dd3c63013f242341"
+    },
+    {
+      "file": "trace-oracle.json",
+      "bytes": 534,
+      "sha256": "1a650c0a785d4816ffd9f6fb9454d08a67d5f6e1ffed9364da82166e5097b970"
+    },
+    {
+      "file": "saved-control.docx",
+      "bytes": 7454,
+      "sha256": "0bdf2817c7a0be740174b9d06333b2c324616021a41ef0d58a2fffbf1c3053f9"
+    },
+    {
+      "file": "actual-observer-bind.json",
+      "bytes": 154,
+      "sha256": "b150ecf8fedc6765fdab6f605fe304a785279acb5b57dff69ebadb1328f79606"
+    },
+    {
+      "file": "before-input/target-receipt.json",
+      "bytes": 2869,
+      "sha256": "2e7331ec7aaa3551fe9ee4894e85e0724872c61036cca2ac4f95eb585234a3c6"
+    },
+    {
+      "file": "before-input/original-no-shadow.png",
+      "bytes": 122594,
+      "sha256": "89d93807cb0143a477f6cd65e3bfec424cbcc4cdbe4c720cd38abd0544a0dc1b"
+    },
+    {
+      "file": "after-save-original.png",
+      "bytes": 141244,
+      "sha256": "ff6f4df1a6dbcbaa5053e72ebec35607852a325b79125e7d36b7ef32129aca07"
+    },
+    {
+      "file": "reopened-visible-Q/target-receipt.json",
+      "bytes": 1691,
+      "sha256": "10420495a851af3037428a053e8069f5d47872f3620bfcf18080138dc466a2db"
+    },
+    {
+      "file": "reopened-visible-Q/original-no-shadow.png",
+      "bytes": 123310,
+      "sha256": "ce7db373494069d7f4f0cdb2494e9255a2a3d989a0814d56cdbccbba39deffb6"
+    },
+    {
+      "file": "normal-quit-3844.json",
+      "bytes": 61,
+      "sha256": "87056d4ced42e2aa11b54508ce195afdda6ef830fe9b60b82cbefc3b35f66d87"
+    },
+    {
+      "file": "normal-quit-5000.json",
+      "bytes": 61,
+      "sha256": "c13e8dfaa9ebdfcea9ca1163872075f514af21aae9bf4949fe1b6d785c5aa8cc"
+    },
+    {
+      "file": "always-run-teardown.json",
+      "bytes": 140,
+      "sha256": "70bbea81731c8a4f5fb7debdcef50ab09e3c6bb616d1c6234080e18b0f2dc670"
+    }
+  ],
+  "causalBoundary": {
+    "originalCause": "OPEN",
+    "originalFailureReclassified": false,
+    "productFixProven": false,
+    "nativeReleaseAcceptance": false,
+    "loggingOverheadMeasured": false,
+    "conclusion": "The four observer boundaries work in one successful derived signed research session. Q reached listener, saved bytes include Q, and final serializer/IPC/native write/saved file join. Historical failure did not recur in this single session. No failing trace exists to locate the old fault. Observer overhead and changed scheduling can affect timing; nonrecurrence does not exclude intermittent product failure.",
+    "additionalBuildOrProbeApproved": false
+  },
+  "writes": {
+    "main": false,
+    "productSource": false,
+    "tag": false,
+    "releaseAssets": false,
+    "dispatchByThisReviewer": false
+  },
+  "followup": "No automatic retry or further host. A next causal reproduction or instrumentation change requires a separately agreed concrete scope."
+}
