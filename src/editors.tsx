@@ -63,6 +63,11 @@ import { herstelLijstvervolg } from "./tekst/lijst/vervolg";
 import { laadTekenobjecten, metTekenAnkers } from "./rekenblad/tekenAnkers";
 import { maakMarkeringenPlugin } from "./tekst/pagina/Markeringen";
 import { bereidTekstOpslagVoor } from "./tekst/gedeeld/opslagvoorbereiding";
+import { useSamen, useSamenVerbinding } from "./samen/samen";
+import { SamenStatus } from "./samen/SamenStatus";
+import type { CollaborationPresence } from "@betteroffice/docx/collaboration";
+import type { CollaborationAwareness } from "@betteroffice/xlsx/collaboration";
+import type { PptxPresence } from "@betteroffice/pptx/collaboration";
 
 const PRESENTATIE_PLUGINS = [tekstSelectiePlugin];
 import { usePresentatieStatus, useRekenbladStatus } from "./status/useEditorStatus";
@@ -108,6 +113,21 @@ export default function OfficeEditor(props: EditorProps) {
   const engineTaal = useEngineVertaling();
   const { t } = useTranslation("shell");
   const docx = useRef<DocxEditorRef>(null);
+  // Samen bewerken als de host (de SuperCloud-werkplek) het aanbiedt; anders opent het document gewoon (src/samen).
+  const samen = useSamen(props.naam, props.soort);
+  const samenVerbinding = useSamenVerbinding(samen, props.soort);
+  const samenKamer = samen.status === "samen" ? samen : null;
+  const meekijken = samenKamer?.kamer.recht === "lezen";
+  const samenOpties = samenKamer
+    ? {
+        clientId: samenKamer.clientId,
+        initialUpdate: samenKamer.kamer.stand ?? undefined,
+        onReplica: samenVerbinding.bijReplica,
+      }
+    : null;
+  const samenLabel = samenKamer ? (
+    <SamenStatus leden={samenVerbinding.leden} verbonden={samenVerbinding.verbonden} meekijken={meekijken} />
+  ) : null;
   const stopLijstvervolg = useRef<(() => void) | null>(null);
   useEffect(() => () => stopLijstvervolg.current?.(), []);
   const exporteren = useRef(false);
@@ -446,6 +466,8 @@ export default function OfficeEditor(props: EditorProps) {
     },
     [props.registreer],
   );
+  // Eerst weten of er al een gedeelde stand is: daaruit openen, of uit de bytes.
+  if (samen.status === "wachten") return <p className="office-loading">{t("loading.document")}</p>;
   if (props.soort === "docx")
     return (
       <RibbonFout.Provider value={(bericht) => props.fout(new Error(bericht))}>
@@ -457,6 +479,16 @@ export default function OfficeEditor(props: EditorProps) {
               key={herladen.sleutel}
               ref={docx}
               documentBuffer={herladen.bytes}
+              collaboration={
+                samenOpties
+                  ? {
+                      ...samenOpties,
+                      user: { name: samenKamer!.kamer.gebruiker.naam || "?" },
+                      presence: (samenVerbinding.provider as CollaborationPresence | null) ?? undefined,
+                    }
+                  : undefined
+              }
+              readOnly={meekijken || undefined}
               showFileOpen={false}
               showHelpMenu={false}
               plugins={tekstPlugins}
@@ -507,6 +539,7 @@ export default function OfficeEditor(props: EditorProps) {
               }
             />
             {spelling.element}
+            {samenLabel}
           </EditorZichtbaar.Provider>
           </DocumentLettertypen.Provider>
         </EditorApi.Provider>
@@ -530,7 +563,15 @@ export default function OfficeEditor(props: EditorProps) {
                 onSave={props.opslaan}
                 i18n={engineTaal.rekenblad}
                 className="office-rekenblad"
-                readOnly={props.inactief}
+                readOnly={props.inactief || meekijken}
+                collaboration={
+                  samenOpties
+                    ? {
+                        ...samenOpties,
+                        provider: (samenVerbinding.provider as CollaborationAwareness | null) ?? null,
+                      }
+                    : undefined
+                }
                 toolbar={
                   <RekenbladRibbon
                     bestand={props.bestandsmenu}
@@ -540,6 +581,7 @@ export default function OfficeEditor(props: EditorProps) {
               />
               <RekenbladKoppen host={rekenbladHost} api={rekenbladApi} laag={rekenbladLaag} />
               {rekenbladSpelling.element}
+              {samenLabel}
             </div>
           </EditorZichtbaar.Provider>
           </DocumentLettertypen.Provider>
@@ -570,7 +612,12 @@ export default function OfficeEditor(props: EditorProps) {
             onSave={props.opslaan}
             i18n={engineTaal.dia}
             className="office-presentatie"
-            readOnly={props.inactief}
+            readOnly={props.inactief || meekijken}
+            collaboration={
+              samenOpties
+                ? { ...samenOpties, presence: (samenVerbinding.provider as PptxPresence | null) ?? undefined }
+                : undefined
+            }
             toolbar={
               <PresentatieRibbon
                 bestand={props.bestandsmenu}
@@ -596,6 +643,7 @@ export default function OfficeEditor(props: EditorProps) {
             />
           )}
           {presentatieSpelling.element}
+          {samenLabel}
         </EditorZichtbaar.Provider>
         </DocumentLettertypen.Provider>
         </EditorApi.Provider>
