@@ -1,5 +1,7 @@
 /** Personal per-module default: a local snapshot, never a live source-file handle. */
 import type { Soort } from "../editors";
+import { DOMParser } from "@xmldom/xmldom";
+import { unzipSync } from "fflate";
 import { controleerPakket } from "../pakketcontrole";
 import { alsDocument, alsSjabloon } from "./pakket";
 
@@ -21,10 +23,29 @@ const voorkeur = (raw: unknown, soort: Soort): raw is Voorkeur => {
     typeof r.naam === "string" && !!r.naam.trim() && r.naam.length <= 200 && typeof r.datum === "number" && Number.isFinite(r.datum);
 };
 
+/** Container limits come first; this is a bounded main-XML check, not OOXML schema validation. */
+function controleerKopie(bytes: Uint8Array, soort: Soort) {
+  if (!bytes.length || bytes.length > MAX_SJABLOON_BYTES || controleerPakket(bytes, soort).macros) throw new Error("invalid-template");
+  const hoofd = { docx: "word/document.xml", xlsx: "xl/workbook.xml", pptx: "ppt/presentation.xml" }[soort];
+  const pakket = unzipSync(bytes, { filter: part => part.name === hoofd || part.name === "[Content_Types].xml" });
+  for (const [pad, root, namespaces] of [
+    [hoofd, { docx: "document", xlsx: "workbook", pptx: "presentation" }[soort], [
+      `http://schemas.openxmlformats.org/${{ docx: "wordprocessingml", xlsx: "spreadsheetml", pptx: "presentationml" }[soort]}/2006/main`,
+      `http://purl.oclc.org/ooxml/${{ docx: "wordprocessingml", xlsx: "spreadsheetml", pptx: "presentationml" }[soort]}/main`,
+    ]],
+    ["[Content_Types].xml", "Types", ["http://schemas.openxmlformats.org/package/2006/content-types"]],
+  ] as const) {
+    const xml = new TextDecoder("utf-8", { fatal: true }).decode(pakket[pad]);
+    if (/<!DOCTYPE|<!ENTITY/i.test(xml)) throw new Error("invalid-template");
+    const doc = new DOMParser({ onError: () => { throw new Error("invalid-template"); } }).parseFromString(xml, "application/xml");
+    if (!doc.documentElement || doc.documentElement.localName !== root || !namespaces.some(ns => ns === doc.documentElement.namespaceURI)) throw new Error("invalid-template");
+  }
+}
+
 /** Validate before any template conversion or persistent write. */
 export function sjabloonKopie(bytes: Uint8Array, soort: Soort): Uint8Array {
   if (!STANDAARD_MODULES.includes(soort) || !bytes.length || bytes.length > MAX_SJABLOON_BYTES) throw new Error("invalid-template");
-  if (controleerPakket(bytes, soort).macros) throw new Error("unsupported-template");
+  controleerKopie(bytes, soort);
   return alsSjabloon(bytes.slice(), soort).slice();
 }
 
@@ -37,7 +58,7 @@ export function standaardUitData(soort: Soort, meta: unknown, snapshot: unknown)
   if (kopie.id !== meta.id || kopie.soort !== soort || !(kopie.bytes instanceof Uint8Array)) return { status: "invalid", naam: meta.naam };
   try {
     // Keep the stored snapshot unchanged; the editor gets its own buffer later.
-    if (!kopie.bytes.length || kopie.bytes.length > MAX_SJABLOON_BYTES || controleerPakket(kopie.bytes, soort).macros) return { status: "invalid", naam: meta.naam };
+    controleerKopie(kopie.bytes, soort);
     return { status: "available", naam: meta.naam, bytes: kopie.bytes.slice() };
   } catch { return { status: "invalid", naam: meta.naam }; }
 }
