@@ -1,0 +1,269 @@
+{
+  "datum": "2026-11-30",
+  "basis_commit": "1b725154002fd56630692fa8ce1f44f921be57b7",
+  "onderwerp": "Geïsoleerde native-pending-fontpreflight functioneel getest maar niet gepromoveerd: tussentijdse feedback niet aangetoond",
+  "variant": "Ongewijzigde normale Linux-ELF10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643, zonder journaalfeature, schema2. Alleen eigen Xvfb/XDG/dbus/bronkopieën. Geen nieuwe binary, vendor-, standaarddist- of geïnstalleerde wijziging.",
+  "poort": {
+    "doel": "De nieuwe concrete native hasPendingInput-conditie gebruiken vóór toelating van een host-fontvraag. Geen bestaande workerquery verwijderen of fontset hergebruiken.",
+    "gedrag": "Eén wachtende pass, gedeelde 80ms-budgetstart per eigenaar; iedere10ms natuurlijke invoerrust/bronversie/eigenaar toetsen. Nieuwe pass geeft oude wacht vrij. Verouderde bronversie geeft null terug aan bestaande SDK-versieguard, die herplant. Budget kan bij nog pending invoer een actuele vraag toelaten; geen extra flush. Een verlopen budget krijgt timer0, geen negatief timerargument. Dit is een beleidsbudget op browserturns, geen gegarandeerde80ms-wallbovengrens.",
+    "adapter": "Alleen de unieke echte host-fontref en huidige bronengine worden omhuld. React-refsetter blijft nieuwe callbackfuncties ontvangen; laatste callback en descriptor worden bij opruimen hersteld. Andere engines gaan direct naar originele callback. Alleen tijdens het eigen invoermeetvenster actief; latere standaard Save/Discard/nieuwe-documentproeven lopen na herstel en accepteren geen nog actieve gatelevensduur."
+  },
+  "tests": {
+    "node": {
+      "geslaagd": 11,
+      "inhoud": "Tien poortgevallen en één adaptergeval. Directe Promise-/nullidentiteit, Unicode-fontresultaat ongewijzigd, bron-/pass-/eigenaarwissel, stop, deadline na vertraagde turn, sync/async foutidentiteit en React-setter/descriptor."
+    },
+    "sdk_callback": {
+      "geslaagd": 23,
+      "inhoud": "Negentien bestaande controles plus vier extra, uitgevoerd met de echte geëxtraheerde actuele layoutcallback. Natuurlijke rust, werkelijke bronversieguard zonder hostterugval, vervangen eigenaar zonder publicatie, oorspronkelijke workerfout zichtbaar. Privéfixture exposeert alleen context voor de eigenaarwissel; productbron ongewijzigd."
+    },
+    "syntaxis": "Injectie en privépoort gecontroleerd vóór geslaagde ronde."
+  },
+  "native": {
+    "native-v2": {
+      "geslaagd_functioneel": true,
+      "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+      "poort": {
+        "direct": 1,
+        "uitgesteld": 7,
+        "achterhaald": 4,
+        "verstuurd": 3,
+        "budget": 3,
+        "wachtend": false,
+        "maximum": 80,
+        "aanroepen": 8,
+        "ref_vervangen": 23
+      },
+      "hersteld": {
+        "voor": {
+          "direct": 1,
+          "uitgesteld": 7,
+          "achterhaald": 4,
+          "verstuurd": 3,
+          "budget": 3,
+          "wachtend": false,
+          "maximum": 80
+        },
+        "hersteld": true,
+        "descriptor": {
+          "configurable": true,
+          "writable": true
+        }
+      },
+      "worker_aanvragen": {
+        "applyUpdate": 8,
+        "fontRequirements": 4,
+        "sync": 1,
+        "null": 1,
+        "buildPages": 1
+      },
+      "invoer": {
+        "tekens": 62,
+        "interval_ms": 2,
+        "laatste_keyup_ms": 23190,
+        "begin_tot_bron_ms": 1283,
+        "laatste_keyup_tot_bron_ms": 217,
+        "laatste_keyup_tot_frame_ms": 1024.0000000000036,
+        "begin_tot_frame_ms": 2090.0000000000036,
+        "paginas": 65,
+        "laatste_frame_tekst": "euw bruikbaar zijn.VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes. Een snelle proefzin met gewone woorden en spaties EINDEPROEF.",
+        "wall_begin_tot_frame_ms": 2110,
+        "wall_verzonden_tot_frame_ms": 1991,
+        "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+      },
+      "body_exact": true,
+      "tabellen_exact": 128,
+      "styles_settings_bytegelijk": true,
+      "tussentijdse_framewijzigingen": [],
+      "nieuwe_tekst_met_pending": 0,
+      "grens": "Monitor neemt elke200ms een framelezing, bewaart alleen gewijzigde tekst. Geen volledige pollregistratie of fysieke paint/FPS. Geen bewijs van ongeobserveerde tussenframes of causaliteit."
+    },
+    "lang-kandidaat": {
+      "geslaagd_functioneel": true,
+      "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+      "poort": {
+        "direct": 1,
+        "uitgesteld": 61,
+        "achterhaald": 31,
+        "verstuurd": 30,
+        "budget": 30,
+        "wachtend": false,
+        "maximum": 80,
+        "aanroepen": 62,
+        "ref_vervangen": 76
+      },
+      "hersteld": {
+        "voor": {
+          "direct": 1,
+          "uitgesteld": 61,
+          "achterhaald": 31,
+          "verstuurd": 30,
+          "budget": 30,
+          "wachtend": false,
+          "maximum": 80
+        },
+        "hersteld": true,
+        "descriptor": {
+          "configurable": true,
+          "writable": true
+        }
+      },
+      "worker_aanvragen": {
+        "applyUpdate": 62,
+        "fontRequirements": 31,
+        "sync": 1,
+        "null": 1,
+        "buildPages": 1
+      },
+      "invoer": {
+        "tekens": 1132,
+        "interval_ms": 2,
+        "laatste_keyup_ms": 28887,
+        "begin_tot_bron_ms": 6713,
+        "laatste_keyup_tot_bron_ms": 181,
+        "laatste_keyup_tot_frame_ms": 1177,
+        "begin_tot_frame_ms": 7709,
+        "paginas": 65,
+        "laatste_frame_tekst": "entijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. EINDEPROEF.",
+        "wall_begin_tot_frame_ms": 7737,
+        "wall_verzonden_tot_frame_ms": 5874,
+        "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+      },
+      "body_exact": true,
+      "tabellen_exact": 128,
+      "styles_settings_bytegelijk": true,
+      "tussentijdse_framewijzigingen": [
+        {
+          "tijd": 22353,
+          "pending": false,
+          "tekst": "03Denk vooruit  Kies materialen die lang meegaan en opnieuw bruikbaar zijn.VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes.",
+          "meet_ms": 1
+        },
+        {
+          "tijd": 29969,
+          "pending": false,
+          "tekst": "03Denk vooruit  Kies materialen die lang meegaan en opnieuw bruikbaar zijn.VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. EINDEPROEF.",
+          "meet_ms": 1
+        }
+      ],
+      "nieuwe_tekst_met_pending": 0,
+      "grens": "Monitor neemt elke200ms een framelezing, bewaart alleen gewijzigde tekst. Geen volledige pollregistratie of fysieke paint/FPS. Geen bewijs van ongeobserveerde tussenframes of causaliteit."
+    },
+    "lang-controle": {
+      "geslaagd_functioneel": true,
+      "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+      "poort": {
+        "direct": 66,
+        "uitgesteld": 0,
+        "achterhaald": 0,
+        "verstuurd": 0,
+        "budget": 0,
+        "wachtend": false,
+        "maximum": 80,
+        "aanroepen": 66,
+        "ref_vervangen": 95
+      },
+      "hersteld": {
+        "voor": {
+          "direct": 66,
+          "uitgesteld": 0,
+          "achterhaald": 0,
+          "verstuurd": 0,
+          "budget": 0,
+          "wachtend": false,
+          "maximum": 80
+        },
+        "hersteld": true,
+        "descriptor": {
+          "configurable": true,
+          "writable": true
+        }
+      },
+      "worker_aanvragen": {
+        "releasePages": 1,
+        "applyUpdate": 66,
+        "fontRequirements": 66,
+        "sync": 1,
+        "null": 1,
+        "buildPages": 1,
+        "save": 1
+      },
+      "invoer": {
+        "tekens": 1132,
+        "interval_ms": 2,
+        "laatste_keyup_ms": 29760,
+        "begin_tot_bron_ms": 7573,
+        "laatste_keyup_tot_bron_ms": 193,
+        "laatste_keyup_tot_frame_ms": 1420,
+        "begin_tot_frame_ms": 8800,
+        "paginas": 65,
+        "laatste_frame_tekst": "entijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. EINDEPROEF.",
+        "wall_begin_tot_frame_ms": 9091,
+        "wall_verzonden_tot_frame_ms": 7183,
+        "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+      },
+      "body_exact": true,
+      "tabellen_exact": 128,
+      "styles_settings_bytegelijk": true,
+      "tussentijdse_framewijzigingen": [
+        {
+          "tijd": 22375,
+          "pending": false,
+          "tekst": "03Denk vooruit  Kies materialen die lang meegaan en opnieuw bruikbaar zijn.VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes.",
+          "meet_ms": 1
+        },
+        {
+          "tijd": 30916,
+          "pending": false,
+          "tekst": "03Denk vooruit  Kies materialen die lang meegaan en opnieuw bruikbaar zijn.VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. Deze langere invoer moet tussentijds zichtbaar blijven. EINDEPROEF.",
+          "meet_ms": 1
+        }
+      ],
+      "nieuwe_tekst_met_pending": 0,
+      "grens": "Monitor neemt elke200ms een framelezing, bewaart alleen gewijzigde tekst. Geen volledige pollregistratie of fysieke paint/FPS. Geen bewijs van ongeobserveerde tussenframes of causaliteit."
+    }
+  },
+  "functioneel": "Drie geslaagde native functieronden:62tekens met gate,1132met gate en1132directe controle, op2ms-fysieke invoer. Volledige bronexacte Undo/Redo; daarna selectie/vervangen/Save bij vastgehouden eigen antwoord en Niet opslaan/nieuw document/laat antwoord. Onafhankelijke ZIP/XML body exact origineel+eigen tekst+ S!,128tabellen exact en styles/settings bytegelijk. Alle foutcollecties leeg en instrumentatie hersteld. Dit bewijst niet volledige font/fallback/Unicode/IME- of gatelevensduurdekking.",
+  "bevinding": {
+    "kort": "Vier daadwerkelijk verzonden fontvragen, één sync. Zeven uitgestelde callbackpogingen, vier achterhaalde, drie op budget gestart en één direct. Geen ongestoorde A/B-claim.",
+    "lang": "Poort31fonts/1sync tegenover directe controle66fonts/1sync. Gate62callbackpogingen,31achterhaald,30budgetstarts plus1direct. Beide veranderingsmonitors bewaren slechts begin- en eindtekst; geen nieuw tekstmonster met pending=true. Monitor leest iedere200ms maar bewaart uitsluitend gewijzigde tekst; pollfrequentie en mogelijke tussenliggende frames niet volledig geregistreerd. Geen fysiek paint/FPS-bewijs.",
+    "tijden": "Ruwe wall invoerstart tot renderlijst plus2rAF7737ms tegenover9091ms, één opeenvolgend paar. Controle bevat bovendien één worker-saveaanvraag binnen meetvenster, aanvrager niet vastgesteld. Geen ABBA, causaal winstbewijs of herstelvrije invoer.",
+    "besluit": "Geen productpromotie. Minder fontaanvragen toont geen tussentijdse zichtbare feedback aan. De budgetpoort garandeert alleen querytoelating, niet een tijdig geldige layout na de bestaande bronversieguard. Ook controle heeft geen gemeten tussentijdse tekst: geen nieuwe regressie bewezen. Geen volgende timer-/wachtrijvariant blind herhalen."
+  },
+  "proefproblemen": [
+    "Eerste native adapter vond0fontrefs/1engine doordat alleen voorouders werden onderzocht. Expliciet vóór mutatie afgekeurd; rapport/log/beeld behouden. Begrensde traversal van eigen DOM-fibers vond daarna unieke ref; drie functieronden groen.",
+    "Timergrens verduidelijkt: na een achterhaalde pass kan een volgende browserturn voorbij het budget liggen. Nieuw timerargument expliciet minimaal0; extra deterministische grensproef groen. Eerste native afkeuring gebruikte eerste injectie maar bereikte die poort niet."
+  ],
+  "visueel": {
+    "bekeken": [
+      "lang-kandidaat/invoer-redo.png",
+      "lang-controle/invoer-redo.png"
+    ],
+    "bevinding": [
+      "Volledige lange proeftekst tot EINDEPROEF zichtbaar na Undo/Redo.",
+      "Beide slotpagina’s tonen dezelfde tekst en tabelomgeving op het bekeken eindmoment; cursorbeeld kan verschillen."
+    ],
+    "grens": "Geen pixelvergelijking, fysieke paint/FPS, volledige65-pagina-/glyph-/overlay-/toegankelijkheidsacceptatie of bewijs van tussentijdse frames."
+  },
+  "behoud": {
+    "desktopreferenties_exact": 79,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 79
+  },
+  "niet_gedaan": [
+    "Geen productbron/build/volledige suite/TypeScript/native herbouw of CI, geen andere platforms/edities/installers/hosted, journaalfeature/schema3.",
+    "Geen volledige native Unicode/fallback/fontopmaak/cel/sleep/IME/groteplak/langelevensduur- of gatelevensduurfoutacceptatie. De verplichte feedbackeis is niet aangetoond, daarom geen verdere acceptatie of ABBA-promotie uitgevoerd.",
+    "Geen volledige glyph/pixel/65-pagina-/overlay-/toegankelijkheidsacceptatie. Normale frontend mist herstelmarker. Geen issue/migratiegebied gesloten; ernstige Writer-lag blijft open."
+  ],
+  "volgende_concrete_stap": "Onderzoek de bestaande Rust-layout_font_requirements/FontRequirementCollector-route op de actieve269db-kern: kan de volledige actuele fontverzameling worden berekend zonder de volledige resident bodylayout op te bouwen of de render-/paginacache te veranderen? Eerst primaire lowerer/collector en stijl/theme/header/footer/noot/preview-/Unicode-afhankelijkheden vastleggen, vervolgens exact gepaard corpus plus bron/vector/retained-layoutbewaking. Geen directe fontcache over epochs zonder bewezen mutatiebewijs en geen blinde herhaling van de afgewezen replicaB/voorvluchtrijen. Pas een semantisch bewezen private kernvariant native op feedback en gewone korte/rijke ABBA toetsen. Database laatst.",
+  "archief": {
+    "bestand": "2026-11-30-writer-invoer-voorvlucht.tar.gz",
+    "sha256": "dd198bb4c3ac9531f8499d5067656b539a50d225f61b2b9ed548aa6fffef9226",
+    "bestanden": 55,
+    "manifest_sha256": "d0a21bd9ead75c4a3535188a685f0fa5a7315dc84d4e12162901057d5381cd41",
+    "alle_manifestbestanden_teruggelezen_en_exact": true
+  }
+}
