@@ -67,7 +67,7 @@ class DarwinXattrReader:
         value=self.read_quarantine(own_existing_file)
         return {'reader':'Darwin listxattr/getxattr read-only ABI','library':LIBRARY,
           'platform':sys.platform,'machine':platform.machine(),'options':NOFOLLOW,
-          'getxattrPosition':0,'bufferLimit':MAX_BYTES,'listCallsObserved':self.list_reads,
+          'getxattrPosition':0,'bufferLimit':MAX_BYTES,'nameListReadsObserved':self.list_reads,
           'getxattrSymbolResolved':True,'positiveValueReadObserved':self.value_reads>0,
           'ownFileQuarantinePresentInAccessibleNames':value is not None,
           'ownValueBytes':len(value) if value is not None else None,

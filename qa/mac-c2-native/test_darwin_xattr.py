@@ -50,7 +50,7 @@ class DarwinABI(unittest.TestCase):
         lib=FakeLibrary(names=b'')
         with fake_reader(lib) as reader:record=reader.preflight('/own/file')
         self.assertFalse(record['positiveValueReadObserved']);self.assertFalse(record['ownFileQuarantinePresentInAccessibleNames'])
-        self.assertEqual(record['listCallsObserved'],2);self.assertEqual(lib.getxattr.calls,[])
+        self.assertEqual(record['nameListReadsObserved'],2);self.assertEqual(lib.getxattr.calls,[])
         self.assertFalse(record['attributesWritten'])
     def test_unsupported_platform_stops_before_library_load(self):
         with patch.object(d.sys,'platform','linux'),patch.object(d.C,'CDLL') as loader:
