@@ -1,33 +1,37 @@
 /** Optimized Suite /office/ UI; isolated production print component, never native. */
 import assert from "node:assert/strict";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
-import { preview } from "vite";
-import { chromium } from "playwright";
-import { unzipSync } from "fflate";
-import { allocation, hash, freshOutput, identity, verifyPrint } from "./contracts.mjs";
-import { verifyBuildReceipt } from "../../../scripts/writer-proefbuild.mjs";
-const approved = await allocation(process.argv[2]);
-const appDir = process.argv[3], printDir = process.argv[4];
-const out = await freshOutput(process.argv[5]);
+import { allocation, hash, freshOutput, localOutput, disjointOutputs, sourceFile, harnessFile, loadSourceModule, loadSourceDependency, sourceRequire, identity, verifyPrint, withDeadline } from "./contracts.mjs";
+const approved = await allocation(process.argv[2]), ctx = approved;
+const appDir = localOutput(ctx, process.argv[3]), printDir = localOutput(ctx, process.argv[4]);
+const out = await freshOutput(ctx, process.argv[5]);
+disjointOutputs(appDir, printDir, out, appDir + ".build.json", appDir + ".office-envelope.json", printDir + ".build.json");
+const { verifyBuildReceipt } = await loadSourceModule(ctx, "scripts/writer-proefbuild.mjs");
+const { preview } = await loadSourceDependency(ctx, "vite");
+const { chromium } = sourceRequire(ctx)("playwright");
+const { unzipSync } = sourceRequire(ctx)("fflate");
 const appReceiptPath = appDir + ".build.json", printReceiptPath = printDir + ".build.json";
 const appReceiptRaw = await readFile(appReceiptPath);
-const appReceipt = await verifyBuildReceipt({ outDir: appDir, route: "/office/", receiptPath: appReceiptPath });
+const appReceipt = await verifyBuildReceipt({ outDir: appDir, route: "/office/", receiptPath: appReceiptPath, cwd: ctx.sourceRoot });
 const envelopeRaw = await readFile(appDir + ".office-envelope.json"), envelope = JSON.parse(envelopeRaw);
-assert.equal(envelope.schema, "chord380-optimized-office-build-v1");
+assert.equal(envelope.schema, "chord380-optimized-office-build-v2");
 assert.equal(envelope.variant, "office"); assert.equal(envelope.route, "/office/");
 assert.equal(envelope.source, approved.value.source); assert.equal(envelope.tree, approved.value.tree);
 assert.equal(envelope.allocationSha256, approved.sha256);
+assert.deepEqual(envelope.producer, ctx.producer);
+assert.deepEqual(envelope.execution, ctx.execution);
 assert.equal(envelope.receiptSha256, hash(appReceiptRaw));
-assert.equal(envelope.builderSha256, hash(await readFile("scripts/writer-proefbuild.mjs")));
-assert.equal(envelope.wrapperSha256, hash(await readFile("qa/sxc-chord-render/optimized/build-app.mjs")));
-const printBefore = await verifyPrint(printDir, printReceiptPath, approved.value);
+assert.equal(envelope.builderSha256, hash(await readFile(sourceFile(ctx, "scripts/writer-proefbuild.mjs"))));
+assert.equal(envelope.wrapperSha256, hash(await readFile(harnessFile(ctx, "qa/sxc-chord-render/optimized/build-app.mjs"))));
+const printBefore = await verifyPrint(ctx, printDir, printReceiptPath);
 assert.equal(printBefore.receipt.allocationSha256, approved.sha256);
-const source = await readFile("qa/sxc-chord-render/fixtures/calcshapes-converted.xlsx");
+const source = await readFile(sourceFile(ctx, "qa/sxc-chord-render/fixtures/calcshapes-converted.xlsx"));
 assert.equal(hash(source), "7b3410fa3b5cb0897bf6a4caf61390e65199aa5e9f5c1f95f3025c49932c1196");
-const originalSxc = hash(await readFile("qa/sxc-chord-render/fixtures/calcshapes.sxc"));
+const originalSxc = hash(await readFile(sourceFile(ctx, "qa/sxc-chord-render/fixtures/calcshapes.sxc")));
 assert.equal(originalSxc, "9a367d8e849001453b7d5684401f769abd63a621165ea3878da9d64b6fe2de2d");
 await mkdir(out);
-const report = { sourceCommit: appReceipt.source, sourceTree: appReceipt.tree,
+const report = { sourceCommit: appReceipt.source, sourceTree: appReceipt.tree, producer: ctx.producer, execution: ctx.execution,
+  checkoutRoots: { application: ctx.sourceRoot, producer: ctx.harnessRoot },
   scope: "Optimized Office Suite /office/ XLSX upload/edit/UndoRedo/download/fresh-context reopen and separately served exact-source print component. No direct SXC conversion/native/complete PDF claim.",
   allocationSha256: approved.sha256, appBuild: appReceipt, appReceiptSha256: hash(appReceiptRaw), officeEnvelope: envelope,
   printBuild: printBefore.receipt, printReceiptSha256: printBefore.rawSha256,
@@ -47,7 +51,7 @@ function watchStatic(p, base, files, phase) {
       assert(!/(^|\/)(src|@vite|@fs|@id)(\/|$)/.test(name), "Development source request rejected");
       assert(files[name], "Response has no full-output receipt member: " + name);
       assert.equal(response.status(), 200, "Static response failed: " + name);
-      const digest = hash(await response.body());
+      const digest = hash(await withDeadline(() => response.body(), "Static response body", 30000));
       assert.equal(digest, files[name], "Served bytes differ from build receipt: " + name);
       report.staticResponses.push({ phase, path: name, sha256: digest, status: response.status() });
     })().catch(e => { report.staticFailures.push(String(e.stack || e)); });
@@ -61,12 +65,14 @@ function watchStatic(p, base, files, phase) {
 }
 async function settleStatic() {
   let count;
-  do { count = responseTasks.length; await Promise.all(responseTasks.slice()); } while (count !== responseTasks.length);
+  do { count = responseTasks.length; await withDeadline(() => Promise.all(responseTasks.slice()), "Static evidence drain", 30000); } while (count !== responseTasks.length);
   assert.deepEqual(report.staticFailures, []);
 }
 async function stopServer() {
   if (!server) return;
-  await new Promise((done, reject) => server.httpServer.close(e => e ? reject(e) : done()));
+  const own = server.httpServer;
+  try { await withDeadline(() => new Promise((done, reject) => own.close(e => e ? reject(e) : done())), "Own static server close"); }
+  catch (e) { own.closeAllConnections?.(); throw e; }
   server = undefined;
 }
 function objectParts(bytes) {
@@ -285,19 +291,20 @@ try {
   report.printComponentScope = "Exact production-source isolated canvas component, no app print-dialog/native/PDF workflow acceptance";
   assert.deepEqual(printErrors, []); await settleStatic();
   await context.close(); context = undefined; await stopServer();
-  const appAfter = await verifyBuildReceipt({ outDir: appDir, route: "/office/", receiptPath: appReceiptPath });
+  const appAfter = await verifyBuildReceipt({ outDir: appDir, route: "/office/", receiptPath: appReceiptPath, cwd: ctx.sourceRoot });
   assert.deepEqual(appAfter, appReceipt);
   assert.equal(hash(await readFile(appReceiptPath)), hash(appReceiptRaw));
   assert.equal(hash(await readFile(appDir + ".office-envelope.json")), hash(envelopeRaw));
-  assert.deepEqual(await verifyPrint(printDir, printReceiptPath, approved.value), printBefore);
-  assert.deepEqual(identity(), { source: approved.value.source, tree: approved.value.tree });
-  assert.equal(hash(await readFile("qa/sxc-chord-render/fixtures/calcshapes.sxc")), originalSxc);
-  assert.equal(hash(await readFile("qa/sxc-chord-render/fixtures/calcshapes-converted.xlsx")), hash(source));
+  assert.deepEqual(await verifyPrint(ctx, printDir, printReceiptPath), printBefore);
+  assert.deepEqual(identity(ctx.sourceRoot), ctx.application);
+  assert.deepEqual(identity(ctx.harnessRoot), ctx.producer);
+  assert.equal(hash(await readFile(sourceFile(ctx, "qa/sxc-chord-render/fixtures/calcshapes.sxc"))), originalSxc);
+  assert.equal(hash(await readFile(sourceFile(ctx, "qa/sxc-chord-render/fixtures/calcshapes-converted.xlsx"))), hash(source));
   report.buildsVerifiedBeforeAndAfter = true; report.sourceUnchanged = true;
   report.status = "functional-collected-optimized-office-and-separate-print-pending-xml-audit";
 } catch (e) {
   primaryError = e; report.error = String(e.stack || e);
-  try { if (page) await page.screenshot({ path: `${out}/failure.png` }); } catch (captureError) { report.captureError = String(captureError); }
+  try { if (page) await page.screenshot({ path: `${out}/failure.png`, timeout: 5000 }); } catch (captureError) { report.captureError = String(captureError); }
 } finally {
   const cleanupErrors = [];
   for (const [name, close] of [
@@ -305,7 +312,7 @@ try {
     ["ownBrowserClosed", async () => { if (browser) { await browser.close(); browser = undefined; } }],
     ["ownStaticServersClosed", stopServer],
   ]) {
-    try { await close(); report.cleanup[name] = true; }
+    try { await withDeadline(close, name); report.cleanup[name] = true; }
     catch (e) { report.cleanup[name] = false; cleanupErrors.push(String(e.stack || e)); }
   }
   try { await settleStatic(); } catch (e) { primaryError ||= e; }

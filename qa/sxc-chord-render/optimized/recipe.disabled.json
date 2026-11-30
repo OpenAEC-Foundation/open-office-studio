@@ -1,5 +1,5 @@
 {
-  "status": "PREPARED_DISABLED_NOT_RUNTIME_VALIDATED",
+  "status": "PREPARED_DISABLED_SPLIT_CHECKOUT_NOT_RUNTIME_VALIDATED",
   "executionApproved": false,
   "authoringBase": "d2b4b7ee1296af08877ab6b252a7ba40b80cad1d",
   "finalC2Source": null,
@@ -27,8 +27,13 @@
   "proposedCommands": [
     [
       "node",
-      "qa/sxc-chord-render/optimized/preflight.mjs",
+      "../qa-producer/qa/sxc-chord-render/optimized/preflight.mjs",
       ".local/chord380-approved.json"
+    ],
+    [
+      "node",
+      "--test",
+      "../qa-producer/qa/sxc-chord-render/optimized/contracts.node-test.mjs"
     ],
     [
       "pnpm",
@@ -52,19 +57,19 @@
     ],
     [
       "node",
-      "qa/sxc-chord-render/optimized/build-app.mjs",
+      "../qa-producer/qa/sxc-chord-render/optimized/build-app.mjs",
       ".local/chord380-approved.json",
       ".local/chord380-optimized-office"
     ],
     [
       "node",
-      "qa/sxc-chord-render/optimized/build-print.mjs",
+      "../qa-producer/qa/sxc-chord-render/optimized/build-print.mjs",
       ".local/chord380-approved.json",
       ".local/chord380-print-component"
     ],
     [
       "node",
-      "qa/sxc-chord-render/optimized/run.mjs",
+      "../qa-producer/qa/sxc-chord-render/optimized/run.mjs",
       ".local/chord380-approved.json",
       ".local/chord380-optimized-office",
       ".local/chord380-print-component",
@@ -73,22 +78,24 @@
     [
       "python3",
       "-B",
-      "qa/sxc-chord-render/optimized/audit_outputs.py",
+      "../qa-producer/qa/sxc-chord-render/optimized/audit_outputs.py",
       ".local/chord380-optimized-proof"
     ]
   ],
-  "sourceChecksReuse": "Root may omit repeated25/TSC only when a valid receipt covers exact same frozen C2 point. Existing d2b4 local checks and42d history are not automatically C2 receipts.",
+  "sourceChecksReuse": "Product25/TSC already checked at D2; integration decides exact-C2 source-check reuse. Metadata/path contracts are distinct from those25product tests.",
   "environment": {
     "VITE_STUDIO_VARIANT": "office",
     "OOS_LETTERTYPEN_OFFLINE": "1",
-    "OOS_WOORDENBOEKEN_OFFLINE": "1"
+    "OOS_WOORDENBOEKEN_OFFLINE": "1",
+    "CHORD380_APP_ROOT": "$GITHUB_WORKSPACE/application"
   },
   "alwaysRetain": [
     "explicit allocation JSON and review manifest",
     "both full-output build receipts and office variant envelope",
     "actual source-test/typecheck logs if run",
     "three actual downloaded XLSX, original screenshots, four component PNGs, raw report/static-response hashes and independent audit",
-    "official own CI run/job/attempt/artifact metadata/digest after actual execution"
+    "official own CI run/job/attempt/artifact metadata/digest after actual execution",
+    "generated print input entry/HTML hashes and source/producer role bindings, plus actual workflowHead/ref/job execution snapshot"
   ],
   "doNotUpload": [
     "node_modules",
@@ -102,5 +109,11 @@
     "One real /office/ app route. Print is a separate static component with source modules bundled at build time; never /src browser imports or app model setters",
     "Not native Windows/Linux/macOS, full PDF workflow, GIF/general-image or all-SXC acceptance",
     "Original25tests, geometry fixtures, dev harness, and historical raw FAILs remain unchanged"
-  ]
+  ],
+  "layout": {
+    "application": "application/ checkout at actual future C2; Node dependencies installed here only; all commands run with this cwd",
+    "producer": "qa-producer/ checkout at reviewed QA pin, disjoint from application; no production imports may resolve from here",
+    "environment": "CHORD380_APP_ROOT=$GITHUB_WORKSPACE/application",
+    "print": "Generated entry in application/.local resolves two production imports to application/src; immutable modern XLSX fixture is also read from C2 and checked against the independent QA oracle"
+  }
 }

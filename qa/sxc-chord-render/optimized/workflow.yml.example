@@ -1,0 +1,86 @@
+# DISABLED EXAMPLE ONLY. Not in .github/workflows and job is explicitly false.
+# Registration/enablement/dispatch requires coordinator review and actual frozen C2.
+name: Chord380 optimized browser proposal
+on:
+  workflow_dispatch:
+    inputs:
+      application_commit: { required: true, type: string }
+      application_tree: { required: true, type: string }
+      producer_commit: { required: true, type: string }
+      producer_tree: { required: true, type: string }
+      review_manifest_sha256: { required: true, type: string }
+permissions:
+  contents: read
+jobs:
+  optimized:
+    if: ${{ false }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: application
+    env:
+      CHORD380_APP_ROOT: ${{ github.workspace }}/application
+      VITE_STUDIO_VARIANT: office
+      OOS_LETTERTYPEN_OFFLINE: '1'
+      OOS_WOORDENBOEKEN_OFFLINE: '1'
+      APP_PIN: ${{ inputs.application_commit }}
+      APP_TREE: ${{ inputs.application_tree }}
+      QA_PIN: ${{ inputs.producer_commit }}
+      QA_TREE: ${{ inputs.producer_tree }}
+      MANIFEST_SHA: ${{ inputs.review_manifest_sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.producer_commit }}
+          path: qa-producer
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.application_commit }}
+          path: application
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      # Coordinator must provision the established frontend fonts/dictionaries
+      # cache before enabling. Offline cache miss is FAIL, never a predev fallback.
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Explicit allocation copied from reviewed inputs, not inferred HEAD
+        run: |
+          python3 - <<'PY'
+          import os, json
+          from pathlib import Path
+          p=Path('.local/chord380-approved.json'); p.parent.mkdir(exist_ok=True)
+          p.write_text(json.dumps(dict(approved=True,
+              scope='chord380-optimized-office-and-print-component', variant='office', route='/office/',
+              source=os.environ['APP_PIN'], tree=os.environ['APP_TREE'],
+              harnessSource=os.environ['QA_PIN'], harnessTree=os.environ['QA_TREE'],
+              runId=os.environ['GITHUB_RUN_ID'], attempt=os.environ['GITHUB_RUN_ATTEMPT'],
+              reviewManifestSha256=os.environ['MANIFEST_SHA']))+'\n')
+          PY
+      - run: node ../qa-producer/qa/sxc-chord-render/optimized/preflight.mjs .local/chord380-approved.json
+      - run: node --test ../qa-producer/qa/sxc-chord-render/optimized/contracts.node-test.mjs
+      # Exact-C2 product source checks may be reused only by coordinator disposition.
+      - run: node ../qa-producer/qa/sxc-chord-render/optimized/build-app.mjs .local/chord380-approved.json .local/chord380-optimized-office
+      - run: node ../qa-producer/qa/sxc-chord-render/optimized/build-print.mjs .local/chord380-approved.json .local/chord380-print-component
+      - run: node ../qa-producer/qa/sxc-chord-render/optimized/run.mjs .local/chord380-approved.json .local/chord380-optimized-office .local/chord380-print-component .local/chord380-optimized-proof
+      - run: python3 -B ../qa-producer/qa/sxc-chord-render/optimized/audit_outputs.py .local/chord380-optimized-proof > .local/chord380-independent-xml.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chord380-optimized-proof
+          include-hidden-files: true
+          path: |
+            application/.local/chord380-approved.json
+            application/.local/chord380-*.build.json
+            application/.local/chord380-*.office-envelope.json
+            application/.local/chord380-print-component.input/
+            application/.local/chord380-optimized-proof/
+            application/.local/chord380-independent-xml.json
+            qa-producer/qa/sxc-chord-render/optimized/review-manifest.json

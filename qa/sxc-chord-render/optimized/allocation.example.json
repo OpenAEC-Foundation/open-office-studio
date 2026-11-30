@@ -8,5 +8,7 @@
   "runId": null,
   "attempt": null,
   "reviewManifestSha256": null,
-  "note": "DISABLED. Only coordinator may allocate exact reviewed C2 source/tree/own Linux run/attempt and reviewed manifest digest. No automatic approval or C1 substitution."
+  "note": "DISABLED. Coordinator allocates clean disjoint application C2 and reviewed QA producer commits/trees, own Linux run/attempt and split review-manifest digest. CHORD380_APP_ROOT is explicit; cwd must be the C2 root. No root/pin fallback.",
+  "harnessSource": null,
+  "harnessTree": null
 }

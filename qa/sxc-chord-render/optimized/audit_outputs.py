@@ -23,7 +23,13 @@ def audit(output):
         assert r["source"] == report["sourceCommit"] and r["tree"] == report["sourceTree"]
     assert app["route"] == "/office/" and app["base"] == "./"
     assert report["officeEnvelope"]["variant"] == "office"
-    assert component["schema"] == "chord380-production-print-component-v1"
+    assert component["schema"] == "chord380-production-print-component-v2"
+    assert component["producer"] == report["producer"] == report["officeEnvelope"]["producer"]
+    roots = report["checkoutRoots"]
+    assert roots["application"] != roots["producer"]
+    for path in component["productionImports"]:
+        assert Path(path).is_relative_to(Path(roots["application"]) / "src")
+        assert not Path(path).is_relative_to(Path(roots["producer"]))
     for response in report["staticResponses"]:
         assert response["phase"] in ["office", "print-component"]
         receipt = app if response["phase"] == "office" else component

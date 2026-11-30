@@ -1,7 +1,7 @@
 /** Separate production-bundled print component; NEVER imported into the app page. */
-import { leesTekenobjecten } from "../../../../src/rekenblad/tekenobjecten.ts";
-import { tekenObjectenOpCanvas } from "../../../../src/rekenblad/tekenobjectCanvas.ts";
-import sourceUrl from "../../fixtures/calcshapes-converted.xlsx?url";
+import { leesTekenobjecten } from "__CHORD380_SOURCE_OBJECTS__";
+import { tekenObjectenOpCanvas } from "__CHORD380_SOURCE_CANVAS__";
+import sourceUrl from "__CHORD380_SOURCE_FIXTURE__";
 window.__chord380Print = { status: "running" };
 try {
   const response = await fetch(sourceUrl);

@@ -1,0 +1,178 @@
+TAP version 13
+# Subtest: binds different real clean application and producer commits
+ok 1 - binds different real clean application and producer commits
+  ---
+  duration_ms: 1818.5459
+  type: 'test'
+  ...
+# Subtest: rejects missing application or QA roots
+ok 2 - rejects missing application or QA roots
+  ---
+  duration_ms: 1.1209
+  type: 'test'
+  ...
+# Subtest: rejects the same checkout as producer and C2
+ok 3 - rejects the same checkout as producer and C2
+  ---
+  duration_ms: 1.8802
+  type: 'test'
+  ...
+# Subtest: rejects nested checkouts before any source use
+ok 4 - rejects nested checkouts before any source use
+  ---
+  duration_ms: 2.0589
+  type: 'test'
+  ...
+# Subtest: rejects source/producer root swaps
+ok 5 - rejects source/producer root swaps
+  ---
+  duration_ms: 462.179
+  type: 'test'
+  ...
+# Subtest: rejects stale application pin
+ok 6 - rejects stale application pin
+  ---
+  duration_ms: 142.941
+  type: 'test'
+  ...
+# Subtest: rejects stale producer pin
+ok 7 - rejects stale producer pin
+  ---
+  duration_ms: 332.9876
+  type: 'test'
+  ...
+# Subtest: rejects dirty C2 instead of accepting a source loan
+ok 8 - rejects dirty C2 instead of accepting a source loan
+  ---
+  duration_ms: 60.4415
+  type: 'test'
+  ...
+# Subtest: rejects dirty QA producer
+ok 9 - rejects dirty QA producer
+  ---
+  duration_ms: 241.237
+  type: 'test'
+  ...
+# Subtest: same relative filename resolves to the declared checkout only
+ok 10 - same relative filename resolves to the declared checkout only
+  ---
+  duration_ms: 2.1308
+  type: 'test'
+  ...
+# Subtest: print generation points every module/fixture import to C2
+ok 11 - print generation points every module/fixture import to C2
+  ---
+  duration_ms: 0.9069
+  type: 'test'
+  ...
+# Subtest: actual print template also binds its imports to C2
+ok 12 - actual print template also binds its imports to C2
+  ---
+  duration_ms: 1.8269
+  type: 'test'
+  ...
+# Subtest: print generation refuses missing or duplicate source markers
+ok 13 - print generation refuses missing or duplicate source markers
+  ---
+  duration_ms: 2.3314
+  type: 'test'
+  ...
+# Subtest: print generation rejects a fourth mixed-root import
+ok 14 - print generation rejects a fourth mixed-root import
+  ---
+  duration_ms: 1.884
+  type: 'test'
+  ...
+# Subtest: pins are checked against both roots rather than matching a QA copy
+ok 15 - pins are checked against both roots rather than matching a QA copy
+  ---
+  duration_ms: 7.1422
+  type: 'test'
+  ...
+# Subtest: changed producer helper bytes are rejected
+ok 16 - changed producer helper bytes are rejected
+  ---
+  duration_ms: 7.0468
+  type: 'test'
+  ...
+# Subtest: changed application productionbuilder helper bytes are rejected
+ok 17 - changed application productionbuilder helper bytes are rejected
+  ---
+  duration_ms: 5.0704
+  type: 'test'
+  ...
+# Subtest: dependencies load from C2 node_modules instead of producer modules
+ok 18 - dependencies load from C2 node_modules instead of producer modules
+  ---
+  duration_ms: 112.1342
+  type: 'test'
+  ...
+# Subtest: dependency fallback outside C2 is rejected
+ok 19 - dependency fallback outside C2 is rejected
+  ---
+  duration_ms: 9.4103
+  type: 'test'
+  ...
+# Subtest: proof paths cannot alias, nest in, or contain qualified builds
+ok 20 - proof paths cannot alias, nest in, or contain qualified builds
+  ---
+  duration_ms: 2.1205
+  type: 'test'
+  ...
+# Subtest: output requires private C2 .local and cannot overwrite a prior result
+ok 21 - output requires private C2 .local and cannot overwrite a prior result
+  ---
+  duration_ms: 5.0293
+  type: 'test'
+  ...
+# Subtest: cleanup deadline rejects a hung closer without a real resource
+ok 22 - cleanup deadline rejects a hung closer without a real resource
+  ---
+  duration_ms: 15.4252
+  type: 'test'
+  ...
+# Subtest: cleanup deadline allows completed closer
+ok 23 - cleanup deadline allows completed closer
+  ---
+  duration_ms: 0.4397
+  type: 'test'
+  ...
+# Subtest: receipt binds actual C2 and separate producer metadata (data fixture only)
+ok 24 - receipt binds actual C2 and separate producer metadata (data fixture only)
+  ---
+  duration_ms: 30.5943
+  type: 'test'
+  ...
+# Subtest: receipt rejects wrong producer despite matching application
+ok 25 - receipt rejects wrong producer despite matching application
+  ---
+  duration_ms: 13.2882
+  type: 'test'
+  ...
+# Subtest: receipt rejects QA source loan even with valid commits and output hashes
+ok 26 - receipt rejects QA source loan even with valid commits and output hashes
+  ---
+  duration_ms: 15.3229
+  type: 'test'
+  ...
+# Subtest: receipt rejects a changed generated entry even with a recomputed digest
+ok 27 - receipt rejects a changed generated entry even with a recomputed digest
+  ---
+  duration_ms: 18.4585
+  type: 'test'
+  ...
+# Subtest: full output receipt rejects added files after binding
+ok 28 - full output receipt rejects added files after binding
+  ---
+  duration_ms: 47.5178
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3508.9617

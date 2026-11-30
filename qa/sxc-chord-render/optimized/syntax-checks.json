@@ -1,62 +1,54 @@
 {
-  "status": "PREPARED_DISABLED_SYNTAX_CHECKED_ONLY",
-  "frontendBuildExecuted": false,
-  "browserOrComponentExecuted": false,
-  "ciDispatched": false,
-  "nativeExecuted": false,
-  "historicalPixelOracleBodyLiteralExceptBuildTimeImports": true,
-  "originalFixtureTestsDevHarnessUnchangedFromD2b4": true,
+  "status": "SYNTAX_AND_CONTRACTS_ONLY_NOT_RUNTIME_ACCEPTANCE",
   "checks": [
     {
       "path": "qa/sxc-chord-render/optimized/build-app.mjs",
-      "kind": "syntax-only node --check (no module imports/execution)",
-      "exitCode": 0,
-      "stdout": "",
-      "stderr": ""
+      "syntaxOnly": true,
+      "exitCode": 0
     },
     {
       "path": "qa/sxc-chord-render/optimized/build-print.mjs",
-      "kind": "syntax-only node --check (no module imports/execution)",
-      "exitCode": 0,
-      "stdout": "",
-      "stderr": ""
+      "syntaxOnly": true,
+      "exitCode": 0
     },
     {
       "path": "qa/sxc-chord-render/optimized/contracts.mjs",
-      "kind": "syntax-only node --check (no module imports/execution)",
-      "exitCode": 0,
-      "stdout": "",
-      "stderr": ""
+      "syntaxOnly": true,
+      "exitCode": 0
+    },
+    {
+      "path": "qa/sxc-chord-render/optimized/contracts.node-test.mjs",
+      "syntaxOnly": true,
+      "exitCode": 0
     },
     {
       "path": "qa/sxc-chord-render/optimized/preflight.mjs",
-      "kind": "syntax-only node --check (no module imports/execution)",
-      "exitCode": 0,
-      "stdout": "",
-      "stderr": ""
+      "syntaxOnly": true,
+      "exitCode": 0
     },
     {
       "path": "qa/sxc-chord-render/optimized/print/component.mjs",
-      "kind": "syntax-only node --check (no module imports/execution)",
-      "exitCode": 0,
-      "stdout": "",
-      "stderr": ""
+      "syntaxOnly": true,
+      "exitCode": 0
     },
     {
       "path": "qa/sxc-chord-render/optimized/run.mjs",
-      "kind": "syntax-only node --check (no module imports/execution)",
-      "exitCode": 0,
-      "stdout": "",
-      "stderr": ""
+      "syntaxOnly": true,
+      "exitCode": 0
     },
     {
       "path": "qa/sxc-chord-render/optimized/audit_outputs.py",
-      "kind": "ast.parse only; no import or audit execution",
+      "kind": "AST-only",
       "exitCode": 0
+    },
+    {
+      "path": "qa/sxc-chord-render/optimized/workflow.yml.example",
+      "kind": "manual source only; job false and outside .github/workflows",
+      "limit": "PyYAML unavailable; no package installed"
     }
   ],
-  "limits": [
-    "Syntax does not verify imports, production bundling, preview behavior, asset hashes, UI, pixels, XML downloads or cleanup.",
-    "No execution allocation is implied. Root code/commands/hash review and actual C2 allocation remain required."
-  ]
+  "frontendBuildExecuted": false,
+  "browserOrNativeExecuted": false,
+  "ciDispatched": false,
+  "limits": "Does not establish actual bundling/static route/pixels/real downloads or native acceptance."
 }

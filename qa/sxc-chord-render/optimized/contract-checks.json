@@ -1,0 +1,38 @@
+{
+  "status": "PASSED_28_QA_SPLIT_CONTRACTS_ONLY",
+  "platform": "Windows",
+  "node": "v24.22.3",
+  "command": "node --test --test-reporter=tap qa/sxc-chord-render/optimized/contracts.node-test.mjs",
+  "total": 28,
+  "passed": 28,
+  "failed": 0,
+  "skipped": 0,
+  "rawEvidence": {
+    "path": "contract-evidence/split-contracts.tap",
+    "bytes": 5034,
+    "sha256": "7162c18d36ca852e9cfc90aa546b9c70578121d1740d409bd8cf31b1b13a493d"
+  },
+  "testedQaFileSha256": {
+    "contracts.mjs": "97f7f4e41ec164133a25d4d3146e8941391b022c68958b819b3a2000ee0b5902",
+    "contracts.node-test.mjs": "078999831c0f997db0aa04e7d002ddaf8fcd2078293154f0fbf421fc957584d0",
+    "build-app.mjs": "914693f4bf32a24e015cfbfb41ddbb665446dde2023045ce6352ca06fd7cbe99",
+    "build-print.mjs": "f200409c5a9ea20a36e7b21a6625f129fad3a90aeb7fd48fc05cf5a925aac2fc",
+    "run.mjs": "41f666b028b275f9d4214fb15912486704e0e1471bec4b945c1693884263e6a8",
+    "print/component.mjs": "ba7beecb6f0e2c10ae5181e9f08a9aa695f6116638c33ba72281e61099f6066d"
+  },
+  "earlierQaIteration": {
+    "passed": 23,
+    "failed": 2,
+    "cause": "Escaped word-boundary in new QA regex was emitted incorrectly; fixed. Not a product/browser failure.",
+    "fullInitialRaw": "Observed in original tool output, not retained as a tracked TAP file."
+  },
+  "ownedTemporaryContractRootsRemoved": true,
+  "noFrontendBuild": true,
+  "noBrowserOrNative": true,
+  "noCiDispatchOrDownload": true,
+  "limits": [
+    "Git/data/package sentinel fixtures and fake cleanup promises only; no C2 runtime acceptance.",
+    "Original25product geometry tests remain separate and unchanged.",
+    "Producer/application runtime metadata and output bindings still require actual reviewed allocation."
+  ]
+}
