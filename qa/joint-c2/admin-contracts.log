@@ -1,6 +1,5 @@
 test_actual_inline_context_gate_accepts_exact_route_only (__main__.AdminContracts.test_actual_inline_context_gate_accepts_exact_route_only) ... ok
 test_actual_inline_nonce_and_stale_authority (__main__.AdminContracts.test_actual_inline_nonce_and_stale_authority) ... ok
-test_chromium_os_dependencies_exact_command (__main__.AdminContracts.test_chromium_os_dependencies_exact_command) ... ok
 test_clock_reset_caps_attempt_or_expiry_reject (__main__.AdminContracts.test_clock_reset_caps_attempt_or_expiry_reject) ... ok
 test_complete_synthetic_request (__main__.AdminContracts.test_complete_synthetic_request) ... ok
 test_counter_request_binds_actual_shared_output_and_clock (__main__.AdminContracts.test_counter_request_binds_actual_shared_output_and_clock) ... ok
@@ -9,6 +8,7 @@ test_each_role_wrong_source_rejects (__main__.AdminContracts.test_each_role_wron
 test_eol_review_and_provider_pin_required (__main__.AdminContracts.test_eol_review_and_provider_pin_required) ... ok
 test_no_cache_approval (__main__.AdminContracts.test_no_cache_approval) ... ok
 test_no_review_file_escape (__main__.AdminContracts.test_no_review_file_escape) ... ok
+test_original_chromium_command_no_sudo_or_os_installer (__main__.AdminContracts.test_original_chromium_command_no_sudo_or_os_installer) ... ok
 test_original_clock_accepts (__main__.AdminContracts.test_original_clock_accepts) ... ok
 test_other_commands_bytepreserved (__main__.AdminContracts.test_other_commands_bytepreserved) ... ok
 test_provider_digests_reject_before_app_write (__main__.AdminContracts.test_provider_digests_reject_before_app_write) ... ok
@@ -23,16 +23,16 @@ test_shallow_only_expected_fetch (__main__.AdminContracts.test_shallow_only_expe
 test_workflow_closed_and_no_second_suite_builder (__main__.AdminContracts.test_workflow_closed_and_no_second_suite_builder) ... ok
 
 ----------------------------------------------------------------------
-Ran 23 tests in 0.198s
+Ran 23 tests in 0.188s
 
 OK
-✔ three actual canonical Git source blobs prove only recorded EOL equivalence (1.3314ms)
-✔ working CRLF or changed source rejected before derivation (0.6752ms)
-✔ receipt cannot change canonical hash, original CRLF hash, source, provenance or copy destination (1.483ms)
-✔ only six named synthetic payloads copied and original inventory unchanged (65.3954ms)
-✔ target-existing condition cannot overwrite or retry derivation (22.2485ms)
-✔ wrong source hash leaves target absent and all source bytes intact (25.1135ms)
-✔ seventh file or destination escape rejected without writes (21.8366ms)
+✔ three actual canonical Git source blobs prove only recorded EOL equivalence (1.4108ms)
+✔ working CRLF or changed source rejected before derivation (0.8053ms)
+✔ receipt cannot change canonical hash, original CRLF hash, source, provenance or copy destination (1.808ms)
+✔ only six named synthetic payloads copied and original inventory unchanged (56.0328ms)
+✔ target-existing condition cannot overwrite or retry derivation (21.4982ms)
+✔ wrong source hash leaves target absent and all source bytes intact (22.3376ms)
+✔ seventh file or destination escape rejected without writes (22.3761ms)
 ℹ tests 7
 ℹ suites 0
 ℹ pass 7
@@ -40,4 +40,4 @@ OK
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 358.9186
+ℹ duration_ms 332.6275

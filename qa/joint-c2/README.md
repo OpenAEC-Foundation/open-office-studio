@@ -50,9 +50,15 @@ new20-minute window. Actual inline-gate AST execution has positive and wrong
 actor/event/attempt/ref/SHA/nonce/future/stale-authority negatives.
 
 The unchanged producer supervisor is imported only after clean exact checkouts
-and helper hashes. The adapter exposes exactly two command adjustments, with
-strict expected-command guards: shallow `app-fetch --depth=1` and Chromium
-`install --with-deps` (as in canonical `office-tab-focus.yml`). The producer's
+and helper hashes. The only command adjustment is shallow `app-fetch --depth=1`.
+The Chromium command remains the producer's exact `pnpm exec playwright install
+chromium`, guarded against `--with-deps`, sudo or any other installer. Ubuntu22's
+hosted image must supply existing OS libraries: the actual browser executable's
+`ldd` check hard-fails before the frontend build if any library is missing.
+Unlike the broader original `office-tab-focus.yml` setup, this scope does **not**
+install system dependencies. Such elevated processes could be outside D410's
+readable `/proc/environ` ownership contract, so no hidden root tree is accepted.
+The producer's
 actual `run_stage` still owns each process, phase deadline and descendant cleanup.
 Cache-copy and semantic prerequisite checks are also supervised stages. No
 second supervisor or Suite builder is introduced. Producer stages/consumers are

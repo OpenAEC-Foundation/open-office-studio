@@ -147,14 +147,13 @@ def restore_bundle(provider, app, cache_contract):
     return dict(payloadCount=len(payload),archiveSha256=p['archiveSha256'],manifestSha256=cache_contract['manifestSha256'],derivationReceiptSha256=p['derivationReceiptSha256'],aliasCreated=False,cargo=False)
 
 def provision_command(args, name):
-    """Only two explicit reviewed admin command deltas; never edit producer bytes."""
+    """Only shallow fetch changes; original no-sudo Chromium command is strict."""
     args=list(args)
     if name=='app-fetch':
         require(args[:6]==['git','-c','credential.helper=','fetch','--no-tags','origin'] and len(args)==7 and args[6]==C2, 'Unexpected producer fetch')
         args.insert(5,'--depth=1')
     if name=='chromium':
         require(args==['pnpm','exec','playwright','install','chromium'], 'Unexpected Chromium installer')
-        args.insert(4,'--with-deps')
     return args
 
 def counter_request(template, r, clock, roots):

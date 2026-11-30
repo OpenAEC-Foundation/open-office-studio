@@ -55,8 +55,10 @@ class AdminContracts(unittest.TestCase):
         self.assertEqual(admin.provision_command(before,'app-fetch'),before[:5]+['--depth=1']+before[5:])
         self.assertNotIn('--depth=1',before)
         with self.assertRaises(ValueError):admin.provision_command(before+['main'],'app-fetch')
-    def test_chromium_os_dependencies_exact_command(self):
-        self.assertEqual(admin.provision_command(['pnpm','exec','playwright','install','chromium'],'chromium'),['pnpm','exec','playwright','install','--with-deps','chromium'])
+    def test_original_chromium_command_no_sudo_or_os_installer(self):
+        self.assertEqual(admin.provision_command(['pnpm','exec','playwright','install','chromium'],'chromium'),['pnpm','exec','playwright','install','chromium'])
+        with self.assertRaises(ValueError):admin.provision_command(['pnpm','exec','playwright','install','--with-deps','chromium'],'chromium')
+        with self.assertRaises(ValueError):admin.provision_command(['sudo','apt-get','install','chromium'],'chromium')
         with self.assertRaises(ValueError):admin.provision_command(['pnpm','install'],'chromium')
     def test_other_commands_bytepreserved(self):
         command=['node','existing-builder','same-output']
