@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "ready": true,
+  "ready": false,
   "executionImplemented": true,
-  "reason": "New explicit root C3 allocation; package/admininput binding only above reviewed7aa; prior C2 proofs retained",
+  "reason": "Consumed46425762519: Writer13PASS and Presentation9PASS; Presentation saveBytes failure before history Undo/Redo; remaining3PPT+table NOTRUN",
   "application": {
     "commit": "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280",
     "tree": "10d9689f84d53f30118a1a5f06a8dd086a5d9854",
@@ -29,7 +29,7 @@
     "centralDirectorySha256": "14ea8039443d093289be9d2f33281b5b3fe85d07f01a72202cb517e983b9d828"
   },
   "allocation": {
-    "approved": true,
+    "approved": false,
     "host": "ubuntu-22.04",
     "token": "1f60de9e-39f5-42d7-a198-ff83876ef064",
     "workflowRef": "OpenAEC-Foundation/open-office-studio/.github/workflows/linux-c3-reference-482.yml@refs/heads/codex/linux-c3-reference-20261130",
@@ -40,7 +40,9 @@
     "noRetry": true,
     "qaCodeCommit": "7aa39279f344affbac5f49feb068b17abecc8bd8",
     "requestPath": "docs/tests/linux-c3-reference-20261130/activation/request.json",
-    "requestSha256": "20e7e0bc5ead8e4d502a9c9d6bed18be8662b6cc7058b28ae1254dfd95f2163a"
+    "requestSha256": "20e7e0bc5ead8e4d502a9c9d6bed18be8662b6cc7058b28ae1254dfd95f2163a",
+    "consumedExecutionRun": 46425762519,
+    "status": "consumed-presentation-save-blocked"
   },
   "host": {
     "required": "disposable Linux CI VM, exclusive operator, no user GUI",
@@ -274,7 +276,7 @@
     }
   },
   "tableCaretProbe": {
-    "enabled": true,
+    "enabled": false,
     "uiSourceInputs": [
       {
         "path": "src/tekst/zoeken/ZoekPaneel.tsx",

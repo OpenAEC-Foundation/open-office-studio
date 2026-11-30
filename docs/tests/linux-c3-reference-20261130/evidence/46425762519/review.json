@@ -1,0 +1,927 @@
+{
+  "status": "FAIL retained; complete Writer body and four C2 boundary regressions PASS; Presentation save blocker STOP; table NOTRUN",
+  "application": {
+    "commit": "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280",
+    "tree": "10d9689f84d53f30118a1a5f06a8dd086a5d9854",
+    "version": "2026.48.2"
+  },
+  "harness": "ed46e5b7fb004d735496a9b852db520a7e9773e4",
+  "run": 46425762519,
+  "job": 141872165293,
+  "attempt": 1,
+  "originalConclusion": "failure",
+  "artifact": {
+    "id": 15382131695,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM4MjEzMTY5NQ==",
+    "name": "linux-c3-398-399-table-native-proof",
+    "size_in_bytes": 2824044,
+    "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15382131695",
+    "archive_download_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15382131695/zip",
+    "expired": false,
+    "digest": "sha256:2a890d15e2282dd22f7bdc454e71ac364f04419aa990d885950397c725c7e21a",
+    "created_at": "2026-11-30T13:16:44Z",
+    "updated_at": "2026-11-30T13:16:44Z",
+    "expires_at": "2027-02-28T13:10:44Z",
+    "workflow_run": {
+      "id": 46425762519,
+      "repository_id": 1427673882,
+      "head_repository_id": 1427673882,
+      "head_branch": "codex/linux-c3-reference-20261130",
+      "head_sha": "ed46e5b7fb004d735496a9b852db520a7e9773e4"
+    }
+  },
+  "verifiedInput": {
+    "status": "verified-original-artifacts-deb-report-payload",
+    "application": {
+      "commit": "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280",
+      "tree": "10d9689f84d53f30118a1a5f06a8dd086a5d9854",
+      "version": "2026.48.2"
+    },
+    "producer": {
+      "run": 46420878522,
+      "job": 141855423259,
+      "attempt": 1,
+      "artifactId": 15378994879,
+      "artifactZipSha256": "1331ea18e6d00fb369c3c5d4bace083ca173e726fb036738b5667634261c19e2",
+      "artifactBytes": 813038091,
+      "packageMember": "deb/Open Office Studio_2026.48.2_amd64.deb",
+      "packageSha256": "f9c69bceeb93ee1274b089a52c24cb4b05a59e23b5799ee3e94e5998d41fbc6b",
+      "packageBytes": 384439298,
+      "canonicalReportSha256": "198ce5d92e484cac0df44b195be69ae7c35e5afdae25a1cbf7975cd9b8e1bf22",
+      "installedPayloadSha256": null,
+      "reportArtifact": {
+        "id": 15380885258,
+        "bytes": 670,
+        "sha256": "1e06e5aa89bef45bd70afb5606a3ec351dd1c2aca5f1a5f327994d457ff568d3"
+      },
+      "reportMember": "pakketcontrole-Linux.json",
+      "centralDirectorySha256": "14ea8039443d093289be9d2f33281b5b3fe85d07f01a72202cb517e983b9d828"
+    },
+    "payloadSha256": "a6121b555dd042483b422c4c54ba8267839e33a84ee2110a710a6f2f33d5faef",
+    "canonicalReportSha256": "198ce5d92e484cac0df44b195be69ae7c35e5afdae25a1cbf7975cd9b8e1bf22",
+    "desktop": "[Desktop Entry]\n# Gemaakt door scripts/maak-desktopbestanden.mjs uit src/i18n/locales/*/desktop.json; niet met de hand bewerken.\n# Tauri vult de Handlebars-variabelen in (bundle.linux.deb/rpm.desktopTemplate in tauri.conf.json).\nType=Application\nName=Open Office Studio\nGenericName=Office suite\nGenericName[nl]=Kantoorpakket\nGenericName[de]=Office-Paket\nGenericName[fr]=Suite bureautique\nGenericName[es]=Paquete ofimático\nGenericName[it]=Suite per ufficio\nGenericName[pt_BR]=Pacote de escritório\nGenericName[zh_CN]=办公套件\nComment=Local OpenAEC office environment\nComment[nl]=Lokale OpenAEC-kantooromgeving\nComment[de]=Lokale OpenAEC-Büroumgebung\nComment[fr]=Environnement bureautique local OpenAEC\nComment[es]=Entorno ofimático local de OpenAEC\nComment[it]=Ambiente per ufficio locale di OpenAEC\nComment[pt_BR]=Ambiente de escritório local da OpenAEC\nComment[zh_CN]=本地 OpenAEC 办公环境\nKeywords=word processor;spreadsheet;presentation;database;email;office;\nKeywords[nl]=tekstverwerker;rekenblad;presentatie;database;e-mail;kantoor;\nKeywords[de]=Textverarbeitung;Tabellenkalkulation;Präsentation;Datenbank;E-Mail;Büro;Office;\nKeywords[fr]=traitement de texte;tableur;présentation;base de données;courriel;bureautique;\nKeywords[es]=procesador de textos;hoja de cálculo;presentación;base de datos;correo;ofimática;\nKeywords[it]=elaboratore di testi;foglio di calcolo;presentazione;database;email;ufficio;\nKeywords[pt_BR]=processador de texto;planilha;apresentação;banco de dados;e-mail;escritório;\nKeywords[zh_CN]=文字处理;电子表格;演示文稿;数据库;电子邮件;办公;office;\nExec=open-office-studio %F\nStartupWMClass=open-office-studio\nIcon=open-office-studio\nTerminal=false\nCategories=Office;\nMimeType=application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/vnd.ms-word.document.macroEnabled.12;application/vnd.openxmlformats-officedocument.wordprocessingml.template;application/vnd.ms-word.template.macroEnabled.12;application/msword;application/msword-template;application/vnd.oasis.opendocument.text;application/vnd.oasis.opendocument.text-template;application/rtf;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;application/vnd.ms-excel.sheet.macroEnabled.12;application/vnd.openxmlformats-officedocument.spreadsheetml.template;application/vnd.ms-excel.template.macroEnabled.12;application/vnd.ms-excel.sheet.binary.macroEnabled.12;application/vnd.ms-excel;application/vnd.oasis.opendocument.spreadsheet;application/vnd.oasis.opendocument.spreadsheet-template;application/vnd.openxmlformats-officedocument.presentationml.presentation;application/vnd.ms-powerpoint.presentation.macroEnabled.12;application/vnd.openxmlformats-officedocument.presentationml.template;application/vnd.ms-powerpoint.template.macroEnabled.12;application/vnd.openxmlformats-officedocument.presentationml.slideshow;application/vnd.ms-powerpoint;application/vnd.oasis.opendocument.presentation;application/vnd.oasis.opendocument.presentation-template;application/vnd.ms-access;application/x-openaec-office-ifcx\n",
+    "package": "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-input/Open Office Studio_2026.48.2_amd64.deb",
+    "executionRun": "46425762519",
+    "harness": "ed46e5b7fb004d735496a9b852db520a7e9773e4"
+  },
+  "newReferenceSeal": {
+    "path": "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/references.sealed.json",
+    "sha256": "2156a677fb0aa60f23161ac921e9910ea0558cace64d68ed590110cbdd8c7491",
+    "count": 9,
+    "identity": {
+      "referenceRoute": "ordinary-native-textarea",
+      "engineWordDeleteObserved": false,
+      "preflightAlreadyObserved": true,
+      "application": {
+        "commit": "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280",
+        "tree": "10d9689f84d53f30118a1a5f06a8dd086a5d9854",
+        "version": "2026.48.2"
+      },
+      "harness": "ed46e5b7fb004d735496a9b852db520a7e9773e4",
+      "executionRun": "46425762519",
+      "producer": {
+        "run": 46420878522,
+        "job": 141855423259,
+        "attempt": 1,
+        "artifactId": 15378994879,
+        "artifactZipSha256": "1331ea18e6d00fb369c3c5d4bace083ca173e726fb036738b5667634261c19e2",
+        "artifactBytes": 813038091,
+        "packageMember": "deb/Open Office Studio_2026.48.2_amd64.deb",
+        "packageSha256": "f9c69bceeb93ee1274b089a52c24cb4b05a59e23b5799ee3e94e5998d41fbc6b",
+        "packageBytes": 384439298,
+        "canonicalReportSha256": "198ce5d92e484cac0df44b195be69ae7c35e5afdae25a1cbf7975cd9b8e1bf22",
+        "installedPayloadSha256": null,
+        "reportArtifact": {
+          "id": 15380885258,
+          "bytes": 670,
+          "sha256": "1e06e5aa89bef45bd70afb5606a3ec351dd1c2aca5f1a5f327994d457ff568d3"
+        },
+        "reportMember": "pakketcontrole-Linux.json",
+        "centralDirectorySha256": "14ea8039443d093289be9d2f33281b5b3fe85d07f01a72202cb517e983b9d828"
+      },
+      "payloadSha256": "a6121b555dd042483b422c4c54ba8267839e33a84ee2110a710a6f2f33d5faef",
+      "pid": 5138,
+      "node": "v22.23.5",
+      "webkit": "libwebkit2gtk-4.1-0:amd64\t2.50.4-0ubuntu0.22.04.1\nwebkit2gtk-driver\t2.50.4-0ubuntu0.22.04.1",
+      "fixtures": [
+        {
+          "kind": "writer",
+          "name": "word",
+          "sha256": "ebf9da4b0a540bee3c9838bc2807dfa99ead6b571e289f28d6406cef4e1c43ae"
+        },
+        {
+          "kind": "writer",
+          "name": "spaces",
+          "sha256": "35e79f1ebaf2e4d0f3120ec149b2fd7afdca81b363e5e56fbd928592aed3ff22"
+        },
+        {
+          "kind": "writer",
+          "name": "punctuation",
+          "sha256": "a925c20db8a111726d38eb196b85dac6115c6d6823762f8bb084e021ab59426c"
+        },
+        {
+          "kind": "writer",
+          "name": "dutch",
+          "sha256": "80ba5655b1bb62a42df3583ed1662ec253b61eb7fc551e7c676a356e4275557a"
+        },
+        {
+          "kind": "writer",
+          "name": "combining",
+          "sha256": "5d5b2fbc580ee486cc60c455b85de6a111ed03ae4ecb1c4f1b4cdabac82f9251"
+        },
+        {
+          "kind": "writer",
+          "name": "emoji",
+          "sha256": "cfa5d7f6d718bf0e67b85ac4ee9ba03aece0e017eb64fa268f8dd1cd7519d1c8"
+        },
+        {
+          "kind": "writer",
+          "name": "middle",
+          "sha256": "ebf9da4b0a540bee3c9838bc2807dfa99ead6b571e289f28d6406cef4e1c43ae"
+        },
+        {
+          "kind": "writer",
+          "name": "start",
+          "sha256": "ebf9da4b0a540bee3c9838bc2807dfa99ead6b571e289f28d6406cef4e1c43ae"
+        },
+        {
+          "kind": "writer",
+          "name": "selection",
+          "sha256": "ebf9da4b0a540bee3c9838bc2807dfa99ead6b571e289f28d6406cef4e1c43ae"
+        },
+        {
+          "kind": "writer",
+          "name": "preflight",
+          "sha256": "ebf9da4b0a540bee3c9838bc2807dfa99ead6b571e289f28d6406cef4e1c43ae"
+        },
+        {
+          "kind": "writer",
+          "name": "history",
+          "sha256": "ebf9da4b0a540bee3c9838bc2807dfa99ead6b571e289f28d6406cef4e1c43ae"
+        },
+        {
+          "kind": "writer",
+          "name": "repeat",
+          "sha256": "abf107c4ba32c6f8adacde0151aae06eedb69af5b5a05bfd9bc958b81956b45e"
+        },
+        {
+          "kind": "writer",
+          "name": "rapid",
+          "sha256": "ebf9da4b0a540bee3c9838bc2807dfa99ead6b571e289f28d6406cef4e1c43ae"
+        },
+        {
+          "kind": "writer",
+          "name": "ordinary",
+          "sha256": "ebf9da4b0a540bee3c9838bc2807dfa99ead6b571e289f28d6406cef4e1c43ae"
+        },
+        {
+          "kind": "presentation",
+          "name": "word",
+          "sha256": "d3177101ccf40e13a9a6ecbd8a3bf1a1b9e059b9fd4481d444e748933f435723"
+        },
+        {
+          "kind": "presentation",
+          "name": "spaces",
+          "sha256": "d1e2e14fe3fb9ae9397030093f6cd326a0dcc07c538ef7f995ec250e9ae2e85e"
+        },
+        {
+          "kind": "presentation",
+          "name": "punctuation",
+          "sha256": "a26a48e48716069dc3725fa193db93bbc862bafa87eed425a67311f808b856b5"
+        },
+        {
+          "kind": "presentation",
+          "name": "dutch",
+          "sha256": "aa45858918e1a4dae779f19308852eb8a57ddc2716db9b4a843cbbf0e2bfa8fa"
+        },
+        {
+          "kind": "presentation",
+          "name": "combining",
+          "sha256": "ee5f9f18694eb574cde1a258a079742b773ebe82a73749796dac67eae2238bfc"
+        },
+        {
+          "kind": "presentation",
+          "name": "emoji",
+          "sha256": "cac4ab9c04be2addc11dd221c68d9e8e2b6ac7c84ae97eb90f1c3524eb73aecd"
+        },
+        {
+          "kind": "presentation",
+          "name": "middle",
+          "sha256": "d3177101ccf40e13a9a6ecbd8a3bf1a1b9e059b9fd4481d444e748933f435723"
+        },
+        {
+          "kind": "presentation",
+          "name": "start",
+          "sha256": "d3177101ccf40e13a9a6ecbd8a3bf1a1b9e059b9fd4481d444e748933f435723"
+        },
+        {
+          "kind": "presentation",
+          "name": "selection",
+          "sha256": "d3177101ccf40e13a9a6ecbd8a3bf1a1b9e059b9fd4481d444e748933f435723"
+        },
+        {
+          "kind": "presentation",
+          "name": "preflight",
+          "sha256": "d3177101ccf40e13a9a6ecbd8a3bf1a1b9e059b9fd4481d444e748933f435723"
+        },
+        {
+          "kind": "presentation",
+          "name": "history",
+          "sha256": "d3177101ccf40e13a9a6ecbd8a3bf1a1b9e059b9fd4481d444e748933f435723"
+        },
+        {
+          "kind": "presentation",
+          "name": "repeat",
+          "sha256": "d6812a1c7c818cf84ec273c05d1077754430de4fde8953a888e066ac64915b15"
+        },
+        {
+          "kind": "presentation",
+          "name": "rapid",
+          "sha256": "d3177101ccf40e13a9a6ecbd8a3bf1a1b9e059b9fd4481d444e748933f435723"
+        },
+        {
+          "kind": "presentation",
+          "name": "ordinary",
+          "sha256": "d3177101ccf40e13a9a6ecbd8a3bf1a1b9e059b9fd4481d444e748933f435723"
+        },
+        {
+          "kind": "writer",
+          "name": "table",
+          "sha256": "c32de032ca5ba726e9092a6d5fe52342fea9af6136cbbab20c5c023c1fdaf690"
+        }
+      ],
+      "source": "prior real ordinary native textarea; no editor/converter expectation",
+      "runtimePolicy": {
+        "presentationPolicyActive": true,
+        "observedAt": "2026-11-30T13:12:57.396Z",
+        "hasTauriInternals": true,
+        "platform": "Linux x86_64",
+        "userAgent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15",
+        "writerPolicyActive": true,
+        "tauriInvokeType": "function",
+        "scriptSha256": "1d7911ea016dcf33c2a6097bf32b5d717304fb5d01ba27a194d3211259bf5a2c",
+        "sourcePins": [
+          {
+            "path": "src/tekst/bewerken/woordwissen.ts",
+            "sha256": "163ed30ce03ba02f62e818003ebfb3d52015a5a5038f6c6810884ac39c38e768"
+          },
+          {
+            "path": "scripts/presentatie-woordwissen.ts",
+            "sha256": "1338bdbf2ec9e8c1a1f3b3a3fd922f973de5ffe9974d99401c3f493394f3bc72"
+          }
+        ],
+        "scope": "Exact candidate source predicates evaluated against actual unchanged native globals; engine behavior requires independent real-key/XML tests"
+      }
+    },
+    "sealedAt": "2026-11-30T13:13:09.198Z"
+  },
+  "runtimePolicyFirstModules": [
+    {
+      "kind": "writer",
+      "pid": 5138,
+      "presentationPolicyActive": true,
+      "observedAt": "2026-11-30T13:12:57.396Z",
+      "hasTauriInternals": true,
+      "platform": "Linux x86_64",
+      "userAgent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15",
+      "writerPolicyActive": true,
+      "tauriInvokeType": "function",
+      "scriptSha256": "1d7911ea016dcf33c2a6097bf32b5d717304fb5d01ba27a194d3211259bf5a2c",
+      "sourcePins": [
+        {
+          "path": "src/tekst/bewerken/woordwissen.ts",
+          "sha256": "163ed30ce03ba02f62e818003ebfb3d52015a5a5038f6c6810884ac39c38e768"
+        },
+        {
+          "path": "scripts/presentatie-woordwissen.ts",
+          "sha256": "1338bdbf2ec9e8c1a1f3b3a3fd922f973de5ffe9974d99401c3f493394f3bc72"
+        }
+      ],
+      "scope": "Exact candidate source predicates evaluated against actual unchanged native globals; engine behavior requires independent real-key/XML tests"
+    },
+    {
+      "kind": "presentation",
+      "pid": 6568,
+      "presentationPolicyActive": true,
+      "observedAt": "2026-11-30T13:15:21.997Z",
+      "hasTauriInternals": true,
+      "platform": "Linux x86_64",
+      "userAgent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15",
+      "writerPolicyActive": true,
+      "tauriInvokeType": "function",
+      "scriptSha256": "1d7911ea016dcf33c2a6097bf32b5d717304fb5d01ba27a194d3211259bf5a2c",
+      "sourcePins": [
+        {
+          "path": "src/tekst/bewerken/woordwissen.ts",
+          "sha256": "163ed30ce03ba02f62e818003ebfb3d52015a5a5038f6c6810884ac39c38e768"
+        },
+        {
+          "path": "scripts/presentatie-woordwissen.ts",
+          "sha256": "1338bdbf2ec9e8c1a1f3b3a3fd922f973de5ffe9974d99401c3f493394f3bc72"
+        }
+      ],
+      "scope": "Exact candidate source predicates evaluated against actual unchanged native globals; engine behavior requires independent real-key/XML tests"
+    }
+  ],
+  "actualPolicyObservations": 28,
+  "sourceFixturesIndependentlyRehashed": 29,
+  "savedComparisonsIndependentlyRead": 53,
+  "savedComparisons": [
+    {
+      "name": "presentation-combining-before",
+      "text": "café",
+      "expected": "café",
+      "sha256": "5cacea28dbf544a061c7234da9f710ae06a9141c1a206e5009e479a09db61f43"
+    },
+    {
+      "name": "presentation-combining",
+      "text": "",
+      "expected": "",
+      "sha256": "fd4b68bb1ff22c49bca9fa11a0b606c646e8758d71ca06674f6ec34132f05b03"
+    },
+    {
+      "name": "presentation-dutch-before",
+      "text": "één café",
+      "expected": "één café",
+      "sha256": "20ca7ee06cbfbd568baea27bd0d3b84f45a455d95081f792c125a0c8545f6f20"
+    },
+    {
+      "name": "presentation-dutch",
+      "text": "één ",
+      "expected": "één ",
+      "sha256": "63628af59408cbad2a708e9fe7e710edc8f696e584d28afdc8c0c2ceb2582f19"
+    },
+    {
+      "name": "presentation-emoji-before",
+      "text": "Hoi 👩‍👩‍👧‍👦",
+      "expected": "Hoi 👩‍👩‍👧‍👦",
+      "sha256": "955786cc1a9ac2095f6d49d37c4e2581f87f779a3dd06dfbf6f7663b31b02bcf"
+    },
+    {
+      "name": "presentation-emoji",
+      "text": "",
+      "expected": "",
+      "sha256": "fd4b68bb1ff22c49bca9fa11a0b606c646e8758d71ca06674f6ec34132f05b03"
+    },
+    {
+      "name": "presentation-history-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "sha256": "3767aafa060420897ee6d2395e7e469ed382699dd4a84ac653f14144c4f971f4"
+    },
+    {
+      "name": "presentation-middle-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "sha256": "3767aafa060420897ee6d2395e7e469ed382699dd4a84ac653f14144c4f971f4"
+    },
+    {
+      "name": "presentation-middle",
+      "text": "Een mooi rd",
+      "expected": "Een mooi rd",
+      "sha256": "6e7350a364d9c2c2497b124f98dc56567e9e8c571d00b9dee58b8061e06a0dfc"
+    },
+    {
+      "name": "presentation-preflight-reopen-type",
+      "text": "Een mooi woord!?",
+      "expected": "Een mooi woord!?",
+      "sha256": "edcbce251d734434b5226655ad8fc999bf652aeae7a3aeb41b7dd11991ce86d1"
+    },
+    {
+      "name": "presentation-preflight-save",
+      "text": "Een mooi woord!",
+      "expected": "Een mooi woord!",
+      "sha256": "1e247b15698c1486cdd4453bc5c1c3fcda8120b0fcede28df7b4853ffed70866"
+    },
+    {
+      "name": "presentation-punctuation-before",
+      "text": "woord!!!",
+      "expected": "woord!!!",
+      "sha256": "fc63ac0881e2527f6bed1b6ab792130ec2f962245d69b2a15e122fb2e7b2b90d"
+    },
+    {
+      "name": "presentation-punctuation",
+      "text": "",
+      "expected": "",
+      "sha256": "fd4b68bb1ff22c49bca9fa11a0b606c646e8758d71ca06674f6ec34132f05b03"
+    },
+    {
+      "name": "presentation-selection-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "sha256": "3767aafa060420897ee6d2395e7e469ed382699dd4a84ac653f14144c4f971f4"
+    },
+    {
+      "name": "presentation-selection",
+      "text": "Een mooi woo",
+      "expected": "Een mooi woo",
+      "sha256": "d9de665d81281e06e9ac8a4dda9bc7a9f4e2f54c42ea3121e70cc43185506e06"
+    },
+    {
+      "name": "presentation-spaces-before",
+      "text": "Een mooi woord  ",
+      "expected": "Een mooi woord  ",
+      "sha256": "a9f352dbb87cae710c1f15f5da461cb5bf832b8ca44ac75f5c46cf72af519aa9"
+    },
+    {
+      "name": "presentation-spaces",
+      "text": "Een mooi ",
+      "expected": "Een mooi ",
+      "sha256": "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae"
+    },
+    {
+      "name": "presentation-start-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "sha256": "3767aafa060420897ee6d2395e7e469ed382699dd4a84ac653f14144c4f971f4"
+    },
+    {
+      "name": "presentation-start",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "sha256": "3767aafa060420897ee6d2395e7e469ed382699dd4a84ac653f14144c4f971f4"
+    },
+    {
+      "name": "presentation-word-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "sha256": "3767aafa060420897ee6d2395e7e469ed382699dd4a84ac653f14144c4f971f4"
+    },
+    {
+      "name": "presentation-word",
+      "text": "Een mooi ",
+      "expected": "Een mooi ",
+      "sha256": "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae"
+    },
+    {
+      "name": "writer-combining-before",
+      "text": "café",
+      "expected": "café",
+      "sha256": "85d483f9797b92b48f3b6aebdccc50155b042aeb9b4ffcd65d4f782ea7736923"
+    },
+    {
+      "name": "writer-combining",
+      "text": "",
+      "expected": "",
+      "sha256": "247719d0e8af98a2143e212f4d50423c650e54d915937826912aed0a074bfd1f"
+    },
+    {
+      "name": "writer-dutch-before",
+      "text": "één café",
+      "expected": "één café",
+      "sha256": "f07fc38c04f6d55af745bd04148cc8423ad0d4b1dbbaddb7b757cd6a3cc38b1b"
+    },
+    {
+      "name": "writer-dutch",
+      "text": "één ",
+      "expected": "één ",
+      "sha256": "b8a19e47c5864e618f7ad436d0524e1171ae1ddd1fe6356e83cd99129203172d"
+    },
+    {
+      "name": "writer-emoji-before",
+      "text": "Hoi 👩‍👩‍👧‍👦",
+      "expected": "Hoi 👩‍👩‍👧‍👦",
+      "sha256": "abe5acc1958c56af30dc00ec8b8db9ad003e2f06a07ae811a04c48ddf7ce296a"
+    },
+    {
+      "name": "writer-emoji",
+      "text": "",
+      "expected": "",
+      "sha256": "7569bde3b7fbccdf7608204a29978bf5c0425117623e16cfd40daf3cfb608742"
+    },
+    {
+      "name": "writer-feedback-document-isolation",
+      "text": "Een mooi woord!",
+      "expected": "Een mooi woord!",
+      "sha256": "e2b390690e7933d65318b1d0df24f6da38001353cf6412d8425a983182f15f1a"
+    },
+    {
+      "name": "writer-history-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "sha256": "ce0c142f60c5bb9ac4d5f1b5d1805d2f1dfc9ac1bee8e2244185a85b75b2a178"
+    },
+    {
+      "name": "writer-history-deleted",
+      "text": "Een mooi ",
+      "expected": "Een mooi ",
+      "sha256": "f43d1e79eb749e1e31755e48f8c3e9cb901a7140a47db4a8c0ff56cd0e7e7675"
+    },
+    {
+      "name": "writer-history-redo",
+      "text": "Een mooi ",
+      "expected": "Een mooi ",
+      "sha256": "41e94753d91eb66e9110f68a7d583e6aea148cc7ccbaf89cfc66c1373edd6bd2"
+    },
+    {
+      "name": "writer-history-undo",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "sha256": "a39d1e5ad770c2148276bcdf6b384a3c471dff5a62821294ec405d32b4ef40c9"
+    },
+    {
+      "name": "writer-middle-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "sha256": "0035074ed061fa8ea558933703a5de55c054f8ee537958f50dd364a510b0b226"
+    },
+    {
+      "name": "writer-middle",
+      "text": "Een mooi rd",
+      "expected": "Een mooi rd",
+      "sha256": "9ecd78a89e42de5c4db11589c7334c74265d021fc3710e04e7290d4ccf8882ea"
+    },
+    {
+      "name": "writer-newpid-reopen-type",
+      "text": "Een mooi nieuw",
+      "expected": "Een mooi nieuw",
+      "sha256": "d1f05dbae3ec308c6cea9ca4458d2c3fad2c53c478cf4c28126ce499718624e6"
+    },
+    {
+      "name": "writer-ordinary-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "sha256": "a0020ede31dbcd08cf8a29781d6aacdbf6f52b61c0e50ee62b0d25006abd4090"
+    },
+    {
+      "name": "writer-ordinary",
+      "text": "Een mooi woor",
+      "expected": "Een mooi woor",
+      "sha256": "50a0d5f8de43b826efc392886189327833edc13f93718cb8e284225e2266bc08"
+    },
+    {
+      "name": "writer-preflight-reopen-type",
+      "text": "Een mooi woord!?",
+      "expected": "Een mooi woord!?",
+      "sha256": "a29500937499375db8affbcd0557e92d9d820ce5ff1b136627f458082df97342"
+    },
+    {
+      "name": "writer-preflight-save",
+      "text": "Een mooi woord!",
+      "expected": "Een mooi woord!",
+      "sha256": "1f7d65edac8814ba5ffebdf1ad32fe3f2ea733ead61bb4c2f1bb35be9fc83902"
+    },
+    {
+      "name": "writer-punctuation-before",
+      "text": "woord!!!",
+      "expected": "woord!!!",
+      "sha256": "7471b03008f65519207a7718c4b5a2a3fd590f6a3bd610a750bc796c04900528"
+    },
+    {
+      "name": "writer-punctuation",
+      "text": "",
+      "expected": "",
+      "sha256": "91c9944f273684085fa7fe2e628771ea337036746a2239c121dbc1e4c6f19d14"
+    },
+    {
+      "name": "writer-rapid-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "sha256": "13e73b1530b4c4afb6870837d228fdc99deae1cc615e8b9d3bbede1201098813"
+    },
+    {
+      "name": "writer-rapid",
+      "text": "Een mooi woord!",
+      "expected": "Een mooi woord!",
+      "sha256": "0a92dec6e468ee8c034bbfdc8415cb600f0f590dd56bfc1be6337b87e23b2de0"
+    },
+    {
+      "name": "writer-repeat-before",
+      "text": "een twee drie",
+      "expected": "een twee drie",
+      "sha256": "4b6dd343deae76267cda77271843af928f48057f2c0d80cf90767364512cb830"
+    },
+    {
+      "name": "writer-repeat",
+      "text": "een ",
+      "expected": "een ",
+      "sha256": "8ebefe32d410d52a84e7de56f9e9ebbaaa9fe8af55d1d740c9cc590d3f8fced8"
+    },
+    {
+      "name": "writer-selection-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "sha256": "25063ea0c281e88f88652cd83c2c6ded064e2521e31a425c50c5017b51b85689"
+    },
+    {
+      "name": "writer-selection",
+      "text": "Een mooi woo",
+      "expected": "Een mooi woo",
+      "sha256": "d5cc206699df28b9df369a3584b1b9672c0e53ed1ad3b34d9415c3df787c4258"
+    },
+    {
+      "name": "writer-spaces-before",
+      "text": "Een mooi woord  ",
+      "expected": "Een mooi woord  ",
+      "sha256": "3ee5a528acfec6d761234df095700f203b01db906a990a00f81d0171be01f8dc"
+    },
+    {
+      "name": "writer-spaces",
+      "text": "Een mooi ",
+      "expected": "Een mooi ",
+      "sha256": "5a432bb07f53ebe7de3b7fd20cb09d13a4625206e2873a594d96f3f1b73df631"
+    },
+    {
+      "name": "writer-start-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "sha256": "d7afd43c19600c33314b0e88da9d4239956ba601bc7174ffad7605294e5966c8"
+    },
+    {
+      "name": "writer-start",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "sha256": "f1d1f0e4ec12d4a5431972c4b1ad96c440d2c0209038c10d3c05ae5127632f26"
+    },
+    {
+      "name": "writer-word-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "sha256": "7076b405634cb0e1960bc006b938e175edc0165daed9bea90d5415d3481c866f"
+    },
+    {
+      "name": "writer-word",
+      "text": "Een mooi ",
+      "expected": "Een mooi ",
+      "sha256": "4ee39e97bcaeb3265e719a11953dc1d12ad60f3f75f15f176b4937a96d058969"
+    }
+  ],
+  "caseSummary": [
+    {
+      "kind": "writer",
+      "name": "word",
+      "status": "passed",
+      "sourceSha256": "ebf9da4b0a540bee3c9838bc2807dfa99ead6b571e289f28d6406cef4e1c43ae"
+    },
+    {
+      "kind": "writer",
+      "name": "spaces",
+      "status": "passed",
+      "sourceSha256": "35e79f1ebaf2e4d0f3120ec149b2fd7afdca81b363e5e56fbd928592aed3ff22"
+    },
+    {
+      "kind": "writer",
+      "name": "punctuation",
+      "status": "passed",
+      "sourceSha256": "a925c20db8a111726d38eb196b85dac6115c6d6823762f8bb084e021ab59426c"
+    },
+    {
+      "kind": "writer",
+      "name": "dutch",
+      "status": "passed",
+      "sourceSha256": "80ba5655b1bb62a42df3583ed1662ec253b61eb7fc551e7c676a356e4275557a"
+    },
+    {
+      "kind": "writer",
+      "name": "combining",
+      "status": "passed",
+      "sourceSha256": "5d5b2fbc580ee486cc60c455b85de6a111ed03ae4ecb1c4f1b4cdabac82f9251"
+    },
+    {
+      "kind": "writer",
+      "name": "emoji",
+      "status": "passed",
+      "sourceSha256": "cfa5d7f6d718bf0e67b85ac4ee9ba03aece0e017eb64fa268f8dd1cd7519d1c8"
+    },
+    {
+      "kind": "writer",
+      "name": "middle",
+      "status": "passed",
+      "sourceSha256": "ebf9da4b0a540bee3c9838bc2807dfa99ead6b571e289f28d6406cef4e1c43ae"
+    },
+    {
+      "kind": "writer",
+      "name": "start",
+      "status": "passed",
+      "sourceSha256": "ebf9da4b0a540bee3c9838bc2807dfa99ead6b571e289f28d6406cef4e1c43ae"
+    },
+    {
+      "kind": "writer",
+      "name": "selection",
+      "status": "passed",
+      "sourceSha256": "ebf9da4b0a540bee3c9838bc2807dfa99ead6b571e289f28d6406cef4e1c43ae"
+    },
+    {
+      "kind": "writer",
+      "name": "history",
+      "status": "passed",
+      "sourceSha256": "ebf9da4b0a540bee3c9838bc2807dfa99ead6b571e289f28d6406cef4e1c43ae"
+    },
+    {
+      "kind": "writer",
+      "name": "repeat",
+      "status": "passed",
+      "sourceSha256": "abf107c4ba32c6f8adacde0151aae06eedb69af5b5a05bfd9bc958b81956b45e"
+    },
+    {
+      "kind": "writer",
+      "name": "rapid",
+      "status": "passed",
+      "sourceSha256": "ebf9da4b0a540bee3c9838bc2807dfa99ead6b571e289f28d6406cef4e1c43ae"
+    },
+    {
+      "kind": "writer",
+      "name": "ordinary",
+      "status": "passed",
+      "sourceSha256": "ebf9da4b0a540bee3c9838bc2807dfa99ead6b571e289f28d6406cef4e1c43ae"
+    },
+    {
+      "kind": "presentation",
+      "name": "word",
+      "status": "passed",
+      "sourceSha256": "d3177101ccf40e13a9a6ecbd8a3bf1a1b9e059b9fd4481d444e748933f435723"
+    },
+    {
+      "kind": "presentation",
+      "name": "spaces",
+      "status": "passed",
+      "sourceSha256": "d1e2e14fe3fb9ae9397030093f6cd326a0dcc07c538ef7f995ec250e9ae2e85e"
+    },
+    {
+      "kind": "presentation",
+      "name": "punctuation",
+      "status": "passed",
+      "sourceSha256": "a26a48e48716069dc3725fa193db93bbc862bafa87eed425a67311f808b856b5"
+    },
+    {
+      "kind": "presentation",
+      "name": "dutch",
+      "status": "passed",
+      "sourceSha256": "aa45858918e1a4dae779f19308852eb8a57ddc2716db9b4a843cbbf0e2bfa8fa"
+    },
+    {
+      "kind": "presentation",
+      "name": "combining",
+      "status": "passed",
+      "sourceSha256": "ee5f9f18694eb574cde1a258a079742b773ebe82a73749796dac67eae2238bfc"
+    },
+    {
+      "kind": "presentation",
+      "name": "emoji",
+      "status": "passed",
+      "sourceSha256": "cac4ab9c04be2addc11dd221c68d9e8e2b6ac7c84ae97eb90f1c3524eb73aecd"
+    },
+    {
+      "kind": "presentation",
+      "name": "middle",
+      "status": "passed",
+      "sourceSha256": "d3177101ccf40e13a9a6ecbd8a3bf1a1b9e059b9fd4481d444e748933f435723"
+    },
+    {
+      "kind": "presentation",
+      "name": "start",
+      "status": "passed",
+      "sourceSha256": "d3177101ccf40e13a9a6ecbd8a3bf1a1b9e059b9fd4481d444e748933f435723"
+    },
+    {
+      "kind": "presentation",
+      "name": "selection",
+      "status": "passed",
+      "sourceSha256": "d3177101ccf40e13a9a6ecbd8a3bf1a1b9e059b9fd4481d444e748933f435723"
+    }
+  ],
+  "counts": {
+    "writerBodyPass": 13,
+    "presentationBodyPass": 9,
+    "presentationSaveBlocked": 1,
+    "notRun": 4
+  },
+  "fourPreviousC2Failures": "Writer/Presentation punctuation and emoji now independently pass exact savedXML plus normal owned exit on new sealed native references; no full399/table pass inferred",
+  "phaseStarts": [
+    {
+      "kind": "writer",
+      "preflight": true,
+      "cases": [
+        "word",
+        "spaces",
+        "punctuation",
+        "dutch",
+        "combining",
+        "emoji",
+        "middle",
+        "start",
+        "selection",
+        "history",
+        "repeat",
+        "rapid",
+        "ordinary"
+      ]
+    },
+    {
+      "kind": "presentation",
+      "preflight": true,
+      "cases": [
+        "word",
+        "spaces",
+        "punctuation",
+        "dutch",
+        "combining",
+        "emoji",
+        "middle",
+        "start",
+        "selection",
+        "history",
+        "repeat",
+        "rapid",
+        "ordinary"
+      ]
+    }
+  ],
+  "blocker": {
+    "stage": "presentation-history-deleted CtrlS, BEFORE any Undo/Redo",
+    "error": "Error: Save terminal unclear/read-only/SaveAs/dirty/driver state at presentation-history-deleted; \n    at wait (file:///home/runner/work/open-office-studio/open-office-studio/scripts/qa-linux-candidate-482/native.mjs:66:296)\n    at async save (file:///home/runner/work/open-office-studio/open-office-studio/scripts/qa-linux-candidate-482/native.mjs:152:17)\n    at async file:///home/runner/work/open-office-studio/open-office-studio/scripts/qa-linux-candidate-482/native.mjs:274:32",
+    "visibleFailurePng": {
+      "sha256": "e2a3707456c3a15e08c401c92005ddb501ad83a390136945847dbcb04de87605",
+      "observed": "Actual native title visibly Een mooi with caret; dirty tab; Error toast Saving failed: Unreachable code should not be executed, evaluating pptxrenderer_saveBytes. No actual saved checkpoint accepted."
+    },
+    "currentSavedPptxText": "Een mooi woord",
+    "currentSavedPptxSha256": "3767aafa060420897ee6d2395e7e469ed382699dd4a84ac653f14144c4f971f4",
+    "sameBytesAsBeforeSave": true,
+    "historyInputIdenticalToWordCase": true,
+    "notIsolatable": "Unclear/failed save terminal, not independently persisted output mismatch; hard STOP respected"
+  },
+  "normalOwnedExitsBeforeFailure": 27,
+  "cleanup": {
+    "forcedOwnedApplication": [
+      7463
+    ],
+    "ownedApplicationExited": true,
+    "driverExited": true,
+    "residualProfileProcesses": [],
+    "finishedAt": 1796044597146,
+    "insideReserve": true,
+    "ownedProfileDisposed": true
+  },
+  "finalLauncherReceipts": [
+    {
+      "command": [
+        "/usr/bin/open-office-studio",
+        "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/presentation-working.pptx"
+      ],
+      "launcherPid": 7462,
+      "started": 1796044562.8330543,
+      "forwardedSignals": [],
+      "state": "exited",
+      "pid": 7463,
+      "exitCode": -15,
+      "ended": 1796044596.9821775,
+      "normalExit": false
+    }
+  ],
+  "budget": {
+    "jobStart": 1796044248000,
+    "workDeadline": 1796045270753,
+    "cleanupDeadline": 1796045628000,
+    "uploadDeadline": 1796045748000
+  },
+  "notRun": [
+    "Presentation history Undo/Redo/reopen after failed deleted-save",
+    "Presentation repeat",
+    "Presentation rapid",
+    "Presentation ordinary",
+    "Writer table caret Q/Undo/word-delete",
+    "#27",
+    "#380",
+    "#401"
+  ],
+  "feedbackScope": {
+    "before": [
+      {
+        "unexpected": false,
+        "attempts": [],
+        "installed": true,
+        "guardSource": "function(input,init){\n let url;\n try{url=new URL(typeof input==='string'||input instanceof URL?String(input):input.url,location.href);}\n catch(error){state.unexpected=true;state.attempts.push({invalidUrl:true});return Promise.reject(error);}\n if(url.origin===origin){\n  state.unexpected=true;state.attempts.push({url:url.href,method:init?.method||input?.method||'GET',aborted:true});\n  return Promise.reject(new DOMException('QA abort: feedback origin never delegated','AbortError'));\n }\n return Reflect.apply(original,this,arguments);\n}",
+        "origin": "https://open-feedback-studio.pages.dev"
+      }
+    ],
+    "after": [
+      {
+        "unexpected": false,
+        "attempts": [],
+        "installed": true,
+        "guardSource": "function(input,init){\n let url;\n try{url=new URL(typeof input==='string'||input instanceof URL?String(input):input.url,location.href);}\n catch(error){state.unexpected=true;state.attempts.push({invalidUrl:true});return Promise.reject(error);}\n if(url.origin===origin){\n  state.unexpected=true;state.attempts.push({url:url.href,method:init?.method||input?.method||'GET',aborted:true});\n  return Promise.reject(new DOMException('QA abort: feedback origin never delegated','AbortError'));\n }\n return Reflect.apply(original,this,arguments);\n}",
+        "origin": "https://open-feedback-studio.pages.dev"
+      }
+    ],
+    "noSubmitAction": true,
+    "transportAcceptance": false
+  },
+  "visualEvidence": {
+    "routineScreenshots": false,
+    "status": "not-collected",
+    "functionalAcceptance": false,
+    "visualAcceptance": false,
+    "reason": "Optional pixels only on failure inside original separate diagnostic reserve; actual UI state/input/XML/lifecycle gates remain mandatory"
+  },
+  "failureScreenshot": {
+    "purpose": "additional-failure-pixels",
+    "functionalAcceptance": false,
+    "visualAcceptance": false,
+    "startedAt": 1796044596428,
+    "status": "available",
+    "bytes": 91676,
+    "timeoutMs": 750,
+    "finishedAt": 1796044596960
+  },
+  "allocation": "Consumed; no automatic retry; root causal review required before next scope/host/source"
+}

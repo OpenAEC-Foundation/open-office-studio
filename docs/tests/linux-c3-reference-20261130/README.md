@@ -9,18 +9,18 @@ application checkout is separate from QA HEAD when explicitly allocated later.
 Frozen C3 source is now9a9bdbab5692ea444030a2e8e5ba7a9be7e58280 /
 tree10d9689f84d53f30118a1a5f06a8dd086a5d9854 /2026.48.2. The exact official
 Desktop producer46420878522/attempt1 has own Linux job141855423259 in progress.
-No official C3 archive/member/report/manifest bytes or runner allocation yet.
-plan.json has ready=false, allocation=NULL and tableCaretProbe.enabled=false;
-all current package ID/hash/size/member/report fields remain NULL. Old tuples
-are historicalC2 only, never C3 input. Actual source bytes/tree and14 source pins
+Official C3 package/input bindings and one root allocation were subsequently
+sealed in activation/ and used by run46425762519. That allocation is now consumed
+with ready=false/approved=false/tableCaretProbe.enabled=false after a save blocker;
+the exact current C3 package fields remain pinned for historical evidence.
+Old tuples are historicalC2 only, never C3 input. Actual source bytes/tree and14 source pins
 were independently checked from Git, including both helpers and four ordinary
 GoTo/dialog/translation source files. Intake requires this exact C3 producer/job/a1.
 No workflow registration/dispatch/host/download/app/native/capture is authorized
 by these files. Old consumed allocations and all C2 failures stay unchanged.
 Intake/source inspector exact product constants are rebound to this C3. Current
-member/report files are explicit pending placeholders; old C2 manifests cannot be
-accepted as current C3 bytes. Root must supply/review the actual official C3
-package-member manifest and hashes, never guessed from the prior archive.
+member/report files are the exact official C3 bytes supplied by root and checked
+on the allocated host; old C2 manifests were never accepted as current C3 bytes.
 
 Reviewable table wiring is added only in the existing owned QA scripts. The
 prepared source fixture is the unchanged pinned original table input, SHA
@@ -51,8 +51,8 @@ are rejected; oneQ/save/independent-cell/Undo/saved-restore order is required be
 word-delete. Existing pure table controller/XML negatives and exact lifecycle/
 diagnostic regressions pass. These do not imply C3 native or product acceptance.
 
-Still OPEN: official Office ZIP/member/report hashes+sizes+member manifest, final QA review,
-one disposable Ubuntu22.04 allocation and canonical administrative activation.
+Current OPEN functional work is summarized in the consumed-run section below.
+Every future run requires a separate review and fresh allocation; no automatic retry.
 No new appbuild, no main/tag/publication, no #27/#380/#401 scope.
 
 ## Pending C3 actual runtime/policy receipt
@@ -101,3 +101,42 @@ before stopping, never followed by another test. Prior body failures remain FAIL
 review-phases.mjs rejects early table, table before Presentation, duplicate
 preflight/case, missing Presentation, substituted source and a case after table.
 No source/product/package/allocation change or native action accompanies this delta.
+
+## Consumed actual C3 native run46425762519: save blocker retained
+
+Reviewed case code7aa39279 ran on administrative-only head
+ed46e5b7fb004d735496a9b852db520a7e9773e4, job141872165293/a1. Original FAILURE
+is preserved, not converted into an XML mismatch. Root's exact Office ZIP
+15378994879/813038091B/SHA1331ea18e6d00fb369c3c5d4bace083ca173e726fb036738b5667634261c19e2
+and all30members, selected DEB384439298B/SHAf9c69bceeb93ee1274b089a52c24cb4b05a59e23b5799ee3e94e5998d41fbc6b,
+report and actual installed/running ELF were qualified before input. CLI UTF8,
+14source pins, actual Linux UA/platform/Tauri and both source-policy conditions
+passed.28 actual launched-process policy receipts are retained; no UA override.
+New9reference seal SHA2156a677fb0aa60f23161ac921e9910ea0558cace64d68ed590110cbdd8c7491.
+
+Writer body13/13PASS and first9Presentation cases PASS, including all four prior
+C2 punctuation/emoji failures with exact native-reference saved XML. Both module
+normal-exit/newPID/type/save preflights completed.27actual normal wait0/no-signal
+exits preceded the blocker; no full #399 or table acceptance is inferred.
+
+The next Presentation history case stopped on its FIRST post-delete CtrlS, before
+any Undo/Redo. Screenshot failure.png shows title `Een mooi ` with caret and a
+dirty tab, with Error `Saving failed: Unreachable code should not be executed`
+at pptxrenderer_saveBytes. Independently read actual disk PPTX still contains
+`Een mooi woord`, byte-identical to the last successful history-before save.
+The source history fixture is byte-identical to the earlier passed word-case
+input. This is a recorded native save failure, with internal cause not established.
+Unclear/failed save is not a proven persisted mismatch and is NOT isolatable:
+hard STOP was respected. Presentation history Undo/Redo, repeat/rapid/ordinary
+and the final table-caret phase were NOTRUN. No retry, product patch or new issue.
+
+Original proof15382131695/2824044B/SHA
+2a890d15e2282dd22f7bdc454e71ac364f04419aa990d885950397c725c7e21a,
+expiry2027-02-28T13:10:44Z, official metadata/log and review/inventory are in
+evidence/46425762519.29source inputs rehashed unchanged;53completed saved OOXML
+comparisons independently read including all other PPTX drawing controls. Final
+app7463 required forced cleanup, so no final normal-exit claim. Own app/driver/
+profile/package cleanup completed inside reserve with no residual own processes.
+The local metadata watcher ended normally; no local app/GUI/capture was opened.
+Root received the precise blocker/proof path for causal review and a separately
+authorized future scope; #27/#380/#401 remain NOTRUN.
