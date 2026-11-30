@@ -35,7 +35,7 @@ export function validateSelectedWindowsJob(job,r){
 
 export function assertFrozenWitnessBytes(path,local,bytes){
   if(local.equals(bytes))return; // Every exact file, including raw CRLF JSON and binary ZIP, is accepted unchanged.
-  const knownProgramText=/^scripts\/windows-c2-[a-z0-9-]+\.(mjs|ps1|py)$/.test(path);
+  const knownProgramText=/^scripts\/windows-c2-[a-z0-9-]+(?:(?:\.test)?\.mjs|\.(?:ps1|py))$/.test(path);
   const knownPlanText=/^docs\/tests\/windows-c2-combination-20261130\/(plan|request-template|extension-plan|template-fixtures|oracle-repair|ui-save-qualification|title-wait-correction|case-isolation-plan|readiness|pending-scopes-plan)\.json$/.test(path);
   const knownWorkflow=path==='.github/workflows/windows-c2-combination-20261130.yml'||path==='qa/windows-c2-combination-20261130/workflow.yml.disabled';
   assert(knownProgramText||knownPlanText||knownWorkflow,'Binary, unknown and retained raw proof inputs require exact bytes: '+path);
