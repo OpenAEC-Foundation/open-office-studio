@@ -1,0 +1,275 @@
+diff --git a/.github/workflows/linux-c2-reference-482.yml b/.github/workflows/linux-c2-reference-482.yml
+index 0a95fe07..fa2b3c94 100644
+--- a/.github/workflows/linux-c2-reference-482.yml
++++ b/.github/workflows/linux-c2-reference-482.yml
+@@ -1,4 +1,4 @@
+-# One explicitly released root allocation; immutable QA 0bc8e585, application C2 unchanged.
++# One explicitly released root allocation; immutable QA 59f97324, application C2 unchanged.
+ name: Linux C2 sealed reference native allocated QA
+ on:
+   push:
+@@ -16,8 +16,8 @@ jobs:
+     timeout-minutes: 25
+     env:
+       GH_TOKEN: ${{ github.token }}
+-      OOS_ALLOCATION_TOKEN: b98df816-e8f5-4851-a49a-162262771a64
+-      OOS_REQUEST_SHA256: cf5855d0e7640aed550e5017f60a8e2bbf37842becac247e2bc1825ba6f1d505
++      OOS_ALLOCATION_TOKEN: bb7058a4-e1b4-4ff0-a262-ab57e16c3246
++      OOS_REQUEST_SHA256: f2d1d3370b285169c83a92e38225f78626050c51ce78bcba87fe4fdbf0a8ec90
+       PYTHONUTF8: '1'
+       OOS_CANDIDATE_SOURCE: ${{ github.workspace }}/.local/application-source
+       OOS_DRIVER_INSTALL_ROOT: ${{ github.workspace }}/.local/qa-tauri-driver
+@@ -46,11 +46,11 @@ jobs:
+           assert request['rootThread']=='01a1bf9c-9635-7733-aa46-eb3bd68262aa' and hashlib.sha256(request['rootGo'].encode()).hexdigest()==request['rootGoSha256']
+           start=float(os.environ['OOS_JOB_START_EPOCH']);issued=datetime.datetime.fromisoformat(request['issuedAt']).timestamp();expiry=datetime.datetime.fromisoformat(request['expiresAt']).timestamp()
+           assert issued<=start<=time.time() and start+25*60<=expiry and time.time()<expiry
+-          assert request['qaCodeCommit']=='0bc8e58586a307f62fb5b6c9b554b2395d8c2295'
++          assert request['qaCodeCommit']=='59f97324660f325e25d1498909cf6f0168ebd0cc'
+           assert subprocess.check_output(['git','rev-parse',request['qaCodeCommit']+'^{tree}'],text=True).strip()==request['qaCodeTree']
+           for item in request['immutableCodeFiles']:
+               data=Path(item['path']).read_bytes();assert len(data)==item['bytes'] and hashlib.sha256(data).hexdigest()==item['sha256'],item['path']
+-          allowed={'scripts/qa-linux-candidate-482/plan.json',request['workflow'],'docs/tests/linux-c2-reference-20261130/activation/.gitattributes','docs/tests/linux-c2-reference-20261130/activation/request.json','docs/tests/linux-c2-reference-20261130/activation/activation.patch'}
++          allowed={'scripts/qa-linux-candidate-482/plan.json',request['workflow'],'docs/tests/linux-c2-reference-20261130/activation-clipboard/.gitattributes','docs/tests/linux-c2-reference-20261130/activation-clipboard/request.json','docs/tests/linux-c2-reference-20261130/activation-clipboard/activation.patch'}
+           changed=set(subprocess.check_output(['git','diff','--name-only',request['qaCodeCommit'],'HEAD'],text=True).splitlines());assert changed<=allowed,changed
+           assert subprocess.check_output(['git','-C',os.environ['OOS_CANDIDATE_SOURCE'],'rev-parse','HEAD'],text=True).strip()==request['application']['commit']
+           assert subprocess.check_output(['git','-C',os.environ['OOS_CANDIDATE_SOURCE'],'rev-parse','HEAD^{tree}'],text=True).strip()==request['application']['tree']
+@@ -80,6 +80,7 @@ jobs:
+           if-no-files-found: warn
+           path: |
+             .local/linux-candidate-482-native
++            .local/clipboard-precheck.json
+             !.local/linux-candidate-482-native/profile/**
+             .local/linux-candidate-482-input/*-metadata.json
+             .local/linux-candidate-482-input/producer-*.json
+diff --git a/docs/tests/linux-c2-reference-20261130/activation-clipboard/.gitattributes b/docs/tests/linux-c2-reference-20261130/activation-clipboard/.gitattributes
+new file mode 100644
+index 00000000..5c1dfa28
+--- /dev/null
++++ b/docs/tests/linux-c2-reference-20261130/activation-clipboard/.gitattributes
+@@ -0,0 +1,2 @@
++** -text
++*.patch -whitespace
+diff --git a/docs/tests/linux-c2-reference-20261130/activation-clipboard/request.json b/docs/tests/linux-c2-reference-20261130/activation-clipboard/request.json
+new file mode 100644
+index 00000000..b9056f14
+--- /dev/null
++++ b/docs/tests/linux-c2-reference-20261130/activation-clipboard/request.json
+@@ -0,0 +1,175 @@
++{
++  "schemaVersion": 1,
++  "nonce": "bb7058a4-e1b4-4ff0-a262-ab57e16c3246",
++  "singleIssued": true,
++  "noRetry": true,
++  "issuedAt": "2026-11-30T11:28:35.509152+00:00",
++  "expiresAt": "2026-11-30T12:03:35.509152+00:00",
++  "rootThread": "01a1bf9c-9635-7733-aa46-eb3bd68262aa",
++  "rootGo": "Root heeft 59f973 clipboardroute en pure controles gelezen/gedraaid: transport/ownXvfb/xclip UTF8/readback/exactpastefocus blijven hard, eerdere FAILs onveranderd. Binnen bestaande C2-platformopdracht geef ik één nieuwe Ubuntu22.04 coreproef vrij op exact dezelfde C2/Office/DEB/reportbinding, maximaal25min oorspronkelijkeclock inclcleanup/upload, eerst CLI-UTF8 vóór grote download. Alleen398/399/397;27/380/401 NOTRUN. Maak verse queue/nonce/source/administratie-witness en één on-push activation zoals eerder, geen productbytes of criteriawijziging/retry. Bij iedere preflight/guard/lifecyclefout STOP; alleen reeds gereviewde bewezen SavedXmlMismatch-isolatie toegestaan. Geef run/job/start + requestSHA. Dit is een nieuwe concrete allocation voor gereviewde clipboarddelta, oude requests blijven consumed.",
++  "rootGoSha256": "4802c5390eef606f95db98a1b3178b38d35d6ecd529fc20a1f456e6dfe418aea",
++  "qaCodeCommit": "59f97324660f325e25d1498909cf6f0168ebd0cc",
++  "qaCodeTree": "2be52e9c64edf344d643b996a32d5ff1420cef9a",
++  "immutableCodeFiles": [
++    {
++      "path": "scripts/qa-linux-candidate-482/budget.py",
++      "bytes": 1084,
++      "sha256": "f1f538d11b0fb6996ead46b3051779ca0ce1b41e4a2d9ee3fac35645ce768d0d"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/clipboard-contract.mjs",
++      "bytes": 1046,
++      "sha256": "318a481e0cd84a4f897737dc11629c763d45b8ff57c82ee01c897b2ee4d60f73"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/clipboard.mjs",
++      "bytes": 6474,
++      "sha256": "a03fc614088ebb856c7f7c4781fd1b39f17413c08d9ef4626d728fd4b0bc7e73"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/feedback-guard.mjs",
++      "bytes": 1443,
++      "sha256": "61266698d0b210c44afcadbbc6361edaed15c6d9512f859b37130235321821e1"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/files.py",
++      "bytes": 7722,
++      "sha256": "205848c2d953270fd99f5b1965fe441c0a53342dbea1ee84a9507f3b2142689f"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/fixtures/.gitattributes",
++      "bytes": 14,
++      "sha256": "9c22a854b89aa2cfa17d6f53bf1adf876bc13597e511603a00affcb96827f24a"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/fixtures/bookmarks401-original.docx",
++      "bytes": 36839,
++      "sha256": "b738970e9a07f801dfac273640a01e6d01840f8a69f65dfdf5a64baec226272d"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/input-contract/.gitattributes",
++      "bytes": 9,
++      "sha256": "48747480eddba024928d03be9bf83dc579e5515768647507a767e8187a85c9ab"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/input-contract/linux-central-directory.json",
++      "bytes": 9979,
++      "sha256": "d4ecaa6872051313ace31419e00cd4c9c4638e2167e8fe89b6b452d03575cedc"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/input-contract/pakketcontrole-Linux.json",
++      "bytes": 1013,
++      "sha256": "262867ff031f0c79da028fee6bb5130670c6b36b6f405f3699a31486472601a8"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/intake.py",
++      "bytes": 6887,
++      "sha256": "9d970e7564549868208e739f691adf02ec92a55cb42ca25c79166318dd34247f"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/isolation.mjs",
++      "bytes": 1158,
++      "sha256": "1765cf2a37667070805c6b7aa594914c650561d9a230a23e41408bd0ff36285f"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/launcher.py",
++      "bytes": 1584,
++      "sha256": "605b34a77c1e519dbde2669203fb22367405faec373eb68722814327ddff9134"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/native.mjs",
++      "bytes": 29788,
++      "sha256": "56aa36542c1b2bbb356912df71e9c92f7a0d56d0481e17c1f3fc4f2f3db80e54"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/prepare-host.sh",
++      "bytes": 982,
++      "sha256": "cb11846bff9e42bbc29ec54b639247be85ccbf8abaedd0177e14c01bff74670d"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/prepare.mjs",
++      "bytes": 1962,
++      "sha256": "8da593340ed5ccc02db1bdcce452f98d92c1aacd678a8bc8873560bbb2cba510"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/references.mjs",
++      "bytes": 3885,
++      "sha256": "fc98acdbabd6736871d9f82be1dfe44586460fbcf1c2e868ebbc561fdef1b195"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/review-clipboard.mjs",
++      "bytes": 1922,
++      "sha256": "2b98032c1b96b214f733a77674d307f247083d241a19483261924125bf5cd38c"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/review-controls.mjs",
++      "bytes": 4753,
++      "sha256": "adf345ab8e06f42fc68650691c9f9d91a0764a3745da58078aca199bdfd2cc26"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/review-isolation.mjs",
++      "bytes": 1585,
++      "sha256": "e58714b2f7782427b70c7a567dda815c0a2a3ff47b9c2ba2886fb81e0b0e53fa"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/review-presentation.py",
++      "bytes": 2218,
++      "sha256": "200b79315bde3a6dd749aecf8380bba4b242fd1da81ada37cf04ccf4e8b13164"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/review-references.mjs",
++      "bytes": 3222,
++      "sha256": "3290546387697c348b4fc5456f5be07bd27fc6a81c22df368cc7312db6552333"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/workflow.yml.disabled",
++      "bytes": 2867,
++      "sha256": "0cdee0d067dba791d0e964f942c6b901f50e1ba5260bf3c0549dc8a0cb34c6ed"
++    }
++  ],
++  "application": {
++    "commit": "fe4796f778524115e3769fcb88059b0588684d52",
++    "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
++    "version": "2026.48.2"
++  },
++  "producer": {
++    "run": 46400351205,
++    "job": 141784911945,
++    "attempt": 1,
++    "artifactId": 15370461630,
++    "artifactZipSha256": "f17e39863bc9b619cb5bea0b3f4308f5f34bcfa409d72212d95ece4b69797c09",
++    "artifactBytes": 813030583,
++    "packageMember": "deb/Open Office Studio_2026.48.2_amd64.deb",
++    "packageSha256": "a09b7f91ef3d52924e15f38d82e93056c62791dc9c0e32f77c0e4b4996970a5a",
++    "canonicalReportSha256": "262867ff031f0c79da028fee6bb5130670c6b36b6f405f3699a31486472601a8",
++    "installedPayloadSha256": null,
++    "packageBytes": 384440812,
++    "reportArtifact": {
++      "id": 15370331722,
++      "bytes": 674,
++      "sha256": "e22ca40a312d7ddac821d0b447b54884b6e376f6f3dd4204b38284cf5814f6d7"
++    },
++    "reportMember": "pakketcontrole-Linux.json",
++    "centralDirectorySha256": "d4ecaa6872051313ace31419e00cd4c9c4638e2167e8fe89b6b452d03575cedc"
++  },
++  "workflow": ".github/workflows/linux-c2-reference-482.yml",
++  "workflowRef": "OpenAEC-Foundation/open-office-studio/.github/workflows/linux-c2-reference-482.yml@refs/heads/codex/linux-c2-reference-20261130",
++  "branch": "codex/linux-c2-reference-20261130",
++  "queuedCriticalCheck": {
++    "observedAt": "2026-11-30T11:28:35.509152+00:00",
++    "totalQueued": 0
++  },
++  "host": "ubuntu-22.04",
++  "hostMaxMinutes": 25,
++  "scope": [
++    "398",
++    "399",
++    "397"
++  ],
++  "explicitNotRun": [
++    "27",
++    "380",
++    "401"
++  ],
++  "firstPhase": "Owned Xvfb CLI clipboard UTF8 precheck BEFORE813MB Office artifact download"
++}
+diff --git a/scripts/qa-linux-candidate-482/plan.json b/scripts/qa-linux-candidate-482/plan.json
+index bd626b23..53613dd0 100644
+--- a/scripts/qa-linux-candidate-482/plan.json
++++ b/scripts/qa-linux-candidate-482/plan.json
+@@ -1,8 +1,8 @@
+ {
+   "schemaVersion": 1,
+-  "ready": false,
++  "ready": true,
+   "executionImplemented": true,
+-  "reason": "C2 failed input run safely retained; disabled fixed clipboard-route correction pending review/new allocation",
++  "reason": "New explicit single C2 clipboard correction core allocation; old C1/C2 failures untouched, no retry",
+   "application": {
+     "commit": "fe4796f778524115e3769fcb88059b0588684d52",
+     "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+@@ -29,20 +29,18 @@
+     "centralDirectorySha256": "d4ecaa6872051313ace31419e00cd4c9c4638e2167e8fe89b6b452d03575cedc"
+   },
+   "allocation": {
+-    "approved": false,
++    "approved": true,
+     "host": "ubuntu-22.04",
+-    "token": "b98df816-e8f5-4851-a49a-162262771a64",
++    "token": "bb7058a4-e1b4-4ff0-a262-ab57e16c3246",
+     "workflowRef": "OpenAEC-Foundation/open-office-studio/.github/workflows/linux-c2-reference-482.yml@refs/heads/codex/linux-c2-reference-20261130",
+     "executionRun": null,
+-    "issuedAt": "2026-11-30T10:53:50.990992+00:00",
+-    "expiresAt": "2026-11-30T11:28:50.990992+00:00",
++    "issuedAt": "2026-11-30T11:28:35.509152+00:00",
++    "expiresAt": "2026-11-30T12:03:35.509152+00:00",
+     "singleIssued": true,
+     "noRetry": true,
+-    "qaCodeCommit": "0bc8e58586a307f62fb5b6c9b554b2395d8c2295",
+-    "requestPath": "docs/tests/linux-c2-reference-20261130/activation/request.json",
+-    "requestSha256": "cf5855d0e7640aed550e5017f60a8e2bbf37842becac247e2bc1825ba6f1d505",
+-    "status": "consumed-reference-setup-stop",
+-    "consumedExecutionRun": 46404309647
++    "qaCodeCommit": "59f97324660f325e25d1498909cf6f0168ebd0cc",
++    "requestPath": "docs/tests/linux-c2-reference-20261130/activation-clipboard/request.json",
++    "requestSha256": "f2d1d3370b285169c83a92e38225f78626050c51ce78bcba87fe4fdbf0a8ec90"
+   },
+   "host": {
+     "required": "disposable Linux CI VM, exclusive operator, no user GUI",

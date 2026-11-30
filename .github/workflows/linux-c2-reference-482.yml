@@ -1,4 +1,4 @@
-# One explicitly released root allocation; immutable QA 0bc8e585, application C2 unchanged.
+# One explicitly released root allocation; immutable QA 59f97324, application C2 unchanged.
 name: Linux C2 sealed reference native allocated QA
 on:
   push:
@@ -16,8 +16,8 @@ jobs:
     timeout-minutes: 25
     env:
       GH_TOKEN: ${{ github.token }}
-      OOS_ALLOCATION_TOKEN: b98df816-e8f5-4851-a49a-162262771a64
-      OOS_REQUEST_SHA256: cf5855d0e7640aed550e5017f60a8e2bbf37842becac247e2bc1825ba6f1d505
+      OOS_ALLOCATION_TOKEN: bb7058a4-e1b4-4ff0-a262-ab57e16c3246
+      OOS_REQUEST_SHA256: f2d1d3370b285169c83a92e38225f78626050c51ce78bcba87fe4fdbf0a8ec90
       PYTHONUTF8: '1'
       OOS_CANDIDATE_SOURCE: ${{ github.workspace }}/.local/application-source
       OOS_DRIVER_INSTALL_ROOT: ${{ github.workspace }}/.local/qa-tauri-driver
@@ -46,11 +46,11 @@ jobs:
           assert request['rootThread']=='01a1bf9c-9635-7733-aa46-eb3bd68262aa' and hashlib.sha256(request['rootGo'].encode()).hexdigest()==request['rootGoSha256']
           start=float(os.environ['OOS_JOB_START_EPOCH']);issued=datetime.datetime.fromisoformat(request['issuedAt']).timestamp();expiry=datetime.datetime.fromisoformat(request['expiresAt']).timestamp()
           assert issued<=start<=time.time() and start+25*60<=expiry and time.time()<expiry
-          assert request['qaCodeCommit']=='0bc8e58586a307f62fb5b6c9b554b2395d8c2295'
+          assert request['qaCodeCommit']=='59f97324660f325e25d1498909cf6f0168ebd0cc'
           assert subprocess.check_output(['git','rev-parse',request['qaCodeCommit']+'^{tree}'],text=True).strip()==request['qaCodeTree']
           for item in request['immutableCodeFiles']:
               data=Path(item['path']).read_bytes();assert len(data)==item['bytes'] and hashlib.sha256(data).hexdigest()==item['sha256'],item['path']
-          allowed={'scripts/qa-linux-candidate-482/plan.json',request['workflow'],'docs/tests/linux-c2-reference-20261130/activation/.gitattributes','docs/tests/linux-c2-reference-20261130/activation/request.json','docs/tests/linux-c2-reference-20261130/activation/activation.patch'}
+          allowed={'scripts/qa-linux-candidate-482/plan.json',request['workflow'],'docs/tests/linux-c2-reference-20261130/activation-clipboard/.gitattributes','docs/tests/linux-c2-reference-20261130/activation-clipboard/request.json','docs/tests/linux-c2-reference-20261130/activation-clipboard/activation.patch'}
           changed=set(subprocess.check_output(['git','diff','--name-only',request['qaCodeCommit'],'HEAD'],text=True).splitlines());assert changed<=allowed,changed
           assert subprocess.check_output(['git','-C',os.environ['OOS_CANDIDATE_SOURCE'],'rev-parse','HEAD'],text=True).strip()==request['application']['commit']
           assert subprocess.check_output(['git','-C',os.environ['OOS_CANDIDATE_SOURCE'],'rev-parse','HEAD^{tree}'],text=True).strip()==request['application']['tree']
@@ -80,6 +80,7 @@ jobs:
           if-no-files-found: warn
           path: |
             .local/linux-candidate-482-native
+            .local/clipboard-precheck.json
             !.local/linux-candidate-482-native/profile/**
             .local/linux-candidate-482-input/*-metadata.json
             .local/linux-candidate-482-input/producer-*.json

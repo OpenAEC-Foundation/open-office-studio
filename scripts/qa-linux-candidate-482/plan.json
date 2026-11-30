@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "ready": false,
+  "ready": true,
   "executionImplemented": true,
-  "reason": "C2 failed input run safely retained; disabled fixed clipboard-route correction pending review/new allocation",
+  "reason": "New explicit single C2 clipboard correction core allocation; old C1/C2 failures untouched, no retry",
   "application": {
     "commit": "fe4796f778524115e3769fcb88059b0588684d52",
     "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
@@ -29,20 +29,18 @@
     "centralDirectorySha256": "d4ecaa6872051313ace31419e00cd4c9c4638e2167e8fe89b6b452d03575cedc"
   },
   "allocation": {
-    "approved": false,
+    "approved": true,
     "host": "ubuntu-22.04",
-    "token": "b98df816-e8f5-4851-a49a-162262771a64",
+    "token": "bb7058a4-e1b4-4ff0-a262-ab57e16c3246",
     "workflowRef": "OpenAEC-Foundation/open-office-studio/.github/workflows/linux-c2-reference-482.yml@refs/heads/codex/linux-c2-reference-20261130",
     "executionRun": null,
-    "issuedAt": "2026-11-30T10:53:50.990992+00:00",
-    "expiresAt": "2026-11-30T11:28:50.990992+00:00",
+    "issuedAt": "2026-11-30T11:28:35.509152+00:00",
+    "expiresAt": "2026-11-30T12:03:35.509152+00:00",
     "singleIssued": true,
     "noRetry": true,
-    "qaCodeCommit": "0bc8e58586a307f62fb5b6c9b554b2395d8c2295",
-    "requestPath": "docs/tests/linux-c2-reference-20261130/activation/request.json",
-    "requestSha256": "cf5855d0e7640aed550e5017f60a8e2bbf37842becac247e2bc1825ba6f1d505",
-    "status": "consumed-reference-setup-stop",
-    "consumedExecutionRun": 46404309647
+    "qaCodeCommit": "59f97324660f325e25d1498909cf6f0168ebd0cc",
+    "requestPath": "docs/tests/linux-c2-reference-20261130/activation-clipboard/request.json",
+    "requestSha256": "f2d1d3370b285169c83a92e38225f78626050c51ce78bcba87fe4fdbf0a8ec90"
   },
   "host": {
     "required": "disposable Linux CI VM, exclusive operator, no user GUI",
