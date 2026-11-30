@@ -8,7 +8,7 @@ from oracles import exact,read
 from darwin_xattr import DarwinXattrReader
 from planner_role import bind_role,role_env
 
-IDENTITY_FIELDS=['identifier','version','infoSha256','executableSha256','inventorySha256','quarantineSha256','signatureType','signatureVerificationPassed','validAdhocBundle','actualArchitecture']
+IDENTITY_FIELDS=['identifier','version','infoSha256','executableSha256','inventorySha256','quarantineSha256','signatureType','signatureVerificationPassed','validAdhocBundle','actualArchitecture','producerInventorySha256','producerInventoryEntries','completeProducerModeLinkFileJoin','producerWitnessSha256']
 def same_identity(before,after):
     require(all(before[k]==after[k] for k in IDENTITY_FIELDS),'Authenticated mounted/copied/post-test app identity changed')
 
@@ -207,12 +207,12 @@ def main():
         transport=json.loads(raw);write_json(activeproof/'synthetic-transport-preflight.json',transport)
         require(transport.get('status')=='synthetic-transport-denial-only' and transport.get('noNativeInput') is True,'Synthetic pure channel failed; no app input')
         report['phase']='AUTHENTICATED_PACKAGE_AND_NATIVE_GATES'
-        dmg,dmgsha=obtain(own,activeproof,commands,float(os.environ['OOS_WORK_UNTIL']))
+        dmg,dmgsha,parent_binding,witness=obtain(own,activeproof,commands,float(os.environ['OOS_WORK_UNTIL']))
         mount=own/'mount';mount.mkdir();commands.run(['hdiutil','attach','-readonly','-nobrowse','-mountpoint',mount,dmg],timeout=90)
         apps=list(mount.glob('*.app'));require(len(apps)==1,'Exactly one Suite app in own C2 DMG')
-        mounted,_=qualify(apps[0],commands,ci_request=a,dmg_sha=dmgsha,phase='mounted-before');installed=own/'installed'/apps[0].name
+        mounted,_=qualify(apps[0],commands,ci_request=a,dmg_sha=dmgsha,phase='mounted-before',parent_binding=parent_binding,witness=witness);installed=own/'installed'/apps[0].name
         commands.run(['/bin/cp','-R',apps[0],installed],timeout=90)
-        identity,exe=qualify(installed,commands,ci_request=a,dmg_sha=dmgsha,phase='installed-before')
+        identity,exe=qualify(installed,commands,ci_request=a,dmg_sha=dmgsha,phase='installed-before',parent_binding=parent_binding,witness=witness)
         same_identity(mounted,identity)
         require(identity['signatureType']==CI_MODE and identity['signatureVerificationPassed'] is False,'No valid-signature claim in CI-as-is lane')
         write_json(activeproof/'actual-package.json',{'dmgSha256':dmgsha,'mounted':mounted,'installed':identity,'normalLaunchRequired':True})
@@ -232,8 +232,8 @@ def main():
             row=next(r for r in p['fixtures'] if r['role']==kind);source=application/row['path'];document=own/'documents'/filename;shutil.copyfile(source,document)
             require(digest(document)==row['sha256'],'Own source copy differs');session.document_case(document,kind,with_feedback=kind=='writer')
             require(digest(source)==row['sha256'],'Immutable C2 source fixture changed');report['cases'].append(kind)
-        mounted_after,_=qualify(apps[0],commands,ci_request=a,dmg_sha=dmgsha,phase='mounted-after')
-        installed_after,_=qualify(installed,commands,ci_request=a,dmg_sha=dmgsha,phase='installed-after')
+        mounted_after,_=qualify(apps[0],commands,ci_request=a,dmg_sha=dmgsha,phase='mounted-after',parent_binding=parent_binding,witness=witness)
+        installed_after,_=qualify(installed,commands,ci_request=a,dmg_sha=dmgsha,phase='installed-after',parent_binding=parent_binding,witness=witness)
         same_identity(mounted,mounted_after);same_identity(identity,installed_after);same_identity(mounted_after,installed_after)
         write_json(activeproof/'post-test-identity.json',{'mounted':mounted_after,'installed':installed_after,'allPrePostIdentityFieldsEqual':True,'signatureVerificationPassed':False,'signatureFailureNotRepaired':True})
         report.update(status='BOUNDED_AS_IS_CI_FUNCTIONAL_PASS_SIGNATURE_FAIL_EXTENDED_C2_OPEN',baselineFunctionalPass=True,packageIdentityUnchangedAfterTrial=True,signatureFailureNotRepaired=True)

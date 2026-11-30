@@ -1,18 +1,28 @@
 """Exact frozen CI artifact's FAILED bundle seal. Never a valid-signature class."""
 from contract import APP,TREE,CI_MODE,require
 
-BINDING_READY=False  # Exact C3 identity witness has not arrived.
-EXPECTED={'runId':46420878522,'attempt':1,'jobId':141855423378,'artifactId':None,
- 'zipBytes':None,'zipSha256':None,'dmgMember':None,'dmgBytes':None,'dmgSha256':None,'infoPlistSha256':None}
-CDHASH=None
+from contract import pins,PACKAGE_MODE,sha
+import json,re
+BINDING_READY=True
+EXPECTED=pins()['package']
+CDHASH="f714e9924099901faf32979b82f5866eefad1c84a0b77ae400e65ef691ca0d19"
 ERROR='code has no resources but signature indicates they must be present'
 
-def scope(request,package,actual_dmg_sha):
+def scope(request,package,actual_dmg_sha,parent_binding):
     require(BINDING_READY is True,"C3 artifact and signature identity witness pending")
     require(request.get('signatureQualificationMode')==CI_MODE and request.get('allowCIUnsealedFunctional') is True,'Explicit exact CI-as-is mode required')
+    require(request.get('packageQualificationMode')==PACKAGE_MODE and package.get('bindingMode')==PACKAGE_MODE,'Explicit exact C3 parent/member lane required')
     require(request.get('appCommit')==APP and request.get('appTree')==TREE and request.get('version')=='2026.48.2','Wrong CI-as-is source')
-    require(request.get('package')==package and all(type(package.get(k)) is type(v) and package[k]==v for k,v in EXPECTED.items()),'CI-as-is exception is limited to one frozen producer artifact')
-    require(actual_dmg_sha==EXPECTED['dmgSha256'],'Wrong actual CI DMG')
+    canonical=lambda v:json.dumps(v,sort_keys=True,separators=(',',':'))
+    require(canonical(request.get('package'))==canonical(package)==canonical(EXPECTED),'CI-as-is exception is limited to one frozen producer artifact')
+    require(package['dmgSha256'] is None,'This C3 lane does not claim a locally preknown inner DMG hash')
+    require(isinstance(actual_dmg_sha,str) and re.fullmatch('[a-f0-9]{64}',actual_dmg_sha) is not None,'Actual derived DMG hash required')
+    expected={'bindingMode':PACKAGE_MODE,'parentSha256':package['zipSha256'],'parentBytes':package['zipBytes'],
+      'officeMembersSha256':package['officeMembersSha256'],'exactMember':package['dmgMember'],'memberBytes':package['dmgBytes'],
+      'memberCRC32':package['dmgCRC32'],'actualDmgSha256':actual_dmg_sha,'originalParentFullyVerifiedBeforeEmission':True,
+      'completeFrozenMemberListVerified':True,'innerHashDerivedBeforeAttach':True}
+    require(canonical(parent_binding)==canonical(expected),'Missing or changed whole-parent/member-to-actual-DMG join')
+
 
 def failed_stub(verify_code,display_code,verification,display,app,exe):
     require(BINDING_READY is True and isinstance(CDHASH,str),"C3 signature phenotype is not frozen")

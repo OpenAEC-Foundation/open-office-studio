@@ -4,6 +4,7 @@ import json, plistlib, shutil, stat, zipfile, time
 from contract import *
 from ci_qualification import scope as ci_scope,failed_stub
 from darwin_xattr import DarwinXattrReader
+from producer_witness import decode as decode_witness,full_inventory,command as witness_command
 
 def directory(z):
     rows=z.infolist();names=[r.filename for r in rows]
@@ -14,7 +15,7 @@ def directory(z):
         require(stat.S_IFMT(r.external_attr>>16)!=stat.S_IFLNK,'Archive symlink not emitted')
         require(0<=r.file_size<=1024**3,'Oversized archive member')
     require(sum(r.file_size for r in rows)<3*1024**3,'Archive expands beyond bounded Office scope')
-    return [{'name':r.filename,'bytes':r.file_size,'compressedBytes':r.compress_size,'crc32':r.CRC} for r in rows]
+    return [{'name':r.filename,'bytes':r.file_size,'compressedBytes':r.compress_size,'crc32':r.CRC,'method':r.compress_type,'offset':r.header_offset} for r in rows]
 
 def obtain(own,proof,commands,until):
     p=pins()['package'];token=os.environ['GH_TOKEN'];base='repos/'+REPO+'/actions/runs/'+str(p['runId'])
@@ -22,10 +23,37 @@ def obtain(own,proof,commands,until):
     require(jobs['total_count']<=100 and artifacts['total_count']<=100,'Ambiguous pagination')
     metadata=package_metadata(run,jobs['jobs'],artifacts['artifacts'],p)
     write_json(proof/'official-producer-metadata.json',metadata)
+    witness=None
+    report=own/'package-report.zip';download(p['reportArtifactId'],p['reportZipBytes'],p['reportZipSha256'],report,token,until)
+    reports={}
+    with zipfile.ZipFile(report) as z:
+        rows=directory(z);require(len(rows)==len(p['reportMembers'])==3,'Exactly three frozen C3 reports required')
+        require(sorted((x['name'],x['bytes']) for x in rows)==sorted((x['name'],x['bytes']) for x in p['reportMembers']),'Wrong original C3 report member table')
+        for r in rows:
+            expected=next(x for x in p['reportMembers'] if x['name']==r['name'])
+            require(r['name'].endswith('.json') and r['bytes']<=16*1024*1024,'Bounded exact C3 report JSON required')
+            raw=z.read(r['name']);require(sha(raw)==expected['sha256'],'Changed original C3 report bytes');reports[r['name']]=json.loads(raw)
+            if r['name']==p['producerWitness']['member']:witness=decode_witness(raw,p)
+            target=proof/'original-package-reports'/r['name'];target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
+    associations=[v for v in reports.values() if v.get('identifier')=='org.openaec.office-studio' and 'plistSha256' in v]
+    launches=[v for v in reports.values() if 'stappen' in v]
+    require(len(associations)==len(launches)==1,'Actual association and LaunchServices report required')
+    require(associations[0]['plistSha256']==p['infoPlistSha256'],'Report Info hash differs')
+    steps=launches[0]['stappen'];require(len(steps)==2 and launches[0].get('eigenAppAfgesloten') is True,'Producer native-open cleanup incomplete')
+    require(all(s.get('viaLaunchServicesVerwerkt') and s.get('eenAppProces') and s.get('bronOngewijzigd') for s in steps),'Producer native-open report failed')
+    require(isinstance(witness,dict),'Authenticated C3 identity witness required')
+    sourceapp=witness['app'];sourceexe=sourceapp+'/Contents/MacOS/open-office-studio'
+    ao,ae=witness_command(witness['commands']['lipo'],['/usr/bin/lipo','-archs',sourceexe],0)
+    require(ao.strip()==b'arm64' and not ae,'C3 producer is not native ARM64')
+    vo,ve=witness_command(witness['commands']['codesignVerify'],['/usr/bin/codesign','--verify','--deep','--strict','--verbose=2',sourceapp],1)
+    so,se=witness_command(witness['commands']['codesignDisplay'],['/usr/bin/codesign','--display','--verbose=4',sourceapp],0)
+    failed_stub(1,0,(vo+ve).decode(),(so+se).decode(),sourceapp,sourceexe)
     parent=own/'office.zip';download(p['artifactId'],p['zipBytes'],p['zipSha256'],parent,token,until)
     dmg=own/'office.dmg'
     with zipfile.ZipFile(parent) as z:
         members=directory(z);write_json(proof/'actual-office-members.json',members)
+        frozen=HERE/'fixtures/c3-office-members.json'
+        require(digest(frozen)==p['officeMembersSha256'] and members==json.loads(frozen.read_bytes()),'Full Office member table differs from frozen C3 parent')
         dmgs=[r for r in z.infolist() if r.filename.lower().endswith('.dmg')]
         require(len(dmgs)==1 and dmgs[0].filename==p['dmgMember'] and dmgs[0].file_size==p['dmgBytes'] and dmgs[0].CRC==p['dmgCRC32'],'Wrong unique C2 DMG member')
         count=0
@@ -35,22 +63,14 @@ def obtain(own,proof,commands,until):
         require(count==p['dmgBytes'],'Incomplete DMG')
     actual=digest(dmg)
     if p.get('dmgSha256'):require(actual==p['dmgSha256'],'Frozen inner DMG differs')
-    write_json(proof/'parent-to-dmg.json',{'parentSha256':p['zipSha256'],'parentBytes':p['zipBytes'],'exactMember':p['dmgMember'],'memberBytes':count,'actualDmgSha256':actual,'originalParentFullyVerifiedBeforeEmission':True})
-    report=own/'package-report.zip';download(p['reportArtifactId'],p['reportZipBytes'],p['reportZipSha256'],report,token,until)
-    reports={}
-    with zipfile.ZipFile(report) as z:
-        rows=directory(z);require(len(rows)<=8,'Unexpected report archive')
-        for r in rows:
-            require(r['name'].endswith('.json') and r['bytes']<=128*1024,'Bounded report JSON required')
-            raw=z.read(r['name']);reports[r['name']]=json.loads(raw)
-            target=proof/'original-package-reports'/r['name'];target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
-    associations=[v for v in reports.values() if v.get('identifier')=='org.openaec.office-studio' and 'plistSha256' in v]
-    launches=[v for v in reports.values() if 'stappen' in v]
-    require(len(associations)==len(launches)==1,'Actual association and LaunchServices report required')
-    require(associations[0]['plistSha256']==p['infoPlistSha256'],'Report Info hash differs')
-    steps=launches[0]['stappen'];require(len(steps)==2 and launches[0].get('eigenAppAfgesloten') is True,'Producer native-open cleanup incomplete')
-    require(all(s.get('viaLaunchServicesVerwerkt') and s.get('eenAppProces') and s.get('bronOngewijzigd') for s in steps),'Producer native-open report failed')
-    return dmg,actual
+    binding={'bindingMode':PACKAGE_MODE,'parentSha256':p['zipSha256'],'parentBytes':p['zipBytes'],
+      'officeMembersSha256':p['officeMembersSha256'],'exactMember':p['dmgMember'],'memberBytes':count,
+      'memberCRC32':p['dmgCRC32'],'actualDmgSha256':actual,'originalParentFullyVerifiedBeforeEmission':True,
+      'completeFrozenMemberListVerified':True,'innerHashDerivedBeforeAttach':True}
+    write_json(proof/'parent-to-dmg.json',binding)
+    return dmg,actual,binding,witness
+
+
 
 def inventory(app):
     rows=[];app=Path(app).resolve()
@@ -80,9 +100,9 @@ def quarantine(app):
     state={'complete':True,'visitedPaths':len(paths),'values':rows}
     return {**state,'sha256':sha(json.dumps(state,sort_keys=True,separators=(',',':')).encode()),'readOnly':True,'attributesModified':False}
 
-def qualify(app,commands,*,ci_request=None,dmg_sha=None,phase=None):
+def qualify(app,commands,*,ci_request=None,dmg_sha=None,phase=None,parent_binding=None,witness=None):
     if ci_request is not None:
-        ci_scope(ci_request,pins()['package'],dmg_sha)
+        ci_scope(ci_request,pins()['package'],dmg_sha,parent_binding)
         require(phase in ('mounted-before','installed-before','mounted-after','installed-after'),'Explicit own identity phase required')
     app=Path(app).resolve();info=app/'Contents/Info.plist';value=plistlib.loads(info.read_bytes())
     require(value.get('CFBundleIdentifier')=='org.openaec.office-studio' and value.get('CFBundleShortVersionString')=='2026.48.2' and value.get('CFBundleExecutable')=='open-office-studio','Wrong C2 app identity')
@@ -90,7 +110,15 @@ def qualify(app,commands,*,ci_request=None,dmg_sha=None,phase=None):
     exe=under(app/'Contents/MacOS/open-office-studio',app)
     _,arch,_=commands.run(['lipo','-archs',exe]);require(arch.decode().strip().split()==['arm64'],'Actual C2 executable is not native ARM64; no Rosetta install/fallback')
     inv=inventory(app);q=quarantine(app)
-    core={'identifier':value['CFBundleIdentifier'],'version':value['CFBundleShortVersionString'],'infoSha256':digest(info),'executableSha256':digest(exe),'inventorySha256':inv['sha256'],'inventory':inv['files'],'quarantine':q,'quarantineSha256':q['sha256'],'actualArchitecture':'arm64'}
+    producer_fields={}
+    if ci_request is not None:
+        require(isinstance(witness,dict),'Actual authenticated producer witness required')
+        until=float(os.environ['OOS_WORK_UNTIL'])
+        complete=full_inventory(app,time.monotonic()+max(0,min(300,until-time.time())))
+        require(complete==witness['inventory'] and complete['sha256']==pins()['package']['producerWitness']['inventorySha256'],'Complete C3 producer app-root/mode/link/file inventory differs')
+        require(digest(exe)==pins()['package']['producerWitness']['mainMachOSha256'],'Actual C3 whole MachO differs from producer')
+        producer_fields={'producerInventorySha256':complete['sha256'],'producerInventoryEntries':len(complete['entries']),'completeProducerModeLinkFileJoin':True,'producerWitnessSha256':pins()['package']['producerWitness']['sha256']}
+    core={**producer_fields,'identifier':value['CFBundleIdentifier'],'version':value['CFBundleShortVersionString'],'infoSha256':digest(info),'executableSha256':digest(exe),'inventorySha256':inv['sha256'],'inventory':inv['files'],'quarantine':q,'quarantineSha256':q['sha256'],'actualArchitecture':'arm64'}
     if ci_request is not None:write_json(commands.out.parent/('identity-before-classification-'+phase+'.json'),core)
     verify,vo,err=commands.run(['codesign','--verify','--deep','--strict','--verbose=2',app],check=False)
     display,out,detail=commands.run(['codesign','--display','--verbose=4',app],check=False)

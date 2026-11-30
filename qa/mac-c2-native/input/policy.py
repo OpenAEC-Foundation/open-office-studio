@@ -11,7 +11,7 @@ import time
 
 SOURCE = "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280"
 TREE = "10d9689f84d53f30118a1a5f06a8dd086a5d9854"
-PACKAGE_SHA = None  # C3 parent digest pending; production input remains disabled
+PACKAGE_SHA = "32b02a75cab7a2536a181e3dc86ca7065516e77222bd4deb124c3f581eb292d3"  # Actual immutable C3 parent; all execution requests remain disabled
 CI_MODE = "UNSEALED_BUNDLE_SIGNATURE_FAIL_CI_AS_IS_FUNCTIONAL_ONLY"
 MARKER = "C1 feedback marker"
 LABELS = {"writer": "Document input", "presentation": "Slide text"}

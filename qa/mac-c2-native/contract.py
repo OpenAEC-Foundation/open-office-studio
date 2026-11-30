@@ -10,6 +10,7 @@ TREE = "10d9689f84d53f30118a1a5f06a8dd086a5d9854"
 BRANCH = "codex/mac-c3-planner-transport-20261130"
 CI_MODE = "UNSEALED_BUNDLE_SIGNATURE_FAIL_CI_AS_IS_FUNCTIONAL_ONLY"
 WORKFLOW = ".github/workflows/release.yml"
+PACKAGE_MODE = "C3_EXACT_PARENT_MEMBER_DERIVED_DMG"
 CASES = ["writer-word-delete", "presentation-word-delete", "feedback-local-cancel"]
 HARD_END = datetime(2026,11,30,14,25,tzinfo=timezone.utc).timestamp()
 
@@ -43,6 +44,7 @@ def validate_request(a, env, root, now=None, verify_git=True):
     now=time.time() if now is None else now
     p=pins()
     require(a.get('approved') is True and a.get('stage')=='native','Disabled request')
+    require(a.get('packageQualificationMode')==PACKAGE_MODE,'Explicit C3 exact-parent/member derived-DMG mode required')
     require(a.get('signatureQualificationMode')==CI_MODE and a.get('allowCIUnsealedFunctional') is True,'Explicit CI-as-is signing FAIL qualification required')
     require(all(a.get(k) is True for k in ['allowNative','allowHost','allowDownload']),'Explicit C2 native allocation required')
     require(all(a.get(k) is False for k in ['allowBuild','allowMain','allowPublish','allowRetry','allowFeedbackSubmit','allowResign','allowQuarantineChange','allowPrivacyGrant','allowDirectAppExecutable']),'Forbidden authority')
@@ -91,7 +93,7 @@ def package_metadata(run,jobs,artifacts,expected,now=None):
     require(len(found)==1,'Unique Mac job required');job=found[0]
     require(job.get('run_id')==expected['runId'] and job.get('run_attempt')==1 and job.get('head_sha',APP)==APP and job.get('status')=='completed' and job.get('conclusion')=='success','Own Mac producer job not SUCCESS')
     gates=[]
-    for name in ['macOS-pakket bouwen','Bestandskoppelingen in de gebouwde macOS-app controleren','Bestanden native via macOS openen bij starten en in de draaiende app']:
+    for name in ['macOS-pakket bouwen','Werkelijke macOS-bundelidentiteit en handtekening vastleggen','Bestandskoppelingen in de gebouwde macOS-app controleren','Bestanden native via macOS openen bij starten en in de draaiende app']:
         s=[s for s in job['steps'] if s['name']==name];require(len(s)==1 and s[0]['conclusion']=='success','Missing own platform gate: '+name);gates.append(s[0])
     result={}
     for prefix,name,upload in [('','open-office-studio-macOS','Run actions/upload-artifact@v4'),('report','pakketcontrole-macOS','Pakketrapport bewaren')]:

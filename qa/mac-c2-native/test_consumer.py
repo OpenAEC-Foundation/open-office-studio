@@ -23,7 +23,7 @@ def docx(text,duplicate=None):
 def metadata():
     p=pins()['package'];t=lambda n:f'2026-11-30T10:{n:02d}:00Z'
     run=dict(id=p['runId'],run_attempt=1,head_sha=APP,path='.github/workflows/desktop.yml',event=p['event'],head_branch=p['branch'],repository={'full_name':REPO},head_repository={'full_name':REPO},status='in_progress')
-    steps=[dict(name=n,conclusion='success',completed_at=t(51)) for n in ['macOS-pakket bouwen','Bestandskoppelingen in de gebouwde macOS-app controleren','Bestanden native via macOS openen bij starten en in de draaiende app']]
+    steps=[dict(name=n,conclusion='success',completed_at=t(51)) for n in ['macOS-pakket bouwen','Werkelijke macOS-bundelidentiteit en handtekening vastleggen','Bestandskoppelingen in de gebouwde macOS-app controleren','Bestanden native via macOS openen bij starten en in de draaiende app']]
     steps += [dict(name=n,conclusion='success',started_at=t(52),completed_at=t(55)) for n in ['Run actions/upload-artifact@v4','Pakketrapport bewaren']]
     job=dict(id=p['jobId'],run_id=p['runId'],run_attempt=1,head_sha=APP,status='completed',conclusion='success',steps=steps,completed_at=t(56))
     artifacts=[]
@@ -134,7 +134,7 @@ class Consumer(unittest.TestCase):
         # Synthetic authority is used only as data to the pure validator. It is
         # never persisted, dispatched or installed into the process environment.
         root=contract.HERE.parents[1];now=contract.utc('2026-11-30T11:00:00Z')
-        a=dict(approved=True,stage='native',allowNative=True,allowHost=True,allowDownload=True,
+        a=dict(packageQualificationMode=contract.PACKAGE_MODE,approved=True,stage='native',allowNative=True,allowHost=True,allowDownload=True,
                signatureQualificationMode=contract.CI_MODE,allowCIUnsealedFunctional=True,
                allowResign=False,allowQuarantineChange=False,allowPrivacyGrant=False,allowDirectAppExecutable=False,
                allowBuild=False,allowMain=False,allowPublish=False,allowRetry=False,allowFeedbackSubmit=False,

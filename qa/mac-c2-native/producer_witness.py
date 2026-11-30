@@ -3,8 +3,8 @@
 This module never downloads, extracts, launches, signs or accepts a signature.
 Actual raw member pins must be supplied by the independently sealed package.
 """
-import base64,json,plistlib,re
-from pathlib import PurePosixPath
+import base64,json,plistlib,re,os,stat,time,hashlib
+from pathlib import Path,PurePosixPath
 from contract import APP,TREE,require,sha
 
 
@@ -72,3 +72,39 @@ def decode(raw,package):
     require(main.get('path')=='Contents/MacOS/open-office-studio' and main.get('recognizedMachOMagic') is True and main.get('sha256')==pin.get('mainMachOSha256'),'Wrong producer whole MachO')
     require(by_path.get(main['path'],{}).get('sha256')==main['sha256'] and by_path[main['path']].get('bytes')==main.get('bytes'),'Whole MachO differs from full inventory')
     return value
+
+
+def full_inventory(app, deadline):
+    """Every root entry, directory mode, link target and regular-file byte hash."""
+    app = app.resolve(strict=True)
+    rows = []
+
+    def visit(node):
+        if time.monotonic() >= deadline:
+            raise TimeoutError('App inventory absolute deadline exhausted')
+        info = node.lstat()
+        row = {'path': '.' if node == app else node.relative_to(app).as_posix(),
+               'mode': stat.S_IMODE(info.st_mode)}
+        if stat.S_ISLNK(info.st_mode):
+            row.update(kind='symlink', target=os.readlink(node))
+        elif stat.S_ISDIR(info.st_mode):
+            row['kind'] = 'directory'
+        elif stat.S_ISREG(info.st_mode):
+            digest = hashlib.sha256()
+            with node.open('rb') as source:
+                for block in iter(lambda: source.read(1024 * 1024), b''):
+                    if time.monotonic() >= deadline:
+                        raise TimeoutError('App hashing absolute deadline exhausted')
+                    digest.update(block)
+            row.update(kind='file', bytes=info.st_size, sha256=digest.hexdigest())
+        else:
+            raise ValueError('Unsupported bundle entry: ' + row['path'])
+        rows.append(row)
+        if row['kind'] == 'directory':
+            for child in sorted(node.iterdir(), key=lambda p: p.name):
+                visit(child)
+
+    visit(app)
+    encoded = json.dumps(rows, sort_keys=True, separators=(',', ':'), ensure_ascii=True).encode()
+    return {'schema': 'full-app-root-path-mode-link-file-sha256-v1',
+            'sha256': sha(encoded), 'entries': rows}

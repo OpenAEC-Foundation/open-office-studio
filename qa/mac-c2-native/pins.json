@@ -2,25 +2,53 @@
   "appCommit": "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280",
   "appTree": "10d9689f84d53f30118a1a5f06a8dd086a5d9854",
   "version": "2026.48.2",
-  "packageReady": false,
+  "packageReady": true,
   "package": {
     "runId": 46420878522,
     "attempt": 1,
     "jobId": 141855423378,
-    "event": null,
-    "branch": null,
-    "artifactId": null,
-    "zipBytes": null,
-    "zipSha256": null,
-    "dmgMember": null,
-    "dmgBytes": null,
+    "event": "workflow_dispatch",
+    "branch": "codex/integratie-20261130-c3",
+    "artifactId": 15381540825,
+    "zipBytes": 374319392,
+    "zipSha256": "32b02a75cab7a2536a181e3dc86ca7065516e77222bd4deb124c3f581eb292d3",
+    "dmgMember": "dmg/Open Office Studio_2026.48.2_aarch64.dmg",
+    "dmgBytes": 374320627,
     "dmgSha256": null,
-    "reportArtifactId": null,
-    "reportZipBytes": null,
-    "reportZipSha256": null,
-    "infoPlistSha256": null,
+    "reportArtifactId": 15382100834,
+    "reportZipBytes": 810332,
+    "reportZipSha256": "3270176ad4fab0c085231d9893271e76ea70adaf61d927124cc5dc6f3e1570d8",
+    "infoPlistSha256": "8b20e08322ebd50cd095cbf7784ce0b0148afe79c6410efdf2053c05359f2e13",
     "expectedDeveloperIDTeam": null,
-    "dmgCRC32": null
+    "dmgCRC32": 47506865,
+    "bindingMode": "C3_EXACT_PARENT_MEMBER_DERIVED_DMG",
+    "officeMembersSha256": "2f3c17680c569e427472d31a695ad090ff065acd3382091f4cd2ae68d29f0bcf",
+    "reportMembers": [
+      {
+        "name": "pakketcontrole-macOS-openen.json",
+        "bytes": 528,
+        "sha256": "68ea3b956b2f198d9c145ab88f30cd127237d13f50e01f88d0504df47e0c856a"
+      },
+      {
+        "name": "pakketcontrole-macOS-signature.json",
+        "bytes": 5407430,
+        "sha256": "d6b431b18a046c4aad1ee73a43f6b19eec6bd15ecd7c3c42c607a35d298adca0"
+      },
+      {
+        "name": "pakketcontrole-macOS.json",
+        "bytes": 528,
+        "sha256": "f73f4a65f3c62cfe9cd7373bcc9fd2571870bb2a118905c7a90df3cfc3af4cb2"
+      }
+    ],
+    "producerWitness": {
+      "member": "pakketcontrole-macOS-signature.json",
+      "bytes": 5407430,
+      "sha256": "d6b431b18a046c4aad1ee73a43f6b19eec6bd15ecd7c3c42c607a35d298adca0",
+      "scriptSha256": "5caf82e18424b5395be6e6fed9f76d335b720503724e2861533653c8e822ed19",
+      "configSha256": "aa7ea69d236298c20fbdf96d38260ba3043552201cf078cf398bfe6301cd0cf6",
+      "inventorySha256": "87929b2ec777649f5af3151cb9bb0b12ea3813a8333d57f7b0feebc570fb2ede",
+      "mainMachOSha256": "15a7e1a5567aa9dfb797b3d6a77f291603b8f60432a246f9923cfc2080882a43"
+    }
   },
   "fixtures": [
     {
@@ -67,12 +95,13 @@
     "380": "Plan only: modern XLSX chordvisible/no placeholder, realI1=40+2/H1marker, objectparts unchanged/save/newPID. Needs spreadsheet-cell/shape targets.",
     "401": "Plan only: exact originalb738 fixture, bodyGoTo aftertable+cellGoTo insertionoffsets/UndoRedo/save/newPID. Needs exact bookmark/navigation targets."
   },
-  "scope": "Transport-only C3 preparation. No app/package/native acceptance until exact C3 identity witness and all package/source bindings are independently sealed.",
+  "scope": "Exact C3 CI artifact. Whole Office ZIP/full member list and derived inner DMG SHA MUST verify on future host before attach/input. All requests remain disabled until new human GO.",
   "metadataQualification": {
-    "meaningOfPackageReady": "FALSE. C3 Office/report artifact IDs, whole ZIP/DMG/member/Info/MachO/signature witness all pending coordinator actual evidence. No C2 package borrowing.",
-    "actualSignatureType": null,
-    "actualSignatureVerificationPassed": null,
-    "MachOFullSha256": null,
-    "completeInventorySha256": null
+    "meaningOfPackageReady": "Actual official API/whole report ZIP/3 original members/source/inventory/signature witness bound locally; NOT local whole Office ZIP/DMG/installed/native acceptance.",
+    "actualSignatureType": "UNSEALED_BUNDLE_SIGNATURE_FAIL_CI_AS_IS_FUNCTIONAL_ONLY",
+    "actualSignatureVerificationPassed": false,
+    "MachOFullSha256": "15a7e1a5567aa9dfb797b3d6a77f291603b8f60432a246f9923cfc2080882a43",
+    "completeProducerInventorySha256": "87929b2ec777649f5af3151cb9bb0b12ea3813a8333d57f7b0feebc570fb2ede",
+    "innerDmgSha256KnownLocally": false
   }
 }
