@@ -138,12 +138,14 @@ enum C1NativeInput {
             if depth > 48 || elements.contains(where: { CFEqual($0, e) }) { complete = false; break }
             elements.append(e)
             if CFEqual(e, focus) { focusIndex = index }
+            let observedRole = try strictString(e,kAXRoleAttribute,required:true)
+            let observedSubrole = try strictString(e,kAXSubroleAttribute)
             var n: [String: Any] = ["index": index, "parent": parent.map { $0 as Any } ?? NSNull(),
-                "role": try strictString(e, kAXRoleAttribute, required: true), "subrole": try strictString(e, kAXSubroleAttribute),
+                "role": observedRole, "subrole": observedSubrole,
                 "title": string(e, kAXTitleAttribute), "description": string(e, kAXDescriptionAttribute),
                 "identifier": try strictString(e, kAXIdentifierAttribute), "enabled": attribute(e, kAXEnabledAttribute) as? Bool == true,
                 "hidden": attribute(e, "AXHidden") as? Bool == true,
-                "secure": string(e, kAXSubroleAttribute) == "AXSecureTextField",
+                "secure": observedSubrole == "AXSecureTextField",
                 "modal": try strictBool(e, kAXModalAttribute) == true, "discriminatorsComplete": true]
             if let f = frame(e) { n["frame"] = rectangle(f) }
             // Never read/log secure or arbitrary document field contents.
@@ -307,6 +309,7 @@ enum C1NativeInput {
                 let title = try strictString(target,kAXTitleAttribute), description = try strictString(target,kAXDescriptionAttribute)
                 try require(role == (expectedLabel == "Cancel" ? "AXButton" : "AXTextField") && [title,description].contains(expectedLabel), "Field changed into another control")
                 try require((try strictBool(target,kAXEnabledAttribute)) == true && (try strictBool(target,"AXHidden")) != true, "Field no longer visible/enabled")
+                try require((try strictString(target,kAXSubroleAttribute)) != "AXSecureTextField", "Fresh click target is secure")
                 try require(frame(target).map { rectangle($0) } == oldNodes[index]["frame"] as? [String:Double], "Field geometry changed before down")
                 var hit: AXUIElement?
                 try require(AXUIElementCopyElementAtPosition(AXUIElementCreateSystemWide(),Float(x),Float(y),&hit) == .success && hit.map { CFEqual($0,target) } == true, "Fresh field hit test failed; no fallback")
@@ -318,7 +321,11 @@ enum C1NativeInput {
             try require(role == (feedback ? "AXTextField" : "AXTextArea") && [title,description].contains(expected), "Fresh text focus semantics changed")
             try require((try strictBool(live.focus,kAXEnabledAttribute)) == true && (try strictString(live.focus,kAXSubroleAttribute)) != "AXSecureTextField", "Fresh text input disabled/secure")
         }
-        return ["at":Date().timeIntervalSince1970,"freshCompleteModalScan":true,"modalCount":modals.count,"targetAndFocusRechecked":true]
+        // The complete scan can take time. Recheck ownership and physical flags
+        // again AFTER it, directly before the caller posts this one down event.
+        try stillOwned(request, live, preserveFocus: !clicking)
+        try require(CGEventSource.flagsState(.combinedSessionState).intersection(unsafe).subtracting(ownFlags).isEmpty, "Physical modifier changed during fresh scan")
+        return ["at":Date().timeIntervalSince1970,"freshCompleteModalScan":true,"modalCount":modals.count,"targetAndFocusRechecked":true,"finalOwnershipAndModifiersRechecked":true]
     }
     static func perform(_ data: Data, policy: URL, policySHA: String) throws -> [String: Any] {
         let request = try json(data), live = try observe(request)

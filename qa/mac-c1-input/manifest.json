@@ -8,13 +8,14 @@
   },
   "files": {
     ".gitattributes": "17e85d8b424e6ad6b149785ccbac1394f46f3cc4ca3ea61771220d2bf52d5aef",
-    "policy.py": "6c86cb139d35c9a8c2e93d3fbd465b574335ddebf69dddb1c51d97c36cfc2835",
-    "NativeInput.swift": "eb96321cd3416c49c06dc448c5010617906889e44f4a7f8285c520b7fe74219b",
-    "test_policy.py": "c66bac19c3e5e73b1f71a7466d7452f8c94b5bfdcbb1ff41d32bd12f0e81af29",
+    "policy.py": "b28f63fb893165c0df66014fbbc051a0bb3f153e336bc21c2efe17bf21d960a2",
+    "NativeInput.swift": "2cd8d09e46dab976a886fc4bf9b9976ea64dc28d302659ac7e05bc3d4e230997",
+    "test_policy.py": "60c83d9e2ee41a46bb32e01be90cd532016082a944a9fb030d0cf86f1e442865",
     "request.disabled.json": "6a60a07466dbb4bcd834581e9b1a05041688af14d9ff6b77c374dd3e58de0819",
-    "author-checks.json": "c4372b1eb1f785ae2fe02939b448cd85c8d04235b90bb7b00f5226fe56ba2c25",
-    "author-tests.log": "0989f0b69101a1b0150d0c0c2153ea835e4e1ccdb823614527d385482a8d533e",
-    "initial-review.json": "910a0122e1d57566b7b96ac23b152d89d19b9aee074bcaca3b85347a41649812"
+    "author-checks.json": "2025fa860ca3532837f2243d2ca62ca7d12180bb0db9d848d40f0b3425bd1b92",
+    "author-tests.log": "d387bbc16dec1139c8455534c29c4741e39b5b3592588c821f5b025a3aa4cbb2",
+    "initial-review.json": "910a0122e1d57566b7b96ac23b152d89d19b9aee074bcaca3b85347a41649812",
+    "interim-review.json": "7310a907cbe096c3f62f137d4925760efa8c9aceb2cfbdfa6fe48ea69b98f26f"
   },
   "nativeModuleInterface": "C1NativeInput.perform(requestData,policyURL,policySHA). Module has NO main/CLI or automatic app/input operation. New reviewed frozen consumer must supply pinned policySHA, never derive expectedSHA from current file.",
   "gatesNotImplementedByThisDelta": [
@@ -35,7 +36,7 @@
     "No app/model/JS/AX value/focus/size setters, grants, signing, quarantine/Gatekeeper changes or TauriIPC stub.",
     "No activation/foreground stealing: inactive or unowned app blocks.",
     "No retry or alternative text/Outline/unknown-dialog fallback.",
-    "Own pure Python planner process has bounded shutdown; no local GUI/client initialized."
+    "Own pure planner stop attempts are bounded; child termination is not claimed as native runtime proof. Original regular-file payloads remain under the own nonce root for future case evidence/cleanup."
   ],
   "review": "CORRECTIONS_PENDING_INDEPENDENT_RE_REVIEW",
   "authority": {
@@ -59,6 +60,14 @@
     "Regular create-new own-root JSON payload file as stdin, not an unbounded pre-timeout pipe write; isolated Python -I -S. Retain own original payload for case evidence/cleanup.",
     "Fresh complete strict AX modal scan before EVERY mouse/key down, including unchanged-focus cases. Feedback rechecks same original modal, current focus ancestry, exact field/Cancel label+frame+enabled+live hit-test and CG top window/cursor immediately before EACH mouse-down. No fallback.",
     "Strict role/subrole/modal/identifier read distinguishes supported empty/unsupported/noValue from transport failure; nonempty roles and complete discriminators required in real planner.",
-    "Existing Fn rejected at initial guard and each down; during own compound keys only already-posted own modifiers are permitted. Own up events always posted on abort, without claiming OS delivery/release proof."
-  ]
+    "Existing Fn rejected at initial guard and each down; during own compound keys only already-posted own modifiers are permitted. Own up events always posted on abort, without claiming OS delivery/release proof.",
+    "One strict subrole observation supplies node subrole, secure classification and field-value read eligibility; pure planner rejects secure subrole even if secure=false; fresh feedback click target also rejects secure subrole.",
+    "Ownership/window/focus and unsafe physical modifier fence run again after the full fresh modal scan immediately before caller posts a down."
+  ],
+  "retainedInterimReview": {
+    "commit": "268a6ed282731a53c86a0cc7e87ebfaba688b325",
+    "verdict": "CHANGES_REQUIRED",
+    "receipt": "interim-review.json",
+    "sha256": "7310a907cbe096c3f62f137d4925760efa8c9aceb2cfbdfa6fe48ea69b98f26f"
+  }
 }

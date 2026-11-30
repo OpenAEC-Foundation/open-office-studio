@@ -1,0 +1,66 @@
+{
+  "kind": "INDEPENDENT C1 CORRECTION STATIC/PURE REVIEW; INTERMEDIATE FINDINGS",
+  "recordedAtUTC": "2026-11-30T10:25:01.042926+00:00",
+  "reviewer": "/root/independent_save_observer_review",
+  "candidateCommit": "268a6ed282731a53c86a0cc7e87ebfaba688b325",
+  "canonicalGitFileHashes": {
+    "qa/mac-c1-input/.gitattributes": "17e85d8b424e6ad6b149785ccbac1394f46f3cc4ca3ea61771220d2bf52d5aef",
+    "qa/mac-c1-input/NativeInput.swift": "eb96321cd3416c49c06dc448c5010617906889e44f4a7f8285c520b7fe74219b",
+    "qa/mac-c1-input/author-checks.json": "c4372b1eb1f785ae2fe02939b448cd85c8d04235b90bb7b00f5226fe56ba2c25",
+    "qa/mac-c1-input/author-tests.log": "0989f0b69101a1b0150d0c0c2153ea835e4e1ccdb823614527d385482a8d533e",
+    "qa/mac-c1-input/initial-review.json": "910a0122e1d57566b7b96ac23b152d89d19b9aee074bcaca3b85347a41649812",
+    "qa/mac-c1-input/manifest.json": "6f5deb9b8a29f1c63fdfb24ee51cbbb0c6a0dbff3c31fa20511e6b48994596c9",
+    "qa/mac-c1-input/policy.py": "6c86cb139d35c9a8c2e93d3fbd465b574335ddebf69dddb1c51d97c36cfc2835",
+    "qa/mac-c1-input/request.disabled.json": "6a60a07466dbb4bcd834581e9b1a05041688af14d9ff6b77c374dd3e58de0819",
+    "qa/mac-c1-input/test_policy.py": "c66bac19c3e5e73b1f71a7466d7452f8c94b5bfdcbb1ff41d32bd12f0e81af29"
+  },
+  "verdict": "CHANGES_REQUIRED; NO SWIFT/NATIVE PASS",
+  "purePlannerTests": {
+    "count": 36,
+    "pass": 36,
+    "exitCode": 0,
+    "stderrSha256": "bfd0b2fe0b6ec493c214f36fe512408c186373de2f6097b6edfbbfd9f9543536"
+  },
+  "priorFindingDispositions": {
+    "planner-stdin-deadline": "Closed in source: finite create-new file stdin and isolated -I -S process; no synchronous childpipe write before timeout",
+    "stale-target-modal": "Substantially corrected: fresh modal tree/target/hit/ancestry before each down; final ownership/modifier fence still required after potentially1.5s scan",
+    "unclassified-ax-node": "Role/modal discriminator transport errors fail closed and nonempty roles required; one duplicated legacy secure-subrole read remains unsafe",
+    "held-fn": "Fn included in initial/planner/per-down masks; final post-scan recheck remains part of ownership fence"
+  },
+  "blockingFindings": [
+    {
+      "id": "secure-subrole-consistency",
+      "priority": 2,
+      "file": "qa/mac-c1-input/NativeInput.swift",
+      "line": 146,
+      "detail": "Observe reads subrole strictly then rereads it with legacy error-to-empty string() for secure. If second read fails, securefalse can contradict strict AXSecureTextField and permit Title.value capture/payload. Reuse strict subrole once, reject secure subrole explicitly in planner and fresh click target check.",
+      "counterexample": {
+        "type": "pure synthetic contradictory snapshot",
+        "subrole": "AXSecureTextField",
+        "secure": false,
+        "actualAllowedPlan": {
+          "kind": "click",
+          "targetIndex": 2,
+          "count": 1,
+          "x": 420.0,
+          "y": 275.0
+        },
+        "notNativeReproduction": true
+      }
+    },
+    {
+      "id": "final-ownership-fence",
+      "priority": 2,
+      "file": "qa/mac-c1-input/NativeInput.swift",
+      "line": 267,
+      "detail": "stillOwned and unsafeModifier checks occur before modal scan and further AX work. Scan allows up to1.5s; frontmost/focus/PID/window/modifiers may change during scan while HID still posts globally. Repeat strict ownership and own-only modifiers at end immediately before returning to actual down-post. Preserve own-up release on rejection."
+    }
+  ],
+  "limits": [
+    "Swift compiler absent; no API/cast/CF bridging compilation result or native result",
+    "Whole package/actual open document/OCR/native consumer and workflow remain future separately frozen preconditions, not defects to fill in this module scope",
+    "No app/build/CI/host/network/GUI/AX/security action; all writes only own review scratch/receipt"
+  ],
+  "executionAuthority": false,
+  "authorFilesModified": false
+}

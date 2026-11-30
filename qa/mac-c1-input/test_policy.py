@@ -139,6 +139,12 @@ class Guards(unittest.TestCase):
         for key,value in [("enabled",False),("secure",True)]:
             r,o=fixture();o["nodes"][1][key]=value;self.rejects(r,o)
 
+    def test_secure_subrole_cannot_be_hidden_by_false_secure_flag(self):
+        for context,action in [("writer","option-backspace"),("presentation","undo"),("feedback","focus-feedback"),("feedback","cancel-feedback")]:
+            r,o=fixture(context,action);index=2 if context=="feedback" else 1
+            o["nodes"][index].update(subrole="AXSecureTextField",secure=False)
+            self.rejects(r,o)
+
     def test_nonoriginal_low_confidence_or_wrong_route(self):
         for key,value in [("source","AX hidden mirror"),("confidence",.79),("kind","outline"),("text","other"),("imageSha256","c"*64)]:
             r,o=fixture();r["proof"][key]=value;self.rejects(r,o)

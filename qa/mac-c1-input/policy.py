@@ -103,6 +103,7 @@ def plan(request, observation, now=None):
             return dialog in ancestors(nodes, i)
         titles = [i for i, n in enumerate(nodes) if n["role"] == "AXTextField" and label(n, "Title") and in_dialog(i)]
         need(len(titles) == 1, "Ambiguous feedback Title")
+        need(nodes[titles[0]].get("secure") is False and nodes[titles[0]].get("subrole") != "AXSecureTextField", "Feedback Title is secure")
         target = titles[0]
         if action == "cancel-feedback":
             matches = [i for i, n in enumerate(nodes) if n["role"] == "AXButton" and label(n, "Cancel") and in_dialog(i)]
@@ -117,7 +118,7 @@ def plan(request, observation, now=None):
             if action == "option-backspace":
                 need(nodes[target].get("value") == MARKER, "Unexpected feedback marker/replayed delete")
         n = nodes[target]
-        need(n.get("enabled") is True and n.get("hidden") is False and n.get("secure") is False, "Unsafe field/control")
+        need(n.get("enabled") is True and n.get("hidden") is False and n.get("secure") is False and n.get("subrole") != "AXSecureTextField", "Unsafe field/control")
         need(contains(nodes[dialog]["frame"], n["frame"]) and n["frame"]["width"] >= 4 and n["frame"]["height"] >= 4, "Control not visible in modal")
         if action in ("focus-feedback", "cancel-feedback"):
             return {"kind": "click", "targetIndex": target, "count": 1,
@@ -130,7 +131,7 @@ def plan(request, observation, now=None):
         target = focus
         if action != "focus-body":
             matches = [i for i, n in enumerate(nodes) if n["role"] == "AXTextArea" and label(n, LABELS[context])]
-            need(matches == [focus] and nodes[focus].get("enabled") is True and nodes[focus].get("secure") is False, "Exact document/slide input not focused (Outline is not body)")
+            need(matches == [focus] and nodes[focus].get("enabled") is True and nodes[focus].get("secure") is False and nodes[focus].get("subrole") != "AXSecureTextField", "Exact document/slide input not focused (Outline is not body)")
         proof = request.get("proof", {})
         need(proof.get("pid") == request["pid"] and proof.get("windowId") == observation.get("windowId"), "Wrong visual-proof ownership")
         need(proof.get("kind") == ("writer-body" if context == "writer" else "slide-body"), "Wrong visible body route")
