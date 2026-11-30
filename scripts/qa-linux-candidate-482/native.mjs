@@ -40,13 +40,14 @@ let session,driver,port,driverLog='',currentKind,currentFile,primaryError;
 const jobStart=Number(process.env.OOS_JOB_START_EPOCH)*1000;assert(Number.isFinite(jobStart));
 const workDeadline=Math.min(jobStart+22*60*1000,Date.now()+15*60*1000),cleanupDeadline=jobStart+23*60*1000;
 report.budget={jobStart,workDeadline,cleanupDeadline,uploadDeadline:jobStart+25*60*1000};
-let deadline=workDeadline,cleanupMode=false,currentReceipt;
+let deadline=workDeadline,cleanupMode=false,currentReceipt,failureObservationDeadline;
 const shutdown=new AbortController();
 for(const signal of ['SIGTERM','SIGINT'])process.once(signal,()=>{deadline=Date.now();shutdown.abort(Error('Allocated host deadline/stop'));});
 const record=v=>report.steps.push(v);
 async function request(method,route,body){
- assert(Date.now()<(cleanupMode?cleanupDeadline:deadline),'Absolute allocated phase deadline exceeded');
- const response=await fetch(`http://127.0.0.1:${port}${route}`,{method,headers:{'content-type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal:cleanupMode?AbortSignal.timeout(Math.max(1,Math.min(10000,cleanupDeadline-Date.now()))):AbortSignal.any([shutdown.signal,AbortSignal.timeout(Math.max(1,Math.min(30000,deadline-Date.now())))])});
+ const phaseDeadline=cleanupMode?Math.min(cleanupDeadline,failureObservationDeadline??Infinity):deadline;
+ assert(Date.now()<phaseDeadline,'Absolute allocated phase deadline exceeded');
+ const response=await fetch(`http://127.0.0.1:${port}${route}`,{method,headers:{'content-type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal:cleanupMode?AbortSignal.timeout(Math.max(1,Math.min(10000,phaseDeadline-Date.now()))):AbortSignal.any([shutdown.signal,AbortSignal.timeout(Math.max(1,Math.min(30000,phaseDeadline-Date.now())))])});
  const result=await response.json();if(!response.ok||result.value?.error){const error=Error(JSON.stringify(result));error.webdriverError=result.value?.error;throw error;}return result.value;
 }
 const evaluate=(script,args=[])=>request('POST',`/session/${session}/execute/sync`,{script,args});
@@ -189,8 +190,14 @@ try{
   }
  }
  report.status='passed-scoped-native';
-}catch(e){primaryError=e;report.status='failed';report.error=String(e.stack||e);if(session){report.failureFocus=await probe('failure-before-cleanup').catch(()=>null);await screenshot('failure').catch(()=>{});}}
+}catch(e){
+ primaryError=e;report.status='failed';report.error=String(e.stack||e);
+ cleanupMode=true;failureObservationDeadline=Math.min(cleanupDeadline,Date.now()+3000);
+ if(session&&Date.now()<failureObservationDeadline){report.failureFocus=await probe('failure-before-cleanup').catch(()=>null);await screenshot('failure').catch(()=>{});}
+ failureObservationDeadline=undefined;
+}
 finally{
+ cleanupMode=true;
  // Only our dedicated hosted VM/app is allowed here. Forced fallback cannot turn any gate green.
  const remaining=await pids();if(remaining.length){report.cleanup.forcedOwnedApplication=remaining;for(const pid of remaining)try{process.kill(pid,'SIGTERM');}catch{}}
  if(session)try{await request('DELETE',`/session/${session}`);}catch{}

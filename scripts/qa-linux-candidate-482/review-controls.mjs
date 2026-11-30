@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFile} from 'node:fs/promises';
+import {createServer} from 'node:http';
 import {installScript,inspectScript,officialOrigin} from './feedback-guard.mjs';
 const calls=[];
 const context=vm.createContext({URL,DOMException,location:{href:'http://tauri.localhost/'},window:{fetch:async(...args)=>{calls.push(args);return 'offline delegate';}}});
@@ -25,4 +26,17 @@ const wrongClick=closeContext({element:async()=> 'button',request:async()=>{cons
 await assert.rejects(vm.runInContext(close+';closeNormally()',wrongClick),/arbitrary click failure/);assert.equal(wrongClick.report.lifecycle.length,0);
 const forced=closeContext({element:async()=> 'button',readFile:async()=>JSON.stringify({pid:123,state:'exited',exitCode:-15,normalExit:false,forwardedSignals:[15]})});
 await assert.rejects(vm.runInContext(close+';closeNormally()',forced));assert.equal(forced.report.lifecycle.length,0);
-console.log(JSON.stringify({status:'PASS offline guard negatives only',feedbackOriginalCallsForOfficialOrigin:0,blockedOriginAttempts:2,replacementDetected:true,missingCloseRejected:true,arbitraryClickErrorRejected:true,nonzeroForcedExitRejected:true,nativeExecuted:false}));
+// Execute the exact request function, against a real loopback controller only.
+const requestSource=native.slice(native.indexOf('async function request(method,route,body){'),native.indexOf('\nconst evaluate='));
+let requests=0;const server=createServer((_req,res)=>{requests++;res.setHeader('content-type','application/json');res.end(JSON.stringify({value:{controllerOnly:true}}));});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+try{
+ const shutdown=new AbortController();shutdown.abort(Error('WORK STOP'));
+ const context=vm.createContext({assert,fetch,AbortSignal,Date,JSON,Infinity,shutdown,port:server.address().port,cleanupMode:false,deadline:Date.now()+5000,cleanupDeadline:Date.now()+5000,failureObservationDeadline:undefined});
+ vm.runInContext(requestSource,context);
+ await assert.rejects(vm.runInContext("request('GET','/status')",context),/WORK STOP/);assert.equal(requests,0);
+ context.deadline=Date.now()-1;await assert.rejects(vm.runInContext("request('GET','/status')",context),/phase deadline/);assert.equal(requests,0);
+ context.cleanupMode=true;const result=await vm.runInContext("request('GET','/status')",context);assert(result.controllerOnly);assert.equal(requests,1);
+ context.cleanupDeadline=Date.now()-1;await assert.rejects(vm.runInContext("request('GET','/status')",context),/phase deadline/);assert.equal(requests,1);
+}finally{await new Promise(r=>server.close(r));}
+console.log(JSON.stringify({status:'PASS offline guard negatives only',feedbackOriginalCallsForOfficialOrigin:0,blockedOriginAttempts:2,replacementDetected:true,missingCloseRejected:true,arbitraryClickErrorRejected:true,nonzeroForcedExitRejected:true,actualRequestAfterAbort:{workRefused:true,cleanupWithinOriginalReserve:true,cleanupAfterOriginalReserveRefused:true,loopbackOnly:true},nativeExecuted:false}));

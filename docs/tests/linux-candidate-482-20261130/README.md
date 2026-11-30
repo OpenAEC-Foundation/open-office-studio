@@ -191,3 +191,18 @@ exit7 receipts are distinguished; a forwarded signal disqualifies even exit0.
 Clock controls prove prep exhaustion and that work exhaustion leaves cleanup
 reserve; upload has its separate2min reserve. These controller-only tests use no
 native app, WebDriver, network or product content setters and are not native QA.
+
+
+### Cleanup-mode regression correction
+
+Review found that d0ed declared cleanupMode but never enabled it. The catch now
+switches to cleanup mode before read-only failure diagnostics, with one shared
+3-second observation cap bounded by the original cleanupDeadline; finally always
+sets cleanupMode=true before any dispose/stop requests. No deadline is reset.
+review-controls.mjs now executes the EXACT native request function against a real
+loopback HTTP controller after aborting the work signal: work rejects with zero
+requests; expired work still rejects; cleanup inside the original fixed reserve
+succeeds once; cleanup after that reserve rejects without another request. All
+prior fetch-origin and close negative controls still PASS. The temporary local
+controller closed normally; no native app, GUI/capture or external request ran.
+Ready remains false, workflow unregistered and host allocation absent.
