@@ -1,0 +1,42 @@
+{
+  "status": "FAIL",
+  "source": "7d34e682694dd5c9f4afaf525abd1627863e9883",
+  "tree": "5a2a8a1008183a8c88ad7f7fcdbfba9fd211f064",
+  "version": "2026.48.2",
+  "requestSha256": "a839f90b2624de295e2055a71fc5396285ae0f40f02dc36ea5fe396c45024f9a",
+  "platform": "win32",
+  "route": "/",
+  "qaCommit": "e0fad68ee679a1201723deee3e00a8fb87704420",
+  "executedQaSha256": "e13ad832be45c028201edd940c167db508433fb6138eca7cdd88bcbf04b095d4",
+  "native": false,
+  "wordDeleteScope": "NOT_REQUESTED",
+  "packages": [],
+  "packagesNotRun": [
+    "office",
+    "writer",
+    "spreadsheet",
+    "presentation",
+    "email",
+    "notition"
+  ],
+  "liveFeedbackPost": false,
+  "liveFeedbackBackendValidated": false,
+  "cleanup": [
+    "owned browser close completed",
+    "owned static server closed"
+  ],
+  "browserVersion": "151.0.7922.34",
+  "partialPackage": {
+    "key": "database",
+    "cases": [],
+    "browserPids": [
+      7164
+    ],
+    "receiptSha256": "4600fbf09ea3550eea64ae94d68597d0a16cdd6539a80b465bb97e35a62ce697"
+  },
+  "failurePhase": "package-or-shell-contract",
+  "failure": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Send feedback', exact: true }).getByLabel('Description', { exact: true })\u001b[22m\n\n    at feedback (C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-hosted-integration-20261130-7d34\\.local\\database-allocation-5e11d156a55d\\qa\\run-database.mjs:88:21)\n    at async file:///C:/Users/alper/Desktop/Documents/ChatGPT/code%20slaafjes/work/oos-hosted-integration-20261130-7d34/.local/database-allocation-5e11d156a55d/qa/run-database.mjs:123:98",
+  "mockRequests": [],
+  "blockedExternal": [],
+  "errors": []
+}

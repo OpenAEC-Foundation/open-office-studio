@@ -1,0 +1,271 @@
+{
+  "status": "DATABASE_PRODUCTION_FRONTEND_PASS_BROWSER_QA_FAIL",
+  "source": "7d34e682694dd5c9f4afaf525abd1627863e9883",
+  "tree": "5a2a8a1008183a8c88ad7f7fcdbfba9fd211f064",
+  "version": "2026.48.2",
+  "executedQaCommit": "e0fad68ee679a1201723deee3e00a8fb87704420",
+  "executedDriverSha256": "e13ad832be45c028201edd940c167db508433fb6138eca7cdd88bcbf04b095d4",
+  "route": "/",
+  "base": "/",
+  "allocation": {
+    "source": "7d34e682694dd5c9f4afaf525abd1627863e9883",
+    "qaCommit": "e0fad68ee679a1201723deee3e00a8fb87704420",
+    "allocationStartEpochMs": 1796034462001,
+    "deadlineEpochMs": 1796035362001,
+    "nonce": "5e11d156a55d",
+    "helpers": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-hosted-integration-20261130-7d34\\.local\\database-allocation-5e11d156a55d\\qa",
+    "buildRequest": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-hosted-integration-20261130-7d34\\.local\\database-allocation-5e11d156a55d\\build-request.json",
+    "browserRequestUnexecuted": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-hosted-integration-20261130-7d34\\.local\\database-allocation-5e11d156a55d\\browser-request.pending.json",
+    "authorization": "Root explicit one local Database frontend build then conditional browser; one shared <=900s clock; no retry.",
+    "buildRequestSha256": "bb12a5454b96f605749a914b9138a0789da6d2e5a1e2895ac74757abc6e81537"
+  },
+  "phases": {
+    "build": {
+      "status": "PASS",
+      "startMs": 1796034462533,
+      "finishMs": 1796034525607,
+      "ownedChildPid": 19620,
+      "supervisorPid": 43340
+    },
+    "browser": {
+      "status": "FAIL",
+      "startMs": 1796034538530,
+      "finishMs": 1796034571828,
+      "ownedChildPid": 11812,
+      "supervisorPid": 29212
+    }
+  },
+  "producerReceiptSha256": "4600fbf09ea3550eea64ae94d68597d0a16cdd6539a80b465bb97e35a62ce697",
+  "producerSteps": [
+    {
+      "name": "database-license-prestep",
+      "status": 0
+    },
+    {
+      "name": "typescript-noemit",
+      "status": 0
+    },
+    {
+      "name": "database-vite-default-root",
+      "status": 0
+    },
+    {
+      "name": "unmodified-database-checker",
+      "status": 0
+    }
+  ],
+  "independentlyRehashedOutputFiles": 373,
+  "browserReportSha256": "612acfce222f60162467648c26bd7ffe9b8137478e89824a5898dbaccc0aa134",
+  "actualBrowserVersion": "151.0.7922.34",
+  "actualBrowserPids": [
+    7164
+  ],
+  "browserFunctionalAcceptance": false,
+  "failure": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Send feedback', exact: true }).getByLabel('Description', { exact: true })\u001b[22m\n\n    at feedback (C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-hosted-integration-20261130-7d34\\.local\\database-allocation-5e11d156a55d\\qa\\run-database.mjs:88:21)\n    at async file:///C:/Users/alper/Desktop/Documents/ChatGPT/code%20slaafjes/work/oos-hosted-integration-20261130-7d34/.local/database-allocation-5e11d156a55d/qa/run-database.mjs:123:98",
+  "failureClassification": "UNQUALIFIED_DESCRIPTION_LOCATOR_AFTER_CANCEL_REOPEN_NO_PRODUCT_CAUSE_CLAIM",
+  "sequentiallyCompletedBeforeFailure": [
+    "receipt and entire 373-file output verification",
+    "no Tauri bridge production root page",
+    "one feedback button and exact Database/version/Windows/browser context",
+    "fill title/description draft",
+    "Cancel without POST, focus returns",
+    "reopen retains title",
+    "focused title CtrlBackspace and expected title value"
+  ],
+  "sequentialClaimsLimit": "These follow from reaching line 88 after preceding assertions; they are not independently named checkpoint records in the raw report. Description presence/state after reopen was not separately captured.",
+  "notCompleted": [
+    "Description fill after reopen",
+    "private mock POST and receipt/payload assertions"
+  ],
+  "mockRequests": 0,
+  "liveFeedbackPost": false,
+  "externalRequestsBlocked": [],
+  "pageErrors": [],
+  "cleanup": {
+    "raw": [
+      "owned browser close completed",
+      "owned static server closed"
+    ],
+    "ownedPidCheck": {
+      "checkedUTC": "2026-11-30T10:30:47.3620894Z",
+      "ids": [
+        7164,
+        11812,
+        29212,
+        19620,
+        43340
+      ],
+      "remaining": []
+    },
+    "noCuaOrScreenCaptureStarted": true
+  },
+  "limits": [
+    "No retry or further browser allocation consumed",
+    "No Database query/import/export/native functional acceptance",
+    "No live feedback/backend/storage/privacy acceptance",
+    "No six-Office proof repeated or changed",
+    "No product/main/tag/release changes"
+  ],
+  "retainedFiles": [
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-active-allocation.json",
+      "bytes": 1011,
+      "sha256": "e8beadfac4f1d9005cceb20ac3221bef6d04ca1eb4766a19edc03cb2ba62ad36"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-active-browser.json",
+      "bytes": 746,
+      "sha256": "c2bfef9f58f4a0931ffb6140fe5bf10a9030253756898f6f6156a8f741fd944f"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-allocation-5e11d156a55d/allocation.json",
+      "bytes": 919,
+      "sha256": "77ae00a171de4a75c620f02f910b4a53f7423eb930161c23323473a8e658fceb"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-allocation-5e11d156a55d/browser-request.json",
+      "bytes": 3696,
+      "sha256": "a839f90b2624de295e2055a71fc5396285ae0f40f02dc36ea5fe396c45024f9a"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-allocation-5e11d156a55d/browser-request.pending.json",
+      "bytes": 3586,
+      "sha256": "92ca6c02cf03f8d14772a4ca1722ccb1995c3d7cf0a2337a279af83ab2f5b51d"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-allocation-5e11d156a55d/build-request.json",
+      "bytes": 2252,
+      "sha256": "bb12a5454b96f605749a914b9138a0789da6d2e5a1e2895ac74757abc6e81537"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-allocation-5e11d156a55d/qa/contracts.mjs",
+      "bytes": 206,
+      "sha256": "09ca481cea3ed1951cb07fd8110a4e8efe30d70182d55dee043f677964140a3c"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-allocation-5e11d156a55d/qa/db-contract.mjs",
+      "bytes": 6936,
+      "sha256": "b867454665cf6419b5d9dd18b9e2c9735d1f0717f2a672c558fb608fc9fbab05"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-allocation-5e11d156a55d/qa/office-contracts.mjs",
+      "bytes": 6084,
+      "sha256": "eda83be47a712d81bb6d26ff7b83ad7db04ce63b24547ff6a0d85587ea013f92"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-allocation-5e11d156a55d/qa/producer.mjs",
+      "bytes": 4175,
+      "sha256": "f06990e4f62b7503b276924c20d38831f129c88d22eca0e09554fdd5e4f63950"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-allocation-5e11d156a55d/qa/run-database.mjs",
+      "bytes": 16250,
+      "sha256": "e13ad832be45c028201edd940c167db508433fb6138eca7cdd88bcbf04b095d4"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-allocation-5e11d156a55d/qa/supervisor.mjs",
+      "bytes": 6830,
+      "sha256": "a23dc4f9f29cb6ef6d540e67ccfd5cfb4b283b53d804caf54cee6d07585d849d"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-browser-5e11d156a55d/report.json",
+      "bytes": 1721,
+      "sha256": "612acfce222f60162467648c26bd7ffe9b8137478e89824a5898dbaccc0aa134"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-owned-process-check.json",
+      "bytes": 150,
+      "sha256": "ab18118befc85b3fdb880022572eca3cc10e492fb953b88326dcacde26d222d8"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-producer-5e11d156a55d/database-license-prestep.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-producer-5e11d156a55d/database-license-prestep.stdout",
+      "bytes": 60,
+      "sha256": "388f1e0c86e842c1f517d087fd89d7f0ed57a12e04be578cddba430b547c5247"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-producer-5e11d156a55d/database-vite-default-root.stderr",
+      "bytes": 332,
+      "sha256": "ccb6bf354a0674eeb1e49df9a880a000b75240079fdb849282bb899d81eeb58c"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-producer-5e11d156a55d/database-vite-default-root.stdout",
+      "bytes": 31576,
+      "sha256": "e20dfe358329524d5f49fb7ca8b3e5f8326545c6bd96dcdff89d2c1b288d85af"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-producer-5e11d156a55d/receipt.json",
+      "bytes": 46575,
+      "sha256": "4600fbf09ea3550eea64ae94d68597d0a16cdd6539a80b465bb97e35a62ce697"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-producer-5e11d156a55d/typescript-noemit.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-producer-5e11d156a55d/typescript-noemit.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-producer-5e11d156a55d/unmodified-database-checker.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-producer-5e11d156a55d/unmodified-database-checker.stdout",
+      "bytes": 155,
+      "sha256": "9f99ce4004b9313081df0c4903ce4bc0ebae42f102c258bbdd2c6d587f2a358c"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-supervisor-5e11d156a55d/allocation.json",
+      "bytes": 196,
+      "sha256": "0670d25bbf13a3d90011aa43ca84febd9ac0479ec02ac6a97e0187ff26048a5b"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-supervisor-5e11d156a55d/browser.controller.json",
+      "bytes": 868,
+      "sha256": "7ea8ada5565ada8b6027058442ea88357266e86bb511dfb2c2452a3c671a7213"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-supervisor-5e11d156a55d/browser.supervisor.json",
+      "bytes": 822,
+      "sha256": "7f82540798dd9be03c501e81bc921190a520e0345259696c9ce4a077d405b0ea"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-supervisor-5e11d156a55d/browser.supervisor.json.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-supervisor-5e11d156a55d/browser.supervisor.json.stdout",
+      "bytes": 272,
+      "sha256": "f38e9f36c0ddf849cc297493fe1c7a7864711574eabf17fa3561729c724126df"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-supervisor-5e11d156a55d/build.controller.json",
+      "bytes": 866,
+      "sha256": "126436572a96ee6d6d2069981e06d6146151f81d6dfe7055f85d9615475d3f8d"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-supervisor-5e11d156a55d/build.supervisor.json",
+      "bytes": 820,
+      "sha256": "ab29487e4c8d63bb1b5d5e8371a08d3ec40240a13c90535e3fee9c58292ed37e"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-supervisor-5e11d156a55d/build.supervisor.json.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-20261130-7d34/retained/database-supervisor-5e11d156a55d/build.supervisor.json.stdout",
+      "bytes": 293,
+      "sha256": "16818980975d7a23b5558ba2f2d84714f566fd9ce9db01884897f7ba85459790"
+    }
+  ]
+}
