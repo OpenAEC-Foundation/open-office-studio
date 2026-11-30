@@ -13,6 +13,7 @@ import {targetGuard} from './clipboard-contract.mjs';
 import {optionalScreenshot} from './diagnostics.mjs';
 import {tableCaretSteps,qualifyGoTo} from './table-caret.mjs';
 import {buildPolicyProbe,qualifyPolicyObservation,policyPaths} from './runtime-policy.mjs';
+import {nativePhases} from './phases.mjs';
 import {SavedXmlMismatch,persistedMismatch,isolatedAfterClose} from './isolation.mjs';
 import {names as referenceNames,qualify,seal,expectedFromSeal} from './references.mjs';
 const here=dirname(fileURLToPath(import.meta.url)), sha=b=>createHash('sha256').update(b).digest('hex');
@@ -255,13 +256,16 @@ try{
  await wait(async()=>(await request('GET','/status'))?.ready,'Tauri driver ready');
  const fixtures=join(out,'fixtures');execFileSync('python3',['-B',join(here,'files.py'),'prepare',fixtures],{cwd:sourceDir,stdio:'inherit'});
  const matrix=JSON.parse(await readFile(join(fixtures,'matrix.json')));
- for(const kind of ['writer','presentation']){
-  const pre=matrix.find(x=>x.kind===kind&&x.name==='preflight'),file=join(out,`${kind}-working.${kind==='writer'?'docx':'pptx'}`);currentBaseline=pre.input;await copyFile(pre.input,file);
+ for(const {kind,preflight:pre,cases} of nativePhases(matrix)){
+  record({phaseStart:{kind,preflight:!!pre,cases:cases.map(c=>c.name)}});
+  const file=join(out,`${kind}-working.${kind==='writer'?'docx':'pptx'}`);
+  if(pre){currentBaseline=pre.input;await copyFile(pre.input,file);
   const first=await launch(kind,file);await type('!');await save(kind+'-preflight-save',pre.text+'!');
   if(kind==='writer'){referenceSeal=await feedbackControls(matrix.filter(x=>x.kind==='writer'&&referenceNames.includes(x.name)),matrix);await focus(kind);await save('writer-feedback-document-isolation',pre.text+'!');}
   await closeNormally();
   const second=await launch(kind,file);assert.notEqual(second,first);await type('?');await save(kind+'-preflight-reopen-type',pre.text+'!?');await closeNormally();
-  for(const item of matrix.filter(x=>x.kind===kind&&x.name!=='preflight')){
+  }
+  for(const item of cases){
    assert.equal(sha(await readFile(item.input)),item.sha256);currentBaseline=item.input;await copyFile(item.input,file);const initialPid=await launch(kind,file);
    try{
    await save(`${kind}-${item.name}-before`,item.text);
@@ -284,6 +288,7 @@ try{
     assert.equal(sha(await readFile(item.input)),item.sha256,'Independent source unchanged after mismatch');
     report.cases.push({kind,name:item.name,sourceSha256:item.sha256,...failure});firstFunctionalError||=error;
     await writeFile(join(out,'progress.json'),JSON.stringify(report,null,2));
+    if(item.name==='table')throw error; // Last independent route: no test after any table failure.
    }
   }
  }

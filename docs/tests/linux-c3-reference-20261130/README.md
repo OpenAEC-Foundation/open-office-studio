@@ -87,3 +87,17 @@ false Writer/Presentation gate, source hash mismatch and tampered script all
 reject. Real environment/app/policy execution remains NOTRUN. Table adapter and
 reference controller regressions still pass. No product bytes, download, host,
 workflow registration, package pin or runner allocation is changed by this patch.
+
+## Small reviewed-baseline order follow-up (still disabled)
+
+The explicit phases are Writer preflight+body, Presentation preflight+body, then
+one fresh Writer source/PID for the separate table case. Exactly two existing
+module preflights and one ordinary-field reference seal; no repeat/override.
+Every unchanged matrix item is scheduled exactly once. Thus an unqualified table
+UI route cannot prevent the independent Presentation boundary retests. All Q/
+saved-exact-cell/Undo/save/normalexit/PID/source gates remain unchanged. Any table
+failure is STOP/overallFAIL; a persisted mismatch is saved and normally closed
+before stopping, never followed by another test. Prior body failures remain FAIL.
+review-phases.mjs rejects early table, table before Presentation, duplicate
+preflight/case, missing Presentation, substituted source and a case after table.
+No source/product/package/allocation change or native action accompanies this delta.
