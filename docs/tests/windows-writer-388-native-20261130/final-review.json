@@ -1,0 +1,150 @@
+{
+  "date": "2026-11-30",
+  "status": "PASS: bounded Windows native #388 acceptance on exact existing unsigned Desktop package",
+  "application": {
+    "commit": "55f303a170221ff518917cf0129149d9de842b42",
+    "tree": "229acc7e2df25daa42396ffc53ed12774b18b4b9",
+    "version": "2026.48.2",
+    "requiredFixAncestor": "83c99f94e46a00955d408e332d992f1ad233ac0d"
+  },
+  "qa": {
+    "executionCommit": "8e558f5b5a433f84a301fd859a68805f50396812",
+    "run": 46385558367,
+    "job": 141734876477,
+    "attempt": 1,
+    "startedAt": "2026-11-30T08:53:28Z",
+    "completedAt": "2026-11-30T08:55:34Z",
+    "url": "https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/46385558367",
+    "request": {
+      "id": "388-save-binding-20261130-02",
+      "reviewedObserverCommit": "08d0cea2de215b777a7b7ad2663f157f46592fd0",
+      "initialFailureRun": 46383040594,
+      "scope": "One approved passive-observer diagnosis on same immutable package; direct CtrlS preflight remains required before #388 cases",
+      "automaticRetry": false,
+      "saveAsAutofill": false
+    }
+  },
+  "package": {
+    "producer": 46356709477,
+    "attempt": 1,
+    "job": 141642403061,
+    "artifact": 15350071471,
+    "zipSha256": "70cb5545ab239722e2d7418e7c7aa9fb78c57068d561eec9bdd6fc7eea4a6d81",
+    "installerSha256": "b5d03bfe1438c08f69a3d9fc72542179ad6a0ecb3fd69321c20427abf7286b3e",
+    "independentPayloadSha256": "a3ad9a30e433a4a8a14eae705b27f2665af39759324be951c00b5bc12aa0e6d4",
+    "installedExecutableSha256": "a3ad9a30e433a4a8a14eae705b27f2665af39759324be951c00b5bc12aa0e6d4",
+    "signature": "All four actual observations NotSigned; no signed/public release claim"
+  },
+  "artifact": {
+    "id": 15360846183,
+    "bytes": 164738,
+    "sha256": "24b9ffa3c5f2daeb202cd9716a7e5b3dc5cf90bbf8b89d73e151274f9720b55b",
+    "expiresAt": "2027-02-28T08:53:26Z"
+  },
+  "rawReportSha256": "e470ec787639b0bbbf9060dbd08ecac0391ae80e27d9131ad6d9199fac27b3fb",
+  "steps": [
+    {
+      "name": "Current real editor focus/keyboard/save/normal close/newPID reopen preflight",
+      "passed": true
+    },
+    {
+      "name": "Single #388 replacement, document Undo/Redo with pane open, exact saved w:br to w:tab and unrelated controls",
+      "passed": true
+    },
+    {
+      "name": "Bulk #388 replacement reports one success; one-step Undo restores manual break and Redo restores tab",
+      "passed": true
+    },
+    {
+      "name": "Real CtrlS, normal exit, newPID reopen retains exact replacements and bold control; reopened native Find confirms persisted text",
+      "passed": true
+    }
+  ],
+  "independentFinalXML": {
+    "cells": [
+      "plain alpha",
+      "bold control",
+      "ASCII token",
+      "hard\tline",
+      "left\tright",
+      "split\nparagraph",
+      "keep six",
+      "keep seven",
+      "keep eight"
+    ],
+    "rows": 3,
+    "cellsCount": 9,
+    "tables": 1,
+    "manualBreaks": 0,
+    "tabs": 2,
+    "targetCellTabs": 1,
+    "unrelatedTabCount": 1,
+    "unrelatedParagraphCount": 2,
+    "boldControl": true,
+    "docxSha256": "e50bc6bae6187c3e9a63ce944c12600d032bf339396ba5b578b71c161a4217af"
+  },
+  "processReceipts": [
+    {
+      "pid": 7536,
+      "normalExitCode": 0,
+      "forcedCleanup": false,
+      "cdpOwnerBound": true,
+      "freshWorkingFileTokenClaim": true,
+      "successfulDirectSaves": 1,
+      "saveTokenMatchesClaim": true,
+      "observationVisibilityControl": true
+    },
+    {
+      "pid": 4448,
+      "normalExitCode": 0,
+      "forcedCleanup": false,
+      "cdpOwnerBound": true,
+      "freshWorkingFileTokenClaim": true,
+      "successfulDirectSaves": 9,
+      "saveTokenMatchesClaim": true,
+      "observationVisibilityControl": true
+    },
+    {
+      "pid": 3152,
+      "normalExitCode": 0,
+      "forcedCleanup": false,
+      "cdpOwnerBound": true,
+      "freshWorkingFileTokenClaim": true,
+      "successfulDirectSaves": 0,
+      "saveTokenMatchesClaim": true,
+      "observationVisibilityControl": true
+    }
+  ],
+  "visualReview": {
+    "savedAndReopenedPngsInspected": true,
+    "result": "Actual table target renders hard and line on the same line separated by a tab; other bold/tab/two-paragraph controls visible; reopened screenshot agrees.",
+    "sha256": {
+      "issue388-saved.png": "5028523eaaf393095446586c3f41a3336baa63053c7710f85f4e56bf13f84e0f",
+      "issue388-reopened.png": "f095ec58169d6c86ee1972420318e08267f976a90c9f39f1f42676a2340fce28"
+    }
+  },
+  "priorFailure": {
+    "run": 46383040594,
+    "status": "FAIL retained; #388 NOT RUN there",
+    "evidenceCommit": "9dfd1791",
+    "sourceCause": "OPEN: earlier SaveAs anomaly not reproduced under the separately reviewed process/IPC observer. No product fix or proven driver cause is claimed. The extra read-only observations also add startup time; this successful run does not establish the cause or broad timing reliability.",
+    "noAutomaticRetries": true
+  },
+  "cleanup": {
+    "allThreeOwnAppPidsExitedNormally": true,
+    "flags": {
+      "ownedAppsClosed": true,
+      "policyRestored": true,
+      "uninstallerExited": true,
+      "localComputerUseOrRecordingStarted": false,
+      "limit": "Uninstaller exit is recorded; no separate remaining-file inventory is claimed."
+    },
+    "limitation": "Uninstaller exit/policy restoration were recorded; residual installation file inventory was not separately performed. No local GUI/capture session was opened."
+  },
+  "limits": [
+    "This is source55f303 only; later #397/#398/#399 combinations are not accepted by this result.",
+    "Windows CDP pointer/keyboard in the actual installed WebView2 app, not physical hardware keyboard input.",
+    "No native Linux/macOS or new browser acceptance is inferred.",
+    "#388 remains closed; no new issue, product edit, app build, main/tag/publication action or further run."
+  ]
+}

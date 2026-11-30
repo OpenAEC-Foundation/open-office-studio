@@ -1,0 +1,85 @@
+{
+  "date": "2026-11-30",
+  "status": "BLOCKED / original native run FAIL; #388 replacement NOT RUN",
+  "applicationCommit": "55f303a170221ff518917cf0129149d9de842b42",
+  "applicationTree": "229acc7e2df25daa42396ffc53ed12774b18b4b9",
+  "version": "2026.48.2",
+  "qaExecutionCommit": "e3f4b1d2510ff89b814526426a200397cc8961e0",
+  "run": 46383040594,
+  "job": 141726473848,
+  "attempt": 1,
+  "runUrl": "https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/46383040594",
+  "artifact": {
+    "id": 15359955933,
+    "bytes": 183234,
+    "sha256": "b6e89ba8ae32a09226bd858fffcd7d41619c42050f0554704b4b487674df2449",
+    "expiresAt": "2027-02-28T08:35:42Z"
+  },
+  "rawReportSha256": "505655f3b667052c917767ccf71a38c9cac4ef77e882d1af14f3f0f1b419c6bd",
+  "savedDocxSha256": "df91edfd28ea8cb5e98737f5e56aab4c674ae8f717b2f6d4e0ec51b43b7f25d5",
+  "PASS": [
+    "Official selected attempt/job/source/tree/fix ancestry and full Office ZIP/NSIS/report hashes",
+    "Independent x64 NSIS payload equals installed executable; product version 2026.48.2; four actual NotSigned observations (not a signed acceptance)",
+    "First real prefix edit and CtrlS write; normal first PID6260 exit0; PID7536 reopen passed exact saved-file hash assertion before second save"
+  ],
+  "failure": {
+    "boundary": "Generic focus/save/reopen preflight, before runCases",
+    "action": "After new PID reopen, real prefix removal and CtrlS",
+    "expected": "Native working DOCX saved in place with baseline text",
+    "actual": "HTML Save as dialog, focused filename input, dirty document; original disk still QA plain alpha",
+    "activeInput": "<input spellcheck=\"false\" type=\"text\" value=\"Issue388 native\">",
+    "sourceError": "Error: Real native CtrlS must persist exact DOCX cell text\n    at waitFor (file:///D:/a/open-office-studio/open-office-studio/scripts/windows-issue388-native-20261130.mjs:59:9)\n    at async save (file:///D:/a/open-office-studio/open-office-studio/scripts/windows-find-replace-case-20261124.mjs:67:19)\n    at async testNativeFindReplace (file:///D:/a/open-office-studio/open-office-studio/scripts/windows-find-replace-case-20261124.mjs:88:86)\n    at async testIssue388 (file:///D:/a/open-office-studio/open-office-studio/scripts/windows-issue388-case-20261130.mjs:21:3)\n    at async file:///D:/a/open-office-studio/open-office-studio/scripts/windows-issue388-native-20261130.mjs:180:3",
+    "classification": "OPEN: live working-file token/save-route or wrong/stale attachment must be established; no #388 regression claimed"
+  },
+  "NOT_RUN": [
+    "Single/bulk hard^lline to hard^tline",
+    "Pane-open replacement Undo/Redo",
+    "Final replacement save/fullquit/newPID persistence"
+  ],
+  "cleanup": {
+    "processes": [
+      {
+        "pid": 6260,
+        "exit": {
+          "code": 0,
+          "signal": null
+        },
+        "forcedCleanup": null
+      },
+      {
+        "pid": 7536,
+        "exit": {
+          "code": null,
+          "signal": "SIGTERM"
+        },
+        "forcedCleanup": true
+      }
+    ],
+    "flags": {
+      "ownedAppsClosed": true,
+      "policyRestored": true,
+      "uninstallerExited": true,
+      "localComputerUseOrRecordingStarted": false,
+      "limit": "Uninstaller exit is recorded; no separate remaining-file inventory is claimed."
+    },
+    "limitation": "Only first process exited normally. Second forcedSIGTERM; uninstaller exited, residual file inventory not independently performed. No local GUI/recording was started."
+  },
+  "sourceReview": {
+    "expectedContract": "On exact55, werkbestand.ts opslagplan writes an ordinary native DOCX directly when its working-file token is present. Save as is conditional (no working file/previous choice or explicit backend outcome), not unconditionally required after a normal reopen.",
+    "cannotDetermine": "Original receipt lacks live token/response and CDP process-owner evidence, so the raw screenshot cannot establish which save branch occurred.",
+    "files": [
+      "src/werkbestand.ts",
+      "src/systeembestanden.ts",
+      "src/OfficeStudio.tsx",
+      "src-tauri/src/werkbestanden.rs"
+    ]
+  },
+  "nextProposalNotExecuted": "Observe actual process command line, CDP listener process ancestry and passive IPC receipts with visibility control; capture failed-save disk/UI. Keep direct CtrlS criterion and original package hashes unchanged; never auto-click Save as to manufacture a pass.",
+  "scope": {
+    "automaticRetry": false,
+    "newIssueOrReopening": false,
+    "productEdits": false,
+    "appBuild": false,
+    "mainTagReleaseWrite": false
+  }
+}
