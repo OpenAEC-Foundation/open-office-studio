@@ -1,0 +1,1472 @@
+{
+  "status": "passed",
+  "identity": {
+    "executeNative": true,
+    "focusedCase": "issue388-20261130",
+    "applicationCommit": "55f303a170221ff518917cf0129149d9de842b42",
+    "applicationTree": "229acc7e2df25daa42396ffc53ed12774b18b4b9",
+    "version": "2026.48.2",
+    "developmentBuild": true,
+    "requireSigned": false,
+    "expectedSignatureStatus": "NotSigned",
+    "runId": 46356709477,
+    "producerRunAttempt": 1,
+    "producerJobId": 141642403061,
+    "artifactId": 15350071471,
+    "archiveBytes": 385148390,
+    "archiveSha256": "70cb5545ab239722e2d7418e7c7aa9fb78c57068d561eec9bdd6fc7eea4a6d81",
+    "packageMember": "nsis/Open Office Studio_2026.48.2_x64-setup.exe",
+    "packageBytes": 385047251,
+    "packageSha256": "b5d03bfe1438c08f69a3d9fc72542179ad6a0ecb3fd69321c20427abf7286b3e",
+    "reportArtifactId": 15349343567,
+    "reportArchiveBytes": 524,
+    "reportArchiveSha256": "6cc7928cb2c2bc25e3d23a8a7dc7a6c08624ee3f88767d31941aab98864abf3e",
+    "reportSha256": "bfdc425b78d6da220d52e55e7d666657f87ea20b42084cd3afa80b8170561c6c",
+    "authorization": {
+      "date": "2026-11-30",
+      "scope": "Integration GO for one bounded #388 Windows native run; no automatic retry",
+      "reuseExistingOfficeArtifactOnly": true
+    },
+    "diagnosticRequest": {
+      "id": "388-save-binding-20261130-02",
+      "reviewedObserverCommit": "08d0cea2de215b777a7b7ad2663f157f46592fd0",
+      "initialFailureRun": 46383040594,
+      "scope": "One approved passive-observer diagnosis on same immutable package; direct CtrlS preflight remains required before #388 cases",
+      "automaticRetry": false,
+      "saveAsAutofill": false
+    }
+  },
+  "harnessCommit": "8e558f5b5a433f84a301fd859a68805f50396812",
+  "harnessSha256": "1a3df2a48c7ca878219b2dd906f9c05ba2c81d46d114307139255a5c310e842e",
+  "checks": [
+    {
+      "name": "Exact source/tree/fix ancestry/selected successful Windows attempt/job/archive/report binding"
+    },
+    {
+      "name": "Full official Office ZIP and NSIS hashes; independently extracted x64 payload equals installed PE/version; explicit unsigned status"
+    },
+    {
+      "name": "Focused native issue388 passed",
+      "steps": 4,
+      "failures": 0
+    }
+  ],
+  "errors": [],
+  "cleanup": {
+    "ownedAppsClosed": true,
+    "policyRestored": true,
+    "uninstallerExited": true,
+    "localComputerUseOrRecordingStarted": false,
+    "limit": "Uninstaller exit is recorded; no separate remaining-file inventory is claimed."
+  },
+  "signatureObservations": [
+    {
+      "label": "unsigned Desktop installer",
+      "signerThumbprint": null,
+      "timestampSubject": null,
+      "status": "NotSigned",
+      "timestampThumbprint": null,
+      "signerSubject": null
+    },
+    {
+      "label": "unsigned independent NSIS payload",
+      "timestampSubject": null,
+      "signerThumbprint": null,
+      "signerSubject": null,
+      "status": "NotSigned",
+      "timestampThumbprint": null
+    },
+    {
+      "label": "unsigned installed application",
+      "timestampSubject": null,
+      "status": "NotSigned",
+      "signerThumbprint": null,
+      "timestampThumbprint": null,
+      "signerSubject": null
+    },
+    {
+      "label": "unsigned installed uninstaller",
+      "timestampSubject": null,
+      "timestampThumbprint": null,
+      "signerThumbprint": null,
+      "signerSubject": null,
+      "status": "NotSigned"
+    }
+  ],
+  "platform": "Isolated github-hosted Windows / installed unsigned Desktop NSIS / actual WebView2 pointer and keyboard",
+  "limits": [
+    "Unsigned DEV build only; not signed release acceptance",
+    "Only #388, not broad Writer acceptance"
+  ],
+  "issue388FixAncestorVerified": "83c99f94e46a00955d408e332d992f1ad233ac0d",
+  "producerBinding": {
+    "run": {
+      "id": 46356709477,
+      "head_sha": "55f303a170221ff518917cf0129149d9de842b42",
+      "path": ".github/workflows/desktop.yml",
+      "run_attempt": 1
+    },
+    "job": {
+      "id": 141642403061,
+      "run_id": 46356709477,
+      "workflow_name": "Kantooromgeving controleren en bouwen",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/runs/46356709477",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVRiTGs8AAAAg-ouM9Q",
+      "head_sha": "55f303a170221ff518917cf0129149d9de842b42",
+      "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/jobs/141642403061",
+      "html_url": "https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/46356709477/job/141642403061",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T05:00:05Z",
+      "started_at": "2026-11-30T05:00:07Z",
+      "completed_at": "2026-11-30T05:25:41Z",
+      "name": "desktop (windows-latest)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-30T05:00:07Z",
+          "completed_at": "2026-11-30T05:00:09Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-30T05:00:09Z",
+          "completed_at": "2026-11-30T05:00:18Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-30T05:00:18Z",
+          "completed_at": "2026-11-30T05:00:21Z"
+        },
+        {
+          "name": "Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-30T05:00:21Z",
+          "completed_at": "2026-11-30T05:00:23Z"
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@stable",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-30T05:00:23Z",
+          "completed_at": "2026-11-30T05:00:42Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-30T05:00:42Z",
+          "completed_at": "2026-11-30T05:00:42Z"
+        },
+        {
+          "name": "Linux-bouwafhankelijkheden",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-11-30T05:00:42Z",
+          "completed_at": "2026-11-30T05:00:42Z"
+        },
+        {
+          "name": "Conversieruntime installeren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-11-30T05:00:42Z",
+          "completed_at": "2026-11-30T05:00:42Z"
+        },
+        {
+          "name": "Run pnpm install --frozen-lockfile",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-30T05:00:42Z",
+          "completed_at": "2026-11-30T05:00:47Z"
+        },
+        {
+          "name": "Cache van de vastgepinde kantoorruntime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-11-30T05:00:47Z",
+          "completed_at": "2026-11-30T05:00:52Z"
+        },
+        {
+          "name": "Run node scripts/voorbereiden-kantoorruntime.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-11-30T05:00:52Z",
+          "completed_at": "2026-11-30T05:01:41Z"
+        },
+        {
+          "name": "Lettertypencache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-11-30T05:01:41Z",
+          "completed_at": "2026-11-30T05:01:42Z"
+        },
+        {
+          "name": "Run node scripts/haal-lettertypen.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-11-30T05:01:42Z",
+          "completed_at": "2026-11-30T05:01:42Z"
+        },
+        {
+          "name": "Woordenboekencache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-11-30T05:01:42Z",
+          "completed_at": "2026-11-30T05:01:43Z"
+        },
+        {
+          "name": "Run node scripts/haal-woordenboeken.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-30T05:01:43Z",
+          "completed_at": "2026-11-30T05:01:43Z"
+        },
+        {
+          "name": "Run cargo test --manifest-path src/spelling/rust/Cargo.toml --locked --lib",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-30T05:01:43Z",
+          "completed_at": "2026-11-30T05:01:48Z"
+        },
+        {
+          "name": "Run node scripts/bouw-spelling-wasm.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-30T05:01:48Z",
+          "completed_at": "2026-11-30T05:01:54Z"
+        },
+        {
+          "name": "Run pnpm versie:check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-11-30T05:01:54Z",
+          "completed_at": "2026-11-30T05:01:55Z"
+        },
+        {
+          "name": "Vastgelegde versleutelde proefbestanden ophalen",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-11-30T05:01:55Z",
+          "completed_at": "2026-11-30T05:01:55Z"
+        },
+        {
+          "name": "Run pnpm test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-11-30T05:01:55Z",
+          "completed_at": "2026-11-30T05:05:06Z"
+        },
+        {
+          "name": "Run python -m unittest discover -s tests -v",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-11-30T05:05:06Z",
+          "completed_at": "2026-11-30T05:05:10Z"
+        },
+        {
+          "name": "Run node scripts/test-kantoor-engines.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-11-30T05:05:10Z",
+          "completed_at": "2026-11-30T05:05:10Z"
+        },
+        {
+          "name": "Run pnpm test:opdrachten",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-11-30T05:05:10Z",
+          "completed_at": "2026-11-30T05:05:18Z"
+        },
+        {
+          "name": "Experimenteel IFCX-bewaarvoorstel controleren",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-11-30T05:05:18Z",
+          "completed_at": "2026-11-30T05:05:18Z"
+        },
+        {
+          "name": "Windows-loader voorbereiden",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-11-30T05:05:18Z",
+          "completed_at": "2026-11-30T05:05:57Z"
+        },
+        {
+          "name": "Run pnpm build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-11-30T05:05:57Z",
+          "completed_at": "2026-11-30T05:06:43Z"
+        },
+        {
+          "name": "Chromium voor offline Writer-opslag",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 27,
+          "started_at": "2026-11-30T05:06:43Z",
+          "completed_at": "2026-11-30T05:06:43Z"
+        },
+        {
+          "name": "Writer werkelijk offline bewerken, opslaan en heropenen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 28,
+          "started_at": "2026-11-30T05:06:43Z",
+          "completed_at": "2026-11-30T05:06:43Z"
+        },
+        {
+          "name": "Native document-link path regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-11-30T05:06:43Z",
+          "completed_at": "2026-11-30T05:08:42Z"
+        },
+        {
+          "name": "Vastgelegde MDB-, ACCDB- en Strict-proefbestanden ophalen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 30,
+          "started_at": "2026-11-30T05:08:42Z",
+          "completed_at": "2026-11-30T05:08:42Z"
+        },
+        {
+          "name": "Gebouwde databaseparser controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 31,
+          "started_at": "2026-11-30T05:08:42Z",
+          "completed_at": "2026-11-30T05:08:42Z"
+        },
+        {
+          "name": "Run cargo test --manifest-path src-tauri/Cargo.toml --locked",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-11-30T05:08:42Z",
+          "completed_at": "2026-11-30T05:08:47Z"
+        },
+        {
+          "name": "ODF, oudere formaten en PDF werkelijk converteren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 33,
+          "started_at": "2026-11-30T05:08:47Z",
+          "completed_at": "2026-11-30T05:08:47Z"
+        },
+        {
+          "name": "Geconverteerde inhoud onafhankelijk controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 34,
+          "started_at": "2026-11-30T05:08:47Z",
+          "completed_at": "2026-11-30T05:08:47Z"
+        },
+        {
+          "name": "Linux-pakket bouwen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 35,
+          "started_at": "2026-11-30T05:08:47Z",
+          "completed_at": "2026-11-30T05:08:47Z"
+        },
+        {
+          "name": "Windows-pakket bouwen",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 36,
+          "started_at": "2026-11-30T05:08:47Z",
+          "completed_at": "2026-11-30T05:24:44Z"
+        },
+        {
+          "name": "macOS-pakket bouwen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 37,
+          "started_at": "2026-11-30T05:24:44Z",
+          "completed_at": "2026-11-30T05:24:44Z"
+        },
+        {
+          "name": "Bestandskoppelingen in de gebouwde macOS-app controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 38,
+          "started_at": "2026-11-30T05:24:44Z",
+          "completed_at": "2026-11-30T05:24:44Z"
+        },
+        {
+          "name": "Bestanden native via macOS openen bij starten en in de draaiende app",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 39,
+          "started_at": "2026-11-30T05:24:44Z",
+          "completed_at": "2026-11-30T05:24:44Z"
+        },
+        {
+          "name": "Linux-installers werkelijk uitpakken en controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 40,
+          "started_at": "2026-11-30T05:24:44Z",
+          "completed_at": "2026-11-30T05:24:44Z"
+        },
+        {
+          "name": "Windows-installer werkelijk uitpakken en controleren",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 41,
+          "started_at": "2026-11-30T05:24:44Z",
+          "completed_at": "2026-11-30T05:25:26Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 42,
+          "started_at": "2026-11-30T05:25:26Z",
+          "completed_at": "2026-11-30T05:25:35Z"
+        },
+        {
+          "name": "Pakketrapport bewaren",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 43,
+          "started_at": "2026-11-30T05:25:35Z",
+          "completed_at": "2026-11-30T05:25:36Z"
+        },
+        {
+          "name": "Native Linux Writer edit, save and full application reopen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 44,
+          "started_at": "2026-11-30T05:25:36Z",
+          "completed_at": "2026-11-30T05:25:36Z"
+        },
+        {
+          "name": "Preserve actual native Linux roundtrip proof",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 45,
+          "started_at": "2026-11-30T05:25:36Z",
+          "completed_at": "2026-11-30T05:25:36Z"
+        },
+        {
+          "name": "Post Woordenboekencache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 84,
+          "started_at": "2026-11-30T05:25:36Z",
+          "completed_at": "2026-11-30T05:25:37Z"
+        },
+        {
+          "name": "Post Lettertypencache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 85,
+          "started_at": "2026-11-30T05:25:37Z",
+          "completed_at": "2026-11-30T05:25:37Z"
+        },
+        {
+          "name": "Post Cache van de vastgepinde kantoorruntime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 86,
+          "started_at": "2026-11-30T05:25:37Z",
+          "completed_at": "2026-11-30T05:25:37Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 87,
+          "started_at": "2026-11-30T05:25:37Z",
+          "completed_at": "2026-11-30T05:25:37Z"
+        },
+        {
+          "name": "Post Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 88,
+          "started_at": "2026-11-30T05:25:37Z",
+          "completed_at": "2026-11-30T05:25:37Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 89,
+          "started_at": "2026-11-30T05:25:37Z",
+          "completed_at": "2026-11-30T05:25:37Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 90,
+          "started_at": "2026-11-30T05:25:37Z",
+          "completed_at": "2026-11-30T05:25:39Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 91,
+          "started_at": "2026-11-30T05:25:39Z",
+          "completed_at": "2026-11-30T05:25:39Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/check-runs/141642403061",
+      "labels": [
+        "windows-latest"
+      ],
+      "runner_id": 1000164084,
+      "runner_name": "GitHub Actions 1000164084",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    "packageArtifact": {
+      "id": 15350071471,
+      "node_id": "MDg6QXJ0aWZhY3QxNTM1MDA3MTQ3MQ==",
+      "name": "open-office-studio-Windows",
+      "size_in_bytes": 385148390,
+      "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15350071471",
+      "archive_download_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15350071471/zip",
+      "expired": false,
+      "digest": "sha256:70cb5545ab239722e2d7418e7c7aa9fb78c57068d561eec9bdd6fc7eea4a6d81",
+      "created_at": "2026-11-30T05:25:35Z",
+      "updated_at": "2026-11-30T05:25:35Z",
+      "expires_at": "2027-02-28T05:00:04Z",
+      "workflow_run": {
+        "id": 46356709477,
+        "repository_id": 1427673882,
+        "head_repository_id": 1427673882,
+        "head_branch": "main",
+        "head_sha": "55f303a170221ff518917cf0129149d9de842b42"
+      }
+    },
+    "reportArtifact": {
+      "id": 15349343567,
+      "node_id": "MDg6QXJ0aWZhY3QxNTM0OTM0MzU2Nw==",
+      "name": "pakketcontrole-Windows",
+      "size_in_bytes": 524,
+      "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15349343567",
+      "archive_download_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15349343567/zip",
+      "expired": false,
+      "digest": "sha256:6cc7928cb2c2bc25e3d23a8a7dc7a6c08624ee3f88767d31941aab98864abf3e",
+      "created_at": "2026-11-30T05:25:36Z",
+      "updated_at": "2026-11-30T05:25:36Z",
+      "expires_at": "2027-02-28T05:00:04Z",
+      "workflow_run": {
+        "id": 46356709477,
+        "repository_id": 1427673882,
+        "head_repository_id": 1427673882,
+        "head_branch": "main",
+        "head_sha": "55f303a170221ff518917cf0129149d9de842b42"
+      }
+    },
+    "receipt": {
+      "platform": "windows",
+      "programma": "open-office-studio",
+      "versie": "2026.48.2",
+      "pakketten": [
+        {
+          "naam": "Open Office Studio_2026.48.2_x64-setup.exe",
+          "bytes": 385047251,
+          "sha256": "b5d03bfe1438c08f69a3d9fc72542179ad6a0ecb3fd69321c20427abf7286b3e",
+          "controles": [
+            "NSIS-archief leesbaar",
+            "programma en WebView2-loader x64",
+            "WebView2-bootstrapper aanwezig",
+            "installer- en programma-iconen bytegelijk aan goedgekeurde bron"
+          ]
+        }
+      ],
+      "installatie_en_native_bediening": "niet_gecontroleerd"
+    }
+  },
+  "payloadExecutableSha256": "a3ad9a30e433a4a8a14eae705b27f2665af39759324be951c00b5bc12aa0e6d4",
+  "installedExecutableSha256": "a3ad9a30e433a4a8a14eae705b27f2665af39759324be951c00b5bc12aa0e6d4",
+  "fileVersion": "2026.48.2",
+  "issue388Case": {
+    "plan": {
+      "mode": "issue388-20261130",
+      "issue": 388,
+      "scope": "Only fixed #388 table-cell manual-break replacement, single/bulk, Undo/Redo, exact control structure and save/normalquit/newPID reopen",
+      "requiredFixAncestor": "83c99f94e46a00955d408e332d992f1ad233ac0d",
+      "baseline": [
+        "plain alpha",
+        "bold control",
+        "ASCII token",
+        "hard\u000bline",
+        "left\tright",
+        "split\nparagraph",
+        "keep six",
+        "keep seven",
+        "keep eight"
+      ],
+      "single": [
+        "plain alpha",
+        "bold control",
+        "ASCII token",
+        "hard\tline",
+        "left\tright",
+        "split\nparagraph",
+        "keep six",
+        "keep seven",
+        "keep eight"
+      ],
+      "bulk": [
+        "plain alpha",
+        "bold control",
+        "ASCII token",
+        "hard\tline",
+        "left\tright",
+        "split\nparagraph",
+        "keep six",
+        "keep seven",
+        "keep eight"
+      ],
+      "ariaWhitespaceProjection": true,
+      "reopenQuery": "hard^tline",
+      "reopenCount": 1,
+      "sourcePinStatus": "Integration approved exact55f303 Desktop Windows attempt1; unsigned DEV acceptance only",
+      "sourceCommit": "55f303a170221ff518917cf0129149d9de842b42",
+      "sourceTree": "229acc7e2df25daa42396ffc53ed12774b18b4b9"
+    },
+    "steps": [
+      {
+        "name": "Current real editor focus/keyboard/save/normal close/newPID reopen preflight",
+        "passed": true,
+        "pid0": 7536,
+        "pid1": 4448
+      },
+      {
+        "name": "Single #388 replacement, document Undo/Redo with pane open, exact saved w:br to w:tab and unrelated controls",
+        "passed": true,
+        "single": {
+          "disk": {
+            "sha256": "61b62f8802631aa077a59441c667c4fa938e9278342f500452dac4a6fa3349af",
+            "cells": [
+              "plain alpha",
+              "bold control",
+              "ASCII token",
+              "hard\tline",
+              "left\tright",
+              "split\nparagraph",
+              "keep six",
+              "keep seven",
+              "keep eight"
+            ],
+            "secondCellBold": true
+          },
+          "xml": {
+            "manualBreaks": 0,
+            "tabs": 1,
+            "unrelatedTabCount": 1,
+            "unrelatedParagraphCount": 2
+          }
+        },
+        "undone": {
+          "disk": {
+            "sha256": "d083ed8123d71bf3d4b9b303bf7c20e61098d88d918d092632db80901cd65810",
+            "cells": [
+              "plain alpha",
+              "bold control",
+              "ASCII token",
+              "hard\u000bline",
+              "left\tright",
+              "split\nparagraph",
+              "keep six",
+              "keep seven",
+              "keep eight"
+            ],
+            "secondCellBold": true
+          },
+          "xml": {
+            "manualBreaks": 1,
+            "tabs": 0,
+            "unrelatedTabCount": 1,
+            "unrelatedParagraphCount": 2
+          }
+        },
+        "redone": {
+          "disk": {
+            "sha256": "06bb8b7640b99d76c77fa7a8e35466ee6f6b0bae87edf86a065399cd9e133699",
+            "cells": [
+              "plain alpha",
+              "bold control",
+              "ASCII token",
+              "hard\tline",
+              "left\tright",
+              "split\nparagraph",
+              "keep six",
+              "keep seven",
+              "keep eight"
+            ],
+            "secondCellBold": true
+          },
+          "xml": {
+            "manualBreaks": 0,
+            "tabs": 1,
+            "unrelatedTabCount": 1,
+            "unrelatedParagraphCount": 2
+          }
+        }
+      },
+      {
+        "name": "Bulk #388 replacement reports one success; one-step Undo restores manual break and Redo restores tab",
+        "passed": true,
+        "status": "1 match replaced; Ctrl+Z undoes this in one step.",
+        "bulk": {
+          "disk": {
+            "sha256": "0abbe2dd6f9c0d19145d40a29846076ca7cf88e9bf48e6bececb000a81b6b3d8",
+            "cells": [
+              "plain alpha",
+              "bold control",
+              "ASCII token",
+              "hard\tline",
+              "left\tright",
+              "split\nparagraph",
+              "keep six",
+              "keep seven",
+              "keep eight"
+            ],
+            "secondCellBold": true
+          },
+          "xml": {
+            "manualBreaks": 0,
+            "tabs": 1,
+            "unrelatedTabCount": 1,
+            "unrelatedParagraphCount": 2
+          }
+        },
+        "final": {
+          "disk": {
+            "sha256": "e50bc6bae6187c3e9a63ce944c12600d032bf339396ba5b578b71c161a4217af",
+            "cells": [
+              "plain alpha",
+              "bold control",
+              "ASCII token",
+              "hard\tline",
+              "left\tright",
+              "split\nparagraph",
+              "keep six",
+              "keep seven",
+              "keep eight"
+            ],
+            "secondCellBold": true
+          },
+          "xml": {
+            "manualBreaks": 0,
+            "tabs": 1,
+            "unrelatedTabCount": 1,
+            "unrelatedParagraphCount": 2
+          }
+        }
+      },
+      {
+        "name": "Real CtrlS, normal exit, newPID reopen retains exact replacements and bold control; reopened native Find confirms persisted text",
+        "passed": true,
+        "pid1": 4448,
+        "pid2": 3152
+      }
+    ],
+    "fixtureSha256": "ec78cb18a32326b7b6527fcec39c60ea2c44b9c6d925783cc733b6c5f5971eb4",
+    "screenshots": [
+      "issue388-saved.png",
+      "issue388-reopened.png"
+    ],
+    "lastRawAccessibleCells": [
+      "plain alpha",
+      "bold control",
+      "ASCII token",
+      "hardline",
+      "leftright",
+      "splitparagraph",
+      "keep six",
+      "keep seven",
+      "keep eight"
+    ],
+    "preflightSaved": {
+      "sha256": "a578022ba0ecb1789cd09f79d60cbb06a4dbac7fdaed50f310ebced3a931e2d0",
+      "cells": [
+        "QA plain alpha",
+        "bold control",
+        "ASCII token",
+        "hard\u000bline",
+        "left\tright",
+        "split\nparagraph",
+        "keep six",
+        "keep seven",
+        "keep eight"
+      ],
+      "secondCellBold": true
+    },
+    "baselineSaved": {
+      "sha256": "e87f8841909af07d17db46668ac0b2b107f5abe1122c997d21e5b8d735e1854c",
+      "cells": [
+        "plain alpha",
+        "bold control",
+        "ASCII token",
+        "hard\u000bline",
+        "left\tright",
+        "split\nparagraph",
+        "keep six",
+        "keep seven",
+        "keep eight"
+      ],
+      "secondCellBold": true
+    },
+    "controlStructureBeforeNormalQuit": {
+      "manualBreaks": 0,
+      "tabs": 1,
+      "unrelatedTabCount": 1,
+      "unrelatedParagraphCount": 2
+    },
+    "saveRequestObserved": {
+      "sha256": "e50bc6bae6187c3e9a63ce944c12600d032bf339396ba5b578b71c161a4217af",
+      "cells": [
+        "plain alpha",
+        "bold control",
+        "ASCII token",
+        "hard\tline",
+        "left\tright",
+        "split\nparagraph",
+        "keep six",
+        "keep seven",
+        "keep eight"
+      ],
+      "secondCellBold": true
+    },
+    "beforeCloseSnapshot": {
+      "sha256": "e50bc6bae6187c3e9a63ce944c12600d032bf339396ba5b578b71c161a4217af",
+      "cells": [
+        "plain alpha",
+        "bold control",
+        "ASCII token",
+        "hard\tline",
+        "left\tright",
+        "split\nparagraph",
+        "keep six",
+        "keep seven",
+        "keep eight"
+      ],
+      "secondCellBold": true
+    },
+    "saved": {
+      "sha256": "e50bc6bae6187c3e9a63ce944c12600d032bf339396ba5b578b71c161a4217af",
+      "cells": [
+        "plain alpha",
+        "bold control",
+        "ASCII token",
+        "hard\tline",
+        "left\tright",
+        "split\nparagraph",
+        "keep six",
+        "keep seven",
+        "keep eight"
+      ],
+      "secondCellBold": true
+    },
+    "closedProducerSnapshot": {
+      "sha256": "e50bc6bae6187c3e9a63ce944c12600d032bf339396ba5b578b71c161a4217af",
+      "cells": [
+        "plain alpha",
+        "bold control",
+        "ASCII token",
+        "hard\tline",
+        "left\tright",
+        "split\nparagraph",
+        "keep six",
+        "keep seven",
+        "keep eight"
+      ],
+      "secondCellBold": true
+    },
+    "finalClosedSnapshot": {
+      "sha256": "e50bc6bae6187c3e9a63ce944c12600d032bf339396ba5b578b71c161a4217af",
+      "cells": [
+        "plain alpha",
+        "bold control",
+        "ASCII token",
+        "hard\tline",
+        "left\tright",
+        "split\nparagraph",
+        "keep six",
+        "keep seven",
+        "keep eight"
+      ],
+      "secondCellBold": true
+    },
+    "processIds": [
+      7536,
+      4448,
+      3152
+    ],
+    "docx": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-388-native\\Issue388 native.docx",
+    "visualStatus": "requires screenshot review",
+    "acceptanceStatus": "passed",
+    "finalClosedControlStructure": {
+      "manualBreaks": 0,
+      "tabs": 1,
+      "unrelatedTabCount": 1,
+      "unrelatedParagraphCount": 2
+    }
+  },
+  "processes": [
+    {
+      "pid": 7536,
+      "executable": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-388-native\\installed\\open-office-studio.exe",
+      "stdout": "",
+      "stderr": "",
+      "requestedDocument": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-388-native\\Issue388 native.docx",
+      "processIdentity": {
+        "ProcessId": 7536,
+        "ParentProcessId": 7632,
+        "ExecutablePath": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-388-native\\installed\\open-office-studio.exe",
+        "CommandLine": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-388-native\\installed\\open-office-studio.exe \"D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-388-native\\Issue388 native.docx\""
+      },
+      "cdpProcessChain": [
+        {
+          "parent": 7536,
+          "pid": 6724,
+          "exe": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\157.0.4341.60\\msedgewebview2.exe"
+        },
+        {
+          "parent": 7632,
+          "pid": 7536,
+          "exe": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-388-native\\installed\\open-office-studio.exe"
+        },
+        {
+          "parent": 3580,
+          "pid": 7632,
+          "exe": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node.exe"
+        },
+        {
+          "parent": 10152,
+          "pid": 3580,
+          "exe": "C:\\Program Files\\PowerShell\\7\\pwsh.EXE"
+        },
+        {
+          "parent": 4740,
+          "pid": 10152,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Worker.exe"
+        },
+        {
+          "parent": 9948,
+          "pid": 4740,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Listener.exe"
+        },
+        {
+          "parent": 2520,
+          "pid": 9948,
+          "exe": "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
+        },
+        {
+          "parent": 932,
+          "pid": 2520,
+          "exe": "C:\\Windows\\system32\\svchost.exe"
+        },
+        {
+          "parent": 836,
+          "pid": 932,
+          "exe": null
+        },
+        {
+          "parent": 700,
+          "pid": 836,
+          "exe": null
+        }
+      ],
+      "ipcReceipts": [
+        {
+          "kind": "request",
+          "command": "claim_systeembestand",
+          "at": 1796028906358,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "request",
+          "command": "lees_werkbestand",
+          "at": 1796028906361,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "claim_systeembestand",
+          "at": 1796028906382,
+          "httpStatus": 200,
+          "status": "nieuw",
+          "tokenSha256": "4fa1f51e99119c9192117384487b2b85e27d6e012ae895f9630f788b0bad9858",
+          "name": "Issue388 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "conversie_status",
+          "at": 1796028908939,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "conversie_status",
+          "at": 1796028908941,
+          "httpStatus": 200,
+          "status": null,
+          "tokenSha256": null,
+          "name": null
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796028909514,
+          "format": "docx",
+          "tokenSha256": "4fa1f51e99119c9192117384487b2b85e27d6e012ae895f9630f788b0bad9858"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796028909522,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Issue388 native.docx"
+        }
+      ],
+      "ipcObservationLimit": "Passive network observation begins only after CDP attach; absent events do not establish absent IPC. conversie_status supplies a post-attach visibility control.",
+      "appIdentifier": "org.openaec.office-studio",
+      "runtimeStatus": {
+        "bron": "meegeleverd",
+        "gekozen": null,
+        "gevonden": true,
+        "pad": "\\\\?\\D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-388-native\\installed\\kantoorruntime\\program\\soffice.com",
+        "profiel": "veilig",
+        "versie": "LibreOffice 26.8.2.2 9dea406ab7695df6325b11b0e19fdca8db4b7276"
+      },
+      "exit": {
+        "code": 0,
+        "signal": null
+      }
+    },
+    {
+      "pid": 4448,
+      "executable": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-388-native\\installed\\open-office-studio.exe",
+      "stdout": "",
+      "stderr": "",
+      "requestedDocument": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-388-native\\Issue388 native.docx",
+      "processIdentity": {
+        "ProcessId": 4448,
+        "ParentProcessId": 7632,
+        "ExecutablePath": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-388-native\\installed\\open-office-studio.exe",
+        "CommandLine": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-388-native\\installed\\open-office-studio.exe \"D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-388-native\\Issue388 native.docx\""
+      },
+      "cdpProcessChain": [
+        {
+          "parent": 4448,
+          "pid": 9428,
+          "exe": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\157.0.4341.60\\msedgewebview2.exe"
+        },
+        {
+          "parent": 7632,
+          "pid": 4448,
+          "exe": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-388-native\\installed\\open-office-studio.exe"
+        },
+        {
+          "parent": 3580,
+          "pid": 7632,
+          "exe": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node.exe"
+        },
+        {
+          "parent": 10152,
+          "pid": 3580,
+          "exe": "C:\\Program Files\\PowerShell\\7\\pwsh.EXE"
+        },
+        {
+          "parent": 4740,
+          "pid": 10152,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Worker.exe"
+        },
+        {
+          "parent": 9948,
+          "pid": 4740,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Listener.exe"
+        },
+        {
+          "parent": 2520,
+          "pid": 9948,
+          "exe": "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
+        },
+        {
+          "parent": 932,
+          "pid": 2520,
+          "exe": "C:\\Windows\\system32\\svchost.exe"
+        },
+        {
+          "parent": 836,
+          "pid": 932,
+          "exe": null
+        },
+        {
+          "parent": 700,
+          "pid": 836,
+          "exe": null
+        }
+      ],
+      "ipcReceipts": [
+        {
+          "kind": "request",
+          "command": "claim_systeembestand",
+          "at": 1796028913193,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "request",
+          "command": "lees_werkbestand",
+          "at": 1796028913196,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "claim_systeembestand",
+          "at": 1796028913208,
+          "httpStatus": 200,
+          "status": "nieuw",
+          "tokenSha256": "a4f6f87cb07534cdfef6201e9cb5c73c597794b8c3a4ba6b70a44063313b4ce0",
+          "name": "Issue388 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "conversie_status",
+          "at": 1796028915307,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "conversie_status",
+          "at": 1796028915308,
+          "httpStatus": 200,
+          "status": null,
+          "tokenSha256": null,
+          "name": null
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796028915985,
+          "format": "docx",
+          "tokenSha256": "a4f6f87cb07534cdfef6201e9cb5c73c597794b8c3a4ba6b70a44063313b4ce0"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796028916002,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Issue388 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796028916961,
+          "format": "docx",
+          "tokenSha256": "a4f6f87cb07534cdfef6201e9cb5c73c597794b8c3a4ba6b70a44063313b4ce0"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796028916970,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Issue388 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796028917289,
+          "format": "docx",
+          "tokenSha256": "a4f6f87cb07534cdfef6201e9cb5c73c597794b8c3a4ba6b70a44063313b4ce0"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796028917297,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Issue388 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796028917577,
+          "format": "docx",
+          "tokenSha256": "a4f6f87cb07534cdfef6201e9cb5c73c597794b8c3a4ba6b70a44063313b4ce0"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796028917590,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Issue388 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796028917949,
+          "format": "docx",
+          "tokenSha256": "a4f6f87cb07534cdfef6201e9cb5c73c597794b8c3a4ba6b70a44063313b4ce0"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796028917963,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Issue388 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796028918656,
+          "format": "docx",
+          "tokenSha256": "a4f6f87cb07534cdfef6201e9cb5c73c597794b8c3a4ba6b70a44063313b4ce0"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796028918663,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Issue388 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796028918946,
+          "format": "docx",
+          "tokenSha256": "a4f6f87cb07534cdfef6201e9cb5c73c597794b8c3a4ba6b70a44063313b4ce0"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796028918952,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Issue388 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796028919245,
+          "format": "docx",
+          "tokenSha256": "a4f6f87cb07534cdfef6201e9cb5c73c597794b8c3a4ba6b70a44063313b4ce0"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796028919255,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Issue388 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796028919542,
+          "format": "docx",
+          "tokenSha256": "a4f6f87cb07534cdfef6201e9cb5c73c597794b8c3a4ba6b70a44063313b4ce0"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796028919551,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Issue388 native.docx"
+        }
+      ],
+      "ipcObservationLimit": "Passive network observation begins only after CDP attach; absent events do not establish absent IPC. conversie_status supplies a post-attach visibility control.",
+      "appIdentifier": "org.openaec.office-studio",
+      "runtimeStatus": {
+        "bron": "meegeleverd",
+        "gekozen": null,
+        "gevonden": true,
+        "pad": "\\\\?\\D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-388-native\\installed\\kantoorruntime\\program\\soffice.com",
+        "profiel": "veilig",
+        "versie": "LibreOffice 26.8.2.2 9dea406ab7695df6325b11b0e19fdca8db4b7276"
+      },
+      "exit": {
+        "code": 0,
+        "signal": null
+      }
+    },
+    {
+      "pid": 3152,
+      "executable": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-388-native\\installed\\open-office-studio.exe",
+      "stdout": "",
+      "stderr": "",
+      "requestedDocument": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-388-native\\Issue388 native.docx",
+      "processIdentity": {
+        "ProcessId": 3152,
+        "ParentProcessId": 7632,
+        "ExecutablePath": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-388-native\\installed\\open-office-studio.exe",
+        "CommandLine": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-388-native\\installed\\open-office-studio.exe \"D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-388-native\\Issue388 native.docx\""
+      },
+      "cdpProcessChain": [
+        {
+          "parent": 3152,
+          "pid": 7528,
+          "exe": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\157.0.4341.60\\msedgewebview2.exe"
+        },
+        {
+          "parent": 7632,
+          "pid": 3152,
+          "exe": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-388-native\\installed\\open-office-studio.exe"
+        },
+        {
+          "parent": 3580,
+          "pid": 7632,
+          "exe": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node.exe"
+        },
+        {
+          "parent": 10152,
+          "pid": 3580,
+          "exe": "C:\\Program Files\\PowerShell\\7\\pwsh.EXE"
+        },
+        {
+          "parent": 4740,
+          "pid": 10152,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Worker.exe"
+        },
+        {
+          "parent": 9948,
+          "pid": 4740,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Listener.exe"
+        },
+        {
+          "parent": 2520,
+          "pid": 9948,
+          "exe": "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
+        },
+        {
+          "parent": 932,
+          "pid": 2520,
+          "exe": "C:\\Windows\\system32\\svchost.exe"
+        },
+        {
+          "parent": 836,
+          "pid": 932,
+          "exe": null
+        },
+        {
+          "parent": 700,
+          "pid": 836,
+          "exe": null
+        }
+      ],
+      "ipcReceipts": [
+        {
+          "kind": "request",
+          "command": "claim_systeembestand",
+          "at": 1796028921746,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "request",
+          "command": "lees_werkbestand",
+          "at": 1796028921748,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "claim_systeembestand",
+          "at": 1796028921760,
+          "httpStatus": 200,
+          "status": "nieuw",
+          "tokenSha256": "aa0323178c340b749c0477d9ddd7222ef9921603bab48e33280aa198156eee6d",
+          "name": "Issue388 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "conversie_status",
+          "at": 1796028923798,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "conversie_status",
+          "at": 1796028923800,
+          "httpStatus": 200,
+          "status": null,
+          "tokenSha256": null,
+          "name": null
+        }
+      ],
+      "ipcObservationLimit": "Passive network observation begins only after CDP attach; absent events do not establish absent IPC. conversie_status supplies a post-attach visibility control.",
+      "appIdentifier": "org.openaec.office-studio",
+      "runtimeStatus": {
+        "bron": "meegeleverd",
+        "gekozen": null,
+        "gevonden": true,
+        "pad": "\\\\?\\D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-388-native\\installed\\kantoorruntime\\program\\soffice.com",
+        "profiel": "veilig",
+        "versie": "LibreOffice 26.8.2.2 9dea406ab7695df6325b11b0e19fdca8db4b7276"
+      },
+      "exit": {
+        "code": 0,
+        "signal": null
+      }
+    }
+  ]
+}
