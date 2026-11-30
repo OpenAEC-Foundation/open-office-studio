@@ -35,7 +35,7 @@ jobs:
   native:
     name: Mac native C2 core
     needs: gate
-    runs-on: macos-14
+    runs-on: macos-latest
     timeout-minutes: 20
     env:
       PRODUCER_ROOT: ${{ github.workspace }}/producer

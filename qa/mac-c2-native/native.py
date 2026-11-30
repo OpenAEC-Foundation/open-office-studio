@@ -12,6 +12,9 @@ class Session:
         self.commands=commands;self.helper=helper;self.ocr=ocr;self.pid=0;self.birth=0.;self.kind='writer';self.document=None;self.number=0;self.quit_attempted=set()
         self.target=runpy.run_path(str(HERE/'vendor/body-target.py'))['visible_body_target']
         self.env=safe_env(a['nonce']);self.policy=HERE/'input/policy.py'
+        require(digest(HERE/'files.json')==a['filesManifestSha256'],'Authenticated consumer manifest changed')
+        self.policy_sha=json.loads((HERE/'files.json').read_bytes())['qa/mac-c2-native/input/policy.py']
+        self.helper_sha=digest(helper)
     def request(self,action=None,proof=None,feedback=False):
         return {'approved':True,'allowInput':True,'source':APP,'tree':TREE,'nonce':self.a['nonce'],
             'issued':utc(self.a['issuedUTC']),'expires':min(utc(self.a['expiresUTC']),float(os.environ['OOS_WORK_UNTIL'])),'pid':self.pid,'birth':self.birth,
@@ -23,7 +26,10 @@ class Session:
         self.number+=1;n=self.number;request=self.request() if request is None else request
         path=self.proof/'requests'/f'{n:03d}.json';write_json(path,request)
         args=[self.helper,op,path]
-        if op=='perform':args += [self.policy,digest(self.policy)]
+        require(digest(self.helper)==self.helper_sha,'Compiled helper bytes changed')
+        if op=='perform':
+            require(digest(self.policy)==self.policy_sha,'Planner differs from approved immutable manifest')
+            args += [self.policy,self.policy_sha]
         record,out,err=self.commands.run(args,env=self.env,timeout=timeout,check=False)
         try:value=json.loads(out)
         except (ValueError,UnicodeDecodeError):value={'status':'invalid-helper-output'}
@@ -100,7 +106,9 @@ class Session:
             except (ValueError,OSError,zipfile.BadZipFile,ET.ParseError):pass
             time.sleep(.2)
         require(record is not None,'One native CmdS did not independently change own saved bytes to exact expected XML')
-        target=self.proof/'saved'/(self.kind+'-'+stage+self.document.suffix);target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(self.document,target)
+        target=self.proof/'saved'/(self.kind+'-'+stage+self.document.suffix);target.parent.mkdir(parents=True,exist_ok=True)
+        with target.open('xb') as output:output.write(raw)
+        require(digest(target)==record['fileSha256'],'Retained saved bytes differ from independent oracle snapshot')
         write_json(target.with_suffix('.oracle.json'),record);return record
     def quit(self,expected):
         pid=self.pid;require(pid not in self.quit_attempted,'No repeated CmdQ attempt')

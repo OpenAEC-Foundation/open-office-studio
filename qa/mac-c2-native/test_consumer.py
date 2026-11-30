@@ -8,6 +8,7 @@ from contract import APP,TREE,REPO,pins,package_metadata,validate_request,sha
 from package import signature_kind,directory
 from oracles import exact
 from cleanup import removable
+from native import Session
 
 def docx(text,duplicate=None):
     data=io.BytesIO()
@@ -32,6 +33,27 @@ def metadata():
     return run,[job],artifacts,p
 
 class Consumer(unittest.TestCase):
+    def test_save_retains_exact_parsed_snapshot_even_if_original_replaced(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);document=root/'own.docx';document.write_bytes(docx('Een mooi woord'))
+            expected=docx('Een mooi ');replacement=docx('later unrelated replacement')
+            session=Session.__new__(Session);session.document=document;session.proof=root;session.kind='writer'
+            def act(*args):document.write_bytes(expected);return {'after':{'nodes':[]}}
+            session.act=act
+            def parse_and_replace(raw,kind,text):
+                record=exact(raw,kind,text);document.write_bytes(replacement);return record
+            with patch('native.exact',side_effect=parse_and_replace):record=session.save('Een mooi ','race-fixture')
+            retained=root/'saved/writer-race-fixture.docx'
+            self.assertEqual(retained.read_bytes(),expected);self.assertEqual(contract.digest(retained),record['fileSha256'])
+    def test_modified_planner_is_rejected_before_helper_process(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);helper=root/'helper';helper.write_bytes(b'not executable; synthetic only')
+            commands=SimpleNamespace(run=lambda *a,**k:self.fail('No helper process may run'))
+            a={'nonce':'a'*32,'filesManifestSha256':contract.digest(contract.HERE/'files.json')}
+            session=Session(a,root,root,root,helper,{'executableSha256':'b'*64},commands,helper,helper)
+            changed=root/'changed-policy.py';changed.write_bytes(b'changed after authenticated freeze')
+            session.policy=changed
+            with self.assertRaisesRegex(ValueError,'immutable manifest'):session.invoke('perform',request={})
     def test_signature_exact_completed_classes(self):
         self.assertEqual(signature_kind(0,0,'','Signature=adhoc'),'ad-hoc')
         self.assertEqual(signature_kind(0,0,'','Authority=Developer ID Application: X'),'developer-id')
@@ -91,5 +113,26 @@ class Consumer(unittest.TestCase):
         request=json.loads((contract.HERE/'request.disabled.json').read_bytes())
         self.assertFalse(any(request[n] for n in ['approved','allowNative','allowHost','allowDownload','allowBuild','allowMain','allowPublish','allowRetry']))
         with self.assertRaisesRegex(ValueError,'Disabled'):validate_request(request,{},contract.HERE,now=1796036400,verify_git=False)
+
+    def test_frozen_request_source_manifest_scope_and_lifetime(self):
+        # Synthetic authority is used only as data to the pure validator. It is
+        # never persisted, dispatched or installed into the process environment.
+        root=contract.HERE.parents[1];now=contract.utc('2026-11-30T11:00:00Z')
+        a=dict(approved=True,stage='native',allowNative=True,allowHost=True,allowDownload=True,
+               allowBuild=False,allowMain=False,allowPublish=False,allowRetry=False,allowFeedbackSubmit=False,
+               appCommit=APP,appTree=TREE,version='2026.48.2',cases=contract.CASES,
+               userConsent='SYNTHETIC UNIT TEST DATA ONLY; NO EXECUTION AUTHORITY',nonce='a'*32,
+               issuedUTC='2026-11-30T10:59:00Z',expiresUTC='2026-11-30T11:59:00Z',
+               producerCommit='1'*40,producerTree='2'*40,package=pins()['package'],
+               filesManifestSha256=contract.digest(contract.HERE/'files.json'),workflowSha256=contract.digest(root/contract.WORKFLOW))
+        env=dict(GITHUB_ACTIONS='true',GITHUB_REPOSITORY=REPO,GITHUB_ACTOR='jungle-diff',GITHUB_EVENT_NAME='workflow_dispatch',GITHUB_RUN_ATTEMPT='1',GITHUB_SHA='1'*40,GITHUB_WORKFLOW_SHA='1'*40,
+                 GITHUB_REF='refs/heads/'+contract.BRANCH,GITHUB_WORKFLOW_REF=REPO+'/'+contract.WORKFLOW+'@refs/heads/'+contract.BRANCH)
+        self.assertEqual(validate_request(a,env,root,now=now,verify_git=False)['appCommit'],APP)
+        for field,value in [('allowPublish',True),('allowRetry',True),('appTree','0'*40),('cases',['writer-word-delete']),('nonce','bad'),('expiresUTC','2026-11-30T12:00:00Z'),('filesManifestSha256','0'*64),('workflowSha256','0'*64)]:
+            bad=dict(a);bad[field]=value
+            with self.subTest(field=field),self.assertRaises(ValueError):validate_request(bad,env,root,now=now,verify_git=False)
+        for field,value in [('GITHUB_RUN_ATTEMPT','2'),('GITHUB_SHA','0'*40),('GITHUB_WORKFLOW_SHA','0'*40),('GITHUB_ACTOR','foreign'),('GITHUB_REF','refs/heads/main')]:
+            bad=dict(env);bad[field]=value
+            with self.subTest(field=field),self.assertRaises(ValueError):validate_request(a,bad,root,now=now,verify_git=False)
 
 if __name__=='__main__':unittest.main()
