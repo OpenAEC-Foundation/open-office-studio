@@ -1,0 +1,360 @@
+{
+  "schema": "presentation399-sealed-dispatcher-replay-v1",
+  "product": "2399716c6a28090be07cbf0767738307661fca2e",
+  "base": "fe4796f778524115e3769fcb88059b0588684d52",
+  "sealedSha256": "e1d1608698a6a19c8b53479bb094361147afce6844393e932ab2b2672942a3b2",
+  "sdkSha256": "e3c0950a4c3b1f03dcf8b67fa0cff523c24ce8722812251c97788e842fcbb85d",
+  "typescript": "5.9.3",
+  "node": "v24.22.3",
+  "transformedDispatcherSha256": "8e5c578ad6c0d4e4785dea47c0ac27928474d6064a5583963b0f24fba6e8994d",
+  "syntheticRuntime": {
+    "tauri": true,
+    "platform": "Linux x86_64",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 Version/60.5 Safari/605.1.15",
+    "actualNativeGateObserved": false
+  },
+  "binding": [
+    {
+      "path": "scripts/presentatie-woordwissen.ts",
+      "workingSha256": "1338bdbf2ec9e8c1a1f3b3a3fd922f973de5ffe9974d99401c3f493394f3bc72",
+      "canonicalGitSha256": "1338bdbf2ec9e8c1a1f3b3a3fd922f973de5ffe9974d99401c3f493394f3bc72",
+      "rawEqual": true,
+      "typescriptEmittedJavaScriptEqual": true
+    },
+    {
+      "path": "scripts/presentatie-woordwissen.test.ts",
+      "workingSha256": "92c8bf81078935bfb39e155ccec59f1b09833ef5ba13212dde372f2434e3746c",
+      "canonicalGitSha256": "92c8bf81078935bfb39e155ccec59f1b09833ef5ba13212dde372f2434e3746c",
+      "rawEqual": true,
+      "typescriptEmittedJavaScriptEqual": true
+    },
+    {
+      "path": "scripts/presentatieengine-compatibiliteit.test.ts",
+      "workingSha256": "3e9583276eb1df31f071ec37752b2edfcedffb2e1689d141cf693859348a6f9f",
+      "canonicalGitSha256": "3e9583276eb1df31f071ec37752b2edfcedffb2e1689d141cf693859348a6f9f",
+      "rawEqual": true,
+      "typescriptEmittedJavaScriptEqual": true
+    }
+  ],
+  "baseline": {
+    "passed": 7,
+    "failed": 2,
+    "results": [
+      {
+        "name": "word",
+        "source": "Een mooi woord",
+        "start": 14,
+        "end": 14,
+        "expected": "Een mooi ",
+        "expectedCaret": 9,
+        "actual": "Een mooi ",
+        "actualCaret": 9,
+        "calls": [
+          [
+            9,
+            14
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "name": "spaces",
+        "source": "Een mooi woord  ",
+        "start": 16,
+        "end": 16,
+        "expected": "Een mooi ",
+        "expectedCaret": 9,
+        "actual": "Een mooi ",
+        "actualCaret": 9,
+        "calls": [
+          [
+            9,
+            16
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "name": "punctuation",
+        "source": "woord!!!",
+        "start": 8,
+        "end": 8,
+        "expected": "",
+        "expectedCaret": 0,
+        "actual": "woord",
+        "actualCaret": 5,
+        "calls": [
+          [
+            5,
+            8
+          ]
+        ],
+        "passed": false
+      },
+      {
+        "name": "dutch",
+        "source": "één café",
+        "start": 8,
+        "end": 8,
+        "expected": "één ",
+        "expectedCaret": 4,
+        "actual": "één ",
+        "actualCaret": 4,
+        "calls": [
+          [
+            4,
+            8
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "name": "combining",
+        "source": "café",
+        "start": 5,
+        "end": 5,
+        "expected": "",
+        "expectedCaret": 0,
+        "actual": "",
+        "actualCaret": 0,
+        "calls": [
+          [
+            0,
+            5
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "name": "emoji",
+        "source": "Hoi 👩‍👩‍👧‍👦",
+        "start": 15,
+        "end": 15,
+        "expected": "",
+        "expectedCaret": 0,
+        "actual": "Hoi ",
+        "actualCaret": 4,
+        "calls": [
+          [
+            4,
+            15
+          ]
+        ],
+        "passed": false
+      },
+      {
+        "name": "middle",
+        "source": "Een mooi woord",
+        "start": 12,
+        "end": 12,
+        "expected": "Een mooi rd",
+        "expectedCaret": 9,
+        "actual": "Een mooi rd",
+        "actualCaret": 9,
+        "calls": [
+          [
+            9,
+            12
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "name": "start",
+        "source": "Een mooi woord",
+        "start": 0,
+        "end": 0,
+        "expected": "Een mooi woord",
+        "expectedCaret": 0,
+        "actual": "Een mooi woord",
+        "actualCaret": 0,
+        "calls": [],
+        "passed": true
+      },
+      {
+        "name": "selection",
+        "source": "Een mooi woord",
+        "start": 12,
+        "end": 14,
+        "expected": "Een mooi woo",
+        "expectedCaret": 12,
+        "actual": "Een mooi woo",
+        "actualCaret": 12,
+        "calls": [
+          [
+            12,
+            14
+          ]
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "patched": {
+    "passed": 9,
+    "failed": 0,
+    "results": [
+      {
+        "name": "word",
+        "source": "Een mooi woord",
+        "start": 14,
+        "end": 14,
+        "expected": "Een mooi ",
+        "expectedCaret": 9,
+        "actual": "Een mooi ",
+        "actualCaret": 9,
+        "calls": [
+          [
+            9,
+            14
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "name": "spaces",
+        "source": "Een mooi woord  ",
+        "start": 16,
+        "end": 16,
+        "expected": "Een mooi ",
+        "expectedCaret": 9,
+        "actual": "Een mooi ",
+        "actualCaret": 9,
+        "calls": [
+          [
+            9,
+            16
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "name": "punctuation",
+        "source": "woord!!!",
+        "start": 8,
+        "end": 8,
+        "expected": "",
+        "expectedCaret": 0,
+        "actual": "",
+        "actualCaret": 0,
+        "calls": [
+          [
+            0,
+            8
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "name": "dutch",
+        "source": "één café",
+        "start": 8,
+        "end": 8,
+        "expected": "één ",
+        "expectedCaret": 4,
+        "actual": "één ",
+        "actualCaret": 4,
+        "calls": [
+          [
+            4,
+            8
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "name": "combining",
+        "source": "café",
+        "start": 5,
+        "end": 5,
+        "expected": "",
+        "expectedCaret": 0,
+        "actual": "",
+        "actualCaret": 0,
+        "calls": [
+          [
+            0,
+            5
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "name": "emoji",
+        "source": "Hoi 👩‍👩‍👧‍👦",
+        "start": 15,
+        "end": 15,
+        "expected": "",
+        "expectedCaret": 0,
+        "actual": "",
+        "actualCaret": 0,
+        "calls": [
+          [
+            0,
+            15
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "name": "middle",
+        "source": "Een mooi woord",
+        "start": 12,
+        "end": 12,
+        "expected": "Een mooi rd",
+        "expectedCaret": 9,
+        "actual": "Een mooi rd",
+        "actualCaret": 9,
+        "calls": [
+          [
+            9,
+            12
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "name": "start",
+        "source": "Een mooi woord",
+        "start": 0,
+        "end": 0,
+        "expected": "Een mooi woord",
+        "expectedCaret": 0,
+        "actual": "Een mooi woord",
+        "actualCaret": 0,
+        "calls": [],
+        "passed": true
+      },
+      {
+        "name": "selection",
+        "source": "Een mooi woord",
+        "start": 12,
+        "end": 14,
+        "expected": "Een mooi woo",
+        "expectedCaret": 12,
+        "actual": "Een mooi woo",
+        "actualCaret": 12,
+        "calls": [
+          [
+            12,
+            14
+          ]
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "claims": {
+    "newNativeRun": false,
+    "browser": false,
+    "actualPptxSave": false,
+    "normalExit": false,
+    "freshProcess": false
+  },
+  "limits": [
+    "Plain story/selection/snapshot boundary adapters; real SDK dispatcher text, not full SDK handle/engine runtime",
+    "Original nine real native textarea controls retained, old C2 failure remains",
+    "Old sealed proof has no actual userAgent; C3 must read userAgent/platform/Tauri before keypress and prove packaged gate",
+    "No new native/browser/OS/worker/notes/full-format acceptance"
+  ]
+}
