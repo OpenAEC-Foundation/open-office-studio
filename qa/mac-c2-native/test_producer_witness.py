@@ -67,6 +67,13 @@ class ProducerWitness(unittest.TestCase):
         with self.assertRaises(ValueError):decode(encode(v,p),p)
         v,p=fixture();v['infoPlist']['identifier']='other'
         with self.assertRaises(ValueError):decode(encode(v,p),p)
+    def test_info_count_and_boolean_schema_cannot_pass_rehashed_synthetic_envelope(self):
+        v,p=fixture();v['inventory']['entries'][2]['bytes']+=1
+        h=sha(json.dumps(v['inventory']['entries'],sort_keys=True,separators=(',',':'),ensure_ascii=True).encode())
+        v['inventory']['sha256']=h;v['inventoryAfterSha256']=h;p['producerWitness']['inventorySha256']=h
+        with self.assertRaisesRegex(ValueError,'Info bytes/hash'):decode(encode(v,p),p)
+        v,p=fixture();v['schemaVersion']=True
+        with self.assertRaisesRegex(ValueError,'witness type'):decode(encode(v,p),p)
 
 
 if __name__=='__main__':unittest.main()

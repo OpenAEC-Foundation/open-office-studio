@@ -49,7 +49,7 @@ def decode(raw,package):
     require(isinstance(pin,dict) and type(pin.get('bytes')) is int and pin['bytes']==len(raw) and pin.get('sha256')==sha(raw),'Original authenticated C3 witness member required')
     require(all(isinstance(pin.get(k),str) and re.fullmatch('[a-f0-9]{64}',pin[k]) for k in ['sha256','scriptSha256','configSha256','inventorySha256','mainMachOSha256']),'Complete frozen C3 witness hashes required')
     value=json.loads(raw)
-    require(value.get('schemaVersion')==1 and value.get('kind')=='MACOS_PRODUCER_BUNDLE_IDENTITY_WITNESS','Wrong producer witness type')
+    require(type(value.get('schemaVersion')) is int and value['schemaVersion']==1 and value.get('kind')=='MACOS_PRODUCER_BUNDLE_IDENTITY_WITNESS','Wrong producer witness type')
     require(value.get('collectionComplete') is True and value.get('errors')==[] and value.get('bundleEntriesUnchanged') is True and value.get('identityMatchesExpected') is True,'Incomplete or changed producer witness')
     require(all(value.get(k) is False for k in ['nativeFunctionalAcceptance','releaseSignatureAcceptance','appWriteOrLaunchRequested']),'Metadata must not claim launch/signature acceptance')
     require(value.get('signatureClassification')=='NOT_CLASSIFIED_RAW_COMMAND_RESULTS_ONLY','No producer signature acceptance')
@@ -67,7 +67,8 @@ def decode(raw,package):
     require(actual_info.get('CFBundleIdentifier')==info['identifier'] and actual_info.get('CFBundleShortVersionString')==info['version'] and actual_info.get('CFBundleExecutable')==info['executable'],'Raw Info identity differs from report fields')
     rows=inventory(value.get('inventory'));require(value['inventory']['sha256']==value.get('inventoryAfterSha256')==pin.get('inventorySha256'),'Producer inventory before/after/frozen join differs')
     by_path={r['path']:r for r in rows}
-    require(by_path.get('Contents/Info.plist',{}).get('sha256')==info['sha256'],'Info is not in full producer inventory')
+    info_row=by_path.get('Contents/Info.plist',{})
+    require(info_row.get('kind')=='file' and type(info.get('bytes')) is int and info_row.get('bytes')==info['bytes']==len(info_raw) and info_row.get('sha256')==info['sha256'],'Info bytes/hash are not in full producer inventory')
     require(main.get('path')=='Contents/MacOS/open-office-studio' and main.get('recognizedMachOMagic') is True and main.get('sha256')==pin.get('mainMachOSha256'),'Wrong producer whole MachO')
     require(by_path.get(main['path'],{}).get('sha256')==main['sha256'] and by_path[main['path']].get('bytes')==main.get('bytes'),'Whole MachO differs from full inventory')
     return value
