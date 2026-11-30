@@ -41,7 +41,10 @@ def artifact(pin,name,member,limit):
  raw=out/(name+'.zip')
  with raw.open('xb') as f:subprocess.run(['gh','api',f"repos/{repo}/actions/artifacts/{pin['id']}/zip"],stdout=f,check=True)
  assert raw.stat().st_size==pin['bytes']
- with raw.open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==pin['sha256']
+ h=hashlib.sha256()
+ with raw.open('rb') as f:
+  while chunk:=f.read(1024*1024):h.update(chunk)
+ assert h.hexdigest()==pin['sha256']
  write(out/(name+'-metadata.json'),meta)
  with zipfile.ZipFile(raw) as z:
   entries=z.infolist();assert len(entries)==len({e.filename for e in entries})<1000

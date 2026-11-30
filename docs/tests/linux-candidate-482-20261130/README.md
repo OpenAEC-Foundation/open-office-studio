@@ -147,3 +147,47 @@ and running ELF, not guessed from source. No812MB package download has occurred
 in this chat yet. All execution/allocation guards remain closed for root review.
 
 Adapter refinement before release: the initial Writer preflight now calibrates all9 word/Unicode/punctuation/caret/selection cases against a real focused ordinary textarea on this Linux WebKit platform, while required feedback title stays empty. Each before/value/caret and after/disabled state is retained; mismatch stops as a native-control preflight failure, never silently changes product expectations. Modal document isolation is saved before fullquit/newPID preflight. No adapter execution yet.
+
+
+## Independent review corrections, still disabled
+
+Three initial review blockers are now addressed for re-review, not execution GO.
+The earlier description that #397 has no fetch guard is superseded: a tiny QA-only
+abort wrapper is installed through WebDriver just before feedback UI. It rejects
+EXACT origin https://open-feedback-studio.pages.dev on every path/method without
+calling the original fetch for that origin. Any attempted request is a FAIL,
+including one successfully aborted. Other origins delegate normally; no success
+mock, live POST, Tauri/model setter, OS firewall, proxy or security override.
+Source C service.ts Git bytes are separately pinned and matched; the guard's
+installed identity/function source/script SHA is captured before and after UI.
+This is client-transport containment only, not backend acceptance.
+
+Normal close now resolves and verifies the actual visible titlebar Close before
+issuing the W3C click. Element lookup and arbitrary click errors fail. Only an
+explicit `no such window` after the verified close click can be qualified further
+by actual Suite/WebKit exits AND the owned launcher's wait receipt. The small
+Python launcher runs the genuine installed ELF unchanged with inherited native
+WebDriver environment/args, waits for it and writes actual PID/exit status/forwarded
+signals. Normal acceptance requires real wait exit0 with no forwarded signals.
+The adapter never infers exit0 from a vanished process. Whether WebKitGTK accepts
+this owned wrapper route still requires the genuine native preflight; a wrapper
+failure is a driver OPEN/FAIL, not a product failure or native pass.
+
+The first hosted step stamps one original clock BEFORE checkout/dependencies.
+All subsequent download/apt/cargo/install prep is wrapped to end by+7min, native
+work ends by min(native start+15min, original+22min), independent cleanup remains
+usable through+23min and upload has+23..25min reserve under a25min job cap. Work
+SIGTERM aborts interactions; cleanup uses its own un-aborted request deadline.
+The budget supervisor owns only its dedicated subprocess group. Forced cleanup
+or exhausted preparation/cleanup is explicit failure, not relaxed acceptance.
+No package download or hosted job has started; the workflow remains outside
+.github/workflows and config ready/allocation remain false/null.
+
+Offline re-review negatives PASS: official feedback origin is refused for POST
+and another path without any original delegate call; unexpected attempts and
+replacement are detected. ElementNotFound, arbitrary click errors and nonzero/
+forced app exits cannot satisfy close. Actual synthetic Python child exit0 and
+exit7 receipts are distinguished; a forwarded signal disqualifies even exit0.
+Clock controls prove prep exhaustion and that work exhaustion leaves cleanup
+reserve; upload has its separate2min reserve. These controller-only tests use no
+native app, WebDriver, network or product content setters and are not native QA.

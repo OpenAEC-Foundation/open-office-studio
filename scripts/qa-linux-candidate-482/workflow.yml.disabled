@@ -23,39 +23,32 @@ jobs:
       OOS_CANDIDATE_SOURCE: ${{ github.workspace }}/.local/application-source
       OOS_DRIVER_INSTALL_ROOT: ${{ github.workspace }}/.local/qa-tauri-driver
     steps:
+      - name: Absolute host clock before checkout and dependencies
+        run: echo "OOS_JOB_START_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
+        timeout-minutes: 2
       - uses: actions/checkout@v4
+        timeout-minutes: 2
         with:
           ref: 7d34e682694dd5c9f4afaf525abd1627863e9883
           path: .local/application-source
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Failclosed original Linux job artifact ZIP member report DEB payload gates
-        run: python -B scripts/qa-linux-candidate-482/intake.py
-      - name: Native driver system dependencies; never build product
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-0 webkit2gtk-driver xvfb dbus-x11
-      - uses: actions/cache@v4
-        with:
-          path: .local/qa-tauri-driver
-          key: linux-ubuntu22-tauri-driver-2.1.0-locked-v1
-      - name: Pinned automation driver only
-        run: |
-          cargo install tauri-driver --version 2.1.0 --locked --root "$OOS_DRIVER_INSTALL_ROOT"
-          echo "$OOS_DRIVER_INSTALL_ROOT/bin" >> "$GITHUB_PATH"
-      - name: Install exact checksum verified original DEB via ordinary apt resolver
-        run: |
-          package=$(python -c 'import json;print(json.load(open(".local/linux-candidate-482-input/verified.json"))["package"])')
-          sudo apt-get install -y --no-install-recommends "$package"
-      - name: Actual native input save normalquit newPID XML; bounded to15min within25min host
-        run: dbus-run-session -- xvfb-run -a timeout --signal=TERM --kill-after=20s 15m node scripts/qa-linux-candidate-482/native.mjs .local/linux-candidate-482-native
-      - name: Preserve raw execution and small input binding without product binaries or live profiles
+      - name: All prep ends by original jobstart plus7min; no appbuild
+        run: python3 scripts/qa-linux-candidate-482/budget.py prepare bash scripts/qa-linux-candidate-482/prepare-host.sh
+      - name: Native work15min maximum and original jobstart plus22min cutoff
+        run: python3 scripts/qa-linux-candidate-482/budget.py work dbus-run-session -- xvfb-run -a timeout --signal=TERM --kill-after=20s 15m node scripts/qa-linux-candidate-482/native.mjs .local/linux-candidate-482-native
+      - name: Owned package removal inside original jobstart plus23min cleanup reserve
         if: always()
+        run: |
+          if test -f .local/linux-candidate-482-input/verified.json; then
+            python3 scripts/qa-linux-candidate-482/budget.py cleanup sudo apt-get remove -y open-office-studio
+          fi
+      - name: Verify upload reserve remains before collecting proof
+        id: reserve
+        if: always()
+        run: python3 scripts/qa-linux-candidate-482/budget.py upload
+      - name: Preserve raw execution and small input binding without product binaries or live profiles
+        if: always() && steps.reserve.outcome == 'success'
+        timeout-minutes: 2
         uses: actions/upload-artifact@v4
         with:
           name: linux-c1-398-399-397-native-proof
@@ -68,9 +61,3 @@ jobs:
             .local/linux-candidate-482-input/producer-*.json
             .local/linux-candidate-482-input/canonical-report.json
             .local/linux-candidate-482-input/verified.json
-      - name: Remove only own installed test package on disposable host
-        if: always()
-        run: |
-          if test -f .local/linux-candidate-482-input/verified.json; then
-            sudo apt-get remove -y open-office-studio
-          fi
