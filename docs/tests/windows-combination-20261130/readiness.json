@@ -19,11 +19,11 @@
     },
     {
       "path": "docs/tests/windows-combination-20261130/README.md",
-      "sha256": "3b3c3f523a68a9ae61bbc1010e95b4d92b126b3f1b3449d526461234704d1ecb"
+      "sha256": "ace9e67ffc76a880c11ed60537c2d0b8f5367604e15fc187a6eca6a768ff1f15"
     },
     {
       "path": "docs/tests/windows-combination-20261130/plan.json",
-      "sha256": "65f65cca1a74238006e37a5d57a979aaf4b251e44dbdfc43b31c2435c5080dda"
+      "sha256": "11c866c727bd18174cf4ccaea1e7709a3f4d93123db91f8971965551ce0fd9c6"
     },
     {
       "path": "docs/tests/windows-combination-20261130/request-template.json",
@@ -47,7 +47,7 @@
     },
     {
       "path": "scripts/windows-combination-case-20261130.mjs",
-      "sha256": "7ec425859d72e2430c9df720cae58321f0bbbe186b3ac7f751187734f1a1f12e"
+      "sha256": "498588dfa238936252f28cf1aed7b8b833ed75feb07bdb2f041fbd8c8f19bc6d"
     },
     {
       "path": "scripts/windows-combination-feedback-guard-20261130.mjs",
@@ -63,7 +63,7 @@
     },
     {
       "path": "scripts/windows-combination-policy-20261130.test.mjs",
-      "sha256": "27d0302e0650a399dd3c44a766d0987de4bc5a225f8647c266ee7adc4b093e06"
+      "sha256": "5b944ce697b5b18acfbb09b1b26fcef2e3d530778c23555968f53150628bd623"
     },
     {
       "path": "scripts/windows-combination-webview2-20261130.ps1",
@@ -76,12 +76,13 @@
   ],
   "driverSha256": "f3d6258a6918f509ef66aa0c0746946b55b4922db85a775a18f742050c0061ad",
   "verification": {
-    "portableGuards": 8,
+    "portableGuards": 11,
     "failed": 0,
     "jsSyntax": "PASS native/case/policy",
     "actualFixtureXml": "PASS independent DOCX and PPTX same exact before text",
     "feedbackSafety": "Actual abort-only guard function exercised with fake route: POST abort and FAIL; readiness required before UI",
-    "nativeOrFeedbackNetworkOperation": "NOT RUN"
+    "nativeOrFeedbackNetworkOperation": "NOT RUN",
+    "pptxOracle": "Exact p:sp id2/name Title 1; concatenate all title a:t; unchanged subtitle and shape identity/count/order; three guards PASS"
   },
   "reuse": [
     {
@@ -104,5 +105,6 @@
     "No package download, installer, native/CI/local-userapp/build/CUA/capture was started during preparation",
     "No live feedback or dashboard/admin action",
     "No main/tag/release/publication change"
-  ]
+  ],
+  "oracleDeltaFrom": "c249b68b055c13fb171bb2ca11feac630c9b008f"
 }

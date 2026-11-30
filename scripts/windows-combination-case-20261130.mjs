@@ -8,14 +8,24 @@ import{unzipSync,strFromU8}from'fflate';
 import{DOMParser}from'@xmldom/xmldom';
 import{createInteractionBudget}from'./windows-combination-budget-20261130.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
-const W='http://schemas.openxmlformats.org/wordprocessingml/2006/main',A='http://schemas.openxmlformats.org/drawingml/2006/main';
-export function inspectDocument(bytes,kind){const parts=unzipSync(bytes),part=kind==='docx'?'word/document.xml':'ppt/slides/slide1.xml',xml=strFromU8(parts[part]);const doc=new DOMParser().parseFromString(xml,'application/xml');assert.equal(doc.getElementsByTagName('parsererror').length,0);let nodes=[...doc.getElementsByTagNameNS(kind==='docx'?W:A,'t')];return{sha256:sha(bytes),text:kind==='docx'?nodes.map(n=>n.textContent).join(''):nodes[0]?.textContent,xmlSha256:sha(Buffer.from(xml)),part,bytes:bytes.length};}
+const W='http://schemas.openxmlformats.org/wordprocessingml/2006/main',A='http://schemas.openxmlformats.org/drawingml/2006/main',P='http://schemas.openxmlformats.org/presentationml/2006/main';
+export function inspectDocument(bytes,kind,oracle){
+ const parts=unzipSync(bytes),part=kind==='docx'?'word/document.xml':'ppt/slides/slide1.xml',xml=strFromU8(parts[part]);const doc=new DOMParser().parseFromString(xml,'application/xml');assert.equal(doc.getElementsByTagName('parsererror').length,0);
+ const result={sha256:sha(bytes),xmlSha256:sha(Buffer.from(xml)),part,bytes:bytes.length};
+ if(kind==='docx')return{...result,text:[...doc.getElementsByTagNameNS(W,'t')].map(n=>n.textContent).join('')};
+ assert(oracle?.targetShapeId&&oracle.targetShapeName,'Explicit fixture title identity is mandatory');
+ const trees=doc.getElementsByTagNameNS(P,'spTree');assert.equal(trees.length,1);
+ const shapes=[...trees[0].childNodes].filter(n=>n.nodeType===1&&n.namespaceURI===P&&['sp','pic','graphicFrame','cxnSp','grpSp'].includes(n.localName)).map(n=>{const props=n.getElementsByTagNameNS(P,'cNvPr');assert(props.length>0);return{type:n.localName,id:props[0].getAttribute('id'),name:props[0].getAttribute('name'),text:[...n.getElementsByTagNameNS(A,'t')].map(t=>t.textContent).join(''),paragraphs:n.getElementsByTagNameNS(A,'p').length};});
+ const target=shapes.filter(n=>n.type==='sp'&&n.id===oracle.targetShapeId&&n.name===oracle.targetShapeName);assert.equal(target.length,1,'Exactly the identified title shape must exist');
+ return{...result,text:target[0].text,titleParagraphs:target[0].paragraphs,drawingIdentity:shapes.map(({type,id,name})=>({type,id,name})),controlShapes:shapes.filter(n=>n!==target[0])};
+}
+export function assertPresentationControls(snapshot,oracle){assert.deepEqual(snapshot.drawingIdentity,oracle.drawingIdentity,'Drawing identity/count/order must be retained');assert.equal(snapshot.titleParagraphs,oracle.titleParagraphs);assert.deepEqual(snapshot.controlShapes,oracle.controlShapes,'Unedited control shapes must retain identity/text/paragraphs');}
 export async function testCombination(c){
  const plan=JSON.parse(await readFile('docs/tests/windows-combination-20261130/plan.json'));assert.equal(c.report.identity.applicationCommit,plan.candidate);
  const budget=createInteractionBudget(plan.maxInteractionMs,{onExpire:c.abortInteraction});c.setInteractionBudget(budget);
  const evidence=c.report.combination={status:'running',plan,steps:[],fixtures:[],pids:[],feedbackSend:false};
  let page,currentPath,kind;const check=()=>budget.check();
- async function snapshot(){return inspectDocument(await readFile(currentPath),kind);}
+ async function snapshot(){const value=inspectDocument(await readFile(currentPath),kind,plan.presentationOracle);if(kind==='pptx')assertPresentationControls(value,plan.presentationOracle);return value;}
  async function open(path,type){check();kind=type;currentPath=path;const pid=await c.startApplication(c.exe,c.port,path,type==='pptx'?'pptx':false);page=c.getPage();evidence.pids.push(pid);return pid;}
  async function focus(){check();if(kind==='docx'){await page.locator('.canvas-page canvas:visible').first().click({position:{x:150,y:100}});await page.waitForFunction(()=>document.activeElement?.matches('.paged-editor__yrs-input'));await page.keyboard.press('Control+End');}
  else{const canvas=page.getByTestId('pptx-slide-canvas');const r=await canvas.boundingBox();assert(r);await canvas.dblclick({position:{x:r.width*.29,y:r.height*.42}});await page.keyboard.press('End');assert.equal(await page.evaluate(()=>!!document.activeElement?.closest('[role=application]')),true,'Actual presentation application must have keyboard focus');}}

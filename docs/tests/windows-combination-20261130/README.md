@@ -24,8 +24,10 @@ Maximum25-minute hosted job. Record its own start clock before checkout/dependen
 
 ## Review and execution boundary
 
-Eight portable guards PASS: three inherited deadline/lifetime negatives, wrong/closed scope/package/expiry guards, independent XML of both real fixture files, and abort-only feedback guard with no-UI-before-ready. Syntax checks cover own JS entrypoints. The workflow is triggered solely by an absent request file plus `[combination-qa-go]`; source preparation pushes cannot allocate a runner.
+Eleven portable guards PASS: three inherited deadline/lifetime negatives, wrong/closed scope/package/expiry guards, independent XML of both real fixture files, and abort-only feedback guard with no-UI-before-ready. Syntax checks cover own JS entrypoints. The workflow is triggered solely by an absent request file plus `[combination-qa-go]`; source preparation pushes cannot allocate a runner.
 
 After independent exact-QA review and root package binding only, root may create one fresh request-only child of the frozen QA head. Runtime checks parent commit, request-only diff, file hashes, nonce/expiry and forbidden scopes before any API/download. No main/tag/release/publication. Windows native acceptance is still NOT RUN; Linux/macOS/browser-on-other-platforms and standalone packages remain OPEN. Browser unit or prior per-fix evidence is not borrowed as native combination PASS.
 
 Selected-job independence is explicit: only Windows job141750862617 must be completed/success with its own upload/report/package gates. Overall run46390319892 may remain in_progress while Mac/Linux execute. The raw overall status/conclusion are retained without an all-CI-success claim; wrong/failed/pending Windows job negatives reject before downloads.
+
+PPTX oracle correction after root review: select exact p:sp identity id2/name Title1 from the fixed fixture, concatenate every a:t in that title, and keep the subtitle control text, shape IDs/names/type/order/count and paragraph counts unchanged. Three extra portable guards cover split title runs, hidden spoof text after a correct first run, and unrelated shape text/identity changes. These are QA-only oracle checks; no product or fixture bytes change.
