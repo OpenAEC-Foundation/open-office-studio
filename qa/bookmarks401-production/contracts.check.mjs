@@ -49,7 +49,7 @@ for(const [name,change] of [
   ['borrowed receipt',r=>fs.appendFile(r.bundle.receiptPath,' ')],
   ['changed envelope',r=>fs.appendFile(r.bundle.envelopePath,' ')],
 ])test(`reject ${name}`,()=>fixture(async(r,d)=>{await change(r,d);await assert.rejects(()=>verifyBundle(r));}));
-function origin(r){return {run:{id:1,run_attempt:1,head_sha:r.origin.workflowHead,path:r.origin.workflowPath,head_branch:'synthetic'},job:{run_id:1,run_attempt:1,head_sha:r.origin.workflowHead,name:'joint',status:'completed',conclusion:'success',started_at:'2026-11-30T12:00:00Z',completed_at:'2026-11-30T12:02:00Z'},artifact:{id:3,name:r.origin.artifactName,expired:false,workflow_run:{id:1,head_sha:r.origin.workflowHead,repository_id:1427673882},size_in_bytes:100,digest:`sha256:${r.origin.archiveSha256}`,created_at:'2026-11-30T12:01:59Z'}};}
+function origin(r){return {run:{id:1,run_attempt:1,head_sha:r.origin.workflowHead,path:r.origin.workflowPath,head_branch:'synthetic'},job:{id:2,run_id:1,run_attempt:1,head_sha:r.origin.workflowHead,name:'joint',status:'completed',conclusion:'success',started_at:'2026-11-30T12:00:00Z',completed_at:'2026-11-30T12:02:00Z'},artifact:{id:3,name:r.origin.artifactName,expired:false,workflow_run:{id:1,head_sha:r.origin.workflowHead,repository_id:1427673882},size_in_bytes:100,digest:`sha256:${r.origin.archiveSha256}`,created_at:'2026-11-30T12:01:59Z'}};}
 test('selected successful producer origin qualifies',()=>{const r=request();assert.equal(qualifyOrigin(r,origin(r)).artifact.id,3);});
 for(const [name,change] of [
   ['another attempt',o=>{o.job.run_attempt=2;}],['stale artifact',o=>{o.artifact.created_at='2026-11-29T12:00:00Z';}],

@@ -6,7 +6,7 @@ import {createServer} from 'node:http';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
-import {hash,validateRequest,verifyQa,verifyBundle,verifyOrigin,regularPath} from './contracts.mjs';
+import {hash,validateRequest,verifyQa,verifyBundle,verifyOrigin,regularPath,validateSeparateLane,qualifySeparateReview} from './contracts.mjs';
 import {createInteractionBudget} from '../../scripts/windows-saveas-budget-20261130.mjs';
 import {runCases} from './cases.mjs';
 const [requestFile,requestSha256]=process.argv.slice(2),raw=readFileSync(requestFile);assert.equal(hash(raw),requestSha256);
@@ -23,7 +23,16 @@ try{
   await budget.run(async()=>{
     await verifyQa(r);
     const python=await regularPath(r.pythonExecutable);assert((await fs.lstat(python)).isFile());assert.equal(hash(await fs.readFile(python)),r.pythonSha256,'Qualified archive-audit interpreter bytes');
-    report.archiveInterpreter={path:python,sha256:r.pythonSha256};report.apiBinding=await verifyOrigin(r,budget.signal);
+    report.archiveInterpreter={path:python,sha256:r.pythonSha256};
+    let qualifiedBuild;
+    if(r.separatelyQualifiedBuild){
+      const lane=validateSeparateLane(r),proof=await regularPath(lane.proofArchivePath),review=await regularPath(lane.reviewReceiptPath);
+      const rawReview=await fs.readFile(review);assert.equal(hash(rawReview),lane.reviewReceiptSha256,'Actual separate build-output review receipt');
+      qualifySeparateReview(JSON.parse(rawReview));
+      qualifiedBuild=JSON.parse(execFileSync(python,['-B',fileURLToPath(new URL('./qualified-failed-joint.py',import.meta.url)),proof],{encoding:'utf8',windowsHide:true,timeout:budget.timeout(30000)}));
+      report.separatelyQualifiedBuild={...qualifiedBuild,producerReviewReceiptSha256:lane.reviewReceiptSha256};
+    }
+    report.apiBinding=await verifyOrigin(r,budget.signal,qualifiedBuild);
     const pkg=await verifyBundle(r,()=>budget.check());report.bundle={receiptSha256:pkg.receiptSha256,envelopeSha256:pkg.envelopeSha256,files:Object.keys(pkg.files).length};
     assert(Date.parse(pkg.receipt.createdAt)>=Date.parse(report.apiBinding.job.started_at)&&Date.parse(pkg.receipt.createdAt)<=Date.parse(report.apiBinding.job.completed_at),'Receipt belongs to the selected actual producer job window');
     report.archive=JSON.parse(execFileSync(python,['-B',fileURLToPath(new URL('./verify-archive.py',import.meta.url)),path.resolve(requestFile)],{encoding:'utf8',windowsHide:true,timeout:budget.timeout(120000)}));
