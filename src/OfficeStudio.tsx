@@ -41,6 +41,7 @@ import { editorKoppeling } from "./export/koppeling";
 import { controleerPakket } from "./pakketcontrole";
 import { SjabloonGalerij } from "./sjablonen/SjabloonGalerij";
 import { alsDocument } from "./sjablonen/pakket";
+import { nieuwMetStandaard } from "./sjablonen/standaard";
 import { bereidOpenen } from "./import/openen";
 import { isSjabloon } from "./import/sjabloon";
 import { serialiseerIfcxBron } from "./ifcx/opslag";
@@ -801,16 +802,17 @@ export function OfficeStudio() {
 
   const nieuw = (soort: Soort) =>
     bezigMet(async () => {
-      const r = await fetch(
-        `${import.meta.env.BASE_URL}templates/nieuw.${soort}`,
-      );
-      if (!r.ok) throw new Error(t("errors.templateUnavailable"));
+      const nieuw = await nieuwMetStandaard(soort);
       openDocument(
         soort,
         naamloos(tabs.toestandRef.current, soort),
-        new Uint8Array(await r.arrayBuffer()),
+        nieuw.bytes,
         // Standaardformaat uit de instellingen (OOXML of ODF).
-        { exportFormaat: leesInstellingen().opslagformaat[soort] },
+        {
+          exportFormaat: leesInstellingen().opslagformaat[soort],
+          alsNieuw: nieuw.alsNieuw,
+          melding: nieuw.fallback ? t(`defaultTemplates:fallback.${nieuw.fallback}`) : undefined,
+        },
       );
     });
 
