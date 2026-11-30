@@ -14,6 +14,11 @@ def request():
       appCommit=contract.APP,appTree=contract.TREE,version='2026.48.2',package=contract.pins()['package'])
 
 class CIQualification(unittest.TestCase):
+    def test_complete_inventory_detects_changed_file_at_bundle_root(self):
+        with tempfile.TemporaryDirectory() as temp:
+            app=Path(temp)/'own.app';(app/'Contents').mkdir(parents=True);file=app/'root-extra'
+            file.write_bytes(b'before');before=inventory(app);file.write_bytes(b'changed')
+            self.assertNotEqual(before['sha256'],inventory(app)['sha256'])
     def test_complete_inventory_includes_empty_directory_changes(self):
         with tempfile.TemporaryDirectory() as temp:
             app=Path(temp)/'own.app';(app/'Contents').mkdir(parents=True)

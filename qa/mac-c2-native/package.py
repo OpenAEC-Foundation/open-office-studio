@@ -53,7 +53,7 @@ def obtain(own,proof,commands,until):
 
 def inventory(app):
     rows=[];app=Path(app).resolve()
-    for f in sorted((app/'Contents').rglob('*')):
+    for f in sorted(app.rglob('*')):
         name=f.relative_to(app).as_posix()
         if f.is_symlink():
             require(f.resolve().is_relative_to(app),'Bundle symlink escapes app');rows.append({'path':name,'symlink':os.readlink(f)})
