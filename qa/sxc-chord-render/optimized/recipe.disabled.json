@@ -1,0 +1,106 @@
+{
+  "status": "PREPARED_DISABLED_NOT_RUNTIME_VALIDATED",
+  "executionApproved": false,
+  "authoringBase": "d2b4b7ee1296af08877ab6b252a7ba40b80cad1d",
+  "finalC2Source": null,
+  "finalC2Tree": null,
+  "owner": "d410 browser QA only; root sole integration/dispatch",
+  "hostProposal": {
+    "os": "ubuntu-22.04 disposable own Linux frontend QA runner",
+    "node": "22",
+    "pnpm": "11.25.0",
+    "browser": "Playwright Chromium, actual version recorded",
+    "timeoutMinutes": 15,
+    "concurrency": 1,
+    "frontendBuilds": [
+      "one optimized Office Suite /office/ frontend via existing writer-proefbuild.mjs",
+      "one small isolated exact-source print-component production bundle"
+    ],
+    "nativeAppsOrRuntimesBuilt": 0,
+    "prerequisites": [
+      "Exact coordinator-approved C2 checkout and copied approved allocation, with clean Git tree",
+      "Frozen lock dependencies, Chromium and established frontend font/dictionary cache",
+      "Existing standard frontend spelling WASM prerequisites, as pinned office-tab-focus workflow; do not weaken production asset checks or fall back to predev",
+      "If required cache/toolchain unavailable, report prerequisite failure within15min; no ad-hoc full app/runtime/release build"
+    ]
+  },
+  "proposedCommands": [
+    [
+      "node",
+      "qa/sxc-chord-render/optimized/preflight.mjs",
+      ".local/chord380-approved.json"
+    ],
+    [
+      "pnpm",
+      "exec",
+      "vitest",
+      "run",
+      "src/rekenblad/chordGeometrie.test.ts",
+      "src/rekenblad/tekenobjecten.test.ts",
+      "src/rekenblad/tekenobject-groepen.test.ts",
+      "src/rekenblad/objectGeometrie.test.ts",
+      "--reporter=json",
+      "--outputFile=.local/chord380-source-tests.json"
+    ],
+    [
+      "pnpm",
+      "exec",
+      "tsc",
+      "--noEmit",
+      "--incremental",
+      "false"
+    ],
+    [
+      "node",
+      "qa/sxc-chord-render/optimized/build-app.mjs",
+      ".local/chord380-approved.json",
+      ".local/chord380-optimized-office"
+    ],
+    [
+      "node",
+      "qa/sxc-chord-render/optimized/build-print.mjs",
+      ".local/chord380-approved.json",
+      ".local/chord380-print-component"
+    ],
+    [
+      "node",
+      "qa/sxc-chord-render/optimized/run.mjs",
+      ".local/chord380-approved.json",
+      ".local/chord380-optimized-office",
+      ".local/chord380-print-component",
+      ".local/chord380-optimized-proof"
+    ],
+    [
+      "python3",
+      "-B",
+      "qa/sxc-chord-render/optimized/audit_outputs.py",
+      ".local/chord380-optimized-proof"
+    ]
+  ],
+  "sourceChecksReuse": "Root may omit repeated25/TSC only when a valid receipt covers exact same frozen C2 point. Existing d2b4 local checks and42d history are not automatically C2 receipts.",
+  "environment": {
+    "VITE_STUDIO_VARIANT": "office",
+    "OOS_LETTERTYPEN_OFFLINE": "1",
+    "OOS_WOORDENBOEKEN_OFFLINE": "1"
+  },
+  "alwaysRetain": [
+    "explicit allocation JSON and review manifest",
+    "both full-output build receipts and office variant envelope",
+    "actual source-test/typecheck logs if run",
+    "three actual downloaded XLSX, original screenshots, four component PNGs, raw report/static-response hashes and independent audit",
+    "official own CI run/job/attempt/artifact metadata/digest after actual execution"
+  ],
+  "doNotUpload": [
+    "node_modules",
+    "full frontend outputs unless separately needed for a concrete failing diagnosis",
+    "native packages or bundled conversion runtime"
+  ],
+  "boundaries": [
+    "NO execution, workflow or dispatch is introduced by this recipe",
+    "Use exact common C2 only after code/commands/source hashes review;7d34C1 is not silently changed",
+    "Original converted XLSX is a fixed modern input, not fresh SXC conversion",
+    "One real /office/ app route. Print is a separate static component with source modules bundled at build time; never /src browser imports or app model setters",
+    "Not native Windows/Linux/macOS, full PDF workflow, GIF/general-image or all-SXC acceptance",
+    "Original25tests, geometry fixtures, dev harness, and historical raw FAILs remain unchanged"
+  ]
+}
