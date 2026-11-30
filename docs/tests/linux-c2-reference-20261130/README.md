@@ -38,7 +38,7 @@ No editor output/converter baseline can generate or revise the reference.
 
 The existing focus/type/save/actual launcher wait0/newPID/reopen preflights and
 #397 invalid/cancel-only/no-POST guard remain hard. Unicode enters through real
-UTF8 files; ordinary controls use W3C native value/key actions. No DOM/engine
+UTF8 files; ordinary reference values now use one owned-Xvfb UTF8 clipboard route plus real W3C CtrlV, with exact readback before any delete. No DOM/engine
 content setters, product patches, source catalog edits or release changes.
 
 ## Bounded isolation, overall FAIL preserved
@@ -155,3 +155,48 @@ The one allocation is consumed and approved=false/ready=false. Root explicitly
 requested a disabled minimal OS-clipboard correction, with fixed one-route UTF8
 stdin/readback/actualCtrlV and exact ordinary-field source readback before delete.
 No retry or new host is authorized by this request. #27/#380/#401 remain OPEN.
+
+
+## Disabled minimal clipboard correction
+
+Current code remains ready=false, old allocation consumed. All9 ordinary reference
+inputs now have ONE fixed route: real textarea focus and CtrlA/Backspace clear,
+exact UTF8 bytes via structured stdin to an owned foreground xclip child, complete
+clipboard byte readback before real CtrlV, then full textarea value/focus/UTF16
+caret+selection and actual paste/input events verified before any word-delete.
+No W3C element/value Unicode input, adaptive fallback, DOM value/React/model setter,
+engine expectation change or local/shared clipboard access. Product fixtures,
+ASCII edit keys and reference-deletion CtrlBackspace remain real native routes.
+
+clipboard.mjs permits only GitHub-hosted Linux and an actual Xvfb on the current
+numeric DISPLAY whose parent is in this Node process's ancestor chain, with same
+UID and the exact owned /tmp/xvfb-run.*/Xauthority. The one selection is CLIPBOARD
+on that server. /usr/bin/xclip package0.13-2 is pinned; actual path/version/binary
+SHA is recorded by a same-host CLI precheck and rechecked before each native paste.
+The upstream manual documents foreground -quiet, selected display/target and
+stdin/readback: [xclip manual](https://github.com/astrand/xclip/blob/master/xclip.1).
+The pinned Ubuntu22.04 package is [xclip0.13-2](https://packages.ubuntu.com/jammy/xclip).
+No daemon mode, loops0 owner stays under direct Node parent until cleanup. Only
+that exact child is stopped/reaped; missing foreground/ownership/exit is FAIL.
+Own DISPLAY/session mismatch, wrong bytes or target prevents the deletion call.
+
+The disabled prepare-host.sh now proposes a small same-clock xclip/Xvfb CLI UTF8
+precheck BEFORE any813MB Office download, followed by the original package/input
+checks and app install. No extra VM/minibrowser/appbuild. The precheck only proves
+byte transport, NOT actual native paste or the9reference matrix. It uses four
+synthetic samples (spaces, Dutch accents, combining accent, astral family) and
+writes immutable success/failure tool/PID/readback/cleanup receipts. Native code
+binds that receipt to the exact same executionRun/harness, requires real paste
+and insertFromPaste events and full source readback. Source and clipboard hashes,
+observed failed target and cleanup receipts are retained. The draft workflow
+includes the small CLI report in evidence; actual workflow activation is a later
+reviewed administrative decision, not performed here.
+
+review-clipboard.mjs pure negatives PASS: astral loss, wrong DISPLAY/host/Xvfb
+ownership/authority, wrong clipboard bytes, NFC substitution, wrong/read-only/
+disabled/unfocused target, caret/selection and absent child cleanup all reject.
+Existing references/isolation/controls still PASS; JS syntax passes. The local
+controller test uses no actual clipboard/X display/app/GUI/capture. No local tool
+install or C2 native rerun occurred. Real CLI/tool/Xvfb and CtrlV compatibility
+remain NOTRUN until a NEW root allocation after this code review. #27/#380/#401
+remain separate OPEN/NOTRUN; the original C1 and C2 failures remain unchanged.

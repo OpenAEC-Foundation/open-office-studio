@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "ready": false,
   "executionImplemented": true,
-  "reason": "C2 single allocation consumed by46404309647; emoji reference-input setup failed before sealing; no retry",
+  "reason": "C2 failed input run safely retained; disabled fixed clipboard-route correction pending review/new allocation",
   "application": {
     "commit": "fe4796f778524115e3769fcb88059b0588684d52",
     "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
@@ -135,5 +135,14 @@
     "status": "reference-control FAIL only; Writer focus/type/save subset PASS, no C2 or full issue pass"
   },
   "referenceMode": "All9 independently observed ordinary native fields, sealed before corresponding engine delete; no engine-derived expectation",
-  "caseIsolation": "Only typed persisted XML mismatch after clean save + full valid XML and normal wait0 exit; all other failures STOP"
+  "caseIsolation": "Only typed persisted XML mismatch after clean save + full valid XML and normal wait0 exit; all other failures STOP",
+  "clipboardInput": {
+    "route": "single owned Xvfb clipboard UTF8 stdin/readback then real CtrlV for all9 references",
+    "path": "/usr/bin/xclip",
+    "packageVersion": "0.13-2",
+    "actualBinarySha256": "qualified and recorded by CLI precheck on same future host; rechecked before every native paste",
+    "fallback": false,
+    "precheckBeforeInstallerDownload": true,
+    "localClipboardAllowed": false
+  }
 }

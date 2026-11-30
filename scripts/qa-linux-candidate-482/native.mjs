@@ -8,6 +8,8 @@ import {resolve,join,dirname,basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {setTimeout as delay} from 'node:timers/promises';
 import {installScript as feedbackInstall,inspectScript as feedbackInspect,officialOrigin} from './feedback-guard.mjs';
+import {withUtf8Clipboard,toolIdentity} from './clipboard.mjs';
+import {targetGuard} from './clipboard-contract.mjs';
 import {SavedXmlMismatch,persistedMismatch,isolatedAfterClose} from './isolation.mjs';
 import {names as referenceNames,qualify,seal,expectedFromSeal} from './references.mjs';
 const here=dirname(fileURLToPath(import.meta.url)), sha=b=>createHash('sha256').update(b).digest('hex');
@@ -38,6 +40,7 @@ const receipts=join(out,'launch-receipts');await mkdir(receipts);
 const profile=join(out,'profile'),env={...process.env,OOS_LAUNCH_RECEIPTS:receipts,XDG_CONFIG_HOME:join(profile,'config'),XDG_DATA_HOME:join(profile,'data'),GDK_BACKEND:'x11',LIBGL_ALWAYS_SOFTWARE:'1',WEBKIT_DISABLE_DMABUF_RENDERER:'1'};
 assert.equal(env.OPENAEC_CONVERSIE_PROGRAMMA,undefined);assert.equal(env.OPENAEC_CONVERSIE_PROFIEL,undefined);
 const report={status:'running',application:config.application,harness:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),contract,steps:[],cases:[],lifecycle:[],cleanup:{},limits:['Suite DEB only; Xvfb/software graphics; no standalone/AppImage/otherOS/browser pass','#397 UI invalid/cancel only; never feedback POST or successful transport claim']};
+let clipboardPrecheck;
 let session,driver,port,driverLog='',currentKind,currentFile,primaryError,referenceSeal,lastClosedPid,firstFunctionalError,currentBaseline;
 const jobStart=Number(process.env.OOS_JOB_START_EPOCH)*1000;assert(Number.isFinite(jobStart));
 const workDeadline=Math.min(jobStart+22*60*1000,Date.now()+15*60*1000),cleanupDeadline=jobStart+23*60*1000;
@@ -95,7 +98,7 @@ async function launch(kind,file){
  record({nativeMetadata:metadata});assert(!metadata.error);assert.equal(metadata.identifier,'org.openaec.office-studio');assert.equal(metadata.version,config.application.version);
  assert.equal(metadata.runtime.bron,'meegeleverd');assert.equal(metadata.runtime.profiel,'veilig');
  const runtimePath=await realpath(metadata.runtime.pad);assert(runtimePath.includes('/kantoorruntime/')&&runtimePath.startsWith('/usr/'),'Own installed private runtime required');
- await evaluate(`window.__candidateKeyTrace=[];for(const type of ['keydown','keyup','beforeinput','input'])window.addEventListener(type,e=>{const v={type:e.type,key:e.key,ctrl:e.ctrlKey,alt:e.altKey,shift:e.shiftKey,inputType:e.inputType,target:e.target?.tagName,role:e.target?.getAttribute('role'),prevented:e.defaultPrevented};window.__candidateKeyTrace.push(v);queueMicrotask(()=>v.prevented=e.defaultPrevented)},true)`);
+ await evaluate(`window.__candidateKeyTrace=[];for(const type of ['keydown','keyup','beforeinput','input','paste'])window.addEventListener(type,e=>{const v={type:e.type,key:e.key,ctrl:e.ctrlKey,alt:e.altKey,shift:e.shiftKey,inputType:e.inputType,data:e.data??null,pasteText:e.clipboardData?.getData('text/plain')??null,target:e.target?.tagName,role:e.target?.getAttribute('role'),prevented:e.defaultPrevented};window.__candidateKeyTrace.push(v);queueMicrotask(()=>v.prevented=e.defaultPrevented)},true)`);
  const ids=await pids();assert.equal(ids.length,1);const pid=ids[0];assert.notEqual(pid,lastClosedPid,'Fresh PID after each proven normal exit');
  assert.equal(sha(await readFile(`/proc/${pid}/exe`)),contract.payloadSha256);
  const procEnv=(await readFile(`/proc/${pid}/environ`)).toString().split('\0');assert(procEnv.includes('XDG_CONFIG_HOME='+env.XDG_CONFIG_HOME)&&procEnv.includes('XDG_DATA_HOME='+env.XDG_DATA_HOME));
@@ -152,15 +155,27 @@ async function feedbackControls(referenceCases,matrix){
  let value=await evaluate(`const f=document.querySelector('.office-feedback-form');const b=document.querySelector('.office-feedback button[type=submit]');return {context:f?.querySelector('.office-feedback-context')?.textContent,title:f?.querySelector('input[required]')?.value,disabled:b?.disabled}`);
  record({feedbackInitial:value});assert(value.disabled&&value.title==='');assert(value.context.includes('2026.48.2')&&value.context.includes('Linux')&&value.context.includes('desktop'));
  // The required title remains empty throughout; textarea native-key controls never enable Send.
- const input=await element('.office-feedback-form textarea');
+ const fieldSnapshot=()=>evaluate(`const e=document.querySelector('.office-feedback-form textarea');return {value:e.value,start:e.selectionStart,end:e.selectionEnd,focused:document.activeElement===e,documentHasFocus:document.hasFocus(),tag:e.tagName,readOnly:e.readOnly,disabled:e.disabled,requiredTitle:document.querySelector('.office-feedback-form input[required]').value,sendDisabled:document.querySelector('.office-feedback button[type=submit]').disabled}`);
  for(const test of referenceCases){
   await click('.office-feedback-form textarea');await press('a',K.CTRL);await press(K.BACK);
-  await request('POST',`/session/${session}/element/${input}/value`,{text:test.text,value:[...test.text]});
+  const cleared=await fieldSnapshot();targetGuard('',cleared);
+  const pasteBefore=await probe('reference-'+test.name+'-before-paste');
+  let lastPasteTarget;
+  try{
+   const pasted=await withUtf8Clipboard(test.text,async()=>{
+    await press('v',K.CTRL);
+    const after=await wait(async()=>{const v=await fieldSnapshot();lastPasteTarget=v;return v.value===test.text&&v;},'Exact native CtrlV UTF8 readback '+test.name,3000);
+    targetGuard(test.text,after);
+    const trace=await probe('reference-'+test.name+'-after-paste'),events=trace.keys.slice(pasteBefore.keys.length);
+    assert(events.some(e=>e.type==='paste'&&e.target==='TEXTAREA')&&events.some(e=>e.type==='input'&&e.inputType==='insertFromPaste'&&e.target==='TEXTAREA'),'Actual native paste delivery required');
+    return {after,events};
+   },clipboardPrecheck.tool,shutdown.signal);
+   record({referenceClipboardSetup:{name:test.name,...pasted}});
+  }catch(error){record({referenceClipboardSetupFailure:{name:test.name,receipt:error.clipboardReceipt,lastPasteTarget,error:String(error)}});throw error;}
   await press(K.END);
   for(const key of test.keys){if(key==='SHIFT_LEFT')await press(K.LEFT,K.SHIFT);else await press(K[key]);}
-  const fieldSnapshot=()=>evaluate(`const e=document.querySelector('.office-feedback-form textarea');return {value:e.value,start:e.selectionStart,end:e.selectionEnd,focused:document.activeElement===e,documentHasFocus:document.hasFocus(),tag:e.tagName,requiredTitle:document.querySelector('.office-feedback-form input[required]').value,sendDisabled:document.querySelector('.office-feedback button[type=submit]').disabled}`);
   const beforeTrace=await probe('feedback-linux-'+test.name+'-before');
-  const before=await fieldSnapshot();assert.equal(before.value,test.text,'Native control initial UTF8 source string');
+  const before=await fieldSnapshot();record({referenceInputBeforeDelete:{name:test.name,sourceText:test.text,actual:before}});assert.equal(before.value,test.text,'Native control initial UTF8 source string');
   await screenshot('reference-'+test.name+'-before');
   await press(K.BACK,K.CTRL);
   const after=await fieldSnapshot(),afterTrace=await probe('feedback-linux-'+test.name+'-after');
@@ -185,6 +200,7 @@ async function feedbackControls(referenceCases,matrix){
 }
 
 try{
+ clipboardPrecheck=JSON.parse(await readFile('.local/clipboard-precheck.json'));assert.equal(clipboardPrecheck.status,'passed-cli-UTF8-only');assert.equal(clipboardPrecheck.executionRun,process.env.GITHUB_RUN_ID);assert.equal(clipboardPrecheck.harness,report.harness);assert.deepEqual(await toolIdentity(),clipboardPrecheck.tool);record({clipboardPrecheck});
  assert.deepEqual(await pids(),[]);assert(process.env.OOS_DRIVER_INSTALL_ROOT);assert.equal(execFileSync('cargo',['install','--list','--root',process.env.OOS_DRIVER_INSTALL_ROOT],{encoding:'utf8'}).split('\n').find(x=>x.startsWith('tauri-driver ')),'tauri-driver v2.1.0:');
  await mkdir(join(env.XDG_CONFIG_HOME,'org.openaec.office-studio'),{recursive:true});await writeFile(join(env.XDG_CONFIG_HOME,'org.openaec.office-studio','voorkeuren.json'),JSON.stringify({taal:'en',updates:{automatisch:false}}));
  const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));port=server.address().port;await new Promise(r=>server.close(r));
