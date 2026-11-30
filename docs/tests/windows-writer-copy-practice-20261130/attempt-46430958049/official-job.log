@@ -1,0 +1,454 @@
+﻿2026-11-30T13:41:37.6116491Z Current runner version: '2.338.2'
+2026-11-30T13:41:37.6516464Z ##[group]Runner Image Provisioner
+2026-11-30T13:41:37.6517377Z Hosted Compute Agent
+2026-11-30T13:41:37.6517796Z Version: 20261111.635
+2026-11-30T13:41:37.6518163Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T13:41:37.6518675Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T13:41:37.6519093Z Worker ID: {98f9a990-8976-4a2e-898c-a49b31568907}
+2026-11-30T13:41:37.6519525Z Region: centralus
+2026-11-30T13:41:37.6519849Z Cloud: Azure
+2026-11-30T13:41:37.6520188Z ##[endgroup]
+2026-11-30T13:41:37.6521049Z ##[group]Operating System
+2026-11-30T13:41:37.6521439Z Microsoft Windows Server 2025
+2026-11-30T13:41:37.6521770Z 10.0.26100
+2026-11-30T13:41:37.6522076Z Datacenter
+2026-11-30T13:41:37.6522403Z ##[endgroup]
+2026-11-30T13:41:37.6522762Z ##[group]Runner Image
+2026-11-30T13:41:37.6523131Z Image: windows-2025-vs2026
+2026-11-30T13:41:37.6523543Z Version: 20261123.321.1
+2026-11-30T13:41:37.6524620Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261123.321/images/windows/Windows2025-VS2026-Readme.md
+2026-11-30T13:41:37.6525571Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261123.321
+2026-11-30T13:41:37.6526119Z ##[endgroup]
+2026-11-30T13:41:37.6526804Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T13:41:37.6528156Z Actions: read
+2026-11-30T13:41:37.6528468Z Contents: read
+2026-11-30T13:41:37.6528803Z Metadata: read
+2026-11-30T13:41:37.6529113Z ##[endgroup]
+2026-11-30T13:41:37.6530636Z Secret source: Actions
+2026-11-30T13:41:37.6531268Z Cache mode: write
+2026-11-30T13:41:37.6531692Z Prepare workflow directory
+2026-11-30T13:41:37.9252750Z Prepare all required actions
+2026-11-30T13:41:37.9287550Z Getting action download info
+2026-11-30T13:41:39.3868926Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-30T13:41:39.6881662Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-11-30T13:41:40.1290761Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-11-30T13:41:40.3264212Z Download action repository 'pnpm/action-setup@v4' (SHA:b906affcce14559ad1aafd4ab0e942779e9f58b1)
+2026-11-30T13:41:40.7776395Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-30T13:41:41.5285448Z Complete job name: native
+2026-11-30T13:41:42.0802601Z ##[group]Run "COMBINATION_JOB_START_MS=$([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())" >> $env:GITHUB_ENV
+2026-11-30T13:41:42.0803105Z [36;1m"COMBINATION_JOB_START_MS=$([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())" >> $env:GITHUB_ENV[0m
+2026-11-30T13:41:42.1340390Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-30T13:41:42.1340712Z env:
+2026-11-30T13:41:42.1342103Z   GH_TOKEN: ***
+2026-11-30T13:41:42.1342210Z ##[endgroup]
+2026-11-30T13:41:42.5238757Z ##[group]Run actions/checkout@v4
+2026-11-30T13:41:42.5239007Z with:
+2026-11-30T13:41:42.5239129Z   fetch-depth: 2
+2026-11-30T13:41:42.5239341Z   repository: OpenAEC-Foundation/open-office-studio
+2026-11-30T13:41:42.5240797Z   token: ***
+2026-11-30T13:41:42.5240895Z   ssh-strict: true
+2026-11-30T13:41:42.5241002Z   ssh-user: git
+2026-11-30T13:41:42.5241109Z   persist-credentials: true
+2026-11-30T13:41:42.5241230Z   clean: true
+2026-11-30T13:41:42.5241340Z   sparse-checkout-cone-mode: true
+2026-11-30T13:41:42.5241468Z   fetch-tags: false
+2026-11-30T13:41:42.5241573Z   show-progress: true
+2026-11-30T13:41:42.5241675Z   lfs: false
+2026-11-30T13:41:42.5241767Z   submodules: false
+2026-11-30T13:41:42.5241874Z   set-safe-directory: true
+2026-11-30T13:41:42.5242002Z   allow-unsafe-pr-checkout: false
+2026-11-30T13:41:42.5242130Z env:
+2026-11-30T13:41:42.5243343Z   GH_TOKEN: ***
+2026-11-30T13:41:42.5243473Z   COMBINATION_JOB_START_MS: 1796046102392
+2026-11-30T13:41:42.5243771Z ##[endgroup]
+2026-11-30T13:41:42.6132545Z Syncing repository: OpenAEC-Foundation/open-office-studio
+2026-11-30T13:41:42.6135587Z ##[group]Getting Git version info
+2026-11-30T13:41:42.6135809Z Working directory is 'D:\a\open-office-studio\open-office-studio'
+2026-11-30T13:41:42.7912969Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-11-30T13:41:43.1003735Z git version 2.56.1.windows.1
+2026-11-30T13:41:43.1041370Z ##[endgroup]
+2026-11-30T13:41:43.1056267Z Temporarily overriding HOME='D:\a\_temp\50f36293-f965-4192-9943-e1b3014d4ea0' before making global git config changes
+2026-11-30T13:41:43.1056881Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T13:41:43.1063485Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\open-office-studio\open-office-studio
+2026-11-30T13:41:43.1896205Z Deleting the contents of 'D:\a\open-office-studio\open-office-studio'
+2026-11-30T13:41:43.1899795Z ##[group]Initializing the repository
+2026-11-30T13:41:43.1905109Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\open-office-studio\open-office-studio
+2026-11-30T13:41:43.3645361Z Initialized empty Git repository in D:/a/open-office-studio/open-office-studio/.git/
+2026-11-30T13:41:43.3683739Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/OpenAEC-Foundation/open-office-studio
+2026-11-30T13:41:43.4810138Z ##[endgroup]
+2026-11-30T13:41:43.4810468Z ##[group]Disabling automatic garbage collection
+2026-11-30T13:41:43.4816252Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-11-30T13:41:43.5057171Z ##[endgroup]
+2026-11-30T13:41:43.5057531Z ##[group]Setting up auth
+2026-11-30T13:41:43.5068045Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T13:41:43.5326456Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-11-30T13:41:45.1118638Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T13:41:45.1352031Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-11-30T13:41:45.5133248Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T13:41:45.5366206Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-11-30T13:41:45.8878498Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-11-30T13:41:45.9128173Z ##[endgroup]
+2026-11-30T13:41:45.9129790Z ##[group]Fetching the repository
+2026-11-30T13:41:45.9139167Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=2 origin +dfe8ff0dc1e6f040faa426fe42db4004bfa8d738:refs/remotes/origin/codex/windows-writer-copy-practice-disabled-20261130
+2026-11-30T13:41:52.3052122Z From https://github.com/OpenAEC-Foundation/open-office-studio
+2026-11-30T13:41:52.3052784Z  * [new ref]         dfe8ff0dc1e6f040faa426fe42db4004bfa8d738 -> origin/codex/windows-writer-copy-practice-disabled-20261130
+2026-11-30T13:41:52.3080242Z ##[endgroup]
+2026-11-30T13:41:52.3080561Z ##[group]Determining the checkout info
+2026-11-30T13:41:52.3082121Z ##[endgroup]
+2026-11-30T13:41:52.3089559Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-11-30T13:41:52.3454572Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-11-30T13:41:52.3685800Z ##[group]Checking out the ref
+2026-11-30T13:41:52.3693665Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B codex/windows-writer-copy-practice-disabled-20261130 refs/remotes/origin/codex/windows-writer-copy-practice-disabled-20261130
+2026-11-30T13:41:53.4385444Z Updating files:  42% (2709/6448)
+2026-11-30T13:41:53.4630204Z Updating files:  43% (2773/6448)
+2026-11-30T13:41:53.4703272Z Updating files:  44% (2838/6448)
+2026-11-30T13:41:53.4793220Z Updating files:  45% (2902/6448)
+2026-11-30T13:41:53.4916524Z Updating files:  46% (2967/6448)
+2026-11-30T13:41:53.5031255Z Updating files:  47% (3031/6448)
+2026-11-30T13:41:53.5208589Z Updating files:  48% (3096/6448)
+2026-11-30T13:41:53.5403827Z Updating files:  49% (3160/6448)
+2026-11-30T13:41:53.5600952Z Updating files:  50% (3224/6448)
+2026-11-30T13:41:53.5706700Z Updating files:  51% (3289/6448)
+2026-11-30T13:41:53.5794454Z Updating files:  52% (3353/6448)
+2026-11-30T13:41:53.5891456Z Updating files:  53% (3418/6448)
+2026-11-30T13:41:53.5984849Z Updating files:  54% (3482/6448)
+2026-11-30T13:41:53.6085756Z Updating files:  55% (3547/6448)
+2026-11-30T13:41:53.6178732Z Updating files:  56% (3611/6448)
+2026-11-30T13:41:53.6264019Z Updating files:  57% (3676/6448)
+2026-11-30T13:41:53.6459714Z Updating files:  58% (3740/6448)
+2026-11-30T13:41:53.6593741Z Updating files:  59% (3805/6448)
+2026-11-30T13:41:53.6771244Z Updating files:  60% (3869/6448)
+2026-11-30T13:41:53.6858703Z Updating files:  61% (3934/6448)
+2026-11-30T13:41:53.6933709Z Updating files:  62% (3998/6448)
+2026-11-30T13:41:53.7013207Z Updating files:  63% (4063/6448)
+2026-11-30T13:41:53.7085555Z Updating files:  64% (4127/6448)
+2026-11-30T13:41:53.7161952Z Updating files:  65% (4192/6448)
+2026-11-30T13:41:53.7234599Z Updating files:  66% (4256/6448)
+2026-11-30T13:41:53.7299613Z Updating files:  67% (4321/6448)
+2026-11-30T13:41:53.7379284Z Updating files:  68% (4385/6448)
+2026-11-30T13:41:53.7455532Z Updating files:  69% (4450/6448)
+2026-11-30T13:41:53.7545591Z Updating files:  70% (4514/6448)
+2026-11-30T13:41:53.7793578Z Updating files:  71% (4579/6448)
+2026-11-30T13:41:53.7989666Z Updating files:  72% (4643/6448)
+2026-11-30T13:41:53.8075719Z Updating files:  73% (4708/6448)
+2026-11-30T13:41:53.8160019Z Updating files:  74% (4772/6448)
+2026-11-30T13:41:53.8271764Z Updating files:  75% (4836/6448)
+2026-11-30T13:41:53.8373591Z Updating files:  76% (4901/6448)
+2026-11-30T13:41:53.8477132Z Updating files:  77% (4965/6448)
+2026-11-30T13:41:53.8571385Z Updating files:  78% (5030/6448)
+2026-11-30T13:41:53.8664801Z Updating files:  79% (5094/6448)
+2026-11-30T13:41:53.8765741Z Updating files:  80% (5159/6448)
+2026-11-30T13:41:53.8869981Z Updating files:  81% (5223/6448)
+2026-11-30T13:41:53.8963038Z Updating files:  82% (5288/6448)
+2026-11-30T13:41:53.9059400Z Updating files:  83% (5352/6448)
+2026-11-30T13:41:53.9146746Z Updating files:  84% (5417/6448)
+2026-11-30T13:41:53.9234461Z Updating files:  85% (5481/6448)
+2026-11-30T13:41:53.9314563Z Updating files:  86% (5546/6448)
+2026-11-30T13:41:53.9398121Z Updating files:  87% (5610/6448)
+2026-11-30T13:41:53.9474160Z Updating files:  88% (5675/6448)
+2026-11-30T13:41:53.9556366Z Updating files:  89% (5739/6448)
+2026-11-30T13:41:53.9633255Z Updating files:  90% (5804/6448)
+2026-11-30T13:41:53.9705995Z Updating files:  91% (5868/6448)
+2026-11-30T13:41:53.9782932Z Updating files:  92% (5933/6448)
+2026-11-30T13:41:53.9859305Z Updating files:  93% (5997/6448)
+2026-11-30T13:41:54.0900307Z Updating files:  94% (6062/6448)
+2026-11-30T13:41:54.0971704Z Updating files:  95% (6126/6448)
+2026-11-30T13:41:54.1049629Z Updating files:  96% (6191/6448)
+2026-11-30T13:41:54.1127069Z Updating files:  97% (6255/6448)
+2026-11-30T13:41:54.1205631Z Updating files:  98% (6320/6448)
+2026-11-30T13:41:54.2485578Z Updating files:  99% (6384/6448)
+2026-11-30T13:41:54.2485816Z Updating files: 100% (6448/6448)
+2026-11-30T13:41:54.2486029Z Updating files: 100% (6448/6448), done.
+2026-11-30T13:41:54.2620768Z Switched to a new branch 'codex/windows-writer-copy-practice-disabled-20261130'
+2026-11-30T13:41:54.2672654Z branch 'codex/windows-writer-copy-practice-disabled-20261130' set up to track 'origin/codex/windows-writer-copy-practice-disabled-20261130'.
+2026-11-30T13:41:54.2873421Z ##[endgroup]
+2026-11-30T13:41:54.3217642Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-11-30T13:41:54.3428311Z dfe8ff0dc1e6f040faa426fe42db4004bfa8d738
+2026-11-30T13:41:54.3680633Z ##[group]Run actions/setup-node@v4
+2026-11-30T13:41:54.3680804Z with:
+2026-11-30T13:41:54.3680904Z   node-version: 22
+2026-11-30T13:41:54.3681018Z   always-auth: false
+2026-11-30T13:41:54.3681123Z   check-latest: false
+2026-11-30T13:41:54.3682399Z   token: ***
+2026-11-30T13:41:54.3682495Z env:
+2026-11-30T13:41:54.3683873Z   GH_TOKEN: ***
+2026-11-30T13:41:54.3683985Z   COMBINATION_JOB_START_MS: 1796046102392
+2026-11-30T13:41:54.3684120Z ##[endgroup]
+2026-11-30T13:41:54.4778265Z Found in cache @ C:\hostedtoolcache\windows\node\22.23.5\x64
+2026-11-30T13:41:54.4782569Z (node:6236) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T13:41:54.4783219Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T13:41:54.4784627Z ##[group]Environment details
+2026-11-30T13:41:58.0695468Z node: v22.23.5
+2026-11-30T13:41:58.0695691Z npm: 10.9.9
+2026-11-30T13:41:58.0695932Z yarn: 1.22.22
+2026-11-30T13:41:58.0697317Z ##[endgroup]
+2026-11-30T13:41:58.0915799Z ##[group]Run actions/setup-python@v5
+2026-11-30T13:41:58.0915985Z with:
+2026-11-30T13:41:58.0916091Z   python-version: 3.12
+2026-11-30T13:41:58.0916207Z   check-latest: false
+2026-11-30T13:41:58.0917490Z   token: ***
+2026-11-30T13:41:58.0917595Z   update-environment: true
+2026-11-30T13:41:58.0917719Z   allow-prereleases: false
+2026-11-30T13:41:58.0917960Z   freethreaded: false
+2026-11-30T13:41:58.0918061Z env:
+2026-11-30T13:41:58.0919271Z   GH_TOKEN: ***
+2026-11-30T13:41:58.0919381Z   COMBINATION_JOB_START_MS: 1796046102392
+2026-11-30T13:41:58.0919515Z ##[endgroup]
+2026-11-30T13:41:58.1869464Z ##[group]Installed versions
+2026-11-30T13:41:58.2002170Z (node:4768) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T13:41:58.2002581Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T13:41:58.2002871Z Successfully set up CPython (3.12.10)
+2026-11-30T13:41:58.2003186Z ##[endgroup]
+2026-11-30T13:41:58.2210221Z ##[group]Run pnpm/action-setup@v4
+2026-11-30T13:41:58.2210384Z with:
+2026-11-30T13:41:58.2210482Z   version: 11.25.0
+2026-11-30T13:41:58.2210584Z   dest: ~/setup-pnpm
+2026-11-30T13:41:58.2210689Z   run_install: null
+2026-11-30T13:41:58.2210787Z   cache: false
+2026-11-30T13:41:58.2210897Z   cache_dependency_path: pnpm-lock.yaml
+2026-11-30T13:41:58.2211044Z   package_json_file: package.json
+2026-11-30T13:41:58.2211170Z   standalone: false
+2026-11-30T13:41:58.2211267Z env:
+2026-11-30T13:41:58.2212510Z   GH_TOKEN: ***
+2026-11-30T13:41:58.2212621Z   COMBINATION_JOB_START_MS: 1796046102392
+2026-11-30T13:41:58.2212891Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T13:41:58.2213158Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-11-30T13:41:58.2213393Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T13:41:58.2213620Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T13:41:58.2213825Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T13:41:58.2213993Z ##[endgroup]
+2026-11-30T13:41:58.3310017Z ##[group]Running self-installer...
+2026-11-30T13:41:58.6102055Z (node:6344) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-30T13:41:58.6103049Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T13:41:58.7367751Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-11-30T13:41:58.7433329Z Packages: +1
+2026-11-30T13:41:58.7433642Z +
+2026-11-30T13:41:59.6635542Z Progress: resolved 1, reused 0, downloaded 1, added 1, done
+2026-11-30T13:41:59.7421243Z 
+2026-11-30T13:41:59.7421880Z dependencies:
+2026-11-30T13:41:59.7422135Z + pnpm 11.25.0 (12.23.0 is available)
+2026-11-30T13:41:59.7422252Z 
+2026-11-30T13:41:59.7513421Z Done in 1.2s
+2026-11-30T13:41:59.7687864Z ##[endgroup]
+2026-11-30T13:41:59.7688314Z Installation Completed!
+2026-11-30T13:41:59.7878208Z ##[group]Run pnpm install --frozen-lockfile --ignore-scripts
+2026-11-30T13:41:59.7878486Z [36;1mpnpm install --frozen-lockfile --ignore-scripts[0m
+2026-11-30T13:41:59.7921695Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-30T13:41:59.7921874Z env:
+2026-11-30T13:41:59.7923202Z   GH_TOKEN: ***
+2026-11-30T13:41:59.7923320Z   COMBINATION_JOB_START_MS: 1796046102392
+2026-11-30T13:41:59.7923506Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T13:41:59.7923763Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-11-30T13:41:59.7923995Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T13:41:59.7924202Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T13:41:59.7924408Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T13:41:59.7924618Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-11-30T13:41:59.7924804Z ##[endgroup]
+2026-11-30T13:42:01.1094763Z Scope: all 2 workspace projects
+2026-11-30T13:42:01.2555116Z ? Verifying lockfile against supply-chain policies (359 entries)...
+2026-11-30T13:42:01.2625842Z Lockfile is up to date, resolution step is skipped
+2026-11-30T13:42:01.3910334Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-11-30T13:42:01.4257032Z Packages: +298
+2026-11-30T13:42:01.4265979Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-11-30T13:42:01.9150165Z Packages are hard linked from the content-addressable store to the virtual store.
+2026-11-30T13:42:01.9150907Z   Content-addressable store is at: D:\.pnpm-store\v11
+2026-11-30T13:42:01.9156152Z   Virtual store is at:             node_modules/.pnpm
+2026-11-30T13:42:02.4020267Z Progress: resolved 298, reused 0, downloaded 32, added 4
+2026-11-30T13:42:03.4018166Z Progress: resolved 298, reused 0, downloaded 89, added 8
+2026-11-30T13:42:03.6696025Z ✓ Lockfile passes supply-chain policies (359 entries in 2.4s)
+2026-11-30T13:42:04.4016378Z Progress: resolved 298, reused 0, downloaded 298, added 82
+2026-11-30T13:42:04.7342224Z Progress: resolved 298, reused 0, downloaded 298, added 298, done
+2026-11-30T13:42:04.8722723Z 
+2026-11-30T13:42:04.8723419Z dependencies:
+2026-11-30T13:42:04.8723700Z + @betteroffice/docx 0.5.1
+2026-11-30T13:42:04.8723954Z + @betteroffice/docx-i18n 0.5.1
+2026-11-30T13:42:04.8724197Z + @betteroffice/docx-react 0.5.1
+2026-11-30T13:42:04.8724419Z + @betteroffice/fonts 0.4.0
+2026-11-30T13:42:04.8724750Z + @betteroffice/fonts-cjk 0.4.0
+2026-11-30T13:42:04.8724974Z + @betteroffice/pptx 0.5.1
+2026-11-30T13:42:04.8725193Z + @betteroffice/pptx-i18n 0.5.1
+2026-11-30T13:42:04.8725431Z + @betteroffice/pptx-react 0.5.1
+2026-11-30T13:42:04.8725647Z + @betteroffice/xlsx 0.5.1
+2026-11-30T13:42:04.8725881Z + @betteroffice/xlsx-i18n 0.5.1
+2026-11-30T13:42:04.8726110Z + @betteroffice/xlsx-react 0.5.1
+2026-11-30T13:42:04.8726325Z + @fontsource/inter 5.3.0
+2026-11-30T13:42:04.8726570Z + @fontsource/space-grotesk 5.3.0
+2026-11-30T13:42:04.8726823Z + @tauri-apps/api 2.12.4
+2026-11-30T13:42:04.8727074Z + @tauri-apps/plugin-clipboard-manager 2.3.2
+2026-11-30T13:42:04.8727324Z + @xmldom/xmldom 0.9.12
+2026-11-30T13:42:04.8727500Z + buffer 6.0.3
+2026-11-30T13:42:04.8727650Z + events 3.3.0
+2026-11-30T13:42:04.8727800Z + fflate 0.8.3
+2026-11-30T13:42:04.8727950Z + i18next 26.5.3
+2026-11-30T13:42:04.8728169Z + lucide-react 0.468.0
+2026-11-30T13:42:04.8728352Z + mathjax-full 3.2.2
+2026-11-30T13:42:04.8729539Z + mdast-util-from-markdown 2.1.0
+2026-11-30T13:42:04.8729761Z + mdast-util-gfm 3.1.0
+2026-11-30T13:42:04.8729940Z + mdb-reader 3.2.0
+2026-11-30T13:42:04.8730138Z + micromark-extension-gfm 3.0.0
+2026-11-30T13:42:04.8730355Z + process 0.11.10
+2026-11-30T13:42:04.8730516Z + react 19.3.1
+2026-11-30T13:42:04.8730681Z + react-dom 19.3.1
+2026-11-30T13:42:04.8730856Z + react-i18next 17.1.0
+2026-11-30T13:42:04.8731057Z + react-markdown 10.1.0
+2026-11-30T13:42:04.8733364Z + remark-gfm 4.0.1
+2026-11-30T13:42:04.8733656Z + sql.js 1.14.2
+2026-11-30T13:42:04.8733850Z + stream-browserify 3.0.0
+2026-11-30T13:42:04.8733975Z 
+2026-11-30T13:42:04.8734048Z devDependencies:
+2026-11-30T13:42:04.8734230Z + @tauri-apps/cli 2.12.3
+2026-11-30T13:42:04.8734415Z + @types/node 22.20.5
+2026-11-30T13:42:04.8734602Z + @types/react 19.3.0
+2026-11-30T13:42:04.8734791Z + @types/react-dom 19.3.0
+2026-11-30T13:42:04.8734994Z + @types/sql.js 1.4.11
+2026-11-30T13:42:04.8735173Z + playwright 1.62.1
+2026-11-30T13:42:04.8735344Z + prettier 3.6.2
+2026-11-30T13:42:04.8735510Z + typescript 5.9.3
+2026-11-30T13:42:04.8735669Z + vite 7.3.7
+2026-11-30T13:42:04.8735826Z + vitest 3.2.7
+2026-11-30T13:42:04.8735922Z 
+2026-11-30T13:42:04.8860045Z Done in 4.6s using pnpm v11.25.0
+2026-11-30T13:42:05.0392001Z ##[group]Run node --test scripts/windows-c3-writer-copy-policy-20261130.test.mjs qa/windows-writer-copy-practice-20261130/oracle.test.mjs
+2026-11-30T13:42:05.0392574Z [36;1mnode --test scripts/windows-c3-writer-copy-policy-20261130.test.mjs qa/windows-writer-copy-practice-20261130/oracle.test.mjs[0m
+2026-11-30T13:42:05.0437925Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-30T13:42:05.0438106Z env:
+2026-11-30T13:42:05.0439412Z   GH_TOKEN: ***
+2026-11-30T13:42:05.0439525Z   COMBINATION_JOB_START_MS: 1796046102392
+2026-11-30T13:42:05.0439707Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T13:42:05.0439948Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-11-30T13:42:05.0440191Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T13:42:05.0440399Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T13:42:05.0440617Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T13:42:05.0440826Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-11-30T13:42:05.0440990Z ##[endgroup]
+2026-11-30T13:42:05.3115859Z TAP version 13
+2026-11-30T13:42:05.4661388Z # Subtest: actual retained source is fixed synthetic20paragraph fixture without inline controls
+2026-11-30T13:42:05.4665029Z ok 1 - actual retained source is fixed synthetic20paragraph fixture without inline controls
+2026-11-30T13:42:05.4666143Z   ---
+2026-11-30T13:42:05.4666392Z   duration_ms: 1.7234
+2026-11-30T13:42:05.4666692Z   type: 'test'
+2026-11-30T13:42:05.4667022Z   ...
+2026-11-30T13:42:05.4669054Z # Subtest: whole-document end-paste exact paragraph joins derive39/77/153 without page-count oracle
+2026-11-30T13:42:05.4670287Z ok 2 - whole-document end-paste exact paragraph joins derive39/77/153 without page-count oracle
+2026-11-30T13:42:05.4670781Z   ---
+2026-11-30T13:42:05.4671039Z   duration_ms: 0.306
+2026-11-30T13:42:05.4671326Z   type: 'test'
+2026-11-30T13:42:05.4671571Z   ...
+2026-11-30T13:42:05.4672121Z # Subtest: same count with lost text/reordered paragraphs and extraEnter/inline control are all rejected
+2026-11-30T13:42:05.4674117Z ok 3 - same count with lost text/reordered paragraphs and extraEnter/inline control are all rejected
+2026-11-30T13:42:05.4674619Z   ---
+2026-11-30T13:42:05.4674895Z   duration_ms: 45.2053
+2026-11-30T13:42:05.4675212Z   type: 'test'
+2026-11-30T13:42:05.4675462Z   ...
+2026-11-30T13:42:05.4676170Z # Subtest: case remains disabled before native process or field operation
+2026-11-30T13:42:05.4676766Z ok 4 - case remains disabled before native process or field operation
+2026-11-30T13:42:05.4677041Z   ---
+2026-11-30T13:42:05.4677523Z   duration_ms: 0.6726
+2026-11-30T13:42:05.4677690Z   type: 'test'
+2026-11-30T13:42:05.4677807Z   ...
+2026-11-30T13:42:05.4764716Z # Subtest: copy consumer accepts only exact C3/actual package/scope/explicit fresh allocation
+2026-11-30T13:42:05.4765388Z ok 5 - copy consumer accepts only exact C3/actual package/scope/explicit fresh allocation
+2026-11-30T13:42:05.4765663Z   ---
+2026-11-30T13:42:05.4765814Z   duration_ms: 46.2813
+2026-11-30T13:42:05.4765936Z   type: 'test'
+2026-11-30T13:42:05.4766034Z   ...
+2026-11-30T13:42:05.4766228Z # Subtest: only own selected successful C3 Windows producer can be consumed
+2026-11-30T13:42:05.4766612Z ok 6 - only own selected successful C3 Windows producer can be consumed
+2026-11-30T13:42:05.4766883Z   ---
+2026-11-30T13:42:05.4766991Z   duration_ms: 0.5867
+2026-11-30T13:42:05.4767145Z   type: 'test'
+2026-11-30T13:42:05.4767290Z   ...
+2026-11-30T13:42:05.4767723Z # Subtest: copy known text line-endings are permitted but all raw or invalidUTF8 inputs remain exact
+2026-11-30T13:42:05.4768505Z ok 7 - copy known text line-endings are permitted but all raw or invalidUTF8 inputs remain exact
+2026-11-30T13:42:05.4768909Z   ---
+2026-11-30T13:42:05.4769074Z   duration_ms: 0.5968
+2026-11-30T13:42:05.4769263Z   type: 'test'
+2026-11-30T13:42:05.4771272Z   ...
+2026-11-30T13:42:05.4771670Z # Subtest: disabled workflow is outside active workflows and one manifest-onpush only
+2026-11-30T13:42:05.4772194Z ok 8 - disabled workflow is outside active workflows and one manifest-onpush only
+2026-11-30T13:42:05.4772516Z   ---
+2026-11-30T13:42:05.4772673Z   duration_ms: 0.288
+2026-11-30T13:42:05.4772843Z   type: 'test'
+2026-11-30T13:42:05.4772985Z   ...
+2026-11-30T13:42:05.4773115Z 1..8
+2026-11-30T13:42:05.4773254Z # tests 8
+2026-11-30T13:42:05.4773389Z # suites 0
+2026-11-30T13:42:05.4773534Z # pass 8
+2026-11-30T13:42:05.4773679Z # fail 0
+2026-11-30T13:42:05.4773824Z # cancelled 0
+2026-11-30T13:42:05.4773975Z # skipped 0
+2026-11-30T13:42:05.4774117Z # todo 0
+2026-11-30T13:42:05.4774287Z # duration_ms 203.1532
+2026-11-30T13:42:05.5557171Z ##[group]Run node scripts/windows-c3-writer-copy-native-20261130.mjs .github/windows-c3-writer-copy-practice-20261130.json .local/windows-c3-writer-copy-practice
+2026-11-30T13:42:05.5557826Z [36;1mnode scripts/windows-c3-writer-copy-native-20261130.mjs .github/windows-c3-writer-copy-practice-20261130.json .local/windows-c3-writer-copy-practice[0m
+2026-11-30T13:42:05.5600770Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-30T13:42:05.5600949Z env:
+2026-11-30T13:42:05.5602296Z   GH_TOKEN: ***
+2026-11-30T13:42:05.5602476Z   COMBINATION_JOB_START_MS: 1796046102392
+2026-11-30T13:42:05.5602692Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T13:42:05.5603065Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-11-30T13:42:05.5603319Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T13:42:05.5603533Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T13:42:05.5603773Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T13:42:05.5603981Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-11-30T13:42:05.5604148Z ##[endgroup]
+2026-11-30T13:42:25.1501605Z {"member": "nsis/Open Office Studio_2026.48.2_x64-setup.exe", "bytes": 385073479}
+2026-11-30T13:43:42.4531802Z {"status":"failed","error":"page.waitForFunction: Timeout 10000ms exceeded.\n    at Object.saveViaQualifiedUiAndReadOnce (D:\\a\\open-office-studio\\open-office-studio\\qa\\windows-writer-copy-practice-20261130\\consumer-case.mjs:7:65)\n    at save (D:\\a\\open-office-studio\\open-office-studio\\qa\\windows-writer-copy-practice-20261130\\case.mjs:9:75)\n    at runWriterCopyPractice (D:\\a\\open-office-studio\\open-office-studio\\qa\\windows-writer-copy-practice-20261130\\case.mjs:12:363)\n    at async testCombination (D:\\a\\open-office-studio\\open-office-studio\\qa\\windows-writer-copy-practice-20261130\\consumer-case.mjs:10:13)\n    at async file:///D:/a/open-office-studio/open-office-studio/scripts/windows-c3-writer-copy-native-20261130.mjs:240:16","cleanup":{"startedAt":1796046219371,"ownedAppsClosed":true,"policyRestored":true,"uninstallerExited":true,"finishedAt":1796046222451,"maxBudgetMs":60000,"localComputerUseOrRecordingStarted":false,"limit":"Uninstaller exit is recorded; no separate remaining-file inventory is claimed."}}
+2026-11-30T13:43:42.5299657Z ##[error]Process completed with exit code 1.
+2026-11-30T13:43:42.5426584Z ##[group]Run actions/upload-artifact@v4
+2026-11-30T13:43:42.5426768Z with:
+2026-11-30T13:43:42.5426961Z   name: windows-c3-writer-copy-practice-dfe8ff0dc1e6f040faa426fe42db4004bfa8d738
+2026-11-30T13:43:42.5427605Z   path: .local/windows-c3-writer-copy-practice/*.json
+.local/windows-c3-writer-copy-practice/*.png
+.local/windows-c3-writer-copy-practice/*.docx
+.local/windows-c3-writer-copy-practice/*.log
+.github/windows-c3-writer-copy-practice-20261130.json
+
+2026-11-30T13:43:42.5428151Z   include-hidden-files: true
+2026-11-30T13:43:42.5428286Z   if-no-files-found: warn
+2026-11-30T13:43:42.5428410Z   compression-level: 6
+2026-11-30T13:43:42.5428518Z   overwrite: false
+2026-11-30T13:43:42.5428617Z env:
+2026-11-30T13:43:42.5429918Z   GH_TOKEN: ***
+2026-11-30T13:43:42.5430029Z   COMBINATION_JOB_START_MS: 1796046102392
+2026-11-30T13:43:42.5430211Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T13:43:42.5430472Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-11-30T13:43:42.5430705Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T13:43:42.5430913Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T13:43:42.5431119Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T13:43:42.5431330Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-11-30T13:43:42.5431498Z ##[endgroup]
+2026-11-30T13:43:42.6595779Z (node:3644) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T13:43:42.6596212Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T13:43:42.6663806Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-11-30T13:43:42.6665533Z The least common ancestor is D:\a\open-office-studio\open-office-studio. This will be the root directory of the artifact
+2026-11-30T13:43:42.6666043Z With the provided path, there will be 12 files uploaded
+2026-11-30T13:43:42.6668451Z Artifact name is valid!
+2026-11-30T13:43:42.6669492Z Root directory input is valid!
+2026-11-30T13:43:42.9210463Z Beginning upload of artifact content to blob storage
+2026-11-30T13:43:42.9605342Z (node:3644) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-30T13:43:43.3774357Z Uploaded bytes 752728
+2026-11-30T13:43:43.4268191Z Finished uploading artifact content to blob storage!
+2026-11-30T13:43:43.4268990Z SHA256 digest of uploaded artifact zip is fe3284260f83cc0b4e67673d77b0d711f359282750bafa8d8583a52f712a539b
+2026-11-30T13:43:43.4270467Z Finalizing artifact upload
+2026-11-30T13:43:43.7962566Z Artifact windows-c3-writer-copy-practice-dfe8ff0dc1e6f040faa426fe42db4004bfa8d738.zip successfully finalized. Artifact ID 15385325074
+2026-11-30T13:43:43.7963349Z Artifact windows-c3-writer-copy-practice-dfe8ff0dc1e6f040faa426fe42db4004bfa8d738 has been successfully uploaded! Final size is 752728 bytes. Artifact ID is 15385325074
+2026-11-30T13:43:43.7971909Z Artifact download URL: https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/46430958049/artifacts/15385325074
+2026-11-30T13:43:43.8214614Z Post job cleanup.
+2026-11-30T13:43:43.9275262Z Pruning is unnecessary.
+2026-11-30T13:43:43.9478085Z Post job cleanup.
+2026-11-30T13:43:44.0447791Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-11-30T13:43:44.0675686Z git version 2.56.1.windows.1
+2026-11-30T13:43:44.0717611Z Temporarily overriding HOME='D:\a\_temp\6622e607-befd-4598-a0c6-f3a9f18d5c26' before making global git config changes
+2026-11-30T13:43:44.0718309Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T13:43:44.0723850Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\open-office-studio\open-office-studio
+2026-11-30T13:43:44.0961788Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T13:43:44.1191449Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-11-30T13:43:44.4857855Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T13:43:44.5065944Z http.https://github.com/.extraheader
+2026-11-30T13:43:44.5091388Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-11-30T13:43:44.5321517Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-11-30T13:43:44.8800602Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T13:43:44.9031004Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-11-30T13:43:45.2993781Z Cleaning up orphan processes
+2026-11-30T13:43:45.3294613Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, actions/upload-artifact@v4, pnpm/action-setup@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
