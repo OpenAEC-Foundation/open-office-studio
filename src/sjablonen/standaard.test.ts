@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { strFromU8, unzipSync, zipSync } from "fflate";
+import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
 import { isSjabloon } from "./pakket";
 import { leesStandaard, nieuwMetStandaard, sjabloonKopie, standaardUitData } from "./standaard";
 import { beginToestand, tabbladReducer } from "../tabbladen";
@@ -69,5 +69,17 @@ describe("local default template copies (#27)", () => {
   it("rejects unsupported macro payloads without changing source", () => {
     const parts = unzipSync(fixture("docx")); parts["word/vbaProject.bin"] = new Uint8Array([1]);
     const source = zipSync(parts), hash = sha(source); expect(() => sjabloonKopie(source, "docx")).toThrow(); expect(sha(source)).toBe(hash);
+  });
+  it.each([
+    ["word/document.xml", '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'],
+    ["word/document.xml", '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"/>'],
+    ["[Content_Types].xml", '<Types><Override></Types>'],
+    ["[Content_Types].xml", '<Types xmlns="urn:wrong"/>'],
+  ])("reports damaged main XML or content types as invalid before opening: %s", (path, xml) => {
+    const parts = unzipSync(fixture("docx")); parts[path] = strToU8(xml);
+    const bytes = zipSync(parts), before = sha(bytes);
+    expect(() => sjabloonKopie(bytes, "docx")).toThrow();
+    expect(standaardUitData("docx", meta("docx"), { id: "docx:test", soort: "docx", bytes }).status).toBe("invalid");
+    expect(sha(bytes)).toBe(before);
   });
 });
