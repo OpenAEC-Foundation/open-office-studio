@@ -15,7 +15,7 @@ from export_contract import definition, exports, require, validate_archive, vali
 
 HERE = Path(__file__).resolve().parent
 FILES = ('windows_import.py','run-lib.ps1','export_contract.py','revenge-export-contract.json',
-         'windows_config.h','windows-build-proposal.json','README.md')
+         'windows_config.h','windows-build-proposal.json','README.md','named-def-strategy.md')
 DLL_SHA = '1dde32bfcba3223295a71e337b86d649dfd2fb30e7a917cbb400e8314e973b83'
 LIB_SHA = 'fde148a275981855689c45f932dda56b10dc9289a0290826a0fb93478da34929'
 LINK_SHA = 'a364af801a8539e4324d9489313dbf001d959128451fc99a27b24676bbac058f'

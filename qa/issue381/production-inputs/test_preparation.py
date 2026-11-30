@@ -11,6 +11,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import export_contract as contract
+import descriptor_debug_proposal as debug_proposal
 import mac_restore
 import windows_import
 
@@ -36,12 +37,19 @@ class WindowsContract(unittest.TestCase):
         self.assertEqual(sum(x['kind']=='data' for x in table['exports']),7)
         self.assertEqual([x['ordinal'] for x in table['exports']],list(range(1,191)))
 
-    def test_data_and_original_ordinals_in_definition_in_memory_only(self):
+    def test_named_only_definition_preserves_provenance_in_memory_only(self):
+        original=copy.deepcopy(self.expected)
         definition = contract.definition(self.expected)
         self.assertEqual(sum(line.endswith(' DATA') for line in definition.splitlines()),7)
         self.assertNotIn('NONAME',definition)
-        for entry in self.expected['exports']:
-            self.assertIn('"'+entry['name']+'" @'+str(entry['ordinal']),definition)
+        lines=definition.splitlines()[2:]
+        self.assertEqual(len(lines),190)
+        for line,entry in zip(lines,self.expected['exports']):
+            fields=line.split()
+            self.assertEqual(fields,[entry['name']]+(['DATA'] if entry['kind']=='data' else []))
+            self.assertNotIn('"',line)
+            self.assertFalse(any(field.startswith('@') for field in fields))
+        self.assertEqual(self.expected,original)  # All original ordinals/RVAs unchanged.
 
     def test_machine_and_truncation_in_actual_pe(self):
         pe = struct.unpack_from('<I',self.dll,0x3c)[0]
@@ -142,6 +150,53 @@ class WindowsEnvironment(unittest.TestCase):
     def test_nonexistent_system_directory_rejected(self):
         with patch.object(Path,'is_dir',return_value=False),self.assertRaises(ValueError):
             windows_import.tool_environment({'SYSTEMROOT':r'C:\Missing'},r'C:\Tools')
+
+
+class DebugProposal(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        archive=REPO/'docs/tests/issue381-20261130/windows-import-coff-failure-9f0aaf30/retained-local-coff-failure.zip'
+        assert hashlib.sha256(archive.read_bytes()).hexdigest()=='36ec99162ccbf3cad06ff2115fc5609bf18f74b7189cfe49b0a0008f9790968e'
+        with zipfile.ZipFile(archive) as z:
+            cls.library=z.read('derived/revenge.lib')
+        assert hashlib.sha256(cls.library).hexdigest()=='cb5e37d7e95b696a3fd65e2873071425d036b0c29a430fd47ceaefe9a1530f7c'
+        cls.descriptors=debug_proposal.describe_descriptors(cls.library)
+
+    def test_actual_metadata_proposal_does_not_admit_old_library(self):
+        result=debug_proposal.check_proposed_envelope(self.descriptors)
+        self.assertFalse(result['activeValidatorChanged'])
+        self.assertEqual(result['status'],'PROPOSED_METADATA_ENVELOPE_ONLY_NOT_LIBRARY_ADMISSION')
+        expected=json.loads((HERE/'revenge-export-contract.json').read_bytes())
+        with self.assertRaisesRegex(ValueError,'Unexpected implementation section'):
+            contract.validate_archive(self.library,expected)
+        policy=json.loads((HERE/'descriptor-debug.disabled.json').read_bytes())
+        self.assertFalse(policy['enabled'])
+
+    def test_wrong_debug_bytes_flags_relocs_lines_or_count_fail(self):
+        for key,value in [('bytes',66),('flags',0x62100040),('sha256','0'*64),
+                          ('relocationPointer',4),('relocations',1),('linePointer',4),('lines',1)]:
+            data=copy.deepcopy(self.descriptors)
+            debug=next(s for s in data[0]['sections'] if s['name']=='.debug$S');debug[key]=value
+            with self.subTest(key=key),self.assertRaises(ValueError):
+                debug_proposal.check_proposed_envelope(data)
+        with self.assertRaises(ValueError):debug_proposal.check_proposed_envelope(self.descriptors[:2])
+
+    def test_symbol_relocation_and_raw_overlap_edges_fail(self):
+        for kind in ['external','static','undefined-debug','extra-public','relocation','overlap']:
+            data=copy.deepcopy(self.descriptors);debug=data[0]['sections'][0]
+            if kind=='external':
+                next(s for s in data[0]['symbols'] if s['storageClass']==2 and s['section']>0)['section']=debug['index']
+            elif kind=='static':
+                next(s for s in data[0]['symbols'] if s['storageClass']==3)['section']=debug['index']
+            elif kind=='undefined-debug':
+                data[0]['symbols'].append({'name':'.debug$S','section':0,'storageClass':104})
+            elif kind=='extra-public':
+                data[0]['symbols'].append({'name':'unknown','section':0,'storageClass':2})
+            elif kind=='relocation':data[0]['sections'][1]['referencedSections']=[debug['index']]
+            else:
+                data[0]['sections'][1].update(rawStart=debug['rawStart']+1,rawEnd=debug['rawEnd'])
+            with self.subTest(kind=kind),self.assertRaises(ValueError):
+                debug_proposal.check_proposed_envelope(data)
 
 
 class MacPolicy(unittest.TestCase):

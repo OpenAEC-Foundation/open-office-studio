@@ -1,5 +1,7 @@
 # #381 — disabled productie-inputrecipes ter review
 
+Historische basis:aa493/287. De echte poging34403681 is FAIL en wordt niet hergebruikt. Het daaropvolgende **nog niet uitgevoerde** named-only DEF-voorstel staat in [named-def-strategy.md](named-def-strategy.md); dat vervangt uitsluitend de eerder beschreven quote-/ordinalrendering. De checks op287 blijven als oorspronkelijk receipt ongewijzigd; nieuwe voorbereiding heeft een apart receipt. De actieve COFF-policy is nog niet uitgebreid voor .debug$S.
+
 Uitsluitend voorbereiding op opdracht9635. Geen compile/link/LIB, cachetransfer, nieuwe host, signing, app, runtimepin, main of publicatie vrijgegeven/uitgevoerd. Beide `*.disabled.json` hebben enabledfalse en null nonce/epochs/frozenSource; beide entrypoints stoppen daarmee vóór output/subprocess. De workflow staat **buiten .github/workflows** en heeft bovendien `jobs.restore-metadata.if:false`. Niets registreert/start automatisch CI. Linux40c/e9f… en de overige bestaande proofs blijven ongewijzigd. De drie niet-pilotarchitecturen blijven OPEN.
 
 ## Windows: afgeleide importlibrary, geen nieuwe revenge.dll

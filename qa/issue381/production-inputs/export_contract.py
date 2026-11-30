@@ -78,9 +78,10 @@ def definition(table):
     require(all(x['name'] and all(33 <= ord(c) <= 126 and c not in '";=\\' for c in x['name'])
                 and type(x['ordinal']) is int and 1 <= x['ordinal'] <= 65535
                 and x['kind'] in {'code','data'} for x in records), 'Unsafe export definition')
-    # Named imports remain named. No NONAME, aliases, undecoration or ordinal-only imports.
+    # Provenance ordinals/RVAs stay in the unchanged source table, not in this
+    # derived named-only DEF. No quote bytes, @ordinal fields, aliases or NONAME.
     return 'LIBRARY revenge.dll\nEXPORTS\n'+''.join(
-        f'  "{x["name"]}" @{x["ordinal"]}'+(' DATA' if x['kind'] == 'data' else '')+'\n'
+        f'  {x["name"]}'+(' DATA' if x['kind'] == 'data' else '')+'\n'
         for x in table['exports'])
 
 
