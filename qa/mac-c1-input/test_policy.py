@@ -4,12 +4,14 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
+import time
 import unittest
 from policy import plan, SOURCE, TREE, PACKAGE_SHA, MARKER
 
 
 def node(index, role, parent=None, **extra):
-    return dict(index=index, role=role, parent=parent, title="", description="", identifier="",
+    return dict(index=index, role=role, parent=parent, discriminatorsComplete=True, title="", description="", identifier="",
                 subrole="", enabled=True, hidden=False, secure=False, **extra)
 
 
@@ -23,7 +25,7 @@ def fixture(context="writer", action="option-backspace"):
     nodes = [node(0, "AXWindow"), node(1, "AXTextArea", 0)]
     nodes[1]["description"] = label
     observation = dict(pid=123, birth=900.5, frontmostPid=123, active=True, trusted=True,
-                       posting=True, capture=True, bundleIdentifier="org.openaec.office-studio",
+                       posting=True, capture=True, unsafeModifiers=[], bundleIdentifier="org.openaec.office-studio",
                        version="2026.48.2", executable="/owned/exe", executableSha256="a"*64,
                        ownRootVerified=True, documentOwned=True, at=999.5, onscreen=True,
                        screen=dict(x=0, y=0, width=1024, height=768), window=window,
@@ -91,6 +93,10 @@ class Guards(unittest.TestCase):
         for key in ["active","trusted","posting","capture"]:
             r,o=fixture();o[key]=False;self.rejects(r,o)
 
+    def test_preexisting_fn_or_other_physical_modifier(self):
+        for value in [["fn"],["option"],["command"],None]:
+            r,o=fixture();o["unsafeModifiers"]=value;self.rejects(r,o)
+
     def test_foreign_bundle_or_wrong_version(self):
         for key,value in [("bundleIdentifier","other"),("version","2026.48.101"),("executable","/foreign")]:
             r,o=fixture();o[key]=value;self.rejects(r,o)
@@ -111,6 +117,10 @@ class Guards(unittest.TestCase):
     def test_tree_truncation_and_missing_focus(self):
         r,o=fixture();o["treeComplete"]=False;self.rejects(r,o)
         r,o=fixture();o["focus"]=None;self.rejects(r,o)
+
+    def test_unreadable_modal_discriminator_never_means_no_modal(self):
+        for key,value in [("role",""),("role","  "),("discriminatorsComplete",False)]:
+            r,o=fixture();o["nodes"][0][key]=value;self.rejects(r,o)
 
     def test_ancestry_cycle_and_foreign_root(self):
         r,o=fixture();o["nodes"][1]["parent"]=1;self.rejects(r,o)
@@ -184,6 +194,14 @@ class Guards(unittest.TestCase):
         r,o=fixture();r["approved"]=False
         p=subprocess.run([sys.executable,str(Path(__file__).with_name("policy.py"))],input=json.dumps(dict(request=r,observation=o)).encode(),capture_output=True)
         self.assertEqual(p.returncode,3);self.assertFalse(json.loads(p.stdout)["allowed"])
+
+    def test_actual_planner_accepts_regular_file_stdin(self):
+        r,o=fixture();now=time.time();r.update(issued=now-1,expires=now+60)
+        o["at"]=now;r["proof"]["at"]=now
+        with tempfile.TemporaryFile() as f:
+            f.write(json.dumps(dict(request=r,observation=o)).encode());f.seek(0)
+            p=subprocess.run([sys.executable,"-I","-S",str(Path(__file__).with_name("policy.py"))],stdin=f,capture_output=True,timeout=5)
+        self.assertEqual(p.returncode,0);self.assertTrue(json.loads(p.stdout)["allowed"])
 
 
 if __name__ == "__main__": unittest.main()

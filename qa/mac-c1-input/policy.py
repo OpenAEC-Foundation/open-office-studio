@@ -73,6 +73,7 @@ def plan(request, observation, now=None):
     need(observation.get("pid") == request.get("pid") == observation.get("frontmostPid") and type(request.get("pid")) is int and request["pid"] > 0, "Wrong/frontmost PID")
     need(finite(request.get("birth")) and observation.get("birth") == request["birth"], "PID birth changed")
     need(all(observation.get(k) is True for k in ("active", "trusted", "posting", "capture")), "Native capability/activation unavailable")
+    need(observation.get("unsafeModifiers") == [], "Preexisting physical modifier (including Fn)")
     need(observation.get("bundleIdentifier") == "org.openaec.office-studio" and observation.get("version") == "2026.48.2", "Wrong bundle identity/version")
     need(observation.get("executable") == request.get("executable") and observation.get("executableSha256") == request["executableSha256"], "Executable changed")
     need(observation.get("ownRootVerified") is True, "Executable/proof outside own nonce root")
@@ -84,7 +85,7 @@ def plan(request, observation, now=None):
     nodes = observation.get("nodes")
     need(isinstance(nodes, list) and 0 < len(nodes) <= 12000, "Bad tree size")
     for i, n in enumerate(nodes):
-        need(isinstance(n, dict) and n.get("index") == i and isinstance(n.get("role"), str), "Bad tree node")
+        need(isinstance(n, dict) and n.get("index") == i and isinstance(n.get("role"), str) and bool(n["role"].strip()) and n.get("discriminatorsComplete") is True, "Unreadable/incomplete tree discriminator")
         ancestors(nodes, i)
     focus = observation.get("focus")
     need(type(focus) is int and 0 <= focus < len(nodes), "Missing actual focus")

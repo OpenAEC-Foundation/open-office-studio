@@ -1,0 +1,121 @@
+{
+  "kind": "INDEPENDENT C1 INPUT MODULE STATIC/PURE-PLANNER REVIEW; INITIAL FINDINGS",
+  "recordedAtUTC": "2026-11-30T10:19:18.122213+00:00",
+  "reviewer": "/root/independent_save_observer_review",
+  "candidateCommit": "a7d310fc1c18990a33033e5826e001ed3ea31bf3",
+  "candidateTree": "ede7215d23af49c96fe6bc7ffce0faaab11ae097",
+  "baseC1": {
+    "source": "7d34e682694dd5c9f4afaf525abd1627863e9883",
+    "tree": "5a2a8a1008183a8c88ad7f7fcdbfba9fd211f064",
+    "version": "2026.48.2"
+  },
+  "canonicalGitFileBindings": {
+    "qa/mac-c1-input/.gitattributes": {
+      "bytes": 107,
+      "sha256": "17e85d8b424e6ad6b149785ccbac1394f46f3cc4ca3ea61771220d2bf52d5aef"
+    },
+    "qa/mac-c1-input/NativeInput.swift": {
+      "bytes": 21284,
+      "sha256": "3e8bebd4e52280faa138fc935b59fccce7d0a7a7686a0e8348ec6253569ae567"
+    },
+    "qa/mac-c1-input/author-checks.json": {
+      "bytes": 870,
+      "sha256": "cd36b2d36f05b8c43221041cad42a827b182699061cf40d30f9bb1f45368ee05"
+    },
+    "qa/mac-c1-input/author-tests.log": {
+      "bytes": 3293,
+      "sha256": "096c404ed5d52a8ea562a9f5e2f6c2d715a2263a0256bebf47eaeca38ccbbe56"
+    },
+    "qa/mac-c1-input/manifest.json": {
+      "bytes": 3761,
+      "sha256": "20b1de0cc021f323337c40a47c6b5af62b060699226b559f097e833e2a7fb3f5"
+    },
+    "qa/mac-c1-input/policy.py": {
+      "bytes": 9502,
+      "sha256": "2094a19e7a05fb6c11608ce6ad1a0f89cfb6f4ae9cc8a5b0f62362cc56522ac5"
+    },
+    "qa/mac-c1-input/request.disabled.json": {
+      "bytes": 767,
+      "sha256": "6a60a07466dbb4bcd834581e9b1a05041688af14d9ff6b77c374dd3e58de0819"
+    },
+    "qa/mac-c1-input/test_policy.py": {
+      "bytes": 9838,
+      "sha256": "17124dfb56b40dfa11904a714e2b35d35379d7182d05b0850104b9696804af87"
+    }
+  },
+  "verdict": "CHANGES_REQUIRED; NO SWIFT/NATIVE OR EXECUTION PASS",
+  "blockingFindings": [
+    {
+      "id": "planner-stdin-deadline",
+      "priority": 2,
+      "file": "qa/mac-c1-input/NativeInput.swift",
+      "line": 177,
+      "detail": "Synchronous pipe write up to8MiB occurs before the five-second child wait. If child does not consume stdin, write can block before timeout and defer cleanup. Use own bounded create-new file stdin or a demonstrably bounded asynchronous transfer."
+    },
+    {
+      "id": "stale-target-modal",
+      "priority": 2,
+      "file": "qa/mac-c1-input/NativeInput.swift",
+      "line": 235,
+      "detail": "Feedback hit test is performed only before mouse move/sleep. Immediate pre-down stillOwned(false) checks no current target hit/frame/modal ancestry. A relocated/dismissed target or new unknown modal can leave old coordinates hitting a different control, potentially Send. Revalidate exact target/frame/modal/focus ancestry immediately before every click-down; keyboard downs must reject newly appeared unknown modals even if old focus/window remain."
+    },
+    {
+      "id": "unclassified-ax-node",
+      "priority": 2,
+      "file": "qa/mac-c1-input/NativeInput.swift",
+      "line": 43,
+      "detail": "AX attribute failures are collapsed into nil/empty strings; treeComplete tracks children/depth only. Python accepts role=\"\" so a node with unreadable modal discriminators can be treated as ordinary while topology remains complete. Require nonempty role and fail closed on actual transport failures for relevant role/subrole/modal/identifier discriminators, distinguishing unsupported/noValue.",
+      "pureCounterexample": {
+        "input": "Synthetic writer snapshot plus parent0 node role empty; treeComplete=true",
+        "actualPlan": {
+          "kind": "key",
+          "targetIndex": 1,
+          "code": 51,
+          "modifiers": [
+            58
+          ]
+        },
+        "meaning": "Planner accepts an unclassified node; not a reproduced native modal failure"
+      }
+    },
+    {
+      "id": "held-fn",
+      "priority": 2,
+      "file": "qa/mac-c1-input/NativeInput.swift",
+      "line": 211,
+      "detail": "Unsafe held-modifier set excludes maskSecondaryFn. A plainBackspace/Option/lineEnd experiment should reject existingFn and recheck unsafe physical modifiers before downs while allowing only its own held modifiers. No OS event outcome is claimed from this source finding."
+    }
+  ],
+  "checks": {
+    "purePlannerTests": 33,
+    "result": "PASS",
+    "stderrSha256": "2a68b39d26f210db0e0cd46bccb521f59eafa9aee6c927c2695a500d89602080",
+    "swiftCompile": "NOT_RUN_WINDOWS_HOST",
+    "manualReview": [
+      "owned source/package-interface/executable/PID/birth/root/window/frontmost checks",
+      "Writer Document input vs Slide text and explicit Outline exclusion",
+      "Feedback sole known dialog/Title/Cancel ancestry and no Send/Enter/save/Undo route",
+      "bounded HID mouse/key events and own release paths",
+      "original OCR proof ownership/time/geometry and focused proxy distinction",
+      "pure child planner launch/I/O/cleanup and fresh pre-down checks"
+    ]
+  },
+  "interfaceLimits": [
+    "Whole-package/source/signature consumer and native workflow absent; packageGatesVerified/policySHA require future independently frozen consumer",
+    "documentOwned currently confirms requested own path/name exists; future consumer must also bind actual opened document/proof, not infer that from file existence",
+    "Slide text label is SDK-source expectation only; no exactC1 native AX observation",
+    "Canvas input proxy is not visibility proof; original body capture/OCR/click remains a future consumer obligation",
+    "Static Swift inspection is not compilation/API/cast correctness or native capability/focus/keyboard success"
+  ],
+  "executed": {
+    "appBuild": false,
+    "host": false,
+    "nativeInput": false,
+    "GUIorAX": false,
+    "networkOrAPI": false,
+    "securityGrant": false,
+    "mainOrReleaseWrite": false
+  },
+  "authorFilesModified": false,
+  "reviewerWrites": "Only own .local/independent-c1-input-review scratch/receipts"
+}

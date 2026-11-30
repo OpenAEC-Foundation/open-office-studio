@@ -7,12 +7,14 @@
     "version": "2026.48.2"
   },
   "files": {
-    "policy.py": "2094a19e7a05fb6c11608ce6ad1a0f89cfb6f4ae9cc8a5b0f62362cc56522ac5",
-    "NativeInput.swift": "3e8bebd4e52280faa138fc935b59fccce7d0a7a7686a0e8348ec6253569ae567",
-    "test_policy.py": "17124dfb56b40dfa11904a714e2b35d35379d7182d05b0850104b9696804af87",
+    ".gitattributes": "17e85d8b424e6ad6b149785ccbac1394f46f3cc4ca3ea61771220d2bf52d5aef",
+    "policy.py": "6c86cb139d35c9a8c2e93d3fbd465b574335ddebf69dddb1c51d97c36cfc2835",
+    "NativeInput.swift": "eb96321cd3416c49c06dc448c5010617906889e44f4a7f8285c520b7fe74219b",
+    "test_policy.py": "c66bac19c3e5e73b1f71a7466d7452f8c94b5bfdcbb1ff41d32bd12f0e81af29",
     "request.disabled.json": "6a60a07466dbb4bcd834581e9b1a05041688af14d9ff6b77c374dd3e58de0819",
-    "author-checks.json": "cd36b2d36f05b8c43221041cad42a827b182699061cf40d30f9bb1f45368ee05",
-    "author-tests.log": "096c404ed5d52a8ea562a9f5e2f6c2d715a2263a0256bebf47eaeca38ccbbe56"
+    "author-checks.json": "c4372b1eb1f785ae2fe02939b448cd85c8d04235b90bb7b00f5226fe56ba2c25",
+    "author-tests.log": "0989f0b69101a1b0150d0c0c2153ea835e4e1ccdb823614527d385482a8d533e",
+    "initial-review.json": "910a0122e1d57566b7b96ac23b152d89d19b9aee074bcaca3b85347a41649812"
   },
   "nativeModuleInterface": "C1NativeInput.perform(requestData,policyURL,policySHA). Module has NO main/CLI or automatic app/input operation. New reviewed frozen consumer must supply pinned policySHA, never derive expectedSHA from current file.",
   "gatesNotImplementedByThisDelta": [
@@ -35,7 +37,7 @@
     "No retry or alternative text/Outline/unknown-dialog fallback.",
     "Own pure Python planner process has bounded shutdown; no local GUI/client initialized."
   ],
-  "review": "PENDING_INDEPENDENT_STATIC_REVIEW",
+  "review": "CORRECTIONS_PENDING_INDEPENDENT_RE_REVIEW",
   "authority": {
     "approved": false,
     "allowBuild": false,
@@ -46,5 +48,17 @@
     "allowMain": false,
     "allowPublish": false,
     "allowRetry": false
-  }
+  },
+  "retainedInitialReview": {
+    "commit": "a7d310fc1c18990a33033e5826e001ed3ea31bf3",
+    "verdict": "CHANGES_REQUIRED",
+    "receipt": "initial-review.json",
+    "sha256": "910a0122e1d57566b7b96ac23b152d89d19b9aee074bcaca3b85347a41649812"
+  },
+  "corrections": [
+    "Regular create-new own-root JSON payload file as stdin, not an unbounded pre-timeout pipe write; isolated Python -I -S. Retain own original payload for case evidence/cleanup.",
+    "Fresh complete strict AX modal scan before EVERY mouse/key down, including unchanged-focus cases. Feedback rechecks same original modal, current focus ancestry, exact field/Cancel label+frame+enabled+live hit-test and CG top window/cursor immediately before EACH mouse-down. No fallback.",
+    "Strict role/subrole/modal/identifier read distinguishes supported empty/unsupported/noValue from transport failure; nonempty roles and complete discriminators required in real planner.",
+    "Existing Fn rejected at initial guard and each down; during own compound keys only already-posted own modifiers are permitted. Own up events always posted on abort, without claiming OS delivery/release proof."
+  ]
 }
