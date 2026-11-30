@@ -11,7 +11,7 @@ Fixed inputs:
 - #27 consumer `afb59e8886e2e43c9de7d20b398c71d552c4e426`.
 
 The request remains `executionApproved=false`, `reviewApproved=false`, cache
-unallocated, and admin review/source fields null. Root must independently review
+provider unallocated, and admin review/source fields null. Root must independently review
 the final admin bytes, the actual source and producer manifests, and the exact
 cache provenance. A separate future runtime JSON binds that review, a fresh
 nonce, run/attempt1, actual roots and input hashes. No author flags imply approval.
@@ -50,22 +50,29 @@ Production mode requires complete hash-pinned extra-font and dictionary caches.
 `bouw-spelling-wasm.mjs` would invoke Cargo if its computed source-key cache were
 absent. This proposal **does not grant a cold Cargo build or hide that condition**.
 
-The only resource provider proposed here is a coordinator-approved exact
-`actions/cache/restore` key (no prefix fallback), presently null. It restores
-`.joint-cache/manifest.json` and `.joint-cache/files/`. The manifest schema is
-`joint-c2-prerequisite-cache-v1`, with a complete `files` map of relative paths to
-`{size,sha256}`. Only `.local/lettertypen-cache`, `.local/woordenboeken-cache` and
-`.local/spelling-wasm` are permitted; all three must exist. Symlinks, special
-files, unknown files, changed hashes, missing entries, stale reused target caches
-or absent approved provenance fail. No artifact is downloaded by this authoring.
+The provider is a separate exact, shallow, sparse QA-only Git checkout, presently
+unallocated. Its source/tree, ZIP path/size/hash, embedded metadata digest, external
+manifest path/hash and EOL derivation receipt path/hash must all be bound by root.
+No default key, prefix fallback or artifact search is implemented. The external
+manifest schema is `joint-c2-prerequisite-cache-v1`, with a complete `files` map
+of payload-relative paths to `{size,sha256}`. ZIP members must be exactly those
+payloads plus `CACHE-MANIFEST.json`; the latter is independently hash-bound and
+retained as provenance, never copied into the app. Only
+`.local/lettertypen-cache`, `.local/woordenboeken-cache` and `.local/spelling-wasm`
+are permitted; all three must exist. Symlinks, special files, duplicate/unknown
+members, changed hashes, missing entries, stale reused target caches or absent
+approved provenance fail before any app write. No provider transfer is performed
+by this authoring.
 
 After copying those caches into the freshly checked C2 AppRoot, the actual source
 font/dictionary validators run offline without copying, and `bronHash()` selects
 the spelling cache. The existing WASM header and dependency-license files must
 exist before the builder may start. A CRLF-versus-LF source-hash difference is a
-**blocker unless separately reviewed as an explicit cache derivation**; no folder
-alias or Cargo fallback is implemented. The original cache manifest is pinned
-and retained by allocation; a passed qualification reports actual hashes/tool
+**blocker unless separately reviewed as an explicit cache derivation**. The
+provider must retain the original `663989181ec0cd4b` tree and supply the separate
+`f3518dadbbf2a045` tree with the root-reviewed derivation receipt. The adapter
+performs no derivation, folder alias or Cargo fallback. Original metadata and the
+external payload manifest are pinned and retained by allocation; a passed qualification reports actual hashes/tool
 versions and Chromium `ldd` libraries. That is prerequisite qualification, not a
 claim that a browser, spellchecker or app function has run.
 
@@ -76,7 +83,7 @@ install, app build, live network request, workflow dispatch or app/browser start
 Cache fixtures are deliberately synthetic and confer no real resource acceptance.
 `node --check prerequisites.mjs` validates syntax only. Linux process behavior,
 actual first-step clock/setup timing, apt/Playwright installation, full valid
-cache provenance, Node/pnpm/C2 build, both real consumers and official uploaded
+cache provenance/derivation, Node/pnpm/C2 build, both real consumers and official uploaded
 artifact review all remain pending. No native Windows/Linux/macOS test is claimed.
 
 No main/tag/release writes, product-file edits, shared browser/CUA sessions or

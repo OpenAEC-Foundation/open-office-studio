@@ -6,9 +6,11 @@ import os
 from pathlib import Path
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import time
+import zipfile
 
 BASE = Path(__file__).resolve().parent
 PRODUCER = '89e605584eb9016c8bab2c43f4d99854affb9273'
@@ -37,9 +39,17 @@ def validate_request(r):
     path=Path(r['admin'].get('reviewReceiptPath') or '')
     require(not path.is_absolute() and '..' not in path.parts and path.parts[:2]==('qa','joint-c2'), 'Unsafe/missing admin review receipt')
     require(r['cache'].get('reviewApproved') is True, 'No qualified cache allocation')
-    for field in ['key', 'manifestSha256']:
+    for field in ['manifestSha256']:
         require(bool(r['cache'].get(field)), 'Missing cache '+field)
     require(re.fullmatch('[a-f0-9]{64}', r['cache']['manifestSha256']) is not None, 'Cache manifest digest')
+    provider=r['cache']['provider']
+    for field in ['source','tree']: require(re.fullmatch('[a-f0-9]{40}',provider.get(field) or '') is not None,'Missing provider '+field)
+    for field in ['archiveSha256','embeddedManifestSha256','derivationReceiptSha256']: require(re.fullmatch('[a-f0-9]{64}',provider.get(field) or '') is not None,'Missing provider '+field)
+    for field in ['archivePath','manifestPath','derivationReceiptPath']:
+        p=Path(provider.get(field) or '')
+        require(not p.is_absolute() and '..' not in p.parts and len(p.parts)>2 and p.parts[0]=='qa','Unsafe provider path')
+    require(isinstance(provider.get('archiveBytes'),int) and 0<provider['archiveBytes']<64000000,'Bounded exact archive size required')
+    require(r['cache'].get('derivationReviewed') is True,'Explicit EOL-only cache derivation review required')
     return r
 
 def validate_clock(c, r, env=os.environ, now=None):
@@ -71,29 +81,48 @@ def verify_manifest(root, path, expected):
         require(digest(target.read_bytes())==sha, 'Helper bytes changed: '+name)
     return data
 
-def inventory(root):
-    require(root.is_dir() and not root.is_symlink(), 'Cache directory missing/linked')
-    result = {}
-    for p in sorted(root.rglob('*')):
-        require(not p.is_symlink(), 'Cache symlink')
-        if p.is_file():
-            b=p.read_bytes(); result[p.relative_to(root).as_posix()]=dict(size=len(b),sha256=digest(b))
-        else: require(p.is_dir(), 'Special cache entry')
-    return result
+def provider_file(root, name):
+    relative=Path(name)
+    require(not relative.is_absolute() and '..' not in relative.parts,'Unsafe provider file')
+    current=root;require(current.is_dir() and not current.is_symlink(),'Provider root must be a real directory')
+    for part in relative.parts:
+        current=current/part;require(not current.is_symlink(),'Provider ancestor/file symlink')
+    require(current.is_file(),'Provider input must be a regular file')
+    return current
 
-def restore_cache(cache, app, expected):
-    raw=(cache/'manifest.json').read_bytes(); require(digest(raw)==expected, 'Wrong qualified cache manifest')
-    m=json.loads(raw); require(m['schema']=='joint-c2-prerequisite-cache-v1', 'Unknown cache contract')
-    actual=inventory(cache/'files'); require(actual==m['files'], 'Cache files missing/extra/changed')
-    roots=['.local/lettertypen-cache', '.local/woordenboeken-cache', '.local/spelling-wasm']
-    require(all(any(n.startswith(prefix+'/') for n in actual) for prefix in roots), 'All three cache families required')
-    for name in actual:
-        require(any(name.startswith(prefix+'/') for prefix in roots), 'Unapproved cache path')
-    for prefix in roots:
-        target=app/prefix; require(not target.exists(), 'Fresh application cache required')
-        target.parent.mkdir(parents=True,exist_ok=True)
-        shutil.copytree(cache/'files'/prefix,target)
-    return m
+def restore_bundle(provider, app, cache_contract):
+    """Exact reviewed provider bytes; no derived-key alias is performed here."""
+    p=cache_contract['provider']
+    raw=provider_file(provider,p['manifestPath']).read_bytes()
+    require(digest(raw)==cache_contract['manifestSha256'],'Wrong external cache manifest')
+    m=json.loads(raw);require(m['schema']=='joint-c2-prerequisite-cache-v1','Unknown provider manifest contract')
+    require(digest(provider_file(provider,p['derivationReceiptPath']).read_bytes())==p['derivationReceiptSha256'],'EOL derivation receipt changed')
+    archive=provider_file(provider,p['archivePath']);require(archive.stat().st_size==p['archiveBytes'],'Archive size changed')
+    require(digest(archive.read_bytes())==p['archiveSha256'],'Archive hash changed')
+    roots=['.local/lettertypen-cache','.local/woordenboeken-cache','.local/spelling-wasm']
+    expected=m['files'];require(all(any(name.startswith(prefix+'/') for name in expected) for prefix in roots),'All cache roots required')
+    require(all(isinstance(meta.get('size'),int) and 0<meta['size']<64000000 and re.fullmatch('[a-f0-9]{64}',meta.get('sha256','')) for meta in expected.values()) and sum(meta['size'] for meta in expected.values())<128000000,'Bounded exact payload inventory required')
+    for name in expected:
+        path=Path(name)
+        require(not path.is_absolute() and '..' not in path.parts and '\\' not in name and any(name.startswith(prefix+'/') for prefix in roots),'Unsafe provider member')
+    require(any(n.startswith('.local/spelling-wasm/663989181ec0cd4b/') for n in expected),'Original cache tree must be retained')
+    require(any(n.startswith('.local/spelling-wasm/f3518dadbbf2a045/') for n in expected),'Explicit reviewed LF derivation missing')
+    for prefix in roots: require(not (app/prefix).exists(),'Fresh application caches required')
+    with zipfile.ZipFile(archive) as z:
+        members=z.infolist();names=[i.filename for i in members]
+        require(len(names)==len(set(names)) and set(names)==set(expected)|{'CACHE-MANIFEST.json'},'ZIP entryset/duplicates')
+        require(digest(z.read('CACHE-MANIFEST.json'))==p['embeddedManifestSha256'],'Embedded original/derived metadata changed')
+        # Validate ALL members before any application write, including CRCs.
+        payload=[]
+        for item in members:
+            require(not item.is_dir() and stat.S_IFMT(item.external_attr>>16) in [0,stat.S_IFREG],'Nonregular ZIP entry')
+            if item.filename=='CACHE-MANIFEST.json': continue
+            meta=expected[item.filename];require(item.file_size==meta['size'],'ZIP member size changed')
+            data=z.read(item);require(digest(data)==meta['sha256'],'ZIP member hash changed');payload.append((item.filename,data))
+        for name,data in payload:
+            target=app/name;target.parent.mkdir(parents=True,exist_ok=True)
+            with target.open('xb') as f:f.write(data)
+    return dict(payloadCount=len(payload),archiveSha256=p['archiveSha256'],manifestSha256=cache_contract['manifestSha256'],derivationReceiptSha256=p['derivationReceiptSha256'],aliasCreated=False,cargo=False)
 
 def provision_command(args, name):
     """Only two explicit reviewed admin command deltas; never edit producer bytes."""
@@ -133,9 +162,11 @@ def counter_request(template, r, clock, roots):
 
 def main(request_path):
     require(sys.platform=='linux' and os.environ.get('GITHUB_ACTIONS')=='true' and os.environ.get('RUNNER_ENVIRONMENT')=='github-hosted', 'Disposable Linux CI only')
+    request_path=Path(request_path).resolve()
     r=validate_request(read(request_path)); workspace=Path(os.environ['GITHUB_WORKSPACE']).resolve()
-    admin=BASE.parents[1]; producer=workspace/'qa-producer'; consumer=workspace/'qa-consumer'
+    admin=BASE.parents[1]; producer=workspace/'qa-producer'; consumer=workspace/'qa-consumer'; provider=workspace/'qa-resources'
     for root,role in [(admin,'admin'),(producer,'producer'),(consumer,'consumer')]: verify_checkout(root,r[role])
+    verify_checkout(provider,r['cache']['provider'])
     verify_manifest(admin,'qa/joint-c2/files.json',r['admin']['filesSha256'])
     require(digest((admin/r['admin']['reviewReceiptPath']).read_bytes())==r['admin']['reviewReceiptSha256'], 'Missing exact independent root review receipt')
     verify_manifest(consumer,'qa/default-template27/optimized/consumer-files.json',r['consumer']['filesSha256'])
@@ -160,7 +191,7 @@ def main(request_path):
             verify_checkout(app,r['application'])
             for path,sha in review['inputs']['application'].items(): require(digest((app/path).read_bytes())==sha, 'C2 prerequisite source changed '+path)
             # Files come ONLY from exact approved cache, never another app checkout.
-            raw_stage([sys.executable,'-B',str(BASE/'admin.py'),'--cache-worker',str(workspace/'.joint-cache'),str(app),r['cache']['manifestSha256']],app,'cache-restore',clock,logs,env,stage_stop)
+            raw_stage([sys.executable,'-B',str(BASE/'admin.py'),'--bundle-worker',str(provider),str(app),str(request_path)],app,'cache-restore',clock,logs,env,stage_stop)
         if name=='chromium':
             raw_stage([shutil.which('node'),str(BASE/'prerequisites.mjs'),str(app),r['cache']['manifestSha256']],app,'prerequisites',clock,logs,env,stage_stop)
         return result
@@ -175,9 +206,10 @@ def main(request_path):
 
 if __name__=='__main__':
     try:
-        if len(sys.argv)==5 and sys.argv[1]=='--cache-worker':
-            require(sys.platform=='linux' and os.environ.get('GITHUB_ACTIONS')=='true' and re.fullmatch('[a-f0-9]{32}',os.environ.get('CHORD380_SCOPE','')) is not None,'Only owned supervised cache worker')
-            restore_cache(Path(sys.argv[2]),Path(sys.argv[3]),sys.argv[4]); raise SystemExit(0)
+        if len(sys.argv)==5 and sys.argv[1]=='--bundle-worker':
+            require(sys.platform=='linux' and os.environ.get('GITHUB_ACTIONS')=='true' and re.fullmatch('[a-f0-9]{32}',os.environ.get('CHORD380_SCOPE','')) is not None,'Only owned supervised bundle worker')
+            r=validate_request(read(sys.argv[4]));result=restore_bundle(Path(sys.argv[2]),Path(sys.argv[3]),r['cache'])
+            print(json.dumps(result));raise SystemExit(0)
         require(len(sys.argv)==2,'Usage: admin.py <root runtime request>')
         raise SystemExit(main(sys.argv[1]))
     except Exception as error:

@@ -70,12 +70,14 @@ jobs:
           version: 11.25.0
           run_install: false
           package_json_file: qa-admin/package.json
-      - uses: actions/cache/restore@v4
+      - uses: actions/checkout@v4
         timeout-minutes: 1
         with:
-          path: .joint-cache
-          key: ${{ fromJSON(inputs.request_json).cache.key }}
-          fail-on-cache-miss: true
+          ref: ${{ fromJSON(inputs.request_json).cache.provider.source }}
+          path: qa-resources
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: qa
       - name: One supervisor, one Suite output, two consumers
         shell: bash
         run: python3 -B qa-admin/qa/joint-c2/admin.py .chord380-supervisor/allocation.json

@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import zipfile
 from unittest.mock import patch
 
 spec=importlib.util.spec_from_file_location('admin',Path(__file__).with_name('admin.py'))
@@ -17,7 +18,8 @@ class AdminContracts(unittest.TestCase):
         for role in ['application','producer','consumer','admin']:
             r[role]['source']=r[role]['source'] or 'd'*40;r[role]['tree']=r[role]['tree'] or 'e'*40
         r['admin'].update(reviewReceiptPath='qa/joint-c2/root-review.json',reviewReceiptSha256='f'*64,filesSha256='f'*64)
-        r['cache'].update(reviewApproved=True,key='exact-no-prefix-restore',manifestSha256='a'*64)
+        r['cache'].update(reviewApproved=True,derivationReviewed=True,manifestSha256='a'*64)
+        r['cache']['provider']=dict(source='b'*40,tree='c'*40,archivePath='qa/cache/resources.zip',archiveBytes=123,archiveSha256='f'*64,manifestPath='qa/cache/manifest.json',embeddedManifestSha256='e'*64,derivationReceiptPath='qa/cache/eol.json',derivationReceiptSha256='d'*64)
         return r
     def clock(self,r):
         return dict(schema='chord380-absolute-budget-v2',profile='joint20',phaseCapsMs=admin.CAPS,startedAtMs=1000,workStopAtMs=1021000,cleanupStopAtMs=1141000,uploadStopAtMs=1201000,source=r['application']['source'],tree=r['application']['tree'],harnessSource=r['producer']['source'],harnessTree=r['producer']['tree'],runId='123',attempt='1')
@@ -58,39 +60,13 @@ class AdminContracts(unittest.TestCase):
     def test_other_commands_bytepreserved(self):
         command=['node','existing-builder','same-output']
         self.assertEqual(admin.provision_command(command,'frontend'),command)
-    def make_cache(self,base):
-        cache=base/'cache';files=cache/'files'
-        for path in ['.local/lettertypen-cache/font.ttf','.local/woordenboeken-cache/dict','.local/spelling-wasm/hash/oos_spelling.wasm']:
-            p=files/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b'synthetic bytes, not valid resource proof')
-        manifest=dict(schema='joint-c2-prerequisite-cache-v1',files=admin.inventory(files));raw=json.dumps(manifest).encode();(cache/'manifest.json').write_bytes(raw)
-        return cache,admin.digest(raw)
-    def test_cache_full_inventory_restore(self):
-        with tempfile.TemporaryDirectory() as folder:
-            root=Path(folder);cache,sha=self.make_cache(root);app=root/'app';app.mkdir();m=admin.restore_cache(cache,app,sha)
-            for name,value in m['files'].items():self.assertEqual(admin.digest((app/name).read_bytes()),value['sha256'])
-            with self.assertRaisesRegex(ValueError,'Fresh'):admin.restore_cache(cache,app,sha)
-    def test_cache_extra_or_changed_blocks_before_copy(self):
-        for mutation in ['extra','changed','digest']:
-            with self.subTest(mutation=mutation),tempfile.TemporaryDirectory() as folder:
-                root=Path(folder);cache,sha=self.make_cache(root);app=root/'app';app.mkdir()
-                if mutation=='extra':(cache/'files/other').write_text('x')
-                if mutation=='changed':(cache/'files/.local/woordenboeken-cache/dict').write_text('bad')
-                if mutation=='digest':sha='0'*64
-                with self.assertRaises(ValueError):admin.restore_cache(cache,app,sha)
-                self.assertEqual(list(app.iterdir()),[])
-    def test_manifest_does_not_allow_unrelated_cache_path(self):
-        with tempfile.TemporaryDirectory() as folder:
-            root=Path(folder);cache,sha=self.make_cache(root);(cache/'files/unrelated.js').write_text('x')
-            manifest=dict(schema='joint-c2-prerequisite-cache-v1',files=admin.inventory(cache/'files'));raw=json.dumps(manifest).encode();(cache/'manifest.json').write_bytes(raw)
-            app=root/'app';app.mkdir()
-            with self.assertRaisesRegex(ValueError,'Unapproved'):admin.restore_cache(cache,app,admin.digest(raw))
     def test_workflow_closed_and_no_second_suite_builder(self):
         root=Path(__file__).resolve().parents[2]
         text=(root/'.github/workflows/joint-c2-browser-admin.yml').read_text()
         self.assertIn('if: ${{ false }}',text);self.assertIn('timeout-minutes: 20',text)
-        self.assertEqual(text.count('fetch-depth: 1'),3)
+        self.assertEqual(text.count('fetch-depth: 1'),4)
         self.assertIn('node-version: 22',text);self.assertIn('version: 11.25.0',text)
-        self.assertNotIn('restore-keys:',text);self.assertIn('fail-on-cache-miss: true',text)
+        self.assertNotIn('restore-keys:',text);self.assertIn('sparse-checkout: qa',text)
         self.assertNotIn('pnpm install',text);self.assertNotIn('cargo ',text)
         self.assertLess(text.index('FIRST process'),text.index('actions/checkout'))
         source=(Path(__file__).with_name('admin.py')).read_text()
@@ -121,5 +97,55 @@ class AdminContracts(unittest.TestCase):
                 self.assertEqual(template['allocation'],{})
                 envelope['source']='0'*40;envelope_path.write_text(json.dumps(envelope))
                 with self.assertRaisesRegex(ValueError,'complete contract'):admin.counter_request(template,r,clock,(app,producer,consumer))
+    def make_provider_bundle(self,root):
+        provider=root/'provider';base=provider/'qa/cache';base.mkdir(parents=True)
+        payload={'.local/lettertypen-cache/font.ttf':b'font','.local/woordenboeken-cache/dict':b'dict','.local/spelling-wasm/663989181ec0cd4b/oos_spelling.wasm':b'wasm','.local/spelling-wasm/f3518dadbbf2a045/oos_spelling.wasm':b'wasm'}
+        external=dict(schema='joint-c2-prerequisite-cache-v1',files={k:dict(size=len(v),sha256=admin.digest(v)) for k,v in payload.items()})
+        (base/'manifest.json').write_text(json.dumps(external));(base/'eol.json').write_text('synthetic reviewed receipt; NOT real EOL/cache acceptance')
+        with zipfile.ZipFile(base/'resources.zip','w') as z:
+            z.writestr('CACHE-MANIFEST.json',b'original provenance metadata')
+            for name,data in payload.items():z.writestr(name,data)
+        contract=self.request()['cache'];p=contract['provider'];p.update(archiveBytes=(base/'resources.zip').stat().st_size,archiveSha256=admin.digest((base/'resources.zip').read_bytes()),embeddedManifestSha256=admin.digest(b'original provenance metadata'),derivationReceiptSha256=admin.digest((base/'eol.json').read_bytes()))
+        contract['manifestSha256']=admin.digest((base/'manifest.json').read_bytes())
+        return provider,contract
+    def test_provider_zip_exact_payloads_no_alias(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);provider,contract=self.make_provider_bundle(root);app=root/'app';app.mkdir()
+            result=admin.restore_bundle(provider,app,contract)
+            self.assertFalse(result['aliasCreated']);self.assertFalse(result['cargo']);self.assertEqual(result['payloadCount'],4)
+            self.assertEqual((app/'.local/spelling-wasm/663989181ec0cd4b/oos_spelling.wasm').read_bytes(),(app/'.local/spelling-wasm/f3518dadbbf2a045/oos_spelling.wasm').read_bytes())
+    def test_provider_unknown_member_blocks_before_app_write(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);provider,contract=self.make_provider_bundle(root);app=root/'app';app.mkdir();path=provider/'qa/cache/resources.zip'
+            with zipfile.ZipFile(path,'a') as z:z.writestr('../escape',b'x')
+            contract['provider'].update(archiveBytes=path.stat().st_size,archiveSha256=admin.digest(path.read_bytes()))
+            with self.assertRaisesRegex(ValueError,'entryset'):admin.restore_bundle(provider,app,contract)
+            self.assertEqual(list(app.iterdir()),[])
+    def test_eol_review_and_provider_pin_required(self):
+        for mutation in ['review','pin','receipt']:
+            r=self.request()
+            if mutation=='review':r['cache']['derivationReviewed']=False
+            if mutation=='pin':r['cache']['provider']['source']=None
+            if mutation=='receipt':r['cache']['provider']['derivationReceiptSha256']=None
+            with self.subTest(mutation=mutation),self.assertRaises(ValueError):admin.validate_request(r)
+    def test_provider_digests_reject_before_app_write(self):
+        for key in ['archiveSha256','embeddedManifestSha256','derivationReceiptSha256']:
+            with self.subTest(key=key),tempfile.TemporaryDirectory() as folder:
+                root=Path(folder);provider,contract=self.make_provider_bundle(root);app=root/'app';app.mkdir();contract['provider'][key]='0'*64
+                with self.assertRaises(ValueError):admin.restore_bundle(provider,app,contract)
+                self.assertEqual(list(app.iterdir()),[])
+    def test_provider_payload_mismatch_not_accepted_by_archive_hash(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);provider,contract=self.make_provider_bundle(root);app=root/'app';app.mkdir();m=provider/'qa/cache/manifest.json'
+            data=json.loads(m.read_bytes());data['files']['.local/woordenboeken-cache/dict']['sha256']='0'*64;m.write_text(json.dumps(data));contract['manifestSha256']=admin.digest(m.read_bytes())
+            with self.assertRaisesRegex(ValueError,'member hash'):admin.restore_bundle(provider,app,contract)
+            self.assertEqual(list(app.iterdir()),[])
+    def test_provider_reuse_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);provider,contract=self.make_provider_bundle(root);app=root/'app';app.mkdir();admin.restore_bundle(provider,app,contract)
+            with self.assertRaisesRegex(ValueError,'Fresh'):admin.restore_bundle(provider,app,contract)
+    def test_provider_file_cannot_escape_checkout(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaisesRegex(ValueError,'Unsafe provider'):admin.provider_file(Path(folder),'../outside')
 
 if __name__=='__main__':unittest.main(verbosity=2)
