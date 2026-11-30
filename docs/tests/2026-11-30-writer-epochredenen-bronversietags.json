@@ -1,0 +1,460 @@
+{
+  "datum": "2026-11-30",
+  "integratie_head": "b907a623b8e238fe858f50437b3f5b239e60d235",
+  "status": "Epochoorzaak en bronversietag/readiness afgebakend; geen functionele oplossing of productpromotie.",
+  "basis": "Bovenop render-grens-native en de niet overgenomen private uitstelvariant, normale Linux schema2.",
+  "native_build": {
+    "code": 0,
+    "seconden": 138.53618418006226,
+    "opdracht": [
+      "cargo",
+      "build",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "--release",
+      "--locked",
+      "--offline",
+      "--features",
+      "tauri/custom-protocol"
+    ],
+    "programma_sha256": "3cd49cf9e86d20d5220d3b8d957726ddd99cd599c022f17ac94f718452a013e7",
+    "journaalfeature": false,
+    "alleen_prive_kandidaat": true
+  },
+  "bundel": {
+    "bestanden": 529,
+    "verschil_met_rendererdiagnose": [
+      {
+        "bestand": "assets/editors-DpMZ9kU_.js",
+        "voor": "05221faee7faf51e0fce552eb0db928479bd8e5c294c935e31ea8de62db1ff33",
+        "na": "caa5825762baf4b583c804ca1cea616bd0b0b220e621322cd87a89908b85bd67"
+      }
+    ],
+    "andere_528_bytes_exact": true,
+    "kern_sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01"
+  },
+  "patchcontrole": {
+    "exacte_wijzigingen": 8,
+    "zes_epochmutatieplaatsen": 6,
+    "omkeerbaar_tot_exacte_basis": true,
+    "inhouds_en_frameguards_ongewijzigd": true
+  },
+  "epoch_analyse": {
+    "geslaagd": true,
+    "mutaties": 76,
+    "redenen": {
+      "bronupdate": 76,
+      "hostupdate": 0,
+      "sync_context": 0,
+      "render_context": 0,
+      "leegmaken": 0,
+      "expliciete_reset": 0
+    },
+    "load_ids": [
+      1
+    ],
+    "doorlopende_getelde_epochketen": true,
+    "cached_epoch": [
+      {
+        "tijd": 25972,
+        "soort": "cached_epoch",
+        "pass": 6,
+        "cached_epoch": 6,
+        "render_epoch": 10,
+        "oorzaken": {
+          "bronupdate": 4
+        }
+      },
+      {
+        "tijd": 26826,
+        "soort": "cached_epoch",
+        "pass": 7,
+        "cached_epoch": 13,
+        "render_epoch": 16,
+        "oorzaken": {
+          "bronupdate": 3
+        }
+      },
+      {
+        "tijd": 27567,
+        "soort": "cached_epoch",
+        "pass": 8,
+        "cached_epoch": 19,
+        "render_epoch": 22,
+        "oorzaken": {
+          "bronupdate": 3
+        }
+      },
+      {
+        "tijd": 28205.000000000004,
+        "soort": "cached_epoch",
+        "pass": 9,
+        "cached_epoch": 25,
+        "render_epoch": 28,
+        "oorzaken": {
+          "bronupdate": 3
+        }
+      },
+      {
+        "tijd": 28872,
+        "soort": "cached_epoch",
+        "pass": 10,
+        "cached_epoch": 31,
+        "render_epoch": 34,
+        "oorzaken": {
+          "bronupdate": 3
+        }
+      },
+      {
+        "tijd": 29562,
+        "soort": "cached_epoch",
+        "pass": 11,
+        "cached_epoch": 37,
+        "render_epoch": 40,
+        "oorzaken": {
+          "bronupdate": 3
+        }
+      },
+      {
+        "tijd": 30266,
+        "soort": "cached_epoch",
+        "pass": 12,
+        "cached_epoch": 43,
+        "render_epoch": 45,
+        "oorzaken": {
+          "bronupdate": 2
+        }
+      },
+      {
+        "tijd": 30904,
+        "soort": "cached_epoch",
+        "pass": 13,
+        "cached_epoch": 48,
+        "render_epoch": 51,
+        "oorzaken": {
+          "bronupdate": 3
+        }
+      },
+      {
+        "tijd": 31632,
+        "soort": "cached_epoch",
+        "pass": 14,
+        "cached_epoch": 54,
+        "render_epoch": 56,
+        "oorzaken": {
+          "bronupdate": 2
+        }
+      },
+      {
+        "tijd": 36057,
+        "soort": "cached_epoch",
+        "pass": 15,
+        "cached_epoch": 80,
+        "render_epoch": 80,
+        "oorzaken": {}
+      }
+    ],
+    "afgewezen_frame_antwoorden": [
+      {
+        "tijd": 26244,
+        "soort": "frame_verouderd",
+        "pass": 6,
+        "actuele_pass": 6,
+        "content_epoch": 10,
+        "actuele_epoch": 12,
+        "oorzaken": {
+          "bronupdate": 2
+        }
+      },
+      {
+        "tijd": 27057.000000000004,
+        "soort": "frame_verouderd",
+        "pass": 7,
+        "actuele_pass": 7,
+        "content_epoch": 16,
+        "actuele_epoch": 18,
+        "oorzaken": {
+          "bronupdate": 2
+        }
+      },
+      {
+        "tijd": 27747,
+        "soort": "frame_verouderd",
+        "pass": 8,
+        "actuele_pass": 8,
+        "content_epoch": 22,
+        "actuele_epoch": 24,
+        "oorzaken": {
+          "bronupdate": 2
+        }
+      },
+      {
+        "tijd": 28431,
+        "soort": "frame_verouderd",
+        "pass": 9,
+        "actuele_pass": 9,
+        "content_epoch": 28,
+        "actuele_epoch": 30,
+        "oorzaken": {
+          "bronupdate": 2
+        }
+      },
+      {
+        "tijd": 29058,
+        "soort": "frame_verouderd",
+        "pass": 10,
+        "actuele_pass": 10,
+        "content_epoch": 34,
+        "actuele_epoch": 36,
+        "oorzaken": {
+          "bronupdate": 2
+        }
+      },
+      {
+        "tijd": 29769.000000000004,
+        "soort": "frame_verouderd",
+        "pass": 11,
+        "actuele_pass": 11,
+        "content_epoch": 40,
+        "actuele_epoch": 42,
+        "oorzaken": {
+          "bronupdate": 2
+        }
+      },
+      {
+        "tijd": 30406.000000000004,
+        "soort": "frame_verouderd",
+        "pass": 12,
+        "actuele_pass": 12,
+        "content_epoch": 45,
+        "actuele_epoch": 46,
+        "oorzaken": {
+          "bronupdate": 1
+        }
+      },
+      {
+        "tijd": 31217.000000000004,
+        "soort": "frame_verouderd",
+        "pass": 13,
+        "actuele_pass": 13,
+        "content_epoch": 51,
+        "actuele_epoch": 53,
+        "oorzaken": {
+          "bronupdate": 2
+        }
+      },
+      {
+        "tijd": 34540,
+        "soort": "frame_verouderd",
+        "pass": 14,
+        "actuele_pass": 14,
+        "content_epoch": 56,
+        "actuele_epoch": 79,
+        "oorzaken": {
+          "bronupdate": 23
+        }
+      }
+    ],
+    "SDK_events": {
+      "epoch_mutatie": 76,
+      "pass_start": 59,
+      "font_antwoord": 59,
+      "pass_uitgesteld": 20,
+      "layout_antwoord": 10,
+      "layout_versieguard": 10,
+      "layout_publicatie": 10,
+      "render_effect": 10,
+      "render_start": 10,
+      "cached_epoch": 10,
+      "cache_guard": 71,
+      "cache_terugval": 9,
+      "font_bron_verouderd": 5,
+      "frame_antwoord": 10,
+      "frame_verouderd": 9,
+      "cache_gebruikt": 1,
+      "frame_publicatie": 1
+    },
+    "lange_invoer": {
+      "tekens": 1110,
+      "interval_ms": 2,
+      "laatste_keyup_ms": 34414,
+      "begin_tot_bron_ms": 9985,
+      "laatste_keyup_tot_bron_ms": 298,
+      "laatste_keyup_tot_frame_ms": 2052,
+      "begin_tot_frame_ms": 11739,
+      "paginas": 65,
+      "laatste_frame_tekst": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+      "wall_begin_tot_frame_ms": 11744,
+      "wall_verzonden_tot_frame_ms": 9773,
+      "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+    },
+    "grens": "Nul waarnemingen van een reden is geen native testdekking van die andere route. Alleen eigen normale schema2-proef, autocorrectie uit, bovenop niet overgenomen privé-uitstelvariant."
+  },
+  "tags_readiness": {
+    "geslaagd": true,
+    "gevallen": 9,
+    "bevinding": "De bestaande workerbronversietag wordt opgeslagen, maar isReady/sourceState van dit queryobject lezen die tag niet. Ready is hier beschikbaarheid/foutstatus van de queryengine, geen bewijs van actuele documentgeometrie.",
+    "grens": "Exacte functies uit gepinde bundel in VM, geen volledige queryengine/consumenten/GUI-acceptatie."
+  },
+  "proef": {
+    "geslaagd": true,
+    "schema": 2,
+    "autocorrectie": false,
+    "kern_runtime": {
+      "url": "tauri://localhost/assets/docx_edit_bg-CeLmWuKk.wasm",
+      "bytes": 24666017,
+      "sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01"
+    },
+    "lange_invoer": {
+      "tekens": 1110,
+      "interval_ms": 2,
+      "laatste_keyup_ms": 34414,
+      "begin_tot_bron_ms": 9985,
+      "laatste_keyup_tot_bron_ms": 298,
+      "laatste_keyup_tot_frame_ms": 2052,
+      "begin_tot_frame_ms": 11739,
+      "paginas": 65,
+      "laatste_frame_tekst": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+      "wall_begin_tot_frame_ms": 11744,
+      "wall_verzonden_tot_frame_ms": 9773,
+      "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+    },
+    "stappen": [
+      "Lange fysieke tekstinvoer zonder antwoordvertraging, renderframe en bronexacte Undo/Redo-groepen",
+      "Fysiek typen, Shift-selectie, vervangen en Save vóór tekstantwoord; DOCX onafhankelijk exact teruggelezen",
+      "Niet opslaan zonder tekstantwoord; nieuw document en laat antwoord behouden bron en invoer"
+    ],
+    "fouten": {
+      "gui": [],
+      "engine": [],
+      "console": []
+    },
+    "SDK_events": {
+      "epoch_mutatie": 76,
+      "pass_start": 59,
+      "font_antwoord": 59,
+      "pass_uitgesteld": 20,
+      "layout_antwoord": 10,
+      "layout_versieguard": 10,
+      "layout_publicatie": 10,
+      "render_effect": 10,
+      "render_start": 10,
+      "cached_epoch": 10,
+      "cache_guard": 71,
+      "cache_terugval": 9,
+      "font_bron_verouderd": 5,
+      "frame_antwoord": 10,
+      "frame_verouderd": 9,
+      "cache_gebruikt": 1,
+      "frame_publicatie": 1
+    },
+    "frame_observatie": {
+      "samples": 90,
+      "pending": 75,
+      "wisselingen": [
+        {
+          "tijd": 24735,
+          "pending": false,
+          "render_status": "ready",
+          "frame_chars": 8616
+        },
+        {
+          "tijd": 36426,
+          "pending": false,
+          "render_status": "ready",
+          "frame_chars": 6902
+        }
+      ],
+      "overgeslagen": 0
+    },
+    "timer_observatie": {
+      "samples": 260,
+      "max_interval_ms": 368,
+      "intervallen_boven_50ms": 88,
+      "langste_tien": [
+        {
+          "begin": 36059,
+          "eind": 36427,
+          "interval": 368
+        },
+        {
+          "begin": 24739,
+          "eind": 24997,
+          "interval": 258
+        },
+        {
+          "begin": 30904,
+          "eind": 31149,
+          "interval": 245
+        },
+        {
+          "begin": 34591,
+          "eind": 34777,
+          "interval": 186
+        },
+        {
+          "begin": 29891,
+          "eind": 30074,
+          "interval": 183
+        },
+        {
+          "begin": 33776,
+          "eind": 33927,
+          "interval": 151
+        },
+        {
+          "begin": 26101,
+          "eind": 26247,
+          "interval": 146
+        },
+        {
+          "begin": 26937,
+          "eind": 27061,
+          "interval": 124
+        },
+        {
+          "begin": 33977.00000000001,
+          "eind": 34099.00000000001,
+          "interval": 122
+        },
+        {
+          "begin": 26511,
+          "eind": 26631,
+          "interval": 120
+        }
+      ]
+    },
+    "overgeslagen": 0
+  },
+  "visueel": {
+    "bekeken": "native-probe-een/snel-getypt-bewaard.png",
+    "waarneming": "Eindinvoer/selectievervanging leesbaar, bestaande tekstblokken/tabelrijen zichtbaar en Ready na bewaren.",
+    "grens": "Geen tussenbeeld, volledige65paginas/pixel/paint/FPS."
+  },
+  "niet_gecontroleerd": [
+    "De vijf nul-geobserveerde epochmutatieroutes niet native geaccepteerd.",
+    "Tag/readinessproef is exacte functies in VM met mock-queryengine; overige geometrieconsumenten niet volledig geaudit.",
+    "Autocorrectie aan, IME, andere fixtures/langelevensduur en voorlopige geometrie/presentatie.",
+    "Schone native ABBA of algemene snelheids-/regressieclaim.",
+    "Volledige producttestsuite/TypeScript/frontendherbouw/Rustworkspace; schema3, andere platforms/edities/installers/hosted/CI.",
+    "Bronupdate benoemt uitvoering van de onUpdate-callback; CRDT-byte/vectorwijziging niet per callback afzonderlijk gehasht."
+  ],
+  "volgende_stap": "Audit concrete gebruikers van bronversietags en ruimtelijke querymethoden vóór private voorlopige presentatie: frame plus document/load/env/bronversie als één snapshot, gewijzigde bron niet als actuele geometrie aanbieden. Onderbouw een expliciete freshnessgrens met negatieve gevallen voor bronvervanging, opmaak/velden/media/env/preview en late antwoorden; dan component/native feedback en documentbehoud. Bestaande contentEpoch-guards behouden totdat deze route aantoonbaar veilig is.",
+  "behoud": {
+    "desktopreferenties_exact": 83,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 83,
+    "totaal_na_toevoegen": 84,
+    "nieuwe_binary": "render-epoch-redenen/open-office-studio-epochredenen-probe",
+    "nieuwe_binary_sha256": "3cd49cf9e86d20d5220d3b8d957726ddd99cd599c022f17ac94f718452a013e7"
+  },
+  "archief": {
+    "bestand": "2026-11-30-writer-epochredenen-bronversietags.tar.gz",
+    "sha256": "2944a4e505856819434cb207afedb4300f32af38b7f79b9cb004b320c3b0ddd1",
+    "bestanden": 32,
+    "uitgesloten": "Eigen target/dist/binary blijven lokaal; hashes, exacte patches/testfuncties en oorspronkelijke rapporten opgenomen."
+  }
+}
