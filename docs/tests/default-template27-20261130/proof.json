@@ -1,0 +1,592 @@
+{
+  "issue": 27,
+  "status": "BOUNDED_DEFAULT_SNAPSHOT_IMPLEMENTATION_BROWSER_PASS_NATIVE_AND_HOSTED_OPEN",
+  "base": "7d34e682694dd5c9f4afaf525abd1627863e9883",
+  "source": "36c2b67824c504127dbfd0db96ad32363721202e",
+  "tree": "e3c3f94267b92bbe7c10712445b87f17e0d00553",
+  "productCommits": [
+    "270914a3bfdc3ccaf8e47304e12ae2d0d6f9ac99",
+    "fb865e08c36d49b37c519cd1add3caa408337c82",
+    "fdcf9055c4fb0821fcc21865fcac259fe993609c",
+    "36c2b67824c504127dbfd0db96ad32363721202e"
+  ],
+  "scope": "Local OOXML default snapshots for Writer/Spreadsheet/Presentation. Source file is not linked. Replace/clear; independent unsaved New; missing/invalid/unreadable blank fallback. Not the whole parent #27.",
+  "claimComment": "https://github.com/OpenAEC-Foundation/open-office-studio/issues/27#issuecomment-7274764639",
+  "tests": {
+    "units": {
+      "new": 28,
+      "existingStudio": 11,
+      "total": 39,
+      "passed": true,
+      "command": "node node_modules/vitest/vitest.mjs run src/sjablonen/standaard.test.ts src/studios/studios.test.tsx --reporter=dot",
+      "recordedRun": "2026-11-30 11:06:47 CET; before only erased non-null assertion"
+    },
+    "typecheck": {
+      "passed": true,
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "finalSource": "36c2b67824c504127dbfd0db96ad32363721202e"
+    },
+    "i18n": {
+      "files": 9,
+      "keysPerLocale": 25,
+      "passed": true,
+      "preparedLanguageWarnings": 23,
+      "note": "JSON coverage; existing base config excludes lo from lazy glob although listed as offered. This existing loader gap is outside #27 and remains open."
+    },
+    "browser": {
+      "passed": true,
+      "actualSource": "fdcf9055c4fb0821fcc21865fcac259fe993609c",
+      "checks": 46,
+      "errors": [],
+      "sourceBinding": "Browser ran fdcf; final assertion is erased. Vite transformWithEsbuild before/after same executable hash 88f85b3c43e4953e59658719cd3e79dfb785b856820661ab67c3fdcc374b7af4. This is runtime-equivalence reuse, not byte-identical TS-source execution.",
+      "cleanup": {
+        "browser": true,
+        "server": true
+      }
+    },
+    "standalone": [
+      {
+        "variant": "writer",
+        "source": "36c2b67824c504127dbfd0db96ad32363721202e",
+        "checks": [
+          "only own module default control",
+          "keyboard file-choice and source copy stored",
+          "own New opens unsaved copy",
+          "saved independent document contains chosen source"
+        ],
+        "passed": true,
+        "browser": "151.0.7922.34",
+        "cleanup": {
+          "browser": true,
+          "server": true
+        }
+      },
+      {
+        "variant": "spreadsheet",
+        "source": "36c2b67824c504127dbfd0db96ad32363721202e",
+        "checks": [
+          "only own module default control",
+          "keyboard file-choice and source copy stored",
+          "own New opens unsaved copy",
+          "saved independent document contains chosen source"
+        ],
+        "passed": true,
+        "browser": "151.0.7922.34",
+        "cleanup": {
+          "browser": true,
+          "server": true
+        }
+      },
+      {
+        "variant": "presentation",
+        "source": "36c2b67824c504127dbfd0db96ad32363721202e",
+        "checks": [
+          "only own module default control",
+          "keyboard file-choice and source copy stored",
+          "own New opens unsaved copy",
+          "saved independent document contains chosen source"
+        ],
+        "passed": true,
+        "browser": "151.0.7922.34",
+        "cleanup": {
+          "browser": true,
+          "server": true
+        }
+      }
+    ]
+  },
+  "limits": [
+    "No native Windows/Linux/macOS app or package build/bediening on this feature.",
+    "Actual local Chromium/Vite route tested; bundled hosted output is not built or tested.",
+    "Browser downloads/own IndexedDB only; no live file handles, source writeback, ODF defaults, shared/cloud templates, or new template gallery.",
+    "Core source binding described per file; CRLF-only working-vs-Git differences are explicit.",
+    "Main-XML/container validation is bounded, not a full OOXML schema/rendering acceptance.",
+    "Earlier QA-driver failures and optional-asset errors remain original FAIL receipts; no product issue created for them."
+  ],
+  "sourceFiles": [
+    {
+      "file": "src/OfficeStudio.tsx",
+      "canonicalSha256": "0f3809a07fb3feb46635881f46d1a29517a9b14b81799f47d8e0910dddc09251",
+      "workingSha256": "d1f137e97cc1836e37e685cb62248ab96bbd9a19e22bb12786d03a693e50fa79",
+      "sameBytes": false,
+      "crlfOnly": true
+    },
+    {
+      "file": "src/StartScherm.tsx",
+      "canonicalSha256": "b09d068745dc7cc1613311ce0a0a7df40341be4bdb0912747adde32c36cfa4f4",
+      "workingSha256": "10d0bde7b923eb1bfa86e443b4a77dfee82f059adac26a45a5e7c885f78331a1",
+      "sameBytes": false,
+      "crlfOnly": true
+    },
+    {
+      "file": "src/i18n/locales/de/defaultTemplates.json",
+      "canonicalSha256": "04f2117ca2d6c6abaf7c1e9919ed39eaf79e21188205bb1771d73276d5d0f595",
+      "workingSha256": "04f2117ca2d6c6abaf7c1e9919ed39eaf79e21188205bb1771d73276d5d0f595",
+      "sameBytes": true,
+      "crlfOnly": false
+    },
+    {
+      "file": "src/i18n/locales/en/defaultTemplates.json",
+      "canonicalSha256": "eb12c6d2c67353563f7aa357c593fdf385678eb88a71bcef2fb2a18425b8b674",
+      "workingSha256": "eb12c6d2c67353563f7aa357c593fdf385678eb88a71bcef2fb2a18425b8b674",
+      "sameBytes": true,
+      "crlfOnly": false
+    },
+    {
+      "file": "src/i18n/locales/es/defaultTemplates.json",
+      "canonicalSha256": "c0fce0df2b8cd4f2fc993103020b707ed5e81dbfabe973165d62a8465d206bad",
+      "workingSha256": "c0fce0df2b8cd4f2fc993103020b707ed5e81dbfabe973165d62a8465d206bad",
+      "sameBytes": true,
+      "crlfOnly": false
+    },
+    {
+      "file": "src/i18n/locales/fr/defaultTemplates.json",
+      "canonicalSha256": "f50de3c7eaa5817efa7dfe0bb87576b463f62a0bf0b7b50a7e6bee53dfbba08c",
+      "workingSha256": "f50de3c7eaa5817efa7dfe0bb87576b463f62a0bf0b7b50a7e6bee53dfbba08c",
+      "sameBytes": true,
+      "crlfOnly": false
+    },
+    {
+      "file": "src/i18n/locales/it/defaultTemplates.json",
+      "canonicalSha256": "e5d72b0252bdd354146472d8b9daa1517eff9f3c66816f3be6a621e6c785d16a",
+      "workingSha256": "e5d72b0252bdd354146472d8b9daa1517eff9f3c66816f3be6a621e6c785d16a",
+      "sameBytes": true,
+      "crlfOnly": false
+    },
+    {
+      "file": "src/i18n/locales/lo/defaultTemplates.json",
+      "canonicalSha256": "9e19f7d442ee340a2e27fe9a358522c07f40dc185c73343e353a35d29198a9ba",
+      "workingSha256": "9e19f7d442ee340a2e27fe9a358522c07f40dc185c73343e353a35d29198a9ba",
+      "sameBytes": true,
+      "crlfOnly": false
+    },
+    {
+      "file": "src/i18n/locales/nl/defaultTemplates.json",
+      "canonicalSha256": "04ce858a203be286dbb8324fe8299b552f181d7f49eba94e8dcc8ddfdf9f6bb2",
+      "workingSha256": "04ce858a203be286dbb8324fe8299b552f181d7f49eba94e8dcc8ddfdf9f6bb2",
+      "sameBytes": true,
+      "crlfOnly": false
+    },
+    {
+      "file": "src/i18n/locales/pt-BR/defaultTemplates.json",
+      "canonicalSha256": "d1a0587f67c2dd5a67cbf0c2dbdf96314bcfb49f60565ea5a56c7d48e61aec56",
+      "workingSha256": "d1a0587f67c2dd5a67cbf0c2dbdf96314bcfb49f60565ea5a56c7d48e61aec56",
+      "sameBytes": true,
+      "crlfOnly": false
+    },
+    {
+      "file": "src/i18n/locales/zh-CN/defaultTemplates.json",
+      "canonicalSha256": "50caddd4977f8e2bbdae43318711b785a1eeca33cb992bc853cb6ba39f3ea4d3",
+      "workingSha256": "50caddd4977f8e2bbdae43318711b785a1eeca33cb992bc853cb6ba39f3ea4d3",
+      "sameBytes": true,
+      "crlfOnly": false
+    },
+    {
+      "file": "src/sjablonen/SjabloonGalerij.tsx",
+      "canonicalSha256": "2184f1ce9c443a3584b1aadaf4aba97ae0e6185569a0d33fda4d51546f03c618",
+      "workingSha256": "bfcabbdb9534108629ffcb225ce7400d5513a6fd32f5c7002f3e6e8e638b3209",
+      "sameBytes": false,
+      "crlfOnly": true
+    },
+    {
+      "file": "src/sjablonen/StandaardSjablonen.tsx",
+      "canonicalSha256": "f5ff48aa4589b6d2c8cf39926f55323c4c725a8e5094917cece8cc740c694b5b",
+      "workingSha256": "f5ff48aa4589b6d2c8cf39926f55323c4c725a8e5094917cece8cc740c694b5b",
+      "sameBytes": true,
+      "crlfOnly": false
+    },
+    {
+      "file": "src/sjablonen/standaard.css",
+      "canonicalSha256": "2ee04804b834538c9b9098798cb26c696cad6de7b1eced128f8de7a2504c4ad2",
+      "workingSha256": "2ee04804b834538c9b9098798cb26c696cad6de7b1eced128f8de7a2504c4ad2",
+      "sameBytes": true,
+      "crlfOnly": false
+    },
+    {
+      "file": "src/sjablonen/standaard.test.ts",
+      "canonicalSha256": "3bdc030a41dd071b42461751e1dad5dda87aceb8e83243d78bcd792b36e85c20",
+      "workingSha256": "3bdc030a41dd071b42461751e1dad5dda87aceb8e83243d78bcd792b36e85c20",
+      "sameBytes": true,
+      "crlfOnly": false
+    },
+    {
+      "file": "src/sjablonen/standaard.ts",
+      "canonicalSha256": "37a77844fec1368046ea2ab7a370c7ed356260075bd8f5f7f5c457c13356cc79",
+      "workingSha256": "37a77844fec1368046ea2ab7a370c7ed356260075bd8f5f7f5c457c13356cc79",
+      "sameBytes": true,
+      "crlfOnly": false
+    },
+    {
+      "file": "src/studios/StudioStart.tsx",
+      "canonicalSha256": "e4bb997deba08bb72a66df57efc68bdf10d3fc748424ba5b610a154f22ac5010",
+      "workingSha256": "fb06a197f8b439579725d42b8b47cb57b03b857e650bcb7c20f884e723544ce9",
+      "sameBytes": false,
+      "crlfOnly": true
+    }
+  ],
+  "inputs": [
+    {
+      "file": "qa/default-template27/browser.mjs",
+      "sha256": "1da742e28dbb34431c9bd88e003fd7788315a73695f4551b5913ab41d76a7721"
+    },
+    {
+      "file": "qa/default-template27/standalone.mjs",
+      "sha256": "89a25bf52564637c268db7af5b99ca67acea5a0469087bdbee951cb44e8ec1e5"
+    },
+    {
+      "file": "qa/default-template27/assets.mjs",
+      "sha256": "e643a651aeffe007585a3323e2aaa318df30a27c1385e45d5fb9fc3de5a2413e"
+    },
+    {
+      "file": "package.json",
+      "sha256": "0bc5ef5a300973be5d772a0c8bf7ceb04db4e663322fc52fac74f343d3a5a733"
+    },
+    {
+      "file": "pnpm-lock.yaml",
+      "sha256": "84195767a8fa56f9244cb6015882149067d7a6ff74ca8c0bb6cf087225a8865e"
+    },
+    {
+      "file": "src/i18n/config.ts",
+      "sha256": "a9a3eb1386d44899e6bdb31ea3e470f609276adad6d89470910768b3eac007ed"
+    },
+    {
+      "file": "src/i18n/talen.ts",
+      "sha256": "397595e8e7b7fa543eb98cce328e7a9a71f1193c3c77a8265e65f878886d7438"
+    }
+  ],
+  "retained": [
+    {
+      "path": "retained/browser-1/startup-failure.json",
+      "size": 259,
+      "sha256": "e8ac7bba9652b099648d2eb85ce93299684a78fb4fe1e9e4b1a7881083ff8b6a"
+    },
+    {
+      "path": "retained/browser-2/failure-dom.txt",
+      "size": 1100,
+      "sha256": "fbde2fb42ae35ace177cecf9bb627b308e14a383de9f35878236889267d7a323"
+    },
+    {
+      "path": "retained/browser-2/failure.png",
+      "size": 74392,
+      "sha256": "0d51cd22b0b87fde26a5b0d6cd18e2e41f9bdcaeb96c254c1888c880572b0f44"
+    },
+    {
+      "path": "retained/browser-2/report.json",
+      "size": 17744,
+      "sha256": "f84c72685011ab25dc4000b412f5be56321f3d518abba4db0c4246fa785273ca"
+    },
+    {
+      "path": "retained/browser-3/failure-dom.txt",
+      "size": 10170,
+      "sha256": "45ab09c85da86a69a27c5ccab840ad0b36693d43aaae25676a306c06870e4a1a"
+    },
+    {
+      "path": "retained/browser-3/failure.png",
+      "size": 78808,
+      "sha256": "a68a17bebf895897944bc9972169b938c9c7d4f38b23da7c4627d1cbb26f43f5"
+    },
+    {
+      "path": "retained/browser-3/report.json",
+      "size": 22073,
+      "sha256": "5dbe4824ed3c836bd8cb426c71ddf0c4821bba69e103646913cc1ebeb78260c6"
+    },
+    {
+      "path": "retained/browser-4/failure-dom.txt",
+      "size": 856,
+      "sha256": "0b836b39afa0b43e1b8c756877dddef45b3fc7780d58d25750d6cb9b4ad38246"
+    },
+    {
+      "path": "retained/browser-4/failure.png",
+      "size": 96193,
+      "sha256": "69107e3ff1a992cc24bf55ade7dc1b11157bdd18b29fb8690a54fbc100a83b40"
+    },
+    {
+      "path": "retained/browser-4/report.json",
+      "size": 21654,
+      "sha256": "970848256fe0115a6a4d2779055874a0e8a826c37b1b11a63e81bd56e80a87a7"
+    },
+    {
+      "path": "retained/browser-5/failure-dom.txt",
+      "size": 1001,
+      "sha256": "357baf8001fe7f119d9bf4c15756e20a002e331d9cc1a5eb66ccf8383453e851"
+    },
+    {
+      "path": "retained/browser-5/failure.png",
+      "size": 69655,
+      "sha256": "f75009b3da6c29cbc442654407c04dff62c007eef74602225deebfab7effa949"
+    },
+    {
+      "path": "retained/browser-5/report.json",
+      "size": 22197,
+      "sha256": "808b3bca290f82595a4d818a1b1ec42fc270331569acfc0ba5a95b2f5a13697c"
+    },
+    {
+      "path": "retained/browser-6/report.json",
+      "size": 20605,
+      "sha256": "5675e3e4a556f6fc5b5f7f845dd22cc8ce28daac0b3ec81a9595c164788a2fd6"
+    },
+    {
+      "path": "retained/browser-7/cleared-default.docx",
+      "size": 36619,
+      "sha256": "523fdc0acc20c066e620894084f21023bc2a937389dbc39edf30c47fb71d9834"
+    },
+    {
+      "path": "retained/browser-7/edited-docx.docx",
+      "size": 36873,
+      "sha256": "a03265686b98b748b0e8cce165b6a54d33b7e5aaec032550f2c85f58b697be68"
+    },
+    {
+      "path": "retained/browser-7/edited-docx.png",
+      "size": 81060,
+      "sha256": "0f2f33e48f801e07ac02b68a8d278e32c719dddfda90e9e437669b0b5172fc3a"
+    },
+    {
+      "path": "retained/browser-7/edited-pptx.png",
+      "size": 95692,
+      "sha256": "9602ada2d3908aaa8aa314132144af8439d384870286f75e643faf601b5616b8"
+    },
+    {
+      "path": "retained/browser-7/edited-pptx.pptx",
+      "size": 29551,
+      "sha256": "1ed403fc5165fa29e21e328b29cb1e2738fc14f15cc0a1e70b4e304ba35969a2"
+    },
+    {
+      "path": "retained/browser-7/edited-xlsx.png",
+      "size": 100210,
+      "sha256": "9609732685c5131cd93d542d1ee014c50278d20e3355d5b15d596f830db6a401"
+    },
+    {
+      "path": "retained/browser-7/edited-xlsx.xlsx",
+      "size": 5077,
+      "sha256": "bf1794ecdee036d98b6e0de2e03139bdcea3fa13c6c4bccbe6817cba6616c5ae"
+    },
+    {
+      "path": "retained/browser-7/invalid-fallback.docx",
+      "size": 36620,
+      "sha256": "4443b832cd5101989ec5935514364e1e86a5dd4e946a0e2fbe34b39e4cb49bef"
+    },
+    {
+      "path": "retained/browser-7/missing-fallback.docx",
+      "size": 36619,
+      "sha256": "264d8c6ff798a6eaa81ad53aa978706caa8802dece6fdc1c3d5f96706f84599d"
+    },
+    {
+      "path": "retained/browser-7/new-docx.docx",
+      "size": 36866,
+      "sha256": "642d0fec366204d3961acd0259f847b6518763b1f107b8acdb84baba7429d715"
+    },
+    {
+      "path": "retained/browser-7/new-pptx.pptx",
+      "size": 28731,
+      "sha256": "24bc9e58bb6808a37ad1d157f275e1b55eda9f09abbb49040f8ae533e8b0bdec"
+    },
+    {
+      "path": "retained/browser-7/new-xlsx.xlsx",
+      "size": 4910,
+      "sha256": "742c3b8beaab59560c06d2f90e198d46816bee10ffbd4a7d68a10260fb042866"
+    },
+    {
+      "path": "retained/browser-7/preferences.png",
+      "size": 167668,
+      "sha256": "142598deb8c0de4d3622b19a93c95c80c14f8b26d0525e6614afec4a75c7f0ff"
+    },
+    {
+      "path": "retained/browser-7/redo-docx.docx",
+      "size": 36873,
+      "sha256": "68ea58f7bb9587d29a824dbac6cbbcc84a00e8251734d7328d1916e9d72e5b41"
+    },
+    {
+      "path": "retained/browser-7/redo-pptx.pptx",
+      "size": 29551,
+      "sha256": "3e9c500b8d56686b834b760c628956b04b6d704cbf2cdd7bdcf89d237b56cd93"
+    },
+    {
+      "path": "retained/browser-7/redo-xlsx.xlsx",
+      "size": 5077,
+      "sha256": "bf1794ecdee036d98b6e0de2e03139bdcea3fa13c6c4bccbe6817cba6616c5ae"
+    },
+    {
+      "path": "retained/browser-7/reopened-docx.docx",
+      "size": 36872,
+      "sha256": "2b11d8b9560550733258b4374e8b8fa4bead17aa0dede94585860a7015eb4be8"
+    },
+    {
+      "path": "retained/browser-7/reopened-pptx.pptx",
+      "size": 29551,
+      "sha256": "6fb953be1ed902ca50dca743193bce658b9878326c486f91ad98f644b565971b"
+    },
+    {
+      "path": "retained/browser-7/reopened-xlsx.xlsx",
+      "size": 5077,
+      "sha256": "bf1794ecdee036d98b6e0de2e03139bdcea3fa13c6c4bccbe6817cba6616c5ae"
+    },
+    {
+      "path": "retained/browser-7/report.json",
+      "size": 32714,
+      "sha256": "a33631626c957a0e3da1c753a770e2d9f2bd13c7b93940cae0a922cb67e5994f"
+    },
+    {
+      "path": "retained/browser-7/second-new-docx.docx",
+      "size": 36865,
+      "sha256": "100a7395aacf8cf7812bcc55e96bd027689ff7f6d39648086da46cbc6e2a7eb4"
+    },
+    {
+      "path": "retained/browser-7/second-new-pptx.pptx",
+      "size": 28731,
+      "sha256": "7a5e5f0ff9fd48fed8e2be05a5888e67fbf7a103bfef6e731b37ec98ee2fda35"
+    },
+    {
+      "path": "retained/browser-7/second-new-xlsx.xlsx",
+      "size": 4910,
+      "sha256": "742c3b8beaab59560c06d2f90e198d46816bee10ffbd4a7d68a10260fb042866"
+    },
+    {
+      "path": "retained/browser-7/source.docx",
+      "size": 36847,
+      "sha256": "0cafaf5b58680339aa59debac09d69660f72b5d7f9bbe42bb68e322e04636267"
+    },
+    {
+      "path": "retained/browser-7/source.pptx",
+      "size": 28731,
+      "sha256": "6c18e37ec54e0e5dca393185e48db0f9699ab50243c5b1e69e5ebc36d6d0c774"
+    },
+    {
+      "path": "retained/browser-7/source.xlsx",
+      "size": 4864,
+      "sha256": "6603bba86848d545a06ae31b256070c8d7dc331d72939d090f05dc534935bf3f"
+    },
+    {
+      "path": "retained/browser-7/undo-docx.docx",
+      "size": 36866,
+      "sha256": "8c068b08a38e8df32200280ed3d716bada1514bafa59386097e81381546efb77"
+    },
+    {
+      "path": "retained/browser-7/undo-pptx.pptx",
+      "size": 28731,
+      "sha256": "24bc9e58bb6808a37ad1d157f275e1b55eda9f09abbb49040f8ae533e8b0bdec"
+    },
+    {
+      "path": "retained/browser-7/undo-xlsx.xlsx",
+      "size": 5040,
+      "sha256": "cbb60303c47c6f72bbfdab5bd8fc1b49db375ed45d2f2ed56920b4f0a1c848ec"
+    },
+    {
+      "path": "retained/browser-7/unreadable-fallback.docx",
+      "size": 36618,
+      "sha256": "91d5d1bcb796837aefe86e3f99000c22d03655864dc6e8d0b1595b87d3093e29"
+    },
+    {
+      "path": "retained/standalone-writer/failure.png",
+      "size": 73151,
+      "sha256": "c1320e9f4f9e254693d44845291c315d7cbc3d42a42b30dc4db83f0f53fc9f37"
+    },
+    {
+      "path": "retained/standalone-writer/report.json",
+      "size": 636,
+      "sha256": "ac60332729fe124f949a12f9fb01b3c2e92889818fda32aadfa4d3b678585d32"
+    },
+    {
+      "path": "retained/standalone-writer/start.png",
+      "size": 72695,
+      "sha256": "ff1f165ab69538b5e2c02af9105d2ad41d73739103611bc38e5c92884d7f9970"
+    },
+    {
+      "path": "retained/standalone-writer-2/report.json",
+      "size": 579,
+      "sha256": "74fc5e8eec753190adb812973224effbef60c19f9b6475a3743960861ff1db9f"
+    },
+    {
+      "path": "retained/standalone-writer-2/start.png",
+      "size": 72695,
+      "sha256": "ff1f165ab69538b5e2c02af9105d2ad41d73739103611bc38e5c92884d7f9970"
+    },
+    {
+      "path": "retained/standalone-spreadsheet/report.json",
+      "size": 584,
+      "sha256": "888d374e8b3e44fd0211285c4b8959bde57776a37acc23973c89837203931f00"
+    },
+    {
+      "path": "retained/standalone-spreadsheet/start.png",
+      "size": 79640,
+      "sha256": "75b54407453a7d4b8bd7d142427247aa260b1db62e65197c6656e4aa42a070b1"
+    },
+    {
+      "path": "retained/standalone-presentation/report.json",
+      "size": 585,
+      "sha256": "b7ecc0e4b94d21cb52870142f338ba62ec106e237e8c874326034f255b135317"
+    },
+    {
+      "path": "retained/standalone-presentation/start.png",
+      "size": 77335,
+      "sha256": "08ddbab573b4e6eac1fea62a8df0284f6462293caba8be24ccc2d7ceeb2e7911"
+    },
+    {
+      "path": "retained/final-writer/report.json",
+      "size": 2393,
+      "sha256": "f1b22de26a34e7ec02b4f3b88c51d35328f97d9ac70974177ad7777b0865957a"
+    },
+    {
+      "path": "retained/final-writer/saved.docx",
+      "size": 36867,
+      "sha256": "cf3206eb36260b0ba4dac7b04a0bfba39376395db0b2edb58acdaa71fa350890"
+    },
+    {
+      "path": "retained/final-writer/start.png",
+      "size": 72695,
+      "sha256": "ff1f165ab69538b5e2c02af9105d2ad41d73739103611bc38e5c92884d7f9970"
+    },
+    {
+      "path": "retained/final-spreadsheet/report.json",
+      "size": 2398,
+      "sha256": "0c661e9d92d7e8705f4dc61d6b283935b79df7e3f58df9a6deb42ece664bd4bf"
+    },
+    {
+      "path": "retained/final-spreadsheet/saved.xlsx",
+      "size": 4910,
+      "sha256": "742c3b8beaab59560c06d2f90e198d46816bee10ffbd4a7d68a10260fb042866"
+    },
+    {
+      "path": "retained/final-spreadsheet/start.png",
+      "size": 79640,
+      "sha256": "75b54407453a7d4b8bd7d142427247aa260b1db62e65197c6656e4aa42a070b1"
+    },
+    {
+      "path": "retained/final-presentation/report.json",
+      "size": 2467,
+      "sha256": "129b3aa35505edb1123bcc9458be47c657fda45244cea94b42f402e90dc2df38"
+    },
+    {
+      "path": "retained/final-presentation/saved.pptx",
+      "size": 28731,
+      "sha256": "37804fa471b6285413bd128a98eb8143cf1564c0b324b0d9160af613a8e2c66f"
+    },
+    {
+      "path": "retained/final-presentation/start.png",
+      "size": 77335,
+      "sha256": "08ddbab573b4e6eac1fea62a8df0284f6462293caba8be24ccc2d7ceeb2e7911"
+    },
+    {
+      "path": "retained/type-only-runtime-equivalence.json",
+      "size": 380,
+      "sha256": "cc256fdedb77f23075efda1b107811be2e9fba562853eeab84391fe0f0218174"
+    },
+    {
+      "path": "retained/typecheck-before-assertion.json",
+      "size": 416,
+      "sha256": "668e56ede6f7d3442d5705c776a312cd9a54f9fabd6c63c03e8b4c09edc63b83"
+    }
+  ],
+  "cleanup": {
+    "allTestBrowsersAndViteServersClosed": true,
+    "cuaOrRecordingSessionStarted": false,
+    "nativeAppStarted": false,
+    "noOtherProcessTouched": true
+  },
+  "writes": {
+    "main": false,
+    "tag": false,
+    "release": false,
+    "ci": false,
+    "backend": false
+  }
+}
