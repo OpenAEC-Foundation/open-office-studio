@@ -20,4 +20,4 @@ for (const input of plan.sourceInputs) {
 if (process.argv.slice(2).join(' ') !== '--inspect') {
   throw new Error('BLOCKED: preparation-only harness; no reviewed activation, exact package binding or root host allocation. No native action performed.');
 }
-console.log(JSON.stringify({status:'prepared-disabled', source:plan.application, verifiedGitInputs:plan.sourceInputs.length, executionImplemented:plan.executionImplemented, ready:false, packageBindingPresent:false, allocationPresent:false, nativeResult:'NOT RUN'}, null, 2));
+console.log(JSON.stringify({status:'prepared-disabled', source:plan.application, verifiedGitInputs:plan.sourceInputs.length, executionImplemented:plan.executionImplemented, ready:false, packageBindingPresent:Boolean(plan.producer.artifactId && plan.producer.packageSha256 && plan.producer.canonicalReportSha256), allocationPresent:Boolean(plan.allocation), nativeResult:'NOT RUN'}, null, 2));

@@ -122,3 +122,26 @@ before API/download/install/appstart. JS syntax and Python AST passed. These are
 offline controller checks only. No package download, apt/cargo/install, appstart,
 CI registration/dispatch, local GUI or capture has occurred. The execution adapter
 and proposed host workflow await independent review; they are not native PASS.
+
+
+### Qualified intake contract, still no host/execution GO
+
+Root supplied exact Linux artifact15364018334 (812993182B, ZIP SHA
+07b1dc4f1e682ac3a574235156be52e4ffb665a5f4189ac970abcad61416f992),
+exact member `deb/Open Office Studio_2026.48.2_amd64.deb` (384417328B,
+SHA14bd0ec3cad10b2807cec4b9252cb484418ff519aecd419bbb48e5c2fff58cc2),
+and report artifact15364113030 (674B, ZIP SHA
+c099e829f1abb3345f41335a5d84921c4f251091267e7f64101b960255aad4b3).
+The raw small report copied from root's already downloaded ZIP was independently
+size/SHA verified locally without a second download. Its raw JSON SHA is
+2a91db31a388f3f42a3f772f032cba9f0a54dec413a5fdf9dd7de578b765b57e.
+`input-contract/` retains that exact raw report and root's range-only central
+member directory, SHAfd84b155f96dbfd317e848ca212eb633fbb0e6b73a859b75d11a82df42fa9128.
+The latter explicitly is NOT a full archive verification. All30 listed original
+members (including vendored Python launcher EXEs) are matched by full name/CRC/
+compressed and plain size/method/header offset after the one future actual whole
+ZIP hash check. Only the one selected DEB is emitted; no AppImage or vendor EXEs
+are extracted/executed as separate products. Payload ELF SHA is derived from that
+independently checksum-verified DEB before installation and joined to installed
+and running ELF, not guessed from source. No812MB package download has occurred
+in this chat yet. All execution/allocation guards remain closed for root review.

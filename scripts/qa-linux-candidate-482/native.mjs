@@ -4,7 +4,7 @@ import {spawn,execFileSync} from 'node:child_process';
 import {mkdir,readFile,writeFile,copyFile,readdir,realpath,rm} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {createServer} from 'node:net';
-import {resolve,join,dirname} from 'node:path';
+import {resolve,join,dirname,basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {setTimeout as delay} from 'node:timers/promises';
 const here=dirname(fileURLToPath(import.meta.url)), sha=b=>createHash('sha256').update(b).digest('hex');
@@ -79,6 +79,8 @@ async function launch(kind,file){
  assert.deepEqual(await pids(),[],'No previous Suite process may remain');currentKind=kind;currentFile=file;
  const value=await request('POST','/session',{capabilities:{alwaysMatch:{'tauri:options':{application:app,args:[file]}}}});session=value.sessionId;assert(session);
  await wait(()=>evaluate(`return [...document.querySelectorAll(arguments[0])].some(e=>e.getClientRects().length)`,[kind==='writer'?'[data-testid=yrs-input]':'[data-testid=pptx-slide-canvas]']),'Native intended document did not render',90000);
+ const tab=await evaluate(`const e=document.querySelector('.office-tab[aria-selected="true"]');return e?{text:e.textContent,kind:e.getAttribute('data-soort')}:null`);
+ record({intendedFile:file,actualSelectedTab:tab});assert(tab?.text.includes(basename(file))&&tab.kind===(kind==='writer'?'docx':'pptx'),'Intended source document must be the selected native tab');
  assert.equal(await evaluate('return typeof window.__TAURI_INTERNALS__?.invoke'),'function');
  assert.equal(await evaluate('return Boolean(window.__writerApis||window.__writerWarmup||window.__writerSpelling)'),false);
  const metadata=await evaluateAsync(`const done=arguments[arguments.length-1];Promise.all(['plugin:app|identifier','plugin:app|version','plugin:app|name','conversie_status'].map(cmd=>window.__TAURI_INTERNALS__.invoke(cmd))).then(v=>done({identifier:v[0],version:v[1],name:v[2],runtime:v[3]}),e=>done({error:String(e)}));`);

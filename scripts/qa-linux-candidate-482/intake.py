@@ -27,7 +27,7 @@ assert job['run_id']==p['run'] and job['run_attempt']==p['attempt'] and job['hea
 assert job['status']=='completed' and job['conclusion']=='success'
 jobs=json.loads(api(f"actions/runs/{p['run']}/attempts/{p['attempt']}/jobs?per_page=100"))['jobs']
 assert any(j['id']==p['job'] for j in jobs)
-required=['Linux-pakket bouwen','Linux-installers werkelijk uitpakken en controleren','Pakketrapport bewaren','Native Linux Writer edit, save and full application reopen','Preserve actual native Linux roundtrip proof']
+required=['Linux-pakket bouwen','Linux-installers werkelijk uitpakken en controleren','Run actions/upload-artifact@v4','Pakketrapport bewaren','Native Linux Writer edit, save and full application reopen','Preserve actual native Linux roundtrip proof']
 for name in required:
  matches=[s for s in job['steps'] if s['name']==name];assert len(matches)==1 and matches[0]['conclusion']=='success',name
 write(out/'producer-attempt.json',attempt);write(out/'producer-job.json',job)
@@ -48,6 +48,13 @@ def artifact(pin,name,member,limit):
   assert sum(e.file_size for e in entries)<4*1024**3
   for e in entries:
    path=PurePosixPath(e.filename);assert not path.is_absolute() and '..' not in path.parts and '\\' not in e.filename and ':' not in e.filename and not stat.S_ISLNK(e.external_attr>>16)
+  if name=='open-office-studio-Linux':
+   manifest=PLAN.parent/'input-contract/linux-central-directory.json'
+   assert sha(manifest.read_bytes())==p['centralDirectorySha256']
+   expected=json.loads(manifest.read_bytes())
+   assert expected['artifactId']==pin['id'] and expected['officialArchiveBytes']==pin['bytes']
+   actual=[dict(name=e.filename,uncompressedBytes=e.file_size,compressedBytes=e.compress_size,compressionMethod=e.compress_type,localHeaderOffset=e.header_offset,crc32=f'{e.CRC:08x}') for e in entries]
+   assert actual==expected['members'], 'Exact original member list including vendor launchers; never emit/execute extras'
   assert member in z.namelist() and len([x for x in entries if x.filename==member])==1
   data=z.read(member)
  return data
@@ -59,7 +66,7 @@ report=json.loads(rawReport)
 assert report['platform']=='linux' and report['programma']=='open-office-studio' and report['versie']==app['version']
 data=artifact(archivePin,'open-office-studio-Linux',p['packageMember'],2*1024**3)
 assert sha(data)==p['packageSha256'] and len(data)==p['packageBytes']
-name=PurePosixPath(p['packageMember']).name;assert name=='open-office-studio_2026.48.2_amd64.deb'
+name=PurePosixPath(p['packageMember']).name;assert name=='Open Office Studio_2026.48.2_amd64.deb'
 entry=[x for x in report['pakketten'] if x['naam']==name];assert len(entry)==1 and entry[0]['sha256']==p['packageSha256'] and entry[0]['bytes']==len(data)
 package=out/name;package.write_bytes(data)
 for field,wanted in [('Package','open-office-studio'),('Version',app['version']),('Architecture','amd64')]:
