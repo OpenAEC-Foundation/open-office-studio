@@ -1,0 +1,80 @@
+{
+  "executionApproved": false,
+  "reviewApproved": false,
+  "functionalResult": "NOT_RUN",
+  "application": {
+    "source": "fe4796f778524115e3769fcb88059b0588684d52",
+    "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+    "version": "2026.48.2"
+  },
+  "fixture": {
+    "member": "templates/nieuw.docx",
+    "bytes": 36568,
+    "sha256": "d9086d4aa437d814620135a6dffb06ff940a9dbf5c34a6589d537d9112c41f74",
+    "fullReceiptMemberHashVerified": true,
+    "bodyParagraphs": 1,
+    "bodyText": "",
+    "noteParts": []
+  },
+  "sourceFiles": {
+    "src/tekst/pagina/ui/usePagina.tsx": {
+      "blob": "8aa5e91b9f6bf4d42878043165894dc2a6282722",
+      "sha256": "a7c3f680096a02e82077c624225946f869cc67f557bc5e88588757b01debd568",
+      "workingSourceEquivalentIgnoringOnlyCrLf": true
+    },
+    "src/tekst/pagina/ui/Dialogen.tsx": {
+      "blob": "c2aab35f49cb8d09b84b0075e88d480a23017fff",
+      "sha256": "aa85acb9b6f51ed56cea89615fd178e6d9abbe8ab777562a21a16cc69bdfbe8f",
+      "workingSourceEquivalentIgnoringOnlyCrLf": true
+    },
+    "src/tekst/pagina/noten.ts": {
+      "blob": "d6c1841dc44b92d52849446238d46db2943eb2a6",
+      "sha256": "a47e6562800e2faf6e62f26ed6f63c1186b8b9cc80642609a496358f9bf554d9",
+      "workingSourceEquivalentIgnoringOnlyCrLf": true
+    },
+    "src/grafieken/ui/herladen.ts": {
+      "blob": "43a2c4c066b83bf96007762cb77752bd4971b1a0",
+      "sha256": "b6dce555d9dfd4124c0bf74f11a5113497c0f03fbdd67abf66846061055c688c",
+      "workingSourceEquivalentIgnoringOnlyCrLf": true
+    },
+    "src/i18n/locales/en/writer.json": {
+      "blob": "a3a863e3b6ebb7ab77d9ecb69f0e8cafb6e9d503",
+      "sha256": "8999478c618ccba7f864066b6eee9d31df5862cc7d7163704653a7c2da8befb0",
+      "workingSourceEquivalentIgnoringOnlyCrLf": true
+    }
+  },
+  "sharedReviewedConsumer": "06ae040fb6e788b915da936900c2394c21675782",
+  "scope": "New footnote insertion plus subsequent ordinary body-edit history/download/freshcontext-reimport only; deliberate insertion-reload history reset preserved",
+  "checks": {
+    "oracleAndDisabledGuardsPassed": 14,
+    "failed": 0,
+    "sourceAndReceiptReadOnly": true,
+    "appBrowserServerStarted": false
+  },
+  "runtimeFileSha256": {
+    "qa/bookmarks401-production/contracts.mjs": "d19f25cd4568a8f21d6889fcda20c1efa8638d156c250fcc636f4856fef85986",
+    "qa/bookmarks401-production/pins.json": "8f2f25314101f5695634fd774b32bc7cce56ab4ca5be417a7ed264b5b78e5de6",
+    "qa/bookmarks401-production/cases.mjs": "4723febdf3037d2d30b73cc78403f6abb73195cc20698030b808a7f2df30b520",
+    "qa/bookmarks401-production/runner.mjs": "bbb71f67eda05eabdb2fdbadf105065ffc1a47ac4762f48f1a9d16a69120f196",
+    "qa/bookmarks401-production/supervisor.mjs": "3f66edd831483927e037859b551d5b07f1b6e90861e34a9b18b814b1d456b584",
+    "qa/bookmarks401-production/verify-archive.py": "bb402a2f1eb153516a284ea841ee84e2d72a99e89453fe80aacb9c855169fb77",
+    "qa/bookmarks401-production/qualified-failed-joint.py": "ada2059932f7ebabee1b22194a194a8844f112727b61188072c30d959e60f482",
+    "qa/bookmarks401-production/qualified-failed-joint.json": "c505f834d1ebda3b833e78f751d77b8f84bed3e8dec0a028b91a1c3dc8766601",
+    "scripts/windows-bookmarks-oracle-20261130.mjs": "e45a0e9adccd3cf5f86899ff990a7797097a33f735452e8a8656d9152a2df305",
+    "scripts/windows-saveas-budget-20261130.mjs": "1f69d29211d1ff3b387342dc092f22ad987d41e69a1e76049d2a6f87a17ea827",
+    "qa/footnote-c2-production/contracts.mjs": "3ae2cf263219fcae6396f5b56109106ceb5eb18ff96408045dbf4c0efe626a2a",
+    "qa/footnote-c2-production/runner.mjs": "f0b4c805c963c1ca2645a9b8823228d803700dc96e22f35178c0693f29ebda18",
+    "qa/footnote-c2-production/supervisor.mjs": "e522d27b460a80ec142ef9c155ce86eb6843a1413a3fee42f6e5fd03fc6d2023",
+    "qa/footnote-c2-production/cases.mjs": "b10a3c3522e2bee633ce9b6e39363dce37ab4e916f88b9db05d5d61d918acbaa",
+    "qa/footnote-c2-production/oracle.mjs": "4fb677c00b344d2c1148422d46621699704fe0a8c28cb60dbc68b237ea3ed436"
+  },
+  "pending": [
+    "Independent root code/criteria/deadline review",
+    "One explicit allocation with fresh exact manifest/nonce/absolute clock and existing output binding"
+  ],
+  "limits": [
+    "Historical note insertion acceptance exists; only current C2 production UI gap is targeted.",
+    "Original source overall joint FAIL and priorPrintXmlAuditPending are preserved; this is not C3 or whole-platform acceptance.",
+    "No issue or product fix before independently qualified actual failure."
+  ]
+}
