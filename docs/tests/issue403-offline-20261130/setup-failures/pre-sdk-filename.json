@@ -1,0 +1,38 @@
+{
+  "schema": "issue403-offline-kernel-replay-v1",
+  "app": "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280",
+  "tree": "10d9689f84d53f30118a1a5f06a8dd086a5d9854",
+  "started": "2026-11-30T13:40:20.287Z",
+  "passed": false,
+  "sourceInputs": [],
+  "dependencies": [
+    {
+      "package": "@betteroffice/pptx",
+      "version": "0.5.1",
+      "path": "package.json",
+      "size": 1720,
+      "sha256": "9ea37b6e865dc7680519dcfcae966a79afcf4e32c90fb78c270cced36b4f85aa"
+    },
+    {
+      "package": "@betteroffice/pptx",
+      "version": "0.5.1",
+      "path": "dist/index.js",
+      "size": 15106,
+      "sha256": "26601b384cb381bf01e5b288ef3d92e71751056fe652c56e12464d7d9173f1a9"
+    }
+  ],
+  "arms": [],
+  "limits": [
+    "Offline Node/Windows core SDK execution, not WebKitGTK/native/browser/React scheduling, real save queue, IPC, fonts, layout or app lifecycle acceptance.",
+    "No direct model setters: only public PresentationHandle deleteText through production transformed key dispatcher.",
+    "Untouched-save is core save; notes were not edited and fixture contains no slide-number field. Full app wrapper/flush/React lifecycle is only inspected, not executed.",
+    "ReadCommandContent/snapshot helpers execute against the real kernel; selection return is a thin harness boundary, not native focus."
+  ],
+  "failure": {
+    "name": "Error",
+    "message": "ENOENT: no such file or directory, open 'C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-integratie-2026-11-16-9635\\node_modules\\.pnpm\\@betteroffice+pptx@0.5.1\\node_modules\\@betteroffice\\pptx\\dist\\editorSession-Cl_EWgAi.js'",
+    "stack": "Error: ENOENT: no such file or directory, open 'C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-integratie-2026-11-16-9635\\node_modules\\.pnpm\\@betteroffice+pptx@0.5.1\\node_modules\\@betteroffice\\pptx\\dist\\editorSession-Cl_EWgAi.js'\n    at Object.openSync (node:fs:621:18)\n    at readFileSync (node:fs:487:35)\n    at file:///C:/Users/alper/Desktop/Documents/ChatGPT/code%20slaafjes/work/oos-investigate403-pptx-save-20261130/qa/issue403/replay.mjs:39:128\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\n    at async node:internal/modules/esm/loader:647:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)"
+  },
+  "verdict": "REPLAY_BLOCKED",
+  "finished": "2026-11-30T13:40:20.570Z"
+}

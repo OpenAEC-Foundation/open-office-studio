@@ -1,0 +1,207 @@
+{
+  "schema": "issue403-offline-kernel-replay-v1",
+  "app": "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280",
+  "tree": "10d9689f84d53f30118a1a5f06a8dd086a5d9854",
+  "started": "2026-11-30T13:46:36.975Z",
+  "passed": true,
+  "sourceInputs": [
+    {
+      "path": "scripts/presentatieengine-compatibiliteit.ts",
+      "sha256": "c5dbfa481e9bb6ba21a0ba63c432f82597b3c4e7de9569976670285d27a976de"
+    },
+    {
+      "path": "scripts/presentatie-woordwissen.ts",
+      "sha256": "1338bdbf2ec9e8c1a1f3b3a3fd922f973de5ffe9974d99401c3f493394f3bc72"
+    },
+    {
+      "path": "src/presentatie/weergaveSnapshot.ts",
+      "sha256": "017469e5c84ce3e4a4e3b6ada6044f78dd68931d9c8cb750c2098265af2cabab"
+    }
+  ],
+  "dependencies": [
+    {
+      "package": "@betteroffice/pptx",
+      "version": "0.5.1",
+      "path": "package.json",
+      "size": 1720,
+      "sha256": "9ea37b6e865dc7680519dcfcae966a79afcf4e32c90fb78c270cced36b4f85aa"
+    },
+    {
+      "package": "@betteroffice/pptx",
+      "version": "0.5.1",
+      "path": "dist/chunk-2CPM3HRW.js",
+      "size": 10570,
+      "sha256": "0bb04d96c0ebdf9cbd5d96a212cef21348c597020c09620ea52e0c039f43eee6"
+    },
+    {
+      "package": "@betteroffice/pptx",
+      "version": "0.5.1",
+      "path": "dist/chunk-3TTZUGDD.js",
+      "size": 2185,
+      "sha256": "0616dbceb78d20ce962ee1e41d404bbf7e5553a41158bd70533ec877926733a4"
+    },
+    {
+      "package": "@betteroffice/pptx",
+      "version": "0.5.1",
+      "path": "dist/chunk-B6OFSXHM.js",
+      "size": 20174,
+      "sha256": "013e8bd9d8c64ef6ab08248188a138eca458d9e0c11932e312dc5a4e0df3957a"
+    },
+    {
+      "package": "@betteroffice/pptx",
+      "version": "0.5.1",
+      "path": "dist/chunk-DDNX2Z7E.js",
+      "size": 53697,
+      "sha256": "bc579100b9fc5daa7e05ad348c29ef83026f80bc1caef0400088f400a4902b37"
+    },
+    {
+      "package": "@betteroffice/pptx",
+      "version": "0.5.1",
+      "path": "dist/chunk-JZOLK2OC.js",
+      "size": 29507,
+      "sha256": "7673438fed921d91c3f5abe97eb066d19b8cc9c43bf12c58bc883032dbaaa202"
+    },
+    {
+      "package": "@betteroffice/pptx",
+      "version": "0.5.1",
+      "path": "dist/chunk-NWXUJY6L.js",
+      "size": 16515,
+      "sha256": "0f0a5ec7f3b9f6dc5896e8361cd70e0ca96d1a029413ef5bd3baccc317661620"
+    },
+    {
+      "package": "@betteroffice/pptx",
+      "version": "0.5.1",
+      "path": "dist/chunk-O2XFH626.js",
+      "size": 185,
+      "sha256": "3ade205f0bac96a38ed4ca61f523c5b9a827c69746d45d5a10d3b1ed0d2c89d2"
+    },
+    {
+      "package": "@betteroffice/pptx",
+      "version": "0.5.1",
+      "path": "dist/chunk-YMIVEAXD.js",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "package": "@betteroffice/pptx",
+      "version": "0.5.1",
+      "path": "dist/collaboration.js",
+      "size": 290,
+      "sha256": "b26b97c53f1a7a3d3c8a73996c42b64fb3327a00d51dd3e444c015c3306272a9"
+    },
+    {
+      "package": "@betteroffice/pptx",
+      "version": "0.5.1",
+      "path": "dist/index.js",
+      "size": 15106,
+      "sha256": "26601b384cb381bf01e5b288ef3d92e71751056fe652c56e12464d7d9173f1a9"
+    },
+    {
+      "package": "@betteroffice/pptx",
+      "version": "0.5.1",
+      "path": "dist/worker.js",
+      "size": 46412,
+      "sha256": "012327a2c783257ce128dd31fde48dd808ae2503799f54dda469b2a240afcf40"
+    },
+    {
+      "package": "@betteroffice/pptx",
+      "version": "0.5.1",
+      "path": "dist/generated/pptx_wasm_bg.wasm",
+      "size": 6302176,
+      "sha256": "3a4be9329de1bca77437137ce6417c7910e35c1c7c0e78571bb81f9fe16e5563"
+    },
+    {
+      "package": "@betteroffice/pptx-react",
+      "version": "0.5.1",
+      "path": "dist/chunk-MCMFIO5A.js",
+      "sha256": "e3c0950a4c3b1f03dcf8b67fa0cff523c24ce8722812251c97788e842fcbb85d"
+    }
+  ],
+  "arms": [
+    {
+      "input": "source.pptx",
+      "inputSha256": "d3177101ccf40e13a9a6ecbd8a3bf1a1b9e059b9fd4481d444e748933f435723",
+      "passed": true,
+      "normalizationRequired": true,
+      "phases": [
+        "opened",
+        "untouched-save",
+        "production-dispatcher-delete-9..14",
+        "deleted-save",
+        "reopened-new-kernel-handle"
+      ],
+      "untouchedSaveSha256": "3767aafa060420897ee6d2395e7e469ed382699dd4a84ac653f14144c4f971f4",
+      "untouchedSaveExactNativeBefore": true,
+      "deleteCalls": [
+        {
+          "storyId": "story:slide:0:256:shape:0:0",
+          "start": 9,
+          "end": 14
+        }
+      ],
+      "selection": {
+        "handled": true,
+        "selection": {
+          "storyId": "story:slide:0:256:shape:0:0",
+          "shapeId": "slide:0:256:shape:0",
+          "anchor": 9,
+          "focus": 9
+        }
+      },
+      "titleAfterDelete": "Een mooi ",
+      "savedSha256": "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae",
+      "exactNativePassedOutput": true,
+      "reopenedTitle": "Een mooi "
+    },
+    {
+      "input": "before-saved.pptx",
+      "inputSha256": "3767aafa060420897ee6d2395e7e469ed382699dd4a84ac653f14144c4f971f4",
+      "passed": true,
+      "normalizationRequired": false,
+      "phases": [
+        "opened",
+        "untouched-save",
+        "production-dispatcher-delete-9..14",
+        "deleted-save",
+        "reopened-new-kernel-handle"
+      ],
+      "untouchedSaveSha256": "3767aafa060420897ee6d2395e7e469ed382699dd4a84ac653f14144c4f971f4",
+      "untouchedSaveExactNativeBefore": true,
+      "deleteCalls": [
+        {
+          "storyId": "story:slide:0:256:shape:0:0",
+          "start": 9,
+          "end": 14
+        }
+      ],
+      "selection": {
+        "handled": true,
+        "selection": {
+          "storyId": "story:slide:0:256:shape:0:0",
+          "shapeId": "slide:0:256:shape:0",
+          "anchor": 9,
+          "focus": 9
+        }
+      },
+      "titleAfterDelete": "Een mooi ",
+      "savedSha256": "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae",
+      "exactNativePassedOutput": true,
+      "reopenedTitle": "Een mooi "
+    }
+  ],
+  "limits": [
+    "Offline Node/Windows core SDK execution, not WebKitGTK/native/browser/React scheduling, real save queue, IPC, fonts, layout or app lifecycle acceptance.",
+    "No direct model setters: only public PresentationHandle deleteText through production transformed key dispatcher.",
+    "Untouched-save is core save; notes were not edited and fixture contains no slide-number field. Full app wrapper/flush/React lifecycle is only inspected, not executed.",
+    "ReadCommandContent/snapshot helpers execute against the real kernel; selection return is a thin harness boundary, not native focus."
+  ],
+  "transformedDispatcherSha256": "8e5c578ad6c0d4e4785dea47c0ac27928474d6064a5583963b0f24fba6e8994d",
+  "wasmVersion": "0.0.0",
+  "fixtureSha256": {
+    "source.pptx": "d3177101ccf40e13a9a6ecbd8a3bf1a1b9e059b9fd4481d444e748933f435723",
+    "before-saved.pptx": "3767aafa060420897ee6d2395e7e469ed382699dd4a84ac653f14144c4f971f4",
+    "passed-word-after.pptx": "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae"
+  },
+  "verdict": "NOT_REPRODUCED_OFFLINE_TWO_ARMS",
+  "finished": "2026-11-30T13:46:37.692Z"
+}
