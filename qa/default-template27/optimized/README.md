@@ -1,8 +1,26 @@
 # Disabled optimized Suite consumer for #27 / C2
 
-Prepared for review only. All execution/review flags remain false; C2/source/tree/package/output/allocation/clock/supervisor hashes remain null. No optimized product output, browser, HTTP server, build, runner, download or feedback POST has been started. The original #27 feature `36c2b678` and historical proof `4409e496` are unchanged.
+Current follow-up: root's joint run46416788828 remains **FAIL** at Presentation
+Undo. The edited and purported-undo PPTX files are byte-identical and both retain
+the real referenced notes-body marker; the strict oracle correctly rejected it.
+The changed QA code now requires closed SaveAs modal, editable focused notes and
+enabled notes-specific history before exactly one Ctrl+Z/Y. It records passive
+before/after/failure DOM observations and requires the exact live text transition
+before the existing unchanged saved-XML oracle. No alternate button, retry,
+blind delay or accepted marker is substituted. Raw proof did not capture focus,
+so this identifies a missing test precondition; product/driver causality remains
+open until a separately allocated actual test.
 
-The original `preparation.json`/`preparation-contracts.log` describe the earlier 23-test proposal on `0fe24db0`; they remain historical. The current correction receipt is `correction.json` and its matching log is `correction-contracts.log`.
+All execution/review flags remain false; live C2/source/tree/package/output/
+allocation/clock fields remain null. No new browser/host/download/build was
+started by this follow-up. `notes-history-followup.json` records the current
+bounded tests and old failure qualification. `reuse-existing-output.proposed.json`
+is a **disabled proposal only** for root's one-time qualification/reuse of the
+already-built same-C2 Suite artifact despite later consumer failure. It introduces
+no builder/downloader or permission and cannot certify C3 code. The original #27
+feature `36c2b678` and historical proof `4409e496` are unchanged.
+
+The original `preparation.json`/`preparation-contracts.log` describe the earlier 23-test proposal on `0fe24db0`; `correction.json` and its log describe the subsequent81-test prepared pin. Those receipts remain historical. The protocol baseline below is unchanged; actual joint-run state and this narrow follow-up are recorded above and in the new receipt.
 
 ## Existing producer, one Suite build
 

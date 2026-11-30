@@ -1,0 +1,45 @@
+{
+  "schema": "default-template27-reuse-existing-suite-proposal-v1",
+  "executionApproved": false,
+  "reviewApproved": false,
+  "status": "PROPOSAL_ONLY_NO_HOST_DOWNLOAD_BUILD_OR_RETRY",
+  "existingProduction": {
+    "source": "fe4796f778524115e3769fcb88059b0588684d52",
+    "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+    "route": "/office/",
+    "producer": "89e605584eb9016c8bab2c43f4d99854affb9273",
+    "run": "46416788828",
+    "attempt": "1",
+    "overallConclusion": "FAIL_RETAINED",
+    "frontendStage": "passed; root must independently qualify original stage/source/receipt evidence",
+    "receiptSha256": "453e0703ba0b7d0b259bad2299fb25214582bb04c9b0f553fbc6f4be334ca684",
+    "receiptFileCount": 792,
+    "envelopeSha256": "65bc7351cd9d6149d898ef4312b5313f9a238fa8f227f7d4bf2aabe8d2556a4a",
+    "supervisorReportSha256": "2ab6ec8b862c0571878f6e2a1c44dcf0a942d952b070c5516f4a75eb0a04232a",
+    "failedConsumerReportSha256": "7cbe339d09e18adb6e8ff1a1f400551f574e49ccc6f6406fd81b8966bbf8e5f4"
+  },
+  "fullSuiteArtifact": {
+    "id": null,
+    "size": null,
+    "zipSha256": null,
+    "localRoot": null,
+    "rootQualified": false
+  },
+  "requiredBeforeAnyConsumption": [
+    "Root binds official same-run full-Suite artifact ID/digest/size and downloads it once under its own allocation, not by this author",
+    "Independently qualify actual passed frontend stage, exact C2 source/tree/lock/builder/wrapper and original complete Office envelope, preserving overall FAIL",
+    "Restore a clean exact C2 application checkout and the original Suite output/receipt/envelope without rebasing, rebuilding or changing bytes",
+    "Run the existing source-bound verifyBuildReceipt and independent full inventory: exactly792 regular files, no missing/extra/changed/symlink entries",
+    "Record original producer run/budget/envelope separately from a fresh current consumer allocation/run/nonce/authority/clock; never reuse expired clock or rewrite old execution metadata",
+    "Root reviews this changed consumer code/manifest and separately assigns only necessary #27 and #401 consumers; no automatic next attempt or shared live profile",
+    "Same frozen C2 output is not a test of later C3 source or newly integrated product fixes"
+  ],
+  "preservedConsumerGates": [
+    "Exact expected old producer envelope and receipt hashes, authoritative unchanged verifier, AppRoot/QARoot/producer separation",
+    "Fresh bounded external supervision and existing work/cleanup/network/no-Tauri/no-serviceworker/no-live-feedback rules",
+    "Actual notes focus/editable/enabled-history preconditions and single shortcut, live transition and unchanged strict saved XML oracles",
+    "Source/snapshot/output immutability, fresh context persistence and all remaining required #27 checks"
+  ],
+  "implementedHere": ["notes QA preconditions only"],
+  "notImplementedOrAuthorized": ["frontend builder", "artifact downloader", "new host", "workflow dispatch", "clock reset", "product fix", "alternative undo button", "implicit retry"]
+}

@@ -6,6 +6,44 @@ import {sha256} from './contract.mjs';
 const label={docx:'Text',xlsx:'Spreadsheet',pptx:'Presentation'};
 const newLabel={docx:'New document',xlsx:'New spreadsheet',pptx:'New presentation'};
 const marker='C2DEFAULT27_EDIT';
+/** Passive UI observations only; do not substitute a slide-history shortcut. */
+export function assertNotesHistoryReady(state,expected){
+  assert.equal(state.modalOpen,false,'Notes history requires closed Save as');
+  assert.equal(state.focused,true,'Notes editor must own focus before history key');
+  assert.equal(state.editable,true,'Notes editor is not editable');
+  assert.equal(state.readOnly,false,'Notes editor is read-only');
+  assert.equal(state.historyEnabled,true,'Notes-specific history action is disabled');
+  assert.equal(state.text,expected,'Unexpected notes text before history');
+}
+export function assertNotesHistoryAfter(state,expected){
+  assert.equal(state.focused,true,'Notes history did not retain editor focus');
+  assert.equal(state.editable,true,'Notes editor stopped being editable');
+  assert.equal(state.readOnly,false,'Notes editor became read-only');
+  assert.equal(state.text,expected,'Notes history did not reach exact DOM target');
+}
+async function notesHistory(page,action,beforeText,afterText,budget,report){
+  assert(['undo','redo'].includes(action));
+  const label=action==='undo'?'Undo notes':'Redo notes';
+  const observation={action,phase:'awaiting-preconditions',keyAttempts:0};(report.notesHistory??=[]).push(observation);
+  const capture=()=>budget.work('passive notes '+action+' state',()=>page.evaluate(label=>{
+    const root=document.querySelector('[data-testid="rich-notes-editor"]');
+    const button=document.querySelector('[data-testid="rich-notes-pane"] button[aria-label="'+label+'"]');
+    return {modalOpen:[...document.querySelectorAll('[role="dialog"][aria-modal="true"]')].some(e=>e.getClientRects().length>0),focused:!!root&&(root===document.activeElement||root.contains(document.activeElement)),editable:root?.isContentEditable===true,readOnly:root?.getAttribute('aria-readonly')==='true',historyEnabled:button instanceof HTMLButtonElement&&!button.disabled,text:root?.textContent??null,activeTag:document.activeElement?.tagName??null,activeTestId:document.activeElement?.getAttribute('data-testid')??null};
+  },label),5000);
+  try{
+    await page.getByRole('dialog',{name:'Save as',exact:true}).waitFor({state:'hidden',timeout:budget.workTimeout(10000)});
+    await page.waitForFunction(label=>{
+      const root=document.querySelector('[data-testid="rich-notes-editor"]'),button=document.querySelector('[data-testid="rich-notes-pane"] button[aria-label="'+label+'"]');
+      return root?.isContentEditable===true&&root.getAttribute('aria-readonly')!=='true'&&button instanceof HTMLButtonElement&&!button.disabled;
+    },label,{timeout:budget.workTimeout(10000)});
+    await page.getByTestId('rich-notes-editor').click({timeout:budget.workTimeout(10000)});
+    observation.before=await capture();assertNotesHistoryReady(observation.before,beforeText);
+    observation.phase='sending-one-key';observation.keyAttempts=1;
+    await page.keyboard.press(action==='undo'?'Control+z':'Control+y');
+    await page.waitForFunction(expected=>document.querySelector('[data-testid="rich-notes-editor"]')?.textContent===expected,afterText,{timeout:budget.workTimeout(10000)});
+    observation.after=await capture();assertNotesHistoryAfter(observation.after,afterText);observation.phase='exact-dom-transition';
+  }catch(error){observation.error=String(error);try{observation.afterFailure=await capture();}catch(snapshotError){observation.snapshotError=String(snapshotError);}throw error;}
+}
 async function focus(page,module){
   if(module==='docx')await page.locator('.canvas-page canvas:visible').first().click({position:{x:150,y:100}});
   else if(module==='xlsx')await page.getByTestId('xlsx-scroll').click({position:{x:100,y:100}});
@@ -92,9 +130,13 @@ export async function runCases({newContext,restartContext,url,output,fixtures,re
     const edited=await save(page,module,module+'-edited',output,budget);
     assertTarget(module,edited.bytes,fixture.bytes,marker);check(module+' exact edited target and original controls',true);
     if(module==='xlsx')await page.getByTestId('xlsx-scroll').click({position:{x:100,y:100}});
-    await page.keyboard.press('Control+z');
+    if(module==='pptx'){
+      const sourceText=oracles.presentationTargets(fixture.bytes).notesBody;assert.equal(sourceText,'','This bounded notes fixture must start empty');
+      await notesHistory(page,'undo',marker,sourceText,budget,report);
+    }else await page.keyboard.press('Control+z');
     const undone=await save(page,module,module+'-undo',output,budget);assertTarget(module,undone.bytes,fixture.bytes);check(module+' exact Undo target and controls',true);
-    await page.keyboard.press('Control+y');
+    if(module==='pptx')await notesHistory(page,'redo','',marker,budget,report);
+    else await page.keyboard.press('Control+y');
     const redone=await save(page,module,module+'-redo',output,budget);assertTarget(module,redone.bytes,fixture.bytes,marker);check(module+' exact Redo target and controls',true);
     check(module+' stored snapshots unchanged by editing/history/download',await snapshots(page),original);
     report.saved.push({module,edited:edited.sha256,undo:undone.sha256,redo:redone.sha256});await budget.work('close owned page',()=>page.close(),5000);

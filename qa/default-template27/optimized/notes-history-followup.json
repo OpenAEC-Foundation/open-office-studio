@@ -1,0 +1,104 @@
+{
+  "schema": "default27-notes-history-followup-v1",
+  "status": "SMALL_QA_CORRECTION_PREPARED_NO_RUNTIME_RETRY",
+  "baseConsumer": "afb59e8886e2e43c9de7d20b398c71d552c4e426",
+  "originalRun": "46416788828",
+  "originalConsumerPassed": false,
+  "originalConsumerReport": {
+    "size": 16276,
+    "sha256": "7cbe339d09e18adb6e8ff1a1f400551f574e49ccc6f6406fd81b8966bbf8e5f4"
+  },
+  "readOnlyOriginalEvidence": {
+    ".chord380-supervisor/supervisor-report.json": {
+      "size": 11028,
+      "sha256": "2ab6ec8b862c0571878f6e2a1c44dcf0a942d952b070c5516f4a75eb0a04232a"
+    },
+    "qa-consumer/.local/joint-c2-default27/report.json": {
+      "size": 16276,
+      "sha256": "7cbe339d09e18adb6e8ff1a1f400551f574e49ccc6f6406fd81b8966bbf8e5f4"
+    },
+    "qa-consumer/.local/joint-c2-default27/pptx-edited.pptx": {
+      "size": 29553,
+      "sha256": "d60a51b41f3ac4590054fd36749ac772b0cb723ff91b5bcda59dfb5bc0697c83"
+    },
+    "qa-consumer/.local/joint-c2-default27/pptx-undo.pptx": {
+      "size": 29553,
+      "sha256": "d60a51b41f3ac4590054fd36749ac772b0cb723ff91b5bcda59dfb5bc0697c83"
+    },
+    "application/.local/chord380-optimized-office.build.json": {
+      "size": 85656,
+      "sha256": "453e0703ba0b7d0b259bad2299fb25214582bb04c9b0f553fbc6f4be334ca684"
+    },
+    "application/.local/chord380-optimized-office.office-envelope.json": {
+      "size": 1159,
+      "sha256": "65bc7351cd9d6149d898ef4312b5313f9a238fa8f227f7d4bf2aabe8d2556a4a"
+    }
+  },
+  "productSource": "fe4796f778524115e3769fcb88059b0588684d52",
+  "relevantProductSourceHashes": {
+    "src/presentatie/RijkeNotitieBewerker.tsx": "2875ba4deb5339c52b17e0e580ba8ef60e48d1d566b846d7a1d6a9bbd276ddb4",
+    "src/presentatie/RijkeNotitiesPaneel.tsx": "ce467de992afa997862f9a6d1d280e84ef92e4cacb8301448011674f0af1566f",
+    "src/presentatie/notitiesSessie.ts": "3585267dd0cccbefc6cac6449b228212776182f786e6e0e4fee17ef1a229c0b1",
+    "src/OpslaanAlsDialoog.tsx": "77baf1e62c3f5501aeb371aa5cba497e3353e4239df1ec69ab2f55ac8591ac88",
+    "src/OfficeStudio.tsx": "0f3809a07fb3feb46635881f46d1a29517a9b14b81799f47d8e0910dddc09251"
+  },
+  "oldFailure": {
+    "sameWholeEditedAndUndoBytes": true,
+    "referencedNotesPart": "ppt/notesSlides/oosNotes1.xml",
+    "actualNotesBody": "C2DEFAULT27_EDIT",
+    "expectedUndoBody": "",
+    "oracleCorrectlyRejected": true,
+    "focusEventTargetOrNotesHistoryEnabledCaptured": false,
+    "overallFailurePreserved": true
+  },
+  "sourceQualification": {
+    "notesHistory": "RijkeNotitieBewerker CtrlZ/Y is local to focused editable editor and calls notes-session undo/redo; independent from slide history",
+    "save": "notes session serialization does not clear its own past/future arrays; SaveAs restores previous focus when still connected",
+    "driverGap": "Optimized first SaveAs occurs after first edit; immediate ControlZ had no closed-modal/focus/editable/notesUndo-enabled precondition or transition evidence",
+    "historicalDevDifference": "Earlier Vite consumer performed initial pristine SaveAs before editing, and waited150ms after shortcuts",
+    "causality": "Missing QA precondition is proven by source; old product versus focus/race/history cause not independently proven"
+  },
+  "codeChanges": [
+    "qa/default-template27/optimized/cases.mjs",
+    "qa/default-template27/optimized/contract.test.mjs"
+  ],
+  "manifestSha256": "a5adc6ec5ecf90b2b3ec2b14168aa6dbc40e7d7f583c95c2ad8d2fa77899d20e",
+  "strictOraclesUnchanged": true,
+  "remainingRuntimeInputs": 13,
+  "tests": {
+    "freshContractPassed": 36,
+    "failed": 0,
+    "skipped": 0,
+    "newNegativeCases": 8,
+    "positiveNotesCase": 1,
+    "rawLogSha256": "e80dfc4873d4680a669f68cd994a477874f6b97a2a10c296e939ed24d3deb803",
+    "otherPreparedControls": "54 old budget/supervision/dependency/target-oracle cases unchanged by helper hashes; not rerun",
+    "syntaxPassed": true
+  },
+  "reuseProposal": {
+    "path": "qa/default-template27/optimized/reuse-existing-output.proposed.json",
+    "sha256": "629f42d3ef09789cfb87f618a9825f9a6188aca5d2c8d67d5935ff0dfd8692e0",
+    "approved": false,
+    "builderAdded": false,
+    "downloaderAdded": false,
+    "freshRunOrExpiredClockReuse": false
+  },
+  "claims": {
+    "productFix": false,
+    "appSourceChanged": false,
+    "browserRun": false,
+    "host": false,
+    "download": false,
+    "build": false,
+    "ci": false,
+    "dispatch": false,
+    "main": false
+  },
+  "cleanup": {
+    "localContractChildrenCompleted": true,
+    "ownTempFixturesRemoved": true,
+    "browserOrServerOrCUAStarted": false,
+    "recordingStarted": false,
+    "sharedProcessesTouched": false
+  }
+}

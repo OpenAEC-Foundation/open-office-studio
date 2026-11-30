@@ -4,6 +4,7 @@ import {readFile,mkdtemp,mkdir,writeFile,symlink,rm} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {validateRequest,inspectOutput,below,assertOutputParents} from './contract.mjs';
+import {assertNotesHistoryReady,assertNotesHistoryAfter} from './cases.mjs';
 const closed=JSON.parse(await readFile(new URL('./request.disabled.json',import.meta.url)));
 const now=Date.parse('2026-11-30T11:00:00Z');
 function request(){
@@ -59,4 +60,16 @@ test('fresh QA output permits absent .local but rejects ancestor links',async t=
     try{await symlink(join(root,'other'),join(root,'.local'),process.platform==='win32'?'junction':'dir');}catch(error){if(['EPERM','EACCES','ENOTSUP'].includes(error.code)){t.skip('Host did not permit own symlink/junction creation');return;}throw error;}
     await assert.rejects(assertOutputParents(root,join(root,'.local','fresh')),/symlink/);
   }finally{assert(below(resolve('.local'),root),'Own temporary cleanup must remain inside QA .local');await rm(root,{recursive:true});}
+});
+const notesReady=()=>({modalOpen:false,focused:true,editable:true,readOnly:false,historyEnabled:true,text:'C2DEFAULT27_EDIT'});
+test('notes history precondition accepts exact observed focused editable notes route',()=>{
+  assert.doesNotThrow(()=>assertNotesHistoryReady(notesReady(),'C2DEFAULT27_EDIT'));
+  assert.doesNotThrow(()=>assertNotesHistoryAfter({...notesReady(),text:''},''));
+});
+for(const [key,value]of [['modalOpen',true],['focused',false],['editable',false],['readOnly',true],['historyEnabled',false],['text','stale or another target']]){
+  test('notes history refuses pre-key state '+key,()=>assert.throws(()=>assertNotesHistoryReady({...notesReady(),[key]:value},'C2DEFAULT27_EDIT')));
+}
+test('notes history unchanged marker cannot pass Undo even with correct focus',()=>assert.throws(()=>assertNotesHistoryAfter(notesReady(),''),/exact DOM target/));
+test('notes history wrong focus/read-only cannot pass a coincidentally matching target',()=>{
+  for(const change of [{focused:false},{editable:false},{readOnly:true}])assert.throws(()=>assertNotesHistoryAfter({...notesReady(),text:'',...change},''));
 });
