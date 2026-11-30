@@ -42,7 +42,7 @@ class WitnessTests(unittest.TestCase):
         if '--verify' in args:
             return subprocess.CompletedProcess(args, 1, b'', b'code object is not signed at all\n\xff')
         return subprocess.CompletedProcess(args, 0, b'',
-            b'Identifier=synthetic\nCodeDirectory v=20400 flags=0x2(adhoc) hashes=3\nCDHash=abc123\nTeamIdentifier=not-set\n')
+            b'Identifier=synthetic\nCodeDirectory v=20400 flags=0x2(adhoc) hashes=3\nCDHash=abc123\nCDHashFull=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\nTeamIdentifier=not-set\n')
 
     def test_signature_failure_is_lossless_data_not_signature_acceptance(self):
         before = W.inventory(self.app, time.monotonic() + 10)
@@ -58,6 +58,7 @@ class WitnessTests(unittest.TestCase):
         self.assertEqual(verify['stderr']['sha256'], W.sha(raw))
         self.assertEqual(report['displayFields']['flags'], ['0x2(adhoc)'])
         self.assertEqual(report['displayFields']['CDHash'], ['abc123'])
+        self.assertEqual(report['displayFields']['CDHashFull'], ['0123456789abcdef' * 4])
         self.assertEqual(report['inventory'], before)
         self.assertTrue(report['bundleEntriesUnchanged'])
         self.assertEqual(W.inventory(self.app, time.monotonic() + 10), before)

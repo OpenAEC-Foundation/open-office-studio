@@ -141,6 +141,7 @@ def collect(app, expected, runner=subprocess.run, limit=LIMIT_SECONDS):
         display = report['commands']['codesignDisplay']
         detail = display['stdout']['utf8'] + '\n' + display['stderr']['utf8']
         report['displayFields'] = {'CDHash': re.findall(r'^CDHash=(.*)$', detail, re.MULTILINE),
+                                    'CDHashFull': re.findall(r'^CDHashFull=(.*)$', detail, re.MULTILINE),
                                     'flags': re.findall(r'\bflags=(\S+)', detail),
                                     'Identifier': re.findall(r'^Identifier=(.*)$', detail, re.MULTILINE),
                                     'TeamIdentifier': re.findall(r'^TeamIdentifier=(.*)$', detail, re.MULTILINE)}
