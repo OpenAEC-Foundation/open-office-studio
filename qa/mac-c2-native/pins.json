@@ -1,0 +1,70 @@
+{
+  "appCommit": "fe4796f778524115e3769fcb88059b0588684d52",
+  "appTree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+  "version": "2026.48.2",
+  "packageReady": false,
+  "package": {
+    "runId": 46400351205,
+    "attempt": 1,
+    "jobId": 141784912246,
+    "event": null,
+    "branch": null,
+    "artifactId": null,
+    "zipBytes": null,
+    "zipSha256": null,
+    "dmgMember": null,
+    "dmgBytes": null,
+    "dmgSha256": null,
+    "reportArtifactId": null,
+    "reportZipBytes": null,
+    "reportZipSha256": null,
+    "infoPlistSha256": null,
+    "expectedDeveloperIDTeam": null
+  },
+  "fixtures": [
+    {
+      "role": "writer",
+      "source": "fe4796f778524115e3769fcb88059b0588684d52",
+      "path": "docs/tests/ctrl-backspace-20261130/preflight.docx",
+      "sha256": "0ade183fe9fae3e871b0590996afba8338f02e7fa59d2cf1699a0857d688c6dd",
+      "bytes": 36620,
+      "xmlMember": "word/document.xml"
+    },
+    {
+      "role": "presentation",
+      "source": "fe4796f778524115e3769fcb88059b0588684d52",
+      "path": "docs/tests/issue399-20261130/retained/browser3/word-before.pptx",
+      "sha256": "50d06b122d263c8e1d745a3fb72a58781fcb66c688df1455eb8962441066f0bd",
+      "bytes": 28803,
+      "xmlMember": "ppt/slides/slide1.xml"
+    },
+    {
+      "role": "chord380",
+      "source": "fe4796f778524115e3769fcb88059b0588684d52",
+      "path": "qa/sxc-chord-render/fixtures/calcshapes-converted.xlsx",
+      "sha256": "7b3410fa3b5cb0897bf6a4caf61390e65199aa5e9f5c1f95f3025c49932c1196",
+      "bytes": 18891,
+      "xmlMember": "xl/worksheets/sheet1.xml"
+    },
+    {
+      "role": "bookmark401",
+      "source": "a24828dff365a24a02ce48e4cf324db8a7d70eed",
+      "path": "docs/tests/bookmarks-401-20261130/source.docx",
+      "producerCopy": "qa/mac-c2-native/fixtures/bookmarks401.docx",
+      "gitBlob": "45dae014c89d388cd0ecb55ff3217bbef4b4de0d",
+      "sha256": "b738970e9a07f801dfac273640a01e6d01840f8a69f65dfdf5a64baec226272d",
+      "bytes": 36839
+    }
+  ],
+  "implementedCases": [
+    "writer-word-delete",
+    "presentation-word-delete",
+    "feedback-local-cancel"
+  ],
+  "openCoverage": {
+    "27": "Plan only: real module-default UI -> new unsaved copy -> firstSaveAs ->edit/history ->existingCmdS/newPID; three document modules. Needs extra exact UI/file-panel actions.",
+    "380": "Plan only: modern XLSX chordvisible/no placeholder, realI1=40+2/H1marker, objectparts unchanged/save/newPID. Needs spreadsheet-cell/shape targets.",
+    "401": "Plan only: exact originalb738 fixture, bodyGoTo aftertable+cellGoTo insertionoffsets/UndoRedo/save/newPID. Needs exact bookmark/navigation targets."
+  },
+  "scope": "No full C2 native acceptance until root allocates and verifies open cases. No app build in this consumer."
+}
