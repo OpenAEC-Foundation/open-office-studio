@@ -1,0 +1,237 @@
+{
+  "datum": "2026-11-30",
+  "basis_commit": "3b74ea61bc1e0a53e46cfe83b7c4851f82062f66",
+  "onderwerp": "Volledige normale fontbijdrage van een lokaal herbouwde paragraaf exact toetsen; nog geen fontcache of productpromotie",
+  "bron": {
+    "manifest_bestanden": 4418,
+    "alleen_drie_verwachte_bronbestanden_gewijzigd": true,
+    "Cargo_lock_exact": true,
+    "rustfmt_drie_bestanden_groen": true,
+    "wijzigingen": [
+      {
+        "bestand": "crates/docx-layout/src/measure_blocks.rs",
+        "voor": "36f258cd06568781291cfde5ddbef52dd8f3117a6ebb46045d1cb4ae60e37695",
+        "na": "324ac48d65b761230d5fc2e3e1313db79bdf256d53a9e493159338a369402041"
+      },
+      {
+        "bestand": "crates/docx-edit/src/engine.rs",
+        "voor": "3d12a8ac26f5f145ab8a956a0ea8f6078a4e2862c99600e43893bb0e8bcd9f6d",
+        "na": "5e475d25cc987acf00b9241473f0cb3658b6f9f5d071da3549b08ba0d157c5f6"
+      },
+      {
+        "bestand": "crates/docx-edit/src/bridge/local.rs",
+        "voor": "c6f4738eb608035cc98fa285bf609c6b2218a1b7285d88e2eb11b38c38c3d68f",
+        "na": "aa730e521cf63962eef52d3d16b570a7abbc576cd1ef8ba16dfd47bf014173f0"
+      }
+    ]
+  },
+  "afhankelijkheden_vorige_verkenning": {
+    "bronpinnen_v1": {
+      "crates/docx-edit/src/engine.rs": "36174cee28ec087ee384f7ca00f65a5a95708e7e6e29e8acb9006abaeac32c68",
+      "crates/docx-edit/src/bridge/mod.rs": "dea506242617219f3921ac92e806b183ec11560dbc3caf191e3c0c8410727128",
+      "crates/docx-edit/src/bridge/preview.rs": "a2884b079da98d7bd2b41c8f035121558f7a61058c861e91b5896cd8fd4eed10",
+      "crates/docx-layout/src/measure_blocks.rs": "36f258cd06568781291cfde5ddbef52dd8f3117a6ebb46045d1cb4ae60e37695"
+    },
+    "keten": [
+      "RegionLayoutInput: measurement/defaultfamily, sectionheaderfooterrefs, notes/labels/separators, revisionPreview.",
+      "Gedeelde bridge: Yrs-diff, bronmetadata, stijl/theme/nummering, commentaar/revisies, tekst/tab/field/embed, recursieve celstories, media/groupPicture, SEQ-velden, positiekaarten en lokale/previewregistratie.",
+      "FontRequirementCollector: recursie door tabellen/tekstvakken/vormen; paragraph-wide Han/Kana/Hangul/Arabisch/Hebreeuws; bereikte fontslots, complexscript-vet/cursief, impliciete/defaultfamilies en volgorde.",
+      "Previewcollector heeft extra verborgen/onthulbare blokken, samengevoegde segmentscripts en markerstijlvarianten; blijft op oorspronkelijke resident-route."
+    ],
+    "hypothese": "Gebruik dezelfde volledige bridge tijdelijk wanneer resident-story verouderd/afwezig is en er geen preview/pendingupdate is. Geen nieuwe parser of cache over epochs. Dit elimineert nog niet de tijdelijke volledige bodyblokken; het scheidt alleen resident-/preview-/seedboekhouding van fontverzameling.",
+    "v2": "Actuele resident-story direct hergebruiken; uitsluitend koude/verouderde normale story krijgt tijdelijke blokken. Bron buiten lopende builds voorbereid; pas na beide v1-bouwprocessen vervangen."
+  },
+  "wijziging": "Private bron van actieve kern 269db. Collector vergelijkt named, implicit en used inclusief geordende scripts. Bestaande paragraafherbouw uit LocalLowering::patch gedeeld als read-only helper; muterende patch gebruikt dezelfde helper en ongewijzigde mutatiestaart. Alleen testcode koppelt herbouw aan fontvergelijking. Geen fontresultaatcache of autorisatie over epochs, geen gewijzigd fontquerypad.",
+  "bewijsgrens": {
+    "normale_collector": "name en reach voegen alleen per sleutel eerste familie, geordende unieke scripts en used-verzameling toe; named en implicit worden pas bij finish gecombineerd. Gelijke volledige bijdrage is daarom compositiegetrouw voor voorafgaande/volgende normale paragrafen in de gepinde bron.",
+    "noodzakelijke_negatieve_controle": "Gelijke finish-uitvoer per losse paragraaf is onvoldoende: ongebruikt cs-fontslot kan scripts/volgorde bijdragen zodra een latere paragraaf die familie gebruikt. De negatieve proef toont verschillende globale uitkomsten.",
+    "preview": "collect_preview groepeert segmentscripts over gelijke IDs en heeft extra revealable/listmarker-paden; niet door deze normale vergelijking geaccepteerd.",
+    "cache": "Geen cache of autorisatie over epochs geïmplementeerd. Extern bron-/epoch-/request-/omgeving-/metadata-/mutatiebewijs blijft noodzakelijk; alleen fontbijdragegelijkheid is niet genoeg.",
+    "corpus_positieve_contexten": 216,
+    "engine_invoergevallen": 13
+  },
+  "refactorcontrole": {
+    "opbouw_tokens_exact_na_immutable_seedlookup_en_verplaatsen_pure_delta_berekening": true,
+    "muterende_patchstaart_tokens_exact": true,
+    "geen_dubbele_formatter": true
+  },
+  "rusttests": {
+    "layout_font": {
+      "geslaagd": 26,
+      "filtered_out": 576,
+      "ignored": 0,
+      "nieuwe_tests": 3,
+      "contextcombinaties": 216
+    },
+    "edit_lib": {
+      "geslaagd": 1047,
+      "filtered_out": 0,
+      "ignored": 2,
+      "genegeerde_tests": [
+        "perf_probe_region_apply_input: bestaande expliciete prestatieproef",
+        "preview_probe: bestaande expliciete prestatieproef met DOCX_PREVIEW_PROBE"
+      ],
+      "nieuwe_tests": 1,
+      "nieuwe_invoergevallen": 13
+    },
+    "opdrachten": [
+      {
+        "naam": "layout-font-definitief",
+        "code": 0,
+        "seconden": 0.22722336906008422,
+        "opdracht": [
+          "cargo",
+          "test",
+          "-p",
+          "betteroffice-docx-layout",
+          "--lib",
+          "font",
+          "--locked",
+          "--offline",
+          "--",
+          "--test-threads=4"
+        ]
+      },
+      {
+        "naam": "edit-lib-definitief",
+        "code": 0,
+        "seconden": 691.6457076871302,
+        "opdracht": [
+          "cargo",
+          "test",
+          "-p",
+          "betteroffice-docx-edit",
+          "--lib",
+          "--features",
+          "wasm,tiff,metafile,heap-stats",
+          "--locked",
+          "--offline",
+          "--",
+          "--test-threads=4"
+        ]
+      }
+    ],
+    "nieuwe_invarianten": "Herbouwde volledige paragraaf-JSON exact gelijk aan volledige bridge-lowering; bronbytes, statevector en EngineStats ongewijzigd. Invoegingen met Latin/Han/Kana/Arabisch/Hebreeuws/emoji, vet/cursief/nieuwe familie/kleur. Ongebruikte slotwijziging met gelijke losse finish maar verschillende globale fonts wordt afgewezen.",
+    "grens": "Volledige host-lib van docx-edit met wasm/tiff/metafile/heap-stats; alleen fontfilter van docx-layout. Geen volledige Rustworkspace/clippy of wasm32-only testacceptatie."
+  },
+  "bouw": {
+    "definitief": {
+      "sha256": "f2b9750607212012464c669112e4e5b0326fa5a56c6087cceacbff257e67f564",
+      "bytes": 24423405,
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "basis_actieve_wasm_sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81"
+    },
+    "stappen": [
+      {
+        "naam": "wasm",
+        "code": 0,
+        "seconden": 255.49600051087327,
+        "opdracht": [
+          "cargo",
+          "build",
+          "-p",
+          "betteroffice-docx-edit",
+          "--lib",
+          "--features",
+          "wasm,tiff,metafile,heap-stats",
+          "--target",
+          "wasm32-unknown-unknown",
+          "--release",
+          "--locked",
+          "--offline"
+        ]
+      },
+      {
+        "naam": "bindgen",
+        "code": 0,
+        "seconden": 10.264618813060224,
+        "opdracht": [
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/font-hergebruik/gereedschap/bindgen/wasm-bindgen",
+          "--target",
+          "web",
+          "--out-name",
+          "docx_edit",
+          "--out-dir",
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/font-paragraafbijdrage/kern",
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/font-paragraafbijdrage/target-wasm/wasm32-unknown-unknown/release/docx_edit.wasm"
+        ]
+      },
+      {
+        "naam": "optimalisatie",
+        "code": 0,
+        "seconden": 126.44883766607381,
+        "opdracht": [
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/font-hergebruik/gereedschap/binaryen/bin/wasm-opt",
+          "-O3",
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/font-paragraafbijdrage/kern/docx_edit_bg.wasm",
+          "-o",
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/font-paragraafbijdrage/kern/opt.wasm"
+        ]
+      }
+    ],
+    "eerste_kern": {
+      "sha256": "f2b9750607212012464c669112e4e5b0326fa5a56c6087cceacbff257e67f564",
+      "bytes": 24423405,
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "basis_actieve_wasm_sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81"
+    },
+    "interface": {
+      "zelfde_namen_en_soorten": true,
+      "imports": 30,
+      "exports": 298,
+      "grens": "Geen volledige functietypesignaturen of native instantiatie; bestaande SDK-glue wordt afzonderlijk in corpus gebruikt."
+    }
+  },
+  "corpus": {
+    "geslaagd": true,
+    "gevallen": 30,
+    "updates": 43,
+    "velden": [
+      "font_sha256",
+      "blokken_sha256",
+      "layout_sha256",
+      "frame_sha256",
+      "layout_fout",
+      "staat_sha256"
+    ],
+    "alle_layouts_en_frames_gelukt": true,
+    "bron_en_vector_na_font_en_layout_exact": true,
+    "referentie_wasm": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81",
+    "kandidaat_wasm": "f2b9750607212012464c669112e4e5b0326fa5a56c6087cceacbff257e67f564",
+    "grens": "Componenthashes, geen native of pixelacceptatie."
+  },
+  "corpus_grens": "30 gevallen/43 updates. Bestaande SDK-glue. Bronstaat/vector, body, marges, metadata, fontJSON, blokprojectie exact; 43 retained-regionlayouts en displayframebytes exact. Bron/vector ook na font en layout. Gelijke componentframebytes zijn geen volledige visuele/native acceptatie. Imports/exports alleen namen en soorten, geen volledige statische signaturescan.",
+  "proefproblemen": [
+    "Eerste nieuwe enginefixture gebruikte handmatig paragraafoffset1 bij storypositie2; strikte volledige paragraafvergelijking faalde terecht. Eigen eerste volledige testrun na deze geïsoleerde fout gestopt. Eerste bron/test/logs en stopreden behouden. Fixture gebruikt daarna bestaande lokale offsetmapping vóór invoeging. Geen assert versoepeld en geen productfout afgeleid. Gerichte test daarna groen en definitieve volledige lib opnieuw groen."
+  ],
+  "behoud": {
+    "desktopreferenties_exact": 79,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 79
+  },
+  "besluit": {
+    "productpromotie": false,
+    "fontcache_gebouwd": false,
+    "native_kandidaat_gebouwd": false,
+    "snelheidsclaim": false,
+    "writer_lag_open": true,
+    "issues_of_migratiegebieden_gesloten": false
+  },
+  "niet_gedaan": [
+    "Geen native GUI/type/selectie/feedback/IME/fontfallback/langelevensduur- of pixelacceptatie, geen nieuwe Tauri-binary/installer/geïnstalleerde koppeling.",
+    "Geen journaalfeature/schema3, andere platforms/edities/hosted/CI. Geen volledige producttestsuite/TypeScript/frontend/native build. Getrackte productcode/vendor/dist ongewijzigd.",
+    "Geen fontresultaat hergebruikt over bronversies. De read-only helper bouwt één paragraaf en is geen streaming-bodycollector. Preview is uitgesloten van de bijdragevergelijking."
+  ],
+  "volgende_concrete_stap": "Koppel deze volledige normale bijdragevergelijking privé aan het bestaande strikte remotemutatiebewijs en één begrensd font-only resultaat. Bewaak exacte bron/epoch/request/env/metadata en alle vervangings-/reload-/preview-/pending-/foutgrenzen; onzeker betekent bestaande volledige route. Geen resident-body of paginacache over epochs hergebruiken. Eerst exacte font-, layout-, frame- en cache-/bronvectorcorpora; alleen een werkelijk lichtere kandidaat vervolgens native op tussentijdse feedback, levensduur en korte/rijke ABBA toetsen. Writer-lag eerst, overige issues/Rustgebieden daarna, Database laatst.",
+  "archief": {
+    "bestand": "2026-11-30-writer-font-paragraafbijdrage.tar.gz",
+    "sha256": "0cff82c62280f5e6cb3dcf2961f69edc3aa83dc270adec49b1e231d53452c473",
+    "bestanden": 59,
+    "manifest_sha256": "d74aeb5c37c2ac80c54d0544d94020a9a4d77593aaa3bcee7163df3e8f432067",
+    "alle_manifestbestanden_teruggelezen_en_exact": true,
+    "uitgesloten": "Volledige bronkopie, targets en twee Wasm/gluebundels. Drie volledige definitieve gewijzigde bronbestanden, oorspronkelijke foute enginefixture, patches, scripts, bronpinnen en alle testuitkomsten opgenomen. Beide eigen Wasm-kernen lokaal behouden."
+  }
+}
