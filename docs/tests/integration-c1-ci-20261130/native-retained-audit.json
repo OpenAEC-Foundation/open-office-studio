@@ -1,0 +1,80 @@
+{
+  "scope": "Original failed runs retained; partial passes do not change overall failure",
+  "audits": [
+    {
+      "platform": "windows",
+      "applicationCommit": "7d34e682694dd5c9f4afaf525abd1627863e9883",
+      "run": 46399146452,
+      "sourceEvidenceCommit": "f5a1a12de2e408a4851fdcbeba660aff9b17cc8a",
+      "artifactBytes": 866122,
+      "artifactSha256": "2fd49482f51006d83781188472799056e584f2bd959ba01d3b06f7b98716fe79",
+      "members": 24,
+      "allCRCsValid": true,
+      "noDownload": true,
+      "reports": [
+        {
+          "path": ".local/windows-combination/report.json",
+          "sha256": "679c236036cf0347cefba781820f32e497e567abbd41117e2d6cd64a4cacf331",
+          "status": "failed",
+          "failure": "Error: UNEXPECTED_SAVEAS_NO_AUTOFILL_OR_ALTERNATE_SAVE\n    at saved (file:///D:/a/open-office-studio/open-office-studio/scripts/windows-combination-case-20261130.mjs:33:290)\n    at async file:///D:/a/open-office-studio/open-office-studio/scripts/windows-combination-case-20261130.mjs:44:272\n    at async testCombination (file:///D:/a/open-office-studio/open-office-studio/scripts/windows-combination-case-20261130.mjs:36:13)\n    at async file:///D:/a/open-office-studio/open-office-studio/scripts/windows-combination-native-20261130.mjs:238:16",
+          "keys": [
+            "status",
+            "identity",
+            "jobStarted",
+            "nativeDeadline",
+            "preparationDeadline",
+            "harnessCommit",
+            "harnessSha256",
+            "checks",
+            "errors",
+            "cleanup",
+            "signatureObservations",
+            "platform",
+            "limits",
+            "producerBinding",
+            "payloadExecutableSha256",
+            "installedExecutableSha256",
+            "fileVersion",
+            "combination",
+            "error",
+            "failureState",
+            "processes"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "applicationCommit": "7d34e682694dd5c9f4afaf525abd1627863e9883",
+      "run": 46398525338,
+      "sourceEvidenceCommit": "c271b3d5957432bf36bf274b1e94b7cc4af500f3",
+      "artifactBytes": 1224318,
+      "artifactSha256": "deb1b01d2dceb5331dcb874b4edfa11be0f2b3a59b5ad3708de488013f7b2589",
+      "members": 46,
+      "allCRCsValid": true,
+      "noDownload": true,
+      "reports": [
+        {
+          "path": "linux-candidate-482-native/report.json",
+          "sha256": "230074db697633bd5272e4da44cb5bec087a81e49178d04af923140de1327cd2",
+          "status": "failed-normal-lifecycle-or-cleanup",
+          "failure": "AssertionError [ERR_ASSERTION]: Linux native-input boundary control: punctuation\n\n'' !== 'woord'\n\n    at feedbackControls (file:///home/runner/work/open-office-studio/open-office-studio/scripts/qa-linux-candidate-482/native.mjs:156:103)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/runner/work/open-office-studio/open-office-studio/scripts/qa-linux-candidate-482/native.mjs:176:23",
+          "keys": [
+            "status",
+            "application",
+            "harness",
+            "contract",
+            "steps",
+            "cases",
+            "lifecycle",
+            "cleanup",
+            "limits",
+            "budget",
+            "error",
+            "failureFocus"
+          ]
+        }
+      ]
+    }
+  ]
+}
