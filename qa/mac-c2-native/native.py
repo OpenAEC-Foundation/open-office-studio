@@ -5,6 +5,7 @@ from contract import *
 from commands import Commands
 from package import obtain,qualify
 from oracles import exact,read
+from darwin_xattr import DarwinXattrReader
 
 IDENTITY_FIELDS=['identifier','version','infoSha256','executableSha256','inventorySha256','quarantineSha256','signatureType','signatureVerificationPassed','validAdhocBundle','actualArchitecture']
 def same_identity(before,after):
@@ -183,6 +184,10 @@ def main():
     signal.signal(signal.SIGTERM,interrupted);signal.signal(signal.SIGINT,interrupted)
     report={'status':'RUNNING','appCommit':APP,'appTree':TREE,'requestSha256':sha(Path(args.approval).read_bytes()),'signatureQualificationMode':a['signatureQualificationMode'],'signatureVerificationPassed':False,'signedReleaseAcceptance':False,'fullC2Acceptance':False,'openCoverage':p['openCoverage'],'cases':[],'cleanup':None}
     try:
+        report['phase']='READ_ONLY_DARWIN_METADATA_PREFLIGHT'
+        probe=DarwinXattrReader().preflight(own/'owner.json')
+        write_json(activeproof/'darwin-xattr-preflight.json',probe)
+        report['phase']='AUTHENTICATED_PACKAGE_AND_NATIVE_GATES'
         dmg,dmgsha=obtain(own,activeproof,commands,float(os.environ['OOS_WORK_UNTIL']))
         mount=own/'mount';mount.mkdir();commands.run(['hdiutil','attach','-readonly','-nobrowse','-mountpoint',mount,dmg],timeout=90)
         apps=list(mount.glob('*.app'));require(len(apps)==1,'Exactly one Suite app in own C2 DMG')

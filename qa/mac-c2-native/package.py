@@ -3,6 +3,7 @@ from pathlib import Path, PurePosixPath
 import json, plistlib, shutil, stat, zipfile, time
 from contract import *
 from ci_qualification import scope as ci_scope,failed_stub
+from darwin_xattr import DarwinXattrReader
 
 def directory(z):
     rows=z.infolist();names=[r.filename for r in rows]
@@ -71,11 +72,10 @@ def signature_kind(verify_code,display_code,verification,detail):
     raise ValueError('Inconsistent/unknown actual signature; no launch or bypass')
 
 def quarantine(app):
-    rows=[];app=Path(app).resolve();paths=[app]+sorted(app.rglob('*'))
+    rows=[];app=Path(app).resolve();paths=[app]+sorted(app.rglob('*'));reader=DarwinXattrReader()
     for path in paths:
-        attrs=os.listxattr(path,follow_symlinks=False)
-        if 'com.apple.quarantine' in attrs:
-            raw=os.getxattr(path,'com.apple.quarantine',follow_symlinks=False)
+        raw=reader.read_quarantine(path)
+        if raw is not None:
             rows.append({'path':path.relative_to(app).as_posix(),'bytes':len(raw),'sha256':sha(raw)})
     state={'complete':True,'visitedPaths':len(paths),'values':rows}
     return {**state,'sha256':sha(json.dumps(state,sort_keys=True,separators=(',',':')).encode()),'readOnly':True,'attributesModified':False}

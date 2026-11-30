@@ -56,11 +56,13 @@ class CIQualification(unittest.TestCase):
     def test_quarantine_read_is_observation_never_mutation(self):
         with tempfile.TemporaryDirectory() as temp:
             app=Path(temp)/'own.app';app.mkdir();file=app/'content';file.write_bytes(b'own')
-            with patch('package.os.listxattr',create=True,return_value=['com.apple.quarantine']),patch('package.os.getxattr',create=True,return_value=b'own synthetic quarantine'):
+            with patch('package.DarwinXattrReader') as fake:
+                fake.return_value.read_quarantine.return_value=b'own synthetic quarantine'
                 result=quarantine(app)
             self.assertTrue(result['complete']);self.assertFalse(result['attributesModified']);self.assertEqual(result['visitedPaths'],2)
             self.assertEqual(file.read_bytes(),b'own')
-            with patch('package.os.listxattr',create=True,side_effect=PermissionError('unreadable')):
+            with patch('package.DarwinXattrReader') as fake:
+                fake.return_value.read_quarantine.side_effect=PermissionError('unreadable')
                 with self.assertRaises(PermissionError):quarantine(app)
     def test_copy_and_posttrial_cannot_change_binary_or_quarantine(self):
         before=dict(identifier='org.openaec.office-studio',version='2026.48.2',infoSha256='a'*64,executableSha256='b'*64,inventorySha256='c'*64,quarantineSha256='d'*64,signatureType=contract.CI_MODE,signatureVerificationPassed=False,validAdhocBundle=False,actualArchitecture='arm64')
