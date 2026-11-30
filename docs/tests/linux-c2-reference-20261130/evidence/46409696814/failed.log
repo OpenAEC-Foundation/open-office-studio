@@ -1,0 +1,28 @@
+native	Native work15min maximum and original jobstart plus22min cutoff	﻿2026-11-30T11:30:32.3068321Z ##[group]Run python3 scripts/qa-linux-candidate-482/budget.py work dbus-run-session -- xvfb-run -a timeout --signal=TERM --kill-after=20s 15m node scripts/qa-linux-candidate-482/native.mjs .local/linux-candidate-482-native
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:30:32.3069851Z ^[[36;1mpython3 scripts/qa-linux-candidate-482/budget.py work dbus-run-session -- xvfb-run -a timeout --signal=TERM --kill-after=20s 15m node scripts/qa-linux-candidate-482/native.mjs .local/linux-candidate-482-native^[[0m
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:30:32.3108818Z shell: /usr/bin/bash -e {0}
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:30:32.3109370Z env:
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:30:32.3112013Z   GH_TOKEN: ***
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:30:32.3112408Z   OOS_ALLOCATION_TOKEN: bb7058a4-e1b4-4ff0-a262-ab57e16c3246
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:30:32.3113034Z   OOS_REQUEST_SHA256: f2d1d3370b285169c83a92e38225f78626050c51ce78bcba87fe4fdbf0a8ec90
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:30:32.3113568Z   PYTHONUTF8: 1
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:30:32.3114110Z   OOS_CANDIDATE_SOURCE: /home/runner/work/open-office-studio/open-office-studio/.local/application-source
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:30:32.3114868Z   OOS_DRIVER_INSTALL_ROOT: /home/runner/work/open-office-studio/open-office-studio/.local/qa-tauri-driver
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:30:32.3115792Z   OOS_JOB_START_EPOCH: 1796038129
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:30:32.3116158Z ##[endgroup]
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:30:32.3332204Z work: 1216.7s remaining on original job clock
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:30:33.6643583Z {"cases": 29}
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:31:30.0966132Z node:internal/modules/run_main:123
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:31:30.0966847Z     triggerUncaughtException(
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:31:30.0967490Z     ^
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:31:30.0967731Z 
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:31:30.0968097Z DOMException [TimeoutError]: The operation was aborted due to timeout
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:31:30.0968808Z     at node:internal/deps/undici/undici:15456:13
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:31:30.0969552Z     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:31:30.0970743Z     at async request (file:///home/runner/work/open-office-studio/open-office-studio/scripts/qa-linux-candidate-482/native.mjs:55:17)
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:31:30.0972013Z     at async screenshot (file:///home/runner/work/open-office-studio/open-office-studio/scripts/qa-linux-candidate-482/native.mjs:70:44)
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:31:30.0973054Z     at async feedbackControls (file:///home/runner/work/open-office-studio/open-office-studio/scripts/qa-linux-candidate-482/native.mjs:179:3)
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:31:30.0973957Z     at async file:///home/runner/work/open-office-studio/open-office-studio/scripts/qa-linux-candidate-482/native.mjs:214:37
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:31:30.0974449Z 
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:31:30.0974585Z Node.js v22.23.5
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:31:30.1342020Z ##[error]Process completed with exit code 1.

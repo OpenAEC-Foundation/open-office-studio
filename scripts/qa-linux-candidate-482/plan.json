@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "ready": true,
+  "ready": false,
   "executionImplemented": true,
-  "reason": "New explicit single C2 clipboard correction core allocation; old C1/C2 failures untouched, no retry",
+  "reason": "Consumed clipboard allocation46409696814 stopped on W3C screenshot before reference9 deletion; no seal or product result",
   "application": {
     "commit": "fe4796f778524115e3769fcb88059b0588684d52",
     "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
@@ -29,7 +29,7 @@
     "centralDirectorySha256": "d4ecaa6872051313ace31419e00cd4c9c4638e2167e8fe89b6b452d03575cedc"
   },
   "allocation": {
-    "approved": true,
+    "approved": false,
     "host": "ubuntu-22.04",
     "token": "bb7058a4-e1b4-4ff0-a262-ab57e16c3246",
     "workflowRef": "OpenAEC-Foundation/open-office-studio/.github/workflows/linux-c2-reference-482.yml@refs/heads/codex/linux-c2-reference-20261130",
@@ -40,7 +40,9 @@
     "noRetry": true,
     "qaCodeCommit": "59f97324660f325e25d1498909cf6f0168ebd0cc",
     "requestPath": "docs/tests/linux-c2-reference-20261130/activation-clipboard/request.json",
-    "requestSha256": "f2d1d3370b285169c83a92e38225f78626050c51ce78bcba87fe4fdbf0a8ec90"
+    "requestSha256": "f2d1d3370b285169c83a92e38225f78626050c51ce78bcba87fe4fdbf0a8ec90",
+    "consumedExecutionRun": 46409696814,
+    "status": "consumed-reference-capture-stop"
   },
   "host": {
     "required": "disposable Linux CI VM, exclusive operator, no user GUI",
