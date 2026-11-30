@@ -1,14 +1,15 @@
 {
   "schema": "joint-c2-admin-registration-preparation-v1",
   "status": "MANUAL_ENTRY_PREPARED_NO_DISPATCH_ROOT_REVIEW_PENDING",
-  "code": "b05ce2eb78d75e5d348f1e1d3cec1044e65684d9",
-  "tree": "7ed108e642a27d448a1294341753a71ab1daf81e",
+  "code": "26ecf8da28a1ec35f7a8d08206a48588de976fd2",
+  "tree": "a3e6b699304bafcef53d731747d3e5fb85a70eda",
   "branch": "codex/joint-c2-browser-admin-20261130",
   "priorPreparationReceiptSha256": "17da5568a43bdce8c0e9e27ba5ca435c5c8e0d56884d26746e8a4e65c7fd4aac",
-  "filesSha256": "6deb58bfbc8445a8d57ccda1ea9d6ef76fe6ad9826a7a707ba338cbeadf8dbfc",
+  "supersedesRegistrationReceiptSha256": "6dbe93b1a81484c62f69f9402d42a5b8fbbede3d8698542850ac339fadfbdfcf",
+  "filesSha256": "da3bc7aa1b4f5270602009e7067a30f6006e491fe0cc054e60396b40608ae101",
   "helpers": {
-    "qa/joint-c2/admin.py": "d23869cd3bc8e6b28c9c239bfe781b684fb8d6e463acd245b1516d1406dfd121",
-    "qa/joint-c2/admin_test.py": "4fac03481c7f93a69a8fb7412f520ece988f4ceae62b3086f854498ca3b04b8b",
+    "qa/joint-c2/admin.py": "81ba32ab26b54edf93b3673182cf3d39928104b04854f99760571144bc8c3b35",
+    "qa/joint-c2/admin_test.py": "b927ff7b111228853dc00a562cd10ebf61cdadb551d6f3d008559b769a2d0e98",
     "qa/joint-c2/prerequisites.mjs": "2afb1f1aa35225cce037c239ae71603b11a83fc58ff6b18afc54ce87cf744843",
     "qa/joint-c2/request.disabled.json": "50c98e7edd65b44a85ee2a960989901ff9536b480890a19a25ff64eb68f7aedc",
     ".github/workflows/joint-c2-browser-admin.yml": "f54e4622e58f9e8d1964d8cc6bca1c8355ccffa121fd027e552adf4f3ef12ad3",
@@ -63,12 +64,26 @@
     },
     "newUnregisteredWorkflowStillDisabled": true
   },
+  "supervisorBoundaryCorrection": {
+    "noSudo": true,
+    "noOsLibraryInstaller": true,
+    "chromiumCommand": [
+      "pnpm",
+      "exec",
+      "playwright",
+      "install",
+      "chromium"
+    ],
+    "onlyProducerCommandDelta": "app-fetch --depth=1",
+    "missingHostLibraries": "hard ldd failure before frontend; no fallback or elevated root tree",
+    "priorWithDepsProposal": "preserved historically; superseded by this correction"
+  },
   "validation": {
     "pythonContracts": 23,
     "nodeDerivationContracts": 7,
     "failed": 0,
     "skipped": 0,
-    "rawLogSha256": "ef48dabd4870d709e1ab413329c41c264add23ac43e3b72f8ab052c356ddbda5",
+    "rawLogSha256": "df5ed0ff8b5f6b207e10c0b6c77a85a718c0ef530bd412e5d8a342b9854c7b60",
     "yamlParserReportSha256": "b5146716ed670e9373f5203545f4ae6c964a27eb1afbf076d34a38f0446d7436",
     "yamlPassed": true,
     "yamlParserSha256": "580f571bf063e2256b51b3946a035bc452fc0e22808d5547b198baea39923a32",
@@ -89,6 +104,7 @@
     "qa/joint-c2/preparation.json",
     "qa/joint-c2/prerequisites.mjs",
     "qa/joint-c2/reference-eol-receipt.json",
+    "qa/joint-c2/registration-preparation.json",
     "qa/joint-c2/request.disabled.json",
     "qa/joint-c2/yaml-parse.json"
   ],
@@ -110,7 +126,7 @@
   "remainingGates": [
     "Independent root exact-source/workflow/manifest/cache/EOL review and final receipt metadata",
     "Fresh live source/tree/review hashes, nonce and absolute authority supplied by root",
-    "Actual manual GitHub acceptance/attempt1/platform/tool/cache/time setup",
+    "Actual manual GitHub acceptance/attempt1/platform/tool/cache/time setup and existing hosted-image OS libraries",
     "Actual producer build, both consumers and owned-tree cleanup",
     "Actual complete Suite/proof artifact retention within original20min; no timing guarantee inferred",
     "Independent official output/receipt/envelope/fullinventory review before later reusing output"
