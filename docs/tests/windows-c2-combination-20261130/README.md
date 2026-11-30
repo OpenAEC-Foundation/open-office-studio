@@ -13,3 +13,7 @@ One absolute10min interaction budget for ALL cases;60sec cleanup;25min job with2
 29 portable contracts/oracles PASS,JavaScript syntax and PowerShell parser PASS; no app/host/download was started during preparation. See readiness.json and extension-plan.json; code requires independent review and actual C2 package binding before activation.
 
 Independent review rejected three earlier QA false positives: extra DOCX tab,PPTX title break and XLSX Z99 value. Oracle-repair.json records the narrow corrections and exact retained negative binaries. Target-control inventories and strict parser failures now apply; nonempty cells are compared across every declared worksheet. Before physical native path typing and Save,the same owned-field/foreground checks are repeated without corrective focus actions. Native behavior remains unexecuted.
+
+## Original attempt 46407163124
+
+FAIL is retained: first Writer preflight could not observe a matching save terminal through either passive CDP observer. The retained real DOCX contains Een mooi woord! and screenshot shows the same text, actual editor focus and clean title, so no product save failure is inferred. Required terminal, normal fullquit/newPID and all functional398/399/397/27/380 cases remain unaccepted/NOT RUN. Package/source/fullZIP/NSIS/payload==installed and4actualNotSigned gates passed;30 pure guards passed. Exact original proof ZIP/raw report plus Q/W/R and queue/hash evidence are retained under attempt-46407163124. Request closed; no automatic retry.
