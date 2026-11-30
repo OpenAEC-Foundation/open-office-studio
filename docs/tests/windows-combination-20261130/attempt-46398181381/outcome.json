@@ -1,0 +1,41 @@
+{
+  "status": "FAIL_SHALLOW_CHECKOUT_BEFORE_PACKAGE_API_DOWNLOAD_INSTALL_OR_APP",
+  "run": 46398181381,
+  "attempt": 1,
+  "job": 141777462794,
+  "executionCommit": "a2facd724323e8a6632e3ad47ee313f85f1234ec",
+  "frozenHarnessCommit": "ecefabb819c9503f3b32006a2fe1acbd6c394f2d",
+  "candidate": "7d34e682694dd5c9f4afaf525abd1627863e9883",
+  "sourceTree": "5a2a8a1008183a8c88ad7f7fcdbfba9fd211f064",
+  "startedAt": "2026-11-30T10:14:53Z",
+  "completedAt": "2026-11-30T10:15:30Z",
+  "artifact": {
+    "id": 15369336229,
+    "bytes": 1884,
+    "sha256": "fd5aabdc94ae0e54a9d4261f764bf77c259ea432de8786721797d53f233bbb8c",
+    "expires_at": "2027-02-28T10:14:51Z"
+  },
+  "driverCause": "actions/checkout@v4 default fetch-depth1 leaves no HEAD^. validateCombinationRequest parent/frozen/source guard correctly throws exit128 at git rev-parse HEAD^.",
+  "nativeConsumerStage": "NOT STARTED: validation occurs before output directory/package APIs and try/install block",
+  "tests": {
+    "portableRunnerGuards": 11,
+    "passed": true,
+    "nativeWordDelete": "NOT RUN",
+    "feedbackUi": "NOT RUN",
+    "feedbackPost": "NONE",
+    "wholePackageValidation": "NOT RUN"
+  },
+  "cleanup": {
+    "hostCompleted": true,
+    "noAppOrInstallStarted": true,
+    "noLocalAppCuaCaptureStarted": true,
+    "ownWatcher": "to poll completion",
+    "request": "will close; original bytes retained"
+  },
+  "scope": {
+    "noRetry": true,
+    "noBuild": true,
+    "noMainOrReleaseChange": true
+  },
+  "proposedOnlyCorrection": "Explicit fetch-depth2 in checkout would provide executing child+reviewed parent; not applied or executed under this exhausted one-attempt allocation."
+}
