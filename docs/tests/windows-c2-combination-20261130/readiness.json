@@ -9,7 +9,7 @@
   "workflowRegistration": false,
   "tests": {
     "portableGuards": {
-      "pass": 29,
+      "pass": 37,
       "fail": 0,
       "skip": 0
     },
@@ -44,7 +44,7 @@
     },
     {
       "path": "scripts/windows-c2-combination-case-20261130.mjs",
-      "sha256": "70d8251b8f86aed7898ccdb2538b3f807ba44ae021118f337066ee7caa0df501"
+      "sha256": "6da98fdffb898b562d1eb7b65b6c27a044c647408333ac91fdcb10439a85aabf"
     },
     {
       "path": "scripts/windows-c2-combination-feedback-guard-20261130.mjs",
@@ -52,15 +52,15 @@
     },
     {
       "path": "scripts/windows-c2-combination-native-20261130.mjs",
-      "sha256": "15206e120c8707b72dc0d6972ab41153013e0b07eb8a8588a83b29650b5d3ffc"
+      "sha256": "ef467d7ddc29df538c0af12a7a06541a72347f542fae4f7c6801e8a57695764a"
     },
     {
       "path": "scripts/windows-c2-combination-policy-20261130.mjs",
-      "sha256": "cef1c8cb82df90e17d7e4f67867d0530eadf1e2f97d4935114259a4612bd4ef8"
+      "sha256": "e378b1f397a80034980f5e45cece60993e4575cb238de1b980c3c729a678a9eb"
     },
     {
       "path": "scripts/windows-c2-combination-policy-20261130.test.mjs",
-      "sha256": "17ce5eade20faea136c36fb98ba295afb161cdcaa136cee5f470401c00f70149"
+      "sha256": "f4ded467404a3aedb8458d67bfea57f57882371ed499cedd6cb50c74ec97b48a"
     },
     {
       "path": "scripts/windows-c2-combination-webview2-20261130.ps1",
@@ -76,7 +76,7 @@
     },
     {
       "path": "scripts/windows-c2-extensions-20261130.mjs",
-      "sha256": "8673900e264771f67e15ace0771dd8938d4464fe8d87ca87c6b37e8a589404e2"
+      "sha256": "53028657f4e122ced7499db041743d3b6ca7ef23f1c6c149f625676036f7fbb1"
     },
     {
       "path": "scripts/windows-c2-extensions-20261130.test.mjs",
@@ -88,7 +88,7 @@
     },
     {
       "path": "scripts/windows-c2-save-observer-20261130.mjs",
-      "sha256": "468ebefbecd5b22ebbe5670c6241be0fffaaf6418ecf6f94d91832d859e17c2f"
+      "sha256": "ddf7d73b186c3d9e70bb0d0245c350c4d5e46f686814569a7f19c8d5f063cbd1"
     },
     {
       "path": "scripts/windows-c2-save-observer-20261130.test.mjs",
@@ -132,7 +132,7 @@
     },
     {
       "path": "qa/windows-c2-combination-20261130/workflow.yml.disabled",
-      "sha256": "a369313f6b428f87d7a0dbf9c54160daebee99e382fbd6257d69e14a5f49d69c"
+      "sha256": "9136f987baac14b2753a95733b7ef8a7635510e2bf1d8228b63a5575144cd318"
     },
     {
       "path": "qa/sxc-chord-render/fixtures/calcshapes-converted.xlsx",
@@ -165,6 +165,22 @@
     {
       "path": "docs/tests/windows-c2-combination-20261130/oracle-repair.json",
       "sha256": "74c0e7d21ab78769a612756b987501dbf68268ef88272bf0be15f31964d5b89b"
+    },
+    {
+      "path": "scripts/windows-c2-save-ui-20261130.mjs",
+      "sha256": "54a6adfa10718b2e1fa278cc6cc6ae2b046909a427ca93bf6f9e71c99494c1d5"
+    },
+    {
+      "path": "scripts/windows-c2-save-ui-20261130.test.mjs",
+      "sha256": "f044102715a42042cd262f6aab128a4d1befceade4fccc983303ab87e2eb70eb"
+    },
+    {
+      "path": "docs/tests/windows-c2-combination-20261130/ui-save-qualification.json",
+      "sha256": "b40cff9da3a7b5b7a4bcc29f9a417476fa9b7601531b224af04093676d6b8c73"
+    },
+    {
+      "path": ".github/workflows/windows-c2-combination-20261130.yml",
+      "sha256": "9136f987baac14b2753a95733b7ef8a7635510e2bf1d8228b63a5575144cd318"
     }
   ],
   "hashRepresentation": "Canonical Git blob bytes; Windows text checkout CRLF is not silently equated to raw LF byte hashes",
@@ -177,5 +193,8 @@
     "before-select-all",
     "before-physical-path-typing",
     "before-native-save"
-  ]
+  ],
+  "saveTerminalPolicy": "SOURCE_QUALIFIED_DIRTY_TO_CLEAN_SAME_DOCUMENT_READY_NO_DIALOG_THEN_ONE_DISK_READ",
+  "passiveNetworkTerminal": "SUPPLEMENTAL; UNKNOWN if absent; observedfailure alwaysFAIL",
+  "noOpPolicy": "UNCHANGED_NO_SAVE_REQUESTED; no globalOS-no-write claim"
 }

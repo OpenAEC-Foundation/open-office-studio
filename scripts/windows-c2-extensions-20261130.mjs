@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile,writeFile,access} from 'node:fs/promises';
 import {join,basename} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
-import {terminalDiskSnapshot} from './windows-c2-save-observer-20261130.mjs';
+import {readSaveUi,assertUiReady,qualifyUiSave,supplementalSaveEvidence,uiDiskSnapshot} from './windows-c2-save-ui-20261130.mjs';
 import {hash,assertTemplateSnapshot,assertChordWorkbook,validateInitialSaveMode} from './windows-c2-extension-oracles-20261130.mjs';
 export async function testExtensions(h){
  const {c,budget,evidence,open,normalClose,saved,snapshot,focus,preserve}=h;
@@ -17,16 +17,15 @@ export async function testExtensions(h){
  async function initialSave(kind,source,target,expected,record){
   check();let exists=true;try{await access(target);}catch{exists=false;}
   validateInitialSaveMode('NEW_UNSAVED_INITIAL_SAVEAS',{isNew:record.newTabId!==record.sourceTabId,sourcePath:source,targetPath:target,targetExists:exists});
-  const observer=c.getSaveObserver();observer.beginUnsaved({mode:'NEW_UNSAVED_INITIAL_SAVEAS',expectedName:basename(target),expectedPathSha256:hash(Buffer.from(target))});const marker=observer.mark();
+  const beforeUi=await page().evaluate(readSaveUi,{});assertUiReady(beforeUi);assert.equal(beforeUi.dirty,true);assert.equal(beforeUi.id,record.newTabId);assert.equal(beforeUi.kind,kind);const observer=c.getSaveObserver();observer.beginUnsaved({mode:'NEW_UNSAVED_INITIAL_SAVEAS',expectedName:basename(target),expectedPathSha256:hash(Buffer.from(target))});const marker=observer.mark();
   await page().keyboard.press('Control+s');const d=page().getByRole('dialog',{name:'Save as',exact:true});await d.waitFor();assert.equal(await d.locator('input[type=radio]:checked').inputValue(),kind);
   const input=d.locator('input[type=text]').first();await input.click();await page().keyboard.press('Control+a');await page().keyboard.type(basename(target,'.'+kind));
-  await d.getByRole('button',{name:'Save',exact:true}).click({noWaitAfter:true});c.completeInitialNativeSave(target,basename(target));
-  const end=Math.min(budget.expiresAt,Date.now()+30000);let terminal;while(Date.now()<end){check();terminal=observer.terminal(marker,kind);if(terminal)break;await delay(50);}assert(terminal,'Initial native SaveAs must produce its own terminal');
-  record.initialSave={mode:'NEW_UNSAVED_INITIAL_SAVEAS',request:terminal,sourcePath:source,targetPath:target};observer.commitNewFile(terminal);
-  h.setWorkingFile(kind,target);
-  const readRecord=record.initialSave.read={};const result=await terminalDiskSnapshot({terminal,metadata:()=>c.observeFile(target),read:()=>readFile(target),inspect:()=>null,record:readRecord});
-  // Independent normal parser runs on the already-read byte copy, never another target read.
+  await d.getByRole('button',{name:'Save',exact:true}).click({noWaitAfter:true});const nativeDialog=c.completeInitialNativeSave(target,basename(target));
+  const completed=await page().waitForFunction(readSaveUi,{until:'clean',id:beforeUi.id,allowInitialSaveAsPending:true},{timeout:budget.timeout(30000)}),afterUi=await completed.jsonValue(),proof=qualifyUiSave(beforeUi,afterUi,basename(target));
+  const supplementary=supplementalSaveEvidence(observer.supplemental(marker,kind));record.initialSave={mode:'NEW_UNSAVED_INITIAL_SAVEAS',supplementary,sourcePath:source,targetPath:target,nativeDialog};h.setWorkingFile(kind,target);
+  const readRecord=record.initialSave.read={};const result=await uiDiskSnapshot({proof,metadata:()=>c.observeFile(target),read:()=>readFile(target),inspect:()=>null,record:readRecord});
   const {inspectTemplateBytes}=await import('./windows-c2-template-inspect-20261130.mjs');record.initialSave.snapshot=inspectTemplateBytes(result.bytes,kind,h.plan.presentationOracle);assertTemplateSnapshot(record.initialSave.snapshot,expected,kind);
+  if(supplementary.state==='OBSERVED')observer.commitNewFile(supplementary.record);else observer.commitNewFileUi({...proof,nativeInitialSave:nativeDialog,expectedOutputPathSha256:hash(Buffer.from(target)),diskOutputSha256:hash(result.bytes)});
   await writeFile(join(c.out,'template-'+kind+'-initial.'+kind),result.bytes,{flag:'wx'});await d.waitFor({state:'hidden'});record.initialSave.transitions=observer.transitions;
  }
  for(const kind of ['docx','xlsx','pptx']){
