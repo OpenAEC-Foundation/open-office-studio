@@ -124,6 +124,10 @@ jobs:
       - name: macOS-pakket bouwen
         if: runner.os == 'macOS'
         run: pnpm desktop:build --bundles app,dmg
+      - name: Werkelijke macOS-bundelidentiteit en handtekening vastleggen
+        if: runner.os == 'macOS'
+        timeout-minutes: 6
+        run: python scripts/registreer-macos-pakketidentiteit.py --app "src-tauri/target/release/bundle/macos/Open Office Studio.app" --rapport .local/pakketcontrole-macOS-signature.json
       - name: Bestandskoppelingen in de gebouwde macOS-app controleren
         if: runner.os == 'macOS'
         run: python scripts/controleer-macos-koppelingen.py --rapport .local/pakketcontrole-macOS.json
@@ -146,6 +150,7 @@ jobs:
             src-tauri/target/release/bundle/**/*.dmg
           if-no-files-found: error
       - name: Pakketrapport bewaren
+        if: always() && (runner.os == 'macOS' || success())
         uses: actions/upload-artifact@v4
         with:
           name: pakketcontrole-${{ runner.os }}
