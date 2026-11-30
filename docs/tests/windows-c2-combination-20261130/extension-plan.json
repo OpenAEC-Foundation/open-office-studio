@@ -1,0 +1,75 @@
+{
+  "status": "IMPLEMENTED_DISABLED_PENDING_INDEPENDENT_REVIEW_AND_PACKAGE",
+  "candidate": "fe4796f778524115e3769fcb88059b0588684d52",
+  "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+  "version": "2026.48.2",
+  "executionApproved": false,
+  "scopeExcluded": [
+    "401 reserved for750b",
+    "No source SXC conversion",
+    "No feedback submit",
+    "No product setters or direct IndexedDB mutation"
+  ],
+  "template27": {
+    "modules": [
+      "docx",
+      "xlsx",
+      "pptx"
+    ],
+    "sourceRefs": [
+      "src/sjablonen/StandaardSjablonen.tsx:47-63",
+      "src/sjablonen/standaard.ts",
+      "src/i18n/locales/en/defaultTemplates.json"
+    ],
+    "fixtures": "template-fixtures.json: six frozen independent DOCX/PPTX/XLSX A/B target maps",
+    "steps": [
+      "Open actual Start gallery Default templates in own persistent profile; real filechooser upload via Choose file for Text/Spreadsheet/Presentation. No bewaarStandaard call or direct IDB mutation.",
+      "Freeze chosen source file A hash; select it as default and await local-copy saved status. Replace only the own external fixture file with distinct B bytes after the UI snapshot is committed.",
+      "Use actual New document / New spreadsheet / New presentation. Verify rendered A content; choose explicit first SaveAs because this is a new unsaved document, not an existing workingfile. Save to a distinct owned output path through normal dialog.",
+      "Independently verify saved main OOXML contains A, not B. Source fixture remains B with exact precomputed hash; original A bytes retained.",
+      "Real edit, Undo/Redo, existing-file CtrlS must use terminal-first strict save path with no SaveAs. Normal fullquit/newPID reopen verifies persisted content/profile default.",
+      "After normal restart,check persisted default name,create another actual New and native-save exact A again; external source remains B. Clear each default and verify built-in label."
+    ],
+    "contractModes": {
+      "newUnsavedTemplate": "Expected first SaveAs explicitly allowed and recorded as NEW_UNSAVED_INITIAL_SAVEAS; choose new own output only.",
+      "existingWorkingfile": "Any SaveAs/readonly/error remains FAIL. Never autofill this dialog, retry or fall back to toolbar Save."
+    },
+    "remainingBeforeActivation": [
+      "Independent review of code/fixtures/native UI helper",
+      "Actual C2 Windows package/source/job/artifact/hash binding",
+      "Fresh explicit allocation and request"
+    ],
+    "implementation": "testExtensions: actual Start gallery chooser uploads sourceA, only own external source changes toB, real New/firstnativeSaveAs + edit/Undo/Redo/normalclose/newPID; persisted-defaultNew serializesA again afterrestart, clear default; no IDB/engine setter."
+  },
+  "chord380": {
+    "sourcePath": "qa/sxc-chord-render/fixtures/calcshapes-converted.xlsx",
+    "sourceSha256": "7b3410fa3b5cb0897bf6a4caf61390e65199aa5e9f5c1f95f3025c49932c1196",
+    "sxcOnlyProvenanceSha256": "9a367d8e849001453b7d5684401f769abd63a621165ea3878da9d64b6fe2de2d",
+    "ownerReadRefs": [
+      "qa/sxc-chord-render/browser.mjs",
+      "qa/sxc-chord-render/audit_outputs.py"
+    ],
+    "steps": [
+      "Copy exact modern XLSX to own working path and open actual native Suite Spreadsheet, no converter.",
+      "Verify visible C13 Note attached and object3 SVG is real chord, not unknown marker; reuse bounded fill#99CCFF/endpoints and closed-chord geometry from owner reference. Retain real screenshot.",
+      "Qualify actual cell focus; edit I1 through real formula input to=40+2, then H1 marker QA_CHORD_380, Undo/Redo with real grid focus. Independent OOXML must show correct values/formula.",
+      "Strict terminal-first CtrlS, snapshot object/drawing/control/media/comment-part names+SHA equal baseline; source file unchanged.",
+      "Normal titlebar close/full process exit then newPID reopen; verify marker/formula42/C13 and chord UI retained, independent saved XML/objectpart audit."
+    ],
+    "remainingBeforeActivation": [
+      "Independent review and same C2 package/allocation"
+    ],
+    "implementation": "Native module readiness, real namebox/formula keyboard editing, actual grid-focus Undo/Redo, exact SVG endpoints/chord and objectparts, strict save/normalquit/newPID."
+  },
+  "budget": {
+    "jobMinutes": 25,
+    "prepMinutesMax": 8,
+    "interactionMinutesMax": 10,
+    "cleanupSeconds": 60,
+    "uploadReserveMinutes": 2,
+    "baselineStart": "First workflow step before checkout/dependencies; no reset at each case",
+    "sharedCap": "Extension cases must fit the SAME10min interaction budget; no per-module reset, no successor host or auto retry.",
+    "processEstimate": "Core6 + templates6 + chord2 =14 planned normal process lifetimes, hard maximum16; no PID reuse or reset of shared10min budget."
+  },
+  "readyForHost": false
+}

@@ -1,0 +1,438 @@
+{
+  "status": "FAIL_INITIAL_NEW_TEMPLATE_NATIVE_SAVE_DIALOG_NOT_QUALIFIED",
+  "run": 46416886667,
+  "job": 141841735324,
+  "attempt": 1,
+  "executedCommit": "1ff05f527d8a606e21b15c32d6fa560d8f07a7fb",
+  "reviewedFreeze": "7ab53a3b6c6ef68f343b67a320806f8377c568f9",
+  "candidate": "fe4796f778524115e3769fcb88059b0588684d52",
+  "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+  "version": "2026.48.2",
+  "originalRunRemainsFAIL": true,
+  "artifact": {
+    "id": 15376598522,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM3NjU5ODUyMg==",
+    "name": "windows-c2-combination-1ff05f527d8a606e21b15c32d6fa560d8f07a7fb",
+    "size_in_bytes": 343479,
+    "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15376598522",
+    "archive_download_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15376598522/zip",
+    "expired": false,
+    "digest": "sha256:ec0519de8f83f5ad13759f9a2f7bea10699076cd39ded51b821fb4187d87b410",
+    "created_at": "2026-11-30T12:21:43Z",
+    "updated_at": "2026-11-30T12:21:43Z",
+    "expires_at": "2027-02-28T12:15:36Z",
+    "workflow_run": {
+      "id": 46416886667,
+      "repository_id": 1427673882,
+      "head_repository_id": 1427673882,
+      "head_branch": "codex/windows-c2-combination-20261130",
+      "head_sha": "1ff05f527d8a606e21b15c32d6fa560d8f07a7fb"
+    }
+  },
+  "rawReportSha256": "dbe65d8ae8868c77bbf05c1b318aeea94df7bfe5c47fa92bfce3cba6aa27c1eb",
+  "requestBinding": {
+    "canonicalSha256": "1ed90e938c6b5ecec9bf5c711de6e3257e690fbf8a2a44054d8c98e19a019c32",
+    "executedRawSha256": "7724f4119c2eb8e9a3a4bd8b9e0c2df34b05f3a8d33d52fd12cbaf675c612783",
+    "difference": "OnlyCRLF"
+  },
+  "sourceAndPackage": {
+    "archive": "ae16301434484629f756efacf0b1d954fa2a9a01a1b494878497375be1b1b2f3",
+    "installer": "1894f0376f46a18fa1087206772ebbcc5c7ff92c02d151002eba483d053bfb00",
+    "payload": "ee0d6d1ec44d90566697e6fa33659d7f38f79490e9beaebf36b69100e0c52585",
+    "installed": "ee0d6d1ec44d90566697e6fa33659d7f38f79490e9beaebf36b69100e0c52585",
+    "signatures": [
+      "NotSigned",
+      "NotSigned",
+      "NotSigned",
+      "NotSigned"
+    ]
+  },
+  "actual48PureGuards": "PASS",
+  "all47RealWitnesses": "PASS",
+  "reusedCompletedScopes": {
+    "status": "REUSED_PASS_SUBSETS_ONLY_ORIGINAL_RUN_FAIL",
+    "run": 46412813660,
+    "executedCommit": "700ed554ad37d568963b2785eaeacc1a3980f4e1",
+    "artifactSha256": "7b445a3ae6214860a795379195c2bef0d2ad0fc20748217c85d267b24c4213eb",
+    "rawReportSha256": "51934c5266f224fc2007f6116b3ca6b3ae5eaa849024a3e12209e9bc7b5323af",
+    "outcomeSha256": "07602f8339e5d09565636f9ea0e1962f9fcc37f313ef771eb288cf5526db5149",
+    "candidate": "fe4796f778524115e3769fcb88059b0588684d52",
+    "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+    "installerSha256": "1894f0376f46a18fa1087206772ebbcc5c7ff92c02d151002eba483d053bfb00",
+    "completedScopes": [
+      "Writer-core-398",
+      "Presentation-worddelete-history-399",
+      "feedback-invalid-only-UI-397",
+      "bookmarks-401-separate-proof"
+    ],
+    "excluded": [
+      "old whole-run FAIL",
+      "five-key typing Undo grouping",
+      "last PPTX forced cleanup as normal quit",
+      "pending #27/#380"
+    ],
+    "limits": [
+      "Windows DEV unsigned only; #401 separate PASS receipt, not rerun.",
+      "Backend/atomic success remains UNKNOWN where not observed; old raw transport limits remain."
+    ]
+  },
+  "completedSteps": [
+    {
+      "name": "pptx-pending-preflight",
+      "passed": true,
+      "saveEvidence": "SOURCE_QUALIFIED_UI_AND_EXACT_DISK",
+      "backendTransport": "UNKNOWN",
+      "sha256": "287dde45bf66c1a5abf6f001b9c0959cc4c2ac46418be4e3944766e74b9d8e12",
+      "xmlSha256": "465c2bf448358b62074760358037f2df9d26210242e2c6e69d7bbbfe380a7252",
+      "part": "ppt/slides/slide1.xml",
+      "bytes": 28794,
+      "text": "Een mooi !",
+      "titleParagraphs": 1,
+      "titleControls": [],
+      "drawingIdentity": [
+        {
+          "type": "sp",
+          "id": "2",
+          "name": "Title 1"
+        },
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2"
+        }
+      ],
+      "controlShapes": [
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2",
+          "text": "Voeg een ondertitel toe",
+          "paragraphs": 1,
+          "controls": []
+        }
+      ]
+    },
+    {
+      "name": "pptx normal full quit / closed-file snapshot",
+      "passed": true,
+      "sha256": "287dde45bf66c1a5abf6f001b9c0959cc4c2ac46418be4e3944766e74b9d8e12",
+      "xmlSha256": "465c2bf448358b62074760358037f2df9d26210242e2c6e69d7bbbfe380a7252",
+      "part": "ppt/slides/slide1.xml",
+      "bytes": 28794,
+      "text": "Een mooi !",
+      "titleParagraphs": 1,
+      "titleControls": [],
+      "drawingIdentity": [
+        {
+          "type": "sp",
+          "id": "2",
+          "name": "Title 1"
+        },
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2"
+        }
+      ],
+      "controlShapes": [
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2",
+          "text": "Voeg een ondertitel toe",
+          "paragraphs": 1,
+          "controls": []
+        }
+      ]
+    },
+    {
+      "name": "pptx-pending-preflight-restore",
+      "passed": true,
+      "saveEvidence": "SOURCE_QUALIFIED_UI_AND_EXACT_DISK",
+      "backendTransport": "OBSERVED",
+      "sha256": "57d60bb0f3b323a131590718119f07f6bf2a38e95eb927f2462a9027a92924c1",
+      "xmlSha256": "950508658ae0b5fec75f18101001c6dbf5abaf5fddab286cf4c438ed890f93b6",
+      "part": "ppt/slides/slide1.xml",
+      "bytes": 28720,
+      "text": "Een mooi ",
+      "titleParagraphs": 1,
+      "titleControls": [],
+      "drawingIdentity": [
+        {
+          "type": "sp",
+          "id": "2",
+          "name": "Title 1"
+        },
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2"
+        }
+      ],
+      "controlShapes": [
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2",
+          "text": "Voeg een ondertitel toe",
+          "paragraphs": 1,
+          "controls": []
+        }
+      ]
+    },
+    {
+      "name": "pptx-pending-single-Q",
+      "passed": true,
+      "saveEvidence": "SOURCE_QUALIFIED_UI_AND_EXACT_DISK",
+      "backendTransport": "OBSERVED",
+      "sha256": "9f1003ea638c489d8a3386d3f4713cef2884c1b41a430ac3b58a8a02e86adf2f",
+      "xmlSha256": "36cec69d5e1f6023d1c370fb8640a843061c418447439c10786a3222161e4567",
+      "part": "ppt/slides/slide1.xml",
+      "bytes": 28795,
+      "text": "Een mooi Q",
+      "titleParagraphs": 1,
+      "titleControls": [],
+      "drawingIdentity": [
+        {
+          "type": "sp",
+          "id": "2",
+          "name": "Title 1"
+        },
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2"
+        }
+      ],
+      "controlShapes": [
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2",
+          "text": "Voeg een ondertitel toe",
+          "paragraphs": 1,
+          "controls": []
+        }
+      ]
+    },
+    {
+      "name": "pptx-pending-single-Q-undo",
+      "passed": true,
+      "saveEvidence": "SOURCE_QUALIFIED_UI_AND_EXACT_DISK",
+      "backendTransport": "OBSERVED",
+      "sha256": "57d60bb0f3b323a131590718119f07f6bf2a38e95eb927f2462a9027a92924c1",
+      "xmlSha256": "950508658ae0b5fec75f18101001c6dbf5abaf5fddab286cf4c438ed890f93b6",
+      "part": "ppt/slides/slide1.xml",
+      "bytes": 28720,
+      "text": "Een mooi ",
+      "titleParagraphs": 1,
+      "titleControls": [],
+      "drawingIdentity": [
+        {
+          "type": "sp",
+          "id": "2",
+          "name": "Title 1"
+        },
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2"
+        }
+      ],
+      "controlShapes": [
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2",
+          "text": "Voeg een ondertitel toe",
+          "paragraphs": 1,
+          "controls": []
+        }
+      ]
+    },
+    {
+      "name": "pptx-pending-single-Q-redo",
+      "passed": true,
+      "saveEvidence": "SOURCE_QUALIFIED_UI_AND_EXACT_DISK",
+      "backendTransport": "OBSERVED",
+      "sha256": "9f1003ea638c489d8a3386d3f4713cef2884c1b41a430ac3b58a8a02e86adf2f",
+      "xmlSha256": "36cec69d5e1f6023d1c370fb8640a843061c418447439c10786a3222161e4567",
+      "part": "ppt/slides/slide1.xml",
+      "bytes": 28795,
+      "text": "Een mooi Q",
+      "titleParagraphs": 1,
+      "titleControls": [],
+      "drawingIdentity": [
+        {
+          "type": "sp",
+          "id": "2",
+          "name": "Title 1"
+        },
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2"
+        }
+      ],
+      "controlShapes": [
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2",
+          "text": "Voeg een ondertitel toe",
+          "paragraphs": 1,
+          "controls": []
+        }
+      ]
+    },
+    {
+      "name": "pptx normal full quit / closed-file snapshot",
+      "passed": true,
+      "sha256": "9f1003ea638c489d8a3386d3f4713cef2884c1b41a430ac3b58a8a02e86adf2f",
+      "xmlSha256": "36cec69d5e1f6023d1c370fb8640a843061c418447439c10786a3222161e4567",
+      "part": "ppt/slides/slide1.xml",
+      "bytes": 28795,
+      "text": "Een mooi Q",
+      "titleParagraphs": 1,
+      "titleControls": [],
+      "drawingIdentity": [
+        {
+          "type": "sp",
+          "id": "2",
+          "name": "Title 1"
+        },
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2"
+        }
+      ],
+      "controlShapes": [
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2",
+          "text": "Voeg een ondertitel toe",
+          "paragraphs": 1,
+          "controls": []
+        }
+      ]
+    },
+    {
+      "name": "pptx normal full quit / closed-file snapshot",
+      "passed": true,
+      "sha256": "9f1003ea638c489d8a3386d3f4713cef2884c1b41a430ac3b58a8a02e86adf2f",
+      "xmlSha256": "36cec69d5e1f6023d1c370fb8640a843061c418447439c10786a3222161e4567",
+      "part": "ppt/slides/slide1.xml",
+      "bytes": 28795,
+      "text": "Een mooi Q",
+      "titleParagraphs": 1,
+      "titleControls": [],
+      "drawingIdentity": [
+        {
+          "type": "sp",
+          "id": "2",
+          "name": "Title 1"
+        },
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2"
+        }
+      ],
+      "controlShapes": [
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2",
+          "text": "Voeg een ondertitel toe",
+          "paragraphs": 1,
+          "controls": []
+        }
+      ]
+    }
+  ],
+  "subsetResults": {
+    "presentationOneQHistorySaveNormalQuitNewPid": "PASS",
+    "defaultTemplateDocxA": "VISUAL_A_AFTER_SOURCE_REPLACED_B_ONLY_NO_DISK_ACCEPTANCE",
+    "defaultTemplateDocxInitialSave": "UNQUALIFIED_NATIVE_DIALOG_MATCH",
+    "defaultTemplateDocxPersistence": "NOT_RUN",
+    "defaultTemplateXlsxPptx": "NOT_RUN",
+    "chord380": "NOT_RUN"
+  },
+  "failure": {
+    "mode": "NEW_UNSAVED_INITIAL_SAVEAS",
+    "ownerPid": 6840,
+    "error": "Expected owned initial Save dialog not exposed",
+    "physicalFieldTypingStarted": false,
+    "classification": "Unknown native SaveAs discovery / driver / lifecycle boundary; no product bug or cause established."
+  },
+  "processes": [
+    {
+      "pid": 6460,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796041236190
+      },
+      "feedbackGuardReady": true,
+      "feedbackRequests": []
+    },
+    {
+      "pid": 5668,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796041260222
+      },
+      "feedbackGuardReady": true,
+      "feedbackRequests": []
+    },
+    {
+      "pid": 6400,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796041266391
+      },
+      "feedbackGuardReady": true,
+      "feedbackRequests": []
+    },
+    {
+      "pid": 6840,
+      "exit": {
+        "code": null,
+        "signal": "SIGTERM",
+        "at": 1796041296393
+      },
+      "feedbackGuardReady": true,
+      "feedbackRequests": []
+    }
+  ],
+  "cleanup": {
+    "startedAt": 1796041295333,
+    "ownedAppsClosed": true,
+    "policyRestored": true,
+    "uninstallerExited": true,
+    "finishedAt": 1796041301895,
+    "maxBudgetMs": 60000,
+    "localComputerUseOrRecordingStarted": false,
+    "limit": "Uninstaller exit is recorded; no separate remaining-file inventory is claimed."
+  },
+  "visualReview": {
+    "files": [
+      "failure.png",
+      "pptx-pending-single-Q-fresh-visible.png"
+    ],
+    "observations": [
+      "Presentation title Een mooi Q and unchanged subtitle visibly survive fresh process; title clean.",
+      "Writer new Untitled1 contains C2 DOCX SNAPSHOT A while retained external source is exactB; dirty UI remains. No native desktop visibility claim."
+    ]
+  },
+  "limits": [
+    "Only pending Presentation scope PASS, not whole pending-scopes run. Old 464128/464158 FAILs and multi-key grouping unqualified stay unchanged.",
+    "No failure-state isolation, retries, product changes, local app/CUA/capture, builds or main/tag/publication.",
+    "Last template PID6840 forced after failure; previous three Presentation PIDs normalexit0.",
+    "Uninstaller success/policy restore and ownappsclosed are reported; no residualfile inventory."
+  ]
+}

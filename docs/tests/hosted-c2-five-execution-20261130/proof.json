@@ -1,0 +1,599 @@
+{
+  "status": "PASS_BOUNDED_C2_FIVE_STANDALONE_PRODUCTION_HOSTED_FEEDBACK",
+  "source": "fe4796f778524115e3769fcb88059b0588684d52",
+  "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+  "version": "2026.48.2",
+  "route": "/office/",
+  "executedQaCommit": "a395e770dcd2bf9eaa99c76274377a08f2cc1348",
+  "readinessMetadataCommit": "8baac26b76b4c576803606748fbe8f2969b728dc",
+  "authority": {
+    "source": "fe4796f778524115e3769fcb88059b0588684d52",
+    "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+    "qaCommit": "a395e770dcd2bf9eaa99c76274377a08f2cc1348",
+    "readyMetadataCommit": "8baac26b76b4c576803606748fbe8f2969b728dc",
+    "nonce": "86f2c9800377",
+    "allocationStartEpochMs": 1796038548149,
+    "deadlineEpochMs": 1796039448149,
+    "helpers": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-hosted-integration-20261130-7d34\\.local\\hosted-c2-five-allocation-86f2c9800377\\qa",
+    "allocationDir": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-hosted-integration-20261130-7d34\\.local\\hosted-c2-five-allocation-86f2c9800377",
+    "buildRequest": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-hosted-integration-20261130-7d34\\.local\\hosted-c2-five-allocation-86f2c9800377\\five-build.request.json",
+    "buildRequestSha256": "1727284165bf636db226d66d8ca1c5a092e5c249a7938f8cafd190edb81b4ec3",
+    "browserPending": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-hosted-integration-20261130-7d34\\.local\\hosted-c2-five-allocation-86f2c9800377\\five-browser.pending.json",
+    "approvalSha256": "c251a9cd679143a6f6a5aaafc8c48fb96950a37dbcce621f3122ceae6bea0a7c",
+    "rootMessageLiteralPreserved": true,
+    "appRoot": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-hosted-integration-20261130-7d34"
+  },
+  "phases": {
+    "produce-five": {
+      "status": "PASS",
+      "startMs": 1796038548308,
+      "finishMs": 1796038829291,
+      "ownedChildPid": 25504,
+      "supervisorPid": 33012
+    },
+    "consume-five": {
+      "status": "PASS",
+      "startMs": 1796038846347,
+      "finishMs": 1796038871637,
+      "ownedChildPid": 44264,
+      "supervisorPid": 20640
+    }
+  },
+  "producerSummarySha256": "be520c72cac028f809e1170b0f6495f18a16a930cf6f7f133823da26e07ded90",
+  "browserReportSha256": "e3f9d954c363888c73e8fb49c7e137dad119437678b42d3a9833645f239cc500",
+  "browserVersion": "151.0.7922.34",
+  "variants": [
+    {
+      "key": "writer",
+      "product": "Open Writer Studio",
+      "outputFiles": 792,
+      "fullOutputInventoryPass": true,
+      "receiptSha256": "03e7876dae030158aa3e3b614591441f39842e02863007433fa44f1310fa4382",
+      "variantEnvelopeSha256": "979a223d4a4a1756e7a8bb437e69678a661908b1540cda4b6ee4942b9f05d8bf",
+      "actualVariant": "writer",
+      "browserPids": [
+        7228
+      ]
+    },
+    {
+      "key": "spreadsheet",
+      "product": "Open Spreadsheet Studio",
+      "outputFiles": 792,
+      "fullOutputInventoryPass": true,
+      "receiptSha256": "42a36c9d0c1f9d97720306eb6afbb5f1bb08891f2b503ba500a8359683660ea5",
+      "variantEnvelopeSha256": "850313418c7096d89d9b392d24771e34b8a42c1b1b391ede2fcd85a3c3ae23a5",
+      "actualVariant": "spreadsheet",
+      "browserPids": [
+        33384
+      ]
+    },
+    {
+      "key": "presentation",
+      "product": "Open Presentation Studio",
+      "outputFiles": 792,
+      "fullOutputInventoryPass": true,
+      "receiptSha256": "ddb5c1c5ef70ebed3cd230244e69a8e8bcd302a2e6097d0fdfae73e883836298",
+      "variantEnvelopeSha256": "99a7235cd3aec6ca701f8db117c03332d0b2f48bcc8ac3bea5be4f8c5b577097",
+      "actualVariant": "presentation",
+      "browserPids": [
+        25304
+      ]
+    },
+    {
+      "key": "email",
+      "product": "Open Email Studio",
+      "outputFiles": 792,
+      "fullOutputInventoryPass": true,
+      "receiptSha256": "a4a5d0839577ef08c51169e8b5da76bd96afcaf88cbf62d502896ce48385798d",
+      "variantEnvelopeSha256": "fbd0afd35de64e2ebf9daba2956ee86e15321710d82b731173dba3078e7e8566",
+      "actualVariant": "email",
+      "browserPids": [
+        17020
+      ]
+    },
+    {
+      "key": "notition",
+      "product": "Open Notition Studio",
+      "outputFiles": 792,
+      "fullOutputInventoryPass": true,
+      "receiptSha256": "fad3c0625b611ef7b48746e32369481ed1bf0219c2767de38ead6db0f5f0c480",
+      "variantEnvelopeSha256": "8fe3a9c2b848a6aec9ba6a6a73e12a782502135ef40c8f4ce8cbaaeacd4e6938",
+      "actualVariant": "notition",
+      "browserPids": [
+        16816
+      ]
+    }
+  ],
+  "independentFullOutputFileCount": 3960,
+  "checkpointHashesAndContentsReplayed": 45,
+  "privateMockPosts": 5,
+  "livePosts": 0,
+  "pageErrors": [],
+  "blockedExternal": [],
+  "noTauriBridgeRequiredByExecutedDriver": true,
+  "cacheSourceFingerprint": "663989181ec0cd4b",
+  "allFiveUsedOriginalSpellingCache": true,
+  "noCargoOrNetworkFallback": true,
+  "cleanup": {
+    "raw": [
+      "owned browser close completed",
+      "owned static server closed"
+    ],
+    "ownedPidCheck": {
+      "checkedUTC": "2026-11-30T11:43:43.1448903Z",
+      "ids": [
+        7228,
+        33384,
+        25304,
+        17020,
+        16816,
+        33012,
+        25504,
+        20640,
+        44264
+      ],
+      "remaining": []
+    },
+    "noCuaOrScreenRecordingStarted": true
+  },
+  "limits": [
+    "Feedback/shell/HTML-input keyboard scope only; no document-engine acceptance from these five cases",
+    "Suite and Database not rebuilt or retested here",
+    "Separate C2 Database proof d4820d45 remains separate; Suite core/D410 envelope pending",
+    "No live backend/storage/privacy/native/installer/crossplatform pass",
+    "Original C1 six proof8d1 and DB fail16d53 unchanged",
+    "No main/tag/release or app-source changes"
+  ],
+  "retainedFiles": [
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-email-86f2c9800377.build.json",
+      "bytes": 85659,
+      "sha256": "a4a5d0839577ef08c51169e8b5da76bd96afcaf88cbf62d502896ce48385798d"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-active-allocation.json",
+      "bytes": 1436,
+      "sha256": "4b4b71db126c3ad970144b300870de18076c06a733314c265b30357538bb8a5e"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-active-browser.json",
+      "bytes": 756,
+      "sha256": "e54adac6b3459d6fe6da396e56fc939bf8bd53d56df860c72fe80924e28a8da2"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-allocation-86f2c9800377/five-browser.actual.request.json",
+      "bytes": 7701,
+      "sha256": "d1279b3bb918a5db6dc4946eef0f784afb6a262d0445d0328218ea9c53555935"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-allocation-86f2c9800377/five-browser.pending.json",
+      "bytes": 6663,
+      "sha256": "6f387470c2e28f3b49619c18b58786248e8559cd8439fa30e5b699d19455c051"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-allocation-86f2c9800377/five-build.request.json",
+      "bytes": 7660,
+      "sha256": "1727284165bf636db226d66d8ca1c5a092e5c249a7938f8cafd190edb81b4ec3"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-allocation-86f2c9800377/qa/contracts.mjs",
+      "bytes": 112,
+      "sha256": "f09afa26ea5c72c227f1b5817947799e615da594045bd7696e606d3b7067d2ea"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-allocation-86f2c9800377/qa/diagnostics.mjs",
+      "bytes": 5135,
+      "sha256": "133a5220abc15ae3e11f4f3dd55a278cc4b222d6fcc08c5cf53266e381d4f08e"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-allocation-86f2c9800377/qa/office-base-contracts.mjs",
+      "bytes": 6084,
+      "sha256": "eda83be47a712d81bb6d26ff7b83ad7db04ce63b24547ff6a0d85587ea013f92"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-allocation-86f2c9800377/qa/office-contract.mjs",
+      "bytes": 7670,
+      "sha256": "9c015629c0dbfd430ad82ae423bd96492af87eba7a82ca79dbf2d3d74aae3b6f"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-allocation-86f2c9800377/qa/producer.mjs",
+      "bytes": 5081,
+      "sha256": "e6f25f192d248dd7ca1cc33358060f59bc15599f174fe13dd901c1dfe9ab26b6"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-allocation-86f2c9800377/qa/run-hosted.mjs",
+      "bytes": 17270,
+      "sha256": "83f10ca4a8a9eb8e798422314922d04dcbe83ce0071a02547854fbd76fce23c4"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-allocation-86f2c9800377/qa/supervisor.mjs",
+      "bytes": 6998,
+      "sha256": "5ed9c543fdd492f69868cff829fa44672bc70cf80bcccb3b4d53eee030bee37a"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-allocation-86f2c9800377/root-approval.json",
+      "bytes": 1540,
+      "sha256": "c251a9cd679143a6f6a5aaafc8c48fb96950a37dbcce621f3122ceae6bea0a7c"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-email-after-description-fill.json",
+      "bytes": 39394,
+      "sha256": "05f4bbbf32fdbe4fc799fa52d79c92aed05c31f1b32f766898ca4b46b53aa478"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-email-after-initial-description-fill.json",
+      "bytes": 18576,
+      "sha256": "cfeda9eac9f0487a1855c4b817c3771129ebb525bf871370138cdb9738a9db18"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-email-after-title-word-delete.json",
+      "bytes": 34629,
+      "sha256": "674846c7947848e7fbbfa7fbba3ce97eb9386f1f6748767e4831996f1aa53c08"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-email-before-description-fill.json",
+      "bytes": 34629,
+      "sha256": "14aa0fd9e49f4b4f414690a2fda00a336113a650368614a474a2531d0c4bee88"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-email-before-initial-description-fill.json",
+      "bytes": 14283,
+      "sha256": "a8e0c9e7923a67c15243cd5bfada9f6990661855fa78d8ec627443af3ae3401b"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-email-before-title-word-delete.json",
+      "bytes": 28447,
+      "sha256": "e4d2aebaf4f6956a2fb74d28e821982294280f2fe95a35d40baab133effd1d8f"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-email-cancelled.json",
+      "bytes": 13370,
+      "sha256": "3631026c3560a582adbc991a26f195e2009b559df4c45ba50e65be69d3bc7430"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-email-initial-open.json",
+      "bytes": 12227,
+      "sha256": "2e09ed7015c9e80cded7ef9225871e742b10891228027c9f1bac8511b3f99b36"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-email-reopened-before-title-edit.json",
+      "bytes": 24316,
+      "sha256": "946542fe3814ea59a1516920fef164437bf95c6003096dd0b36f331fa6d70fb0"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-notition-after-description-fill.json",
+      "bytes": 39391,
+      "sha256": "be5180555524c30ce74adf6e04f942bcb423f69f6024234d80d10683214ca368"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-notition-after-initial-description-fill.json",
+      "bytes": 18621,
+      "sha256": "54cd71bcb0f6d0c44ff911dbdb123a37c52984c690f77a5c154e531cc898b77b"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-notition-after-title-word-delete.json",
+      "bytes": 34638,
+      "sha256": "a66bc79082e393b660009e94ad8f1c40555f8e0e38aaec1f8bf00f6333d8bafd"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-notition-before-description-fill.json",
+      "bytes": 34638,
+      "sha256": "0b8f37284c12faeb7081378a99bbbe317a96f63b58d7881a316a6c91c8b0aee1"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-notition-before-initial-description-fill.json",
+      "bytes": 14315,
+      "sha256": "db02c674302a71aae70606c451869a3f742c54e4011d1cfbb206c767e90c89c3"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-notition-before-title-word-delete.json",
+      "bytes": 28508,
+      "sha256": "34ddfc7d9f723fd532f57d46b24c548f34365fbec06c4f9eeb9c8fc10aa3cec0"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-notition-cancelled.json",
+      "bytes": 13414,
+      "sha256": "31e34216c64c15225ffeabd8a967d61423a839480b5fbd49a41e2985a52f6d24"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-notition-initial-open.json",
+      "bytes": 12231,
+      "sha256": "a8b925c9249a07ee5c8627e1bfc1c982c8ed3363a3309f0a5904bf781a45b350"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-notition-reopened-before-title-edit.json",
+      "bytes": 24377,
+      "sha256": "4b0bc399850c323485aea3d425f6edcd3513238481e4d9737d16dd1cf37441e2"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-presentation-after-description-fill.json",
+      "bytes": 39415,
+      "sha256": "cee872e225e3bcf00e5b19ece7aaccea085fd79c57e28c4ffde60d587f28696d"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-presentation-after-initial-description-fill.json",
+      "bytes": 18606,
+      "sha256": "79062273458d796743a9aa64ad4def02eb14b395bd54c6bf59ba99b769ee41ae"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-presentation-after-title-word-delete.json",
+      "bytes": 34664,
+      "sha256": "5648b1dc99e4a1bdf9c152b31ac266e888605de81ff3c10e7270cd0e26fc52ec"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-presentation-before-description-fill.json",
+      "bytes": 34664,
+      "sha256": "51485e796a85297102ea82a37afd83b93d8dd69c7794f4389886ed10be7c90fd"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-presentation-before-initial-description-fill.json",
+      "bytes": 14310,
+      "sha256": "9e06c3ca2eeffb53c5d621d73dca778a8e6d49881d0cd4520ba98324a635e9d3"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-presentation-before-title-word-delete.json",
+      "bytes": 28508,
+      "sha256": "45c66475e4dc85b1fdb793bfeeb1d20f1986ec28b1f64ab1a33dcb5fb29134a3"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-presentation-cancelled.json",
+      "bytes": 13409,
+      "sha256": "8adb65d7dac3dd4720b930cee3913e6fb4ae2909729d16f45d40e0f2b6867818"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-presentation-initial-open.json",
+      "bytes": 12228,
+      "sha256": "19aa1f23c0993f226511cb693cadf37de131c9a6f73e8025cd1ab58e40d5cfe5"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-presentation-reopened-before-title-edit.json",
+      "bytes": 24388,
+      "sha256": "e65226ffb9405a27f5f63dbb3a5169cd03bb5f7da262c8241de0eed3c691c1ce"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-spreadsheet-after-description-fill.json",
+      "bytes": 39342,
+      "sha256": "287156fc784d80858feb43ecad7e61f64e78d9ca37b95ad18608322bf9e6b7b4"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-spreadsheet-after-initial-description-fill.json",
+      "bytes": 18575,
+      "sha256": "511357729c5f7d9fc2bbe351f8786662e6713eb309c4dcc036b2859f3017a190"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-spreadsheet-after-title-word-delete.json",
+      "bytes": 34591,
+      "sha256": "e9653364509568e6d77b3c2e2a63558678dbca19c1eb3095222a442851e98936"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-spreadsheet-before-description-fill.json",
+      "bytes": 34591,
+      "sha256": "3cb22509a200f7d104efea5d8b2ce8d13e82863746a7040cc16c02661c80736b"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-spreadsheet-before-initial-description-fill.json",
+      "bytes": 14281,
+      "sha256": "22114b00d82934e8901a558793a726cbd8a8d9f4fad13196194bc852da2801a9"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-spreadsheet-before-title-word-delete.json",
+      "bytes": 28421,
+      "sha256": "0883faa4999d6afa0bd2921daeb8e0c543adbd27b6da3b42e41d3fcabc364221"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-spreadsheet-cancelled.json",
+      "bytes": 13340,
+      "sha256": "017a4680e14736fcab56db7812d8f8251dc3fee354ab3341e6998bd016a4378f"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-spreadsheet-initial-open.json",
+      "bytes": 12225,
+      "sha256": "7dd371551bb05cd2a5ab9221648f25bb5e67c09273249da14f9fa6fb68aa848d"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-spreadsheet-reopened-before-title-edit.json",
+      "bytes": 24290,
+      "sha256": "e8d2c78e4cfe366c04ccd4db81caa32228e60143ae019954288c6351c44e9ffb"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-writer-after-description-fill.json",
+      "bytes": 39434,
+      "sha256": "367154fa7791dcee04b985083dab5eb9c50509936605e62eda7ee7e76a0aa730"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-writer-after-initial-description-fill.json",
+      "bytes": 18620,
+      "sha256": "e29a25de017313e8886dd72fea7a7e0f37a1ef0f3874f3620dd66558b3c28397"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-writer-after-title-word-delete.json",
+      "bytes": 34683,
+      "sha256": "511a71e606162d6b096ebfbee16ee147e4dc23db24486a0f52aaf1099a2726fc"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-writer-before-description-fill.json",
+      "bytes": 34683,
+      "sha256": "a80a8e7b208665cd4e339ed03f9dcdd4be23bba236709d4c7e51cd24fa91cf10"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-writer-before-initial-description-fill.json",
+      "bytes": 14300,
+      "sha256": "f2c9bfbaebab4db0e669a8c2d0804f4a518bc60052c4e055dbea5868b1afde0c"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-writer-before-title-word-delete.json",
+      "bytes": 28501,
+      "sha256": "8d08c8c71a4787435862d132f1eb1db666a6eb3f3a96d69985d45020c477840a"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-writer-cancelled.json",
+      "bytes": 13399,
+      "sha256": "b4ccaadd3ad3225b213dc1246ff89bf2adafd1830b99f2bd978fa36ce0803ba0"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-writer-initial-open.json",
+      "bytes": 12229,
+      "sha256": "b289936ff171feae67c6e1762d6c1bde71f2e68281c7055bf077530f94f094de"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-writer-reopened-before-title-edit.json",
+      "bytes": 24370,
+      "sha256": "53bb4484a4a70f1a0646d177d2696b8c0f55a211f391da2a66fd859329ac417b"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/report.json",
+      "bytes": 23419,
+      "sha256": "e3f9d954c363888c73e8fb49c7e137dad119437678b42d3a9833645f239cc500"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-owned-process-check.json",
+      "bytes": 198,
+      "sha256": "39135ef9ebc1eaeeb88ebdcb4a16b0c22ef743a4c66fb6079db52f59b39ae5ae"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/email.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/email.stdout",
+      "bytes": 499,
+      "sha256": "b7583824d340bce1e54116926ffa576a6690ab0f572969b54c8f503dd5876c28"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/email.variant.json",
+      "bytes": 5940,
+      "sha256": "fbd0afd35de64e2ebf9daba2956ee86e15321710d82b731173dba3078e7e8566"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/notition.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/notition.stdout",
+      "bytes": 508,
+      "sha256": "993169bb27a5473f0165c54f5d91fd60c57e27d31cdbba371b52afa98ebe5e3c"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/notition.variant.json",
+      "bytes": 5955,
+      "sha256": "8fe3a9c2b848a6aec9ba6a6a73e12a782502135ef40c8f4ce8cbaaeacd4e6938"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/presentation.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/presentation.stdout",
+      "bytes": 520,
+      "sha256": "fa712a9170b9c674ac4a1e6a93e10f0b209148587af84ac41f31d14bdc382630"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/presentation.variant.json",
+      "bytes": 5975,
+      "sha256": "99a7235cd3aec6ca701f8db117c03332d0b2f48bcc8ac3bea5be4f8c5b577097"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/spreadsheet.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/spreadsheet.stdout",
+      "bytes": 517,
+      "sha256": "87f57d2fd974e1bbe6a13d260574a2c1999c65be1e18d0ff42e0421a5e0a21e7"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/spreadsheet.variant.json",
+      "bytes": 5970,
+      "sha256": "850313418c7096d89d9b392d24771e34b8a42c1b1b391ede2fcd85a3c3ae23a5"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/summary.json",
+      "bytes": 7225,
+      "sha256": "be520c72cac028f809e1170b0f6495f18a16a930cf6f7f133823da26e07ded90"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/writer.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/writer.stdout",
+      "bytes": 502,
+      "sha256": "202873100b13abb20aa21de5cbff0e68011d417e4170f577ac75362a04dcb924"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/writer.variant.json",
+      "bytes": 5945,
+      "sha256": "979a223d4a4a1756e7a8bb437e69678a661908b1540cda4b6ee4942b9f05d8bf"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-supervisor-86f2c9800377/allocation.json",
+      "bytes": 225,
+      "sha256": "f3b55a071820d87b24173cf89e41d3a208522a50b011e6a1f71b5024d0526b6a"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-supervisor-86f2c9800377/consume-five.controller.json",
+      "bytes": 902,
+      "sha256": "376173108bacb8ec92475a7ad8bf69f013adbe7aa710a619250038bcb34b2144"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-supervisor-86f2c9800377/consume-five.supervisor.json",
+      "bytes": 856,
+      "sha256": "5d0b09483ec19d81f11f3e672f3cb7a38360c1f5c152ac63512975664aa0d72b"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-supervisor-86f2c9800377/consume-five.supervisor.json.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-supervisor-86f2c9800377/consume-five.supervisor.json.stdout",
+      "bytes": 324,
+      "sha256": "06149842ff824e988b2765fcfabf271ce48ea7160d2f73ab618f9d0f77356c30"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-supervisor-86f2c9800377/produce-five.controller.json",
+      "bytes": 902,
+      "sha256": "a27b6faa8518fd440a1959bea9e4a1cdd38bcbd1ac1fabf380491063fd700cdc"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-supervisor-86f2c9800377/produce-five.supervisor.json",
+      "bytes": 856,
+      "sha256": "a93e5c1544fb9a0bb281c9ef7a7f3a25bc433f91ceb1d86c85c3724ec41aa8fb"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-supervisor-86f2c9800377/produce-five.supervisor.json.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-supervisor-86f2c9800377/produce-five.supervisor.json.stdout",
+      "bytes": 6258,
+      "sha256": "07325fddc9d093bc378a3bd2f96a189484a179c3e2d252d05e035b7536066971"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-notition-86f2c9800377.build.json",
+      "bytes": 85662,
+      "sha256": "fad3c0625b611ef7b48746e32369481ed1bf0219c2767de38ead6db0f5f0c480"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-presentation-86f2c9800377.build.json",
+      "bytes": 85666,
+      "sha256": "ddb5c1c5ef70ebed3cd230244e69a8e8bcd302a2e6097d0fdfae73e883836298"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-spreadsheet-86f2c9800377.build.json",
+      "bytes": 85665,
+      "sha256": "42a36c9d0c1f9d97720306eb6afbb5f1bb08891f2b503ba500a8359683660ea5"
+    },
+    {
+      "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-writer-86f2c9800377.build.json",
+      "bytes": 85660,
+      "sha256": "03e7876dae030158aa3e3b614591441f39842e02863007433fa44f1310fa4382"
+    }
+  ]
+}

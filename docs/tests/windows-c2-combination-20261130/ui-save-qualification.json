@@ -1,0 +1,76 @@
+{
+  "candidate": "fe4796f778524115e3769fcb88059b0588684d52",
+  "sources": [
+    {
+      "path": "src/opslag.ts",
+      "sha256": "9f500b9b56a5bf4b233f0e9fcd8061758a2dfd3f710593b340460887262cfded"
+    },
+    {
+      "path": "src/OfficeStudio.tsx",
+      "sha256": "0f3809a07fb3feb46635881f46d1a29517a9b14b81799f47d8e0910dddc09251"
+    },
+    {
+      "path": "src/useTabbladen.ts",
+      "sha256": "4de38d7f65ece208b845d398e81d7373effcbd9539e1cf4625c600dc87d8545f"
+    },
+    {
+      "path": "src/tabbladen.ts",
+      "sha256": "127b65adaa84179585a85fa34497ca2e7db64b89e651fb5f31f556202de3acea"
+    },
+    {
+      "path": "src/TabBalk.tsx",
+      "sha256": "4b0dd0ea33801207dd0b688461a47175e3354dcf85b706cb2a05ce2cee1fa4c0"
+    },
+    {
+      "path": "src/Titelbalk.tsx",
+      "sha256": "38cb19b5a55056a960d4c4fba689469247eb03acf92765a3846df0739a5f2b97"
+    },
+    {
+      "path": "src/werkbestand.ts",
+      "sha256": "292882613921d4a34a6877528973199f98a172b2157aee31882c1bf2b66cb4eb"
+    },
+    {
+      "path": "src/documentOpslaan.ts",
+      "sha256": "9ead162d23491d5451d561892f816878f6799e12a31003bed76e25a2a078e1fb"
+    },
+    {
+      "path": "src-tauri/src/werkbestanden.rs",
+      "sha256": "1b3fe52e199b234f626fc7f3a89f4f23ff61ce9b966620d2d9183b9f7ed5ca1e"
+    },
+    {
+      "path": "src-tauri/Cargo.lock",
+      "sha256": "eca6f1e9ff20afc887a177d1ff0f1551024684e554a18dac545d81029dbda247"
+    }
+  ],
+  "scope": "Source-qualified actual changed-document save UI plus independent disk/newPID proof; passive transport evidence remains supplemental",
+  "causalSource": {
+    "dirty": "useTabbladen editor callback increments DocumentOpslag revision and marks document dirty; Undo/Redo do not optimistically clear this monotonic revision.",
+    "clean": "src/opslag.ts opslaan awaits serialization and bewaar(bytes). Only statusopgeslagen with same documentId and unchanged revision marks saved revision. OfficeStudio503 clears document dirty only when result.schoon; finally restores save-ready. No document optimistic dirty-clear found in selected source.",
+    "identity": "Require same selected tabID/kind/name/page URL/timeOrigin, observed dirty before actualCtrlS, then clean+both native Save controls ready+clean title+no dialog/error. No setters or mock transport involved.",
+    "disk": "Only after UI terminal perform one content read bracketed by unchanged file stat/Windows attributes. Exact target XML/control/cell checks and normal quit/newPID remain mandatory.",
+    "noops": "Source has no early return merely because already clean, so pressingCtrlS may still write. Isolation no-ops now request NO save, require unchanged clean UI and exact prior disk SHA; no globalOS-no-write claim."
+  },
+  "transport": {
+    "version": "tauri2.12.4",
+    "crateSha256": "f316751027fc2644221d1a448564d519efb07067fda584879d9cda966391d212",
+    "matchesCargoLock": true,
+    "member": "scripts/ipc-protocol.js",
+    "memberSha256": "68ae690606006f733bde75dd8bb6748464954a22c7e83914a93b1abc221d7072",
+    "localMatchesArchive": true,
+    "sourceFact": "custom fetch protocol failure explicitly falls back to window.ipc.postMessage and native callbacks; network-only observation is not guaranteed.",
+    "observedRun46407163124": "Which transport ran is UNKNOWN; no fallback warning or runtime transport-mode proof retained. Empty CDP lists never establish absent IPC.",
+    "newEvidence": "OBSERVED when an own native network receipt exists; otherwise UNKNOWN. Any actually observed failure status remains FAIL; no raw backend or atomic-write success receipt is fabricated."
+  },
+  "newFiles": "Expected New initial native SaveAs remains explicit. Source-qualified same-tab clean+renamed output, successful owned native dialog readback, exact disk output hash and correct expected path form an explicit new file chain. A missing native token stays UNKNOWN; any known native receipt is validated strictly. Never reuse old token blindly.",
+  "previousEvidence": "7c7d6226 originalFAIL/rawproof unchanged. Positive original disk result does not become a retrospective full preflight PASS.",
+  "validation": {
+    "pure": 37,
+    "fail": 0,
+    "skip": 0,
+    "native": false,
+    "host": false,
+    "download": false,
+    "productChanges": false
+  },
+  "remaining": "Independent review and explicit root allocation before any fresh attempt. All actual UI transitions, transport, initial SaveAs and complete combination still require runtime evidence."
+}

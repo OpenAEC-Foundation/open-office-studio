@@ -1,0 +1,227 @@
+{
+  "status": "FAIL_UI_TITLE_WAIT_PREDICATE_INCOMPLETE",
+  "run": 46411011379,
+  "job": 141821602532,
+  "attempt": 1,
+  "executedCommit": "1f0c996596082d13662e17622facb3e6dda4c414",
+  "reviewedFreeze": "f4e1cb7b6e587db1ab9b664df3e7c160d0f79bc9",
+  "candidate": "fe4796f778524115e3769fcb88059b0588684d52",
+  "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+  "version": "2026.48.2",
+  "originalRunRemainsFAIL": true,
+  "artifact": {
+    "id": 15375785041,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM3NTc4NTA0MQ==",
+    "name": "windows-c2-combination-1f0c996596082d13662e17622facb3e6dda4c414",
+    "size_in_bytes": 215695,
+    "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15375785041",
+    "archive_download_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15375785041/zip",
+    "expired": false,
+    "digest": "sha256:c429ed74ab59a68dd39d123ba8ce340e0731766bd16f7f8f2036fc90f664dc4a",
+    "created_at": "2026-11-30T11:40:17Z",
+    "updated_at": "2026-11-30T11:40:17Z",
+    "expires_at": "2027-02-28T11:37:21Z",
+    "workflow_run": {
+      "id": 46411011379,
+      "repository_id": 1427673882,
+      "head_repository_id": 1427673882,
+      "head_branch": "codex/windows-c2-combination-20261130",
+      "head_sha": "1f0c996596082d13662e17622facb3e6dda4c414"
+    }
+  },
+  "rawReportSha256": "d04e8748b8bb6835036a62eee117e26d1911c547bed38aa7ac07691a36f614f8",
+  "requestBinding": {
+    "canonicalSha256": "cbe571cbc0ba6d6d57a0a3827cec71ccf0112a4c44f491ab0287a5a5cf54e3a5",
+    "executedRawSha256": "3aa23a02bd55e1b2d1653c12f5838ed9b26288679b940cdb7189dcc1ef824d1c",
+    "difference": "OnlyCRLF"
+  },
+  "sourceAndPackage": {
+    "fullOfficeArchive": "ae16301434484629f756efacf0b1d954fa2a9a01a1b494878497375be1b1b2f3",
+    "installer": "1894f0376f46a18fa1087206772ebbcc5c7ff92c02d151002eba483d053bfb00",
+    "payloadInstalled": "ee0d6d1ec44d90566697e6fa33659d7f38f79490e9beaebf36b69100e0c52585",
+    "actualSignatures": [
+      "NotSigned",
+      "NotSigned",
+      "NotSigned",
+      "NotSigned"
+    ]
+  },
+  "completedSteps": [
+    {
+      "name": "docx-preflight",
+      "passed": true,
+      "saveEvidence": "SOURCE_QUALIFIED_UI_AND_EXACT_DISK",
+      "backendTransport": "UNKNOWN",
+      "sha256": "92b3cec4723b74340c842f6660961da985268a6ed4c2e1494e5ae6e60c57afc8",
+      "xmlSha256": "ba14ae3f90503ede0a6c73f06c02a9c18232724b66d5371a341b7150358e99c5",
+      "part": "word/document.xml",
+      "bytes": 36624,
+      "text": "Een mooi woord!",
+      "controls": [],
+      "paragraphs": [
+        "Een mooi woord!"
+      ]
+    },
+    {
+      "name": "docx normal full quit / closed-file snapshot",
+      "passed": true,
+      "sha256": "92b3cec4723b74340c842f6660961da985268a6ed4c2e1494e5ae6e60c57afc8",
+      "xmlSha256": "ba14ae3f90503ede0a6c73f06c02a9c18232724b66d5371a341b7150358e99c5",
+      "part": "word/document.xml",
+      "bytes": 36624,
+      "text": "Een mooi woord!",
+      "controls": [],
+      "paragraphs": [
+        "Een mooi woord!"
+      ]
+    },
+    {
+      "name": "docx-ordinary-backspace",
+      "passed": true,
+      "saveEvidence": "SOURCE_QUALIFIED_UI_AND_EXACT_DISK",
+      "backendTransport": "OBSERVED",
+      "sha256": "fe4e995016661c623c5beeac10927b3a9442854af595f800a4cbfe6922dcc0de",
+      "xmlSha256": "263c2bfa0c6faa3238b48cace18961d603c1085faf65337cc3db005059d0e7ab",
+      "part": "word/document.xml",
+      "bytes": 36621,
+      "text": "Een mooi woord",
+      "controls": [],
+      "paragraphs": [
+        "Een mooi woord"
+      ]
+    },
+    {
+      "name": "writer-pane-input-isolation",
+      "passed": true,
+      "noWriteRequested": true,
+      "backendWrite": "NOT_CLAIMED",
+      "sha256": "fe4e995016661c623c5beeac10927b3a9442854af595f800a4cbfe6922dcc0de",
+      "xmlSha256": "263c2bfa0c6faa3238b48cace18961d603c1085faf65337cc3db005059d0e7ab",
+      "part": "word/document.xml",
+      "bytes": 36621,
+      "text": "Een mooi woord",
+      "controls": [],
+      "paragraphs": [
+        "Een mooi woord"
+      ]
+    },
+    {
+      "name": "docx feedback empty-disabled/private-copy/native input/cancel/document isolation; NO submit",
+      "passed": true
+    },
+    {
+      "name": "docx-word-delete",
+      "passed": true,
+      "saveEvidence": "SOURCE_QUALIFIED_UI_AND_EXACT_DISK",
+      "backendTransport": "OBSERVED",
+      "sha256": "913b4e9df8a1e6d56b486e10bd0be40a0b6298d9a64c58d877e3ada9cb037bd8",
+      "xmlSha256": "3f7c025273ba4d9284582fd87694c86b48893abfa2f1ae476e07e4ab847c9a3a",
+      "part": "word/document.xml",
+      "bytes": 36631,
+      "text": "Een mooi ",
+      "controls": [],
+      "paragraphs": [
+        "Een mooi "
+      ]
+    }
+  ],
+  "failedLabel": "docx-word-undo",
+  "finalUndoXml": {
+    "file": "Combination Writer.docx",
+    "bytes": 36620,
+    "sha256": "90ddd2a6718fb0f3516f01b332b0bf8abef6e4e8b962141e89c261f70110f519",
+    "xmlSha256": "263c2bfa0c6faa3238b48cace18961d603c1085faf65337cc3db005059d0e7ab",
+    "text": "Een mooi woord"
+  },
+  "observedFinalNativeSave": {
+    "ordinal": 3,
+    "chain": 0,
+    "command": "bewaar_document",
+    "requestAt": 1796038811112,
+    "terminal": {
+      "at": 1796038811143,
+      "httpStatus": 200,
+      "status": "opgeslagen",
+      "newTokenSha256": null,
+      "pathSha256": "6261bb69ce092d9421b358436376014ef6697774a8351051de0c8670677ef8dd",
+      "name": "Combination Writer.docx"
+    },
+    "format": "docx",
+    "tokenSha256": "fced0e65c69900dd394faefc8faeb506fcd668a206db0e0f9b7493110c42554d",
+    "bodyBytes": 36620,
+    "bodySha256": "90ddd2a6718fb0f3516f01b332b0bf8abef6e4e8b962141e89c261f70110f519"
+  },
+  "titleQualification": {
+    "error": "AssertionError [ERR_ASSERTION]: Clean title must agree with selected tab\n    at qualifyUiSave (file:///D:/a/open-office-studio/open-office-studio/scripts/windows-c2-save-ui-20261130.mjs:18:40)\n    at saved (file:///D:/a/open-office-studio/open-office-studio/scripts/windows-c2-combination-case-20261130.mjs:37:803)\n    at async file:///D:/a/open-office-studio/open-office-studio/scripts/windows-c2-combination-case-20261130.mjs:49:185\n    at async testCombination (file:///D:/a/open-office-studio/open-office-studio/scripts/windows-c2-combination-case-20261130.mjs:41:13)\n    at async file:///D:/a/open-office-studio/open-office-studio/scripts/windows-c2-combination-native-20261130.mjs:240:16",
+    "failureState": {
+      "title": "Combination Writer.docx — Open Office Studio (Text)",
+      "active": "<textarea class=\"paged-editor__yrs-input paged-editor__hidden-pm ProseMirror ProseMirror-focused\" data-testid=\"yrs-input\" data-yrs-story=\"body\" aria-label=\"Document input\" autocapitalize=\"sentences\" autocorrect=\"on\" spellcheck=\"true\" rows=\"1\" style=\"position: fixed; width: 1px; min-width: 1px; padding: 0px; margin: 0px; border: 0px; outline: 0px; opacity: 0; overflow: hidden; resize: none; z-index: -1; background: transparent; color: transparent; caret-color: transparent; left: 332.167px; top: 346.533px; height: 18.3337px;\"></textarea>",
+      "dialogs": []
+    },
+    "missing": "Intermediate afterUI state was not retained before qualifyUiSave threw. Do not invent its exact title string/time.",
+    "deducedFromGuardFlow": "Prior assertions passed sameid/kind/name/page,dirtyfalse/saveReadytrue/noDialog before the clean-title assertion failed.",
+    "sourceFacts": [
+      {
+        "file": "src/OfficeStudio.tsx",
+        "lines": "1030-1036",
+        "sha256": "0f3809a07fb3feb46635881f46d1a29517a9b14b81799f47d8e0910dddc09251"
+      },
+      {
+        "file": "src/useVensters.ts",
+        "lines": "259-270",
+        "sha256": "8daf912be3242697d53f365c7f85df2d13753985a13e5b32b4b2b4c4263dac2e"
+      }
+    ],
+    "conclusion": "Concrete QA synchronization gap: wait requires clean tab+ready but later assertion additionally requires clean title. Source updates document.title via separate React effect; exact failed frame not retained. No product save failure established."
+  },
+  "stillOpen": [
+    "WriterRedo/final edited normalquit/newPID",
+    "Presentation399",
+    "Presentation feedback397 UI",
+    "templates27",
+    "chord380"
+  ],
+  "processes": [
+    {
+      "pid": 6384,
+      "creation": 1796038777228,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796038796622
+      },
+      "forced": false,
+      "guard": true,
+      "feedbackRequests": []
+    },
+    {
+      "pid": 7572,
+      "creation": 1796038796716,
+      "exit": {
+        "code": null,
+        "signal": "SIGTERM",
+        "at": 1796038811977
+      },
+      "forced": true,
+      "guard": true,
+      "feedbackRequests": []
+    }
+  ],
+  "cleanup": {
+    "startedAt": 1796038811148,
+    "ownedAppsClosed": true,
+    "policyRestored": true,
+    "uninstallerExited": true,
+    "finishedAt": 1796038816261,
+    "maxBudgetMs": 60000,
+    "localComputerUseOrRecordingStarted": false,
+    "limit": "Uninstaller exit is recorded; no separate remaining-file inventory is claimed."
+  },
+  "watcher": {
+    "session": 40556,
+    "exit": 1
+  },
+  "noProductEdit": true,
+  "noIssue": true,
+  "noRetry": true
+}

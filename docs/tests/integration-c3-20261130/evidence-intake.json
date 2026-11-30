@@ -1,0 +1,3146 @@
+{
+  "base": "fe4796f778524115e3769fcb88059b0588684d52",
+  "meaning": "Historical evidence only; results retain their original app source and FAIL/NOTRUN boundaries. No QA workflow or runtime activation.",
+  "selections": [
+    {
+      "label": "runtime-research-only",
+      "source": "4acb864dff4b672a055e4ecac6d3d98a0f6a770d",
+      "directory": "docs/tests/issue381-20261130",
+      "fileCount": 88,
+      "bytes": 2097752,
+      "files": [
+        {
+          "path": "docs/tests/issue381-20261130/.gitattributes",
+          "blob": "f0c556d8d91a5dc8d0b50f3e332acf16cf6f19ce",
+          "mode": "100644",
+          "bytes": 256,
+          "sha256": "b36a9deb097cd7f09811aed34cfcf806fdb0fe091cf743d422069966913916b5"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/existing-windows-cache-provider.json",
+          "blob": "2167405befe38ae88111cafcc8e2434a82dbec7d",
+          "mode": "100644",
+          "bytes": 7161,
+          "sha256": "e986fc1b4cc1d592c56bbc18567ded43aa9d9078cdf749fd7872c7e1ca35a93b"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/historical-intake-map.md",
+          "blob": "6b4cbca9895bd7f5f7ba6ebd116e3091157c9e79",
+          "mode": "100644",
+          "bytes": 3238,
+          "sha256": "0f9b2be3d52b135ebfa59b5ee40cd1854eda0cc65a39b42d1d4f3992b66123aa"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/inventory-existing-inputs.py",
+          "blob": "f94273e91d84fed4b4875ca06b507d3022f4e64a",
+          "mode": "100644",
+          "bytes": 11467,
+          "sha256": "e39d6b6c0a5de716141b242c9412b87dc56fd4a02681b58494c3b5c29f5dd787"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/next-input-preparation/actions-cache/.gitattributes",
+          "blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+          "mode": "100644",
+          "bytes": 8,
+          "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/next-input-preparation/actions-cache/LICENSE",
+          "blob": "a426ef259d6c5d705e9c1405075c3b318093c65e",
+          "mode": "100644",
+          "bytes": 1096,
+          "sha256": "7d070f6b64d9bcc530fe99cc21eaaa4b3c364e0b2d367d7735671fa202a03b32"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/next-input-preparation/actions-cache/package.json",
+          "blob": "b2753b595c04053bc631c82fc970315ac7927c83",
+          "mode": "100644",
+          "bytes": 1526,
+          "sha256": "0c56bf859fb1b6a6fc87ef43b65783ea3994f0a86e588e699822f24c4a37518c"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/next-input-preparation/actions-cache/restore/action.yml",
+          "blob": "3c5e5aeae0bba2d2e1b58b05768cf7e023dc835f",
+          "mode": "100644",
+          "bytes": 1589,
+          "sha256": "61905d8302128bb10c34397b7147058ade82ce2b85816b1531f31d65f3918c56"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/next-input-preparation/actions-cache/source-pins.json",
+          "blob": "9c5df388e6bd2a0c07611cb20bb34b5b784eaa49",
+          "mode": "100644",
+          "bytes": 2426,
+          "sha256": "41ffef95b2104bfca44e66def9e2e93e38acf8df170b5c614a0a85d602fdcc9f"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/next-input-preparation/actions-cache/src/constants.ts",
+          "blob": "0158ae09016b3819a5762f16fcf9421a200f9038",
+          "mode": "100644",
+          "bytes": 996,
+          "sha256": "a0db1967ec756a542c3f19162887df8d0496e7d86234ce8b88b66de2558f1115"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/next-input-preparation/actions-cache/src/restoreImpl.ts",
+          "blob": "54bef49aa92d8689062800cdae296710ffc55341",
+          "mode": "100644",
+          "bytes": 3830,
+          "sha256": "a826ba32c328383f17db138d061c684481c18220fd72733e4bfd552be456c1ec"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/next-input-preparation/actions-cache/src/restoreOnly.ts",
+          "blob": "c773a4cf1161061409fa6e28dc88fcc3628d0e18",
+          "mode": "100644",
+          "bytes": 71,
+          "sha256": "24d7dc25604aa9a08c6db13687c78dbcf16fdbf9d3523f01ab92fff21ce6abc9"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/next-input-preparation/actions-cache/src/stateProvider.ts",
+          "blob": "beb41e5ae51851fa93c3b0bfd5db4ce1440fff93",
+          "mode": "100644",
+          "bytes": 1404,
+          "sha256": "9472ba03576e3388cadbf2c976d744962e91373858caab0afb44ef92a09fd251"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/next-input-preparation/actions-cache/src/utils/actionUtils.ts",
+          "blob": "260d4fd024780908c12ed045d26a5ca3def52632",
+          "mode": "100644",
+          "bytes": 2922,
+          "sha256": "a8d969ee4025af7558261b142a2a0899e2e83690afd01ecc1532986557e07d09"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/platform-input-gaps.md",
+          "blob": "a88c37a67cef12a777b6abbfaaf3b70b1e694ee2",
+          "mode": "100644",
+          "bytes": 8109,
+          "sha256": "494c1ca4ba97df43fda31c11f972609db4b49ca453a6d144e5c0801578bc032a"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/platform-input-inventory.json",
+          "blob": "11372b042306e6587800cf957fa265fd288dcdae",
+          "mode": "100644",
+          "bytes": 50899,
+          "sha256": "237bf0ba90ec9cc5d75567b77b66dffda5219b8d245453858adfd2c0d5b1f985"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/.gitattributes",
+          "blob": "7753e2c9c3e792a30e347257b83ffa53708fb57e",
+          "mode": "100644",
+          "bytes": 113,
+          "sha256": "bcebeba981252eac9eddee06cb121c7e78322c8b9d39963ffce61c0194363975"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/COPYING.MPL",
+          "blob": "14e2f777f6c395e7e04ab4aa306bbcc4b0c1120e",
+          "mode": "100644",
+          "bytes": 16726,
+          "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/README.md",
+          "blob": "777f1826d8ec18f93caad9287d697f17ed57a8cb",
+          "mode": "100644",
+          "bytes": 8780,
+          "sha256": "a4c757572a0895b2d28ff544d14cfdd340829adaa82a7ee15784c86ecb20d51e"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/desktop-55f.yml",
+          "blob": "8634ae56f74d56cf745d51baabc0c43e71c94e2d",
+          "mode": "100644",
+          "bytes": 8866,
+          "sha256": "270a349611e7c973f7d866f43aeab2059c04a7218ffd018b3cf6843ad2b12b8e"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/libreoffice-core/RepositoryExternal.mk",
+          "blob": "d417eed67ee02b3b2c86b52bed6589c83d841132",
+          "mode": "100644",
+          "bytes": 95738,
+          "sha256": "58c20c7f412e0dfee06bcb719cf3a1d378d1e43a08c861656a8123de5b67ad6f"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/libreoffice-core/config_host.mk.in",
+          "blob": "67440ae00a0b613164c2d760434c0a8388d18483",
+          "mode": "100644",
+          "bytes": 34763,
+          "sha256": "222ca74bb3146e26af6e29836ab3920fe8023b8b2f08ee4ebf300714e9bc546f"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/libreoffice-core/external/librevenge/ExternalProject_librevenge.mk",
+          "blob": "98a2236bb37651a21344e4f049dc0ed5bcd86da6",
+          "mode": "100644",
+          "bytes": 1691,
+          "sha256": "07039052f7cdba0b2f6dd6e6f4f604de55db8ead1f1b486174a935164cd62367"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/libreoffice-core/external/librevenge/Library_revenge.mk",
+          "blob": "480fff04cd15bef490af7bfe5bcd16266def4010",
+          "mode": "100644",
+          "bytes": 1586,
+          "sha256": "b6def29a133cf4ea19a4b42a9f5dde9eb9166745008542ba22543b69f0145a9f"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/libreoffice-core/external/librevenge/Module_librevenge.mk",
+          "blob": "cd11805f0b213a0f9d56ee0c5a6c8af28dc48dfe",
+          "mode": "100644",
+          "bytes": 692,
+          "sha256": "1c2158eb665f9d84b85f005cabb0c40e0eb75e87aa754b757d859c568324ecd0"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/libreoffice-core/external/librevenge/UnpackedTarball_librevenge.mk",
+          "blob": "74f28751c60912429d1480d7305b866b144270af",
+          "mode": "100644",
+          "bytes": 898,
+          "sha256": "31a13b0145328f86591d96e1cd66f4c240028b691adea82066b4b53692fa454c"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/libreoffice-core/external/libwps/ExternalProject_libwps.mk",
+          "blob": "5ff5997f6021873471e2d2e1a64044b2221dac12",
+          "mode": "100644",
+          "bytes": 2025,
+          "sha256": "99901bc961eeee543410f12f3577f30c142d12125a79fda0c2b3597f4570c78d"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/libreoffice-core/external/libwps/Library_wps.mk",
+          "blob": "78ade9143b9d44e0da1932cee4eebf25c212002c",
+          "mode": "100644",
+          "bytes": 3935,
+          "sha256": "fe84f5232be1aeac3513fc20b7d335e47ea3b5bd5ece922d197ae95520cb1fdf"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/libreoffice-core/external/libwps/Module_libwps.mk",
+          "blob": "2b52c4acb4bd3b1aa3f8e45930549cc44ede99b7",
+          "mode": "100644",
+          "bytes": 660,
+          "sha256": "4944a310fdad1f58ca4a45fce8af6ee695bc6645fa10704396fc9d7f39e0e72f"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/libreoffice-core/external/libwps/UnpackedTarball_libwps.mk",
+          "blob": "522e4b11a1f573a84e1de488cae7efc4c874e462",
+          "mode": "100644",
+          "bytes": 1168,
+          "sha256": "7a0cf3a3994bd60591f4f53a2490b9461d2b1cb1a6a06e3f8177f2f0a79c65e1"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/libreoffice-core/solenv/Executable_g++-wrapper.mk",
+          "blob": "1c4eb8dae48904e6deb8bae8b3e38fa12e206b20",
+          "mode": "100644",
+          "bytes": 600,
+          "sha256": "6e5c4f5a81c60d57f1ba8f3a8f5ce52c0e89ce524a42a4fdcd38951c5d87b5d0"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/libreoffice-core/solenv/Executable_gcc-wrapper.mk",
+          "blob": "207e9158455d49189fce463d1c4d3ff1768c4a28",
+          "mode": "100644",
+          "bytes": 600,
+          "sha256": "1f5a7672d1abc7cd1da05a73b343309a4c479316ddd9140054948b4f8e62f3c5"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/libreoffice-core/solenv/bin/macosx-change-install-names.pl",
+          "blob": "3d393a01235fecbc201edc793e736427e34600de",
+          "mode": "100644",
+          "bytes": 4331,
+          "sha256": "2b62fbe6ba5fdb94b3fbea12ad404c9fc30780002c571cf27fb7eafcb32d90e0"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/libreoffice-core/solenv/gbuild/ExternalProject.mk",
+          "blob": "093b99e967dc38be9a6bb5ff4008b54c6dc0ab25",
+          "mode": "100644",
+          "bytes": 9705,
+          "sha256": "e82523e2048f88b30a08e0752223112dfe3493a0f9b8b61c1310e0612ec31792"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/libreoffice-core/solenv/gbuild/platform/WNT_X86_64_MSC.mk",
+          "blob": "18eae3e746e50bc610c5f1a359485fa68c05463a",
+          "mode": "100644",
+          "bytes": 1010,
+          "sha256": "2c4416d12d160bd223da81de6f5e8b17958350570ba44f9a747742e5fabbea7c"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/libreoffice-core/solenv/gbuild/platform/com_MSC_class.mk",
+          "blob": "6e3a6da1a578bf66ca4bbd0377f86d3c4112a322",
+          "mode": "100644",
+          "bytes": 29428,
+          "sha256": "e51a5e8469dadbee611142443f6056a43e0f0d194bae75f16428e45449fd9ada"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/libreoffice-core/solenv/gbuild/platform/com_MSC_defs.mk",
+          "blob": "73aa7af1cd7d47f95bfda0abcf5aaf7c862ae792",
+          "mode": "100644",
+          "bytes": 10340,
+          "sha256": "c52a23dbfb16031731e12ddd44ede7838bd45d4a88d8fa2d316e6a11fc7a2f14"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/libreoffice-core/solenv/gbuild/platform/windows.mk",
+          "blob": "49b256519d9a48cbfa82904bd613aad6bd7adf02",
+          "mode": "100644",
+          "bytes": 1985,
+          "sha256": "abe6a2e77d385d5d0daea3b78dfeff39376bb2338e9017460f15c8114a127bae"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/libreoffice-core/solenv/gcc-wrappers/g++.cxx",
+          "blob": "6b352e64c845f9ff86e6c533aa40c86f95843951",
+          "mode": "100644",
+          "bytes": 908,
+          "sha256": "d073c92bd27cfcdbca07be94a9ff39fd0ea36915fe0c659376d0573d1c04f44b"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/libreoffice-core/solenv/gcc-wrappers/gcc.cxx",
+          "blob": "05dff957eec4455406b6a11afbdd4a52b943da9f",
+          "mode": "100644",
+          "bytes": 906,
+          "sha256": "d13753af4ef02b1c6f41fd1db202db9be08c7ff0621a8d6e3989335dd004e0e0"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/libreoffice-core/solenv/gcc-wrappers/wrapper.cxx",
+          "blob": "c84fd4990b75af024453f4761945435ba3e7d9f7",
+          "mode": "100644",
+          "bytes": 10470,
+          "sha256": "7f9c2c50d6e49f76ca279e58ac49f14534e9996bfee2b3a33ea5a0dd1bce3559"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/libreoffice-core/solenv/gcc-wrappers/wrapper.hxx",
+          "blob": "d68ab90c9504692ed8e0772757a75c4e48500d59",
+          "mode": "100644",
+          "bytes": 890,
+          "sha256": "a30f56778ac91e329c79c2816e3acf1822582cfe7670162e7c4c4de99fab368b"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/mac-cache-provider-api.json",
+          "blob": "c16853716e6378635ea1a2776e8619339788bbc0",
+          "mode": "100644",
+          "bytes": 374,
+          "sha256": "5a2c8ae8b0bfdae5adce69b1c16733ded305fc0b00a6a7c4b674cab9cb65ccbe"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/mac-restore-proposal.json",
+          "blob": "5f0b6417adb7b7e61e9311b701cbaacd8de0481a",
+          "mode": "100644",
+          "bytes": 2498,
+          "sha256": "3969ed427f15cc642a668cefd6300190750e67fa80173ed3450eb951f021cd79"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/manifest-55f.json",
+          "blob": "ba476b414625c8dae37c3372e75f13d8f8eea55b",
+          "mode": "100644",
+          "bytes": 3988,
+          "sha256": "c37bfd9a8b7131c5edaa014599445110890b6c46e5e36085aa9232ff5bde90f9"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/preparer-55f.mjs",
+          "blob": "ed64670b15c0cec716b7bfc761b8a808830a7a99",
+          "mode": "100644",
+          "bytes": 15416,
+          "sha256": "8f517e1c0e6571a5a87aed96bbcb3703cc2662c1411768247d88d45107ee3a41"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/retained-api/librevenge-0.0.6/inc/librevenge/librevenge-api.h",
+          "blob": "5db87074345f4531613e82127519fcb2d73ee1a4",
+          "mode": "100644",
+          "bytes": 1411,
+          "sha256": "3348a655bdc6de2eb58dbf72972ab51babc959eb249b05428a2d0d8451fc4570"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/retained-api/libwps-0.4.14/inc/libwps/WPSDocument.h",
+          "blob": "84a121ee5372bd477f5fabfba3c07201efdbe98f",
+          "mode": "100644",
+          "bytes": 5274,
+          "sha256": "483a1e775b969022f46eae8f2c60f832cead6139392b9424f632597014495363"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/primary-input-qualification/source-pins.json",
+          "blob": "9bde2bcf4b01fe4cb0968bae15274fd67da4b1b0",
+          "mode": "100644",
+          "bytes": 9092,
+          "sha256": "9d82e90068aa78a93799b70af9cc75edc85d9039c75934ca40bf77db992846cb"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/runtime-integration-plan.json",
+          "blob": "1dabf92feebd6110d7c495bae651e4a97b34c1ab",
+          "mode": "100644",
+          "bytes": 20972,
+          "sha256": "d04185b13efb181f67a7a1ab878d97b52d56958e13eb1a23aba71463d6be89d6"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/runtime-integration-plan.md",
+          "blob": "6ba05c6bcf2b505d4eeab3b476488a12860fc9df",
+          "mode": "100644",
+          "bytes": 16182,
+          "sha256": "7f1f3550a5f8f108aead5fd9d6b804708b34506057459298599a3cfe432ec1ae"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-existing-msi-file-table-20261130.json",
+          "blob": "38e2a82d11251b7545fe6aad08bbbc9349ba2a27",
+          "mode": "100644",
+          "bytes": 242,
+          "sha256": "c314979c17f55b897603fba9521f6975846fad1a5f2ce22386e1b46ec74481e3"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-existing-sign-inputs-20261130.json",
+          "blob": "5e09d8751662bbc7e8501c767beb244d2e98e23e",
+          "mode": "100644",
+          "bytes": 3585,
+          "sha256": "a1f86aa71fef389554b693edfde685f36db7017cdc72db85a894240cec26730f"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-import-coff-failure-9f0aaf30/.gitattributes",
+          "blob": "8401ac918be5030a6cdcb4707aace5053c7a4904",
+          "mode": "100644",
+          "bytes": 152,
+          "sha256": "75e881003ad54d6bb0d4226517b580967164108a5b2236b095e0d3c590f67053"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-import-coff-failure-9f0aaf30/README.md",
+          "blob": "dd72629a19127951fa0a669fcd9639fdeefa2613",
+          "mode": "100644",
+          "bytes": 3441,
+          "sha256": "54e069ca34992caa78ba8671fee25836c847c12554546b297f288de4cc49b50f"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-import-coff-failure-9f0aaf30/controller-finish.json",
+          "blob": "03f20da41c0429c5f3756b28495759a6e5e7578f",
+          "mode": "100644",
+          "bytes": 146,
+          "sha256": "0e3af71b11f0b5c45866816b01c4a8c34e513294c98f22f064eedf6b41e9f726"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-import-coff-failure-9f0aaf30/lib.stderr",
+          "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "mode": "100644",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-import-coff-failure-9f0aaf30/lib.stdout",
+          "blob": "0b53ab630f662c764b137863a6c4ac719d732adc",
+          "mode": "100644",
+          "bytes": 378,
+          "sha256": "1773cb653d96b1a409791d3386ce5ae146d9c4dcfeeaace3765e0eb2485b2e68"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-import-coff-failure-9f0aaf30/members.json",
+          "blob": "4f28064f0e7e6411a47bff0faa9cf916fecd22f2",
+          "mode": "100644",
+          "bytes": 2691,
+          "sha256": "6da4665bf2857cbadb90b7818a1ea550fd63468b4e29d45ccefc2e46dee425b5"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-import-coff-failure-9f0aaf30/post-fail-static-diagnostic.json",
+          "blob": "7bf4647c7a91d840883de26efb61dcaf4347fa19",
+          "mode": "100644",
+          "bytes": 41159,
+          "sha256": "b080dbf05e5fab168cdcf82be90db1f9e9080c4ea87dc51aad6f4c532da38660"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-import-coff-failure-9f0aaf30/queue-attestation.json",
+          "blob": "80bf02c7448d551084099193df4afda0b62d8b60",
+          "mode": "100644",
+          "bytes": 473,
+          "sha256": "2dc6dcd14a25ce1b9932f8456c4caf25a3be0f8cd2d330b0e99457e0c4b27dec"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-import-coff-failure-9f0aaf30/report.json",
+          "blob": "7d65de81f5273fd9fefbf268c1139bb85e85f03c",
+          "mode": "100644",
+          "bytes": 1160,
+          "sha256": "138191929bebdf11880d30b365836a6aa8226e94a88e516e81f6d9dc9976a9c9"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-import-coff-failure-9f0aaf30/result.json",
+          "blob": "e79ce397287754932cd9834227a0865a059dd4c8",
+          "mode": "100644",
+          "bytes": 2558,
+          "sha256": "508785b120270ccf4299c1e0d06591785a2f341eace36389d4377c3ea9a90841"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-import-coff-failure-9f0aaf30/retained-local-coff-failure.zip",
+          "blob": "b5dd02cef8b44ea9769e016912c2991c01384af2",
+          "mode": "100644",
+          "bytes": 25928,
+          "sha256": "36ec99162ccbf3cad06ff2115fc5609bf18f74b7189cfe49b0a0008f9790968e"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-import-coff-failure-9f0aaf30/start.json",
+          "blob": "39daf31f329cf2906bb0acf86d12eaa75be28495",
+          "mode": "100644",
+          "bytes": 741,
+          "sha256": "bf8a1a59003d3580e5fb64d23bf8236a0f67710c148e0d49cfa0f4891664d5f9"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-import-coff-failure-9f0aaf30/wrapper.stderr",
+          "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "mode": "100644",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-import-coff-failure-9f0aaf30/wrapper.stdout",
+          "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "mode": "100644",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-import-env-failure-9ef384c1/.gitattributes",
+          "blob": "2d4a9cef2bceac95588b8d2b6d4fd1182e0b753e",
+          "mode": "100644",
+          "bytes": 152,
+          "sha256": "98f2f9aef5dc8fd8df293a5c8915e1dec6e98f6be3196c645ee709b9c8d5a43e"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-import-env-failure-9ef384c1/README.md",
+          "blob": "41637b9b62f1340719fb1861f4288e841f42850b",
+          "mode": "100644",
+          "bytes": 2411,
+          "sha256": "76e3e452984e4fe616a04b17d0014ca52d7edb7a292a3fa023295ef8f77850ca"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-import-env-failure-9ef384c1/controller-finish.json",
+          "blob": "a27cb5b86895fe1d4c753a424bf93877f3df9ad9",
+          "mode": "100644",
+          "bytes": 146,
+          "sha256": "c7a84c3c81c02176698f7fd23e6a64db73d150d899dc15f6ce0116fe3cb1e0c3"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-import-env-failure-9ef384c1/members.json",
+          "blob": "c8fce16957ff55c6b3663519862576f1288b597d",
+          "mode": "100644",
+          "bytes": 1507,
+          "sha256": "c3f1780289c462e6b5c3152fa80d56634210dfecfd37fb15bcb638dfb3de133c"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-import-env-failure-9ef384c1/queue-attestation.json",
+          "blob": "eb3f18b53f0045bbc5788a8bc4e684fad5d3c70e",
+          "mode": "100644",
+          "bytes": 433,
+          "sha256": "37d0b4feb63c682e86a4837a4d4500cdef83e16b72f12ff89fbeda797bb947ca"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-import-env-failure-9ef384c1/recipe.stderr",
+          "blob": "287991505bd595a4f24d91184f2b788b75b7e382",
+          "mode": "100644",
+          "bytes": 628,
+          "sha256": "87d34429ec2ab7c1d7647bc05002e378835d1038c52dc4ce0d9c4e082eef3289"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-import-env-failure-9ef384c1/result.json",
+          "blob": "ff6224ef9e5b893008b45fc304e946a1ca0a0c8e",
+          "mode": "100644",
+          "bytes": 1488,
+          "sha256": "2b04e1a096183f8b519a6878fcceab9148f42d700e3a4dc241b077a03a75d834"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-import-env-failure-9ef384c1/retained-local-failure.zip",
+          "blob": "49b0c580a5d132c654910bc151946a1f20c14ad8",
+          "mode": "100644",
+          "bytes": 6277,
+          "sha256": "07a754997e14a451913b1b32d36e68f487beefd92dcf471e18ff87dd3183dc32"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-import-env-failure-9ef384c1/start.json",
+          "blob": "03e087ee4a63ca7dd278ffe7667838e2389788af",
+          "mode": "100644",
+          "bytes": 741,
+          "sha256": "6fd1eea5b079924e938974d1e1de9f6c99303939e44cf0ba949cce63fa8f18bd"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-local-metadata-f0a53d04/.gitattributes",
+          "blob": "9fd02094422ba8fb0fef396b21809714513d30cd",
+          "mode": "100644",
+          "bytes": 163,
+          "sha256": "50ee5246ed4b630d7d9aa6f7ff4610e805fd34f6d0065ab55561d0686e968e9a"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-local-metadata-f0a53d04/README.md",
+          "blob": "2863c6cf6e7842934aed2886d37690519871d7f8",
+          "mode": "100644",
+          "bytes": 3703,
+          "sha256": "9e34a59ed6be93877ee9eb140632bd33976476e8e6154e3c70378642e32ae482"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-local-metadata-f0a53d04/finish.json",
+          "blob": "2bdea716b3576b592e83b5580ed76612376f48fb",
+          "mode": "100644",
+          "bytes": 196,
+          "sha256": "0a5e0ee376d66c3af0f55a6dd922be0a55b7ba6a4db271b5826cd7eafc448f4a"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-local-metadata-f0a53d04/gate-exit.json",
+          "blob": "cbaec7a7404a4c9d5790ca82cb7f0cd6505daf6a",
+          "mode": "100644",
+          "bytes": 83,
+          "sha256": "8ab83eb81503cc14d0837872688a6a5074ce102ed7c6de9dedfe83971a7ba14f"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-local-metadata-f0a53d04/gate.json",
+          "blob": "0d41f259011f7998258fc99fa54c08d2a516fa0b",
+          "mode": "100644",
+          "bytes": 472,
+          "sha256": "9076d3178406103b778b70787af26b4099524427d1dbddbde681d8360b9c3cd6"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-local-metadata-f0a53d04/members.json",
+          "blob": "b662ded5c4d0a8decfdd5a5970bed044401e8837",
+          "mode": "100644",
+          "bytes": 3248,
+          "sha256": "f5db2a1086d677337357198a0b9be18ab95784f174764d346b045c6599c82adb"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-local-metadata-f0a53d04/queue-attestation.json",
+          "blob": "ab43f912bd6c5b0855f23a166ba91d46343c9371",
+          "mode": "100644",
+          "bytes": 446,
+          "sha256": "56dc69302f4b5bda8cdbda9476047c43a4e0883c59a9d5ce974c92eb11ac7ad9"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-local-metadata-f0a53d04/report.json",
+          "blob": "19810ad89d885f52ebd4bfe4b9650b3729dbe999",
+          "mode": "100644",
+          "bytes": 7546,
+          "sha256": "63cd17bcf97a8402fe7e10ae09bd8b3b1d9ceda23db7450d7366e2d41719909e"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-local-metadata-f0a53d04/result.json",
+          "blob": "ff8f361f1231fa2d4135fbcc9bfa9f5a6e406aed",
+          "mode": "100644",
+          "bytes": 1845,
+          "sha256": "b27d04a6b45c7d7d36ac2a8d3324f6ad105ae396a8f528ca4f326d362c1b0858"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-local-metadata-f0a53d04/retained-local-evidence.zip",
+          "blob": "4f6ffa2ac5b4616880e94101addc4f2b1ae22881",
+          "mode": "100644",
+          "bytes": 1546101,
+          "sha256": "bece60b3545925a8e912c4825079762882a19a51dd7857a1d32f2f8512ac95c5"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-local-metadata-f0a53d04/selected-pe.json",
+          "blob": "41366e846fa0fa7e30bd2adbed6af42ee271f36a",
+          "mode": "100644",
+          "bytes": 15691,
+          "sha256": "8a7b6d7d89f1fd470884c421a431db2f68ebb7d363f4c6a86920dbbcede30144"
+        },
+        {
+          "path": "docs/tests/issue381-20261130/windows-local-metadata-f0a53d04/start.json",
+          "blob": "6acdb7468ba2216b713cfccf6120a2bf513a0ed6",
+          "mode": "100644",
+          "bytes": 802,
+          "sha256": "342e49e2dc06dffc1b6f5a0e1ff155a18de2d2a46d4b32f97daf8c2564e3b16d"
+        }
+      ]
+    },
+    {
+      "label": "page-counter-input-gap",
+      "source": "2c2001907ef55183c447cd3bcf987331aa1af45c",
+      "directory": "docs/tests/issue366-followup-20261130",
+      "fileCount": 3,
+      "bytes": 27026,
+      "files": [
+        {
+          "path": "docs/tests/issue366-followup-20261130/README.md",
+          "blob": "be1b8caa8150173555b53d2131817f9f4484c4ca",
+          "mode": "100644",
+          "bytes": 5537,
+          "sha256": "08850125784644e38a757d9955c19978eb5a39dab759d2bef75436c2898d604d"
+        },
+        {
+          "path": "docs/tests/issue366-followup-20261130/issue-snapshot.json",
+          "blob": "4fed17b119c972dee67f9e9c258a75acfa6f9422",
+          "mode": "100644",
+          "bytes": 4301,
+          "sha256": "c84f2446038f57e88f4d564ae7f98871bd48d5c1867b18a79f24d982fd92af6c"
+        },
+        {
+          "path": "docs/tests/issue366-followup-20261130/source-reuse-audit.json",
+          "blob": "c09cc9858aa0dba1f482f2626dcef8349f792ab6",
+          "mode": "100644",
+          "bytes": 17188,
+          "sha256": "0eafd55d924fbd572f39957eb3193349fcb1068c9ed2cec239ff91c1d08c3b5e"
+        }
+      ]
+    },
+    {
+      "label": "windows-combination",
+      "source": "b239e9a8cb92e21a3f822f50e1d2a96f8cf8e2fc",
+      "directory": "docs/tests/windows-c2-combination-20261130",
+      "fileCount": 151,
+      "bytes": 3798161,
+      "files": [
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/README.md",
+          "blob": "e798b2baee5817e2ab940ef277e7adc037c3dea1",
+          "mode": "100644",
+          "bytes": 5448,
+          "sha256": "52054d7dcc7f172ca70532e546fd84065860052250aa47bab27f6008b1059378"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46407163124/.gitattributes",
+          "blob": "98f5487ae6088c4db6d98340ebe3e87cf32b5457",
+          "mode": "100644",
+          "bytes": 14,
+          "sha256": "85e48d232edc7b02f6cecf8fbbf905f3b126c467b594d8dd16c4f8fa283a8320"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46407163124/Q.json",
+          "blob": "9d003349d884679cf569d6723ace49cc503aa5f1",
+          "mode": "100644",
+          "bytes": 275,
+          "sha256": "72e7dd3ad960e1d6210e6843ee21202df525b866092eec22492374bac49696dc"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46407163124/W.json",
+          "blob": "57fe2d5bff3072f4f6604a1455445ae502c55984",
+          "mode": "100644",
+          "bytes": 352,
+          "sha256": "81c757a370edf3f114ef78b25cd475ae7038f23fbecc71ddd6ff60ff83117b07"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46407163124/artifact-api.json",
+          "blob": "e9aba9ed631589391e80f7d848bd2dfaf532a44d",
+          "mode": "100644",
+          "bytes": 797,
+          "sha256": "987685b694b94d992fee74ee9800ee083176b59fc2ef664f9508625ce3081318"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46407163124/artifact-members.json",
+          "blob": "3007ef13ae9716fefb66654edff417f5e9742123",
+          "mode": "100644",
+          "bytes": 1214,
+          "sha256": "e1183c7dd7ff319922e4a948b128053ce9c1465b0e9918a888551a9241ace3bc"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46407163124/artifact.zip",
+          "blob": "7fea11f66d54eab589fef5d2ea44aece47bdf549",
+          "mode": "100644",
+          "bytes": 98147,
+          "sha256": "016258f723be07087b30dc22e02d4acd59a909be48c861d7b0414cec79ed6b71"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46407163124/inventory.json",
+          "blob": "b0b3e813a8fd4942f31548b2664a7b73cf468cfe",
+          "mode": "100644",
+          "bytes": 3523,
+          "sha256": "e2f0a11ae4167bda07735a4c5efd5e951bcfd4885cd16a48f6e5436ad3f66c4b"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46407163124/jobs-api.json",
+          "blob": "410290fc3ef862f5c34a674066ea57e951d2abc2",
+          "mode": "100644",
+          "bytes": 3803,
+          "sha256": "a80de9b586ce94926aa001b0d15c62a0f70c2432f5a3ea14d1d4fbbb5ce5db04"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46407163124/official-job.log",
+          "blob": "2980c06adb39d5d93cbc2ff17342ec87a52abf4f",
+          "mode": "100644",
+          "bytes": 44244,
+          "sha256": "68715d88d69f2d6cece51ea6e0c40d94292017b14ce21415f8eb58895d7cfce4"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46407163124/original-request.json",
+          "blob": "54f9160a6113bf04f26ee303102f39ac93b0b067",
+          "mode": "100644",
+          "bytes": 7838,
+          "sha256": "3b353caa7dbf3744ba880f695963521c7f20a0adbd0855a65676b09f49fdd23a"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46407163124/outcome.json",
+          "blob": "18869556dd7ed3386506b27fd1eb841860dabc1a",
+          "mode": "100644",
+          "bytes": 5135,
+          "sha256": "f896963281391415c6e42301607316e7cab3f1209682b3822147038a9a05f653"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46407163124/pakketcontrole-Windows.json",
+          "blob": "052e19c68782fc84538544827ba4d4312536a086",
+          "mode": "100644",
+          "bytes": 594,
+          "sha256": "3bdb7f9f8a76c081398d5c66ea7fc50ca22d21ac9aca6161389b82d136683659"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46407163124/queue.json",
+          "blob": "8355b7bd4276580fb9b679f8bcc6a4b1014c7e3d",
+          "mode": "100644",
+          "bytes": 182,
+          "sha256": "197e15ea5dd94eb986826789d8e33c1a04d9ea3d567296cda0f798c71d32bc95"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46407163124/retained/.github/windows-c2-combination-20261130.json",
+          "blob": "e16c2738f82e9c40b937909efffd21af073a185e",
+          "mode": "100644",
+          "bytes": 8017,
+          "sha256": "4b238abbd0c89296c661d47c6182f9782ad0910c3e1e0dbbb9bad159bf9e5241"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46407163124/retained/.local/windows-c2-combination/Combination Writer.docx",
+          "blob": "276a7e4bb5a080a3917cd8d6a37a64058b52d34c",
+          "mode": "100644",
+          "bytes": 36623,
+          "sha256": "38d6e1c7b501d7d05952131d3dd5a577ba5f4569e1e3c1ea43931554230e31f7"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46407163124/retained/.local/windows-c2-combination/canonical-package-report.json",
+          "blob": "052e19c68782fc84538544827ba4d4312536a086",
+          "mode": "100644",
+          "bytes": 594,
+          "sha256": "3bdb7f9f8a76c081398d5c66ea7fc50ca22d21ac9aca6161389b82d136683659"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46407163124/retained/.local/windows-c2-combination/failure.png",
+          "blob": "c1329bc7ff15e5c4add8766027203490258c4995",
+          "mode": "100644",
+          "bytes": 54598,
+          "sha256": "0fed013908c65d9719a728993c302124ae25bf9e5b78577f863f7f353adf6d4c"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46407163124/retained/.local/windows-c2-combination/payload-extraction.log",
+          "blob": "b659461dfcdca4d6d2fdf3f6ef20f230ee8aafa5",
+          "mode": "100644",
+          "bytes": 579,
+          "sha256": "b07e1320c29d05a2850b6620b6473168de308ccc0542b9432f0489696c3d6bff"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46407163124/retained/.local/windows-c2-combination/policy-state.json",
+          "blob": "9ce9c7e42ea1309a21f6d929031cea00a5dccda7",
+          "mode": "100644",
+          "bytes": 65,
+          "sha256": "16b173c34dde467b56bb5b11f0f401348c25dcf055e31d3ad8a10ad11ced438a"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46407163124/retained/.local/windows-c2-combination/report.json",
+          "blob": "68a4007c653b14274bd4b56da2ec16dcfef97d58",
+          "mode": "100644",
+          "bytes": 37011,
+          "sha256": "e4c9c986227205168519c258051fe6be666b09ff776bf132d0937bd0c578497d"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46407163124/run-api.json",
+          "blob": "3e5276c83ba0201f93333b150f146ba1e3b377d9",
+          "mode": "100644",
+          "bytes": 14152,
+          "sha256": "efdb74ddb13d9006e62b96ee4bd85d1d0c23f7e3b9304bc64d3bbe2fd91cb759"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46407163124/watch.log",
+          "blob": "cf83698845803ab47644ee66f624d2af13099aac",
+          "mode": "100644",
+          "bytes": 6204,
+          "sha256": "0659de14e0c6ae038952058353d075c2aece0da1f22d3cf3f94f345bd6e26d15"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46407163124/windows-central-directory.json",
+          "blob": "f82a40ea8dad8cddde155c474f491686deaa7025",
+          "mode": "100644",
+          "bytes": 469,
+          "sha256": "9478fbe4ffa27e27191fb3974f7acd8e0b2d1cb7690a0c46e3c9a712eda9717c"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46407163124/windows-package-report.zip",
+          "blob": "2751ce0bb235e91397a5a76f43296fa95e1850cb",
+          "mode": "100644",
+          "bytes": 525,
+          "sha256": "bd9e946e9716a632a4c1e3564ef89e2b90543592b5c842cfd62c6e582b8341c6"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46411011379/.gitattributes",
+          "blob": "98f5487ae6088c4db6d98340ebe3e87cf32b5457",
+          "mode": "100644",
+          "bytes": 14,
+          "sha256": "85e48d232edc7b02f6cecf8fbbf905f3b126c467b594d8dd16c4f8fa283a8320"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46411011379/artifact-api.json",
+          "blob": "88ab024854f08802fec4a6df6b0e64a4a0dc5fbd",
+          "mode": "100644",
+          "bytes": 798,
+          "sha256": "4447e1c4d49eb9d09e30bfd28a3599bf18a8bbc604a86533c1d6ab74f899977d"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46411011379/artifact-members.json",
+          "blob": "81d4a4a311803bb0e350cdc6dc7e6597803b234c",
+          "mode": "100644",
+          "bytes": 1750,
+          "sha256": "1e42a1305a9d6dcf7b80385f1ba24cb66c3385c480af801923617df101e9d8bd"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46411011379/artifact.zip",
+          "blob": "05de0544ad8ef38ff639212f17e7a189048f53e7",
+          "mode": "100644",
+          "bytes": 215695,
+          "sha256": "c429ed74ab59a68dd39d123ba8ce340e0731766bd16f7f8f2036fc90f664dc4a"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46411011379/freeze.json",
+          "blob": "23623a54f09770aaffa366c7a245295ad3b89793",
+          "mode": "100644",
+          "bytes": 323,
+          "sha256": "1a386bc2a4d344c18703edd6bb87d04c6679e0c9b358ff579e36ff3e5d95faed"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46411011379/independent-xml-review.json",
+          "blob": "f3fb78edeb83f60a6f23447ec675c173242537ce",
+          "mode": "100644",
+          "bytes": 1349,
+          "sha256": "7fa5e99fd44a55ef5ed0369a6353368a986a9ea52e3f7c876e88296a8a3480a4"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46411011379/inventory.json",
+          "blob": "b90e270e852b6ef546c8df6b974c3ac1988dcfe4",
+          "mode": "100644",
+          "bytes": 3799,
+          "sha256": "a69f3d8acf5fd691a140f5729f768981a0de84d63dc09801236de4095803ee4c"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46411011379/jobs-api.json",
+          "blob": "0ab929ee86af6c20404bce7f6c22a77920590d03",
+          "mode": "100644",
+          "bytes": 3848,
+          "sha256": "2dd3a8b6665b3efe6ed3efaa03d82e057b9320697f20911d88a1eede0bacaf79"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46411011379/official-job.log",
+          "blob": "9e1a89cbc1c491c86fc52bd591ca00d1ebaeb070",
+          "mode": "100644",
+          "bytes": 47605,
+          "sha256": "ab693b4c610da92b7a6a428835c06b46ea11d95646a6e1405643ec9c50e5930e"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46411011379/original-request.json",
+          "blob": "b22f7c18c61db143daae41dc51bfa4716f61473b",
+          "mode": "100644",
+          "bytes": 8425,
+          "sha256": "cbe571cbc0ba6d6d57a0a3827cec71ccf0112a4c44f491ab0287a5a5cf54e3a5"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46411011379/outcome.json",
+          "blob": "e464980baffac32ddc3910c77f6dba6799118d7d",
+          "mode": "100644",
+          "bytes": 9105,
+          "sha256": "92547506052829b9aeea4e5f469ca1208e3b144ea055546a15b4678491f47647"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46411011379/queue.json",
+          "blob": "166aea26d5ed2806f4a1b5b51a16007e5a0865cd",
+          "mode": "100644",
+          "bytes": 78,
+          "sha256": "6e1df181879057a2aaef8d100ac828d18c5f8aa5ff8c063dd9796fcdb3b00b33"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46411011379/retained/.github/windows-c2-combination-20261130.json",
+          "blob": "d8752c7f88e190a9c6d1273f8fbe4c7110eda660",
+          "mode": "100644",
+          "bytes": 8616,
+          "sha256": "3aa23a02bd55e1b2d1653c12f5838ed9b26288679b940cdb7189dcc1ef824d1c"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46411011379/retained/.local/windows-c2-combination/Combination Writer.docx",
+          "blob": "96faceb9a5c289cdef0b3695fbd9072d1919ad9a",
+          "mode": "100644",
+          "bytes": 36620,
+          "sha256": "90ddd2a6718fb0f3516f01b332b0bf8abef6e4e8b962141e89c261f70110f519"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46411011379/retained/.local/windows-c2-combination/canonical-package-report.json",
+          "blob": "052e19c68782fc84538544827ba4d4312536a086",
+          "mode": "100644",
+          "bytes": 594,
+          "sha256": "3bdb7f9f8a76c081398d5c66ea7fc50ca22d21ac9aca6161389b82d136683659"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46411011379/retained/.local/windows-c2-combination/docx-ordinary-backspace.docx",
+          "blob": "f72e072f17c55b45b55bdeac5a6fc3670a7a5cbd",
+          "mode": "100644",
+          "bytes": 36621,
+          "sha256": "fe4e995016661c623c5beeac10927b3a9442854af595f800a4cbfe6922dcc0de"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46411011379/retained/.local/windows-c2-combination/docx-preflight.docx",
+          "blob": "8938d7a9be3643b1b1f5e227a85be86d03ff543a",
+          "mode": "100644",
+          "bytes": 36624,
+          "sha256": "92b3cec4723b74340c842f6660961da985268a6ed4c2e1494e5ae6e60c57afc8"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46411011379/retained/.local/windows-c2-combination/docx-word-delete.docx",
+          "blob": "81bd32a091dc7a5c1c9ace0d297be492eca924d9",
+          "mode": "100644",
+          "bytes": 36631,
+          "sha256": "913b4e9df8a1e6d56b486e10bd0be40a0b6298d9a64c58d877e3ada9cb037bd8"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46411011379/retained/.local/windows-c2-combination/failure.png",
+          "blob": "5c86c30ee1dc5679a226b3bfa091b280f9558989",
+          "mode": "100644",
+          "bytes": 65807,
+          "sha256": "1401c8d942c51b728c757803ba2d78778b8ef1d476497348dc7e544fb8094c1b"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46411011379/retained/.local/windows-c2-combination/payload-extraction.log",
+          "blob": "b659461dfcdca4d6d2fdf3f6ef20f230ee8aafa5",
+          "mode": "100644",
+          "bytes": 579,
+          "sha256": "b07e1320c29d05a2850b6620b6473168de308ccc0542b9432f0489696c3d6bff"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46411011379/retained/.local/windows-c2-combination/policy-state.json",
+          "blob": "d4b2368f8e359d5098af171ac3fa1e62b7684407",
+          "mode": "100644",
+          "bytes": 65,
+          "sha256": "f10f38d899918effd4fc4b81d7db0d446e8669012ec1bc19e5b218c1e4dba769"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46411011379/retained/.local/windows-c2-combination/report.json",
+          "blob": "3f1d944e355ae86fd4b0f2bd4bc480aea7e27164",
+          "mode": "100644",
+          "bytes": 62021,
+          "sha256": "d04e8748b8bb6835036a62eee117e26d1911c547bed38aa7ac07691a36f614f8"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46411011379/root-review.json",
+          "blob": "d3cb69ffb7a9f9d43b88d0dd3d81e92936f2c536",
+          "mode": "100644",
+          "bytes": 1829,
+          "sha256": "c3d9b0de382bc4d90aaf61b55e1288320e7f75dd5fd862b4ed6eed654cc0ff68"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46411011379/run-api.json",
+          "blob": "deadf81d8f44b83e14086f60141dfee696347bf5",
+          "mode": "100644",
+          "bytes": 14172,
+          "sha256": "04abb0ae16df258baf413dd79cfe137ad30731ac2b10000b0f909c9fde2b06f1"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46411011379/watch.log",
+          "blob": "2d4a0801e8e622a1d185e2debcced9c19bc23437",
+          "mode": "100644",
+          "bytes": 6391,
+          "sha256": "82e1a3a6bafce43b37d138199ded7ce8786d978bc553e1d8144c581603ba2da6"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/.gitattributes",
+          "blob": "98f5487ae6088c4db6d98340ebe3e87cf32b5457",
+          "mode": "100644",
+          "bytes": 14,
+          "sha256": "85e48d232edc7b02f6cecf8fbbf905f3b126c467b594d8dd16c4f8fa283a8320"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/activation-freeze.json",
+          "blob": "4dd0802c9903f84d7f8a43bdf1897b9c0c3a162e",
+          "mode": "100644",
+          "bytes": 328,
+          "sha256": "b6bf67c65e3474b03c0d70ddad656fa67256d10ade51a071a729b759335add45"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/activation-original-request.json",
+          "blob": "7a798e6e4cf88562dfe4904aa3a883435e3e2b37",
+          "mode": "100644",
+          "bytes": 8925,
+          "sha256": "a9853763078f869111263fa9124604874f9cffb7f423d497991d4f6031750af3"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/activation-queue.json",
+          "blob": "4e8a7e5333281655fa4cfed9298eba734050be13",
+          "mode": "100644",
+          "bytes": 78,
+          "sha256": "647f1de799d2b560a6dcea8aea3f34a3e50386b3c306535908cdaf1b9e0bc003"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/activation-root-title-review.json",
+          "blob": "6f632afdde7a54bd0dfd087613622d55637b6789",
+          "mode": "100644",
+          "bytes": 1186,
+          "sha256": "795d4d01e142a2b783d2cf690845b2b7355a2891de12b631b53ece2cf17c1bb8"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/activation-watch.log",
+          "blob": "8f18fa7dad276d72606cfd50c0dd1e5055d13648",
+          "mode": "100644",
+          "bytes": 8409,
+          "sha256": "b7b298dea0a425e0ea6194be3b8893d683efd04afe4531ac3b00f5b6a2fbd41b"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/artifact-api.json",
+          "blob": "3ba96655dd6fe7f4e51a0b21af779340986bf615",
+          "mode": "100644",
+          "bytes": 798,
+          "sha256": "a24bf094a1db47749b6cb09cc5299db269628e74ec204b521938d3ffce540484"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/artifact-members.json",
+          "blob": "560de24d2ffe8b820ea0e7a3229fb64f5b5c7cc5",
+          "mode": "100644",
+          "bytes": 4059,
+          "sha256": "357ce577ebeb1a313c5e592ce0fd2b80a9fd630ef2cfa152d8aa18ce070fe391"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/artifact.zip",
+          "blob": "518042cebd10e60851abbc21f96775b0ac6b28f5",
+          "mode": "100644",
+          "bytes": 626811,
+          "sha256": "7b445a3ae6214860a795379195c2bef0d2ad0fc20748217c85d267b24c4213eb"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/git-byte-inventory.json",
+          "blob": "69f72ba78f8b6004f462a92111d460a9db300d5a",
+          "mode": "100644",
+          "bytes": 9233,
+          "sha256": "554ed704922647e798b4d481f5f72263f0e7f16b9990cadaf20b2e439ba00784"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/independent-xml-review.json",
+          "blob": "6ac495d09f5a4dd4386e93846c85ea910780d13c",
+          "mode": "100644",
+          "bytes": 7459,
+          "sha256": "24b824f7465fee7875d660a6bbe7c7465489b31703f37acbcd033129816b8ad6"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/jobs-api.json",
+          "blob": "37f8d17c6e181e220435ce98330a90be24f3ea38",
+          "mode": "100644",
+          "bytes": 3848,
+          "sha256": "3ed955c4b03aba35bbf13147ac3efd7f41454f64bc2449a6bb2896e057db7e43"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/official-job.log",
+          "blob": "6d885cf107559038af42d525e5346e9acef56176",
+          "mode": "100644",
+          "bytes": 48962,
+          "sha256": "1975f18ab15c9c8d69ae01e521129187f04ca33d3e96362c54e9a8284ef6ee95"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/outcome.json",
+          "blob": "44534a5e924810f5de5db18c294323669b511675",
+          "mode": "100644",
+          "bytes": 19019,
+          "sha256": "07602f8339e5d09565636f9ea0e1962f9fcc37f313ef771eb288cf5526db5149"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/retained/.github/windows-c2-combination-20261130.json",
+          "blob": "ef645fbebc94ec0b9b7f9063b46cb93de7b1f832",
+          "mode": "100644",
+          "bytes": 9125,
+          "sha256": "333d58db3ecc2d52fc162151261d1bb3170f5958ef18237113437d518636615c"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/retained/.local/windows-c2-combination/Combination Presentation.pptx",
+          "blob": "7dedbefca240dce9ade5614b18e459acb7e9a9f7",
+          "mode": "100644",
+          "bytes": 28795,
+          "sha256": "f9723e4067bfa5d61c1691f88055d4456da9c1c08c5f8cc60760c17df26bf2ca"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/retained/.local/windows-c2-combination/Combination Writer.docx",
+          "blob": "b8990e4a2a15eeed424c3c9284952d1430e25933",
+          "mode": "100644",
+          "bytes": 36631,
+          "sha256": "749a47120df1b7abae9a142a3cc03ebd7f6a69b1df02b78174681a1a2b589dcd"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/retained/.local/windows-c2-combination/canonical-package-report.json",
+          "blob": "052e19c68782fc84538544827ba4d4312536a086",
+          "mode": "100644",
+          "bytes": 594,
+          "sha256": "3bdb7f9f8a76c081398d5c66ea7fc50ca22d21ac9aca6161389b82d136683659"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/retained/.local/windows-c2-combination/docx-fresh-input.docx",
+          "blob": "3d4ed63bdaf3d09491022cd0d2a8e9e3aa896d6d",
+          "mode": "100644",
+          "bytes": 36635,
+          "sha256": "5a01f86afb3d21fc8d42ffc408b76ccd7fd614b3ba0b4c0b6e306b3b289ed402"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/retained/.local/windows-c2-combination/docx-fresh-undo.docx",
+          "blob": "b8990e4a2a15eeed424c3c9284952d1430e25933",
+          "mode": "100644",
+          "bytes": 36631,
+          "sha256": "749a47120df1b7abae9a142a3cc03ebd7f6a69b1df02b78174681a1a2b589dcd"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/retained/.local/windows-c2-combination/docx-fresh-visible.docx",
+          "blob": "b8990e4a2a15eeed424c3c9284952d1430e25933",
+          "mode": "100644",
+          "bytes": 36631,
+          "sha256": "749a47120df1b7abae9a142a3cc03ebd7f6a69b1df02b78174681a1a2b589dcd"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/retained/.local/windows-c2-combination/docx-fresh-visible.png",
+          "blob": "4fe91ea513be4eab56ff8e266cac0b9f75e925ef",
+          "mode": "100644",
+          "bytes": 64108,
+          "sha256": "eac42a202bb4b42eb9c15e93e91f682c4a0dde4fa245b01400782c3857882b3b"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/retained/.local/windows-c2-combination/docx-ordinary-backspace.docx",
+          "blob": "daed7f97d5743400a1831c129a583cd70da7db14",
+          "mode": "100644",
+          "bytes": 36620,
+          "sha256": "151216f5239fec024cae36b2891da3c355665fd80f4b702014dc73b0442d9aff"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/retained/.local/windows-c2-combination/docx-preflight.docx",
+          "blob": "8818642b8da2692dec7cdd290a8953a1c2d2a7f5",
+          "mode": "100644",
+          "bytes": 36621,
+          "sha256": "722bdf0b2ffc07b55f23087804254bf524000e277743a0adc93d6963b7a65abb"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/retained/.local/windows-c2-combination/docx-word-delete.docx",
+          "blob": "bed987c99bb625634920287718c60d229a57a446",
+          "mode": "100644",
+          "bytes": 36629,
+          "sha256": "c6253355d88d26404b6069d664679cc1d909015672f0cdc13fb24b28c22cd2e4"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/retained/.local/windows-c2-combination/docx-word-redo.docx",
+          "blob": "43373cf3956b79929e2f9696f575e6688ed59364",
+          "mode": "100644",
+          "bytes": 36631,
+          "sha256": "9c5d968c95693788134310aaacd752592737ad4dcd8fd1b3205c1430e6c3e59d"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/retained/.local/windows-c2-combination/docx-word-undo.docx",
+          "blob": "c391c24390ae9fa35a2cd3d4cf4fa0556684a7df",
+          "mode": "100644",
+          "bytes": 36620,
+          "sha256": "f0b31e2b63cc441ee6eee36518ecee2ba9db943620fbd67048fe1f6cfe03bdc4"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/retained/.local/windows-c2-combination/failure.png",
+          "blob": "91e1331266f0decffdab1263e7061a3387bba24f",
+          "mode": "100644",
+          "bytes": 76373,
+          "sha256": "03d276d21a31029dfea5c40560d391a0d8a5a589490e8b5f074e5b26cef88f3a"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/retained/.local/windows-c2-combination/payload-extraction.log",
+          "blob": "b659461dfcdca4d6d2fdf3f6ef20f230ee8aafa5",
+          "mode": "100644",
+          "bytes": 579,
+          "sha256": "b07e1320c29d05a2850b6620b6473168de308ccc0542b9432f0489696c3d6bff"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/retained/.local/windows-c2-combination/policy-state.json",
+          "blob": "d4b2368f8e359d5098af171ac3fa1e62b7684407",
+          "mode": "100644",
+          "bytes": 65,
+          "sha256": "f10f38d899918effd4fc4b81d7db0d446e8669012ec1bc19e5b218c1e4dba769"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/retained/.local/windows-c2-combination/pptx-fresh-input.pptx",
+          "blob": "141e05b634c88726f166c3f2e549bc94cebdcb31",
+          "mode": "100644",
+          "bytes": 28797,
+          "sha256": "d121b118fd48213d944488696a711952a0f514699632e265551e531b2586d82a"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/retained/.local/windows-c2-combination/pptx-ordinary-backspace.pptx",
+          "blob": "9644d6a765777be410e43ac9f3123f682b396b0f",
+          "mode": "100644",
+          "bytes": 28724,
+          "sha256": "0a003ba0ef0c5080f492566a7874b249ec2f200c40f1f55168fbf5515e9d5a75"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/retained/.local/windows-c2-combination/pptx-preflight.pptx",
+          "blob": "24cae4d22e292a76a1eff6fe4e3e18a10db21645",
+          "mode": "100644",
+          "bytes": 28798,
+          "sha256": "54ea8b5a14741e4ecf21a9735f117117e6474b549565e6b2d275db7a1e1857b3"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/retained/.local/windows-c2-combination/pptx-word-delete.pptx",
+          "blob": "279d2c2d132c980323dadc267c60489e96ac235c",
+          "mode": "100644",
+          "bytes": 28720,
+          "sha256": "071f0b520ad11ce0489fe0536d8a319a46837877ada8c3b33d81c4b83da82c47"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/retained/.local/windows-c2-combination/pptx-word-redo.pptx",
+          "blob": "279d2c2d132c980323dadc267c60489e96ac235c",
+          "mode": "100644",
+          "bytes": 28720,
+          "sha256": "071f0b520ad11ce0489fe0536d8a319a46837877ada8c3b33d81c4b83da82c47"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/retained/.local/windows-c2-combination/pptx-word-undo.pptx",
+          "blob": "9644d6a765777be410e43ac9f3123f682b396b0f",
+          "mode": "100644",
+          "bytes": 28724,
+          "sha256": "0a003ba0ef0c5080f492566a7874b249ec2f200c40f1f55168fbf5515e9d5a75"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/retained/.local/windows-c2-combination/report.json",
+          "blob": "e90f3dd37b6ca067f949005be196d1f1eb6c55da",
+          "mode": "100644",
+          "bytes": 139651,
+          "sha256": "51934c5266f224fc2007f6116b3ca6b3ae5eaa849024a3e12209e9bc7b5323af"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/run-api.json",
+          "blob": "dfcff79d43a42c481327eff2cf7a5f87aed87f5c",
+          "mode": "100644",
+          "bytes": 14170,
+          "sha256": "e84b3185ce9296752e69b317290f0a0bff7dae14aeff1dd682d12b1d20403ff9"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46412813660/typing-undo-qualification.json",
+          "blob": "e8244fe920fad998a5d2c105a9e80dce045be2ad",
+          "mode": "100644",
+          "bytes": 2086,
+          "sha256": "4c9aec0083e2ebe832566083176bb43a8e4fb5cc2e36c658863388c376b7f466"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46415853478/.gitattributes",
+          "blob": "98f5487ae6088c4db6d98340ebe3e87cf32b5457",
+          "mode": "100644",
+          "bytes": 14,
+          "sha256": "85e48d232edc7b02f6cecf8fbbf905f3b126c467b594d8dd16c4f8fa283a8320"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46415853478/activation-freeze.json",
+          "blob": "6df31096e74d45c96d4390dc8862b96585441f57",
+          "mode": "100644",
+          "bytes": 327,
+          "sha256": "84fecec15660c306fd29db7dcd975be651c96a842d860d8fdeecd4d436be1329"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46415853478/activation-original-request.json",
+          "blob": "e6f7b53c6288fd1e2d6f89c1c8458538a8289bf4",
+          "mode": "100644",
+          "bytes": 10269,
+          "sha256": "e716e9aa597a0652df630ca6cc87a47c30816c05cd32c7ac89a1a40f401a8451"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46415853478/activation-queue.json",
+          "blob": "52a7701741b51f51f521aa0633749aa9a616171b",
+          "mode": "100644",
+          "bytes": 695,
+          "sha256": "4ddbe6bb11f6aec9f39a1c02bb0c62d2cbdf4f8cfd2d956e56c823249f345c5f"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46415853478/activation-root-allocation.json",
+          "blob": "b26e012a7292a84d620b5a2500d9a750805c10ce",
+          "mode": "100644",
+          "bytes": 621,
+          "sha256": "7bb5dd52a603e5d50b02ff06497d2b9a680215bd44f7ed0c983dc2571d81b7ee"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46415853478/activation-source-producer-artifact.json",
+          "blob": "022458da2d0eb467a97ede61e8c637e292bfa963",
+          "mode": "100644",
+          "bytes": 16874,
+          "sha256": "9fdd19282af21ba0f7ab27cebe2e6a765b94e738f61116c426de4b2b8f996cb4"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46415853478/activation-watch.log",
+          "blob": "4e336f2393c52288bd0c8dd27e4e707d86181a55",
+          "mode": "100644",
+          "bytes": 8709,
+          "sha256": "0ec273864c5c9407fa0270bc435f1d6ec232cfd55c097a62ad4f3b2c88d0abb2"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46415853478/artifact-api.json",
+          "blob": "3588c8035a9142417a076344f0ffcf8bee1a6332",
+          "mode": "100644",
+          "bytes": 879,
+          "sha256": "1c237c2932b73153f1dfa702fd2e4858080412a85ef9665ddc120d2c3908e956"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46415853478/artifact-members.json",
+          "blob": "c34e6cdfe60e1230d91652fa8f816a4aab4f4fa2",
+          "mode": "100644",
+          "bytes": 173,
+          "sha256": "20e8438f31d88e5b3dea2998b4c8ffa32e65e2ba06ca84783e05b2aebbf3471e"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46415853478/artifact.zip",
+          "blob": "b485971c4bfbd7bda63ab1eebcc652f21ff7c295",
+          "mode": "100644",
+          "bytes": 3774,
+          "sha256": "3b36b3b18d7099d26f490c31e63dff20376447fa14ac69d5444cb735a3ddaeee"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46415853478/git-byte-inventory.json",
+          "blob": "1fb9d4e072d59d471c36c0ad19691e010f0e9e66",
+          "mode": "100644",
+          "bytes": 3325,
+          "sha256": "5396a3b54831824e9e38bb038b8444e008eb8a4224a0166f2aa4bdce5a87fafb"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46415853478/jobs-api.json",
+          "blob": "9bc5e717003b6e5360b5f10dc9e61ae6009ef718",
+          "mode": "100644",
+          "bytes": 5480,
+          "sha256": "499220981e81d97bdce900101cd50de4a842fab15a6c47a8168628b0f0570a8c"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46415853478/official-job.log",
+          "blob": "53190e50811a00e6010b3f118587c6c1da733ee6",
+          "mode": "100644",
+          "bytes": 102478,
+          "sha256": "627b8c1cbaf55560ba3707608dec3d56bbdfa91f9b1cad8944438b3c27a8a51b"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46415853478/outcome.json",
+          "blob": "c8fba1bf2f9937317a665a3da614c433d2232c43",
+          "mode": "100644",
+          "bytes": 1549,
+          "sha256": "c88892756ab9500e6a7b80fc756b1bd7b2ce924aaf072df6e0264c97e7973f67"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46415853478/retained/.github/windows-c2-combination-20261130.json",
+          "blob": "dcde0b491f2a9bafbcd807d37bfd728b0fecabc4",
+          "mode": "100644",
+          "bytes": 10499,
+          "sha256": "806c2aad214947012428c66555a397014dfb50cc952250ccffcc98af33b4881b"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46415853478/run-api.json",
+          "blob": "c77912e0c1a23447276f04cc4247db27a08b3ffc",
+          "mode": "100644",
+          "bytes": 15494,
+          "sha256": "1ef1e085ce734ca4fdda1467f9faeba2122e5c2cfac7e7d06fd03cdd282b8ea1"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/.gitattributes",
+          "blob": "98f5487ae6088c4db6d98340ebe3e87cf32b5457",
+          "mode": "100644",
+          "bytes": 14,
+          "sha256": "85e48d232edc7b02f6cecf8fbbf905f3b126c467b594d8dd16c4f8fa283a8320"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/activation-all-real-witnesses.json",
+          "blob": "3997951e100870b3f1a77d2ada0eda8f445719b2",
+          "mode": "100644",
+          "bytes": 18354,
+          "sha256": "b013df1b7b7bb9e73b16ddceb08f550fc1137711d120717cd35e0a7779f313c8"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/activation-freeze.json",
+          "blob": "251f80ad306a7d77522390a962e71ef113388690",
+          "mode": "100644",
+          "bytes": 429,
+          "sha256": "e04bb37e80364a69305483e61c9e23a88eeacfd538cd32984ba83d73a3076b09"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/activation-original-request.json",
+          "blob": "fe8a9f9786abca1c4cc5bf3b8d599d445575010b",
+          "mode": "100644",
+          "bytes": 10510,
+          "sha256": "1ed90e938c6b5ecec9bf5c711de6e3257e690fbf8a2a44054d8c98e19a019c32"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/activation-pure-tests.stderr",
+          "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "mode": "100644",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/activation-pure-tests.tap",
+          "blob": "5223dd613cffe4dfe411ab2c8b451b7f006fa3ad",
+          "mode": "100644",
+          "bytes": 11221,
+          "sha256": "09fd91554507bfbbfa7a3b1e7933a91509eb60bf6abca5a22808e435f0ad5e99"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/activation-queue.json",
+          "blob": "43a86f30ae1d072088fddce43dacddb17f3f19a9",
+          "mode": "100644",
+          "bytes": 441,
+          "sha256": "8942724d4c54dfb106a804799d3cc459f96c0f9215e76d295d3826cfcecff89d"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/activation-root-preflight-authorization.json",
+          "blob": "2c0e6b162f6a2971120abf8c0f5c23c69a3f0891",
+          "mode": "100644",
+          "bytes": 602,
+          "sha256": "e788c2ebdb277c472feb97c4a5a296c7cb4ffb3ce3608d7f23a7e6e90df52329"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/activation-source-producer-artifact.json",
+          "blob": "022458da2d0eb467a97ede61e8c637e292bfa963",
+          "mode": "100644",
+          "bytes": 16874,
+          "sha256": "9fdd19282af21ba0f7ab27cebe2e6a765b94e738f61116c426de4b2b8f996cb4"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/activation-watch.log",
+          "blob": "a4216faf4aec1bcb0be4b2eb9b3f637bbeb785cd",
+          "mode": "100644",
+          "bytes": 85330,
+          "sha256": "89c78399e86384f4e5b34d96b0c1abb444d53a5534af34b09048cfeb2ddfc885"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/artifact-api.json",
+          "blob": "4968e339ab52d9b8b0292ae2ad40c1d73068b0a9",
+          "mode": "100644",
+          "bytes": 881,
+          "sha256": "47f582670fec687f2884273f5432aefa615294b3cc354bba040f756da99bfac9"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/artifact-members.json",
+          "blob": "17cbff28077f553cd2c907888c9348a31287a368",
+          "mode": "100644",
+          "bytes": 2908,
+          "sha256": "058215fd2a0f918ec77ee7f0ceed765ef8b4927bb4cb34f18becf9c9537eddd8"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/artifact.zip",
+          "blob": "f7cf58aed2c85c2a53bd6590733a9491ac0975b7",
+          "mode": "100644",
+          "bytes": 343479,
+          "sha256": "ec0519de8f83f5ad13759f9a2f7bea10699076cd39ded51b821fb4187d87b410"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/git-byte-inventory.json",
+          "blob": "4c66fd397e3a5e0d5a5c32e6fad2be39a3231ee0",
+          "mode": "100644",
+          "bytes": 8438,
+          "sha256": "c366cb4915f7b7b7021744b2ff4e0fee489ff4bb2f7c27641c5816f915fbe219"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/independent-xml-review.json",
+          "blob": "ec4feb7006c80cadef348465e042664240175999",
+          "mode": "100644",
+          "bytes": 4497,
+          "sha256": "a1e23f104bf65c04bcfed7a02b92981c85a8f47234af37a5eb06a248d7097975"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/initial-saveas-boundary.json",
+          "blob": "b05e0a1995072ebfb03686d3a8f705924ebf095c",
+          "mode": "100644",
+          "bytes": 3661,
+          "sha256": "d128c72ae37f94390b6cdc75544a77eae56204a05cc442cf0f4f33e15122d44c"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/jobs-api.json",
+          "blob": "ae7dd90fc501b46742cb3a482e437b1b7ddd3806",
+          "mode": "100644",
+          "bytes": 5480,
+          "sha256": "733607b31ed4bfcab5225874e15b44bc10568d1522289d36252f38193fc1757a"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/official-job.log",
+          "blob": "2e286eb032b336cec2ec7e777a49564b9b3e007d",
+          "mode": "100644",
+          "bytes": 54034,
+          "sha256": "15eef2ba6c3826801c6eb530045ca7255155f55d29eff7c25004aed790878f3f"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/outcome.json",
+          "blob": "28c4c205e82f03d7a34f947a907115fc9b767428",
+          "mode": "100644",
+          "bytes": 13467,
+          "sha256": "c4eb6201c7a786093acd765d059cfc6189afc0ba2fd2399d2e550d942d1ebb8c"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/retained/.github/windows-c2-combination-20261130.json",
+          "blob": "fd66fc94912ad7ce49d6a2966162900bc0eaee6f",
+          "mode": "100644",
+          "bytes": 10742,
+          "sha256": "7724f4119c2eb8e9a3a4bd8b9e0c2df34b05f3a8d33d52fd12cbaf675c612783"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/retained/.local/windows-c2-combination/C2 New docx.docx.native-dialog.json",
+          "blob": "11df13fd90f3aa2d34b24e16fb243bc5c70178b0",
+          "mode": "100644",
+          "bytes": 285,
+          "sha256": "4ee346e0486a48137997c797194801ba8c43859593c6ef877a884bf992ce850e"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/retained/.local/windows-c2-combination/Pending Presentation.pptx",
+          "blob": "7ba82eea4fa92e951545ca3cae517d7d4539f09e",
+          "mode": "100644",
+          "bytes": 28795,
+          "sha256": "9f1003ea638c489d8a3386d3f4713cef2884c1b41a430ac3b58a8a02e86adf2f"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/retained/.local/windows-c2-combination/Template source docx.docx",
+          "blob": "4817a8c863501ca6a59ebdf86baf35d09fc49bad",
+          "mode": "100644",
+          "bytes": 36868,
+          "sha256": "2066157ef2ab994799d0dd724bb34087a7595d3225834b51608f312f0c4971bc"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/retained/.local/windows-c2-combination/canonical-package-report.json",
+          "blob": "052e19c68782fc84538544827ba4d4312536a086",
+          "mode": "100644",
+          "bytes": 594,
+          "sha256": "3bdb7f9f8a76c081398d5c66ea7fc50ca22d21ac9aca6161389b82d136683659"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/retained/.local/windows-c2-combination/failure.png",
+          "blob": "536ad82b74d7f0d0ec9f26eb6959cd3601bd83a1",
+          "mode": "100644",
+          "bytes": 67922,
+          "sha256": "b25c8bfc9d5d9fd972bfe399ef57b99f8ceb3ec9094934f98ee1a5c08679aa3f"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/retained/.local/windows-c2-combination/payload-extraction.log",
+          "blob": "b659461dfcdca4d6d2fdf3f6ef20f230ee8aafa5",
+          "mode": "100644",
+          "bytes": 579,
+          "sha256": "b07e1320c29d05a2850b6620b6473168de308ccc0542b9432f0489696c3d6bff"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/retained/.local/windows-c2-combination/policy-state.json",
+          "blob": "9ce9c7e42ea1309a21f6d929031cea00a5dccda7",
+          "mode": "100644",
+          "bytes": 65,
+          "sha256": "16b173c34dde467b56bb5b11f0f401348c25dcf055e31d3ad8a10ad11ced438a"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/retained/.local/windows-c2-combination/pptx-pending-preflight-restore.pptx",
+          "blob": "74367d90a67249a1fde34af99cf0661c7beab035",
+          "mode": "100644",
+          "bytes": 28720,
+          "sha256": "57d60bb0f3b323a131590718119f07f6bf2a38e95eb927f2462a9027a92924c1"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/retained/.local/windows-c2-combination/pptx-pending-preflight.pptx",
+          "blob": "e35fad90240770a77a0dd6d119f05684dc8cb267",
+          "mode": "100644",
+          "bytes": 28794,
+          "sha256": "287dde45bf66c1a5abf6f001b9c0959cc4c2ac46418be4e3944766e74b9d8e12"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/retained/.local/windows-c2-combination/pptx-pending-single-Q-fresh-visible.png",
+          "blob": "576f71c5a3adcb1b0688c82ee21d5c49ff53d6b8",
+          "mode": "100644",
+          "bytes": 65876,
+          "sha256": "2406d0ce56cadd60ff10a1ebcff9a7a1541706a93e7d39cd4b08c708297a292b"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/retained/.local/windows-c2-combination/pptx-pending-single-Q-fresh-visible.pptx",
+          "blob": "7ba82eea4fa92e951545ca3cae517d7d4539f09e",
+          "mode": "100644",
+          "bytes": 28795,
+          "sha256": "9f1003ea638c489d8a3386d3f4713cef2884c1b41a430ac3b58a8a02e86adf2f"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/retained/.local/windows-c2-combination/pptx-pending-single-Q-redo.pptx",
+          "blob": "7ba82eea4fa92e951545ca3cae517d7d4539f09e",
+          "mode": "100644",
+          "bytes": 28795,
+          "sha256": "9f1003ea638c489d8a3386d3f4713cef2884c1b41a430ac3b58a8a02e86adf2f"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/retained/.local/windows-c2-combination/pptx-pending-single-Q-undo.pptx",
+          "blob": "74367d90a67249a1fde34af99cf0661c7beab035",
+          "mode": "100644",
+          "bytes": 28720,
+          "sha256": "57d60bb0f3b323a131590718119f07f6bf2a38e95eb927f2462a9027a92924c1"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/retained/.local/windows-c2-combination/pptx-pending-single-Q.pptx",
+          "blob": "7ba82eea4fa92e951545ca3cae517d7d4539f09e",
+          "mode": "100644",
+          "bytes": 28795,
+          "sha256": "9f1003ea638c489d8a3386d3f4713cef2884c1b41a430ac3b58a8a02e86adf2f"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/retained/.local/windows-c2-combination/report.json",
+          "blob": "e945344b96c4a76fabb877a0fc5da76d1945d360",
+          "mode": "100644",
+          "bytes": 97388,
+          "sha256": "dbe65d8ae8868c77bbf05c1b318aeea94df7bfe5c47fa92bfce3cba6aa27c1eb"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/attempt-46416886667/run-api.json",
+          "blob": "7320312aee58ad783c6dad975da89a128cbb9d9a",
+          "mode": "100644",
+          "bytes": 15493,
+          "sha256": "256a44f64a6b651a81e59ed598d5532a0234b8f1c5e143430e973efb5ff084b6"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/case-isolation-plan.json",
+          "blob": "0d903aaa98eb13c344476dd8758533a34503239a",
+          "mode": "100644",
+          "bytes": 2225,
+          "sha256": "ae4b68b67e5cb316eb59bea527fc500d697b11ed36e6e4893354a06d7da2f098"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/extension-plan.json",
+          "blob": "34c89bd5a6939691fb5797751f9ccb2704314e48",
+          "mode": "100644",
+          "bytes": 4840,
+          "sha256": "e9396a96d3ecdecd95a49f6d99e090257f207181a139a80ed2cd821d1cfebc6a"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/oracle-repair.json",
+          "blob": "2984ee862f921e3f37e73905437e1f8e911a88a7",
+          "mode": "100644",
+          "bytes": 2403,
+          "sha256": "74c0e7d21ab78769a612756b987501dbf68268ef88272bf0be15f31964d5b89b"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/pending-scopes-plan.json",
+          "blob": "5ae21fd37393d8de594225ac320a8aabfc9c616c",
+          "mode": "100644",
+          "bytes": 3443,
+          "sha256": "6fa8b6e7796817fa1c770b59bc20557403c5fc0a20822352e8938a7a215761b2"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/plan.json",
+          "blob": "cba3683fba2e0842a4816152ccb93270585d319e",
+          "mode": "100644",
+          "bytes": 3218,
+          "sha256": "af9959b364d23b0e69c2d445ca8d8316a1306f3a6ce61855d10bd30c46239e69"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/readiness.json",
+          "blob": "9716fa85cf34c03b876841f7b15706a44cccd954",
+          "mode": "100644",
+          "bytes": 8297,
+          "sha256": "a08a30b2e5b9525edfd3481fbf044760ce31cc6fb0fceda8310895f90f6f7217"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/request-template.json",
+          "blob": "60a630f8802a53b7d189f03867eee4b4b053f41c",
+          "mode": "100644",
+          "bytes": 961,
+          "sha256": "95b7519fa788fe99ab5deed461838386102b057e4eea562c1bb41068ea25e291"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/template-fixtures.json",
+          "blob": "20a92375328bcbe4782a201efe5b573866054c3a",
+          "mode": "100644",
+          "bytes": 1583,
+          "sha256": "8b15891ab59fe6913c18300fe8fac7b29aa4bc21b53f04f14a16c2f4f1ed9946"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/title-wait-correction.json",
+          "blob": "478451687784328994cb62f39ef21d516411332c",
+          "mode": "100644",
+          "bytes": 1160,
+          "sha256": "10ae2c825f7f6fdd47650ee1614c192fee555e291d76f5efd9376512920de752"
+        },
+        {
+          "path": "docs/tests/windows-c2-combination-20261130/ui-save-qualification.json",
+          "blob": "1bd827e25210ecffbf318752b5b366987601e445",
+          "mode": "100644",
+          "bytes": 4456,
+          "sha256": "b40cff9da3a7b5b7a4bcc29f9a417476fa9b7601531b224af04093676d6b8c73"
+        }
+      ]
+    },
+    {
+      "label": "windows-bookmarks",
+      "source": "d073a38564387d2d8ae530cecb382b79e44c2ced",
+      "directory": "docs/tests/bookmarks-401-20261130/native",
+      "fileCount": 17,
+      "bytes": 996210,
+      "files": [
+        {
+          "path": "docs/tests/bookmarks-401-20261130/native/README.md",
+          "blob": "ccd6e334b0746c109a5b483d01b104ef166dcd18",
+          "mode": "100644",
+          "bytes": 4443,
+          "sha256": "27911ae09acb01cc752f2bc870814b7525be38c3806df4794d7879e1e78d51bf"
+        },
+        {
+          "path": "docs/tests/bookmarks-401-20261130/native/archive-verification.json",
+          "blob": "b6da390ae0b5965291f6d36b2576abf991859a5c",
+          "mode": "100644",
+          "bytes": 404,
+          "sha256": "d97310a96ed109936b89d2f3d973731783d643c598818932c8deda3e87c281a7"
+        },
+        {
+          "path": "docs/tests/bookmarks-401-20261130/native/artifact.json",
+          "blob": "42481503f9efc5fabf96331a56a6c26cc20bb05c",
+          "mode": "100644",
+          "bytes": 893,
+          "sha256": "8088424c78e4b81a41da862825c52f54bac447611a42c59812ea6e13cdd568d4"
+        },
+        {
+          "path": "docs/tests/bookmarks-401-20261130/native/audit.py",
+          "blob": "61da4dcb2722bf4d4cc92022baf3ada607f405d9",
+          "mode": "100644",
+          "bytes": 6490,
+          "sha256": "cec14e1c2e7be3d0459cd7f02db016bc301cf738049e1a8314df3194771f6af8"
+        },
+        {
+          "path": "docs/tests/bookmarks-401-20261130/native/body-single.docx",
+          "blob": "02a36a23cd59072b45ba2d3cec4bf27cf4347a04",
+          "mode": "100644",
+          "bytes": 36871,
+          "sha256": "0a1f2dfc9033f68184aa10bdb5bcff24a6ad17517faaabebbe4c7710749115a2"
+        },
+        {
+          "path": "docs/tests/bookmarks-401-20261130/native/body-single.png",
+          "blob": "0dc4937627497772549a4bb10603cf101847e0c5",
+          "mode": "100644",
+          "bytes": 68927,
+          "sha256": "3f935e333f8e9d59614aa361f6f5ceac407a9f0437783992425ea2224859dbb4"
+        },
+        {
+          "path": "docs/tests/bookmarks-401-20261130/native/canonical-package-report.json",
+          "blob": "052e19c68782fc84538544827ba4d4312536a086",
+          "mode": "100644",
+          "bytes": 594,
+          "sha256": "3bdb7f9f8a76c081398d5c66ea7fc50ca22d21ac9aca6161389b82d136683659"
+        },
+        {
+          "path": "docs/tests/bookmarks-401-20261130/native/cell-double.docx",
+          "blob": "ddb0c24e82279d640553ee945c7134ea911a5b49",
+          "mode": "100644",
+          "bytes": 36871,
+          "sha256": "b06e6362aab1b8836fe1ae176273fa81573bae3fb62bb3295ac55326be3e4482"
+        },
+        {
+          "path": "docs/tests/bookmarks-401-20261130/native/cell-double.png",
+          "blob": "7376260529a685160e53ea22d70fbec9ad2efd4d",
+          "mode": "100644",
+          "bytes": 69692,
+          "sha256": "266464cb29c9af064218691a9397e2e0ef8a4e6708782d5f56cdd96000911943"
+        },
+        {
+          "path": "docs/tests/bookmarks-401-20261130/native/evidence-hashes.json",
+          "blob": "870ae85b4f706d45fe9e1684f6eb26b5482a5496",
+          "mode": "100644",
+          "bytes": 1037,
+          "sha256": "22f6a5fbdf66a791b34a4eae448ce41ef36c35d15bdfebe78452c3808b2848e3"
+        },
+        {
+          "path": "docs/tests/bookmarks-401-20261130/native/fresh-process-reopened.docx",
+          "blob": "89c461e7954f3a12dad88daca2a795103272ef51",
+          "mode": "100644",
+          "bytes": 36874,
+          "sha256": "295788ebcdd0353242fb2067a8dda8e70264fc28097fb5f907d922e43800f947"
+        },
+        {
+          "path": "docs/tests/bookmarks-401-20261130/native/fresh-process-reopened.png",
+          "blob": "a790539edec7b7a247caf95eb4070f102e419fc6",
+          "mode": "100644",
+          "bytes": 84962,
+          "sha256": "2de5195f75aa366136ed887d7d9c190bbf703f4294428d88eec9928287297dc4"
+        },
+        {
+          "path": "docs/tests/bookmarks-401-20261130/native/independent-audit.json",
+          "blob": "48e1940c3da52b6aaf187261a8a358de70b3be22",
+          "mode": "100644",
+          "bytes": 3371,
+          "sha256": "ade74275c77055288c26260e8541f10bf2be86d58ea489159bf95d59ce9ba9b5"
+        },
+        {
+          "path": "docs/tests/bookmarks-401-20261130/native/job.json",
+          "blob": "97bc0e565d5681c993f76e3ef52f89eaba939076",
+          "mode": "100644",
+          "bytes": 4479,
+          "sha256": "906e0e5f2541b80fdb9f82bdf62f8b1041e8893413df57d622efea68c8704906"
+        },
+        {
+          "path": "docs/tests/bookmarks-401-20261130/native/official-proof.zip",
+          "blob": "5d2212f6a6bf8a6d72534fbfc314933474f7c6ad",
+          "mode": "100644",
+          "bytes": 569403,
+          "sha256": "6bd3406f648b5b49de34fc33169629a949585211c3da03da700f6e07f57347f2"
+        },
+        {
+          "path": "docs/tests/bookmarks-401-20261130/native/report.json",
+          "blob": "75a60b5f72f1c4ac5656e2a6f8cf40bfbfbbe99c",
+          "mode": "100644",
+          "bytes": 55379,
+          "sha256": "2903e2431b33dd59e2b7a3bfef959c18ade2abbd50857b4a30a25a219c5e3f4e"
+        },
+        {
+          "path": "docs/tests/bookmarks-401-20261130/native/run.json",
+          "blob": "6060bd85f0a6291af2c874b3d019a689c1e96aef",
+          "mode": "100644",
+          "bytes": 15520,
+          "sha256": "23f8f02b6a5cc3cfba9d4593aced266bfaeffaa9a857d5ef9acca78d8be211e6"
+        }
+      ]
+    },
+    {
+      "label": "linux-core",
+      "source": "8775cbff7d0d064aa07c9a23508215120904b257",
+      "directory": "docs/tests/linux-c2-reference-20261130/evidence/46413205060",
+      "fileCount": 8,
+      "bytes": 3135342,
+      "files": [
+        {
+          "path": "docs/tests/linux-c2-reference-20261130/evidence/46413205060/.gitattributes",
+          "blob": "f2c44310fb4556d5843f20adbbe3ea98c964901e",
+          "mode": "100644",
+          "bytes": 27,
+          "sha256": "09bc942f7093fc4e9dec54d622092ae5e8622e37deed6f3c55f31e73b19ab2cd"
+        },
+        {
+          "path": "docs/tests/linux-c2-reference-20261130/evidence/46413205060/artifacts.json",
+          "blob": "6ab087c059e1a059f8873c3992ad0bee9476dcf9",
+          "mode": "100644",
+          "bytes": 797,
+          "sha256": "dc2da371299a9cf3abd74ba3e3e5da1f920449ab82aef512952513dcf9f32461"
+        },
+        {
+          "path": "docs/tests/linux-c2-reference-20261130/evidence/46413205060/failed.log",
+          "blob": "ef34eb6978d748e94971a743e558d4cdf3015a77",
+          "mode": "100644",
+          "bytes": 7485,
+          "sha256": "8bbfa80b4f48088661f4d9e9a54b8ed20f9204313ad3d0e6b62c82c05c9002aa"
+        },
+        {
+          "path": "docs/tests/linux-c2-reference-20261130/evidence/46413205060/inventory.json",
+          "blob": "86b2299638e508cdb6e536cca030f710549974a6",
+          "mode": "100644",
+          "bytes": 1070,
+          "sha256": "f678834a32952fec150f5ce86faf31264198217cad3d77e121d564f98baa15ba"
+        },
+        {
+          "path": "docs/tests/linux-c2-reference-20261130/evidence/46413205060/jobs.json",
+          "blob": "9f5147890eef0557b60bbbf8930540206ae07127",
+          "mode": "100644",
+          "bytes": 3459,
+          "sha256": "322dfab1021d1a3689b903b9fad8bf5f821d36ffb07c49d9b2b694f43d516729"
+        },
+        {
+          "path": "docs/tests/linux-c2-reference-20261130/evidence/46413205060/linux-c2-398-399-397-native-proof.zip",
+          "blob": "b2d17058b9b7b0083913ae98033bd29ba4a344da",
+          "mode": "100644",
+          "bytes": 3062451,
+          "sha256": "1a89fea0dfe1c71299f36fbb2fab3f627aec9057f57505a47041fc008fd6c3f1"
+        },
+        {
+          "path": "docs/tests/linux-c2-reference-20261130/evidence/46413205060/review.json",
+          "blob": "5187462aafc027b0f3e8a38d38123042511361c3",
+          "mode": "100644",
+          "bytes": 45901,
+          "sha256": "8f614d242331fcd2e68001e72ebf3728904bd8f4eebc3bc28f62a43d98c58f24"
+        },
+        {
+          "path": "docs/tests/linux-c2-reference-20261130/evidence/46413205060/run.json",
+          "blob": "cf714e805039d447882acafa0ae491430637ffb1",
+          "mode": "100644",
+          "bytes": 14152,
+          "sha256": "c148fac170b91d49dd080eec28d30a3390dc27f06f9791dd18debc9a05faa7db"
+        }
+      ]
+    },
+    {
+      "label": "five-production-shells",
+      "source": "b90ed94ecd847b110a5548a46ae8ad868048a24a",
+      "directory": "docs/tests/hosted-c2-five-execution-20261130",
+      "fileCount": 93,
+      "bytes": 1707145,
+      "files": [
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/.gitattributes",
+          "blob": "bccb4c91e7c1adde8e9d39e9f5503c6f02b0fc10",
+          "mode": "100644",
+          "bytes": 75,
+          "sha256": "83045cea592239e2a3dc840ec8d249649d5d820d5e67d0400261621cca330b1d"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/README.md",
+          "blob": "3871678395a4f724390d2470e57c8040b0218d19",
+          "mode": "100644",
+          "bytes": 1982,
+          "sha256": "afc715e51780e597ffdb8e5bb36b17cfc3b648cd758c89d8aacb05111166aae1"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/proof.json",
+          "blob": "d334956adf2c15172dd2f76c61c43e872a21be4d",
+          "mode": "100644",
+          "bytes": 29103,
+          "sha256": "9e16f85043629c98da1e19bd916efb230a32ce912af6f2bf3bdb5fbba6cdb567"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-email-86f2c9800377.build.json",
+          "blob": "3a83fa8b083b458dd13b2df4d1e9bd4179c65422",
+          "mode": "100644",
+          "bytes": 85659,
+          "sha256": "a4a5d0839577ef08c51169e8b5da76bd96afcaf88cbf62d502896ce48385798d"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-active-allocation.json",
+          "blob": "9e53c2af96c4f532d49e4e021e04d51dcffc023b",
+          "mode": "100644",
+          "bytes": 1436,
+          "sha256": "4b4b71db126c3ad970144b300870de18076c06a733314c265b30357538bb8a5e"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-active-browser.json",
+          "blob": "d096a26cffde93bc0b32ca31af0db44450935907",
+          "mode": "100644",
+          "bytes": 756,
+          "sha256": "e54adac6b3459d6fe6da396e56fc939bf8bd53d56df860c72fe80924e28a8da2"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-allocation-86f2c9800377/five-browser.actual.request.json",
+          "blob": "f5f07666e4d846e43db486931ee97b9fcb9e2eac",
+          "mode": "100644",
+          "bytes": 7701,
+          "sha256": "d1279b3bb918a5db6dc4946eef0f784afb6a262d0445d0328218ea9c53555935"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-allocation-86f2c9800377/five-browser.pending.json",
+          "blob": "1176a6e2724ad63a74a1999646b02b7fda31d1d0",
+          "mode": "100644",
+          "bytes": 6663,
+          "sha256": "6f387470c2e28f3b49619c18b58786248e8559cd8439fa30e5b699d19455c051"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-allocation-86f2c9800377/five-build.request.json",
+          "blob": "c02481e27c9f7655ce462e4d257fc4ed3a59e5b5",
+          "mode": "100644",
+          "bytes": 7660,
+          "sha256": "1727284165bf636db226d66d8ca1c5a092e5c249a7938f8cafd190edb81b4ec3"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-allocation-86f2c9800377/qa/contracts.mjs",
+          "blob": "0d4c59bb70184a52a0f95b6c9734d6cdd5cc68b4",
+          "mode": "100644",
+          "bytes": 112,
+          "sha256": "f09afa26ea5c72c227f1b5817947799e615da594045bd7696e606d3b7067d2ea"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-allocation-86f2c9800377/qa/diagnostics.mjs",
+          "blob": "7eb2cdabc0fa096647d34c5c0672495e4cf01df2",
+          "mode": "100644",
+          "bytes": 5135,
+          "sha256": "133a5220abc15ae3e11f4f3dd55a278cc4b222d6fcc08c5cf53266e381d4f08e"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-allocation-86f2c9800377/qa/office-base-contracts.mjs",
+          "blob": "7f96c8cc5681beccba6e68d8b38c12a91d6f0de5",
+          "mode": "100644",
+          "bytes": 6084,
+          "sha256": "eda83be47a712d81bb6d26ff7b83ad7db04ce63b24547ff6a0d85587ea013f92"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-allocation-86f2c9800377/qa/office-contract.mjs",
+          "blob": "b5bc99a19f6c19c653e9de8e9c39af251869aec6",
+          "mode": "100644",
+          "bytes": 7670,
+          "sha256": "9c015629c0dbfd430ad82ae423bd96492af87eba7a82ca79dbf2d3d74aae3b6f"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-allocation-86f2c9800377/qa/producer.mjs",
+          "blob": "2c2d47605a5194654e7555a7957ac263a8a32016",
+          "mode": "100644",
+          "bytes": 5081,
+          "sha256": "e6f25f192d248dd7ca1cc33358060f59bc15599f174fe13dd901c1dfe9ab26b6"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-allocation-86f2c9800377/qa/run-hosted.mjs",
+          "blob": "bd07ad6ba93dfbb4617db8a193fe1aac3b1aa66a",
+          "mode": "100644",
+          "bytes": 17270,
+          "sha256": "83f10ca4a8a9eb8e798422314922d04dcbe83ce0071a02547854fbd76fce23c4"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-allocation-86f2c9800377/qa/supervisor.mjs",
+          "blob": "7e4f97b5b831ac80fd1a8b7332d4ecc7cf998db2",
+          "mode": "100644",
+          "bytes": 6998,
+          "sha256": "5ed9c543fdd492f69868cff829fa44672bc70cf80bcccb3b4d53eee030bee37a"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-allocation-86f2c9800377/root-approval.json",
+          "blob": "1a2c007f06dbc0881ec52236dccd8e4ae893f685",
+          "mode": "100644",
+          "bytes": 1540,
+          "sha256": "c251a9cd679143a6f6a5aaafc8c48fb96950a37dbcce621f3122ceae6bea0a7c"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-email-after-description-fill.json",
+          "blob": "73200e7b2bb3dd68b44c5e581f851ac092563658",
+          "mode": "100644",
+          "bytes": 39394,
+          "sha256": "05f4bbbf32fdbe4fc799fa52d79c92aed05c31f1b32f766898ca4b46b53aa478"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-email-after-initial-description-fill.json",
+          "blob": "5e746dcdd2110fafeef51552a037d309c809c0c9",
+          "mode": "100644",
+          "bytes": 18576,
+          "sha256": "cfeda9eac9f0487a1855c4b817c3771129ebb525bf871370138cdb9738a9db18"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-email-after-title-word-delete.json",
+          "blob": "334f16d326670ffa66a8ed7e5053a892c0d5ccfa",
+          "mode": "100644",
+          "bytes": 34629,
+          "sha256": "674846c7947848e7fbbfa7fbba3ce97eb9386f1f6748767e4831996f1aa53c08"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-email-before-description-fill.json",
+          "blob": "509fc9e903176d4e44f38771646ef667d13dd150",
+          "mode": "100644",
+          "bytes": 34629,
+          "sha256": "14aa0fd9e49f4b4f414690a2fda00a336113a650368614a474a2531d0c4bee88"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-email-before-initial-description-fill.json",
+          "blob": "6a18104feb843d619a9264839aa04da90b426753",
+          "mode": "100644",
+          "bytes": 14283,
+          "sha256": "a8e0c9e7923a67c15243cd5bfada9f6990661855fa78d8ec627443af3ae3401b"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-email-before-title-word-delete.json",
+          "blob": "93c925ff8db365d9ea756400da2872a55d84bada",
+          "mode": "100644",
+          "bytes": 28447,
+          "sha256": "e4d2aebaf4f6956a2fb74d28e821982294280f2fe95a35d40baab133effd1d8f"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-email-cancelled.json",
+          "blob": "3470ded5ed6237fad0695e6806b504b42438e559",
+          "mode": "100644",
+          "bytes": 13370,
+          "sha256": "3631026c3560a582adbc991a26f195e2009b559df4c45ba50e65be69d3bc7430"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-email-initial-open.json",
+          "blob": "ea15b630d35b06e2ee14cccb3d8501b9d974b51b",
+          "mode": "100644",
+          "bytes": 12227,
+          "sha256": "2e09ed7015c9e80cded7ef9225871e742b10891228027c9f1bac8511b3f99b36"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-email-reopened-before-title-edit.json",
+          "blob": "e2b3b4451451ddcca874d4557c1bf812cd1ebbb9",
+          "mode": "100644",
+          "bytes": 24316,
+          "sha256": "946542fe3814ea59a1516920fef164437bf95c6003096dd0b36f331fa6d70fb0"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-notition-after-description-fill.json",
+          "blob": "5ab2d4d41f82b00759d0a71f26abf504d45e8b10",
+          "mode": "100644",
+          "bytes": 39391,
+          "sha256": "be5180555524c30ce74adf6e04f942bcb423f69f6024234d80d10683214ca368"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-notition-after-initial-description-fill.json",
+          "blob": "00664011867140ef0161385b0ccd51d842d48c80",
+          "mode": "100644",
+          "bytes": 18621,
+          "sha256": "54cd71bcb0f6d0c44ff911dbdb123a37c52984c690f77a5c154e531cc898b77b"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-notition-after-title-word-delete.json",
+          "blob": "2916ea32e508329dbe22efb072f610303aa72e57",
+          "mode": "100644",
+          "bytes": 34638,
+          "sha256": "a66bc79082e393b660009e94ad8f1c40555f8e0e38aaec1f8bf00f6333d8bafd"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-notition-before-description-fill.json",
+          "blob": "e8db7d446f3df5e6d63cf089a6663b2531200e74",
+          "mode": "100644",
+          "bytes": 34638,
+          "sha256": "0b8f37284c12faeb7081378a99bbbe317a96f63b58d7881a316a6c91c8b0aee1"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-notition-before-initial-description-fill.json",
+          "blob": "dcd9d18d5ce508cf1bd58d3d8813b2c65c731b39",
+          "mode": "100644",
+          "bytes": 14315,
+          "sha256": "db02c674302a71aae70606c451869a3f742c54e4011d1cfbb206c767e90c89c3"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-notition-before-title-word-delete.json",
+          "blob": "bad5dbe57ec12807f987db83a0133ee57a40763d",
+          "mode": "100644",
+          "bytes": 28508,
+          "sha256": "34ddfc7d9f723fd532f57d46b24c548f34365fbec06c4f9eeb9c8fc10aa3cec0"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-notition-cancelled.json",
+          "blob": "e201e53dad9dcf12beb0913350322208a1a9a4b0",
+          "mode": "100644",
+          "bytes": 13414,
+          "sha256": "31e34216c64c15225ffeabd8a967d61423a839480b5fbd49a41e2985a52f6d24"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-notition-initial-open.json",
+          "blob": "004413058da8be710c829391952a62b814684efb",
+          "mode": "100644",
+          "bytes": 12231,
+          "sha256": "a8b925c9249a07ee5c8627e1bfc1c982c8ed3363a3309f0a5904bf781a45b350"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-notition-reopened-before-title-edit.json",
+          "blob": "523f2d7701e6749aff2e7f4bc9578779470fab9a",
+          "mode": "100644",
+          "bytes": 24377,
+          "sha256": "4b0bc399850c323485aea3d425f6edcd3513238481e4d9737d16dd1cf37441e2"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-presentation-after-description-fill.json",
+          "blob": "28baec72963602c37f542e2d79be710a9d9f1aaf",
+          "mode": "100644",
+          "bytes": 39415,
+          "sha256": "cee872e225e3bcf00e5b19ece7aaccea085fd79c57e28c4ffde60d587f28696d"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-presentation-after-initial-description-fill.json",
+          "blob": "3be4e49e45b1016b4fc7a3f600626bb0bd0db0f4",
+          "mode": "100644",
+          "bytes": 18606,
+          "sha256": "79062273458d796743a9aa64ad4def02eb14b395bd54c6bf59ba99b769ee41ae"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-presentation-after-title-word-delete.json",
+          "blob": "8365c2391a2a21968243066b728e30257d469adf",
+          "mode": "100644",
+          "bytes": 34664,
+          "sha256": "5648b1dc99e4a1bdf9c152b31ac266e888605de81ff3c10e7270cd0e26fc52ec"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-presentation-before-description-fill.json",
+          "blob": "dd0177c2530e1c412888a79a4ed4e5ce026be4c7",
+          "mode": "100644",
+          "bytes": 34664,
+          "sha256": "51485e796a85297102ea82a37afd83b93d8dd69c7794f4389886ed10be7c90fd"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-presentation-before-initial-description-fill.json",
+          "blob": "03949e6c47616d913c0a55c77236ca24bb48b89a",
+          "mode": "100644",
+          "bytes": 14310,
+          "sha256": "9e06c3ca2eeffb53c5d621d73dca778a8e6d49881d0cd4520ba98324a635e9d3"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-presentation-before-title-word-delete.json",
+          "blob": "5114e662859a25924df3e4903b17565920eaa063",
+          "mode": "100644",
+          "bytes": 28508,
+          "sha256": "45c66475e4dc85b1fdb793bfeeb1d20f1986ec28b1f64ab1a33dcb5fb29134a3"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-presentation-cancelled.json",
+          "blob": "3927a1c37fe169029df77a01dfe4e06dce910b23",
+          "mode": "100644",
+          "bytes": 13409,
+          "sha256": "8adb65d7dac3dd4720b930cee3913e6fb4ae2909729d16f45d40e0f2b6867818"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-presentation-initial-open.json",
+          "blob": "1453467a011fa262aff7472d2af9f5b45b0b0938",
+          "mode": "100644",
+          "bytes": 12228,
+          "sha256": "19aa1f23c0993f226511cb693cadf37de131c9a6f73e8025cd1ab58e40d5cfe5"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-presentation-reopened-before-title-edit.json",
+          "blob": "0edaf64b81f7c2e87709436b5de4dbacceca75df",
+          "mode": "100644",
+          "bytes": 24388,
+          "sha256": "e65226ffb9405a27f5f63dbb3a5169cd03bb5f7da262c8241de0eed3c691c1ce"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-spreadsheet-after-description-fill.json",
+          "blob": "9c807ab8d27db0a01ee7831a6a5834f09c97f8ad",
+          "mode": "100644",
+          "bytes": 39342,
+          "sha256": "287156fc784d80858feb43ecad7e61f64e78d9ca37b95ad18608322bf9e6b7b4"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-spreadsheet-after-initial-description-fill.json",
+          "blob": "d17fbbbd8efefc6bf91ae266f90629780040056e",
+          "mode": "100644",
+          "bytes": 18575,
+          "sha256": "511357729c5f7d9fc2bbe351f8786662e6713eb309c4dcc036b2859f3017a190"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-spreadsheet-after-title-word-delete.json",
+          "blob": "f43664d811cb58db81d87926dfd5b59cffbb1b80",
+          "mode": "100644",
+          "bytes": 34591,
+          "sha256": "e9653364509568e6d77b3c2e2a63558678dbca19c1eb3095222a442851e98936"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-spreadsheet-before-description-fill.json",
+          "blob": "50d578450f0a7a296a71beabf1d9fcbfc91ee679",
+          "mode": "100644",
+          "bytes": 34591,
+          "sha256": "3cb22509a200f7d104efea5d8b2ce8d13e82863746a7040cc16c02661c80736b"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-spreadsheet-before-initial-description-fill.json",
+          "blob": "3d4086ccc7f625a190026cb9f8977e53e90e8597",
+          "mode": "100644",
+          "bytes": 14281,
+          "sha256": "22114b00d82934e8901a558793a726cbd8a8d9f4fad13196194bc852da2801a9"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-spreadsheet-before-title-word-delete.json",
+          "blob": "d2657a4305438f68397dc367054a1a74c88dda93",
+          "mode": "100644",
+          "bytes": 28421,
+          "sha256": "0883faa4999d6afa0bd2921daeb8e0c543adbd27b6da3b42e41d3fcabc364221"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-spreadsheet-cancelled.json",
+          "blob": "c79c306e837f8fefcd2f9ccfda82bc95b5d53a73",
+          "mode": "100644",
+          "bytes": 13340,
+          "sha256": "017a4680e14736fcab56db7812d8f8251dc3fee354ab3341e6998bd016a4378f"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-spreadsheet-initial-open.json",
+          "blob": "4011863b1c2760c612ae94df2e16c717c14aaa0f",
+          "mode": "100644",
+          "bytes": 12225,
+          "sha256": "7dd371551bb05cd2a5ab9221648f25bb5e67c09273249da14f9fa6fb68aa848d"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-spreadsheet-reopened-before-title-edit.json",
+          "blob": "db0e30c692cd0000780a79feec3f606d8cdcf48b",
+          "mode": "100644",
+          "bytes": 24290,
+          "sha256": "e8d2c78e4cfe366c04ccd4db81caa32228e60143ae019954288c6351c44e9ffb"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-writer-after-description-fill.json",
+          "blob": "2d3435142e3562fa03ca946120c6e9b19aa6dc67",
+          "mode": "100644",
+          "bytes": 39434,
+          "sha256": "367154fa7791dcee04b985083dab5eb9c50509936605e62eda7ee7e76a0aa730"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-writer-after-initial-description-fill.json",
+          "blob": "53a4b1740102861035ce8a26318b854bb6f85dc5",
+          "mode": "100644",
+          "bytes": 18620,
+          "sha256": "e29a25de017313e8886dd72fea7a7e0f37a1ef0f3874f3620dd66558b3c28397"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-writer-after-title-word-delete.json",
+          "blob": "cd22b478898e78799c74cb2ca1a205360b4c6c0d",
+          "mode": "100644",
+          "bytes": 34683,
+          "sha256": "511a71e606162d6b096ebfbee16ee147e4dc23db24486a0f52aaf1099a2726fc"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-writer-before-description-fill.json",
+          "blob": "97dc3bdb157a8cee97ad3d8dc43f6e02223da433",
+          "mode": "100644",
+          "bytes": 34683,
+          "sha256": "a80a8e7b208665cd4e339ed03f9dcdd4be23bba236709d4c7e51cd24fa91cf10"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-writer-before-initial-description-fill.json",
+          "blob": "3d2df0d727aaafb4bbd2d238e442d8a43c0fb0d7",
+          "mode": "100644",
+          "bytes": 14300,
+          "sha256": "f2c9bfbaebab4db0e669a8c2d0804f4a518bc60052c4e055dbea5868b1afde0c"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-writer-before-title-word-delete.json",
+          "blob": "ed1af616decbc76c1b5af605bc1542fc31c8021f",
+          "mode": "100644",
+          "bytes": 28501,
+          "sha256": "8d08c8c71a4787435862d132f1eb1db666a6eb3f3a96d69985d45020c477840a"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-writer-cancelled.json",
+          "blob": "fe6968303f18409737202812b05452bea7908059",
+          "mode": "100644",
+          "bytes": 13399,
+          "sha256": "b4ccaadd3ad3225b213dc1246ff89bf2adafd1830b99f2bd978fa36ce0803ba0"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-writer-initial-open.json",
+          "blob": "3e51ca8cab3e926d4140bd25b0d422ea832ae24f",
+          "mode": "100644",
+          "bytes": 12229,
+          "sha256": "b289936ff171feae67c6e1762d6c1bde71f2e68281c7055bf077530f94f094de"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/checkpoint-writer-reopened-before-title-edit.json",
+          "blob": "3eced74627577a6453bca2c237eb6378269a2259",
+          "mode": "100644",
+          "bytes": 24370,
+          "sha256": "53bb4484a4a70f1a0646d177d2696b8c0f55a211f391da2a66fd859329ac417b"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-browser-86f2c9800377/report.json",
+          "blob": "52e835df55bf049899bb4aa1e9da201c1f89e265",
+          "mode": "100644",
+          "bytes": 23419,
+          "sha256": "e3f9d954c363888c73e8fb49c7e137dad119437678b42d3a9833645f239cc500"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-owned-process-check.json",
+          "blob": "d4d9196171e38503557eec9ff9b45646dc433d51",
+          "mode": "100644",
+          "bytes": 198,
+          "sha256": "39135ef9ebc1eaeeb88ebdcb4a16b0c22ef743a4c66fb6079db52f59b39ae5ae"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/email.stderr",
+          "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "mode": "100644",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/email.stdout",
+          "blob": "ffa2c22f8f0cee61a9f23f77e6b2995b9ff15e48",
+          "mode": "100644",
+          "bytes": 499,
+          "sha256": "b7583824d340bce1e54116926ffa576a6690ab0f572969b54c8f503dd5876c28"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/email.variant.json",
+          "blob": "b023c40dda215e729df82a74a9b6d94d544d9aa8",
+          "mode": "100644",
+          "bytes": 5940,
+          "sha256": "fbd0afd35de64e2ebf9daba2956ee86e15321710d82b731173dba3078e7e8566"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/notition.stderr",
+          "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "mode": "100644",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/notition.stdout",
+          "blob": "7b55819574af8af83c7c328da4feb92228a6d9d3",
+          "mode": "100644",
+          "bytes": 508,
+          "sha256": "993169bb27a5473f0165c54f5d91fd60c57e27d31cdbba371b52afa98ebe5e3c"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/notition.variant.json",
+          "blob": "1a979f8a099d0fae914b9cd6b3ef06ffaa84364c",
+          "mode": "100644",
+          "bytes": 5955,
+          "sha256": "8fe3a9c2b848a6aec9ba6a6a73e12a782502135ef40c8f4ce8cbaaeacd4e6938"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/presentation.stderr",
+          "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "mode": "100644",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/presentation.stdout",
+          "blob": "a82e1bcc8186fd37022866731a3687db3b3afe23",
+          "mode": "100644",
+          "bytes": 520,
+          "sha256": "fa712a9170b9c674ac4a1e6a93e10f0b209148587af84ac41f31d14bdc382630"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/presentation.variant.json",
+          "blob": "7a4ae025c54fad8f9412a9f433bc89100baa9b3e",
+          "mode": "100644",
+          "bytes": 5975,
+          "sha256": "99a7235cd3aec6ca701f8db117c03332d0b2f48bcc8ac3bea5be4f8c5b577097"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/spreadsheet.stderr",
+          "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "mode": "100644",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/spreadsheet.stdout",
+          "blob": "f25506ffdbe33ba4309361cb135a957395a48adc",
+          "mode": "100644",
+          "bytes": 517,
+          "sha256": "87f57d2fd974e1bbe6a13d260574a2c1999c65be1e18d0ff42e0421a5e0a21e7"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/spreadsheet.variant.json",
+          "blob": "1735f2bcff575ae695285eb8f2be4df86c3e344e",
+          "mode": "100644",
+          "bytes": 5970,
+          "sha256": "850313418c7096d89d9b392d24771e34b8a42c1b1b391ede2fcd85a3c3ae23a5"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/summary.json",
+          "blob": "3efd71680647ca332bc367877f79a1a366569297",
+          "mode": "100644",
+          "bytes": 7225,
+          "sha256": "be520c72cac028f809e1170b0f6495f18a16a930cf6f7f133823da26e07ded90"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/writer.stderr",
+          "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "mode": "100644",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/writer.stdout",
+          "blob": "b41cb45fed66a0c21b07ffa7c5937049eae91044",
+          "mode": "100644",
+          "bytes": 502,
+          "sha256": "202873100b13abb20aa21de5cbff0e68011d417e4170f577ac75362a04dcb924"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-producer-86f2c9800377/writer.variant.json",
+          "blob": "e7b45deb833c92997dbf27438c1b23e97719a033",
+          "mode": "100644",
+          "bytes": 5945,
+          "sha256": "979a223d4a4a1756e7a8bb437e69678a661908b1540cda4b6ee4942b9f05d8bf"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-supervisor-86f2c9800377/allocation.json",
+          "blob": "b338c39afaba2086dbc95d946bedac045b6ae989",
+          "mode": "100644",
+          "bytes": 225,
+          "sha256": "f3b55a071820d87b24173cf89e41d3a208522a50b011e6a1f71b5024d0526b6a"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-supervisor-86f2c9800377/consume-five.controller.json",
+          "blob": "c906fec466f08560c47993fc20ef26ab2032e313",
+          "mode": "100644",
+          "bytes": 902,
+          "sha256": "376173108bacb8ec92475a7ad8bf69f013adbe7aa710a619250038bcb34b2144"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-supervisor-86f2c9800377/consume-five.supervisor.json",
+          "blob": "bbf75b473436c38f16f51988a1a77270cc0a1bb6",
+          "mode": "100644",
+          "bytes": 856,
+          "sha256": "5d0b09483ec19d81f11f3e672f3cb7a38360c1f5c152ac63512975664aa0d72b"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-supervisor-86f2c9800377/consume-five.supervisor.json.stderr",
+          "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "mode": "100644",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-supervisor-86f2c9800377/consume-five.supervisor.json.stdout",
+          "blob": "e4c6fd3ba69b444f27f2358231dbe692c4e69b7d",
+          "mode": "100644",
+          "bytes": 324,
+          "sha256": "06149842ff824e988b2765fcfabf271ce48ea7160d2f73ab618f9d0f77356c30"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-supervisor-86f2c9800377/produce-five.controller.json",
+          "blob": "6d71266617fe064603b0e57b02cc9c950dae83c4",
+          "mode": "100644",
+          "bytes": 902,
+          "sha256": "a27b6faa8518fd440a1959bea9e4a1cdd38bcbd1ac1fabf380491063fd700cdc"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-supervisor-86f2c9800377/produce-five.supervisor.json",
+          "blob": "05498134758cf17ad98ed3db2c2781ec2204d01d",
+          "mode": "100644",
+          "bytes": 856,
+          "sha256": "a93e5c1544fb9a0bb281c9ef7a7f3a25bc433f91ceb1d86c85c3724ec41aa8fb"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-supervisor-86f2c9800377/produce-five.supervisor.json.stderr",
+          "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "mode": "100644",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-five-supervisor-86f2c9800377/produce-five.supervisor.json.stdout",
+          "blob": "9a15f4992dc0fcd11be5cce6eff74c15b03c8d40",
+          "mode": "100644",
+          "bytes": 6258,
+          "sha256": "07325fddc9d093bc378a3bd2f96a189484a179c3e2d252d05e035b7536066971"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-notition-86f2c9800377.build.json",
+          "blob": "17fdd22215e435450c0fec01f93314a5291b3294",
+          "mode": "100644",
+          "bytes": 85662,
+          "sha256": "fad3c0625b611ef7b48746e32369481ed1bf0219c2767de38ead6db0f5f0c480"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-presentation-86f2c9800377.build.json",
+          "blob": "27cc40505300ac9206b3bc495f67dc4995142422",
+          "mode": "100644",
+          "bytes": 85666,
+          "sha256": "ddb5c1c5ef70ebed3cd230244e69a8e8bcd302a2e6097d0fdfae73e883836298"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-spreadsheet-86f2c9800377.build.json",
+          "blob": "1878c2e17dc84212bfb39b57887e48a6762150cd",
+          "mode": "100644",
+          "bytes": 85665,
+          "sha256": "42a36c9d0c1f9d97720306eb6afbb5f1bb08891f2b503ba500a8359683660ea5"
+        },
+        {
+          "path": "docs/tests/hosted-c2-five-execution-20261130/retained/hosted-c2-writer-86f2c9800377.build.json",
+          "blob": "02f6f0b1c994ebc83b8e646d85d4e2256c1aca26",
+          "mode": "100644",
+          "bytes": 85660,
+          "sha256": "03e7876dae030158aa3e3b614591441f39842e02863007433fa44f1310fa4382"
+        }
+      ]
+    },
+    {
+      "label": "database-production",
+      "source": "d4820d4537159e482e458618e0c8bf6b34d4209e",
+      "directory": "docs/tests/integration-hosted-db-c2-20261130",
+      "fileCount": 45,
+      "bytes": 385590,
+      "files": [
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/.gitattributes",
+          "blob": "bccb4c91e7c1adde8e9d39e9f5503c6f02b0fc10",
+          "mode": "100644",
+          "bytes": 75,
+          "sha256": "83045cea592239e2a3dc840ec8d249649d5d820d5e67d0400261621cca330b1d"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/README.md",
+          "blob": "2aa52c9e4d5ced652125c1a73a13bf29d80ccd31",
+          "mode": "100644",
+          "bytes": 2369,
+          "sha256": "86ed278ad3eda3a2575f35ea5dcfb2ca2954d6513e03b018bab0d84bd3718168"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/proof.json",
+          "blob": "13c714b86648d191b0a4477d3c2936cf8aa1044c",
+          "mode": "100644",
+          "bytes": 14551,
+          "sha256": "7ec81bbd1db2e5ee2c22941008802114e2196f8300ea8a72c1c0228534267235"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-active-allocation.json",
+          "blob": "c0a4e88c7f73a0e31b692616a1803fb3e14104d7",
+          "mode": "100644",
+          "bytes": 1059,
+          "sha256": "19f544cb550bd19bdd1060df923b6deefb10fa44d5735df78413829c271d0f48"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-active-browser.json",
+          "blob": "56610404066db4c9a39a4dd8ea06f73d765be82a",
+          "mode": "100644",
+          "bytes": 740,
+          "sha256": "0854536536477ad6ba307a24029098a2057c40ead4c36017427eef461e04f3bf"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-allocation-cc079f472c57/allocation.json",
+          "blob": "b00143d479759ff445c2b97fc56f74fcaf411f36",
+          "mode": "100644",
+          "bytes": 967,
+          "sha256": "bbcf916bb7a28a420aa80522b4aad495aacca25d9f1330a741abcdf04cd933ca"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-allocation-cc079f472c57/browser-request.json",
+          "blob": "a4eb3cebc7354057df21d321449050fd7778051e",
+          "mode": "100644",
+          "bytes": 3843,
+          "sha256": "af15e86965b1bb9fffd40dfb8cc357cf92702c694ad69b76497d87ccfb973d3f"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-allocation-cc079f472c57/browser-request.pending.json",
+          "blob": "7f5c2f16f37f1751865226a1eaec16af826aaa5b",
+          "mode": "100644",
+          "bytes": 3730,
+          "sha256": "a2c1742db40ab3d1c5f85040502502f5973b9f8f9a9baae8d67c913b46b227d0"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-allocation-cc079f472c57/build-request.json",
+          "blob": "2814e87d25f62bb9bfd456023cfc98979139ff1a",
+          "mode": "100644",
+          "bytes": 2401,
+          "sha256": "c70d22e7bd4a4caaee88d48b5a28062e57fec6f9b38923a7284aaeecc85afd99"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-allocation-cc079f472c57/qa/contracts.mjs",
+          "blob": "494cdf99b7d968c71246e14ee3630510881829b0",
+          "mode": "100644",
+          "bytes": 206,
+          "sha256": "09ca481cea3ed1951cb07fd8110a4e8efe30d70182d55dee043f677964140a3c"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-allocation-cc079f472c57/qa/db-contract.mjs",
+          "blob": "95583ce483f1c14ae1eca2a6deaacae57b73bb81",
+          "mode": "100644",
+          "bytes": 6954,
+          "sha256": "a324cd5a75544b0eda79e468241d9591e24fbb3c3eff711ed20241bd5a7054c3"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-allocation-cc079f472c57/qa/diagnostics.mjs",
+          "blob": "7eb2cdabc0fa096647d34c5c0672495e4cf01df2",
+          "mode": "100644",
+          "bytes": 5135,
+          "sha256": "133a5220abc15ae3e11f4f3dd55a278cc4b222d6fcc08c5cf53266e381d4f08e"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-allocation-cc079f472c57/qa/office-contracts.mjs",
+          "blob": "7f96c8cc5681beccba6e68d8b38c12a91d6f0de5",
+          "mode": "100644",
+          "bytes": 6084,
+          "sha256": "eda83be47a712d81bb6d26ff7b83ad7db04ce63b24547ff6a0d85587ea013f92"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-allocation-cc079f472c57/qa/producer.mjs",
+          "blob": "a325987f43064882122df203d7983da0f8c2d11f",
+          "mode": "100644",
+          "bytes": 4175,
+          "sha256": "f06990e4f62b7503b276924c20d38831f129c88d22eca0e09554fdd5e4f63950"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-allocation-cc079f472c57/qa/run-database.mjs",
+          "blob": "8d34cfc16a3c8a0e975af1fba643ccc65e6289e9",
+          "mode": "100644",
+          "bytes": 17390,
+          "sha256": "68cb0d0314ff3f6dd8afc248397ea389aba19e33e897e22ec603498efd602caf"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-allocation-cc079f472c57/qa/supervisor.mjs",
+          "blob": "24c4d59c83b9e69cd43e5c406b1cfeed3571f64e",
+          "mode": "100644",
+          "bytes": 6830,
+          "sha256": "a23dc4f9f29cb6ef6d540e67ccfd5cfb4b283b53d804caf54cee6d07585d849d"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-browser-cc079f472c57/checkpoint-after-description-fill.json",
+          "blob": "4fb2b330db760c37ceeaf9b3349da11cab898085",
+          "mode": "100644",
+          "bytes": 39320,
+          "sha256": "bf374be89aeec4d9a2ef02e238b7fcc33d497e23e304f52641bdfa0a713985dd"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-browser-cc079f472c57/checkpoint-after-initial-description-fill.json",
+          "blob": "86f3838a921bb84cf7db9a685b7691ffc0af5650",
+          "mode": "100644",
+          "bytes": 18548,
+          "sha256": "9aca906eb3a6531550107286dc7f75627ae6ec341887818c2b7e24f79f60abf3"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-browser-cc079f472c57/checkpoint-after-title-word-delete.json",
+          "blob": "ef77635c622a362c4d7ae03e5750e4653673547c",
+          "mode": "100644",
+          "bytes": 34581,
+          "sha256": "e16629474a89533883f0b9fd5ba730ffd64a5c8e7f9e3249ec0411303cce957b"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-browser-cc079f472c57/checkpoint-before-description-fill.json",
+          "blob": "6aa13824643663b323c79d3b2f2ff14112034a75",
+          "mode": "100644",
+          "bytes": 34581,
+          "sha256": "97c04bfee075bb539189cc9173e85cc41aeb7b153e241912a0a0441d8188c29b"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-browser-cc079f472c57/checkpoint-before-initial-description-fill.json",
+          "blob": "fe24a85d9c1792a7f6749a6f3242f17ba0eef563",
+          "mode": "100644",
+          "bytes": 14239,
+          "sha256": "d66a046eaacdaa10574385957709c5a8f2abf20717ebdd2bc057bd88ceab9c44"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-browser-cc079f472c57/checkpoint-before-title-word-delete.json",
+          "blob": "f77980a36fb76d1c56a4a29b403608f8670c43c2",
+          "mode": "100644",
+          "bytes": 28399,
+          "sha256": "fef8095feacdc5454c0d641e4b789122f617222bdf05d0ebab791ca89da1f91f"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-browser-cc079f472c57/checkpoint-cancelled.json",
+          "blob": "7fd10269c1c62b41b185e1fb29a4430cdcdbdaa6",
+          "mode": "100644",
+          "bytes": 13337,
+          "sha256": "8ca1eda9896d319bdd6d50f8e5bb520daae7822cb75284194811f5cc3bfa543c"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-browser-cc079f472c57/checkpoint-initial-open.json",
+          "blob": "7f5015cafd2c07b95e099d0a037920c30cf19013",
+          "mode": "100644",
+          "bytes": 12201,
+          "sha256": "5b5a76bf9b7904f23850c8b62fd5120547acb5a308a7f0c4a5015d0c99ab7b08"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-browser-cc079f472c57/checkpoint-reopened-before-title-edit.json",
+          "blob": "6ea3420bdb87fcfdcf0651c9e422d235344deaf8",
+          "mode": "100644",
+          "bytes": 24260,
+          "sha256": "11dcf3f3a1cd56fea145fce671bce784c04a839e11380f95ba29a82d2fdcba84"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-browser-cc079f472c57/report.json",
+          "blob": "085473d24bf72776db9410f2d2dd7bc8110b7b93",
+          "mode": "100644",
+          "bytes": 5216,
+          "sha256": "3052d6e58cb38ed0b313d8a7762d3b470ae388378d97608e4975e9354b0fa523"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-owned-process-check.json",
+          "blob": "914f6f446720730a9d8e6c08443cae3fefb3e1e5",
+          "mode": "100644",
+          "bytes": 151,
+          "sha256": "96854dcc7298eec57ac75c5b3eb0d5a858f2875ad4d90b3cc66ba2d0441a1566"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-producer-cc079f472c57/database-license-prestep.stderr",
+          "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "mode": "100644",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-producer-cc079f472c57/database-license-prestep.stdout",
+          "blob": "8017e023136987cd5493ff17cb0fd01d6e14e6b5",
+          "mode": "100644",
+          "bytes": 60,
+          "sha256": "388f1e0c86e842c1f517d087fd89d7f0ed57a12e04be578cddba430b547c5247"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-producer-cc079f472c57/database-vite-default-root.stderr",
+          "blob": "06fc0a5ce32e0585355bb5803b5784f4a61bf8ea",
+          "mode": "100644",
+          "bytes": 332,
+          "sha256": "ccb6bf354a0674eeb1e49df9a880a000b75240079fdb849282bb899d81eeb58c"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-producer-cc079f472c57/database-vite-default-root.stdout",
+          "blob": "8d366b67ec4a118327b657e4958fda4569a7e83c",
+          "mode": "100644",
+          "bytes": 32158,
+          "sha256": "8fb54acb938acc55f487313300ca65d906ddd1de90c1a39da3392d326d918850"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-producer-cc079f472c57/receipt.json",
+          "blob": "51febf69111050be19cdbaa963f7c47c914c785f",
+          "mode": "100644",
+          "bytes": 47364,
+          "sha256": "552df253140b1f245b63ded8367713c743fdce16cc23a86ae0fcdf10d8384af7"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-producer-cc079f472c57/typescript-noemit.stderr",
+          "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "mode": "100644",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-producer-cc079f472c57/typescript-noemit.stdout",
+          "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "mode": "100644",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-producer-cc079f472c57/unmodified-database-checker.stderr",
+          "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "mode": "100644",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-producer-cc079f472c57/unmodified-database-checker.stdout",
+          "blob": "62492d09de72fbc36c5f3833ef4c2b9bc9ae5218",
+          "mode": "100644",
+          "bytes": 155,
+          "sha256": "9a674e391333d96302fedc17314d21804e4e713dcd4a659bab952748402c564e"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-supervisor-cc079f472c57/allocation.json",
+          "blob": "495db7c87c4eb84eb98379e4be8fc085213e064e",
+          "mode": "100644",
+          "bytes": 196,
+          "sha256": "ae1891d8eb7466e7267628ed77bb26e36ce40bd24e11f515ddf1beac56d375a7"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-supervisor-cc079f472c57/browser.controller.json",
+          "blob": "fefc9c305e36c972063c536aba5943c9f08cb7c2",
+          "mode": "100644",
+          "bytes": 868,
+          "sha256": "ce65b89d74ff721c45cb27c77e53c2abd26923508c38dc143e67238680adaba7"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-supervisor-cc079f472c57/browser.supervisor.json",
+          "blob": "b96fcd782edb57d20c3a3b3a8b91c84d4afc7a6b",
+          "mode": "100644",
+          "bytes": 822,
+          "sha256": "81c019a407ebbc3043e1296cdad6de56dc9ccdc6f7a327f4c72cb5c30385ba00"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-supervisor-cc079f472c57/browser.supervisor.json.stderr",
+          "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "mode": "100644",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-supervisor-cc079f472c57/browser.supervisor.json.stdout",
+          "blob": "561d3d1d84587e6bd2b5e25f9544f175af23c1df",
+          "mode": "100644",
+          "bytes": 316,
+          "sha256": "9433e3ee4d63a66c290b02d5e65ec297cfad7fb4ab5b5c2ad5ae5c6105ce2ddd"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-supervisor-cc079f472c57/build.controller.json",
+          "blob": "9e2d6c8826002c935b3d83c1b058220491a71b3d",
+          "mode": "100644",
+          "bytes": 866,
+          "sha256": "822e4b1cc0e230eb3938a285b77d1d7249e4b417969c1fdbdf5eb29c31bc0525"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-supervisor-cc079f472c57/build.supervisor.json",
+          "blob": "b8303b177ac6639dee4b616690ccdb31dbee684f",
+          "mode": "100644",
+          "bytes": 820,
+          "sha256": "12cabe9b2378c2af33fe1c3d09201aca5377f5c35c16fdf47bf18eefc6b32a98"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-supervisor-cc079f472c57/build.supervisor.json.stderr",
+          "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "mode": "100644",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "docs/tests/integration-hosted-db-c2-20261130/retained/database-c2-supervisor-cc079f472c57/build.supervisor.json.stdout",
+          "blob": "97892502de1ac3ce3cc2eefcad6042e196714630",
+          "mode": "100644",
+          "bytes": 291,
+          "sha256": "5e8fc425b93a9daa99b542bccadcbd1cdd927e37e40b63047d5011ed4d4114a8"
+        }
+      ]
+    },
+    {
+      "label": "historical-saveas-diagnosis",
+      "source": "8cfed86308f0a49c2d000a7b605d6cedd0e74355",
+      "directory": "docs/tests/windows-saveas-investigation-20261130",
+      "fileCount": 11,
+      "bytes": 344797,
+      "files": [
+        {
+          "path": "docs/tests/windows-saveas-investigation-20261130/README.md",
+          "blob": "60caab3ce51b5a9d45949d7fb2964f467eb766ee",
+          "mode": "100644",
+          "bytes": 2402,
+          "sha256": "136e90e140ff50e3f74187e34099e1c4b1d015e81aabccdcc3b602ecd8abca85"
+        },
+        {
+          "path": "docs/tests/windows-saveas-investigation-20261130/evidence/.gitattributes",
+          "blob": "e11c72b55f06e648f9ab243b05b210f5bdc3a420",
+          "mode": "100644",
+          "bytes": 72,
+          "sha256": "308a40fa1d89ae5ea4390b4c9b46a0108b09f171f07898f25d451fa0c69c4e9f"
+        },
+        {
+          "path": "docs/tests/windows-saveas-investigation-20261130/evidence/Issue388 native.docx",
+          "blob": "4ef1880f577d356d0bae53d131cab391591f6dee",
+          "mode": "100644",
+          "bytes": 37054,
+          "sha256": "a53f51d8901e8c11e39d1a9e93f54f3bb3310c78f032364d3a82ffd053cdfa35"
+        },
+        {
+          "path": "docs/tests/windows-saveas-investigation-20261130/evidence/artifact.json",
+          "blob": "c162e86967eebd732d317c84d04718093602e8eb",
+          "mode": "100644",
+          "bytes": 884,
+          "sha256": "a68e5256ac9f8986c8283e268444c4ccfe30e5a52c9c44f2ea1140f0ca406ab1"
+        },
+        {
+          "path": "docs/tests/windows-saveas-investigation-20261130/evidence/canonical-package-report.json",
+          "blob": "a783f579a6b86dc1971bbf13d30906909127a359",
+          "mode": "100644",
+          "bytes": 594,
+          "sha256": "bfdc425b78d6da220d52e55e7d666657f87ea20b42084cd3afa80b8170561c6c"
+        },
+        {
+          "path": "docs/tests/windows-saveas-investigation-20261130/evidence/original-proof.zip",
+          "blob": "228e4b95449db1ca655b61546a283c64bb0cea8a",
+          "mode": "100644",
+          "bytes": 85848,
+          "sha256": "72bfaf9b9f9afcf82f10a96b3147ce3fa83c38fb75d7a70f0a513adf4b3f1df6"
+        },
+        {
+          "path": "docs/tests/windows-saveas-investigation-20261130/evidence/policy-state.json",
+          "blob": "ad0451e99db309900048a625a25802999ca3fc74",
+          "mode": "100644",
+          "bytes": 65,
+          "sha256": "c437cee3bae7e748eb79231052358e3075ee4639b74059edaec7dfd2bf8278a7"
+        },
+        {
+          "path": "docs/tests/windows-saveas-investigation-20261130/evidence/report.json",
+          "blob": "fd4a04c12eb2c705d93634f7b6eb4e5e131de3a5",
+          "mode": "100644",
+          "bytes": 168147,
+          "sha256": "daa25d281fb3e38bef7e9ac34a1e0a29b4d1c0a97345b1e7bd893bba47c05edb"
+        },
+        {
+          "path": "docs/tests/windows-saveas-investigation-20261130/evidence/source-fixture.docx",
+          "blob": "0354fe785c945e7171f919fa039c765d70841fdf",
+          "mode": "100644",
+          "bytes": 37040,
+          "sha256": "b177a8efd83ce0c764b5165f6ffd22b562a590516a139690109663545dfc67cf"
+        },
+        {
+          "path": "docs/tests/windows-saveas-investigation-20261130/plan.json",
+          "blob": "fb167b08c73a06760e070936e6b0e8ee88cb9ab9",
+          "mode": "100644",
+          "bytes": 2194,
+          "sha256": "2306005f57050254dda0532add7ed5ecc586fedd06ce2a501d1f315b9e4a658b"
+        },
+        {
+          "path": "docs/tests/windows-saveas-investigation-20261130/review.json",
+          "blob": "ef32114d91358b89c4c9f62a56c8a0c705acb47c",
+          "mode": "100644",
+          "bytes": 10497,
+          "sha256": "1c59e9f34dc7ad939184f85c2d8da1d46e3640defeed1152ce646dd0c84004e4"
+        }
+      ]
+    },
+    {
+      "label": "historical-388-native",
+      "source": "9030efb634b836d25d907781a57dc02cd2031f50",
+      "directory": "docs/tests/windows-writer-388-native-20261130",
+      "fileCount": 21,
+      "bytes": 783742,
+      "files": [
+        {
+          "path": "docs/tests/windows-writer-388-native-20261130/README.md",
+          "blob": "40a8b4d8aea1cb7b60df7823c88e852ac6e2611d",
+          "mode": "100644",
+          "bytes": 2356,
+          "sha256": "0011a179f7db3362944e442feba6611383536385aacfd723ce0899ab76eff1ac"
+        },
+        {
+          "path": "docs/tests/windows-writer-388-native-20261130/final-evidence/.gitattributes",
+          "blob": "e11c72b55f06e648f9ab243b05b210f5bdc3a420",
+          "mode": "100644",
+          "bytes": 72,
+          "sha256": "308a40fa1d89ae5ea4390b4c9b46a0108b09f171f07898f25d451fa0c69c4e9f"
+        },
+        {
+          "path": "docs/tests/windows-writer-388-native-20261130/final-evidence/Issue388 native.docx",
+          "blob": "02c3b50711a9a8dcc9dc8b02a53666a5a72f941b",
+          "mode": "100644",
+          "bytes": 37057,
+          "sha256": "e50bc6bae6187c3e9a63ce944c12600d032bf339396ba5b578b71c161a4217af"
+        },
+        {
+          "path": "docs/tests/windows-writer-388-native-20261130/final-evidence/artifact.json",
+          "blob": "f4a1b68b638952f11b357e63a42ad1e0ce621db8",
+          "mode": "100644",
+          "bytes": 879,
+          "sha256": "ab01da1646f97b080b76d2b97c2242d0a7ccd1c506059939ebf35c135630b514"
+        },
+        {
+          "path": "docs/tests/windows-writer-388-native-20261130/final-evidence/canonical-package-report.json",
+          "blob": "a783f579a6b86dc1971bbf13d30906909127a359",
+          "mode": "100644",
+          "bytes": 594,
+          "sha256": "bfdc425b78d6da220d52e55e7d666657f87ea20b42084cd3afa80b8170561c6c"
+        },
+        {
+          "path": "docs/tests/windows-writer-388-native-20261130/final-evidence/issue388-reopened.png",
+          "blob": "ea2ff0f90ff7db44c1dcef9af9c7deced9a368aa",
+          "mode": "100644",
+          "bytes": 62313,
+          "sha256": "f095ec58169d6c86ee1972420318e08267f976a90c9f39f1f42676a2340fce28"
+        },
+        {
+          "path": "docs/tests/windows-writer-388-native-20261130/final-evidence/issue388-saved.png",
+          "blob": "e1061da8fcc96533b97ee12ca09446ae3188d504",
+          "mode": "100644",
+          "bytes": 63939,
+          "sha256": "5028523eaaf393095446586c3f41a3336baa63053c7710f85f4e56bf13f84e0f"
+        },
+        {
+          "path": "docs/tests/windows-writer-388-native-20261130/final-evidence/original-proof.zip",
+          "blob": "ab07a0a6dacf4d10fc9c71c5811fa4039d90efd6",
+          "mode": "100644",
+          "bytes": 164738,
+          "sha256": "24b9ffa3c5f2daeb202cd9716a7e5b3dc5cf90bbf8b89d73e151274f9720b55b"
+        },
+        {
+          "path": "docs/tests/windows-writer-388-native-20261130/final-evidence/policy-state.json",
+          "blob": "e653ddde3e85c2b5ce560f494828d829d8bc914c",
+          "mode": "100644",
+          "bytes": 65,
+          "sha256": "8d6bf0cb646059cd5ce7a5733998df9b0dbf8a51d1ee5a66d3a1aa7ff5548535"
+        },
+        {
+          "path": "docs/tests/windows-writer-388-native-20261130/final-evidence/report.json",
+          "blob": "5af5d916e2c24c02c4e4c23a453a8ff0881412a7",
+          "mode": "100644",
+          "bytes": 48225,
+          "sha256": "e470ec787639b0bbbf9060dbd08ecac0391ae80e27d9131ad6d9199fac27b3fb"
+        },
+        {
+          "path": "docs/tests/windows-writer-388-native-20261130/final-review.json",
+          "blob": "a2aafacca5c731cc085927a60d58d41ccdfe463d",
+          "mode": "100644",
+          "bytes": 5802,
+          "sha256": "67af14ed0fa79dc72e3f4590a16c850fe6b3ebd44af2783faebdd6d71a42fe86"
+        },
+        {
+          "path": "docs/tests/windows-writer-388-native-20261130/initial-evidence/.gitattributes",
+          "blob": "e11c72b55f06e648f9ab243b05b210f5bdc3a420",
+          "mode": "100644",
+          "bytes": 72,
+          "sha256": "308a40fa1d89ae5ea4390b4c9b46a0108b09f171f07898f25d451fa0c69c4e9f"
+        },
+        {
+          "path": "docs/tests/windows-writer-388-native-20261130/initial-evidence/Issue388 native.docx",
+          "blob": "b42c1bf4e084c5326f6a9b92190faa2217651b75",
+          "mode": "100644",
+          "bytes": 37059,
+          "sha256": "df91edfd28ea8cb5e98737f5e56aab4c674ae8f717b2f6d4e0ec51b43b7f25d5"
+        },
+        {
+          "path": "docs/tests/windows-writer-388-native-20261130/initial-evidence/artifact.json",
+          "blob": "9749b998641c7c74335309281dbf30bfc8e99e29",
+          "mode": "100644",
+          "bytes": 897,
+          "sha256": "d37497dd62ba36f1762808c4963f5fbc1f153e902aecd2d29fd484fca1bf0ffe"
+        },
+        {
+          "path": "docs/tests/windows-writer-388-native-20261130/initial-evidence/canonical-package-report.json",
+          "blob": "a783f579a6b86dc1971bbf13d30906909127a359",
+          "mode": "100644",
+          "bytes": 594,
+          "sha256": "bfdc425b78d6da220d52e55e7d666657f87ea20b42084cd3afa80b8170561c6c"
+        },
+        {
+          "path": "docs/tests/windows-writer-388-native-20261130/initial-evidence/failure.png",
+          "blob": "6691a207a9b5fe5f7f318ce5178025765ceb2541",
+          "mode": "100644",
+          "bytes": 142906,
+          "sha256": "fbf85982604eb44ab1946dcd02d189c42e59270feaecd3ad7720ccec9b8bf282"
+        },
+        {
+          "path": "docs/tests/windows-writer-388-native-20261130/initial-evidence/original-proof.zip",
+          "blob": "c6f18bf968616f758c5a229225acbbd406232861",
+          "mode": "100644",
+          "bytes": 183234,
+          "sha256": "b6e89ba8ae32a09226bd858fffcd7d41619c42050f0554704b4b487674df2449"
+        },
+        {
+          "path": "docs/tests/windows-writer-388-native-20261130/initial-evidence/policy-state.json",
+          "blob": "9ce9c7e42ea1309a21f6d929031cea00a5dccda7",
+          "mode": "100644",
+          "bytes": 65,
+          "sha256": "16b173c34dde467b56bb5b11f0f401348c25dcf055e31d3ad8a10ad11ced438a"
+        },
+        {
+          "path": "docs/tests/windows-writer-388-native-20261130/initial-evidence/report.json",
+          "blob": "1dfb449e64c255e5d1a3ea7eed9e307abea808ad",
+          "mode": "100644",
+          "bytes": 27125,
+          "sha256": "505655f3b667052c917767ccf71a38c9cac4ef77e882d1af14f3f0f1b419c6bd"
+        },
+        {
+          "path": "docs/tests/windows-writer-388-native-20261130/initial-review.json",
+          "blob": "8e4fbda07429b6ccf1f1463d2166bb2dc53245f9",
+          "mode": "100644",
+          "bytes": 4590,
+          "sha256": "87f26baab545014682be297cd527f1bfeb6a821efc2d83eb414b5c81552db064"
+        },
+        {
+          "path": "docs/tests/windows-writer-388-native-20261130/plan.json",
+          "blob": "5cef67cc890b5c32f53e71f1ba14027b7bf38c01",
+          "mode": "100644",
+          "bytes": 1160,
+          "sha256": "86d9eab8901042438c844e2e2e93c7a1594cea3c01faa5c720938a71bbc09cfa"
+        }
+      ]
+    }
+  ]
+}

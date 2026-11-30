@@ -1,0 +1,11 @@
+# #381 — echte afgeleide Windows-importlibrary, begrensde statische PASS
+
+Op exact `4acb864dff4b672a055e4ecac6d3d98a0f6a770d` is één door integratie vrijgegeven lokale recipe uitgevoerd op Windows x64-host MSI. Geen CI/Macslot, GUI of appbediening. Verse queue was leeg. Nonce `381-import-win-20261130-8329ebcce271b981`; issued1796042093 =2026-11-30 12:34:53Z/13:34:53CET, toolstop uiterlijk12:36:53Z, finale12:39:53Z. Werkelijke recipe eindigde12:34:54Z, PID10744/exit0; de gereviewde wrapper propageerde de echte LIB-exit0. Er is geen afzonderlijke native LIB-PID vastgelegd.
+
+Werkelijke library SHA `796c9f700ee420e362c45aa073766a657006f7c68a06f26b05a8e195f67e4fcb`, 78774B. Alle190 shortimports zijn NameType1 met exact oorspronkelijke PE-namen,183code/7DATA en0letterlijke quote-namen. Beide echte linkerindices/membermappings en drie begrensde descriptorobjects zijn door de werkelijke recipe gevalideerd. De volledige exacte tool/debugdisclosure staat in de frozen request en report. Oorspronkelijke DLL1dde…, LIBfde1… en LINKa364… zijn voor/na bytegelijk; de request bleef ongewijzigd. Geen retry of outputnormalisatie.
+
+De kleine ZIP `retained-local-named-import-proof.zip` is 38273B/SHA `f4a7d40fd51d7dbda018e4cef247cb4b3e6037023014f646a6587ac707477766`; alle18members zijn opnieuw bytegelijk vergeleken met eigen oorspronkelijke rawbestanden. Alle echte DEF/LIB/EXP/logs/report/request/queue/start/finishbytes zijn behouden. static-audit.json bevat alle190 werkelijke records en de originele descriptorwaarnemingen. Nativeexit wordt uit de ongewijzigde wrappersemantiek/returncode herleid, niet uit alleen stdout.
+
+**Alleen DERIVED_ARCHIVE_STATIC_CONTRACT_PASS.** Geen consumerlink, werkelijke componentcompiler/ABI, officiële runtime, converter/native/browser/IPC- of Macpass. Oude c32d/344036-FAILs en receipts blijven ongewijzigd. Geen main/pin/publicatie. Root moet de volgende component-/consumerfase afzonderlijk reviewen/toewijzen; de huidige300sallocation geeft die niet vrij. Macrestore blijft afzonderlijk on-gealloceerd.
+
+Eigen recipe/wrapper afgerond; geen GUI/capture/server/watcher gestart of gedeelde processen beëindigd. Rawrestanten staan onder de eigen .local/issue381/allocation-381-import-win-20261130-8329ebcce271b981/ en derived-import-381-import-win-20261130-8329ebcce271b981/; de duurzame ZIP bevat dezelfde bytes.

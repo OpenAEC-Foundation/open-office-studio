@@ -1,0 +1,174 @@
+name: Kantooromgeving controleren en bouwen
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Each platform must package the same recorded candidate commit.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          # De spellingmodule (src/spelling/rust) wordt naar WebAssembly gebouwd.
+          targets: wasm32-unknown-unknown
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Linux-bouwafhankelijkheden
+        if: runner.os == 'Linux'
+        run: |
+          sudo python3 scripts/gebruik-ubuntu-hoofdarchief.py /etc/apt
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf squashfs-tools poppler-utils webkit2gtk-driver xvfb dbus-x11
+      # De conversieruntime staat niet in deze repository: zet de Actions-variabelen
+      # CONVERSIE_APT_PAKKETTEN en CONVERSIE_PROGRAMMA om de echte conversieproeven te draaien.
+      - name: Conversieruntime installeren
+        if: runner.os == 'Linux' && vars.CONVERSIE_APT_PAKKETTEN != ''
+        env:
+          PAKKETTEN: ${{ vars.CONVERSIE_APT_PAKKETTEN }}
+        run: sudo apt-get install -y --no-install-recommends $PAKKETTEN
+      - run: pnpm install --frozen-lockfile
+      - name: Cache van de vastgepinde kantoorruntime
+        uses: actions/cache@v4
+        with:
+          path: .local/kantoorruntime-cache
+          key: kantoorruntime-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('assets/kantoorruntime.json') }}
+          restore-keys: |
+            kantoorruntime-${{ runner.os }}-${{ runner.arch }}-
+            runtime317-assets-${{ runner.os }}-${{ runner.arch }}-
+      # Native resource mappings must exist before Rust checks and packaging.
+      # The preparer validates the pinned archive/receipt hashes on every host.
+      - run: node scripts/voorbereiden-kantoorruntime.mjs
+      # Extra open lettertypen (assets/lettertypen.json): bewaard per manifestversie,
+      # zodat een build zonder netwerk naar GitHub ook werkt.
+      - name: Lettertypencache
+        uses: actions/cache@v4
+        with:
+          path: .local/lettertypen-cache
+          key: lettertypen-${{ hashFiles('assets/lettertypen.json') }}
+      - run: node scripts/haal-lettertypen.mjs
+      # Woordenboeken voor de spellingcontrole (assets/woordenboeken.json).
+      - name: Woordenboekencache
+        uses: actions/cache@v4
+        with:
+          path: .local/woordenboeken-cache
+          key: woordenboeken-${{ hashFiles('assets/woordenboeken.json') }}
+      - run: node scripts/haal-woordenboeken.mjs
+      - run: cargo test --manifest-path src/spelling/rust/Cargo.toml --locked --lib
+      # De spelling-WASM vóór de tests, zodat ook de echte spellingtest draait.
+      - run: node scripts/bouw-spelling-wasm.mjs
+      - run: pnpm versie:check
+      - name: Vastgelegde versleutelde proefbestanden ophalen
+        run: node scripts/corpus-download.mjs docs/tests/versleuteling-manifest.json
+      - run: pnpm test
+      - run: python -m unittest discover -s tests -v
+      - run: node scripts/test-kantoor-engines.mjs
+      - run: pnpm test:opdrachten
+      - name: Experimenteel IFCX-bewaarvoorstel controleren
+        run: node experiments/ifcx-office/proef.mjs
+      - name: Windows-loader voorbereiden
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/voorbereiden-windows.ps1
+      - run: pnpm build
+      - name: Chromium voor offline Writer-opslag
+        if: runner.os == 'Linux'
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Writer werkelijk offline bewerken, opslaan en heropenen
+        if: runner.os == 'Linux'
+        run: node scripts/proef-writer-offline.mjs dist
+      - name: Native document-link path regressions
+        run: cargo test --manifest-path src-tauri/Cargo.toml --locked documentkoppeling --no-default-features
+      - name: Vastgelegde MDB-, ACCDB- en Strict-proefbestanden ophalen
+        if: runner.os == 'Linux'
+        run: node scripts/corpus-download.mjs docs/tests/smoke-manifest.json
+      - name: Gebouwde databaseparser controleren
+        if: runner.os == 'Linux'
+        run: node scripts/test-database-worker.mjs .local/corpus/bestanden/jackcess-b9d004aa5f8287ae413074a933e2c54235f1de29.mdb .local/corpus/bestanden/jackcess-e16c664c03d368bc37fb55265544ba23c201f174.accdb .local/corpus/bestanden/jackcess-6121fc34bed66f15e836e8130cd9489184e7a384.mdb
+      - run: cargo test --manifest-path src-tauri/Cargo.toml --locked
+      - name: ODF, oudere formaten en PDF werkelijk converteren
+        if: runner.os == 'Linux' && vars.CONVERSIE_PROGRAMMA != ''
+        env:
+          OPENAEC_CONVERSIE_PROGRAMMA: ${{ vars.CONVERSIE_PROGRAMMA }}
+          OFFICE_TEST_UIT: ${{ runner.temp }}/formaatcontrole
+          OFFICE_TEST_STRICT: ${{ github.workspace }}/.local/corpus/bestanden/poi-7ed3e45d2b7affb9ddf46ff84b6b5d3d08c414a6.xlsx
+        run: cargo test --manifest-path src-tauri/Cargo.toml --locked voorbeelden_in_odf_oud_en_pdf -- --ignored
+      - name: Geconverteerde inhoud onafhankelijk controleren
+        if: runner.os == 'Linux' && vars.CONVERSIE_PROGRAMMA != ''
+        run: |
+          python -m pip install python-docx==1.2.0 openpyxl==3.1.5 python-pptx==1.0.2
+          python scripts/test-formaatuitvoer.py "${{ runner.temp }}/formaatcontrole"
+          node scripts/corpus-bestand.mjs "${{ runner.temp }}/formaatcontrole/Strict-omgezet.xlsx" xlsx
+      - name: Linux-pakket bouwen
+        if: runner.os == 'Linux'
+        run: pnpm desktop:build --bundles deb,appimage
+      - name: Windows-pakket bouwen
+        if: runner.os == 'Windows'
+        run: pnpm desktop:build --bundles nsis
+      - name: macOS-pakket bouwen
+        if: runner.os == 'macOS'
+        run: pnpm desktop:build --bundles app,dmg
+      - name: Bestandskoppelingen in de gebouwde macOS-app controleren
+        if: runner.os == 'macOS'
+        run: python scripts/controleer-macos-koppelingen.py --rapport .local/pakketcontrole-macOS.json
+      - name: Bestanden native via macOS openen bij starten en in de draaiende app
+        if: runner.os == 'macOS'
+        run: python scripts/proef-macos-openen.py --rapport .local/pakketcontrole-macOS-openen.json
+      - name: Linux-installers werkelijk uitpakken en controleren
+        if: runner.os == 'Linux'
+        run: python scripts/controleer-installers.py --platform linux --rapport .local/pakketcontrole-Linux.json
+      - name: Windows-installer werkelijk uitpakken en controleren
+        if: runner.os == 'Windows'
+        run: python scripts/controleer-installers.py --platform windows --rapport .local/pakketcontrole-Windows.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: open-office-studio-${{ runner.os }}
+          path: |
+            src-tauri/target/release/bundle/**/*.deb
+            src-tauri/target/release/bundle/**/*.AppImage
+            src-tauri/target/release/bundle/**/*.exe
+            src-tauri/target/release/bundle/**/*.dmg
+          if-no-files-found: error
+      - name: Pakketrapport bewaren
+        uses: actions/upload-artifact@v4
+        with:
+          name: pakketcontrole-${{ runner.os }}
+          path: .local/pakketcontrole-*.json
+          include-hidden-files: true
+          if-no-files-found: error
+      # Keep the exact checked packages even when the subsequent native UI gate
+      # fails, so a harness correction can be diagnosed against the same bytes.
+      - name: Native Linux Writer edit, save and full application reopen
+        if: runner.os == 'Linux'
+        env:
+          # #355: tested fallback for this Xvfb/software-graphics runner only.
+          WEBKIT_DISABLE_DMABUF_RENDERER: "1"
+        run: |
+          cargo install tauri-driver --version 2.1.0 --locked
+          package=$(find src-tauri/target/release/bundle/deb -maxdepth 1 -name '*.deb' -print -quit)
+          test -n "$package"
+          dbus-run-session -- xvfb-run -a node scripts/proef-native-linux-basis.mjs "$package"
+      - name: Preserve actual native Linux roundtrip proof
+        if: always() && runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-linux-writer-roundtrip
+          path: .local/native-linux-basis
+          include-hidden-files: true
+          if-no-files-found: warn

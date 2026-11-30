@@ -1,0 +1,173 @@
+{
+  "scope": "READ_ONLY_METADATA_NOT_ABI_OR_NATIVE_ACCEPTANCE",
+  "commands": [
+    {
+      "label": "vswhere",
+      "executable": "C:\\Program Files (x86)\\Microsoft Visual Studio\\Installer\\vswhere.exe",
+      "arguments": [
+        "-latest",
+        "-products",
+        "*",
+        "-requires",
+        "Microsoft.VisualStudio.Component.VC.Tools.x86.x64",
+        "-format",
+        "json"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "extract-wps.dll",
+      "executable": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-spreadsheet-a1ac\\.local\\tools\\lessmsi\\lessmsi.exe",
+      "arguments": [
+        "x",
+        "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-formats-30\\.local\\kantoorruntime-cache\\LibreOffice_26.8.2_Win_x86-64.msi",
+        "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-fix-381-wq2-vlookup-9d3b\\.local\\issue381\\metadata-381-local-win-20261130-f0a53d04d626ec96-win32-x64\\msi-wps.dll\\",
+        "wps.dll"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "extract-revenge.dll",
+      "executable": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-spreadsheet-a1ac\\.local\\tools\\lessmsi\\lessmsi.exe",
+      "arguments": [
+        "x",
+        "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-formats-30\\.local\\kantoorruntime-cache\\LibreOffice_26.8.2_Win_x86-64.msi",
+        "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-fix-381-wq2-vlookup-9d3b\\.local\\issue381\\metadata-381-local-win-20261130-f0a53d04d626ec96-win32-x64\\msi-revenge.dll\\",
+        "revenge.dll"
+      ],
+      "returncode": 0
+    }
+  ],
+  "files": [
+    {
+      "path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\Installer\\vswhere.exe",
+      "bytes": 469456,
+      "sha256": "c54f3b7c9164ea9a0db8641e81ecdda80c2664ef5a47c4191406f848cc07c662",
+      "fileVersion": "3.1.7.39155",
+      "signatureStatus": "Valid",
+      "signerThumbprint": "72105B6D5F370B62FD5C82F1512F7AD7DEE5F2C0"
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+      "bytes": 677776,
+      "sha256": "fe251ef50a1545b1b0835ee17b1e785459712b38d79e45b5c1d3d28970a36619",
+      "fileVersion": "19.44.35229.0",
+      "signatureStatus": "Valid",
+      "signerThumbprint": "1D77A9B9E8FE2075D9AD15123257FB90DB0DA4A1"
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\link.exe",
+      "bytes": 3252616,
+      "sha256": "a364af801a8539e4324d9489313dbf001d959128451fc99a27b24676bbac058f",
+      "fileVersion": "14.44.35229.0",
+      "signatureStatus": "Valid",
+      "signerThumbprint": "1D77A9B9E8FE2075D9AD15123257FB90DB0DA4A1"
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\lib.exe",
+      "bytes": 23376,
+      "sha256": "fde148a275981855689c45f932dda56b10dc9289a0290826a0fb93478da34929",
+      "fileVersion": "14.44.35229.0",
+      "signatureStatus": "Valid",
+      "signerThumbprint": "AB172913A2960A224809EE8A0C371CD47A079B72"
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\c1xx.dll",
+      "bytes": 12332344,
+      "sha256": "b96238e05dcc5fd9aa2614ab5e29ee2f9d3fd775fe41ce0a2202875956f383ed",
+      "fileVersion": "19.44.35229.0",
+      "signatureStatus": "Valid",
+      "signerThumbprint": "AB172913A2960A224809EE8A0C371CD47A079B72"
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\c2.dll",
+      "bytes": 10462008,
+      "sha256": "b057a18570f712ffb535e227825a291706620f3337e5b13d896d6586fb6b3cec",
+      "fileVersion": "19.44.35229.0",
+      "signatureStatus": "Valid",
+      "signerThumbprint": "AB172913A2960A224809EE8A0C371CD47A079B72"
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um\\Windows.h",
+      "bytes": 7511,
+      "sha256": "b337d661d03a4abefb7b86a2742ce1ad5d19b57cd8b858bd13e7bbcc1dbeeaaa",
+      "fileVersion": null,
+      "signatureStatus": "UnknownError",
+      "signerThumbprint": null
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared\\sdkddkver.h",
+      "bytes": 11565,
+      "sha256": "2472140e0a4d56595743bb74002a51aee9b58667bd178fc43742e19debfeb774",
+      "fileVersion": null,
+      "signatureStatus": "UnknownError",
+      "signerThumbprint": null
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt\\corecrt.h",
+      "bytes": 127273,
+      "sha256": "822e503b81dd7b3d7df93ca22fced3672a5154484fd42054d5941e619bcf6cbc",
+      "fileVersion": null,
+      "signatureStatus": "UnknownError",
+      "signerThumbprint": null
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.26100.0\\um\\x64\\kernel32.lib",
+      "bytes": 311908,
+      "sha256": "341c7d56125a03b458e4d5093e4c79b33123ccfdfd610fe236937b8e6f3134bb",
+      "fileVersion": null,
+      "signatureStatus": "UnknownError",
+      "signerThumbprint": null
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.26100.0\\ucrt\\x64\\ucrt.lib",
+      "bytes": 285588,
+      "sha256": "7ef4eac926bf597d2f243f16cdfed7e0db22cb3ca34a1d7e088a84c994a03d66",
+      "fileVersion": null,
+      "signatureStatus": "UnknownError",
+      "signerThumbprint": null
+    },
+    {
+      "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-fix-381-wq2-vlookup-9d3b\\.local\\issue381\\metadata-381-local-win-20261130-f0a53d04d626ec96-win32-x64\\msi-wps.dll\\SourceDir\\LibreOffice\\program\\wps.dll",
+      "bytes": 3514712,
+      "sha256": "c3603249b805dc8476d4a233adccd1bcf944d6bbd242fb8ee862e08dbb28acd4",
+      "fileVersion": "26.8.2.2",
+      "signatureStatus": "Valid",
+      "signerThumbprint": "6B5DA216489DE6C1D7DB498ED672B7ED0F599513"
+    },
+    {
+      "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-fix-381-wq2-vlookup-9d3b\\.local\\issue381\\metadata-381-local-win-20261130-f0a53d04d626ec96-win32-x64\\msi-revenge.dll\\SourceDir\\LibreOffice\\program\\revenge.dll",
+      "bytes": 482136,
+      "sha256": "1dde32bfcba3223295a71e337b86d649dfd2fb30e7a917cbb400e8314e973b83",
+      "fileVersion": "26.8.2.2",
+      "signatureStatus": "Valid",
+      "signerThumbprint": "6B5DA216489DE6C1D7DB498ED672B7ED0F599513"
+    }
+  ],
+  "sources": [],
+  "gaps": [
+    "Pinned LO WNT wrapper/compiler flag inputs not supplied",
+    "Paired librevenge import library not supplied; no synthetic import library created"
+  ],
+  "cleanup": {
+    "msiComReleased": true,
+    "noApplicationOrCaptureStarted": true
+  },
+  "msiFileRows": [
+    {
+      "fileId": "wps.dll",
+      "fileName": "wps.dll",
+      "bytes": 3514712,
+      "version": "26.8.2.2"
+    },
+    {
+      "fileId": "revenge.dll",
+      "fileName": "revenge.dll",
+      "bytes": 482136,
+      "version": "26.8.2.2"
+    }
+  ],
+  "selectedToolset": "14.44.35207",
+  "selectedSdk": "10.0.26100.0",
+  "status": "METADATA_WITH_GAPS"
+}
