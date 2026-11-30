@@ -66,6 +66,16 @@ describe("bladwijzertekstposities na tabellen (#401)", () => {
       expect((await opgeslagen(s)).teksten).toEqual(["CELL MARK_target tail", "BODY target tail"]);
     } finally { s.destroy(); }
   });
+  it("neemt blokken niet mee naar een volgende alinea zonder die blokken", async () => {
+    const s = await createYrsSession();
+    try {
+      const delen = unzipSync(bron());
+      delen["word/document.xml"] = strToU8(strFromU8(delen["word/document.xml"]).replace("</w:tbl>", `</w:tbl><w:p>${tekst("Unmarked")}</w:p>`));
+      s.openDocx(zipSync(delen), true);
+      typBij(s, ref(s), "BodyTarget");
+      expect((await opgeslagen(s)).teksten).toEqual(["CELL target tail", "Unmarked", "BODY MARK_target tail"]);
+    } finally { s.destroy(); }
+  });
   it("resolvet het bewaarde doel opnieuw na bewerken, Undo/Redo en DOCX-heropenen", async () => {
     const s = await createYrsSession(), terug = await createYrsSession();
     try {
