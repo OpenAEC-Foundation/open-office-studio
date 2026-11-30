@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "createdUTC": "2026-11-30T10:33:43.035951+00:00",
+  "status": "DISABLED_DESIGN_ONLY_NOT_EXECUTABLE_OR_REVIEWED_WORKFLOW",
+  "scope": "Minimal separate C2 Suite package consumer/native workflow proposal, not historical save research",
+  "proposalBaseCommit": "e006d97449a0eab2a228f8d7d247e7f1c5f29737",
+  "proposalCheckoutIsAppBuildSource": false,
+  "appCheckout": {
+    "commit": "fe4796f778524115e3769fcb88059b0588684d52",
+    "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+    "version": "2026.48.2"
+  },
+  "sourceComparison": "source-comparison.json",
+  "sourceComparisonSha256": "cc6fef14fbf855d6e9e15b4a59bdebb1c18fb4253d7406d6fd684e2a98b5af8f",
+  "producer": {
+    "runId": 46400351205,
+    "workflowPath": ".github/workflows/desktop.yml",
+    "workflowSha256": "270a349611e7c973f7d866f43aeab2059c04a7218ffd018b3cf6843ad2b12b8e",
+    "requiredAppHead": "fe4796f778524115e3769fcb88059b0588684d52",
+    "attempt": null,
+    "macJobId": null,
+    "artifactId": null,
+    "artifactName": "open-office-studio-macOS",
+    "artifactBytes": null,
+    "artifactSha256": null,
+    "artifactExpiryUTC": null,
+    "exactDmgMember": null,
+    "dmgBytes": null,
+    "dmgSha256": null,
+    "infoPlistSha256": null,
+    "executableSha256": null,
+    "actualSignatureType": null,
+    "memberManifestSha256": null,
+    "forbiddenReuse": "No C1 artifact15363954506/hash/member list/57-vendor-row count or P5 release acceptance is C2 provenance. All actual C2 metadata remains unset until independently qualified."
+  },
+  "helperReuse": {
+    "reviewedC1CodeCommit": "2f356f4794f49ab6c9598d337c68de5fc0d2ddfb",
+    "deliveryCommit": "e006d97449a0eab2a228f8d7d247e7f1c5f29737",
+    "NativeInputSwiftSha256": "2cd8d09e46dab976a886fc4bf9b9976ea64dc28d302659ac7e05bc3d4e230997",
+    "policySha256": "b28f63fb893165c0df66014fbbc051a0bb3f153e336bc21c2efe17bf21d960a2",
+    "reviewSha256": "ae1cbea0cde09290780b0c82914c1c175f2c77df7af5f2b0283f06098c2fe1f3",
+    "literalRebindingRequiredBeforeUse": [
+      {
+        "file": "NativeInput.swift",
+        "field": "source",
+        "old": "7d34e682694dd5c9f4afaf525abd1627863e9883",
+        "new": "fe4796f778524115e3769fcb88059b0588684d52"
+      },
+      {
+        "file": "policy.py",
+        "field": "SOURCE",
+        "old": "7d34e682694dd5c9f4afaf525abd1627863e9883",
+        "new": "fe4796f778524115e3769fcb88059b0588684d52"
+      },
+      {
+        "file": "policy.py",
+        "field": "TREE",
+        "old": "5a2a8a1008183a8c88ad7f7fcdbfba9fd211f064",
+        "new": "51d9867740b7cafc461dd9729d336f4c52001d9b"
+      },
+      {
+        "file": "policy.py",
+        "field": "PACKAGE_SHA",
+        "old": "d5f5600226aafac137350cea05a071756b1ea9b590c445071340d5a225a82c26",
+        "new": null
+      }
+    ],
+    "bindingOnlyDeltaLimit": "Only those exact literals may change without a separately justified helper redesign. All function bodies/guards and existing stable synthetic QA names remain byte-identical; expected new full-file hashes must be independently frozen/reviewed. No runtime source/package allowlist or generic mismatch relaxation.",
+    "notReady": "C1 helper currently rejects C2 and must continue to do so. No binding patch has been applied by this proposal. No C2 helper/pure/native PASS is claimed."
+  },
+  "proposedWorkflow": {
+    "location": "Future isolated QA producer branch only; no workflow is installed by this proposal",
+    "trigger": "workflow_dispatch only; default disabled; no push/PR/publish triggers",
+    "permissions": {
+      "contents": "read",
+      "actions": "read"
+    },
+    "concurrency": {
+      "group": "isolated-mac-c2-functional-acceptance",
+      "cancelInProgress": false
+    },
+    "gateJob": {
+      "runner": "ubuntu-latest",
+      "purpose": "Reject disabled/stale/nonapproved/foreign requests before allocating a Mac",
+      "requiredPins": [
+        "Exact reviewed producer/workflow/file-manifest plus explicit app C2 head/tree/version",
+        "Assigned root actor, workflow_dispatch/attempt1, original user-consent scope, fresh single-stage nonce/issued/expiry from one clock base",
+        "Actual successful own Mac producer job/gates/timestamps and unique official C2 package artifact ID/digest/size/expiry",
+        "Current platform slot/allocation and no duplicate dispatch",
+        "Specific case scope/budget, not an inherited C1 or causal-research quota"
+      ]
+    },
+    "nativeJob": {
+      "runner": "fresh ARM64 Mac",
+      "appBuilds": 0,
+      "proposedMaximumMinutes": 30,
+      "allocationApproved": false,
+      "flow": [
+        "Check out exact consumer producer and a separate explicit APPfe4796 source/fixture checkout; verify app tree/version and candidate file bindings.",
+        "Download the one official complete Office ZIP once on this own host; enforce official exact size and whole SHA before emitting any member.",
+        "Verify actual C2 central directory: bounded names/sizes/unique entries/no traversal or symlink extraction. Pin one actual DMG member, do not guess from C1. Record all vendor-data members without extracting unrelated data.",
+        "Read only mount exact DMG; compute and retain DMG SHA. Verify sole app identity org.openaec.office-studio/version2026.48.2/MachO/Info/inventory and source/report binding before any app input.",
+        "Copy native bundle to own installed root; compare mounted/copied MachO/Info/inventory; record actual codesign/entitlement/Gatekeeper/stapler command output and honest signature classification.",
+        "Compile exact newly rebound/reviewed Swift helper and wrapper; verify actual compiler/helper hashes and pure guard checks on this Mac before input. Read-only AX/event/screen capability checks: no grants or privacy changes.",
+        "Use only the ordinary native launch/open route with own fresh profile/CWD/scrubbed env and immutable-source fixture copies. If that route is security-blocked, STOP; no alternate direct-MachO workaround.",
+        "Prove active owned PID/birth/appfile mapping and actual visible document, native body OCR, focused Writer/PPTX input and short native save/fullquit/newPID reopen before broad checks. Unknown focus/Outline/modal/typed payload source => driver BLOCKED, not product pass.",
+        "Run only the specifically allocated case list. Save original PNG/AX/guard records and independent per-stage DOCX/PPTX XML; normal CmdQ/newPID cold reopen and unchanged saved bytes are required separately from event posting.",
+        "Always preserve failures and run own cleanup. Unknown modal/mount or failed detach retains evidence/owned root and fails normal cleanup. Only own PIDs/children are eligible for forced stop; forced stop never counts as normal lifecycle.",
+        "Drain/stop own helper/planner/capture children before hash-sealing evidence. Preserve unsealed/cleanup-unknown state truthfully, upload raw receipts and stop; no retry or auto followup."
+      ]
+    },
+    "evidenceOutputs": [
+      "Original run/job/attempt/artifact metadata and current canonical request hash/nonce",
+      "Whole ZIP/DMG/member/Info/MachO/inventory/type/source identities and exact package-report bytes",
+      "Real Swift build/capability/helper fingerprints and prelaunch app/document/profile binding",
+      "Original before/after/reopen images, native focus/guard receipts, independent XML and saved-byte hashes",
+      "Actual normal-exit/newPID and cleanup/children/mount/capture status; source fixture hashes unchanged",
+      "Per-case PASS/FAIL/DRIVER_BLOCKED/INCONCLUSIVE with explicit unsupported/new-feature coverage and no signed release approval"
+    ]
+  },
+  "signaturePolicy": {
+    "developerIDNotarized": "Require actual strict/deep verification, expected identity/team, Gatekeeper notarized acceptance and applicable stapler success before any signed-package claim.",
+    "adHocOrUnsigned": "Record actual return codes/type honestly. Only normal unmodified OS launch may qualify bounded CI functional evidence; rejected Gatekeeper is not relabeled PASS. This is not signed/public-release acceptance.",
+    "unknownOrInconsistent": "BLOCKED before input.",
+    "forbidden": [
+      "quarantine stripping",
+      "Gatekeeper disablement",
+      "privacy/debug grants",
+      "resigning/ad-hoc conversion",
+      "JS/TauriIPC/model stubs",
+      "browser-as-native",
+      "direct-executable launch as a bypass for a rejected normal launch"
+    ]
+  },
+  "coverage": {
+    "initialBaselineToPort": [
+      "#398 Writer OptionBackspace/ordinarydelete/UndoRedo/exactDOCX/CmdS/normalquit/newPID",
+      "#399 actual visible slide-body text OptionBackspace/ordinarydelete/UndoRedo/exactPPTX/CmdS/normalquit/newPID",
+      "#397 feedback native UI open/empty Send disabled/synthetic Title OptionDelete/Cancel; no live Submit"
+    ],
+    "fullC2AcceptanceNotCoveredYet": [
+      27,
+      380,
+      401
+    ],
+    "decisionRequired": "Root must explicitly select/allocate concrete Mac cases for new C2 changes or retain them as OPEN. Existing fixture opening/deletion cases do not accept module defaults, Spreadsheet chord geometry or bookmark Goto. No automatic scope expansion."
+  },
+  "beforeExecution": [
+    "Implement minimal isolated consumer/workflow and exact literal-only helper rebinding after actual C2 metadata is known.",
+    "Independent source/pure negative review and immutable producer/tree/workflow/manifest/helper hashes; actual Swift compile is still NOT_RUN until an authorized host.",
+    "Root resolves case coverage and budget/allocation and obtains the appropriate concrete user execution permission. Latest human no-trial instruction remains in force.",
+    "Only then root may supply fresh live approval and dispatch the single approved native workflow. No app build/retry is implicitly authorized."
+  ],
+  "executionPins": {
+    "consumerCommit": null,
+    "consumerTree": null,
+    "workflowSha256": null,
+    "helperCommit": null,
+    "helperManifestSha256": null,
+    "independentReviewReceipt": null,
+    "nonce": null,
+    "issuedUTC": null,
+    "expiresUTC": null,
+    "runId": null
+  },
+  "authority": {
+    "approved": false,
+    "allowBuild": false,
+    "allowDownload": false,
+    "allowHost": false,
+    "allowNative": false,
+    "allowDispatch": false,
+    "allowRetry": false,
+    "allowMain": false,
+    "allowPublish": false,
+    "allowFeedbackSubmit": false
+  },
+  "separation": "C1e006/2f356 static/pure review and old save research a796 remain unchanged, historical and closed. No C2 package download/host/build/probe/workflow registration or new source helper change occurred."
+}
