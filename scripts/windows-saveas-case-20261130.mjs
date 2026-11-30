@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto';
 import {unzipSync,zipSync,strFromU8,strToU8} from 'fflate';
 import {DOMParser} from '@xmldom/xmldom';
 import {validateSavePlan,assertArmReceipt} from './windows-saveas-arms-20261130.mjs';
+import {createInteractionBudget} from './windows-saveas-budget-20261130.mjs';
 
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const ns='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
@@ -22,9 +23,11 @@ export async function testSaveAsInvestigation(c) {
   const fixture=zipSync(parts),file=join(c.out,'Issue388 native.docx');
   await writeFile(join(c.out,'source-fixture.docx'),fixture,{flag:'wx'});
   const evidence=c.report.saveAsCase={plan,fixtureSha256:sha(fixture),profileBinding:c.profileBinding,rounds:[],status:'running',observationLimits:['Keydown may be stopped by the existing window shortcut handler before this later observer; keyup is recorded separately.','Passive tracing can itself perturb timing; four ordered rounds cannot establish general reliability.']};
-  const deadline=Date.now()+plan.maxInteractionMs;
+  const interaction=createInteractionBudget(plan.maxInteractionMs,{onExpire:c.abortInteraction});
+  c.setInteractionBudget(interaction);
+  const deadline=interaction.expiresAt;evidence.interactionDeadline=deadline;
   let page;
-  const budget=()=>assert(Date.now()<deadline,'Interaction budget exhausted; no further round');
+  const budget=()=>interaction.check();
   async function disk(snapshot){
     const raw=snapshot??await readFile(file),doc=new DOMParser().parseFromString(strFromU8(unzipSync(raw)['word/document.xml']),'application/xml');
     const text=n=>n.localName==='t'?n.textContent:n.localName==='tab'?'\t':['br','cr'].includes(n.localName)?'\v':[...n.childNodes??[]].map(text).join('');
@@ -74,6 +77,7 @@ export async function testSaveAsInvestigation(c) {
     const raw=await readFile(file);await writeFile(join(c.out,`${tag}-untouched.docx`),raw,{flag:'wx'});
     phase.untouched={docxSha256:sha(raw),at:Date.now(),state:await state(raw)};
     if(phase.terminal.kind==='save-as'){
+      budget();
       const d=page.getByRole('dialog',{name:'Save as',exact:true});
       await d.getByRole('button',{name:'Cancel',exact:true}).click();await d.waitFor({state:'hidden'});
       if(Date.now()<deadline){
@@ -88,6 +92,7 @@ export async function testSaveAsInvestigation(c) {
     evidence.status=phase.terminal.kind==='save-as'?'reproduced-saveas':'inconclusive-timeout';
     throw new Error(`SaveAs investigation stopped on first ${phase.terminal.kind}; original criterion retained; pid${pid}`);
   }
+  try {return await interaction.run(async()=>{
   for(let n=0;n<plan.arms.length;n++){
     budget();const arm=plan.arms[n],round={number:n+1,arm,fixtureSha256:sha(fixture),profileBinding:c.profileBinding,phases:[]};evidence.rounds.push(round);
     await writeFile(file,fixture);
@@ -119,4 +124,5 @@ export async function testSaveAsInvestigation(c) {
   evidence.cause='INCONCLUSIVE: no SaveAs observed in these four ordered rounds; original failure remains unchanged';
   c.report.checks.push({name:'SaveAs experiment completed without reproducing anomaly; not a causal resolution',rounds:evidence.rounds.length});
   return {status:evidence.status};
+  });}finally{interaction.dispose();}
 }

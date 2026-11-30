@@ -9,3 +9,5 @@ Passive key event modifiers and native IPC receipts, exact saved XML, DOM dialog
 Maximum10minutes interaction/25minutes job. No further rounds after the first qualified deviation; no automatic retries. Four clean rounds would mean only NOT REPRODUCED, not that the earlier anomaly is resolved. Original463830FAIL and463855PASS remain unchanged.
 
 Plan/source hashes and exact scripts are for integration review before allocation. The start manifest is intentionally absent.
+
+Deadline review correction: the absolute interaction budget now races every pending probe operation, aborts its signal and disconnects only its CDP browser on expiry. Nested waits/CDP connect/default Playwright and synchronous ownership queries use remaining time. Cleanup has a separate 60-second absolute cap; partial/expired results remain inconclusive/failed. Each new PID must differ from its predecessor and its native CIM creation time must follow the previous normal exit. Three additional negative tests cover unresolved-operation abort, remaining-time propagation and reused/stale process lifetimes. No native run has been started.

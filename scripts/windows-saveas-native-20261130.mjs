@@ -12,6 +12,7 @@ import {chromium} from 'playwright';
 import {unzipSync,strFromU8} from 'fflate';
 import {DOMParser} from '@xmldom/xmldom';
 import {testSaveAsInvestigation} from './windows-saveas-case-20261130.mjs';
+import {assertFreshProcess} from './windows-saveas-budget-20261130.mjs';
 assert.equal(process.platform,'win32');
 assert.equal(process.env.GITHUB_ACTIONS,'true');
 assert.equal(process.env.RUNNER_ENVIRONMENT,'github-hosted');
@@ -34,15 +35,22 @@ const sha=b=>createHash('sha256').update(b).digest('hex');
 async function fileSha(path){const h=createHash('sha256');for await(const b of createReadStream(path))h.update(b);return h.digest('hex');}
 const api=(path,jq)=>JSON.parse(execFileSync('gh',['api',`repos/OpenAEC-Foundation/open-office-studio/${path}`,...(jq?['--jq',jq]:[])],{encoding:'utf8',windowsHide:true,maxBuffer:4*1024*1024}));
 const report={status:'running',identity,harnessCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8',windowsHide:true}).trim(),harnessSha256:sha(await readFile(new URL(import.meta.url))),checks:[],errors:[],cleanup:{},signatureObservations:[],platform:'Isolated github-hosted Windows / installed unsigned Desktop NSIS / actual WebView2 pointer and keyboard',limits:['Unsigned DEV build only; not signed release acceptance','Only SaveAs investigation, not #388 replacement or broad Writer acceptance']};
-let app,browser,page,policy,installation;
+let app,browser,page,policy,installation,interactionBudget,cleanupDeadline;
 const processes=[];
 const receiptTasks=[];
 const ownership=new Map();
 const env={...process.env,APPDATA:join(out,'profile/Roaming'),LOCALAPPDATA:join(out,'profile/Local')};
 for(const key of ['GH_TOKEN','GITHUB_TOKEN','OPENAEC_CONVERSIE_PROGRAMMA','OPENAEC_CONVERSIE_PROFIEL'])delete env[key];
 const documentPath=join(out,'unused-default.docx');
-function ps(script) {
-  return execFileSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", script], { encoding: "utf8", windowsHide: true, timeout: 30_000 }).trim();
+function cleanupTimeout(max) {
+  const remaining=cleanupDeadline-Date.now();assert(remaining>0,'Bounded cleanup deadline expired');return Math.max(1,Math.min(max,remaining));
+}
+function abortInteraction(){
+  report.interactionDeadlineAbortedAt=Date.now();
+  try {void browser?.close().catch(e=>{report.cleanup.abortDisconnectError=String(e);});}catch(e){report.cleanup.abortDisconnectError=String(e);}
+}
+function ps(script,cleanup=false) {
+  return execFileSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", script], { encoding: "utf8", windowsHide: true, timeout: cleanup?cleanupTimeout(3000):interactionBudget?interactionBudget.timeout(30000):30000 }).trim();
 }
 function signature(label, path) {
   const script = `$ErrorActionPreference='Stop';$s=Get-AuthenticodeSignature -LiteralPath '${path.replaceAll("'", "''")}';@{status=$s.Status.ToString();signerSubject=$s.SignerCertificate.Subject;signerThumbprint=$s.SignerCertificate.Thumbprint;timestampSubject=$s.TimeStamperCertificate.Subject;timestampThumbprint=$s.TimeStamperCertificate.Thumbprint}|ConvertTo-Json -Compress`;
@@ -51,11 +59,11 @@ function signature(label, path) {
   assert(!result.signerSubject && !result.timestampSubject);
   report.signatureObservations.push({label,...result});
 }
-async function waitFor(check, label, timeout = 45_000) {
-  const end = Date.now() + timeout;
+async function waitFor(check, label, timeout = 45_000, deadlineOverride) {
+  const end = Math.min(Date.now()+timeout,deadlineOverride??interactionBudget?.expiresAt??Infinity);
   let last;
   while (Date.now() < end) {
-    try { const value = await check(); if (value) return value; } catch (e) { last = String(e); }
+    try { const value = await (interactionBudget&&!deadlineOverride?interactionBudget.run(check):check()); if (value) return value; } catch (e) { last = String(e); }
     await delay(200);
   }
   throw new Error(`${label}${last ? `: ${last}` : ""}`);
@@ -69,31 +77,41 @@ async function captureOwnership(pid) {
   const {run,exe,path,port}=item;
   if(run.ownerEndedAt)return run;
   run.ownerStartedAt=Date.now();
-  run.processIdentity=JSON.parse(ps(`Get-CimInstance Win32_Process -Filter 'ProcessId=${pid}' | Select-Object ProcessId,ParentProcessId,ExecutablePath,CommandLine | ConvertTo-Json -Compress`));
+  run.processIdentity=JSON.parse(ps(`Get-CimInstance Win32_Process -Filter 'ProcessId=${pid}' | Select-Object ProcessId,ParentProcessId,ExecutablePath,CommandLine,@{Name='CreationTimeUtc';Expression={$_.CreationDate.ToUniversalTime().ToString('o')}} | ConvertTo-Json -Compress`));
   assert.equal(resolve(run.processIdentity.ExecutablePath).toLowerCase(),resolve(exe).toLowerCase());
   assert(run.processIdentity.CommandLine.includes(path),'Actual native process command line must carry the intended document path');
   run.cdpProcessChain=JSON.parse(ps(`$taskPeer=Get-NetTCPConnection -LocalPort ${port} -State Listen | Select-Object -First 1;$taskPid=$taskPeer.OwningProcess;$taskChain=@();for($taskDepth=0;$taskPid -and $taskDepth -lt 12;$taskDepth++){$taskInfo=Get-CimInstance Win32_Process -Filter "ProcessId=$taskPid";if(!$taskInfo){break};$taskChain+=@{pid=[int]$taskInfo.ProcessId;parent=[int]$taskInfo.ParentProcessId;exe=$taskInfo.ExecutablePath};$taskPid=$taskInfo.ParentProcessId};ConvertTo-Json -InputObject @($taskChain) -Compress`));
   assert(run.cdpProcessChain.some(p=>p.pid===pid),'Actual CDP listener must belong to this newly launched app process tree');
+  run.nativeStartedAt=Date.parse(run.processIdentity.CreationTimeUtc);
+  const position=processes.findIndex(p=>p.record===run);
+  assertFreshProcess(position>0?processes[position-1].record:null,run);
   run.ownerEndedAt=Date.now();return run;
 }
 
 async function startApplication(exe, port, path = documentPath, tableBaseline = true, arm = "fast") {
   assert(["fast","owner-observed"].includes(arm));
   assert(processes.length<8,"At most four two-process rounds");
+  interactionBudget?.check();
   // A real visible native window is intentional on this disposable test host.
   app = spawn(exe, [path], { env, cwd: dirname(exe), stdio: ["ignore", "pipe", "pipe"] });
   const run = { pid: app.pid, executable: exe, stdout: "", stderr: "" };
+  const previousPid=processes.at(-1)?.record.pid;
   processes.push({ process: app, record: run });
   run.requestedDocument=path;run.arm=arm;ownership.set(app.pid,{run,exe,path,port});
   for (const type of ["stdout", "stderr"]) app[type].on("data", b => run[type] = (run[type] + b).slice(-32_000));
   app.once("error", e => run.error = String(e));
-  app.once("exit", (code, signal) => run.exit = { code, signal });
+  app.once("exit", (code, signal) => run.exit = { code, signal, at:Date.now() });
+  assert.notEqual(run.pid,previousPid,"Each restart must use a distinct PID; reuse is inconclusive");
   await waitFor(async () => {
     if (run.error || app.exitCode !== null) throw new Error(JSON.stringify(run));
-    try { browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`, { timeout: 1000 }); return true; } catch { return false; }
+    try {
+      const connected=await chromium.connectOverCDP(`http://127.0.0.1:${port}`,{timeout:interactionBudget?interactionBudget.timeout(1000):1000});
+      if(interactionBudget?.signal.aborted){void connected.close().catch(()=>{});interactionBudget.check();}
+      browser=connected;return true;
+    }catch{return false;}
   }, "Actual installed WebView2 must be accessible", 90_000);
   page = await waitFor(() => browser.contexts().flatMap(c => c.pages()).find(p => /tauri|localhost/.test(p.url())), "Native page");
-  page.setDefaultTimeout(30_000);
+  page.setDefaultTimeout(interactionBudget?interactionBudget.timeout(30000):30000);
   // Observation only: no route interception, engine setter or IPC replacement.
   run.ipcReceipts=[];
   const commands=new Set(['claim_systeembestand','lees_werkbestand','bewaar_document','vergeet_werkbestand','conversie_status']);
@@ -127,6 +145,7 @@ async function startApplication(exe, port, path = documentPath, tableBaseline = 
   return app.pid;
 }
 async function closeApplication(discard = false) {
+  interactionBudget?.check();
   let error;
   try { await page.locator(".office-vensterknop-sluiten").click(); } catch (e) { error = e; }
   if(discard)await waitFor(async()=>{
@@ -222,7 +241,7 @@ try {
   env.WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=`--remote-debugging-port=${port} --remote-debugging-address=127.0.0.1`;
   env.WEBVIEW2_USER_DATA_FOLDER=join(out,'webview-profile');policy=join(out,'policy-state.json');
   execFileSync('pwsh',['-NoProfile','-File','scripts/runtime-webview2-388-20261130.ps1','-Phase','Enable','-StateFile',policy,'-Port',String(port)],{env,windowsHide:true,stdio:'inherit'});
-  const result=await testSaveAsInvestigation({out,exe,port,startApplication,closeApplication,getPage:()=>page,waitFor,report,captureOwnership,profileBinding:{APPDATA:env.APPDATA,LOCALAPPDATA:env.LOCALAPPDATA,webview:env.WEBVIEW2_USER_DATA_FOLDER}});
+  const result=await testSaveAsInvestigation({out,exe,port,startApplication,closeApplication,getPage:()=>page,waitFor,report,captureOwnership,profileBinding:{APPDATA:env.APPDATA,LOCALAPPDATA:env.LOCALAPPDATA,webview:env.WEBVIEW2_USER_DATA_FOLDER},setInteractionBudget:b=>{interactionBudget=b;},abortInteraction});
   assert.deepEqual(report.errors,[]);assert(processes.length<=8);
   for(const p of processes){assert.equal(p.record.exit.code,0);assert(!p.record.forcedCleanup);}
   report.status=result.status;
@@ -234,25 +253,29 @@ try {
     await page.screenshot({path:join(out,'failure.png')}).catch(()=>{});
   }
 } finally {
-  await Promise.race([Promise.allSettled(receiptTasks),delay(5000)]);
-  await browser?.close().catch(()=>{});
+  cleanupDeadline=Date.now()+60000;report.cleanup.startedAt=Date.now();
+  await Promise.race([Promise.allSettled(receiptTasks),delay(2000)]);
+  await Promise.race([browser?.close().catch(()=>{}),delay(2000)]);
   for(const {process:proc,record} of processes){
-    if(isAlive(proc)){
-      const actual=ps(`(Get-CimInstance Win32_Process -Filter 'ProcessId=${proc.pid}').ExecutablePath`);
-      if(resolve(actual).toLowerCase()===resolve(record.executable).toLowerCase()){proc.kill();record.forcedCleanup=true;}
-    }
-    await waitFor(()=>!isAlive(proc),'Owned process cleanup',10000).catch(e=>{report.cleanup.error=String(e);process.exitCode=1;});
+    try {
+      if(isAlive(proc)){
+        const actual=ps(`(Get-CimInstance Win32_Process -Filter 'ProcessId=${proc.pid}').ExecutablePath`,true);
+        if(resolve(actual).toLowerCase()===resolve(record.executable).toLowerCase()){proc.kill();record.forcedCleanup=true;}
+      }
+      await waitFor(()=>!isAlive(proc),'Owned process cleanup',5000,cleanupDeadline);
+    }catch(e){(report.cleanup.processErrors??=[]).push({pid:record.pid,error:String(e)});process.exitCode=1;}
   }
   report.processes=processes.map(p=>p.record);report.cleanup.ownedAppsClosed=processes.every(p=>!isAlive(p.process));
   if(policy){
-    try {execFileSync('pwsh',['-NoProfile','-File','scripts/runtime-webview2-388-20261130.ps1','-Phase','Restore','-StateFile',policy],{env,windowsHide:true,stdio:'inherit'});report.cleanup.policyRestored=true;}
+    try {execFileSync('pwsh',['-NoProfile','-File','scripts/runtime-webview2-388-20261130.ps1','-Phase','Restore','-StateFile',policy],{env,windowsHide:true,stdio:'inherit',timeout:cleanupTimeout(15000)});report.cleanup.policyRestored=true;}
     catch(e){report.cleanup.policyError=String(e);process.exitCode=1;}
   }
   if(installation&&report.cleanup.ownedAppsClosed){
-    try {await access(join(installation,'uninstall.exe'));execFileSync(join(installation,'uninstall.exe'),['/S',`_?=${installation}`],{env,windowsHide:true,timeout:120000});report.cleanup.uninstallerExited=true;}
+    try {await access(join(installation,'uninstall.exe'));execFileSync(join(installation,'uninstall.exe'),['/S',`_?=${installation}`],{env,windowsHide:true,timeout:cleanupTimeout(30000)});report.cleanup.uninstallerExited=true;}
     catch(e){report.cleanup.uninstallError=String(e);process.exitCode=1;}
   }
   if(!report.cleanup.ownedAppsClosed||process.exitCode)report.status='failed';
+  report.cleanup.finishedAt=Date.now();report.cleanup.maxBudgetMs=60000;
   report.cleanup.localComputerUseOrRecordingStarted=false;
   report.cleanup.limit='Uninstaller exit is recorded; no separate remaining-file inventory is claimed.';
   await writeFile(join(out,'report.json'),JSON.stringify(report,null,2));
