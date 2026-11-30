@@ -17,7 +17,8 @@ def audit(output):
     assert report["buildsVerifiedBeforeAndAfter"] is True
     assert report["sourceUnchanged"] is True
     assert all(report["cleanup"].values()) and not report["cleanupErrors"]
-    assert not report["staticFailures"] and report["staticResponses"]
+    assert not report["staticFailures"] and not report["externalAttempts"] and report["staticResponses"]
+    assert report["officeEnvelope"]["budgetSha256"] == report["budgetSha256"] == report["printBuild"]["budgetSha256"]
     app, component = report["appBuild"], report["printBuild"]
     for r in [app, component]:
         assert r["source"] == report["sourceCommit"] and r["tree"] == report["sourceTree"]

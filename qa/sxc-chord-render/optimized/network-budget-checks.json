@@ -1,0 +1,53 @@
+{
+  "status": "PASSED_45_GUARD_CONTRACTS_ONLY_NOT_PRODUCT_RUNTIME",
+  "c2Source": "fe4796f778524115e3769fcb88059b0588684d52",
+  "c2Tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+  "nodeContracts": {
+    "passed": 38,
+    "failed": 0,
+    "skipped": 0
+  },
+  "pythonPureContracts": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+  },
+  "sourceSha256": {
+    "contracts.mjs": "4a28be8d359764dccf5f22491755005f3318313bf009107d350aa26c953d7223",
+    "contracts.node-test.mjs": "8f1ea36b052ecb62496dcf1d9b7e8c6fee1df1188844c0904f41edfd104eb322",
+    "budget.mjs": "3310ed61138eb497dcddd58461ccfe13a9afaee6ed4e35fe7b3826de96afcf23",
+    "supervisor.py": "b30736e4f37af72f04d4040a2e030ec60edd9578f32167c9b44c72c8f4239988",
+    "supervisor_node_tests.py": "22810ac2f9282ce0fbb93135a83956fc9de289289a26cdacc8d9acdf4e7122cd",
+    "build-app.mjs": "414d9155c498160d075e496927f06440ce1c6a8ff8908b9edba1966458458c30",
+    "build-print.mjs": "3e7c24a36695d2a11cd8090dfa811da50310969d8f6ac0c97b44bbdf3d77c2e0",
+    "run.mjs": "e4f63eb887980dc3079f0f6d8b62476c76e2567040dff3df99bb6bba458d8981",
+    "workflow.yml.example": "13b23a8890ef20f4cca99dd94d530db9e0b51baf29aeb271e27da118a5b6a3d6"
+  },
+  "rawEvidence": {
+    "network-budget-contracts.tap": {
+      "bytes": 6966,
+      "sha256": "48f02f141be5544781a3b14b6203b644af4c39c45b5b8babfda80f4be4e85ef8"
+    },
+    "network-budget-contracts.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "supervisor-contracts.txt.gz": {
+      "bytes": 59,
+      "sha256": "a7e90d2543aba72c0a6e2e0ed876091564dda437a58346174969e2eccdd19948",
+      "uncompressed": {
+        "bytes": 110,
+        "sha256": "e5c3e3d5ce2dc32441a76d433a40cc1349b2f23ef2099b89177b61a27bf33dce"
+      }
+    }
+  },
+  "boundaries": [
+    "Fake route callbacks only; no actual network or browser was started.",
+    "Clock and PID/scope eligibility tests are pure/data contracts. Linux process-tree termination has not been executed.",
+    "Original28 split-contract proof at633b7edb and25geometry tests remain separately retained.",
+    "C2 is fixed; host GO, root27 pipeline/request wiring and official runtime proof are still pending."
+  ],
+  "frontendBuildExecuted": false,
+  "browserNativeOrCiExecuted": false,
+  "artifactDownload": false
+}

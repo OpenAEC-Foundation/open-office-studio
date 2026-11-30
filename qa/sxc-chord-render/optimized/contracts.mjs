@@ -6,6 +6,7 @@ import { createRequire } from "node:module";
 import { readFile, readdir, lstat, realpath } from "node:fs/promises";
 import { resolve, relative, sep, isAbsolute, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { loadClock } from "./budget.mjs";
 export const HARNESS_ROOT = fileURLToPath(new URL("../../../", import.meta.url));
 export const hash = b => createHash("sha256").update(b).digest("hex");
 export const git = (cwd, ...args) => execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
@@ -59,7 +60,8 @@ export async function allocation(path) {
   const manifest = JSON.parse(bytes); assert.equal(manifest.executionApproved, false);
   assert.equal(manifest.schema, "chord380-split-proposal-review-v2");
   await checkPins(ctx, manifest.inputs);
-  return { ...ctx, value: a, sha256: hash(raw), manifest,
+  const budget = await loadClock(a, hash);
+  return { ...ctx, value: a, sha256: hash(raw), manifest, budget,
     execution: { runId: process.env.GITHUB_RUN_ID, attempt: process.env.GITHUB_RUN_ATTEMPT,
       workflowHead: process.env.GITHUB_SHA, workflowRef: process.env.GITHUB_WORKFLOW_REF, jobName: process.env.GITHUB_JOB } };
 }
@@ -152,4 +154,20 @@ export async function verifyPrint(ctx, dir, receiptPath) {
   await checkPins(ctx, r.inputs);
   assert.deepEqual(await inventory(ctx, dir), r.files, "Full print output changed");
   return { receipt: r, rawSha256: hash(raw) };
+}
+
+/** Installed on each context BEFORE page creation/navigation. Never success-mock. */
+export async function installStaticFence(context, ownOrigin, attempts) {
+  assert.equal(new URL(ownOrigin).origin, ownOrigin);
+  await context.route("**/*", async route => {
+    const request = route.request(), url = new URL(request.url());
+    if (["http:", "https:"].includes(url.protocol) && url.origin !== ownOrigin) {
+      const attempt = { url: url.href, method: request.method(), ownOrigin, decision: "abort-only" };
+      attempts.push(attempt);
+      try { await route.abort("blockedbyclient"); }
+      catch (e) { attempt.abortError = String(e); throw e; }
+      return;
+    }
+    await route.continue();
+  });
 }

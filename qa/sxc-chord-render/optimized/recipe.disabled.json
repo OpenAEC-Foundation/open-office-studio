@@ -1,16 +1,16 @@
 {
-  "status": "PREPARED_DISABLED_SPLIT_CHECKOUT_NOT_RUNTIME_VALIDATED",
+  "status": "PREPARED_DISABLED_C2_BOUND_NETWORK_AND_ABSOLUTE_BUDGET_REVIEW_PENDING",
   "executionApproved": false,
   "authoringBase": "d2b4b7ee1296af08877ab6b252a7ba40b80cad1d",
-  "finalC2Source": null,
-  "finalC2Tree": null,
+  "finalC2Source": "fe4796f778524115e3769fcb88059b0588684d52",
+  "finalC2Tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
   "owner": "d410 browser QA only; root sole integration/dispatch",
   "hostProposal": {
     "os": "ubuntu-22.04 disposable own Linux frontend QA runner",
     "node": "22",
     "pnpm": "11.25.0",
     "browser": "Playwright Chromium, actual version recorded",
-    "timeoutMinutes": 15,
+    "timeoutMinutes": 20,
     "concurrency": 1,
     "frontendBuilds": [
       "one optimized Office Suite /office/ frontend via existing writer-proefbuild.mjs",
@@ -22,64 +22,28 @@
       "Frozen lock dependencies, Chromium and established frontend font/dictionary cache",
       "Existing standard frontend spelling WASM prerequisites, as pinned office-tab-focus workflow; do not weaken production asset checks or fall back to predev",
       "If required cache/toolchain unavailable, report prerequisite failure within15min; no ad-hoc full app/runtime/release build"
-    ]
+    ],
+    "profile": "joint20",
+    "workMinutes": 17,
+    "cleanupMinutes": 2,
+    "uploadMinutes": 1,
+    "stageCapsMinutes": {
+      "setup": 6,
+      "build": 4,
+      "consumers": 6,
+      "audit": 1
+    },
+    "absoluteClock": "FIRST job process before QA/app checkout or deps. Immutable file/hash; all child/stage limits use remaining original time; no build/consumer clock reset."
   },
   "proposedCommands": [
     [
-      "node",
-      "../qa-producer/qa/sxc-chord-render/optimized/preflight.mjs",
-      ".local/chord380-approved.json"
-    ],
-    [
-      "node",
-      "--test",
-      "../qa-producer/qa/sxc-chord-render/optimized/contracts.node-test.mjs"
-    ],
-    [
-      "pnpm",
-      "exec",
-      "vitest",
-      "run",
-      "src/rekenblad/chordGeometrie.test.ts",
-      "src/rekenblad/tekenobjecten.test.ts",
-      "src/rekenblad/tekenobject-groepen.test.ts",
-      "src/rekenblad/objectGeometrie.test.ts",
-      "--reporter=json",
-      "--outputFile=.local/chord380-source-tests.json"
-    ],
-    [
-      "pnpm",
-      "exec",
-      "tsc",
-      "--noEmit",
-      "--incremental",
-      "false"
-    ],
-    [
-      "node",
-      "../qa-producer/qa/sxc-chord-render/optimized/build-app.mjs",
-      ".local/chord380-approved.json",
-      ".local/chord380-optimized-office"
-    ],
-    [
-      "node",
-      "../qa-producer/qa/sxc-chord-render/optimized/build-print.mjs",
-      ".local/chord380-approved.json",
-      ".local/chord380-print-component"
-    ],
-    [
-      "node",
-      "../qa-producer/qa/sxc-chord-render/optimized/run.mjs",
-      ".local/chord380-approved.json",
-      ".local/chord380-optimized-office",
-      ".local/chord380-print-component",
-      ".local/chord380-optimized-proof"
+      "python3",
+      "<reviewed bootstrap inline workflow>"
     ],
     [
       "python3",
-      "-B",
-      "../qa-producer/qa/sxc-chord-render/optimized/audit_outputs.py",
-      ".local/chord380-optimized-proof"
+      "qa-producer/qa/sxc-chord-render/optimized/supervisor.py",
+      "<ROOT27 callback/adapter must be bound before activation>"
     ]
   ],
   "sourceChecksReuse": "Product25/TSC already checked at D2; integration decides exact-C2 source-check reuse. Metadata/path contracts are distinct from those25product tests.",
@@ -95,7 +59,8 @@
     "actual source-test/typecheck logs if run",
     "three actual downloaded XLSX, original screenshots, four component PNGs, raw report/static-response hashes and independent audit",
     "official own CI run/job/attempt/artifact metadata/digest after actual execution",
-    "generated print input entry/HTML hashes and source/producer role bindings, plus actual workflowHead/ref/job execution snapshot"
+    "generated print input entry/HTML hashes and source/producer role bindings, plus actual workflowHead/ref/job execution snapshot",
+    "original absolute clock, stage logs/allowed times/exit/errors/PID-starttime cleanup records and blocked external attempts"
   ],
   "doNotUpload": [
     "node_modules",
@@ -115,5 +80,13 @@
     "producer": "qa-producer/ checkout at reviewed QA pin, disjoint from application; no production imports may resolve from here",
     "environment": "CHORD380_APP_ROOT=$GITHUB_WORKSPACE/application",
     "print": "Generated entry in application/.local resolves two production imports to application/src; immutable modern XLSX fixture is also read from C2 and checked against the independent QA oracle"
-  }
+  },
+  "jointConsumer": {
+    "preparedPin": "0fe24db0",
+    "scope": "Root-admin hookup of independent27consumer to same Suite output/envelope and SAME work/cleanup clock. No27code edit or additional Suite builder by380owner.",
+    "approval": false,
+    "runtimeRequest": null
+  },
+  "network": "Install abort-only context.route before every page/goto, record every externalHTTP(S)attempt and FAIL, no delegate or successmock; serviceWorkers:block.",
+  "budgetLimits": "6+4+6+1 are phase caps, each further bounded by original17work clock. Failure stops later stages, preserves original logs/partial outputs, tagged own tree cleanup by+19, upload action <=1minute/+20. Root27 stage integration still required."
 }

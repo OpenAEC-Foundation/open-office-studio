@@ -1,8 +1,12 @@
 {
   "schema": "chord380-split-proposal-review-v2",
   "executionApproved": false,
-  "correctsProposal": "0beda7f3fe4713272260541c5706ed43ad852032",
-  "applicationBasis": "d2b4b7ee1296af08877ab6b252a7ba40b80cad1d; actual future C2 separately allocated",
+  "correctsReviewPin": "633b7edb521687425537f1819a27bfb2867195a3",
+  "applicationBasis": {
+    "source": "fe4796f778524115e3769fcb88059b0588684d52",
+    "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+    "version": "2026.48.2"
+  },
   "inputs": {
     "application": {
       "scripts/writer-proefbuild.mjs": "473a26b8d77df82ad547cbe52fae355abb6ef2f5fb6e0498922b0af40914afe4",
@@ -25,22 +29,26 @@
       "qa/sxc-chord-render/fixtures/calcshapes.sxc": "9a367d8e849001453b7d5684401f769abd63a621165ea3878da9d64b6fe2de2d",
       "qa/sxc-chord-render/fixtures/ray-oracle-before-fix.json": "59d3a12b356c46fa2a1c608446a06409adf13a9d1a5844bf11b90b5e8948b5f8",
       "qa/sxc-chord-render/optimized/.gitattributes": "c99e8fcec9a0c4e591e00ff48ac009fa4fdcaaadf2a9a6d5718cd32011e4f15c",
-      "qa/sxc-chord-render/optimized/allocation.example.json": "1de9275f580e73d03786a2f9ead6ebb61aaab2fc7c7e9106941ae0f9ce9935f6",
-      "qa/sxc-chord-render/optimized/audit_outputs.py": "0ce39490bbc2514c57cf111528bcefa9cd81da57edbbbda8df01b815f357b6ae",
-      "qa/sxc-chord-render/optimized/build-app.mjs": "914693f4bf32a24e015cfbfb41ddbb665446dde2023045ce6352ca06fd7cbe99",
-      "qa/sxc-chord-render/optimized/build-print.mjs": "f200409c5a9ea20a36e7b21a6625f129fad3a90aeb7fd48fc05cf5a925aac2fc",
-      "qa/sxc-chord-render/optimized/contracts.mjs": "97f7f4e41ec164133a25d4d3146e8941391b022c68958b819b3a2000ee0b5902",
-      "qa/sxc-chord-render/optimized/contracts.node-test.mjs": "078999831c0f997db0aa04e7d002ddaf8fcd2078293154f0fbf421fc957584d0",
+      "qa/sxc-chord-render/optimized/allocation.example.json": "a17a4e3fd0abb841ef663401114ff55b6554cc360dc046d99bbd6027f7200ce3",
+      "qa/sxc-chord-render/optimized/audit_outputs.py": "ab0a85e0b97d80b05a9637cc44215aad67c5adc774f86f2e9a8ea847315dbc9b",
+      "qa/sxc-chord-render/optimized/budget.mjs": "3310ed61138eb497dcddd58461ccfe13a9afaee6ed4e35fe7b3826de96afcf23",
+      "qa/sxc-chord-render/optimized/build-app.mjs": "414d9155c498160d075e496927f06440ce1c6a8ff8908b9edba1966458458c30",
+      "qa/sxc-chord-render/optimized/build-print.mjs": "3e7c24a36695d2a11cd8090dfa811da50310969d8f6ac0c97b44bbdf3d77c2e0",
+      "qa/sxc-chord-render/optimized/contracts.mjs": "4a28be8d359764dccf5f22491755005f3318313bf009107d350aa26c953d7223",
+      "qa/sxc-chord-render/optimized/contracts.node-test.mjs": "8f1ea36b052ecb62496dcf1d9b7e8c6fee1df1188844c0904f41edfd104eb322",
       "qa/sxc-chord-render/optimized/preflight.mjs": "ca5667d6c1d28a4f566d79470c3c54b3415285cd9af7f1f2fc94b54bf3222125",
       "qa/sxc-chord-render/optimized/print/component.mjs": "ba7beecb6f0e2c10ae5181e9f08a9aa695f6116638c33ba72281e61099f6066d",
       "qa/sxc-chord-render/optimized/print/index.html": "51e4777ecd6dcd47d9271cc4b459de4d31a6d57d79283b13394a4b43cf1b67a7",
-      "qa/sxc-chord-render/optimized/README.md": "3184ea0ea6226846835e41476c12893f596ac5b1e5c6b422e3a36e9d59931ff4",
-      "qa/sxc-chord-render/optimized/recipe.disabled.json": "b7b43cc923f6d9b4be241ab569c1b3787d44fcef4b6fdace3bf44710a3ce42b3",
-      "qa/sxc-chord-render/optimized/run.mjs": "41f666b028b275f9d4214fb15912486704e0e1471bec4b945c1693884263e6a8",
-      "qa/sxc-chord-render/optimized/workflow.yml.example": "e876108d0c78d6f7326599bbec7ee0c3c20a1ae8b214b48962dadeaeecdf202c"
+      "qa/sxc-chord-render/optimized/README.md": "8dabf7235c311e76d6394e8a05805038b0b20711543b94070aa376dbabb3e833",
+      "qa/sxc-chord-render/optimized/recipe.disabled.json": "2b8cfaad4bd3b5833caca9ac0782832986660591aa2cc333d144b5e2dd6c46f9",
+      "qa/sxc-chord-render/optimized/run.mjs": "e4f63eb887980dc3079f0f6d8b62476c76e2567040dff3df99bb6bba458d8981",
+      "qa/sxc-chord-render/optimized/supervisor.py": "b30736e4f37af72f04d4040a2e030ec60edd9578f32167c9b44c72c8f4239988",
+      "qa/sxc-chord-render/optimized/supervisor_node_tests.py": "22810ac2f9282ce0fbb93135a83956fc9de289289a26cdacc8d9acdf4e7122cd",
+      "qa/sxc-chord-render/optimized/workflow.yml.example": "13b23a8890ef20f4cca99dd94d530db9e0b51baf29aeb271e27da118a5b6a3d6"
     }
   },
-  "runtimeBinding": "Two disjoint clean allocated commits/trees; production builder and ALL print imports including fixed modern fixture from C2 only; no fallback.",
-  "hashRepresentation": "Canonical Git bytes and newly authored UTF8LF; Linux execution only.",
-  "outsideRuntimeInputs": "Manifest itself is pinned by allocation SHA256; separate parser/contract evidence is not runtime input."
+  "budgetProposal": "joint20: absolute17work/19cleanup/20upload, phasecaps6+4+6+1; root27 admin hookup and host allocation pending",
+  "runtimeBinding": "Disjoint exact application/QA pins, reviewed manifest and original pre-checkout budget SHA; no active workflow or inferred approval",
+  "hashRepresentation": "Canonical Git bytes for fixed C2/unchanged QA inputs and UTF8LF newly authored QA; Linux runtime only",
+  "outsideRuntimeInputs": "This manifest is pinned by allocation; retained contract/parser evidence is not a runtime input."
 }

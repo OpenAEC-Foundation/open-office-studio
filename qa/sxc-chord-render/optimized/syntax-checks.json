@@ -1,54 +1,66 @@
 {
-  "status": "SYNTAX_AND_CONTRACTS_ONLY_NOT_RUNTIME_ACCEPTANCE",
+  "status": "SYNTAX_ONLY_NOT_RUNTIME",
   "checks": [
     {
+      "path": "qa/sxc-chord-render/optimized/budget.mjs",
+      "check": "syntax-only",
+      "exitCode": 0
+    },
+    {
       "path": "qa/sxc-chord-render/optimized/build-app.mjs",
-      "syntaxOnly": true,
+      "check": "syntax-only",
       "exitCode": 0
     },
     {
       "path": "qa/sxc-chord-render/optimized/build-print.mjs",
-      "syntaxOnly": true,
+      "check": "syntax-only",
       "exitCode": 0
     },
     {
       "path": "qa/sxc-chord-render/optimized/contracts.mjs",
-      "syntaxOnly": true,
+      "check": "syntax-only",
       "exitCode": 0
     },
     {
       "path": "qa/sxc-chord-render/optimized/contracts.node-test.mjs",
-      "syntaxOnly": true,
+      "check": "syntax-only",
       "exitCode": 0
     },
     {
       "path": "qa/sxc-chord-render/optimized/preflight.mjs",
-      "syntaxOnly": true,
+      "check": "syntax-only",
       "exitCode": 0
     },
     {
       "path": "qa/sxc-chord-render/optimized/print/component.mjs",
-      "syntaxOnly": true,
+      "check": "syntax-only",
       "exitCode": 0
     },
     {
       "path": "qa/sxc-chord-render/optimized/run.mjs",
-      "syntaxOnly": true,
+      "check": "syntax-only",
       "exitCode": 0
     },
     {
       "path": "qa/sxc-chord-render/optimized/audit_outputs.py",
-      "kind": "AST-only",
-      "exitCode": 0
+      "check": "AST-only"
     },
     {
-      "path": "qa/sxc-chord-render/optimized/workflow.yml.example",
-      "kind": "manual source only; job false and outside .github/workflows",
-      "limit": "PyYAML unavailable; no package installed"
+      "path": "qa/sxc-chord-render/optimized/supervisor.py",
+      "check": "AST-only"
+    },
+    {
+      "path": "qa/sxc-chord-render/optimized/supervisor_node_tests.py",
+      "check": "AST-only"
+    },
+    {
+      "path": "workflow.yml.example inline bootstrap",
+      "check": "AST-only; source confirms exclusive clock creation precedes checkout/deps"
+    },
+    {
+      "path": "workflow.yml.example",
+      "check": "Prettier YAML syntax parsed only; not registered or executed"
     }
   ],
-  "frontendBuildExecuted": false,
-  "browserOrNativeExecuted": false,
-  "ciDispatched": false,
-  "limits": "Does not establish actual bundling/static route/pixels/real downloads or native acceptance."
+  "limits": "No imports/bundling/HTTP/browser/pixels/download or actual process-tree cleanup acceptance."
 }

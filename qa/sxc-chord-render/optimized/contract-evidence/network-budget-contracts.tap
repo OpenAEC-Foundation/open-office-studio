@@ -1,0 +1,238 @@
+TAP version 13
+# Subtest: binds different real clean application and producer commits
+ok 1 - binds different real clean application and producer commits
+  ---
+  duration_ms: 1600.9721
+  type: 'test'
+  ...
+# Subtest: rejects missing application or QA roots
+ok 2 - rejects missing application or QA roots
+  ---
+  duration_ms: 0.8886
+  type: 'test'
+  ...
+# Subtest: rejects the same checkout as producer and C2
+ok 3 - rejects the same checkout as producer and C2
+  ---
+  duration_ms: 1.1011
+  type: 'test'
+  ...
+# Subtest: rejects nested checkouts before any source use
+ok 4 - rejects nested checkouts before any source use
+  ---
+  duration_ms: 1.7213
+  type: 'test'
+  ...
+# Subtest: rejects source/producer root swaps
+ok 5 - rejects source/producer root swaps
+  ---
+  duration_ms: 160.2425
+  type: 'test'
+  ...
+# Subtest: rejects stale application pin
+ok 6 - rejects stale application pin
+  ---
+  duration_ms: 181.5812
+  type: 'test'
+  ...
+# Subtest: rejects stale producer pin
+ok 7 - rejects stale producer pin
+  ---
+  duration_ms: 287.6803
+  type: 'test'
+  ...
+# Subtest: rejects dirty C2 instead of accepting a source loan
+ok 8 - rejects dirty C2 instead of accepting a source loan
+  ---
+  duration_ms: 53.572
+  type: 'test'
+  ...
+# Subtest: rejects dirty QA producer
+ok 9 - rejects dirty QA producer
+  ---
+  duration_ms: 192.3756
+  type: 'test'
+  ...
+# Subtest: same relative filename resolves to the declared checkout only
+ok 10 - same relative filename resolves to the declared checkout only
+  ---
+  duration_ms: 1.1539
+  type: 'test'
+  ...
+# Subtest: print generation points every module/fixture import to C2
+ok 11 - print generation points every module/fixture import to C2
+  ---
+  duration_ms: 0.5705
+  type: 'test'
+  ...
+# Subtest: actual print template also binds its imports to C2
+ok 12 - actual print template also binds its imports to C2
+  ---
+  duration_ms: 1.4421
+  type: 'test'
+  ...
+# Subtest: print generation refuses missing or duplicate source markers
+ok 13 - print generation refuses missing or duplicate source markers
+  ---
+  duration_ms: 0.6479
+  type: 'test'
+  ...
+# Subtest: print generation rejects a fourth mixed-root import
+ok 14 - print generation rejects a fourth mixed-root import
+  ---
+  duration_ms: 0.3516
+  type: 'test'
+  ...
+# Subtest: pins are checked against both roots rather than matching a QA copy
+ok 15 - pins are checked against both roots rather than matching a QA copy
+  ---
+  duration_ms: 3.6027
+  type: 'test'
+  ...
+# Subtest: changed producer helper bytes are rejected
+ok 16 - changed producer helper bytes are rejected
+  ---
+  duration_ms: 3.1739
+  type: 'test'
+  ...
+# Subtest: changed application productionbuilder helper bytes are rejected
+ok 17 - changed application productionbuilder helper bytes are rejected
+  ---
+  duration_ms: 3.0989
+  type: 'test'
+  ...
+# Subtest: dependencies load from C2 node_modules instead of producer modules
+ok 18 - dependencies load from C2 node_modules instead of producer modules
+  ---
+  duration_ms: 11.04
+  type: 'test'
+  ...
+# Subtest: dependency fallback outside C2 is rejected
+ok 19 - dependency fallback outside C2 is rejected
+  ---
+  duration_ms: 4.1494
+  type: 'test'
+  ...
+# Subtest: proof paths cannot alias, nest in, or contain qualified builds
+ok 20 - proof paths cannot alias, nest in, or contain qualified builds
+  ---
+  duration_ms: 0.6363
+  type: 'test'
+  ...
+# Subtest: output requires private C2 .local and cannot overwrite a prior result
+ok 21 - output requires private C2 .local and cannot overwrite a prior result
+  ---
+  duration_ms: 11.7806
+  type: 'test'
+  ...
+# Subtest: cleanup deadline rejects a hung closer without a real resource
+ok 22 - cleanup deadline rejects a hung closer without a real resource
+  ---
+  duration_ms: 8.2059
+  type: 'test'
+  ...
+# Subtest: cleanup deadline allows completed closer
+ok 23 - cleanup deadline allows completed closer
+  ---
+  duration_ms: 0.2286
+  type: 'test'
+  ...
+# Subtest: receipt binds actual C2 and separate producer metadata (data fixture only)
+ok 24 - receipt binds actual C2 and separate producer metadata (data fixture only)
+  ---
+  duration_ms: 11.6155
+  type: 'test'
+  ...
+# Subtest: receipt rejects wrong producer despite matching application
+ok 25 - receipt rejects wrong producer despite matching application
+  ---
+  duration_ms: 5.9033
+  type: 'test'
+  ...
+# Subtest: receipt rejects QA source loan even with valid commits and output hashes
+ok 26 - receipt rejects QA source loan even with valid commits and output hashes
+  ---
+  duration_ms: 7.7065
+  type: 'test'
+  ...
+# Subtest: receipt rejects a changed generated entry even with a recomputed digest
+ok 27 - receipt rejects a changed generated entry even with a recomputed digest
+  ---
+  duration_ms: 11.1918
+  type: 'test'
+  ...
+# Subtest: full output receipt rejects added files after binding
+ok 28 - full output receipt rejects added files after binding
+  ---
+  duration_ms: 40.8569
+  type: 'test'
+  ...
+# Subtest: external feedback POST is recorded and aborted, never delegated/mock-success
+ok 29 - external feedback POST is recorded and aborted, never delegated/mock-success
+  ---
+  duration_ms: 1.0105
+  type: 'test'
+  ...
+# Subtest: external GET and changed own-origin port are also aborted
+ok 30 - external GET and changed own-origin port are also aborted
+  ---
+  duration_ms: 0.1582
+  type: 'test'
+  ...
+# Subtest: only actual own static-origin traffic continues without mocks
+ok 31 - only actual own static-origin traffic continues without mocks
+  ---
+  duration_ms: 0.1105
+  type: 'test'
+  ...
+# Subtest: failed abort remains a recorded failure and does not delegate
+ok 32 - failed abort remains a recorded failure and does not delegate
+  ---
+  duration_ms: 0.1674
+  type: 'test'
+  ...
+# Subtest: absolute17/19/20 clock is shared, not reset by a new builder view
+ok 33 - absolute17/19/20 clock is shared, not reset by a new builder view
+  ---
+  duration_ms: 0.3062
+  type: 'test'
+  ...
+# Subtest: cleanup/upload reserves remain bounded by original clock
+ok 34 - cleanup/upload reserves remain bounded by original clock
+  ---
+  duration_ms: 0.1743
+  type: 'test'
+  ...
+# Subtest: phase/child deadline cannot extend global clock or reset after work
+ok 35 - phase/child deadline cannot extend global clock or reset after work
+  ---
+  duration_ms: 0.1073
+  type: 'test'
+  ...
+# Subtest: tampered clock interval, phasecap or execution/source binding is rejected
+ok 36 - tampered clock interval, phasecap or execution/source binding is rejected
+  ---
+  duration_ms: 0.2624
+  type: 'test'
+  ...
+# Subtest: a clock rollback cannot create extra work time
+ok 37 - a clock rollback cannot create extra work time
+  ---
+  duration_ms: 0.0938
+  type: 'test'
+  ...
+# Subtest: clock bytes changed/reset after allocation are rejected
+ok 38 - clock bytes changed/reset after allocation are rejected
+  ---
+  duration_ms: 5.9032
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2729.9404

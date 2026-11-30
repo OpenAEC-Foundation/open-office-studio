@@ -15,12 +15,14 @@ const html = await readFile(harnessFile(ctx, "qa/sxc-chord-render/optimized/prin
 await writeFile(join(entryRoot, "index.html"), html);
 await writeFile(join(entryRoot, "component.mjs"), entry);
 const { build } = await loadSourceDependency(ctx, "vite");
+ctx.budget.workRemaining();
 await build({ configFile: sourceFile(ctx, "vite.config.ts"), root: entryRoot,
   publicDir: false, base: "./", mode: "production",
   cacheDir: out + ".cache",
   build: { outDir: out, emptyOutDir: false, assetsInlineLimit: 0,
     rollupOptions: { input: join(entryRoot, "index.html") } },
 });
+ctx.budget.workRemaining();
 assert.equal(hash(await readFile(join(entryRoot, "component.mjs"))), hash(entry), "Generated C2 entry changed during build");
 assert.equal(hash(await readFile(join(entryRoot, "index.html"))), hash(html));
 assert.deepEqual(identity(ctx.sourceRoot), before); assert.deepEqual(identity(ctx.harnessRoot), ctx.producer);
@@ -34,7 +36,7 @@ for (const [role, paths] of Object.entries(inputPaths)) {
   inputs[role] = Object.fromEntries(await Promise.all(paths.map(async p => [p, hash(await readFile(file(ctx, p)))])));
 }
 const receipt = { schema: "chord380-production-print-component-v2", ...ctx.application, producer: ctx.producer, execution: ctx.execution,
-  outDir: relative(ctx.sourceRoot, out).split(sep).join("/"), allocationSha256: ctx.sha256,
+  outDir: relative(ctx.sourceRoot, out).split(sep).join("/"), allocationSha256: ctx.sha256, budgetSha256: ctx.value.budgetSha256,
   generatedInputDir: relative(ctx.sourceRoot, entryRoot).split(sep).join("/"),
   generatedEntrySha256: hash(entry), generatedHtmlSha256: hash(html),
   productionImports: [sourceFile(ctx, "src/rekenblad/tekenobjecten.ts"), sourceFile(ctx, "src/rekenblad/tekenobjectCanvas.ts")],

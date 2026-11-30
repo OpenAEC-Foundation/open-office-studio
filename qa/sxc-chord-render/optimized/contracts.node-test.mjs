@@ -5,7 +5,8 @@ import { mkdir, mkdtemp, writeFile, readFile, rm, realpath } from "node:fs/promi
 import { resolve, join, dirname, basename, sep } from "node:path";
 import { execFileSync } from "node:child_process";
 import { bindCheckouts, identity, sourceFile, harnessFile, checkPins, makePrintEntry,
-  sourceRequire, localOutput, disjointOutputs, freshOutput, inventory, verifyPrint, hash, withDeadline } from "./contracts.mjs";
+  sourceRequire, installStaticFence, localOutput, disjointOutputs, freshOutput, inventory, verifyPrint, hash, withDeadline } from "./contracts.mjs";
+import { validateClock, clockView, loadClock } from "./budget.mjs";
 let sandbox, app, qa, ctx, application, producer;
 const run = (cwd, ...args) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 const slash = p => p.split(sep).join("/");
@@ -179,4 +180,70 @@ test("receipt rejects a changed generated entry even with a recomputed digest", 
 test("full output receipt rejects added files after binding", async () => {
   const f = await contractReceipt(); await writeFile(join(f.dir, "extra.js"), "not receipted");
   await assert.rejects(verifyPrint(ctx, f.dir, f.path), /Full print output changed/);
+});
+
+function routeFixture(url, method="GET", abortError=false) {
+  const calls={abort:0,continue:0,fulfill:0};
+  return { calls, request:()=>({url:()=>url,method:()=>method}),
+    async abort(reason){calls.abort++;assert.equal(reason,"blockedbyclient");if(abortError)throw Error("abort failed");},
+    async continue(){calls.continue++;}, async fulfill(){calls.fulfill++;throw Error("Success mocks forbidden");} };
+}
+async function fence() {
+  let handler; const attempts=[];
+  await installStaticFence({async route(pattern, callback){assert.equal(pattern,"**/*");handler=callback;}},"http://127.0.0.1:42001",attempts);
+  return {handler,attempts};
+}
+test("external feedback POST is recorded and aborted, never delegated/mock-success",async()=>{
+  const {handler,attempts}=await fence(),r=routeFixture("https://outside.invalid/feedback","POST");
+  await handler(r);assert.deepEqual(r.calls,{abort:1,continue:0,fulfill:0});assert.equal(attempts.length,1);assert.equal(attempts[0].method,"POST");
+});
+test("external GET and changed own-origin port are also aborted",async()=>{
+  const {handler,attempts}=await fence();
+  for(const url of ["https://outside.invalid/a.js","http://127.0.0.1:42002/a.js","https://127.0.0.1:42001/a.js"]){const r=routeFixture(url);await handler(r);assert.deepEqual(r.calls,{abort:1,continue:0,fulfill:0});}
+  assert.equal(attempts.length,3);
+});
+test("only actual own static-origin traffic continues without mocks",async()=>{
+  const {handler,attempts}=await fence(),r=routeFixture("http://127.0.0.1:42001/office/assets/a.js");
+  await handler(r);assert.deepEqual(r.calls,{abort:0,continue:1,fulfill:0});assert.deepEqual(attempts,[]);
+});
+test("failed abort remains a recorded failure and does not delegate",async()=>{
+  const {handler,attempts}=await fence(),r=routeFixture("https://outside.invalid/a.js","GET",true);
+  await assert.rejects(handler(r),/abort failed/);assert.deepEqual(r.calls,{abort:1,continue:0,fulfill:0});assert.match(attempts[0].abortError,/abort failed/);
+});
+function clockFixture(start=1000000){return {schema:"chord380-absolute-budget-v2",profile:"joint20",startedAtMs:start,
+  workStopAtMs:start+17*60000,cleanupStopAtMs:start+19*60000,uploadStopAtMs:start+20*60000,
+  phaseCapsMs:{setup:360000,build:240000,consumers:360000,audit:60000},runId:"contract",attempt:"1",
+  source:application.source,tree:application.tree,harnessSource:producer.source,harnessTree:producer.tree};}
+test("absolute17/19/20 clock is shared, not reset by a new builder view",()=>{
+  const c=clockFixture();let t=c.startedAtMs+5*60000;
+  assert.equal(clockView(validateClock(c),()=>t).workRemaining(),12*60000);
+  t+=8*60000;assert.equal(clockView(c,()=>t).workRemaining(),4*60000);
+  t=c.workStopAtMs;assert.throws(()=>clockView(c,()=>t).workRemaining(),/exhausted/);
+});
+test("cleanup/upload reserves remain bounded by original clock",()=>{
+  const c=clockFixture();let t=c.workStopAtMs;const view=clockView(c,()=>t);view.beginCleanup();
+  assert.throws(()=>view.workRemaining(),/No work during cleanup/);assert.equal(view.cleanupRemaining(),2*60000);
+  t=c.cleanupStopAtMs;assert.throws(()=>view.cleanupRemaining(),/exhausted/);assert.equal(view.uploadRemaining(),60000);
+  t=c.uploadStopAtMs;assert.throws(()=>view.uploadRemaining(),/exhausted/);
+});
+test("phase/child deadline cannot extend global clock or reset after work",()=>{
+  const c=clockFixture();assert.throws(()=>clockView(c,()=>c.startedAtMs,c.workStopAtMs+1),/may not extend/);
+  let t=c.startedAtMs+300000;const view=clockView(c,()=>t,c.startedAtMs+360000);assert.equal(view.workRemaining(),60000);
+  t+=60000;assert.throws(()=>view.workRemaining(),/stage work deadline exhausted/);
+});
+test("tampered clock interval, phasecap or execution/source binding is rejected",()=>{
+  const c=clockFixture();assert.throws(()=>validateClock({...c,workStopAtMs:c.workStopAtMs+1}));
+  assert.throws(()=>validateClock({...c,phaseCapsMs:{...c.phaseCapsMs,build:999999}}));
+  assert.throws(()=>validateClock(c,{runId:"other"}),/binding changed/);assert.throws(()=>validateClock(c,{source:producer.source}),/binding changed/);
+});
+test("a clock rollback cannot create extra work time",()=>{
+  const c=clockFixture();let t=c.startedAtMs+1000;const v=clockView(c,()=>t);v.workRemaining();t--;assert.throws(()=>v.workRemaining(),/backwards/);
+});
+test("clock bytes changed/reset after allocation are rejected",async()=>{
+  const old=process.env.CHORD380_BUDGET, oldStage=process.env.CHORD380_STAGE_STOP_AT_MS;
+  const c=clockFixture(Date.now()-1000),p=join(app,".local/clock-contract.json"),raw=JSON.stringify(c);
+  await writeFile(p,raw);process.env.CHORD380_BUDGET=p;process.env.CHORD380_STAGE_STOP_AT_MS=String(c.workStopAtMs);
+  const a={...c,budgetSha256:hash(raw)};
+  try {assert((await loadClock(a,hash)).workRemaining()>0);await writeFile(p,JSON.stringify({...c,startedAtMs:c.startedAtMs+1}));await assert.rejects(loadClock(a,hash),/changed\/reset/);}
+  finally {if(old===undefined)delete process.env.CHORD380_BUDGET;else process.env.CHORD380_BUDGET=old;if(oldStage===undefined)delete process.env.CHORD380_STAGE_STOP_AT_MS;else process.env.CHORD380_STAGE_STOP_AT_MS=oldStage;}
 });

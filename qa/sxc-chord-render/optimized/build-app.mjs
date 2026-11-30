@@ -9,13 +9,15 @@ await freshOutput(ctx, out + ".build.json"); await freshOutput(ctx, out + ".offi
 assert(!process.env.VITE_STUDIO_VARIANT || process.env.VITE_STUDIO_VARIANT === "office");
 execFileSync(process.execPath, [sourceFile(ctx, "scripts/writer-proefbuild.mjs"), "build", out, "/office/"], {
   cwd: ctx.sourceRoot, stdio: "inherit",
+  timeout: ctx.budget.workRemaining(), killSignal: "SIGTERM",
   env: { ...process.env, VITE_STUDIO_VARIANT: "office", OFFICE_TEST_SOURCE: ctx.application.source },
 });
 const { verifyBuildReceipt } = await loadSourceModule(ctx, "scripts/writer-proefbuild.mjs");
 const receipt = await verifyBuildReceipt({ outDir: out, route: "/office/", receiptPath: out + ".build.json", cwd: ctx.sourceRoot });
+ctx.budget.workRemaining();
 await writeFile(out + ".office-envelope.json", JSON.stringify({
   schema: "chord380-optimized-office-build-v2", variant: "office", route: "/office/",
-  source: receipt.source, tree: receipt.tree, producer: ctx.producer, execution: ctx.execution, allocationSha256: ctx.sha256,
+  source: receipt.source, tree: receipt.tree, producer: ctx.producer, execution: ctx.execution, allocationSha256: ctx.sha256, budgetSha256: ctx.value.budgetSha256,
   receiptSha256: hash(await readFile(out + ".build.json")),
   wrapperSha256: hash(await readFile(harnessFile(ctx, "qa/sxc-chord-render/optimized/build-app.mjs"))),
   builderSha256: hash(await readFile(sourceFile(ctx, "scripts/writer-proefbuild.mjs"))),

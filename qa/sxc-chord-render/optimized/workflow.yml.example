@@ -1,6 +1,6 @@
-# DISABLED EXAMPLE ONLY. Not in .github/workflows and job is explicitly false.
-# Registration/enablement/dispatch requires coordinator review and actual frozen C2.
-name: Chord380 optimized browser proposal
+# DISABLED REVIEW EXAMPLE. Not registered; C2/QA allocation still required.
+# The FIRST process starts the one clock BEFORE either checkout or dependencies.
+name: Joint C2 Suite optimized QA proposal
 on:
   workflow_dispatch:
     inputs:
@@ -15,72 +15,93 @@ jobs:
   optimized:
     if: ${{ false }}
     runs-on: ubuntu-22.04
-    timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: application
+    timeout-minutes: 20
     env:
-      CHORD380_APP_ROOT: ${{ github.workspace }}/application
-      VITE_STUDIO_VARIANT: office
-      OOS_LETTERTYPEN_OFFLINE: '1'
-      OOS_WOORDENBOEKEN_OFFLINE: '1'
       APP_PIN: ${{ inputs.application_commit }}
       APP_TREE: ${{ inputs.application_tree }}
       QA_PIN: ${{ inputs.producer_commit }}
       QA_TREE: ${{ inputs.producer_tree }}
       MANIFEST_SHA: ${{ inputs.review_manifest_sha256 }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.producer_commit }}
-          path: qa-producer
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.application_commit }}
-          path: application
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 11.25.0
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
-      # Coordinator must provision the established frontend fonts/dictionaries
-      # cache before enabling. Offline cache miss is FAIL, never a predev fallback.
-      - run: pnpm install --frozen-lockfile --ignore-scripts
-      - run: pnpm exec playwright install --with-deps chromium
-      - name: Explicit allocation copied from reviewed inputs, not inferred HEAD
+      - name: Absolute clock, bounded QA checkout, then same-clock supervisor
+        shell: bash
         run: |
           python3 - <<'PY'
-          import os, json
+          import os, json, re, subprocess, sys, signal, time, uuid
           from pathlib import Path
-          p=Path('.local/chord380-approved.json'); p.parent.mkdir(exist_ok=True)
-          p.write_text(json.dumps(dict(approved=True,
-              scope='chord380-optimized-office-and-print-component', variant='office', route='/office/',
-              source=os.environ['APP_PIN'], tree=os.environ['APP_TREE'],
-              harnessSource=os.environ['QA_PIN'], harnessTree=os.environ['QA_TREE'],
+          root=Path(os.environ['GITHUB_WORKSPACE']).resolve()
+          logs=root/'.chord380-supervisor'; logs.mkdir(exist_ok=True)
+          start=int(time.time()*1000)
+          clock=dict(schema='chord380-absolute-budget-v2', profile='joint20', startedAtMs=start,
+              phaseCapsMs=dict(setup=360000,build=240000,consumers=360000,audit=60000), workStopAtMs=start+17*60000, cleanupStopAtMs=start+19*60000, uploadStopAtMs=start+20*60000,
               runId=os.environ['GITHUB_RUN_ID'], attempt=os.environ['GITHUB_RUN_ATTEMPT'],
-              reviewManifestSha256=os.environ['MANIFEST_SHA']))+'\n')
+              source=os.environ['APP_PIN'], tree=os.environ['APP_TREE'],
+              harnessSource=os.environ['QA_PIN'], harnessTree=os.environ['QA_TREE'])
+          for key in ('source','tree','harnessSource','harnessTree'):
+              if not re.fullmatch('[0-9a-f]{40}',clock[key]): raise ValueError('Explicit full source/tree pins required')
+          clockpath=logs/'absolute-clock.json'
+          with clockpath.open('x') as f: json.dump(clock,f)
+          os.environ['CHORD380_BUDGET']=str(clockpath)
+          repo=os.environ['GITHUB_SERVER_URL']+'/'+os.environ['GITHUB_REPOSITORY']+'.git'
+          os.environ['CHORD380_REPOSITORY_URL']=repo
+          qa=root/'qa-producer'
+          if qa.exists(): raise RuntimeError('Fresh producer checkout required; no delete/reuse')
+          qa.mkdir()
+          def identity(pid):
+              try:
+                  value=(Path('/proc')/str(pid)/'stat').read_text().rsplit(')',1)[1].split()
+                  return (int(value[2]),int(value[19]))
+              except FileNotFoundError: return None
+          def run(args,name):
+              left=(min(clock['workStopAtMs'],clock['startedAtMs']+clock['phaseCapsMs']['setup'])-int(time.time()*1000))/1000
+              if left<=0: raise TimeoutError('Original checkout work clock exhausted')
+              with (logs/(name+'.log')).open('xb') as out:
+                  p=subprocess.Popen(args,cwd=qa,stdout=out,stderr=subprocess.STDOUT,start_new_session=True)
+                  stamp=identity(p.pid)
+                  record=dict(stage=name,pid=p.pid,identity=stamp,startedAtMs=int(time.time()*1000),allowedWorkSeconds=left)
+                  try:
+                      if p.wait(timeout=left): raise RuntimeError('Checkout command failed: '+name)
+                  except BaseException as error:
+                      record['error']=type(error).__name__+': '+str(error)
+                      if p.poll() is None and stamp is not None and identity(p.pid)==stamp and stamp[0]==p.pid:
+                          os.killpg(p.pid,signal.SIGTERM)
+                          try: p.wait(timeout=max(.01,min(2,(clock['cleanupStopAtMs']-int(time.time()*1000))/1000)))
+                          except subprocess.TimeoutExpired:
+                              if p.poll() is None and identity(p.pid)==stamp: os.killpg(p.pid,signal.SIGKILL)
+                              p.wait(timeout=1)
+                      raise
+                  finally:
+                      record['endedAtMs']=int(time.time()*1000)
+                      with (logs/(name+'.json')).open('x') as f: json.dump(record,f)
+          run(['git','init','--quiet'],'qa-init')
+          run(['git','remote','add','origin',repo],'qa-remote')
+          run(['git','-c','credential.helper=','fetch','--no-tags','origin',clock['harnessSource']],'qa-fetch')
+          run(['git','checkout','--detach',clock['harnessSource']],'qa-checkout')
+          run(['git','rev-parse','HEAD'],'qa-head')
+          run(['git','rev-parse','HEAD^{tree}'],'qa-tree')
+          if (logs/'qa-head.log').read_text().strip()!=clock['harnessSource']: raise RuntimeError('Wrong producer source')
+          if (logs/'qa-tree.log').read_text().strip()!=clock['harnessTree']: raise RuntimeError('Wrong producer tree')
+          # ROOT ADAPTER STILL REQUIRED for reviewed27 callback. Plain joint
+          # supervisor intentionally fails closed before work until integrated.
+          # No new clock is created by the delegated process or any stage.
+          supervisor=qa/'qa/sxc-chord-render/optimized/supervisor.py'
+          os.execv(sys.executable,[sys.executable,str(supervisor)])
           PY
-      - run: node ../qa-producer/qa/sxc-chord-render/optimized/preflight.mjs .local/chord380-approved.json
-      - run: node --test ../qa-producer/qa/sxc-chord-render/optimized/contracts.node-test.mjs
-      # Exact-C2 product source checks may be reused only by coordinator disposition.
-      - run: node ../qa-producer/qa/sxc-chord-render/optimized/build-app.mjs .local/chord380-approved.json .local/chord380-optimized-office
-      - run: node ../qa-producer/qa/sxc-chord-render/optimized/build-print.mjs .local/chord380-approved.json .local/chord380-print-component
-      - run: node ../qa-producer/qa/sxc-chord-render/optimized/run.mjs .local/chord380-approved.json .local/chord380-optimized-office .local/chord380-print-component .local/chord380-optimized-proof
-      - run: python3 -B ../qa-producer/qa/sxc-chord-render/optimized/audit_outputs.py .local/chord380-optimized-proof > .local/chord380-independent-xml.json
+      # ROOT INTEGRATION PENDING: append the reviewed #27 consumer to the same
+      # supervisor run_stage plan and exact Suite output. It MUST use the clock's
+      # work/cleanup deadlines, not a new relative20-minute expiry. No #27 code
+      # or second Suite builder is introduced by this disabled #380 example.
       - uses: actions/upload-artifact@v4
         if: always()
+        timeout-minutes: 1
         with:
           name: chord380-optimized-proof
           include-hidden-files: true
           path: |
+            .chord380-supervisor/
             application/.local/chord380-approved.json
             application/.local/chord380-*.build.json
             application/.local/chord380-*.office-envelope.json
             application/.local/chord380-print-component.input/
             application/.local/chord380-optimized-proof/
-            application/.local/chord380-independent-xml.json
             qa-producer/qa/sxc-chord-render/optimized/review-manifest.json

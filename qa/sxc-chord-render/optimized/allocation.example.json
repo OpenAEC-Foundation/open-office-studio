@@ -3,12 +3,14 @@
   "scope": "chord380-optimized-office-and-print-component",
   "variant": "office",
   "route": "/office/",
-  "source": null,
-  "tree": null,
+  "source": "fe4796f778524115e3769fcb88059b0588684d52",
+  "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
   "runId": null,
   "attempt": null,
   "reviewManifestSha256": null,
-  "note": "DISABLED. Coordinator allocates clean disjoint application C2 and reviewed QA producer commits/trees, own Linux run/attempt and split review-manifest digest. CHORD380_APP_ROOT is explicit; cwd must be the C2 root. No root/pin fallback.",
+  "note": "DISABLED despite fixed C2. Producer/review/execution/clock pins still null. Coordinator must review abort-only egress, original17/19/20 clock and root27 hookup, then explicitly allocate. No host GO is implied.",
   "harnessSource": null,
-  "harnessTree": null
+  "harnessTree": null,
+  "budgetSha256": null,
+  "budgetProfile": "joint20"
 }
