@@ -1,0 +1,1597 @@
+diff --git a/.github/workflows/linux-c3-reference-482.yml b/.github/workflows/linux-c3-reference-482.yml
+new file mode 100644
+index 00000000..1b37fffe
+--- /dev/null
++++ b/.github/workflows/linux-c3-reference-482.yml
+@@ -0,0 +1,98 @@
++# One explicitly released root allocation; immutable QA 7aa39279, application frozen C3.
++name: Linux C3 sealed reference and table native allocated QA
++on:
++  push:
++    branches: [codex/linux-c3-reference-20261130]
++    paths: [scripts/qa-linux-candidate-482/plan.json]
++permissions:
++  contents: read
++  actions: read
++concurrency:
++  group: linux-c3-native-core-${{ github.ref }}
++  cancel-in-progress: false
++jobs:
++  native:
++    runs-on: ubuntu-22.04
++    timeout-minutes: 25
++    env:
++      GH_TOKEN: ${{ github.token }}
++      OOS_ALLOCATION_TOKEN: 1f60de9e-39f5-42d7-a198-ff83876ef064
++      OOS_REQUEST_SHA256: 20e7e0bc5ead8e4d502a9c9d6bed18be8662b6cc7058b28ae1254dfd95f2163a
++      PYTHONUTF8: '1'
++      OOS_CANDIDATE_SOURCE: ${{ github.workspace }}/.local/application-source
++      OOS_DRIVER_INSTALL_ROOT: ${{ github.workspace }}/.local/qa-tauri-driver
++    steps:
++      - name: Absolute host clock before checkout and dependencies
++        run: echo "OOS_JOB_START_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
++      - uses: actions/checkout@v4
++        timeout-minutes: 2
++        with:
++          fetch-depth: 2
++      - uses: actions/checkout@v4
++        timeout-minutes: 2
++        with:
++          ref: 9a9bdbab5692ea444030a2e8e5ba7a9be7e58280
++          path: .local/application-source
++      - name: Administrative single allocation immutable code source and expiry gates
++        run: |
++          python3 - <<'PY'
++          import datetime,hashlib,json,os,subprocess,time
++          from pathlib import Path
++          plan=json.loads(Path('scripts/qa-linux-candidate-482/plan.json').read_bytes());allocation=plan['allocation']
++          raw=Path(allocation['requestPath']).read_bytes();assert hashlib.sha256(raw).hexdigest()==os.environ['OOS_REQUEST_SHA256']==allocation['requestSha256']
++          request=json.loads(raw);assert request['singleIssued'] and request['noRetry'] and int(os.environ['GITHUB_RUN_ATTEMPT'])==1
++          assert request['nonce']==allocation['token']==os.environ['OOS_ALLOCATION_TOKEN']
++          assert request['workflowRef']==allocation['workflowRef']==os.environ['GITHUB_WORKFLOW_REF']
++          assert request['rootThread']=='01a1bf9c-9635-7733-aa46-eb3bd68262aa' and hashlib.sha256(request['rootGo'].encode()).hexdigest()==request['rootGoSha256']
++          start=float(os.environ['OOS_JOB_START_EPOCH']);issued=datetime.datetime.fromisoformat(request['issuedAt']).timestamp();expiry=datetime.datetime.fromisoformat(request['expiresAt']).timestamp()
++          assert issued<=start<=time.time() and start+25*60<=expiry and time.time()<expiry
++          assert request['qaCodeCommit']=='7aa39279f344affbac5f49feb068b17abecc8bd8'
++          assert subprocess.check_output(['git','rev-parse',request['qaCodeCommit']+'^{tree}'],text=True).strip()==request['qaCodeTree']
++          for item in request['immutableCodeFiles']:
++              baseline=subprocess.check_output(['git','show',request['qaCodeCommit']+':'+item['path']]);data=Path(item['path']).read_bytes()
++              assert data==baseline and len(data)==item['bytes'] and hashlib.sha256(baseline).hexdigest()==item['sha256'],item['path']
++          for item in request['adminDataFiles']:
++              data=Path(item['path']).read_bytes();assert len(data)==item['bytes'] and hashlib.sha256(data).hexdigest()==item['sha256'],item['path']
++          for key in ['application','producer','sourceInputs','tableCaretProbe','runtimePolicy']:
++              assert plan[key]==request[key],key
++          assert plan['ready'] and allocation['approved'] and allocation['host']=='ubuntu-22.04'
++          baselinePlan=json.loads(subprocess.check_output(['git','show',request['qaCodeCommit']+':scripts/qa-linux-candidate-482/plan.json']))
++          for key in baselinePlan:
++              if key not in ['ready','reason','producer','allocation','tableCaretProbe']:assert plan[key]==baselinePlan[key],key
++          assert plan['tableCaretProbe']==dict(baselinePlan['tableCaretProbe'],enabled=True)
++          allowed={'docs/tests/linux-c3-reference-20261130/activation/request.json', 'docs/tests/linux-c3-reference-20261130/activation/input/f865-code-review.json', 'docs/tests/linux-c3-reference-20261130/activation/input/7aa-phase-review.json', 'docs/tests/linux-c3-reference-20261130/activation/input/producer-run.json', 'docs/tests/linux-c3-reference-20261130/activation/input/pakketcontrole-Linux.json', 'scripts/qa-linux-candidate-482/plan.json', 'docs/tests/linux-c3-reference-20261130/activation/input/linux-package-report.zip', 'docs/tests/linux-c3-reference-20261130/activation/activation.patch', '.github/workflows/linux-c3-reference-482.yml', 'docs/tests/linux-c3-reference-20261130/activation/input/queue-before-activation.json', 'docs/tests/linux-c3-reference-20261130/activation/input/linux-central-directory.json', 'scripts/qa-linux-candidate-482/input-contract/pakketcontrole-Linux.json', 'docs/tests/linux-c3-reference-20261130/activation/.gitattributes', 'docs/tests/linux-c3-reference-20261130/activation/input/producer-artifacts.json', 'scripts/qa-linux-candidate-482/input-contract/linux-central-directory.json', 'docs/tests/linux-c3-reference-20261130/activation/input/producer-jobs.json'}
++          changed=set(subprocess.check_output(['git','diff','--name-only',request['qaCodeCommit'],'HEAD'],text=True).splitlines());assert changed<=allowed,changed
++          assert subprocess.check_output(['git','-C',os.environ['OOS_CANDIDATE_SOURCE'],'rev-parse','HEAD'],text=True).strip()==request['application']['commit']
++          assert subprocess.check_output(['git','-C',os.environ['OOS_CANDIDATE_SOURCE'],'rev-parse','HEAD^{tree}'],text=True).strip()==request['application']['tree']
++          print('PASS exact root allocation immutable code source expiry and administrative diff; no product rebuild')
++          PY
++      - name: All prep ends by original jobstart plus7min; no appbuild
++        run: python3 scripts/qa-linux-candidate-482/budget.py prepare bash scripts/qa-linux-candidate-482/prepare-host.sh
++      - name: Native work15min maximum and original jobstart plus22min cutoff
++        run: python3 scripts/qa-linux-candidate-482/budget.py work dbus-run-session -- xvfb-run -a timeout --signal=TERM --kill-after=20s 15m node scripts/qa-linux-candidate-482/native.mjs .local/linux-candidate-482-native
++      - name: Owned package removal inside original jobstart plus23min cleanup reserve
++        if: always()
++        run: |
++          if test -f .local/linux-candidate-482-input/verified.json; then
++            python3 scripts/qa-linux-candidate-482/budget.py cleanup sudo apt-get remove -y open-office-studio
++          fi
++      - name: Verify upload reserve remains before collecting proof
++        id: reserve
++        if: always()
++        run: python3 scripts/qa-linux-candidate-482/budget.py upload
++      - name: Preserve raw execution and small input binding without product binaries or live profiles
++        if: always() && steps.reserve.outcome == 'success'
++        timeout-minutes: 2
++        uses: actions/upload-artifact@v4
++        with:
++          name: linux-c3-398-399-table-native-proof
++          include-hidden-files: true
++          if-no-files-found: warn
++          path: |
++            .local/linux-candidate-482-native
++            .local/clipboard-precheck.json
++            !.local/linux-candidate-482-native/profile/**
++            .local/linux-candidate-482-input/*-metadata.json
++            .local/linux-candidate-482-input/producer-*.json
++            .local/linux-candidate-482-input/canonical-report.json
++            .local/linux-candidate-482-input/verified.json
+diff --git a/docs/tests/linux-c3-reference-20261130/activation/.gitattributes b/docs/tests/linux-c3-reference-20261130/activation/.gitattributes
+new file mode 100644
+index 00000000..b746772b
+--- /dev/null
++++ b/docs/tests/linux-c3-reference-20261130/activation/.gitattributes
+@@ -0,0 +1 @@
++** -text
+diff --git a/docs/tests/linux-c3-reference-20261130/activation/input/7aa-phase-review.json b/docs/tests/linux-c3-reference-20261130/activation/input/7aa-phase-review.json
+new file mode 100644
+index 00000000..d68bb636
+--- /dev/null
++++ b/docs/tests/linux-c3-reference-20261130/activation/input/7aa-phase-review.json
+@@ -0,0 +1,13 @@
++{
++  "source": "7aa39279f344affbac5f49feb068b17abecc8bd8",
++  "baselineReviewSource": "f865a9870f5a9b4a1af4b6b57c7d6252196b17b7",
++  "baselineReviewSha256": "607326b2d61bb6b1414056f1f72b807e1dff6050bdb6ce66d07f3e34ef47084b",
++  "verdict": "PASS_ROOT_PHASE_DELTA_ONLY",
++  "read": "native.mjs exact diff and full phases.mjs; immutable original matrix entries once; two preflights; Writer body then Presentation body then fresh Writer table; no action after table failure",
++  "tests": [
++    "review-phases PASS with 7 negatives",
++    "review-table-caret PASS"
++  ],
++  "packageBinding": "PENDING",
++  "executionApproved": false
++}
+diff --git a/docs/tests/linux-c3-reference-20261130/activation/input/f865-code-review.json b/docs/tests/linux-c3-reference-20261130/activation/input/f865-code-review.json
+new file mode 100644
+index 00000000..b88b8a33
+--- /dev/null
++++ b/docs/tests/linux-c3-reference-20261130/activation/input/f865-code-review.json
+@@ -0,0 +1,274 @@
++{
++  "schemaVersion": 1,
++  "reviewedAt": "2026-11-30T12:47:33.265639+00:00",
++  "status": "PASS_READ_ONLY_QA_DELTA_WITH_PACKAGE_AND_ALLOCATION_PENDING",
++  "blockers": [],
++  "qaCommit": "f865a9870f5a9b4a1af4b6b57c7d6252196b17b7",
++  "qaTree": "ad9f28bae8cc2ab37fee8ea07302fb6ea2854156",
++  "application": {
++    "commit": "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280",
++    "tree": "10d9689f84d53f30118a1a5f06a8dd086a5d9854",
++    "version": "2026.48.2"
++  },
++  "base": "f00909ad",
++  "intermediate": [
++    "6808e09d",
++    "80ea7c9a",
++    "97e31486"
++  ],
++  "lateAdministrativeDelta": "While receipt was being sealed, owner committed only disabled workflow source checkout C2 to exact C3 plus descriptive names; independently read/checked f865; all previously executed test code byte-unchanged",
++  "sourceInputsIndependentlyVerified": [
++    {
++      "path": "scripts/proef-native-linux-basis.mjs",
++      "bytes": 14471,
++      "sha256": "10be1e73a26e0bbaffabacdb272ca7563c1b9d892df39b203f6e6647dcb50868",
++      "gitBlob": "9be775c94fa988d7a3d18c189a4d5a8c8de9c6d2"
++    },
++    {
++      "path": "docs/tests/ctrl-backspace-20261130/preflight.docx",
++      "bytes": 36620,
++      "sha256": "0ade183fe9fae3e871b0590996afba8338f02e7fa59d2cf1699a0857d688c6dd",
++      "gitBlob": "c756393355133cd783e9ef23384b0a0fdae2dab3"
++    },
++    {
++      "path": "docs/tests/ctrl-backspace-20261130/pptx-baseline.pptx",
++      "bytes": 28316,
++      "sha256": "b0460aae3ae5fc7dd43a87e902da38471c9bb68206eaf2d289433e1bd19c97a2",
++      "gitBlob": "acc68df10b861e1f76634b4c1f64c284329dd72a"
++    },
++    {
++      "path": "docs/tests/ctrl-backspace-20261130/ctrl-backspace-baseline.docx",
++      "bytes": 36620,
++      "sha256": "93d117f4fb26f0d14a01adf2dd4459944aa9a003469fa4e787e4842d05ca980e",
++      "gitBlob": "d43e4f164cef3bb48d3458e8f8abeee74f3251fa"
++    },
++    {
++      "path": "docs/tests/ctrl-backspace-20261130/fixed-writer/report.json",
++      "bytes": 4043,
++      "sha256": "9fccf2ac576971a64085df79485afe12373a53b6ee82c77f31646c853712ff7e",
++      "gitBlob": "f14fb86b171c4435e7b0f2c0a382ffc25fff1570"
++    },
++    {
++      "path": "docs/tests/issue399-20261130/retained/browser4/executed-browser.mjs",
++      "bytes": 6888,
++      "sha256": "db8d6aedbf9f86dd0b9330eafe10adab965ed91370f01bb7b045f852a926661a",
++      "gitBlob": "822113c41f94c2b84f126e98fd1d65e8b6b0ae28"
++    },
++    {
++      "path": "src/feedback/FeedbackKnop.tsx",
++      "bytes": 5472,
++      "sha256": "548a722173338eaab59da9849b7d57920fc6c0d00022b5509e62042e0a825b10",
++      "gitBlob": "6e3559532e46b66931c6cf4e388ce82554555bc2"
++    },
++    {
++      "path": "src/feedback/service.ts",
++      "bytes": 4671,
++      "sha256": "85e24fa677519ea390f3fc7b4ffc5861c57b44e830c732118e68dcd436e437fb",
++      "gitBlob": "65216e1f3fb447d393b6f4d3e6f0cba79c7660b8"
++    },
++    {
++      "path": "src/tekst/zoeken/ZoekPaneel.tsx",
++      "bytes": 24901,
++      "sha256": "cbe9adf3c4532bd6c05a222e8f6d1de40bd1b25be14355c462b09d2e168ec1c0",
++      "gitBlob": "7ffb717f7f8a697f4dfa44c9e3cf3ea2361dc318"
++    },
++    {
++      "path": "src/tekst/zoeken/ganaar.ts",
++      "bytes": 12566,
++      "sha256": "8961e3fcd79e7eea1435bdd38d3c2c5c491b67ddb760e27e3cdb2ee922a2e8df",
++      "gitBlob": "8b1f64d2ae3c6f0ec6577b0c8f8c04ac2547af85"
++    },
++    {
++      "path": "src/werkruimte/Dialoog.tsx",
++      "bytes": 3988,
++      "sha256": "2a17f5ea5d139233d101a1fdfcb3ae66f9921597614addff5412f8b66fb82e8e",
++      "gitBlob": "e629aa21c89ef15f759a790ffa1294ddd7994cf6"
++    },
++    {
++      "path": "src/i18n/locales/en/writer.json",
++      "bytes": 86269,
++      "sha256": "8999478c618ccba7f864066b6eee9d31df5862cc7d7163704653a7c2da8befb0",
++      "gitBlob": "a3a863e3b6ebb7ab77d9ecb69f0e8cafb6e9d503"
++    },
++    {
++      "path": "src/tekst/bewerken/woordwissen.ts",
++      "bytes": 1775,
++      "sha256": "163ed30ce03ba02f62e818003ebfb3d52015a5a5038f6c6810884ac39c38e768",
++      "gitBlob": "a6bd16eba8c8d6b46773683394346c13f9efd9f1"
++    },
++    {
++      "path": "scripts/presentatie-woordwissen.ts",
++      "bytes": 1847,
++      "sha256": "1338bdbf2ec9e8c1a1f3b3a3fd922f973de5ffe9974d99401c3f493394f3bc72",
++      "gitBlob": "231b1441cc25e0fcf880e71299ebdd630f622853"
++    }
++  ],
++  "changedFileGitWorkingBindings": {
++    "docs/tests/linux-c3-reference-20261130/README.md": {
++      "gitSha256": "5e4f84f8d51aaf9be7bf819779301dcd8337d9918128e5de9d9c351c070d7b2b",
++      "gitBytes": 6021,
++      "workingSha256": "5e4f84f8d51aaf9be7bf819779301dcd8337d9918128e5de9d9c351c070d7b2b",
++      "workingRelation": "EXACT"
++    },
++    "scripts/qa-linux-candidate-482/files.py": {
++      "gitSha256": "a331e8e591cf0455e40b5b18a33bb231abbd82d3054db9e3dee8f6735c76da3f",
++      "gitBytes": 8009,
++      "workingSha256": "30997edc7f4129295b2349af4408e508fd0be974241097fede6585c054ad9119",
++      "workingRelation": "CRLF_TO_LF_ONLY"
++    },
++    "scripts/qa-linux-candidate-482/input-contract/linux-central-directory.json": {
++      "gitSha256": "88928044c4edf8c8529d154ee665c80ca6247234ad3ad393f3671692d1784f76",
++      "gitBytes": 318,
++      "workingSha256": "88928044c4edf8c8529d154ee665c80ca6247234ad3ad393f3671692d1784f76",
++      "workingRelation": "EXACT"
++    },
++    "scripts/qa-linux-candidate-482/input-contract/pakketcontrole-Linux.json": {
++      "gitSha256": "e3a4e4620ade16fe5922e3e33c1709c9734cb64fd689893c627805111d7def68",
++      "gitBytes": 327,
++      "workingSha256": "e3a4e4620ade16fe5922e3e33c1709c9734cb64fd689893c627805111d7def68",
++      "workingRelation": "EXACT"
++    },
++    "scripts/qa-linux-candidate-482/intake.py": {
++      "gitSha256": "988183f170e248e35b1d979c2f02489c8e993d0426778a5cfecb11ecb777b0a3",
++      "gitBytes": 6876,
++      "workingSha256": "6d570671ea153293302765b824910351c693b96386600c31030d3e8e08b4437a",
++      "workingRelation": "CRLF_TO_LF_ONLY"
++    },
++    "scripts/qa-linux-candidate-482/native.mjs": {
++      "gitSha256": "8b3edb67951fc158343eb010086c8f2045de90c1ad359c1dbce8d918d48be350",
++      "gitBytes": 34304,
++      "workingSha256": "47e8733c3078bc4f7cc8363836f243558b7b8921b5f875d8e0844d6e6865cd29",
++      "workingRelation": "CRLF_TO_LF_ONLY"
++    },
++    "scripts/qa-linux-candidate-482/plan.json": {
++      "gitSha256": "b4dc50aa3113d29d31f5cd31e08f62f56776263072a06cf4f8164d6b1d04847d",
++      "gitBytes": 14018,
++      "workingSha256": "b4dc50aa3113d29d31f5cd31e08f62f56776263072a06cf4f8164d6b1d04847d",
++      "workingRelation": "EXACT"
++    },
++    "scripts/qa-linux-candidate-482/prepare.mjs": {
++      "gitSha256": "4727515afb0f959db6b75e6f43ccce3ff9eaf7cec8119b8b51980da05ca0ef72",
++      "gitBytes": 2902,
++      "workingSha256": "eea28142cfa78f27aadc2f42d8c47414fa679962101b6b42a4aaa843c37a070d",
++      "workingRelation": "CRLF_TO_LF_ONLY"
++    },
++    "scripts/qa-linux-candidate-482/review-runtime-policy.mjs": {
++      "gitSha256": "681e1b582a78cb25dc85333917f0704de1d56f93ea9971f564748879e304655a",
++      "gitBytes": 2996,
++      "workingSha256": "681e1b582a78cb25dc85333917f0704de1d56f93ea9971f564748879e304655a",
++      "workingRelation": "EXACT"
++    },
++    "scripts/qa-linux-candidate-482/review-table-wiring.mjs": {
++      "gitSha256": "f16d7c309150de65357ab8cd047fa87679c6e78217c8355ce2592fdb4b229d76",
++      "gitBytes": 4029,
++      "workingSha256": "f16d7c309150de65357ab8cd047fa87679c6e78217c8355ce2592fdb4b229d76",
++      "workingRelation": "EXACT"
++    },
++    "scripts/qa-linux-candidate-482/runtime-policy.mjs": {
++      "gitSha256": "094b166fec5f103def95bae9be20382a9f826f25c4317ec0988a123c87cb2ed2",
++      "gitBytes": 2432,
++      "workingSha256": "094b166fec5f103def95bae9be20382a9f826f25c4317ec0988a123c87cb2ed2",
++      "workingRelation": "EXACT"
++    },
++    "scripts/qa-linux-candidate-482/table-caret-plan.json": {
++      "gitSha256": "4df39189b622b411549ede0184b9bcd71a2dda3e499eac114bfd1ea1f77b7b08",
++      "gitBytes": 2639,
++      "workingSha256": "4df39189b622b411549ede0184b9bcd71a2dda3e499eac114bfd1ea1f77b7b08",
++      "workingRelation": "EXACT"
++    },
++    "scripts/qa-linux-candidate-482/workflow.yml.disabled": {
++      "gitSha256": "65898c36da8c7ed7d7e2a9b1a779537d93270b2693700ce37ba23103d871d418",
++      "gitBytes": 2875,
++      "workingSha256": "7e5bc2302096cfaa50b45cbb6f3fdb6d643505a0152372bad09e5e391b819531",
++      "workingRelation": "CRLF_TO_LF_ONLY"
++    }
++  },
++  "syntaxChecks": [
++    {
++      "path": "scripts/qa-linux-candidate-482/files.py",
++      "check": "Python AST",
++      "exit": 0
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/intake.py",
++      "check": "Python AST",
++      "exit": 0
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/native.mjs",
++      "check": "Node syntax only",
++      "exit": 0
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/prepare.mjs",
++      "check": "Node syntax only",
++      "exit": 0
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/review-runtime-policy.mjs",
++      "check": "Node syntax only",
++      "exit": 0
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/review-table-wiring.mjs",
++      "check": "Node syntax only",
++      "exit": 0
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/runtime-policy.mjs",
++      "check": "Node syntax only",
++      "exit": 0
++    }
++  ],
++  "observedPureChecks": [
++    {
++      "command": "node scripts/qa-linux-candidate-482/prepare.mjs --inspect",
++      "exit": 0,
++      "result": "14 actual canonical C3 pins; ready=false, packageBinding=false, allocation=false",
++      "retainedToolChunk": "3d0765"
++    },
++    {
++      "command": "node scripts/qa-linux-candidate-482/review-runtime-policy.mjs",
++      "exit": 0,
++      "result": "Exact C3 predicates positive and17 synthetic reject cases; no actual UA/native execution",
++      "retainedToolChunk": "3d0765"
++    },
++    {
++      "command": "node scripts/qa-linux-candidate-482/review-table-caret.mjs",
++      "exit": 0,
++      "result": "Positive ordered control and wrong target/focus/marker/restore/offset negatives; disabled entry rejects",
++      "retainedToolChunk": "3d0765"
++    },
++    {
++      "command": "node scripts/qa-linux-candidate-482/review-table-wiring.mjs",
++      "exit": 0,
++      "result": "Exact extracted native adapter, one Q; C2/disabled/wrong fixture/source/cell/marker-save/restore-save STOP before delete, never isolate marker mismatch",
++      "retainedToolChunk": "3d0765"
++    },
++    {
++      "command": "bundled Python -B scripts/qa-linux-candidate-482/review-table-oracle.py",
++      "exit": 0,
++      "result": "Actual fixture synthetic XML marker/restored positives and7 position/structure/restoration rejects",
++      "retainedToolChunk": "224ada"
++    }
++  ],
++  "causalReview": [
++    "Original pinned input, not prior saved mismatch, copied into table case",
++    "Ordinary actual CtrlG/Table1/numeric1/GoTo/End/Q yields mandatory independent saved one-table one-row one-cell one-paragraph marker at offset14; all other main-body/table text and structure unchanged",
++    "One real Undo followed by saved independent original baseline must restore before CtrlBackspace; focus and original source hash rechecked",
++    "Any marker/restoration exception is wrapped in distinct STOP, excluding SavedXmlMismatch functional-case continuation",
++    "Actual source-pinned nativeLinuxWebKit predicates read navigator UA/platform and Tauri presence; additional Linux/WebKit/no Chromium/Firefox + invoke guard; each launch checked before focus/field references and deletion",
++    "New references seal includes actual runtime receipt; older C2 reference lacks that binding and is not borrowed",
++    "C3 intake exact source/tree, producer/job/attempt and NULL package fields fail closed; no old report/member reused as current"
++  ],
++  "limits": [
++    "Read-only QA review only; no native/Xvfb/clipboard/network/download/build/host/CI execution",
++    "Actual successful producer/archive/member/report/ELF bindings plus separately approved fresh allocation still mandatory",
++    "Actual UA/Tauri, table position, Linux native behavior, saves/full normal exits/new PIDs remain unexecuted for C3",
++    "Underlying lifecycle/isolation/budget were previously qualified; this review did not rerun the C2 native matrix",
++    "No new product source claim, main/release/tag write or owner source edit"
++  ],
++  "executionAuthorizedByThisReceipt": false,
++  "nativeAcceptance": false,
++  "ownerWorktreeClean": true
++}
+diff --git a/docs/tests/linux-c3-reference-20261130/activation/input/linux-central-directory.json b/docs/tests/linux-c3-reference-20261130/activation/input/linux-central-directory.json
+new file mode 100644
+index 00000000..48f8e1ca
+--- /dev/null
++++ b/docs/tests/linux-c3-reference-20261130/activation/input/linux-central-directory.json
+@@ -0,0 +1,250 @@
++{
++  "artifactId": 15378994879,
++  "officialArchiveBytes": 813038091,
++  "partialReadBytes": 65557,
++  "wholeArchiveHashVerifiedLocally": false,
++  "centralDirectoryOffset": 813032629,
++  "centralDirectoryBytes": 5440,
++  "members": [
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/pip/_vendor/distlib/t32.exe",
++      "uncompressedBytes": 97792,
++      "compressedBytes": 49492,
++      "compressionMethod": 8,
++      "localHeaderOffset": 0,
++      "crc32": "12794a84"
++    },
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/pip/_vendor/distlib/t64-arm.exe",
++      "uncompressedBytes": 182784,
++      "compressedBytes": 83776,
++      "compressionMethod": 8,
++      "localHeaderOffset": 49678,
++      "crc32": "017a089c"
++    },
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/pip/_vendor/distlib/t64.exe",
++      "uncompressedBytes": 108032,
++      "compressedBytes": 53654,
++      "compressionMethod": 8,
++      "localHeaderOffset": 133644,
++      "crc32": "1903655c"
++    },
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/pip/_vendor/distlib/w32.exe",
++      "uncompressedBytes": 91648,
++      "compressedBytes": 47388,
++      "compressionMethod": 8,
++      "localHeaderOffset": 187484,
++      "crc32": "606e9495"
++    },
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/pip/_vendor/distlib/w64-arm.exe",
++      "uncompressedBytes": 168448,
++      "compressedBytes": 79810,
++      "compressionMethod": 8,
++      "localHeaderOffset": 235058,
++      "crc32": "da0b442d"
++    },
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/cli-32.exe",
++      "uncompressedBytes": 11776,
++      "compressedBytes": 6453,
++      "compressionMethod": 8,
++      "localHeaderOffset": 315058,
++      "crc32": "aaa65235"
++    },
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/pip/_vendor/distlib/w64.exe",
++      "uncompressedBytes": 101888,
++      "compressedBytes": 51853,
++      "compressionMethod": 8,
++      "localHeaderOffset": 321691,
++      "crc32": "2ea2f0fe"
++    },
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/cli-64.exe",
++      "uncompressedBytes": 14336,
++      "compressedBytes": 7112,
++      "compressionMethod": 8,
++      "localHeaderOffset": 373730,
++      "crc32": "c001a402"
++    },
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/cli-arm64.exe",
++      "uncompressedBytes": 13824,
++      "compressedBytes": 5891,
++      "compressionMethod": 8,
++      "localHeaderOffset": 381022,
++      "crc32": "9da34ede"
++    },
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/cli.exe",
++      "uncompressedBytes": 11776,
++      "compressedBytes": 6453,
++      "compressionMethod": 8,
++      "localHeaderOffset": 387096,
++      "crc32": "aaa65235"
++    },
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/gui-32.exe",
++      "uncompressedBytes": 11776,
++      "compressedBytes": 6447,
++      "compressionMethod": 8,
++      "localHeaderOffset": 393726,
++      "crc32": "5f8412d7"
++    },
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/gui-64.exe",
++      "uncompressedBytes": 14336,
++      "compressedBytes": 7099,
++      "compressionMethod": 8,
++      "localHeaderOffset": 400353,
++      "crc32": "dd28b880"
++    },
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/gui-arm64.exe",
++      "uncompressedBytes": 13824,
++      "compressedBytes": 5890,
++      "compressionMethod": 8,
++      "localHeaderOffset": 407632,
++      "crc32": "d7f30bdd"
++    },
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/gui.exe",
++      "uncompressedBytes": 11776,
++      "compressedBytes": 6447,
++      "compressionMethod": 8,
++      "localHeaderOffset": 413705,
++      "crc32": "5f8412d7"
++    },
++    {
++      "name": "appimage/Open Office Studio_2026.48.2_amd64.AppImage",
++      "uncompressedBytes": 430451192,
++      "compressedBytes": 429261206,
++      "compressionMethod": 8,
++      "localHeaderOffset": 420329,
++      "crc32": "18101397"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/pip/_vendor/distlib/t32.exe",
++      "uncompressedBytes": 97792,
++      "compressedBytes": 49492,
++      "compressionMethod": 8,
++      "localHeaderOffset": 429681633,
++      "crc32": "12794a84"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/pip/_vendor/distlib/t64-arm.exe",
++      "uncompressedBytes": 182784,
++      "compressedBytes": 83776,
++      "compressionMethod": 8,
++      "localHeaderOffset": 429731320,
++      "crc32": "017a089c"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/pip/_vendor/distlib/t64.exe",
++      "uncompressedBytes": 108032,
++      "compressedBytes": 53654,
++      "compressionMethod": 8,
++      "localHeaderOffset": 429815295,
++      "crc32": "1903655c"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/pip/_vendor/distlib/w32.exe",
++      "uncompressedBytes": 91648,
++      "compressedBytes": 47388,
++      "compressionMethod": 8,
++      "localHeaderOffset": 429869144,
++      "crc32": "606e9495"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/pip/_vendor/distlib/w64-arm.exe",
++      "uncompressedBytes": 168448,
++      "compressedBytes": 79810,
++      "compressionMethod": 8,
++      "localHeaderOffset": 429916727,
++      "crc32": "da0b442d"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/pip/_vendor/distlib/w64.exe",
++      "uncompressedBytes": 101888,
++      "compressedBytes": 51853,
++      "compressionMethod": 8,
++      "localHeaderOffset": 429996736,
++      "crc32": "2ea2f0fe"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/cli-32.exe",
++      "uncompressedBytes": 11776,
++      "compressedBytes": 6453,
++      "compressionMethod": 8,
++      "localHeaderOffset": 430048784,
++      "crc32": "aaa65235"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/cli-arm64.exe",
++      "uncompressedBytes": 13824,
++      "compressedBytes": 5891,
++      "compressionMethod": 8,
++      "localHeaderOffset": 430055426,
++      "crc32": "9da34ede"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/cli-64.exe",
++      "uncompressedBytes": 14336,
++      "compressedBytes": 7112,
++      "compressionMethod": 8,
++      "localHeaderOffset": 430061509,
++      "crc32": "c001a402"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/cli.exe",
++      "uncompressedBytes": 11776,
++      "compressedBytes": 6453,
++      "compressionMethod": 8,
++      "localHeaderOffset": 430068810,
++      "crc32": "aaa65235"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/gui-32.exe",
++      "uncompressedBytes": 11776,
++      "compressedBytes": 6447,
++      "compressionMethod": 8,
++      "localHeaderOffset": 430075449,
++      "crc32": "5f8412d7"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/gui-64.exe",
++      "uncompressedBytes": 14336,
++      "compressedBytes": 7099,
++      "compressionMethod": 8,
++      "localHeaderOffset": 430082085,
++      "crc32": "dd28b880"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/gui-arm64.exe",
++      "uncompressedBytes": 13824,
++      "compressedBytes": 5890,
++      "compressionMethod": 8,
++      "localHeaderOffset": 430089373,
++      "crc32": "d7f30bdd"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/gui.exe",
++      "uncompressedBytes": 11776,
++      "compressedBytes": 6447,
++      "compressionMethod": 8,
++      "localHeaderOffset": 430095455,
++      "crc32": "5f8412d7"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64.deb",
++      "uncompressedBytes": 384439298,
++      "compressedBytes": 382930453,
++      "compressionMethod": 8,
++      "localHeaderOffset": 430102088,
++      "crc32": "7a67afa0"
++    }
++  ]
++}
+diff --git a/docs/tests/linux-c3-reference-20261130/activation/input/linux-package-report.zip b/docs/tests/linux-c3-reference-20261130/activation/input/linux-package-report.zip
+new file mode 100644
+index 0000000000000000000000000000000000000000..15732628fb73b4718ba08c4072e17a433cfec111
+GIT binary patch
+literal 670
+zcmWIWW@Zs#-~d9kjJj9`Bp?Z77bIq9r<Nq==am%Y=cMZTWagDt=w%h>=WU%Fn0?zo
+zr1k!1ZN0XGY@VIDH@E(}wo!yjyR|fbX^ZyD8y9m<&(ckQ>-GQlhTCmZc-flwdK8qN
+z+j;5lg~v@ApLp9hy}tdTXVI};AMK*fJ>9puDldB8tGVsbrKy>wVa^i0Z|AvIe`!9t
+z#N(Q0ol@82Cr8hg_6j^$WV|a@K+yJ_cHom4&*QGk^{spEvumdD_Vx+7+ttL?*|Pd(
+z*S=Cr=s2gL+v1U`)P4BmhQ}(Wm!AoG6{E$gF_WpVNbAb333F7f1fw{&p0k+j5j1tK
+z7w3`*Of#pn3Kp&`sk`D^uJ<L@xO`8orjYA=Gx_lI{c0AE;@;;p@IAgEzs4odepf>D
+znjLpGuD*C9|0^F`pH=+ALvrsT_WrDK{JwJr)6~%3w}<#lWkPS1pWAblkI(mRW&g2V
+zSw$7A5A$@*xXb@%%hioBi5zdv6l^$f@wfKvN3WZYPcr*{;mf-u&+zHtv#%O&=D*ne
+zH}Bs3Y5#rR-}!xdn)aW*fF;=zk8bq&*AVbhBsDAG#nwYng=&+6(svnfo%mrg%~Qwc
+z)Ee%kMTci<ScpfiGfq*{{PbfzNBnx%hX<P{JubXkBVTzV_RfWU*-{eG7c-n$&zD+E
+zn_K-qwdC^6ea`D={QlqhS+|e%;@v-o*GMy&^RjpA-nmw|p*lyjr*-qXS#B?N4sAR1
+zTIRy+jE`G>um*UubF6os(ejItf#EAN14Do}Ba<#OA_*bOfszmeC@?H(1hH@?r~q$P
+QHjn~FAan=Pj!YmP02psAWB>pF
+
+literal 0
+HcmV?d00001
+
+diff --git a/docs/tests/linux-c3-reference-20261130/activation/input/pakketcontrole-Linux.json b/docs/tests/linux-c3-reference-20261130/activation/input/pakketcontrole-Linux.json
+new file mode 100644
+index 00000000..bc3c6136
+--- /dev/null
++++ b/docs/tests/linux-c3-reference-20261130/activation/input/pakketcontrole-Linux.json
+@@ -0,0 +1,32 @@
++{
++  "platform": "linux",
++  "programma": "open-office-studio",
++  "versie": "2026.48.2",
++  "pakketten": [
++    {
++      "naam": "Open Office Studio_2026.48.2_amd64.deb",
++      "bytes": 384439298,
++      "sha256": "f9c69bceeb93ee1274b089a52c24cb4b05a59e23b5799ee3e94e5998d41fbc6b",
++      "controles": [
++        "DEB-versie en architectuur",
++        "runtime-afhankelijkheden opgegeven",
++        "ELF x64 en bibliotheken gevonden",
++        "snelkoppeling en pictogram aanwezig",
++        "bestandskoppelingen (MimeType, Exec %F, MIME-pakket)"
++      ]
++    },
++    {
++      "naam": "Open Office Studio_2026.48.2_amd64.AppImage",
++      "bytes": 430451192,
++      "sha256": "bc3ef3de8c0be0ba542fc5c8dbee5a719214d3aac8bb6da548a6456c5e5d2861",
++      "controles": [
++        "AppImage type 2",
++        "SquashFS volledig uitgepakt",
++        "AppRun uitvoerbaar",
++        "ELF x64 en bibliotheken gevonden",
++        "snelkoppeling en pictogram aanwezig"
++      ]
++    }
++  ],
++  "installatie_en_native_bediening": "niet_gecontroleerd"
++}
+diff --git a/docs/tests/linux-c3-reference-20261130/activation/input/producer-artifacts.json b/docs/tests/linux-c3-reference-20261130/activation/input/producer-artifacts.json
+new file mode 100644
+index 00000000..9bb22202
+--- /dev/null
++++ b/docs/tests/linux-c3-reference-20261130/activation/input/producer-artifacts.json
+@@ -0,0 +1 @@
++{"total_count":3,"artifacts":[{"id":15380885258,"node_id":"MDg6QXJ0aWZhY3QxNTM4MDg4NTI1OA==","name":"pakketcontrole-Linux","size_in_bytes":670,"url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15380885258","archive_download_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15380885258/zip","expired":false,"digest":"sha256:1e06e5aa89bef45bd70afb5606a3ec351dd1c2aca5f1a5f327994d457ff568d3","created_at":"2026-11-30T13:01:43Z","updated_at":"2026-11-30T13:01:43Z","expires_at":"2027-02-28T12:40:25Z","workflow_run":{"id":46420878522,"repository_id":1427673882,"head_repository_id":1427673882,"head_branch":"codex/integratie-20261130-c3","head_sha":"9a9bdbab5692ea444030a2e8e5ba7a9be7e58280"}},{"id":15380367243,"node_id":"MDg6QXJ0aWZhY3QxNTM4MDM2NzI0Mw==","name":"native-linux-writer-roundtrip","size_in_bytes":255580,"url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15380367243","archive_download_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15380367243/zip","expired":false,"digest":"sha256:01b195ccd7eb070a29e5467e9138f6dc41902fa6040b86e70caeecb9aae73787","created_at":"2026-11-30T13:02:44Z","updated_at":"2026-11-30T13:02:44Z","expires_at":"2027-02-28T12:40:25Z","workflow_run":{"id":46420878522,"repository_id":1427673882,"head_repository_id":1427673882,"head_branch":"codex/integratie-20261130-c3","head_sha":"9a9bdbab5692ea444030a2e8e5ba7a9be7e58280"}},{"id":15378994879,"node_id":"MDg6QXJ0aWZhY3QxNTM3ODk5NDg3OQ==","name":"open-office-studio-Linux","size_in_bytes":813038091,"url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15378994879","archive_download_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15378994879/zip","expired":false,"digest":"sha256:1331ea18e6d00fb369c3c5d4bace083ca173e726fb036738b5667634261c19e2","created_at":"2026-11-30T13:01:42Z","updated_at":"2026-11-30T13:01:42Z","expires_at":"2027-02-28T12:40:25Z","workflow_run":{"id":46420878522,"repository_id":1427673882,"head_repository_id":1427673882,"head_branch":"codex/integratie-20261130-c3","head_sha":"9a9bdbab5692ea444030a2e8e5ba7a9be7e58280"}}]}
+\ No newline at end of file
+diff --git a/docs/tests/linux-c3-reference-20261130/activation/input/producer-jobs.json b/docs/tests/linux-c3-reference-20261130/activation/input/producer-jobs.json
+new file mode 100644
+index 00000000..061f28a7
+--- /dev/null
++++ b/docs/tests/linux-c3-reference-20261130/activation/input/producer-jobs.json
+@@ -0,0 +1 @@
++{"total_count":3,"jobs":[{"id":141855422831,"run_id":46420878522,"workflow_name":"Kantooromgeving controleren en bouwen","head_branch":"codex/integratie-20261130-c3","run_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/runs/46420878522","run_attempt":1,"node_id":"CR_kwDOVRiTGs8AAAAhBz35bw","head_sha":"9a9bdbab5692ea444030a2e8e5ba7a9be7e58280","url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/jobs/141855422831","html_url":"https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/46420878522/job/141855422831","status":"in_progress","conclusion":null,"created_at":"2026-11-30T12:40:26Z","started_at":"2026-11-30T12:40:27Z","completed_at":null,"name":"desktop (windows-latest)","steps":[{"name":"Set up job","status":"completed","conclusion":"success","number":1,"started_at":"2026-11-30T12:40:28Z","completed_at":"2026-11-30T12:40:30Z"},{"name":"Run actions/checkout@v4","status":"completed","conclusion":"success","number":2,"started_at":"2026-11-30T12:40:30Z","completed_at":"2026-11-30T12:40:44Z"},{"name":"Run actions/setup-node@v4","status":"completed","conclusion":"success","number":3,"started_at":"2026-11-30T12:40:44Z","completed_at":"2026-11-30T12:40:49Z"},{"name":"Run pnpm/action-setup@v4","status":"completed","conclusion":"success","number":4,"started_at":"2026-11-30T12:40:49Z","completed_at":"2026-11-30T12:40:51Z"},{"name":"Run dtolnay/rust-toolchain@stable","status":"completed","conclusion":"success","number":5,"started_at":"2026-11-30T12:40:51Z","completed_at":"2026-11-30T12:41:13Z"},{"name":"Run actions/setup-python@v5","status":"completed","conclusion":"success","number":6,"started_at":"2026-11-30T12:41:13Z","completed_at":"2026-11-30T12:41:13Z"},{"name":"Linux-bouwafhankelijkheden","status":"completed","conclusion":"skipped","number":7,"started_at":"2026-11-30T12:41:13Z","completed_at":"2026-11-30T12:41:13Z"},{"name":"Conversieruntime installeren","status":"completed","conclusion":"skipped","number":8,"started_at":"2026-11-30T12:41:13Z","completed_at":"2026-11-30T12:41:13Z"},{"name":"Run pnpm install --frozen-lockfile","status":"completed","conclusion":"success","number":9,"started_at":"2026-11-30T12:41:13Z","completed_at":"2026-11-30T12:41:22Z"},{"name":"Cache van de vastgepinde kantoorruntime","status":"completed","conclusion":"success","number":10,"started_at":"2026-11-30T12:41:22Z","completed_at":"2026-11-30T12:41:26Z"},{"name":"Run node scripts/voorbereiden-kantoorruntime.mjs","status":"completed","conclusion":"success","number":11,"started_at":"2026-11-30T12:41:26Z","completed_at":"2026-11-30T12:42:34Z"},{"name":"Lettertypencache","status":"completed","conclusion":"success","number":12,"started_at":"2026-11-30T12:42:34Z","completed_at":"2026-11-30T12:42:35Z"},{"name":"Run node scripts/haal-lettertypen.mjs","status":"completed","conclusion":"success","number":13,"started_at":"2026-11-30T12:42:35Z","completed_at":"2026-11-30T12:42:35Z"},{"name":"Woordenboekencache","status":"completed","conclusion":"success","number":14,"started_at":"2026-11-30T12:42:35Z","completed_at":"2026-11-30T12:42:36Z"},{"name":"Run node scripts/haal-woordenboeken.mjs","status":"completed","conclusion":"success","number":15,"started_at":"2026-11-30T12:42:36Z","completed_at":"2026-11-30T12:42:37Z"},{"name":"Run cargo test --manifest-path src/spelling/rust/Cargo.toml --locked --lib","status":"completed","conclusion":"success","number":16,"started_at":"2026-11-30T12:42:37Z","completed_at":"2026-11-30T12:42:42Z"},{"name":"Run node scripts/bouw-spelling-wasm.mjs","status":"completed","conclusion":"success","number":17,"started_at":"2026-11-30T12:42:42Z","completed_at":"2026-11-30T12:42:50Z"},{"name":"Run pnpm versie:check","status":"completed","conclusion":"success","number":18,"started_at":"2026-11-30T12:42:50Z","completed_at":"2026-11-30T12:42:51Z"},{"name":"Vastgelegde versleutelde proefbestanden ophalen","status":"completed","conclusion":"success","number":19,"started_at":"2026-11-30T12:42:51Z","completed_at":"2026-11-30T12:42:52Z"},{"name":"Run pnpm test","status":"completed","conclusion":"success","number":20,"started_at":"2026-11-30T12:42:52Z","completed_at":"2026-11-30T12:47:10Z"},{"name":"Run python -m unittest discover -s tests -v","status":"completed","conclusion":"success","number":21,"started_at":"2026-11-30T12:47:10Z","completed_at":"2026-11-30T12:47:13Z"},{"name":"Run node scripts/test-kantoor-engines.mjs","status":"completed","conclusion":"success","number":22,"started_at":"2026-11-30T12:47:13Z","completed_at":"2026-11-30T12:47:14Z"},{"name":"Run pnpm test:opdrachten","status":"completed","conclusion":"success","number":23,"started_at":"2026-11-30T12:47:14Z","completed_at":"2026-11-30T12:47:22Z"},{"name":"Experimenteel IFCX-bewaarvoorstel controleren","status":"completed","conclusion":"success","number":24,"started_at":"2026-11-30T12:47:22Z","completed_at":"2026-11-30T12:47:23Z"},{"name":"Windows-loader voorbereiden","status":"completed","conclusion":"success","number":25,"started_at":"2026-11-30T12:47:23Z","completed_at":"2026-11-30T12:47:42Z"},{"name":"Run pnpm build","status":"completed","conclusion":"success","number":26,"started_at":"2026-11-30T12:47:42Z","completed_at":"2026-11-30T12:49:05Z"},{"name":"Chromium voor offline Writer-opslag","status":"completed","conclusion":"skipped","number":27,"started_at":"2026-11-30T12:49:05Z","completed_at":"2026-11-30T12:49:05Z"},{"name":"Writer werkelijk offline bewerken, opslaan en heropenen","status":"completed","conclusion":"skipped","number":28,"started_at":"2026-11-30T12:49:05Z","completed_at":"2026-11-30T12:49:05Z"},{"name":"Native document-link path regressions","status":"completed","conclusion":"success","number":29,"started_at":"2026-11-30T12:49:05Z","completed_at":"2026-11-30T12:51:52Z"},{"name":"Vastgelegde MDB-, ACCDB- en Strict-proefbestanden ophalen","status":"completed","conclusion":"skipped","number":30,"started_at":"2026-11-30T12:51:52Z","completed_at":"2026-11-30T12:51:52Z"},{"name":"Gebouwde databaseparser controleren","status":"completed","conclusion":"skipped","number":31,"started_at":"2026-11-30T12:51:52Z","completed_at":"2026-11-30T12:51:52Z"},{"name":"Run cargo test --manifest-path src-tauri/Cargo.toml --locked","status":"completed","conclusion":"success","number":32,"started_at":"2026-11-30T12:51:52Z","completed_at":"2026-11-30T12:51:57Z"},{"name":"ODF, oudere formaten en PDF werkelijk converteren","status":"completed","conclusion":"skipped","number":33,"started_at":"2026-11-30T12:51:57Z","completed_at":"2026-11-30T12:51:57Z"},{"name":"Geconverteerde inhoud onafhankelijk controleren","status":"completed","conclusion":"skipped","number":34,"started_at":"2026-11-30T12:51:57Z","completed_at":"2026-11-30T12:51:57Z"},{"name":"Linux-pakket bouwen","status":"completed","conclusion":"skipped","number":35,"started_at":"2026-11-30T12:51:57Z","completed_at":"2026-11-30T12:51:57Z"},{"name":"Windows-pakket bouwen","status":"in_progress","conclusion":null,"number":36,"started_at":"2026-11-30T12:51:57Z","completed_at":null},{"name":"macOS-pakket bouwen","status":"pending","conclusion":null,"number":37,"started_at":null,"completed_at":null},{"name":"Werkelijke macOS-bundelidentiteit en handtekening vastleggen","status":"pending","conclusion":null,"number":38,"started_at":null,"completed_at":null},{"name":"Bestandskoppelingen in de gebouwde macOS-app controleren","status":"pending","conclusion":null,"number":39,"started_at":null,"completed_at":null},{"name":"Bestanden native via macOS openen bij starten en in de draaiende app","status":"pending","conclusion":null,"number":40,"started_at":null,"completed_at":null},{"name":"Linux-installers werkelijk uitpakken en controleren","status":"pending","conclusion":null,"number":41,"started_at":null,"completed_at":null},{"name":"Windows-installer werkelijk uitpakken en controleren","status":"pending","conclusion":null,"number":42,"started_at":null,"completed_at":null},{"name":"Run actions/upload-artifact@v4","status":"pending","conclusion":null,"number":43,"started_at":null,"completed_at":null},{"name":"Pakketrapport bewaren","status":"pending","conclusion":null,"number":44,"started_at":null,"completed_at":null},{"name":"Native Linux Writer edit, save and full application reopen","status":"pending","conclusion":null,"number":45,"started_at":null,"completed_at":null},{"name":"Preserve actual native Linux roundtrip proof","status":"pending","conclusion":null,"number":46,"started_at":null,"completed_at":null},{"name":"Post Woordenboekencache","status":"pending","conclusion":null,"number":86,"started_at":null,"completed_at":null},{"name":"Post Lettertypencache","status":"pending","conclusion":null,"number":87,"started_at":null,"completed_at":null},{"name":"Post Cache van de vastgepinde kantoorruntime","status":"pending","conclusion":null,"number":88,"started_at":null,"completed_at":null},{"name":"Post Run actions/setup-python@v5","status":"pending","conclusion":null,"number":89,"started_at":null,"completed_at":null},{"name":"Post Run pnpm/action-setup@v4","status":"pending","conclusion":null,"number":90,"started_at":null,"completed_at":null},{"name":"Post Run actions/setup-node@v4","status":"pending","conclusion":null,"number":91,"started_at":null,"completed_at":null},{"name":"Post Run actions/checkout@v4","status":"pending","conclusion":null,"number":92,"started_at":null,"completed_at":null}],"check_run_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/check-runs/141855422831","labels":["windows-latest"],"runner_id":1000165200,"runner_name":"GitHub Actions 1000165200","runner_group_id":0,"runner_group_name":"GitHub Actions"},{"id":141855423259,"run_id":46420878522,"workflow_name":"Kantooromgeving controleren en bouwen","head_branch":"codex/integratie-20261130-c3","run_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/runs/46420878522","run_attempt":1,"node_id":"CR_kwDOVRiTGs8AAAAhBz37Gw","head_sha":"9a9bdbab5692ea444030a2e8e5ba7a9be7e58280","url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/jobs/141855423259","html_url":"https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/46420878522/job/141855423259","status":"completed","conclusion":"success","created_at":"2026-11-30T12:40:26Z","started_at":"2026-11-30T12:40:28Z","completed_at":"2026-11-30T13:02:47Z","name":"desktop (ubuntu-22.04)","steps":[{"name":"Set up job","status":"completed","conclusion":"success","number":1,"started_at":"2026-11-30T12:40:28Z","completed_at":"2026-11-30T12:40:30Z"},{"name":"Run actions/checkout@v4","status":"completed","conclusion":"success","number":2,"started_at":"2026-11-30T12:40:30Z","completed_at":"2026-11-30T12:40:39Z"},{"name":"Run actions/setup-node@v4","status":"completed","conclusion":"success","number":3,"started_at":"2026-11-30T12:40:39Z","completed_at":"2026-11-30T12:40:42Z"},{"name":"Run pnpm/action-setup@v4","status":"completed","conclusion":"success","number":4,"started_at":"2026-11-30T12:40:42Z","completed_at":"2026-11-30T12:40:44Z"},{"name":"Run dtolnay/rust-toolchain@stable","status":"completed","conclusion":"success","number":5,"started_at":"2026-11-30T12:40:44Z","completed_at":"2026-11-30T12:40:56Z"},{"name":"Run actions/setup-python@v5","status":"completed","conclusion":"success","number":6,"started_at":"2026-11-30T12:40:56Z","completed_at":"2026-11-30T12:40:56Z"},{"name":"Linux-bouwafhankelijkheden","status":"completed","conclusion":"success","number":7,"started_at":"2026-11-30T12:40:56Z","completed_at":"2026-11-30T12:41:25Z"},{"name":"Conversieruntime installeren","status":"completed","conclusion":"skipped","number":8,"started_at":"2026-11-30T12:41:25Z","completed_at":"2026-11-30T12:41:25Z"},{"name":"Run pnpm install --frozen-lockfile","status":"completed","conclusion":"success","number":9,"started_at":"2026-11-30T12:41:25Z","completed_at":"2026-11-30T12:41:30Z"},{"name":"Cache van de vastgepinde kantoorruntime","status":"completed","conclusion":"success","number":10,"started_at":"2026-11-30T12:41:30Z","completed_at":"2026-11-30T12:41:32Z"},{"name":"Run node scripts/voorbereiden-kantoorruntime.mjs","status":"completed","conclusion":"success","number":11,"started_at":"2026-11-30T12:41:32Z","completed_at":"2026-11-30T12:41:59Z"},{"name":"Lettertypencache","status":"completed","conclusion":"success","number":12,"started_at":"2026-11-30T12:41:59Z","completed_at":"2026-11-30T12:42:00Z"},{"name":"Run node scripts/haal-lettertypen.mjs","status":"completed","conclusion":"success","number":13,"started_at":"2026-11-30T12:42:00Z","completed_at":"2026-11-30T12:42:00Z"},{"name":"Woordenboekencache","status":"completed","conclusion":"success","number":14,"started_at":"2026-11-30T12:42:00Z","completed_at":"2026-11-30T12:42:01Z"},{"name":"Run node scripts/haal-woordenboeken.mjs","status":"completed","conclusion":"success","number":15,"started_at":"2026-11-30T12:42:01Z","completed_at":"2026-11-30T12:42:01Z"},{"name":"Run cargo test --manifest-path src/spelling/rust/Cargo.toml --locked --lib","status":"completed","conclusion":"success","number":16,"started_at":"2026-11-30T12:42:01Z","completed_at":"2026-11-30T12:42:02Z"},{"name":"Run node scripts/bouw-spelling-wasm.mjs","status":"completed","conclusion":"success","number":17,"started_at":"2026-11-30T12:42:02Z","completed_at":"2026-11-30T12:42:08Z"},{"name":"Run pnpm versie:check","status":"completed","conclusion":"success","number":18,"started_at":"2026-11-30T12:42:08Z","completed_at":"2026-11-30T12:42:09Z"},{"name":"Vastgelegde versleutelde proefbestanden ophalen","status":"completed","conclusion":"success","number":19,"started_at":"2026-11-30T12:42:09Z","completed_at":"2026-11-30T12:42:09Z"},{"name":"Run pnpm test","status":"completed","conclusion":"success","number":20,"started_at":"2026-11-30T12:42:09Z","completed_at":"2026-11-30T12:46:07Z"},{"name":"Run python -m unittest discover -s tests -v","status":"completed","conclusion":"success","number":21,"started_at":"2026-11-30T12:46:07Z","completed_at":"2026-11-30T12:46:07Z"},{"name":"Run node scripts/test-kantoor-engines.mjs","status":"completed","conclusion":"success","number":22,"started_at":"2026-11-30T12:46:07Z","completed_at":"2026-11-30T12:46:08Z"},{"name":"Run pnpm test:opdrachten","status":"completed","conclusion":"success","number":23,"started_at":"2026-11-30T12:46:08Z","completed_at":"2026-11-30T12:46:15Z"},{"name":"Experimenteel IFCX-bewaarvoorstel controleren","status":"completed","conclusion":"success","number":24,"started_at":"2026-11-30T12:46:15Z","completed_at":"2026-11-30T12:46:15Z"},{"name":"Windows-loader voorbereiden","status":"completed","conclusion":"skipped","number":25,"started_at":"2026-11-30T12:46:15Z","completed_at":"2026-11-30T12:46:15Z"},{"name":"Run pnpm build","status":"completed","conclusion":"success","number":26,"started_at":"2026-11-30T12:46:15Z","completed_at":"2026-11-30T12:47:19Z"},{"name":"Chromium voor offline Writer-opslag","status":"completed","conclusion":"success","number":27,"started_at":"2026-11-30T12:47:19Z","completed_at":"2026-11-30T12:47:43Z"},{"name":"Writer werkelijk offline bewerken, opslaan en heropenen","status":"completed","conclusion":"success","number":28,"started_at":"2026-11-30T12:47:43Z","completed_at":"2026-11-30T12:47:49Z"},{"name":"Native document-link path regressions","status":"completed","conclusion":"success","number":29,"started_at":"2026-11-30T12:47:49Z","completed_at":"2026-11-30T12:50:11Z"},{"name":"Vastgelegde MDB-, ACCDB- en Strict-proefbestanden ophalen","status":"completed","conclusion":"success","number":30,"started_at":"2026-11-30T12:50:11Z","completed_at":"2026-11-30T12:50:12Z"},{"name":"Gebouwde databaseparser controleren","status":"completed","conclusion":"success","number":31,"started_at":"2026-11-30T12:50:12Z","completed_at":"2026-11-30T12:50:12Z"},{"name":"Run cargo test --manifest-path src-tauri/Cargo.toml --locked","status":"completed","conclusion":"success","number":32,"started_at":"2026-11-30T12:50:12Z","completed_at":"2026-11-30T12:50:24Z"},{"name":"ODF, oudere formaten en PDF werkelijk converteren","status":"completed","conclusion":"skipped","number":33,"started_at":"2026-11-30T12:50:24Z","completed_at":"2026-11-30T12:50:24Z"},{"name":"Geconverteerde inhoud onafhankelijk controleren","status":"completed","conclusion":"skipped","number":34,"started_at":"2026-11-30T12:50:24Z","completed_at":"2026-11-30T12:50:24Z"},{"name":"Linux-pakket bouwen","status":"completed","conclusion":"success","number":35,"started_at":"2026-11-30T12:50:24Z","completed_at":"2026-11-30T13:01:04Z"},{"name":"Windows-pakket bouwen","status":"completed","conclusion":"skipped","number":36,"started_at":"2026-11-30T13:01:04Z","completed_at":"2026-11-30T13:01:04Z"},{"name":"macOS-pakket bouwen","status":"completed","conclusion":"skipped","number":37,"started_at":"2026-11-30T13:01:04Z","completed_at":"2026-11-30T13:01:04Z"},{"name":"Werkelijke macOS-bundelidentiteit en handtekening vastleggen","status":"completed","conclusion":"skipped","number":38,"started_at":"2026-11-30T13:01:04Z","completed_at":"2026-11-30T13:01:04Z"},{"name":"Bestandskoppelingen in de gebouwde macOS-app controleren","status":"completed","conclusion":"skipped","number":39,"started_at":"2026-11-30T13:01:04Z","completed_at":"2026-11-30T13:01:04Z"},{"name":"Bestanden native via macOS openen bij starten en in de draaiende app","status":"completed","conclusion":"skipped","number":40,"started_at":"2026-11-30T13:01:04Z","completed_at":"2026-11-30T13:01:04Z"},{"name":"Linux-installers werkelijk uitpakken en controleren","status":"completed","conclusion":"success","number":41,"started_at":"2026-11-30T13:01:04Z","completed_at":"2026-11-30T13:01:12Z"},{"name":"Windows-installer werkelijk uitpakken en controleren","status":"completed","conclusion":"skipped","number":42,"started_at":"2026-11-30T13:01:12Z","completed_at":"2026-11-30T13:01:12Z"},{"name":"Run actions/upload-artifact@v4","status":"completed","conclusion":"success","number":43,"started_at":"2026-11-30T13:01:12Z","completed_at":"2026-11-30T13:01:42Z"},{"name":"Pakketrapport bewaren","status":"completed","conclusion":"success","number":44,"started_at":"2026-11-30T13:01:42Z","completed_at":"2026-11-30T13:01:43Z"},{"name":"Native Linux Writer edit, save and full application reopen","status":"completed","conclusion":"success","number":45,"started_at":"2026-11-30T13:01:43Z","completed_at":"2026-11-30T13:02:43Z"},{"name":"Preserve actual native Linux roundtrip proof","status":"completed","conclusion":"success","number":46,"started_at":"2026-11-30T13:02:43Z","completed_at":"2026-11-30T13:02:44Z"},{"name":"Post Woordenboekencache","status":"completed","conclusion":"success","number":86,"started_at":"2026-11-30T13:02:44Z","completed_at":"2026-11-30T13:02:44Z"},{"name":"Post Lettertypencache","status":"completed","conclusion":"success","number":87,"started_at":"2026-11-30T13:02:44Z","completed_at":"2026-11-30T13:02:44Z"},{"name":"Post Cache van de vastgepinde kantoorruntime","status":"completed","conclusion":"success","number":88,"started_at":"2026-11-30T13:02:44Z","completed_at":"2026-11-30T13:02:44Z"},{"name":"Post Run actions/setup-python@v5","status":"completed","conclusion":"success","number":89,"started_at":"2026-11-30T13:02:44Z","completed_at":"2026-11-30T13:02:45Z"},{"name":"Post Run pnpm/action-setup@v4","status":"completed","conclusion":"success","number":90,"started_at":"2026-11-30T13:02:45Z","completed_at":"2026-11-30T13:02:45Z"},{"name":"Post Run actions/setup-node@v4","status":"completed","conclusion":"success","number":91,"started_at":"2026-11-30T13:02:45Z","completed_at":"2026-11-30T13:02:45Z"},{"name":"Post Run actions/checkout@v4","status":"completed","conclusion":"success","number":92,"started_at":"2026-11-30T13:02:45Z","completed_at":"2026-11-30T13:02:45Z"},{"name":"Complete job","status":"completed","conclusion":"success","number":93,"started_at":"2026-11-30T13:02:45Z","completed_at":"2026-11-30T13:02:45Z"}],"check_run_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/check-runs/141855423259","labels":["ubuntu-22.04"],"runner_id":1000165201,"runner_name":"GitHub Actions 1000165201","runner_group_id":0,"runner_group_name":"GitHub Actions"},{"id":141855423378,"run_id":46420878522,"workflow_name":"Kantooromgeving controleren en bouwen","head_branch":"codex/integratie-20261130-c3","run_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/runs/46420878522","run_attempt":1,"node_id":"CR_kwDOVRiTGs8AAAAhBz37kg","head_sha":"9a9bdbab5692ea444030a2e8e5ba7a9be7e58280","url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/jobs/141855423378","html_url":"https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/46420878522/job/141855423378","status":"in_progress","conclusion":null,"created_at":"2026-11-30T12:40:26Z","started_at":"2026-11-30T12:40:28Z","completed_at":null,"name":"desktop (macos-latest)","steps":[{"name":"Set up job","status":"completed","conclusion":"success","number":1,"started_at":"2026-11-30T12:40:29Z","completed_at":"2026-11-30T12:40:31Z"},{"name":"Run actions/checkout@v4","status":"completed","conclusion":"success","number":2,"started_at":"2026-11-30T12:40:31Z","completed_at":"2026-11-30T12:40:45Z"},{"name":"Run actions/setup-node@v4","status":"completed","conclusion":"success","number":3,"started_at":"2026-11-30T12:40:45Z","completed_at":"2026-11-30T12:40:46Z"},{"name":"Run pnpm/action-setup@v4","status":"completed","conclusion":"success","number":4,"started_at":"2026-11-30T12:40:46Z","completed_at":"2026-11-30T12:40:47Z"},{"name":"Run dtolnay/rust-toolchain@stable","status":"completed","conclusion":"success","number":5,"started_at":"2026-11-30T12:40:48Z","completed_at":"2026-11-30T12:40:59Z"},{"name":"Run actions/setup-python@v5","status":"completed","conclusion":"success","number":6,"started_at":"2026-11-30T12:40:59Z","completed_at":"2026-11-30T12:41:00Z"},{"name":"Linux-bouwafhankelijkheden","status":"completed","conclusion":"skipped","number":7,"started_at":"2026-11-30T12:41:00Z","completed_at":"2026-11-30T12:41:00Z"},{"name":"Conversieruntime installeren","status":"completed","conclusion":"skipped","number":8,"started_at":"2026-11-30T12:41:00Z","completed_at":"2026-11-30T12:41:00Z"},{"name":"Run pnpm install --frozen-lockfile","status":"completed","conclusion":"success","number":9,"started_at":"2026-11-30T12:41:00Z","completed_at":"2026-11-30T12:41:08Z"},{"name":"Cache van de vastgepinde kantoorruntime","status":"completed","conclusion":"success","number":10,"started_at":"2026-11-30T12:41:08Z","completed_at":"2026-11-30T12:41:14Z"},{"name":"Run node scripts/voorbereiden-kantoorruntime.mjs","status":"completed","conclusion":"success","number":11,"started_at":"2026-11-30T12:41:14Z","completed_at":"2026-11-30T12:42:29Z"},{"name":"Lettertypencache","status":"completed","conclusion":"success","number":12,"started_at":"2026-11-30T12:42:29Z","completed_at":"2026-11-30T12:42:31Z"},{"name":"Run node scripts/haal-lettertypen.mjs","status":"completed","conclusion":"success","number":13,"started_at":"2026-11-30T12:42:31Z","completed_at":"2026-11-30T12:42:31Z"},{"name":"Woordenboekencache","status":"completed","conclusion":"success","number":14,"started_at":"2026-11-30T12:42:31Z","completed_at":"2026-11-30T12:42:32Z"},{"name":"Run node scripts/haal-woordenboeken.mjs","status":"completed","conclusion":"success","number":15,"started_at":"2026-11-30T12:42:32Z","completed_at":"2026-11-30T12:42:32Z"},{"name":"Run cargo test --manifest-path src/spelling/rust/Cargo.toml --locked --lib","status":"completed","conclusion":"success","number":16,"started_at":"2026-11-30T12:42:32Z","completed_at":"2026-11-30T12:42:40Z"},{"name":"Run node scripts/bouw-spelling-wasm.mjs","status":"completed","conclusion":"success","number":17,"started_at":"2026-11-30T12:42:40Z","completed_at":"2026-11-30T12:42:47Z"},{"name":"Run pnpm versie:check","status":"completed","conclusion":"success","number":18,"started_at":"2026-11-30T12:42:47Z","completed_at":"2026-11-30T12:42:47Z"},{"name":"Vastgelegde versleutelde proefbestanden ophalen","status":"completed","conclusion":"success","number":19,"started_at":"2026-11-30T12:42:47Z","completed_at":"2026-11-30T12:42:48Z"},{"name":"Run pnpm test","status":"completed","conclusion":"success","number":20,"started_at":"2026-11-30T12:42:48Z","completed_at":"2026-11-30T12:47:43Z"},{"name":"Run python -m unittest discover -s tests -v","status":"completed","conclusion":"success","number":21,"started_at":"2026-11-30T12:47:43Z","completed_at":"2026-11-30T12:47:44Z"},{"name":"Run node scripts/test-kantoor-engines.mjs","status":"completed","conclusion":"success","number":22,"started_at":"2026-11-30T12:47:44Z","completed_at":"2026-11-30T12:47:45Z"},{"name":"Run pnpm test:opdrachten","status":"completed","conclusion":"success","number":23,"started_at":"2026-11-30T12:47:45Z","completed_at":"2026-11-30T12:47:55Z"},{"name":"Experimenteel IFCX-bewaarvoorstel controleren","status":"completed","conclusion":"success","number":24,"started_at":"2026-11-30T12:47:55Z","completed_at":"2026-11-30T12:47:55Z"},{"name":"Windows-loader voorbereiden","status":"completed","conclusion":"skipped","number":25,"started_at":"2026-11-30T12:47:55Z","completed_at":"2026-11-30T12:47:55Z"},{"name":"Run pnpm build","status":"completed","conclusion":"success","number":26,"started_at":"2026-11-30T12:47:55Z","completed_at":"2026-11-30T12:50:01Z"},{"name":"Chromium voor offline Writer-opslag","status":"completed","conclusion":"skipped","number":27,"started_at":"2026-11-30T12:50:01Z","completed_at":"2026-11-30T12:50:01Z"},{"name":"Writer werkelijk offline bewerken, opslaan en heropenen","status":"completed","conclusion":"skipped","number":28,"started_at":"2026-11-30T12:50:01Z","completed_at":"2026-11-30T12:50:01Z"},{"name":"Native document-link path regressions","status":"completed","conclusion":"success","number":29,"started_at":"2026-11-30T12:50:01Z","completed_at":"2026-11-30T12:54:19Z"},{"name":"Vastgelegde MDB-, ACCDB- en Strict-proefbestanden ophalen","status":"completed","conclusion":"skipped","number":30,"started_at":"2026-11-30T12:54:19Z","completed_at":"2026-11-30T12:54:19Z"},{"name":"Gebouwde databaseparser controleren","status":"completed","conclusion":"skipped","number":31,"started_at":"2026-11-30T12:54:19Z","completed_at":"2026-11-30T12:54:19Z"},{"name":"Run cargo test --manifest-path src-tauri/Cargo.toml --locked","status":"completed","conclusion":"success","number":32,"started_at":"2026-11-30T12:54:19Z","completed_at":"2026-11-30T12:54:55Z"},{"name":"ODF, oudere formaten en PDF werkelijk converteren","status":"completed","conclusion":"skipped","number":33,"started_at":"2026-11-30T12:54:55Z","completed_at":"2026-11-30T12:54:55Z"},{"name":"Geconverteerde inhoud onafhankelijk controleren","status":"completed","conclusion":"skipped","number":34,"started_at":"2026-11-30T12:54:55Z","completed_at":"2026-11-30T12:54:55Z"},{"name":"Linux-pakket bouwen","status":"completed","conclusion":"skipped","number":35,"started_at":"2026-11-30T12:54:55Z","completed_at":"2026-11-30T12:54:55Z"},{"name":"Windows-pakket bouwen","status":"completed","conclusion":"skipped","number":36,"started_at":"2026-11-30T12:54:55Z","completed_at":"2026-11-30T12:54:55Z"},{"name":"macOS-pakket bouwen","status":"in_progress","conclusion":null,"number":37,"started_at":"2026-11-30T12:54:55Z","completed_at":null},{"name":"Werkelijke macOS-bundelidentiteit en handtekening vastleggen","status":"pending","conclusion":null,"number":38,"started_at":null,"completed_at":null},{"name":"Bestandskoppelingen in de gebouwde macOS-app controleren","status":"pending","conclusion":null,"number":39,"started_at":null,"completed_at":null},{"name":"Bestanden native via macOS openen bij starten en in de draaiende app","status":"pending","conclusion":null,"number":40,"started_at":null,"completed_at":null},{"name":"Linux-installers werkelijk uitpakken en controleren","status":"pending","conclusion":null,"number":41,"started_at":null,"completed_at":null},{"name":"Windows-installer werkelijk uitpakken en controleren","status":"pending","conclusion":null,"number":42,"started_at":null,"completed_at":null},{"name":"Run actions/upload-artifact@v4","status":"pending","conclusion":null,"number":43,"started_at":null,"completed_at":null},{"name":"Pakketrapport bewaren","status":"pending","conclusion":null,"number":44,"started_at":null,"completed_at":null},{"name":"Native Linux Writer edit, save and full application reopen","status":"pending","conclusion":null,"number":45,"started_at":null,"completed_at":null},{"name":"Preserve actual native Linux roundtrip proof","status":"pending","conclusion":null,"number":46,"started_at":null,"completed_at":null},{"name":"Post Woordenboekencache","status":"pending","conclusion":null,"number":86,"started_at":null,"completed_at":null},{"name":"Post Lettertypencache","status":"pending","conclusion":null,"number":87,"started_at":null,"completed_at":null},{"name":"Post Cache van de vastgepinde kantoorruntime","status":"pending","conclusion":null,"number":88,"started_at":null,"completed_at":null},{"name":"Post Run actions/setup-python@v5","status":"pending","conclusion":null,"number":89,"started_at":null,"completed_at":null},{"name":"Post Run pnpm/action-setup@v4","status":"pending","conclusion":null,"number":90,"started_at":null,"completed_at":null},{"name":"Post Run actions/setup-node@v4","status":"pending","conclusion":null,"number":91,"started_at":null,"completed_at":null},{"name":"Post Run actions/checkout@v4","status":"pending","conclusion":null,"number":92,"started_at":null,"completed_at":null}],"check_run_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/check-runs/141855423378","labels":["macos-latest"],"runner_id":1000165202,"runner_name":"GitHub Actions 1000165202","runner_group_id":0,"runner_group_name":"GitHub Actions"}]}
+\ No newline at end of file
+diff --git a/docs/tests/linux-c3-reference-20261130/activation/input/producer-run.json b/docs/tests/linux-c3-reference-20261130/activation/input/producer-run.json
+new file mode 100644
+index 00000000..c24244dc
+--- /dev/null
++++ b/docs/tests/linux-c3-reference-20261130/activation/input/producer-run.json
+@@ -0,0 +1 @@
++{"id":46420878522,"name":"Kantooromgeving controleren en bouwen","node_id":"WFR_kwLOVRiTGs8AAAAKzuZkug","head_branch":"codex/integratie-20261130-c3","head_sha":"9a9bdbab5692ea444030a2e8e5ba7a9be7e58280","path":".github/workflows/desktop.yml","display_title":"Kantooromgeving controleren en bouwen","run_number":588,"event":"workflow_dispatch","status":"in_progress","conclusion":null,"workflow_id":392414183,"check_suite_id":125558613491,"check_suite_node_id":"CS_kwDOVRiTGs8AAAAdO-Bl8w","url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/runs/46420878522","html_url":"https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/46420878522","pull_requests":[],"created_at":"2026-11-30T12:40:24Z","updated_at":"2026-11-30T12:40:29Z","actor":{"login":"jungle-diff","id":351891053,"node_id":"U_kgDOFPlubQ","avatar_url":"https://avatars.githubusercontent.com/u/351891053?v=4","gravatar_id":"","url":"https://api.github.com/users/jungle-diff","html_url":"https://github.com/jungle-diff","followers_url":"https://api.github.com/users/jungle-diff/followers","following_url":"https://api.github.com/users/jungle-diff/following{/other_user}","gists_url":"https://api.github.com/users/jungle-diff/gists{/gist_id}","starred_url":"https://api.github.com/users/jungle-diff/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/jungle-diff/subscriptions","organizations_url":"https://api.github.com/users/jungle-diff/orgs","repos_url":"https://api.github.com/users/jungle-diff/repos","events_url":"https://api.github.com/users/jungle-diff/events{/privacy}","received_events_url":"https://api.github.com/users/jungle-diff/received_events","type":"User","user_view_type":"public","site_admin":false},"run_attempt":1,"referenced_workflows":[],"run_started_at":"2026-11-30T12:40:24Z","triggering_actor":{"login":"jungle-diff","id":351891053,"node_id":"U_kgDOFPlubQ","avatar_url":"https://avatars.githubusercontent.com/u/351891053?v=4","gravatar_id":"","url":"https://api.github.com/users/jungle-diff","html_url":"https://github.com/jungle-diff","followers_url":"https://api.github.com/users/jungle-diff/followers","following_url":"https://api.github.com/users/jungle-diff/following{/other_user}","gists_url":"https://api.github.com/users/jungle-diff/gists{/gist_id}","starred_url":"https://api.github.com/users/jungle-diff/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/jungle-diff/subscriptions","organizations_url":"https://api.github.com/users/jungle-diff/orgs","repos_url":"https://api.github.com/users/jungle-diff/repos","events_url":"https://api.github.com/users/jungle-diff/events{/privacy}","received_events_url":"https://api.github.com/users/jungle-diff/received_events","type":"User","user_view_type":"public","site_admin":false},"jobs_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/runs/46420878522/attempts/1/jobs","logs_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/runs/46420878522/attempts/1/logs","check_suite_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/check-suites/125558613491","artifacts_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/runs/46420878522/artifacts","cancel_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/runs/46420878522/cancel","rerun_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/runs/46420878522/rerun","previous_attempt_url":null,"workflow_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/workflows/392414183","head_commit":{"id":"9a9bdbab5692ea444030a2e8e5ba7a9be7e58280","tree_id":"10d9689f84d53f30118a1a5f06a8dd086a5d9854","message":"qa: expose full macOS code-directory hash verbatim [skip ci]","timestamp":"2026-11-30T12:39:30Z","author":{"name":"jungle-diff","email":"alper@open-aec.com"},"committer":{"name":"jungle-diff","email":"alper@open-aec.com"}},"repository":{"id":1427673882,"node_id":"R_kgDOVRiTGg","name":"open-office-studio","full_name":"OpenAEC-Foundation/open-office-studio","private":false,"owner":{"login":"OpenAEC-Foundation","id":251322089,"node_id":"O_kgDODvre6Q","avatar_url":"https://avatars.githubusercontent.com/u/251322089?v=4","gravatar_id":"","url":"https://api.github.com/users/OpenAEC-Foundation","html_url":"https://github.com/OpenAEC-Foundation","followers_url":"https://api.github.com/users/OpenAEC-Foundation/followers","following_url":"https://api.github.com/users/OpenAEC-Foundation/following{/other_user}","gists_url":"https://api.github.com/users/OpenAEC-Foundation/gists{/gist_id}","starred_url":"https://api.github.com/users/OpenAEC-Foundation/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/OpenAEC-Foundation/subscriptions","organizations_url":"https://api.github.com/users/OpenAEC-Foundation/orgs","repos_url":"https://api.github.com/users/OpenAEC-Foundation/repos","events_url":"https://api.github.com/users/OpenAEC-Foundation/events{/privacy}","received_events_url":"https://api.github.com/users/OpenAEC-Foundation/received_events","type":"Organization","user_view_type":"public","site_admin":false},"html_url":"https://github.com/OpenAEC-Foundation/open-office-studio","description":"Open Office Studio — open-source kantoortoepassingen van het OpenAEC-ecosysteem","fork":false,"url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio","forks_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/forks","keys_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/keys{/key_id}","collaborators_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/collaborators{/collaborator}","teams_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/teams","hooks_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/hooks","issue_events_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/issues/events{/number}","events_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/events","assignees_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/assignees{/user}","branches_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/branches{/branch}","tags_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/tags","blobs_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/git/blobs{/sha}","git_tags_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/git/tags{/sha}","git_refs_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/git/refs{/sha}","trees_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/git/trees{/sha}","statuses_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/statuses/{sha}","languages_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/languages","stargazers_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/stargazers","contributors_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/contributors","subscribers_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/subscribers","subscription_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/subscription","commits_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/commits{/sha}","git_commits_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/git/commits{/sha}","comments_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/comments{/number}","issue_comment_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/issues/comments{/number}","contents_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/contents/{+path}","compare_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/compare/{base}...{head}","merges_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/merges","archive_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/{archive_format}{/ref}","downloads_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/downloads","issues_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/issues{/number}","pulls_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/pulls{/number}","milestones_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/milestones{/number}","notifications_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/notifications{?since,all,participating}","labels_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/labels{/name}","releases_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/releases{/id}","deployments_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/deployments"},"head_repository":{"id":1427673882,"node_id":"R_kgDOVRiTGg","name":"open-office-studio","full_name":"OpenAEC-Foundation/open-office-studio","private":false,"owner":{"login":"OpenAEC-Foundation","id":251322089,"node_id":"O_kgDODvre6Q","avatar_url":"https://avatars.githubusercontent.com/u/251322089?v=4","gravatar_id":"","url":"https://api.github.com/users/OpenAEC-Foundation","html_url":"https://github.com/OpenAEC-Foundation","followers_url":"https://api.github.com/users/OpenAEC-Foundation/followers","following_url":"https://api.github.com/users/OpenAEC-Foundation/following{/other_user}","gists_url":"https://api.github.com/users/OpenAEC-Foundation/gists{/gist_id}","starred_url":"https://api.github.com/users/OpenAEC-Foundation/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/OpenAEC-Foundation/subscriptions","organizations_url":"https://api.github.com/users/OpenAEC-Foundation/orgs","repos_url":"https://api.github.com/users/OpenAEC-Foundation/repos","events_url":"https://api.github.com/users/OpenAEC-Foundation/events{/privacy}","received_events_url":"https://api.github.com/users/OpenAEC-Foundation/received_events","type":"Organization","user_view_type":"public","site_admin":false},"html_url":"https://github.com/OpenAEC-Foundation/open-office-studio","description":"Open Office Studio — open-source kantoortoepassingen van het OpenAEC-ecosysteem","fork":false,"url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio","forks_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/forks","keys_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/keys{/key_id}","collaborators_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/collaborators{/collaborator}","teams_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/teams","hooks_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/hooks","issue_events_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/issues/events{/number}","events_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/events","assignees_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/assignees{/user}","branches_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/branches{/branch}","tags_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/tags","blobs_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/git/blobs{/sha}","git_tags_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/git/tags{/sha}","git_refs_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/git/refs{/sha}","trees_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/git/trees{/sha}","statuses_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/statuses/{sha}","languages_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/languages","stargazers_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/stargazers","contributors_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/contributors","subscribers_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/subscribers","subscription_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/subscription","commits_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/commits{/sha}","git_commits_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/git/commits{/sha}","comments_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/comments{/number}","issue_comment_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/issues/comments{/number}","contents_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/contents/{+path}","compare_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/compare/{base}...{head}","merges_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/merges","archive_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/{archive_format}{/ref}","downloads_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/downloads","issues_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/issues{/number}","pulls_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/pulls{/number}","milestones_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/milestones{/number}","notifications_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/notifications{?since,all,participating}","labels_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/labels{/name}","releases_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/releases{/id}","deployments_url":"https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/deployments"}}
+\ No newline at end of file
+diff --git a/docs/tests/linux-c3-reference-20261130/activation/input/queue-before-activation.json b/docs/tests/linux-c3-reference-20261130/activation/input/queue-before-activation.json
+new file mode 100644
+index 00000000..cd6f00c2
+--- /dev/null
++++ b/docs/tests/linux-c3-reference-20261130/activation/input/queue-before-activation.json
+@@ -0,0 +1 @@
++{"total_count":0,"workflow_runs":[]}
+\ No newline at end of file
+diff --git a/docs/tests/linux-c3-reference-20261130/activation/request.json b/docs/tests/linux-c3-reference-20261130/activation/request.json
+new file mode 100644
+index 00000000..8c115ca6
+--- /dev/null
++++ b/docs/tests/linux-c3-reference-20261130/activation/request.json
+@@ -0,0 +1,447 @@
++{
++  "schemaVersion": 1,
++  "nonce": "1f60de9e-39f5-42d7-a198-ff83876ef064",
++  "singleIssued": true,
++  "noRetry": true,
++  "issuedAt": "2026-11-30T13:09:11.596370+00:00",
++  "expiresAt": "2026-11-30T13:44:11.596370+00:00",
++  "rootThread": "01a1bf9c-9635-7733-aa46-eb3bd68262aa",
++  "rootGo": "Root geeft NU één nieuwe C3Linux25minallocation op reviewed immutable7aa39279 (f865baseline607326review + rootphase-delta9c56825d…), uitsluitend398/399/397+tablelast. EigenDesktop46420878522/a1/Linux141855423259 SUCCESS13:02:47Z, bron9a9b/tree10d968. Exact Office15378994879/813038091B/ZIP1331ea18e6d00fb369c3c5d4bace083ca173e726fb036738b5667634261c19e2. Enige DEB member 'deb/Open Office Studio_2026.48.2_amd64.deb'384439298B/SHAf9c69bceeb93ee1274b089a52c24cb4b05a59e23b5799ee3e94e5998d41fbc6b/CRC7a67afa0. Kleinreport15380885258/670B/ZIP1e06e5aa89bef45bd70afb5606a3ec351dd1c2aca5f1a5f327994d457ff568d3;raw1013B/SHA198ce5d92e484cac0df44b195be69ae7c35e5afdae25a1cbf7975cd9b8e1bf22. Alle30membersrootrangemanifest .local/integration-candidate-c3-20261130/linux-central-directory.json SHA14ea8039443d093289be9d2f33281b5b3fe85d07f01a72202cb517e983b9d828; smallreport+3rawAPIs daarnaast, hergebruikgeen2dekleinZIPdownload. Hele813MBZIP+memberinventaris+DEB/install/actualELF/14sourcepins/policyactualUA/new9refsseal/normalwait0/cleanup blijvenhostpreinputhard. Rootqueued0om13:04Z. Maak uitsluitendpackage/admininputdiff boven7aa+rootGOreceipt/verse nonce/issued+35minexpiry; eigenversequeuecheckvóóronpush; ééneigenUbuntu22host/25minfirstclock,7prep/15native/originelecleanupuploadreserves, geenretry/main/pub. Canonicalonpushroutezoalsvorigeallocationsmagprecieseenjobactiveren; registreeronlyownQAbranch,immutablecoreGitbytesmoetCIbewijzen. BijanderecodedeltaSTOPterreview; stuuractualrun/job/start/requesthashenadminpin. DitisconcreteGO,geenoudeC2input/quota.",
++  "rootGoSha256": "7b70d50a7484bd7b3310e914462795bba58a19b0156b78b3809e47a899839d6c",
++  "qaCodeCommit": "7aa39279f344affbac5f49feb068b17abecc8bd8",
++  "qaCodeTree": "b8c83bb2209e3551fb1e54a1ff9118c2f7d9fe58",
++  "immutableCodeFiles": [
++    {
++      "path": "scripts/qa-linux-candidate-482/budget.py",
++      "bytes": 1084,
++      "sha256": "f1f538d11b0fb6996ead46b3051779ca0ce1b41e4a2d9ee3fac35645ce768d0d"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/clipboard-contract.mjs",
++      "bytes": 1046,
++      "sha256": "318a481e0cd84a4f897737dc11629c763d45b8ff57c82ee01c897b2ee4d60f73"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/clipboard.mjs",
++      "bytes": 6474,
++      "sha256": "a03fc614088ebb856c7f7c4781fd1b39f17413c08d9ef4626d728fd4b0bc7e73"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/diagnostics.mjs",
++      "bytes": 1429,
++      "sha256": "05b87eb2b95a4c75a52b9205b79dd246803d508a838f35a847ab4cb112cab784"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/feedback-guard.mjs",
++      "bytes": 1443,
++      "sha256": "61266698d0b210c44afcadbbc6361edaed15c6d9512f859b37130235321821e1"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/files.py",
++      "bytes": 8009,
++      "sha256": "a331e8e591cf0455e40b5b18a33bb231abbd82d3054db9e3dee8f6735c76da3f"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/fixtures/.gitattributes",
++      "bytes": 14,
++      "sha256": "9c22a854b89aa2cfa17d6f53bf1adf876bc13597e511603a00affcb96827f24a"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/fixtures/bookmarks401-original.docx",
++      "bytes": 36839,
++      "sha256": "b738970e9a07f801dfac273640a01e6d01840f8a69f65dfdf5a64baec226272d"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/fixtures/table398-original.docx",
++      "bytes": 36662,
++      "sha256": "c32de032ca5ba726e9092a6d5fe52342fea9af6136cbbab20c5c023c1fdaf690"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/input-contract/.gitattributes",
++      "bytes": 9,
++      "sha256": "48747480eddba024928d03be9bf83dc579e5515768647507a767e8187a85c9ab"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/intake.py",
++      "bytes": 6876,
++      "sha256": "988183f170e248e35b1d979c2f02489c8e993d0426778a5cfecb11ecb777b0a3"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/isolation.mjs",
++      "bytes": 1158,
++      "sha256": "1765cf2a37667070805c6b7aa594914c650561d9a230a23e41408bd0ff36285f"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/launcher.py",
++      "bytes": 1584,
++      "sha256": "605b34a77c1e519dbde2669203fb22367405faec373eb68722814327ddff9134"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/native.mjs",
++      "bytes": 34449,
++      "sha256": "c62a883fd83cecdf726d2e42e964d6dd34127cbd8af7bbdd2a97af76dbc2b939"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/phases.mjs",
++      "bytes": 1422,
++      "sha256": "8a9814127ef353ce445202ff7e05f9cf741639b7a88fcae7c8d3738dc74ddcc1"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/prepare-host.sh",
++      "bytes": 982,
++      "sha256": "cb11846bff9e42bbc29ec54b639247be85ccbf8abaedd0177e14c01bff74670d"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/prepare.mjs",
++      "bytes": 2902,
++      "sha256": "4727515afb0f959db6b75e6f43ccce3ff9eaf7cec8119b8b51980da05ca0ef72"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/references.mjs",
++      "bytes": 3885,
++      "sha256": "fc98acdbabd6736871d9f82be1dfe44586460fbcf1c2e868ebbc561fdef1b195"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/review-clipboard.mjs",
++      "bytes": 1922,
++      "sha256": "2b98032c1b96b214f733a77674d307f247083d241a19483261924125bf5cd38c"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/review-controls.mjs",
++      "bytes": 3218,
++      "sha256": "e5548921910feb3dec5c1bf6bfbe9ceee6404846b60a1d9ed04cb8e48ecf8805"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/review-diagnostics.mjs",
++      "bytes": 4370,
++      "sha256": "66ae9e8bbfb08ba6df5eb3fb664e7d82f7815323c02618a423e20e90a75a8b2a"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/review-isolation.mjs",
++      "bytes": 1585,
++      "sha256": "e58714b2f7782427b70c7a567dda815c0a2a3ff47b9c2ba2886fb81e0b0e53fa"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/review-lifecycle.mjs",
++      "bytes": 4063,
++      "sha256": "0f9bfc3fbd78b5a33c9604164f2ee19f74fa410e0b4c49300dde075fe12df7e8"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/review-phases.mjs",
++      "bytes": 1996,
++      "sha256": "8534c4ce57318779c3f121240dcfd088ac97f3cad09a91797f8053913f915ccd"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/review-presentation.py",
++      "bytes": 2218,
++      "sha256": "200b79315bde3a6dd749aecf8380bba4b242fd1da81ada37cf04ccf4e8b13164"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/review-references.mjs",
++      "bytes": 3222,
++      "sha256": "3290546387697c348b4fc5456f5be07bd27fc6a81c22df368cc7312db6552333"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/review-runtime-policy.mjs",
++      "bytes": 2996,
++      "sha256": "681e1b582a78cb25dc85333917f0704de1d56f93ea9971f564748879e304655a"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/review-table-caret.mjs",
++      "bytes": 3037,
++      "sha256": "51df106d18438dd28c3e17e99b59e469eb999d1726fd4eafc4153fe3f18babe4"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/review-table-oracle.py",
++      "bytes": 2093,
++      "sha256": "166d925494d3a8296d835ae14f4a1f691543e5088edc4d22d41cbcc31e1e0360"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/review-table-wiring.mjs",
++      "bytes": 4029,
++      "sha256": "f16d7c309150de65357ab8cd047fa87679c6e78217c8355ce2592fdb4b229d76"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/runtime-policy.mjs",
++      "bytes": 2432,
++      "sha256": "094b166fec5f103def95bae9be20382a9f826f25c4317ec0988a123c87cb2ed2"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/table-caret-plan.json",
++      "bytes": 2639,
++      "sha256": "4df39189b622b411549ede0184b9bcd71a2dda3e499eac114bfd1ea1f77b7b08"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/table-caret.mjs",
++      "bytes": 4303,
++      "sha256": "b12c5b8605e21ba9438997a4c96bbd26db5e5fb89340afe5ad7b671596248140"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/table-oracle.py",
++      "bytes": 2712,
++      "sha256": "8423d44eb427c76f75bcb801f69534fa8214212aaf8060e95c92a3501cddbfd7"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/workflow.yml.disabled",
++      "bytes": 2875,
++      "sha256": "65898c36da8c7ed7d7e2a9b1a779537d93270b2693700ce37ba23103d871d418"
++    }
++  ],
++  "adminPaths": [
++    "scripts/qa-linux-candidate-482/plan.json",
++    ".github/workflows/linux-c3-reference-482.yml",
++    "scripts/qa-linux-candidate-482/input-contract/linux-central-directory.json",
++    "scripts/qa-linux-candidate-482/input-contract/pakketcontrole-Linux.json",
++    "docs/tests/linux-c3-reference-20261130/activation/.gitattributes",
++    "docs/tests/linux-c3-reference-20261130/activation/request.json",
++    "docs/tests/linux-c3-reference-20261130/activation/activation.patch",
++    "docs/tests/linux-c3-reference-20261130/activation/input/7aa-phase-review.json",
++    "docs/tests/linux-c3-reference-20261130/activation/input/f865-code-review.json",
++    "docs/tests/linux-c3-reference-20261130/activation/input/linux-central-directory.json",
++    "docs/tests/linux-c3-reference-20261130/activation/input/linux-package-report.zip",
++    "docs/tests/linux-c3-reference-20261130/activation/input/pakketcontrole-Linux.json",
++    "docs/tests/linux-c3-reference-20261130/activation/input/producer-artifacts.json",
++    "docs/tests/linux-c3-reference-20261130/activation/input/producer-jobs.json",
++    "docs/tests/linux-c3-reference-20261130/activation/input/producer-run.json",
++    "docs/tests/linux-c3-reference-20261130/activation/input/queue-before-activation.json"
++  ],
++  "adminDataFiles": [
++    {
++      "path": "docs/tests/linux-c3-reference-20261130/activation/input/7aa-phase-review.json",
++      "bytes": 633,
++      "sha256": "9c56825de28f0613d7f3be736a92e8cde2482f1cb466e3f7a9c2574ee3510763"
++    },
++    {
++      "path": "docs/tests/linux-c3-reference-20261130/activation/input/f865-code-review.json",
++      "bytes": 12188,
++      "sha256": "607326b2d61bb6b1414056f1f72b807e1dff6050bdb6ce66d07f3e34ef47084b"
++    },
++    {
++      "path": "docs/tests/linux-c3-reference-20261130/activation/input/linux-central-directory.json",
++      "bytes": 9980,
++      "sha256": "14ea8039443d093289be9d2f33281b5b3fe85d07f01a72202cb517e983b9d828"
++    },
++    {
++      "path": "docs/tests/linux-c3-reference-20261130/activation/input/linux-package-report.zip",
++      "bytes": 670,
++      "sha256": "1e06e5aa89bef45bd70afb5606a3ec351dd1c2aca5f1a5f327994d457ff568d3"
++    },
++    {
++      "path": "docs/tests/linux-c3-reference-20261130/activation/input/pakketcontrole-Linux.json",
++      "bytes": 1013,
++      "sha256": "198ce5d92e484cac0df44b195be69ae7c35e5afdae25a1cbf7975cd9b8e1bf22"
++    },
++    {
++      "path": "docs/tests/linux-c3-reference-20261130/activation/input/producer-artifacts.json",
++      "bytes": 2285,
++      "sha256": "9d963e048093f62ade6af775dc0c8798e37249257c479beff9e9d57237c764e3"
++    },
++    {
++      "path": "docs/tests/linux-c3-reference-20261130/activation/input/producer-jobs.json",
++      "bytes": 29980,
++      "sha256": "4c51fb503ee9d0225087efc56adc71b4c85462e8037ab0c308749c96215d3ae8"
++    },
++    {
++      "path": "docs/tests/linux-c3-reference-20261130/activation/input/producer-run.json",
++      "bytes": 14119,
++      "sha256": "aa68c1b08faa314aad0869331cbc7b5aa63e1dc005384d815e89051ae020f8e1"
++    },
++    {
++      "path": "docs/tests/linux-c3-reference-20261130/activation/input/queue-before-activation.json",
++      "bytes": 36,
++      "sha256": "a2790a384d7d281e7395679000c35d27768d89dbd7052f725b8f4688beb59915"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/input-contract/linux-central-directory.json",
++      "bytes": 9980,
++      "sha256": "14ea8039443d093289be9d2f33281b5b3fe85d07f01a72202cb517e983b9d828"
++    },
++    {
++      "path": "scripts/qa-linux-candidate-482/input-contract/pakketcontrole-Linux.json",
++      "bytes": 1013,
++      "sha256": "198ce5d92e484cac0df44b195be69ae7c35e5afdae25a1cbf7975cd9b8e1bf22"
++    }
++  ],
++  "application": {
++    "commit": "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280",
++    "tree": "10d9689f84d53f30118a1a5f06a8dd086a5d9854",
++    "version": "2026.48.2"
++  },
++  "producer": {
++    "run": 46420878522,
++    "job": 141855423259,
++    "attempt": 1,
++    "artifactId": 15378994879,
++    "artifactZipSha256": "1331ea18e6d00fb369c3c5d4bace083ca173e726fb036738b5667634261c19e2",
++    "artifactBytes": 813038091,
++    "packageMember": "deb/Open Office Studio_2026.48.2_amd64.deb",
++    "packageSha256": "f9c69bceeb93ee1274b089a52c24cb4b05a59e23b5799ee3e94e5998d41fbc6b",
++    "packageBytes": 384439298,
++    "canonicalReportSha256": "198ce5d92e484cac0df44b195be69ae7c35e5afdae25a1cbf7975cd9b8e1bf22",
++    "installedPayloadSha256": null,
++    "reportArtifact": {
++      "id": 15380885258,
++      "bytes": 670,
++      "sha256": "1e06e5aa89bef45bd70afb5606a3ec351dd1c2aca5f1a5f327994d457ff568d3"
++    },
++    "reportMember": "pakketcontrole-Linux.json",
++    "centralDirectorySha256": "14ea8039443d093289be9d2f33281b5b3fe85d07f01a72202cb517e983b9d828"
++  },
++  "sourceInputs": [
++    {
++      "path": "scripts/proef-native-linux-basis.mjs",
++      "bytes": 14471,
++      "sha256": "10be1e73a26e0bbaffabacdb272ca7563c1b9d892df39b203f6e6647dcb50868",
++      "gitBlob": "9be775c94fa988d7a3d18c189a4d5a8c8de9c6d2"
++    },
++    {
++      "path": "docs/tests/ctrl-backspace-20261130/preflight.docx",
++      "bytes": 36620,
++      "sha256": "0ade183fe9fae3e871b0590996afba8338f02e7fa59d2cf1699a0857d688c6dd",
++      "gitBlob": "c756393355133cd783e9ef23384b0a0fdae2dab3"
++    },
++    {
++      "path": "docs/tests/ctrl-backspace-20261130/pptx-baseline.pptx",
++      "bytes": 28316,
++      "sha256": "b0460aae3ae5fc7dd43a87e902da38471c9bb68206eaf2d289433e1bd19c97a2",
++      "gitBlob": "acc68df10b861e1f76634b4c1f64c284329dd72a"
++    },
++    {
++      "path": "docs/tests/ctrl-backspace-20261130/ctrl-backspace-baseline.docx",
++      "bytes": 36620,
++      "sha256": "93d117f4fb26f0d14a01adf2dd4459944aa9a003469fa4e787e4842d05ca980e",
++      "gitBlob": "d43e4f164cef3bb48d3458e8f8abeee74f3251fa"
++    },
++    {
++      "path": "docs/tests/ctrl-backspace-20261130/fixed-writer/report.json",
++      "bytes": 4043,
++      "sha256": "9fccf2ac576971a64085df79485afe12373a53b6ee82c77f31646c853712ff7e",
++      "gitBlob": "f14fb86b171c4435e7b0f2c0a382ffc25fff1570"
++    },
++    {
++      "path": "docs/tests/issue399-20261130/retained/browser4/executed-browser.mjs",
++      "bytes": 6888,
++      "sha256": "db8d6aedbf9f86dd0b9330eafe10adab965ed91370f01bb7b045f852a926661a",
++      "gitBlob": "822113c41f94c2b84f126e98fd1d65e8b6b0ae28"
++    },
++    {
++      "path": "src/feedback/FeedbackKnop.tsx",
++      "bytes": 5472,
++      "sha256": "548a722173338eaab59da9849b7d57920fc6c0d00022b5509e62042e0a825b10",
++      "gitBlob": "6e3559532e46b66931c6cf4e388ce82554555bc2"
++    },
++    {
++      "path": "src/feedback/service.ts",
++      "bytes": 4671,
++      "sha256": "85e24fa677519ea390f3fc7b4ffc5861c57b44e830c732118e68dcd436e437fb",
++      "gitBlob": "65216e1f3fb447d393b6f4d3e6f0cba79c7660b8"
++    },
++    {
++      "path": "src/tekst/zoeken/ZoekPaneel.tsx",
++      "bytes": 24901,
++      "sha256": "cbe9adf3c4532bd6c05a222e8f6d1de40bd1b25be14355c462b09d2e168ec1c0",
++      "gitBlob": "7ffb717f7f8a697f4dfa44c9e3cf3ea2361dc318"
++    },
++    {
++      "path": "src/tekst/zoeken/ganaar.ts",
++      "bytes": 12566,
++      "sha256": "8961e3fcd79e7eea1435bdd38d3c2c5c491b67ddb760e27e3cdb2ee922a2e8df",
++      "gitBlob": "8b1f64d2ae3c6f0ec6577b0c8f8c04ac2547af85"
++    },
++    {
++      "path": "src/werkruimte/Dialoog.tsx",
++      "bytes": 3988,
++      "sha256": "2a17f5ea5d139233d101a1fdfcb3ae66f9921597614addff5412f8b66fb82e8e",
++      "gitBlob": "e629aa21c89ef15f759a790ffa1294ddd7994cf6"
++    },
++    {
++      "path": "src/i18n/locales/en/writer.json",
++      "bytes": 86269,
++      "sha256": "8999478c618ccba7f864066b6eee9d31df5862cc7d7163704653a7c2da8befb0",
++      "gitBlob": "a3a863e3b6ebb7ab77d9ecb69f0e8cafb6e9d503"
++    },
++    {
++      "path": "src/tekst/bewerken/woordwissen.ts",
++      "bytes": 1775,
++      "sha256": "163ed30ce03ba02f62e818003ebfb3d52015a5a5038f6c6810884ac39c38e768",
++      "gitBlob": "a6bd16eba8c8d6b46773683394346c13f9efd9f1"
++    },
++    {
++      "path": "scripts/presentatie-woordwissen.ts",
++      "bytes": 1847,
++      "sha256": "1338bdbf2ec9e8c1a1f3b3a3fd922f973de5ffe9974d99401c3f493394f3bc72",
++      "gitBlob": "231b1441cc25e0fcf880e71299ebdd630f622853"
++    }
++  ],
++  "tableCaretProbe": {
++    "enabled": true,
++    "uiSourceInputs": [
++      {
++        "path": "src/tekst/zoeken/ZoekPaneel.tsx",
++        "bytes": 24901,
++        "sha256": "cbe9adf3c4532bd6c05a222e8f6d1de40bd1b25be14355c462b09d2e168ec1c0",
++        "gitBlob": "7ffb717f7f8a697f4dfa44c9e3cf3ea2361dc318"
++      },
++      {
++        "path": "src/tekst/zoeken/ganaar.ts",
++        "bytes": 12566,
++        "sha256": "8961e3fcd79e7eea1435bdd38d3c2c5c491b67ddb760e27e3cdb2ee922a2e8df",
++        "gitBlob": "8b1f64d2ae3c6f0ec6577b0c8f8c04ac2547af85"
++      },
++      {
++        "path": "src/werkruimte/Dialoog.tsx",
++        "bytes": 3988,
++        "sha256": "2a17f5ea5d139233d101a1fdfcb3ae66f9921597614addff5412f8b66fb82e8e",
++        "gitBlob": "e629aa21c89ef15f759a790ffa1294ddd7994cf6"
++      },
++      {
++        "path": "src/i18n/locales/en/writer.json",
++        "bytes": 86269,
++        "sha256": "8999478c618ccba7f864066b6eee9d31df5862cc7d7163704653a7c2da8befb0",
++        "gitBlob": "a3a863e3b6ebb7ab77d9ecb69f0e8cafb6e9d503"
++      }
++    ],
++    "fixtureSha256": "c32de032ca5ba726e9092a6d5fe52342fea9af6136cbbab20c5c023c1fdaf690",
++    "positionControl": "Actual GoToTable1/End/Q/saved cell1:1:1offset14 then Undo/saved mainbody restored before word delete",
++    "sourcePackageHostReviewRequired": true
++  },
++  "runtimePolicy": {
++    "sources": [
++      {
++        "path": "src/tekst/bewerken/woordwissen.ts",
++        "bytes": 1775,
++        "sha256": "163ed30ce03ba02f62e818003ebfb3d52015a5a5038f6c6810884ac39c38e768",
++        "gitBlob": "a6bd16eba8c8d6b46773683394346c13f9efd9f1"
++      },
++      {
++        "path": "scripts/presentatie-woordwissen.ts",
++        "bytes": 1847,
++        "sha256": "1338bdbf2ec9e8c1a1f3b3a3fd922f973de5ffe9974d99401c3f493394f3bc72",
++        "gitBlob": "231b1441cc25e0fcf880e71299ebdd630f622853"
++      }
++    ],
++    "requiredBeforeReferenceAndEngine": true,
++    "actualUserAgentAndPlatformRequired": true,
++    "pendingExactC3SourcePins": false
++  },
++  "workflow": ".github/workflows/linux-c3-reference-482.yml",
++  "workflowRef": "OpenAEC-Foundation/open-office-studio/.github/workflows/linux-c3-reference-482.yml@refs/heads/codex/linux-c3-reference-20261130",
++  "branch": "codex/linux-c3-reference-20261130",
++  "queuedCriticalCheck": {
++    "observedAt": "2026-11-30T13:09:11.596370+00:00",
++    "totalQueued": 0
++  },
++  "host": "ubuntu-22.04",
++  "hostMaxMinutes": 25,
++  "scope": [
++    "398",
++    "399",
++    "397",
++    "table-last"
++  ],
++  "explicitNotRun": [
++    "27",
++    "380",
++    "401"
++  ]
++}
+diff --git a/scripts/qa-linux-candidate-482/input-contract/linux-central-directory.json b/scripts/qa-linux-candidate-482/input-contract/linux-central-directory.json
+index 5d0c57b3..48f8e1ca 100644
+--- a/scripts/qa-linux-candidate-482/input-contract/linux-central-directory.json
++++ b/scripts/qa-linux-candidate-482/input-contract/linux-central-directory.json
+@@ -1,12 +1,250 @@
+ {
+-  "status": "pending-official-C3-member manifest",
+-  "application": {
+-    "commit": "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280",
+-    "tree": "10d9689f84d53f30118a1a5f06a8dd086a5d9854",
+-    "version": "2026.48.2"
+-  },
+-  "producerRun": 46420878522,
+-  "linuxJob": 141855423259,
+-  "artifactId": null,
+-  "members": null
++  "artifactId": 15378994879,
++  "officialArchiveBytes": 813038091,
++  "partialReadBytes": 65557,
++  "wholeArchiveHashVerifiedLocally": false,
++  "centralDirectoryOffset": 813032629,
++  "centralDirectoryBytes": 5440,
++  "members": [
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/pip/_vendor/distlib/t32.exe",
++      "uncompressedBytes": 97792,
++      "compressedBytes": 49492,
++      "compressionMethod": 8,
++      "localHeaderOffset": 0,
++      "crc32": "12794a84"
++    },
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/pip/_vendor/distlib/t64-arm.exe",
++      "uncompressedBytes": 182784,
++      "compressedBytes": 83776,
++      "compressionMethod": 8,
++      "localHeaderOffset": 49678,
++      "crc32": "017a089c"
++    },
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/pip/_vendor/distlib/t64.exe",
++      "uncompressedBytes": 108032,
++      "compressedBytes": 53654,
++      "compressionMethod": 8,
++      "localHeaderOffset": 133644,
++      "crc32": "1903655c"
++    },
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/pip/_vendor/distlib/w32.exe",
++      "uncompressedBytes": 91648,
++      "compressedBytes": 47388,
++      "compressionMethod": 8,
++      "localHeaderOffset": 187484,
++      "crc32": "606e9495"
++    },
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/pip/_vendor/distlib/w64-arm.exe",
++      "uncompressedBytes": 168448,
++      "compressedBytes": 79810,
++      "compressionMethod": 8,
++      "localHeaderOffset": 235058,
++      "crc32": "da0b442d"
++    },
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/cli-32.exe",
++      "uncompressedBytes": 11776,
++      "compressedBytes": 6453,
++      "compressionMethod": 8,
++      "localHeaderOffset": 315058,
++      "crc32": "aaa65235"
++    },
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/pip/_vendor/distlib/w64.exe",
++      "uncompressedBytes": 101888,
++      "compressedBytes": 51853,
++      "compressionMethod": 8,
++      "localHeaderOffset": 321691,
++      "crc32": "2ea2f0fe"
++    },
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/cli-64.exe",
++      "uncompressedBytes": 14336,
++      "compressedBytes": 7112,
++      "compressionMethod": 8,
++      "localHeaderOffset": 373730,
++      "crc32": "c001a402"
++    },
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/cli-arm64.exe",
++      "uncompressedBytes": 13824,
++      "compressedBytes": 5891,
++      "compressionMethod": 8,
++      "localHeaderOffset": 381022,
++      "crc32": "9da34ede"
++    },
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/cli.exe",
++      "uncompressedBytes": 11776,
++      "compressedBytes": 6453,
++      "compressionMethod": 8,
++      "localHeaderOffset": 387096,
++      "crc32": "aaa65235"
++    },
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/gui-32.exe",
++      "uncompressedBytes": 11776,
++      "compressedBytes": 6447,
++      "compressionMethod": 8,
++      "localHeaderOffset": 393726,
++      "crc32": "5f8412d7"
++    },
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/gui-64.exe",
++      "uncompressedBytes": 14336,
++      "compressedBytes": 7099,
++      "compressionMethod": 8,
++      "localHeaderOffset": 400353,
++      "crc32": "dd28b880"
++    },
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/gui-arm64.exe",
++      "uncompressedBytes": 13824,
++      "compressedBytes": 5890,
++      "compressionMethod": 8,
++      "localHeaderOffset": 407632,
++      "crc32": "d7f30bdd"
++    },
++    {
++      "name": "appimage/Open Office Studio.AppDir/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/gui.exe",
++      "uncompressedBytes": 11776,
++      "compressedBytes": 6447,
++      "compressionMethod": 8,
++      "localHeaderOffset": 413705,
++      "crc32": "5f8412d7"
++    },
++    {
++      "name": "appimage/Open Office Studio_2026.48.2_amd64.AppImage",
++      "uncompressedBytes": 430451192,
++      "compressedBytes": 429261206,
++      "compressionMethod": 8,
++      "localHeaderOffset": 420329,
++      "crc32": "18101397"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/pip/_vendor/distlib/t32.exe",
++      "uncompressedBytes": 97792,
++      "compressedBytes": 49492,
++      "compressionMethod": 8,
++      "localHeaderOffset": 429681633,
++      "crc32": "12794a84"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/pip/_vendor/distlib/t64-arm.exe",
++      "uncompressedBytes": 182784,
++      "compressedBytes": 83776,
++      "compressionMethod": 8,
++      "localHeaderOffset": 429731320,
++      "crc32": "017a089c"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/pip/_vendor/distlib/t64.exe",
++      "uncompressedBytes": 108032,
++      "compressedBytes": 53654,
++      "compressionMethod": 8,
++      "localHeaderOffset": 429815295,
++      "crc32": "1903655c"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/pip/_vendor/distlib/w32.exe",
++      "uncompressedBytes": 91648,
++      "compressedBytes": 47388,
++      "compressionMethod": 8,
++      "localHeaderOffset": 429869144,
++      "crc32": "606e9495"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/pip/_vendor/distlib/w64-arm.exe",
++      "uncompressedBytes": 168448,
++      "compressedBytes": 79810,
++      "compressionMethod": 8,
++      "localHeaderOffset": 429916727,
++      "crc32": "da0b442d"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/pip/_vendor/distlib/w64.exe",
++      "uncompressedBytes": 101888,
++      "compressedBytes": 51853,
++      "compressionMethod": 8,
++      "localHeaderOffset": 429996736,
++      "crc32": "2ea2f0fe"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/cli-32.exe",
++      "uncompressedBytes": 11776,
++      "compressedBytes": 6453,
++      "compressionMethod": 8,
++      "localHeaderOffset": 430048784,
++      "crc32": "aaa65235"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/cli-arm64.exe",
++      "uncompressedBytes": 13824,
++      "compressedBytes": 5891,
++      "compressionMethod": 8,
++      "localHeaderOffset": 430055426,
++      "crc32": "9da34ede"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/cli-64.exe",
++      "uncompressedBytes": 14336,
++      "compressedBytes": 7112,
++      "compressionMethod": 8,
++      "localHeaderOffset": 430061509,
++      "crc32": "c001a402"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/cli.exe",
++      "uncompressedBytes": 11776,
++      "compressedBytes": 6453,
++      "compressionMethod": 8,
++      "localHeaderOffset": 430068810,
++      "crc32": "aaa65235"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/gui-32.exe",
++      "uncompressedBytes": 11776,
++      "compressedBytes": 6447,
++      "compressionMethod": 8,
++      "localHeaderOffset": 430075449,
++      "crc32": "5f8412d7"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/gui-64.exe",
++      "uncompressedBytes": 14336,
++      "compressedBytes": 7099,
++      "compressionMethod": 8,
++      "localHeaderOffset": 430082085,
++      "crc32": "dd28b880"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/gui-arm64.exe",
++      "uncompressedBytes": 13824,
++      "compressedBytes": 5890,
++      "compressionMethod": 8,
++      "localHeaderOffset": 430089373,
++      "crc32": "d7f30bdd"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64/data/usr/libexec/Open Office Studio/kantoorruntime/program/python-core-3.13.17/lib/setuptools/gui.exe",
++      "uncompressedBytes": 11776,
++      "compressedBytes": 6447,
++      "compressionMethod": 8,
++      "localHeaderOffset": 430095455,
++      "crc32": "5f8412d7"
++    },
++    {
++      "name": "deb/Open Office Studio_2026.48.2_amd64.deb",
++      "uncompressedBytes": 384439298,
++      "compressedBytes": 382930453,
++      "compressionMethod": 8,
++      "localHeaderOffset": 430102088,
++      "crc32": "7a67afa0"
++    }
++  ]
+ }
+diff --git a/scripts/qa-linux-candidate-482/input-contract/pakketcontrole-Linux.json b/scripts/qa-linux-candidate-482/input-contract/pakketcontrole-Linux.json
+index 156c4aeb..bc3c6136 100644
+--- a/scripts/qa-linux-candidate-482/input-contract/pakketcontrole-Linux.json
++++ b/scripts/qa-linux-candidate-482/input-contract/pakketcontrole-Linux.json
+@@ -1,12 +1,32 @@
+ {
+-  "status": "pending-official-C3-canonical package report",
+-  "application": {
+-    "commit": "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280",
+-    "tree": "10d9689f84d53f30118a1a5f06a8dd086a5d9854",
+-    "version": "2026.48.2"
+-  },
+-  "producerRun": 46420878522,
+-  "linuxJob": 141855423259,
+-  "artifactId": null,
+-  "members": null
++  "platform": "linux",
++  "programma": "open-office-studio",
++  "versie": "2026.48.2",
++  "pakketten": [
++    {
++      "naam": "Open Office Studio_2026.48.2_amd64.deb",
++      "bytes": 384439298,
++      "sha256": "f9c69bceeb93ee1274b089a52c24cb4b05a59e23b5799ee3e94e5998d41fbc6b",
++      "controles": [
++        "DEB-versie en architectuur",
++        "runtime-afhankelijkheden opgegeven",
++        "ELF x64 en bibliotheken gevonden",
++        "snelkoppeling en pictogram aanwezig",
++        "bestandskoppelingen (MimeType, Exec %F, MIME-pakket)"
++      ]
++    },
++    {
++      "naam": "Open Office Studio_2026.48.2_amd64.AppImage",
++      "bytes": 430451192,
++      "sha256": "bc3ef3de8c0be0ba542fc5c8dbee5a719214d3aac8bb6da548a6456c5e5d2861",
++      "controles": [
++        "AppImage type 2",
++        "SquashFS volledig uitgepakt",
++        "AppRun uitvoerbaar",
++        "ELF x64 en bibliotheken gevonden",
++        "snelkoppeling en pictogram aanwezig"
++      ]
++    }
++  ],
++  "installatie_en_native_bediening": "niet_gecontroleerd"
+ }
+diff --git a/scripts/qa-linux-candidate-482/plan.json b/scripts/qa-linux-candidate-482/plan.json
+index 2df95c40..fb895fe5 100644
+--- a/scripts/qa-linux-candidate-482/plan.json
++++ b/scripts/qa-linux-candidate-482/plan.json
+@@ -1,8 +1,8 @@
+ {
+   "schemaVersion": 1,
+-  "ready": false,
++  "ready": true,
+   "executionImplemented": true,
+-  "reason": "Frozen C3 source rebound; own Linux producer running; all actual C3 archive/member/report/manifest/hash fields NULL and no runner allocation",
++  "reason": "New explicit root C3 allocation; package/admininput binding only above reviewed7aa; prior C2 proofs retained",
+   "application": {
+     "commit": "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280",
+     "tree": "10d9689f84d53f30118a1a5f06a8dd086a5d9854",
+@@ -12,23 +12,36 @@
+     "run": 46420878522,
+     "job": 141855423259,
+     "attempt": 1,
+-    "artifactId": null,
+-    "artifactZipSha256": null,
+-    "artifactBytes": null,
+-    "packageMember": null,
+-    "packageSha256": null,
+-    "packageBytes": null,
+-    "canonicalReportSha256": null,
++    "artifactId": 15378994879,
++    "artifactZipSha256": "1331ea18e6d00fb369c3c5d4bace083ca173e726fb036738b5667634261c19e2",
++    "artifactBytes": 813038091,
++    "packageMember": "deb/Open Office Studio_2026.48.2_amd64.deb",
++    "packageSha256": "f9c69bceeb93ee1274b089a52c24cb4b05a59e23b5799ee3e94e5998d41fbc6b",
++    "packageBytes": 384439298,
++    "canonicalReportSha256": "198ce5d92e484cac0df44b195be69ae7c35e5afdae25a1cbf7975cd9b8e1bf22",
+     "installedPayloadSha256": null,
+     "reportArtifact": {
+-      "id": null,
+-      "bytes": null,
+-      "sha256": null
++      "id": 15380885258,
++      "bytes": 670,
++      "sha256": "1e06e5aa89bef45bd70afb5606a3ec351dd1c2aca5f1a5f327994d457ff568d3"
+     },
+-    "reportMember": null,
+-    "centralDirectorySha256": null
++    "reportMember": "pakketcontrole-Linux.json",
++    "centralDirectorySha256": "14ea8039443d093289be9d2f33281b5b3fe85d07f01a72202cb517e983b9d828"
++  },
++  "allocation": {
++    "approved": true,
++    "host": "ubuntu-22.04",
++    "token": "1f60de9e-39f5-42d7-a198-ff83876ef064",
++    "workflowRef": "OpenAEC-Foundation/open-office-studio/.github/workflows/linux-c3-reference-482.yml@refs/heads/codex/linux-c3-reference-20261130",
++    "executionRun": null,
++    "issuedAt": "2026-11-30T13:09:11.596370+00:00",
++    "expiresAt": "2026-11-30T13:44:11.596370+00:00",
++    "singleIssued": true,
++    "noRetry": true,
++    "qaCodeCommit": "7aa39279f344affbac5f49feb068b17abecc8bd8",
++    "requestPath": "docs/tests/linux-c3-reference-20261130/activation/request.json",
++    "requestSha256": "20e7e0bc5ead8e4d502a9c9d6bed18be8662b6cc7058b28ae1254dfd95f2163a"
+   },
+-  "allocation": null,
+   "host": {
+     "required": "disposable Linux CI VM, exclusive operator, no user GUI",
+     "proposedTimeoutMinutes": 25,
+@@ -261,7 +274,7 @@
+     }
+   },
+   "tableCaretProbe": {
+-    "enabled": false,
++    "enabled": true,
+     "uiSourceInputs": [
+       {
+         "path": "src/tekst/zoeken/ZoekPaneel.tsx",
