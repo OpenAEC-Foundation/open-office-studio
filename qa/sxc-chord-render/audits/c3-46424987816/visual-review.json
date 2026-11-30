@@ -1,0 +1,46 @@
+{
+  "method": "Serial inspection of all seven original C3 PNGs via view_image; no crop/edit/GUI rerun.",
+  "images": [
+    {
+      "file": "office-original.png",
+      "sha256": "8015551c9ccce860cc4b0582a6e52aaa3b5ef6f2cbd681bbbbf790509f3bbae9",
+      "viewedC3Original": true
+    },
+    {
+      "file": "office-preflight-reopened.png",
+      "sha256": "b46032ac3b62364a494bf13fb20ca6b2ad77eed9796e9e4b857e9253a7a23331",
+      "viewedC3Original": true
+    },
+    {
+      "file": "office-edited-reopened.png",
+      "sha256": "e39c358048ec902c5dfa786c7ccbad22e597c7bbb2daee92f4082a7155c64b76",
+      "viewedC3Original": true
+    },
+    {
+      "file": "canvas-source-major.png",
+      "sha256": "dde8bfd6c8a91dddcba3d19795c80a0999c7bdd2d9ad37279318a367030f0684",
+      "viewedC3Original": true
+    },
+    {
+      "file": "canvas-minor-flip.png",
+      "sha256": "1c5166844c5611869e251e95ba2275816971dc01ec5f41f842277cee947e8c4f",
+      "viewedC3Original": true
+    },
+    {
+      "file": "canvas-major-rotated.png",
+      "sha256": "5caf206567ee8f54e7d9f445754d04698c65d694dbbd3cf52e071bc17bfbf24a",
+      "viewedC3Original": true
+    },
+    {
+      "file": "canvas-full-turn.png",
+      "sha256": "f929b1300e12512782475bfc52a63a761394855fa26f477c6f6e108b938718dd",
+      "viewedC3Original": true
+    }
+  ],
+  "observations": [
+    "Original/preflight/edit-reopened each visibly retain a filled chord with straight closing edge, without unknown-object placeholder.",
+    "Edited-reopened shows H1 marker prefix and I1=42; full marker and formula are independently parsed from XML.",
+    "Four canvas variants show source-major/minor-flip/major-rotated/full-turn; actual decoded C3 pixels independently checked in audit.json.",
+    "Existing control/font-substitution notices remain; no general object-fidelity claim."
+  ]
+}

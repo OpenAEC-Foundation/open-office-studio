@@ -1,0 +1,479 @@
+{
+  "schema": "chord380-supervisor-v1",
+  "clock": {
+    "schema": "chord380-absolute-budget-v2",
+    "profile": "joint20",
+    "startedAtMs": 1796043971494,
+    "phaseCapsMs": {
+      "setup": 360000,
+      "build": 240000,
+      "consumers": 360000,
+      "audit": 60000
+    },
+    "workStopAtMs": 1796044991494,
+    "cleanupStopAtMs": 1796045111494,
+    "uploadStopAtMs": 1796045171494,
+    "runId": "46424987816",
+    "attempt": "1",
+    "source": "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280",
+    "tree": "10d9689f84d53f30118a1a5f06a8dd086a5d9854",
+    "harnessSource": "1ae258fb44e57b9341888df48ab4d90c4aee270a",
+    "harnessTree": "c5bf1e19184faae091dda18db079642e03587ce1"
+  },
+  "budgetSha256": "f78336941161373b44050469cfb01093f2069c8ab9436720fdcfb118d4ee404c",
+  "status": "passed-stages-pending-independent-official-artifact-review",
+  "stages": [
+    {
+      "stage": "node-version",
+      "command": [
+        "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+        "--version"
+      ],
+      "startedAtMs": 1796043998521,
+      "allowedWorkMs": 332974,
+      "stageStopAtMs": 1796044331494,
+      "status": "passed",
+      "exitCode": 0,
+      "ownedTreeClosed": true,
+      "observedOwnedIdentities": [],
+      "endedAtMs": 1796043998535
+    },
+    {
+      "stage": "app-init",
+      "command": [
+        "git",
+        "init",
+        "--quiet"
+      ],
+      "startedAtMs": 1796043998535,
+      "allowedWorkMs": 332959,
+      "stageStopAtMs": 1796044331494,
+      "status": "passed",
+      "exitCode": 0,
+      "ownedTreeClosed": true,
+      "observedOwnedIdentities": [],
+      "endedAtMs": 1796043998549
+    },
+    {
+      "stage": "app-remote",
+      "command": [
+        "git",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/OpenAEC-Foundation/open-office-studio.git"
+      ],
+      "startedAtMs": 1796043998549,
+      "allowedWorkMs": 332945,
+      "stageStopAtMs": 1796044331494,
+      "status": "passed",
+      "exitCode": 0,
+      "ownedTreeClosed": true,
+      "observedOwnedIdentities": [],
+      "endedAtMs": 1796043998563
+    },
+    {
+      "stage": "app-fetch",
+      "command": [
+        "git",
+        "-c",
+        "credential.helper=",
+        "fetch",
+        "--no-tags",
+        "--depth=1",
+        "origin",
+        "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280"
+      ],
+      "startedAtMs": 1796043998563,
+      "allowedWorkMs": 332931,
+      "stageStopAtMs": 1796044331494,
+      "status": "passed",
+      "exitCode": 0,
+      "ownedTreeClosed": true,
+      "observedOwnedIdentities": [
+        {
+          "pid": 2850,
+          "start": 26650,
+          "scope": "b095ac0881d04086a8fbf67e319d662f"
+        },
+        {
+          "pid": 2851,
+          "start": 26650,
+          "scope": "b095ac0881d04086a8fbf67e319d662f"
+        },
+        {
+          "pid": 2852,
+          "start": 26650,
+          "scope": "b095ac0881d04086a8fbf67e319d662f"
+        },
+        {
+          "pid": 2856,
+          "start": 27020,
+          "scope": "b095ac0881d04086a8fbf67e319d662f"
+        }
+      ],
+      "endedAtMs": 1796044005530
+    },
+    {
+      "stage": "app-checkout",
+      "command": [
+        "git",
+        "checkout",
+        "--detach",
+        "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280"
+      ],
+      "startedAtMs": 1796044005531,
+      "allowedWorkMs": 325963,
+      "stageStopAtMs": 1796044331494,
+      "status": "passed",
+      "exitCode": 0,
+      "ownedTreeClosed": true,
+      "observedOwnedIdentities": [
+        {
+          "pid": 2863,
+          "start": 27346,
+          "scope": "24b8f019d8654e1183e26b4b09df4c1f"
+        }
+      ],
+      "endedAtMs": 1796044006704
+    },
+    {
+      "stage": "pnpm-version",
+      "command": [
+        "pnpm",
+        "--version"
+      ],
+      "startedAtMs": 1796044007708,
+      "allowedWorkMs": 323786,
+      "stageStopAtMs": 1796044331494,
+      "status": "passed",
+      "exitCode": 0,
+      "ownedTreeClosed": true,
+      "observedOwnedIdentities": [
+        {
+          "pid": 2898,
+          "start": 27564,
+          "scope": "195600c0e0a14bedb814796b05569815"
+        }
+      ],
+      "endedAtMs": 1796044008441
+    },
+    {
+      "stage": "dependencies",
+      "command": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts"
+      ],
+      "startedAtMs": 1796044008441,
+      "allowedWorkMs": 323053,
+      "stageStopAtMs": 1796044331494,
+      "status": "passed",
+      "exitCode": 0,
+      "ownedTreeClosed": true,
+      "observedOwnedIdentities": [
+        {
+          "pid": 2915,
+          "start": 27637,
+          "scope": "4349148fd87c417791812c3328253b59"
+        }
+      ],
+      "endedAtMs": 1796044012470
+    },
+    {
+      "stage": "chromium",
+      "command": [
+        "pnpm",
+        "exec",
+        "playwright",
+        "install",
+        "chromium"
+      ],
+      "startedAtMs": 1796044012470,
+      "allowedWorkMs": 319024,
+      "stageStopAtMs": 1796044331494,
+      "status": "passed",
+      "exitCode": 0,
+      "ownedTreeClosed": true,
+      "observedOwnedIdentities": [
+        {
+          "pid": 2935,
+          "start": 28040,
+          "scope": "949dd17320dd458aa0a362dca4f18f2c"
+        },
+        {
+          "pid": 2952,
+          "start": 28084,
+          "scope": "949dd17320dd458aa0a362dca4f18f2c"
+        },
+        {
+          "pid": 2969,
+          "start": 28134,
+          "scope": "949dd17320dd458aa0a362dca4f18f2c"
+        },
+        {
+          "pid": 2982,
+          "start": 28624,
+          "scope": "949dd17320dd458aa0a362dca4f18f2c"
+        },
+        {
+          "pid": 2994,
+          "start": 28725,
+          "scope": "949dd17320dd458aa0a362dca4f18f2c"
+        }
+      ],
+      "endedAtMs": 1796044023084
+    },
+    {
+      "stage": "preflight",
+      "command": [
+        "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+        "/home/runner/work/open-office-studio/open-office-studio/qa-producer/qa/sxc-chord-render/optimized/preflight.mjs",
+        "/home/runner/work/open-office-studio/open-office-studio/application/.local/chord380-approved.json"
+      ],
+      "startedAtMs": 1796044024337,
+      "allowedWorkMs": 307157,
+      "stageStopAtMs": 1796044331494,
+      "status": "passed",
+      "exitCode": 0,
+      "ownedTreeClosed": true,
+      "observedOwnedIdentities": [
+        {
+          "pid": 3046,
+          "start": 29227,
+          "scope": "69268bf3b41f42758d08415f058033bf"
+        }
+      ],
+      "endedAtMs": 1796044024463
+    },
+    {
+      "stage": "contracts",
+      "command": [
+        "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+        "--test",
+        "/home/runner/work/open-office-studio/open-office-studio/qa-producer/qa/sxc-chord-render/optimized/contracts.node-test.mjs"
+      ],
+      "startedAtMs": 1796044024463,
+      "allowedWorkMs": 307031,
+      "stageStopAtMs": 1796044331494,
+      "status": "passed",
+      "exitCode": 0,
+      "ownedTreeClosed": true,
+      "observedOwnedIdentities": [
+        {
+          "pid": 3088,
+          "start": 29240,
+          "scope": "a03362cdf3034db7934141e26e2bbe0e"
+        },
+        {
+          "pid": 3094,
+          "start": 29244,
+          "scope": "a03362cdf3034db7934141e26e2bbe0e"
+        }
+      ],
+      "endedAtMs": 1796044024816
+    },
+    {
+      "stage": "frontend",
+      "command": [
+        "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+        "/home/runner/work/open-office-studio/open-office-studio/qa-producer/qa/sxc-chord-render/optimized/build-app.mjs",
+        "/home/runner/work/open-office-studio/open-office-studio/application/.local/chord380-approved.json",
+        ".local/chord380-optimized-office"
+      ],
+      "startedAtMs": 1796044024817,
+      "allowedWorkMs": 240000,
+      "stageStopAtMs": 1796044264817,
+      "status": "passed",
+      "exitCode": 0,
+      "ownedTreeClosed": true,
+      "observedOwnedIdentities": [
+        {
+          "pid": 3144,
+          "start": 29275,
+          "scope": "170355ab3fc3476894481eee470a3e28"
+        },
+        {
+          "pid": 3186,
+          "start": 29284,
+          "scope": "170355ab3fc3476894481eee470a3e28"
+        },
+        {
+          "pid": 3213,
+          "start": 29290,
+          "scope": "170355ab3fc3476894481eee470a3e28"
+        },
+        {
+          "pid": 3224,
+          "start": 29360,
+          "scope": "170355ab3fc3476894481eee470a3e28"
+        },
+        {
+          "pid": 3232,
+          "start": 29376,
+          "scope": "170355ab3fc3476894481eee470a3e28"
+        },
+        {
+          "pid": 3267,
+          "start": 32553,
+          "scope": "170355ab3fc3476894481eee470a3e28"
+        }
+      ],
+      "endedAtMs": 1796044058863
+    },
+    {
+      "stage": "print-build",
+      "command": [
+        "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+        "/home/runner/work/open-office-studio/open-office-studio/qa-producer/qa/sxc-chord-render/optimized/build-print.mjs",
+        "/home/runner/work/open-office-studio/open-office-studio/application/.local/chord380-approved.json",
+        ".local/chord380-print-component"
+      ],
+      "startedAtMs": 1796044058863,
+      "allowedWorkMs": 205954,
+      "stageStopAtMs": 1796044264817,
+      "status": "passed",
+      "exitCode": 0,
+      "ownedTreeClosed": true,
+      "observedOwnedIdentities": [
+        {
+          "pid": 3323,
+          "start": 32680,
+          "scope": "de9c05591dea48b6aad878c014da8acf"
+        },
+        {
+          "pid": 3382,
+          "start": 32702,
+          "scope": "de9c05591dea48b6aad878c014da8acf"
+        },
+        {
+          "pid": 3392,
+          "start": 32892,
+          "scope": "de9c05591dea48b6aad878c014da8acf"
+        }
+      ],
+      "endedAtMs": 1796044061127
+    },
+    {
+      "stage": "browser-print",
+      "command": [
+        "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+        "/home/runner/work/open-office-studio/open-office-studio/qa-producer/qa/sxc-chord-render/optimized/run.mjs",
+        "/home/runner/work/open-office-studio/open-office-studio/application/.local/chord380-approved.json",
+        ".local/chord380-optimized-office",
+        ".local/chord380-print-component",
+        ".local/chord380-optimized-proof"
+      ],
+      "startedAtMs": 1796044061127,
+      "allowedWorkMs": 360000,
+      "stageStopAtMs": 1796044421127,
+      "status": "passed",
+      "exitCode": 0,
+      "ownedTreeClosed": true,
+      "observedOwnedIdentities": [
+        {
+          "pid": 3423,
+          "start": 32906,
+          "scope": "b2a6890223284ffb819bfc054c3de502"
+        },
+        {
+          "pid": 3482,
+          "start": 32992,
+          "scope": "b2a6890223284ffb819bfc054c3de502"
+        },
+        {
+          "pid": 3576,
+          "start": 34220,
+          "scope": "b2a6890223284ffb819bfc054c3de502"
+        }
+      ],
+      "endedAtMs": 1796044074856
+    },
+    {
+      "stage": "counter27-consumer",
+      "command": [
+        "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+        "/home/runner/work/open-office-studio/open-office-studio/qa-consumer/qa/default-template27/optimized/run.mjs",
+        "/home/runner/work/open-office-studio/open-office-studio/.chord380-supervisor/counter27-request.json"
+      ],
+      "startedAtMs": 1796044074856,
+      "allowedWorkMs": 346271,
+      "stageStopAtMs": 1796044421127,
+      "status": "passed",
+      "exitCode": 0,
+      "ownedTreeClosed": true,
+      "observedOwnedIdentities": [
+        {
+          "pid": 3624,
+          "start": 34279,
+          "scope": "63e9878a252541409fde70267cb46076"
+        },
+        {
+          "pid": 3699,
+          "start": 34390,
+          "scope": "63e9878a252541409fde70267cb46076"
+        },
+        {
+          "pid": 3766,
+          "start": 34492,
+          "scope": "63e9878a252541409fde70267cb46076"
+        },
+        {
+          "pid": 3787,
+          "start": 34495,
+          "scope": "63e9878a252541409fde70267cb46076"
+        },
+        {
+          "pid": 3847,
+          "start": 34918,
+          "scope": "63e9878a252541409fde70267cb46076"
+        },
+        {
+          "pid": 3941,
+          "start": 35771,
+          "scope": "63e9878a252541409fde70267cb46076"
+        },
+        {
+          "pid": 4041,
+          "start": 36322,
+          "scope": "63e9878a252541409fde70267cb46076"
+        }
+      ],
+      "endedAtMs": 1796044108649
+    },
+    {
+      "stage": "independent-xml",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/runner/work/open-office-studio/open-office-studio/qa-producer/qa/sxc-chord-render/optimized/audit_outputs.py",
+        ".local/chord380-optimized-proof"
+      ],
+      "startedAtMs": 1796044108649,
+      "allowedWorkMs": 60000,
+      "stageStopAtMs": 1796044168649,
+      "status": "passed",
+      "exitCode": 0,
+      "ownedTreeClosed": true,
+      "observedOwnedIdentities": [
+        {
+          "pid": 4179,
+          "start": 37658,
+          "scope": "2eece66947ff49e198eb18cabc807d8a"
+        }
+      ],
+      "endedAtMs": 1796044108716
+    }
+  ],
+  "counter27": "Root-owned consumer executed on shared Suite output; see exact counter27-consumer command/receipt",
+  "sharedSuiteOutput": "/home/runner/work/open-office-studio/open-office-studio/application/.local/chord380-optimized-office",
+  "phaseStopsAtMs": {
+    "setup": 1796044331494,
+    "build": 1796044264817,
+    "consumers": 1796044421127,
+    "audit": 1796044168649
+  },
+  "endedAtMs": 1796044108716,
+  "remainingUploadMs": 1062778
+}
