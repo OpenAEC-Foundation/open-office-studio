@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "recordedUTC": "2026-11-30T09:42:11.587167+00:00",
+  "method": "Read-only existing Git blobs and previously downloaded proof ZIPs; no tests, app execution, host allocation or download",
+  "sourceCommit": "c5138fb47a76e2adaddad3037f63a39ebb2b447c",
+  "canonicalSourceSha256": {
+    "src/qaMacSaveTrace.ts": "f276f212693875d74f434d9d2a5f332da4188e04d0eda2d548a195e000179539",
+    "src-tauri/src/qa_save_trace.rs": "9f61b422d38bf572b01e56f7f6e3e3eb01971c965ce76b11ec38d710651962f3",
+    "src/useTabSneltoetsen.ts": "1585631699721325182da8fdad28dc96b178f81bd7de92fc30d30d4af68c992a",
+    "src/OfficeStudio.tsx": "a86f1f2be056872edec6ea7647e286cd9aeb8fcc4f22c30b373f87a8b9dad8db",
+    "src/opslag.ts": "02b2b4832d4fd64a7e02a45c7d18132f2571f720070b1bd8f64e51624070975d",
+    "src/editors.tsx": "69be3be65c81070259a3e00e76c490e957696a2e3ab376a290038ed308cfe0bc",
+    "src/werkbestand.ts": "8e080e020f485c6195f760a129a6f913a18e313c58c476ad519ea2308632171f",
+    "src/tekst/info/opslaan.ts": "5f323d1a0f8466d97d46cf9e5d062a4decaef0d0ffd98bf80b3d045bc2a3ff8c"
+  },
+  "evidence": {
+    "historicalFailure": {
+      "runId": 45355259350,
+      "zipSha256": "505cdc29339ee220ffb27c86ccff4ea9d177f4731720b368e13b87e2dd9d2308",
+      "reportSha256": "c68c412d47db8e37910429bb76bce34196e06b9bc1847ee4392b3fef378b5e63",
+      "appSource": "b696ab86bd1c128729a079b68c0082e6df3d36a5",
+      "dmgSha256": "1d0cb79f23e1e082d1aa4e32aa1dd3997c297fb0cb2629aa530a3e29e685c4af",
+      "executableSha256": "0c6a58c7438f1ba2b3b9b1e74ea23e29fb9a93523723bc5694bb3727702a9d87",
+      "status": "FAIL",
+      "originalCause": "OPEN"
+    },
+    "sixHistoricalDiagnostics": {
+      "runId": 45358252707,
+      "zipSha256": "09894d8ea1ee01349d88c26245450f88c03c86d09675bab75f2f5e7c7c1a11aa",
+      "savedExactly": 6,
+      "conditions": [
+        {
+          "set": 1,
+          "condition": "legacy-pid",
+          "savedExactly": true
+        },
+        {
+          "set": 1,
+          "condition": "released-pid",
+          "savedExactly": true
+        },
+        {
+          "set": 1,
+          "condition": "released-hid",
+          "savedExactly": true
+        },
+        {
+          "set": 2,
+          "condition": "legacy-pid",
+          "savedExactly": true
+        },
+        {
+          "set": 2,
+          "condition": "released-pid",
+          "savedExactly": true
+        },
+        {
+          "set": 2,
+          "condition": "released-hid",
+          "savedExactly": true
+        }
+      ]
+    },
+    "successfulResearch": {
+      "runId": 46389793245,
+      "zipSha256": "f73799c62f38013e218d31da15e8c0f35ce64dea976e3e89332cae6f9bdb7e23",
+      "appSource": "c5138fb47a76e2adaddad3037f63a39ebb2b447c",
+      "sourceBase": "b696ab86bd1c128729a079b68c0082e6df3d36a5",
+      "status": "OBSERVED_SINGLE_RUN_PERSIST_AND_REOPEN",
+      "traceRows": 45,
+      "jsListenerQtoSSeconds": 1.767,
+      "noHistoricalTimingMatchClaim": true
+    }
+  },
+  "sharedVerified": {
+    "fixtureBytes": 7480,
+    "fixtureSha256": "c28b963a6094108cdf6cc412bca58302e731a7810ee81772831a0c621748e52d",
+    "macOS": "26.7.2/25G332",
+    "swiftSourceSha256": "82813e7a2b9509cc1e9238a8eaaadf4b7e281d4535df13a86257f99f4bc06573",
+    "swiftBinarySha256": "a5801173ac47104b774547dc22b6a6019a0dec9b53924daae47c116822e944b6",
+    "visibleTarget": "EERSTE",
+    "targetConfidence": 1,
+    "targetPoint": {
+      "x": 302.625,
+      "y": 417.429203539823
+    },
+    "actionSequence": "Owned visible body click; focus Document input; one Q; one CommandS; persistence poll afterwards; no extra explicit post-Q readiness barrier",
+    "originalActionSource": "b052808d6fcfed34c7543176f0a827891b02a60d:scripts/mac-native-writer-preflight.py:115-125",
+    "researchActionSource": "008ce44ce332131c6fd4293b3a384472887d4b29:qa/mac-save-trace-execution/2026-11-24/native.py:196-211"
+  },
+  "actualDifferences": [
+    "Published Suite source/identifier/version/MachO versus derived observer source/QA identifier/version/MachO.",
+    "Observer pre-input binding, native fixture hash and logger ledger activation exist only on the research route.",
+    "Research launch explicitly scrubs env and uses its own QA profile/CWD; identity and lifecycle are not an unchanged original-release replay.",
+    "Historical actual Q-to-S send/receiver timing and internal save-path events were not recorded. Their absence cannot be repaired by new logs."
+  ],
+  "observerStaticQualification": {
+    "extraProductAwaitAdded": false,
+    "basis": "Product await/guard/serializer invocation/flush order retained; qaTrace and qaBytes return without caller await. qaBind has an added awaited native IPC in a separate pre-input React effect, not in the save function.",
+    "beforeRawDocxSave": "qaTrace55/56/57/58 around original awaits and qaTrace50/54 before original await docx.save dispatch background IPC; no buffer SHA call yet.",
+    "beforeFinalSerializerReturn": "qaBytes51 copies and starts async SHA after docx.save returns but before existing async werkEigenschappenBij; qaBytes36 does the same after the final serializer returns.",
+    "beforeNativeWrite": "qaBytes60 copies/hash-starts actual IPC bytes; qaTrace63 posts metadata IPC before the unchanged awaited bewaar_document; native69/70/72/74 add mutex/hash/metadata/append work before original atomic write.",
+    "schedulingLimit": "No extra explicit caller await does not mean zero timing perturbation. IPC completions, Promise callbacks and hash tasks can run at existing yield points; buffer copies, native lock/append/hash add work. Actual observer overhead was not measured.",
+    "sourceAnchors": [
+      "src/qaMacSaveTrace.ts:7,11,22,34,42,52,53",
+      "src/editors.tsx:276-294",
+      "src/opslag.ts:80-90",
+      "src/werkbestand.ts:145-158",
+      "src-tauri/src/qa_save_trace.rs:30,54,64-83,174-206"
+    ]
+  },
+  "runtimeOffStaticQualification": {
+    "existingSignedPackageCanBeReusedInPrinciple": true,
+    "method": "Fresh process; explicitly omit OOS_QA_SAVE_TRACE and OOS_QA_SAVE_TRACE_SESSION. Keep every other declared condition fixed. Native bind exits at environment gate before STATE initialization, fixture read/hash or ledger creation; frontend session remains null, qaTrace/qaBytes/qaKey early-return.",
+    "remainingDifferenceFromUninstrumentedRelease": "Frontend VITE flag and Cargo feature are still compiled in. qaBind still attempts one pre-input IPC and instrumented callsites remain. Runtime OFF is not an uninstrumented P5 release.",
+    "nativeRuntimeOffProven": false,
+    "currentHarnessSupportsOff": false,
+    "harnessBoundary": "008 native.py requires observer90/91/99 before input and requires traceComplete for success. It correctly refuses runtime OFF; no existing gate may be silently bypassed. A new reviewed stage-specific diagnostic contract is needed.",
+    "sourceAnchors": [
+      "src/qaMacSaveTrace.ts:22-38,42-45,66-69",
+      "src-tauri/src/qa_save_trace.rs:64-83",
+      "qa/mac-save-trace-execution/2026-11-24/native.py:176-195,273"
+    ]
+  },
+  "historicalCausalConclusion": "No deterministic cause established. Existing positive transport variants and this successful trace do not exclude an intermittent bug or prove a race repair."
+}
