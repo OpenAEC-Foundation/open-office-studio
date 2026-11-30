@@ -1730,3 +1730,20 @@ html[dir="rtl"] .office .office-rekenblad-host .ribbon,
 html[dir="rtl"] .office .office-presentatie .ribbon {
   direction: rtl;
 }
+
+/* Samen bewerken: label linksonder in de editor, vrij van liniaal en meldingen (src/samen/SamenStatus.tsx). */
+.office-samen {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  z-index: 30;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: var(--office-accent, #2563eb);
+  color: #fff;
+  pointer-events: none;
+}
+.office-samen-weg {
+  background: #b45309;
+}

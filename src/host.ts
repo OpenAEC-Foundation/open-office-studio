@@ -4,7 +4,7 @@
  * download. Zonder host blijft opslaan in de browser een download.
  *
  * Optioneel: `open` levert het document waarmee de app start, `saveAs` bewaart onder een nieuwe naam, `melding` toont
- * een melding in de host. De OpenAEC SuperCloud-werkplek levert deze host via postMessage (src/werkplek.ts).
+ * een melding in de host, `samen` laat meerdere mensen tegelijk in hetzelfde document werken. De OpenAEC SuperCloud-werkplek levert deze host via postMessage (src/werkplek.ts).
  */
 export interface HostBestand {
   naam: string;
@@ -23,6 +23,45 @@ export interface HostBewaard {
 
 export type HostMeldingSoort = "info" | "waarschuwing" | "fout";
 
+/** Het transport van de engines (`CollaborationTransport` van @betteroffice/docx, xlsx en pptx: dezelfde vorm). */
+export interface HostSamenTransport {
+  connect(): void | Promise<void>;
+  disconnect(): void | Promise<void>;
+  send(data: Uint8Array): boolean;
+  onEvent(
+    luisteraar: (
+      gebeurtenis:
+        | { type: "open" }
+        | { type: "message"; data: Uint8Array }
+        | { type: "close"; reason?: string }
+        | { type: "error"; error: unknown }
+        | { type: "drain" },
+    ) => void,
+  ): () => void;
+}
+
+/** Een samenwerksessie van de host voor één geopend document (zie src/samen/samen.ts). */
+export interface HostSamenKamer {
+  kamer: string;
+  /** `lezen`: meekijken; de editor opent alleen-lezen. */
+  recht: "lezen" | "schrijven";
+  /** De gedeelde stand als iemand al bewerkt (de editor opent daaruit); null: openen uit de bytes. */
+  stand: Uint8Array | null;
+  /** Hoeveel deelnemers er zijn, deze tab meegeteld. */
+  leden: number;
+  gebruiker: { naam: string };
+  transport: HostSamenTransport;
+  opLeden(luisteraar: (aantal: number) => void): () => void;
+  /** De verbinding van de host met de relay viel weg (false) of is terug en de kamer weer binnen (true). */
+  opVerbinding(luisteraar: (verbonden: boolean) => void): () => void;
+  stop(): void;
+}
+
+export interface HostSamen {
+  /** De kamer van het document `naam` als de host het samen laat bewerken, anders null. */
+  kom(naam: string): Promise<HostSamenKamer | null>;
+}
+
 export interface OfficeHost {
   save(
     naam: string,
@@ -32,6 +71,8 @@ export interface OfficeHost {
   open?(): Promise<HostBestand | null>;
   saveAs?(naam: string, bytes: Uint8Array): Promise<HostBewaard | void>;
   melding?(soort: HostMeldingSoort, tekst: string): void;
+  /** Samen bewerken van Word-, Excel- en PowerPoint-documenten (de OpenAEC SuperCloud-werkplek). */
+  samen?: HostSamen;
 }
 
 /** De soorten die de host als document opslaat; andere exports blijven een download. */
