@@ -20,7 +20,7 @@ CASES=[
 ]
 
 def sha(b):return hashlib.sha256(b).hexdigest()
-def content(path):
+def content(path,baseline=None):
  with zipfile.ZipFile(path) as z:
   assert len(z.namelist())==len(set(z.namelist()))<10000
   assert z.testzip() is None
@@ -32,8 +32,29 @@ def content(path):
    paras=[''.join(t.text or '' for t in p.iter(W+'t')) for p in root.find(W+'body').iter(W+'p')]
    return dict(kind='writer',text=''.join(paras),paragraphs=paras,structuralZipXmlValidated=True)
   root=E.fromstring(z.read('ppt/slides/slide1.xml'))
-  shape=root.find('.//'+P+'sp')
-  assert shape is not None
+  shapes=list(root.iter(P+'sp'))
+  title=[s for s in shapes if s.find('.//'+P+'cNvPr') is not None and s.find('.//'+P+'cNvPr').get('id')=='2' and s.find('.//'+P+'cNvPr').get('name')=='Title 1']
+  assert len(title)==1,'Exact source title id2/nameTitle1 must exist once'
+  shape=title[0]
+  identity=lambda e:dict(kind=e.tag.split('}')[-1],id=e.get('id'),name=e.get('name'))
+  paragraph_text=lambda e:[''.join(t.text or '' for t in p.iter(A+'t')) for p in e.iter(A+'p')]
+  drawing_ids=[identity(e) for e in root.iter(P+'cNvPr')]
+  drawing_tags={P+n for n in ('sp','pic','graphicFrame','grpSp','cxnSp','contentPart')}
+  def order(container):
+   result=[]
+   for e in container:
+    if e.tag in (P+'nvGrpSpPr',P+'grpSpPr'):continue
+    result.append(dict(kind=e.tag.split('}')[-1],identity=identity(e.find('.//'+P+'cNvPr')) if e.find('.//'+P+'cNvPr') is not None else None))
+    if e.tag==P+'grpSp':result.extend(order(e))
+   return result
+  drawing_order=order(root.find('.//'+P+'spTree'))
+  controls=[dict(identity=identity(e.find('.//'+P+'cNvPr')) if e.find('.//'+P+'cNvPr') is not None else None,kind=e.tag.split('}')[-1],paragraphs=paragraph_text(e)) for e in root.iter() if e.tag in drawing_tags and e is not shape]
+  paragraphs=paragraph_text(shape);assert len(paragraphs)==1,'Source-bound title paragraph count'
+  if baseline is not None:
+   original=content(baseline)
+   assert drawing_ids==original['drawingIdentities'],'Drawing identities/count/order changed'
+   assert drawing_order==original['drawingOrder'],'Drawing kinds/count/order changed'
+   assert controls==original['otherDrawingParagraphs'],'Non-target drawing text/paragraphs changed'
   xfrm=shape.find('./'+P+'spPr/'+A+'xfrm')
   if xfrm is None:
    rels=E.fromstring(z.read('ppt/slides/_rels/slide1.xml.rels'))
@@ -45,7 +66,7 @@ def content(path):
   assert xfrm is not None
   off=xfrm.find(A+'off');ext=xfrm.find(A+'ext');size=E.fromstring(z.read('ppt/presentation.xml')).find(P+'sldSz')
   point=dict(x=(int(off.get('x'))+.4*int(ext.get('cx')))/int(size.get('cx')),y=(int(off.get('y'))+.5*int(ext.get('cy')))/int(size.get('cy')))
-  return dict(kind='presentation',text=''.join(t.text or '' for t in shape.iter(A+'t')),shapeId=shape.find('.//'+P+'cNvPr').get('id'),titleHitpoint=point,structuralZipXmlValidated=True)
+  return dict(kind='presentation',text=''.join(paragraphs),shapeId='2',shapeName='Title 1',titleParagraphs=paragraphs,drawingIdentities=drawing_ids,drawingOrder=drawing_order,otherDrawingParagraphs=controls,titleHitpoint=point,structuralZipXmlValidated=True)
 
 def make(kind,text,target,table=False):
  base=Path('docs/tests/ctrl-backspace-20261130')
@@ -86,11 +107,11 @@ def prepare(out):
 if __name__=='__main__':
  p=argparse.ArgumentParser();sub=p.add_subparsers(dest='cmd',required=True)
  a=sub.add_parser('prepare');a.add_argument('out',type=Path)
- a=sub.add_parser('inspect');a.add_argument('file',type=Path);a.add_argument('--expected');a.add_argument('--report',type=Path);a.add_argument('--xml-out',type=Path)
+ a=sub.add_parser('inspect');a.add_argument('file',type=Path);a.add_argument('--expected');a.add_argument('--report',type=Path);a.add_argument('--xml-out',type=Path);a.add_argument('--baseline',type=Path)
  a=p.parse_args()
  if a.cmd=='prepare':print(json.dumps(dict(cases=len(prepare(a.out)))))
  else:
-  value=content(a.file);value.update(file=str(a.file),bytes=a.file.stat().st_size,sha256=sha(a.file.read_bytes()))
+  value=content(a.file,a.baseline);value.update(file=str(a.file),bytes=a.file.stat().st_size,sha256=sha(a.file.read_bytes()))
   if a.xml_out:
    with zipfile.ZipFile(a.file) as z:a.xml_out.write_bytes(z.read('word/document.xml' if a.file.suffix=='.docx' else 'ppt/slides/slide1.xml'))
   if a.expected is not None:value['expected']=a.expected;value['passed']=value['text']==a.expected

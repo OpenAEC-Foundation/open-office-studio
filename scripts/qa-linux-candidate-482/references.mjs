@@ -23,7 +23,7 @@ export function qualify(test,before,after,events){
 }
 export function seal(rows,identity){
  assert.equal(rows.length,names.length);assert.deepEqual([...rows.map(x=>x.name)].sort(),[...names].sort());
- assert.equal(identity.referenceRoute,'ordinary-native-textarea');assert.equal(identity.engineObserved,false,'References must precede engine results');
+ assert.equal(identity.referenceRoute,'ordinary-native-textarea');assert.equal(identity.preflightAlreadyObserved,true);assert.equal(identity.engineWordDeleteObserved,false,'References must precede product word-delete results; necessary type/save preflight is already observed');
  for(const row of rows){
   assert.equal(row.kind,'ordinary-native-field-reference');assert(Object.hasOwn(row,'expected')&&typeof row.expected==='string');
   qualify({name:row.name,text:row.sourceText,keys:row.navigation},row.before,row.after,row.events);
@@ -35,7 +35,7 @@ export function seal(rows,identity){
 export function expectedFromSeal(bytes,sha256,name,sourceText,navigation){
  assert.equal(digest(bytes),sha256,'Reference seal must remain immutable');
  const value=JSON.parse(bytes);assert.equal(value.references.length,names.length);
- assert.equal(value.identity.referenceRoute,'ordinary-native-textarea');assert.equal(value.identity.engineObserved,false);
+ assert.equal(value.identity.referenceRoute,'ordinary-native-textarea');assert.equal(value.identity.preflightAlreadyObserved,true);assert.equal(value.identity.engineWordDeleteObserved,false);
  assert.deepEqual([...value.references.map(x=>x.name)].sort(),[...names].sort());
  const rows=value.references.filter(x=>x.name===name);assert.equal(rows.length,1,'Missing or duplicate reference');
  const row=rows[0];assert.equal(row.sourceText,sourceText);assert.deepEqual(row.navigation,navigation);

@@ -38,7 +38,7 @@ const receipts=join(out,'launch-receipts');await mkdir(receipts);
 const profile=join(out,'profile'),env={...process.env,OOS_LAUNCH_RECEIPTS:receipts,XDG_CONFIG_HOME:join(profile,'config'),XDG_DATA_HOME:join(profile,'data'),GDK_BACKEND:'x11',LIBGL_ALWAYS_SOFTWARE:'1',WEBKIT_DISABLE_DMABUF_RENDERER:'1'};
 assert.equal(env.OPENAEC_CONVERSIE_PROGRAMMA,undefined);assert.equal(env.OPENAEC_CONVERSIE_PROFIEL,undefined);
 const report={status:'running',application:config.application,harness:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),contract,steps:[],cases:[],lifecycle:[],cleanup:{},limits:['Suite DEB only; Xvfb/software graphics; no standalone/AppImage/otherOS/browser pass','#397 UI invalid/cancel only; never feedback POST or successful transport claim']};
-let session,driver,port,driverLog='',currentKind,currentFile,primaryError,referenceSeal,lastClosedPid,firstFunctionalError;
+let session,driver,port,driverLog='',currentKind,currentFile,primaryError,referenceSeal,lastClosedPid,firstFunctionalError,currentBaseline;
 const jobStart=Number(process.env.OOS_JOB_START_EPOCH)*1000;assert(Number.isFinite(jobStart));
 const workDeadline=Math.min(jobStart+22*60*1000,Date.now()+15*60*1000),cleanupDeadline=jobStart+23*60*1000;
 report.budget={jobStart,workDeadline,cleanupDeadline,uploadDeadline:jobStart+25*60*1000};
@@ -134,7 +134,7 @@ async function save(name,expected){
  const afterBytes=await readFile(currentFile),afterStat=await stat(currentFile,{bigint:true});
  const persistedChange=sha(beforeBytes)!==sha(afterBytes)||beforeStat.mtimeNs!==afterStat.mtimeNs;
  const copy=join(out,name+(currentKind==='writer'?'.docx':'.pptx'));await writeFile(copy,afterBytes);
- const oracle=JSON.parse(execFileSync('python3',['-B',join(here,'files.py'),'inspect',copy,'--report',copy+'.json','--xml-out',copy+'.xml'],{encoding:'utf8'}));
+ const oracle=JSON.parse(execFileSync('python3',['-B',join(here,'files.py'),'inspect',copy,'--report',copy+'.json','--xml-out',copy+'.xml',...(currentKind==='presentation'?['--baseline',currentBaseline]:[])],{encoding:'utf8'}));
  oracle.expected=expected;oracle.passed=oracle.text===expected;
  const evidence={name,expected,actual:oracle,persistedChange,terminal,savedPath:copy,actualXmlPath:copy+'.xml',beforeSha256:sha(beforeBytes),beforeMtimeNs:String(beforeStat.mtimeNs),afterMtimeNs:String(afterStat.mtimeNs)};
  record({checkpoint:name,oracle,persistence:evidence});await writeFile(copy+'.comparison.json',JSON.stringify(evidence,null,2));await screenshot(name);
@@ -176,7 +176,7 @@ async function feedbackControls(referenceCases,matrix){
  await click('.office-feedback .oa-modal-voet button[type=button]');await wait(()=>evaluate('return !document.querySelector(".office-feedback-form")'),'Cancel closes feedback');
  const afterGuard=await evaluate(feedbackInspect);record({feedbackAbortGuardAfter:afterGuard});assert(afterGuard?.installed&&!afterGuard.unexpected&&afterGuard.attempts.length===0&&afterGuard.guardSource===beforeGuard.guardSource);
  record({feedbackScope:'open/invalid-disabled/Escape/reopen/Cancel',noSubmitAction:true,transportAcceptance:false});
- const identity={referenceRoute:'ordinary-native-textarea',engineObserved:false,application:config.application,harness:report.harness,executionRun:process.env.GITHUB_RUN_ID,producer:config.producer,payloadSha256:contract.payloadSha256,pid:(await pids())[0],node:process.version,webkit:execFileSync('dpkg-query',['-W','libwebkit2gtk-4.1-0','webkit2gtk-driver'],{encoding:'utf8'}).trim(),fixtures:matrix.map(x=>({kind:x.kind,name:x.name,sha256:x.sha256})),source:'prior real ordinary native textarea; no editor/converter expectation'};
+ const identity={referenceRoute:'ordinary-native-textarea',engineWordDeleteObserved:false,preflightAlreadyObserved:true,application:config.application,harness:report.harness,executionRun:process.env.GITHUB_RUN_ID,producer:config.producer,payloadSha256:contract.payloadSha256,pid:(await pids())[0],node:process.version,webkit:execFileSync('dpkg-query',['-W','libwebkit2gtk-4.1-0','webkit2gtk-driver'],{encoding:'utf8'}).trim(),fixtures:matrix.map(x=>({kind:x.kind,name:x.name,sha256:x.sha256})),source:'prior real ordinary native textarea; no editor/converter expectation'};
  const sealed=seal(rows,identity),path=join(out,'references.sealed.json');
  await writeFile(path,sealed.bytes,{flag:'wx'});
  assert.equal(sha(await readFile(path)),sealed.sha256);
@@ -193,13 +193,13 @@ try{
  const fixtures=join(out,'fixtures');execFileSync('python3',['-B',join(here,'files.py'),'prepare',fixtures],{cwd:sourceDir,stdio:'inherit'});
  const matrix=JSON.parse(await readFile(join(fixtures,'matrix.json')));
  for(const kind of ['writer','presentation']){
-  const pre=matrix.find(x=>x.kind===kind&&x.name==='preflight'),file=join(out,`${kind}-working.${kind==='writer'?'docx':'pptx'}`);await copyFile(pre.input,file);
+  const pre=matrix.find(x=>x.kind===kind&&x.name==='preflight'),file=join(out,`${kind}-working.${kind==='writer'?'docx':'pptx'}`);currentBaseline=pre.input;await copyFile(pre.input,file);
   const first=await launch(kind,file);await type('!');await save(kind+'-preflight-save',pre.text+'!');
   if(kind==='writer'){referenceSeal=await feedbackControls(matrix.filter(x=>x.kind==='writer'&&referenceNames.includes(x.name)),matrix);await focus(kind);await save('writer-feedback-document-isolation',pre.text+'!');}
   await closeNormally();
   const second=await launch(kind,file);assert.notEqual(second,first);await type('?');await save(kind+'-preflight-reopen-type',pre.text+'!?');await closeNormally();
   for(const item of matrix.filter(x=>x.kind===kind&&x.name!=='preflight')){
-   assert.equal(sha(await readFile(item.input)),item.sha256);await copyFile(item.input,file);const initialPid=await launch(kind,file);
+   assert.equal(sha(await readFile(item.input)),item.sha256);currentBaseline=item.input;await copyFile(item.input,file);const initialPid=await launch(kind,file);
    try{
    await save(`${kind}-${item.name}-before`,item.text);
    if(item.name==='history'){

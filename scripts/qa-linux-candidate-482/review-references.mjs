@@ -15,13 +15,13 @@ function make(test){
  const events=[{type:'keydown',key:'Backspace',ctrl:true,target:'TEXTAREA'},...(test.name==='start'?[]:[{type:'input',inputType:'deleteWordBackward',target:'TEXTAREA'}])];
  return qualify({name:test.name,text:test.sourceText,keys:test.navigation},before,after,events);
 }
-const rows=cases.map(make),identity={referenceRoute:'ordinary-native-textarea',engineObserved:false,controllerOnly:true};
+const rows=cases.map(make),identity={referenceRoute:'ordinary-native-textarea',engineWordDeleteObserved:false,preflightAlreadyObserved:true,controllerOnly:true};
 const sealed=seal(rows,identity);
 assert.equal(expectedFromSeal(sealed.bytes,sealed.sha256,'punctuation','woord!!!',[]),'','Empty reference is not missing or fallback');
 assert.throws(()=>assert.equal('woord',expectedFromSeal(sealed.bytes,sealed.sha256,'punctuation','woord!!!',[])),'Engine mismatch remains failure');
 assert.throws(()=>seal(rows.slice(0,-1),identity));
 const duplicates=copy(rows);duplicates[8]=copy(duplicates[0]);assert.throws(()=>seal(duplicates,identity));
-assert.throws(()=>seal(rows,{...identity,engineObserved:true}));
+assert.throws(()=>seal(rows,{...identity,engineWordDeleteObserved:true}));
 const poison=copy(rows);poison[2].expected='woord';assert.throws(()=>seal(poison,identity));
 const wrongWord=copy(rows);wrongWord[0].after.value='Een mooi woor';wrongWord[0].after.start=wrongWord[0].after.end=13;wrongWord[0].expected=wrongWord[0].after.value;assert.throws(()=>seal(wrongWord,identity));
 const wrongSelection=copy(rows);wrongSelection[8].before.start=0;assert.throws(()=>seal(wrongSelection,identity));

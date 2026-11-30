@@ -84,3 +84,39 @@ current branch has no C1 active input-contract files.
 These are controller tests, not native Linux/C2/issue acceptance. New code/pin
 review, actual official C2 input and a new one-time root host allocation are still
 required. Existing results and acceptance criteria are not silently rewritten.
+
+
+## Review refinements and pending extra C2 cases
+
+PPTX core oracle now binds exact fixture title id2/nameTitle1, exactly one title
+paragraph, complete drawing identity/count/order and all non-target drawing
+paragraphs. The full target title across all runs must equal the expected value;
+first-title plus an extra run cannot hide text. Every actual saved PPTX is checked
+against its immutable original per-case fixture, never against earlier output.
+Offline negative ZIPs cover extra/deleted/changed subtitle/object, wrong title
+identity, order changes, extra title paragraph and expected first title+extra run.
+
+Reference identity now honestly states engineWordDeleteObserved=false and
+preflightAlreadyObserved=true: necessary type/save preflight precedes reference
+capture, but no product word-delete result precedes the sealed set. The earlier
+broad engineObserved=false description is superseded. All controller guards stay.
+
+Root additionally requested planning for C2 #27/#380/#401 on the same possible
+host and25min cap, no second Suite build. pending-c2-cases.json is an explicitly
+DISABLED case registry/plan, not native implementation or acceptance. All native
+controllers and tailored output/render oracles for those extra cases are OPEN.
+It lists the real three-module default snapshot/New/firstSaveAs/edit/UndoRedo/
+existingCtrlS/newPID route; true source-chord rendering/cells/object preservation;
+and BodyTarget-after-table/CellTarget exactGoTo offsets/UndoRedo/newPID route.
+
+For401 the original QA fixture was read by exactGit source a24828dff365a24a02ce48e4cf324db8a7d70eed,
+blob45dae014c89d388cd0ecb55ff3217bbef4b4de0d,36839B,
+SHAb738970e9a07f801dfac273640a01e6d01840f8a69f65dfdf5a64baec226272d.
+It is retained as fixtures/bookmarks401-original.docx in our QA directory, not a
+product edit. An independent static XML read confirms BodyTarget and CellTarget
+at visibleoffset5 in BODY target tail / CELL target tail, respectively outside
+and inside the table. This is source qualification only, no native GoTo proof.
+Chord XLSX source SHA matches root7b3410fa3b5cb0897bf6a4caf61390e65199aa5e9f5c1f95f3025c49932c1196.
+Existing dev-browser printcanvas imports and IDB mutation tests are explicitly
+not portable native acceptance routes. Root must review footprint, actual C2
+package and remaining controller gaps before any execution allocation.
