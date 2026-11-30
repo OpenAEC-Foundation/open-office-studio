@@ -1,0 +1,187 @@
+{
+  "datum": "2026-11-30",
+  "integratie_head": "a29e7ea1ca0cab73de661652d65060eade9b5843",
+  "status": "Private native herkomstobservatie: 23 antwoorden, tien verschillen tussen actuele workerbron en laatst geobserveerde raw-layoutbron. Geen bewezen stale pixels of productpromotie.",
+  "build": {
+    "code": 0,
+    "seconden": 124.34873395902105,
+    "opdracht": [
+      "cargo",
+      "build",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "--release",
+      "--locked",
+      "--offline",
+      "--features",
+      "tauri/custom-protocol"
+    ],
+    "programma_sha256": "54dcc72205223765d6fc057aab09f7b7b3a1e74680e7fe262079171f31a68180",
+    "journaalfeature": false,
+    "alleen_prive_kandidaat": true
+  },
+  "bundel": {
+    "bestanden": 529,
+    "gewijzigd": [
+      "assets/chunk-Q7OC7M5Q-hSWNb2B7.js"
+    ],
+    "overige_bytegelijk": 528,
+    "patch_exact_omkeerbaar": true,
+    "worker_sha256": "929d77de17b6ad851da257a863c49a85d2c83ce538eaab5cdf5a9fdb7c6d94f9",
+    "basis_worker_sha256": "ca9146edb0d0b0f53060a2c905a529090565ac6561a42ebe7384f5e66abfc66f"
+  },
+  "helper": {
+    "geslaagd": true,
+    "zonder_vlag_geen_bronlezing": true,
+    "resultaat_en_foutidentiteit": true,
+    "werkelijke_input_hash": true,
+    "oude_layoutbron_blijft_oud": true,
+    "fout_invalideert": true,
+    "load_wist_framebinding": true,
+    "certificering_altijd_uit": true
+  },
+  "raw_actief": {
+    "geslaagd": true,
+    "wasm_sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81",
+    "verse_layout_exact": true,
+    "oude_layoutbron_na_delete_herkend": true,
+    "omgeving_wisselt_zonder_bronversie": true,
+    "nieuwe_layout_sluit_weer_aan": true,
+    "load_invalideert": true,
+    "geen_certificering": true
+  },
+  "raw_kandidaat": {
+    "geslaagd": true,
+    "wasm_sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01",
+    "verse_layout_exact": true,
+    "oude_layoutbron_na_delete_herkend": true,
+    "omgeving_wisselt_zonder_bronversie": true,
+    "nieuwe_layout_sluit_weer_aan": true,
+    "load_invalideert": true,
+    "geen_certificering": true
+  },
+  "native": {
+    "geslaagd": true,
+    "programma_sha256": "54dcc72205223765d6fc057aab09f7b7b3a1e74680e7fe262079171f31a68180",
+    "kern_runtime": {
+      "url": "tauri://localhost/assets/docx_edit_bg-CeLmWuKk.wasm",
+      "bytes": 24666017,
+      "sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01"
+    },
+    "autocorrectie": false,
+    "schema": 2,
+    "bronbindingsantwoorden": 23,
+    "hostcaptures": 73,
+    "hostbronlezing_max_ms": 52,
+    "bron_overgeslagen": 0,
+    "laatste_geobserveerde_layoutbron_gelijk": 13,
+    "laatste_geobserveerde_layoutbron_verschillend": 10,
+    "verschillende_types": {
+      "buildFrame": 9,
+      "buildPages": 1
+    },
+    "layout_captures_stabiel": 23,
+    "frame_herkomst_stabiel_rond_paint": 23,
+    "layoutbron_in_hosthistorie": 23,
+    "relatieve_omgevingscounter_gelijk": 11,
+    "geen_certificering": true,
+    "tussenframes": {
+      "polls": 118,
+      "pending": 71,
+      "unieke_teksten": 3,
+      "andere_tekst_voor_laatste_keyup": 0,
+      "overgeslagen": 0
+    },
+    "lange_invoer": {
+      "tekens": 1110,
+      "interval_ms": 2,
+      "laatste_keyup_ms": 32991,
+      "begin_tot_bron_ms": 10774,
+      "laatste_keyup_tot_bron_ms": 345,
+      "laatste_keyup_tot_frame_ms": 2291,
+      "begin_tot_frame_ms": 12720,
+      "paginas": 65,
+      "laatste_frame_tekst": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+      "wall_begin_tot_frame_ms": 12881,
+      "wall_verzonden_tot_frame_ms": 11004,
+      "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+    },
+    "stappen": [
+      "Afzonderlijke fysieke delete-only en herstel exact in bron en render, met bron/vectorbewijscaptures",
+      "Lange fysieke tekstinvoer zonder antwoordvertraging, renderframe en bronexacte Undo/Redo-groepen",
+      "Fysiek typen, Shift-selectie, vervangen en Save vóór tekstantwoord; DOCX onafhankelijk exact teruggelezen",
+      "Niet opslaan zonder tekstantwoord; nieuw document en laat antwoord behouden bron en invoer"
+    ],
+    "fouten": {
+      "gui": [],
+      "engine": [],
+      "console": []
+    },
+    "delete_vector_gelijk": true,
+    "bewaarde_tabellen_exact": 128
+  },
+  "beperkingen": {
+    "betekenis": "Alleen laatst geobserveerde expliciete raw-layoutaanroep. Niet de onweerlegbaar actuele interne layoutbron. Elk antwoord heeft certified=false.",
+    "geobserveerde_layout_methods": [
+      "layout_document_json",
+      "layout_document_with_regions_retained_json",
+      "layout_document_with_regions_retained_meta",
+      "layout_document_with_regions_retained",
+      "layout_document_with_regions_after_edit",
+      "layout_document_with_regions_prefix_retained_json",
+      "layout_document_with_regions_exact_prefix_retained",
+      "begin_region_layout",
+      "resume_region_layout"
+    ],
+    "onvolledige_layout_nooit_completeCandidate": [
+      "begin_region_layout",
+      "resume_region_layout",
+      "layout_document_with_regions_prefix_retained_json",
+      "layout_document_with_regions_exact_prefix_retained"
+    ],
+    "generatie_invalideringen": [
+      "load",
+      "open_docx"
+    ],
+    "relatieve_omgevingscounter": "Telt calls naar partial/font/media/note/window/retain-setters. Ook identieke waarden verhogen teller. Geen certificaat van concrete font/media/preview/viewportinhoud.",
+    "niet_volledig_afgedekt": [
+      "Interne herbouw via apply_input/apply_input_profiled en mogelijke andere mutaties",
+      "layout_document_with_regions_json/layout_shell_json",
+      "load_json/begin_opening/open_docx_preview/open_docx_preview_with_budget/reset_frame_base/free",
+      "Host-owner/worker/load-vervanging en cancel gedurende proofadmissie",
+      "Preview/media/fontinhoud, rasterpixelratio en volledige viewportbinding"
+    ],
+    "private_diagnose": "Geen extra RPC of extra layoutpass; volle bronlezingen/hashwerk voegen meetoverhead toe. Geen prestatieclaim."
+  },
+  "behoud": {
+    "desktopreferenties_exact": 85,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 85
+  },
+  "nieuwe_referentie": {
+    "aantal": 86,
+    "sha256": "54dcc72205223765d6fc057aab09f7b7b3a1e74680e7fe262079171f31a68180",
+    "lijst": ".local/integratiecontrole/native-layoutbron/referenties-nacontrole.json"
+  },
+  "visueel_bekeken": [
+    "alleen-verwijderen.png: EINDEPROEF zonder slotpunt, blokken/tabelrijen leesbaar",
+    "snel-getypt-bewaard.png: slotpunt hersteld en selectievervanging, Ready na bewaren"
+  ],
+  "niet_getoetst": [
+    "Volledige 65-pagina-/pixel-/fysieke paint/FPS/IME-/langelevensduuracceptatie",
+    "Native certificerende ontvanger; levensduur-/cancel-/owner/load-admissie",
+    "Schone ABBA, actieve vendor-native referentie onder dezelfde nieuwe observatie",
+    "Volledige producttestsuite/TypeScript/frontendherbouw/Rustworkspace",
+    "Schema3, andere platforms/edities/installers/hosted/CI"
+  ],
+  "volgende_stap": "Trace uitbreiden met alle interne layout-/reset-/previewroutes en daadwerkelijk geproduceerde frameprimitives. Onbekende herbouw invalideert elke layoutbinding. Concrete font/media/viewport- en owner/load/generatiebinding vóór native admission/immutable paint-only buffer; alle query/selectie/publicatieguards behouden.",
+  "archief": {
+    "bestand": "2026-11-30-writer-native-layoutbron.tar.gz",
+    "sha256": "fc5edc113306aa1b8f272ce716ec1d23f610cd9398219236022b521935f60f7e",
+    "bytes": 1046401,
+    "inhoud": "Scripts/patches, gerichte tests, buildlog, native rapport/synthetisch DOCX/beelden, analyse en hashmanifest. Geen target/dist/ELF in archief; eigen binary lokaal behouden."
+  }
+}
