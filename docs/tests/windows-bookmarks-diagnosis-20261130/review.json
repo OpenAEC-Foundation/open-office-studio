@@ -1,0 +1,276 @@
+{
+  "date": "2026-11-30",
+  "result": "Confirmed bounded product coordinate bug; candidate-native route matrix NOT RUN",
+  "candidate": {
+    "commit": "7d34e682694dd5c9f4afaf525abd1627863e9883",
+    "tree": "5a2a8a1008183a8c88ad7f7fcdbfba9fd211f064",
+    "version": "2026.48.2"
+  },
+  "originalNative": {
+    "run": 45406084338,
+    "job": 138487078502,
+    "attempt": 1,
+    "application": "b696ab86bd1c128729a079b68c0082e6df3d36a5",
+    "version": "2026.48.1",
+    "harness": "b43155702241b9df5cf2a47fb0e8ab5b34b99faa",
+    "status": "FAIL retained",
+    "observation": "BodyTarget storedtextoffset5; real doubleclick/type BODY_ produced BODYBODY_ target tail at index4",
+    "proofBranchHead": "b4517f797aa207709f844282e2f578b272149d84",
+    "outputSha256": "f6883b86b3c102f22d9d5759b1ea0d06e1c8158fce7e24cd0fa3281875ceced6"
+  },
+  "cause": {
+    "visibleText": "BODY target tail",
+    "visibleLength": 16,
+    "bodyRawParagraphLength": 17,
+    "precedingBlockTableUnits": 1,
+    "metadataTextOffset": 5,
+    "actualAdapterRawOffset": 5,
+    "actualTextInsertionIndex": 4,
+    "correctRawOffsetForThisFixture": 6,
+    "scope": "Go To bookmarks after a preceding block table in the same raw paragraph; no general plus-one solution or other navigation family claim"
+  },
+  "proof": {
+    "actualProductAdapterRegression": {
+      "passed": 2,
+      "failed": 1,
+      "expectedFailure": "Expected BODY BODY_target tail; received BODYBODY_ target tail",
+      "command": "pnpm exec vitest run --config scripts/bookmark-coordinate-probe-20261130.config.mjs --reporter=json --outputFile=.local/bookmark-adapter-regression-20261130.json",
+      "reportSha256": "431b0c1dc8779403b0b4ac28964b91481148ca5ca7aa1ba2796bfefc34e62b00"
+    },
+    "independentNodeCoordinateCases": [
+      {
+        "name": "body-after-table-raw5",
+        "inputSha256": "b738970e9a07f801dfac273640a01e6d01840f8a69f65dfdf5a64baec226272d",
+        "story": "body",
+        "metadataOffset": 5,
+        "rawOffset": 5,
+        "paragraphSpan": {
+          "length": 17,
+          "paraId": "body:p0"
+        },
+        "visibleTextLength": 16,
+        "segments": [
+          {
+            "kind": "embed",
+            "embedKind": "table"
+          },
+          {
+            "kind": "text",
+            "text": "BODY target tail"
+          },
+          {
+            "kind": "pilcrow",
+            "paraId": "body:p0"
+          }
+        ],
+        "selection": {
+          "anchor": {
+            "story": "body",
+            "paraId": "body:p0",
+            "offset": 5
+          },
+          "head": {
+            "story": "body",
+            "paraId": "body:p0",
+            "offset": 5
+          }
+        },
+        "insertion": {
+          "actualOffset": 4,
+          "expectedOffset": 5,
+          "passed": false
+        },
+        "actualBody": "BODYBODY_ target tail",
+        "actualFirstCell": "CELL target tail",
+        "savedSha256": "a86f8c39fec116979615d786790210efab29b05f0e147f5e0117da81742fe8b9"
+      },
+      {
+        "name": "body-after-table-raw6",
+        "inputSha256": "b738970e9a07f801dfac273640a01e6d01840f8a69f65dfdf5a64baec226272d",
+        "story": "body",
+        "metadataOffset": 5,
+        "rawOffset": 6,
+        "paragraphSpan": {
+          "length": 17,
+          "paraId": "body:p0"
+        },
+        "visibleTextLength": 16,
+        "segments": [
+          {
+            "kind": "embed",
+            "embedKind": "table"
+          },
+          {
+            "kind": "text",
+            "text": "BODY target tail"
+          },
+          {
+            "kind": "pilcrow",
+            "paraId": "body:p0"
+          }
+        ],
+        "selection": {
+          "anchor": {
+            "story": "body",
+            "paraId": "body:p0",
+            "offset": 6
+          },
+          "head": {
+            "story": "body",
+            "paraId": "body:p0",
+            "offset": 6
+          }
+        },
+        "insertion": {
+          "actualOffset": 5,
+          "expectedOffset": 5,
+          "passed": true
+        },
+        "actualBody": "BODY BODY_target tail",
+        "actualFirstCell": "CELL target tail",
+        "savedSha256": "766786de50bba47cf13e2764c893f0976bf1ed19483399468d23871eb4a38de8"
+      },
+      {
+        "name": "table-cell-raw5",
+        "inputSha256": "b738970e9a07f801dfac273640a01e6d01840f8a69f65dfdf5a64baec226272d",
+        "story": "body:t0:r0c0",
+        "metadataOffset": 5,
+        "rawOffset": 5,
+        "paragraphSpan": {
+          "length": 16,
+          "paraId": "body:t0:r0c0:p0"
+        },
+        "visibleTextLength": 16,
+        "segments": [
+          {
+            "kind": "text",
+            "text": "CELL target tail"
+          },
+          {
+            "kind": "pilcrow",
+            "paraId": "body:t0:r0c0:p0"
+          }
+        ],
+        "selection": {
+          "anchor": {
+            "story": "body:t0:r0c0",
+            "paraId": "body:t0:r0c0:p0",
+            "offset": 5
+          },
+          "head": {
+            "story": "body:t0:r0c0",
+            "paraId": "body:t0:r0c0:p0",
+            "offset": 5
+          }
+        },
+        "insertion": {
+          "actualOffset": 5,
+          "expectedOffset": 5,
+          "passed": true
+        },
+        "actualBody": "BODY target tail",
+        "actualFirstCell": "CELL BODY_target tail",
+        "savedSha256": "90d508445f940f5d919e43938ec360dfbe928739dd7126c726894085acf1244b"
+      },
+      {
+        "name": "body-before-table-raw5",
+        "inputSha256": "256cd8520a95939b775e5c931605df0d4b8befeff9b8abb063b949546c2a40ed",
+        "story": "body",
+        "metadataOffset": 5,
+        "rawOffset": 5,
+        "paragraphSpan": {
+          "length": 16,
+          "paraId": "body:p0"
+        },
+        "visibleTextLength": 16,
+        "segments": [
+          {
+            "kind": "text",
+            "text": "BODY target tail"
+          },
+          {
+            "kind": "pilcrow",
+            "paraId": "body:p0"
+          },
+          {
+            "kind": "embed",
+            "embedKind": "table"
+          },
+          {
+            "kind": "pilcrow",
+            "paraId": "body:p1"
+          }
+        ],
+        "selection": {
+          "anchor": {
+            "story": "body",
+            "paraId": "body:p0",
+            "offset": 5
+          },
+          "head": {
+            "story": "body",
+            "paraId": "body:p0",
+            "offset": 5
+          }
+        },
+        "insertion": {
+          "actualOffset": 5,
+          "expectedOffset": 5,
+          "passed": true
+        },
+        "actualBody": "BODY BODY_target tail",
+        "actualFirstCell": "CELL target tail",
+        "savedSha256": "52b4184346d8ccf945133b550ea3dff0b88f57319be5ebffa2243aaa645ff90d"
+      }
+    ],
+    "kernels": {
+      "docx_edit_bg.wasm": "4364eb8065228c805d8fbefe7e58c29e392516b6e7cca419e191766881d324ce",
+      "docx_layout_bg.wasm": "c5a59ce0d980cd7f85775aaf283bcac1c19fba976b47bbe08c0387e2ca7d2569"
+    },
+    "fixtureSha256": "b738970e9a07f801dfac273640a01e6d01840f8a69f65dfdf5a64baec226272d",
+    "sourceBinding": {
+      "candidate": "7d34e682694dd5c9f4afaf525abd1627863e9883",
+      "bindings": {
+        "src/tekst/zoeken/ganaar.ts": {
+          "candidateGitBlobSha256": "1e1f8b204cf5dd781d95bd3898f7599e37cbe1d2179b45d17495202853245c4d",
+          "loadedLocalBytesSha256": "2b58870468dd063e45ec3e7fcb471bffcacb86c168dee8a1f5aba1e0abb55db8",
+          "comparison": "LF-normalized source equal"
+        },
+        "vendor/tekstengine/docx_edit_bg.wasm": {
+          "candidateGitBlobSha256": "4364eb8065228c805d8fbefe7e58c29e392516b6e7cca419e191766881d324ce",
+          "loadedLocalBytesSha256": "4364eb8065228c805d8fbefe7e58c29e392516b6e7cca419e191766881d324ce",
+          "comparison": "exact binary equality"
+        },
+        "vendor/tekstengine/docx_layout_bg.wasm": {
+          "candidateGitBlobSha256": "c5a59ce0d980cd7f85775aaf283bcac1c19fba976b47bbe08c0387e2ca7d2569",
+          "loadedLocalBytesSha256": "c5a59ce0d980cd7f85775aaf283bcac1c19fba976b47bbe08c0387e2ca7d2569",
+          "comparison": "exact binary equality"
+        }
+      },
+      "regressionResult": "1 real expected-behavior regression FAIL + 2 controls PASS; no product fix",
+      "nativeCandidateStatus": "NOT RUN",
+      "fixtureSha256": "b738970e9a07f801dfac273640a01e6d01840f8a69f65dfdf5a64baec226272d"
+    }
+  },
+  "duplicateDescriptionsRead": [
+    52,
+    127,
+    284,
+    338
+  ],
+  "issueScope": "One independently reproduced bookmark text-offset/session-offset mismatch, no broad navigation overview or reopening52",
+  "limits": [
+    "Actual view sync/scroll/focus are mocked in the adapter unit; real Yrs/raw selection/input/DOCX serialization are used.",
+    "Original native P5 evidence independently matches the exact incorrect text, but no native C run is claimed.",
+    "Raw offset6 and moving paragraph before table are diagnostic controls, not a product patch.",
+    "All current source/vendor inputs are bound to C; loaded TypeScript is LF-normalized equal and WASM binaries exact equal."
+  ],
+  "operations": {
+    "nativeRunsThisTask": 0,
+    "installerDownloads": 0,
+    "productEdits": false,
+    "appBuild": false,
+    "mainTagPublication": false,
+    "localGuiOrRecording": false
+  }
+}

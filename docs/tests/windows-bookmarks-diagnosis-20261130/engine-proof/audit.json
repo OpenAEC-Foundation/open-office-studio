@@ -1,0 +1,196 @@
+{
+  "kind": "Independent Node engine/API reproduction, not native input",
+  "fixtureSha256": "b738970e9a07f801dfac273640a01e6d01840f8a69f65dfdf5a64baec226272d",
+  "sdk": "@betteroffice/docx 0.5.1",
+  "kernels": {
+    "docx_edit_bg.wasm": "4364eb8065228c805d8fbefe7e58c29e392516b6e7cca419e191766881d324ce",
+    "docx_layout_bg.wasm": "c5a59ce0d980cd7f85775aaf283bcac1c19fba976b47bbe08c0387e2ca7d2569"
+  },
+  "results": [
+    {
+      "name": "body-after-table-raw5",
+      "inputSha256": "b738970e9a07f801dfac273640a01e6d01840f8a69f65dfdf5a64baec226272d",
+      "story": "body",
+      "metadataOffset": 5,
+      "rawOffset": 5,
+      "paragraphSpan": {
+        "length": 17,
+        "paraId": "body:p0"
+      },
+      "visibleTextLength": 16,
+      "segments": [
+        {
+          "kind": "embed",
+          "embedKind": "table"
+        },
+        {
+          "kind": "text",
+          "text": "BODY target tail"
+        },
+        {
+          "kind": "pilcrow",
+          "paraId": "body:p0"
+        }
+      ],
+      "selection": {
+        "anchor": {
+          "story": "body",
+          "paraId": "body:p0",
+          "offset": 5
+        },
+        "head": {
+          "story": "body",
+          "paraId": "body:p0",
+          "offset": 5
+        }
+      },
+      "insertion": {
+        "actualOffset": 4,
+        "expectedOffset": 5,
+        "passed": false
+      },
+      "actualBody": "BODYBODY_ target tail",
+      "actualFirstCell": "CELL target tail",
+      "savedSha256": "a86f8c39fec116979615d786790210efab29b05f0e147f5e0117da81742fe8b9"
+    },
+    {
+      "name": "body-after-table-raw6",
+      "inputSha256": "b738970e9a07f801dfac273640a01e6d01840f8a69f65dfdf5a64baec226272d",
+      "story": "body",
+      "metadataOffset": 5,
+      "rawOffset": 6,
+      "paragraphSpan": {
+        "length": 17,
+        "paraId": "body:p0"
+      },
+      "visibleTextLength": 16,
+      "segments": [
+        {
+          "kind": "embed",
+          "embedKind": "table"
+        },
+        {
+          "kind": "text",
+          "text": "BODY target tail"
+        },
+        {
+          "kind": "pilcrow",
+          "paraId": "body:p0"
+        }
+      ],
+      "selection": {
+        "anchor": {
+          "story": "body",
+          "paraId": "body:p0",
+          "offset": 6
+        },
+        "head": {
+          "story": "body",
+          "paraId": "body:p0",
+          "offset": 6
+        }
+      },
+      "insertion": {
+        "actualOffset": 5,
+        "expectedOffset": 5,
+        "passed": true
+      },
+      "actualBody": "BODY BODY_target tail",
+      "actualFirstCell": "CELL target tail",
+      "savedSha256": "766786de50bba47cf13e2764c893f0976bf1ed19483399468d23871eb4a38de8"
+    },
+    {
+      "name": "table-cell-raw5",
+      "inputSha256": "b738970e9a07f801dfac273640a01e6d01840f8a69f65dfdf5a64baec226272d",
+      "story": "body:t0:r0c0",
+      "metadataOffset": 5,
+      "rawOffset": 5,
+      "paragraphSpan": {
+        "length": 16,
+        "paraId": "body:t0:r0c0:p0"
+      },
+      "visibleTextLength": 16,
+      "segments": [
+        {
+          "kind": "text",
+          "text": "CELL target tail"
+        },
+        {
+          "kind": "pilcrow",
+          "paraId": "body:t0:r0c0:p0"
+        }
+      ],
+      "selection": {
+        "anchor": {
+          "story": "body:t0:r0c0",
+          "paraId": "body:t0:r0c0:p0",
+          "offset": 5
+        },
+        "head": {
+          "story": "body:t0:r0c0",
+          "paraId": "body:t0:r0c0:p0",
+          "offset": 5
+        }
+      },
+      "insertion": {
+        "actualOffset": 5,
+        "expectedOffset": 5,
+        "passed": true
+      },
+      "actualBody": "BODY target tail",
+      "actualFirstCell": "CELL BODY_target tail",
+      "savedSha256": "90d508445f940f5d919e43938ec360dfbe928739dd7126c726894085acf1244b"
+    },
+    {
+      "name": "body-before-table-raw5",
+      "inputSha256": "256cd8520a95939b775e5c931605df0d4b8befeff9b8abb063b949546c2a40ed",
+      "story": "body",
+      "metadataOffset": 5,
+      "rawOffset": 5,
+      "paragraphSpan": {
+        "length": 16,
+        "paraId": "body:p0"
+      },
+      "visibleTextLength": 16,
+      "segments": [
+        {
+          "kind": "text",
+          "text": "BODY target tail"
+        },
+        {
+          "kind": "pilcrow",
+          "paraId": "body:p0"
+        },
+        {
+          "kind": "embed",
+          "embedKind": "table"
+        },
+        {
+          "kind": "pilcrow",
+          "paraId": "body:p1"
+        }
+      ],
+      "selection": {
+        "anchor": {
+          "story": "body",
+          "paraId": "body:p0",
+          "offset": 5
+        },
+        "head": {
+          "story": "body",
+          "paraId": "body:p0",
+          "offset": 5
+        }
+      },
+      "insertion": {
+        "actualOffset": 5,
+        "expectedOffset": 5,
+        "passed": true
+      },
+      "actualBody": "BODY BODY_target tail",
+      "actualFirstCell": "CELL target tail",
+      "savedSha256": "52b4184346d8ccf945133b550ea3dff0b88f57319be5ebffa2243aaa645ff90d"
+    }
+  ],
+  "scope": "No adapter/product patch; raw6 is a diagnostic counterexample only, not a proposed general offset+1 fix"
+}

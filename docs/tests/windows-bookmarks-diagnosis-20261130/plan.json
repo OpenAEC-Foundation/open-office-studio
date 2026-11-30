@@ -1,0 +1,49 @@
+{
+  "scope": "Only existing bookmark offset diagnosis; three advertised UI routes/body+table and keyboard calibration, no new CRUD/product fix",
+  "fixtureSha256": "b738970e9a07f801dfac273640a01e6d01840f8a69f65dfdf5a64baec226272d",
+  "sourceFixturePath": "docs/tests/windows-bookmarks-diagnosis-20261130/source.docx",
+  "baselineBody": "BODY target tail",
+  "baselineCells": [
+    "CELL target tail",
+    "bold",
+    "control",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "expectedStarts": {
+    "BodyTarget": 5,
+    "CellTarget": 5
+  },
+  "routes": [
+    "double-click",
+    "single-escape",
+    "numeric-enter"
+  ],
+  "marker": "BM_",
+  "maxInteractionMs": 600000,
+  "cleanupBudgetMs": 60000,
+  "jobMaxMinutes": 25,
+  "applicationPinStatus": "Integration-selected C candidate; Windows package still pending, no artifact or execution go",
+  "originalP5FailureRun": 45406084338,
+  "restorePolicy": "After each safe marker-only insertion, real Undo and save must restore exact baseline and paired bookmark positions before another route; abort on destructive/cross-story mutations",
+  "causalLimits": [
+    "DOM textarea state is observed, not used to set editor selection",
+    "Different routes may share the same mapping; infer exact implementation cause only when receipts establish it",
+    "Original P5 failure remains separate from current-package verification"
+  ],
+  "applicationCommit": "7d34e682694dd5c9f4afaf525abd1627863e9883",
+  "applicationTree": "5a2a8a1008183a8c88ad7f7fcdbfba9fd211f064",
+  "version": "2026.48.2",
+  "producerRun": 46390319892,
+  "producerJob": 141750862617,
+  "sourceGitBlobSha256": {
+    "src/tekst/zoeken/ganaar.ts": "1e1f8b204cf5dd781d95bd3898f7599e37cbe1d2179b45d17495202853245c4d",
+    "src/tekst/zoeken/ZoekPaneel.tsx": "cbe9adf3c4532bd6c05a222e8f6d1de40bd1b25be14355c462b09d2e168ec1c0",
+    "src/werkruimte/Dialoog.tsx": "2a17f5ea5d139233d101a1fdfcb3ae66f9921597614addff5412f8b66fb82e8e",
+    "scripts/tekstnavigatie-compatibiliteit.ts": "0f91f5edbf41e97ce9b8cfdd62c3e8edfe35ae404f3c91724c5665b43375effa"
+  }
+}
