@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "ready": false,
+  "ready": true,
   "executionImplemented": true,
-  "reason": "Consumed46411937372: 9 Linux references sealed; first close W3C unknown error despite owned wait0; core/newPID NOTRUN",
+  "reason": "New root-reviewed lifecycle correction allocation; all prior failures retained, no retry",
   "application": {
     "commit": "fe4796f778524115e3769fcb88059b0588684d52",
     "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
@@ -29,20 +29,18 @@
     "centralDirectorySha256": "d4ecaa6872051313ace31419e00cd4c9c4638e2167e8fe89b6b452d03575cedc"
   },
   "allocation": {
-    "approved": false,
+    "approved": true,
     "host": "ubuntu-22.04",
-    "token": "ff56de3e-3ff5-4958-b1f3-fd2ebbc998a8",
+    "token": "d2e5e780-af11-4634-ace7-a267bae540fc",
     "workflowRef": "OpenAEC-Foundation/open-office-studio/.github/workflows/linux-c2-reference-482.yml@refs/heads/codex/linux-c2-reference-20261130",
     "executionRun": null,
-    "issuedAt": "2026-11-30T11:43:18.611517+00:00",
-    "expiresAt": "2026-11-30T12:18:18.611517+00:00",
+    "issuedAt": "2026-11-30T11:51:52.356876+00:00",
+    "expiresAt": "2026-11-30T12:26:52.356876+00:00",
     "singleIssued": true,
     "noRetry": true,
-    "qaCodeCommit": "d291e039a97e0da1b09d71d9d2df1cceab04d319",
-    "requestPath": "docs/tests/linux-c2-reference-20261130/activation-diagnostics/request.json",
-    "requestSha256": "ca10bbd685fa33c4d623012e45f9857706e6ce8993dd02dc15aa9f27ced0f1bb",
-    "consumedExecutionRun": 46411937372,
-    "status": "consumed-first-close-driver-stop"
+    "qaCodeCommit": "2e3ca728a67e4586ce0218ff52bfdbc625518ea3",
+    "requestPath": "docs/tests/linux-c2-reference-20261130/activation-lifecycle/request.json",
+    "requestSha256": "31c86f32afa1a2d67a9f03906657e368af00b63f377da8b1969b68c2ea41a06e"
   },
   "host": {
     "required": "disposable Linux CI VM, exclusive operator, no user GUI",
