@@ -1,0 +1,1956 @@
+{
+  "datum": "2026-11-30",
+  "basis_commit": "9bbe74f68238b831e4b1477e845099e70132f81a",
+  "onderwerp": "Actuele privékandidaat replicamutatiebewijs B niet gepromoveerd: A/B/B/A levert geen consistente native nettowinst",
+  "referentie_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+  "kandidaat_sha256": "2efce11ade558692775d2e4ef64df7f801e4cf02a555360382c32b7b3f3d80dc",
+  "variant": "Bewaarde normale Linux-releases zonder journaalfeature; echte schema2-route. Beide exacte binaries vooraf gepind, nieuwe Xvfb/XDG/dbus per ronde, eigen bronkopieën. Geen builds of omvangrijke behoudshashes tijdens de meting. Geen geïnstalleerde koppeling of gebruikerswerk gewijzigd.",
+  "methode": {
+    "volgorde": "Kleine bron A/B/B/A, daarna rijke bron A/B/B/A, acht verse processen. 62 identieke ASCII-tekens per ronde via fysieke xdotool-invoer op 2ms. Unieke Right-eindtoets bevestigt ontvangen reeks; volledige bronexactheid, EINDEPROEF in displaylijst en twee rAFs vereist.",
+    "marker": "Bestaand historisch harnas met bronpatch bewaard: verwijderde verplichte SDK-meetmarker uit rijke proef omdat normale frontend die mist; geen meetmarker gesimuleerd. Kleine proefinterval80→2ms, beide dezelfde62tekens. ELF-hashes streamend.",
+    "worker": "Kleine hoofdthreadwaarnemer op oorspronkelijke Worker.postMessage; retourneert identieke waarde, argument-/transferidentiteit en this behouden. Alleen types/ids, beperkte snapshotmetadata en late antwoordwaarnemer; geen verplaatste worker/module of klokvergelijking. Descriptor en listener hersteld. VM-controle plus acht native herstelcontroles groen.",
+    "grens": "Wall begin tot renderlijst plus2rAF, inclusief verzenden/wachten/inspectie. Geen fysieke paint/FPS, zuivere CPU, intern workerprofiel of statistisch bewezen effect. Twee herhalingen per variant/bron; geen brede gebruikers-/platformacceptatie."
+  },
+  "harnas": {
+    "klein": {
+      "voor": "1400fb0e5bc927756f1bc20d39357181220b37de24e3cc9eb19a6a49894c7b16",
+      "na": "f8a9f4534fa725647be2f18ea0f2957c75ec5738933fe2daa3057b5b6dd8bcc0"
+    },
+    "rijk": {
+      "voor": "a60ad62b52278d79e18894ee18175f59bac570a8bb7b42f80d582416d98690d9",
+      "na": "7a11f6fe6d5bd1ecd525215d2d173cb0b25e914c00a7c6ba2ca58dc8cdaeb0df"
+    }
+  },
+  "hookcontrole": {
+    "geslaagd": true,
+    "argument_en_transferidentiteit": true,
+    "retour_en_descriptor_exact": true,
+    "listener_verwijderd": true
+  },
+  "rondes": [
+    {
+      "naam": "native-klein-a-een",
+      "code": 0,
+      "geslaagd": true,
+      "fout": null,
+      "seconden": 43.23018325516023,
+      "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+      "helper_sha256": "f8a9f4534fa725647be2f18ea0f2957c75ec5738933fe2daa3057b5b6dd8bcc0",
+      "opdracht": [
+        "/usr/bin/python3",
+        "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/replica-abba-actueel/proef-klein.py",
+        "--programma",
+        "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/stijlen-navigatie/open-office-studio-stijlen-navigatie",
+        "--versie",
+        "2026.45.52",
+        "--uitvoer",
+        "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/replica-abba-actueel/native-klein-a-een"
+      ],
+      "invoer": {
+        "tekens": 62,
+        "interval_ms": 2,
+        "laatste_keyup_ms": 16526,
+        "begin_tot_bron_ms": 1698.0000000000036,
+        "laatste_keyup_tot_bron_ms": 25.000000000003638,
+        "laatste_keyup_tot_frame_ms": 270,
+        "begin_tot_frame_ms": 1943,
+        "paginas": 1,
+        "laatste_frame_tekst": "euw bruikbaar zijn.VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes. Een snelle proefzin met gewone woorden en spaties EINDEPROEF.",
+        "wall_begin_tot_frame_ms": 1987,
+        "wall_verzonden_tot_frame_ms": 1871,
+        "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+      }
+    },
+    {
+      "naam": "native-klein-b-een",
+      "code": 0,
+      "geslaagd": true,
+      "fout": null,
+      "seconden": 43.33668767893687,
+      "programma_sha256": "2efce11ade558692775d2e4ef64df7f801e4cf02a555360382c32b7b3f3d80dc",
+      "helper_sha256": "f8a9f4534fa725647be2f18ea0f2957c75ec5738933fe2daa3057b5b6dd8bcc0",
+      "opdracht": [
+        "/usr/bin/python3",
+        "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/replica-abba-actueel/proef-klein.py",
+        "--programma",
+        "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/replica-basis-actueel/open-office-studio-replica-prive",
+        "--versie",
+        "2026.45.52",
+        "--uitvoer",
+        "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/replica-abba-actueel/native-klein-b-een"
+      ],
+      "invoer": {
+        "tekens": 62,
+        "interval_ms": 2,
+        "laatste_keyup_ms": 16358,
+        "begin_tot_bron_ms": 1628,
+        "laatste_keyup_tot_bron_ms": 73,
+        "laatste_keyup_tot_frame_ms": 224,
+        "begin_tot_frame_ms": 1779,
+        "paginas": 1,
+        "laatste_frame_tekst": "euw bruikbaar zijn.VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes. Een snelle proefzin met gewone woorden en spaties EINDEPROEF.",
+        "wall_begin_tot_frame_ms": 1886,
+        "wall_verzonden_tot_frame_ms": 1770,
+        "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+      }
+    },
+    {
+      "naam": "native-klein-b-twee",
+      "code": 0,
+      "geslaagd": true,
+      "fout": null,
+      "seconden": 43.27808676008135,
+      "programma_sha256": "2efce11ade558692775d2e4ef64df7f801e4cf02a555360382c32b7b3f3d80dc",
+      "helper_sha256": "f8a9f4534fa725647be2f18ea0f2957c75ec5738933fe2daa3057b5b6dd8bcc0",
+      "opdracht": [
+        "/usr/bin/python3",
+        "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/replica-abba-actueel/proef-klein.py",
+        "--programma",
+        "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/replica-basis-actueel/open-office-studio-replica-prive",
+        "--versie",
+        "2026.45.52",
+        "--uitvoer",
+        "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/replica-abba-actueel/native-klein-b-twee"
+      ],
+      "invoer": {
+        "tekens": 62,
+        "interval_ms": 2,
+        "laatste_keyup_ms": 16350.000000000002,
+        "begin_tot_bron_ms": 1386,
+        "laatste_keyup_tot_bron_ms": 24.99999999999818,
+        "laatste_keyup_tot_frame_ms": 299.9999999999982,
+        "begin_tot_frame_ms": 1661,
+        "paginas": 1,
+        "laatste_frame_tekst": "euw bruikbaar zijn.VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes. Een snelle proefzin met gewone woorden en spaties EINDEPROEF.",
+        "wall_begin_tot_frame_ms": 2534,
+        "wall_verzonden_tot_frame_ms": 2419,
+        "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+      }
+    },
+    {
+      "naam": "native-klein-a-twee",
+      "code": 0,
+      "geslaagd": true,
+      "fout": null,
+      "seconden": 44.081894289003685,
+      "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+      "helper_sha256": "f8a9f4534fa725647be2f18ea0f2957c75ec5738933fe2daa3057b5b6dd8bcc0",
+      "opdracht": [
+        "/usr/bin/python3",
+        "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/replica-abba-actueel/proef-klein.py",
+        "--programma",
+        "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/stijlen-navigatie/open-office-studio-stijlen-navigatie",
+        "--versie",
+        "2026.45.52",
+        "--uitvoer",
+        "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/replica-abba-actueel/native-klein-a-twee"
+      ],
+      "invoer": {
+        "tekens": 62,
+        "interval_ms": 2,
+        "laatste_keyup_ms": 17045,
+        "begin_tot_bron_ms": 2313.999999999998,
+        "laatste_keyup_tot_bron_ms": 17,
+        "laatste_keyup_tot_frame_ms": 222,
+        "begin_tot_frame_ms": 2518.999999999998,
+        "paginas": 1,
+        "laatste_frame_tekst": "euw bruikbaar zijn.VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes. Een snelle proefzin met gewone woorden en spaties EINDEPROEF.",
+        "wall_begin_tot_frame_ms": 2710,
+        "wall_verzonden_tot_frame_ms": 2593,
+        "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+      }
+    },
+    {
+      "naam": "native-rijk-a-een",
+      "code": 0,
+      "geslaagd": true,
+      "fout": null,
+      "seconden": 57.620285283075646,
+      "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+      "helper_sha256": "7a11f6fe6d5bd1ecd525215d2d173cb0b25e914c00a7c6ba2ca58dc8cdaeb0df",
+      "opdracht": [
+        "/usr/bin/python3",
+        "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/replica-abba-actueel/proef-rijk.py",
+        "--programma",
+        "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/stijlen-navigatie/open-office-studio-stijlen-navigatie",
+        "--versie",
+        "2026.45.52",
+        "--uitvoer",
+        "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/replica-abba-actueel/native-rijk-a-een"
+      ],
+      "invoer": {
+        "tekens": 62,
+        "interval_ms": 2,
+        "laatste_keyup_ms": 24641,
+        "begin_tot_bron_ms": 2642,
+        "laatste_keyup_tot_bron_ms": 343,
+        "laatste_keyup_tot_frame_ms": 1493,
+        "begin_tot_frame_ms": 3792,
+        "paginas": 65,
+        "laatste_frame_tekst": "euw bruikbaar zijn.VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes. Een snelle proefzin met gewone woorden en spaties EINDEPROEF.",
+        "wall_begin_tot_frame_ms": 3901,
+        "wall_verzonden_tot_frame_ms": 3788,
+        "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+      }
+    },
+    {
+      "naam": "native-rijk-b-een",
+      "code": 0,
+      "geslaagd": true,
+      "fout": null,
+      "seconden": 55.123012103838846,
+      "programma_sha256": "2efce11ade558692775d2e4ef64df7f801e4cf02a555360382c32b7b3f3d80dc",
+      "helper_sha256": "7a11f6fe6d5bd1ecd525215d2d173cb0b25e914c00a7c6ba2ca58dc8cdaeb0df",
+      "opdracht": [
+        "/usr/bin/python3",
+        "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/replica-abba-actueel/proef-rijk.py",
+        "--programma",
+        "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/replica-basis-actueel/open-office-studio-replica-prive",
+        "--versie",
+        "2026.45.52",
+        "--uitvoer",
+        "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/replica-abba-actueel/native-rijk-b-een"
+      ],
+      "invoer": {
+        "tekens": 62,
+        "interval_ms": 2,
+        "laatste_keyup_ms": 23483,
+        "begin_tot_bron_ms": 1882.9999999999964,
+        "laatste_keyup_tot_bron_ms": 297,
+        "laatste_keyup_tot_frame_ms": 995,
+        "begin_tot_frame_ms": 2580.9999999999964,
+        "paginas": 65,
+        "laatste_frame_tekst": "euw bruikbaar zijn.VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes. Een snelle proefzin met gewone woorden en spaties EINDEPROEF.",
+        "wall_begin_tot_frame_ms": 2709,
+        "wall_verzonden_tot_frame_ms": 2589,
+        "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+      }
+    },
+    {
+      "naam": "native-rijk-b-twee",
+      "code": 0,
+      "geslaagd": true,
+      "fout": null,
+      "seconden": 55.13841082691215,
+      "programma_sha256": "2efce11ade558692775d2e4ef64df7f801e4cf02a555360382c32b7b3f3d80dc",
+      "helper_sha256": "7a11f6fe6d5bd1ecd525215d2d173cb0b25e914c00a7c6ba2ca58dc8cdaeb0df",
+      "opdracht": [
+        "/usr/bin/python3",
+        "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/replica-abba-actueel/proef-rijk.py",
+        "--programma",
+        "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/replica-basis-actueel/open-office-studio-replica-prive",
+        "--versie",
+        "2026.45.52",
+        "--uitvoer",
+        "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/replica-abba-actueel/native-rijk-b-twee"
+      ],
+      "invoer": {
+        "tekens": 62,
+        "interval_ms": 2,
+        "laatste_keyup_ms": 23341,
+        "begin_tot_bron_ms": 1913,
+        "laatste_keyup_tot_bron_ms": 276,
+        "laatste_keyup_tot_frame_ms": 944,
+        "begin_tot_frame_ms": 2581,
+        "paginas": 65,
+        "laatste_frame_tekst": "euw bruikbaar zijn.VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes. Een snelle proefzin met gewone woorden en spaties EINDEPROEF.",
+        "wall_begin_tot_frame_ms": 2724,
+        "wall_verzonden_tot_frame_ms": 2611,
+        "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+      }
+    },
+    {
+      "naam": "native-rijk-a-twee",
+      "code": 0,
+      "geslaagd": true,
+      "fout": null,
+      "seconden": 55.73459639493376,
+      "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+      "helper_sha256": "7a11f6fe6d5bd1ecd525215d2d173cb0b25e914c00a7c6ba2ca58dc8cdaeb0df",
+      "opdracht": [
+        "/usr/bin/python3",
+        "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/replica-abba-actueel/proef-rijk.py",
+        "--programma",
+        "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/stijlen-navigatie/open-office-studio-stijlen-navigatie",
+        "--versie",
+        "2026.45.52",
+        "--uitvoer",
+        "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/replica-abba-actueel/native-rijk-a-twee"
+      ],
+      "invoer": {
+        "tekens": 62,
+        "interval_ms": 2,
+        "laatste_keyup_ms": 23815,
+        "begin_tot_bron_ms": 1576,
+        "laatste_keyup_tot_bron_ms": 209,
+        "laatste_keyup_tot_frame_ms": 1046,
+        "begin_tot_frame_ms": 2413,
+        "paginas": 65,
+        "laatste_frame_tekst": "euw bruikbaar zijn.VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes. Een snelle proefzin met gewone woorden en spaties EINDEPROEF.",
+        "wall_begin_tot_frame_ms": 2432,
+        "wall_verzonden_tot_frame_ms": 2318,
+        "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+      }
+    }
+  ],
+  "analyse": {
+    "klein": {
+      "rondes": [
+        {
+          "naam": "native-klein-a-een",
+          "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+          "wall_begin_tot_frame_ms": 1987,
+          "wall_verzonden_tot_frame_ms": 1871,
+          "keyup_tot_frame_ms": 270,
+          "worker_aanvragen": {
+            "applyUpdate": 49,
+            "fontRequirements": 49,
+            "sync": 14
+          },
+          "sync_post_tot_late_waarnemer_ms": [
+            92,
+            48,
+            63,
+            99,
+            143,
+            52.99999999999818,
+            43,
+            39.99999999999818,
+            62.99999999999818,
+            68.00000000000182,
+            50.99999999999818,
+            50,
+            64,
+            30
+          ],
+          "sync_snapshots": [
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            }
+          ],
+          "grens_worker": "Alleen oorspronkelijke hoofdthread-posts en latere berichtwaarnemer; geen interne CPU-, wachtrij- of SDK-fasekosten gemeten. Antwoordtype ontbreekt; koppeling via werker/id.",
+          "undo_groepen": 1,
+          "tabellen_exact": 1,
+          "styles_settings_bytegelijk": true,
+          "body_exact": true,
+          "laatste_rendertekst": "euw bruikbaar zijn.VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes. Een snelle proefzin met gewone woorden en spaties EINDEPROEF.",
+          "opslaan_selectie_gesloten_sessie": true
+        },
+        {
+          "naam": "native-klein-b-een",
+          "programma_sha256": "2efce11ade558692775d2e4ef64df7f801e4cf02a555360382c32b7b3f3d80dc",
+          "wall_begin_tot_frame_ms": 1886,
+          "wall_verzonden_tot_frame_ms": 1770,
+          "keyup_tot_frame_ms": 224,
+          "worker_aanvragen": {
+            "applyUpdate": 48,
+            "fontRequirements": 48,
+            "sync": 14
+          },
+          "sync_post_tot_late_waarnemer_ms": [
+            103,
+            67,
+            59,
+            78.00000000000182,
+            43.00000000000182,
+            58.00000000000182,
+            59,
+            125.99999999999818,
+            46.99999999999636,
+            50,
+            61,
+            64,
+            68.00000000000364,
+            44.99999999999636
+          ],
+          "sync_snapshots": [
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            }
+          ],
+          "grens_worker": "Alleen oorspronkelijke hoofdthread-posts en latere berichtwaarnemer; geen interne CPU-, wachtrij- of SDK-fasekosten gemeten. Antwoordtype ontbreekt; koppeling via werker/id.",
+          "undo_groepen": 1,
+          "tabellen_exact": 1,
+          "styles_settings_bytegelijk": true,
+          "body_exact": true,
+          "laatste_rendertekst": "euw bruikbaar zijn.VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes. Een snelle proefzin met gewone woorden en spaties EINDEPROEF.",
+          "opslaan_selectie_gesloten_sessie": true
+        },
+        {
+          "naam": "native-klein-b-twee",
+          "programma_sha256": "2efce11ade558692775d2e4ef64df7f801e4cf02a555360382c32b7b3f3d80dc",
+          "wall_begin_tot_frame_ms": 2534,
+          "wall_verzonden_tot_frame_ms": 2419,
+          "keyup_tot_frame_ms": 299.9999999999982,
+          "worker_aanvragen": {
+            "applyUpdate": 47,
+            "fontRequirements": 47,
+            "sync": 13,
+            "null": 1
+          },
+          "sync_post_tot_late_waarnemer_ms": [
+            92.00000000000182,
+            73,
+            59,
+            98,
+            42,
+            67,
+            48.00000000000182,
+            47.99999999999818,
+            70.99999999999818,
+            43,
+            38.0,
+            54,
+            35
+          ],
+          "sync_snapshots": [
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            }
+          ],
+          "grens_worker": "Alleen oorspronkelijke hoofdthread-posts en latere berichtwaarnemer; geen interne CPU-, wachtrij- of SDK-fasekosten gemeten. Antwoordtype ontbreekt; koppeling via werker/id.",
+          "undo_groepen": 1,
+          "tabellen_exact": 1,
+          "styles_settings_bytegelijk": true,
+          "body_exact": true,
+          "laatste_rendertekst": "euw bruikbaar zijn.VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes. Een snelle proefzin met gewone woorden en spaties EINDEPROEF.",
+          "opslaan_selectie_gesloten_sessie": true
+        },
+        {
+          "naam": "native-klein-a-twee",
+          "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+          "wall_begin_tot_frame_ms": 2710,
+          "wall_verzonden_tot_frame_ms": 2593,
+          "keyup_tot_frame_ms": 222,
+          "worker_aanvragen": {
+            "applyUpdate": 48,
+            "fontRequirements": 48,
+            "sync": 12,
+            "buildFrame": 4,
+            "eraseCaret": 1,
+            "null": 1
+          },
+          "sync_post_tot_late_waarnemer_ms": [
+            97,
+            59,
+            70,
+            116,
+            57,
+            55.00000000000364,
+            36.00000000000182,
+            39.99999999999818,
+            185.99999999999818,
+            177,
+            45,
+            27
+          ],
+          "sync_snapshots": [
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            }
+          ],
+          "grens_worker": "Alleen oorspronkelijke hoofdthread-posts en latere berichtwaarnemer; geen interne CPU-, wachtrij- of SDK-fasekosten gemeten. Antwoordtype ontbreekt; koppeling via werker/id.",
+          "undo_groepen": 1,
+          "tabellen_exact": 1,
+          "styles_settings_bytegelijk": true,
+          "body_exact": true,
+          "laatste_rendertekst": "euw bruikbaar zijn.VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes. Een snelle proefzin met gewone woorden en spaties EINDEPROEF.",
+          "opslaan_selectie_gesloten_sessie": true
+        }
+      ],
+      "mediaan_wall_begin_tot_frame_ms": {
+        "a": 2348.5,
+        "b": 2210.0
+      }
+    },
+    "rijk": {
+      "rondes": [
+        {
+          "naam": "native-rijk-a-een",
+          "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+          "wall_begin_tot_frame_ms": 3901,
+          "wall_verzonden_tot_frame_ms": 3788,
+          "keyup_tot_frame_ms": 1493,
+          "worker_aanvragen": {
+            "applyUpdate": 12,
+            "fontRequirements": 12,
+            "sync": 2,
+            "null": 1,
+            "buildPages": 1
+          },
+          "sync_post_tot_late_waarnemer_ms": [
+            535,
+            232
+          ],
+          "sync_snapshots": [
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            }
+          ],
+          "grens_worker": "Alleen oorspronkelijke hoofdthread-posts en latere berichtwaarnemer; geen interne CPU-, wachtrij- of SDK-fasekosten gemeten. Antwoordtype ontbreekt; koppeling via werker/id.",
+          "undo_groepen": 1,
+          "tabellen_exact": 128,
+          "styles_settings_bytegelijk": true,
+          "body_exact": true,
+          "laatste_rendertekst": "euw bruikbaar zijn.VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes. Een snelle proefzin met gewone woorden en spaties EINDEPROEF.",
+          "opslaan_selectie_gesloten_sessie": true
+        },
+        {
+          "naam": "native-rijk-b-een",
+          "programma_sha256": "2efce11ade558692775d2e4ef64df7f801e4cf02a555360382c32b7b3f3d80dc",
+          "wall_begin_tot_frame_ms": 2709,
+          "wall_verzonden_tot_frame_ms": 2589,
+          "keyup_tot_frame_ms": 995,
+          "worker_aanvragen": {
+            "applyUpdate": 10,
+            "fontRequirements": 10,
+            "sync": 5,
+            "buildFrame": 1,
+            "buildPages": 1
+          },
+          "sync_post_tot_late_waarnemer_ms": [
+            546,
+            286.99999999999636,
+            242,
+            245.00000000000364,
+            367
+          ],
+          "sync_snapshots": [
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            }
+          ],
+          "grens_worker": "Alleen oorspronkelijke hoofdthread-posts en latere berichtwaarnemer; geen interne CPU-, wachtrij- of SDK-fasekosten gemeten. Antwoordtype ontbreekt; koppeling via werker/id.",
+          "undo_groepen": 1,
+          "tabellen_exact": 128,
+          "styles_settings_bytegelijk": true,
+          "body_exact": true,
+          "laatste_rendertekst": "euw bruikbaar zijn.VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes. Een snelle proefzin met gewone woorden en spaties EINDEPROEF.",
+          "opslaan_selectie_gesloten_sessie": true
+        },
+        {
+          "naam": "native-rijk-b-twee",
+          "programma_sha256": "2efce11ade558692775d2e4ef64df7f801e4cf02a555360382c32b7b3f3d80dc",
+          "wall_begin_tot_frame_ms": 2724,
+          "wall_verzonden_tot_frame_ms": 2611,
+          "keyup_tot_frame_ms": 944,
+          "worker_aanvragen": {
+            "applyUpdate": 10,
+            "fontRequirements": 10,
+            "sync": 6,
+            "buildFrame": 1,
+            "buildPages": 1
+          },
+          "sync_post_tot_late_waarnemer_ms": [
+            361,
+            261,
+            169,
+            248.99999999999636,
+            193.00000000000364,
+            351
+          ],
+          "sync_snapshots": [
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            },
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            }
+          ],
+          "grens_worker": "Alleen oorspronkelijke hoofdthread-posts en latere berichtwaarnemer; geen interne CPU-, wachtrij- of SDK-fasekosten gemeten. Antwoordtype ontbreekt; koppeling via werker/id.",
+          "undo_groepen": 1,
+          "tabellen_exact": 128,
+          "styles_settings_bytegelijk": true,
+          "body_exact": true,
+          "laatste_rendertekst": "euw bruikbaar zijn.VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes. Een snelle proefzin met gewone woorden en spaties EINDEPROEF.",
+          "opslaan_selectie_gesloten_sessie": true
+        },
+        {
+          "naam": "native-rijk-a-twee",
+          "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+          "wall_begin_tot_frame_ms": 2432,
+          "wall_verzonden_tot_frame_ms": 2318,
+          "keyup_tot_frame_ms": 1046,
+          "worker_aanvragen": {
+            "applyUpdate": 10,
+            "fontRequirements": 10,
+            "sync": 1,
+            "null": 1,
+            "buildPages": 1
+          },
+          "sync_post_tot_late_waarnemer_ms": [
+            371
+          ],
+          "sync_snapshots": [
+            {
+              "velden": [
+                "clientId",
+                "fonts",
+                "fontsBaseRevision",
+                "fontsRevision",
+                "layoutInput",
+                "layoutRevision",
+                "layoutWithRegions",
+                "measureInputs",
+                "renderInputs",
+                "selection",
+                "state"
+              ],
+              "renderStories": [
+                "body"
+              ],
+              "measure": 0,
+              "fontsRevision": 8
+            }
+          ],
+          "grens_worker": "Alleen oorspronkelijke hoofdthread-posts en latere berichtwaarnemer; geen interne CPU-, wachtrij- of SDK-fasekosten gemeten. Antwoordtype ontbreekt; koppeling via werker/id.",
+          "undo_groepen": 1,
+          "tabellen_exact": 128,
+          "styles_settings_bytegelijk": true,
+          "body_exact": true,
+          "laatste_rendertekst": "euw bruikbaar zijn.VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes. Een snelle proefzin met gewone woorden en spaties EINDEPROEF.",
+          "opslaan_selectie_gesloten_sessie": true
+        }
+      ],
+      "mediaan_wall_begin_tot_frame_ms": {
+        "a": 3166.5,
+        "b": 2716.5
+      }
+    }
+  },
+  "besluit": {
+    "productpromotie": false,
+    "reden": "Klein A1987/2710ms tegenover B1886/2534ms, overlappende spreiding. Rijk A3901/2432ms tegenover B2709/2724ms: beide B-rondes sneller dan eerste A maar trager dan laatste A. Geen consistente nettowinst; medianen geen bewijs van algemeen effect. Rijke syncaanvragen A2/1 versus B5/6 in deze rondes. Meer aanvragen zijn niet op zichzelf de bewezen oorzaak of totale CPUkosten.",
+    "ernstige_lag_open": true,
+    "geen_issue_of_migratiegebied_gesloten": true
+  },
+  "functioneel": "Alle acht rondes bronexact typen en Undo/Redo; fysieke selectie/vervangen/Save terwijl eigen tekstantwoord vastgehouden is; opgeslagen volledige body exact aan origineel+62tekens+ S!. Tabellen per bron1/128 exact, styles/settings bytegelijk. Niet opslaan tijdens vastgehouden antwoord, nieuw document en laat antwoord schrijven niet in gesloten of nieuwe sessie; origineel opgeslagen bestand behouden. Alle GUI-/enginefoutcollecties leeg. Alle eindrendertekstsuffixen binnen bron exact gelijk. Dit is geen volledige glyph- of pixelvergelijking.",
+  "visueel": {
+    "bekeken": [
+      "native-rijk-b-twee/invoer-redo.png",
+      "native-rijk-b-twee/nieuw-na-laat-antwoord.png"
+    ],
+    "bevinding": [
+      "Na bronexacte Undo/Redo is de volledige getypte proefzin inclusief EINDEPROEF zichtbaar aan documenteinde.",
+      "Nieuw document toont uitsluitend Nieuw document, 14 tekens in de statusbalk; geen zichtbaar oud antwoord."
+    ],
+    "grens": "Twee beelden uit acht rondes bekeken. Eindrendertekst per bron exact gelijk; geen volledige glyph-/pixel-/65-pagina-/overlay-/toegankelijkheidsacceptatie."
+  },
+  "behoud": {
+    "desktopreferenties_exact": 79,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 79
+  },
+  "niet_gedaan": [
+    "Geen productbron/vendor/dist gewijzigd, geen nieuwe binary/build, volledige testsuite/TypeScript/frontend/native herbouw niet nodig voor deze read-only proef.",
+    "Geen journaalfeature/schema3, andere platforms/edities/installers/hosted/CI, IME/Unicode/groteplak-/langelevensduuracceptatie.",
+    "Geen nieuwe complete glyph-/pixel-/65-pagina-/complexe tabel-/cel-/sleep-/stijlkeuze-/toegankelijkheidsacceptatie. Historisch bewijs blijft afzonderlijk. Geen herstelvrije-invoeracceptatie of nieuwe marker daarvoor."
+  ],
+  "vervolg": "B als productkandidaat afwijzen en behouden als onderzoeksreferentie. Op de normale actieve basis de oorspronkelijke trigger en samenvoeging van syncaanvragen opsplitsen: waarom na native bronupdates nieuwe sync nodig is, bron/layout/font/contextversies en antwoordpublicatie. Werkelijke antwoordpayload via primaire bron lezen; SDK-workerTotalMs omvat niet alle voorbereiding. Geen nieuwe blinde font-/replicacache of warm-herhaalproef zonder concrete veranderde hypothese. Open invoer/selectie/stabiliteit eerst, overige issues/Rust daarna, Database laatst.",
+  "archief": {
+    "bestand": "2026-11-30-writer-replica-abba.tar.gz",
+    "sha256": "c25a67c0a40f445c9a39c3bf3800eb9000700b168d070cd1507623e282d5184a",
+    "bestanden": 74,
+    "manifest_sha256": "4bd411bd1aa786dfb0bb1e240e2f58c97d77cbcec91316d1d1e4a52a8cfbc76e",
+    "alle_manifestbestanden_teruggelezen_en_exact": true
+  }
+}
