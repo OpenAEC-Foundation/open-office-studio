@@ -1,0 +1,47 @@
+diff --git a/.local/copy-consumer-review/reviewed38-native.mjs b/scripts/windows-c3-writer-copy-native-20261130.mjs
+index 89c9b8d5..2163d49f 100644
+--- a/.local/copy-consumer-review/reviewed38-native.mjs
++++ b/scripts/windows-c3-writer-copy-native-20261130.mjs
+@@ -1,4 +1,4 @@
+-/** C3 Windows pending #27/#380 acceptance. Disabled until allocator binds the one existing Suite package. */
++/** C3 synthetic Writer whole-document copy practice; separately disabled consumer. Disabled until allocator binds the one existing Suite package. */
+ import assert from 'node:assert/strict';
+ import {spawn,execFileSync} from 'node:child_process';
+ import {createHash} from 'node:crypto';
+@@ -12,9 +12,9 @@ import {chromium} from 'playwright';
+ import {unzipSync,strFromU8} from 'fflate';
+ import {DOMParser} from '@xmldom/xmldom';
+ import {installSaveObserver} from './windows-c2-save-observer-20261130.mjs';
+-import {testCombination} from './windows-c2-combination-case-20261130.mjs';
++import {testCombination} from '../qa/windows-writer-copy-practice-20261130/consumer-case.mjs';
+ import {installNoFeedbackSendGuard,assertFeedbackGuardReady} from './windows-c2-combination-feedback-guard-20261130.mjs';
+-import {validateCombinationRequest,validateSelectedWindowsJob} from './windows-c2-combination-policy-20261130.mjs';
++import {validateCombinationRequest,validateSelectedWindowsJob} from './windows-c3-writer-copy-policy-20261130.mjs';
+ import {assertFreshProcess,createInteractionBudget} from './windows-c2-combination-budget-20261130.mjs';
+ assert.equal(process.platform,'win32');
+ assert.equal(process.env.GITHUB_ACTIONS,'true');
+@@ -30,7 +30,7 @@ const out=resolve(outputDirectory);await mkdir(dirname(out),{recursive:true});aw
+ const sha=b=>createHash('sha256').update(b).digest('hex');
+ async function fileSha(path){const h=createHash('sha256');for await(const b of createReadStream(path))h.update(b);return h.digest('hex');}
+ const api=(path,jq)=>JSON.parse(execFileSync('gh',['api',`repos/OpenAEC-Foundation/open-office-studio/${path}`,...(jq?['--jq',jq]:[])],{encoding:'utf8',windowsHide:true,maxBuffer:4*1024*1024,timeout:prepTimeout(30000)}));
+-const report={status:'running',identity,jobStarted,nativeDeadline,preparationDeadline,harnessCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8',windowsHide:true}).trim(),harnessSha256:sha(await readFile(new URL(import.meta.url))),checks:[],errors:[],cleanup:{},signatureObservations:[],platform:'Isolated github-hosted Windows / installed unsigned Desktop NSIS / actual WebView2 pointer and keyboard',limits:['Unsigned DEV build only; not signed release acceptance','Only C3 pending #27/#380 with network-abort feedback guard; historical C2 core results are baseline only']};
++const report={status:'running',identity,jobStarted,nativeDeadline,preparationDeadline,harnessCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8',windowsHide:true}).trim(),harnessSha256:sha(await readFile(new URL(import.meta.url))),checks:[],errors:[],cleanup:{},signatureObservations:[],platform:'Isolated github-hosted Windows / installed unsigned Desktop NSIS / actual WebView2 pointer and keyboard',limits:['Unsigned DEV build only; not signed release acceptance','Only synthetic Writer whole-document copy practice; no original366fix, template, spreadsheet or other platform acceptance']};
+ let app,browser,page,policy,installation,interactionBudget,cleanupDeadline,currentSaveObserver;
+ const processes=[];
+ const receiptTasks=[];
+@@ -237,13 +237,13 @@ try {
+   execFileSync('pwsh',['-NoProfile','-File','scripts/windows-c2-combination-webview2-20261130.ps1','-Phase','Enable','-StateFile',policy,'-Port',String(port)],{env,windowsHide:true,stdio:'inherit',timeout:prepTimeout(15000)});
+   assert(Date.now()+11*60000<=nativeDeadline,'Reserve full interaction plus cleanup before opening app');
+   async function observeFile(path){const a=await stat(path);const windows=JSON.parse(ps(`$f=Get-Item -LiteralPath '${path.replaceAll("'", "''")}';@{attributes=$f.Attributes.ToString();readonly=$f.IsReadOnly}|ConvertTo-Json -Compress`));return{at:Date.now(),bytes:a.size,mtimeMs:a.mtimeMs,birthtimeMs:a.birthtimeMs,windowsAttributes:windows.attributes,windowsReadonly:windows.readonly};}
+-  const result=await testCombination({out,exe,port,getSaveObserver:()=>currentSaveObserver,observeFile,completeInitialNativeSave:(target,expectedName)=>{interactionBudget.check();const log=join(out,expectedName+'.native-dialog.json');execFileSync('powershell.exe',['-NoProfile','-NonInteractive','-File','scripts/windows-c2-new-save-dialog-20261130.ps1','-Mode','NEW_UNSAVED_INITIAL_SAVEAS','-OwnedPid',String(app.pid),'-ExpectedExe',exe,'-Target',target,'-ExpectedName',expectedName,'-DeadlineMs',String(interactionBudget.expiresAt),'-ReportPath',log],{env,windowsHide:true,timeout:interactionBudget.timeout(20000),stdio:'inherit'});interactionBudget.check();return JSON.parse(readFileSync(log,'utf8').replace(/^\uFEFF/,''));},startApplication,closeApplication,getPage:()=>page,waitFor,report,captureOwnership,profileBinding:{APPDATA:env.APPDATA,LOCALAPPDATA:env.LOCALAPPDATA,webview:env.WEBVIEW2_USER_DATA_FOLDER},setInteractionBudget:b=>{interactionBudget=b;},abortInteraction,assertFeedbackGuard:()=>assertFeedbackGuardReady(page.context(),processes.at(-1).record.feedbackRequests)});
++  const result=await testCombination({out,exe,port,getSaveObserver:()=>currentSaveObserver,observeFile,startApplication,closeApplication,getPage:()=>page,waitFor,report,captureOwnership,profileBinding:{APPDATA:env.APPDATA,LOCALAPPDATA:env.LOCALAPPDATA,webview:env.WEBVIEW2_USER_DATA_FOLDER},setInteractionBudget:b=>{interactionBudget=b;},abortInteraction,assertFeedbackGuard:()=>assertFeedbackGuardReady(page.context(),processes.at(-1).record.feedbackRequests)});
+   assert.deepEqual(report.errors,[]);assert(processes.length<=16);assert(processes.every(p=>p.record.feedbackRequests.length===0),'No feedback network attempt is allowed');
+   for(const p of processes){assert.equal(p.record.exit.code,0);assert(!p.record.forcedCleanup);}
+   report.status=result.status;
+ } catch(error) {
+   report.status='failed';report.error=String(error.stack||error);process.exitCode=1;
+-  if(report.combination?.status==='running'){report.combination.status='inconclusive-driver-or-observation';report.combination.cause=report.error;}
++  if(report.copyPractice?.status==='running'){report.copyPractice.status='inconclusive-driver-or-observation';report.copyPractice.cause=report.error;}
+   cleanupDeadline=Date.now()+60000;report.cleanup.startedAt=Date.now();
+   if(page){
+     const observer=createInteractionBudget(cleanupTimeout(5000),{onExpire:()=>{try{void browser?.close().catch(()=>{});}catch{}}});
