@@ -1,0 +1,119 @@
+{
+  "kind": "REVIEWED QA FIXTURE CORRECTION AND ADDITIONAL EXECUTION PROPOSAL; NO RETRY AUTHORIZED",
+  "recordedAtUTC": "2026-11-30T08:35:03.298105+00:00",
+  "originalAttempt": {
+    "run": 46380745085,
+    "attempt": 1,
+    "buildJob": 141719207045,
+    "status": "FAILURE_RETAINED",
+    "tests": {
+      "total": 20,
+      "passed": 19,
+      "failed": "test_cleanup_refuses_known_mounted_child",
+      "actualPosixTimeoutTest": "PASS on27cc only"
+    },
+    "appCompiled": false,
+    "signedPackageProduced": false,
+    "nativeRun": false,
+    "evidenceArtifact": {
+      "id": 15358811242,
+      "bytes": 628,
+      "sha256": "4ceb4f1c9860474ce6d37178e99ea48eafe347a79964ba19110aca4c8322f355",
+      "expiresUTC": "2026-12-14T08:22:51Z",
+      "members": [
+        {
+          "name": "always-run-teardown.json",
+          "bytes": 140,
+          "sha256": "70bbea81731c8a4f5fb7debdcef50ab09e3c6bb616d1c6234080e18b0f2dc670"
+        },
+        {
+          "name": "evidence-index.json",
+          "bytes": 305,
+          "sha256": "311f246616626c0c4fecd9e70b722f70bd742d8d8e9ab9581a3c8e02cbed2014"
+        }
+      ]
+    },
+    "evidenceBindings": {
+      "original-build-job.log": "0ac050618f0e6bf7a14bbc2f28677d73cf15044366b050fccb68f81f469f11d3",
+      "original-run-api.json": "5b104d3e1562cec96395da7c68f78db01d1edaf0aa36bcf49eceba31d2cece1a",
+      "original-jobs-api.json": "459f535e3e15a0786fa719e2472375ffac5aaad8b4c522c04f6404a69c347432",
+      "original-failure-receipt.json": "00faeaaa631d46445497d9ea360efd0bb67f2f6f778aac91e8c7c084700531df",
+      "independent-cause-review.json": "359d03347ba7fd835e7fa2e3d1df7474493840fe977d5586382dd0c5c42cbdcc",
+      "independent-fix-review.json": "216160e9466f0020bace0c0b7d03740914459c2220a9f895356a0adde7c1ee98",
+      "author-fixture-checks.json": "84c0c24823e08eb53c1436bed82dea57b0b265bdf9422fba2d678c3b70051e09",
+      "original-artifacts-api.json": "5815ff9261603829bc3960d8a7f7b462a6e70a500969581ea2ab75d327bff528",
+      "original-build-evidence.zip": "4ceb4f1c9860474ce6d37178e99ea48eafe347a79964ba19110aca4c8322f355"
+    }
+  },
+  "cause": {
+    "classification": "SOURCE-LEVEL QA TEST FIXTURE PATH-NORMALIZATION MISMATCH REPRODUCED OFFLINE",
+    "mechanism": "Production under() resolves paths before remove_owned mount queries; old test mount mock compared a noncanonical literal owned path. Canonicalize the synthetic fixture root and preserve the original ValueError/root-retention assertion.",
+    "observedMacAliasLimit": "Old Mac log has no literal temporary and resolved path pair. Specifically /var to /private/var remains an inference, not a recorded fact.",
+    "originalProductSaveCause": "OPEN",
+    "productSaveDefectEstablishedByThisFailure": false
+  },
+  "candidate": {
+    "branch": "codex/mac-save-trace-producer-20261130",
+    "commit": "008ce44ce332131c6fd4293b3a384472887d4b29",
+    "tree": "ba16e0c9fb9f85cb8cb9b741b622082f732f6080",
+    "basedOnFrozenExecution": "27cc1c2ab7a340f1dee8366767bc2378fd31fdcd",
+    "workflow": ".github/workflows/release.yml",
+    "workflowSha256": "01babb503c300c91427d28b5624a73f7b6462291dabe17caffb395f0afff7244",
+    "filesManifest": "qa/mac-save-trace-execution/2026-11-24/files.json",
+    "filesManifestSha256": "6db0408ecb05b580550dfe768f48d3a76a1f2052460bc42d03a814b5953ec773",
+    "effectiveExecutionDelta": [
+      "qa/mac-save-trace-execution/2026-11-24/test_execution.py",
+      "qa/mac-save-trace-execution/2026-11-24/contract.py",
+      "qa/mac-save-trace-execution/2026-11-24/README.md",
+      "qa/mac-save-trace-execution/2026-11-24/files.json"
+    ],
+    "scope": "Test root canonicalization and explicit synthetic alias regression; strict branch name/README/filehash repin only",
+    "guardsNativeBuildOracleWorkflowUnchanged": true,
+    "researchSourceCommit": "c5138fb47a76e2adaddad3037f63a39ebb2b447c",
+    "researchSourceTree": "35a4a7f7af2ac3c460fac106c48f2845c3dc4c2b",
+    "baseP5": "b696ab86bd1c128729a079b68c0082e6df3d36a5",
+    "rebaseToCurrentMain": false
+  },
+  "independentReview": {
+    "receipt": "independent-fix-review.json",
+    "sha256": "216160e9466f0020bace0c0b7d03740914459c2220a9f895356a0adde7c1ee98",
+    "status": "PASS for additional one-build proposal; no runtime authority",
+    "authorLocalTests": "20PASS/1POSIX SKIP on Windows,21total",
+    "originalMacPosixPassNotRelabeledAs008Pass": true
+  },
+  "requestedAdditionalDecision": {
+    "buildCount": 1,
+    "producerCommit": "008ce44ce332131c6fd4293b3a384472887d4b29",
+    "appSourceCommit": "c5138fb47a76e2adaddad3037f63a39ebb2b447c",
+    "buildMaxMinutes": 90,
+    "nativeCountAtMost": 1,
+    "nativeMaxMinutesIncludingCleanupAndUpload": 20,
+    "nativeCondition": "Only after complete successful new build, exact source/request/artifact/time/hash/witness/normal signing/cleanup gates and a separate fresh native-stage request. Original native quota was never used.",
+    "dispatcherOnly": "Integration chat 01a1bf9c-9635-7733-aa46-eb3bd68262aa",
+    "unchangedCriteria": [
+      "No guard/threshold/expected-error relaxation or new skips",
+      "OneQ then oneCommandS",
+      "Actual saved DOCX/XML/hash join",
+      "Normal full exit and actual newPID visible reopen",
+      "No automatic retry or extra host",
+      "No main/integration/tag/publish/asset/security/debugger changes"
+    ]
+  },
+  "currentAuthority": {
+    "additionalUserConsentReceived": false,
+    "allRequestsClosed": true,
+    "buildDispatchAllowed": false,
+    "nativeDispatchAllowed": false,
+    "retryAllowed": false,
+    "liveNonce": null,
+    "liveExpiryUTC": null,
+    "mainAllowed": false,
+    "publicationAllowed": false
+  },
+  "pendingActualResults": [
+    "New008 fixture result on real Mac",
+    "Application compilation/signing/package creation",
+    "Any native app input/save/trace/reopen result"
+  ],
+  "historicalEvidence": "Original Mac save FAIL45355259350 and six diagnostic passes45358252707 remain unchanged; build FAIL46380745085 remains FAIL."
+}

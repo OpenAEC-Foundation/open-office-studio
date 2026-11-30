@@ -1,0 +1,75 @@
+{
+  "kind": "INDEPENDENT READ-ONLY MAC QA FAILURE CAUSE CHECK; NO RETRY",
+  "recordedAtUTC": "2026-11-30T08:28:04.254780+00:00",
+  "reviewer": "/root/independent_save_observer_review",
+  "candidateCommit": "27cc1c2ab7a340f1dee8366767bc2378fd31fdcd",
+  "candidateTree": "b27591390b9a4c4b3c77b45451827445f01214f6",
+  "run": 46380745085,
+  "attempt": 1,
+  "buildJob": 141719207045,
+  "originalRunStatus": "FAILURE retained",
+  "evidenceFiles": {
+    "build-job-141719207045.log": {
+      "sha256": "0ac050618f0e6bf7a14bbc2f28677d73cf15044366b050fccb68f81f469f11d3",
+      "bytes": 155163
+    },
+    "failure-receipt.json": {
+      "sha256": "00faeaaa631d46445497d9ea360efd0bb67f2f6f778aac91e8c7c084700531df",
+      "bytes": 719
+    },
+    "final-jobs-api.json": {
+      "sha256": "459f535e3e15a0786fa719e2472375ffac5aaad8b4c522c04f6404a69c347432",
+      "bytes": 7691
+    },
+    "final-run-api.json": {
+      "sha256": "5b104d3e1562cec96395da7c68f78db01d1edaf0aa36bcf49eceba31d2cece1a",
+      "bytes": 14133
+    }
+  },
+  "sourceHashes": {
+    "ops.py": "b2d2d24343df8485240b8ddacd063d619a98a28c0c5572702b16b0c69039e53a",
+    "contract.py": "2c7aece08455b0e07ac50d97bbd343f588403245f19b0238606a98a508b13def",
+    "test_execution.py": "fae2e5a3af6a251d3cf26c5f3c8df2844e90e8d684ac69446dd387e5e844a9ee"
+  },
+  "observedMacFacts": [
+    "20tests ran;19PASS;known-mounted-child assertion ValueError not raised",
+    "Actual POSIX late-child timeout test PASS",
+    "Failure before build.py/app compilation; package build, package verify and package upload skipped; native job skipped"
+  ],
+  "mechanism": "contract.under resolves both target and root; ops.remove_owned then asks is_mount on canonical target and canonical target/mount. Original test mock compares those to non-normalized literal owned/mount. With an aliased temporary root it returnsFalse and the expected rejection disappears.",
+  "controlledOfflineCases": [
+    {
+      "aliasResolveSimulated": false,
+      "canonicalMountMock": false,
+      "ValueErrorRaised": true,
+      "ownDirectoryRetained": true,
+      "mountQueriesAreCanonical": true,
+      "writeScope": "only reviewer temporary synthetic directory"
+    },
+    {
+      "aliasResolveSimulated": true,
+      "canonicalMountMock": false,
+      "ValueErrorRaised": false,
+      "ownDirectoryRetained": false,
+      "mountQueriesAreCanonical": true,
+      "writeScope": "only reviewer temporary synthetic directory"
+    },
+    {
+      "aliasResolveSimulated": true,
+      "canonicalMountMock": true,
+      "ValueErrorRaised": true,
+      "ownDirectoryRetained": true,
+      "mountQueriesAreCanonical": true,
+      "writeScope": "only reviewer temporary synthetic directory"
+    }
+  ],
+  "causeVerdict": "SOURCE-LEVEL TEST FIXTURE ALIAS MISMATCH REPRODUCED; CONSISTENT WITH MAC FAILURE",
+  "actualMacAliasLimit": "Historical log does not record td and resolved(td). Specifically /var→/private/var is a plausible platform explanation, not a directly captured fact of this run. Offline alias mapping is explicitly synthetic and is not a new Mac execution.",
+  "proposedMinimalCorrection": "Test-only normalize root=Path(td).resolve() before constructing owned/mounted fixture, and/or compare canonical paths in the mount mock. Preserve ValueError/root-retention expectation. Add explicit aliased-path mock case if useful; leave contract.under/ops.remove_owned/native mount guard unchanged.",
+  "guardWeakeningRequired": false,
+  "productSaveDefectEstablished": false,
+  "originalSaveCause": "OPEN",
+  "newMacOrBuildOrNativeOrAPIOrDownload": false,
+  "newRuntimePassClaim": false,
+  "writes": "Only own .local/independent-save-execution-review/20261130 synthetic scratch and receipt; no author files changed"
+}
