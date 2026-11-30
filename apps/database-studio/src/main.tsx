@@ -21,6 +21,7 @@ import "./standalone.css";
 import "../../../src/stijl/openaec-office.css";
 import openaecSymbool from "../../../src/stijl/openaec-symbol.svg";
 import { ThemaKnop, useOfficeThema } from "../../../src/stijl/ThemaKnop";
+import { FeedbackKnop } from "../../../src/feedback/FeedbackKnop";
 
 /**
  * Bewaart via de native opslagdialoog; de Rust-kant staat alleen bekende
@@ -121,6 +122,7 @@ function ZelfstandigeDatabaseStudio() {
           <ShieldCheck size={14} /> {t("standalone.local")}
         </span>
         <TaalKeuze />
+        <FeedbackKnop />
         <ThemaKnop thema={thema} wissel={wisselThema} />
         <button
           className="office-headerknop"
