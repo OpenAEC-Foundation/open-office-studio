@@ -1,0 +1,174 @@
+{
+  "datum": "2026-11-30",
+  "integratie_head": "1709182d8cae3deab05035dcc08b61a2f319ed7a",
+  "status": "44 componenttegenvoorbeelden bevestigen dat actuele broncapture geen layoutbronbewijs is; geen native productdefect of promotie geclaimd.",
+  "kernen": {
+    "actief": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81",
+    "kandidaat": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01"
+  },
+  "controle": {
+    "geslaagd": true,
+    "gevallen": 44,
+    "kernparen": 22,
+    "primitives_tussen_kernen_exact": true,
+    "oude_layout_met_huidige_bron_en_epoch": 44,
+    "tekst_verschilt_van_verse_layout": 44,
+    "release_veilig_leeg": 44,
+    "capture_zonder_layoutbewijs_geaccepteerd": 44,
+    "nieuwe_native_proef": false,
+    "productwijziging": false
+  },
+  "gevallen_per_kern": {
+    "latin": 2,
+    "alleen-delete": 2,
+    "alleen-opmaak": 2,
+    "acht-opeenvolgend": 16
+  },
+  "procedure": [
+    "Verse sessies en gepinde bron/updates; twee werkelijke replica’s met gelijke volle bron en verschillende ruwe versies.",
+    "Voor wijziging retained layout plus volledig frame; wijziging op beide replicas, daarna bewust geen nieuwe layout.",
+    "Volledige frameopbouw en paginaopbouw met expected_frame_epoch=0 zodat alle retained pagina’s decodeerbaar terugkomen.",
+    "Elke framebewerking behoudt actuele volle bron/vector/body/versie; frame docEpoch is actueel maar layoutEpoch en alle gedecodeerde pagina-primitives gelijk aan oud.",
+    "Expliciete nieuwe retained layout geeft andere tekstprimitives; source-state blijft exact gelijk.",
+    "Opzettelijk capture-only bewijs wordt door vorige modelontvanger naar huidige hostversie genormaliseerd. Bestaande verzegelFrame-producent doet wel verse layout, en is niet door deze proef weerlegd.",
+    "Oude release-aanvraag geeft op beide kernen leeg resultaat."
+  ],
+  "native_herlezing": {
+    "native-probe-een": {
+      "antwoorden": 22,
+      "layout_epochs_met_meerdere_bronhashes": [
+        {
+          "werker": 1,
+          "layoutEpoch": 3,
+          "bronhashes": 2
+        },
+        {
+          "werker": 1,
+          "layoutEpoch": 4,
+          "bronhashes": 2
+        },
+        {
+          "werker": 1,
+          "layoutEpoch": 5,
+          "bronhashes": 2
+        },
+        {
+          "werker": 1,
+          "layoutEpoch": 6,
+          "bronhashes": 2
+        },
+        {
+          "werker": 1,
+          "layoutEpoch": 7,
+          "bronhashes": 2
+        },
+        {
+          "werker": 1,
+          "layoutEpoch": 8,
+          "bronhashes": 2
+        },
+        {
+          "werker": 1,
+          "layoutEpoch": 9,
+          "bronhashes": 2
+        },
+        {
+          "werker": 1,
+          "layoutEpoch": 10,
+          "bronhashes": 2
+        },
+        {
+          "werker": 1,
+          "layoutEpoch": 11,
+          "bronhashes": 2
+        },
+        {
+          "werker": 1,
+          "layoutEpoch": 12,
+          "bronhashes": 2
+        }
+      ],
+      "interpretatie": "Alleen herlezing metadata. Geen raw-layoutbron of native primitive-/pixelgelijkheid vastgelegd; geen native stale-framefout afgeleid."
+    },
+    "native-probe-twee": {
+      "antwoorden": 23,
+      "layout_epochs_met_meerdere_bronhashes": [
+        {
+          "werker": 1,
+          "layoutEpoch": 3,
+          "bronhashes": 2
+        },
+        {
+          "werker": 1,
+          "layoutEpoch": 4,
+          "bronhashes": 2
+        },
+        {
+          "werker": 1,
+          "layoutEpoch": 5,
+          "bronhashes": 2
+        },
+        {
+          "werker": 1,
+          "layoutEpoch": 6,
+          "bronhashes": 2
+        },
+        {
+          "werker": 1,
+          "layoutEpoch": 7,
+          "bronhashes": 2
+        },
+        {
+          "werker": 1,
+          "layoutEpoch": 8,
+          "bronhashes": 2
+        },
+        {
+          "werker": 1,
+          "layoutEpoch": 9,
+          "bronhashes": 2
+        },
+        {
+          "werker": 1,
+          "layoutEpoch": 10,
+          "bronhashes": 2
+        },
+        {
+          "werker": 1,
+          "layoutEpoch": 11,
+          "bronhashes": 2
+        }
+      ],
+      "interpretatie": "Alleen herlezing metadata. Geen raw-layoutbron of native primitive-/pixelgelijkheid vastgelegd; geen native stale-framefout afgeleid."
+    }
+  },
+  "betekenis_vorige_45_native_antwoorden": "Bewijzen welke actuele workerbron tijdens paint aanwezig was en aan welke hostcapture die gelijk is; certificeren niet zelfstandig de bron van retained layout, frameprimitives of pixels. Geen van deze 45 als layout-/paintadmissiebewijs gebruiken.",
+  "behoud": {
+    "desktopreferenties_exact": 85,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 85
+  },
+  "niet_getoetst": [
+    "Gewone native schedulerroute en bereikbaarheid raw-volgorde",
+    "Werkelijke raw-layoutbron/omgeving in native reply",
+    "Fonts/media/preview/viewport-wissels en owner/load/generatie in native ontvanger",
+    "Native raster/canvas/pixels, visuele acceptatie en tussenfeedback",
+    "Volledige testsuite/TypeScript/frontend/Rustworkspace/native herbouw",
+    "Andere schema’s/platforms/edities/installers/hosted/CI"
+  ],
+  "harnasfout": {
+    "fout": "JSON.stringify op BigInt in gedecodeerde primitive-ID",
+    "hersteld": "BigInt alleen bij archivering naar tekst; getoetste framevelden behouden getaltype",
+    "productfout": false
+  },
+  "volgende_stap": "Observeer bij werkelijk afgeronde raw layout de bron plus genormaliseerde input en daadwerkelijke omgevingsgeneratie; koppel frame/page-opbouw aan die layout, invalideer bij onbekende/interne rebuilds, fouten en owner/load/workerwissels. Certificeer vervolgens native late/vervangingsantwoorden vóór immutable paint-only overdracht. Alle bestaande query/selectie/publicatieguards behouden.",
+  "archief": {
+    "bestand": "2026-11-30-writer-frame-layout-herkomst.tar.gz",
+    "sha256": "4e097937c30eff7f366e8d4fa5d47846593a7ac88364cb540fcdd42754336573",
+    "bytes": 23763,
+    "uitsluiting": "Verkennende volledige frame-JSON alleen lokaal met manifesthash; geen nieuwe ELF/Wasm gebouwd."
+  }
+}
