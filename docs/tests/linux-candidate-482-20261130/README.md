@@ -145,3 +145,5 @@ are extracted/executed as separate products. Payload ELF SHA is derived from tha
 independently checksum-verified DEB before installation and joined to installed
 and running ELF, not guessed from source. No812MB package download has occurred
 in this chat yet. All execution/allocation guards remain closed for root review.
+
+Adapter refinement before release: the initial Writer preflight now calibrates all9 word/Unicode/punctuation/caret/selection cases against a real focused ordinary textarea on this Linux WebKit platform, while required feedback title stays empty. Each before/value/caret and after/disabled state is retained; mismatch stops as a native-control preflight failure, never silently changes product expectations. Modal document isolation is saved before fullquit/newPID preflight. No adapter execution yet.

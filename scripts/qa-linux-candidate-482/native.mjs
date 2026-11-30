@@ -115,16 +115,24 @@ async function save(name,expected){
  const oracle=JSON.parse(execFileSync('python3',['-B',join(here,'files.py'),'inspect',copy,'--expected',expected,'--report',copy+'.json'],{encoding:'utf8'}));assert(oracle.passed);
  record({checkpoint:name,oracle});await screenshot(name);return copy;
 }
-async function feedbackControls(){
+async function feedbackControls(referenceCases){
  await click('.office-feedbackknop');await wait(()=>evaluate('return !!document.querySelector(".office-feedback-form")'),'Feedback modal open');
  let value=await evaluate(`const f=document.querySelector('.office-feedback-form');const b=document.querySelector('.office-feedback button[type=submit]');return {context:f?.querySelector('.office-feedback-context')?.textContent,title:f?.querySelector('input[required]')?.value,disabled:b?.disabled}`);
  record({feedbackInitial:value});assert(value.disabled&&value.title==='');assert(value.context.includes('2026.48.2')&&value.context.includes('Linux')&&value.context.includes('desktop'));
  // The required title remains empty throughout; textarea native-key controls never enable Send.
  const input=await element('.office-feedback-form textarea');
- await request('POST',`/session/${session}/element/${input}/value`,{text:'Een mooi woord',value:[...'Een mooi woord']});
- await probe('feedback-native-control-before');await press(K.END);await press(K.BACK,K.CTRL);
- value=await evaluate(`return {value:document.querySelector('.office-feedback-form textarea').value,title:document.querySelector('.office-feedback-form input[required]').value,disabled:document.querySelector('.office-feedback button[type=submit]').disabled}`);
- record({linuxNativeControl:value});assert.equal(value.value,'Een mooi ');assert(value.title===''&&value.disabled);
+ for(const test of referenceCases){
+  await click('.office-feedback-form textarea');await press('a',K.CTRL);await press(K.BACK);
+  await request('POST',`/session/${session}/element/${input}/value`,{text:test.text,value:[...test.text]});
+  await press(K.END);
+  for(const key of test.keys){if(key==='SHIFT_LEFT')await press(K.LEFT,K.SHIFT);else await press(K[key]);}
+  const before=await probe('feedback-linux-'+test.name+'-before');
+  assert(before.documentHasFocus&&before.active?.tag==='TEXTAREA','Actual native control focus before boundary keys');
+  const inputBefore=await evaluate('return document.querySelector(".office-feedback-form textarea").value');assert.equal(inputBefore,test.text,'Native control initial Unicode string');
+  await press(K.BACK,K.CTRL);
+  value=await evaluate(`return {value:document.querySelector('.office-feedback-form textarea').value,title:document.querySelector('.office-feedback-form input[required]').value,disabled:document.querySelector('.office-feedback button[type=submit]').disabled}`);
+  record({linuxNativeControl:test.name,before,inputBefore,after:value,expected:test.expected});assert.equal(value.value,test.expected,'Linux native-input boundary control: '+test.name);assert(value.title===''&&value.disabled);
+ }
  await screenshot('feedback-invalid-disabled');await press(K.ESC);await wait(()=>evaluate('return !document.querySelector(".office-feedback-form")'),'Escape closes feedback');
  await click('.office-feedbackknop');await wait(()=>evaluate('return !!document.querySelector(".office-feedback-form")'),'Feedback reopen');
  // First footer button is the actual Cancel in the unsent form; never Send.
@@ -141,13 +149,14 @@ try{
  const matrix=JSON.parse(await readFile(join(fixtures,'matrix.json')));
  for(const kind of ['writer','presentation']){
   const pre=matrix.find(x=>x.kind===kind&&x.name==='preflight'),file=join(out,`${kind}-working.${kind==='writer'?'docx':'pptx'}`);await copyFile(pre.input,file);
-  const first=await launch(kind,file);await type('!');await save(kind+'-preflight-save',pre.text+'!');await closeNormally();
+  const first=await launch(kind,file);await type('!');await save(kind+'-preflight-save',pre.text+'!');
+  if(kind==='writer'){await feedbackControls(matrix.filter(x=>x.kind==='writer'&&['word','spaces','punctuation','dutch','combining','emoji','middle','start','selection'].includes(x.name)));await focus(kind);await save('writer-feedback-document-isolation',pre.text+'!');}
+  await closeNormally();
   const second=await launch(kind,file);assert.notEqual(second,first);await type('?');await save(kind+'-preflight-reopen-type',pre.text+'!?');await closeNormally();
   for(const item of matrix.filter(x=>x.kind===kind&&x.name!=='preflight')){
    assert.equal(sha(await readFile(item.input)),item.sha256);await copyFile(item.input,file);const initialPid=await launch(kind,file);
    await save(`${kind}-${item.name}-before`,item.text);
    if(item.name==='history'){
-    if(kind==='writer'){await feedbackControls();await focus(kind);await save('writer-feedback-document-isolation',item.text);}
     await press(K.BACK,K.CTRL);await save(kind+'-history-deleted','Een mooi ');await press('z',K.CTRL);await save(kind+'-history-undo',item.text);await press('y',K.CTRL);await save(kind+'-history-redo','Een mooi ');await closeNormally();
     const nextPid=await launch(kind,file);assert.notEqual(nextPid,initialPid);await type('nieuw');await save(kind+'-newpid-reopen-type','Een mooi nieuw');
    }else if(item.name==='repeat'){await keys([down(K.CTRL),down(K.BACK),up(K.BACK),down(K.BACK),up(K.BACK),up(K.CTRL)]);await save(kind+'-repeat','een ');}
