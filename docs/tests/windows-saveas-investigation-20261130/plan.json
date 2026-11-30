@@ -1,0 +1,50 @@
+{
+  "applicationCommit": "55f303a170221ff518917cf0129149d9de842b42",
+  "applicationTree": "229acc7e2df25daa42396ffc53ed12774b18b4b9",
+  "version": "2026.48.2",
+  "arms": [
+    "fast",
+    "owner-observed",
+    "fast",
+    "owner-observed"
+  ],
+  "maxInteractionMs": 600000,
+  "stopOnFirstDeviation": true,
+  "sharedFixture": true,
+  "sharedPrivateProfile": true,
+  "saveAsAutofill": false,
+  "productChanges": false,
+  "templateSha256": "d9086d4aa437d814620135a6dffb06ff940a9dbf5c34a6589d537d9112c41f74",
+  "baseline": [
+    "plain alpha",
+    "bold control",
+    "ASCII token",
+    "hard\u000bline",
+    "left\tright",
+    "split\nparagraph",
+    "keep six",
+    "keep seven",
+    "keep eight"
+  ],
+  "scope": "Save preflight only; no #388 replacement, bookmarks or other Writer families",
+  "observations": [
+    "Read-only key event modifiers; handled keydown events may be stopped before observer",
+    "Native IPC status/token hashes with post-attach visibility control",
+    "DOM dialogs/focus and independently parsed on-disk DOCX",
+    "Actual app/CDP process ownership, deferred until after save terminal in fast arm"
+  ],
+  "failureComparison": "Preserve untouched screenshot and DOCX before real Cancel and exactly one toolbar Save comparison; never complete SaveAs",
+  "limitations": [
+    "One host with persistent private profile; arm order fixed but later rounds can have cache/order effects",
+    "No observation timing loss may be interpreted as causal proof",
+    "A missing passive event does not itself establish absent IPC",
+    "A toolbar save that succeeds after Cancel can also reflect late readiness; it does not alone prove a shortcut cause."
+  ],
+  "sourceSha256": {
+    "src/useTabSneltoetsen.ts": "dde71791c0983ad5269f1174eb3300afb100896059e05b251d3e0dd279aca9cb",
+    "src/OfficeStudio.tsx": "9d5307d04a67dbc8682f6c7bc1c948c3fd919e3829032caeef0b83e2ae421be7",
+    "src/werkbestand.ts": "292882613921d4a34a6877528973199f98a172b2157aee31882c1bf2b66cb4eb",
+    "src/systeembestanden.ts": "b389416316342ff61bfc59ccc18f5c2aca7559b3f8ab1dcd51970108483f6e94",
+    "src-tauri/src/werkbestanden.rs": "1b3fe52e199b234f626fc7f3a89f4f23ff61ce9b966620d2d9183b9f7ed5ca1e"
+  }
+}
