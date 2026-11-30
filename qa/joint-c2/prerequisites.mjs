@@ -1,0 +1,31 @@
+/** Existing source helpers in cache-only mode: no fetch, Cargo or app build. */
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFile,readdir,lstat,writeFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+import {createRequire} from 'node:module';
+import {join,resolve,relative,isAbsolute} from 'node:path';
+import {pathToFileURL} from 'node:url';
+assert.equal(process.platform,'linux');assert.equal(process.env.GITHUB_ACTIONS,'true');
+assert.match(process.env.CHORD380_SCOPE??'',/^[a-f0-9]{32}$/);
+const app=resolve(process.argv[2]);assert.equal(app,process.cwd());
+assert.match(process.version,/^v22\./);
+assert.equal(execFileSync('pnpm',['--version'],{encoding:'utf8'}).trim(),'11.25.0');
+const hash=b=>createHash('sha256').update(b).digest('hex');
+const imports=['scripts/haal-lettertypen.mjs','scripts/haal-woordenboeken.mjs','scripts/bouw-spelling-wasm.mjs'];
+const sourceFiles={};for(const file of imports)sourceFiles[file]=hash(await readFile(join(app,file)));
+const {haalLettertypen}=await import(pathToFileURL(join(app,imports[0])));
+const {haalWoordenboeken}=await import(pathToFileURL(join(app,imports[1])));
+const {bronHash}=await import(pathToFileURL(join(app,imports[2])));
+const fonts=await haalLettertypen({netwerk:false,kopieer:false});assert.deepEqual(fonts.ontbrekend,[],'Complete manifest font/license cache required');
+const dictionaries=await haalWoordenboeken({netwerk:false,kopieer:false});assert.deepEqual(dictionaries.ontbrekend,[],'Complete manifest dictionary/license cache required');
+const spellingSource=await bronHash(),base=join(app,'.local/spelling-wasm',spellingSource);
+const wasm=await readFile(join(base,'oos_spelling.wasm'));assert(wasm.subarray(0,8).equals(Buffer.from([0,97,115,109,1,0,0,0])),'Valid pre-existing spelling WASM required; no Cargo fallback');
+const licenses={};for(const name of await readdir(join(base,'licenties'))){const file=join(base,'licenties',name);assert((await lstat(file)).isFile());licenses[name]=hash(await readFile(file));}
+assert(licenses['BRONNEN.txt']&&Object.keys(licenses).length>1,'Full spelling dependency licenses required');
+const req=createRequire(join(app,'package.json')),resolved=req.resolve('playwright');
+assert(!relative(join(app,'node_modules'),resolved).startsWith('..')&&!isAbsolute(relative(join(app,'node_modules'),resolved)));
+const {chromium}=req('playwright'),browser=chromium.executablePath();assert((await lstat(browser)).isFile(),'Installed Chromium missing');
+const ldd=execFileSync('ldd',[browser],{encoding:'utf8'});assert(!ldd.includes('not found'),'Missing Chromium OS libraries');
+const report={schema:'joint-c2-prerequisites-v1',passed:true,node:process.version,pnpm:'11.25.0',sourceFiles,allocatedCacheManifest:process.argv[3],fonts,dictionaries,spelling:{source:spellingSource,sha256:hash(wasm),size:wasm.length,licenses},chromium:{entrySha256:hash(await readFile(browser)),ldd},claims:{cargo:false,build:false,browserStarted:false}};
+await writeFile(join(process.env.GITHUB_WORKSPACE,'.chord380-supervisor/prerequisites.json'),JSON.stringify(report,null,2));
