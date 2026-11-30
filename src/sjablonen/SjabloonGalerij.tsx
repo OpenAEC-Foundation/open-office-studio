@@ -22,6 +22,7 @@ import {
   type EigenSjabloon,
 } from "./catalogus";
 import { SJABLOON_INVOER, SJABLOONFORMAAT, alsSjabloon } from "./pakket";
+import { StandaardSjablonen } from "./StandaardSjablonen";
 import "./sjablonen.css";
 
 type Filter = "alle" | Soort | "eigen";
@@ -125,6 +126,7 @@ export function SjabloonGalerij(props: {
         <h2 id={`${id}-titel`}>{t("templates.title")}</h2>
         <span>{t("templates.hint")}</span>
       </div>
+      <StandaardSjablonen bezig={props.bezig} />
       <div className="galerij-balk">
         <div className="galerij-filters" role="tablist" aria-label={t("templates.title")}>
           {filters.map(([waarde, label]) => (
