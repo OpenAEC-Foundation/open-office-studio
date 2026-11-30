@@ -1,0 +1,4888 @@
+{
+  "datum": "2026-11-30",
+  "integratie_head": "a626d3a6e4774cb87fe4a805688a0391c9c681b1",
+  "status": "Twee normale native Linux/schema2-documentproeven groen bij zichtbare120% en DPR1/2. Concrete grens: worker-rasterzoom blijft1; zichtbare hostcanvassen wijzigen pixelafmetingen onder dezelfde DOM-identiteit en workerlease. Geen productfix of pixelcertificering.",
+  "programma_sha256": "b732b762b22539d4c329560a3bc55fe0d6f0c2904a0d3ad265cbce95004ae388",
+  "nieuwe_build": false,
+  "basis": "Bestaande private e53dc-kern en eerdere niet overgenomen uitstel-/rendererdiagnose; geen journaalfeature. Exact eerder getoetste ELF hergebruikt, runtime main/editor/worker/kernsha gecontroleerd.",
+  "rasteranalyse": {
+    "native-schaal2-dom": {
+      "geslaagd": true,
+      "dpr": 2,
+      "scherm": {
+        "dpr": 2,
+        "width": 1440,
+        "height": 1000,
+        "zoom": "100%"
+      },
+      "x11_root": {
+        "width": 3200,
+        "height": 2200
+      },
+      "knopbediening": "werkelijke DOM-clickhandler, geen fysieke muisacceptatie",
+      "zoomtransities": [
+        {
+          "dpr": 2,
+          "zoom": "120%",
+          "lease": {
+            "lease": 31,
+            "scope": 21,
+            "hostSource": 27,
+            "engine": 27,
+            "client": 24,
+            "worker": 25,
+            "bootstrapWorker": 3,
+            "slot": 28,
+            "load": 1,
+            "generation": 0,
+            "sourceToken": 30,
+            "loadToken": 23,
+            "ended": null
+          }
+        },
+        {
+          "dpr": 2,
+          "zoom": "100%",
+          "lease": {
+            "lease": 31,
+            "scope": 21,
+            "hostSource": 27,
+            "engine": 27,
+            "client": 24,
+            "worker": 25,
+            "bootstrapWorker": 3,
+            "slot": 28,
+            "load": 1,
+            "generation": 0,
+            "sourceToken": 30,
+            "loadToken": 23,
+            "ended": null
+          }
+        },
+        {
+          "dpr": 2,
+          "zoom": "120%",
+          "lease": {
+            "lease": 31,
+            "scope": 21,
+            "hostSource": 27,
+            "engine": 27,
+            "client": 24,
+            "worker": 25,
+            "bootstrapWorker": 3,
+            "slot": 28,
+            "load": 1,
+            "generation": 0,
+            "sourceToken": 30,
+            "loadToken": 23,
+            "ended": null
+          }
+        }
+      ],
+      "zichtbare_zoom_tijdens_invoer": "120%",
+      "workerzoom_120_waargenomen": false,
+      "framebewijzen": 27,
+      "raster_waarden": [
+        [
+          2,
+          1,
+          2
+        ]
+      ],
+      "toegelaten_raster_canvas_gelijk": 27,
+      "owner_afwijzingen": {},
+      "canvasoverdrachten": 3,
+      "canvaszooms": {
+        "1": 3
+      },
+      "late_levering": {
+        "before": "lease-ended",
+        "proof": {
+          "id": 38,
+          "type": "sync",
+          "request": 201,
+          "lease": 175,
+          "scope": 165,
+          "hostSource": 171,
+          "engine": 171,
+          "client": 168,
+          "worker": 169,
+          "bootstrapWorker": 4,
+          "slot": 172,
+          "load": 1,
+          "generation": 0,
+          "sourceToken": 174,
+          "loadToken": 167,
+          "ended": "fail",
+          "canvas": 180,
+          "allowed": false,
+          "reason": "client-ended",
+          "frame": true,
+          "certified": false
+        },
+        "genuineReceivedEvent": true
+      },
+      "meting": {
+        "tekens": 1110,
+        "interval_ms": 2,
+        "laatste_keyup_ms": 74577,
+        "begin_tot_bron_ms": 16908,
+        "laatste_keyup_tot_bron_ms": 356,
+        "laatste_keyup_tot_frame_ms": 1813,
+        "begin_tot_frame_ms": 18365,
+        "paginas": 65,
+        "laatste_frame_tekst": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+        "wall_begin_tot_frame_ms": 18369,
+        "wall_verzonden_tot_frame_ms": 16480,
+        "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+      },
+      "vroeg_nieuwe_tekst_polls": 0,
+      "pakketdelen_exact": {
+        "word/styles.xml": true,
+        "word/settings.xml": true
+      },
+      "tabellen_exact": 128,
+      "fouten": {
+        "gui": [],
+        "engine": [],
+        "console": []
+      },
+      "regels": [
+        {
+          "id": 12,
+          "tijd": 26534,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        },
+        {
+          "id": 13,
+          "tijd": 37610,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        },
+        {
+          "id": 14,
+          "tijd": 38379,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        },
+        {
+          "id": 15,
+          "tijd": 46524,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        },
+        {
+          "id": 16,
+          "tijd": 58299,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        },
+        {
+          "id": 21,
+          "tijd": 59787,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        },
+        {
+          "id": 27,
+          "tijd": 60378,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        },
+        {
+          "id": 37,
+          "tijd": 62123.00000000001,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        },
+        {
+          "id": 42,
+          "tijd": 62859,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        },
+        {
+          "id": 81,
+          "tijd": 67013,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        },
+        {
+          "id": 85,
+          "tijd": 67422,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        },
+        {
+          "id": 93,
+          "tijd": 68219.00000000001,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        },
+        {
+          "id": 99,
+          "tijd": 68789,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        },
+        {
+          "id": 105,
+          "tijd": 69537,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        },
+        {
+          "id": 111,
+          "tijd": 70139,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        },
+        {
+          "id": 118,
+          "tijd": 70842,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        },
+        {
+          "id": 124,
+          "tijd": 71423,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        },
+        {
+          "id": 131,
+          "tijd": 72136,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        },
+        {
+          "id": 137,
+          "tijd": 72686,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        },
+        {
+          "id": 144,
+          "tijd": 73448.00000000001,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        },
+        {
+          "id": 150,
+          "tijd": 74018,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        },
+        {
+          "id": 157,
+          "tijd": 74713.00000000001,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        },
+        {
+          "id": 163,
+          "tijd": 75190,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        },
+        {
+          "id": 166,
+          "tijd": 75790,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        },
+        {
+          "id": 167,
+          "tijd": 76834,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        },
+        {
+          "id": 169,
+          "tijd": 79279,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        },
+        {
+          "id": 172,
+          "tijd": 85414,
+          "raster": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "pixelRatio": 2,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 42,
+          "canvas_waarden": {
+            "devicePixelRatio": 2,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 35
+              },
+              {
+                "pageId": "2",
+                "canvas": 36
+              },
+              {
+                "pageId": "3",
+                "canvas": 37
+              },
+              {
+                "pageId": "4",
+                "canvas": 38
+              },
+              {
+                "pageId": "5",
+                "canvas": 39
+              },
+              {
+                "pageId": "6",
+                "canvas": 40
+              },
+              {
+                "pageId": "7",
+                "canvas": 41
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 27,
+          "engine": 27,
+          "environment_stable": null
+        }
+      ],
+      "grens": "Bestaande private ELF, native Linux/schema2/Xvfb. Geen productpromotie, volledige pixelcertificering, fysieke schermpaint/FPS of volledige functiedekking. Scherm2-knoppen via werkelijke DOM-handler; fysieke muisacceptatie daar ontbreekt."
+    },
+    "native-schaal1": {
+      "geslaagd": true,
+      "dpr": 1,
+      "scherm": {
+        "dpr": 1,
+        "width": 1440,
+        "height": 1000,
+        "zoom": "100%"
+      },
+      "x11_root": {
+        "width": 3200,
+        "height": 2200
+      },
+      "knopbediening": "fysieke X11-muis",
+      "zoomtransities": [
+        {
+          "dpr": 1,
+          "zoom": "120%",
+          "canvas": [
+            {
+              "id": 1,
+              "page": "63",
+              "isConnected": true,
+              "width": 980,
+              "height": 1268,
+              "cssWidth": "979.2px",
+              "cssHeight": "1267.2px",
+              "rect": {
+                "x": 239.40625,
+                "y": -540.1875,
+                "width": 979.1875,
+                "height": 1267.1875
+              }
+            },
+            {
+              "id": 2,
+              "page": "64",
+              "isConnected": true,
+              "width": 980,
+              "height": 1268,
+              "cssWidth": "979.2px",
+              "cssHeight": "1267.2px",
+              "rect": {
+                "x": 239.40625,
+                "y": 743,
+                "width": 979.1875,
+                "height": 1267.1875
+              }
+            }
+          ],
+          "lease": {
+            "lease": 33,
+            "scope": 23,
+            "hostSource": 29,
+            "engine": 29,
+            "client": 26,
+            "worker": 27,
+            "bootstrapWorker": 3,
+            "slot": 30,
+            "load": 1,
+            "generation": 0,
+            "sourceToken": 32,
+            "loadToken": 25,
+            "ended": null
+          }
+        },
+        {
+          "dpr": 1,
+          "zoom": "100%",
+          "canvas": [
+            {
+              "id": 3,
+              "page": "53",
+              "isConnected": true,
+              "width": 816,
+              "height": 1056,
+              "cssWidth": "816px",
+              "cssHeight": "1056px",
+              "rect": {
+                "x": 321,
+                "y": -339,
+                "width": 816,
+                "height": 1056
+              }
+            },
+            {
+              "id": 4,
+              "page": "54",
+              "isConnected": true,
+              "width": 816,
+              "height": 1056,
+              "cssWidth": "816px",
+              "cssHeight": "1056px",
+              "rect": {
+                "x": 321,
+                "y": 733,
+                "width": 816,
+                "height": 1056
+              }
+            }
+          ],
+          "lease": {
+            "lease": 33,
+            "scope": 23,
+            "hostSource": 29,
+            "engine": 29,
+            "client": 26,
+            "worker": 27,
+            "bootstrapWorker": 3,
+            "slot": 30,
+            "load": 1,
+            "generation": 0,
+            "sourceToken": 32,
+            "loadToken": 25,
+            "ended": null
+          }
+        },
+        {
+          "dpr": 1,
+          "zoom": "120%",
+          "canvas": [
+            {
+              "id": 3,
+              "page": "53",
+              "isConnected": true,
+              "width": 980,
+              "height": 1268,
+              "cssWidth": "979.2px",
+              "cssHeight": "1267.2px",
+              "rect": {
+                "x": 239.40625,
+                "y": -700.0625,
+                "width": 979.1875,
+                "height": 1267.1875
+              }
+            },
+            {
+              "id": 4,
+              "page": "54",
+              "isConnected": true,
+              "width": 980,
+              "height": 1268,
+              "cssWidth": "979.2px",
+              "cssHeight": "1267.2px",
+              "rect": {
+                "x": 239.40625,
+                "y": 583.125,
+                "width": 979.1875,
+                "height": 1267.1875
+              }
+            }
+          ],
+          "lease": {
+            "lease": 33,
+            "scope": 23,
+            "hostSource": 29,
+            "engine": 29,
+            "client": 26,
+            "worker": 27,
+            "bootstrapWorker": 3,
+            "slot": 30,
+            "load": 1,
+            "generation": 0,
+            "sourceToken": 32,
+            "loadToken": 25,
+            "ended": null
+          }
+        }
+      ],
+      "zichtbare_zoom_tijdens_invoer": "120%",
+      "workerzoom_120_waargenomen": false,
+      "framebewijzen": 30,
+      "raster_waarden": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "toegelaten_raster_canvas_gelijk": 30,
+      "owner_afwijzingen": {},
+      "canvasoverdrachten": 3,
+      "canvaszooms": {
+        "1": 3
+      },
+      "late_levering": {
+        "before": "lease-ended",
+        "proof": {
+          "id": 35,
+          "type": "sync",
+          "request": 209,
+          "lease": 185,
+          "scope": 175,
+          "hostSource": 181,
+          "engine": 181,
+          "client": 178,
+          "worker": 179,
+          "bootstrapWorker": 4,
+          "slot": 182,
+          "load": 1,
+          "generation": 0,
+          "sourceToken": 184,
+          "loadToken": 177,
+          "ended": "fail",
+          "canvas": 190,
+          "allowed": false,
+          "reason": "client-ended",
+          "frame": true,
+          "certified": false
+        },
+        "genuineReceivedEvent": true
+      },
+      "meting": {
+        "tekens": 1110,
+        "interval_ms": 2,
+        "laatste_keyup_ms": 95691,
+        "begin_tot_bron_ms": 17306,
+        "laatste_keyup_tot_bron_ms": 347,
+        "laatste_keyup_tot_frame_ms": 2128,
+        "begin_tot_frame_ms": 19087,
+        "paginas": 65,
+        "laatste_frame_tekst": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+        "wall_begin_tot_frame_ms": 19079,
+        "wall_verzonden_tot_frame_ms": 17228,
+        "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+      },
+      "vroeg_nieuwe_tekst_polls": 0,
+      "pakketdelen_exact": {
+        "word/styles.xml": true,
+        "word/settings.xml": true
+      },
+      "tabellen_exact": 128,
+      "fouten": {
+        "gui": [],
+        "engine": [],
+        "console": []
+      },
+      "regels": [
+        {
+          "id": 12,
+          "tijd": 24771,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 13,
+          "tijd": 48575,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 14,
+          "tijd": 50212,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 15,
+          "tijd": 55105.00000000001,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 16,
+          "tijd": 71733,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 17,
+          "tijd": 79004,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 20,
+          "tijd": 80115,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 26,
+          "tijd": 80748,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 36,
+          "tijd": 81849,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 41,
+          "tijd": 82411,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 48,
+          "tijd": 82985,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 53,
+          "tijd": 83588.00000000001,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 60,
+          "tijd": 84302,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 66,
+          "tijd": 84854,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 73,
+          "tijd": 85422,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 78,
+          "tijd": 85950,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 85,
+          "tijd": 86556,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 90,
+          "tijd": 87071,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 98,
+          "tijd": 87970,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 104,
+          "tijd": 88538,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 111,
+          "tijd": 89324,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 117,
+          "tijd": 89899,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 124,
+          "tijd": 91396,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 129,
+          "tijd": 91885,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 172,
+          "tijd": 96412,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 175,
+          "tijd": 96965,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 176,
+          "tijd": 97438,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 177,
+          "tijd": 98276,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 179,
+          "tijd": 99727,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        },
+        {
+          "id": 182,
+          "tijd": 105117,
+          "raster": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "pixelRatio": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "canvas": 44,
+          "canvas_waarden": {
+            "devicePixelRatio": 1,
+            "zoom": 1,
+            "activePageIds": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "pages": [
+              {
+                "pageId": "1",
+                "canvas": 37
+              },
+              {
+                "pageId": "2",
+                "canvas": 38
+              },
+              {
+                "pageId": "3",
+                "canvas": 39
+              },
+              {
+                "pageId": "4",
+                "canvas": 40
+              },
+              {
+                "pageId": "5",
+                "canvas": 41
+              },
+              {
+                "pageId": "6",
+                "canvas": 42
+              },
+              {
+                "pageId": "7",
+                "canvas": 43
+              }
+            ]
+          },
+          "raster_gelijk_aan_aanvraagcanvas": true,
+          "owner_allowed": true,
+          "owner_reason": null,
+          "hostSource": 29,
+          "engine": 29,
+          "environment_stable": null
+        }
+      ],
+      "grens": "Bestaande private ELF, native Linux/schema2/Xvfb. Geen productpromotie, volledige pixelcertificering, fysieke schermpaint/FPS of volledige functiedekking. Scherm2-knoppen via werkelijke DOM-handler; fysieke muisacceptatie daar ontbreekt."
+    }
+  },
+  "hostanalyse": {
+    "native-schaal1": {
+      "geslaagd": true,
+      "bron_storysegments_exact": true,
+      "volledige_bronhash_vector_versie_exact": "niet afzonderlijk gemarkeerd",
+      "zelfde_canvas_met_andere_pixelafmetingen": [
+        {
+          "canvas": 1,
+          "page": "63",
+          "zoom_van": "100%",
+          "zoom_naar": "120%",
+          "pixels_van": [
+            816,
+            1056
+          ],
+          "pixels_naar": [
+            980,
+            1268
+          ]
+        },
+        {
+          "canvas": 2,
+          "page": "64",
+          "zoom_van": "100%",
+          "zoom_naar": "120%",
+          "pixels_van": [
+            816,
+            1056
+          ],
+          "pixels_naar": [
+            980,
+            1268
+          ]
+        },
+        {
+          "canvas": 3,
+          "page": "53",
+          "zoom_van": "100%",
+          "zoom_naar": "120%",
+          "pixels_van": [
+            816,
+            1056
+          ],
+          "pixels_naar": [
+            980,
+            1268
+          ]
+        },
+        {
+          "canvas": 4,
+          "page": "54",
+          "zoom_van": "100%",
+          "zoom_naar": "120%",
+          "pixels_van": [
+            816,
+            1056
+          ],
+          "pixels_naar": [
+            980,
+            1268
+          ]
+        }
+      ],
+      "zelfde_workerlease_bij_zoomtransities": true,
+      "stages": [
+        {
+          "zoom": "100%",
+          "dpr": 1,
+          "canvas": [
+            {
+              "id": 1,
+              "page": "63",
+              "isConnected": true,
+              "width": 816,
+              "height": 1056,
+              "cssWidth": "816px",
+              "cssHeight": "1056px",
+              "rect": {
+                "x": 321,
+                "y": -179,
+                "width": 816,
+                "height": 1056
+              }
+            },
+            {
+              "id": 2,
+              "page": "64",
+              "isConnected": true,
+              "width": 816,
+              "height": 1056,
+              "cssWidth": "816px",
+              "cssHeight": "1056px",
+              "rect": {
+                "x": 321,
+                "y": 893,
+                "width": 816,
+                "height": 1056
+              }
+            }
+          ]
+        },
+        {
+          "zoom": "120%",
+          "dpr": 1,
+          "canvas": [
+            {
+              "id": 1,
+              "page": "63",
+              "isConnected": true,
+              "width": 980,
+              "height": 1268,
+              "cssWidth": "979.2px",
+              "cssHeight": "1267.2px",
+              "rect": {
+                "x": 239.40625,
+                "y": -540.1875,
+                "width": 979.1875,
+                "height": 1267.1875
+              }
+            },
+            {
+              "id": 2,
+              "page": "64",
+              "isConnected": true,
+              "width": 980,
+              "height": 1268,
+              "cssWidth": "979.2px",
+              "cssHeight": "1267.2px",
+              "rect": {
+                "x": 239.40625,
+                "y": 743,
+                "width": 979.1875,
+                "height": 1267.1875
+              }
+            }
+          ]
+        },
+        {
+          "zoom": "100%",
+          "dpr": 1,
+          "canvas": [
+            {
+              "id": 3,
+              "page": "53",
+              "isConnected": true,
+              "width": 816,
+              "height": 1056,
+              "cssWidth": "816px",
+              "cssHeight": "1056px",
+              "rect": {
+                "x": 321,
+                "y": -339,
+                "width": 816,
+                "height": 1056
+              }
+            },
+            {
+              "id": 4,
+              "page": "54",
+              "isConnected": true,
+              "width": 816,
+              "height": 1056,
+              "cssWidth": "816px",
+              "cssHeight": "1056px",
+              "rect": {
+                "x": 321,
+                "y": 733,
+                "width": 816,
+                "height": 1056
+              }
+            }
+          ]
+        },
+        {
+          "zoom": "120%",
+          "dpr": 1,
+          "canvas": [
+            {
+              "id": 3,
+              "page": "53",
+              "isConnected": true,
+              "width": 980,
+              "height": 1268,
+              "cssWidth": "979.2px",
+              "cssHeight": "1267.2px",
+              "rect": {
+                "x": 239.40625,
+                "y": -700.0625,
+                "width": 979.1875,
+                "height": 1267.1875
+              }
+            },
+            {
+              "id": 4,
+              "page": "54",
+              "isConnected": true,
+              "width": 980,
+              "height": 1268,
+              "cssWidth": "979.2px",
+              "cssHeight": "1267.2px",
+              "rect": {
+                "x": 239.40625,
+                "y": 583.125,
+                "width": 979.1875,
+                "height": 1267.1875
+              }
+            }
+          ]
+        }
+      ],
+      "zichtbare_paginas_per_stap": [
+        [
+          "63",
+          "64"
+        ],
+        [
+          "63",
+          "64"
+        ],
+        [
+          "53",
+          "54"
+        ],
+        [
+          "53",
+          "54"
+        ]
+      ],
+      "grens": "DOM-identiteit/afmetingen en bronbehoud, geen hash-/toelatingsbewijs van zichtbare pixelinhoud. Viewportpositie verandert; geen scrollankeracceptatie. Worker-raster blijft afzonderlijke laag."
+    },
+    "native-schaal2-host": {
+      "geslaagd": true,
+      "bron_storysegments_exact": true,
+      "volledige_bronhash_vector_versie_exact": true,
+      "zelfde_canvas_met_andere_pixelafmetingen": [
+        {
+          "canvas": 1,
+          "page": "63",
+          "zoom_van": "100%",
+          "zoom_naar": "120%",
+          "pixels_van": [
+            1632,
+            2112
+          ],
+          "pixels_naar": [
+            1959,
+            2535
+          ]
+        },
+        {
+          "canvas": 2,
+          "page": "64",
+          "zoom_van": "100%",
+          "zoom_naar": "120%",
+          "pixels_van": [
+            1632,
+            2112
+          ],
+          "pixels_naar": [
+            1959,
+            2535
+          ]
+        },
+        {
+          "canvas": 3,
+          "page": "53",
+          "zoom_van": "100%",
+          "zoom_naar": "120%",
+          "pixels_van": [
+            1632,
+            2112
+          ],
+          "pixels_naar": [
+            1959,
+            2535
+          ]
+        },
+        {
+          "canvas": 4,
+          "page": "54",
+          "zoom_van": "100%",
+          "zoom_naar": "120%",
+          "pixels_van": [
+            1632,
+            2112
+          ],
+          "pixels_naar": [
+            1959,
+            2535
+          ]
+        }
+      ],
+      "zelfde_workerlease_bij_zoomtransities": true,
+      "stages": [
+        {
+          "zoom": "100%",
+          "dpr": 2,
+          "canvas": [
+            {
+              "id": 1,
+              "page": "63",
+              "isConnected": true,
+              "width": 1632,
+              "height": 2112,
+              "cssWidth": "816px",
+              "cssHeight": "1056px",
+              "transformChain": [],
+              "rect": {
+                "x": 321,
+                "y": -179,
+                "width": 816,
+                "height": 1056
+              }
+            },
+            {
+              "id": 2,
+              "page": "64",
+              "isConnected": true,
+              "width": 1632,
+              "height": 2112,
+              "cssWidth": "816px",
+              "cssHeight": "1056px",
+              "transformChain": [],
+              "rect": {
+                "x": 321,
+                "y": 893,
+                "width": 816,
+                "height": 1056
+              }
+            }
+          ]
+        },
+        {
+          "zoom": "120%",
+          "dpr": 2,
+          "canvas": [
+            {
+              "id": 1,
+              "page": "63",
+              "isConnected": true,
+              "width": 1959,
+              "height": 2535,
+              "cssWidth": "979.2px",
+              "cssHeight": "1267.2px",
+              "transformChain": [],
+              "rect": {
+                "x": 239.40625,
+                "y": -540.1875,
+                "width": 979.1875,
+                "height": 1267.1875
+              }
+            },
+            {
+              "id": 2,
+              "page": "64",
+              "isConnected": true,
+              "width": 1959,
+              "height": 2535,
+              "cssWidth": "979.2px",
+              "cssHeight": "1267.2px",
+              "transformChain": [],
+              "rect": {
+                "x": 239.40625,
+                "y": 743,
+                "width": 979.1875,
+                "height": 1267.1875
+              }
+            }
+          ]
+        },
+        {
+          "zoom": "100%",
+          "dpr": 2,
+          "canvas": [
+            {
+              "id": 3,
+              "page": "53",
+              "isConnected": true,
+              "width": 1632,
+              "height": 2112,
+              "cssWidth": "816px",
+              "cssHeight": "1056px",
+              "transformChain": [],
+              "rect": {
+                "x": 321,
+                "y": -339,
+                "width": 816,
+                "height": 1056
+              }
+            },
+            {
+              "id": 4,
+              "page": "54",
+              "isConnected": true,
+              "width": 1632,
+              "height": 2112,
+              "cssWidth": "816px",
+              "cssHeight": "1056px",
+              "transformChain": [],
+              "rect": {
+                "x": 321,
+                "y": 733,
+                "width": 816,
+                "height": 1056
+              }
+            }
+          ]
+        },
+        {
+          "zoom": "120%",
+          "dpr": 2,
+          "canvas": [
+            {
+              "id": 3,
+              "page": "53",
+              "isConnected": true,
+              "width": 1959,
+              "height": 2535,
+              "cssWidth": "979.2px",
+              "cssHeight": "1267.2px",
+              "transformChain": [],
+              "rect": {
+                "x": 239.40625,
+                "y": -700.0625,
+                "width": 979.1875,
+                "height": 1267.1875
+              }
+            },
+            {
+              "id": 4,
+              "page": "54",
+              "isConnected": true,
+              "width": 1959,
+              "height": 2535,
+              "cssWidth": "979.2px",
+              "cssHeight": "1267.2px",
+              "transformChain": [],
+              "rect": {
+                "x": 239.40625,
+                "y": 583.125,
+                "width": 979.1875,
+                "height": 1267.1875
+              }
+            }
+          ]
+        }
+      ],
+      "zichtbare_paginas_per_stap": [
+        [
+          "63",
+          "64"
+        ],
+        [
+          "63",
+          "64"
+        ],
+        [
+          "53",
+          "54"
+        ],
+        [
+          "53",
+          "54"
+        ]
+      ],
+      "grens": "DOM-identiteit/afmetingen en bronbehoud, geen hash-/toelatingsbewijs van zichtbare pixelinhoud. Viewportpositie verandert; geen scrollankeracceptatie. Worker-raster blijft afzonderlijke laag."
+    }
+  },
+  "beeldcontrole": {
+    "bekeken": [
+      "native-schaal2-dom/zoom-120-0.png",
+      "native-schaal1/snel-getypt-bewaard.png",
+      "native-schaal2-dom/nieuw-na-laat-workerantwoord.png"
+    ],
+    "beelden": {
+      "native-schaal1": {
+        "zoom-100-1.png": [
+          1440,
+          1000
+        ],
+        "zoom-120-0.png": [
+          1440,
+          1000
+        ],
+        "snel-getypt-bewaard.png": [
+          1440,
+          1000
+        ],
+        "zoom-120-2.png": [
+          1440,
+          1000
+        ],
+        "nieuw-na-laat-workerantwoord.png": [
+          1440,
+          1000
+        ],
+        "alleen-verwijderen.png": [
+          1440,
+          1000
+        ],
+        "nieuw-na-laat-antwoord.png": [
+          1440,
+          1000
+        ],
+        "invoer-redo.png": [
+          1440,
+          1000
+        ],
+        "nieuw-voor-laat-workerantwoord.png": [
+          1440,
+          1000
+        ]
+      },
+      "native-schaal2-dom": {
+        "zoom-100-1.png": [
+          2880,
+          2000
+        ],
+        "zoom-120-0.png": [
+          2880,
+          2000
+        ],
+        "snel-getypt-bewaard.png": [
+          2880,
+          2000
+        ],
+        "zoom-120-2.png": [
+          2880,
+          2000
+        ],
+        "nieuw-na-laat-workerantwoord.png": [
+          2880,
+          2000
+        ],
+        "alleen-verwijderen.png": [
+          2880,
+          2000
+        ],
+        "nieuw-na-laat-antwoord.png": [
+          2880,
+          2000
+        ],
+        "invoer-redo.png": [
+          2880,
+          2000
+        ],
+        "nieuw-voor-laat-workerantwoord.png": [
+          2880,
+          2000
+        ]
+      },
+      "native-schaal2-host": {
+        "zoom-100-1.png": [
+          2880,
+          2000
+        ],
+        "zoom-120-0.png": [
+          2880,
+          2000
+        ],
+        "zoom-120-2.png": [
+          2880,
+          2000
+        ]
+      }
+    },
+    "beoordeling": "120% en tabelrijen/tekst leesbaar; bewaarde S! en Ready zichtbaar bij schaal1. Nieuw na worker blijft zichtbaar met status15tekens bij schaal2. Geen volledige pagina-, scherpte-, scrollanker-, fysieke muis- of pixelcertificering."
+  },
+  "behoud": {
+    "desktopreferenties_exact": 95,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 95
+  },
+  "voorpogingen": {
+    "native-schaal2": "Fysieke klik bereikt zoomknop niet; zoom100%, vóór invoer gestopt.",
+    "native-schaal2-herstel": "Tussenpauzes helpen niet; geen pointer/click-event bij bedoelde knop. Geen productdefect verklaard.",
+    "native-kalibratie": "Ongecorrigeerde coördinaten leveren canvasclick625/495; factor2 levert geen nieuwe DOM-events. Echte DOM-clickhandler geeft110%. Fysieke muis bij schaal2 niet geaccepteerd.",
+    "rasteranalyse": {
+      "reden": "Aanname dat zichtbare documentzoom120% ook worker-rasterzoom1.2 moet zijn, faalde: alle27 echte werkercaptures bij DPR2 hebben zoom1. Geen waarden bijgesteld of als zichtbare pixels gecertificeerd.",
+      "feit": "UI toont120%, bron blijft gelijk, native volledige documentproef groen. Werkercanvaslease blijft aan oorspronkelijke zoom1.",
+      "volgende": "Zichtbare hostcanvassen apart meten bij zoomtransities en beide producer/consumerrollen gescheiden houden in certificering.",
+      "productdefect_verklaard": false
+    }
+  },
+  "scope": {
+    "native-schaal1": "Volledige documentproef, fysieke toetsen en muisklikken; zoom100-120-100-120.",
+    "native-schaal2-dom": "Volledige documentproef, fysieke toetsen; werkelijke DOM-handlers voor knoppen. Geen fysieke muisacceptatie.",
+    "native-schaal2-host": "Aanvullende zoom-/hostcanvasproef en afzonderlijke bronhash/vector/versie-invariant; geen herhaling van volledige invoer-/bewaarproef."
+  },
+  "wel_gecontroleerd": [
+    "Twee eigen Xvfb/XDG/dbus-profielen, werkelijke DPR1/2, normale native release/schema2; geen gelijktijdige native proeven.",
+    "Zichtbare zoom100-120-100-120, storysegments exact; aanvullend bij DPR2 volledige bronhash/vector/versie exact.",
+    "Canvasidentiteit, pagina-id, backing-pixels, CSS-maten, boundingrect en bij aanvullende proef transformketen. Geen toekenning van pixelinhoudscertificaat.",
+    "Fysiek1110ASCII/2ms, delete/herstel, bronexacte Undo/Redo, selectie/vervangen/bewaren vóór vastgehouden echt Rustantwoord, volledige-body/128tabellen-XML en aparte styles/settings-bytecontrole.",
+    "Niet opslaan, nieuw document, werkelijk eerder ontvangen Workerframe later aan oude dispatcher geleverd; nieuwe bron/selectie/bewaring behouden, foutlijsten leeg.",
+    "Beelden bij120%, rijke bewaartoestand en nieuw document na laat antwoord bekeken; alle bestandsafmetingen vastgelegd.",
+    "95 bestaande desktopreferenties, vijf oudere onderzoeksbinaries, standaarddist529 byte/mode/mtime en actieve vendor exact. Geen nieuwe ELF."
+  ],
+  "niet_gecontroleerd": [
+    "Geen volledige zoom- of scrollankeracceptatie: zichtbare indices63/64 schuiven bij terugzoomen naar53/54. Oorzaak en verwante issues nog niet onderzocht.",
+    "Fysieke muis bij DPR2; DOM-handlerproef bewijst die bediening niet. Geen fysieke schermwisseling/DPR-transitie binnen dezelfde sessie: DPR1/2 apart gestart.",
+    "Werkelijke load/reset op dezelfde engine; immutable paint-only snapshot/pixelinhoud, hostpaintgeneratie, source-to-visible-pixelcertificaat.",
+    "Schone ABBA, fysieke paint/FPS of snelheidswinst; geen vroege tekst vóór laatste tekst-keyup waargenomen.",
+    "Volledige65pagina-/IME-/langdurige acceptatie en productfunctiedekking; volledige suite/TypeScript/frontendherbouw/Rustworkspace.",
+    "Schema3 en andere platforms/edities/installers/hosted/CI."
+  ],
+  "volgende_stap": "Bind daadwerkelijke zichtbare hostcanvas-paintgeneratie, bronherkomst, backingafmetingen, viewport/pagina-id, zoom/DPR en resize/disconnect vóór immutable begrensde pixelkopie. Dezelfde canvasidentiteit en workerlease volstaan niet. Actuele query-/selectieguards behouden; native reset en native tussenfeedback/documentbehoud vóór schone ABBA/promotie. Writer-lag open; overige issues/Rustgebieden daarna, Database laatst.",
+  "bewijsarchief": {
+    "pad": "docs/tests/2026-11-30-writer-native-rasterrollen.tar.gz",
+    "bytes": 10323274,
+    "sha256": "eefe7f40401b84a79b9813eced1ffdcd7b96401242bbce9510e0baaaaed66d11",
+    "manifest_entries": 81
+  }
+}
