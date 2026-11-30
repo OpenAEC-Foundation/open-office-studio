@@ -38,7 +38,7 @@ function controleerKopie(bytes: Uint8Array, soort: Soort) {
     const xml = new TextDecoder("utf-8", { fatal: true }).decode(pakket[pad]);
     if (/<!DOCTYPE|<!ENTITY/i.test(xml)) throw new Error("invalid-template");
     const doc = new DOMParser({ onError: () => { throw new Error("invalid-template"); } }).parseFromString(xml, "application/xml");
-    if (!doc.documentElement || doc.documentElement.localName !== root || !namespaces.some(ns => ns === doc.documentElement.namespaceURI)) throw new Error("invalid-template");
+    if (!doc.documentElement || doc.documentElement.localName !== root || !namespaces.some(ns => ns === doc.documentElement!.namespaceURI)) throw new Error("invalid-template");
   }
 }
 
