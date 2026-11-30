@@ -1,6 +1,6 @@
 {
-  "executionApproved": false,
-  "executeNative": false,
+  "executionApproved": true,
+  "executeNative": true,
   "focusedCase": "combination-398-399-397-20261130",
   "applicationCommit": "7d34e682694dd5c9f4afaf525abd1627863e9883",
   "applicationTree": "5a2a8a1008183a8c88ad7f7fcdbfba9fd211f064",
@@ -26,18 +26,18 @@
   "reportArtifactId": 15366786219,
   "reportArchiveBytes": 524,
   "packageMember": "nsis/Open Office Studio_2026.48.2_x64-setup.exe",
-  "nonce": null,
-  "frozenHarnessCommit": "ecefabb819c9503f3b32006a2fe1acbd6c394f2d",
-  "issuedAt": null,
-  "expiresAt": null,
+  "nonce": "87262bc3c813854d80dd61963663769d",
+  "frozenHarnessCommit": "1c74c6e0a4c8c586a3eeabb43e6f33c97e6cb670",
+  "issuedAt": "2026-11-30T10:20:48.965Z",
+  "expiresAt": "2026-11-30T11:50:48.965Z",
   "files": [
     {
       "path": ".github/workflows/windows-combination-20261130.yml",
-      "sha256": "d1fac46f921d50394862c6940a942306c4a34519b7e4e7b42365d95bd3844d90"
+      "sha256": "b89883cf37635b45ecca652bc4fe60338c5e573f3112ca215e056a6de0d45152"
     },
     {
       "path": "docs/tests/windows-combination-20261130/README.md",
-      "sha256": "ace9e67ffc76a880c11ed60537c2d0b8f5367604e15fc187a6eca6a768ff1f15"
+      "sha256": "62d3d90ae3200570f18ed2c90da89f4628b95a22f9de4fd8bef473a7e8f9da86"
     },
     {
       "path": "docs/tests/windows-combination-20261130/plan.json",
@@ -96,6 +96,16 @@
       "sha256": "173ae0e6464068a06aa4348b931ab517e0cd134b7e35c7ec3fda2d9801625a64"
     }
   ],
-  "allocationEvidence": "Root explicit one Windows-only25min native C1 allocation; independently reviewed ecef. No retry/build/main/publication/feedback send.",
-  "closedReason": "Single allocation consumed by46398181381; shallow-checkout preflight failure before package/native. No retry authorized."
+  "allocationEvidence": "Root independent review of1c74c6e0 fetch-depth2 correction; one corrected Windows-only25min C1 native attempt. Previous46398181381 retainedFAIL beforedownload/app. No automatic retry/build/main/publication/feedback send.",
+  "queueEvidence": {
+    "checkedAt": "2026-11-30T10:20:48.903Z",
+    "blockers": [],
+    "snapshotSha256": "d810b99f05cd511119a190370ddeb7fccd6fed98434034c7ef81bfc2f570fb3a",
+    "activeRunIds": [
+      46397873119,
+      46397873157,
+      46397317897,
+      46397317973
+    ]
+  }
 }
