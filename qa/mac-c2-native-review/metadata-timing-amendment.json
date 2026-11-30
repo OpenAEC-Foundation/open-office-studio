@@ -1,0 +1,61 @@
+{
+  "kind": "Closed metadata-gate correction and preserved failures; coordinator controls any new allocation",
+  "recordedUTC": "2026-11-30T11:38:30.221475+00:00",
+  "sourceBranch": "codex/mac-c2-native-20261130",
+  "producerCommit": "2536557db7f9c2dfa3eb7d90fd68d424f812deba",
+  "producerTree": "40a66de80304605c6aa583fac62d70a45c1974ca",
+  "appCommit": "fe4796f778524115e3769fcb88059b0588684d52",
+  "appTree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+  "version": "2026.48.2",
+  "workflowSha256": "579de871a933b29964f3b83c0d3ef9501d1f78e20dd59dc20e7e7738cddffd2d",
+  "filesManifestSha256": "eba5ad34f54838fdd9ede53c8f74768b6e21f753e3ad9450f383b97f4fc3b4b1",
+  "independentReviewSha256": "7d9762f3a6e5669ab781f0e10e7a957b15785c701845870fbec582cf1baa3585",
+  "verdict": "PASS_INDEPENDENT_METADATA_SOURCE_AND_ACTUAL_OFFICIAL_API_SNAPSHOTS",
+  "checks": {
+    "authorConsumerPure": 15,
+    "reusedInputPlannerPure": 39,
+    "reviewerFocusedPureMethods": 5,
+    "actualExistingOfficialMetadata": "old predicate rejects, new predicate accepts identical official bytes",
+    "actualPackageSwiftNative": "NOT_RUN_BY_THIS_CHAT"
+  },
+  "changedFiles": [
+    "qa/mac-c2-native/contract.py",
+    "qa/mac-c2-native/test_consumer.py",
+    "qa/mac-c2-native/files.json"
+  ],
+  "runtimeIdentity": "All other C2 runtime/helper/package/fixture bytes equal preceding ecd/b949; no product code changes",
+  "metadataPredicate": "gates<=upload.started<=upload.completed<=job.completed; created within[max(gates,upload.started),job.completed]",
+  "clockMechanism": "Not claimed",
+  "preservedRunCorrections": {
+    "46408874703": "Validation failure runrecord, jobs0, no Mac. Earlier no-runrecord wording is superseded, original receipts unchanged.",
+    "46410101775": "gate141818486171FAIL from too-strict metadata predicate; native141818602815SKIPPED, runnernull; no package/native verdict"
+  },
+  "currentEvidencePointers": [
+    "allocation-update-46410101775.json",
+    "gate-failure-46410101775.json",
+    "metadata-timing-review-2536557d.json"
+  ],
+  "historicalEvidence": "Original453552FAIL/causeOPEN, diagnosticpasses, derived research receipts unchanged; causal OFF/ON research remains closed",
+  "authority": {
+    "approved": false,
+    "allowNative": false,
+    "allowHost": false,
+    "allowDownload": false,
+    "allowBuild": false,
+    "allowMain": false,
+    "allowPublish": false,
+    "allowRetry": false,
+    "nonce": null,
+    "issuedUTC": null,
+    "expiresUTC": null
+  },
+  "dispatcher": "Integration sole dispatcher; this receipt gives no execution authority",
+  "fullC2Acceptance": false,
+  "openCoverage": [
+    "27",
+    "380",
+    "401"
+  ],
+  "mainReleaseTagAssetsChangedByAuthor": false,
+  "localGUIOrCaptureOrServersStarted": false
+}

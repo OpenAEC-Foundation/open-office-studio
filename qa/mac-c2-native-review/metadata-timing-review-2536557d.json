@@ -1,0 +1,124 @@
+{
+  "kind": "INDEPENDENT C2 METADATA-TIMING DELTA REVIEW WITH EXISTING OFFICIAL API SNAPSHOTS; NO DISPATCH",
+  "recordedAtUTC": "2026-11-30T11:36:46.951770+00:00",
+  "reviewer": "/root/independent_save_observer_review",
+  "candidateCommit": "2536557db7f9c2dfa3eb7d90fd68d424f812deba",
+  "candidateTree": "40a66de80304605c6aa583fac62d70a45c1974ca",
+  "previousCommit": "ecd06de63b93721a2d6fde4d8ad0d868ee3cc206",
+  "filesManifestSha256": "eba5ad34f54838fdd9ede53c8f74768b6e21f753e3ad9450f383b97f4fc3b4b1",
+  "workflowSha256": "579de871a933b29964f3b83c0d3ef9501d1f78e20dd59dc20e7e7738cddffd2d",
+  "canonicalGitFileHashes": {
+    ".github/workflows/release.yml": "579de871a933b29964f3b83c0d3ef9501d1f78e20dd59dc20e7e7738cddffd2d",
+    "qa/mac-c2-native/.gitattributes": "ef0b8e2cb6d42124f5eb9e8ba91243c45a0184f94c5dcb5c682b41077d9dbc31",
+    "qa/mac-c2-native/cleanup.py": "d4304a01b5fb46313b3d96fbe54bb27b8c62e63ddaf8cee3532d04a8f6832ddb",
+    "qa/mac-c2-native/commands.py": "58c817bf6fbae8f49b5e13f54990fabc8fcd0db1b218fc432bc297a466a660b7",
+    "qa/mac-c2-native/contract.py": "83280a1701647e42de0b8714e04d110e6a24a7fb58eb599800cecba3070a006e",
+    "qa/mac-c2-native/fixtures/bookmarks401.docx": "b738970e9a07f801dfac273640a01e6d01840f8a69f65dfdf5a64baec226272d",
+    "qa/mac-c2-native/gate.py": "61194364b4063b2a094a7f0e146033633fee25dd5933639dae45689f075a7483",
+    "qa/mac-c2-native/input/NativeInput.swift": "3bb2c92c688de29d1a785996c82349322cb652445e084cfc8ffafd7300a21413",
+    "qa/mac-c2-native/input/policy.py": "2663bf6ef25c27517ca7a05c4ab91fb52ea6a338a4422213ffedb3be21068421",
+    "qa/mac-c2-native/input/test_policy.py": "ed2581a907f40342544f7b443d6db51970a5ce0acc211f82f2618c63e8742f89",
+    "qa/mac-c2-native/main.swift": "7fa884d3622137f3a2c00f1b8b3b2a86fcec0818e9dd5dc5d4361f0169f4cac8",
+    "qa/mac-c2-native/native.py": "4bf3fd900bab100499db6611a4686d6bf67736f39cd7798228bf8d3dbca22109",
+    "qa/mac-c2-native/oracles.py": "0abf1ed7d88d800563deb5e92e2870f14a649287dba4e92fc5ad2a7deab49b9e",
+    "qa/mac-c2-native/package.py": "860a7c9864c8a0cf5488b61e1ef63d19eb3faeccc4203f565ef055211a47837e",
+    "qa/mac-c2-native/pins.json": "8b781f9b48401d6e02bc0723b37e036fd29970ab20b46d31e1a239f6b9d7ecbe",
+    "qa/mac-c2-native/request.disabled.json": "3e3119885dc9f1c74baeb94ed315d4c804269bfdb4ec5c69ac86181a51c9075c",
+    "qa/mac-c2-native/test_consumer.py": "15eaffdafef743250e329d77992d7b7c8ac724f073da568eae8240c911cb0c41",
+    "qa/mac-c2-native/vendor/body-ocr.swift": "97fff21fd71fc40db46c6560681ce2fed814e22ac5dbbade1df3b98429372a7c",
+    "qa/mac-c2-native/vendor/body-target.py": "6599c101e8cfa6895ace2728748265b0af24142a13b58a09cff8acf57e7b8f02"
+  },
+  "verdict": "PASS_EXACT_METADATA_GATE_DELTA; NO SERVER_OR_NATIVE_EXECUTION_PASS",
+  "blockingFindings": [],
+  "exactDeltaFiles": [
+    "qa/mac-c2-native/contract.py",
+    "qa/mac-c2-native/files.json",
+    "qa/mac-c2-native/test_consumer.py"
+  ],
+  "sourceAndNonTimingGuardsUnchanged": true,
+  "existingOfficialEvidenceFiles": {
+    "producer-run.json": {
+      "bytes": 14134,
+      "sha256": "dca4b17d3d6999c384197915974b039c9d5677764f9c6d7c574fefb375496779"
+    },
+    "producer-jobs.json": {
+      "bytes": 31185,
+      "sha256": "c44855d32e8daee32e34c46607e8e2a2c4aa5417db4180642c3f02e228369b2e"
+    },
+    "producer-artifacts.json": {
+      "bytes": 5285,
+      "sha256": "38addd7e89822e2dff050b980e9b53d59d9105fa49572cc91ddcae94c092020b"
+    },
+    "gate-141818486171.log": {
+      "bytes": 9151,
+      "sha256": "b07ecd873a6a633110621e252f9d3ceb7e5d9ae080f611961f6f56e5a50f7002"
+    },
+    "preflight.json": {
+      "bytes": 625,
+      "sha256": "7d43ac9cfecd9a58e461e47eaad1481d608cc846c59d129461d7fed5229a8dd4"
+    }
+  },
+  "actualProducerJoin": {
+    "runId": 46400351205,
+    "attempt": 1,
+    "headSha": "fe4796f778524115e3769fcb88059b0588684d52",
+    "workflow": ".github/workflows/desktop.yml",
+    "ownMacJob": 141784912246,
+    "ownMacJobConclusion": "success",
+    "artifacts": [
+      {
+        "kind": "office",
+        "artifactId": 15371702613,
+        "artifactBytes": 374318546,
+        "artifactDigest": "sha256:55ad10c32dac6c076ef5e9d06187ef44e52e2362770ce1c0986488d9e04fa8f1",
+        "allThreeGatesCompletedUTC": "2026-11-30T10:55:38+00:00",
+        "uploadName": "Run actions/upload-artifact@v4",
+        "uploadStartUTC": "2026-11-30T10:55:38Z",
+        "uploadEndUTC": "2026-11-30T10:56:03Z",
+        "artifactCreatedUTC": "2026-11-30T10:56:03Z",
+        "jobEndUTC": "2026-11-30T10:56:14Z",
+        "artifactCreatedAfterUploadEnd": false
+      },
+      {
+        "kind": "report",
+        "artifactId": 15371128107,
+        "artifactBytes": 820,
+        "artifactDigest": "sha256:f4b4e7da77768a5a95735950646a271d820d287e2fc258849663a0b1710edb14",
+        "allThreeGatesCompletedUTC": "2026-11-30T10:55:38+00:00",
+        "uploadName": "Pakketrapport bewaren",
+        "uploadStartUTC": "2026-11-30T10:56:03Z",
+        "uploadEndUTC": "2026-11-30T10:56:04Z",
+        "artifactCreatedUTC": "2026-11-30T10:56:05Z",
+        "jobEndUTC": "2026-11-30T10:56:14Z",
+        "artifactCreatedAfterUploadEnd": true
+      }
+    ],
+    "oldExactPredicateRejectsSameSnapshots": true,
+    "newExactPredicateAcceptsSameSnapshots": true,
+    "otherPlatformCompletionStillNotRequired": true
+  },
+  "timingDisposition": "Accept only all package gates<=own successful upload start<=upload end<=own job end and artifact.created within[max(gates,own upload start),own job end]. This admits the actually recorded report creation10:56:05Z after its upload end10:56:04Z and before job end10:56:14Z. Exact source/run/job/a1/artifactID/name/size/digest/unique upload/expiry checks remain byte-identical. No cause for the time ordering is inferred, including no clock-skew claim.",
+  "checks": {
+    "canonicalManifestFiles": 19,
+    "onlyThreeFileDelta": true,
+    "targetedPureMethods": {
+      "count": 5,
+      "exitCode": 0,
+      "stderrSha256": "3dcb8b04d55070ae39a66bb5fd542e73f152762ada0c73c25e4e84bef72b6ecc"
+    },
+    "timingNegatives": "Before own upload/gates, after job, upload-before-gates, end-before-start, after-job upload, wrong/duplicate upload rejected; existing source/attempt/gate/digest/duplicate/expiry/request negatives reused in five targeted methods",
+    "pureInputTestsNotRepeated": "39input tests apply to byte-identical input source; no broad rerun",
+    "workingCopyEOL": "Review used canonical Gitblob bytes written unchanged to own snapshot, no EOL/hash guard relaxation"
+  },
+  "history": "Original consumer run46410101775 gate141818486171 remains FAIL; coordinator-reported native141818602815 SKIPPED/runnernull is not turned into a package/native result. Original422 and all earlier receipts remain unchanged.",
+  "limits": [
+    "Existing official snapshots were read and hashed locally; no new API, artifact download or live metadata claim by reviewer",
+    "A pure validator accepting retained metadata proves only these snapshot checks, not GitHub acceptance of a future dispatch or actual package bytes",
+    "No app build, host, Swift compile, native focus/save/reopen/cleanup or source/main/release action",
+    "All previous runtime/unsigned-qualification/extended-C2 scope limits remain; root alone allocates/dispatches within actual consent and current deadline",
+    "No execution authority arises from this review"
+  ],
+  "executionAuthorizedByReviewer": false,
+  "authorFilesModified": false,
+  "reviewerWrites": "Only own .local/independent-c2-consumer-review scratch/receipts"
+}
