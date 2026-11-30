@@ -1,5 +1,5 @@
 # Manual-only QA branch entry using the workflow already registered on main; no main edit.
-name: Joint C2 optimized browser QA manual entry
+name: Joint C3 optimized browser QA manual entry
 on:
   workflow_dispatch:
     inputs:
@@ -25,14 +25,16 @@ jobs:
           python3 - <<'PY'
           import json,os,re,time
           from pathlib import Path
-          REGISTERED_REF = 'OpenAEC-Foundation/open-office-studio/.github/workflows/office-tab-focus.yml@refs/heads/codex/joint-c2-browser-admin-20261130'
+          REGISTERED_REF = 'OpenAEC-Foundation/open-office-studio/.github/workflows/office-tab-focus.yml@refs/heads/codex/joint-c3-browser-admin-20261130'
+          PRODUCER = '1ae258fb44e57b9341888df48ab4d90c4aee270a'
           def require(value,message):
               if not value: raise ValueError(message)
           def start_gate(r, env, now):
               require(r.get('executionApproved') is True and r.get('reviewApproved') is True, 'Disabled root allocation')
               require(env.get('GITHUB_EVENT_NAME')=='workflow_dispatch' and env.get('GITHUB_ACTOR')=='jungle-diff' and env.get('GITHUB_RUN_ATTEMPT')=='1', 'Manual sole-actor attempt1 required')
               require(env.get('GITHUB_WORKFLOW_REF')==REGISTERED_REF, 'Wrong registered workflow/branch')
-              require(env.get('GITHUB_REF')=='refs/heads/codex/joint-c2-browser-admin-20261130', 'Wrong execution ref')
+              require(env.get('GITHUB_REF')=='refs/heads/codex/joint-c3-browser-admin-20261130', 'Wrong execution ref')
+              require(PRODUCER is not None and r.get('producer',{}).get('source')==PRODUCER, 'C3 producer pending or changed')
               require(env.get('WORKFLOW_SHA')==env.get('GITHUB_SHA')==r['admin']['source'] and re.fullmatch('[a-f0-9]{40}',env.get('WORKFLOW_SHA') or '') is not None, 'Workflow SHA/source mismatch')
               require(re.fullmatch('[a-f0-9]{32}',r.get('nonce') or '') is not None, 'Fresh 32hex nonce required')
               a=r.get('authority') or {}
@@ -95,7 +97,7 @@ jobs:
           sparse-checkout: qa
       - name: One supervisor, one Suite output, two consumers
         shell: bash
-        run: python3 -B qa-admin/qa/joint-c2/admin.py .chord380-supervisor/allocation.json
+        run: python3 -B qa-admin/qa/joint-c3/admin.py .chord380-supervisor/allocation.json
       - name: Clip complete Suite output upload to original +20 minute boundary
         id: upload_guard
         if: always()
@@ -111,7 +113,7 @@ jobs:
         if: ${{ always() && steps.upload_guard.outcome == 'success' }}
         timeout-minutes: 1
         with:
-          name: joint-c2-complete-suite-output
+          name: joint-c3-complete-suite-output
           include-hidden-files: true
           if-no-files-found: error
           path: |
@@ -133,7 +135,7 @@ jobs:
         if: ${{ always() && steps.proof_upload_guard.outcome == 'success' }}
         timeout-minutes: 1
         with:
-          name: joint-c2-browser-proof
+          name: joint-c3-browser-proof
           include-hidden-files: true
           path: |
             .chord380-supervisor/
@@ -142,4 +144,4 @@ jobs:
             application/.local/chord380-*.office-envelope.json
             application/.local/chord380-print-component.input/
             application/.local/chord380-optimized-proof/
-            qa-consumer/.local/joint-c2-default27/
+            qa-consumer/.local/joint-c3-default27/

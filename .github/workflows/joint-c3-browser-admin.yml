@@ -1,0 +1,147 @@
+# Manual-only QA branch entry using the workflow already registered on main; no main edit.
+name: Joint C3 optimized browser QA (disabled)
+on:
+  workflow_dispatch:
+    inputs:
+      request_json:
+        description: Reviewed exact allocation JSON; no nulls or approval inference
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  joint:
+    if: ${{ false }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    env:
+      JOINT_REQUEST: ${{ inputs.request_json }}
+    steps:
+      - name: FIRST process starts immutable shared clock
+        env:
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json,os,re,time
+          from pathlib import Path
+          REGISTERED_REF = 'OpenAEC-Foundation/open-office-studio/.github/workflows/office-tab-focus.yml@refs/heads/codex/joint-c3-browser-admin-20261130'
+          PRODUCER = '1ae258fb44e57b9341888df48ab4d90c4aee270a'
+          def require(value,message):
+              if not value: raise ValueError(message)
+          def start_gate(r, env, now):
+              require(r.get('executionApproved') is True and r.get('reviewApproved') is True, 'Disabled root allocation')
+              require(env.get('GITHUB_EVENT_NAME')=='workflow_dispatch' and env.get('GITHUB_ACTOR')=='jungle-diff' and env.get('GITHUB_RUN_ATTEMPT')=='1', 'Manual sole-actor attempt1 required')
+              require(env.get('GITHUB_WORKFLOW_REF')==REGISTERED_REF, 'Wrong registered workflow/branch')
+              require(env.get('GITHUB_REF')=='refs/heads/codex/joint-c3-browser-admin-20261130', 'Wrong execution ref')
+              require(PRODUCER is not None and r.get('producer',{}).get('source')==PRODUCER, 'C3 producer pending or changed')
+              require(env.get('WORKFLOW_SHA')==env.get('GITHUB_SHA')==r['admin']['source'] and re.fullmatch('[a-f0-9]{40}',env.get('WORKFLOW_SHA') or '') is not None, 'Workflow SHA/source mismatch')
+              require(re.fullmatch('[a-f0-9]{32}',r.get('nonce') or '') is not None, 'Fresh 32hex nonce required')
+              a=r.get('authority') or {}
+              require(type(a.get('issuedAtEpochMs')) is int and type(a.get('startNotAfterEpochMs')) is int, 'Missing absolute root authority')
+              require(0<=a['issuedAtEpochMs']<=now, 'Authority not yet issued')
+              require(a['startNotAfterEpochMs']>=now+1200000, 'Less than original20min authority remains')
+              return True
+          r=json.loads(os.environ['JOINT_REQUEST'])
+          start=time.time_ns()//1000000
+          start_gate(r,os.environ,start)
+          for role in ('application','producer','consumer','admin'):
+              for key in ('source','tree'): assert re.fullmatch('[a-f0-9]{40}',r[role][key])
+          p=Path(os.environ['GITHUB_WORKSPACE'])/'.chord380-supervisor';p.mkdir()
+          c=dict(schema='chord380-absolute-budget-v2',profile='joint20',startedAtMs=start,phaseCapsMs=dict(setup=360000,build=240000,consumers=360000,audit=60000),workStopAtMs=start+1020000,cleanupStopAtMs=start+1140000,uploadStopAtMs=start+1200000,runId=os.environ['GITHUB_RUN_ID'],attempt=os.environ['GITHUB_RUN_ATTEMPT'],source=r['application']['source'],tree=r['application']['tree'],harnessSource=r['producer']['source'],harnessTree=r['producer']['tree'])
+          with (p/'absolute-clock.json').open('x') as f:json.dump(c,f)
+          # This runtime field is derived only from the FIRST immutable clock.
+          assert r['expiresAtEpochMs'] is None
+          r['expiresAtEpochMs']=c['uploadStopAtMs']
+          with (p/'allocation.json').open('x') as f:json.dump(r,f)
+          with open(os.environ['GITHUB_ENV'],'a') as f:f.write('CHORD380_BUDGET='+str(p/'absolute-clock.json')+'\nWORKFLOW_SHA='+os.environ['WORKFLOW_SHA']+'\n')
+          PY
+      - uses: actions/checkout@v4
+        timeout-minutes: 1
+        with:
+          ref: ${{ github.sha }}
+          path: qa-admin
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        timeout-minutes: 1
+        with:
+          ref: ${{ fromJSON(inputs.request_json).producer.source }}
+          path: qa-producer
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        timeout-minutes: 1
+        with:
+          ref: ${{ fromJSON(inputs.request_json).consumer.source }}
+          path: qa-consumer
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        timeout-minutes: 2
+        with:
+          node-version: 22
+      - uses: pnpm/action-setup@v4
+        timeout-minutes: 1
+        with:
+          version: 11.25.0
+          run_install: false
+          package_json_file: qa-admin/package.json
+      - uses: actions/checkout@v4
+        timeout-minutes: 1
+        with:
+          ref: ${{ fromJSON(inputs.request_json).cache.provider.source }}
+          path: qa-resources
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: qa
+      - name: One supervisor, one Suite output, two consumers
+        shell: bash
+        run: python3 -B qa-admin/qa/joint-c3/admin.py .chord380-supervisor/allocation.json
+      - name: Clip complete Suite output upload to original +20 minute boundary
+        id: upload_guard
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json,os,time
+          from pathlib import Path
+          c=json.loads(Path(os.environ['CHORD380_BUDGET']).read_bytes())
+          assert time.time_ns()//1000000 < c['uploadStopAtMs']-60000
+          PY
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.upload_guard.outcome == 'success' }}
+        timeout-minutes: 1
+        with:
+          name: joint-c3-complete-suite-output
+          include-hidden-files: true
+          if-no-files-found: error
+          path: |
+            application/.local/chord380-optimized-office/
+            application/.local/chord380-optimized-office.build.json
+            application/.local/chord380-optimized-office.office-envelope.json
+      - name: Clip proof upload to same original +20 minute boundary
+        id: proof_upload_guard
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json,os,time
+          from pathlib import Path
+          c=json.loads(Path(os.environ['CHORD380_BUDGET']).read_bytes())
+          assert time.time_ns()//1000000 < c['uploadStopAtMs']-60000
+          PY
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.proof_upload_guard.outcome == 'success' }}
+        timeout-minutes: 1
+        with:
+          name: joint-c3-browser-proof
+          include-hidden-files: true
+          path: |
+            .chord380-supervisor/
+            application/.local/chord380-approved.json
+            application/.local/chord380-*.build.json
+            application/.local/chord380-*.office-envelope.json
+            application/.local/chord380-print-component.input/
+            application/.local/chord380-optimized-proof/
+            qa-consumer/.local/joint-c3-default27/
