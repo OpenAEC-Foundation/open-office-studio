@@ -1,0 +1,127 @@
+{
+  "recordedUTC": "2026-11-30T11:28:27.174Z",
+  "candidate": {
+    "branch": "codex/integratie-20261130-c2",
+    "commit": "fe4796f778524115e3769fcb88059b0588684d52",
+    "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+    "version": "2026.48.2",
+    "frozen": true
+  },
+  "ci": [
+    {
+      "id": 46400351205,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/46400351205"
+    },
+    {
+      "id": 46400355090,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/46400355090"
+    },
+    {
+      "id": 46400358699,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/46400358699"
+    }
+  ],
+  "retained": [
+    {
+      "name": "401-native",
+      "commit": "d073a38564387d2d8ae530cecb382b79e44c2ced",
+      "path": "docs/tests/bookmarks-401-20261130/native/official-proof.zip",
+      "bytes": 569403,
+      "sha256": "6bd3406f648b5b49de34fc33169629a949585211c3da03da700f6e07f57347f2",
+      "coordinatorLocalEqualsGit": true,
+      "downloadRepeated": false
+    },
+    {
+      "name": "windows-combination",
+      "commit": "7c7d6226f83ed0aee01d52332ca076056cb763b1",
+      "path": "docs/tests/windows-c2-combination-20261130/attempt-46407163124/artifact.zip",
+      "bytes": 98147,
+      "sha256": "016258f723be07087b30dc22e02d4acd59a909be48c861d7b0414cec79ed6b71",
+      "coordinatorLocalEqualsGit": true,
+      "downloadRepeated": false
+    }
+  ],
+  "platforms": {
+    "windows": {
+      "bookmarks401": {
+        "status": "BOUNDED_NATIVE_PASS",
+        "run": 46406590323,
+        "job": 141806429994,
+        "evidence": "d073a38564387d2d8ae530cecb382b79e44c2ced",
+        "cases": "3 body routes + cell; edit/UndoRedo/exact5ranges/save/normalquit/newPID",
+        "pids": [
+          1856,
+          4728,
+          9132
+        ],
+        "exitCodes": [
+          0,
+          0,
+          0
+        ],
+        "signing": "4 actual NotSigned; functional DEV acceptance only"
+      },
+      "combination": {
+        "status": "FAIL_OBSERVER_MATCHING_SAVE_TERMINAL_NOT_OBSERVED",
+        "run": 46407163124,
+        "job": 141808381575,
+        "evidence": "7c7d6226f83ed0aee01d52332ca076056cb763b1",
+        "actualSavedDocxText": "Een mooi woord!",
+        "actualSavedDocxSha256": "38d6e1c7b501d7d05952131d3dd5a577ba5f4569e1e3c1ea43931554230e31f7",
+        "networkReceipts": [],
+        "productSaveFailureProven": false,
+        "followup": "Source-qualified UI terminal QA strategy under review; no rerun yet",
+        "functionalExtendedCases": "NOT_RUN",
+        "cleanup": "OwnedPID1088 forced failure cleanup; policyrestore/uninstaller true; no residual-file inventory"
+      }
+    },
+    "linux": {
+      "run": 46404309647,
+      "status": "FAIL_REFERENCE_SETUP_BEFORE_ENGINE_MATRIX",
+      "causeBoundary": "W3C element/value lost astral emoji before delete/seal; no product bug established",
+      "next": "Clipboard UTF8 correction59f973 reviewed; one new25min core allocation authorized with CLIcheck before download",
+      "extra27380401": "NOT_RUN"
+    },
+    "macOS": {
+      "status": "WORKFLOW422_BEFORE_RUNNER",
+      "producer": "b9492147e01ec7811f6c857e6bae50d67feac716",
+      "requestAttempt": "Root .local/mac-c2-native-allocation-20261130",
+      "error": "job.env runner.temp context invalid; sole owner correcting workflow administration",
+      "packageNative": "NOT_RUN",
+      "extra27380401": "OPEN"
+    },
+    "browser": {
+      "database": {
+        "status": "BOUNDED_PRODUCTION_BROWSER_PASS",
+        "evidence": "d4820d4537159e482e458618e0c8bf6b34d4209e",
+        "liveFeedbackPosts": 0,
+        "mockedFeedbackPosts": 1
+      },
+      "suite38027": "JOINT_QA_ADMIN_PREPARATION_NO_BUILD",
+      "fiveStandalone": "CACHE_QUALIFICATION_NO_BUILD"
+    }
+  },
+  "separateOpen": [
+    381,
+    375,
+    366,
+    "original intermittent Mac save cause"
+  ],
+  "permissions": {
+    "main": false,
+    "release": false,
+    "publish": false,
+    "liveFeedbackSubmit": false
+  },
+  "notes": [
+    "Build success is separate from native functional acceptance.",
+    "C1 failures and old Mac research remain historical; none are rewritten green.",
+    "User Windows download is a continuing original artifact transfer; local installer not yet verified."
+  ]
+}
