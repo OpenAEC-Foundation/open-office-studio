@@ -1,0 +1,632 @@
+{
+  "status": "FAIL retained: first titlebarClose returned WebDriver unknown error; preflight/newPID and core word-delete matrix NOTRUN",
+  "application": {
+    "commit": "fe4796f778524115e3769fcb88059b0588684d52",
+    "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+    "version": "2026.48.2"
+  },
+  "harness": "4312204d14af5439c418372fca8b753f05e28bce",
+  "run": 46411937372,
+  "job": 141824803543,
+  "attempt": 1,
+  "originalConclusion": "failure",
+  "artifact": {
+    "id": 15375915775,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM3NTkxNTc3NQ==",
+    "name": "linux-c2-398-399-397-native-proof",
+    "size_in_bytes": 1042340,
+    "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15375915775",
+    "archive_download_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15375915775/zip",
+    "expired": false,
+    "digest": "sha256:f57378a493a4b806503771df3fd73874fe76405728205b493f3fa31256744746",
+    "created_at": "2026-11-30T11:46:16Z",
+    "updated_at": "2026-11-30T11:46:16Z",
+    "expires_at": "2027-02-28T11:43:34Z",
+    "workflow_run": {
+      "id": 46411937372,
+      "repository_id": 1427673882,
+      "head_repository_id": 1427673882,
+      "head_branch": "codex/linux-c2-reference-20261130",
+      "head_sha": "4312204d14af5439c418372fca8b753f05e28bce"
+    }
+  },
+  "verifiedInput": {
+    "status": "verified-original-artifacts-deb-report-payload",
+    "application": {
+      "commit": "fe4796f778524115e3769fcb88059b0588684d52",
+      "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+      "version": "2026.48.2"
+    },
+    "producer": {
+      "run": 46400351205,
+      "job": 141784911945,
+      "attempt": 1,
+      "artifactId": 15370461630,
+      "artifactZipSha256": "f17e39863bc9b619cb5bea0b3f4308f5f34bcfa409d72212d95ece4b69797c09",
+      "artifactBytes": 813030583,
+      "packageMember": "deb/Open Office Studio_2026.48.2_amd64.deb",
+      "packageSha256": "a09b7f91ef3d52924e15f38d82e93056c62791dc9c0e32f77c0e4b4996970a5a",
+      "canonicalReportSha256": "262867ff031f0c79da028fee6bb5130670c6b36b6f405f3699a31486472601a8",
+      "installedPayloadSha256": null,
+      "packageBytes": 384440812,
+      "reportArtifact": {
+        "id": 15370331722,
+        "bytes": 674,
+        "sha256": "e22ca40a312d7ddac821d0b447b54884b6e376f6f3dd4204b38284cf5814f6d7"
+      },
+      "reportMember": "pakketcontrole-Linux.json",
+      "centralDirectorySha256": "d4ecaa6872051313ace31419e00cd4c9c4638e2167e8fe89b6b452d03575cedc"
+    },
+    "payloadSha256": "80eedf13f9eec4dfc738e89557067e0c25bf57423d43a5bdbd8fbc73139df6b2",
+    "canonicalReportSha256": "262867ff031f0c79da028fee6bb5130670c6b36b6f405f3699a31486472601a8",
+    "desktop": "[Desktop Entry]\n# Gemaakt door scripts/maak-desktopbestanden.mjs uit src/i18n/locales/*/desktop.json; niet met de hand bewerken.\n# Tauri vult de Handlebars-variabelen in (bundle.linux.deb/rpm.desktopTemplate in tauri.conf.json).\nType=Application\nName=Open Office Studio\nGenericName=Office suite\nGenericName[nl]=Kantoorpakket\nGenericName[de]=Office-Paket\nGenericName[fr]=Suite bureautique\nGenericName[es]=Paquete ofimático\nGenericName[it]=Suite per ufficio\nGenericName[pt_BR]=Pacote de escritório\nGenericName[zh_CN]=办公套件\nComment=Local OpenAEC office environment\nComment[nl]=Lokale OpenAEC-kantooromgeving\nComment[de]=Lokale OpenAEC-Büroumgebung\nComment[fr]=Environnement bureautique local OpenAEC\nComment[es]=Entorno ofimático local de OpenAEC\nComment[it]=Ambiente per ufficio locale di OpenAEC\nComment[pt_BR]=Ambiente de escritório local da OpenAEC\nComment[zh_CN]=本地 OpenAEC 办公环境\nKeywords=word processor;spreadsheet;presentation;database;email;office;\nKeywords[nl]=tekstverwerker;rekenblad;presentatie;database;e-mail;kantoor;\nKeywords[de]=Textverarbeitung;Tabellenkalkulation;Präsentation;Datenbank;E-Mail;Büro;Office;\nKeywords[fr]=traitement de texte;tableur;présentation;base de données;courriel;bureautique;\nKeywords[es]=procesador de textos;hoja de cálculo;presentación;base de datos;correo;ofimática;\nKeywords[it]=elaboratore di testi;foglio di calcolo;presentazione;database;email;ufficio;\nKeywords[pt_BR]=processador de texto;planilha;apresentação;banco de dados;e-mail;escritório;\nKeywords[zh_CN]=文字处理;电子表格;演示文稿;数据库;电子邮件;办公;office;\nExec=open-office-studio %F\nStartupWMClass=open-office-studio\nIcon=open-office-studio\nTerminal=false\nCategories=Office;\nMimeType=application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/vnd.ms-word.document.macroEnabled.12;application/vnd.openxmlformats-officedocument.wordprocessingml.template;application/vnd.ms-word.template.macroEnabled.12;application/msword;application/msword-template;application/vnd.oasis.opendocument.text;application/vnd.oasis.opendocument.text-template;application/rtf;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;application/vnd.ms-excel.sheet.macroEnabled.12;application/vnd.openxmlformats-officedocument.spreadsheetml.template;application/vnd.ms-excel.template.macroEnabled.12;application/vnd.ms-excel.sheet.binary.macroEnabled.12;application/vnd.ms-excel;application/vnd.oasis.opendocument.spreadsheet;application/vnd.oasis.opendocument.spreadsheet-template;application/vnd.openxmlformats-officedocument.presentationml.presentation;application/vnd.ms-powerpoint.presentation.macroEnabled.12;application/vnd.openxmlformats-officedocument.presentationml.template;application/vnd.ms-powerpoint.template.macroEnabled.12;application/vnd.openxmlformats-officedocument.presentationml.slideshow;application/vnd.ms-powerpoint;application/vnd.oasis.opendocument.presentation;application/vnd.oasis.opendocument.presentation-template;application/vnd.ms-access;application/x-openaec-office-ifcx\n",
+    "package": "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-input/Open Office Studio_2026.48.2_amd64.deb",
+    "executionRun": "46411937372",
+    "harness": "4312204d14af5439c418372fca8b753f05e28bce"
+  },
+  "referenceSeal": {
+    "path": "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/references.sealed.json",
+    "sha256": "27a8e4f0aaaf7d94fa17e934c4e1201a177f8eb6861b0b6e78c40cedc96e2094",
+    "count": 9,
+    "identity": {
+      "referenceRoute": "ordinary-native-textarea",
+      "engineWordDeleteObserved": false,
+      "preflightAlreadyObserved": true,
+      "application": {
+        "commit": "fe4796f778524115e3769fcb88059b0588684d52",
+        "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+        "version": "2026.48.2"
+      },
+      "harness": "4312204d14af5439c418372fca8b753f05e28bce",
+      "executionRun": "46411937372",
+      "producer": {
+        "run": 46400351205,
+        "job": 141784911945,
+        "attempt": 1,
+        "artifactId": 15370461630,
+        "artifactZipSha256": "f17e39863bc9b619cb5bea0b3f4308f5f34bcfa409d72212d95ece4b69797c09",
+        "artifactBytes": 813030583,
+        "packageMember": "deb/Open Office Studio_2026.48.2_amd64.deb",
+        "packageSha256": "a09b7f91ef3d52924e15f38d82e93056c62791dc9c0e32f77c0e4b4996970a5a",
+        "canonicalReportSha256": "262867ff031f0c79da028fee6bb5130670c6b36b6f405f3699a31486472601a8",
+        "installedPayloadSha256": null,
+        "packageBytes": 384440812,
+        "reportArtifact": {
+          "id": 15370331722,
+          "bytes": 674,
+          "sha256": "e22ca40a312d7ddac821d0b447b54884b6e376f6f3dd4204b38284cf5814f6d7"
+        },
+        "reportMember": "pakketcontrole-Linux.json",
+        "centralDirectorySha256": "d4ecaa6872051313ace31419e00cd4c9c4638e2167e8fe89b6b452d03575cedc"
+      },
+      "payloadSha256": "80eedf13f9eec4dfc738e89557067e0c25bf57423d43a5bdbd8fbc73139df6b2",
+      "pid": 4780,
+      "node": "v22.23.5",
+      "webkit": "libwebkit2gtk-4.1-0:amd64\t2.50.4-0ubuntu0.22.04.1\nwebkit2gtk-driver\t2.50.4-0ubuntu0.22.04.1",
+      "fixtures": [
+        {
+          "kind": "writer",
+          "name": "word",
+          "sha256": "8a453b4be5de6bcb6197a1d1086e20ff179ec748f77d8b1df8013158e92b51f4"
+        },
+        {
+          "kind": "writer",
+          "name": "spaces",
+          "sha256": "ee9430abcf8757074e22617994dd01b7705b9dedbef0faf113392628c4b1908a"
+        },
+        {
+          "kind": "writer",
+          "name": "punctuation",
+          "sha256": "6e24d7bce347c131bdf516312d4876bd43c77baeb8072bf91517e46132cceac4"
+        },
+        {
+          "kind": "writer",
+          "name": "dutch",
+          "sha256": "90de67dd461cc5d02d10de3c16175cf682c1a9a0de1b06ff6f95ce1ca90d8d10"
+        },
+        {
+          "kind": "writer",
+          "name": "combining",
+          "sha256": "2c8446af71f5702e95db64c6b671aba973e985672544675bb9ed8c02a0146045"
+        },
+        {
+          "kind": "writer",
+          "name": "emoji",
+          "sha256": "71b2cc11a0e3b65c29a1982310b12cd8e8332cd7bfbb2eb193fa34d5de1b4354"
+        },
+        {
+          "kind": "writer",
+          "name": "middle",
+          "sha256": "8a453b4be5de6bcb6197a1d1086e20ff179ec748f77d8b1df8013158e92b51f4"
+        },
+        {
+          "kind": "writer",
+          "name": "start",
+          "sha256": "8a453b4be5de6bcb6197a1d1086e20ff179ec748f77d8b1df8013158e92b51f4"
+        },
+        {
+          "kind": "writer",
+          "name": "selection",
+          "sha256": "8a453b4be5de6bcb6197a1d1086e20ff179ec748f77d8b1df8013158e92b51f4"
+        },
+        {
+          "kind": "writer",
+          "name": "preflight",
+          "sha256": "8a453b4be5de6bcb6197a1d1086e20ff179ec748f77d8b1df8013158e92b51f4"
+        },
+        {
+          "kind": "writer",
+          "name": "history",
+          "sha256": "8a453b4be5de6bcb6197a1d1086e20ff179ec748f77d8b1df8013158e92b51f4"
+        },
+        {
+          "kind": "writer",
+          "name": "repeat",
+          "sha256": "41a10988d31b915da653a2ee11a0984302e1a61907a1cb07870f003b9497c6ad"
+        },
+        {
+          "kind": "writer",
+          "name": "rapid",
+          "sha256": "8a453b4be5de6bcb6197a1d1086e20ff179ec748f77d8b1df8013158e92b51f4"
+        },
+        {
+          "kind": "writer",
+          "name": "ordinary",
+          "sha256": "8a453b4be5de6bcb6197a1d1086e20ff179ec748f77d8b1df8013158e92b51f4"
+        },
+        {
+          "kind": "presentation",
+          "name": "word",
+          "sha256": "cbeb8a3d3708099d799c95fb9feb0fd53711bfd0b8fa11259a037373509ebf1b"
+        },
+        {
+          "kind": "presentation",
+          "name": "spaces",
+          "sha256": "6c20fe9409f51f033099599a5c4b98af30c52ea844403f6ec8ff5ba9849d0092"
+        },
+        {
+          "kind": "presentation",
+          "name": "punctuation",
+          "sha256": "fe342620fc13e2e3ec646234a80fbb4b68f6bfe9f28ea2a357759281168f241b"
+        },
+        {
+          "kind": "presentation",
+          "name": "dutch",
+          "sha256": "e656669655341b9df9399d05141e759c78046b039a3a83d8a031f1ca34ad0911"
+        },
+        {
+          "kind": "presentation",
+          "name": "combining",
+          "sha256": "5b3c2ef0223e8c55bbd325d7747ffb71b4d2b99aa168d2e95d34078abfb013f0"
+        },
+        {
+          "kind": "presentation",
+          "name": "emoji",
+          "sha256": "0d16b9cbb7834066e267b097abaee844a19416ae3253edd6cbafdf3b2797d3a2"
+        },
+        {
+          "kind": "presentation",
+          "name": "middle",
+          "sha256": "cbeb8a3d3708099d799c95fb9feb0fd53711bfd0b8fa11259a037373509ebf1b"
+        },
+        {
+          "kind": "presentation",
+          "name": "start",
+          "sha256": "cbeb8a3d3708099d799c95fb9feb0fd53711bfd0b8fa11259a037373509ebf1b"
+        },
+        {
+          "kind": "presentation",
+          "name": "selection",
+          "sha256": "cbeb8a3d3708099d799c95fb9feb0fd53711bfd0b8fa11259a037373509ebf1b"
+        },
+        {
+          "kind": "presentation",
+          "name": "preflight",
+          "sha256": "cbeb8a3d3708099d799c95fb9feb0fd53711bfd0b8fa11259a037373509ebf1b"
+        },
+        {
+          "kind": "presentation",
+          "name": "history",
+          "sha256": "cbeb8a3d3708099d799c95fb9feb0fd53711bfd0b8fa11259a037373509ebf1b"
+        },
+        {
+          "kind": "presentation",
+          "name": "repeat",
+          "sha256": "c07b8c8a59b5914077ee2667c5a528bff1f86769bc8e60f2f2c7671911dd37e1"
+        },
+        {
+          "kind": "presentation",
+          "name": "rapid",
+          "sha256": "cbeb8a3d3708099d799c95fb9feb0fd53711bfd0b8fa11259a037373509ebf1b"
+        },
+        {
+          "kind": "presentation",
+          "name": "ordinary",
+          "sha256": "cbeb8a3d3708099d799c95fb9feb0fd53711bfd0b8fa11259a037373509ebf1b"
+        },
+        {
+          "kind": "writer",
+          "name": "table",
+          "sha256": "97b6d90358f712ba9cf441cf2c331f3e8dcc1ce4716227044c7de8ba78e7275a"
+        }
+      ],
+      "source": "prior real ordinary native textarea; no editor/converter expectation"
+    },
+    "sealedAt": "2026-11-30T11:46:07.475Z"
+  },
+  "qualifiedReferences": [
+    {
+      "name": "word",
+      "sourceText": "Een mooi woord",
+      "navigation": [],
+      "before": {
+        "sendDisabled": true,
+        "focused": true,
+        "readOnly": false,
+        "disabled": false,
+        "start": 14,
+        "value": "Een mooi woord",
+        "requiredTitle": "",
+        "end": 14,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "after": {
+        "sendDisabled": true,
+        "focused": true,
+        "readOnly": false,
+        "disabled": false,
+        "start": 9,
+        "value": "Een mooi ",
+        "requiredTitle": "",
+        "end": 9,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "expected": "Een mooi "
+    },
+    {
+      "name": "spaces",
+      "sourceText": "Een mooi woord  ",
+      "navigation": [],
+      "before": {
+        "sendDisabled": true,
+        "focused": true,
+        "readOnly": false,
+        "disabled": false,
+        "start": 16,
+        "value": "Een mooi woord  ",
+        "requiredTitle": "",
+        "end": 16,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "after": {
+        "sendDisabled": true,
+        "focused": true,
+        "readOnly": false,
+        "disabled": false,
+        "start": 9,
+        "value": "Een mooi ",
+        "requiredTitle": "",
+        "end": 9,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "expected": "Een mooi "
+    },
+    {
+      "name": "punctuation",
+      "sourceText": "woord!!!",
+      "navigation": [],
+      "before": {
+        "sendDisabled": true,
+        "focused": true,
+        "readOnly": false,
+        "disabled": false,
+        "start": 8,
+        "value": "woord!!!",
+        "requiredTitle": "",
+        "end": 8,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "after": {
+        "sendDisabled": true,
+        "focused": true,
+        "readOnly": false,
+        "disabled": false,
+        "start": 0,
+        "value": "",
+        "requiredTitle": "",
+        "end": 0,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "expected": ""
+    },
+    {
+      "name": "dutch",
+      "sourceText": "één café",
+      "navigation": [],
+      "before": {
+        "sendDisabled": true,
+        "focused": true,
+        "readOnly": false,
+        "disabled": false,
+        "start": 8,
+        "value": "één café",
+        "requiredTitle": "",
+        "end": 8,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "after": {
+        "sendDisabled": true,
+        "focused": true,
+        "readOnly": false,
+        "disabled": false,
+        "start": 4,
+        "value": "één ",
+        "requiredTitle": "",
+        "end": 4,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "expected": "één "
+    },
+    {
+      "name": "combining",
+      "sourceText": "café",
+      "navigation": [],
+      "before": {
+        "sendDisabled": true,
+        "focused": true,
+        "readOnly": false,
+        "disabled": false,
+        "start": 5,
+        "value": "café",
+        "requiredTitle": "",
+        "end": 5,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "after": {
+        "sendDisabled": true,
+        "focused": true,
+        "readOnly": false,
+        "disabled": false,
+        "start": 0,
+        "value": "",
+        "requiredTitle": "",
+        "end": 0,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "expected": ""
+    },
+    {
+      "name": "emoji",
+      "sourceText": "Hoi 👩‍👩‍👧‍👦",
+      "navigation": [],
+      "before": {
+        "sendDisabled": true,
+        "focused": true,
+        "readOnly": false,
+        "disabled": false,
+        "start": 15,
+        "value": "Hoi 👩‍👩‍👧‍👦",
+        "requiredTitle": "",
+        "end": 15,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "after": {
+        "sendDisabled": true,
+        "focused": true,
+        "readOnly": false,
+        "disabled": false,
+        "start": 0,
+        "value": "",
+        "requiredTitle": "",
+        "end": 0,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "expected": ""
+    },
+    {
+      "name": "middle",
+      "sourceText": "Een mooi woord",
+      "navigation": [
+        "LEFT",
+        "LEFT"
+      ],
+      "before": {
+        "sendDisabled": true,
+        "focused": true,
+        "readOnly": false,
+        "disabled": false,
+        "start": 12,
+        "value": "Een mooi woord",
+        "requiredTitle": "",
+        "end": 12,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "after": {
+        "sendDisabled": true,
+        "focused": true,
+        "readOnly": false,
+        "disabled": false,
+        "start": 9,
+        "value": "Een mooi rd",
+        "requiredTitle": "",
+        "end": 9,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "expected": "Een mooi rd"
+    },
+    {
+      "name": "start",
+      "sourceText": "Een mooi woord",
+      "navigation": [
+        "HOME"
+      ],
+      "before": {
+        "sendDisabled": true,
+        "focused": true,
+        "readOnly": false,
+        "disabled": false,
+        "start": 0,
+        "value": "Een mooi woord",
+        "requiredTitle": "",
+        "end": 0,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "after": {
+        "sendDisabled": true,
+        "focused": true,
+        "readOnly": false,
+        "disabled": false,
+        "start": 0,
+        "value": "Een mooi woord",
+        "requiredTitle": "",
+        "end": 0,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "expected": "Een mooi woord"
+    },
+    {
+      "name": "selection",
+      "sourceText": "Een mooi woord",
+      "navigation": [
+        "SHIFT_LEFT",
+        "SHIFT_LEFT"
+      ],
+      "before": {
+        "sendDisabled": true,
+        "focused": true,
+        "readOnly": false,
+        "disabled": false,
+        "start": 12,
+        "value": "Een mooi woord",
+        "requiredTitle": "",
+        "end": 14,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "after": {
+        "sendDisabled": true,
+        "focused": true,
+        "readOnly": false,
+        "disabled": false,
+        "start": 12,
+        "value": "Een mooi woo",
+        "requiredTitle": "",
+        "end": 12,
+        "documentHasFocus": true,
+        "tag": "TEXTAREA"
+      },
+      "expected": "Een mooi woo"
+    }
+  ],
+  "writerNativeFocusTypeCtrlSSubset": [
+    {
+      "name": "writer-preflight-save.docx",
+      "actual": "Een mooi woord!",
+      "sha256": "dee53e12b2564ccfb4ffdfafbd75d1e384af6699a0dc6257fab9b4aaa31c3a57"
+    },
+    {
+      "name": "writer-feedback-document-isolation.docx",
+      "actual": "Een mooi woord!",
+      "sha256": "8ab7f2273e9a0f351d9f4d4009ff6c54fd8eb6e4a2d9c0f4d8801f607e20cf9b"
+    }
+  ],
+  "feedbackUI": {
+    "scope": "open/required title blank/disabled Send/Escape/reopen/Cancel",
+    "guardBefore": [
+      {
+        "unexpected": false,
+        "attempts": [],
+        "installed": true,
+        "guardSource": "function(input,init){\n let url;\n try{url=new URL(typeof input==='string'||input instanceof URL?String(input):input.url,location.href);}\n catch(error){state.unexpected=true;state.attempts.push({invalidUrl:true});return Promise.reject(error);}\n if(url.origin===origin){\n  state.unexpected=true;state.attempts.push({url:url.href,method:init?.method||input?.method||'GET',aborted:true});\n  return Promise.reject(new DOMException('QA abort: feedback origin never delegated','AbortError'));\n }\n return Reflect.apply(original,this,arguments);\n}",
+        "origin": "https://open-feedback-studio.pages.dev"
+      }
+    ],
+    "guardAfter": [
+      {
+        "unexpected": false,
+        "attempts": [],
+        "installed": true,
+        "guardSource": "function(input,init){\n let url;\n try{url=new URL(typeof input==='string'||input instanceof URL?String(input):input.url,location.href);}\n catch(error){state.unexpected=true;state.attempts.push({invalidUrl:true});return Promise.reject(error);}\n if(url.origin===origin){\n  state.unexpected=true;state.attempts.push({url:url.href,method:init?.method||input?.method||'GET',aborted:true});\n  return Promise.reject(new DOMException('QA abort: feedback origin never delegated','AbortError'));\n }\n return Reflect.apply(original,this,arguments);\n}",
+        "origin": "https://open-feedback-studio.pages.dev"
+      }
+    ],
+    "documentIsolation": true,
+    "backendOrTransportAcceptance": false,
+    "noSubmitAction": true
+  },
+  "closeAttempt": [
+    {
+      "closeControl": {
+        "disabled": false,
+        "label": "Close window",
+        "className": "office-vensterknop-sluiten",
+        "visible": true
+      },
+      "pid": 4780,
+      "explicitCloseRequest": true
+    }
+  ],
+  "rawLauncherReceipt": {
+    "command": [
+      "/usr/bin/open-office-studio",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/writer-working.docx"
+    ],
+    "launcherPid": 4778,
+    "started": 1796039149.6500409,
+    "forwardedSignals": [],
+    "state": "exited",
+    "pid": 4780,
+    "exitCode": 0,
+    "ended": 1796039168.475994,
+    "normalExit": true
+  },
+  "closeBoundary": "Actual explicit enabled titlebarClose and real wait0/noSignals observed, but strict W3C handshake failed before pipeline accepted lifecycle. No newPID/fullpreflight pass inferred. Root review required before any driver change.",
+  "error": "Error: {\"value\":{\"error\":\"unknown error\",\"message\":\"\",\"stacktrace\":\"\"}}\n    at request (file:///home/runner/work/open-office-studio/open-office-studio/scripts/qa-linux-candidate-482/native.mjs:58:87)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async closeNormally (file:///home/runner/work/open-office-studio/open-office-studio/scripts/qa-linux-candidate-482/native.mjs:119:6)\n    at async file:///home/runner/work/open-office-studio/open-office-studio/scripts/qa-linux-candidate-482/native.mjs:214:3",
+  "failureFocus": {
+    "unavailable": "Error: {\"value\":{\"error\":\"invalid session id\",\"message\":\"session deleted because of page crash or hang.\",\"stacktrace\":\"\"}}"
+  },
+  "optionalScreenshot": {
+    "purpose": "additional-failure-pixels",
+    "functionalAcceptance": false,
+    "visualAcceptance": false,
+    "startedAt": 1796039168484,
+    "status": "unavailable",
+    "reason": "AssertionError [ERR_ASSERTION]: Screenshot endpoint failure",
+    "timeoutMs": 750,
+    "finishedAt": 1796039168527
+  },
+  "cleanup": {
+    "ownedApplicationExited": true,
+    "driverExited": true,
+    "residualProfileProcesses": [],
+    "finishedAt": 1796039168702,
+    "insideReserve": true,
+    "ownedProfileDisposed": true
+  },
+  "notRun": [
+    "Writer product word-delete matrix",
+    "Presentation core",
+    "newPID/fullpreflight",
+    "#27",
+    "#380",
+    "#401"
+  ],
+  "visualAcceptance": false,
+  "allocation": "Consumed; no automatic retry; no product bug inferred"
+}
