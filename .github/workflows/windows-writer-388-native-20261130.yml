@@ -1,0 +1,49 @@
+name: Bounded Windows Writer 388 native acceptance
+on:
+  push:
+    branches: [codex/windows-writer-388-native-20261130]
+    paths:
+      - .github/windows-writer-388-native-20261130.json
+      - .github/workflows/windows-writer-388-native-20261130.yml
+      - scripts/windows-issue388-native-20261130.mjs
+      - scripts/windows-issue388-case-20261130.mjs
+      - scripts/windows-find-replace-case-20261124.mjs
+      - scripts/windows-388-zip-member-20261130.py
+      - scripts/runtime-webview2-388-20261130.ps1
+      - docs/tests/windows-writer-388-native-20261130/plan.json
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    if: contains(github.event.head_commit.message, '[writer-388-go]')
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Verify existing unsigned Desktop package and test only Writer 388
+        run: node scripts/windows-issue388-native-20261130.mjs .github/windows-writer-388-native-20261130.json .local/windows-388-native
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: writer-388-native-${{ github.sha }}
+          path: |
+            .local/windows-388-native/*.json
+            .local/windows-388-native/*.png
+            .local/windows-388-native/*.docx
+            .local/windows-388-native/*.log
+            .github/windows-writer-388-native-20261130.json
+          include-hidden-files: true
+          if-no-files-found: warn

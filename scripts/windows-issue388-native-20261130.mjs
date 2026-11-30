@@ -1,0 +1,213 @@
+/** Isolated Windows DEV acceptance for #388. No app build or public release claim. */
+import assert from 'node:assert/strict';
+import {spawn,execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {closeSync,createReadStream,openSync} from 'node:fs';
+import {access,mkdir,readFile,writeFile} from 'node:fs/promises';
+import {createServer} from 'node:net';
+import {dirname,join,resolve} from 'node:path';
+import {setTimeout as delay} from 'node:timers/promises';
+import {fileURLToPath} from 'node:url';
+import {chromium} from 'playwright';
+import {unzipSync,strFromU8} from 'fflate';
+import {DOMParser} from '@xmldom/xmldom';
+import {testIssue388} from './windows-issue388-case-20261130.mjs';
+assert.equal(process.platform,'win32');
+assert.equal(process.env.GITHUB_ACTIONS,'true');
+assert.equal(process.env.RUNNER_ENVIRONMENT,'github-hosted');
+const [manifestFile,outputDirectory]=process.argv.slice(2);assert(manifestFile&&outputDirectory);
+const identity=JSON.parse(await readFile(manifestFile,'utf8'));
+assert.equal(identity.executeNative,true);
+assert.equal(identity.focusedCase,'issue388-20261130');
+assert.equal(identity.applicationCommit,'55f303a170221ff518917cf0129149d9de842b42');
+assert.equal(identity.applicationTree,'229acc7e2df25daa42396ffc53ed12774b18b4b9');
+assert.equal(identity.version,'2026.48.2');
+assert.equal(identity.developmentBuild,true);assert.equal(identity.requireSigned,false);
+assert.equal(identity.expectedSignatureStatus,'NotSigned');
+assert.equal(identity.runId,46356709477);assert.equal(identity.producerRunAttempt,1);assert.equal(identity.producerJobId,141642403061);
+for(const key of ['archiveSha256','packageSha256','reportArchiveSha256','reportSha256'])assert.match(identity[key],/^[a-f0-9]{64}$/);
+for(const key of ['archiveBytes','artifactId','packageBytes','reportArtifactId','reportArchiveBytes'])assert(Number.isSafeInteger(identity[key])&&identity[key]>0);
+assert(identity.archiveBytes<500*1024*1024,'Only one Office Desktop ZIP, never a seven-product parent');
+assert(!identity.packageMember.includes('..')&&!identity.packageMember.includes('\\')&&identity.packageMember.endsWith('-setup.exe'));
+const out=resolve(outputDirectory);await mkdir(dirname(out),{recursive:true});await mkdir(out);
+const sha=b=>createHash('sha256').update(b).digest('hex');
+async function fileSha(path){const h=createHash('sha256');for await(const b of createReadStream(path))h.update(b);return h.digest('hex');}
+const api=(path,jq)=>JSON.parse(execFileSync('gh',['api',`repos/OpenAEC-Foundation/open-office-studio/${path}`,...(jq?['--jq',jq]:[])],{encoding:'utf8',windowsHide:true,maxBuffer:4*1024*1024}));
+const report={status:'running',identity,harnessCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8',windowsHide:true}).trim(),harnessSha256:sha(await readFile(new URL(import.meta.url))),checks:[],errors:[],cleanup:{},signatureObservations:[],platform:'Isolated github-hosted Windows / installed unsigned Desktop NSIS / actual WebView2 pointer and keyboard',limits:['Unsigned DEV build only; not signed release acceptance','Only #388, not broad Writer acceptance']};
+let app,browser,page,policy,installation;
+const processes=[];
+const env={...process.env,APPDATA:join(out,'profile/Roaming'),LOCALAPPDATA:join(out,'profile/Local')};
+for(const key of ['GH_TOKEN','GITHUB_TOKEN','OPENAEC_CONVERSIE_PROGRAMMA','OPENAEC_CONVERSIE_PROFIEL'])delete env[key];
+const documentPath=join(out,'unused-default.docx');
+function ps(script) {
+  return execFileSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", script], { encoding: "utf8", windowsHide: true, timeout: 30_000 }).trim();
+}
+function signature(label, path) {
+  const script = `$ErrorActionPreference='Stop';$s=Get-AuthenticodeSignature -LiteralPath '${path.replaceAll("'", "''")}';@{status=$s.Status.ToString();signerSubject=$s.SignerCertificate.Subject;signerThumbprint=$s.SignerCertificate.Thumbprint;timestampSubject=$s.TimeStamperCertificate.Subject;timestampThumbprint=$s.TimeStamperCertificate.Thumbprint}|ConvertTo-Json -Compress`;
+  const result = JSON.parse(execFileSync("pwsh", ["-NoProfile", "-NonInteractive", "-Command", script], { encoding: "utf8", windowsHide: true, timeout: 60_000 }));
+  assert.equal(result.status, 'NotSigned', `${label}: expected explicitly unsigned Desktop package`);
+  assert(!result.signerSubject && !result.timestampSubject);
+  report.signatureObservations.push({label,...result});
+}
+async function waitFor(check, label, timeout = 45_000) {
+  const end = Date.now() + timeout;
+  let last;
+  while (Date.now() < end) {
+    try { const value = await check(); if (value) return value; } catch (e) { last = String(e); }
+    await delay(200);
+  }
+  throw new Error(`${label}${last ? `: ${last}` : ""}`);
+}
+function isAlive(process_) {
+  if (!process_?.pid || process_.exitCode !== null) return false;
+  try { process.kill(process_.pid, 0); return true; } catch { return false; }
+}
+async function startApplication(exe, port, path = documentPath, tableBaseline = true) {
+  // A real visible native window is intentional on this disposable test host.
+  app = spawn(exe, [path], { env, cwd: dirname(exe), stdio: ["ignore", "pipe", "pipe"] });
+  const run = { pid: app.pid, executable: exe, stdout: "", stderr: "" };
+  processes.push({ process: app, record: run });
+  for (const type of ["stdout", "stderr"]) app[type].on("data", b => run[type] = (run[type] + b).slice(-32_000));
+  app.once("error", e => run.error = String(e));
+  app.once("exit", (code, signal) => run.exit = { code, signal });
+  await waitFor(async () => {
+    if (run.error || app.exitCode !== null) throw new Error(JSON.stringify(run));
+    try { browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`, { timeout: 1000 }); return true; } catch { return false; }
+  }, "Actual installed WebView2 must be accessible", 90_000);
+  page = await waitFor(() => browser.contexts().flatMap(c => c.pages()).find(p => /tauri|localhost/.test(p.url())), "Native page");
+  page.setDefaultTimeout(30_000);
+  page.on("pageerror", e => report.errors.push(String(e)));
+  await page.waitForFunction(() => typeof window.__TAURI_INTERNALS__?.invoke === "function");
+  assert.equal(await page.evaluate(() => Boolean(window.__writerApis || window.__writerWarmup)), false, "No compiled diagnostic editor bridge");
+  await page.waitForFunction(table => document.fonts.status === "loaded" && Boolean(document.querySelector(".canvas-page canvas")) && (!table || [...document.querySelectorAll('[role="table"]')].some(e => !e.closest("[hidden],[inert]") && e.getAttribute("aria-colcount") === "3")), tableBaseline);
+  await page.waitForFunction(() => { const b = document.querySelector(".office-snelknop:has(.lucide-save-all)"); return b && !b.disabled; });
+  run.appIdentifier = await page.evaluate(() => window.__TAURI_INTERNALS__.invoke("plugin:app|identifier"));
+  assert.equal(run.appIdentifier, "org.openaec.office-studio");
+  run.runtimeStatus = await page.evaluate(() => window.__TAURI_INTERNALS__.invoke("conversie_status"));
+  assert.equal(run.runtimeStatus.bron, "meegeleverd");
+  return app.pid;
+}
+async function closeApplication() {
+  let error;
+  try { await page.locator(".office-vensterknop-sluiten").click(); } catch (e) { error = e; }
+  await waitFor(() => !isAlive(app), "Normal native window close must fully exit");
+  await waitFor(() => app.exitCode !== null, "Native exit code");
+  assert.equal(app.exitCode, 0, "Normal native close exits successfully");
+  // WebView2 can disconnect before the click acknowledgement reaches CDP.
+  // Accept that transport outcome only after the owned app actually exits0.
+  if (error && !/closed|disconnected/i.test(String(error))) throw error;
+  await browser?.close().catch(() => {});
+  browser = undefined; page = undefined;
+}
+
+try {
+  assert.equal(ps("@(Get-Process -Name open-office-studio -ErrorAction SilentlyContinue).Count"),'0','No app may intercept the private test');
+  const run=api(`actions/runs/${identity.runId}/attempts/${identity.producerRunAttempt}`);
+  assert.equal(run.id,identity.runId);assert.equal(run.run_attempt,identity.producerRunAttempt);
+  assert.equal(run.head_sha,identity.applicationCommit);assert.equal(run.path,'.github/workflows/desktop.yml');
+  assert.equal(run.head_repository.full_name,'OpenAEC-Foundation/open-office-studio');
+  const job=api(`actions/runs/${identity.runId}/attempts/${identity.producerRunAttempt}/jobs?per_page=100`).jobs.find(j=>j.id===identity.producerJobId);
+  assert(job);assert.equal(job.name,'desktop (windows-latest)');
+  assert.equal(job.run_id,identity.runId);assert.equal(job.run_attempt,identity.producerRunAttempt);
+  assert.equal(job.head_sha,identity.applicationCommit);assert.equal(job.status,'completed');assert.equal(job.conclusion,'success');
+  const gates=['Windows-pakket bouwen','Windows-installer werkelijk uitpakken en controleren'].map(name=>{
+    const found=job.steps.filter(s=>s.name===name);assert.equal(found.length,1);
+    assert.equal(found[0].status,'completed');assert.equal(found[0].conclusion,'success');return found[0];
+  });
+  assert.equal(api(`git/commits/${identity.applicationCommit}`).tree.sha,identity.applicationTree);
+  const fix='83c99f94e46a00955d408e332d992f1ad233ac0d';
+  const ancestry=api(`compare/${fix}...${identity.applicationCommit}`,'{status,base:.base_commit.sha,mergeBase:.merge_base_commit.sha}');
+  assert.equal(ancestry.base,fix);assert.equal(ancestry.mergeBase,fix);assert.equal(ancestry.status,'ahead');
+  report.issue388FixAncestorVerified=fix;
+  function artifact(id,name,bytes,digest) {
+    const a=api(`actions/artifacts/${id}`);
+    assert.equal(a.id,id);assert.equal(a.name,name);assert.equal(a.expired,false);
+    assert.equal(a.workflow_run.id,identity.runId);assert.equal(a.workflow_run.head_sha,identity.applicationCommit);
+    assert.equal(a.workflow_run.repository_id,1427673882);assert.equal(a.size_in_bytes,bytes);assert.equal(a.digest,`sha256:${digest}`);
+    const created=Date.parse(a.created_at);
+    assert(Date.parse(job.started_at)<=created&&created<=Date.parse(job.completed_at));
+    assert(gates.every(g=>Date.parse(g.completed_at)<=created));return a;
+  }
+  const packageArtifact=artifact(identity.artifactId,'open-office-studio-Windows',identity.archiveBytes,identity.archiveSha256);
+  const reportArtifact=artifact(identity.reportArtifactId,'pakketcontrole-Windows',identity.reportArchiveBytes,identity.reportArchiveSha256);
+  const reportZip=execFileSync('gh',['api',`repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/${identity.reportArtifactId}/zip`],{windowsHide:true,maxBuffer:1024*1024});
+  assert.equal(reportZip.length,identity.reportArchiveBytes);assert.equal(sha(reportZip),identity.reportArchiveSha256);
+  const reports=unzipSync(reportZip);assert.deepEqual(Object.keys(reports),['pakketcontrole-Windows.json']);
+  const raw=reports['pakketcontrole-Windows.json'];assert.equal(sha(raw),identity.reportSha256);
+  const receipt=JSON.parse(strFromU8(raw));
+  assert.equal(receipt.platform,'windows');assert.equal(receipt.programma,'open-office-studio');assert.equal(receipt.versie,identity.version);
+  assert.equal(receipt.pakketten.length,1);const packageReceipt=receipt.pakketten[0];
+  assert.equal(packageReceipt.naam,identity.packageMember.split('/').at(-1));
+  assert.equal(packageReceipt.bytes,identity.packageBytes);assert.equal(packageReceipt.sha256,identity.packageSha256);
+  report.producerBinding={run:{id:run.id,head_sha:run.head_sha,path:run.path,run_attempt:run.run_attempt},job,packageArtifact,reportArtifact,receipt};
+  await writeFile(join(out,'canonical-package-report.json'),raw);
+  report.checks.push({name:'Exact source/tree/fix ancestry/selected successful Windows attempt/job/archive/report binding'});
+  const zip=join(out,'office-artifact.zip'),fd=openSync(zip,'wx');
+  try {execFileSync('gh',['api',`repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/${identity.artifactId}/zip`],{windowsHide:true,stdio:['ignore',fd,'pipe'],timeout:300000});} finally {closeSync(fd);}
+  assert.equal(Number(ps(`(Get-Item -LiteralPath '${zip.replaceAll("'","''")}').Length`)),identity.archiveBytes);
+  assert.equal(await fileSha(zip),identity.archiveSha256);
+  const installer=join(out,'installer-setup.exe');
+  execFileSync('python',['-B','scripts/windows-388-zip-member-20261130.py',zip,identity.packageMember,installer],{windowsHide:true,stdio:'inherit'});
+  assert.equal(Number(ps(`(Get-Item -LiteralPath '${installer.replaceAll("'","''")}').Length`)),identity.packageBytes);
+  assert.equal(await fileSha(installer),identity.packageSha256);
+  signature('unsigned Desktop installer',installer);
+  const payload=join(out,'payload');await mkdir(payload);
+  const sevenZip='C:\\Program Files\\7-Zip\\7z.exe';
+  const extraction=execFileSync(sevenZip,['e','-y','-r',`-o${payload}`,installer,'open-office-studio.exe'],{encoding:'utf8',windowsHide:true,timeout:180000});
+  await writeFile(join(out,'payload-extraction.log'),extraction);
+  const payloadExe=join(payload,'open-office-studio.exe'),payloadBytes=await readFile(payloadExe);
+  assert(payloadBytes.length>64&&payloadBytes.subarray(0,2).equals(Buffer.from('MZ')));
+  const pe=payloadBytes.readUInt32LE(0x3c);assert(pe>=64&&pe+26<=payloadBytes.length);
+  assert(payloadBytes.subarray(pe,pe+4).equals(Buffer.from('PE\0\0')));
+  assert.equal(payloadBytes.readUInt16LE(pe+4),0x8664);assert.equal(payloadBytes.readUInt16LE(pe+24),0x20b);
+  signature('unsigned independent NSIS payload',payloadExe);
+  report.payloadExecutableSha256=sha(payloadBytes);
+  await mkdir(env.APPDATA,{recursive:true});await mkdir(env.LOCALAPPDATA,{recursive:true});
+  installation=join(out,'installed');
+  execFileSync(installer,['/S',`/D=${installation}`],{env,windowsHide:true,timeout:600000,stdio:'inherit'});
+  const exe=join(installation,'open-office-studio.exe');await access(exe);await access(join(installation,'uninstall.exe'));
+  const installed=await readFile(exe);report.installedExecutableSha256=sha(installed);
+  assert.equal(installed.length,payloadBytes.length);assert.equal(report.installedExecutableSha256,report.payloadExecutableSha256);
+  signature('unsigned installed application',exe);signature('unsigned installed uninstaller',join(installation,'uninstall.exe'));
+  report.fileVersion=ps(`(Get-Item -LiteralPath '${exe.replaceAll("'","''")}').VersionInfo.ProductVersion`);
+  assert([identity.version,identity.version+'.0'].includes(report.fileVersion));
+  report.checks.push({name:'Full official Office ZIP and NSIS hashes; independently extracted x64 payload equals installed PE/version; explicit unsigned status'});
+  const server=createServer();await new Promise(done=>server.listen(0,'127.0.0.1',done));
+  const port=server.address().port;await new Promise(done=>server.close(done));
+  env.WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=`--remote-debugging-port=${port} --remote-debugging-address=127.0.0.1`;
+  env.WEBVIEW2_USER_DATA_FOLDER=join(out,'webview-profile');policy=join(out,'policy-state.json');
+  execFileSync('pwsh',['-NoProfile','-File','scripts/runtime-webview2-388-20261130.ps1','-Phase','Enable','-StateFile',policy,'-Port',String(port)],{env,windowsHide:true,stdio:'inherit'});
+  await testIssue388({out,exe,port,startApplication,closeApplication,getPage:()=>page,waitFor,report});
+  assert.deepEqual(report.errors,[]);assert.equal(processes.length,3);
+  for(const p of processes){assert.equal(p.record.exit.code,0);assert(!p.record.forcedCleanup);}
+  report.status='passed';
+} catch(error) {
+  report.status='failed';report.error=String(error.stack||error);process.exitCode=1;
+  if(page){
+    report.failureState=await page.evaluate(()=>({title:document.title,active:document.activeElement?.outerHTML.slice(0,700),dialogs:[...document.querySelectorAll('[role="dialog"]')].map(e=>e.textContent.slice(0,2000))})).catch(()=>null);
+    await page.screenshot({path:join(out,'failure.png')}).catch(()=>{});
+  }
+} finally {
+  await browser?.close().catch(()=>{});
+  for(const {process:proc,record} of processes){
+    if(isAlive(proc)){
+      const actual=ps(`(Get-CimInstance Win32_Process -Filter 'ProcessId=${proc.pid}').ExecutablePath`);
+      if(resolve(actual).toLowerCase()===resolve(record.executable).toLowerCase()){proc.kill();record.forcedCleanup=true;}
+    }
+    await waitFor(()=>!isAlive(proc),'Owned process cleanup',10000).catch(e=>{report.cleanup.error=String(e);process.exitCode=1;});
+  }
+  report.processes=processes.map(p=>p.record);report.cleanup.ownedAppsClosed=processes.every(p=>!isAlive(p.process));
+  if(policy){
+    try {execFileSync('pwsh',['-NoProfile','-File','scripts/runtime-webview2-388-20261130.ps1','-Phase','Restore','-StateFile',policy],{env,windowsHide:true,stdio:'inherit'});report.cleanup.policyRestored=true;}
+    catch(e){report.cleanup.policyError=String(e);process.exitCode=1;}
+  }
+  if(installation&&report.cleanup.ownedAppsClosed){
+    try {await access(join(installation,'uninstall.exe'));execFileSync(join(installation,'uninstall.exe'),['/S',`_?=${installation}`],{env,windowsHide:true,timeout:120000});report.cleanup.uninstallerExited=true;}
+    catch(e){report.cleanup.uninstallError=String(e);process.exitCode=1;}
+  }
+  if(!report.cleanup.ownedAppsClosed||process.exitCode)report.status='failed';
+  report.cleanup.localComputerUseOrRecordingStarted=false;
+  report.cleanup.limit='Uninstaller exit is recorded; no separate remaining-file inventory is claimed.';
+  await writeFile(join(out,'report.json'),JSON.stringify(report,null,2));
+  console.log(JSON.stringify({status:report.status,error:report.error,cleanup:report.cleanup}));
+}

@@ -22,6 +22,7 @@ export async function testIssue388(context) {
     planPath:'docs/tests/windows-writer-388-native-20261130/plan.json',
     runCases:async c=>{
       assert.equal(context.report.identity.focusedCase,'issue388-20261130');
+      assert.equal(context.report.issue388FixAncestorVerified,c.plan.requiredFixAncestor,'The selected build must contain the actual #388 fix');
       assert.notEqual(context.report.identity.applicationCommit,'b696ab86bd1c128729a079b68c0082e6df3d36a5','The known failing P5 package is not fixed-build acceptance');
       async function saved(expected,manualBreaks,tabs) {
         await c.page.waitForFunction(()=>document.activeElement?.matches('.paged-editor__yrs-input'));
