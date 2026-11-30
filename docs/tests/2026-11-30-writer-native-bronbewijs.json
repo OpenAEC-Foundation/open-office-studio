@@ -1,0 +1,1457 @@
+{
+  "datum": "2026-11-30",
+  "integratie_head": "91208f942ef5d8507764d47906d8299a0b240d4d",
+  "status": "Optionele native bronbewijsprobe functioneel en op twee eigen documenten getoetst; 45 offline bindingsbewijzen, geen paintadmissie/productpromotie.",
+  "basis": "Normale Linux-ELF/schema2 zonder journaalfeature, private e53dc-kern en eerdere niet overgenomen host-sync-uitstel-/rendererdiagnose.",
+  "native_build": {
+    "code": 0,
+    "seconden": 118.42756770504639,
+    "opdracht": [
+      "cargo",
+      "build",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "--release",
+      "--locked",
+      "--offline",
+      "--features",
+      "tauri/custom-protocol"
+    ],
+    "programma_sha256": "9d5b3910ef274d00beb85b0b0a9279f3d2533653c152c9315a98bf2300c40fe6",
+    "journaalfeature": false,
+    "alleen_prive_kandidaat": true
+  },
+  "bundel": {
+    "bestanden": 529,
+    "verschil": [
+      {
+        "bestand": "assets/chunk-Q7OC7M5Q-hSWNb2B7.js",
+        "voor": "90062c6e24c3f44844b5c0b5078018c59afdd34b6c241d75ced272b496ed1dbe",
+        "na": "ca9146edb0d0b0f53060a2c905a529090565ac6561a42ebe7384f5e66abfc66f"
+      }
+    ],
+    "overige_528_bytes_exact": true,
+    "kern_sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01",
+    "geen_extra_rpc_of_layout": true
+  },
+  "helper_tests": {
+    "geslaagd": true,
+    "geen_capture_zonder_vlag": true,
+    "sha_exact": true,
+    "veranderde_bron_gedetecteerd": true,
+    "capturefout_bewaard": true,
+    "retentie_max": 256
+  },
+  "proeven": {
+    "native-probe-een": {
+      "geslaagd": true,
+      "schema": 2,
+      "autocorrectie": false,
+      "programma_sha256": "9d5b3910ef274d00beb85b0b0a9279f3d2533653c152c9315a98bf2300c40fe6",
+      "kern_runtime": {
+        "url": "tauri://localhost/assets/docx_edit_bg-CeLmWuKk.wasm",
+        "bytes": 24666017,
+        "sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01"
+      },
+      "hostcaptures": 75,
+      "max_host_lees_ms": 58,
+      "proofs": [
+        {
+          "werker": 1,
+          "id": 16,
+          "type": "sync",
+          "antwoordtijd": 23790,
+          "hostversie": "a6ce0e01dfb104de-4",
+          "workerversie": "7b1eba518830c8be-7",
+          "bronrecords": [
+            3
+          ],
+          "frameEpoch": 7,
+          "layoutEpoch": 3,
+          "docEpoch": 6,
+          "layoutRevision": 2,
+          "staatSha": "6b8124f09a25516d133361b3eda668b66c389850595a1a0961c670e4e17d55d2",
+          "vectorSha": "a0b05b98a6caf00b08fa1acf29a35d452a569863d640cbb1856de25b93bce36e",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "sync",
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "fontsRevision": 8,
+            "layoutRevision": 2,
+            "partial": null,
+            "extras": ""
+          }
+        },
+        {
+          "werker": 1,
+          "id": 21,
+          "type": "buildFrame",
+          "antwoordtijd": 24180,
+          "hostversie": "a6ce0e01dfb104de-7",
+          "workerversie": "7b1eba518830c8be-10",
+          "bronrecords": [
+            6
+          ],
+          "frameEpoch": 8,
+          "layoutEpoch": 3,
+          "docEpoch": 9,
+          "layoutRevision": 2,
+          "staatSha": "95dc86c4c4af2c14cb05e89c4e6738c6c36de23648ec78b96a20b1aa6704cf73",
+          "vectorSha": "4a856c0441ea4df6d44879d592ebdac4ea6aa10d99d63c2a376eaf7063255eeb",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "buildFrame",
+            "layoutInput": null,
+            "fontsRevision": null,
+            "layoutRevision": null,
+            "partial": null,
+            "extras": "{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]}}"
+          }
+        },
+        {
+          "werker": 1,
+          "id": 28,
+          "type": "sync",
+          "antwoordtijd": 24713,
+          "hostversie": "a6ce0e01dfb104de-10",
+          "workerversie": "563bfbb261899f08-13",
+          "bronrecords": [
+            9
+          ],
+          "frameEpoch": 9,
+          "layoutEpoch": 4,
+          "docEpoch": 12,
+          "layoutRevision": 3,
+          "staatSha": "f4e7b74b71cf882735d859dddfef351394a3f97d94a755d6a0c04f68e8ac9eca",
+          "vectorSha": "343980816668d0b828239f0f9cc0a5ddd86fc8f8a7e4c2a40ced3f5ad4c22225",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "sync",
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "fontsRevision": 8,
+            "layoutRevision": 3,
+            "partial": null,
+            "extras": ""
+          }
+        },
+        {
+          "werker": 1,
+          "id": 32,
+          "type": "buildFrame",
+          "antwoordtijd": 25085,
+          "hostversie": "a6ce0e01dfb104de-12",
+          "workerversie": "563bfbb261899f08-15",
+          "bronrecords": [
+            11
+          ],
+          "frameEpoch": 10,
+          "layoutEpoch": 4,
+          "docEpoch": 14,
+          "layoutRevision": 3,
+          "staatSha": "0244275ce3501fb68304bfc526418f9e2c501f36e3d7efe9da4b5f5d37d3a942",
+          "vectorSha": "cbb072cc5608549eb532c7a9287198072603bb098bf2c5baa9d185b7f4d62785",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "buildFrame",
+            "layoutInput": null,
+            "fontsRevision": null,
+            "layoutRevision": null,
+            "partial": null,
+            "extras": "{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]}}"
+          }
+        },
+        {
+          "werker": 1,
+          "id": 39,
+          "type": "sync",
+          "antwoordtijd": 25632,
+          "hostversie": "a6ce0e01dfb104de-15",
+          "workerversie": "def642986a558b8a-18",
+          "bronrecords": [
+            14
+          ],
+          "frameEpoch": 11,
+          "layoutEpoch": 5,
+          "docEpoch": 17,
+          "layoutRevision": 4,
+          "staatSha": "7627f93cc507148551ccbfc0a933b7e9824b9071b525582e52c791c9e984f0ee",
+          "vectorSha": "0f1bea9b670d3d7e88def45ee46218177ea2d6378a32e5c497e28fc0d1f67522",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "sync",
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "fontsRevision": 8,
+            "layoutRevision": 4,
+            "partial": null,
+            "extras": ""
+          }
+        },
+        {
+          "werker": 1,
+          "id": 44,
+          "type": "buildFrame",
+          "antwoordtijd": 25921,
+          "hostversie": "a6ce0e01dfb104de-18",
+          "workerversie": "def642986a558b8a-21",
+          "bronrecords": [
+            17
+          ],
+          "frameEpoch": 12,
+          "layoutEpoch": 5,
+          "docEpoch": 20,
+          "layoutRevision": 4,
+          "staatSha": "8a7c970cbb8a655331befc9879c965d374d838303c52e4eff4d976b508be7d87",
+          "vectorSha": "74d38520a1a0a781276c3138c4e0635f43d4d39b1573c5e2b396a16e52600ef6",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "buildFrame",
+            "layoutInput": null,
+            "fontsRevision": null,
+            "layoutRevision": null,
+            "partial": null,
+            "extras": "{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]}}"
+          }
+        },
+        {
+          "werker": 1,
+          "id": 51,
+          "type": "sync",
+          "antwoordtijd": 26393,
+          "hostversie": "a6ce0e01dfb104de-21",
+          "workerversie": "080e5267b612f02c-24",
+          "bronrecords": [
+            20
+          ],
+          "frameEpoch": 13,
+          "layoutEpoch": 6,
+          "docEpoch": 23,
+          "layoutRevision": 5,
+          "staatSha": "969036008638f40a213cd6a2d3b3cb6fe20c154941096edbe4ad571ff4d3d819",
+          "vectorSha": "3ded3d7ba75b71bd716f5f0c74a220233acbe99b22c590e6ffa3ba19a9821b8a",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "sync",
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "fontsRevision": 8,
+            "layoutRevision": 5,
+            "partial": null,
+            "extras": ""
+          }
+        },
+        {
+          "werker": 1,
+          "id": 55,
+          "type": "buildFrame",
+          "antwoordtijd": 26694,
+          "hostversie": "a6ce0e01dfb104de-23",
+          "workerversie": "080e5267b612f02c-26",
+          "bronrecords": [
+            22
+          ],
+          "frameEpoch": 14,
+          "layoutEpoch": 6,
+          "docEpoch": 25,
+          "layoutRevision": 5,
+          "staatSha": "3ebd2f5de6bdeecd094ce0492f2b2ca4a8ce35df3a22a83bb2c48de79989c1d7",
+          "vectorSha": "dd7c10a060d8e685f03a951ee0f807dec2e243b9d6f4ce27d37daf71cdf0f0cb",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "buildFrame",
+            "layoutInput": null,
+            "fontsRevision": null,
+            "layoutRevision": null,
+            "partial": null,
+            "extras": "{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]}}"
+          }
+        },
+        {
+          "werker": 1,
+          "id": 62,
+          "type": "sync",
+          "antwoordtijd": 27146,
+          "hostversie": "a6ce0e01dfb104de-26",
+          "workerversie": "a84846c936fc9bdf-29",
+          "bronrecords": [
+            25
+          ],
+          "frameEpoch": 15,
+          "layoutEpoch": 7,
+          "docEpoch": 28,
+          "layoutRevision": 6,
+          "staatSha": "5b38b301c65a0e8b029deec12711b5a2000caf02d27ce710427d98ad18efcfcb",
+          "vectorSha": "51fdff7955a75aeae4a178f5930c3c7dc15dfd42a503e489ea1a3d19e26f9169",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "sync",
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "fontsRevision": 8,
+            "layoutRevision": 6,
+            "partial": null,
+            "extras": ""
+          }
+        },
+        {
+          "werker": 1,
+          "id": 67,
+          "type": "buildFrame",
+          "antwoordtijd": 27424,
+          "hostversie": "a6ce0e01dfb104de-29",
+          "workerversie": "a84846c936fc9bdf-32",
+          "bronrecords": [
+            28
+          ],
+          "frameEpoch": 16,
+          "layoutEpoch": 7,
+          "docEpoch": 31,
+          "layoutRevision": 6,
+          "staatSha": "cb7cdc6fe1a013ecf4be13111267316bb3a01d493b113c2e6c60382ea7e5df94",
+          "vectorSha": "c577fee59627e7295887fd449c25f67243f43db638e1326631a385b04f68b0f4",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "buildFrame",
+            "layoutInput": null,
+            "fontsRevision": null,
+            "layoutRevision": null,
+            "partial": null,
+            "extras": "{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]}}"
+          }
+        },
+        {
+          "werker": 1,
+          "id": 73,
+          "type": "sync",
+          "antwoordtijd": 27830.000000000004,
+          "hostversie": "a6ce0e01dfb104de-31",
+          "workerversie": "199228e763fa697b-34",
+          "bronrecords": [
+            30
+          ],
+          "frameEpoch": 17,
+          "layoutEpoch": 8,
+          "docEpoch": 33,
+          "layoutRevision": 7,
+          "staatSha": "3a599a81bbc7818c3f2755ef26b21a73c6f012f6f07fe702088b4735b5cd9dc2",
+          "vectorSha": "c8cb7bb14464c1562f9524797467db875d9da49248338de4e27f4bf6eff1a3e3",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "sync",
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "fontsRevision": 8,
+            "layoutRevision": 7,
+            "partial": null,
+            "extras": ""
+          }
+        },
+        {
+          "werker": 1,
+          "id": 77,
+          "type": "buildFrame",
+          "antwoordtijd": 28140,
+          "hostversie": "a6ce0e01dfb104de-33",
+          "workerversie": "199228e763fa697b-36",
+          "bronrecords": [
+            32
+          ],
+          "frameEpoch": 18,
+          "layoutEpoch": 8,
+          "docEpoch": 35,
+          "layoutRevision": 7,
+          "staatSha": "2090a08dc198f70042eda29fb59a8cd9d9eacd4c954351bbfdd3e105612c1018",
+          "vectorSha": "33254bf48497ecf66e5c9314cca9ec054500533e3742037811fab3d7df0b1731",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "buildFrame",
+            "layoutInput": null,
+            "fontsRevision": null,
+            "layoutRevision": null,
+            "partial": null,
+            "extras": "{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]}}"
+          }
+        },
+        {
+          "werker": 1,
+          "id": 84,
+          "type": "sync",
+          "antwoordtijd": 28551.000000000004,
+          "hostversie": "a6ce0e01dfb104de-36",
+          "workerversie": "a003d1793c7bd714-39",
+          "bronrecords": [
+            35
+          ],
+          "frameEpoch": 19,
+          "layoutEpoch": 9,
+          "docEpoch": 38,
+          "layoutRevision": 8,
+          "staatSha": "e9306ffeb2e695b25718d7f27ece1edaaf4c41e7188832bce0f3d27a23988bea",
+          "vectorSha": "e4961325b02b753a6956ae10cdf2e08bc117dcb29583fe50c6626072c00c165f",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "sync",
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "fontsRevision": 8,
+            "layoutRevision": 8,
+            "partial": null,
+            "extras": ""
+          }
+        },
+        {
+          "werker": 1,
+          "id": 88,
+          "type": "buildFrame",
+          "antwoordtijd": 28826,
+          "hostversie": "a6ce0e01dfb104de-39",
+          "workerversie": "a003d1793c7bd714-42",
+          "bronrecords": [
+            38
+          ],
+          "frameEpoch": 20,
+          "layoutEpoch": 9,
+          "docEpoch": 41,
+          "layoutRevision": 8,
+          "staatSha": "8279b288e774fcf78b739b202422e2ea5b3e7270a5c9f91bb7e42356e9f619fb",
+          "vectorSha": "5b30ac477046fa0da771b2ff642947ce2bc4b7680e999aaf9558fc9085f99147",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "buildFrame",
+            "layoutInput": null,
+            "fontsRevision": null,
+            "layoutRevision": null,
+            "partial": null,
+            "extras": "{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]}}"
+          }
+        },
+        {
+          "werker": 1,
+          "id": 96,
+          "type": "sync",
+          "antwoordtijd": 29418,
+          "hostversie": "a6ce0e01dfb104de-42",
+          "workerversie": "ed4acf87f03b31b8-45",
+          "bronrecords": [
+            41
+          ],
+          "frameEpoch": 21,
+          "layoutEpoch": 10,
+          "docEpoch": 44,
+          "layoutRevision": 9,
+          "staatSha": "b6791274003a4cfdeaade9b2263ee00eb6e68c057dfeab7126540f27ee746c72",
+          "vectorSha": "2a9b1a8523e0087a70f085b39c801a788985a5ea532441703221f1a46d158d95",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "sync",
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "fontsRevision": 8,
+            "layoutRevision": 9,
+            "partial": null,
+            "extras": ""
+          }
+        },
+        {
+          "werker": 1,
+          "id": 101,
+          "type": "buildFrame",
+          "antwoordtijd": 29705.000000000004,
+          "hostversie": "a6ce0e01dfb104de-45",
+          "workerversie": "ed4acf87f03b31b8-48",
+          "bronrecords": [
+            44
+          ],
+          "frameEpoch": 22,
+          "layoutEpoch": 10,
+          "docEpoch": 47,
+          "layoutRevision": 9,
+          "staatSha": "9cbf80b2df442b6bddc37030ddb472c6dd9509871bf68e7f16b454b3bc9cdb3b",
+          "vectorSha": "7c8dbd9150d370162ff04fa2b3b2ec17bdacc0889c92887fbede8c53ac09c67b",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "buildFrame",
+            "layoutInput": null,
+            "fontsRevision": null,
+            "layoutRevision": null,
+            "partial": null,
+            "extras": "{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]}}"
+          }
+        },
+        {
+          "werker": 1,
+          "id": 108,
+          "type": "sync",
+          "antwoordtijd": 30187,
+          "hostversie": "a6ce0e01dfb104de-48",
+          "workerversie": "bb1a712ddabc2135-51",
+          "bronrecords": [
+            47
+          ],
+          "frameEpoch": 23,
+          "layoutEpoch": 11,
+          "docEpoch": 50,
+          "layoutRevision": 10,
+          "staatSha": "4acc932503c4e5391b24732bfa6e3ec8effa250d3f25148a7af51a0aea202e56",
+          "vectorSha": "bcd9a6f6389c8ca98f00c776fbd20b3600a1d39dbb96b71f6d78925928fb6e45",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "sync",
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "fontsRevision": 8,
+            "layoutRevision": 10,
+            "partial": null,
+            "extras": ""
+          }
+        },
+        {
+          "werker": 1,
+          "id": 112,
+          "type": "buildFrame",
+          "antwoordtijd": 30485,
+          "hostversie": "a6ce0e01dfb104de-50",
+          "workerversie": "bb1a712ddabc2135-53",
+          "bronrecords": [
+            49
+          ],
+          "frameEpoch": 24,
+          "layoutEpoch": 11,
+          "docEpoch": 52,
+          "layoutRevision": 10,
+          "staatSha": "7cc109a503d2bf74a5a78918709ad545e06b28087a79e57b86d0b4ed13de510b",
+          "vectorSha": "e1a500bafa7bd063df0d91c16cc45bae2fc758ecc3c48c6c7677477735f02c43",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "buildFrame",
+            "layoutInput": null,
+            "fontsRevision": null,
+            "layoutRevision": null,
+            "partial": null,
+            "extras": "{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]}}"
+          }
+        },
+        {
+          "werker": 1,
+          "id": 119,
+          "type": "sync",
+          "antwoordtijd": 31062,
+          "hostversie": "a6ce0e01dfb104de-53",
+          "workerversie": "5534c99dcd8852e4-56",
+          "bronrecords": [
+            52
+          ],
+          "frameEpoch": 25,
+          "layoutEpoch": 12,
+          "docEpoch": 55,
+          "layoutRevision": 11,
+          "staatSha": "0ff02e12eaf8dc079080375050ca7756acaade800560bf2b21494631d7cd2224",
+          "vectorSha": "5577a8a5614d2b353a92821b87fb2e1b30a7946921974a80c627f25f279aaed6",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "sync",
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "fontsRevision": 8,
+            "layoutRevision": 11,
+            "partial": null,
+            "extras": ""
+          }
+        },
+        {
+          "werker": 1,
+          "id": 122,
+          "type": "buildFrame",
+          "antwoordtijd": 31342.000000000004,
+          "hostversie": "a6ce0e01dfb104de-55",
+          "workerversie": "5534c99dcd8852e4-58",
+          "bronrecords": [
+            54
+          ],
+          "frameEpoch": 26,
+          "layoutEpoch": 12,
+          "docEpoch": 57,
+          "layoutRevision": 11,
+          "staatSha": "c51609480d23b48921eef72cf5892e3a71ccaac6e7e9b2d17156672c3692d1a2",
+          "vectorSha": "2739ecd83e8f8ff2167e0c42afb20dc58ce183184a5deeee0cad8e653250aa08",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "buildFrame",
+            "layoutInput": null,
+            "fontsRevision": null,
+            "layoutRevision": null,
+            "partial": null,
+            "extras": "{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]}}"
+          }
+        },
+        {
+          "werker": 1,
+          "id": 167,
+          "type": "sync",
+          "antwoordtijd": 35237,
+          "hostversie": "a6ce0e01dfb104de-76",
+          "workerversie": "fe9b0dc17347582c-79",
+          "bronrecords": [
+            75
+          ],
+          "frameEpoch": 27,
+          "layoutEpoch": 13,
+          "docEpoch": 78,
+          "layoutRevision": 12,
+          "staatSha": "db7c1952973545e20c005321bda645bb9fcd8a28c61be414aa5741e249596b01",
+          "vectorSha": "b9da21726bfa3e6feff5465872d357f9c9c0731d42e55647dd04273f5ac3139b",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "sync",
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "fontsRevision": 8,
+            "layoutRevision": 12,
+            "partial": null,
+            "extras": ""
+          }
+        },
+        {
+          "werker": 1,
+          "id": 168,
+          "type": "buildPages",
+          "antwoordtijd": 35888,
+          "hostversie": "a6ce0e01dfb104de-76",
+          "workerversie": "fe9b0dc17347582c-79",
+          "bronrecords": [
+            75
+          ],
+          "frameEpoch": 28,
+          "layoutEpoch": 13,
+          "docEpoch": 78,
+          "layoutRevision": 12,
+          "staatSha": "db7c1952973545e20c005321bda645bb9fcd8a28c61be414aa5741e249596b01",
+          "vectorSha": "b9da21726bfa3e6feff5465872d357f9c9c0731d42e55647dd04273f5ac3139b",
+          "gelijk_aan_post": false,
+          "gevraagde_omgeving": {
+            "type": "buildPages",
+            "layoutInput": null,
+            "fontsRevision": null,
+            "layoutRevision": null,
+            "partial": null,
+            "extras": null
+          }
+        }
+      ],
+      "aantal_proofs": 22,
+      "types": {
+        "sync": 11,
+        "buildFrame": 10,
+        "buildPages": 1
+      },
+      "gelijke_host_worker_versietekst": 0,
+      "zelfde_als_postversie": 21,
+      "frame_observatie": {
+        "aantal": 88,
+        "pending": 75,
+        "unieke_teksten": 2,
+        "wisselingen": [
+          {
+            "tijd": 22606,
+            "pending": false,
+            "frame_chars": 8616
+          },
+          {
+            "tijd": 35686,
+            "pending": false,
+            "frame_chars": 6902
+          }
+        ],
+        "wijzigingen_voor_laatste_keyup": 0
+      },
+      "lange_invoer": {
+        "tekens": 1110,
+        "interval_ms": 2,
+        "laatste_keyup_ms": 33985,
+        "begin_tot_bron_ms": 11726,
+        "laatste_keyup_tot_bron_ms": 342,
+        "laatste_keyup_tot_frame_ms": 1744,
+        "begin_tot_frame_ms": 13128,
+        "paginas": 65,
+        "laatste_frame_tekst": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+        "wall_begin_tot_frame_ms": 13150,
+        "wall_verzonden_tot_frame_ms": 11218,
+        "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+      },
+      "stappen": [
+        "Lange fysieke tekstinvoer zonder antwoordvertraging, renderframe en bronexacte Undo/Redo-groepen",
+        "Fysiek typen, Shift-selectie, vervangen en Save vóór tekstantwoord; DOCX onafhankelijk exact teruggelezen",
+        "Niet opslaan zonder tekstantwoord; nieuw document en laat antwoord behouden bron en invoer"
+      ],
+      "fouten": {
+        "gui": [],
+        "engine": [],
+        "console": []
+      },
+      "vergelijking_post": {
+        "gemeten": 21,
+        "gelijk": 21,
+        "zonder_hostpostversie": 1
+      }
+    },
+    "native-probe-twee": {
+      "geslaagd": true,
+      "schema": 2,
+      "autocorrectie": false,
+      "programma_sha256": "9d5b3910ef274d00beb85b0b0a9279f3d2533653c152c9315a98bf2300c40fe6",
+      "kern_runtime": {
+        "url": "tauri://localhost/assets/docx_edit_bg-CeLmWuKk.wasm",
+        "bytes": 24666017,
+        "sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01"
+      },
+      "hostcaptures": 85,
+      "max_host_lees_ms": 95,
+      "proofs": [
+        {
+          "werker": 1,
+          "id": 16,
+          "type": "sync",
+          "antwoordtijd": 29197,
+          "hostversie": "4b6ce9d294b87ff6-4",
+          "workerversie": "a1a6cb3ee3ce094a-7",
+          "bronrecords": [
+            3
+          ],
+          "frameEpoch": 7,
+          "layoutEpoch": 3,
+          "docEpoch": 6,
+          "layoutRevision": 2,
+          "staatSha": "d341ba1b82d1a085bff3c1dbc769387723130a8da617d3501e1e420dbd1fc938",
+          "vectorSha": "90231733cb29781b89448bd2df43a59ae0c3f5a6298bb779c58934c6e791714a",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "sync",
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "fontsRevision": 8,
+            "layoutRevision": 2,
+            "partial": null,
+            "extras": ""
+          }
+        },
+        {
+          "werker": 1,
+          "id": 21,
+          "type": "buildFrame",
+          "antwoordtijd": 30057.000000000004,
+          "hostversie": "4b6ce9d294b87ff6-7",
+          "workerversie": "a1a6cb3ee3ce094a-10",
+          "bronrecords": [
+            6
+          ],
+          "frameEpoch": 8,
+          "layoutEpoch": 3,
+          "docEpoch": 9,
+          "layoutRevision": 2,
+          "staatSha": "55ec79dc910bde91014b9bfc214505ad084cd85e52fd880b3552b7ab163f8e8d",
+          "vectorSha": "b8023a9ec22308c567640ce6f35db9744a96cc84cc82fd623016652e9a579c7d",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "buildFrame",
+            "layoutInput": null,
+            "fontsRevision": null,
+            "layoutRevision": null,
+            "partial": null,
+            "extras": "{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]}}"
+          }
+        },
+        {
+          "werker": 1,
+          "id": 28,
+          "type": "sync",
+          "antwoordtijd": 30748,
+          "hostversie": "4b6ce9d294b87ff6-10",
+          "workerversie": "ed9e87363268b3d6-13",
+          "bronrecords": [
+            9
+          ],
+          "frameEpoch": 9,
+          "layoutEpoch": 4,
+          "docEpoch": 12,
+          "layoutRevision": 3,
+          "staatSha": "ca3a0945d1d31d21c638339e303f269dcaf4291ade4d3cbb47124880f1d205d2",
+          "vectorSha": "8be5f84eefcd120480185e475e7a02842c74a12aa831f585e94d8397fcdf56d4",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "sync",
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "fontsRevision": 8,
+            "layoutRevision": 3,
+            "partial": null,
+            "extras": ""
+          }
+        },
+        {
+          "werker": 1,
+          "id": 33,
+          "type": "buildFrame",
+          "antwoordtijd": 31212,
+          "hostversie": "4b6ce9d294b87ff6-13",
+          "workerversie": "ed9e87363268b3d6-16",
+          "bronrecords": [
+            12
+          ],
+          "frameEpoch": 10,
+          "layoutEpoch": 4,
+          "docEpoch": 15,
+          "layoutRevision": 3,
+          "staatSha": "bd1275bbef4381333e3ab475995e3b2cf7ffc348639fbc1c746b1846fddccc29",
+          "vectorSha": "ae58015d6eaad64a2e104447eab21b5c19bffcf256b6aad1b7f27790b88b74e8",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "buildFrame",
+            "layoutInput": null,
+            "fontsRevision": null,
+            "layoutRevision": null,
+            "partial": null,
+            "extras": "{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]}}"
+          }
+        },
+        {
+          "werker": 1,
+          "id": 40,
+          "type": "sync",
+          "antwoordtijd": 32131,
+          "hostversie": "4b6ce9d294b87ff6-16",
+          "workerversie": "8f539cda443c8e71-19",
+          "bronrecords": [
+            15
+          ],
+          "frameEpoch": 11,
+          "layoutEpoch": 5,
+          "docEpoch": 18,
+          "layoutRevision": 4,
+          "staatSha": "f5266d9647e29d9e5cd5cecd505b62a5c3cca49c7815dc74559d6b5402ac9a44",
+          "vectorSha": "200a4bd2882cd24dc5b5b20fbd0852b684d7d04a0fb79b4c271026c4ae17ad03",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "sync",
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "fontsRevision": 8,
+            "layoutRevision": 4,
+            "partial": null,
+            "extras": ""
+          }
+        },
+        {
+          "werker": 1,
+          "id": 46,
+          "type": "buildFrame",
+          "antwoordtijd": 36242,
+          "hostversie": "4b6ce9d294b87ff6-19",
+          "workerversie": "8f539cda443c8e71-22",
+          "bronrecords": [
+            18
+          ],
+          "frameEpoch": 12,
+          "layoutEpoch": 5,
+          "docEpoch": 21,
+          "layoutRevision": 4,
+          "staatSha": "31573c77e4b8a382e8b18b379c6498d7e3f312084c118aa310fcffc126691897",
+          "vectorSha": "a421d905bd26ce6e952cd3def8ddc1aa68dd7d695a05294c60a71ee47fcffac3",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "buildFrame",
+            "layoutInput": null,
+            "fontsRevision": null,
+            "layoutRevision": null,
+            "partial": null,
+            "extras": "{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]}}"
+          }
+        },
+        {
+          "werker": 1,
+          "id": 110,
+          "type": "sync",
+          "antwoordtijd": 39273,
+          "hostversie": "4b6ce9d294b87ff6-50",
+          "workerversie": "d442e9d82684a36a-53",
+          "bronrecords": [
+            49
+          ],
+          "frameEpoch": 13,
+          "layoutEpoch": 6,
+          "docEpoch": 52,
+          "layoutRevision": 5,
+          "staatSha": "3ed02c01e12ed74b2d32b16d51125072b6cb5eb7b58483b68ad64c217de0b0a6",
+          "vectorSha": "eb60701272fc8ade22bd964bfb8dd51d87d71d7fb76da0c957a45922a86737da",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "sync",
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "fontsRevision": 8,
+            "layoutRevision": 5,
+            "partial": null,
+            "extras": ""
+          }
+        },
+        {
+          "werker": 1,
+          "id": 115,
+          "type": "buildFrame",
+          "antwoordtijd": 39804,
+          "hostversie": "4b6ce9d294b87ff6-53",
+          "workerversie": "d442e9d82684a36a-56",
+          "bronrecords": [
+            52
+          ],
+          "frameEpoch": 14,
+          "layoutEpoch": 6,
+          "docEpoch": 55,
+          "layoutRevision": 5,
+          "staatSha": "28b3e08bbc9c03e0349938d8b3d11978f9997f01b68bad80a038195c6024257c",
+          "vectorSha": "9e8605c018e903e34fd212230dba07daead6da77aaf3f0c3f2e8571b4e192951",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "buildFrame",
+            "layoutInput": null,
+            "fontsRevision": null,
+            "layoutRevision": null,
+            "partial": null,
+            "extras": "{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]}}"
+          }
+        },
+        {
+          "werker": 1,
+          "id": 122,
+          "type": "sync",
+          "antwoordtijd": 40486.00000000001,
+          "hostversie": "4b6ce9d294b87ff6-56",
+          "workerversie": "986b3349147127ad-59",
+          "bronrecords": [
+            55
+          ],
+          "frameEpoch": 15,
+          "layoutEpoch": 7,
+          "docEpoch": 58,
+          "layoutRevision": 6,
+          "staatSha": "4793bbb10434433814c3d14ac41ec9489a1c81e8385175e3d7e793d610f050f9",
+          "vectorSha": "eb07899e17bd9f4c2c6172ceff49ff4d8d4345a8bbfe0d7267cbfde74dc3cb9c",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "sync",
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "fontsRevision": 8,
+            "layoutRevision": 6,
+            "partial": null,
+            "extras": ""
+          }
+        },
+        {
+          "werker": 1,
+          "id": 127,
+          "type": "buildFrame",
+          "antwoordtijd": 40821,
+          "hostversie": "4b6ce9d294b87ff6-59",
+          "workerversie": "986b3349147127ad-62",
+          "bronrecords": [
+            58
+          ],
+          "frameEpoch": 16,
+          "layoutEpoch": 7,
+          "docEpoch": 61,
+          "layoutRevision": 6,
+          "staatSha": "ab74a7aaf3a983356f8eca249312229bd38411f6ea6e30a9308049a5afc6997d",
+          "vectorSha": "990e6510884fe3641ee9b47b8f256de6c61d4f2e331c7fcdbb1698088b2af0fa",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "buildFrame",
+            "layoutInput": null,
+            "fontsRevision": null,
+            "layoutRevision": null,
+            "partial": null,
+            "extras": "{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]}}"
+          }
+        },
+        {
+          "werker": 1,
+          "id": 134,
+          "type": "sync",
+          "antwoordtijd": 41380,
+          "hostversie": "4b6ce9d294b87ff6-62",
+          "workerversie": "5a7637fbcbaf95a7-65",
+          "bronrecords": [
+            61
+          ],
+          "frameEpoch": 17,
+          "layoutEpoch": 8,
+          "docEpoch": 64,
+          "layoutRevision": 7,
+          "staatSha": "c891ac03218e07ac13e8316e6528ad59584123cf4ae6c04c5b08213fdfd8e39e",
+          "vectorSha": "695bfc0eb250ab9f62b2537108bccab7d143041db703bbea70136ac68684e672",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "sync",
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "fontsRevision": 8,
+            "layoutRevision": 7,
+            "partial": null,
+            "extras": ""
+          }
+        },
+        {
+          "werker": 1,
+          "id": 139,
+          "type": "buildFrame",
+          "antwoordtijd": 41751,
+          "hostversie": "4b6ce9d294b87ff6-65",
+          "workerversie": "5a7637fbcbaf95a7-68",
+          "bronrecords": [
+            64
+          ],
+          "frameEpoch": 18,
+          "layoutEpoch": 8,
+          "docEpoch": 67,
+          "layoutRevision": 7,
+          "staatSha": "84d9d90c6758f54567aabdf1aadacbc7c2bdd84d9462457273b723e0b2b42d91",
+          "vectorSha": "4fbb5b69c8f245fe5804abd40ea16237c3a8ebe375c12edb411c69dfa8bd0789",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "buildFrame",
+            "layoutInput": null,
+            "fontsRevision": null,
+            "layoutRevision": null,
+            "partial": null,
+            "extras": "{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]}}"
+          }
+        },
+        {
+          "werker": 1,
+          "id": 146,
+          "type": "sync",
+          "antwoordtijd": 42554,
+          "hostversie": "4b6ce9d294b87ff6-68",
+          "workerversie": "136d686ab8d7d3db-71",
+          "bronrecords": [
+            67
+          ],
+          "frameEpoch": 19,
+          "layoutEpoch": 9,
+          "docEpoch": 70,
+          "layoutRevision": 8,
+          "staatSha": "d9951262534c524e0e34fa32ac46e1fb25fed377c2a09480ef19f38267da70a3",
+          "vectorSha": "b4cbdc8235114684a281dfd619bccc3a7d3ef802ea4fcb5c9a6a4735370b4d48",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "sync",
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "fontsRevision": 8,
+            "layoutRevision": 8,
+            "partial": null,
+            "extras": ""
+          }
+        },
+        {
+          "werker": 1,
+          "id": 151,
+          "type": "buildFrame",
+          "antwoordtijd": 42986.00000000001,
+          "hostversie": "4b6ce9d294b87ff6-71",
+          "workerversie": "136d686ab8d7d3db-74",
+          "bronrecords": [
+            70
+          ],
+          "frameEpoch": 20,
+          "layoutEpoch": 9,
+          "docEpoch": 73,
+          "layoutRevision": 8,
+          "staatSha": "f277cb1542a2be38b92577e8a0428975e21e9b63904ee91c30c34d0d1c6c8e15",
+          "vectorSha": "c46173cfc7def392025e26c89f073b4bbeb7e1d8d5604607e42bbd4e1b5426f0",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "buildFrame",
+            "layoutInput": null,
+            "fontsRevision": null,
+            "layoutRevision": null,
+            "partial": null,
+            "extras": "{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]}}"
+          }
+        },
+        {
+          "werker": 1,
+          "id": 158,
+          "type": "sync",
+          "antwoordtijd": 43733.00000000001,
+          "hostversie": "4b6ce9d294b87ff6-74",
+          "workerversie": "4d7e7cd075317dd6-77",
+          "bronrecords": [
+            73
+          ],
+          "frameEpoch": 21,
+          "layoutEpoch": 10,
+          "docEpoch": 76,
+          "layoutRevision": 9,
+          "staatSha": "f071c0c305af3ca8facd17d9f725907079d525b2dd7ec6440b49969bd146cbc4",
+          "vectorSha": "2be8c17adb464497f0f3c3dbf0b5528051d8c14d1cbb6c7b7e4934ee334c3d0f",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "sync",
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "fontsRevision": 8,
+            "layoutRevision": 9,
+            "partial": null,
+            "extras": ""
+          }
+        },
+        {
+          "werker": 1,
+          "id": 163,
+          "type": "buildFrame",
+          "antwoordtijd": 44185,
+          "hostversie": "4b6ce9d294b87ff6-77",
+          "workerversie": "4d7e7cd075317dd6-80",
+          "bronrecords": [
+            76
+          ],
+          "frameEpoch": 22,
+          "layoutEpoch": 10,
+          "docEpoch": 79,
+          "layoutRevision": 9,
+          "staatSha": "da7f56ff58605c4a4a5ecefc0a260b08164f69b1a6dae802d4a088de81c31f12",
+          "vectorSha": "d2df311e6eacfce1032323d5ace60c1c0ba33764e40f5218e91d028bf3559933",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "buildFrame",
+            "layoutInput": null,
+            "fontsRevision": null,
+            "layoutRevision": null,
+            "partial": null,
+            "extras": "{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]}}"
+          }
+        },
+        {
+          "werker": 1,
+          "id": 170,
+          "type": "sync",
+          "antwoordtijd": 44866,
+          "hostversie": "4b6ce9d294b87ff6-80",
+          "workerversie": "5329608e32a361c2-83",
+          "bronrecords": [
+            79
+          ],
+          "frameEpoch": 23,
+          "layoutEpoch": 11,
+          "docEpoch": 82,
+          "layoutRevision": 10,
+          "staatSha": "219ce65946e51bf99a3e04a93eff6418765e60b6023c82309abf69ef27c133c3",
+          "vectorSha": "3f09d9fca9679cb709e50b8e2b79b8e2ba8b47e81df56f963e1e6b522c1c0e6e",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "sync",
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "fontsRevision": 8,
+            "layoutRevision": 10,
+            "partial": null,
+            "extras": ""
+          }
+        },
+        {
+          "werker": 1,
+          "id": 174,
+          "type": "buildFrame",
+          "antwoordtijd": 45310,
+          "hostversie": "4b6ce9d294b87ff6-82",
+          "workerversie": "5329608e32a361c2-85",
+          "bronrecords": [
+            81
+          ],
+          "frameEpoch": 24,
+          "layoutEpoch": 11,
+          "docEpoch": 84,
+          "layoutRevision": 10,
+          "staatSha": "7c18b7a5d722abe9da59d96a496011dbe92cf598f407411290eadb115a22eb77",
+          "vectorSha": "ddad54e624bd8bff8194681cd20b35692fd7e43d223cc168a0bce43b38cc2aed",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "buildFrame",
+            "layoutInput": null,
+            "fontsRevision": null,
+            "layoutRevision": null,
+            "partial": null,
+            "extras": "{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]}}"
+          }
+        },
+        {
+          "werker": 1,
+          "id": 175,
+          "type": "sync",
+          "antwoordtijd": 45892,
+          "hostversie": "4b6ce9d294b87ff6-82",
+          "workerversie": "3e15c697bd9d105d-85",
+          "bronrecords": [
+            81
+          ],
+          "frameEpoch": 25,
+          "layoutEpoch": 12,
+          "docEpoch": 84,
+          "layoutRevision": 11,
+          "staatSha": "7c18b7a5d722abe9da59d96a496011dbe92cf598f407411290eadb115a22eb77",
+          "vectorSha": "ddad54e624bd8bff8194681cd20b35692fd7e43d223cc168a0bce43b38cc2aed",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "sync",
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "fontsRevision": 8,
+            "layoutRevision": 11,
+            "partial": null,
+            "extras": ""
+          }
+        },
+        {
+          "werker": 1,
+          "id": 176,
+          "type": "buildPages",
+          "antwoordtijd": 46590,
+          "hostversie": "4b6ce9d294b87ff6-82",
+          "workerversie": "3e15c697bd9d105d-85",
+          "bronrecords": [
+            81
+          ],
+          "frameEpoch": 26,
+          "layoutEpoch": 12,
+          "docEpoch": 84,
+          "layoutRevision": 11,
+          "staatSha": "7c18b7a5d722abe9da59d96a496011dbe92cf598f407411290eadb115a22eb77",
+          "vectorSha": "ddad54e624bd8bff8194681cd20b35692fd7e43d223cc168a0bce43b38cc2aed",
+          "gelijk_aan_post": false,
+          "gevraagde_omgeving": {
+            "type": "buildPages",
+            "layoutInput": null,
+            "fontsRevision": null,
+            "layoutRevision": null,
+            "partial": null,
+            "extras": null
+          }
+        },
+        {
+          "werker": 1,
+          "id": 178,
+          "type": "buildPages",
+          "antwoordtijd": 47982,
+          "hostversie": "4b6ce9d294b87ff6-83",
+          "workerversie": "3e15c697bd9d105d-86",
+          "bronrecords": [
+            83,
+            84
+          ],
+          "frameEpoch": 28,
+          "layoutEpoch": 13,
+          "docEpoch": 85,
+          "layoutRevision": 11,
+          "staatSha": "f375ff40cefcd2ee92cc4a7de344f2e8cb6cd62a761c13bee20fd7778af99d40",
+          "vectorSha": "ddad54e624bd8bff8194681cd20b35692fd7e43d223cc168a0bce43b38cc2aed",
+          "gelijk_aan_post": false,
+          "gevraagde_omgeving": {
+            "type": "buildPages",
+            "layoutInput": null,
+            "fontsRevision": null,
+            "layoutRevision": null,
+            "partial": null,
+            "extras": null
+          }
+        },
+        {
+          "werker": 1,
+          "id": 181,
+          "type": "sync",
+          "antwoordtijd": 54486.00000000001,
+          "hostversie": "4b6ce9d294b87ff6-84",
+          "workerversie": "54024837698ddc82-87",
+          "bronrecords": [
+            85
+          ],
+          "frameEpoch": 29,
+          "layoutEpoch": 14,
+          "docEpoch": 86,
+          "layoutRevision": 12,
+          "staatSha": "8559dff3c0e4b76d38edaa9e8301bb485ba6f9fdc3f3f0ebc3a4175e42c86503",
+          "vectorSha": "b01254af4156ea38b56f59c4541193faceeb0f8f7837939e5016c7b0e7713cfe",
+          "gelijk_aan_post": true,
+          "gevraagde_omgeving": {
+            "type": "sync",
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "fontsRevision": 8,
+            "layoutRevision": 12,
+            "partial": null,
+            "extras": ""
+          }
+        },
+        {
+          "werker": 1,
+          "id": 182,
+          "type": "buildPages",
+          "antwoordtijd": 55075,
+          "hostversie": "4b6ce9d294b87ff6-84",
+          "workerversie": "54024837698ddc82-87",
+          "bronrecords": [
+            85
+          ],
+          "frameEpoch": 30,
+          "layoutEpoch": 14,
+          "docEpoch": 86,
+          "layoutRevision": 12,
+          "staatSha": "8559dff3c0e4b76d38edaa9e8301bb485ba6f9fdc3f3f0ebc3a4175e42c86503",
+          "vectorSha": "b01254af4156ea38b56f59c4541193faceeb0f8f7837939e5016c7b0e7713cfe",
+          "gelijk_aan_post": false,
+          "gevraagde_omgeving": {
+            "type": "buildPages",
+            "layoutInput": null,
+            "fontsRevision": null,
+            "layoutRevision": null,
+            "partial": null,
+            "extras": null
+          }
+        }
+      ],
+      "aantal_proofs": 23,
+      "types": {
+        "sync": 11,
+        "buildFrame": 9,
+        "buildPages": 3
+      },
+      "gelijke_host_worker_versietekst": 0,
+      "zelfde_als_postversie": 20,
+      "frame_observatie": {
+        "aantal": 126,
+        "pending": 83,
+        "unieke_teksten": 4,
+        "wisselingen": [
+          {
+            "tijd": 27465,
+            "pending": false,
+            "frame_chars": 8616
+          },
+          {
+            "tijd": 45320,
+            "pending": false,
+            "frame_chars": 6891
+          },
+          {
+            "tijd": 46369,
+            "pending": false,
+            "frame_chars": 6902
+          },
+          {
+            "tijd": 47762,
+            "pending": false,
+            "frame_chars": 6901
+          },
+          {
+            "tijd": 54854,
+            "pending": false,
+            "frame_chars": 6902
+          }
+        ],
+        "wijzigingen_voor_laatste_keyup": 0
+      },
+      "lange_invoer": {
+        "tekens": 1110,
+        "interval_ms": 2,
+        "laatste_keyup_ms": 44380,
+        "begin_tot_bron_ms": 17340.000000000007,
+        "laatste_keyup_tot_bron_ms": 405.0000000000073,
+        "laatste_keyup_tot_frame_ms": 2057,
+        "begin_tot_frame_ms": 18992,
+        "paginas": 65,
+        "laatste_frame_tekst": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+        "wall_begin_tot_frame_ms": 19157,
+        "wall_verzonden_tot_frame_ms": 16907,
+        "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+      },
+      "stappen": [
+        "Afzonderlijke fysieke delete-only en herstel exact in bron en render, met bron/vectorbewijscaptures",
+        "Lange fysieke tekstinvoer zonder antwoordvertraging, renderframe en bronexacte Undo/Redo-groepen",
+        "Fysiek typen, Shift-selectie, vervangen en Save vóór tekstantwoord; DOCX onafhankelijk exact teruggelezen",
+        "Niet opslaan zonder tekstantwoord; nieuw document en laat antwoord behouden bron en invoer"
+      ],
+      "fouten": {
+        "gui": [],
+        "engine": [],
+        "console": []
+      },
+      "delete": {
+        "delete_voor": {
+          "nummer": 82,
+          "begin": 46706,
+          "versie": "4b6ce9d294b87ff6-82",
+          "versieNaLezen": "4b6ce9d294b87ff6-82",
+          "eindLezen": 46737,
+          "staatBytes": 3018965,
+          "vectorBytes": 16,
+          "staatSha": "7c18b7a5d722abe9da59d96a496011dbe92cf598f407411290eadb115a22eb77",
+          "vectorSha": "ddad54e624bd8bff8194681cd20b35692fd7e43d223cc168a0bce43b38cc2aed"
+        },
+        "delete_na": {
+          "nummer": 84,
+          "begin": 47828,
+          "versie": "4b6ce9d294b87ff6-83",
+          "versieNaLezen": "4b6ce9d294b87ff6-83",
+          "eindLezen": 47858.00000000001,
+          "staatBytes": 3018991,
+          "vectorBytes": 16,
+          "staatSha": "f375ff40cefcd2ee92cc4a7de344f2e8cb6cd62a761c13bee20fd7778af99d40",
+          "vectorSha": "ddad54e624bd8bff8194681cd20b35692fd7e43d223cc168a0bce43b38cc2aed"
+        },
+        "delete_render": {
+          "tijd": 47796,
+          "eind": "paties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF"
+        },
+        "delete_herstel": {
+          "tijd": 54850,
+          "eind": "aties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF."
+        },
+        "delete_vector_gelijk": true,
+        "frameproofs": [
+          {
+            "id": 178,
+            "type": "buildPages",
+            "hostversie": "4b6ce9d294b87ff6-83",
+            "frameEpoch": 28
+          }
+        ]
+      },
+      "vergelijking_post": {
+        "gemeten": 20,
+        "gelijk": 20,
+        "zonder_hostpostversie": 3
+      }
+    }
+  },
+  "visueel": {
+    "bekeken": [
+      "native-probe-twee/alleen-verwijderen.png",
+      "native-probe-twee/snel-getypt-bewaard.png"
+    ],
+    "waarneming": "EINDEPROEF zonder punt na fysieke verwijdering zichtbaar; bewaarde herstelde invoer en selectievervanging leesbaar, bestaande blokken/tabelrijen zichtbaar, Ready na bewaren.",
+    "grens": "Geen volledige65paginas/pixel/paint/FPS of nieuwe bruikbare tussenfeedback."
+  },
+  "behoud": {
+    "desktopreferenties_exact": 84,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 84,
+    "totaal_na_toevoegen": 85,
+    "nieuwe_binary": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/native-bronbewijs/open-office-studio-bronbewijs-probe",
+    "nieuwe_binary_sha256": "9d5b3910ef274d00beb85b0b0a9279f3d2533653c152c9315a98bf2300c40fe6"
+  },
+  "niet_gecontroleerd": [
+    "Offline native normalisatie, niet de private adapter als live ontvanger/publicatiepoort. Hash-completiontimestamp bij antwoordontvangst niet vastgelegd; geen online latencyclaim.",
+    "Requested layoutInput/fontsRevision/extras waargenomen; werkelijke fonts/media/preview/viewport-sleutels niet volledig native gecertificeerd.",
+    "Geen nieuwe native bronvervanging/reset/late-cancel/omgeving-negatief tijdens bewijsadmissie; gewone document-/late-antwoordinvarianten na meting wel functioneel getoetst.",
+    "Alle 41 sync/buildFrame-postvergelijkingen gelijk; vier buildPages zonder hostpostversie. Latere antwoordbron dan post blijft componentgeval.",
+    "Geen immutable native paintlaag/Blob-canvas/queryscheiding geïntegreerd; alle bestaande contentEpoch/publicatie/selectionguards behouden.",
+    "Geïnstrumenteerde fullstatelezingen/hashwerk, geen schone ABBA of snelheids-/regressieclaim. Hostlezen maximaal58/95ms.",
+    "Autocorrectie uit; geen nieuwe IME/langelevensduur/volledige producttestsuite/TypeScript/frontendherbouw/Rustworkspace, schema3, andere platforms/edities/installers/hosted/CI.",
+    "Documenten boven de private16MiB-capturegrens niet geaccepteerd; geen algemene grote-documentclaim."
+  ],
+  "volgende_stap": "Certificeer werkelijke frameomgeving en owner/load/generatie in de native bewijsontvanger, inclusief vervanging/cancel/late antwoorden en gewijzigde fonts/media/preview/viewport. Sluit hash-afhandeling/retentie zonder verkeerde hostversie af. Koppel daarna immutable paint-only snapshot aan de voorlopige buffer; queries/inputQueries/queryEpochGate uitsluitend actueel laten en geen extra layoutpass. Native pixels, pointer/verticale selectie/documentbehoud en tussenfeedback moeten slagen vóór schone ABBA of overname.",
+  "patchcontrole": {
+    "worker_exact_omkeerbaar": true,
+    "nieuwe_layoutaanroep": false,
+    "nieuwe_rpc_types": false,
+    "bronread_alleen_bij_bewijsvlag": true
+  },
+  "archief": {
+    "bestand": "2026-11-30-writer-native-bronbewijs.tar.gz",
+    "sha256": "90ff74fdadcd7e5beb191f2a1288e836d775cdcc57cf376ff1dc29adbf4caac5",
+    "bestanden": 43,
+    "uitgesloten": "Grote eigen target/dist/binary blijven lokaal; hashes en exacte workerpatch/proeven opgenomen."
+  }
+}
