@@ -1,0 +1,376 @@
+{
+  "datum": "2026-11-30",
+  "integratie_head": "13b32e7a5f24a602ee3039260692b900d24968c5",
+  "status": "Diagnose en verworpen privé-uitstelvariant afgerond; ernstige Writer-lag open.",
+  "productpromotie": false,
+  "tests": {
+    "callback_gepaard": {
+      "geslaagd": true,
+      "gevallen": 96,
+      "diagnose_uit_aan_en_throw_identiek": true
+    },
+    "uitstel_grenzen": {
+      "geslaagd": true,
+      "gevallen": 384,
+      "nieuwToegelaten": 3,
+      "grens": "Alle bestaande positieve besluiten behouden; nieuwe besluiten uitsluitend gelijke niet-lege lopende host-sync-sessie. Geen capabilityquery buiten die grens."
+    }
+  },
+  "proeven": {
+    "layoutdiagnose": {
+      "geslaagd": true,
+      "schema": 2,
+      "autocorrectie": false,
+      "kern_runtime": {
+        "url": "tauri://localhost/assets/docx_edit_bg-CeLmWuKk.wasm",
+        "bytes": 24666017,
+        "sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01"
+      },
+      "lange_invoer": {
+        "tekens": 1110,
+        "interval_ms": 2,
+        "laatste_keyup_ms": 29875,
+        "begin_tot_bron_ms": 7649,
+        "laatste_keyup_tot_bron_ms": 351,
+        "laatste_keyup_tot_frame_ms": 1071,
+        "begin_tot_frame_ms": 8369,
+        "paginas": 65,
+        "laatste_frame_tekst": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+        "wall_begin_tot_frame_ms": 8561,
+        "wall_verzonden_tot_frame_ms": 6592,
+        "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+      },
+      "stappen": [
+        "Lange fysieke tekstinvoer zonder antwoordvertraging, renderframe en bronexacte Undo/Redo-groepen",
+        "Fysiek typen, Shift-selectie, vervangen en Save vóór tekstantwoord; DOCX onafhankelijk exact teruggelezen",
+        "Niet opslaan zonder tekstantwoord; nieuw document en laat antwoord behouden bron en invoer"
+      ],
+      "fouten": {
+        "gui": [],
+        "engine": [],
+        "console": []
+      },
+      "SDK_events": {
+        "pass_start": 64,
+        "font_antwoord": 64,
+        "layout_antwoord": 12,
+        "font_bron_verouderd": 14,
+        "layout_versieguard": 1,
+        "layout_publicatie": 1
+      },
+      "frame_observatie": {
+        "samples": 70,
+        "pending": 64,
+        "wisselingen": [
+          {
+            "tijd": 22585,
+            "pending": false,
+            "render_status": "ready",
+            "frame_chars": 8616
+          },
+          {
+            "tijd": 30930,
+            "pending": false,
+            "render_status": "ready",
+            "frame_chars": 6902
+          }
+        ],
+        "overgeslagen": 0
+      },
+      "timer_observatie": {
+        "samples": 205,
+        "max_interval_ms": 334,
+        "intervallen_boven_50ms": 66,
+        "langste_tien": [
+          {
+            "begin": 30594,
+            "eind": 30928,
+            "interval": 334
+          },
+          {
+            "begin": 22585,
+            "eind": 22829,
+            "interval": 244
+          },
+          {
+            "begin": 30928,
+            "eind": 31150.000000000004,
+            "interval": 222.00000000000364
+          },
+          {
+            "begin": 30109,
+            "eind": 30275.000000000004,
+            "interval": 166.00000000000364
+          },
+          {
+            "begin": 29882,
+            "eind": 30001,
+            "interval": 119
+          },
+          {
+            "begin": 23144.000000000004,
+            "eind": 23260,
+            "interval": 115.99999999999636
+          },
+          {
+            "begin": 23783,
+            "eind": 23887,
+            "interval": 104
+          },
+          {
+            "begin": 23935.000000000004,
+            "eind": 24035,
+            "interval": 99.99999999999636
+          },
+          {
+            "begin": 25728,
+            "eind": 25824,
+            "interval": 96
+          },
+          {
+            "begin": 23641,
+            "eind": 23734,
+            "interval": 93
+          }
+        ]
+      },
+      "overgeslagen": 0,
+      "native_build": {
+        "code": 0,
+        "seconden": 122.22899914882146,
+        "opdracht": [
+          "cargo",
+          "build",
+          "--manifest-path",
+          "src-tauri/Cargo.toml",
+          "--release",
+          "--locked",
+          "--offline",
+          "--features",
+          "tauri/custom-protocol"
+        ],
+        "programma_sha256": "e82ef635f7cbad2a1fbe6ab921e92a9e21e639ea44a5818c5ab88c32ac642f42",
+        "journaalfeature": false,
+        "alleen_prive_kandidaat": true
+      },
+      "bundel": {
+        "bestanden": 529,
+        "verschil_met_native_fontmapping": [
+          {
+            "bestand": "assets/editors-DpMZ9kU_.js",
+            "voor": "36cd70306c404c854a5a380534af5dab3c9748b270351137b8d603e70fa91286",
+            "na": "336d0c16a671fcf1f25166504211d4ecb2c4f878f6fc0a9a7e61c23e200a3560"
+          }
+        ],
+        "andere_528_bytes_exact": true,
+        "kern_sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01",
+        "worker_ongewijzigd": true
+      }
+    },
+    "enkelvoudig_uitstel": {
+      "geslaagd": true,
+      "schema": 2,
+      "autocorrectie": false,
+      "kern_runtime": {
+        "url": "tauri://localhost/assets/docx_edit_bg-CeLmWuKk.wasm",
+        "bytes": 24666017,
+        "sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01"
+      },
+      "lange_invoer": {
+        "tekens": 1110,
+        "interval_ms": 2,
+        "laatste_keyup_ms": 31652,
+        "begin_tot_bron_ms": 9226,
+        "laatste_keyup_tot_bron_ms": 259,
+        "laatste_keyup_tot_frame_ms": 2755,
+        "begin_tot_frame_ms": 11722,
+        "paginas": 65,
+        "laatste_frame_tekst": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+        "wall_begin_tot_frame_ms": 11731,
+        "wall_verzonden_tot_frame_ms": 9751,
+        "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+      },
+      "stappen": [
+        "Lange fysieke tekstinvoer zonder antwoordvertraging, renderframe en bronexacte Undo/Redo-groepen",
+        "Fysiek typen, Shift-selectie, vervangen en Save vóór tekstantwoord; DOCX onafhankelijk exact teruggelezen",
+        "Niet opslaan zonder tekstantwoord; nieuw document en laat antwoord behouden bron en invoer"
+      ],
+      "fouten": {
+        "gui": [],
+        "engine": [],
+        "console": []
+      },
+      "SDK_events": {
+        "pass_start": 51,
+        "font_antwoord": 51,
+        "pass_uitgesteld": 25,
+        "layout_antwoord": 13,
+        "layout_versieguard": 13,
+        "layout_publicatie": 13,
+        "font_bron_verouderd": 8
+      },
+      "frame_observatie": {
+        "samples": 94,
+        "pending": 72,
+        "wisselingen": [
+          {
+            "tijd": 22691,
+            "pending": false,
+            "render_status": "ready",
+            "frame_chars": 8616
+          },
+          {
+            "tijd": 34363,
+            "pending": false,
+            "render_status": "ready",
+            "frame_chars": 6902
+          }
+        ],
+        "overgeslagen": 0
+      },
+      "timer_observatie": {
+        "samples": 272,
+        "max_interval_ms": 337,
+        "intervallen_boven_50ms": 85,
+        "langste_tien": [
+          {
+            "begin": 34026,
+            "eind": 34363,
+            "interval": 337
+          },
+          {
+            "begin": 22679.000000000004,
+            "eind": 22932.000000000004,
+            "interval": 253
+          },
+          {
+            "begin": 30902,
+            "eind": 31118.000000000004,
+            "interval": 216.00000000000364
+          },
+          {
+            "begin": 31798,
+            "eind": 31968,
+            "interval": 170
+          },
+          {
+            "begin": 24003,
+            "eind": 24168,
+            "interval": 165
+          },
+          {
+            "begin": 29840,
+            "eind": 29988,
+            "interval": 148
+          },
+          {
+            "begin": 24607,
+            "eind": 24744,
+            "interval": 137
+          },
+          {
+            "begin": 25251,
+            "eind": 25385,
+            "interval": 134
+          },
+          {
+            "begin": 31497,
+            "eind": 31617,
+            "interval": 120
+          },
+          {
+            "begin": 24491,
+            "eind": 24607,
+            "interval": 116
+          }
+        ]
+      },
+      "overgeslagen": 0,
+      "native_build": {
+        "code": 0,
+        "seconden": 116.39977619680576,
+        "opdracht": [
+          "cargo",
+          "build",
+          "--manifest-path",
+          "src-tauri/Cargo.toml",
+          "--release",
+          "--locked",
+          "--offline",
+          "--features",
+          "tauri/custom-protocol"
+        ],
+        "programma_sha256": "d94f3a2957a258c757f38a70b28686503daf2e241249920d85fb678c6596a3b0",
+        "journaalfeature": false,
+        "alleen_prive_kandidaat": true
+      },
+      "bundel": {
+        "bestanden": 529,
+        "verschil_met_layoutdiagnose": [
+          {
+            "bestand": "assets/editors-DpMZ9kU_.js",
+            "voor": "336d0c16a671fcf1f25166504211d4ecb2c4f878f6fc0a9a7e61c23e200a3560",
+            "na": "40ee1f6fc88ef41736bb039b4a1cafb7851885996be8bcb7bb7e08732bdb6cce"
+          }
+        ],
+        "andere_528_bytes_exact": true,
+        "kern_sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01",
+        "worker_ongewijzigd": true
+      }
+    }
+  },
+  "guard_uitkomst": {
+    "font_pass_verouderd": 38,
+    "font_sessie_vervangen": 0,
+    "font_bron_verouderd": 14,
+    "layout_pass_verouderd": 11,
+    "layout_sessie_vervangen": 0,
+    "layout_publicaties": 1
+  },
+  "besluit_uitstel": {
+    "acceptatie_tussenfeedback": false,
+    "productpromotie": false,
+    "SDK_layoutpublicaties": 13,
+    "layout_antwoorden_ingehaald_door_pass": 0,
+    "bestaande_retained_route_bij_nieuwere_bron": 12,
+    "frame_teksten": 2,
+    "reden": "Meer SDK-layoutpublicaties leveren geen waargenomen tussentijdse displaytekst. Beide opeenvolgende diagnostische rondes zijn geen schone native ABBA; tijden niet als algemene regressie of winst uitleggen.",
+    "volgende_stap": "Observeer bestaande renderer cached-framepoort/contentEpoch/layoutExtras en frameantwoordpass Ae/E vóór publicatie S.current, plus retained-layoutmarkering xg. Geen stale-frameguard verwijderen."
+  },
+  "buildpoging_afgebroken": {
+    "reden": "Eigen eerste build afgebroken vóór GUI-proef om de nieuwe host-sync-query te begrenzen tot niet-lege sessie met lopende pass. Geen resultaat van deze variant als acceptatie gebruikt.",
+    "eigen_processen": [
+      2577530,
+      2577572,
+      2577588
+    ]
+  },
+  "grenzen": [
+    "Eigen normale Linux-ELF, schema2, 1110 ASCII-tekens en rijke 128-tabellenbron; spelling aan, autocorrectie uit.",
+    "Beide rondes bronexact Undo/Redo, selectie/vervangen/bewaren met vastgehouden echt antwoord, onafhankelijke volledige-body/128tabellen/stijlen/settingscontrole, Niet opslaan/nieuw document/laat antwoord.",
+    "Twee opeenvolgende geïnstrumenteerde rondes, geen schone native ABBA en geen algemene snelheidsclaim. Tijdens opstart kandidaat bundelhashcontrole; geen compilers tijdens typen.",
+    "100ms-sampling en 20ms-timer meten beschikbare browserturns, geen fysiek scherm, taakprofiel of gekalibreerde Event.timeStamp.",
+    "Visueel alleen eindinvoer/Redo diagnose en bewaarde selectievervanging kandidaat bekeken; geen tussenbeeld, volledige65paginas, pixel/IME/langelevensduur.",
+    "Geen standaard-autocorrectieacceptatie, andere platforms/edities/installers/schema3/hosted/CI/volledige producttestsuite/TypeScript/frontendherbouw/volledige Rustworkspace.",
+    "Geen getrackte productcode, geïnstalleerde koppeling, gebruikersdocumenten of issue-status gewijzigd."
+  ],
+  "behoud": {
+    "desktopreferenties_exact": 80,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 80,
+    "totaal_na_toevoegen": 82,
+    "nieuwe_binaries": [
+      "layout-pass-native/open-office-studio-layoutpass-probe",
+      "layout-pass-enkelvoudig/open-office-studio-layoutpass-enkelvoudig"
+    ]
+  },
+  "archief": {
+    "bestand": "2026-11-30-writer-layoutpass-rendergrens.tar.gz",
+    "sha256": "5285ca964eeedbf5f12fcedc54eeb5b893148033febe3c3220d86d474ec0dc4e",
+    "bestanden": 58,
+    "uitgesloten": "Grote eigen targets/dist/binaries blijven lokaal; hashes en exacte patches opgenomen."
+  }
+}
