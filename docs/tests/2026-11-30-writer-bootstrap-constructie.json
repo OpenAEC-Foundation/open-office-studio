@@ -1,0 +1,374 @@
+{
+  "datum": "2026-11-30",
+  "integratie_head": "8e59da889b6a06144209a499014982bd1402b36b",
+  "status": "Constructiebegintoestand gericht bewezen en alle20 native frameantwoorden vanaf workerconstructie aan bevestigde canvasoverdracht gekoppeld. inputsComplete is invoerdekking, geen volledige publicatie-/levensduur-/pixelcertificering. Geen productfix.",
+  "basis": "Private e53dc-kern en eerdere niet overgenomen uitstel-/rendererdiagnose; normale Linux/schema2 zonder journaalfeature.",
+  "native_build": {
+    "code": 0,
+    "seconden": 121.27814406901598,
+    "opdracht": [
+      "cargo",
+      "build",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "--release",
+      "--locked",
+      "--offline",
+      "--features",
+      "tauri/custom-protocol"
+    ],
+    "programma_sha256": "54d4b843cb9e6ca019f2e286eddea99cb209d612a653bcb2b559314aa4320304",
+    "journaalfeature": false,
+    "alleen_prive_kandidaat": true
+  },
+  "bundel": {
+    "bestanden": 529,
+    "gewijzigd": [
+      "assets/chunk-Q7OC7M5Q-hSWNb2B7.js",
+      "assets/index-DLbw-lZd.js"
+    ],
+    "overige_bytegelijk": 527,
+    "patches_exact_omkeerbaar": true,
+    "worker_sha256": "6eb91167d02ff12332fecbc2dcd01fa6fff419dc10d618dbc480e4d7b80542cf",
+    "main_sha256": "2d2b887c537f187f94bf2d331c894b21c3f1dafebd8f2660cf8a893cf6ebc9ae",
+    "basis_worker_sha256": "e1a00f204d9f180778d24bb63c6f9d1f19a59d8f020015d090afba32f38a4c88",
+    "basis_main_sha256": "dc2674adea673b4e1a2e935ca2a43bb77eb200d72435707d52217cf9c1cfb069"
+  },
+  "constructie_audit": {
+    "active_wasm_sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81",
+    "candidate_wasm_sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01",
+    "callsite": "dk: ko.ensure();new Gs(e);constructorhook; return raw. Fi daarna eerste local-lowering setter.",
+    "glue": "Gs.constructor roept editsession_new aan en registreert alleen de pointer/finalizer.",
+    "defaults": "MeasureFonts::default → nieuwe Rc<RefCell<FontStore>> → fonts Vec::new; media_tokens Cell(false).",
+    "load": "Wijzigt document/hydratatie/relayout-trigger/versienonce; vervangt de sessiefontstore of media_tokens Cell niet. Andere ongeauditeerde reset-ingangen blijven conservatief onbekend.",
+    "bron": {
+      "docx-edit/src/wasm.rs": {
+        "sha256": "7c5833ce6a7ead4e51c387d79bf066d8484f0556e41c41a73ce095140e9bd3e8",
+        "fragmenten": [
+          {
+            "regel": 1650,
+            "bron": "    /// Errors unless it is a non-negative safe integer.\n    #[wasm_bindgen(constructor)]\n    pub fn new(client_id: f64) -> Result<EditSession, JsValue> {\n        const MAX_SAFE_INTEGER: f64 = 9_007_199_254_740_991.0;\n        if !(client_id.is_finite()\n            && client_id >= 0.0\n            && client_id.fract() == 0.0\n            && client_id <= MAX_SAFE_INTEGER)\n        {\n            return Err(js_err(\"client_id must be a non-negative safe integer\"));\n        }\n        let session = Self {\n            engine: EngineSession::new(client_id as u64),\n            paragraph_identities_cache: RefCell::new(None),\n            fonts: docx_layout::MeasureFonts::default(),\n            docx_source: RefCell::new(None),\n            paragraph_styles: RefCell::new(None),\n            docx_digest: RefCell::new(None),\n            awaiting_comment_baseline: Cell::new(false),\n            update_observer: None,\n            update_event_observer: None,\n            undo: UndoSession::with_clock(Arc::new(|| js_sys::Date::now() as u64)),\n            selection: RefCell::new(None),\n            cell_selection: RefCell::new(None),\n            last_apply_profile_json: RefCell::new(\"{}\".to_owned()),\n            unit_digest_cache: RefCell::new(crate::digest_cache::Cache::new(\n                crate::segments_digest,\n            )),\n            resident_deleted_units: Cell::new(0),\n            resident_text_edit: RefCell::new(None),\n            compared: RefCell::new(None),\n            media_tokens: Cell::new(false),\n        };\n        session.engine.doc().rotate_version(js_entropy());\n        Ok(session)\n    }\n"
+          },
+          {
+            "regel": 1690,
+            "bron": "    }\n\n    /// Registers raw sfnt bytes in this session's resident measurement store\n    /// and returns the font id that measurement and display inputs reference.\n    /// Errors on bytes the font parser rejects.\n    pub fn register_measure_font(&self, bytes: &[u8]) -> Result<u32, JsValue> {\n        let _fonts = self.fonts.enter();\n        docx_layout::register_measure_font(bytes)\n    }\n\n    pub fn decode_font(&self, bytes: &[u8]) -> Result<Vec<u8>, JsValue> {\n        crate::decode_resident_font(bytes).map_err(js_err)\n    }\n\n    /// Registers a measurement view of `base` carrying the vertical metrics\n    /// and advance pitch Word measures `requested_family` with — for a face\n    /// this host had to substitute. Returns `base` for a family whose metrics\n    /// are unknown.\n    pub fn register_substitute_measure_font(\n        &self,\n        base: u32,\n        requested_family: &str,\n    ) -> Result<u32, JsValue> {\n        let _fonts = self.fonts.enter();\n        docx_layout::register_substitute_measure_font(base, requested_family)\n    }\n\n    /// Drops every registered measurement font (ids restart at zero) and\n    /// invalidates the retained paragraph measurement templates, so the next\n    /// edit must pass back through the full layout path.\n    pub fn clear_measure_fonts(&self) {\n        let _fonts = self.fonts.enter();\n        docx_layout::clear_measure_fonts();\n        self.engine.clear_measurement_templates();\n    }\n"
+          },
+          {
+            "regel": 2430,
+            "bron": "\n    /// Hydrates from a yrs v1 update. The first load after an unseeded open retains prior\n    /// comment writes and marks loaded fields differing from seed placeholders as authored.\n    pub fn load(&self, update: &[u8]) -> Result<(), JsValue> {\n        let session_id = self.engine.doc().session_id();\n        let written = self.awaiting_comment_baseline.get().then(|| {\n            self.engine\n                .doc()\n                .source_metadata()\n                .map(|source| source.read().comment_writes.snapshot())\n                .unwrap_or_default()\n        });\n        self.engine.doc().load_state_v1(update).map_err(js_err)?;\n        if self.engine.doc().session_id() != session_id {\n            self.engine.set_relayout_trigger(RelayoutTrigger::Open);\n        }\n        if let Some(written) = written {\n            self.engine.doc().rebase_comment_writes(written);\n            self.awaiting_comment_baseline.set(false);\n        }\n        self.engine.doc().rotate_version(js_entropy());\n        Ok(())\n    }\n\n    pub fn encode_peer_metadata(&self) -> Result<Vec<u8>, JsValue> {"
+          },
+          {
+            "regel": 2479,
+            "bron": "        self.paragraph_styles.replace(None);\n        self.docx_digest.replace(Some(retained.digest));\n        self.awaiting_comment_baseline.set(true);\n        self.engine.set_partial_document(false);\n        self.engine.set_relayout_trigger(RelayoutTrigger::Open);\n        self.engine.doc().rotate_version(js_entropy());\n        self.load(state)\n    }\n\n    /// [`EditSession::open_docx`] with seeding always on.\n    #[wasm_bindgen(js_name = seed_from_docx)]\n    pub fn seed_from_docx_owned(\n        &self,\n        bytes: Vec<u8>,\n        generation: Option<String>,\n    ) -> Result<String, JsValue> {\n        self.open_docx_inner(bytes.into(), true, generation.as_deref(), None)\n    }\n\n    /// Starts a new opening of the document; see [`EditingDoc::begin_opening`].\n    pub fn begin_opening(&self, generation: Option<String>) {\n        self.engine.doc().begin_opening(generation.as_deref());\n        self.engine.set_relayout_trigger(RelayoutTrigger::Open);\n    }\n\n    /// Declares header/footer alias groups before host-side seeding.\n    pub fn set_header_footer_aliases(&self, json: &str) -> Result<(), JsValue> {\n        self.engine\n            .doc()"
+          },
+          {
+            "regel": 2535,
+            "bron": "    ///\n    /// Returns `{\"envelope\",\"referencedFonts\":[string, …],\"unusedScriptFonts\":[string, …]}`:\n    /// `unusedScriptFonts` are the referenced fonts a seeded package names only\n    /// for East Asian or complex-script text it does not contain. The envelope is\n    /// the parsed package with the parts the host does not need stripped —\n    /// body content, header/footer and note content, numbering, media and\n    /// charts are emptied, section entries keep only their properties — so\n    /// styles, theme, settings, fonts and relationships still cross while the\n    /// bulk of the document stays in Rust. Errors on bytes that are not a\n    /// readable DOCX.\n    /// `digest`, when given, must be the SHA-256 of `bytes` in lowercase hex,\n    /// as a host that hashed them off this thread already knows it.\n    #[wasm_bindgen(js_name = open_docx)]\n    pub fn open_docx_owned(\n        &self,\n        bytes: Vec<u8>,\n        seed_stories: bool,\n        generation: Option<String>,\n        digest: Option<String>,\n    ) -> Result<String, JsValue> {\n        self.open_docx_inner(\n            bytes.into(),\n            seed_stories,\n            generation.as_deref(),\n            digest.as_deref(),"
+          },
+          {
+            "regel": 2590,
+            "bron": "        )\n        .map_err(|error| js_err(&error))\n    }\n\n    /// Whether [`EditSession::open_docx`] seeds images as `media:{n}` tokens,\n    /// which only a replica opened from the same package resolves, instead of\n    /// `data:` URLs. Off by default.\n    pub fn set_media_tokens(&self, enabled: bool) {\n        self.media_tokens.set(enabled);\n    }\n\n    /// The digests mapping the `data:` URLs this replica seeded to\n    /// `media:{n}` tokens, for [`EditSession::load_media_sources`]; empty\n    /// when it seeded none.\n    pub fn media_sources_json(&self) -> String {\n        let sources = self.engine.doc().media_sources();\n        if sources.is_empty() {\n            String::new()\n        } else {\n            sources.to_json()\n        }\n    }\n\n    /// Lays this replica's `data:` image sources out as the `media:{n}` tokens\n    /// another replica seeded them from.\n    pub fn load_media_sources(&self, json: &str) -> Result<(), JsValue> {\n        let sources = if json.is_empty() {\n            crate::media::MediaSources::default()\n        } else {\n            crate::media::MediaSources::from_json(json).map_err(|error| js_err(&error))?\n        };"
+          }
+        ]
+      },
+      "docx-layout/src/lib.rs": {
+        "sha256": "b2a0cddf464aeb9bf4912982a47af82e629716538af2d98a2a24db7105d9cbb7",
+        "fragmenten": [
+          {
+            "regel": 747,
+            "bron": "type SharedFontStore = std::rc::Rc<std::cell::RefCell<ooxml_text::FontStore>>;\n\nthread_local! {\n    /// The module's own measurement font store, used when no [`MeasureFonts`]\n    /// exists. WASM is single-threaded, so a thread_local doubles as the\n    /// module-global store; native tests get one per test thread.\n    static MODULE_FONTS: SharedFontStore = SharedFontStore::default();\n    /// The entered [`MeasureFonts`], if any.\n    static ENTERED_FONTS: std::cell::RefCell<Option<SharedFontStore>> =\n        const { std::cell::RefCell::new(None) };\n    /// How many [`MeasureFonts`] are alive.\n    static SESSION_FONTS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };\n}\n\nfn module_fonts_usable() -> Result<(), String> {\n    if ENTERED_FONTS.with(|entered| entered.borrow().is_none())\n        && SESSION_FONTS.with(std::cell::Cell::get) > 0\n    {"
+          },
+          {
+            "regel": 786,
+            "bron": "        });\n    read(&store)\n}\n\n/// A measurement font store of one session's own. Its ids start at zero and\n/// stay valid whatever other stores register or clear. While any is alive,\n/// fonts may only be used inside [`MeasureFonts::enter`].\npub struct MeasureFonts(SharedFontStore);\n\nimpl Default for MeasureFonts {\n    fn default() -> Self {\n        SESSION_FONTS.with(|count| count.set(count.get() + 1));\n        Self(SharedFontStore::default())\n    }\n}\n\nimpl Drop for MeasureFonts {\n    fn drop(&mut self) {\n        let _ = SESSION_FONTS.try_with(|count| {\n            count.set(count.get() - 1);\n            if count.get() == 0 {\n                measure_blocks::clear_extent_cache();\n            }\n        });\n    }\n}\n\nimpl MeasureFonts {\n    /// Makes this the store that registration, measurement, display building\n    /// and glyph outlines use until the returned scope drops, which puts the\n    /// replaced store back.\n    pub fn enter(&self) -> MeasureFontsScope {\n        let previous =\n            ENTERED_FONTS.with(|entered| entered.replace(Some(std::rc::Rc::clone(&self.0))));\n        MeasureFontsScope(previous)\n    }\n}\n\n/// The span a [`MeasureFonts`] is in use; see [`MeasureFonts::enter`].\n#[must_use]\npub struct MeasureFontsScope(Option<SharedFontStore>);\n\nimpl Drop for MeasureFontsScope {\n    fn drop(&mut self) {\n        let previous = self.0.take();\n        let _ = ENTERED_FONTS.try_with(|entered| entered.replace(previous));\n    }\n}\n\n/// Register a font for measurement from raw sfnt bytes; returns the font id\n/// that `measure_paragraph_json` inputs reference in their `fontChains`.\n/// Malformed bytes (attacker-controlled embedded fonts) are rejected as an"
+          }
+        ]
+      },
+      "ooxml-text/src/font_store.rs": {
+        "sha256": "3f65702596f078fb9415c51d39cff1b7f8770960c22a4cf092353216dcb37a39",
+        "fragmenten": [
+          {
+            "regel": 248,
+            "bron": "pub struct FontStore {\n    id: u64,\n    fonts: Vec<FontEntry>,\n    shape_cache: RefCell<ShapeCache>,\n}\n\nstatic NEXT_FONT_STORE_ID: AtomicU64 = AtomicU64::new(0);\n\nimpl Default for FontStore {\n    fn default() -> Self {\n        Self::new()\n    }\n}\n\nimpl FontStore {\n    pub fn new() -> Self {\n        Self {\n            id: NEXT_FONT_STORE_ID.fetch_add(1, Ordering::Relaxed),\n            fonts: Vec::new(),\n            shape_cache: RefCell::default(),\n        }\n    }\n\n    /// Identity unique to this store within the process. [`FontId`]s are\n    /// store-local indexes, so anything keyed by them (glyph caches) binds to\n    /// this value instead of silently reusing another store's outlines.\n    pub fn id(&self) -> u64 {\n        self.id\n    }\n\n    /// How many fonts the store holds. Fonts are only ever added, so a store with the same id\n    /// and count holds the same fonts.\n    pub fn font_count(&self) -> usize {"
+          }
+        ]
+      }
+    }
+  },
+  "gerichte_tests": {
+    "default-actief-gecontroleerd": {
+      "geslaagd": true,
+      "wasm_sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81",
+      "nieuwe_fontstores_starten_bij0": true,
+      "fontstores_onafhankelijk": true,
+      "load_behoudt_fontstore": true,
+      "media_tokens_default_false_beeld_dataurl": true,
+      "expliciet_true_blijft_na_load_en_geeft_token": true,
+      "constructor_inputsComplete_true": true,
+      "certificering_blijft_uit": true,
+      "fontbytes_sha256": [
+        "4659bc0c58c5028dd488ec928d41d9265db43d9b669fc14ca8b0832daca7b144",
+        "705903ae1382f0150f115d6f10a30f5b2f3d6ade649c474afe6366c39174fb65"
+      ]
+    },
+    "default-kandidaat-gecontroleerd": {
+      "geslaagd": true,
+      "wasm_sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01",
+      "nieuwe_fontstores_starten_bij0": true,
+      "fontstores_onafhankelijk": true,
+      "load_behoudt_fontstore": true,
+      "media_tokens_default_false_beeld_dataurl": true,
+      "expliciet_true_blijft_na_load_en_geeft_token": true,
+      "constructor_inputsComplete_true": true,
+      "certificering_blijft_uit": true,
+      "fontbytes_sha256": [
+        "4659bc0c58c5028dd488ec928d41d9265db43d9b669fc14ca8b0832daca7b144",
+        "705903ae1382f0150f115d6f10a30f5b2f3d6ade649c474afe6366c39174fb65"
+      ]
+    },
+    "bootstrap-proef": {
+      "geslaagd": true,
+      "constructor_en_instanceof_behouden": true,
+      "post_resultaat_en_foutidentiteit": true,
+      "berichten_niet_onderschept": true,
+      "canvas_ids_gekopieerd": true,
+      "vervanging_eigen_workerid": true,
+      "late_reply_als_gesloten_gezien": true,
+      "stop_exact_en_idempotent": true,
+      "geen_admissieclaim": true
+    },
+    "omgeving-proef": {
+      "geslaagd": true,
+      "bytekopie_exact": true,
+      "layoutinput_exact": true,
+      "identieke_setters_zelfde_hash": true,
+      "font_media_noot_wijziging_herkend": true,
+      "raster_wijziging_herkend": true,
+      "resultaat_en_foutidentiteit": true,
+      "bytegrens_fallback": true,
+      "unknown_getter_niet_gelezen": true,
+      "onbekende_substitutiebasis_fallback": true,
+      "reset_wist_frames": true,
+      "onbekende_begintoestand_geen_certificaat": true
+    },
+    "retentie-proef": {
+      "geslaagd": true,
+      "registraties_max64": true,
+      "fontbytes_max32MiB": true,
+      "gedeeld_geheugen_terugval": true,
+      "utf8_bytegrens_ook_bij_minder_tekens": true,
+      "frames_max64": true,
+      "resultaten_ongemoeid": true,
+      "certificering_uit": true
+    },
+    "wachtrij-proef": {
+      "geslaagd": true,
+      "wachtende_bytebuffers_max32MiB": true,
+      "vijfde_8MiB_call_niet_gehasht": true,
+      "raw_resultaten_ongemoeid": true,
+      "asynchrone_hashfout_veilige_terugval": true,
+      "certificering_uit": true
+    },
+    "helper-proef": {
+      "geslaagd": true,
+      "zonder_vlag_geen_bronlezing": true,
+      "resultaat_en_foutidentiteit": true,
+      "werkelijke_input_hash": true,
+      "oude_layoutbron_blijft_oud": true,
+      "fout_invalideert": true,
+      "load_wist_framebinding": true,
+      "certificering_altijd_uit": true
+    },
+    "dekking-proef": {
+      "geslaagd": true,
+      "prototype_en_eigen_methoden": true,
+      "getters_niet_gelezen": true,
+      "primitivetekst_hash_exact": true,
+      "unknown_herbouw_invalideert": true,
+      "incomplete_layout_invalideert": true,
+      "foutidentiteit_en_invalidatie": true,
+      "preview_reset_wist_frames": true,
+      "geen_certificering": true
+    },
+    "mutatie-proef": {
+      "geslaagd": true,
+      "gevallen": 10,
+      "mutaties": [
+        "apply_host_update",
+        "apply_update",
+        "apply_update_with_inference",
+        "apply_local_update",
+        "apply_update_chunks"
+      ],
+      "bronmutaties_met_en_zonder_proefvlag_invalideren": true,
+      "zonder_extra_bronlezing": true,
+      "lastObservedLayout_blijft_alleen_diagnose": true,
+      "geen_certificering": true
+    }
+  },
+  "native": {
+    "geslaagd": true,
+    "records": 391,
+    "worker_constructors": 4,
+    "worker_terminations": 2,
+    "constructor_ids": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "terminated_ids": [
+      1,
+      3
+    ],
+    "requests": {
+      "open": 3,
+      "fontRequirements": 74,
+      "bootstrap": 3,
+      "completeLayout": 2,
+      "buildPages": 14,
+      "encodeState": 3,
+      "sync": 23,
+      "null": 5,
+      "destroy": 2,
+      "attachCanvases": 2,
+      "releasePages": 1,
+      "applyUpdate": 91,
+      "buildFrame": 11,
+      "save": 2,
+      "applyDelete": 1
+    },
+    "pending_id_reuse": [],
+    "canvas_acks": 2,
+    "frame_proofs": 20,
+    "linked_to_observed_constructor": 20,
+    "initial_canvas_seen": 20,
+    "canvas_matches": 20,
+    "inputsComplete": 20,
+    "fontsKnown": 20,
+    "late_worker_replies": 0,
+    "restored": {
+      "constructor": true,
+      "post": true,
+      "terminate": true
+    },
+    "grens": "Passieve observer vanaf main startup. Native sluit/vervang/laat-Rustantwoord-invariant apart door documentharnas; geen nieuwe native Workerantwoord-admissie of opzettelijk vertraagde Worker-replyproef, geen pixelcertificering.",
+    "omgeving": {
+      "geslaagd": true,
+      "antwoorden": 20,
+      "geobserveerd": 20,
+      "frameomgeving_stabiel": 20,
+      "actuele_omgeving_stabiel": 20,
+      "raster_stabiel": 20,
+      "layoutomgeving_gelijk": 18,
+      "layoutinput_fingerprint": 20,
+      "canvasbericht_beschikbaar": 0,
+      "fonts_per_antwoord": [
+        4
+      ],
+      "substituties_per_antwoord": [
+        4
+      ],
+      "fouten": [],
+      "certificaten": 0,
+      "grens": "Raw-inputdekking nu vanaf geauditeerde constructie; initiële canvascorrelatie staat in bootstrap-analyse.json. Hostowner/admissie en pixels nog niet gecertificeerd."
+    },
+    "hostcaptures": 73,
+    "max_bronlezen_ms": 209,
+    "types": {
+      "sync": 10,
+      "buildFrame": 8,
+      "buildPages": 2
+    },
+    "lange_invoer": {
+      "tekens": 1110,
+      "interval_ms": 2,
+      "laatste_keyup_ms": 36763,
+      "begin_tot_bron_ms": 14260.999999999996,
+      "laatste_keyup_tot_bron_ms": 363,
+      "laatste_keyup_tot_frame_ms": 1615,
+      "begin_tot_frame_ms": 15512.999999999996,
+      "paginas": 65,
+      "laatste_frame_tekst": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+      "wall_begin_tot_frame_ms": 15698,
+      "wall_verzonden_tot_frame_ms": 13829,
+      "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+    },
+    "stappen": [
+      "Afzonderlijke fysieke delete-only en herstel exact in bron en render, met bron/vectorbewijscaptures",
+      "Lange fysieke tekstinvoer zonder antwoordvertraging, renderframe en bronexacte Undo/Redo-groepen",
+      "Fysiek typen, Shift-selectie, vervangen en Save vóór tekstantwoord; DOCX onafhankelijk exact teruggelezen",
+      "Niet opslaan zonder tekstantwoord; nieuw document en laat antwoord behouden bron en invoer"
+    ],
+    "fouten": {
+      "gui": [],
+      "engine": [],
+      "console": []
+    },
+    "delete_vector_gelijk": true,
+    "bewaarde_tabellen_exact": 128,
+    "autocorrectie": false,
+    "schema": 2,
+    "geserveerde_worker": {
+      "url": "tauri://localhost/assets/chunk-Q7OC7M5Q-hSWNb2B7.js",
+      "bytes": 703022,
+      "sha256": "6eb91167d02ff12332fecbc2dcd01fa6fff419dc10d618dbc480e4d7b80542cf"
+    },
+    "geserveerde_main": {
+      "url": "tauri://localhost/assets/index-DLbw-lZd.js",
+      "bytes": 2957973,
+      "sha256": "2d2b887c537f187f94bf2d331c894b21c3f1dafebd8f2660cf8a893cf6ebc9ae"
+    },
+    "geserveerde_kern": {
+      "url": "tauri://localhost/assets/docx_edit_bg-CeLmWuKk.wasm",
+      "bytes": 24666017,
+      "sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01"
+    },
+    "tussenframes": {
+      "polls": 114,
+      "pending": 72,
+      "nieuw_voor_laatste_keyup": 0,
+      "overgeslagen": 0
+    }
+  },
+  "betekenis": "Ctorhook draait direct na daadwerkelijke new Gs binnen dk, vóór eerste setters. Generieke late attach blijft onbekend en kan niet achteraf door een constructiehook worden opgewaardeerd. Nieuwe FontStore is leeg/eigen; media_tokens begint false. Geauditeerde load behoudt store en vlag, andere ongeauditeerde resets blijven fallback. Eerste canvasacks nu vanaf main startup vastgelegd en per echte Workeridentiteit gecorreleerd. Probe certificeert geen hostdocument-owner of antwoordadmissie.",
+  "voorpogingen": {
+    "eerste": "Proef gebruikte load_json vóór een verwachting over load-only-behoud. load_json blijft bewust een ongeauditeerde reset; fixture aangepast om echte load te isoleren.",
+    "tweede": "open_docx kreeg aanvankelijk het verplichte seed_stories-argument niet; geen body gezaaid.",
+    "derde": "Na een gehydrateerde body opnieuw dezelfde body seeden gaf terecht already exists. Lege seedreplica voor de vlagpersistentiestap gebruikt.",
+    "vierde": "media_sources_json is een digestmapping en geen afbeeldingstabel; onterechte niet-leeg-verwachting vervangen door sterkere exacte media_bytes/SHA/mimeType-controle.",
+    "eind": "Beide definitieve kernproeven groen; alle voorafgaande scripts/logs bewaard; geen productdefecten geclaimd."
+  },
+  "behoud": {
+    "desktopreferenties_exact": 92,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 92
+  },
+  "referenties": {
+    "bestaand_exact": 92,
+    "nieuw_behouden": 1,
+    "totaal": 93,
+    "lijst": ".local/integratiecontrole/native-bootstrap-bron/referenties-nacontrole.json"
+  },
+  "visueel_bekeken": [
+    "Delete zonder slotpunt: bestaande tekst/tabelrijen leesbaar",
+    "Herstelde/bewaarde selectievervanging: Ready na bewaren"
+  ],
+  "niet_getoetst": [
+    "Expliciete hostdocument-owner/load/workerlease-admissie en opzettelijk vertraagde echte Workerreply na cancel/reset",
+    "Native niet-default zoom/DPR en volledige langelevensduur-/observerretentieacceptatie",
+    "Immutable pixelbuffer, fysieke paint/FPS, volledige65pagina-/IME-acceptatie",
+    "Schone ABBA of snelheidswinst, volledige producttestsuite/TypeScript/frontendherbouw/Rustworkspace",
+    "Andere platforms/schema3/edities/installers/hosted/CI"
+  ],
+  "volgende_stap": "Hostdocument/source-engine en actuele WorkerClient/canvas-lease met eigen niet-herbruikbare owner/loadtokens koppelen; constructor/worker/raw-id alleen is geen documentowner. Native cancel/reset/vervanging met echt vastgehouden Workerantwoord en niet-default zoom/DPR testen. Daarna immutable paint-only snapshot met oude bewezen bronbinding; actuele queries/guards behouden.",
+  "archief": {
+    "bestand": "2026-11-30-writer-bootstrap-constructie.tar.gz",
+    "sha256": "36dd6b14e4e19b735b9a51115179444bdeee161a9be962b9dd8c02dfa94bb239",
+    "bytes": 1812811,
+    "inhoud": "Constructieaudit, helper/prefix/patches, beeldfixture en beide kerntests/voorpogingen, native rapport/synthetisch DOCX/beelden, analyses/buildlog/freeze en manifest; geen target/dist/ELF."
+  }
+}
