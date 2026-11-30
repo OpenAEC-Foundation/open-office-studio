@@ -9,7 +9,7 @@
   "workflowRegistration": false,
   "tests": {
     "portableGuards": {
-      "pass": 37,
+      "pass": 40,
       "fail": 0,
       "skip": 0
     },
@@ -44,7 +44,7 @@
     },
     {
       "path": "scripts/windows-c2-combination-case-20261130.mjs",
-      "sha256": "6da98fdffb898b562d1eb7b65b6c27a044c647408333ac91fdcb10439a85aabf"
+      "sha256": "ea914c9483c187ea0fbd5a78a9941a1bc685b6ce05712d523ef0dd2d9182ab01"
     },
     {
       "path": "scripts/windows-c2-combination-feedback-guard-20261130.mjs",
@@ -76,7 +76,7 @@
     },
     {
       "path": "scripts/windows-c2-extensions-20261130.mjs",
-      "sha256": "53028657f4e122ced7499db041743d3b6ca7ef23f1c6c149f625676036f7fbb1"
+      "sha256": "02110bb548a37b5447f57982305ed1ffecc99d7626198928fdaa9302a7a26809"
     },
     {
       "path": "scripts/windows-c2-extensions-20261130.test.mjs",
@@ -168,11 +168,11 @@
     },
     {
       "path": "scripts/windows-c2-save-ui-20261130.mjs",
-      "sha256": "54a6adfa10718b2e1fa278cc6cc6ae2b046909a427ca93bf6f9e71c99494c1d5"
+      "sha256": "3510da79f70e5c55eedd8df7297579d1c4197bf576bdb0330932699e67ec9ac5"
     },
     {
       "path": "scripts/windows-c2-save-ui-20261130.test.mjs",
-      "sha256": "f044102715a42042cd262f6aab128a4d1befceade4fccc983303ab87e2eb70eb"
+      "sha256": "69a7ddb1890e0c0e6e7aa9838586e6708c7e9625f061520ea3a74ddc635f7172"
     },
     {
       "path": "docs/tests/windows-c2-combination-20261130/ui-save-qualification.json",
@@ -181,6 +181,14 @@
     {
       "path": ".github/workflows/windows-c2-combination-20261130.yml",
       "sha256": "9136f987baac14b2753a95733b7ef8a7635510e2bf1d8228b63a5575144cd318"
+    },
+    {
+      "path": "docs/tests/windows-c2-combination-20261130/title-wait-correction.json",
+      "sha256": "10ae2c825f7f6fdd47650ee1614c192fee555e291d76f5efd9376512920de752"
+    },
+    {
+      "path": "docs/tests/windows-c2-combination-20261130/case-isolation-plan.json",
+      "sha256": "ae4b68b67e5cb316eb59bea527fc500d697b11ed36e6e4893354a06d7da2f098"
     }
   ],
   "hashRepresentation": "Canonical Git blob bytes; Windows text checkout CRLF is not silently equated to raw LF byte hashes",
@@ -196,5 +204,7 @@
   ],
   "saveTerminalPolicy": "SOURCE_QUALIFIED_DIRTY_TO_CLEAN_SAME_DOCUMENT_READY_NO_DIALOG_THEN_ONE_DISK_READ",
   "passiveNetworkTerminal": "SUPPLEMENTAL; UNKNOWN if absent; observedfailure alwaysFAIL",
-  "noOpPolicy": "UNCHANGED_NO_SAVE_REQUESTED; no globalOS-no-write claim"
+  "noOpPolicy": "UNCHANGED_NO_SAVE_REQUESTED; no globalOS-no-write claim",
+  "titleWaitCorrectionPendingReview": true,
+  "caseIsolationEnabled": false
 }

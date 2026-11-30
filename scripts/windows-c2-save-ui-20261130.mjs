@@ -6,10 +6,11 @@ export function readSaveUi(options={}){
  const save=document.querySelector('.office-snelletoegang button:has(.lucide-save)'),saveAs=document.querySelector('.office-snelletoegang button:has(.lucide-save-all)');
  const state={at:Date.now(),timeOrigin:performance.timeOrigin,url:location.href,title:document.title,tabCount:tabs.length,id:tab?.getAttribute('data-tabblad'),kind:tab?.getAttribute('data-soort'),name:tab?.querySelector('.office-tabnaam')?.textContent,dirty:!!tab?.classList.contains('is-gewijzigd'),saveReady:!!save&&!save.disabled&&!!saveAs&&!saveAs.disabled,dialogs:[...document.querySelectorAll('[role=dialog],[role=alertdialog]')].filter(visible).map(d=>d.textContent.slice(0,1500)),errors:[...document.querySelectorAll('.office-melding[data-toon=fout]')].filter(visible).map(e=>e.textContent.slice(0,1500))};
  if(!options.until)return state;
+ if(state.errors.length||state.tabCount!==1||(options.id&&state.id!==options.id))return state;
  if(options.allowInitialSaveAsPending&&state.dialogs.length&&!state.errors.length&&state.dialogs.every(d=>d.trimStart().startsWith('Save as')))return false;
- if(state.dialogs.length||state.errors.length||state.tabCount!==1||(options.id&&state.id!==options.id))return state;
+ if(state.dialogs.length)return state;
  if(options.until==='dirty')return state.dirty&&state.saveReady?state:false;
- return !state.dirty&&state.saveReady?state:false;
+ return !state.dirty&&state.saveReady&&!/[•●]/.test(state.title)?state:false;
 }
 export function assertUiReady(state){assert.equal(state.tabCount,1);assert(state.id&&state.kind&&state.name);assert.equal(state.saveReady,true);assert.deepEqual(state.dialogs,[]);assert.deepEqual(state.errors,[]);}
 export function qualifyUiSave(before,after,expectedName=before.name){
@@ -27,3 +28,5 @@ export async function uiDiskSnapshot({proof,metadata,read,inspect,record,now=Dat
  for(const k of['bytes','mtimeMs','birthtimeMs','windowsAttributes'])assert.equal(record.afterRead[k],record.beforeRead[k],'File changed during post-UI-terminal read: '+k);
  record.snapshot=inspect(bytes);return{bytes,snapshot:record.snapshot};
 }
+
+export function recordUiTerminal(record,before,after,expectedName=before.name){record.beforeUi=before;(record.terminalUiStates??=[]).push(after);return qualifyUiSave(before,after,expectedName);}

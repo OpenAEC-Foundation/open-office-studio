@@ -21,3 +21,7 @@ FAIL is retained: first Writer preflight could not observe a matching save termi
 ## Pending source-qualified UI save observation
 
 The7c7d original failure remains unchanged. New QA observes actual dirty beforeCtrlS and same-tab clean/save-ready/no-dialog afterwards, qualified against exact C2 source; then one stat-bracketed XMLread plus required normalquit/newPID. Passive CDP trace stays supplemental UNKNOWN when absent; any observed readonly/error is still FAIL and no atomic-write/backend receipt is invented. Isolation no-ops request no save. Explicit New initial native SaveAs can establish an observed UI+disk workingfile transition while its unobserved token remains UNKNOWN. See ui-save-qualification.json.37pure guards pass; no new runtime allocation/dispatch.
+
+## Pending title-wait synchronization correction
+
+Original464110 remainsFAIL and is retained on8971dcdb. The condition wait now includes the already-required clean title within the same30s bound; no pause or criterion removal. Before/returnedterminalUI states are recorded before assertions and supplemental transport is retained even on failure.40pure checks pass. Case-isolation-plan.json is NOT enabled; unknown save/driver/lifecycle conditions still hardSTOP. No new allocation or run.

@@ -1,0 +1,21 @@
+{
+  "previousFreeze": "f4e1cb7b6e587db1ab9b664df3e7c160d0f79bc9",
+  "originalFailureProofCommit": "8971dcdbb3651cc70823a824d50cf3ba315512a9",
+  "change": "Same existing clean conjunction, now including title marker, is waited before returning terminal UI state. Same30s bound; no arbitrary pause/relaxedcriterion. Dialog/error/wrongtab directFAIL. Before/returnedterminalUI states retained before qualification and supplemental transport retained in finally for success/failure; primary error preserved.",
+  "tests": {
+    "pass": 40,
+    "fail": 0,
+    "skip": 0,
+    "new": [
+      "Exact pending-late-clean-title frame then complete clean title",
+      "Permanent dirty title/busy does not qualify; error/wrongtab fails",
+      "Before and all returned terminalstates preserved even if assertion fails"
+    ]
+  },
+  "limits": [
+    "No new host,run,download or product change",
+    "Original464110 remainsFAIL with correct retained UndoXML, incomplete overall core and extensions",
+    "Case isolation only unsafe-until-reviewed plan; current controller still hardSTOP",
+    "Raw afterUIstate from historical failure is not reconstructed as observed"
+  ]
+}
