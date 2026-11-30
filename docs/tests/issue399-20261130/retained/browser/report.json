@@ -1,0 +1,20 @@
+{
+  "source": "0c2e1c6c8a9b157a0a6070a33c02af0229d987b9",
+  "platform": "win32",
+  "route": "Suite browser /",
+  "native": false,
+  "records": [
+    {
+      "name": "preflight",
+      "expected": "Een mooi woord",
+      "actual": "Titel van de presentatie",
+      "passed": false,
+      "bytes": 28245,
+      "sha256": "3b8388f0b0200c887dddeb85138fa0b5732df3d4a442ba3fdb55275359641c34"
+    }
+  ],
+  "errors": [],
+  "passed": false,
+  "browser": "151.0.7922.34",
+  "failure": "AssertionError [ERR_ASSERTION]: preflight\n+ actual - expected\n\n+ 'Titel van de presentatie'\n- 'Een mooi woord'\n\n    at save (file:///C:/Users/alper/Desktop/Documents/ChatGPT/code%20slaafjes/work/oos-fix-399-presentation-word-delete-20261130/qa/issue399/browser.mjs:43:10)\n    at async file:///C:/Users/alper/Desktop/Documents/ChatGPT/code%20slaafjes/work/oos-fix-399-presentation-word-delete-20261130/qa/issue399/browser.mjs:48:13"
+}
