@@ -1,0 +1,819 @@
+{
+  "datum": "2026-11-30",
+  "basis_commit": "83a1396c9cd39a29910953fd29260f37c91784c6",
+  "onderwerp": "Private fontcacheadapter gebruikt canonieke tekstoffset na structurele prefix; 13 hits, nog geen native acceptatie",
+  "basis": "Private cachekern a6d239183535d4dbfe0474a9d27dba330f810d6aa711d3e6bffa6253beabe1d2; normale actieve kern269db als semantische en timingreferentie. Productbron ongewijzigd.",
+  "diagnose": {
+    "bron": {
+      "basis_manifest_bestanden": 4421,
+      "definitieve_manifest_bestanden": 4421,
+      "wijzigingen": [
+        {
+          "bestand": "crates/docx-edit/src/bridge/local.rs",
+          "voor": "3793c6c501fb1755c887f621cf96cf5929e05a2574aec55cc6c5beaeab69fcb0",
+          "na": "43ea5e48f8f2d2ba1ad81727ce17fc0f0489a52cd19f4b97663c607869e9deaa"
+        },
+        {
+          "bestand": "crates/docx-edit/src/engine.rs",
+          "voor": "791f63100685b37a895dfdb542f56edf26e01a511231641500d844f3fd0e69c6",
+          "na": "1fdbef11566f912999106c1fdc1d9b9ee9bb9a29a1c7f1044d4e938e047347d8"
+        },
+        {
+          "bestand": "crates/docx-edit/src/engine/font_reuse.rs",
+          "voor": "788c3f5748831395a07634c5e3c1e9b0134553bdf41ecd7a3928a1b17ded0a6c",
+          "na": "498bbff5201b834525c1fc1534319e8fd68562c041a87f61a572f8ed48b400d4"
+        },
+        {
+          "bestand": "crates/docx-edit/src/wasm.rs",
+          "voor": "7c5833ce6a7ead4e51c387d79bf066d8484f0556e41c41a73ce095140e9bd3e8",
+          "na": "e124f4231094e86edfeaba9b3b4498d85bbdcd1d5d375b632b413d65fa9753aa"
+        },
+        {
+          "bestand": "crates/docx-layout/src/measure_blocks.rs",
+          "voor": "324ac48d65b761230d5fc2e3e1313db79bdf256d53a9e493159338a369402041",
+          "na": "08041c2c7ce355d1f89d0b7eb367a5bc73a66b45258308fa31a539b7dc364b3d"
+        }
+      ],
+      "Cargo_lock_exact": true,
+      "rustfmt_alle_gewijzigde_bestanden_groen": true
+    },
+    "kern": {
+      "sha256": "5d3e6e70e3f6e6cdee87cbc72db97b81f52320947f7bc6e8cc84fa2ff23543fe",
+      "bytes": 24469774,
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "basis_actieve_wasm_sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81"
+    },
+    "abi": {
+      "zelfde_namen_en_soorten": true,
+      "imports": 30,
+      "exports": 298,
+      "grens": "Geen volledige functietypesignaturen of native instantiatie; bestaande SDK-glue wordt afzonderlijk in corpus gebruikt."
+    },
+    "funnel": {
+      "updates": 43,
+      "mutatiebewijzen": 19,
+      "gecertificeerd": 1,
+      "funnel": {
+        "offset": 18,
+        "mutatiebewijs-of-cachevoorbereiding": 24,
+        "geaccepteerd": 1
+      },
+      "toelating_en_hits_exact_zoals_eerdere_kern": true,
+      "alle_gemeten_diagnoses_bron_vector_stats_ongewijzigd": true
+    },
+    "mappingbewijs": {
+      "gevallen": [
+        {
+          "geval": "latin",
+          "stap": 0,
+          "raw_insertie": 66687,
+          "paragraafindex_start": 66618,
+          "lokale_tekststart": 66619,
+          "offset_bewijs": 69,
+          "offset_tekst": 68,
+          "herbouw_exact_volledige_bridge_en_resident": true,
+          "bijdrage_exact_volledige_resident": true,
+          "voor_en_na_bijdrage_gelijk": true
+        },
+        {
+          "geval": "unicode",
+          "stap": 0,
+          "raw_insertie": 66687,
+          "paragraafindex_start": 66618,
+          "lokale_tekststart": 66619,
+          "offset_bewijs": 69,
+          "offset_tekst": 68,
+          "herbouw_exact_volledige_bridge_en_resident": true,
+          "bijdrage_exact_volledige_resident": true,
+          "voor_en_na_bijdrage_gelijk": false
+        },
+        {
+          "geval": "herhaling",
+          "stap": 0,
+          "raw_insertie": 66687,
+          "paragraafindex_start": 66618,
+          "lokale_tekststart": 66619,
+          "offset_bewijs": 69,
+          "offset_tekst": 68,
+          "herbouw_exact_volledige_bridge_en_resident": true,
+          "bijdrage_exact_volledige_resident": true,
+          "voor_en_na_bijdrage_gelijk": true
+        },
+        {
+          "geval": "fout-na-goed",
+          "stap": 0,
+          "raw_insertie": 66687,
+          "paragraafindex_start": 66618,
+          "lokale_tekststart": 66619,
+          "offset_bewijs": 69,
+          "offset_tekst": 68,
+          "herbouw_exact_volledige_bridge_en_resident": true,
+          "bijdrage_exact_volledige_resident": true,
+          "voor_en_na_bijdrage_gelijk": true
+        },
+        {
+          "geval": "acht-opeenvolgend",
+          "stap": 0,
+          "raw_insertie": 66687,
+          "paragraafindex_start": 66618,
+          "lokale_tekststart": 66619,
+          "offset_bewijs": 69,
+          "offset_tekst": 68,
+          "herbouw_exact_volledige_bridge_en_resident": true,
+          "bijdrage_exact_volledige_resident": true,
+          "voor_en_na_bijdrage_gelijk": true
+        },
+        {
+          "geval": "acht-opeenvolgend",
+          "stap": 1,
+          "raw_insertie": 66691,
+          "paragraafindex_start": 66618,
+          "lokale_tekststart": 66619,
+          "offset_bewijs": 73,
+          "offset_tekst": 72,
+          "herbouw_exact_volledige_bridge_en_resident": true,
+          "bijdrage_exact_volledige_resident": true,
+          "voor_en_na_bijdrage_gelijk": true
+        },
+        {
+          "geval": "acht-opeenvolgend",
+          "stap": 2,
+          "raw_insertie": 66696,
+          "paragraafindex_start": 66618,
+          "lokale_tekststart": 66619,
+          "offset_bewijs": 78,
+          "offset_tekst": 77,
+          "herbouw_exact_volledige_bridge_en_resident": true,
+          "bijdrage_exact_volledige_resident": true,
+          "voor_en_na_bijdrage_gelijk": true
+        },
+        {
+          "geval": "acht-opeenvolgend",
+          "stap": 3,
+          "raw_insertie": 66698,
+          "paragraafindex_start": 66618,
+          "lokale_tekststart": 66619,
+          "offset_bewijs": 80,
+          "offset_tekst": 79,
+          "herbouw_exact_volledige_bridge_en_resident": true,
+          "bijdrage_exact_volledige_resident": true,
+          "voor_en_na_bijdrage_gelijk": false
+        },
+        {
+          "geval": "acht-opeenvolgend",
+          "stap": 4,
+          "raw_insertie": 66706,
+          "paragraafindex_start": 66618,
+          "lokale_tekststart": 66619,
+          "offset_bewijs": 88,
+          "offset_tekst": 87,
+          "herbouw_exact_volledige_bridge_en_resident": true,
+          "bijdrage_exact_volledige_resident": true,
+          "voor_en_na_bijdrage_gelijk": false
+        },
+        {
+          "geval": "acht-opeenvolgend",
+          "stap": 5,
+          "raw_insertie": 66709,
+          "paragraafindex_start": 66618,
+          "lokale_tekststart": 66619,
+          "offset_bewijs": 91,
+          "offset_tekst": 90,
+          "herbouw_exact_volledige_bridge_en_resident": true,
+          "bijdrage_exact_volledige_resident": true,
+          "voor_en_na_bijdrage_gelijk": true
+        },
+        {
+          "geval": "acht-opeenvolgend",
+          "stap": 6,
+          "raw_insertie": 66712,
+          "paragraafindex_start": 66618,
+          "lokale_tekststart": 66619,
+          "offset_bewijs": 94,
+          "offset_tekst": 93,
+          "herbouw_exact_volledige_bridge_en_resident": true,
+          "bijdrage_exact_volledige_resident": true,
+          "voor_en_na_bijdrage_gelijk": true
+        },
+        {
+          "geval": "acht-opeenvolgend",
+          "stap": 7,
+          "raw_insertie": 66718,
+          "paragraafindex_start": 66618,
+          "lokale_tekststart": 66619,
+          "offset_bewijs": 100,
+          "offset_tekst": 99,
+          "herbouw_exact_volledige_bridge_en_resident": true,
+          "bijdrage_exact_volledige_resident": true,
+          "voor_en_na_bijdrage_gelijk": true
+        },
+        {
+          "geval": "opmaak-vet",
+          "stap": 0,
+          "raw_insertie": 66687,
+          "paragraafindex_start": 66618,
+          "lokale_tekststart": 66619,
+          "offset_bewijs": 69,
+          "offset_tekst": 68,
+          "herbouw_exact_volledige_bridge_en_resident": true,
+          "bijdrage_exact_volledige_resident": true,
+          "voor_en_na_bijdrage_gelijk": true
+        },
+        {
+          "geval": "opmaak-lettertype",
+          "stap": 0,
+          "raw_insertie": 66687,
+          "paragraafindex_start": 66618,
+          "lokale_tekststart": 66619,
+          "offset_bewijs": 69,
+          "offset_tekst": 68,
+          "herbouw_exact_volledige_bridge_en_resident": true,
+          "bijdrage_exact_volledige_resident": true,
+          "voor_en_na_bijdrage_gelijk": true
+        },
+        {
+          "geval": "positief-gemengd-positief",
+          "stap": 0,
+          "raw_insertie": 66687,
+          "paragraafindex_start": 66618,
+          "lokale_tekststart": 66619,
+          "offset_bewijs": 69,
+          "offset_tekst": 68,
+          "herbouw_exact_volledige_bridge_en_resident": true,
+          "bijdrage_exact_volledige_resident": true,
+          "voor_en_na_bijdrage_gelijk": true
+        },
+        {
+          "geval": "positief-gemengd-positief",
+          "stap": 2,
+          "raw_insertie": 66699,
+          "paragraafindex_start": 66618,
+          "lokale_tekststart": 66619,
+          "offset_bewijs": 81,
+          "offset_tekst": 80,
+          "herbouw_exact_volledige_bridge_en_resident": true,
+          "bijdrage_exact_volledige_resident": true,
+          "voor_en_na_bijdrage_gelijk": true
+        },
+        {
+          "geval": "midden-alinea",
+          "stap": 0,
+          "raw_insertie": 33374,
+          "paragraafindex_start": 33274,
+          "lokale_tekststart": 33275,
+          "offset_bewijs": 100,
+          "offset_tekst": 99,
+          "herbouw_exact_volledige_bridge_en_resident": true,
+          "bijdrage_exact_volledige_resident": true,
+          "voor_en_na_bijdrage_gelijk": true
+        }
+      ],
+      "aantal": 17,
+      "waarvan_gelijke_bijdrage": 14,
+      "koude_extra_lezing_alle_43_semantische_uitkomsten_exact": true,
+      "verklaring": "Paragraafindex.start omvat voorafgaande block-embeds; LocalLowering.raw_start begint bij de tekst. Het waargenomen raw invoegpunt moet door de bestaande lokale mapper worden omgerekend, niet als paragraafindex-offset worden gebruikt. Hier verschil1, gerichte regressie controleert ook verschil2. Geen vaste aftrek."
+    },
+    "wrapper_dependencies": {
+      "alle_bestaande_dependencyversies_en_checksums_gelijk_aan_SDK_lock": true,
+      "alleen_eigen_wrapper_toegevoegd": true,
+      "wrapper_lock_packages": 53
+    },
+    "invarianten": "Alle19 gemeten diagnosepasses behouden bronbytes/vector/EngineStats. Alle43 toelatings-/hitprofielen exact zoals a6d. Koude extra modellezing behoudt alle43 semantische uitkomsten. Zelfde collector verwerkt volledige bijdragen; geen nagebouwde fontlogica.",
+    "oorzaak": "Zeventien afwijzingen vergelijken paragraafindex-offset met lokale tekstoffset: index.start omvat voorafgaande block-embeds, lokale raw_start begint bij de tekst. Omrekening van het waargenomen raw invoegpunt via bestaande LocalLowering::offset geeft alle17 herbouwde paragrafen exact gelijk aan volledige bridge én koude residentprojectie, met exacte volledige fontbijdrage. Veertien bijdragen gelijk, drie terecht verschillend. Eén ander geval heeft geen bruikbare seed.",
+    "hosttests": "Vier bestaande cachetests en26 layout-fonttests groen; geen volledige Rustworkspace of clippy.",
+    "meetgrens": "Diagnose bouwt extra volledige blokken en serialiseert modellen; geen representatieve snelheidsmeting. Diagnosecode niet in correctiekern."
+  },
+  "correctie": {
+    "bron": {
+      "basis_manifest_bestanden": 4421,
+      "definitieve_manifest_bestanden": 4421,
+      "wijzigingen": [
+        {
+          "bestand": "crates/docx-edit/src/engine/font_reuse.rs",
+          "voor": "788c3f5748831395a07634c5e3c1e9b0134553bdf41ecd7a3928a1b17ded0a6c",
+          "na": "1d976ebf30189ad30fde49be114b334a6efa997282c3fb7f0f6008f141d2ddeb"
+        },
+        {
+          "bestand": "crates/docx-edit/src/engine/font_reuse_tests.rs",
+          "voor": "e6c41444a572344b68746a12b343f015acb6770b079c5f6c180dad29c321082f",
+          "na": "259a7e5c4b75728190ae9bb5649c849b60d520bc48621db46d96fcc61bbf6d68"
+        }
+      ],
+      "Cargo_lock_exact": true,
+      "rustfmt_alle_gewijzigde_bestanden_groen": true
+    },
+    "wijziging": "Alleen private engine/font_reuse.rs en regressietest. Raw insertion.start via bestaande lokale mapper omzetten; None geeft terugval. TextEdit gebruikt die lokale tekstoffset. Geen vaste -1, geen wijziging van paragraafindex, geëxporteerde caret-inference of mutatiebewijs. Alle bron/token/epoch/env/aux-input/preview/pending/partial/retentie/seed/bounds/bijdrageguards blijven behouden. Alleen fontresultaat hergebruikt; geen resident-body/paginacache over epochs.",
+    "regressie": "Nieuwe test faalt met oude private adapter bij één voorafgaand tabelblok, na correcte herbouw/full-oraclevergelijking. Na correctie18 combinaties groen:0/1/2 voorafgaande tabellen ×Latin/emoji/Arabisch ×overerven/kleur. Controleert verschillende offsetstelsels, exacte volledige paragraaf, fontuitkomst en bron/vector/EngineStats.",
+    "hosttests": "Vijf hergebruiktests en tien bestaande triggerroutetests groen; volledige definitieve editorlib/Rustworkspace/clippy niet herhaald. Wasm32-only tests niet door hosttest geaccepteerd.",
+    "kern": {
+      "sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01",
+      "bytes": 24666017,
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "basis_actieve_wasm_sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81"
+    },
+    "bouw": [
+      {
+        "naam": "wasm",
+        "code": 0,
+        "seconden": 173.06684900308028,
+        "opdracht": [
+          "cargo",
+          "build",
+          "-p",
+          "betteroffice-docx-edit",
+          "--lib",
+          "--features",
+          "wasm,tiff,metafile,heap-stats",
+          "--target",
+          "wasm32-unknown-unknown",
+          "--release",
+          "--locked",
+          "--offline"
+        ]
+      },
+      {
+        "naam": "bindgen",
+        "code": 0,
+        "seconden": 7.286935391835868,
+        "opdracht": [
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/font-hergebruik/gereedschap/bindgen/wasm-bindgen",
+          "--target",
+          "web",
+          "--out-name",
+          "docx_edit",
+          "--out-dir",
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/font-mapping/kern",
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/font-mapping/target-wasm/wasm32-unknown-unknown/release/docx_edit.wasm"
+        ]
+      },
+      {
+        "naam": "optimalisatie",
+        "code": 0,
+        "seconden": 79.15862914500758,
+        "opdracht": [
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/font-hergebruik/gereedschap/binaryen/bin/wasm-opt",
+          "-O3",
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/font-mapping/kern/docx_edit_bg.wasm",
+          "-o",
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/font-mapping/kern/opt.wasm"
+        ]
+      }
+    ],
+    "abi": {
+      "zelfde_namen_en_soorten": true,
+      "imports": 30,
+      "exports": 298,
+      "grens": "Geen volledige functietypesignaturen of native instantiatie; bestaande SDK-glue wordt afzonderlijk in corpus gebruikt."
+    },
+    "rustfmt": "Alle twee correctie- en vijf diagnosebestanden groen; beide SDK Cargo.lock bytegelijk."
+  },
+  "corpus": {
+    "geslaagd": true,
+    "gevallen": 30,
+    "updates": 43,
+    "velden": [
+      "font_sha256",
+      "blokken_sha256",
+      "layout_sha256",
+      "frame_sha256",
+      "layout_fout",
+      "staat_sha256"
+    ],
+    "alle_layouts_en_frames_gelukt": true,
+    "bron_en_vector_na_font_en_layout_exact": true,
+    "referentie_wasm": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81",
+    "kandidaat_wasm": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01",
+    "grens": "Componenthashes, geen native of pixelacceptatie."
+  },
+  "dekking": {
+    "updates": 43,
+    "hits": 13,
+    "gecertificeerd": 13,
+    "stappen": [
+      {
+        "geval": "latin",
+        "stap": 0,
+        "gecertificeerd": true,
+        "hit": 1
+      },
+      {
+        "geval": "unicode",
+        "stap": 0,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "leeg-tekst",
+        "stap": 0,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "herhaling",
+        "stap": 0,
+        "gecertificeerd": true,
+        "hit": 1
+      },
+      {
+        "geval": "herhaling",
+        "stap": 1,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "andere-font",
+        "stap": 0,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "andere-uitlijning",
+        "stap": 0,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "andere-delete",
+        "stap": 0,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "andere-split",
+        "stap": 0,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "marges",
+        "stap": 0,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "documentmetadata",
+        "stap": 0,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "commentaar",
+        "stap": 0,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "nieuwe-story",
+        "stap": 0,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "headertekst",
+        "stap": 0,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "twee-posities",
+        "stap": 0,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "te-groot",
+        "stap": 0,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "zelfde-opmaak",
+        "stap": 0,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "pending",
+        "stap": 0,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "pending",
+        "stap": 1,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "pending",
+        "stap": 2,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "fout-na-goed",
+        "stap": 0,
+        "gecertificeerd": true,
+        "hit": 1
+      },
+      {
+        "geval": "fout-na-goed",
+        "stap": 1,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "alleen-delete",
+        "stap": 0,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "alleen-opmaak",
+        "stap": 0,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "twee-auteurs",
+        "stap": 0,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "lege-update",
+        "stap": 0,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "wijzigingsvoorstel",
+        "stap": 0,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "acht-opeenvolgend",
+        "stap": 0,
+        "gecertificeerd": true,
+        "hit": 1
+      },
+      {
+        "geval": "acht-opeenvolgend",
+        "stap": 1,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "acht-opeenvolgend",
+        "stap": 2,
+        "gecertificeerd": true,
+        "hit": 1
+      },
+      {
+        "geval": "acht-opeenvolgend",
+        "stap": 3,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "acht-opeenvolgend",
+        "stap": 4,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "acht-opeenvolgend",
+        "stap": 5,
+        "gecertificeerd": true,
+        "hit": 1
+      },
+      {
+        "geval": "acht-opeenvolgend",
+        "stap": 6,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "acht-opeenvolgend",
+        "stap": 7,
+        "gecertificeerd": true,
+        "hit": 1
+      },
+      {
+        "geval": "opmaak-vet",
+        "stap": 0,
+        "gecertificeerd": true,
+        "hit": 1
+      },
+      {
+        "geval": "opmaak-lettertype",
+        "stap": 0,
+        "gecertificeerd": true,
+        "hit": 1
+      },
+      {
+        "geval": "opmaak-hyperlink",
+        "stap": 0,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "positief-gemengd-positief",
+        "stap": 0,
+        "gecertificeerd": true,
+        "hit": 1
+      },
+      {
+        "geval": "positief-gemengd-positief",
+        "stap": 1,
+        "gecertificeerd": false,
+        "hit": 0
+      },
+      {
+        "geval": "positief-gemengd-positief",
+        "stap": 2,
+        "gecertificeerd": true,
+        "hit": 1
+      },
+      {
+        "geval": "begin-alinea",
+        "stap": 0,
+        "gecertificeerd": true,
+        "hit": 1
+      },
+      {
+        "geval": "midden-alinea",
+        "stap": 0,
+        "gecertificeerd": true,
+        "hit": 1
+      }
+    ]
+  },
+  "levensduur": {
+    "geslaagd": true,
+    "gevallen": [
+      {
+        "kind": "eenmalig",
+        "font_en_layout_en_frame_en_bron_en_vector_exact": true,
+        "vooraf_gecertificeerd": true,
+        "hits": 1
+      },
+      {
+        "kind": "opnieuw-laden",
+        "font_en_layout_en_frame_en_bron_en_vector_exact": true,
+        "vooraf_gecertificeerd": true,
+        "hits": 0
+      },
+      {
+        "kind": "opnieuw-openen",
+        "font_en_layout_en_frame_en_bron_en_vector_exact": true,
+        "vooraf_gecertificeerd": true,
+        "hits": 0
+      },
+      {
+        "kind": "lokaal-uit",
+        "font_en_layout_en_frame_en_bron_en_vector_exact": true,
+        "vooraf_gecertificeerd": true,
+        "hits": 0
+      },
+      {
+        "kind": "andere-omgeving",
+        "font_en_layout_en_frame_en_bron_en_vector_exact": true,
+        "vooraf_gecertificeerd": true,
+        "hits": 0
+      },
+      {
+        "kind": "foute-update",
+        "font_en_layout_en_frame_en_bron_en_vector_exact": true,
+        "vooraf_gecertificeerd": true,
+        "hits": 0
+      },
+      {
+        "kind": "layout-voor-font",
+        "font_en_layout_en_frame_en_bron_en_vector_exact": true,
+        "vooraf_gecertificeerd": true,
+        "hits": 0
+      },
+      {
+        "kind": "mediabronnen",
+        "font_en_layout_en_frame_en_bron_en_vector_exact": true,
+        "vooraf_gecertificeerd": true,
+        "hits": 0
+      },
+      {
+        "kind": "scheidingsnoten",
+        "font_en_layout_en_frame_en_bron_en_vector_exact": true,
+        "vooraf_gecertificeerd": true,
+        "hits": 0
+      },
+      {
+        "kind": "directe-layout",
+        "font_en_layout_en_frame_en_bron_en_vector_exact": true,
+        "vooraf_gecertificeerd": true,
+        "hits": 1
+      }
+    ],
+    "bron_en_vector_ook_na_tweede_fontvraag_en_layout_exact": true,
+    "grens": "Echte Wasm via bestaande SDK-glue; geen native GUI, pixelvergelijking of langelevensduuracceptatie."
+  },
+  "levensduur_grens": "Tien echte gepaarde Wasm-gevallen via bestaande SDK-glue, gewone eindalinea als positieve controle. Gewone uitlezing en font direct naar retained-layout/frame hebben elk één hit; tweede fontuitlezing pas na die directe layout in dat extra geval. Reload/open/local-uit/env/fout/layout-voor-font/media/scheidingsnoten vallen terug. Exacte fonts/layout/frame/bron/vector. Geen native GUI/pixel- of langelevensduuracceptatie.",
+  "ABBA": {
+    "rondes": [
+      {
+        "naam": "proef-a-een",
+        "ms": {
+          "apply_ms": 172.81,
+          "font_ms": 2480.712,
+          "blocks_ms": 319.84,
+          "layout_ms": 783.307,
+          "frame_ms": 1850.566
+        },
+        "som_vijf_fasen_ms": 5607.234,
+        "gecertificeerd": 0,
+        "hits": 0,
+        "updates": 43,
+        "alle_zes_componentvelden_exact": true
+      },
+      {
+        "naam": "proef-b-een",
+        "ms": {
+          "apply_ms": 259.634,
+          "font_ms": 1617.922,
+          "blocks_ms": 1044.835,
+          "layout_ms": 774.64,
+          "frame_ms": 1829.508
+        },
+        "som_vijf_fasen_ms": 5526.538,
+        "gecertificeerd": 13,
+        "hits": 13,
+        "updates": 43,
+        "alle_zes_componentvelden_exact": true
+      },
+      {
+        "naam": "proef-b-twee",
+        "ms": {
+          "apply_ms": 259.309,
+          "font_ms": 1637.169,
+          "blocks_ms": 1066.321,
+          "layout_ms": 787.794,
+          "frame_ms": 1854.512
+        },
+        "som_vijf_fasen_ms": 5605.106,
+        "gecertificeerd": 13,
+        "hits": 13,
+        "updates": 43,
+        "alle_zes_componentvelden_exact": true
+      },
+      {
+        "naam": "proef-a-twee",
+        "ms": {
+          "apply_ms": 168.085,
+          "font_ms": 2496.576,
+          "blocks_ms": 333.638,
+          "layout_ms": 791.729,
+          "frame_ms": 1839.278
+        },
+        "som_vijf_fasen_ms": 5629.305,
+        "gecertificeerd": 0,
+        "hits": 0,
+        "updates": 43,
+        "alle_zes_componentvelden_exact": true
+      }
+    ],
+    "methode": "Vier verse Node-processen A/B/B/A, 43 updates per ronde met exacte corpusbewaking. API-intervallen apply_update_with_inference, fontquery, expliciete bloklezing, retained-layout en displayframe. Bron/hash/asserts buiten meetintervallen. Geen compilers, hosttests of behoudshashes tijdens definitieve vier rondes.",
+    "grens": "Componenten, geen native typing/feedback/FPS of algemene causale snelheidsclaim. Expliciete bloklezing is een corpuslezer; werkelijke native planner kan meerdere fontvragen vóór één sync/layout doen."
+  },
+  "proefproblemen": [
+    "Eerste diagnosecompilatie vergeleek BlockId met String in de extra full-modelzoeker. Gecorrigeerd naar BlockId::Str; compilerlog bewaard, daarna4hosttests en echte Wasm-corpuscontrole groen. Geen productfout hieruit afgeleid.",
+    "Negatieve regressietest is een opzettelijke voorproef op de ongewijzigde oude private adapter; verwachte afwijzing bij prefix1. Alle18 combinaties lopen na correctie door. Geen assert verzwakt."
+  ],
+  "behoud": {
+    "desktopreferenties_exact": 79,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 79
+  },
+  "besluit": {
+    "productpromotie": false,
+    "nieuwe_native_binary": false,
+    "native_snelheidsclaim": false,
+    "writer_lag_open": true,
+    "issues_of_migratiegebieden_gesloten": false
+  },
+  "niet_gedaan": [
+    "Geen nieuwe native GUI-/tussenfeedback-/typen/selectie/UndoRedo/bewaren/IME-/langelevensduur-/pixelacceptatie, installer of geïnstalleerde koppeling. Getrackte productcode/vendor/dist ongewijzigd.",
+    "Geen journaalfeature/schema3, andere platforms/edities/hosted/CI of volledige producttestsuite/TypeScript/frontend/native build. ABI alleen namen/soorten en daadwerkelijke SDK-glue-instanties; geen volledige signaturescan. Framebytes zijn geen volledige visuele dekking."
+  ],
+  "volgende_concrete_stap": "Toets de correctiekern e53dc privé in de normale native Linux-variant met eigen Xvfb/XDG/dbus en documentkopieën. Bewijs eerst daadwerkelijke kernhash, local-loweringstatus en cache-hits op de werkelijke fontworkerroute. Vervolgens tussentijdse zichtbare feedback tijdens invoer met volledige observatielog, bronexact Undo/Redo, selectie/vervangen, bewaren/verwerpen/nieuw document en late antwoorden; onafhankelijke documentcontrole en visueel bewijs. Pas daarna korte/rijke native ABBA. Geen promotie of issuevoltooiing zonder native bewijs. Overige issues/Rustgebieden daarna, Database laatst.",
+  "archief": {
+    "bestand": "2026-11-30-writer-font-offsetmapping.tar.gz",
+    "sha256": "cdb6dee89c6dd0f8560692d3aa92526f0ed519c26d257d6b10e9b6cdbc4c052d",
+    "bestanden": 102,
+    "manifest_sha256": "3a125fb1c0bd506a3e5e6b3a27686608dfbe1c1da61ad999a7091fd48bf8c01b",
+    "alle_manifestbestanden_teruggelezen_en_exact": true,
+    "uitgesloten": "Volledige SDK-kopieën, buildtargets en twee lokale Wasm/gluebundels. Volledige gewijzigde bronbestanden, patches, negatieve proef, koude modellen, bijdragen, afhankelijkheidslock, alle scripts/logs/uitkomsten opgenomen. Beide eigen kernen lokaal behouden."
+  }
+}
