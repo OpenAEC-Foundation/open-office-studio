@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "method": "Independent Python stdlib ZIP/CRC/XML of six actual existing browser DOCX downloads; no application execution",
+  "source": "fe4796f778524115e3769fcb88059b0588684d52",
+  "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+  "qaSource": "176f782590ba5dc51541633dddcb06480a5682b2",
+  "rawReportSha256": "e28435989e3e79c2e59d8c97f0a06f9b95ac73a911b67cbc5825cb9d43e3b34e",
+  "files": [
+    {
+      "name": "preflight-saved.docx",
+      "sha256": "809b8727fc2a4a770fd81200d0dc67f1a72e41b1899829ac6ce7b671b44304e2",
+      "body": "FN_BODY_C2",
+      "noteId": null,
+      "exactJoinStylesAndReferencePosition": true
+    },
+    {
+      "name": "preflight-reopened.docx",
+      "sha256": "730d7f4ac7699d7354c9ef3c280cd17784ef0e432658192a1d6a73fb683ac5ff",
+      "body": "FN_BODY_C2",
+      "noteId": null,
+      "exactJoinStylesAndReferencePosition": true
+    },
+    {
+      "name": "footnote-inserted.docx",
+      "sha256": "14edd1405c5f771d024c911901f00dcbb769f957c2bc4f5bc9dfb94077a4cfd5",
+      "body": "FN_BODY_C2",
+      "noteId": "1",
+      "exactJoinStylesAndReferencePosition": true
+    },
+    {
+      "name": "body-undo.docx",
+      "sha256": "14edd1405c5f771d024c911901f00dcbb769f957c2bc4f5bc9dfb94077a4cfd5",
+      "body": "FN_BODY_C2",
+      "noteId": "1",
+      "exactJoinStylesAndReferencePosition": true
+    },
+    {
+      "name": "body-redo.docx",
+      "sha256": "88b0109e46add4138bc82b3e69e941d866956f6151694b051c99d522f28f14d3",
+      "body": "XFN_BODY_C2",
+      "noteId": "1",
+      "exactJoinStylesAndReferencePosition": true
+    },
+    {
+      "name": "fresh-context-reopened.docx",
+      "sha256": "3a4a25f688fc636adae011e88fdb28e9c43fa8298d7281e8c21c46abd35c03cf",
+      "body": "RXFN_BODY_C2",
+      "noteId": "1",
+      "exactJoinStylesAndReferencePosition": true
+    }
+  ],
+  "insertionHistoryResetExplicit": true,
+  "focusWitnesses": 12,
+  "cleanup": {
+    "browserClosed": true,
+    "serverClosed": true,
+    "desktopRecordingStarted": false
+  },
+  "limits": [
+    "One C2 new-footnote body case only; no endnotes/PDF/numbering or native acceptance.",
+    "History checks cover ordinary text after deliberate insertion reload; no insertion-Undo claim.",
+    "Browser save/download and new-context import only, not a new browser process.",
+    "Original screenshots show the body reference and reload warning; bottom-of-page note area is outside the captured viewport."
+  ]
+}
