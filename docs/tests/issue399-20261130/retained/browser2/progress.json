@@ -1,0 +1,59 @@
+{
+  "source": "0c2e1c6c8a9b157a0a6070a33c02af0229d987b9",
+  "platform": "win32",
+  "route": "Suite browser /",
+  "native": false,
+  "records": [
+    {
+      "name": "preflight",
+      "expected": "Een mooi woord",
+      "actual": "Een mooi woord",
+      "passed": true,
+      "bytes": 28317,
+      "sha256": "62599e802ffe13614029d0b17cb69eb22b5b32c9de4eab83dda34081a5143f52"
+    },
+    {
+      "name": "preflight-fresh-browser",
+      "expected": "Een mooi woord!",
+      "actual": "Een mooi woord!",
+      "passed": true,
+      "bytes": 28318,
+      "sha256": "80cad8e6ffb4484552b6e87e816a2925e3e3fa61cb70ca49718cd8ef2a90acac"
+    },
+    {
+      "name": "word",
+      "expected": "Een mooi ",
+      "actual": "Een mooi ",
+      "passed": true,
+      "bytes": 28313,
+      "sha256": "3248e61def9ab699ae652655711a50e8de36bde638e484528ee61ca68a43a636"
+    },
+    {
+      "name": "trailing-spaces",
+      "expected": "Een mooi ",
+      "actual": "Een mooi ",
+      "passed": true,
+      "bytes": 28313,
+      "sha256": "3248e61def9ab699ae652655711a50e8de36bde638e484528ee61ca68a43a636"
+    },
+    {
+      "name": "punctuation",
+      "expected": "woord",
+      "actual": "woord",
+      "passed": true,
+      "bytes": 28310,
+      "sha256": "3b98f940215c41627813872bf1395eb2f820e7b4562f506eaa9162ba9d268e74"
+    },
+    {
+      "name": "dutch",
+      "expected": "één ",
+      "actual": "N ",
+      "passed": false,
+      "bytes": 28308,
+      "sha256": "c8f52d861fc349bdc2bb76aa0efb4bc72f184801823930dd0e1bbcf8e08ca949"
+    }
+  ],
+  "errors": [],
+  "passed": false,
+  "browser": "151.0.7922.34"
+}

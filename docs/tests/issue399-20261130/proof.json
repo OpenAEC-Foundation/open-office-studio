@@ -1,0 +1,570 @@
+{
+  "issue": 399,
+  "baseCommit": "55f303a170221ff518917cf0129149d9de842b42",
+  "productCommit": "0c2e1c6c8a9b157a0a6070a33c02af0229d987b9",
+  "productFileSha256": {
+    "scripts/presentatieengine-compatibiliteit.ts": "c5dbfa481e9bb6ba21a0ba63c432f82597b3c4e7de9569976670285d27a976de",
+    "scripts/presentatieengine-compatibiliteit.test.ts": "39c7a259cf0928fdcaaba6eebcff5a858903cfeb5aa335a87ff7cabd148cf9b4",
+    "scripts/presentatie-woordwissen.ts": "ad11ba47e172e7c559944cdb2e70f280849d406e4c7e4dced9b100faeb09769a",
+    "scripts/presentatie-woordwissen.test.ts": "b40c3efa308b14070f294efe11eb2d1d1ef5a00f3bf0cd33aadbf6864e50b1fd"
+  },
+  "packageChunkSha256": "e3c0950a4c3b1f03dcf8b67fa0cff523c24ce8722812251c97788e842fcbb85d",
+  "status": "PASS_BOUNDED_WINDOWS_HOST_BROWSER_ROUTE_NATIVE_PLATFORM_GATES_OPEN",
+  "unitTests": 19,
+  "rawIndependentXmlCheckpoints": 37,
+  "uniqueSuccessfulCheckpoints": 29,
+  "originalReproCommit": "391009cb4cb13039eb0356d897bc368f1306c1c5",
+  "independentXmlAuditSha256": "e9997515e446a4b6837df7eb90321fbe4e0a3fa3c10e021649d844bf1060d040",
+  "retained": [
+    {
+      "path": "retained/browser/preflight.pptx",
+      "bytes": 28245,
+      "sha256": "3b8388f0b0200c887dddeb85138fa0b5732df3d4a442ba3fdb55275359641c34"
+    },
+    {
+      "path": "retained/browser/preflight.xml",
+      "bytes": 990,
+      "sha256": "a4b6e9f80afc071f50c5f4a0f0caa31bf2435a0e6700d95cbd7e1ddbc30b0bb7"
+    },
+    {
+      "path": "retained/browser/progress.json",
+      "bytes": 462,
+      "sha256": "fc63222be72b05c72665cea07023e7d8e95302244e34fb9e5f2e7758d490dfe5"
+    },
+    {
+      "path": "retained/browser/report.json",
+      "bytes": 916,
+      "sha256": "a33ac9241a72f633e28dd933edbd2823d874770be1fefea20c2add2c8a4e4745"
+    },
+    {
+      "path": "retained/browser-extras/executed-browser.mjs",
+      "bytes": 8680,
+      "sha256": "46619e36f688e626489e666cabefb156eec26a96808df00e3b2f5b021a879a9c"
+    },
+    {
+      "path": "retained/browser-extras/formatted-after.pptx",
+      "bytes": 28749,
+      "sha256": "ff4233a091db4bf8e0b64e35171ebc3b55ec8ce2e0fa65888aa3ebf0ce7e95b5"
+    },
+    {
+      "path": "retained/browser-extras/formatted-after.xml",
+      "bytes": 1068,
+      "sha256": "5946716a49e75a5a6e9de7a4d23c73e18692e4fa332fb9a8b2ce137bdf0b0e0b"
+    },
+    {
+      "path": "retained/browser-extras/formatted-before.pptx",
+      "bytes": 28758,
+      "sha256": "a307c1eb49753381396f47ae94150b9fbc997f4f63adda8b93e5accc0a303d98"
+    },
+    {
+      "path": "retained/browser-extras/formatted-before.xml",
+      "bytes": 1109,
+      "sha256": "a822b42e46750f820ba065ec5db43174951cf9722e0b30bd39ab59466a888ebd"
+    },
+    {
+      "path": "retained/browser-extras/formatted-source.pptx",
+      "bytes": 28758,
+      "sha256": "a3396ac084dd64800f013b02e08b9fed529abdaeb8edfd8136464a071dc706f7"
+    },
+    {
+      "path": "retained/browser-extras/formatted.png",
+      "bytes": 90499,
+      "sha256": "53a6180c38b3afffefc9d4d46f77bf036fbac3f67f436ac9a7845ffaf5ee8e39"
+    },
+    {
+      "path": "retained/browser-extras/ordinary-backspace.pptx",
+      "bytes": 28316,
+      "sha256": "b0460aae3ae5fc7dd43a87e902da38471c9bb68206eaf2d289433e1bd19c97a2"
+    },
+    {
+      "path": "retained/browser-extras/ordinary-backspace.xml",
+      "bytes": 1105,
+      "sha256": "4328e5d7364c672b4d3185d4c7d5b71cefc7abd11f1a8d984ad4fe20797114a6"
+    },
+    {
+      "path": "retained/browser-extras/progress.json",
+      "bytes": 7134,
+      "sha256": "eb381d0a9af7fdc44e256b80f975752f9e15fd79892581b6f9be2cea8f32d40a"
+    },
+    {
+      "path": "retained/browser-extras/rapid-before.pptx",
+      "bytes": 28799,
+      "sha256": "6cf18a68ec618a57e40517d27e2e435a20f4b7fbdeb3f63f52c2a798db11d8fd"
+    },
+    {
+      "path": "retained/browser-extras/rapid-before.xml",
+      "bytes": 1122,
+      "sha256": "e95888a322ec5b9b977f72a2252b3114027d1f44304e42403bdb937a4d34604e"
+    },
+    {
+      "path": "retained/browser-extras/rapid-source.pptx",
+      "bytes": 28799,
+      "sha256": "67514077412adbb5bbc12ee094a6d81b582025b7297f406e5a361f7cb667a48d"
+    },
+    {
+      "path": "retained/browser-extras/rapid-type-delete-delete-type.pptx",
+      "bytes": 28791,
+      "sha256": "ae5c82d2b29b242e65cca965d2334775986d70bd83d95886919d608f7edec83c"
+    },
+    {
+      "path": "retained/browser-extras/rapid-type-delete-delete-type.xml",
+      "bytes": 1106,
+      "sha256": "82d24e5906a1906cbe7f362739b4949905d99c756b48eefd1ea395c600349acf"
+    },
+    {
+      "path": "retained/browser-extras/report.json",
+      "bytes": 7133,
+      "sha256": "8df3b319b1c2b6c92f4ff01c73c7c5415c92917427c7fb78868b4c889f894800"
+    },
+    {
+      "path": "retained/browser2/dutch.pptx",
+      "bytes": 28308,
+      "sha256": "c8f52d861fc349bdc2bb76aa0efb4bc72f184801823930dd0e1bbcf8e08ca949"
+    },
+    {
+      "path": "retained/browser2/dutch.xml",
+      "bytes": 1094,
+      "sha256": "ce3f438c2269cf57d80997c512fe99c721f273e46929bb4e09ac277c071458e7"
+    },
+    {
+      "path": "retained/browser2/preflight-fresh-browser.pptx",
+      "bytes": 28318,
+      "sha256": "80cad8e6ffb4484552b6e87e816a2925e3e3fa61cb70ca49718cd8ef2a90acac"
+    },
+    {
+      "path": "retained/browser2/preflight-fresh-browser.xml",
+      "bytes": 1107,
+      "sha256": "7376722e312beefd025e1d37eb3d130234b62d2dce74e0b2e8d4bbd034c3e6ad"
+    },
+    {
+      "path": "retained/browser2/preflight.pptx",
+      "bytes": 28317,
+      "sha256": "62599e802ffe13614029d0b17cb69eb22b5b32c9de4eab83dda34081a5143f52"
+    },
+    {
+      "path": "retained/browser2/preflight.xml",
+      "bytes": 1106,
+      "sha256": "91a3c082aeb113a4062211509cf9e9a4950ca96b5bfb60801c84f60d2a1b8795"
+    },
+    {
+      "path": "retained/browser2/progress.json",
+      "bytes": 1594,
+      "sha256": "0d3dfd7dec9a8032ad1448924b879ec0dfdb1411647a90eb3242fed04282de14"
+    },
+    {
+      "path": "retained/browser2/punctuation.pptx",
+      "bytes": 28310,
+      "sha256": "3b98f940215c41627813872bf1395eb2f820e7b4562f506eaa9162ba9d268e74"
+    },
+    {
+      "path": "retained/browser2/punctuation.xml",
+      "bytes": 1097,
+      "sha256": "3b6b87d4e6f439ecde9a9e763628a90519fd30ee95dd6cad08907b54b997e4d5"
+    },
+    {
+      "path": "retained/browser2/report.json",
+      "bytes": 1992,
+      "sha256": "e14e946c1ac304f2675f720ec064ca2e542fd608818f7ab91212db3a5b055747"
+    },
+    {
+      "path": "retained/browser2/trailing-spaces.pptx",
+      "bytes": 28313,
+      "sha256": "3248e61def9ab699ae652655711a50e8de36bde638e484528ee61ca68a43a636"
+    },
+    {
+      "path": "retained/browser2/trailing-spaces.xml",
+      "bytes": 1101,
+      "sha256": "0f466153e4820e25144ccd3fa8207324d63290e9b83e268fb7f87b92cb2b8911"
+    },
+    {
+      "path": "retained/browser2/word.pptx",
+      "bytes": 28313,
+      "sha256": "3248e61def9ab699ae652655711a50e8de36bde638e484528ee61ca68a43a636"
+    },
+    {
+      "path": "retained/browser2/word.xml",
+      "bytes": 1101,
+      "sha256": "0f466153e4820e25144ccd3fa8207324d63290e9b83e268fb7f87b92cb2b8911"
+    },
+    {
+      "path": "retained/browser3/combining-before.pptx",
+      "bytes": 28801,
+      "sha256": "8f10999953f7d53087b304e73863c8f697bd9544ba53fd5f661f4dd8b4ccbca6"
+    },
+    {
+      "path": "retained/browser3/combining-before.xml",
+      "bytes": 1119,
+      "sha256": "6058c639f7a5731133efeba8148fd9e193a4a12a538fb6ce801248f0e1a7c402"
+    },
+    {
+      "path": "retained/browser3/combining-source.pptx",
+      "bytes": 28801,
+      "sha256": "c9ceb85bf05304873aa8b969cd3f2fecb7e71030672f80dcce470faecb911716"
+    },
+    {
+      "path": "retained/browser3/combining.pptx",
+      "bytes": 28714,
+      "sha256": "46e8a2c83e7c9654e059e58431aeaee1c3c20da9c2cb7366452454438ee1aa15"
+    },
+    {
+      "path": "retained/browser3/combining.xml",
+      "bytes": 940,
+      "sha256": "28ac6734cf2b6a03903904f9b10843d930b6aae2836981009d7db75fbda2abdc"
+    },
+    {
+      "path": "retained/browser3/dutch-before.pptx",
+      "bytes": 28807,
+      "sha256": "7c286c083938a147e96db5a4adc9f59e95ba6c001e798809190479acdd5e0ab9"
+    },
+    {
+      "path": "retained/browser3/dutch-before.xml",
+      "bytes": 1124,
+      "sha256": "793f53e5884092b6efed55c3fd26ff05c1fc09e963dfaca112b98b88bf56b11b"
+    },
+    {
+      "path": "retained/browser3/dutch-source.pptx",
+      "bytes": 28807,
+      "sha256": "059780e9cc51631453c9f1a319a14db0307207843a2ad1b866e531b028b49749"
+    },
+    {
+      "path": "retained/browser3/dutch.pptx",
+      "bytes": 28791,
+      "sha256": "da372de1f9be9c1b7511dc2c954961329671d2e71b7a2b1e88be910058c8c482"
+    },
+    {
+      "path": "retained/browser3/dutch.xml",
+      "bytes": 1098,
+      "sha256": "b2ff2c50dbbfbf3171581ca08c4fde4aaa7c300dfa4c34d03e127e8c241c408a"
+    },
+    {
+      "path": "retained/browser3/emoji-before.pptx",
+      "bytes": 28823,
+      "sha256": "0dd89ddcb89cbce82343d673191dd2ba441c0ee7b813909dae106e42defb93de"
+    },
+    {
+      "path": "retained/browser3/emoji-before.xml",
+      "bytes": 1142,
+      "sha256": "f331b8fd2f3d14c731850e0e95b2247181b5f2194c3a325775984a8b0b555ae4"
+    },
+    {
+      "path": "retained/browser3/emoji-source.pptx",
+      "bytes": 28823,
+      "sha256": "0dc0bd005d12e5c7d09302c2c08e9a8eb86cbab1b3bfce9049fe46467da5ecd5"
+    },
+    {
+      "path": "retained/browser3/emoji.pptx",
+      "bytes": 28784,
+      "sha256": "0d6e8a84b5106fdfa289a5315d5b2ffefeed58be61355f9bd518304621094dbc"
+    },
+    {
+      "path": "retained/browser3/emoji.xml",
+      "bytes": 1096,
+      "sha256": "bc8a21ba29d968176f046a666ab517a6218536b3b76bbd14062f5983d20410b9"
+    },
+    {
+      "path": "retained/browser3/history-deleted.pptx",
+      "bytes": 28313,
+      "sha256": "3248e61def9ab699ae652655711a50e8de36bde638e484528ee61ca68a43a636"
+    },
+    {
+      "path": "retained/browser3/history-deleted.xml",
+      "bytes": 1101,
+      "sha256": "0f466153e4820e25144ccd3fa8207324d63290e9b83e268fb7f87b92cb2b8911"
+    },
+    {
+      "path": "retained/browser3/middle-before.pptx",
+      "bytes": 28803,
+      "sha256": "067d7790bab5eda39be096eec0c7d8379d6b1760c2895e74a343346f22c0235b"
+    },
+    {
+      "path": "retained/browser3/middle-before.xml",
+      "bytes": 1127,
+      "sha256": "0892ed6949f3aa0d32ae0cadf4bfefb4683620658b9894aa76b7ced5649a301f"
+    },
+    {
+      "path": "retained/browser3/middle-source.pptx",
+      "bytes": 28803,
+      "sha256": "8d193df66ac31eab91f128ae616070c1a5839626f6118d12e759a37141fe5264"
+    },
+    {
+      "path": "retained/browser3/middle.pptx",
+      "bytes": 28789,
+      "sha256": "14970ec3ebe0b328ca7a97ee0e04d31b1b761a5823869787bbd5d9e1f18b9943"
+    },
+    {
+      "path": "retained/browser3/middle.xml",
+      "bytes": 1103,
+      "sha256": "946c1c321d3c4a341cb9ee14fc6835802df42c41ff01a480dc18af70081e25fe"
+    },
+    {
+      "path": "retained/browser3/preflight-fresh-browser.pptx",
+      "bytes": 28318,
+      "sha256": "80cad8e6ffb4484552b6e87e816a2925e3e3fa61cb70ca49718cd8ef2a90acac"
+    },
+    {
+      "path": "retained/browser3/preflight-fresh-browser.xml",
+      "bytes": 1107,
+      "sha256": "7376722e312beefd025e1d37eb3d130234b62d2dce74e0b2e8d4bbd034c3e6ad"
+    },
+    {
+      "path": "retained/browser3/preflight.pptx",
+      "bytes": 28317,
+      "sha256": "62599e802ffe13614029d0b17cb69eb22b5b32c9de4eab83dda34081a5143f52"
+    },
+    {
+      "path": "retained/browser3/preflight.xml",
+      "bytes": 1106,
+      "sha256": "91a3c082aeb113a4062211509cf9e9a4950ca96b5bfb60801c84f60d2a1b8795"
+    },
+    {
+      "path": "retained/browser3/progress.json",
+      "bytes": 5130,
+      "sha256": "92a6a12eb01063413f988f6d8d5356b40b236f2812e8fd10fb98b1b91b6fae60"
+    },
+    {
+      "path": "retained/browser3/punctuation-before.pptx",
+      "bytes": 28800,
+      "sha256": "6d44ec31e845a217454202a759b1a15b70fc6a7d24a4e62b1612a5bb98ebf83c"
+    },
+    {
+      "path": "retained/browser3/punctuation-before.xml",
+      "bytes": 1121,
+      "sha256": "b4ba391fd250c9c7e85fc2cab132261633b97fdc563ae68414a3afaa9f03cf8d"
+    },
+    {
+      "path": "retained/browser3/punctuation-source.pptx",
+      "bytes": 28800,
+      "sha256": "b8d43f0b3f6b3c74c38e5deefa7a01a33b8e94f0bdd189424bd16e795ed04380"
+    },
+    {
+      "path": "retained/browser3/punctuation.pptx",
+      "bytes": 28784,
+      "sha256": "cf9fb08f5c04f96f5e9f35cc7fc0368140c9ee4d3642ef171aa82aed4393d1b3"
+    },
+    {
+      "path": "retained/browser3/punctuation.xml",
+      "bytes": 1097,
+      "sha256": "3b6b87d4e6f439ecde9a9e763628a90519fd30ee95dd6cad08907b54b997e4d5"
+    },
+    {
+      "path": "retained/browser3/report.json",
+      "bytes": 5636,
+      "sha256": "1bb6200db900e28e967f8f1241909b295ed3ad26f3b928b2053064c38f5c5668"
+    },
+    {
+      "path": "retained/browser3/selection-before.pptx",
+      "bytes": 28803,
+      "sha256": "51a70ef4afb0529663222a68724cad949ecc72151ed3892ac1f19e5759ef0abf"
+    },
+    {
+      "path": "retained/browser3/selection-before.xml",
+      "bytes": 1127,
+      "sha256": "0892ed6949f3aa0d32ae0cadf4bfefb4683620658b9894aa76b7ced5649a301f"
+    },
+    {
+      "path": "retained/browser3/selection-source.pptx",
+      "bytes": 28803,
+      "sha256": "3a32f6603aaeb2b51f1634a2d9a451259c6ed42ca10975c4ab48b5db3ccb3c19"
+    },
+    {
+      "path": "retained/browser3/selection.pptx",
+      "bytes": 28790,
+      "sha256": "b1eabce97481db8b7ffb229901d19a711fd58beb09112a8afcffdc7da63ad2f5"
+    },
+    {
+      "path": "retained/browser3/selection.xml",
+      "bytes": 1104,
+      "sha256": "ea29f4ca5ea92a314674b54a8705ab6fb0c490c27d707dba1980ebabca43507a"
+    },
+    {
+      "path": "retained/browser3/start-before.pptx",
+      "bytes": 28803,
+      "sha256": "77a082b863644855d7169cd05bcf31082223415a09d98decc716e16bf6c02645"
+    },
+    {
+      "path": "retained/browser3/start-before.xml",
+      "bytes": 1127,
+      "sha256": "0892ed6949f3aa0d32ae0cadf4bfefb4683620658b9894aa76b7ced5649a301f"
+    },
+    {
+      "path": "retained/browser3/start-source.pptx",
+      "bytes": 28803,
+      "sha256": "f36b0821fb0f1c01bb5b14b7dffe045e730097e7b2ee736a02f62d6e502e0c2f"
+    },
+    {
+      "path": "retained/browser3/start.pptx",
+      "bytes": 28803,
+      "sha256": "77a082b863644855d7169cd05bcf31082223415a09d98decc716e16bf6c02645"
+    },
+    {
+      "path": "retained/browser3/start.xml",
+      "bytes": 1127,
+      "sha256": "0892ed6949f3aa0d32ae0cadf4bfefb4683620658b9894aa76b7ced5649a301f"
+    },
+    {
+      "path": "retained/browser3/trailing-spaces-before.pptx",
+      "bytes": 28804,
+      "sha256": "063eaaa3bc6705bfb6c72871451d16d1ca0a281da77a3257de4e777323242aad"
+    },
+    {
+      "path": "retained/browser3/trailing-spaces-before.xml",
+      "bytes": 1129,
+      "sha256": "11ee159994a489a04b4a38d662a65ac876cc98af95785dc8db550b1329f8bbbe"
+    },
+    {
+      "path": "retained/browser3/trailing-spaces-source.pptx",
+      "bytes": 28804,
+      "sha256": "e972f4d43cece823ee99be2b4e04a719c012bb07f02e450af36096066d2de110"
+    },
+    {
+      "path": "retained/browser3/trailing-spaces.pptx",
+      "bytes": 28787,
+      "sha256": "669312d63cf4804d78817c94239b612e1ce9c32d3d30d0761f38415fd3b2016d"
+    },
+    {
+      "path": "retained/browser3/trailing-spaces.xml",
+      "bytes": 1101,
+      "sha256": "0f466153e4820e25144ccd3fa8207324d63290e9b83e268fb7f87b92cb2b8911"
+    },
+    {
+      "path": "retained/browser3/word-before.pptx",
+      "bytes": 28803,
+      "sha256": "50d06b122d263c8e1d745a3fb72a58781fcb66c688df1455eb8962441066f0bd"
+    },
+    {
+      "path": "retained/browser3/word-before.xml",
+      "bytes": 1127,
+      "sha256": "0892ed6949f3aa0d32ae0cadf4bfefb4683620658b9894aa76b7ced5649a301f"
+    },
+    {
+      "path": "retained/browser3/word-source.pptx",
+      "bytes": 28803,
+      "sha256": "2de8ce6b7c5371b2ee2a1791c5e5140f0ffebf3b826eaf4ab9606bc9c1084863"
+    },
+    {
+      "path": "retained/browser3/word.pptx",
+      "bytes": 28787,
+      "sha256": "d9011d7df1c294ae728466c9bc7ade8245270ec75d2644d2d1095c344f5c88f7"
+    },
+    {
+      "path": "retained/browser3/word.xml",
+      "bytes": 1101,
+      "sha256": "0f466153e4820e25144ccd3fa8207324d63290e9b83e268fb7f87b92cb2b8911"
+    },
+    {
+      "path": "retained/browser4/executed-browser.mjs",
+      "bytes": 6888,
+      "sha256": "db8d6aedbf9f86dd0b9330eafe10adab965ed91370f01bb7b045f852a926661a"
+    },
+    {
+      "path": "retained/browser4/fresh-browser-reopen-type.pptx",
+      "bytes": 28317,
+      "sha256": "537a0e8a87174004883b842876e38d53683f0910eff24c8f6b161be67836f67b"
+    },
+    {
+      "path": "retained/browser4/fresh-browser-reopen-type.xml",
+      "bytes": 1106,
+      "sha256": "e766887f67688334eb53e7989e81543c18b543dcf8be2cfbbbc5358ad6da1b7e"
+    },
+    {
+      "path": "retained/browser4/fresh-reopen.png",
+      "bytes": 89659,
+      "sha256": "ce4859e09ee6a2b3824ed04043d7e947327079a5d2b0a7d8dd3d75a6590792b3"
+    },
+    {
+      "path": "retained/browser4/history-deleted.pptx",
+      "bytes": 28313,
+      "sha256": "3248e61def9ab699ae652655711a50e8de36bde638e484528ee61ca68a43a636"
+    },
+    {
+      "path": "retained/browser4/history-deleted.xml",
+      "bytes": 1101,
+      "sha256": "0f466153e4820e25144ccd3fa8207324d63290e9b83e268fb7f87b92cb2b8911"
+    },
+    {
+      "path": "retained/browser4/history-redo.pptx",
+      "bytes": 28313,
+      "sha256": "3248e61def9ab699ae652655711a50e8de36bde638e484528ee61ca68a43a636"
+    },
+    {
+      "path": "retained/browser4/history-redo.xml",
+      "bytes": 1101,
+      "sha256": "0f466153e4820e25144ccd3fa8207324d63290e9b83e268fb7f87b92cb2b8911"
+    },
+    {
+      "path": "retained/browser4/history-undo.pptx",
+      "bytes": 28317,
+      "sha256": "62599e802ffe13614029d0b17cb69eb22b5b32c9de4eab83dda34081a5143f52"
+    },
+    {
+      "path": "retained/browser4/history-undo.xml",
+      "bytes": 1106,
+      "sha256": "91a3c082aeb113a4062211509cf9e9a4950ca96b5bfb60801c84f60d2a1b8795"
+    },
+    {
+      "path": "retained/browser4/progress.json",
+      "bytes": 6893,
+      "sha256": "849f714e3cb29ade590cdd9c921146e16a53af5890392532689a4c75b571d0f4"
+    },
+    {
+      "path": "retained/browser4/report.json",
+      "bytes": 6892,
+      "sha256": "03cf2e2eeeb05b70bd87d492d545ce95664b2ef58f2fcde0dc0edada5d49e1e5"
+    },
+    {
+      "path": "retained/browser4/saved.png",
+      "bytes": 85469,
+      "sha256": "3ded7e903ebb3f66e088f98af495f3876374e77a29cf2f26d2c8ab0726643443"
+    },
+    {
+      "path": "retained/original-391009cb/native-boundaries.json",
+      "bytes": 1923,
+      "sha256": "3c39f0ef68caf9b21e2b0f8c2b0ba0db5fd6be8422afa0d7a2ee858846aa7b11"
+    },
+    {
+      "path": "retained/original-391009cb/pptx-baseline.pptx",
+      "bytes": 28316,
+      "sha256": "b0460aae3ae5fc7dd43a87e902da38471c9bb68206eaf2d289433e1bd19c97a2"
+    },
+    {
+      "path": "retained/original-391009cb/pptx-baseline.xml",
+      "bytes": 1104,
+      "sha256": "a08d7e550398cf21c792b02de391f286a6ff778b1a1ea79eaf04e547cd7c79bb"
+    },
+    {
+      "path": "retained/original-391009cb/README.md",
+      "bytes": 2736,
+      "sha256": "57c91e9d9828d96d310cf4787a48710ce71ac32a0771b0c3e620d02ab786b1dd"
+    }
+  ],
+  "oldWholeRunFailuresPreserved": [
+    "browser",
+    "browser2",
+    "browser3"
+  ],
+  "successfulFollowups": [
+    "browser4",
+    "browser-extras"
+  ],
+  "actualNative": false,
+  "ciStarted": false,
+  "appBuildPerformed": false,
+  "engineOrWasmChanged": false,
+  "issueClosed": false,
+  "mainTagReleaseChanged": false,
+  "cleanup": {
+    "allOwnedPlaywrightBrowsersClosed": true,
+    "privateViteServerStopped": true,
+    "cuaOrRecordingStarted": false
+  },
+  "remaining": [
+    "independent integration review on frozen candidate",
+    "Windows native WebView2",
+    "Linux native/browser host",
+    "macOS native Option+Backspace boundaries",
+    "actual native full-app quit/new-process reopen",
+    "standalone package binding",
+    "worker/collaborative route",
+    "browser read-only document acceptance"
+  ]
+}
