@@ -33,4 +33,12 @@ export function validateSelectedWindowsJob(job,r){
   return job;
 }
 
-export function assertFrozenWitnessBytes(path,local,bytes){if(/\.(docx|xlsx|pptx)$/.test(path))assert(local.equals(bytes),'Binary Office fixture must match exact bytes');else assert.equal(local.toString().replaceAll('\r\n','\n'),bytes.toString());}
+export function assertFrozenWitnessBytes(path,local,bytes){
+  if(local.equals(bytes))return; // Every exact file, including raw CRLF JSON and binary ZIP, is accepted unchanged.
+  const knownProgramText=/^scripts\/windows-c2-[a-z0-9-]+\.(mjs|ps1|py)$/.test(path);
+  const knownPlanText=/^docs\/tests\/windows-c2-combination-20261130\/(plan|request-template|extension-plan|template-fixtures|oracle-repair|ui-save-qualification|title-wait-correction|case-isolation-plan|readiness|pending-scopes-plan)\.json$/.test(path);
+  const knownWorkflow=path==='.github/workflows/windows-c2-combination-20261130.yml'||path==='qa/windows-c2-combination-20261130/workflow.yml.disabled';
+  assert(knownProgramText||knownPlanText||knownWorkflow,'Binary, unknown and retained raw proof inputs require exact bytes: '+path);
+  const utf8=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true});
+  assert.equal(utf8.decode(local).replaceAll('\r\n','\n'),utf8.decode(bytes).replaceAll('\r\n','\n'),'Known UTF8 program/plan/workflow may differ only by CRLF: '+path);
+}
