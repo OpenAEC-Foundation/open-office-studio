@@ -140,3 +140,20 @@ profile/package cleanup completed inside reserve with no residual own processes.
 The local metadata watcher ended normally; no local app/GUI/capture was opened.
 Root received the precise blocker/proof path for causal review and a separately
 authorized future scope; #27/#380/#401 remain NOTRUN.
+
+## Registration-only follow-up: issue403
+
+Integration accepted the bounded intermittent save-failure proposal and authorized
+one registration. [Issue403](https://github.com/OpenAEC-Foundation/open-office-studio/issues/403)
+was created in English with existing labels bug/presentatie/ui/formaten. Current
+AGENTS, issue-labels rules/template and live repository labels were read; the
+eight duplicate searches/descriptions plus a fresh exact error-name search found
+no scoped duplicate. The exact submitted body and verification receipt are
+save-triage/issue-body.md and registration.json. Automatic label workflow
+46429807013 SUCCESS explicitly verified issue403's module/type labels.
+
+Only this new issue was created; no priority, assignee, existing issue status,
+product code or native run was changed. #399 remains OPEN. Source/fixture/raw
+triage handoff remains bound to9a9b/4a3b/9235,22positive cases and the consumed
+allocation. Integration assigns the product implementor; this owner's Linux QA
+claim remains available only for an explicitly released future allocation.
