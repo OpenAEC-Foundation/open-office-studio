@@ -1,0 +1,87 @@
+# One explicitly released root allocation; immutable QA abed7a, application C1 unchanged.
+name: Linux C1 native extended allocated QA
+on:
+  push:
+    branches: [codex/linux-candidate-482-extended-20261130]
+    paths: [scripts/qa-linux-candidate-482/plan.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: linux-c1-native-extended-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OOS_ALLOCATION_TOKEN: 3a4a4c70-cd57-400c-ad61-67cb7af3d2cd
+      OOS_REQUEST_SHA256: 45e8781bd2e978906bcd3ea59501ec76af9157e1d6eeec4f7b63020f40e2aabf
+      PYTHONUTF8: '1'
+      OOS_CANDIDATE_SOURCE: ${{ github.workspace }}/.local/application-source
+      OOS_DRIVER_INSTALL_ROOT: ${{ github.workspace }}/.local/qa-tauri-driver
+    steps:
+      - name: Absolute host clock before checkout and dependencies
+        run: echo "OOS_JOB_START_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        timeout-minutes: 2
+        with:
+          fetch-depth: 2
+      - uses: actions/checkout@v4
+        timeout-minutes: 2
+        with:
+          ref: 7d34e682694dd5c9f4afaf525abd1627863e9883
+          path: .local/application-source
+      - name: Administrative single allocation immutable code source and expiry gates
+        run: |
+          python3 - <<'PY'
+          import datetime,hashlib,json,os,subprocess,time
+          from pathlib import Path
+          plan=json.loads(Path('scripts/qa-linux-candidate-482/plan.json').read_bytes());allocation=plan['allocation']
+          raw=Path(allocation['requestPath']).read_bytes();assert hashlib.sha256(raw).hexdigest()==os.environ['OOS_REQUEST_SHA256']==allocation['requestSha256']
+          request=json.loads(raw);assert request['singleIssued'] and request['noRetry'] and int(os.environ['GITHUB_RUN_ATTEMPT'])==1
+          assert request['nonce']==allocation['token']==os.environ['OOS_ALLOCATION_TOKEN']
+          assert request['workflowRef']==allocation['workflowRef']==os.environ['GITHUB_WORKFLOW_REF']
+          assert request['rootThread']=='01a1bf9c-9635-7733-aa46-eb3bd68262aa' and hashlib.sha256(request['rootGo'].encode()).hexdigest()==request['rootGoSha256']
+          start=float(os.environ['OOS_JOB_START_EPOCH']);issued=datetime.datetime.fromisoformat(request['issuedAt']).timestamp();expiry=datetime.datetime.fromisoformat(request['expiresAt']).timestamp()
+          assert issued<=start<=time.time() and start+25*60<=expiry and time.time()<expiry
+          assert request['qaCodeCommit']=='abed7a99987bdc0877e45fd2bb01d3864a63e1da'
+          assert subprocess.check_output(['git','rev-parse',request['qaCodeCommit']+'^{tree}'],text=True).strip()==request['qaCodeTree']
+          for item in request['immutableCodeFiles']:
+              data=Path(item['path']).read_bytes();assert len(data)==item['bytes'] and hashlib.sha256(data).hexdigest()==item['sha256'],item['path']
+          allowed={'scripts/qa-linux-candidate-482/plan.json',request['workflow'],'docs/tests/linux-candidate-482-20261130/activation/.gitattributes','docs/tests/linux-candidate-482-20261130/activation/request.json','docs/tests/linux-candidate-482-20261130/activation/activation.patch'}
+          changed=set(subprocess.check_output(['git','diff','--name-only',request['qaCodeCommit'],'HEAD'],text=True).splitlines());assert changed<=allowed,changed
+          assert subprocess.check_output(['git','-C',os.environ['OOS_CANDIDATE_SOURCE'],'rev-parse','HEAD'],text=True).strip()==request['application']['commit']
+          assert subprocess.check_output(['git','-C',os.environ['OOS_CANDIDATE_SOURCE'],'rev-parse','HEAD^{tree}'],text=True).strip()==request['application']['tree']
+          print('PASS exact root allocation immutable code source expiry and administrative diff; no product rebuild')
+          PY
+      - name: All prep ends by original jobstart plus7min; no appbuild
+        run: python3 scripts/qa-linux-candidate-482/budget.py prepare bash scripts/qa-linux-candidate-482/prepare-host.sh
+      - name: Native work15min maximum and original jobstart plus22min cutoff
+        run: python3 scripts/qa-linux-candidate-482/budget.py work dbus-run-session -- xvfb-run -a timeout --signal=TERM --kill-after=20s 15m node scripts/qa-linux-candidate-482/native.mjs .local/linux-candidate-482-native
+      - name: Owned package removal inside original jobstart plus23min cleanup reserve
+        if: always()
+        run: |
+          if test -f .local/linux-candidate-482-input/verified.json; then
+            python3 scripts/qa-linux-candidate-482/budget.py cleanup sudo apt-get remove -y open-office-studio
+          fi
+      - name: Verify upload reserve remains before collecting proof
+        id: reserve
+        if: always()
+        run: python3 scripts/qa-linux-candidate-482/budget.py upload
+      - name: Preserve raw execution and small input binding without product binaries or live profiles
+        if: always() && steps.reserve.outcome == 'success'
+        timeout-minutes: 2
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-c1-398-399-397-native-proof
+          include-hidden-files: true
+          if-no-files-found: warn
+          path: |
+            .local/linux-candidate-482-native
+            !.local/linux-candidate-482-native/profile/**
+            .local/linux-candidate-482-input/*-metadata.json
+            .local/linux-candidate-482-input/producer-*.json
+            .local/linux-candidate-482-input/canonical-report.json
+            .local/linux-candidate-482-input/verified.json

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "ready": false,
+  "ready": true,
   "executionImplemented": true,
-  "reason": "Adapter implemented, offline checked, DISABLED pending root review + exact package contract + host allocation",
+  "reason": "Single execution explicitly released by integration root after abed7a review; no retry or other scope",
   "application": {
     "commit": "7d34e682694dd5c9f4afaf525abd1627863e9883",
     "tree": "5a2a8a1008183a8c88ad7f7fcdbfba9fd211f064",
@@ -28,7 +28,20 @@
     "reportMember": "pakketcontrole-Linux.json",
     "centralDirectorySha256": "fd84b155f96dbfd317e848ca212eb633fbb0e6b73a859b75d11a82df42fa9128"
   },
-  "allocation": null,
+  "allocation": {
+    "approved": true,
+    "host": "ubuntu-22.04",
+    "token": "3a4a4c70-cd57-400c-ad61-67cb7af3d2cd",
+    "workflowRef": "OpenAEC-Foundation/open-office-studio/.github/workflows/linux-c1-extended-482.yml@refs/heads/codex/linux-candidate-482-extended-20261130",
+    "executionRun": null,
+    "issuedAt": "2026-11-30T10:15:39.077270+00:00",
+    "expiresAt": "2026-11-30T10:50:39.077270+00:00",
+    "singleIssued": true,
+    "noRetry": true,
+    "qaCodeCommit": "abed7a99987bdc0877e45fd2bb01d3864a63e1da",
+    "requestPath": "docs/tests/linux-candidate-482-20261130/activation/request.json",
+    "requestSha256": "45e8781bd2e978906bcd3ea59501ec76af9157e1d6eeec4f7b63020f40e2aabf"
+  },
   "host": {
     "required": "disposable Linux CI VM, exclusive operator, no user GUI",
     "proposedTimeoutMinutes": 25,
