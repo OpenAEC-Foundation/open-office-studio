@@ -11,6 +11,7 @@ import {installScript as feedbackInstall,inspectScript as feedbackInspect,offici
 import {withUtf8Clipboard,toolIdentity} from './clipboard.mjs';
 import {targetGuard} from './clipboard-contract.mjs';
 import {optionalScreenshot} from './diagnostics.mjs';
+import {tableCaretSteps,qualifyGoTo} from './table-caret.mjs';
 import {SavedXmlMismatch,persistedMismatch,isolatedAfterClose} from './isolation.mjs';
 import {names as referenceNames,qualify,seal,expectedFromSeal} from './references.mjs';
 const here=dirname(fileURLToPath(import.meta.url)), sha=b=>createHash('sha256').update(b).digest('hex');
@@ -208,6 +209,33 @@ async function feedbackControls(referenceCases,matrix){
  return {path,sha256:sealed.sha256};
 }
 
+async function qualifyNativeTableCaret(item){
+ // This supplemental gate is disabled until C3/source/package/host are explicitly bound.
+ assert.equal(config.candidateLabel,'C3');assert.equal(config.tableCaretProbe?.enabled,true,'Table position requires a separately reviewed C3 adapter allocation');
+ assert.equal(sha(await readFile(item.input)),'c32de032ca5ba726e9092a6d5fe52342fea9af6136cbbab20c5c023c1fdaf690');
+ assert.deepEqual(config.tableCaretProbe.uiSourceInputs?.map(p=>p.path),['src/tekst/zoeken/ZoekPaneel.tsx','src/tekst/zoeken/ganaar.ts','src/werkruimte/Dialoog.tsx','src/i18n/locales/en/writer.json'],'Exact four ordinary GoTo/dialog/translation inputs required');
+ for(const pin of config.tableCaretProbe.uiSourceInputs)assert.equal(sha(await readFile(join(sourceDir,pin.path))),pin.sha256,'Actual candidate UI source: '+pin.path);
+ try{
+  const result=await tableCaretSteps({press,type,click,probe,
+   sourceUnchanged:async()=>assert.equal(sha(await readFile(item.input)),item.sha256),
+   waitForDialog:()=>wait(()=>evaluate('return !!document.querySelector(".tw-venster[role=dialog]")'),'Real GoTo dialog must open'),
+   waitForTableChoice:script=>wait(async()=>{const value=await evaluate(script);try{return qualifyGoTo(value);}catch{return false;}},'Actual single Table1 choice must qualify'),
+   observe:script=>evaluate(script),
+   waitForDialogClosed:()=>wait(()=>evaluate('return !document.querySelector(".tw-venster[role=dialog]")'),'Actual numeric GoTo must close dialog'),
+   saveCheckpoint:save,
+   inspectTable:async(file,phase)=>{
+    const value=JSON.parse(execFileSync('python3',['-B',join(here,'table-oracle.py'),item.input,file,'--phase',phase],{encoding:'utf8'}));
+    await writeFile(file+'.table-position.json',JSON.stringify(value,null,2));record({tableSavedPosition:value});return value;
+   }
+  });
+  record({tableCaretQualification:result});return result;
+ }catch(error){
+  record({tableCaretQualificationFailure:{error:String(error),stack:error.stack}});
+  // A wrong marker/Undo/save is not an isolatable engine result. Stop before word-delete.
+  throw new Error('STOP: table caret positive control not qualified',{cause:error});
+ }
+}
+
 try{
  clipboardPrecheck=JSON.parse(await readFile('.local/clipboard-precheck.json'));assert.equal(clipboardPrecheck.status,'passed-cli-UTF8-only');assert.equal(clipboardPrecheck.executionRun,process.env.GITHUB_RUN_ID);assert.equal(clipboardPrecheck.harness,report.harness);assert.deepEqual(await toolIdentity(),clipboardPrecheck.tool);record({clipboardPrecheck});
  assert.deepEqual(await pids(),[]);assert(process.env.OOS_DRIVER_INSTALL_ROOT);assert.equal(execFileSync('cargo',['install','--list','--root',process.env.OOS_DRIVER_INSTALL_ROOT],{encoding:'utf8'}).split('\n').find(x=>x.startsWith('tauri-driver ')),'tauri-driver v2.1.0:');
@@ -227,6 +255,7 @@ try{
    assert.equal(sha(await readFile(item.input)),item.sha256);currentBaseline=item.input;await copyFile(item.input,file);const initialPid=await launch(kind,file);
    try{
    await save(`${kind}-${item.name}-before`,item.text);
+   if(kind==='writer'&&item.name==='table')await qualifyNativeTableCaret(item);
    if(item.name==='history'){
     await press(K.BACK,K.CTRL);await save(kind+'-history-deleted','Een mooi ');await press('z',K.CTRL);await save(kind+'-history-undo',item.text);await press('y',K.CTRL);await save(kind+'-history-redo','Een mooi ');await closeNormally();
     const nextPid=await launch(kind,file);assert.notEqual(nextPid,initialPid);await type('nieuw');await save(kind+'-newpid-reopen-type','Een mooi nieuw');

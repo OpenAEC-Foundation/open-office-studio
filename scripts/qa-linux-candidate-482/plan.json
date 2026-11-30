@@ -2,48 +2,10 @@
   "schemaVersion": 1,
   "ready": false,
   "executionImplemented": true,
-  "reason": "Consumed46413205060: complete native matrix22PASS/5XMLmismatches; feedbackUI PASS; overallFAIL retained",
-  "application": {
-    "commit": "fe4796f778524115e3769fcb88059b0588684d52",
-    "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
-    "version": "2026.48.2"
-  },
-  "producer": {
-    "run": 46400351205,
-    "job": 141784911945,
-    "attempt": 1,
-    "artifactId": 15370461630,
-    "artifactZipSha256": "f17e39863bc9b619cb5bea0b3f4308f5f34bcfa409d72212d95ece4b69797c09",
-    "artifactBytes": 813030583,
-    "packageMember": "deb/Open Office Studio_2026.48.2_amd64.deb",
-    "packageSha256": "a09b7f91ef3d52924e15f38d82e93056c62791dc9c0e32f77c0e4b4996970a5a",
-    "canonicalReportSha256": "262867ff031f0c79da028fee6bb5130670c6b36b6f405f3699a31486472601a8",
-    "installedPayloadSha256": null,
-    "packageBytes": 384440812,
-    "reportArtifact": {
-      "id": 15370331722,
-      "bytes": 674,
-      "sha256": "e22ca40a312d7ddac821d0b447b54884b6e376f6f3dd4204b38284cf5814f6d7"
-    },
-    "reportMember": "pakketcontrole-Linux.json",
-    "centralDirectorySha256": "d4ecaa6872051313ace31419e00cd4c9c4638e2167e8fe89b6b452d03575cedc"
-  },
-  "allocation": {
-    "approved": false,
-    "host": "ubuntu-22.04",
-    "token": "d2e5e780-af11-4634-ace7-a267bae540fc",
-    "workflowRef": "OpenAEC-Foundation/open-office-studio/.github/workflows/linux-c2-reference-482.yml@refs/heads/codex/linux-c2-reference-20261130",
-    "executionRun": null,
-    "issuedAt": "2026-11-30T11:51:52.356876+00:00",
-    "expiresAt": "2026-11-30T12:26:52.356876+00:00",
-    "singleIssued": true,
-    "noRetry": true,
-    "qaCodeCommit": "2e3ca728a67e4586ce0218ff52bfdbc625518ea3",
-    "requestPath": "docs/tests/linux-c2-reference-20261130/activation-lifecycle/request.json",
-    "requestSha256": "31c86f32afa1a2d67a9f03906657e368af00b63f377da8b1969b68c2ea41a06e",
-    "consumedExecutionRun": 46413205060,
-    "status": "consumed-scoped-functional-fail"
-  },
+  "reason": "New user-requested C3 Linux retest preparation; no C3 source/package/runner allocation received; old C2 allocations consumed",
+  "application": null,
+  "producer": null,
+  "allocation": null,
   "host": {
     "required": "disposable Linux CI VM, exclusive operator, no user GUI",
     "proposedTimeoutMinutes": 25,
@@ -54,56 +16,7 @@
     "399": "Suite Presentation direct title canvas CtrlBackspace, boundaries/selection/rapid/ordinaryBackspace, UndoRedo/native save/fullquit/newPID/reopen and PPTX XML",
     "397": "Native feedback UI open/cancel + visibly disabled invalid Send only; no valid submit, no POST"
   },
-  "sourceInputs": [
-    {
-      "path": "scripts/proef-native-linux-basis.mjs",
-      "bytes": 14471,
-      "sha256": "10be1e73a26e0bbaffabacdb272ca7563c1b9d892df39b203f6e6647dcb50868",
-      "gitBlob": "9be775c94fa988d7a3d18c189a4d5a8c8de9c6d2"
-    },
-    {
-      "path": "docs/tests/ctrl-backspace-20261130/preflight.docx",
-      "bytes": 36620,
-      "sha256": "0ade183fe9fae3e871b0590996afba8338f02e7fa59d2cf1699a0857d688c6dd",
-      "gitBlob": "c756393355133cd783e9ef23384b0a0fdae2dab3"
-    },
-    {
-      "path": "docs/tests/ctrl-backspace-20261130/pptx-baseline.pptx",
-      "bytes": 28316,
-      "sha256": "b0460aae3ae5fc7dd43a87e902da38471c9bb68206eaf2d289433e1bd19c97a2",
-      "gitBlob": "acc68df10b861e1f76634b4c1f64c284329dd72a"
-    },
-    {
-      "path": "docs/tests/ctrl-backspace-20261130/ctrl-backspace-baseline.docx",
-      "bytes": 36620,
-      "sha256": "93d117f4fb26f0d14a01adf2dd4459944aa9a003469fa4e787e4842d05ca980e",
-      "gitBlob": "d43e4f164cef3bb48d3458e8f8abeee74f3251fa"
-    },
-    {
-      "path": "docs/tests/ctrl-backspace-20261130/fixed-writer/report.json",
-      "bytes": 4043,
-      "sha256": "9fccf2ac576971a64085df79485afe12373a53b6ee82c77f31646c853712ff7e",
-      "gitBlob": "f14fb86b171c4435e7b0f2c0a382ffc25fff1570"
-    },
-    {
-      "path": "docs/tests/issue399-20261130/retained/browser4/executed-browser.mjs",
-      "bytes": 6888,
-      "sha256": "db8d6aedbf9f86dd0b9330eafe10adab965ed91370f01bb7b045f852a926661a",
-      "gitBlob": "822113c41f94c2b84f126e98fd1d65e8b6b0ae28"
-    },
-    {
-      "path": "src/feedback/FeedbackKnop.tsx",
-      "bytes": 5472,
-      "sha256": "548a722173338eaab59da9849b7d57920fc6c0d00022b5509e62042e0a825b10",
-      "gitBlob": "6e3559532e46b66931c6cf4e388ce82554555bc2"
-    },
-    {
-      "path": "src/feedback/service.ts",
-      "bytes": 4671,
-      "sha256": "85e24fa677519ea390f3fc7b4ffc5861c57b44e830c732118e68dcd436e437fb",
-      "gitBlob": "65216e1f3fb447d393b6f4d3e6f0cba79c7660b8"
-    }
-  ],
+  "sourceInputs": [],
   "preflight": [
     "Verify attempt-specific successful Linux job/source/tree/version and official unexpired artifact metadata; entire actual archive and exact package/report hash binding before install",
     "Compare independently extracted DEB ELF==installed==actual running executable; app identity/version, own XDG profile, no unrelated app/session, dependencies and bundled runtime independently recorded",
@@ -144,5 +57,106 @@
     "fallback": false,
     "precheckBeforeInstallerDownload": true,
     "localClipboardAllowed": false
+  },
+  "candidateLabel": "C3-pending",
+  "historicalC2": {
+    "application": {
+      "commit": "fe4796f778524115e3769fcb88059b0588684d52",
+      "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+      "version": "2026.48.2"
+    },
+    "producer": {
+      "run": 46400351205,
+      "job": 141784911945,
+      "attempt": 1,
+      "artifactId": 15370461630,
+      "artifactZipSha256": "f17e39863bc9b619cb5bea0b3f4308f5f34bcfa409d72212d95ece4b69797c09",
+      "artifactBytes": 813030583,
+      "packageMember": "deb/Open Office Studio_2026.48.2_amd64.deb",
+      "packageSha256": "a09b7f91ef3d52924e15f38d82e93056c62791dc9c0e32f77c0e4b4996970a5a",
+      "canonicalReportSha256": "262867ff031f0c79da028fee6bb5130670c6b36b6f405f3699a31486472601a8",
+      "installedPayloadSha256": null,
+      "packageBytes": 384440812,
+      "reportArtifact": {
+        "id": 15370331722,
+        "bytes": 674,
+        "sha256": "e22ca40a312d7ddac821d0b447b54884b6e376f6f3dd4204b38284cf5814f6d7"
+      },
+      "reportMember": "pakketcontrole-Linux.json",
+      "centralDirectorySha256": "d4ecaa6872051313ace31419e00cd4c9c4638e2167e8fe89b6b452d03575cedc"
+    },
+    "sourceInputs": [
+      {
+        "path": "scripts/proef-native-linux-basis.mjs",
+        "bytes": 14471,
+        "sha256": "10be1e73a26e0bbaffabacdb272ca7563c1b9d892df39b203f6e6647dcb50868",
+        "gitBlob": "9be775c94fa988d7a3d18c189a4d5a8c8de9c6d2"
+      },
+      {
+        "path": "docs/tests/ctrl-backspace-20261130/preflight.docx",
+        "bytes": 36620,
+        "sha256": "0ade183fe9fae3e871b0590996afba8338f02e7fa59d2cf1699a0857d688c6dd",
+        "gitBlob": "c756393355133cd783e9ef23384b0a0fdae2dab3"
+      },
+      {
+        "path": "docs/tests/ctrl-backspace-20261130/pptx-baseline.pptx",
+        "bytes": 28316,
+        "sha256": "b0460aae3ae5fc7dd43a87e902da38471c9bb68206eaf2d289433e1bd19c97a2",
+        "gitBlob": "acc68df10b861e1f76634b4c1f64c284329dd72a"
+      },
+      {
+        "path": "docs/tests/ctrl-backspace-20261130/ctrl-backspace-baseline.docx",
+        "bytes": 36620,
+        "sha256": "93d117f4fb26f0d14a01adf2dd4459944aa9a003469fa4e787e4842d05ca980e",
+        "gitBlob": "d43e4f164cef3bb48d3458e8f8abeee74f3251fa"
+      },
+      {
+        "path": "docs/tests/ctrl-backspace-20261130/fixed-writer/report.json",
+        "bytes": 4043,
+        "sha256": "9fccf2ac576971a64085df79485afe12373a53b6ee82c77f31646c853712ff7e",
+        "gitBlob": "f14fb86b171c4435e7b0f2c0a382ffc25fff1570"
+      },
+      {
+        "path": "docs/tests/issue399-20261130/retained/browser4/executed-browser.mjs",
+        "bytes": 6888,
+        "sha256": "db8d6aedbf9f86dd0b9330eafe10adab965ed91370f01bb7b045f852a926661a",
+        "gitBlob": "822113c41f94c2b84f126e98fd1d65e8b6b0ae28"
+      },
+      {
+        "path": "src/feedback/FeedbackKnop.tsx",
+        "bytes": 5472,
+        "sha256": "548a722173338eaab59da9849b7d57920fc6c0d00022b5509e62042e0a825b10",
+        "gitBlob": "6e3559532e46b66931c6cf4e388ce82554555bc2"
+      },
+      {
+        "path": "src/feedback/service.ts",
+        "bytes": 4671,
+        "sha256": "85e24fa677519ea390f3fc7b4ffc5861c57b44e830c732118e68dcd436e437fb",
+        "gitBlob": "65216e1f3fb447d393b6f4d3e6f0cba79c7660b8"
+      }
+    ],
+    "allocation": {
+      "approved": false,
+      "host": "ubuntu-22.04",
+      "token": "d2e5e780-af11-4634-ace7-a267bae540fc",
+      "workflowRef": "OpenAEC-Foundation/open-office-studio/.github/workflows/linux-c2-reference-482.yml@refs/heads/codex/linux-c2-reference-20261130",
+      "executionRun": null,
+      "issuedAt": "2026-11-30T11:51:52.356876+00:00",
+      "expiresAt": "2026-11-30T12:26:52.356876+00:00",
+      "singleIssued": true,
+      "noRetry": true,
+      "qaCodeCommit": "2e3ca728a67e4586ce0218ff52bfdbc625518ea3",
+      "requestPath": "docs/tests/linux-c2-reference-20261130/activation-lifecycle/request.json",
+      "requestSha256": "31c86f32afa1a2d67a9f03906657e368af00b63f377da8b1969b68c2ea41a06e",
+      "consumedExecutionRun": 46413205060,
+      "status": "consumed-scoped-functional-fail"
+    }
+  },
+  "tableCaretProbe": {
+    "enabled": false,
+    "uiSourceInputs": [],
+    "fixtureSha256": "c32de032ca5ba726e9092a6d5fe52342fea9af6136cbbab20c5c023c1fdaf690",
+    "positionControl": "Actual GoToTable1/End/Q/saved cell1:1:1offset14 then Undo/saved mainbody restored before word delete",
+    "sourcePackageHostReviewRequired": true
   }
 }

@@ -4,6 +4,11 @@ import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 const plan = JSON.parse(await readFile(new URL('./plan.json', import.meta.url)));
+if(plan.candidateLabel==='C3-pending'){
+ assert.equal(plan.ready,false);assert.equal(plan.application,null);assert.equal(plan.producer,null);assert.equal(plan.allocation,null);assert.equal(plan.tableCaretProbe.enabled,false);
+ assert.equal(process.argv.slice(2).join(' '),'--inspect','BLOCKED: C3 source/package/allocation not available');
+ console.log(JSON.stringify({status:'prepared-disabled-pending-C3',source:null,package:null,allocation:null,tableAdapter:'review-required',nativeResult:'NOTRUN; historical C2 not borrowed'},null,2));process.exit(0);
+}
 assert.equal(plan.application.commit, 'fe4796f778524115e3769fcb88059b0588684d52');
 assert.equal(plan.application.tree, '51d9867740b7cafc461dd9729d336f4c52001d9b');
 assert.equal(plan.application.version, '2026.48.2');

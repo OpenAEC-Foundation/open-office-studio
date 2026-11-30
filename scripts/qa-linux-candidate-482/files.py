@@ -1,5 +1,5 @@
 """Synthetic UTF-8 fixtures and independent saved XML; no editor/converter API."""
-import argparse, hashlib, json, posixpath, re, zipfile
+import argparse, hashlib, json, posixpath, re, zipfile, shutil
 from pathlib import Path
 from xml.etree import ElementTree as E
 from xml.sax.saxutils import escape
@@ -99,7 +99,10 @@ def prepare(out):
    text='een twee drie' if name=='repeat' else 'Een mooi woord'
    path=out/f'{kind}-{name}.{ext}';make(kind,text,path)
    matrix.append(dict(kind=kind,name=name,input=str(path.resolve()),text=text,sha256=sha(path.read_bytes())))
- path=out/'writer-table.docx';make('writer','Een mooi woord',path,table=True)
+ # Use the unchanged original table input, never a saved mismatch output.
+ original=Path(__file__).with_name('fixtures')/'table398-original.docx'
+ assert sha(original.read_bytes())=='c32de032ca5ba726e9092a6d5fe52342fea9af6136cbbab20c5c023c1fdaf690'
+ path=out/'writer-table.docx';shutil.copyfile(original,path);assert content(path)['text']=='Een mooi woord'
  matrix.append(dict(kind='writer',name='table',input=str(path.resolve()),text='Een mooi woord',keys=[],expected='Een mooi ',sha256=sha(path.read_bytes())))
  (out/'matrix.json').write_text(json.dumps(matrix,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
  return matrix
