@@ -13,7 +13,9 @@ export function validateRequest(r,now=Date.now()){
   assert.equal(r.schema,'bookmarks401-c2-production-v1');
   assert.equal(r.executionApproved,true,'Disabled: actual output/review/allocation required');assert.equal(r.reviewApproved,true);
   assert.equal(r.source,SOURCE);assert.equal(r.tree,TREE);assert.equal(r.version,'2026.48.2');assert.equal(r.route,'/office/');
-  assert.equal(r.hostPlatform,'linux');assert.match(r.nonce??'',/^[a-f0-9]{32}$/);assert(r.reference);
+  assert(['linux','win32'].includes(r.hostPlatform),'Only explicitly allocated Linux/Windows headless hosts');
+  assert(typeof r.pythonExecutable==='string'&&path.isAbsolute(r.pythonExecutable),'Explicit qualified Python executable; no PATH/Store alias');digest(r.pythonSha256);
+  assert.match(r.nonce??'',/^[a-f0-9]{32}$/);assert(r.reference);
   assert(typeof r.output==='string'&&r.output.length);
   assert.match(r.qaSource??'',/^[a-f0-9]{40}$/);assert.match(r.qaTree??'',/^[a-f0-9]{40}$/);
   for(const file of RUNTIME_FILES)digest(r.qaFileSha256?.[file]);

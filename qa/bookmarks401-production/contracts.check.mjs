@@ -13,14 +13,17 @@ const pins=JSON.parse(readFileSync(new URL('./pins.json',import.meta.url)));
 const sourceFixture=readFileSync(new URL('../../docs/tests/bookmarks-401-20261130/source.docx',import.meta.url));
 test('retained fixture table/rows/cells/bold profile qualifies without app input',()=>assertSourceShape(sourceFixture));
 test('lost bold control is rejected',()=>{const parts=unzipSync(sourceFixture);parts['word/document.xml']=strToU8(strFromU8(parts['word/document.xml']).replace('<w:b/>',''));assert.throws(()=>assertSourceShape(zipSync(parts)),/bold control/);});
-function request(){
+function baseRequest(){
   const now=Date.now();return {schema:'bookmarks401-c2-production-v1',executionApproved:true,reviewApproved:true,source:SOURCE,tree:TREE,version:'2026.48.2',route:'/office/',hostPlatform:'linux',reference:'synthetic-contract-only',nonce:'0'.repeat(32),startedAtMs:now-1,deadlineMs:now+599000,reviewReceiptSha256:'1'.repeat(64),qaSource:'a'.repeat(40),qaTree:'b'.repeat(40),qaFileSha256:Object.fromEntries(RUNTIME_FILES.map(p=>[p,'c'.repeat(64)])),output:'.local/synthetic-only',origin:{runId:1,jobId:2,attempt:1,workflowHead:'2'.repeat(40),workflowPath:'.github/workflows/joint.yml',jobName:'joint',artifactId:3,artifactName:'synthetic-output',archiveBytes:100,archiveSha256:'3'.repeat(64)},bundle:{archivePath:'synthetic.zip',directory:'synthetic-output',receiptPath:'receipt.json',envelopePath:'envelope.json',receiptMember:'office.build.json',envelopeMember:'office.envelope.json',outputMember:'office',receiptSha256:'4'.repeat(64),envelopeSha256:'5'.repeat(64),builderSha256:pins.builderSha256,lockSha256:pins.lockSha256},expectedEnvelope:{schema:'chord380-optimized-office-build-v2',variant:'office',route:'/office/',source:SOURCE,tree:TREE,producer:pins.producer,execution:{runId:'1',attempt:'1',workflowHead:'2'.repeat(40),workflowRef:'OpenAEC-Foundation/open-office-studio/.github/workflows/joint.yml@refs/heads/synthetic',jobName:'joint'},allocationSha256:'6'.repeat(64),budgetSha256:'7'.repeat(64),receiptSha256:'4'.repeat(64),wrapperSha256:pins.wrapperSha256,builderSha256:pins.builderSha256,scope:'Separate reviewed QA producer; exact C2 Suite frontend only'}};
 }
+function request(){return {...baseRequest(),pythonExecutable:path.resolve('synthetic-python-executable'),pythonSha256:'f'.repeat(64)};}
 test('complete synthetic request passes only the pure shape gate',()=>assert.equal(validateRequest(request()).source,SOURCE));
+test('explicit Windows headless allocation is admitted by the same contract',()=>{const r=request();r.hostPlatform='win32';assert.equal(validateRequest(r).hostPlatform,'win32');});
 for(const [name,change] of [
   ['disabled',r=>{r.executionApproved=false;}],['stale source',r=>{r.source='0'.repeat(40);}],
   ['hypothetical envelope',r=>{r.expectedEnvelope=null;}],['another variant',r=>{r.expectedEnvelope.variant='writer';}],
   ['deadline uplift',r=>{r.deadlineMs=r.startedAtMs+600001;}],['wrong envelope attempt',r=>{r.expectedEnvelope.execution.attempt='2';}],
+  ['unallocated host',r=>{r.hostPlatform='darwin';}],['Python PATH alias',r=>{r.pythonExecutable='python3';}],['unqualified Python bytes',r=>{r.pythonSha256=null;}],
 ])test(`reject ${name}`,()=>{const r=request();change(r);assert.throws(()=>validateRequest(r));});
 test('pending CLI stops before creating any browser/server/output',()=>{
   const file=fileURLToPath(new URL('./request.pending.json',import.meta.url)),raw=readFileSync(file);

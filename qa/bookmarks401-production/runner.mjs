@@ -21,10 +21,12 @@ const stopWithin=async(operation,ms)=>{
 };
 try{
   await budget.run(async()=>{
-    await verifyQa(r);report.apiBinding=await verifyOrigin(r,budget.signal);
+    await verifyQa(r);
+    const python=await regularPath(r.pythonExecutable);assert((await fs.lstat(python)).isFile());assert.equal(hash(await fs.readFile(python)),r.pythonSha256,'Qualified archive-audit interpreter bytes');
+    report.archiveInterpreter={path:python,sha256:r.pythonSha256};report.apiBinding=await verifyOrigin(r,budget.signal);
     const pkg=await verifyBundle(r,()=>budget.check());report.bundle={receiptSha256:pkg.receiptSha256,envelopeSha256:pkg.envelopeSha256,files:Object.keys(pkg.files).length};
     assert(Date.parse(pkg.receipt.createdAt)>=Date.parse(report.apiBinding.job.started_at)&&Date.parse(pkg.receipt.createdAt)<=Date.parse(report.apiBinding.job.completed_at),'Receipt belongs to the selected actual producer job window');
-    report.archive=JSON.parse(execFileSync('python3',['-B',fileURLToPath(new URL('./verify-archive.py',import.meta.url)),path.resolve(requestFile)],{encoding:'utf8',timeout:budget.timeout(120000)}));
+    report.archive=JSON.parse(execFileSync(python,['-B',fileURLToPath(new URL('./verify-archive.py',import.meta.url)),path.resolve(requestFile)],{encoding:'utf8',windowsHide:true,timeout:budget.timeout(120000)}));
     const root=await regularPath(r.bundle.directory),badRequests=[];
     const types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.css':'text/css','.wasm':'application/wasm','.woff2':'font/woff2','.woff':'font/woff','.ttf':'font/ttf','.otf':'font/otf','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon'};
     server=createServer(async(req,res)=>{

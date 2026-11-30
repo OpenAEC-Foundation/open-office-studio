@@ -11,8 +11,11 @@ no second Suite build, Vite dev/preview or partial-asset fallback.
 
 Fixed application: fe4796f778524115e3769fcb88059b0588684d52 /
 51d9867740b7cafc461dd9729d336f4c52001d9b /2026.48.2. The producer adapter was read
-from89e60558 and root adminbca05151; pins.json records its exact wrapper/tree and
+from89e60558 and the earlier root adminbca05151 schema; pins.json records the producer wrapper/tree and
 the canonical C2 builder/lock hashes without importing their code.
+The earlier admin is not an accepted execution pin. The actual final admin
+head/run/job/ref is bound only by the forthcoming real artifact allocation and
+office envelope; those request fields remain null, not guessed from an interim head.
 
 ## Input and case gates
 
@@ -43,12 +46,19 @@ the canonical C2 builder/lock hashes without importing their code.
 
 ## Boundaries and handoff
 
-Proposed Linux headless host only, one immutable absolute ten-minute clock
+Explicitly allocated Linux or Windows headless host, one immutable absolute ten-minute clock
 **including cleanup**. Work leaves30s for own BrowserServer/server closure.
 The external supervisor reuses the reviewed hosted-office termination function;
 its clock never resets across verification/cases/finally. Timeout is FAIL or
 cleanup-unconfirmed, never a browser PASS. No automatic retry. The parent keeps
 its own stopped-child receipt/stdout/stderr and hard-stop witness.
+
+Windows uses the same reviewed a395 supervisor's win32 own-PID-tree stop route.
+The read-only archive checker requires an explicit absolute Python executable
+and its exact file SHA256 on either host, with no PATH or Windows Store alias.
+Actual clean C2 AppRoot, offline dependency/Chromium resolution, executable paths
+and their qualification remain root allocation inputs. This host declaration
+does not qualify any local module tree or launch Chrome, CUA or a user app.
 
 After actual bundle binding, final independent review and explicit root
 allocation ONLY:
