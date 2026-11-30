@@ -1,0 +1,110 @@
+{
+  "status": "DISABLED_REVIEW_ONLY_NO_PACKAGE_NO_HOST",
+  "candidate": "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280",
+  "tree": "10d9689f84d53f30118a1a5f06a8dd086a5d9854",
+  "version": "2026.48.2",
+  "qaBranch": "codex/windows-c3-pending-27-380-20261130",
+  "qaCheckoutBase": "Historical C2 QA branch; no product edits. Relevant source canonical blobs above identical to C3. Only new C3 package may produce upcoming C3 native acceptance.",
+  "producerRun": 46420878522,
+  "executionApproved": false,
+  "package": null,
+  "sourceBindings": [
+    {
+      "path": "qa/sxc-chord-render/fixtures/calcshapes-converted.xlsx",
+      "candidateCanonicalSha256": "7b3410fa3b5cb0897bf6a4caf61390e65199aa5e9f5c1f95f3025c49932c1196",
+      "qaCanonicalSha256": "7b3410fa3b5cb0897bf6a4caf61390e65199aa5e9f5c1f95f3025c49932c1196",
+      "equalCanonical": true
+    },
+    {
+      "path": "src/sjablonen/StandaardSjablonen.tsx",
+      "candidateCanonicalSha256": "f5ff48aa4589b6d2c8cf39926f55323c4c725a8e5094917cece8cc740c694b5b",
+      "qaCanonicalSha256": "f5ff48aa4589b6d2c8cf39926f55323c4c725a8e5094917cece8cc740c694b5b",
+      "equalCanonical": true
+    },
+    {
+      "path": "src/sjablonen/standaard.ts",
+      "candidateCanonicalSha256": "37a77844fec1368046ea2ab7a370c7ed356260075bd8f5f7f5c457c13356cc79",
+      "qaCanonicalSha256": "37a77844fec1368046ea2ab7a370c7ed356260075bd8f5f7f5c457c13356cc79",
+      "equalCanonical": true
+    },
+    {
+      "path": "src/OfficeStudio.tsx",
+      "candidateCanonicalSha256": "0f3809a07fb3feb46635881f46d1a29517a9b14b81799f47d8e0910dddc09251",
+      "qaCanonicalSha256": "0f3809a07fb3feb46635881f46d1a29517a9b14b81799f47d8e0910dddc09251",
+      "equalCanonical": true
+    },
+    {
+      "path": "src/export/bewaar.ts",
+      "candidateCanonicalSha256": "ef10906b3d1a40fad9394c958fde15027a704391b3a56177fb07fecfd43f853a",
+      "qaCanonicalSha256": "ef10906b3d1a40fad9394c958fde15027a704391b3a56177fb07fecfd43f853a",
+      "equalCanonical": true
+    },
+    {
+      "path": "src-tauri/src/main.rs",
+      "candidateCanonicalSha256": "ca5f06bf20fb923f4c9f5edb083be4238556e99093fc13c43973b030627fb68e",
+      "qaCanonicalSha256": "ca5f06bf20fb923f4c9f5edb083be4238556e99093fc13c43973b030627fb68e",
+      "equalCanonical": true
+    },
+    {
+      "path": "src-tauri/src/werkbestanden.rs",
+      "candidateCanonicalSha256": "1b3fe52e199b234f626fc7f3a89f4f23ff61ce9b966620d2d9183b9f7ed5ca1e",
+      "qaCanonicalSha256": "1b3fe52e199b234f626fc7f3a89f4f23ff61ce9b966620d2d9183b9f7ed5ca1e",
+      "equalCanonical": true
+    }
+  ],
+  "baselineOnly": {
+    "source": "fe4796f778524115e3769fcb88059b0588684d52",
+    "writerAndPresentationCoreRun": 46412813660,
+    "presentationSingleQRun": 46416886667,
+    "bookmarks401": "d073a385",
+    "claim": "C2 historical baselines only; no C3 native acceptance transferred"
+  },
+  "scope": [
+    "#380 native converted XLSX render/geometry/color/anchors/objectparts/strict full nonempty cell map/history/save/fullquit/newPID FIRST",
+    "#27 DOCX/XLSX/PPTX sourceA UI snapshot/sourceB replacement/New/expected firstSaveAs/exact XML/history/save/fullquit/newPID/persisted default SECOND"
+  ],
+  "preflight": "Fresh ordinary XLSX frozen A fixture: real B2 !, save dirty→fullclean+title/exact XML/fullquit/newPID/exactSHA/readback then normalclose BEFORE opening independent fresh chord document. Each new-template expected nativeSaveAs must qualify before later edits/history.",
+  "processes": {
+    "xlsxPreflight": 2,
+    "chord": 2,
+    "templates": 6,
+    "totalPlanned": 10,
+    "maxOwned": 16
+  },
+  "discovery": {
+    "beforeInput": [
+      "Win32 EnumWindows restricted to exact owned PID; preserve HWND/PID/class/title/visibility",
+      "bounded owner HWND/PID chain and current foreground HWND/PID",
+      "UIA HWND/PID/class/name/controltype/enabled/offscreen/focus and edit/button summary",
+      "persist all changed audit states before input; Win32partial audit also preserved before UIA query",
+      "distinguish absent root, absent visible owned dialog, mismatched title, multiple dialogs, inconsistent UIA"
+    ],
+    "unchangedActionGate": "Only visible same-PID #32770 with exact known Save as/Save As/Opslaan als title and matching Win32/UIA identity. Unique PID-owned filename1001 must contain explicit expected name. Same foregroundHWND/PID/class/title and fieldfocus rechecked immediately before physical path typing and native Save. No fallback or titleblind input.",
+    "limitations": "Local pure audit models and PowerShell parser do not exercise native UIA or Win32. WebView screenshot is not OS/native-window visibility evidence. Actual allocated C3 host still required.",
+    "apiReferences": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-enumwindows",
+      "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getwindow"
+    ],
+    "enumeration": "EnumWindows top-level enumeration, exact ownPID filtered; GW_OWNER=4 chain bounded/cyclechecked; native enumeration error is fatal, not claimed absence."
+  },
+  "failFast": "Unknown save/driver/lifecycle remains hardSTOP; no failed-state isolation, retry, attribute clearing, contentsetter or existing-workingfile SaveAs autofill.",
+  "budgets": {
+    "interactionMs": 600000,
+    "cleanupMs": 60000,
+    "hostMinutes": 25,
+    "uploadReserveMinutes": 2
+  },
+  "allRequestsClosed": true,
+  "notClaimed": [
+    "Historical C2 core or401 as C3 platformPASS",
+    "newSXCconversion",
+    "backend/atomic success without observed receipt",
+    "livefeedbackPOST",
+    "productbuild/main/tag/pub"
+  ],
+  "beforeExecution": [
+    "Root exact code/negative review",
+    "Own selected C3 Windows job SUCCESS and wholeOfficeZIP/report/NSIS/payload/version/4actualsignaturebinding",
+    "Fresh root allocation/queue/source/request nonce+expiry/frozen47+file preflight"
+  ]
+}

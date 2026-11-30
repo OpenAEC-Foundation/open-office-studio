@@ -1,7 +1,7 @@
 name: Frozen candidate Windows combination
 on:
   push:
-    branches: [codex/windows-c2-combination-20261130]
+    branches: [codex/windows-c3-pending-27-380-20261130]
     paths: [.github/windows-c2-combination-20261130.json]
 permissions:
   contents: read
@@ -30,7 +30,7 @@ jobs:
         with:
           version: 11.25.0
       - run: pnpm install --frozen-lockfile --ignore-scripts
-      - run: node --test scripts/windows-c2-combination-policy-20261130.test.mjs scripts/windows-c2-combination-budget-20261130.test.mjs scripts/windows-c2-save-observer-20261130.test.mjs scripts/windows-c2-extensions-20261130.test.mjs scripts/windows-c2-save-ui-20261130.test.mjs scripts/windows-c2-pending-scopes-20261130.test.mjs
+      - run: node --test scripts/windows-c2-combination-policy-20261130.test.mjs scripts/windows-c2-combination-budget-20261130.test.mjs scripts/windows-c2-save-observer-20261130.test.mjs scripts/windows-c2-extensions-20261130.test.mjs scripts/windows-c2-save-ui-20261130.test.mjs scripts/windows-c2-save-discovery-policy-20261130.test.mjs
       - name: One existing Suite package, native combination only
         run: node scripts/windows-c2-combination-native-20261130.mjs .github/windows-c2-combination-20261130.json .local/windows-c2-combination
       - uses: actions/upload-artifact@v4

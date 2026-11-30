@@ -1,6 +1,5 @@
 /** Real input only; no feedback submit, engine setter, route stub or SaveAs autofill. */
 import assert from 'node:assert/strict';
-import {validatePendingReuse} from './windows-c2-pending-scopes-20261130.mjs';
 import {testExtensions} from './windows-c2-extensions-20261130.mjs';
 import {spreadsheetSnapshot,assertTemplateSnapshot,parseStrictXml,inlineControls} from './windows-c2-extension-oracles-20261130.mjs';
 import {readSaveUi,assertUiReady,qualifyUiSave,recordUiTerminal,qualifyNoWrite,supplementalSaveEvidence,uiDiskSnapshot} from './windows-c2-save-ui-20261130.mjs';
@@ -40,14 +39,8 @@ export async function testCombination(c){
  async function normalClose(){check();await c.closeApplication();const s=await snapshot();evidence.steps.push({name:kind+' normal full quit / closed-file snapshot',passed:true,...s});return s;}
  async function feedbackNoSend(){check();c.assertFeedbackGuard();const uiBefore=await page.evaluate(readSaveUi,{});assertUiReady(uiBefore);assert.equal(uiBefore.dirty,false);const before=await snapshot();const trigger=page.getByRole('button',{name:'Send feedback',exact:true});await trigger.click();const d=page.getByRole('dialog',{name:'Send feedback',exact:true});const send=d.getByRole('button',{name:'Send feedback',exact:true});assert.equal(await send.isEnabled(),false);assert.equal(await d.locator('input[type=file]').count(),0);assert.equal(await d.getByRole('link').count(),0);assert((await d.innerText()).includes('private review inbox'));const field=d.getByLabel('Title',{exact:true});assert.equal(await field.inputValue(),'');assert.equal(await d.getByLabel('Name (optional)',{exact:true}).inputValue(),'');assert.equal(await d.getByLabel('Email (optional)',{exact:true}).inputValue(),'');await field.click();await page.keyboard.type('Een mooi woord');await page.keyboard.press('Control+Backspace');assert.equal(await field.inputValue(),'Een mooi ');assert.equal(await send.isEnabled(),false);await d.getByRole('button',{name:'Cancel',exact:true}).click();assert.equal(await trigger.evaluate(n=>n===document.activeElement),true);assert.deepEqual(await snapshot(),before);const noWrite=qualifyNoWrite(uiBefore,await page.evaluate(readSaveUi,{}));(evidence.noWriteChecks??=[]).push({label:kind+' feedback UI isolation',...noWrite});evidence.steps.push({name:kind+' feedback empty-disabled/private-copy/native input/cancel/document isolation; NO submit',passed:true});}
  try{return await budget.run(async()=>{
-  assert.equal(plan.executionMode,'PENDING_SCOPES_ONLY');
-  evidence.reusedCompletedScopes=await validatePendingReuse(plan,c.report.identity);
-  // A fresh fixture/process chain is independent of the stopped prior run. No failed-state isolation.
-  const fixture=plan.pendingPresentation,bytes=await readFile(fixture.path);assert.equal(sha(bytes),fixture.sha256);const path=join(c.out,'Pending Presentation.pptx');await writeFile(path,bytes,{flag:'wx'});evidence.fixtures.push({path:fixture.path,sha256:sha(bytes)});await open(path,'pptx');assert.equal((await snapshot()).text,fixture.original);
-  await focus();await page.keyboard.type('!');await saved('pptx-pending-preflight',fixture.original+'!');const preflightClosed=await normalClose();await open(path,'pptx');assert.equal((await snapshot()).sha256,preflightClosed.sha256);await focus();await page.keyboard.press('Backspace');await saved('pptx-pending-preflight-restore',fixture.original);
-  // One ASCII Q is one printable key operation: no assumption about five-key Undo grouping.
-  await page.keyboard.type(fixture.input);await saved('pptx-pending-single-Q',fixture.expectedTyped);await page.keyboard.press('Control+z');await saved('pptx-pending-single-Q-undo',fixture.original);await page.keyboard.press('Control+y');await saved('pptx-pending-single-Q-redo',fixture.expectedTyped);const closed=await normalClose();await open(path,'pptx');assert.equal((await snapshot()).sha256,closed.sha256);assert.equal((await snapshot()).text,fixture.expectedTyped);await preserve('pptx-pending-single-Q-fresh-visible');await normalClose();
+  assert.equal(plan.executionMode,'C3_PENDING_27_380_ONLY');evidence.baselineOnly=plan.baselineOnly;
   await testExtensions({c,budget,evidence,plan,getPage:()=>page,getKind:()=>kind,getPath:()=>currentPath,setWorkingFile:(type,path)=>{kind=type;currentPath=path;},open,normalClose,saved,snapshot,focus,preserve});
-  evidence.status='PASS_PENDING_SCOPES_ONLY';return{status:'PASS_PENDING_SCOPES_ONLY'};
+  evidence.status='PASS_C3_PENDING_27_380_ONLY';return{status:'PASS_C3_PENDING_27_380_ONLY'};
  });}finally{budget.dispose();}
 }

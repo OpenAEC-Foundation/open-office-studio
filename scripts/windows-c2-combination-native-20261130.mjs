@@ -1,4 +1,4 @@
-/** Candidate C Windows combination acceptance. Disabled until allocator binds the one existing Suite package. */
+/** C3 Windows pending #27/#380 acceptance. Disabled until allocator binds the one existing Suite package. */
 import assert from 'node:assert/strict';
 import {spawn,execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
@@ -30,7 +30,7 @@ const out=resolve(outputDirectory);await mkdir(dirname(out),{recursive:true});aw
 const sha=b=>createHash('sha256').update(b).digest('hex');
 async function fileSha(path){const h=createHash('sha256');for await(const b of createReadStream(path))h.update(b);return h.digest('hex');}
 const api=(path,jq)=>JSON.parse(execFileSync('gh',['api',`repos/OpenAEC-Foundation/open-office-studio/${path}`,...(jq?['--jq',jq]:[])],{encoding:'utf8',windowsHide:true,maxBuffer:4*1024*1024,timeout:prepTimeout(30000)}));
-const report={status:'running',identity,jobStarted,nativeDeadline,preparationDeadline,harnessCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8',windowsHide:true}).trim(),harnessSha256:sha(await readFile(new URL(import.meta.url))),checks:[],errors:[],cleanup:{},signatureObservations:[],platform:'Isolated github-hosted Windows / installed unsigned Desktop NSIS / actual WebView2 pointer and keyboard',limits:['Unsigned DEV build only; not signed release acceptance','Only candidate C #398/#399 and no-send #397 UI; not broad acceptance']};
+const report={status:'running',identity,jobStarted,nativeDeadline,preparationDeadline,harnessCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8',windowsHide:true}).trim(),harnessSha256:sha(await readFile(new URL(import.meta.url))),checks:[],errors:[],cleanup:{},signatureObservations:[],platform:'Isolated github-hosted Windows / installed unsigned Desktop NSIS / actual WebView2 pointer and keyboard',limits:['Unsigned DEV build only; not signed release acceptance','Only C3 pending #27/#380 with network-abort feedback guard; historical C2 core results are baseline only']};
 let app,browser,page,policy,installation,interactionBudget,cleanupDeadline,currentSaveObserver;
 const processes=[];
 const receiptTasks=[];

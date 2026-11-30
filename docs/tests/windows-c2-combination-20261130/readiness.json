@@ -1,6 +1,6 @@
 {
-  "candidate": "fe4796f778524115e3769fcb88059b0588684d52",
-  "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+  "candidate": "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280",
+  "tree": "10d9689f84d53f30118a1a5f06a8dd086a5d9854",
   "executionApproved": false,
   "packageReady": false,
   "readyForHost": false,
@@ -9,21 +9,17 @@
   "workflowRegistration": false,
   "tests": {
     "portableGuards": {
-      "pass": 40,
+      "pass": 48,
       "fail": 0,
       "skip": 0
     },
-    "nodeSyntax": [
+    "powerShellSyntax": 2,
+    "javaScriptSyntax": [
       "native",
       "case",
       "extensions",
-      "save-observer",
-      "extension-oracles",
-      "template-inspect"
-    ],
-    "native": false,
-    "powershellParser": true,
-    "nativeSaveHelperExecuted": false
+      "discovery-test"
+    ]
   },
   "oldC1FailureRetained": true,
   "noCausalFixClaim": true,
@@ -206,5 +202,10 @@
   "passiveNetworkTerminal": "SUPPLEMENTAL; UNKNOWN if absent; observedfailure alwaysFAIL",
   "noOpPolicy": "UNCHANGED_NO_SAVE_REQUESTED; no globalOS-no-write claim",
   "titleWaitCorrectionPendingReview": true,
-  "caseIsolationEnabled": false
+  "caseIsolationEnabled": false,
+  "scope": "C3_PENDING_27_380_ONLY",
+  "priorHistoricalC2EvidenceUnchanged": true,
+  "status": "C3_DISABLED_QA_REVIEW_READY_PACKAGE_PENDING",
+  "runtimeCodeReviewed": false,
+  "nativeApiExecuted": false
 }
