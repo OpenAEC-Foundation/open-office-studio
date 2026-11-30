@@ -1,0 +1,91 @@
+{
+  "schema": "joint-c2-admin-preparation-v1",
+  "status": "DISABLED_PREPARED_ROOT_REVIEW_PROVIDER_AND_ALLOCATION_PENDING",
+  "branch": "codex/joint-c2-browser-admin-20261130",
+  "executableCode": "bca05151e02338d3705fc9697ace56e7c42aec75",
+  "executableTree": "e5dd53a55a968d3224ddbc569b1e6b23cc7e74bd",
+  "application": {
+    "source": "fe4796f778524115e3769fcb88059b0588684d52",
+    "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b"
+  },
+  "producer": {
+    "source": "89e605584eb9016c8bab2c43f4d99854affb9273",
+    "tree": "d69c36016f141f2250b467d7958ecfff16e22711",
+    "reviewManifestSha256": "f584e6c6cae36489dabd1059197ecfc4fa3c13c8594ff83511afcc30f704b230",
+    "supervisorSha256": "b30736e4f37af72f04d4040a2e030ec60edd9578f32167c9b44c72c8f4239988"
+  },
+  "consumer": {
+    "source": "afb59e8886e2e43c9de7d20b398c71d552c4e426",
+    "tree": "44fa0a075ac5ffa852fb1415d5ad9911651978d6",
+    "filesSha256": "543438f7d695e82a677bac250f3316babe8562039c77bb290b354caea49c85d9"
+  },
+  "manifestSha256": "5e1ae1724040dd46b624213ac36d86da6f770d25a7ebde9fa08510902df8d2e3",
+  "sourceFiles": {
+    "qa/joint-c2/admin.py": "89d7d1356f024cb9b3b8d59c48d7359ce760f939cfec827f9c5c17ed0c3fa5b4",
+    "qa/joint-c2/admin_test.py": "b8b411fbbf24efda0d399047819417bfadcfe734157837a5ce77ebda106d5025",
+    "qa/joint-c2/prerequisites.mjs": "2afb1f1aa35225cce037c239ae71603b11a83fc58ff6b18afc54ce87cf744843",
+    "qa/joint-c2/request.disabled.json": "318a28417f9f1dd582ca778299e97237de68138b4e00089952dc21b24b127896",
+    ".github/workflows/joint-c2-browser-admin.yml": "f54e4622e58f9e8d1964d8cc6bca1c8355ccffa121fd027e552adf4f3ef12ad3",
+    "qa/joint-c2/derive-cache.mjs": "18276580efc82a4e7dbb2f9b86143253c03ba316386bdcbe232176765c0abb63",
+    "qa/joint-c2/derive-cache.test.mjs": "51ccdeb5dfbf7885057cae484a401d7af58adee1b9890e2707087ce1cec9ff1c",
+    "qa/joint-c2/reference-eol-receipt.json": "48b77a75f470a5994d44f46d9cb274aead60420eaf4b1aef807b049f58ea4ed2"
+  },
+  "allHelperWorkingBytesEqualGit": true,
+  "sourceChangePaths": [
+    ".github/workflows/.gitattributes",
+    ".github/workflows/joint-c2-browser-admin.yml",
+    "qa/joint-c2/.gitattributes",
+    "qa/joint-c2/README.md",
+    "qa/joint-c2/admin-contracts.log",
+    "qa/joint-c2/admin.py",
+    "qa/joint-c2/admin_test.py",
+    "qa/joint-c2/derive-cache.mjs",
+    "qa/joint-c2/derive-cache.test.mjs",
+    "qa/joint-c2/files.json",
+    "qa/joint-c2/prerequisites.mjs",
+    "qa/joint-c2/reference-eol-receipt.json",
+    "qa/joint-c2/request.disabled.json"
+  ],
+  "applicationProductFilesChanged": false,
+  "validation": {
+    "pythonAdminContracts": 20,
+    "nodeDerivationContracts": 7,
+    "fail": 0,
+    "skip": 0,
+    "rawLogSha256": "9b7c2a96c6d35a359ed321e0fa4ed5fc0e9d6aef43f085d5e8ee27507ed717fc",
+    "nodeSyntax": true,
+    "yaml": "No parser installed; manually read and static contracts only",
+    "localNode": "v24.22.3",
+    "localPython": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "tests": "Pure local contracts, three canonical Git Rust blobs and synthetic ZIP/six-file fixtures; no actual cache derivation"
+  },
+  "runtimeGatesPending": [
+    "Exact QA-only cache provider commit/tree and paths, complete original110 ZIP metadata and source provenance",
+    "Independent root review of exact admin/producer/consumer/helpers/envelope/six-copy EOL plan",
+    "Fresh root allocation/nonce/attempt1 and first-step original clock",
+    "Actual Linux Node22/pnpm11.25/Chromium OS/cache prerequisites under original setup cap",
+    "Actual one Suite output, small print component, both browser consumers and owned-tree closure",
+    "Both artifact uploads before original20-minute cutoff; insufficient time remains a failure",
+    "Official artifacts/source/hash/fullinventory independent review before any later reuse"
+  ],
+  "claims": {
+    "build": false,
+    "ci": false,
+    "browser": false,
+    "native": false,
+    "cargo": false,
+    "actualCacheCopied": false,
+    "actualCacheDerived": false,
+    "downloads": false,
+    "main": false,
+    "tag": false,
+    "release": false
+  },
+  "cleanup": {
+    "localCommandsCompleted": true,
+    "testTempDirsContextManaged": true,
+    "browserOrCUASessionStarted": false,
+    "recordingStarted": false,
+    "sharedProcessesTouched": false
+  }
+}
