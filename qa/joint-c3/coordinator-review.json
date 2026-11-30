@@ -1,0 +1,377 @@
+{
+  "recordedUTC": "2026-11-30T13:03:41.594Z",
+  "reviewer": "/root",
+  "verdict": "PASS_FOR_ONE_JOINT20_ALLOCATION_WITH_RUNTIME_GATES_PENDING",
+  "adminCode": "6c53feb7ee59a355b88f490e36bc15b8dc23a526",
+  "adminSnapshot": "6c53feb7ee59a355b88f490e36bc15b8dc23a526",
+  "filesSha256": "3f9f9636825cbbde7703b797e9f0fca496317a6f13391e8bd850da858eb1907b",
+  "source": {
+    "source": "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280",
+    "tree": "10d9689f84d53f30118a1a5f06a8dd086a5d9854"
+  },
+  "producer": {
+    "source": "1ae258fb44e57b9341888df48ab4d90c4aee270a",
+    "tree": "c5bf1e19184faae091dda18db079642e03587ce1",
+    "reviewManifestSha256": "768e93355e09142f60e1df2ede8eb42b7a284c48d5af00dce9cec6ace3bc358e",
+    "supervisorSha256": "b30736e4f37af72f04d4040a2e030ec60edd9578f32167c9b44c72c8f4239988"
+  },
+  "consumer": {
+    "source": "b6eb651b202c343b34f3dd06f0381e8e9fe551b0",
+    "tree": "b7881b15dc21632053148de5303f2a0cd7d53df3",
+    "filesSha256": "a5adc6ec5ecf90b2b3ec2b14168aa6dbc40e7d7f583c95c2ad8d2fa77899d20e"
+  },
+  "provider": {
+    "source": "fb34044e620f6dae85e19d4be8b223e671e2f030",
+    "tree": "4a84b8bbb22f2f4ccaac0ea5e9602df2c27a9071",
+    "archivePath": "qa/joint-c2-cache-provider-20261130/private-c2-cache-663989181ec0cd4b.zip",
+    "archiveBytes": 11366529,
+    "archiveSha256": "79440c678a86db64b07761a4ebbedb8905d0b64a2e1b610254a3ac7f9d93fb39",
+    "manifestPath": "qa/joint-c2-cache-provider-20261130/joint-cache-manifest.original.json",
+    "embeddedManifestSha256": "d9beb586cb27efe9bbd41ad74853847363dd8c9808a0e07332b02b02c482c8a6",
+    "derivationReceiptPath": "qa/joint-c2-cache-provider-20261130/eol-only-derivation.proposed.json",
+    "derivationReceiptSha256": "48b77a75f470a5994d44f46d9cb274aead60420eaf4b1aef807b049f58ea4ed2",
+    "originReceiptPath": "qa/joint-c2-cache-provider-20261130/origin-c1-build-office.json",
+    "originReceiptSha256": "ff8eb692ca9291455d9a3a1a795fd627e03ded7909c17fe030c6261a2af97ac9"
+  },
+  "verified": [
+    {
+      "role": "admin",
+      "path": "qa/joint-c3/admin.py",
+      "sha256": "a4f7d917fdbdc8ff9cf016d75b72b1837542662c341031bfb659578bda52a68a"
+    },
+    {
+      "role": "admin",
+      "path": "qa/joint-c3/admin_test.py",
+      "sha256": "618e17865d94825203548ac1996d7ad3dc7d8f18edea46243ecb6e01f07fa47c"
+    },
+    {
+      "role": "admin",
+      "path": "qa/joint-c3/prerequisites.mjs",
+      "sha256": "c73ca4a9d174a6ddefd44a3a037917873f2ce6ff29036b767bf45c36c2b3b74f"
+    },
+    {
+      "role": "admin",
+      "path": "qa/joint-c3/request.disabled.json",
+      "sha256": "dedfc7f6ceff8d17e67b0ce70b9b55515bd3829794fb6da6c3849edc446488ea"
+    },
+    {
+      "role": "admin",
+      "path": "qa/joint-c3/derive-cache.mjs",
+      "sha256": "c6efdbaa0c8764f6c1999d90bf3b5aad4a6da9231418ba7b09f5d502c823dad9"
+    },
+    {
+      "role": "admin",
+      "path": "qa/joint-c3/derive-cache.test.mjs",
+      "sha256": "51ccdeb5dfbf7885057cae484a401d7af58adee1b9890e2707087ce1cec9ff1c"
+    },
+    {
+      "role": "admin",
+      "path": "qa/joint-c3/reference-eol-receipt.json",
+      "sha256": "48b77a75f470a5994d44f46d9cb274aead60420eaf4b1aef807b049f58ea4ed2"
+    },
+    {
+      "role": "admin",
+      "path": "qa/joint-c3/c3-cache-source-binding.json",
+      "sha256": "c28a0ad6803165b5bf8efd0015b66cd491ef12f77c693b9f4f9e4e8eb156db75"
+    },
+    {
+      "role": "admin",
+      "path": "qa/joint-c3/source-bindings.json",
+      "sha256": "c5c2eceeb1deeb934be816babe29486414c7502a61f391e2a180c91d11cc5110"
+    },
+    {
+      "role": "admin",
+      "path": ".github/workflows/office-tab-focus.yml",
+      "sha256": "a90ab74e2245152525b6a5d81d5bad735447d6bde6d9d30d8f00de3bd4fd1b08"
+    },
+    {
+      "role": "admin",
+      "path": ".github/workflows/joint-c3-browser-admin.yml",
+      "sha256": "963011510eb33b184fa1fe560b2a99f87260c9d8be6a78387caba7ffd9fcbd89"
+    },
+    {
+      "role": "application",
+      "path": "scripts/writer-proefbuild.mjs",
+      "sha256": "473a26b8d77df82ad547cbe52fae355abb6ef2f5fb6e0498922b0af40914afe4"
+    },
+    {
+      "role": "application",
+      "path": "scripts/controleer-hosted.mjs",
+      "sha256": "c2715ab98daa25f266a2b9f1698d3281c001fc99860800f3d170dd247eece644"
+    },
+    {
+      "role": "application",
+      "path": "scripts/kopieer-assets.mjs",
+      "sha256": "20715e9bbe10f08c63647880b4b8bb44e313ad8b432b6df375320b8b76294374"
+    },
+    {
+      "role": "application",
+      "path": "vite.config.ts",
+      "sha256": "05abc5085f911d7927789a803aedaba36403fdd7dbc3342542e90fb568154540"
+    },
+    {
+      "role": "application",
+      "path": "package.json",
+      "sha256": "95c696318570db9c9d7234a05a5c82801b96a36cf21ff1e50c8afb740b94b70d"
+    },
+    {
+      "role": "application",
+      "path": "pnpm-lock.yaml",
+      "sha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53"
+    },
+    {
+      "role": "application",
+      "path": "src/rekenblad/TekenobjectLaag.tsx",
+      "sha256": "26f42a37fe8f50486e5910a0ec83557f12e53dc0ebfe6f162dfe2637caa7a714"
+    },
+    {
+      "role": "application",
+      "path": "src/rekenblad/chordGeometrie.ts",
+      "sha256": "4fc7836da7dd68054b8ab251ede051f13f5c69ead75565501e51d8dbdd718c12"
+    },
+    {
+      "role": "application",
+      "path": "src/rekenblad/tekenobjectCanvas.ts",
+      "sha256": "44a3d4d506d464dc5cd017be41e694b0d793f38f19efb70ad987361e7cc9f08f"
+    },
+    {
+      "role": "application",
+      "path": "src/rekenblad/tekenobjecten.ts",
+      "sha256": "dd4c882e60761341d1267b6bb191a5a38a035a3bd5d3e62722a4dd0de2f2d65f"
+    },
+    {
+      "role": "application",
+      "path": "qa/sxc-chord-render/fixtures/calcshapes-converted.xlsx",
+      "sha256": "7b3410fa3b5cb0897bf6a4caf61390e65199aa5e9f5c1f95f3025c49932c1196"
+    },
+    {
+      "role": "application",
+      "path": "qa/sxc-chord-render/fixtures/calcshapes.sxc",
+      "sha256": "9a367d8e849001453b7d5684401f769abd63a621165ea3878da9d64b6fe2de2d"
+    },
+    {
+      "role": "producer",
+      "path": "qa/sxc-chord-render/browser.mjs",
+      "sha256": "c1b556b15dd56dea3154452a297280f1a8f09ac4db65acad9d2883e81c3a1953"
+    },
+    {
+      "role": "producer",
+      "path": "qa/sxc-chord-render/audit_outputs.py",
+      "sha256": "b592ff3a059e62e5fc91cfba2ccf134bc3f122a9ea40d28e6d8eb7d7446663fb"
+    },
+    {
+      "role": "producer",
+      "path": "qa/sxc-chord-render/fixtures/calcshapes-converted.xlsx",
+      "sha256": "7b3410fa3b5cb0897bf6a4caf61390e65199aa5e9f5c1f95f3025c49932c1196"
+    },
+    {
+      "role": "producer",
+      "path": "qa/sxc-chord-render/fixtures/calcshapes.sxc",
+      "sha256": "9a367d8e849001453b7d5684401f769abd63a621165ea3878da9d64b6fe2de2d"
+    },
+    {
+      "role": "producer",
+      "path": "qa/sxc-chord-render/fixtures/ray-oracle-before-fix.json",
+      "sha256": "59d3a12b356c46fa2a1c608446a06409adf13a9d1a5844bf11b90b5e8948b5f8"
+    },
+    {
+      "role": "producer",
+      "path": "qa/sxc-chord-render/optimized/.gitattributes",
+      "sha256": "c99e8fcec9a0c4e591e00ff48ac009fa4fdcaaadf2a9a6d5718cd32011e4f15c"
+    },
+    {
+      "role": "producer",
+      "path": "qa/sxc-chord-render/optimized/allocation.example.json",
+      "sha256": "549c5eadfff4bd848d917061811816f7313e25964b62e6883e388dfb476c680f"
+    },
+    {
+      "role": "producer",
+      "path": "qa/sxc-chord-render/optimized/audit_outputs.py",
+      "sha256": "ab0a85e0b97d80b05a9637cc44215aad67c5adc774f86f2e9a8ea847315dbc9b"
+    },
+    {
+      "role": "producer",
+      "path": "qa/sxc-chord-render/optimized/budget.mjs",
+      "sha256": "3310ed61138eb497dcddd58461ccfe13a9afaee6ed4e35fe7b3826de96afcf23"
+    },
+    {
+      "role": "producer",
+      "path": "qa/sxc-chord-render/optimized/build-app.mjs",
+      "sha256": "be1c53a44074cbc8da7a18235f239ec09686e846248ef1962a7d7c23368d00b4"
+    },
+    {
+      "role": "producer",
+      "path": "qa/sxc-chord-render/optimized/build-print.mjs",
+      "sha256": "e05fba6f9fc4c780d3f860cb0dda897380d1fb242a6c14e0135292a4cbba4154"
+    },
+    {
+      "role": "producer",
+      "path": "qa/sxc-chord-render/optimized/contracts.mjs",
+      "sha256": "4a28be8d359764dccf5f22491755005f3318313bf009107d350aa26c953d7223"
+    },
+    {
+      "role": "producer",
+      "path": "qa/sxc-chord-render/optimized/contracts.node-test.mjs",
+      "sha256": "8f1ea36b052ecb62496dcf1d9b7e8c6fee1df1188844c0904f41edfd104eb322"
+    },
+    {
+      "role": "producer",
+      "path": "qa/sxc-chord-render/optimized/preflight.mjs",
+      "sha256": "5a2427fb284c1c9867ad160313e820c51c36946411ae4e222fd4bb72ac71c153"
+    },
+    {
+      "role": "producer",
+      "path": "qa/sxc-chord-render/optimized/print/component.mjs",
+      "sha256": "ba7beecb6f0e2c10ae5181e9f08a9aa695f6116638c33ba72281e61099f6066d"
+    },
+    {
+      "role": "producer",
+      "path": "qa/sxc-chord-render/optimized/print/index.html",
+      "sha256": "51e4777ecd6dcd47d9271cc4b459de4d31a6d57d79283b13394a4b43cf1b67a7"
+    },
+    {
+      "role": "producer",
+      "path": "qa/sxc-chord-render/optimized/README.md",
+      "sha256": "5e206503236c8bf3aab5fa69ed2dfb8db25e286a72fa0c53792399c7a014c510"
+    },
+    {
+      "role": "producer",
+      "path": "qa/sxc-chord-render/optimized/recipe.disabled.json",
+      "sha256": "23440bddd01c2260bb387bf91698cacab2fcaad12582af9643cf50b18d63e44a"
+    },
+    {
+      "role": "producer",
+      "path": "qa/sxc-chord-render/optimized/run.mjs",
+      "sha256": "e4f63eb887980dc3079f0f6d8b62476c76e2567040dff3df99bb6bba458d8981"
+    },
+    {
+      "role": "producer",
+      "path": "qa/sxc-chord-render/optimized/supervisor.py",
+      "sha256": "b30736e4f37af72f04d4040a2e030ec60edd9578f32167c9b44c72c8f4239988"
+    },
+    {
+      "role": "producer",
+      "path": "qa/sxc-chord-render/optimized/supervisor_node_tests.py",
+      "sha256": "22810ac2f9282ce0fbb93135a83956fc9de289289a26cdacc8d9acdf4e7122cd"
+    },
+    {
+      "role": "producer",
+      "path": "qa/sxc-chord-render/optimized/workflow.yml.example",
+      "sha256": "e43e27fb2689d77450a3be45b9a009b4f6fda3ab17858fc799ea003106c744ca"
+    },
+    {
+      "role": "consumer",
+      "path": "qa/default-template27/optimized/budget.mjs",
+      "sha256": "15efd7775aa8df89a49062f51aef4691bf1e78ab1527f903dc9da465fdfc9565"
+    },
+    {
+      "role": "consumer",
+      "path": "qa/default-template27/optimized/budget.test.mjs",
+      "sha256": "b68f24546d916fce750dcff2d4b7e8d47fe25f60814450e274a287c9048b627c"
+    },
+    {
+      "role": "consumer",
+      "path": "qa/default-template27/optimized/cases.mjs",
+      "sha256": "cbbb897ebfd20e682e5a2fa825e5ecc20e5147fa712d2d4952abf42d690fd773"
+    },
+    {
+      "role": "consumer",
+      "path": "qa/default-template27/optimized/contract.mjs",
+      "sha256": "3286eb62b59a772795fdbe610520bcbb6cf5ea86193c276a4606014f2e9289d9"
+    },
+    {
+      "role": "consumer",
+      "path": "qa/default-template27/optimized/contract.test.mjs",
+      "sha256": "4533d895eed1fefd24439612df1622a255de5ab6d2283492e9cf57d918423b97"
+    },
+    {
+      "role": "consumer",
+      "path": "qa/default-template27/optimized/dependencies.mjs",
+      "sha256": "ceeaa98ad79c1b0d69ccabbb592c30c3444c90c361577c5aa5a18495fe1185f4"
+    },
+    {
+      "role": "consumer",
+      "path": "qa/default-template27/optimized/dependencies.test.mjs",
+      "sha256": "50623535c38e0c3b1c960328ab561f6c6f586ae45a4247a33ff312ffd4bb0e61"
+    },
+    {
+      "role": "consumer",
+      "path": "qa/default-template27/optimized/oracles.mjs",
+      "sha256": "515524891fd46e7bbf67476f6ef82868a8ab2864d5ffb6443bbbf001393f280f"
+    },
+    {
+      "role": "consumer",
+      "path": "qa/default-template27/optimized/oracles.test.mjs",
+      "sha256": "184c560f3a2fa85192dbf99e6fb335b413f481bb1d3dda6756d02675e695d7d0"
+    },
+    {
+      "role": "consumer",
+      "path": "qa/default-template27/optimized/request.disabled.json",
+      "sha256": "e7620d58cc1311aa29337d68442e9331e443d67e1af274243b210e3217fa90cc"
+    },
+    {
+      "role": "consumer",
+      "path": "qa/default-template27/optimized/run.mjs",
+      "sha256": "bd22416718cb47b32cbda15f56416865ace21163286e14b875c2bf50e008bb09"
+    },
+    {
+      "role": "consumer",
+      "path": "qa/default-template27/optimized/supervision.mjs",
+      "sha256": "f83814b8bf7a69989a0f1fc534ce463fff29bafebd288b7d303e3ac2ec19e3a0"
+    },
+    {
+      "role": "consumer",
+      "path": "qa/default-template27/optimized/supervision.test.mjs",
+      "sha256": "dfa797baf63b6f4b52efd2b4ba5b665dd607dade2990b47dcbf01037b894cd23"
+    },
+    {
+      "role": "provider",
+      "path": "qa/joint-c2-cache-provider-20261130/private-c2-cache-663989181ec0cd4b.zip",
+      "sha256": "79440c678a86db64b07761a4ebbedb8905d0b64a2e1b610254a3ac7f9d93fb39"
+    },
+    {
+      "role": "provider",
+      "path": "qa/joint-c2-cache-provider-20261130/joint-cache-manifest.original.json",
+      "sha256": "1d3c7d026b854d4cfb5b681261228e40df92190b2a4f24653a8c9417622a19bb"
+    },
+    {
+      "role": "provider",
+      "path": "qa/joint-c2-cache-provider-20261130/eol-only-derivation.proposed.json",
+      "sha256": "48b77a75f470a5994d44f46d9cb274aead60420eaf4b1aef807b049f58ea4ed2"
+    },
+    {
+      "role": "provider",
+      "path": "qa/joint-c2-cache-provider-20261130/origin-c1-build-office.json",
+      "sha256": "ff8eb692ca9291455d9a3a1a795fd627e03ded7909c17fe030c6261a2af97ac9"
+    }
+  ],
+  "independentRootTests": {
+    "adminPython": 24,
+    "eolNode": 7,
+    "producerNode": 38,
+    "producerPython": 7,
+    "consumerNotesNode": 36,
+    "consumerPriorUnchangedChecks": 54,
+    "yamlParseErrors": 0
+  },
+  "rootOracleEnvironmentCorrection": "Historical C2 oracle environment qualification remains source-bound; current new notes-focus guards passed36 while54 unchanged baseline guards are reused.",
+  "assessment": [
+    "Admin/cache/derivation/supervisor/callback/consumer contracts read against actual source and manifests",
+    "Original no-sudo Chromium command preserved; missing existing OS libraries stop before frontend",
+    "One shared first-step17/19/20 clock and6/4/6/1 caps; no per-consumer reset; source and QA roots disjoint",
+    "Exact original110payload cache and EOL-only six-copy derivation into absent f351 destination; no Cargo, generic alias or source edit",
+    "Rust source CRLF normalization reference https://doc.rust-lang.org/stable/reference/input-format.html; original compiler unknown and bit-reproducible claim false",
+    "Counter request derived only from actual Suite allocation/full Office envelope/receipt",
+    "All external HTTP abort-only and SW blocked; no feedback submission",
+    "Manual registered office-tab-focus entry on own QA branch, sole actor/attempt1/frozenworkflow/issued-authority; no main edit"
+  ],
+  "limits": [
+    "No Linux frontend/build/browser/runtime process-tree pass from these pure tests",
+    "Actual setup/browser dependencies/budget/source/output/cleanup and official artifact audits remain mandatory",
+    "Signed/native/PDF/SXC conversion/backend acceptance not implied",
+    "C2 remains frozen; current C3 includes the Linux398399 fixes, new C3 runtime gates remain mandatory"
+  ],
+  "executionAuthorizedByReceipt": false,
+  "main": false,
+  "publish": false
+}
