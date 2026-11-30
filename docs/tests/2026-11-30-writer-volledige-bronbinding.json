@@ -1,0 +1,195 @@
+{
+  "datum": "2026-11-30",
+  "integratie_head": "e737a2b01c40e12ab12fd1a547d1b0395d7d30e3",
+  "status": "Private volledige-staat-bronbinding en synchrone verificatieproducent getoetst; geen native integratie/productpromotie.",
+  "uitkomsten": {
+    "geslaagd": true,
+    "totaal": 90,
+    "armen": {
+      "actief": {
+        "wasm_sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81",
+        "replicastappen_met_frames": 11,
+        "grensgevallen": 30,
+        "historiegevallen": 4,
+        "delete_gelijke_vector": true
+      },
+      "kandidaat": {
+        "wasm_sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01",
+        "replicastappen_met_frames": 11,
+        "grensgevallen": 30,
+        "historiegevallen": 4,
+        "delete_gelijke_vector": true
+      }
+    }
+  },
+  "golden": {
+    "actief": {
+      "bron_vector_body_golden_exact": 11,
+      "andere_host_worker_versies": 11,
+      "cases": [
+        {
+          "kind": "latin",
+          "stap": 0
+        },
+        {
+          "kind": "alleen-delete",
+          "stap": 0
+        },
+        {
+          "kind": "alleen-opmaak",
+          "stap": 0
+        },
+        {
+          "kind": "acht-opeenvolgend",
+          "stap": 0
+        },
+        {
+          "kind": "acht-opeenvolgend",
+          "stap": 1
+        },
+        {
+          "kind": "acht-opeenvolgend",
+          "stap": 2
+        },
+        {
+          "kind": "acht-opeenvolgend",
+          "stap": 3
+        },
+        {
+          "kind": "acht-opeenvolgend",
+          "stap": 4
+        },
+        {
+          "kind": "acht-opeenvolgend",
+          "stap": 5
+        },
+        {
+          "kind": "acht-opeenvolgend",
+          "stap": 6
+        },
+        {
+          "kind": "acht-opeenvolgend",
+          "stap": 7
+        }
+      ]
+    },
+    "kandidaat": {
+      "bron_vector_body_golden_exact": 11,
+      "andere_host_worker_versies": 11,
+      "cases": [
+        {
+          "kind": "latin",
+          "stap": 0
+        },
+        {
+          "kind": "alleen-delete",
+          "stap": 0
+        },
+        {
+          "kind": "alleen-opmaak",
+          "stap": 0
+        },
+        {
+          "kind": "acht-opeenvolgend",
+          "stap": 0
+        },
+        {
+          "kind": "acht-opeenvolgend",
+          "stap": 1
+        },
+        {
+          "kind": "acht-opeenvolgend",
+          "stap": 2
+        },
+        {
+          "kind": "acht-opeenvolgend",
+          "stap": 3
+        },
+        {
+          "kind": "acht-opeenvolgend",
+          "stap": 4
+        },
+        {
+          "kind": "acht-opeenvolgend",
+          "stap": 5
+        },
+        {
+          "kind": "acht-opeenvolgend",
+          "stap": 6
+        },
+        {
+          "kind": "acht-opeenvolgend",
+          "stap": 7
+        }
+      ]
+    }
+  },
+  "definitieve_runs": [
+    {
+      "label": "def-actief-replica",
+      "code": 0,
+      "duur_s": 6.025617726845667
+    },
+    {
+      "label": "def-actief-grenzen",
+      "code": 0,
+      "duur_s": 3.589515684871003
+    },
+    {
+      "label": "def-actief-historie",
+      "code": 0,
+      "duur_s": 3.3544854389037937
+    },
+    {
+      "label": "def-kandidaat-replica",
+      "code": 0,
+      "duur_s": 6.12502922792919
+    },
+    {
+      "label": "def-kandidaat-grenzen",
+      "code": 0,
+      "duur_s": 3.5566888719331473
+    },
+    {
+      "label": "def-kandidaat-historie",
+      "code": 0,
+      "duur_s": 3.407498358981684
+    }
+  ],
+  "behoud": {
+    "desktopreferenties_exact": 84,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 84
+  },
+  "bindingsregel": "Eigen tokens, generatie, exacte host-/workeridentiteit, request-id en monotone idgrens per worker over resets. Maximaal 32 broncaptures met volledige-staat- en vector-SHA256 plus eigen hostversie, geen bronbytes in historie. Antwoord wordt naar een exact overeenkomende historische broncapture vertaald, nooit op prefix of alleen postversie. Worker-versiehergebruik met andere staat wijst af. Bron/env/binding/reset/volgorde bewaakt.",
+  "producer": "Private synchrone producent leest versie/volle bron/vector, doet echte retained-layout en frameopbouw, leest opnieuw en weigert verandering. Decoder controleert frame/doc/layout-epochs. Dit is een verificatieharnas, geen voorstel om extra volle layout/hashwerk in de gewone invoerroute te plaatsen.",
+  "vector_tegenvoorbeeld": "Op beide kernen behoudt alleen-delete exact dezelfde vectorhash, terwijl bronbytes en body veranderen. Twee gelijke replica-staten hebben verschillende versieteksten. Vector-equality of prefixverwijdering is dus geen bronbewijs in deze getoetste gevallen.",
+  "historische_binding": "Actueel geworden antwoord na post bindt via historie aan de latere echte hostbron. Bekende oude framebron vertaalt naar oude hostversie en geeft in de ongewijzigde private Blob-buffer uitsluitend voorlopig beeld/geometrie null. Onbekende staat en capture buiten grens32 vallen terug. Blob/query-integratie is één modelgeval, geen native pixelacceptatie.",
+  "mislukte_harnasproeven": [
+    {
+      "geslaagd": false,
+      "reden": "Testharnas gebruikte verkeerde raw-Wasm methoden get_story_json/destroy. Gecorrigeerd naar bestaande story_segments/free; geen productfout of acceptatie uit eerste poging."
+    },
+    {
+      "geaccepteerd": false,
+      "reden": "Twee eerdere negatieve harnaspogingen gebruikten load(init) op een reeds gewijzigde sessie als reset. De verwachte oude toestand kwam niet terug en dezelfde delete was al toegepast. Definitieve proeven gebruiken verse sessies; eerdere asserts niet als acceptatie of productdefect geteld."
+    }
+  ],
+  "niet_gecontroleerd": [
+    "Geen nieuwe native GUI/canvasexport/pixels/pointer/verticale selectie/IME/visuele of snelheidsacceptatie; geen nieuwe desktopbinary.",
+    "Gewone worker-At/scheduler alleen statisch gelezen en gepind: versie voor await replay, vector erna, scheduler await run. Geen nieuwe native atomiciteitsacceptatie of protocolhook.",
+    "Frameoverdracht na normalisatie is nog niet als immutable native pixel-/querysnapshot aangesloten. Omgevingssleutels nog geen live SDK-adapter.",
+    "Alle bronhashing/extra retained-layout is voorlopig verificatiecode; hotpathkosten, documenten boven16MiB proofgrens en langelevensduur niet geaccepteerd.",
+    "Volledig 30-geval/43-update corpus niet herhaald: vier geselecteerde soorten/elf stappen per kern. Geen volledige producttestsuite/TypeScript/frontend/native/Rustworkspace/build/CI, andere platforms/edities/schema3/installers/hosted."
+  ],
+  "volgende_stap": "Voeg in eigen normale native workerroute een optionele bewijsprobe rond de bestaande frameproductie toe: verzamel volle bron/vector/worker-versie en omgeving vóór asynchrone paint en controleer stabiliteit/owner/load/request/frame-epochs. Leg bij hostupdates de begrensde bronhistorie vast en verifieer normalisatie op echte antwoorden, inclusief deletion-only, frame na post, late antwoorden en vervanging. Geen extra layoutpass als productieoplossing. Daarna pas immutable paintoverdracht naar buffer, actuele queries behouden, native selectie/documentbehoud en tussenfeedback; schone ABBA pas na feedbackbewijs.",
+  "archief": {
+    "bestand": "2026-11-30-writer-volledige-bronbinding.tar.gz",
+    "sha256": "130011fcfd312ff7bcf6ce880483dfca4b856a514e1f9dbb92389ad220bf5630",
+    "bestanden": 53,
+    "grens": "Geen grote Wasm/corpusbronbinaries toegevoegd; bestaande gepinde bestanden lokaal behouden."
+  }
+}
