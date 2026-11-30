@@ -27,7 +27,7 @@ jobs:
         with:
           version: 11.25.0
       - run: pnpm install --frozen-lockfile --ignore-scripts
-      - run: node --test scripts/windows-bookmarks-401-contract.check.mjs scripts/windows-saveas-budget-20261130.check.mjs
+      - run: node --test scripts/windows-bookmarks-401-contract.check.mjs scripts/windows-saveas-budget-20261130.check.mjs scripts/windows-bookmarks-401-oracle.check.mjs
       - name: Verify frozen existing fixed Suite package and test native bookmarks only
         run: node scripts/windows-bookmarks-401-native.mjs .github/windows-bookmarks-401-native.json .local/windows-bookmarks-401-native
       - uses: actions/upload-artifact@v4

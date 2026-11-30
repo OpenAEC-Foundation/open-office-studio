@@ -1,0 +1,22 @@
+{
+  "qaBefore": "a24828dff365a24a02ce48e4cf324db8a7d70eed",
+  "productChanged": false,
+  "nativeExecuted": false,
+  "guardOracleTestsPassed": 25,
+  "independentCounterexamples": [
+    {
+      "file": "unexpected-control-tab.docx",
+      "sha256": "52929d71fb4ff2deb2926ddf5b10f159eb6a91d3e09aa565c8fb68b08ee62bec",
+      "rejected": true,
+      "reason": "Original fixture has no tabs, breaks, fields or other inline controls\n+ actual - expected\n\n+ [\n+   {\n+     attributes: [],\n+     kind: 'tab',\n+     namespace: 'http://schemas.openxmlformats.org/wordprocessingml/2006/main',\n+     offset: 4,\n+     paragraph: 0,\n+     story: 'cell:1'\n+   }\n+ ]\n- []\n"
+    },
+    {
+      "file": "duplicate-internal-end.docx",
+      "sha256": "78077021562d211ba2f599f4b927ddc30312493c4b2c7def1a73442406993718",
+      "rejected": true,
+      "reason": "Every bookmark end must have exactly one preceding start"
+    }
+  ],
+  "positiveControls": "Original b738 fixture plus all 8 previously downloaded actual browser outputs satisfy complete control/5-bookmark range checks",
+  "scope": "QA oracle repair only; existing P/Z before-target edits calibrated at visible offset1 away from collapsed anchors using End/left keys; same three lifetimes/routes"
+}

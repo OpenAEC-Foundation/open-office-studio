@@ -5,7 +5,7 @@ import {join} from 'node:path';
 import {unzipSync,strFromU8} from 'fflate';
 import {DOMParser} from '@xmldom/xmldom';
 import {createInteractionBudget} from './windows-saveas-budget-20261130.mjs';
-import {readBookmarkOracle,markerInsertion} from './windows-bookmarks-oracle-20261130.mjs';
+import {readBookmarkOracle,markerInsertion,assertBookmarkFixtureIntegrity,assertBookmarkFixtureContent} from './windows-bookmarks-oracle-20261130.mjs';
 
 export async function testNativeBookmark401(c) {
   const source=await readFile('docs/tests/bookmarks-401-20261130/source.docx');
@@ -26,6 +26,7 @@ export async function testNativeBookmark401(c) {
     const cells=Array.from(doc.getElementsByTagNameNS(ns,'tc'));assert.equal(cells.length,9);
     assert(Array.from(cells[1].getElementsByTagNameNS(ns,'b')).some(n=>!['0','false','off'].includes(n.getAttributeNS(ns,'val'))));
     assert.equal(doc.getElementsByTagNameNS(ns,'bookmarkStart').length,5);assert.equal(doc.getElementsByTagNameNS(ns,'bookmarkEnd').length,5);
+    assertBookmarkFixtureIntegrity(value);
     return value;
   }
   async function focusReady(){await page.waitForFunction(()=>document.activeElement?.matches('.paged-editor__yrs-input'));}
@@ -53,26 +54,33 @@ export async function testNativeBookmark401(c) {
       assert.equal(await page.getByRole('dialog',{name:'Save as',exact:true}).count(),0,'Unexpected Save As: do not autofill or substitute another save route');
       // A file being replaced can briefly be unavailable or incomplete.
       let current;try{current=await disk();}catch(e){parseError=String(e);}
-      if(current?.body===body&&JSON.stringify(current.cells)===JSON.stringify(cells)&&!/[•●]/.test(await page.title()))return current;
+      if(current?.body===body&&JSON.stringify(current.cells)===JSON.stringify(cells)&&!/[•●]/.test(await page.title())){assertBookmarkFixtureContent(current,body,cells);return current;}
       await page.waitForTimeout(100);
     }
     throw Error(`Exact DOCX bytes were not persisted by direct Ctrl+S${parseError?`: ${parseError}`:''}`);
   }
   async function type(marker){await focusReady();await page.keyboard.type(marker);await historyEnabled('Undo',true);}
+  async function beforeTargetOffsetOne(text){
+    // The fixture is one short line. Start from End to avoid the raw table
+    // embed at Home; put the existing preflight edit strictly after character1,
+    // away from the three collapsed internal anchors at visible offset0.
+    await page.keyboard.press('End');
+    for(let i=0;i<text.length-1;i++)await page.keyboard.press('ArrowLeft');
+  }
   async function undo(body,cells=initial.cells){await page.keyboard.press('Control+z');await historyEnabled('Redo',true);return save(body,cells);}
   async function redo(body,cells=initial.cells){await page.keyboard.press('Control+y');await historyEnabled('Redo',false);return save(body,cells);}
   async function preserve(name){const bytes=await readFile(file);await writeFile(join(c.out,`${name}.docx`),bytes,{flag:'wx'});await page.screenshot({path:join(c.out,`${name}.png`),timeout:budget.timeout(5000)});return readBookmarkOracle(bytes);}
   try {return await budget.run(async()=>{
     // First owned lifetime: actual focus/shortcut/direct-save preflight.
     evidence.firstPid=await c.startApplication(c.exe,c.port,file,true,'owner-observed');page=c.getPage();await canvasFocus();
-    await go('BodyTarget');await page.keyboard.press('Home');await type('P');const preflight=await save('PBODY target tail');
+    await go('BodyTarget');await beforeTargetOffsetOne(initial.body);await type('P');const preflight=await save('BPODY target tail');
     assert.equal(preflight.bodyMark.start,6);
-    await c.closeApplication();const closed=await disk();assert.equal(closed.body,'PBODY target tail');
+    await c.closeApplication();const closed=await disk();assert.equal(closed.body,'BPODY target tail');
     evidence.closedPreflightSha256=closed.sha256;
     // Second lifetime is independently checked by the wrapper's CIM/PID guard.
     evidence.secondPid=await c.startApplication(c.exe,c.port,file,true,'owner-observed');page=c.getPage();await canvasFocus();
     assert.equal((await disk()).sha256,closed.sha256,'Fresh native reopen must preserve closed producer bytes');
-    await go('BodyTarget');await page.keyboard.press('Home');await page.keyboard.press('Delete');await historyEnabled('Undo',true);await save(initial.body);
+    await go('BodyTarget');await beforeTargetOffsetOne('BPODY target tail');await page.keyboard.press('Delete');await historyEnabled('Undo',true);await save(initial.body);
     evidence.steps.push({name:'Correct native focus, Ctrl+G, direct Ctrl+S, normal full exit and new-PID reopening confirmed; preflight prefix removed through keyboard',passed:true});
     for(const route of ['single','double','number']) {
       const before=await disk();assert.equal(before.bodyMark.start,5);
@@ -89,19 +97,19 @@ export async function testNativeBookmark401(c) {
     await undo(initial.body);await redo(initial.body,changed);await preserve('cell-double');await undo(initial.body);
     evidence.routes.push({target:'CellTarget',route:'double',passed:true,actualOffset:5,expectedOffset:5,undoRedoExact:true});
     // A one-character edit before the target must update the saved/live offset.
-    await go('BodyTarget');await page.keyboard.press('Home');await type('Z');let shifted=await save('ZBODY target tail');assert.equal(shifted.bodyMark.start,6);
-    await go('BodyTarget');await type('X');const live=await save('ZBODY Xtarget tail');assert.equal(markerInsertion(shifted,live,'body','X').passed,true);
-    shifted=await undo('ZBODY target tail');assert.equal(shifted.bodyMark.start,6);
-    await c.closeApplication();const beforeReopen=await disk();assert.equal(beforeReopen.body,'ZBODY target tail');
+    await go('BodyTarget');await beforeTargetOffsetOne(initial.body);await type('Z');let shifted=await save('BZODY target tail');assert.equal(shifted.bodyMark.start,6);
+    await go('BodyTarget');await type('X');const live=await save('BZODY Xtarget tail');assert.equal(markerInsertion(shifted,live,'body','X').passed,true);
+    shifted=await undo('BZODY target tail');assert.equal(shifted.bodyMark.start,6);
+    await c.closeApplication();const beforeReopen=await disk();assert.equal(beforeReopen.body,'BZODY target tail');
     evidence.beforeFinalReopen=beforeReopen;
     evidence.thirdPid=await c.startApplication(c.exe,c.port,file,true,'owner-observed');page=c.getPage();await canvasFocus();
-    const reopened=await disk();assert.equal(reopened.sha256,beforeReopen.sha256);assert.deepEqual(reopened.bodyMark,beforeReopen.bodyMark);assert.deepEqual(reopened.cellMark,beforeReopen.cellMark);
+    const reopened=await disk();assert.equal(reopened.sha256,beforeReopen.sha256);assert.deepEqual(reopened.bookmarks,beforeReopen.bookmarks);
     assert.equal(reopened.body.slice(reopened.bodyMark.start,reopened.bodyMark.end),'target');
-    await go('BodyTarget','number');await type('R');const persisted=await save('ZBODY Rtarget tail');assert.equal(markerInsertion(reopened,persisted,'body','R').passed,true);
+    await go('BodyTarget','number');await type('R');const persisted=await save('BZODY Rtarget tail');assert.equal(markerInsertion(reopened,persisted,'body','R').passed,true);
     evidence.afterReopenInsertion=await preserve('fresh-process-reopened');
-    await undo('ZBODY target tail');
+    await undo('BZODY target tail');
     await c.closeApplication();evidence.final=await disk();
-    assert.equal(evidence.final.body,'ZBODY target tail');assert.deepEqual(evidence.final.cells,initial.cells);
+    assert.equal(evidence.final.body,'BZODY target tail');assert.deepEqual(evidence.final.cells,initial.cells);
     evidence.steps.push({name:'Live offset5→6, independent saved bookmark range, full normal quit/newPID reopen and real numbered navigation/type/Undo/resave exact',passed:true});
     evidence.status='passed';return {status:'passed'};
   });}finally{budget.dispose();}

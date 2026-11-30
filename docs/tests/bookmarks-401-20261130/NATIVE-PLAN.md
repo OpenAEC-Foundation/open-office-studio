@@ -28,11 +28,22 @@ signed release claim. The existing official Office-only archive is reused once.
    direct-save, exact independent XML checks, Undo/save, Redo/save and Undo/save.
    Test the cell target with the same one-key sequence. All other text and the
    table/9cells/bold control/paired bookmark structures must remain intact.
-4. Insert prefix `Z` before the body target; prove live metadata moves5→6 and
+4. Insert `Z` at visible offset1, before the body target; prove live metadata moves5→6 and
    navigation/type/Undo uses offset6. Save, full normal quit, then third native
    PID/creation time. Verify the closed producer bytes and paired saved target
    range, navigate numerically again, insert `R` at exact saved offset6,
    save/Undo/resave and close normally.
+
+The existing P/Z preflight/live edits are at offset1 rather than the collapsed
+internal anchors at offset0. This avoids making their unspecified insertion
+affinity a test criterion. End plus the independently known short-line length
+selects offset1 through real arrow keys, avoiding the raw block embed at Home.
+All five bookmark IDs/names/stories/paragraphs and exact ranges are checked;
+the three untouched collapsed internal ranges must remain0..0. The source
+contains no inline controls, so every tab/break/field/other control is rejected.
+The two independent review counterexamples and moved/missing/duplicate ranges
+have explicit rejecting tests; the eight already saved browser outputs remain
+valid positive controls. No new native case or product change was added.
 
 No engine/React setter, route interception, save override or automatic Save As
 fallback. A real deviation preserves the untouched working DOCX, screenshot and
