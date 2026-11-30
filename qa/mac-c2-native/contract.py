@@ -102,7 +102,10 @@ def package_metadata(run,jobs,artifacts,expected,now=None):
         steps=[s for s in job['steps'] if s['name']==upload]
         require(len(steps)==1 and steps[0]['conclusion']=='success','Missing unique successful upload')
         created=utc(artifact['created_at'])
-        require(created>=max(utc(s['completed_at']) for s in gates) and created<=utc(steps[0]['completed_at'])<=utc(job['completed_at']),'Artifact precedes own gates or outlives own job')
+        gate_end=max(utc(s['completed_at']) for s in gates)
+        upload_start=utc(steps[0]['started_at']);upload_end=utc(steps[0]['completed_at']);job_end=utc(job['completed_at'])
+        require(gate_end<=upload_start<=upload_end<=job_end,'Own successful upload must follow all package gates within its job')
+        require(max(gate_end,upload_start)<=created<=job_end,'Artifact precedes own gates/upload or outlives own job')
         result[prefix or 'office']=artifact
     # Other platform status is deliberately not an additional Mac dependency.
     return {'run':run,'job':job,'artifacts':result,'otherPlatformsRequired':False}

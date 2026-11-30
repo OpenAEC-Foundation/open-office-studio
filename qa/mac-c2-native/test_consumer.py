@@ -24,7 +24,7 @@ def metadata():
     p=pins()['package'];t=lambda n:f'2026-11-30T10:{n:02d}:00Z'
     run=dict(id=p['runId'],run_attempt=1,head_sha=APP,path='.github/workflows/desktop.yml',event=p['event'],head_branch=p['branch'],repository={'full_name':REPO},head_repository={'full_name':REPO},status='in_progress')
     steps=[dict(name=n,conclusion='success',completed_at=t(51)) for n in ['macOS-pakket bouwen','Bestandskoppelingen in de gebouwde macOS-app controleren','Bestanden native via macOS openen bij starten en in de draaiende app']]
-    steps += [dict(name=n,conclusion='success',completed_at=t(55)) for n in ['Run actions/upload-artifact@v4','Pakketrapport bewaren']]
+    steps += [dict(name=n,conclusion='success',started_at=t(52),completed_at=t(55)) for n in ['Run actions/upload-artifact@v4','Pakketrapport bewaren']]
     job=dict(id=p['jobId'],run_id=p['runId'],run_attempt=1,head_sha=APP,status='completed',conclusion='success',steps=steps,completed_at=t(56))
     artifacts=[]
     for prefix,name in [('', 'open-office-studio-macOS'),('report','pakketcontrole-macOS')]:
@@ -78,6 +78,21 @@ class Consumer(unittest.TestCase):
         with self.assertRaises(ValueError):exact(pptx('changed'),'presentation','Een mooi ')
     def test_own_mac_success_does_not_wait_for_other_platforms(self):
         r,j,a,p=metadata();self.assertFalse(package_metadata(r,j,a,p,now=1796036400)['otherPlatformsRequired'])
+    def test_artifact_registration_after_upload_end_stays_bound_to_own_job(self):
+        r,j,a,p=metadata();a[1]['created_at']='2026-11-30T10:55:01Z'
+        self.assertEqual(package_metadata(r,j,a,p,now=1796036400)['artifacts']['report']['id'],p['reportArtifactId'])
+    def test_artifact_and_upload_must_follow_all_gates_within_own_job(self):
+        for fault in ['before-upload','before-gates','after-job','upload-before-gates','upload-end-before-start','upload-after-job','wrong-upload','duplicate-upload']:
+            r,j,a,p=metadata();step=j[0]['steps'][-1]
+            if fault=='before-upload':a[1]['created_at']='2026-11-30T10:51:30Z'
+            if fault=='before-gates':a[1]['created_at']='2026-11-30T10:50:59Z'
+            if fault=='after-job':a[1]['created_at']='2026-11-30T10:56:01Z'
+            if fault=='upload-before-gates':step['started_at']='2026-11-30T10:50:59Z'
+            if fault=='upload-end-before-start':step['completed_at']='2026-11-30T10:51:59Z'
+            if fault=='upload-after-job':step['completed_at']='2026-11-30T10:56:01Z'
+            if fault=='wrong-upload':step['name']='Unrelated successful upload'
+            if fault=='duplicate-upload':j[0]['steps'].append(copy.deepcopy(step))
+            with self.subTest(fault=fault),self.assertRaises(ValueError):package_metadata(r,j,a,p,now=1796036400)
     def test_wrong_source_attempt_gate_digest_duplicate_and_time_rejected(self):
         for fault in ['head','attempt','gate','digest','duplicate','early','expired','job']:
             r,j,a,p=metadata()
