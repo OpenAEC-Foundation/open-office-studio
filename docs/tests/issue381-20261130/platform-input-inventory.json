@@ -1,0 +1,1011 @@
+{
+  "issue": 381,
+  "date": "2026-11-30",
+  "scope": "READ_ONLY_EXISTING_INPUTS_NOT_COMPONENT_OR_PLATFORM_ACCEPTANCE",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "linuxReuseReceipt": {
+    "state": "REVIEWED_PRIVATE_COMPONENT_INPUT_ELIGIBLE_FOR_REUSE_NOT_PRODUCTION_PIN",
+    "proofCommit": "40c01c7f5f0115b6206852859c85091dd6b51b6c",
+    "productPatchCommit": "b9233f3c61322cd1f2d27aca49138829c8b7bc9c",
+    "run": 45404556426,
+    "job": 138481622164,
+    "attempt": 1,
+    "qaCommit": "3a8d209555e10709f13277ed1e1eb7b9c6762abf",
+    "frozenSource": "81d065aec275e0e74208f1a877446f4f9f8848d0",
+    "officialArtifact": {
+      "id": 14925097859,
+      "bytes": 29454092,
+      "sha256": "6ffd15ec37d659a0ecd62649ae2e4f0952d5f1cd30d556ab4c5aea13095bdd51"
+    },
+    "completeBuildRecord": {
+      "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-fix-381-wq2-vlookup-9d3b\\docs\\tests\\issue381-20261124\\runtime-45404556426\\build-proof\\build.json",
+      "bytes": 54933,
+      "sha256": "7872790b401f9e2e9a73e019e8e3eddbfe6ff4bc1f4443687744834910550689"
+    },
+    "retainedSourceBindings": {
+      "patches/libwps-wq2-vlookup.patch": "757d58527ad30a6126ebbfe0d3f3a335be0ec8d3494904e261ef53da84b13887",
+      "patches/libwps-wq2-vlookup.json": "250f5c76019b8b6ef70205c134e811fae296736c8d81e7381747ce36cd344b28",
+      "qa/issue381/original-oracle/oracle.py": "f145c5278f6d1c8cb926c98943ed279884a80edb58820058fec73ae9c360dc66",
+      "qa/issue381/original-oracle/fixture.json": "20b776c38d2275590e4d2f08100ecb20d4fcc2585562ab5845fdefa0c68956e7",
+      "docs/tests/issue381-20261124/retained/libwps-0.4.14.tar.xz": "365b968e270e85a8469c6b160aa6af5619a4e6c995dbb04c1ecc1b4dd13e80de",
+      "docs/tests/issue381-20261124/retained/librevenge-0.0.6.tar.bz2": "52a65e904d255dbdd97a8b7bb28d6574e14f999eb01416aff004502406d0904d",
+      "docs/tests/issue381-20261124/retained/lo-ExternalProject_libwps.mk": "99901bc961eeee543410f12f3577f30c142d12125a79fda0c2b3597f4570c78d",
+      "docs/tests/issue381-20261124/retained/lo-UnpackedTarball_libwps.mk": "7a0cf3a3994bd60591f4f53a2490b9461d2b1cb1a6a06e3f8177f2f0a79c65e1",
+      "qa/issue381/abi-symbol-policy.json": "bd976623361d0692130cf0d0fc1f38dde87d0261ec4e33dbc313940f0b8ccd77",
+      "docs/tests/issue381-20261124/runtime-45404556426/build-proof/build.json": "7872790b401f9e2e9a73e019e8e3eddbfe6ff4bc1f4443687744834910550689"
+    },
+    "upstream": {
+      "libreofficeTag": "libreoffice-26.8.2.2",
+      "libreofficeSourceCommit": "9dea406ab7695df6325b11b0e19fdca8db4b7276",
+      "libwpsVersion": "0.4.14",
+      "libwpsSourceSha256": "365b968e270e85a8469c6b160aa6af5619a4e6c995dbb04c1ecc1b4dd13e80de",
+      "librevengeHeadersVersion": "0.0.6",
+      "libreofficeSourceArchives": [
+        {
+          "file": "libreoffice-26.8.2.2.tar.xz",
+          "url": "https://download.documentfoundation.org/libreoffice/src/26.8.2/libreoffice-26.8.2.2.tar.xz",
+          "sha256": "f0012302d9cc70955bd55890d3aaccf6c55677c4a6a46e1003f996b1b0dae8e7"
+        },
+        {
+          "file": "libreoffice-dictionaries-26.8.2.2.tar.xz",
+          "url": "https://download.documentfoundation.org/libreoffice/src/26.8.2/libreoffice-dictionaries-26.8.2.2.tar.xz",
+          "sha256": "d1b206157ea69249d754cabd8e9213b9dc69fc072fca91f51a681e95228239e0"
+        },
+        {
+          "file": "libreoffice-help-26.8.2.2.tar.xz",
+          "url": "https://download.documentfoundation.org/libreoffice/src/26.8.2/libreoffice-help-26.8.2.2.tar.xz",
+          "sha256": "e7e0270c30b13c4c52acae57e6c7529dc2146d9946123b5da17ae236e3bb4f68"
+        },
+        {
+          "file": "libreoffice-translations-26.8.2.2.tar.xz",
+          "url": "https://download.documentfoundation.org/libreoffice/src/26.8.2/libreoffice-translations-26.8.2.2.tar.xz",
+          "sha256": "1a3b6077ebfac899f2c31666d283e29e94c2d30704dd162fda7ba06d77212dd2"
+        }
+      ],
+      "libreofficePatchSet": [
+        {
+          "name": "rpath.patch.0",
+          "sha256": "20fe1c9b4ccb08a65711ee6fcd3bb5110d622a629cd9d4cde11ec2c0ab5ea3ad",
+          "strip": 0
+        },
+        {
+          "name": "libtool.patch.0",
+          "sha256": "69580b7671074caca0fa1cc9baa1b35121f9ef6703aebaf7bd5664f1643336e4",
+          "strip": 0
+        },
+        {
+          "name": "enumarith.patch",
+          "sha256": "df79211ff1b3b354f5952594635518095670d7260f3326a70616013693398aea",
+          "strip": 0
+        },
+        {
+          "name": "0001-const-up-some-things.patch.1",
+          "sha256": "d37957e9bcd538266cf81a9d247cf4e74beacccbbf2f6b28403a131e328f3e0f",
+          "strip": 1
+        },
+        {
+          "name": "tdf148749.patch.1",
+          "sha256": "9d3a3c64ced4703f9d94f0f1170d3885dbe8017cc37994e2fe7bea5989e37bf8",
+          "strip": 1
+        },
+        {
+          "name": "libwps-bundled-soname.patch.0",
+          "sha256": "36f3058e6e60b5e85ed0f1cfc937d9580a9a29186fd27cf1a388adbab96a0f92",
+          "strip": 0
+        }
+      ],
+      "conditionalPatch": "libwps-bundled-soname.patch.0 applies on Linux, not WNT/MACOSX; rpath.patch conditional on bundled librevenge",
+      "macInstallNameSource": "9dea406ab7695df6325b11b0e19fdca8db4b7276:solenv/bin/macosx-change-install-names.pl; helper bytes not yet collected"
+    },
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "configure": [
+      "--with-pic",
+      "--enable-shared",
+      "--disable-static",
+      "--with-sharedptr=c++11",
+      "--without-docs",
+      "--disable-tools",
+      "--disable-debug",
+      "--disable-werror",
+      "--enable-silent-rules",
+      "CXXFLAGS=-O2 -fPIC",
+      "LDFLAGS=-Wl,-z,origin -Wl,-rpath,'$$ORIGIN'"
+    ],
+    "patchesInOrder": [
+      {
+        "name": "rpath.patch.0",
+        "sha256": "20fe1c9b4ccb08a65711ee6fcd3bb5110d622a629cd9d4cde11ec2c0ab5ea3ad",
+        "strip": 0
+      },
+      {
+        "name": "libtool.patch.0",
+        "sha256": "69580b7671074caca0fa1cc9baa1b35121f9ef6703aebaf7bd5664f1643336e4",
+        "strip": 0
+      },
+      {
+        "name": "enumarith.patch",
+        "sha256": "df79211ff1b3b354f5952594635518095670d7260f3326a70616013693398aea",
+        "strip": 0
+      },
+      {
+        "name": "0001-const-up-some-things.patch.1",
+        "sha256": "d37957e9bcd538266cf81a9d247cf4e74beacccbbf2f6b28403a131e328f3e0f",
+        "strip": 1
+      },
+      {
+        "name": "tdf148749.patch.1",
+        "sha256": "9d3a3c64ced4703f9d94f0f1170d3885dbe8017cc37994e2fe7bea5989e37bf8",
+        "strip": 1
+      },
+      {
+        "name": "libwps-bundled-soname.patch.0",
+        "sha256": "36f3058e6e60b5e85ed0f1cfc937d9580a9a29186fd27cf1a388adbab96a0f92",
+        "strip": 0
+      }
+    ],
+    "originalParentRuntime": {
+      "application": {
+        "commit": "dc3f8d5d6e8fdffaaec82caa4ab93b579e075e6b",
+        "tree": "5a644e397ecc6af5452a49b6404edf953687d1b2",
+        "version": "2026.48.1"
+      },
+      "artifact": {
+        "application": {
+          "commit": "dc3f8d5d6e8fdffaaec82caa4ab93b579e075e6b",
+          "tree": "5a644e397ecc6af5452a49b6404edf953687d1b2",
+          "version": "2026.48.1"
+        },
+        "coordinatorDescriptorCommit": "e1f1b84b94fdfa9932f8f33804da9b00c5cf6594",
+        "descriptorSha256": "1c0e508276b37fbd5b92e55bf113446d7e8522fc1d9e1817bb7722d5b5dd53c6",
+        "producerRun": 45147346793,
+        "producerCommit": "22a8577d215911976400adca4c541f2636212918",
+        "artifactId": 14805600515,
+        "zipSha256": "bac1a37b55deff80cabd4670c1bf65d76266285275c0552436dcc13fcdafa487",
+        "zipBytes": 305620081,
+        "tarSha256": "f3308bea282aedc444a10a039ec2c4e3904915d4c6c0b5607b088108407fb2e3",
+        "manifestSha256": "79204b36527a7fed0f073b5290df26a86c6a610ba4f78ddf36883507b28da029",
+        "manifestEntries": 15082,
+        "consumerSha256": "5e17b69dc328e9491692b5e3a497f16977618afea08d259bbaf46063864874ca",
+        "launcherSha256": "3d585422d7cdddf9bcc954e7064da24c7e44d43508a5abaeb11de9d918d24f13",
+        "elfSha256": "9ceb3439812e6196b181d362903d835ebfc0bff09bcc85617f6d5f0cb54bc947",
+        "parentRun": 45143305147,
+        "parentJob": 137586343061,
+        "parentZipArtifact": 14804062140,
+        "parentZipSha256": "4704f7fdfe85a711a1c3f8a1da6114461bf17edde090d18f1665397ad23abbc6",
+        "parentDebSha256": "23258ac32f9368a6512b04ffcfda9a3f2be50dafeee6d8c7ca36a3a525a5f5d1"
+      },
+      "package": {
+        "sourceCommit": "dc3f8d5d6e8fdffaaec82caa4ab93b579e075e6b",
+        "sourceTree": "5a644e397ecc6af5452a49b6404edf953687d1b2",
+        "appVersion": "2026.48.1",
+        "run": 45143305147,
+        "job": 137586343061,
+        "jobConclusion": "success",
+        "installerArchive": {
+          "id": 14804062140,
+          "name": "open-office-studio-Linux",
+          "sha256": "4704f7fdfe85a711a1c3f8a1da6114461bf17edde090d18f1665397ad23abbc6",
+          "bytes": 811809091
+        },
+        "reportArchive": {
+          "id": 14804805305,
+          "name": "pakketcontrole-Linux",
+          "sha256": "3dffb92f7b2cc418c154d48fc2574f155e912113ec0265fc870ffcba8d0b5576",
+          "bytes": 671
+        },
+        "packageReportSha256": "51f99b9955ed0116372c8b24527e153ebe9b91a2ee24c25b3dbf742294d85f8b",
+        "deb": {
+          "originalName": "Open Office Studio_2026.48.1_amd64.deb",
+          "sha256": "23258ac32f9368a6512b04ffcfda9a3f2be50dafeee6d8c7ca36a3a525a5f5d1",
+          "bytes": 383815340,
+          "control": {
+            "Package": "open-office-studio",
+            "Version": "2026.48.1",
+            "Architecture": "amd64",
+            "Depends": "libwebkit2gtk-4.1-0, libgtk-3-0"
+          },
+          "path": "canonical-office.deb",
+          "expectedInstalledElfSha256": "62923344ce4d11f6892ed1b1d4064ff5b85ce50c0286bb0a527bd121e46dd287",
+          "installedValidation": "Not installed by runtime-only prep; native owner must compare the installed ELF to this exact payload hash"
+        },
+        "officeExecutableMetadataOnly": {
+          "sha256": "62923344ce4d11f6892ed1b1d4064ff5b85ce50c0286bb0a527bd121e46dd287",
+          "bytes": 99899360,
+          "format": "ELF64 little endian",
+          "machine": "x86_64"
+        },
+        "reusedVerifiedDebRun": 45146535263
+      },
+      "privateRoot": "/home/runner/work/open-office-studio/open-office-studio/.local/issue381/runtime-input/private",
+      "program": "/home/runner/work/open-office-studio/open-office-studio/.local/issue381/runtime-input/private/payload/usr/libexec/Open Office Studio/kantoorruntime/program/soffice",
+      "programSha256": "3d585422d7cdddf9bcc954e7064da24c7e44d43508a5abaeb11de9d918d24f13",
+      "converterElf": {
+        "sha256": "9ceb3439812e6196b181d362903d835ebfc0bff09bcc85617f6d5f0cb54bc947",
+        "bytes": 15088,
+        "format": "ELF64 little endian",
+        "machine": "x86_64"
+      },
+      "runtimeReceipt": {
+        "schemaVersion": 1,
+        "layoutVersion": 2,
+        "name": "LibreOffice",
+        "version": "26.8.2.2",
+        "target": "linux-x64",
+        "sourceUrl": "https://download.documentfoundation.org/libreoffice/stable/26.8.2/deb/x86_64/LibreOffice_26.8.2_Linux_x86-64_deb.tar.gz",
+        "sourceSha256": "8290c8f46cb33d6df8f681cb796e0697461ea070f86ec55b63c94d7eb9d9a476",
+        "executable": "program/soffice",
+        "preparedMs": 33554
+      },
+      "entryManifest": {
+        "name": "entry-manifest.json",
+        "sha256": "79204b36527a7fed0f073b5290df26a86c6a610ba4f78ddf36883507b28da029",
+        "entries": 15082
+      },
+      "method": "Pinned ZIP/tar and coordinator consumer contract; inherited producer DEB verification, not a new installer/GUI test"
+    },
+    "canonicalRuntime": {
+      "application": {
+        "commit": "dc3f8d5d6e8fdffaaec82caa4ab93b579e075e6b",
+        "tree": "5a644e397ecc6af5452a49b6404edf953687d1b2",
+        "version": "2026.48.1"
+      },
+      "artifact": {
+        "application": {
+          "commit": "dc3f8d5d6e8fdffaaec82caa4ab93b579e075e6b",
+          "tree": "5a644e397ecc6af5452a49b6404edf953687d1b2",
+          "version": "2026.48.1"
+        },
+        "coordinatorDescriptorCommit": "e1f1b84b94fdfa9932f8f33804da9b00c5cf6594",
+        "descriptorSha256": "1c0e508276b37fbd5b92e55bf113446d7e8522fc1d9e1817bb7722d5b5dd53c6",
+        "producerRun": 45147346793,
+        "producerCommit": "22a8577d215911976400adca4c541f2636212918",
+        "artifactId": 14805600515,
+        "zipSha256": "bac1a37b55deff80cabd4670c1bf65d76266285275c0552436dcc13fcdafa487",
+        "zipBytes": 305620081,
+        "tarSha256": "f3308bea282aedc444a10a039ec2c4e3904915d4c6c0b5607b088108407fb2e3",
+        "manifestSha256": "79204b36527a7fed0f073b5290df26a86c6a610ba4f78ddf36883507b28da029",
+        "manifestEntries": 15082,
+        "consumerSha256": "5e17b69dc328e9491692b5e3a497f16977618afea08d259bbaf46063864874ca",
+        "launcherSha256": "3d585422d7cdddf9bcc954e7064da24c7e44d43508a5abaeb11de9d918d24f13",
+        "elfSha256": "9ceb3439812e6196b181d362903d835ebfc0bff09bcc85617f6d5f0cb54bc947",
+        "parentRun": 45143305147,
+        "parentJob": 137586343061,
+        "parentZipArtifact": 14804062140,
+        "parentZipSha256": "4704f7fdfe85a711a1c3f8a1da6114461bf17edde090d18f1665397ad23abbc6",
+        "parentDebSha256": "23258ac32f9368a6512b04ffcfda9a3f2be50dafeee6d8c7ca36a3a525a5f5d1"
+      },
+      "package": {
+        "sourceCommit": "dc3f8d5d6e8fdffaaec82caa4ab93b579e075e6b",
+        "sourceTree": "5a644e397ecc6af5452a49b6404edf953687d1b2",
+        "appVersion": "2026.48.1",
+        "run": 45143305147,
+        "job": 137586343061,
+        "jobConclusion": "success",
+        "installerArchive": {
+          "id": 14804062140,
+          "name": "open-office-studio-Linux",
+          "sha256": "4704f7fdfe85a711a1c3f8a1da6114461bf17edde090d18f1665397ad23abbc6",
+          "bytes": 811809091
+        },
+        "reportArchive": {
+          "id": 14804805305,
+          "name": "pakketcontrole-Linux",
+          "sha256": "3dffb92f7b2cc418c154d48fc2574f155e912113ec0265fc870ffcba8d0b5576",
+          "bytes": 671
+        },
+        "packageReportSha256": "51f99b9955ed0116372c8b24527e153ebe9b91a2ee24c25b3dbf742294d85f8b",
+        "deb": {
+          "originalName": "Open Office Studio_2026.48.1_amd64.deb",
+          "sha256": "23258ac32f9368a6512b04ffcfda9a3f2be50dafeee6d8c7ca36a3a525a5f5d1",
+          "bytes": 383815340,
+          "control": {
+            "Package": "open-office-studio",
+            "Version": "2026.48.1",
+            "Architecture": "amd64",
+            "Depends": "libwebkit2gtk-4.1-0, libgtk-3-0"
+          },
+          "path": "canonical-office.deb",
+          "expectedInstalledElfSha256": "62923344ce4d11f6892ed1b1d4064ff5b85ce50c0286bb0a527bd121e46dd287",
+          "installedValidation": "Not installed by runtime-only prep; native owner must compare the installed ELF to this exact payload hash"
+        },
+        "officeExecutableMetadataOnly": {
+          "sha256": "62923344ce4d11f6892ed1b1d4064ff5b85ce50c0286bb0a527bd121e46dd287",
+          "bytes": 99899360,
+          "format": "ELF64 little endian",
+          "machine": "x86_64"
+        },
+        "reusedVerifiedDebRun": 45146535263
+      },
+      "privateRoot": "/home/runner/work/open-office-studio/open-office-studio/.local/issue381/runtime-input/private",
+      "program": "/home/runner/work/open-office-studio/open-office-studio/.local/issue381/runtime-input/private/payload/usr/libexec/Open Office Studio/kantoorruntime/program/soffice",
+      "programSha256": "3d585422d7cdddf9bcc954e7064da24c7e44d43508a5abaeb11de9d918d24f13",
+      "converterElf": {
+        "sha256": "9ceb3439812e6196b181d362903d835ebfc0bff09bcc85617f6d5f0cb54bc947",
+        "bytes": 15088,
+        "format": "ELF64 little endian",
+        "machine": "x86_64"
+      },
+      "runtimeReceipt": {
+        "schemaVersion": 1,
+        "layoutVersion": 2,
+        "name": "LibreOffice",
+        "version": "26.8.2.2",
+        "target": "linux-x64",
+        "sourceUrl": "https://download.documentfoundation.org/libreoffice/stable/26.8.2/deb/x86_64/LibreOffice_26.8.2_Linux_x86-64_deb.tar.gz",
+        "sourceSha256": "8290c8f46cb33d6df8f681cb796e0697461ea070f86ec55b63c94d7eb9d9a476",
+        "executable": "program/soffice",
+        "preparedMs": 33554
+      },
+      "entryManifest": {
+        "name": "entry-manifest.json",
+        "sha256": "79204b36527a7fed0f073b5290df26a86c6a610ba4f78ddf36883507b28da029",
+        "entries": 15082
+      },
+      "method": "Pinned ZIP/tar and coordinator consumer contract; inherited producer DEB verification, not a new installer/GUI test"
+    },
+    "librevengeRuntimeSha256": "2b19422f1da6181bacf3c73017349647ff918dbe5d1b8b589c796def13aad837",
+    "libraries": [
+      {
+        "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-fix-381-wq2-vlookup-9d3b\\.local\\issue381\\actual-45404556426\\raw\\.local\\issue381\\build-proof\\packaged.so",
+        "bytes": 2483104,
+        "sha256": "c6f5c5dc6bcabf01e83591a9365983171a538fcf41f77294523bc0a77f82ecc4",
+        "variant": "packaged",
+        "originalArtifactMember": ".local/issue381/build-proof/packaged.so",
+        "sourceSha256": null
+      },
+      {
+        "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-fix-381-wq2-vlookup-9d3b\\.local\\issue381\\actual-45404556426\\raw\\.local\\issue381\\build-proof\\rebuilt-control.so",
+        "bytes": 2980136,
+        "sha256": "00186a57c76193646e28aa6b06a67eeaff5a1d39f109b0c1d1339878181017ad",
+        "variant": "rebuilt-control",
+        "originalArtifactMember": ".local/issue381/build-proof/rebuilt-control.so",
+        "sourceSha256": "7fa6e3028cda08e7b206228d4d14375e9c5c589186672f9fbaf2c8942845f888"
+      },
+      {
+        "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-fix-381-wq2-vlookup-9d3b\\.local\\issue381\\actual-45404556426\\raw\\.local\\issue381\\build-proof\\patched.so",
+        "bytes": 2980136,
+        "sha256": "e9f8123ab66523071efcef37790c29cd6cb19201d258df7d937e644bb6f03932",
+        "variant": "patched",
+        "originalArtifactMember": ".local/issue381/build-proof/patched.so",
+        "sourceSha256": "b21a1aababcf78c981503f5b916797b981e37f2c30a0088d84bbc6db74a54846"
+      }
+    ],
+    "abiContract": {
+      "policySha256": "bd976623361d0692130cf0d0fc1f38dde87d0261ec4e33dbc313940f0b8ccd77",
+      "completeDynamicSymbolsVersionsAndLddRecord": {
+        "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-fix-381-wq2-vlookup-9d3b\\docs\\tests\\issue381-20261124\\runtime-45404556426\\build-proof\\build.json",
+        "bytes": 54933,
+        "sha256": "7872790b401f9e2e9a73e019e8e3eddbfe6ff4bc1f4443687744834910550689"
+      },
+      "versionRequirements": {
+        "packaged": {
+          "sha256": "c6f5c5dc6bcabf01e83591a9365983171a538fcf41f77294523bc0a77f82ecc4",
+          "requiredSymbolVersions": {
+            "libgcc_s.so.1": [
+              "GCC_3.0"
+            ],
+            "libm.so.6": [
+              "GLIBC_2.2.5",
+              "GLIBC_2.29"
+            ],
+            "libc.so.6": [
+              "GLIBC_2.14",
+              "GLIBC_2.2.5",
+              "GLIBC_2.3",
+              "GLIBC_2.32",
+              "GLIBC_2.4",
+              "GLIBC_2.7"
+            ],
+            "libstdc++.so.6": [
+              "CXXABI_1.3",
+              "CXXABI_1.3.9",
+              "GLIBCXX_3.4",
+              "GLIBCXX_3.4.11",
+              "GLIBCXX_3.4.14",
+              "GLIBCXX_3.4.15",
+              "GLIBCXX_3.4.20",
+              "GLIBCXX_3.4.21",
+              "GLIBCXX_3.4.26",
+              "GLIBCXX_3.4.29",
+              "GLIBCXX_3.4.9"
+            ]
+          }
+        },
+        "control": {
+          "sha256": "00186a57c76193646e28aa6b06a67eeaff5a1d39f109b0c1d1339878181017ad",
+          "requiredSymbolVersions": {
+            "libgcc_s.so.1": [
+              "GCC_3.0"
+            ],
+            "libm.so.6": [
+              "GLIBC_2.2.5",
+              "GLIBC_2.29"
+            ],
+            "libc.so.6": [
+              "GLIBC_2.14",
+              "GLIBC_2.2.5",
+              "GLIBC_2.3",
+              "GLIBC_2.3.4",
+              "GLIBC_2.32",
+              "GLIBC_2.4",
+              "GLIBC_2.7"
+            ],
+            "libstdc++.so.6": [
+              "CXXABI_1.3",
+              "CXXABI_1.3.9",
+              "GLIBCXX_3.4",
+              "GLIBCXX_3.4.11",
+              "GLIBCXX_3.4.14",
+              "GLIBCXX_3.4.15",
+              "GLIBCXX_3.4.20",
+              "GLIBCXX_3.4.21",
+              "GLIBCXX_3.4.26",
+              "GLIBCXX_3.4.29",
+              "GLIBCXX_3.4.9"
+            ]
+          }
+        },
+        "patched": {
+          "sha256": "e9f8123ab66523071efcef37790c29cd6cb19201d258df7d937e644bb6f03932",
+          "requiredSymbolVersions": {
+            "libgcc_s.so.1": [
+              "GCC_3.0"
+            ],
+            "libm.so.6": [
+              "GLIBC_2.2.5",
+              "GLIBC_2.29"
+            ],
+            "libc.so.6": [
+              "GLIBC_2.14",
+              "GLIBC_2.2.5",
+              "GLIBC_2.3",
+              "GLIBC_2.3.4",
+              "GLIBC_2.32",
+              "GLIBC_2.4",
+              "GLIBC_2.7"
+            ],
+            "libstdc++.so.6": [
+              "CXXABI_1.3",
+              "CXXABI_1.3.9",
+              "GLIBCXX_3.4",
+              "GLIBCXX_3.4.11",
+              "GLIBCXX_3.4.14",
+              "GLIBCXX_3.4.15",
+              "GLIBCXX_3.4.20",
+              "GLIBCXX_3.4.21",
+              "GLIBCXX_3.4.26",
+              "GLIBCXX_3.4.29",
+              "GLIBCXX_3.4.9"
+            ]
+          }
+        }
+      },
+      "scope": "Existing bounded ABI/loader result only; not a full ABI proof."
+    },
+    "proofBindings": [
+      {
+        "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-fix-381-wq2-vlookup-9d3b\\docs\\tests\\issue381-20261124\\runtime-45404556426\\proof.json",
+        "bytes": 11038,
+        "sha256": "970332c533af7f0a632cf3a948c5180bb947a4230852135c152d816a9ae3d169"
+      },
+      {
+        "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-fix-381-wq2-vlookup-9d3b\\docs\\tests\\issue381-20261124\\runtime-45404556426\\original-run-request.json",
+        "bytes": 12042,
+        "sha256": "6feb1c7733b1734d3b3403e78befd7294554c0a80308e4b6f54884c5ee9c8be6"
+      },
+      {
+        "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-fix-381-wq2-vlookup-9d3b\\docs\\tests\\issue381-20261124\\runtime-45404556426\\request-verification.json",
+        "bytes": 411,
+        "sha256": "d6a02e7481a2458d37a07e0fe235d18522949e2e6fe48f81be7d628fa4618b91"
+      },
+      {
+        "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-fix-381-wq2-vlookup-9d3b\\docs\\tests\\issue381-20261124\\runtime-45404556426\\independent-audit.json",
+        "bytes": 14451,
+        "sha256": "52346f0d7a138a8eda56dba22ac11b59afd277f1135434d8aca9e53cf99ced6a"
+      },
+      {
+        "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-fix-381-wq2-vlookup-9d3b\\docs\\tests\\issue381-20261124\\runtime-45404556426\\official-artifact.json",
+        "bytes": 853,
+        "sha256": "0ac5e07a4cc6265f0fdc26adf0f83524ff0fc798b0c92d811cb1e27b020c679c"
+      }
+    ],
+    "independentReview": {
+      "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-review-381-proof-20261130\\.local\\review-receipt.json",
+      "bytes": 44599,
+      "sha256": "dfa7b5752575d1a9e6f1ea7c2e90e7a933bc84bd024ab47d5f7c4248457c297e"
+    },
+    "notProductionInputs": [
+      "QA observer executable",
+      "six private runtime font UUIDs",
+      "private fontconfig caches",
+      "DERIVED-prefix metadata"
+    ],
+    "remaining": [
+      "Official component packaging/identity and source-offer integration",
+      "Frozen new application/component/package binding",
+      "Actual native IPC/full app quit/fresh PID and supported browser acceptance"
+    ]
+  },
+  "windows": {
+    "originalMsi": {
+      "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-formats-30\\.local\\kantoorruntime-cache\\LibreOffice_26.8.2_Win_x86-64.msi",
+      "bytes": 375934976,
+      "sha256": "ff4b911403b67ee9e6249f820f9782c44bb32c94fdaa45b0da53a8e419e5307a"
+    },
+    "matchesPinnedSourceArchive": true,
+    "runtimeReceipt": {
+      "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-formats-30\\src-tauri\\resources\\kantoorruntime\\meta\\receipt.json",
+      "bytes": 399,
+      "sha256": "a38200c742d578ce6d414ffc73681276d87561f4fddeec893d720ec32e56c413"
+    },
+    "selectedPE": [
+      {
+        "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-formats-30\\src-tauri\\resources\\kantoorruntime\\program\\wps.dll",
+        "bytes": 3514712,
+        "sha256": "c3603249b805dc8476d4a233adccd1bcf944d6bbd242fb8ee862e08dbb28acd4",
+        "machine": "0x8664",
+        "sectionCount": 6,
+        "coffTimestamp": 1792764565,
+        "characteristics": "0x2022",
+        "linkerVersion": [
+          14,
+          44
+        ],
+        "exportDllName": "wps.dll",
+        "exports": [
+          "?isFileFormatSupported@WPSDocument@libwps@@SA?AW4WPSConfidence@2@PEAVRVNGInputStream@librevenge@@AEAW4WPSKind@2@AEAW4WPSCreator@2@AEA_N@Z",
+          "?parse@WPSDocument@libwps@@SA?AW4WPSResult@2@PEAVRVNGInputStream@librevenge@@PEAVRVNGSpreadsheetInterface@5@PEBD2@Z",
+          "?parse@WPSDocument@libwps@@SA?AW4WPSResult@2@PEAVRVNGInputStream@librevenge@@PEAVRVNGTextInterface@5@PEBD2@Z"
+        ],
+        "imports": [
+          "revenge.dll",
+          "MSVCP140.dll",
+          "KERNEL32.dll",
+          "VCRUNTIME140_1.dll",
+          "VCRUNTIME140.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "api-ms-win-crt-convert-l1-1-0.dll"
+        ],
+        "delayImportDirectory": [
+          0,
+          0
+        ],
+        "securityDirectory": [
+          3504128,
+          10584
+        ],
+        "limit": "Linker/CRT versions do not identify the exact source compiler/toolchain."
+      },
+      {
+        "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-formats-30\\src-tauri\\resources\\kantoorruntime\\program\\revenge.dll",
+        "bytes": 482136,
+        "sha256": "1dde32bfcba3223295a71e337b86d649dfd2fb30e7a917cbb400e8314e973b83",
+        "machine": "0x8664",
+        "sectionCount": 6,
+        "coffTimestamp": 1792764334,
+        "characteristics": "0x2022",
+        "linkerVersion": [
+          14,
+          44
+        ],
+        "exportDllName": "revenge.dll",
+        "exports": [
+          "??0Iter@RVNGPropertyList@librevenge@@QEAA@AEBV12@@Z",
+          "??0Iter@RVNGPropertyListVector@librevenge@@QEAA@AEBV12@@Z",
+          "??0Iter@RVNGString@librevenge@@QEAA@AEBV12@@Z",
+          "??0RVNGBinaryData@librevenge@@QEAA@AEBV01@@Z",
+          "??0RVNGBinaryData@librevenge@@QEAA@AEBVRVNGString@1@@Z",
+          "??0RVNGBinaryData@librevenge@@QEAA@PEBD@Z",
+          "??0RVNGBinaryData@librevenge@@QEAA@PEBEK@Z",
+          "??0RVNGBinaryData@librevenge@@QEAA@XZ",
+          "??0RVNGProperty@librevenge@@QEAA@AEBV01@@Z",
+          "??0RVNGProperty@librevenge@@QEAA@XZ",
+          "??0RVNGPropertyList@librevenge@@QEAA@AEBV01@@Z",
+          "??0RVNGPropertyList@librevenge@@QEAA@XZ",
+          "??0RVNGPropertyListVector@librevenge@@QEAA@AEBV01@@Z",
+          "??0RVNGPropertyListVector@librevenge@@QEAA@XZ",
+          "??0RVNGSVGDrawingGenerator@librevenge@@QEAA@AEAVRVNGStringVector@1@AEBVRVNGString@1@@Z",
+          "??0RVNGString@librevenge@@QEAA@$$QEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+          "??0RVNGString@librevenge@@QEAA@AEBV01@@Z",
+          "??0RVNGString@librevenge@@QEAA@PEBD@Z",
+          "??0RVNGString@librevenge@@QEAA@XZ",
+          "??0RVNGStringVector@librevenge@@QEAA@AEBV01@@Z",
+          "??0RVNGStringVector@librevenge@@QEAA@XZ",
+          "??1Iter@RVNGPropertyList@librevenge@@UEAA@XZ",
+          "??1Iter@RVNGPropertyListVector@librevenge@@UEAA@XZ",
+          "??1Iter@RVNGString@librevenge@@UEAA@XZ",
+          "??1RVNGBinaryData@librevenge@@QEAA@XZ",
+          "??1RVNGProperty@librevenge@@UEAA@XZ",
+          "??1RVNGPropertyList@librevenge@@UEAA@XZ",
+          "??1RVNGPropertyListVector@librevenge@@UEAA@XZ",
+          "??1RVNGSVGDrawingGenerator@librevenge@@UEAA@XZ",
+          "??1RVNGString@librevenge@@QEAA@XZ",
+          "??1RVNGStringVector@librevenge@@QEAA@XZ",
+          "??4RVNGBinaryData@librevenge@@QEAAAEAV01@AEBV01@@Z",
+          "??4RVNGProperty@librevenge@@QEAAAEAV01@AEBV01@@Z",
+          "??4RVNGPropertyFactory@librevenge@@QEAAAEAV01@$$QEAV01@@Z",
+          "??4RVNGPropertyFactory@librevenge@@QEAAAEAV01@AEBV01@@Z",
+          "??4RVNGPropertyList@librevenge@@QEAAAEBV01@AEBV01@@Z",
+          "??4RVNGPropertyListVector@librevenge@@QEAAAEAV01@AEBV01@@Z",
+          "??4RVNGString@librevenge@@QEAAAEAV01@AEBV01@@Z",
+          "??4RVNGString@librevenge@@QEAAAEAV01@PEBD@Z",
+          "??4RVNGStringVector@librevenge@@QEAAAEAV01@AEBV01@@Z",
+          "??8RVNGString@librevenge@@QEBA_NAEBV01@@Z",
+          "??8RVNGString@librevenge@@QEBA_NPEBD@Z",
+          "??9RVNGString@librevenge@@QEBA_NAEBV01@@Z",
+          "??9RVNGString@librevenge@@QEBA_NPEBD@Z",
+          "??ARVNGPropertyList@librevenge@@QEBAPEBVRVNGProperty@1@PEBD@Z",
+          "??ARVNGPropertyListVector@librevenge@@QEBAAEBVRVNGPropertyList@1@K@Z",
+          "??ARVNGStringVector@librevenge@@QEBAAEBVRVNGString@1@I@Z",
+          "??MRVNGString@librevenge@@QEBA_NAEBV01@@Z",
+          "??MRVNGString@librevenge@@QEBA_NPEBD@Z",
+          "??NRVNGString@librevenge@@QEBA_NAEBV01@@Z",
+          "??NRVNGString@librevenge@@QEBA_NPEBD@Z",
+          "??ORVNGString@librevenge@@QEBA_NAEBV01@@Z",
+          "??ORVNGString@librevenge@@QEBA_NPEBD@Z",
+          "??PRVNGString@librevenge@@QEBA_NAEBV01@@Z",
+          "??PRVNGString@librevenge@@QEBA_NPEBD@Z",
+          "??RIter@RVNGPropertyList@librevenge@@QEBAPEBVRVNGProperty@2@XZ",
+          "??RIter@RVNGPropertyListVector@librevenge@@QEBAAEBVRVNGPropertyList@2@XZ",
+          "??RIter@RVNGString@librevenge@@QEBAPEBDXZ",
+          "??_7Iter@RVNGPropertyList@librevenge@@6B@",
+          "??_7Iter@RVNGPropertyListVector@librevenge@@6B@",
+          "??_7Iter@RVNGString@librevenge@@6B@",
+          "??_7RVNGProperty@librevenge@@6B@",
+          "??_7RVNGPropertyList@librevenge@@6B@",
+          "??_7RVNGPropertyListVector@librevenge@@6B@",
+          "??_7RVNGSVGDrawingGenerator@librevenge@@6B@",
+          "?append@RVNGBinaryData@librevenge@@QEAAXAEBV12@@Z",
+          "?append@RVNGBinaryData@librevenge@@QEAAXE@Z",
+          "?append@RVNGBinaryData@librevenge@@QEAAXPEBEK@Z",
+          "?append@RVNGPropertyListVector@librevenge@@QEAAXAEBV12@@Z",
+          "?append@RVNGPropertyListVector@librevenge@@QEAAXAEBVRVNGPropertyList@2@@Z",
+          "?append@RVNGString@librevenge@@QEAAXAEBV12@@Z",
+          "?append@RVNGString@librevenge@@QEAAXD@Z",
+          "?append@RVNGString@librevenge@@QEAAXPEBD@Z",
+          "?append@RVNGStringVector@librevenge@@QEAAXAEBVRVNGString@2@@Z",
+          "?appendBase64Data@RVNGBinaryData@librevenge@@QEAAXAEBVRVNGString@2@@Z",
+          "?appendBase64Data@RVNGBinaryData@librevenge@@QEAAXPEBD@Z",
+          "?appendEscapedXML@RVNGString@librevenge@@QEAAXAEBV12@@Z",
+          "?appendEscapedXML@RVNGString@librevenge@@QEAAXPEBD@Z",
+          "?child@Iter@RVNGPropertyList@librevenge@@QEBAPEBVRVNGPropertyListVector@3@XZ",
+          "?child@RVNGPropertyList@librevenge@@QEBAPEBVRVNGPropertyListVector@2@PEBD@Z",
+          "?clear@RVNGBinaryData@librevenge@@QEAAXXZ",
+          "?clear@RVNGPropertyList@librevenge@@QEAAXXZ",
+          "?clear@RVNGPropertyListVector@librevenge@@QEAAXXZ",
+          "?clear@RVNGString@librevenge@@QEAAXXZ",
+          "?clear@RVNGStringVector@librevenge@@QEAAXXZ",
+          "?clone@RVNGPropertyListVector@librevenge@@UEBAPEAVRVNGProperty@2@XZ",
+          "?closeGroup@RVNGSVGDrawingGenerator@librevenge@@UEAAXXZ",
+          "?closeLink@RVNGSVGDrawingGenerator@librevenge@@UEAAXXZ",
+          "?closeListElement@RVNGSVGDrawingGenerator@librevenge@@UEAAXXZ",
+          "?closeOrderedListLevel@RVNGSVGDrawingGenerator@librevenge@@UEAAXXZ",
+          "?closeParagraph@RVNGSVGDrawingGenerator@librevenge@@UEAAXXZ",
+          "?closeSpan@RVNGSVGDrawingGenerator@librevenge@@UEAAXXZ",
+          "?closeTableCell@RVNGSVGDrawingGenerator@librevenge@@UEAAXXZ",
+          "?closeTableRow@RVNGSVGDrawingGenerator@librevenge@@UEAAXXZ",
+          "?closeUnorderedListLevel@RVNGSVGDrawingGenerator@librevenge@@UEAAXXZ",
+          "?count@RVNGPropertyListVector@librevenge@@QEBAKXZ",
+          "?cstr@RVNGString@librevenge@@QEBAPEBDXZ",
+          "?defineCharacterStyle@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?defineEmbeddedFont@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?defineParagraphStyle@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?drawConnector@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?drawEllipse@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?drawGraphicObject@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?drawPath@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?drawPolygon@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?drawPolyline@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?drawRectangle@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?empty@RVNGBinaryData@librevenge@@QEBA_NXZ",
+          "?empty@RVNGPropertyList@librevenge@@QEBA_NXZ",
+          "?empty@RVNGPropertyListVector@librevenge@@QEBA_NXZ",
+          "?empty@RVNGString@librevenge@@QEBA_NXZ",
+          "?empty@RVNGStringVector@librevenge@@QEBA_NXZ",
+          "?endDocument@RVNGSVGDrawingGenerator@librevenge@@UEAAXXZ",
+          "?endEmbeddedGraphics@RVNGSVGDrawingGenerator@librevenge@@UEAAXXZ",
+          "?endLayer@RVNGSVGDrawingGenerator@librevenge@@UEAAXXZ",
+          "?endMasterPage@RVNGSVGDrawingGenerator@librevenge@@UEAAXXZ",
+          "?endPage@RVNGSVGDrawingGenerator@librevenge@@UEAAXXZ",
+          "?endTableObject@RVNGSVGDrawingGenerator@librevenge@@UEAAXXZ",
+          "?endTextObject@RVNGSVGDrawingGenerator@librevenge@@UEAAXXZ",
+          "?escapeXML@RVNGString@librevenge@@SA?AV12@AEBV12@@Z",
+          "?escapeXML@RVNGString@librevenge@@SA?AV12@PEBD@Z",
+          "?getBase64Data@RVNGBinaryData@librevenge@@QEBA?BVRVNGString@2@XZ",
+          "?getDataBuffer@RVNGBinaryData@librevenge@@QEBAPEBEXZ",
+          "?getDataStream@RVNGBinaryData@librevenge@@QEBAPEAVRVNGInputStream@2@XZ",
+          "?getDouble@RVNGPropertyListVector@librevenge@@UEBANXZ",
+          "?getInt@RVNGPropertyListVector@librevenge@@UEBAHXZ",
+          "?getPropString@RVNGPropertyList@librevenge@@QEBA?AVRVNGString@2@XZ",
+          "?getPropString@RVNGPropertyListVector@librevenge@@QEBA?AVRVNGString@2@XZ",
+          "?getStr@RVNGPropertyListVector@librevenge@@UEBA?AVRVNGString@2@XZ",
+          "?getUnit@RVNGPropertyListVector@librevenge@@UEBA?AW4RVNGUnit@2@XZ",
+          "?insert@RVNGPropertyList@librevenge@@QEAAXPEBD0@Z",
+          "?insert@RVNGPropertyList@librevenge@@QEAAXPEBDAEBVRVNGBinaryData@2@@Z",
+          "?insert@RVNGPropertyList@librevenge@@QEAAXPEBDAEBVRVNGPropertyListVector@2@@Z",
+          "?insert@RVNGPropertyList@librevenge@@QEAAXPEBDAEBVRVNGString@2@@Z",
+          "?insert@RVNGPropertyList@librevenge@@QEAAXPEBDH@Z",
+          "?insert@RVNGPropertyList@librevenge@@QEAAXPEBDNW4RVNGUnit@2@@Z",
+          "?insert@RVNGPropertyList@librevenge@@QEAAXPEBDPEAVRVNGProperty@2@@Z",
+          "?insert@RVNGPropertyList@librevenge@@QEAAXPEBDPEBEK@Z",
+          "?insert@RVNGPropertyList@librevenge@@QEAAXPEBD_N@Z",
+          "?insertCoveredTableCell@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?insertField@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?insertLineBreak@RVNGSVGDrawingGenerator@librevenge@@UEAAXXZ",
+          "?insertSpace@RVNGSVGDrawingGenerator@librevenge@@UEAAXXZ",
+          "?insertTab@RVNGSVGDrawingGenerator@librevenge@@UEAAXXZ",
+          "?insertText@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGString@2@@Z",
+          "?key@Iter@RVNGPropertyList@librevenge@@QEBAPEBDXZ",
+          "?last@Iter@RVNGPropertyList@librevenge@@QEAA_NXZ",
+          "?last@Iter@RVNGPropertyListVector@librevenge@@QEAA_NXZ",
+          "?last@Iter@RVNGString@librevenge@@QEAA_NXZ",
+          "?len@RVNGString@librevenge@@QEBAHXZ",
+          "?newBinaryDataProp@RVNGPropertyFactory@librevenge@@SAPEAVRVNGProperty@2@AEBVRVNGBinaryData@2@@Z",
+          "?newBinaryDataProp@RVNGPropertyFactory@librevenge@@SAPEAVRVNGProperty@2@PEBEK@Z",
+          "?newBoolProp@RVNGPropertyFactory@librevenge@@SAPEAVRVNGProperty@2@_N@Z",
+          "?newDoubleProp@RVNGPropertyFactory@librevenge@@SAPEAVRVNGProperty@2@N@Z",
+          "?newInchProp@RVNGPropertyFactory@librevenge@@SAPEAVRVNGProperty@2@N@Z",
+          "?newIntProp@RVNGPropertyFactory@librevenge@@SAPEAVRVNGProperty@2@H@Z",
+          "?newPercentProp@RVNGPropertyFactory@librevenge@@SAPEAVRVNGProperty@2@N@Z",
+          "?newPointProp@RVNGPropertyFactory@librevenge@@SAPEAVRVNGProperty@2@N@Z",
+          "?newStringProp@RVNGPropertyFactory@librevenge@@SAPEAVRVNGProperty@2@AEBVRVNGString@2@@Z",
+          "?newStringProp@RVNGPropertyFactory@librevenge@@SAPEAVRVNGProperty@2@PEBD@Z",
+          "?newTwipProp@RVNGPropertyFactory@librevenge@@SAPEAVRVNGProperty@2@N@Z",
+          "?next@Iter@RVNGPropertyList@librevenge@@QEAA_NXZ",
+          "?next@Iter@RVNGPropertyListVector@librevenge@@QEAA_NXZ",
+          "?next@Iter@RVNGString@librevenge@@QEAA_NXZ",
+          "?openGroup@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?openLink@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?openListElement@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?openOrderedListLevel@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?openParagraph@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?openSpan@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?openTableCell@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?openTableRow@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?openUnorderedListLevel@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?remove@RVNGPropertyList@librevenge@@QEAAXPEBD@Z",
+          "?rewind@Iter@RVNGPropertyList@librevenge@@QEAAXXZ",
+          "?rewind@Iter@RVNGPropertyListVector@librevenge@@QEAAXXZ",
+          "?rewind@Iter@RVNGString@librevenge@@QEAAXXZ",
+          "?setDocumentMetaData@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?setStyle@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?size@RVNGBinaryData@librevenge@@QEBAKXZ",
+          "?size@RVNGString@librevenge@@QEBAKXZ",
+          "?size@RVNGStringVector@librevenge@@QEBAIXZ",
+          "?sprintf@RVNGString@librevenge@@QEAAXPEBDZZ",
+          "?startDocument@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?startEmbeddedGraphics@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?startLayer@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?startMasterPage@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?startPage@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?startTableObject@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z",
+          "?startTextObject@RVNGSVGDrawingGenerator@librevenge@@UEAAXAEBVRVNGPropertyList@2@@Z"
+        ],
+        "imports": [
+          "MSVCP140.dll",
+          "KERNEL32.dll",
+          "VCRUNTIME140_1.dll",
+          "VCRUNTIME140.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll"
+        ],
+        "delayImportDirectory": [
+          0,
+          0
+        ],
+        "securityDirectory": [
+          471552,
+          10584
+        ],
+        "limit": "Linker/CRT versions do not identify the exact source compiler/toolchain."
+      }
+    ],
+    "independentCacheComparisons": [
+      {
+        "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-spreadsheet-a1ac\\.local\\tools\\libreoffice-files\\SourceDir\\LibreOffice\\program\\wps.dll",
+        "bytes": 3514712,
+        "sha256": "c3603249b805dc8476d4a233adccd1bcf944d6bbd242fb8ee862e08dbb28acd4",
+        "sameAsInventoriedWps": true
+      },
+      {
+        "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-writer-44-45-51-9d3b\\.local\\tools\\libreoffice\\program\\wps.dll",
+        "bytes": 3514712,
+        "sha256": "c3603249b805dc8476d4a233adccd1bcf944d6bbd242fb8ee862e08dbb28acd4",
+        "sameAsInventoriedWps": true
+      }
+    ],
+    "signatureObservationFile": {
+      "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-fix-381-wq2-vlookup-9d3b\\docs\\tests\\issue381-20261130\\windows-existing-sign-inputs-20261130.json",
+      "bytes": 3585,
+      "sha256": "a1f86aa71fef389554b693edfde685f36db7017cdc72db85a894240cec26730f"
+    },
+    "signInputs": [
+      {
+        "name": "msvcp140_1.dll",
+        "bytes": 35952,
+        "sha256": "bfad5aef4c63a669e3c140655cdfdf395b6c979b400a447bd5dcb65ed8826c3d",
+        "fileVersion": "14.44.35211.0",
+        "signatureStatus": "Valid",
+        "signerThumbprint": "81915C173D7FFCBF49EAA8CF7594696B29A035E1",
+        "timestampThumbprint": "EFBBC86484432DE59F0B75E7E5B3BCF52D553CA6"
+      },
+      {
+        "name": "msvcp140_2.dll",
+        "bytes": 280200,
+        "sha256": "3ea06f0ee098b4823cb79599df3780e7f23cce52c19aac31d2a0d47efe33a5e9",
+        "fileVersion": "14.44.35211.0",
+        "signatureStatus": "Valid",
+        "signerThumbprint": "EC5F0D7EE2327688384B4FDF5D7633553A0D055F",
+        "timestampThumbprint": "F7867E6D4267FA72B006F208EAC834372EDA3C36"
+      },
+      {
+        "name": "msvcp140_atomic_wait.dll",
+        "bytes": 50304,
+        "sha256": "640b2aefced484d0368eea5bdd06addd0658a3a70a49256e560d6923b404a479",
+        "fileVersion": "14.44.35211.0",
+        "signatureStatus": "Valid",
+        "signerThumbprint": "EC5F0D7EE2327688384B4FDF5D7633553A0D055F",
+        "timestampThumbprint": "BFE2D9FD5834B35ED77A4E221BD47D73FEFE008E"
+      },
+      {
+        "name": "msvcp140_codecvt_ids.dll",
+        "bytes": 31872,
+        "sha256": "f2069a52880ec885ee7f0511186100eb7fada0411a2b4948fafea7735b878a18",
+        "fileVersion": "14.44.35211.0",
+        "signatureStatus": "Valid",
+        "signerThumbprint": "EC5F0D7EE2327688384B4FDF5D7633553A0D055F",
+        "timestampThumbprint": "A9138C6CC4BC25C5257273E4C112C544F5C5B299"
+      },
+      {
+        "name": "msvcp140.dll",
+        "bytes": 557728,
+        "sha256": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9",
+        "fileVersion": "14.44.35211.0",
+        "signatureStatus": "Valid",
+        "signerThumbprint": "667BBA1E1F478221AA65DE4F75187A751B03A453",
+        "timestampThumbprint": "93180F6FA6C27A825A822E6234AE0806C7860412"
+      },
+      {
+        "name": "revenge.dll",
+        "bytes": 482136,
+        "sha256": "1dde32bfcba3223295a71e337b86d649dfd2fb30e7a917cbb400e8314e973b83",
+        "fileVersion": "26.8.2.2",
+        "signatureStatus": "Valid",
+        "signerThumbprint": "6B5DA216489DE6C1D7DB498ED672B7ED0F599513",
+        "timestampThumbprint": "571468410CA85AF3424EF9164A513610F4D38D98"
+      },
+      {
+        "name": "vcruntime140_1.dll",
+        "bytes": 49792,
+        "sha256": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f",
+        "fileVersion": "14.44.35211.0",
+        "signatureStatus": "Valid",
+        "signerThumbprint": "667BBA1E1F478221AA65DE4F75187A751B03A453",
+        "timestampThumbprint": "93180F6FA6C27A825A822E6234AE0806C7860412"
+      },
+      {
+        "name": "vcruntime140_threads.dll",
+        "bytes": 38528,
+        "sha256": "219915cf20822f34d5e7c1fdd4e21ae7f3396881096c51036225fb8f84b47afa",
+        "fileVersion": "14.44.35211.0",
+        "signatureStatus": "Valid",
+        "signerThumbprint": "EC5F0D7EE2327688384B4FDF5D7633553A0D055F",
+        "timestampThumbprint": "26C00ABB8F0D6D1E58460DD6481402CA3CDD92F6"
+      },
+      {
+        "name": "vcruntime140.dll",
+        "bytes": 124544,
+        "sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+        "fileVersion": "14.44.35211.0",
+        "signatureStatus": "Valid",
+        "signerThumbprint": "667BBA1E1F478221AA65DE4F75187A751B03A453",
+        "timestampThumbprint": "93180F6FA6C27A825A822E6234AE0806C7860412"
+      },
+      {
+        "name": "wps.dll",
+        "bytes": 3514712,
+        "sha256": "c3603249b805dc8476d4a233adccd1bcf944d6bbd242fb8ee862e08dbb28acd4",
+        "fileVersion": "26.8.2.2",
+        "signatureStatus": "Valid",
+        "signerThumbprint": "6B5DA216489DE6C1D7DB498ED672B7ED0F599513",
+        "timestampThumbprint": "571468410CA85AF3424EF9164A513610F4D38D98"
+      }
+    ],
+    "readOnlyMsiFileTableObservation": {
+      "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-fix-381-wq2-vlookup-9d3b\\docs\\tests\\issue381-20261130\\windows-existing-msi-file-table-20261130.json",
+      "bytes": 242,
+      "sha256": "c314979c17f55b897603fba9521f6975846fad1a5f2ce22386e1b46ec74481e3"
+    },
+    "msiFileRows": [
+      {
+        "fileId": "wps.dll",
+        "fileName": "wps.dll",
+        "bytes": 3514712,
+        "version": "26.8.2.2"
+      },
+      {
+        "fileId": "revenge.dll",
+        "fileName": "revenge.dll",
+        "bytes": 482136,
+        "version": "26.8.2.2"
+      }
+    ],
+    "limits": [
+      "Existing MSI plus receipt and matching extracted caches; no fresh MSI member extraction performed.",
+      "Actual compiler flags, import libraries and original source-build witness are absent.",
+      "Local signature status is a host trust observation, not a new installer or production acceptance."
+    ]
+  },
+  "mac": {
+    "retainedDescriptor": {
+      "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-release-prep-2026-11-20-9635\\.local\\resume-2026-11-24\\mac-preparer-45351696628\\suite-descriptor\\suite-support-descriptor.json",
+      "bytes": 5589,
+      "sha256": "d3de8d84f08ad02ba20ee8b757df2b30c2737e6c907d2f9ae2c5c08515cda02c"
+    },
+    "retainedProducerReceipt": {
+      "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-release-prep-2026-11-20-9635\\.local\\resume-2026-11-24\\mac-preparer-45351696628\\parent-receipt\\producer-receipt.json",
+      "bytes": 36350,
+      "sha256": "e847d35112081f101a03d7707903d2cd8dbb550d355b3a841c04b2b7ddd9be07"
+    },
+    "source": {
+      "commit": "b696ab86bd1c128729a079b68c0082e6df3d36a5",
+      "tree": "e30879fd772871e690847c061ef66e6b81808a05",
+      "version": "2026.48.1"
+    },
+    "producerWorkflow": {
+      "commit": "2af94cdcefa3e88e4980b631d16a88d7d7de5ae8",
+      "tree": "94340e40228ddcb11aace00e4dd01f614a13273e",
+      "run": 45195055147,
+      "attempt": 1,
+      "job": 137763371873,
+      "branch": "codex/p5-macos-only-producer-20261123",
+      "path": ".github/workflows/release.yml",
+      "event": "workflow_dispatch",
+      "workflowSha256": "2ae3b7aa85bb4d4e394e71af43a93da45332e9b5f78fd7ed2151aca732726d62",
+      "checkoutWorkflowSha256": "620e90485493163b87163a8763ffbbfcc2f0af5f03251b592af577721c5a9c64",
+      "witnessMember": ".local/macos-only-producer-source.json"
+    },
+    "parentArtifact": {
+      "id": 14836145077,
+      "run": 45195055147,
+      "producerJobId": 137763371873,
+      "attempt": 1,
+      "name": "uitgave-macOS",
+      "sha256": "45a88b40325f516e91b0b4cb557b88fd2a81d62bde2e4be26dc87bd1b55ff015",
+      "bytes": 1972148013
+    },
+    "suitePackage": {
+      "member": "dist-installers/office/dmg/Open Office Studio_2026.48.1_aarch64.dmg",
+      "filename": "Open Office Studio_2026.48.1_aarch64.dmg",
+      "sha256": "1d0cb79f23e1e082d1aa4e32aa1dd3997c297fb0cb2629aa530a3e29e685c4af",
+      "bytes": 373215593
+    },
+    "limits": [
+      "Retained transfer/source receipts only; no current libwps Mach-O bytes or original LibreOffice DMG cached in the inspected workspace.",
+      "Older 2026.46.2 application DMGs are outside the qualified 26.8.2.2 input chain and were not used.",
+      "No compiler, SDK, dylib install-name/dependency/exports or component signature qualification yet."
+    ]
+  },
+  "remainingArchitectures": {
+    "win32-arm64": "OPEN",
+    "linux-arm64": "OPEN",
+    "darwin-x64": "OPEN"
+  },
+  "actions": {
+    "downloads": 0,
+    "builds": 0,
+    "componentExecutions": 0,
+    "appStarts": 0,
+    "signing": 0,
+    "manifestWrites": 0,
+    "ciDispatches": 0
+  }
+}
