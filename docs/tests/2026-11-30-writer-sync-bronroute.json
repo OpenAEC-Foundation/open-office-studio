@@ -1,0 +1,2759 @@
+{
+  "datum": "2026-11-30",
+  "basis_commit": "3f980598ff92e18f9ad0eda47dfc57b8db2ecbb2",
+  "onderwerp": "Host-snapshotkosten en bronversies van font/sync afgegrensd; concrete native pending-invoerconditie gevonden, product ongewijzigd",
+  "bronnen": {
+    "node_modules/@betteroffice/docx-react/dist/index.mjs": "85a8d0fd2c1f45b1a1fc5b9b7e9fa0065ffee4dd6ad423939798f421fe9bffbb",
+    "node_modules/@betteroffice/docx/dist/chunk-N5NWITJ6.mjs": "cf28b0aa5f4d73a4eefd11a98023b0289a3d54d9e1551617529a34b027113d20",
+    "node_modules/@betteroffice/docx/dist/chunk-6ZKYZDSZ.mjs": "04fccfd4dd91908afaba8cfce0d29e82bfd3dcb4ca2cd817305b49c9e6127800",
+    "node_modules/@betteroffice/docx/dist/yrs/docxWorker.mjs": "6f59a5a727a6d8b9f6a6e767ef125657fefb3605a47ac171de95ef37cb132f1b"
+  },
+  "primaire_route": [
+    "Layoutcallback cr vraagt fonts, bewaart bronversie en vergelijkt na antwoord; bij gewijzigde bron herplant Ge voordat layout doorgaat. Afkeurbranch niet direct geteld.",
+    "Ko roept adoptResidentWorkerLayout en residentWorkerSnapshot aan en verstuurt bestaande client.sync; snapshot gebruikt bekende fonts/statevector. adoptie verhoogt layoutRevision.",
+    "Client onmessage resolveert directe responsevelden: engineMs/workerTotalMs/layoutRevision staan bovenin, antwoordtype kan ontbreken. Koppeling via werker/id; niet via type sync. applyUpdate gebruikt postMessage buiten request en verwacht hier geen requestantwoord.",
+    "SDK workerTotalMs omvat niet alle syncvoorbereiding; dat is eerder in dezelfde oorspronkelijke worker gemeten."
+  ],
+  "native": {
+    "rondes": [
+      "meting",
+      "snel",
+      "snel-kandidaat",
+      "snel-herhaling",
+      "pending"
+    ],
+    "normaal_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+    "onderzoekskandidaat_sha256": "2efce11ade558692775d2e4ef64df7f801e4cf02a555360382c32b7b3f3d80dc",
+    "variant": "Vier eigen normale Linux-processen en één bewaarde privé-onderzoekskandidaat, zonder journaalfeature, schema2. Eigen Xvfb/XDG/dbus/bronkopieën. Kandidaat blijft afgewezen voor productpromotie. Geen build of gewijzigde worker/module.",
+    "methode": "Eén unieke echte bronengine uit bestaande React-hook gevonden. Drie synchrone methoden omhuld, originele argumenten/this/resultaat/exception behouden. Oorspronkelijke Worker.postMessage en beperkte late antwoordwaarnemer, maximaal1024regels; oorspronkelijke descriptors/listeners na meetvenster hersteld. Extra bronversielezingen, pending-query en stackopnamen voegen meetlast toe. Geen performance-optimalisatie of ongestoorde snelheidsvergelijking."
+  },
+  "analyse": {
+    "meting": {
+      "geslaagd": true,
+      "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+      "bronengine": {
+        "pad": "hook",
+        "methoden": 3
+      },
+      "fonts": [
+        {
+          "id": 13,
+          "voor": null,
+          "late_waarnemer": null,
+          "versie_gelijk": null,
+          "post_tot_late_waarnemer_ms": 149
+        },
+        {
+          "id": 17,
+          "voor": null,
+          "late_waarnemer": null,
+          "versie_gelijk": null,
+          "post_tot_late_waarnemer_ms": 109.00000000000364
+        },
+        {
+          "id": 21,
+          "voor": null,
+          "late_waarnemer": null,
+          "versie_gelijk": null,
+          "post_tot_late_waarnemer_ms": 93
+        },
+        {
+          "id": 25,
+          "voor": null,
+          "late_waarnemer": null,
+          "versie_gelijk": null,
+          "post_tot_late_waarnemer_ms": 125
+        }
+      ],
+      "font_versie_gewijzigd": 0,
+      "syncs": [
+        {
+          "id": 14,
+          "bronversie": null,
+          "post_tot_late_waarnemer_ms": 370,
+          "sdk_workerTotalMs": 83.99999999999818,
+          "sdk_engineMs": 78.99999999999818,
+          "layoutRevision": 2,
+          "layoutProvisional": null,
+          "snapshot": {
+            "velden": [
+              "clientId",
+              "state",
+              "selection",
+              "fonts",
+              "fontsRevision",
+              "fontsBaseRevision",
+              "renderInputs",
+              "measureInputs",
+              "layoutInput",
+              "layoutWithRegions",
+              "layoutRevision"
+            ],
+            "clientId": 1073586334,
+            "fontsRevision": 8,
+            "fonts": 0,
+            "renderStories": [
+              "body"
+            ],
+            "measure": 0,
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "layoutWithRegions": true,
+            "stateBytes": 2320
+          }
+        },
+        {
+          "id": 18,
+          "bronversie": null,
+          "post_tot_late_waarnemer_ms": 170,
+          "sdk_workerTotalMs": 101.99999999999818,
+          "sdk_engineMs": 98.99999999999818,
+          "layoutRevision": 3,
+          "layoutProvisional": null,
+          "snapshot": {
+            "velden": [
+              "clientId",
+              "state",
+              "selection",
+              "fonts",
+              "fontsRevision",
+              "fontsBaseRevision",
+              "renderInputs",
+              "measureInputs",
+              "layoutInput",
+              "layoutWithRegions",
+              "layoutRevision"
+            ],
+            "clientId": 1073586334,
+            "fontsRevision": 8,
+            "fonts": 0,
+            "renderStories": [
+              "body"
+            ],
+            "measure": 0,
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "layoutWithRegions": true,
+            "stateBytes": 2318
+          }
+        },
+        {
+          "id": 22,
+          "bronversie": null,
+          "post_tot_late_waarnemer_ms": 120,
+          "sdk_workerTotalMs": 75.99999999999818,
+          "sdk_engineMs": 73.99999999999818,
+          "layoutRevision": 4,
+          "layoutProvisional": null,
+          "snapshot": {
+            "velden": [
+              "clientId",
+              "state",
+              "selection",
+              "fonts",
+              "fontsRevision",
+              "fontsBaseRevision",
+              "renderInputs",
+              "measureInputs",
+              "layoutInput",
+              "layoutWithRegions",
+              "layoutRevision"
+            ],
+            "clientId": 1073586334,
+            "fontsRevision": 8,
+            "fonts": 0,
+            "renderStories": [
+              "body"
+            ],
+            "measure": 0,
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "layoutWithRegions": true,
+            "stateBytes": 2318
+          }
+        },
+        {
+          "id": 26,
+          "bronversie": null,
+          "post_tot_late_waarnemer_ms": 115,
+          "sdk_workerTotalMs": 71,
+          "sdk_engineMs": 69,
+          "layoutRevision": 5,
+          "layoutProvisional": null,
+          "snapshot": {
+            "velden": [
+              "clientId",
+              "state",
+              "selection",
+              "fonts",
+              "fontsRevision",
+              "fontsBaseRevision",
+              "renderInputs",
+              "measureInputs",
+              "layoutInput",
+              "layoutWithRegions",
+              "layoutRevision"
+            ],
+            "clientId": 1073586334,
+            "fontsRevision": 8,
+            "fonts": 0,
+            "renderStories": [
+              "body"
+            ],
+            "measure": 0,
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "layoutWithRegions": true,
+            "stateBytes": 2318
+          }
+        }
+      ],
+      "brontaken": [
+        {
+          "naam": "adoptResidentWorkerLayout",
+          "duur_ms": 0,
+          "resultaat": 2,
+          "argument": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}"
+        },
+        {
+          "naam": "residentWorkerSnapshot",
+          "duur_ms": 2,
+          "resultaat": {
+            "velden": [
+              "clientId",
+              "state",
+              "selection",
+              "fonts",
+              "fontsRevision",
+              "fontsBaseRevision",
+              "renderInputs",
+              "measureInputs",
+              "layoutInput",
+              "layoutWithRegions",
+              "layoutRevision"
+            ],
+            "clientId": 1073586334,
+            "fontsRevision": 8,
+            "fonts": 0,
+            "renderStories": [
+              "body"
+            ],
+            "measure": 0,
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "layoutWithRegions": true,
+            "stateBytes": 2320
+          },
+          "argument": {
+            "knownFontsRevision": 8,
+            "knownStateVectorBytes": 9
+          }
+        },
+        {
+          "naam": "residentWorkerProbe",
+          "duur_ms": 0,
+          "resultaat": {
+            "layoutRevision": 2
+          },
+          "argument": null
+        },
+        {
+          "naam": "residentWorkerProbe",
+          "duur_ms": 0,
+          "resultaat": {
+            "layoutRevision": 2
+          },
+          "argument": null
+        },
+        {
+          "naam": "adoptResidentWorkerLayout",
+          "duur_ms": 0.0,
+          "resultaat": 3,
+          "argument": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}"
+        },
+        {
+          "naam": "residentWorkerSnapshot",
+          "duur_ms": 1.999999999996362,
+          "resultaat": {
+            "velden": [
+              "clientId",
+              "state",
+              "selection",
+              "fonts",
+              "fontsRevision",
+              "fontsBaseRevision",
+              "renderInputs",
+              "measureInputs",
+              "layoutInput",
+              "layoutWithRegions",
+              "layoutRevision"
+            ],
+            "clientId": 1073586334,
+            "fontsRevision": 8,
+            "fonts": 0,
+            "renderStories": [
+              "body"
+            ],
+            "measure": 0,
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "layoutWithRegions": true,
+            "stateBytes": 2318
+          },
+          "argument": {
+            "knownFontsRevision": 8,
+            "knownStateVectorBytes": 15
+          }
+        },
+        {
+          "naam": "residentWorkerProbe",
+          "duur_ms": 0,
+          "resultaat": {
+            "layoutRevision": 3
+          },
+          "argument": null
+        },
+        {
+          "naam": "residentWorkerProbe",
+          "duur_ms": 0,
+          "resultaat": {
+            "layoutRevision": 3
+          },
+          "argument": null
+        },
+        {
+          "naam": "adoptResidentWorkerLayout",
+          "duur_ms": 0,
+          "resultaat": 4,
+          "argument": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}"
+        },
+        {
+          "naam": "residentWorkerSnapshot",
+          "duur_ms": 2,
+          "resultaat": {
+            "velden": [
+              "clientId",
+              "state",
+              "selection",
+              "fonts",
+              "fontsRevision",
+              "fontsBaseRevision",
+              "renderInputs",
+              "measureInputs",
+              "layoutInput",
+              "layoutWithRegions",
+              "layoutRevision"
+            ],
+            "clientId": 1073586334,
+            "fontsRevision": 8,
+            "fonts": 0,
+            "renderStories": [
+              "body"
+            ],
+            "measure": 0,
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "layoutWithRegions": true,
+            "stateBytes": 2318
+          },
+          "argument": {
+            "knownFontsRevision": 8,
+            "knownStateVectorBytes": 15
+          }
+        },
+        {
+          "naam": "residentWorkerProbe",
+          "duur_ms": 0,
+          "resultaat": {
+            "layoutRevision": 4
+          },
+          "argument": null
+        },
+        {
+          "naam": "residentWorkerProbe",
+          "duur_ms": 0,
+          "resultaat": {
+            "layoutRevision": 4
+          },
+          "argument": null
+        },
+        {
+          "naam": "adoptResidentWorkerLayout",
+          "duur_ms": 0,
+          "resultaat": 5,
+          "argument": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}"
+        },
+        {
+          "naam": "residentWorkerSnapshot",
+          "duur_ms": 1,
+          "resultaat": {
+            "velden": [
+              "clientId",
+              "state",
+              "selection",
+              "fonts",
+              "fontsRevision",
+              "fontsBaseRevision",
+              "renderInputs",
+              "measureInputs",
+              "layoutInput",
+              "layoutWithRegions",
+              "layoutRevision"
+            ],
+            "clientId": 1073586334,
+            "fontsRevision": 8,
+            "fonts": 0,
+            "renderStories": [
+              "body"
+            ],
+            "measure": 0,
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "layoutWithRegions": true,
+            "stateBytes": 2318
+          },
+          "argument": {
+            "knownFontsRevision": 8,
+            "knownStateVectorBytes": 15
+          }
+        },
+        {
+          "naam": "residentWorkerProbe",
+          "duur_ms": 0,
+          "resultaat": {
+            "layoutRevision": 5
+          },
+          "argument": null
+        },
+        {
+          "naam": "residentWorkerProbe",
+          "duur_ms": 0,
+          "resultaat": {
+            "layoutRevision": 5
+          },
+          "argument": null
+        }
+      ],
+      "aanvragen": {
+        "applyUpdate": 4,
+        "fontRequirements": 4,
+        "sync": 4,
+        "null": 4,
+        "buildPages": 4
+      },
+      "geen_antwoord_waargenomen_binnen_meetvenster": [
+        {
+          "type": "applyUpdate",
+          "id": 12
+        },
+        {
+          "type": "applyUpdate",
+          "id": 16
+        },
+        {
+          "type": "applyUpdate",
+          "id": 20
+        },
+        {
+          "type": "applyUpdate",
+          "id": 24
+        }
+      ],
+      "body_tabellen_styles_settings_exact": true,
+      "invoer": [
+        {
+          "letter": "m",
+          "eerste": 21882,
+          "laatste": 21882,
+          "voorMutatie": 22194,
+          "naMutatie": 22201,
+          "renderlijst": 23075,
+          "frame": 23230,
+          "keyup": 22006,
+          "eersteTotMutatie": 319,
+          "eersteTotRenderlijst": 1193,
+          "eersteTotFrame": 1348,
+          "keyupTotFrame": 1224,
+          "mutatieVoorFrame": true,
+          "leesAantal": 29,
+          "leesTijd": 586.0000000000036,
+          "bronExact": true
+        },
+        {
+          "letter": "n",
+          "eerste": 23672,
+          "laatste": 23672,
+          "voorMutatie": 23846,
+          "naMutatie": 23849,
+          "renderlijst": 24390,
+          "frame": 24449,
+          "keyup": 23787,
+          "eersteTotMutatie": 177,
+          "eersteTotRenderlijst": 718,
+          "eersteTotFrame": 777,
+          "keyupTotFrame": 662,
+          "mutatieVoorFrame": true,
+          "leesAantal": 20,
+          "leesTijd": 350.00000000000364,
+          "bronExact": true
+        },
+        {
+          "letter": "o",
+          "eerste": 24900.000000000004,
+          "laatste": 24900.000000000004,
+          "voorMutatie": 25085,
+          "naMutatie": 25088,
+          "renderlijst": 25587,
+          "frame": 25640,
+          "keyup": 25017,
+          "eersteTotMutatie": 187.99999999999636,
+          "eersteTotRenderlijst": 686.9999999999964,
+          "eersteTotFrame": 739.9999999999964,
+          "keyupTotFrame": 623,
+          "mutatieVoorFrame": true,
+          "leesAantal": 19,
+          "leesTijd": 337.99999999999636,
+          "bronExact": true
+        },
+        {
+          "letter": "p",
+          "eerste": 26139,
+          "laatste": 26139,
+          "voorMutatie": 26322,
+          "naMutatie": 26324,
+          "renderlijst": 26825,
+          "frame": 26868.000000000004,
+          "keyup": 26269.000000000004,
+          "eersteTotMutatie": 185,
+          "eersteTotRenderlijst": 686,
+          "eersteTotFrame": 729.0000000000036,
+          "keyupTotFrame": 599,
+          "mutatieVoorFrame": true,
+          "leesAantal": 22,
+          "leesTijd": 366.00000000000364,
+          "bronExact": true
+        }
+      ]
+    },
+    "snel": {
+      "geslaagd": true,
+      "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+      "bronengine": {
+        "pad": "hook",
+        "methoden": 3
+      },
+      "fonts": [
+        {
+          "id": 13,
+          "voor": {
+            "versie": "2ae2a59651716bd2-3",
+            "lees_ms": 0
+          },
+          "late_waarnemer": {
+            "versie": "2ae2a59651716bd2-4",
+            "lees_ms": 0
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 140
+        },
+        {
+          "id": 15,
+          "voor": {
+            "versie": "2ae2a59651716bd2-4",
+            "lees_ms": 0
+          },
+          "late_waarnemer": {
+            "versie": "2ae2a59651716bd2-5",
+            "lees_ms": 0
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 179.00000000000364
+        },
+        {
+          "id": 17,
+          "voor": {
+            "versie": "2ae2a59651716bd2-5",
+            "lees_ms": 0
+          },
+          "late_waarnemer": {
+            "versie": "2ae2a59651716bd2-6",
+            "lees_ms": 0
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 171.99999999999636
+        },
+        {
+          "id": 19,
+          "voor": {
+            "versie": "2ae2a59651716bd2-6",
+            "lees_ms": 0
+          },
+          "late_waarnemer": {
+            "versie": "2ae2a59651716bd2-7",
+            "lees_ms": 0
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 115
+        },
+        {
+          "id": 21,
+          "voor": {
+            "versie": "2ae2a59651716bd2-7",
+            "lees_ms": 0
+          },
+          "late_waarnemer": {
+            "versie": "2ae2a59651716bd2-8",
+            "lees_ms": 0
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 109
+        },
+        {
+          "id": 23,
+          "voor": {
+            "versie": "2ae2a59651716bd2-8",
+            "lees_ms": 0
+          },
+          "late_waarnemer": {
+            "versie": "2ae2a59651716bd2-9",
+            "lees_ms": 0
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 103
+        },
+        {
+          "id": 25,
+          "voor": {
+            "versie": "2ae2a59651716bd2-9",
+            "lees_ms": 0
+          },
+          "late_waarnemer": {
+            "versie": "2ae2a59651716bd2-10",
+            "lees_ms": 0
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 105
+        },
+        {
+          "id": 27,
+          "voor": {
+            "versie": "2ae2a59651716bd2-10",
+            "lees_ms": 0
+          },
+          "late_waarnemer": {
+            "versie": "2ae2a59651716bd2-11",
+            "lees_ms": 0
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 180
+        },
+        {
+          "id": 29,
+          "voor": {
+            "versie": "2ae2a59651716bd2-11",
+            "lees_ms": 0
+          },
+          "late_waarnemer": {
+            "versie": "2ae2a59651716bd2-11",
+            "lees_ms": 0
+          },
+          "versie_gelijk": true,
+          "post_tot_late_waarnemer_ms": 110.00000000000364
+        }
+      ],
+      "font_versie_gewijzigd": 8,
+      "syncs": [
+        {
+          "id": 30,
+          "bronversie": {
+            "versie": "2ae2a59651716bd2-11",
+            "lees_ms": 0
+          },
+          "post_tot_late_waarnemer_ms": 358.99999999999636,
+          "sdk_workerTotalMs": 93,
+          "sdk_engineMs": 85,
+          "layoutRevision": 2,
+          "layoutProvisional": null,
+          "snapshot": {
+            "velden": [
+              "clientId",
+              "state",
+              "selection",
+              "fonts",
+              "fontsRevision",
+              "fontsBaseRevision",
+              "renderInputs",
+              "measureInputs",
+              "layoutInput",
+              "layoutWithRegions",
+              "layoutRevision"
+            ],
+            "clientId": 1632703616,
+            "fontsRevision": 8,
+            "fonts": 0,
+            "renderStories": [
+              "body"
+            ],
+            "measure": 0,
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "layoutWithRegions": true,
+            "stateBytes": 2381
+          }
+        }
+      ],
+      "brontaken": [
+        {
+          "naam": "adoptResidentWorkerLayout",
+          "duur_ms": 0,
+          "resultaat": 2,
+          "argument": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}"
+        },
+        {
+          "naam": "residentWorkerSnapshot",
+          "duur_ms": 2,
+          "resultaat": {
+            "velden": [
+              "clientId",
+              "state",
+              "selection",
+              "fonts",
+              "fontsRevision",
+              "fontsBaseRevision",
+              "renderInputs",
+              "measureInputs",
+              "layoutInput",
+              "layoutWithRegions",
+              "layoutRevision"
+            ],
+            "clientId": 1632703616,
+            "fontsRevision": 8,
+            "fonts": 0,
+            "renderStories": [
+              "body"
+            ],
+            "measure": 0,
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "layoutWithRegions": true,
+            "stateBytes": 2381
+          },
+          "argument": {
+            "knownFontsRevision": 8,
+            "knownStateVectorBytes": 9
+          }
+        },
+        {
+          "naam": "residentWorkerProbe",
+          "duur_ms": 0,
+          "resultaat": {
+            "layoutRevision": 2
+          },
+          "argument": null
+        },
+        {
+          "naam": "residentWorkerProbe",
+          "duur_ms": 0.0,
+          "resultaat": {
+            "layoutRevision": 2
+          },
+          "argument": null
+        }
+      ],
+      "aanvragen": {
+        "applyUpdate": 9,
+        "fontRequirements": 9,
+        "sync": 1,
+        "null": 1,
+        "buildPages": 1
+      },
+      "geen_antwoord_waargenomen_binnen_meetvenster": [
+        {
+          "type": "applyUpdate",
+          "id": 12
+        },
+        {
+          "type": "applyUpdate",
+          "id": 14
+        },
+        {
+          "type": "applyUpdate",
+          "id": 16
+        },
+        {
+          "type": "applyUpdate",
+          "id": 18
+        },
+        {
+          "type": "applyUpdate",
+          "id": 20
+        },
+        {
+          "type": "applyUpdate",
+          "id": 22
+        },
+        {
+          "type": "applyUpdate",
+          "id": 24
+        },
+        {
+          "type": "applyUpdate",
+          "id": 26
+        },
+        {
+          "type": "applyUpdate",
+          "id": 28
+        }
+      ],
+      "body_tabellen_styles_settings_exact": true,
+      "invoer": {
+        "tekens": 62,
+        "interval_ms": 2,
+        "laatste_keyup_ms": 23669,
+        "begin_tot_bron_ms": 1459.0000000000036,
+        "laatste_keyup_tot_bron_ms": 202.00000000000364,
+        "laatste_keyup_tot_frame_ms": 993,
+        "begin_tot_frame_ms": 2250,
+        "paginas": 65,
+        "laatste_frame_tekst": "euw bruikbaar zijn.VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes. Een snelle proefzin met gewone woorden en spaties EINDEPROEF.",
+        "wall_begin_tot_frame_ms": 2306,
+        "wall_verzonden_tot_frame_ms": 2191,
+        "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+      }
+    },
+    "snel-kandidaat": {
+      "geslaagd": true,
+      "programma_sha256": "2efce11ade558692775d2e4ef64df7f801e4cf02a555360382c32b7b3f3d80dc",
+      "bronengine": {
+        "pad": "hook",
+        "methoden": 3
+      },
+      "fonts": [
+        {
+          "id": 13,
+          "voor": {
+            "versie": "2e7fed44ee7bb95a-3",
+            "lees_ms": 0
+          },
+          "late_waarnemer": {
+            "versie": "2e7fed44ee7bb95a-3",
+            "lees_ms": 0
+          },
+          "versie_gelijk": true,
+          "post_tot_late_waarnemer_ms": 43
+        },
+        {
+          "id": 16,
+          "voor": {
+            "versie": "2e7fed44ee7bb95a-4",
+            "lees_ms": 0
+          },
+          "late_waarnemer": {
+            "versie": "2e7fed44ee7bb95a-6",
+            "lees_ms": 0
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 393
+        },
+        {
+          "id": 18,
+          "voor": {
+            "versie": "2e7fed44ee7bb95a-5",
+            "lees_ms": 0
+          },
+          "late_waarnemer": {
+            "versie": "2e7fed44ee7bb95a-6",
+            "lees_ms": 0
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 184
+        },
+        {
+          "id": 20,
+          "voor": {
+            "versie": "2e7fed44ee7bb95a-6",
+            "lees_ms": 0
+          },
+          "late_waarnemer": {
+            "versie": "2e7fed44ee7bb95a-6",
+            "lees_ms": 0
+          },
+          "versie_gelijk": true,
+          "post_tot_late_waarnemer_ms": 73
+        },
+        {
+          "id": 23,
+          "voor": {
+            "versie": "2e7fed44ee7bb95a-7",
+            "lees_ms": 0
+          },
+          "late_waarnemer": {
+            "versie": "2e7fed44ee7bb95a-8",
+            "lees_ms": 0
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 166
+        },
+        {
+          "id": 25,
+          "voor": {
+            "versie": "2e7fed44ee7bb95a-8",
+            "lees_ms": 0
+          },
+          "late_waarnemer": {
+            "versie": "2e7fed44ee7bb95a-9",
+            "lees_ms": 0
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 111
+        },
+        {
+          "id": 27,
+          "voor": {
+            "versie": "2e7fed44ee7bb95a-9",
+            "lees_ms": 0
+          },
+          "late_waarnemer": {
+            "versie": "2e7fed44ee7bb95a-9",
+            "lees_ms": 0
+          },
+          "versie_gelijk": true,
+          "post_tot_late_waarnemer_ms": 19
+        },
+        {
+          "id": 30,
+          "voor": {
+            "versie": "2e7fed44ee7bb95a-10",
+            "lees_ms": 0
+          },
+          "late_waarnemer": {
+            "versie": "2e7fed44ee7bb95a-11",
+            "lees_ms": 0
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 197
+        },
+        {
+          "id": 32,
+          "voor": {
+            "versie": "2e7fed44ee7bb95a-11",
+            "lees_ms": 0
+          },
+          "late_waarnemer": {
+            "versie": "2e7fed44ee7bb95a-11",
+            "lees_ms": 0
+          },
+          "versie_gelijk": true,
+          "post_tot_late_waarnemer_ms": 36.99999999999636
+        }
+      ],
+      "font_versie_gewijzigd": 5,
+      "syncs": [
+        {
+          "id": 14,
+          "bronversie": {
+            "versie": "2e7fed44ee7bb95a-3",
+            "lees_ms": 0
+          },
+          "post_tot_late_waarnemer_ms": 480.99999999999636,
+          "sdk_workerTotalMs": 91,
+          "sdk_engineMs": 86,
+          "layoutRevision": 2,
+          "layoutProvisional": null,
+          "snapshot": {
+            "velden": [
+              "clientId",
+              "state",
+              "selection",
+              "fonts",
+              "fontsRevision",
+              "fontsBaseRevision",
+              "renderInputs",
+              "measureInputs",
+              "layoutInput",
+              "layoutWithRegions",
+              "layoutRevision"
+            ],
+            "clientId": 633876809,
+            "fontsRevision": 8,
+            "fonts": 0,
+            "renderStories": [
+              "body"
+            ],
+            "measure": 0,
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "layoutWithRegions": true,
+            "stateBytes": 2320
+          }
+        },
+        {
+          "id": 21,
+          "bronversie": {
+            "versie": "2e7fed44ee7bb95a-6",
+            "lees_ms": 0
+          },
+          "post_tot_late_waarnemer_ms": 287,
+          "sdk_workerTotalMs": 198,
+          "sdk_engineMs": 136.00000000000182,
+          "layoutRevision": 3,
+          "layoutProvisional": null,
+          "snapshot": {
+            "velden": [
+              "clientId",
+              "state",
+              "selection",
+              "fonts",
+              "fontsRevision",
+              "fontsBaseRevision",
+              "renderInputs",
+              "measureInputs",
+              "layoutInput",
+              "layoutWithRegions",
+              "layoutRevision"
+            ],
+            "clientId": 633876809,
+            "fontsRevision": 8,
+            "fonts": 0,
+            "renderStories": [
+              "body"
+            ],
+            "measure": 0,
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "layoutWithRegions": true,
+            "stateBytes": 2326
+          }
+        },
+        {
+          "id": 28,
+          "bronversie": {
+            "versie": "2e7fed44ee7bb95a-9",
+            "lees_ms": 0
+          },
+          "post_tot_late_waarnemer_ms": 319.00000000000364,
+          "sdk_workerTotalMs": 140,
+          "sdk_engineMs": 94,
+          "layoutRevision": 4,
+          "layoutProvisional": null,
+          "snapshot": {
+            "velden": [
+              "clientId",
+              "state",
+              "selection",
+              "fonts",
+              "fontsRevision",
+              "fontsBaseRevision",
+              "renderInputs",
+              "measureInputs",
+              "layoutInput",
+              "layoutWithRegions",
+              "layoutRevision"
+            ],
+            "clientId": 633876809,
+            "fontsRevision": 8,
+            "fonts": 0,
+            "renderStories": [
+              "body"
+            ],
+            "measure": 0,
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "layoutWithRegions": true,
+            "stateBytes": 2350
+          }
+        },
+        {
+          "id": 33,
+          "bronversie": {
+            "versie": "2e7fed44ee7bb95a-11",
+            "lees_ms": 0
+          },
+          "post_tot_late_waarnemer_ms": 145,
+          "sdk_workerTotalMs": 101,
+          "sdk_engineMs": 70,
+          "layoutRevision": 5,
+          "layoutProvisional": null,
+          "snapshot": {
+            "velden": [
+              "clientId",
+              "state",
+              "selection",
+              "fonts",
+              "fontsRevision",
+              "fontsBaseRevision",
+              "renderInputs",
+              "measureInputs",
+              "layoutInput",
+              "layoutWithRegions",
+              "layoutRevision"
+            ],
+            "clientId": 633876809,
+            "fontsRevision": 8,
+            "fonts": 0,
+            "renderStories": [
+              "body"
+            ],
+            "measure": 0,
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "layoutWithRegions": true,
+            "stateBytes": 2336
+          }
+        }
+      ],
+      "brontaken": [
+        {
+          "naam": "adoptResidentWorkerLayout",
+          "duur_ms": 0,
+          "resultaat": 2,
+          "argument": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}"
+        },
+        {
+          "naam": "residentWorkerSnapshot",
+          "duur_ms": 2.000000000003638,
+          "resultaat": {
+            "velden": [
+              "clientId",
+              "state",
+              "selection",
+              "fonts",
+              "fontsRevision",
+              "fontsBaseRevision",
+              "renderInputs",
+              "measureInputs",
+              "layoutInput",
+              "layoutWithRegions",
+              "layoutRevision"
+            ],
+            "clientId": 633876809,
+            "fontsRevision": 8,
+            "fonts": 0,
+            "renderStories": [
+              "body"
+            ],
+            "measure": 0,
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "layoutWithRegions": true,
+            "stateBytes": 2320
+          },
+          "argument": {
+            "knownFontsRevision": 8,
+            "knownStateVectorBytes": 9
+          }
+        },
+        {
+          "naam": "residentWorkerProbe",
+          "duur_ms": 0,
+          "resultaat": {
+            "layoutRevision": 2
+          },
+          "argument": null
+        },
+        {
+          "naam": "adoptResidentWorkerLayout",
+          "duur_ms": 0,
+          "resultaat": 3,
+          "argument": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}"
+        },
+        {
+          "naam": "residentWorkerSnapshot",
+          "duur_ms": 2,
+          "resultaat": {
+            "velden": [
+              "clientId",
+              "state",
+              "selection",
+              "fonts",
+              "fontsRevision",
+              "fontsBaseRevision",
+              "renderInputs",
+              "measureInputs",
+              "layoutInput",
+              "layoutWithRegions",
+              "layoutRevision"
+            ],
+            "clientId": 633876809,
+            "fontsRevision": 8,
+            "fonts": 0,
+            "renderStories": [
+              "body"
+            ],
+            "measure": 0,
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "layoutWithRegions": true,
+            "stateBytes": 2326
+          },
+          "argument": {
+            "knownFontsRevision": 8,
+            "knownStateVectorBytes": 15
+          }
+        },
+        {
+          "naam": "residentWorkerProbe",
+          "duur_ms": 0,
+          "resultaat": {
+            "layoutRevision": 3
+          },
+          "argument": null
+        },
+        {
+          "naam": "adoptResidentWorkerLayout",
+          "duur_ms": 0,
+          "resultaat": 4,
+          "argument": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}"
+        },
+        {
+          "naam": "residentWorkerSnapshot",
+          "duur_ms": 2,
+          "resultaat": {
+            "velden": [
+              "clientId",
+              "state",
+              "selection",
+              "fonts",
+              "fontsRevision",
+              "fontsBaseRevision",
+              "renderInputs",
+              "measureInputs",
+              "layoutInput",
+              "layoutWithRegions",
+              "layoutRevision"
+            ],
+            "clientId": 633876809,
+            "fontsRevision": 8,
+            "fonts": 0,
+            "renderStories": [
+              "body"
+            ],
+            "measure": 0,
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "layoutWithRegions": true,
+            "stateBytes": 2350
+          },
+          "argument": {
+            "knownFontsRevision": 8,
+            "knownStateVectorBytes": 15
+          }
+        },
+        {
+          "naam": "residentWorkerProbe",
+          "duur_ms": 0.0,
+          "resultaat": {
+            "layoutRevision": 4
+          },
+          "argument": null
+        },
+        {
+          "naam": "adoptResidentWorkerLayout",
+          "duur_ms": 0,
+          "resultaat": 5,
+          "argument": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}"
+        },
+        {
+          "naam": "residentWorkerSnapshot",
+          "duur_ms": 2,
+          "resultaat": {
+            "velden": [
+              "clientId",
+              "state",
+              "selection",
+              "fonts",
+              "fontsRevision",
+              "fontsBaseRevision",
+              "renderInputs",
+              "measureInputs",
+              "layoutInput",
+              "layoutWithRegions",
+              "layoutRevision"
+            ],
+            "clientId": 633876809,
+            "fontsRevision": 8,
+            "fonts": 0,
+            "renderStories": [
+              "body"
+            ],
+            "measure": 0,
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "layoutWithRegions": true,
+            "stateBytes": 2336
+          },
+          "argument": {
+            "knownFontsRevision": 8,
+            "knownStateVectorBytes": 15
+          }
+        },
+        {
+          "naam": "residentWorkerProbe",
+          "duur_ms": 0,
+          "resultaat": {
+            "layoutRevision": 5
+          },
+          "argument": null
+        },
+        {
+          "naam": "residentWorkerProbe",
+          "duur_ms": 0,
+          "resultaat": {
+            "layoutRevision": 5
+          },
+          "argument": null
+        }
+      ],
+      "aanvragen": {
+        "applyUpdate": 9,
+        "fontRequirements": 9,
+        "sync": 4,
+        "buildPages": 1
+      },
+      "geen_antwoord_waargenomen_binnen_meetvenster": [
+        {
+          "type": "applyUpdate",
+          "id": 12
+        },
+        {
+          "type": "applyUpdate",
+          "id": 15
+        },
+        {
+          "type": "applyUpdate",
+          "id": 17
+        },
+        {
+          "type": "applyUpdate",
+          "id": 19
+        },
+        {
+          "type": "applyUpdate",
+          "id": 22
+        },
+        {
+          "type": "applyUpdate",
+          "id": 24
+        },
+        {
+          "type": "applyUpdate",
+          "id": 26
+        },
+        {
+          "type": "applyUpdate",
+          "id": 29
+        },
+        {
+          "type": "applyUpdate",
+          "id": 31
+        },
+        {
+          "type": "buildPages",
+          "id": 34
+        }
+      ],
+      "body_tabellen_styles_settings_exact": true,
+      "invoer": {
+        "tekens": 62,
+        "interval_ms": 2,
+        "laatste_keyup_ms": 23219,
+        "begin_tot_bron_ms": 1695,
+        "laatste_keyup_tot_bron_ms": 259,
+        "laatste_keyup_tot_frame_ms": 781,
+        "begin_tot_frame_ms": 2217,
+        "paginas": 65,
+        "laatste_frame_tekst": "euw bruikbaar zijn.VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes. Een snelle proefzin met gewone woorden en spaties EINDEPROEF.",
+        "wall_begin_tot_frame_ms": 2338,
+        "wall_verzonden_tot_frame_ms": 2223,
+        "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+      }
+    },
+    "snel-herhaling": {
+      "geslaagd": true,
+      "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+      "bronengine": {
+        "pad": "hook",
+        "methoden": 3
+      },
+      "fonts": [
+        {
+          "id": 13,
+          "voor": {
+            "versie": "92d65f8ca9a88447-3",
+            "lees_ms": 0
+          },
+          "late_waarnemer": {
+            "versie": "92d65f8ca9a88447-4",
+            "lees_ms": 0
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 221
+        },
+        {
+          "id": 15,
+          "voor": {
+            "versie": "92d65f8ca9a88447-4",
+            "lees_ms": 0
+          },
+          "late_waarnemer": {
+            "versie": "92d65f8ca9a88447-5",
+            "lees_ms": 0
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 170
+        },
+        {
+          "id": 17,
+          "voor": {
+            "versie": "92d65f8ca9a88447-5",
+            "lees_ms": 0
+          },
+          "late_waarnemer": {
+            "versie": "92d65f8ca9a88447-6",
+            "lees_ms": 0
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 166.0
+        },
+        {
+          "id": 19,
+          "voor": {
+            "versie": "92d65f8ca9a88447-6",
+            "lees_ms": 0
+          },
+          "late_waarnemer": {
+            "versie": "92d65f8ca9a88447-6",
+            "lees_ms": 0
+          },
+          "versie_gelijk": true,
+          "post_tot_late_waarnemer_ms": 94
+        },
+        {
+          "id": 22,
+          "voor": {
+            "versie": "92d65f8ca9a88447-7",
+            "lees_ms": 0
+          },
+          "late_waarnemer": {
+            "versie": "92d65f8ca9a88447-10",
+            "lees_ms": 0
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 453
+        },
+        {
+          "id": 24,
+          "voor": {
+            "versie": "92d65f8ca9a88447-8",
+            "lees_ms": 0
+          },
+          "late_waarnemer": {
+            "versie": "92d65f8ca9a88447-10",
+            "lees_ms": 0
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 380.00000000000364
+        },
+        {
+          "id": 26,
+          "voor": {
+            "versie": "92d65f8ca9a88447-9",
+            "lees_ms": 0
+          },
+          "late_waarnemer": {
+            "versie": "92d65f8ca9a88447-10",
+            "lees_ms": 0
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 329
+        },
+        {
+          "id": 28,
+          "voor": {
+            "versie": "92d65f8ca9a88447-10",
+            "lees_ms": 0
+          },
+          "late_waarnemer": {
+            "versie": "92d65f8ca9a88447-10",
+            "lees_ms": 0
+          },
+          "versie_gelijk": true,
+          "post_tot_late_waarnemer_ms": 188
+        }
+      ],
+      "font_versie_gewijzigd": 6,
+      "syncs": [
+        {
+          "id": 20,
+          "bronversie": {
+            "versie": "92d65f8ca9a88447-6",
+            "lees_ms": 0
+          },
+          "post_tot_late_waarnemer_ms": 334,
+          "sdk_workerTotalMs": 78.00000000000182,
+          "sdk_engineMs": 73,
+          "layoutRevision": 2,
+          "layoutProvisional": null,
+          "snapshot": {
+            "velden": [
+              "clientId",
+              "state",
+              "selection",
+              "fonts",
+              "fontsRevision",
+              "fontsBaseRevision",
+              "renderInputs",
+              "measureInputs",
+              "layoutInput",
+              "layoutWithRegions",
+              "layoutRevision"
+            ],
+            "clientId": 2653270200,
+            "fontsRevision": 8,
+            "fonts": 0,
+            "renderStories": [
+              "body"
+            ],
+            "measure": 0,
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "layoutWithRegions": true,
+            "stateBytes": 2331
+          }
+        },
+        {
+          "id": 29,
+          "bronversie": {
+            "versie": "92d65f8ca9a88447-10",
+            "lees_ms": 1
+          },
+          "post_tot_late_waarnemer_ms": 455,
+          "sdk_workerTotalMs": 146,
+          "sdk_engineMs": 105,
+          "layoutRevision": 3,
+          "layoutProvisional": null,
+          "snapshot": {
+            "velden": [
+              "clientId",
+              "state",
+              "selection",
+              "fonts",
+              "fontsRevision",
+              "fontsBaseRevision",
+              "renderInputs",
+              "measureInputs",
+              "layoutInput",
+              "layoutWithRegions",
+              "layoutRevision"
+            ],
+            "clientId": 2653270200,
+            "fontsRevision": 8,
+            "fonts": 0,
+            "renderStories": [
+              "body"
+            ],
+            "measure": 0,
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "layoutWithRegions": true,
+            "stateBytes": 2367
+          }
+        }
+      ],
+      "brontaken": [
+        {
+          "naam": "adoptResidentWorkerLayout",
+          "duur_ms": 0.0,
+          "resultaat": 2,
+          "argument": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}"
+        },
+        {
+          "naam": "residentWorkerSnapshot",
+          "duur_ms": 0.999999999996362,
+          "resultaat": {
+            "velden": [
+              "clientId",
+              "state",
+              "selection",
+              "fonts",
+              "fontsRevision",
+              "fontsBaseRevision",
+              "renderInputs",
+              "measureInputs",
+              "layoutInput",
+              "layoutWithRegions",
+              "layoutRevision"
+            ],
+            "clientId": 2653270200,
+            "fontsRevision": 8,
+            "fonts": 0,
+            "renderStories": [
+              "body"
+            ],
+            "measure": 0,
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "layoutWithRegions": true,
+            "stateBytes": 2331
+          },
+          "argument": {
+            "knownFontsRevision": 8,
+            "knownStateVectorBytes": 9
+          }
+        },
+        {
+          "naam": "residentWorkerProbe",
+          "duur_ms": 0,
+          "resultaat": {
+            "layoutRevision": 2
+          },
+          "argument": null
+        },
+        {
+          "naam": "adoptResidentWorkerLayout",
+          "duur_ms": 0,
+          "resultaat": 3,
+          "argument": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}"
+        },
+        {
+          "naam": "residentWorkerSnapshot",
+          "duur_ms": 3,
+          "resultaat": {
+            "velden": [
+              "clientId",
+              "state",
+              "selection",
+              "fonts",
+              "fontsRevision",
+              "fontsBaseRevision",
+              "renderInputs",
+              "measureInputs",
+              "layoutInput",
+              "layoutWithRegions",
+              "layoutRevision"
+            ],
+            "clientId": 2653270200,
+            "fontsRevision": 8,
+            "fonts": 0,
+            "renderStories": [
+              "body"
+            ],
+            "measure": 0,
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "layoutWithRegions": true,
+            "stateBytes": 2367
+          },
+          "argument": {
+            "knownFontsRevision": 8,
+            "knownStateVectorBytes": 15
+          }
+        },
+        {
+          "naam": "residentWorkerProbe",
+          "duur_ms": 0,
+          "resultaat": {
+            "layoutRevision": 3
+          },
+          "argument": null
+        },
+        {
+          "naam": "residentWorkerProbe",
+          "duur_ms": 0,
+          "resultaat": {
+            "layoutRevision": 3
+          },
+          "argument": null
+        }
+      ],
+      "aanvragen": {
+        "applyUpdate": 8,
+        "fontRequirements": 8,
+        "sync": 2,
+        "null": 1,
+        "buildPages": 1
+      },
+      "geen_antwoord_waargenomen_binnen_meetvenster": [
+        {
+          "type": "applyUpdate",
+          "id": 12
+        },
+        {
+          "type": "applyUpdate",
+          "id": 14
+        },
+        {
+          "type": "applyUpdate",
+          "id": 16
+        },
+        {
+          "type": "applyUpdate",
+          "id": 18
+        },
+        {
+          "type": "applyUpdate",
+          "id": 21
+        },
+        {
+          "type": "applyUpdate",
+          "id": 23
+        },
+        {
+          "type": "applyUpdate",
+          "id": 25
+        },
+        {
+          "type": "applyUpdate",
+          "id": 27
+        }
+      ],
+      "body_tabellen_styles_settings_exact": true,
+      "invoer": {
+        "tekens": 62,
+        "interval_ms": 2,
+        "laatste_keyup_ms": 23475,
+        "begin_tot_bron_ms": 1434,
+        "laatste_keyup_tot_bron_ms": 232,
+        "laatste_keyup_tot_frame_ms": 1388,
+        "begin_tot_frame_ms": 2590,
+        "paginas": 65,
+        "laatste_frame_tekst": "euw bruikbaar zijn.VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes. Een snelle proefzin met gewone woorden en spaties EINDEPROEF.",
+        "wall_begin_tot_frame_ms": 2707,
+        "wall_verzonden_tot_frame_ms": 2595,
+        "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+      }
+    },
+    "pending": {
+      "geslaagd": true,
+      "programma_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+      "bronengine": {
+        "pad": "hook",
+        "methoden": 3
+      },
+      "fonts": [
+        {
+          "id": 13,
+          "voor": {
+            "versie": "399b659bdf049264-3",
+            "lees_ms": 0,
+            "invoer_pending": true
+          },
+          "late_waarnemer": {
+            "versie": "399b659bdf049264-4",
+            "lees_ms": 0,
+            "invoer_pending": true
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 170
+        },
+        {
+          "id": 15,
+          "voor": {
+            "versie": "399b659bdf049264-4",
+            "lees_ms": 0,
+            "invoer_pending": true
+          },
+          "late_waarnemer": {
+            "versie": "399b659bdf049264-5",
+            "lees_ms": 0,
+            "invoer_pending": true
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 196
+        },
+        {
+          "id": 17,
+          "voor": {
+            "versie": "399b659bdf049264-5",
+            "lees_ms": 0,
+            "invoer_pending": true
+          },
+          "late_waarnemer": {
+            "versie": "399b659bdf049264-6",
+            "lees_ms": 0,
+            "invoer_pending": true
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 139.00000000000364
+        },
+        {
+          "id": 19,
+          "voor": {
+            "versie": "399b659bdf049264-6",
+            "lees_ms": 0,
+            "invoer_pending": true
+          },
+          "late_waarnemer": {
+            "versie": "399b659bdf049264-7",
+            "lees_ms": 0,
+            "invoer_pending": true
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 180
+        },
+        {
+          "id": 21,
+          "voor": {
+            "versie": "399b659bdf049264-7",
+            "lees_ms": 0,
+            "invoer_pending": true
+          },
+          "late_waarnemer": {
+            "versie": "399b659bdf049264-8",
+            "lees_ms": 0,
+            "invoer_pending": true
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 155
+        },
+        {
+          "id": 23,
+          "voor": {
+            "versie": "399b659bdf049264-8",
+            "lees_ms": 0,
+            "invoer_pending": true
+          },
+          "late_waarnemer": {
+            "versie": "399b659bdf049264-9",
+            "lees_ms": 0,
+            "invoer_pending": true
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 100
+        },
+        {
+          "id": 25,
+          "voor": {
+            "versie": "399b659bdf049264-9",
+            "lees_ms": 0,
+            "invoer_pending": true
+          },
+          "late_waarnemer": {
+            "versie": "399b659bdf049264-10",
+            "lees_ms": 0,
+            "invoer_pending": true
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 117
+        },
+        {
+          "id": 27,
+          "voor": {
+            "versie": "399b659bdf049264-10",
+            "lees_ms": 0,
+            "invoer_pending": true
+          },
+          "late_waarnemer": {
+            "versie": "399b659bdf049264-11",
+            "lees_ms": 0,
+            "invoer_pending": false
+          },
+          "versie_gelijk": false,
+          "post_tot_late_waarnemer_ms": 185
+        },
+        {
+          "id": 29,
+          "voor": {
+            "versie": "399b659bdf049264-11",
+            "lees_ms": 0,
+            "invoer_pending": false
+          },
+          "late_waarnemer": {
+            "versie": "399b659bdf049264-11",
+            "lees_ms": 0,
+            "invoer_pending": false
+          },
+          "versie_gelijk": true,
+          "post_tot_late_waarnemer_ms": 126
+        }
+      ],
+      "font_versie_gewijzigd": 8,
+      "syncs": [
+        {
+          "id": 30,
+          "bronversie": {
+            "versie": "399b659bdf049264-11",
+            "lees_ms": 0,
+            "invoer_pending": false
+          },
+          "post_tot_late_waarnemer_ms": 358,
+          "sdk_workerTotalMs": 90,
+          "sdk_engineMs": 82,
+          "layoutRevision": 2,
+          "layoutProvisional": null,
+          "snapshot": {
+            "velden": [
+              "clientId",
+              "state",
+              "selection",
+              "fonts",
+              "fontsRevision",
+              "fontsBaseRevision",
+              "renderInputs",
+              "measureInputs",
+              "layoutInput",
+              "layoutWithRegions",
+              "layoutRevision"
+            ],
+            "clientId": 4250514344,
+            "fontsRevision": 8,
+            "fonts": 0,
+            "renderStories": [
+              "body"
+            ],
+            "measure": 0,
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "layoutWithRegions": true,
+            "stateBytes": 2381
+          }
+        }
+      ],
+      "brontaken": [
+        {
+          "naam": "adoptResidentWorkerLayout",
+          "duur_ms": 0,
+          "resultaat": 2,
+          "argument": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}"
+        },
+        {
+          "naam": "residentWorkerSnapshot",
+          "duur_ms": 6,
+          "resultaat": {
+            "velden": [
+              "clientId",
+              "state",
+              "selection",
+              "fonts",
+              "fontsRevision",
+              "fontsBaseRevision",
+              "renderInputs",
+              "measureInputs",
+              "layoutInput",
+              "layoutWithRegions",
+              "layoutRevision"
+            ],
+            "clientId": 4250514344,
+            "fontsRevision": 8,
+            "fonts": 0,
+            "renderStories": [
+              "body"
+            ],
+            "measure": 0,
+            "layoutInput": "{\"bodyStory\":\"body\",\"options\":{\"pageGap\":24},\"regions\":{\"sections\":[{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}},{\"properties\":{\"pageWidth\":12240,\"pageHeight\":15840,\"marginTop\":907,\"marginBottom\":850,\"marginLeft\":1134,\"marginRight\":1134,\"headerDistance\":720,\"footerDistance\":720,\"gutter\":0,\"columnSpace\":720,\"docGrid\":{\"linePitch\":360}}}],\"settings\":{\"defaultTabStop\":720,\"themeFontLang\":{\"eastAsia\":\"ja-JP\"},\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false}}},\"notes\":{\"contents\":[]},\"renderEnv\":{\"compatibilityFlags\":{\"compatibilityMode\":14,\"noLeading\":false,\"doNotExpandShiftReturn\":false,\"useWord97LineBreakRules\":false,\"balanceSingleByteDoubleByteWidth\":false,\"doNotUseHTMLParagraphAutoSpacing\":false,\"suppressSpBfAfterPgBrk\":false,\"allowSpaceOfSameStyleInTable\":false,\"adjustLineHeightInTable\":false},\"themeColors\":{\"dk1\":\"000000\",\"lt1\":\"FFFFFF\",\"dk2\":\"1F497D\",\"lt2\":\"EEECE1\",\"accent1\":\"4F81BD\",\"accent2\":\"C0504D\",\"accent3\":\"9BBB59\",\"accent4\":\"8064A2\",\"accent5\":\"4BACC6\",\"accent6\":\"F79646\",\"hlink\":\"0000FF\",\"folHlink\":\"800080\"},\"defaultTabStopTwips\":720,\"numericIds\":{},\"showHiddenText\":false,\"mediaTokens\":true,\"defaultParagraphStyleId\":\"Normal\",\"tocStyleIds\":[]},\"measurement\":{\"fontChains\":{\"carlito|0|0\":[0,2],\"carlito|1|0\":[1,3]},\"defaults\":{\"fontSize\":11,\"fontFamily\":\"Calibri\"},\"compat\":{\"noLeading\":false,\"doNotExpandShiftReturn\":false},\"authoritativeShaping\":true},\"cachedPageTotals\":true}",
+            "layoutWithRegions": true,
+            "stateBytes": 2381
+          },
+          "argument": {
+            "knownFontsRevision": 8,
+            "knownStateVectorBytes": 9
+          }
+        },
+        {
+          "naam": "residentWorkerProbe",
+          "duur_ms": 0,
+          "resultaat": {
+            "layoutRevision": 2
+          },
+          "argument": null
+        },
+        {
+          "naam": "residentWorkerProbe",
+          "duur_ms": 0.0,
+          "resultaat": {
+            "layoutRevision": 2
+          },
+          "argument": null
+        }
+      ],
+      "aanvragen": {
+        "applyUpdate": 9,
+        "fontRequirements": 9,
+        "sync": 1,
+        "null": 1,
+        "buildPages": 1
+      },
+      "geen_antwoord_waargenomen_binnen_meetvenster": [
+        {
+          "type": "applyUpdate",
+          "id": 12
+        },
+        {
+          "type": "applyUpdate",
+          "id": 14
+        },
+        {
+          "type": "applyUpdate",
+          "id": 16
+        },
+        {
+          "type": "applyUpdate",
+          "id": 18
+        },
+        {
+          "type": "applyUpdate",
+          "id": 20
+        },
+        {
+          "type": "applyUpdate",
+          "id": 22
+        },
+        {
+          "type": "applyUpdate",
+          "id": 24
+        },
+        {
+          "type": "applyUpdate",
+          "id": 26
+        },
+        {
+          "type": "applyUpdate",
+          "id": 28
+        }
+      ],
+      "body_tabellen_styles_settings_exact": true,
+      "invoer": {
+        "tekens": 62,
+        "interval_ms": 2,
+        "laatste_keyup_ms": 23749,
+        "begin_tot_bron_ms": 1572,
+        "laatste_keyup_tot_bron_ms": 243,
+        "laatste_keyup_tot_frame_ms": 1027,
+        "begin_tot_frame_ms": 2356,
+        "paginas": 65,
+        "laatste_frame_tekst": "euw bruikbaar zijn.VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes. Een snelle proefzin met gewone woorden en spaties EINDEPROEF.",
+        "wall_begin_tot_frame_ms": 2512,
+        "wall_verzonden_tot_frame_ms": 2396,
+        "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+      }
+    }
+  },
+  "bevinding": {
+    "snapshot": "Vier gepaceerde toetsen: hostsnapshot2/2/2/1ms; drie snelle runs1–3ms en pending-ronde6ms. Over12snapshots1–6ms inclusief geneste calls en klokresolutie. Niet de gemeten82–127ms worker-fontfase. Adopt/probe op0–1ms-resolutie, geen nul-CPUclaim.",
+    "bronversies": "Normaal snel9fonts/8gewijzigde bronversies/1sync; herhaling8/6/2; pending9/8/1. Kandidaat9/5/4. Post-versie versus late-waarnemer-versie; dit past bij de statische versieguard, maar branchafwijzing niet direct bemeten. Snellere fontbeantwoording en meer syncs correleren; geen causale nettowinstclaim.",
+    "pending": "In de gerichte ronde staan alle eerste8fontposts op hasPendingInput=true; alle8hebben andere late bronversie. Achtste antwoord pending=false; negende post/antwoord pending=false en zelfde bronversie, gevolgd door één sync. Brondocumenten blijven onafhankelijk XML-exact; geen afzonderlijke staatbytes-vóór/na-lezingcontrole. Versieleeskosten apart vastgelegd. Geen bewijs voor alle invoer-/IME-/sessiescenario’s.",
+    "grens_antwoordvenster": "Alle font- en syncantwoorden binnen het venster gekoppeld. applyUpdate is fire-and-forget volgens primaire clientbron. Eén kandidaat-buildPages had bij meeteinde nog geen geobserveerd antwoord; niet als verloren taak of productfout benoemd."
+  },
+  "hookcontroles": [
+    {
+      "geslaagd": true,
+      "engine_retouridentiteit": true,
+      "post_argument_transfer_retour_en_descriptor_exact": true,
+      "listener_verwijderd": true
+    },
+    {
+      "geslaagd": true,
+      "engine_retouridentiteit": true,
+      "post_argument_transfer_retour_en_descriptor_exact": true,
+      "listener_verwijderd": true
+    }
+  ],
+  "functioneel": {
+    "paced": {
+      "rondes": {
+        "meting": {
+          "geslaagd": true,
+          "bodycodepunten": 65668,
+          "tabellen_exact": 128,
+          "styles_settings_exact": true,
+          "selectie": {
+            "bereik": {
+              "anchor": {
+                "story": "body",
+                "paraId": "60638A83",
+                "offset": 74
+              },
+              "head": {
+                "story": "body",
+                "paraId": "60638A83",
+                "offset": 70
+              }
+            },
+            "vervangen": {
+              "staart": "SELECT",
+              "begin": 29855,
+              "leesAantal": 7,
+              "leesTijd": 94.99999999999636,
+              "gereed": true,
+              "renderlijst": 30290,
+              "frame": 30414,
+              "vergelijking": {
+                "pagina_aantal": 65,
+                "opgebouwde_paginas": [
+                  60,
+                  61,
+                  62,
+                  63,
+                  64
+                ],
+                "sha256": "e4c7474959c1c48cb917a98b59b38ea066d1712f236f90ae7d2caf7a35df3048"
+              }
+            },
+            "undo": {
+              "staart": "mnop",
+              "begin": 31739,
+              "leesAantal": 97,
+              "leesTijd": 1569,
+              "gereed": true,
+              "renderlijst": 33805,
+              "frame": 33854,
+              "vergelijking": {
+                "pagina_aantal": 65,
+                "opgebouwde_paginas": [
+                  60,
+                  61,
+                  62,
+                  63,
+                  64
+                ],
+                "sha256": "230e3464d2a83357337ecca561118e16b854c9c5620920fc1b8c7f88b0c383a0"
+              }
+            },
+            "redo": {
+              "staart": "SELECT",
+              "begin": 34801,
+              "leesAantal": 1,
+              "leesTijd": 7,
+              "gereed": true,
+              "renderlijst": 34824,
+              "frame": 34841,
+              "vergelijking": {
+                "pagina_aantal": 65,
+                "opgebouwde_paginas": [
+                  60,
+                  61,
+                  62,
+                  63,
+                  64
+                ],
+                "sha256": "e4c7474959c1c48cb917a98b59b38ea066d1712f236f90ae7d2caf7a35df3048"
+              }
+            },
+            "tweede_undo": {
+              "staart": "mnop",
+              "begin": 35660.00000000001,
+              "leesAantal": 1,
+              "leesTijd": 6,
+              "gereed": true,
+              "renderlijst": 35679,
+              "frame": 35737,
+              "vergelijking": {
+                "pagina_aantal": 65,
+                "opgebouwde_paginas": [
+                  58,
+                  59,
+                  60,
+                  61,
+                  62,
+                  63,
+                  64
+                ],
+                "sha256": "b293597df5ce67d9cb4d3ab808b61cc823a10c0489771204e444ea8bbb63663c"
+              }
+            },
+            "undo_groepen": 1,
+            "bronexact": true
+          },
+          "alinea": {
+            "toegevoegd": {
+              "staart": "ALINEA",
+              "begin": 38371,
+              "leesAantal": 1,
+              "leesTijd": 10,
+              "gereed": true,
+              "renderlijst": 38381,
+              "frame": 38411,
+              "vergelijking": {
+                "pagina_aantal": 65,
+                "opgebouwde_paginas": [
+                  60,
+                  61,
+                  62,
+                  63,
+                  64
+                ],
+                "sha256": "44b02eb1ee6e042d68c6b32f15b11a854d80e3d0f10c9a0062aebc28af48190b"
+              }
+            },
+            "undo": {
+              "staart": "mnop",
+              "begin": 40952,
+              "leesAantal": 1,
+              "leesTijd": 13,
+              "gereed": true,
+              "renderlijst": 41017,
+              "frame": 41046,
+              "vergelijking": {
+                "pagina_aantal": 65,
+                "opgebouwde_paginas": [
+                  58,
+                  59,
+                  60,
+                  61,
+                  62,
+                  63,
+                  64
+                ],
+                "sha256": "b293597df5ce67d9cb4d3ab808b61cc823a10c0489771204e444ea8bbb63663c"
+              }
+            },
+            "redo": {
+              "staart": "ALINEA",
+              "begin": 42667,
+              "leesAantal": 1,
+              "leesTijd": 7,
+              "gereed": true,
+              "renderlijst": 42710,
+              "frame": 42734,
+              "vergelijking": {
+                "pagina_aantal": 65,
+                "opgebouwde_paginas": [
+                  60,
+                  61,
+                  62,
+                  63,
+                  64
+                ],
+                "sha256": "44b02eb1ee6e042d68c6b32f15b11a854d80e3d0f10c9a0062aebc28af48190b"
+              }
+            },
+            "tweede_undo": {
+              "staart": "mnop",
+              "begin": 44590,
+              "leesAantal": 1,
+              "leesTijd": 10,
+              "gereed": true,
+              "renderlijst": 44604,
+              "frame": 44668,
+              "vergelijking": {
+                "pagina_aantal": 65,
+                "opgebouwde_paginas": [
+                  58,
+                  59,
+                  60,
+                  61,
+                  62,
+                  63,
+                  64
+                ],
+                "sha256": "b293597df5ce67d9cb4d3ab808b61cc823a10c0489771204e444ea8bbb63663c"
+              }
+            },
+            "undo_groepen": 2,
+            "bronexact": true
+          },
+          "opmaak": {
+            "vet": {
+              "staart": "mnop",
+              "begin": 47138,
+              "leesAantal": 1,
+              "leesTijd": 9,
+              "gereed": true,
+              "renderlijst": 47151,
+              "frame": 47158,
+              "vergelijking": {
+                "pagina_aantal": 65,
+                "opgebouwde_paginas": [
+                  58,
+                  59,
+                  60,
+                  61,
+                  62,
+                  63,
+                  64
+                ],
+                "sha256": "0495b3c7fd087d20ac5364a7bbfb31c7c561504f6937a2f31b37a9b803ff4766"
+              }
+            },
+            "undo": {
+              "staart": "mnop",
+              "begin": 48717,
+              "leesAantal": 1,
+              "leesTijd": 10.999999999992724,
+              "gereed": true,
+              "renderlijst": 48735,
+              "frame": 48749,
+              "vergelijking": {
+                "pagina_aantal": 65,
+                "opgebouwde_paginas": [
+                  58,
+                  59,
+                  60,
+                  61,
+                  62,
+                  63,
+                  64
+                ],
+                "sha256": "b293597df5ce67d9cb4d3ab808b61cc823a10c0489771204e444ea8bbb63663c"
+              }
+            },
+            "redo": {
+              "staart": "mnop",
+              "begin": 49900,
+              "leesAantal": 1,
+              "leesTijd": 10.000000000007276,
+              "gereed": true,
+              "renderlijst": 49916.00000000001,
+              "frame": 49937,
+              "vergelijking": {
+                "pagina_aantal": 65,
+                "opgebouwde_paginas": [
+                  58,
+                  59,
+                  60,
+                  61,
+                  62,
+                  63,
+                  64
+                ],
+                "sha256": "0495b3c7fd087d20ac5364a7bbfb31c7c561504f6937a2f31b37a9b803ff4766"
+              }
+            },
+            "tweede_undo": {
+              "staart": "mnop",
+              "begin": 51167,
+              "leesAantal": 1,
+              "leesTijd": 9.999999999992724,
+              "gereed": true,
+              "renderlijst": 51191,
+              "frame": 51212,
+              "vergelijking": {
+                "pagina_aantal": 65,
+                "opgebouwde_paginas": [
+                  58,
+                  59,
+                  60,
+                  61,
+                  62,
+                  63,
+                  64
+                ],
+                "sha256": "b293597df5ce67d9cb4d3ab808b61cc823a10c0489771204e444ea8bbb63663c"
+              }
+            },
+            "undo_groepen": 1,
+            "bronexact": true
+          },
+          "herstelstand": {
+            "voor": 0,
+            "begin": 27386,
+            "na": 0
+          }
+        }
+      },
+      "rendervergelijking": {
+        "meting": {
+          "begin": {
+            "pagina_aantal": 65,
+            "controle_opgebouwd": [
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "proef_opgebouwd": [
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "gemeenschappelijk_vergeleken": [
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "afwijkend": [],
+            "exact": true
+          },
+          "opmaak.voor": {
+            "pagina_aantal": 65,
+            "controle_opgebouwd": [
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "proef_opgebouwd": [
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "gemeenschappelijk_vergeleken": [
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "afwijkend": [],
+            "exact": true
+          },
+          "selectie.vervangen": {
+            "pagina_aantal": 65,
+            "controle_opgebouwd": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "proef_opgebouwd": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "gemeenschappelijk_vergeleken": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "afwijkend": [],
+            "exact": true
+          },
+          "selectie.undo": {
+            "pagina_aantal": 65,
+            "controle_opgebouwd": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "proef_opgebouwd": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "gemeenschappelijk_vergeleken": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "afwijkend": [],
+            "exact": true
+          },
+          "selectie.redo": {
+            "pagina_aantal": 65,
+            "controle_opgebouwd": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "proef_opgebouwd": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "gemeenschappelijk_vergeleken": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "afwijkend": [],
+            "exact": true
+          },
+          "selectie.tweede_undo": {
+            "pagina_aantal": 65,
+            "controle_opgebouwd": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "proef_opgebouwd": [
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "gemeenschappelijk_vergeleken": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "afwijkend": [],
+            "exact": true
+          },
+          "alinea.toegevoegd": {
+            "pagina_aantal": 65,
+            "controle_opgebouwd": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "proef_opgebouwd": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "gemeenschappelijk_vergeleken": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "afwijkend": [],
+            "exact": true
+          },
+          "alinea.undo": {
+            "pagina_aantal": 65,
+            "controle_opgebouwd": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "proef_opgebouwd": [
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "gemeenschappelijk_vergeleken": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "afwijkend": [],
+            "exact": true
+          },
+          "alinea.redo": {
+            "pagina_aantal": 65,
+            "controle_opgebouwd": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "proef_opgebouwd": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "gemeenschappelijk_vergeleken": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "afwijkend": [],
+            "exact": true
+          },
+          "alinea.tweede_undo": {
+            "pagina_aantal": 65,
+            "controle_opgebouwd": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "proef_opgebouwd": [
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "gemeenschappelijk_vergeleken": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "afwijkend": [],
+            "exact": true
+          },
+          "opmaak.vet": {
+            "pagina_aantal": 65,
+            "controle_opgebouwd": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "proef_opgebouwd": [
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "gemeenschappelijk_vergeleken": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "afwijkend": [],
+            "exact": true
+          },
+          "opmaak.undo": {
+            "pagina_aantal": 65,
+            "controle_opgebouwd": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "proef_opgebouwd": [
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "gemeenschappelijk_vergeleken": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "afwijkend": [],
+            "exact": true
+          },
+          "opmaak.redo": {
+            "pagina_aantal": 65,
+            "controle_opgebouwd": [
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "proef_opgebouwd": [
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "gemeenschappelijk_vergeleken": [
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "afwijkend": [],
+            "exact": true
+          },
+          "opmaak.tweede_undo": {
+            "pagina_aantal": 65,
+            "controle_opgebouwd": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "proef_opgebouwd": [
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "gemeenschappelijk_vergeleken": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "afwijkend": [],
+            "exact": true
+          }
+        }
+      }
+    },
+    "snel": "Vier rondes62ASCII-tekens op2ms, bronexact Undo/Redo, fysieke selectie/vervangen/Save tijdens vastgehouden eigen antwoord, Niet opslaan/nieuw document/laat antwoord groen. Onafhankelijke ZIP/XML volledige body origineel+62tekens+ S!, alle128tabellen exact en styles/settings bytegelijk. Foutcollecties leeg, gemeten hooks allemaal hersteld zonder overgeslagen regels.",
+    "visueel": {
+      "bekeken": [
+        "pending/snel-getypt-bewaard.png",
+        "meting/vet.png"
+      ],
+      "waargenomen": [
+        "Opgeslagen slottekst bevat proefzin, EINDEPROEF. S! en status Ready.",
+        "Vet geselecteerde mnop zichtbaar; vetknop actief."
+      ],
+      "grens": "Twee opnamen; geen volledige glyph/pixel/65-pagina-/overlay-/toegankelijkheidsacceptatie. Vier-toetsenronde heeft afzonderlijk14exacte renderstanden."
+    }
+  },
+  "proeffouten": [
+    "Eerste verkenning: SyntaxError in nieuwe observer vóór uitvoering. Oorspronkelijke ongeldige tekst/log/beeld behouden. Daarna syntaxcontrole+VMcontrole groen en verse native meting. Geen productfout afgeleid.",
+    "Eerste analyse eiste antwoord op alle posts. Primaire clientbron bevestigt applyUpdate zonder request/ack. Analyse bewaart alle niet-geobserveerde antwoorden en vereist font/sync expliciet; oorspronkelijke analysepoging behouden."
+  ],
+  "historie": "Fontbundeling6november en native voorvluchtrij27november eerder afgewezen; geen nieuwe variant daarvan gemaakt. ReplicacacheB blijft na30novemberABBA niet gepromoveerd. Deze meting voegt echte bronversies plus native pending-conditie toe.",
+  "behoud": {
+    "desktopreferenties_exact": 79,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 79
+  },
+  "niet_gedaan": [
+    "Geen productbron/vendor/standaarddist/installer/geïnstalleerde koppeling veranderd; geen nieuwe binary, testsuite/TypeScript/frontend/native builds niet herhaald.",
+    "Geen journaalfeature/schema3, andere platforms/edities/installers/hosted/CI of nieuwe IME/Unicode/groteplak/langdurig typen-acceptatie. Geen volledige glyph/pixel/65-pagina-/overlay-/toegankelijkheidsacceptatie.",
+    "Vier snelle rondes hebben exact eindrendertekstbewijs uit bestaand harnas; alleen de gepaceerde ronde heeft14volledige tekst-/glyphrenderstandvergelijkingen. Normale frontend mist herstelmarker, geen herstelvrije-invoeracceptatie. Geen issue/migratiegebied gesloten; ernstige lag open."
+  ],
+  "volgende_concrete_stap": "Maak uitsluitend een geïsoleerde proef die host-fontpreflight bewust aan de werkelijk gemeten native hasPendingInput-conditie koppelt, met sessie/pass/versie/eigenaarbewaking en expliciet hervatten. Geen reeds toegelaten workerqueries verwijderen, geen fontset over versies hergebruiken, geen extra flush per toets. Eerst laten zien dat hervatten en actuele font/fallback/Unicode/opmaak/bronwissel/foutbewaking werken en langdurig typen tussentijds zichtbaar blijft; anders afwijzen. Oude voorvluchtrij niet blind herhalen. Daarna normale korte/rijke ABBA en bron/Undo/Save/beelden vóór promotie. Overige issues/Rust daarna, Database laatst.",
+  "archief": {
+    "bestand": "2026-11-30-writer-sync-bronroute.tar.gz",
+    "sha256": "8705e4bb3304b86a37f2636ff6e77b42417956da870a244ce69e14fedb6326ad",
+    "bestanden": 76,
+    "manifest_sha256": "b6fb6a4be166b98ab84a13fcafa4c4a2c1e94705d28119d219526915c36a3e58",
+    "alle_manifestbestanden_teruggelezen_en_exact": true
+  }
+}
