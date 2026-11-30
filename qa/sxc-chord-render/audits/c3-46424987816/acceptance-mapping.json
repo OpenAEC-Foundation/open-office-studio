@@ -1,0 +1,170 @@
+{
+  "issue": 380,
+  "disposition": "KEEP_OPEN",
+  "source": "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280",
+  "tree": "10d9689f84d53f30118a1a5f06a8dd086a5d9854",
+  "version": "2026.48.2",
+  "coordination": "Integration message confirming Windows boundedPASS and Linux/Mac380nativeNOT_RUN; root sole final disposition owner.",
+  "platforms": {
+    "browser": {
+      "status": "PASS_SCOPED",
+      "run": 46424987816,
+      "attempt": 1,
+      "job": 141869543148,
+      "auditCommit": "4b551fe7a2ad3a926f96dac51cc18c9aa97cd74a",
+      "auditSha256": "9d6a135cd51e0c1dd8c98e7de6c99d37d9612e6b9bcdfbe5d478e5a5c0bf5b3f"
+    },
+    "windows": {
+      "status": "BOUNDED_NATIVE_380_PASS_JOB_FAIL_LATER_27",
+      "run": 46426951641,
+      "attempt": 1,
+      "job": 141876252928,
+      "proofCommit": "444ff032534dab30295e785cbaf275ab1f49ba60",
+      "proofDirectory": "docs/tests/windows-c2-combination-20261130/attempt-46426951641/",
+      "outcomeSha256": "ac6b22cc616680b7988e9b80abf080027395a56e83b9de96c7bc525b2ad5d0e7",
+      "independentXmlSha256": "9071251ed7ed31b07bce756fc37b1b2163f0cadcd6dce243737e64cea6030e84",
+      "packageSignatureBoundary": "Unsigned native functional lane; not signed release acceptance.",
+      "laterFailure": "27 nativefilename discovery stops beforetyping; separate from completed380subset."
+    },
+    "linux": {
+      "status": "NOT_RUN",
+      "scopeBoundary": "Writer/Presentation wordmatrix is not Spreadsheet380."
+    },
+    "macos": {
+      "status": "NOT_RUN",
+      "scopeBoundary": "Package build success is not native380 execution."
+    }
+  },
+  "source25": {
+    "originalTestPoint": "b82cac177ac83573ba92fc2eb69028a2be796b04",
+    "passed": 25,
+    "failed": 0,
+    "skipped": 0,
+    "currentCanonicalBlobComparisons": [
+      {
+        "path": "src/rekenblad/TekenobjectLaag.tsx",
+        "sha256": "26f42a37fe8f50486e5910a0ec83557f12e53dc0ebfe6f162dfe2637caa7a714",
+        "sameAsTestedB82": true
+      },
+      {
+        "path": "src/rekenblad/chordGeometrie.ts",
+        "sha256": "4fc7836da7dd68054b8ab251ede051f13f5c69ead75565501e51d8dbdd718c12",
+        "sameAsTestedB82": true
+      },
+      {
+        "path": "src/rekenblad/tekenobjectCanvas.ts",
+        "sha256": "44a3d4d506d464dc5cd017be41e694b0d793f38f19efb70ad987361e7cc9f08f",
+        "sameAsTestedB82": true
+      },
+      {
+        "path": "src/rekenblad/tekenobjecten.ts",
+        "sha256": "dd4c882e60761341d1267b6bb191a5a38a035a3bd5d3e62722a4dd0de2f2d65f",
+        "sameAsTestedB82": true
+      },
+      {
+        "path": "src/rekenblad/chordGeometrie.test.ts",
+        "sha256": "28dbe75cdcb5a7ed205682e7ebe7e6592b101df440af4e911d5d678c601ec2f2",
+        "sameAsTestedB82": true
+      },
+      {
+        "path": "src/rekenblad/objectGeometrie.test.ts",
+        "sha256": "b4a39e9f6317f3f7980a337051d3f01c7aba2f903cd335c13843446228419921",
+        "sameAsTestedB82": true
+      },
+      {
+        "path": "src/rekenblad/tekenobject-groepen.test.ts",
+        "sha256": "aa411d7a5521a398df7356f1bcead51c83ab2bf65facb3de7eb88eec223b7a0b",
+        "sameAsTestedB82": true
+      },
+      {
+        "path": "src/rekenblad/tekenobjecten.test.ts",
+        "sha256": "4d319da2eca412258304bb5b33cec90785c4990c1721d5b5b00575a07e072954",
+        "sameAsTestedB82": true
+      },
+      {
+        "path": "qa/sxc-chord-render/fixtures/calcshapes.sxc",
+        "sha256": "9a367d8e849001453b7d5684401f769abd63a621165ea3878da9d64b6fe2de2d",
+        "sameAsTestedB82": true
+      },
+      {
+        "path": "qa/sxc-chord-render/fixtures/calcshapes-converted.xlsx",
+        "sha256": "7b3410fa3b5cb0897bf6a4caf61390e65199aa5e9f5c1f95f3025c49932c1196",
+        "sameAsTestedB82": true
+      },
+      {
+        "path": "qa/sxc-chord-render/fixtures/ray-oracle-before-fix.json",
+        "sha256": "59d3a12b356c46fa2a1c608446a06409adf13a9d1a5844bf11b90b5e8948b5f8",
+        "sameAsTestedB82": true
+      }
+    ],
+    "reexecuted": false
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "criterion": "Render chord arc and closing edge from angular adjustments in worksheet SVG and existing print canvas.",
+      "status": "COVERED_BY_SOURCE_BROWSER_PRINT_AND_WINDOWS",
+      "evidence": [
+        "C3 optimized browser original/reopened angular-ray SVG; nativeWindows SVG/rays/fill/closure before and after normal reopen.",
+        "C3 isolated exact-production-source print canvas, four decoded originals/156880 non-boundary samples/zero mismatches."
+      ],
+      "boundary": "Print component evidence; no native print dialog/full PDF claim."
+    },
+    {
+      "id": "AC2",
+      "criterion": "Keep original preset, adjustments, styling, rotation/flips, anchors, grouping and unknown OOXML; no flattening.",
+      "status": "COVERED_WITH_STATED_SOURCE_AND_FILE_LAYERS",
+      "evidence": [
+        "Existing25 source/engine checks include explicit rotation/flips/style/anchors/groups/unsupported-formula preservation;11 current product/test/fixture blobs match testedB82.",
+        "C3browser three actual XLSX outputs and independentWindows XML review preserve7 object parts/styles, full cell map outside deliberate H1/I1 edits."
+      ],
+      "boundary": "Native fixture has its original geometry; broader transform/group variants are source/engine cases, not new native variants."
+    },
+    {
+      "id": "AC3",
+      "criterion": "Test major/minor, zero-wrap, equal/full-turn and invalid/degenerate inputs with independent ellipse/ray expectations.",
+      "status": "COVERED_BY_EXPLICIT_SOURCE_AND_C3_PIXEL_LAYERS",
+      "evidence": [
+        "Existing25-pass source record covers source/default-wide/quarter/wrap-half/equal-full-turn, invalid dimensions/NaN/Infinity/ambiguous formulas.",
+        "C3actual pixels cover source-major/minor-flip/major-rotated/full-turn against independent Python conic/half-plane oracle."
+      ],
+      "boundary": "Source25 evidence retains originalB82 testpoint; canonical equality is recorded, not a claim that25were freshly run for this mapping."
+    },
+    {
+      "id": "AC4",
+      "criterion": "Real converted source: visible curve, normal edit/UndoRedo/save/fresh reopen and independently unchanged object XML.",
+      "status": "COVERED_FOR_BROWSER_AND_WINDOWS_NATIVE",
+      "evidence": [
+        "C3browser real fixed converted XLSX upload, focus/save preflight, H1/I1/UndoRedo, three downloads, closed-context fresh reopen and independentXML.",
+        "C3Windows real installed app, native XLSXpreflight, fresh chordcopy, normal edit/UndoRedo/save/fullquit/newPIDreopen; independently parsed cell/type/formula/style map and original object parts."
+      ],
+      "boundary": "Modern converted XLSX; no new SXC conversion or full-format appearance claim. MissingLinux/Mac native route is retained underAC5."
+    },
+    {
+      "id": "AC5",
+      "criterion": "Record browser and Windows/Linux/macOS results at one corrected code point and explicitly retain missing native package checks.",
+      "status": "OPEN_LINUX_AND_MACOS_NATIVE_NOT_RUN",
+      "evidence": [
+        "Browser and Windows bounded #380 PASS both bind C39a9bdbab5692ea444030a2e8e5ba7a9be7e58280.",
+        "Linux owner ran Writer/Presentation wordmatrix only; no Spreadsheet380 native execution.",
+        "Mac package build success is not380 native execution; native380 NOT_RUN."
+      ],
+      "boundary": "Issue remains OPEN. Root owns remaining platform gates and final close disposition; no new jobs/claims allocated by this mapping."
+    }
+  ],
+  "remaining": [
+    "Linuxnative380 qualified package/UI/editUndoRedo/save/fullquit/newPIDreopen and independentobjectXML evidence.",
+    "macOSnative380 qualified package/UI/editUndoRedo/save/fullquit/newPIDreopen and independentobjectXML evidence.",
+    "Root reviews those actual receipts/limits and decides closure."
+  ],
+  "excluded": [
+    "27 filename-discovery driver boundary is owned separately, not an extra380criterion.",
+    "LinuxPresentation PPTXsave issue is outside380scope.",
+    "C2audit/history not promoted toC3; no full local optimized-output rehash claim."
+  ],
+  "actions": {
+    "issueChanged": false,
+    "buildOrGuiOrCiStarted": false,
+    "downloaded": false
+  }
+}
