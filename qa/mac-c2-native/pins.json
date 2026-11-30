@@ -2,24 +2,25 @@
   "appCommit": "fe4796f778524115e3769fcb88059b0588684d52",
   "appTree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
   "version": "2026.48.2",
-  "packageReady": false,
+  "packageReady": true,
   "package": {
     "runId": 46400351205,
     "attempt": 1,
     "jobId": 141784912246,
-    "event": null,
-    "branch": null,
-    "artifactId": null,
-    "zipBytes": null,
-    "zipSha256": null,
-    "dmgMember": null,
-    "dmgBytes": null,
+    "event": "workflow_dispatch",
+    "branch": "codex/integratie-20261130-c2",
+    "artifactId": 15371702613,
+    "zipBytes": 374318546,
+    "zipSha256": "55ad10c32dac6c076ef5e9d06187ef44e52e2362770ce1c0986488d9e04fa8f1",
+    "dmgMember": "dmg/Open Office Studio_2026.48.2_aarch64.dmg",
+    "dmgBytes": 374319830,
     "dmgSha256": null,
-    "reportArtifactId": null,
-    "reportZipBytes": null,
-    "reportZipSha256": null,
-    "infoPlistSha256": null,
-    "expectedDeveloperIDTeam": null
+    "reportArtifactId": 15371128107,
+    "reportZipBytes": 820,
+    "reportZipSha256": "f4b4e7da77768a5a95735950646a271d820d287e2fc258849663a0b1710edb14",
+    "infoPlistSha256": "8b20e08322ebd50cd095cbf7784ce0b0148afe79c6410efdf2053c05359f2e13",
+    "expectedDeveloperIDTeam": null,
+    "dmgCRC32": 1061517404
   },
   "fixtures": [
     {
@@ -66,5 +67,14 @@
     "380": "Plan only: modern XLSX chordvisible/no placeholder, realI1=40+2/H1marker, objectparts unchanged/save/newPID. Needs spreadsheet-cell/shape targets.",
     "401": "Plan only: exact originalb738 fixture, bodyGoTo aftertable+cellGoTo insertionoffsets/UndoRedo/save/newPID. Needs exact bookmark/navigation targets."
   },
-  "scope": "No full C2 native acceptance until root allocates and verifies open cases. No app build in this consumer."
+  "scope": "No full C2 native acceptance until root allocates and verifies open cases. No app build in this consumer.",
+  "metadataQualification": {
+    "source": "Integration coordinator actual C2 Mac metadata plus one read-only original run API for actual event/ref; tiny existing report ZIP independently hashchecked locally",
+    "runStatusWhenQualified": "in_progress other OS; own Mac job SUCCESS, no other OS dependency",
+    "sourceDirectoryManifestSha256": "a53f136f6eda139c7aff9efd059d27f8aa8e27c07ffe2b3b5dfcaad8c42f3b58",
+    "officeArchiveDownloadedLocally": false,
+    "dmgOrMachOHashClaim": false,
+    "actualSignatureType": null,
+    "meaningOfPackageReady": "Frozen producer metadata only. Whole ZIP/exact DMG/actual MachO/Info/type/normal launch still mandatory on allocated host before input."
+  }
 }

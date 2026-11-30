@@ -25,7 +25,7 @@ def obtain(own,proof,commands,until):
     with zipfile.ZipFile(parent) as z:
         members=directory(z);write_json(proof/'actual-office-members.json',members)
         dmgs=[r for r in z.infolist() if r.filename.lower().endswith('.dmg')]
-        require(len(dmgs)==1 and dmgs[0].filename==p['dmgMember'] and dmgs[0].file_size==p['dmgBytes'],'Wrong unique C2 DMG member')
+        require(len(dmgs)==1 and dmgs[0].filename==p['dmgMember'] and dmgs[0].file_size==p['dmgBytes'] and dmgs[0].CRC==p['dmgCRC32'],'Wrong unique C2 DMG member')
         count=0
         with z.open(dmgs[0]) as src,dmg.open('xb') as target:
             for block in iter(lambda:src.read(1024*1024),b''):
@@ -59,21 +59,28 @@ def inventory(app):
         elif f.is_file():rows.append({'path':name,'bytes':f.stat().st_size,'sha256':digest(f)})
     return {'sha256':sha(json.dumps(rows,sort_keys=True,separators=(',',':')).encode()),'files':rows}
 
+def signature_kind(verify_code,display_code,verification,detail):
+    require(type(verify_code) is int and verify_code>=0 and type(display_code) is int and display_code>=0,'Signing tool timeout/crash is not an unsigned classification')
+    if verify_code==display_code==0 and 'Signature=adhoc' in detail:return 'ad-hoc'
+    if verify_code==display_code==0 and 'Authority=Developer ID Application:' in detail:return 'developer-id'
+    unsigned='code object is not signed at all'
+    if verify_code==display_code==1 and unsigned in verification and unsigned in detail:return 'unsigned'
+    raise ValueError('Inconsistent/unknown actual signature; no launch or bypass')
+
 def qualify(app,commands):
     app=Path(app).resolve();info=app/'Contents/Info.plist';value=plistlib.loads(info.read_bytes())
     require(value.get('CFBundleIdentifier')=='org.openaec.office-studio' and value.get('CFBundleShortVersionString')=='2026.48.2' and value.get('CFBundleExecutable')=='open-office-studio','Wrong C2 app identity')
     require(digest(info)==pins()['package']['infoPlistSha256'],'Bundle differs from original producer report')
     exe=under(app/'Contents/MacOS/open-office-studio',app)
+    _,arch,_=commands.run(['lipo','-archs',exe]);require(arch.decode().strip().split()==['arm64'],'Actual C2 executable is not native ARM64; no Rosetta install/fallback')
     verify,_,err=commands.run(['codesign','--verify','--deep','--strict','--verbose=2',app],check=False)
     display,out,detail=commands.run(['codesign','--display','--verbose=4',app],check=False)
     text=(out+detail).decode(errors='replace');verification=err.decode(errors='replace')
-    if verify['exitCode']==0 and display['exitCode']==0 and 'Signature=adhoc' in text:kind='ad-hoc'
-    elif verify['exitCode']==0 and display['exitCode']==0 and 'Authority=Developer ID Application:' in text:kind='developer-id'
-    elif verify['exitCode']!=0 and display['exitCode']!=0 and 'code object is not signed at all' in verification+text:kind='unsigned'
-    else:raise ValueError('Inconsistent/unknown actual signature; no launch or bypass')
+    kind=signature_kind(verify['exitCode'],display['exitCode'],verification,text)
     gate,go,ge=commands.run(['spctl','--assess','--type','execute','--verbose=4',app],check=False)
     staple,so,se=commands.run(['xcrun','stapler','validate',app],check=False)
     ent,eo,ee=commands.run(['codesign','--display','--entitlements','-',app],check=False)
+    require(all(type(r['exitCode']) is int and r['exitCode']>=0 for r in [gate,staple,ent]),'Incomplete native signature/assessment command; no input')
     parsed=plistlib.loads(eo) if eo.strip() else None
     if kind=='developer-id':
         team=pins()['package'].get('expectedDeveloperIDTeam')

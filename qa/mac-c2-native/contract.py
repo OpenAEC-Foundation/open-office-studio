@@ -55,7 +55,7 @@ def validate_request(a, env, root, now=None, verify_git=True):
     require(env.get('GITHUB_ACTOR')=='jungle-diff' and env.get('GITHUB_EVENT_NAME')=='workflow_dispatch' and env.get('GITHUB_RUN_ATTEMPT')=='1','Sole integration dispatcher, explicit attempt1 only')
     require(env.get('GITHUB_REF')=='refs/heads/'+BRANCH and env.get('GITHUB_WORKFLOW_REF')==REPO+'/'+WORKFLOW+'@refs/heads/'+BRANCH,'Frozen workflow ref required')
     require(a.get('producerCommit')==env.get('GITHUB_SHA') and re.fullmatch('[a-f0-9]{40}',a.get('producerCommit','')),'Consumer source differs')
-    require(env.get('GITHUB_WORKFLOW_SHA',a['producerCommit'])==a['producerCommit'],'Workflow definition source differs')
+    require(env.get('GITHUB_WORKFLOW_SHA')==a['producerCommit'],'Workflow definition source differs')
     manifest=(HERE/'files.json').read_bytes()
     require(sha(manifest)==a.get('filesManifestSha256'),'Wrong consumer file manifest')
     for name,h in json.loads(manifest).items():

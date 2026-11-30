@@ -9,8 +9,10 @@ P='{http://schemas.openxmlformats.org/presentationml/2006/main}'
 
 def read(raw,kind):
     require(0<len(raw)<=2*1024*1024,'Bounded own synthetic output required')
+    require(kind in ('writer','presentation'),'Unsupported oracle')
     member='word/document.xml' if kind=='writer' else 'ppt/slides/slide1.xml'
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        names=z.namelist();require(len(names)==len(set(names)) and names.count(member)==1,'Duplicate/ambiguous OOXML parts')
         info=z.getinfo(member);require(info.file_size<=2*1024*1024,'XML output exceeds own case scope')
         xml=z.read(member);root=ET.fromstring(xml)
     if kind=='writer':text=''.join(n.text or '' for n in root.iter(W+'t'));others=[]
