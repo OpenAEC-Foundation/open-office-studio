@@ -10,6 +10,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {installScript as feedbackInstall,inspectScript as feedbackInspect,officialOrigin} from './feedback-guard.mjs';
 import {withUtf8Clipboard,toolIdentity} from './clipboard.mjs';
 import {targetGuard} from './clipboard-contract.mjs';
+import {optionalScreenshot} from './diagnostics.mjs';
 import {SavedXmlMismatch,persistedMismatch,isolatedAfterClose} from './isolation.mjs';
 import {names as referenceNames,qualify,seal,expectedFromSeal} from './references.mjs';
 const here=dirname(fileURLToPath(import.meta.url)), sha=b=>createHash('sha256').update(b).digest('hex');
@@ -40,6 +41,7 @@ const receipts=join(out,'launch-receipts');await mkdir(receipts);
 const profile=join(out,'profile'),env={...process.env,OOS_LAUNCH_RECEIPTS:receipts,XDG_CONFIG_HOME:join(profile,'config'),XDG_DATA_HOME:join(profile,'data'),GDK_BACKEND:'x11',LIBGL_ALWAYS_SOFTWARE:'1',WEBKIT_DISABLE_DMABUF_RENDERER:'1'};
 assert.equal(env.OPENAEC_CONVERSIE_PROGRAMMA,undefined);assert.equal(env.OPENAEC_CONVERSIE_PROFIEL,undefined);
 const report={status:'running',application:config.application,harness:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),contract,steps:[],cases:[],lifecycle:[],cleanup:{},limits:['Suite DEB only; Xvfb/software graphics; no standalone/AppImage/otherOS/browser pass','#397 UI invalid/cancel only; never feedback POST or successful transport claim']};
+report.visualEvidence={routineScreenshots:false,status:'not-collected',functionalAcceptance:false,visualAcceptance:false,reason:'Optional pixels only on failure inside original separate diagnostic reserve; actual UI state/input/XML/lifecycle gates remain mandatory'};
 let clipboardPrecheck;
 let session,driver,port,driverLog='',currentKind,currentFile,primaryError,referenceSeal,lastClosedPid,firstFunctionalError,currentBaseline;
 const jobStart=Number(process.env.OOS_JOB_START_EPOCH)*1000;assert(Number.isFinite(jobStart));
@@ -67,7 +69,6 @@ async function keys(actions){await request('POST',`/session/${session}/actions`,
 async function press(key,modifier){await keys([...(modifier?[down(modifier)]:[]),down(key),up(key),...(modifier?[up(modifier)]:[])]);}
 async function type(text){await keys([...text].flatMap(k=>[down(k),up(k)]));}
 const K={CTRL:'\uE009',SHIFT:'\uE008',HOME:'\uE011',END:'\uE010',LEFT:'\uE012',BACK:'\uE003',ESC:'\uE00C'};
-async function screenshot(name){const data=await request('GET',`/session/${session}/screenshot`);await writeFile(join(out,name+'.png'),Buffer.from(data,'base64'));}
 async function probe(label){const value=await evaluate(`const e=document.activeElement;return {documentHasFocus:document.hasFocus(),active:e?{tag:e.tagName,role:e.getAttribute('role'),testid:e.getAttribute('data-testid'),connected:e.isConnected,readOnly:!!e.readOnly,contentEditable:e.isContentEditable}:null,start:e?.selectionStart??null,end:e?.selectionEnd??null,selection:String(getSelection()),keys:window.__candidateKeyTrace||[]}`);record({label,focus:value});await writeFile(join(out,'progress.json'),JSON.stringify(report,null,2));return value;}
 async function focus(kind){
  if(kind==='writer'){
@@ -105,7 +106,7 @@ async function launch(kind,file){
  currentReceipt=await wait(async()=>{for(const n of await readdir(receipts)){if(!n.endsWith('.json'))continue;const path=join(receipts,n);const value=JSON.parse(await readFile(path));if(value.pid===pid&&value.state==='running')return path;}},'Actual owned launcher PID receipt');
  record({launcherReceipt:JSON.parse(await readFile(currentReceipt)),launcherSha256:sha(await readFile(join(here,'launcher.py')))});
  report.lifecycle.push({event:'launch',pid,file,kind,actualExecutable:await realpath(`/proc/${pid}/exe`),ownProfile:env.XDG_CONFIG_HOME});
- await screenshot(`${kind}-${report.lifecycle.length}-loaded`);await focus(kind);return pid;
+ await focus(kind);return pid;
 }
 async function closeNormally(){
  const ids=await pids();assert.equal(ids.length,1);
@@ -140,7 +141,7 @@ async function save(name,expected){
  const oracle=JSON.parse(execFileSync('python3',['-B',join(here,'files.py'),'inspect',copy,'--report',copy+'.json','--xml-out',copy+'.xml',...(currentKind==='presentation'?['--baseline',currentBaseline]:[])],{encoding:'utf8'}));
  oracle.expected=expected;oracle.passed=oracle.text===expected;
  const evidence={name,expected,actual:oracle,persistedChange,terminal,savedPath:copy,actualXmlPath:copy+'.xml',beforeSha256:sha(beforeBytes),beforeMtimeNs:String(beforeStat.mtimeNs),afterMtimeNs:String(afterStat.mtimeNs)};
- record({checkpoint:name,oracle,persistence:evidence});await writeFile(copy+'.comparison.json',JSON.stringify(evidence,null,2));await screenshot(name);
+ record({checkpoint:name,oracle,persistence:evidence});await writeFile(copy+'.comparison.json',JSON.stringify(evidence,null,2));
  if(!oracle.passed)throw persistedMismatch(evidence);
  return copy;
 }
@@ -176,16 +177,14 @@ async function feedbackControls(referenceCases,matrix){
   for(const key of test.keys){if(key==='SHIFT_LEFT')await press(K.LEFT,K.SHIFT);else await press(K[key]);}
   const beforeTrace=await probe('feedback-linux-'+test.name+'-before');
   const before=await fieldSnapshot();record({referenceInputBeforeDelete:{name:test.name,sourceText:test.text,actual:before}});assert.equal(before.value,test.text,'Native control initial UTF8 source string');
-  await screenshot('reference-'+test.name+'-before');
   await press(K.BACK,K.CTRL);
   const after=await fieldSnapshot(),afterTrace=await probe('feedback-linux-'+test.name+'-after');
   const events=afterTrace.keys.slice(beforeTrace.keys.length);
   const qualified=qualify(test,before,after,events);rows.push(qualified);
   record({linuxNativeReference:qualified,historicalWindowsExpected:test.expected,notAnEngineValue:true});
-  await screenshot('reference-'+test.name+'-after');
 
  }
- await screenshot('feedback-invalid-disabled');await press(K.ESC);await wait(()=>evaluate('return !document.querySelector(".office-feedback-form")'),'Escape closes feedback');
+ await press(K.ESC);await wait(()=>evaluate('return !document.querySelector(".office-feedback-form")'),'Escape closes feedback');
  await click('.office-feedbackknop');await wait(()=>evaluate('return !!document.querySelector(".office-feedback-form")'),'Feedback reopen');
  // First footer button is the actual Cancel in the unsent form; never Send.
  await click('.office-feedback .oa-modal-voet button[type=button]');await wait(()=>evaluate('return !document.querySelector(".office-feedback-form")'),'Cancel closes feedback');
@@ -243,7 +242,10 @@ try{
 }catch(e){
  primaryError=e;report.status='failed';report.error=String(e.stack||e);
  cleanupMode=true;failureObservationDeadline=Math.min(cleanupDeadline,Date.now()+3000);
- if(session&&Date.now()<failureObservationDeadline){report.failureFocus=await probe('failure-before-cleanup').catch(()=>null);await screenshot('failure').catch(()=>{});}
+ if(session&&Date.now()<failureObservationDeadline){
+  report.failureFocus=await probe('failure-before-cleanup').catch(error=>({unavailable:String(error)}));
+  report.failureScreenshot=await optionalScreenshot({url:`http://127.0.0.1:${port}/session/${session}/screenshot`,deadline:failureObservationDeadline,store:bytes=>writeFile(join(out,'failure.png'),bytes)});
+ }
  failureObservationDeadline=undefined;
 }
 finally{

@@ -200,3 +200,49 @@ controller test uses no actual clipboard/X display/app/GUI/capture. No local too
 install or C2 native rerun occurred. Real CLI/tool/Xvfb and CtrlV compatibility
 remain NOTRUN until a NEW root allocation after this code review. #27/#380/#401
 remain separate OPEN/NOTRUN; the original C1 and C2 failures remain unchanged.
+
+## Consumed clipboard allocation and disabled diagnostic correction
+
+Run46409696814/job141817087644/a1 (QA c7d0ece9, immutable clipboard code59f97324)
+remains FAILURE. Whole original proof15373314353/2899824B/SHA
+1e1cc6760c3451c920f7692dbddb3cdafc24c08f89a9f7776f5d99ba7a780d44,
+expiry2027-02-28T11:28:45Z, metadata and failed log are preserved byte-for-byte in
+evidence/46409696814. Inventory checks also verified staged Git bytes. Allocation
+is consumed, approved=false/ready=false; no automatic retry is permitted.
+
+Same-host CLI UTF8 and all actual reference CtrlV setups passed, including full
+family-emoji bytes. Eight before/after references qualified: word, spaces,
+punctuation (EMPTY), Dutch, combining, emoji (EMPTY), middle and start. Ninth
+selection BEFORE was exact source text with active textarea/caret12..14, required
+title empty and Send disabled. W3C screenshot BEFORE its CtrlBackspace timed out
+after30s. A subsequent read-only focus request answered with the same selection.
+No ninth deletion, reference seal or product word-delete case ran. No Presentation,
+full #397 cancel/afterguard, normal quit/newPID or whole issue pass is inferred.
+Writer actual focus/type/CtrlS and independent XML `Een mooi woord!` are a retained
+subset. Actual PNGs reviewed: Writer saved exclamation, unchanged start reference,
+and emoji-before showing an unsupported glyph box; no emoji render/font pass.
+Forced own app4630 exit-15, driver/profile cleanup and package removal are cleanup
+only. No residual owned profile processes, inside original reserve, no local GUI.
+
+Root requested one small QA-only correction: routine screenshot calls are removed
+from launch/save/reference/engine paths. Actual focus/value/caret/selection/events,
+source and fixture/PID bindings, exact XML, saved-state evidence, reference sealing,
+normal wait0 close and fresh PID gates are unchanged. No expected text, input route,
+product bytes, package binding, general request timeout or lifecycle criterion was
+changed. Missing screenshots do not manufacture a visual or functional pass.
+
+Only a failure may request additional pixels, after preserving the original error
+and read-only focus evidence, inside the SAME original3s failure-observation reserve.
+diagnostics.mjs permits one own loopback session request capped at750ms, additionally
+bounded by the remaining original reserve. No extra driver/session/capture backend
+is started. Failure/timeout/invalid response/storage error/exhausted reserve is
+explicit `unavailable`; even available pixels have functionalAcceptance=false and
+visualAcceptance=false. Cleanup deadline is not extended. Successful core results
+still require actual completed mandatory cases and lifecycle/XML evidence; prior
+or unreached failures cannot be greened by absent/available diagnostic pixels.
+
+review-diagnostics.mjs tests no-budget/no-fetch, non-owned URL refusal, actual
+loopback hanging-request abort25ms, endpoint/invalid pixels/storage errors, expired
+original reserve, no routine screenshot calls and unchanged mandatory gate sites.
+This is a disabled review delta: no new CI run, host, download, app or capture.
+New execution needs root code review and one NEW allocation. #27/#380/#401 NOTRUN.
