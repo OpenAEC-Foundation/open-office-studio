@@ -27,7 +27,7 @@ The browser blocks service workers and outside-origin/non-GET network requests. 
 
 ## Preparation validation and limits
 
-22 local Node contract tests pass (no skips): closed-entrypoint denial, request/schema/pin/expiry/network/platform-negative cases, path containment, synthetic file-inventory mutation, and an owned temporary symlink/junction rejection. These tests never invoke the producer verifier on a real application root, start HTTP/browser, build an app or consume a product package. Syntax checks pass for the three executable helpers. This is not an executed optimized-product/browser PASS.
+23 local Node contract tests pass (no skips): closed-entrypoint denial, request/schema/pin/expiry/network/platform-negative cases, path containment, synthetic file-inventory mutation, owned temporary symlink/junction rejection, and output-ancestor link rejection with absent-.local acceptance. These tests never invoke the producer verifier on a real application root, start HTTP/browser, build an app or consume a product package. Syntax checks pass for the three executable helpers. This is not an executed optimized-product/browser PASS.
 
 The final producer-envelope compatibility, actual C2 pins and approved runtime request remain mandatory review/allocation gates. The driver and cleanup paths still need their first real approved browser execution. Windows/Linux/macOS native operation is outside this consumer and remains separate integration evidence.
 
