@@ -1,0 +1,155 @@
+{
+  "scope": "New local Windows source/engine checks; not native app acceptance",
+  "testedProductCommit": "b82cac177ac83573ba92fc2eb69028a2be796b04",
+  "testedProductTree": "26a0f945a0ea1eb2de513b2ef6b369ae2aef053e",
+  "executionBinding": "Tests and nonincremental TSC ran on the working tree subsequently committed unchanged as this point. All16 selected Git blobs equal the original handoff; no product source changed after execution.",
+  "command": "pnpm exec vitest run src/rekenblad/chordGeometrie.test.ts src/rekenblad/tekenobjecten.test.ts src/rekenblad/tekenobject-groepen.test.ts src/rekenblad/objectGeometrie.test.ts --reporter=json --outputFile=.local/chord380-tests.json",
+  "actualRawReportSha256": "7b22f89f6af3670b4016367ab625c8dd95e7587729dfc7aa2c4f70ff3d5e2c09",
+  "rawReportLocation": ".local/chord380-tests.json (ignored; original absolute local paths not copied into tracked proof)",
+  "success": true,
+  "passed": 25,
+  "total": 25,
+  "failed": 0,
+  "skipped": 0,
+  "files": [
+    {
+      "path": "src/rekenblad/chordGeometrie.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "title": "existing DrawingML chord rendering (#380) reads the genuine SXC converter output without inventing or rewriting its shape",
+          "status": "passed"
+        },
+        {
+          "title": "existing DrawingML chord rendering (#380) matches independent conic/ray endpoints: source-chord",
+          "status": "passed"
+        },
+        {
+          "title": "existing DrawingML chord rendering (#380) matches independent conic/ray endpoints: default-wide",
+          "status": "passed"
+        },
+        {
+          "title": "existing DrawingML chord rendering (#380) matches independent conic/ray endpoints: quarter",
+          "status": "passed"
+        },
+        {
+          "title": "existing DrawingML chord rendering (#380) matches independent conic/ray endpoints: wrap-half",
+          "status": "passed"
+        },
+        {
+          "title": "existing DrawingML chord rendering (#380) matches independent conic/ray endpoints: equal-full-turn",
+          "status": "passed"
+        },
+        {
+          "title": "existing DrawingML chord rendering (#380) keeps defaults, pins literal adjustments and rejects unsupported/ambiguous formulas",
+          "status": "passed"
+        },
+        {
+          "title": "existing DrawingML chord rendering (#380) keeps a valid but unsupported adjustment formula explicit as a preserved placeholder",
+          "status": "passed"
+        },
+        {
+          "title": "existing DrawingML chord rendering (#380) retains rotation/flips/style/anchors and original object XML through cell save and fresh reopen",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "path": "src/rekenblad/objectGeometrie.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "title": "drawing geometry and print bounds does not add an empty row or column when an object ends on a cell edge",
+          "status": "passed"
+        },
+        {
+          "title": "drawing geometry and print bounds takes current end-cell positions and offsets from two-cell anchors",
+          "status": "passed"
+        },
+        {
+          "title": "drawing geometry and print bounds includes rotated bounds while clipping negative sheet coordinates",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "path": "src/rekenblad/tekenobject-groepen.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "title": "worksheet DrawingML groups reads nested local coordinate systems and keeps unsupported children explicit",
+          "status": "passed"
+        },
+        {
+          "title": "worksheet DrawingML groups moves/resizes the group frame without rewriting descendants, relationships or unknown data",
+          "status": "passed"
+        },
+        {
+          "title": "worksheet DrawingML groups tracks only the outer anchor through native structural edits and save/reopen",
+          "status": "passed"
+        },
+        {
+          "title": "worksheet DrawingML groups maps child space and mirrored space consistently and includes rotated protrusions",
+          "status": "passed"
+        },
+        {
+          "title": "worksheet DrawingML groups keeps leaf rotations orthogonal under non-uniform group scaling and nested flips",
+          "status": "passed"
+        },
+        {
+          "title": "worksheet DrawingML groups preserves a zero-extent group as an explicit placeholder",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "path": "src/rekenblad/tekenobjecten.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "title": "tekenobjecten in werkbladen (#75) bewaart niet-ondersteunde geometrie als herkenbaar object bij verplaatsen",
+          "status": "passed"
+        },
+        {
+          "title": "tekenobjecten in werkbladen (#75) maakt een afbeelding en tekstvak, verplaatst/schaalt één object en behoudt andere onderdelen",
+          "status": "passed"
+        },
+        {
+          "title": "tekenobjecten in werkbladen (#75) bewaart afbeelding, tekst, formaat en anker door de echte opslagkern",
+          "status": "passed"
+        },
+        {
+          "title": "tekenobjecten in werkbladen (#75) laat celankers met ingevoegde rijen en Undo meeschuiven",
+          "status": "passed"
+        },
+        {
+          "title": "tekenobjecten in werkbladen (#75) weigert ongeldige afmetingen, media en beveiligde tekenobjecten",
+          "status": "passed"
+        },
+        {
+          "title": "tekenobjecten in werkbladen (#75) leest een lege tekening en bewerkt gedeelde tekeningen uitsluitend op het gekozen blad",
+          "status": "passed"
+        },
+        {
+          "title": "tekenobjecten in werkbladen (#75) bewaart uitsnede, spiegeling, rotatie en tekststijl bij positie- en tekstwijzigingen",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "typecheck": {
+    "command": "pnpm exec tsc --noEmit --incremental false",
+    "exitCode": 0,
+    "output": "empty",
+    "appBuild": false
+  },
+  "environment": {
+    "platform": "Windows",
+    "node": "24.22.3",
+    "pnpm": "11.25.0",
+    "vitest": "3.2.7",
+    "typescript": "5.9.3",
+    "xlsxSdk": "0.5.1",
+    "dependencySetup": "pnpm install --offline --frozen-lockfile --ignore-scripts;298 reused,0downloaded; own node_modules only"
+  }
+}
