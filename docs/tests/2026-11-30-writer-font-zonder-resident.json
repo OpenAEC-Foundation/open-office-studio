@@ -1,0 +1,283 @@
+{
+  "datum": "2026-11-30",
+  "basis_commit": "434f5fc54c43680db6acd86a8c296eded8c200c3",
+  "onderwerp": "Tijdelijke fontlowering behoudt semantiek maar verplaatst kosten naar volgende bloklezing; geen productpromotie",
+  "primaire_afhankelijkheden": {
+    "bronpinnen_v1": {
+      "crates/docx-edit/src/engine.rs": "36174cee28ec087ee384f7ca00f65a5a95708e7e6e29e8acb9006abaeac32c68",
+      "crates/docx-edit/src/bridge/mod.rs": "dea506242617219f3921ac92e806b183ec11560dbc3caf191e3c0c8410727128",
+      "crates/docx-edit/src/bridge/preview.rs": "a2884b079da98d7bd2b41c8f035121558f7a61058c861e91b5896cd8fd4eed10",
+      "crates/docx-layout/src/measure_blocks.rs": "36f258cd06568781291cfde5ddbef52dd8f3117a6ebb46045d1cb4ae60e37695"
+    },
+    "keten": [
+      "RegionLayoutInput: measurement/defaultfamily, sectionheaderfooterrefs, notes/labels/separators, revisionPreview.",
+      "Gedeelde bridge: Yrs-diff, bronmetadata, stijl/theme/nummering, commentaar/revisies, tekst/tab/field/embed, recursieve celstories, media/groupPicture, SEQ-velden, positiekaarten en lokale/previewregistratie.",
+      "FontRequirementCollector: recursie door tabellen/tekstvakken/vormen; paragraph-wide Han/Kana/Hangul/Arabisch/Hebreeuws; bereikte fontslots, complexscript-vet/cursief, impliciete/defaultfamilies en volgorde.",
+      "Previewcollector heeft extra verborgen/onthulbare blokken, samengevoegde segmentscripts en markerstijlvarianten; blijft op oorspronkelijke resident-route."
+    ],
+    "hypothese": "Gebruik dezelfde volledige bridge tijdelijk wanneer resident-story verouderd/afwezig is en er geen preview/pendingupdate is. Geen nieuwe parser of cache over epochs. Dit elimineert nog niet de tijdelijke volledige bodyblokken; het scheidt alleen resident-/preview-/seedboekhouding van fontverzameling.",
+    "v2": "Actuele resident-story direct hergebruiken; uitsluitend koude/verouderde normale story krijgt tijdelijke blokken. Bron buiten lopende builds voorbereid; pas na beide v1-bouwprocessen vervangen."
+  },
+  "bron": {
+    "bestanden": 4418,
+    "alleen_gewijzigd": [
+      "crates/docx-edit/src/engine.rs"
+    ],
+    "voor_sha256": "3d12a8ac26f5f145ab8a956a0ea8f6078a4e2862c99600e43893bb0e8bcd9f6d",
+    "na_sha256": "1d4782d1d5655e123b0f247860c435b4fa6e47492943106bfc4fa0f3ec2afb9a",
+    "cargo_lock_exact": true,
+    "v2_engine_aan_bouw_bron_bytegelijk": true
+  },
+  "wijziging": "Alleen private engine.rs. Normale fontstory met verouderde/afwezige resident-cache gebruikt bestaande volledige bridge naar tijdelijke blokken. Collector, styles/theme/tabellen/vormen/velden/lijsten blijven gedeeld. Actuele resident-story blijft op oorspronkelijke cachehitroute; preview en pendingupdate op oorspronkelijke route. Geen streaming-collector of fontcache over epochs. Nieuwe cache-invarianttests; publieke Wasm-API ongewijzigd.",
+  "bouw": {
+    "v1": {
+      "sha256": "5b3def7bd2810c78cd2cbcdf7d355722a540f617c58f30881213e86002c86c63",
+      "bytes": 24425359,
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "basis_actieve_wasm_sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81"
+    },
+    "v2": {
+      "sha256": "8519f3215e441906af8e3ffc0172e7486a6cee61ffd9726a6bc6305ced1a44a0",
+      "bytes": 24425297,
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "basis_actieve_wasm_sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81"
+    },
+    "v2_stappen": [
+      {
+        "naam": "wasm",
+        "code": 0,
+        "seconden": 185.62424881919287,
+        "opdracht": [
+          "cargo",
+          "build",
+          "-p",
+          "betteroffice-docx-edit",
+          "--lib",
+          "--features",
+          "wasm,tiff,metafile,heap-stats",
+          "--target",
+          "wasm32-unknown-unknown",
+          "--release",
+          "--locked",
+          "--offline"
+        ]
+      },
+      {
+        "naam": "bindgen",
+        "code": 0,
+        "seconden": 7.892115483060479,
+        "opdracht": [
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/font-hergebruik/gereedschap/bindgen/wasm-bindgen",
+          "--target",
+          "web",
+          "--out-name",
+          "docx_edit",
+          "--out-dir",
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/font-zonder-resident/kern",
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/font-zonder-resident/target-wasm/wasm32-unknown-unknown/release/docx_edit.wasm"
+        ]
+      },
+      {
+        "naam": "optimalisatie",
+        "code": 0,
+        "seconden": 85.19865761208348,
+        "opdracht": [
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/font-hergebruik/gereedschap/binaryen/bin/wasm-opt",
+          "-O3",
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/font-zonder-resident/kern/docx_edit_bg.wasm",
+          "-o",
+          "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/font-zonder-resident/kern/opt.wasm"
+        ]
+      }
+    ],
+    "interface": {
+      "zelfde_namen_en_soorten": true,
+      "imports": 30,
+      "exports": 298,
+      "grens": "Geen volledige functietypesignaturen of native instantiatie; bestaande SDK-glue wordt afzonderlijk in corpus gebruikt."
+    },
+    "rustfmt": "Definitieve engine.rs met rustfmt --check, edition2024, skip_children=true groen; geen volledige workspace-fmt/clippy."
+  },
+  "rusttests": {
+    "v1": {
+      "geslaagd": 41,
+      "nieuw": 1,
+      "gegevens": {
+        "code": 0,
+        "seconden": 504.3493785071187,
+        "opdracht": [
+          "cargo",
+          "test",
+          "-p",
+          "betteroffice-docx-edit",
+          "--lib",
+          "font",
+          "--features",
+          "wasm,tiff,metafile,heap-stats",
+          "--locked",
+          "--offline"
+        ],
+        "profiel": "debuginformatie uit, één buildjob, eigen target"
+      }
+    },
+    "v2": {
+      "geslaagd": 42,
+      "nieuw": 2,
+      "filtered_out": 1008,
+      "ignored": 0,
+      "gegevens": {
+        "code": 0,
+        "seconden": 191.14174822508357,
+        "opdracht": [
+          "cargo",
+          "test",
+          "-p",
+          "betteroffice-docx-edit",
+          "--lib",
+          "font",
+          "--features",
+          "wasm,tiff,metafile,heap-stats",
+          "--locked",
+          "--offline"
+        ],
+        "profiel": "debuginformatie uit, één buildjob, eigen target"
+      },
+      "invarianten": "Fontquery houdt verouderde resident-story-generatie/epoch/Rc-blokken en bronbytes/vector exact; bestaande actuele cachehit blijft hergebruikt. Twee nieuwe testnamen zichtbaar in opnieuw gecompileerde testbinary."
+    },
+    "grens": "Alleen host-libfilter font met wasm/tiff/metafile/heap-stats, geen volledige SDK/Rustworkspace. Wasm32-only tests lopen niet onder host-cargo; echte Wasm wordt afzonderlijk met bestaande SDK-glue getoetst."
+  },
+  "corpus": {
+    "v1": {
+      "gevallen": 30,
+      "updates": 43,
+      "afwijkingen": [],
+      "velden": [
+        "layout_sha256",
+        "frame_sha256",
+        "layout_fout",
+        "font_sha256",
+        "blokken_sha256",
+        "staat_sha256"
+      ],
+      "geslaagd": true
+    },
+    "v2": {
+      "gevallen": 30,
+      "updates": 43,
+      "afwijkingen": [],
+      "velden": [
+        "layout_sha256",
+        "frame_sha256",
+        "layout_fout",
+        "font_sha256",
+        "blokken_sha256",
+        "staat_sha256"
+      ],
+      "geslaagd": true
+    },
+    "herhaling": {
+      "rondes": [
+        "referentie-layout",
+        "kandidaat-layout",
+        "proef-a-een",
+        "proef-b-een",
+        "proef-b-twee",
+        "proef-a-twee"
+      ],
+      "updates_per_ronde": 43,
+      "iedere_layout_frame_geslaagd": true,
+      "font_blokken_layout_frame_staat_exact": true
+    },
+    "inhoud": "30gevallen/43updates per corpus: bronstaat/vector, body, marges, metadata, fontJSON en volledige blokprojectie exact. Aanvullend43retained-regionlayouts en43displayframebytes exact; bron/vector na fonts en layout gecontroleerd. Zelfde30imports/298exports qua namen/soorten; bestaande JS-glue laadt beide kandidaten. Geen volledige statische signaturescan of native/pixelacceptatie."
+  },
+  "component_ABBA": {
+    "rondes": [
+      {
+        "naam": "proef-a-een",
+        "code": 0,
+        "seconden": 26.710112981963903
+      },
+      {
+        "naam": "proef-b-een",
+        "code": 0,
+        "seconden": 28.44770602416247
+      },
+      {
+        "naam": "proef-b-twee",
+        "code": 0,
+        "seconden": 28.06032357783988
+      },
+      {
+        "naam": "proef-a-twee",
+        "code": 0,
+        "seconden": 26.701504457974806
+      }
+    ],
+    "tijden": {
+      "proef-a-een": {
+        "font_ms": 2509.5454389999986,
+        "blocks_ms": 327.2167559999916,
+        "layout_ms": 780.537121000001,
+        "frame_ms": 1849.4287839999872,
+        "totaal_ms": 5466.728099999978
+      },
+      "proef-b-een": {
+        "font_ms": 1904.9996809999998,
+        "blocks_ms": 2314.370135000001,
+        "layout_ms": 798.0915589999881,
+        "frame_ms": 1884.6401700000106,
+        "totaal_ms": 6902.1015449999995
+      },
+      "proef-b-twee": {
+        "font_ms": 1934.4660499999984,
+        "blocks_ms": 2342.611631000005,
+        "layout_ms": 775.9740439999975,
+        "frame_ms": 1855.8860769999976,
+        "totaal_ms": 6908.937801999999
+      },
+      "proef-a-twee": {
+        "font_ms": 2510.685709999996,
+        "blocks_ms": 322.1375410000162,
+        "layout_ms": 768.3490449999838,
+        "frame_ms": 1847.9424650000055,
+        "totaal_ms": 5449.114761000002
+      }
+    },
+    "methode": "Vier verse Node-processen A/B/B/A, iedere43updates met identieke corpuscontroles. API-intervallen font, yrs_blocks_for_story, retained-layout en displayframe gemeten, hashes buiten intervallen. Geen compilers, hosttests of behoudshashes tijdens deze definitieve vier rondes. Componenten, geen desktoptyping/FPS.",
+    "bevinding": "Fontsom A2510/2511ms tegenover B1905/1934ms. Volgende bloklezing A327/322ms tegenover B2314/2343ms. Som vier API-fasen A5467/5449ms, B6902/6909ms. De tijdelijke volledige body wordt na fontverzameling weggegooid en bij volgende bloklezing alsnog resident opgebouwd. Cacheboekhouding schrappen alleen verplaatst werk.",
+    "grens": "yrs_blocks_for_story is hier een expliciete corpuslezer; native pipeline kan anders plannen en heeft niet altijd één layout per fontvraag. Geen gemeten native regressie of algemene causale invoerclaim."
+  },
+  "besluit": {
+    "promotie": false,
+    "native_kandidaat_gebouwd": false,
+    "reden": "Geen efficiënte volledige keten aangetoond; componentvoorproef toont aanzienlijke extra vervolgopbouw. Geen appvariant/installer of nieuwe desktopreferentie gemaakt. De semantisch gelijke pure route is een onderzoeksreferentie, geen fontfix.",
+    "writer_lag_open": true,
+    "issues_of_migratiegebieden_gesloten": false
+  },
+  "proefproblemen": [
+    "Eerste v2-hostpoging draaide nog41tests en miste de nieuwe warme-cachetest: copy2 behield een bronmtime van vóór de eerdere hostbouw. Niet als v2-acceptatie geteld. Bron expliciet aangeraakt; nieuwe compilerregel,42tests en beide nieuwe testnamen daarna groen. Bytes van definitieve bron gelijk aan gepinde v2.",
+    "Eerste timingreeks stopte vóór laden van tweede B door een handmatig verkeerd overgenomen SHA-256. Negatieve log en eerste twee uitkomsten behouden; definitieve nieuwe volledige A/B/B/A gebruikt één kandidaatpin uit kern.json en controleert64tekens+bestandsdigest vóór start. Geen checksumassertie versoepeld."
+  ],
+  "behoud": {
+    "desktopreferenties_exact": 79,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 79
+  },
+  "niet_gedaan": [
+    "Geen native GUI-/visuele/type/selectie-/fontfallback-/IME-/langelevensduuracceptatie voor de nieuwe kern; geen nieuwe Tauri-binary of renderingopname. Gelijke componentframebytes zijn geen volledige visuele acceptatie.",
+    "Geen journaalfeature/schema3, andere platforms/edities/installers/hosted/CI of volledige producttestsuite/TypeScript/frontend/native build. Getrackte productcode/vendor/dist en geïnstalleerde koppeling ongewijzigd.",
+    "Geen volledige font-only streaming-walk gemaakt. Bestaande volledige tijdelijke blocks blijven nodig in deze proef. Geen migratie-/issuevoltooiing."
+  ],
+  "volgende_concrete_stap": "Vermijd zowel volledige tijdelijke bodyopbouw als resident-bijwerkingen: toets eerst een volledige fontbijdragevergelijking van één oude/nieuwe paragraaf (named, implicit, used, scripts/volgorde) via bestaande veilige lokale segmentlowering. Alleen na aangetoonde gelijkheid en bestaand strikt remotemutatiebewijs eventueel een begrensd font-only resultaat hergebruiken, met exacte bron/epoch/request/env-bewaking en volledige terugval bij twijfel. Geen body-/paginacache wijzigen of blinde cache over epochs. Eerst exact font-/preview-/fallback-/metadata-/cache-/bron/vector/framecorpus; pas een werkelijk lichtere kandidaat native op feedback en korte/rijke ABBA toetsen. Oude replicaB/voorvlucht niet blind herhalen; Database laatst.",
+  "archief": {
+    "bestand": "2026-11-30-writer-font-zonder-resident.tar.gz",
+    "sha256": "d19b132f109c86f55fb76b10daf9b66c11f19f5b50219e2afb66c537ca1d6c82",
+    "bestanden": 78,
+    "manifest_sha256": "0d838ab76bf2bad57c2df3392f3c0132658ba238833d8855c52adb655a0e6406",
+    "alle_manifestbestanden_teruggelezen_en_exact": true,
+    "uitgesloten": "Volledige bronkopie, buildtargets en twee lokale Wasm/gluebundels. Volledige gewijzigde enginev1/v2, patch, bronpinnen, cache-/pinproblemen, scripts, tests en uitkomsten wel opgenomen. Beide eigen Wasm-kandidaten blijven lokaal onder kern-v1/kern behouden."
+  }
+}
