@@ -1,0 +1,250 @@
+{
+  "datum": "2026-11-30",
+  "status": "Onderzoeksstap afgerond; kandidaat niet gepromoveerd, ernstige Writer-lag open.",
+  "integratie_head": "4ed18e212566a2c82022ecd351cd82a028ea7075",
+  "bundle": {
+    "bestanden": 529,
+    "wasm_url": "/assets/docx_edit_bg-CeLmWuKk.wasm",
+    "gewijzigd": [
+      {
+        "bestand": "assets/chunk-Q7OC7M5Q-hSWNb2B7.js",
+        "voor": "cdbc4e8e33c45204c6a081ff6121dde4c6b6ec7a03fde8b70877fee26a9fee36",
+        "na": "90062c6e24c3f44844b5c0b5078018c59afdd34b6c241d75ced272b496ed1dbe"
+      },
+      {
+        "bestand": "assets/docx_edit_bg-CeLmWuKk.wasm",
+        "voor": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81",
+        "na": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01"
+      }
+    ],
+    "overige_bytes_exact": true,
+    "worker_url_ongewijzigd": true,
+    "nieuwe_aanvraagtypes": false,
+    "diagnose_standaard_uit": true
+  },
+  "native_build": {
+    "code": 0,
+    "seconden": 150.65590469283052,
+    "opdracht": [
+      "cargo",
+      "build",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "--release",
+      "--locked",
+      "--offline",
+      "--features",
+      "tauri/custom-protocol"
+    ],
+    "programma_sha256": "2cffc94c560cc5b93a05f9f58da9a7fd3aadd3733de019d8bbe09cddaf15ee63",
+    "journaalfeature": false,
+    "alleen_prive_kandidaat": true
+  },
+  "worker_wrapper_tests": {
+    "geslaagd": true,
+    "gevallen": 6,
+    "direct_resultaat_en_originele_foutidentiteit_behouden": true,
+    "geen_extra_getters_bij_uitgeschakelde_diagnose": true
+  },
+  "uitkomsten": {
+    "native-probe-twee": {
+      "geslaagd": true,
+      "autocorrectie": false,
+      "schema": 2,
+      "kern_runtime": {
+        "url": "tauri://localhost/assets/docx_edit_bg-CeLmWuKk.wasm",
+        "bytes": 24666017,
+        "sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01"
+      },
+      "lange_invoer": {
+        "tekens": 1110,
+        "interval_ms": 2,
+        "laatste_keyup_ms": 29440,
+        "begin_tot_bron_ms": 7423,
+        "laatste_keyup_tot_bron_ms": 145,
+        "laatste_keyup_tot_frame_ms": 1518.0000000000036,
+        "begin_tot_frame_ms": 8796.000000000004,
+        "paginas": 65,
+        "laatste_frame_tekst": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+        "wall_begin_tot_frame_ms": 9134,
+        "wall_verzonden_tot_frame_ms": 7180,
+        "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+      },
+      "frames": {
+        "aantal": 68,
+        "pending": 61,
+        "unieke_teksten": 2,
+        "wisselingen": [
+          {
+            "tijd": 22167,
+            "pending": false,
+            "render_status": "ready",
+            "frame_chars": 8616
+          },
+          {
+            "tijd": 30612.000000000004,
+            "pending": false,
+            "render_status": "ready",
+            "frame_chars": 6902
+          }
+        ],
+        "overgeslagen": 0
+      },
+      "fontaanvragen": 64,
+      "cachehits": 32,
+      "sync_antwoorden": 12,
+      "bron_verouderd_bij_sync_antwoord": null,
+      "stappen": [
+        "Lange fysieke tekstinvoer zonder antwoordvertraging, renderframe en bronexacte Undo/Redo-groepen",
+        "Fysiek typen, Shift-selectie, vervangen en Save vóór tekstantwoord; DOCX onafhankelijk exact teruggelezen",
+        "Niet opslaan zonder tekstantwoord; nieuw document en laat antwoord behouden bron en invoer"
+      ],
+      "fouten": {
+        "gui": [],
+        "engine": [],
+        "console": []
+      },
+      "bronmethoden": {
+        "adoptResidentWorkerLayout": {
+          "aantal": 12,
+          "som_ms": 0.0,
+          "max_ms": 0
+        },
+        "residentWorkerSnapshot": {
+          "aantal": 12,
+          "som_ms": 24.999999999996362,
+          "max_ms": 3
+        },
+        "residentWorkerProbe": {
+          "aantal": 13,
+          "som_ms": 0.0,
+          "max_ms": 0
+        }
+      },
+      "grens_sync": "Bronversie bij sync-antwoord nog niet waargenomen; nul is hier geen meetuitkomst."
+    },
+    "native-probe-drie": {
+      "geslaagd": true,
+      "autocorrectie": false,
+      "schema": 2,
+      "kern_runtime": {
+        "url": "tauri://localhost/assets/docx_edit_bg-CeLmWuKk.wasm",
+        "bytes": 24666017,
+        "sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01"
+      },
+      "lange_invoer": {
+        "tekens": 1110,
+        "interval_ms": 2,
+        "laatste_keyup_ms": 30316,
+        "begin_tot_bron_ms": 7918,
+        "laatste_keyup_tot_bron_ms": 187,
+        "laatste_keyup_tot_frame_ms": 965.0000000000036,
+        "begin_tot_frame_ms": 8696.000000000004,
+        "paginas": 65,
+        "laatste_frame_tekst": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+        "wall_begin_tot_frame_ms": 8849,
+        "wall_verzonden_tot_frame_ms": 6891,
+        "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+      },
+      "frames": {
+        "aantal": 73,
+        "pending": 66,
+        "unieke_teksten": 2,
+        "wisselingen": [
+          {
+            "tijd": 22596,
+            "pending": false,
+            "render_status": "ready",
+            "frame_chars": 8616
+          },
+          {
+            "tijd": 30881,
+            "pending": false,
+            "render_status": "ready",
+            "frame_chars": 6902
+          }
+        ],
+        "overgeslagen": 0
+      },
+      "fontaanvragen": 66,
+      "cachehits": 33,
+      "sync_antwoorden": 13,
+      "bron_verouderd_bij_sync_antwoord": 12,
+      "stappen": [
+        "Lange fysieke tekstinvoer zonder antwoordvertraging, renderframe en bronexacte Undo/Redo-groepen",
+        "Fysiek typen, Shift-selectie, vervangen en Save vóór tekstantwoord; DOCX onafhankelijk exact teruggelezen",
+        "Niet opslaan zonder tekstantwoord; nieuw document en laat antwoord behouden bron en invoer"
+      ],
+      "fouten": {
+        "gui": [],
+        "engine": [],
+        "console": []
+      },
+      "bronmethoden": {
+        "applyLocalUpdate": {
+          "aantal": 66,
+          "som_ms": 150.00000000001455,
+          "max_ms": 5
+        },
+        "adoptResidentWorkerLayout": {
+          "aantal": 13,
+          "som_ms": 0.0,
+          "max_ms": 0.0
+        },
+        "residentWorkerSnapshot": {
+          "aantal": 13,
+          "som_ms": 24.999999999992724,
+          "max_ms": 3
+        },
+        "residentWorkerProbe": {
+          "aantal": 14,
+          "som_ms": 1.0,
+          "max_ms": 1
+        }
+      }
+    }
+  },
+  "eerste_proef": {
+    "geslaagd": false,
+    "autocorrectie": true,
+    "fout": "Exacte bronvergelijking faalt na wachten op render door hoofdletters bij zinsbegin. Bestaande autocorrectiecode is een verklaring; geen baselinecontrole, dus niet bewezen kandidaatregressie of onafhankelijke productfout.",
+    "trace": "Geen volledige worker-/framelog in eerste foutafhandeling; niet als acceptatie geteld."
+  },
+  "beelden": {
+    "bekeken": [
+      "native-probe-een/afgekeurd.png",
+      "native-probe-twee/invoer-redo.png",
+      "native-probe-twee/snel-getypt-bewaard.png",
+      "native-probe-drie/invoer-redo.png"
+    ],
+    "waarneming": "Eindalinea en EINDEPROEF leesbaar op laatste pagina, bestaande tekstblokken en tabelrijen zichtbaar; na bewaren extra selectievervanging zichtbaar en status Ready. Eerste afgekeurde afbeelding toont gewijzigde hoofdletters. Geen zichtbare glyphcorruptie in de bekeken uitsneden.",
+    "grens": "Geen volledige 65-paginacontrole, pixelvergelijking, fysieke paint/FPS of visueel bewezen tussentijdse invoer."
+  },
+  "behoud": {
+    "desktopreferenties_exact": 79,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 79,
+    "nieuwe_prive_desktopbinary": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/native-fontmapping/open-office-studio-fontmapping-probe",
+    "nieuwe_binary_sha256": "2cffc94c560cc5b93a05f9f58da9a7fd3aadd3733de019d8bbe09cddaf15ee63",
+    "totaal_na_toevoegen": 80
+  },
+  "diagnose": "In derde proef zijn alle twaalf sync-antwoorden tijdens pending invoer bij waarneming al ouder dan de bron. Dertiende antwoord na invoer heeft gelijke bronversie. Beide beschikbare 100ms-observatielogs tonen uitsluitend begin/eindtekst. Dit bewijst geen afwezigheid van alle tussenframes en nog niet welke SDK-guard welk antwoord verwerpt. Source applyLocalUpdate: 66 calls samen150ms, max5ms; omwikkelde host-fontmethode nul waargenomen calls.",
+  "volgende_stap": "Verbind in eigen profiel SDK-layoutpass, versie-/passguards, syncantwoord en gepubliceerde displaylijst in één log. Meet afzonderlijk gebeurtenisvertraging op hoofdthread. Geen freshnessguard loslaten; pas daarna veilige beperkte wijziging en acceptatie op tussentijdse feedback. Geen native ABBA vóór feedbackgate.",
+  "niet_gecontroleerd": [
+    "schone niet-geïnstrumenteerde native ABBA",
+    "standaard autocorrectie aan: geen geslaagde exacte bronacceptatie",
+    "andere invoerfixtures of IME",
+    "alle 65 paginas/pixel/paint/FPS/lange levensduur",
+    "Windows/macOS/installers/andere edities/schema3/hosted/CI",
+    "volledige producttestsuite/TypeScript/frontendherbouw/volledige Rustworkspace"
+  ],
+  "archief": {
+    "bestand": "2026-11-30-writer-native-fontmapping.tar.gz",
+    "sha256": "6a160eab47e9e0c66075a1f081c759c02e6fb6cb3bcf73ef6cf05bea9e18bcea",
+    "bestanden": 43,
+    "uitgesloten": "Grote eigen target/dist/binary blijven lokaal bewaard; hashes en scripts opgenomen."
+  }
+}
