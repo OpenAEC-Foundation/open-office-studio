@@ -41,8 +41,10 @@ jobs:
       PRODUCER_ROOT: ${{ github.workspace }}/producer
       GH_TOKEN: ${{ github.token }}
       OOS_C2_APPROVAL_JSON: ${{ inputs.approval_json }}
-      PROOF: ${{ runner.temp }}/mac-c2-native-proof
     steps:
+      - name: Set bounded own proof path after runner allocation
+        shell: bash
+        run: printf 'PROOF=%s/mac-c2-native-proof\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
         with:
           path: producer
@@ -72,8 +74,8 @@ jobs:
         with:
           name: mac-c2-native-core-proof
           path: |
-            ${{ env.PROOF }}/**
-            !${{ env.PROOF }}/**/*.unsealed
+            ${{ runner.temp }}/mac-c2-native-proof/**
+            !${{ runner.temp }}/mac-c2-native-proof/**/*.unsealed
             ${{ runner.temp }}/mac-c2-allocation.json
           include-hidden-files: true
           retention-days: 14
