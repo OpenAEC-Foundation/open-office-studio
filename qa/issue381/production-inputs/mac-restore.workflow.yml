@@ -1,0 +1,81 @@
+# UNREGISTERED DRAFT: not in .github/workflows; job is also unconditionally disabled.
+name: Issue381 exact Mac cache metadata proposal
+on:
+  workflow_dispatch:
+    inputs:
+      nonce:
+        type: string
+        default: DISABLED
+permissions:
+  contents: read
+  actions: read
+jobs:
+  restore-metadata:
+    if: ${{ false }}
+    runs-on: macos-latest
+    timeout-minutes: 15
+    env:
+      OOS_381_METADATA_NONCE: ${{ inputs.nonce }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          # Activation requires frozen source in HEAD or its immediate parent.
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /qa/issue381/production-inputs/
+            /qa/issue381/platform-metadata/macos.py
+            /docs/tests/issue381-20261130/next-input-preparation/actions-cache/source-pins.json
+            /docs/tests/issue381-20261130/primary-input-qualification/
+            /.github/workflows/issue381-exact-mac-provider.yml
+      - name: Frozen source/request/host/queue/absolute clock BEFORE restore
+        id: prepare
+        timeout-minutes: 1
+        run: python3 qa/issue381/production-inputs/mac_restore.py prepare qa/issue381/production-inputs/mac-restore.disabled.json
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: lookup
+        if: steps.prepare.outputs.enabled == 'true'
+        timeout-minutes: 1
+        with:
+          path: .local/kantoorruntime-cache
+          key: kantoorruntime-macOS-ARM64-b2de58664e856e4f8c1aaa5709e40d7fddeb3118f87e49a2563b1249193cd565
+          fail-on-cache-miss: 'true'
+          lookup-only: 'true'
+          enableCrossOsArchive: 'false'
+      - name: Exact lookup result required BEFORE cache transfer
+        env:
+          CACHE_HIT: ${{ steps.lookup.outputs.cache-hit }}
+          CACHE_PRIMARY_KEY: ${{ steps.lookup.outputs.cache-primary-key }}
+          CACHE_MATCHED_KEY: ${{ steps.lookup.outputs.cache-matched-key }}
+        run: python3 qa/issue381/production-inputs/mac_restore.py lookup qa/issue381/production-inputs/mac-restore.disabled.json
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: cache
+        if: steps.prepare.outputs.enabled == 'true'
+        timeout-minutes: 3
+        with:
+          path: .local/kantoorruntime-cache
+          key: kantoorruntime-macOS-ARM64-b2de58664e856e4f8c1aaa5709e40d7fddeb3118f87e49a2563b1249193cd565
+          fail-on-cache-miss: 'true'
+          lookup-only: 'false'
+          enableCrossOsArchive: 'false'
+          # Deliberately no restore-keys and no save action/post hook.
+      - name: Exact key/containment/full original DMG hash BEFORE metadata
+        env:
+          CACHE_HIT: ${{ steps.cache.outputs.cache-hit }}
+          CACHE_PRIMARY_KEY: ${{ steps.cache.outputs.cache-primary-key }}
+          CACHE_MATCHED_KEY: ${{ steps.cache.outputs.cache-matched-key }}
+        run: python3 qa/issue381/production-inputs/mac_restore.py verify qa/issue381/production-inputs/mac-restore.disabled.json
+      - name: Original Mach-O/toolchain/signature metadata only
+        run: python3 qa/issue381/production-inputs/mac_restore.py metadata qa/issue381/production-inputs/mac-restore.disabled.json
+      - name: Keep original clock and failure/cleanup boundary
+        if: always() && steps.prepare.outputs.enabled == 'true'
+        run: python3 qa/issue381/production-inputs/mac_restore.py finish qa/issue381/production-inputs/mac-restore.disabled.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.prepare.outputs.enabled == 'true'
+        timeout-minutes: 2
+        with:
+          name: issue381-exact-cache-metadata
+          include-hidden-files: true
+          path: ${{ steps.prepare.outputs.proof_path }}
+          if-no-files-found: error
+          retention-days: 90
