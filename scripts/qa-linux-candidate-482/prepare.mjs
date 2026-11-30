@@ -9,7 +9,7 @@ assert.equal(plan.application.tree, '51d9867740b7cafc461dd9729d336f4c52001d9b');
 assert.equal(plan.application.version, '2026.48.2');
 assert.equal(plan.ready, false);
 assert.equal(typeof plan.executionImplemented, 'boolean');
-assert.equal(plan.allocation, null);
+assert(plan.allocation===null||plan.allocation.approved===false,'No active allocation in disabled inspection');
 assert.equal(execFileSync('git', ['rev-parse', `${plan.application.commit}^{tree}`], {encoding:'utf8'}).trim(), plan.application.tree);
 for (const input of plan.sourceInputs) {
   const bytes = execFileSync('git', ['show', `${plan.application.commit}:${input.path}`]);
@@ -20,4 +20,4 @@ for (const input of plan.sourceInputs) {
 if (process.argv.slice(2).join(' ') !== '--inspect') {
   throw new Error('BLOCKED: preparation-only harness; no reviewed activation, exact package binding or root host allocation. No native action performed.');
 }
-console.log(JSON.stringify({status:'prepared-disabled', source:plan.application, verifiedGitInputs:plan.sourceInputs.length, executionImplemented:plan.executionImplemented, ready:false, packageBindingPresent:Boolean(plan.producer.artifactId && plan.producer.packageSha256 && plan.producer.canonicalReportSha256), allocationPresent:Boolean(plan.allocation), nativeResult:'NOT RUN'}, null, 2));
+console.log(JSON.stringify({status:'prepared-disabled', source:plan.application, verifiedGitInputs:plan.sourceInputs.length, executionImplemented:plan.executionImplemented, ready:false, packageBindingPresent:Boolean(plan.producer.artifactId && plan.producer.packageSha256 && plan.producer.canonicalReportSha256), allocationPresent:Boolean(plan.allocation?.approved), historicalAllocationPresent:Boolean(plan.allocation), nativeResult:'NOT RUN BY THIS INSPECTION'}, null, 2));
