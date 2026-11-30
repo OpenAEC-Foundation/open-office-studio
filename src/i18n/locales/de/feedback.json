@@ -1,35 +1,29 @@
 {
   "open": "Feedback senden",
   "new": "Neues Feedback",
-  "fallback": "GitHub-Formular öffnen",
   "close": "Schließen",
   "cancel": "Abbrechen",
   "sending": "Wird gesendet…",
   "send": "Feedback senden",
-  "receivedIssue": "Danke. Dein Feedback wurde empfangen und ein Issue erstellt.",
-  "received": "Danke. Dein Feedback wurde empfangen.",
-  "viewIssue": "Issue ansehen",
-  "publicNotice": "Deine Nachricht und ausgewählte Bilder können als GitHub-Issue veröffentlicht werden. Keine vertraulichen Informationen eingeben. Dokumente oder Screenshots werden nicht automatisch erfasst.",
+  "received": "Danke. Dein Feedback wurde im geschützten Review-Posteingang empfangen. Es wurde kein GitHub-Issue automatisch erstellt.",
   "category": "Art",
   "title": "Titel",
   "description": "Beschreibung",
   "length": "{{count}} / 5000 Zeichen, einschließlich Produktkontext. Mindestens 10 Zeichen eingeben.",
   "name": "Name (optional)",
   "email": "E-Mail (optional)",
-  "contactNotice": "Name und E-Mail gehen an das Feedbackteam und erscheinen nicht im Issue.",
-  "images": "Bilder (optional)",
-  "imageHelp": "Bis zu 3 PNG-, JPEG-, GIF- oder WebP-Bilder auswählen; insgesamt 1 MiB. Ausgewählte Bilder können öffentlich werden.",
-  "imageError": "Höchstens 3 unterstützte, nicht leere Bilder mit insgesamt maximal 1 MiB auswählen.",
-  "remove": "Entfernen",
+  "contactNotice": "Name und E-Mail werden nur gesendet, wenn du sie eingibst, und nicht automatisch in GitHub-Issues aufgenommen.",
   "categories": {
     "general": "Allgemein",
     "bug": "Fehler",
     "feature": "Funktion"
   },
   "errors": {
-    "validation": "Titel, Nachrichtenlänge, Kontaktdaten und Bilder prüfen.",
+    "validation": "Titel, Nachrichtenlänge und Kontaktdaten prüfen.",
     "rateLimited": "Zu viele Nachrichten. Später erneut versuchen. Der Entwurf bleibt erhalten.",
-    "failed": "Du bist offline; nichts wurde gesendet. Verbindung herstellen und erneut senden oder das GitHub-Formular verwenden.",
-    "uncertain": "Kein Empfang bestätigt. Dein Feedback könnte angekommen sein. Nicht erneut senden oder ein doppeltes Issue erstellen. Der Entwurf bleibt erhalten."
-  }
+    "failed": "Du bist offline; nichts wurde gesendet. Verbindung herstellen und selbst erneut versuchen. Der Entwurf bleibt erhalten.",
+    "uncertain": "Kein Empfang bestätigt. Dein Feedback könnte angekommen sein. Nicht erneut senden. Der Entwurf bleibt erhalten."
+  },
+  "reviewNotice": "Dein Feedback geht an den geschützten Review-Posteingang des Teams. Erst nach Prüfung können relevante Angaben in einem GitHub-Issue geteilt werden. Dokumente, Dateinamen, Pfade oder Screenshots werden nicht automatisch erfasst.",
+  "duplicate": "Dieses Feedback wurde bereits empfangen. Es wurde keine neue Kopie gesendet."
 }

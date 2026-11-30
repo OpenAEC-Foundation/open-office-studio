@@ -1,35 +1,29 @@
 {
   "open": "Enviar feedback",
   "new": "Novo feedback",
-  "fallback": "Abrir formulário do GitHub",
   "close": "Fechar",
   "cancel": "Cancelar",
   "sending": "Enviando…",
   "send": "Enviar feedback",
-  "receivedIssue": "Obrigado. Seu feedback foi recebido e uma issue foi criada.",
-  "received": "Obrigado. Seu feedback foi recebido.",
-  "viewIssue": "Ver issue",
-  "publicNotice": "Sua mensagem e as imagens selecionadas podem ser publicadas como uma issue do GitHub. Não inclua informações confidenciais. Nenhum documento ou captura é coletado automaticamente.",
+  "received": "Obrigado. Seu feedback foi recebido na caixa privada de revisão. Nenhuma issue do GitHub foi criada automaticamente.",
   "category": "Tipo",
   "title": "Título",
   "description": "Descrição",
   "length": "{{count}} / 5000 caracteres, incluindo o contexto do produto. Digite pelo menos 10 caracteres.",
   "name": "Nome (opcional)",
   "email": "E-mail (opcional)",
-  "contactNotice": "Nome e e-mail são enviados à equipe e não são incluídos na issue.",
-  "images": "Imagens (opcional)",
-  "imageHelp": "Selecione até 3 imagens PNG, JPEG, GIF ou WebP; 1 MiB no total. As imagens podem ser públicas.",
-  "imageError": "Selecione no máximo 3 imagens compatíveis, não vazias, com até 1 MiB no total.",
-  "remove": "Remover",
+  "contactNotice": "Nome e e-mail são enviados apenas se você os preencher e não são adicionados automaticamente às issues do GitHub.",
   "categories": {
     "general": "Geral",
     "bug": "Erro",
     "feature": "Funcionalidade"
   },
   "errors": {
-    "validation": "Confira o título, o tamanho, os contatos e as imagens.",
+    "validation": "Confira o título, o tamanho e os contatos.",
     "rateLimited": "Muitas mensagens. Tente mais tarde. O rascunho foi mantido.",
-    "failed": "Você está offline; nada foi enviado. Reconecte-se e envie, ou use o formulário do GitHub.",
-    "uncertain": "Recebimento não confirmado. Seu feedback pode ter chegado. Não reenvie nem crie uma issue duplicada. O rascunho foi mantido."
-  }
+    "failed": "Você está offline; nada foi enviado. Reconecte-se e tente manualmente. O rascunho foi mantido.",
+    "uncertain": "Recebimento não confirmado. Seu feedback pode ter chegado. Não reenvie. O rascunho foi mantido."
+  },
+  "reviewNotice": "Seu feedback vai para a caixa privada de revisão da equipe. Somente após a revisão, detalhes relevantes poderão ser compartilhados em uma issue do GitHub. Nenhum documento, nome de arquivo, caminho ou captura é coletado automaticamente.",
+  "duplicate": "Este feedback já havia sido recebido. Nenhuma nova cópia foi enviada."
 }
