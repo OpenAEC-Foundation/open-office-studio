@@ -1,0 +1,166 @@
+{
+  "schema": "presentation399-linux-native-boundary-followup-v1",
+  "status": "SOURCE_AND_BOUNDED_DISPATCHER_REPLAY_PASS_NATIVE_C3_PENDING",
+  "issue": 399,
+  "branch": "codex/presentation-399-linux-native-boundary-20261130",
+  "base": "fe4796f778524115e3769fcb88059b0588684d52",
+  "baseTree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+  "product": "2399716c6a28090be07cbf0767738307661fca2e",
+  "productTree": "ceb0355118f435c89529d42ff5d27b180d3e67d5",
+  "sourceChanges": [
+    "scripts/presentatie-woordwissen.test.ts",
+    "scripts/presentatie-woordwissen.ts",
+    "scripts/presentatieengine-compatibiliteit.test.ts"
+  ],
+  "sourceBinding": [
+    {
+      "path": "scripts/presentatie-woordwissen.ts",
+      "workingSha256": "1338bdbf2ec9e8c1a1f3b3a3fd922f973de5ffe9974d99401c3f493394f3bc72",
+      "canonicalGitSha256": "1338bdbf2ec9e8c1a1f3b3a3fd922f973de5ffe9974d99401c3f493394f3bc72",
+      "rawEqual": true,
+      "typescriptEmittedJavaScriptEqual": true
+    },
+    {
+      "path": "scripts/presentatie-woordwissen.test.ts",
+      "workingSha256": "92c8bf81078935bfb39e155ccec59f1b09833ef5ba13212dde372f2434e3746c",
+      "canonicalGitSha256": "92c8bf81078935bfb39e155ccec59f1b09833ef5ba13212dde372f2434e3746c",
+      "rawEqual": true,
+      "typescriptEmittedJavaScriptEqual": true
+    },
+    {
+      "path": "scripts/presentatieengine-compatibiliteit.test.ts",
+      "workingSha256": "3e9583276eb1df31f071ec37752b2edfcedffb2e1689d141cf693859348a6f9f",
+      "canonicalGitSha256": "3e9583276eb1df31f071ec37752b2edfcedffb2e1689d141cf693859348a6f9f",
+      "rawEqual": true,
+      "typescriptEmittedJavaScriptEqual": true
+    }
+  ],
+  "sdkSha256": "e3c0950a4c3b1f03dcf8b67fa0cff523c24ce8722812251c97788e842fcbb85d",
+  "compatPatcherUnchanged": true,
+  "primarySource": {
+    "url": "https://raw.githubusercontent.com/WebKit/WebKit/webkitgtk-2.50.4/Source/WebCore/platform/text/TextBoundaries.cpp",
+    "lines": "59-84, backward ICU previous boundary/alphanumeric UTF16 codeunit",
+    "method": "web.open primary source, independently read; no fabricated local source SHA/commit",
+    "noCopiedUpstreamSource": true
+  },
+  "nativeOriginal": {
+    "run": "46413205060",
+    "webkit": "2.50.4-0ubuntu0.22.04.1",
+    "source": "fe4796f778524115e3769fcb88059b0588684d52",
+    "sealedSha256": "e1d1608698a6a19c8b53479bb094361147afce6844393e932ab2b2672942a3b2",
+    "controls": 9,
+    "actualUserAgentCaptured": false,
+    "originalC2FailuresPreserved": [
+      "punctuation",
+      "emoji"
+    ]
+  },
+  "policy": {
+    "nativeTauriRequired": true,
+    "platform": "Linux",
+    "userAgentIncludes": "AppleWebKit/",
+    "excludedUserAgents": [
+      "Chrome",
+      "Chromium",
+      "Edg",
+      "Firefox",
+      "FxiOS",
+      "OPR/"
+    ],
+    "wordBoundary": "Prior ICU segment boundary with first UTF16 codeunit in Unicode L or Nd; fallback0",
+    "defaultLogicChanged": false,
+    "writerSharedHelperChanged": false,
+    "sdkDispatcherOrQueueChanged": false
+  },
+  "tests": {
+    "unitPassed": 42,
+    "unitFailed": 0,
+    "unitSkip": 0,
+    "existingWindowsAndDispatcherCasesRetained": 19,
+    "newCases": 23,
+    "actualSdkDispatcherWithHandleAdapters": true,
+    "sealedReplayBaseline": {
+      "passed": 7,
+      "failed": 2
+    },
+    "sealedReplayPatched": {
+      "passed": 9,
+      "failed": 0
+    },
+    "sourceDerivedOnlyCases": [
+      "underscore-start",
+      "Arabic decimal digits",
+      "accented letter",
+      "supplementary letter first-codeunit semantics"
+    ],
+    "grapheme": "Only valid grapheme caret boundaries, UTF16 offsets; not arbitrary malformed mid-surrogate API positions",
+    "typecheck": {
+      "command": "node node_modules/typescript/bin/tsc --noEmit --pretty false",
+      "passed": true,
+      "exitCode": 0,
+      "rawLogRetained": true,
+      "binding": "Final canonical product source/test bytes after explicit own-working-copy CRLF normalization; exit0 captured and empty raw log retained"
+    },
+    "node": "v24.22.3",
+    "typescript": "5.9.3"
+  },
+  "requiredC3Gates": [
+    "Actual package/source/version/hash verification on one new C3 pin",
+    "Record actual userAgent, navigator.platform and Tauri marker before native Linux delete; old seal omitted UA",
+    "Actual Linux native nine cases and extra source-derived controls only if allocated",
+    "PPTX exact XML, edit/UndoRedo, normal exit and fresh PID reopen/save",
+    "Relevant Windows/macOS/browser controls on same integration pin, reusing only byte-valid results",
+    "Worker route, speaker notes, general Unicode/full-format acceptance not implied"
+  ],
+  "claims": {
+    "newNativeRun": false,
+    "browserRun": false,
+    "appBuild": false,
+    "ci": false,
+    "cargo": false,
+    "main": false,
+    "tag": false,
+    "release": false,
+    "issueClosed": false
+  },
+  "cleanup": {
+    "ownVitestAndTscProcessesCompleted": true,
+    "localGuiOrCaptureStarted": false,
+    "CUAStarted": false,
+    "sharedProcessesTouched": false,
+    "nodeModules": "Own ignored junction reused existing dependencies; no install/download; no running helper"
+  },
+  "retained": {
+    "canonical-binding-correction.json": {
+      "size": 1181,
+      "sha256": "e541660d5cca144ee854501079212b73d8ee98b619a6094693065e0d5ff8c89a"
+    },
+    "pre-canonical-replay.json": {
+      "size": 8429,
+      "sha256": "2ac441b6031c095015453e3bef24a4db6fa427ebe8cc2e61e3d0e83e00f4b763"
+    },
+    "references.sealed.json": {
+      "size": 30750,
+      "sha256": "e1d1608698a6a19c8b53479bb094361147afce6844393e932ab2b2672942a3b2"
+    },
+    "replay.json": {
+      "size": 8426,
+      "sha256": "762f911aae6f6834f9a7e039ff518f8146ad86d413251cd48da1c28e8870851f"
+    },
+    "typecheck.log": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "unit-tests.log": {
+      "size": 447,
+      "sha256": "bc557abd0078bc47d6f97232fbcfca13bb51ade5d5031e748b84a8ddbe48ee96"
+    }
+  },
+  "sourceRepresentationHistory": {
+    "initialRawEqualityAssertionRejected": true,
+    "retainedInitialReplay": "retained/pre-canonical-replay.json",
+    "correction": "retained/canonical-binding-correction.json",
+    "productCommitChanged": false,
+    "finalWorkingRawEqualsCanonicalGit": true
+  }
+}
