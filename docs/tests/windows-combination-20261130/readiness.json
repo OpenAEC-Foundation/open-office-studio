@@ -1,0 +1,108 @@
+{
+  "status": "PREPARED_FOR_INDEPENDENT_REVIEW_NO_EXECUTION",
+  "applicationCommit": "7d34e682694dd5c9f4afaf525abd1627863e9883",
+  "applicationTree": "5a2a8a1008183a8c88ad7f7fcdbfba9fd211f064",
+  "version": "2026.48.2",
+  "workflow": "push only absent .github/windows-combination-20261130.json plus combination-qa-go marker",
+  "requestClosed": true,
+  "manifestPresent": false,
+  "producer": {
+    "run": 46390319892,
+    "attempt": 1,
+    "selectedWindowsJob": 141750862617,
+    "packageIdentity": "Not bound; wait root selected-job success + actual package and report identities; no overall-run-success dependency"
+  },
+  "preparedFiles": [
+    {
+      "path": ".github/workflows/windows-combination-20261130.yml",
+      "sha256": "d1fac46f921d50394862c6940a942306c4a34519b7e4e7b42365d95bd3844d90"
+    },
+    {
+      "path": "docs/tests/windows-combination-20261130/README.md",
+      "sha256": "3b3c3f523a68a9ae61bbc1010e95b4d92b126b3f1b3449d526461234704d1ecb"
+    },
+    {
+      "path": "docs/tests/windows-combination-20261130/plan.json",
+      "sha256": "65f65cca1a74238006e37a5d57a979aaf4b251e44dbdfc43b31c2435c5080dda"
+    },
+    {
+      "path": "docs/tests/windows-combination-20261130/request-template.json",
+      "sha256": "37bb0692dab13a502bd8de4c0b988b981fad010846ee25a1947a7580e93767b0"
+    },
+    {
+      "path": "qa/windows-combination-20261130/fixtures/presentation.pptx",
+      "sha256": "55593064ea7ccfa27108f059f1839eee0a1212d0956058ff827fce3cace58383"
+    },
+    {
+      "path": "qa/windows-combination-20261130/fixtures/writer.docx",
+      "sha256": "0ade183fe9fae3e871b0590996afba8338f02e7fa59d2cf1699a0857d688c6dd"
+    },
+    {
+      "path": "scripts/windows-combination-budget-20261130.mjs",
+      "sha256": "1f69d29211d1ff3b387342dc092f22ad987d41e69a1e76049d2a6f87a17ea827"
+    },
+    {
+      "path": "scripts/windows-combination-budget-20261130.test.mjs",
+      "sha256": "35cbeb8d2f673a7e9c15c232c8906d174dc976c13283409686a82b1985fcb09b"
+    },
+    {
+      "path": "scripts/windows-combination-case-20261130.mjs",
+      "sha256": "7ec425859d72e2430c9df720cae58321f0bbbe186b3ac7f751187734f1a1f12e"
+    },
+    {
+      "path": "scripts/windows-combination-feedback-guard-20261130.mjs",
+      "sha256": "3f84a7f2c89377c91262743742885abf18be454a672c601e978cf2c7b7adee07"
+    },
+    {
+      "path": "scripts/windows-combination-native-20261130.mjs",
+      "sha256": "f3d6258a6918f509ef66aa0c0746946b55b4922db85a775a18f742050c0061ad"
+    },
+    {
+      "path": "scripts/windows-combination-policy-20261130.mjs",
+      "sha256": "fb70fc0937b7a5e9582970e831ef768c780f917fe0fbf53193cd849a7fdfebc7"
+    },
+    {
+      "path": "scripts/windows-combination-policy-20261130.test.mjs",
+      "sha256": "27d0302e0650a399dd3c44a766d0987de4bc5a225f8647c266ee7adc4b093e06"
+    },
+    {
+      "path": "scripts/windows-combination-webview2-20261130.ps1",
+      "sha256": "de106d6daaeb3c03420a4dca5f823dd943e500948bcd5a6151f3171f16157e46"
+    },
+    {
+      "path": "scripts/windows-combination-zip-member-20261130.py",
+      "sha256": "173ae0e6464068a06aa4348b931ab517e0cd134b7e35c7ec3fda2d9801625a64"
+    }
+  ],
+  "driverSha256": "f3d6258a6918f509ef66aa0c0746946b55b4922db85a775a18f742050c0061ad",
+  "verification": {
+    "portableGuards": 8,
+    "failed": 0,
+    "jsSyntax": "PASS native/case/policy",
+    "actualFixtureXml": "PASS independent DOCX and PPTX same exact before text",
+    "feedbackSafety": "Actual abort-only guard function exercised with fake route: POST abort and FAIL; readiness required before UI",
+    "nativeOrFeedbackNetworkOperation": "NOT RUN"
+  },
+  "reuse": [
+    {
+      "source": "9030efb634b836d25d907781a57dc02cd2031f50 +08d0cea2",
+      "scope": "producer/job/report/archive/NSIS/payload/version/4 unsigned-status gates"
+    },
+    {
+      "source": "070bf0d1bf2364e3fd652f656dc5c28d390a1382",
+      "scope": "absolute interaction and bounded failure/cleanup structure; verbatim extraction/WebView helper and budget"
+    }
+  ],
+  "pending": [
+    "Independent exact QA source review",
+    "Root actual selected Windows job + ZIP/report/hash/source binding",
+    "One fresh request-only child, nonce/expiry and source hashes after allocation",
+    "Actual Windows-native app/canvas/focus/word/UndoRedo/save/fullquit/newPID/zero-send witness",
+    "Linux/macOS/browser/standalone package acceptance remains separate"
+  ],
+  "limits": [
+    "No package download, installer, native/CI/local-userapp/build/CUA/capture was started during preparation",
+    "No live feedback or dashboard/admin action",
+    "No main/tag/release/publication change"
+  ]
+}

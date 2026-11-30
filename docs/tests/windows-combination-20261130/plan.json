@@ -1,0 +1,28 @@
+{
+  "candidate": "7d34e682694dd5c9f4afaf525abd1627863e9883",
+  "tree": "5a2a8a1008183a8c88ad7f7fcdbfba9fd211f064",
+  "version": "2026.48.2",
+  "maxInteractionMs": 600000,
+  "jobTimeoutMinutes": 25,
+  "maxProcesses": 8,
+  "feedbackSend": false,
+  "fixtures": [
+    {
+      "path": "qa/windows-combination-20261130/fixtures/writer.docx",
+      "sha256": "0ade183fe9fae3e871b0590996afba8338f02e7fa59d2cf1699a0857d688c6dd",
+      "original": "Een mooi woord"
+    },
+    {
+      "path": "qa/windows-combination-20261130/fixtures/presentation.pptx",
+      "sha256": "55593064ea7ccfa27108f059f1839eee0a1212d0956058ff827fce3cace58383",
+      "original": "Een mooi woord"
+    }
+  ],
+  "expectedWordDeleted": "Een mooi ",
+  "limits": [
+    "Unsigned DEV Suite only; no signed release claim",
+    "Other platforms and standalone packages remain open",
+    "No feedback request or mock-response acceptance; empty UI/cancel only",
+    "SaveAs/focus/driver deviations remain FAIL, no autofill or alternate save workaround"
+  ]
+}
