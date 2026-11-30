@@ -2,6 +2,7 @@ import { fileURLToPath } from "node:url";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import type { Plugin } from "vite";
+import { herstelWoordWissen } from "./tekst-woordwissen";
 
 // Gerichte aansluiting op de vastgezette hybride invoerroute van 0.5.1.
 // De bewerking blijft in de invoerwachtrij van de engine, zodat snel typen,
@@ -364,6 +365,8 @@ export function tekstengineCompatibiliteit(): Plugin {
     enforce: "pre",
     buildStart() { controleerNootKern(); },
     resolveId(id) {
+      if (id === "openaec-tekst-woordwissen")
+        return fileURLToPath(new URL("../src/tekst/bewerken/woordwissen.ts", import.meta.url)).replaceAll("\\", "/");
       if (id === "openaec-tekst-workerpresentatie")
         return fileURLToPath(new URL("../src/tekst/gedeeld/workerPresentatie.ts", import.meta.url)).replaceAll("\\", "/");
       if (id === "openaec-tekst-veldlettertype")
@@ -422,6 +425,7 @@ export function tekstengineCompatibiliteit(): Plugin {
       if (/\/@betteroffice\/docx-react\/dist\/chunk-LZ2DPBZ6\.mjs(?:\?.*)?$/.test(id))
         return { code: herstelKopVoetDoel(herstelTabelContext(bron), "opdrachten"), map: null };
       if (!/\/@betteroffice\/docx-react\/dist\/index\.mjs(?:\?.*)?$/.test(id)) return;
+      bron = herstelWoordWissen(bron);
       return { code: herstelVormAfbeeldingen(herstelKopVoetDoel(herstelVervolgstijl(herstelSplitsBreedtes(herstelTabelKlik(herstelHyperlinkTekst(herstelTabelInvoer(herstelDirecteVersiemelding(herstelNativeMacPresentatie(bron))))))), "editor")), map: null };
     },
   };
