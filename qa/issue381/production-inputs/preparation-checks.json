@@ -1,7 +1,7 @@
 {
-  "status": "PREPARATION_ONLY_DISABLED_NO_HOST_EXECUTION",
+  "status": "ENVIRONMENT_CORRECTION_PREPARATION_ONLY_NO_RETRY",
   "portableTests": {
-    "passed": 12,
+    "passed": 16,
     "failed": 0
   },
   "pythonAstFiles": 4,
@@ -9,7 +9,6 @@
   "yamlValidation": "Static contract checks only; no local YAML parser installed or full Actions schema pass claimed",
   "originalRevengeExports": 190,
   "originalDataExports": 7,
-  "definitionGeneratedOnDisk": false,
   "actualLibToolExecuted": false,
   "coffValidator": "Policy and explicit format-model tests; no actual Microsoft-generated archive qualification",
   "originalMetadataHarnessFiveFilesUnchanged": true,
@@ -26,18 +25,43 @@
     "mac-restore.disabled.json": "76b04b6e4b2b8afd770a85e4a2e26b3449280261826fbb71c91cadb02c6761fd",
     "mac-restore.workflow.yml": "d488e51b87ffc6aea7fb4a4fcfdd514d9b2e1c66ee50bbf1247beab545cffb61",
     "mac_restore.py": "8d9b1593aea1f65989ff4e916f5dfb2c61ea8e14c7aa2a355b585163bf70811d",
-    "README.md": "eaa66d4dd8e50706a6e23323bd8c9e0cedbb6b18a00404e12e2ead88d4d2e9ff",
+    "README.md": "a5452656953e1352293010fa87fe10d396a6e0a962c7b498e8720e8054a1e928",
     "revenge-export-contract.json": "283c00a1359e9df9f0908d75e954e0cf26d4544d34e293bed026b0ed5e943dfb",
     "run-lib.ps1": "f6da52579284e3573f459f23627a1ad0f2b349d79c25106dfd50840cfd148cdf",
-    "test_preparation.py": "32d728fb65bfb53f738bdaa38ee9abf55fe482433b24fba48c66007924b9e087",
+    "test_preparation.py": "f4209a096ca1a3ae009951cbaf4ee8508e2dc9f295b2daa43808868ab60aac5d",
     "windows-build-proposal.json": "c50f3911c695d11fd473bbec3c11a587576c0402343c4809e99e2188f19c8e79",
     "windows-import.disabled.json": "e2926a17775f5872f444d6703ef1f3bfe06a7df59dfde4cc3b4fefd04319607c",
     "windows_config.h": "99606496c4a3736aa303f43c524ddd676bf283860ad3a43ee13b2715c11cf89a",
-    "windows_import.py": "2c020051d089b15581cb4bdc159134b53326c08c1073d1800faf0c2f861e480b"
+    "windows_import.py": "ab88b6f9b64693ca07521a7a56cea7f3dab4b546f1550efb55da548c58970b98"
   },
   "ciDispatches": 0,
   "cacheTransfers": 0,
   "compilesOrLibExecutions": 0,
   "appsOrCaptureStarted": 0,
-  "mainOrRuntimePinWrites": 0
+  "mainOrRuntimePinWrites": 0,
+  "environmentRegressions": {
+    "passed": 4,
+    "scope": "Pure uppercase/mixed-case/missing-relative-ambiguous/directory models; no LIB/host execution"
+  },
+  "preservedActualFailure": {
+    "commit": "c32d045d2588c2d9fc2959c6a0aff3e7c97d6a2d",
+    "source": "aa493a1a064b7d9f39c6a3a21d8af6a11e6b8887",
+    "nonce": "381-import-win-20261130-9ef384c17b2f69a5",
+    "outcome": "FAIL_BEFORE_LIB_ENVIRONMENT_INITIALIZATION",
+    "definitionCreated": true,
+    "libraryToolStarted": false
+  },
+  "classifierWrapperConfigMacRequestsUnchangedFromAa493": [
+    "export_contract.py",
+    "revenge-export-contract.json",
+    "run-lib.ps1",
+    "windows_config.h",
+    "windows-build-proposal.json",
+    "mac_restore.py",
+    "mac-restore.workflow.yml",
+    "mac-restore.disabled.json",
+    "windows-import.disabled.json"
+  ],
+  "newExecutionAllocationUsed": false,
+  "definitionGeneratedByCorrectedRecipe": false
 }

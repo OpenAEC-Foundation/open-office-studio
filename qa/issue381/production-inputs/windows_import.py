@@ -2,13 +2,14 @@
 import hashlib
 import json
 import os
+import ntpath
 import platform
 import re
 import shutil
 import subprocess
 import sys
 import time
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 from export_contract import definition, exports, require, validate_archive, validate_table
 
@@ -22,6 +23,26 @@ LINK_SHA = 'a364af801a8539e4324d9489313dbf001d959128451fc99a27b24676bbac058f'
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def tool_environment(values, tool_directory):
+    # os.environ is case-insensitive on Windows; its plain dict copy is not.
+    # Normalize keys only, never values, and never log the environment.
+    environment = {}
+    for key, value in values.items():
+        canonical = key.upper()
+        require(canonical not in environment or environment[canonical] == value,
+                'Conflicting Windows environment key spellings')
+        environment[canonical] = value
+    system_root = environment.get('SYSTEMROOT')
+    require(isinstance(system_root,str) and PureWindowsPath(system_root).is_absolute(),
+            'Missing/invalid Windows SYSTEMROOT; no fallback')
+    require(Path(system_root).is_dir() and (Path(system_root)/'System32').is_dir(),
+            'Existing Windows root/System32 directories required; no fallback')
+    for name in ['CL','_CL_','LINK','_LINK_','LIB','INCLUDE','VS_UNICODE_OUTPUT']:
+        environment.pop(name,None)
+    environment['PATH'] = str(tool_directory)+';'+ntpath.join(system_root,'System32')
+    return environment
 
 
 def main():
@@ -55,16 +76,13 @@ def main():
     (out/'request.json').write_bytes(request_path.read_bytes())
     (out/'revenge.def').write_bytes(definition(table).encode('ascii'))
     args = [str(lib),'/NOLOGO','/MACHINE:X64','/DEF:'+str(out/'revenge.def'),'/OUT:'+str(out/'revenge.lib')]
-    environment = os.environ.copy()
-    for name in ['CL','_CL_','LINK','_LINK_','LIB','INCLUDE','VS_UNICODE_OUTPUT']:
-        environment.pop(name,None)
-    environment['PATH'] = str(lib.parent)+os.pathsep+str(Path(environment['SystemRoot'])/'System32')
-    pwsh = shutil.which('pwsh')
-    require(pwsh is not None,'Existing PowerShell host unavailable; no install')
     report = {'designation':'DERIVED IMPORT ARCHIVE ONLY; ORIGINAL REVENGE DLL UNCHANGED',
               'argv':args,'sourceDllSha256':DLL_SHA,'libToolSha256':LIB_SHA,'linkToolSha256':LINK_SHA,
               'originalProducerImportlibrary':False,'originalCompilerFlagsClaimed':False}
     try:
+        environment = tool_environment(os.environ,lib.parent)
+        pwsh = shutil.which('pwsh')
+        require(pwsh is not None,'Existing PowerShell host unavailable; no install')
         remaining = int(start+120-time.time()); require(remaining > 0,'Tool deadline')
         result = subprocess.run([pwsh,'-NoProfile','-File',str(HERE/'run-lib.ps1'),
                                  str(request_path),str(out)],cwd=out,env=environment,

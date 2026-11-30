@@ -111,6 +111,39 @@ class WindowsContract(unittest.TestCase):
             contract.validate_archive(wrong,one)
 
 
+class WindowsEnvironment(unittest.TestCase):
+    def test_actual_windows_uppercase_key_shape_and_inherited_options(self):
+        source={'SYSTEMROOT':r'C:\Windows','PATH':'old-path','CL':'bad','_CL_':'bad',
+                'LINK':'bad','_LINK_':'bad','LIB':'bad','INCLUDE':'bad','VS_UNICODE_OUTPUT':'bad',
+                'OOS_381_INPUT_NONCE':'test-nonce'}
+        original=dict(source)
+        with patch.object(Path,'is_dir',return_value=True):
+            result=windows_import.tool_environment(source,r'C:\PinnedMSVC\bin')
+        self.assertEqual(result['PATH'],r'C:\PinnedMSVC\bin;C:\Windows\System32')
+        self.assertEqual(result['OOS_381_INPUT_NONCE'],'test-nonce')
+        self.assertFalse({'CL','_CL_','LINK','_LINK_','LIB','INCLUDE','VS_UNICODE_OUTPUT'} & result.keys())
+        self.assertEqual(source,original)
+
+    def test_mixed_case_input_has_same_policy_and_preserves_values(self):
+        with patch.object(Path,'is_dir',return_value=True):
+            result=windows_import.tool_environment({'SystemRoot':r'C:\Windows','Path':'old',
+                                                   'lInK':'bad','Example':'VaLuE'},r'C:\Tools')
+        self.assertEqual(result['SYSTEMROOT'],r'C:\Windows')
+        self.assertEqual(result['EXAMPLE'],'VaLuE')
+        self.assertNotIn('LINK',result)
+        self.assertEqual(result['PATH'],r'C:\Tools;C:\Windows\System32')
+
+    def test_missing_relative_empty_or_ambiguous_root_stops(self):
+        for values in [{},{'SYSTEMROOT':''},{'SYSTEMROOT':'relative'},
+                       {'SYSTEMROOT':r'C:\Windows','SystemRoot':r'D:\Other'}]:
+            with self.subTest(values=values),self.assertRaises(ValueError):
+                windows_import.tool_environment(values,r'C:\Tools')
+
+    def test_nonexistent_system_directory_rejected(self):
+        with patch.object(Path,'is_dir',return_value=False),self.assertRaises(ValueError):
+            windows_import.tool_environment({'SYSTEMROOT':r'C:\Missing'},r'C:\Tools')
+
+
 class MacPolicy(unittest.TestCase):
     def test_phase_deadlines_share_pre_restore_epoch(self):
         request={'startEpoch':1000,'restoreDeadlineEpoch':1300,'metadataDeadlineEpoch':1600,'finalDeadlineEpoch':1900}
