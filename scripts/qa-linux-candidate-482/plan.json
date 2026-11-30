@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "ready": false,
+  "executionImplemented": false,
+  "reason": "Preparation only: exact official package binding and explicit root host allocation absent; extended native adapter not yet implemented",
+  "application": {
+    "commit": "7d34e682694dd5c9f4afaf525abd1627863e9883",
+    "tree": "5a2a8a1008183a8c88ad7f7fcdbfba9fd211f064",
+    "version": "2026.48.2"
+  },
+  "producer": {
+    "run": 46390319892,
+    "job": 141750862925,
+    "attempt": null,
+    "artifactId": null,
+    "artifactZipSha256": null,
+    "artifactBytes": null,
+    "packageMember": null,
+    "packageSha256": null,
+    "canonicalReportSha256": null,
+    "installedPayloadSha256": null
+  },
+  "allocation": null,
+  "host": {
+    "required": "disposable Linux CI VM, exclusive operator, no user GUI",
+    "proposedTimeoutMinutes": 25,
+    "startOnlyAfterRootAllocation": true
+  },
+  "scope": {
+    "398": "Suite Writer body/table CtrlBackspace, selection/repeat/mixed keys, UndoRedo, native save/fullquit/newPID/reopen and DOCX XML",
+    "399": "Suite Presentation direct title canvas CtrlBackspace, boundaries/selection/rapid/ordinaryBackspace, UndoRedo/native save/fullquit/newPID/reopen and PPTX XML",
+    "397": "Native feedback UI open/cancel + visibly disabled invalid Send only; no valid submit, no POST"
+  },
+  "sourceInputs": [
+    {
+      "path": "scripts/proef-native-linux-basis.mjs",
+      "bytes": 14471,
+      "sha256": "10be1e73a26e0bbaffabacdb272ca7563c1b9d892df39b203f6e6647dcb50868",
+      "gitBlob": "9be775c94fa988d7a3d18c189a4d5a8c8de9c6d2"
+    },
+    {
+      "path": "docs/tests/ctrl-backspace-20261130/preflight.docx",
+      "bytes": 36620,
+      "sha256": "0ade183fe9fae3e871b0590996afba8338f02e7fa59d2cf1699a0857d688c6dd",
+      "gitBlob": "c756393355133cd783e9ef23384b0a0fdae2dab3"
+    },
+    {
+      "path": "docs/tests/ctrl-backspace-20261130/pptx-baseline.pptx",
+      "bytes": 28316,
+      "sha256": "b0460aae3ae5fc7dd43a87e902da38471c9bb68206eaf2d289433e1bd19c97a2",
+      "gitBlob": "acc68df10b861e1f76634b4c1f64c284329dd72a"
+    },
+    {
+      "path": "docs/tests/ctrl-backspace-20261130/ctrl-backspace-baseline.docx",
+      "bytes": 36620,
+      "sha256": "93d117f4fb26f0d14a01adf2dd4459944aa9a003469fa4e787e4842d05ca980e",
+      "gitBlob": "d43e4f164cef3bb48d3458e8f8abeee74f3251fa"
+    },
+    {
+      "path": "docs/tests/ctrl-backspace-20261130/fixed-writer/report.json",
+      "bytes": 4043,
+      "sha256": "9fccf2ac576971a64085df79485afe12373a53b6ee82c77f31646c853712ff7e",
+      "gitBlob": "f14fb86b171c4435e7b0f2c0a382ffc25fff1570"
+    },
+    {
+      "path": "docs/tests/issue399-20261130/retained/browser4/executed-browser.mjs",
+      "bytes": 6888,
+      "sha256": "db8d6aedbf9f86dd0b9330eafe10adab965ed91370f01bb7b045f852a926661a",
+      "gitBlob": "822113c41f94c2b84f126e98fd1d65e8b6b0ae28"
+    },
+    {
+      "path": "src/feedback/FeedbackKnop.tsx",
+      "bytes": 5472,
+      "sha256": "548a722173338eaab59da9849b7d57920fc6c0d00022b5509e62042e0a825b10",
+      "gitBlob": "6e3559532e46b66931c6cf4e388ce82554555bc2"
+    }
+  ],
+  "preflight": [
+    "Verify attempt-specific successful Linux job/source/tree/version and official unexpired artifact metadata; entire actual archive and exact package/report hash binding before install",
+    "Compare independently extracted DEB ELF==installed==actual running executable; app identity/version, own XDG profile, no unrelated app/session, dependencies and bundled runtime independently recorded",
+    "Before matrix: actual native focused intended field + pointer/keyboard delivery, physical Linux Control shortcuts, real save to known filesystem path, normal app quit with exit observation then newPID reopen and independent XML",
+    "Capture read-only actual focus/selection/caret/event trace before keys and before guardfailure; no engine/DOM content setters or diagnostic bridge",
+    "Use Linux native text input boundary observations for same Unicode/punctuation fixtures; older Windows browser records are references, not Linux passes"
+  ],
+  "feedbackSafety": [
+    "Keep required title or description empty at every checkpoint; read real disabled submit state",
+    "Never click Send, press Enter in form, call feedback service/IPC/transport, supply real personal data, or issue network POST",
+    "Open/cancel through actual visible UI; verify document content/selection unchanged in saved XML after modal input; network/transport success not certified"
+  ],
+  "cleanup": [
+    "Save raw reports/PNGs/source+saved artifacts before cleanup",
+    "Request real normal app window close/quit while saved and observe actual owned process and WebKit children exit; only then DELETE WebDriver session",
+    "Driver/session process teardown is not proof of normal application quit; forced fallback retained as cleanup-only FAIL/OPEN for that gate",
+    "Close only owned driver/Xvfb/DBus/OS processes and profiles; preserve failures; no shared/user processes"
+  ],
+  "limits": [
+    "No local app/capture or CI started in preparation",
+    "No new product build/parent7app download or product/SDK/release edits",
+    "Only Linux Suite DEB if exact allocated contract says so; no AppImage/standalone/otherOS/browser pass inferred",
+    "No main/tag/publication; no issue registration or automatic next scope"
+  ]
+}

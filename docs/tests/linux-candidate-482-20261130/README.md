@@ -1,0 +1,81 @@
+# Linux Suite extended candidate QA — preparation only
+
+Exclusive allocation from the integration coordinator: Linux Suite Writer #398,
+Presentation #399 and feedback #397 UI-only. No previous #30 format task resumes.
+Windows word deletion remains with its owner; Mac remains with 6f92. The existing
+generic Linux native roundtrip in the producer job is a separate bounded test.
+
+Application C is `7d34e682694dd5c9f4afaf525abd1627863e9883`, tree
+`5a2a8a1008183a8c88ad7f7fcdbfba9fd211f064`, version `2026.48.2`.
+Producer run `46390319892`, Linux job `141750862925` was supplied as building.
+No successful conclusion, attempt, artifact, ZIP/package digest or runner allocation
+is asserted by this preparation. The plan deliberately leaves those fields null.
+
+## Reviewable minimum and host capability
+
+`scripts/qa-linux-candidate-482/plan.json` binds seven original Git inputs, the
+proposed native gates, case boundaries, 25-minute host budget and cleanup rules.
+`node scripts/qa-linux-candidate-482/prepare.mjs --inspect` checks the immutable
+source/tree and original input bytes offline. Any other invocation refuses to run.
+There is no workflow, trigger, downloader, installer or dispatch in this handoff.
+The extended native execution adapter is **not yet implemented**; this is an
+intentionally disabled preparation scaffold, not an executable acceptance claim.
+
+Reuse the candidate's `scripts/proef-native-linux-basis.mjs` Tauri 2.1.0 /
+WebKitGTK WebDriver / Xvfb / DBus and real W3C keyboard/filesystem route after
+allocation. Required host tools are apt/DEB tooling, WebKitGTK 4.1 and its driver,
+tauri-driver 2.1.0, Xvfb/DBus and Node. Candidate desktop workflow supplies the
+generic route, but it proves neither current extended readiness nor host capacity.
+Our Windows workstation is not a Linux native host. No local GUI is permitted.
+
+The generic driver deletes its WebDriver session before checking process exit.
+That cannot be borrowed as normal app-quit proof. The extension must first issue
+the app's ordinary close/window-close request, record actual owned app and WebKit
+exit, then dispose the driver session. Forced cleanup is never normal-quit PASS.
+The generic driver reports checkout HEAD as app source; the new adapter must
+separate immutable application C from the later QA-harness commit and bind both.
+
+## Proposed execution, after explicit package and host allocation
+
+1. Verify attempt-specific successful producer/job/source/version, entire official
+   artifact bytes, exact Suite DEB/report member hashes, independent DEB ELF equals
+   installed and running executable, native identity and isolated XDG profile.
+   Never rebuild the app or fetch a seven-app parent without a new contract.
+2. Short focus/Control/save/fullquit/newPID/reopen preflight first. Capture actual
+   active element, visible target, caret/selection and keyboard events before keys
+   and on guard failure. Observe through read-only probes; do not mutate editor
+   models, DOM content or SDK state to force a pass.
+3. #398: source-derived body and table word deletion; spaces/punctuation, Dutch,
+   combining accent, family emoji, middle/start/selection, repeat and mixed keys;
+   persisted delete/Undo/Redo checkpoints. Reopen after normal app exit in a new
+   process, type again and independently inspect actual DOCX XML. UTF-8 document
+   fixtures avoid assuming Unicode key injection works. Retained Windows evidence
+   is source/reference material only; qualify actual Linux input boundaries.
+4. #399: actual direct-title-canvas route, same boundary families plus ordinary
+   Backspace and rapid mixed input; saved title/paragraph/runs checked independently
+   from PPTX XML; Undo/Redo and normal app quit/newPID/reopen/type. The retained
+   `browser4/executed-browser.mjs` supplies route/case knowledge, not a native
+   adapter. `qa/issue399/browser.mjs` mentioned in the old README is absent in C.
+   Outline or model mutation cannot substitute for direct-canvas input.
+5. #397: visible feedback-button open, context matches Linux Suite/version, real
+   invalid Send is disabled, Cancel/Escape closes, modal focus isolates document.
+   Keep a required field empty at all times; never click Send, press Enter, invoke
+   service/IPC/transport or make a feedback POST. No real personal data or network
+   delivery acceptance. Optional native-input boundary observation stays invalid.
+6. Save raw artifact/run/job/source/package/focus/PID/XML/PNG receipts. Review actual
+   saved/reopened screenshots separately from XML. Close only owned resources and
+   preserve failures, including incomplete cases. No full-suite/other-OS pass.
+
+Time proposal: one exclusive disposable host with a **25-minute execution cap**,
+after adapter review, exact bytes and allocation. That is a runner budget, not a
+guarantee that all cases pass; slow or failed cases stay OPEN with evidence. Package
+queue/download time and unimplemented adapter work are not hidden in a completion
+promise. No full platform control is currently certified by this preparation.
+
+## Preparation result
+
+Offline source/tree/seven-input inspection PASS; JS syntax PASS. No installer or
+artifact download, app build, native process, CI job, test registration, feedback
+POST, issue registration, local browser/capture or product change occurred.
+`ready=false`, `executionImplemented=false`, allocation and all package fields null.
+No shared/product/release files changed, no main/tag/publication or automatic resume.

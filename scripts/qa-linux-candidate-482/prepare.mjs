@@ -1,0 +1,23 @@
+/** Offline preparation inspection only. No install, download, driver or dispatch. */
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+const plan = JSON.parse(await readFile(new URL('./plan.json', import.meta.url)));
+assert.equal(plan.application.commit, '7d34e682694dd5c9f4afaf525abd1627863e9883');
+assert.equal(plan.application.tree, '5a2a8a1008183a8c88ad7f7fcdbfba9fd211f064');
+assert.equal(plan.application.version, '2026.48.2');
+assert.equal(plan.ready, false);
+assert.equal(plan.executionImplemented, false);
+assert.equal(plan.allocation, null);
+assert.equal(execFileSync('git', ['rev-parse', `${plan.application.commit}^{tree}`], {encoding:'utf8'}).trim(), plan.application.tree);
+for (const input of plan.sourceInputs) {
+  const bytes = execFileSync('git', ['show', `${plan.application.commit}:${input.path}`]);
+  assert.equal(bytes.length, input.bytes);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), input.sha256);
+  assert.equal(createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex'), input.gitBlob);
+}
+if (process.argv.slice(2).join(' ') !== '--inspect') {
+  throw new Error('BLOCKED: preparation-only harness; no execution adapter, exact package binding or root host allocation. No native action performed.');
+}
+console.log(JSON.stringify({status:'prepared-disabled', source:plan.application, verifiedGitInputs:plan.sourceInputs.length, executionImplemented:false, ready:false, packageBindingPresent:false, allocationPresent:false, nativeResult:'NOT RUN'}, null, 2));
