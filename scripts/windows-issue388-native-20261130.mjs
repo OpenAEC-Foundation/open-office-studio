@@ -36,6 +36,7 @@ const api=(path,jq)=>JSON.parse(execFileSync('gh',['api',`repos/OpenAEC-Foundati
 const report={status:'running',identity,harnessCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8',windowsHide:true}).trim(),harnessSha256:sha(await readFile(new URL(import.meta.url))),checks:[],errors:[],cleanup:{},signatureObservations:[],platform:'Isolated github-hosted Windows / installed unsigned Desktop NSIS / actual WebView2 pointer and keyboard',limits:['Unsigned DEV build only; not signed release acceptance','Only #388, not broad Writer acceptance']};
 let app,browser,page,policy,installation;
 const processes=[];
+const receiptTasks=[];
 const env={...process.env,APPDATA:join(out,'profile/Roaming'),LOCALAPPDATA:join(out,'profile/Local')};
 for(const key of ['GH_TOKEN','GITHUB_TOKEN','OPENAEC_CONVERSIE_PROGRAMMA','OPENAEC_CONVERSIE_PROFIEL'])delete env[key];
 const documentPath=join(out,'unused-default.docx');
@@ -67,6 +68,7 @@ async function startApplication(exe, port, path = documentPath, tableBaseline = 
   app = spawn(exe, [path], { env, cwd: dirname(exe), stdio: ["ignore", "pipe", "pipe"] });
   const run = { pid: app.pid, executable: exe, stdout: "", stderr: "" };
   processes.push({ process: app, record: run });
+  run.requestedDocument=path;
   for (const type of ["stdout", "stderr"]) app[type].on("data", b => run[type] = (run[type] + b).slice(-32_000));
   app.once("error", e => run.error = String(e));
   app.once("exit", (code, signal) => run.exit = { code, signal });
@@ -75,7 +77,31 @@ async function startApplication(exe, port, path = documentPath, tableBaseline = 
     try { browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`, { timeout: 1000 }); return true; } catch { return false; }
   }, "Actual installed WebView2 must be accessible", 90_000);
   page = await waitFor(() => browser.contexts().flatMap(c => c.pages()).find(p => /tauri|localhost/.test(p.url())), "Native page");
+  run.processIdentity=JSON.parse(ps(`Get-CimInstance Win32_Process -Filter 'ProcessId=${app.pid}' | Select-Object ProcessId,ParentProcessId,ExecutablePath,CommandLine | ConvertTo-Json -Compress`));
+  assert.equal(resolve(run.processIdentity.ExecutablePath).toLowerCase(),resolve(exe).toLowerCase());
+  assert(run.processIdentity.CommandLine.includes(path),'Actual native process command line must carry the intended document path');
+  run.cdpProcessChain=JSON.parse(ps(`$taskPeer=Get-NetTCPConnection -LocalPort ${port} -State Listen | Select-Object -First 1;$taskPid=$taskPeer.OwningProcess;$taskChain=@();for($taskDepth=0;$taskPid -and $taskDepth -lt 12;$taskDepth++){$taskInfo=Get-CimInstance Win32_Process -Filter "ProcessId=$taskPid";if(!$taskInfo){break};$taskChain+=@{pid=[int]$taskInfo.ProcessId;parent=[int]$taskInfo.ParentProcessId;exe=$taskInfo.ExecutablePath};$taskPid=$taskInfo.ParentProcessId};ConvertTo-Json -InputObject @($taskChain) -Compress`));
+  assert(run.cdpProcessChain.some(p=>p.pid===app.pid),'Actual CDP listener must belong to this newly launched app process tree');
   page.setDefaultTimeout(30_000);
+  // Observation only: no route interception, engine setter or IPC replacement.
+  run.ipcReceipts=[];
+  const commands=new Set(['claim_systeembestand','lees_werkbestand','bewaar_document','vergeet_werkbestand','conversie_status']);
+  const commandOf=request=>{try{return decodeURIComponent(new URL(request.url()).pathname.slice(1));}catch{return '';}};
+  run.ipcObservationLimit='Passive network observation begins only after CDP attach; absent events do not establish absent IPC. conversie_status supplies a post-attach visibility control.';
+  page.on('request',request=>{
+    const command=commandOf(request);if(!commands.has(command))return;
+    receiptTasks.push((async()=>{
+      const h=await request.allHeaders();const token=h['x-office-token'];
+      run.ipcReceipts.push({kind:'request',command,at:Date.now(),format:h['x-office-ext']??null,tokenSha256:token?sha(Buffer.from(token)):null});
+    })().catch(e=>run.ipcReceipts.push({kind:'observation-error',error:String(e)})));
+  });
+  page.on('response',response=>{
+    const command=commandOf(response.request());if(!commands.has(command)||command==='lees_werkbestand')return;
+    receiptTasks.push((async()=>{
+      const body=await response.json();
+      run.ipcReceipts.push({kind:'response',command,at:Date.now(),httpStatus:response.status(),status:body?.status??null,tokenSha256:body?.token?sha(Buffer.from(body.token)):null,name:body?.naam??null});
+    })().catch(e=>run.ipcReceipts.push({kind:'observation-error',command,error:String(e)})));
+  });
   page.on("pageerror", e => report.errors.push(String(e)));
   await page.waitForFunction(() => typeof window.__TAURI_INTERNALS__?.invoke === "function");
   assert.equal(await page.evaluate(() => Boolean(window.__writerApis || window.__writerWarmup)), false, "No compiled diagnostic editor bridge");
@@ -188,6 +214,7 @@ try {
     await page.screenshot({path:join(out,'failure.png')}).catch(()=>{});
   }
 } finally {
+  await Promise.race([Promise.allSettled(receiptTasks),delay(5000)]);
   await browser?.close().catch(()=>{});
   for(const {process:proc,record} of processes){
     if(isAlive(proc)){

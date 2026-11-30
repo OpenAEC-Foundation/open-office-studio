@@ -64,7 +64,13 @@ export async function testNativeFindReplace({ out, exe, port, startApplication, 
   }
   async function save(expected) {
     await page.keyboard.press("Control+s");
-    const state = await waitFor(async()=>{ const s=await disk(); return JSON.stringify(s.cells)===JSON.stringify(expected)?s:null; },"Real native CtrlS must persist exact DOCX cell text");
+    let state;
+    try {
+      state = await waitFor(async()=>{ const s=await disk(); return JSON.stringify(s.cells)===JSON.stringify(expected)?s:null; },"Real native CtrlS must persist exact DOCX cell text");
+    } catch (error) {
+      evidence.failedSave={expected,actualDisk:await disk(),ui:await page.evaluate(()=>({title:document.title,active:document.activeElement?.outerHTML.slice(0,700),dialogs:[...document.querySelectorAll('[role="dialog"]')].map(d=>d.textContent.slice(0,4000)),messages:[...document.querySelectorAll('.office-melding')].map(m=>m.textContent)}))};
+      throw error;
+    }
     assert(state.secondCellBold,"Bold formatting in independent control cell retained");
     if(plan.styleCells) assert.deepEqual(state.styleControls,plan.expectedStyleControls,"All explicit positive style and heading controls retained");
     await page.waitForFunction(()=>!/[•●]/.test(document.title));
