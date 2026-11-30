@@ -8,6 +8,7 @@ import zipfile
 
 archive, member, output = sys.argv[1:]
 with zipfile.ZipFile(archive) as z:
+    assert len(z.infolist()) == 1, "Approved Office-only artifact has exactly one member"
     matches = [info for info in z.infolist() if info.filename == member]
     assert len(matches) == 1, "Exactly one frozen installer member must exist"
     info = matches[0]
