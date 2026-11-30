@@ -29,7 +29,7 @@ async function snapshots(page){
     const db=await new Promise((ok,no)=>{const r=indexedDB.open('open-office-studio-standaardsjablonen',1);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});
     try{
       const tx=db.transaction(['voorkeuren','kopieen']);
-      const rows=await Promise.all(['voorkeuren','kopieen'].map(store=>new Promise((ok,no)=>{const r=tx.objectStore(store).getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);}))); 
+      const rows=await Promise.all(['voorkeuren','kopieen'].map(store=>new Promise((ok,no)=>{const r=tx.objectStore(store).getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);})));
       const copies=await Promise.all(rows[1].map(async row=>({id:row.id,module:row.soort,size:row.bytes.length,sha256:[...new Uint8Array(await crypto.subtle.digest('SHA-256',row.bytes))].map(v=>v.toString(16).padStart(2,'0')).join('')})));
       return {preferences:rows[0].sort((a,b)=>a.soort.localeCompare(b.soort)),copies:copies.sort((a,b)=>a.id.localeCompare(b.id))};
     }finally{db.close();}
