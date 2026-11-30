@@ -1,0 +1,75 @@
+"""Fail-closed original Linux artifacts only; dormant until root allocation."""
+import hashlib,json,os,re,stat,subprocess,tempfile,zipfile
+from datetime import datetime
+from pathlib import Path,PurePosixPath
+
+PLAN=Path(__file__).with_name('plan.json')
+config=json.loads(PLAN.read_bytes());p=config['producer'];app=config['application']
+assert config['ready'] and config['executionImplemented'], 'BLOCKED: disabled candidate QA'
+allocation=config['allocation'];assert allocation['approved'] and allocation['host']=='ubuntu-22.04'
+assert os.environ['GITHUB_ACTIONS']=='true' and os.environ['RUNNER_ENVIRONMENT']=='github-hosted'
+assert os.environ['OOS_ALLOCATION_TOKEN']==allocation['token']
+assert os.environ['GITHUB_WORKFLOW_REF']==allocation['workflowRef']
+if allocation.get('executionRun'):assert os.environ['GITHUB_RUN_ID']==str(allocation['executionRun'])
+assert app==dict(commit='7d34e682694dd5c9f4afaf525abd1627863e9883',tree='5a2a8a1008183a8c88ad7f7fcdbfba9fd211f064',version='2026.48.2')
+assert (p['run'],p['job'],p['attempt'])==(46390319892,141750862925,1)
+repo='OpenAEC-Foundation/open-office-studio';assert os.environ['GITHUB_REPOSITORY']==repo
+def api(path):return subprocess.check_output(['gh','api',f'repos/{repo}/{path}'])
+def sha(b):return hashlib.sha256(b).hexdigest()
+def write(path,v):path.write_text(json.dumps(v,indent=2)+'\n')
+out=Path('.local/linux-candidate-482-input');out.mkdir(parents=True,exist_ok=False)
+attempt=json.loads(api(f"actions/runs/{p['run']}/attempts/{p['attempt']}"))
+assert attempt['id']==p['run'] and attempt['run_attempt']==p['attempt'] and attempt['head_sha']==app['commit']
+assert attempt['path']=='.github/workflows/desktop.yml'
+# Overall workflow conclusion is preserved, never substituted for this Linux job.
+job=json.loads(api(f"actions/jobs/{p['job']}"))
+assert job['run_id']==p['run'] and job['run_attempt']==p['attempt'] and job['head_sha']==app['commit']
+assert job['status']=='completed' and job['conclusion']=='success'
+jobs=json.loads(api(f"actions/runs/{p['run']}/attempts/{p['attempt']}/jobs?per_page=100"))['jobs']
+assert any(j['id']==p['job'] for j in jobs)
+required=['Linux-pakket bouwen','Linux-installers werkelijk uitpakken en controleren','Pakketrapport bewaren','Native Linux Writer edit, save and full application reopen','Preserve actual native Linux roundtrip proof']
+for name in required:
+ matches=[s for s in job['steps'] if s['name']==name];assert len(matches)==1 and matches[0]['conclusion']=='success',name
+write(out/'producer-attempt.json',attempt);write(out/'producer-job.json',job)
+def artifact(pin,name,member,limit):
+ meta=json.loads(api(f"actions/artifacts/{pin['id']}"))
+ assert meta['id']==pin['id'] and meta['name']==name and not meta['expired']
+ assert meta['workflow_run']['id']==p['run'] and meta['workflow_run']['head_sha']==app['commit']
+ assert meta['digest']=='sha256:'+pin['sha256'] and meta['size_in_bytes']==pin['bytes']
+ assert job['started_at']<=meta['created_at']<=job['completed_at'], 'Attempt/job time binding'
+ assert 0<pin['bytes']<limit
+ raw=out/(name+'.zip')
+ with raw.open('xb') as f:subprocess.run(['gh','api',f"repos/{repo}/actions/artifacts/{pin['id']}/zip"],stdout=f,check=True)
+ assert raw.stat().st_size==pin['bytes']
+ with raw.open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==pin['sha256']
+ write(out/(name+'-metadata.json'),meta)
+ with zipfile.ZipFile(raw) as z:
+  entries=z.infolist();assert len(entries)==len({e.filename for e in entries})<1000
+  assert sum(e.file_size for e in entries)<4*1024**3
+  for e in entries:
+   path=PurePosixPath(e.filename);assert not path.is_absolute() and '..' not in path.parts and '\\' not in e.filename and ':' not in e.filename and not stat.S_ISLNK(e.external_attr>>16)
+  assert member in z.namelist() and len([x for x in entries if x.filename==member])==1
+  data=z.read(member)
+ return data
+archivePin=dict(id=p['artifactId'],sha256=p['artifactZipSha256'],bytes=p['artifactBytes'])
+reportPin=p['reportArtifact']
+rawReport=artifact(reportPin,'pakketcontrole-Linux',p['reportMember'],2*1024**2)
+assert sha(rawReport)==p['canonicalReportSha256'];(out/'canonical-report.json').write_bytes(rawReport)
+report=json.loads(rawReport)
+assert report['platform']=='linux' and report['programma']=='open-office-studio' and report['versie']==app['version']
+data=artifact(archivePin,'open-office-studio-Linux',p['packageMember'],2*1024**3)
+assert sha(data)==p['packageSha256'] and len(data)==p['packageBytes']
+name=PurePosixPath(p['packageMember']).name;assert name=='open-office-studio_2026.48.2_amd64.deb'
+entry=[x for x in report['pakketten'] if x['naam']==name];assert len(entry)==1 and entry[0]['sha256']==p['packageSha256'] and entry[0]['bytes']==len(data)
+package=out/name;package.write_bytes(data)
+for field,wanted in [('Package','open-office-studio'),('Version',app['version']),('Architecture','amd64')]:
+ assert subprocess.check_output(['dpkg-deb','--field',str(package),field],text=True).strip()==wanted
+with tempfile.TemporaryDirectory(prefix='candidate482-payload-') as temp:
+ subprocess.run(['dpkg-deb','--extract',str(package),temp],check=True)
+ binary=Path(temp)/'usr/bin/open-office-studio';b=binary.read_bytes();assert b[:6]==b'\x7fELF\x02\x01'
+ payload=sha(b)
+ if p.get('installedPayloadSha256'):assert payload==p['installedPayloadSha256']
+ desktop=list((Path(temp)/'usr/share/applications').glob('*.desktop'));assert len(desktop)==1
+ desktopText=desktop[0].read_text();assert 'open-office-studio' in desktopText
+write(out/'verified.json',dict(status='verified-original-artifacts-deb-report-payload',application=app,producer=p,payloadSha256=payload,canonicalReportSha256=sha(rawReport),desktop=desktopText,package=str(package.resolve()),executionRun=os.environ['GITHUB_RUN_ID'],harness=os.environ['GITHUB_SHA']))
+print(json.dumps(dict(status='verified',package=str(package),payloadSha256=payload)))

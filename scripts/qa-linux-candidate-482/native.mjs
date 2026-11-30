@@ -1,0 +1,172 @@
+/** Dormant native adapter. Requires an explicitly allocated, verified installed package. */
+import assert from 'node:assert/strict';
+import {spawn,execFileSync} from 'node:child_process';
+import {mkdir,readFile,writeFile,copyFile,readdir,realpath,rm} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {createServer} from 'node:net';
+import {resolve,join,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {setTimeout as delay} from 'node:timers/promises';
+const here=dirname(fileURLToPath(import.meta.url)), sha=b=>createHash('sha256').update(b).digest('hex');
+const config=JSON.parse(await readFile(join(here,'plan.json')));
+assert.equal(config.ready,true,'BLOCKED: root has not released execution');
+assert.equal(config.executionImplemented,true,'BLOCKED: adapter has not been reviewed/activated');
+assert.equal(process.platform,'linux');assert.equal(process.env.GITHUB_ACTIONS,'true');
+assert.equal(process.env.RUNNER_ENVIRONMENT,'github-hosted');
+assert(config.allocation?.approved===true && config.allocation.host==='ubuntu-22.04');
+assert.equal(process.env.OOS_ALLOCATION_TOKEN,config.allocation.token,'Exact root allocation token required');
+assert.equal(process.env.GITHUB_WORKFLOW_REF,config.allocation.workflowRef,'Exact allocated workflow/ref required');
+if(config.allocation.executionRun)assert.equal(process.env.GITHUB_RUN_ID,String(config.allocation.executionRun));
+const app='/usr/bin/open-office-studio',out=resolve(process.argv[2]||'.local/linux-candidate-482-native');
+const contract=JSON.parse(await readFile('.local/linux-candidate-482-input/verified.json'));
+assert.deepEqual(contract.application,config.application);
+assert.equal(contract.status,'verified-original-artifacts-deb-report-payload');
+assert.equal(contract.producer.job,config.producer.job);assert.equal(contract.producer.attempt,config.producer.attempt);
+assert.equal(contract.producer.artifactId,config.producer.artifactId);
+assert.equal(contract.producer.artifactZipSha256,config.producer.artifactZipSha256);
+assert.match(contract.payloadSha256,/^[a-f0-9]{64}$/);
+if(config.producer.installedPayloadSha256)assert.equal(contract.payloadSha256,config.producer.installedPayloadSha256);
+assert.equal(sha(await readFile(app)),contract.payloadSha256,'Actual installed executable equals independently extracted exact DEB');
+await mkdir(out,{recursive:true});
+const sourceDir=resolve(process.env.OOS_CANDIDATE_SOURCE||'.local/application-source');
+assert.equal(execFileSync('git',['-C',sourceDir,'rev-parse','HEAD'],{encoding:'utf8'}).trim(),config.application.commit);
+assert.equal(execFileSync('git',['-C',sourceDir,'rev-parse','HEAD^{tree}'],{encoding:'utf8'}).trim(),config.application.tree);
+const profile=join(out,'profile'),env={...process.env,XDG_CONFIG_HOME:join(profile,'config'),XDG_DATA_HOME:join(profile,'data'),GDK_BACKEND:'x11',LIBGL_ALWAYS_SOFTWARE:'1',WEBKIT_DISABLE_DMABUF_RENDERER:'1'};
+assert.equal(env.OPENAEC_CONVERSIE_PROGRAMMA,undefined);assert.equal(env.OPENAEC_CONVERSIE_PROFIEL,undefined);
+const report={status:'running',application:config.application,harness:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),contract,steps:[],cases:[],lifecycle:[],cleanup:{},limits:['Suite DEB only; Xvfb/software graphics; no standalone/AppImage/otherOS/browser pass','#397 UI invalid/cancel only; never feedback POST or successful transport claim']};
+let session,driver,port,driverLog='',currentKind,currentFile,primaryError;
+let deadline=Date.now()+25*60*1000;
+const shutdown=new AbortController();
+for(const signal of ['SIGTERM','SIGINT'])process.once(signal,()=>{deadline=Date.now();shutdown.abort(Error('Allocated host deadline/stop'));});
+const record=v=>report.steps.push(v);
+async function request(method,route,body){
+ assert(Date.now()<deadline,'Absolute native 25-minute deadline exceeded');
+ const response=await fetch(`http://127.0.0.1:${port}${route}`,{method,headers:{'content-type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.any([shutdown.signal,AbortSignal.timeout(30000)])});
+ const result=await response.json();if(!response.ok||result.value?.error)throw Error(JSON.stringify(result));return result.value;
+}
+const evaluate=(script,args=[])=>request('POST',`/session/${session}/execute/sync`,{script,args});
+const evaluateAsync=(script,args=[])=>request('POST',`/session/${session}/execute/async`,{script,args});
+async function wait(check,message,ms=45000){const end=Math.min(deadline,Date.now()+ms);let last;while(Date.now()<end){try{const value=await check();if(value)return value;}catch(e){last=String(e);}await delay(150);}throw Error(`${message}; ${last||''}`);}
+async function pids(){const ids=[];for(const pid of await readdir('/proc'))if(/^\d+$/.test(pid)){try{if(await realpath(`/proc/${pid}/exe`)===await realpath(app))ids.push(Number(pid));}catch{}}return ids;}
+async function profileProcesses(){const rows=[];for(const pid of await readdir('/proc'))if(/^\d+$/.test(pid)){try{const e=(await readFile(`/proc/${pid}/environ`)).toString().split('\0');if(e.includes('XDG_CONFIG_HOME='+env.XDG_CONFIG_HOME))rows.push({pid:Number(pid),executable:await realpath(`/proc/${pid}/exe`)});}catch{}}return rows;}
+async function element(css){const value=await request('POST',`/session/${session}/element`,{using:'css selector',value:css});return value['element-6066-11e4-a52e-4f735466cecf'];}
+async function click(css){const id=await element(css);await request('POST',`/session/${session}/element/${id}/click`,{});}
+const down=value=>({type:'keyDown',value}),up=value=>({type:'keyUp',value});
+async function keys(actions){await request('POST',`/session/${session}/actions`,{actions:[{type:'key',id:'native-keyboard',actions}]});await request('DELETE',`/session/${session}/actions`);}
+async function press(key,modifier){await keys([...(modifier?[down(modifier)]:[]),down(key),up(key),...(modifier?[up(modifier)]:[])]);}
+async function type(text){await keys([...text].flatMap(k=>[down(k),up(k)]));}
+const K={CTRL:'\uE009',SHIFT:'\uE008',HOME:'\uE011',END:'\uE010',LEFT:'\uE012',BACK:'\uE003',ESC:'\uE00C'};
+async function screenshot(name){const data=await request('GET',`/session/${session}/screenshot`);await writeFile(join(out,name+'.png'),Buffer.from(data,'base64'));}
+async function probe(label){const value=await evaluate(`const e=document.activeElement;return {documentHasFocus:document.hasFocus(),active:e?{tag:e.tagName,role:e.getAttribute('role'),testid:e.getAttribute('data-testid'),connected:e.isConnected,readOnly:!!e.readOnly,contentEditable:e.isContentEditable}:null,start:e?.selectionStart??null,end:e?.selectionEnd??null,selection:String(getSelection()),keys:window.__candidateKeyTrace||[]}`);record({label,focus:value});await writeFile(join(out,'progress.json'),JSON.stringify(report,null,2));return value;}
+async function focus(kind){
+ if(kind==='writer'){
+  await click('.canvas-page canvas');
+  const value=await probe('writer-before-guard');
+  assert(value.documentHasFocus&&value.active?.testid==='yrs-input'&&!value.active.readOnly,'Actual Writer keyboard input must own focus');
+  await press(K.HOME,K.CTRL);await press(K.END);
+ }else{
+  // Actual title geometry resolved independently through the fixture's placeholder/layout.
+  const geometry=JSON.parse(execFileSync('python3',['-B',join(here,'files.py'),'inspect',currentFile],{encoding:'utf8'})).titleHitpoint;
+  const point=await evaluate(`const e=[...document.querySelectorAll('[data-testid="pptx-slide-canvas"]')].find(e=>e.getClientRects().length);if(!e)return null;const r=e.getBoundingClientRect();return {x:r.x+r.width*arguments[0].x,y:r.y+r.height*arguments[0].y,width:r.width,height:r.height}`,[geometry]);
+  assert(point&&point.width>100&&point.height>100);record({presentationHitpoint:point});
+  await request('POST',`/session/${session}/actions`,{actions:[{type:'pointer',id:'native-mouse',parameters:{pointerType:'mouse'},actions:[{type:'pointerMove',duration:100,x:Math.round(point.x),y:Math.round(point.y)},{type:'pointerDown',button:0},{type:'pointerUp',button:0},{type:'pause',duration:80},{type:'pointerDown',button:0},{type:'pointerUp',button:0}]}]});
+  const value=await probe('presentation-before-guard');
+  assert(value.documentHasFocus&&value.active?.role==='application'&&value.active.connected,'Actual connected SDK stage must own keyboard focus; no textarea predicate');
+  await press(K.HOME);await press(K.END);
+ }
+}
+async function launch(kind,file){
+ assert.deepEqual(await pids(),[],'No previous Suite process may remain');currentKind=kind;currentFile=file;
+ const value=await request('POST','/session',{capabilities:{alwaysMatch:{'tauri:options':{application:app,args:[file]}}}});session=value.sessionId;assert(session);
+ await wait(()=>evaluate(`return [...document.querySelectorAll(arguments[0])].some(e=>e.getClientRects().length)`,[kind==='writer'?'[data-testid=yrs-input]':'[data-testid=pptx-slide-canvas]']),'Native intended document did not render',90000);
+ assert.equal(await evaluate('return typeof window.__TAURI_INTERNALS__?.invoke'),'function');
+ assert.equal(await evaluate('return Boolean(window.__writerApis||window.__writerWarmup||window.__writerSpelling)'),false);
+ const metadata=await evaluateAsync(`const done=arguments[arguments.length-1];Promise.all(['plugin:app|identifier','plugin:app|version','plugin:app|name','conversie_status'].map(cmd=>window.__TAURI_INTERNALS__.invoke(cmd))).then(v=>done({identifier:v[0],version:v[1],name:v[2],runtime:v[3]}),e=>done({error:String(e)}));`);
+ record({nativeMetadata:metadata});assert(!metadata.error);assert.equal(metadata.identifier,'org.openaec.office-studio');assert.equal(metadata.version,config.application.version);
+ assert.equal(metadata.runtime.bron,'meegeleverd');assert.equal(metadata.runtime.profiel,'veilig');
+ const runtimePath=await realpath(metadata.runtime.pad);assert(runtimePath.includes('/kantoorruntime/')&&runtimePath.startsWith('/usr/'),'Own installed private runtime required');
+ await evaluate(`window.__candidateKeyTrace=[];for(const type of ['keydown','keyup','beforeinput','input'])window.addEventListener(type,e=>{const v={type:e.type,key:e.key,ctrl:e.ctrlKey,alt:e.altKey,shift:e.shiftKey,inputType:e.inputType,target:e.target?.tagName,role:e.target?.getAttribute('role'),prevented:e.defaultPrevented};window.__candidateKeyTrace.push(v);queueMicrotask(()=>v.prevented=e.defaultPrevented)},true)`);
+ const ids=await pids();assert.equal(ids.length,1);const pid=ids[0];
+ assert.equal(sha(await readFile(`/proc/${pid}/exe`)),contract.payloadSha256);
+ const procEnv=(await readFile(`/proc/${pid}/environ`)).toString().split('\0');assert(procEnv.includes('XDG_CONFIG_HOME='+env.XDG_CONFIG_HOME)&&procEnv.includes('XDG_DATA_HOME='+env.XDG_DATA_HOME));
+ report.lifecycle.push({event:'launch',pid,file,kind,actualExecutable:await realpath(`/proc/${pid}/exe`),ownProfile:env.XDG_CONFIG_HOME});
+ await screenshot(`${kind}-${report.lifecycle.length}-loaded`);await focus(kind);return pid;
+}
+async function closeNormally(){
+ const ids=await pids();assert.equal(ids.length,1);let closeReply;
+ try{await click('.office-vensterknop-sluiten');closeReply='visible native titlebar Close clicked';}catch(e){closeReply=String(e);}
+ await wait(async()=>!(await pids()).length,'Normal titlebar close did not fully exit owned Suite',15000);
+ await wait(async()=>!(await profileProcesses()).some(p=>/WebKit(Web|Network|GPU)Process/.test(p.executable)),'Owned app WebKit children did not exit normally',10000);
+ report.lifecycle.push({event:'normal-exit-before-session-dispose',pid:ids[0],closeReply});
+ try{await request('DELETE',`/session/${session}`);}catch(e){record({disposeAfterProvenExit:String(e)});}session=undefined;
+}
+async function save(name,expected){
+ const before=await probe(name+'-before-save');assert(before.documentHasFocus);
+ await press('s',K.CTRL);
+ const accepted=await wait(async()=>{
+  let value;try{value=JSON.parse(execFileSync('python3',['-B',join(here,'files.py'),'inspect',currentFile],{encoding:'utf8'}));}catch{return false;}
+  if(value.text!==expected)return false;
+  const ready=await evaluate(`const e=document.querySelector('.office-snelknop[aria-label="Save"]');return !!e && !e.disabled`);
+  return ready&&value;
+ },`Native CtrlS/save XML mismatch at ${name}`,30000);
+ await delay(200);const copy=join(out,name+(currentKind==='writer'?'.docx':'.pptx'));await copyFile(currentFile,copy);
+ const oracle=JSON.parse(execFileSync('python3',['-B',join(here,'files.py'),'inspect',copy,'--expected',expected,'--report',copy+'.json'],{encoding:'utf8'}));assert(oracle.passed);
+ record({checkpoint:name,oracle});await screenshot(name);return copy;
+}
+async function feedbackControls(){
+ await click('.office-feedbackknop');await wait(()=>evaluate('return !!document.querySelector(".office-feedback-form")'),'Feedback modal open');
+ let value=await evaluate(`const f=document.querySelector('.office-feedback-form');const b=document.querySelector('.office-feedback button[type=submit]');return {context:f?.querySelector('.office-feedback-context')?.textContent,title:f?.querySelector('input[required]')?.value,disabled:b?.disabled}`);
+ record({feedbackInitial:value});assert(value.disabled&&value.title==='');assert(value.context.includes('2026.48.2')&&value.context.includes('Linux')&&value.context.includes('desktop'));
+ // The required title remains empty throughout; textarea native-key controls never enable Send.
+ const input=await element('.office-feedback-form textarea');
+ await request('POST',`/session/${session}/element/${input}/value`,{text:'Een mooi woord',value:[...'Een mooi woord']});
+ await probe('feedback-native-control-before');await press(K.END);await press(K.BACK,K.CTRL);
+ value=await evaluate(`return {value:document.querySelector('.office-feedback-form textarea').value,title:document.querySelector('.office-feedback-form input[required]').value,disabled:document.querySelector('.office-feedback button[type=submit]').disabled}`);
+ record({linuxNativeControl:value});assert.equal(value.value,'Een mooi ');assert(value.title===''&&value.disabled);
+ await screenshot('feedback-invalid-disabled');await press(K.ESC);await wait(()=>evaluate('return !document.querySelector(".office-feedback-form")'),'Escape closes feedback');
+ await click('.office-feedbackknop');await wait(()=>evaluate('return !!document.querySelector(".office-feedback-form")'),'Feedback reopen');
+ // First footer button is the actual Cancel in the unsent form; never Send.
+ await click('.office-feedback .oa-modal-voet button[type=button]');await wait(()=>evaluate('return !document.querySelector(".office-feedback-form")'),'Cancel closes feedback');
+ record({feedbackScope:'open/invalid-disabled/Escape/reopen/Cancel',noSubmitAction:true,transportAcceptance:false});
+}
+try{
+ assert.deepEqual(await pids(),[]);assert(process.env.OOS_DRIVER_INSTALL_ROOT);assert.equal(execFileSync('cargo',['install','--list','--root',process.env.OOS_DRIVER_INSTALL_ROOT],{encoding:'utf8'}).split('\n').find(x=>x.startsWith('tauri-driver ')),'tauri-driver v2.1.0:');
+ await mkdir(join(env.XDG_CONFIG_HOME,'org.openaec.office-studio'),{recursive:true});await writeFile(join(env.XDG_CONFIG_HOME,'org.openaec.office-studio','voorkeuren.json'),JSON.stringify({taal:'en',updates:{automatisch:false}}));
+ const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));port=server.address().port;await new Promise(r=>server.close(r));
+ driver=spawn('tauri-driver',['--port',String(port)],{env,detached:true,stdio:['ignore','pipe','pipe']});for(const stream of [driver.stdout,driver.stderr])stream.on('data',b=>driverLog+=b);
+ await wait(async()=>(await request('GET','/status'))?.ready,'Tauri driver ready');
+ const fixtures=join(out,'fixtures');execFileSync('python3',['-B',join(here,'files.py'),'prepare',fixtures],{cwd:sourceDir,stdio:'inherit'});
+ const matrix=JSON.parse(await readFile(join(fixtures,'matrix.json')));
+ for(const kind of ['writer','presentation']){
+  const pre=matrix.find(x=>x.kind===kind&&x.name==='preflight'),file=join(out,`${kind}-working.${kind==='writer'?'docx':'pptx'}`);await copyFile(pre.input,file);
+  const first=await launch(kind,file);await type('!');await save(kind+'-preflight-save',pre.text+'!');await closeNormally();
+  const second=await launch(kind,file);assert.notEqual(second,first);await type('?');await save(kind+'-preflight-reopen-type',pre.text+'!?');await closeNormally();
+  for(const item of matrix.filter(x=>x.kind===kind&&x.name!=='preflight')){
+   assert.equal(sha(await readFile(item.input)),item.sha256);await copyFile(item.input,file);const initialPid=await launch(kind,file);
+   await save(`${kind}-${item.name}-before`,item.text);
+   if(item.name==='history'){
+    if(kind==='writer'){await feedbackControls();await focus(kind);await save('writer-feedback-document-isolation',item.text);}
+    await press(K.BACK,K.CTRL);await save(kind+'-history-deleted','Een mooi ');await press('z',K.CTRL);await save(kind+'-history-undo',item.text);await press('y',K.CTRL);await save(kind+'-history-redo','Een mooi ');await closeNormally();
+    const nextPid=await launch(kind,file);assert.notEqual(nextPid,initialPid);await type('nieuw');await save(kind+'-newpid-reopen-type','Een mooi nieuw');
+   }else if(item.name==='repeat'){await keys([down(K.CTRL),down(K.BACK),up(K.BACK),down(K.BACK),up(K.BACK),up(K.CTRL)]);await save(kind+'-repeat','een ');}
+   else if(item.name==='rapid'){await keys([...(' nieuw')].flatMap(k=>[down(k),up(k)]).concat([down(K.CTRL),down(K.BACK),up(K.BACK),up(K.CTRL),down(K.BACK),up(K.BACK)]).concat([...'!'].flatMap(k=>[down(k),up(k)])));await save(kind+'-rapid','Een mooi woord!');}
+   else if(item.name==='ordinary'){await press(K.BACK);await save(kind+'-ordinary','Een mooi woor');}
+   else{for(const key of item.keys||[]){if(key==='SHIFT_LEFT')await press(K.LEFT,K.SHIFT);else await press(K[key]);}await probe(kind+'-'+item.name+'-before-delete');await press(K.BACK,K.CTRL);await save(kind+'-'+item.name,item.expected);}
+   await closeNormally();assert.equal(sha(await readFile(item.input)),item.sha256);report.cases.push({kind,name:item.name,status:'passed',sourceSha256:item.sha256});
+  }
+ }
+ report.status='passed-scoped-native';
+}catch(e){primaryError=e;report.status='failed';report.error=String(e.stack||e);if(session){report.failureFocus=await probe('failure-before-cleanup').catch(()=>null);await screenshot('failure').catch(()=>{});}}
+finally{
+ // Only our dedicated hosted VM/app is allowed here. Forced fallback cannot turn any gate green.
+ const remaining=await pids();if(remaining.length){report.cleanup.forcedOwnedApplication=remaining;for(const pid of remaining)try{process.kill(pid,'SIGTERM');}catch{}}
+ if(session)try{await request('DELETE',`/session/${session}`);}catch{}
+ if(driver?.pid){try{process.kill(-driver.pid,'SIGTERM');}catch{}}
+ for(let i=0;i<30&&driver?.exitCode===null;i++)await delay(100);
+ report.cleanup.ownedApplicationExited=!(await pids()).length;report.cleanup.driverExited=!driver||driver.exitCode!==null||driver.signalCode!==null;
+ report.cleanup.residualProfileProcesses=await profileProcesses();
+ if(report.cleanup.ownedApplicationExited&&report.cleanup.driverExited&&!report.cleanup.residualProfileProcesses.length){assert(profile.startsWith(out+'/'));await rm(profile,{recursive:true,force:true});report.cleanup.ownedProfileDisposed=true;}
+ if(!report.cleanup.ownedApplicationExited||!report.cleanup.driverExited||report.cleanup.residualProfileProcesses.length||report.cleanup.forcedOwnedApplication){report.status='failed-normal-lifecycle-or-cleanup';primaryError||=Error('Normal lifecycle/cleanup incomplete');}
+ await writeFile(join(out,'driver.log'),driverLog);await writeFile(join(out,'report.json'),JSON.stringify(report,null,2)+'\n');
+}
+if(primaryError)throw primaryError;

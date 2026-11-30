@@ -79,3 +79,46 @@ artifact download, app build, native process, CI job, test registration, feedbac
 POST, issue registration, local browser/capture or product change occurred.
 `ready=false`, `executionImplemented=false`, allocation and all package fields null.
 No shared/product/release files changed, no main/tag/publication or automatic resume.
+
+
+## Adapter follow-up — implemented but still disabled
+
+The initial scaffold above has now been extended with `intake.py`, `files.py`,
+`native.mjs` and `workflow.yml.disabled` under the same own QA directory. This
+supersedes only the earlier statement that the adapter was not yet implemented.
+`executionImplemented=true`, `ready=false`; official package binding fields and
+root host allocation remain absent. The workflow is a review draft outside
+`.github/workflows`: it has not been registered or dispatched.
+
+The intake checks the exact successful attempt/job and all selected Linux gates,
+source pin and timestamps, full actual official artifact ZIP hashes/sizes, exact
+DEB/report members and report/package checksums, DEB metadata/desktop entry and
+independent ELF payload. The raw overall workflow state remains visible; another
+platform's status cannot block or authorize this Linux job. No current package
+identity is inferred from build success alone. Official member/payload/report pins
+are still awaiting root's contract. Installed and actual running ELF must match
+that independent payload. App metadata/version, own XDG process environment and
+bundled safe runtime are independently required by the adapter.
+
+The prepared native driver uses W3C real pointer/key actions and observational
+focus/event probes, UTF-8 DOCX/PPTX source files, actual CtrlS/filesystem snapshots
+and independent stdlib XML. It includes per-module focus/type/save/normalquit/
+newPID/reopen/type preflight, 29 input fixtures covering9 boundary cases per module,
+history/repeat/rapid/ordinary controls, and Writer table. The title hitpoint is
+resolved from the real PPTX placeholder/layout geometry, not an editable-DOM
+assumption. Ordinary close clicks the visible native titlebar Close and proves
+Suite/WebKit process exit before DELETEsession. Deadline interruption and any
+forced fallback remain explicit failure. The native timeout is15min inside a
+25min host cap; setup delay can leave cases OPEN rather than claim a pass.
+
+Feedback stays invalid: required title empty, read real disabled Send, ordinary
+textarea word-deletion observation, Escape/reopen/Cancel and saved document
+isolation. No Send click, Enter, valid feedback form, service call or POST action.
+No network transport success is certified.
+
+`controller-review.json` records29 synthetic source-byte/text checks, two wrong
+saved-string negative checks, and both disabled intake/native entrypoints refusing
+before API/download/install/appstart. JS syntax and Python AST passed. These are
+offline controller checks only. No package download, apt/cargo/install, appstart,
+CI registration/dispatch, local GUI or capture has occurred. The execution adapter
+and proposed host workflow await independent review; they are not native PASS.

@@ -1,0 +1,76 @@
+# REVIEW ONLY: outside .github/workflows; no registration or dispatch.
+name: Linux C1 native extended allocated QA
+on:
+  workflow_dispatch:
+    inputs:
+      allocation_token:
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: linux-c1-native-extended-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OOS_ALLOCATION_TOKEN: ${{ inputs.allocation_token }}
+      PYTHONUTF8: '1'
+      OOS_CANDIDATE_SOURCE: ${{ github.workspace }}/.local/application-source
+      OOS_DRIVER_INSTALL_ROOT: ${{ github.workspace }}/.local/qa-tauri-driver
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 7d34e682694dd5c9f4afaf525abd1627863e9883
+          path: .local/application-source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Failclosed original Linux job artifact ZIP member report DEB payload gates
+        run: python -B scripts/qa-linux-candidate-482/intake.py
+      - name: Native driver system dependencies; never build product
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-0 webkit2gtk-driver xvfb dbus-x11
+      - uses: actions/cache@v4
+        with:
+          path: .local/qa-tauri-driver
+          key: linux-ubuntu22-tauri-driver-2.1.0-locked-v1
+      - name: Pinned automation driver only
+        run: |
+          cargo install tauri-driver --version 2.1.0 --locked --root "$OOS_DRIVER_INSTALL_ROOT"
+          echo "$OOS_DRIVER_INSTALL_ROOT/bin" >> "$GITHUB_PATH"
+      - name: Install exact checksum verified original DEB via ordinary apt resolver
+        run: |
+          package=$(python -c 'import json;print(json.load(open(".local/linux-candidate-482-input/verified.json"))["package"])')
+          sudo apt-get install -y --no-install-recommends "$package"
+      - name: Actual native input save normalquit newPID XML; bounded to15min within25min host
+        run: dbus-run-session -- xvfb-run -a timeout --signal=TERM --kill-after=20s 15m node scripts/qa-linux-candidate-482/native.mjs .local/linux-candidate-482-native
+      - name: Preserve raw execution and small input binding without product binaries or live profiles
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-c1-398-399-397-native-proof
+          include-hidden-files: true
+          if-no-files-found: warn
+          path: |
+            .local/linux-candidate-482-native
+            !.local/linux-candidate-482-native/profile/**
+            .local/linux-candidate-482-input/*-metadata.json
+            .local/linux-candidate-482-input/producer-*.json
+            .local/linux-candidate-482-input/canonical-report.json
+            .local/linux-candidate-482-input/verified.json
+      - name: Remove only own installed test package on disposable host
+        if: always()
+        run: |
+          if test -f .local/linux-candidate-482-input/verified.json; then
+            sudo apt-get remove -y open-office-studio
+          fi

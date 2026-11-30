@@ -8,7 +8,7 @@ assert.equal(plan.application.commit, '7d34e682694dd5c9f4afaf525abd1627863e9883'
 assert.equal(plan.application.tree, '5a2a8a1008183a8c88ad7f7fcdbfba9fd211f064');
 assert.equal(plan.application.version, '2026.48.2');
 assert.equal(plan.ready, false);
-assert.equal(plan.executionImplemented, false);
+assert.equal(typeof plan.executionImplemented, 'boolean');
 assert.equal(plan.allocation, null);
 assert.equal(execFileSync('git', ['rev-parse', `${plan.application.commit}^{tree}`], {encoding:'utf8'}).trim(), plan.application.tree);
 for (const input of plan.sourceInputs) {
@@ -18,6 +18,6 @@ for (const input of plan.sourceInputs) {
   assert.equal(createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex'), input.gitBlob);
 }
 if (process.argv.slice(2).join(' ') !== '--inspect') {
-  throw new Error('BLOCKED: preparation-only harness; no execution adapter, exact package binding or root host allocation. No native action performed.');
+  throw new Error('BLOCKED: preparation-only harness; no reviewed activation, exact package binding or root host allocation. No native action performed.');
 }
-console.log(JSON.stringify({status:'prepared-disabled', source:plan.application, verifiedGitInputs:plan.sourceInputs.length, executionImplemented:false, ready:false, packageBindingPresent:false, allocationPresent:false, nativeResult:'NOT RUN'}, null, 2));
+console.log(JSON.stringify({status:'prepared-disabled', source:plan.application, verifiedGitInputs:plan.sourceInputs.length, executionImplemented:plan.executionImplemented, ready:false, packageBindingPresent:false, allocationPresent:false, nativeResult:'NOT RUN'}, null, 2));
