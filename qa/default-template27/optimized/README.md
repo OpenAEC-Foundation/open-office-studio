@@ -1,44 +1,62 @@
 # Disabled optimized Suite consumer for #27 / C2
 
-Status: prepared for review only. The committed request is closed (`executionApproved=false`, `reviewApproved=false`, envelope contract pending); C2, QA source, producer, receipt and output-root pins are null. No production frontend build, actual browser, app, CI, workflow, artifact download or feedback POST has run in this preparation.
+Prepared for review only. All execution/review flags remain false; C2/source/tree/package/output/allocation/clock/supervisor hashes remain null. No optimized product output, browser, HTTP server, build, runner, download or feedback POST has been started. The original #27 feature `36c2b678` and historical proof `4409e496` are unchanged.
 
-This is a consumer, not another builder. D410 owns the optimized Suite producer. The source feature remains `36c2b678` and its historical proof on `4409e496` is unchanged.
+The original `preparation.json`/`preparation-contracts.log` describe the earlier 23-test proposal on `0fe24db0`; they remain historical. The current correction receipt is `correction.json` and its matching log is `correction-contracts.log`.
 
-## Authoritative producer contract
+## Existing producer, one Suite build
 
-- The future C2 application root is separate from this QA root.
-- Reuse the unmodified `appRoot/scripts/writer-proefbuild.mjs` export `verifyBuildReceipt({outDir: appRoot/.local/chord380-optimized-office, route:'/office/', receiptPath:outDir+'.build.json', cwd:appRoot})`.
-- Build receipt schemaVersion 1 binds exact source/tree, route, output-relative path, dependency lock SHA256, builder SHA256 and every regular output file path→SHA256. Its verifier refuses links, extra/missing/changed files and dirty application source. It does **not** contain native modes or sizes; the consumer makes no producer mode/size claim.
-- D410's proposed wrapper envelope schema is `chord380-optimized-office-build-v2`, variant `office`. It includes route/source/tree, producer source/tree, execution context, allocation/receipt/wrapper/builder hashes. Its final fields and hashes are still pending D410 freeze/root review. The disabled consumer accepts no unknown schema or unbound envelope: the activation request must contain the entire reviewed expected envelope and its SHA256, not an inferred subset.
-- The reviewed wrapper binds `VITE_STUDIO_VARIANT=office`. The consumer separately pins producer-root source/tree, wrapper and review bytes, application source/tree/verifier, QA source/tree/helpers, receipt, envelope and three retained synthetic OOXML inputs. It never calls the build export or CLI.
+D410 owns the producer. This consumer calls only the unchanged AppRoot export:
 
-The static byte server opens only after all reviewed pins/allocation gates and the authoritative verifier pass. It exposes the manifest's `/office/` files using GET/HEAD, hashes bytes before returning them, and offers no write/POST/SPA fallback endpoint. There is no Vite/dev server. Output is written only beneath this QA root's fresh `.local` directory, with separate browser profiles; it does not write to AppRoot or reuse/overwrite an output directory. Own before/after inventories additionally record output entry type and file size/hash; they do not invent producer fields or a native mode claim.
+```javascript
+verifyBuildReceipt({
+  outDir: appRoot + '/.local/chord380-optimized-office',
+  route: '/office/', receiptPath: outDir + '.build.json', cwd: appRoot
+})
+```
 
-## Narrow combination checks
+It never calls the build export/CLI or builds seven apps. SchemaVersion1 binds source/tree, route, output path, lock SHA256, builder SHA256 and the entire regular-file path→SHA256 map; no extra/missing/changed files or symlinks. The producer does not record native modes/sizes. Own before/after inventory adds entry type and file size/hash without inventing producer metadata.
 
-The prepared driver uses real UI file choice, pointer and keyboard editing; no editor API/content/focus setter.
+The `chord380-optimized-office-build-v2` envelope's final fields/hashes still require D410 freeze/root review. Activation must pin the entire expected envelope plus its digest, producer source/tree/wrapper/review, AppRoot source/tree/verifier, QA source/tree/helper manifest and retained inputs. AppRoot, producer and this QA root remain separate, and AppRoot must match `CHORD380_APP_ROOT`.
 
-1. Choose one known retained OOXML source per Writer/Spreadsheet/Presentation; close/reopen the persistent browser context and verify the local preference/snapshot inventories.
-2. For each module: actual New is untitled/unsaved; real edit → download → Undo/Redo → download; independently inspect OOXML; open in a separate fresh browser context; verify a later New stays pristine and source/stored snapshots remain byte-identical.
-3. Replace Writer's default with the bundled Memo from this exact verified production manifest; New must copy its body. Clear it and verify editable blank New. Corrupt only the owned Writer IndexedDB snapshot as an explicitly labelled QA-negative setup; verify the visible warning and editable blank fallback, with other modules unchanged.
-4. Preserve exact request, source, producer, receipt, input/output hashes and failures. Verify the complete production inventory again after closing all owned browser contexts/server, even after a browser failure.
+## Shared absolute clock; external supervision is mandatory
 
-The browser blocks service workers and outside-origin/non-GET network requests. No Tauri object is injected; no feedback is sent. A worker, route, JavaScript, inventory or functional failure keeps the result FAIL. Each approved request uses a fresh nonce and expiry (at most 20 minutes); browser work stops one minute before expiry for cleanup. No auto retry/next build/next platform follows.
+The known D410 interface was read from its still-uncommitted `qa/sxc-chord-render/optimized/{budget.mjs,supervisor.py}`. This is interface alignment, not an independent PASS/freeze of that WIP. All corresponding live hashes and `supervision.contractReviewed` remain closed until the actual producer code and the root-owned callback are reviewed.
 
-## Preparation validation and limits
+- `CHORD380_BUDGET` points to the once-created `.chord380-supervisor/absolute-clock.json`, schema `chord380-absolute-budget-v2`, profile `joint20`. Its exact digest, C2/producer source/tree and run/attempt are bound; a replacement consumer clock is rejected.
+- Global work/cleanup/upload cutoffs are exactly original job-start +17/+19/+20 minutes. The inherited `CHORD380_STAGE_STOP_AT_MS` may shorten work further; it cannot extend the shared phase or job clock. The request expiry equals the original +20-minute upload cutoff, never a fresh relative 20 minutes.
+- Browser work stops one second before the earlier global/phase boundary so the existing `markCleanup()` protocol can announce cleanup before the supervisor's work cutoff. Cleanup operations use the original +19-minute boundary with the supervisor's five-second report/transition reserve. Every pending-launch, context/server-close, post-verification and report wait is clipped to that same clock. No per-stage renewal is introduced.
+- The verified producer's existing `loadClock`/`markCleanup` exports are reused. `CHORD380_SCOPE`, `CHORD380_STAGE_STATE` and the exact `counter27-consumer.state.json` path are required. There is no second supervisor. The root must add this consumer through the external supervisor's existing `run_stage(..., name='counter27-consumer', phase='consumers')` callback on the same Suite output.
+- Node promise timeouts cannot interrupt blocked synchronous work or guarantee browser descendants exited. D410's separately reviewed external scoped process-tree supervisor is therefore a mandatory execution gate. Its actual stage/exit/owned-tree evidence is required; a consumer JSON alone is not sufficient acceptance. Upload is owned by that outer job and must remain below +20.
 
-23 local Node contract tests pass (no skips): closed-entrypoint denial, request/schema/pin/expiry/network/platform-negative cases, path containment, synthetic file-inventory mutation, owned temporary symlink/junction rejection, and output-ancestor link rejection with absent-.local acceptance. These tests never invoke the producer verifier on a real application root, start HTTP/browser, build an app or consume a product package. Syntax checks pass for the three executable helpers. This is not an executed optimized-product/browser PASS.
+The committed request contains no runnable allocation. No workflow is added or enabled by this consumer.
 
-The final producer-envelope compatibility, actual C2 pins and approved runtime request remain mandatory review/allocation gates. The driver and cleanup paths still need their first real approved browser execution. Windows/Linux/macOS native operation is outside this consumer and remains separate integration evidence.
+## Application-root dependencies, no QA fallback
 
-## Activation by the coordinator only
+There are no early QA-root imports of Playwright, fflate or xmldom. Only after AppRoot source/lock/build-receipt qualification does `createRequire(appRoot/package.json)` resolve them. Resolved entries must lie under the real AppRoot node_modules tree, and package name/exact version must match AppRoot/package.json. Actual entry and metadata hashes are recorded. Missing/wrong dependencies fail; no QA-root fallback or second pnpm install is attempted. Parser functions are passed to an oracle factory and then to the UI cases.
 
-After the root reviews these exact helper hashes and D410's final envelope, it may prepare an ignored runtime request with explicit source/tree/paths/hashes, the complete expected envelope, a fresh nonce/expiry/reference, and the approved allocation flags. The tracked closed template is never rewritten into a standing GO. No future code is pre-approved.
+## Exact target oracles and narrow combination cases
+
+Real UI file choice, pointer/keyboard edit, Undo/Redo, download, fresh browser context and later pristine New are retained for all three modules, plus closed-context preference persistence and source/snapshot immutability.
+
+- Writer: exact main body paragraphs/text/control tokens. Metadata/header/orphan markers cannot satisfy a body edit.
+- Spreadsheet: actual first-sheet Z99 value/type/formula state, resolving its referenced shared string or inline string and joining rich-string runs. All unedited source cells/sheets remain controls; an orphan shared string or matching formula cache cannot pass as the typed literal.
+- Presentation: first slide's **referenced** notes-body placeholder, joining all text runs; original slide text remains unchanged. An orphan notes part or other metadata cannot satisfy the edit.
+- Replace Writer's default with the verified production Memo and compare its body; clear then edit/save the verified blank; corrupt only the owned Writer IndexedDB snapshot as a labelled QA-negative setup and require the visible blank-fallback warning. No source template or production asset is overwritten.
+
+Only the manifest's `/office/` files are served, GET/HEAD only, with per-response byte hashes. Service workers are blocked, Tauri is not injected, and outside-origin/non-GET requests (including feedback) are aborted and fail the result. Initial/module/cleanup checkpoints remain `passed=false`; final PASS additionally requires all cleanup, post-inventory, network and global timing checks. No retry is automatic.
+
+## Preparation checks and pending runtime gates
+
+Current local tests: 81 PASS, no skips — 27 contract guards, 10 deadline controls, 8 shared-clock/scope bindings, 4 dependency-root negatives, and 32 target-oracle controls (18 existing real saved outputs plus 14 metadata/orphan/extra-run/source-control/cache cases). These are read-only/synthetic preparation checks, not an optimized C2 browser result. The explicit legacy feature AppRoot used for parser-library qualification is recorded in the correction receipt; it is not presented as C2.
 
 ```powershell
-node --test qa/default-template27/optimized/contract.test.mjs
-# After separate exact root review and allocation only:
+$env:DEFAULT27_TEST_APP_ROOT='<explicit application checkout with qualified installed dependencies>'
+node --test qa/default-template27/optimized/contract.test.mjs qa/default-template27/optimized/budget.test.mjs qa/default-template27/optimized/supervision.test.mjs qa/default-template27/optimized/dependencies.test.mjs qa/default-template27/optimized/oracles.test.mjs
+# Only after exact root review, final D410 freeze/callback and allocation:
 node qa/default-template27/optimized/run.mjs .local/<frozen-consumer-request>.json
 ```
 
-No active workflow is added. No source feature, main, tag, release, original #27 evidence, #380 code, runtime or shared build script is edited. Preparation uses only its own temporary contract-test directories; they are removed after containment checks. No recording or Computer Use session was started.
+Pending: exact final supervisor/producer/envelope compatibility; actual C2 and runtime request; independent correction review; first real allocated optimized `/office/` browser/focus/download/lifecycle qualification. Native Windows/Linux/macOS is separate integration evidence. No current preparation result implies those checks passed.
+
+Only own temporary contract directories were created and removed after containment checks. No app/recording/Computer Use session was started or another chat's process touched. Main, tags, releases, runtime, C1, historical evidence and D410's files are untouched.

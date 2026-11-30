@@ -11,6 +11,7 @@ function request(){
   r.allocation={executionApproved:true,reviewApproved:true,reference:'SYNTHETIC-CONTRACT-ONLY-NOT-AN-ALLOCATION',nonce:'1'.repeat(32),expiresAt:new Date(now+10*60000).toISOString()};
   for(const section of ['c2','qa','producer']){r[section].source='a'.repeat(40);r[section].tree='b'.repeat(40);}
   for(const [section,keys]of [['qa',['filesSha256']],['producer',['wrapperSha256','reviewSha256']],['build',['receiptSha256','envelopeSha256','verifierSha256']]])for(const key of keys)r[section][key]='c'.repeat(64);
+  r.deadlines={jobStartEpochMs:now-10*60000,workDeadlineEpochMs:now+7*60000,cleanupDeadlineEpochMs:now+9*60000,uploadDeadlineEpochMs:now+10*60000};r.supervision={required:true,contractReviewed:true,wrapperPath:'qa/sxc-chord-render/optimized/supervisor.py',wrapperSha256:'d'.repeat(64),budgetModulePath:'qa/sxc-chord-render/optimized/budget.mjs',budgetModuleSha256:'e'.repeat(64),budgetSha256:'f'.repeat(64),runId:'1',attempt:'1'};
   r.producer.root=resolve('.local/fake-producer');r.producer.wrapperPath='qa/fake-wrapper.mjs';r.producer.reviewPath='qa/fake-review.json';
   r.build.appRoot=resolve('.local/fake-app');r.output.root=resolve('.local/fake-output');r.build.envelopeContractReviewed=true;r.build.expectedEnvelope={schema:'chord380-optimized-office-build-v2',variant:'office'};
   return r;
@@ -23,6 +24,7 @@ test('closed committed template refuses before verifier/server/browser/output',(
 test('synthetic complete request shape validates but never executes',()=>assert.equal(validateRequest(request(),now).schema,closed.schema));
 for(const [name,change]of [
   ['no allocation',r=>r.allocation.executionApproved=false],['no review',r=>r.allocation.reviewApproved=false],
+  ['supervisor pending',r=>r.supervision.contractReviewed=false],['supervisor optional',r=>r.supervision.required=false],['work time uplift',r=>r.deadlines.workDeadlineEpochMs++],['cleanup time uplift',r=>r.deadlines.cleanupDeadlineEpochMs++],
   ['envelope pending',r=>r.build.envelopeContractReviewed=false],['unknown envelope schema',r=>r.build.expectedEnvelope.schema='unknown'],
   ['not Suite',r=>r.build.expectedEnvelope.variant='writer'],['wrong route',r=>r.build.route='/'],
   ['missing C2 pin',r=>r.c2.source=null],['missing helper hash',r=>r.qa.filesSha256=null],

@@ -64,5 +64,23 @@
       "size": 28731,
       "sha256": "6c18e37ec54e0e5dca393185e48db0f9699ab50243c5b1e69e5ebc36d6d0c774"
     }
-  ]
+  ],
+  "deadlines": {
+    "jobStartEpochMs": null,
+    "workDeadlineEpochMs": null,
+    "cleanupDeadlineEpochMs": null,
+    "uploadDeadlineEpochMs": null
+  },
+  "supervision": {
+    "required": true,
+    "contractReviewed": false,
+    "wrapperPath": "qa/sxc-chord-render/optimized/supervisor.py",
+    "wrapperSha256": null,
+    "budgetModulePath": "qa/sxc-chord-render/optimized/budget.mjs",
+    "budgetModuleSha256": null,
+    "budgetSha256": null,
+    "runId": null,
+    "attempt": null,
+    "note": "Known D410 WIP interface only; final producer freeze/review and root counter27-stage adapter still pending. No running supervision or host allocation is claimed."
+  }
 }
