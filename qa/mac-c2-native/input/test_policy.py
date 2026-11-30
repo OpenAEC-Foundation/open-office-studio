@@ -7,7 +7,7 @@ import sys
 import tempfile
 import time
 import unittest
-from policy import plan, SOURCE, TREE, PACKAGE_SHA, MARKER
+from policy import plan, SOURCE, TREE, PACKAGE_SHA, MARKER, CI_MODE
 
 
 def node(index, role, parent=None, **extra):
@@ -21,6 +21,7 @@ def fixture(context="writer", action="option-backspace"):
                    issued=990, expires=1500, pid=123, birth=900.5, executable="/owned/exe",
                    executableSha256="a"*64, packageSha256=PACKAGE_SHA, packageGatesVerified=True,
                    windowTitle="C1", context=context, action=action)
+    request.update(signatureQualificationMode=CI_MODE,signatureVerificationPassed=False,signedReleaseAcceptance=False)
     label = "Document input" if context == "writer" else "Slide text"
     nodes = [node(0, "AXWindow"), node(1, "AXTextArea", 0)]
     nodes[1]["description"] = label
@@ -49,6 +50,9 @@ def fixture(context="writer", action="option-backspace"):
 
 
 class Guards(unittest.TestCase):
+    def test_signature_failure_mode_cannot_be_hidden_or_called_release_pass(self):
+        for key,value in [('signatureQualificationMode','ad-hoc'),('signatureQualificationMode',None),('signatureVerificationPassed',True),('signatureVerificationPassed',None),('signedReleaseAcceptance',True)]:
+            r,o=fixture();r[key]=value;self.rejects(r,o)
     def rejects(self, request, observation):
         with self.assertRaises((ValueError, KeyError, TypeError, IndexError)):
             plan(request, observation, now=1000)

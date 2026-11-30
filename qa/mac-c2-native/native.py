@@ -6,6 +6,10 @@ from commands import Commands
 from package import obtain,qualify
 from oracles import exact,read
 
+IDENTITY_FIELDS=['identifier','version','infoSha256','executableSha256','inventorySha256','quarantineSha256','signatureType','signatureVerificationPassed','validAdhocBundle','actualArchitecture']
+def same_identity(before,after):
+    require(all(before[k]==after[k] for k in IDENTITY_FIELDS),'Authenticated mounted/copied/post-test app identity changed')
+
 class Session:
     def __init__(self,a,own,proof,app,exe,identity,commands,helper,ocr):
         self.a=a;self.own=own;self.proof=proof;self.app=app;self.exe=exe;self.identity=identity
@@ -21,7 +25,9 @@ class Session:
             'root':str(self.own),'document':str(self.document or self.own/'documents/C1 Writer.docx'),
             'executable':str(self.exe),'executableSha256':self.identity['executableSha256'],
             'windowTitle':getattr(self,'window_title',''),'packageSha256':pins()['package']['zipSha256'],
-            'packageGatesVerified':True,'context':'feedback' if feedback else self.kind,'action':action,'proof':proof}
+            'packageGatesVerified':True,'signatureQualificationMode':self.a['signatureQualificationMode'],
+            'signatureVerificationPassed':self.identity['signatureVerificationPassed'],'signedReleaseAcceptance':False,
+            'context':'feedback' if feedback else self.kind,'action':action,'proof':proof}
     def invoke(self,op,request=None,check=True,timeout=30):
         self.number+=1;n=self.number;request=self.request() if request is None else request
         path=self.proof/'requests'/f'{n:03d}.json';write_json(path,request)
@@ -175,14 +181,16 @@ def main():
     activeproof=own/'proof';commands=Commands(activeproof/'commands');session=None;mount=None
     def interrupted(number,frame):raise KeyboardInterrupt('Own native consumer interrupted; always-cleanup remains required')
     signal.signal(signal.SIGTERM,interrupted);signal.signal(signal.SIGINT,interrupted)
-    report={'status':'RUNNING','appCommit':APP,'appTree':TREE,'requestSha256':sha(Path(args.approval).read_bytes()),'fullC2Acceptance':False,'openCoverage':p['openCoverage'],'cases':[],'cleanup':None}
+    report={'status':'RUNNING','appCommit':APP,'appTree':TREE,'requestSha256':sha(Path(args.approval).read_bytes()),'signatureQualificationMode':a['signatureQualificationMode'],'signatureVerificationPassed':False,'signedReleaseAcceptance':False,'fullC2Acceptance':False,'openCoverage':p['openCoverage'],'cases':[],'cleanup':None}
     try:
         dmg,dmgsha=obtain(own,activeproof,commands,float(os.environ['OOS_WORK_UNTIL']))
         mount=own/'mount';mount.mkdir();commands.run(['hdiutil','attach','-readonly','-nobrowse','-mountpoint',mount,dmg],timeout=90)
         apps=list(mount.glob('*.app'));require(len(apps)==1,'Exactly one Suite app in own C2 DMG')
-        mounted,_=qualify(apps[0],commands);installed=own/'installed'/apps[0].name
-        commands.run(['/bin/cp','-R',apps[0],installed],timeout=90);identity,exe=qualify(installed,commands)
-        require(all(identity[k]==mounted[k] for k in ['identifier','version','infoSha256','executableSha256','inventorySha256','signatureType']),'Installed bytes differ from authenticated mounted app')
+        mounted,_=qualify(apps[0],commands,ci_request=a,dmg_sha=dmgsha,phase='mounted-before');installed=own/'installed'/apps[0].name
+        commands.run(['/bin/cp','-R',apps[0],installed],timeout=90)
+        identity,exe=qualify(installed,commands,ci_request=a,dmg_sha=dmgsha,phase='installed-before')
+        same_identity(mounted,identity)
+        require(identity['signatureType']==CI_MODE and identity['signatureVerificationPassed'] is False,'No valid-signature claim in CI-as-is lane')
         write_json(activeproof/'actual-package.json',{'dmgSha256':dmgsha,'mounted':mounted,'installed':identity,'normalLaunchRequired':True})
         helper=own/'c2-helper';ocr=own/'c2-ocr'
         commands.run(['swiftc',HERE/'input/NativeInput.swift',HERE/'main.swift','-o',helper],timeout=120)
@@ -203,7 +211,11 @@ def main():
             row=next(r for r in p['fixtures'] if r['role']==kind);source=application/row['path'];document=own/'documents'/filename;shutil.copyfile(source,document)
             require(digest(document)==row['sha256'],'Own source copy differs');session.document_case(document,kind,with_feedback=kind=='writer')
             require(digest(source)==row['sha256'],'Immutable C2 source fixture changed');report['cases'].append(kind)
-        report.update(status='BOUNDED_BASELINE_PASS_EXTENDED_C2_OPEN',baselineFunctionalPass=True)
+        mounted_after,_=qualify(apps[0],commands,ci_request=a,dmg_sha=dmgsha,phase='mounted-after')
+        installed_after,_=qualify(installed,commands,ci_request=a,dmg_sha=dmgsha,phase='installed-after')
+        same_identity(mounted,mounted_after);same_identity(identity,installed_after);same_identity(mounted_after,installed_after)
+        write_json(activeproof/'post-test-identity.json',{'mounted':mounted_after,'installed':installed_after,'allPrePostIdentityFieldsEqual':True,'signatureVerificationPassed':False,'signatureFailureNotRepaired':True})
+        report.update(status='BOUNDED_AS_IS_CI_FUNCTIONAL_PASS_SIGNATURE_FAIL_EXTENDED_C2_OPEN',baselineFunctionalPass=True,packageIdentityUnchangedAfterTrial=True,signatureFailureNotRepaired=True)
     except (Exception,KeyboardInterrupt) as error:
         report.update(status='FAIL_OR_DRIVER_BLOCKED',errorType=type(error).__name__,error=str(error)[:600])
     finally:

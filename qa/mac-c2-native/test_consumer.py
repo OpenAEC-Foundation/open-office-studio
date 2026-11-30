@@ -134,6 +134,8 @@ class Consumer(unittest.TestCase):
         # never persisted, dispatched or installed into the process environment.
         root=contract.HERE.parents[1];now=contract.utc('2026-11-30T11:00:00Z')
         a=dict(approved=True,stage='native',allowNative=True,allowHost=True,allowDownload=True,
+               signatureQualificationMode=contract.CI_MODE,allowCIUnsealedFunctional=True,
+               allowResign=False,allowQuarantineChange=False,allowPrivacyGrant=False,allowDirectAppExecutable=False,
                allowBuild=False,allowMain=False,allowPublish=False,allowRetry=False,allowFeedbackSubmit=False,
                appCommit=APP,appTree=TREE,version='2026.48.2',cases=contract.CASES,
                userConsent='SYNTHETIC UNIT TEST DATA ONLY; NO EXECUTION AUTHORITY',nonce='a'*32,
@@ -143,7 +145,7 @@ class Consumer(unittest.TestCase):
         env=dict(GITHUB_ACTIONS='true',GITHUB_REPOSITORY=REPO,GITHUB_ACTOR='jungle-diff',GITHUB_EVENT_NAME='workflow_dispatch',GITHUB_RUN_ATTEMPT='1',GITHUB_SHA='1'*40,GITHUB_WORKFLOW_SHA='1'*40,
                  GITHUB_REF='refs/heads/'+contract.BRANCH,GITHUB_WORKFLOW_REF=REPO+'/'+contract.WORKFLOW+'@refs/heads/'+contract.BRANCH)
         self.assertEqual(validate_request(a,env,root,now=now,verify_git=False)['appCommit'],APP)
-        for field,value in [('allowPublish',True),('allowRetry',True),('appTree','0'*40),('cases',['writer-word-delete']),('nonce','bad'),('expiresUTC','2026-11-30T12:00:00Z'),('filesManifestSha256','0'*64),('workflowSha256','0'*64)]:
+        for field,value in [('signatureQualificationMode','ad-hoc'),('allowCIUnsealedFunctional',False),('allowPublish',True),('allowRetry',True),('appTree','0'*40),('cases',['writer-word-delete']),('nonce','bad'),('expiresUTC','2026-11-30T12:00:00Z'),('filesManifestSha256','0'*64),('workflowSha256','0'*64)]:
             bad=dict(a);bad[field]=value
             with self.subTest(field=field),self.assertRaises(ValueError):validate_request(bad,env,root,now=now,verify_git=False)
         for field,value in [('GITHUB_RUN_ATTEMPT','2'),('GITHUB_SHA','0'*40),('GITHUB_WORKFLOW_SHA','0'*40),('GITHUB_ACTOR','foreign'),('GITHUB_REF','refs/heads/main')]:

@@ -1,0 +1,62 @@
+"""Actual retained CI failure and synthetic negatives; no OS calls or input."""
+from pathlib import Path
+from unittest.mock import patch
+import copy,json,tempfile,unittest
+import contract
+from ci_qualification import EXPECTED,scope,failed_stub
+from package import signature_kind,quarantine
+from native import same_identity
+
+def observed():return json.loads((contract.HERE/'fixtures/signature-failure-46411130489.json').read_bytes())
+def classify(f):return failed_stub(f['verifyExit'],f['displayExit'],f['verification'],f['display'],f['app'],f['exe'])
+def request():
+    return dict(signatureQualificationMode=contract.CI_MODE,allowCIUnsealedFunctional=True,
+      appCommit=contract.APP,appTree=contract.TREE,version='2026.48.2',package=contract.pins()['package'])
+
+class CIQualification(unittest.TestCase):
+    def test_real_failure_stays_failure_not_valid_adhoc(self):
+        f=observed();result=classify(f)
+        self.assertEqual(result['signatureType'],contract.CI_MODE)
+        self.assertFalse(result['signatureVerificationPassed']);self.assertFalse(result['validAdhocBundle']);self.assertFalse(result['signedReleaseAcceptance'])
+        with self.assertRaises(ValueError):signature_kind(f['verifyExit'],f['displayExit'],f['verification'],f['display'])
+    def test_exact_artifact_and_explicit_mode_only(self):
+        a=request();scope(a,a['package'],EXPECTED['dmgSha256'])
+        for field,value in [('signatureQualificationMode','ad-hoc'),('allowCIUnsealedFunctional',False),('appCommit','0'*40),('appTree','0'*40),('version','2026.48.1')]:
+            bad=copy.deepcopy(a);bad[field]=value
+            with self.subTest(field=field),self.assertRaises(ValueError):scope(bad,bad['package'],EXPECTED['dmgSha256'])
+        for field,value in [('artifactId',1),('runId',1),('jobId',1),('attempt',2),('attempt',True),('zipSha256','0'*64),('dmgSha256','0'*64),('infoPlistSha256','0'*64),('reportZipSha256','0'*64)]:
+            bad=copy.deepcopy(a);bad['package'][field]=value
+            with self.subTest(field=field),self.assertRaises(ValueError):scope(bad,bad['package'],EXPECTED['dmgSha256'])
+        with self.assertRaises(ValueError):scope(a,a['package'],'0'*64)
+    def test_normal_status_and_exact_phenotype_not_general_fallback(self):
+        for field,value in [('verifyExit',None),('verifyExit',-9),('verifyExit',True),('verifyExit',0),('displayExit',1),('displayExit',None),('verification','some different signing failure')]:
+            f=observed();f[field]=value
+            with self.subTest(field=field),self.assertRaises(ValueError):classify(f)
+        for old,new in [('Signature=adhoc','Signature=valid'),('flags=0x20002','flags=0x20003'),('Info.plist=not bound','Info.plist=bound'),('Sealed Resources=none','Sealed Resources=sealed'),('335fd0e54fb71973','0000000000000000')]:
+            f=observed();f['display']=f['display'].replace(old,new)
+            with self.subTest(field=old),self.assertRaises(ValueError):classify(f)
+        for extra in ['Authority=Developer ID Application: someone','Unexpected warning','Signature=adhoc']:
+            f=observed();f['display']+='\n'+extra+'\n'
+            with self.subTest(extra=extra),self.assertRaises(ValueError):classify(f)
+    def test_only_owned_path_may_match_original_error(self):
+        f=observed();f['app']='/other.app'
+        with self.assertRaises(ValueError):classify(f)
+        f=observed();f['exe']='/other/executable'
+        with self.assertRaises(ValueError):classify(f)
+    def test_quarantine_read_is_observation_never_mutation(self):
+        with tempfile.TemporaryDirectory() as temp:
+            app=Path(temp)/'own.app';app.mkdir();file=app/'content';file.write_bytes(b'own')
+            with patch('package.os.listxattr',create=True,return_value=['com.apple.quarantine']),patch('package.os.getxattr',create=True,return_value=b'own synthetic quarantine'):
+                result=quarantine(app)
+            self.assertTrue(result['complete']);self.assertFalse(result['attributesModified']);self.assertEqual(result['visitedPaths'],2)
+            self.assertEqual(file.read_bytes(),b'own')
+            with patch('package.os.listxattr',create=True,side_effect=PermissionError('unreadable')):
+                with self.assertRaises(PermissionError):quarantine(app)
+    def test_copy_and_posttrial_cannot_change_binary_or_quarantine(self):
+        before=dict(identifier='org.openaec.office-studio',version='2026.48.2',infoSha256='a'*64,executableSha256='b'*64,inventorySha256='c'*64,quarantineSha256='d'*64,signatureType=contract.CI_MODE,signatureVerificationPassed=False,validAdhocBundle=False,actualArchitecture='arm64')
+        same_identity(before,dict(before))
+        for field,value in [('executableSha256','0'*64),('inventorySha256','0'*64),('quarantineSha256','0'*64),('signatureVerificationPassed',True)]:
+            after=dict(before);after[field]=value
+            with self.subTest(field=field),self.assertRaises(ValueError):same_identity(before,after)
+
+if __name__=='__main__':unittest.main()

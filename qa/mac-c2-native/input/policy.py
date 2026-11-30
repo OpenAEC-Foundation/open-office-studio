@@ -12,6 +12,7 @@ import time
 SOURCE = "fe4796f778524115e3769fcb88059b0588684d52"
 TREE = "51d9867740b7cafc461dd9729d336f4c52001d9b"
 PACKAGE_SHA = "55ad10c32dac6c076ef5e9d06187ef44e52e2362770ce1c0986488d9e04fa8f1"
+CI_MODE = "UNSEALED_BUNDLE_SIGNATURE_FAIL_CI_AS_IS_FUNCTIONAL_ONLY"
 MARKER = "C1 feedback marker"
 LABELS = {"writer": "Document input", "presentation": "Slide text"}
 KEYS = {
@@ -71,6 +72,7 @@ def plan(request, observation, now=None):
     issued, expiry = request.get("issued"), request.get("expires")
     need(finite(issued) and finite(expiry) and issued <= now < expiry and 0 < expiry-issued <= 3600, "Expired/excessive request")
     need(request.get("packageSha256") == PACKAGE_SHA and request.get("packageGatesVerified") is True, "Unverified C1 package")
+    need(request.get("signatureQualificationMode")==CI_MODE and request.get("signatureVerificationPassed") is False and request.get("signedReleaseAcceptance") is False,"CI-as-is input must explicitly retain signature FAIL and no release acceptance")
     need(re.fullmatch(r"[a-f0-9]{64}", request.get("executableSha256", "")) is not None, "Missing actual executable hash")
     need(observation.get("pid") == request.get("pid") == observation.get("frontmostPid") and type(request.get("pid")) is int and request["pid"] > 0, "Wrong/frontmost PID")
     need(finite(request.get("birth")) and observation.get("birth") == request["birth"], "PID birth changed")

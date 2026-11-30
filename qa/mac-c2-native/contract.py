@@ -7,7 +7,8 @@ HERE = Path(__file__).resolve().parent
 REPO = "OpenAEC-Foundation/open-office-studio"
 APP = "fe4796f778524115e3769fcb88059b0588684d52"
 TREE = "51d9867740b7cafc461dd9729d336f4c52001d9b"
-BRANCH = "codex/mac-c2-native-20261130"
+BRANCH = "codex/mac-c2-ci-as-is-20261130"
+CI_MODE = "UNSEALED_BUNDLE_SIGNATURE_FAIL_CI_AS_IS_FUNCTIONAL_ONLY"
 WORKFLOW = ".github/workflows/release.yml"
 CASES = ["writer-word-delete", "presentation-word-delete", "feedback-local-cancel"]
 HARD_END = datetime(2026,11,30,14,25,tzinfo=timezone.utc).timestamp()
@@ -42,8 +43,9 @@ def validate_request(a, env, root, now=None, verify_git=True):
     now=time.time() if now is None else now
     p=pins()
     require(a.get('approved') is True and a.get('stage')=='native','Disabled request')
+    require(a.get('signatureQualificationMode')==CI_MODE and a.get('allowCIUnsealedFunctional') is True,'Explicit CI-as-is signing FAIL qualification required')
     require(all(a.get(k) is True for k in ['allowNative','allowHost','allowDownload']),'Explicit C2 native allocation required')
-    require(all(a.get(k) is False for k in ['allowBuild','allowMain','allowPublish','allowRetry','allowFeedbackSubmit']),'Forbidden authority')
+    require(all(a.get(k) is False for k in ['allowBuild','allowMain','allowPublish','allowRetry','allowFeedbackSubmit','allowResign','allowQuarantineChange','allowPrivacyGrant','allowDirectAppExecutable']),'Forbidden authority')
     require(a.get('appCommit')==APP and a.get('appTree')==TREE and a.get('version')=='2026.48.2','Wrong C2 app')
     require(a.get('cases')==CASES,'Only explicitly implemented baseline cases; C2 extended coverage remains OPEN')
     require(isinstance(a.get('userConsent'),str) and len(a['userConsent'].strip())>=20,'Literal consent required')
