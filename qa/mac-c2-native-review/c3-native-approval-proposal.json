@@ -1,0 +1,155 @@
+{
+  "status": "REVIEWED_AWAITING_EXPLICIT_NEW_HUMAN_GO_ALL_REQUESTS_CLOSED",
+  "authorities": {
+    "approved": false,
+    "allowHost": false,
+    "allowDownload": false,
+    "allowNative": false,
+    "allowBuild": false,
+    "allowMain": false,
+    "allowPublish": false,
+    "allowRetry": false
+  },
+  "nonce": null,
+  "issuedUTC": null,
+  "expiresUTC": null,
+  "app": {
+    "commit": "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280",
+    "tree": "10d9689f84d53f30118a1a5f06a8dd086a5d9854",
+    "version": "2026.48.2"
+  },
+  "producer": {
+    "run": 46420878522,
+    "attempt": 1,
+    "job": 141855423378,
+    "officeArtifact": 15381540825,
+    "officeZipSha256": "32b02a75cab7a2536a181e3dc86ca7065516e77222bd4deb124c3f581eb292d3",
+    "exactDmgMember": "dmg/Open Office Studio_2026.48.2_aarch64.dmg",
+    "dmgSha256": null,
+    "reportArtifact": 15382100834,
+    "reportZipSha256": "3270176ad4fab0c085231d9893271e76ea70adaf61d927124cc5dc6f3e1570d8",
+    "producerIdentityWitnessSha256": "d6b431b18a046c4aad1ee73a43f6b19eec6bd15ecd7c3c42c607a35d298adca0"
+  },
+  "consumer": {
+    "transportReviewedCommit": "0a4cbc3c8832133ae89663b3cb6b1c4196f2897e",
+    "finalCommit": "196ad713c288b4e028eb476a9c30921b5a033016",
+    "finalTree": "b0a03ae410990c5e11119d5bd51fce97699aee4c",
+    "finalManifestSha256": "cf7ba87546d23f933e3255e179ab00b677686e0bd44d2c61737e107c75c09ebd",
+    "finalWorkflowSha256": "c9a17efb97358fb3ac4cd6b58364235ec62372078fb4767c6cc667bf7d598419",
+    "finalReviewSha256": "676c89179f749c5d7681a128299b7ab915b99c4c574ca7654ee011f27b16963c",
+    "decoderReviewedCommit": "fb38ee3c5a2576b9569cddb3d53a0b0f51406b3b",
+    "decoderOnlyReviewSha256": "001290ae686f84c930a702b381610c57a544f301dbc3cd984024d27ca747ae39"
+  },
+  "proposedAllocation": {
+    "hostCount": 1,
+    "platform": "fresh ARM64 macOS CI host",
+    "totalMinutes": 20,
+    "workMinutes": 15,
+    "cleanupUploadReserveMinutes": 5,
+    "dispatcher": "integration chat only, after new explicit human GO",
+    "automaticRetry": false,
+    "userQuestion": "Akkoord met \u00e9\u00e9n native C3-proef op deze exacte code/pakketbinding, maximaal20min inclusiefcleanup, zonderappbuild/retry/securitywijziging/main?",
+    "hardEndUTC": "2026-11-30T14:25:00Z",
+    "latestStartUTC": "2026-11-30T14:05:00Z",
+    "timeMeaning": "Static reviewed deadline guard; not a live reservation/expiry. After this window, no dispatch without a separately reviewed time/source update."
+  },
+  "preInputHardGates": [
+    "Revalidate exact producer run/attempt/job/source/tree and own successful upload gates; authenticate original Office ZIP and exact unique DMG member before emission.",
+    "Retain actual inner DMG SHA before attach; exact unknown digest remains NULL until truly read. Never borrow C2 identity.",
+    "Validate all three authenticated original report members including raw C3 identity witness and before/after full app-root path/mode/link/file/MachO/Info hashes.",
+    "Actual Swift compilation and setup-python3.12 role/denied synthetic transport preflight must pass before package download. Inner planner budget stays5.0sec.",
+    "Normal LaunchServices as-is, actual capability/focus/visible OCR/body/own fresh profile checks; no grant, resign, xattr change, debugger, Tauri stub or direct app executable."
+  ],
+  "cases": [
+    {
+      "issue": "398",
+      "module": "Writer",
+      "criteria": "Ordinary Backspace and Option-Backspace with real body focus, exact text/UndoRedo/DOCX/CmdS, normal CmdQ and new PID visible cold reopen."
+    },
+    {
+      "issue": "399",
+      "module": "Presentation",
+      "criteria": "Visible body focus and ordinary/Option-Backspace, UndoRedo, exact title/subtitle PPTX/CmdS, normal CmdQ and new PID visible cold reopen."
+    },
+    {
+      "issue": "397",
+      "module": "Feedback",
+      "criteria": "Real native UI title focus; synthetic text/deletion; empty submit-disabled observation; cancel, no live submit/send."
+    }
+  ],
+  "openCoverage": [
+    "27 module-template paths",
+    "380 spreadsheet modern chord",
+    "401 bookmark insertion paths"
+  ],
+  "historicalEvidence": {
+    "originalMacSave45355259350": "FAIL preserved; cause OPEN. This proposal is C3 functional QA, not a causal OFF/ON trial.",
+    "C2Signature": "FAIL preserved; no valid-ad-hoc or signed-release claim.",
+    "C2Planner46419683198": "FAIL preserved, forced cleanup is not normal lifecycle acceptance."
+  },
+  "failurePolicy": "Fail closed; preserve original failure and only own cleanup; no automatic fix or retry. New findings registered separately after duplicate/claim coordination.",
+  "completion": "Preserve raw evidence/index/hash provenance; full identity/quarantine postcheck, normal own CmdQ/PID exit and own group/profile/mount cleanup. Build success alone is no native PASS.",
+  "frozenPackage": {
+    "runId": 46420878522,
+    "attempt": 1,
+    "jobId": 141855423378,
+    "event": "workflow_dispatch",
+    "branch": "codex/integratie-20261130-c3",
+    "artifactId": 15381540825,
+    "zipBytes": 374319392,
+    "zipSha256": "32b02a75cab7a2536a181e3dc86ca7065516e77222bd4deb124c3f581eb292d3",
+    "dmgMember": "dmg/Open Office Studio_2026.48.2_aarch64.dmg",
+    "dmgBytes": 374320627,
+    "dmgSha256": null,
+    "reportArtifactId": 15382100834,
+    "reportZipBytes": 810332,
+    "reportZipSha256": "3270176ad4fab0c085231d9893271e76ea70adaf61d927124cc5dc6f3e1570d8",
+    "infoPlistSha256": "8b20e08322ebd50cd095cbf7784ce0b0148afe79c6410efdf2053c05359f2e13",
+    "expectedDeveloperIDTeam": null,
+    "dmgCRC32": 47506865,
+    "bindingMode": "C3_EXACT_PARENT_MEMBER_DERIVED_DMG",
+    "officeMembersSha256": "2f3c17680c569e427472d31a695ad090ff065acd3382091f4cd2ae68d29f0bcf",
+    "reportMembers": [
+      {
+        "name": "pakketcontrole-macOS-openen.json",
+        "bytes": 528,
+        "sha256": "68ea3b956b2f198d9c145ab88f30cd127237d13f50e01f88d0504df47e0c856a"
+      },
+      {
+        "name": "pakketcontrole-macOS-signature.json",
+        "bytes": 5407430,
+        "sha256": "d6b431b18a046c4aad1ee73a43f6b19eec6bd15ecd7c3c42c607a35d298adca0"
+      },
+      {
+        "name": "pakketcontrole-macOS.json",
+        "bytes": 528,
+        "sha256": "f73f4a65f3c62cfe9cd7373bcc9fd2571870bb2a118905c7a90df3cfc3af4cb2"
+      }
+    ],
+    "producerWitness": {
+      "member": "pakketcontrole-macOS-signature.json",
+      "bytes": 5407430,
+      "sha256": "d6b431b18a046c4aad1ee73a43f6b19eec6bd15ecd7c3c42c607a35d298adca0",
+      "scriptSha256": "5caf82e18424b5395be6e6fed9f76d335b720503724e2861533653c8e822ed19",
+      "configSha256": "aa7ea69d236298c20fbdf96d38260ba3043552201cf078cf398bfe6301cd0cf6",
+      "inventorySha256": "87929b2ec777649f5af3151cb9bb0b12ea3813a8333d57f7b0feebc570fb2ede",
+      "mainMachOSha256": "15a7e1a5567aa9dfb797b3d6a77f291603b8f60432a246f9923cfc2080882a43"
+    }
+  },
+  "evidenceQualification": {
+    "localReportApiSourceBinding": "PASS",
+    "pureTestsPassed": 85,
+    "pureTestsSkipped": 0,
+    "nativeSwiftTransport": "NOT_RUN",
+    "wholeOfficeZipAndDmgReadLocally": false,
+    "signing": "FAIL_UNSEALED_CI_BUNDLE_AS_IS_ONLY_NOT_VALID_ADHOC_OR_RELEASE",
+    "actualHostFullProducerInventoryBeforeInputRequired": true
+  },
+  "originalRuntimeRequestPath": "qa/mac-c2-native/request.disabled.json",
+  "executionRequires": "New explicit human GO referencing final approved code/proposal. Coordinator then freezes fresh source/queue/nonce/expiry; no standing or old GO applies.",
+  "independentReview": {
+    "receipt": "c3-package-independent-review-196ad713.json",
+    "sha256": "676c89179f749c5d7681a128299b7ab915b99c4c574ca7654ee011f27b16963c",
+    "meaning": "Source plus actual local raw report/API binding PASS only; no whole Office ZIP/DMG/Swift/native PASS"
+  }
+}
