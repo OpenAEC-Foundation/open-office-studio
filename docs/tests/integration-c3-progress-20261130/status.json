@@ -1,111 +1,126 @@
 {
-  "recordedUTC": "2026-11-30T12:42:41.941Z",
+  "recordedUTC": "2026-11-30T13:50:00Z",
+  "status": "STOPPED_BY_USER; remaining work deferred until a new user instruction",
+  "hardStopLocal": "2026-11-30T14:55:00+01:00",
+  "supersedes": "Earlier 15:00 report time and 15:30 planning are superseded by the hard stop",
   "canonicalBranch": "codex/integratie-2026-11-16",
   "candidateBranch": "codex/integratie-20261130-c3",
   "head": "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280",
   "tree": "10d9689f84d53f30118a1a5f06a8dd086a5d9854",
   "version": "2026.48.2",
   "main": "55f303a170221ff518917cf0129149d9de842b42",
+  "integrationRemoteMatch": true,
+  "integrationWorktreeClean": true,
   "mainWriteAllowed": false,
   "publicationAllowed": false,
-  "reportAt": "2026-11-30T14:00:00Z",
-  "reportIsNotGlobalStop": true,
-  "frozenC2": "fe4796f778524115e3769fcb88059b0588684d52",
+  "automaticResume": false,
+  "mainReadiness": "NO: unresolved #403 and missing required native platform acceptance; no subset has been manufactured for merge advice",
   "included": [
-    "C2 #397 private feedback, #398/#399 base, #27 module defaults, #380 chord, #401 bookmark fix",
-    "C3 native Linux #398/#399 corrections and regression/reference evidence",
-    "426 selected source-bound evidence/doc files; experiment and private-runtime activation excluded",
-    "Read-only Mac producer identity/signature witness; no signing change"
+    "C2 private feedback #397; word-delete basis #398/#399; module defaults subset of #27; chord #380; bookmark coordinates #401",
+    "C3 Linux Writer/Presentation word-boundary corrections and regression tests",
+    "426 selected evidence/documentation files; research activation excluded",
+    "Read-only Mac package identity/signature witness"
   ],
   "local": {
     "vitestPassed": 3944,
     "vitestSkipped": 10,
     "typeScript": "PASS",
     "engineSaveReopen": "PASS",
-    "version": "PASS",
-    "i18n": "PASS",
-    "macWitnessPurePassed": 10,
-    "macWitnessWindowsPrivilegeSkipped": 1,
-    "yaml": "PASS"
+    "versionAndI18n": "PASS"
   },
-  "ci": {
-    "desktop": {
-      "id": 46420878522,
-      "attempt": 1,
-      "source": "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280",
-      "status": "in_progress",
-      "windowsJob": 141855422831,
-      "linuxJob": 141855423259,
-      "macJob": 141855423378
-    },
-    "database": "No C3 rebuild: no affected Database component; prior C2 result remains source-bound, no C3 native claim"
+  "builds": {
+    "run": 46420878522,
+    "attempt": 1,
+    "windowsJob": 141855422831,
+    "linuxJob": 141855423259,
+    "macJob": 141855423378,
+    "allThreeDesktopBuilds": "SUCCESS; build success is not native acceptance"
   },
-  "c2Windows": {
-    "core": "Writer/Presentation word delete, history/save/reopen bounded PASS subsets; original aggregate FAIL retained",
-    "bookmarks401": {
-      "status": "PASS",
-      "run": 46406590323,
-      "proof": "d073a38564387d2d8ae530cecb382b79e44c2ced"
-    },
-    "singleCharacterHistory": {
-      "status": "PASS",
-      "run": 46416886667,
-      "proof": "b239e9a8cb92e21a3f822f50e1d2a96f8cf8e2fc"
-    },
-    "templates27": "Snapshot A visibly used after external source B; native initial SaveAs discovery UNQUALIFIED; disk/restart and other module cases NOTRUN",
-    "chord380": "Native NOTRUN"
+  "c3ProductionBrowser": {
+    "run": 46424987816,
+    "job": 141869543148,
+    "status": "SUCCESS",
+    "chord380": "Independent XLSX/XML, fresh-context, geometry and production print-canvas audit PASS; no full PDF or SXC conversion acceptance",
+    "chordProof": "a56552fd1adfe8c9a135c24d71e58af0fc9b434a",
+    "templates27": "71 independent checks and 15 OOXML outputs PASS; module snapshot/default/clear/fallback/edit/Undo/Redo/fresh-context covered",
+    "templatesProof": "6f6e9c7b53d16888fa7deb0d9c1bd724b10b9df8",
+    "nativeAndBroaderParent27": "OPEN"
   },
-  "c2Linux": {
-    "run": 46413205060,
-    "passed": 22,
-    "persistedMismatches": 5,
-    "qualifiedProductGaps": 4,
-    "unqualifiedTableCaret": 1,
-    "normalWait0Exits": 33,
-    "feedback397": "Bounded invalid/cancel/no-request UI PASS",
-    "proof": "8775cbff7d0d064aa07c9a23508215120904b257"
+  "c3Windows": {
+    "run": 46426951641,
+    "overall": "FAIL retained",
+    "chord380": "Bounded native SVG/geometry/edit/Undo/Redo/save/fullquit/newPID/XML PASS",
+    "templates27": "BLOCKED before filename entry: unique owned native SaveAs field unavailable; no product template bug established",
+    "proof": "444ff032534dab30295e785cbaf275ab1f49ba60",
+    "copyPractice": {
+      "run": 46430958049,
+      "job": 141890289918,
+      "overall": "FAIL; no retry",
+      "preflight": "Real input/save/normalquit/newPID and Backspace restoration exact 20-paragraph save PASS",
+      "failure": "First Ctrl+A/C/Ctrl+End/V produced no dirty UI within 10 seconds; stopped before Ctrl+S",
+      "cause": "OPEN: no clipboard payload/logical selection/event trace; no original #366 reproduction",
+      "notRun": "Rounds 2/3, paste Undo/Redo and final reopen",
+      "proof": "95213b4e28c616984c268d1b852385e69da89123",
+      "artifact": 15385325074,
+      "artifactSHA256": "fe3284260f83cc0b4e67673d77b0d711f359282750bafa8d8583a52f712a539b",
+      "cleanup": "First app exit0; final own app forced; policy/own apps/uninstaller reported closed in 3.1s; residual file inventory not performed"
+    }
   },
-  "c2Browser": {
-    "fiveShells": "45 checkpoints/5 local mocks/0 live POST, production PASS",
-    "database": "9 bounded production checkpoints/1 local mock/0 live POST, PASS",
-    "jointRun": 46416788828,
-    "jointConclusion": "FAIL_COUNTER27_CONSUMER",
-    "chord380": "Independent optimized Suite/print/XML PASS, audit a302017de50441b90c468df8620f7daec75523b3",
-    "template27": "DOCX/XLSX subsets PASS; notes Undo precondition gap, corrected consumer b6eb651b awaiting exact review/reuse allocation",
-    "qualifiedOutputArtifact": 15378030808,
-    "outputQualification": ".local/joint-c2-suite-output-46416788828/build-output-qualification.json"
+  "c3Linux": {
+    "run": 46425762519,
+    "overall": "FAIL retained",
+    "writer": "13/13 body cases PASS",
+    "presentation": "First 9/9 body cases PASS including punctuation and emoji; saved XML confirms all four prior C2 boundary failures corrected",
+    "blocked": "presentation-history-deleted failed during pptxrenderer_saveBytes before Undo; disk unchanged",
+    "issue": "https://github.com/OpenAEC-Foundation/open-office-studio/issues/403",
+    "notRun": "Remaining three Presentation cases and table cursor probe",
+    "proof": "f98843b178ed52bec71758a05fccec55e4492bf0",
+    "normalExitsBeforeFailure": 27,
+    "cleanup": "Final own app forced; app/driver/profile/package cleanup within reserve",
+    "offline403": {
+      "status": "NOT REPRODUCED in two bounded real-kernel/production-dispatcher replay arms; cause OPEN; no product fix",
+      "proof": "4628a9ceb308c0865b052fdc7094076170854e92",
+      "nextUnexecutedProposal": "Passive save/flush/handle-lifecycle/error-stack and write-callback observations on separately frozen source"
+    }
   },
-  "c2Mac": {
-    "run": 46419683198,
-    "status": "FAIL_OR_DRIVER_BLOCKED",
-    "phase": "Native helper focus-body response18 pure-planner timeout; no input sent",
-    "signature": "FAIL_UNSEALED_CI_AS_IS",
-    "swiftCompile": "PASS",
-    "capabilities": "PASS",
-    "normalLaunch": "OBSERVED",
-    "functionalCases": "NOTRUN",
-    "cleanup": "PASS_OWN_APP_FORCED_NORMAL_LIFECYCLE_FALSE",
-    "proof": ".local/mac-c2-darwin-46419683198/original-proof.zip"
+  "c3Mac": {
+    "status": "NATIVE NOT RUN; user explicitly deferred all new trials",
+    "signature": "Unsealed CI bundle signature FAIL; no signed-release claim",
+    "reviewedConsumer": "196ad713c288b4e028eb476a9c30921b5a033016",
+    "packageReview": "Actual small report/API/producer inventory qualification and 85 pure checks PASS; whole package/Swift/native remain unexecuted",
+    "authority": "All requests closed; no live nonce/host allocated; previous approvals do not authorize automatic resumption"
   },
-  "research": {
-    "issue381": "Derived Windows importarchive static contract PASS 5de8643f; consumer/component/ABI/runtime/native gates OPEN; Mac restore unallocated",
-    "issue375": "Existing retained-host/lease required; no new build",
-    "issue366": "Original user document/format/duplication inputs missing; no product fix"
+  "c2ResultsKeptSourceBound": {
+    "bookmarks401": "Windows native d073a385 and production-browser d574c64b PASS; Linux/Mac and C3 native not inferred",
+    "footnote": "Production-browser insert, correct OOXML relationship/marker styles, subsequent body Undo/Redo and fresh-context reimport PASS; proof 283a75abf21ad8de5ef9611800bfe3ea76bcc0e1; footnote-area visual/native/C3 NOT RUN",
+    "wordDelete": "Bounded Windows Writer/Presentation history/save/reopen passes retained with original aggregate failures",
+    "feedback397": "Mocked/abort-guard client/UI results only; no live feedback POST or hosted private-storage acceptance"
   },
+  "out": [
+    "No #403 product fix; no main merge or publication",
+    "No #381 runtime/ABI/platform acceptance; derived import archive static contract only",
+    "No #375 completed native acceptance",
+    "No original #366 acceptance without user fixture",
+    "No general all-Writer or all-platform acceptance; #27 parent and #380 remain open"
+  ],
   "testbuild": {
-    "directory": ".local/testbuild-c2-fe4796f7-20261130",
-    "source": "fe4796f778524115e3769fcb88059b0588684d52",
-    "installerSha256": "1894f0376f46a18fa1087206772ebbcc5c7ff92c02d151002eba483d053bfb00",
-    "signature": "NotSigned",
-    "installedLocally": false,
-    "newC3BuildPending": true
+    "path": "C:/Users/alper/Desktop/Documents/ChatGPT/code slaafjes/.local/testbuild-c3-9a9bdbab-20261130/Open Office Studio_2026.48.2_x64-setup.exe",
+    "sha256": "7fd34d04962073e20d0417a804a0567ee7b6219d58d9b9da5fc1d7bda5518160",
+    "bytes": 385073479,
+    "authenticode": "NotSigned",
+    "identity": "Complete original Office ZIP and unique installer CRC/SHA verified; no local installation/launch by root"
   },
-  "operators": {
-    "windows": "/root/ctrl_backspace_20261130",
-    "linux": "01a1bf9c-8020",
-    "mac": "01a1bf84-6f92",
-    "chordBrowser": "01a1bf84-d410",
-    "bookmarksBrowser": "01a1a170-750b",
-    "integrator": "/root"
-  }
+  "cleanup": {
+    "rootHeadlessConsumers": "All own child/browser/context/server processes observed closed; no ongoing root consumer",
+    "rootNativeGUIOrRecording": "Never started; no CUA/recording runtime to dispose",
+    "offline403": "Own CLI/child processes ended; no GUI/browser/server/recording",
+    "globalClaim": "Do not infer residual-file inventory or disappearance of any other chat's recording indicator"
+  },
+  "tomorrowOnlyAfterNewInstruction": [
+    "Investigate #403 without speculative retry/delay fixes; freeze and recheck any actual product correction",
+    "Qualify Windows native SaveAs filename discovery before completing #27",
+    "Resolve copy-practice clipboard/selection observability before any new repetition",
+    "Obtain explicit Mac trial decision and fresh allocation if still desired; no automatic start",
+    "Complete missing Linux/Mac chord and bookmark/native coverage on the same accepted source pin"
+  ]
 }
