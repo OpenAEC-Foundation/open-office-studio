@@ -1,0 +1,119 @@
+{
+  "kind": "Original a043 Mac proof content/identity and timeout boundary; no functional acceptance",
+  "recordedUTC": "2026-11-30T12:45:33.807247+00:00",
+  "runId": 46419683198,
+  "attempt": 1,
+  "jobId": 141851448086,
+  "producerCommit": "a043567dd74f5f6f3b6ee9f977201e4dcf2b7db1",
+  "appCommit": "fe4796f778524115e3769fcb88059b0588684d52",
+  "approvalSha256": "fbbb010efc9daf47bc7c70fd3eb9d4e82c81e384410da34779ac0d0bc2052c02",
+  "originalArtifactId": 15377569216,
+  "zipBytes": 3421564,
+  "zipSha256": "376d71fc2097d6a8c1bac4caa10ce2bde237b509686fd2ac39238c7286e0cff1",
+  "members": 191,
+  "verifiedIndexRows": 189,
+  "package": {
+    "identifier": "org.openaec.office-studio",
+    "version": "2026.48.2",
+    "infoSha256": "8b20e08322ebd50cd095cbf7784ce0b0148afe79c6410efdf2053c05359f2e13",
+    "executableSha256": "a730a85a3aec5ec4b8f3f410b3ef6a97ad04e7ad8a75ae008f80a8d21e940f7b",
+    "inventorySha256": "3b2d12e0a758d7a99cfa5fff032ed123f8f12ecdd5aca41ff5622ae610f37da6",
+    "quarantineSha256": "e42aa39ec6fe063ef4f1f97db6247a6897c9b1dc2bb978c9bf15cd62143cef1a",
+    "actualArchitecture": "arm64",
+    "signatureType": "UNSEALED_BUNDLE_SIGNATURE_FAIL_CI_AS_IS_FUNCTIONAL_ONLY",
+    "signatureVerificationPassed": false,
+    "validAdhocBundle": false
+  },
+  "inventoryRows": 18554,
+  "quarantineVisitedPaths": 18555,
+  "quarantineValues": 0,
+  "mountedCopyIdentityAndIndependentInventoryQuarantineDigestJoin": true,
+  "darwinPreflight": {
+    "reader": "Darwin listxattr/getxattr read-only ABI",
+    "library": "/usr/lib/libSystem.B.dylib",
+    "platform": "darwin",
+    "machine": "arm64",
+    "options": 1,
+    "getxattrPosition": 0,
+    "bufferLimit": 65536,
+    "nameListReadsObserved": 2,
+    "getxattrSymbolResolved": true,
+    "positiveValueReadObserved": false,
+    "ownFileQuarantinePresentInAccessibleNames": false,
+    "ownValueBytes": null,
+    "ownValueSha256": null,
+    "attributesWritten": false,
+    "appStarted": false,
+    "limits": [
+      "No positive native get-value PASS when no quarantine attribute is listed.",
+      "Any errno, unavailable symbol, malformed name, size/name race or unreadable state blocks; no absence fallback.",
+      "This reads the accessible named quarantine state, not universal OS grants or app functionality."
+    ]
+  },
+  "actualSwiftAndCapabilities": {
+    "actualSwiftCompile": true,
+    "helperSha256": "0cd148621b9fedf52261cc479571c9aa68510790a42c6a9c81b9999efde4b158",
+    "ocrSha256": "83e15160b5b78f33f547409b6a90703f08e966a21d91052a8f58e8eba74d59e3",
+    "capabilities": {
+      "accessibility": true,
+      "eventPosting": true,
+      "noInputSent": true,
+      "screenCapture": true,
+      "source": "fe4796f778524115e3769fcb88059b0588684d52",
+      "status": "observed"
+    },
+    "appNotStartedYet": true
+  },
+  "actualNativeReadiness": {
+    "normalLaunchServicesWriter": true,
+    "originalVisibleBodyImageSha256": "3b3611328cd521ad7aba40d68f8c99156db188c8239eac66554200f5ce667432",
+    "humanVisibleText": "Een mooi woord",
+    "OCRConfidence": 1,
+    "bodyFocusAccepted": false,
+    "bodyEditSaveNormalQuitNewPIDAccepted": false,
+    "PresentationOrFeedbackCasesRun": false
+  },
+  "actualFailure": {
+    "response": 18,
+    "action": "focus-body",
+    "error": "Own pure planner timeout; no input sent",
+    "plannerSource": "frozen exact policy13b968…",
+    "interpreter": "hardcoded/usr/bin/python3",
+    "childVersionStartupStdoutStderrExitNotRetained": true,
+    "causeBeyondTransportTimeout": "OPEN; no shim/callback/pipe cause proved"
+  },
+  "pureReplay": {
+    "allowedAtOriginalObservedTime": true,
+    "plan": {
+      "kind": "click",
+      "targetIndex": null,
+      "count": 1,
+      "x": 280.99999902,
+      "y": 389.4705012951917
+    },
+    "pureReplayOnly": true,
+    "wallSeconds": 0.0012088000075891614,
+    "payloadBytes": 102904,
+    "payloadSha256": "f6f0d10ca8b4eb9f05766a3a564f170abfe9b09a482c5ae991bb24479795f3dc",
+    "nodes": 403,
+    "originalObservationAt": 1796042164.907964,
+    "actualMacChildInterpreter": "/usr/bin/python3; actual child version/startup/exit not retained",
+    "limits": [
+      "No change to original timestamps; replay invokes pure plan with explicit original-time argument",
+      "No native input or actual subprocess cause inferred"
+    ]
+  },
+  "cleanup": {
+    "status": "CLEANUP_PASS",
+    "forcedOwnAppStop": true,
+    "normalLifecycle": false,
+    "errors": [],
+    "ownRoot": "/Users/runner/work/_temp/mac-c1-1d8bced39e3286007223f39c373ea52b"
+  },
+  "normalLifecycleAccepted": false,
+  "fullC2Acceptance": false,
+  "originalReportCases": [],
+  "sourceCodeChanged": false,
+  "newHostOrDownload": false,
+  "mainChanged": false
+}
