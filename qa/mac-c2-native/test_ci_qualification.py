@@ -4,7 +4,7 @@ from unittest.mock import patch
 import copy,json,tempfile,unittest
 import contract
 from ci_qualification import EXPECTED,scope,failed_stub
-from package import signature_kind,quarantine
+from package import signature_kind,quarantine,inventory
 from native import same_identity
 
 def observed():return json.loads((contract.HERE/'fixtures/signature-failure-46411130489.json').read_bytes())
@@ -14,6 +14,11 @@ def request():
       appCommit=contract.APP,appTree=contract.TREE,version='2026.48.2',package=contract.pins()['package'])
 
 class CIQualification(unittest.TestCase):
+    def test_complete_inventory_includes_empty_directory_changes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            app=Path(temp)/'own.app';(app/'Contents').mkdir(parents=True)
+            before=inventory(app);(app/'Contents/changed-empty-directory').mkdir();after=inventory(app)
+            self.assertNotEqual(before['sha256'],after['sha256'])
     def test_real_failure_stays_failure_not_valid_adhoc(self):
         f=observed();result=classify(f)
         self.assertEqual(result['signatureType'],contract.CI_MODE)

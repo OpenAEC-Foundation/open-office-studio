@@ -58,6 +58,8 @@ def inventory(app):
         if f.is_symlink():
             require(f.resolve().is_relative_to(app),'Bundle symlink escapes app');rows.append({'path':name,'symlink':os.readlink(f)})
         elif f.is_file():rows.append({'path':name,'bytes':f.stat().st_size,'sha256':digest(f)})
+        elif f.is_dir():rows.append({'path':name,'directory':True})
+        else:raise ValueError('Unsupported bundle entry type')
     return {'sha256':sha(json.dumps(rows,sort_keys=True,separators=(',',':')).encode()),'files':rows}
 
 def signature_kind(verify_code,display_code,verification,detail):
@@ -75,7 +77,8 @@ def quarantine(app):
         if 'com.apple.quarantine' in attrs:
             raw=os.getxattr(path,'com.apple.quarantine',follow_symlinks=False)
             rows.append({'path':path.relative_to(app).as_posix(),'bytes':len(raw),'sha256':sha(raw)})
-    return {'complete':True,'visitedPaths':len(paths),'values':rows,'sha256':sha(json.dumps(rows,sort_keys=True,separators=(',',':')).encode()),'readOnly':True,'attributesModified':False}
+    state={'complete':True,'visitedPaths':len(paths),'values':rows}
+    return {**state,'sha256':sha(json.dumps(state,sort_keys=True,separators=(',',':')).encode()),'readOnly':True,'attributesModified':False}
 
 def qualify(app,commands,*,ci_request=None,dmg_sha=None,phase=None):
     if ci_request is not None:
