@@ -1,3 +1,11 @@
+# C3 administrative source rebind — disabled
+
+The active proposal now targets C3 `9a9bdbab5692ea444030a2e8e5ba7a9be7e58280` / tree `10d9689f84d53f30118a1a5f06a8dd086a5d9854` /2026.48.2. This QA ref descends directly from frozen producer89e60558. Only source bindings, disabled allocation/recipe, documentation and current receipt/status labels change. The two builders and preflight only relabel C2 to C3; their behavior is unchanged. Functional browser cases, print oracle, egress guard, split-root guard, absolute-budget helper and their tests remain byte-identical to89e60558. The disabled workflow only relabels its title/comment. The twelve application inputs were read from actual C3 Git objects; c3-rebind-checks.json records their comparison with C2. No runtime approval is implied. Root owns the new joint-admin allocation and designated27consumer `b6eb651b202c343b34f3dd06f0381e8e9fe551b0`; one C3 Suite frontend plus print bundle, no second C2 build. Previous C2 proof/audit a302017d and its joint FAIL stay separate and are not a C3 PASS.
+
+The material below is the original89e60558 proposal/history. Its C2 references describe that historical preparation, not the current C3 applicationBasis in review-manifest.json. No workflow was registered, build/host started or broad tests repeated for this administrative rebind.
+
+---
+
 # #380 optimized browser/print QA â€” split-checkout proposal, disabled
 
 This correction addresses integration's review request on proposal0beda7f3. No frontend build, browser/component execution, native host, CI dispatch or download has occurred. The existing #380 application fix,25 product tests, fixtures and historical dev/failure evidence remain unchanged.

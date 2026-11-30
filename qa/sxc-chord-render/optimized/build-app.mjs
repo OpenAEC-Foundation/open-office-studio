@@ -1,4 +1,4 @@
-/** Calls the unchanged production builder FROM THE ALLOCATED C2 checkout. */
+/** Calls the unchanged production builder FROM THE ALLOCATED C3 checkout. */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
@@ -21,5 +21,5 @@ await writeFile(out + ".office-envelope.json", JSON.stringify({
   receiptSha256: hash(await readFile(out + ".build.json")),
   wrapperSha256: hash(await readFile(harnessFile(ctx, "qa/sxc-chord-render/optimized/build-app.mjs"))),
   builderSha256: hash(await readFile(sourceFile(ctx, "scripts/writer-proefbuild.mjs"))),
-  scope: "Separate reviewed QA producer; exact C2 Suite frontend only",
+  scope: "Separate reviewed QA producer; exact C3 Suite frontend only",
 }, null, 2) + "\n");

@@ -1,4 +1,4 @@
-/** Bundles an isolated QA template against actual C2 production modules. */
+/** Bundles an isolated QA template against actual C3 production modules. */
 import assert from "node:assert/strict";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { relative, sep, join } from "node:path";
@@ -23,7 +23,7 @@ await build({ configFile: sourceFile(ctx, "vite.config.ts"), root: entryRoot,
     rollupOptions: { input: join(entryRoot, "index.html") } },
 });
 ctx.budget.workRemaining();
-assert.equal(hash(await readFile(join(entryRoot, "component.mjs"))), hash(entry), "Generated C2 entry changed during build");
+assert.equal(hash(await readFile(join(entryRoot, "component.mjs"))), hash(entry), "Generated C3 entry changed during build");
 assert.equal(hash(await readFile(join(entryRoot, "index.html"))), hash(html));
 assert.deepEqual(identity(ctx.sourceRoot), before); assert.deepEqual(identity(ctx.harnessRoot), ctx.producer);
 const inputPaths = {
@@ -41,6 +41,6 @@ const receipt = { schema: "chord380-production-print-component-v2", ...ctx.appli
   generatedEntrySha256: hash(entry), generatedHtmlSha256: hash(html),
   productionImports: [sourceFile(ctx, "src/rekenblad/tekenobjecten.ts"), sourceFile(ctx, "src/rekenblad/tekenobjectCanvas.ts")],
   lockSha256: hash(await readFile(sourceFile(ctx, "pnpm-lock.yaml"))), inputs, files: await inventory(ctx, out),
-  scope: "QA template from producer; all source/fixture module imports from exact C2; separate component only" };
+  scope: "QA template from producer; all source/fixture module imports from exact C3; separate component only" };
 await writeFile(out + ".build.json", JSON.stringify(receipt, null, 2) + "\n");
 await verifyPrint(ctx, out, out + ".build.json");
