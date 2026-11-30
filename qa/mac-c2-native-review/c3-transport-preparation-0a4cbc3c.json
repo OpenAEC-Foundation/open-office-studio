@@ -1,0 +1,89 @@
+{
+  "status": "TRANSPORT_PREPARATION_ONLY_INDEPENDENT_REVIEW_PENDING",
+  "recordedUTC": "2026-11-30T13:06:30.328882+00:00",
+  "producerBranch": "codex/mac-c3-planner-transport-20261130",
+  "producerCommit": "0a4cbc3c8832133ae89663b3cb6b1c4196f2897e",
+  "producerTree": "bb1a05caf898b873fb6625bcf8049db31c3aff63",
+  "appCommit": "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280",
+  "appTree": "10d9689f84d53f30118a1a5f06a8dd086a5d9854",
+  "filesManifestSha256": "d48b21f4c9859119e4cfcf1bd61eb6358e0dbc9aa734a07f6ee5b91eb06e7552",
+  "workflowSha256": "c9a17efb97358fb3ac4cd6b58364235ec62372078fb4767c6cc667bf7d598419",
+  "checks": {
+    "source": "0a4cbc3c8832133ae89663b3cb6b1c4196f2897e",
+    "runs": [
+      {
+        "argv": [
+          "C:/Users/alper/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "qa/mac-c2-native/input",
+          "-p",
+          "test_*.py",
+          "-q"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "----------------------------------------------------------------------\nRan 40 tests in 0.000s\n\nOK (skipped=40)\n"
+      },
+      {
+        "argv": [
+          "C:/Users/alper/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "qa/mac-c2-native",
+          "-p",
+          "test_*.py",
+          "-q"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "----------------------------------------------------------------------\nRan 37 tests in 0.131s\n\nOK (skipped=23)\n"
+      }
+    ],
+    "ast": "PASS",
+    "manifestMismatch": [],
+    "limitations": [
+      "Windows local Python and source checks only; no Swift compile or Mac subprocess proof.",
+      "Package-dependent guards explicitly skipped until actual C3 witness; skipped is not pass."
+    ]
+  },
+  "change": [
+    "Exact setup-python3.12 worker role: absolute path, actual interpreter hash/version and same-file join.",
+    "Exclusive regular stdout/stderr files; direct child exit observed within unchanged 5.0 seconds; callback remains separate diagnosis.",
+    "Explicit denied synthetic planner-channel preflight before package download; no app launch or native input in that preflight.",
+    "Input policy/source identity staged for C3 with package fields NULL and all runtime requests closed."
+  ],
+  "limits": [
+    "Windows source/local CLI and fake ABI checks only. Actual new Swift compile/Mac process and input are NOT RUN.",
+    "14 applicable tests passed; 40 policy and23 package-dependent checks skipped pending actual C3 binding, NOT acceptance.",
+    "Output accepted only when each <=8191B; polling limit is not a kernel physical file-size cap. Frozen policy emits bounded JSON.",
+    "Direct child drain is separate from outer Commands process-group closure; transport receipt makes no descendant-drain claim.",
+    "No original planner-timeout cause beyond the reported transport boundary is established.",
+    "C3 own package and third identity-report member must still be authenticated and separately reviewed; old C2 bytes/phenotype are not acceptance."
+  ],
+  "authorities": {
+    "build": false,
+    "host": false,
+    "download": false,
+    "native": false,
+    "retry": false,
+    "main": false,
+    "publish": false
+  },
+  "preservedC2Evidence": {
+    "auditSha256": "e1d1b373551ffb54abeccd7ad4f5962d2e1bf46a231b196284afe98d25e7ba30",
+    "receiptBranchCommit": "067060cb",
+    "originalProofSha256": "376d71fc2097d6a8c1bac4caa10ce2bde237b509686fd2ac39238c7286e0cff1",
+    "normalLifecycleAccepted": false,
+    "fullC2Acceptance": false
+  },
+  "historicalSaveResearch": {
+    "original45355259350": "FAIL preserved; cause OPEN",
+    "sixDiagnosticPasses": "unchanged",
+    "OFFONResearch": "CLOSED; no quota"
+  }
+}
