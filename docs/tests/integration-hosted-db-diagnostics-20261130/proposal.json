@@ -1,0 +1,95 @@
+{
+  "status": "REVIEW_READY_APP_BUILD_AND_BROWSER_EXECUTION_DISABLED",
+  "applicationSource": "fe4796f778524115e3769fcb88059b0588684d52",
+  "applicationTree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+  "version": "2026.48.2",
+  "route": "/",
+  "sourceTriageSha256": "5ffc55fdfa786c3fc5715af43519b333f74636d3c45fe862a054604900482555",
+  "driverSha256": "68cb0d0314ff3f6dd8afc248397ea389aba19e33e897e22ec603498efd602caf",
+  "diagnosticsSha256": "133a5220abc15ae3e11f4f3dd55a278cc4b222d6fcc08c5cf53266e381d4f08e",
+  "libraryContractEntrySha256": "c79318a8ddec0673d840def9c9116e5d89c6711202be4d90913ed87846b43890",
+  "qaFileSha256": {
+    "qa/hosted-database-20261130/producer.mjs": "f06990e4f62b7503b276924c20d38831f129c88d22eca0e09554fdd5e4f63950",
+    "qa/hosted-database-20261130/db-contract.mjs": "a324cd5a75544b0eda79e468241d9591e24fbb3c3eff711ed20241bd5a7054c3",
+    "qa/hosted-database-20261130/contracts.mjs": "09ca481cea3ed1951cb07fd8110a4e8efe30d70182d55dee043f677964140a3c",
+    "qa/hosted-database-20261130/office-contracts.mjs": "eda83be47a712d81bb6d26ff7b83ad7db04ce63b24547ff6a0d85587ea013f92",
+    "qa/hosted-database-20261130/run-database.mjs": "68cb0d0314ff3f6dd8afc248397ea389aba19e33e897e22ec603498efd602caf",
+    "qa/hosted-database-20261130/supervisor.mjs": "a23dc4f9f29cb6ef6d540e67ccfd5cfb4b283b53d804caf54cee6d07585d849d",
+    "qa/hosted-database-20261130/diagnostics.mjs": "133a5220abc15ae3e11f4f3dd55a278cc4b222d6fcc08c5cf53266e381d4f08e"
+  },
+  "actualLibraryCasesPassed": 8,
+  "pureNodeTestsPassed": 14,
+  "syntaxChecksPassed": 11,
+  "libraryReportSha256": "95f29290e914e9d510aa5c65d0e2f24fae350bb9a9c98bd3d9b1c9a47d4adfca",
+  "libraryBrowserVersion": "151.0.7922.34",
+  "libraryBrowserPid": 22820,
+  "libraryCleanup": {
+    "checkedUTC": "2026-11-30T10:41:20.5505385Z",
+    "ids": [
+      22820,
+      32508,
+      41060
+    ],
+    "remaining": []
+  },
+  "appBuildStarted": false,
+  "appBrowserStarted": false,
+  "livePost": false,
+  "oldC1ProofUnchanged": "16d53f64cd86cbd931f55c14e63030ef0c6202be",
+  "oldC1OutputOnlyReadOnlyReference": true,
+  "oldC1OutputNotC2Qualification": true,
+  "mechanism": "Exact getByLabel false negative reproduced after real controlled React textarea unmount/remount; fixed unique source-bound selector plus strict label/type/editability guards succeeds.",
+  "historicalCause": "Unproven: original failed app witness captured no DOM snapshot after reopen.",
+  "sourceBindingLimit": "Small library test ran before this QA commit; exact tested label-contract.mjs and diagnostics.mjs bytes are preserved unchanged and hashed here. No fabricated process-observed entry hash added to original raw report.",
+  "futureRequirements": [
+    "Root exact-Q review and new allocation",
+    "Fresh clean exact C2 application worktree with absent Database output; old C1 output is not overwritten/reused",
+    "Copy seven exact Q helpers, new request nonce/hashes and shared <=900s epochs",
+    "Official unchanged C2 Database build/full output/source receipt gates before any app browser",
+    "Fixed Description selector always, original cancel/draft/title-word-delete/private-mock assertions preserved",
+    "Checkpoint/failureDOM/PNG retain only synthetic data, no live POST or fallback locator"
+  ],
+  "retainedOriginals": [
+    {
+      "path": "docs/tests/integration-hosted-db-diagnostics-20261130/retained/checkpoint-empty-controlled-textarea.json",
+      "bytes": 2394,
+      "sha256": "51ca4208388fd8db2f0e235dcb060f29701afe4caa7a9f42a4eed1c570e9f4b7"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-diagnostics-20261130/retained/checkpoint-remounted-controlled-draft.json",
+      "bytes": 2576,
+      "sha256": "7c8285b1ec299daf72b22b42ffa817fa916b7a44799db5e39ea95e362f75c5d4"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-diagnostics-20261130/retained/fixture.jsx",
+      "bytes": 824,
+      "sha256": "f3fab5247b5d4f96b161535cfdd7fa1d4ea48349462a6c58ab2b59690f7ccb10"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-diagnostics-20261130/retained/report.json",
+      "bytes": 3179,
+      "sha256": "95f29290e914e9d510aa5c65d0e2f24fae350bb9a9c98bd3d9b1c9a47d4adfca"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-diagnostics-20261130/retained/database-label-contract-supervisor.json",
+      "bytes": 460,
+      "sha256": "c1567ea746c4cdc7225afa987cfde7d7a423b30b26cf56f5a47539491f8fa4da"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-diagnostics-20261130/retained/database-label-contract-supervisor.json.stdout",
+      "bytes": 2771,
+      "sha256": "e545e13c1ea451397a90b0c111a57dfdfb405a0bfdc237f5c79a698cf04373ef"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-diagnostics-20261130/retained/database-label-contract-supervisor.json.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/tests/integration-hosted-db-diagnostics-20261130/retained/database-label-owned-process-check.json",
+      "bytes": 127,
+      "sha256": "7c9c14443f77475edd98a98cb4055616b4a5e9aebc370cdd28294d6bff09c2f8"
+    }
+  ],
+  "pureNodeLogSha256": "0b8553ebeedd4555abb3de159b684ff7118cad763d768646b936d039af6736c8"
+}

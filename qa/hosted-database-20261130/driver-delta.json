@@ -1,0 +1,61 @@
+{
+  "baseCommit": "8d1abfc16bb9457cb5286b128f544170b60c7128",
+  "basePath": "docs/tests/integration-hosted-20261130-7d34/retained/hosted-suite-driver-attempt2/run-hosted.mjs",
+  "baseSha256": "176d0079e7c7939cd587990e06839673a228c04557a0babdca5bc5aefaf8a2da",
+  "officeContractsOriginalSha256": "eda83be47a712d81bb6d26ff7b83ad7db04ce63b24547ff6a0d85587ea013f92",
+  "changes": [
+    {
+      "old": "const request=await verifyRequest(requestFile,requestSha256);",
+      "new": "const request=await verifyRequest(requestFile,requestSha256);assert.deepEqual(request.selectedShells,['database']);assert.equal(request.combinedWordDelete,false);assert.equal(request.packages.database.route,'/');"
+    },
+    {
+      "old": "platform:process.platform,route:'/office/',native:false,",
+      "new": "platform:process.platform,route:'/',qaCommit:request.qaCommit,executedQaSha256:hash(await fs.readFile(new URL(import.meta.url))),native:false,"
+    },
+    {
+      "old": "  await title.fill('Hosted private feedback word');",
+      "new": "  const beforeCancel=mockRequests.length;await title.fill('Cancelled DB draft');await description.fill('Synthetic cancelled draft; no submission.');await d.locator('.oa-modal-voet').getByRole('button',{name:'Cancel',exact:true}).click();await d.waitFor({state:'hidden'});assert.equal(mockRequests.length,beforeCancel);assert(await button.evaluate(e=>e===document.activeElement));await button.click();await d.waitFor();assert.equal(await title.inputValue(),'Cancelled DB draft');\n  await title.fill('Hosted private feedback word');"
+    },
+    {
+      "old": "pkg.feedback={buttonCount:1,context:contextText,privateMockRequests:1,payloadKeys:Object.keys(body).sort(),livePost:false};",
+      "new": "pkg.feedback={buttonCount:1,context:contextText,cancelSentNothing:true,cancelRestoredFocus:true,cancelDraftRetained:true,privateMockRequests:1,payloadKeys:Object.keys(body).sort(),livePost:false};"
+    },
+    {
+      "old": "const packageErrors=[],blockedExternal=[],mockRequests=[];",
+      "new": "const packageErrors=[],blockedExternal=[],mockRequests=[];\nassert(Number.isSafeInteger(request.deadlineEpochMs)&&Date.now()+30000<request.deadlineEpochMs);\nconst deadlineTimer=setTimeout(()=>{report.deadlineReached=true;report.status='FAIL_DEADLINE';process.exitCode=1;void browser?.close().catch(()=>{});if(server)server.close();},Math.max(0,request.deadlineEpochMs-Date.now()-10000));"
+    },
+    {
+      "old": "  report.status=report.packagesNotRun.length?",
+      "new": "  assert(!report.deadlineReached,'DB allocation deadline reached');\n  report.status=report.packagesNotRun.length?"
+    },
+    {
+      "old": "finally{\n  try{await browser?.close();",
+      "new": "finally{\n  clearTimeout(deadlineTimer);\n  try{await browser?.close();"
+    },
+    {
+      "old": "browser=await chromium.launch({headless:true});context=",
+      "new": "browser=await chromium.launch({headless:true});report.browserVersion=await browser.version();context="
+    }
+  ],
+  "derivedDriverSha256": "e13ad832be45c028201edd940c167db508433fb6138eca7cdd88bcbf04b095d4",
+  "runtimeValidated": false,
+  "encodingCorrection": {
+    "old": "\u00b7",
+    "new": "\\u00b7",
+    "occurrences": 4
+  },
+  "mandatorySupervisionGuard": {
+    "old": "const request=await verifyRequest(requestFile,requestSha256);",
+    "new": "const request=await verifyRequest(requestFile,requestSha256);assertSupervised(request);"
+  },
+  "mandatorySupervisionImport": "import { assertSupervised } from './db-contract.mjs';",
+  "oldUnexecutedDriverCommit": "8d52018816b0671b156a9b53706c3650b0eef702",
+  "oldDriverMalformedCodepoints": [
+    "U+00C3",
+    "U+201A",
+    "U+00C2",
+    "U+00B7"
+  ],
+  "status": "HISTORICAL_DERIVATION_THROUGH_E0FAD68E_ONLY",
+  "followedBy": "diagnostic-delta.json"
+}

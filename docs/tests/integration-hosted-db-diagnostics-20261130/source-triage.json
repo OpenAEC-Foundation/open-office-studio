@@ -1,0 +1,53 @@
+{
+  "status": "READ_ONLY_SOURCE_ANALYSIS_NOT_HISTORICAL_DOM_PROOF",
+  "c1": "7d34e682694dd5c9f4afaf525abd1627863e9883",
+  "c2": "fe4796f778524115e3769fcb88059b0588684d52",
+  "c2Tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+  "c1OriginalEvidence": "16d53f64cd86cbd931f55c14e63030ef0c6202be",
+  "retainedRawReportSha256": "612acfce222f60162467648c26bd7ffe9b8137478e89824a5898dbaccc0aa134",
+  "sources": [
+    {
+      "path": "src/feedback/FeedbackKnop.tsx",
+      "c1Sha256": "548a722173338eaab59da9849b7d57920fc6c0d00022b5509e62042e0a825b10",
+      "c2Sha256": "548a722173338eaab59da9849b7d57920fc6c0d00022b5509e62042e0a825b10",
+      "identical": true
+    },
+    {
+      "path": "src/werkruimte/Modal.tsx",
+      "c1Sha256": "0bfb1045117278854c942316b056bc690d373ebb3dcde3e4fed7e42afae97a53",
+      "c2Sha256": "0bfb1045117278854c942316b056bc690d373ebb3dcde3e4fed7e42afae97a53",
+      "identical": true
+    },
+    {
+      "path": "src/werkruimte/dialoogstapel.ts",
+      "c1Sha256": "c618c6ccd6ffebd988ae0a019d7591d404a00f3f6909c13599e307759a3fcc87",
+      "c2Sha256": "c618c6ccd6ffebd988ae0a019d7591d404a00f3f6909c13599e307759a3fcc87",
+      "identical": true
+    },
+    {
+      "path": "apps/database-studio/src/main.tsx",
+      "c1Sha256": "61b331c1a8ed5d1c3b7e3b7672cbe73e00c6269793cc9ce16842c7bf48d0f9df",
+      "c2Sha256": "61b331c1a8ed5d1c3b7e3b7672cbe73e00c6269793cc9ce16842c7bf48d0f9df",
+      "identical": true
+    },
+    {
+      "path": "packages/database/src/DatabaseStudio.tsx",
+      "c1Sha256": "bb168c4bc4886d226984ad4c659ff24dc8ee6e88274b67730077fe3281feca7f",
+      "c2Sha256": "bb168c4bc4886d226984ad4c659ff24dc8ee6e88274b67730077fe3281feca7f",
+      "identical": true
+    }
+  ],
+  "facts": [
+    "DB standalone global key handler only Ctrl/Meta+O",
+    "Database workspace handler skips role=dialog targets; only query F5/CtrlEnter and CtrlS",
+    "Shared Modal closes on Escape; Tab traps focus; other keys returned unchanged",
+    "Dialog stack only closes on Escape when focus body/absent",
+    "Feedback close retains input; reopen mounts form with retained textarea value",
+    "Exact Description.fill at old driver line88 timed out; earlier title word delete assertion completed"
+  ],
+  "notProven": [
+    "Original actual dialog count/visibility/disabled/DOM/labelname after reopening",
+    "ControlBackspace closing or hiding modal",
+    "Driver labeltext as the actual historical cause"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "status": "PASS_LIBRARY_DOM_MECHANISM_ONLY",
+  "scope": "ABOUT_BLANK_LIBRARY_DOM_CONTRACT_ONLY_NOT_DB_OR_OFFICE",
+  "source": "fe4796f778524115e3769fcb88059b0588684d52",
+  "descriptionSelector": "form.office-feedback-form > label:has(> textarea) > textarea",
+  "networkRequests": [],
+  "cases": [
+    {
+      "name": "empty exact label",
+      "passed": true
+    },
+    {
+      "name": "real controlled remount legacy false-negative and fixed selector",
+      "passed": true
+    },
+    {
+      "name": "reject wrongLabel",
+      "passed": true,
+      "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    disabled: false,\n    labels: [\n+     'Notes'\n-     'Description'\n    ],\n    maxLength: 5000,\n    readOnly: false,\n    rows: 5,\n    tag: 'TEXTAREA'\n"
+    },
+    {
+      "name": "reject duplicate",
+      "passed": true,
+      "reason": "AssertionError [ERR_ASSERTION]: Exactly one source-bound Description textarea\n\n2 !== 1\n"
+    },
+    {
+      "name": "reject hidden",
+      "passed": true,
+      "reason": "AssertionError [ERR_ASSERTION]: Description must be visible"
+    },
+    {
+      "name": "reject disabled",
+      "passed": true,
+      "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   disabled: true,\n-   disabled: false,\n    labels: [\n      'Description'\n    ],\n    maxLength: 5000,\n    readOnly: false,\n"
+    },
+    {
+      "name": "reject readonly",
+      "passed": true,
+      "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    disabled: false,\n    labels: [\n      'Description'\n    ],\n    maxLength: 5000,\n+   readOnly: true,\n-   readOnly: false,\n    rows: 5,\n    tag: 'TEXTAREA'\n  }\n"
+    },
+    {
+      "name": "reject wrongType",
+      "passed": true,
+      "reason": "AssertionError [ERR_ASSERTION]: Exactly one source-bound Description textarea\n\n0 !== 1\n"
+    }
+  ],
+  "canonicalFeedbackSha256": "548a722173338eaab59da9849b7d57920fc6c0d00022b5509e62042e0a825b10",
+  "exactFieldJsx": "<label>{t(\"description\")}<textarea rows={5} maxLength={5000} value={input.description} disabled={sending} aria-describedby={`${id}-notice ${id}-length`} onChange={event => set({ description: event.target.value })} /></label>",
+  "fixtureBundleSha256": "ec7600ec31944d453046de52fe1df51d0a6c93ab919e24c7406b4091af99a804",
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "playwright": "1.62.1"
+  },
+  "browserVersion": "151.0.7922.34",
+  "browserPid": 22820,
+  "diagnosticCheckpoints": [
+    {
+      "label": "empty-controlled-textarea",
+      "file": ".local\\database-label-contract-20261130\\checkpoint-empty-controlled-textarea.json",
+      "sha256": "51ca4208388fd8db2f0e235dcb060f29701afe4caa7a9f42a4eed1c570e9f4b7"
+    },
+    {
+      "label": "remounted-controlled-draft",
+      "file": ".local\\database-label-contract-20261130\\checkpoint-remounted-controlled-draft.json",
+      "sha256": "7c8285b1ec299daf72b22b42ffa817fa916b7a44799db5e39ea95e362f75c5d4"
+    }
+  ],
+  "browserCloseCompleted": true
+}
