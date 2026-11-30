@@ -9,7 +9,7 @@
   "workflowRegistration": false,
   "tests": {
     "portableGuards": {
-      "pass": 25,
+      "pass": 29,
       "fail": 0,
       "skip": 0
     },
@@ -44,7 +44,7 @@
     },
     {
       "path": "scripts/windows-c2-combination-case-20261130.mjs",
-      "sha256": "deb24d4f85bdb74ab985d02ca627629a10b8e096a46ea5934e667a87beecaae5"
+      "sha256": "70d8251b8f86aed7898ccdb2538b3f807ba44ae021118f337066ee7caa0df501"
     },
     {
       "path": "scripts/windows-c2-combination-feedback-guard-20261130.mjs",
@@ -72,19 +72,19 @@
     },
     {
       "path": "scripts/windows-c2-extension-oracles-20261130.mjs",
-      "sha256": "06c04937c25e5f65b9374a69b5628dab8cde7f5e92b80f0ee3791928c327f15f"
+      "sha256": "ede89544e34ecaa1e62898b136ba8dc1488edccd5965a68684460ab7499a810c"
     },
     {
       "path": "scripts/windows-c2-extensions-20261130.mjs",
-      "sha256": "b4bc5c0b2b7b541144379125fe45fdc7573781a4e7bde2d8690a158a91c6388d"
+      "sha256": "8673900e264771f67e15ace0771dd8938d4464fe8d87ca87c6b37e8a589404e2"
     },
     {
       "path": "scripts/windows-c2-extensions-20261130.test.mjs",
-      "sha256": "c18067a3b61a07cd538cf5186b1180e559cf14beee29f22cb57387e7830d1f18"
+      "sha256": "c33b3eb764c209d3d9f68f07cf612596fea065ac825986275c5e436006961fd1"
     },
     {
       "path": "scripts/windows-c2-new-save-dialog-20261130.ps1",
-      "sha256": "b8c746553d4587a5c870911c0dfa81bb308cac0ca5ca107c3ff3384109a3d83a"
+      "sha256": "709216617c7e458b937f6b9f9ae637de6bcc0bd4755e6de1b2f751fe14b654ec"
     },
     {
       "path": "scripts/windows-c2-save-observer-20261130.mjs",
@@ -140,7 +140,7 @@
     },
     {
       "path": "docs/tests/windows-c2-combination-20261130/plan.json",
-      "sha256": "d5f3a74064af6ab13155b3440bfa978750e88f0cf62a04f4950b3e737f0c25bb"
+      "sha256": "4bed281a30a92633fffc145a8201515c369d2a655ea8c65653ac4b5ff0e2cf38"
     },
     {
       "path": "docs/tests/windows-c2-combination-20261130/extension-plan.json",
@@ -152,12 +152,30 @@
     },
     {
       "path": "docs/tests/windows-c2-combination-20261130/template-fixtures.json",
-      "sha256": "1cabe20f1aab6857089f00bf7350e3c3c8dee59ff91916ad0e297b9233664d36"
+      "sha256": "8b15891ab59fe6913c18300fe8fac7b29aa4bc21b53f04f14a16c2f4f1ed9946"
+    },
+    {
+      "path": "qa/windows-c2-combination-20261130/fixtures/oracle-negatives/root-extra-control.docx",
+      "sha256": "24c70e20bacc82c963a4e606db980198148f9d8586a097182980bbcf40730866"
+    },
+    {
+      "path": "qa/windows-c2-combination-20261130/fixtures/oracle-negatives/root-extra-control.pptx",
+      "sha256": "a811c9c42c97ab0b1e1e7a44243749199503c76d4024ce020446313b7a0cf8c0"
+    },
+    {
+      "path": "docs/tests/windows-c2-combination-20261130/oracle-repair.json",
+      "sha256": "74c0e7d21ab78769a612756b987501dbf68268ef88272bf0be15f31964d5b89b"
     }
   ],
   "hashRepresentation": "Canonical Git blob bytes; Windows text checkout CRLF is not silently equated to raw LF byte hashes",
   "extensionIndependentReviewPending": true,
   "plannedProcesses": 14,
   "maxOwnedLifetimes": 16,
-  "budgetSharedAcrossAllCases": true
+  "budgetSharedAcrossAllCases": true,
+  "oracleReviewCounterexamplesResolved": true,
+  "nativeOwnedFocusRechecks": [
+    "before-select-all",
+    "before-physical-path-typing",
+    "before-native-save"
+  ]
 }

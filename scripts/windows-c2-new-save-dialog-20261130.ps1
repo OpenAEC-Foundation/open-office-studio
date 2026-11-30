@@ -19,6 +19,18 @@ public static class C2NewSaveNative {
 }
 '@
 $report=@{mode=$Mode;ownedPid=$OwnedPid;status='failed';startedAt=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()}
+$report.focusChecks=@()
+function Assert-OwnedFieldFocus([string]$Phase,[bool]$RequireTypedPath=$false){
+ Check-Time
+ $owned=Get-Process -Id $OwnedPid
+ if([IO.Path]::GetFullPath($owned.Path) -ine [IO.Path]::GetFullPath($ExpectedExe)){throw 'Owned executable changed'}
+ [uint32]$foregroundPid=0;$foreground=[C2NewSaveNative]::GetForegroundWindow();$null=[C2NewSaveNative]::GetWindowThreadProcessId($foreground,[ref]$foregroundPid)
+ [uint32]$dialogPid=0;$null=[C2NewSaveNative]::GetWindowThreadProcessId([IntPtr]::new($dialog.Current.NativeWindowHandle),[ref]$dialogPid)
+ if($foregroundPid -ne $OwnedPid -or $dialogPid -ne $OwnedPid -or $foreground.ToInt64() -ne $dialog.Current.NativeWindowHandle -or $dialog.Current.ProcessId -ne $OwnedPid -or $field.Current.ProcessId -ne $OwnedPid -or $field.Current.AutomationId -ne '1001' -or !$field.Current.HasKeyboardFocus){throw 'Owned native filename/foreground focus lost before '+$Phase}
+ if($RequireTypedPath -and $value.Current.Value -cne $Target){throw 'Native target changed before Save'}
+ $report.focusChecks+=@{phase=$Phase;at=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds();foregroundPid=$foregroundPid;dialogPid=$dialogPid;fieldPid=$field.Current.ProcessId;fieldId=$field.Current.AutomationId;hasKeyboardFocus=$true}
+}
+
 try {
  $process=Get-Process -Id $OwnedPid
  if([IO.Path]::GetFullPath($process.Path) -ine [IO.Path]::GetFullPath($ExpectedExe)){throw 'Wrong owned executable'}
@@ -39,17 +51,20 @@ try {
  $before=$value.Current.Value
  if($before -cne $ExpectedName -and $before -cne [IO.Path]::GetFileNameWithoutExtension($ExpectedName)){throw 'Initial Save filename does not match explicit new document'}
  $field.SetFocus();Check-Time
- [uint32]$foregroundPid=0;$null=[C2NewSaveNative]::GetWindowThreadProcessId([C2NewSaveNative]::GetForegroundWindow(),[ref]$foregroundPid)
- if($foregroundPid -ne $OwnedPid -or !$field.Current.HasKeyboardFocus){throw 'Actual owned filename keyboard focus not established'}
+ Assert-OwnedFieldFocus 'before-select-all'
  [Windows.Forms.SendKeys]::SendWait('^a');Check-Time
  $literal=($Target.ToCharArray()|ForEach-Object{if('+^%~(){}[]'.Contains([string]$_)){'{'+$_+'}'}else{[string]$_}})-join ''
+ Assert-OwnedFieldFocus 'before-physical-path-typing'
  [Windows.Forms.SendKeys]::SendWait($literal);Check-Time
  if($value.Current.Value -cne $Target){throw 'Native typed path readback mismatch'}
  $buttons=@($fields|Where-Object {$_.Current.ProcessId -eq $OwnedPid -and $_.Current.AutomationId -eq '1' -and $_.Current.Name -match '^(Save|Opslaan)$' -and $_.Current.IsEnabled})
  if($buttons.Count -ne 1){throw 'Unique owned Save action missing'}
  Check-Time
  $dialogTitle=$dialog.Current.Name
- $buttons[0].GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()
+ $saveAction=$buttons[0].GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern)
+ if($buttons[0].Current.ProcessId -ne $OwnedPid -or !$buttons[0].Current.IsEnabled){throw 'Native Save ownership or enabled state changed'}
+ Assert-OwnedFieldFocus 'before-native-save' $true
+ $saveAction.Invoke()
  $report.status='passed';$report.dialogTitle=$dialogTitle;$report.filenameBefore=$before;$report.pathReadbackMatches=$true;$report.physicalTyping=$true;$report.nativeSaveInvoked=$true
 } catch {$report.error=$_.Exception.Message;throw}
 finally {$report.finishedAt=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds();$report|ConvertTo-Json -Depth 5|Set-Content -LiteralPath $ReportPath -Encoding utf8}

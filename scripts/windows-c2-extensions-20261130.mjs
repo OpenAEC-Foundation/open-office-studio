@@ -32,7 +32,7 @@ export async function testExtensions(h){
  for(const kind of ['docx','xlsx','pptx']){
   check();const a=fixtures.find(f=>f.kind===kind&&f.variant==='A'),b=fixtures.find(f=>f.kind===kind&&f.variant==='B');const aBytes=await readFile(a.path),bBytes=await readFile(b.path);assert.equal(hash(aBytes),a.sha256);assert.equal(hash(bBytes),b.sha256);
   const source=join(c.out,'Template source '+kind+'.'+kind),target=join(c.out,'C2 New '+kind+'.'+kind);await writeFile(source,aBytes,{flag:'wx'});
-  const verify=expected=>value=>assertTemplateSnapshot(value,expected,kind);const record={kind,sourceA:a,sourceB:b,sourcePath:source,targetPath:target,status:'running'};ext.templates.push(record);await open(source,kind);record.sourceTabId=await page().locator('.office-tab[aria-selected=true][data-tabblad]').getAttribute('data-tabblad');
+  const verify=expected=>value=>assertTemplateSnapshot(value,expected,kind,a.targetControls??[]);const record={kind,sourceA:a,sourceB:b,sourcePath:source,targetPath:target,status:'running'};ext.templates.push(record);await open(source,kind);record.sourceTabId=await page().locator('.office-tab[aria-selected=true][data-tabblad]').getAttribute('data-tabblad');
   await start();const module={docx:'Text',xlsx:'Spreadsheet',pptx:'Presentation'}[kind],choose=page().getByRole('button',{name:'Choose file for '+module,exact:true});
   const chooser=page().waitForEvent('filechooser');await choose.click();await(await chooser).setFiles(source);await page().getByRole('status').filter({hasText:basename(source)}).waitFor();
   await writeFile(source,bBytes);assert.equal(hash(await readFile(source)),b.sha256);record.sourceReplacedOnlyAfterSnapshot=true;

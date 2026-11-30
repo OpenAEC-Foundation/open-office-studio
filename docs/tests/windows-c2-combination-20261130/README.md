@@ -10,4 +10,6 @@ Core: #398 Writer and #399 Presentation real input/ordinary Backspace/word-delet
 
 One absolute10min interaction budget for ALL cases;60sec cleanup;25min job with2min upload reserve.14 planned owned process lifetimes,hard cap16,and distinct PID plus creation time after preceding normal exit. Native Save-dialog helper obeys same absolute deadline and clipped20sec parent command timeout; no background helper/input after command return. All runtime focus/OSdialog/serialization/platform behavior remains unproved until a separately allocated native attempt.
 
-25 portable contracts/oracles PASS,JavaScript syntax and PowerShell parser PASS; no app/host/download was started during preparation. See readiness.json and extension-plan.json; code requires independent review and actual C2 package binding before activation.
+29 portable contracts/oracles PASS,JavaScript syntax and PowerShell parser PASS; no app/host/download was started during preparation. See readiness.json and extension-plan.json; code requires independent review and actual C2 package binding before activation.
+
+Independent review rejected three earlier QA false positives: extra DOCX tab,PPTX title break and XLSX Z99 value. Oracle-repair.json records the narrow corrections and exact retained negative binaries. Target-control inventories and strict parser failures now apply; nonempty cells are compared across every declared worksheet. Before physical native path typing and Save,the same owned-field/foreground checks are repeated without corrective focus actions. Native behavior remains unexecuted.
