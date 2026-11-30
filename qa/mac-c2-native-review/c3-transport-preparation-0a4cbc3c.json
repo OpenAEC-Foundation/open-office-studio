@@ -1,5 +1,5 @@
 {
-  "status": "TRANSPORT_PREPARATION_ONLY_INDEPENDENT_REVIEW_PENDING",
+  "status": "STATIC_PURE_REVIEW_PASS_ONLY_C3_PACKAGE_CLOSED",
   "recordedUTC": "2026-11-30T13:06:30.328882+00:00",
   "producerBranch": "codex/mac-c3-planner-transport-20261130",
   "producerCommit": "0a4cbc3c8832133ae89663b3cb6b1c4196f2897e",
@@ -85,5 +85,12 @@
     "original45355259350": "FAIL preserved; cause OPEN",
     "sixDiagnosticPasses": "unchanged",
     "OFFONResearch": "CLOSED; no quota"
-  }
+  },
+  "independentReview": {
+    "receipt": "c3-transport-independent-review-0a4cbc3c.json",
+    "sha256": "26b651738aab617f0f82875d3faf2642f60896f3791502ff4df3d3b5ac5b60c6",
+    "verdict": "STATIC/PURE REVIEW PASS ONLY; SWIFT_MAC_TRANSPORT_NOT_RUN; C3_PACKAGE_CLOSED",
+    "findings": []
+  },
+  "nextGate": "Authenticate actual C3 package and third raw identity report, seal exact source/package/phenotype bindings, restore package-dependent tests and independently review before coordinator may allocate. No current host authority."
 }

@@ -1,0 +1,301 @@
+{
+  "kind": "Independent C3 closed planner transport preparation source/pure review",
+  "recordedUTC": "2026-11-30T13:09:36.508710+00:00",
+  "reviewer": "/root/independent_save_observer_review",
+  "candidateCommit": "0a4cbc3c8832133ae89663b3cb6b1c4196f2897e",
+  "candidateTree": "bb1a05caf898b873fb6625bcf8049db31c3aff63",
+  "parent": "a043567dd74f5f6f3b6ee9f977201e4dcf2b7db1",
+  "verdict": "STATIC_AND_PURE_REVIEW_PASS_ONLY; SWIFT_MAC_TRANSPORT_NOT_RUN; C3_PACKAGE_CLOSED",
+  "blockingFindings": [],
+  "canonicalGitFiles": [
+    {
+      "path": ".github/workflows/release.yml",
+      "bytes": 3297,
+      "sha256": "c9a17efb97358fb3ac4cd6b58364235ec62372078fb4767c6cc667bf7d598419",
+      "gitBlob": "33638a745eb72627d5b930d4dea8c4134c1bd29c"
+    },
+    {
+      "path": "qa/mac-c2-native/.gitattributes",
+      "bytes": 97,
+      "sha256": "ef0b8e2cb6d42124f5eb9e8ba91243c45a0184f94c5dcb5c682b41077d9dbc31",
+      "gitBlob": "209551a915868a01600cc9afa1b8cc2ffeaba7c4"
+    },
+    {
+      "path": "qa/mac-c2-native/ci_qualification.py",
+      "bytes": 3341,
+      "sha256": "191651e21be1293e5412aa4b3e15cb9fd5aa96388299155178821b23b5e71ef9",
+      "gitBlob": "dd57290efcf16ea80aaf23677d8af75c0f53a096"
+    },
+    {
+      "path": "qa/mac-c2-native/cleanup.py",
+      "bytes": 6388,
+      "sha256": "d4304a01b5fb46313b3d96fbe54bb27b8c62e63ddaf8cee3532d04a8f6832ddb",
+      "gitBlob": "f965633a7f74475ff21040da91343d936e01e155"
+    },
+    {
+      "path": "qa/mac-c2-native/commands.py",
+      "bytes": 5283,
+      "sha256": "58c817bf6fbae8f49b5e13f54990fabc8fcd0db1b218fc432bc297a466a660b7",
+      "gitBlob": "f67b90d609ed163e7dceb0c5a72ec0c4b7e91a3b"
+    },
+    {
+      "path": "qa/mac-c2-native/contract.py",
+      "bytes": 10444,
+      "sha256": "88920b207b045069cdfb428d2c895f8b5b485ce2f8df49804e33ad3be0a2dea8",
+      "gitBlob": "7b0968f65c231fb9357265a26a4d670e9677e4ea"
+    },
+    {
+      "path": "qa/mac-c2-native/darwin_xattr.py",
+      "bytes": 4183,
+      "sha256": "0082b3d59b5bcc2c3c2f6405237a3940e8e9a264d5d38dd06fe0f0cc1960b56e",
+      "gitBlob": "390f8b42917d98e90f7ffbfa25c648ace23a8602"
+    },
+    {
+      "path": "qa/mac-c2-native/fixtures/bookmarks401.docx",
+      "bytes": 36839,
+      "sha256": "b738970e9a07f801dfac273640a01e6d01840f8a69f65dfdf5a64baec226272d",
+      "gitBlob": "45dae014c89d388cd0ecb55ff3217bbef4b4de0d"
+    },
+    {
+      "path": "qa/mac-c2-native/fixtures/signature-failure-46411130489.json",
+      "bytes": 1677,
+      "sha256": "141b586f501d462969fa5b21664482109fbb685ae35ffa109c96285d4ab0a3b1",
+      "gitBlob": "6867f8761c4359d2a04a1753f19921496de7cd14"
+    },
+    {
+      "path": "qa/mac-c2-native/gate.py",
+      "bytes": 2135,
+      "sha256": "a8b58c96b94625ebfd4d5cdef9581551cccbe62ec25247908b6c2814e74099d6",
+      "gitBlob": "e30053915330d8eee530b11ec3cd42737583c12b"
+    },
+    {
+      "path": "qa/mac-c2-native/input/NativeInput.swift",
+      "bytes": 31354,
+      "sha256": "a7752e585920bbb9da21cd52069969179f696ef385463a77765a71269d1d7e07",
+      "gitBlob": "e85e570c758e0f570bb7d031d04388cebefa3f88"
+    },
+    {
+      "path": "qa/mac-c2-native/input/PlannerTransport.swift",
+      "bytes": 7477,
+      "sha256": "9ef6645948f1b669b05d63def0204dc7c3b52f73e1ce6b67a800d668022cabf6",
+      "gitBlob": "07ec91787e7fc368a4fe6340324be34e57420cb5"
+    },
+    {
+      "path": "qa/mac-c2-native/input/policy.py",
+      "bytes": 11192,
+      "sha256": "e5150ba9688c079aede8f9244bb62886807483ea4be05d9da7f15f4b2a72d89e",
+      "gitBlob": "188ec38f5ebbddc0b7b0f28fa610d4c4e28c342e"
+    },
+    {
+      "path": "qa/mac-c2-native/input/test_policy.py",
+      "bytes": 12898,
+      "sha256": "c0545a1105487bee94cc22313724adbd3494d8e4a4039c477d02064acac0ef06",
+      "gitBlob": "2dfca75eeb7769eec2f64e042df8c24fe9b92b9f"
+    },
+    {
+      "path": "qa/mac-c2-native/main.swift",
+      "bytes": 9870,
+      "sha256": "91939d8925f9c991762463b26047c5840cdefec8246120e3c543a8b8b9b0359f",
+      "gitBlob": "24c7a1174ef765da0a6680ef924794ba9f1fb362"
+    },
+    {
+      "path": "qa/mac-c2-native/native.py",
+      "bytes": 21702,
+      "sha256": "6d882401060bb5ec3b18aaf5f81b0215198aff5f09c192491286da86fcaf2bdf",
+      "gitBlob": "a81259109d96af8e49abe6e3c04090599ac90863"
+    },
+    {
+      "path": "qa/mac-c2-native/oracles.py",
+      "bytes": 1657,
+      "sha256": "0abf1ed7d88d800563deb5e92e2870f14a649287dba4e92fc5ad2a7deab49b9e",
+      "gitBlob": "e831007dd738200c4637d7fab6ef69e75b6433ac"
+    },
+    {
+      "path": "qa/mac-c2-native/package.py",
+      "bytes": 9948,
+      "sha256": "7414d3562a3e12e693a862b2262e2f618565bc0619f3508ee6172e41f263fc57",
+      "gitBlob": "424f52b4a6418f009f84019517e2c5697cc809c9"
+    },
+    {
+      "path": "qa/mac-c2-native/pins.json",
+      "bytes": 3176,
+      "sha256": "15d5b91f0d237bb464da12e83a52a8b141c2d5aa0ed7f500758ec0466595eaba",
+      "gitBlob": "680ee656ae3e3b731395dc383e97b00207fcb2e2"
+    },
+    {
+      "path": "qa/mac-c2-native/planner_role.py",
+      "bytes": 1300,
+      "sha256": "6ac6070e39567713aab5b065ee98b61962dbe061242929f96b9a5aec626e378d",
+      "gitBlob": "a2b744f7a229cf50dc4b5a4194797610be8e9d12"
+    },
+    {
+      "path": "qa/mac-c2-native/request.disabled.json",
+      "bytes": 813,
+      "sha256": "636c0986e0d7e59d6d0a17e2d8ea010d0eb6b415068d60292aa4d85f3c434a92",
+      "gitBlob": "b15876c8eda2c12cbb13da80d93fabfaff62fc79"
+    },
+    {
+      "path": "qa/mac-c2-native/test_ci_qualification.py",
+      "bytes": 5911,
+      "sha256": "7b6bee5fca07ba7e001d7d48bfa8cc73f3514c1835560e68884afc5b10fee8fb",
+      "gitBlob": "df5349e9c6edd1c7f6e66534688148a425558395"
+    },
+    {
+      "path": "qa/mac-c2-native/test_consumer.py",
+      "bytes": 12670,
+      "sha256": "d156a926f7f60157d0c8a48d663b55c1922c0e9f3556817a34202819f8443343",
+      "gitBlob": "ca3d6c1e2e3fc3322d378181f7369e908ebd1df3"
+    },
+    {
+      "path": "qa/mac-c2-native/test_darwin_xattr.py",
+      "bytes": 5575,
+      "sha256": "8db86af44bd462263700bf210dca63377f8af9b45c2dab3d80ecc16d2e6f6442",
+      "gitBlob": "25cfcd1d3baf47c2e96da5a7a9e367dbbbe635f6"
+    },
+    {
+      "path": "qa/mac-c2-native/test_planner_role.py",
+      "bytes": 3389,
+      "sha256": "6d5cd05bb8666a2e9e7261e6eda3ea70a78511a5bfedb3b4fef31ce8a24e6083",
+      "gitBlob": "4e9e07d625076f39f8676432675c5d2f69dc132a"
+    },
+    {
+      "path": "qa/mac-c2-native/vendor/body-ocr.swift",
+      "bytes": 2514,
+      "sha256": "97fff21fd71fc40db46c6560681ce2fed814e22ac5dbbade1df3b98429372a7c",
+      "gitBlob": "35029b00381ddd456e0f8e45aa192b769af8e0ca"
+    },
+    {
+      "path": "qa/mac-c2-native/vendor/body-target.py",
+      "bytes": 3020,
+      "sha256": "6599c101e8cfa6895ace2728748265b0af24142a13b58a09cff8acf57e7b8f02",
+      "gitBlob": "844fe7dd4053b8d830074bfd8ffdafbf61b96ccd"
+    }
+  ],
+  "filesManifestSha256": "d48b21f4c9859119e4cfcf1bd61eb6358e0dbc9aa734a07f6ee5b91eb06e7552",
+  "workflowSha256": "c9a17efb97358fb3ac4cd6b58364235ec62372078fb4767c6cc667bf7d598419",
+  "sourceChecks": {
+    "canonicalFiles": 27,
+    "PythonASTAndJSON": "PASS",
+    "YAML": "Existing local BaseLoader parse/manual-only/read permissions/gate/defaultdisabled/native20min; not GitHub server schema validation",
+    "C3App": {
+      "sha": "9a9bdbab5692ea444030a2e8e5ba7a9be7e58280",
+      "tree": "10d9689f84d53f30118a1a5f06a8dd086a5d9854",
+      "version": "2026.48.2",
+      "immutableFixtureGitHashJoins": "PASS"
+    },
+    "packageReady": false,
+    "packageArtifactIdentityFields": "NULL",
+    "policyPackageSha": null,
+    "ciBindingReady": false,
+    "signatureCDHash": null,
+    "allTemplateAuthoritiesFalse": true
+  },
+  "transportReview": [
+    "Workflow declares setup-python3.12 outputs for the native step. bind_role verifies declared absolute existing file resolves to actual worker sys.executable/samefile, exact actual3.12.x version equals output and hashes current executable. Swift rechecks role canonical path/env/version/hash before start, with no /usr/bin python fallback.",
+    "Planner source SHA is taken from authenticated files.json in Session and synthetic preflight, then checked before invoke and in transport. Child uses -I -S and minimal explicit environment. Only fixed frozen policy and own finite payload are passed.",
+    "Input payload file is create-new and <=8MiB. stdout/stderr are separate exclusive O_EXCL/O_NOFOLLOW regular files with0600 creation mode. No Pipe and no blocking parent stdin write.",
+    "Five-second monotonic deadline is established before Process.run and includes launch time. Polling observes output sizes and child.isRunning; direct exit observation is distinct from callback timestamp. Callback timing is diagnostic, not approval.",
+    "Timeout/oversize/launch/read errors set failure; own child gets bounded TERM then KILL waits. Undrained child or missing direct exit never returns an accepted plan. Exit code, files/hashes, start/deadline/exit/callback/stop metadata are retained under own nonce guard.",
+    "guardedPlan still requires exit0, bounded stdout and allowed=true/plan. Synthetic preflight instead requires exit3+allowedfalse and uses a fixed disabled payload with102904 inert padding, before package obtain and before any app input.",
+    "No positive C3 planner path is reachable: PACKAGE_SHA=None, CI witnessBINDING_READYfalse, packageReadyfalse and null package fields close all execution gates. Final binding requires separate reviewed pin and restoration of applicable tests.",
+    "NativeInput diff outside source pin and guardedPlan delegate is empty; focus/modal/OCR/ownership/modifier/freshness/down/up/abort guards are unchanged. Five-second budget is not lengthened.",
+    "Outer Commands own process-group supervisor remains unchanged. Its group-drain receipt happens after helper return; no claim of descendant closure before input is made by PlannerTransport."
+  ],
+  "outputBoundAssessment": {
+    "acceptedStdoutBytes": 8191,
+    "acceptedStderrBytes": 8191,
+    "kernelRlimitApplied": false,
+    "scope": "Polling/acceptance guard only; files may exceed8191 before the next poll and oversize causes rejection.",
+    "frozenPolicyInspection": "Imports json/math/re/sys/time; no child spawning/network/OS input. Allowed plans contain fixed enum keycodes/modifiers, fixed feedback marker, bounded node index and finite numeric coordinates; expected denials use fixed guard messages. No arbitrary document/payload echo or unbounded output loop found.",
+    "conclusion": "No material runaway-output path found in current frozen policy. This is not a kernel disk quota or guarantee against unexpected interpreter/native-library diagnostics; actual Mac preflight remains required."
+  },
+  "tests": {
+    "runs": [
+      {
+        "group": "input",
+        "discovered": 40,
+        "passed": 0,
+        "skipped": 40,
+        "exitCode": 0,
+        "stderrSha256": "122013eb87222debb0aac6a9ef0bb1caec7a89f1380254e9eb2ccdc9faaf41d7"
+      },
+      {
+        "group": "consumer",
+        "discovered": 37,
+        "passed": 14,
+        "skipped": 23,
+        "exitCode": 0,
+        "stderrSha256": "154a4f5e69723273fd5ae82ff46aea9d82454826fe20f4f26c39fcf39c1a25e3"
+      }
+    ],
+    "passedApplicable": 14,
+    "skippedPendingPackage": 63,
+    "skipMeaning": "40 policy +15 consumer +8 CI signature methods are explicitly SKIPPED, never PASS. Must restore/run all applicable tests after actual C3 witness before allocation.",
+    "localRuntime": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "localCLI": "Only own Python denied synthetic payload with finite files exercised; not Foundation Process or macOS"
+  },
+  "oldFailureEvidenceSelectedIndexJoins": [
+    {
+      "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\.local\\mac-c2-darwin-46419683198\\unpacked\\mac-c2-native-proof\\report.json",
+      "bytes": 1225,
+      "sha256": "df23f92b0fae819b0ac5b6b73ca6b2638651eb3764517aad34e7844a0d644f3e",
+      "value": {
+        "status": "FAIL_OR_DRIVER_BLOCKED",
+        "appCommit": "fe4796f778524115e3769fcb88059b0588684d52",
+        "appTree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+        "requestSha256": "fbbb010efc9daf47bc7c70fd3eb9d4e82c81e384410da34779ac0d0bc2052c02",
+        "signatureQualificationMode": "UNSEALED_BUNDLE_SIGNATURE_FAIL_CI_AS_IS_FUNCTIONAL_ONLY",
+        "signatureVerificationPassed": false,
+        "signedReleaseAcceptance": false,
+        "fullC2Acceptance": false,
+        "openCoverage": {
+          "27": "Plan only: real module-default UI -> new unsaved copy -> firstSaveAs ->edit/history ->existingCmdS/newPID; three document modules. Needs extra exact UI/file-panel actions.",
+          "380": "Plan only: modern XLSX chordvisible/no placeholder, realI1=40+2/H1marker, objectparts unchanged/save/newPID. Needs spreadsheet-cell/shape targets.",
+          "401": "Plan only: exact originalb738 fixture, bodyGoTo aftertable+cellGoTo insertionoffsets/UndoRedo/save/newPID. Needs exact bookmark/navigation targets."
+        },
+        "cases": [],
+        "cleanup": {
+          "status": "PENDING_SEPARATE_ALWAYS_STEP",
+          "localComputerUseSession": false
+        },
+        "phase": "AUTHENTICATED_PACKAGE_AND_NATIVE_GATES",
+        "errorType": "ValueError",
+        "error": "Native helper blocked; see response 18"
+      }
+    },
+    {
+      "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\.local\\mac-c2-darwin-46419683198\\unpacked\\mac-c2-native-proof\\responses\\018.json",
+      "bytes": 120,
+      "sha256": "6362ae81a6cb624825bc98ac1d90dfb5c5202b567a3628f81f1f569d0752e56d",
+      "value": {
+        "error": "blocked(\"Own pure planner timeout; no input sent\")",
+        "functionalPass": false,
+        "status": "blocked"
+      }
+    },
+    {
+      "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\.local\\mac-c2-darwin-46419683198\\unpacked\\mac-c2-native-proof\\always-cleanup.json",
+      "bytes": 184,
+      "sha256": "de7215eb4b3e163d1908c40e60cf8700af62691451018ac23dc2975168abaad7",
+      "value": {
+        "status": "CLEANUP_PASS",
+        "forcedOwnAppStop": true,
+        "normalLifecycle": false,
+        "errors": [],
+        "ownRoot": "/Users/runner/work/_temp/mac-c1-1d8bced39e3286007223f39c373ea52b"
+      }
+    }
+  ],
+  "historicalInterpretation": "C2 run46419683198 final response018 reports planner timeout. Cleanup forcedOwnAppStop=true and normalLifecycle=false: do not call it normal native lifecycle PASS. These selected retained bytes/index joins do not independently establish interpreter/pipe/callback cause.",
+  "limits": [
+    "No Swift compiler available on Windows. Source syntax/API plausibility inspected, but actual Swift compile and Foundation Process/scheduling/termination/callback/file behavior NOT_RUN.",
+    "setup-python action declarations and actual runtime role guards are reviewed; upstream action implementation/dependencies/full Python stdlib are not independently hashed by this review. Role hash binds executable, not all interpreter resources.",
+    "Current transport/source review cannot prove C3 package bytes/signature/body/focus/save/newPID/cleanup or old Mac save cause. No app/product changes or appbuild were made.",
+    "No automatic retry, queue/runner allocation, API/download/native/GUI/attach/security/main/release action is authorized or performed. Root remains sole dispatcher under current explicit user authority.",
+    "Parent package witness, exact source/run/job/attempt/digests/signature mode, nonce/expiry/hardstop/cleanup budget and independent followup review remain prerequisites for any execution."
+  ],
+  "runtimePass": false,
+  "executionAuthority": false,
+  "authorFilesChanged": false,
+  "writes": "Own .local/independent-c3-transport-review only"
+}
