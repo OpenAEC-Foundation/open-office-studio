@@ -1,0 +1,35 @@
+native	Native work15min maximum and original jobstart plus22min cutoff	﻿2026-11-30T10:19:02.0055678Z ##[group]Run python3 scripts/qa-linux-candidate-482/budget.py work dbus-run-session -- xvfb-run -a timeout --signal=TERM --kill-after=20s 15m node scripts/qa-linux-candidate-482/native.mjs .local/linux-candidate-482-native
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:02.0056865Z ^[[36;1mpython3 scripts/qa-linux-candidate-482/budget.py work dbus-run-session -- xvfb-run -a timeout --signal=TERM --kill-after=20s 15m node scripts/qa-linux-candidate-482/native.mjs .local/linux-candidate-482-native^[[0m
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:02.0090391Z shell: /usr/bin/bash -e {0}
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:02.0090784Z env:
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:02.0092991Z   GH_TOKEN: ***
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:02.0093260Z   OOS_ALLOCATION_TOKEN: 3a4a4c70-cd57-400c-ad61-67cb7af3d2cd
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:02.0093732Z   OOS_REQUEST_SHA256: 45e8781bd2e978906bcd3ea59501ec76af9157e1d6eeec4f7b63020f40e2aabf
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:02.0094093Z   PYTHONUTF8: 1
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:02.0094493Z   OOS_CANDIDATE_SOURCE: /home/runner/work/open-office-studio/open-office-studio/.local/application-source
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:02.0095045Z   OOS_DRIVER_INSTALL_ROOT: /home/runner/work/open-office-studio/open-office-studio/.local/qa-tauri-driver
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:02.0095578Z   OOS_JOB_START_EPOCH: 1796033824
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:02.0095829Z ##[endgroup]
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:02.0259987Z work: 1202.0s remaining on original job clock
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:04.5107400Z {"cases": 29}
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:13.0635077Z node:internal/modules/run_main:123
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:13.0635667Z     triggerUncaughtException(
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:13.0636138Z     ^
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:13.0636320Z 
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:13.0636606Z AssertionError [ERR_ASSERTION]: Linux native-input boundary control: punctuation
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:13.0636972Z 
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:13.0637103Z '' !== 'woord'
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:13.0637265Z 
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:13.0637618Z     at feedbackControls (file:///home/runner/work/open-office-studio/open-office-studio/scripts/qa-linux-candidate-482/native.mjs:156:103)
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:13.0638444Z     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:13.0639098Z     at async file:///home/runner/work/open-office-studio/open-office-studio/scripts/qa-linux-candidate-482/native.mjs:176:23 {
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:13.0639610Z   generatedMessage: false,
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:13.0639876Z   code: 'ERR_ASSERTION',
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:13.0640133Z   actual: '',
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:13.0640372Z   expected: 'woord',
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:13.0640631Z   operator: 'strictEqual',
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:13.0640885Z   diff: 'simple'
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:13.0641341Z }
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:13.0641462Z 
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:13.0641586Z Node.js v22.23.5
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T10:19:13.0918453Z ##[error]Process completed with exit code 1.

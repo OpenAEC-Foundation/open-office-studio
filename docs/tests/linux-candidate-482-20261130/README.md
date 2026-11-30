@@ -206,3 +206,58 @@ succeeds once; cleanup after that reserve rejects without another request. All
 prior fetch-origin and close negative controls still PASS. The temporary local
 controller closed normally; no native app, GUI/capture or external request ran.
 Ready remains false, workflow unregistered and host allocation absent.
+
+
+## Actual run46398525338: retained FAILURE, native acceptance OPEN
+
+The one released [Linux run](https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/46398525338),
+job141778629399/attempt1/harness18fecd2358d32a7994c4db320686035cb951dd2e,
+ended FAILURE at ordinary-field punctuation calibration. All root/code/entire812MB
+ZIP/30members/DEB/report/package install checks passed. Independent payload ELF,
+installed ELF and actual running ELF SHA is
+5d1010424321589ec2f2f65e601e177e3976a3b42ddabf53f534300b26040e3e.
+Actual Suite app-id/version/own profile/private safe runtime and launcher startup
+were observed. First real Writer focus/type/CtrlS saved `Een mooi woord!`; offline
+XML recheck agrees, saved SHA27e3e513b54bab3fd6c007b66dda60362e85952d27c0cd2d1fe2a4681aaae135.
+This limited save subset is not full #398/native acceptance.
+
+The focused ordinary textarea contained exact `woord!!!`, caret8, no selection.
+Actual CtrlBackspace/deleteWordBackward yielded EMPTY and caret0; the historical
+Windows-derived comparator expected `woord`. This is a proven Linux ordinary
+field reference difference, not a Writer/Presentation engine comparison or new
+product defect. The original comparison and whole run remain FAIL. Word/spaces
+ordinary-control values matched the old expectation, but their explicit after
+caret was not captured. Six cases were never reached: Dutch, combining accent,
+family emoji, middle, start and selection. All9 need complete before/after capture
+for a future sealed reference set; the three observed values remain historical
+facts, not nine qualified references.
+
+The hard preflight stopped before Writer delete matrix, Presentation, normal
+fullquit/newPID, complete feedback cancel/afterguard/document isolation. Feedback
+required title stayed empty and actual Send disabled; installed abort guard was
+recorded before UI. No full #397, #398 or #399 native PASS is claimed. Failed
+preflight cleanup terminated only owned appPID4267; launcher wait receipt correctly
+reports exit-15/normalExit=false. App/driver exited, no profile processes remained,
+profile disposal and package removal step succeeded inside reserved time. This is
+successful failure cleanup, not normal app exit acceptance.
+
+Original evidence ZIP15368577239,1224318B, SHA
+deb1b01d2dceb5331dcb874b4edfa11be0f2b3a59b5ad3708de488013f7b2589,
+expires2027-02-28T10:17:00Z. Full actual ZIP/official metadata/failed log are retained
+unchanged with separate review and Gitbyte inventory in evidence/46398525338.
+Three actual PNGs were individually viewed; source phrase, typed saved exclamation
+and invalid failure modal are visible. Font-substitution notice is retained; no
+font/layout claim. No local app/ComputerUse/capture was opened in this chat.
+
+### Disabled follow-up proposal
+
+Root explicitly closed this allocation: no immediate retry, new issue or product
+patch. `reference-followup.json` proposes only a separately reviewed and allocated
+plain-Linux-reference → exact-engine comparison. Fixed independent ordinary-word,
+selection and start controls stay hard. Platformdependent punctuation/whitespace/
+Unicode can use only the earlier, separately observed, sealed native-field result;
+the engine must then match exactly, including empty strings and Unicode code units.
+Reference capture is frozen and hashed before corresponding engine results; no
+cosmetic replacement of expectations or retrospective green. The proposed9-case
+capture and original engine acceptance criteria stay disabled and unimplemented
+until further root decision. Current ready=false/allocationconsumed; no retry.

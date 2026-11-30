@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "ready": false,
+  "allocation": null,
+  "executionAuthorized": false,
+  "newReferenceAdapterImplemented": false,
+  "source": "7d34e682694dd5c9f4afaf525abd1627863e9883",
+  "tree": "5a2a8a1008183a8c88ad7f7fcdbfba9fd211f064",
+  "version": "2026.48.2",
+  "originalRun": 46398525338,
+  "originalConclusion": "failure",
+  "originalProof": {
+    "id": 15368577239,
+    "bytes": 1224318,
+    "sha256": "deb1b01d2dceb5331dcb874b4edfa11be0f2b3a59b5ad3708de488013f7b2589"
+  },
+  "historicalPunctuationControl": {
+    "source": "woord!!!",
+    "caretBeforeUtf16": 8,
+    "selectionBeforeUtf16": [
+      8,
+      8
+    ],
+    "actualAfter": "",
+    "caretAfterUtf16": 0,
+    "windowsDerivedExpected": "woord",
+    "comparisonStatus": "FAIL retained, no retrospective pass"
+  },
+  "cases": [
+    {
+      "name": "word",
+      "sourceText": "Een mooi woord",
+      "navigation": [],
+      "historicalWindowsExpected": "Een mooi ",
+      "referenceStatus": "observed-value-and-before-focus; aftercaret requires fresh capture",
+      "observedValue": "Een mooi ",
+      "expectationPolicy": "hard-fixed independent ASCII control",
+      "hardExpected": "Een mooi ",
+      "freshReferenceCaptureRequired": true
+    },
+    {
+      "name": "spaces",
+      "sourceText": "Een mooi woord  ",
+      "navigation": [],
+      "historicalWindowsExpected": "Een mooi ",
+      "referenceStatus": "observed-value-and-before-focus; aftercaret requires fresh capture",
+      "observedValue": "Een mooi ",
+      "expectationPolicy": "sealed ordinary Linux native-field reference; exact code units, no normalization",
+      "hardExpected": null,
+      "freshReferenceCaptureRequired": true
+    },
+    {
+      "name": "punctuation",
+      "sourceText": "woord!!!",
+      "navigation": [],
+      "historicalWindowsExpected": "woord",
+      "referenceStatus": "observed-empty-with-aftercaret0 in retainedFAIL; not a new successful oracle",
+      "observedValue": "",
+      "expectationPolicy": "sealed ordinary Linux native-field reference; exact code units, no normalization",
+      "hardExpected": null,
+      "freshReferenceCaptureRequired": true
+    },
+    {
+      "name": "dutch",
+      "sourceText": "één café",
+      "navigation": [],
+      "historicalWindowsExpected": "één ",
+      "referenceStatus": "NOT OBSERVED",
+      "observedValue": null,
+      "expectationPolicy": "sealed ordinary Linux native-field reference; exact code units, no normalization",
+      "hardExpected": null,
+      "freshReferenceCaptureRequired": true
+    },
+    {
+      "name": "combining",
+      "sourceText": "café",
+      "navigation": [],
+      "historicalWindowsExpected": "",
+      "referenceStatus": "NOT OBSERVED",
+      "observedValue": null,
+      "expectationPolicy": "sealed ordinary Linux native-field reference; exact code units, no normalization",
+      "hardExpected": null,
+      "freshReferenceCaptureRequired": true
+    },
+    {
+      "name": "emoji",
+      "sourceText": "Hoi 👩‍👩‍👧‍👦",
+      "navigation": [],
+      "historicalWindowsExpected": "Hoi ",
+      "referenceStatus": "NOT OBSERVED",
+      "observedValue": null,
+      "expectationPolicy": "sealed ordinary Linux native-field reference; exact code units, no normalization",
+      "hardExpected": null,
+      "freshReferenceCaptureRequired": true
+    },
+    {
+      "name": "middle",
+      "sourceText": "Een mooi woord",
+      "navigation": [
+        "LEFT",
+        "LEFT"
+      ],
+      "historicalWindowsExpected": "Een mooi rd",
+      "referenceStatus": "NOT OBSERVED",
+      "observedValue": null,
+      "expectationPolicy": "sealed ordinary Linux native-field reference; exact code units, no normalization",
+      "hardExpected": null,
+      "freshReferenceCaptureRequired": true
+    },
+    {
+      "name": "start",
+      "sourceText": "Een mooi woord",
+      "navigation": [
+        "HOME"
+      ],
+      "historicalWindowsExpected": "Een mooi woord",
+      "referenceStatus": "NOT OBSERVED",
+      "observedValue": null,
+      "expectationPolicy": "hard-fixed independent ASCII control",
+      "hardExpected": "Een mooi woord",
+      "freshReferenceCaptureRequired": true
+    },
+    {
+      "name": "selection",
+      "sourceText": "Een mooi woord",
+      "navigation": [
+        "SHIFT_LEFT",
+        "SHIFT_LEFT"
+      ],
+      "historicalWindowsExpected": "Een mooi woo",
+      "referenceStatus": "NOT OBSERVED",
+      "observedValue": null,
+      "expectationPolicy": "hard-fixed independent ASCII control",
+      "hardExpected": "Een mooi woo",
+      "freshReferenceCaptureRequired": true
+    }
+  ],
+  "completion": {
+    "totalReferenceCases": 9,
+    "previouslyObservedValues": 3,
+    "fullyCapturedPunctuationAfterCaret": 1,
+    "notObservedCases": [
+      "dutch",
+      "combining",
+      "emoji",
+      "middle",
+      "start",
+      "selection"
+    ],
+    "freshAllNineForSealedSet": true
+  },
+  "referenceRequirements": [
+    "Before/after raw actualvalue, UTF16caret/selection, focusedfield identity/documentHasFocus, W3Cphysical actions, actualkeydown/keyup/inputType and preventDefault trace, screenshot and own PID/package/source identity percase",
+    "Required feedback title stays empty; same pinned QAabort-only exactorigin guard before/after, unexpectedattempt FAIL; never Send/Enter/service/POST",
+    "For word/start/selection require hardExpected; failed hardcontrol forbids engine comparison",
+    "Platformdependent punctuation/spaces/Unicode expectations come only from prior ordinary-field reference, not editor/converter output; record middle reference plus unaffected suffix checks",
+    "Freeze all9 complete references into immutable JSON and wholeSHA BEFORE ANY corresponding engine delete; bind source/host/WebKit/control/fixture hashes and chronology",
+    "Empty string is a valid observed reference, never treated as missing or skipped; missing/nonfocused/controlfailure forbids engine comparison"
+  ],
+  "engineProposal": [
+    "Only after separate root code review and new one-time allocation; same exact canonical C1 Suite DEB/source unless centrally superseded",
+    "First real module focus/type/nativeSave/normalquit/ownedwait0/newPIDreopen preflight; failureSTOP",
+    "Compare actual Writer and direct Presentation-canvas saved DOCX/PPTX text EXACTLY against sealed prior ordinary-field reference for each9case; log any mismatch asFAIL, never rewrite source/reference from engineoutput",
+    "Preserve original table/repeat/rapid/ordinaryBackspace/UndoRedo/newPID acceptance scope and independent XML; missing cases remainOPEN, no reduced criteria",
+    "Complete bounded #397 invaliddisabled/Escape/reopen/Cancel/afterguard/documentisolation separately, never infer completion from opened UI",
+    "Same immutable guards,25minhost budget, strict cleanup and no appbuild/retry/main/tag/pub; proposed future case has no current executable GO"
+  ],
+  "noProductPatch": true,
+  "noNewIssue": true,
+  "noImmediateRetry": true
+}
