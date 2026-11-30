@@ -1,5 +1,11 @@
 # Disabled optimized Suite consumer for #27 / C2
 
+An additional explicitly disabled **Windows-headless-local** lane is documented
+in [LOCAL.md](LOCAL.md). It reuses the root-qualified existing Suiteoutput and
+unchanged canonical #401 owned-child supervisor, with a fresh truthful local
+parent clock. No GitHub environment is invented. The Linux-CI validation path
+remains separate; only the browser case/egress/oracle/cleanup body is shared.
+
 Current follow-up: root's joint run46416788828 remains **FAIL** at Presentation
 Undo. The edited and purported-undo PPTX files are byte-identical and both retain
 the real referenced notes-body marker; the strict oracle correctly rejected it.

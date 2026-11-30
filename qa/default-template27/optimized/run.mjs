@@ -36,12 +36,17 @@ export async function consume(requestPath){
   const budget=globalBudget(request.deadlines,{stageStopAtMs:shared.stageStopAtMs,workHandoffMs:1000,cleanupReserveMs:5000});
   const bound=await budget.work('verify pinned existing inputs',()=>verifyInputs(request,qaRoot));
   const libraries=await budget.work('application-root dependencies',()=>applicationLibraries(bound.appRoot));
+  return consumePrepared({request,requestBytes,shared,budget,bound,libraries});
+}
+
+/** Same UI/oracle/network/cleanup body; each explicit lane qualifies inputs first. */
+export async function consumePrepared({request,requestBytes,shared,budget,bound,libraries}){
   const {chromium}=libraries.modules.playwright;
   const oracles=createOracles({...libraries.modules.fflate,DOMParser:libraries.modules['@xmldom/xmldom'].DOMParser});
   let stopped=false;
   const live=()=>{assert(!stopped,'Browser work already stopped');budget.workTimeout(1);};
   await budget.work('create fresh private output',async()=>{await assertOutputParents(qaRoot,bound.output);await mkdir(bound.output,{recursive:true});});
-  const report={schema:'default-template27-optimized-result-v2',source:request.c2,qa:request.qa,producer:request.producer,requestSha256:sha256(requestBytes),receiptSha256:request.build.receiptSha256,envelopeSha256:request.build.envelopeSha256,route:request.build.route,deadlines:request.deadlines,effectiveDeadlines:budget.effective,requiredExternalSupervisor:request.supervision,supervisorScope:shared.scope,dependencies:libraries.receipt,started:new Date().toISOString(),passed:false,cases:[],saved:[],negativeSetup:[],pageErrors:[],serverErrors:[],deniedRequests:[],cleanup:{contexts:false,server:false,errors:[]},claims:{native:false,build:false,serviceWorkers:false,tauri:false,liveFeedback:false}};
+  const report={schema:'default-template27-optimized-result-v2',source:request.c2,qa:request.qa,producer:request.producer,requestSha256:sha256(requestBytes),receiptSha256:request.build.receiptSha256,envelopeSha256:request.build.envelopeSha256,route:request.build.route,deadlines:request.deadlines,effectiveDeadlines:budget.effective,requiredExternalSupervisor:request.supervision,supervisorScope:shared.scope,dependencies:libraries.receipt,...(bound.localExecution?{localExecution:bound.localExecution,verificationLane:'root-qualified-existing-output-full-inventory-no-builder'}:{}),started:new Date().toISOString(),passed:false,cases:[],saved:[],negativeSetup:[],pageErrors:[],serverErrors:[],deniedRequests:[],cleanup:{contexts:false,server:false,errors:[]},claims:{native:false,build:false,serviceWorkers:false,tauri:false,liveFeedback:false}};
   const contexts=new Set(),closedContexts=new WeakSet(),launches=new Set();let httpServer,workPassed=false;
   async function checkpoint(stage,phase='work'){
     report.stage=stage;
@@ -99,7 +104,7 @@ export async function consume(requestPath){
       catch(error){report.cleanup.errors.push(String(error));}
     }
     try{
-      await budget.cleanup('authoritative output recheck',()=>bound.verifier.verifyBuildReceipt({outDir:bound.outDir,route:request.build.route,receiptPath:bound.receiptPath,cwd:bound.appRoot}));
+      await budget.cleanup('authoritative output recheck',()=>bound.recheckOutput?bound.recheckOutput():bound.verifier.verifyBuildReceipt({outDir:bound.outDir,route:request.build.route,receiptPath:bound.receiptPath,cwd:bound.appRoot}));
       const after=await budget.cleanup('own output recheck',()=>inspectOutput(bound.outDir));assert.deepEqual(after,bound.before,'Production files/types/sizes/hashes changed');report.outputUnchanged=true;
       await budget.cleanup('record output recheck',()=>writeFile(join(bound.output,'output-after.json'),JSON.stringify(after,null,2)));
       for(const fixture of bound.fixtures)assert.equal(sha256(await budget.cleanup('source fixture '+fixture.module,()=>readFile(fixture.file))),fixture.sha256);

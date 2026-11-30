@@ -1,0 +1,111 @@
+{
+  "schema": "default-template27-windows-local-v1",
+  "allocation": {
+    "executionApproved": false,
+    "reviewApproved": false,
+    "reference": null,
+    "nonce": null,
+    "issuedAtEpochMs": null,
+    "authorityStopAtMs": null,
+    "reviewReceiptPath": null,
+    "reviewReceiptSha256": null
+  },
+  "c2": {
+    "source": "fe4796f778524115e3769fcb88059b0588684d52",
+    "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b"
+  },
+  "qa": {
+    "source": null,
+    "tree": null,
+    "filesPath": "qa/default-template27/optimized/local-files.json",
+    "filesSha256": null
+  },
+  "producer": {
+    "source": "89e605584eb9016c8bab2c43f4d99854affb9273",
+    "tree": "d69c36016f141f2250b467d7958ecfff16e22711"
+  },
+  "build": {
+    "appRoot": null,
+    "outputRoot": null,
+    "receiptPath": null,
+    "envelopePath": null,
+    "route": "/office/",
+    "receiptSha256": "453e0703ba0b7d0b259bad2299fb25214582bb04c9b0f553fbc6f4be334ca684",
+    "envelopeSha256": "65bc7351cd9d6149d898ef4312b5313f9a238fa8f227f7d4bf2aabe8d2556a4a",
+    "verifierSha256": "473a26b8d77df82ad547cbe52fae355abb6ef2f5fb6e0498922b0af40914afe4",
+    "lockSha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+    "expectedEnvelope": {
+      "schema": "chord380-optimized-office-build-v2",
+      "variant": "office",
+      "route": "/office/",
+      "source": "fe4796f778524115e3769fcb88059b0588684d52",
+      "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+      "producer": {
+        "source": "89e605584eb9016c8bab2c43f4d99854affb9273",
+        "tree": "d69c36016f141f2250b467d7958ecfff16e22711"
+      },
+      "execution": {
+        "runId": "46416788828",
+        "attempt": "1",
+        "workflowHead": "0902f08758357f532cf4f7aa164b2f167e84cfca",
+        "workflowRef": "OpenAEC-Foundation/open-office-studio/.github/workflows/office-tab-focus.yml@refs/heads/codex/joint-c2-browser-admin-20261130",
+        "jobName": "joint"
+      },
+      "allocationSha256": "003e7dc98954209841c4569a72b22b2fcdd0fb7799f4039481829dcc960e5df3",
+      "budgetSha256": "a7e96ac21cb8815dd8e3fc8c0479dad29689eb2ea26320223a4959eb27cdf0aa",
+      "receiptSha256": "453e0703ba0b7d0b259bad2299fb25214582bb04c9b0f553fbc6f4be334ca684",
+      "wrapperSha256": "414d9155c498160d075e496927f06440ce1c6a8ff8908b9edba1966458458c30",
+      "builderSha256": "473a26b8d77df82ad547cbe52fae355abb6ef2f5fb6e0498922b0af40914afe4",
+      "scope": "Separate reviewed QA producer; exact C2 Suite frontend only"
+    }
+  },
+  "output": {
+    "root": null
+  },
+  "network": {
+    "liveFeedbackAllowed": false,
+    "tauriAllowed": false,
+    "serviceWorkersAllowed": false
+  },
+  "fixtures": [
+    {
+      "module": "docx",
+      "path": "docs/tests/default-template27-20261130/retained/browser-7/source.docx",
+      "size": 36847,
+      "sha256": "0cafaf5b58680339aa59debac09d69660f72b5d7f9bbe42bb68e322e04636267"
+    },
+    {
+      "module": "xlsx",
+      "path": "docs/tests/default-template27-20261130/retained/browser-7/source.xlsx",
+      "size": 4864,
+      "sha256": "6603bba86848d545a06ae31b256070c8d7dc331d72939d090f05dc534935bf3f"
+    },
+    {
+      "module": "pptx",
+      "path": "docs/tests/default-template27-20261130/retained/browser-7/source.pptx",
+      "size": 28731,
+      "sha256": "6c18e37ec54e0e5dca393185e48db0f9699ab50243c5b1e69e5ebc36d6d0c774"
+    }
+  ],
+  "deadlines": {
+    "jobStartEpochMs": null,
+    "workDeadlineEpochMs": null,
+    "cleanupDeadlineEpochMs": null,
+    "uploadDeadlineEpochMs": null
+  },
+  "local": {
+    "kind": "windows-headless-local",
+    "hostPlatform": "win32",
+    "executionId": null,
+    "clockPath": null,
+    "clockSha256": null,
+    "qualificationPath": null,
+    "qualificationSha256": "34f2d67d3e9a27d0d8aca54cc8ed3a0c61d82f0bb458ebc504f3dd3e0e8e52dc",
+    "archivePath": null
+  },
+  "supervision": {
+    "kind": "reference401-owned-child",
+    "source": "80e94507446109eca2320cae9b48430ea7956850",
+    "note": "Exactly unchanged superviseOwnCommand plus its canonical dependencies. No new GitHub execution, no D410 /proc."
+  }
+}
