@@ -1,0 +1,44 @@
+name: Bounded Windows bookmark 401 native acceptance
+on:
+  push:
+    branches: [codex/windows-bookmarks-401-native-20261130]
+    paths: [.github/windows-bookmarks-401-native.json]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    if: contains(github.event.head_commit.message, '[bookmarks401-go]')
+    runs-on: windows-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: node --test scripts/windows-bookmarks-401-contract.check.mjs scripts/windows-saveas-budget-20261130.check.mjs
+      - name: Verify frozen existing fixed Suite package and test native bookmarks only
+        run: node scripts/windows-bookmarks-401-native.mjs .github/windows-bookmarks-401-native.json .local/windows-bookmarks-401-native
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-bookmarks-401-native-${{ github.sha }}
+          path: |
+            .local/windows-bookmarks-401-native/*.json
+            .local/windows-bookmarks-401-native/*.png
+            .local/windows-bookmarks-401-native/*.docx
+            .local/windows-bookmarks-401-native/*.log
+            .github/windows-bookmarks-401-native.json
+          include-hidden-files: true
+          if-no-files-found: warn
