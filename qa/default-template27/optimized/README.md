@@ -21,7 +21,7 @@ The `chord380-optimized-office-build-v2` envelope's final fields/hashes still re
 
 ## Shared absolute clock; external supervision is mandatory
 
-The known D410 interface was read from its still-uncommitted `qa/sxc-chord-render/optimized/{budget.mjs,supervisor.py}`. This is interface alignment, not an independent PASS/freeze of that WIP. All corresponding live hashes and `supervision.contractReviewed` remain closed until the actual producer code and the root-owned callback are reviewed.
+The known D410 interface was initially read from its then-uncommitted `qa/sxc-chord-render/optimized/{budget.mjs,supervisor.py}`. The correction receipt records the subsequently observed producer commit. This is interface alignment, not an independent producer PASS/freeze. All corresponding live hashes and `supervision.contractReviewed` remain closed until the actual producer code and the root-owned callback are reviewed.
 
 - `CHORD380_BUDGET` points to the once-created `.chord380-supervisor/absolute-clock.json`, schema `chord380-absolute-budget-v2`, profile `joint20`. Its exact digest, C2/producer source/tree and run/attempt are bound; a replacement consumer clock is rejected.
 - Global work/cleanup/upload cutoffs are exactly original job-start +17/+19/+20 minutes. The inherited `CHORD380_STAGE_STOP_AT_MS` may shorten work further; it cannot extend the shared phase or job clock. The request expiry equals the original +20-minute upload cutoff, never a fresh relative 20 minutes.
