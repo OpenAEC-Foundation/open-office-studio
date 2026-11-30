@@ -1,5 +1,10 @@
 # #397: in-app feedback, ready for source review
 
+**Historical public-route prototype.** The explicit follow-up replaces it with
+private review-inbox delivery, no attachments and no public GitHub fallback.
+See [the current private-route report](../feedback397-private-20261130/README.md).
+The original commits, results and retained proof bytes below remain historical.
+
 Application baseline `55f303a170221ff518917cf0129149d9de842b42`, version
 2026.48.2. Pure product commit: **`2d191934376b9a61500e4895dcf377a97b5529ce`**.
 The separate QA commit adds tests/evidence only. Issue [#397](https://github.com/OpenAEC-Foundation/open-office-studio/issues/397)
