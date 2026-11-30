@@ -1,0 +1,86 @@
+{
+  "kind": "INDEPENDENT C2 WORKFLOW CONTEXT PLACEMENT DELTA REVIEW; NO ACTIONS SERVER VALIDATION",
+  "recordedAtUTC": "2026-11-30T11:29:30.078134+00:00",
+  "reviewer": "/root/independent_save_observer_review",
+  "candidateCommit": "ecd06de63b93721a2d6fde4d8ad0d868ee3cc206",
+  "candidateTree": "2934e8cc7ada5c87d019294a1eb048e5a6bdd499",
+  "previousCommit": "b9492147e01ec7811f6c857e6bae50d67feac716",
+  "workflowSha256": "579de871a933b29964f3b83c0d3ef9501d1f78e20dd59dc20e7e7738cddffd2d",
+  "filesManifestSha256": "beb63559e31d023167b88ad5aa6bb5a9a940be49ca36be614bbe9a3439e00e71",
+  "canonicalGitFileHashes": {
+    ".github/workflows/release.yml": "579de871a933b29964f3b83c0d3ef9501d1f78e20dd59dc20e7e7738cddffd2d",
+    "qa/mac-c2-native/.gitattributes": "ef0b8e2cb6d42124f5eb9e8ba91243c45a0184f94c5dcb5c682b41077d9dbc31",
+    "qa/mac-c2-native/cleanup.py": "d4304a01b5fb46313b3d96fbe54bb27b8c62e63ddaf8cee3532d04a8f6832ddb",
+    "qa/mac-c2-native/commands.py": "58c817bf6fbae8f49b5e13f54990fabc8fcd0db1b218fc432bc297a466a660b7",
+    "qa/mac-c2-native/contract.py": "99f44e06ae5ff758c8bfeb0166d56c321b9fd37999b6954eb39f67a15945b9a7",
+    "qa/mac-c2-native/fixtures/bookmarks401.docx": "b738970e9a07f801dfac273640a01e6d01840f8a69f65dfdf5a64baec226272d",
+    "qa/mac-c2-native/gate.py": "61194364b4063b2a094a7f0e146033633fee25dd5933639dae45689f075a7483",
+    "qa/mac-c2-native/input/NativeInput.swift": "3bb2c92c688de29d1a785996c82349322cb652445e084cfc8ffafd7300a21413",
+    "qa/mac-c2-native/input/policy.py": "2663bf6ef25c27517ca7a05c4ab91fb52ea6a338a4422213ffedb3be21068421",
+    "qa/mac-c2-native/input/test_policy.py": "ed2581a907f40342544f7b443d6db51970a5ce0acc211f82f2618c63e8742f89",
+    "qa/mac-c2-native/main.swift": "7fa884d3622137f3a2c00f1b8b3b2a86fcec0818e9dd5dc5d4361f0169f4cac8",
+    "qa/mac-c2-native/native.py": "4bf3fd900bab100499db6611a4686d6bf67736f39cd7798228bf8d3dbca22109",
+    "qa/mac-c2-native/oracles.py": "0abf1ed7d88d800563deb5e92e2870f14a649287dba4e92fc5ad2a7deab49b9e",
+    "qa/mac-c2-native/package.py": "860a7c9864c8a0cf5488b61e1ef63d19eb3faeccc4203f565ef055211a47837e",
+    "qa/mac-c2-native/pins.json": "8b781f9b48401d6e02bc0723b37e036fd29970ab20b46d31e1a239f6b9d7ecbe",
+    "qa/mac-c2-native/request.disabled.json": "3e3119885dc9f1c74baeb94ed315d4c804269bfdb4ec5c69ac86181a51c9075c",
+    "qa/mac-c2-native/test_consumer.py": "6429b268d31d7de84fc7f6a8b531351e9dcd9ee41bb637e1b9efc115885299c0",
+    "qa/mac-c2-native/vendor/body-ocr.swift": "97fff21fd71fc40db46c6560681ce2fed814e22ac5dbbade1df3b98429372a7c",
+    "qa/mac-c2-native/vendor/body-target.py": "6599c101e8cfa6895ace2728748265b0af24142a13b58a09cff8acf57e7b8f02"
+  },
+  "verdict": "PASS_LOCAL_SOURCE_CONTEXT_DELTA; SERVER_ACCEPTANCE_AND_RUNTIME_PENDING",
+  "blockingFindings": [],
+  "sourceDeltaOnly": [
+    ".github/workflows/release.yml",
+    "qa/mac-c2-native/files.json"
+  ],
+  "runtimeSourcePinsHelpersFixturesByteIdenticalToPrevious": true,
+  "original422Evidence": {
+    "response.txt": {
+      "bytes": 1738,
+      "sha256": "57b38627bee30452fa4be4a3225a16418c579a5d53610a09ad56e28b94ffe72a"
+    },
+    "stderr.txt": {
+      "bytes": 170,
+      "sha256": "088a40a2f2b854ff7a1fe9906b7eb6267e4d7068bffe6c512ce9dee5a916cb2f"
+    },
+    "dispatch.json": {
+      "bytes": 2304,
+      "sha256": "adb480cc0a020054bcede308500f0362b34f7ddb54a0d8bd55350cd32032d42c"
+    },
+    "dispatch-attempt.json": {
+      "bytes": 52,
+      "sha256": "1dc12ab7ec914fa01d4440bad38fb983fba05e1ea1d92fdc81e36fa6d9da54f5"
+    },
+    "approval.json": {
+      "bytes": 2066,
+      "sha256": "4aa6deca98e46c21ef51cd1de325a2d56dfad8aefaa6328a434674cebf413d60"
+    }
+  },
+  "originalHistory": "b949 source/pure-test receipt is retained unchanged. The later actual GitHub422 exposes an unvalidated Actions-schema boundary: runner context was forbidden at jobs.native.env. It was not a Mac runner/native functional result.",
+  "checks": [
+    "Exact two-file Git delta and all19 manifest hashes verified; unchanged runtime/input helpers/pins/fixture bytes reuse prior52puretest evidence",
+    "Native job.env now uses only github/inputs context roots; runner is absent there",
+    "First actual Mac step appends quoted RUNNER_TEMP boundedPROOF path toGITHUB_ENV, so later step shell runs receive it",
+    "Artifact steps.with uses runner.temp for fixed own positive/negative paths; no emptyenv.PROOF fallback or rootwideglob when initialization fails",
+    "Manual workflow_dispatch only/defaultemptyapproval, read-only permissions, gate dependency, no concurrent cancellation, native20min unchanged",
+    "Always cleanup remains gated to actualallocation andunsealed output stays excluded from uploads",
+    "Existing local PyYAMLBaseLoader parse succeeded; no dependency install or network use",
+    "Original raw HTTP422 and dispatch/approval bytes bind rejected request to priorb949"
+  ],
+  "contextReference": {
+    "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts",
+    "rule": "Provided official context-availability table: jobs.<job_id>.env excludes runner; jobs.<job_id>.steps.with includes runner. Shell RUNNER_TEMP/GITHUB_ENV are used inside an allocated runner step.",
+    "qualification": "Specific rule checked against placement; reviewer did not make a live documentation request or submit workflow to GitHub. This is not a complete reimplementation of Actions schema."
+  },
+  "limits": [
+    "YAML parse is not Actions validation. Corrected workflow server acceptance is NOT_RUN until sole coordinator performs an authorized dispatch; no new POST/run/runner inferred here",
+    "Prior52puretests apply to byte-identical runtime code only and do not validate Actions context rules; no broad test rerun performed",
+    "Whole ZIP/DMG/MachO/signature, Swift compile, native focus/save/reopen/cleanup and extended#27/#380/#401 remain subject to existing explicit gates/OPEN scopes",
+    "No API/network/download/build/host/Swift/native/GUI/main/release action or author source mutation"
+  ],
+  "priorReceiptSha256": "c380eaef5f68b5c971c92e324b9c4fe2d0e9cc517b50dbb8091eca313996eef9",
+  "executionAuthorizedByReviewer": false,
+  "rootOnlyRuntimeApproval": true,
+  "reviewerWrites": "Only own .local/independent-c2-consumer-review receipt/checker"
+}

@@ -1,0 +1,47 @@
+{
+  "kind": "Closed workflow-context correction handoff; no execution authority",
+  "recordedUTC": "2026-11-30T11:30:27.933385+00:00",
+  "producerCommit": "ecd06de63b93721a2d6fde4d8ad0d868ee3cc206",
+  "producerTree": "2934e8cc7ada5c87d019294a1eb048e5a6bdd499",
+  "sourceBranch": "codex/mac-c2-native-20261130",
+  "appCommit": "fe4796f778524115e3769fcb88059b0588684d52",
+  "appTree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+  "version": "2026.48.2",
+  "workflowSha256": "579de871a933b29964f3b83c0d3ef9501d1f78e20dd59dc20e7e7738cddffd2d",
+  "filesManifestSha256": "beb63559e31d023167b88ad5aa6bb5a9a940be49ca36be614bbe9a3439e00e71",
+  "reviewReceiptSha256": "74d7016e7d1773755a8cfea7648f91f1a10d6e787d3b893e33cccc2e126a2925",
+  "reviewVerdict": "PASS_LOCAL_SOURCE_CONTEXT_PLACEMENT_ONLY",
+  "original422": "preserved, no original run/runner created",
+  "historicalFullReview": "c380eaef5f68b5c971c92e324b9c4fe2d0e9cc517b50dbb8091eca313996eef9 unchanged; no Actions server schema claim",
+  "deltaFiles": [
+    ".github/workflows/release.yml",
+    "qa/mac-c2-native/files.json"
+  ],
+  "runtimeBytesEqualTo": "b9492147e01ec7811f6c857e6bae50d67feac716",
+  "checks": {
+    "consumerPureRerun": 13,
+    "reusedInputPlannerPure": 39,
+    "actualActionsServerAcceptance": "NOT_RUN_BY_THIS_CHAT",
+    "actualSwiftPackageNative": "NOT_RUN"
+  },
+  "authority": {
+    "approved": false,
+    "allowNative": false,
+    "allowHost": false,
+    "allowDownload": false,
+    "allowBuild": false,
+    "allowMain": false,
+    "allowPublish": false,
+    "allowRetry": false,
+    "nonce": null,
+    "issuedUTC": null,
+    "expiresUTC": null
+  },
+  "soleDispatcher": "integration chat; author did not POST",
+  "limits": [
+    "No execution authority from local YAML/source review",
+    "Old failure and original evidence unchanged",
+    "Extra C2 cases27/380/401 remain OPEN",
+    "Only frozen QA runtimebranch may be considered for coordinator allocation; evidencebranch is not a dispatchref"
+  ]
+}
