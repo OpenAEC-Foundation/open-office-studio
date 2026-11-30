@@ -1,0 +1,775 @@
+{
+  "datum": "2026-11-30",
+  "integratie_head": "159809043638844460fc0b1a1e1c2c92cee295d6",
+  "status": "Native rendergrensdiagnose afgerond; ernstige Writer-lag open, geen productpromotie.",
+  "private_basis": "layout-pass-enkelvoudig: eerder afgewezen host-sync-uitstelvariant, niet de geïnstalleerde app.",
+  "native_build": {
+    "code": 0,
+    "seconden": 130.38415314699523,
+    "opdracht": [
+      "cargo",
+      "build",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "--release",
+      "--locked",
+      "--offline",
+      "--features",
+      "tauri/custom-protocol"
+    ],
+    "programma_sha256": "71bf986123542f25b7cfb5934442bf64aa2d9a7a66fca846da602253c80f2248",
+    "journaalfeature": false,
+    "alleen_prive_kandidaat": true
+  },
+  "bundel": {
+    "bestanden": 529,
+    "verschil_met_prive_uitstelvariant": [
+      {
+        "bestand": "assets/editors-DpMZ9kU_.js",
+        "voor": "40ee1f6fc88ef41736bb039b4a1cafb7851885996be8bcb7bb7e08732bdb6cce",
+        "na": "05221faee7faf51e0fce552eb0db928479bd8e5c294c935e31ea8de62db1ff33"
+      }
+    ],
+    "andere_528_bytes_exact": true,
+    "kern_sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01"
+  },
+  "diagnose_tests": {
+    "geslaagd": true,
+    "gevallen": 54,
+    "volgorde_kortsluiting_en_foutidentiteit_exact": true
+  },
+  "patchcontrole": {
+    "exacte_invoegingen": 7,
+    "omkeerbaar_tot_exacte_basis": true
+  },
+  "renderketen": {
+    "renderpasses": [
+      {
+        "pass": 6,
+        "tijd": 24807.000000000004,
+        "content_epoch": 10,
+        "layout_revision": 2,
+        "guard_checks": [
+          {
+            "guard": "cached",
+            "ok": true
+          },
+          {
+            "guard": "delta",
+            "ok": true
+          },
+          {
+            "guard": "framebasis",
+            "ok": true
+          },
+          {
+            "guard": "engine",
+            "ok": true
+          },
+          {
+            "guard": "owner",
+            "ok": true
+          },
+          {
+            "guard": "current_engine",
+            "ok": true
+          },
+          {
+            "guard": "content_epoch",
+            "ok": false
+          }
+        ],
+        "cache": "cache_terugval",
+        "frame_events": [
+          {
+            "tijd": 25204,
+            "soort": "frame_antwoord",
+            "pass": 6,
+            "actuele_pass": 6,
+            "content_epoch": 10,
+            "actuele_epoch": 12
+          },
+          {
+            "tijd": 25204,
+            "soort": "frame_verouderd",
+            "pass": 6,
+            "actuele_pass": 6,
+            "content_epoch": 10,
+            "actuele_epoch": 12
+          }
+        ]
+      },
+      {
+        "pass": 7,
+        "tijd": 25807.000000000004,
+        "content_epoch": 15,
+        "layout_revision": 3,
+        "guard_checks": [
+          {
+            "guard": "cached",
+            "ok": true
+          },
+          {
+            "guard": "delta",
+            "ok": true
+          },
+          {
+            "guard": "framebasis",
+            "ok": true
+          },
+          {
+            "guard": "engine",
+            "ok": true
+          },
+          {
+            "guard": "owner",
+            "ok": true
+          },
+          {
+            "guard": "current_engine",
+            "ok": true
+          },
+          {
+            "guard": "content_epoch",
+            "ok": false
+          }
+        ],
+        "cache": "cache_terugval",
+        "frame_events": [
+          {
+            "tijd": 26179.000000000004,
+            "soort": "frame_antwoord",
+            "pass": 7,
+            "actuele_pass": 7,
+            "content_epoch": 15,
+            "actuele_epoch": 17
+          },
+          {
+            "tijd": 26179.000000000004,
+            "soort": "frame_verouderd",
+            "pass": 7,
+            "actuele_pass": 7,
+            "content_epoch": 15,
+            "actuele_epoch": 17
+          }
+        ]
+      },
+      {
+        "pass": 8,
+        "tijd": 26721,
+        "content_epoch": 21,
+        "layout_revision": 4,
+        "guard_checks": [
+          {
+            "guard": "cached",
+            "ok": true
+          },
+          {
+            "guard": "delta",
+            "ok": true
+          },
+          {
+            "guard": "framebasis",
+            "ok": true
+          },
+          {
+            "guard": "engine",
+            "ok": true
+          },
+          {
+            "guard": "owner",
+            "ok": true
+          },
+          {
+            "guard": "current_engine",
+            "ok": true
+          },
+          {
+            "guard": "content_epoch",
+            "ok": false
+          }
+        ],
+        "cache": "cache_terugval",
+        "frame_events": [
+          {
+            "tijd": 26977,
+            "soort": "frame_antwoord",
+            "pass": 8,
+            "actuele_pass": 8,
+            "content_epoch": 21,
+            "actuele_epoch": 22
+          },
+          {
+            "tijd": 26978,
+            "soort": "frame_verouderd",
+            "pass": 8,
+            "actuele_pass": 8,
+            "content_epoch": 21,
+            "actuele_epoch": 22
+          }
+        ]
+      },
+      {
+        "pass": 9,
+        "tijd": 27562,
+        "content_epoch": 26,
+        "layout_revision": 5,
+        "guard_checks": [
+          {
+            "guard": "cached",
+            "ok": true
+          },
+          {
+            "guard": "delta",
+            "ok": true
+          },
+          {
+            "guard": "framebasis",
+            "ok": true
+          },
+          {
+            "guard": "engine",
+            "ok": true
+          },
+          {
+            "guard": "owner",
+            "ok": true
+          },
+          {
+            "guard": "current_engine",
+            "ok": true
+          },
+          {
+            "guard": "content_epoch",
+            "ok": false
+          }
+        ],
+        "cache": "cache_terugval",
+        "frame_events": [
+          {
+            "tijd": 27850,
+            "soort": "frame_antwoord",
+            "pass": 9,
+            "actuele_pass": 9,
+            "content_epoch": 26,
+            "actuele_epoch": 28
+          },
+          {
+            "tijd": 27850,
+            "soort": "frame_verouderd",
+            "pass": 9,
+            "actuele_pass": 9,
+            "content_epoch": 26,
+            "actuele_epoch": 28
+          }
+        ]
+      },
+      {
+        "pass": 10,
+        "tijd": 28294,
+        "content_epoch": 31,
+        "layout_revision": 6,
+        "guard_checks": [
+          {
+            "guard": "cached",
+            "ok": true
+          },
+          {
+            "guard": "delta",
+            "ok": true
+          },
+          {
+            "guard": "framebasis",
+            "ok": true
+          },
+          {
+            "guard": "engine",
+            "ok": true
+          },
+          {
+            "guard": "owner",
+            "ok": true
+          },
+          {
+            "guard": "current_engine",
+            "ok": true
+          },
+          {
+            "guard": "content_epoch",
+            "ok": false
+          }
+        ],
+        "cache": "cache_terugval",
+        "frame_events": [
+          {
+            "tijd": 28625,
+            "soort": "frame_antwoord",
+            "pass": 10,
+            "actuele_pass": 10,
+            "content_epoch": 31,
+            "actuele_epoch": 33
+          },
+          {
+            "tijd": 28625,
+            "soort": "frame_verouderd",
+            "pass": 10,
+            "actuele_pass": 10,
+            "content_epoch": 31,
+            "actuele_epoch": 33
+          }
+        ]
+      },
+      {
+        "pass": 11,
+        "tijd": 29367,
+        "content_epoch": 38,
+        "layout_revision": 7,
+        "guard_checks": [
+          {
+            "guard": "cached",
+            "ok": true
+          },
+          {
+            "guard": "delta",
+            "ok": true
+          },
+          {
+            "guard": "framebasis",
+            "ok": true
+          },
+          {
+            "guard": "engine",
+            "ok": true
+          },
+          {
+            "guard": "owner",
+            "ok": true
+          },
+          {
+            "guard": "current_engine",
+            "ok": true
+          },
+          {
+            "guard": "content_epoch",
+            "ok": false
+          }
+        ],
+        "cache": "cache_terugval",
+        "frame_events": [
+          {
+            "tijd": 29616,
+            "soort": "frame_antwoord",
+            "pass": 11,
+            "actuele_pass": 11,
+            "content_epoch": 38,
+            "actuele_epoch": 40
+          },
+          {
+            "tijd": 29616,
+            "soort": "frame_verouderd",
+            "pass": 11,
+            "actuele_pass": 11,
+            "content_epoch": 38,
+            "actuele_epoch": 40
+          }
+        ]
+      },
+      {
+        "pass": 12,
+        "tijd": 30191,
+        "content_epoch": 43,
+        "layout_revision": 8,
+        "guard_checks": [
+          {
+            "guard": "cached",
+            "ok": true
+          },
+          {
+            "guard": "delta",
+            "ok": true
+          },
+          {
+            "guard": "framebasis",
+            "ok": true
+          },
+          {
+            "guard": "engine",
+            "ok": true
+          },
+          {
+            "guard": "owner",
+            "ok": true
+          },
+          {
+            "guard": "current_engine",
+            "ok": true
+          },
+          {
+            "guard": "content_epoch",
+            "ok": false
+          }
+        ],
+        "cache": "cache_terugval",
+        "frame_events": [
+          {
+            "tijd": 30361,
+            "soort": "frame_antwoord",
+            "pass": 12,
+            "actuele_pass": 12,
+            "content_epoch": 43,
+            "actuele_epoch": 44
+          },
+          {
+            "tijd": 30361,
+            "soort": "frame_verouderd",
+            "pass": 12,
+            "actuele_pass": 12,
+            "content_epoch": 43,
+            "actuele_epoch": 44
+          }
+        ]
+      },
+      {
+        "pass": 13,
+        "tijd": 30846,
+        "content_epoch": 48,
+        "layout_revision": 9,
+        "guard_checks": [
+          {
+            "guard": "cached",
+            "ok": true
+          },
+          {
+            "guard": "delta",
+            "ok": true
+          },
+          {
+            "guard": "framebasis",
+            "ok": true
+          },
+          {
+            "guard": "engine",
+            "ok": true
+          },
+          {
+            "guard": "owner",
+            "ok": true
+          },
+          {
+            "guard": "current_engine",
+            "ok": true
+          },
+          {
+            "guard": "content_epoch",
+            "ok": false
+          }
+        ],
+        "cache": "cache_terugval",
+        "frame_events": [
+          {
+            "tijd": 31031.000000000004,
+            "soort": "frame_antwoord",
+            "pass": 13,
+            "actuele_pass": 13,
+            "content_epoch": 48,
+            "actuele_epoch": 49
+          },
+          {
+            "tijd": 31031.000000000004,
+            "soort": "frame_verouderd",
+            "pass": 13,
+            "actuele_pass": 13,
+            "content_epoch": 48,
+            "actuele_epoch": 49
+          }
+        ]
+      },
+      {
+        "pass": 14,
+        "tijd": 31735,
+        "content_epoch": 52,
+        "layout_revision": 10,
+        "guard_checks": [
+          {
+            "guard": "cached",
+            "ok": true
+          },
+          {
+            "guard": "delta",
+            "ok": true
+          },
+          {
+            "guard": "framebasis",
+            "ok": true
+          },
+          {
+            "guard": "engine",
+            "ok": true
+          },
+          {
+            "guard": "owner",
+            "ok": true
+          },
+          {
+            "guard": "current_engine",
+            "ok": true
+          },
+          {
+            "guard": "content_epoch",
+            "ok": false
+          }
+        ],
+        "cache": "cache_terugval",
+        "frame_events": [
+          {
+            "tijd": 34807,
+            "soort": "frame_antwoord",
+            "pass": 14,
+            "actuele_pass": 14,
+            "content_epoch": 52,
+            "actuele_epoch": 74
+          },
+          {
+            "tijd": 34807,
+            "soort": "frame_verouderd",
+            "pass": 14,
+            "actuele_pass": 14,
+            "content_epoch": 52,
+            "actuele_epoch": 74
+          }
+        ]
+      },
+      {
+        "pass": 15,
+        "tijd": 36850,
+        "content_epoch": 80,
+        "layout_revision": 11,
+        "guard_checks": [
+          {
+            "guard": "cached",
+            "ok": true
+          },
+          {
+            "guard": "delta",
+            "ok": true
+          },
+          {
+            "guard": "framebasis",
+            "ok": true
+          },
+          {
+            "guard": "engine",
+            "ok": true
+          },
+          {
+            "guard": "owner",
+            "ok": true
+          },
+          {
+            "guard": "current_engine",
+            "ok": true
+          },
+          {
+            "guard": "content_epoch",
+            "ok": true
+          },
+          {
+            "guard": "layout_extras",
+            "ok": true
+          }
+        ],
+        "cache": "cache_gebruikt",
+        "frame_events": [
+          {
+            "tijd": 36878,
+            "soort": "frame_antwoord",
+            "pass": 15,
+            "actuele_pass": 15,
+            "content_epoch": 80,
+            "actuele_epoch": 80
+          },
+          {
+            "tijd": 36879,
+            "soort": "frame_publicatie",
+            "pass": 15,
+            "content_epoch": 80,
+            "paginas": 65
+          }
+        ]
+      }
+    ],
+    "worker_aanvragen": {
+      "applyUpdate": 77,
+      "fontRequirements": 65,
+      "sync": 10,
+      "buildFrame": 9,
+      "save": 1,
+      "zonder_type": 1,
+      "buildPages": 1
+    },
+    "cache_op_content_epoch_afgewezen": 9,
+    "frame_antwoord_op_content_epoch_afgewezen": 9,
+    "laatste_frame_gepubliceerd": 1,
+    "layout_extras_bij_negen_tussenframes": "Niet geëvalueerd door bestaande kortsluiting; niet als geslaagd beschouwd.",
+    "grens": "Deze route bovenop private uitstelvariant; normale productroute niet zo gewijzigd. Zes statische epochmutatiepunten gevonden; exacte dynamische bumpoorzaak per event nog niet gemeten."
+  },
+  "proef": {
+    "geslaagd": true,
+    "schema": 2,
+    "autocorrectie": false,
+    "kern_runtime": {
+      "url": "tauri://localhost/assets/docx_edit_bg-CeLmWuKk.wasm",
+      "bytes": 24666017,
+      "sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01"
+    },
+    "lange_invoer": {
+      "tekens": 1110,
+      "interval_ms": 2,
+      "laatste_keyup_ms": 35352.00000000001,
+      "begin_tot_bron_ms": 12149.000000000007,
+      "laatste_keyup_tot_bron_ms": 250,
+      "laatste_keyup_tot_frame_ms": 1830.9999999999927,
+      "begin_tot_frame_ms": 13730,
+      "paginas": 65,
+      "laatste_frame_tekst": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+      "wall_begin_tot_frame_ms": 13898,
+      "wall_verzonden_tot_frame_ms": 11581,
+      "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+    },
+    "stappen": [
+      "Lange fysieke tekstinvoer zonder antwoordvertraging, renderframe en bronexacte Undo/Redo-groepen",
+      "Fysiek typen, Shift-selectie, vervangen en Save vóór tekstantwoord; DOCX onafhankelijk exact teruggelezen",
+      "Niet opslaan zonder tekstantwoord; nieuw document en laat antwoord behouden bron en invoer"
+    ],
+    "fouten": {
+      "gui": [],
+      "engine": [],
+      "console": []
+    },
+    "SDK_events": {
+      "pass_start": 65,
+      "font_antwoord": 65,
+      "pass_uitgesteld": 19,
+      "layout_antwoord": 10,
+      "layout_versieguard": 10,
+      "layout_publicatie": 10,
+      "render_effect": 10,
+      "render_start": 10,
+      "cache_guard": 71,
+      "cache_terugval": 9,
+      "frame_antwoord": 10,
+      "frame_verouderd": 9,
+      "font_bron_verouderd": 7,
+      "cache_gebruikt": 1,
+      "frame_publicatie": 1
+    },
+    "frame_observatie": {
+      "samples": 92,
+      "pending": 78,
+      "wisselingen": [
+        {
+          "tijd": 23460,
+          "pending": false,
+          "render_status": "ready",
+          "frame_chars": 8616
+        },
+        {
+          "tijd": 37286,
+          "pending": false,
+          "render_status": "ready",
+          "frame_chars": 6902
+        }
+      ],
+      "overgeslagen": 0
+    },
+    "timer_observatie": {
+      "samples": 277,
+      "max_interval_ms": 404,
+      "intervallen_boven_50ms": 90,
+      "langste_tien": [
+        {
+          "begin": 36883,
+          "eind": 37287,
+          "interval": 404
+        },
+        {
+          "begin": 30920,
+          "eind": 31238,
+          "interval": 318
+        },
+        {
+          "begin": 29792,
+          "eind": 30036,
+          "interval": 244
+        },
+        {
+          "begin": 24976,
+          "eind": 25208.000000000004,
+          "interval": 232.00000000000364
+        },
+        {
+          "begin": 35475,
+          "eind": 35667,
+          "interval": 192
+        },
+        {
+          "begin": 25999,
+          "eind": 26186,
+          "interval": 187
+        },
+        {
+          "begin": 25618.000000000004,
+          "eind": 25781,
+          "interval": 162.99999999999636
+        },
+        {
+          "begin": 28476,
+          "eind": 28630,
+          "interval": 154
+        },
+        {
+          "begin": 24608,
+          "eind": 24755,
+          "interval": 147
+        },
+        {
+          "begin": 26777,
+          "eind": 26923,
+          "interval": 146
+        }
+      ]
+    },
+    "overgeslagen": 0
+  },
+  "visueel": {
+    "bekeken": "native-probe-een/snel-getypt-bewaard.png",
+    "waarneming": "Bewaarde eindinvoer en selectievervanging leesbaar, bestaande tekstblokken/tabelrijen zichtbaar, status Ready.",
+    "grens": "Geen tussenbeeld, fysieke paint/FPS, pixelvergelijking of volledige65paginas."
+  },
+  "niet_gecontroleerd": [
+    "Productpromotie of schone native ABBA",
+    "Autocorrectie aan, IME, andere fixtures en lange levensduur",
+    "Windows/macOS/andere edities/schema3/installers/hosted/CI",
+    "Volledige producttestsuite/TypeScript/frontendherbouw/volledige Rustworkspace",
+    "Dynamische reden van iedere contentEpoch-verhoging; zes bronplaatsen alleen statisch vastgelegd.",
+    "layoutExtras bij negen afgewezen tussenframes: door oorspronkelijke kortsluiting niet geëvalueerd."
+  ],
+  "volgende_stap": "Onderscheid de zes bestaande epochmutatieredenen op dezelfde route en toets de bestaande bronversietags/query-ready-validatie voor een expliciet voorlopig frame. Geen contentEpoch-gelijkheid verwijderen en een oud frame niet als actuele geometrie aanbieden. Eerst bron/env/documentbinding, late antwoorden/vervanging en documentbehoud borgen, dan tussenfeedback en schone korte/rijke ABBA.",
+  "behoud": {
+    "desktopreferenties_exact": 82,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 82,
+    "totaal_na_toevoegen": 83,
+    "nieuwe_binary": "render-grens-native/open-office-studio-rendergrens-probe",
+    "nieuwe_binary_sha256": "71bf986123542f25b7cfb5934442bf64aa2d9a7a66fca846da602253c80f2248"
+  },
+  "archief": {
+    "bestand": "2026-11-30-writer-render-epochgrens.tar.gz",
+    "sha256": "d7672c592530974502cf6a20342edf002713909b0eda58c2dafe7e57afa17dfa",
+    "bestanden": 31,
+    "uitgesloten": "Eigen target/dist/binary blijven lokaal; hashes, patches, tests en rapport opgenomen."
+  }
+}
