@@ -12,10 +12,12 @@ import time
 from pathlib import Path, PureWindowsPath
 
 from export_contract import definition, exports, require, validate_archive, validate_table
+from descriptor_debug_proposal import validate_disclosure
 
 HERE = Path(__file__).resolve().parent
 FILES = ('windows_import.py','run-lib.ps1','export_contract.py','revenge-export-contract.json',
-         'windows_config.h','windows-build-proposal.json','README.md','named-def-strategy.md')
+         'windows_config.h','windows-build-proposal.json','README.md','named-def-strategy.md',
+         'descriptor_debug_proposal.py','descriptor-debug.disabled.json','descriptor-hook-review.md')
 DLL_SHA = '1dde32bfcba3223295a71e337b86d649dfd2fb30e7a917cbb400e8314e973b83'
 LIB_SHA = 'fde148a275981855689c45f932dda56b10dc9289a0290826a0fb93478da34929'
 LINK_SHA = 'a364af801a8539e4324d9489313dbf001d959128451fc99a27b24676bbac058f'
@@ -59,6 +61,7 @@ def main():
     require(request['toolDeadlineEpoch'] == start+120 and request['finalDeadlineEpoch'] == start+300, 'Absolute budget')
     require(re.fullmatch('[0-9a-f]{40}',request['frozenSourceCommit']), 'Frozen source')
     require(set(request['sourceSha256']) == set(FILES), 'Complete source bindings')
+    validate_disclosure(request.get('descriptorMetadata'))
     repo = Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],text=True).strip()).resolve()
     for name in FILES:
         path = HERE/name; expected = request['sourceSha256'][name]
@@ -78,7 +81,8 @@ def main():
     args = [str(lib),'/NOLOGO','/MACHINE:X64','/DEF:'+str(out/'revenge.def'),'/OUT:'+str(out/'revenge.lib')]
     report = {'designation':'DERIVED IMPORT ARCHIVE ONLY; ORIGINAL REVENGE DLL UNCHANGED',
               'argv':args,'sourceDllSha256':DLL_SHA,'libToolSha256':LIB_SHA,'linkToolSha256':LINK_SHA,
-              'originalProducerImportlibrary':False,'originalCompilerFlagsClaimed':False}
+              'originalProducerImportlibrary':False,'originalCompilerFlagsClaimed':False,
+              'descriptorMetadataDisclosure':request['descriptorMetadata']}
     try:
         environment = tool_environment(os.environ,lib.parent)
         pwsh = shutil.which('pwsh')
@@ -90,7 +94,8 @@ def main():
         (out/'wrapper.stdout').write_bytes(result.stdout); (out/'wrapper.stderr').write_bytes(result.stderr)
         require(result.returncode == 0,'LIB failed; no retry')
         require({p.name for p in out.iterdir()} == {'request.json','revenge.def','revenge.lib','revenge.exp','lib.stdout','lib.stderr','wrapper.stdout','wrapper.stderr'},'Unexpected output')
-        report['archiveContract'] = validate_archive((out/'revenge.lib').read_bytes(),table)
+        report['archiveContract'] = validate_archive((out/'revenge.lib').read_bytes(),table,
+                                                    descriptor_metadata=request['descriptorMetadata'])
         report['importlibrarySha256'] = sha(out/'revenge.lib')
         report['status'] = 'DERIVED_ARCHIVE_STATIC_CONTRACT_ONLY_NOT_ABI_OR_LINK_ACCEPTANCE'
     except Exception as error:

@@ -1,5 +1,7 @@
 # #381 — named-only DEF en afzonderlijk descriptor-metadatavoorstel
 
+Historische voorbereiding op4ec12a04. De daarna door integratie toegestane opt-in-hookvoorbereiding staat apart in [descriptor-hook-review.md](descriptor-hook-review.md); onderstaande beschrijving en het receipt named-def-preparation-checks.json leggen de eerdere, nog niet gekoppelde toestand vast.
+
 Status: uitsluitend nieuwe source/testvoorbereiding na rootreview van de echte FAIL34403681. Geen nieuwe DEF op schijf, geen LIB/consumer/compiler/host/CI/cachetransfer. Beide stockrequests blijven disabled/null. Oude FAILs, oorspronkelijke LIB/EXP/DEF/reportbytes en checks287 blijven ongewijzigd.
 
 ## Named-only recipe

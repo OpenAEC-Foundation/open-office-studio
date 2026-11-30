@@ -98,8 +98,18 @@ def validate_import_records(records, table):
         require(0 <= record['hint'] <= 65535, 'Import hint bounds')
 
 
-def validate_archive(data, table):
+def validate_archive(data, table, *, descriptor_metadata=None):
     require(data.startswith(b'!<arch>\n'), 'COFF archive signature')
+    metadata_report = None
+    if descriptor_metadata is not None:
+        # An explicit frozen request opts into exactly one pinned tool profile.
+        # Check all three complete descriptor objects before admitting .debug$S;
+        # the ordinary import/name/data/index checks below remain mandatory.
+        from descriptor_debug_proposal import validate_disclosure, describe_descriptors, check_proposed_envelope
+        validate_disclosure(descriptor_metadata)
+        require(table['sha256'] == descriptor_metadata['originalDllSha256']
+                and len(table['exports']) == 190, 'Metadata profile original PE/count')
+        metadata_report = check_proposed_envelope(describe_descriptors(data))
     pos, records, indices, member_offsets, member_symbols = 8, [], [], set(), {}
     scaffold = {'__IMPORT_DESCRIPTOR_revenge', '__NULL_IMPORT_DESCRIPTOR', '\x7frevenge_NULL_THUNK_DATA'}
     descriptor_symbols = set()
@@ -133,7 +143,8 @@ def validate_archive(data, table):
                 for n in range(count):
                     section = body[20+n*40:60+n*40]
                     label = section[:8].rstrip(b'\0').decode('ascii')
-                    require(label in {'.idata$2','.idata$3','.idata$4','.idata$5','.idata$6','.idata$7'}, 'Unexpected implementation section')
+                    require(label in {'.idata$2','.idata$3','.idata$4','.idata$5','.idata$6','.idata$7'}
+                            or (metadata_report is not None and label == '.debug$S'), 'Unexpected implementation section')
                     require(not struct.unpack_from('<I', section,36)[0] & 0x20, 'Code in descriptor object')
                 strings = body[ptr+symbols*18:]
                 require(struct.unpack_from('<I', strings)[0] <= len(strings), 'COFF string table')
@@ -178,4 +189,7 @@ def validate_archive(data, table):
     allowed = expected | {'__imp_'+x for x in expected} | scaffold
     require(len(names2) == count2 and set(names1) == set(names2), 'Linker index name disagreement')
     require(required <= set(names1) <= allowed, 'Missing/unknown library symbol')
-    return {'imports':len(records),'machine':'x64','namedImportsOnly':True,'implementationRebuilt':False}
+    result = {'imports':len(records),'machine':'x64','namedImportsOnly':True,'implementationRebuilt':False}
+    if metadata_report is not None:
+        result['descriptorMetadata'] = metadata_report
+    return result

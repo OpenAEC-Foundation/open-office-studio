@@ -1,19 +1,31 @@
-"""OFFLINE PROPOSAL ONLY. Not imported by the active archive validator/recipe.
-
-Checks the narrowly observed MS-LIB descriptor metadata envelope. This does not
-accept a library, its imports, its ABI, or its implementation for any consumer.
-"""
+"""Reviewable, opt-in metadata hook; no tool invocation or ABI acceptance."""
 import hashlib
 import struct
 
 from export_contract import require
 
 DEBUG_SHA = 'af556089b2cfc586e1d2befcee0f8d215feaf9b549b4680dc54ffb013f62df91'
+DISCLOSURE = {
+    'profile': 'issue381-msvc1444-three-descriptor-debug-v1',
+    'originalDllSha256': '1dde32bfcba3223295a71e337b86d649dfd2fb30e7a917cbb400e8314e973b83',
+    'libToolSha256': 'fde148a275981855689c45f932dda56b10dc9289a0290826a0fb93478da34929',
+    'linkToolSha256': 'a364af801a8539e4324d9489313dbf001d959128451fc99a27b24676bbac058f',
+    'sourceWitnessLibrarySha256': 'cb5e37d7e95b696a3fd65e2873071425d036b0c29a430fd47ceaefe9a1530f7c',
+    'debugBytesEach': 65,
+    'debugFlags': '0x42100040',
+    'debugSha256': DEBUG_SHA,
+}
 ROLES = {
     '__IMPORT_DESCRIPTOR_revenge': {'.debug$S','.idata$2','.idata$6'},
     '__NULL_IMPORT_DESCRIPTOR': {'.debug$S','.idata$3'},
     '\x7frevenge_NULL_THUNK_DATA': {'.debug$S','.idata$5','.idata$4'},
 }
+
+
+def validate_disclosure(disclosure):
+    require(type(disclosure) is dict and disclosure == DISCLOSURE
+            and all(type(disclosure[key]) is type(value) for key, value in DISCLOSURE.items()),
+            'Exact frozen descriptor metadata disclosure and pinned LIB/link required')
 
 
 def describe_descriptors(data):
@@ -90,5 +102,5 @@ def check_proposed_envelope(descriptors):
             if section is not debug and section['bytes']:
                 require(section['rawEnd']<=debug['rawStart'] or section['rawStart']>=debug['rawEnd'],'Debug/data raw overlap')
     require(seen==set(ROLES),'All three exact roles')
-    return {'status':'PROPOSED_METADATA_ENVELOPE_ONLY_NOT_LIBRARY_ADMISSION',
-            'descriptorCount':3,'debugBytesEach':65,'activeValidatorChanged':False}
+    return {'status':'BOUNDED_DESCRIPTOR_METADATA_ONLY_NOT_LIBRARY_ADMISSION',
+            'descriptorCount':3,'debugBytesEach':65}

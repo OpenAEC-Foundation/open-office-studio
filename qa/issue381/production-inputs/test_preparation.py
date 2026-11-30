@@ -164,8 +164,7 @@ class DebugProposal(unittest.TestCase):
 
     def test_actual_metadata_proposal_does_not_admit_old_library(self):
         result=debug_proposal.check_proposed_envelope(self.descriptors)
-        self.assertFalse(result['activeValidatorChanged'])
-        self.assertEqual(result['status'],'PROPOSED_METADATA_ENVELOPE_ONLY_NOT_LIBRARY_ADMISSION')
+        self.assertEqual(result['status'],'BOUNDED_DESCRIPTOR_METADATA_ONLY_NOT_LIBRARY_ADMISSION')
         expected=json.loads((HERE/'revenge-export-contract.json').read_bytes())
         with self.assertRaisesRegex(ValueError,'Unexpected implementation section'):
             contract.validate_archive(self.library,expected)
