@@ -1,0 +1,46 @@
+{
+  "method": "Serial inspection of all seven original PNGs through view_image; no crop/edit/GUI rerun.",
+  "images": [
+    {
+      "file": "office-original.png",
+      "sha256": "8015551c9ccce860cc4b0582a6e52aaa3b5ef6f2cbd681bbbbf790509f3bbae9",
+      "viewedOriginal": true
+    },
+    {
+      "file": "office-preflight-reopened.png",
+      "sha256": "b46032ac3b62364a494bf13fb20ca6b2ad77eed9796e9e4b857e9253a7a23331",
+      "viewedOriginal": true
+    },
+    {
+      "file": "office-edited-reopened.png",
+      "sha256": "e39c358048ec902c5dfa786c7ccbad22e597c7bbb2daee92f4082a7155c64b76",
+      "viewedOriginal": true
+    },
+    {
+      "file": "canvas-source-major.png",
+      "sha256": "dde8bfd6c8a91dddcba3d19795c80a0999c7bdd2d9ad37279318a367030f0684",
+      "viewedOriginal": true
+    },
+    {
+      "file": "canvas-minor-flip.png",
+      "sha256": "1c5166844c5611869e251e95ba2275816971dc01ec5f41f842277cee947e8c4f",
+      "viewedOriginal": true
+    },
+    {
+      "file": "canvas-major-rotated.png",
+      "sha256": "5caf206567ee8f54e7d9f445754d04698c65d694dbbd3cf52e071bc17bfbf24a",
+      "viewedOriginal": true
+    },
+    {
+      "file": "canvas-full-turn.png",
+      "sha256": "f929b1300e12512782475bfc52a63a761394855fa26f477c6f6e108b938718dd",
+      "viewedOriginal": true
+    }
+  ],
+  "observations": [
+    "Office original/preflight/edit-reopened each show a filled chord with a straight closing edge; no unknown-shape placeholder.",
+    "Edited-reopened image visibly contains the H1 marker prefix and I1 value42; full marker/formula is checked independently in XML.",
+    "All four isolated canvas images visually match major/minor/rotation/flip/full-turn scopes, and decoded pixels are independently checked in audit.json.",
+    "Existing controls and substituted-font notices remain visible; no all-object fidelity claim."
+  ]
+}

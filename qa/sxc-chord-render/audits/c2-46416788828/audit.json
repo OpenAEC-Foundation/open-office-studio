@@ -1,0 +1,176 @@
+{
+  "status": "PASS_SCOPED_380_OPTIMIZED_UI_XML_AND_PRINT_COMPONENT_ONLY",
+  "jointRunStatus": "FAIL_COUNTER27_CONSUMER",
+  "run": "46416788828",
+  "attempt": 1,
+  "job": 141841428600,
+  "artifactExpiresAt": "2027-02-28T12:15:03Z",
+  "source": "fe4796f778524115e3769fcb88059b0588684d52",
+  "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+  "producer": {
+    "source": "89e605584eb9016c8bab2c43f4d99854affb9273",
+    "tree": "d69c36016f141f2250b467d7958ecfff16e22711"
+  },
+  "execution": {
+    "runId": "46416788828",
+    "attempt": "1",
+    "workflowHead": "0902f08758357f532cf4f7aa164b2f167e84cfca",
+    "workflowRef": "OpenAEC-Foundation/open-office-studio/.github/workflows/office-tab-focus.yml@refs/heads/codex/joint-c2-browser-admin-20261130",
+    "jobName": "joint"
+  },
+  "originalProof": {
+    "artifact": 15378135705,
+    "bytes": 1254310,
+    "sha256": "33831fe25bd4ca0638eef8cea41bb1572aa436f4673b0843c8df531ef78afa8f",
+    "allMembersVerified": 333
+  },
+  "requestSha256": "5211c4505445f72ba36d1e0408cb610a0d6c7d531c896a159e2ccb3d10a7fc94",
+  "originalReportSha256": "7260a221f056174a9f49d556ef6911ec46e055e428d6234b4120734339441624",
+  "xml": {
+    "status": "passed-independent-optimized-office-xml-and-separate-print-audit",
+    "source": "fe4796f778524115e3769fcb88059b0588684d52",
+    "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+    "saved": [
+      {
+        "file": "office-preflight.xlsx",
+        "sha256": "b5623f9744debd32bc99bf4eb6f7f6decc874239dac037186124d5631abdbf33",
+        "objectsUnchanged": true
+      },
+      {
+        "file": "office-edited.xlsx",
+        "sha256": "e01e5a93cd75677d2b5e78e3d8c18727ff40348bb5c450bea02ad9f2eaf63e84",
+        "objectsUnchanged": true
+      },
+      {
+        "file": "office-reopened.xlsx",
+        "sha256": "752ea907bd9e3ba6457a9d11d65e8426ac8fefa1b1fda2f4582eceaba369a1b5",
+        "objectsUnchanged": true
+      }
+    ],
+    "scope": "Optimized /office/ modern XLSX plus separate source-bundled print component only; no native, SXC browser import, complete PDF or all-object appearance claim"
+  },
+  "pixels": [
+    {
+      "case": "source-major",
+      "checked": 39128,
+      "inside": 3191,
+      "mismatches": 0
+    },
+    {
+      "case": "minor-flip",
+      "checked": 39137,
+      "inside": 245,
+      "mismatches": 0
+    },
+    {
+      "case": "major-rotated",
+      "checked": 39089,
+      "inside": 2342,
+      "mismatches": 0
+    },
+    {
+      "case": "full-turn",
+      "checked": 39526,
+      "inside": 3687,
+      "mismatches": 0
+    }
+  ],
+  "preservation": [
+    {
+      "file": "office-preflight.xlsx",
+      "packageParts": 21,
+      "identicalParts": 20,
+      "stylesUnchanged": true,
+      "changedParts": [
+        "xl/workbook.xml"
+      ]
+    },
+    {
+      "file": "office-edited.xlsx",
+      "packageParts": 21,
+      "identicalParts": 16,
+      "stylesUnchanged": true,
+      "changedParts": [
+        "[Content_Types].xml",
+        "_rels/.rels",
+        "xl/_rels/workbook.xml.rels",
+        "xl/workbook.xml",
+        "xl/worksheets/sheet1.xml"
+      ]
+    },
+    {
+      "file": "office-reopened.xlsx",
+      "packageParts": 21,
+      "identicalParts": 16,
+      "stylesUnchanged": true,
+      "changedParts": [
+        "[Content_Types].xml",
+        "_rels/.rels",
+        "xl/_rels/workbook.xml.rels",
+        "xl/workbook.xml",
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "geometryFromRecordedDOM": [
+    {
+      "stage": "originalGeometry",
+      "rayEndpointsMatch": true,
+      "majorArc": true,
+      "closed": true
+    },
+    {
+      "stage": "reopenedGeometry",
+      "rayEndpointsMatch": true,
+      "majorArc": true,
+      "closed": true
+    }
+  ],
+  "stages": [
+    {
+      "stage": "frontend",
+      "status": "passed",
+      "exitCode": 0,
+      "ownedTreeClosed": true,
+      "startedAtMs": 1796040960395,
+      "endedAtMs": 1796040993334
+    },
+    {
+      "stage": "print-build",
+      "status": "passed",
+      "exitCode": 0,
+      "ownedTreeClosed": true,
+      "startedAtMs": 1796040993334,
+      "endedAtMs": 1796040995959
+    },
+    {
+      "stage": "browser-print",
+      "status": "passed",
+      "exitCode": 0,
+      "ownedTreeClosed": true,
+      "startedAtMs": 1796040995959,
+      "endedAtMs": 1796041010272
+    }
+  ],
+  "receipts": {
+    "applicationFiles": 792,
+    "printFiles": 11,
+    "staticResponsesMatched": 183,
+    "externalAttempts": 0,
+    "localFullOutputAvailable": false,
+    "fullOutputRehash": "Runtime verified before/after; audit checks canonical receipts and recorded static-response hashes only. No full output artifact downloaded."
+  },
+  "cleanup": {
+    "ownContextClosed": true,
+    "ownBrowserClosed": true,
+    "ownStaticServersClosed": true,
+    "noLocalGuiOrRecording": true
+  },
+  "limits": [
+    "Joint job failed; #27 is separate and no overall PASS is claimed.",
+    "Modern converted XLSX fixture; no new SXC import/conversion test.",
+    "Separate exact-production-source canvas component; no native app print dialog, complete PDF or standalone acceptance.",
+    "Native Windows/Linux/macOS checks remain with their platform owners.",
+    "UI preflight/UndoRedo/noTauri evidence is from the pinned runner and original images, not a new local GUI test."
+  ]
+}
