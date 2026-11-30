@@ -12,7 +12,7 @@ import {chromium} from 'playwright';
 import {unzipSync,strFromU8} from 'fflate';
 import {DOMParser} from '@xmldom/xmldom';
 import {testSaveAsInvestigation} from './windows-saveas-case-20261130.mjs';
-import {assertFreshProcess} from './windows-saveas-budget-20261130.mjs';
+import {assertFreshProcess,createInteractionBudget} from './windows-saveas-budget-20261130.mjs';
 assert.equal(process.platform,'win32');
 assert.equal(process.env.GITHUB_ACTIONS,'true');
 assert.equal(process.env.RUNNER_ENVIRONMENT,'github-hosted');
@@ -248,12 +248,20 @@ try {
 } catch(error) {
   report.status='failed';report.error=String(error.stack||error);process.exitCode=1;
   if(report.saveAsCase?.status==='running'){report.saveAsCase.status='inconclusive-driver-or-observation';report.saveAsCase.cause=report.error;}
+  cleanupDeadline=Date.now()+60000;report.cleanup.startedAt=Date.now();
   if(page){
-    report.failureState=await page.evaluate(()=>({title:document.title,active:document.activeElement?.outerHTML.slice(0,700),dialogs:[...document.querySelectorAll('[role="dialog"]')].map(e=>e.textContent.slice(0,2000))})).catch(()=>null);
-    await page.screenshot({path:join(out,'failure.png')}).catch(()=>{});
+    const observer=createInteractionBudget(cleanupTimeout(5000),{onExpire:()=>{try{void browser?.close().catch(()=>{});}catch{}}});
+    try {
+      await observer.run(async()=>{
+        report.failureState=await page.evaluate(()=>({title:document.title,active:document.activeElement?.outerHTML.slice(0,700),dialogs:[...document.querySelectorAll('[role="dialog"]')].map(e=>e.textContent.slice(0,2000))})).catch(()=>null);
+        observer.check();
+        await page.screenshot({path:join(out,'failure.png'),timeout:observer.timeout(2000)}).catch(()=>{});
+      });
+    }catch(e){report.cleanup.failureObservationError=String(e);}
+    finally{observer.dispose();}
   }
 } finally {
-  cleanupDeadline=Date.now()+60000;report.cleanup.startedAt=Date.now();
+  cleanupDeadline??=Date.now()+60000;report.cleanup.startedAt??=Date.now();
   await Promise.race([Promise.allSettled(receiptTasks),delay(2000)]);
   await Promise.race([browser?.close().catch(()=>{}),delay(2000)]);
   for(const {process:proc,record} of processes){
