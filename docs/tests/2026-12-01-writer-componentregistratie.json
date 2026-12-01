@@ -1,0 +1,273 @@
+{
+  "datum": "2026-12-01",
+  "integratie_head": "1dd425f7b3d3af8eab76d8cfa4ac570cf8164c06",
+  "status": "Private componentregistratie en oorspronkelijke paginapaintreceipts gericht native DPR2/120% bewezen. Geen productfix of appadmissie.",
+  "basis": "Normale Linux/schema2, e53dc-kern en eerdere niet overgenomen uitstel-/rendererdiagnose; geen journaalfeature.",
+  "native_build": {
+    "code": 0,
+    "seconden": 118.18860428105108,
+    "opdracht": [
+      "cargo",
+      "build",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "--release",
+      "--locked",
+      "--offline",
+      "--features",
+      "tauri/custom-protocol"
+    ],
+    "programma_sha256": "452c1000217d1735ccd467fb2555ff2473302f3c2db608451c8f827bc866bd82",
+    "journaalfeature": false,
+    "alleen_prive_kandidaat": true
+  },
+  "invoer": {
+    "index-DLbw-lZd.js": {
+      "sha256": "749e22f69712be90a9ae8a2d9764eb205a461b5e68251fbef90e8fb455703873",
+      "bytes": 2980406
+    },
+    "editors-DpMZ9kU_.js": {
+      "sha256": "dbee42f0edc864704ac9b366ce21f42b00959914349a03d45a280a85c784d22a",
+      "bytes": 1713868
+    },
+    "chunk-Q7OC7M5Q-hSWNb2B7.js": {
+      "sha256": "6eb91167d02ff12332fecbc2dcd01fa6fff419dc10d618dbc480e4d7b80542cf",
+      "bytes": 703022
+    }
+  },
+  "bundel": {
+    "bestanden": 529,
+    "gewijzigd": [
+      "assets/editors-DpMZ9kU_.js",
+      "assets/index-DLbw-lZd.js"
+    ],
+    "overige_bytegelijk": 527,
+    "patches_omkeerbaar": 7,
+    "worker_bytegelijk": true,
+    "MutationObserver_in_helper": false
+  },
+  "modellen": {
+    "geslaagd": true,
+    "gevallen": 28,
+    "checks": [
+      "begrensde echte pixelkopie en paginahash",
+      "nieuwe paint verandert opgeslagen pixels niet",
+      "geen tweede opname zonder vrijgeven",
+      "ontbrekende afgeronde paint wordt afgewezen",
+      "resize A B A laat paint niet herleven",
+      "gelijke breedtetoekenning invalideert ook",
+      "ander bronbewijs wordt afgewezen",
+      "andere owner wordt afgewezen",
+      "losgekoppelde host wordt afgewezen",
+      "componentregistratie A null A wordt niet herleefd",
+      "bovengrens vóór pixeluitlezing",
+      "stop herstelt alle eigen wrappers idempotent",
+      "paint tijdens asynchroon hashen keurt opname af",
+      "herhaalde publicatie van hetzelfde frame behoudt oorspronkelijk paintbewijs",
+      "registratie in tweede component maakt oud paintbewijs ongeldig",
+      "attribuut A B A wordt zonder observer synchroon afgewezen",
+      "te grote JSON wordt vóór uitlezen en serialiseren afgewezen",
+      "getter wordt niet uitgevoerd tijdens JSON-voorcontrole",
+      "optioneel undefined-veld behoudt dezelfde canonieke paginahash",
+      "oude componentcleanup vernietigt nieuwe registratie niet",
+      "diepe pagina wordt vóór serialisatie afgewezen",
+      "component ABA tijdens hashen keurt opname af",
+      "nieuw onbeschadigd viewerframe herstempelt pixelreceipt niet",
+      "andere documentbron bij nieuw viewerframe blijft afgewezen",
+      "hostsluiting tijdens hashen keurt opname af",
+      "grote maar passende ASCII-pagina blijft binnen2MiB toegestaan",
+      "geëscapete controleletters tellen zes JSON-bytes vóór uitlezing",
+      "te lange array wordt vóór serialisatie afgewezen"
+    ],
+    "grens": "Model met echte SHA en dezelfde helper; native paint-/bronbinding afzonderlijk toetsen."
+  },
+  "native_analyse": {
+    "geslaagd": true,
+    "programma_sha256": "452c1000217d1735ccd467fb2555ff2473302f3c2db608451c8f827bc866bd82",
+    "snapshot": {
+      "bytes": 11832360,
+      "source": {
+        "stateSha": "e028f5f5290c7b9ad58713f6f7e0f7cd1f28e3a17589f4f92ace91c7a0579bbd",
+        "vectorSha": "52de86a323dad492ad2f8a98e80826aaaf502191b484153c5ccd91843b2bbdd5",
+        "version": "910a3be4c8db9b12-77"
+      },
+      "viewFrameEpoch": "34",
+      "lease": 31,
+      "certified": false,
+      "pages": [
+        {
+          "canvas": 148,
+          "page": 63,
+          "paintFrameEpoch": "32",
+          "producerReplyId": 168,
+          "x": 0,
+          "y": 1786,
+          "width": 1959,
+          "height": 749,
+          "pageSha": "2d7ccbcda45c3e8425928e94af3ec2e2c83ec44db45e9fea4e6689abb86c5754",
+          "pixelSha": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13"
+        },
+        {
+          "canvas": 149,
+          "page": 64,
+          "paintFrameEpoch": "32",
+          "producerReplyId": 168,
+          "x": 0,
+          "y": 0,
+          "width": 1959,
+          "height": 761,
+          "pageSha": "2ec4f5d402392b15186be8de6a7f3f088a2786e651b15798a107b4f1f0e5ff26",
+          "pixelSha": "99c44862a5f4177e01e381986da6bf0151cc50696197721dc11eb1db7d517e82"
+        }
+      ]
+    },
+    "producer_reply_ids": [
+      168,
+      168
+    ],
+    "view_frame_epoch": "34",
+    "paint_frame_epochs": [
+      "32",
+      "32"
+    ],
+    "oude_pixelbytes_ongewijzigd": [
+      {
+        "page": 63,
+        "pixelSha": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13",
+        "unchanged": true,
+        "currentPaintSame": true
+      },
+      {
+        "page": 64,
+        "pixelSha": "99c44862a5f4177e01e381986da6bf0151cc50696197721dc11eb1db7d517e82",
+        "unchanged": true,
+        "currentPaintSame": false
+      }
+    ],
+    "actuele_pixels_na_delete": [
+      {
+        "page": 63,
+        "beschikbaar": true,
+        "pixelSha": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13"
+      },
+      {
+        "page": 64,
+        "beschikbaar": true,
+        "pixelSha": "b77a1165d63a16396690bb4a7e2e5ae46d80ae51d426857becd3aa66ffcadb6a"
+      }
+    ],
+    "gewijzigde_actuele_paginas": [
+      64
+    ],
+    "png_roundtrip_rgba_exact": [
+      {
+        "bestand": "pixels-pagina-63.png",
+        "bytes": 122942,
+        "sha256": "4a8b8a3ed8454ec011c3bf160a78887ffb90889863bc03833d4ce7bb97a6e68f",
+        "rgba_sha256": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13",
+        "grootte": [
+          1959,
+          749
+        ]
+      },
+      {
+        "bestand": "pixels-pagina-64.png",
+        "bytes": 347980,
+        "sha256": "801c822773559b50e26d766d70f253125e7609142de810ff7dcfa8e2455b5e0d",
+        "rgba_sha256": "99c44862a5f4177e01e381986da6bf0151cc50696197721dc11eb1db7d517e82",
+        "grootte": [
+          1959,
+          761
+        ]
+      }
+    ],
+    "pixelrecords": 1039,
+    "soorten": {
+      "frame": 44,
+      "component-register": 281,
+      "clear": 15,
+      "page": 172,
+      "complete": 63,
+      "invalidate": 463,
+      "capture": 1
+    },
+    "drops": 0,
+    "wrappers_exact_hersteld": true,
+    "styles_settings_exact": {
+      "word/styles.xml": true,
+      "word/settings.xml": true
+    },
+    "tabellen_exact": 128,
+    "meting": {
+      "tekens": 1110,
+      "interval_ms": 2,
+      "laatste_keyup_ms": 74324,
+      "begin_tot_bron_ms": 16616.999999999993,
+      "laatste_keyup_tot_bron_ms": 352,
+      "laatste_keyup_tot_frame_ms": 2306,
+      "begin_tot_frame_ms": 18570.999999999993,
+      "paginas": 65,
+      "laatste_frame_tekst": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+      "wall_begin_tot_frame_ms": 18600,
+      "wall_verzonden_tot_frame_ms": 16732,
+      "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+    },
+    "fouten": {
+      "gui": [],
+      "engine": [],
+      "console": []
+    },
+    "grens": "Historische paginarasterkopie na volledige echte zoomherpaint bij native DPR2/120% met echte componentregistratie zonder MutationObserver, vóór delete. Geen apppublicatie, tussenfeedback, actuele selectie-/queryautoriteit of volledige pixel-/font/image/paletcertificering."
+  },
+  "behoud": {
+    "desktopreferenties_exact": 98,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 101,
+    "nieuwe_eigen_desktopreferenties": 3
+  },
+  "registratie": "Werkelijke CanvasPagesView-registerCanvas callback, native registry.get(key)===canvas en verse token. Per-component spiegelmetadata volgt SDK DOM-lifetime; 32 betreft uitsluitend zwakke paintcacheverwijzingen. Geen MutationObserver. Synchrone width/height-attribuutwijzigingen invalideren paint.",
+  "begrenzing": {
+    "pixelbytes": 33554432,
+    "clips": 8,
+    "opnamen": 1,
+    "paginajson_bytes_voor_serialisatie": 2097152,
+    "json_nodes": 262144,
+    "json_dieptelimiet": 32,
+    "json_keys_of_arrayitems": 65536,
+    "producerreceipts": 64,
+    "logrecords": 2048,
+    "grens": "Geen totale heap-/GC-grens; Object.keys en registratiemetadata niet volledig begrensd."
+  },
+  "voorpogingen": [
+    {
+      "programma_sha256": "9261e26bf0b0b97000e716bea2bd40fc6ea9399f00dbecb0775c720745c9f870",
+      "uitkomst": "Veilig afgewezen: latere onbeschadigde viewerheader verschilde van oorspronkelijke paint.",
+      "bewijs": "voorpoging/afkeuring.json"
+    },
+    {
+      "programma_sha256": "33e815f66c3358a536c30617a4229bdc1fe7f5a07aef15639b8538c61eef96b7",
+      "uitkomst": "Veilig afgewezen door te conservatieve JSON-heuristiek. Exacte UTF8/escape-telling toegepast; 2MiB bytecap behouden.",
+      "bewijs": "voorpoging-twee/afkeuring.json"
+    }
+  ],
+  "functioneel": "Fysieke1110ASCII/2ms, delete/herstel, bronexact Undo/Redo, selectie/vervangen/bewaren vóór vastgehouden echt Rustantwoord, volledige-body/128tabellen-XML en aparte styles/settings-bytecontrole groen. Niet opslaan/nieuw document/late Rust en uitgesteld werkelijk ontvangen Workerantwoord groen. DPR2-knoppen via echte DOM-clickhandlers; geen fysieke muisacceptatie.",
+  "niet_getoetst": [
+    "Productpromotie, actuele query-/selectieautoriteit, tussenfeedback, schone ABBA of snelheidswinst",
+    "Volledige fonts/images/palet/CSS/achtergrond/overlays/transformaties/publicatiecertificering",
+    "Native reset op dezelfde engine, fysieke DPR-wissel, volledige cross-view/lifetime/GC-races",
+    "IME, volledige65pagina-/functiedekking, langelevensduur",
+    "Volledige testsuite, TypeScript, frontendherbouw, Rustworkspace",
+    "Schema3, andere platforms/edities/installers/hosted/CI"
+  ],
+  "volgende_stap": "Host-font/image/palet/CSS-context auditten vóór enige paint-only appadmissie; native reset/lifetime/GC/cross-view races gericht toetsen. Actuele guards behouden; echte tussenfeedback/documentbehoud vóór schone ABBA/promotie. Writer-lag open, overige issues/Rust daarna, Database laatst.",
+  "archief": {
+    "bestand": "2026-12-01-writer-componentregistratie.tar.gz",
+    "bytes": 13201384,
+    "sha256": "1e093fbade45178df8b7ef9c66bdb1d08cdf1fab21e789929a8f7675a5570588",
+    "manifest_bestanden": 91,
+    "alle_manifestleden_gecontroleerd": true
+  }
+}
