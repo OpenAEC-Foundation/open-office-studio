@@ -1,0 +1,835 @@
+{
+  "datum": "2026-12-01",
+  "integratie_head": "3e3c73f5d66c2630a8ae31c20cd4964d0d76e8be",
+  "status": "Werkelijke fill/stroke op geselecteerde historische paginabuffers aan bron-/postpalet-SHA, oorspronkelijke framelease, cache en providerpayload gekoppeld. Geen productwijziging, nieuwe build of appadmissie.",
+  "hergebruik": {
+    "programma": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/native-postpalet/open-office-studio-geldigheid-probe",
+    "sha256": "324b8427b679ea9f06c9d0213d5e6bf0bf4c1a7d165bab12643e57902c5e6a5c",
+    "nieuwe_build": false,
+    "nieuwe_binary": false,
+    "script_sha256": "f3aa1d50940866fb448b7b322693cee704f8e3e1a9ea85fe607f99d8e090a019",
+    "model_script_sha256": "b9a18bc323690e794aa8fa93bc378871d1f0d66a1ce2ecf83183b267877058ca",
+    "tijdelijke_injectie": "Na sluiten van eerste eigen editor, vóór werkelijk heropenen van dezelfde synthetische bron; eigen Xvfb/XDG/dbus-profiel. Productcode en geïnstalleerde app ongewijzigd."
+  },
+  "native_proef": {
+    "code": 0,
+    "duur_s": 187.14784713694826
+  },
+  "model": {
+    "geslaagd": true,
+    "gevallen": 16,
+    "checks": [
+      "rasterhook bewaart argumenten en oorspronkelijk resultaat",
+      "echte providerpayload eenmaal gebruikt en cachehit zonder extra enginecall",
+      "vooraf bestaande cacheentry blijft onbekend zonder extra providercall",
+      "providerfout behoudt exception en later herstel werkt",
+      "vervangen provider maakt ook cachehits niet actueel bewezen",
+      "LRU-herbouw toont afzonderlijke payloadvariant",
+      "browsertekst op eigen buffer blijft expliciet fallback",
+      "fontloading en completion krijgen afzonderlijke generaties",
+      "te grote payload blijft onbekend en begrensd",
+      "stop herstelt eigen wrappers en is idempotent",
+      "niet-lege contouren gebruiken echte actieve padbouwer en hetzelfde Path2D-object",
+      "werkelijke fill op eigen buffer koppelt pad aan cache, pagina en oorspronkelijke framelease",
+      "padmutatie blijft onbekend, ook na een nieuwe cachehit",
+      "pad uit andere cache wordt niet als bufferfont toegelaten",
+      "hergebruikte bufferreceipt krijgt geen nieuwe frameautoriteit",
+      "eigenaarwisseling tussen frame en presentatie maakt bufferbinding onbekend"
+    ],
+    "actieve_glyphclass_sha256": "ab9263596888eda4979797e847121448ac1f7ff6ce73ce297c5ab1057e806f42",
+    "grens": "Echte actieve GlyphCache-class met geïnjecteerde outline-/Path2D-/DOM-dubbels; geen volledige fontpixel- of browsercertificering."
+  },
+  "paginacontrole": {
+    "geslaagd": true,
+    "paginas": [
+      {
+        "pagina": 63,
+        "buffer": 129,
+        "cache": 1,
+        "sourceSha": "2d7ccbcda45c3e8425928e94af3ec2e2c83ec44db45e9fea4e6689abb86c5754",
+        "rasterSha": "9572592c5ef95ec03301d1e01d8ace8b43aa2464cf98442440e742a44411c357",
+        "pixelSha": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13",
+        "frame": {
+          "epoch": "34",
+          "lease": 31,
+          "owner": {
+            "lease": 31,
+            "scope": 21,
+            "hostSource": 27,
+            "engine": 27,
+            "client": 24,
+            "worker": 25,
+            "bootstrapWorker": 3,
+            "slot": 28,
+            "load": 1,
+            "generation": 0,
+            "sourceToken": 30,
+            "loadToken": 23,
+            "ended": null
+          }
+        },
+        "getekende_path_calls": 1184,
+        "unieke_padpayloads": 65,
+        "onbekende_paden": 0,
+        "browsertekst": 0,
+        "certified": false
+      },
+      {
+        "pagina": 64,
+        "buffer": 130,
+        "cache": 1,
+        "sourceSha": "2ec4f5d402392b15186be8de6a7f3f088a2786e651b15798a107b4f1f0e5ff26",
+        "rasterSha": "529c1ca2e7195ddc36ca183e28816d12449a0e1291dd5864002f72c687f38be9",
+        "pixelSha": "99c44862a5f4177e01e381986da6bf0151cc50696197721dc11eb1db7d517e82",
+        "frame": {
+          "epoch": "34",
+          "lease": 31,
+          "owner": {
+            "lease": 31,
+            "scope": 21,
+            "hostSource": 27,
+            "engine": 27,
+            "client": 24,
+            "worker": 25,
+            "bootstrapWorker": 3,
+            "slot": 28,
+            "load": 1,
+            "generation": 0,
+            "sourceToken": 30,
+            "loadToken": 23,
+            "ended": null
+          }
+        },
+        "getekende_path_calls": 1025,
+        "unieke_padpayloads": 52,
+        "onbekende_paden": 0,
+        "browsertekst": 0,
+        "certified": false
+      }
+    ],
+    "bufferrecords": 130,
+    "pageDrops": 13,
+    "pendingHashes": 0,
+    "grens": "Echte fill/stroke op werkelijk gepresenteerd rasterbuffer aan historische bron-/postpalet-SHA, oorspronkelijke framelease, cache en providerpayload gekoppeld. Geen huidige queryautoriteit of volledige lifetime-/fontvervangings-/browserfont-/image-/pixelcompositiecertificering."
+  },
+  "fontcontrole": {
+    "geslaagd": true,
+    "definitieve_elf_sha256": "324b8427b679ea9f06c9d0213d5e6bf0bf4c1a7d165bab12643e57902c5e6a5c",
+    "wrapperstop_exact": true,
+    "fases": [
+      {
+        "fase": "bij_pixel",
+        "payloads": 89,
+        "bytes": 118255,
+        "contourcommandoos": 2623,
+        "caches": [
+          {
+            "id": 1,
+            "gets": 113114,
+            "providerCalls": 89,
+            "known": 113114,
+            "unknown": 0,
+            "errors": 0,
+            "providerChanged": 0,
+            "paren": 89,
+            "varianten": 0
+          }
+        ],
+        "fallbacks": {
+          "fillText": 0,
+          "strokeText": 0
+        },
+        "fontEpoch": 15,
+        "fontStatus": "loaded",
+        "fontEvents": [
+          {
+            "kind": "loading",
+            "epoch": 1,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 2,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 3,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 4,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 5,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 6,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 7,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 8,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 9,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 10,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 11,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 12,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 13,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 14,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 15,
+            "status": "loaded",
+            "isTrusted": true
+          }
+        ],
+        "drops": 0
+      },
+      {
+        "fase": "einde",
+        "payloads": 113,
+        "bytes": 143026,
+        "contourcommandoos": 3224,
+        "caches": [
+          {
+            "id": 1,
+            "gets": 145960,
+            "providerCalls": 90,
+            "known": 145960,
+            "unknown": 0,
+            "errors": 0,
+            "providerChanged": 0,
+            "paren": 90,
+            "varianten": 0
+          },
+          {
+            "id": 2,
+            "gets": 15,
+            "providerCalls": 12,
+            "known": 15,
+            "unknown": 0,
+            "errors": 0,
+            "providerChanged": 0,
+            "paren": 12,
+            "varianten": 0
+          },
+          {
+            "id": 3,
+            "gets": 18,
+            "providerCalls": 11,
+            "known": 18,
+            "unknown": 0,
+            "errors": 0,
+            "providerChanged": 0,
+            "paren": 11,
+            "varianten": 0
+          }
+        ],
+        "fallbacks": {
+          "fillText": 2,
+          "strokeText": 0
+        },
+        "fontEpoch": 29,
+        "fontStatus": "loaded",
+        "fontEvents": [
+          {
+            "kind": "loading",
+            "epoch": 1,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 2,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 3,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 4,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 5,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 6,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 7,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 8,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 9,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 10,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 11,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 12,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 13,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 14,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 15,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 16,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 17,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 18,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 19,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 20,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 21,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 22,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 23,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 24,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 25,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 26,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 27,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 28,
+            "status": "loaded",
+            "isTrusted": true
+          },
+          {
+            "kind": "loading",
+            "epoch": 29,
+            "status": "loaded",
+            "isTrusted": true
+          }
+        ],
+        "drops": 0
+      }
+    ],
+    "rasterprimitieven": {
+      "rect": 14,
+      "glyphRun": 2614
+    },
+    "glyphs_in_twee_postpaletpaginas": 2614,
+    "unieke_benodigde_paren": 69,
+    "ontbrekende_geobserveerde_paren": [],
+    "grens": "Contourpayloads uit werkelijke providercalls/get-resultaten; geen extra providerquery. Cache-/fontbytes zijn historisch getuigd, geen actuele documentautoriteit, per-page/transitieve Path2D-integriteitscertificering of browserfont-/imagepayloadbewijs. Fallbacktellingen en FontFaceSet-events zijn observaties. Alle certified/contextCertified=false."
+  },
+  "native_analyse": {
+    "geslaagd": true,
+    "programma_sha256": "324b8427b679ea9f06c9d0213d5e6bf0bf4c1a7d165bab12643e57902c5e6a5c",
+    "snapshot": {
+      "bytes": 11832360,
+      "source": {
+        "stateSha": "70a08ce12717227d3c3f4b940cc92e3202b044a4be2fa96979eb418932185532",
+        "vectorSha": "437b47598694e65ee05f6f09e8e98c8809d5a2d20f746beded455c95a47c3bf6",
+        "version": "e906dbb78adc5360-78"
+      },
+      "viewFrameEpoch": "34",
+      "lease": 31,
+      "certified": false,
+      "pages": [
+        {
+          "canvas": 314,
+          "page": 63,
+          "paintFrameEpoch": "34",
+          "producerReplyId": 168,
+          "x": 0,
+          "y": 1786,
+          "width": 1959,
+          "height": 749,
+          "pageSha": "2d7ccbcda45c3e8425928e94af3ec2e2c83ec44db45e9fea4e6689abb86c5754",
+          "rasterSha": "9572592c5ef95ec03301d1e01d8ace8b43aa2464cf98442440e742a44411c357",
+          "rasterContext": {
+            "glyphCache": 94,
+            "glyphCacheSize": 89,
+            "imageResolver": 95,
+            "fontMapping": [],
+            "fontStatus": "loaded",
+            "fontSet": 96,
+            "paletteAdapter": 14,
+            "contextCertified": false,
+            "palette": "dark",
+            "dpr": 2,
+            "zoom": 1.2,
+            "css": {
+              "background": "rgb(31, 31, 31)",
+              "color": "rgb(54, 54, 62)",
+              "filter": "none",
+              "opacity": "1",
+              "transform": "none",
+              "mixBlendMode": "normal",
+              "contextCertified": false
+            }
+          },
+          "pixelSha": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13"
+        },
+        {
+          "canvas": 315,
+          "page": 64,
+          "paintFrameEpoch": "34",
+          "producerReplyId": 168,
+          "x": 0,
+          "y": 0,
+          "width": 1959,
+          "height": 761,
+          "pageSha": "2ec4f5d402392b15186be8de6a7f3f088a2786e651b15798a107b4f1f0e5ff26",
+          "rasterSha": "529c1ca2e7195ddc36ca183e28816d12449a0e1291dd5864002f72c687f38be9",
+          "rasterContext": {
+            "glyphCache": 94,
+            "glyphCacheSize": 89,
+            "imageResolver": 95,
+            "fontMapping": [],
+            "fontStatus": "loaded",
+            "fontSet": 96,
+            "paletteAdapter": 14,
+            "contextCertified": false,
+            "palette": "dark",
+            "dpr": 2,
+            "zoom": 1.2,
+            "css": {
+              "background": "rgb(31, 31, 31)",
+              "color": "rgb(54, 54, 62)",
+              "filter": "none",
+              "opacity": "1",
+              "transform": "none",
+              "mixBlendMode": "normal",
+              "contextCertified": false
+            }
+          },
+          "pixelSha": "99c44862a5f4177e01e381986da6bf0151cc50696197721dc11eb1db7d517e82"
+        }
+      ]
+    },
+    "producer_reply_ids": [
+      168,
+      168
+    ],
+    "view_frame_epoch": "34",
+    "paint_frame_epochs": [
+      "34",
+      "34"
+    ],
+    "oude_pixelbytes_ongewijzigd": [
+      {
+        "page": 63,
+        "pixelSha": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13",
+        "unchanged": true,
+        "currentPaintSame": true
+      },
+      {
+        "page": 64,
+        "pixelSha": "99c44862a5f4177e01e381986da6bf0151cc50696197721dc11eb1db7d517e82",
+        "unchanged": true,
+        "currentPaintSame": false
+      }
+    ],
+    "actuele_pixels_na_delete": [
+      {
+        "page": 63,
+        "beschikbaar": true,
+        "pixelSha": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13"
+      },
+      {
+        "page": 64,
+        "beschikbaar": true,
+        "pixelSha": "b77a1165d63a16396690bb4a7e2e5ae46d80ae51d426857becd3aa66ffcadb6a"
+      }
+    ],
+    "gewijzigde_actuele_paginas": [
+      64
+    ],
+    "png_roundtrip_rgba_exact": [
+      {
+        "bestand": "pixels-pagina-63.png",
+        "bytes": 122942,
+        "sha256": "4a8b8a3ed8454ec011c3bf160a78887ffb90889863bc03833d4ce7bb97a6e68f",
+        "rgba_sha256": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13",
+        "grootte": [
+          1959,
+          749
+        ]
+      },
+      {
+        "bestand": "pixels-pagina-64.png",
+        "bytes": 347980,
+        "sha256": "801c822773559b50e26d766d70f253125e7609142de810ff7dcfa8e2455b5e0d",
+        "rgba_sha256": "99c44862a5f4177e01e381986da6bf0151cc50696197721dc11eb1db7d517e82",
+        "grootte": [
+          1959,
+          761
+        ]
+      }
+    ],
+    "pixelrecords": 1359,
+    "soorten": {
+      "frame": 47,
+      "component-register": 541,
+      "clear": 16,
+      "page": 185,
+      "complete": 68,
+      "invalidate": 498,
+      "capture": 2,
+      "worker-complete-skipped": 1,
+      "capture-reject": 1
+    },
+    "drops": 0,
+    "wrappers_exact_hersteld": true,
+    "styles_settings_exact": {
+      "word/styles.xml": true,
+      "word/settings.xml": true
+    },
+    "tabellen_exact": 128,
+    "meting": {
+      "tekens": 1110,
+      "interval_ms": 2,
+      "laatste_keyup_ms": 76897,
+      "begin_tot_bron_ms": 16595,
+      "laatste_keyup_tot_bron_ms": 340,
+      "laatste_keyup_tot_frame_ms": 2232,
+      "begin_tot_frame_ms": 18487,
+      "paginas": 65,
+      "laatste_frame_tekst": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+      "wall_begin_tot_frame_ms": 18563,
+      "wall_verzonden_tot_frame_ms": 16679,
+      "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+    },
+    "fouten": {
+      "gui": [],
+      "engine": [],
+      "console": []
+    },
+    "grens": "Historische paginarasterkopie na volledige echte zoomherpaint bij native DPR2/120% met echte componentregistratie zonder MutationObserver, vóór delete. Geen apppublicatie, tussenfeedback, actuele selectie-/queryautoriteit of volledige pixel-/font/image/paletcertificering."
+  },
+  "paletcontrole": {
+    "geslaagd": true,
+    "echte_lintknoppen": true,
+    "bron_vector_ongewijzigd": true,
+    "werkelijke_postpalet_primitives_exact": true,
+    "oude_donkerpixelbytes_ongewijzigd_na_licht": true,
+    "licht_workerpaint_veilig_afgewezen": true,
+    "paginas": [
+      {
+        "modus": "donker",
+        "pagina": 63,
+        "bronSha": "2d7ccbcda45c3e8425928e94af3ec2e2c83ec44db45e9fea4e6689abb86c5754",
+        "rasterSha": "9572592c5ef95ec03301d1e01d8ace8b43aa2464cf98442440e742a44411c357",
+        "pixelSha": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13",
+        "context": {
+          "glyphCache": 94,
+          "glyphCacheSize": 89,
+          "imageResolver": 95,
+          "fontMapping": [],
+          "fontStatus": "loaded",
+          "fontSet": 96,
+          "paletteAdapter": 14,
+          "contextCertified": false,
+          "palette": "dark",
+          "dpr": 2,
+          "zoom": 1.2,
+          "css": {
+            "background": "rgb(31, 31, 31)",
+            "color": "rgb(54, 54, 62)",
+            "filter": "none",
+            "opacity": "1",
+            "transform": "none",
+            "mixBlendMode": "normal",
+            "contextCertified": false
+          }
+        }
+      },
+      {
+        "modus": "donker",
+        "pagina": 64,
+        "bronSha": "2ec4f5d402392b15186be8de6a7f3f088a2786e651b15798a107b4f1f0e5ff26",
+        "rasterSha": "529c1ca2e7195ddc36ca183e28816d12449a0e1291dd5864002f72c687f38be9",
+        "pixelSha": "99c44862a5f4177e01e381986da6bf0151cc50696197721dc11eb1db7d517e82",
+        "context": {
+          "glyphCache": 94,
+          "glyphCacheSize": 89,
+          "imageResolver": 95,
+          "fontMapping": [],
+          "fontStatus": "loaded",
+          "fontSet": 96,
+          "paletteAdapter": 14,
+          "contextCertified": false,
+          "palette": "dark",
+          "dpr": 2,
+          "zoom": 1.2,
+          "css": {
+            "background": "rgb(31, 31, 31)",
+            "color": "rgb(54, 54, 62)",
+            "filter": "none",
+            "opacity": "1",
+            "transform": "none",
+            "mixBlendMode": "normal",
+            "contextCertified": false
+          }
+        }
+      },
+      {
+        "modus": "donker-hersteld",
+        "pagina": 63,
+        "bronSha": "2d7ccbcda45c3e8425928e94af3ec2e2c83ec44db45e9fea4e6689abb86c5754",
+        "rasterSha": "9572592c5ef95ec03301d1e01d8ace8b43aa2464cf98442440e742a44411c357",
+        "pixelSha": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13",
+        "context": {
+          "glyphCache": 94,
+          "glyphCacheSize": 89,
+          "imageResolver": 95,
+          "fontMapping": [],
+          "fontStatus": "loaded",
+          "fontSet": 96,
+          "paletteAdapter": 14,
+          "contextCertified": false,
+          "palette": "dark",
+          "dpr": 2,
+          "zoom": 1.2,
+          "css": {
+            "background": "rgb(31, 31, 31)",
+            "color": "rgb(54, 54, 62)",
+            "filter": "none",
+            "opacity": "1",
+            "transform": "none",
+            "mixBlendMode": "normal",
+            "contextCertified": false
+          }
+        }
+      },
+      {
+        "modus": "donker-hersteld",
+        "pagina": 64,
+        "bronSha": "2ec4f5d402392b15186be8de6a7f3f088a2786e651b15798a107b4f1f0e5ff26",
+        "rasterSha": "529c1ca2e7195ddc36ca183e28816d12449a0e1291dd5864002f72c687f38be9",
+        "pixelSha": "99c44862a5f4177e01e381986da6bf0151cc50696197721dc11eb1db7d517e82",
+        "context": {
+          "glyphCache": 94,
+          "glyphCacheSize": 89,
+          "imageResolver": 95,
+          "fontMapping": [],
+          "fontStatus": "loaded",
+          "fontSet": 96,
+          "paletteAdapter": 14,
+          "contextCertified": false,
+          "palette": "dark",
+          "dpr": 2,
+          "zoom": 1.2,
+          "css": {
+            "background": "rgb(31, 31, 31)",
+            "color": "rgb(54, 54, 62)",
+            "filter": "none",
+            "opacity": "1",
+            "transform": "none",
+            "mixBlendMode": "normal",
+            "contextCertified": false
+          }
+        }
+      }
+    ],
+    "grens": "Bron-/rasterprimitives en bytebewijs afzonderlijk. Geen volledige font/image/CSS/overlay-/publicatiecertificering."
+  },
+  "behoud": {
+    "desktopreferenties_exact": 103,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 103
+  },
+  "voorpoging": {
+    "native_functioneel": {
+      "code": 0,
+      "duur_s": 181.52236987301148
+    },
+    "afkeuring": {
+      "functioneel_geslaagd": true,
+      "paginabuffers": 115,
+      "paginakoppeling_afgekeurd": "Meetcode verwacht allowed op de bestaande __officeLeaseForSlot-beschrijving. Dit veld bestaat daar niet; framelease werd null. Geen productfout of wijziging aan bestaande guard. Modelcontract op werkelijke leasevorm gezet; live eigenaar bij presentatie opnieuw gecontroleerd.",
+      "laatste_frame": {
+        "epoch": "35",
+        "lease": null
+      }
+    },
+    "bron_model_en_logs_behouden": true
+  },
+  "begrenzing": "Maximaal256 bufferrecords/8 uitstaande hashjobs. Source/post-palet JSON elk maximaal2MiB na eigen serialisatie getoetst; oorspronkelijke private rasterhook houdt daarnaast eigen voorcontrole. Dertien vroege bufferregistraties vallen buiten het hashbudget en blijven onbekend; geselecteerde twee buffers volledig gekoppeld. Maximaal8cachewrappers/4096rawpayloads/4MiB contourpayloads/32fontevents. Geen totale heap-/GC-grens.",
+  "grenzen": [
+    "Tekenaanroepen gemeten op daadwerkelijke ctx.canvas; cache moet overeenkomen, post-get padmutaties via gevolgde Path2D-methoden maken pad onbekend. Geen volledige platform-/prototype-/transitieve Path2D-certificering.",
+    "Bestaande leasecontractbeschrijving bevat geen allowed-veld; eigenaarschap bij presentatie opnieuw uit oorspronkelijke slot gelezen en lease/slot vergeleken. Huidige queries/selecties blijven uitsluitend bestaande guards volgen.",
+    "Exact alle niet-lege glyphpaden van beide geselecteerde postpaletpaginas teruggevonden als werkelijke fill/stroke-counts; geen onbekende paden of browsertekst op die twee buffers.",
+    "Over de volledige proef twee fillText-calls; browsertekst blijft ongecertificeerd. FontFaceSet-events met isTrusted=true zijn geobserveerd, geen volledig fontbyte-/versiebewijs.",
+    "Geen imagepayloadgetuige of light-workerpixelkopie; geen volledige CSS/achtergrond/overlay/compositiecertificering.",
+    "Meetcode injectie in eigen profiel; extra wrappers/JSON/hashes zijn diagnosebelasting. Geen schone ABBA of snelheidswinstclaim. Alle certified/contextCertified=false."
+  ],
+  "niet_getoetst": [
+    "Native geforceerde fontvervanging/cache-/fallback-/fontloadraces en volledige fontbytegeneraties",
+    "Bufferhergebruik bij volle hashqueue, volledige owner/load/cancel/reset/lifetime/GC/cross-view-races",
+    "Volledige Path2D-mutator-/prototype-/transformatie-/pixelcompositiecertificering",
+    "Image-/decoderpayloads, lichte workerpixelkopie en volledige CSS/overlays",
+    "Fysieke DPR-wissel, IME/langelevensduur/volledige65pagina-/functiedekking",
+    "Volledige testsuite/TypeScript/frontendherbouw/Rustworkspace",
+    "Schema3 en andere platforms/edities/installers/hosted/CI"
+  ],
+  "volgende_stap": "Echte fontvervanging/cache-/fallbackraces en owner/load/lifetimewissels gericht toetsen; onbekende browsertekst/imagepayloads en niet gemeten buffers blijven niet toegelaten. Actuele guards behouden; documentbehoud/tussenfeedback vóór schone ABBA/promotie. Writer-lag open; overige issues/Rust daarna, Database laatst.",
+  "archief": {
+    "bestand": "2026-12-01-writer-native-paginafontbinding.tar.gz",
+    "bytes": 16265093,
+    "sha256": "3708db54b3164db2ffa7e1b1a1ae597c2f3583a6531739f306a331463df2fa8d",
+    "manifest_bestanden": 78,
+    "alle_leden_gecontroleerd": true
+  }
+}
