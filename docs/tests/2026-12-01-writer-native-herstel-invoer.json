@@ -1,0 +1,1785 @@
+{
+  "datum": "2026-12-01",
+  "integratie_basis_head": "4d823e72ebe15fc1fb2862c6bb42d7e3c3d0dab1",
+  "status": "Echte ongewijzigde30s-herstelpublicatie overlapt fysieke invoer én selectie op C/D; vier ronden bron/Undo/Redo exact. Twee hostcallbackbarrières met fysiek sluiten eigen tab laten na vrijgave geen herstelbestand achter. Eén toetsdiagnose en19bestaande tests groen. Vijf harnasafkeuringen integraal behouden. Private kandidaat nog niet in productbron overgenomen.",
+  "productcode_gewijzigd": false,
+  "basis": {
+    "C": "5b3b928c87c05802e707c12effee02f73eeb0b1c44cd6b6f3a6047883d89fab2",
+    "D": "e3737ae90a2d9f9ac2b47e97927307c0cdbb63f88a93f8ac5f37ad07f9e822c0",
+    "scope": "Normale Linux x86_64/schema2/269db-kern/geen journaalfeature; vier runtime-assets per proces opnieuw gebonden. D blijft private bevroren bundelkandidaat; geïnstalleerde app niet vervangen. Alleen eigen XDG/Xvfb/fixture/werkexporten."
+  },
+  "native": {
+    "geslaagd": true,
+    "geslaagde_native_processen": 7,
+    "afgekeurde_harnasronden": [
+      {
+        "pad": "eerste-geen-overlap/native-invoer-D",
+        "fout": "AssertionError('Herstelpublicatie valt buiten het getoetste invoer/selectievenster')",
+        "bronfixture_exact": true,
+        "status": {
+          "code": 1,
+          "duur_s": 35.09055832307786
+        }
+      },
+      {
+        "pad": "native-invoer-D",
+        "fout": "RuntimeError('Error: Selectie niet acht posities')",
+        "bronfixture_exact": true,
+        "status": {
+          "code": 1,
+          "duur_s": 65.91178378695622
+        }
+      },
+      {
+        "pad": "native-invoer-C",
+        "fout": "RuntimeError('Error: Selectie niet acht posities')",
+        "bronfixture_exact": true,
+        "status": {
+          "code": 1,
+          "duur_s": 65.96849573589861
+        }
+      },
+      {
+        "pad": "native-tabguard-C",
+        "fout": "RuntimeError({'result': {'result': {'type': 'object', 'objectId': '{\"injectedScriptId\":1,\"id\":1}', 'subtype': 'error', 'className': 'Error', 'description': 'Error: IPC niet toetsbaar'}, 'wasThrown': True}, 'id': 28})",
+        "bronfixture_exact": true,
+        "status": {
+          "code": 1,
+          "duur_s": 15.876193053089082
+        }
+      },
+      {
+        "pad": "native-tabguard-D",
+        "fout": "RuntimeError({'result': {'result': {'type': 'object', 'objectId': '{\"injectedScriptId\":1,\"id\":1}', 'subtype': 'error', 'className': 'Error', 'description': 'Error: IPC niet toetsbaar'}, 'wasThrown': True}, 'id': 28})",
+        "bronfixture_exact": true,
+        "status": {
+          "code": 1,
+          "duur_s": 15.571769190952182
+        }
+      }
+    ],
+    "ronden": [
+      {
+        "ronde": "rond2-invoer-D",
+        "variant": "D",
+        "geslaagd": true,
+        "gegevens": {
+          "invoer": " HERSTELPROEF gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEHERSTEL.",
+          "soort": "invoer",
+          "invoer_begin_s": 24.04481666488573,
+          "invoer_verzonden_s": 36.07963430089876,
+          "invoer_gereed_s": 36.5226276058238,
+          "selectie_begin_s": 37.06897222180851,
+          "selectie_gereed_s": 43.905586279928684,
+          "herstel_observatie": {
+            "meta": "/tmp/office-liniaalproef-tsljoaj1/data/org.openaec.office-studio/herstel/8e7ddb5c-850a-455a-8a98-02e4688a9a98/tab-1.json",
+            "gezien_s": 34.79226498189382,
+            "meta_mtime_ns": 1796162072949530240,
+            "bin_mtime_ns": 1796162072942530186
+          },
+          "herstel_meta": {
+            "naam": "Ontwerpnotitie.docx",
+            "soort": "docx",
+            "exportFormaat": "docx",
+            "datum": 1796162070156
+          },
+          "herstel_invoertekens": 746,
+          "overlap_venster_s": [
+            24.04481666488573,
+            36.5226276058238
+          ],
+          "publicatie_in_venster": true,
+          "selectie": {
+            "anchor": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1178
+            },
+            "head": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1170
+            }
+          },
+          "pijlgebeurtenissen": [
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 35959
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 36793
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 37653
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 38463
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 39298
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 40132
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 40968
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 41802
+            }
+          ],
+          "undo_groepen": 1,
+          "undo_redo_bronexact": true
+        },
+        "exports": [
+          {
+            "naam": "bewaard.docx",
+            "bytes": 55020,
+            "sha256": "1d9b4f3101a0d3fb804dba6aaefe779dbb38470f147911a0706d67fd675fbc1d",
+            "nieuwe_tekens": 1108,
+            "tekst_exacte_prefix": true,
+            "tabellen_xml_exact": 128,
+            "styles_settings_bytegelijk": true,
+            "afwijkende_gedeelde_delen": [
+              "docProps/core.xml",
+              "word/document.xml"
+            ],
+            "ontbrekende_delen": [],
+            "extra_delen": []
+          },
+          {
+            "naam": "herstel-einde.docx",
+            "bytes": 55005,
+            "sha256": "bd43ea6e87bbcb2f20e33a3eaa24d7646b9e2efad1b0e55fa22891e7247c2b5b",
+            "nieuwe_tekens": 746,
+            "tekst_exacte_prefix": true,
+            "tabellen_xml_exact": 128,
+            "styles_settings_bytegelijk": true,
+            "afwijkende_gedeelde_delen": [
+              "docProps/core.xml",
+              "word/document.xml"
+            ],
+            "ontbrekende_delen": [],
+            "extra_delen": []
+          },
+          {
+            "naam": "herstel.docx",
+            "bytes": 55005,
+            "sha256": "bd43ea6e87bbcb2f20e33a3eaa24d7646b9e2efad1b0e55fa22891e7247c2b5b",
+            "nieuwe_tekens": 746,
+            "tekst_exacte_prefix": true,
+            "tabellen_xml_exact": 128,
+            "styles_settings_bytegelijk": true,
+            "afwijkende_gedeelde_delen": [
+              "docProps/core.xml",
+              "word/document.xml"
+            ],
+            "ontbrekende_delen": [],
+            "extra_delen": []
+          }
+        ],
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        },
+        "omgeving": {
+          "dpr": 1,
+          "zoom": "100%",
+          "fontHelper": "undefined",
+          "pixelHelper": "undefined"
+        },
+        "bronfixture_exact": true
+      },
+      {
+        "ronde": "rond2-invoer-C",
+        "variant": "C",
+        "geslaagd": true,
+        "gegevens": {
+          "invoer": " HERSTELPROEF gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEHERSTEL.",
+          "soort": "invoer",
+          "invoer_begin_s": 24.083557375939563,
+          "invoer_verzonden_s": 36.14438803400844,
+          "invoer_gereed_s": 36.58293596492149,
+          "selectie_begin_s": 37.13681141589768,
+          "selectie_gereed_s": 43.97143517388031,
+          "herstel_observatie": {
+            "meta": "/tmp/office-liniaalproef-o_9b4v6o/data/org.openaec.office-studio/herstel/9afc6611-3977-4994-8818-80873632b9d3/tab-1.json",
+            "gezien_s": 34.979117838898674,
+            "meta_mtime_ns": 1796162126089936488,
+            "bin_mtime_ns": 1796162126082936435
+          },
+          "herstel_meta": {
+            "naam": "Ontwerpnotitie.docx",
+            "soort": "docx",
+            "exportFormaat": "docx",
+            "datum": 1796162123117
+          },
+          "herstel_invoertekens": 746,
+          "overlap_venster_s": [
+            24.083557375939563,
+            36.58293596492149
+          ],
+          "publicatie_in_venster": true,
+          "selectie": {
+            "anchor": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1178
+            },
+            "head": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1170
+            }
+          },
+          "pijlgebeurtenissen": [
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 36035.00000000001
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 36866
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 37702
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 38531
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 39367
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 40202
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 41036
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 41870
+            }
+          ],
+          "undo_groepen": 1,
+          "undo_redo_bronexact": true
+        },
+        "exports": [
+          {
+            "naam": "bewaard.docx",
+            "bytes": 55019,
+            "sha256": "fd3e8b6e7cdbe58bbdf732e0350afba286229d27d4fe85971f1660d7b2ba7c7b",
+            "nieuwe_tekens": 1108,
+            "tekst_exacte_prefix": true,
+            "tabellen_xml_exact": 128,
+            "styles_settings_bytegelijk": true,
+            "afwijkende_gedeelde_delen": [
+              "docProps/core.xml",
+              "word/document.xml"
+            ],
+            "ontbrekende_delen": [],
+            "extra_delen": []
+          },
+          {
+            "naam": "herstel-einde.docx",
+            "bytes": 55005,
+            "sha256": "eea1a479a7edb87095398c355b03912729a7d8dd06fef4c3009b92d8905d1251",
+            "nieuwe_tekens": 746,
+            "tekst_exacte_prefix": true,
+            "tabellen_xml_exact": 128,
+            "styles_settings_bytegelijk": true,
+            "afwijkende_gedeelde_delen": [
+              "docProps/core.xml",
+              "word/document.xml"
+            ],
+            "ontbrekende_delen": [],
+            "extra_delen": []
+          },
+          {
+            "naam": "herstel.docx",
+            "bytes": 55005,
+            "sha256": "eea1a479a7edb87095398c355b03912729a7d8dd06fef4c3009b92d8905d1251",
+            "nieuwe_tekens": 746,
+            "tekst_exacte_prefix": true,
+            "tabellen_xml_exact": 128,
+            "styles_settings_bytegelijk": true,
+            "afwijkende_gedeelde_delen": [
+              "docProps/core.xml",
+              "word/document.xml"
+            ],
+            "ontbrekende_delen": [],
+            "extra_delen": []
+          }
+        ],
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        },
+        "omgeving": {
+          "dpr": 1,
+          "zoom": "100%",
+          "fontHelper": "undefined",
+          "pixelHelper": "undefined"
+        },
+        "bronfixture_exact": true
+      },
+      {
+        "ronde": "rond2-selectie-C",
+        "variant": "C",
+        "geslaagd": true,
+        "gegevens": {
+          "invoer": " HERSTELPROEF gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEHERSTEL.",
+          "soort": "selectie",
+          "invoer_begin_s": 16.38953161612153,
+          "invoer_verzonden_s": 18.277692076051608,
+          "invoer_gereed_s": 23.841823376948014,
+          "selectie_begin_s": 29.355342013994232,
+          "selectie_gereed_s": 36.18160104495473,
+          "herstel_observatie": {
+            "meta": "/tmp/office-liniaalproef-zxbbgfv3/data/org.openaec.office-studio/herstel/c893fa17-049e-4af3-8c0c-a0f1ec0480c1/tab-1.json",
+            "gezien_s": 34.14894877397455,
+            "meta_mtime_ns": 1796162178193334067,
+            "bin_mtime_ns": 1796162178186334013
+          },
+          "herstel_meta": {
+            "naam": "Ontwerpnotitie.docx",
+            "soort": "docx",
+            "exportFormaat": "docx",
+            "datum": 1796162176058
+          },
+          "herstel_invoertekens": 1108,
+          "overlap_venster_s": [
+            29.355342013994232,
+            36.18160104495473
+          ],
+          "publicatie_in_venster": true,
+          "selectie": {
+            "anchor": {
+              "offset": 1178,
+              "paraId": "60638A83",
+              "story": "body"
+            },
+            "head": {
+              "offset": 1170,
+              "paraId": "60638A83",
+              "story": "body"
+            }
+          },
+          "pijlgebeurtenissen": [
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 28254
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 29086.000000000004
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 29984
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 30754
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 31587
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 32418
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 33252
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 34087
+            }
+          ],
+          "undo_groepen": 2,
+          "undo_redo_bronexact": true
+        },
+        "exports": [
+          {
+            "naam": "bewaard.docx",
+            "bytes": 55019,
+            "sha256": "99752d10f5f28925337ba5e920fc86c9f47e14f143280c722a91d5174c12a87d",
+            "nieuwe_tekens": 1108,
+            "tekst_exacte_prefix": true,
+            "tabellen_xml_exact": 128,
+            "styles_settings_bytegelijk": true,
+            "afwijkende_gedeelde_delen": [
+              "docProps/core.xml",
+              "word/document.xml"
+            ],
+            "ontbrekende_delen": [],
+            "extra_delen": []
+          },
+          {
+            "naam": "herstel-einde.docx",
+            "bytes": 55019,
+            "sha256": "49f2fb726ca2bbecd44f5f5d29dd5f8553e7dc97901a99d121ca812e95572493",
+            "nieuwe_tekens": 1108,
+            "tekst_exacte_prefix": true,
+            "tabellen_xml_exact": 128,
+            "styles_settings_bytegelijk": true,
+            "afwijkende_gedeelde_delen": [
+              "docProps/core.xml",
+              "word/document.xml"
+            ],
+            "ontbrekende_delen": [],
+            "extra_delen": []
+          },
+          {
+            "naam": "herstel.docx",
+            "bytes": 55019,
+            "sha256": "49f2fb726ca2bbecd44f5f5d29dd5f8553e7dc97901a99d121ca812e95572493",
+            "nieuwe_tekens": 1108,
+            "tekst_exacte_prefix": true,
+            "tabellen_xml_exact": 128,
+            "styles_settings_bytegelijk": true,
+            "afwijkende_gedeelde_delen": [
+              "docProps/core.xml",
+              "word/document.xml"
+            ],
+            "ontbrekende_delen": [],
+            "extra_delen": []
+          }
+        ],
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        },
+        "omgeving": {
+          "dpr": 1,
+          "zoom": "100%",
+          "fontHelper": "undefined",
+          "pixelHelper": "undefined"
+        },
+        "bronfixture_exact": true
+      },
+      {
+        "ronde": "rond2-selectie-D",
+        "variant": "D",
+        "geslaagd": true,
+        "gegevens": {
+          "invoer": " HERSTELPROEF gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEHERSTEL.",
+          "soort": "selectie",
+          "invoer_begin_s": 16.582120581995696,
+          "invoer_verzonden_s": 18.43931172695011,
+          "invoer_gereed_s": 23.920510394964367,
+          "selectie_begin_s": 29.35940805100836,
+          "selectie_gereed_s": 36.1944666209165,
+          "herstel_observatie": {
+            "meta": "/tmp/office-liniaalproef-7b6ki2cg/data/org.openaec.office-studio/herstel/e970c59f-f685-4daa-836a-f88a7ee3ffea/tab-1.json",
+            "gezien_s": 34.04408055683598,
+            "meta_mtime_ns": 1796162224658688070,
+            "bin_mtime_ns": 1796162224651688017
+          },
+          "herstel_meta": {
+            "naam": "Ontwerpnotitie.docx",
+            "soort": "docx",
+            "exportFormaat": "docx",
+            "datum": 1796162222641
+          },
+          "herstel_invoertekens": 1108,
+          "overlap_venster_s": [
+            29.35940805100836,
+            36.1944666209165
+          ],
+          "publicatie_in_venster": true,
+          "selectie": {
+            "anchor": {
+              "offset": 1178,
+              "paraId": "60638A83",
+              "story": "body"
+            },
+            "head": {
+              "offset": 1170,
+              "paraId": "60638A83",
+              "story": "body"
+            }
+          },
+          "pijlgebeurtenissen": [
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 28257
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 29092.000000000004
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 29994
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 30761
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 31595.000000000004
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 32427.999999999996
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 33264
+            },
+            {
+              "shift": true,
+              "repeat": false,
+              "ms": 34099.00000000001
+            }
+          ],
+          "undo_groepen": 1,
+          "undo_redo_bronexact": true
+        },
+        "exports": [
+          {
+            "naam": "bewaard.docx",
+            "bytes": 55020,
+            "sha256": "04b7d235fef0b2e5bf2437c8572fe214fa406a9bf27cc82c6666c66d5d464e17",
+            "nieuwe_tekens": 1108,
+            "tekst_exacte_prefix": true,
+            "tabellen_xml_exact": 128,
+            "styles_settings_bytegelijk": true,
+            "afwijkende_gedeelde_delen": [
+              "docProps/core.xml",
+              "word/document.xml"
+            ],
+            "ontbrekende_delen": [],
+            "extra_delen": []
+          },
+          {
+            "naam": "herstel-einde.docx",
+            "bytes": 55019,
+            "sha256": "bdbf64822e92ab0303bae8024dd893205488e9eb108ba38c26447ca2508b7ff6",
+            "nieuwe_tekens": 1108,
+            "tekst_exacte_prefix": true,
+            "tabellen_xml_exact": 128,
+            "styles_settings_bytegelijk": true,
+            "afwijkende_gedeelde_delen": [
+              "docProps/core.xml",
+              "word/document.xml"
+            ],
+            "ontbrekende_delen": [],
+            "extra_delen": []
+          },
+          {
+            "naam": "herstel.docx",
+            "bytes": 55019,
+            "sha256": "bdbf64822e92ab0303bae8024dd893205488e9eb108ba38c26447ca2508b7ff6",
+            "nieuwe_tekens": 1108,
+            "tekst_exacte_prefix": true,
+            "tabellen_xml_exact": 128,
+            "styles_settings_bytegelijk": true,
+            "afwijkende_gedeelde_delen": [
+              "docProps/core.xml",
+              "word/document.xml"
+            ],
+            "ontbrekende_delen": [],
+            "extra_delen": []
+          }
+        ],
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        },
+        "omgeving": {
+          "dpr": 1,
+          "zoom": "100%",
+          "fontHelper": "undefined",
+          "pixelHelper": "undefined"
+        },
+        "bronfixture_exact": true
+      },
+      {
+        "ronde": "toetsdiagnose",
+        "variant": "D",
+        "geslaagd": true,
+        "gegevens": {
+          "patronen": [
+            {
+              "selectie": {
+                "anchor": {
+                  "story": "body",
+                  "paraId": "60638A83",
+                  "offset": 38
+                },
+                "head": {
+                  "story": "body",
+                  "paraId": "60638A83",
+                  "offset": 38
+                }
+              },
+              "keydowns": [
+                {
+                  "shift": true,
+                  "repeat": false,
+                  "ms": 15730
+                },
+                {
+                  "shift": false,
+                  "repeat": false,
+                  "ms": 16392
+                },
+                {
+                  "shift": false,
+                  "repeat": true,
+                  "ms": 16566
+                },
+                {
+                  "shift": false,
+                  "repeat": true,
+                  "ms": 16691
+                },
+                {
+                  "shift": false,
+                  "repeat": true,
+                  "ms": 16805
+                },
+                {
+                  "shift": true,
+                  "repeat": false,
+                  "ms": 17332
+                },
+                {
+                  "shift": false,
+                  "repeat": false,
+                  "ms": 17994
+                },
+                {
+                  "shift": false,
+                  "repeat": true,
+                  "ms": 18126
+                },
+                {
+                  "shift": false,
+                  "repeat": true,
+                  "ms": 18171
+                },
+                {
+                  "shift": false,
+                  "repeat": true,
+                  "ms": 18281
+                },
+                {
+                  "shift": true,
+                  "repeat": false,
+                  "ms": 18934
+                },
+                {
+                  "shift": false,
+                  "repeat": false,
+                  "ms": 19595
+                },
+                {
+                  "shift": false,
+                  "repeat": true,
+                  "ms": 19733
+                },
+                {
+                  "shift": false,
+                  "repeat": true,
+                  "ms": 19854
+                },
+                {
+                  "shift": false,
+                  "repeat": true,
+                  "ms": 19971
+                },
+                {
+                  "shift": true,
+                  "repeat": false,
+                  "ms": 20541
+                },
+                {
+                  "shift": false,
+                  "repeat": false,
+                  "ms": 21196
+                },
+                {
+                  "shift": false,
+                  "repeat": true,
+                  "ms": 21326
+                },
+                {
+                  "shift": false,
+                  "repeat": true,
+                  "ms": 21446
+                },
+                {
+                  "shift": false,
+                  "repeat": true,
+                  "ms": 21556
+                },
+                {
+                  "shift": true,
+                  "repeat": false,
+                  "ms": 22141
+                },
+                {
+                  "shift": false,
+                  "repeat": false,
+                  "ms": 22802
+                },
+                {
+                  "shift": false,
+                  "repeat": true,
+                  "ms": 22932.000000000004
+                },
+                {
+                  "shift": false,
+                  "repeat": true,
+                  "ms": 23046
+                },
+                {
+                  "shift": false,
+                  "repeat": true,
+                  "ms": 23083.000000000004
+                },
+                {
+                  "shift": true,
+                  "repeat": false,
+                  "ms": 23746.000000000004
+                },
+                {
+                  "shift": false,
+                  "repeat": false,
+                  "ms": 24408
+                },
+                {
+                  "shift": false,
+                  "repeat": true,
+                  "ms": 24538
+                },
+                {
+                  "shift": false,
+                  "repeat": true,
+                  "ms": 24582
+                },
+                {
+                  "shift": false,
+                  "repeat": true,
+                  "ms": 24685.000000000004
+                },
+                {
+                  "shift": true,
+                  "repeat": false,
+                  "ms": 25353
+                },
+                {
+                  "shift": false,
+                  "repeat": false,
+                  "ms": 26016
+                },
+                {
+                  "shift": false,
+                  "repeat": true,
+                  "ms": 26147.000000000004
+                },
+                {
+                  "shift": false,
+                  "repeat": true,
+                  "ms": 26192
+                },
+                {
+                  "shift": false,
+                  "repeat": true,
+                  "ms": 26301.000000000004
+                },
+                {
+                  "shift": true,
+                  "repeat": false,
+                  "ms": 26956
+                },
+                {
+                  "shift": false,
+                  "repeat": false,
+                  "ms": 27617
+                },
+                {
+                  "shift": false,
+                  "repeat": true,
+                  "ms": 27747
+                },
+                {
+                  "shift": false,
+                  "repeat": true,
+                  "ms": 27792
+                },
+                {
+                  "shift": false,
+                  "repeat": true,
+                  "ms": 27895
+                }
+              ],
+              "patroon": "lang-800"
+            },
+            {
+              "selectie": {
+                "anchor": {
+                  "story": "body",
+                  "paraId": "60638A83",
+                  "offset": 70
+                },
+                "head": {
+                  "story": "body",
+                  "paraId": "60638A83",
+                  "offset": 62
+                }
+              },
+              "keydowns": [
+                {
+                  "shift": true,
+                  "repeat": false,
+                  "ms": 28817
+                },
+                {
+                  "shift": true,
+                  "repeat": false,
+                  "ms": 29652
+                },
+                {
+                  "shift": true,
+                  "repeat": false,
+                  "ms": 30487.000000000004
+                },
+                {
+                  "shift": true,
+                  "repeat": false,
+                  "ms": 31321
+                },
+                {
+                  "shift": true,
+                  "repeat": false,
+                  "ms": 32156
+                },
+                {
+                  "shift": true,
+                  "repeat": false,
+                  "ms": 32989
+                },
+                {
+                  "shift": true,
+                  "repeat": false,
+                  "ms": 33823
+                },
+                {
+                  "shift": true,
+                  "repeat": false,
+                  "ms": 34658
+                }
+              ],
+              "patroon": "kort-12-met-pauze"
+            }
+          ]
+        },
+        "exports": [],
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        },
+        "omgeving": {
+          "dpr": 1,
+          "zoom": "100%",
+          "fontHelper": "undefined",
+          "pixelHelper": "undefined"
+        },
+        "bronfixture_exact": true
+      },
+      {
+        "ronde": "tabguard2-C",
+        "variant": "C",
+        "geslaagd": true,
+        "gegevens": {
+          "invoer": " TABGUARDPROEF",
+          "hold_voor_sluiten": {
+            "gestart": true,
+            "ready": true,
+            "vrij": false,
+            "restore": false
+          },
+          "hold_na": {
+            "gestart": true,
+            "ready": true,
+            "vrij": true,
+            "restore": true
+          },
+          "ipc_descriptor": {
+            "configurable": false,
+            "writable": false,
+            "type": "function"
+          },
+          "tab_gesloten_voor_vrijgave": true,
+          "geen_kopie_voor_sluiten": true,
+          "geen_verouderd_herstelbestand": true,
+          "dialoog": "Unsaved changes\n\nDo you want to save the changes to Ontwerpnotitie.docx before closing it?\nCancel\nDon’t save\nSave\n"
+        },
+        "exports": [
+          {
+            "naam": "eigen-werk-voor-sluiten.docx",
+            "bytes": 54971,
+            "sha256": "02cd09f8447198bd3d60f3fc77e55e81b225fc0277908eafb1372ac2edafa27d",
+            "nieuwe_tekens": 14,
+            "tekst_exacte_prefix": true,
+            "tabellen_xml_exact": 128,
+            "styles_settings_bytegelijk": true,
+            "afwijkende_gedeelde_delen": [
+              "docProps/core.xml",
+              "word/document.xml"
+            ],
+            "ontbrekende_delen": [],
+            "extra_delen": []
+          },
+          {
+            "naam": "vastgehouden-herstel.docx",
+            "bytes": 54971,
+            "sha256": "440303f332f10267990f86bd5422d1e23080b91dbd4288b9739811aeb1d3b024",
+            "nieuwe_tekens": 14,
+            "tekst_exacte_prefix": true,
+            "tabellen_xml_exact": 128,
+            "styles_settings_bytegelijk": true,
+            "afwijkende_gedeelde_delen": [
+              "docProps/core.xml",
+              "word/document.xml"
+            ],
+            "ontbrekende_delen": [],
+            "extra_delen": []
+          }
+        ],
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        },
+        "omgeving": {
+          "dpr": 1,
+          "zoom": "100%",
+          "fontHelper": "undefined",
+          "pixelHelper": "undefined"
+        },
+        "bronfixture_exact": true
+      },
+      {
+        "ronde": "tabguard2-D",
+        "variant": "D",
+        "geslaagd": true,
+        "gegevens": {
+          "invoer": " TABGUARDPROEF",
+          "hold_voor_sluiten": {
+            "gestart": true,
+            "ready": true,
+            "vrij": false,
+            "restore": false
+          },
+          "hold_na": {
+            "gestart": true,
+            "ready": true,
+            "vrij": true,
+            "restore": true
+          },
+          "ipc_descriptor": {
+            "configurable": false,
+            "writable": false,
+            "type": "function"
+          },
+          "tab_gesloten_voor_vrijgave": true,
+          "geen_kopie_voor_sluiten": true,
+          "geen_verouderd_herstelbestand": true,
+          "dialoog": "Unsaved changes\n\nDo you want to save the changes to Ontwerpnotitie.docx before closing it?\nCancel\nDon’t save\nSave\n"
+        },
+        "exports": [
+          {
+            "naam": "eigen-werk-voor-sluiten.docx",
+            "bytes": 54971,
+            "sha256": "0be5810fdff4152bbaeb845b73b80056ae372540a7b2511a125eebc782920aac",
+            "nieuwe_tekens": 14,
+            "tekst_exacte_prefix": true,
+            "tabellen_xml_exact": 128,
+            "styles_settings_bytegelijk": true,
+            "afwijkende_gedeelde_delen": [
+              "docProps/core.xml",
+              "word/document.xml"
+            ],
+            "ontbrekende_delen": [],
+            "extra_delen": []
+          },
+          {
+            "naam": "vastgehouden-herstel.docx",
+            "bytes": 54973,
+            "sha256": "e7310006236e8d82ee5dafe95d6e226fbca3ba901a6123959dda9c5f79e452ba",
+            "nieuwe_tekens": 14,
+            "tekst_exacte_prefix": true,
+            "tabellen_xml_exact": 128,
+            "styles_settings_bytegelijk": true,
+            "afwijkende_gedeelde_delen": [
+              "docProps/core.xml",
+              "word/document.xml"
+            ],
+            "ontbrekende_delen": [],
+            "extra_delen": []
+          }
+        ],
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        },
+        "omgeving": {
+          "dpr": 1,
+          "zoom": "100%",
+          "fontHelper": "undefined",
+          "pixelHelper": "undefined"
+        },
+        "bronfixture_exact": true
+      }
+    ],
+    "visueel": [
+      {
+        "modus": "invoer",
+        "volledig_verschil_bbox": null,
+        "documentvak_verschil_bbox": null
+      },
+      {
+        "modus": "selectie",
+        "volledig_verschil_bbox": null,
+        "documentvak_verschil_bbox": null
+      }
+    ],
+    "scope": "Vier onvertraagde echte30s-publicaties tijdens fysiek typen/selectie; twee afzonderlijke hostcallbackbarrières vóór publicatie met fysiek sluiten eigen tab; één toetsdiagnose. Geen IPCbarrière of native na-schrijfguardacceptatie, geen algemene latentie-/FPS/paint-/65pagina/functiedekking. Drie harnasafkeuringen (geen overlap/lang aanslaan) en twee niet-toetsbare IPC-opzetten integraal behouden."
+  },
+  "bronbindingen": {
+    "src/editors.tsx": "70cc4e4d5e08e763d955b149a85422ebd0d9ea3d8040d577f64d30109f3e5e27",
+    "src/tekst/gedeeld/interneOpslag.ts": "852f365fd9cd405a9dcd7e2fe3d00ddbc493d82de622c78cbebed6fd188b157c",
+    "src/tekst/info/opslaan.ts": "c10454e2faa99396739a73901fa357b4d04f7d681a5c73721c89c3861f572826",
+    "src/useHerstel.tsx": "70336af7e8e4898e0b6a29618ec0d248a4dcdb252a4387e4ff18123f098ae837",
+    "src/herstelPublicatie.ts": "fd8e204f5555b87973ca1dca9a9d8418ae8034cabc8016ef91cf5d2d159b81d3",
+    "src/herstel.ts": "e29fdff64edef5a6c11385bf8bb7c4e9d9f23104e1841b176ba19c998731031f",
+    "patches/@betteroffice__docx-react@0.5.1.patch": "5e52bec939a8a3c235022f47d85da51ddf9680f4787d1da2ece993fddea32ae5",
+    "pnpm-lock.yaml": "c96ed81a044ccc864aa1c76f290dfaac3853062012121eabbf31a421e6f4eb77"
+  },
+  "harnas_grenzen": {
+    "eerste_geen_overlap": "De bron was exact, maar de echte herstelpublicatie kwam ná het getoetste invoervenster; harnascode1 behouden.",
+    "lange_toetsen": "C én D halen geen8selectieposities bij acht800ms-chords. Afzonderlijke echte diagnose:40Leftkeydowns,32zonderShift,24repeat; korte12ms-chords met800ms-pauzes geven8Shiftkeydowns zonderrepeat en8bronposities. Geen selectieassertie versoepeld.",
+    "ipc_niet_toetsbaar": "Beide IPC-opzetten afgekeurd vóór toetsmutatie: Tauri.invoke is niet configureerbaar én niet schrijfbaar. Niet omzeild; de latere proef houdt uitsluitend de echte hostherstelcallbackuitkomst vast en toetst uiteindelijke afwezigheid na sluiten, geen late native schrijfopdracht.",
+    "onderbreking": "Overkoepelende tweede proefreeks bewust gestopt na lange-toetsafkeuring; lopende C-proef rondde af. Twee geplande lange-selectieronden niet gestart. Dit stopte alleen het eigen harnas, niet het ontwikkeldoel of de automatisering.",
+    "visueel": "C/D-invoer- en selectie-eindbeelden geheel RGB-exact. Kandidaatselectiebeeld en startbeeld na fysiek sluiten bekeken. Selectieteller meldt1teken bij8bronposities en blijft onjuist; geen volledige glyph/layout/65paginaacceptatie."
+  },
+  "publicatie_semantiek": [
+    "useHerstel gebruikt de ongewijzigde30s-timer. Vier positieve overlapronden veranderen timer, callbacks, engine en IPC niet; Python observeert alleen eigen echte herstelmetadata/.bin. Fysieke1108ASCII-invoer en acht korte12ms-Shift+Left met800ms-pauzes. Geen snelle-invoer- of selectielatentieacceptatie.",
+    "Tijdens input staat de echte herstelkopie in het publicatievenster met exact746nieuwe tekens als prefix van1108; de levende bron houdt alle1108. Tijdens selectie is de kopie1108tekens volledig. Tabellen/styles/settings exact. Bronselectie8posities en Undo/Redo exact in alle vier ronden.",
+    "geldig controleert documentobject/documentId, gewijzigde tab en opslagmoment; geen gelijkheid met de vóór export vastgelegde versie. Versie wordt voor kopieNodig en bewaard gebruikt. Een consistente eerdere invoerprefixtoestand is dus toegestaan. Geen niet-bestaande versievoorwaarde als getoetst opvoeren.",
+    "De twee tabguard2-ronden houden uitsluitend de uitkomst van de daadwerkelijk door de normale timer aangeroepen hostherstelcallback vast. Echte exportbytes en apart volledig eigen werk vooraf vastgelegd; eigen tab fysiek gesloten via echte discarddialoog. Daarna uitkomst vrijgegeven en uiteindelijk geen.bin/.json in eigen herstelpad. Hostcallbackdescriptor exact hersteld; geen SDK/inputbron gewijzigd.",
+    "Deze tabguardproef observeert de uiteindelijke afwezigheid van herstelbestanden na sluiting en vertraagde callbackuitkomst. Zij meet geen native IPC-opdrachten en bewijst geen blokkering vóór of opruiming ná een werkelijk vertraagde native schrijfopdracht. Native na-schrijfguard blijft afzonderlijk open; bestaande unitcontracten omvatten dat pad.",
+    "De twee IPC-harnassen werden vóór toetsmutatie afgekeurd: invoke is niet configureerbaar én niet schrijfbaar, bevestigd in latere normale processen. Niet omzeild. Lange-toetsafkeuringen blijven echte afgekeurde proeven; aanvullende fysieke diagnose verklaart het onjuiste toetsrecept met40Leftkeydowns/32zonderShift/24repeat. Korte aanslagen geven exact8Shiftkeydowns zonderrepeat."
+  ],
+  "controles": {
+    "gericht": {
+      "code": 0,
+      "duur_s": 4.593698652926832,
+      "opdracht": [
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "src/herstel.test.ts",
+        "src/herstelPublicatie.test.ts",
+        "src/tekst/gedeeld/interneOpslag.test.ts",
+        "src/tekst/info/opslaan.test.ts",
+        "--maxWorkers=2"
+      ]
+    },
+    "resultaat": "4bestanden/19tests groen: herstel4, herstelPublicatie5, interneOpslag2, opslaan8. Verwachte stderr bij bestaande test met ongeldig zip-pakket bewaard. Geen nieuwe producttests toegevoegd.",
+    "documenten": "Twaalf vastgelegde exportresultaten plus vier eindduplicaten: vier echte herstelbestanden, vier latere SDKexports, twee vastgehouden echte hostexportuitkomsten en twee aparte eigen werkexports vóór sluiten. Alle tekst prefix-/eindexact,128tabellen XML-exact en styles/settings bytegelijk; pakketdeelverschillen apart vastgelegd. Geen volledig pakket-/bodyopmaakbehoud geclaimd.",
+    "visueel": "C/D-invoer- en C/D-selectiebeelden volledig RGB-exact. Kandidaatselectie- en startbeeld na fysiek sluiten bekeken. Selectieteller blijft1teken bij8bronposities; geen volledige glyph/layout/65pagina/functiedekking.",
+    "behoud": {
+      "desktopreferenties_exact": 107,
+      "oudere_onderzoeksbinaries_exact": 5,
+      "dist_byte_mode_mtime_exact": 529,
+      "vendor_wasm_exact": true,
+      "productcode_gewijzigd": false,
+      "totaal_desktopreferenties": 107
+    }
+  },
+  "niet_uitgevoerd": [
+    "Geen productovername, nieuwe build, TypeScript of volledige suite deze bewijsstap; getrackte productcode ongewijzigd.",
+    "Geen werkelijke vertraagde native schrijfopdracht: IPC-opzet niet toetsbaar. Geen volledige handmatig opslaan/andere tab/herstart/herstellen/crash-/hostopen-/versleutelingsacceptatie.",
+    "Eerdere gezamenlijke mutatie/Undo/Redo/extra-lezingen/documentwissel/herstel-afkeuring niet herhaald of opgelost; native SDK-loadproeven van vorige stap blijven apart bewijs.",
+    "Geen Windows/macOS/schema3/andere edities/installers/hosted/CI/release-acceptatie of Rustworkspace-tests; geen Rustbron gewijzigd.",
+    "Geen prestatiewinst uit deze overlapproeven of volledige ernstige-lag/stabiliteits-/issue-/migratievoltooiing."
+  ],
+  "volgende_stap": "Neem de kleine herstel-only voorcontrolewijziging nu gecontroleerd over in src/editors.tsx: ontbrekende ref en gewone opslag houden documentNotReady, herstel gebruikt bestaande flush/save. Behoud de expliciete gewijzigde projectiefoutsemantiek en alle bron-/sessie/publicatieguards. Toets echte nieuwe productbron met passende regressies/TypeScript/frontend/native bronbouw en huidige native vergelijking/30s-overlap. Onderzoek eerdere gezamenlijke mutatie/Undo/Redo/laad/herstelrace afzonderlijk verder; geen issue sluiten op basis van deze beperkte bronintegratie. Database laatst.",
+  "archief": {
+    "pad": "docs/tests/2026-12-01-writer-native-herstel-invoer.tar.gz",
+    "bytes": 4252586,
+    "sha256": "6e2d44a3082e7ae27e0aa7cc4c6bd0a492d550e884cd7de05a686df8fad18553",
+    "leden": {
+      "afhankelijkheden/basis-native.py": {
+        "bytes": 59207,
+        "sha256": "b23523fefe6d201ad72dcd4c0aba79aae7436300cd48b50b05adf4b8b83f92f7"
+      },
+      "afhankelijkheden/webkit_inspector.py": {
+        "bytes": 8924,
+        "sha256": "91b9140e133162cac2e2c22a3b91884c13c6855f9bd0e7c49f6bebc25e35fe43"
+      },
+      "afhankelijkheden.json": {
+        "bytes": 243,
+        "sha256": "42bd94b36f78a98a8752ca130f6ed42836bca42012d8be46a5ef7abe04ea464b"
+      },
+      "behoud-na.log": {
+        "bytes": 115,
+        "sha256": "dc1d818e0a1094c998a76477d74482a1d4a0f5951e976e73044315881546167c"
+      },
+      "behoud.json": {
+        "bytes": 214,
+        "sha256": "7b7b093278cfff4cb7f0d492ce34906f56d0c97eb227f94858650ef1d52d369f"
+      },
+      "behoud.py": {
+        "bytes": 1659,
+        "sha256": "a300052949ae66b410504cb7d913faef01a32edfa16fc7e255c83c1efbb8cf6a"
+      },
+      "controle.json": {
+        "bytes": 35008,
+        "sha256": "f8996b583edcc18047da21634c4e87395d1255432c4fad75e75c890aec506e8a"
+      },
+      "controle.py": {
+        "bytes": 5837,
+        "sha256": "0e7da4593b27191dbca7c8aca913d4feec733fa3271b84e5dbc4bee924a195f9"
+      },
+      "eerste-geen-overlap/native-invoer-D/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "eerste-geen-overlap/native-invoer-D/afgekeurd.png": {
+        "bytes": 224449,
+        "sha256": "8adfb3d81e4134233b5236285bd17ea769c71fe7a844f02cd3a4fe27bdb390ac"
+      },
+      "eerste-geen-overlap/native-invoer-D/herstel-meta.json": {
+        "bytes": 90,
+        "sha256": "803acb59c8359efd4ef28acba7d9fa881732a7c29a056372813521fd524bb88c"
+      },
+      "eerste-geen-overlap/native-invoer-D/herstel.docx": {
+        "bytes": 55020,
+        "sha256": "c3365a3ca31433757c11a211aff530674973cc725b4013fc800d8f5c2ac1bf15"
+      },
+      "eerste-geen-overlap/native-invoer-D/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "eerste-geen-overlap/native-invoer-D/rapport.json": {
+        "bytes": 4024,
+        "sha256": "12c9fc49cf32182f5ad595acea89c82c3b807fad8059186f9577a0a8dd8b9702"
+      },
+      "eerste-geen-overlap/proef-invoer-D.json": {
+        "bytes": 41,
+        "sha256": "1695b4233078fa9ddd3e0a2ee59e8bb558570d1a5aece8a8a1cfde2910aeb0cb"
+      },
+      "eerste-geen-overlap/proef-invoer-D.log": {
+        "bytes": 5019,
+        "sha256": "2dec0d4822e458f2cd68235c93cab6d3b6cd7e11c19cc9fe72cf1d19abc3773e"
+      },
+      "eerste-geen-overlap/proef-invoer-D.py": {
+        "bytes": 17765,
+        "sha256": "b41211dec426d4ef25d33133ff7dc330054e718f990fa56df8967383611a909c"
+      },
+      "eerste-geen-overlap/start-invoer-D.py": {
+        "bytes": 969,
+        "sha256": "8015f6c768421065777d36132b9d15b909d1c9333733db34ba1ecff5a59d322c"
+      },
+      "gericht.json": {
+        "bytes": 239,
+        "sha256": "af8faca1ce4880c6fa3007df8400c2a7c2811452c8a315d846d44059da3acb8e"
+      },
+      "gericht.log": {
+        "bytes": 1398,
+        "sha256": "5efc67a52f801d84943e2a432af0dc80f0fe30341ba4663e4482f78884bf9ce3"
+      },
+      "harnas-grenzen.json": {
+        "bytes": 1211,
+        "sha256": "f13606d5b59abe673715b1383ca9954260c6b3b7bd5e1db2cdf268ae8bc7f8fa"
+      },
+      "herstel-bron.ts": {
+        "bytes": 8719,
+        "sha256": "e29fdff64edef5a6c11385bf8bb7c4e9d9f23104e1841b176ba19c998731031f"
+      },
+      "herstelPublicatie-bron.ts": {
+        "bytes": 682,
+        "sha256": "fd8e204f5555b87973ca1dca9a9d8418ae8034cabc8016ef91cf5d2d159b81d3"
+      },
+      "ipc-hold.js": {
+        "bytes": 1255,
+        "sha256": "a7c73232181684a6e7daae4aafcf0d1b8062d1160448213a62a0d4f26fb52b39"
+      },
+      "maak-tabguard.py": {
+        "bytes": 4094,
+        "sha256": "56189f4ed0fc371981094afd18294278b40483f9821e0128afca5d6da8083b6f"
+      },
+      "maak-tabguard2.py": {
+        "bytes": 1186,
+        "sha256": "9252d67f8e6a7b41f431bde07992868e32c5117011f73d7e6ec2f053176f931e"
+      },
+      "maak-toetsdiagnose.py": {
+        "bytes": 2200,
+        "sha256": "647f268562defce0b660a85422b6f4f632f0d31c21e996e6181eb427a1ac6400"
+      },
+      "maak.py": {
+        "bytes": 6543,
+        "sha256": "0cf4fc2d38928799c50d4403d4d96ca84ec5531b809dccd0e630fb4242318977"
+      },
+      "maak2.py": {
+        "bytes": 7212,
+        "sha256": "5e062ee5fa0fd101b31a560e2f9e75b6152a6c859292def8717bfe4183d26e22"
+      },
+      "maak3.py": {
+        "bytes": 2259,
+        "sha256": "022295b7a57915192d24cec9ec5d044f87b85de1acbdff0a88117338830246f2"
+      },
+      "native-invoer-C/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-invoer-C/afgekeurd.png": {
+        "bytes": 223919,
+        "sha256": "293697750c8a7d9c30893a4e305bd023fc09268cf96ab8013dd0a0d2d3862583"
+      },
+      "native-invoer-C/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-invoer-C/rapport.json": {
+        "bytes": 2967,
+        "sha256": "cf7a2aafef253779a828723c77829f784b0eeebf1f9d67a6f1bc0cde0ebb53f8"
+      },
+      "native-invoer-D/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-invoer-D/afgekeurd.png": {
+        "bytes": 223919,
+        "sha256": "293697750c8a7d9c30893a4e305bd023fc09268cf96ab8013dd0a0d2d3862583"
+      },
+      "native-invoer-D/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-invoer-D/rapport.json": {
+        "bytes": 2968,
+        "sha256": "280ea2ee189ab416dd1ad3a1a98d92772054b53715ada7e2176399b6e0d44def"
+      },
+      "native-rond2-invoer-C/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-rond2-invoer-C/bewaard.docx": {
+        "bytes": 55019,
+        "sha256": "fd3e8b6e7cdbe58bbdf732e0350afba286229d27d4fe85971f1660d7b2ba7c7b"
+      },
+      "native-rond2-invoer-C/herstel-einde.docx": {
+        "bytes": 55005,
+        "sha256": "eea1a479a7edb87095398c355b03912729a7d8dd06fef4c3009b92d8905d1251"
+      },
+      "native-rond2-invoer-C/herstel-meta-einde.json": {
+        "bytes": 90,
+        "sha256": "3149973997b8ef632f0028aaf2f886185b753f48e76a85fa03848bf61bb206fc"
+      },
+      "native-rond2-invoer-C/herstel-meta.json": {
+        "bytes": 90,
+        "sha256": "3149973997b8ef632f0028aaf2f886185b753f48e76a85fa03848bf61bb206fc"
+      },
+      "native-rond2-invoer-C/herstel.docx": {
+        "bytes": 55005,
+        "sha256": "eea1a479a7edb87095398c355b03912729a7d8dd06fef4c3009b92d8905d1251"
+      },
+      "native-rond2-invoer-C/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-rond2-invoer-C/rapport.json": {
+        "bytes": 3626554,
+        "sha256": "b9debcb6cab017abc8402e17951d58127a192cef47b4249e80e6d37708a36b64"
+      },
+      "native-rond2-invoer-C/selectie-na-herstel.png": {
+        "bytes": 155027,
+        "sha256": "6500e6ec2fa5fb190eccf458a994ae4a1ebacba9dcd6208099304eecbe6a7e66"
+      },
+      "native-rond2-invoer-D/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-rond2-invoer-D/bewaard.docx": {
+        "bytes": 55020,
+        "sha256": "1d9b4f3101a0d3fb804dba6aaefe779dbb38470f147911a0706d67fd675fbc1d"
+      },
+      "native-rond2-invoer-D/herstel-einde.docx": {
+        "bytes": 55005,
+        "sha256": "bd43ea6e87bbcb2f20e33a3eaa24d7646b9e2efad1b0e55fa22891e7247c2b5b"
+      },
+      "native-rond2-invoer-D/herstel-meta-einde.json": {
+        "bytes": 90,
+        "sha256": "4d13268307b32a450c76aed64530b058c43d59214201440da55d8fd7726ac800"
+      },
+      "native-rond2-invoer-D/herstel-meta.json": {
+        "bytes": 90,
+        "sha256": "4d13268307b32a450c76aed64530b058c43d59214201440da55d8fd7726ac800"
+      },
+      "native-rond2-invoer-D/herstel.docx": {
+        "bytes": 55005,
+        "sha256": "bd43ea6e87bbcb2f20e33a3eaa24d7646b9e2efad1b0e55fa22891e7247c2b5b"
+      },
+      "native-rond2-invoer-D/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-rond2-invoer-D/rapport.json": {
+        "bytes": 3626538,
+        "sha256": "ffd275ac8818a39f1a3503fb232ea1d4d6cd8c6b5262e088e8400c3491a66608"
+      },
+      "native-rond2-invoer-D/selectie-na-herstel.png": {
+        "bytes": 155027,
+        "sha256": "6500e6ec2fa5fb190eccf458a994ae4a1ebacba9dcd6208099304eecbe6a7e66"
+      },
+      "native-rond2-selectie-C/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-rond2-selectie-C/bewaard.docx": {
+        "bytes": 55019,
+        "sha256": "99752d10f5f28925337ba5e920fc86c9f47e14f143280c722a91d5174c12a87d"
+      },
+      "native-rond2-selectie-C/herstel-einde.docx": {
+        "bytes": 55019,
+        "sha256": "49f2fb726ca2bbecd44f5f5d29dd5f8553e7dc97901a99d121ca812e95572493"
+      },
+      "native-rond2-selectie-C/herstel-meta-einde.json": {
+        "bytes": 90,
+        "sha256": "055c6ed0c2925f10b8f105f18c0fb88d8f93651289c5e140b868a751bfcef0fd"
+      },
+      "native-rond2-selectie-C/herstel-meta.json": {
+        "bytes": 90,
+        "sha256": "055c6ed0c2925f10b8f105f18c0fb88d8f93651289c5e140b868a751bfcef0fd"
+      },
+      "native-rond2-selectie-C/herstel.docx": {
+        "bytes": 55019,
+        "sha256": "49f2fb726ca2bbecd44f5f5d29dd5f8553e7dc97901a99d121ca812e95572493"
+      },
+      "native-rond2-selectie-C/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-rond2-selectie-C/rapport.json": {
+        "bytes": 3626559,
+        "sha256": "2b94fd3bc9bf76d8d434210031e28d67e14df753279c2c62906cecd28815a029"
+      },
+      "native-rond2-selectie-C/selectie-na-herstel.png": {
+        "bytes": 224322,
+        "sha256": "fae9b1b7324e945355b476023ec8febf215e84117e7fd5b3bef82b35399a97ab"
+      },
+      "native-rond2-selectie-D/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-rond2-selectie-D/bewaard.docx": {
+        "bytes": 55020,
+        "sha256": "04b7d235fef0b2e5bf2437c8572fe214fa406a9bf27cc82c6666c66d5d464e17"
+      },
+      "native-rond2-selectie-D/herstel-einde.docx": {
+        "bytes": 55019,
+        "sha256": "bdbf64822e92ab0303bae8024dd893205488e9eb108ba38c26447ca2508b7ff6"
+      },
+      "native-rond2-selectie-D/herstel-meta-einde.json": {
+        "bytes": 90,
+        "sha256": "0ab52a4a8d33b653d8e94f0b07dc3d3b7eb7feeee192479dd0edb53daaf23a94"
+      },
+      "native-rond2-selectie-D/herstel-meta.json": {
+        "bytes": 90,
+        "sha256": "0ab52a4a8d33b653d8e94f0b07dc3d3b7eb7feeee192479dd0edb53daaf23a94"
+      },
+      "native-rond2-selectie-D/herstel.docx": {
+        "bytes": 55019,
+        "sha256": "bdbf64822e92ab0303bae8024dd893205488e9eb108ba38c26447ca2508b7ff6"
+      },
+      "native-rond2-selectie-D/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-rond2-selectie-D/rapport.json": {
+        "bytes": 3626631,
+        "sha256": "40e0672e398d4698877252cad4496e5076774d4cdec979cd5ce8a18f87dbb995"
+      },
+      "native-rond2-selectie-D/selectie-na-herstel.png": {
+        "bytes": 224322,
+        "sha256": "fae9b1b7324e945355b476023ec8febf215e84117e7fd5b3bef82b35399a97ab"
+      },
+      "native-tabguard-C/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-tabguard-C/afgekeurd.png": {
+        "bytes": 171853,
+        "sha256": "3072501a923db226a2f7e3eb14258ebe6c6151dc85b896adbe19dba324c9cb95"
+      },
+      "native-tabguard-C/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-tabguard-C/rapport.json": {
+        "bytes": 1788,
+        "sha256": "7afce6812d8e88652e8d4a4d35cdef358e58420d6143b77f8ebeb922d4715614"
+      },
+      "native-tabguard-D/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-tabguard-D/afgekeurd.png": {
+        "bytes": 171853,
+        "sha256": "3072501a923db226a2f7e3eb14258ebe6c6151dc85b896adbe19dba324c9cb95"
+      },
+      "native-tabguard-D/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-tabguard-D/rapport.json": {
+        "bytes": 1788,
+        "sha256": "bcd3f35088d09e1f4a62d7b550f45694778615320fd416c2da03f28e1f32ac0a"
+      },
+      "native-tabguard2-C/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-tabguard2-C/eigen-werk-sluitvraag.png": {
+        "bytes": 155977,
+        "sha256": "5397faf3bbf8667adefaf08c4760f4ef2ce1c2e9d8be82090d5a4cfb12959061"
+      },
+      "native-tabguard2-C/eigen-werk-voor-sluiten.docx": {
+        "bytes": 54971,
+        "sha256": "02cd09f8447198bd3d60f3fc77e55e81b225fc0277908eafb1372ac2edafa27d"
+      },
+      "native-tabguard2-C/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-tabguard2-C/rapport.json": {
+        "bytes": 67980,
+        "sha256": "11427ca961c0b6fce680d3b9caa8716dbbb0ee7feaaadd4c7c57741480bcec22"
+      },
+      "native-tabguard2-C/start-na-sluiten.png": {
+        "bytes": 154905,
+        "sha256": "0ab5050220f2a5bcb1c460b7295d323ebefd76537ee4c0723eb9ae43ad7c4dc0"
+      },
+      "native-tabguard2-C/vastgehouden-herstel.docx": {
+        "bytes": 54971,
+        "sha256": "440303f332f10267990f86bd5422d1e23080b91dbd4288b9739811aeb1d3b024"
+      },
+      "native-tabguard2-D/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-tabguard2-D/eigen-werk-sluitvraag.png": {
+        "bytes": 155977,
+        "sha256": "a6b302f6a3a9469f8387d4d091b50cc5ad64090e0974d975c58d8fb9b59b5916"
+      },
+      "native-tabguard2-D/eigen-werk-voor-sluiten.docx": {
+        "bytes": 54971,
+        "sha256": "0be5810fdff4152bbaeb845b73b80056ae372540a7b2511a125eebc782920aac"
+      },
+      "native-tabguard2-D/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-tabguard2-D/rapport.json": {
+        "bytes": 67980,
+        "sha256": "c53cbe94a216c2435923a6bb35027cc7586e36ca7b4b4d846a99f490ea8a523b"
+      },
+      "native-tabguard2-D/start-na-sluiten.png": {
+        "bytes": 154686,
+        "sha256": "0643a556af0609e1b967c1417f85d9aeba8d73bd54d64457f6f7ab4fc25126c4"
+      },
+      "native-tabguard2-D/vastgehouden-herstel.docx": {
+        "bytes": 54973,
+        "sha256": "e7310006236e8d82ee5dafe95d6e226fbca3ba901a6123959dda9c5f79e452ba"
+      },
+      "native-toetsdiagnose/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-toetsdiagnose/korte-toetsen.png": {
+        "bytes": 154195,
+        "sha256": "3098b205c199d11868f3d20a349e63cd9f66a338787456c1b5aa7095603f3705"
+      },
+      "native-toetsdiagnose/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-toetsdiagnose/rapport.json": {
+        "bytes": 3626541,
+        "sha256": "0cdae42713d41005058a4371721630db8a0ad934e4ca6d2bc9e64040eff35a24"
+      },
+      "productstand.json": {
+        "bytes": 784,
+        "sha256": "088db8dab13a0104b35e90c25dd5db51d8c7e2ca0ad2194eb1cd3f3221e5fb5a"
+      },
+      "proef-invoer-C.json": {
+        "bytes": 41,
+        "sha256": "9559b76ac4ee8f87ec123a0a43af1998517a4486327a629a7705d166ef62b521"
+      },
+      "proef-invoer-C.log": {
+        "bytes": 5851,
+        "sha256": "b45f0da16fc6a606278c367a23678db267672bf9edf328585b4fed7bfeb434b4"
+      },
+      "proef-invoer-C.py": {
+        "bytes": 17562,
+        "sha256": "d1f129ea78e08f1552b4af1c7b98c781855a8f0ee473fcf25b19be424a0e0172"
+      },
+      "proef-invoer-D.json": {
+        "bytes": 41,
+        "sha256": "94b01e3a872776c291a000c6a7f1c4ae53d37458f84e0e5d90612cf4d96254d9"
+      },
+      "proef-invoer-D.log": {
+        "bytes": 5851,
+        "sha256": "a0dad32942ef8cb26b0ad59b4069afe391762199db6a4bf27e84f6e56dc1da51"
+      },
+      "proef-invoer-D.py": {
+        "bytes": 17562,
+        "sha256": "51d69876c10b32b09ae2e0d52b6a03bf1c3bbd20a1bea9567bf750039bbe8b3c"
+      },
+      "proef-rond2-invoer-C.json": {
+        "bytes": 42,
+        "sha256": "de6f61655726f8ad7434a4b0d4ac719f741815761e209c098ac80629478987f5"
+      },
+      "proef-rond2-invoer-C.log": {
+        "bytes": 3705,
+        "sha256": "8ce11e23beb67d47da6b24df78c3c2b8df2d032fcbcdcf2790071821943e1f58"
+      },
+      "proef-rond2-invoer-C.py": {
+        "bytes": 18618,
+        "sha256": "3002f8e0889b84936ab1b830c959acefb52374e038964939d06a74a13fe5ec24"
+      },
+      "proef-rond2-invoer-D.json": {
+        "bytes": 41,
+        "sha256": "3a8cedb13deed4da1c680be8cbebd80d480088ee33e07950679f7e465fa2883a"
+      },
+      "proef-rond2-invoer-D.log": {
+        "bytes": 3705,
+        "sha256": "fed682033826a2470fe1338af9029d554304885c9780a701a38462f7ab080453"
+      },
+      "proef-rond2-invoer-D.py": {
+        "bytes": 18618,
+        "sha256": "088e5fc9d50337166e1ede768069903f7227a4ad53634ede9ed23a3245345f86"
+      },
+      "proef-rond2-selectie-C.json": {
+        "bytes": 41,
+        "sha256": "fdc3f42e10ca2e90da736114b4d527f0e2514bfc4445591b4d42f0b95feacaad"
+      },
+      "proef-rond2-selectie-C.log": {
+        "bytes": 3705,
+        "sha256": "0c44fb2bbbed72e0b6cdb9e5949f83fdaa7f4aca1fc6c947b6ca401aa0dce884"
+      },
+      "proef-rond2-selectie-C.py": {
+        "bytes": 18618,
+        "sha256": "3002f8e0889b84936ab1b830c959acefb52374e038964939d06a74a13fe5ec24"
+      },
+      "proef-rond2-selectie-D.json": {
+        "bytes": 41,
+        "sha256": "51fd00334ed5a80d164c71844ec57ee49196609a5095024a26a531f5bacce61c"
+      },
+      "proef-rond2-selectie-D.log": {
+        "bytes": 3705,
+        "sha256": "2189b088edc60d9c0c7c275d3bc472cc5a9a557297dcb41db5aeb3ec6b4cf26a"
+      },
+      "proef-rond2-selectie-D.py": {
+        "bytes": 18618,
+        "sha256": "088e5fc9d50337166e1ede768069903f7227a4ad53634ede9ed23a3245345f86"
+      },
+      "proef-selectie-C.py": {
+        "bytes": 17562,
+        "sha256": "d1f129ea78e08f1552b4af1c7b98c781855a8f0ee473fcf25b19be424a0e0172"
+      },
+      "proef-selectie-D.py": {
+        "bytes": 17562,
+        "sha256": "51d69876c10b32b09ae2e0d52b6a03bf1c3bbd20a1bea9567bf750039bbe8b3c"
+      },
+      "proef-tabguard-C.json": {
+        "bytes": 42,
+        "sha256": "389a27a023eae2808ad4166efe99a08ab3c5d01819d60227a9f8e7231f2c54dd"
+      },
+      "proef-tabguard-C.log": {
+        "bytes": 5238,
+        "sha256": "4c6794fa794699c5fb47e909f6fbb550e4676ac3f26717e1f7033bac0ec612eb"
+      },
+      "proef-tabguard-C.py": {
+        "bytes": 15831,
+        "sha256": "c605badaa776fd41ce9869d04be42a3a024ecab5af39fb4936f2a187c402d7b4"
+      },
+      "proef-tabguard-D.json": {
+        "bytes": 42,
+        "sha256": "636bfb4d20d5bbbddd7158d8407565addb2176adcad3c5343a53002559bb77db"
+      },
+      "proef-tabguard-D.log": {
+        "bytes": 5238,
+        "sha256": "2da9035227eda4208a295f36166607d3251a3b19b6b82fd449e6a450bab66769"
+      },
+      "proef-tabguard-D.py": {
+        "bytes": 15831,
+        "sha256": "039d945f93a1a25780f3a84f458e77092d28047daf40a75bc3f32aa95f30f626"
+      },
+      "proef-tabguard2-C.json": {
+        "bytes": 41,
+        "sha256": "ceb73f3c9214d9f1306278131f10784b7cc28687aaff234b82226eba173e33cd"
+      },
+      "proef-tabguard2-C.log": {
+        "bytes": 3705,
+        "sha256": "5cb8c1827dac56d3ed64ea692a8a14d3a15c89dc2128369336c02a3dd0ee8b5f"
+      },
+      "proef-tabguard2-C.py": {
+        "bytes": 15906,
+        "sha256": "e0c808acc44ab6b9a65ebe07cd6827cda4897862bcd353304f6d3de904420e4e"
+      },
+      "proef-tabguard2-D.json": {
+        "bytes": 42,
+        "sha256": "be7345006ef25b9301e17f4d2a2afda8f35769d1f3b1416f83a9c757dd3dba6a"
+      },
+      "proef-tabguard2-D.log": {
+        "bytes": 3705,
+        "sha256": "77d466215d5529b7aca18e6321a499fdb95df758f2650e0bd088dec6e6aef084"
+      },
+      "proef-tabguard2-D.py": {
+        "bytes": 15906,
+        "sha256": "02ede9c4a0395fa72f9eab04947bd011ab176f5b2e9850d91956a9cc54a11a76"
+      },
+      "proef-toetsdiagnose.json": {
+        "bytes": 41,
+        "sha256": "d728db54e44b1c830cbafdf4f42cbdca2fd69a3e3d746f058beb70945bf3269c"
+      },
+      "proef-toetsdiagnose.log": {
+        "bytes": 3705,
+        "sha256": "33a202f535b4927882b69d84b2cb7b1272fc3672ed6e0dd9764a2b32405ba4f7"
+      },
+      "proef-toetsdiagnose.py": {
+        "bytes": 14131,
+        "sha256": "994df0270298f70f8a6ebc3e8cfce57fe04c2b156db6c85a2c366df218660a25"
+      },
+      "publicatie-hold.js": {
+        "bytes": 1611,
+        "sha256": "8a8e6da930f078a02590218c55481f25a453fd1cdf85d903d00f85ff4f247879"
+      },
+      "start-invoer-C.py": {
+        "bytes": 963,
+        "sha256": "90e0a68f24dbb07119c170e0ef54f8b31a76857a04768e2933dcab64c96ed3bb"
+      },
+      "start-invoer-D.py": {
+        "bytes": 969,
+        "sha256": "8015f6c768421065777d36132b9d15b909d1c9333733db34ba1ecff5a59d322c"
+      },
+      "start-rond2-invoer-C.py": {
+        "bytes": 987,
+        "sha256": "b92bf991ab2c1a6aa55734721b8b02472243e8d9496306cfd04dfd4f9ef6d85b"
+      },
+      "start-rond2-invoer-D.py": {
+        "bytes": 993,
+        "sha256": "6f863d270ca3632c9fd87a11f84c0bb7f25fb7e5c0eec4b35f392bbc615bb359"
+      },
+      "start-rond2-selectie-C.py": {
+        "bytes": 997,
+        "sha256": "91cbbb6c199cc14259c79186dc8ee7dee87575a123045f1b539e3a71ff07500f"
+      },
+      "start-rond2-selectie-D.py": {
+        "bytes": 1003,
+        "sha256": "37c81ef02422be6b51ffa0252112c09c54c32a6c24c026dccdb077ee8c637d7f"
+      },
+      "start-selectie-C.py": {
+        "bytes": 973,
+        "sha256": "421eb5698be4ca657591b4431351a5b5a0172229de4ad1b2fd34525be8bed43b"
+      },
+      "start-selectie-D.py": {
+        "bytes": 979,
+        "sha256": "45981bf64041426ffb65406b56e49c701eb3113d36331e749d09d85a75e40ae0"
+      },
+      "start-tabguard-C.py": {
+        "bytes": 934,
+        "sha256": "aaa641393bb42a94d8627a3545a0b7848f86b049ec2a8fd6a7810baea21245be"
+      },
+      "start-tabguard-D.py": {
+        "bytes": 940,
+        "sha256": "c73e36f0b656274fd1549c78b160deaa8242207bb29112a586713cfa6f60cb89"
+      },
+      "start-tabguard2-C.py": {
+        "bytes": 938,
+        "sha256": "1b46e187e260f67eb7d84eeb8f936e97c30402aeb9921934660044adf67cc2c6"
+      },
+      "start-tabguard2-D.py": {
+        "bytes": 944,
+        "sha256": "4d93b04970ed8c626f8675fcad5ad5b54082538feb55f58541205c1fbf3e96b4"
+      },
+      "start-toetsdiagnose.py": {
+        "bytes": 952,
+        "sha256": "4cd7bbbf94caf52aac79e5d3d52aaa34a713feef502b612c41afdec134888808"
+      },
+      "useHerstel-bron.tsx": {
+        "bytes": 8906,
+        "sha256": "70336af7e8e4898e0b6a29618ec0d248a4dcdb252a4387e4ff18123f098ae837"
+      },
+      "verpak.py": {
+        "bytes": 7217,
+        "sha256": "dfd4b3d83f7c691029ce365b3cb2f20745926e1c0b30e02f255ea244f5fcec46"
+      }
+    },
+    "gecontroleerd": true,
+    "grens": "Alle nieuwe harnassen/bronnen/logs/status/12procesrapporten/afkeuringen/toetsdiagnose/17exportbestanden (16uitgeslaagdeproeven, éénuitdeeersteoverlapafkeuring)/12bronkopieën/beelden opgenomen, plus ongewijzigde relevante productbron en externe harnasafhankelijkheden. Geen ELF/target/dist/vendor meegestuurd;107referenties lokaal behouden."
+  }
+}
