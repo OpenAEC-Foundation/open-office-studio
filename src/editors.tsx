@@ -264,7 +264,8 @@ export default function OfficeEditor(props: EditorProps) {
     if (props.soort !== "docx" || !documentGereed) return;
     const serialiseer = async (bijwerken: true | "herstel") => {
       const ref = docx.current;
-      if (!ref?.getDocument())
+      // Herstel bouwt geen documentkopie voor een voorcontrole; flush/save bewaken de invoersessie.
+      if (!ref || (bijwerken !== "herstel" && !ref.getDocument()))
         throw new Error(i18next.t("shell:errors.documentNotReady"));
       return interneOpslag.voerUit(async () => {
         exporteren.current = true;
