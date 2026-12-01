@@ -1,0 +1,1620 @@
+{
+  "datum": "2026-12-01",
+  "integratie_head": "d87b8b0df65b4d90f5b7837df8c30d58da4da27c",
+  "status": "Private ownercontrole bij opnameafronding uitgebreid; echte oude opname tijdens hash na close/niet-opslaan/nieuw afgewezen, nieuw document behouden. Geen productwijziging of snelheidsclaim.",
+  "hergebruik": {
+    "programma": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/native-postpalet/open-office-studio-geldigheid-probe",
+    "sha256": "324b8427b679ea9f06c9d0213d5e6bf0bf4c1a7d165bab12643e57902c5e6a5c",
+    "nieuwe_build": false,
+    "nieuwe_binary": false,
+    "script_sha256": "86f677a6ed7b1a2b7adc5caa6b34ea5fb30de9fc022de3631c43a2081564d74f",
+    "model_script_sha256": "a17689ba842d349c4fcc81eed187df28e59efdaa0c103a446d1c2012050d26db",
+    "tijdelijke_injectie": "Na sluiten van eerste eigen editor, vóór werkelijk heropenen van dezelfde synthetische bron; eigen Xvfb/XDG/dbus-profiel. Productcode en geïnstalleerde app ongewijzigd."
+  },
+  "native_proef": {
+    "code": 0,
+    "duur_s": 233.57892203819938
+  },
+  "model": {
+    "geslaagd": true,
+    "gevallen": 41,
+    "checks": [
+      "rasterhook bewaart argumenten en oorspronkelijk resultaat",
+      "echte providerpayload eenmaal gebruikt en cachehit zonder extra enginecall",
+      "vooraf bestaande cacheentry blijft onbekend zonder extra providercall",
+      "providerfout behoudt exception en later herstel werkt",
+      "vervangen provider maakt ook cachehits niet actueel bewezen",
+      "LRU-herbouw toont afzonderlijke payloadvariant",
+      "browsertekst op eigen buffer blijft expliciet fallback",
+      "fontloading en completion krijgen afzonderlijke generaties",
+      "te grote payload blijft onbekend en begrensd",
+      "stop herstelt eigen wrappers en is idempotent",
+      "niet-lege contouren gebruiken echte actieve padbouwer en hetzelfde Path2D-object",
+      "werkelijke fill op eigen buffer koppelt pad aan cache, pagina en oorspronkelijke framelease",
+      "padmutatie blijft onbekend, ook na een nieuwe cachehit",
+      "pad uit andere cache wordt niet als bufferfont toegelaten",
+      "hergebruikte bufferreceipt krijgt geen nieuwe frameautoriteit",
+      "eigenaarwisseling tussen frame en presentatie maakt bufferbinding onbekend",
+      "gewijzigde provideridentiteit maakt ook eerder bekend getekend pad onbekend",
+      "volle hashqueue laat bij hergebruik geen vorige buffermapping staan",
+      "stop herstelt ook een nog actieve providerproef",
+      "tijdens providerwissel ongeobserveerde cachemiss wordt na herstel niet alsnog bewezen",
+      "daadwerkelijke pixelread koppelt exact teruggegeven bytes aan gepresenteerde buffer",
+      "gelijke pagina- en framehash hergebruikt geen oudere bufferreceipt",
+      "niet gemeten nieuwe buffer geeft bij read geen terugval op oude canvasmapping",
+      "canvasbufferwissel tijdens opname maakt readreceipt instabiel",
+      "oorspronkelijke opnamefout blijft fout met ongecertificeerde readtrace",
+      "gelijktijdige private opnamen worden niet aan dezelfde readpoging gekoppeld",
+      "gelijke breedtetoekenning verwijdert readbackmapping ondanks gelijke eindmaat",
+      "resize A B A doet eerdere fontbufferreceipt niet herleven",
+      "tekenmutatie behoudt oorspronkelijk resultaat en maakt readback onbekend",
+      "nieuwe werkelijke bufferpresentatie herstelt uitsluitend verse mapping",
+      "registratievrijgave maakt oude canvasread onbekend",
+      "hostclear maakt readbackmapping onbekend",
+      "attribuut ABA wordt vóór eindgelijke read onbekend",
+      "directe mutatieprobe levert uitsluitend ongecertificeerd readbewijs",
+      "eigenaarwisseling zonder canvasmutatie maakt readreceipt instabiel",
+      "loadtokenwissel met gelijke lease en pixels blijft afgewezen",
+      "beëindigde eigenaarbeschrijving wordt niet alsnog als geldig gelezen",
+      "echte hashuitkomst wordt vastgehouden en ongewijzigd vrijgegeven",
+      "eigenaar eindigt tijdens vastgehouden hash zonder tokenhergebruik",
+      "stop geeft actieve hash vrij en herstelt digest met onbekend resultaatbewijs",
+      "blijvende workerobservatie bewaart echte aanvraag, transferlijst en resultaat"
+    ],
+    "actieve_glyphclass_sha256": "ab9263596888eda4979797e847121448ac1f7ff6ce73ce297c5ab1057e806f42",
+    "grens": "Echte actieve GlyphCache-class met geïnjecteerde outline-/Path2D-/DOM-dubbels; geen volledige fontpixel- of browsercertificering."
+  },
+  "ownercontrole": {
+    "geslaagd": true,
+    "vastgehouden_sha_invoer_bytes": 7106,
+    "oude_opname": {
+      "ok": false,
+      "error": "Error: opname tijdens hash verouderd"
+    },
+    "nieuw_bron_vector_versie_tekst_exact": true,
+    "docx_onderdelen_sha_voor": {
+      "[Content_Types].xml": "7630b5b8590824d91cbfe37fec3ba38bc2923e1e0b813a4b21ed0a362e99e0dd",
+      "_rels/.rels": "a9ae57efe9186f07d48303bcac5d54c7e359bf3f503939c03ad2954e5c59a5c4",
+      "docProps/core.xml": "3d4be2a9574622d9b701144f59dd8b2891e65eaf1c47bd73a3f952ab80b03a81",
+      "docProps/app.xml": "dee78b1c1f662b278f0e6d201777a9bf9bbde01820f4824487d62e25269909ea",
+      "word/document.xml": "3f51191d6441438a29b426616258650c9c16a46c19dc75134354e4c1d0eb5022",
+      "word/_rels/document.xml.rels": "70ef9c3bbfc48354644004ace7666ae3b97e3afe6704f1584c160cb105827769",
+      "word/styles.xml": "5c054861e41023c534567de5f16eeac0f516c8511d125360dd340d517014adf0",
+      "word/stylesWithEffects.xml": "c869a45906dc0d11b97add9df8e09e883da69c1d506512bfed1973ce6c828c8e",
+      "word/settings.xml": "51a0d348fe85965c66e4748a03c3c0d055d78455514f03cb121c334af7d73689",
+      "word/webSettings.xml": "349d36de7434d09f86987ff671d8814964a0588c1e630c06e562cda7e75e9f95",
+      "word/fontTable.xml": "c3f292e0ca07f2afd6c9964e92ed9819f0f1a080d897288ee9b09f76d291b58b",
+      "word/theme/theme1.xml": "beb1b48cfb39d38f08c74f926eb4a002bca373e97b88db3e01d7348725e131b6",
+      "word/numbering.xml": "604e967719f5745329cca72c8c09e15a7165ac61bca6898091a46a7b084283a7",
+      "docProps/thumbnail.jpeg": "96367138dc44ce09bf2c8f0f8e49348a1478d2c5c0af69bbc2bbc38b63cdcead"
+    },
+    "docx_verschillende_onderdelen": [
+      "docProps/core.xml"
+    ],
+    "core_uitsluitend_modified_verschilt": [
+      "2026-12-01T08:57:25.181Z",
+      "2026-12-01T08:57:30.765Z"
+    ],
+    "overige_onderdelen_byte_exact": true,
+    "selectie": "Exacte gelijkheidsassertie in native harnas na vrijgave geslaagd; waarden niet afzonderlijk geëxporteerd.",
+    "opname_read": {
+      "id": 6,
+      "success": false,
+      "overflow": false,
+      "error": "Error: opname tijdens hash verouderd",
+      "kind": "snapshot",
+      "reads": [
+        {
+          "page": 0,
+          "buffer": 238,
+          "cache": 3,
+          "sourceSha": "9a845538237e26f8adb169275f6250ef05ce1618d7957533920be8cbf5c00e50",
+          "rasterSha": "7f53afbfb0a194616ae07637e5a0d5b9ba4776b8aa0b094a1c70d1f15cd2ab35",
+          "frame": {
+            "epoch": "6",
+            "lease": 209,
+            "owner": {
+              "lease": 209,
+              "scope": 199,
+              "hostSource": 205,
+              "engine": 205,
+              "client": 202,
+              "worker": 203,
+              "bootstrapWorker": 5,
+              "slot": 206,
+              "load": 1,
+              "generation": 0,
+              "sourceToken": 208,
+              "loadToken": 201,
+              "ended": null
+            }
+          },
+          "knownPaths": 13,
+          "unknownPaths": 0,
+          "text": 0,
+          "paths": {
+            "3:0:18:1": 1,
+            "3:0:39:2": 1,
+            "3:0:35:3": 2,
+            "3:0:51:4": 1,
+            "3:0:53:5": 2,
+            "3:0:44:7": 1,
+            "3:0:31:8": 1,
+            "3:0:45:9": 1,
+            "3:0:48:10": 2,
+            "3:0:41:11": 1
+          },
+          "represented": false,
+          "x": 0,
+          "y": 0,
+          "width": 1588,
+          "height": 1493,
+          "bytes": 9483536,
+          "ownerStable": false,
+          "bindingStable": false,
+          "stable": false,
+          "pixelSha": "61b6d2fed476848eb0aad7c49458fbd84d2c5fc434279f5ce01477c1427add1f",
+          "certified": false
+        }
+      ]
+    },
+    "geen_oude_publicatie": true,
+    "grens": "Echte close/niet-opslaan/nieuw-cyclus tijdens een echte vastgehouden SHA-uitkomst. Oude hoofdsnapshot vooraf expliciet vrijgegeven. Geen volledige owner/load/cancel/reset/GC-dekking of appadmissie."
+  },
+  "visueel": {
+    "bekeken": "owner-nieuw-na-vrijgave.png: leesbare Nieuw na opname, caret achteraan, drie woorden/vijftien tekens, pagina1van1; geen oude tekst zichtbaar.",
+    "voor_na_rgba_exact": true,
+    "afmetingen": [
+      2880,
+      2000
+    ],
+    "grens": "Eigen nieuwe eenpagina-sessie bij DPR2/100%; oorspronkelijke rijke proef bij DPR2/120%. Geen volledige visuele acceptatie, fysieke muis- of IME-acceptatie."
+  },
+  "voorbereiding": {
+    "syntaxis": "Ontbrekende puntkomma na finishCapture in gegenereerde helper; exacte ongeldige bron en log bewaard. Vóór native start hersteld.",
+    "modelvolgorde": "Eerste modeluitbreiding plaatste digest vóór afterRead; gelijktijdigheidsfixture had daardoor release nog niet toegewezen (TypeError). Volgorde gecorrigeerd vóór native start. Exacte eerdere modelbron/log niet afzonderlijk bewaard.",
+    "docxcontrole": "Eerste eis alle ZIP-onderdelen exact faalde uitsluitend op docProps/core.xml dcterms:modified. Eerste controlescript bewaard; definitieve controle eist exacte bytes elders en exacte core-XML na uitsluitend leegmaken van beide modified-teksten.",
+    "productdefect_afgeleid": false
+  },
+  "behoud": {
+    "desktopreferenties_exact": 103,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 103
+  },
+  "controles": {
+    "analyse": {
+      "geslaagd": true,
+      "programma_sha256": "324b8427b679ea9f06c9d0213d5e6bf0bf4c1a7d165bab12643e57902c5e6a5c",
+      "snapshot": {
+        "bytes": 11832360,
+        "source": {
+          "stateSha": "9abb055dc732c5a6c622d03a4c44c218a8e561fd8c5f400954fadb5d97ffe5f6",
+          "vectorSha": "53727d0ab8731c246c1d25c58a76eb0dff1cab21549673034bbab7e621c36a90",
+          "version": "9dc3fead22f04c40-75"
+        },
+        "viewFrameEpoch": "37",
+        "lease": 31,
+        "certified": false,
+        "pages": [
+          {
+            "canvas": 314,
+            "page": 63,
+            "paintFrameEpoch": "37",
+            "producerReplyId": 158,
+            "x": 0,
+            "y": 1786,
+            "width": 1959,
+            "height": 749,
+            "pageSha": "2d7ccbcda45c3e8425928e94af3ec2e2c83ec44db45e9fea4e6689abb86c5754",
+            "rasterSha": "9572592c5ef95ec03301d1e01d8ace8b43aa2464cf98442440e742a44411c357",
+            "rasterContext": {
+              "glyphCache": 94,
+              "glyphCacheSize": 89,
+              "imageResolver": 95,
+              "fontMapping": [],
+              "fontStatus": "loaded",
+              "fontSet": 96,
+              "paletteAdapter": 14,
+              "contextCertified": false,
+              "palette": "dark",
+              "dpr": 2,
+              "zoom": 1.2,
+              "css": {
+                "background": "rgb(31, 31, 31)",
+                "color": "rgb(54, 54, 62)",
+                "filter": "none",
+                "opacity": "1",
+                "transform": "none",
+                "mixBlendMode": "normal",
+                "contextCertified": false
+              }
+            },
+            "pixelSha": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13"
+          },
+          {
+            "canvas": 315,
+            "page": 64,
+            "paintFrameEpoch": "37",
+            "producerReplyId": 158,
+            "x": 0,
+            "y": 0,
+            "width": 1959,
+            "height": 761,
+            "pageSha": "2ec4f5d402392b15186be8de6a7f3f088a2786e651b15798a107b4f1f0e5ff26",
+            "rasterSha": "529c1ca2e7195ddc36ca183e28816d12449a0e1291dd5864002f72c687f38be9",
+            "rasterContext": {
+              "glyphCache": 94,
+              "glyphCacheSize": 89,
+              "imageResolver": 95,
+              "fontMapping": [],
+              "fontStatus": "loaded",
+              "fontSet": 96,
+              "paletteAdapter": 14,
+              "contextCertified": false,
+              "palette": "dark",
+              "dpr": 2,
+              "zoom": 1.2,
+              "css": {
+                "background": "rgb(31, 31, 31)",
+                "color": "rgb(54, 54, 62)",
+                "filter": "none",
+                "opacity": "1",
+                "transform": "none",
+                "mixBlendMode": "normal",
+                "contextCertified": false
+              }
+            },
+            "pixelSha": "99c44862a5f4177e01e381986da6bf0151cc50696197721dc11eb1db7d517e82"
+          }
+        ]
+      },
+      "producer_reply_ids": [
+        158,
+        158
+      ],
+      "view_frame_epoch": "37",
+      "paint_frame_epochs": [
+        "37",
+        "37"
+      ],
+      "oude_pixelbytes_ongewijzigd": [
+        {
+          "page": 63,
+          "pixelSha": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13",
+          "unchanged": true,
+          "currentPaintSame": false
+        },
+        {
+          "page": 64,
+          "pixelSha": "99c44862a5f4177e01e381986da6bf0151cc50696197721dc11eb1db7d517e82",
+          "unchanged": true,
+          "currentPaintSame": false
+        }
+      ],
+      "actuele_pixels_na_delete": [
+        {
+          "page": 63,
+          "beschikbaar": true,
+          "pixelSha": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13"
+        },
+        {
+          "page": 64,
+          "beschikbaar": true,
+          "pixelSha": "b77a1165d63a16396690bb4a7e2e5ae46d80ae51d426857becd3aa66ffcadb6a"
+        }
+      ],
+      "gewijzigde_actuele_paginas": [
+        64
+      ],
+      "png_roundtrip_rgba_exact": [
+        {
+          "bestand": "pixels-pagina-63.png",
+          "bytes": 122942,
+          "sha256": "4a8b8a3ed8454ec011c3bf160a78887ffb90889863bc03833d4ce7bb97a6e68f",
+          "rgba_sha256": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13",
+          "grootte": [
+            1959,
+            749
+          ]
+        },
+        {
+          "bestand": "pixels-pagina-64.png",
+          "bytes": 347980,
+          "sha256": "801c822773559b50e26d766d70f253125e7609142de810ff7dcfa8e2455b5e0d",
+          "rgba_sha256": "99c44862a5f4177e01e381986da6bf0151cc50696197721dc11eb1db7d517e82",
+          "grootte": [
+            1959,
+            761
+          ]
+        }
+      ],
+      "pixelrecords": 1669,
+      "soorten": {
+        "frame": 42,
+        "component-register": 541,
+        "clear": 22,
+        "page": 247,
+        "complete": 78,
+        "invalidate": 735,
+        "capture": 2,
+        "worker-complete-skipped": 1,
+        "capture-reject": 1
+      },
+      "drops": 0,
+      "wrappers_exact_hersteld": true,
+      "styles_settings_exact": {
+        "word/styles.xml": true,
+        "word/settings.xml": true
+      },
+      "tabellen_exact": 128,
+      "meting": {
+        "tekens": 1110,
+        "interval_ms": 2,
+        "laatste_keyup_ms": 78267,
+        "begin_tot_bron_ms": 15652,
+        "laatste_keyup_tot_bron_ms": 354,
+        "laatste_keyup_tot_frame_ms": 2138,
+        "begin_tot_frame_ms": 17436,
+        "paginas": 65,
+        "laatste_frame_tekst": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+        "wall_begin_tot_frame_ms": 17581,
+        "wall_verzonden_tot_frame_ms": 15644,
+        "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+      },
+      "fouten": {
+        "gui": [],
+        "engine": [],
+        "console": []
+      },
+      "grens": "Historische paginarasterkopie na volledige echte zoomherpaint bij native DPR2/120% met echte componentregistratie zonder MutationObserver, vóór delete. Geen apppublicatie, tussenfeedback, actuele selectie-/queryautoriteit of volledige pixel-/font/image/paletcertificering."
+    },
+    "paletcontrole": {
+      "geslaagd": true,
+      "echte_lintknoppen": true,
+      "bron_vector_ongewijzigd": true,
+      "werkelijke_postpalet_primitives_exact": true,
+      "oude_donkerpixelbytes_ongewijzigd_na_licht": true,
+      "licht_workerpaint_veilig_afgewezen": true,
+      "paginas": [
+        {
+          "modus": "donker",
+          "pagina": 63,
+          "bronSha": "2d7ccbcda45c3e8425928e94af3ec2e2c83ec44db45e9fea4e6689abb86c5754",
+          "rasterSha": "9572592c5ef95ec03301d1e01d8ace8b43aa2464cf98442440e742a44411c357",
+          "pixelSha": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13",
+          "context": {
+            "glyphCache": 94,
+            "glyphCacheSize": 89,
+            "imageResolver": 95,
+            "fontMapping": [],
+            "fontStatus": "loaded",
+            "fontSet": 96,
+            "paletteAdapter": 14,
+            "contextCertified": false,
+            "palette": "dark",
+            "dpr": 2,
+            "zoom": 1.2,
+            "css": {
+              "background": "rgb(31, 31, 31)",
+              "color": "rgb(54, 54, 62)",
+              "filter": "none",
+              "opacity": "1",
+              "transform": "none",
+              "mixBlendMode": "normal",
+              "contextCertified": false
+            }
+          }
+        },
+        {
+          "modus": "donker",
+          "pagina": 64,
+          "bronSha": "2ec4f5d402392b15186be8de6a7f3f088a2786e651b15798a107b4f1f0e5ff26",
+          "rasterSha": "529c1ca2e7195ddc36ca183e28816d12449a0e1291dd5864002f72c687f38be9",
+          "pixelSha": "99c44862a5f4177e01e381986da6bf0151cc50696197721dc11eb1db7d517e82",
+          "context": {
+            "glyphCache": 94,
+            "glyphCacheSize": 89,
+            "imageResolver": 95,
+            "fontMapping": [],
+            "fontStatus": "loaded",
+            "fontSet": 96,
+            "paletteAdapter": 14,
+            "contextCertified": false,
+            "palette": "dark",
+            "dpr": 2,
+            "zoom": 1.2,
+            "css": {
+              "background": "rgb(31, 31, 31)",
+              "color": "rgb(54, 54, 62)",
+              "filter": "none",
+              "opacity": "1",
+              "transform": "none",
+              "mixBlendMode": "normal",
+              "contextCertified": false
+            }
+          }
+        },
+        {
+          "modus": "donker-hersteld",
+          "pagina": 63,
+          "bronSha": "2d7ccbcda45c3e8425928e94af3ec2e2c83ec44db45e9fea4e6689abb86c5754",
+          "rasterSha": "9572592c5ef95ec03301d1e01d8ace8b43aa2464cf98442440e742a44411c357",
+          "pixelSha": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13",
+          "context": {
+            "glyphCache": 94,
+            "glyphCacheSize": 89,
+            "imageResolver": 95,
+            "fontMapping": [],
+            "fontStatus": "loaded",
+            "fontSet": 96,
+            "paletteAdapter": 14,
+            "contextCertified": false,
+            "palette": "dark",
+            "dpr": 2,
+            "zoom": 1.2,
+            "css": {
+              "background": "rgb(31, 31, 31)",
+              "color": "rgb(54, 54, 62)",
+              "filter": "none",
+              "opacity": "1",
+              "transform": "none",
+              "mixBlendMode": "normal",
+              "contextCertified": false
+            }
+          }
+        },
+        {
+          "modus": "donker-hersteld",
+          "pagina": 64,
+          "bronSha": "2ec4f5d402392b15186be8de6a7f3f088a2786e651b15798a107b4f1f0e5ff26",
+          "rasterSha": "529c1ca2e7195ddc36ca183e28816d12449a0e1291dd5864002f72c687f38be9",
+          "pixelSha": "99c44862a5f4177e01e381986da6bf0151cc50696197721dc11eb1db7d517e82",
+          "context": {
+            "glyphCache": 94,
+            "glyphCacheSize": 89,
+            "imageResolver": 95,
+            "fontMapping": [],
+            "fontStatus": "loaded",
+            "fontSet": 96,
+            "paletteAdapter": 14,
+            "contextCertified": false,
+            "palette": "dark",
+            "dpr": 2,
+            "zoom": 1.2,
+            "css": {
+              "background": "rgb(31, 31, 31)",
+              "color": "rgb(54, 54, 62)",
+              "filter": "none",
+              "opacity": "1",
+              "transform": "none",
+              "mixBlendMode": "normal",
+              "contextCertified": false
+            }
+          }
+        }
+      ],
+      "grens": "Bron-/rasterprimitives en bytebewijs afzonderlijk. Geen volledige font/image/CSS/overlay-/publicatiecertificering."
+    },
+    "fontcontrole": {
+      "geslaagd": true,
+      "definitieve_elf_sha256": "324b8427b679ea9f06c9d0213d5e6bf0bf4c1a7d165bab12643e57902c5e6a5c",
+      "wrapperstop_exact": true,
+      "fases": [
+        {
+          "fase": "bij_pixel",
+          "payloads": 89,
+          "bytes": 118255,
+          "contourcommandoos": 2623,
+          "caches": [
+            {
+              "id": 1,
+              "gets": 122738,
+              "providerCalls": 89,
+              "known": 122738,
+              "unknown": 0,
+              "errors": 0,
+              "providerChanged": 0,
+              "paren": 89,
+              "varianten": 0
+            }
+          ],
+          "fallbacks": {
+            "fillText": 0,
+            "strokeText": 0
+          },
+          "fontEpoch": 14,
+          "fontStatus": "loaded",
+          "fontEvents": [
+            {
+              "kind": "loading",
+              "epoch": 1,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 2,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 3,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 4,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 5,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 6,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 7,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 8,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 9,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 10,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 11,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 12,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 13,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 14,
+              "status": "loaded",
+              "isTrusted": true
+            }
+          ],
+          "drops": 0
+        },
+        {
+          "fase": "einde",
+          "payloads": 124,
+          "bytes": 155031,
+          "contourcommandoos": 3516,
+          "caches": [
+            {
+              "id": 1,
+              "gets": 255192,
+              "providerCalls": 90,
+              "known": 215336,
+              "unknown": 39856,
+              "errors": 0,
+              "providerChanged": 39856,
+              "paren": 90,
+              "varianten": 0
+            },
+            {
+              "id": 2,
+              "gets": 14,
+              "providerCalls": 12,
+              "known": 14,
+              "unknown": 0,
+              "errors": 0,
+              "providerChanged": 0,
+              "paren": 12,
+              "varianten": 0
+            },
+            {
+              "id": 3,
+              "gets": 27,
+              "providerCalls": 11,
+              "known": 27,
+              "unknown": 0,
+              "errors": 0,
+              "providerChanged": 0,
+              "paren": 11,
+              "varianten": 0
+            },
+            {
+              "id": 4,
+              "gets": 15,
+              "providerCalls": 11,
+              "known": 15,
+              "unknown": 0,
+              "errors": 0,
+              "providerChanged": 0,
+              "paren": 11,
+              "varianten": 0
+            }
+          ],
+          "fallbacks": {
+            "fillText": 3,
+            "strokeText": 0
+          },
+          "fontEpoch": 32,
+          "fontStatus": "loaded",
+          "fontEvents": [
+            {
+              "kind": "loading",
+              "epoch": 1,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 2,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 3,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 4,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 5,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 6,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 7,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 8,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 9,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 10,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 11,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 12,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 13,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 14,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 15,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 16,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 17,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 18,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 19,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 20,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 21,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 22,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 23,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 24,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 25,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 26,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 27,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 28,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 29,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 30,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 31,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 32,
+              "status": "loaded",
+              "isTrusted": true
+            }
+          ],
+          "drops": 0
+        }
+      ],
+      "rasterprimitieven": {
+        "rect": 14,
+        "glyphRun": 2614
+      },
+      "glyphs_in_twee_postpaletpaginas": 2614,
+      "unieke_benodigde_paren": 69,
+      "ontbrekende_geobserveerde_paren": [],
+      "grens": "Contourpayloads uit werkelijke providercalls/get-resultaten; geen extra providerquery. Cache-/fontbytes zijn historisch getuigd, geen actuele documentautoriteit, per-page/transitieve Path2D-integriteitscertificering of browserfont-/imagepayloadbewijs. Fallbacktellingen en FontFaceSet-events zijn observaties. Alle certified/contextCertified=false."
+    },
+    "paginacontrole": {
+      "geslaagd": true,
+      "paginas": [
+        {
+          "pagina": 63,
+          "buffer": 122,
+          "cache": 1,
+          "sourceSha": "2d7ccbcda45c3e8425928e94af3ec2e2c83ec44db45e9fea4e6689abb86c5754",
+          "rasterSha": "9572592c5ef95ec03301d1e01d8ace8b43aa2464cf98442440e742a44411c357",
+          "pixelSha": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13",
+          "frame": {
+            "epoch": "37",
+            "lease": 31,
+            "owner": {
+              "lease": 31,
+              "scope": 21,
+              "hostSource": 27,
+              "engine": 27,
+              "client": 24,
+              "worker": 25,
+              "bootstrapWorker": 3,
+              "slot": 28,
+              "load": 1,
+              "generation": 0,
+              "sourceToken": 30,
+              "loadToken": 23,
+              "ended": null
+            }
+          },
+          "getekende_path_calls": 1184,
+          "unieke_padpayloads": 65,
+          "onbekende_paden": 0,
+          "browsertekst": 0,
+          "certified": false
+        },
+        {
+          "pagina": 64,
+          "buffer": 123,
+          "cache": 1,
+          "sourceSha": "2ec4f5d402392b15186be8de6a7f3f088a2786e651b15798a107b4f1f0e5ff26",
+          "rasterSha": "529c1ca2e7195ddc36ca183e28816d12449a0e1291dd5864002f72c687f38be9",
+          "pixelSha": "99c44862a5f4177e01e381986da6bf0151cc50696197721dc11eb1db7d517e82",
+          "frame": {
+            "epoch": "37",
+            "lease": 31,
+            "owner": {
+              "lease": 31,
+              "scope": 21,
+              "hostSource": 27,
+              "engine": 27,
+              "client": 24,
+              "worker": 25,
+              "bootstrapWorker": 3,
+              "slot": 28,
+              "load": 1,
+              "generation": 0,
+              "sourceToken": 30,
+              "loadToken": 23,
+              "ended": null
+            }
+          },
+          "getekende_path_calls": 1025,
+          "unieke_padpayloads": 52,
+          "onbekende_paden": 0,
+          "browsertekst": 0,
+          "certified": false
+        }
+      ],
+      "bufferrecords": 123,
+      "pageDrops": 5,
+      "pendingHashes": 0,
+      "grens": "Echte fill/stroke op werkelijk gepresenteerd rasterbuffer aan historische bron-/postpalet-SHA, oorspronkelijke framelease, cache en providerpayload gekoppeld. Geen huidige queryautoriteit of volledige lifetime-/fontvervangings-/browserfont-/image-/pixelcompositiecertificering."
+    },
+    "providercontrole": {
+      "geslaagd": true,
+      "native_identiteitsfoutinjectie": {
+        "cache": 1,
+        "identityChanged": true,
+        "delegateToSameOriginal": true,
+        "entries": 89
+      },
+      "bron_vector_exact_behouden": true,
+      "fasen": [
+        {
+          "fase": "gewijzigd",
+          "pagina_paints": [
+            {
+              "id": 164,
+              "page": 63,
+              "cache": 1,
+              "knownPaths": 0,
+              "unknownPaths": 1184,
+              "text": 0,
+              "frame": {
+                "epoch": "40",
+                "lease": 31,
+                "owner": {
+                  "lease": 31,
+                  "scope": 21,
+                  "hostSource": 27,
+                  "engine": 27,
+                  "client": 24,
+                  "worker": 25,
+                  "bootstrapWorker": 3,
+                  "slot": 28,
+                  "load": 1,
+                  "generation": 0,
+                  "sourceToken": 30,
+                  "loadToken": 23,
+                  "ended": null
+                }
+              },
+              "sourceSha": "2d7ccbcda45c3e8425928e94af3ec2e2c83ec44db45e9fea4e6689abb86c5754",
+              "rasterSha": "9572592c5ef95ec03301d1e01d8ace8b43aa2464cf98442440e742a44411c357"
+            },
+            {
+              "id": 165,
+              "page": 64,
+              "cache": 1,
+              "knownPaths": 0,
+              "unknownPaths": 1025,
+              "text": 0,
+              "frame": {
+                "epoch": "40",
+                "lease": 31,
+                "owner": {
+                  "lease": 31,
+                  "scope": 21,
+                  "hostSource": 27,
+                  "engine": 27,
+                  "client": 24,
+                  "worker": 25,
+                  "bootstrapWorker": 3,
+                  "slot": 28,
+                  "load": 1,
+                  "generation": 0,
+                  "sourceToken": 30,
+                  "loadToken": 23,
+                  "ended": null
+                }
+              },
+              "sourceSha": "2ec4f5d402392b15186be8de6a7f3f088a2786e651b15798a107b4f1f0e5ff26",
+              "rasterSha": "529c1ca2e7195ddc36ca183e28816d12449a0e1291dd5864002f72c687f38be9"
+            }
+          ],
+          "oude_pixelbytes_ongewijzigd": true,
+          "budget_onbekend": 5
+        },
+        {
+          "fase": "hersteld",
+          "pagina_paints": [
+            {
+              "id": 206,
+              "page": 63,
+              "cache": 1,
+              "knownPaths": 1184,
+              "unknownPaths": 0,
+              "text": 0,
+              "frame": {
+                "epoch": "41",
+                "lease": 31,
+                "owner": {
+                  "lease": 31,
+                  "scope": 21,
+                  "hostSource": 27,
+                  "engine": 27,
+                  "client": 24,
+                  "worker": 25,
+                  "bootstrapWorker": 3,
+                  "slot": 28,
+                  "load": 1,
+                  "generation": 0,
+                  "sourceToken": 30,
+                  "loadToken": 23,
+                  "ended": null
+                }
+              },
+              "sourceSha": "2d7ccbcda45c3e8425928e94af3ec2e2c83ec44db45e9fea4e6689abb86c5754",
+              "rasterSha": "9572592c5ef95ec03301d1e01d8ace8b43aa2464cf98442440e742a44411c357"
+            },
+            {
+              "id": 207,
+              "page": 64,
+              "cache": 1,
+              "knownPaths": 1025,
+              "unknownPaths": 0,
+              "text": 0,
+              "frame": {
+                "epoch": "41",
+                "lease": 31,
+                "owner": {
+                  "lease": 31,
+                  "scope": 21,
+                  "hostSource": 27,
+                  "engine": 27,
+                  "client": 24,
+                  "worker": 25,
+                  "bootstrapWorker": 3,
+                  "slot": 28,
+                  "load": 1,
+                  "generation": 0,
+                  "sourceToken": 30,
+                  "loadToken": 23,
+                  "ended": null
+                }
+              },
+              "sourceSha": "2ec4f5d402392b15186be8de6a7f3f088a2786e651b15798a107b4f1f0e5ff26",
+              "rasterSha": "529c1ca2e7195ddc36ca183e28816d12449a0e1291dd5864002f72c687f38be9"
+            }
+          ],
+          "oude_pixelbytes_ongewijzigd": true,
+          "budget_onbekend": 5
+        }
+      ],
+      "grens": "Tijdelijke andere providerfunctie delegeert aan dezelfde oorspronkelijke provider; geen echte fontbytevervanging of interfacefontkeuze. Nieuwe werkelijke paginapaints onder afwijkende provider onbekend; oorspronkelijke bron/raster-SHA en historische kopie blijven gelijk. Geen volledige actuele canvas-buffer-/font-/publicatiecertificering."
+    },
+    "readbackcontrole": {
+      "geslaagd": true,
+      "capture_id": 3,
+      "opgeslagen_captures": 2,
+      "reads": [
+        {
+          "page": 63,
+          "buffer": 122,
+          "cache": 1,
+          "sourceSha": "2d7ccbcda45c3e8425928e94af3ec2e2c83ec44db45e9fea4e6689abb86c5754",
+          "rasterSha": "9572592c5ef95ec03301d1e01d8ace8b43aa2464cf98442440e742a44411c357",
+          "pixelSha": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13",
+          "frame": {
+            "epoch": "37",
+            "lease": 31,
+            "owner": {
+              "lease": 31,
+              "scope": 21,
+              "hostSource": 27,
+              "engine": 27,
+              "client": 24,
+              "worker": 25,
+              "bootstrapWorker": 3,
+              "slot": 28,
+              "load": 1,
+              "generation": 0,
+              "sourceToken": 30,
+              "loadToken": 23,
+              "ended": null
+            }
+          },
+          "knownPaths": 1184,
+          "unknownPaths": 0,
+          "text": 0,
+          "x": 0,
+          "y": 1786,
+          "width": 1959,
+          "height": 749,
+          "bytes": 5869164,
+          "stable": true
+        },
+        {
+          "page": 64,
+          "buffer": 123,
+          "cache": 1,
+          "sourceSha": "2ec4f5d402392b15186be8de6a7f3f088a2786e651b15798a107b4f1f0e5ff26",
+          "rasterSha": "529c1ca2e7195ddc36ca183e28816d12449a0e1291dd5864002f72c687f38be9",
+          "pixelSha": "99c44862a5f4177e01e381986da6bf0151cc50696197721dc11eb1db7d517e82",
+          "frame": {
+            "epoch": "37",
+            "lease": 31,
+            "owner": {
+              "lease": 31,
+              "scope": 21,
+              "hostSource": 27,
+              "engine": 27,
+              "client": 24,
+              "worker": 25,
+              "bootstrapWorker": 3,
+              "slot": 28,
+              "load": 1,
+              "generation": 0,
+              "sourceToken": 30,
+              "loadToken": 23,
+              "ended": null
+            }
+          },
+          "knownPaths": 1025,
+          "unknownPaths": 0,
+          "text": 0,
+          "x": 0,
+          "y": 0,
+          "width": 1959,
+          "height": 761,
+          "bytes": 5963196,
+          "stable": true
+        }
+      ],
+      "grens": "Directe readback van hetzelfde ctx.canvas dat de echte hostkopie ontvangt; exact ImageData-bytehash en bufferreceipt, geen terugval op oudere hashmatch. Historisch bewijs, alle certified/contextCertified=false; geen volledige actuele query/font/image/CSS/overlay-/publicatiecertificering."
+    },
+    "mutatiecontrole": {
+      "geslaagd": true,
+      "gelijke_breedte": 1959,
+      "gelijke_hoogte": 2535,
+      "vooraf": {
+        "page": 64,
+        "buffer": 123,
+        "cache": 1,
+        "sourceSha": "2ec4f5d402392b15186be8de6a7f3f088a2786e651b15798a107b4f1f0e5ff26",
+        "rasterSha": "529c1ca2e7195ddc36ca183e28816d12449a0e1291dd5864002f72c687f38be9",
+        "frame": {
+          "epoch": "37",
+          "lease": 31,
+          "owner": {
+            "lease": 31,
+            "scope": 21,
+            "hostSource": 27,
+            "engine": 27,
+            "client": 24,
+            "worker": 25,
+            "bootstrapWorker": 3,
+            "slot": 28,
+            "load": 1,
+            "generation": 0,
+            "sourceToken": 30,
+            "loadToken": 23,
+            "ended": null
+          }
+        },
+        "knownPaths": 1025,
+        "unknownPaths": 0,
+        "text": 0,
+        "paths": {
+          "1:0:399:3": 1,
+          "1:0:402:5": 1,
+          "1:1:9:8": 1,
+          "1:1:59:9": 1,
+          "1:1:109:11": 1,
+          "1:1:104:13": 1,
+          "1:1:136:14": 1,
+          "1:1:111:16": 2,
+          "1:1:117:17": 1,
+          "1:1:134:18": 1,
+          "1:1:98:19": 1,
+          "1:1:124:20": 1,
+          "1:0:20:23": 1,
+          "1:0:98:25": 8,
+          "1:0:59:26": 220,
+          "1:0:118:27": 84,
+          "1:0:108:29": 2,
+          "1:0:45:31": 49,
+          "1:0:124:32": 4,
+          "1:0:117:33": 47,
+          "1:0:1140:36": 2,
+          "1:0:109:37": 128,
+          "1:0:55:39": 43,
+          "1:0:93:40": 42,
+          "1:0:111:46": 121,
+          "1:0:114:47": 42,
+          "1:0:134:48": 4,
+          "1:0:137:49": 81,
+          "1:0:48:50": 3,
+          "1:0:104:51": 4,
+          "1:0:140:53": 2,
+          "1:0:102:54": 1,
+          "1:0:314:55": 43,
+          "1:0:40:56": 1,
+          "1:0:27:57": 4,
+          "1:0:21:58": 1,
+          "1:0:14:59": 2,
+          "1:0:11:44": 6,
+          "1:0:25:60": 4,
+          "1:0:9:61": 2,
+          "1:0:34:62": 1,
+          "1:0:36:63": 2,
+          "1:0:3:64": 2,
+          "1:0:30:65": 5,
+          "1:0:326:68": 1,
+          "1:0:41:69": 1,
+          "1:0:136:52": 1,
+          "1:0:13:88": 3,
+          "1:0:24:89": 1,
+          "1:0:17:76": 2,
+          "1:0:33:75": 2,
+          "1:0:2210:77": 40
+        },
+        "represented": false,
+        "x": 170,
+        "y": 150,
+        "width": 256,
+        "height": 128,
+        "bytes": 131072,
+        "ownerStable": true,
+        "bindingStable": true,
+        "stable": true,
+        "pixelSha": "a37f1388701d6081e1f615d9068257550416f7c4c3fd4ec0be5e0f65a2a2a44d",
+        "certified": false
+      },
+      "na_reset": {
+        "page": 64,
+        "buffer": null,
+        "cache": null,
+        "sourceSha": null,
+        "rasterSha": null,
+        "frame": null,
+        "knownPaths": null,
+        "unknownPaths": null,
+        "text": null,
+        "paths": null,
+        "represented": false,
+        "x": 170,
+        "y": 150,
+        "width": 256,
+        "height": 128,
+        "bytes": 131072,
+        "ownerStable": false,
+        "bindingStable": false,
+        "stable": false,
+        "pixelSha": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+        "certified": false
+      },
+      "invalidering": [
+        {
+          "id": 119,
+          "reason": "set-width",
+          "page": 64,
+          "buffer": 123
+        }
+      ],
+      "vorige_png_uitsnede_exact": true,
+      "reset_rgba_volledig_nul": true,
+      "historische_kopie_ongewijzigd": true,
+      "bron_vector_ongewijzigd": true,
+      "grens": "Eigen synthetische sessie, directe gelijke breedte-foutinjectie. Beide directe probes ongecertificeerd en buiten de gewone snapshotbron-/publicatieguard. Nieuwe render via echte zoom/providerproef; overige canvas-/owner-/lifetime- en fontbytegevallen niet volledig gecertificeerd."
+    }
+  },
+  "werkwijze": [
+    "Afronding toetst echte canvasbinding plus levende lease uit daadwerkelijke slot-WeakRef; lease/slot/hostSource/engine/sourceToken/loadToken/load/generation/client/worker exact gelijk en niet beëindigd. Ook op exceptionpad.",
+    "Eenmalige digestwrapper roept oorspronkelijke WebCrypto.digest exact eenmaal met dezelfde this/argumenten aan; houdt echte promise-uitkomst vast, geeft echte waarde/fout vrij en herstelt descriptor bij stop. Native vastgehouden invoer7106bytes.",
+    "Minimale Worker.postMessage-observatietag op bestaande layoutaanvragen; geen extra RPC of layoutpass, nonce/bron/nested state/transfer/resultaat behouden. Argumentbehoud en herstel gemodelleerd.",
+    "Oorspronkelijke rijke hoofdsnapshot en pixeltrace vóór expliciete release bewaard; late ownerproef begint daarna. Eindbuffer null bewijst geen oude publicatie. Historische PNG blijft bestand, geen claim op levende buffer na release.",
+    "Selectiegelijkheid via exacte harnasassertie; geen afzonderlijke export van selectiewaarden. Bron/vector/versie/tekst afzonderlijk vóór/na geëxporteerd. Eerste nieuwe export vóór vergelijkingsbaseline, zodat opslagnormalisatie niet als hash-effect wordt geïnterpreteerd."
+  ],
+  "getest": "Normale Linux/schema2 met bestaande ELF en e53dc-kern, eerdere niet overgenomen hostuitstel-/rendererdiagnose. Eigen Xvfb/XDG-sessie.41 modellen, volledige eigen native rich/DPR2/120%-cyclus, late ownerproef nieuw document DPR2/100%, onafhankelijke controles en PNG-vergelijking. Productbron schoon bij behoudscontrole.",
+  "niet_getest": [
+    "Geen productfix, ABBA, appadmissie of actuele query-/selectieautoriteit; alle certified/contextCertified=false.",
+    "Geen volledige owner/load/cancel/reset/lifetime/GC/cross-view-dekking; owner-only/loadToken- en ended-gevallen gericht gemodelleerd, native close/nieuw raakt ook canvasbinding.",
+    "Geen echte fontbytevervanging/interfacefontkeuze of volledige fallback/fontload/cache/image/CSS/achtergrond/overlay/transformatie/compositie-/publicatiecertificering. Lichtworker blijft veilig afgewezen.",
+    "Geen fysieke DPR-wissel/IME/langelevensduur/volledige65pagina-/functiedekking.",
+    "Volledige testsuite/TypeScript/frontendherbouw/Rustworkspace/schema3/andere platforms/edities/installers/hosted/CI niet uitgevoerd."
+  ],
+  "volgende_stap": "Gerichte same-engine load/reset/cancel- en fontbyte/fallback/cacheproeven vóór enige toelating. Documentbehoud/tussenfeedback en schone ABBA/promotie voor Writer-lag blijven open; overige issues/Rust daarna, Database laatst.",
+  "archief": {
+    "pad": "docs/tests/2026-12-01-writer-native-ownerhash.tar.gz",
+    "bytes": 9972404,
+    "sha256": "bbf6ba651c7e8f31e4b3f08ebc23d7620f1ce9269ce34d2fa2ca186bed877b9b",
+    "bestanden": {
+      "Hye.js": {
+        "bytes": 230,
+        "sha256": "706a5b2327349d8b5b7ac86e86246c82e14c812c5e97ea83e1287700ba1b44d6"
+      },
+      "analyse.json": {
+        "bytes": 5664,
+        "sha256": "7b40012d1d559ce48aab985ce4461378c15f25a81fef18c4e72e8a3ce48be61e"
+      },
+      "analyse.py": {
+        "bytes": 3580,
+        "sha256": "b034ff462e12500a7a76a22b6590bfa90bf6a95c6d084e4262a9bea5395244ed"
+      },
+      "analyse.py.log": {
+        "bytes": 926,
+        "sha256": "cb065eb5fff1c478db68e18339d4b673914b47d265a13eb1fedf5dd2be6a1695"
+      },
+      "behoud.json": {
+        "bytes": 214,
+        "sha256": "c1a74b6a3bd5da0a043cd10f60d5162ffcc591d6029377d26cedd4a61df7bc84"
+      },
+      "behoud.py": {
+        "bytes": 1582,
+        "sha256": "38ff9d43089575a0f6aa8da17952eddcc7828b274eb88981f002ee573a6467fb"
+      },
+      "behoud.py.log": {
+        "bytes": 100,
+        "sha256": "4d25ba0d13bdb3fd6595800160c5370aeb32b27cd86155f39698018be561e731"
+      },
+      "bron.js": {
+        "bytes": 1293,
+        "sha256": "ea5491e0f623c052ac29c27d08f0d20f61a38bdd3b62dbfbe6fd62d0227290f9"
+      },
+      "fontcontrole.json": {
+        "bytes": 8597,
+        "sha256": "d64dd70c8eed991d33b10b65188bd228b497fe980c20e211f9ad0f08c45906a7"
+      },
+      "fontcontrole.py": {
+        "bytes": 2909,
+        "sha256": "66142a89f16b4f985f404db13cb0686f4f07a6bb94b013594001d5cc06af81ed"
+      },
+      "fontcontrole.py.log": {
+        "bytes": 5133,
+        "sha256": "80105493c652a244d79ccabc23c0773d88176f2f9861e130aeb8303cde820bdb"
+      },
+      "getuige.js": {
+        "bytes": 19328,
+        "sha256": "86f677a6ed7b1a2b7adc5caa6b34ea5fb30de9fc022de3631c43a2081564d74f"
+      },
+      "glyph.js": {
+        "bytes": 681,
+        "sha256": "be3c6578bea84e8bf6ce22d5848f72824e845c3b632a04c635e86abd130bd686"
+      },
+      "hergebruik.json": {
+        "bytes": 694,
+        "sha256": "dcea14a9b610528d6d3a2982e49f83feb64c6df143ffe3b85cb3ff12f05e1969"
+      },
+      "model.cjs": {
+        "bytes": 22586,
+        "sha256": "a17689ba842d349c4fcc81eed187df28e59efdaa0c103a446d1c2012050d26db"
+      },
+      "model.json": {
+        "bytes": 3275,
+        "sha256": "a0a55ecbee47b810f3077a1e41ed7799f88f903304b65e1ac7fd9387044cd7ea"
+      },
+      "model.log": {
+        "bytes": 29,
+        "sha256": "79f62746b9d6480166b0325832f737ff096bc5e389b4cd34b0a4422dabc49f56"
+      },
+      "mutatiecontrole.json": {
+        "bytes": 3345,
+        "sha256": "3760fb99847ba05f814febcf54e63bef0aec6cdacf69e1651ee47a996fa817a5"
+      },
+      "mutatiecontrole.py": {
+        "bytes": 2343,
+        "sha256": "96e11fe18455f98af0d4224678130f8fa9e817e9601529474750321024cb2f92"
+      },
+      "mutatiecontrole.py.log": {
+        "bytes": 582,
+        "sha256": "af35d2b58619600ec36b650e9ab70bd7e45ddf2a4144ed9ad5a742f9d7850111"
+      },
+      "native/Ontwerpnotitie.docx": {
+        "bytes": 61927,
+        "sha256": "b74f9e55dfe2879cf1147c372ead9d0251c58e8c33f121621d9740cff673b709"
+      },
+      "native/alleen-verwijderen.png": {
+        "bytes": 634527,
+        "sha256": "628608a334b728b3ab2dd9bf4338418b4525c32b9a57663ea6b3d1c5da5fa385"
+      },
+      "native/invoer-redo.png": {
+        "bytes": 634981,
+        "sha256": "761e5368e847ca0c1be6067787054c78f9994a4b956a010ad5b2f91a7e2f5757"
+      },
+      "native/nieuw-na-laat-antwoord.png": {
+        "bytes": 184034,
+        "sha256": "3d175897093f5449a4e6a8475cd455d2230eece5d52f8d19390209815c84701f"
+      },
+      "native/nieuw-na-laat-workerantwoord.png": {
+        "bytes": 184735,
+        "sha256": "acd53e70abc8ade33c92a55b0e83e76fd966ea2ded0245dfc7fcabe4ff573518"
+      },
+      "native/nieuw-voor-laat-workerantwoord.png": {
+        "bytes": 184807,
+        "sha256": "8d33498b860322367c004f4c4720e0474177b539e528250e81f762957a17d3d6"
+      },
+      "native/owner-nieuw-na-vrijgave.png": {
+        "bytes": 184836,
+        "sha256": "48edf6bbcec4e464cc550bdd51cbadeabba01dae00651e333b65db2c5856edcb"
+      },
+      "native/owner-nieuw-na.docx": {
+        "bytes": 35635,
+        "sha256": "957c37f2a53029181df3c5f24da1b17dbfd4d9beda5513558da5465918d99dd0"
+      },
+      "native/owner-nieuw-voor-vrijgave.png": {
+        "bytes": 184836,
+        "sha256": "48edf6bbcec4e464cc550bdd51cbadeabba01dae00651e333b65db2c5856edcb"
+      },
+      "native/owner-nieuw-voor.docx": {
+        "bytes": 35634,
+        "sha256": "e24f3c3d11d2eb0147763b60d5934b3a01801bbe627775161bf01a9625f4ef9d"
+      },
+      "native/palet-donker-hersteld.png": {
+        "bytes": 728563,
+        "sha256": "80f1ecb65468ad6302cd0fc0a19104ce1c48ad4e0a1f90bea3d8fd55e2561fb9"
+      },
+      "native/palet-licht.png": {
+        "bytes": 702807,
+        "sha256": "7a35d727e860beffede384b1db26d1423d74a45fc3f271e7243bcaa5deb9469a"
+      },
+      "native/pixel-voor-opname.png": {
+        "bytes": 770118,
+        "sha256": "83fc12087542054333a38e8360b98fbcb7743838be83e963c67bcad9994c76aa"
+      },
+      "native/pixels-pagina-63.png": {
+        "bytes": 122942,
+        "sha256": "4a8b8a3ed8454ec011c3bf160a78887ffb90889863bc03833d4ce7bb97a6e68f"
+      },
+      "native/pixels-pagina-64.png": {
+        "bytes": 347980,
+        "sha256": "801c822773559b50e26d766d70f253125e7609142de810ff7dcfa8e2455b5e0d"
+      },
+      "native/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native/provider-gewijzigd.png": {
+        "bytes": 680078,
+        "sha256": "f8d1ab9fd9320d61c3e3d21e9df27fb103343db37abe57b39e0794c6fff4b119"
+      },
+      "native/provider-hersteld.png": {
+        "bytes": 634984,
+        "sha256": "03d137ae99068ace43cc9f9f84f3dc37cce69770bf7c1066c98aefe216b89695"
+      },
+      "native/rapport.json": {
+        "bytes": 63658142,
+        "sha256": "3b92da1f65e1dfeb3bc505f88811280e1bd45d911f9f60e805a1adc48f693ac5"
+      },
+      "native/snel-getypt-bewaard.png": {
+        "bytes": 635578,
+        "sha256": "d66b01f5e41e8e2a33be327dab4fc0f8e685d9c221d0c9baed03551116e8f4d9"
+      },
+      "native/zoom-100-1.png": {
+        "bytes": 357887,
+        "sha256": "3fd46f7fc37d10693ab135db7de7bf682942d9289af532339e04114741adb95d"
+      },
+      "native/zoom-120-0.png": {
+        "bytes": 414655,
+        "sha256": "24dbdbdc08485d1384809d1876b9bf8e93814a23ea2962b56b4e8c252099dadd"
+      },
+      "native/zoom-120-2.png": {
+        "bytes": 456889,
+        "sha256": "d342745d0e4efe506f7cdcb16f2af1d91b58a50575b1c10a8c1e1026a3c030d1"
+      },
+      "ongewijzigd-bundelcontrole.json": {
+        "bytes": 288,
+        "sha256": "5e65a836d7e41e4995e9138b6c2ee15739cc8ff6c3c421c40c8232e8e40bb2a7"
+      },
+      "ongewijzigd-input-na-build.json": {
+        "bytes": 412,
+        "sha256": "79b8a55ada6a2d026b8c7fc4e756a4f2baf709423cd0565ad472de9a7c0e8fb9"
+      },
+      "ongewijzigd-input.json": {
+        "bytes": 412,
+        "sha256": "79b8a55ada6a2d026b8c7fc4e756a4f2baf709423cd0565ad472de9a7c0e8fb9"
+      },
+      "ownercontrole-eerste.py": {
+        "bytes": 2084,
+        "sha256": "2adf55826c4751aced2daab2fe7d8eaaea31d3406f406d2c1720074cbdabfaf9"
+      },
+      "ownercontrole.json": {
+        "bytes": 3757,
+        "sha256": "25520ef2a61288ba6e0d42ed90405a0699b0e0e9586bcd63ad0d4c04f0782fbb"
+      },
+      "ownercontrole.py": {
+        "bytes": 2495,
+        "sha256": "33fcb19f87f4663732fde6d24f78ce991d340a6b25de1d354a16fff26f1e7be4"
+      },
+      "paginacontrole.json": {
+        "bytes": 2208,
+        "sha256": "2e73fe9fe790467f63f6a56ed262e48538a283a0bc657eaec4a446df796549d9"
+      },
+      "paginacontrole.py": {
+        "bytes": 2730,
+        "sha256": "9decdc5066627ea20df16a8d1c942bc7e485bee45e6ae6a26d9ba927fb533722"
+      },
+      "paginacontrole.py.log": {
+        "bytes": 1682,
+        "sha256": "d4cd38a66cc4dcfb9f9762f565bbcf0397124b8778ac20396eef42f5ac7f0620"
+      },
+      "paletcontrole.cjs": {
+        "bytes": 2917,
+        "sha256": "516c9208ddf614b0fc1509946f04978e9731df8273256f831603e2e3ddfe0172"
+      },
+      "paletcontrole.cjs.log": {
+        "bytes": 58,
+        "sha256": "1057d0083899c8a4b54e5b2a32b551f7c1277c48829a2ec0ac23c2928636b0ed"
+      },
+      "paletcontrole.json": {
+        "bytes": 4026,
+        "sha256": "da6b089715f6ea76354b10565099b3ef79449ad4363cda4c305227f3401f720b"
+      },
+      "proef.json": {
+        "bytes": 42,
+        "sha256": "fbb0a42a919b7f55a45b8a7b6765d7985d27af05c7470c68c5970933e9355b60"
+      },
+      "proef.log": {
+        "bytes": 3705,
+        "sha256": "1a2500adb11c9674121feba71be93ae715023d91ada12727749eaddaffe45a78"
+      },
+      "proef.py": {
+        "bytes": 55522,
+        "sha256": "65ee8db0cbc5bda6e6bd03d2e47a2c4fdd0ff38774f7f5eb847f91e5545c2c58"
+      },
+      "providercontrole.json": {
+        "bytes": 4260,
+        "sha256": "d3a3b2076ac17c8845678a46566dd2f247f625f7de21fedd74928fc67011600e"
+      },
+      "providercontrole.py": {
+        "bytes": 2507,
+        "sha256": "385718edb6fdea4fa5ad44fcd60d7878ed97ed5f37e4d2bd1e6fe4f8498371f9"
+      },
+      "providercontrole.py.log": {
+        "bytes": 2732,
+        "sha256": "4774047e743c9c66e77e29d797eba4d8af57646f5ae54b0bc0a3f8121667d89f"
+      },
+      "qye.js": {
+        "bytes": 272,
+        "sha256": "638883df54519dc6a0b5f3dfd279ab4ecef78e400ca328a7437277fde0ab5cb3"
+      },
+      "readbackcontrole.json": {
+        "bytes": 2273,
+        "sha256": "0900f585deda4667bf5eb7a7283e7c859ce741ea4bde121589a12a6e22245774"
+      },
+      "readbackcontrole.py": {
+        "bytes": 2553,
+        "sha256": "f4bd6a10ec13d4ebb2875a6d372a1efe86bfa47475a371c026e4cb1b77a8b7ed"
+      },
+      "readbackcontrole.py.log": {
+        "bytes": 1701,
+        "sha256": "3c59ff915959417a71848ce5d9954efef4e491eccfd4013b674916e7d5d4a3cd"
+      },
+      "referenties-nacontrole.json": {
+        "bytes": 23209,
+        "sha256": "cafdf78b07c16d8e7b8dffea938f735bad8b88b7370f743c6ca3be26eec4630a"
+      },
+      "start.py": {
+        "bytes": 849,
+        "sha256": "604deb44e066aac60435b013256388d8f0d1a608ff741be20bc31c1f337af145"
+      },
+      "visueel.json": {
+        "bytes": 403,
+        "sha256": "274eeb316fb1f8e4a22bc2cc2b9908bc39ff9b86ce47876e08e65b9d37ced2cb"
+      },
+      "voorbereiding-syntaxis.js": {
+        "bytes": 18553,
+        "sha256": "f4fa783f522a649030c32da8c31fa1d4d3f77a640d22ae213b92b555c94c3eae"
+      },
+      "voorbereiding-syntaxis.log": {
+        "bytes": 2234,
+        "sha256": "5dee9185d4248a7dc878717f0a406b31b58691480c4c81b432804ca9d6ec07d7"
+      },
+      "voorbereiding.json": {
+        "bytes": 709,
+        "sha256": "5c9593f1cdc1fdaf13d309f5f439e6ec133bc64ff5bf978f04aa6ad280cb0782"
+      }
+    }
+  }
+}
