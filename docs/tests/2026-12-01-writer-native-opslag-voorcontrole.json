@@ -1,0 +1,780 @@
+{
+  "datum": "2026-12-01",
+  "integratie_basis_head": "c2a88b5a09c01a234e95094ac2f230c00fea2298",
+  "status": "Actuele gereedheidscontrole vóór opslag en bestaande foutcontracten native gebonden; geen opslagoptimalisatie overgenomen. Twee verse processen, zeven exports en tien geïnjecteerde hostfoutgevallen groen;15bestaande regressies groen. Writer-lag en stabiliteit blijven open.",
+  "productcode_gewijzigd": false,
+  "basis": {
+    "binary_sha256": "5b3b928c87c05802e707c12effee02f73eeb0b1c44cd6b6f3a6047883d89fab2",
+    "scope": "Normale Linux x86_64/schema2/269db-kern/geen journaalfeature; actuele productbronbinary C, eigen XDG/Xvfb/fixture. Geen geïnstalleerde app gewijzigd.",
+    "runtime_binding": "Beide native rapporten controleren echte main/editor/worker/kernelbytes. Hoststackpositie in actuele editors-CqdKX9Sa.js aan bronfragment/SHA gebonden. Geen eerdere A-samples als huidige C-metingen opgevoerd."
+  },
+  "broncontract": {
+    "productbronnen_sha256": {
+      "src/editors.tsx": "70cc4e4d5e08e763d955b149a85422ebd0d9ea3d8040d577f64d30109f3e5e27",
+      "src/tekst/gedeeld/interneOpslag.ts": "852f365fd9cd405a9dcd7e2fe3d00ddbc493d82de622c78cbebed6fd188b157c",
+      "src/tekst/info/opslaan.ts": "c10454e2faa99396739a73901fa357b4d04f7d681a5c73721c89c3861f572826",
+      "src/useHerstel.tsx": "70336af7e8e4898e0b6a29618ec0d248a4dcdb252a4387e4ff18123f098ae837",
+      "src/herstelPublicatie.ts": "fd8e204f5555b87973ca1dca9a9d8418ae8034cabc8016ef91cf5d2d159b81d3",
+      "patches/@betteroffice__docx-react@0.5.1.patch": "5e52bec939a8a3c235022f47d85da51ddf9680f4787d1da2ece993fddea32ae5",
+      "pnpm-lock.yaml": "c96ed81a044ccc864aa1c76f290dfaac3853062012121eabbf31a421e6f4eb77"
+    },
+    "sdk_index_sha256": "36e42b6772c8011ba50fc7e66d5358814ff85db1b0c4c1b9259506ed316ad999",
+    "sdk_fragmenten": [
+      {
+        "zoekterm": "The document changed while flushing input",
+        "positie": 110931,
+        "fragment": ",an=useCallback(async()=>{if(u&&!u.isDisplayOnly()&&K(u),Le()){let X=Qe.current,se,ae=false;try{await new Promise((me,bt)=>{se=()=>{let nt=Ke.current;if(!nt.mounted||!nt.enabled||!nt.session||Qe.current!==X||r===void 0&&nt.session!==u){bt(new Error(\"The document changed while flushing input\"));return}nt.session.isDisplayOnly()||K(nt.session),!(ae||ot.current||Le())&&(ae=!0,Qn.current().then(me,bt));},xe.current.add(se),se();});}finally{xe.current.delete(se);}return}let h=_.current,H=h?.failureCheckpoint(),z=()=>{if(!u||!$(u,h))throw new Error(\"The editor input changed or is unavailable while flushing\")};z(),(K$1.current||Re.current)&&(await new Promise(X=>He.current.add(X)),z()),Xt(),await h?.flush(H),z();},[Le,r,$,Xt,u]);Qn.current=an;let En=useCallback(h=>{let H=_.current,z=H?.failureChe"
+      },
+      {
+        "zoekterm": "The document changed while flushing input",
+        "positie": 209102,
+        "fragment": "ut is unavailable\");if(F.hasHeldInput?.()){await F.flushPendingInput();return}let q=F.flushPendingInput(),te=o.current&&!D$1.current&&!D(v)&&!v.isDisplayOnly()?J(v):void 0;if(await(te?Promise.all([q,te]):q),v!==p.current||!n.current)throw new Error(\"The document changed while flushing input\")},hasPendingInput:()=>n.current?.hasPendingInput()??false,getYrsStoredFormatting:()=>n.current?.storedFormatting()??null,yrsLocToDisplayPosition:v=>S.current(v),syncYrsInputState:(v,F,q)=>m.current(v,F,q),applyYrsFormatting:v=>x.current(v),applyYrsCommand:v=>b.current(v),getLayout:()=>r,getLayoutRequest:s,readLayoutRequest:a,relayout:i,refreshWorkerLayout:()=>P.current(),scrollToPosition:v=>{k(),c(v);},revealDisplayPosition:(v,F)=>(k(),u(v,F)),scrollToParaId:(v,F)=>{k();let q=d(v,F);return q&&m.current"
+      },
+      {
+        "zoekterm": "The editor input is unavailable",
+        "positie": 208838,
+        "fragment": "wer?.(v,F,()=>e.navigationEpochRef.current===q&&(le===void 0||n.current===te&&te?.isGestureCurrent?.(le)===true))??Promise.resolve(false)},getYrsSession:()=>p.current,flushPendingInput:async()=>{let v=p.current,F=n.current;if(!F||!v)throw new Error(\"The editor input is unavailable\");if(F.hasHeldInput?.()){await F.flushPendingInput();return}let q=F.flushPendingInput(),te=o.current&&!D$1.current&&!D(v)&&!v.isDisplayOnly()?J(v):void 0;if(await(te?Promise.all([q,te]):q),v!==p.current||!n.current)throw new Error(\"The document changed while flushing input\")},hasPendingInput:()=>n.current?.hasPendingInput()??false,getYrsStoredFormatting:()=>n.current?.storedFormatting()??null,yrsLocToDisplayPosition:v=>S.current(v),syncYrsInputState:(v,F,q)=>m.current(v,F,q),applyYrsFormatting:v=>x.current(v),app"
+      },
+      {
+        "zoekterm": "The document changed while saving",
+        "positie": 14156,
+        "fragment": ",b=useRef(null),C=useRef(null),L=useRef(n);L.current=n;let O=useCallback(async()=>{let v=e.current?.getYrsSession();try{if(!e.current)return null;let F=!!v&&D(v)||(L.current??da$1(e.current)),q=()=>{if(e.current?.getYrsSession()!==v)throw new Error(\"The document changed while saving\")};if(v){let K=Fh(e,v,F,s,q,t),Re=K&&await K;if(Re)return c?.(Re),Re;!F&&hl(v)&&(await I(v),q());}let te=v&&$(v)?Z(v):null;if(te){let K=async()=>{let{editor:pe,session:De}=await ca(e,t);if(q(),De.isDisplayOnly?.())throw new Error(\"The document is still opening\");let _e=pe.getDocument();if(!_e)return null;let He=await saveEditorDocument(De,_e,s);if(e.current?.getYrsSession()!==De)throw new Error(\"The document changed while saving\");return _e.originalBuffer=He,He},Re=await te.save(K);return Re&&c?.(Re),Re}let{edi"
+      },
+      {
+        "zoekterm": "The document changed while saving",
+        "positie": 14589,
+        "fragment": "{editor:pe,session:De}=await ca(e,t);if(q(),De.isDisplayOnly?.())throw new Error(\"The document is still opening\");let _e=pe.getDocument();if(!_e)return null;let He=await saveEditorDocument(De,_e,s);if(e.current?.getYrsSession()!==De)throw new Error(\"The document changed while saving\");return _e.originalBuffer=He,He},Re=await te.save(K);return Re&&c?.(Re),Re}let{editor:le,session:B}=await ca(e,t);if(q(),B.isDisplayOnly?.())throw new Error(\"The document is still opening\");let ne=le.getDocument();if(!ne)return null;let j=await saveEditorDocument(B,ne,s);if(e.current?.getYrsSession()!==B)throw new Error(\"The document changed while saving\");return ne.originalBuffer=j,c?.(j),j}catch(F){return w?.(e.current?.getYrsSession()!==v?new Error(\"The document changed while saving\"):Ns(F,\"Failed to save d"
+      },
+      {
+        "zoekterm": "The document changed while saving",
+        "positie": 14947,
+        "fragment": "e}let{editor:le,session:B}=await ca(e,t);if(q(),B.isDisplayOnly?.())throw new Error(\"The document is still opening\");let ne=le.getDocument();if(!ne)return null;let j=await saveEditorDocument(B,ne,s);if(e.current?.getYrsSession()!==B)throw new Error(\"The document changed while saving\");return ne.originalBuffer=j,c?.(j),j}catch(F){return w?.(e.current?.getYrsSession()!==v?new Error(\"The document changed while saving\"):Ns(F,\"Failed to save document\")),null}},[e,s,c,w,t]),y=useCallback(()=>{let v=openPrintWindow(\"Print\",\"\");return {async prepare(F){v&&!v.closed&&await Bh(v,F,r?.()??o,i);},print(){if(!v)window.print();else {if(v.closed)return  false;v.focus(),v.print(),v.close();}return g?.(),true},cancel(){v&&!v.closed&&v.close();}}},[o,r,i,g]),R=useCallback(()=>{if(C.current)return C.current;"
+      },
+      {
+        "zoekterm": "getDocument facade",
+        "positie": 207202,
+        "fragment": "getDocument:()=>g.current(),focus:()=>{n.current?.focus(),w(true);},blur:()=>{n.current?.blur(),w(false);},isFocused:()=>n.current?.isFocused()??false,undo:()=>{t.current?.();let v=p.current,F=v?Fa$1(v,false):{changed:false,stories:[]};return F.changed&&m.current(true,F.stories),F.changed},redo:()=>"
+      }
+    ],
+    "actuele_host_stackbinding": {
+      "asset": "editors-CqdKX9Sa.js",
+      "sha256": "df7816f172c1cb8ab6fddfda64f1a1fc0f410cd496d285e93482109319c00462",
+      "stackregel": 72,
+      "stackkolom": 185150,
+      "fragment": "ession();f.current?.(),f.current=ne?E8(ne):null}).catch(ne=>$.current.fout(ne)),()=>{O=!1,f.current?.(),f.current=null}},[j,N.sleutel,e.soort]),u.useEffect(()=>{if(e.soort!==\"docx\"||!j)return;const O=async ne=>{const pe=l.current;if(!pe?.getDocument())throw new Error(Se.t(\"shell:errors.documentNotReady\"));return d.voerUit(async()=>{p.current=!0;try{await pe.flushPendingInput();const Z=ne===\"herstel\"?WN(N.api):null,ue=await pe.save();if(!ue)throw new Error(Se.t(\"shell:errors.documentSaveFailed\"));return Z?Z(new Uint8Array(ue)):await EI(N.api,pe,new Uint8Array(ue),ne)}finally{p.current=!1}})};e.registreer(Object.assign(()=>O(!0),{herstel:()=>O(\"herstel\"),bereidVoor:async()=>{const ne=l.current;if(!ne)throw new Error(Se.t(\"shell:errors.documentNotReady\"));await ne.flushPendingInput()}}));let Y=0;return\"__TAURI_INTERNALS__\"in window||(Y=window.setTimeout(()=>{const ne=l.current;p.current||!ne?.getDocument()||d.voerUit(async()=>{p.current=!0;try{await ne.flushPendingInput(),await ne.save()}"
+    },
+    "opmerking": "interneOpslag.voerUit telt gelijktijdige exports; serialiseert ze niet. getDocument is geen vervanging van flush/save-sessiebewaking. Geen SDK-gereedheids-API toegevoegd."
+  },
+  "native": {
+    "geslaagd": true,
+    "ronden": [
+      {
+        "ronde": "basis",
+        "geslaagd": true,
+        "opslag": {
+          "resultaten": [
+            {
+              "mode": "herstel",
+              "ms": 755,
+              "calls": [
+                {
+                  "name": "getDocument",
+                  "ms": 153.00000000000182,
+                  "stack": "wrapper@\nO@tauri://localhost/assets/editors-CqdKX9Sa.js:72:185150\n@"
+                },
+                {
+                  "name": "flushPendingInput",
+                  "ms": 0,
+                  "stack": "wrapper@\n@tauri://localhost/assets/editors-CqdKX9Sa.js:72:185278\nvoerUit@tauri://localhost/assets/editors-CqdKX9Sa.js:72:124815\nO@tauri://localhost/assets/editors-CqdKX9Sa.js:72:185224\n@"
+                },
+                {
+                  "name": "save",
+                  "ms": 601,
+                  "stack": "wrapper@\n@tauri://localhost/assets/editors-CqdKX9Sa.js:72:185335"
+                }
+              ],
+              "restored": [
+                true,
+                true,
+                true
+              ],
+              "bron_selectie_exact": true,
+              "bytes": 54957
+            },
+            {
+              "mode": "gewoon",
+              "ms": 1198,
+              "calls": [
+                {
+                  "name": "getDocument",
+                  "ms": 131,
+                  "stack": "wrapper@\nO@tauri://localhost/assets/editors-CqdKX9Sa.js:72:185150\n@"
+                },
+                {
+                  "name": "flushPendingInput",
+                  "ms": 0,
+                  "stack": "wrapper@\n@tauri://localhost/assets/editors-CqdKX9Sa.js:72:185278\nvoerUit@tauri://localhost/assets/editors-CqdKX9Sa.js:72:124815\nO@tauri://localhost/assets/editors-CqdKX9Sa.js:72:185224\n@"
+                },
+                {
+                  "name": "save",
+                  "ms": 570,
+                  "stack": "wrapper@\n@tauri://localhost/assets/editors-CqdKX9Sa.js:72:185335"
+                }
+              ],
+              "restored": [
+                true,
+                true,
+                true
+              ],
+              "bron_selectie_exact": true,
+              "bytes": 61857
+            },
+            {
+              "mode": "herstel",
+              "ms": 657,
+              "calls": [
+                {
+                  "name": "getDocument",
+                  "ms": 124,
+                  "stack": "wrapper@\nO@tauri://localhost/assets/editors-CqdKX9Sa.js:72:185150\n@"
+                },
+                {
+                  "name": "flushPendingInput",
+                  "ms": 0,
+                  "stack": "wrapper@\n@tauri://localhost/assets/editors-CqdKX9Sa.js:72:185278\nvoerUit@tauri://localhost/assets/editors-CqdKX9Sa.js:72:124815\nO@tauri://localhost/assets/editors-CqdKX9Sa.js:72:185224\n@"
+                },
+                {
+                  "name": "save",
+                  "ms": 533,
+                  "stack": "wrapper@\n@tauri://localhost/assets/editors-CqdKX9Sa.js:72:185335"
+                }
+              ],
+              "restored": [
+                true,
+                true,
+                true
+              ],
+              "bron_selectie_exact": true,
+              "bytes": 54957
+            }
+          ],
+          "fn": "()=>O(!0)",
+          "herstel": "()=>O(\"herstel\")",
+          "voorbereiden": "async()=>{const ne=l.current;if(!ne)throw new Error(Se.t(\"shell:errors.documentNotReady\"));await ne.flushPendingInput()}",
+          "grens": "Drie gecontroleerde echte hostexports na ongetraceerde SDK-save voor normalisatie; geen fysieke invoer/prestatieacceptatie. Doorsturende API-wrappers, geen engine/fetch/digestwrapper; actuele API per aanroep, alle descriptors hersteld."
+        },
+        "bestanden": [
+          {
+            "naam": "0-herstel.docx",
+            "sha256": "acfee4b2af84aaa592bf28a539c4a8c638c2d6907c9e7ab7c7683b18aa732012",
+            "bytes": 54957,
+            "alle_w_t_tekst_exact": true,
+            "tabellen_xml_exact": 128,
+            "styles_settings_bytegelijk": true,
+            "verschillende_gedeelde_pakketdelen": [
+              "docProps/core.xml"
+            ],
+            "ontbrekende_pakketdelen": [],
+            "extra_pakketdelen": []
+          },
+          {
+            "naam": "1-gewoon.docx",
+            "sha256": "24fd39a535d24af534987971f04d6f8f9f533cffc9e83ceedf1ec4ed87c8ed9f",
+            "bytes": 61857,
+            "alle_w_t_tekst_exact": true,
+            "tabellen_xml_exact": 128,
+            "styles_settings_bytegelijk": true,
+            "verschillende_gedeelde_pakketdelen": [
+              "docProps/core.xml",
+              "docProps/app.xml"
+            ],
+            "ontbrekende_pakketdelen": [],
+            "extra_pakketdelen": []
+          },
+          {
+            "naam": "2-herstel.docx",
+            "sha256": "07e18fc60dfc88433302177345cd61218277d69816225e1dcd1433f0921ecee5",
+            "bytes": 54957,
+            "alle_w_t_tekst_exact": true,
+            "tabellen_xml_exact": 128,
+            "styles_settings_bytegelijk": true,
+            "verschillende_gedeelde_pakketdelen": [
+              "docProps/core.xml"
+            ],
+            "ontbrekende_pakketdelen": [],
+            "extra_pakketdelen": []
+          }
+        ],
+        "bronfixture_exact": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        },
+        "omgeving": {
+          "dpr": 1,
+          "zoom": "100%",
+          "fontHelper": "undefined",
+          "pixelHelper": "undefined"
+        }
+      },
+      {
+        "ronde": "contract",
+        "geslaagd": true,
+        "opslag": {
+          "foutpaden": [
+            {
+              "mode": "herstel",
+              "geval": "getDocument-leeg",
+              "calls": [
+                "getDocument"
+              ],
+              "bericht": "The document is not ready yet.",
+              "foutidentiteit": null,
+              "restored": [
+                true,
+                true,
+                true
+              ],
+              "bron_selectie_exact": true
+            },
+            {
+              "mode": "herstel",
+              "geval": "getDocument-fout",
+              "calls": [
+                "getDocument"
+              ],
+              "bericht": "eigen-contractfout-getDocument-fout",
+              "foutidentiteit": true,
+              "restored": [
+                true,
+                true,
+                true
+              ],
+              "bron_selectie_exact": true
+            },
+            {
+              "mode": "herstel",
+              "geval": "flush-fout",
+              "calls": [
+                "getDocument",
+                "flushPendingInput"
+              ],
+              "bericht": "eigen-contractfout-flush-fout",
+              "foutidentiteit": true,
+              "restored": [
+                true,
+                true,
+                true
+              ],
+              "bron_selectie_exact": true
+            },
+            {
+              "mode": "herstel",
+              "geval": "save-leeg",
+              "calls": [
+                "getDocument",
+                "flushPendingInput",
+                "save"
+              ],
+              "bericht": "The document could not be saved.",
+              "foutidentiteit": null,
+              "restored": [
+                true,
+                true,
+                true
+              ],
+              "bron_selectie_exact": true
+            },
+            {
+              "mode": "herstel",
+              "geval": "save-fout",
+              "calls": [
+                "getDocument",
+                "flushPendingInput",
+                "save"
+              ],
+              "bericht": "eigen-contractfout-save-fout",
+              "foutidentiteit": true,
+              "restored": [
+                true,
+                true,
+                true
+              ],
+              "bron_selectie_exact": true
+            },
+            {
+              "mode": "gewoon",
+              "geval": "getDocument-leeg",
+              "calls": [
+                "getDocument"
+              ],
+              "bericht": "The document is not ready yet.",
+              "foutidentiteit": null,
+              "restored": [
+                true,
+                true,
+                true
+              ],
+              "bron_selectie_exact": true
+            },
+            {
+              "mode": "gewoon",
+              "geval": "getDocument-fout",
+              "calls": [
+                "getDocument"
+              ],
+              "bericht": "eigen-contractfout-getDocument-fout",
+              "foutidentiteit": true,
+              "restored": [
+                true,
+                true,
+                true
+              ],
+              "bron_selectie_exact": true
+            },
+            {
+              "mode": "gewoon",
+              "geval": "flush-fout",
+              "calls": [
+                "getDocument",
+                "flushPendingInput"
+              ],
+              "bericht": "eigen-contractfout-flush-fout",
+              "foutidentiteit": true,
+              "restored": [
+                true,
+                true,
+                true
+              ],
+              "bron_selectie_exact": true
+            },
+            {
+              "mode": "gewoon",
+              "geval": "save-leeg",
+              "calls": [
+                "getDocument",
+                "flushPendingInput",
+                "save"
+              ],
+              "bericht": "The document could not be saved.",
+              "foutidentiteit": null,
+              "restored": [
+                true,
+                true,
+                true
+              ],
+              "bron_selectie_exact": true
+            },
+            {
+              "mode": "gewoon",
+              "geval": "save-fout",
+              "calls": [
+                "getDocument",
+                "flushPendingInput",
+                "save"
+              ],
+              "bericht": "eigen-contractfout-save-fout",
+              "foutidentiteit": true,
+              "restored": [
+                true,
+                true,
+                true
+              ],
+              "bron_selectie_exact": true
+            }
+          ],
+          "herstel_na_fouten": true,
+          "resultaten": [
+            {
+              "mode": "herstel",
+              "ms": 760,
+              "calls": [
+                {
+                  "name": "getDocument",
+                  "ms": 154.00000000000182,
+                  "stack": "wrapper@\nO@tauri://localhost/assets/editors-CqdKX9Sa.js:72:185150\n@"
+                },
+                {
+                  "name": "flushPendingInput",
+                  "ms": 0,
+                  "stack": "wrapper@\n@tauri://localhost/assets/editors-CqdKX9Sa.js:72:185278\nvoerUit@tauri://localhost/assets/editors-CqdKX9Sa.js:72:124815\nO@tauri://localhost/assets/editors-CqdKX9Sa.js:72:185224\n@"
+                },
+                {
+                  "name": "save",
+                  "ms": 605,
+                  "stack": "wrapper@\n@tauri://localhost/assets/editors-CqdKX9Sa.js:72:185335"
+                }
+              ],
+              "restored": [
+                true,
+                true,
+                true
+              ],
+              "bron_selectie_exact": true,
+              "bytes": 54957
+            },
+            {
+              "mode": "gewoon",
+              "ms": 1142.0000000000055,
+              "calls": [
+                {
+                  "name": "getDocument",
+                  "ms": 161.00000000000182,
+                  "stack": "wrapper@\nO@tauri://localhost/assets/editors-CqdKX9Sa.js:72:185150\n@"
+                },
+                {
+                  "name": "flushPendingInput",
+                  "ms": 0,
+                  "stack": "wrapper@\n@tauri://localhost/assets/editors-CqdKX9Sa.js:72:185278\nvoerUit@tauri://localhost/assets/editors-CqdKX9Sa.js:72:124815\nO@tauri://localhost/assets/editors-CqdKX9Sa.js:72:185224\n@"
+                },
+                {
+                  "name": "save",
+                  "ms": 533,
+                  "stack": "wrapper@\n@tauri://localhost/assets/editors-CqdKX9Sa.js:72:185335"
+                }
+              ],
+              "restored": [
+                true,
+                true,
+                true
+              ],
+              "bron_selectie_exact": true,
+              "bytes": 61857
+            },
+            {
+              "mode": "herstel",
+              "ms": 671,
+              "calls": [
+                {
+                  "name": "getDocument",
+                  "ms": 126,
+                  "stack": "wrapper@\nO@tauri://localhost/assets/editors-CqdKX9Sa.js:72:185150\n@"
+                },
+                {
+                  "name": "flushPendingInput",
+                  "ms": 0,
+                  "stack": "wrapper@\n@tauri://localhost/assets/editors-CqdKX9Sa.js:72:185278\nvoerUit@tauri://localhost/assets/editors-CqdKX9Sa.js:72:124815\nO@tauri://localhost/assets/editors-CqdKX9Sa.js:72:185224\n@"
+                },
+                {
+                  "name": "save",
+                  "ms": 545,
+                  "stack": "wrapper@\n@tauri://localhost/assets/editors-CqdKX9Sa.js:72:185335"
+                }
+              ],
+              "restored": [
+                true,
+                true,
+                true
+              ],
+              "bron_selectie_exact": true,
+              "bytes": 54957
+            }
+          ],
+          "fn": "()=>O(!0)",
+          "herstel": "()=>O(\"herstel\")",
+          "voorbereiden": "async()=>{const ne=l.current;if(!ne)throw new Error(Se.t(\"shell:errors.documentNotReady\"));await ne.flushPendingInput()}",
+          "grens": "Drie gecontroleerde echte hostexports na ongetraceerde SDK-save voor normalisatie; geen fysieke invoer/prestatieacceptatie. Doorsturende API-wrappers, geen engine/fetch/digestwrapper; actuele API per aanroep, alle descriptors hersteld."
+        },
+        "bestanden": [
+          {
+            "naam": "0-herstel.docx",
+            "sha256": "12580ab6c0a6c14e6aa9d8b6d8ea078b05010738162dd8b073d748b8f35ff559",
+            "bytes": 54957,
+            "alle_w_t_tekst_exact": true,
+            "tabellen_xml_exact": 128,
+            "styles_settings_bytegelijk": true,
+            "verschillende_gedeelde_pakketdelen": [
+              "docProps/core.xml"
+            ],
+            "ontbrekende_pakketdelen": [],
+            "extra_pakketdelen": []
+          },
+          {
+            "naam": "1-gewoon.docx",
+            "sha256": "9c1a144a7eab8a4e07d4fa07778ac6e17a3b1aae051a08c4a44bd409e83cb49a",
+            "bytes": 61857,
+            "alle_w_t_tekst_exact": true,
+            "tabellen_xml_exact": 128,
+            "styles_settings_bytegelijk": true,
+            "verschillende_gedeelde_pakketdelen": [
+              "docProps/core.xml",
+              "docProps/app.xml"
+            ],
+            "ontbrekende_pakketdelen": [],
+            "extra_pakketdelen": []
+          },
+          {
+            "naam": "2-herstel.docx",
+            "sha256": "b03d1ebc81d16a6b8ec0af8c6a279852afd2c956d59ce3219575f195eb00ccd0",
+            "bytes": 54957,
+            "alle_w_t_tekst_exact": true,
+            "tabellen_xml_exact": 128,
+            "styles_settings_bytegelijk": true,
+            "verschillende_gedeelde_pakketdelen": [
+              "docProps/core.xml"
+            ],
+            "ontbrekende_pakketdelen": [],
+            "extra_pakketdelen": []
+          },
+          {
+            "naam": "3-herstel-na-fouten.docx",
+            "sha256": "273479ec210a961456dd520f57fcc33bf9b8a1d92c54172944c93be5e4d0465e",
+            "bytes": 54958,
+            "alle_w_t_tekst_exact": true,
+            "tabellen_xml_exact": 128,
+            "styles_settings_bytegelijk": true,
+            "verschillende_gedeelde_pakketdelen": [
+              "docProps/core.xml"
+            ],
+            "ontbrekende_pakketdelen": [],
+            "extra_pakketdelen": []
+          }
+        ],
+        "bronfixture_exact": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        },
+        "omgeving": {
+          "dpr": 1,
+          "zoom": "100%",
+          "fontHelper": "undefined",
+          "pixelHelper": "undefined"
+        }
+      }
+    ],
+    "visueel": {
+      "beelden_bekeken": [
+        "native-contract/opslag-gereed.png"
+      ],
+      "volledig_verschil_bbox": null,
+      "documentvak": [
+        0,
+        60,
+        1440,
+        979
+      ],
+      "documentvak_rgb_exact": true,
+      "grens": "Eerste pagina na exports/kunstmatige fouten; leesbare kop/tekst/tabel, geen modal/toast. Geen volledige65pagina-, glyph/caret/selectie- of visuele acceptatie."
+    },
+    "grens": "Eigen rijke fixture, twee verse normaleLinux-processen. Zeven echte hostexports. Tien kunstmatig geïnjecteerde API-fouten testen de bestaande hostfunctie, niet een werkelijke losgekoppelde editor/documentwisselrace. Geen productwijziging of vergelijkende snelheidsacceptatie; geen volledige pakketbehoudacceptatie."
+  },
+  "getDocument_meting": {
+    "basis_ms": [
+      153,
+      131,
+      124
+    ],
+    "contract_ms": [
+      154,
+      161,
+      126
+    ],
+    "volgorde_per_proces": [
+      "herstel",
+      "gewoon",
+      "herstel"
+    ],
+    "grens": "Doorsturende API-wrappers om echte geregistreerde hostfunctie, na ongetraceerde flush/save voor normalisatie. Walltijd van afzonderlijke aanroep, geen CPUfase/profiler of fysieke invoer-/selectie-/paint-/snelheidsacceptatie. De124-161msband is niet statistisch of algemeen."
+  },
+  "contractconclusie": [
+    "De echte geregistreerde herstel- en gewone hostfunctie doen getDocument vóór flushPendingInput en save. Leeg getDocument geeft documentNotReady; lege save geeft documentSaveFailed. Exceptions van getDocument/flush/save behouden identiteit.",
+    "Tien kunstmatige negatievegevallen op eigen geladen document testen hostcontract; geen bewijs van werkelijk ontbrekende ref/worker-viewer/late input/SDK-onError/documentwisselrace. Geslaagde herstel-export ná alle fouten en exact herstelde descriptors sluiten achterblijvende testwrapper uit.",
+    "SDK bewaakt actuele input/sessie bij flush en save; getDocument alleen garandeert geen actuele exporteerbaarheid. Alleen de hostvoorcontrole verwijderen verandert ten minste de bestaande gereedheids-/foutclassificatie bij lege getDocument. Nog geen goedkope vervangende gereedheidsroute bewezen.",
+    "Correctie op eerdere omschrijving opslagwachtrij: interneOpslag.voerUit is een teller voor gelijktijdige interne exports; de host serialiseert ze hiermee niet. SDK-eigen afhandeling afzonderlijk.",
+    "Geen herstelinterval, publicatie-/document-/versieguard of gewone opslag gewijzigd. Geen productpatch of prestatieclaim."
+  ],
+  "gericht": {
+    "code": 0,
+    "duur_s": 3.5531316159758717,
+    "opdracht": [
+      "pnpm",
+      "exec",
+      "vitest",
+      "run",
+      "src/tekst/gedeeld/interneOpslag.test.ts",
+      "src/tekst/info/opslaan.test.ts",
+      "src/herstelPublicatie.test.ts",
+      "--maxWorkers=2"
+    ]
+  },
+  "gericht_resultaat": "3bestanden/15tests groen: interneOpslag2, opslaan8, herstelPublicatie5. Verwachte stderr uit bestaande test met opzettelijk ongeldig zip-pakket bewaard. Geen nieuwe producttests toegevoegd.",
+  "behoud": {
+    "desktopreferenties_exact": 106,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 106
+  },
+  "niet_uitgevoerd": [
+    "Geen productbronwijziging, nieuwe build, TypeScript of volledige suite deze stap; vorige bronintegratiestap blijft afzonderlijk bewijs.",
+    "Geen echte ontbrekende ref/display-only/worker-viewer/sessie- of documentwissel tijdens export; eerdere gezamenlijke laad-/herstelrace blijft open.",
+    "Geen nieuwe fysieke invoer-/selectievergelijking, prestatieverbetering of volledige document-/glyph/layout/functiedekking.",
+    "Geen Windows/macOS/schema3/andere edities/installers/hosted/CI/release-acceptatie; geen issues gesloten."
+  ],
+  "volgende_stap": "Maak een herstel-only private kandidaat die de dure hostprojectie vermijdt en bestaande actuele input/sessie-/savebewaking behoudt. Leg gereedheids-/foutclassificatie expliciet vast, toets echte ongereedheid en documentwissel afzonderlijk en vergelijk ongeprofileerd op huidige C vóór productovername. Gewone opslag/30s-hersteltermijn/publicatieguards behouden; Database laatst.",
+  "archief": {
+    "pad": "docs/tests/2026-12-01-writer-native-opslag-voorcontrole.tar.gz",
+    "bytes": 925976,
+    "sha256": "688a0aedf40deac73c902e092bdbf3f6ef4d58a06d3968650f72c4c604adac92",
+    "leden": {
+      "afhankelijkheden/basis-native.py": {
+        "bytes": 59207,
+        "sha256": "b23523fefe6d201ad72dcd4c0aba79aae7436300cd48b50b05adf4b8b83f92f7"
+      },
+      "afhankelijkheden/webkit_inspector.py": {
+        "bytes": 8924,
+        "sha256": "91b9140e133162cac2e2c22a3b91884c13c6855f9bd0e7c49f6bebc25e35fe43"
+      },
+      "afhankelijkheden.json": {
+        "bytes": 243,
+        "sha256": "42bd94b36f78a98a8752ca130f6ed42836bca42012d8be46a5ef7abe04ea464b"
+      },
+      "behoud-na.log": {
+        "bytes": 140,
+        "sha256": "3287c1f5caf644ac7b640c4737ccd280de4ece9cc93a20911bdb8f0e0fa35ce9"
+      },
+      "behoud-voor.log": {
+        "bytes": 140,
+        "sha256": "3287c1f5caf644ac7b640c4737ccd280de4ece9cc93a20911bdb8f0e0fa35ce9"
+      },
+      "behoud.json": {
+        "bytes": 214,
+        "sha256": "cbef3fea09664db08b56c47101aba79d9a0a48fb702f29c5862d13b434bc6d85"
+      },
+      "behoud.py": {
+        "bytes": 1686,
+        "sha256": "f4cb6950b90684927aa75fcf3091c90d186e1d99f244d60df0caf519dd9a6f43"
+      },
+      "broncontract.json": {
+        "bytes": 8219,
+        "sha256": "8b9388283232367da41288c0e179129feba0f74c2548c887abd57cbe49094aac"
+      },
+      "controle.json": {
+        "bytes": 16140,
+        "sha256": "40de0eaa52f3a762bc109dc81ae3e1978b8e8930454f382b398fadf6b5fae935"
+      },
+      "controle.py": {
+        "bytes": 4898,
+        "sha256": "8b0d2e2da48496a404669c783aefc739796c4888c14cff545d6fd4addb79ad5e"
+      },
+      "gericht.json": {
+        "bytes": 217,
+        "sha256": "615bcf62bb0ed7a0d95238a6d6c4478d023a9e2d472d7f4fd6aa0aa80d616991"
+      },
+      "gericht.log": {
+        "bytes": 1357,
+        "sha256": "3559d51692ab0d36d97e0b06e35b3e927f84e9afb1f3acff2aaa058807a33613"
+      },
+      "native-basis/0-herstel.docx": {
+        "bytes": 54957,
+        "sha256": "acfee4b2af84aaa592bf28a539c4a8c638c2d6907c9e7ab7c7683b18aa732012"
+      },
+      "native-basis/1-gewoon.docx": {
+        "bytes": 61857,
+        "sha256": "24fd39a535d24af534987971f04d6f8f9f533cffc9e83ceedf1ec4ed87c8ed9f"
+      },
+      "native-basis/2-herstel.docx": {
+        "bytes": 54957,
+        "sha256": "07e18fc60dfc88433302177345cd61218277d69816225e1dcd1433f0921ecee5"
+      },
+      "native-basis/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-basis/opslag-gereed.png": {
+        "bytes": 171857,
+        "sha256": "d17dd7a8c222fc935656d8f1eff5b72fbbe21335cf3d30a3b59695cd0c7f536c"
+      },
+      "native-basis/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-basis/rapport.json": {
+        "bytes": 3624437,
+        "sha256": "8f99a928fcca29c966e6b40a71b65bda106f14a2c665ba6b8438f2e203b5c2ec"
+      },
+      "native-contract/0-herstel.docx": {
+        "bytes": 54957,
+        "sha256": "12580ab6c0a6c14e6aa9d8b6d8ea078b05010738162dd8b073d748b8f35ff559"
+      },
+      "native-contract/1-gewoon.docx": {
+        "bytes": 61857,
+        "sha256": "9c1a144a7eab8a4e07d4fa07778ac6e17a3b1aae051a08c4a44bd409e83cb49a"
+      },
+      "native-contract/2-herstel.docx": {
+        "bytes": 54957,
+        "sha256": "b03d1ebc81d16a6b8ec0af8c6a279852afd2c956d59ce3219575f195eb00ccd0"
+      },
+      "native-contract/3-herstel-na-fouten.docx": {
+        "bytes": 54958,
+        "sha256": "273479ec210a961456dd520f57fcc33bf9b8a1d92c54172944c93be5e4d0465e"
+      },
+      "native-contract/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-contract/opslag-gereed.png": {
+        "bytes": 171857,
+        "sha256": "d17dd7a8c222fc935656d8f1eff5b72fbbe21335cf3d30a3b59695cd0c7f536c"
+      },
+      "native-contract/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-contract/rapport.json": {
+        "bytes": 3628090,
+        "sha256": "5fb2cebe133ff29a7af70a60f0b6a679ad00eb9b3741be181cbb6b3bd6db2bf2"
+      },
+      "probe-contract.js": {
+        "bytes": 4798,
+        "sha256": "5cbf826b34a6643463ab3739c65fcac6896119b812ebdbd43ab90e154bb94282"
+      },
+      "probe.js": {
+        "bytes": 2588,
+        "sha256": "91fbfed8affe0d22c0a7482e5261cb525bb364756bedf02e876bbc003fd68f0e"
+      },
+      "proef-basis.json": {
+        "bytes": 42,
+        "sha256": "0cbbc22404b5de452da20fc8d8964bf5473e5f46e3588fa7a1c590823dbc19b5"
+      },
+      "proef-basis.log": {
+        "bytes": 3705,
+        "sha256": "d854839b95e0b657fd17630aa4cec3f277f9d65d6ec9530de6d768bcd2cb1b6f"
+      },
+      "proef-contract.json": {
+        "bytes": 41,
+        "sha256": "7ef5751942f70fa058d377bb5c785700483c151f334d014e42e75fe2614bfece"
+      },
+      "proef-contract.log": {
+        "bytes": 3705,
+        "sha256": "92bfa16e8583660434e61b735547019f4663e08e5e2c0fda5cf52883e7fba6d9"
+      },
+      "proef-contract.py": {
+        "bytes": 13000,
+        "sha256": "6b6b1dacd3e080033e1679384f5b9b6ca5ddc8bd631f24465d7b1bb1ec97670f"
+      },
+      "proef.py": {
+        "bytes": 12991,
+        "sha256": "e1d29369af68d0a9151094eda99d9e5a4f7c52035d72c6771f1f6f128c756a6f"
+      },
+      "start-basis.py": {
+        "bytes": 913,
+        "sha256": "b4f8050bdd702e789c293371dd27a8ab8f49f334f49dd40473bc28b0c73a8d54"
+      },
+      "start-contract.py": {
+        "bytes": 931,
+        "sha256": "9607c60693c4a11d47dcd92b862d881e80608ca08547202bbe5651b436a20c29"
+      },
+      "verpak.py": {
+        "bytes": 5677,
+        "sha256": "7dd5df12bd7af65c5fe8c36a88de5b8a43a1d51a645d42bfc0c35ba2dcdbd465"
+      }
+    },
+    "gecontroleerd": true,
+    "grens": "Alle nieuwe scripts/logs/rapporten/bronbindingen/zeven eigen exports/twee bronkopieën/twee eindbeelden opgenomen. Externe harnessafhankelijkheden met hash/kopie; geen ELF/target/dist/vendor meegestuurd, lokaal behouden."
+  }
+}
