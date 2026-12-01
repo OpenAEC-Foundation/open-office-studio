@@ -1,0 +1,1728 @@
+{
+  "datum": "2026-12-01",
+  "integratie_head": "070d8ac11ae0b28ceda16f2884982c66213ac61b",
+  "status": "Private navigatieadapter functioneel gericht getoetst, AFGEWEZEN voor overname wegens ontbrekende fysieke snelheidswinst. Productcode ongewijzigd; ernstige Writer-lag open.",
+  "basis": {
+    "A": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+    "B": "5945f34e6e29b5b8c3ae67e609334967b47375153836add5ea690ff9ee3ebc5f",
+    "productcode": "1a44da370357f4c3fd62303657c6f986446daf16",
+    "platform": "Linux x86_64 normale desktop, tauri/custom-protocol, zonder journaalfeature; actuele schema2/269db-kern",
+    "private_wijziging": "Eén navigatie-expressie en stateless lezer/adapterprefix in één van529 bevroren frontendbestanden; overige528bestanden, main/worker/kern exact. Rustbron ongewijzigd.",
+    "bronbinding": "bundel.json bevat oorspronkelijke529SHA-manifest en exact omkeerbare wijziging; native rapporten binden werkelijke runtime-assets."
+  },
+  "model": {
+    "geslaagd": true,
+    "gevallen": 14,
+    "checks": [
+      "Gerichte tekst zonder oude lijst",
+      "weigering behoudt oorspronkelijke lijst eenmaal",
+      "versie behoudt oorspronkelijke lijst eenmaal",
+      "atom behoudt oorspronkelijke lijst eenmaal",
+      "lengte behoudt oorspronkelijke lijst eenmaal",
+      "id behoudt oorspronkelijke lijst eenmaal",
+      "story behoudt oorspronkelijke lijst eenmaal",
+      "view behoudt oorspronkelijke lijst eenmaal",
+      "capability behoudt oorspronkelijke lijst eenmaal",
+      "Ontbrekende versiemethode valt eenmaal terug",
+      "Fout in nieuwe lezer valt eenmaal terug",
+      "Fout uit oude lezer exact behouden",
+      "Ontbrekende oude rij blijft lege tekst",
+      "Lege geldige tekst gebruikt snelle route"
+    ],
+    "grens": "Werkelijke private adapter en lezer met gecontroleerde API-dubbels; geen native/GUI-prestatieacceptatie."
+  },
+  "bouw": {
+    "code": 0,
+    "duur_s": 122.06956189498305,
+    "opdracht": [
+      "cargo",
+      "build",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "--release",
+      "--locked",
+      "--offline",
+      "--features",
+      "tauri/custom-protocol"
+    ],
+    "programma": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/native-navigatieadapter/open-office-studio-navigatieadapter",
+    "sha256": "5945f34e6e29b5b8c3ae67e609334967b47375153836add5ea690ff9ee3ebc5f",
+    "private_frontend": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/native-navigatieadapter/dist"
+  },
+  "bouw_waarschuwingen": "Drie bestaande projectwaarschuwingen; volledige uitvoer in bouw.log. Geen build als functiedekking gebruikt.",
+  "analyse": {
+    "controles_geslaagd": true,
+    "ronden": [
+      {
+        "ronde": "1-A",
+        "variant": "A",
+        "geslaagd": true,
+        "meting": {
+          "tekens": 1110,
+          "interval_ms": 2,
+          "keyup_aantal": 1136,
+          "eerste_keyup_tot_frame_ms": 7185,
+          "laatste_keyup_tot_bron_ms": 182,
+          "laatste_keyup_tot_frame_ms": 887,
+          "begin_tot_bron_ms": 6752,
+          "begin_tot_frame_ms": 7457,
+          "paginas": 65,
+          "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+          "wall_begin_tot_frame_ms": 7476,
+          "wall_verzonden_tot_frame_ms": 5620
+        },
+        "selectie": {
+          "waarde": {
+            "anchor": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1180
+            },
+            "head": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1172
+            }
+          },
+          "begin_tot_bron_en_twee_raf_ms": 1665,
+          "wall_ms": 1795
+        },
+        "undo_groepen": 1,
+        "docx_body_tabellen_styles_settings_exact": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      },
+      {
+        "ronde": "2-B",
+        "variant": "B",
+        "geslaagd": true,
+        "meting": {
+          "tekens": 1110,
+          "interval_ms": 2,
+          "keyup_aantal": 1136,
+          "eerste_keyup_tot_frame_ms": 7625.999999999998,
+          "laatste_keyup_tot_bron_ms": 237,
+          "laatste_keyup_tot_frame_ms": 872,
+          "begin_tot_bron_ms": 7283,
+          "begin_tot_frame_ms": 7918,
+          "paginas": 65,
+          "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+          "wall_begin_tot_frame_ms": 8079,
+          "wall_verzonden_tot_frame_ms": 6200
+        },
+        "selectie": {
+          "waarde": {
+            "anchor": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1180
+            },
+            "head": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1172
+            }
+          },
+          "begin_tot_bron_en_twee_raf_ms": 1814.9999999999964,
+          "wall_ms": 1952
+        },
+        "undo_groepen": 1,
+        "docx_body_tabellen_styles_settings_exact": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      },
+      {
+        "ronde": "3-B",
+        "variant": "B",
+        "geslaagd": true,
+        "meting": {
+          "tekens": 1110,
+          "interval_ms": 2,
+          "keyup_aantal": 1136,
+          "eerste_keyup_tot_frame_ms": 7652,
+          "laatste_keyup_tot_bron_ms": 211,
+          "laatste_keyup_tot_frame_ms": 937,
+          "begin_tot_bron_ms": 7190.999999999998,
+          "begin_tot_frame_ms": 7916.999999999998,
+          "paginas": 65,
+          "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+          "wall_begin_tot_frame_ms": 7972,
+          "wall_verzonden_tot_frame_ms": 6075
+        },
+        "selectie": {
+          "waarde": {
+            "anchor": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1180
+            },
+            "head": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1172
+            }
+          },
+          "begin_tot_bron_en_twee_raf_ms": 1670,
+          "wall_ms": 1815
+        },
+        "undo_groepen": 1,
+        "docx_body_tabellen_styles_settings_exact": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      },
+      {
+        "ronde": "4-A",
+        "variant": "A",
+        "geslaagd": true,
+        "meting": {
+          "tekens": 1110,
+          "interval_ms": 2,
+          "keyup_aantal": 1136,
+          "eerste_keyup_tot_frame_ms": 7427,
+          "laatste_keyup_tot_bron_ms": 188,
+          "laatste_keyup_tot_frame_ms": 907,
+          "begin_tot_bron_ms": 6997,
+          "begin_tot_frame_ms": 7716,
+          "paginas": 65,
+          "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+          "wall_begin_tot_frame_ms": 7736,
+          "wall_verzonden_tot_frame_ms": 5909
+        },
+        "selectie": {
+          "waarde": {
+            "anchor": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1180
+            },
+            "head": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1172
+            }
+          },
+          "begin_tot_bron_en_twee_raf_ms": 1779.0000000000036,
+          "wall_ms": 1903
+        },
+        "undo_groepen": 1,
+        "docx_body_tabellen_styles_settings_exact": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      }
+    ],
+    "gemiddelden": {
+      "A": {
+        "invoer_wall_ms": 7606,
+        "selectie_wall_ms": 1849
+      },
+      "B": {
+        "invoer_wall_ms": 8025.5,
+        "selectie_wall_ms": 1883.5
+      }
+    },
+    "verschil_B_tegen_A_procent": {
+      "invoer_wall_ms": 5.515382592689977,
+      "selectie_wall_ms": 1.8658734451054704
+    },
+    "overname": false,
+    "reden": "Geen fysieke snelheidswinst; B gemiddeld trager in deze vier ronden. Geen significantie of algemene regressiegrootte afgeleid.",
+    "grensproeven": [
+      {
+        "variant": "A",
+        "stappen": [
+          {
+            "label": "codepunt-rechts-0",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 1
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 1
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "codepunt-rechts-1",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 3
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 3
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "codepunt-rechts-2",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "codepunt-rechts-3",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 5
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 5
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "codepunt-rechts-4",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 7
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 7
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "codepunt-rechts-5",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 8
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 8
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "codepunt-rechts-6",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 9
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 9
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "codepunt-rechts-7",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "codepunt-selectie-links-0",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 9
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "codepunt-selectie-links-1",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 8
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "codepunt-selectie-links-2",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 7
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "codepunt-selectie-links-3",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 5
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "codepunt-selectie-links-4",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "codepunt-selectie-links-5",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 3
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "codepunt-selectie-links-6",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 1
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "codepunt-selectie-links-7",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "woord-0",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "woord-1",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 8
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 8
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "woord-2",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "woord-3",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "home",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "end",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 34
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 34
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "lege-alinea-links",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 34
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 34
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "alinea-overgang-rechts",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p1",
+                "offset": 0
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p1",
+                "offset": 0
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "verhaal-begin",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "control-revisie-2",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p2",
+                "offset": 1
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p2",
+                "offset": 1
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "control-revisie-3",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p3",
+                "offset": 1
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p3",
+                "offset": 1
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "control-revisie-4",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p4",
+                "offset": 1
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p4",
+                "offset": 1
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "na-mutatie-links",
+            "selectie": {
+              "anchor": {
+                "offset": 34,
+                "paraId": "body:p5",
+                "story": "body"
+              },
+              "head": {
+                "offset": 34,
+                "paraId": "body:p5",
+                "story": "body"
+              }
+            },
+            "route": [
+              "paragraphs"
+            ]
+          }
+        ],
+        "bron_navigatie_exact": true,
+        "mutatie_undo_redo_bronexact": true,
+        "trace_hersteld": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      },
+      {
+        "variant": "B",
+        "stappen": [
+          {
+            "label": "codepunt-rechts-0",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 1
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 1
+              }
+            },
+            "route": [
+              "readParagraphs"
+            ]
+          },
+          {
+            "label": "codepunt-rechts-1",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 3
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 3
+              }
+            },
+            "route": [
+              "readParagraphs"
+            ]
+          },
+          {
+            "label": "codepunt-rechts-2",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              }
+            },
+            "route": [
+              "readParagraphs"
+            ]
+          },
+          {
+            "label": "codepunt-rechts-3",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 5
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 5
+              }
+            },
+            "route": [
+              "readParagraphs"
+            ]
+          },
+          {
+            "label": "codepunt-rechts-4",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 7
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 7
+              }
+            },
+            "route": [
+              "readParagraphs"
+            ]
+          },
+          {
+            "label": "codepunt-rechts-5",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 8
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 8
+              }
+            },
+            "route": [
+              "readParagraphs"
+            ]
+          },
+          {
+            "label": "codepunt-rechts-6",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 9
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 9
+              }
+            },
+            "route": [
+              "readParagraphs"
+            ]
+          },
+          {
+            "label": "codepunt-rechts-7",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              }
+            },
+            "route": [
+              "readParagraphs"
+            ]
+          },
+          {
+            "label": "codepunt-selectie-links-0",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 9
+              }
+            },
+            "route": [
+              "readParagraphs"
+            ]
+          },
+          {
+            "label": "codepunt-selectie-links-1",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 8
+              }
+            },
+            "route": [
+              "readParagraphs"
+            ]
+          },
+          {
+            "label": "codepunt-selectie-links-2",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 7
+              }
+            },
+            "route": [
+              "readParagraphs"
+            ]
+          },
+          {
+            "label": "codepunt-selectie-links-3",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 5
+              }
+            },
+            "route": [
+              "readParagraphs"
+            ]
+          },
+          {
+            "label": "codepunt-selectie-links-4",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              }
+            },
+            "route": [
+              "readParagraphs"
+            ]
+          },
+          {
+            "label": "codepunt-selectie-links-5",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 3
+              }
+            },
+            "route": [
+              "readParagraphs"
+            ]
+          },
+          {
+            "label": "codepunt-selectie-links-6",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 1
+              }
+            },
+            "route": [
+              "readParagraphs"
+            ]
+          },
+          {
+            "label": "codepunt-selectie-links-7",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              }
+            },
+            "route": [
+              "readParagraphs"
+            ]
+          },
+          {
+            "label": "woord-0",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              }
+            },
+            "route": [
+              "readParagraphs"
+            ]
+          },
+          {
+            "label": "woord-1",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 8
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 8
+              }
+            },
+            "route": [
+              "readParagraphs"
+            ]
+          },
+          {
+            "label": "woord-2",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              }
+            },
+            "route": [
+              "readParagraphs"
+            ]
+          },
+          {
+            "label": "woord-3",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              }
+            },
+            "route": [
+              "readParagraphs"
+            ]
+          },
+          {
+            "label": "home",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              }
+            },
+            "route": [
+              "readParagraphs"
+            ]
+          },
+          {
+            "label": "end",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 34
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 34
+              }
+            },
+            "route": [
+              "readParagraphs"
+            ]
+          },
+          {
+            "label": "lege-alinea-links",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 34
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 34
+              }
+            },
+            "route": [
+              "readParagraphs"
+            ]
+          },
+          {
+            "label": "alinea-overgang-rechts",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p1",
+                "offset": 0
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p1",
+                "offset": 0
+              }
+            },
+            "route": [
+              "readParagraphs"
+            ]
+          },
+          {
+            "label": "verhaal-begin",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              }
+            },
+            "route": [
+              "readParagraphs"
+            ]
+          },
+          {
+            "label": "control-revisie-2",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p2",
+                "offset": 1
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p2",
+                "offset": 1
+              }
+            },
+            "route": [
+              "readParagraphs",
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "control-revisie-3",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p3",
+                "offset": 1
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p3",
+                "offset": 1
+              }
+            },
+            "route": [
+              "readParagraphs",
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "control-revisie-4",
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p4",
+                "offset": 1
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p4",
+                "offset": 1
+              }
+            },
+            "route": [
+              "readParagraphs",
+              "paragraphs"
+            ]
+          },
+          {
+            "label": "na-mutatie-links",
+            "selectie": {
+              "anchor": {
+                "offset": 34,
+                "paraId": "body:p5",
+                "story": "body"
+              },
+              "head": {
+                "offset": 34,
+                "paraId": "body:p5",
+                "story": "body"
+              }
+            },
+            "route": [
+              "readParagraphs"
+            ]
+          }
+        ],
+        "bron_navigatie_exact": true,
+        "mutatie_undo_redo_bronexact": true,
+        "trace_hersteld": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      }
+    ],
+    "beelden": [
+      {
+        "a": "native-1-A/selectie-gereed.png",
+        "b": "native-2-B/selectie-gereed.png",
+        "afmetingen": [
+          1440,
+          1000
+        ],
+        "verschilvak": [
+          62,
+          33,
+          126,
+          34
+        ],
+        "rgb_exact": false
+      },
+      {
+        "a": "native-1-A/selectie-gereed.png",
+        "b": "native-3-B/selectie-gereed.png",
+        "afmetingen": [
+          1440,
+          1000
+        ],
+        "verschilvak": [
+          62,
+          33,
+          800,
+          997
+        ],
+        "rgb_exact": false
+      },
+      {
+        "a": "native-1-A/selectie-gereed.png",
+        "b": "native-4-A/selectie-gereed.png",
+        "afmetingen": [
+          1440,
+          1000
+        ],
+        "verschilvak": [
+          285,
+          982,
+          800,
+          997
+        ],
+        "rgb_exact": false
+      },
+      {
+        "a": "native-grenzen-A/grenzen-gereed.png",
+        "b": "native-grenzen-B/grenzen-gereed.png",
+        "afmetingen": [
+          1440,
+          1000
+        ],
+        "verschilvak": [
+          446,
+          510,
+          1132,
+          999
+        ],
+        "rgb_exact": false
+      }
+    ],
+    "grenzen": [
+      "Twee A en twee B processen; eindtekst renderlijst plus twee rAF, geen fysieke schermpaint of FPS.",
+      "Lichte keyupregistratie en expliciete bron/eindlezingen blijven meetbelasting. Geen trace/profiler/engine/fetch/digestwrapper tijdens de vier tijdmetingen.",
+      "Trace alleen in twee extra grensprocessen; actieve sessiemethoden met dezelfde this/args/resultaten doorgestuurd en daarna exact hersteld.",
+      "Bronwissel en eerder afgekeurde gezamenlijke herstel-/laadrace niet opnieuw getoetst; apart open.",
+      "Geen volledige Unicode/grapheem/IME/font/65pagina/functieacceptatie; alleen normale Linux schema2, overige platformen/edities open."
+    ]
+  },
+  "visueel": {
+    "bekeken": [
+      "native-1-A/selectie-gereed.png",
+      "native-3-B/selectie-gereed.png",
+      "native-grenzen-A/grenzen-gereed.png",
+      "native-grenzen-B/grenzen-gereed.png"
+    ],
+    "rijke_document_en_selectievak_rgb_exact_alle_vier": [
+      0,
+      60,
+      1440,
+      979
+    ],
+    "rijk": "Eindinvoer leesbaar, dezelfde zichtbare markering en tabelrijen. Status wijkt af: A1 meldt twee tekens, B2 idem op lintpixel na; B3/A4 één teken. Bronselectie in alle vier acht posities. Tellerprobleem blijft open.",
+    "grenzen": "Beide tonen dezelfde Unicode/control/revisie/eindtekst; ontbrekende emoji/symboolglyphs zichtbaar in beide. Verschillen bij caret, rechter revisiepaneel en status; geen volledige glyph/layout/revisieacceptatie.",
+    "geen_volledige_visuele_acceptatie": true
+  },
+  "behoud": {
+    "desktopreferenties_exact": 103,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 104,
+    "alle_104_hashes_nacontrole_exact": true,
+    "productbron_sinds_1a44da370_exact": true
+  },
+  "niet_uitgevoerd": [
+    "Geen promotie naar productbron of geïnstalleerde app.",
+    "Geen nieuwe gezamenlijke documentwissel/herstel-/laadraceproef; eerdere afkeuring blijft open.",
+    "Geen actuele rijke ABBA-trace: de trace uit grensproeven bewijst alleen die29stappen per variant.",
+    "Geen volledige glyph/font/Unicode/grapheem/IME/65pagina/layout/langdurigheid/functiedekking.",
+    "Geen volledige suite/TypeScript/frontendherbouw uit bron/Rustworkspace/schema3/andere platformen/edities/installers/hosted/CI.",
+    "Geen issue of migratiegebied gesloten; Database blijft laatst."
+  ],
+  "volgende_stap": "Gericht profiel van acht fysieke selectie-uitbreidingen op actuele normale10ab-basis, met aparte ongeprofileerde controle en gebonden actuele JS-bronnen. Niet de eerdere d7-oorzaak als actueel bewijs gebruiken. Selectiemeldings-/tellerpad en gezamenlijke herstel-/laadrace blijven afzonderlijk open; bron-/stale-frameguards behouden.",
+  "archief": {
+    "pad": "docs/tests/2026-12-01-writer-native-navigatieadapter.tar.gz",
+    "bytes": 2835807,
+    "sha256": "3ebfd805f035f93ed48f37f084d0aed0436c961a5903a7957af1567f5d1deb85",
+    "leden": {
+      "adapter.js": {
+        "bytes": 390,
+        "sha256": "a8dec7737dd455194cd855b07fe79a4dca06de2a9b81f94144ba6e35706f388f"
+      },
+      "behoud-na.json": {
+        "bytes": 303,
+        "sha256": "789741ee663fcf3b00717a826a598e03b5a5d7ec27e417edc6b97e288923f0db"
+      },
+      "behoud-na.log": {
+        "bytes": 100,
+        "sha256": "4d25ba0d13bdb3fd6595800160c5370aeb32b27cd86155f39698018be561e731"
+      },
+      "behoud.json": {
+        "bytes": 214,
+        "sha256": "c1a74b6a3bd5da0a043cd10f60d5162ffcc591d6029377d26cedd4a61df7bc84"
+      },
+      "behoud.log": {
+        "bytes": 100,
+        "sha256": "4d25ba0d13bdb3fd6595800160c5370aeb32b27cd86155f39698018be561e731"
+      },
+      "behoud.py": {
+        "bytes": 1589,
+        "sha256": "d8018bdb6eae6650f364cdfd51e631e3c552e9059449d05a619bf2c1cc438029"
+      },
+      "bouw.json": {
+        "bytes": 648,
+        "sha256": "bf43ab90193b2c084b48e7ac171fa54eba5acdabf100892e9cc842bc0e8dbc87"
+      },
+      "bouw.log": {
+        "bytes": 27356,
+        "sha256": "56bb541e18eff6d9e7ec29556504d277fe95c0e949574f1f9b8695e2b9f38234"
+      },
+      "bouw.py": {
+        "bytes": 1335,
+        "sha256": "9110f33f540498572ee94bfce4b86e68a8789f9aee779354c63b2d529e68a86b"
+      },
+      "bundel.json": {
+        "bytes": 57752,
+        "sha256": "9db3cb7caba5056628567e56f9a68ea5b826e67c17e8249a1b20008b06d7a6b1"
+      },
+      "controle.json": {
+        "bytes": 32060,
+        "sha256": "af02e6873be4d2cdaf97d28bcaaa0addd00566c752139c6c6b115f3c3aaa98eb"
+      },
+      "controle.py": {
+        "bytes": 5153,
+        "sha256": "e2d42f9443c103578439c2b62c9d0e31223a811b1e7e3f4aa86006b14b79d864"
+      },
+      "lezer.js": {
+        "bytes": 1292,
+        "sha256": "303ced2946c67f38fdc9485801315b504d13204b28e9b22eef92d8861079f4a6"
+      },
+      "model.cjs": {
+        "bytes": 2442,
+        "sha256": "c005b00dd39a08aab3be881da50d747368ed50bd06a9e607c15c15c2e2086bc7"
+      },
+      "model.json": {
+        "bytes": 867,
+        "sha256": "439aa03f3b58b35ac5d2af1f44b6c8683606c2ef27b6ce8adb5f55e56f00ba32"
+      },
+      "model.log": {
+        "bytes": 25,
+        "sha256": "62c2b516c27a3ee77258e3c70507dc0906cff433123dc052fe650a0ce5793d2f"
+      },
+      "native-1-A/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-1-A/bewaard.docx": {
+        "bytes": 55024,
+        "sha256": "cbb4be8d1fa9272341c6dc93d5ff8e5b803347181b2d7dfcd2e013ca5c4aaef8"
+      },
+      "native-1-A/invoer-gereed.png": {
+        "bytes": 225681,
+        "sha256": "3c08c1d0c4fe8021a46767cf19861d7250004eb2bbf9a801d46ce5051584c8c6"
+      },
+      "native-1-A/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-1-A/rapport.json": {
+        "bytes": 7274437,
+        "sha256": "f087dd5dc19eed5d246a486c26b9038e5fc6d30636b480aac6186be692243300"
+      },
+      "native-1-A/selectie-gereed.png": {
+        "bytes": 226022,
+        "sha256": "153b2e97dc0f28e36d403b8cf8f9076963211df7022acf76356db9839764b1d9"
+      },
+      "native-2-B/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-2-B/bewaard.docx": {
+        "bytes": 55025,
+        "sha256": "0c8d1d6b208a52e7a04d2144922fb5b57c140c46f60512e8ce6a4d41cec71fb4"
+      },
+      "native-2-B/invoer-gereed.png": {
+        "bytes": 225685,
+        "sha256": "d6b6034c40eeec60e27d67ba349731d868bab31ac8fb92fdab7eea768ff1845e"
+      },
+      "native-2-B/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-2-B/rapport.json": {
+        "bytes": 7274475,
+        "sha256": "6a15de11c08ed42838fb8f37d8fc94698f43ce617a5f60b34b8e302c1c742e58"
+      },
+      "native-2-B/selectie-gereed.png": {
+        "bytes": 226022,
+        "sha256": "5d210e17091030481b117a508dac0344a0d0f8dfbc10cc86deea0dfb770b9c5b"
+      },
+      "native-3-B/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-3-B/bewaard.docx": {
+        "bytes": 55025,
+        "sha256": "18f46cc92263a22729af9b7624b816ac587f3dbc18950a8501ebfdf7f87690a7"
+      },
+      "native-3-B/invoer-gereed.png": {
+        "bytes": 225664,
+        "sha256": "478cc1c77a08407e7bc77522614309598bcb36a1a488de43754f37f1fa466753"
+      },
+      "native-3-B/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-3-B/rapport.json": {
+        "bytes": 7274464,
+        "sha256": "7ef13eef2bc4d538419bd1111ea36a0ddfb7d918f711f194828899dfc8450516"
+      },
+      "native-3-B/selectie-gereed.png": {
+        "bytes": 226016,
+        "sha256": "c0885924527d908d71eba18857823e9b3ab9c0be41b4ef547e27c0a7440af9d4"
+      },
+      "native-4-A/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-4-A/bewaard.docx": {
+        "bytes": 55026,
+        "sha256": "9702828ffb9486adef4838f389dd1e5a332de371680b8d3b16737a257607ff0d"
+      },
+      "native-4-A/invoer-gereed.png": {
+        "bytes": 225671,
+        "sha256": "7da600fd6fd55a62d232ce784dbb59fdf08332bc05db61d72d5884ae7415ac64"
+      },
+      "native-4-A/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-4-A/rapport.json": {
+        "bytes": 7274453,
+        "sha256": "4115a7220790c4e9e27c2a4cca58e2c2780027b3f51f7dc1bfe77b7d63af82dd"
+      },
+      "native-4-A/selectie-gereed.png": {
+        "bytes": 226017,
+        "sha256": "a9eba6178744b95517a042270ceba0eadc07ce608b8085eda580b6b5b6329696"
+      },
+      "native-grenzen-A/Ontwerpnotitie.docx": {
+        "bytes": 35678,
+        "sha256": "f30d35c89950d94984e629a7a86afb2b2a00d0f3119ed602e76f8e68c2406456"
+      },
+      "native-grenzen-A/grenzen-gereed.png": {
+        "bytes": 101796,
+        "sha256": "f6d0939cc93b6901b39dd830d41e16b4acff7e9ecbff14f96ef60c9a112042c4"
+      },
+      "native-grenzen-A/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-grenzen-A/rapport.json": {
+        "bytes": 63243,
+        "sha256": "b3324e0ffe97b0a844acef64884aa8d040f0ead0874d77a6bc85067421206efb"
+      },
+      "native-grenzen-B/Ontwerpnotitie.docx": {
+        "bytes": 35678,
+        "sha256": "f30d35c89950d94984e629a7a86afb2b2a00d0f3119ed602e76f8e68c2406456"
+      },
+      "native-grenzen-B/grenzen-gereed.png": {
+        "bytes": 101781,
+        "sha256": "173a6a3f2daf5b6779cb6c457b93a959df374a4628f5fe514a7938990812427c"
+      },
+      "native-grenzen-B/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-grenzen-B/rapport.json": {
+        "bytes": 69209,
+        "sha256": "a5f243b3465688557672ec8c28f9be77b4e94749807f6a23dad4fc7e8aa2be92"
+      },
+      "opzet.json": {
+        "bytes": 556,
+        "sha256": "53ec395a29807d500a9f5675866dd15d2a6f5944620f6f1a03485da4c7e5dced"
+      },
+      "proef-1-A.json": {
+        "bytes": 41,
+        "sha256": "4ae722dee1a0562e9f4937ecc646635917b489002af21f6d99c6cf06de2d1363"
+      },
+      "proef-1-A.log": {
+        "bytes": 3705,
+        "sha256": "724275351c38248f6bb9c2dce7a42dcca3a3c6e6657bac958787d3c68e640b39"
+      },
+      "proef-2-B.json": {
+        "bytes": 41,
+        "sha256": "1f33bf05de9280459ab7c6a5a9e2f3f43f9f8da8271ca471475e597d45b93f4a"
+      },
+      "proef-2-B.log": {
+        "bytes": 3705,
+        "sha256": "2a46c3c9e1db288ff182df1a02b7e85a8f3200e20a890b83857cbde3591c9c91"
+      },
+      "proef-3-B.json": {
+        "bytes": 41,
+        "sha256": "88566ac844c40909ec3aee2138d8a95befdbb8a67efda6f6b8bf438238c6d24f"
+      },
+      "proef-3-B.log": {
+        "bytes": 3705,
+        "sha256": "578cd1cabe1db49e05d82800d92a553353410989b0e3ad3374912a318893223e"
+      },
+      "proef-4-A.json": {
+        "bytes": 41,
+        "sha256": "b5af328cd619bc3afe98c8eda16dc13e48d88406d6cbe43fc74d7279b0c32d15"
+      },
+      "proef-4-A.log": {
+        "bytes": 3705,
+        "sha256": "04fa473a94a716696b3999a23e704049bdac52be4e571d12aaddcef453bf51ab"
+      },
+      "proef-grenzen-A.json": {
+        "bytes": 41,
+        "sha256": "a0d36a71b8a598e1c64c8eee7e52699a49a96c61a22fcbbd72a03f8158d8346a"
+      },
+      "proef-grenzen-A.log": {
+        "bytes": 3705,
+        "sha256": "1938e0591665cfe3f6c8b81f5e852cb1aace2124936ce2be6d216901e6a09fef"
+      },
+      "proef-grenzen-B.json": {
+        "bytes": 41,
+        "sha256": "aa8717350affd50ac69516544b33e827fc7d56c1d36790f4b3d138ffc5bb7cc1"
+      },
+      "proef-grenzen-B.log": {
+        "bytes": 3705,
+        "sha256": "584157b64067375c6e21abe958b08ff6d60bd3d35967951386426f68acd4fa2d"
+      },
+      "proef-grenzen.py": {
+        "bytes": 15942,
+        "sha256": "5934baf93af1c77ad5b473399f43e0225b69d88d40befc183e36dc75356fa203"
+      },
+      "proef.py": {
+        "bytes": 18220,
+        "sha256": "364152d7114c4861a3e57f109b8ad3912e523162ca8b128350bfe682cd10bce7"
+      },
+      "referenties-nacontrole.json": {
+        "bytes": 23439,
+        "sha256": "820a4a02f6d1da09d6a43a24cfd16e6ac8e26a5329eeb587fe550c7752e1fb6c"
+      },
+      "start-1-A.py": {
+        "bytes": 905,
+        "sha256": "5fb9604544e627a470cbd1d9295df2dc7c59533fbd8e8d5bc65b8bc30021d0d6"
+      },
+      "start-2-B.py": {
+        "bytes": 860,
+        "sha256": "115eeff7cf6a3445e5bb24e16aa931f92bf5a4f8aa8b39afd79bf4e36b7e437e"
+      },
+      "start-3-B.py": {
+        "bytes": 860,
+        "sha256": "f0b473b8a7291997c8a21d778badc22d952e7711283e8471736e80a71aea81c8"
+      },
+      "start-4-A.py": {
+        "bytes": 905,
+        "sha256": "28de6d0e97731aa587fb93f9e6be0ca2df3150676c1bebbf623898fc69f160d5"
+      },
+      "start-grenzen-A.py": {
+        "bytes": 931,
+        "sha256": "a36736dbbf92ed5d4940b894b1981f853f14fde56a4d91499a31b1156eadc65a"
+      },
+      "start-grenzen-B.py": {
+        "bytes": 886,
+        "sha256": "0b5433acd00b95e804563d7606a548c6c377925190ec448ed9d4c117e08c82c1"
+      },
+      "trace.js": {
+        "bytes": 979,
+        "sha256": "717b7773555943a1a5bbc3babe0bac59809efe4746a0a7db7d1f4f2796aefd9c"
+      },
+      "verpak.py": {
+        "bytes": 3883,
+        "sha256": "965a68154374389174a36b3aaa70bd6e403645b5c0c46d48eb278f4625a4d7f1"
+      },
+      "visueel.json": {
+        "bytes": 781,
+        "sha256": "c4076d5005c75e1354b9ed6ab046ca1ab0ccf8f133835ab1220e6d78f2bf5acc"
+      }
+    },
+    "gecontroleerd": true,
+    "uitgesloten": [
+      "dist",
+      "target",
+      "ELF",
+      "__pycache__"
+    ]
+  }
+}
