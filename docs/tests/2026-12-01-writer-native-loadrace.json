@@ -1,0 +1,301 @@
+{
+  "datum": "2026-12-01",
+  "integratie_head": "bf4c15908c317fc3908407f0cad69903489d49ae",
+  "status": "Openbare overlappende loadDocumentBuffer-opdrachten gericht native getoetst: eerste echte Blob-byteuitkomst na tweede load plus nieuwe fysieke tekst/selectie vrijgegeven; tweede bron/selectie/representatie/lease en documentinhoud behouden. Geen productwijziging of snelheidsclaim.",
+  "hergebruik": {
+    "programma": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/native-postpalet/open-office-studio-geldigheid-probe",
+    "sha256": "324b8427b679ea9f06c9d0213d5e6bf0bf4c1a7d165bab12643e57902c5e6a5c",
+    "nieuwe_build": false,
+    "nieuwe_binary": false,
+    "proef_script_sha256": "01771ef25959bc912f648fa44ef05794ab2c3cd4eb7495b10d576816fd6c713d",
+    "scope": "Gerichte openbare laad-/Blob-proef in verse eigen Xvfb/XDG-sessie; geen nieuwe font-/pixelhelper of global Blob-wrapper. Bestaande e53dc-kern en eerdere niet overgenomen hostuitstel-/rendererdiagnose; geen productfix."
+  },
+  "native_proef": {
+    "code": 0,
+    "duur_s": 32.16720912605524
+  },
+  "controle": {
+    "geslaagd": true,
+    "eerste_echte_bytes": {
+      "bytes": 35632,
+      "sha256": "de842b955116dcadd364570827ca60ed2c30b7f04ded0dc09af797f87dfdb289",
+      "calls": 1,
+      "firstPending": true
+    },
+    "eerste_resultaat_na_supersede": {
+      "ok": true
+    },
+    "laadgeneraties_zelfde_scope": [
+      {
+        "time": 1621,
+        "kind": "load",
+        "scope": 1,
+        "load": 1,
+        "loadToken": 3
+      },
+      {
+        "time": 14360,
+        "kind": "load",
+        "scope": 1,
+        "load": 2,
+        "loadToken": 21
+      },
+      {
+        "time": 14681.000000000002,
+        "kind": "load",
+        "scope": 1,
+        "load": 3,
+        "loadToken": 27
+      }
+    ],
+    "nieuwe_bron_vector_versie_tekst_selectie_representatie_lease_exact": true,
+    "selectie": {
+      "anchor": {
+        "offset": 24,
+        "paraId": "body:p0",
+        "story": "body"
+      },
+      "head": {
+        "offset": 16,
+        "paraId": "body:p0",
+        "story": "body"
+      }
+    },
+    "blob_methode_hersteld": true,
+    "docx_verschillende_onderdelen": [
+      "docProps/core.xml"
+    ],
+    "core_modified": [
+      "2026-12-01T10:47:55.070Z",
+      "2026-12-01T10:48:00.640Z"
+    ],
+    "overige_docx_onderdelen_byte_exact": true,
+    "schermbeelden_rgba_exact": true,
+    "grens": "Gerichte openbare Blob-byteconversie: eerste echte uitkomst vertraagd, tweede load voltooid, nieuwe fysieke tekst en niet-lege selectie vóór oude uitkomst. Geen netwerk-/decoder-/font-/workerannulering, expliciet AbortController-gebruik, enginebehoud of algemene cancel/GC-dekking."
+  },
+  "visueel": {
+    "bekeken": "tweede-na-vrijgave.png: leesbare Tweede laadbron behouden, geselecteerd behouden; status1van3woorden/8tekens, pagina1van1, geen oude vertraagde tekst zichtbaar.",
+    "voor_na_rgba_exact": true,
+    "grens": "DPR2/100%, één eigen synthetische alinea. Behoud van waargenomen tekst en selectie, geen volledige UI-/spelling-/font-/fysieke muisacceptatie."
+  },
+  "voorpoging": {
+    "afgewezen": "Eindcontrole p.fouten() miste vooraf p.begin_foutbewaking(). Bron/selectie/lease- en exportasserties liepen door, maar volledige foutcontrole ontbrak; geen volledige geslaagde ronde.",
+    "herstel": "GUI-foutbewaking vóór eerste Blob/load gestart; overige harnaslogica en product ongewijzigd.",
+    "bewijs": "Exacte vorige scripts/native artifacts/log/status in voorpoging/. Geen productdefect afgeleid."
+  },
+  "behoud": {
+    "desktopreferenties_exact": 103,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 103
+  },
+  "runtime": {
+    "kern_runtime": {
+      "url": "tauri://localhost/assets/docx_edit_bg-CeLmWuKk.wasm",
+      "bytes": 24666017,
+      "sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01"
+    },
+    "worker_runtime": {
+      "url": "tauri://localhost/assets/chunk-Q7OC7M5Q-hSWNb2B7.js",
+      "bytes": 703022,
+      "sha256": "6eb91167d02ff12332fecbc2dcd01fa6fff419dc10d618dbc480e4d7b80542cf"
+    },
+    "main_runtime": {
+      "url": "tauri://localhost/assets/index-DLbw-lZd.js",
+      "bytes": 2982462,
+      "sha256": "d91909159066c6d7eae9cc94d6865eea4104d3284bbda5ed589ba31dc8e48059"
+    },
+    "editors_runtime": {
+      "url": "tauri://localhost/assets/editors-DpMZ9kU_.js",
+      "bytes": 1713868,
+      "sha256": "dbee42f0edc864704ac9b366ce21f42b00959914349a03d45a280a85c784d22a"
+    }
+  },
+  "werkwijze": [
+    "Verse eigen Xvfb/XDG/dbus-sessie. Alleen eigen bestaande synthetische rijke bron geopend; geen gebruikersdocumenten. Twee eigen kleine DOCX-inputs uit eerdere eigen éénalinea-fixture gemaakt.",
+    "Alleen eerste eigen Blob krijgt tijdelijke eigen arrayBuffer-methode; oorspronkelijke methode exact eenmaal met dezelfde this en argumenten aangeroepen. Echte35632bytes/SHA passen exact bij eerste.docx. De echte ArrayBuffer wordt na tweede load ongewijzigd aan de eerste aanvraag geleverd. Geen globale Blob-prototype-/fetch-/digestwrapper.",
+    "Eerste loadPromise blijft werkelijk pending terwijl tweede openbare load voltooit. Daarna fysieke invoer van behouden en Ctrl+Shift+Left voor niet-lege selectie. Vergelijkingsbaseline na eerste export om opslagnormalisatie te scheiden.",
+    "Eerste late loadPromise resolveert zonder fout; dit bewijst geen toelating van zijn document. Tweede bronhash/vector/versie/tekst, exacte selectie-JSON, storyrepresentatie en lease blijven vóór/na gelijk. Laadgeneraties1→2→3 binnen scope1 afzonderlijk uit echte trace gecontroleerd.",
+    "Woord behouden blijft geselecteerd: anchor24/head16/body:p0. Alle DOCX-onderdelen behalve core.xml bytegelijk; daar uitsluitend modified anders. Voor/na schermbeelden volledig RGBA-gelijk; eindbeeld bekeken. Eigen Blobmethode verwijderd en oorspronkelijke geërfde methode exact terug.",
+    "Eerste ronde stopte bij eindcontrole wegens ontbrekende start van GUI-foutbewaking. Niet als volledig geslaagd geaccepteerd. Exacte vorige scripts/native artifacts/log/status bewaard; alleen bewaking vóór eerste Blob/load toegevoegd en volledige gerichte proef opnieuw gedraaid. Geen productdefect daarvan afgeleid."
+  ],
+  "fouten": {
+    "gui": [],
+    "engine": [],
+    "console": []
+  },
+  "getest": "Gerichte normale Linux/schema2-proef met dezelfde ELF, e53dc-kern en eerdere niet overgenomen hostuitstel-/rendererdiagnose; DPR2/100%. Native overlappende openbare byteconversie plus bron/selectie/lease/document-/beeldbehoud en onafhankelijke controle; behoud103referenties/vijfoudeonderzoeksbinaries/standaarddist529/vendor.",
+  "niet_getest": [
+    "Geen productfix, ABBA, invoer-/selectielatentiemeting, appadmissie of actuele query-/selectieautoriteit uit historische pixels.",
+    "Geen netwerk-/decoder-/font-/workerannulering, expliciet AbortController-gebruik, enginebehoud/directe loadState-reset, GC/langelevensduur/cross-view of algemene cancellationdekking. Oude API en eigen Blob worden bewust vastgehouden.",
+    "Geen nieuwe volledige rijke invoer-/bewaar-/lateRust-/lateWorker-/palet-/provider-/font-/canvas-/readbackreeks of41modellen; betreffende helper/productcode ongewijzigd, deze ronde is gericht op openbare overlappende load.",
+    "Geen fysieke DPR-wissel/IME/volledige65pagina-/functiedekking of volledige visuele acceptatie.",
+    "Volledige testsuite/TypeScript/frontendherbouw/Rustworkspace/schema3/andere platforms/edities/installers/hosted/CI niet uitgevoerd."
+  ],
+  "volgende_stap": "Terug naar ernstige Writer-invoer-/selectievertraging: bestaande prestatiebevindingen en verworpen varianten lezen, meetbasis zonder extra font-/pixelhelper vastleggen en duurste actuele bron-/renderpad gericht aanpakken met documentbehoud en passende native vergelijking. Geen historische pixeladmissie afleiden; same-engine reset/fontbyte/fallback/cache en overige annulering blijven ongecertificeerd. Overige issues/Rust daarna, Database laatst.",
+  "archief": {
+    "pad": "docs/tests/2026-12-01-writer-native-loadrace.tar.gz",
+    "bytes": 1192548,
+    "sha256": "5276fccf7eddd46a7d0cfaf3bb7fd746899ec5b6a213ad577857474ce551b6da",
+    "bestanden": {
+      "behoud.json": {
+        "bytes": 214,
+        "sha256": "c1a74b6a3bd5da0a043cd10f60d5162ffcc591d6029377d26cedd4a61df7bc84"
+      },
+      "behoud.log": {
+        "bytes": 100,
+        "sha256": "4d25ba0d13bdb3fd6595800160c5370aeb32b27cd86155f39698018be561e731"
+      },
+      "behoud.py": {
+        "bytes": 1581,
+        "sha256": "a81bb0937680d22e65b97559b99b055547370dc403c3fa8bd8b9b56afeeb926e"
+      },
+      "bron.js": {
+        "bytes": 1293,
+        "sha256": "ea5491e0f623c052ac29c27d08f0d20f61a38bdd3b62dbfbe6fd62d0227290f9"
+      },
+      "controle.json": {
+        "bytes": 1491,
+        "sha256": "1ea8a462e0d47b5127b5cc7fa26f0c16473d2873589d5139810a077562a07c12"
+      },
+      "controle.log": {
+        "bytes": 1233,
+        "sha256": "893e96f37adc70f5beab8bffb4c1bb524dc072699582c74227ec59abc4d07a82"
+      },
+      "controle.py": {
+        "bytes": 2861,
+        "sha256": "5aad94357a3924fa352fecb9e282db5a23903950de8033dd259b1369e61068ce"
+      },
+      "eerste.docx": {
+        "bytes": 35632,
+        "sha256": "de842b955116dcadd364570827ca60ed2c30b7f04ded0dc09af797f87dfdb289"
+      },
+      "hergebruik.json": {
+        "bytes": 627,
+        "sha256": "82184cc0e568f294f9eabfa143dc0f315c327e1a17e79192dd6d2646add06c5a"
+      },
+      "native/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native/rapport.json": {
+        "bytes": 133204,
+        "sha256": "1a646dc8fb8da4f268d0d2c768f49876b9d7ad57220e08ea49495586c2b4b10a"
+      },
+      "native/tweede-na-vrijgave.png": {
+        "bytes": 192403,
+        "sha256": "bedf4b6dece6062d02f3432ae3f3452c68f0672fbc2c90edc3e2a5778752e18a"
+      },
+      "native/tweede-na.docx": {
+        "bytes": 35640,
+        "sha256": "e66bc638fa77fc042169a3a479fea2e2833019562220ef08db59ac59ffa04542"
+      },
+      "native/tweede-voor-vrijgave.png": {
+        "bytes": 192403,
+        "sha256": "bedf4b6dece6062d02f3432ae3f3452c68f0672fbc2c90edc3e2a5778752e18a"
+      },
+      "native/tweede-voor.docx": {
+        "bytes": 35640,
+        "sha256": "207088f789dcdb87d034834b3646643c49c1c54de93a7571105972314d9e36eb"
+      },
+      "ongewijzigd-bundelcontrole.json": {
+        "bytes": 288,
+        "sha256": "5e65a836d7e41e4995e9138b6c2ee15739cc8ff6c3c421c40c8232e8e40bb2a7"
+      },
+      "ongewijzigd-input-na-build.json": {
+        "bytes": 412,
+        "sha256": "79b8a55ada6a2d026b8c7fc4e756a4f2baf709423cd0565ad472de9a7c0e8fb9"
+      },
+      "ongewijzigd-input.json": {
+        "bytes": 412,
+        "sha256": "79b8a55ada6a2d026b8c7fc4e756a4f2baf709423cd0565ad472de9a7c0e8fb9"
+      },
+      "proef.json": {
+        "bytes": 41,
+        "sha256": "e97a4088a8789762ffb40d016fb977c2efebd2f738875a03fd78077dd2a889db"
+      },
+      "proef.log": {
+        "bytes": 3705,
+        "sha256": "456c692010e42a7692cb9752cf915918338b67e085b7ba904f1e7db672bf2f45"
+      },
+      "proef.py": {
+        "bytes": 16444,
+        "sha256": "01771ef25959bc912f648fa44ef05794ab2c3cd4eb7495b10d576816fd6c713d"
+      },
+      "referenties-nacontrole.json": {
+        "bytes": 23209,
+        "sha256": "cafdf78b07c16d8e7b8dffea938f735bad8b88b7370f743c6ca3be26eec4630a"
+      },
+      "start.py": {
+        "bytes": 848,
+        "sha256": "9d3c9b7712cd7c939af6a125a88687aeb8e37b891a8fcbbab9605e5a83585370"
+      },
+      "tweede.docx": {
+        "bytes": 35630,
+        "sha256": "3675ef2a016a70f9f425a2c4c3b6c2ad8cf13b0b81c24ca7411a21f587d3f80e"
+      },
+      "visueel.json": {
+        "bytes": 369,
+        "sha256": "e085f107feebfe4d6906279d7b038746ce1747950ed12f55b8aab8bfb5a7ffd9"
+      },
+      "voorpoging/native/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "voorpoging/native/afgekeurd.png": {
+        "bytes": 192403,
+        "sha256": "bedf4b6dece6062d02f3432ae3f3452c68f0672fbc2c90edc3e2a5778752e18a"
+      },
+      "voorpoging/native/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "voorpoging/native/rapport.json": {
+        "bytes": 133360,
+        "sha256": "0b081fd67155748c3a7dbab6467f97941f443c72834bcbdaf56e686c2e8566a0"
+      },
+      "voorpoging/native/tweede-na-vrijgave.png": {
+        "bytes": 192403,
+        "sha256": "bedf4b6dece6062d02f3432ae3f3452c68f0672fbc2c90edc3e2a5778752e18a"
+      },
+      "voorpoging/native/tweede-na.docx": {
+        "bytes": 35643,
+        "sha256": "3083e2be920733edc3fd799ea76026bf60c34aace4de3af343038180bab312b7"
+      },
+      "voorpoging/native/tweede-voor-vrijgave.png": {
+        "bytes": 192403,
+        "sha256": "bedf4b6dece6062d02f3432ae3f3452c68f0672fbc2c90edc3e2a5778752e18a"
+      },
+      "voorpoging/native/tweede-voor.docx": {
+        "bytes": 35641,
+        "sha256": "e16a52508a147cd575f18827f0598c4d7edc1fa942327ece236cd99176af6e68"
+      },
+      "voorpoging/proef.json": {
+        "bytes": 41,
+        "sha256": "635307beabc5e31975b202f2d41885f5f3dc6a32933cdb738bacb034f2553802"
+      },
+      "voorpoging/proef.log": {
+        "bytes": 5105,
+        "sha256": "4499e6f06bb704f55dc6ceada61cb9e2608362857cf5c46726234930cc23b757"
+      },
+      "voorpoging/proef.py": {
+        "bytes": 16399,
+        "sha256": "f9032327508ec13b5299cda08523d8ad2a30a4a2eb3599de7306f1a47327337e"
+      },
+      "voorpoging/start.py": {
+        "bytes": 848,
+        "sha256": "9d3c9b7712cd7c939af6a125a88687aeb8e37b891a8fcbbab9605e5a83585370"
+      },
+      "voorpoging.json": {
+        "bytes": 425,
+        "sha256": "d821708c37899d3de4e13e4b54437335d49c0d3e0e5489e96fa1dd7808d63438"
+      }
+    }
+  }
+}
