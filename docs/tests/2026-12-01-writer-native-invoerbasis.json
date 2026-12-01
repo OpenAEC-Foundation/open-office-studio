@@ -1,0 +1,1437 @@
+{
+  "datum": "2026-12-01",
+  "integratie_head": "7e6ad05a28f595cd4cb1676df993c288651c3094",
+  "status": "Twee verse normale Linux/schema2-metingen op vastgepinde productiebasis d7c576c5, zonder extra font-/pixelhelper of profiler: invoer8.236/7.976s, afzonderlijke bronselectie+tweerAF1.942/1.898s. Ernstige vertraging bevestigd, geen productwijziging of snelheidsclaim.",
+  "opzet": {
+    "basis_elf": "d7c576c53fa349491e5306882b9d55ea866a715c8d1a57c52fffd4926748a61b",
+    "ronden": 2,
+    "dpr": 1,
+    "font_pixelhelper": false,
+    "profiler": false,
+    "wrapper_op_engine_fetch_digest": false,
+    "invoer": "1110ASCII/2ms, daarna bron/renderlijst+tweerAF",
+    "grens": "Lichte keyupregistratie en expliciete eindelezingen blijven meetbelasting. Geen A/B of prestatieacceptatie; geen fysieke schermpaintmeting."
+  },
+  "controle": {
+    "geslaagd": true,
+    "ronden": [
+      {
+        "ronde": "een",
+        "geslaagd": true,
+        "meting": {
+          "tekens": 1110,
+          "interval_ms": 2,
+          "keyup_aantal": 1136,
+          "eerste_keyup_tot_frame_ms": 7612,
+          "laatste_keyup_tot_bron_ms": 205,
+          "laatste_keyup_tot_frame_ms": 1032,
+          "begin_tot_bron_ms": 7077,
+          "begin_tot_frame_ms": 7904,
+          "paginas": 65,
+          "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+          "wall_begin_tot_frame_ms": 8236,
+          "wall_verzonden_tot_frame_ms": 6395
+        },
+        "selectie": {
+          "waarde": {
+            "anchor": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1180
+            },
+            "head": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1172
+            }
+          },
+          "begin_tot_bron_en_twee_raf_ms": 1811,
+          "wall_ms": 1942
+        },
+        "undo_groepen": 1,
+        "cpu_venster_ms": 8379,
+        "webkit_hoofdthread": {
+          "pid": 2807143,
+          "tid": 2807143,
+          "naam": "WebKitWebProces",
+          "cpu_ms": 7710.0,
+          "hoofdthread": true
+        },
+        "stabiele_threads_cpu": [
+          {
+            "pid": 2807139,
+            "tid": 2807139,
+            "naam": "WebKitNetworkPr",
+            "cpu_ms": 20.0,
+            "hoofdthread": true
+          },
+          {
+            "pid": 2807139,
+            "tid": 2807148,
+            "naam": "WebKitNetworkPr",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807139,
+            "tid": 2807149,
+            "naam": "pool-spawner",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807139,
+            "tid": 2807150,
+            "naam": "gmain",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807139,
+            "tid": 2807151,
+            "naam": "gdbus",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807139,
+            "tid": 2807153,
+            "naam": "ReceiveQueue",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807139,
+            "tid": 2807154,
+            "naam": "persistent",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807139,
+            "tid": 2807155,
+            "naam": "Storage",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807139,
+            "tid": 2807157,
+            "naam": "background",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807139,
+            "tid": 2807159,
+            "naam": "erialBackground",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807139,
+            "tid": 2807165,
+            "naam": "ReceiveQueue",
+            "cpu_ms": 20.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807139,
+            "tid": 2807212,
+            "naam": "AsyncFileStream",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807052,
+            "tid": 2807052,
+            "naam": "open-office-stu",
+            "cpu_ms": 1120.0,
+            "hoofdthread": true
+          },
+          {
+            "pid": 2807052,
+            "tid": 2807055,
+            "naam": "pool-spawner",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807052,
+            "tid": 2807056,
+            "naam": "gmain",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807052,
+            "tid": 2807057,
+            "naam": "gdbus",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807052,
+            "tid": 2807128,
+            "naam": "open-office-stu",
+            "cpu_ms": 70.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807052,
+            "tid": 2807129,
+            "naam": "open-office-stu",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807052,
+            "tid": 2807130,
+            "naam": "blocking-1",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807052,
+            "tid": 2807131,
+            "naam": "async-io",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807052,
+            "tid": 2807132,
+            "naam": "zbus::Connectio",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807052,
+            "tid": 2807133,
+            "naam": "open-office-stu",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807052,
+            "tid": 2807134,
+            "naam": "open-office-stu",
+            "cpu_ms": 20.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807052,
+            "tid": 2807135,
+            "naam": "dconf worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807052,
+            "tid": 2807137,
+            "naam": "ebsiteDataStore",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807052,
+            "tid": 2807140,
+            "naam": "PressureMonitor",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807052,
+            "tid": 2807141,
+            "naam": "open-office-stu",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807052,
+            "tid": 2807144,
+            "naam": "ReceiveQueue",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807052,
+            "tid": 2807145,
+            "naam": "ReceiveQueue",
+            "cpu_ms": 230.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807052,
+            "tid": 2807179,
+            "naam": "VBlankMonitor",
+            "cpu_ms": 20.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807052,
+            "tid": 2807180,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807052,
+            "tid": 2807181,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 10.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807052,
+            "tid": 2807182,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807052,
+            "tid": 2807183,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807052,
+            "tid": 2807184,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807052,
+            "tid": 2807185,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807052,
+            "tid": 2807186,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807052,
+            "tid": 2807187,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807143,
+            "naam": "WebKitWebProces",
+            "cpu_ms": 7710.0,
+            "hoofdthread": true
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807152,
+            "naam": "WebKitWebProces",
+            "cpu_ms": 230.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807156,
+            "naam": "EventDispatcher",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807158,
+            "naam": "rruptDispatcher",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807160,
+            "naam": "uggerDispatcher",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807162,
+            "naam": "ReceiveQueue",
+            "cpu_ms": 270.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807166,
+            "naam": "ReceiveQueue",
+            "cpu_ms": 20.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807167,
+            "naam": "pool-spawner",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807168,
+            "naam": "gmain",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807170,
+            "naam": "gdbus",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807171,
+            "naam": "WebKitWebP:cs0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807172,
+            "naam": "WebKitW:disk$0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807173,
+            "naam": "WebKitWebP:sh0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807174,
+            "naam": "WebKit:sh_opt0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807175,
+            "naam": "WebKit:traceq0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807176,
+            "naam": "WebKit:traceq0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807177,
+            "naam": "WebKit:traceq0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807188,
+            "naam": "dconf worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807189,
+            "naam": "JITWorker",
+            "cpu_ms": 1500.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807190,
+            "naam": "JITWorker",
+            "cpu_ms": 530.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807191,
+            "naam": "JITWorker",
+            "cpu_ms": 320.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807193,
+            "naam": "CryptoQueue",
+            "cpu_ms": 10.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807197,
+            "naam": "HeapHelper",
+            "cpu_ms": 30.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807198,
+            "naam": "HeapHelper",
+            "cpu_ms": 60.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807199,
+            "naam": "HeapHelper",
+            "cpu_ms": 40.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807200,
+            "naam": "HeapHelper",
+            "cpu_ms": 50.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807201,
+            "naam": "HeapHelper",
+            "cpu_ms": 40.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807202,
+            "naam": "HeapHelper",
+            "cpu_ms": 50.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807203,
+            "naam": "HeapHelper",
+            "cpu_ms": 40.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807204,
+            "naam": "ollector Thread",
+            "cpu_ms": 20.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807205,
+            "naam": "t Helper Thread",
+            "cpu_ms": 1030.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807206,
+            "naam": "t Helper Thread",
+            "cpu_ms": 330.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807207,
+            "naam": "t Helper Thread",
+            "cpu_ms": 200.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807208,
+            "naam": "t Helper Thread",
+            "cpu_ms": 180.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807209,
+            "naam": "t Helper Thread",
+            "cpu_ms": 140.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807210,
+            "naam": "t Helper Thread",
+            "cpu_ms": 140.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807211,
+            "naam": "t Helper Thread",
+            "cpu_ms": 70.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807213,
+            "naam": "WebCore: Worker",
+            "cpu_ms": 6970.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807214,
+            "naam": "CryptoQueue",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807219,
+            "naam": "ollector Thread",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807241,
+            "naam": "WebCore: Worker",
+            "cpu_ms": 20.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807143,
+            "tid": 2807242,
+            "naam": "DataURLDecoder",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          }
+        ],
+        "docx_body_tabellen_styles_settings_exact": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      },
+      {
+        "ronde": "twee",
+        "geslaagd": true,
+        "meting": {
+          "tekens": 1110,
+          "interval_ms": 2,
+          "keyup_aantal": 1136,
+          "eerste_keyup_tot_frame_ms": 7746,
+          "laatste_keyup_tot_bron_ms": 215,
+          "laatste_keyup_tot_frame_ms": 1333,
+          "begin_tot_bron_ms": 6808,
+          "begin_tot_frame_ms": 7926,
+          "paginas": 65,
+          "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+          "wall_begin_tot_frame_ms": 7976,
+          "wall_verzonden_tot_frame_ms": 6118
+        },
+        "selectie": {
+          "waarde": {
+            "anchor": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1180
+            },
+            "head": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1172
+            }
+          },
+          "begin_tot_bron_en_twee_raf_ms": 1770.9999999999964,
+          "wall_ms": 1898
+        },
+        "undo_groepen": 1,
+        "cpu_venster_ms": 8005,
+        "webkit_hoofdthread": {
+          "pid": 2807534,
+          "tid": 2807534,
+          "naam": "WebKitWebProces",
+          "cpu_ms": 7350.0,
+          "hoofdthread": true
+        },
+        "stabiele_threads_cpu": [
+          {
+            "pid": 2807530,
+            "tid": 2807530,
+            "naam": "WebKitNetworkPr",
+            "cpu_ms": 20.0,
+            "hoofdthread": true
+          },
+          {
+            "pid": 2807530,
+            "tid": 2807539,
+            "naam": "WebKitNetworkPr",
+            "cpu_ms": 10.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807530,
+            "tid": 2807540,
+            "naam": "pool-spawner",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807530,
+            "tid": 2807541,
+            "naam": "gmain",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807530,
+            "tid": 2807542,
+            "naam": "gdbus",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807530,
+            "tid": 2807543,
+            "naam": "ReceiveQueue",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807530,
+            "tid": 2807545,
+            "naam": "persistent",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807530,
+            "tid": 2807546,
+            "naam": "Storage",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807530,
+            "tid": 2807547,
+            "naam": "background",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807530,
+            "tid": 2807549,
+            "naam": "erialBackground",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807530,
+            "tid": 2807555,
+            "naam": "ReceiveQueue",
+            "cpu_ms": 20.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807530,
+            "tid": 2807603,
+            "naam": "AsyncFileStream",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807444,
+            "tid": 2807444,
+            "naam": "open-office-stu",
+            "cpu_ms": 1130.0,
+            "hoofdthread": true
+          },
+          {
+            "pid": 2807444,
+            "tid": 2807447,
+            "naam": "pool-spawner",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807444,
+            "tid": 2807448,
+            "naam": "gmain",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807444,
+            "tid": 2807449,
+            "naam": "gdbus",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807444,
+            "tid": 2807519,
+            "naam": "open-office-stu",
+            "cpu_ms": 70.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807444,
+            "tid": 2807520,
+            "naam": "open-office-stu",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807444,
+            "tid": 2807521,
+            "naam": "blocking-1",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807444,
+            "tid": 2807522,
+            "naam": "async-io",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807444,
+            "tid": 2807523,
+            "naam": "zbus::Connectio",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807444,
+            "tid": 2807524,
+            "naam": "open-office-stu",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807444,
+            "tid": 2807525,
+            "naam": "open-office-stu",
+            "cpu_ms": 10.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807444,
+            "tid": 2807526,
+            "naam": "dconf worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807444,
+            "tid": 2807528,
+            "naam": "ebsiteDataStore",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807444,
+            "tid": 2807531,
+            "naam": "PressureMonitor",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807444,
+            "tid": 2807532,
+            "naam": "open-office-stu",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807444,
+            "tid": 2807535,
+            "naam": "ReceiveQueue",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807444,
+            "tid": 2807536,
+            "naam": "ReceiveQueue",
+            "cpu_ms": 260.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807444,
+            "tid": 2807569,
+            "naam": "VBlankMonitor",
+            "cpu_ms": 20.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807444,
+            "tid": 2807570,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807444,
+            "tid": 2807571,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807444,
+            "tid": 2807572,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807444,
+            "tid": 2807573,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 10.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807444,
+            "tid": 2807574,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807444,
+            "tid": 2807575,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807444,
+            "tid": 2807576,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 10.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807444,
+            "tid": 2807577,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807534,
+            "naam": "WebKitWebProces",
+            "cpu_ms": 7350.0,
+            "hoofdthread": true
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807544,
+            "naam": "WebKitWebProces",
+            "cpu_ms": 200.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807548,
+            "naam": "EventDispatcher",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807550,
+            "naam": "rruptDispatcher",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807551,
+            "naam": "uggerDispatcher",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807553,
+            "naam": "ReceiveQueue",
+            "cpu_ms": 280.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807556,
+            "naam": "ReceiveQueue",
+            "cpu_ms": 20.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807557,
+            "naam": "pool-spawner",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807558,
+            "naam": "gmain",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807560,
+            "naam": "gdbus",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807561,
+            "naam": "WebKitWebP:cs0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807562,
+            "naam": "WebKitW:disk$0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807563,
+            "naam": "WebKitWebP:sh0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807564,
+            "naam": "WebKit:sh_opt0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807565,
+            "naam": "WebKit:traceq0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807566,
+            "naam": "WebKit:traceq0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807567,
+            "naam": "WebKit:traceq0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807578,
+            "naam": "dconf worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807579,
+            "naam": "JITWorker",
+            "cpu_ms": 1390.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807580,
+            "naam": "JITWorker",
+            "cpu_ms": 390.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807581,
+            "naam": "JITWorker",
+            "cpu_ms": 230.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807582,
+            "naam": "CryptoQueue",
+            "cpu_ms": 10.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807584,
+            "naam": "HeapHelper",
+            "cpu_ms": 60.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807585,
+            "naam": "HeapHelper",
+            "cpu_ms": 40.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807586,
+            "naam": "HeapHelper",
+            "cpu_ms": 50.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807587,
+            "naam": "HeapHelper",
+            "cpu_ms": 40.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807588,
+            "naam": "HeapHelper",
+            "cpu_ms": 40.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807589,
+            "naam": "HeapHelper",
+            "cpu_ms": 30.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807590,
+            "naam": "HeapHelper",
+            "cpu_ms": 40.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807591,
+            "naam": "ollector Thread",
+            "cpu_ms": 20.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807596,
+            "naam": "t Helper Thread",
+            "cpu_ms": 1000.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807597,
+            "naam": "t Helper Thread",
+            "cpu_ms": 260.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807598,
+            "naam": "t Helper Thread",
+            "cpu_ms": 240.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807599,
+            "naam": "t Helper Thread",
+            "cpu_ms": 150.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807600,
+            "naam": "t Helper Thread",
+            "cpu_ms": 150.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807601,
+            "naam": "t Helper Thread",
+            "cpu_ms": 110.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807602,
+            "naam": "t Helper Thread",
+            "cpu_ms": 120.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807604,
+            "naam": "WebCore: Worker",
+            "cpu_ms": 6860.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807605,
+            "naam": "CryptoQueue",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807613,
+            "naam": "ollector Thread",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807633,
+            "naam": "WebCore: Worker",
+            "cpu_ms": 20.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2807534,
+            "tid": 2807634,
+            "naam": "DataURLDecoder",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          }
+        ],
+        "docx_body_tabellen_styles_settings_exact": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      }
+    ],
+    "grens": "Twee A-processen, geen kandidaat/A-B/ABBA of snelheidswinst. Bron/stories vooraf gelezen; geen koude-openingsproef. Geen profiler/engine-/fetch-/digestwrapper/font-/pixelhelper tijdens typen; keyups en expliciete eindlezingen blijven meetbelasting. Eindtekst in renderlijst+twee rAFs en selectiebron+twee rAFs zijn geen fysieke schermpaint. CPU-venster is ruimer dan alleen toetsen; stabiele threads apart, geen exclusieve SDK-fasen."
+  },
+  "visueel": {
+    "bekeken": "native-een/selectie-gereed.png; native-twee/selectie-gereed.png RGB-bytegelijk. Leesbare eindtekst en tabelrijen, eindselectie zichtbaar,65pagina-status, DPR1/100%.",
+    "selectiebeelden_rgb_exact": true,
+    "open_afwijking": "Bronselectie anchor1180/head1172 (acht posities) en zichtbare markering, maar statusbalk meldt1character en0of13987words. Geen correcte selectieteller/volledige UI-acceptatie geclaimd; oorzaak en actueel callbackpad niet vastgesteld.",
+    "grens": "Alleen zichtbaar eindvenster. Geen volledige65pagina-/glyph-/spelling-/ruler-/tabelgreepacceptatie of fysieke paint/FPS."
+  },
+  "behoud": {
+    "desktopreferenties_exact": 103,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 103
+  },
+  "native_processen": {
+    "een": {
+      "code": 0,
+      "duur_s": 42.257299152901396
+    },
+    "twee": {
+      "code": 0,
+      "duur_s": 41.69103274913505
+    }
+  },
+  "runtime": {
+    "kern_runtime": {
+      "bytes": 24411622,
+      "sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81"
+    },
+    "worker_runtime": {
+      "bytes": 682473,
+      "sha256": "3cd87465e6906e3f1ff56ec43c56764f1771f2d2bbbfd1f64be99d740d696aa9"
+    },
+    "main_runtime": {
+      "bytes": 215714,
+      "sha256": "aaacb4de4820cb1eb6c00c9578df12766066bfcad8dc05d55555c34cc4a8c387"
+    },
+    "editors_runtime": {
+      "bytes": 1708432,
+      "sha256": "67736e929c20b97629a5e3452df046c890184a3a8b74e332d7bfcad0cb93a922"
+    }
+  },
+  "gelezen_voorgaand": [
+    "2026-11-12-writer-waardecache-afgewezen.json: synthetische/cachewinst kan fysieke invoer verslechteren; verzendtijd leidend.",
+    "2026-11-28-writer-groep-publicatie.json: TabelGrepen/tabelBeelden inclusief duur; no-op-guard weinig winst; paginafilter later geïntegreerd.",
+    "2026-11-29-writer-invoerpiek-profiel.json en writer-doelindex-sdk: actuele doelindex eerder getoetst, geen blinde indexpromotie.",
+    "2026-11-30-writer-layoutpass-rendergrens.json: meer SDK-layoutpublicaties bewijzen geen zichtbare tussenfeedback; uitstelvariant afgewezen."
+  ],
+  "werkwijze": [
+    "Hergebruik exacte bestaande productiebasis d7c576c53fa349491e5306882b9d55ea866a715c8d1a57c52fffd4926748a61b; géén private324b/e53dc-uitstel-/rendererdiagnose. Werkelijke269db-kern en main/editor/worker-SHA via eigen app-URL bevestigd. Geen nieuwe build/ELF.",
+    "Twee sequentiële verse Xvfb/XDG/dbus-processen, DPR1/100%, spelling aan/autocorrectie uit in eigen profiel. Eigen vaste128tabellen-DOCX,1110ASCII/2ms, eindtoetsRight. Geen engine-/fetch-/digestwrapper, profiler, terugkerende framewaarnemer of font-/pixelhelper. Wel lichte keyupregistratie, bron/stories vooraf en expliciete eindelezingen. Geen koude-openingsproef.",
+    "Geen eigen compilers/behoudshashes tijdens typen:103referenties/vijfoudeonderzoeksbinaries/standaarddist529/vendor vóór beide processen exact gecontroleerd. CPU alleen via twee /proc-snapshots vóór/na het invoervenster; geen eigen samples tijdens typen.",
+    "WebKit-hoofdthread7.710/7.350s CPU in ruime8.379/8.005s vensters; substantieel hoofdthreadrekenwerk, geen exclusieve SDK-fasen of sampletijdlijn. Totale thread-CPU niet als walltijd of functiepercentage geïnterpreteerd.",
+    "Na invoer bronexacte Undo/Redo (één groep per ronde), fysieke acht Shift+Left, bronselectie+twee rAF gemeten. API-save buiten meetvensters. Onafhankelijke volledige-bodytekst,128tabellen en exacte styles/settings tegen oorspronkelijke fixture groen. Originele eigen bron op schijf ongewijzigd.",
+    "Nieuwe selectiebeelden zijn RGB-bytegelijk, maar de statusbalk meldt1teken bij8geselecteerde bronposities. Open visuele afwijking; geen volledige selectie-UI-acceptatie."
+  ],
+  "niet_getest": [
+    "Geen productfix, kandidaat/A-B/ABBA of snelheidswinst. Eerdere18s-diagnoses verschillen in binary/kernel/schaal/helpers en zijn geen gepaarde vergelijking.",
+    "Geen fysieke schermpaint/FPS/tussenfeedback, volledige65pagina-/glyph-/spelling-/ruler-/tabelgreep-/UI-dekking of oorzaak van selectietellerafwijking.",
+    "Geen nieuwe lateRust/lateWorker/loadrace/herstel-/langelevensduur-/IME-/DPRwisselproef; eerdere gerichte controles niet als nieuwe acceptatie hergebruikt.",
+    "Volledige testsuite/TypeScript/frontendherbouw/Rustworkspace/schema3/andere platforms/edities/installers/hosted/CI niet uitgevoerd."
+  ],
+  "volgende_stap": "Gericht profiel van acht fysieke selectie-uitbreidingen op deze d7c-basis, met afzonderlijke ongeprofileerde controle en geijkte actuele JS-bronnen; onderscheid source/geometry/status/tabeloverlay en taakresolutie. Meet source-selectie tegenover zichtbare status/overlay; neem geen stale-frameguard weg. Pas daarna kleine wijziging met passende native vergelijking en documentbehoud. Overige issues/Rust daarna, Database laatst.",
+  "archief": {
+    "pad": "docs/tests/2026-12-01-writer-native-invoerbasis.tar.gz",
+    "bytes": 1277967,
+    "sha256": "a4fbf4f953b33069fe8a902d13562c615a624d09907837e6e8e45677df8a335b",
+    "bestanden": {
+      "behoud.json": {
+        "bytes": 214,
+        "sha256": "c1a74b6a3bd5da0a043cd10f60d5162ffcc591d6029377d26cedd4a61df7bc84"
+      },
+      "behoud.log": {
+        "bytes": 100,
+        "sha256": "4d25ba0d13bdb3fd6595800160c5370aeb32b27cd86155f39698018be561e731"
+      },
+      "behoud.py": {
+        "bytes": 1584,
+        "sha256": "7ce77cba7a187f46d9000e915899ffc4e18dffef1db287c9784b195b2ee663a6"
+      },
+      "controle.json": {
+        "bytes": 29659,
+        "sha256": "d4e0f3e15ffd733e47b0453152aec2841323631582b2904c9a2dcdaf5da097bf"
+      },
+      "controle.log": {
+        "bytes": 2004,
+        "sha256": "0eca05ceb3bd3aa3bcf405e1a02f821c7ef5b25b6bc8b9bf1df071b92666884a"
+      },
+      "controle.py": {
+        "bytes": 2956,
+        "sha256": "e8efaf332e8ea7ede6114af728ffe96c587bb337504e439c08913fff4054bbbe"
+      },
+      "native-een/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-een/bewaard.docx": {
+        "bytes": 55025,
+        "sha256": "8f0c197921f9c93bab2dbd4d92d837da17327ad7d1c39d7917e4d47abde302d8"
+      },
+      "native-een/invoer-gereed.png": {
+        "bytes": 225660,
+        "sha256": "8345c9ea3df572f22f46f4ca748077a4471b254226ca21b03bd8adc5479f7577"
+      },
+      "native-een/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-een/rapport.json": {
+        "bytes": 7274228,
+        "sha256": "6be392d187ff2e6025eb38428911e472f80742f68efbf6e50011cff7dbe24f89"
+      },
+      "native-een/selectie-gereed.png": {
+        "bytes": 226017,
+        "sha256": "a9eba6178744b95517a042270ceba0eadc07ce608b8085eda580b6b5b6329696"
+      },
+      "native-twee/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-twee/bewaard.docx": {
+        "bytes": 55025,
+        "sha256": "0183a06c02c6a492557fd58f4c28e26a2c3add8931e51b583ddd9ca060cc2dab"
+      },
+      "native-twee/invoer-gereed.png": {
+        "bytes": 225659,
+        "sha256": "dbbcc56731a07eecf1f950a1eafb207f7201cfd85aefb8763f936e341b06299e"
+      },
+      "native-twee/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-twee/rapport.json": {
+        "bytes": 7274432,
+        "sha256": "96db7465d73b8dc652f3921bf04f6cae251255ac673f40c3dfdd3dafddc2298a"
+      },
+      "native-twee/selectie-gereed.png": {
+        "bytes": 226017,
+        "sha256": "a9eba6178744b95517a042270ceba0eadc07ce608b8085eda580b6b5b6329696"
+      },
+      "ongewijzigd-bundelcontrole.json": {
+        "bytes": 288,
+        "sha256": "5e65a836d7e41e4995e9138b6c2ee15739cc8ff6c3c421c40c8232e8e40bb2a7"
+      },
+      "ongewijzigd-input-na-build.json": {
+        "bytes": 412,
+        "sha256": "79b8a55ada6a2d026b8c7fc4e756a4f2baf709423cd0565ad472de9a7c0e8fb9"
+      },
+      "ongewijzigd-input.json": {
+        "bytes": 412,
+        "sha256": "79b8a55ada6a2d026b8c7fc4e756a4f2baf709423cd0565ad472de9a7c0e8fb9"
+      },
+      "opzet.json": {
+        "bytes": 422,
+        "sha256": "ef2dee70dfd5b0e18665c8b31486463944e13f732ad6b26b1298c87c1a880a76"
+      },
+      "proef-een.json": {
+        "bytes": 42,
+        "sha256": "f19d656d59dcdf8e9ac10f7b687ebd449c66d89ca8d77caee954e7142da9c7eb"
+      },
+      "proef-een.log": {
+        "bytes": 3705,
+        "sha256": "3b8f63f4899e1020753003892f17a8fb6d66bb6c9b281ccb6c26255a00b85ba5"
+      },
+      "proef-twee.json": {
+        "bytes": 41,
+        "sha256": "ffb547db090d4592f7eb4595f4f0be025529c8d6f56905cc8c437c209214d61d"
+      },
+      "proef-twee.log": {
+        "bytes": 3705,
+        "sha256": "72aa77b32c5eec3b96f1dce80d853401b82158c4ce5280d296f3903b04965ff6"
+      },
+      "proef.py": {
+        "bytes": 17848,
+        "sha256": "cf19b6f56cc6895b8901d6b6924c2ab0adf1d0d57e18169fd203a14f7cdefdb8"
+      },
+      "referenties-nacontrole.json": {
+        "bytes": 23209,
+        "sha256": "cafdf78b07c16d8e7b8dffea938f735bad8b88b7370f743c6ca3be26eec4630a"
+      },
+      "start-een.py": {
+        "bytes": 893,
+        "sha256": "eaa9430687fc6577bfbfba88941a7ec41745638d4b88060a300eae9dd9884b3a"
+      },
+      "start-twee.py": {
+        "bytes": 896,
+        "sha256": "6b50636a087ac0cf2071a8db30e1bb2bbfd119c1895986329bf9fa5cf8e39e67"
+      },
+      "visueel.json": {
+        "bytes": 613,
+        "sha256": "5f9a22101573317bc4472fb044ca62625cbba0da9e12bb8591795ccf6d4e5406"
+      }
+    }
+  }
+}
