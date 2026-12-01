@@ -1,0 +1,864 @@
+{
+  "datum": "2026-12-01",
+  "integratie_head": "2dd2fb5c26ae3d76d529babcf32f5aa41ad6d8f5",
+  "status": "Stateless prototype voor beperkte actuele-alineatekstlezing:20lezergevallen+7werkelijke navigatiegrensgevallen en drie losse native processen op actuele normale10ab-basis groen.1555echte-maplezingen exact,143onbekend; geen navigatieadapter aangesloten. Gezamenlijke bronwissel-/herstelopslagproef afgekeurd en open.",
+  "basisbinding_en_correctie": {
+    "oudere_referentie": "d7c576c53fa349491e5306882b9d55ea866a715c8d1a57c52fffd4926748a61b",
+    "actuele_normale_referentie": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+    "laatste_productcode_commit": "1a44da370357f4c3fd62303657c6f986446daf16",
+    "controle": "git diff 1a44da370 -- src src-tauri vite.config.ts scripts patches package.json pnpm-lock.yaml leeg; d7-basiscommit7a51b807 mist19latere src-bestandenwijzigingen.",
+    "grens": "Eerdere d7-metingen geldig voor die oudere binary, geen huidige latentie-/oorzaakacceptatie. Huidige leescontracten opnieuw draaien; eerdere volledige scripts/native/log/status apart bewaard."
+  },
+  "analyse": {
+    "contractproeven_geslaagd": true,
+    "gezamenlijke_native_appacceptatie": false,
+    "modelgevallen": 27,
+    "cases": [
+      {
+        "label": "rijk",
+        "stories": 769,
+        "rijen": 1665,
+        "met_werkelijke_map": {
+          "toegelaten": 1537,
+          "onbekend": 128
+        },
+        "met_legacy_tekstlengte": {
+          "toegelaten": 1665
+        },
+        "bron_vector_versie_tekst_ongewijzigd": true
+      },
+      {
+        "label": "unicode",
+        "stories": 1,
+        "rijen": 6,
+        "met_werkelijke_map": {
+          "toegelaten": 3,
+          "onbekend": 3
+        },
+        "met_legacy_tekstlengte": {
+          "toegelaten": 3,
+          "onbekend": 3
+        },
+        "bron_vector_versie_tekst_ongewijzigd": true
+      },
+      {
+        "label": "unicode-na-mutatie",
+        "stories": 1,
+        "rijen": 6,
+        "met_werkelijke_map": {
+          "toegelaten": 3,
+          "onbekend": 3
+        },
+        "met_legacy_tekstlengte": {
+          "toegelaten": 3,
+          "onbekend": 3
+        },
+        "bron_vector_versie_tekst_ongewijzigd": true
+      },
+      {
+        "label": "unicode-undo",
+        "stories": 1,
+        "rijen": 6,
+        "met_werkelijke_map": {
+          "toegelaten": 3,
+          "onbekend": 3
+        },
+        "met_legacy_tekstlengte": {
+          "toegelaten": 3,
+          "onbekend": 3
+        },
+        "bron_vector_versie_tekst_ongewijzigd": true
+      },
+      {
+        "label": "unicode-redo",
+        "stories": 1,
+        "rijen": 6,
+        "met_werkelijke_map": {
+          "toegelaten": 3,
+          "onbekend": 3
+        },
+        "met_legacy_tekstlengte": {
+          "toegelaten": 3,
+          "onbekend": 3
+        },
+        "bron_vector_versie_tekst_ongewijzigd": true
+      },
+      {
+        "label": "noten",
+        "stories": 6,
+        "rijen": 9,
+        "met_werkelijke_map": {
+          "toegelaten": 6,
+          "onbekend": 3
+        },
+        "met_legacy_tekstlengte": {
+          "toegelaten": 6,
+          "onbekend": 3
+        },
+        "bron_vector_versie_tekst_ongewijzigd": true
+      }
+    ],
+    "totalen_met_echte_map": {
+      "toegelaten": 1555,
+      "onbekend": 143
+    },
+    "totalen_met_legacy_lengte": {
+      "toegelaten": 1683,
+      "onbekend": 15
+    },
+    "afwijzingsvoorbeelden_unicode_controls_revisies": [
+      {
+        "legacy": "Voor\t­‑Na",
+        "gericht": [
+          {
+            "story": "body",
+            "paraId": "body:p2",
+            "text": "Voor\t￼­‑Na",
+            "atoms": [
+              {
+                "kind": "lineBreak",
+                "offset": 5
+              }
+            ]
+          }
+        ],
+        "map": {
+          "id": "body:p2",
+          "lengte": 10,
+          "idGelijk": true
+        }
+      },
+      {
+        "legacy": "Begin oudnieuw eind",
+        "gericht": [
+          {
+            "story": "body",
+            "paraId": "body:p3",
+            "text": "Begin nieuw eind",
+            "atoms": []
+          }
+        ],
+        "map": {
+          "id": "body:p3",
+          "lengte": 19,
+          "idGelijk": true
+        }
+      },
+      {
+        "legacy": "Begin oudnuu eind",
+        "gericht": [
+          {
+            "story": "body",
+            "paraId": "body:p4",
+            "text": "Begin nuu eind",
+            "atoms": []
+          }
+        ],
+        "map": {
+          "id": "body:p4",
+          "lengte": 17,
+          "idGelijk": true
+        }
+      }
+    ],
+    "leesvergelijking": {
+      "story": "body",
+      "paraId": "60638A83",
+      "index": 896,
+      "alinea_aantal": 897,
+      "utf16_lengte": 69,
+      "ronden": [
+        {
+          "mode": "volledig",
+          "aanvragen": 32,
+          "ms": 1248
+        },
+        {
+          "mode": "beperkt",
+          "aanvragen": 32,
+          "ms": 139
+        },
+        {
+          "mode": "beperkt",
+          "aanvragen": 32,
+          "ms": 140
+        },
+        {
+          "mode": "volledig",
+          "aanvragen": 32,
+          "ms": 1213
+        }
+      ],
+      "grens": "Synchrone lezervergelijking op dezelfde eigen bron, geen fysieke GUI-invoer/selectie- of snelheidsacceptatie."
+    },
+    "native_processen": [
+      {
+        "case": "rijk",
+        "native_status": {
+          "code": 0,
+          "duur_s": 27.71616793004796
+        },
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        },
+        "werkelijke_elf_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643"
+      },
+      {
+        "case": "unicode",
+        "native_status": {
+          "code": 0,
+          "duur_s": 21.134646920021623
+        },
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        },
+        "werkelijke_elf_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643"
+      },
+      {
+        "case": "noten",
+        "native_status": {
+          "code": 0,
+          "duur_s": 18.32150880107656
+        },
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        },
+        "werkelijke_elf_sha256": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643"
+      }
+    ],
+    "basisbinding": {
+      "oudere_referentie": "d7c576c53fa349491e5306882b9d55ea866a715c8d1a57c52fffd4926748a61b",
+      "actuele_normale_referentie": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+      "laatste_productcode_commit": "1a44da370357f4c3fd62303657c6f986446daf16",
+      "controle": "git diff 1a44da370 -- src src-tauri vite.config.ts scripts patches package.json pnpm-lock.yaml leeg; d7-basiscommit7a51b807 mist19latere src-bestandenwijzigingen.",
+      "grens": "Eerdere d7-metingen geldig voor die oudere binary, geen huidige latentie-/oorzaakacceptatie. Huidige leescontracten opnieuw draaien; eerdere volledige scripts/native/log/status apart bewaard."
+    },
+    "afkeuring_gezamenlijke_proef": {
+      "status": "AFGEKEURD",
+      "fouten": {
+        "gui": [
+          {
+            "tekst": "ErrorThe document changed while saving",
+            "ronde": 0
+          }
+        ],
+        "engine": [],
+        "console": []
+      },
+      "schermafbeelding": "afkeuring-achtergrondopslag/native/afgekeurd.png",
+      "grens": "Snelle openbare bronwissel na mutatie/Undo/Redo plus diagnostische maplezingen. Geen navigatieadapter aangesloten. Oorzaak en normale gebruikersroute niet vastgesteld; geen fix geclaimd."
+    },
+    "grenzen": [
+      "Prototype is stateless en bewaart geen bron of tekstcache. Verlangt synchrone native readParagraphs, bekende gelijke versie, één gevraagde rij/id/story, geaccepteerde view, passende UTF16-lengte en nul inline-atomen. Anders onbekend.",
+      "143onbekende echte-maprijen omvatten128rijke lengteverschillen en15controls/revisie/notengevallen over de vier Unicodefasen en noten. Geen semantische normalisatie of geforceerde toelating.",
+      "Fallbackwaarde/-exception in model getoetst; prototype niet op echte navigatie aangesloten. Geen bewijs voor live fallback-/layout-/selectie-/paintgedrag van een kandidaat.",
+      "Lus over alle1665rijke rijen is geen eerlijke snelheidsvergelijking van één navigatielezing; de aparte32zelfde-alinea-lezingen zijn slechts warme synchrone microdiagnostiek, geen GUI/ABBA-acceptatie.",
+      "Oudere d7-referentie mist latere bronoptimalisaties. Eerdere d7-latenties/profielen gelden voor die oudere binary, niet als huidige10ab-latentie/oorzaakacceptatie.",
+      "Geen volledige visualisatie-/font-/Unicode-/revisie-/noten-/functiedekking of issue/migratievoltooiing."
+    ]
+  },
+  "model": {
+    "geslaagd": true,
+    "gevallen": 20,
+    "checks": [
+      "Exacte UTF16-tekst en een gerichte aanvraag",
+      "Tekst bytegetrouw \"\"",
+      "Tekst bytegetrouw \"é 👩‍👩‍👧‍👦 العربية אבג\"",
+      "Tekst bytegetrouw \"\\t\\n\\r­‑\"",
+      "Verouderde versie doet geen leesaanvraag",
+      "weigering blijft onbekend",
+      "verkeerde view blijft onbekend",
+      "andere antwoordversie blijft onbekend",
+      "verkeerd verhaal blijft onbekend",
+      "verkeerde id blijft onbekend",
+      "geen rij blijft onbekend",
+      "extra rij blijft onbekend",
+      "andere lengte blijft onbekend",
+      "inline atoom blijft onbekend",
+      "ontbrekende atoms blijft onbekend",
+      "Versiewissel tijdens echte leesaanvraag",
+      "Leesexception blijft onbekend",
+      "Ontbrekende capability blijft onbekend",
+      "Vreemde/ongeldige bronvelden",
+      "Veilige bestaande terugval behoudt waarde en exception"
+    ],
+    "grens": "Gecontroleerde API-dubbels; geen native pariteit of navigatie-/prestatieacceptatie. Geen cache, index of bronretentie."
+  },
+  "navigatiegrenzen": {
+    "geslaagd": true,
+    "gevallen": 7,
+    "checks": [
+      "Linkse codepuntgrenzen, inclusief midden van surrogatepaar",
+      "Rechtse codepuntgrenzen, inclusief midden van surrogatepaar",
+      "Linkse bestaande woordgrenzen",
+      "Rechtse bestaande woordgrenzen",
+      "Lege tekst heeft uitsluitend offsetnul",
+      "Losse surrogaten behouden bestaande codeunit-stap",
+      "ZWJ-reeks blijft bestaande codepuntnavigatie, geen grapheemclaim"
+    ],
+    "editor_sha256": "36cd70306c404c854a5a380534af5dab3c9748b270351137b8d603e70fa91286",
+    "functies": {
+      "G1": "function X1(e,t){if(t<=0)return 0;let n=e.charCodeAt(t-1);if(n>=56320&&n<=57343&&t>1){let r=e.charCodeAt(t-2);if(r>=55296&&r<=56319)return t-2}return t-1}",
+      "Z1": "function J1(e,t){if(t>=e.length)return e.length;let n=e.charCodeAt(t);if(n>=55296&&n<=56319&&t+1<e.length){let r=e.charCodeAt(t+1);if(r>=56320&&r<=57343)return t+2}return t+1}",
+      "OB": "function HB(e,t){let n=Math.max(0,Math.min(t,e.length));for(;n>0&&/\\s/u.test(e[n-1]);)n-=1;for(;n>0&&!/\\s/u.test(e[n-1]);)n-=1;return n}",
+      "BB": "function _B(e,t){let n=Math.max(0,Math.min(t,e.length));for(;n<e.length&&!/\\s/u.test(e[n]);)n+=1;for(;n<e.length&&/\\s/u.test(e[n]);)n+=1;return n}"
+    },
+    "grens": "Werkelijke functies uit dezelfde native editorbundle, handmatig berekende grensvectors. Geen andere woord-/grapheemsemantiek of native cache-/prestatieacceptatie."
+  },
+  "bronmanifest": {
+    "lezer.js": {
+      "bytes": 1292,
+      "sha256": "303ced2946c67f38fdc9485801315b504d13204b28e9b22eef92d8861079f4a6"
+    },
+    "model.cjs": {
+      "bytes": 3128,
+      "sha256": "8277b9fabfdc6bd040c05dd2105147f28fb9609fb315d3e1e3ad8d6f9e67c488"
+    },
+    "navigatie-model.cjs": {
+      "bytes": 3035,
+      "sha256": "4f1aeba473142b1b5aa66780ce71c4cc515d3314967163394cef27f2b947b704"
+    },
+    "actieve-navigatiefuncties.js": {
+      "bytes": 615,
+      "sha256": "03d4eb93bea76c402d518772c4a8027ddad301d7afc92d2e1f8de6383b8dbdd9"
+    },
+    "actuele-editor.js.gz": {
+      "bytes": 545994,
+      "sha256": "638d0d184cef46055356dd323416d52c158d1e41c488d70ffb8180e7150296bb"
+    },
+    "unicode.docx": {
+      "bytes": 35678,
+      "sha256": "f30d35c89950d94984e629a7a86afb2b2a00d0f3119ed602e76f8e68c2406456"
+    },
+    "bron.js": {
+      "bytes": 4750,
+      "sha256": "c59d997af9e29e2cb6f83e18f05e081484a2e2091adfc4f7344c1fa0278307d8"
+    },
+    "proef.py": {
+      "bytes": 14683,
+      "sha256": "c2d4fe24145cc505e03ec641807a370eedd88701a819c8509f862f5772511511"
+    }
+  },
+  "visueel": {
+    "bekeken": "afkeuring-achtergrondopslag/native/afgekeurd.png: eigen notenomzettingsbron leesbaar met Error The document changed while saving en automatische-herstelmelding.",
+    "acceptatie": false,
+    "grens": "Foutbeeld bewijst de zichtbare afkeuring in die gezamenlijke proef. Geen geslaagde navigatie-/selectie-/paint-/fontacceptatie van een nieuwe adapter, want prototype niet aangesloten."
+  },
+  "behoud": {
+    "desktopreferenties_exact": 103,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 103
+  },
+  "native_processen": {
+    "rijk": {
+      "code": 0,
+      "duur_s": 27.71616793004796
+    },
+    "unicode": {
+      "code": 0,
+      "duur_s": 21.134646920021623
+    },
+    "noten": {
+      "code": 0,
+      "duur_s": 18.32150880107656
+    }
+  },
+  "runtime": {
+    "kern_runtime": {
+      "bytes": 24411622,
+      "sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81"
+    },
+    "worker_runtime": {
+      "bytes": 683969,
+      "sha256": "cdbc4e8e33c45204c6a081ff6121dde4c6b6ec7a03fde8b70877fee26a9fee36"
+    },
+    "main_runtime": {
+      "bytes": 2953453,
+      "sha256": "dc2674adea673b4e1a2e935ca2a43bb77eb200d72435707d52217cf9c1cfb069"
+    },
+    "editors_runtime": {
+      "bytes": 1710603,
+      "sha256": "36cd70306c404c854a5a380534af5dab3c9748b270351137b8d603e70fa91286"
+    }
+  },
+  "negatieve_en_voorproeven": {
+    "voorpoging-inputmap": {
+      "afgewezen": "Extra inputmapmeting vond vóór activeren van de editor geen echte inputPositionMap. Geen geslaagde map-/adapteracceptatie.",
+      "herstel": "Eigen editor eerst via bestaande api.focus activeren en twee rAFs wachten; overige pariteitsroute/helper onveranderd. Exacte vorige scripts/native/log/status apart bewaard.",
+      "grens": "Geen productdefect uit de harnasopzet afgeleid."
+    },
+    "voorpoging-inputmap-focus": {
+      "afgewezen": "Ook na api.focus geen inputmap via een DOM-textarea-ancestor gevonden. Native pariteitshelper niet gewijzigd; geen mapacceptatie.",
+      "herstel": "Zoek uitsluitend in eigen editorfiber-subboom naar echte inputPositionMap-prop met exact dezelfde actieve sessie; eis één unieke functie, begrensd12000nodes. Geen map gesimuleerd. Exacte vorige scripts/native/log/status apart bewaard."
+    },
+    "huidige-voorproef": {
+      "status": "Eerste huidige10ab-contractronde groen, apart behouden.",
+      "vervolg": "Ook de echte inputPositionMap van huidige React-YrsInput lezen; oorspronkelijke index/id/lengte uit daadwerkelijke navigatie-aanroep met prototype vergelijken. Geen vervangende map, geen productaansluiting."
+    },
+    "afkeuring-achtergrondopslag": {
+      "status": "Gezamenlijke huidige10ab-ronde AFGEKEURD: alle lees-/bronpariteitsgegevens compleet maar GUI meldt The document changed while saving bij snelle openbare documentwissel na eigen mutatie/Undo/Redo. Engine/consolefoutlijsten leeg; waarschuwing over outline-provider van vrijgegeven engine bewaard.",
+      "geen_fix": "Prototype is niet aangesloten op navigatie en geen productcode gewijzigd. Oorzaak/relatie met normale gebruikersroute of optionele extra maplezingen niet bewezen. Geen reader- of algemene appacceptatie uit deze afkeuring.",
+      "vervolg": "Exacte scripts/native/log/status apart bewaard. Dezelfde ongewijzigde lezer en dezelfde cases nu elk in vers eigen proces, met ongewijzigde foutassertie. Gezamenlijke opslag-/laadrace blijft open."
+    }
+  },
+  "werkwijze": [
+    "Huidige normale referentie10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643: geen journaalfeature, echte schema2,269db-kern. Werkelijke main/editor/worker/kern-SHA en huidige navigatiefunctiebron gebonden. Git-productbron sinds1a44da370 gelijk. Geen nieuwe ELF, build, productpatch of geïnstalleerde wijziging.",
+    "Scopecorrectie: eerdere d7-latenties/profielen zijn geldig voor die oudere binary. Deze mist latere bronoptimalisaties; de toen gekozen referentie mag niet als actuele10ab-latentie-/oorzaakacceptatie gelden. Alle oudere proefscripts/native/logs/status afzonderlijk behouden.",
+    "Prototype leest één expliciete paraId in accepted-view. Voor/na bekende gelijke versie, één rij met juiste story/id, passende UTF16-lengte en nul inline-atomen verplicht. Andere input/capability/antwoordvorm/versie/leesfout blijft onbekend. Geen bron-/tekstcache of documentretentie.",
+    "Native vergelijking tegen oorspronkelijke volledige lezer op rijke128tabellen-bron, eigen Unicode-/lege-/controls-/revisiefixture en noten; eigen ASCII-mutatie plus bronexacte Undo/Redo. Iedere leesfase behoudt volledige bronhash/vector/versie/tekst. Oude versie na wijziging geweigerd.",
+    "Werkelijke inputPositionMap uitsluitend uit eigen React-editor-subboom gevonden, met identieke actieve sessie en precies één unieke functie;12000nodegrens. Eerdere DOM-ancestor-/focusopzetten vonden die functie niet en zijn afgekeurd/behouden. Geen map gesimuleerd.",
+    "Met legacy-tekstlengte1683toegelaten/15onbekend. Met echte navigatiemap1537rijke+12Unicodefasen+6noten=1555exacte toelatingen,143onbekend waaronder128rijke lengteverschillen. Geen tekstverschil in de toegelaten rijen.",
+    "Controls: legacy Voor+tab+softHyphen+nonbreakingHyphen+Na, accepted bevat extra U+FFFC-lineBreak. Revisies: legacy bevat oud+nieuw, accepted laat oud weg; beide revisievormen blijven onbekend. Geen stilzwijgende normalisatie.",
+    "Werkelijke huidige codepunt-/woordfuncties met handmatig berekende UTF16-/surrogaat-/lege-/woord-/ZWJ-grenzen getoetst. Bestaande codepuntnavigatie behouden, geen nieuwe grapheemsemantiek geclaimd.",
+    "32warme lezingen van dezelfde rijke-body-eindalinea,volledig/beperkt/beperkt/volledig:1248/139/140/1213ms, bron/vector gelijk. Geen fysieke GUI-, selectie-, A/B/ABBA- of snelheidsacceptatie; lus over alle rijen is geen eerlijke één-alinea-vergelijking.",
+    "Gezamenlijke huidige proef heeft alle pariteitsgegevens maar zichtbare The document changed while saving plus herstelmelding tijdens snelle openbare bronwissel na mutatie/Undo/Redo. Foutassertie niet versoepeld. De drie losse processen houden dezelfde foutassertie en slagen; de gezamenlijke opslag-/laadrace blijft afgekeurd. Oorzaak en normale gebruikersroute niet vastgesteld."
+  ],
+  "niet_getest": [
+    "Geen nieuwe navigatieadapter/native kandidaat of productfix, actuele GUI-latentiemeting op10ab, ongeprofileerde fysieke A/B/ABBA of toelating tot appqueries/selectie/paint.",
+    "Geen oplossing/afsluiting van gezamenlijke herstel-/laadrace, selectiemeldings-/statustellerafwijking of ernstige Writer-lag.",
+    "Geen volledige codepunt-/woord-/Unicode-/revisie-/controls-/noten-/font-/65pagina-/functiedekking of geslaagde visuele acceptatie van een nieuwe adapter.",
+    "Geen nieuwe volledige lateRust/lateWorker/loadrace/herstel-/langelevensduur-/IME-/DPRwisselreeks; gedeelde harnasdocstring is geen dekkingsclaim.",
+    "Volledige testsuite/TypeScript/frontendherbouw/Rustworkspace/schema3/andere platforms/edities/installers/hosted/CI niet uitgevoerd."
+  ],
+  "volgende_stap": "Eén strikt bewaakte private navigatieadapter op bevroren actuele10ab-assets bouwen, bestaande volledige lezer bij onbekende gevallen behouden, gewone/codepunt-/woord-/grens-/mutatie-/Undo-/bronwisselproeven en ongeprofileerde fysieke vergelijking. Gezamenlijke herstel-/laadrace gelijktijdig als aparte negatieve controle afbakenen, ook zonder aanvullende lezer/mapmetingen. Geen promotie of issue/migratieafsluiting zonder passend functioneel en visueel bewijs. Database laatst.",
+  "archief": {
+    "pad": "docs/tests/2026-12-01-writer-native-alineatekst.tar.gz",
+    "bytes": 1743402,
+    "sha256": "6200b0bb18b3cf1bd92e49a5bef1ace34f8adb0fcc1ea8a675757d1bad3061cc",
+    "bestanden": {
+      "actieve-navigatiefuncties.js": {
+        "bytes": 615,
+        "sha256": "03d4eb93bea76c402d518772c4a8027ddad301d7afc92d2e1f8de6383b8dbdd9"
+      },
+      "actuele-editor.js.gz": {
+        "bytes": 545994,
+        "sha256": "638d0d184cef46055356dd323416d52c158d1e41c488d70ffb8180e7150296bb"
+      },
+      "afkeuring-achtergrondopslag/bron.js": {
+        "bytes": 4750,
+        "sha256": "c59d997af9e29e2cb6f83e18f05e081484a2e2091adfc4f7344c1fa0278307d8"
+      },
+      "afkeuring-achtergrondopslag/native/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "afkeuring-achtergrondopslag/native/afgekeurd.png": {
+        "bytes": 100624,
+        "sha256": "5585aec81aa9b04d4a102dcb6c735839f8d2252d1c0e823775c93811692c7c64"
+      },
+      "afkeuring-achtergrondopslag/native/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "afkeuring-achtergrondopslag/native/rapport.json": {
+        "bytes": 1229845,
+        "sha256": "74a526d457efdbbe2798ec7fd96cac4114cdb75613da3c1f82c1346690b56e9c"
+      },
+      "afkeuring-achtergrondopslag/proef.json": {
+        "bytes": 41,
+        "sha256": "5f5bc70e4e473b591b031eab87ff438ed078da1ac905978485a421092ee15be2"
+      },
+      "afkeuring-achtergrondopslag/proef.log": {
+        "bytes": 4941,
+        "sha256": "74cf4950cc0e783bc78deb0a665b111c043871327f15d72b990d2e5752a9c555"
+      },
+      "afkeuring-achtergrondopslag/proef.py": {
+        "bytes": 14570,
+        "sha256": "d6f159a4ae20d0764849fa65ed38b97b46007ccbc06daf998231351d3045716d"
+      },
+      "afkeuring-achtergrondopslag/start.py": {
+        "bytes": 858,
+        "sha256": "85bf2893a8b4ba4ffa4613bde599aee6fd2ea83dee1d62e8470358bc1dda2d8d"
+      },
+      "afkeuring-achtergrondopslag.json": {
+        "bytes": 765,
+        "sha256": "11213eb4f334acd7d61194fd08aa4054b113e9a39f54dd344a95c6ca340c9760"
+      },
+      "analyse.json": {
+        "bytes": 7166,
+        "sha256": "df4d86c65f738e693c1e2650d507d6fdb0d1f792d640a4508ff688662ac68e62"
+      },
+      "analyse.log": {
+        "bytes": 187,
+        "sha256": "7ac1d37a12dc36df0b84edac312fb139c97888a15ca7d0592a916828c414ad57"
+      },
+      "analyse.py": {
+        "bytes": 4607,
+        "sha256": "dc923db763a55229729282ee65465385899eb997807d1d3f052f117a233094d0"
+      },
+      "basisbinding.json": {
+        "bytes": 656,
+        "sha256": "21ab3cb647dd7e592a84c8e98607907469bbbe6ced5bd49d10bd7e0230c1c83a"
+      },
+      "behoud-na.log": {
+        "bytes": 100,
+        "sha256": "4d25ba0d13bdb3fd6595800160c5370aeb32b27cd86155f39698018be561e731"
+      },
+      "behoud.json": {
+        "bytes": 214,
+        "sha256": "c1a74b6a3bd5da0a043cd10f60d5162ffcc591d6029377d26cedd4a61df7bc84"
+      },
+      "behoud.log": {
+        "bytes": 100,
+        "sha256": "4d25ba0d13bdb3fd6595800160c5370aeb32b27cd86155f39698018be561e731"
+      },
+      "behoud.py": {
+        "bytes": 1584,
+        "sha256": "b5ed6907d1510db61539b6d5ab7f63e746df95456cc8b31a8cb6e850f9461f91"
+      },
+      "bron.js": {
+        "bytes": 4750,
+        "sha256": "c59d997af9e29e2cb6f83e18f05e081484a2e2091adfc4f7344c1fa0278307d8"
+      },
+      "bronmanifest.json": {
+        "bytes": 1021,
+        "sha256": "cd81c756cc6290293657ecc4d6018ae4be7cf6b6a2711e04b48c82254b7fb3ea"
+      },
+      "huidige-voorproef/bron.js": {
+        "bytes": 3725,
+        "sha256": "1997302031c8022642cae56bc87355a2ceaf4cef1d288fa47796a1cfb56ab9d6"
+      },
+      "huidige-voorproef/native/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "huidige-voorproef/native/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "huidige-voorproef/native/rapport.json": {
+        "bytes": 711539,
+        "sha256": "d1e6f80eafd46d6200e9f30934d2fd689efa7388b38ed103669a13dfdaf0d176"
+      },
+      "huidige-voorproef/proef.json": {
+        "bytes": 41,
+        "sha256": "6aded64cd07ac75aa26125abc98a69c5c0435556807dbe87a9dc2786c8283383"
+      },
+      "huidige-voorproef/proef.log": {
+        "bytes": 3705,
+        "sha256": "07281e7ac10f54aba82ca3c1a662c9927c25a2a9a3a22133df1c6a854aa95ea7"
+      },
+      "huidige-voorproef/proef.py": {
+        "bytes": 14570,
+        "sha256": "d6f159a4ae20d0764849fa65ed38b97b46007ccbc06daf998231351d3045716d"
+      },
+      "huidige-voorproef/start.py": {
+        "bytes": 858,
+        "sha256": "85bf2893a8b4ba4ffa4613bde599aee6fd2ea83dee1d62e8470358bc1dda2d8d"
+      },
+      "huidige-voorproef.json": {
+        "bytes": 297,
+        "sha256": "42d74673f24cd183bf9f0508beccf28f9662849526ae4ee4e17e8bc1dd33dd2c"
+      },
+      "lezer.js": {
+        "bytes": 1292,
+        "sha256": "303ced2946c67f38fdc9485801315b504d13204b28e9b22eef92d8861079f4a6"
+      },
+      "model.cjs": {
+        "bytes": 3128,
+        "sha256": "8277b9fabfdc6bd040c05dd2105147f28fb9609fb315d3e1e3ad8d6f9e67c488"
+      },
+      "model.json": {
+        "bytes": 1045,
+        "sha256": "c5e808fae142bca4226a298351862f14c987dc13c4fbfed0800399ecc7cc2ef5"
+      },
+      "model.log": {
+        "bytes": 32,
+        "sha256": "c24eb9a5096c96522ebdb587a4eea9007bcfb8e17a35c7e0a677ada202b6e5fd"
+      },
+      "native-noten/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-noten/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-noten/rapport.json": {
+        "bytes": 9409,
+        "sha256": "99515a45be7269ea86bc0d8eb4e21f9236efa860d47cf67b9221e914a52eca79"
+      },
+      "native-rijk/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-rijk/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-rijk/rapport.json": {
+        "bytes": 1264385,
+        "sha256": "16cbe0d30c9fab0809da6963c1fdf3ef99b361228ca5dfeef574c31f03b3806d"
+      },
+      "native-unicode/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-unicode/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-unicode/rapport.json": {
+        "bytes": 22154,
+        "sha256": "7731c5ffce70dcb93780e65650a39f605945614946138fa6ba56bbec5c8f1d2c"
+      },
+      "navigatie-model.cjs": {
+        "bytes": 3035,
+        "sha256": "4f1aeba473142b1b5aa66780ce71c4cc515d3314967163394cef27f2b947b704"
+      },
+      "navigatie-model.json": {
+        "bytes": 1396,
+        "sha256": "96106cc1feea42aaba10f271bfde0ce74b03bf0b4359feb8e0089ef951ed570f"
+      },
+      "navigatie-model.log": {
+        "bytes": 42,
+        "sha256": "cacf2ca6c9d8599cfcee866d4f0aa075a7169be2769b279de0dbb51a509c55e6"
+      },
+      "noten-input.docx": {
+        "bytes": 38631,
+        "sha256": "4c32149f0e55fe4d7e96b90950d62df655c567d54d35458a8371d6a06388d4f6"
+      },
+      "ongewijzigd-bundelcontrole.json": {
+        "bytes": 288,
+        "sha256": "5e65a836d7e41e4995e9138b6c2ee15739cc8ff6c3c421c40c8232e8e40bb2a7"
+      },
+      "ongewijzigd-input-na-build.json": {
+        "bytes": 412,
+        "sha256": "79b8a55ada6a2d026b8c7fc4e756a4f2baf709423cd0565ad472de9a7c0e8fb9"
+      },
+      "ongewijzigd-input.json": {
+        "bytes": 412,
+        "sha256": "79b8a55ada6a2d026b8c7fc4e756a4f2baf709423cd0565ad472de9a7c0e8fb9"
+      },
+      "oudere-basis/actieve-navigatiefuncties.js": {
+        "bytes": 615,
+        "sha256": "509f8167a6a4d437bc32afdf513246c41e0e00f9629b2857f12e1e0f7f504560"
+      },
+      "oudere-basis/bron.js": {
+        "bytes": 3725,
+        "sha256": "1997302031c8022642cae56bc87355a2ceaf4cef1d288fa47796a1cfb56ab9d6"
+      },
+      "oudere-basis/native/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "oudere-basis/native/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "oudere-basis/native/rapport.json": {
+        "bytes": 711492,
+        "sha256": "b96490f4a68147d4b7b38410dea52fa88f13a648341dec39851c7ee90aab504c"
+      },
+      "oudere-basis/navigatie-model.cjs": {
+        "bytes": 2543,
+        "sha256": "d9276e2f542cc28b0b72c33ec91c7388eb79c2a7ac90355b9c49bbead853b3b2"
+      },
+      "oudere-basis/navigatie-model.json": {
+        "bytes": 1396,
+        "sha256": "3796c1cab48a9fc74ccab2ab33652ee857ab35f639bb1271d3225943300797b7"
+      },
+      "oudere-basis/navigatie-model.log": {
+        "bytes": 42,
+        "sha256": "cacf2ca6c9d8599cfcee866d4f0aa075a7169be2769b279de0dbb51a509c55e6"
+      },
+      "oudere-basis/proef.json": {
+        "bytes": 41,
+        "sha256": "3a9e48b274948f4afd84bd2c019e3485f7b2faa55632a2e461ab7372deb6e179"
+      },
+      "oudere-basis/proef.log": {
+        "bytes": 3705,
+        "sha256": "939e51aebf63257be1e21ed4926554ebd9f6ada2c4f7702dda3c11c5667dbeb9"
+      },
+      "oudere-basis/proef.py": {
+        "bytes": 14570,
+        "sha256": "c5ef17a24091f9852d8afb0faa90d30e23f304a8467e45b21178b27af20938c0"
+      },
+      "oudere-basis/start.py": {
+        "bytes": 881,
+        "sha256": "eb4d59ac9fed9333c3e70b2fcbd35a6c416a737390401a8ea1138389e80fd608"
+      },
+      "oudere-basis/voorproef/bron.js": {
+        "bytes": 2461,
+        "sha256": "efcbf6ff16e2985189d395903f233509ecd5222286268f2bab9113a62758100b"
+      },
+      "oudere-basis/voorproef/native/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "oudere-basis/voorproef/native/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "oudere-basis/voorproef/native/rapport.json": {
+        "bytes": 530734,
+        "sha256": "4dd343b2dd8849b9a26b20a47d9cdd193698aa0bf2cbc35d164e95fbeca6fc82"
+      },
+      "oudere-basis/voorproef/proef.json": {
+        "bytes": 42,
+        "sha256": "1d9827520fd3267ba2e2107d2558211dee12e99790d4daaddf4eacb54e8861b4"
+      },
+      "oudere-basis/voorproef/proef.log": {
+        "bytes": 3705,
+        "sha256": "d40d63b81659503ef457ee293a88285f6666667865ece6bf557ec9229f36987b"
+      },
+      "oudere-basis/voorproef/proef.py": {
+        "bytes": 14450,
+        "sha256": "b80e3a0f4a84b7191b709065512ac15111ba941c2fc661ea89bc9d435fc8cbe6"
+      },
+      "oudere-basis/voorproef/start.py": {
+        "bytes": 881,
+        "sha256": "eb4d59ac9fed9333c3e70b2fcbd35a6c416a737390401a8ea1138389e80fd608"
+      },
+      "oudere-basis/voorproef.json": {
+        "bytes": 308,
+        "sha256": "aacb1293a33d875a31cbebac8b7b022fd5e428626cfa0db87af5e3c020eeda4a"
+      },
+      "proef-noten.json": {
+        "bytes": 41,
+        "sha256": "826cf74faf20dadd0be5d76d907915504dc40fc0ad470eb4fd25bb47bb090689"
+      },
+      "proef-noten.log": {
+        "bytes": 3705,
+        "sha256": "f40986502fadf45d68ad032504ba908b502d159802818f80647875f30e794294"
+      },
+      "proef-rijk.json": {
+        "bytes": 41,
+        "sha256": "12e194db862de3f04aa3a776fe014afd9d9c121c5c836f82b0d2b384aca8ef84"
+      },
+      "proef-rijk.log": {
+        "bytes": 3705,
+        "sha256": "a3e33eebdef16d2e178adf9a48bd84caa17c973d33c0a19dfe243d614c76300d"
+      },
+      "proef-unicode.json": {
+        "bytes": 42,
+        "sha256": "35d4e665fd92b6a68442a81b1381f0c250343fbb5d1d93fe5d94a47d18fd962b"
+      },
+      "proef-unicode.log": {
+        "bytes": 3705,
+        "sha256": "25f5fbc0aa7c21d9d390551b5e9ca2aa7cd4977aac31fb8e6a0a2a8c0fd45148"
+      },
+      "proef.py": {
+        "bytes": 14683,
+        "sha256": "c2d4fe24145cc505e03ec641807a370eedd88701a819c8509f862f5772511511"
+      },
+      "referenties-nacontrole.json": {
+        "bytes": 23209,
+        "sha256": "cafdf78b07c16d8e7b8dffea938f735bad8b88b7370f743c6ca3be26eec4630a"
+      },
+      "start-noten.py": {
+        "bytes": 910,
+        "sha256": "e9e7c01d05cc59385b1ff872a217d08a0dae5eb762d44a30ba96076a4a6eff57"
+      },
+      "start-rijk.py": {
+        "bytes": 906,
+        "sha256": "508723a8d770dcbb3640b8b763f0a3d88f9372f21909dc294d50b809d06bfe13"
+      },
+      "start-unicode.py": {
+        "bytes": 918,
+        "sha256": "5530f50465ccb975ad49cd84037799db114d71e2349ba4d50fe16fe611fc34f2"
+      },
+      "start.py": {
+        "bytes": 858,
+        "sha256": "85bf2893a8b4ba4ffa4613bde599aee6fd2ea83dee1d62e8470358bc1dda2d8d"
+      },
+      "unicode.docx": {
+        "bytes": 35678,
+        "sha256": "f30d35c89950d94984e629a7a86afb2b2a00d0f3119ed602e76f8e68c2406456"
+      },
+      "visueel.json": {
+        "bytes": 400,
+        "sha256": "1e15f4b555c51566e60946d7079b574293fdef98b1c63fa1c57315e5e99d425d"
+      },
+      "voorpoging-inputmap/bron.js": {
+        "bytes": 4496,
+        "sha256": "d9679800848b601f26e4b742e791aba46fe07110371e2fbfb2ea7fa36a923ee8"
+      },
+      "voorpoging-inputmap/native/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "voorpoging-inputmap/native/afgekeurd.png": {
+        "bytes": 171857,
+        "sha256": "d17dd7a8c222fc935656d8f1eff5b72fbbe21335cf3d30a3b59695cd0c7f536c"
+      },
+      "voorpoging-inputmap/native/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "voorpoging-inputmap/native/rapport.json": {
+        "bytes": 67648,
+        "sha256": "8a47ab194ef8fdc02ed079d5faadf951e5bb874d5c25df483a266d5e45ef7c30"
+      },
+      "voorpoging-inputmap/proef.json": {
+        "bytes": 42,
+        "sha256": "a7860cd39c145596b64fd92c7003c357dea540aecca27cfd925f3e58e7a19f13"
+      },
+      "voorpoging-inputmap/proef.log": {
+        "bytes": 5185,
+        "sha256": "cbedbb424c064f595d2a7cd0d5f6a2c2a990dd50e9767aaa1b4b41cefcc8f9fd"
+      },
+      "voorpoging-inputmap/proef.py": {
+        "bytes": 14570,
+        "sha256": "d6f159a4ae20d0764849fa65ed38b97b46007ccbc06daf998231351d3045716d"
+      },
+      "voorpoging-inputmap/start.py": {
+        "bytes": 858,
+        "sha256": "85bf2893a8b4ba4ffa4613bde599aee6fd2ea83dee1d62e8470358bc1dda2d8d"
+      },
+      "voorpoging-inputmap-focus/bron.js": {
+        "bytes": 4584,
+        "sha256": "2904647050acde98d8b93721371436da3eedaa2f3889ea612659066857013ca3"
+      },
+      "voorpoging-inputmap-focus/native/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "voorpoging-inputmap-focus/native/afgekeurd.png": {
+        "bytes": 171857,
+        "sha256": "d17dd7a8c222fc935656d8f1eff5b72fbbe21335cf3d30a3b59695cd0c7f536c"
+      },
+      "voorpoging-inputmap-focus/native/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "voorpoging-inputmap-focus/native/rapport.json": {
+        "bytes": 67648,
+        "sha256": "7650d558f20fd9707d11ca0ff81895e35b684638b44c9a61ae634c52916e275e"
+      },
+      "voorpoging-inputmap-focus/proef.json": {
+        "bytes": 42,
+        "sha256": "89eab4c3a5b394b193ce6ad2e1ace37dd8bccd0401b5990274112c6f9adcae7a"
+      },
+      "voorpoging-inputmap-focus/proef.log": {
+        "bytes": 5185,
+        "sha256": "ca125af26096268f690ebd6b1be7f992e3789eb872ddcb01eb93f9ab40547870"
+      },
+      "voorpoging-inputmap-focus/proef.py": {
+        "bytes": 14570,
+        "sha256": "d6f159a4ae20d0764849fa65ed38b97b46007ccbc06daf998231351d3045716d"
+      },
+      "voorpoging-inputmap-focus/start.py": {
+        "bytes": 858,
+        "sha256": "85bf2893a8b4ba4ffa4613bde599aee6fd2ea83dee1d62e8470358bc1dda2d8d"
+      },
+      "voorpoging-inputmap-focus.json": {
+        "bytes": 404,
+        "sha256": "329674c87c02762f9c7e531ba13cd3963c6c7c93c0c7da04251f9bc7c193bf29"
+      },
+      "voorpoging-inputmap.json": {
+        "bytes": 397,
+        "sha256": "fe70092271a1c203caeed78056faea0fdd599629df46aca1bf872520fd04261b"
+      }
+    }
+  }
+}
