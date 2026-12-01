@@ -1,0 +1,3484 @@
+{
+  "datum": "2026-12-01",
+  "integratie_head": "a57485f0e17d02384ebbfc163fd2a2b536c7972c",
+  "status": "Private bronunit-navigatiekandidaat functioneel gericht groen, circa21% minder selectiewall in vier A/B/B/A-ronden; invoer vrijwel gelijk. Nog geen product-/SDK-bronovername. Ernstige Writer-lag open.",
+  "basis": {
+    "A": "10ab86fda1df5933f036ed1cf4b23722ab5af1511e99150eac2a6e504d10a643",
+    "B": "a6635d731da48456e7e8aae400010794a2a34fef3376bd57082b449cc34bf6ef",
+    "productcode": "1a44da370357f4c3fd62303657c6f986446daf16",
+    "platform": "Linux x86_64 normale desktop, schema2/269db-kern/zonder journaalfeature. ABBA DPR1/100%, spelling aan/autocorrectie uit.",
+    "private_wijziging": "Eén navigatie-expressie plus stateless helperprefix in één van529bevroren frontendbestanden; overige528/main/worker/kern exact. Rustbron ongewijzigd.",
+    "helpercontract": "Eén storySegmentUnits-unit op bestaande mapindex; bekende gelijke versie vóór/na, juiste afsluitende alinea-id, geen interne pilcrow, ruwe lengte gelijk aan maplengte. Tekst exact uit alle text-segmenten, inclusief verwijderingen; table/break tellen als ruwe positie en blijven buiten legacytekst. Andere segmentvormen/capabilities/antwoorden/versies blijven onbekend en gebruiken volledige oorspronkelijke lezer. Geen tekst-/broncache of documentretentie.",
+    "bestaande_basis": "Bestaande gerichte spelling-unitroute en bron-/mapbewijs gelezen; geen nieuwe storySegmentUnitDigests-verhaaldoorloop nodig omdat echte navigatiemap de index al levert."
+  },
+  "model": {
+    "geslaagd": true,
+    "gevallen": 32,
+    "checks": [
+      "tekst",
+      "leeg",
+      "UTF16",
+      "tabel",
+      "control",
+      "verwijdering",
+      "verkeerde id",
+      "interne alinea",
+      "ontbrekend slot",
+      "twee units",
+      "lege units",
+      "lege unit",
+      "ongeldig antwoord",
+      "onbekend segment",
+      "onbekend embed",
+      "niet-string",
+      "lengte kort",
+      "lengte lang",
+      "leesfout",
+      "capability",
+      "versie ontbreekt",
+      "versie onbekend",
+      "versiewissel",
+      "oude versie",
+      "negatieve index",
+      "grote index",
+      "leeg verhaal",
+      "lege id",
+      "negatieve lengte",
+      "NaN lengte",
+      "bestaande foutidentiteit",
+      "ontbrekende oude rij"
+    ],
+    "grens": "Werkelijke helper/adapter met gecontroleerde API-dubbels; geen native of GUI-/prestatieacceptatie."
+  },
+  "pariteit": {
+    "geslaagd": true,
+    "alle_rijke_rijen": 1665,
+    "aanvullende_rijen": 64,
+    "ronden": [
+      {
+        "ronde": "rijk-definitief",
+        "doelrijen": 16,
+        "oude_versie_afgewezen": true,
+        "bron_ongewijzigd": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      },
+      {
+        "ronde": "unicode",
+        "doelrijen": 24,
+        "oude_versie_afgewezen": true,
+        "bron_ongewijzigd": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      },
+      {
+        "ronde": "eentekenrevisie",
+        "doelrijen": 24,
+        "oude_versie_afgewezen": true,
+        "bron_ongewijzigd": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      }
+    ]
+  },
+  "bouw": {
+    "code": 0,
+    "duur_s": 122.26970889186487,
+    "opdracht": [
+      "cargo",
+      "build",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "--release",
+      "--locked",
+      "--offline",
+      "--features",
+      "tauri/custom-protocol"
+    ],
+    "programma": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/native-bronunit/open-office-studio-bronunit",
+    "sha256": "a6635d731da48456e7e8aae400010794a2a34fef3376bd57082b449cc34bf6ef",
+    "private_frontend": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/native-bronunit/dist"
+  },
+  "bouw_waarschuwingen": "Drie bestaande projectwaarschuwingen, volledig in bouw.log; build niet als functiedekking gebruikt.",
+  "abba": {
+    "geslaagd": true,
+    "ronden": [
+      {
+        "ronde": "1-A",
+        "variant": "A",
+        "geslaagd": true,
+        "meting": {
+          "tekens": 1110,
+          "interval_ms": 2,
+          "keyup_aantal": 1136,
+          "eerste_keyup_tot_frame_ms": 7564.000000000002,
+          "laatste_keyup_tot_bron_ms": 198,
+          "laatste_keyup_tot_frame_ms": 903,
+          "begin_tot_bron_ms": 7105,
+          "begin_tot_frame_ms": 7810,
+          "paginas": 65,
+          "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+          "wall_begin_tot_frame_ms": 7833,
+          "wall_verzonden_tot_frame_ms": 5972
+        },
+        "selectie": {
+          "waarde": {
+            "anchor": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1180
+            },
+            "head": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1172
+            }
+          },
+          "begin_tot_bron_en_twee_raf_ms": 1693.9999999999964,
+          "wall_ms": 1817
+        },
+        "undo_groepen": 1,
+        "docx_body_tabellen_styles_settings_exact": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      },
+      {
+        "ronde": "2-B",
+        "variant": "B",
+        "geslaagd": true,
+        "meting": {
+          "tekens": 1110,
+          "interval_ms": 2,
+          "keyup_aantal": 1136,
+          "eerste_keyup_tot_frame_ms": 7004,
+          "laatste_keyup_tot_bron_ms": 144,
+          "laatste_keyup_tot_frame_ms": 764,
+          "begin_tot_bron_ms": 6659,
+          "begin_tot_frame_ms": 7279,
+          "paginas": 65,
+          "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+          "wall_begin_tot_frame_ms": 7438,
+          "wall_verzonden_tot_frame_ms": 5595
+        },
+        "selectie": {
+          "waarde": {
+            "anchor": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1180
+            },
+            "head": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1172
+            }
+          },
+          "begin_tot_bron_en_twee_raf_ms": 1276.9999999999964,
+          "wall_ms": 1431
+        },
+        "undo_groepen": 1,
+        "docx_body_tabellen_styles_settings_exact": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      },
+      {
+        "ronde": "3-B",
+        "variant": "B",
+        "geslaagd": true,
+        "meting": {
+          "tekens": 1110,
+          "interval_ms": 2,
+          "keyup_aantal": 1136,
+          "eerste_keyup_tot_frame_ms": 7667,
+          "laatste_keyup_tot_bron_ms": 165.00000000000364,
+          "laatste_keyup_tot_frame_ms": 910,
+          "begin_tot_bron_ms": 7189.000000000004,
+          "begin_tot_frame_ms": 7934,
+          "paginas": 65,
+          "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+          "wall_begin_tot_frame_ms": 7946,
+          "wall_verzonden_tot_frame_ms": 6096
+        },
+        "selectie": {
+          "waarde": {
+            "anchor": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1180
+            },
+            "head": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1172
+            }
+          },
+          "begin_tot_bron_en_twee_raf_ms": 1436,
+          "wall_ms": 1477
+        },
+        "undo_groepen": 1,
+        "docx_body_tabellen_styles_settings_exact": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      },
+      {
+        "ronde": "4-A",
+        "variant": "A",
+        "geslaagd": true,
+        "meting": {
+          "tekens": 1110,
+          "interval_ms": 2,
+          "keyup_aantal": 1136,
+          "eerste_keyup_tot_frame_ms": 7222,
+          "laatste_keyup_tot_bron_ms": 191,
+          "laatste_keyup_tot_frame_ms": 876,
+          "begin_tot_bron_ms": 6823,
+          "begin_tot_frame_ms": 7508,
+          "paginas": 65,
+          "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+          "wall_begin_tot_frame_ms": 7534,
+          "wall_verzonden_tot_frame_ms": 5680
+        },
+        "selectie": {
+          "waarde": {
+            "anchor": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1180
+            },
+            "head": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1172
+            }
+          },
+          "begin_tot_bron_en_twee_raf_ms": 1749,
+          "wall_ms": 1870
+        },
+        "undo_groepen": 1,
+        "docx_body_tabellen_styles_settings_exact": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      }
+    ],
+    "gemiddelden": {
+      "A": {
+        "invoer_wall_ms": 7683.5,
+        "selectie_wall_ms": 1843.5
+      },
+      "B": {
+        "invoer_wall_ms": 7692,
+        "selectie_wall_ms": 1454
+      }
+    },
+    "verschil_B_tegen_A_procent": {
+      "invoer_wall_ms": 0.11062666753431927,
+      "selectie_wall_ms": -21.128288581502574
+    },
+    "beelden": [
+      {
+        "a": "1-A",
+        "b": "2-B",
+        "rgb_verschilvak": [
+          285,
+          982,
+          800,
+          997
+        ],
+        "document_selectievak_exact": true
+      },
+      {
+        "a": "1-A",
+        "b": "3-B",
+        "rgb_verschilvak": null,
+        "document_selectievak_exact": true
+      },
+      {
+        "a": "1-A",
+        "b": "4-A",
+        "rgb_verschilvak": null,
+        "document_selectievak_exact": true
+      }
+    ],
+    "grenzen": [
+      "Twee A en twee B processen; eindtekst renderlijst plus twee rAF, geen fysieke schermpaint of FPS.",
+      "Lichte keyupregistratie en expliciete bron/eindlezingen blijven meetbelasting. Geen trace/profiler/engine/fetch/digestwrapper tijdens de vier tijdmetingen.",
+      "Geen statistische of algemene platform-/editie-/koude-openings-/prestatieacceptatie. Extra traceprocessen apart.",
+      "Geen issue of migratiegebied als voltooid verklaard; resterende invoer/selectielag en herstel-/laadrace blijven open."
+    ]
+  },
+  "navigatie_en_terugval": {
+    "geslaagd": true,
+    "grenzen": [
+      {
+        "variant": "A",
+        "rows": [
+          {
+            "label": "codepunt-rechts-0",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 1
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 1
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-rechts-1",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 3
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 3
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-rechts-2",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-rechts-3",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 5
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 5
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-rechts-4",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 7
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 7
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-rechts-5",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 8
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 8
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-rechts-6",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 9
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 9
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-rechts-7",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-selectie-links-0",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 9
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-selectie-links-1",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 8
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-selectie-links-2",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 7
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-selectie-links-3",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 5
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-selectie-links-4",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-selectie-links-5",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 3
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-selectie-links-6",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 1
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-selectie-links-7",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "woord-0",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "woord-1",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 8
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 8
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "woord-2",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "woord-3",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "home",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "end",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 34
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 34
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "lege-alinea-links",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 34
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 34
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "alinea-overgang-rechts",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p1",
+                "offset": 0
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p1",
+                "offset": 0
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "verhaal-begin",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "control-revisie-2",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p2",
+                "offset": 1
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p2",
+                "offset": 1
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "control-revisie-3",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p3",
+                "offset": 1
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p3",
+                "offset": 1
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "control-revisie-4",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p4",
+                "offset": 1
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p4",
+                "offset": 1
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "na-mutatie-links",
+            "selection": {
+              "anchor": {
+                "offset": 34,
+                "paraId": "body:p5",
+                "story": "body"
+              },
+              "head": {
+                "offset": 34,
+                "paraId": "body:p5",
+                "story": "body"
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          }
+        ],
+        "bron_exact": true,
+        "mutatie_undo_redo_exact": true,
+        "trace_hersteld": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      },
+      {
+        "variant": "B",
+        "rows": [
+          {
+            "label": "codepunt-rechts-0",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 1
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 1
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-rechts-1",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 3
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 3
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-rechts-2",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-rechts-3",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 5
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 5
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-rechts-4",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 7
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 7
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-rechts-5",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 8
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 8
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-rechts-6",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 9
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 9
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-rechts-7",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-selectie-links-0",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 9
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-selectie-links-1",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 8
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-selectie-links-2",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 7
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-selectie-links-3",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 5
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-selectie-links-4",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-selectie-links-5",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 3
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-selectie-links-6",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 1
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "codepunt-selectie-links-7",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 10
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "woord-0",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "woord-1",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 8
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 8
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "woord-2",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 4
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "woord-3",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "home",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "end",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 34
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 34
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "lege-alinea-links",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 34
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 34
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "alinea-overgang-rechts",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p1",
+                "offset": 0
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p1",
+                "offset": 0
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "verhaal-begin",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p0",
+                "offset": 0
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "control-revisie-2",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p2",
+                "offset": 1
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p2",
+                "offset": 1
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "control-revisie-3",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p3",
+                "offset": 1
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p3",
+                "offset": 1
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "control-revisie-4",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p4",
+                "offset": 1
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p4",
+                "offset": 1
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "na-mutatie-links",
+            "selection": {
+              "anchor": {
+                "offset": 34,
+                "paraId": "body:p5",
+                "story": "body"
+              },
+              "head": {
+                "offset": 34,
+                "paraId": "body:p5",
+                "story": "body"
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 0
+          }
+        ],
+        "bron_exact": true,
+        "mutatie_undo_redo_exact": true,
+        "trace_hersteld": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      }
+    ],
+    "noten": [
+      {
+        "variant": "A",
+        "rows": [
+          {
+            "label": "rechts",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p1",
+                "offset": 1
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p1",
+                "offset": 1
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "links",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p1",
+                "offset": 0
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p1",
+                "offset": 0
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          },
+          {
+            "label": "eind",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p1",
+                "offset": 66
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p1",
+                "offset": 66
+              }
+            },
+            "gerichte_navigatieunits": 0,
+            "volledige_navigatieterugval": 0
+          }
+        ],
+        "bron_exact": true,
+        "trace_hersteld": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      },
+      {
+        "variant": "B",
+        "rows": [
+          {
+            "label": "rechts",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p1",
+                "offset": 1
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p1",
+                "offset": 1
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 1
+          },
+          {
+            "label": "links",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p1",
+                "offset": 0
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p1",
+                "offset": 0
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 1
+          },
+          {
+            "label": "eind",
+            "selection": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p1",
+                "offset": 66
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p1",
+                "offset": 66
+              }
+            },
+            "gerichte_navigatieunits": 1,
+            "volledige_navigatieterugval": 1
+          }
+        ],
+        "bron_exact": true,
+        "trace_hersteld": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      }
+    ],
+    "rijk": {
+      "gerichte_navigatieunits": 8,
+      "volledige_navigatieterugval": 0,
+      "indices": [
+        [
+          896
+        ],
+        [
+          896
+        ],
+        [
+          896
+        ],
+        [
+          896
+        ],
+        [
+          896
+        ],
+        [
+          896
+        ],
+        [
+          896
+        ],
+        [
+          896
+        ]
+      ],
+      "trace_hersteld": true,
+      "fouten": {
+        "gui": [],
+        "engine": [],
+        "console": []
+      }
+    },
+    "grens": "Vijf extra diagnostische processen, geen prestatiemeting.29gewone/Unicode/control/revisie/mutatiestappen per A/B en drie notenstappen per A/B. Rijke B:8echte Shift+Left na1110invoer/Undo/Redo. Alleen gerichte helperstacks geteld; overige traceaanroepen niet als navigatieaantallen opgevoerd."
+  },
+  "inhoud_rijke_trace": {
+    "geslaagd": true,
+    "ronden": [
+      {
+        "ronde": "nav-rijk",
+        "geslaagd": true,
+        "meting": {
+          "tekens": 1110,
+          "interval_ms": 2,
+          "keyup_aantal": 1136,
+          "eerste_keyup_tot_frame_ms": 7426,
+          "laatste_keyup_tot_bron_ms": 152,
+          "laatste_keyup_tot_frame_ms": 874,
+          "begin_tot_bron_ms": 7005,
+          "begin_tot_frame_ms": 7727,
+          "paginas": 65,
+          "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+          "wall_begin_tot_frame_ms": 7743,
+          "wall_verzonden_tot_frame_ms": 5889
+        },
+        "selectie": {
+          "waarde": {
+            "anchor": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1180
+            },
+            "head": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1172
+            }
+          },
+          "begin_tot_bron_en_twee_raf_ms": 1352.0000000000036,
+          "wall_ms": 1389
+        },
+        "undo_groepen": 1,
+        "cpu_venster_ms": 7763,
+        "webkit_hoofdthread": {
+          "pid": 2859994,
+          "tid": 2859994,
+          "naam": "WebKitWebProces",
+          "cpu_ms": 7170.0,
+          "hoofdthread": true
+        },
+        "stabiele_threads_cpu": [
+          {
+            "pid": 2859904,
+            "tid": 2859904,
+            "naam": "open-office-stu",
+            "cpu_ms": 1150.0,
+            "hoofdthread": true
+          },
+          {
+            "pid": 2859904,
+            "tid": 2859907,
+            "naam": "pool-spawner",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859904,
+            "tid": 2859908,
+            "naam": "gmain",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859904,
+            "tid": 2859909,
+            "naam": "gdbus",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859904,
+            "tid": 2859979,
+            "naam": "open-office-stu",
+            "cpu_ms": 70.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859904,
+            "tid": 2859980,
+            "naam": "open-office-stu",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859904,
+            "tid": 2859981,
+            "naam": "blocking-1",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859904,
+            "tid": 2859982,
+            "naam": "async-io",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859904,
+            "tid": 2859983,
+            "naam": "zbus::Connectio",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859904,
+            "tid": 2859984,
+            "naam": "open-office-stu",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859904,
+            "tid": 2859985,
+            "naam": "open-office-stu",
+            "cpu_ms": 20.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859904,
+            "tid": 2859986,
+            "naam": "dconf worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859904,
+            "tid": 2859988,
+            "naam": "ebsiteDataStore",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859904,
+            "tid": 2859991,
+            "naam": "PressureMonitor",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859904,
+            "tid": 2859992,
+            "naam": "open-office-stu",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859904,
+            "tid": 2859995,
+            "naam": "ReceiveQueue",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859904,
+            "tid": 2859996,
+            "naam": "ReceiveQueue",
+            "cpu_ms": 250.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859904,
+            "tid": 2860031,
+            "naam": "VBlankMonitor",
+            "cpu_ms": 10.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859904,
+            "tid": 2860032,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859904,
+            "tid": 2860033,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859904,
+            "tid": 2860034,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859904,
+            "tid": 2860035,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859904,
+            "tid": 2860036,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859904,
+            "tid": 2860037,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859904,
+            "tid": 2860038,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 10.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859904,
+            "tid": 2860039,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2859994,
+            "naam": "WebKitWebProces",
+            "cpu_ms": 7170.0,
+            "hoofdthread": true
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860000,
+            "naam": "WebKitWebProces",
+            "cpu_ms": 220.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860004,
+            "naam": "EventDispatcher",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860005,
+            "naam": "rruptDispatcher",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860006,
+            "naam": "uggerDispatcher",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860007,
+            "naam": "ReceiveQueue",
+            "cpu_ms": 270.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860018,
+            "naam": "ReceiveQueue",
+            "cpu_ms": 20.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860019,
+            "naam": "pool-spawner",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860020,
+            "naam": "gmain",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860022,
+            "naam": "gdbus",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860023,
+            "naam": "WebKitWebP:cs0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860024,
+            "naam": "WebKitW:disk$0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860025,
+            "naam": "WebKitWebP:sh0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860026,
+            "naam": "WebKit:sh_opt0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860027,
+            "naam": "WebKit:traceq0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860028,
+            "naam": "WebKit:traceq0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860029,
+            "naam": "WebKit:traceq0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860040,
+            "naam": "dconf worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860041,
+            "naam": "JITWorker",
+            "cpu_ms": 1510.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860042,
+            "naam": "JITWorker",
+            "cpu_ms": 500.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860043,
+            "naam": "JITWorker",
+            "cpu_ms": 290.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860044,
+            "naam": "CryptoQueue",
+            "cpu_ms": 10.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860048,
+            "naam": "HeapHelper",
+            "cpu_ms": 40.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860049,
+            "naam": "HeapHelper",
+            "cpu_ms": 60.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860050,
+            "naam": "HeapHelper",
+            "cpu_ms": 30.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860051,
+            "naam": "HeapHelper",
+            "cpu_ms": 50.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860052,
+            "naam": "HeapHelper",
+            "cpu_ms": 50.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860053,
+            "naam": "HeapHelper",
+            "cpu_ms": 30.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860054,
+            "naam": "HeapHelper",
+            "cpu_ms": 40.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860055,
+            "naam": "ollector Thread",
+            "cpu_ms": 20.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860056,
+            "naam": "t Helper Thread",
+            "cpu_ms": 990.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860057,
+            "naam": "t Helper Thread",
+            "cpu_ms": 290.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860058,
+            "naam": "t Helper Thread",
+            "cpu_ms": 220.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860059,
+            "naam": "t Helper Thread",
+            "cpu_ms": 150.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860060,
+            "naam": "t Helper Thread",
+            "cpu_ms": 130.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860061,
+            "naam": "t Helper Thread",
+            "cpu_ms": 80.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860062,
+            "naam": "t Helper Thread",
+            "cpu_ms": 60.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860064,
+            "naam": "WebCore: Worker",
+            "cpu_ms": 6720.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860065,
+            "naam": "CryptoQueue",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860066,
+            "naam": "ollector Thread",
+            "cpu_ms": 10.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860078,
+            "naam": "WebCore: Worker",
+            "cpu_ms": 10.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859994,
+            "tid": 2860079,
+            "naam": "DataURLDecoder",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859990,
+            "tid": 2859990,
+            "naam": "WebKitNetworkPr",
+            "cpu_ms": 20.0,
+            "hoofdthread": true
+          },
+          {
+            "pid": 2859990,
+            "tid": 2859999,
+            "naam": "WebKitNetworkPr",
+            "cpu_ms": 10.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859990,
+            "tid": 2860001,
+            "naam": "pool-spawner",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859990,
+            "tid": 2860002,
+            "naam": "gmain",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859990,
+            "tid": 2860003,
+            "naam": "gdbus",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859990,
+            "tid": 2860008,
+            "naam": "ReceiveQueue",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859990,
+            "tid": 2860009,
+            "naam": "persistent",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859990,
+            "tid": 2860010,
+            "naam": "Storage",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859990,
+            "tid": 2860011,
+            "naam": "background",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859990,
+            "tid": 2860012,
+            "naam": "erialBackground",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859990,
+            "tid": 2860017,
+            "naam": "ReceiveQueue",
+            "cpu_ms": 40.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2859990,
+            "tid": 2860063,
+            "naam": "AsyncFileStream",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          }
+        ],
+        "docx_body_tabellen_styles_settings_exact": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      }
+    ],
+    "grens": "Eén extra proces op afgewezen B met wrappers uitsluitend rond selectie; geen ongeprofileerde snelheidsmeting. Bron/stories vooraf gelezen; geen koude-openingsproef. Geen profiler/engine-/fetch-/digestwrapper/font-/pixelhelper tijdens typen; keyups en expliciete eindlezingen blijven meetbelasting. Eindtekst in renderlijst+twee rAFs en selectiebron+twee rAFs zijn geen fysieke schermpaint. CPU-venster is ruimer dan alleen toetsen; stabiele threads apart, geen exclusieve SDK-fasen."
+  },
+  "inhoud_prototype": {
+    "geslaagd": true,
+    "ronden": [
+      {
+        "ronde": "rijk-definitief",
+        "geslaagd": true,
+        "meting": {
+          "tekens": 1110,
+          "interval_ms": 2,
+          "keyup_aantal": 1136,
+          "eerste_keyup_tot_frame_ms": 6974,
+          "laatste_keyup_tot_bron_ms": 210,
+          "laatste_keyup_tot_frame_ms": 907,
+          "begin_tot_bron_ms": 6426,
+          "begin_tot_frame_ms": 7123,
+          "paginas": 65,
+          "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+          "wall_begin_tot_frame_ms": 7155,
+          "wall_verzonden_tot_frame_ms": 5314
+        },
+        "selectie": {
+          "waarde": {
+            "anchor": {
+              "offset": 1180,
+              "paraId": "60638A83",
+              "story": "body"
+            },
+            "head": {
+              "offset": 1172,
+              "paraId": "60638A83",
+              "story": "body"
+            }
+          },
+          "begin_tot_bron_en_twee_raf_ms": 1173.9999999999964,
+          "wall_ms": 1190
+        },
+        "undo_groepen": 1,
+        "cpu_venster_ms": 7183,
+        "webkit_hoofdthread": {
+          "pid": 2856164,
+          "tid": 2856164,
+          "naam": "WebKitWebProces",
+          "cpu_ms": 6550.0,
+          "hoofdthread": true
+        },
+        "stabiele_threads_cpu": [
+          {
+            "pid": 2856160,
+            "tid": 2856160,
+            "naam": "WebKitNetworkPr",
+            "cpu_ms": 20.0,
+            "hoofdthread": true
+          },
+          {
+            "pid": 2856160,
+            "tid": 2856169,
+            "naam": "WebKitNetworkPr",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856160,
+            "tid": 2856173,
+            "naam": "pool-spawner",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856160,
+            "tid": 2856174,
+            "naam": "gmain",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856160,
+            "tid": 2856176,
+            "naam": "gdbus",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856160,
+            "tid": 2856178,
+            "naam": "ReceiveQueue",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856160,
+            "tid": 2856179,
+            "naam": "persistent",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856160,
+            "tid": 2856180,
+            "naam": "Storage",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856160,
+            "tid": 2856181,
+            "naam": "background",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856160,
+            "tid": 2856182,
+            "naam": "erialBackground",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856160,
+            "tid": 2856185,
+            "naam": "ReceiveQueue",
+            "cpu_ms": 30.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856160,
+            "tid": 2856233,
+            "naam": "AsyncFileStream",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856074,
+            "tid": 2856074,
+            "naam": "open-office-stu",
+            "cpu_ms": 1110.0,
+            "hoofdthread": true
+          },
+          {
+            "pid": 2856074,
+            "tid": 2856077,
+            "naam": "pool-spawner",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856074,
+            "tid": 2856078,
+            "naam": "gmain",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856074,
+            "tid": 2856079,
+            "naam": "gdbus",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856074,
+            "tid": 2856149,
+            "naam": "open-office-stu",
+            "cpu_ms": 80.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856074,
+            "tid": 2856150,
+            "naam": "open-office-stu",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856074,
+            "tid": 2856151,
+            "naam": "blocking-1",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856074,
+            "tid": 2856152,
+            "naam": "async-io",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856074,
+            "tid": 2856153,
+            "naam": "zbus::Connectio",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856074,
+            "tid": 2856154,
+            "naam": "open-office-stu",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856074,
+            "tid": 2856155,
+            "naam": "open-office-stu",
+            "cpu_ms": 10.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856074,
+            "tid": 2856156,
+            "naam": "dconf worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856074,
+            "tid": 2856158,
+            "naam": "ebsiteDataStore",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856074,
+            "tid": 2856161,
+            "naam": "PressureMonitor",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856074,
+            "tid": 2856162,
+            "naam": "open-office-stu",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856074,
+            "tid": 2856165,
+            "naam": "ReceiveQueue",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856074,
+            "tid": 2856166,
+            "naam": "ReceiveQueue",
+            "cpu_ms": 220.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856074,
+            "tid": 2856199,
+            "naam": "VBlankMonitor",
+            "cpu_ms": 20.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856074,
+            "tid": 2856200,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856074,
+            "tid": 2856201,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856074,
+            "tid": 2856202,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856074,
+            "tid": 2856203,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856074,
+            "tid": 2856204,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 10.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856074,
+            "tid": 2856205,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 10.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856074,
+            "tid": 2856206,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856074,
+            "tid": 2856207,
+            "naam": "tokio-rt-worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856164,
+            "naam": "WebKitWebProces",
+            "cpu_ms": 6550.0,
+            "hoofdthread": true
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856170,
+            "naam": "WebKitWebProces",
+            "cpu_ms": 250.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856171,
+            "naam": "EventDispatcher",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856172,
+            "naam": "rruptDispatcher",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856175,
+            "naam": "uggerDispatcher",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856177,
+            "naam": "ReceiveQueue",
+            "cpu_ms": 270.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856186,
+            "naam": "ReceiveQueue",
+            "cpu_ms": 20.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856187,
+            "naam": "pool-spawner",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856188,
+            "naam": "gmain",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856190,
+            "naam": "gdbus",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856191,
+            "naam": "WebKitWebP:cs0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856192,
+            "naam": "WebKitW:disk$0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856193,
+            "naam": "WebKitWebP:sh0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856194,
+            "naam": "WebKit:sh_opt0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856195,
+            "naam": "WebKit:traceq0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856196,
+            "naam": "WebKit:traceq0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856197,
+            "naam": "WebKit:traceq0",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856208,
+            "naam": "dconf worker",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856209,
+            "naam": "JITWorker",
+            "cpu_ms": 1390.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856210,
+            "naam": "JITWorker",
+            "cpu_ms": 400.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856211,
+            "naam": "JITWorker",
+            "cpu_ms": 120.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856213,
+            "naam": "CryptoQueue",
+            "cpu_ms": 10.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856216,
+            "naam": "HeapHelper",
+            "cpu_ms": 10.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856217,
+            "naam": "HeapHelper",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856218,
+            "naam": "HeapHelper",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856219,
+            "naam": "HeapHelper",
+            "cpu_ms": 10.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856220,
+            "naam": "HeapHelper",
+            "cpu_ms": 10.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856221,
+            "naam": "HeapHelper",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856222,
+            "naam": "HeapHelper",
+            "cpu_ms": 10.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856223,
+            "naam": "ollector Thread",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856226,
+            "naam": "t Helper Thread",
+            "cpu_ms": 930.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856227,
+            "naam": "t Helper Thread",
+            "cpu_ms": 290.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856228,
+            "naam": "t Helper Thread",
+            "cpu_ms": 250.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856229,
+            "naam": "t Helper Thread",
+            "cpu_ms": 130.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856230,
+            "naam": "t Helper Thread",
+            "cpu_ms": 130.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856231,
+            "naam": "t Helper Thread",
+            "cpu_ms": 110.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856232,
+            "naam": "t Helper Thread",
+            "cpu_ms": 70.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856234,
+            "naam": "WebCore: Worker",
+            "cpu_ms": 6370.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856235,
+            "naam": "CryptoQueue",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856238,
+            "naam": "ollector Thread",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856252,
+            "naam": "WebCore: Worker",
+            "cpu_ms": 20.0,
+            "hoofdthread": false
+          },
+          {
+            "pid": 2856164,
+            "tid": 2856253,
+            "naam": "DataURLDecoder",
+            "cpu_ms": 0.0,
+            "hoofdthread": false
+          }
+        ],
+        "docx_body_tabellen_styles_settings_exact": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      }
+    ],
+    "grens": "Eén definitief rijk proces met extra map-/bronlezingen buiten invoer/selectievensters; geen ongeprofileerde snelheidsclaim. Bron/stories vooraf gelezen; geen koude-openingsproef. Geen profiler/engine-/fetch-/digestwrapper/font-/pixelhelper tijdens typen; keyups en expliciete eindlezingen blijven meetbelasting. Eindtekst in renderlijst+twee rAFs en selectiebron+twee rAFs zijn geen fysieke schermpaint. CPU-venster is ruimer dan alleen toetsen; stabiele threads apart, geen exclusieve SDK-fasen."
+  },
+  "visueel": {
+    "bekeken": [
+      "native-2-B/selectie-gereed.png",
+      "native-grenzen-B/grenzen-gereed.png",
+      "native-noten-definitief-B/noten-gereed.png",
+      "native-noten-A/afgekeurd.png"
+    ],
+    "gerichte_vergelijkingen": [
+      {
+        "a": "native-grenzen-A/grenzen-gereed.png",
+        "b": "native-grenzen-B/grenzen-gereed.png",
+        "verschilvak": [
+          11,
+          4,
+          1132,
+          999
+        ]
+      },
+      {
+        "a": "native-noten-definitief-A/noten-gereed.png",
+        "b": "native-noten-definitief-B/noten-gereed.png",
+        "verschilvak": [
+          835,
+          359,
+          1176,
+          997
+        ]
+      }
+    ],
+    "rijk": "Alle vier ABBA-document/selectievakken RGB-exact; eindtekst/markering leesbaar. Selectieteller blijft1of2tekens bij8bronposities, geen tellerfix.",
+    "grenzen": "Unicode/symbolen deels ontbrekend, revisieweergaveverschillen blijven open. A/B hebben gelijke bronselecties; caret/revisiepaneel/status kunnen visueel verschillen.",
+    "noten": "Bekende importwaarschuwing custom XML vastgelegd en fysiek bevestigd; geen volledige custom-XML-/noten-/font-/importacceptatie. Na bevestiging notentekst/markerposities zichtbaar.",
+    "geen_volledige_visuele_acceptatie": true
+  },
+  "behoud": {
+    "voor_bouw": {
+      "desktopreferenties_exact": 104,
+      "oudere_onderzoeksbinaries_exact": 5,
+      "dist_byte_mode_mtime_exact": 529,
+      "vendor_wasm_exact": true,
+      "productcode_gewijzigd": false,
+      "totaal_desktopreferenties": 104
+    },
+    "na_alle_proeven": {
+      "desktopreferenties_exact": 105,
+      "oudere_onderzoeksbinaries_exact": 5,
+      "dist_byte_mode_mtime_exact": 529,
+      "vendor_wasm_exact": true,
+      "productcode_gewijzigd": false,
+      "totaal_desktopreferenties": 105
+    }
+  },
+  "afkeuringen": {
+    "model": "Eerste modelharnas importeer de .js-helper als CommonJS in type:module-repository en vond geen export. Exacte eerdere bron/log/status behouden; helper ongewijzigd, expliciete VM-modulecontainer laadt dezelfde helper,32gevallen daarna groen.",
+    "noten": {
+      "eerste_A_gebruikt_als_acceptatie": false,
+      "reden": "RuntimeError('Error: Beeld wordt niet stabiel: true')",
+      "waarschuwing": "Custom XML data; normale A-binary. Geen kandidaatdefect afgeleid.",
+      "vervolg": "Waarschuwing exact herkennen, tekst/beeld bewaren, fysieke sluitknop bedienen; foutbewaking en stabielebeeld-gate blijven ongewijzigd."
+    }
+  },
+  "productovername": false,
+  "bronovername": {
+    "sdk_bron": "node_modules/@betteroffice/docx-react/dist/index.mjs",
+    "sdk_sha256": "85a8d0fd2c1f45b1a1fc5b9b7e9fa0065ffee4dd6ad423939798f421fe9bffbb",
+    "oude_expressie": "u.paragraphs(vn)[Mn]?.text??\"\"",
+    "context": ");return}let jn=Yp(at.paragraphs,Wt,ae);Tt(H?Xe.anchor:jn,jn);return}let Mn=at.paragraphs.findIndex(sn=>sn.paraId===Wt.paraId);if(Mn<0)return;let Fn=at.paragraphs[Mn],_n=u.paragraphs(vn)[Mn]?.text??\"\",kn=Wt;if(h===\"home\"){let sn=z?at.paragraphs[0]:Fn;kn={story:vn,paraId:sn.paraId,offset:0};}else if(h===\"end\"){let sn=z?at.paragraphs[at.paragraphs.length-1]:Fn;kn={story:vn,paraId:sn.paraId,offset:sn.length};}else if(h===\"left\"){if(Wt.offset>0)kn={.",
+    "mogelijk_aanroeppunt": "navigatieTekst(u,vn,Mn,Wt.paraId,Fn.length)",
+    "niet_uitgevoerd": "Helper nog niet moduleprivaat in SDK-patch en lockfile overgenomen; geen vanuit gewijzigde productbron gebouwde native acceptatie.",
+    "volgende_stap": "Neem dezelfde getoetste helper moduleprivaat in SDK-patch op met regressietests. Voer TypeScript en toepasselijke volledige tests uit, bouw normale Linux-binary vanuit bron in eigen uitvoerdirectory en herhaal gerichte functionaliteit/visuele controle en fysieke vergelijking. Behoud gewone herstelopslag en alle bron-/stale-frameguards. Geen nieuwe prototypevariatie vóór deze bronintegratie."
+  },
+  "niet_uitgevoerd": [
+    "Geen overname in SDK-patch/lockfile/getrackte helper; geen normale native bouw vanuit gewijzigde productbron, installatie of release.",
+    "Geen nieuwe gezamenlijke documentwissel/herstel-/laadraceproef; eerdere afkeuring blijft open.",
+    "Geen goedkope gereedheidscontrole vóór opslag geïmplementeerd; gewone/herstelopslag en termijn behouden.",
+    "Geen volledige suite/TypeScript/frontendherbouw uit bron/Rustworkspace/schema3/andere platformen/edities/installers/hosted/CI.",
+    "Geen volledige Unicode/grapheem/IME/velden/font/glyph/layout/65pagina/langdurigheid/functiedekking; teller/glyph/revisieweergave en custom-XML-import open; geen issue of migratiegebied gesloten."
+  ],
+  "volgende_stap": "Neem dezelfde getoetste helper moduleprivaat in SDK-patch op met regressietests. Voer TypeScript en toepasselijke volledige tests uit, bouw normale Linux-binary vanuit bron in eigen uitvoerdirectory en herhaal gerichte functionaliteit/visuele controle en fysieke vergelijking. Behoud gewone herstelopslag en alle bron-/stale-frameguards. Geen nieuwe prototypevariatie vóór deze bronintegratie; Database laatst.",
+  "archief": {
+    "pad": "docs/tests/2026-12-01-writer-native-bronunit.tar.gz",
+    "bytes": 5117810,
+    "sha256": "315342ef268b1191b7b6516320355420d573ef8964167824435787c0bdd61af6",
+    "leden": {
+      "abba-controle.json": {
+        "bytes": 6251,
+        "sha256": "7c4942f36834449c637eca2114789dba8922ff7020fab5ae47ac05b798473dd2"
+      },
+      "abba-controle.log": {
+        "bytes": 538,
+        "sha256": "156d59d8082ab5f267ea9c54c0ce234325fb7705ce2139ba69040766e84eabbd"
+      },
+      "abba-controle.py": {
+        "bytes": 3369,
+        "sha256": "916b6a87161f9b6d8983f87d190350e7829227f1d2e97cabd6db119fe2698d6a"
+      },
+      "afkeuring-noten/native-noten-A/Ontwerpnotitie.docx": {
+        "bytes": 38631,
+        "sha256": "4c32149f0e55fe4d7e96b90950d62df655c567d54d35458a8371d6a06388d4f6"
+      },
+      "afkeuring-noten/native-noten-A/afgekeurd.png": {
+        "bytes": 96983,
+        "sha256": "5887d7e7973a4cc631dbb03b911ce40eced8b1714b8b5b5c41d0497776b34ada"
+      },
+      "afkeuring-noten/native-noten-A/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "afkeuring-noten/native-noten-A/rapport.json": {
+        "bytes": 44045,
+        "sha256": "7db91a801964e6c0f14f01509365cfaece3508e0b913657764064920544eaab8"
+      },
+      "afkeuring-noten/proef-nav-noten.py": {
+        "bytes": 14290,
+        "sha256": "d7666c6542136c84fd791e13d639cdb745faf85d207926771934cff7fb2dc619"
+      },
+      "afkeuring-noten/proef-noten-A.json": {
+        "bytes": 42,
+        "sha256": "e3e3ebd3ffbb0fc7766cfe4a6acd7e2edb1286a70ba27cf549db8861a5e53b4f"
+      },
+      "afkeuring-noten/proef-noten-A.log": {
+        "bytes": 5394,
+        "sha256": "062fb4105bccd1dc984e33f69d5fe45a6fd3755922b5bff7059df5019a645117"
+      },
+      "afkeuring-noten/start-noten-A.py": {
+        "bytes": 919,
+        "sha256": "18c99fa6e3bc32720f18913bdc0b6c086cea11aec806b3b01c8bd378922271e0"
+      },
+      "afkeuring-noten/start-noten-B.py": {
+        "bytes": 866,
+        "sha256": "03f1e6620da4603f8a872bf2e272d79596416095ba570ff2a6c0fa4553066607"
+      },
+      "alle.js": {
+        "bytes": 1207,
+        "sha256": "701de0b84d99bacc58236a2b25bc17041eb183c07d357f40d726d5cab08cb423"
+      },
+      "behoud-na.log": {
+        "bytes": 100,
+        "sha256": "a737b7df0d7df2fd0677dd493745766400db8208520dfdc7791ecdd48e3d061b"
+      },
+      "behoud-voor.json": {
+        "bytes": 214,
+        "sha256": "9aa99042625182342e5b697d90a3ed987b2f429a4e4a9fc7aa8d0db260cfa1f9"
+      },
+      "behoud-voor.log": {
+        "bytes": 100,
+        "sha256": "8309e6e28a2c3756ef3c08d48f4bd856a004e11037457125c69fdb470d5c35fe"
+      },
+      "behoud.json": {
+        "bytes": 214,
+        "sha256": "4bf50263ef025a3edf27591399aba9670eacff09384e943bfe13ee38279942d2"
+      },
+      "behoud.py": {
+        "bytes": 1580,
+        "sha256": "3f1b65b39846bd5d3cfa936df89a358f04402962a089ecbe5487425773f04c32"
+      },
+      "bouw.json": {
+        "bytes": 624,
+        "sha256": "ebeb052c3f4417305e9395ff3f98db1cd3e5843b399c27df13beef201961ec19"
+      },
+      "bouw.log": {
+        "bytes": 27356,
+        "sha256": "56bb541e18eff6d9e7ec29556504d277fe95c0e949574f1f9b8695e2b9f38234"
+      },
+      "bouw.py": {
+        "bytes": 1325,
+        "sha256": "45c803689f82b00869501381cee519d2a67c31051f88669b88455a21af82b691"
+      },
+      "bronovername.json": {
+        "bytes": 1334,
+        "sha256": "797be15aa62395eeb09686999c6f891fb53ea0d8e665900747846e78bced2568"
+      },
+      "bundel.json": {
+        "bytes": 57761,
+        "sha256": "ec1bbfd3826f33c4646f1e5c86ec724213612687ed7410d03bfe9beb44acc317"
+      },
+      "bundel.py": {
+        "bytes": 1145,
+        "sha256": "dee8cb09c666ea18b81885a8b20990985f5b678616dc3a3106416b9cad455f1d"
+      },
+      "inhoudscontrole-prototype.json": {
+        "bytes": 15150,
+        "sha256": "9ee7ff6bab6647b43cae589e5f44dd57a441b6663e75b8352d2edad19b45e187"
+      },
+      "inhoudscontrole-prototype.log": {
+        "bytes": 1020,
+        "sha256": "e259a85b6563065f841b267eead4d498da66ee3c66e819bdb43feded8cecc724"
+      },
+      "inhoudscontrole-prototype.py": {
+        "bytes": 3042,
+        "sha256": "03c97dc514bf467e59b36e076b5a082e7296caaccfb8c7855b64409cd72605cd"
+      },
+      "inhoudscontrole-rijk.json": {
+        "bytes": 15133,
+        "sha256": "e6fd9913d8f386895e6f4fb01839efef4464fdcbab9d108b372ee126a603cf98"
+      },
+      "inhoudscontrole-rijk.log": {
+        "bytes": 1013,
+        "sha256": "7be138fdc4050fcbb509762b604b9a89095269e9f0e6fecd2cf7ebf91af0c7d7"
+      },
+      "inhoudscontrole-rijk.py": {
+        "bytes": 3016,
+        "sha256": "170817bc3b202cc6cae041440a94d63628eaed406a6d3045a8bb93fa1d6f3c63"
+      },
+      "lezer.js": {
+        "bytes": 1818,
+        "sha256": "1dd972adb01d5ca794dbf13eb393b2b6b9219bcae63921c221f9dcb2527cf242"
+      },
+      "map.js": {
+        "bytes": 2006,
+        "sha256": "3eda943f23a344a72d487a191f23e11b3cabeafda729e776aec65541e4af0d1b"
+      },
+      "model-eerste.cjs": {
+        "bytes": 3438,
+        "sha256": "b8bef4d115130723e7c86f473e7d1e4c2020402a1a6bf57f43042bbcf0f2d170"
+      },
+      "model-eerste.json": {
+        "bytes": 184,
+        "sha256": "bd8cbba5654ea8d22b20ba0159f1626c26fe909389ce8d1a59ae946b12498453"
+      },
+      "model-eerste.log": {
+        "bytes": 2046,
+        "sha256": "6a60d5a9c258d0ddf3b3a6644c0e525806e77cc7b360827f00dc6215b965a9f1"
+      },
+      "model.cjs": {
+        "bytes": 3586,
+        "sha256": "eaa8fa7a26147b82c19f88c77b12402eea0a623596f31f9e7a122868e9a9477a"
+      },
+      "model.json": {
+        "bytes": 803,
+        "sha256": "62b09c21d0acc4e3e8491a55f994985d7b602b5669cf35b8dac98a45dfa57e3e"
+      },
+      "model.log": {
+        "bytes": 623,
+        "sha256": "5f1400575bcaa74f1e300b0b2cc629bc745f16471655ac0b141f12506a247c0b"
+      },
+      "native-1-A/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-1-A/bewaard.docx": {
+        "bytes": 55024,
+        "sha256": "259934456f5c02c2c32d08e0799a63b1eb13701820e732bd9e245d4ded0b3501"
+      },
+      "native-1-A/invoer-gereed.png": {
+        "bytes": 225659,
+        "sha256": "dbbcc56731a07eecf1f950a1eafb207f7201cfd85aefb8763f936e341b06299e"
+      },
+      "native-1-A/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-1-A/rapport.json": {
+        "bytes": 7274316,
+        "sha256": "78b20b6bb2a546c308515c455a2058bbdb85cff3c14be707219dcd9c73af74cd"
+      },
+      "native-1-A/selectie-gereed.png": {
+        "bytes": 226017,
+        "sha256": "a9eba6178744b95517a042270ceba0eadc07ce608b8085eda580b6b5b6329696"
+      },
+      "native-2-B/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-2-B/bewaard.docx": {
+        "bytes": 55025,
+        "sha256": "fd766f207837003d83908517f0fb66f2d4cdfcc774148a95acbce790fe7d7780"
+      },
+      "native-2-B/invoer-gereed.png": {
+        "bytes": 225661,
+        "sha256": "b89cc64360b3bbd4398a3114fda3589b0bb2449c0171c56a37f06e6274c7d261"
+      },
+      "native-2-B/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-2-B/rapport.json": {
+        "bytes": 7274454,
+        "sha256": "db7b78d90a9e50093d45801ea785fc8d9e6884e0186b7bf5c03324af83fd699b"
+      },
+      "native-2-B/selectie-gereed.png": {
+        "bytes": 226022,
+        "sha256": "153b2e97dc0f28e36d403b8cf8f9076963211df7022acf76356db9839764b1d9"
+      },
+      "native-3-B/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-3-B/bewaard.docx": {
+        "bytes": 55025,
+        "sha256": "5394a2035224ff99ae5bb4d8da54ca4e4d0b7bb3d047ccaf524cff08cf3680a5"
+      },
+      "native-3-B/invoer-gereed.png": {
+        "bytes": 225706,
+        "sha256": "24d4786656bb1d36bd375b9e3473f26f2280577f3b1b85a0bf5956444140004f"
+      },
+      "native-3-B/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-3-B/rapport.json": {
+        "bytes": 7274482,
+        "sha256": "27dcab93af9f54a95b9cdaff37fc567ee5675b6059adc7a3a7bb4e64a5669e88"
+      },
+      "native-3-B/selectie-gereed.png": {
+        "bytes": 226017,
+        "sha256": "a9eba6178744b95517a042270ceba0eadc07ce608b8085eda580b6b5b6329696"
+      },
+      "native-4-A/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-4-A/bewaard.docx": {
+        "bytes": 55025,
+        "sha256": "cbf20543e969b200a9757bf6f74ae55a31b78dbe27251105e8e78b8cdfaa5470"
+      },
+      "native-4-A/invoer-gereed.png": {
+        "bytes": 225661,
+        "sha256": "b89cc64360b3bbd4398a3114fda3589b0bb2449c0171c56a37f06e6274c7d261"
+      },
+      "native-4-A/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-4-A/rapport.json": {
+        "bytes": 7274455,
+        "sha256": "9845610490d9c6df8830af946c8f66b944d87214e58915a195936d509d9ff69b"
+      },
+      "native-4-A/selectie-gereed.png": {
+        "bytes": 226017,
+        "sha256": "a9eba6178744b95517a042270ceba0eadc07ce608b8085eda580b6b5b6329696"
+      },
+      "native-eentekenrevisie/Ontwerpnotitie.docx": {
+        "bytes": 35676,
+        "sha256": "9c97a96ee956ca8b1100edf7bc4065f8d88dd1d929cebfd01db9d7231e843c45"
+      },
+      "native-eentekenrevisie/grenzen-gereed.png": {
+        "bytes": 100866,
+        "sha256": "1e4b420b8cad946481f7c4caf15cb0820ab11bfcb0755ed128263207bb97cdf7"
+      },
+      "native-eentekenrevisie/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-eentekenrevisie/rapport.json": {
+        "bytes": 180715,
+        "sha256": "a8b68e2fbfd03dee29bfa754adca5a2fca9411daaf714680993bddcdddfc81ec"
+      },
+      "native-grenzen-A/Ontwerpnotitie.docx": {
+        "bytes": 35678,
+        "sha256": "f30d35c89950d94984e629a7a86afb2b2a00d0f3119ed602e76f8e68c2406456"
+      },
+      "native-grenzen-A/grenzen-gereed.png": {
+        "bytes": 101792,
+        "sha256": "3feadb5b97604da60f3c3b4eaec9dc3f12e4d99f0584e152e8cbb7b95ad3a8d3"
+      },
+      "native-grenzen-A/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-grenzen-A/rapport.json": {
+        "bytes": 64455,
+        "sha256": "3138601c341f9c5548c8338f3d5a0b258a2e534a22dbb7ef6ddee8a3630001b5"
+      },
+      "native-grenzen-B/Ontwerpnotitie.docx": {
+        "bytes": 35678,
+        "sha256": "f30d35c89950d94984e629a7a86afb2b2a00d0f3119ed602e76f8e68c2406456"
+      },
+      "native-grenzen-B/grenzen-gereed.png": {
+        "bytes": 101780,
+        "sha256": "a856db9473ca9ee1243389f2bb02647a0a46a011ad5597563e571f2fc4a3c751"
+      },
+      "native-grenzen-B/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-grenzen-B/rapport.json": {
+        "bytes": 69184,
+        "sha256": "a511cae2eac016996286e4a61dd9830273c894572398e3226517b8b15f40f0a8"
+      },
+      "native-nav-rijk/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-nav-rijk/bewaard.docx": {
+        "bytes": 55024,
+        "sha256": "dafdbfc5e5dcba9022025e0271727711894e283cd6afd93333149c29a3cd690e"
+      },
+      "native-nav-rijk/invoer-gereed.png": {
+        "bytes": 225671,
+        "sha256": "7da600fd6fd55a62d232ce784dbb59fdf08332bc05db61d72d5884ae7415ac64"
+      },
+      "native-nav-rijk/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-nav-rijk/rapport.json": {
+        "bytes": 7278115,
+        "sha256": "d4c70e0c5343e7e9632873268cdfe9bc53c3176e0782c3979206ab40aca20bb3"
+      },
+      "native-nav-rijk/selectie-gereed.png": {
+        "bytes": 226017,
+        "sha256": "a9eba6178744b95517a042270ceba0eadc07ce608b8085eda580b6b5b6329696"
+      },
+      "native-noten-A/Ontwerpnotitie.docx": {
+        "bytes": 38631,
+        "sha256": "4c32149f0e55fe4d7e96b90950d62df655c567d54d35458a8371d6a06388d4f6"
+      },
+      "native-noten-A/afgekeurd.png": {
+        "bytes": 96983,
+        "sha256": "5887d7e7973a4cc631dbb03b911ce40eced8b1714b8b5b5c41d0497776b34ada"
+      },
+      "native-noten-A/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-noten-A/rapport.json": {
+        "bytes": 44045,
+        "sha256": "7db91a801964e6c0f14f01509365cfaece3508e0b913657764064920544eaab8"
+      },
+      "native-noten-definitief-A/Ontwerpnotitie.docx": {
+        "bytes": 38631,
+        "sha256": "4c32149f0e55fe4d7e96b90950d62df655c567d54d35458a8371d6a06388d4f6"
+      },
+      "native-noten-definitief-A/importmelding.png": {
+        "bytes": 97273,
+        "sha256": "14ddd855b7b87d04b2345449b341c5f9be685af2367c09fdef7368c52f341d4d"
+      },
+      "native-noten-definitief-A/noten-gereed.png": {
+        "bytes": 89887,
+        "sha256": "6415fd99e1ae906eeb83e3f7467d674b60054c53c1967aec88afde1b1a0755ca"
+      },
+      "native-noten-definitief-A/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-noten-definitief-A/rapport.json": {
+        "bytes": 64707,
+        "sha256": "a30eb10da8d4048e1103da0afa37ef7e6143321e9f0e11e480021694d5bec56d"
+      },
+      "native-noten-definitief-B/Ontwerpnotitie.docx": {
+        "bytes": 38631,
+        "sha256": "4c32149f0e55fe4d7e96b90950d62df655c567d54d35458a8371d6a06388d4f6"
+      },
+      "native-noten-definitief-B/importmelding.png": {
+        "bytes": 97275,
+        "sha256": "2adfb441be417f4a92cba647d7be8dff5f812380f9b33953b2d98c4c330ab5c8"
+      },
+      "native-noten-definitief-B/noten-gereed.png": {
+        "bytes": 89889,
+        "sha256": "64aa287bc12f514e298e177182107a6ddb45fc4d0a2d1bb3c21e9582a5ca11ab"
+      },
+      "native-noten-definitief-B/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-noten-definitief-B/rapport.json": {
+        "bytes": 66321,
+        "sha256": "40103eb1e621c155ec7c0079b367b426e74a509aa282f8e042f2e07b0dbeaf8d"
+      },
+      "native-rijk-definitief/Ontwerpnotitie.docx": {
+        "bytes": 54958,
+        "sha256": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5"
+      },
+      "native-rijk-definitief/bewaard.docx": {
+        "bytes": 55024,
+        "sha256": "5783a0e48dd6d2b1cddb4a1991f5d528ad7f2706e6194c7ec8a1a5bc779a5442"
+      },
+      "native-rijk-definitief/invoer-gereed.png": {
+        "bytes": 225660,
+        "sha256": "8345c9ea3df572f22f46f4ca748077a4471b254226ca21b03bd8adc5479f7577"
+      },
+      "native-rijk-definitief/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-rijk-definitief/rapport.json": {
+        "bytes": 8037947,
+        "sha256": "08fa291f08fc1b6603ddf34af82c0d05436dfb8daf6af64ab7a04e77cab86a92"
+      },
+      "native-rijk-definitief/selectie-gereed.png": {
+        "bytes": 226022,
+        "sha256": "153b2e97dc0f28e36d403b8cf8f9076963211df7022acf76356db9839764b1d9"
+      },
+      "native-unicode/Ontwerpnotitie.docx": {
+        "bytes": 35678,
+        "sha256": "f30d35c89950d94984e629a7a86afb2b2a00d0f3119ed602e76f8e68c2406456"
+      },
+      "native-unicode/grenzen-gereed.png": {
+        "bytes": 101792,
+        "sha256": "9e89a005b572b5f23fea6df0ac57cb6a6ffd055953cf10c65b776bc3ecbd6699"
+      },
+      "native-unicode/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native-unicode/rapport.json": {
+        "bytes": 180783,
+        "sha256": "fb304ad30c881147fdb05e5f48f8a82729da90d4aeeed01a6171287550d1496c"
+      },
+      "nav-controle.json": {
+        "bytes": 29892,
+        "sha256": "c13004448acb486071db777dd363cc8215dcd16168322b4595a0bce0b34e35b1"
+      },
+      "nav-controle.log": {
+        "bytes": 98,
+        "sha256": "2bee32d9bf8a742256547e89ed38453939e45cdff645e0e6423357278b83ab30"
+      },
+      "nav-controle.py": {
+        "bytes": 3461,
+        "sha256": "3db2d5bcf32c681147d9fb1cfbee3b6981bc361831e164a1114bfefdde7d8fe1"
+      },
+      "noten-afkeuring.json": {
+        "bytes": 354,
+        "sha256": "6a48cd6c34c3cc9fa3e15a8278c1386299ef258d7eb7a86f3aca29ff85daa40e"
+      },
+      "pariteit.json": {
+        "bytes": 772,
+        "sha256": "208f2d9c0ff0734355d6e9d1692c2224aa57818de5cad1daf2721c62ab6f916c"
+      },
+      "proef-1-A.json": {
+        "bytes": 41,
+        "sha256": "9bc387ca441512fd0919de2d8da68b734b6a86e52cf65f77db220d462a6afb2a"
+      },
+      "proef-1-A.log": {
+        "bytes": 3705,
+        "sha256": "bff44cff77bbb499fa5fa271121e823a8a22c3bfbec521f5838723e883c01d8a"
+      },
+      "proef-2-B.json": {
+        "bytes": 42,
+        "sha256": "28d6eba6fc0707f5d8c068126a68c5a5cd6fb4cec8f8494bff77d0c4b65e56c3"
+      },
+      "proef-2-B.log": {
+        "bytes": 3705,
+        "sha256": "bdd9f9ea2754905249063b08795ebdf46b978362a8539a0ebbee0944198efe95"
+      },
+      "proef-3-B.json": {
+        "bytes": 42,
+        "sha256": "27bf19eea5f3553260b388eb79dfa29ef27fdc36c062c3ba857ce764048286bb"
+      },
+      "proef-3-B.log": {
+        "bytes": 3705,
+        "sha256": "5a6505ee377d2f4c4423ce0c41f1aa2bea6b911a191784aa8fb205696b7e7947"
+      },
+      "proef-4-A.json": {
+        "bytes": 41,
+        "sha256": "f4749f7598481458cf692d70a9745563446c209b25ec0e659c93d77dc2e65140"
+      },
+      "proef-4-A.log": {
+        "bytes": 3705,
+        "sha256": "3ada37191aa36fcfa172e7e951de1d86dfd0f99324866e7177c66e01fd360ea4"
+      },
+      "proef-abba.py": {
+        "bytes": 18222,
+        "sha256": "7e0283c44ae4f6b718fc686a5f8870b3a6a66570203f01d12916550ca34de10d"
+      },
+      "proef-eentekenrevisie.json": {
+        "bytes": 41,
+        "sha256": "d9647aebc4e2ecf23e79cc5cbe76dcfe1ed12306fb5614ef2d456db6623424de"
+      },
+      "proef-eentekenrevisie.log": {
+        "bytes": 3705,
+        "sha256": "0fea51e7ae2ce2b6ef2009e1a8dfdadbf8748b3d4b815c5549f3020a964a585d"
+      },
+      "proef-eentekenrevisie.py": {
+        "bytes": 16624,
+        "sha256": "aa4dc87f3c4f80308df16b24da530136c0d65f39f245d139490fd98e841786f2"
+      },
+      "proef-grenzen-A.json": {
+        "bytes": 42,
+        "sha256": "bf79b099cf621d6fee6b7c6ce3b4e9d8a291318224730edbfe1dfa476c951e85"
+      },
+      "proef-grenzen-A.log": {
+        "bytes": 3705,
+        "sha256": "45f73af9a0b6707f7b53b3f3731a3dd996980423ab4b356c887225358e0b8948"
+      },
+      "proef-grenzen-B.json": {
+        "bytes": 41,
+        "sha256": "44c7ce33bba16062ad2254838144968823e5da25547a3b6d682802e703cdaa22"
+      },
+      "proef-grenzen-B.log": {
+        "bytes": 3705,
+        "sha256": "2e8b3143e2179554d90e340765cd7440d3a235968705489465a0150bfcd9bf38"
+      },
+      "proef-nav-grenzen.py": {
+        "bytes": 15911,
+        "sha256": "0f51e4323f287d22ffdf0d867e3d1ebb47ee0554931ecd63e8858f56c967b716"
+      },
+      "proef-nav-noten-definitief.py": {
+        "bytes": 15078,
+        "sha256": "e99781c74699238d0a22c586b7ea3e7a5262700190f6095f785181fc7a2a97e0"
+      },
+      "proef-nav-noten.py": {
+        "bytes": 14290,
+        "sha256": "d7666c6542136c84fd791e13d639cdb745faf85d207926771934cff7fb2dc619"
+      },
+      "proef-nav-rijk.json": {
+        "bytes": 41,
+        "sha256": "e43c72566c9b5d0127cdbe980eef0282c25123376a1fa3cf9758a2e8225328b7"
+      },
+      "proef-nav-rijk.log": {
+        "bytes": 3705,
+        "sha256": "4a2cb5d095791b6d87c30b6b90a46e084b4b6c65311a537e17039d2c213a38e4"
+      },
+      "proef-nav-rijk.py": {
+        "bytes": 18537,
+        "sha256": "28ab26ba797c3a2b83f960a24b435af611a92bf7db799ce27009c8ff732494e8"
+      },
+      "proef-noten-A.json": {
+        "bytes": 42,
+        "sha256": "e3e3ebd3ffbb0fc7766cfe4a6acd7e2edb1286a70ba27cf549db8861a5e53b4f"
+      },
+      "proef-noten-A.log": {
+        "bytes": 5394,
+        "sha256": "062fb4105bccd1dc984e33f69d5fe45a6fd3755922b5bff7059df5019a645117"
+      },
+      "proef-noten-definitief-A.json": {
+        "bytes": 42,
+        "sha256": "7011cf8d5a62ba49b50130c7327a4dd487576a24eb6f0a6c3c9cd5513f624b61"
+      },
+      "proef-noten-definitief-A.log": {
+        "bytes": 3705,
+        "sha256": "4bdb0600f5fba55a2b25202dcef8923cffd7d26498f2c50159b9e76e74e29ea5"
+      },
+      "proef-noten-definitief-B.json": {
+        "bytes": 41,
+        "sha256": "50babbb3031f0eba492ffb7bd3465d8d81fafb4b15cd940c6e012f2ec55ac96a"
+      },
+      "proef-noten-definitief-B.log": {
+        "bytes": 3705,
+        "sha256": "c5673c06e0e2a509f190049ce27c2d1bdf469f8b42962f6f07f4b669d2d4836b"
+      },
+      "proef-rijk-definitief.json": {
+        "bytes": 41,
+        "sha256": "bd0cbe9a8648880c42e01759428b4334f749d8cedafb35077eef178a8b2d8c84"
+      },
+      "proef-rijk-definitief.log": {
+        "bytes": 3705,
+        "sha256": "e86b7866c6cf4979d780074247843e289d7567ed69b609417fa71d9e26d2369a"
+      },
+      "proef-unicode.json": {
+        "bytes": 40,
+        "sha256": "c0a9a45665d6ed62b53887c2d8386e77772866ccfa76e0603d8579c4f03f7ed8"
+      },
+      "proef-unicode.log": {
+        "bytes": 3705,
+        "sha256": "4ad79ee43d7e4963ae3da92f42abfd4679169653c11ce237d5c67640effa4ebb"
+      },
+      "proef-unicode.py": {
+        "bytes": 16609,
+        "sha256": "728c909994ccef8a16324c242e5720c617537a1f6c9e60aad79df4a6800db0cb"
+      },
+      "proef.py": {
+        "bytes": 19135,
+        "sha256": "964a3bd097a6f9fcd77a85479deb80a08d5d12bb8298674763af5553f683c833"
+      },
+      "referenties-nacontrole.json": {
+        "bytes": 23653,
+        "sha256": "4b933163dcd032b8ffbd6b3c22d7d602cb636db20c21f96a0840a95750044f63"
+      },
+      "start-1-A.py": {
+        "bytes": 902,
+        "sha256": "05e90d991ce67144a34a670aa2abe768fb36aa61f08802b86bcbac4cf64fa642"
+      },
+      "start-2-B.py": {
+        "bytes": 849,
+        "sha256": "46fff89f8f06d2d7322999d09d5dc7826e4b65983b8da7a29b11916832046698"
+      },
+      "start-3-B.py": {
+        "bytes": 849,
+        "sha256": "c6d3924dc7faa5d9634b2f104aa6cb84966ef9c359edc1b2bb6c9e4536089699"
+      },
+      "start-4-A.py": {
+        "bytes": 902,
+        "sha256": "8a008a0d3ebee0e9d845fc1402fc69aa4a6584505c5acb7c8e40692a749272da"
+      },
+      "start-eentekenrevisie.py": {
+        "bytes": 949,
+        "sha256": "16c024092626a399d17b4ac24ec38b03faab60b2d0c6dddffd46ed7871d19eb8"
+      },
+      "start-grenzen-A.py": {
+        "bytes": 927,
+        "sha256": "8ceebcea716f6db12d491c6252012557c9a6f515f9c6feddad46951a4b8b936c"
+      },
+      "start-grenzen-B.py": {
+        "bytes": 874,
+        "sha256": "37bddd35605af4510e9a0ece1cf4d3ad52b94737c214380ea357e73d93698df5"
+      },
+      "start-nav-rijk.py": {
+        "bytes": 868,
+        "sha256": "c7819a8e4bbbd7100828502b7c0d1b98f3b93d4e16e280e13b61a1fcb235e90d"
+      },
+      "start-noten-A.py": {
+        "bytes": 919,
+        "sha256": "18c99fa6e3bc32720f18913bdc0b6c086cea11aec806b3b01c8bd378922271e0"
+      },
+      "start-noten-B.py": {
+        "bytes": 866,
+        "sha256": "03f1e6620da4603f8a872bf2e272d79596416095ba570ff2a6c0fa4553066607"
+      },
+      "start-noten-definitief-A.py": {
+        "bytes": 963,
+        "sha256": "f151c07f643fa034f61eaa5435c0aecc7d8a410589beaf28f61d35089caec64c"
+      },
+      "start-noten-definitief-B.py": {
+        "bytes": 910,
+        "sha256": "ab86fa922ae87a8e0e623648c52eb7463bd758015eeb1903046ee314d5bfc3c5"
+      },
+      "start-rijk-definitief.py": {
+        "bytes": 933,
+        "sha256": "d60df8c606336cbf9fce8cbc1635945e63e7f779c71a54f00eb7d24aac525776"
+      },
+      "start-unicode.py": {
+        "bytes": 917,
+        "sha256": "5e0b5531671f6da823c01aa72c16881eb987ffb78ba3dcaeba79136a92ff1264"
+      },
+      "trace.js": {
+        "bytes": 1030,
+        "sha256": "2d6c4865a5a46d7b883e660c758021cf5985564bea33dc0ccddf99a161c74795"
+      },
+      "verpak.py": {
+        "bytes": 5894,
+        "sha256": "77168a2a8b62af7e65225b5b55de5b854e17099344973c1c35326126c125bd01"
+      },
+      "visueel.json": {
+        "bytes": 1206,
+        "sha256": "6619c6604df43d91ab534f2ca1becd2a941462d6f208effb2219be03e1601dbd"
+      }
+    },
+    "gecontroleerd": true,
+    "uitgesloten": [
+      "dist",
+      "target",
+      "ELF",
+      "__pycache__"
+    ],
+    "grens": "Alle nieuwe private scripts/modellen/buildlog/manifest/native artifacts/rapporten/105referentiehashes en afkeuringen opgenomen. Eigen binaries/targets/dist afzonderlijk lokaal behouden."
+  }
+}
