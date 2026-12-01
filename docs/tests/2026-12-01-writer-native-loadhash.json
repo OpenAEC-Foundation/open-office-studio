@@ -1,0 +1,1782 @@
+{
+  "datum": "2026-12-01",
+  "integratie_head": "363f13e0f3a09eb4e980b30d42dfcc3df1be9537",
+  "status": "Openbare loadDocumentBuffer tijdens werkelijk vastgehouden SHA-uitkomst: bestaande guard weigert oude snapshot, geladen bron/selectie/representatie en documentinhoud behouden. Geen productwijziging, nieuwe build of snelheidsclaim.",
+  "hergebruik": {
+    "programma": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/native-postpalet/open-office-studio-geldigheid-probe",
+    "sha256": "324b8427b679ea9f06c9d0213d5e6bf0bf4c1a7d165bab12643e57902c5e6a5c",
+    "nieuwe_build": false,
+    "nieuwe_binary": false,
+    "script_sha256": "86f677a6ed7b1a2b7adc5caa6b34ea5fb30de9fc022de3631c43a2081564d74f",
+    "model_script_sha256": "2e02b72af471f871045e69e03b819bc25823edf990128fe70c3b172f7c479a47",
+    "tijdelijke_injectie": "Na sluiten van eerste eigen editor, vóór werkelijk heropenen van dezelfde synthetische bron; eigen Xvfb/XDG/dbus-profiel. Productcode en geïnstalleerde app ongewijzigd.",
+    "uitbreiding": "Ongewijzigde private getuige; extra native proef via bestaande openbare loadDocumentBuffer, geen rechtstreekse low-level reset en geen nieuwe productcode."
+  },
+  "native_proef": {
+    "code": 0,
+    "duur_s": 258.435454870807
+  },
+  "model": {
+    "geslaagd": true,
+    "gevallen": 41,
+    "checks": [
+      "rasterhook bewaart argumenten en oorspronkelijk resultaat",
+      "echte providerpayload eenmaal gebruikt en cachehit zonder extra enginecall",
+      "vooraf bestaande cacheentry blijft onbekend zonder extra providercall",
+      "providerfout behoudt exception en later herstel werkt",
+      "vervangen provider maakt ook cachehits niet actueel bewezen",
+      "LRU-herbouw toont afzonderlijke payloadvariant",
+      "browsertekst op eigen buffer blijft expliciet fallback",
+      "fontloading en completion krijgen afzonderlijke generaties",
+      "te grote payload blijft onbekend en begrensd",
+      "stop herstelt eigen wrappers en is idempotent",
+      "niet-lege contouren gebruiken echte actieve padbouwer en hetzelfde Path2D-object",
+      "werkelijke fill op eigen buffer koppelt pad aan cache, pagina en oorspronkelijke framelease",
+      "padmutatie blijft onbekend, ook na een nieuwe cachehit",
+      "pad uit andere cache wordt niet als bufferfont toegelaten",
+      "hergebruikte bufferreceipt krijgt geen nieuwe frameautoriteit",
+      "eigenaarwisseling tussen frame en presentatie maakt bufferbinding onbekend",
+      "gewijzigde provideridentiteit maakt ook eerder bekend getekend pad onbekend",
+      "volle hashqueue laat bij hergebruik geen vorige buffermapping staan",
+      "stop herstelt ook een nog actieve providerproef",
+      "tijdens providerwissel ongeobserveerde cachemiss wordt na herstel niet alsnog bewezen",
+      "daadwerkelijke pixelread koppelt exact teruggegeven bytes aan gepresenteerde buffer",
+      "gelijke pagina- en framehash hergebruikt geen oudere bufferreceipt",
+      "niet gemeten nieuwe buffer geeft bij read geen terugval op oude canvasmapping",
+      "canvasbufferwissel tijdens opname maakt readreceipt instabiel",
+      "oorspronkelijke opnamefout blijft fout met ongecertificeerde readtrace",
+      "gelijktijdige private opnamen worden niet aan dezelfde readpoging gekoppeld",
+      "gelijke breedtetoekenning verwijdert readbackmapping ondanks gelijke eindmaat",
+      "resize A B A doet eerdere fontbufferreceipt niet herleven",
+      "tekenmutatie behoudt oorspronkelijk resultaat en maakt readback onbekend",
+      "nieuwe werkelijke bufferpresentatie herstelt uitsluitend verse mapping",
+      "registratievrijgave maakt oude canvasread onbekend",
+      "hostclear maakt readbackmapping onbekend",
+      "attribuut ABA wordt vóór eindgelijke read onbekend",
+      "directe mutatieprobe levert uitsluitend ongecertificeerd readbewijs",
+      "eigenaarwisseling zonder canvasmutatie maakt readreceipt instabiel",
+      "loadtokenwissel met gelijke lease en pixels blijft afgewezen",
+      "beëindigde eigenaarbeschrijving wordt niet alsnog als geldig gelezen",
+      "echte hashuitkomst wordt vastgehouden en ongewijzigd vrijgegeven",
+      "eigenaar eindigt tijdens vastgehouden hash zonder tokenhergebruik",
+      "stop geeft actieve hash vrij en herstelt digest met onbekend resultaatbewijs",
+      "blijvende workerobservatie bewaart echte aanvraag, transferlijst en resultaat"
+    ],
+    "actieve_glyphclass_sha256": "ab9263596888eda4979797e847121448ac1f7ff6ce73ce297c5ab1057e806f42",
+    "grens": "Echte actieve GlyphCache-class met geïnjecteerde outline-/Path2D-/DOM-dubbels; geen volledige fontpixel- of browsercertificering."
+  },
+  "loadcontrole": {
+    "geslaagd": true,
+    "hash_invoer_bytes": 7108,
+    "identiteiten": {
+      "apiGelijk": false,
+      "editorGelijk": false,
+      "sessieGelijk": false
+    },
+    "oude_owner": {
+      "lease": 255,
+      "scope": 245,
+      "hostSource": 251,
+      "engine": 251,
+      "client": 248,
+      "worker": 249,
+      "bootstrapWorker": 6,
+      "slot": 252,
+      "load": 1,
+      "generation": 0,
+      "sourceToken": 254,
+      "loadToken": 247,
+      "ended": null
+    },
+    "nieuwe_owner": {
+      "lease": 295,
+      "scope": 245,
+      "hostSource": 288,
+      "engine": 288,
+      "client": 285,
+      "worker": 286,
+      "bootstrapWorker": 8,
+      "slot": 289,
+      "load": 2,
+      "generation": 0,
+      "sourceToken": 294,
+      "loadToken": 279,
+      "ended": null
+    },
+    "oude_opname": {
+      "ok": false,
+      "error": "Error: opname tijdens hash verouderd"
+    },
+    "opname_read": {
+      "id": 7,
+      "success": false,
+      "overflow": false,
+      "error": "Error: opname tijdens hash verouderd",
+      "kind": "snapshot",
+      "reads": [
+        {
+          "page": 0,
+          "buffer": 231,
+          "cache": 4,
+          "sourceSha": "6a83c60f90352bc80104e6a6c695f83a668ac7700256f2dfd0fa4a7aefaca0eb",
+          "rasterSha": "f47ec73c7bbc4867cb5fe25804e3c3e44df31949c784014039381f75c71ab68f",
+          "frame": {
+            "epoch": "6",
+            "lease": 255,
+            "owner": {
+              "lease": 255,
+              "scope": 245,
+              "hostSource": 251,
+              "engine": 251,
+              "client": 248,
+              "worker": 249,
+              "bootstrapWorker": 6,
+              "slot": 252,
+              "load": 1,
+              "generation": 0,
+              "sourceToken": 254,
+              "loadToken": 247,
+              "ended": null
+            }
+          },
+          "knownPaths": 13,
+          "unknownPaths": 0,
+          "text": 0,
+          "paths": {
+            "4:0:18:1": 1,
+            "4:0:39:2": 1,
+            "4:0:35:3": 2,
+            "4:0:51:4": 1,
+            "4:0:53:5": 1,
+            "4:0:44:7": 2,
+            "4:0:31:8": 2,
+            "4:0:45:9": 1,
+            "4:0:46:10": 1,
+            "4:0:43:11": 1
+          },
+          "represented": false,
+          "x": 0,
+          "y": 0,
+          "width": 1588,
+          "height": 1493,
+          "bytes": 9483536,
+          "ownerStable": false,
+          "bindingStable": false,
+          "stable": false,
+          "pixelSha": "a50ba7383a7c39cfcdb5463bda39130552ad10389541b82c5643d78c3308da6c",
+          "certified": false
+        }
+      ]
+    },
+    "nieuwe_bron_vector_versie_tekst_selectie_representatie_exact": true,
+    "docx_verschillende_onderdelen": [
+      "docProps/core.xml"
+    ],
+    "core_modified": [
+      "2026-12-01T09:49:16.712Z",
+      "2026-12-01T09:49:22.000Z"
+    ],
+    "overige_docx_onderdelen_byte_exact": true,
+    "schermbeelden_rgba_exact": true,
+    "grens": "Openbare loadDocumentBuffer in eigen sessie, geen directe low-level loadState/reset, geen volledige cancel/GC/levensduur- of platformdekking. Identiteiten afzonderlijk gemeten; geen gelijkheid verondersteld."
+  },
+  "visueel": {
+    "bekeken": "load-nieuw-na-vrijgave.png: leesbare Nieuw na laden, drie woorden/veertien tekens, pagina1van1; geen oude tekst zichtbaar.",
+    "grens": "Eigen eenpagina-sessie bij DPR2/100%; oorspronkelijke rijke proef DPR2/120%. Geen volledige visuele acceptatie, IME of fysieke muisacceptatie."
+  },
+  "behoud": {
+    "desktopreferenties_exact": 103,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 103
+  },
+  "controles": {
+    "analyse": {
+      "geslaagd": true,
+      "programma_sha256": "324b8427b679ea9f06c9d0213d5e6bf0bf4c1a7d165bab12643e57902c5e6a5c",
+      "snapshot": {
+        "bytes": 11832360,
+        "source": {
+          "stateSha": "1437a74383613ccd2e449ef5c6aa183dea30c737a811254ce88e013221e4dcd7",
+          "vectorSha": "fdfd3074c8c735f148f5f8a96ca81ed968faf59c82fdb3e72c10a6eeddbf52ca",
+          "version": "d53adce6cb31640a-77"
+        },
+        "viewFrameEpoch": "38",
+        "lease": 31,
+        "certified": false,
+        "pages": [
+          {
+            "canvas": 313,
+            "page": 63,
+            "paintFrameEpoch": "38",
+            "producerReplyId": 166,
+            "x": 0,
+            "y": 1786,
+            "width": 1959,
+            "height": 749,
+            "pageSha": "2d7ccbcda45c3e8425928e94af3ec2e2c83ec44db45e9fea4e6689abb86c5754",
+            "rasterSha": "9572592c5ef95ec03301d1e01d8ace8b43aa2464cf98442440e742a44411c357",
+            "rasterContext": {
+              "glyphCache": 94,
+              "glyphCacheSize": 89,
+              "imageResolver": 95,
+              "fontMapping": [],
+              "fontStatus": "loaded",
+              "fontSet": 96,
+              "paletteAdapter": 14,
+              "contextCertified": false,
+              "palette": "dark",
+              "dpr": 2,
+              "zoom": 1.2,
+              "css": {
+                "background": "rgb(31, 31, 31)",
+                "color": "rgb(54, 54, 62)",
+                "filter": "none",
+                "opacity": "1",
+                "transform": "none",
+                "mixBlendMode": "normal",
+                "contextCertified": false
+              }
+            },
+            "pixelSha": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13"
+          },
+          {
+            "canvas": 314,
+            "page": 64,
+            "paintFrameEpoch": "38",
+            "producerReplyId": 166,
+            "x": 0,
+            "y": 0,
+            "width": 1959,
+            "height": 761,
+            "pageSha": "2ec4f5d402392b15186be8de6a7f3f088a2786e651b15798a107b4f1f0e5ff26",
+            "rasterSha": "529c1ca2e7195ddc36ca183e28816d12449a0e1291dd5864002f72c687f38be9",
+            "rasterContext": {
+              "glyphCache": 94,
+              "glyphCacheSize": 89,
+              "imageResolver": 95,
+              "fontMapping": [],
+              "fontStatus": "loaded",
+              "fontSet": 96,
+              "paletteAdapter": 14,
+              "contextCertified": false,
+              "palette": "dark",
+              "dpr": 2,
+              "zoom": 1.2,
+              "css": {
+                "background": "rgb(31, 31, 31)",
+                "color": "rgb(54, 54, 62)",
+                "filter": "none",
+                "opacity": "1",
+                "transform": "none",
+                "mixBlendMode": "normal",
+                "contextCertified": false
+              }
+            },
+            "pixelSha": "99c44862a5f4177e01e381986da6bf0151cc50696197721dc11eb1db7d517e82"
+          }
+        ]
+      },
+      "producer_reply_ids": [
+        166,
+        166
+      ],
+      "view_frame_epoch": "38",
+      "paint_frame_epochs": [
+        "38",
+        "38"
+      ],
+      "oude_pixelbytes_ongewijzigd": [
+        {
+          "page": 63,
+          "pixelSha": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13",
+          "unchanged": true,
+          "currentPaintSame": false
+        },
+        {
+          "page": 64,
+          "pixelSha": "99c44862a5f4177e01e381986da6bf0151cc50696197721dc11eb1db7d517e82",
+          "unchanged": true,
+          "currentPaintSame": false
+        }
+      ],
+      "actuele_pixels_na_delete": [
+        {
+          "page": 63,
+          "beschikbaar": true,
+          "pixelSha": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13"
+        },
+        {
+          "page": 64,
+          "beschikbaar": true,
+          "pixelSha": "b77a1165d63a16396690bb4a7e2e5ae46d80ae51d426857becd3aa66ffcadb6a"
+        }
+      ],
+      "gewijzigde_actuele_paginas": [
+        64
+      ],
+      "png_roundtrip_rgba_exact": [
+        {
+          "bestand": "pixels-pagina-63.png",
+          "bytes": 122942,
+          "sha256": "4a8b8a3ed8454ec011c3bf160a78887ffb90889863bc03833d4ce7bb97a6e68f",
+          "rgba_sha256": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13",
+          "grootte": [
+            1959,
+            749
+          ]
+        },
+        {
+          "bestand": "pixels-pagina-64.png",
+          "bytes": 347980,
+          "sha256": "801c822773559b50e26d766d70f253125e7609142de810ff7dcfa8e2455b5e0d",
+          "rgba_sha256": "99c44862a5f4177e01e381986da6bf0151cc50696197721dc11eb1db7d517e82",
+          "grootte": [
+            1959,
+            761
+          ]
+        }
+      ],
+      "pixelrecords": 1681,
+      "soorten": {
+        "frame": 42,
+        "component-register": 541,
+        "clear": 22,
+        "page": 243,
+        "complete": 82,
+        "invalidate": 747,
+        "capture": 2,
+        "worker-complete-skipped": 1,
+        "capture-reject": 1
+      },
+      "drops": 0,
+      "wrappers_exact_hersteld": true,
+      "styles_settings_exact": {
+        "word/styles.xml": true,
+        "word/settings.xml": true
+      },
+      "tabellen_exact": 128,
+      "meting": {
+        "tekens": 1110,
+        "interval_ms": 2,
+        "laatste_keyup_ms": 78314,
+        "begin_tot_bron_ms": 15854,
+        "laatste_keyup_tot_bron_ms": 361,
+        "laatste_keyup_tot_frame_ms": 2636,
+        "begin_tot_frame_ms": 18129,
+        "paginas": 65,
+        "laatste_frame_tekst": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+        "wall_begin_tot_frame_ms": 18152,
+        "wall_verzonden_tot_frame_ms": 16244,
+        "grens": "Keyup is ontvangst in WebKit; wachttijd vóór ontvangst zit wel in totale wall-tijd. Renderlijst plus twee rAFs is geen fysieke schermpaint."
+      },
+      "fouten": {
+        "gui": [],
+        "engine": [],
+        "console": []
+      },
+      "grens": "Historische paginarasterkopie na volledige echte zoomherpaint bij native DPR2/120% met echte componentregistratie zonder MutationObserver, vóór delete. Geen apppublicatie, tussenfeedback, actuele selectie-/queryautoriteit of volledige pixel-/font/image/paletcertificering."
+    },
+    "paletcontrole": {
+      "geslaagd": true,
+      "echte_lintknoppen": true,
+      "bron_vector_ongewijzigd": true,
+      "werkelijke_postpalet_primitives_exact": true,
+      "oude_donkerpixelbytes_ongewijzigd_na_licht": true,
+      "licht_workerpaint_veilig_afgewezen": true,
+      "paginas": [
+        {
+          "modus": "donker",
+          "pagina": 63,
+          "bronSha": "2d7ccbcda45c3e8425928e94af3ec2e2c83ec44db45e9fea4e6689abb86c5754",
+          "rasterSha": "9572592c5ef95ec03301d1e01d8ace8b43aa2464cf98442440e742a44411c357",
+          "pixelSha": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13",
+          "context": {
+            "glyphCache": 94,
+            "glyphCacheSize": 89,
+            "imageResolver": 95,
+            "fontMapping": [],
+            "fontStatus": "loaded",
+            "fontSet": 96,
+            "paletteAdapter": 14,
+            "contextCertified": false,
+            "palette": "dark",
+            "dpr": 2,
+            "zoom": 1.2,
+            "css": {
+              "background": "rgb(31, 31, 31)",
+              "color": "rgb(54, 54, 62)",
+              "filter": "none",
+              "opacity": "1",
+              "transform": "none",
+              "mixBlendMode": "normal",
+              "contextCertified": false
+            }
+          }
+        },
+        {
+          "modus": "donker",
+          "pagina": 64,
+          "bronSha": "2ec4f5d402392b15186be8de6a7f3f088a2786e651b15798a107b4f1f0e5ff26",
+          "rasterSha": "529c1ca2e7195ddc36ca183e28816d12449a0e1291dd5864002f72c687f38be9",
+          "pixelSha": "99c44862a5f4177e01e381986da6bf0151cc50696197721dc11eb1db7d517e82",
+          "context": {
+            "glyphCache": 94,
+            "glyphCacheSize": 89,
+            "imageResolver": 95,
+            "fontMapping": [],
+            "fontStatus": "loaded",
+            "fontSet": 96,
+            "paletteAdapter": 14,
+            "contextCertified": false,
+            "palette": "dark",
+            "dpr": 2,
+            "zoom": 1.2,
+            "css": {
+              "background": "rgb(31, 31, 31)",
+              "color": "rgb(54, 54, 62)",
+              "filter": "none",
+              "opacity": "1",
+              "transform": "none",
+              "mixBlendMode": "normal",
+              "contextCertified": false
+            }
+          }
+        },
+        {
+          "modus": "donker-hersteld",
+          "pagina": 63,
+          "bronSha": "2d7ccbcda45c3e8425928e94af3ec2e2c83ec44db45e9fea4e6689abb86c5754",
+          "rasterSha": "9572592c5ef95ec03301d1e01d8ace8b43aa2464cf98442440e742a44411c357",
+          "pixelSha": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13",
+          "context": {
+            "glyphCache": 94,
+            "glyphCacheSize": 89,
+            "imageResolver": 95,
+            "fontMapping": [],
+            "fontStatus": "loaded",
+            "fontSet": 96,
+            "paletteAdapter": 14,
+            "contextCertified": false,
+            "palette": "dark",
+            "dpr": 2,
+            "zoom": 1.2,
+            "css": {
+              "background": "rgb(31, 31, 31)",
+              "color": "rgb(54, 54, 62)",
+              "filter": "none",
+              "opacity": "1",
+              "transform": "none",
+              "mixBlendMode": "normal",
+              "contextCertified": false
+            }
+          }
+        },
+        {
+          "modus": "donker-hersteld",
+          "pagina": 64,
+          "bronSha": "2ec4f5d402392b15186be8de6a7f3f088a2786e651b15798a107b4f1f0e5ff26",
+          "rasterSha": "529c1ca2e7195ddc36ca183e28816d12449a0e1291dd5864002f72c687f38be9",
+          "pixelSha": "99c44862a5f4177e01e381986da6bf0151cc50696197721dc11eb1db7d517e82",
+          "context": {
+            "glyphCache": 94,
+            "glyphCacheSize": 89,
+            "imageResolver": 95,
+            "fontMapping": [],
+            "fontStatus": "loaded",
+            "fontSet": 96,
+            "paletteAdapter": 14,
+            "contextCertified": false,
+            "palette": "dark",
+            "dpr": 2,
+            "zoom": 1.2,
+            "css": {
+              "background": "rgb(31, 31, 31)",
+              "color": "rgb(54, 54, 62)",
+              "filter": "none",
+              "opacity": "1",
+              "transform": "none",
+              "mixBlendMode": "normal",
+              "contextCertified": false
+            }
+          }
+        }
+      ],
+      "grens": "Bron-/rasterprimitives en bytebewijs afzonderlijk. Geen volledige font/image/CSS/overlay-/publicatiecertificering."
+    },
+    "fontcontrole": {
+      "geslaagd": true,
+      "definitieve_elf_sha256": "324b8427b679ea9f06c9d0213d5e6bf0bf4c1a7d165bab12643e57902c5e6a5c",
+      "wrapperstop_exact": true,
+      "fases": [
+        {
+          "fase": "bij_pixel",
+          "payloads": 89,
+          "bytes": 118255,
+          "contourcommandoos": 2623,
+          "caches": [
+            {
+              "id": 1,
+              "gets": 117204,
+              "providerCalls": 89,
+              "known": 117204,
+              "unknown": 0,
+              "errors": 0,
+              "providerChanged": 0,
+              "paren": 89,
+              "varianten": 0
+            }
+          ],
+          "fallbacks": {
+            "fillText": 0,
+            "strokeText": 0
+          },
+          "fontEpoch": 14,
+          "fontStatus": "loaded",
+          "fontEvents": [
+            {
+              "kind": "loading",
+              "epoch": 1,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 2,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 3,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 4,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 5,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 6,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 7,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 8,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 9,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 10,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 11,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 12,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 13,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 14,
+              "status": "loaded",
+              "isTrusted": true
+            }
+          ],
+          "drops": 0
+        },
+        {
+          "fase": "einde",
+          "payloads": 135,
+          "bytes": 165379,
+          "contourcommandoos": 3776,
+          "caches": [
+            {
+              "id": 1,
+              "gets": 240001,
+              "providerCalls": 90,
+              "known": 192117,
+              "unknown": 47884,
+              "errors": 0,
+              "providerChanged": 47884,
+              "paren": 90,
+              "varianten": 0
+            },
+            {
+              "id": 2,
+              "gets": 14,
+              "providerCalls": 12,
+              "known": 14,
+              "unknown": 0,
+              "errors": 0,
+              "providerChanged": 0,
+              "paren": 12,
+              "varianten": 0
+            },
+            {
+              "id": 3,
+              "gets": 15,
+              "providerCalls": 11,
+              "known": 15,
+              "unknown": 0,
+              "errors": 0,
+              "providerChanged": 0,
+              "paren": 11,
+              "varianten": 0
+            },
+            {
+              "id": 4,
+              "gets": 15,
+              "providerCalls": 11,
+              "known": 15,
+              "unknown": 0,
+              "errors": 0,
+              "providerChanged": 0,
+              "paren": 11,
+              "varianten": 0
+            },
+            {
+              "id": 5,
+              "gets": 15,
+              "providerCalls": 15,
+              "known": 1,
+              "unknown": 0,
+              "errors": 14,
+              "providerChanged": 0,
+              "paren": 1,
+              "varianten": 0
+            },
+            {
+              "id": 6,
+              "gets": 14,
+              "providerCalls": 10,
+              "known": 14,
+              "unknown": 0,
+              "errors": 0,
+              "providerChanged": 0,
+              "paren": 10,
+              "varianten": 0
+            }
+          ],
+          "fallbacks": {
+            "fillText": 17,
+            "strokeText": 0
+          },
+          "fontEpoch": 33,
+          "fontStatus": "loaded",
+          "fontEvents": [
+            {
+              "kind": "loading",
+              "epoch": 1,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 2,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 3,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 4,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 5,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 6,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 7,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 8,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 9,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 10,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 11,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 12,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 13,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 14,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 15,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 16,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 17,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 18,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 19,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 20,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 21,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 22,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 23,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 24,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 25,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 26,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 27,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 28,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 29,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 30,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 31,
+              "status": "loaded",
+              "isTrusted": true
+            },
+            {
+              "kind": "loading",
+              "epoch": 32,
+              "status": "loaded",
+              "isTrusted": true
+            }
+          ],
+          "drops": 1
+        }
+      ],
+      "rasterprimitieven": {
+        "rect": 14,
+        "glyphRun": 2614
+      },
+      "glyphs_in_twee_postpaletpaginas": 2614,
+      "unieke_benodigde_paren": 69,
+      "ontbrekende_geobserveerde_paren": [],
+      "grens": "Contourpayloads uit werkelijke providercalls/get-resultaten; geen extra providerquery. Cache-/fontbytes zijn historisch getuigd, geen actuele documentautoriteit, per-page/transitieve Path2D-integriteitscertificering of browserfont-/imagepayloadbewijs. Fallbacktellingen en FontFaceSet-events zijn observaties. Alle certified/contextCertified=false."
+    },
+    "paginacontrole": {
+      "geslaagd": true,
+      "paginas": [
+        {
+          "pagina": 63,
+          "buffer": 127,
+          "cache": 1,
+          "sourceSha": "2d7ccbcda45c3e8425928e94af3ec2e2c83ec44db45e9fea4e6689abb86c5754",
+          "rasterSha": "9572592c5ef95ec03301d1e01d8ace8b43aa2464cf98442440e742a44411c357",
+          "pixelSha": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13",
+          "frame": {
+            "epoch": "38",
+            "lease": 31,
+            "owner": {
+              "lease": 31,
+              "scope": 21,
+              "hostSource": 27,
+              "engine": 27,
+              "client": 24,
+              "worker": 25,
+              "bootstrapWorker": 3,
+              "slot": 28,
+              "load": 1,
+              "generation": 0,
+              "sourceToken": 30,
+              "loadToken": 23,
+              "ended": null
+            }
+          },
+          "getekende_path_calls": 1184,
+          "unieke_padpayloads": 65,
+          "onbekende_paden": 0,
+          "browsertekst": 0,
+          "certified": false
+        },
+        {
+          "pagina": 64,
+          "buffer": 128,
+          "cache": 1,
+          "sourceSha": "2ec4f5d402392b15186be8de6a7f3f088a2786e651b15798a107b4f1f0e5ff26",
+          "rasterSha": "529c1ca2e7195ddc36ca183e28816d12449a0e1291dd5864002f72c687f38be9",
+          "pixelSha": "99c44862a5f4177e01e381986da6bf0151cc50696197721dc11eb1db7d517e82",
+          "frame": {
+            "epoch": "38",
+            "lease": 31,
+            "owner": {
+              "lease": 31,
+              "scope": 21,
+              "hostSource": 27,
+              "engine": 27,
+              "client": 24,
+              "worker": 25,
+              "bootstrapWorker": 3,
+              "slot": 28,
+              "load": 1,
+              "generation": 0,
+              "sourceToken": 30,
+              "loadToken": 23,
+              "ended": null
+            }
+          },
+          "getekende_path_calls": 1025,
+          "unieke_padpayloads": 52,
+          "onbekende_paden": 0,
+          "browsertekst": 0,
+          "certified": false
+        }
+      ],
+      "bufferrecords": 128,
+      "pageDrops": 4,
+      "pendingHashes": 0,
+      "grens": "Echte fill/stroke op werkelijk gepresenteerd rasterbuffer aan historische bron-/postpalet-SHA, oorspronkelijke framelease, cache en providerpayload gekoppeld. Geen huidige queryautoriteit of volledige lifetime-/fontvervangings-/browserfont-/image-/pixelcompositiecertificering."
+    },
+    "providercontrole": {
+      "geslaagd": true,
+      "native_identiteitsfoutinjectie": {
+        "cache": 1,
+        "identityChanged": true,
+        "delegateToSameOriginal": true,
+        "entries": 89
+      },
+      "bron_vector_exact_behouden": true,
+      "fasen": [
+        {
+          "fase": "gewijzigd",
+          "pagina_paints": [
+            {
+              "id": 167,
+              "page": 63,
+              "cache": 1,
+              "knownPaths": 0,
+              "unknownPaths": 1184,
+              "text": 0,
+              "frame": {
+                "epoch": "41",
+                "lease": 31,
+                "owner": {
+                  "lease": 31,
+                  "scope": 21,
+                  "hostSource": 27,
+                  "engine": 27,
+                  "client": 24,
+                  "worker": 25,
+                  "bootstrapWorker": 3,
+                  "slot": 28,
+                  "load": 1,
+                  "generation": 0,
+                  "sourceToken": 30,
+                  "loadToken": 23,
+                  "ended": null
+                }
+              },
+              "sourceSha": "2d7ccbcda45c3e8425928e94af3ec2e2c83ec44db45e9fea4e6689abb86c5754",
+              "rasterSha": "9572592c5ef95ec03301d1e01d8ace8b43aa2464cf98442440e742a44411c357"
+            },
+            {
+              "id": 168,
+              "page": 64,
+              "cache": 1,
+              "knownPaths": 0,
+              "unknownPaths": 1025,
+              "text": 0,
+              "frame": {
+                "epoch": "41",
+                "lease": 31,
+                "owner": {
+                  "lease": 31,
+                  "scope": 21,
+                  "hostSource": 27,
+                  "engine": 27,
+                  "client": 24,
+                  "worker": 25,
+                  "bootstrapWorker": 3,
+                  "slot": 28,
+                  "load": 1,
+                  "generation": 0,
+                  "sourceToken": 30,
+                  "loadToken": 23,
+                  "ended": null
+                }
+              },
+              "sourceSha": "2ec4f5d402392b15186be8de6a7f3f088a2786e651b15798a107b4f1f0e5ff26",
+              "rasterSha": "529c1ca2e7195ddc36ca183e28816d12449a0e1291dd5864002f72c687f38be9"
+            }
+          ],
+          "oude_pixelbytes_ongewijzigd": true,
+          "budget_onbekend": 6
+        },
+        {
+          "fase": "hersteld",
+          "pagina_paints": [
+            {
+              "id": 200,
+              "page": 63,
+              "cache": 1,
+              "knownPaths": 1184,
+              "unknownPaths": 0,
+              "text": 0,
+              "frame": {
+                "epoch": "44",
+                "lease": 31,
+                "owner": {
+                  "lease": 31,
+                  "scope": 21,
+                  "hostSource": 27,
+                  "engine": 27,
+                  "client": 24,
+                  "worker": 25,
+                  "bootstrapWorker": 3,
+                  "slot": 28,
+                  "load": 1,
+                  "generation": 0,
+                  "sourceToken": 30,
+                  "loadToken": 23,
+                  "ended": null
+                }
+              },
+              "sourceSha": "2d7ccbcda45c3e8425928e94af3ec2e2c83ec44db45e9fea4e6689abb86c5754",
+              "rasterSha": "9572592c5ef95ec03301d1e01d8ace8b43aa2464cf98442440e742a44411c357"
+            },
+            {
+              "id": 201,
+              "page": 64,
+              "cache": 1,
+              "knownPaths": 1025,
+              "unknownPaths": 0,
+              "text": 0,
+              "frame": {
+                "epoch": "44",
+                "lease": 31,
+                "owner": {
+                  "lease": 31,
+                  "scope": 21,
+                  "hostSource": 27,
+                  "engine": 27,
+                  "client": 24,
+                  "worker": 25,
+                  "bootstrapWorker": 3,
+                  "slot": 28,
+                  "load": 1,
+                  "generation": 0,
+                  "sourceToken": 30,
+                  "loadToken": 23,
+                  "ended": null
+                }
+              },
+              "sourceSha": "2ec4f5d402392b15186be8de6a7f3f088a2786e651b15798a107b4f1f0e5ff26",
+              "rasterSha": "529c1ca2e7195ddc36ca183e28816d12449a0e1291dd5864002f72c687f38be9"
+            }
+          ],
+          "oude_pixelbytes_ongewijzigd": true,
+          "budget_onbekend": 7
+        }
+      ],
+      "grens": "Tijdelijke andere providerfunctie delegeert aan dezelfde oorspronkelijke provider; geen echte fontbytevervanging of interfacefontkeuze. Nieuwe werkelijke paginapaints onder afwijkende provider onbekend; oorspronkelijke bron/raster-SHA en historische kopie blijven gelijk. Geen volledige actuele canvas-buffer-/font-/publicatiecertificering."
+    },
+    "readbackcontrole": {
+      "geslaagd": true,
+      "capture_id": 3,
+      "opgeslagen_captures": 2,
+      "reads": [
+        {
+          "page": 63,
+          "buffer": 127,
+          "cache": 1,
+          "sourceSha": "2d7ccbcda45c3e8425928e94af3ec2e2c83ec44db45e9fea4e6689abb86c5754",
+          "rasterSha": "9572592c5ef95ec03301d1e01d8ace8b43aa2464cf98442440e742a44411c357",
+          "pixelSha": "b6b803622199844f64328d708ad2b9d3fa501010ad865328df5f16cf3bd9fc13",
+          "frame": {
+            "epoch": "38",
+            "lease": 31,
+            "owner": {
+              "lease": 31,
+              "scope": 21,
+              "hostSource": 27,
+              "engine": 27,
+              "client": 24,
+              "worker": 25,
+              "bootstrapWorker": 3,
+              "slot": 28,
+              "load": 1,
+              "generation": 0,
+              "sourceToken": 30,
+              "loadToken": 23,
+              "ended": null
+            }
+          },
+          "knownPaths": 1184,
+          "unknownPaths": 0,
+          "text": 0,
+          "x": 0,
+          "y": 1786,
+          "width": 1959,
+          "height": 749,
+          "bytes": 5869164,
+          "stable": true
+        },
+        {
+          "page": 64,
+          "buffer": 128,
+          "cache": 1,
+          "sourceSha": "2ec4f5d402392b15186be8de6a7f3f088a2786e651b15798a107b4f1f0e5ff26",
+          "rasterSha": "529c1ca2e7195ddc36ca183e28816d12449a0e1291dd5864002f72c687f38be9",
+          "pixelSha": "99c44862a5f4177e01e381986da6bf0151cc50696197721dc11eb1db7d517e82",
+          "frame": {
+            "epoch": "38",
+            "lease": 31,
+            "owner": {
+              "lease": 31,
+              "scope": 21,
+              "hostSource": 27,
+              "engine": 27,
+              "client": 24,
+              "worker": 25,
+              "bootstrapWorker": 3,
+              "slot": 28,
+              "load": 1,
+              "generation": 0,
+              "sourceToken": 30,
+              "loadToken": 23,
+              "ended": null
+            }
+          },
+          "knownPaths": 1025,
+          "unknownPaths": 0,
+          "text": 0,
+          "x": 0,
+          "y": 0,
+          "width": 1959,
+          "height": 761,
+          "bytes": 5963196,
+          "stable": true
+        }
+      ],
+      "grens": "Directe readback van hetzelfde ctx.canvas dat de echte hostkopie ontvangt; exact ImageData-bytehash en bufferreceipt, geen terugval op oudere hashmatch. Historisch bewijs, alle certified/contextCertified=false; geen volledige actuele query/font/image/CSS/overlay-/publicatiecertificering."
+    },
+    "mutatiecontrole": {
+      "geslaagd": true,
+      "gelijke_breedte": 1959,
+      "gelijke_hoogte": 2535,
+      "vooraf": {
+        "page": 64,
+        "buffer": 128,
+        "cache": 1,
+        "sourceSha": "2ec4f5d402392b15186be8de6a7f3f088a2786e651b15798a107b4f1f0e5ff26",
+        "rasterSha": "529c1ca2e7195ddc36ca183e28816d12449a0e1291dd5864002f72c687f38be9",
+        "frame": {
+          "epoch": "38",
+          "lease": 31,
+          "owner": {
+            "lease": 31,
+            "scope": 21,
+            "hostSource": 27,
+            "engine": 27,
+            "client": 24,
+            "worker": 25,
+            "bootstrapWorker": 3,
+            "slot": 28,
+            "load": 1,
+            "generation": 0,
+            "sourceToken": 30,
+            "loadToken": 23,
+            "ended": null
+          }
+        },
+        "knownPaths": 1025,
+        "unknownPaths": 0,
+        "text": 0,
+        "paths": {
+          "1:0:399:3": 1,
+          "1:0:402:5": 1,
+          "1:1:9:8": 1,
+          "1:1:59:9": 1,
+          "1:1:109:11": 1,
+          "1:1:104:13": 1,
+          "1:1:136:14": 1,
+          "1:1:111:16": 2,
+          "1:1:117:17": 1,
+          "1:1:134:18": 1,
+          "1:1:98:19": 1,
+          "1:1:124:20": 1,
+          "1:0:20:23": 1,
+          "1:0:98:25": 8,
+          "1:0:59:26": 220,
+          "1:0:118:27": 84,
+          "1:0:108:29": 2,
+          "1:0:45:31": 49,
+          "1:0:124:32": 4,
+          "1:0:117:33": 47,
+          "1:0:1140:36": 2,
+          "1:0:109:37": 128,
+          "1:0:55:39": 43,
+          "1:0:93:40": 42,
+          "1:0:111:46": 121,
+          "1:0:114:47": 42,
+          "1:0:134:48": 4,
+          "1:0:137:49": 81,
+          "1:0:48:50": 3,
+          "1:0:104:51": 4,
+          "1:0:140:53": 2,
+          "1:0:102:54": 1,
+          "1:0:314:55": 43,
+          "1:0:40:56": 1,
+          "1:0:27:57": 4,
+          "1:0:21:58": 1,
+          "1:0:14:59": 2,
+          "1:0:11:44": 6,
+          "1:0:25:60": 4,
+          "1:0:9:61": 2,
+          "1:0:34:62": 1,
+          "1:0:36:63": 2,
+          "1:0:3:64": 2,
+          "1:0:30:65": 5,
+          "1:0:326:68": 1,
+          "1:0:41:69": 1,
+          "1:0:136:52": 1,
+          "1:0:13:88": 3,
+          "1:0:24:89": 1,
+          "1:0:17:76": 2,
+          "1:0:33:75": 2,
+          "1:0:2210:77": 40
+        },
+        "represented": false,
+        "x": 170,
+        "y": 150,
+        "width": 256,
+        "height": 128,
+        "bytes": 131072,
+        "ownerStable": true,
+        "bindingStable": true,
+        "stable": true,
+        "pixelSha": "a37f1388701d6081e1f615d9068257550416f7c4c3fd4ec0be5e0f65a2a2a44d",
+        "certified": false
+      },
+      "na_reset": {
+        "page": 64,
+        "buffer": null,
+        "cache": null,
+        "sourceSha": null,
+        "rasterSha": null,
+        "frame": null,
+        "knownPaths": null,
+        "unknownPaths": null,
+        "text": null,
+        "paths": null,
+        "represented": false,
+        "x": 170,
+        "y": 150,
+        "width": 256,
+        "height": 128,
+        "bytes": 131072,
+        "ownerStable": false,
+        "bindingStable": false,
+        "stable": false,
+        "pixelSha": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+        "certified": false
+      },
+      "invalidering": [
+        {
+          "id": 124,
+          "reason": "set-width",
+          "page": 64,
+          "buffer": 128
+        }
+      ],
+      "vorige_png_uitsnede_exact": true,
+      "reset_rgba_volledig_nul": true,
+      "historische_kopie_ongewijzigd": true,
+      "bron_vector_ongewijzigd": true,
+      "grens": "Eigen synthetische sessie, directe gelijke breedte-foutinjectie. Beide directe probes ongecertificeerd en buiten de gewone snapshotbron-/publicatieguard. Nieuwe render via echte zoom/providerproef; overige canvas-/owner-/lifetime- en fontbytegevallen niet volledig gecertificeerd."
+    },
+    "ownercontrole": {
+      "geslaagd": true,
+      "vastgehouden_sha_invoer_bytes": 7106,
+      "oude_opname": {
+        "ok": false,
+        "error": "Error: opname tijdens hash verouderd"
+      },
+      "nieuw_bron_vector_versie_tekst_exact": true,
+      "docx_onderdelen_sha_voor": {
+        "[Content_Types].xml": "7630b5b8590824d91cbfe37fec3ba38bc2923e1e0b813a4b21ed0a362e99e0dd",
+        "_rels/.rels": "a9ae57efe9186f07d48303bcac5d54c7e359bf3f503939c03ad2954e5c59a5c4",
+        "docProps/core.xml": "011acb16c1bbb7bce517b065e3e8af3413152ebe7b9dd2b73c77483574a4b53a",
+        "docProps/app.xml": "dee78b1c1f662b278f0e6d201777a9bf9bbde01820f4824487d62e25269909ea",
+        "word/document.xml": "3f51191d6441438a29b426616258650c9c16a46c19dc75134354e4c1d0eb5022",
+        "word/_rels/document.xml.rels": "70ef9c3bbfc48354644004ace7666ae3b97e3afe6704f1584c160cb105827769",
+        "word/styles.xml": "5c054861e41023c534567de5f16eeac0f516c8511d125360dd340d517014adf0",
+        "word/stylesWithEffects.xml": "c869a45906dc0d11b97add9df8e09e883da69c1d506512bfed1973ce6c828c8e",
+        "word/settings.xml": "51a0d348fe85965c66e4748a03c3c0d055d78455514f03cb121c334af7d73689",
+        "word/webSettings.xml": "349d36de7434d09f86987ff671d8814964a0588c1e630c06e562cda7e75e9f95",
+        "word/fontTable.xml": "c3f292e0ca07f2afd6c9964e92ed9819f0f1a080d897288ee9b09f76d291b58b",
+        "word/theme/theme1.xml": "beb1b48cfb39d38f08c74f926eb4a002bca373e97b88db3e01d7348725e131b6",
+        "word/numbering.xml": "604e967719f5745329cca72c8c09e15a7165ac61bca6898091a46a7b084283a7",
+        "docProps/thumbnail.jpeg": "96367138dc44ce09bf2c8f0f8e49348a1478d2c5c0af69bbc2bbc38b63cdcead"
+      },
+      "docx_verschillende_onderdelen": [
+        "docProps/core.xml"
+      ],
+      "core_uitsluitend_modified_verschilt": [
+        "2026-12-01T09:49:03.314Z",
+        "2026-12-01T09:49:08.920Z"
+      ],
+      "overige_onderdelen_byte_exact": true,
+      "selectie": "Exacte gelijkheidsassertie in native harnas na vrijgave geslaagd; waarden niet afzonderlijk geëxporteerd.",
+      "opname_read": {
+        "id": 6,
+        "success": false,
+        "overflow": false,
+        "error": "Error: opname tijdens hash verouderd",
+        "kind": "snapshot",
+        "reads": [
+          {
+            "page": 0,
+            "buffer": 229,
+            "cache": 3,
+            "sourceSha": "9a845538237e26f8adb169275f6250ef05ce1618d7957533920be8cbf5c00e50",
+            "rasterSha": "7f53afbfb0a194616ae07637e5a0d5b9ba4776b8aa0b094a1c70d1f15cd2ab35",
+            "frame": {
+              "epoch": "8",
+              "lease": 220,
+              "owner": {
+                "lease": 220,
+                "scope": 210,
+                "hostSource": 216,
+                "engine": 216,
+                "client": 213,
+                "worker": 214,
+                "bootstrapWorker": 5,
+                "slot": 217,
+                "load": 1,
+                "generation": 0,
+                "sourceToken": 219,
+                "loadToken": 212,
+                "ended": null
+              }
+            },
+            "knownPaths": 13,
+            "unknownPaths": 0,
+            "text": 0,
+            "paths": {
+              "3:0:18:1": 1,
+              "3:0:39:2": 1,
+              "3:0:35:3": 2,
+              "3:0:51:4": 1,
+              "3:0:53:5": 2,
+              "3:0:44:7": 1,
+              "3:0:31:8": 1,
+              "3:0:45:9": 1,
+              "3:0:48:10": 2,
+              "3:0:41:11": 1
+            },
+            "represented": false,
+            "x": 0,
+            "y": 0,
+            "width": 1588,
+            "height": 1493,
+            "bytes": 9483536,
+            "ownerStable": false,
+            "bindingStable": false,
+            "stable": false,
+            "pixelSha": "61b6d2fed476848eb0aad7c49458fbd84d2c5fc434279f5ce01477c1427add1f",
+            "certified": false
+          }
+        ]
+      },
+      "geen_oude_publicatie": true,
+      "grens": "Echte close/niet-opslaan/nieuw-cyclus tijdens een echte vastgehouden SHA-uitkomst. Oude hoofdsnapshot vooraf expliciet vrijgegeven. Geen volledige owner/load/cancel/reset/GC-dekking of appadmissie."
+    }
+  },
+  "werkwijze": [
+    "Diagnosehelper bytegelijk vorige geteste ownerhash-helper;41modellen opnieuw groen. Alleen eigen harnas uitgebreid, geen productcode, distwijziging of nieuwe ELF.",
+    "Echte bestaande openbare loadDocumentBuffer aangeroepen met eigen DOCX: uitsluitend synthetische bodytekst Nieuw na opname→Nieuw na laden. API/editor/sessieobjecten alle vervangen. Zelfde hostscope245 heeft echte load1→2, lease255→295, engine251→288, loadToken247→279, sourceToken254→294. Geen reset binnen dezelfde engine bewezen.",
+    "Digestwrapper roept oorspronkelijke WebCrypto.digest exact eenmaal met dezelfde this/argumenten aan. Werkelijke SHA-uitkomst van7108bytes invoer vastgehouden en ongewijzigd vrijgegeven. Geen fakehash of bypass van de oorspronkelijke bron-/publicatieguard.",
+    "Oude read buffer231/cache4/frame6/lease255:13bekende/0onbekende padtekeningen en0browsertekst, maar ownerStable/bindingStable/stable=false na load. Succesfalse en eindsnapshotnull; geen oude publicatie.",
+    "Nieuwe bronhash/vector/versie/tekst, exacte selectie-JSON en storyrepresentatie vóór/na afzonderlijk geëxporteerd en gelijk. Eerste export vóór vergelijkingsbaseline om opslagnormalisatie te scheiden.",
+    "Alle DOCX-onderdelen behalve core.xml bytegelijk; daar uitsluitend dcterms:modified anders, overige XML na alleen verwijderen van beide gewijzigde tijdstempels exact. Schermbeelden volledig RGBA-gelijk; eindbeeld bekeken.",
+    "Oorspronkelijke rijke hoofdsnapshot en pixeltrace vóór expliciete release opgeslagen; latere owner- en laadproeven daarna. Historische PNG is geen levende actuele buffer na release."
+  ],
+  "diagnosegrenzen": {
+    "hoofdpixelrecords": 1681,
+    "hoofdpixeldrops": 0,
+    "font_bufferregistraties_niet_opgenomen": 7,
+    "fontevents_totaal": 33,
+    "fontevents_opgenomen": 32,
+    "fontdrops": 1,
+    "browsertekst_hele_proef": {
+      "fillText": 17,
+      "strokeText": 0
+    },
+    "opmerking": "33fontevents waarvan32bewaard verklaren1fontdrop;7bufferregistraties onbekend.17fillText-calls over hele proef blijven ongecertificeerde browsertekst. Geen volledige fontdekking of totale heap/GC-grens."
+  },
+  "getest": "Normale Linux/schema2, e53dc-kern en eerdere niet overgenomen hostuitstel-/rendererdiagnose; eigen Xvfb/XDG-sessie.41 modellen, volledige eigen rich/DPR2/120%-cyclus, late owner/nieuw en openbare laadproef DPR2/100%, onafhankelijke controles, DOCX- en beeldvergelijking. Productbron schoon bij behoudscontrole.",
+  "niet_getest": [
+    "Geen productfix/ABBA/appadmissie/actuele query- of selectieautoriteit. Alle certified/contextCertified=false.",
+    "Geen overlappende laadopdrachten/supersede/annulering, directe loadState/reset binnen dezelfde engine, GC/cross-view/langelevensduur-dekking. Oude API/editor/sessie worden voor identiteitsvergelijking bewust sterk vastgehouden.",
+    "Geen echte fontbytevervanging/interfacefontkeuze of volledige fallback/fontload/cache/image/CSS/achtergrond/overlay/transformatie/compositie-/publicatiecertificering. Lichtworker blijft veilig afgewezen.",
+    "Geen fysieke DPR-wissel/IME/volledige65pagina-/functiedekking of volledige visuele acceptatie.",
+    "Volledige testsuite/TypeScript/frontendherbouw/Rustworkspace/schema3/andere platforms/edities/installers/hosted/CI niet uitgevoerd."
+  ],
+  "volgende_stap": "Gerichte overlappende openbare laadopdrachten en werkelijke late uitkomst/supersede toetsen, met behoud van nieuwe bron/selectie/bewaring; same-engine reset en echte fontbyte/fallback/cachewissels blijven open. Documentbehoud/tussenfeedback en schone ABBA/promotie voor Writer-lag blijven open; overige issues/Rust daarna, Database laatst.",
+  "archief": {
+    "pad": "docs/tests/2026-12-01-writer-native-loadhash.tar.gz",
+    "bytes": 10493161,
+    "sha256": "62efdc087c53f7781cd720895fd88e1f7bc9f5ee78465de8d43ceb0cde3e9b6f",
+    "bestanden": {
+      "Hye.js": {
+        "bytes": 230,
+        "sha256": "706a5b2327349d8b5b7ac86e86246c82e14c812c5e97ea83e1287700ba1b44d6"
+      },
+      "analyse.json": {
+        "bytes": 5664,
+        "sha256": "79b609b098b509a8238497375b50d259479c2461095fd4ed104964461fecb837"
+      },
+      "analyse.py": {
+        "bytes": 3580,
+        "sha256": "b034ff462e12500a7a76a22b6590bfa90bf6a95c6d084e4262a9bea5395244ed"
+      },
+      "analyse.py.log": {
+        "bytes": 926,
+        "sha256": "381d5db04a22586464ab3d95433a77e57ab53ff2de4b907ae7d801c9a91886a1"
+      },
+      "behoud.json": {
+        "bytes": 214,
+        "sha256": "c1a74b6a3bd5da0a043cd10f60d5162ffcc591d6029377d26cedd4a61df7bc84"
+      },
+      "behoud.log": {
+        "bytes": 100,
+        "sha256": "4d25ba0d13bdb3fd6595800160c5370aeb32b27cd86155f39698018be561e731"
+      },
+      "behoud.py": {
+        "bytes": 1581,
+        "sha256": "a9ee0fcf68026a8cef0019d450f7a20d1a79c3507e51f2bbecffc69bd1441cce"
+      },
+      "bron.js": {
+        "bytes": 1293,
+        "sha256": "ea5491e0f623c052ac29c27d08f0d20f61a38bdd3b62dbfbe6fd62d0227290f9"
+      },
+      "fontcontrole.json": {
+        "bytes": 9083,
+        "sha256": "34499e9a4febcb5397c90ed346bde8bc08d53b382276c376866b0e9f786e816a"
+      },
+      "fontcontrole.py": {
+        "bytes": 2909,
+        "sha256": "66142a89f16b4f985f404db13cb0686f4f07a6bb94b013594001d5cc06af81ed"
+      },
+      "fontcontrole.py.log": {
+        "bytes": 5403,
+        "sha256": "d7d82a0730aa2599c7dd6a5f7e9202e0ff3071f9c215ec2f589f51c8273bb5f4"
+      },
+      "getuige.js": {
+        "bytes": 19328,
+        "sha256": "86f677a6ed7b1a2b7adc5caa6b34ea5fb30de9fc022de3631c43a2081564d74f"
+      },
+      "glyph.js": {
+        "bytes": 681,
+        "sha256": "be3c6578bea84e8bf6ce22d5848f72824e845c3b632a04c635e86abd130bd686"
+      },
+      "hergebruik.json": {
+        "bytes": 857,
+        "sha256": "8591ce8badc09bed866dd25e61ad5d977b30a4685470efb7f1c48c2f242920b4"
+      },
+      "loadcontrole.json": {
+        "bytes": 2944,
+        "sha256": "bcceca68bcd4c88a41ee265eb4e54c7ec82368ff4eee9820f7b3eddf093efa46"
+      },
+      "loadcontrole.py": {
+        "bytes": 3071,
+        "sha256": "5bb8af9eed6de6a5c758c56954ca17f800348933c6963c4061ea41904e9a7eeb"
+      },
+      "loadcontrole.py.log": {
+        "bytes": 2222,
+        "sha256": "9818d69b500dc92ae31ab11a951baf781f8738fd56992b7b2ac36720d6dac9fe"
+      },
+      "model.cjs": {
+        "bytes": 22585,
+        "sha256": "2e02b72af471f871045e69e03b819bc25823edf990128fe70c3b172f7c479a47"
+      },
+      "model.json": {
+        "bytes": 3275,
+        "sha256": "a0a55ecbee47b810f3077a1e41ed7799f88f903304b65e1ac7fd9387044cd7ea"
+      },
+      "model.log": {
+        "bytes": 29,
+        "sha256": "79f62746b9d6480166b0325832f737ff096bc5e389b4cd34b0a4422dabc49f56"
+      },
+      "mutatiecontrole.json": {
+        "bytes": 3345,
+        "sha256": "21700aeeb8a99b0d157ae84a82cf8159a7487ee3cf705c98d73a294625147c18"
+      },
+      "mutatiecontrole.py": {
+        "bytes": 2343,
+        "sha256": "96e11fe18455f98af0d4224678130f8fa9e817e9601529474750321024cb2f92"
+      },
+      "mutatiecontrole.py.log": {
+        "bytes": 582,
+        "sha256": "7d4068b3218c1a77ba7923e597dfbe4d5c29f07377ea50274857dd1799a507a6"
+      },
+      "native/Ontwerpnotitie.docx": {
+        "bytes": 61926,
+        "sha256": "8acf050e9c4247b01a122b4093f78120620097b95f6d560cd914b7fa49e5e3ef"
+      },
+      "native/alleen-verwijderen.png": {
+        "bytes": 634576,
+        "sha256": "c0cc71bdd3c7320fb4133f20c660f208ba94f45026bc3550cf19c14290369827"
+      },
+      "native/invoer-redo.png": {
+        "bytes": 635028,
+        "sha256": "f319ca27a6d1792ad27c79530a0fb013fc14332d43a34aca521a6a5dd7298fa2"
+      },
+      "native/load-doel.docx": {
+        "bytes": 35630,
+        "sha256": "1f81ebeb227dbce3ebb0b684e77557acf59f8b449ef096d30c1cb2346a835b33"
+      },
+      "native/load-nieuw-na-vrijgave.png": {
+        "bytes": 183307,
+        "sha256": "03b6529d8632ec48445255891de89abce2e11a99d52665a349be645b38bd75aa"
+      },
+      "native/load-nieuw-na.docx": {
+        "bytes": 35630,
+        "sha256": "a0e07f2b918215808b4f692ebfc8925cb3e1e2c4c82e58fc2668c7f970d952cd"
+      },
+      "native/load-nieuw-voor-vrijgave.png": {
+        "bytes": 183307,
+        "sha256": "03b6529d8632ec48445255891de89abce2e11a99d52665a349be645b38bd75aa"
+      },
+      "native/load-nieuw-voor.docx": {
+        "bytes": 35631,
+        "sha256": "23ec687b1bce3dec29c447199990d45edc9f87b5725d4bf3b2196d451cb2ca5b"
+      },
+      "native/nieuw-na-laat-antwoord.png": {
+        "bytes": 184034,
+        "sha256": "3d175897093f5449a4e6a8475cd455d2230eece5d52f8d19390209815c84701f"
+      },
+      "native/nieuw-na-laat-workerantwoord.png": {
+        "bytes": 184790,
+        "sha256": "33ed6a5db3a7cc5107f6c9d9592c7c2d791b7344ced3b5b27e8c6da16351fe09"
+      },
+      "native/nieuw-voor-laat-workerantwoord.png": {
+        "bytes": 184790,
+        "sha256": "33ed6a5db3a7cc5107f6c9d9592c7c2d791b7344ced3b5b27e8c6da16351fe09"
+      },
+      "native/owner-nieuw-na-vrijgave.png": {
+        "bytes": 184834,
+        "sha256": "615392df4c7a33fbb74102914441ed3b44289ed98270d5737ff53da9a4dfd707"
+      },
+      "native/owner-nieuw-na.docx": {
+        "bytes": 35634,
+        "sha256": "a163ad28fe18e7076f39f4103068d82b123aea4225fead6496eb909bf8f106f7"
+      },
+      "native/owner-nieuw-voor-vrijgave.png": {
+        "bytes": 184834,
+        "sha256": "615392df4c7a33fbb74102914441ed3b44289ed98270d5737ff53da9a4dfd707"
+      },
+      "native/owner-nieuw-voor.docx": {
+        "bytes": 35633,
+        "sha256": "2a653f86c7a1db42a00f0edbcf3fe3335bc75cb6a2fb26174e1782a299d074d4"
+      },
+      "native/palet-donker-hersteld.png": {
+        "bytes": 728563,
+        "sha256": "80f1ecb65468ad6302cd0fc0a19104ce1c48ad4e0a1f90bea3d8fd55e2561fb9"
+      },
+      "native/palet-licht.png": {
+        "bytes": 702769,
+        "sha256": "f64d0eef7460a94f2aae6628cc1887276766698775dd245288cdcf7ffe7fb600"
+      },
+      "native/pixel-voor-opname.png": {
+        "bytes": 770167,
+        "sha256": "22d6f70e2f4971fd73de58ddaa8407c7dbfed87002ad4ab5a487c3732d89b46b"
+      },
+      "native/pixels-pagina-63.png": {
+        "bytes": 122942,
+        "sha256": "4a8b8a3ed8454ec011c3bf160a78887ffb90889863bc03833d4ce7bb97a6e68f"
+      },
+      "native/pixels-pagina-64.png": {
+        "bytes": 347980,
+        "sha256": "801c822773559b50e26d766d70f253125e7609142de810ff7dcfa8e2455b5e0d"
+      },
+      "native/programma.log": {
+        "bytes": 134,
+        "sha256": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413"
+      },
+      "native/provider-gewijzigd.png": {
+        "bytes": 634984,
+        "sha256": "03d137ae99068ace43cc9f9f84f3dc37cce69770bf7c1066c98aefe216b89695"
+      },
+      "native/provider-hersteld.png": {
+        "bytes": 634984,
+        "sha256": "03d137ae99068ace43cc9f9f84f3dc37cce69770bf7c1066c98aefe216b89695"
+      },
+      "native/rapport.json": {
+        "bytes": 65644176,
+        "sha256": "e59f728fe2c8dd521592628587648220a239115666e2c8b9a0d45b393ea5397f"
+      },
+      "native/snel-getypt-bewaard.png": {
+        "bytes": 635628,
+        "sha256": "f7f3d86704b9ff4e135bb89b8f080324a78d21deb6b4c7391ef4e31035e5b35f"
+      },
+      "native/zoom-100-1.png": {
+        "bytes": 357887,
+        "sha256": "3fd46f7fc37d10693ab135db7de7bf682942d9289af532339e04114741adb95d"
+      },
+      "native/zoom-120-0.png": {
+        "bytes": 414655,
+        "sha256": "24dbdbdc08485d1384809d1876b9bf8e93814a23ea2962b56b4e8c252099dadd"
+      },
+      "native/zoom-120-2.png": {
+        "bytes": 456889,
+        "sha256": "d342745d0e4efe506f7cdcb16f2af1d91b58a50575b1c10a8c1e1026a3c030d1"
+      },
+      "ongewijzigd-bundelcontrole.json": {
+        "bytes": 288,
+        "sha256": "5e65a836d7e41e4995e9138b6c2ee15739cc8ff6c3c421c40c8232e8e40bb2a7"
+      },
+      "ongewijzigd-input-na-build.json": {
+        "bytes": 412,
+        "sha256": "79b8a55ada6a2d026b8c7fc4e756a4f2baf709423cd0565ad472de9a7c0e8fb9"
+      },
+      "ongewijzigd-input.json": {
+        "bytes": 412,
+        "sha256": "79b8a55ada6a2d026b8c7fc4e756a4f2baf709423cd0565ad472de9a7c0e8fb9"
+      },
+      "ownercontrole.json": {
+        "bytes": 3757,
+        "sha256": "eef0ddfed0dc72637a1bd3741cba0d0aecc0934ae618d9dc831f079b99d62eec"
+      },
+      "ownercontrole.py": {
+        "bytes": 2495,
+        "sha256": "33fcb19f87f4663732fde6d24f78ce991d340a6b25de1d354a16fff26f1e7be4"
+      },
+      "ownercontrole.py.log": {
+        "bytes": 107,
+        "sha256": "8f0442ef7129206561eb3baae103ff24c3a049d1e7f3c1f7e633618817de433e"
+      },
+      "paginacontrole.json": {
+        "bytes": 2208,
+        "sha256": "29a3860707cfc8f161727cb5130741ea09864bc821d6d61c95f18c689050907c"
+      },
+      "paginacontrole.py": {
+        "bytes": 2730,
+        "sha256": "9decdc5066627ea20df16a8d1c942bc7e485bee45e6ae6a26d9ba927fb533722"
+      },
+      "paginacontrole.py.log": {
+        "bytes": 1682,
+        "sha256": "d878a60ba86c1355f3fafaca0f564b8e864720232052db6b45944cc81a89d89e"
+      },
+      "paletcontrole.cjs": {
+        "bytes": 2916,
+        "sha256": "74bb8eec75c45d35e58d592472cfc68ace8c1b316acb4d6078cb938ea0feae81"
+      },
+      "paletcontrole.cjs.log": {
+        "bytes": 58,
+        "sha256": "1057d0083899c8a4b54e5b2a32b551f7c1277c48829a2ec0ac23c2928636b0ed"
+      },
+      "paletcontrole.json": {
+        "bytes": 4026,
+        "sha256": "da6b089715f6ea76354b10565099b3ef79449ad4363cda4c305227f3401f720b"
+      },
+      "proef.json": {
+        "bytes": 40,
+        "sha256": "6558581a216046536a62fec9da0237306bd2ea3b65b010314069a73b753fba98"
+      },
+      "proef.log": {
+        "bytes": 3705,
+        "sha256": "27d7e93a1567d9481a2801a0aac676da86d39273653d328ec2c52ccdfa7058df"
+      },
+      "proef.py": {
+        "bytes": 60109,
+        "sha256": "27dac4e9d75ad55e1ab8b9e9102d4ee86fbb8012d8ea9632b246e858cb0d61f5"
+      },
+      "providercontrole.json": {
+        "bytes": 4260,
+        "sha256": "d51864938a3f70171dc4069a49668fbfde01d551a2717f5d845ea795cbe7fe26"
+      },
+      "providercontrole.py": {
+        "bytes": 2507,
+        "sha256": "385718edb6fdea4fa5ad44fcd60d7878ed97ed5f37e4d2bd1e6fe4f8498371f9"
+      },
+      "providercontrole.py.log": {
+        "bytes": 2732,
+        "sha256": "046adc646dfde1a38c0b5308263ba474e2dfec5eee60aa63d837430d1dff1803"
+      },
+      "qye.js": {
+        "bytes": 272,
+        "sha256": "638883df54519dc6a0b5f3dfd279ab4ecef78e400ca328a7437277fde0ab5cb3"
+      },
+      "readbackcontrole.json": {
+        "bytes": 2273,
+        "sha256": "7c36bf778908c4926d686b2a740d80fb9f484f0bfe4865b45c58f750f5ee5bd2"
+      },
+      "readbackcontrole.py": {
+        "bytes": 2553,
+        "sha256": "f4bd6a10ec13d4ebb2875a6d372a1efe86bfa47475a371c026e4cb1b77a8b7ed"
+      },
+      "readbackcontrole.py.log": {
+        "bytes": 1701,
+        "sha256": "c3fe3a2abf7eb4d1e47b93a9f78e21d392354bc1660206c54698d87aaa48656b"
+      },
+      "referenties-nacontrole.json": {
+        "bytes": 23209,
+        "sha256": "cafdf78b07c16d8e7b8dffea938f735bad8b88b7370f743c6ca3be26eec4630a"
+      },
+      "start.py": {
+        "bytes": 848,
+        "sha256": "09eb1a432462f1e1df545d0ea9327550d54fb75d8564dcf547bf022a0f240758"
+      },
+      "visueel.json": {
+        "bytes": 299,
+        "sha256": "1b1c25a73d935b6473df998e9d4c229e195df4c31f9e07327ea279b01de8bce2"
+      }
+    }
+  }
+}
