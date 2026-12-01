@@ -1,0 +1,100 @@
+{
+  "datum": "2026-12-01",
+  "integratie_head": "19f2c377cae918e5c4ad37c69c6a9b2891fa7184",
+  "status": "Gerichte hostcontext-audit voltooid; bewijskloof vóór paint-only appadmissie preciezer vastgesteld. Geen productwijziging, nieuwe build of native acceptatie.",
+  "controle": {
+    "geslaagd": true,
+    "gevallen": 19,
+    "checks": [
+      "ongewijzigde omgeving slaat herpaint over",
+      "andere DPR vraagt herpaint",
+      "andere zoom vraagt herpaint",
+      "nieuwe identiteit glyphCache vraagt herpaint",
+      "nieuwe identiteit resolveImage vraagt herpaint",
+      "nieuwe identiteit fontFamilies vraagt herpaint",
+      "andere paletwaarde vraagt herpaint in actieve bundel",
+      "in-place fontmappingwijziging is geen herpainttrigger",
+      "gelijke resolverfunctie bewijst geen gelijke media-inhoud",
+      "dezelfde mediascope hergebruikt de decodecache",
+      "nieuwe mediascope voorkomt publicatie van oude pending decode",
+      "externe afbeeldingsbron wordt niet opgehaald",
+      "undamaged volgend frame behoudt vorige page-revision",
+      "damaged volgend frame vraagt herpaint",
+      "release dwingt volgende paint af",
+      "glyphfout blijft on-gecached en dezelfde provider kan later slagen",
+      "glyphcache inhoud kan na LRU veranderen met dezelfde identiteit",
+      "donker palet verandert paintprimitives zonder brondocumentmutatie",
+      "donkere-paginacache gebruikt oorspronkelijke pagina-identiteit"
+    ],
+    "bundel_sha256": "749e22f69712be90a9ae8a2d9764eb205a461b5e68251fbef90e8fb455703873",
+    "fragment_sha256": {
+      "replay": "477db768f83359abf85e7270020fc4ea3af48653f536203499d6a34bc0b6420f",
+      "images": "9b5dcedf7bba67e865ce2b00a071494df1bd7e53776c9630a3ceb18ee3a71066",
+      "glyph": "ab9263596888eda4979797e847121448ac1f7ff6ce73ce297c5ab1057e806f42",
+      "Hye": "117b7176a2048872d63218c574d751335ae94eaca2671af813874f84571c93ca",
+      "qye": "d1f5b05f6aa5544f346476d6b3186fd6833bb224f4f255d9c59fe2bbb2f3d2cb"
+    },
+    "grens": "Exact geëxtraheerde actieve minified ReplayState en image-resolver uitgevoerd in Node-vm met geïnjecteerde DOM-/decode-dubbels. Geen native browser-/pixel-/fontdecode- of productfoutbewijs. Glyphcache uitgevoerd met lege contouren; geen Path2D-/fontpixelcertificering."
+  },
+  "bestaande_papiertests": {
+    "opdracht": "node node_modules/vitest/vitest.mjs run src/tekst/papierWeergave.test.ts",
+    "bestanden": 1,
+    "gevallen": 3,
+    "geslaagd": true
+  },
+  "bevindingen": {
+    "precisering_vorig_bewijs": "De historische RGBA-byte-SHA en PNG-roundtrip blijven geldig. De opgeslagen pageSha betreft oorspronkelijke bronprimitives. De actieve rasterroute roept canvasPalette.pagina(st,v) aan vóór rasterize; de hostpaint-hook krijgt daarna de oorspronkelijke st. Bij donker papier zijn rasterprimitives dus anders dan de gehashte bronprimitives. Het vorige bewijs certificeert geen exacte rasterinvoer of volledige context. Alle certified=false blijven behouden.",
+    "actieve_route": "Actieve minified viewer houdt light/dark als string bij, observeert office-papier-donker op hostklasse en zet displayPalette in ReplayState-environment. Paletwaarde is al een herpainttrigger; niet als ontbrekend productguard rapporteren.",
+    "referentiebron": "Oudere SDK-bron in font-afwijzingen mist de appspecifieke displayPalette-aanpassing. Uitvoerbare audit daarom op AST-geëxtraheerde fragmenten uit de werkelijk geteste bevroren private bundel; geen claims op basis van uitsluitend die oudere bron.",
+    "modellen": "In-place fontmap, mediaScope en glyphprovider/LRU-variaties zijn gecontroleerde invoeren/dubbels, geen native waargenomen mutaties of zelfstandig aangetoond productdefect.",
+    "afwijzingen": "Eerste vm-evaluatie had een ongeldige ; binnen expressie. Tweede harnas muteerde hetzelfde environmentobject en gaf daardoor null aan didPresent. Beide scripts/logs behouden; harnas gebruikt daarna afzonderlijke nieuwe environment en echte release. Geen productfout uit harnasfouten."
+  },
+  "bronbestanden": {
+    "src/tekst/papierWeergave.ts": {
+      "sha256": "e33f41d56c416232fc556557944cd4bf6d61cb05f4eb6f68080d21e61b066c0a",
+      "bytes": 3366
+    },
+    "src/tekst/papierWeergave.test.ts": {
+      "sha256": "8d69b81af1be7ab79cf941453a94614101690a9f6f4ac81e8f5b0f9e77b549a1",
+      "bytes": 2573
+    },
+    "src/tekst/papier.css": {
+      "sha256": "74e18141879347819f882e3986c1616a01e1d683463e16be3f772084972b82a9",
+      "bytes": 1145
+    },
+    "src/editors.tsx": {
+      "sha256": "70cc4e4d5e08e763d955b149a85422ebd0d9ea3d8040d577f64d30109f3e5e27",
+      "bytes": 23368
+    },
+    ".local/integratiecontrole/native-hostregistratie/hostpixel.js": {
+      "sha256": "88e8ec7a689496927ffffc4208e4e3250c6df557579dcef8194a63c65f262cb3",
+      "bytes": 14048
+    }
+  },
+  "behoud": {
+    "desktopreferenties_exact": 101,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "totaal_desktopreferenties": 101
+  },
+  "geen_nieuwe_binaries": true,
+  "niet_getoetst": [
+    "Native fontload/fallback/outline-/imagemutaties en pixels",
+    "Native palet-/CSS-wissels en visuele acceptatie in deze ronde",
+    "Browser-FontFaceSet-generaties, decoderpayload-hashes en rasterprimitives na palet",
+    "Cross-view/reset/lifetime/GC/annulering/hashraces",
+    "Tussenfeedback, schone ABBA en snelheidswinst",
+    "Volledige testsuite/TypeScript/frontendbuild/Rustworkspace",
+    "Schema3, andere platforms/edities/installers/hosted/CI"
+  ],
+  "volgende_stap": "Private paintreceipt uitbreiden met werkelijke post-palet-rasterprimitives en concrete palet-/CSS-/font-/media-context, onbekende context blijft niet toegelaten. Eerst echte native contextwissels en documentbehoud aantonen vóór enige paint-only apppublicatie. Query-/selectieguards behouden; Writer-lag open, overige issues/Rust daarna, Database laatst.",
+  "archief": {
+    "bestand": "2026-12-01-writer-hostcontext-audit.tar.gz",
+    "sha256": "e8747c66f839bf5e4e9ae54d487464b96073e92353a7ad539611a11e6fe65eec",
+    "bytes": 29162,
+    "manifest_bestanden": 24,
+    "alle_leden_gecontroleerd": true
+  }
+}
