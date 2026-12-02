@@ -96,6 +96,7 @@ import {
   datumTijdInvoegen,
   fixeren,
   gaNaarBlad,
+  cellenVerschuiven,
   kolommenInvoegen,
   kolommenVerwijderen,
   kolommenZichtbaarheid,
@@ -456,6 +457,22 @@ function Cellen({ uit }: { uit: boolean }) {
             icoon={BetweenVerticalEnd}
             uit={uit}
             doe={(api) => kolommenInvoegen(api, true)}
+          />
+        </div>
+      </Groep>
+      <Groep naam={t("spreadsheet.groups.cells")}>
+        <div className="ribbon-stapel">
+          <A
+            naam={t("spreadsheet.commands.insertCellsShiftRight")}
+            icoon={ArrowRightToLine}
+            uit={uit}
+            doe={(api) => cellenVerschuiven(api, "rechts")}
+          />
+          <A
+            naam={t("spreadsheet.commands.insertCellsShiftDown")}
+            icoon={ArrowDownToLine}
+            uit={uit}
+            doe={(api) => cellenVerschuiven(api, "omlaag")}
           />
         </div>
       </Groep>
@@ -889,6 +906,20 @@ export function RekenbladRibbon({
                       icoon={Trash2}
                       uit={uit}
                       doe={kolommenVerwijderen}
+                    />
+                  </div>
+                  <div className="ribbon-stapel">
+                    <A
+                      naam={t("spreadsheet.commands.deleteCellsShiftLeft")}
+                      icoon={Trash2}
+                      uit={uit}
+                      doe={(a) => cellenVerschuiven(a, "links")}
+                    />
+                    <A
+                      naam={t("spreadsheet.commands.deleteCellsShiftUp")}
+                      icoon={Trash2}
+                      uit={uit}
+                      doe={(a) => cellenVerschuiven(a, "omhoog")}
                     />
                   </div>
                 </Groep>

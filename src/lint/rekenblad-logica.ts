@@ -389,3 +389,70 @@ export function filterTreffers<T extends { sheet: number; text: string }>(
       (!opties.heleCel || gelijk(t.text.trim())),
   );
 }
+
+/** Cellen invoegen schuift naar rechts of omlaag, verwijderen naar links of omhoog. */
+export type CelVerschuiving = "rechts" | "omlaag" | "links" | "omhoog";
+
+export interface VerschuifPlan {
+  /** De cellen die schuiven: vanaf de selectie tot de rand van het gebruikte bereik. */
+  bron: Bereik;
+  /** Het blok dat in één keer wordt teruggeschreven. */
+  doel: Bereik;
+  /** Aantal plaatsen; positief is van de oorsprong af (invoegen). */
+  stap: number;
+  kolommen: boolean;
+}
+
+/**
+ * Welke cellen schuiven bij cellen invoegen of verwijderen (#60). `null` als
+ * er niets te schuiven valt, `"buiten"` als inhoud van het blad zou vallen.
+ */
+export function verschuifPlan(
+  selectie: Bereik,
+  gebruikt: Bereik | null | undefined,
+  richting: CelVerschuiving,
+): VerschuifPlan | "buiten" | null {
+  if (!gebruikt) return null;
+  const kolommen = richting === "rechts" || richting === "links";
+  const invoegen = richting === "rechts" || richting === "omlaag";
+  const bron: Bereik = kolommen
+    ? {
+        top: Math.max(selectie.top, gebruikt.top),
+        bottom: Math.min(selectie.bottom, gebruikt.bottom),
+        left: selectie.left,
+        right: gebruikt.right,
+      }
+    : {
+        top: selectie.top,
+        bottom: gebruikt.bottom,
+        left: Math.max(selectie.left, gebruikt.left),
+        right: Math.min(selectie.right, gebruikt.right),
+      };
+  if (bron.top > bron.bottom || bron.left > bron.right) return null;
+  const aantal = kolommen
+    ? selectie.right - selectie.left + 1
+    : selectie.bottom - selectie.top + 1;
+  if (!invoegen) return { bron, doel: bron, stap: -aantal, kolommen };
+  const doel = kolommen
+    ? { ...bron, right: bron.right + aantal }
+    : { ...bron, bottom: bron.bottom + aantal };
+  if (doel.right >= MAX_KOLOMMEN || doel.bottom >= MAX_RIJEN) return "buiten";
+  return { bron, doel, stap: aantal, kolommen };
+}
+
+/** De invoer van `plan.bron` (rijen van cellen) verschoven tot de invoer van `plan.doel`. */
+export function verschuifInvoer(invoer: string[][], plan: VerschuifPlan): string[][] {
+  const { stap, kolommen } = plan;
+  const leeg = (n: number) => Array<string>(n).fill("");
+  if (kolommen)
+    return invoer.map((rij) =>
+      stap > 0
+        ? [...leeg(stap), ...rij]
+        : [...rij.slice(-stap), ...leeg(Math.min(-stap, rij.length))],
+    );
+  const breedte = invoer[0]?.length ?? 0;
+  const lege = (n: number) => Array.from({ length: n }, () => leeg(breedte));
+  return stap > 0
+    ? [...lege(stap), ...invoer]
+    : [...invoer.slice(-stap), ...lege(Math.min(-stap, invoer.length))];
+}

@@ -27,11 +27,14 @@ import {
   TIJDNOTATIE,
   tijdTekst,
   verborgenIndices,
+  verschuifInvoer,
+  verschuifPlan,
   vervangTekst,
   zoekPatroon,
   filterTreffers,
   type ZoekOpties,
   type Bereik,
+  type CelVerschuiving,
   type Cel,
 } from "./rekenblad-logica";
 
@@ -228,6 +231,35 @@ export async function kolommenVerwijderen(api: XlsxEditorApi) {
       count: bereik.right - bereik.left + 1,
     },
   ]);
+}
+
+/**
+ * Cellen invoegen of verwijderen met schuiven (#60). De engine kent dit niet;
+ * de rest van de rij of kolom wordt tot het gebruikte bereik gelezen en in één
+ * bewerking verschoven teruggeschreven. Alleen de celinvoer schuift: formules
+ * gaan als tekst mee, opmaak blijft staan en verwijzingen naar het verschoven
+ * gebied worden niet aangepast.
+ */
+export async function verschuifBereik(
+  api: XlsxEditorApi,
+  blad: number,
+  sheetId: string,
+  bereik: Bereik,
+  richting: CelVerschuiving,
+) {
+  const h = api.handle;
+  const plan = verschuifPlan(bereik, h.selectionData(blad, 0, 0, "usedRange").usedRange, richting);
+  if (plan === "buiten") throw new Melding(melding("outOfRange"));
+  if (!plan) return;
+  const invoer = h.rangeCells(blad, bereikA1(plan.bron)).map((rij) => rij.map((c) => c.input));
+  await bewerk(api, [
+    { op: "setCellInputs", target: doel(sheetId, plan.doel), inputs: verschuifInvoer(invoer, plan) },
+  ]);
+}
+
+export async function cellenVerschuiven(api: XlsxEditorApi, richting: CelVerschuiving) {
+  const { blad, sheetId, bereik } = leesSelectie(api);
+  await verschuifBereik(api, blad, sheetId, bereik, richting);
 }
 
 function verborgen(api: XlsxEditorApi, blad: number, bereik: Bereik) {
