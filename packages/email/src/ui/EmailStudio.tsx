@@ -55,7 +55,9 @@ import { AccountWizard } from "./AccountWizard";
 import { AccountInstellingen } from "./AccountInstellingen";
 import { bewaarIndeling, bewaarIngeklapt, leesIndeling, leesIngeklapt, STANDAARD_INDELING, type Indeling } from "./voorkeuren";
 import { Navigatie, type Werkgebied } from "./Navigatie";
-import { leesIcs } from "../agenda/ics";
+import { leesIcs, lokaleZone } from "../agenda/ics";
+import { antwoordBijlage, eigenDeelnemer, metAntwoord } from "../agenda/uitnodiging";
+import type { Deelname } from "../agenda/model";
 import { bewaarAfspraken, leesAfspraken, voegSamen } from "../agenda/opslag";
 import "../email.css";
 
@@ -465,17 +467,47 @@ export default function EmailStudio(props: EmailStudioProps) {
     try {
       const bytes = await backend.bijlage(actief.accountId, bericht.map, bericht.uid, b.index);
       const uitkomst = leesIcs(new TextDecoder("utf-8").decode(bytes));
-      if (!uitkomst.afspraken.length && !uitkomst.afgezegd.length) {
+      if (!uitkomst.afspraken.length && !uitkomst.afgezegd.length && !uitkomst.antwoorden.length) {
         props.melding(t("agenda.import.failed", { name: b.bestandsnaam }));
         return;
       }
-      const s = voegSamen(leesAfspraken(), uitkomst.afspraken, uitkomst.afgezegd);
+      const s = voegSamen(leesAfspraken(), uitkomst.afspraken, uitkomst.afgezegd, uitkomst.antwoorden);
       if (!bewaarAfspraken(s.lijst)) {
         props.melding(t("agenda.saveFailed"));
         return;
       }
       props.melding(t("agenda.import.done", { added: s.nieuw, updated: s.bijgewerkt, removed: s.verwijderd, skipped: uitkomst.overgeslagen }));
       naarAgenda({ datum: uitkomst.afspraken[0]?.begin.slice(0, 10) });
+    } catch (e) {
+      props.melding(foutTekst(e, t("studio.errors.openFile", { name: b.bestandsnaam })));
+    }
+  }
+
+  /** Uitnodiging beantwoorden (#104): de afspraak met het eigen antwoord in de agenda en een antwoord voor de organisator klaarzetten. */
+  async function beantwoordUitnodiging(b: BijlageInfo, status: Deelname) {
+    if (!actief || !bericht || !accounts || opstellen) return;
+    try {
+      const bytes = await backend.bijlage(actief.accountId, bericht.map, bericht.uid, b.index);
+      const uitkomst = leesIcs(new TextDecoder("utf-8").decode(bytes));
+      const eerste = uitkomst.afspraken[0];
+      const eigen = accounts.find((a) => a.id === actief.accountId)?.email ?? accounts[0].email;
+      const adres = eerste && eigenDeelnemer(eerste, [eigen, ...accounts.map((a) => a.email)]);
+      if (!eerste || !adres) {
+        props.melding(t("agenda.import.failed", { name: b.bestandsnaam }));
+        return;
+      }
+      const s = voegSamen(leesAfspraken(), uitkomst.afspraken.map((a) => metAntwoord(a, adres, status)));
+      // De agenda en het antwoord staan los van elkaar: een mislukte opslag houdt het antwoord niet tegen.
+      props.melding(bewaarAfspraken(s.lijst) ? t("agenda.import.done", { added: s.nieuw, updated: s.bijgewerkt, removed: 0, skipped: uitkomst.overgeslagen }) : t("agenda.saveFailed"));
+      const titel = eerste.titel || t("agenda.noTitle");
+      const kop = `${t(`agenda.invitation.status.${status}`)}: ${titel}`;
+      nieuw({
+        aan: eerste.organisator ? parseAdressen(eerste.organisator) : bericht.van,
+        onderwerp: kop,
+        tekst: kop,
+        inReplyTo: bericht.berichtId,
+        bijlagen: [antwoordBijlage(eerste, adres, status, { zone: lokaleZone() })],
+      });
     } catch (e) {
       props.melding(foutTekst(e, t("studio.errors.openFile", { name: b.bestandsnaam })));
     }
@@ -1007,6 +1039,7 @@ export default function EmailStudio(props: EmailStudioProps) {
                     openBijlage={(b) => void openBijlage(b)}
                     bewaarBijlage={(b) => void bewaarBijlage(b)}
                     naarAgenda={(b) => void bijlageNaarAgenda(b)}
+                    beantwoordUitnodiging={(b, status) => void beantwoordUitnodiging(b, status)}
                     link={volgLink}
                     openBytes={props.openInKantoor}
                     bewaarBytes={(naam, bytes, type) => void bewaarBestand(naam, bytes, type).then(props.melding, (e) => props.melding(foutTekst(e, t("studio.errors.saveFile", { name: naam }))))}

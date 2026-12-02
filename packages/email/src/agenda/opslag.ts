@@ -4,6 +4,7 @@
  * crash). Een externe bron (CalDAV, JMAP, iCal-abonnement) kan later naast deze
  * lokale agenda komen via dezelfde vorm.
  */
+import type { IcsAntwoord } from "./ics";
 import type { Afspraak } from "./model";
 
 const SLEUTEL = "openaec-agenda-lokaal";
@@ -110,9 +111,10 @@ export interface Samenvoeging {
 
 /**
  * Voegt geïmporteerde afspraken samen op UID: een bekende UID wordt bijgewerkt
- * (een nieuwere uitnodiging vervangt de oude), afgezegde UID's verdwijnen.
+ * (een nieuwere uitnodiging vervangt de oude), afgezegde UID's verdwijnen. Een
+ * antwoord van een deelnemer zet alleen diens status op de afspraak met die UID.
  */
-export function voegSamen(huidig: Afspraak[], erbij: Afspraak[], afgezegd: string[] = []): Samenvoeging {
+export function voegSamen(huidig: Afspraak[], erbij: Afspraak[], afgezegd: string[] = [], antwoorden: IcsAntwoord[] = []): Samenvoeging {
   const uit: Samenvoeging = { lijst: [...huidig], nieuw: 0, bijgewerkt: 0, ongewijzigd: 0, verwijderd: 0 };
   for (const a of erbij) {
     const i = uit.lijst.findIndex((b) => b.id === a.id);
@@ -125,6 +127,13 @@ export function voegSamen(huidig: Afspraak[], erbij: Afspraak[], afgezegd: strin
       uit.lijst[i] = a;
       uit.bijgewerkt++;
     }
+  }
+  for (const w of antwoorden) {
+    const i = uit.lijst.findIndex((b) => b.id.split("#")[0] === w.uid);
+    const sleutel = w.adres.toLowerCase();
+    if (i < 0 || uit.lijst[i].deelnemerstatus?.[sleutel] === w.status) continue;
+    uit.lijst[i] = { ...uit.lijst[i], deelnemerstatus: { ...uit.lijst[i].deelnemerstatus, [sleutel]: w.status } };
+    uit.bijgewerkt++;
   }
   if (afgezegd.length) {
     const weg = new Set(afgezegd);
@@ -143,10 +152,10 @@ export interface Importvoorbeeld extends Samenvoeging {
 }
 
 /** Wat een import zou doen (#100): de samenvoeging van alle bestanden, nog zonder iets te bewaren. */
-export function importVoorbeeld(huidig: Afspraak[], bestanden: { afspraken: Afspraak[]; afgezegd?: string[] }[], aantalTitels = 5): Importvoorbeeld {
+export function importVoorbeeld(huidig: Afspraak[], bestanden: { afspraken: Afspraak[]; afgezegd?: string[]; antwoorden?: IcsAntwoord[] }[], aantalTitels = 5): Importvoorbeeld {
   const uit: Samenvoeging = { lijst: huidig, nieuw: 0, bijgewerkt: 0, ongewijzigd: 0, verwijderd: 0 };
   for (const b of bestanden) {
-    const s = voegSamen(uit.lijst, b.afspraken, b.afgezegd);
+    const s = voegSamen(uit.lijst, b.afspraken, b.afgezegd, b.antwoorden);
     uit.lijst = s.lijst;
     uit.nieuw += s.nieuw;
     uit.bijgewerkt += s.bijgewerkt;

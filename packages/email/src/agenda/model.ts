@@ -27,6 +27,9 @@ export interface Herhaling {
   bronregel?: string;
 }
 
+/** Antwoord van een deelnemer op een uitnodiging (PARTSTAT). */
+export type Deelname = "ACCEPTED" | "TENTATIVE" | "DECLINED";
+
 export interface Afspraak {
   /** UID; blijft gelijk bij een herhaalde import van dezelfde uitnodiging. */
   id: string;
@@ -41,10 +44,14 @@ export interface Afspraak {
   uitzonderingen?: string[];
   organisator?: string;
   deelnemers?: string[];
+  /** Antwoord per deelnemer (adres in kleine letters); zonder vermelding nog niet beantwoord. */
+  deelnemerstatus?: Record<string, Deelname>;
   /** Laatste wijziging (ISO 8601, UTC). */
   gewijzigd: string;
   /** Tijdzone uit de bron (TZID), alleen ter informatie; tijden staan al in lokale tijd. */
   tijdzone?: string;
+  /** Het VTIMEZONE-blok uit de bron bij deze afspraak; gaat ongewijzigd terug bij het schrijven. */
+  zoneblok?: string[];
   /** Onbekende iCalendar-regels van de VEVENT, ongewijzigd terug te schrijven. */
   extra?: string[];
   /** De lokale agenda waarin de afspraak staat (#99); ontbreekt = de eerste. Gaat niet mee in een .ics-bestand. */

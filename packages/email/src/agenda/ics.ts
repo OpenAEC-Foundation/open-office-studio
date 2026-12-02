@@ -6,12 +6,21 @@
  * ook. Onbekende eigenschappen en blokken binnen de VEVENT (zoals VALARM)
  * blijven als ruwe regels bewaard en gaan bij het schrijven ongewijzigd mee.
  */
-import { beginVanDag, begintijdTekst, datumTekst, leesTijd, nieuwId, plusDagen, tijdTekst, type Afspraak, type Frequentie, type Herhaling } from "./model";
+import { beginVanDag, begintijdTekst, datumTekst, leesTijd, nieuwId, plusDagen, tijdTekst, type Afspraak, type Deelname, type Frequentie, type Herhaling } from "./model";
+
+/** Antwoord van een deelnemer op een uitnodiging (METHOD:REPLY). */
+export interface IcsAntwoord {
+  uid: string;
+  adres: string;
+  status: Deelname;
+}
 
 export interface IcsUitkomst {
   afspraken: Afspraak[];
   /** UID's die de afzender heeft afgezegd (METHOD:CANCEL of STATUS:CANCELLED). */
   afgezegd: string[];
+  /** Antwoorden van deelnemers; een antwoord is zelf geen afspraak. */
+  antwoorden: IcsAntwoord[];
   methode?: string;
   /** Overgeslagen VEVENT's zonder bruikbare begintijd. */
   overgeslagen: number;
@@ -192,15 +201,26 @@ function leesHerhaling(waarde: string, begin: Tijdstip): Herhaling | null {
 /** Leest een .ics-bestand. Gooit nooit; onbruikbare onderdelen tellen als overgeslagen. */
 export function leesIcs(tekst: string): IcsUitkomst {
   const regels = ontvouw(tekst);
-  const uit: IcsUitkomst = { afspraken: [], afgezegd: [], overgeslagen: 0 };
+  const uit: IcsUitkomst = { afspraken: [], afgezegd: [], antwoorden: [], overgeslagen: 0 };
   const uitzonderingen = new Map<string, string[]>();
+  // VTIMEZONE-blokken per TZID en welke afspraak welke TZID gebruikt.
+  const zoneblokken = new Map<string, string[]>();
+  const zoneVan = new Map<Afspraak, string>();
+  let zoneblok: string[] | null = null;
   let blok: string[] | null = null;
   let diepte = 0;
   for (const ruw of regels) {
     const r = leesRegel(ruw);
     if (!r) continue;
+    if (zoneblok) {
+      zoneblok.push(ruw);
+      if (r.naam === "TZID") zoneblokken.set(r.waarde.trim(), zoneblok);
+      if (r.naam === "END" && r.waarde.toUpperCase() === "VTIMEZONE") zoneblok = null;
+      continue;
+    }
     if (!blok) {
       if (r.naam === "METHOD") uit.methode = r.waarde.trim().toUpperCase();
+      if (r.naam === "BEGIN" && r.waarde.toUpperCase() === "VTIMEZONE") zoneblok = [ruw];
       if (r.naam === "BEGIN" && r.waarde.toUpperCase() === "VEVENT") {
         blok = [];
         diepte = 0;
@@ -217,6 +237,7 @@ export function leesIcs(tekst: string): IcsUitkomst {
           uitzonderingen.set(a.afspraak.id, lijst);
           a.afspraak.id = `${a.afspraak.id}#${a.vervangt}`;
         }
+        if (a.tzid) zoneVan.set(a.afspraak, a.tzid);
         uit.afspraken.push(a.afspraak);
       }
       blok = null;
@@ -229,6 +250,17 @@ export function leesIcs(tekst: string): IcsUitkomst {
   for (const a of uit.afspraken) {
     const extra = uitzonderingen.get(a.id);
     if (extra && a.herhaling) a.uitzonderingen = [...new Set([...(a.uitzonderingen ?? []), ...extra])];
+  }
+  for (const [a, tzid] of zoneVan) {
+    const z = zoneblokken.get(tzid);
+    // Een blok dat de agenda zelf zo zou afleiden (eigen export) hoeft niet bewaard.
+    const iana = ianaZone(tzid);
+    if (z && !(iana === tzid && vtimezone(iana, leesTijd(a.begin).getFullYear()).join("\n") === z.join("\n"))) a.zoneblok = z;
+  }
+  if (uit.methode === "REPLY") {
+    for (const a of uit.afspraken)
+      for (const [adres, status] of Object.entries(a.deelnemerstatus ?? {})) uit.antwoorden.push({ uid: a.id.split("#")[0], adres, status });
+    uit.afspraken = [];
   }
   if (uit.methode === "CANCEL") {
     uit.afgezegd.push(...uit.afspraken.map((a) => a.id));
@@ -243,7 +275,9 @@ function adres(waarde: string) {
   return waarde.replace(/^mailto:/i, "").trim();
 }
 
-function leesVevent(blok: string[], uit: IcsUitkomst): { afspraak: Afspraak; vervangt?: string } | null {
+const DEELNAMES = new Set(["ACCEPTED", "TENTATIVE", "DECLINED"]);
+
+function leesVevent(blok: string[], uit: IcsUitkomst): { afspraak: Afspraak; vervangt?: string; tzid?: string } | null {
   const velden = new Map<string, Regel[]>();
   const extra: string[] = [];
   let diepte = 0;
@@ -294,6 +328,12 @@ function leesVevent(blok: string[], uit: IcsUitkomst): { afspraak: Afspraak; ver
   if (org) afspraak.organisator = adres(org.waarde);
   const deelnemers = (velden.get("ATTENDEE") ?? []).map((r) => adres(r.waarde)).filter(Boolean);
   if (deelnemers.length) afspraak.deelnemers = deelnemers;
+  const status: Record<string, Deelname> = {};
+  for (const r of velden.get("ATTENDEE") ?? []) {
+    const p = r.params.PARTSTAT?.toUpperCase();
+    if (adres(r.waarde) && p && DEELNAMES.has(p)) status[adres(r.waarde).toLowerCase()] = p as Deelname;
+  }
+  if (Object.keys(status).length) afspraak.deelnemerstatus = status;
   const gewijzigd = een("LAST-MODIFIED") ?? een("DTSTAMP");
   const g = gewijzigd ? leesIcsTijd(gewijzigd.waarde, gewijzigd.params) : null;
   if (g && !g.heleDag) afspraak.gewijzigd = g.datum.toISOString();
@@ -310,7 +350,7 @@ function leesVevent(blok: string[], uit: IcsUitkomst): { afspraak: Afspraak; ver
   if (extra.length) afspraak.extra = extra;
   const rid = een("RECURRENCE-ID");
   const vervangt = rid ? leesIcsTijd(rid.waarde, rid.params) : null;
-  return { afspraak, vervangt: vervangt ? begintijdTekst(vervangt.datum, vervangt.heleDag) : undefined };
+  return { afspraak, vervangt: vervangt ? begintijdTekst(vervangt.datum, vervangt.heleDag) : undefined, tzid: zone?.replace(/^"|"$/g, "") };
 }
 
 // ---------------------------------------------------------------- schrijven
@@ -439,7 +479,7 @@ function rrule(h: Herhaling) {
 }
 
 export interface SchrijfOpties {
-  methode?: "PUBLISH" | "REQUEST";
+  methode?: "PUBLISH" | "REQUEST" | "REPLY" | "CANCEL";
   /** Tijdzone voor tijden; standaard die van dit systeem. */
   zone?: string | null;
   nu?: Date;
@@ -451,12 +491,22 @@ export function schrijfIcs(afspraken: Afspraak[], opties: SchrijfOpties = {}): s
   const nu = opties.nu ?? new Date();
   const regels = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//OpenAEC Foundation//Open Office Studio//NL", "CALSCALE:GREGORIAN"];
   if (opties.methode) regels.push(`METHOD:${opties.methode}`);
-  const metTijd = afspraken.filter((a) => !a.heleDag);
-  if (zone && zone !== "UTC" && metTijd.length) regels.push(...vtimezone(zone, leesTijd(metTijd[0].begin).getFullYear()));
-  const tijd = (naam: string, d: Date, heleDag: boolean) =>
+  // Een VTIMEZONE uit de bron gaat ongewijzigd terug (#100); de afspraak houdt dan haar eigen TZID.
+  const eigenTzid = (a: Afspraak) => (a.heleDag ? undefined : a.zoneblok?.map(leesRegel).find((r) => r?.naam === "TZID")?.waarde.trim());
+  const bewaard = new Map<string, string[]>();
+  for (const a of afspraken) {
+    const tzid = eigenTzid(a);
+    if (tzid && !bewaard.has(tzid)) bewaard.set(tzid, a.zoneblok!);
+  }
+  for (const z of bewaard.values()) regels.push(...z);
+  const metTijd = afspraken.filter((a) => !a.heleDag && !eigenTzid(a));
+  if (zone && zone !== "UTC" && metTijd.length && !bewaard.has(zone)) regels.push(...vtimezone(zone, leesTijd(metTijd[0].begin).getFullYear()));
+  const inZone = (naam: string, d: Date, heleDag: boolean) =>
     heleDag ? `${naam};VALUE=DATE:${icsDatum(d)}` : zone === "UTC" ? `${naam}:${icsUtc(d)}` : zone ? `${naam};TZID=${zone}:${icsInZone(d, zone)}` : `${naam}:${icsLokaal(d)}`;
   for (const a of afspraken) {
     const [uid, vervangt] = a.id.split("#");
+    const tzid = eigenTzid(a);
+    const tijd = (naam: string, d: Date, heleDag: boolean) => (tzid && !heleDag ? `${naam};TZID=${tzid}:${icsInZone(d, ianaZone(tzid) ?? "")}` : inZone(naam, d, heleDag));
     regels.push("BEGIN:VEVENT", `UID:${uid}`, `DTSTAMP:${icsUtc(nu)}`);
     if (vervangt) regels.push(tijd("RECURRENCE-ID", leesTijd(vervangt), a.heleDag));
     regels.push(tijd("DTSTART", leesTijd(a.begin), a.heleDag), tijd("DTEND", leesTijd(a.eind), a.heleDag));
@@ -466,7 +516,11 @@ export function schrijfIcs(afspraken: Afspraak[], opties: SchrijfOpties = {}): s
     if (a.herhaling) regels.push(`RRULE:${rrule(a.herhaling)}`);
     if (a.uitzonderingen?.length) regels.push(...a.uitzonderingen.map((u) => tijd("EXDATE", leesTijd(u), a.heleDag)));
     if (a.organisator) regels.push(`ORGANIZER:mailto:${a.organisator}`);
-    for (const d of a.deelnemers ?? []) regels.push(`ATTENDEE;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION;RSVP=TRUE:mailto:${d}`);
+    for (const d of a.deelnemers ?? []) {
+      const status = a.deelnemerstatus?.[d.toLowerCase()];
+      regels.push(status ? `ATTENDEE;PARTSTAT=${status}:mailto:${d}` : `ATTENDEE;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION;RSVP=TRUE:mailto:${d}`);
+    }
+    if (opties.methode === "CANCEL") regels.push("STATUS:CANCELLED");
     const g = new Date(a.gewijzigd);
     if (!Number.isNaN(g.getTime())) regels.push(`LAST-MODIFIED:${icsUtc(g)}`);
     regels.push(...(a.extra ?? []));

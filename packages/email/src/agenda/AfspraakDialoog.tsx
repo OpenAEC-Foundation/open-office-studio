@@ -483,6 +483,16 @@ export function AfspraakDialoog({
           {t("agenda.dialog.attendees")}
           <input value={deelnemers} onChange={(e) => setDeelnemers(e.target.value)} placeholder="naam@voorbeeld.nl" />
         </label>
+        {(afspraak.deelnemers?.length ?? 0) > 0 && (
+          <ul className="agenda-deelnemers" aria-label={t("agenda.dialog.attendees")}>
+            {afspraak.deelnemers!.map((adres) => (
+              <li key={adres}>
+                <span>{adres}</span>
+                <small>{t(`agenda.invitation.status.${afspraak.deelnemerstatus?.[adres.toLowerCase()] ?? "NONE"}`)}</small>
+              </li>
+            ))}
+          </ul>
+        )}
         {afspraak.organisator && <small className="email-hint">{t("agenda.dialog.organizer", { email: afspraak.organisator })}</small>}
         <label>
           {t("agenda.dialog.description")}

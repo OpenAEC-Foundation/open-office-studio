@@ -68,6 +68,7 @@ import {
 } from "./opslag";
 import { KalenderDialoog } from "./KalenderDialoog";
 import { AfspraakDialoog, Weblinks, type Bereik } from "./AfspraakDialoog";
+import { afzegBijlage, isOrganisator } from "./uitnodiging";
 import "./agenda.css";
 
 /** Extra klassen voor een afspraak die vrij laat of privé is. */
@@ -349,9 +350,33 @@ export default function Agenda(props: AgendaProps) {
       const uid = a.id.split("#")[0];
       // Een reeks gaat weg met de keren die eruit zijn losgemaakt.
       wijzig((l) => l.filter((x) => (a.herhaling ? x.id.split("#")[0] !== uid : x.id !== a.id)));
+      // De hele afspraak is weg: de deelnemers kunnen een afzegging krijgen (#104).
+      void biedAfzeggingAan(a);
     } else return;
     setBewerking(null);
     setGekozen(null);
+  }
+
+  /** Vraagt de organisator of de deelnemers een afzegging (METHOD:CANCEL) krijgen en zet die klaar. */
+  async function biedAfzeggingAan(a: Afspraak) {
+    if (!props.verstuur || !a.deelnemers?.length || !isOrganisator(a, props.eigenAdres)) return;
+    const titel = a.titel || t("agenda.noTitle");
+    const keuze = await vraag({
+      titel,
+      tekst: t("agenda.invitation.cancelText"),
+      knoppen: [
+        { waarde: "nee", label: t("agenda.invitation.cancelSkip") },
+        { waarde: "ja", label: t("agenda.invitation.cancelSend"), soort: "primair" },
+      ],
+      annuleer: "nee",
+    });
+    if (keuze !== "ja") return;
+    props.verstuur({
+      aan: parseAdressen(a.deelnemers.join(", ")),
+      onderwerp: t("agenda.invitation.cancelSubject", { title: titel }),
+      tekst: [titel, formatDatum(leesTijd(a.begin), { dateStyle: "full" }), a.locatie].filter(Boolean).join("\n"),
+      bijlagen: [afzegBijlage(a, props.eigenAdres, { zone: actieveZone })],
+    });
   }
 
   async function verplaats(v: Voorkomen, begin: Date, eind: Date, heleDag = v.afspraak.heleDag) {
