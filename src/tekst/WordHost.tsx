@@ -1,7 +1,7 @@
 /**
  * Altijd gemonteerde host van de Word-functies (W4) in een tekst-editor:
  * het zoekvenster en Ga naar (#29), de tabel- en afbeeldingsvensters (#48,
- * #49), en de aanmelding van die vensters bij het rechtermuismenu
+ * #49), afbeeldingen die op het document worden gesleept (#17), en de aanmelding van die vensters bij het rechtermuismenu
  * (src/tekst/menu/opdrachten.ts). Alleen de zichtbare editor meldt aan.
  */
 import { useContext, useEffect } from "react";
@@ -14,7 +14,8 @@ import { fout } from "./gedeeld/engine";
 import { ZoekHost } from "./zoeken/ZoekPaneel";
 import { TabelVenster, openTekstNaarTabel, splitsHuidigeTabel } from "./tabel/TabelIndeling";
 import { kolommenGelijk } from "./tabel/opdrachten";
-import { AfbeeldingVenster, kiesNieuweAfbeelding } from "./afbeelding/AfbeeldingGroepen";
+import { AfbeeldingVenster, kiesNieuweAfbeelding, leesBeeld } from "./afbeelding/AfbeeldingGroepen";
+import { neergezetteBeelden, zetBeeldenNeer } from "./afbeelding/neerzetten";
 import { MarkeringVoorbeeld, WijzigingenPaneel, wijzigingenWinkel } from "./wijzigingen/Wijzigingen";
 import { usePaneelStaat } from "./zoeken/paneelstaat";
 import { VergelijkVenster, neemPaneelVerzoek } from "./wijzigingen/VergelijkVenster";
@@ -69,6 +70,27 @@ export function WordHost() {
     ];
     return () => afmelden.forEach((weg) => weg());
   }, [zichtbaar, api, apis.herlaad]);
+
+  // Een afbeelding op het document slepen voegt haar in op die plek (#17,
+  // browser); andere bestanden opent de werkruimte zoals altijd.
+  useEffect(() => {
+    if (!zichtbaar) return;
+    const los = (e: DragEvent) => {
+      const doel = e.target;
+      if (!(doel instanceof Element) || !doel.closest(".office-tekst .docx-editor__viewport") || doel.closest("[hidden], [inert]")) return;
+      const bestanden = neergezetteBeelden([...(e.dataTransfer?.files ?? [])]);
+      if (!bestanden || !api()?.commands.getState("insertImage").enabled) return;
+      // De werkruimte slaat een drop over die hier al is afgehandeld.
+      e.preventDefault();
+      const punt = { x: e.clientX, y: e.clientY };
+      void Promise.all(bestanden.map(async (bestand) => ({ naam: bestand.name, ...(await leesBeeld(bestand)) })))
+        .then((beelden) => zetBeeldenNeer(api(), punt, beelden))
+        .then(() => api()?.focus())
+        .catch((error) => recent.meld(fout(error)));
+    };
+    document.addEventListener("drop", los, true);
+    return () => document.removeEventListener("drop", los, true);
+  }, [zichtbaar, api]);
 
   // Enginevensters (Cel splitsen, Eigenschappen, Koppeling) krijgen de focus,
   // zodat Esc en Tab erin werken.
