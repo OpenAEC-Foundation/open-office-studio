@@ -1082,7 +1082,7 @@ function Werkruimte({
           />
         );
       case "relaties":
-        return <RelatieVenster werkkopie={werkkopie} relaties={objecten.relaties} tabellen={objecten.tabellen} onGewijzigd={structuurGewijzigd} />;
+        return <RelatieVenster werkkopie={werkkopie} relaties={objecten.relaties} tabellen={objecten.tabellen} onGewijzigd={structuurGewijzigd} onExporteerDiagram={(naam, svg) => void bewaarTekst(naam, svg, "image/svg+xml")} />;
       case "opbouw":
         return werkkopie.rapport ? <OpbouwRapportWeergave rapport={werkkopie.rapport} onExporteer={exporteerOpbouw} /> : null;
       default:
