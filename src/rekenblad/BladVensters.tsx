@@ -10,6 +10,7 @@ import {
   bladVerplaatsen,
   kopieNaam,
 } from "./bladen";
+import { bladgroep } from "./bladgroep";
 import {
   andereWerkmappen,
   bladNaarWerkmap,
@@ -26,8 +27,11 @@ export function BladVerwijderen({
 }) {
   const { t } = useTranslation("spreadsheet");
   const info = api.handle.sheetInfo();
-  const houdtZichtbaarBlad =
-    bladenLijst(api).filter((b) => !b.verborgen).length > 1;
+  const [groep] = useState(() => bladgroep(api.handle));
+  const weg = groep.length ? groep : [info.activeSheet];
+  const houdtZichtbaarBlad = bladenLijst(api).some(
+    (b) => !b.verborgen && !weg.includes(b.index),
+  );
   const naam = info.sheetNames[info.activeSheet] ?? "";
   const [status, setStatus] = useState("");
   return (
@@ -37,14 +41,18 @@ export function BladVerwijderen({
         onSubmit={async (e) => {
           e.preventDefault();
           try {
-            await bladVerwijderen(api);
+            await bladVerwijderen(api, weg);
             sluiten();
           } catch (fout) {
             setStatus(tekstVan(fout));
           }
         }}
       >
-        <p>{t("sheets.deleteQuestion", { name: naam })}</p>
+        <p>
+          {groep.length
+            ? t("sheets.deleteQuestionGroup", { number: groep.length })
+            : t("sheets.deleteQuestion", { name: naam })}
+        </p>
         <p className="rekenblad-hint">{t("sheets.deleteUndo")}</p>
         <div className="rekenblad-knoppen">
           <button type="button" onClick={sluiten} autoFocus>

@@ -1,6 +1,7 @@
 import type { XlsxEditorApi } from "@betteroffice/xlsx-react";
 import i18next from "../i18n/config";
 import { leesBladZichtbaarheid, verborgenBladMelding } from "../rekenblad/bladzichtbaarheid";
+import { groepsStappen } from "../rekenblad/bladgroep";
 import { meldWijziging, zichtbaarElement } from "./editorApi";
 import { filtersNaOps } from "./rekenblad-filter";
 import type {
@@ -357,15 +358,18 @@ export async function bladInvoegen(api: XlsxEditorApi) {
   await gaNaarBlad(api, index);
 }
 
-export async function bladVerwijderen(api: XlsxEditorApi) {
-  const info = api.handle.sheetInfo();
-  const zichtbaar = leesBladZichtbaarheid(api.handle).filter(b => !b.verborgen);
-  if (zichtbaar.length < 2)
-    throw new Melding(melding("keepOneSheet"));
-  const index = info.activeSheet;
-  const doel = zichtbaar.find(b => b.index !== index)!.index;
-  await voerOpsUit(api, [{ type: "removeSheet", index }]);
-  await gaNaarBlad(api, doel > index ? doel - 1 : doel);
+/** Verwijdert het actieve blad, of alle opgegeven bladen in één stap. */
+export async function bladVerwijderen(api: XlsxEditorApi, bladen?: number[]) {
+  const weg = bladen?.length ? bladen : [api.handle.sheetInfo().activeSheet];
+  const doel = leesBladZichtbaarheid(api.handle).find(
+    (b) => !b.verborgen && !weg.includes(b.index),
+  )?.index;
+  if (doel === undefined) throw new Melding(melding("keepOneSheet"));
+  await voerOpsUit(
+    api,
+    [...weg].sort((a, b) => b - a).map((index) => ({ type: "removeSheet", index })),
+  );
+  await gaNaarBlad(api, doel - weg.filter((i) => i < doel).length);
 }
 
 export async function bladHernoemen(api: XlsxEditorApi, naam: string) {
@@ -417,7 +421,7 @@ export async function autoSomInvoegen(api: XlsxEditorApi) {
   if (!plan)
     throw new Melding(melding("autoSumNoNumbers"));
   if (plan.soort === "cel") {
-    await bewerk(api, [
+    await bewerk(api, groepsStappen(api.handle, [
       {
         op: "setFormulas",
         target: doel(sheetId, {
@@ -428,7 +432,7 @@ export async function autoSomInvoegen(api: XlsxEditorApi) {
         }),
         formulas: [[`SUM(${bereikA1(plan.bron)})`]],
       },
-    ]);
+    ]));
     api.selectCells(blad, { anchor: plan.doel, focus: plan.doel });
     return;
   }
@@ -437,7 +441,7 @@ export async function autoSomInvoegen(api: XlsxEditorApi) {
     formules.push(
       `SUM(${kolomLetters(c)}${plan.vanaf + 1}:${kolomLetters(c)}${plan.tot + 1})`,
     );
-  await bewerk(api, [
+  await bewerk(api, groepsStappen(api.handle, [
     {
       op: "setFormulas",
       target: doel(sheetId, {
@@ -448,7 +452,7 @@ export async function autoSomInvoegen(api: XlsxEditorApi) {
       }),
       formulas: [formules],
     },
-  ]);
+  ]));
 }
 
 const tekstveld = (element: Element | null): element is HTMLElement =>
@@ -478,7 +482,7 @@ export async function datumTijdInvoegen(api: XlsxEditorApi, tijd: boolean) {
     left: focus.col,
     right: focus.col,
   });
-  await bewerk(api, [
+  await bewerk(api, groepsStappen(api.handle, [
     {
       op: "setCellInputs",
       target,
@@ -489,18 +493,18 @@ export async function datumTijdInvoegen(api: XlsxEditorApi, tijd: boolean) {
       target,
       format: { type: "custom", pattern: tijd ? TIJDNOTATIE : DATUMNOTATIE },
     },
-  ]);
+  ]));
 }
 
 export async function datumnotatie(api: XlsxEditorApi) {
   const { sheetId, bereik } = leesSelectie(api);
-  await bewerk(api, [
+  await bewerk(api, groepsStappen(api.handle, [
     {
       op: "setNumberFormat",
       target: doel(sheetId, bereik),
       format: { type: "custom", pattern: DATUMNOTATIE },
     },
-  ]);
+  ]));
 }
 
 /** Klembord via de eigen toetsafhandeling van de engine. */

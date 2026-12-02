@@ -35,6 +35,7 @@ import { installeerBladBeveiliging, installeerBeveiligdeSelectie } from "./reken
 import { bereidVoorwaardelijkeWeergave } from "./rekenblad/voorwaardelijke-weergave";
 import { bereidBladEigenschappen } from "./rekenblad/bladEigenschappen";
 import { bereidGroepen } from "./rekenblad/groepsbediening";
+import { installeerBladgroep } from "./rekenblad/bladgroep";
 import { metBeginregio } from "./rekenblad/werkmapregio";
 import { intlLocale } from "./i18n/config";
 import { useHerladen } from "./grafieken/ui/herladen";
@@ -409,6 +410,8 @@ export default function OfficeEditor(props: EditorProps) {
       bereidBladEigenschappen(api.handle, herladenRecent.current.bytes);
       bereidVoorwaardelijkeWeergave(api.handle);
       bereidGroepen(api.handle, herladenRecent.current.bytes);
+      // Na validatie en beveiliging, zodat die ook de groepsbewerking toetsen.
+      installeerBladgroep(api.handle);
       bereidRasterWeergave(api, herladenRecent.current.bytes, recent.current.naam);
       setRekenbladApi(api);
       const stopWijziging = registreerWijziging(api.handle, () =>
