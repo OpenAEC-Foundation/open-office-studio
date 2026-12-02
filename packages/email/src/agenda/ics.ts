@@ -345,6 +345,13 @@ const twee = (n: number) => String(n).padStart(2, "0");
 const icsDatum = (d: Date) => `${d.getFullYear()}${twee(d.getMonth() + 1)}${twee(d.getDate())}`;
 const icsLokaal = (d: Date) => `${icsDatum(d)}T${twee(d.getHours())}${twee(d.getMinutes())}${twee(d.getSeconds())}`;
 const icsUtc = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+/** Het tijdstip als wandklok in `zone` (die kan van de systeemzone afwijken). */
+function icsInZone(d: Date, zone: string) {
+  const f = formatter(zone);
+  if (!f) return icsLokaal(d);
+  const delen = Object.fromEntries(f.formatToParts(d).map((p) => [p.type, p.value]));
+  return `${delen.year}${delen.month}${delen.day}T${twee(+delen.hour % 24)}${delen.minute}${delen.second}`;
+}
 
 /** De tijdzone van dit systeem (IANA), of null als die onbekend is. */
 export function lokaleZone(): string | null {
@@ -433,7 +440,7 @@ export function schrijfIcs(afspraken: Afspraak[], opties: SchrijfOpties = {}): s
   const metTijd = afspraken.filter((a) => !a.heleDag);
   if (zone && zone !== "UTC" && metTijd.length) regels.push(...vtimezone(zone, leesTijd(metTijd[0].begin).getFullYear()));
   const tijd = (naam: string, d: Date, heleDag: boolean) =>
-    heleDag ? `${naam};VALUE=DATE:${icsDatum(d)}` : zone === "UTC" ? `${naam}:${icsUtc(d)}` : zone ? `${naam};TZID=${zone}:${icsLokaal(d)}` : `${naam}:${icsLokaal(d)}`;
+    heleDag ? `${naam};VALUE=DATE:${icsDatum(d)}` : zone === "UTC" ? `${naam}:${icsUtc(d)}` : zone ? `${naam};TZID=${zone}:${icsInZone(d, zone)}` : `${naam}:${icsLokaal(d)}`;
   for (const a of afspraken) {
     const [uid, vervangt] = a.id.split("#");
     regels.push("BEGIN:VEVENT", `UID:${uid}`, `DTSTAMP:${icsUtc(nu)}`);
