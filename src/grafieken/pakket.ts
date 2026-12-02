@@ -13,6 +13,7 @@ export const REL = {
   drawing: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing",
   package: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/package",
   worksheet: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet",
+  chartsheet: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/chartsheet",
   officeDocument: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument",
   slide: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide",
 };
@@ -21,6 +22,7 @@ export const TYPE = {
   drawing: "application/vnd.openxmlformats-officedocument.drawing+xml",
   xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   worksheet: "application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml",
+  chartsheet: "application/vnd.openxmlformats-officedocument.spreadsheetml.chartsheet+xml",
   rels: "application/vnd.openxmlformats-package.relationships+xml",
 };
 

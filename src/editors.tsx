@@ -62,6 +62,7 @@ import { leesBewaardeInstellingen } from "./instellingen";
 import { noteerNieuweOpmerkingInitialen } from "./tekst/opmerkingen/initialen";
 import { herstelLijstvervolg } from "./tekst/lijst/vervolg";
 import { laadTekenobjecten, metTekenAnkers } from "./rekenblad/tekenAnkers";
+import { laadGrafiekbladen } from "./grafieken/ui/Grafiekblad";
 import { maakMarkeringenPlugin } from "./tekst/pagina/Markeringen";
 import { bereidTekstOpslagVoor } from "./tekst/gedeeld/opslagvoorbereiding";
 import { useSamen, useSamenVerbinding } from "./samen/samen";
@@ -442,6 +443,7 @@ export default function OfficeEditor(props: EditorProps) {
       });
       laadFiltersUitBestand(api, herladenRecent.current.bytes);
       laadTekenobjecten(api.handle, herladenRecent.current.bytes);
+      laadGrafiekbladen(api.handle, herladenRecent.current.bytes);
       herladenRecent.current.naXlsx(api);
       return () => {
         stopWijziging();

@@ -1,7 +1,7 @@
 import { useContext, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { XlsxEditorApi } from "@betteroffice/xlsx-react";
 import type { XlsxCellRead } from "@betteroffice/xlsx";
-import { ChartColumnBig, ChartPie, Pencil, Trash2, Database, Type as TypeIcoon, ListTree } from "lucide-react";
+import { ChartColumnBig, ChartPie, Pencil, Trash2, Database, Type as TypeIcoon, ListTree, FileChartColumn } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import i18next from "../../i18n/config";
 import { formatGetal } from "../../i18n/opmaak";
@@ -13,9 +13,11 @@ import { bladVerwijzing, standaardModel, type Bereik, type Cel } from "../model.
 import { GrafiekFout, LIMIETEN } from "../fouten.ts";
 import {
   bladmodelXlsx,
+  bladnamen,
   bewerkGrafiek,
   leesGrafiek,
   lijstGrafieken,
+  verplaatsGrafiekNaarEigenBlad,
   verwijderGrafiek,
   voegGrafiekToeXlsx,
   type GrafiekVerwijzing,
@@ -261,7 +263,18 @@ export function useRekenbladGrafieken() {
       vraagVerwijderen(g);
     });
 
-  return { venster, geselecteerd: !!geselecteerd, invoegen, bewerken, verwijderen, alleGrafieken, beschikbaar: !!api && !!herlaad };
+  /** Zet de geselecteerde grafiek op een eigen grafiekblad achteraan in het werkboek. */
+  const naarEigenBlad = () =>
+    uitvoeren(async () => {
+      const { herlaad } = vereist();
+      const bytes = await herlaad.bytes();
+      const g = await geselecteerdeGrafiek(bytes);
+      if (!g) throw new GrafiekFout(t("errors.selectChartFirst"));
+      const r = verplaatsGrafiekNaarEigenBlad(bytes, g, vrijeBladnaam(bladnamen(bytes)));
+      herlaad.vervang(r.bytes, { blad: r.blad });
+    });
+
+  return { venster, geselecteerd: !!geselecteerd, invoegen, bewerken, verwijderen, naarEigenBlad, alleGrafieken, beschikbaar: !!api && !!herlaad };
 }
 export type RekenbladGrafieken = ReturnType<typeof useRekenbladGrafieken>;
 
@@ -308,6 +321,9 @@ export function Grafiekontwerp({ g, uit }: { g: RekenbladGrafieken; uit?: boolea
       </Groep>
       <Groep naam={t("ribbon.layout")}>
         <Knop naam={t("ribbon.titleAndLegend")} icoon={TypeIcoon} groot uit={uit} doe={g.bewerken} />
+      </Groep>
+      <Groep naam={t("ribbon.location")}>
+        <Knop naam={t("ribbon.moveToOwnSheet")} icoon={FileChartColumn} groot uit={uit} doe={g.naarEigenBlad} />
       </Groep>
       <Groep naam={t("ribbon.delete")}>
         <Knop naam={t("ribbon.deleteChart")} icoon={Trash2} groot uit={uit} doe={g.verwijderen} />
