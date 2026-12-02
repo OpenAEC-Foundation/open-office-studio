@@ -841,9 +841,14 @@ export function TekstStatus({
     let frame = 0;
     let selectieFrame = 0;
     let gekoppeld: HTMLElement | null = null;
+    // Het totaal dat de engine na een volledige indeling meldt. De gewone
+    // teller kan na een grote plakactie op het oude aantal blijven staan
+    // zolang alleen de zichtbare pagina's zijn opgebouwd (#366).
+    let bevestigd: number | undefined;
+    let ronde = 0;
     const paginas = (ref: DocxEditorRef) => {
       const huidig = ref.getCurrentPage(),
-        totaal = ref.getTotalPages();
+        totaal = bevestigd ?? ref.getTotalPages();
       setPagina((oud) =>
         oud.huidig === huidig && oud.totaal === totaal
           ? oud
@@ -852,6 +857,16 @@ export function TekstStatus({
     };
     const tel = (ref: DocxEditorRef) => {
       clearTimeout(wachten);
+      const dezeRonde = ++ronde;
+      bevestigd = undefined;
+      ref
+        .whenLayoutComplete({ timeoutMs: 120_000 })
+        .then((totaal) => {
+          if (!actief || dezeRonde !== ronde || !(totaal > 0)) return;
+          bevestigd = totaal;
+          paginas(ref);
+        })
+        .catch(() => {});
       wachten = setTimeout(() => {
         leesAlleAlineas(ref)
           .then((alineas) => {
