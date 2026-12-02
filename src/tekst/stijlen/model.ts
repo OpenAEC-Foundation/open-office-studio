@@ -687,3 +687,28 @@ export function directeOpmaak(document: Document | null | undefined, paraId: str
   loop(alinea.content ?? []);
   return { styleId, alinea: eigen as ParagraphFormatting, runs };
 }
+
+/**
+ * Het lettertype dat het lint toont. De engine meldt alleen een waarde als er
+ * tekst met dat lettertype is; in een lege alinea of op een plek zonder eigen
+ * tekenopmaak blijft het vak dan leeg ("gemengd") en lijkt het lettertype te
+ * verspringen. Zonder selectie geldt daarom wat typen daar oplevert: de
+ * opmaak van de cursor, anders de alineastijl met de documentstandaard.
+ * Bij een selectie met verschillende lettertypen blijft het vak leeg; zolang
+ * de engine nog geen selectie meldde, geldt de standaard alineastijl.
+ */
+export function lettertypeVoorLint(
+  engineWaarde: unknown,
+  stand: {
+    selectie: { hasSelection: boolean; textFormatting?: TextFormatting; styleId: string | null } | null;
+    stijlen: StyleDefinitions | undefined;
+    thema?: Theme | null;
+  },
+): string {
+  if (typeof engineWaarde === "string" && engineWaarde) return engineWaarde;
+  const { selectie, stijlen, thema } = stand;
+  // Nog geen selectie gemeld (net geopend): de standaard alineastijl.
+  if (!selectie) return losOp(stijlen, null, thema).lettertype ?? "";
+  if (selectie.hasSelection) return "";
+  return themaLettertype(selectie.textFormatting?.fontFamily, thema) ?? losOp(stijlen, selectie.styleId, thema).lettertype ?? "";
+}
