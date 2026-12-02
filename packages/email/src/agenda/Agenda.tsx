@@ -243,7 +243,14 @@ export default function Agenda(props: AgendaProps) {
   }
 
   function verplaats(v: Voorkomen, begin: Date, eind: Date, heleDag = v.afspraak.heleDag) {
-    if (v.afspraak.herhaling) return;
+    const tijden = { heleDag, begin: begintijdTekst(begin, heleDag), eind: begintijdTekst(heleDag ? beginVanDag(eind) : eind, heleDag), gewijzigd: new Date().toISOString() };
+    if (v.afspraak.herhaling) {
+      // Eén keer uit de reeks verslepen: de reeks slaat die keer over en er komt een losse afspraak voor in de plaats.
+      const los: Afspraak = { ...v.afspraak, ...tijden, id: `${v.afspraak.id.split("#")[0]}#${v.sleutel}`, herhaling: undefined, uitzonderingen: undefined };
+      wijzig((l) => [...l.map((a) => (a.id === v.afspraak.id ? { ...a, uitzonderingen: [...new Set([...(a.uitzonderingen ?? []), v.sleutel])], gewijzigd: los.gewijzigd } : a)), los]);
+      setGekozen({ id: los.id, sleutel: los.begin });
+      return;
+    }
     wijzig((l) =>
       l.map((a) =>
         a.id === v.afspraak.id
@@ -260,6 +267,27 @@ export default function Agenda(props: AgendaProps) {
     wijzig((l) => [...l, kopie]);
     setGekozen({ id: kopie.id, sleutel: kopie.begin });
     setBewerking({ afspraak: kopie, nieuw: false });
+  }
+
+  // Ctrl+C onthoudt de gekozen afspraak; Ctrl+V zet een kopie op de getoonde dag, op dezelfde tijd.
+  const gekopieerd = useRef<Voorkomen | null>(null);
+  function plak() {
+    const bron = gekopieerd.current;
+    if (!bron) return;
+    const begin = new Date(datum.getFullYear(), datum.getMonth(), datum.getDate(), bron.begin.getHours(), bron.begin.getMinutes());
+    const eind = new Date(begin.getTime() + (bron.eind.getTime() - bron.begin.getTime()));
+    const heleDag = bron.afspraak.heleDag;
+    const kopie: Afspraak = {
+      ...bron.afspraak,
+      id: nieuwId(),
+      herhaling: undefined,
+      uitzonderingen: undefined,
+      begin: begintijdTekst(begin, heleDag),
+      eind: begintijdTekst(heleDag ? beginVanDag(eind) : eind, heleDag),
+      gewijzigd: new Date().toISOString(),
+    };
+    wijzig((l) => [...l, kopie]);
+    setGekozen({ id: kopie.id, sleutel: kopie.begin });
   }
 
   // ---- Bestanden en e-mail ----
@@ -342,6 +370,8 @@ export default function Agenda(props: AgendaProps) {
     if (ctrl && e.altKey && ["1", "2", "3", "4"].includes(e.key)) return doe(() => setWeergave((["dag", "werkweek", "week", "maand"] as const)[+e.key - 1]));
     if (invoer) return;
     if (ctrl && !e.shiftKey && k === "z") return doe(maakOngedaan);
+    if (ctrl && !e.shiftKey && !e.altKey && k === "c" && gekozenKeer && !window.getSelection()?.toString()) return doe(() => (gekopieerd.current = gekozenKeer));
+    if (ctrl && !e.shiftKey && !e.altKey && k === "v" && gekopieerd.current) return doe(plak);
     if (ctrl || e.altKey) {
       if (e.altKey && (e.key === "ArrowLeft" || e.key === "ArrowRight")) return doe(() => setDatum((d) => verschuif(weergave, d, e.key === "ArrowLeft" ? -1 : 1)));
       return;
@@ -464,6 +494,7 @@ export default function Agenda(props: AgendaProps) {
               gekozen={gekozen}
               kies={(v) => setGekozen(v ? { id: v.afspraak.id, sleutel: v.sleutel } : null)}
               open={open}
+              verplaats={verplaats}
               naarDag={(d) => {
                 setDatum(d);
                 setWeergave("dag");
@@ -671,11 +702,10 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, naarDag, nieuw, verplaa
     doel.addEventListener("pointerup", los);
   }
 
-  function pak(e: React.PointerEvent, v: Voorkomen, soort: "verplaats" | "rek") {
+  function pak(e: React.PointerEvent, v: Voorkomen, soort: "verplaats" | "rek" | "rekBoven") {
     if (e.button !== 0) return;
     e.stopPropagation();
     kies(v);
-    if (v.afspraak.herhaling) return;
     const doel = e.currentTarget as HTMLElement;
     doel.setPointerCapture(e.pointerId);
     const startY = e.clientY;
@@ -691,6 +721,8 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, naarDag, nieuw, verplaa
       if (soort === "verplaats") {
         const begin = plusDagen(new Date(v.begin.getTime() + verschil), dagen);
         uitkomst = { begin, eind: new Date(begin.getTime() + (v.eind.getTime() - v.begin.getTime())) };
+      } else if (soort === "rekBoven") {
+        uitkomst = { begin: new Date(Math.min(v.eind.getTime() - KWARTIER, v.begin.getTime() + verschil)), eind: v.eind };
       } else {
         uitkomst = { begin: v.begin, eind: new Date(Math.max(v.begin.getTime() + KWARTIER, v.eind.getTime() + verschil)) };
       }
@@ -801,7 +833,8 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, naarDag, nieuw, verplaa
                       <strong>{v.afspraak.titel || t("agenda.noTitle")}</strong>
                       {!kort && <small>{tijdBereik(v, t)}</small>}
                       {!kort && v.afspraak.locatie && <small>{v.afspraak.locatie}</small>}
-                      {!v.afspraak.herhaling && <span className="agenda-rek" onPointerDown={(e) => pak(e, v, "rek")} aria-hidden="true" />}
+                      <span className="agenda-rek is-boven" onPointerDown={(e) => pak(e, v, "rekBoven")} aria-hidden="true" />
+                      <span className="agenda-rek" onPointerDown={(e) => pak(e, v, "rek")} aria-hidden="true" />
                     </div>
                   );
                 })}
@@ -832,7 +865,19 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, naarDag, nieuw, verplaa
 
 const PER_DAG = 3;
 
-function MaandRaster({ maand, dagen, keren, gekozen, kies, open, naarDag, nieuw }: RasterProps & { maand: number; nieuw: (d: Date) => void }) {
+function MaandRaster({
+  maand,
+  dagen,
+  keren,
+  gekozen,
+  kies,
+  open,
+  naarDag,
+  nieuw,
+  verplaats,
+}: RasterProps & { maand: number; nieuw: (d: Date) => void; verplaats: (v: Voorkomen, begin: Date, eind: Date, heleDag?: boolean) => void }) {
+  const gesleept = useRef<{ v: Voorkomen; dag: Date } | null>(null);
+  const [doeldag, setDoeldag] = useState<string | null>(null);
   const { t } = useTranslation("email");
   const vandaag = new Date();
   const dagnamen = dagen.slice(0, 7).map((d) => formatDatum(d, { weekday: "short" }));
@@ -879,6 +924,23 @@ function MaandRaster({ maand, dagen, keren, gekozen, kies, open, naarDag, nieuw 
                   onDoubleClick={(e) => {
                     if (!(e.target as HTMLElement).closest(".agenda-item, .agenda-maand-nummer, .agenda-meer")) nieuw(d);
                   }}
+                  data-doel={doeldag === datumTekst(d) || undefined}
+                  onDragOver={(e) => {
+                    if (!gesleept.current) return;
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = "move";
+                    if (doeldag !== datumTekst(d)) setDoeldag(datumTekst(d));
+                  }}
+                  onDrop={(e) => {
+                    const bron = gesleept.current;
+                    gesleept.current = null;
+                    setDoeldag(null);
+                    if (!bron) return;
+                    e.preventDefault();
+                    // Verschuift met het aantal dagen tussen de dag waar de afspraak werd opgepakt en deze dag.
+                    const dagen_ = Math.round((beginVanDag(d).getTime() - beginVanDag(bron.dag).getTime()) / 86_400_000);
+                    if (dagen_) verplaats(bron.v, plusDagen(bron.v.begin, dagen_), plusDagen(bron.v.eind, dagen_));
+                  }}
                 >
                   <button type="button" className="agenda-maand-nummer" onClick={() => naarDag(d)} aria-label={formatDatum(d, { dateStyle: "full" })}>
                     {d.getDate() === 1 ? formatDatum(d, { day: "numeric", month: "short" }) : d.getDate()}
@@ -890,6 +952,17 @@ function MaandRaster({ maand, dagen, keren, gekozen, kies, open, naarDag, nieuw 
                       className={`agenda-item agenda-maand-item ${kenmerk(v)} ${isBalk(v) ? "is-balk" : ""} ${isBalk(v) && v.begin < d && d.getDay() !== 1 ? "is-vervolg" : ""} ${isBalk(v) && v.eind > eind ? "loopt-door" : ""} ${isGekozen(v, gekozen) ? "is-gekozen" : ""}`}
                       onClick={() => kies(v)}
                       onDoubleClick={() => open(v)}
+                      draggable
+                      onDragStart={(e) => {
+                        gesleept.current = { v, dag: d };
+                        e.dataTransfer.effectAllowed = "move";
+                        e.dataTransfer.setData("text/plain", v.afspraak.titel);
+                        kies(v);
+                      }}
+                      onDragEnd={() => {
+                        gesleept.current = null;
+                        setDoeldag(null);
+                      }}
                       title={`${v.afspraak.titel || t("agenda.noTitle")} · ${tijdBereik(v, t)}`}
                     >
                       {!isBalk(v) && <small>{formatTijd(v.begin)}</small>}
