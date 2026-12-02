@@ -226,7 +226,7 @@ mod tests {
     }
 
     #[test]
-    fn hooguit_twintig_en_vastgezette_blijven() {
+    fn hooguit_het_maximum_en_vastgezette_blijven() {
         let mut l = Vec::new();
         voeg_toe(&mut l, "/vast.docx".into(), 0);
         l[0].vast = true;
@@ -236,7 +236,8 @@ mod tests {
         assert_eq!(l.len(), MAX);
         assert_eq!(l[0].pad, PathBuf::from("/vast.docx"));
         assert_eq!(l[1].pad, PathBuf::from("/30.docx"));
-        assert!(!l.iter().any(|i| i.pad == PathBuf::from("/11.docx")));
+        assert!(!l.iter().any(|i| i.pad == PathBuf::from("/6.docx")));
+        assert!(l.iter().any(|i| i.pad == PathBuf::from("/7.docx")));
         // Opnieuw openen houdt het vastzetten vast.
         voeg_toe(&mut l, "/vast.docx".into(), 99);
         assert!(l[0].vast);
