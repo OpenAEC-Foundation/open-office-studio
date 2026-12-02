@@ -836,6 +836,20 @@ function MaandRaster({ maand, dagen, keren, gekozen, kies, open, naarDag, nieuw 
   const { t } = useTranslation("email");
   const vandaag = new Date();
   const dagnamen = dagen.slice(0, 7).map((d) => formatDatum(d, { weekday: "short" }));
+  // De dag waarvan alle afspraken zijn uitgeklapt ("2026-12-03"), of null.
+  const [uitgeklapt, setUitgeklapt] = useState<string | null>(null);
+  useEffect(() => {
+    if (!uitgeklapt) return;
+    const sluit = (e: Event) => {
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !(e.target as HTMLElement).closest(".agenda-maand-dag.is-uitgeklapt")) setUitgeklapt(null);
+    };
+    window.addEventListener("keydown", sluit);
+    window.addEventListener("pointerdown", sluit);
+    return () => {
+      window.removeEventListener("keydown", sluit);
+      window.removeEventListener("pointerdown", sluit);
+    };
+  }, [uitgeklapt]);
   return (
     <div className="agenda-maand">
       <div className="agenda-maand-koppen">
@@ -852,12 +866,16 @@ function MaandRaster({ maand, dagen, keren, gekozen, kies, open, naarDag, nieuw 
             </span>
             {dagen.slice(w * 7, w * 7 + 7).map((d) => {
               const eind = plusDagen(d, 1);
-              const daarvan = keren.filter((v) => v.eind > d && v.begin < eind);
-              const meer = daarvan.length - PER_DAG;
+              // Balken over meer dagen eerst, zodat ze van dag tot dag op dezelfde regel blijven.
+              const daarvan = keren
+                .filter((v) => v.eind > d && v.begin < eind)
+                .sort((a, b) => Number(isBalk(b)) - Number(isBalk(a)) || a.begin.getTime() - b.begin.getTime() || a.afspraak.id.localeCompare(b.afspraak.id));
+              const open_ = uitgeklapt === datumTekst(d);
+              const meer = open_ ? 0 : daarvan.length - PER_DAG;
               return (
                 <div
                   key={datumTekst(d)}
-                  className={`agenda-maand-dag ${d.getMonth() !== maand ? "is-buiten" : ""} ${zelfdeDag(d, vandaag) ? "is-vandaag" : ""}`}
+                  className={`agenda-maand-dag ${d.getMonth() !== maand ? "is-buiten" : ""} ${zelfdeDag(d, vandaag) ? "is-vandaag" : ""} ${open_ ? "is-uitgeklapt" : ""}`}
                   onDoubleClick={(e) => {
                     if (!(e.target as HTMLElement).closest(".agenda-item, .agenda-maand-nummer, .agenda-meer")) nieuw(d);
                   }}
@@ -865,11 +883,11 @@ function MaandRaster({ maand, dagen, keren, gekozen, kies, open, naarDag, nieuw 
                   <button type="button" className="agenda-maand-nummer" onClick={() => naarDag(d)} aria-label={formatDatum(d, { dateStyle: "full" })}>
                     {d.getDate() === 1 ? formatDatum(d, { day: "numeric", month: "short" }) : d.getDate()}
                   </button>
-                  {daarvan.slice(0, meer > 0 ? PER_DAG - 1 : PER_DAG).map((v) => (
+                  {(open_ ? daarvan : daarvan.slice(0, meer > 0 ? PER_DAG - 1 : PER_DAG)).map((v) => (
                     <button
                       key={`${v.afspraak.id}|${v.sleutel}`}
                       type="button"
-                      className={`agenda-item agenda-maand-item ${kenmerk(v)} ${isBalk(v) ? "is-balk" : ""} ${isGekozen(v, gekozen) ? "is-gekozen" : ""}`}
+                      className={`agenda-item agenda-maand-item ${kenmerk(v)} ${isBalk(v) ? "is-balk" : ""} ${isBalk(v) && v.begin < d && d.getDay() !== 1 ? "is-vervolg" : ""} ${isBalk(v) && v.eind > eind ? "loopt-door" : ""} ${isGekozen(v, gekozen) ? "is-gekozen" : ""}`}
                       onClick={() => kies(v)}
                       onDoubleClick={() => open(v)}
                       title={`${v.afspraak.titel || t("agenda.noTitle")} · ${tijdBereik(v, t)}`}
@@ -879,8 +897,13 @@ function MaandRaster({ maand, dagen, keren, gekozen, kies, open, naarDag, nieuw 
                     </button>
                   ))}
                   {meer > 0 && (
-                    <button type="button" className="agenda-meer" onClick={() => naarDag(d)}>
+                    <button type="button" className="agenda-meer" aria-expanded={false} onClick={() => setUitgeklapt(datumTekst(d))}>
                       {t("agenda.more", { count: meer + 1 })}
+                    </button>
+                  )}
+                  {open_ && (
+                    <button type="button" className="agenda-meer" aria-expanded onClick={() => setUitgeklapt(null)}>
+                      {t("common:close")}
                     </button>
                   )}
                 </div>

@@ -591,3 +591,36 @@
   vertical-align: baseline;
   opacity: 0.8;
 }
+
+/* Maandweergave: een uitgeklapte dag toont alle afspraken boven het raster. */
+.agenda-maand-week {
+  position: relative;
+}
+.agenda-maand-dag.is-uitgeklapt {
+  overflow: visible;
+  z-index: 5;
+}
+.agenda-maand-dag.is-uitgeklapt {
+  align-self: start;
+  min-height: 100%;
+  height: max-content;
+  background: var(--em-paneel);
+  border: 1px solid var(--em-accent);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.28);
+}
+
+/* Een afspraak over meer dagen loopt als één balk door. */
+.agenda-maand-item.is-balk.is-vervolg {
+  margin-inline-start: -5px;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.agenda-maand-item.is-balk.is-vervolg span {
+  visibility: hidden;
+}
+.agenda-maand-item.is-balk.loopt-door {
+  margin-inline-end: -5px;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
