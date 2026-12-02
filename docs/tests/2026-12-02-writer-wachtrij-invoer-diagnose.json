@@ -1,0 +1,699 @@
+{
+  "onderwerp": "Echte O/P-invoerwachtrij, pending-/historiemeldingen en FIFO-verblijftijd aan bronversies gebonden",
+  "productcode_gewijzigd": false,
+  "broncommit": "21a5921fa1ce6f6737219c0f1bc6363af21c44fa",
+  "variant": "Gewone Linux x86_64/schema2/269db-kern/geen journaalfeature; versie2026.45.52",
+  "binaries": {
+    "O": "5e84377e08a7c7e68e92f866ad424209db4d9fed8093f0d0ee118f93e02cfac5",
+    "P": "414639ddd3e6cf84308f471e82dca4ee827c043ca7f079cfc0cd98e76302a97c"
+  },
+  "opzet": "Elf geslaagde verse eigen XDG/Xvfb-processen: vier basisdiagnoses O/P/P/O, twee aparte synchrone timingdiagnoses O/P, twee aanvullende FIFO-controles O/P en drie controles zonder wachtrijprobe. Alle typen1110ASCII/2ms, Undo/Redo en selecteren acht posities. Diagnose rond admit/notify, later settle, op de unieke echte body-invoerwachtrij. Originele this/argumenten/returnwaarden doorgegeven; geen extra promise/await in de wachtrij. Alleen eigen proefprocessen gesloten.",
+  "bevindingen": {
+    "invoer_publicaties": "Basisdiagnoses O/P/P/O:62/57/60/62toelatingen,2/2/2/2commandopublicaties,2/3/3/2pendingmeldingen. P heeft een extra true-melding wanneer historieDiepte0 wordt en de eindnavigatie nog wacht. Aanvullende P-timingdiagnose:61toelatingen,7meldingen,4publicaties door tussentijds leeglopen/herstarten; dus geen vaste telling in iedere ronde en geen publicatiegolf per teken. Verversingen zonder gewijzigde opdrachtstatus zijn hiermee niet geteld.",
+    "selectie": "Alle acht diagnoseprocessen:8toelatingen en16algemene pendingmeldingen, bronversie gelijk. Commandopublicaties O16/P0. De P-correctie verwijdert de algemene pending-/FIFO-bewaking niet; alleen onterechte geschiedenisstatuswisselingen vallen weg.",
+    "clock": "Vier native kalibraties vinden twaalf opeenvolgende stappen van circa1ms in de native performance.now. Alle synchrone notify-duurwaarden in de vier timing/FIFO-proeven zijn0 op die klok; geen nul-CPU- of nul-kostenclaim. Asynchrone gevolgen zijn niet gemeten door die duur.",
+    "FIFO_invoer": "Aanvullende O/P-controle:56/62toelatingen en evenveel afrondingen, IDs exact FIFO. Maximale diepte3. Verblijftijd vanaf toelating tot settle:O197–650ms/mediaan272,5;P206–503ms/mediaan273. Toelatingen over8503/8805ms verspreid. Nog828/846ms vanaf laatste settle tot renderlijst-eindpunt plus twee rAF. Dit zijn overlappende verblijftijden, geen exclusieve taak- of CPUduur.",
+    "FIFO_selectie": "O/P acht taken, diepte maximaal1, verblijftijd10–27ms/mediaan11/11,5. Toelatingen over879/916ms; na laatste settle nog103/93ms tot het selectie-eindpunt met twee rAF. Het grootste tijdvak valt hier tussen toelatingen en buiten de afzonderlijke open wachtrijtaken. Exacte keydown→admit- en React-/tekenoorzaak nog niet gemeten.",
+    "identiteit": "De editorref van vóór typen wordt in alle geslaagde diagnoses normaal door React vernieuwd. Daarom worden herstel en descriptors tegen de toestand direct vóór herstel gecontroleerd. Dezelfde native sessie blijft aanwezig; vier aanvullende controles verifiëren ook de actuele portal-wachtrij bij fasebegin, fase-einde en herstel.",
+    "bronbinding": "Alle geobserveerde originele admit/notify/settle-methodeteksten en geselecteerde echte callsites aan exacte bevroren JS-hashes/UTF16-posities gebonden. Bronversies worden bij wachtrijgebeurtenissen gelezen; niet elke mutatie zelfstandig onderschept.",
+    "uitschieter": "De eerdere P-invoeruitschieter15839ms is in deze proeven niet gereproduceerd. De drie aanvullende controles zonder wachtrijprobe:9742(P),9866(O),9749(P)ms. Dat sluit een incidentele regressie niet uit; diagnose kan coalescing beïnvloeden. Geen algemene snelheidsacceptatie."
+  },
+  "diagnoses": [
+    {
+      "ronde": "2-O",
+      "herstel": {
+        "hersteld": true,
+        "bron_selectie_versie_exact": true,
+        "zelfde_sessie_en_wachtrij": true,
+        "editorref_over_invoer_gelijk": false,
+        "editorref_tijdens_herstel_exact": true,
+        "algemeen_pending": false,
+        "historie_pending": null
+      },
+      "fasen": {
+        "invoer": {
+          "tellingen": {
+            "toelating": 62,
+            "melding": 2,
+            "opdrachtpublicatie": 2
+          },
+          "tags": {
+            "[true,null]": 62
+          },
+          "onderscheiden_waargenomen_versies": 61,
+          "synchrone_meldduur_ms": null,
+          "fifo": null
+        },
+        "selectie": {
+          "tellingen": {
+            "toelating": 8,
+            "melding": 16,
+            "opdrachtpublicatie": 16
+          },
+          "tags": {
+            "[true,null]": 8
+          },
+          "onderscheiden_waargenomen_versies": 1,
+          "synchrone_meldduur_ms": null,
+          "fifo": null
+        }
+      }
+    },
+    {
+      "ronde": "3-P",
+      "herstel": {
+        "hersteld": true,
+        "bron_selectie_versie_exact": true,
+        "zelfde_sessie_en_wachtrij": true,
+        "editorref_over_invoer_gelijk": false,
+        "editorref_tijdens_herstel_exact": true,
+        "algemeen_pending": false,
+        "historie_pending": false
+      },
+      "fasen": {
+        "invoer": {
+          "tellingen": {
+            "toelating": 57,
+            "melding": 3,
+            "opdrachtpublicatie": 2
+          },
+          "tags": {
+            "[true,true]": 56,
+            "[true,false]": 1
+          },
+          "onderscheiden_waargenomen_versies": 56,
+          "synchrone_meldduur_ms": null,
+          "fifo": null
+        },
+        "selectie": {
+          "tellingen": {
+            "toelating": 8,
+            "melding": 16
+          },
+          "tags": {
+            "[true,false]": 8
+          },
+          "onderscheiden_waargenomen_versies": 1,
+          "synchrone_meldduur_ms": null,
+          "fifo": null
+        }
+      }
+    },
+    {
+      "ronde": "4-P",
+      "herstel": {
+        "hersteld": true,
+        "bron_selectie_versie_exact": true,
+        "zelfde_sessie_en_wachtrij": true,
+        "editorref_over_invoer_gelijk": false,
+        "editorref_tijdens_herstel_exact": true,
+        "algemeen_pending": false,
+        "historie_pending": false
+      },
+      "fasen": {
+        "invoer": {
+          "tellingen": {
+            "toelating": 60,
+            "melding": 3,
+            "opdrachtpublicatie": 2
+          },
+          "tags": {
+            "[true,true]": 59,
+            "[true,false]": 1
+          },
+          "onderscheiden_waargenomen_versies": 59,
+          "synchrone_meldduur_ms": null,
+          "fifo": null
+        },
+        "selectie": {
+          "tellingen": {
+            "toelating": 8,
+            "melding": 16
+          },
+          "tags": {
+            "[true,false]": 8
+          },
+          "onderscheiden_waargenomen_versies": 1,
+          "synchrone_meldduur_ms": null,
+          "fifo": null
+        }
+      }
+    },
+    {
+      "ronde": "5-O",
+      "herstel": {
+        "hersteld": true,
+        "bron_selectie_versie_exact": true,
+        "zelfde_sessie_en_wachtrij": true,
+        "editorref_over_invoer_gelijk": false,
+        "editorref_tijdens_herstel_exact": true,
+        "algemeen_pending": false,
+        "historie_pending": null
+      },
+      "fasen": {
+        "invoer": {
+          "tellingen": {
+            "toelating": 62,
+            "melding": 2,
+            "opdrachtpublicatie": 2
+          },
+          "tags": {
+            "[true,null]": 62
+          },
+          "onderscheiden_waargenomen_versies": 61,
+          "synchrone_meldduur_ms": null,
+          "fifo": null
+        },
+        "selectie": {
+          "tellingen": {
+            "toelating": 8,
+            "melding": 16,
+            "opdrachtpublicatie": 16
+          },
+          "tags": {
+            "[true,null]": 8
+          },
+          "onderscheiden_waargenomen_versies": 1,
+          "synchrone_meldduur_ms": null,
+          "fifo": null
+        }
+      }
+    },
+    {
+      "ronde": "7-O",
+      "herstel": {
+        "hersteld": true,
+        "bron_selectie_versie_exact": true,
+        "zelfde_sessie_en_wachtrij": true,
+        "editorref_over_invoer_gelijk": false,
+        "editorref_tijdens_herstel_exact": true,
+        "actuele_portaalwachtrij_exact": true,
+        "algemeen_pending": false,
+        "historie_pending": null
+      },
+      "fasen": {
+        "invoer": {
+          "tellingen": {
+            "toelating": 59,
+            "melding": 2,
+            "opdrachtpublicatie": 2
+          },
+          "tags": {
+            "[true,null]": 59
+          },
+          "onderscheiden_waargenomen_versies": 58,
+          "synchrone_meldduur_ms": {
+            "som": 0,
+            "max": 0
+          },
+          "fifo": null
+        },
+        "selectie": {
+          "tellingen": {
+            "toelating": 8,
+            "melding": 16,
+            "opdrachtpublicatie": 16
+          },
+          "tags": {
+            "[true,null]": 8
+          },
+          "onderscheiden_waargenomen_versies": 1,
+          "synchrone_meldduur_ms": {
+            "som": 0,
+            "max": 0
+          },
+          "fifo": null
+        }
+      }
+    },
+    {
+      "ronde": "8-P",
+      "herstel": {
+        "hersteld": true,
+        "bron_selectie_versie_exact": true,
+        "zelfde_sessie_en_wachtrij": true,
+        "editorref_over_invoer_gelijk": false,
+        "editorref_tijdens_herstel_exact": true,
+        "actuele_portaalwachtrij_exact": true,
+        "algemeen_pending": false,
+        "historie_pending": false
+      },
+      "fasen": {
+        "invoer": {
+          "tellingen": {
+            "toelating": 61,
+            "melding": 7,
+            "opdrachtpublicatie": 4
+          },
+          "tags": {
+            "[true,true]": 60,
+            "[true,false]": 1
+          },
+          "onderscheiden_waargenomen_versies": 59,
+          "synchrone_meldduur_ms": {
+            "som": 0,
+            "max": 0
+          },
+          "fifo": null
+        },
+        "selectie": {
+          "tellingen": {
+            "toelating": 8,
+            "melding": 16
+          },
+          "tags": {
+            "[true,false]": 8
+          },
+          "onderscheiden_waargenomen_versies": 1,
+          "synchrone_meldduur_ms": {
+            "som": 0,
+            "max": 0
+          },
+          "fifo": null
+        }
+      }
+    },
+    {
+      "ronde": "14-O",
+      "herstel": {
+        "hersteld": true,
+        "bron_selectie_versie_exact": true,
+        "zelfde_sessie_en_wachtrij": true,
+        "editorref_over_invoer_gelijk": false,
+        "editorref_tijdens_herstel_exact": true,
+        "actuele_portaalwachtrij_exact": true,
+        "algemeen_pending": false,
+        "historie_pending": null
+      },
+      "fasen": {
+        "invoer": {
+          "tellingen": {
+            "toelating": 56,
+            "melding": 2,
+            "opdrachtpublicatie": 2,
+            "afgerond": 56
+          },
+          "tags": {
+            "[true,null]": 56
+          },
+          "onderscheiden_waargenomen_versies": 56,
+          "synchrone_meldduur_ms": {
+            "som": 0,
+            "max": 0
+          },
+          "fifo": {
+            "toelatingen": 56,
+            "afrondingen": 56,
+            "ids_exact_in_FIFOvolgorde": true,
+            "maximale_diepte": 3,
+            "toelatingen_gespreid_ms": 8503,
+            "verblijftijd_ms": {
+              "min": 197,
+              "mediaan": 272.5,
+              "max": 650
+            },
+            "eerste_toelating_na_marker_ms": 79.99999999999636,
+            "laatste_afronding_na_marker_ms": 8779.999999999996,
+            "eindpunt_na_laatste_afronding_ms": 828,
+            "grens": "Toelating tot aanroep van settle omvat wachttijd plus uitvoering en eventuele vervolgplanning. Geen exclusieve taak- of CPUduur; geen losse meting van keydown of werk dat vóór toelating gebeurt."
+          }
+        },
+        "selectie": {
+          "tellingen": {
+            "toelating": 8,
+            "melding": 16,
+            "opdrachtpublicatie": 16,
+            "afgerond": 8
+          },
+          "tags": {
+            "[true,null]": 8
+          },
+          "onderscheiden_waargenomen_versies": 1,
+          "synchrone_meldduur_ms": {
+            "som": 0,
+            "max": 0
+          },
+          "fifo": {
+            "toelatingen": 8,
+            "afrondingen": 8,
+            "ids_exact_in_FIFOvolgorde": true,
+            "maximale_diepte": 1,
+            "toelatingen_gespreid_ms": 879,
+            "verblijftijd_ms": {
+              "min": 10,
+              "mediaan": 11.000000000003638,
+              "max": 27
+            },
+            "eerste_toelating_na_marker_ms": 14,
+            "laatste_afronding_na_marker_ms": 904,
+            "eindpunt_na_laatste_afronding_ms": 103,
+            "grens": "Toelating tot aanroep van settle omvat wachttijd plus uitvoering en eventuele vervolgplanning. Geen exclusieve taak- of CPUduur; geen losse meting van keydown of werk dat vóór toelating gebeurt."
+          }
+        }
+      }
+    },
+    {
+      "ronde": "15-P",
+      "herstel": {
+        "hersteld": true,
+        "bron_selectie_versie_exact": true,
+        "zelfde_sessie_en_wachtrij": true,
+        "editorref_over_invoer_gelijk": false,
+        "editorref_tijdens_herstel_exact": true,
+        "actuele_portaalwachtrij_exact": true,
+        "algemeen_pending": false,
+        "historie_pending": false
+      },
+      "fasen": {
+        "invoer": {
+          "tellingen": {
+            "toelating": 62,
+            "melding": 3,
+            "opdrachtpublicatie": 2,
+            "afgerond": 62
+          },
+          "tags": {
+            "[true,true]": 61,
+            "[true,false]": 1
+          },
+          "onderscheiden_waargenomen_versies": 62,
+          "synchrone_meldduur_ms": {
+            "som": 0,
+            "max": 0
+          },
+          "fifo": {
+            "toelatingen": 62,
+            "afrondingen": 62,
+            "ids_exact_in_FIFOvolgorde": true,
+            "maximale_diepte": 3,
+            "toelatingen_gespreid_ms": 8805,
+            "verblijftijd_ms": {
+              "min": 206,
+              "mediaan": 273,
+              "max": 503
+            },
+            "eerste_toelating_na_marker_ms": 103,
+            "laatste_afronding_na_marker_ms": 9114,
+            "eindpunt_na_laatste_afronding_ms": 846,
+            "grens": "Toelating tot aanroep van settle omvat wachttijd plus uitvoering en eventuele vervolgplanning. Geen exclusieve taak- of CPUduur; geen losse meting van keydown of werk dat vóór toelating gebeurt."
+          }
+        },
+        "selectie": {
+          "tellingen": {
+            "toelating": 8,
+            "melding": 16,
+            "afgerond": 8
+          },
+          "tags": {
+            "[true,false]": 8
+          },
+          "onderscheiden_waargenomen_versies": 1,
+          "synchrone_meldduur_ms": {
+            "som": 0,
+            "max": 0
+          },
+          "fifo": {
+            "toelatingen": 8,
+            "afrondingen": 8,
+            "ids_exact_in_FIFOvolgorde": true,
+            "maximale_diepte": 1,
+            "toelatingen_gespreid_ms": 916,
+            "verblijftijd_ms": {
+              "min": 10,
+              "mediaan": 11.499999999996362,
+              "max": 27
+            },
+            "eerste_toelating_na_marker_ms": 78.99999999999272,
+            "laatste_afronding_na_marker_ms": 1006.9999999999927,
+            "eindpunt_na_laatste_afronding_ms": 93,
+            "grens": "Toelating tot aanroep van settle omvat wachttijd plus uitvoering en eventuele vervolgplanning. Geen exclusieve taak- of CPUduur; geen losse meting van keydown of werk dat vóór toelating gebeurt."
+          }
+        }
+      }
+    }
+  ],
+  "functionele_en_visuele_controle": {
+    "geslaagd": true,
+    "ronden": [
+      {
+        "ronde": "2-O",
+        "invoer_ms": 9735,
+        "selectie_ms": 1180,
+        "undo_groepen": 1,
+        "export_tekst_1110extra_128tabellen_styles_settings_exact": true,
+        "bronkopie_exact": true,
+        "zichtbaar_document_RGB_exact": [
+          300,
+          184,
+          1430,
+          979
+        ],
+        "grepen_exact": 27,
+        "descriptor_en_abonnement_hersteld": true
+      },
+      {
+        "ronde": "3-P",
+        "invoer_ms": 9215,
+        "selectie_ms": 1010,
+        "undo_groepen": 1,
+        "export_tekst_1110extra_128tabellen_styles_settings_exact": true,
+        "bronkopie_exact": true,
+        "zichtbaar_document_RGB_exact": [
+          300,
+          184,
+          1430,
+          979
+        ],
+        "grepen_exact": 27,
+        "descriptor_en_abonnement_hersteld": true
+      },
+      {
+        "ronde": "4-P",
+        "invoer_ms": 9553,
+        "selectie_ms": 1021,
+        "undo_groepen": 1,
+        "export_tekst_1110extra_128tabellen_styles_settings_exact": true,
+        "bronkopie_exact": true,
+        "zichtbaar_document_RGB_exact": [
+          300,
+          184,
+          1430,
+          979
+        ],
+        "grepen_exact": 27,
+        "descriptor_en_abonnement_hersteld": true
+      },
+      {
+        "ronde": "5-O",
+        "invoer_ms": 9741,
+        "selectie_ms": 1158,
+        "undo_groepen": 1,
+        "export_tekst_1110extra_128tabellen_styles_settings_exact": true,
+        "bronkopie_exact": true,
+        "zichtbaar_document_RGB_exact": [
+          300,
+          184,
+          1430,
+          979
+        ],
+        "grepen_exact": 27,
+        "descriptor_en_abonnement_hersteld": true
+      },
+      {
+        "ronde": "7-O",
+        "invoer_ms": 9381,
+        "selectie_ms": 1184,
+        "undo_groepen": 1,
+        "export_tekst_1110extra_128tabellen_styles_settings_exact": true,
+        "bronkopie_exact": true,
+        "zichtbaar_document_RGB_exact": [
+          300,
+          184,
+          1430,
+          979
+        ],
+        "grepen_exact": 27,
+        "descriptor_en_abonnement_hersteld": true
+      },
+      {
+        "ronde": "8-P",
+        "invoer_ms": 9854,
+        "selectie_ms": 1037,
+        "undo_groepen": 1,
+        "export_tekst_1110extra_128tabellen_styles_settings_exact": true,
+        "bronkopie_exact": true,
+        "zichtbaar_document_RGB_exact": [
+          300,
+          184,
+          1430,
+          979
+        ],
+        "grepen_exact": 27,
+        "descriptor_en_abonnement_hersteld": true
+      },
+      {
+        "ronde": "9-P",
+        "invoer_ms": 9742,
+        "selectie_ms": 1031,
+        "undo_groepen": 1,
+        "export_tekst_1110extra_128tabellen_styles_settings_exact": true,
+        "bronkopie_exact": true,
+        "zichtbaar_document_RGB_exact": [
+          300,
+          184,
+          1430,
+          979
+        ],
+        "grepen_exact": 27
+      },
+      {
+        "ronde": "12-O",
+        "invoer_ms": 9866,
+        "selectie_ms": 1159,
+        "undo_groepen": 1,
+        "export_tekst_1110extra_128tabellen_styles_settings_exact": true,
+        "bronkopie_exact": true,
+        "zichtbaar_document_RGB_exact": [
+          300,
+          184,
+          1430,
+          979
+        ],
+        "grepen_exact": 27,
+        "klok_stappen_ms": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "inspectorpoort_eigen_procesgroep": true
+      },
+      {
+        "ronde": "13-P",
+        "invoer_ms": 9749,
+        "selectie_ms": 1043,
+        "undo_groepen": 1,
+        "export_tekst_1110extra_128tabellen_styles_settings_exact": true,
+        "bronkopie_exact": true,
+        "zichtbaar_document_RGB_exact": [
+          300,
+          184,
+          1430,
+          979
+        ],
+        "grepen_exact": 27,
+        "klok_stappen_ms": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "inspectorpoort_eigen_procesgroep": true
+      },
+      {
+        "ronde": "14-O",
+        "invoer_ms": 9784,
+        "selectie_ms": 1155,
+        "undo_groepen": 1,
+        "export_tekst_1110extra_128tabellen_styles_settings_exact": true,
+        "bronkopie_exact": true,
+        "zichtbaar_document_RGB_exact": [
+          300,
+          184,
+          1430,
+          979
+        ],
+        "grepen_exact": 27,
+        "descriptor_en_abonnement_hersteld": true,
+        "klok_stappen_ms": [
+          1.000000000003638,
+          0.999999999996362,
+          1,
+          1.000000000003638,
+          0.999999999996362,
+          1,
+          1.000000000003638,
+          0.999999999996362,
+          1,
+          1,
+          1,
+          1
+        ],
+        "inspectorpoort_eigen_procesgroep": true
+      },
+      {
+        "ronde": "15-P",
+        "invoer_ms": 10030,
+        "selectie_ms": 1254,
+        "undo_groepen": 1,
+        "export_tekst_1110extra_128tabellen_styles_settings_exact": true,
+        "bronkopie_exact": true,
+        "zichtbaar_document_RGB_exact": [
+          300,
+          184,
+          1430,
+          979
+        ],
+        "grepen_exact": 27,
+        "descriptor_en_abonnement_hersteld": true,
+        "klok_stappen_ms": [
+          1,
+          1,
+          1,
+          1,
+          1.000000000003638,
+          0.999999999996362,
+          1,
+          1.000000000003638,
+          0.999999999996362,
+          1,
+          1.000000000003638,
+          0.999999999996362
+        ],
+        "inspectorpoort_eigen_procesgroep": true
+      }
+    ],
+    "grenzen": "Elf geslaagde native processen; acht met wachtrijdiagnose en drie zonder. Inhoudscrop toont alleen het zichtbare document, geen volledige interface of alle65pagina’s. Alle exports behouden bedoelde tekst,128tabellen en styles/settings; geen volledige pakketbytegelijkheid. Synthetische portaalrookproeven vervangen geen native bewijs. Geen nieuwe product-, platform-, editie-, release-, journaal- of prestatieacceptatie."
+  },
+  "handmatig_bekeken": "Eindbeeld native15-P/selectie-gereed.png bekeken. Document en geselecteerde eindtekst zichtbaar; statusbalk meldt2characters bij native selectie8posities. Bekende tellerfout blijft open, geen nieuwe interfaceacceptatie.",
+  "behoud": {
+    "bestaande_desktopreferenties_exact": 122,
+    "oudere_binaries_exact": 5,
+    "standaarddist_byte_mode_mtime_exact": 529,
+    "vendor_kern_exact": true,
+    "productbron_ongewijzigd": true,
+    "SDK_bytes_exact_aan_P": true,
+    "nieuwe_binaries": 0
+  },
+  "afkeuringen": [
+    "Eerste herstelguard vergelijkt de editorref van vóór typen met de later normaal vernieuwde React-editorref. Methodedescriptors waren al hersteld; geïsoleerde proef afgewezen en afgesloten. Guard daarna direct vóór/na herstel, plus aanvullende actuele-wachtrijcontrole.",
+    "Eerste uitbreiding voor synchrone timing retourneert een verwijderde lokale variabele gevonden. Proef vóór invoer afgewezen; eigen app afgesloten. Gecorrigeerd en beide O/P-probevarianten vooraf in een rookproef op installatie/meting/descriptorherstel getoetst.",
+    "Aanvullende O-controle kan inspector niet bereiken: eigen applog meldt Address already in use op de gekozen127.0.0.1-poort. Geen invoer uitgevoerd. Nieuwe controles verifiëren vóór verbinden en vóór typen dat een luisterende socket op de poort bij de eigen proefprocesgroep hoort; die controles slagen. Geen productwijziging voor deze opzetfouten."
+  ],
+  "niet_gecontroleerd": "Geen productpatch, nieuwe binary, build of volledige frontend-/Rust-testsuite in deze ronde; bron en geïnstalleerde SDK exact aan P. Geen fysieke paint/FPS-, fysieke IME-, alle65pagina’s-, volledige opmaak-/DOCX-pakketbyte-, platform-, editie/schema-, release/CI- of echte-host-journaalacceptatie. De bekende selectieteller en gecombineerde mutatie/Undo/Redo/laad/herstelrace blijven open. Geen issue of migratiegebied gesloten.",
+  "volgende_stap": "Meet capture-keydown/keyup→admit, settle→volgende keydown en de volgende React-/canvas-/overlaycommit met dezelfde bron-/framebinding, zonder FIFOwachten te verwijderen. De korte selectieverblijftijd rechtvaardigt onderzoek naar werk tussen toelatingen, geen bewezen specifieke React-hoofdoorzaak. Splits bij invoer het laatste bron-/wachtrijmoment van renderlijstgereedheid en bind resterende celkaarten/tabelpayloadlezingen aan de daadwerkelijke bronversie/fresh frame-lease. Pas daarna een begrensde kandidaat; geen nieuwe cache op basis van alleen versieaantallen. Ernstige lag en de P-uitschieter blijven open, overige issues/Rust daarna, Database laatst.",
+  "hoofdkopie": "Niet bijgewerkt: alleen de gecontroleerde integratiecheckout is gebruikt; de andere schrijver in de hoofdkopie ongemoeid.",
+  "bewijs": {
+    "archief": "2026-12-02-writer-wachtrij-invoer-diagnose.tar.gz",
+    "sha256": "b9e39b20584e619f110fa39d4e4a10a7ecb8870864b65b03e4ed90759ca15dd6",
+    "bytes": 11030562,
+    "leden": 157,
+    "manifest_sha256": "e423a9e2e5545c6036e9be5bc0d8a9aaf33684cefa69afc82d94a1f40d36209e"
+  }
+}
