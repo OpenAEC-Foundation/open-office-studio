@@ -20,6 +20,14 @@ describe("privé, beschikbaarheid en herinnering", () => {
     expect(zetEigenschappen(undefined, { prive: false, vrij: false, herinnering: null })).toBeUndefined();
   });
 
+  it("leest en schrijft de kleur als COLOR-regel", () => {
+    expect(leesEigenschappen({ extra: ["COLOR:SeaGreen"] }).kleur).toBe("seagreen");
+    expect(leesEigenschappen({ extra: ["COLOR:#ff0000"] }).kleur).toBeUndefined();
+    const basis = { prive: false, vrij: false, herinnering: null };
+    expect(zetEigenschappen(["X-PROEF:1", "COLOR:teal"], { ...basis, kleur: "crimson" })).toEqual(["X-PROEF:1", "COLOR:crimson"]);
+    expect(zetEigenschappen(["COLOR:teal"], basis)).toBeUndefined();
+  });
+
   it("leest de regels uit een bestand", () => {
     const extra = ["CLASS:CONFIDENTIAL", "TRANSP:TRANSPARENT", "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER;RELATED=START:-PT30M", "END:VALARM"];
     expect(leesEigenschappen({ extra })).toEqual({ prive: true, vrij: true, herinnering: 30 });

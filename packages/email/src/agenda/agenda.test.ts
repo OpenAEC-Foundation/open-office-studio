@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isAgendaBijlage, leesIcs, schrijfIcs, vouw } from "./ics";
-import { isoWeek, kerenVan, leesTijd, plaatsNaastElkaar, voorkomens, type Afspraak } from "./model";
+import { heleDagOp, isoWeek, kerenVan, leesTijd, plaatsNaastElkaar, uurOpRaster, voorkomens, type Afspraak } from "./model";
 import { importVoorbeeld, voegSamen } from "./opslag";
 
 const basis = (deel: Partial<Afspraak>): Afspraak => ({
@@ -219,5 +219,18 @@ describe("samenvoegen bij import", () => {
     expect(v.meer).toBe(2);
     expect(v.lijst.map((a) => a.id)).toEqual(["1", "2", "4", "5", "6"]);
     expect(oud.map((a) => a.titel)).toEqual(["Overleg", "Overleg", "Overleg"]);
+  });
+});
+
+describe("slepen tussen de baan voor hele dagen en het tijdraster", () => {
+  it("maakt van een hele dag op het raster een afspraak van een uur", () => {
+    expect(uurOpRaster(new Date(2026, 11, 3, 14, 15))).toEqual({ begin: new Date(2026, 11, 3, 14, 15), eind: new Date(2026, 11, 3, 15, 15) });
+    // Onderaan het raster blijft het uur binnen de dag.
+    expect(uurOpRaster(new Date(2026, 11, 3, 23, 45))).toEqual({ begin: new Date(2026, 11, 3, 23, 0), eind: new Date(2026, 11, 4, 0, 0) });
+    expect(uurOpRaster(new Date(2026, 11, 4, 0, 0)).begin).toEqual(new Date(2026, 11, 4, 0, 0));
+  });
+
+  it("maakt van een afspraak met tijd op de baan een hele dag op die dag", () => {
+    expect(heleDagOp(new Date(2026, 11, 3, 14, 15))).toEqual({ begin: new Date(2026, 11, 3), eind: new Date(2026, 11, 4) });
   });
 });

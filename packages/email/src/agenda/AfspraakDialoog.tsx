@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { formatDatum } from "../../../../src/i18n/opmaak";
 import { openExtern } from "../backend";
 import { Dialoog } from "../ui/Dialoog";
-import { leesEigenschappen, zetEigenschappen } from "./eigenschappen";
+import { KLEUREN, leesEigenschappen, zetEigenschappen } from "./eigenschappen";
 import { bewaarServer, jitsiLink, leesServer, ruimteVoorstel, vindVergaderlink, vindWeblinks } from "./vergaderlink";
 import { begintijdTekst, datumTekst, leesTijd, plusDagen, type Afspraak, type Herhaling, type Voorkomen } from "./model";
 
@@ -64,6 +64,8 @@ export interface EigenRegel {
   dagen: number[];
   /** Aantal keren als tekst uit het invoerveld; leeg = geen aantal. */
   aantal: string;
+  /** Bij een maandelijkse regel: de n-de weekdag; ontbreekt bij "op dag N van de maand". */
+  ndeWeekdag?: { nde: number; dag: number };
 }
 
 export function eigenRegelVan(h: Herhaling | undefined, begin: Date): EigenRegel {
@@ -72,18 +74,19 @@ export function eigenRegelVan(h: Herhaling | undefined, begin: Date): EigenRegel
     interval: h && !h.bronregel ? Math.max(1, h.interval) : 1,
     dagen: h?.dagen?.length ? [...h.dagen] : [begin.getDay()],
     aantal: h?.aantal ? String(h.aantal) : "",
+    ...(h && !h.bronregel && h.freq === "maand" && h.ndeWeekdag ? { ndeWeekdag: h.ndeWeekdag } : {}),
   };
 }
 
 /** Maakt van de formuliervelden een herhaling; een einddatum gaat voor een aantal keren. */
-export function herhalingUitEigen(e: EigenRegel, begin: Date, tot: string, oud?: Herhaling): Herhaling {
+export function herhalingUitEigen(e: EigenRegel, begin: Date, tot: string): Herhaling {
   const aantal = Math.floor(Number(e.aantal));
   const dagen = [...new Set(e.dagen)].sort((a, b) => a - b);
   return {
     freq: e.freq,
     interval: Math.min(999, Math.max(1, Math.floor(e.interval) || 1)),
     ...(e.freq === "week" ? { dagen: dagen.length ? dagen : [begin.getDay()] } : {}),
-    ...(e.freq === "maand" && oud?.freq === "maand" && oud.ndeWeekdag ? { ndeWeekdag: oud.ndeWeekdag } : {}),
+    ...(e.freq === "maand" && e.ndeWeekdag ? { ndeWeekdag: e.ndeWeekdag } : {}),
     ...(tot ? { tot } : aantal >= 1 ? { aantal } : {}),
   };
 }
@@ -108,7 +111,7 @@ function herhalingVan(keuze: Keuze, begin: Date, tot: string, oud: Herhaling | u
     case "jaar":
       return { freq: "jaar", interval: 1, ...eind };
     case "eigen":
-      return oud?.bronregel ? oud : herhalingUitEigen(eigen, begin, tot, oud);
+      return oud?.bronregel ? oud : herhalingUitEigen(eigen, begin, tot);
   }
 }
 
@@ -380,6 +383,32 @@ export function AfspraakDialoog({
                 ))}
               </fieldset>
             )}
+            {eigen.freq === "maand" && (
+              <label className="agenda-maanddag">
+                {t("agenda.repeat.monthDay")}
+                <span className="agenda-tijdregel">
+                  <select
+                    value={eigen.ndeWeekdag?.nde ?? ""}
+                    onChange={(e) => {
+                      const { ndeWeekdag: oud, ...rest } = eigen;
+                      setEigen(e.target.value === "" ? rest : { ...rest, ndeWeekdag: { nde: Number(e.target.value), dag: oud?.dag ?? begin.getDay() } });
+                    }}
+                  >
+                    <option value="">{t("agenda.repeat.onDate", { date: begin.getDate() })}</option>
+                    {[1, 2, 3, 4, -1].map((n) => (
+                      <option key={n} value={n}>{t(`agenda.repeat.nth.${n === -1 ? "last" : n}`)}</option>
+                    ))}
+                  </select>
+                  {eigen.ndeWeekdag && (
+                    <select value={eigen.ndeWeekdag.dag} onChange={(e) => setEigen({ ...eigen, ndeWeekdag: { nde: eigen.ndeWeekdag!.nde, dag: Number(e.target.value) } })}>
+                      {[1, 2, 3, 4, 5, 6, 0].map((d) => (
+                        <option key={d} value={d}>{formatDatum(new Date(2024, 0, 7 + d), { weekday: "long" })}</option>
+                      ))}
+                    </select>
+                  )}
+                </span>
+              </label>
+            )}
           </div>
         )}
         {uitBestand && keuze === "eigen" && <small className="email-hint">{t("agenda.repeat.fromFile")}</small>}
@@ -413,6 +442,22 @@ export function AfspraakDialoog({
             </select>
           </label>
         </div>
+        <fieldset className="agenda-kleuren">
+          <legend>{t("agenda.dialog.color")}</legend>
+          {[["none", undefined] as const, ...KLEUREN].map(([sleutel, kleur]) => (
+            <button
+              key={sleutel}
+              type="button"
+              className="agenda-kleurvak"
+              style={{ background: kleur }}
+              title={t(`agenda.dialog.colors.${sleutel}`)}
+              aria-label={t(`agenda.dialog.colors.${sleutel}`)}
+              aria-pressed={kenmerken.kleur === kleur}
+              onClick={() => setKenmerken({ ...kenmerken, kleur })}
+            />
+          ))}
+          {kenmerken.kleur && !KLEUREN.some(([, k]) => k === kenmerken.kleur) && <span className="agenda-kleurvak" style={{ background: kenmerken.kleur }} title={kenmerken.kleur} aria-hidden="true" />}
+        </fieldset>
         <label className="email-vinkje">
           <input type="checkbox" checked={kenmerken.prive} onChange={(e) => setKenmerken({ ...kenmerken, prive: e.target.checked })} />
           <span>{t("agenda.dialog.private")}</span>

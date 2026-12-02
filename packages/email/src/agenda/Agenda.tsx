@@ -34,12 +34,14 @@ import {
   beginVanWeek,
   begintijdTekst,
   datumTekst,
+  heleDagOp,
   isoWeek,
   kapReeksAf,
   leesTijd,
   nieuwId,
   plaatsNaastElkaar,
   plusDagen,
+  uurOpRaster,
   voorkomens,
   zelfdeDag,
   type Afspraak,
@@ -53,7 +55,13 @@ import "./agenda.css";
 /** Extra klassen voor een afspraak die vrij laat of privé is. */
 function kenmerk(v: Voorkomen) {
   const e = leesEigenschappen(v.afspraak);
-  return `${e.vrij ? "is-vrij" : ""} ${e.prive ? "is-prive" : ""}`;
+  return `${e.vrij ? "is-vrij" : ""} ${e.prive ? "is-prive" : ""} ${e.kleur ? "heeft-kleur" : ""}`;
+}
+
+/** De eigen kleur van een afspraak als stijlvariabele; leeg zonder kleur. */
+function kleurStijl(v: Voorkomen): React.CSSProperties {
+  const kleur = leesEigenschappen(v.afspraak).kleur;
+  return kleur ? { ["--ag-kleur" as string]: kleur } : {};
 }
 
 /** De herinneringen die tussen `van` (exclusief) en `tot` (inclusief) afgaan. */
@@ -273,12 +281,12 @@ export default function Agenda(props: AgendaProps) {
         ],
         annuleer: "nee",
       });
-      if (keuze === "reeks" && heleDag === v.afspraak.heleDag) {
+      if (keuze === "reeks") {
         // De hele reeks schuift evenveel op als deze keer; oude uitzonderingen horen bij de oude tijden.
         const schuif = (tekst: string, ms: number) => begintijdTekst(new Date(leesTijd(tekst).getTime() + ms), heleDag);
         const [dBegin, dEind] = [begin.getTime() - v.begin.getTime(), eind.getTime() - v.eind.getTime()];
         wijzig((l) =>
-          l.map((a) => (a.id === v.afspraak.id ? { ...a, begin: schuif(a.begin, dBegin), eind: schuif(a.eind, dEind), uitzonderingen: undefined, gewijzigd: tijden.gewijzigd } : a)),
+          l.map((a) => (a.id === v.afspraak.id ? { ...a, heleDag, begin: schuif(a.begin, dBegin), eind: schuif(a.eind, dEind), uitzonderingen: undefined, gewijzigd: tijden.gewijzigd } : a)),
         );
         setGekozen(null);
         return;
@@ -724,7 +732,7 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, naarDag, nieuw, verplaa
   const kolommen = useRef<HTMLDivElement>(null);
   const [nu, setNu] = useState(() => new Date());
   const [slepen, setSlepen] = useState<{ dag: number; van: number; tot: number } | null>(null);
-  const [voorbeeld, setVoorbeeld] = useState<{ v: Voorkomen; begin: Date; eind: Date } | null>(null);
+  const [voorbeeld, setVoorbeeld] = useState<{ v: Voorkomen; begin: Date; eind: Date; heleDag?: boolean } | null>(null);
 
   useEffect(() => {
     const klok = setInterval(() => setNu(new Date()), 60_000);
@@ -813,15 +821,22 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, naarDag, nieuw, verplaa
     const startY = e.clientY;
     const startDag = dagOp(e.clientX);
     let bewogen = false;
-    let uitkomst: { begin: Date; eind: Date } | null = null;
+    let uitkomst: { begin: Date; eind: Date; heleDag?: boolean } | null = null;
     const beweeg = (ev: PointerEvent) => {
+      // Boven het raster: de afspraak wordt een hele dag op die dag (#96).
+      if (soort === "verplaats" && !v.afspraak.heleDag && ev.clientY < romp.current!.getBoundingClientRect().top) {
+        bewogen = true;
+        uitkomst = { ...heleDagOp(dagen[dagOp(ev.clientX)]), heleDag: true };
+        setVoorbeeld({ v, ...uitkomst });
+        return;
+      }
       const kwartieren = Math.round((ev.clientY - startY) / (UUR / 4));
-      const dagen = soort === "verplaats" ? dagOp(ev.clientX) - startDag : 0;
-      if (!kwartieren && !dagen) return;
+      const opgeschoven = soort === "verplaats" ? dagOp(ev.clientX) - startDag : 0;
+      if (!kwartieren && !opgeschoven) return;
       bewogen = true;
       const verschil = kwartieren * KWARTIER;
       if (soort === "verplaats") {
-        const begin = plusDagen(new Date(v.begin.getTime() + verschil), dagen);
+        const begin = plusDagen(new Date(v.begin.getTime() + verschil), opgeschoven);
         uitkomst = { begin, eind: new Date(begin.getTime() + (v.eind.getTime() - v.begin.getTime())) };
       } else if (soort === "rekBoven") {
         uitkomst = { begin: new Date(Math.min(v.eind.getTime() - KWARTIER, v.begin.getTime() + verschil)), eind: v.eind };
@@ -834,7 +849,27 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, naarDag, nieuw, verplaa
       doel.removeEventListener("pointermove", beweeg);
       doel.removeEventListener("pointerup", los);
       setVoorbeeld(null);
-      if (bewogen && uitkomst) verplaats(v, uitkomst.begin, uitkomst.eind);
+      if (bewogen && uitkomst) verplaats(v, uitkomst.begin, uitkomst.eind, uitkomst.heleDag ?? v.afspraak.heleDag);
+    };
+    doel.addEventListener("pointermove", beweeg);
+    doel.addEventListener("pointerup", los);
+  }
+
+  /** Een hele dag naar beneden slepen: op het raster wordt het een afspraak van een uur (#96). */
+  function pakBalk(e: React.PointerEvent, v: Voorkomen) {
+    if (e.button !== 0 || !v.afspraak.heleDag) return;
+    const doel = e.currentTarget as HTMLElement;
+    doel.setPointerCapture(e.pointerId);
+    let uitkomst: { begin: Date; eind: Date } | null = null;
+    const beweeg = (ev: PointerEvent) => {
+      uitkomst = ev.clientY > romp.current!.getBoundingClientRect().top ? uurOpRaster(tijdOp(dagOp(ev.clientX), ev.clientY)) : null;
+      setVoorbeeld(uitkomst ? { v, ...uitkomst } : null);
+    };
+    const los = () => {
+      doel.removeEventListener("pointermove", beweeg);
+      doel.removeEventListener("pointerup", los);
+      setVoorbeeld(null);
+      if (uitkomst) verplaats(v, uitkomst.begin, uitkomst.eind, false);
     };
     doel.addEventListener("pointermove", beweeg);
     doel.addEventListener("pointerup", los);
@@ -873,7 +908,8 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, naarDag, nieuw, verplaa
               key={`${v.afspraak.id}|${v.sleutel}`}
               type="button"
               className={`agenda-item agenda-balk ${kenmerk(v)} ${isGekozen(v, gekozen) ? "is-gekozen" : ""}`}
-              style={{ gridColumn: `${start + 1} / ${eind + 1}`, gridRow: baan + 1 }}
+              style={{ gridColumn: `${start + 1} / ${eind + 1}`, gridRow: baan + 1, ...kleurStijl(v) }}
+              onPointerDown={(e) => pakBalk(e, v)}
               onClick={() => kies(v)}
               onDoubleClick={() => open(v)}
               title={`${v.afspraak.titel || t("agenda.noTitle")} · ${tijdBereik(v, t)}`}
@@ -881,6 +917,7 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, naarDag, nieuw, verplaa
               {v.afspraak.titel || t("agenda.noTitle")}
             </button>
           ))}
+          {voorbeeld?.heleDag && <span className="agenda-balkvoorbeeld" style={{ gridColumn: dagen.findIndex((d) => zelfdeDag(d, voorbeeld.begin)) + 1, gridRow: 1 }} aria-hidden="true" />}
         </div>
       </div>
       <div className="agenda-romp" ref={romp}>
@@ -919,7 +956,7 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, naarDag, nieuw, verplaa
                       role="button"
                       tabIndex={0}
                       className={`agenda-item agenda-blok ${kenmerk(v)} ${isGekozen(v, gekozen) ? "is-gekozen" : ""} ${v.afspraak.herhaling ? "is-reeks" : ""} ${kort ? "is-kort" : ""} ${voorbeeld?.v === v ? "is-gesleept" : ""}`}
-                      style={{ top: boven, height: hoogte, insetInlineStart: `calc(${(kolom / n) * 100}% + 2px)`, width: `calc(${100 / n}% - 4px)` }}
+                      style={{ top: boven, height: hoogte, insetInlineStart: `calc(${(kolom / n) * 100}% + 2px)`, width: `calc(${100 / n}% - 4px)`, ...kleurStijl(v) }}
                       onPointerDown={(e) => pak(e, v, "verplaats")}
                       onDoubleClick={() => open(v)}
                       onKeyDown={(e) => {
@@ -940,7 +977,7 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, naarDag, nieuw, verplaa
                     </div>
                   );
                 })}
-                {voorbeeld && zelfdeDag(voorbeeld.begin, d) && (
+                {voorbeeld && !voorbeeld.heleDag && zelfdeDag(voorbeeld.begin, d) && (
                   <div
                     className="agenda-voorbeeld"
                     style={{ top: ((voorbeeld.begin.getTime() - d.getTime()) / 3_600_000) * UUR, height: Math.max(UUR / 4, ((voorbeeld.eind.getTime() - voorbeeld.begin.getTime()) / 3_600_000) * UUR) }}
@@ -1052,6 +1089,7 @@ function MaandRaster({
                       key={`${v.afspraak.id}|${v.sleutel}`}
                       type="button"
                       className={`agenda-item agenda-maand-item ${kenmerk(v)} ${isBalk(v) ? "is-balk" : ""} ${isBalk(v) && v.begin < d && d.getDay() !== 1 ? "is-vervolg" : ""} ${isBalk(v) && v.eind > eind ? "loopt-door" : ""} ${isGekozen(v, gekozen) ? "is-gekozen" : ""}`}
+                      style={kleurStijl(v)}
                       onClick={() => kies(v)}
                       onDoubleClick={() => open(v)}
                       draggable

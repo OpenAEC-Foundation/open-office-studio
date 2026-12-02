@@ -96,6 +96,19 @@ export function plusDagen(d: Date, n: number) {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, d.getHours(), d.getMinutes());
 }
 
+/** Een hele dag die op het tijdraster valt: één uur vanaf de valtijd, binnen dezelfde dag. */
+export function uurOpRaster(tijd: Date): { begin: Date; eind: Date } {
+  const laatste = new Date(tijd.getFullYear(), tijd.getMonth(), tijd.getDate(), 23);
+  const begin = tijd > laatste ? laatste : tijd;
+  return { begin, eind: new Date(begin.getTime() + 3_600_000) };
+}
+
+/** Een afspraak met tijd die op de baan voor hele dagen valt: alleen die dag. */
+export function heleDagOp(dag: Date): { begin: Date; eind: Date } {
+  const begin = beginVanDag(dag);
+  return { begin, eind: plusDagen(begin, 1) };
+}
+
 /** Maanden erbij; valt de dag weg (31 februari), dan `null`. */
 function plusMaanden(d: Date, n: number): Date | null {
   const uit = new Date(d.getFullYear(), d.getMonth() + n, d.getDate(), d.getHours(), d.getMinutes());

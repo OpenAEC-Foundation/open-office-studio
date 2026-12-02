@@ -1,6 +1,6 @@
 /**
- * Privé, beschikbaarheid en herinnering van een afspraak. Deze staan als
- * gewone iCalendar-regels (CLASS, TRANSP, VALARM) in `Afspraak.extra`, zodat
+ * Privé, beschikbaarheid, herinnering en kleur van een afspraak. Deze staan als
+ * gewone iCalendar-regels (CLASS, TRANSP, VALARM, COLOR) in `Afspraak.extra`, zodat
  * ze zonder omweg mee gaan bij importeren, exporteren en uitnodigen.
  */
 import type { Afspraak } from "./model";
@@ -14,7 +14,21 @@ export interface Eigenschappen {
   herinnering: number | null;
   /** Nog niet zeker (STATUS:TENTATIVE). */
   voorlopig?: boolean;
+  /** Kleur als CSS-kleurnaam (COLOR, RFC 7986); ontbreekt zonder eigen kleur. */
+  kleur?: string;
 }
+
+/** De kleuren waaruit het afspraakvenster laat kiezen: sleutel van de naam en CSS-kleurnaam. */
+export const KLEUREN = [
+  ["red", "crimson"],
+  ["orange", "darkorange"],
+  ["yellow", "gold"],
+  ["green", "seagreen"],
+  ["teal", "teal"],
+  ["blue", "royalblue"],
+  ["purple", "darkorchid"],
+  ["gray", "slategray"],
+] as const;
 
 const naam = (regel: string) => regel.split(/[:;]/, 1)[0].trim().toUpperCase();
 const waarde = (regel: string) => regel.slice(regel.indexOf(":") + 1).trim().toUpperCase();
@@ -72,12 +86,16 @@ export function leesEigenschappen(afspraak: Pick<Afspraak, "extra">): Eigenschap
   const klasse = los.find((r) => naam(r) === "CLASS");
   const transp = los.find((r) => naam(r) === "TRANSP");
   const status = los.find((r) => naam(r) === "STATUS");
+  const kleur = los.find((r) => naam(r) === "COLOR");
+  const kleurnaam = kleur ? waarde(kleur).toLowerCase() : "";
   const alarmen = delen.filter(isAlarm).map(alarmMinuten).filter((m): m is number => m !== null);
   return {
     prive: !!klasse && waarde(klasse) !== "PUBLIC",
     vrij: !!transp && waarde(transp) === "TRANSPARENT",
     herinnering: alarmen.length ? Math.min(...alarmen) : null,
     ...(status && waarde(status) === "TENTATIVE" ? { voorlopig: true } : {}),
+    // Alleen een kleurnaam; iets anders komt niet in een stijlregel terecht.
+    ...(/^[a-z]+$/.test(kleurnaam) ? { kleur: kleurnaam } : {}),
   };
 }
 
@@ -89,7 +107,7 @@ export function leesEigenschappen(afspraak: Pick<Afspraak, "extra">): Eigenschap
 export function zetEigenschappen(extra: readonly string[] | undefined, e: Eigenschappen): string[] | undefined {
   const uit: string[] = [];
   for (const blok of blokken(extra ?? [])) {
-    if (blok.length === 1 && ["CLASS", "TRANSP"].includes(naam(blok[0]))) continue;
+    if (blok.length === 1 && ["CLASS", "TRANSP", "COLOR"].includes(naam(blok[0]))) continue;
     // Alleen "voorlopig" is hier in te stellen; een andere status (zoals geannuleerd) blijft staan.
     if (blok.length === 1 && naam(blok[0]) === "STATUS" && (e.voorlopig || waarde(blok[0]) === "TENTATIVE")) continue;
     if (isAlarm(blok) && alarmMinuten(blok) !== null) continue;
@@ -98,6 +116,7 @@ export function zetEigenschappen(extra: readonly string[] | undefined, e: Eigens
   if (e.prive) uit.push("CLASS:PRIVATE");
   if (e.vrij) uit.push("TRANSP:TRANSPARENT");
   if (e.voorlopig) uit.push("STATUS:TENTATIVE");
+  if (e.kleur) uit.push(`COLOR:${e.kleur}`);
   if (e.herinnering !== null)
     uit.push("BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Reminder", `TRIGGER:${triggerTekst(e.herinnering)}`, "END:VALARM");
   return uit.length ? uit : undefined;
