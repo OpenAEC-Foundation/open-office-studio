@@ -9,6 +9,7 @@ import {
   Download,
   PanelLeft,
   Pencil,
+  Printer,
   Send,
   Trash2,
   Undo2,
@@ -45,7 +46,7 @@ import {
   type Voorkomen,
 } from "./model";
 import { leesIcs, schrijfIcs } from "./ics";
-import { bewaarAfspraken, bewaarStand, leesAfspraken, leesStand, voegSamen, type Agendaweergave } from "./opslag";
+import { bewaarAfspraken, bewaarStand, importVoorbeeld, leesAfspraken, leesStand, type Agendaweergave } from "./opslag";
 import { AfspraakDialoog, type Bereik } from "./AfspraakDialoog";
 import "./agenda.css";
 
@@ -327,26 +328,58 @@ export default function Agenda(props: AgendaProps) {
   // ---- Bestanden en e-mail ----
   async function importeer(bestanden: FileList | null) {
     if (!bestanden?.length) return;
-    const totaal = { nieuw: 0, bijgewerkt: 0, verwijderd: 0, overgeslagen: 0 };
-    let eerste: string | undefined;
+    const gelezen: ReturnType<typeof leesIcs>[] = [];
     for (const bestand of [...bestanden]) {
       try {
-        const uitkomst = leesIcs(await bestand.text());
-        totaal.overgeslagen += uitkomst.overgeslagen;
-        eerste ??= uitkomst.afspraken[0]?.begin;
-        wijzig((l) => {
-          const s = voegSamen(l, uitkomst.afspraken, uitkomst.afgezegd);
-          totaal.nieuw += s.nieuw;
-          totaal.bijgewerkt += s.bijgewerkt;
-          totaal.verwijderd += s.verwijderd;
-          return s.nieuw || s.bijgewerkt || s.verwijderd ? s.lijst : l;
-        });
+        gelezen.push(leesIcs(await bestand.text()));
       } catch {
         props.melding(t("agenda.import.failed", { name: bestand.name }));
       }
     }
-    props.melding(t("agenda.import.done", { added: totaal.nieuw, updated: totaal.bijgewerkt, removed: totaal.verwijderd, skipped: totaal.overgeslagen }));
+    if (!gelezen.length) return;
+    const overgeslagen = gelezen.reduce((n, u) => n + u.overgeslagen, 0);
+    // Eerst laten zien wat er verandert (#100); zonder wijziging valt er niets te bevestigen.
+    const vooraf = importVoorbeeld(afspraken, gelezen);
+    if (vooraf.nieuw || vooraf.bijgewerkt || vooraf.verwijderd) {
+      const keuze = await vraag({
+        titel: t("agenda.import.action"),
+        tekst: (
+          <>
+            <p>{t("agenda.import.previewText", { added: vooraf.nieuw, updated: vooraf.bijgewerkt, removed: vooraf.verwijderd })}</p>
+            {vooraf.titels.length > 0 && (
+              <ul className="agenda-importtitels">
+                {vooraf.titels.map((titel, i) => (
+                  <li key={i}>{titel || t("agenda.noTitle")}</li>
+                ))}
+                {vooraf.meer > 0 && <li>…</li>}
+              </ul>
+            )}
+          </>
+        ),
+        knoppen: [
+          { waarde: "nee", label: t("common:cancel") },
+          { waarde: "ja", label: t("agenda.import.action"), soort: "primair" },
+        ],
+        annuleer: "nee",
+      });
+      if (keuze !== "ja") return;
+    }
+    let s = vooraf;
+    wijzig((l) => {
+      s = importVoorbeeld(l, gelezen);
+      return s.nieuw || s.bijgewerkt || s.verwijderd ? s.lijst : l;
+    });
+    props.melding(t("agenda.import.done", { added: s.nieuw, updated: s.bijgewerkt, removed: s.verwijderd, skipped: overgeslagen }));
+    const eerste = gelezen.find((u) => u.afspraken.length)?.afspraken[0].begin;
     if (eerste) setDatum(beginVanDag(leesTijd(eerste)));
+  }
+
+  /** Drukt het zichtbare raster af; de klasse beperkt de afdrukregels tot de agenda. */
+  function drukAf() {
+    const wortel = document.documentElement;
+    wortel.classList.add("agenda-afdruk");
+    window.addEventListener("afterprint", () => wortel.classList.remove("agenda-afdruk"), { once: true });
+    window.print();
   }
 
   async function exporteer() {
@@ -482,6 +515,7 @@ export default function Agenda(props: AgendaProps) {
             <Actie icoon={Video} naam={t("agenda.meeting.join")} disabled={!vergaderlink} title={vergaderlink ? t("agenda.meeting.joinVia", { service: vergaderlink.dienst }) : t("agenda.meeting.none")} onClick={() => vergaderlink && void openExtern(vergaderlink.url)} />
             <Actie icoon={Upload} naam={t("agenda.import.action")} title={t("agenda.import.title")} onClick={() => bestandInvoer.current?.click()} />
             <Actie icoon={Download} naam={t("agenda.export.action")} title={t("agenda.export.title")} onClick={() => void exporteer()} />
+            <Actie icoon={Printer} naam={t("agenda.print")} title={t("agenda.printTitle")} onClick={drukAf} />
           </Groep>
         </>
       ),

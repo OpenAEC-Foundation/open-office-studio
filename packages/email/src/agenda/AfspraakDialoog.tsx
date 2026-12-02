@@ -5,7 +5,7 @@ import { formatDatum } from "../../../../src/i18n/opmaak";
 import { openExtern } from "../backend";
 import { Dialoog } from "../ui/Dialoog";
 import { leesEigenschappen, zetEigenschappen } from "./eigenschappen";
-import { bewaarServer, jitsiLink, leesServer, ruimteVoorstel, vindVergaderlink } from "./vergaderlink";
+import { bewaarServer, jitsiLink, leesServer, ruimteVoorstel, vindVergaderlink, vindWeblinks } from "./vergaderlink";
 import { begintijdTekst, datumTekst, leesTijd, plusDagen, type Afspraak, type Herhaling, type Voorkomen } from "./model";
 
 export interface Bereik {
@@ -15,6 +15,28 @@ export interface Bereik {
 }
 
 type Keuze = "geen" | "dag" | "werkdagen" | "week" | "tweeweken" | "maand" | "maandNde" | "jaar" | "eigen";
+
+/** Weblinks uit een veld als aanklikbare regels onder dat veld (#97). */
+function Weblinks({ tekst }: { tekst: string }) {
+  const links = vindWeblinks(tekst);
+  if (!links.length) return null;
+  return (
+    <span className="agenda-weblinks">
+      {links.map((url) => (
+        <a
+          key={url}
+          href={url}
+          onClick={(e) => {
+            e.preventDefault();
+            void openExtern(url);
+          }}
+        >
+          {url}
+        </a>
+      ))}
+    </span>
+  );
+}
 
 function keuzeVan(h: Herhaling | undefined, begin: Date): Keuze {
   if (!h) return "geen";
@@ -239,6 +261,7 @@ export function AfspraakDialoog({
           {t("agenda.dialog.location")}
           <input value={locatie} onChange={(e) => setLocatie(e.target.value)} />
         </label>
+        <Weblinks tekst={locatie} />
         <div className="agenda-vergadering">
           {vergaderlink && (
             <button type="button" className="email-knop is-primair" onClick={() => void openExtern(vergaderlink.url)} title={vergaderlink.url}>
@@ -403,6 +426,7 @@ export function AfspraakDialoog({
           {t("agenda.dialog.description")}
           <textarea rows={4} value={notitie} onChange={(e) => setNotitie(e.target.value)} />
         </label>
+        <Weblinks tekst={notitie} />
       </form>
     </Dialoog>
   );

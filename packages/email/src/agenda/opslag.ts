@@ -63,6 +63,29 @@ export function voegSamen(huidig: Afspraak[], erbij: Afspraak[], afgezegd: strin
   return uit;
 }
 
+export interface Importvoorbeeld extends Samenvoeging {
+  /** De eerste titels van nieuwe en bijgewerkte afspraken. */
+  titels: string[];
+  /** Hoeveel nieuwe en bijgewerkte afspraken niet bij de titels staan. */
+  meer: number;
+}
+
+/** Wat een import zou doen (#100): de samenvoeging van alle bestanden, nog zonder iets te bewaren. */
+export function importVoorbeeld(huidig: Afspraak[], bestanden: { afspraken: Afspraak[]; afgezegd?: string[] }[], aantalTitels = 5): Importvoorbeeld {
+  const uit: Samenvoeging = { lijst: huidig, nieuw: 0, bijgewerkt: 0, ongewijzigd: 0, verwijderd: 0 };
+  for (const b of bestanden) {
+    const s = voegSamen(uit.lijst, b.afspraken, b.afgezegd);
+    uit.lijst = s.lijst;
+    uit.nieuw += s.nieuw;
+    uit.bijgewerkt += s.bijgewerkt;
+    uit.ongewijzigd += s.ongewijzigd;
+    uit.verwijderd += s.verwijderd;
+  }
+  // Nieuw of bijgewerkt: wat in de uitkomst staat en niet al in de agenda stond.
+  const anders = uit.lijst.filter((a) => !huidig.includes(a));
+  return { ...uit, titels: anders.slice(0, aantalTitels).map((a) => a.titel), meer: Math.max(0, anders.length - aantalTitels) };
+}
+
 export type Agendaweergave = "dag" | "werkweek" | "week" | "maand";
 
 export interface AgendaStand {

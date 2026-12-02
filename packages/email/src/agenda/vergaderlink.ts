@@ -51,6 +51,19 @@ export function vindVergaderlink(afspraak: Pick<Afspraak, "locatie" | "notitie">
   return null;
 }
 
+/** Alle weblinks (http of https) in een tekst, elk één keer en zonder leesteken aan het eind. */
+export function vindWeblinks(tekst: string): string[] {
+  const uit = new Set<string>();
+  for (const ruw of tekst.match(/https?:\/\/[^\s<>"')\]]+/gi) ?? []) {
+    try {
+      uit.add(new URL(ruw.replace(/[.,;:!?]+$/, "")).href);
+    } catch {
+      // Geen geldige link.
+    }
+  }
+  return [...uit];
+}
+
 /** Een ruimtenaam die in een link past: letters, cijfers en streepjes. */
 export function ruimtenaam(tekst: string): string {
   return tekst

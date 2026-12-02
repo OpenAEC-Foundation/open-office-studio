@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { jitsiLink, ruimteVoorstel, ruimtenaam, vindVergaderlink } from "./vergaderlink";
+import { jitsiLink, ruimteVoorstel, ruimtenaam, vindVergaderlink, vindWeblinks } from "./vergaderlink";
 
 const server = "https://meet.jit.si";
 
@@ -30,5 +30,10 @@ describe("vergaderlinks", () => {
     expect(jitsiLink("http://video.voorbeeld.nl", "team")).toBeNull();
     expect(jitsiLink("https://meet.jit.si", "  ")).toBeNull();
     expect(jitsiLink("geen server", "team")).toBeNull();
+  });
+
+  it("vindt weblinks met http en https, elk één keer en zonder leesteken erachter", () => {
+    expect(vindWeblinks("Kantoor (https://voorbeeld.nl/route), zie http://intranet.test/zaal?nr=2. En https://voorbeeld.nl/route!")).toEqual(["https://voorbeeld.nl/route", "http://intranet.test/zaal?nr=2"]);
+    expect(vindWeblinks("Zaal 3, ftp://voorbeeld.nl/x en www.voorbeeld.nl")).toEqual([]);
   });
 });

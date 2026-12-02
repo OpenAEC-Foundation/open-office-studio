@@ -575,6 +575,38 @@
   overflow-wrap: anywhere;
 }
 
+.agenda-weblinks {
+  display: grid;
+  justify-items: start;
+  margin-top: -8px;
+  gap: 2px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.agenda-importtitels {
+  margin: 8px 0 0;
+  padding-inline-start: 18px;
+}
+
+/* Afdrukken (#100): alleen het zichtbare raster met de titel, zonder lint en zijpaneel. */
+@media print {
+  .agenda-afdruk body * {
+    visibility: hidden;
+  }
+  .agenda-afdruk .agenda-hoofd,
+  .agenda-afdruk .agenda-hoofd * {
+    visibility: visible;
+  }
+  .agenda-afdruk .agenda-hoofd {
+    position: fixed;
+    inset: 0;
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
 .agenda-item.is-vrij {
   opacity: 0.72;
   border-style: dashed;

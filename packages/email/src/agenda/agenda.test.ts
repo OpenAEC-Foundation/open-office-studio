@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isAgendaBijlage, leesIcs, schrijfIcs, vouw } from "./ics";
 import { isoWeek, kerenVan, leesTijd, plaatsNaastElkaar, voorkomens, type Afspraak } from "./model";
-import { voegSamen } from "./opslag";
+import { importVoorbeeld, voegSamen } from "./opslag";
 
 const basis = (deel: Partial<Afspraak>): Afspraak => ({
   id: "a@test",
@@ -202,5 +202,22 @@ describe("samenvoegen bij import", () => {
     const s = voegSamen(oud, [basis({ id: "1", gewijzigd: "later" }), basis({ id: "2", titel: "Nieuw" }), basis({ id: "4" })], ["3"]);
     expect([s.nieuw, s.bijgewerkt, s.ongewijzigd, s.verwijderd]).toEqual([1, 1, 1, 2]);
     expect(s.lijst.map((a) => a.id)).toEqual(["1", "2", "4"]);
+  });
+
+  it("geeft vooraf de aantallen en de eerste titels van een import, zonder de agenda te wijzigen", () => {
+    const oud = [basis({ id: "1" }), basis({ id: "2" }), basis({ id: "3" })];
+    const v = importVoorbeeld(
+      oud,
+      [
+        { afspraken: [basis({ id: "1" }), basis({ id: "2", titel: "Verplaatst" }), basis({ id: "4", titel: "Nieuw A" })] },
+        { afspraken: [basis({ id: "5", titel: "Nieuw B" }), basis({ id: "6", titel: "" })], afgezegd: ["3"] },
+      ],
+      2,
+    );
+    expect([v.nieuw, v.bijgewerkt, v.ongewijzigd, v.verwijderd]).toEqual([3, 1, 1, 1]);
+    expect(v.titels).toEqual(["Verplaatst", "Nieuw A"]);
+    expect(v.meer).toBe(2);
+    expect(v.lijst.map((a) => a.id)).toEqual(["1", "2", "4", "5", "6"]);
+    expect(oud.map((a) => a.titel)).toEqual(["Overleg", "Overleg", "Overleg"]);
   });
 });
