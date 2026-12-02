@@ -14,6 +14,10 @@ export const REKENBLAD_STATISTIEKEN = {
   gemiddelde: "average", aantal: "count", som: "sum", minimum: "minimum", maximum: "maximum",
 } as const;
 
+/** Grenzen van `recent.limiet`; Rust bewaart hooguit RECENT_MAX paden (src-tauri/src/recent.rs). */
+export const RECENT_MIN = 5;
+export const RECENT_MAX = 50;
+
 export interface Instellingen {
   /** Identiteit voor nieuwe opmerkingen en bijgehouden wijzigingen. */
   gebruiker: { naam: string; initialen: string };
@@ -24,6 +28,8 @@ export interface Instellingen {
   opslagformaat: { docx: "docx" | "odt"; xlsx: "xlsx" | "ods"; pptx: "pptx" | "odp" };
   /** Opslaan: de map waarin Opslaan als begint voor een document zonder eigen pad; leeg = de systeemstandaard. */
   opslaan: { standaardMap: string };
+  /** Recente bestanden (#13): hoeveel er worden bewaard en getoond (5 tot 50); vastgezette blijven altijd staan. */
+  recent: { limiet: number };
   lint: { compact: boolean; ingeklapt: boolean };
   statusbalk: {
     zoom: boolean;
@@ -70,6 +76,7 @@ export const standaardInstellingen: Instellingen = {
   thema: "forge",
   opslagformaat: { docx: "docx", xlsx: "xlsx", pptx: "pptx" },
   opslaan: { standaardMap: "" },
+  recent: { limiet: 25 },
   lint: { compact: false, ingeklapt: false },
   statusbalk: {
     zoom: true,
@@ -118,6 +125,7 @@ export function normaliseerInstellingen(ruw: unknown, oudeAuteur = ""): Instelli
   const gebruiker = isObject(r.gebruiker) ? r.gebruiker : { naam: oudeAuteur };
   const formaat = isObject(r.opslagformaat) ? r.opslagformaat : {};
   const opslaan = isObject(r.opslaan) ? r.opslaan : {};
+  const recent = isObject(r.recent) ? r.recent : {};
   const lint = isObject(r.lint) ? r.lint : {};
   const status = isObject(r.statusbalk) ? r.statusbalk : {};
   const statistiek = isObject(r.rekenbladStatistiek) ? r.rekenbladStatistiek : {};
@@ -141,6 +149,7 @@ export function normaliseerInstellingen(ruw: unknown, oudeAuteur = ""): Instelli
     opslaan: {
       standaardMap: typeof opslaan.standaardMap === "string" ? opslaan.standaardMap.trim().slice(0, 1024) : "",
     },
+    recent: { limiet: heelGetal(recent.limiet, RECENT_MIN, RECENT_MAX, s.recent.limiet) },
     lint: {
       compact: waarOnwaar(lint.compact, s.lint.compact),
       ingeklapt: waarOnwaar(lint.ingeklapt, s.lint.ingeklapt),

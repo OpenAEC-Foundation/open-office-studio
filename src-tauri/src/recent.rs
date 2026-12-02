@@ -1,4 +1,5 @@
-//! Recente bestanden: hooguit 25 paden in `recent.json` in de app-gegevensmap.
+//! Recente bestanden: hooguit 50 paden in `recent.json` in de app-gegevensmap.
+//! De webview toont er zoveel als de voorkeur `recent.limiet` (5 tot 50) toelaat.
 //!
 //! Alleen paden en tijdstippen, nooit inhoud. De webview krijgt per bestand
 //! een id (afgeleid van het pad), de naam, de map, de extensie, de datum,
@@ -11,7 +12,7 @@ use std::{
 };
 use tauri::{Emitter, Manager};
 
-pub const MAX: usize = 25;
+pub const MAX: usize = 50;
 const BESTAND: &str = "recent.json";
 /// Gebeurtenis voor alle vensters: de lijst is veranderd.
 const GEBEURTENIS: &str = "office-recent";
@@ -230,14 +231,14 @@ mod tests {
         let mut l = Vec::new();
         voeg_toe(&mut l, "/vast.docx".into(), 0);
         l[0].vast = true;
-        for n in 1..=30 {
+        for n in 1..=60 {
             voeg_toe(&mut l, format!("/{n}.docx").into(), n);
         }
         assert_eq!(l.len(), MAX);
         assert_eq!(l[0].pad, PathBuf::from("/vast.docx"));
-        assert_eq!(l[1].pad, PathBuf::from("/30.docx"));
-        assert!(!l.iter().any(|i| i.pad == PathBuf::from("/6.docx")));
-        assert!(l.iter().any(|i| i.pad == PathBuf::from("/7.docx")));
+        assert_eq!(l[1].pad, PathBuf::from("/60.docx"));
+        assert!(!l.iter().any(|i| i.pad == PathBuf::from("/11.docx")));
+        assert!(l.iter().any(|i| i.pad == PathBuf::from("/12.docx")));
         // Opnieuw openen houdt het vastzetten vast.
         voeg_toe(&mut l, "/vast.docx".into(), 99);
         assert!(l[0].vast);

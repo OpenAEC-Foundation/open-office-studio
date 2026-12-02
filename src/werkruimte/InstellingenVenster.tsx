@@ -16,6 +16,8 @@ import {
   bewaarInstellingen,
   leesBewaardeInstellingen,
   pasToe,
+  RECENT_MAX,
+  RECENT_MIN,
   standaardInstellingen,
   toonVoorbeeld,
   type Instellingen,
@@ -268,6 +270,28 @@ function Vink({
   );
 }
 
+/** Getalveld dat pas een geldige waarde doorgeeft, zodat typen niet halverwege wordt bijgesteld. */
+function RecentLimiet({ id, waarde, wijzig }: { id: string; waarde: number; wijzig: (limiet: number) => void }) {
+  const [tekst, setTekst] = useState(String(waarde));
+  return (
+    <input
+      id={id}
+      className="instellingen-invoer"
+      type="number"
+      min={RECENT_MIN}
+      max={RECENT_MAX}
+      step={1}
+      value={tekst}
+      onChange={(e) => {
+        setTekst(e.target.value);
+        const getal = Number(e.target.value);
+        if (Number.isInteger(getal) && getal >= RECENT_MIN && getal <= RECENT_MAX) wijzig(getal);
+      }}
+      onBlur={() => setTekst(String(waarde))}
+    />
+  );
+}
+
 function Algemeen({
   concept,
   setConcept,
@@ -378,6 +402,13 @@ function Algemeen({
         <p id={`${id}-herstel-uitleg`} className="instellingen-uitleg">
           {t("general.recoveryHelp")}
         </p>
+        <Rij label={t("general.recentLimit")} id={`${id}-recent`}>
+          <RecentLimiet
+            id={`${id}-recent`}
+            waarde={instellingen.recent.limiet}
+            wijzig={(limiet) => wijzig({ recent: { limiet } })}
+          />
+        </Rij>
         <Rij label={t("general.authorName")} id={`${id}-auteur`}>
           <input
             id={`${id}-auteur`}
