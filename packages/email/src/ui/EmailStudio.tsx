@@ -81,6 +81,9 @@ export interface EmailStudioProps {
   /** Ongelezen in de inboxen (null = geen account), voor startscherm en statusbalk. */
   ongelezen?: (aantal: number | null) => void;
   registreer?: (acties: EmailActies | null) => void;
+  /** .ics-bestanden die de agenda moet importeren (slepen, Openen, bestandskoppeling). */
+  agendabestanden?: File[] | null;
+  agendabestandenGelezen?: () => void;
   backend?: MailBackend;
 }
 
@@ -452,6 +455,10 @@ export default function EmailStudio(props: EmailStudioProps) {
     setAgendaStart({ ...start, sleutel: Date.now() });
     setWerkgebied("agenda");
   }
+  useEffect(() => {
+    // Een .ics van buiten opent de agenda; die importeert zelf (met bevestiging).
+    if (props.agendabestanden?.length && werkgebied !== "agenda") naarAgenda();
+  }, [props.agendabestanden]);
 
   async function bijlageNaarAgenda(b: BijlageInfo) {
     if (!actief || !bericht) return;
@@ -856,6 +863,8 @@ export default function EmailStudio(props: EmailStudioProps) {
             nieuwBijStart={agendaStart.nieuw}
             naarDatum={agendaStart.datum}
             onModaal={setAgendaModaal}
+            importBestanden={props.agendabestanden}
+            importGelezen={props.agendabestandenGelezen}
           />
         </Suspense>
       ) : (

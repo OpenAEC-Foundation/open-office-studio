@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { FileDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import i18next from "./i18n/config";
-import { kantoorModule } from "../packages/email/src/kantoor";
+import { isAgendabestand, kantoorModule } from "../packages/email/src/kantoor";
 import { bestandssoort } from "./formaten";
 import { luisterNaarNeerzetten } from "./neerzetten";
 import "./levenscyclus.css";
@@ -26,7 +26,8 @@ export function neerzetMelding(naam: string): string | null {
   if (
     ext === "ifcx" ||
     bestandssoort(ext) ||
-    kantoorModule(naam) === "database"
+    kantoorModule(naam) === "database" ||
+    isAgendabestand(naam)
   )
     return null;
   if (AFBEELDINGEN.has(ext))

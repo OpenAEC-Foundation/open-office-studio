@@ -92,6 +92,10 @@ export interface AgendaProps {
   naarDatum?: string;
   /** Meldt een open afspraakvenster, zodat sneltoetsen van de schil wachten. */
   onModaal?: (open: boolean) => void;
+  /** .ics-bestanden van buiten de agenda (slepen, Openen, bestandskoppeling): importeren met bevestiging. */
+  importBestanden?: File[] | null;
+  /** De bestanden zijn overgenomen; de host kan ze vergeten. */
+  importGelezen?: () => void;
 }
 
 interface Bewerking {
@@ -326,7 +330,7 @@ export default function Agenda(props: AgendaProps) {
   }
 
   // ---- Bestanden en e-mail ----
-  async function importeer(bestanden: FileList | null) {
+  async function importeer(bestanden: FileList | File[] | null) {
     if (!bestanden?.length) return;
     const gelezen: ReturnType<typeof leesIcs>[] = [];
     for (const bestand of [...bestanden]) {
@@ -373,6 +377,18 @@ export default function Agenda(props: AgendaProps) {
     const eerste = gelezen.find((u) => u.afspraken.length)?.afspraken[0].begin;
     if (eerste) setDatum(beginVanDag(leesTijd(eerste)));
   }
+  // Bestanden van buiten: één voor één, zodat een open bevestiging niet wordt overschreven.
+  const importeerRef = useRef(importeer);
+  importeerRef.current = importeer;
+  const importrij = useRef(Promise.resolve());
+  const overgenomen = useRef<File[] | null>(null);
+  useEffect(() => {
+    const bestanden = props.importBestanden;
+    if (!bestanden?.length || overgenomen.current === bestanden) return;
+    overgenomen.current = bestanden;
+    recent.current.importGelezen?.();
+    importrij.current = importrij.current.then(() => importeerRef.current(bestanden)).catch(() => undefined);
+  }, [props.importBestanden]);
 
   /** Drukt het zichtbare raster af; de klasse beperkt de afdrukregels tot de agenda. */
   function drukAf() {

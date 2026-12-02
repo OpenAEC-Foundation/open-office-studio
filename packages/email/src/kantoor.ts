@@ -22,6 +22,11 @@ export function kantoorModule(naam: string): KantoorModule | null {
   return MODULES[extensie(naam)] ?? null;
 }
 
+/** Een agendabestand (.ics): gaat naar de agenda van E-mail, niet naar een documenttabblad. */
+export function isAgendabestand(naam: string) {
+  return extensie(naam) === "ics";
+}
+
 export function kanDirectOpenen(naam: string) {
   return DIRECT.has(extensie(naam));
 }

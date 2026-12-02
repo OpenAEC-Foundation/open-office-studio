@@ -11,7 +11,7 @@ import {
 import { FolderOpen, Save, SaveAll, SlidersHorizontal } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { EmailActies } from "../packages/email/src/ui/EmailStudio";
-import { kantoorModule } from "../packages/email/src/kantoor";
+import { isAgendabestand, kantoorModule } from "../packages/email/src/kantoor";
 import type { NotitieActies } from "./notities/NotitiesStudio";
 import type { Soort } from "./editors";
 import {
@@ -152,7 +152,9 @@ export function OfficeStudio() {
     } | null>(null),
     [verzendingOnverzonden, setVerzendingOnverzonden] = useState(false),
     // Bestand dat Database Studio moet openen (bijlage of bestandskoppeling).
-    [databaseStart, setDatabaseStart] = useState<File | null>(null);
+    [databaseStart, setDatabaseStart] = useState<File | null>(null),
+    // .ics-bestanden die de agenda moet importeren (slepen, Openen, bestandskoppeling).
+    [agendabestanden, setAgendabestanden] = useState<File[] | null>(null);
   const input = useRef<HTMLInputElement>(null),
     bezigRef = useRef(false);
   const databaseOpenen = useRef<(() => void) | null>(null);
@@ -189,6 +191,7 @@ export function OfficeStudio() {
     },
   });
   const { toestand, actief, meld } = tabs;
+  const agendaToegestaan = studio.module === null || studio.module === "email";
   const eigenInvoerformaten = invoerformaten
     .split(",")
     .filter((ext) => {
@@ -199,6 +202,7 @@ export function OfficeStudio() {
       const soort = bestandssoort(ext.slice(1));
       return soort !== null && staatDocumentToe(studio, soort);
     })
+    .concat(agendaToegestaan ? [".ics"] : [])
     .join(",");
   const studioGestart = useRef(false);
   useEffect(() => {
@@ -273,6 +277,7 @@ export function OfficeStudio() {
     verzendActies.current = acties;
   }, []);
   const databaseStartGelezen = useCallback(() => setDatabaseStart(null), []);
+  const agendabestandenGelezen = useCallback(() => setAgendabestanden(null), []);
   const databaseBewerkt = useCallback(
     (waarde: boolean) => tabs.moduleBewerkt("database", waarde),
     [tabs.moduleBewerkt],
@@ -851,6 +856,10 @@ export function OfficeStudio() {
       openDatabaseBestand(file.name, bytes, "bestand");
       return;
     }
+    if (isAgendabestand(file.name)) {
+      openAgendabestand(file.name, bytes);
+      return;
+    }
     if (await importeer(file.name, bytes)) noteerBrowser(file.name);
   }
 
@@ -961,6 +970,17 @@ export function OfficeStudio() {
     setDatabaseStart(new File([new Uint8Array(bytes)], naam));
   }
 
+  /** Een .ics gaat naar de agenda in het E-mail-tabblad; die vraagt om bevestiging. */
+  function openAgendabestand(naam: string, bytes: Uint8Array) {
+    if (!agendaToegestaan) {
+      meld(t("errors.unsupportedFormat", { name: naam }), null, "fout");
+      return;
+    }
+    tabs.openModule("email");
+    const bestand = new File([new Uint8Array(bytes)], naam);
+    setAgendabestanden((lijst) => [...(lijst ?? []), bestand]);
+  }
+
   /**
    * Bestand van het besturingssysteem (bestandskoppeling, "Openen met", tweede
    * start): een nieuw tabblad, of het bestaande tabblad als hetzelfde bestand
@@ -987,6 +1007,11 @@ export function OfficeStudio() {
     if (kantoorModule(naam) === "database") {
       // Database Studio werkt op een kopie; het pad is niet nodig.
       openDatabaseBestand(naam, bytes, "bestand");
+      return false;
+    }
+    if (isAgendabestand(naam)) {
+      // De agenda neemt de afspraken over; het pad is niet nodig.
+      openAgendabestand(naam, bytes);
       return false;
     }
     return (
@@ -1287,6 +1312,8 @@ export function OfficeStudio() {
                     }
                     ongelezen={setEmailOngelezen}
                     registreer={registreerEmail}
+                    agendabestanden={agendabestanden}
+                    agendabestandenGelezen={agendabestandenGelezen}
                   />
                 </Suspense>,
               );
