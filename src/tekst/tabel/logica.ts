@@ -355,3 +355,57 @@ export function somVan(teksten: readonly (readonly string[])[], rij: number, kol
   }
   return aantal ? { som: Math.round(som * 1e9) / 1e9, aantal } : null;
 }
+
+// ---------------------------------------------------------------------------
+// Tekstterugloop rond de tabel (`w:tblpPr`, in de payload `tblPr.floating`)
+
+export type OmloopPositie = "left" | "center" | "right";
+export type Omloop = { soort: "geen" } | { soort: "rondom"; positie: OmloopPositie; afstand: number };
+
+/** Grootste afstand tot de omringende tekst die het bestandsformaat toelaat (twips). */
+export const MAX_OMLOOP_AFSTAND = 31680;
+
+/**
+ * Terugloop uit de tabeleigenschappen. Een tabel met een vaste horizontale
+ * plek (geen links/midden/rechts) leest als ‘links’. De afstand is die aan de
+ * linkerkant, anders die aan de rechterkant (twips).
+ */
+export function leesOmloop(tblPr: Record<string, unknown> | undefined): Omloop {
+  const zwevend = tblPr?.floating;
+  if (!zwevend || typeof zwevend !== "object") return { soort: "geen" };
+  const { tblpXSpec, leftFromText, rightFromText } = zwevend as Record<string, unknown>;
+  const afstand = Number(leftFromText ?? rightFromText ?? 0);
+  return {
+    soort: "rondom",
+    positie: tblpXSpec === "center" || tblpXSpec === "right" ? tblpXSpec : "left",
+    afstand: Number.isFinite(afstand) ? afstand : 0,
+  };
+}
+
+/**
+ * Tabeleigenschappen met de terugloop bijgewerkt. ‘Rondom’ zet de tabel links,
+ * midden of rechts ten opzichte van de marge, met links en rechts dezelfde
+ * afstand tot de tekst; de verticale plek en de afstand boven en onder
+ * blijven. ‘Geen’ haalt de zwevende plaatsing weg. De kopie in
+ * `_originalFormatting` (van een geopend bestand) gaat mee, zodat opslaan
+ * niet de oude stand terugzet.
+ */
+export function tabelMetOmloop(tblPr: Record<string, unknown> | undefined, omloop: Omloop) {
+  const uit: Record<string, unknown> = { ...(tblPr ?? {}) };
+  const origineel = uit._originalFormatting ? { ...(uit._originalFormatting as Record<string, unknown>) } : null;
+  if (omloop.soort === "geen") {
+    delete uit.floating;
+    delete origineel?.floating;
+    delete origineel?.overlap;
+  } else {
+    const afstand = Math.max(0, Math.min(MAX_OMLOOP_AFSTAND, Math.round(omloop.afstand)));
+    // Nieuw: 1 twip onder de ankeralinea, zodat de tabel op zijn plaats in de tekst blijft.
+    const zwevend: Record<string, unknown> = { ...((uit.floating as Record<string, unknown> | undefined) ?? { vertAnchor: "text", tblpY: 1 }) };
+    delete zwevend.tblpX;
+    Object.assign(zwevend, { horzAnchor: "margin", tblpXSpec: omloop.positie, leftFromText: afstand, rightFromText: afstand });
+    uit.floating = zwevend;
+    if (origineel) origineel.floating = { ...zwevend };
+  }
+  if (origineel) uit._originalFormatting = origineel;
+  return uit;
+}
