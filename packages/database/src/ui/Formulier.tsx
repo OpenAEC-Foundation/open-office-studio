@@ -27,6 +27,7 @@ import {
 import { laadBron, bronsoort } from "./bron.ts";
 import { useDialogen } from "./Dialoog.tsx";
 import { Raster } from "./Raster.tsx";
+import { Subformulier } from "./Subformulier.tsx";
 import { TabelWeergave } from "./TabelWeergave.tsx";
 import { naarHostWaarde, vanHostWaarde, type VbaModule } from "./vba-sessie.ts";
 import type { VbaBediening } from "./useVba.tsx";
@@ -736,6 +737,18 @@ export function Formulier({
           <button type="submit" hidden />
         </form>
       )}
+      {!gegevensblad &&
+        !laden &&
+        (definitie.subformulieren ?? []).map((sub, i) => (
+          <Subformulier
+            key={i}
+            werkkopie={werkkopie}
+            definitie={sub}
+            schema={tabellen.find((x) => x.naam.toLowerCase() === sub.tabel.toLowerCase()) ?? null}
+            ouder={nieuw ? {} : s.huidig.waarden}
+            onGewijzigd={onGewijzigd}
+          />
+        ))}
       {!gegevensblad && (
         <nav className="database-recordnavigatie" aria-label={t("form.navigation")}>
           <button type="button" aria-label={t("form.firstRecord")} disabled={laden || !kan(n, "eerste")} onClick={() => void gaNaar("eerste")}>

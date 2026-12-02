@@ -784,6 +784,9 @@
     },
     "loadFailed": "The form could not load its data: {{error}}",
     "listLoadFailed": "無法載入 {{field}} 的選項：{{error}}",
+    "subformSaveFirst": "請先儲存此記錄；之後即可在此處新增相關的列。",
+    "subformCell": "{{field}}，第 {{row}} 列",
+    "subformDeleteRow": "刪除第 {{row}} 列",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -810,7 +813,8 @@
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
       "empty": "Choose at least one field or button.",
-      "listIncomplete": "{{field}} 的下拉式清單不完整：請輸入選項，或選擇一個資料表和一個值欄位。"
+      "listIncomplete": "{{field}} 的下拉式清單不完整：請輸入選項，或選擇一個資料表和一個值欄位。",
+      "subformIncomplete": "子表單「{{name}}」不完整：請選擇資料表、連結欄位以及至少一個要顯示的欄位。"
     }
   },
   "formDesigner": {
@@ -858,7 +862,15 @@
     "listDisplayField": "{{field}} 的顯示欄位",
     "chooseTable": "選擇資料表…",
     "chooseValueField": "值欄位…",
-    "chooseDisplayField": "顯示欄位…"
+    "chooseDisplayField": "顯示欄位…",
+    "subforms": "子表單",
+    "addSubform": "新增子表單",
+    "subformTable": "子表單 {{number}} 的資料表",
+    "subformLabel": "子表單 {{number}} 的標籤",
+    "deleteSubform": "刪除子表單 {{number}}",
+    "subformChildField": "子表單 {{number}} 的資料表中的連結欄位",
+    "subformParentField": "表單中用於子表單 {{number}} 的連結欄位",
+    "subformFields": "子表單 {{number}} 中顯示的欄位"
   },
   "report": {
     "nameRequired": "Give the report a name.",

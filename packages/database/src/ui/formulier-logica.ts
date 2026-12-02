@@ -3,7 +3,7 @@
  * voor één-record-tegelijk-formulieren.
  */
 import i18next from "i18next";
-import type { Veldsoort, Waarde } from "../werkkopie/contract.ts";
+import type { RelatieSchema, TabelSchema, Veldsoort, Waarde } from "../werkkopie/contract.ts";
 import { formatGetal } from "../../../../src/i18n/opmaak";
 
 /**
@@ -55,7 +55,7 @@ export function optiesUitTekst(tekst: string): string[] {
 /** Query voor een keuzelijst uit een tabel; null bij een vaste of onvolledige lijst. */
 export function keuzelijstQuery(k: Keuzelijst): string | null {
   if (!k.tabel || !k.waardeVeld) return null;
-  const n = (naam: string) => `[${naam.replace(/]/g, "")}]`;
+  const n = tussenHaken;
   const weergave = k.weergaveVeld || k.waardeVeld;
   return `SELECT DISTINCT ${n(k.waardeVeld)}, ${n(weergave)} FROM ${n(k.tabel)} ORDER BY ${n(weergave)}`;
 }
@@ -78,6 +78,88 @@ export function metHuidige(lijst: Keuze[], huidig: string): Keuze[] {
   return huidig && !lijst.some((o) => o.waarde === huidig) ? [...uit, { waarde: huidig, label: huidig }] : uit;
 }
 
+/**
+ * Subformulier: de rijen van een gerelateerde tabel die bij het huidige
+ * record horen, als bewerkbaar raster onder de velden.
+ */
+export interface Subformulier {
+  /** Gerelateerde tabel waarvan de rijen getoond worden. */
+  tabel: string;
+  label: string;
+  /** Koppeling: veld van de gerelateerde tabel (`kind`) = veld van het formulier (`ouder`). */
+  koppeling: { kind: string; ouder: string }[];
+  /** Getoonde velden van de gerelateerde tabel, in volgorde. */
+  velden: string[];
+}
+
+/** Leest een opgeslagen subformulier; undefined als de vorm niet klopt. */
+export function leesSubformulier(x: unknown): Subformulier | undefined {
+  if (!x || typeof x !== "object") return undefined;
+  const d = x as Record<string, unknown>;
+  if (typeof d.tabel !== "string") return undefined;
+  return {
+    tabel: d.tabel,
+    label: typeof d.label === "string" ? d.label : d.tabel,
+    koppeling: Array.isArray(d.koppeling)
+      ? d.koppeling
+          .filter((k) => k && typeof k === "object")
+          .map((k) => ({ kind: typeof k.kind === "string" ? k.kind : "", ouder: typeof k.ouder === "string" ? k.ouder : "" }))
+      : [],
+    velden: Array.isArray(d.velden) ? d.velden.filter((v): v is string => typeof v === "string") : [],
+  };
+}
+
+/**
+ * Subformulier voor een gerelateerde tabel: alle velden behalve de
+ * koppelvelden (die vult het formulier zelf in) en binaire velden.
+ */
+export function nieuwSubformulier(tabel: Pick<TabelSchema, "naam" | "velden">, koppeling: Subformulier["koppeling"]): Subformulier {
+  const gekoppeld = new Set(koppeling.map((k) => k.kind.toLowerCase()));
+  return {
+    tabel: tabel.naam,
+    label: tabel.naam,
+    koppeling,
+    velden: tabel.velden.filter((v) => v.soort !== "binair" && !gekoppeld.has(v.naam.toLowerCase())).map((v) => v.naam),
+  };
+}
+
+/** Voorstellen uit de relaties: elke tabel die naar de bron van het formulier verwijst. */
+export function subformulierVoorstellen(bron: string, relaties: RelatieSchema[], tabellen: Pick<TabelSchema, "naam" | "velden">[]): Subformulier[] {
+  const uit: Subformulier[] = [];
+  for (const r of relaties) {
+    if (r.naarTabel.toLowerCase() !== bron.toLowerCase() || !r.velden.length || r.velden.length !== r.naarVelden.length) continue;
+    const tabel = tabellen.find((t) => t.naam.toLowerCase() === r.tabel.toLowerCase());
+    if (tabel) uit.push(nieuwSubformulier(tabel, r.velden.map((kind, i) => ({ kind, ouder: r.naarVelden[i] }))));
+  }
+  return uit;
+}
+
+function tussenHaken(naam: string) {
+  return `[${naam.replace(/]/g, "")}]`;
+}
+
+/** Query voor de rijen van een subformulier, één `?` per koppelveld; null als het onvolledig is. */
+export function subformulierQuery(s: Subformulier): string | null {
+  if (!s.tabel || !s.velden.length || !s.koppeling.length || s.koppeling.some((k) => !k.kind || !k.ouder)) return null;
+  return `SELECT ${s.velden.map(tussenHaken).join(", ")} FROM ${tussenHaken(s.tabel)} WHERE ${s.koppeling.map((k) => `${tussenHaken(k.kind)} = ?`).join(" AND ")}`;
+}
+
+/**
+ * Waarden van de koppelvelden voor het huidige record, per veld van de
+ * gerelateerde tabel. Null zolang het record een koppelwaarde mist (nieuw
+ * record): er zijn dan geen rijen en er is niets toe te voegen.
+ */
+export function koppelWaarden(s: Subformulier, ouder: Record<string, Waarde>): Record<string, Waarde> | null {
+  const uit: Record<string, Waarde> = {};
+  for (const k of s.koppeling) {
+    const sleutel = Object.keys(ouder).find((x) => x.toLowerCase() === k.ouder.toLowerCase());
+    const w = sleutel === undefined ? null : ouder[sleutel];
+    if (w === null || w === undefined || w === "") return null;
+    uit[k.kind] = w;
+  }
+  return uit;
+}
+
 export interface FormulierKnop {
   /** Naam van de knop, bv. `cmdOpslaan`; VBA-gebeurtenis `cmdOpslaan_Click`. */
   naam: string;
@@ -89,6 +171,8 @@ export interface FormulierDefinitie {
   titel: string;
   velden: FormulierVeld[];
   knoppen: FormulierKnop[];
+  /** Rasters met gerelateerde rijen onder de velden. */
+  subformulieren?: Subformulier[];
   /** Begin in de gegevensbladweergave in plaats van één record tegelijk. */
   gegevensblad?: boolean;
 }
@@ -120,15 +204,18 @@ export function controleerDefinitie(def: FormulierDefinitie): string[] {
   for (const v of def.velden)
     if (v.keuzelijst && (v.keuzelijst.tabel !== undefined ? !keuzelijstQuery(v.keuzelijst) : !v.keuzelijst.opties?.length))
       fouten.push(i18next.t("database:form.validation.listIncomplete", { field: v.veld }));
+  for (const s of def.subformulieren ?? [])
+    if (!subformulierQuery(s)) fouten.push(i18next.t("database:form.validation.subformIncomplete", { name: s.label || s.tabel }));
   for (const k of def.knoppen)
     if (!geldigeNaam.test(k.naam)) fouten.push(i18next.t("database:form.validation.invalidButtonName", { name: k.naam }));
-  if (!def.velden.length && !def.knoppen.length) fouten.push(i18next.t("database:form.validation.empty"));
+  if (!def.velden.length && !def.knoppen.length && !def.subformulieren?.length) fouten.push(i18next.t("database:form.validation.empty"));
   return [...new Set(fouten)];
 }
 
 export function leesFormulierDefinitie(def: unknown, titel: string): FormulierDefinitie {
   if (!def || typeof def !== "object") return { versie: 1, titel, velden: [], knoppen: [] };
   const d = def as Partial<FormulierDefinitie>;
+  const subformulieren = Array.isArray(d.subformulieren) ? d.subformulieren.map(leesSubformulier).filter((s): s is Subformulier => !!s) : [];
   return {
     versie: 1,
     titel: typeof d.titel === "string" ? d.titel : titel,
@@ -148,6 +235,7 @@ export function leesFormulierDefinitie(def: unknown, titel: string): FormulierDe
     knoppen: Array.isArray(d.knoppen)
       ? d.knoppen.filter((k) => k && typeof k.naam === "string").map((k) => ({ naam: k.naam, label: typeof k.label === "string" ? k.label : k.naam }))
       : [],
+    ...(subformulieren.length ? { subformulieren } : {}),
     gegevensblad: !!d.gegevensblad,
   };
 }

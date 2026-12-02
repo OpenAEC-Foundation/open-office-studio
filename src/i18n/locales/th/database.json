@@ -784,6 +784,9 @@
     },
     "loadFailed": "The form could not load its data: {{error}}",
     "listLoadFailed": "ไม่สามารถโหลดตัวเลือกสำหรับ {{field}} ได้: {{error}}",
+    "subformSaveFirst": "บันทึกระเบียนนี้ก่อน จากนั้นจึงเพิ่มแถวที่เกี่ยวข้องที่นี่ได้",
+    "subformCell": "{{field}}, แถว {{row}}",
+    "subformDeleteRow": "ลบแถว {{row}}",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -810,7 +813,8 @@
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
       "empty": "Choose at least one field or button.",
-      "listIncomplete": "รายการแบบหล่นลงสำหรับ {{field}} ยังไม่สมบูรณ์: ป้อนตัวเลือก หรือเลือกตารางและเขตข้อมูลค่า"
+      "listIncomplete": "รายการแบบหล่นลงสำหรับ {{field}} ยังไม่สมบูรณ์: ป้อนตัวเลือก หรือเลือกตารางและเขตข้อมูลค่า",
+      "subformIncomplete": "ฟอร์มย่อย ‘{{name}}’ ยังไม่ครบถ้วน: เลือกตาราง เขตข้อมูลเชื่อมโยง และเขตข้อมูลที่จะแสดงอย่างน้อยหนึ่งรายการ"
     }
   },
   "formDesigner": {
@@ -858,7 +862,15 @@
     "listDisplayField": "เขตข้อมูลที่แสดงสำหรับ {{field}}",
     "chooseTable": "เลือกตาราง…",
     "chooseValueField": "เขตข้อมูลค่า…",
-    "chooseDisplayField": "เขตข้อมูลที่แสดง…"
+    "chooseDisplayField": "เขตข้อมูลที่แสดง…",
+    "subforms": "ฟอร์มย่อย",
+    "addSubform": "เพิ่มฟอร์มย่อย",
+    "subformTable": "ตารางของฟอร์มย่อย {{number}}",
+    "subformLabel": "ป้ายชื่อของฟอร์มย่อย {{number}}",
+    "deleteSubform": "ลบฟอร์มย่อย {{number}}",
+    "subformChildField": "เขตข้อมูลเชื่อมโยงในตารางของฟอร์มย่อย {{number}}",
+    "subformParentField": "เขตข้อมูลเชื่อมโยงของฟอร์มสำหรับฟอร์มย่อย {{number}}",
+    "subformFields": "เขตข้อมูลที่แสดงในฟอร์มย่อย {{number}}"
   },
   "report": {
     "nameRequired": "Give the report a name.",

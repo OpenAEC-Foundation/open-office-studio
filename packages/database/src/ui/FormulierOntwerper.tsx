@@ -2,9 +2,18 @@
 import { Fragment, useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowDown, ArrowUp, Eye, Plus, Save, Trash2 } from "lucide-react";
-import type { TabelSchema, Veldsoort, Werkkopie } from "../werkkopie/contract.ts";
+import type { RelatieSchema, TabelSchema, Veldsoort, Werkkopie } from "../werkkopie/contract.ts";
 import { leesbareFout } from "./invoer.ts";
-import { automatischFormulier, controleerDefinitie, optiesUitTekst, type FormulierDefinitie, type Keuzelijst } from "./formulier-logica.ts";
+import {
+  automatischFormulier,
+  controleerDefinitie,
+  nieuwSubformulier,
+  optiesUitTekst,
+  subformulierVoorstellen,
+  type FormulierDefinitie,
+  type Keuzelijst,
+  type Subformulier,
+} from "./formulier-logica.ts";
 import { kolommenVan } from "./bron.ts";
 import { useDialogen } from "./Dialoog.tsx";
 
@@ -41,12 +50,14 @@ export function FormulierOntwerper({
   const [melding, setMelding] = useState("");
   const [bewaardAls, setBewaardAls] = useState(beginDefinitie ? beginNaam : "");
   const [tabellen, setTabellen] = useState<TabelSchema[]>([]);
+  const [relaties, setRelaties] = useState<RelatieSchema[]>([]);
   /** Tekst van een vaste keuzelijst zoals getypt (met lege regels), per veld. */
   const [optieTekst, setOptieTekst] = useState<Record<string, string>>({});
 
   useEffect(() => {
     let actief = true;
     werkkopie.tabellen().then((l) => actief && setTabellen(l), () => undefined);
+    werkkopie.relaties().then((l) => actief && setRelaties(l), () => undefined);
     return () => {
       actief = false;
     };
@@ -73,6 +84,14 @@ export function FormulierOntwerper({
   const zet = (deel: Partial<FormulierDefinitie>) => setDef((d) => (d ? { ...d, ...deel } : d));
   const zetKeuzelijst = (i: number, keuzelijst: Keuzelijst | undefined) =>
     setDef((d) => (d ? { ...d, velden: d.velden.map((x, j) => (j === i ? { veld: x.veld, label: x.label, besturing: x.besturing, ...(keuzelijst ? { keuzelijst } : {}) } : x)) } : d));
+  const subs = def?.subformulieren ?? [];
+  const zetSub = (i: number, deel: Partial<Subformulier>) => zet({ subformulieren: subs.map((x, j) => (j === i ? { ...x, ...deel } : x)) });
+  /** Subformulieren die uit de relaties van de bron volgen. */
+  const subVoorstellen = subformulierVoorstellen(bron, relaties, tabellen);
+  /** Subformulier voor een gekozen tabel: de koppeling uit de relaties als die er is. */
+  const subVoor = (tabel: string): Subformulier =>
+    subVoorstellen.find((x) => x.tabel === tabel) ??
+    nieuwSubformulier(tabellen.find((tb) => tb.naam === tabel) ?? { naam: tabel, velden: [] }, [{ kind: "", ouder: "" }]);
   const voorgesteld = moduleKnoppen(naam).filter((k) => !def?.knoppen.some((x) => x.naam.toLowerCase() === k.toLowerCase()));
 
   async function bewaar(openen: boolean) {
@@ -330,6 +349,75 @@ export function FormulierOntwerper({
               ))}
             </div>
             <p className="muted">{t("formDesigner.buttonHint", { button: t("formDesigner.buttonNamePlaceholder") })}</p>
+          </fieldset>
+          <fieldset className="is-breed">
+            <legend>{t("formDesigner.subforms")}</legend>
+            {subs.map((sub, i) => {
+              const kindVelden = (tabellen.find((tb) => tb.naam === sub.tabel)?.velden ?? []).filter((f) => f.soort !== "binair");
+              return (
+                <div key={i}>
+                  <div className="database-ontwerper-regel">
+                    <select aria-label={t("formDesigner.subformTable", { number: i + 1 })} value={sub.tabel} onChange={(e) => zetSub(i, subVoor(e.target.value))}>
+                      <option value="">{t("formDesigner.chooseTable")}</option>
+                      {tabellen.map((tb) => (
+                        <option key={tb.naam} value={tb.naam}>
+                          {tb.naam}
+                        </option>
+                      ))}
+                    </select>
+                    <input aria-label={t("formDesigner.subformLabel", { number: i + 1 })} value={sub.label} onChange={(e) => zetSub(i, { label: e.target.value })} />
+                    <button type="button" aria-label={t("formDesigner.deleteSubform", { number: i + 1 })} onClick={() => zet({ subformulieren: subs.filter((_, j) => j !== i) })}>
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
+                  {sub.koppeling.map((k, j) => (
+                    <div key={j} className="database-ontwerper-regel">
+                      {(["kind", "ouder"] as const).map((deel) => (
+                        <Fragment key={deel}>
+                          {deel === "ouder" && <span aria-hidden="true">=</span>}
+                          <select
+                            aria-label={t(deel === "kind" ? "formDesigner.subformChildField" : "formDesigner.subformParentField", { number: i + 1 })}
+                            value={k[deel]}
+                            onChange={(e) => zetSub(i, { koppeling: sub.koppeling.map((x, n) => (n === j ? { ...x, [deel]: e.target.value } : x)) })}
+                          >
+                            <option value="">{t(deel === "kind" ? "formDesigner.subformChildField" : "formDesigner.subformParentField", { number: i + 1 })}</option>
+                            {(deel === "kind" ? kindVelden : kolommen).map((f) => (
+                              <option key={f.naam} value={f.naam}>
+                                {f.naam}
+                              </option>
+                            ))}
+                          </select>
+                        </Fragment>
+                      ))}
+                    </div>
+                  ))}
+                  <div className="database-knoppen" role="group" aria-label={t("formDesigner.subformFields", { number: i + 1 })}>
+                    {kindVelden.map((f) => (
+                      <label key={f.naam} className="database-veld database-veld-rij">
+                        <input
+                          type="checkbox"
+                          checked={sub.velden.includes(f.naam)}
+                          onChange={(e) => zetSub(i, { velden: kindVelden.map((x) => x.naam).filter((n) => (n === f.naam ? e.target.checked : sub.velden.includes(n))) })}
+                        />
+                        <span>{f.naam}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+            <div className="database-knoppen">
+              <button type="button" onClick={() => zet({ subformulieren: [...subs, subVoor("")] })}>
+                <Plus size={14} /> {t("formDesigner.addSubform")}
+              </button>
+              {subVoorstellen
+                .filter((v) => !subs.some((x) => x.tabel === v.tabel))
+                .map((v) => (
+                  <button type="button" key={`${v.tabel}:${v.koppeling.map((k) => k.kind).join()}`} onClick={() => zet({ subformulieren: [...subs, v] })}>
+                    <Plus size={14} /> {v.tabel}
+                  </button>
+                ))}
+            </div>
           </fieldset>
         </div>
       )}

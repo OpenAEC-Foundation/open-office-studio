@@ -862,6 +862,9 @@
     },
     "loadFailed": "The form could not load its data: {{error}}",
     "listLoadFailed": "Не удалось загрузить варианты для поля {{field}}: {{error}}",
+    "subformSaveFirst": "Сначала сохраните эту запись; затем здесь можно будет добавлять связанные строки.",
+    "subformCell": "{{field}}, строка {{row}}",
+    "subformDeleteRow": "Удалить строку {{row}}",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -891,7 +894,8 @@
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
       "empty": "Choose at least one field or button.",
-      "listIncomplete": "Раскрывающийся список для поля {{field}} заполнен не полностью: введите варианты или выберите таблицу и поле значения."
+      "listIncomplete": "Раскрывающийся список для поля {{field}} заполнен не полностью: введите варианты или выберите таблицу и поле значения.",
+      "subformIncomplete": "Подчинённая форма ‘{{name}}’ неполная: выберите таблицу, поля связи и хотя бы одно поле для показа."
     }
   },
   "formDesigner": {
@@ -939,7 +943,15 @@
     "listDisplayField": "Отображаемое поле для поля {{field}}",
     "chooseTable": "Выберите таблицу…",
     "chooseValueField": "Поле значения…",
-    "chooseDisplayField": "Отображаемое поле…"
+    "chooseDisplayField": "Отображаемое поле…",
+    "subforms": "Подчинённые формы",
+    "addSubform": "Добавить подчинённую форму",
+    "subformTable": "Таблица подчинённой формы {{number}}",
+    "subformLabel": "Подпись подчинённой формы {{number}}",
+    "deleteSubform": "Удалить подчинённую форму {{number}}",
+    "subformChildField": "Поле связи в таблице подчинённой формы {{number}}",
+    "subformParentField": "Поле связи формы для подчинённой формы {{number}}",
+    "subformFields": "Поля, показываемые в подчинённой форме {{number}}"
   },
   "report": {
     "nameRequired": "Give the report a name.",
