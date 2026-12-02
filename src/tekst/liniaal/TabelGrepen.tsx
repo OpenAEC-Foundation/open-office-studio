@@ -26,6 +26,7 @@ import { zetMaat } from "./meting";
 import { RASTER_TABEL, RASTER_VRIJ, TWIPS_PER_PX, naarCm, rondOp, sleepKolomrand, sleepRijhoogte } from "./model";
 
 import { zichtbarePaginaElementen } from "../paginabereik";
+import { maakGreepProjectie } from "./greepProjectie";
 
 const DIKTE = 7;
 
@@ -172,12 +173,8 @@ export function TabelGrepen({ context, geometry }: { context: DocxPluginContext<
   if (!sleep) vast.current = grepen;
   else grepen = vast.current;
 
-  /** Paginapixels → overlaypixels. */
-  const naarLaag = (pagina: number, x: number, y: number, w: number, h: number) => {
-    const b = geometry.dom.getPageBounds?.(pagina);
-    if (!b) return null;
-    return geometry.toOverlayRect({ x: b.x + x, y: b.y + y, width: w, height: h });
-  };
+  // Alleen deze render deelt metingen; geen geometrie bewaren in refs of state.
+  const naarLaag = maakGreepProjectie(geometry);
 
   function schaalVan(pagina: number) {
     const el = vlak?.querySelector<HTMLElement>(`.canvas-page[data-page-index="${pagina}"]`);
