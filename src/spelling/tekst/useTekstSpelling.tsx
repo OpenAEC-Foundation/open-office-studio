@@ -49,7 +49,6 @@ export function useTekstSpelling(
   const sessie = useMemo(() => new SpellingSessie(editor, spellingControleur, bytes), []);
   const plugins = useMemo(() => [maakSpellingPlugin(sessie)], [sessie]);
   const grants = useMemo(() => ({ [SPELLING_PLUGIN]: spellingGrant }), []);
-  const stand = useSyncExternalStore(sessie.volg, sessie.leesStand);
   const zichtbaarRef = useRef(zichtbaar);
   zichtbaarRef.current = zichtbaar;
 
@@ -132,14 +131,24 @@ export function useTekstSpelling(
       aansluiting.current = null;
     };
   }, [sessie, zichtbaar]);
-  useEffect(() => aansluiting.current?.meld(), [stand]);
+  // Alleen de spellingweergave volgt de meldingen. Zo tekent een nieuwe
+  // spellingsstatus niet ook de volledige editor en het lint opnieuw.
+  const element = zichtbaar ? <SpellingWeergave sessie={sessie} aansluiting={aansluiting} /> : null;
 
-  const element = zichtbaar ? (
+  return { plugins, grants, element, sessie, pluginFout };
+}
+
+/** Houdt spellingmeldingen bij de statusbalk, het menu en het deelvenster. */
+function SpellingWeergave({ sessie, aansluiting }: {
+  sessie: SpellingSessie;
+  aansluiting: { current: ReturnType<typeof registreerTaalAansluiting> | null };
+}) {
+  const stand = useSyncExternalStore(sessie.volg, sessie.leesStand, sessie.leesStand);
+  useEffect(() => aansluiting.current?.meld(), [stand, aansluiting]);
+  return (
     <>
       {sessie.menu && <SpellingMenu sessie={sessie} stand={sessie.menu} />}
       {sessie.vensterOpen && <SpellingVenster sessie={sessie} stand={stand} />}
     </>
-  ) : null;
-
-  return { plugins, grants, element, sessie, pluginFout };
+  );
 }

@@ -1,0 +1,1016 @@
+{
+  "onderwerp": "Spellingmeldingen tekenen alleen spellingweergave en statusbalk opnieuw",
+  "bronbasis": "642d7788649df7479606111754687d5821387b43",
+  "bronbestanden": {
+    "src/spelling/tekst/useTekstSpelling.tsx": "099ed8043c2e128ba00f8e4f782178925c6642e9c81ef750731287888cdbb183"
+  },
+  "binary_Q": "aae53d229bf5ec69068d0423e1935b10f929098ec6d2a599da6c0159a76e82d8",
+  "binary_P": "414639ddd3e6cf84308f471e82dca4ee827c043ca7f079cfc0cd98e76302a97c",
+  "variant": "Gewone Linux x86_64/schema2/269db-kern/geen journaalfeature; versie2026.45.52",
+  "wijziging": "useSyncExternalStore van useTekstSpelling naar modulecomponent SpellingWeergave. Statusaansluiting blijft bij de zichtbare editor; kind meldt spellingstand. Sessielifetime, documentlezingen, plugins, opdrachten, wachtrij, menu- en vensterinhoud blijven gelijk. Geen cache of uitschakelen van controle.",
+  "controles": {
+    "frontendtests": {
+      "geslaagd": 2557,
+      "overgeslagen": 4,
+      "bestanden_geslaagd": 241,
+      "bestanden_overgeslagen": 1,
+      "opdracht": "pnpm exec vitest run --maxWorkers=2",
+      "grens": "Vier echte-host-journaalproeven overgeslagen."
+    },
+    "typescript": "pnpm exec tsc --noEmit, exit0, lege log",
+    "frontend": "vite build met eigen outDir, exit0;529 bestanden; bestaande waarschuwingen",
+    "native_bouw": {
+      "code": 0,
+      "duur_s": 288.0387387648225,
+      "opdracht": [
+        "cargo",
+        "build",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "--release",
+        "--locked",
+        "--offline",
+        "--features",
+        "tauri/custom-protocol"
+      ],
+      "programma": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/spelling-weergave-bron/open-office-studio-spelling-weergave",
+      "sha256": "aae53d229bf5ec69068d0423e1935b10f929098ec6d2a599da6c0159a76e82d8",
+      "frontend_uit_productbron": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/spelling-weergave-bron/dist"
+    },
+    "koppeling_en_exports": {
+      "geslaagd": true,
+      "ronden": [
+        {
+          "pad": "toets-beeld-diagnose/native-1-P",
+          "binary": "414639ddd3e6cf84308f471e82dca4ee827c043ca7f079cfc0cd98e76302a97c",
+          "1110_extra_tekens": true,
+          "128_tabellen_XML_exact": true,
+          "styles_settings_bytegelijk": true,
+          "eigen_bron_exact": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          }
+        },
+        {
+          "pad": "toets-beeld-diagnose/native-2-O",
+          "binary": "5e84377e08a7c7e68e92f866ad424209db4d9fed8093f0d0ee118f93e02cfac5",
+          "1110_extra_tekens": true,
+          "128_tabellen_XML_exact": true,
+          "styles_settings_bytegelijk": true,
+          "eigen_bron_exact": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          }
+        },
+        {
+          "pad": "toets-beeld-diagnose/native-3-P",
+          "binary": "414639ddd3e6cf84308f471e82dca4ee827c043ca7f079cfc0cd98e76302a97c",
+          "1110_extra_tekens": true,
+          "128_tabellen_XML_exact": true,
+          "styles_settings_bytegelijk": true,
+          "eigen_bron_exact": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          }
+        },
+        {
+          "pad": "toets-beeld-diagnose/native-4-P",
+          "binary": "414639ddd3e6cf84308f471e82dca4ee827c043ca7f079cfc0cd98e76302a97c",
+          "1110_extra_tekens": true,
+          "128_tabellen_XML_exact": true,
+          "styles_settings_bytegelijk": true,
+          "eigen_bron_exact": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          }
+        },
+        {
+          "pad": "toets-beeld-diagnose/native-5-P",
+          "binary": "414639ddd3e6cf84308f471e82dca4ee827c043ca7f079cfc0cd98e76302a97c",
+          "1110_extra_tekens": true,
+          "128_tabellen_XML_exact": true,
+          "styles_settings_bytegelijk": true,
+          "eigen_bron_exact": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          }
+        },
+        {
+          "pad": "spelling-weergave-bron/native-1-P",
+          "binary": "414639ddd3e6cf84308f471e82dca4ee827c043ca7f079cfc0cd98e76302a97c",
+          "1110_extra_tekens": true,
+          "128_tabellen_XML_exact": true,
+          "styles_settings_bytegelijk": true,
+          "eigen_bron_exact": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          }
+        },
+        {
+          "pad": "spelling-weergave-bron/native-2-Q",
+          "binary": "aae53d229bf5ec69068d0423e1935b10f929098ec6d2a599da6c0159a76e82d8",
+          "1110_extra_tekens": true,
+          "128_tabellen_XML_exact": true,
+          "styles_settings_bytegelijk": true,
+          "eigen_bron_exact": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          }
+        },
+        {
+          "pad": "spelling-weergave-bron/native-7-P",
+          "binary": "414639ddd3e6cf84308f471e82dca4ee827c043ca7f079cfc0cd98e76302a97c",
+          "1110_extra_tekens": true,
+          "128_tabellen_XML_exact": true,
+          "styles_settings_bytegelijk": true,
+          "eigen_bron_exact": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          }
+        },
+        {
+          "pad": "spelling-weergave-bron/native-8-Q",
+          "binary": "aae53d229bf5ec69068d0423e1935b10f929098ec6d2a599da6c0159a76e82d8",
+          "1110_extra_tekens": true,
+          "128_tabellen_XML_exact": true,
+          "styles_settings_bytegelijk": true,
+          "eigen_bron_exact": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          }
+        },
+        {
+          "pad": "spelling-weergave-bron/native-9-Q",
+          "binary": "aae53d229bf5ec69068d0423e1935b10f929098ec6d2a599da6c0159a76e82d8",
+          "1110_extra_tekens": true,
+          "128_tabellen_XML_exact": true,
+          "styles_settings_bytegelijk": true,
+          "eigen_bron_exact": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          }
+        },
+        {
+          "pad": "spelling-weergave-bron/native-10-P",
+          "binary": "414639ddd3e6cf84308f471e82dca4ee827c043ca7f079cfc0cd98e76302a97c",
+          "1110_extra_tekens": true,
+          "128_tabellen_XML_exact": true,
+          "styles_settings_bytegelijk": true,
+          "eigen_bron_exact": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          }
+        }
+      ],
+      "huidige_React_root_spellingmelding_P_hertekent_Q_isoleert": true,
+      "menu_en_F7_DOM_aanwezigheid": true,
+      "grens": "Menu via bestaande sessie-API geopend en fysiek Escape; F7 fysiek, daarna expliciet invoerfocus en Ctrl+End. Geen fysieke rechtermuisknop- of volledige spellingcorrectieacceptatie."
+    },
+    "meetronde": {
+      "geslaagd": true,
+      "ronden": [
+        {
+          "ronde": "7-P",
+          "geslaagd": true,
+          "meting": {
+            "tekens": 1110,
+            "story_ms": 2,
+            "keyup_aantal": 1136,
+            "eerste_keyup_tot_frame_ms": 9848,
+            "laatste_keyup_tot_bron_ms": 226,
+            "laatste_keyup_tot_frame_ms": 1067,
+            "begin_tot_bron_ms": 9351,
+            "begin_tot_frame_ms": 10192,
+            "paginas": 65,
+            "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+            "wall_begin_tot_frame_ms": 10223,
+            "wall_verzonden_tot_frame_ms": 8275
+          },
+          "selectie": {
+            "waarde": {
+              "anchor": {
+                "story": "body",
+                "paraId": "60638A83",
+                "offset": 1180
+              },
+              "head": {
+                "story": "body",
+                "paraId": "60638A83",
+                "offset": 1172
+              }
+            },
+            "begin_tot_bron_en_twee_raf_ms": 1203,
+            "wall_ms": 1356
+          },
+          "cpu_invoer_selectie": [
+            {
+              "venster_ms": 10301,
+              "webkit_hoofdthread": {
+                "pid": 3194992,
+                "cpu_ms": 9590.0
+              }
+            },
+            {
+              "venster_ms": 1373,
+              "webkit_hoofdthread": {
+                "pid": 3194992,
+                "cpu_ms": 1180.0
+              }
+            }
+          ],
+          "undo_groepen": 1,
+          "documenttekst_exact_1110extra": true,
+          "tabellen_xml_exact": 128,
+          "styles_settings_bytegelijk": true,
+          "eigen_bron_ongewijzigd": true,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          },
+          "omgeving": {
+            "dpr": 1,
+            "zoom": "100%",
+            "fontHelper": "undefined",
+            "pixelHelper": "undefined"
+          }
+        },
+        {
+          "ronde": "8-Q",
+          "geslaagd": true,
+          "meting": {
+            "tekens": 1110,
+            "story_ms": 2,
+            "keyup_aantal": 1136,
+            "eerste_keyup_tot_frame_ms": 9128,
+            "laatste_keyup_tot_bron_ms": 231,
+            "laatste_keyup_tot_frame_ms": 928,
+            "begin_tot_bron_ms": 8799,
+            "begin_tot_frame_ms": 9496,
+            "paginas": 65,
+            "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+            "wall_begin_tot_frame_ms": 9671,
+            "wall_verzonden_tot_frame_ms": 7676
+          },
+          "selectie": {
+            "waarde": {
+              "anchor": {
+                "story": "body",
+                "paraId": "60638A83",
+                "offset": 1180
+              },
+              "head": {
+                "story": "body",
+                "paraId": "60638A83",
+                "offset": 1172
+              }
+            },
+            "begin_tot_bron_en_twee_raf_ms": 915,
+            "wall_ms": 1065
+          },
+          "cpu_invoer_selectie": [
+            {
+              "venster_ms": 9734,
+              "webkit_hoofdthread": {
+                "pid": 3195502,
+                "cpu_ms": 9010.0
+              }
+            },
+            {
+              "venster_ms": 1147,
+              "webkit_hoofdthread": {
+                "pid": 3195502,
+                "cpu_ms": 920.0
+              }
+            }
+          ],
+          "undo_groepen": 1,
+          "documenttekst_exact_1110extra": true,
+          "tabellen_xml_exact": 128,
+          "styles_settings_bytegelijk": true,
+          "eigen_bron_ongewijzigd": true,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          },
+          "omgeving": {
+            "dpr": 1,
+            "zoom": "100%",
+            "fontHelper": "undefined",
+            "pixelHelper": "undefined"
+          }
+        },
+        {
+          "ronde": "9-Q",
+          "geslaagd": true,
+          "meting": {
+            "tekens": 1110,
+            "story_ms": 2,
+            "keyup_aantal": 1136,
+            "eerste_keyup_tot_frame_ms": 9469,
+            "laatste_keyup_tot_bron_ms": 241,
+            "laatste_keyup_tot_frame_ms": 1174,
+            "begin_tot_bron_ms": 8883,
+            "begin_tot_frame_ms": 9816,
+            "paginas": 65,
+            "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+            "wall_begin_tot_frame_ms": 9843,
+            "wall_verzonden_tot_frame_ms": 7753
+          },
+          "selectie": {
+            "waarde": {
+              "anchor": {
+                "story": "body",
+                "paraId": "60638A83",
+                "offset": 1180
+              },
+              "head": {
+                "story": "body",
+                "paraId": "60638A83",
+                "offset": 1172
+              }
+            },
+            "begin_tot_bron_en_twee_raf_ms": 915,
+            "wall_ms": 1062
+          },
+          "cpu_invoer_selectie": [
+            {
+              "venster_ms": 9929,
+              "webkit_hoofdthread": {
+                "pid": 3195951,
+                "cpu_ms": 9150.0
+              }
+            },
+            {
+              "venster_ms": 1135,
+              "webkit_hoofdthread": {
+                "pid": 3195951,
+                "cpu_ms": 910.0
+              }
+            }
+          ],
+          "undo_groepen": 1,
+          "documenttekst_exact_1110extra": true,
+          "tabellen_xml_exact": 128,
+          "styles_settings_bytegelijk": true,
+          "eigen_bron_ongewijzigd": true,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          },
+          "omgeving": {
+            "dpr": 1,
+            "zoom": "100%",
+            "fontHelper": "undefined",
+            "pixelHelper": "undefined"
+          }
+        },
+        {
+          "ronde": "10-P",
+          "geslaagd": true,
+          "meting": {
+            "tekens": 1110,
+            "story_ms": 2,
+            "keyup_aantal": 1136,
+            "eerste_keyup_tot_frame_ms": 9790,
+            "laatste_keyup_tot_bron_ms": 215,
+            "laatste_keyup_tot_frame_ms": 1068,
+            "begin_tot_bron_ms": 9273,
+            "begin_tot_frame_ms": 10126,
+            "paginas": 65,
+            "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+            "wall_begin_tot_frame_ms": 10372,
+            "wall_verzonden_tot_frame_ms": 8239
+          },
+          "selectie": {
+            "waarde": {
+              "anchor": {
+                "story": "body",
+                "paraId": "60638A83",
+                "offset": 1180
+              },
+              "head": {
+                "story": "body",
+                "paraId": "60638A83",
+                "offset": 1172
+              }
+            },
+            "begin_tot_bron_en_twee_raf_ms": 1013,
+            "wall_ms": 1056
+          },
+          "cpu_invoer_selectie": [
+            {
+              "venster_ms": 10441,
+              "webkit_hoofdthread": {
+                "pid": 3196416,
+                "cpu_ms": 9690.0
+              }
+            },
+            {
+              "venster_ms": 1171,
+              "webkit_hoofdthread": {
+                "pid": 3196416,
+                "cpu_ms": 1040.0
+              }
+            }
+          ],
+          "undo_groepen": 1,
+          "documenttekst_exact_1110extra": true,
+          "tabellen_xml_exact": 128,
+          "styles_settings_bytegelijk": true,
+          "eigen_bron_ongewijzigd": true,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          },
+          "omgeving": {
+            "dpr": 1,
+            "zoom": "100%",
+            "fontHelper": "undefined",
+            "pixelHelper": "undefined"
+          }
+        }
+      ],
+      "werkelijke_grepen_aantal": 27,
+      "werkelijke_grepen_exact": true,
+      "visueel": [
+        {
+          "referentie": 1,
+          "ronde": 2,
+          "volledig_verschil_bbox": [
+            6,
+            159,
+            800,
+            997
+          ],
+          "documentvak": [
+            0,
+            60,
+            1430,
+            979
+          ],
+          "documentvak_verschil_bbox": [
+            6,
+            99,
+            74,
+            101
+          ]
+        },
+        {
+          "referentie": 1,
+          "ronde": 3,
+          "volledig_verschil_bbox": [
+            285,
+            982,
+            800,
+            997
+          ],
+          "documentvak": [
+            0,
+            60,
+            1430,
+            979
+          ],
+          "documentvak_verschil_bbox": null
+        },
+        {
+          "referentie": 1,
+          "ronde": 4,
+          "volledig_verschil_bbox": null,
+          "documentvak": [
+            0,
+            60,
+            1430,
+            979
+          ],
+          "documentvak_verschil_bbox": null
+        }
+      ],
+      "gemiddelden_ms": {
+        "invoer_P": 10297.5,
+        "invoer_Q": 9757,
+        "selectie_P": 1206,
+        "selectie_Q": 1063.5
+      },
+      "grens": "Vier verse processen P/Q/Q/P met eigen XDG, vaste bevroren frontend; geen garantie op koude OS/fontcaches. Eindpunt renderlijst/bron plus twee rAF, geen fysieke paint/FPS of algemene prestatieacceptatie. CPUvenster bevat inspectie en geplande appachtergrondtaken. Geen volledige pakket/bodyopmaak/65pagina/platform/functiedekking."
+    },
+    "beelden": {
+      "geslaagd": true,
+      "paren": [
+        {
+          "beeld": "spelling-menu",
+          "P_Q_volledig_RGB_exact": true
+        },
+        {
+          "beeld": "spelling-venster",
+          "P_Q_volledig_RGB_exact": true
+        },
+        {
+          "beeld": "invoer-gereed",
+          "P_Q_volledig_RGB_exact": true
+        },
+        {
+          "beeld": "selectie-gereed",
+          "P_Q_volledig_RGB_exact": true
+        },
+        {
+          "beeld": "8-Q/selectie-gereed",
+          "brede_inhoudscrop_RGB_exact": false,
+          "uitzondering": [
+            [
+              6,
+              159,
+              [
+                85,
+                62,
+                42
+              ],
+              [
+                89,
+                64,
+                41
+              ]
+            ],
+            [
+              6,
+              160,
+              [
+                52,
+                48,
+                52
+              ],
+              [
+                51,
+                48,
+                52
+              ]
+            ],
+            [
+              73,
+              160,
+              [
+                52,
+                48,
+                52
+              ],
+              [
+                53,
+                49,
+                52
+              ]
+            ]
+          ],
+          "documentvak_300_184_1430_979_RGB_exact": true,
+          "volledig_verschil_bbox": [
+            6,
+            159,
+            800,
+            997
+          ]
+        },
+        {
+          "beeld": "9-Q/selectie-gereed",
+          "brede_inhoudscrop_RGB_exact": true,
+          "uitzondering": null,
+          "documentvak_300_184_1430_979_RGB_exact": true,
+          "volledig_verschil_bbox": [
+            285,
+            982,
+            800,
+            997
+          ]
+        },
+        {
+          "beeld": "10-P/selectie-gereed",
+          "brede_inhoudscrop_RGB_exact": true,
+          "uitzondering": null,
+          "documentvak_300_184_1430_979_RGB_exact": true,
+          "volledig_verschil_bbox": null
+        }
+      ],
+      "inhoudscrop": [
+        0,
+        60,
+        1430,
+        979
+      ],
+      "handmatig_bekeken": [
+        "P-spellingvenster",
+        "P-spellingmenu",
+        "Q-spellingvenster",
+        "Q-selectie-eindbeeld"
+      ],
+      "grens": "Eén resolutie1440x1000,DPR1,Forge-thema. Geen alle65pagina-/glyph-/statusbalkselectieteller-/paint-/FPS-acceptatie."
+    },
+    "behoud": {
+      "bestaande_desktopreferenties_exact": 122,
+      "oudere_binaries_exact": 5,
+      "standaarddist_byte_mode_mtime_exact": 529,
+      "vendor_kern_exact": true,
+      "uitsluitend_spellingweergavebron_gewijzigd": true,
+      "SDK_bytes_exact_aan_P": true,
+      "nieuwe_binaries": 1,
+      "totaal_desktopreferenties": 123
+    }
+  },
+  "diagnose": {
+    "toetsen": {
+      "geslaagd": true,
+      "ronden": [
+        {
+          "ronde": "1-P",
+          "fasen": {
+            "invoer": {
+              "bbox_aantal": 4527,
+              "bbox_som_waargenomen_ms": 71.00000000000364,
+              "bbox_max_ms": 32,
+              "raf_aantal": 368,
+              "DOM_batches": 77,
+              "DOM_records": 721,
+              "pagina_canvassen": 65,
+              "canvas": {
+                "clearRect": 0,
+                "drawImage": 1,
+                "fillText": 0,
+                "eerste": 27781,
+                "laatste": 27781
+              },
+              "overflow": 0
+            },
+            "selectie": {
+              "bbox_aantal": 187,
+              "bbox_som_waargenomen_ms": 6.999999999992724,
+              "bbox_max_ms": 1,
+              "raf_aantal": 34,
+              "DOM_batches": 10,
+              "DOM_records": 81,
+              "pagina_canvassen": 65,
+              "canvas": {
+                "clearRect": 0,
+                "drawImage": 0,
+                "fillText": 0,
+                "eerste": null,
+                "laatste": null
+              },
+              "overflow": 0,
+              "capture_tot_toelating_ms": [
+                0,
+                0,
+                0,
+                0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "capture_tot_bubble_ms": [
+                31,
+                12,
+                12,
+                11,
+                13.999999999992724,
+                12,
+                14,
+                11
+              ],
+              "capture_intervallen_ms": [
+                125,
+                108,
+                111,
+                109.00000000000728,
+                113.99999999999272,
+                111,
+                114
+              ]
+            }
+          },
+          "herstel": {
+            "hersteld": true,
+            "bron_selectie_versie_exact": true,
+            "zelfde_sessie_en_wachtrij": true,
+            "editorref_over_invoer_gelijk": false,
+            "editorref_tijdens_herstel_exact": true,
+            "actuele_portaalwachtrij_exact": true,
+            "algemeen_pending": false,
+            "historie_pending": false,
+            "bbox_prototype_exact": true,
+            "canvas_prototype_exact": true,
+            "toetsluisteraars_en_observer_gestopt": true
+          }
+        },
+        {
+          "ronde": "2-O",
+          "fasen": {
+            "invoer": {
+              "bbox_aantal": 4870,
+              "bbox_som_waargenomen_ms": 66.00000000001819,
+              "bbox_max_ms": 33,
+              "raf_aantal": 368,
+              "DOM_batches": 83,
+              "DOM_records": 763,
+              "pagina_canvassen": 65,
+              "canvas": {
+                "clearRect": 0,
+                "drawImage": 1,
+                "fillText": 0,
+                "eerste": 28470,
+                "laatste": 28470
+              },
+              "overflow": 0
+            },
+            "selectie": {
+              "bbox_aantal": 228,
+              "bbox_som_waargenomen_ms": 14.000000000007276,
+              "bbox_max_ms": 1.000000000007276,
+              "raf_aantal": 26,
+              "DOM_batches": 19,
+              "DOM_records": 127,
+              "pagina_canvassen": 65,
+              "canvas": {
+                "clearRect": 0,
+                "drawImage": 0,
+                "fillText": 0,
+                "eerste": null,
+                "laatste": null
+              },
+              "overflow": 0,
+              "capture_tot_toelating_ms": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              "capture_tot_bubble_ms": [
+                24,
+                12,
+                23,
+                12.000000000007276,
+                17.000000000007276,
+                16,
+                12,
+                11.000000000007276
+              ],
+              "capture_intervallen_ms": [
+                129,
+                129,
+                135,
+                123,
+                133,
+                124,
+                118
+              ]
+            }
+          },
+          "herstel": {
+            "hersteld": true,
+            "bron_selectie_versie_exact": true,
+            "zelfde_sessie_en_wachtrij": true,
+            "editorref_over_invoer_gelijk": false,
+            "editorref_tijdens_herstel_exact": true,
+            "actuele_portaalwachtrij_exact": true,
+            "algemeen_pending": false,
+            "historie_pending": null,
+            "bbox_prototype_exact": true,
+            "canvas_prototype_exact": true,
+            "toetsluisteraars_en_observer_gestopt": true
+          }
+        },
+        {
+          "ronde": "3-P",
+          "fasen": {
+            "invoer": {
+              "bbox_aantal": 4960,
+              "bbox_som_waargenomen_ms": 97.99999999998545,
+              "bbox_max_ms": 43,
+              "raf_aantal": 376,
+              "DOM_batches": 84,
+              "DOM_records": 769,
+              "pagina_canvassen": 65,
+              "canvas": {
+                "clearRect": 0,
+                "drawImage": 1,
+                "fillText": 0,
+                "eerste": 27928,
+                "laatste": 27928
+              },
+              "overflow": 0
+            },
+            "selectie": {
+              "bbox_aantal": 237,
+              "bbox_som_waargenomen_ms": 7,
+              "bbox_max_ms": 1,
+              "raf_aantal": 44,
+              "DOM_batches": 11,
+              "DOM_records": 95,
+              "pagina_canvassen": 65,
+              "canvas": {
+                "clearRect": 0,
+                "drawImage": 0,
+                "fillText": 0,
+                "eerste": null,
+                "laatste": null
+              },
+              "overflow": 0,
+              "capture_tot_toelating_ms": [
+                0,
+                1.000000000007276,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "capture_tot_bubble_ms": [
+                27,
+                15,
+                13,
+                15.000000000007276,
+                18,
+                12,
+                10,
+                12.000000000007276
+              ],
+              "capture_intervallen_ms": [
+                129,
+                115,
+                115,
+                118,
+                118,
+                104,
+                102
+              ]
+            }
+          },
+          "herstel": {
+            "hersteld": true,
+            "bron_selectie_versie_exact": true,
+            "zelfde_sessie_en_wachtrij": true,
+            "editorref_over_invoer_gelijk": false,
+            "editorref_tijdens_herstel_exact": true,
+            "actuele_portaalwachtrij_exact": true,
+            "algemeen_pending": false,
+            "historie_pending": false,
+            "bbox_prototype_exact": true,
+            "canvas_prototype_exact": true,
+            "toetsluisteraars_en_observer_gestopt": true
+          }
+        },
+        {
+          "ronde": "4-P",
+          "fasen": {
+            "invoer": {
+              "bbox_aantal": 4610,
+              "bbox_som_waargenomen_ms": 89.00000000000364,
+              "bbox_max_ms": 39,
+              "raf_aantal": 362,
+              "DOM_batches": 78,
+              "DOM_records": 842,
+              "pagina_canvassen": 65,
+              "canvas": {
+                "clearRect": 0,
+                "drawImage": 5,
+                "fillText": 0,
+                "eerste": 28736,
+                "laatste": 28741
+              },
+              "overflow": 0
+            },
+            "selectie": {
+              "bbox_aantal": 204,
+              "bbox_som_waargenomen_ms": 9.000000000007276,
+              "bbox_max_ms": 1.000000000007276,
+              "raf_aantal": 46,
+              "DOM_batches": 10,
+              "DOM_records": 81,
+              "pagina_canvassen": 65,
+              "canvas": {
+                "clearRect": 0,
+                "drawImage": 0,
+                "fillText": 0,
+                "eerste": null,
+                "laatste": null
+              },
+              "overflow": 0,
+              "capture_tot_toelating_ms": [
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0.0,
+                0
+              ],
+              "capture_tot_bubble_ms": [
+                26,
+                15,
+                15,
+                12,
+                15,
+                17,
+                12.999999999992724,
+                15.000000000007276
+              ],
+              "capture_intervallen_ms": [
+                117,
+                118,
+                118,
+                106,
+                115,
+                117.00000000000728,
+                109.99999999999272
+              ]
+            }
+          },
+          "herstel": {
+            "hersteld": true,
+            "bron_selectie_versie_exact": true,
+            "zelfde_sessie_en_wachtrij": true,
+            "editorref_over_invoer_gelijk": false,
+            "editorref_tijdens_herstel_exact": true,
+            "actuele_portaalwachtrij_exact": true,
+            "algemeen_pending": false,
+            "historie_pending": false,
+            "bbox_prototype_exact": true,
+            "canvas_prototype_exact": true,
+            "toetsluisteraars_en_observer_gestopt": true
+          }
+        }
+      ],
+      "grens": "Doorsturende prototype- en wachtrijdiagnose heeft eigen meetkosten. Ordening van acht ArrowLeft en acht toelatingen gekoppeld, circa1ms-klok. Geen exclusieve CPUduur; drie canvasmethoden zijn geen volledige tekeninginventaris. Samplerklokken niet als tijdlijn gebruikt."
+    },
+    "sampler": {
+      "rapport": "diagnose/analyse-profiel.json",
+      "grens": "Overlappende stacklidmaatschappen, geen exclusieve CPUtijd. Geen tijdlijn uit nulsamplerklokken."
+    }
+  },
+  "afkeuringen": [
+    "Eerste beeldvergelijking weigert drie Start-tabhoekpixels in8-Q; identieke eerder waargenomen RGB-paren, alle overige inhoudspixels exact. Beide vergrote hoeken bekeken; uitsluitend deze drie coördinaten/kleuren toegestaan.",
+    "Eerste gecombineerde exportcontrole bevat na rondehernummering onjuiste diagnostische pad7-P; alleen controlepad gecorrigeerd, product/proefdata onveranderd.",
+    "Eerste ongeprofileerde reeks stopt met exit143/SIGTERM vóór het eerste rapport; oorzaak onbekend. Geen productfout of prestatiegegeven daaruit afgeleid. Onvoltooide eigen proef3-P behouden. Definitieve reeks gebruikt bovendien dezelfde nieuwe inspectorpoort-eigendomsbewaking als de diagnoses.",
+    "native-5-P is een pilot met mogelijk verouderde React-returnketen; native-6-P en de definitieve P/Q-proef gebruiken aantoonbaar de actuele root.stateNode.current. Geen causale conclusie alleen uit pilot.",
+    "Diagnose native-6-P opent/sluit F7 maar de daaropvolgende invoer is niet exact. Het spellingvenster wijzigt selectie en F7-sluiten geeft de focus niet terug; de definitieve gelijke P/Q-proef keert expliciet terug naar het invoerveld met Ctrl+End. Dit is geen bewezen oplossing van focusherstel. Afkeuring en beelden behouden."
+  ],
+  "prestatiemeting": "P/Q/Q/P, invoer10223/9671/9843/10372ms, selectie1356/1065/1062/1056ms. Gemiddelden10297.5→9757ms en1206→1063.5ms. LaatsteP-selectie1056ms is sneller dan beideQ-ronden; één reeks met twee ronden per variant bewijst geen consistente selectie- of algemene snelheidsverbetering. Eindpunt bron/renderlijst plus twee rAF, geen fysieke paint/FPS.",
+  "grenzen": "Ernstige Writer-invoer-/selectielag en eerdere15.839ms-P-uitschieter blijven open. Geen algemene snelheids-, volledige spelling-/Writer-/DOCX-functiedekking of fysieke paint/FPS-acceptatie. Onjuiste statusbalkselectieteller blijft zichtbaar. Alleen eigen XDG/documentkopieën; geen installed-app- of launcherwijziging. Geen Windows/macOS/ARM, overige editie/schema, release/CI of echte-host-journaalacceptatie; ongewijzigde Rust-bron niet opnieuw als volledige suite getest. Geen issue of migratiegebied gesloten. Hoofdkopie met andere schrijver ongemoeid.",
+  "volgende_stap": "Gebruik Q alleen als functioneel getoetste spellingrenderisolatiebasis. Meet resterende React-/overlaypublicaties en invoerkaarten/payloads met echte bron-/revisie-/framebinding, zonder FIFOwachten te verwijderen. Onderzoek ook F7-focusherstel en selectieteller; gezamenlijke mutatie/Undo/Redo/laad/herstelrace blijft open. Overige issues/Rust daarna, Database laatst.",
+  "bewijs": {
+    "archief": "2026-12-02-writer-spelling-weergave.tar.gz",
+    "sha256": "24306edf901670f98c10df43792b4cdceaf85af7fd8c3eded3bf86013f335477",
+    "bytes": 16494300,
+    "leden": 177,
+    "manifest_sha256": "3218c29e49f243c66bfcd8227f13a0079814ebadfe82475b77ca5b92204491ad"
+  }
+}
