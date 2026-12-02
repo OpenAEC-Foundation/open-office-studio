@@ -1,0 +1,184 @@
+{
+  "onderwerp": "Resterende Writer-selectie-CPU op bronvariant O en dubbele commandopublicatie door wachtende selectie",
+  "productcode_gewijzigd": false,
+  "broncommit": "6f14a566fa02f5dc0a35551f4434975c23882265",
+  "binary_sha256": "5e84377e08a7c7e68e92f866ad424209db4d9fed8093f0d0ee118f93e02cfac5",
+  "variant": "Gewone Linux x86_64/schema2/269db-kern/geen journaalfeature; versie 2026.45.52",
+  "bronbundel": {
+    "main": {
+      "pad": "assets/index-CcWh7p_h.js",
+      "sha256": "d5e001fb4dadd69ff9ab253acea8de0d64981d84bd4c7eb36f712cac6e129bad",
+      "bytes": 2953453
+    },
+    "editors": {
+      "pad": "assets/editors-vUt5fWmm.js",
+      "sha256": "f0d70826374c927b8438a0072a010b794cfa7dee44692621c0fdbc5114191c55",
+      "bytes": 1712213
+    },
+    "kern": {
+      "pad": "assets/docx_edit_bg-CeLmWuKk.wasm",
+      "sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81",
+      "bytes": 24411622
+    },
+    "worker": {
+      "pad": "assets/chunk-Q7OC7M5Q-hSWNb2B7.js",
+      "sha256": "cdbc4e8e33c45204c6a081ff6121dde4c6b6ec7a03fde8b70877fee26a9fee36",
+      "bytes": 683969
+    }
+  },
+  "opzet": "Zes verse eigen XDG/Xvfb-processen. Ongewijzigde bron met 128 tabellen; Ctrl+End, twintig seconden rust zonder inspectie, acht fysieke Shift+Left. Geen typen of Undo/Redo-uitvoering. Ronde1 alleen publicaties/RAF/doorsturende DOM-telling;2/3 alleen ScriptProfiler;4 plus zes opdrachtstatussen;5 plus native historie;6 plus hasPendingInput. De overgenomen runnerdocstring noemt nog1110ASCII; de feitelijke navigatiecode, lege invoerwaarde, nul Undo-groepen en bronexacte exports bewijzen hier geen invoer. Diagnose-overhead niet uitgesloten; geen herhaalde gepaarde snelheidsacceptatie.",
+  "controle": {
+    "geslaagd": true,
+    "ronden": [
+      {
+        "ronde": "1-publicaties",
+        "wall_ms": 1223,
+        "main_cpu_ms": 1120.0,
+        "versie_exact": true,
+        "export_tekst_en_128_tabellen_styles_settings_exact": true,
+        "grepen_exact": 27,
+        "inhoud_rgb_exact_crop": [
+          0,
+          60,
+          1430,
+          979
+        ],
+        "publicaties": 16,
+        "geometrie_en_layout_stabiel": true,
+        "bbox": 187
+      },
+      {
+        "ronde": "2-profiel",
+        "wall_ms": 1286,
+        "main_cpu_ms": 1040.0,
+        "versie_exact": true,
+        "export_tekst_en_128_tabellen_styles_settings_exact": true,
+        "grepen_exact": 27,
+        "inhoud_rgb_exact_crop": [
+          0,
+          60,
+          1430,
+          979
+        ]
+      },
+      {
+        "ronde": "3-profiel",
+        "wall_ms": 1253,
+        "main_cpu_ms": 1190.0,
+        "versie_exact": true,
+        "export_tekst_en_128_tabellen_styles_settings_exact": true,
+        "grepen_exact": 27,
+        "inhoud_rgb_exact_crop": [
+          0,
+          60,
+          1430,
+          979
+        ]
+      },
+      {
+        "ronde": "4-publicaties",
+        "wall_ms": 1304,
+        "main_cpu_ms": 1090.0,
+        "versie_exact": true,
+        "export_tekst_en_128_tabellen_styles_settings_exact": true,
+        "grepen_exact": 27,
+        "inhoud_rgb_exact_crop": [
+          0,
+          60,
+          1430,
+          979
+        ],
+        "publicaties": 16,
+        "geometrie_en_layout_stabiel": true,
+        "bbox": 194
+      },
+      {
+        "ronde": "5-publicaties",
+        "wall_ms": 1205,
+        "main_cpu_ms": 1090.0,
+        "versie_exact": true,
+        "export_tekst_en_128_tabellen_styles_settings_exact": true,
+        "grepen_exact": 27,
+        "inhoud_rgb_exact_crop": [
+          0,
+          60,
+          1430,
+          979
+        ],
+        "publicaties": 16,
+        "geometrie_en_layout_stabiel": true,
+        "bbox": 187
+      },
+      {
+        "ronde": "6-publicaties",
+        "wall_ms": 1226,
+        "main_cpu_ms": 1120.0,
+        "versie_exact": true,
+        "export_tekst_en_128_tabellen_styles_settings_exact": true,
+        "grepen_exact": 27,
+        "inhoud_rgb_exact_crop": [
+          0,
+          60,
+          1430,
+          979
+        ],
+        "publicaties": 16,
+        "geometrie_en_layout_stabiel": true,
+        "bbox": 187
+      }
+    ],
+    "behoud": {
+      "referenties": 121,
+      "oudere_binaries": 5,
+      "standaarddist_byte_mode_mtime": 529,
+      "vendor": true,
+      "productbron_ongewijzigd": true
+    },
+    "grenzen": "Zes verse normale Linux x86_64/schema2-processen op dezelfde O-binary. Geen invoer, Undo/Redo-uitvoering, platform-/editie- of snelheidsacceptatie; twee samplerprocessen en vier afzonderlijk geïnstrumenteerde publicatieprocessen. Rastercrop sluit rechter scrollbar, titel/menu en statusbalk uit. Geen paint/FPS-claim."
+  },
+  "profielen": [
+    {
+      "ronde": "2-profiel",
+      "samples": 167,
+      "eigen_inspectie_samples": 3,
+      "timestamps": {
+        "0": 167
+      },
+      "React_SM_stacklid": 91,
+      "tabelgrepen_stacklid": 13,
+      "getBoundingClientRect_leaf": 13,
+      "querySelectorAll_leaf": 8
+    },
+    {
+      "ronde": "3-profiel",
+      "samples": 204,
+      "eigen_inspectie_samples": 2,
+      "timestamps": {
+        "0": 204
+      },
+      "React_SM_stacklid": 120,
+      "tabelgrepen_stacklid": 41,
+      "getBoundingClientRect_leaf": 15,
+      "querySelectorAll_leaf": 9
+    }
+  ],
+  "bevindingen": {
+    "geometrie": "Vier publicatiediagnoses: geometrie-object, layout-object/layout-6, layoutwaarden en bronversie blijven gelijk. Het vermoeden van een effectherstart door nieuwe geometrie bij elke selectiestap wordt hier niet ondersteund. RAF/command-callbacks zijn samples, geen bewijs over iedere tussenliggende React-commit.",
+    "publicaties": "Elke diagnose ziet zestien echte commandopublicaties, twee per selectieoffset69..62. Eerste via plugin syncCommands/refresh (bij eerste stap via bridge-effect), tweede via direct-input-luisteraars. Callsiteposities en kleinste AST-functie aan exacte O-JS-bytes gebonden. Geen wegwerpbare duplicaten aangenomen.",
+    "status": "In ronde4/5/6 schakelen undo en redo telkens enabled true→false. Bold/italic/underline/clearFormatting blijven gelijk. In ronde5/6 blijven native canUndo/canRedo zestienmaal false. Ronde6 heeft hasPendingInput true→false in hetzelfde ritme.",
+    "bronvoorwaarde": "De gebonden opdrachtgate gebruikt canUndo || pendingInput en canRedo || pendingInput. De omgeving leest pendingInput uit de PagedEditorRef; de SDK-invoeradapter telt onder meer wachtrij-items mee. Deze combinatie verklaart de gemeten tijdelijke beschikbaarheid tijdens zuivere selectie; geen verloren wijziging, onveilige Undo-uitvoering of volledige CPU-oorzaak bewezen.",
+    "sampler": "167/204 samples; React-SM in91/120, eigen tabelgrepen13/41. Lidmaatschappen overlappen; geen exclusieve CPUtijd of aanroepaantal. Alle sampletijdstempels0: geen gebeurtenistijdlijn of CPU-ms per functie. Rastermetingen en querySelectorAll blijven als leaf zichtbaar.",
+    "visueel": "Zes eindscreenshots: inhoudscrop(0,60)-(1430,979) RGB-exact, 27 DOM-grepen exact. Eén screenshot handmatig bekeken; eindstatusbalk meldt nog1character terwijl native selectie8posities groot is. Geen nieuwe goedkeuring van de bekende selectieteller.",
+    "behoud": "Exporttekst, alle128tabellen, styles/settings exact aan oorspronkelijke proefbron; bronbestanden en versie gelijk. Geen volledige DOCX-pakketbytegelijkheid geclaimd. Alle121referenties,5oudere binaries, standaarddist529byte/mode/mtime en vendor gecontroleerd.",
+    "niet_herhaald": "Geen productwijziging, nieuwe build of volledige frontend-/Rust-testsuite; geen Windows/macOS/ARM, andere editie/schema/release/CI of echte-host-journaal. Geen nieuwe invoer-, werkelijke Undo/Redo-, laad-/herstelrace- of issueacceptatie."
+  },
+  "volgende_stap": "Maak een afgebakende kandidaat die geschiedenis-opdrachtbeschikbaarheid onderscheidt van alleen wachtende selectie, zonder de algemene input/selection-flush of opnamevolgorde te veranderen. Toets eerst echte wachtende tekst/IME/Undo/Redo plus gemengde navigatie; vergelijk daarna herhaald native met O en controleer React/publicaties. Een aparte renderisolatie van de context-onafhankelijke tabelgrepen is een mogelijkheid, mits bron-, indeling-, cel-/modus- en sleeplifecycle bewezen blijven. Invoerkaarten/payloads blijven afzonderlijk open; Database laatst.",
+  "hoofdkopie": "Niet bijgewerkt: daar draait nog een andere schrijver. Alleen de gecontroleerde integratiecheckout is gewijzigd.",
+  "bewijs": {
+    "archief": "2026-12-02-writer-selectie-publicaties-o.tar.gz",
+    "sha256": "253a7ad408e302d629f7deb221c9266cf536d340bb79b1d6ed2b1fde2f614a66",
+    "bytes": 5076385,
+    "leden": 79,
+    "manifest_sha256": "82ab5345b84b9cd444393d65a3d6a4a1ea0ff681826e1c3c9dad365a4458715e"
+  }
+}
