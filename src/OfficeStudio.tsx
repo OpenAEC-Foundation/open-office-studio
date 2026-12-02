@@ -897,6 +897,7 @@ export function OfficeStudio() {
             tauri && (await conversieStatus()).gevonden,
           vraagCsv: importvragen.vraagCsv,
           vraagWachtwoord: importvragen.vraagWachtwoord,
+          vraagGroot: importvragen.vraagGroot,
         });
         if (!resultaat) return;
         geopend = true;

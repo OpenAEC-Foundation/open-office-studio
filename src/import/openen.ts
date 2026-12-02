@@ -37,6 +37,14 @@ import {
   versleutelingsMelding,
 } from "./versleuteling";
 import { herkenOdfVersleuteling, ontsleutelOdf } from "./odfVersleuteling";
+import {
+  WEIGER_BESTAND,
+  WEIGER_BLADEN,
+  beoordeelWerkmap,
+  inMb,
+  schatCellen,
+  werkbladBytes,
+} from "./werkmapgrootte";
 
 export interface Openhulp {
   /** Omzetting via de kantoorruntime (desktop); gooit een fout zonder runtime. */
@@ -56,6 +64,11 @@ export interface Openhulp {
   ) => Promise<CsvInstellingen | null>;
   /** Wachtwoordvenster; null = geannuleerd. `fout` na een onjuist wachtwoord. */
   vraagWachtwoord?: (naam: string, fout?: string) => Promise<string | null>;
+  /**
+   * Zeer grote werkmap: toch openen? `cellen` is 0 als het aantal onbekend
+   * is. Zonder deze vraag opent de route tot aan de bovengrens.
+   */
+  vraagGroot?: (naam: string, mb: number, cellen: number) => Promise<boolean>;
 }
 
 export interface Openresultaat {
@@ -180,6 +193,33 @@ async function bereidOnversleuteld(
   const ext = extensieVan(naam);
   const soort = bestandssoort(ext);
   if (!soort) throw new Error(i18next.t("import:errors.unsupportedFormat"));
+
+  // Zeer grote werkmappen: eerst vragen, boven de bovengrens niet openen.
+  if (soort === "xlsx") {
+    const { besluit, reden, cellen } = beoordeelWerkmap(
+      bytes.byteLength,
+      werkbladBytes(bytes),
+    );
+    const mb = inMb(bytes.byteLength);
+    if (besluit === "weiger")
+      throw new Error(
+        reden === "bladen"
+          ? i18next.t("import:largeWorkbook.tooLargeCells", {
+              cells: formatGetal(cellen),
+              max: formatGetal(schatCellen(WEIGER_BLADEN)),
+            })
+          : i18next.t("import:largeWorkbook.tooLarge", {
+              size: formatGetal(mb),
+              max: formatGetal(inMb(WEIGER_BESTAND)),
+            }),
+      );
+    if (
+      besluit === "vraag" &&
+      hulp.vraagGroot &&
+      !(await hulp.vraagGroot(naam, mb, cellen))
+    )
+      return null;
+  }
 
   if (ext === soort || (OOXML_SJABLONEN.has(ext) && ext !== "potx")) {
     const controle = controleerPakket(bytes, soort);
