@@ -177,15 +177,15 @@ export class Pakket {
     if (!r || r.extern) return null;
     return Pakket.doelPad(deel, r.target);
   }
-  /** Voegt een relatie toe met een id die in dit rels-onderdeel nog niet bestaat. */
-  voegRelatieToe(deel: string, type: string, doelPad: string) {
+  /** Voegt een relatie toe met een id die in dit rels-onderdeel nog niet bestaat; bij extern is het doel een adres buiten het pakket. */
+  voegRelatieToe(deel: string, type: string, doelPad: string, extern = false) {
     const pad = Pakket.relsPad(deel);
     const bestaand = this.relaties(deel);
     const ids = new Set(bestaand.map((r) => r.id));
     let n = bestaand.reduce((m, r) => Math.max(m, Number(/^rId(\d+)$/.exec(r.id)?.[1] ?? 0)), 0) + 1;
     while (ids.has(`rId${n}`)) n++;
     const id = `rId${n}`;
-    const regel = `<Relationship${attrTekst({ Id: id, Type: type, Target: Pakket.relatief(deel, doelPad) })}/>`;
+    const regel = `<Relationship${attrTekst(extern ? { Id: id, Type: type, Target: doelPad, TargetMode: "External" } : { Id: id, Type: type, Target: Pakket.relatief(deel, doelPad) })}/>`;
     if (!this.heeft(pad)) {
       this.schrijf(
         pad,
