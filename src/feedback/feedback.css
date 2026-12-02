@@ -1,0 +1,17 @@
+.office-feedback .office-feedback-form { display: flex; flex-direction: column; gap: 10px; padding: 14px; overflow: auto; font-size: 12px; }
+.office-feedback-form p { margin: 0; }
+.office-feedback-context, .office-feedback-form small { color: var(--theme-dialog-content-secondary); }
+.office-feedback-form label { display: flex; flex-direction: column; gap: 4px; }
+.office-feedback-form input:not([type=radio]), .office-feedback-form textarea {
+  box-sizing: border-box; width: 100%; padding: 6px 8px; border: 1px solid var(--theme-dialog-input-border);
+  border-radius: 2px; background: var(--theme-dialog-input-bg); color: var(--theme-dialog-input-text); font: inherit;
+}
+.office-feedback-form textarea { resize: vertical; min-height: 70px; }
+.office-feedback-form fieldset { margin: 0; padding: 6px 8px; border: 1px solid var(--theme-dialog-border); }
+.office-feedback-categories { display: flex; flex-wrap: wrap; gap: 16px; }
+.office-feedback-categories label { flex-direction: row; align-items: center; }
+.office-feedback-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.office-feedback .oa-knop { text-align: center; text-decoration: none; }
+.office-feedback-error { border-inline-start: 3px solid var(--theme-dialog-header-text); padding-inline-start: 8px; }
+.office-feedback-form :focus-visible { outline: 2px solid var(--theme-focus-color); outline-offset: 2px; }
+@media (max-width: 500px) { .office-feedback-contact { grid-template-columns: 1fr; } .office-feedback .oa-modal-voet { flex-wrap: wrap; } }

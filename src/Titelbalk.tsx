@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import openaecSymbool from "./stijl/openaec-symbol.svg";
 import { studio } from "./studios/gekozen";
 import { StudioBeeldmerk } from "./studios/StudioBeeldmerk";
+import { FeedbackKnop } from "./feedback/FeedbackKnop";
 import "./titelbalk.css";
 
 const tauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
@@ -54,6 +55,7 @@ export function Titelbalk({
         {titel}
       </div>
       <div className="office-titelbalk-rechts" data-tauri-drag-region>
+        <FeedbackKnop />
         {rechts}
         {tauri && <Vensterknoppen />}
       </div>
