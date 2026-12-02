@@ -1,0 +1,320 @@
+{
+  "onderwerp": "Geschiedenisopdrachten onderscheiden wachtende selectie van mutatie in bronvariant P",
+  "productcode_gewijzigd": true,
+  "bronbasis_commit": "9d41500f8ed031984c17f1d7fb9f1de06dbf9048",
+  "variant": "Gewone Linux x86_64/schema2/269db-kern/geen journaalfeature; versie2026.45.52",
+  "binary_P": "414639ddd3e6cf84308f471e82dca4ee827c043ca7f079cfc0cd98e76302a97c",
+  "binary_O": "5e84377e08a7c7e68e92f866ad424209db4d9fed8093f0d0ee118f93e02cfac5",
+  "bronbundel": {
+    "main": {
+      "pad": "assets/index-CvM1RkgO.js",
+      "bytes": 2953585,
+      "sha256": "b24a1e34537c3f7d2d3737a02efb82ff4923e6f26f2f8958a6fb22cd07a2d5dc"
+    },
+    "editors": {
+      "pad": "assets/editors-hVK78YF9.js",
+      "bytes": 1713147,
+      "sha256": "94fc986ab260d77f44bb9857d2ffa56fe687811d5cc35db4d826a5bfe52b53d0"
+    },
+    "kern": {
+      "pad": "assets/docx_edit_bg-CeLmWuKk.wasm",
+      "bytes": 24411622,
+      "sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81"
+    },
+    "worker": {
+      "pad": "assets/chunk-Q7OC7M5Q-hSWNb2B7.js",
+      "bytes": 683969,
+      "sha256": "cdbc4e8e33c45204c6a081ff6121dde4c6b6ec7a03fde8b70877fee26a9fee36"
+    }
+  },
+  "bronbestanden": {
+    "patches/@betteroffice__docx-react@0.5.1.patch": "9b5e4bfde03b651c2a4a7b789f10c6ae5f3950c341486e1fcf940768b38b6305",
+    "pnpm-lock.yaml": "aee69391985726ba5ea354ec7f376d4b7416d3101c83e905c94759b79d42c979",
+    "src/tekst/bewerken/geschiedenisWachtrij.test.ts": "a59fdd97b3ebb241e60695b065c94c9f66fb484c5b604abc1ac4d615c154040a",
+    "src/tekst/invoer-volgorde.test.ts": "8a19640f5a4dc85d966f39873cab9acf6ffca6854181a5572d2f76f47b2005bb"
+  },
+  "wijziging": {
+    "wachtrij": "Bestaande FIFO-/promise-/flush-/epoch- en foutgrenzen behouden. Een aparte historieDiepte telt toegelaten mogelijk muterende taken mee tot hun werkelijke settle, ook achter selectie. Een wijziging van die beschikbaarheid wordt gemeld zonder algemene pending voortijdig false te maken. Generieke run/opdrachten blijven conservatief meetellen.",
+    "invoer": "Een aparte optionele hasPendingHistoryInput leest muterende gehouden invoer, tekstbatch, compositie en de getagde wachtrij. Alleen bekende selectie/navigatie/select-all/copy/undo-boundary tellen niet mee; tab en onbekende soorten wel. Selectievoorbereiding blijft op haar eigen plek in de wachtrij.",
+    "opdrachtgate": "Alleen Undo/Redo gebruiken pendingHistoryInput indien beschikbaar. De algemene hasPendingInput, flush en toelatingsvolgorde blijven breed. Oudere/viewerbruggen vallen terug op de bestaande pending-methode; native worker-openbewaking behouden.",
+    "scope": "Drie SDK-bestanden via bestaande pnpm-patch, lockfile en twee testbestanden. Geen Rust-, kern-, werkercode-, opslagformaat-, geometrie- of installed-appwijziging."
+  },
+  "controles": {
+    "unit_geschiedenis": 29,
+    "unit_geschiedenis_en_volgorde": 32,
+    "volledige_frontendtests": {
+      "geslaagd": 2557,
+      "overgeslagen": 4,
+      "bestanden_geslaagd": 241,
+      "bestanden_overgeslagen": 1,
+      "opdracht": "pnpm exec vitest run --maxWorkers=2",
+      "grens": "Vier echte-host-journaalproeven overgeslagen."
+    },
+    "typescript": "Afzonderlijke pnpm exec tsc --noEmit, exit0, lege foutlog.",
+    "frontend": "pnpm exec vite build --outDir .local/integratiecontrole/geschiedenis-wachtrij/dist, exit0,529 bestanden. Bestaande waarschuwingen; standaarddist niet overschreven.",
+    "native_bouw": {
+      "code": 0,
+      "duur_s": 199.77820077701472,
+      "opdracht": [
+        "cargo",
+        "build",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "--release",
+        "--locked",
+        "--offline",
+        "--features",
+        "tauri/custom-protocol"
+      ],
+      "programma": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/geschiedenis-wachtrij/open-office-studio-geschiedenis-wachtrij",
+      "sha256": "414639ddd3e6cf84308f471e82dca4ee827c043ca7f079cfc0cd98e76302a97c",
+      "frontend_uit_productbron": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/geschiedenis-wachtrij/dist"
+    },
+    "selectie_en_samenstelling": {
+      "geslaagd": true,
+      "selectie_publicaties_O": 16,
+      "selectie_publicaties_P": 0,
+      "geometrie_layout_versie_exact": true,
+      "native_lege_historie": true,
+      "eindbeeld_crop_RGB_exact_aan_O": [
+        0,
+        60,
+        1430,
+        979
+      ],
+      "werkelijke_grepen_exact": 27,
+      "samenstelling_wacht": {
+        "bronExact": true,
+        "klaar": {
+          "flush": false,
+          "undo": false,
+          "redo": false
+        },
+        "historie": {
+          "undo": false,
+          "redo": false
+        },
+        "wacht": {
+          "algemeen": true,
+          "historie": true
+        },
+        "commandos": {
+          "undo": {
+            "enabled": true
+          },
+          "redo": {
+            "enabled": true
+          }
+        }
+      },
+      "samenstelling_einde": {
+        "resultaten": [
+          null,
+          {
+            "ok": true,
+            "status": "executed"
+          },
+          {
+            "ok": true,
+            "status": "executed"
+          }
+        ],
+        "klaar": {
+          "flush": true,
+          "undo": true,
+          "redo": true
+        },
+        "tekst": "é漢🙂",
+        "historie": {
+          "undo": true,
+          "redo": false
+        },
+        "wacht": {
+          "algemeen": false,
+          "historie": false
+        }
+      },
+      "fysieke_undo_redo_undo_bronexact": true,
+      "eindexport_tekst_128_tabellen_styles_settings_exact": true,
+      "grens": "Eén geslaagde geïnstrumenteerde native P-procesgroep na één behouden veldzoekerafkeuring. Eerder O-proces als inhouds-/publicatiereferentie, geen tijdvergelijking. CompositionEvents zijn synthetisch; echte interne opdrachten, flush en latere fysieke Undo/Redo. Geen fysieke IME-, alle-glyphs- of volledige laad/herstelraceacceptatie."
+    },
+    "drie_native_reeksen": {
+      "geslaagd": true,
+      "reeksen": [
+        {
+          "invoer_O": 10594,
+          "invoer_P": 10185.5,
+          "selectie_O": 1263.5,
+          "selectie_P": 1120
+        },
+        {
+          "invoer_O": 10392,
+          "invoer_P": 12638,
+          "selectie_O": 1345.5,
+          "selectie_P": 1182
+        },
+        {
+          "invoer_O": 10441,
+          "invoer_P": 10314.5,
+          "selectie_O": 1179,
+          "selectie_P": 1259
+        }
+      ],
+      "ronden": [
+        {
+          "ronde": "2-O",
+          "invoer_ms": 10405,
+          "selectie_ms": 1289,
+          "undo_groepen": 1
+        },
+        {
+          "ronde": "3-P",
+          "invoer_ms": 10512,
+          "selectie_ms": 1041,
+          "undo_groepen": 1
+        },
+        {
+          "ronde": "4-P",
+          "invoer_ms": 9859,
+          "selectie_ms": 1199,
+          "undo_groepen": 1
+        },
+        {
+          "ronde": "5-O",
+          "invoer_ms": 10783,
+          "selectie_ms": 1238,
+          "undo_groepen": 1
+        },
+        {
+          "ronde": "7-P",
+          "invoer_ms": 9437,
+          "selectie_ms": 1236,
+          "undo_groepen": 1
+        },
+        {
+          "ronde": "8-O",
+          "invoer_ms": 9975,
+          "selectie_ms": 1471,
+          "undo_groepen": 1
+        },
+        {
+          "ronde": "9-O",
+          "invoer_ms": 10809,
+          "selectie_ms": 1220,
+          "undo_groepen": 1
+        },
+        {
+          "ronde": "10-P",
+          "invoer_ms": 15839,
+          "selectie_ms": 1128,
+          "undo_groepen": 1
+        },
+        {
+          "ronde": "11-O",
+          "invoer_ms": 10513,
+          "selectie_ms": 1238,
+          "undo_groepen": 2
+        },
+        {
+          "ronde": "12-P",
+          "invoer_ms": 10350,
+          "selectie_ms": 1296,
+          "undo_groepen": 2
+        },
+        {
+          "ronde": "13-P",
+          "invoer_ms": 10279,
+          "selectie_ms": 1222,
+          "undo_groepen": 1
+        },
+        {
+          "ronde": "14-O",
+          "invoer_ms": 10369,
+          "selectie_ms": 1120,
+          "undo_groepen": 1
+        }
+      ],
+      "gemiddelden": {
+        "O": {
+          "invoer_ms": 10475.666666666666,
+          "selectie_ms": 1262.6666666666667,
+          "invoer_mediaan_ms": 10459.0,
+          "invoer_min_max_ms": [
+            9975,
+            10809
+          ]
+        },
+        "P": {
+          "invoer_ms": 11046,
+          "selectie_ms": 1187,
+          "invoer_mediaan_ms": 10314.5,
+          "invoer_min_max_ms": [
+            9437,
+            15839
+          ]
+        }
+      },
+      "selectieverschil_procent": -5.992608236536434,
+      "invoerverschil_procent": 5.444363127247276,
+      "twaalf_exports_tekst_128_tabellen_styles_settings_exact": true,
+      "grepen_exact": 27,
+      "inhoudscrop": [
+        0,
+        60,
+        1430,
+        979
+      ],
+      "elf_RGB_exact_een_met_drie_tabhoekpixels": true,
+      "uitzondering_10_P": [
+        [
+          6,
+          159
+        ],
+        [
+          6,
+          160
+        ],
+        [
+          73,
+          160
+        ]
+      ],
+      "uitschieter_behouden": "Ronde10-P15839ms bevat12440ms hoofddraad-CPU; oorzaak onbekend, niet uit de gemiddelden verwijderd. Extra reeks reproduceert deze uitschieter niet. Geen algemene invoer-/selectiesnelheidsacceptatie.",
+      "grens": "Drie reeksen verse eigen processen O/P/P/O, P/O/O/P en O/P/P/O, twee appbinaries en vaste bevroren frontend. Geen garantie op koude OS/fontcaches; bron/renderlijst plus twee rAF, geen fysieke paint/FPS of algemene Writer-, platform- of editieacceptatie."
+    },
+    "behoud": {
+      "bestaande_desktopreferenties_exact": 121,
+      "oudere_onderzoeksbinaries_exact": 5,
+      "standaarddist_byte_mode_mtime_exact": 529,
+      "vendor_exact": true,
+      "bronbestanden_gewijzigd": [
+        "patches/@betteroffice__docx-react@0.5.1.patch",
+        "pnpm-lock.yaml",
+        "src/tekst/bewerken/geschiedenisWachtrij.test.ts",
+        "src/tekst/invoer-volgorde.test.ts"
+      ],
+      "bronbestanden_exact_aan_buildmanifest": true,
+      "nieuwe_bronbinary": "414639ddd3e6cf84308f471e82dca4ee827c043ca7f079cfc0cd98e76302a97c",
+      "totaal_desktopreferenties": 122
+    }
+  },
+  "afkeuringen": [
+    "Eerste verpakkingscontrole behandelt een vastgelegde anonieme SDK-functie als zelfstandig script; fragment en inspectiebody daarna in passende functiecontext op syntaxis gecontroleerd. Geen productwijziging.",
+    "Eerste unitopzet: tien gateproeven missen de SDK-omgevingsfunctie df; testinjectie gecorrigeerd, productcode daarvoor niet aangepast.",
+    "Eerste volledige suite: twee oude tekstankers voor de uitgebreide SDK-callback en drie tijdslimieten tijdens gelijktijdige bouw. Ankers en echte tagasserties bijgewerkt; herhaling met maxWorkers2 slaagt zonder hogere tijdslimieten. Oorzaak van de tijdslimieten niet afzonderlijk bewezen.",
+    "TypeScript na de lange gecombineerde opdracht eindigt143 zonder diagnostiek; afzonderlijke herhaling slaagt. Oorzaak onbekend.",
+    "Eerste strikte herhalingsbeeldcheck weigert drie Start-tabhoekpixels. Beide uitsneden bekeken; uitsluitend deze exacte coördinaten en RGB-paren toegestaan, alle overige inhoudspixels blijven exact vereist.",
+    "Eerste native compositie-opzet zoekt het portal-invoerveld onder het documentvlak en vindt niets. Gecorrigeerd naar het bestaande body-portalveld; afkeuring en oorspronkelijke proeftekst behouden."
+  ],
+  "visueel": "Dertien geslaagde native processen: twaalf gewone ronden plus de aparte selectie/compositieproef. Elf inhoudscrops(0,60)-(1430,979) RGB-exact; ronde10-P heeft exact drie vooraf bekeken Start-tabhoekpixels met maximaal4 kanaalverschil. Alle documentpixels en 27DOM-grepen exact. Aparte selectie/compositieproef behoudt het eerdere O-selectiebeeld; compositie-wacht- en eindbeeld handmatig bekeken. Geen acceptatie van alle Unicode-glyphs, statusbalkselectieteller of fysieke paint/FPS.",
+  "grenzen": "Drie beperkte reeksen zijn meetbewijs voor deze fixture en host. Selectie gemiddeld1262.67→1187ms, maar derde reeks1179→1259ms: geen consistente snelheidsacceptatie. Invoer gemiddeld10475.67→11046ms; de onverklaarde P-uitschieter15839ms blijft meetellen. Extra reeks reproduceert die niet; dit sluit een invoerregressie niet volledig uit. De bronwijziging is een getoetste opdrachtstatuscorrectie, geen algemene snelheids- of volledige Writer-acceptatie. Getypte1110ASCII/2ms tot bron/renderlijst plus twee rAF, geen fysieke invoersnelheid of gegarandeerd koude OS/fontcaches. Synthetische CompositionEvents, echte interne flush/opdrachten en fysieke Undo/Redo; geen fysieke IME-acceptatie. Geen volledige DOCX-pakketbytegelijkheid of alle pagina-/opmaakfuncties. Geen Windows/macOS/ARM, andere editie/schema, release/CI of echte-host-journaalacceptatie; Rust-tests niet opnieuw uitgevoerd bij ongewijzigde Rust-bron. Geen issue of migratiegebied gesloten.",
+  "volgende_stap": "P is alleen de functioneel getoetste bronbasis voor de opdrachtstatuscorrectie; geen vervanging van de geïnstalleerde app. Onderzoek eerst de niet gereproduceerde invoeruitschieter: bind O/P-wachtrijtoelatingen, pending-/historiemeldingen en bronversies aan echte invoer, met behoud van descriptors, FIFO en grenzen. Meet daarna resterend React-/overlaywerk opnieuw nu Undo/Redo niet bij elke navigatiestap omschakelen. Ernstige invoer-/selectielag blijft open. Renderisolatie van de context-onafhankelijke tabelgrepen alleen met bewezen bron-/layout-/cel-/modus-/sleeplifecycle. Onderzoek invoerkaarten/payloads apart via samenhangende bron-/revisie-/framebinding; gecombineerde mutatie/Undo/Redo/laad/herstelrace blijft open. Overige issues en Rust daarna, Database laatst.",
+  "hoofdkopie": "Niet bijgewerkt: daar is nog een andere schrijver aanwezig. Alleen de gecontroleerde integratiecheckout is gewijzigd.",
+  "bewijs": {
+    "archief": "2026-12-02-writer-geschiedenis-wachtrij.tar.gz",
+    "sha256": "948e1750bdd4faa1437e3a9adc6e00fd29a9a67f4d0c83f08bb2017716b3b468",
+    "bytes": 13969170,
+    "leden": 184,
+    "manifest_sha256": "25104d45c3f3f968d29701d25da896c3e93ec8f8638e03bd7e5b41026aa21ce4"
+  }
+}

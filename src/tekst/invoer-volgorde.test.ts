@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const bron = readFileSync(new URL("../../node_modules/@betteroffice/docx-react/dist/index.mjs", import.meta.url), "utf8");
-const begin = '(h,H="selection",z,X,se=H==="mutation")=>';
+const begin = '(h,H="selection",z,X,se=H==="mutation",_openaecHistorie=H==="mutation")=>';
 const start = bron.indexOf(begin);
 const einde = bron.indexOf('},[$,rr,n,i,qe,Xt,u,ce])', start);
 const rij = bron.slice(start, einde + 1);
@@ -15,15 +15,15 @@ const voorbereiden = bron.slice(vstart, veinde + 1);
 function proef() {
   if (start < 0 || einde < 0 || vstart < 0 || veinde < 0) throw new Error("De invoeradapter is veranderd; controleer de patch vóór de engine-update.");
   const et = { current: [] as { prepare: () => Promise<() => void>; apply?: () => void }[] };
-  const taken: (() => unknown)[] = [];
-  const wachtrij = { enqueue: (fn: () => unknown) => taken.push(fn), hasPending: () => taken.length > 0 };
+  const taken: (() => unknown)[] = [], historie: boolean[] = [];
+  const wachtrij = { enqueue: (fn: () => unknown, mutatie: boolean) => { taken.push(fn); historie.push(mutatie); }, hasPending: () => taken.length > 0 };
   const rr = new Function("$", `return ${voorbereiden}`)(() => true);
   const W = new Function("et", "_", "rr", "u", "i", "G", "Xt", "xn", "wa", "$", "Yn", "n", "qe", "ce", "J", `return ${rij}`)(
     et, { current: wachtrij }, rr, { selection: () => null }, undefined,
     { current: null }, () => {}, { current: null }, () => false, () => true,
     { current: {} }, false, () => {}, () => () => {}, () => {},
-  ) as (fn: () => unknown, soort?: string) => void;
-  return { W, et, klaar: async () => { for (const fn of taken) await fn(); } };
+  ) as (fn: () => unknown, soort?: string, bijAfwijzing?: undefined, inTabel?: undefined, replicaMutatie?: boolean, historieMutatie?: boolean) => void;
+  return { W, et, historie, klaar: async () => { for (const fn of taken) await fn(); } };
 }
 
 describe("getypte tekst vóór een latere selectie", () => {
@@ -32,10 +32,11 @@ describe("getypte tekst vóór een latere selectie", () => {
     p.W(() => { stappen.push("tekst A op oude cursor"); }, "mutation");
     const selectie = { prepare: async () => { stappen.push("selectie voorbereiden"); return () => { stappen.push("selectie toepassen"); }; }, apply: undefined as (() => void) | undefined };
     p.et.current.push(selectie);
-    p.W(() => selectie.apply?.(), "mutation");
+    p.W(() => selectie.apply?.(), "mutation", undefined, undefined, false, false);
     p.W(() => { stappen.push("tekst B op nieuwe selectie"); }, "mutation");
     await p.klaar();
     expect(stappen).toEqual(["tekst A op oude cursor", "selectie voorbereiden", "selectie toepassen", "tekst B op nieuwe selectie"]);
+    expect(p.historie).toEqual([true, false, true]);
   });
   it("bewaart ook twee snel opeenvolgende selecties op hun eigen plek", async () => {
     const p = proef(), stappen: number[] = [];
@@ -43,10 +44,11 @@ describe("getypte tekst vóór een latere selectie", () => {
       p.W(() => { stappen.push(n * 10); }, "mutation");
       const selectie = { prepare: async () => () => { stappen.push(n); }, apply: undefined as (() => void) | undefined };
       p.et.current.push(selectie);
-      p.W(() => selectie.apply?.(), "mutation");
+      p.W(() => selectie.apply?.(), "mutation", undefined, undefined, false, false);
     }
     await p.klaar();
     expect(stappen).toEqual([10, 1, 20, 2]);
+    expect(p.historie).toEqual([true, false, true, false]);
   });
 });
 
