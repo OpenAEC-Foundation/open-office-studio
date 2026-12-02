@@ -254,9 +254,31 @@ export default function Agenda(props: AgendaProps) {
     setGekozen(null);
   }
 
-  function verplaats(v: Voorkomen, begin: Date, eind: Date, heleDag = v.afspraak.heleDag) {
+  async function verplaats(v: Voorkomen, begin: Date, eind: Date, heleDag = v.afspraak.heleDag) {
     const tijden = { heleDag, begin: begintijdTekst(begin, heleDag), eind: begintijdTekst(heleDag ? beginVanDag(eind) : eind, heleDag), gewijzigd: new Date().toISOString() };
     if (v.afspraak.herhaling) {
+      // Bij een reeks eerst vragen: alleen deze keer of de hele reeks.
+      const keuze = await vraag({
+        titel: v.afspraak.titel || t("agenda.noTitle"),
+        tekst: t("agenda.dialog.scope"),
+        knoppen: [
+          { waarde: "nee", label: t("common:cancel") },
+          { waarde: "reeks", label: t("agenda.dialog.scopeSeries") },
+          { waarde: "keer", label: t("agenda.delete.occurrence") },
+        ],
+        annuleer: "nee",
+      });
+      if (keuze === "reeks" && heleDag === v.afspraak.heleDag) {
+        // De hele reeks schuift evenveel op als deze keer; oude uitzonderingen horen bij de oude tijden.
+        const schuif = (tekst: string, ms: number) => begintijdTekst(new Date(leesTijd(tekst).getTime() + ms), heleDag);
+        const [dBegin, dEind] = [begin.getTime() - v.begin.getTime(), eind.getTime() - v.eind.getTime()];
+        wijzig((l) =>
+          l.map((a) => (a.id === v.afspraak.id ? { ...a, begin: schuif(a.begin, dBegin), eind: schuif(a.eind, dEind), uitzonderingen: undefined, gewijzigd: tijden.gewijzigd } : a)),
+        );
+        setGekozen(null);
+        return;
+      }
+      if (keuze !== "keer") return;
       // Eén keer uit de reeks verslepen: de reeks slaat die keer over en er komt een losse afspraak voor in de plaats.
       const los: Afspraak = { ...v.afspraak, ...tijden, id: `${v.afspraak.id.split("#")[0]}#${v.sleutel}`, herhaling: undefined, uitzonderingen: undefined };
       wijzig((l) => [...l.map((a) => (a.id === v.afspraak.id ? { ...a, uitzonderingen: [...new Set([...(a.uitzonderingen ?? []), v.sleutel])], gewijzigd: los.gewijzigd } : a)), los]);
@@ -332,7 +354,25 @@ export default function Agenda(props: AgendaProps) {
       props.melding(t("agenda.export.empty"));
       return;
     }
-    const bytes = new TextEncoder().encode(schrijfIcs(afspraken, { methode: "PUBLISH" }));
+    // Met een gekozen afspraak: die alleen, of de hele agenda.
+    let lijst = afspraken;
+    if (gekozenKeer) {
+      const keuze = await vraag({
+        titel: t("agenda.export.action"),
+        tekst: gekozenKeer.afspraak.titel || t("agenda.noTitle"),
+        knoppen: [
+          { waarde: "nee", label: t("common:cancel") },
+          { waarde: "alles", label: t("agenda.export.all") },
+          { waarde: "keuze", label: t("agenda.export.selected") },
+        ],
+        annuleer: "nee",
+      });
+      if (keuze === "keuze") {
+        const uid = gekozenKeer.afspraak.id.split("#")[0];
+        lijst = afspraken.filter((a) => a.id.split("#")[0] === uid);
+      } else if (keuze !== "alles") return;
+    }
+    const bytes = new TextEncoder().encode(schrijfIcs(lijst, { methode: "PUBLISH" }));
     props.melding(await bewaarBestand(`${t("agenda.export.fileName")}.ics`, bytes, "text/calendar"));
   }
 
