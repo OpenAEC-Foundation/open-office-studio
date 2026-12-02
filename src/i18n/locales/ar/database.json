@@ -114,6 +114,8 @@
       "exportFailed": "Export failed: {{error}}",
       "importFailed": "فشل الاستيراد: {{error}}",
       "csvEmpty": "ملف CSV لا يحتوي على بيانات.",
+      "linkFailed": "تعذرت قراءة الملف المرتبط: {{error}}",
+      "linkEmpty": "الملف لا يحتوي على بيانات.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -148,7 +150,10 @@
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
       "tableCreated": "Table ‘{{name}}’ created.",
-      "csvImported": "تم استيراد ‘{{file}}’ كجدول ‘{{name}}’: الصفوف: {{rows}}، الحقول: {{fields}}."
+      "csvImported": "تم استيراد ‘{{file}}’ كجدول ‘{{name}}’: الصفوف: {{rows}}، الحقول: {{fields}}.",
+      "linked": "تم ربط ‘{{file}}’ كجدول ‘{{name}}’: الصفوف: {{rows}}.",
+      "linkRefreshed": "تم تحديث ‘{{name}}’ من ‘{{file}}’: الصفوف: {{rows}}.",
+      "unlinked": "أصبح ‘{{name}}’ جدولاً مستقلاً؛ أُزيل الارتباط مع ‘{{file}}’."
     },
     "exportKind": {
       "export": "Export",
@@ -186,6 +191,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "الملفات المرتبطة",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -225,9 +231,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "ملف مرتبط · للقراءة فقط · {{file}}",
+      "unlink": "إلغاء الربط",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "ربط ‘{{file}}’",
+      "name": "اسم الجدول",
+      "sheet": "الورقة",
+      "delimiter": "الفاصل",
+      "delimiterAuto": "تلقائي",
+      "delimiterTab": "علامة جدولة",
+      "header": "الصف الأول يحتوي على أسماء الحقول",
+      "nameTaken": "هذا الاسم مستخدم بالفعل أو يحتوي على حرف غير مسموح به ([ ] ` \")."
     },
     "newTable": "New table",
     "query": {
@@ -333,6 +351,10 @@
     "csvTitle": "Current table or query result as CSV",
     "import": "استيراد",
     "importCsvTitle": "استيراد ملف CSV كجدول جديد",
+    "link": "ربط",
+    "linkFile": "ملف",
+    "linkFileTitle": "ربط ملف CSV أو جدول بيانات…",
+    "refreshLinksTitle": "إعادة قراءة جميع الملفات المرتبطة",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",

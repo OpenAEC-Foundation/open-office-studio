@@ -86,6 +86,8 @@
       "exportFailed": "Eksporten mislykkedes: {{error}}",
       "importFailed": "Import mislykkedes: {{error}}",
       "csvEmpty": "CSV-filen indeholder ingen data.",
+      "linkFailed": "Den sammenkædede fil kunne ikke læses: {{error}}",
+      "linkEmpty": "Filen indeholder ingen data.",
       "saveFailed": "Arbejdskopien kunne ikke gemmes: {{error}}",
       "formNotReadable": "Formularen ‘{{name}}’ findes i Access-originalen, men Access-formulardesign kan ikke læses. Opret en formular med samme navn via Opret › Formulardesign; VBA-modulet Form_{{name}} knyttes så til den.",
       "formMissing": "Formularen ‘{{name}}’ findes ikke i arbejdskopien.",
@@ -120,7 +122,10 @@
       "moduleDeleted": "Modulet ‘{{name}}’ er slettet fra arbejdskopien.",
       "tableDeleted": "Tabellen ‘{{name}}’ er slettet fra arbejdskopien.",
       "tableCreated": "Tabellen ‘{{name}}’ er oprettet.",
-      "csvImported": "‘{{file}}’ importeret som tabellen ‘{{name}}’: {{rows}} rækker, {{fields}} felter."
+      "csvImported": "‘{{file}}’ importeret som tabellen ‘{{name}}’: {{rows}} rækker, {{fields}} felter.",
+      "linked": "‘{{file}}’ sammenkædet som tabellen ‘{{name}}’: {{rows}} rækker.",
+      "linkRefreshed": "‘{{name}}’ opdateret fra ‘{{file}}’: {{rows}} rækker.",
+      "unlinked": "‘{{name}}’ er nu en selvstændig tabel; sammenkædningen med ‘{{file}}’ er fjernet."
     },
     "exportKind": {
       "export": "Eksport",
@@ -158,6 +163,7 @@
       "label": "Databaseobjekter",
       "noDatabase": "Ingen database er åben",
       "noTables": "Ingen tabeller endnu",
+      "linkedFiles": "Sammenkædede filer",
       "noQueries": "Ingen gemte forespørgsler",
       "noForms": "Ingen formularer endnu",
       "noReports": "Ingen rapporter endnu",
@@ -197,9 +203,21 @@
     "table": {
       "fromAccess": "Tabel · fra Access",
       "inCopy": "Tabel · i arbejdskopien",
+      "linked": "Sammenkædet fil · skrivebeskyttet · {{file}}",
+      "unlink": "Fjern sammenkædning",
       "view": "Vis",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "Sammenkæd ‘{{file}}’",
+      "name": "Tabelnavn",
+      "sheet": "Ark",
+      "delimiter": "Skilletegn",
+      "delimiterAuto": "Automatisk",
+      "delimiterTab": "Tabulator",
+      "header": "Første række indeholder feltnavne",
+      "nameTaken": "Navnet er allerede i brug eller indeholder et tegn, der ikke er tilladt ([ ] ` \")."
     },
     "newTable": "Ny tabel",
     "query": {
@@ -305,6 +323,10 @@
     "csvTitle": "Aktuel tabel eller forespørgselsresultat som CSV",
     "import": "Importér",
     "importCsvTitle": "Importér en CSV-fil som ny tabel",
+    "link": "Sammenkæd",
+    "linkFile": "Fil",
+    "linkFileTitle": "Sammenkæd CSV- eller regnearksfil…",
+    "refreshLinksTitle": "Indlæs alle sammenkædede filer igen",
     "sqlite": "SQLite",
     "sqliteTitle": "Arbejdskopien som SQLite-fil",
     "source": "Kildekode (.sql/.bas)",

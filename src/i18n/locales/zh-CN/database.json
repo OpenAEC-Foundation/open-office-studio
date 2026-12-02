@@ -79,6 +79,8 @@
       "exportFailed": "导出失败：{{error}}",
       "importFailed": "导入失败：{{error}}",
       "csvEmpty": "CSV 文件不包含数据。",
+      "linkFailed": "读取链接的文件失败：{{error}}",
+      "linkEmpty": "文件不包含数据。",
       "saveFailed": "无法保存工作副本：{{error}}",
       "formNotReadable": "窗体“{{name}}”存在于 Access 原始文件中，但无法读取 Access 窗体设计。请通过“创建 › 窗体设计”创建同名窗体，VBA 模块 Form_{{name}} 随后将与其关联。",
       "formMissing": "工作副本中不存在窗体“{{name}}”。",
@@ -113,7 +115,10 @@
       "moduleDeleted": "已从工作副本中删除模块“{{name}}”。",
       "tableDeleted": "已从工作副本中删除表“{{name}}”。",
       "tableCreated": "已创建表“{{name}}”。",
-      "csvImported": "已将‘{{file}}’导入为表‘{{name}}’：{{rows}} 行，{{fields}} 个字段。"
+      "csvImported": "已将‘{{file}}’导入为表‘{{name}}’：{{rows}} 行，{{fields}} 个字段。",
+      "linked": "已将‘{{file}}’链接为表‘{{name}}’：{{rows}} 行。",
+      "linkRefreshed": "已从‘{{file}}’刷新‘{{name}}’：{{rows}} 行。",
+      "unlinked": "‘{{name}}’现在是独立的表；与‘{{file}}’的链接已移除。"
     },
     "exportKind": {
       "export": "导出",
@@ -151,6 +156,7 @@
       "label": "数据库对象",
       "noDatabase": "未打开数据库",
       "noTables": "尚无表",
+      "linkedFiles": "链接的文件",
       "noQueries": "没有已保存的查询",
       "noForms": "尚无窗体",
       "noReports": "尚无报表",
@@ -190,9 +196,21 @@
     "table": {
       "fromAccess": "表 · 来自 Access",
       "inCopy": "表 · 位于工作副本中",
+      "linked": "链接的文件 · 只读 · {{file}}",
+      "unlink": "取消链接",
       "view": "视图",
       "data": "数据",
       "design": "设计"
+    },
+    "link": {
+      "title": "链接‘{{file}}’",
+      "name": "表名",
+      "sheet": "工作表",
+      "delimiter": "分隔符",
+      "delimiterAuto": "自动",
+      "delimiterTab": "制表符",
+      "header": "第一行包含字段名",
+      "nameTaken": "此名称已被使用或包含不允许的字符（[ ] ` \"）。"
     },
     "newTable": "新建表",
     "query": {
@@ -298,6 +316,10 @@
     "csvTitle": "将当前表或查询结果导出为 CSV",
     "import": "导入",
     "importCsvTitle": "将 CSV 文件导入为新表",
+    "link": "链接",
+    "linkFile": "文件",
+    "linkFileTitle": "链接 CSV 或电子表格文件…",
+    "refreshLinksTitle": "重新读取所有链接的文件",
     "sqlite": "SQLite",
     "sqliteTitle": "将工作副本导出为 SQLite 文件",
     "source": "源代码 (.sql/.bas)",

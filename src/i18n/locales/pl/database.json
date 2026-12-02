@@ -100,6 +100,8 @@
       "exportFailed": "Export failed: {{error}}",
       "importFailed": "Import nie powiódł się: {{error}}",
       "csvEmpty": "Plik CSV nie zawiera danych.",
+      "linkFailed": "Nie udało się odczytać połączonego pliku: {{error}}",
+      "linkEmpty": "Plik nie zawiera danych.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -134,7 +136,10 @@
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
       "tableCreated": "Table ‘{{name}}’ created.",
-      "csvImported": "Zaimportowano ‘{{file}}’ jako tabelę ‘{{name}}’: wiersze: {{rows}}, pola: {{fields}}."
+      "csvImported": "Zaimportowano ‘{{file}}’ jako tabelę ‘{{name}}’: wiersze: {{rows}}, pola: {{fields}}.",
+      "linked": "Połączono ‘{{file}}’ jako tabelę ‘{{name}}’: wiersze: {{rows}}.",
+      "linkRefreshed": "Odświeżono ‘{{name}}’ z pliku ‘{{file}}’: wiersze: {{rows}}.",
+      "unlinked": "‘{{name}}’ jest teraz zwykłą tabelą; połączenie z plikiem ‘{{file}}’ zostało usunięte."
     },
     "exportKind": {
       "export": "Export",
@@ -172,6 +177,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "Połączone pliki",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -211,9 +217,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "Połączony plik · tylko do odczytu · {{file}}",
+      "unlink": "Rozłącz",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "Połącz ‘{{file}}’",
+      "name": "Nazwa tabeli",
+      "sheet": "Arkusz",
+      "delimiter": "Separator",
+      "delimiterAuto": "Automatycznie",
+      "delimiterTab": "Tabulator",
+      "header": "Pierwszy wiersz zawiera nazwy pól",
+      "nameTaken": "Ta nazwa jest już używana lub zawiera niedozwolony znak ([ ] ` \")."
     },
     "newTable": "New table",
     "query": {
@@ -319,6 +337,10 @@
     "csvTitle": "Current table or query result as CSV",
     "import": "Import",
     "importCsvTitle": "Importuj plik CSV jako nową tabelę",
+    "link": "Połącz",
+    "linkFile": "Plik",
+    "linkFileTitle": "Połącz plik CSV lub arkusz kalkulacyjny…",
+    "refreshLinksTitle": "Wczytaj ponownie wszystkie połączone pliki",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",

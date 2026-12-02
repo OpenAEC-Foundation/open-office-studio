@@ -86,6 +86,8 @@
       "exportFailed": "Export failed: {{error}}",
       "importFailed": "İçe aktarma başarısız: {{error}}",
       "csvEmpty": "CSV dosyası veri içermiyor.",
+      "linkFailed": "Bağlı dosya okunamadı: {{error}}",
+      "linkEmpty": "Dosya veri içermiyor.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -120,7 +122,10 @@
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
       "tableCreated": "Table ‘{{name}}’ created.",
-      "csvImported": "‘{{file}}’, ‘{{name}}’ tablosu olarak içe aktarıldı: {{rows}} satır, {{fields}} alan."
+      "csvImported": "‘{{file}}’, ‘{{name}}’ tablosu olarak içe aktarıldı: {{rows}} satır, {{fields}} alan.",
+      "linked": "‘{{file}}’, ‘{{name}}’ tablosu olarak bağlandı: {{rows}} satır.",
+      "linkRefreshed": "‘{{name}}’, ‘{{file}}’ dosyasından yenilendi: {{rows}} satır.",
+      "unlinked": "‘{{name}}’ artık bağımsız bir tablo; ‘{{file}}’ ile bağlantı kaldırıldı."
     },
     "exportKind": {
       "export": "Export",
@@ -158,6 +163,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "Bağlı dosyalar",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -197,9 +203,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "Bağlı dosya · salt okunur · {{file}}",
+      "unlink": "Bağlantıyı kaldır",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "‘{{file}}’ dosyasını bağla",
+      "name": "Tablo adı",
+      "sheet": "Sayfa",
+      "delimiter": "Ayırıcı",
+      "delimiterAuto": "Otomatik",
+      "delimiterTab": "Sekme",
+      "header": "İlk satır alan adlarını içerir",
+      "nameTaken": "Bu ad zaten kullanılıyor veya izin verilmeyen bir karakter içeriyor ([ ] ` \")."
     },
     "newTable": "New table",
     "query": {
@@ -305,6 +323,10 @@
     "csvTitle": "Current table or query result as CSV",
     "import": "İçe aktar",
     "importCsvTitle": "CSV dosyasını yeni tablo olarak içe aktar",
+    "link": "Bağla",
+    "linkFile": "Dosya",
+    "linkFileTitle": "CSV veya hesap tablosu dosyası bağla…",
+    "refreshLinksTitle": "Tüm bağlı dosyaları yeniden oku",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",

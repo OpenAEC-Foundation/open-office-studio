@@ -86,6 +86,8 @@
       "exportFailed": "Export failed: {{error}}",
       "importFailed": "Az importálás sikertelen: {{error}}",
       "csvEmpty": "A CSV-fájl nem tartalmaz adatot.",
+      "linkFailed": "A csatolt fájl olvasása nem sikerült: {{error}}",
+      "linkEmpty": "A fájl nem tartalmaz adatot.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -120,7 +122,10 @@
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
       "tableCreated": "Table ‘{{name}}’ created.",
-      "csvImported": "‘{{file}}’ importálva ‘{{name}}’ táblaként: {{rows}} sor, {{fields}} mező."
+      "csvImported": "‘{{file}}’ importálva ‘{{name}}’ táblaként: {{rows}} sor, {{fields}} mező.",
+      "linked": "‘{{file}}’ csatolva ‘{{name}}’ táblaként: {{rows}} sor.",
+      "linkRefreshed": "‘{{name}}’ frissítve a(z) ‘{{file}}’ fájlból: {{rows}} sor.",
+      "unlinked": "‘{{name}}’ mostantól önálló tábla; a(z) ‘{{file}}’ fájllal való csatolás megszűnt."
     },
     "exportKind": {
       "export": "Export",
@@ -158,6 +163,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "Csatolt fájlok",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -197,9 +203,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "Csatolt fájl · csak olvasható · {{file}}",
+      "unlink": "Csatolás megszüntetése",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "‘{{file}}’ csatolása",
+      "name": "Tábla neve",
+      "sheet": "Munkalap",
+      "delimiter": "Elválasztó",
+      "delimiterAuto": "Automatikus",
+      "delimiterTab": "Tabulátor",
+      "header": "Az első sor tartalmazza a mezőneveket",
+      "nameTaken": "Ez a név már használatban van, vagy nem engedélyezett karaktert tartalmaz ([ ] ` \")."
     },
     "newTable": "New table",
     "query": {
@@ -305,6 +323,10 @@
     "csvTitle": "Current table or query result as CSV",
     "import": "Importálás",
     "importCsvTitle": "CSV-fájl importálása új táblaként",
+    "link": "Csatolás",
+    "linkFile": "Fájl",
+    "linkFileTitle": "CSV- vagy táblázatfájl csatolása…",
+    "refreshLinksTitle": "Az összes csatolt fájl újraolvasása",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",

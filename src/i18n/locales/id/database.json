@@ -79,6 +79,8 @@
       "exportFailed": "Export failed: {{error}}",
       "importFailed": "Impor gagal: {{error}}",
       "csvEmpty": "Berkas CSV tidak berisi data.",
+      "linkFailed": "Gagal membaca berkas tertaut: {{error}}",
+      "linkEmpty": "Berkas tidak berisi data.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -113,7 +115,10 @@
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
       "tableCreated": "Table ‘{{name}}’ created.",
-      "csvImported": "‘{{file}}’ diimpor sebagai tabel ‘{{name}}’: {{rows}} baris, {{fields}} bidang."
+      "csvImported": "‘{{file}}’ diimpor sebagai tabel ‘{{name}}’: {{rows}} baris, {{fields}} bidang.",
+      "linked": "‘{{file}}’ ditautkan sebagai tabel ‘{{name}}’: {{rows}} baris.",
+      "linkRefreshed": "‘{{name}}’ disegarkan dari ‘{{file}}’: {{rows}} baris.",
+      "unlinked": "‘{{name}}’ kini menjadi tabel tersendiri; tautan ke ‘{{file}}’ telah dihapus."
     },
     "exportKind": {
       "export": "Export",
@@ -151,6 +156,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "Berkas tertaut",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -190,9 +196,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "Berkas tertaut · hanya baca · {{file}}",
+      "unlink": "Putuskan tautan",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "Tautkan ‘{{file}}’",
+      "name": "Nama tabel",
+      "sheet": "Lembar",
+      "delimiter": "Pemisah",
+      "delimiterAuto": "Otomatis",
+      "delimiterTab": "Tab",
+      "header": "Baris pertama berisi nama bidang",
+      "nameTaken": "Nama ini sudah dipakai atau berisi karakter yang tidak diizinkan ([ ] ` \")."
     },
     "newTable": "New table",
     "query": {
@@ -298,6 +316,10 @@
     "csvTitle": "Current table or query result as CSV",
     "import": "Impor",
     "importCsvTitle": "Impor berkas CSV sebagai tabel baru",
+    "link": "Tautkan",
+    "linkFile": "Berkas",
+    "linkFileTitle": "Tautkan berkas CSV atau lembar kerja…",
+    "refreshLinksTitle": "Baca ulang semua berkas tertaut",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",

@@ -86,6 +86,8 @@
       "exportFailed": "Export failed: {{error}}",
       "importFailed": "Import failed: {{error}}",
       "csvEmpty": "The CSV file contains no data.",
+      "linkFailed": "Reading the linked file failed: {{error}}",
+      "linkEmpty": "The file contains no data.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -120,7 +122,10 @@
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
       "tableCreated": "Table ‘{{name}}’ created.",
-      "csvImported": "‘{{file}}’ imported as table ‘{{name}}’: {{rows}} rows, {{fields}} fields."
+      "csvImported": "‘{{file}}’ imported as table ‘{{name}}’: {{rows}} rows, {{fields}} fields.",
+      "linked": "‘{{file}}’ linked as table ‘{{name}}’: {{rows}} rows.",
+      "linkRefreshed": "‘{{name}}’ refreshed from ‘{{file}}’: {{rows}} rows.",
+      "unlinked": "‘{{name}}’ is now a table of its own; the link to ‘{{file}}’ has been removed."
     },
     "exportKind": {
       "export": "Export",
@@ -158,6 +163,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "Linked files",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -197,9 +203,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "Linked file · read-only · {{file}}",
+      "unlink": "Unlink",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "Link ‘{{file}}’",
+      "name": "Table name",
+      "sheet": "Sheet",
+      "delimiter": "Delimiter",
+      "delimiterAuto": "Automatic",
+      "delimiterTab": "Tab",
+      "header": "First row contains field names",
+      "nameTaken": "This name is already in use or contains a character that is not allowed ([ ] ` \")."
     },
     "newTable": "New table",
     "query": {
@@ -305,6 +323,10 @@
     "csvTitle": "Current table or query result as CSV",
     "import": "Import",
     "importCsvTitle": "Import a CSV file as a new table",
+    "link": "Link",
+    "linkFile": "File",
+    "linkFileTitle": "Link CSV or spreadsheet file…",
+    "refreshLinksTitle": "Read all linked files again",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",

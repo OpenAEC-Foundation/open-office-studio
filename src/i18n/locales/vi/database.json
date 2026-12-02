@@ -79,6 +79,8 @@
       "exportFailed": "Export failed: {{error}}",
       "importFailed": "Nhập thất bại: {{error}}",
       "csvEmpty": "Tệp CSV không có dữ liệu.",
+      "linkFailed": "Không đọc được tệp đã liên kết: {{error}}",
+      "linkEmpty": "Tệp không chứa dữ liệu.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -113,7 +115,10 @@
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
       "tableCreated": "Table ‘{{name}}’ created.",
-      "csvImported": "Đã nhập ‘{{file}}’ thành bảng ‘{{name}}’: {{rows}} hàng, {{fields}} trường."
+      "csvImported": "Đã nhập ‘{{file}}’ thành bảng ‘{{name}}’: {{rows}} hàng, {{fields}} trường.",
+      "linked": "Đã liên kết ‘{{file}}’ thành bảng ‘{{name}}’: {{rows}} hàng.",
+      "linkRefreshed": "Đã làm mới ‘{{name}}’ từ ‘{{file}}’: {{rows}} hàng.",
+      "unlinked": "‘{{name}}’ giờ là một bảng riêng; liên kết với ‘{{file}}’ đã bị gỡ."
     },
     "exportKind": {
       "export": "Export",
@@ -151,6 +156,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "Tệp đã liên kết",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -190,9 +196,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "Tệp đã liên kết · chỉ đọc · {{file}}",
+      "unlink": "Gỡ liên kết",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "Liên kết ‘{{file}}’",
+      "name": "Tên bảng",
+      "sheet": "Trang tính",
+      "delimiter": "Dấu phân cách",
+      "delimiterAuto": "Tự động",
+      "delimiterTab": "Tab",
+      "header": "Hàng đầu tiên chứa tên trường",
+      "nameTaken": "Tên này đã được dùng hoặc chứa ký tự không được phép ([ ] ` \")."
     },
     "newTable": "New table",
     "query": {
@@ -298,6 +316,10 @@
     "csvTitle": "Current table or query result as CSV",
     "import": "Nhập",
     "importCsvTitle": "Nhập tệp CSV thành bảng mới",
+    "link": "Liên kết",
+    "linkFile": "Tệp",
+    "linkFileTitle": "Liên kết tệp CSV hoặc bảng tính…",
+    "refreshLinksTitle": "Đọc lại tất cả các tệp đã liên kết",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",

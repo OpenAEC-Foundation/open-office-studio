@@ -86,6 +86,8 @@
       "exportFailed": "Export failed: {{error}}",
       "importFailed": "आयात विफल: {{error}}",
       "csvEmpty": "CSV फ़ाइल में कोई डेटा नहीं है।",
+      "linkFailed": "लिंक की गई फ़ाइल पढ़ी नहीं जा सकी: {{error}}",
+      "linkEmpty": "फ़ाइल में कोई डेटा नहीं है।",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -120,7 +122,10 @@
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
       "tableCreated": "Table ‘{{name}}’ created.",
-      "csvImported": "‘{{file}}’ को तालिका ‘{{name}}’ के रूप में आयात किया गया: {{rows}} पंक्तियाँ, {{fields}} फ़ील्ड।"
+      "csvImported": "‘{{file}}’ को तालिका ‘{{name}}’ के रूप में आयात किया गया: {{rows}} पंक्तियाँ, {{fields}} फ़ील्ड।",
+      "linked": "‘{{file}}’ को तालिका ‘{{name}}’ के रूप में लिंक किया गया: {{rows}} पंक्तियाँ।",
+      "linkRefreshed": "‘{{name}}’ को ‘{{file}}’ से रीफ़्रेश किया गया: {{rows}} पंक्तियाँ।",
+      "unlinked": "‘{{name}}’ अब एक स्वतंत्र तालिका है; ‘{{file}}’ से लिंक हटा दिया गया है।"
     },
     "exportKind": {
       "export": "Export",
@@ -158,6 +163,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "लिंक की गई फ़ाइलें",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -197,9 +203,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "लिंक की गई फ़ाइल · केवल पढ़ने के लिए · {{file}}",
+      "unlink": "लिंक हटाएँ",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "‘{{file}}’ लिंक करें",
+      "name": "तालिका का नाम",
+      "sheet": "शीट",
+      "delimiter": "विभाजक",
+      "delimiterAuto": "स्वचालित",
+      "delimiterTab": "टैब",
+      "header": "पहली पंक्ति में फ़ील्ड नाम हैं",
+      "nameTaken": "यह नाम पहले से उपयोग में है या इसमें अमान्य वर्ण है ([ ] ` \")।"
     },
     "newTable": "New table",
     "query": {
@@ -305,6 +323,10 @@
     "csvTitle": "Current table or query result as CSV",
     "import": "आयात",
     "importCsvTitle": "CSV फ़ाइल को नई तालिका के रूप में आयात करें",
+    "link": "लिंक करें",
+    "linkFile": "फ़ाइल",
+    "linkFileTitle": "CSV या स्प्रेडशीट फ़ाइल लिंक करें…",
+    "refreshLinksTitle": "सभी लिंक की गई फ़ाइलें फिर से पढ़ें",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",

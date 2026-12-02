@@ -93,6 +93,8 @@
       "exportFailed": "Échec de l'export : {{error}}",
       "importFailed": "Échec de l’importation : {{error}}",
       "csvEmpty": "Le fichier CSV ne contient aucune donnée.",
+      "linkFailed": "Échec de la lecture du fichier lié : {{error}}",
+      "linkEmpty": "Le fichier ne contient aucune donnée.",
       "saveFailed": "La copie de travail n'a pas pu être enregistrée : {{error}}",
       "formNotReadable": "Le formulaire « {{name}} » existe dans l'original Access, mais les structures de formulaires Access ne peuvent pas être lues. Créez un formulaire du même nom via Créer › Création de formulaire ; le module VBA Form_{{name}} y est alors lié.",
       "formMissing": "Le formulaire « {{name}} » n'existe pas dans la copie de travail.",
@@ -127,7 +129,10 @@
       "moduleDeleted": "Module « {{name}} » supprimé de la copie de travail.",
       "tableDeleted": "Table « {{name}} » supprimée de la copie de travail.",
       "tableCreated": "Table « {{name}} » créée.",
-      "csvImported": "‘{{file}}’ importé comme table ‘{{name}}’ : {{rows}} lignes, {{fields}} champs."
+      "csvImported": "‘{{file}}’ importé comme table ‘{{name}}’ : {{rows}} lignes, {{fields}} champs.",
+      "linked": "‘{{file}}’ lié comme table ‘{{name}}’ : {{rows}} lignes.",
+      "linkRefreshed": "‘{{name}}’ actualisée depuis ‘{{file}}’ : {{rows}} lignes.",
+      "unlinked": "‘{{name}}’ est désormais une table propre ; le lien avec ‘{{file}}’ a été supprimé."
     },
     "exportKind": {
       "export": "Export",
@@ -165,6 +170,7 @@
       "label": "Objets de la base de données",
       "noDatabase": "Aucune base de données ouverte",
       "noTables": "Aucune table pour l'instant",
+      "linkedFiles": "Fichiers liés",
       "noQueries": "Aucune requête enregistrée",
       "noForms": "Aucun formulaire pour l'instant",
       "noReports": "Aucun état pour l'instant",
@@ -204,9 +210,21 @@
     "table": {
       "fromAccess": "Table · d'Access",
       "inCopy": "Table · dans la copie de travail",
+      "linked": "Fichier lié · lecture seule · {{file}}",
+      "unlink": "Supprimer le lien",
       "view": "Affichage",
       "data": "Données",
       "design": "Création"
+    },
+    "link": {
+      "title": "Lier ‘{{file}}’",
+      "name": "Nom de la table",
+      "sheet": "Feuille",
+      "delimiter": "Séparateur",
+      "delimiterAuto": "Automatique",
+      "delimiterTab": "Tabulation",
+      "header": "La première ligne contient les noms de champs",
+      "nameTaken": "Ce nom est déjà utilisé ou contient un caractère non autorisé ([ ] ` \")."
     },
     "newTable": "Nouvelle table",
     "query": {
@@ -312,6 +330,10 @@
     "csvTitle": "Table active ou résultat de requête au format CSV",
     "import": "Importer",
     "importCsvTitle": "Importer un fichier CSV comme nouvelle table",
+    "link": "Lier",
+    "linkFile": "Fichier",
+    "linkFileTitle": "Lier un fichier CSV ou une feuille de calcul…",
+    "refreshLinksTitle": "Relire tous les fichiers liés",
     "sqlite": "SQLite",
     "sqliteTitle": "Copie de travail en fichier SQLite",
     "source": "Source (.sql/.bas)",

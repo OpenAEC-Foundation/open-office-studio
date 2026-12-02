@@ -9,6 +9,7 @@ import type { BindParams, Database, SqlJsStatic, SqlValue, Statement } from "sql
 import {
   VREEMDE_SQLITE,
   WerkkopieFout,
+  type BestandKoppeling,
   type NieuweRelatie,
   type OpgeslagenQuery,
   type Ontwerp,
@@ -1188,6 +1189,23 @@ export class SqliteWerkkopie implements Werkkopie {
         binnen: weg,
       });
     }
+    this.ddlGewijzigd = true;
+  }
+
+  // ------------------------------------------------------------- gekoppelde bestanden
+
+  async koppelingen(): Promise<BestandKoppeling[]> {
+    const rij = this.alle("SELECT waarde FROM _openaec_meta WHERE sleutel = 'koppelingen'")[0];
+    try {
+      const lijst: unknown = rij ? JSON.parse(String(rij[0])) : [];
+      return Array.isArray(lijst) ? (lijst as BestandKoppeling[]) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  async bewaarKoppelingen(koppelingen: BestandKoppeling[]): Promise<void> {
+    this.open.run("INSERT OR REPLACE INTO _openaec_meta (sleutel, waarde) VALUES ('koppelingen', ?)", [JSON.stringify(koppelingen ?? [])]);
     this.ddlGewijzigd = true;
   }
 

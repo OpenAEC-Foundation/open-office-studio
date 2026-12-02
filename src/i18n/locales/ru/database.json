@@ -100,6 +100,8 @@
       "exportFailed": "Export failed: {{error}}",
       "importFailed": "Не удалось импортировать: {{error}}",
       "csvEmpty": "CSV-файл не содержит данных.",
+      "linkFailed": "Не удалось прочитать связанный файл: {{error}}",
+      "linkEmpty": "Файл не содержит данных.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -134,7 +136,10 @@
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
       "tableCreated": "Table ‘{{name}}’ created.",
-      "csvImported": "‘{{file}}’ импортирован как таблица ‘{{name}}’: строк: {{rows}}, полей: {{fields}}."
+      "csvImported": "‘{{file}}’ импортирован как таблица ‘{{name}}’: строк: {{rows}}, полей: {{fields}}.",
+      "linked": "‘{{file}}’ связан как таблица ‘{{name}}’: строк: {{rows}}.",
+      "linkRefreshed": "‘{{name}}’ обновлена из ‘{{file}}’: строк: {{rows}}.",
+      "unlinked": "‘{{name}}’ теперь обычная таблица; связь с ‘{{file}}’ удалена."
     },
     "exportKind": {
       "export": "Export",
@@ -172,6 +177,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "Связанные файлы",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -211,9 +217,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "Связанный файл · только чтение · {{file}}",
+      "unlink": "Разорвать связь",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "Связать ‘{{file}}’",
+      "name": "Имя таблицы",
+      "sheet": "Лист",
+      "delimiter": "Разделитель",
+      "delimiterAuto": "Автоматически",
+      "delimiterTab": "Табуляция",
+      "header": "Первая строка содержит имена полей",
+      "nameTaken": "Это имя уже используется или содержит недопустимый символ ([ ] ` \")."
     },
     "newTable": "New table",
     "query": {
@@ -319,6 +337,10 @@
     "csvTitle": "Current table or query result as CSV",
     "import": "Импорт",
     "importCsvTitle": "Импортировать CSV-файл как новую таблицу",
+    "link": "Связь",
+    "linkFile": "Файл",
+    "linkFileTitle": "Связать файл CSV или электронную таблицу…",
+    "refreshLinksTitle": "Заново прочитать все связанные файлы",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",

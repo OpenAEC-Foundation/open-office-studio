@@ -86,6 +86,8 @@
       "exportFailed": "Export failed: {{error}}",
       "importFailed": "Tuonti epäonnistui: {{error}}",
       "csvEmpty": "CSV-tiedostossa ei ole tietoja.",
+      "linkFailed": "Linkitetyn tiedoston lukeminen epäonnistui: {{error}}",
+      "linkEmpty": "Tiedostossa ei ole tietoja.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -120,7 +122,10 @@
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
       "tableCreated": "Table ‘{{name}}’ created.",
-      "csvImported": "‘{{file}}’ tuotu tauluksi ‘{{name}}’: {{rows}} riviä, {{fields}} kenttää."
+      "csvImported": "‘{{file}}’ tuotu tauluksi ‘{{name}}’: {{rows}} riviä, {{fields}} kenttää.",
+      "linked": "‘{{file}}’ linkitetty tauluksi ‘{{name}}’: {{rows}} riviä.",
+      "linkRefreshed": "‘{{name}}’ päivitetty tiedostosta ‘{{file}}’: {{rows}} riviä.",
+      "unlinked": "‘{{name}}’ on nyt oma taulunsa; linkki tiedostoon ‘{{file}}’ on poistettu."
     },
     "exportKind": {
       "export": "Export",
@@ -158,6 +163,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "Linkitetyt tiedostot",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -197,9 +203,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "Linkitetty tiedosto · vain luku · {{file}}",
+      "unlink": "Poista linkitys",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "Linkitä ‘{{file}}’",
+      "name": "Taulun nimi",
+      "sheet": "Taulukko",
+      "delimiter": "Erotin",
+      "delimiterAuto": "Automaattinen",
+      "delimiterTab": "Sarkain",
+      "header": "Ensimmäinen rivi sisältää kenttien nimet",
+      "nameTaken": "Nimi on jo käytössä tai siinä on merkki, jota ei sallita ([ ] ` \")."
     },
     "newTable": "New table",
     "query": {
@@ -305,6 +323,10 @@
     "csvTitle": "Current table or query result as CSV",
     "import": "Tuonti",
     "importCsvTitle": "Tuo CSV-tiedosto uudeksi tauluksi",
+    "link": "Linkitä",
+    "linkFile": "Tiedosto",
+    "linkFileTitle": "Linkitä CSV- tai laskentataulukkotiedosto…",
+    "refreshLinksTitle": "Lue kaikki linkitetyt tiedostot uudelleen",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",

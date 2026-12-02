@@ -86,6 +86,8 @@
       "exportFailed": "Exporten misslyckades: {{error}}",
       "importFailed": "Importen misslyckades: {{error}}",
       "csvEmpty": "CSV-filen innehåller inga data.",
+      "linkFailed": "Det gick inte att läsa den länkade filen: {{error}}",
+      "linkEmpty": "Filen innehåller inga data.",
       "saveFailed": "Arbetskopian kunde inte sparas: {{error}}",
       "formNotReadable": "Formuläret ‘{{name}}’ finns i Access-originalet, men Access-formulärdesigner kan inte läsas. Skapa ett formulär med samma namn via Skapa › Formulärdesign; VBA-modulen Form_{{name}} kopplas då till det.",
       "formMissing": "Formuläret ‘{{name}}’ finns inte i arbetskopian.",
@@ -120,7 +122,10 @@
       "moduleDeleted": "Modulen ‘{{name}}’ togs bort från arbetskopian.",
       "tableDeleted": "Tabellen ‘{{name}}’ togs bort från arbetskopian.",
       "tableCreated": "Tabellen ‘{{name}}’ skapades.",
-      "csvImported": "‘{{file}}’ importerad som tabellen ‘{{name}}’: {{rows}} rader, {{fields}} fält."
+      "csvImported": "‘{{file}}’ importerad som tabellen ‘{{name}}’: {{rows}} rader, {{fields}} fält.",
+      "linked": "‘{{file}}’ länkad som tabellen ‘{{name}}’: {{rows}} rader.",
+      "linkRefreshed": "‘{{name}}’ uppdaterad från ‘{{file}}’: {{rows}} rader.",
+      "unlinked": "‘{{name}}’ är nu en egen tabell; länken till ‘{{file}}’ har tagits bort."
     },
     "exportKind": {
       "export": "Export",
@@ -158,6 +163,7 @@
       "label": "Databasobjekt",
       "noDatabase": "Ingen databas är öppen",
       "noTables": "Inga tabeller ännu",
+      "linkedFiles": "Länkade filer",
       "noQueries": "Inga sparade frågor",
       "noForms": "Inga formulär ännu",
       "noReports": "Inga rapporter ännu",
@@ -197,9 +203,21 @@
     "table": {
       "fromAccess": "Tabell · från Access",
       "inCopy": "Tabell · i arbetskopian",
+      "linked": "Länkad fil · skrivskyddad · {{file}}",
+      "unlink": "Ta bort länk",
       "view": "Visa",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "Länka ‘{{file}}’",
+      "name": "Tabellnamn",
+      "sheet": "Blad",
+      "delimiter": "Avgränsare",
+      "delimiterAuto": "Automatiskt",
+      "delimiterTab": "Tabb",
+      "header": "Första raden innehåller fältnamn",
+      "nameTaken": "Namnet används redan eller innehåller ett otillåtet tecken ([ ] ` \")."
     },
     "newTable": "Ny tabell",
     "query": {
@@ -305,6 +323,10 @@
     "csvTitle": "Aktuell tabell eller frågeresultat som CSV",
     "import": "Importera",
     "importCsvTitle": "Importera en CSV-fil som ny tabell",
+    "link": "Länka",
+    "linkFile": "Fil",
+    "linkFileTitle": "Länka CSV- eller kalkylbladsfil…",
+    "refreshLinksTitle": "Läs in alla länkade filer igen",
     "sqlite": "SQLite",
     "sqliteTitle": "Arbetskopian som SQLite-fil",
     "source": "Källkod (.sql/.bas)",

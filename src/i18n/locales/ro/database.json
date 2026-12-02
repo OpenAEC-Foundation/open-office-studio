@@ -93,6 +93,8 @@
       "exportFailed": "Export failed: {{error}}",
       "importFailed": "Importul a eșuat: {{error}}",
       "csvEmpty": "Fișierul CSV nu conține date.",
+      "linkFailed": "Citirea fișierului legat a eșuat: {{error}}",
+      "linkEmpty": "Fișierul nu conține date.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -127,7 +129,10 @@
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
       "tableCreated": "Table ‘{{name}}’ created.",
-      "csvImported": "‘{{file}}’ importat ca tabelul ‘{{name}}’: rânduri: {{rows}}, câmpuri: {{fields}}."
+      "csvImported": "‘{{file}}’ importat ca tabelul ‘{{name}}’: rânduri: {{rows}}, câmpuri: {{fields}}.",
+      "linked": "‘{{file}}’ legat ca tabelul ‘{{name}}’: rânduri: {{rows}}.",
+      "linkRefreshed": "‘{{name}}’ reîmprospătat din ‘{{file}}’: rânduri: {{rows}}.",
+      "unlinked": "‘{{name}}’ este acum un tabel propriu; legătura cu ‘{{file}}’ a fost eliminată."
     },
     "exportKind": {
       "export": "Export",
@@ -165,6 +170,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "Fișiere legate",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -204,9 +210,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "Fișier legat · doar citire · {{file}}",
+      "unlink": "Eliminați legătura",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "Legați ‘{{file}}’",
+      "name": "Numele tabelului",
+      "sheet": "Foaie",
+      "delimiter": "Delimitator",
+      "delimiterAuto": "Automat",
+      "delimiterTab": "Tabulator",
+      "header": "Primul rând conține numele câmpurilor",
+      "nameTaken": "Acest nume este deja utilizat sau conține un caracter nepermis ([ ] ` \")."
     },
     "newTable": "New table",
     "query": {
@@ -312,6 +330,10 @@
     "csvTitle": "Current table or query result as CSV",
     "import": "Import",
     "importCsvTitle": "Importați un fișier CSV ca tabel nou",
+    "link": "Legare",
+    "linkFile": "Fișier",
+    "linkFileTitle": "Legați un fișier CSV sau o foaie de calcul…",
+    "refreshLinksTitle": "Citiți din nou toate fișierele legate",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",

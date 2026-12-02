@@ -130,9 +130,12 @@ export function TabelWeergave({
   schema,
   onGewijzigd,
   onExporteer,
+  alleenLezen = false,
 }: {
   werkkopie: Werkkopie;
   schema: TabelSchema;
+  /** Alleen bekijken, zoeken, sorteren en exporteren (gekoppeld bestand). */
+  alleenLezen?: boolean;
   onGewijzigd: () => void;
   onExporteer: () => void;
 }) {
@@ -173,7 +176,7 @@ export function TabelWeergave({
   const kolommen: RasterKolom[] = schema.velden.map((v) => ({
     naam: v.naam,
     soort: v.soort,
-    veld: bewerkbaar(v.soort) ? v : undefined,
+    veld: !alleenLezen && bewerkbaar(v.soort) ? v : undefined,
     sleutel: v.primair,
   }));
 
@@ -327,7 +330,7 @@ export function TabelWeergave({
       className="database-tabelweergave"
       onKeyDown={(e) => {
         // In een invoerveld blijft Ctrl+Z de tekst van dat veld herstellen.
-        if (!(e.ctrlKey || e.metaKey) || e.altKey || (e.target as HTMLElement).closest("input, textarea, select")) return;
+        if (alleenLezen || !(e.ctrlKey || e.metaKey) || e.altKey || (e.target as HTMLElement).closest("input, textarea, select")) return;
         const toets = e.key.toLowerCase();
         const richting: Richting | null = toets === "y" || (toets === "z" && e.shiftKey) ? "opnieuw" : toets === "z" ? "ongedaan" : null;
         if (!richting) return;
@@ -346,18 +349,22 @@ export function TabelWeergave({
             onChange={(e) => setZoek(e.target.value)}
           />
         </label>
-        <button onClick={() => setNieuw(nieuw ? null : {})} aria-expanded={!!nieuw}>
-          <Plus size={16} /> {t("tableView.addRow")}
-        </button>
-        <button onClick={() => void verwijderActief()} disabled={!rijVan(cel.rij)}>
-          <Trash2 size={16} /> {t("tableView.deleteRow.title")}
-        </button>
-        <button onClick={() => void stapTerug("ongedaan")} disabled={!stapel.ongedaan.length} aria-keyshortcuts="Control+Z">
-          <Undo2 size={16} /> {t("tableView.undo")}
-        </button>
-        <button onClick={() => void stapTerug("opnieuw")} disabled={!stapel.opnieuw.length} aria-keyshortcuts="Control+Y Control+Shift+Z">
-          <Redo2 size={16} /> {t("tableView.redo")}
-        </button>
+        {!alleenLezen && (
+          <>
+            <button onClick={() => setNieuw(nieuw ? null : {})} aria-expanded={!!nieuw}>
+              <Plus size={16} /> {t("tableView.addRow")}
+            </button>
+            <button onClick={() => void verwijderActief()} disabled={!rijVan(cel.rij)}>
+              <Trash2 size={16} /> {t("tableView.deleteRow.title")}
+            </button>
+            <button onClick={() => void stapTerug("ongedaan")} disabled={!stapel.ongedaan.length} aria-keyshortcuts="Control+Z">
+              <Undo2 size={16} /> {t("tableView.undo")}
+            </button>
+            <button onClick={() => void stapTerug("opnieuw")} disabled={!stapel.opnieuw.length} aria-keyshortcuts="Control+Y Control+Shift+Z">
+              <Redo2 size={16} /> {t("tableView.redo")}
+            </button>
+          </>
+        )}
         <button onClick={() => herlaad()}>
           <RefreshCw size={16} /> {t("tableView.refresh")}
         </button>
@@ -435,9 +442,9 @@ export function TabelWeergave({
               aflopend !== undefined ? { kolom, aflopend } : s?.kolom === kolom ? (s.aflopend ? null : { kolom, aflopend: true }) : { kolom, aflopend: false },
             )
           }
-          onWijzig={wijzig}
-          onPlak={plak}
-          kanToevoegen={!zoekterm}
+          onWijzig={alleenLezen ? undefined : wijzig}
+          onPlak={alleenLezen ? undefined : plak}
+          kanToevoegen={!alleenLezen && !zoekterm}
           actief={cel}
           onActief={setCel}
           leeg={zoekterm ? t("tableView.noMatches", { term: zoekterm }) : t("tableView.empty")}

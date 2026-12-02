@@ -86,6 +86,8 @@
       "exportFailed": "Exporteren mislukt: {{error}}",
       "importFailed": "Importeren mislukt: {{error}}",
       "csvEmpty": "Het CSV-bestand bevat geen gegevens.",
+      "linkFailed": "Gekoppeld bestand lezen mislukt: {{error}}",
+      "linkEmpty": "Het bestand bevat geen gegevens.",
       "saveFailed": "De werkkopie kon niet worden bewaard: {{error}}",
       "formNotReadable": "Formulier ‘{{name}}’ bestaat in het Access-origineel, maar Access-formulierontwerpen zijn niet leesbaar. Maak een formulier met dezelfde naam via Maken › Formulierontwerp; dan wordt de VBA-module Form_{{name}} eraan gekoppeld.",
       "formMissing": "Formulier ‘{{name}}’ bestaat niet in de werkkopie.",
@@ -120,7 +122,10 @@
       "moduleDeleted": "Module ‘{{name}}’ verwijderd uit de werkkopie.",
       "tableDeleted": "Tabel ‘{{name}}’ verwijderd uit de werkkopie.",
       "tableCreated": "Tabel ‘{{name}}’ gemaakt.",
-      "csvImported": "‘{{file}}’ geïmporteerd als tabel ‘{{name}}’: {{rows}} rijen, {{fields}} velden."
+      "csvImported": "‘{{file}}’ geïmporteerd als tabel ‘{{name}}’: {{rows}} rijen, {{fields}} velden.",
+      "linked": "‘{{file}}’ gekoppeld als tabel ‘{{name}}’: {{rows}} rijen.",
+      "linkRefreshed": "‘{{name}}’ vernieuwd uit ‘{{file}}’: {{rows}} rijen.",
+      "unlinked": "‘{{name}}’ is nu een eigen tabel; de koppeling met ‘{{file}}’ is vervallen."
     },
     "exportKind": {
       "export": "Export",
@@ -158,6 +163,7 @@
       "label": "Databaseobjecten",
       "noDatabase": "Geen database geopend",
       "noTables": "Nog geen tabellen",
+      "linkedFiles": "Gekoppelde bestanden",
       "noQueries": "Geen opgeslagen query’s",
       "noForms": "Nog geen formulieren",
       "noReports": "Nog geen rapporten",
@@ -197,9 +203,21 @@
     "table": {
       "fromAccess": "Tabel · uit Access",
       "inCopy": "Tabel · in de werkkopie",
+      "linked": "Gekoppeld bestand · alleen-lezen · {{file}}",
+      "unlink": "Ontkoppelen",
       "view": "Weergave",
       "data": "Gegevens",
       "design": "Ontwerp"
+    },
+    "link": {
+      "title": "‘{{file}}’ koppelen",
+      "name": "Tabelnaam",
+      "sheet": "Blad",
+      "delimiter": "Scheidingsteken",
+      "delimiterAuto": "Automatisch",
+      "delimiterTab": "Tab",
+      "header": "Eerste rij bevat veldnamen",
+      "nameTaken": "Deze naam is al in gebruik of bevat een teken dat niet mag ([ ] ` \")."
     },
     "newTable": "Nieuwe tabel",
     "query": {
@@ -305,6 +323,10 @@
     "csvTitle": "Huidige tabel of queryresultaat als CSV",
     "import": "Importeren",
     "importCsvTitle": "CSV-bestand importeren als nieuwe tabel",
+    "link": "Koppelen",
+    "linkFile": "Bestand",
+    "linkFileTitle": "CSV- of rekenbladbestand koppelen…",
+    "refreshLinksTitle": "Alle gekoppelde bestanden opnieuw inlezen",
     "sqlite": "SQLite",
     "sqliteTitle": "Werkkopie als SQLite-bestand",
     "source": "Bron (.sql/.bas)",

@@ -100,6 +100,8 @@
       "exportFailed": "Export failed: {{error}}",
       "importFailed": "Не вдалося імпортувати: {{error}}",
       "csvEmpty": "CSV-файл не містить даних.",
+      "linkFailed": "Не вдалося прочитати зв’язаний файл: {{error}}",
+      "linkEmpty": "Файл не містить даних.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -134,7 +136,10 @@
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
       "tableCreated": "Table ‘{{name}}’ created.",
-      "csvImported": "‘{{file}}’ імпортовано як таблицю ‘{{name}}’: рядків: {{rows}}, полів: {{fields}}."
+      "csvImported": "‘{{file}}’ імпортовано як таблицю ‘{{name}}’: рядків: {{rows}}, полів: {{fields}}.",
+      "linked": "‘{{file}}’ зв’язано як таблицю ‘{{name}}’: рядків: {{rows}}.",
+      "linkRefreshed": "‘{{name}}’ оновлено з ‘{{file}}’: рядків: {{rows}}.",
+      "unlinked": "‘{{name}}’ тепер звичайна таблиця; зв’язок із ‘{{file}}’ вилучено."
     },
     "exportKind": {
       "export": "Export",
@@ -172,6 +177,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "Зв’язані файли",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -211,9 +217,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "Зв’язаний файл · лише читання · {{file}}",
+      "unlink": "Розірвати зв’язок",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "Зв’язати ‘{{file}}’",
+      "name": "Назва таблиці",
+      "sheet": "Аркуш",
+      "delimiter": "Роздільник",
+      "delimiterAuto": "Автоматично",
+      "delimiterTab": "Табуляція",
+      "header": "Перший рядок містить назви полів",
+      "nameTaken": "Ця назва вже використовується або містить недозволений символ ([ ] ` \")."
     },
     "newTable": "New table",
     "query": {
@@ -319,6 +337,10 @@
     "csvTitle": "Current table or query result as CSV",
     "import": "Імпорт",
     "importCsvTitle": "Імпортувати CSV-файл як нову таблицю",
+    "link": "Зв’язок",
+    "linkFile": "Файл",
+    "linkFileTitle": "Зв’язати файл CSV або електронну таблицю…",
+    "refreshLinksTitle": "Заново прочитати всі зв’язані файли",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",

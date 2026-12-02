@@ -93,6 +93,8 @@
       "exportFailed": "Export failed: {{error}}",
       "importFailed": "Falha ao importar: {{error}}",
       "csvEmpty": "O ficheiro CSV não contém dados.",
+      "linkFailed": "Falha ao ler o ficheiro ligado: {{error}}",
+      "linkEmpty": "O ficheiro não contém dados.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -127,7 +129,10 @@
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
       "tableCreated": "Table ‘{{name}}’ created.",
-      "csvImported": "‘{{file}}’ importado como tabela ‘{{name}}’: {{rows}} linhas, {{fields}} campos."
+      "csvImported": "‘{{file}}’ importado como tabela ‘{{name}}’: {{rows}} linhas, {{fields}} campos.",
+      "linked": "‘{{file}}’ ligado como tabela ‘{{name}}’: {{rows}} linhas.",
+      "linkRefreshed": "‘{{name}}’ atualizada a partir de ‘{{file}}’: {{rows}} linhas.",
+      "unlinked": "‘{{name}}’ é agora uma tabela própria; a ligação a ‘{{file}}’ foi removida."
     },
     "exportKind": {
       "export": "Export",
@@ -165,6 +170,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "Ficheiros ligados",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -204,9 +210,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "Ficheiro ligado · só de leitura · {{file}}",
+      "unlink": "Desligar",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "Ligar ‘{{file}}’",
+      "name": "Nome da tabela",
+      "sheet": "Folha",
+      "delimiter": "Delimitador",
+      "delimiterAuto": "Automático",
+      "delimiterTab": "Tabulação",
+      "header": "A primeira linha contém os nomes dos campos",
+      "nameTaken": "Este nome já está a ser utilizado ou contém um carácter não permitido ([ ] ` \")."
     },
     "newTable": "New table",
     "query": {
@@ -312,6 +330,10 @@
     "csvTitle": "Current table or query result as CSV",
     "import": "Importar",
     "importCsvTitle": "Importar um ficheiro CSV como nova tabela",
+    "link": "Ligar",
+    "linkFile": "Ficheiro",
+    "linkFileTitle": "Ligar ficheiro CSV ou folha de cálculo…",
+    "refreshLinksTitle": "Ler novamente todos os ficheiros ligados",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",

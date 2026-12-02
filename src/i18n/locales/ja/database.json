@@ -79,6 +79,8 @@
       "exportFailed": "Export failed: {{error}}",
       "importFailed": "インポートに失敗しました: {{error}}",
       "csvEmpty": "CSV ファイルにデータがありません。",
+      "linkFailed": "リンクされたファイルを読み込めませんでした: {{error}}",
+      "linkEmpty": "ファイルにデータがありません。",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -113,7 +115,10 @@
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
       "tableCreated": "Table ‘{{name}}’ created.",
-      "csvImported": "‘{{file}}’ をテーブル ‘{{name}}’ としてインポートしました: {{rows}} 行、{{fields}} フィールド。"
+      "csvImported": "‘{{file}}’ をテーブル ‘{{name}}’ としてインポートしました: {{rows}} 行、{{fields}} フィールド。",
+      "linked": "‘{{file}}’ をテーブル ‘{{name}}’ としてリンクしました: {{rows}} 行。",
+      "linkRefreshed": "‘{{name}}’ を ‘{{file}}’ から更新しました: {{rows}} 行。",
+      "unlinked": "‘{{name}}’ は独立したテーブルになりました。‘{{file}}’ とのリンクは解除されました。"
     },
     "exportKind": {
       "export": "Export",
@@ -151,6 +156,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "リンクされたファイル",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -190,9 +196,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "リンクされたファイル · 読み取り専用 · {{file}}",
+      "unlink": "リンクを解除",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "‘{{file}}’ をリンク",
+      "name": "テーブル名",
+      "sheet": "シート",
+      "delimiter": "区切り文字",
+      "delimiterAuto": "自動",
+      "delimiterTab": "タブ",
+      "header": "先頭行をフィールド名として使う",
+      "nameTaken": "この名前は既に使われているか、使用できない文字 ([ ] ` \") を含んでいます。"
     },
     "newTable": "New table",
     "query": {
@@ -298,6 +316,10 @@
     "csvTitle": "Current table or query result as CSV",
     "import": "インポート",
     "importCsvTitle": "CSV ファイルを新しいテーブルとしてインポート",
+    "link": "リンク",
+    "linkFile": "ファイル",
+    "linkFileTitle": "CSV またはスプレッドシート ファイルをリンク…",
+    "refreshLinksTitle": "リンクされたすべてのファイルを再読み込み",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",

@@ -93,6 +93,8 @@
       "exportFailed": "Falha na exportação: {{error}}",
       "importFailed": "Falha ao importar: {{error}}",
       "csvEmpty": "O arquivo CSV não contém dados.",
+      "linkFailed": "Falha ao ler o arquivo vinculado: {{error}}",
+      "linkEmpty": "O arquivo não contém dados.",
       "saveFailed": "Não foi possível salvar a cópia de trabalho: {{error}}",
       "formNotReadable": "O formulário ‘{{name}}’ existe no original do Access, mas os designs de formulário do Access não podem ser lidos. Crie um formulário com o mesmo nome em Criar › Design do Formulário; o módulo VBA Form_{{name}} será então vinculado a ele.",
       "formMissing": "O formulário ‘{{name}}’ não existe na cópia de trabalho.",
@@ -127,7 +129,10 @@
       "moduleDeleted": "Módulo ‘{{name}}’ excluído da cópia de trabalho.",
       "tableDeleted": "Tabela ‘{{name}}’ excluída da cópia de trabalho.",
       "tableCreated": "Tabela ‘{{name}}’ criada.",
-      "csvImported": "‘{{file}}’ importado como tabela ‘{{name}}’: {{rows}} linhas, {{fields}} campos."
+      "csvImported": "‘{{file}}’ importado como tabela ‘{{name}}’: {{rows}} linhas, {{fields}} campos.",
+      "linked": "‘{{file}}’ vinculado como tabela ‘{{name}}’: {{rows}} linhas.",
+      "linkRefreshed": "‘{{name}}’ atualizada a partir de ‘{{file}}’: {{rows}} linhas.",
+      "unlinked": "‘{{name}}’ agora é uma tabela própria; o vínculo com ‘{{file}}’ foi removido."
     },
     "exportKind": {
       "export": "Exportação",
@@ -165,6 +170,7 @@
       "label": "Objetos do banco de dados",
       "noDatabase": "Nenhum banco de dados aberto",
       "noTables": "Ainda não há tabelas",
+      "linkedFiles": "Arquivos vinculados",
       "noQueries": "Nenhuma consulta salva",
       "noForms": "Ainda não há formulários",
       "noReports": "Ainda não há relatórios",
@@ -204,9 +210,21 @@
     "table": {
       "fromAccess": "Tabela · do Access",
       "inCopy": "Tabela · na cópia de trabalho",
+      "linked": "Arquivo vinculado · somente leitura · {{file}}",
+      "unlink": "Desvincular",
       "view": "Exibir",
       "data": "Dados",
       "design": "Design"
+    },
+    "link": {
+      "title": "Vincular ‘{{file}}’",
+      "name": "Nome da tabela",
+      "sheet": "Planilha",
+      "delimiter": "Delimitador",
+      "delimiterAuto": "Automático",
+      "delimiterTab": "Tabulação",
+      "header": "A primeira linha contém os nomes dos campos",
+      "nameTaken": "Este nome já está em uso ou contém um caractere não permitido ([ ] ` \")."
     },
     "newTable": "Nova tabela",
     "query": {
@@ -312,6 +330,10 @@
     "csvTitle": "Tabela atual ou resultado da consulta como CSV",
     "import": "Importar",
     "importCsvTitle": "Importar um arquivo CSV como nova tabela",
+    "link": "Vincular",
+    "linkFile": "Arquivo",
+    "linkFileTitle": "Vincular arquivo CSV ou planilha…",
+    "refreshLinksTitle": "Ler novamente todos os arquivos vinculados",
     "sqlite": "SQLite",
     "sqliteTitle": "Cópia de trabalho como arquivo SQLite",
     "source": "Código-fonte (.sql/.bas)",

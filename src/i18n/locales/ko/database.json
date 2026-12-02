@@ -79,6 +79,8 @@
       "exportFailed": "Export failed: {{error}}",
       "importFailed": "가져오기 실패: {{error}}",
       "csvEmpty": "CSV 파일에 데이터가 없습니다.",
+      "linkFailed": "연결된 파일을 읽지 못했습니다: {{error}}",
+      "linkEmpty": "파일에 데이터가 없습니다.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -113,7 +115,10 @@
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
       "tableCreated": "Table ‘{{name}}’ created.",
-      "csvImported": "‘{{file}}’을(를) 테이블 ‘{{name}}’(으)로 가져왔습니다: 행 {{rows}}개, 필드 {{fields}}개."
+      "csvImported": "‘{{file}}’을(를) 테이블 ‘{{name}}’(으)로 가져왔습니다: 행 {{rows}}개, 필드 {{fields}}개.",
+      "linked": "‘{{file}}’을(를) 테이블 ‘{{name}}’(으)로 연결했습니다: 행 {{rows}}개.",
+      "linkRefreshed": "‘{{name}}’을(를) ‘{{file}}’에서 새로 고쳤습니다: 행 {{rows}}개.",
+      "unlinked": "‘{{name}}’은(는) 이제 독립된 테이블입니다. ‘{{file}}’과(와)의 연결이 해제되었습니다."
     },
     "exportKind": {
       "export": "Export",
@@ -151,6 +156,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "연결된 파일",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -190,9 +196,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "연결된 파일 · 읽기 전용 · {{file}}",
+      "unlink": "연결 해제",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "‘{{file}}’ 연결",
+      "name": "테이블 이름",
+      "sheet": "시트",
+      "delimiter": "구분 기호",
+      "delimiterAuto": "자동",
+      "delimiterTab": "탭",
+      "header": "첫 행에 필드 이름 포함",
+      "nameTaken": "이 이름은 이미 사용 중이거나 허용되지 않는 문자([ ] ` \")를 포함합니다."
     },
     "newTable": "New table",
     "query": {
@@ -298,6 +316,10 @@
     "csvTitle": "Current table or query result as CSV",
     "import": "가져오기",
     "importCsvTitle": "CSV 파일을 새 테이블로 가져오기",
+    "link": "연결",
+    "linkFile": "파일",
+    "linkFileTitle": "CSV 또는 스프레드시트 파일 연결…",
+    "refreshLinksTitle": "연결된 모든 파일 다시 읽기",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",

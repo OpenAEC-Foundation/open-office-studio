@@ -86,6 +86,8 @@
       "exportFailed": "Export fehlgeschlagen: {{error}}",
       "importFailed": "Import fehlgeschlagen: {{error}}",
       "csvEmpty": "Die CSV-Datei enthält keine Daten.",
+      "linkFailed": "Die verknüpfte Datei konnte nicht gelesen werden: {{error}}",
+      "linkEmpty": "Die Datei enthält keine Daten.",
       "saveFailed": "Die Arbeitskopie konnte nicht gespeichert werden: {{error}}",
       "formNotReadable": "Das Formular ‘{{name}}’ ist im Access-Original vorhanden, aber Access-Formularentwürfe können nicht gelesen werden. Erstellen Sie über Erstellen › Formularentwurf ein Formular mit demselben Namen; das VBA-Modul Form_{{name}} wird dann damit verknüpft.",
       "formMissing": "Das Formular ‘{{name}}’ ist in der Arbeitskopie nicht vorhanden.",
@@ -120,7 +122,10 @@
       "moduleDeleted": "Modul ‘{{name}}’ aus der Arbeitskopie gelöscht.",
       "tableDeleted": "Tabelle ‘{{name}}’ aus der Arbeitskopie gelöscht.",
       "tableCreated": "Tabelle ‘{{name}}’ erstellt.",
-      "csvImported": "‘{{file}}’ als Tabelle ‘{{name}}’ importiert: {{rows}} Zeilen, {{fields}} Felder."
+      "csvImported": "‘{{file}}’ als Tabelle ‘{{name}}’ importiert: {{rows}} Zeilen, {{fields}} Felder.",
+      "linked": "‘{{file}}’ als Tabelle ‘{{name}}’ verknüpft: {{rows}} Zeilen.",
+      "linkRefreshed": "‘{{name}}’ aus ‘{{file}}’ aktualisiert: {{rows}} Zeilen.",
+      "unlinked": "‘{{name}}’ ist jetzt eine eigene Tabelle; die Verknüpfung mit ‘{{file}}’ wurde aufgehoben."
     },
     "exportKind": {
       "export": "Export",
@@ -158,6 +163,7 @@
       "label": "Datenbankobjekte",
       "noDatabase": "Keine Datenbank geöffnet",
       "noTables": "Noch keine Tabellen",
+      "linkedFiles": "Verknüpfte Dateien",
       "noQueries": "Keine gespeicherten Abfragen",
       "noForms": "Noch keine Formulare",
       "noReports": "Noch keine Berichte",
@@ -197,9 +203,21 @@
     "table": {
       "fromAccess": "Tabelle · aus Access",
       "inCopy": "Tabelle · in der Arbeitskopie",
+      "linked": "Verknüpfte Datei · schreibgeschützt · {{file}}",
+      "unlink": "Verknüpfung aufheben",
       "view": "Ansicht",
       "data": "Daten",
       "design": "Entwurf"
+    },
+    "link": {
+      "title": "‘{{file}}’ verknüpfen",
+      "name": "Tabellenname",
+      "sheet": "Blatt",
+      "delimiter": "Trennzeichen",
+      "delimiterAuto": "Automatisch",
+      "delimiterTab": "Tabulator",
+      "header": "Erste Zeile enthält Feldnamen",
+      "nameTaken": "Dieser Name wird bereits verwendet oder enthält ein unzulässiges Zeichen ([ ] ` \")."
     },
     "newTable": "Neue Tabelle",
     "query": {
@@ -305,6 +323,10 @@
     "csvTitle": "Aktuelle Tabelle oder aktuelles Abfrageergebnis als CSV",
     "import": "Importieren",
     "importCsvTitle": "CSV-Datei als neue Tabelle importieren",
+    "link": "Verknüpfen",
+    "linkFile": "Datei",
+    "linkFileTitle": "CSV- oder Tabellendatei verknüpfen…",
+    "refreshLinksTitle": "Alle verknüpften Dateien erneut einlesen",
     "sqlite": "SQLite",
     "sqliteTitle": "Arbeitskopie als SQLite-Datei",
     "source": "Quellcode (.sql/.bas)",

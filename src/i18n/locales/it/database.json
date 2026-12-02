@@ -93,6 +93,8 @@
       "exportFailed": "Esportazione non riuscita: {{error}}",
       "importFailed": "Importazione non riuscita: {{error}}",
       "csvEmpty": "Il file CSV non contiene dati.",
+      "linkFailed": "Lettura del file collegato non riuscita: {{error}}",
+      "linkEmpty": "Il file non contiene dati.",
       "saveFailed": "Impossibile salvare la copia di lavoro: {{error}}",
       "formNotReadable": "La maschera ‘{{name}}’ esiste nell'originale di Access, ma le strutture delle maschere di Access non possono essere lette. Crea una maschera con lo stesso nome tramite Crea › Struttura maschera; il modulo VBA Form_{{name}} viene quindi collegato a essa.",
       "formMissing": "La maschera ‘{{name}}’ non esiste nella copia di lavoro.",
@@ -127,7 +129,10 @@
       "moduleDeleted": "Modulo ‘{{name}}’ eliminato dalla copia di lavoro.",
       "tableDeleted": "Tabella ‘{{name}}’ eliminata dalla copia di lavoro.",
       "tableCreated": "Tabella ‘{{name}}’ creata.",
-      "csvImported": "‘{{file}}’ importato come tabella ‘{{name}}’: {{rows}} righe, {{fields}} campi."
+      "csvImported": "‘{{file}}’ importato come tabella ‘{{name}}’: {{rows}} righe, {{fields}} campi.",
+      "linked": "‘{{file}}’ collegato come tabella ‘{{name}}’: {{rows}} righe.",
+      "linkRefreshed": "‘{{name}}’ aggiornata da ‘{{file}}’: {{rows}} righe.",
+      "unlinked": "‘{{name}}’ è ora una tabella propria; il collegamento con ‘{{file}}’ è stato rimosso."
     },
     "exportKind": {
       "export": "Esportazione",
@@ -165,6 +170,7 @@
       "label": "Oggetti del database",
       "noDatabase": "Nessun database aperto",
       "noTables": "Ancora nessuna tabella",
+      "linkedFiles": "File collegati",
       "noQueries": "Nessuna query salvata",
       "noForms": "Ancora nessuna maschera",
       "noReports": "Ancora nessun report",
@@ -204,9 +210,21 @@
     "table": {
       "fromAccess": "Tabella · da Access",
       "inCopy": "Tabella · nella copia di lavoro",
+      "linked": "File collegato · sola lettura · {{file}}",
+      "unlink": "Scollega",
       "view": "Visualizza",
       "data": "Dati",
       "design": "Struttura"
+    },
+    "link": {
+      "title": "Collega ‘{{file}}’",
+      "name": "Nome della tabella",
+      "sheet": "Foglio",
+      "delimiter": "Delimitatore",
+      "delimiterAuto": "Automatico",
+      "delimiterTab": "Tabulazione",
+      "header": "La prima riga contiene i nomi dei campi",
+      "nameTaken": "Questo nome è già in uso o contiene un carattere non consentito ([ ] ` \")."
     },
     "newTable": "Nuova tabella",
     "query": {
@@ -312,6 +330,10 @@
     "csvTitle": "Tabella corrente o risultato della query come CSV",
     "import": "Importa",
     "importCsvTitle": "Importa un file CSV come nuova tabella",
+    "link": "Collega",
+    "linkFile": "File",
+    "linkFileTitle": "Collega file CSV o foglio di calcolo…",
+    "refreshLinksTitle": "Rileggi tutti i file collegati",
     "sqlite": "SQLite",
     "sqliteTitle": "Copia di lavoro come file SQLite",
     "source": "Codice sorgente (.sql/.bas)",

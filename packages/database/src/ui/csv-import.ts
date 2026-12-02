@@ -97,17 +97,23 @@ export interface CsvTabel {
   rijen: Waarde[][];
 }
 
-/** Zet CSV-tekst om naar velden en getypeerde rijen; null als er geen kopregel is. */
-export function csvNaarTabel(tekst: string, leeg: (n: number) => string = (n) => `Veld${n}`): CsvTabel | null {
-  const [kop, ...gegevens] = ontleedCsv(tekst);
-  if (!kop) return null;
-  const breedte = gegevens.reduce((b, r) => Math.max(b, r.length), kop.length);
-  const namen = veldnamen(Array.from({ length: breedte }, (_, i) => kop[i] ?? ""), leeg);
+/** Zet rijen met tekstcellen om naar velden en getypeerde rijen; zonder kopregel krijgen de velden een standaardnaam. Null als er geen rijen zijn. */
+export function rijenNaarTabel(rijen: string[][], kop = true, leeg: (n: number) => string = (n) => `Veld${n}`): CsvTabel | null {
+  if (!rijen.length) return null;
+  const koprij = kop ? rijen[0] : [];
+  const gegevens = kop ? rijen.slice(1) : rijen;
+  const breedte = gegevens.reduce((b, r) => Math.max(b, r.length), koprij.length);
+  const namen = veldnamen(Array.from({ length: breedte }, (_, i) => koprij[i] ?? ""), leeg);
   const velden = namen.map((naam, i): VeldSchema => {
     const soort = leidSoortAf(gegevens.map((r) => r[i] ?? ""));
     return soort === "tekst" ? { naam, soort, lengte: 255 } : { naam, soort };
   });
   return { velden, rijen: gegevens.map((r) => velden.map((v, i) => zetOm(r[i] ?? "", v.soort))) };
+}
+
+/** Zet CSV-tekst om naar velden en getypeerde rijen; null als er geen kopregel is. */
+export function csvNaarTabel(tekst: string, leeg?: (n: number) => string): CsvTabel | null {
+  return rijenNaarTabel(ontleedCsv(tekst), true, leeg);
 }
 
 /** Tabelnaam uit de bestandsnaam, uniek gemaakt tegenover de bestaande namen. */

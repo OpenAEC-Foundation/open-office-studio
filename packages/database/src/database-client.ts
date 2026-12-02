@@ -8,6 +8,7 @@ import {
 import type { Analyse, VbaVerwijzingDetail } from "./access-analyse.ts";
 import {
   WerkkopieFout,
+  type BestandKoppeling,
   type NieuweRelatie,
   type StructuurResultaat,
   type VbaModuleRecord,
@@ -501,6 +502,12 @@ export class WerkkopieClient implements Werkkopie {
   }
   verwijderOntwerp(soort: Ontwerp["soort"], naam: string) {
     return this.roep<void>("verwijderOntwerp", soort, naam);
+  }
+  koppelingen() {
+    return this.roep<BestandKoppeling[]>("koppelingen");
+  }
+  bewaarKoppelingen(koppelingen: BestandKoppeling[]) {
+    return this.roep<void>("bewaarKoppelingen", koppelingen);
   }
   gewijzigd() {
     return this.roep<boolean>("gewijzigd");

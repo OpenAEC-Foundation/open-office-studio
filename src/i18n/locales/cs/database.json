@@ -100,6 +100,8 @@
       "exportFailed": "Export failed: {{error}}",
       "importFailed": "Import se nezdařil: {{error}}",
       "csvEmpty": "Soubor CSV neobsahuje žádná data.",
+      "linkFailed": "Propojený soubor se nepodařilo načíst: {{error}}",
+      "linkEmpty": "Soubor neobsahuje žádná data.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -134,7 +136,10 @@
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
       "tableCreated": "Table ‘{{name}}’ created.",
-      "csvImported": "Soubor ‘{{file}}’ importován jako tabulka ‘{{name}}’: řádky: {{rows}}, pole: {{fields}}."
+      "csvImported": "Soubor ‘{{file}}’ importován jako tabulka ‘{{name}}’: řádky: {{rows}}, pole: {{fields}}.",
+      "linked": "Soubor ‘{{file}}’ propojen jako tabulka ‘{{name}}’: řádky: {{rows}}.",
+      "linkRefreshed": "Tabulka ‘{{name}}’ obnovena ze souboru ‘{{file}}’: řádky: {{rows}}.",
+      "unlinked": "‘{{name}}’ je nyní samostatná tabulka; propojení se souborem ‘{{file}}’ bylo zrušeno."
     },
     "exportKind": {
       "export": "Export",
@@ -172,6 +177,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "Propojené soubory",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -211,9 +217,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "Propojený soubor · jen pro čtení · {{file}}",
+      "unlink": "Zrušit propojení",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "Propojit ‘{{file}}’",
+      "name": "Název tabulky",
+      "sheet": "List",
+      "delimiter": "Oddělovač",
+      "delimiterAuto": "Automaticky",
+      "delimiterTab": "Tabulátor",
+      "header": "První řádek obsahuje názvy polí",
+      "nameTaken": "Tento název se již používá nebo obsahuje nepovolený znak ([ ] ` \")."
     },
     "newTable": "New table",
     "query": {
@@ -319,6 +337,10 @@
     "csvTitle": "Current table or query result as CSV",
     "import": "Import",
     "importCsvTitle": "Importovat soubor CSV jako novou tabulku",
+    "link": "Propojit",
+    "linkFile": "Soubor",
+    "linkFileTitle": "Propojit soubor CSV nebo tabulkový soubor…",
+    "refreshLinksTitle": "Znovu načíst všechny propojené soubory",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",

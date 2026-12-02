@@ -93,6 +93,8 @@
       "exportFailed": "Export failed: {{error}}",
       "importFailed": "הייבוא נכשל: {{error}}",
       "csvEmpty": "קובץ ה-CSV אינו מכיל נתונים.",
+      "linkFailed": "קריאת הקובץ המקושר נכשלה: {{error}}",
+      "linkEmpty": "הקובץ אינו מכיל נתונים.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -127,7 +129,10 @@
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
       "tableCreated": "Table ‘{{name}}’ created.",
-      "csvImported": "‘{{file}}’ יובא כטבלה ‘{{name}}’: שורות: {{rows}}, שדות: {{fields}}."
+      "csvImported": "‘{{file}}’ יובא כטבלה ‘{{name}}’: שורות: {{rows}}, שדות: {{fields}}.",
+      "linked": "‘{{file}}’ קושר כטבלה ‘{{name}}’: שורות: {{rows}}.",
+      "linkRefreshed": "‘{{name}}’ רועננה מתוך ‘{{file}}’: שורות: {{rows}}.",
+      "unlinked": "‘{{name}}’ היא כעת טבלה עצמאית; הקישור אל ‘{{file}}’ הוסר."
     },
     "exportKind": {
       "export": "Export",
@@ -165,6 +170,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "קבצים מקושרים",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -204,9 +210,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "קובץ מקושר · לקריאה בלבד · {{file}}",
+      "unlink": "ביטול קישור",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "קישור ‘{{file}}’",
+      "name": "שם הטבלה",
+      "sheet": "גיליון",
+      "delimiter": "מפריד",
+      "delimiterAuto": "אוטומטי",
+      "delimiterTab": "טאב",
+      "header": "השורה הראשונה מכילה שמות שדות",
+      "nameTaken": "השם כבר בשימוש או מכיל תו אסור ([ ] ` \")."
     },
     "newTable": "New table",
     "query": {
@@ -312,6 +330,10 @@
     "csvTitle": "Current table or query result as CSV",
     "import": "ייבוא",
     "importCsvTitle": "ייבוא קובץ CSV כטבלה חדשה",
+    "link": "קישור",
+    "linkFile": "קובץ",
+    "linkFileTitle": "קישור קובץ CSV או גיליון אלקטרוני…",
+    "refreshLinksTitle": "קריאה מחדש של כל הקבצים המקושרים",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",
