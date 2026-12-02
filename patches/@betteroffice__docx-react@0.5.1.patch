@@ -280,10 +280,10 @@ index 0000000000000000000000000000000000000000..9b80fb8abbc80596c3110912f4c152fe
 +export declare function leesGeldigeOpenAecSelectie(session: YrsSession | null, toegestaan: (story: string) => boolean, kaart: (story: string) => {paragraphs: readonly {paraId: string}[]} | null): YrsSelection | null;
 diff --git a/dist/openaec-selectie.mjs b/dist/openaec-selectie.mjs
 new file mode 100644
-index 0000000000000000000000000000000000000000..abadf0ceb36b0689d1057b0b77596eedf515067e
+index 0000000000000000000000000000000000000000..9cf627c03183f55fb85ef589c8258a128786beb9
 --- /dev/null
 +++ b/dist/openaec-selectie.mjs
-@@ -0,0 +1,12 @@
+@@ -0,0 +1,25 @@
 +// Een leesvraag mag een geldige broncursor nooit naar het documentbegin verplaatsen.
 +// Direct na een structuurwijziging kan de weergavekaart nog oudere alinea's bevatten.
 +export function leesGeldigeOpenAecSelectie(session, toegestaan, kaart) {
@@ -294,6 +294,19 @@ index 0000000000000000000000000000000000000000..abadf0ceb36b0689d1057b0b77596eed
 +  const bevat = alineas => alineas?.some(p => p.paraId === selectie.anchor.paraId)
 +    && alineas.some(p => p.paraId === selectie.head.paraId);
 +  if (bevat(kaart(selectie.anchor.story)?.paragraphs)) return selectie;
++  // De kaart kan na typen of splitsen nog achterlopen. De actuele idtelling
++  // voorkomt dan een volledige alinealijst voor iedere werkbalklezing.
++  if (typeof session.paragraphIdCount === "function") {
++    try {
++      const anchor = session.paragraphIdCount(selectie.anchor.story, selectie.anchor.paraId);
++      const head = selectie.anchor.paraId === selectie.head.paraId ? anchor
++        : session.paragraphIdCount(selectie.head.story, selectie.head.paraId);
++      if (Number.isSafeInteger(anchor) && anchor >= 0 && Number.isSafeInteger(head) && head >= 0)
++        return anchor > 0 && head > 0 ? selectie : null;
++    } catch {
++      // Bij een ontbrekende kernquery blijft de bestaande lezing beschikbaar.
++    }
++  }
 +  return bevat(session.paragraphSpans(selectie.anchor.story)) ? selectie : null;
 +}
 diff --git a/dist/openaec-tekst.d.mts b/dist/openaec-tekst.d.mts
