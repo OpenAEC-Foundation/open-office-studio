@@ -454,6 +454,7 @@ try {
               "Bottom",
               "Cell Margins",
               "Text Direction",
+              "Text Wrapping",
             ],
             Data: [
               "Formula",
