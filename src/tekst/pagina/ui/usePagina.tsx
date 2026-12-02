@@ -46,9 +46,9 @@ import {
   type KopVoetSoort,
   type PaginanummerOpties,
 } from "../kopvoet.ts";
-import { STANDAARD_INHOUD, leesInhoudsopgave, verwijderInhoudsopgave, voegInhoudsopgaveIn, werkInhoudsopgaveBij, type InhoudOpties } from "../inhoudsopgave.ts";
+import { STANDAARD_INHOUD, heeftBijschriftLijst, leesInhoudsopgave, verwijderInhoudsopgave, voegInhoudsopgaveIn, werkInhoudsopgaveBij, zetBijschriftLijst, type InhoudOpties } from "../inhoudsopgave.ts";
 import { converteerNoten, leesNootInstellingen, voegNootIn, zetNootInstellingen, type NootSoort } from "../noten.ts";
-import { bewerkKopVoet, haalKoppen, haalNoten, herstelPlek, kopVoetActief, leesPlek, sectieStand, sluitKopVoet, volgKopVoetOpening, wachtOpIndeling, zetMarkering, type NootInfo } from "./engine.ts";
+import { bewerkKopVoet, haalAlineas, haalKoppen, haalNoten, herstelPlek, kopVoetActief, leesPlek, sectieStand, sluitKopVoet, volgKopVoetOpening, wachtOpIndeling, zetMarkering, type NootInfo } from "./engine.ts";
 import { leesMelding, herladenBevestigd, neemBeurt, neemTaak, onthoudBevestiging, planNaHerladen, sluitMelding, toonMelding, volgMelding, type NaHerladen } from "./staat.ts";
 import {
   AfstandDialoog,
@@ -461,12 +461,11 @@ export function usePagina() {
   // --- Inhoudsopgave ----------------------------------------------------------
 
   /** Na herladen: paginanummers nalopen met de nieuwe indeling (de inhoudsopgave zelf neemt ruimte in). */
-  const tocNalopen: NaHerladen = async (nieuw) => {
+  const nalopen = (werk: (bytes: Uint8Array, editor: DocxEditorRef) => Promise<{ bytes: Uint8Array; gewijzigd: boolean }>): NaHerladen => async (nieuw) => {
     const herlaad = apis.herlaad;
     if (!herlaad) return;
-    const koppen = await haalKoppen(nieuw);
     const plek = await leesPlek(nieuw);
-    const r = werkInhoudsopgaveBij(await herlaad.bytes(), koppen, "paginas");
+    const r = await werk(await herlaad.bytes(), nieuw);
     if (!r.gewijzigd) return;
     const lintTab = actiefLintTab();
     // Wachten tot ook dit herladen klaar is: pas dan mag een volgende bewerking.
@@ -486,6 +485,23 @@ export function usePagina() {
       herlaad.vervang(r.bytes);
     });
   };
+  const tocNalopen = nalopen(async (b, n) => werkInhoudsopgaveBij(b, await haalKoppen(n), "paginas"));
+  /** Lijst met figuren of tabellen: invoegen bij de cursor, of de bestaande lijst op zijn plek bijwerken. */
+  async function bijschriftLijst(label: string) {
+    try {
+      const { herlaad, editor } = klaarVoor();
+      const bestaat = heeftBijschriftLijst(await herlaad.bytes(), label);
+      const alineas = await haalAlineas(editor);
+      void pakket({
+        klaar: t(bestaat ? "page.done.captionListUpdated" : "page.done.captionListInserted"),
+        cursor: bestaat ? undefined : "nodig",
+        werk: (b, { markering }) => zetBijschriftLijst(b, markering, label, alineas).bytes,
+        na: nalopen(async (b, n) => zetBijschriftLijst(b, null, label, await haalAlineas(n))),
+      });
+    } catch (e) {
+      fout(tekst(e));
+    }
+  }
   async function inhoudInvoegen(opties: InhoudOpties) {
     try {
       const { herlaad, editor } = klaarVoor();
@@ -702,6 +718,7 @@ export function usePagina() {
     inhoudVenster,
     inhoudBijwerken,
     inhoudWeg,
+    bijschriftLijst,
     noot,
     nootInstellingen,
     notenLijst,
