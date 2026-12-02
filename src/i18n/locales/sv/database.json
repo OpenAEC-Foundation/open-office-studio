@@ -84,6 +84,8 @@
       "buildFailed": "Arbetskopian kunde inte byggas: {{error}} Du visar nu databasen skrivskyddad.",
       "createFailed": "Databasen kunde inte skapas: {{error}}",
       "exportFailed": "Exporten misslyckades: {{error}}",
+      "importFailed": "Importen misslyckades: {{error}}",
+      "csvEmpty": "CSV-filen innehåller inga data.",
       "saveFailed": "Arbetskopian kunde inte sparas: {{error}}",
       "formNotReadable": "Formuläret ‘{{name}}’ finns i Access-originalet, men Access-formulärdesigner kan inte läsas. Skapa ett formulär med samma namn via Skapa › Formulärdesign; VBA-modulen Form_{{name}} kopplas då till det.",
       "formMissing": "Formuläret ‘{{name}}’ finns inte i arbetskopian.",
@@ -117,7 +119,8 @@
       "moduleSaved": "Modulen ‘{{name}}’ sparades i arbetskopian.",
       "moduleDeleted": "Modulen ‘{{name}}’ togs bort från arbetskopian.",
       "tableDeleted": "Tabellen ‘{{name}}’ togs bort från arbetskopian.",
-      "tableCreated": "Tabellen ‘{{name}}’ skapades."
+      "tableCreated": "Tabellen ‘{{name}}’ skapades.",
+      "csvImported": "‘{{file}}’ importerad som tabellen ‘{{name}}’: {{rows}} rader, {{fields}} fält."
     },
     "exportKind": {
       "export": "Export",
@@ -234,6 +237,7 @@
       "noUploads": "Inga uppladdningar · VBA endast på begäran"
     },
     "fileInput": "Välj en databas eller arbetskopia",
+    "csvInput": "Välj en CSV-fil",
     "closeMessage": "Stäng meddelandet",
     "less": "Mindre",
     "more": "Mer",
@@ -299,6 +303,8 @@
     "export": "Exportera",
     "csv": "CSV",
     "csvTitle": "Aktuell tabell eller frågeresultat som CSV",
+    "import": "Importera",
+    "importCsvTitle": "Importera en CSV-fil som ny tabell",
     "sqlite": "SQLite",
     "sqliteTitle": "Arbetskopian som SQLite-fil",
     "source": "Källkod (.sql/.bas)",

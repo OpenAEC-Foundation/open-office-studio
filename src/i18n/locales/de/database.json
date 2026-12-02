@@ -84,6 +84,8 @@
       "buildFailed": "Die Arbeitskopie konnte nicht erstellt werden: {{error}} Sie sehen die Datenbank jetzt schreibgeschützt.",
       "createFailed": "Die Datenbank konnte nicht erstellt werden: {{error}}",
       "exportFailed": "Export fehlgeschlagen: {{error}}",
+      "importFailed": "Import fehlgeschlagen: {{error}}",
+      "csvEmpty": "Die CSV-Datei enthält keine Daten.",
       "saveFailed": "Die Arbeitskopie konnte nicht gespeichert werden: {{error}}",
       "formNotReadable": "Das Formular ‘{{name}}’ ist im Access-Original vorhanden, aber Access-Formularentwürfe können nicht gelesen werden. Erstellen Sie über Erstellen › Formularentwurf ein Formular mit demselben Namen; das VBA-Modul Form_{{name}} wird dann damit verknüpft.",
       "formMissing": "Das Formular ‘{{name}}’ ist in der Arbeitskopie nicht vorhanden.",
@@ -117,7 +119,8 @@
       "moduleSaved": "Modul ‘{{name}}’ in der Arbeitskopie gespeichert.",
       "moduleDeleted": "Modul ‘{{name}}’ aus der Arbeitskopie gelöscht.",
       "tableDeleted": "Tabelle ‘{{name}}’ aus der Arbeitskopie gelöscht.",
-      "tableCreated": "Tabelle ‘{{name}}’ erstellt."
+      "tableCreated": "Tabelle ‘{{name}}’ erstellt.",
+      "csvImported": "‘{{file}}’ als Tabelle ‘{{name}}’ importiert: {{rows}} Zeilen, {{fields}} Felder."
     },
     "exportKind": {
       "export": "Export",
@@ -234,6 +237,7 @@
       "noUploads": "Keine Uploads · VBA nur auf Anforderung"
     },
     "fileInput": "Datenbank oder Arbeitskopie wählen",
+    "csvInput": "CSV-Datei wählen",
     "closeMessage": "Meldung schließen",
     "less": "Weniger",
     "more": "Mehr",
@@ -299,6 +303,8 @@
     "export": "Exportieren",
     "csv": "CSV",
     "csvTitle": "Aktuelle Tabelle oder aktuelles Abfrageergebnis als CSV",
+    "import": "Importieren",
+    "importCsvTitle": "CSV-Datei als neue Tabelle importieren",
     "sqlite": "SQLite",
     "sqliteTitle": "Arbeitskopie als SQLite-Datei",
     "source": "Quellcode (.sql/.bas)",

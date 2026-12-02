@@ -30,6 +30,7 @@ import {
   TableProperties,
   Terminal,
   Unplug,
+  Upload,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -67,6 +68,7 @@ import { leegRapport, leesRapportDefinitie, type RapportDefinitie } from "./ui/r
 import { kolommenVan } from "./ui/bron";
 import { leesbareFout } from "./ui/invoer";
 import { actieNaam, veiligeNaam } from "./ui/sql";
+import { csvNaarTabel, vrijeTabelnaam } from "./ui/csv-import";
 import { csvUitWaarden, downloadBinair, type DatabaseBinaireUitvoer } from "./ui/export";
 import { xlsxUitWaarden } from "./ui/xlsx";
 import { vulVoorbeeld, VOORBEELD_MODULES } from "./ui/voorbeeld";
@@ -176,6 +178,7 @@ function Werkruimte({
   const [gewijzigd, setGewijzigd] = useState(false);
   const [queryUitvoer, setQueryUitvoer] = useState<QueryUitvoer | null>(null);
   const invoer = useRef<HTMLInputElement>(null);
+  const csvInvoer = useRef<HTMLInputElement>(null);
   const lezer = useRef<DatabaseClient | null>(null);
   const actief = useRef(true);
   const teller = useRef(1);
@@ -472,6 +475,35 @@ function Werkruimte({
       await exporteerCsv(naam, r.kolommen, r.rijen, r.kolommen.map((k) => tabel?.velden.find((v) => v.naam === k)?.soort ?? null));
     } catch (e) {
       setFout(t("studio.errors.exportFailed", { error: leesbareFout(e) }));
+    }
+  }
+
+  /** Leest een CSV-bestand in als nieuwe tabel; tabel en rijen in één transactie. */
+  async function importeerCsv(bestand: File) {
+    if (!werkkopie) return;
+    setFout("");
+    setBezig(true);
+    try {
+      const tabel = csvNaarTabel(await bestand.text(), (n) => t("tableDesign.defaultFieldName", { n }));
+      if (!tabel) return setFout(t("studio.errors.csvEmpty"));
+      const naam = vrijeTabelnaam(bestand.name, [...objecten.tabellen, ...objecten.querys].map((x) => x.naam));
+      await werkkopie.begin();
+      try {
+        await werkkopie.maakTabel({ naam, velden: tabel.velden });
+        for (const rij of tabel.rijen) await werkkopie.voegToe(naam, Object.fromEntries(tabel.velden.map((v, i) => [v.naam, rij[i]])));
+        await werkkopie.bevestig();
+      } catch (e) {
+        await werkkopie.terugdraaien();
+        throw e;
+      }
+      await vernieuw();
+      if (!actief.current) return;
+      setMelding(t("studio.messages.csvImported", { file: bestand.name, name: naam, rows: tabel.rijen.length, fields: tabel.velden.length }));
+      toon({ soort: "tabel", naam, modus: "gegevens" });
+    } catch (e) {
+      if (actief.current) setFout(t("studio.errors.importFailed", { error: leesbareFout(e) }));
+    } finally {
+      if (actief.current) setBezig(false);
     }
   }
 
@@ -1146,6 +1178,9 @@ function Werkruimte({
             naam: t("ribbon.externalData"),
             inhoud: (
               <>
+                <Groep naam={t("ribbon.import")}>
+                  <Actie icoon={Upload} naam={t("ribbon.csv")} groot disabled={geenWk} onClick={() => csvInvoer.current?.click()} title={t("ribbon.importCsvTitle")} />
+                </Groep>
                 <Groep naam={t("ribbon.export")}>
                   <Actie icoon={Download} naam={t("ribbon.csv")} groot disabled={!csvMogelijk || bezig} onClick={exporteerHuidig} title={t("ribbon.csvTitle")} />
                   <Actie icoon={Database} naam={t("ribbon.sqlite")} groot disabled={geenWk} onClick={() => void bewaarWerkkopie()} title={t("ribbon.sqliteTitle")} />
@@ -1216,6 +1251,18 @@ function Werkruimte({
           const bestand = event.target.files?.[0];
           event.target.value = "";
           if (bestand) void openBestand(bestand);
+        }}
+      />
+      <input
+        ref={csvInvoer}
+        hidden
+        type="file"
+        accept=".csv,.tsv,.txt,text/csv"
+        aria-label={t("studio.csvInput")}
+        onChange={(event) => {
+          const bestand = event.target.files?.[0];
+          event.target.value = "";
+          if (bestand) void importeerCsv(bestand);
         }}
       />
       {fout && (

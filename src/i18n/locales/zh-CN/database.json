@@ -77,6 +77,8 @@
       "buildFailed": "无法生成工作副本：{{error}} 您现在以只读方式查看数据库。",
       "createFailed": "无法创建数据库：{{error}}",
       "exportFailed": "导出失败：{{error}}",
+      "importFailed": "导入失败：{{error}}",
+      "csvEmpty": "CSV 文件不包含数据。",
       "saveFailed": "无法保存工作副本：{{error}}",
       "formNotReadable": "窗体“{{name}}”存在于 Access 原始文件中，但无法读取 Access 窗体设计。请通过“创建 › 窗体设计”创建同名窗体，VBA 模块 Form_{{name}} 随后将与其关联。",
       "formMissing": "工作副本中不存在窗体“{{name}}”。",
@@ -110,7 +112,8 @@
       "moduleSaved": "已在工作副本中保存模块“{{name}}”。",
       "moduleDeleted": "已从工作副本中删除模块“{{name}}”。",
       "tableDeleted": "已从工作副本中删除表“{{name}}”。",
-      "tableCreated": "已创建表“{{name}}”。"
+      "tableCreated": "已创建表“{{name}}”。",
+      "csvImported": "已将‘{{file}}’导入为表‘{{name}}’：{{rows}} 行，{{fields}} 个字段。"
     },
     "exportKind": {
       "export": "导出",
@@ -227,6 +230,7 @@
       "noUploads": "不上传 · 仅在请求时运行 VBA"
     },
     "fileInput": "选择数据库或工作副本",
+    "csvInput": "选择 CSV 文件",
     "closeMessage": "关闭消息",
     "less": "收起",
     "more": "更多",
@@ -292,6 +296,8 @@
     "export": "导出",
     "csv": "CSV",
     "csvTitle": "将当前表或查询结果导出为 CSV",
+    "import": "导入",
+    "importCsvTitle": "将 CSV 文件导入为新表",
     "sqlite": "SQLite",
     "sqliteTitle": "将工作副本导出为 SQLite 文件",
     "source": "源代码 (.sql/.bas)",

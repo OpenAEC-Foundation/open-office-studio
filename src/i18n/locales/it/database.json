@@ -91,6 +91,8 @@
       "buildFailed": "Impossibile creare la copia di lavoro: {{error}} Ora stai visualizzando il database in sola lettura.",
       "createFailed": "Impossibile creare il database: {{error}}",
       "exportFailed": "Esportazione non riuscita: {{error}}",
+      "importFailed": "Importazione non riuscita: {{error}}",
+      "csvEmpty": "Il file CSV non contiene dati.",
       "saveFailed": "Impossibile salvare la copia di lavoro: {{error}}",
       "formNotReadable": "La maschera ‘{{name}}’ esiste nell'originale di Access, ma le strutture delle maschere di Access non possono essere lette. Crea una maschera con lo stesso nome tramite Crea › Struttura maschera; il modulo VBA Form_{{name}} viene quindi collegato a essa.",
       "formMissing": "La maschera ‘{{name}}’ non esiste nella copia di lavoro.",
@@ -124,7 +126,8 @@
       "moduleSaved": "Modulo ‘{{name}}’ salvato nella copia di lavoro.",
       "moduleDeleted": "Modulo ‘{{name}}’ eliminato dalla copia di lavoro.",
       "tableDeleted": "Tabella ‘{{name}}’ eliminata dalla copia di lavoro.",
-      "tableCreated": "Tabella ‘{{name}}’ creata."
+      "tableCreated": "Tabella ‘{{name}}’ creata.",
+      "csvImported": "‘{{file}}’ importato come tabella ‘{{name}}’: {{rows}} righe, {{fields}} campi."
     },
     "exportKind": {
       "export": "Esportazione",
@@ -241,6 +244,7 @@
       "noUploads": "Nessun caricamento · VBA solo su richiesta"
     },
     "fileInput": "Scegli un database o una copia di lavoro",
+    "csvInput": "Scegli un file CSV",
     "closeMessage": "Chiudi messaggio",
     "less": "Meno",
     "more": "Altro",
@@ -306,6 +310,8 @@
     "export": "Esporta",
     "csv": "CSV",
     "csvTitle": "Tabella corrente o risultato della query come CSV",
+    "import": "Importa",
+    "importCsvTitle": "Importa un file CSV come nuova tabella",
     "sqlite": "SQLite",
     "sqliteTitle": "Copia di lavoro come file SQLite",
     "source": "Codice sorgente (.sql/.bas)",

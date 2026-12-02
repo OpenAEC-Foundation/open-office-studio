@@ -91,6 +91,8 @@
       "buildFailed": "Não foi possível criar a cópia de trabalho: {{error}} Agora você está vendo o banco de dados no modo somente leitura.",
       "createFailed": "Não foi possível criar o banco de dados: {{error}}",
       "exportFailed": "Falha na exportação: {{error}}",
+      "importFailed": "Falha ao importar: {{error}}",
+      "csvEmpty": "O arquivo CSV não contém dados.",
       "saveFailed": "Não foi possível salvar a cópia de trabalho: {{error}}",
       "formNotReadable": "O formulário ‘{{name}}’ existe no original do Access, mas os designs de formulário do Access não podem ser lidos. Crie um formulário com o mesmo nome em Criar › Design do Formulário; o módulo VBA Form_{{name}} será então vinculado a ele.",
       "formMissing": "O formulário ‘{{name}}’ não existe na cópia de trabalho.",
@@ -124,7 +126,8 @@
       "moduleSaved": "Módulo ‘{{name}}’ salvo na cópia de trabalho.",
       "moduleDeleted": "Módulo ‘{{name}}’ excluído da cópia de trabalho.",
       "tableDeleted": "Tabela ‘{{name}}’ excluída da cópia de trabalho.",
-      "tableCreated": "Tabela ‘{{name}}’ criada."
+      "tableCreated": "Tabela ‘{{name}}’ criada.",
+      "csvImported": "‘{{file}}’ importado como tabela ‘{{name}}’: {{rows}} linhas, {{fields}} campos."
     },
     "exportKind": {
       "export": "Exportação",
@@ -241,6 +244,7 @@
       "noUploads": "Sem uploads · VBA somente sob demanda"
     },
     "fileInput": "Escolher um banco de dados ou cópia de trabalho",
+    "csvInput": "Escolher um arquivo CSV",
     "closeMessage": "Fechar mensagem",
     "less": "Menos",
     "more": "Mais",
@@ -306,6 +310,8 @@
     "export": "Exportar",
     "csv": "CSV",
     "csvTitle": "Tabela atual ou resultado da consulta como CSV",
+    "import": "Importar",
+    "importCsvTitle": "Importar um arquivo CSV como nova tabela",
     "sqlite": "SQLite",
     "sqliteTitle": "Cópia de trabalho como arquivo SQLite",
     "source": "Código-fonte (.sql/.bas)",

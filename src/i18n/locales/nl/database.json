@@ -84,6 +84,8 @@
       "buildFailed": "De werkkopie kon niet worden opgebouwd: {{error}} Je bekijkt de database nu alleen-lezen.",
       "createFailed": "De database kon niet worden gemaakt: {{error}}",
       "exportFailed": "Exporteren mislukt: {{error}}",
+      "importFailed": "Importeren mislukt: {{error}}",
+      "csvEmpty": "Het CSV-bestand bevat geen gegevens.",
       "saveFailed": "De werkkopie kon niet worden bewaard: {{error}}",
       "formNotReadable": "Formulier ‘{{name}}’ bestaat in het Access-origineel, maar Access-formulierontwerpen zijn niet leesbaar. Maak een formulier met dezelfde naam via Maken › Formulierontwerp; dan wordt de VBA-module Form_{{name}} eraan gekoppeld.",
       "formMissing": "Formulier ‘{{name}}’ bestaat niet in de werkkopie.",
@@ -117,7 +119,8 @@
       "moduleSaved": "Module ‘{{name}}’ opgeslagen in de werkkopie.",
       "moduleDeleted": "Module ‘{{name}}’ verwijderd uit de werkkopie.",
       "tableDeleted": "Tabel ‘{{name}}’ verwijderd uit de werkkopie.",
-      "tableCreated": "Tabel ‘{{name}}’ gemaakt."
+      "tableCreated": "Tabel ‘{{name}}’ gemaakt.",
+      "csvImported": "‘{{file}}’ geïmporteerd als tabel ‘{{name}}’: {{rows}} rijen, {{fields}} velden."
     },
     "exportKind": {
       "export": "Export",
@@ -234,6 +237,7 @@
       "noUploads": "Geen uploads · VBA alleen op verzoek"
     },
     "fileInput": "Database of werkkopie kiezen",
+    "csvInput": "CSV-bestand kiezen",
     "closeMessage": "Melding sluiten",
     "less": "Minder",
     "more": "Meer",
@@ -299,6 +303,8 @@
     "export": "Exporteren",
     "csv": "CSV",
     "csvTitle": "Huidige tabel of queryresultaat als CSV",
+    "import": "Importeren",
+    "importCsvTitle": "CSV-bestand importeren als nieuwe tabel",
     "sqlite": "SQLite",
     "sqliteTitle": "Werkkopie als SQLite-bestand",
     "source": "Bron (.sql/.bas)",
