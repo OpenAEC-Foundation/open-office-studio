@@ -9,7 +9,8 @@ use std::{
     time::UNIX_EPOCH,
 };
 
-const EXTENSIES: [&str; 6] = ["dotx", "xltx", "potx", "ott", "ots", "otp"];
+/// De sjabloonformaten en het themabestand voor presentaties (#78).
+const EXTENSIES: [&str; 7] = ["dotx", "xltx", "potx", "ott", "ots", "otp", "oos-theme"];
 /// Bewaren kan alleen in de formaten die de app zelf schrijft.
 const BEWAARBAAR: [&str; 3] = ["dotx", "xltx", "potx"];
 const MAX_BYTES: u64 = 50 * 1024 * 1024;
@@ -144,7 +145,7 @@ mod tests {
     #[test]
     fn lijst_alleen_sjabloonbestanden_uit_de_map_zelf() {
         let map = tempfile::tempdir().unwrap();
-        for naam in ["Brief.dotx", "Begroting.XLTX", "notitie.docx", "~$Brief.dotx", ".verborgen.ott"] {
+        for naam in ["Brief.dotx", "Begroting.XLTX", "Huis.oos-theme", "notitie.docx", "~$Brief.dotx", ".verborgen.ott"] {
             fs::write(map.path().join(naam), b"inhoud").unwrap();
         }
         fs::create_dir(map.path().join("dieper.dotx")).unwrap();
@@ -152,7 +153,14 @@ mod tests {
         fs::write(map.path().join("sub").join("Diep.potx"), b"x").unwrap();
         let mut namen: Vec<_> = lijst(map.path()).unwrap().into_iter().map(|i| (i.naam, i.grootte)).collect();
         namen.sort();
-        assert_eq!(namen, vec![("Begroting.XLTX".to_owned(), 6), ("Brief.dotx".to_owned(), 6)]);
+        assert_eq!(
+            namen,
+            vec![
+                ("Begroting.XLTX".to_owned(), 6),
+                ("Brief.dotx".to_owned(), 6),
+                ("Huis.oos-theme".to_owned(), 6)
+            ]
+        );
         assert!(lijst(&map.path().join("ontbreekt")).is_err());
     }
 
@@ -179,5 +187,7 @@ mod tests {
         assert!(is_sjabloon("Brief.dotx", &BEWAARBAAR));
         assert!(!is_sjabloon("Brief.ott", &BEWAARBAAR));
         assert!(!is_sjabloon("sub/Brief.dotx", &BEWAARBAAR));
+        assert!(!is_sjabloon("Huis.oos-theme", &BEWAARBAAR));
+        assert!(!is_sjabloon("../Huis.oos-theme", &EXTENSIES));
     }
 }
