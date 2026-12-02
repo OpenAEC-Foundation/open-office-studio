@@ -80,6 +80,9 @@ export function ZoekenVervangen({
   const [zoek, setZoek] = useState("");
   const [door, setDoor] = useState("");
   const [hoofdletters, setHoofdletters] = useState(false);
+  const [ditBlad, setDitBlad] = useState(false);
+  const [heleCel, setHeleCel] = useState(false);
+  const opties = { ditBlad, heleCel };
   const [status, setStatus] = useState("");
   const bezig = useRef(false);
   async function doe(actie: () => Promise<string>) {
@@ -95,7 +98,7 @@ export function ZoekenVervangen({
   }
   const zoeken = (terug = false) =>
     doe(async () => {
-      const r = await zoekVolgende(api, zoek, hoofdletters, terug);
+      const r = await zoekVolgende(api, zoek, hoofdletters, terug, opties);
       return r
         ? t("spreadsheet.dialogs.find.found", {
             count: r.aantal,
@@ -129,6 +132,22 @@ export function ZoekenVervangen({
           />
           {t("spreadsheet.dialogs.find.matchCase")}
         </label>
+        <label className="rekenblad-vinkje">
+          <input
+            type="checkbox"
+            checked={heleCel}
+            onChange={(e) => setHeleCel(e.target.checked)}
+          />
+          {t("spreadsheet.dialogs.find.wholeCell")}
+        </label>
+        <label className="rekenblad-vinkje">
+          <input
+            type="checkbox"
+            checked={ditBlad}
+            onChange={(e) => setDitBlad(e.target.checked)}
+          />
+          {t("spreadsheet.dialogs.find.thisSheet")}
+        </label>
         <div className="rekenblad-knoppen">
           <button type="button" disabled={!zoek} onClick={() => zoeken(true)}>
             {t("spreadsheet.dialogs.find.previous")}
@@ -141,7 +160,7 @@ export function ZoekenVervangen({
             disabled={!zoek}
             onClick={() =>
               doe(async () => {
-                const r = await vervangHuidige(api, zoek, door, hoofdletters);
+                const r = await vervangHuidige(api, zoek, door, hoofdletters, opties);
                 return r.vervangen
                   ? t("spreadsheet.dialogs.find.replacedCurrent")
                   : r.volgende
@@ -158,7 +177,7 @@ export function ZoekenVervangen({
             disabled={!zoek}
             onClick={() =>
               doe(async () => {
-                const r = await allesVervangen(api, zoek, door, hoofdletters);
+                const r = await allesVervangen(api, zoek, door, hoofdletters, opties);
                 return t(
                   r.overgeslagen
                     ? "spreadsheet.dialogs.find.replacedAllSkipped"

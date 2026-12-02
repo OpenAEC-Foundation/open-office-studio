@@ -28,6 +28,8 @@ import {
   tijdTekst,
   verborgenIndices,
   vervangTekst,
+  filterTreffers,
+  type ZoekOpties,
   type Bereik,
   type Cel,
 } from "./rekenblad-logica";
@@ -539,10 +541,20 @@ export async function gaNaar(api: XlsxEditorApi, tekst: string) {
   api.focus();
 }
 
-function treffers(api: XlsxEditorApi, zoek: string, hoofdletters: boolean) {
-  return zoek
-    ? api.handle.searchText(zoek, { caseSensitive: hoofdletters, limit: 10000 })
-    : [];
+function treffers(
+  api: XlsxEditorApi,
+  zoek: string,
+  hoofdletters: boolean,
+  opties?: ZoekOpties,
+) {
+  if (!zoek) return [];
+  return filterTreffers(
+    api.handle.searchText(zoek, { caseSensitive: hoofdletters, limit: 10000 }),
+    zoek,
+    hoofdletters,
+    opties,
+    api.handle.sheetInfo().activeSheet,
+  );
 }
 
 function huidige(api: XlsxEditorApi) {
@@ -577,8 +589,9 @@ export async function zoekVolgende(
   zoek: string,
   hoofdletters: boolean,
   terug = false,
+  opties?: ZoekOpties,
 ) {
-  const lijst = treffers(api, zoek, hoofdletters);
+  const lijst = treffers(api, zoek, hoofdletters, opties);
   if (!lijst.length) return null;
   const hier = huidige(api);
   const treffer = terug
@@ -617,16 +630,17 @@ export async function vervangHuidige(
   zoek: string,
   door: string,
   hoofdletters: boolean,
+  opties?: ZoekOpties,
 ) {
   const hier = huidige(api);
-  const treffer = treffers(api, zoek, hoofdletters).find(
+  const treffer = treffers(api, zoek, hoofdletters, opties).find(
     (t) => t.sheet === hier.sheet && t.row === hier.row && t.col === hier.col,
   );
   const stap = treffer && vervangStap(api, treffer, zoek, door, hoofdletters);
   if (stap) await bewerk(api, [stap]);
   return {
     vervangen: Boolean(stap),
-    volgende: await zoekVolgende(api, zoek, hoofdletters),
+    volgende: await zoekVolgende(api, zoek, hoofdletters, false, opties),
   };
 }
 
@@ -635,8 +649,9 @@ export async function allesVervangen(
   zoek: string,
   door: string,
   hoofdletters: boolean,
+  opties?: ZoekOpties,
 ) {
-  const lijst = treffers(api, zoek, hoofdletters);
+  const lijst = treffers(api, zoek, hoofdletters, opties);
   const stappen = lijst
     .map((t) => vervangStap(api, t, zoek, door, hoofdletters))
     .filter((stap): stap is XlsxEditStep => stap !== null);

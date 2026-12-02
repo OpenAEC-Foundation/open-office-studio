@@ -334,3 +334,31 @@ export function verborgenIndices(spans: string[], kolommen: boolean) {
   }
   return uit;
 }
+
+/** Extra zoekopties bovenop hoofdlettergevoelig. */
+export interface ZoekOpties {
+  /** Alleen het actieve blad doorzoeken. */
+  ditBlad?: boolean;
+  /** Alleen cellen waarvan de hele inhoud gelijk is aan de zoektekst. */
+  heleCel?: boolean;
+}
+
+/** Beperkt zoekresultaten tot één blad en/of tot cellen met precies de zoektekst. */
+export function filterTreffers<T extends { sheet: number; text: string }>(
+  lijst: readonly T[],
+  zoek: string,
+  hoofdlettergevoelig: boolean,
+  opties: ZoekOpties | undefined,
+  actiefBlad: number,
+): T[] {
+  if (!opties?.ditBlad && !opties?.heleCel) return [...lijst];
+  const gelijk = (tekst: string) =>
+    hoofdlettergevoelig
+      ? tekst === zoek
+      : tekst.localeCompare(zoek, undefined, { sensitivity: "accent" }) === 0;
+  return lijst.filter(
+    (t) =>
+      (!opties.ditBlad || t.sheet === actiefBlad) &&
+      (!opties.heleCel || gelijk(t.text.trim())),
+  );
+}
