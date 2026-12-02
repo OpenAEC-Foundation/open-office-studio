@@ -25,6 +25,7 @@ import {
   registreerWijziging,
 } from "./lint/editorApi";
 import { bereidStructuurBeveiliging } from "./rekenblad/structuurbeveiliging";
+import { registreerWerkmap } from "./rekenblad/bladNaarWerkmap";
 import { installeerValidatie } from "./rekenblad/gegevensvalidatie";
 import { laadTabellen } from "./rekenblad/tabellen";
 import { bereidTabelweergave } from "./rekenblad/tabelweergave";
@@ -256,6 +257,14 @@ export default function OfficeEditor(props: EditorProps) {
   );
   // Selectie en huidige dia voor de statusbalk.
   useRekenbladStatus(rekenbladApi, props.zichtbaar !== false);
+  // Andere werkmappen kunnen een blad naar deze werkmap kopiëren (#61); niet bij meekijken.
+  useEffect(
+    () =>
+      rekenbladApi && !meekijken
+        ? registreerWerkmap(rekenbladApi, () => recent.current.naam)
+        : undefined,
+    [rekenbladApi, meekijken],
+  );
   usePresentatieStatus(presentatieApi, props.zichtbaar !== false);
   // Opslaan als gebruikt het actieve blad, de huidige dia en het afdrukvenster.
   useEffect(() => {

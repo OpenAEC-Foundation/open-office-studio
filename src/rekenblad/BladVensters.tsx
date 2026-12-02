@@ -3,13 +3,18 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { XlsxEditorApi } from "@betteroffice/xlsx-react";
 import { Paneel, tekstVan } from "../lint/rekenblad-dialogen";
-import { bladVerwijderen } from "../lint/rekenblad-opdrachten";
+import { bladVerwijderen, Melding } from "../lint/rekenblad-opdrachten";
 import {
   bladenLijst,
   bladKopieren,
   bladVerplaatsen,
   kopieNaam,
 } from "./bladen";
+import {
+  andereWerkmappen,
+  bladNaarWerkmap,
+  naamInDoel,
+} from "./bladNaarWerkmap";
 import { useEditorApi } from "../lint/editorApi";
 
 export function BladVerwijderen({
@@ -90,6 +95,11 @@ export function BladVerplaatsen({
   const [status, setStatus] = useState("");
   const [bezig, setBezig] = useState(false);
   const [kopie, setKopie] = useState(beginKopie);
+  // Andere open werkmappen als doel van de kopie; -1 is deze werkmap.
+  const [werkmappen] = useState(() => andereWerkmappen(api));
+  const [doel, setDoel] = useState(-1);
+  const ander = kopie ? werkmappen[doel] : undefined;
+  const bladnaam = info.sheetNames[info.activeSheet] ?? "";
   return (
     <Paneel titel={t("sheets.moveCopyTitle")} sluiten={sluiten}>
       <form
@@ -99,7 +109,14 @@ export function BladVerplaatsen({
           if (bezig) return;
           setBezig(true);
           try {
-            if (kopie)
+            if (ander) {
+              if (api.handle.version() !== versie)
+                throw new Melding(
+                  t("ribbon:spreadsheet.messages.staleVersion"),
+                );
+              await bladNaarWerkmap(api, info.activeSheet, ander.api, naam);
+              sluiten();
+            } else if (kopie)
               await bladKopieren(api, positie, naam, {
                 herlaad,
                 bron: info.activeSheet,
@@ -128,20 +145,50 @@ export function BladVerplaatsen({
             />
           </label>
         )}
-        <label>
-          {t("sheets.beforeSheet")}
-          <select
-            value={positie}
-            onChange={(e) => setPositie(Number(e.target.value))}
-          >
-            {bladen.map((b) => (
-              <option key={b.index} value={b.index}>
-                {b.naam}
-              </option>
-            ))}
-            <option value={bladen.length}>{t("sheets.toEnd")}</option>
-          </select>
-        </label>
+        {kopie && werkmappen.length > 0 && (
+          <label>
+            {t("sheets.targetWorkbook")}
+            <select
+              value={doel}
+              onChange={(e) => {
+                const keuze = Number(e.target.value);
+                setDoel(keuze);
+                const andere = werkmappen[keuze];
+                setNaam(
+                  andere
+                    ? naamInDoel(
+                        bladnaam,
+                        andere.api.handle.sheetInfo().sheetNames,
+                      )
+                    : kopieNaam(bladnaam, info.sheetNames),
+                );
+              }}
+            >
+              <option value={-1}>{t("sheets.thisWorkbook")}</option>
+              {werkmappen.map((w, i) => (
+                <option key={i} value={i}>
+                  {w.naam}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        {!ander && (
+          <label>
+            {t("sheets.beforeSheet")}
+            <select
+              value={positie}
+              onChange={(e) => setPositie(Number(e.target.value))}
+            >
+              {bladen.map((b) => (
+                <option key={b.index} value={b.index}>
+                  {b.naam}
+                </option>
+              ))}
+              <option value={bladen.length}>{t("sheets.toEnd")}</option>
+            </select>
+          </label>
+        )}
         <label className="rekenblad-vinkje">
           <input
             type="checkbox"
@@ -153,7 +200,7 @@ export function BladVerplaatsen({
         </label>
         {kopie && (
           <p id="rekenblad-kopie-uitleg" className="rekenblad-hint">
-            {t("sheets.copyScope")}
+            {t(ander ? "sheets.copyOtherScope" : "sheets.copyScope")}
           </p>
         )}
         <div className="rekenblad-knoppen">
@@ -163,13 +210,16 @@ export function BladVerplaatsen({
           <button
             type="submit"
             className="rekenblad-primair"
-            disabled={bezig || (kopie && (!naam.trim() || !herlaad))}
+            disabled={
+              bezig || (kopie && (!naam.trim() || (!ander && !herlaad)))
+            }
           >
             {kopie ? t("sheets.copy") : t("common:ok")}
           </button>
         </div>
         <p role="status" className="rekenblad-status">
-          {status || (kopie && !herlaad ? t("sheets.copyUnavailable") : "")}
+          {status ||
+            (kopie && !ander && !herlaad ? t("sheets.copyUnavailable") : "")}
         </p>
       </form>
     </Paneel>
