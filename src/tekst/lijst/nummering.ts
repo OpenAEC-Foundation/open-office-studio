@@ -22,7 +22,12 @@ export interface LijstSjabloon {
   naam: string;
   soort: "opsomming" | "nummering" | "niveaus";
   niveaus: Niveau[];
+  /** Inspringing per niveau in twips; standaard `INSPRINGING`. */
+  inspringing?: number;
 }
+
+/** Standaardinspringing per niveau in twips (1,27 cm). */
+export const INSPRINGING = 720;
 
 const ROTATIE: NummerNotatie[] = ["decimal", "lowerLetter", "lowerRoman"];
 
@@ -98,7 +103,14 @@ export const lijstSjablonen: LijstSjabloon[] = [
   { id: "niv:•○▪", naam: "• ○ ▪", soort: "niveaus", niveaus: opsomming("•") },
 ];
 
-export const sjabloon = (id: string) => lijstSjablonen.find((s) => s.id === id);
+/** Een sjabloon uit de lijst, of een opsomming met een eigen teken (`teken:` plus één teken). */
+export function sjabloon(id: string): LijstSjabloon | undefined {
+  const vast = lijstSjablonen.find((s) => s.id === id);
+  if (vast || !id.startsWith("teken:")) return vast;
+  const teken = id.slice(6);
+  if ([...teken].length !== 1 || !teken.trim()) return undefined;
+  return { id, naam: `Opsomming ${teken}`, soort: "opsomming", niveaus: opsomming(teken) };
+}
 
 // --- Voorbeeld en weergave -------------------------------------------------
 
@@ -200,7 +212,7 @@ export function vrijeIds(n: GelezenNummering) {
 
 // --- numbering.xml schrijven ------------------------------------------------
 
-function lvlXml(niveau: Niveau, ilvl: number, start: number) {
+function lvlXml(niveau: Niveau, ilvl: number, start: number, inspringing: number) {
   const tekens = niveau.font
     ? `<w:rPr><w:rFonts${attrTekst({ "w:ascii": niveau.font, "w:hAnsi": niveau.font, "w:hint": "default" })}/></w:rPr>`
     : "";
@@ -210,7 +222,7 @@ function lvlXml(niveau: Niveau, ilvl: number, start: number) {
     `<w:numFmt${attrTekst({ "w:val": niveau.numFmt })}/>` +
     `<w:lvlText w:val="${ontsnap(niveau.lvlText)}"/>` +
     `<w:lvlJc w:val="left"/>` +
-    `<w:pPr><w:ind${attrTekst({ "w:left": 720 * (ilvl + 1), "w:hanging": 360 })}/></w:pPr>` +
+    `<w:pPr><w:ind${attrTekst({ "w:left": inspringing * (ilvl + 1), "w:hanging": 360 })}/></w:pPr>` +
     tekens +
     `</w:lvl>`
   );
@@ -223,7 +235,7 @@ export function abstractNumXml(s: LijstSjabloon, abstractNumId: number, beginBij
     `<w:abstractNum${attrTekst({ "w:abstractNumId": abstractNumId })}>` +
     `<w:nsid${attrTekst({ "w:val": nsid })}/>` +
     `<w:multiLevelType w:val="${s.soort === "niveaus" ? "multilevel" : "hybridMultilevel"}"/>` +
-    s.niveaus.map((n, i) => lvlXml(n, i, i === 0 ? beginBij : 1)).join("") +
+    s.niveaus.map((n, i) => lvlXml(n, i, i === 0 ? beginBij : 1, s.inspringing ?? INSPRINGING)).join("") +
     `</w:abstractNum>`
   );
 }

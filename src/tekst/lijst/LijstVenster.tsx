@@ -1,9 +1,10 @@
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Dialoog } from "../../werkruimte/Dialoog";
 import "../../werkruimte/werkruimte.css";
+import { useId, useState } from "react";
+import { cmNaarTwips, twipsNaarCm } from "../eenheden";
 import { GetalVeld, Keuze, Sectie } from "../velden";
-import { lijstSjablonen, markering, type LijstSjabloon } from "./nummering";
+import { INSPRINGING, lijstSjablonen, markering, sjabloon, type LijstSjabloon } from "./nummering";
 import type { LijstKeuze } from "./plan";
 
 type Nummeren = "ongewijzigd" | "doorgaan" | "opnieuw";
@@ -56,8 +57,12 @@ export function LijstVenster({
   const [nieuwNiveau, setNieuwNiveau] = useState(niveau);
   const [nummeren, setNummeren] = useState<Nummeren>("ongewijzigd");
   const [beginBij, setBeginBij] = useState(1);
+  const [eigenTeken, setEigenTeken] = useState("");
+  const [inspringing, setInspringing] = useState(twipsNaarCm(INSPRINGING));
+  const eigenId = useId();
   const keuze: LijstKeuze = {
     ...(gekozen ? { sjabloon: gekozen } : {}),
+    ...(gekozen && cmNaarTwips(inspringing) !== INSPRINGING ? { inspringing: cmNaarTwips(inspringing) } : {}),
     ...(inLijst && nieuwNiveau !== niveau ? { niveau: nieuwNiveau } : {}),
     ...(nummeren === "doorgaan" ? { nummering: "doorgaan" as const } : nummeren === "opnieuw" ? { nummering: { beginBij } } : {}),
   };
@@ -102,6 +107,23 @@ export function LijstVenster({
       }
     >
       {groep("opsomming", t("lists.bullets"))}
+      <div className="tekstopmaak-veld">
+        <label htmlFor={eigenId}>{t("lists.customBullet")}</label>
+        <input
+          id={eigenId}
+          type="text"
+          size={2}
+          value={eigenTeken}
+          disabled={!pakketBeschikbaar}
+          onChange={(e) => {
+            // Eén teken: het laatst getypte, ook als dat buiten het basisvlak valt.
+            const teken = [...e.target.value.trim()].pop() ?? "";
+            setEigenTeken(teken);
+            if (teken && sjabloon(`teken:${teken}`)) setGekozen(`teken:${teken}`);
+            else if (gekozen === `teken:${eigenTeken}`) setGekozen(null);
+          }}
+        />
+      </div>
       {groep("nummering", t("lists.numberFormat"))}
       {groep("niveaus", t("lists.multilevel"))}
       <Sectie titel={t("lists.numbering")}>
@@ -131,6 +153,16 @@ export function LijstVenster({
           uit={nummeren !== "opnieuw" || (!inLijst && !gekozen)}
           waarde={beginBij}
           wijzig={(w) => setBeginBij(w ?? 1)}
+        />
+        <GetalVeld
+          label={t("lists.indentPerLevel")}
+          eenheid="cm"
+          stap={0.25}
+          min={0.25}
+          max={5}
+          uit={!gekozen}
+          waarde={inspringing}
+          wijzig={(w) => setInspringing(w ?? twipsNaarCm(INSPRINGING))}
         />
       </Sectie>
       {herlaadt && (

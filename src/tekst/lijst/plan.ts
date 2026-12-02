@@ -9,8 +9,10 @@ import { sjabloon as zoekSjabloon, vrijeIds, type GelezenNummering, type Nummeri
 export type Nummering = "ongewijzigd" | "doorgaan" | { beginBij: number };
 
 export interface LijstKeuze {
-  /** Id uit `lijstSjablonen`; leeg = notatie ongewijzigd. */
+  /** Id uit `lijstSjablonen` of `teken:` plus een eigen teken; leeg = notatie ongewijzigd. */
   sjabloon?: string;
+  /** Inspringing per niveau in twips voor de nieuwe notatie. */
+  inspringing?: number;
   /** Niveau 0–8 voor de geselecteerde alinea's. */
   niveau?: number;
   nummering?: Nummering;
@@ -69,7 +71,7 @@ export function planLijst(
       if (i < van || i > tot) if (!lijstVan(alle[i].properties)) continue;
       zet(i, ids.numId, plan.get(i)?.ilvl ?? keuze.niveau, true);
     }
-    pakket = { soort: "sjabloon", sjabloon: s, ...ids, beginBij: beginBij ?? 1 };
+    pakket = { soort: "sjabloon", sjabloon: keuze.inspringing ? { ...s, inspringing: Math.round(keuze.inspringing) } : s, ...ids, beginBij: beginBij ?? 1 };
   } else if (beginBij !== undefined) {
     if (!huidig) throw new Error(vertaal("writer:lists.errors.notInList", "Zet de cursor eerst in een lijst om opnieuw te nummeren."));
     const num = nummering.nums.get(huidig.numId);
