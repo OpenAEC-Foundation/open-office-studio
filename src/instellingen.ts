@@ -9,6 +9,9 @@ import { isTaalKeuze, type TaalKeuze } from "./i18n/talen";
 
 export type Thema = "light" | "forge" | "systeem";
 export type DocumentWeergave = "thema" | "papier" | "donker";
+/** Maateenheid waarin lengtes worden getoond en ingevoerd; het document zelf bewaart ze ongewijzigd. */
+export const EENHEDEN = ["cm", "mm", "inch", "pt"] as const;
+export type Eenheid = (typeof EENHEDEN)[number];
 export type DocumentSoort = "docx" | "xlsx" | "pptx";
 export const REKENBLAD_STATISTIEKEN = {
   gemiddelde: "average", aantal: "count", som: "sum", minimum: "minimum", maximum: "maximum",
@@ -24,6 +27,8 @@ export interface Instellingen {
   /** Taal van de interface; "auto" volgt de systeemtaal (terugval Engels). Zie docs/i18n.md. */
   taal: TaalKeuze;
   thema: Thema;
+  /** Maateenheid van lengtevelden (inspringing, tabs); alleen weergave en invoer. */
+  eenheid: Eenheid;
   /** Standaardformaat voor nieuwe documenten: OOXML of ODF. */
   opslagformaat: { docx: "docx" | "odt"; xlsx: "xlsx" | "ods"; pptx: "pptx" | "odp" };
   /** Opslaan: de map waarin Opslaan als begint voor een document zonder eigen pad; leeg = de systeemstandaard. */
@@ -74,6 +79,7 @@ export const standaardInstellingen: Instellingen = {
   gebruiker: { naam: "", initialen: "" },
   taal: "auto",
   thema: "forge",
+  eenheid: "cm",
   opslagformaat: { docx: "docx", xlsx: "xlsx", pptx: "pptx" },
   opslaan: { standaardMap: "" },
   recent: { limiet: 25 },
@@ -141,6 +147,7 @@ export function normaliseerInstellingen(ruw: unknown, oudeAuteur = ""): Instelli
     },
     taal: isTaalKeuze(r.taal) ? r.taal : s.taal,
     thema: kies(r.thema, ["light", "forge", "systeem"] as const, s.thema),
+    eenheid: kies(r.eenheid, EENHEDEN, s.eenheid),
     opslagformaat: {
       docx: kies(formaat.docx, ["docx", "odt"] as const, "docx"),
       xlsx: kies(formaat.xlsx, ["xlsx", "ods"] as const, "xlsx"),

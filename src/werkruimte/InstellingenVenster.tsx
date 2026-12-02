@@ -14,6 +14,7 @@ import { TALEN, taalNaam } from "../spelling/talen";
 import { toonSneltoetsen } from "./gebeurtenissen";
 import {
   bewaarInstellingen,
+  EENHEDEN,
   leesBewaardeInstellingen,
   pasToe,
   RECENT_MAX,
@@ -566,6 +567,15 @@ function Bewerken({ instellingen, wijzig }: { instellingen: Instellingen; wijzig
           />
         </Rij>
         <p className="instellingen-uitleg">{t(`editing.profilesHelp.${instellingen.tekst.sneltoetsprofiel}`)}</p>
+        <Rij label={t("editing.unit")}>
+          <ThemedSelect
+            label={t("editing.unit")}
+            waarde={instellingen.eenheid}
+            keuzes={EENHEDEN.map((waarde) => ({ waarde, label: t(`editing.units.${waarde}`) }))}
+            onChange={(eenheid) => wijzig({ eenheid })}
+            stijl={{ width: 220 }}
+          />
+        </Rij>
         <Vink
           checked={instellingen.tekst.miniWerkbalk}
           onChange={(miniWerkbalk) => wijzig({ tekst: { miniWerkbalk } })}

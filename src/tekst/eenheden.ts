@@ -4,6 +4,7 @@
  */
 import i18next from "../i18n/config";
 import { formatGetal } from "../i18n/opmaak";
+import { leesInstellingen, type Eenheid } from "../instellingen";
 
 /** 1 inch = 1440 twips = 2,54 cm. */
 export const TWIPS_PER_CM = 1440 / 2.54;
@@ -44,12 +45,49 @@ export function getalTekst(waarde: number, decimalen = 2) {
 export function leesGetal(tekst: string): number | null {
   const schoon = tekst
     .trim()
-    .replace(/\s*(cm|pt|mm|%|x|regels?)$/i, "")
+    .replace(/\s*(cm|pt|mm|inch|in|"|%|x|regels?)$/i, "")
     .replace(/\s/g, "")
     .replace(",", ".");
   if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(schoon)) return null;
   const n = Number(schoon);
   return Number.isFinite(n) ? n : null;
+}
+
+// --- Maateenheid ----------------------------------------------------------
+
+/**
+ * De vensters rekenen met centimeters; de gebruiker ziet en typt de eenheid
+ * uit de instellingen. Het document bewaart twips en verandert hier niet door.
+ */
+const PER_CM: Record<Eenheid, number> = { cm: 1, mm: 10, inch: 1 / 2.54, pt: 72 / 2.54 };
+/** Decimalen in de weergave; fijn genoeg om een op 0,01 cm afgeronde waarde terug te lezen. */
+export const LENGTE_DECIMALEN: Record<Eenheid, number> = { cm: 2, mm: 1, inch: 2, pt: 0 };
+/** Stap van de pijltjestoetsen per centimeterstap: 0,25 cm wordt 2,5 mm, 0,1 inch of 5 pt. */
+const STAP_PER_CM: Record<Eenheid, number> = { cm: 1, mm: 10, inch: 0.4, pt: 20 };
+
+/** De gekozen maateenheid (instellingen). */
+export const lengteEenheid = (): Eenheid => leesInstellingen().eenheid;
+
+export const cmNaarLengte = (cm: number, eenheid: Eenheid = lengteEenheid()) =>
+  rond(cm * PER_CM[eenheid], LENGTE_DECIMALEN[eenheid]);
+/** Centimeters op vier decimalen, zodat 12 pt of 0,5 inch exact in twips uitkomt. */
+export const lengteNaarCm = (waarde: number, eenheid: Eenheid = lengteEenheid()) =>
+  rond(waarde / PER_CM[eenheid], 4);
+export const lengteStap = (stapCm: number, eenheid: Eenheid = lengteEenheid()) =>
+  rond(stapCm * STAP_PER_CM[eenheid], 2);
+/** Een lengte in centimeters als tekst met eenheid, bijvoorbeeld "12,5 mm". */
+export const lengteTekst = (cm: number, eenheid: Eenheid = lengteEenheid()) =>
+  `${getalTekst(cmNaarLengte(cm, eenheid), LENGTE_DECIMALEN[eenheid])} ${eenheid}`;
+
+/**
+ * Leest een getypte lengte naar centimeters. Zonder eenheid geldt de gekozen
+ * eenheid; een getypte eenheid ("2 cm", "0,5 inch", "12 pt") gaat voor.
+ */
+export function leesLengte(tekst: string, eenheid: Eenheid = lengteEenheid()): number | null {
+  const m = /(cm|mm|pt|inch|in|")\s*$/i.exec(tekst.trim());
+  const getypt = m ? (/^(inch|in|")$/i.test(m[1]) ? "inch" : (m[1].toLowerCase() as Eenheid)) : eenheid;
+  const n = leesGetal(tekst);
+  return n === null ? null : lengteNaarCm(n, getypt);
 }
 
 // --- Regelafstand ---------------------------------------------------------
