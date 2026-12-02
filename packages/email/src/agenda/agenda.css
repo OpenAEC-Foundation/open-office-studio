@@ -113,6 +113,46 @@
 }
 
 /* Meerdere agenda's met vinkje en kleur (#99). */
+/* Taken (#96, #97): het vinkje in het raster en de lijst in het zijpaneel. */
+.agenda-taakvinkje {
+  display: inline-block;
+  flex: none;
+  align-self: center;
+  width: 11px;
+  height: 11px;
+  margin-inline-end: 5px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  vertical-align: -1px;
+  cursor: pointer;
+}
+.agenda-taakvinkje[aria-checked="true"] {
+  background: currentColor;
+}
+.agenda-item.is-klaar {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.agenda-taakknop {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  align-items: baseline;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.agenda-taakknop small {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--em-tekst-3);
+  font-size: 11px;
+}
 .agenda-kalenders {
   margin: 0;
   padding: 0;

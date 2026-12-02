@@ -58,6 +58,10 @@ export interface Afspraak {
   kalender?: string;
   /** Uit een agenda op abonnement (#102): te bekijken, niet te wijzigen. Gaat niet mee in een .ics-bestand. */
   alleenLezen?: boolean;
+  /** Een taak in plaats van een afspraak (#96, #97): `begin` is de einddatum en is leeg zonder datum. */
+  taak?: boolean;
+  /** Wanneer de taak is afgerond (ISO 8601, UTC); ontbreekt zolang ze open staat. */
+  afgerond?: string;
 }
 
 export interface Voorkomen {
@@ -162,6 +166,8 @@ export function nieuwId() {
 
 /** Duur in milliseconden; minimaal een kwartier zodat een afspraak zichtbaar blijft. */
 function duur(afspraak: Afspraak) {
+  // Een taak met een tijd is een moment: ze blijft op de dag van haar einddatum.
+  if (afspraak.taak && !afspraak.heleDag) return 60_000;
   const ms = leesTijd(afspraak.eind).getTime() - leesTijd(afspraak.begin).getTime();
   if (Number.isFinite(ms) && ms > 0) return ms;
   return afspraak.heleDag ? 86_400_000 : 900_000;
@@ -286,6 +292,36 @@ export function isoWeek(d: Date) {
   t.setUTCDate(t.getUTCDate() - dag + 3);
   const eersteDonderdag = new Date(Date.UTC(t.getUTCFullYear(), 0, 4));
   return 1 + Math.round(((t.getTime() - eersteDonderdag.getTime()) / 86_400_000 - 3 + ((eersteDonderdag.getUTCDay() + 6) % 7)) / 7);
+}
+
+/** De open taken op einddatum; taken zonder datum komen achteraan. */
+export function openTaken(afspraken: Afspraak[]): Afspraak[] {
+  return afspraken
+    .filter((a) => a.taak && !a.afgerond)
+    .sort((a, b) => Number(!a.begin) - Number(!b.begin) || (a.begin < b.begin ? -1 : a.begin > b.begin ? 1 : 0));
+}
+
+/** Vinkt een taak af of zet haar weer open. */
+export function zetAfgerond(taak: Afspraak, klaar: boolean, nu = new Date()): Afspraak {
+  const { afgerond: _afgerond, ...rest } = taak;
+  return { ...rest, ...(klaar ? { afgerond: nu.toISOString() } : {}), gewijzigd: nu.toISOString() };
+}
+
+/** Zet de velden van het taakvenster op een taak: zonder datum geen einddatum, zonder tijd de hele dag. */
+export function taakMet(taak: Afspraak, velden: { titel: string; datum: string; tijd: string; notitie: string; klaar: boolean }, nu = new Date()): Afspraak {
+  const { notitie: _notitie, afgerond, ...rest } = taak;
+  const heleDag = !velden.datum || !velden.tijd;
+  const begin = !velden.datum ? "" : heleDag ? velden.datum : `${velden.datum}T${velden.tijd.slice(0, 5)}`;
+  return {
+    ...rest,
+    taak: true,
+    titel: velden.titel.trim(),
+    heleDag,
+    begin,
+    eind: velden.datum && heleDag ? datumTekst(plusDagen(leesTijd(velden.datum), 1)) : begin,
+    ...(velden.notitie.trim() ? { notitie: velden.notitie.trim() } : {}),
+    ...(velden.klaar ? { afgerond: afgerond ?? nu.toISOString() } : {}),
+  };
 }
 
 /** De eerste regels van een tekst voor de snelle kaart (#97); lege regels tellen niet mee. */

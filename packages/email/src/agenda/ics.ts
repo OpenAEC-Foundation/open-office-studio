@@ -5,6 +5,8 @@
  * TZID worden omgerekend (IANA-namen en de gangbare Windows-namen); UTC-tijden
  * ook. Onbekende eigenschappen en blokken binnen de VEVENT (zoals VALARM)
  * blijven als ruwe regels bewaard en gaan bij het schrijven ongewijzigd mee.
+ * Een VTODO wordt een taak (#96, #97): DUE is de einddatum, STATUS en
+ * COMPLETED zeggen of ze is afgerond.
  */
 import { beginVanDag, begintijdTekst, datumTekst, leesTijd, nieuwId, plusDagen, tijdTekst, type Afspraak, type Deelname, type Frequentie, type Herhaling } from "./model";
 
@@ -208,6 +210,7 @@ export function leesIcs(tekst: string): IcsUitkomst {
   const zoneVan = new Map<Afspraak, string>();
   let zoneblok: string[] | null = null;
   let blok: string[] | null = null;
+  let soort = "";
   let diepte = 0;
   for (const ruw of regels) {
     const r = leesRegel(ruw);
@@ -221,15 +224,16 @@ export function leesIcs(tekst: string): IcsUitkomst {
     if (!blok) {
       if (r.naam === "METHOD") uit.methode = r.waarde.trim().toUpperCase();
       if (r.naam === "BEGIN" && r.waarde.toUpperCase() === "VTIMEZONE") zoneblok = [ruw];
-      if (r.naam === "BEGIN" && r.waarde.toUpperCase() === "VEVENT") {
+      if (r.naam === "BEGIN" && ["VEVENT", "VTODO"].includes(r.waarde.toUpperCase())) {
         blok = [];
+        soort = r.waarde.toUpperCase();
         diepte = 0;
       }
       continue;
     }
     if (r.naam === "BEGIN") diepte++;
-    if (r.naam === "END" && r.waarde.toUpperCase() === "VEVENT" && diepte === 0) {
-      const a = leesVevent(blok, uit);
+    if (r.naam === "END" && r.waarde.toUpperCase() === soort && diepte === 0) {
+      const a: ReturnType<typeof leesVevent> = soort === "VTODO" ? { afspraak: leesVtodo(blok) } : leesVevent(blok, uit);
       if (a) {
         if (a.vervangt) {
           const lijst = uitzonderingen.get(a.afspraak.id) ?? [];
@@ -276,6 +280,48 @@ function adres(waarde: string) {
 }
 
 const DEELNAMES = new Set(["ACCEPTED", "TENTATIVE", "DECLINED"]);
+
+const BEKEND_TAAK = new Set(["UID", "SUMMARY", "DESCRIPTION", "DUE", "STATUS", "COMPLETED", "PERCENT-COMPLETE", "DTSTAMP", "LAST-MODIFIED"]);
+
+/** Een VTODO als taak; zonder DUE heeft ze geen einddatum. */
+function leesVtodo(blok: string[]): Afspraak {
+  const velden = new Map<string, Regel>();
+  const extra: string[] = [];
+  let diepte = 0;
+  for (const ruw of blok) {
+    const r = leesRegel(ruw);
+    if (!r) continue;
+    if (r.naam === "BEGIN") diepte++;
+    if (diepte > 0 || !BEKEND_TAAK.has(r.naam)) extra.push(ruw);
+    else if (!velden.has(r.naam)) velden.set(r.naam, r);
+    if (r.naam === "END") diepte = Math.max(0, diepte - 1);
+  }
+  const tijd = (naam: string) => {
+    const r = velden.get(naam);
+    return r ? leesIcsTijd(r.waarde, r.params) : null;
+  };
+  const due = tijd("DUE");
+  const heleDag = due?.heleDag ?? true;
+  const taak: Afspraak = {
+    id: velden.get("UID")?.waarde.trim() || nieuwId(),
+    titel: ontsnap(velden.get("SUMMARY")?.waarde ?? "").trim(),
+    heleDag,
+    begin: due ? begintijdTekst(due.datum, heleDag) : "",
+    eind: due ? begintijdTekst(heleDag ? plusDagen(due.datum, 1) : due.datum, heleDag) : "",
+    gewijzigd: new Date().toISOString(),
+    taak: true,
+  };
+  const notitie = velden.get("DESCRIPTION")?.waarde;
+  if (notitie) taak.notitie = ontsnap(notitie).trim();
+  const g = tijd("LAST-MODIFIED") ?? tijd("DTSTAMP");
+  if (g && !g.heleDag) taak.gewijzigd = g.datum.toISOString();
+  const status = velden.get("STATUS")?.waarde.trim().toUpperCase();
+  const klaar = tijd("COMPLETED");
+  // STATUS beslist; zonder STATUS telt een COMPLETED-tijd als afgerond.
+  if (status ? status === "COMPLETED" : klaar) taak.afgerond = klaar && !klaar.heleDag ? klaar.datum.toISOString() : taak.gewijzigd;
+  if (extra.length) taak.extra = extra;
+  return taak;
+}
 
 function leesVevent(blok: string[], uit: IcsUitkomst): { afspraak: Afspraak; vervangt?: string; tzid?: string } | null {
   const velden = new Map<string, Regel[]>();
@@ -505,6 +551,19 @@ export function schrijfIcs(afspraken: Afspraak[], opties: SchrijfOpties = {}): s
     heleDag ? `${naam};VALUE=DATE:${icsDatum(d)}` : zone === "UTC" ? `${naam}:${icsUtc(d)}` : zone ? `${naam};TZID=${zone}:${icsInZone(d, zone)}` : `${naam}:${icsLokaal(d)}`;
   for (const a of afspraken) {
     const [uid, vervangt] = a.id.split("#");
+    if (a.taak) {
+      regels.push("BEGIN:VTODO", `UID:${uid}`, `DTSTAMP:${icsUtc(nu)}`);
+      if (a.begin) regels.push(inZone("DUE", leesTijd(a.begin), a.heleDag));
+      regels.push(`SUMMARY:${escape(a.titel)}`);
+      if (a.notitie) regels.push(`DESCRIPTION:${escape(a.notitie)}`);
+      regels.push(`STATUS:${a.afgerond ? "COMPLETED" : "NEEDS-ACTION"}`);
+      for (const [naam, tekst] of [["COMPLETED", a.afgerond], ["LAST-MODIFIED", a.gewijzigd]] as const) {
+        const d = new Date(tekst ?? NaN);
+        if (!Number.isNaN(d.getTime())) regels.push(`${naam}:${icsUtc(d)}`);
+      }
+      regels.push(...(a.extra ?? []), "END:VTODO");
+      continue;
+    }
     const tzid = eigenTzid(a);
     const tijd = (naam: string, d: Date, heleDag: boolean) => (tzid && !heleDag ? `${naam};TZID=${tzid}:${icsInZone(d, ianaZone(tzid) ?? "")}` : inZone(naam, d, heleDag));
     regels.push("BEGIN:VEVENT", `UID:${uid}`, `DTSTAMP:${icsUtc(nu)}`);

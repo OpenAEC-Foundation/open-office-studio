@@ -19,7 +19,7 @@ import {
   CalendarCheck,
   Columns3,
   Columns4,
-  Grid3x3, Video } from "lucide-react";
+  Grid3x3, ListTodo, Video } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { openExtern } from "../backend";
 import { vindVergaderlink } from "./vergaderlink";
@@ -41,6 +41,7 @@ import {
   kapReeksAf,
   leesTijd,
   nieuwId,
+  openTaken,
   plaatsNaastElkaar,
   plusDagen,
   kaartPlek,
@@ -48,6 +49,7 @@ import {
   uurOpRaster,
   voorkomens,
   zelfdeDag,
+  zetAfgerond,
   type Afspraak,
   type Voorkomen,
 } from "./model";
@@ -70,13 +72,14 @@ import {
 import { bewaarAbonnementen, leesAbonnementen, leesTussenopslag, naamUitAdres, ververs, VERVERS_ELKE, wisTussenopslag, type Abonnement } from "./abonnement";
 import { KalenderDialoog } from "./KalenderDialoog";
 import { AfspraakDialoog, Weblinks, type Bereik } from "./AfspraakDialoog";
+import { TaakDialoog } from "./TaakDialoog";
 import { afzegBijlage, isOrganisator } from "./uitnodiging";
 import "./agenda.css";
 
 /** Extra klassen voor een afspraak die vrij laat of privé is. */
 function kenmerk(v: Voorkomen, kleur: string | undefined) {
   const e = leesEigenschappen(v.afspraak);
-  return `${e.vrij ? "is-vrij" : ""} ${e.prive ? "is-prive" : ""} ${kleur ? "heeft-kleur" : ""}`;
+  return `${e.vrij ? "is-vrij" : ""} ${e.prive ? "is-prive" : ""} ${kleur ? "heeft-kleur" : ""} ${v.afspraak.taak ? "is-taak" : ""} ${v.afspraak.afgerond ? "is-klaar" : ""}`;
 }
 
 /** De kleur van een afspraak als stijlvariabele; leeg zonder kleur. */
@@ -346,6 +349,24 @@ export default function Agenda(props: AgendaProps) {
       },
     });
   }
+  /** Een nieuwe taak (#96), met de getoonde dag als einddatum; die kan in het venster leeg. */
+  function nieuweTaak() {
+    setBewerking({
+      nieuw: true,
+      afspraak: {
+        id: nieuwId(),
+        titel: "",
+        heleDag: true,
+        begin: datumTekst(datum),
+        eind: datumTekst(plusDagen(datum, 1)),
+        gewijzigd: new Date().toISOString(),
+        taak: true,
+        ...(kalenders.length > 1 ? { kalender: (kalenders.find((k) => !k.verborgen) ?? kalenders[0]).id } : {}),
+      },
+    });
+  }
+  const vinkAf = (taak: Afspraak, klaar: boolean) => wijzig((l) => l.map((a) => (a.id === taak.id ? zetAfgerond(a, klaar) : a)));
+  const taken = useMemo(() => openTaken(zichtbaar), [zichtbaar]);
   const nieuwRef = useRef(nieuw);
   nieuwRef.current = nieuw;
   useEffect(() => {
@@ -720,6 +741,7 @@ export default function Agenda(props: AgendaProps) {
         <>
           <Groep naam={t("ribbon.groups.new")}>
             <Actie icoon={CalendarPlus} naam={t("agenda.new")} groot title={t("ribbon.withShortcut", { action: t("agenda.new"), shortcut: "Ctrl+N" })} onClick={() => nieuw()} />
+            <Actie icoon={ListTodo} naam={t("agenda.task.new")} groot onClick={nieuweTaak} />
           </Groep>
           <Groep naam={t("agenda.groups.goTo")}>
             <Actie icoon={CalendarCheck} naam={t("agenda.today")} groot title={t("ribbon.withShortcut", { action: t("agenda.today"), shortcut: "T" })} onClick={() => setDatum(beginVanDag(new Date()))} />
@@ -739,7 +761,7 @@ export default function Agenda(props: AgendaProps) {
             <Actie icoon={Undo2} naam={t("agenda.undo")} title={t("ribbon.withShortcut", { action: t("agenda.undo"), shortcut: "Ctrl+Z" })} disabled={!ongedaan.current.length} onClick={maakOngedaan} />
           </Groep>
           <Groep naam={t("agenda.groups.share")}>
-            <Actie icoon={Send} naam={t("agenda.invite")} groot disabled={!wijzigbaar || !props.verstuur} title={t("agenda.inviteTitle")} onClick={() => nodigUit()} />
+            <Actie icoon={Send} naam={t("agenda.invite")} groot disabled={!wijzigbaar || !props.verstuur || !!gekozenKeer?.afspraak.taak} title={t("agenda.inviteTitle")} onClick={() => nodigUit()} />
             <Actie icoon={Video} naam={t("agenda.meeting.join")} disabled={!vergaderlink} title={vergaderlink ? t("agenda.meeting.joinVia", { service: vergaderlink.dienst }) : t("agenda.meeting.none")} onClick={() => vergaderlink && void openExtern(vergaderlink.url)} />
             <Actie icoon={Upload} naam={t("agenda.import.action")} title={t("agenda.import.title")} onClick={() => bestandInvoer.current?.click()} />
             <Actie icoon={Download} naam={t("agenda.export.action")} title={t("agenda.export.title")} onClick={() => void exporteer()} />
@@ -783,6 +805,21 @@ export default function Agenda(props: AgendaProps) {
           <aside className="email-zijkolom" aria-label={t("agenda.sidePane")}>
             <div className="agenda-zijinhoud">
               <MiniMaand datum={datum} kies={(d) => setDatum(d)} periode={{ van, tot }} afspraken={zichtbaar} />
+              <div className="agenda-bronnen">
+                <h3>{t("agenda.task.list")}</h3>
+                {!taken.length && <small className="email-hint">{t("agenda.task.none")}</small>}
+                <ul className="agenda-kalenders">
+                  {taken.map((a) => (
+                    <li key={a.id} className="agenda-bron">
+                      <input type="checkbox" checked={false} aria-label={`${t("agenda.task.done")}: ${a.titel || t("agenda.noTitle")}`} onChange={() => vinkAf(a, true)} />
+                      <button type="button" className="agenda-taakknop" onClick={() => setBewerking({ afspraak: a, nieuw: false })}>
+                        <span className="agenda-bronnaam">{a.titel || t("agenda.noTitle")}</span>
+                        {a.begin && <small>{formatDatum(leesTijd(a.begin), { dateStyle: "medium" })}</small>}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
               <div className="agenda-bronnen">
                 <h3>{t("agenda.calendars")}</h3>
                 <ul className="agenda-kalenders">
@@ -871,6 +908,7 @@ export default function Agenda(props: AgendaProps) {
               kies={(v) => setGekozen(v ? { id: v.afspraak.id, sleutel: v.sleutel } : null)}
               open={open}
               toon={toon}
+              vinkAf={vinkAf}
               verplaats={verplaats}
               naarDag={(d) => {
                 setDatum(d);
@@ -886,6 +924,7 @@ export default function Agenda(props: AgendaProps) {
               kies={(v) => setGekozen(v ? { id: v.afspraak.id, sleutel: v.sleutel } : null)}
               open={open}
               toon={toon}
+              vinkAf={vinkAf}
               nieuw={nieuw}
               verplaats={verplaats}
               naarDag={(d) => {
@@ -909,7 +948,16 @@ export default function Agenda(props: AgendaProps) {
           verwijder={() => void verwijder(kaartKeer)}
         />
       )}
-      {bewerking && (
+      {bewerking?.afspraak.taak && (
+        <TaakDialoog
+          taak={bewerking.afspraak}
+          nieuw={bewerking.nieuw}
+          sluit={() => setBewerking(null)}
+          bewaar={(taak) => bewaar(taak, "reeks")}
+          verwijder={bewerking.nieuw ? undefined : () => void verwijder({ afspraak: bewerking.afspraak, begin: leesTijd(bewerking.afspraak.begin), eind: leesTijd(bewerking.afspraak.eind), sleutel: bewerking.afspraak.begin })}
+        />
+      )}
+      {bewerking && !bewerking.afspraak.taak && (
         <AfspraakDialoog
           afspraak={bewerking.afspraak}
           nieuw={bewerking.nieuw}
@@ -1078,7 +1126,29 @@ interface RasterProps {
   open: (v: Voorkomen) => void;
   /** Toont de snelle kaart bij een enkele klik, op de plek van de aanwijzer. */
   toon: (v: Voorkomen, x: number, y: number) => void;
+  /** Vinkt een taak af of zet haar weer open. */
+  vinkAf: (taak: Afspraak, klaar: boolean) => void;
   naarDag: (d: Date) => void;
+}
+
+/** Het vinkje van een taak in het raster; een klik rondt af zonder de taak te openen. */
+function Taakvinkje({ v, vinkAf }: { v: Voorkomen; vinkAf: RasterProps["vinkAf"] }) {
+  const { t } = useTranslation("email");
+  if (!v.afspraak.taak) return null;
+  return (
+    <span
+      role="checkbox"
+      aria-checked={!!v.afspraak.afgerond}
+      aria-label={t("agenda.task.done")}
+      className="agenda-taakvinkje"
+      onPointerDown={(e) => e.stopPropagation()}
+      onDoubleClick={(e) => e.stopPropagation()}
+      onClick={(e) => {
+        e.stopPropagation();
+        vinkAf(v.afspraak, !v.afspraak.afgerond);
+      }}
+    />
+  );
 }
 
 /** Klik op een knop: de plek van de aanwijzer, of bij het toetsenbord de onderkant van de knop. */
@@ -1089,14 +1159,16 @@ function klikPlek(e: React.MouseEvent): [number, number] {
 }
 
 const isGekozen = (v: Voorkomen, g: RasterProps["gekozen"]) => !!g && g.id === v.afspraak.id && g.sleutel === v.sleutel;
-const isBalk = (v: Voorkomen) => v.afspraak.heleDag || v.eind.getTime() - v.begin.getTime() >= 86_400_000;
+// Een taak staat altijd in de baan voor hele dagen, ook met een tijd.
+const isBalk = (v: Voorkomen) => !!v.afspraak.taak || v.afspraak.heleDag || v.eind.getTime() - v.begin.getTime() >= 86_400_000;
 
 function tijdBereik(v: Voorkomen, t: (k: string) => string) {
   if (v.afspraak.heleDag) return t("agenda.allDay");
+  if (v.afspraak.taak) return formatTijd(v.begin);
   return `${formatTijd(v.begin)}–${formatTijd(v.eind)}`;
 }
 
-function TijdRaster({ dagen, keren, gekozen, kies, open, toon, naarDag, nieuw, verplaats }: RasterProps & { nieuw: (b: Bereik) => void; verplaats: (v: Voorkomen, begin: Date, eind: Date, heleDag?: boolean) => void }) {
+function TijdRaster({ dagen, keren, gekozen, kies, open, toon, vinkAf, naarDag, nieuw, verplaats }: RasterProps & { nieuw: (b: Bereik) => void; verplaats: (v: Voorkomen, begin: Date, eind: Date, heleDag?: boolean) => void }) {
   const { t } = useTranslation("email");
   const kleur = useKleur();
   const romp = useRef<HTMLDivElement>(null);
@@ -1295,6 +1367,7 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, toon, naarDag, nieuw, v
               onDoubleClick={() => open(v)}
               title={`${v.afspraak.titel || t("agenda.noTitle")} · ${tijdBereik(v, t)}`}
             >
+              <Taakvinkje v={v} vinkAf={vinkAf} />
               {v.afspraak.titel || t("agenda.noTitle")}
             </button>
           ))}
@@ -1393,6 +1466,7 @@ function MaandRaster({
   kies,
   open,
   toon,
+  vinkAf,
   naarDag,
   nieuw,
   verplaats,
@@ -1491,6 +1565,7 @@ function MaandRaster({
                       }}
                       title={`${v.afspraak.titel || t("agenda.noTitle")} · ${tijdBereik(v, t)}`}
                     >
+                      <Taakvinkje v={v} vinkAf={vinkAf} />
                       {!isBalk(v) && <small>{formatTijd(v.begin)}</small>}
                       <span>{v.afspraak.titel || t("agenda.noTitle")}</span>
                     </button>
