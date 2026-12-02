@@ -208,7 +208,8 @@
     "tabs": {
       "start": "Start",
       "view": "Beeld",
-      "tools": "Extra"
+      "tools": "Extra",
+      "folder": "Map"
     },
     "groups": {
       "new": "Nieuw",
@@ -220,7 +221,8 @@
       "sort": "Sorteren",
       "message": "Bericht",
       "accounts": "Accounts",
-      "folders": "Mappen"
+      "folders": "Mappen",
+      "move": "Verplaatsen"
     },
     "withShortcut": "{{action}} · {{shortcut}}",
     "fetch": "Ophalen",
@@ -243,7 +245,14 @@
     "ascending": "Oplopend",
     "descending": "Aflopend",
     "viewSource": "Bron bekijken",
-    "accountSettings": "Accountinstellingen"
+    "accountSettings": "Accountinstellingen",
+    "junk": "Ongewenst",
+    "junkTitle": "Naar Ongewenste e-mail · {{shortcut}}",
+    "markAllRead": "Alles gelezen",
+    "markAllReadTitle": "Alle geladen berichten in deze map als gelezen markeren",
+    "newSubfolder": "Nieuwe submap",
+    "expandAll": "Alles uitklappen",
+    "collapseAll": "Alles inklappen"
   },
   "studio": {
     "errors": {
@@ -320,7 +329,8 @@
     "source": {
       "title": "Berichtbron",
       "saveAs": "Opslaan als {{extension}}"
-    }
+    },
+    "noJunkFolder": "Dit account heeft geen map voor ongewenste e-mail."
   },
   "address": {
     "invalid": "Ongeldig adres: {{address}}",
@@ -342,7 +352,9 @@
     "loading": "Mappen laden…",
     "unread_one": "{{count}} ongelezen",
     "unread_other": "{{count}} ongelezen",
-    "inbox": "Postvak IN"
+    "inbox": "Postvak IN",
+    "expand": "{{folder}} uitklappen",
+    "collapse": "{{folder}} inklappen"
   },
   "reader": {
     "loadingMessage": "Bericht laden…",
@@ -1002,6 +1014,105 @@
         "revoked": "het certificaat is ingetrokken",
         "unknownIssuer": "het certificaat is niet uitgegeven door een vertrouwde certificaatautoriteit (mogelijk zelfondertekend)",
         "wrongName": "het certificaat hoort niet bij de naam {{host}}; gebruik de servernaam die op het certificaat staat"
+      }
+    }
+  },
+  "nav": {
+    "label": "Navigatie",
+    "mail": "E-mail",
+    "calendar": "Agenda"
+  },
+  "agenda": {
+    "new": "Nieuwe afspraak",
+    "today": "Vandaag",
+    "previous": "Vorige",
+    "next": "Volgende",
+    "groups": {
+      "goTo": "Ga naar",
+      "arrange": "Indeling",
+      "item": "Afspraak",
+      "share": "Delen"
+    },
+    "views": {
+      "day": "Dag",
+      "workWeek": "Werkweek",
+      "week": "Week",
+      "month": "Maand"
+    },
+    "open": "Openen",
+    "duplicate": "Dupliceren",
+    "undo": "Ongedaan maken",
+    "invite": "Uitnodigen",
+    "inviteTitle": "Afspraak als uitnodiging (.ics) per e-mail versturen",
+    "import": {
+      "action": "Importeren",
+      "title": "Een .ics-bestand in de agenda importeren",
+      "failed": "{{name}} kon niet als agenda worden gelezen.",
+      "done": "Agenda bijgewerkt: {{added}} nieuw, {{updated}} bijgewerkt, {{removed}} verwijderd, {{skipped}} overgeslagen."
+    },
+    "export": {
+      "action": "Exporteren",
+      "title": "De hele agenda opslaan als .ics",
+      "empty": "De agenda is leeg; er is niets om te exporteren.",
+      "fileName": "agenda"
+    },
+    "sidePane": "Zijpaneel",
+    "calendars": "Agenda's",
+    "localCalendar": "Op deze computer",
+    "weekNumber": "Week {{week}}",
+    "empty": "Geen afspraken in deze periode. Dubbelklik of sleep in het raster om er een te maken.",
+    "allDay": "Hele dag",
+    "noTitle": "(Geen titel)",
+    "more": "+{{count}} meer",
+    "saveFailed": "De agenda kon niet worden bewaard: de opslag is vol of geblokkeerd.",
+    "delete": {
+      "title": "Afspraak verwijderen",
+      "text": "‘{{title}}’ verwijderen?",
+      "seriesText": "‘{{title}}’ is een terugkerende afspraak. Wat wil je verwijderen?",
+      "series": "Hele reeks",
+      "occurrence": "Alleen deze keer",
+      "confirm": "Verwijderen"
+    },
+    "addToCalendar": "Aan agenda toevoegen",
+    "addToCalendarTitle": "Deze uitnodiging in je agenda zetten",
+    "dialog": {
+      "newTitle": "Nieuwe afspraak",
+      "editTitle": "Afspraak",
+      "scope": "Wijzigen",
+      "scopeSeries": "De hele reeks",
+      "scopeOccurrence": "Alleen deze keer ({{date}})",
+      "title": "Titel",
+      "titleRequired": "Geef de afspraak een titel.",
+      "location": "Locatie",
+      "start": "Begin",
+      "end": "Einde",
+      "endBeforeStart": "Het einde ligt voor het begin.",
+      "timeZone": "Tijden zijn omgerekend uit de tijdzone {{zone}}.",
+      "attendees": "Deelnemers (e-mailadressen)",
+      "organizer": "Organisator: {{email}}",
+      "description": "Beschrijving"
+    },
+    "repeat": {
+      "label": "Herhalen",
+      "none": "Niet herhalen",
+      "daily": "Elke dag",
+      "weekdays": "Elke werkdag (ma–vr)",
+      "weekly": "Elke week op {{day}}",
+      "biweekly": "Om de week op {{day}}",
+      "monthly": "Elke maand op dag {{date}}",
+      "monthlyNth": "Elke maand op de {{nth}} {{day}}",
+      "yearly": "Elk jaar",
+      "custom": "Eigen regel",
+      "until": "Herhalen tot",
+      "untilHint": "Leeg laten voor geen einddatum",
+      "fromFile": "Deze reeks volgt een regel uit het bestand. De agenda toont alleen de eerste keer en schrijft de regel ongewijzigd terug.",
+      "nth": {
+        "1": "eerste",
+        "2": "tweede",
+        "3": "derde",
+        "4": "vierde",
+        "5": "vijfde",
+        "last": "laatste"
       }
     }
   }

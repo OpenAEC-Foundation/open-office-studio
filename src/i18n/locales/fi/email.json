@@ -208,7 +208,8 @@
     "tabs": {
       "start": "Aloitus",
       "view": "Näytä",
-      "tools": "Työkalut"
+      "tools": "Työkalut",
+      "folder": "Kansio"
     },
     "groups": {
       "new": "Uusi",
@@ -220,7 +221,8 @@
       "sort": "Lajittele",
       "message": "Viesti",
       "accounts": "Tilit",
-      "folders": "Kansiot"
+      "folders": "Kansiot",
+      "move": "Siirrä"
     },
     "withShortcut": "{{action}} · {{shortcut}}",
     "fetch": "Nouda viestit",
@@ -243,7 +245,14 @@
     "ascending": "Nouseva",
     "descending": "Laskeva",
     "viewSource": "Näytä lähdekoodi",
-    "accountSettings": "Tilin asetukset"
+    "accountSettings": "Tilin asetukset",
+    "junk": "Roskaposti",
+    "junkTitle": "Siirrä roskapostiin · {{shortcut}}",
+    "markAllRead": "Merkitse kaikki luetuiksi",
+    "markAllReadTitle": "Merkitse kaikki tämän kansion ladatut viestit luetuiksi",
+    "newSubfolder": "Uusi alikansio",
+    "expandAll": "Laajenna kaikki",
+    "collapseAll": "Kutista kaikki"
   },
   "studio": {
     "errors": {
@@ -320,7 +329,8 @@
     "source": {
       "title": "Viestin lähdekoodi",
       "saveAs": "Tallenna muodossa {{extension}}"
-    }
+    },
+    "noJunkFolder": "Tällä tilillä ei ole roskapostikansiota."
   },
   "address": {
     "invalid": "Virheellinen osoite: {{address}}",
@@ -342,7 +352,9 @@
     "loading": "Ladataan kansioita…",
     "unread_one": "{{count}} lukematon",
     "unread_other": "{{count}} lukematonta",
-    "inbox": "Saapuneet"
+    "inbox": "Saapuneet",
+    "expand": "Laajenna {{folder}}",
+    "collapse": "Kutista {{folder}}"
   },
   "reader": {
     "loadingMessage": "Ladataan viestiä…",
@@ -1002,6 +1014,105 @@
         "revoked": "varmenne on peruutettu",
         "unknownIssuer": "varmennetta ei ole myöntänyt luotettu varmentaja (mahdollisesti itse allekirjoitettu)",
         "wrongName": "varmenne ei kuulu nimelle {{host}}; käytä varmenteessa näkyvää palvelimen nimeä"
+      }
+    }
+  },
+  "nav": {
+    "label": "Siirtyminen",
+    "mail": "Sähköposti",
+    "calendar": "Kalenteri"
+  },
+  "agenda": {
+    "new": "Uusi tapahtuma",
+    "today": "Tänään",
+    "previous": "Edellinen",
+    "next": "Seuraava",
+    "groups": {
+      "goTo": "Siirry",
+      "arrange": "Järjestä",
+      "item": "Tapahtuma",
+      "share": "Jaa"
+    },
+    "views": {
+      "day": "Päivä",
+      "workWeek": "Työviikko",
+      "week": "Viikko",
+      "month": "Kuukausi"
+    },
+    "open": "Avaa",
+    "duplicate": "Monista",
+    "undo": "Kumoa",
+    "invite": "Kutsu",
+    "inviteTitle": "Lähetä tapahtuma kutsuna (.ics) sähköpostilla",
+    "import": {
+      "action": "Tuo",
+      "title": "Tuo .ics-tiedosto kalenteriin",
+      "failed": "Tiedostoa {{name}} ei voitu lukea kalenterina.",
+      "done": "Kalenteri päivitetty: {{added}} uutta, {{updated}} päivitetty, {{removed}} poistettu, {{skipped}} ohitettu."
+    },
+    "export": {
+      "action": "Vie",
+      "title": "Tallenna koko kalenteri .ics-tiedostona",
+      "empty": "Kalenteri on tyhjä; vietävää ei ole.",
+      "fileName": "kalenteri"
+    },
+    "sidePane": "Sivupaneeli",
+    "calendars": "Kalenterit",
+    "localCalendar": "Tässä tietokoneessa",
+    "weekNumber": "Viikko {{week}}",
+    "empty": "Ei tapahtumia tällä jaksolla. Luo tapahtuma kaksoisnapsauttamalla tai vetämällä ruudukossa.",
+    "allDay": "Koko päivän",
+    "noTitle": "(Ei otsikkoa)",
+    "more": "+{{count}} lisää",
+    "saveFailed": "Kalenteria ei voitu tallentaa: tallennustila on täynnä tai estetty.",
+    "delete": {
+      "title": "Poista tapahtuma",
+      "text": "Poistetaanko ”{{title}}”?",
+      "seriesText": "”{{title}}” on toistuva tapahtuma. Mitä haluat poistaa?",
+      "series": "Koko sarja",
+      "occurrence": "Vain tämä kerta",
+      "confirm": "Poista"
+    },
+    "addToCalendar": "Lisää kalenteriin",
+    "addToCalendarTitle": "Lisää tämä kutsu kalenteriisi",
+    "dialog": {
+      "newTitle": "Uusi tapahtuma",
+      "editTitle": "Tapahtuma",
+      "scope": "Muuta",
+      "scopeSeries": "Koko sarja",
+      "scopeOccurrence": "Vain tämä kerta ({{date}})",
+      "title": "Otsikko",
+      "titleRequired": "Anna tapahtumalle otsikko.",
+      "location": "Paikka",
+      "start": "Alku",
+      "end": "Loppu",
+      "endBeforeStart": "Loppu on ennen alkua.",
+      "timeZone": "Ajat on muunnettu aikavyöhykkeestä {{zone}}.",
+      "attendees": "Osallistujat (sähköpostiosoitteet)",
+      "organizer": "Järjestäjä: {{email}}",
+      "description": "Kuvaus"
+    },
+    "repeat": {
+      "label": "Toista",
+      "none": "Ei toistu",
+      "daily": "Joka päivä",
+      "weekdays": "Joka arkipäivä (ma–pe)",
+      "weekly": "Joka viikko: {{day}}",
+      "biweekly": "Joka toinen viikko: {{day}}",
+      "monthly": "Joka kuukausi päivänä {{date}}",
+      "monthlyNth": "Joka kuukausi: {{nth}} {{day}}",
+      "yearly": "Joka vuosi",
+      "custom": "Oma sääntö",
+      "until": "Toista asti",
+      "untilHint": "Jätä tyhjäksi, jos päättymispäivää ei ole",
+      "fromFile": "Tämä sarja noudattaa tiedoston sääntöä. Kalenteri näyttää vain ensimmäisen kerran ja kirjoittaa säännön takaisin muuttamattomana.",
+      "nth": {
+        "1": "ensimmäinen",
+        "2": "toinen",
+        "3": "kolmas",
+        "4": "neljäs",
+        "5": "viides",
+        "last": "viimeinen"
       }
     }
   }

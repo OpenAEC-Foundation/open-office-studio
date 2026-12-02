@@ -210,7 +210,8 @@
     "tabs": {
       "start": "Narzędzia główne",
       "view": "Widok",
-      "tools": "Narzędzia"
+      "tools": "Narzędzia",
+      "folder": "Folder"
     },
     "groups": {
       "new": "Nowa",
@@ -222,7 +223,8 @@
       "sort": "Sortuj",
       "message": "Wiadomość",
       "accounts": "Konta",
-      "folders": "Foldery"
+      "folders": "Foldery",
+      "move": "Przenieś"
     },
     "withShortcut": "{{action}} · {{shortcut}}",
     "fetch": "Pobierz wiadomości",
@@ -245,7 +247,14 @@
     "ascending": "Rosnąco",
     "descending": "Malejąco",
     "viewSource": "Pokaż źródło",
-    "accountSettings": "Ustawienia konta"
+    "accountSettings": "Ustawienia konta",
+    "junk": "Wiadomości-śmieci",
+    "junkTitle": "Przenieś do wiadomości-śmieci · {{shortcut}}",
+    "markAllRead": "Oznacz wszystkie jako przeczytane",
+    "markAllReadTitle": "Oznacz wszystkie wczytane wiadomości w tym folderze jako przeczytane",
+    "newSubfolder": "Nowy podfolder",
+    "expandAll": "Rozwiń wszystko",
+    "collapseAll": "Zwiń wszystko"
   },
   "studio": {
     "errors": {
@@ -330,7 +339,8 @@
     "source": {
       "title": "Źródło wiadomości",
       "saveAs": "Zapisz jako {{extension}}"
-    }
+    },
+    "noJunkFolder": "To konto nie ma folderu wiadomości-śmieci."
   },
   "address": {
     "invalid": "Nieprawidłowy adres: {{address}}",
@@ -354,7 +364,9 @@
     "unread_few": "{{count}} nieprzeczytane",
     "unread_many": "{{count}} nieprzeczytanych",
     "unread_other": "{{count}} nieprzeczytanej",
-    "inbox": "Odebrane"
+    "inbox": "Odebrane",
+    "expand": "Rozwiń {{folder}}",
+    "collapse": "Zwiń {{folder}}"
   },
   "reader": {
     "loadingMessage": "Wczytywanie wiadomości…",
@@ -1020,6 +1032,105 @@
         "revoked": "certyfikat został unieważniony",
         "unknownIssuer": "certyfikat nie został wystawiony przez zaufany urząd certyfikacji (prawdopodobnie jest samopodpisany)",
         "wrongName": "certyfikat nie należy do nazwy {{host}}; użyj nazwy serwera podanej w certyfikacie"
+      }
+    }
+  },
+  "nav": {
+    "label": "Nawigacja",
+    "mail": "Poczta",
+    "calendar": "Kalendarz"
+  },
+  "agenda": {
+    "new": "Nowe wydarzenie",
+    "today": "Dzisiaj",
+    "previous": "Wstecz",
+    "next": "Dalej",
+    "groups": {
+      "goTo": "Przejdź do",
+      "arrange": "Rozmieść",
+      "item": "Wydarzenie",
+      "share": "Udostępnij"
+    },
+    "views": {
+      "day": "Dzień",
+      "workWeek": "Tydzień roboczy",
+      "week": "Tydzień",
+      "month": "Miesiąc"
+    },
+    "open": "Otwórz",
+    "duplicate": "Duplikuj",
+    "undo": "Cofnij",
+    "invite": "Zaproś",
+    "inviteTitle": "Wyślij wydarzenie jako zaproszenie (.ics) e-mailem",
+    "import": {
+      "action": "Importuj",
+      "title": "Importuj plik .ics do kalendarza",
+      "failed": "Nie udało się odczytać {{name}} jako kalendarza.",
+      "done": "Kalendarz zaktualizowany: nowe {{added}}, zaktualizowane {{updated}}, usunięte {{removed}}, pominięte {{skipped}}."
+    },
+    "export": {
+      "action": "Eksportuj",
+      "title": "Zapisz cały kalendarz jako .ics",
+      "empty": "Kalendarz jest pusty; nie ma nic do wyeksportowania.",
+      "fileName": "kalendarz"
+    },
+    "sidePane": "Panel boczny",
+    "calendars": "Kalendarze",
+    "localCalendar": "Na tym komputerze",
+    "weekNumber": "Tydzień {{week}}",
+    "empty": "Brak wydarzeń w tym okresie. Kliknij dwukrotnie lub przeciągnij w siatce, aby utworzyć wydarzenie.",
+    "allDay": "Cały dzień",
+    "noTitle": "(Bez tytułu)",
+    "more": "+{{count}} więcej",
+    "saveFailed": "Nie udało się zapisać kalendarza: pamięć jest pełna lub zablokowana.",
+    "delete": {
+      "title": "Usuń wydarzenie",
+      "text": "Usunąć „{{title}}”?",
+      "seriesText": "„{{title}}” to wydarzenie cykliczne. Co chcesz usunąć?",
+      "series": "Całą serię",
+      "occurrence": "Tylko to wystąpienie",
+      "confirm": "Usuń"
+    },
+    "addToCalendar": "Dodaj do kalendarza",
+    "addToCalendarTitle": "Dodaj to zaproszenie do kalendarza",
+    "dialog": {
+      "newTitle": "Nowe wydarzenie",
+      "editTitle": "Wydarzenie",
+      "scope": "Zmień",
+      "scopeSeries": "Całą serię",
+      "scopeOccurrence": "Tylko to wystąpienie ({{date}})",
+      "title": "Tytuł",
+      "titleRequired": "Nadaj wydarzeniu tytuł.",
+      "location": "Miejsce",
+      "start": "Początek",
+      "end": "Koniec",
+      "endBeforeStart": "Koniec jest przed początkiem.",
+      "timeZone": "Godziny przeliczono ze strefy czasowej {{zone}}.",
+      "attendees": "Uczestnicy (adresy e-mail)",
+      "organizer": "Organizator: {{email}}",
+      "description": "Opis"
+    },
+    "repeat": {
+      "label": "Powtarzaj",
+      "none": "Nie powtarza się",
+      "daily": "Codziennie",
+      "weekdays": "W każdy dzień roboczy (pon–pt)",
+      "weekly": "Co tydzień: {{day}}",
+      "biweekly": "Co dwa tygodnie: {{day}}",
+      "monthly": "Co miesiąc dnia {{date}}",
+      "monthlyNth": "Co miesiąc: {{nth}} {{day}}",
+      "yearly": "Co roku",
+      "custom": "Własna reguła",
+      "until": "Powtarzaj do",
+      "untilHint": "Pozostaw puste, aby nie ustalać daty końcowej",
+      "fromFile": "Ta seria korzysta z reguły z pliku. Kalendarz pokazuje tylko pierwsze wystąpienie i zapisuje regułę bez zmian.",
+      "nth": {
+        "1": "pierwszy",
+        "2": "drugi",
+        "3": "trzeci",
+        "4": "czwarty",
+        "5": "piąty",
+        "last": "ostatni"
       }
     }
   }

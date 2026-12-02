@@ -104,6 +104,51 @@
 }
 
 /* Mappen */
+/* Zijkolom (ook in Mail): inhoud boven, Mail/Agenda onderaan. */
+.email-zijkolom {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--em-zijpaneel);
+  border-inline-end: 1px solid var(--em-rand);
+}
+.email-zijkolom > .email-mappen,
+.email-zijkolom > .agenda-zijinhoud {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.email-navigatie {
+  display: flex;
+  gap: 4px;
+  padding: 6px 8px;
+  border-top: 1px solid var(--em-rand);
+}
+.email-navknop {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--em-tekst-2);
+  font-size: 13px;
+  cursor: pointer;
+}
+.email-navknop:hover {
+  background: var(--em-accent-hover);
+}
+.email-navknop.is-actief {
+  background: var(--em-gekozen);
+  color: var(--em-tekst);
+  font-weight: 600;
+}
+
 .email-mappen {
   overflow-y: auto;
   padding: 12px 8px;
@@ -164,6 +209,30 @@
   background: var(--em-gekozen);
   color: var(--em-tekst);
   font-weight: 600;
+}
+.email-mapregel {
+  position: relative;
+}
+.email-mapklap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  margin-inline-start: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--em-tekst-3, var(--em-tekst-2));
+  cursor: pointer;
+}
+.email-mapklap:hover {
+  color: var(--em-tekst);
+  background: var(--em-accent-hover);
 }
 .email-map.heeft-ongelezen span {
   font-weight: 600;
@@ -1248,6 +1317,7 @@
   .email-werkruimte {
     grid-template-columns: minmax(0, 1fr) !important;
   }
+  .email-werkruimte > .email-zijkolom,
   .email-werkruimte > .email-mappen,
   .email-werkruimte > .email-splitter {
     display: none;

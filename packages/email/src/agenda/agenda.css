@@ -1,0 +1,531 @@
+/* Agenda binnen Email Studio: dezelfde kleuren (--em-*) en hetzelfde zijpaneel. */
+.agenda-studio {
+  --ag-item: #fdecd0;
+  --ag-item-rand: #d97706;
+  --ag-item-tekst: #5c3404;
+  --ag-lijn: var(--em-rand);
+  --ag-werkuren: var(--em-paneel);
+  --ag-buiten: var(--em-zijpaneel);
+  --ag-nu: #dc2626;
+}
+.office[data-office-thema="forge"] .agenda-studio {
+  --ag-item: rgba(217, 119, 6, 0.28);
+  --ag-item-tekst: #fde7c2;
+  --ag-werkuren: #3b3b44;
+  --ag-buiten: #2e2e36;
+  --ag-nu: #f87171;
+}
+
+.agenda-werkruimte {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.agenda-werkruimte.zonder-zijpaneel {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.agenda-zijinhoud {
+  padding: 12px 10px;
+}
+.agenda-mini-kop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+.agenda-mini-raster {
+  display: grid;
+  grid-template-columns: 22px repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  font-size: 11.5px;
+  text-align: center;
+}
+.agenda-mini-dagnaam,
+.agenda-mini-week {
+  color: var(--em-tekst-3);
+  font-size: 10.5px;
+  line-height: 24px;
+}
+.agenda-mini-dag {
+  position: relative;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--em-tekst);
+  cursor: pointer;
+}
+.agenda-mini-dag:hover {
+  background: var(--em-accent-hover);
+}
+.agenda-mini-dag.is-buiten {
+  color: var(--em-tekst-3);
+}
+.agenda-mini-dag.in-periode {
+  background: var(--em-accent-zacht);
+}
+.agenda-mini-dag.is-vandaag {
+  background: var(--em-accent);
+  color: #fff;
+  font-weight: 700;
+}
+.agenda-mini-dag.is-bezet::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  inset-inline-start: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.55;
+}
+.agenda-bronnen {
+  margin-top: 18px;
+}
+.agenda-bronnen h3 {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--em-tekst-3);
+}
+.agenda-bron {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: 13px;
+}
+.agenda-bronkleur {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--ag-item-rand);
+}
+
+/* Hoofdgedeelte */
+.agenda-hoofd {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--em-paneel);
+}
+.agenda-titel {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  padding: 12px 18px 10px;
+  font-size: 18px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.agenda-titel small {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--em-tekst-3);
+  text-transform: none;
+}
+.agenda-leeg {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 18px;
+  margin: 0 auto;
+  width: max-content;
+  max-width: 90%;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--em-zijpaneel);
+  color: var(--em-tekst-3);
+  font-size: 12.5px;
+  pointer-events: none;
+}
+
+/* Tijdraster */
+.agenda-tijd {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--ag-lijn);
+}
+.agenda-dagkoppen,
+.agenda-heledag {
+  display: flex;
+  border-bottom: 1px solid var(--ag-lijn);
+  padding-inline-end: 12px; /* ruimte van de schuifbalk in de romp */
+}
+.agenda-goot {
+  flex: none;
+  width: 56px;
+  padding: 4px 6px 0 0;
+  font-size: 10.5px;
+  color: var(--em-tekst-3);
+  text-align: end;
+}
+.agenda-kolommen {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+}
+.agenda-dagkop {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 4px;
+  border: 0;
+  border-inline-start: 1px solid var(--ag-lijn);
+  background: none;
+  color: var(--em-tekst-2);
+  cursor: pointer;
+}
+.agenda-dagkop small {
+  font-size: 12px;
+  text-transform: capitalize;
+}
+.agenda-dagkop strong {
+  font-size: 17px;
+  font-weight: 600;
+}
+.agenda-dagkop:hover {
+  background: var(--em-accent-hover);
+}
+.agenda-dagkop.is-vandaag strong {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--em-accent);
+  color: #fff;
+}
+.agenda-balken {
+  min-height: 24px;
+  padding: 1px 0;
+  gap: 1px 0;
+  align-content: start;
+  background-image: linear-gradient(to right, var(--ag-lijn) 1px, transparent 1px);
+}
+.agenda-item {
+  border: 0;
+  border-inline-start: 3px solid var(--ag-item-rand);
+  border-radius: 5px;
+  background: var(--ag-item);
+  color: var(--ag-item-tekst);
+  font-size: 12px;
+  text-align: start;
+  cursor: pointer;
+  overflow: hidden;
+}
+.agenda-item.is-gekozen {
+  outline: 2px solid var(--em-accent-donker);
+  outline-offset: 0;
+  z-index: 2;
+}
+.agenda-item:focus-visible {
+  outline: 2px solid var(--em-accent-donker);
+  outline-offset: 1px;
+}
+.agenda-balk {
+  margin: 0 2px;
+  padding: 2px 6px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+.agenda-romp {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+.agenda-uren {
+  position: relative;
+  flex: none;
+  width: 56px;
+}
+.agenda-uren span {
+  position: absolute;
+  inset-inline-end: 6px;
+  transform: translateY(-50%);
+  font-size: 10.5px;
+  color: var(--em-tekst-3);
+}
+.agenda-dag {
+  position: relative;
+  border-inline-start: 1px solid var(--ag-lijn);
+  background-color: var(--ag-buiten);
+  background-image:
+    linear-gradient(to bottom, var(--ag-lijn) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--ag-lijn) 45%, transparent) 1px, transparent 1px);
+  background-size:
+    100% var(--uur),
+    100% calc(var(--uur) / 2);
+  touch-action: none;
+  user-select: none;
+}
+.agenda-werkuren {
+  position: absolute;
+  inset-inline: 0;
+  background: var(--ag-werkuren);
+  opacity: 0.75;
+  pointer-events: none;
+}
+.agenda-dag.is-weekend .agenda-werkuren {
+  display: none;
+}
+.agenda-blok {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 3px 6px;
+  line-height: 1.25;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--em-paneel) 80%, transparent);
+}
+.agenda-blok strong {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.agenda-blok small {
+  font-size: 11px;
+  opacity: 0.85;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.agenda-blok.is-kort {
+  flex-direction: row;
+  align-items: center;
+  padding-block: 0;
+}
+.agenda-blok.is-reeks {
+  background-image: repeating-linear-gradient(135deg, transparent 0 8px, color-mix(in srgb, var(--ag-item-rand) 10%, transparent) 8px 10px);
+}
+.agenda-blok:not(.is-reeks) {
+  cursor: grab;
+}
+.agenda-blok.is-gesleept {
+  opacity: 0.45;
+}
+.agenda-rek {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 6px;
+  cursor: ns-resize;
+}
+.agenda-voorbeeld {
+  position: absolute;
+  inset-inline: 2px;
+  z-index: 3;
+  padding: 2px 6px;
+  border: 2px dashed var(--em-accent);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--em-accent) 14%, transparent);
+  color: var(--em-tekst);
+  font-size: 11px;
+  font-weight: 600;
+  pointer-events: none;
+}
+.agenda-nu {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 4;
+  height: 2px;
+  background: var(--ag-nu);
+  pointer-events: none;
+}
+.agenda-nu::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -5px;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ag-nu);
+}
+
+/* Maandraster */
+.agenda-maand {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--ag-lijn);
+}
+.agenda-maand-koppen,
+.agenda-maand-week {
+  display: grid;
+  grid-template-columns: 32px repeat(7, minmax(0, 1fr));
+}
+.agenda-maand-koppen span {
+  padding: 6px 8px;
+  font-size: 12px;
+  color: var(--em-tekst-3);
+  text-transform: capitalize;
+}
+.agenda-maand-raster {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+}
+.agenda-maand-weeknr {
+  padding-top: 7px;
+  font-size: 10.5px;
+  color: var(--em-tekst-3);
+  text-align: center;
+  border-top: 1px solid var(--ag-lijn);
+}
+.agenda-maand-dag {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  min-height: 0;
+  padding: 3px 4px;
+  border-top: 1px solid var(--ag-lijn);
+  border-inline-start: 1px solid var(--ag-lijn);
+  overflow: hidden;
+}
+.agenda-maand-dag.is-buiten {
+  background: var(--ag-buiten);
+}
+.agenda-maand-dag.is-buiten .agenda-maand-nummer {
+  color: var(--em-tekst-3);
+}
+.agenda-maand-nummer {
+  align-self: flex-start;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 11px;
+  background: none;
+  color: var(--em-tekst);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.agenda-maand-nummer:hover {
+  background: var(--em-accent-hover);
+}
+.agenda-maand-dag.is-vandaag .agenda-maand-nummer {
+  background: var(--em-accent);
+  color: #fff;
+}
+.agenda-maand-item {
+  display: flex;
+  gap: 5px;
+  align-items: baseline;
+  min-height: 20px;
+  padding: 1px 5px;
+  white-space: nowrap;
+  border-inline-start-width: 0;
+  background: none;
+  color: var(--em-tekst);
+}
+.agenda-maand-item::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ag-item-rand);
+  align-self: center;
+}
+.agenda-maand-item.is-balk {
+  background: var(--ag-item);
+  color: var(--ag-item-tekst);
+  font-weight: 600;
+}
+.agenda-maand-item.is-balk::before {
+  display: none;
+}
+.agenda-maand-item small {
+  color: var(--em-tekst-3);
+  font-size: 11px;
+}
+.agenda-maand-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.agenda-maand-item:hover {
+  background: var(--em-accent-hover);
+}
+.agenda-meer {
+  align-self: flex-start;
+  padding: 0 5px;
+  border: 0;
+  background: none;
+  color: var(--em-accent-donker);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Afspraakvenster */
+.agenda-formulier fieldset {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--em-rand);
+  border-radius: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+.agenda-formulier legend {
+  padding: 0 4px;
+  font-size: 12px;
+  color: var(--em-tekst-2);
+}
+.agenda-tijdvelden {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.agenda-tijdregel {
+  display: flex !important;
+  gap: 6px;
+}
+.agenda-tijdregel input[type="date"] {
+  flex: 1;
+}
+.agenda-fout {
+  color: var(--em-gevaar);
+  font-size: 12px;
+  font-weight: 500;
+}
+.agenda-verwijderknop {
+  margin-inline-end: auto;
+}
+
+@media (max-width: 760px) {
+  .agenda-werkruimte {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .agenda-werkruimte > .email-zijkolom {
+    display: none;
+  }
+  .agenda-tijdvelden {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

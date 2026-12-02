@@ -17,7 +17,9 @@ import {
   Star,
   Trash2,
   Database,
+  CalendarPlus,
 } from "lucide-react";
+import { isAgendaBijlage } from "../agenda/ics";
 import type { Account, Bericht, BijlageInfo, MailBackend } from "../contract";
 import { formatAdres, formatAdressen, toonAdres } from "../adressen";
 import { formatDatum } from "../citaat";
@@ -41,6 +43,7 @@ export function Leesvenster({
   ster,
   openBijlage,
   bewaarBijlage,
+  naarAgenda,
   link,
   openBytes,
   bewaarBytes,
@@ -58,6 +61,8 @@ export function Leesvenster({
   ster: () => void;
   openBijlage: (bijlage: BijlageInfo) => void;
   bewaarBijlage: (bijlage: BijlageInfo) => void;
+  /** Agenda-uitnodiging (.ics) toevoegen aan de lokale agenda. */
+  naarAgenda?: (bijlage: BijlageInfo) => void;
   link: (href: string, tekst: string) => void;
   /** Voor de voorvertoning: bytes openen in een module of opslaan. */
   openBytes: (naam: string, bytes: Uint8Array) => void;
@@ -309,6 +314,11 @@ export function Leesvenster({
                 {direct && (
                   <button className="email-knop is-primair" onClick={() => openBijlage(b)} title={t("reader.attachments.openCopyTitle", { module: moduleNaam(module!) })}>
                     <ExternalLink size={14} /> {t("reader.attachments.openIn", { module: moduleNaam(module!) })}
+                  </button>
+                )}
+                {naarAgenda && isAgendaBijlage(b) && (
+                  <button className="email-knop is-primair" onClick={() => naarAgenda(b)} title={t("agenda.addToCalendarTitle")}>
+                    <CalendarPlus size={14} /> {t("agenda.addToCalendar")}
                   </button>
                 )}
                 <button className="email-knop" onClick={() => bewaarBijlage(b)} title={t("reader.attachments.saveTitle")}>

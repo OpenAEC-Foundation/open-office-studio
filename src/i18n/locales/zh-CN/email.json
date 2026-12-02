@@ -207,7 +207,8 @@
     "tabs": {
       "start": "开始",
       "view": "视图",
-      "tools": "工具"
+      "tools": "工具",
+      "folder": "文件夹"
     },
     "groups": {
       "new": "新建",
@@ -219,7 +220,8 @@
       "sort": "排序",
       "message": "邮件",
       "accounts": "账户",
-      "folders": "文件夹"
+      "folders": "文件夹",
+      "move": "移动"
     },
     "withShortcut": "{{action}} · {{shortcut}}",
     "fetch": "收取邮件",
@@ -242,7 +244,14 @@
     "ascending": "升序",
     "descending": "降序",
     "viewSource": "查看源代码",
-    "accountSettings": "账户设置"
+    "accountSettings": "账户设置",
+    "junk": "垃圾邮件",
+    "junkTitle": "移至垃圾邮件 · {{shortcut}}",
+    "markAllRead": "全部标为已读",
+    "markAllReadTitle": "将此文件夹中已加载的所有邮件标为已读",
+    "newSubfolder": "新建子文件夹",
+    "expandAll": "全部展开",
+    "collapseAll": "全部折叠"
   },
   "studio": {
     "errors": {
@@ -315,7 +324,8 @@
     "source": {
       "title": "邮件源代码",
       "saveAs": "另存为 {{extension}}"
-    }
+    },
+    "noJunkFolder": "此账户没有垃圾邮件文件夹。"
   },
   "address": {
     "invalid": "无效地址：{{address}}",
@@ -336,7 +346,9 @@
     "label": "文件夹",
     "loading": "正在加载文件夹…",
     "unread_other": "{{count}} 封未读",
-    "inbox": "收件箱"
+    "inbox": "收件箱",
+    "expand": "展开 {{folder}}",
+    "collapse": "折叠 {{folder}}"
   },
   "reader": {
     "loadingMessage": "正在加载邮件…",
@@ -993,6 +1005,105 @@
         "revoked": "证书已被吊销",
         "unknownIssuer": "证书并非由受信任的证书颁发机构颁发（可能是自签名证书）",
         "wrongName": "证书不属于名称 {{host}}；请使用证书上显示的服务器名称"
+      }
+    }
+  },
+  "nav": {
+    "label": "导航",
+    "mail": "邮件",
+    "calendar": "日历"
+  },
+  "agenda": {
+    "new": "新建日程",
+    "today": "今天",
+    "previous": "上一个",
+    "next": "下一个",
+    "groups": {
+      "goTo": "转到",
+      "arrange": "排列",
+      "item": "日程",
+      "share": "共享"
+    },
+    "views": {
+      "day": "日",
+      "workWeek": "工作周",
+      "week": "周",
+      "month": "月"
+    },
+    "open": "打开",
+    "duplicate": "复制",
+    "undo": "撤消",
+    "invite": "邀请",
+    "inviteTitle": "以邀请 (.ics) 的形式通过邮件发送日程",
+    "import": {
+      "action": "导入",
+      "title": "将 .ics 文件导入日历",
+      "failed": "无法将 {{name}} 作为日历读取。",
+      "done": "日历已更新：新增 {{added}}，更新 {{updated}}，删除 {{removed}}，跳过 {{skipped}}。"
+    },
+    "export": {
+      "action": "导出",
+      "title": "将整个日历另存为 .ics",
+      "empty": "日历为空，没有可导出的内容。",
+      "fileName": "calendar"
+    },
+    "sidePane": "侧边窗格",
+    "calendars": "日历",
+    "localCalendar": "在此计算机上",
+    "weekNumber": "第 {{week}} 周",
+    "empty": "此期间没有日程。在网格中双击或拖动即可创建。",
+    "allDay": "全天",
+    "noTitle": "(无标题)",
+    "more": "+{{count}} 项",
+    "saveFailed": "无法保存日历：存储空间已满或被阻止。",
+    "delete": {
+      "title": "删除日程",
+      "text": "删除“{{title}}”？",
+      "seriesText": "“{{title}}”是重复日程。要删除什么？",
+      "series": "整个系列",
+      "occurrence": "仅此一次",
+      "confirm": "删除"
+    },
+    "addToCalendar": "添加到日历",
+    "addToCalendarTitle": "将此邀请加入你的日历",
+    "dialog": {
+      "newTitle": "新建日程",
+      "editTitle": "日程",
+      "scope": "更改",
+      "scopeSeries": "整个系列",
+      "scopeOccurrence": "仅此一次（{{date}}）",
+      "title": "标题",
+      "titleRequired": "请为日程添加标题。",
+      "location": "地点",
+      "start": "开始",
+      "end": "结束",
+      "endBeforeStart": "结束时间早于开始时间。",
+      "timeZone": "时间已从时区 {{zone}} 转换。",
+      "attendees": "参与者（邮件地址）",
+      "organizer": "组织者：{{email}}",
+      "description": "说明"
+    },
+    "repeat": {
+      "label": "重复",
+      "none": "不重复",
+      "daily": "每天",
+      "weekdays": "每个工作日（周一至周五）",
+      "weekly": "每周{{day}}",
+      "biweekly": "每两周{{day}}",
+      "monthly": "每月 {{date}} 日",
+      "monthlyNth": "每月{{nth}}个{{day}}",
+      "yearly": "每年",
+      "custom": "自定义规则",
+      "until": "重复截止日期",
+      "untilHint": "留空表示没有结束日期",
+      "fromFile": "此系列遵循文件中的规则。日历仅显示第一次，并原样写回该规则。",
+      "nth": {
+        "1": "第一",
+        "2": "第二",
+        "3": "第三",
+        "4": "第四",
+        "5": "第五",
+        "last": "最后一"
       }
     }
   }
