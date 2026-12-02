@@ -120,17 +120,21 @@ fn bewaarnaam(request: &tauri::ipc::Request<'_>) -> Result<(String, String), Str
 }
 
 /// Native opslagdialoog; het doel komt uitsluitend uit die dialoog, nooit uit een frontendpad.
+/// `beginmap` is alleen de map waarin de dialoog opent (de standaardmap uit de voorkeuren).
 async fn kies_opslagpad(
     titel: &str,
     bestandsnaam: &str,
     extensie: &str,
+    beginmap: Option<&Path>,
 ) -> Result<Option<std::path::PathBuf>, String> {
-    let bestand = rfd::AsyncFileDialog::new()
+    let mut dialoog = rfd::AsyncFileDialog::new()
         .set_title(titel)
         .set_file_name(bestandsnaam)
-        .add_filter(taal::t("dialogs.officeFile"), &[extensie])
-        .save_file()
-        .await;
+        .add_filter(taal::t("dialogs.officeFile"), &[extensie]);
+    if let Some(map) = beginmap {
+        dialoog = dialoog.set_directory(map);
+    }
+    let bestand = dialoog.save_file().await;
     let Some(bestand) = bestand else {
         return Ok(None);
     };
@@ -172,7 +176,7 @@ async fn bewaar_kopie(request: tauri::ipc::Request<'_>) -> Result<Option<String>
     let (bestandsnaam, extensie) = bewaarnaam(&request)?;
     // Een lege Markdownpagina is een geldig tekstbestand; conversie en andere formaten blijven streng.
     let bytes = lees_binaire_inhoud(request.body(), extensie == "md")?;
-    let Some(pad) = kies_opslagpad(&taal::t("dialogs.saveCopy"), &bestandsnaam, &extensie).await? else {
+    let Some(pad) = kies_opslagpad(&taal::t("dialogs.saveCopy"), &bestandsnaam, &extensie, None).await? else {
         return Ok(None);
     };
     tauri::async_runtime::spawn_blocking(move || {
@@ -265,6 +269,7 @@ fn main() {
             conversie::wis_conversieprogramma,
             voorkeuren::lees_voorkeuren,
             voorkeuren::bewaar_voorkeuren,
+            voorkeuren::kies_opslagmap,
             taal::zet_taal,
             updates::update_status,
             updates::controleer_update,

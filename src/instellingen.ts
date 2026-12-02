@@ -22,6 +22,8 @@ export interface Instellingen {
   thema: Thema;
   /** Standaardformaat voor nieuwe documenten: OOXML of ODF. */
   opslagformaat: { docx: "docx" | "odt"; xlsx: "xlsx" | "ods"; pptx: "pptx" | "odp" };
+  /** Opslaan: de map waarin Opslaan als begint voor een document zonder eigen pad; leeg = de systeemstandaard. */
+  opslaan: { standaardMap: string };
   lint: { compact: boolean; ingeklapt: boolean };
   statusbalk: {
     zoom: boolean;
@@ -67,6 +69,7 @@ export const standaardInstellingen: Instellingen = {
   taal: "auto",
   thema: "forge",
   opslagformaat: { docx: "docx", xlsx: "xlsx", pptx: "pptx" },
+  opslaan: { standaardMap: "" },
   lint: { compact: false, ingeklapt: false },
   statusbalk: {
     zoom: true,
@@ -114,6 +117,7 @@ export function normaliseerInstellingen(ruw: unknown, oudeAuteur = ""): Instelli
   const r = isObject(ruw) ? ruw : {};
   const gebruiker = isObject(r.gebruiker) ? r.gebruiker : { naam: oudeAuteur };
   const formaat = isObject(r.opslagformaat) ? r.opslagformaat : {};
+  const opslaan = isObject(r.opslaan) ? r.opslaan : {};
   const lint = isObject(r.lint) ? r.lint : {};
   const status = isObject(r.statusbalk) ? r.statusbalk : {};
   const statistiek = isObject(r.rekenbladStatistiek) ? r.rekenbladStatistiek : {};
@@ -133,6 +137,9 @@ export function normaliseerInstellingen(ruw: unknown, oudeAuteur = ""): Instelli
       docx: kies(formaat.docx, ["docx", "odt"] as const, "docx"),
       xlsx: kies(formaat.xlsx, ["xlsx", "ods"] as const, "xlsx"),
       pptx: kies(formaat.pptx, ["pptx", "odp"] as const, "pptx"),
+    },
+    opslaan: {
+      standaardMap: typeof opslaan.standaardMap === "string" ? opslaan.standaardMap.trim().slice(0, 1024) : "",
     },
     lint: {
       compact: waarOnwaar(lint.compact, s.lint.compact),

@@ -27,6 +27,7 @@ import { UpdatesSectie } from "./UpdatesSectie";
 import {
   conversieStatus,
   kiesConversieprogramma,
+  kiesOpslagmap,
   wisConversieprogramma,
   type ConversieStatus,
 } from "../formaten";
@@ -328,6 +329,36 @@ function Algemeen({
             />
           </Rij>
         ))}
+        {"__TAURI_INTERNALS__" in window && (
+          <>
+            <Rij label={t("general.defaultFolder")} id={`${id}-map`}>
+              <span className="instellingen-eenheid">
+                <input
+                  id={`${id}-map`}
+                  className="instellingen-invoer is-breed"
+                  type="text"
+                  value={instellingen.opslaan.standaardMap}
+                  aria-describedby={`${id}-map-uitleg`}
+                  onChange={(e) => wijzig({ opslaan: { standaardMap: e.target.value } })}
+                />
+                <button
+                  type="button"
+                  className="oa-knop"
+                  onClick={() =>
+                    kiesOpslagmap()
+                      .then((map) => map && wijzig({ opslaan: { standaardMap: map } }))
+                      .catch((e) => console.warn("Map niet gekozen:", e))
+                  }
+                >
+                  {t("general.defaultFolderBrowse")}
+                </button>
+              </span>
+            </Rij>
+            <p id={`${id}-map-uitleg`} className="instellingen-uitleg">
+              {t("general.defaultFolderHelp")}
+            </p>
+          </>
+        )}
         <Rij label={t("general.recoveryInterval")} id={`${id}-herstel`}>
           <span className="instellingen-eenheid">
             <input

@@ -168,6 +168,11 @@ export async function kiesConversieprogramma() {
   const { invoke } = await import("@tauri-apps/api/core");
   return invoke<ConversieStatus | null>("kies_conversieprogramma");
 }
+/** Native mapkeuze voor de standaardmap van Opslaan als; null als de gebruiker annuleert. */
+export async function kiesOpslagmap() {
+  const { invoke } = await import("@tauri-apps/api/core");
+  return invoke<string | null>("kies_opslagmap");
+}
 export async function wisConversieprogramma() {
   const { invoke } = await import("@tauri-apps/api/core");
   return invoke<ConversieStatus>("wis_conversieprogramma");
