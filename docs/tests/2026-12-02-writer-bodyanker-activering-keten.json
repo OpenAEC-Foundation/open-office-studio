@@ -1,0 +1,432 @@
+{
+  "onderwerp": "Private F-diagnose: daadwerkelijke activering en volledige geometrieketen; intervalprototype uitsluitend Node",
+  "productcode_gewijzigd": false,
+  "kandidaat": {
+    "basis_binary_sha256": "3576c636f5def528c42e7771d248dfa7d98312dc527b78dc465903f9561c0059",
+    "bestanden": 529,
+    "overige_bestanden_exact": 527,
+    "main": {
+      "pad": "assets/index-DierV_Wj.js",
+      "oud": "95e4c1043057b6b4f3b99727aae5cec6c2319ef9cd7a3e007b600294a9cdacdf",
+      "nieuw": "7359ccc669a674e01c8a7c08a39f7cbcc74427a1791192f917edf4e63396b03d"
+    },
+    "editors": {
+      "pad": "assets/editors-BpYXvJ9w.js",
+      "oud": "297dee55959aaf247673f639e080961a34672d4004aaaf3da81b4810dbd277c9",
+      "nieuw": "38a4c217a3ad466db8f81e22e2770dc4d6be874e93503232a5ae1af34ce5a8de"
+    },
+    "helper": "const oosBodyAnkerProviders=new WeakMap,oosAnkerDiagLeases=new WeakMap,oosAnkerDiag={schema:1,variant:\"F-diagnose\",gelezen:0,tellingen:{},eersteResolvers:[]};function oosAnkerTel(k){oosAnkerDiag.tellingen[k]=(oosAnkerDiag.tellingen[k]??0)+1}function oosAnkerSoort(fn){const s=fn.toString();return s.includes(\"tableAtPosition\")?\"sdk\":s.includes(\"displayPositionToYrsLoc\")?\"eigen\":\"ander\"}function oosBodyAnkerRegistreer(fn,frame,actueel){const soort=oosAnkerSoort(fn),d={soort,frame,actueel,eerste:false};oosAnkerDiagLeases.set(fn,d);try{const ok=!!actueel();oosAnkerTel(soort+\":registratie:\"+ok);if(ok)oosBodyAnkerProviders.set(fn,{frame,actueel})}catch(e){oosAnkerTel(soort+\":registratie:throw\")}return fn}function oosBodyAnkerGeldig(fn,frame,regio){const soort=oosAnkerDiagLeases.get(fn)?.soort??\"onbekend\";if((regio.kind??\"body\")!==\"body\"){oosAnkerTel(soort+\":controle:kopvoet\");return false}const lease=oosBodyAnkerProviders.get(fn);try{const ok=!!lease&&lease.frame===frame&&lease.actueel();oosAnkerTel(soort+\":controle:\"+(lease?\"lease:\":\"geenlease:\")+ok);return ok}catch{oosAnkerTel(soort+\":controle:throw\");return false}}function oosAnkerResolverDiag(fn,fase,snapshot){const d=oosAnkerDiagLeases.get(fn);if(!d)return;if(fase===\"voor\"){if(d.eerste)return;d.eerste=true;d.open=true}else if(!d.open)return;try{const guard=!!d.actueel(),staat=snapshot();if(oosAnkerDiag.eersteResolvers.length<200)oosAnkerDiag.eersteResolvers.push({soort:d.soort,fase,guard,staat});oosAnkerTel(d.soort+\":eerste:\"+fase+\":\"+guard)}catch(e){oosAnkerTel(d.soort+\":eerste:\"+fase+\":throw\")}if(fase===\"na\")d.open=false}function oosBodyAnkerDiagnose(){oosAnkerDiag.gelezen++;return JSON.parse(JSON.stringify(oosAnkerDiag))}",
+    "productcode_gewijzigd": false,
+    "grens": "Alleen afzonderlijke diagnose. Module-private tellers, eerste echte callback vóór/na en getter; extra bewakingslezingen, geen prestatiemeting."
+  },
+  "bouw": {
+    "code": 0,
+    "duur_s": 124.98334709904157,
+    "opdracht": [
+      "cargo",
+      "build",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "--release",
+      "--locked",
+      "--offline",
+      "--features",
+      "tauri/custom-protocol"
+    ],
+    "programma": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/native-f-bodyanker-diagnose/open-office-studio-bodyanker-diagnose",
+    "sha256": "580bcbae9fe5707c6404f09dcc0fa64183cc391cbfbd641214f692a61eb9febc",
+    "frontend_uit_productbron": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/native-f-bodyanker-diagnose/dist"
+  },
+  "controle": {
+    "geslaagd": true,
+    "ronden": [
+      {
+        "proef": "native-diagnose",
+        "ijk_groen": true,
+        "faseverschillen": [
+          {
+            "fase": "invoer",
+            "delta": {
+              "eigen:controle:lease:true": 60,
+              "eigen:eerste:na:true": 60,
+              "eigen:controle:lease:false": 240,
+              "eigen:eerste:voor:true": 60,
+              "sdk:registratie:true": 59,
+              "sdk:controle:lease:true": 59,
+              "sdk:eerste:na:true": 59,
+              "eigen:registratie:true": 60,
+              "sdk:eerste:voor:true": 59
+            }
+          },
+          {
+            "fase": "selectie",
+            "delta": {
+              "eigen:controle:lease:true": 8,
+              "eigen:eerste:na:true": 8,
+              "eigen:controle:lease:false": 32,
+              "eigen:eerste:voor:true": 8,
+              "sdk:registratie:true": 6,
+              "sdk:controle:lease:true": 6,
+              "sdk:eerste:na:true": 6,
+              "eigen:registratie:true": 8,
+              "sdk:eerste:voor:true": 6
+            }
+          }
+        ],
+        "eindtellingen": {
+          "eigen:registratie:true": 76,
+          "eigen:controle:lease:true": 75,
+          "eigen:eerste:voor:true": 75,
+          "eigen:eerste:na:true": 75,
+          "eigen:controle:lease:false": 292,
+          "sdk:registratie:true": 73,
+          "sdk:controle:lease:true": 72,
+          "sdk:eerste:voor:true": 72,
+          "sdk:eerste:na:true": 72
+        },
+        "eerste_resolverdetails": 200,
+        "eerste_voor_na_staten_exact": true,
+        "bron_selectie_undo_export_groen": true,
+        "eigen_bron_bytegelijk": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      },
+      {
+        "proef": "native-keten",
+        "ijk_groen": true,
+        "faseverschillen": [
+          {
+            "fase": "invoer",
+            "delta": {
+              "eigen:controle:lease:true": 60,
+              "eigen:eerste:na:true": 60,
+              "eigen:controle:lease:false": 240,
+              "eigen:eerste:voor:true": 60,
+              "sdk:registratie:true": 59,
+              "sdk:controle:lease:true": 59,
+              "sdk:eerste:na:true": 59,
+              "eigen:registratie:true": 60,
+              "sdk:eerste:voor:true": 59
+            }
+          },
+          {
+            "fase": "selectie",
+            "delta": {
+              "eigen:controle:lease:true": 10,
+              "eigen:eerste:na:true": 10,
+              "eigen:controle:lease:false": 40,
+              "eigen:eerste:voor:true": 10,
+              "sdk:registratie:true": 7,
+              "sdk:controle:lease:true": 7,
+              "sdk:eerste:na:true": 7,
+              "eigen:registratie:true": 10,
+              "sdk:eerste:voor:true": 7
+            }
+          }
+        ],
+        "eindtellingen": {
+          "eigen:registratie:true": 78,
+          "eigen:controle:lease:true": 77,
+          "eigen:eerste:voor:true": 77,
+          "eigen:eerste:na:true": 77,
+          "eigen:controle:lease:false": 300,
+          "sdk:registratie:true": 74,
+          "sdk:controle:lease:true": 73,
+          "sdk:eerste:voor:true": 73,
+          "sdk:eerste:na:true": 73
+        },
+        "eerste_resolverdetails": 200,
+        "eerste_voor_na_staten_exact": true,
+        "bron_selectie_undo_export_groen": true,
+        "eigen_bron_bytegelijk": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      }
+    ],
+    "keten": {
+      "rows": [
+        {
+          "provider": "sdk",
+          "range": [
+            0,
+            64
+          ],
+          "volgorde": [
+            "old",
+            "candidate"
+          ],
+          "oldCalls": 4758,
+          "newCalls": 2392,
+          "oldReads": 2379,
+          "newReads": 2379,
+          "geometrieExact": true,
+          "metadataExact": true,
+          "tabellen": 19
+        },
+        {
+          "provider": "sdk",
+          "range": [
+            0,
+            64
+          ],
+          "volgorde": [
+            "candidate",
+            "old"
+          ],
+          "oldCalls": 4758,
+          "newCalls": 2392,
+          "oldReads": 2379,
+          "newReads": 2379,
+          "geometrieExact": true,
+          "metadataExact": true,
+          "tabellen": 19
+        },
+        {
+          "provider": "sdk",
+          "range": [
+            62,
+            64
+          ],
+          "volgorde": [
+            "old",
+            "candidate"
+          ],
+          "oldCalls": 1803,
+          "newCalls": 848,
+          "oldReads": 960,
+          "newReads": 844,
+          "geometrieExact": true,
+          "metadataExact": true,
+          "tabellen": 7
+        },
+        {
+          "provider": "sdk",
+          "range": [
+            62,
+            64
+          ],
+          "volgorde": [
+            "candidate",
+            "old"
+          ],
+          "oldCalls": 1803,
+          "newCalls": 848,
+          "oldReads": 960,
+          "newReads": 844,
+          "geometrieExact": true,
+          "metadataExact": true,
+          "tabellen": 7
+        },
+        {
+          "provider": "eigen",
+          "range": [
+            0,
+            64
+          ],
+          "volgorde": [
+            "old",
+            "candidate"
+          ],
+          "oldCalls": 4758,
+          "newCalls": 2392,
+          "oldReads": 2379,
+          "newReads": 2379,
+          "geometrieExact": true,
+          "metadataExact": true,
+          "tabellen": 19
+        },
+        {
+          "provider": "eigen",
+          "range": [
+            0,
+            64
+          ],
+          "volgorde": [
+            "candidate",
+            "old"
+          ],
+          "oldCalls": 4758,
+          "newCalls": 2392,
+          "oldReads": 2379,
+          "newReads": 2379,
+          "geometrieExact": true,
+          "metadataExact": true,
+          "tabellen": 19
+        },
+        {
+          "provider": "eigen",
+          "range": [
+            62,
+            64
+          ],
+          "volgorde": [
+            "old",
+            "candidate"
+          ],
+          "oldCalls": 1803,
+          "newCalls": 848,
+          "oldReads": 960,
+          "newReads": 844,
+          "geometrieExact": true,
+          "metadataExact": true,
+          "tabellen": 7
+        },
+        {
+          "provider": "eigen",
+          "range": [
+            62,
+            64
+          ],
+          "volgorde": [
+            "candidate",
+            "old"
+          ],
+          "oldCalls": 1803,
+          "newCalls": 848,
+          "oldReads": 960,
+          "newReads": 844,
+          "geometrieExact": true,
+          "metadataExact": true,
+          "tabellen": 7
+        }
+      ],
+      "bron_selectie_frame_exact": true,
+      "paginas": 65,
+      "grens": "Gereconstrueerde volledige $Be/kE/P0e/$G-geometrieketen op actuele native providers; eigen lokale callbackcaches. Geen appfunctie vervangen, native prestatiemeting of volledige functiedekking."
+    },
+    "grenzen": [
+      "Diagnosevariant met extra tellers/guardlezingen, geen prestatiemeting of ongewijzigde F-binary",
+      "Activering vastgesteld in twee verse processen; geen bewijs voor alle documenten/stale toestanden",
+      "Voor/na-detaillijst begrensd tot200; eindtellers blijven doorlopen",
+      "Keten gereconstrueerd op werkelijke native providers, geen echte rendererfunctie vervangen",
+      "Volledige framebereik bevat gevirtualiseerde/lege paginaframes; geen volledige65paginaweergave",
+      "Oorzaak van eerder tragere F-metingen niet als exclusieve guardkosten bewezen",
+      "Geen TypeScript/volledige suite/productfrontendbuild/platform-/editie-/releaseacceptatie"
+    ]
+  },
+  "intervalmodel": {
+    "geslaagd": true,
+    "vergelijkingen": 149790,
+    "datasets": 256,
+    "originele_methode": "tableAtPosition(t){let n=null;for(let r of this.tables)t<r.start||t>r.start+r.nodeSize||(!n||r.nodeSize<n.nodeSize)&&(n=r);return n}",
+    "prototype": "function maakMomentZoeker(tables){const origineel=pos=>methodFn.call({tables},pos);if(!Array.isArray(tables))return origineel;const intervals=[];for(let i=0;i<tables.length;i++){const table=tables[i],start=table?.start,size=table?.nodeSize,end=start+size;if(!Number.isFinite(start)||!Number.isFinite(size)||size<0||!Number.isFinite(end))return origineel;intervals.push({table,start,end,size,index:i})}intervals.sort((a,b)=>a.start-b.start||a.index-b.index);const maximum=[];let end=-Infinity;for(const x of intervals){end=Math.max(end,x.end);maximum.push(end)}return pos=>{if(typeof pos!=='number'||!Number.isFinite(pos))return origineel(pos);let lo=0,hi=intervals.length;while(lo<hi){const mid=(lo+hi)>>>1;if(intervals[mid].start<=pos)lo=mid+1;else hi=mid}let best=null;for(let i=lo-1;i>=0&&maximum[i]>=pos;i--){const x=intervals[i];if(x.end>=pos&&(!best||x.size<best.size||x.size===best.size&&x.index<best.index))best=x}return best?.table??null}}",
+    "grens": "Alleen Node-prototype op stabiele momentopname van tabellen. Exacte objectidentiteit, inclusieve grenzen, nesting, overlapping, gelijke grootte/volgorde en ongeldige invoer tegen werkelijke SDKmethode. Geen native kandidaat, runtime-mutatie-/snapshotcontract of snelheidsacceptatie; niet blind als cache gebruiken."
+  },
+  "visueel": {
+    "referentie": "native-e-bodyanker-kandidaat/native-2-F/selectie-gereed.png",
+    "resultaten": [
+      {
+        "proef": "native-diagnose",
+        "volledig_verschil_bbox": [
+          285,
+          982,
+          800,
+          997
+        ],
+        "documentvak": [
+          0,
+          60,
+          1440,
+          979
+        ],
+        "documentvak_verschil_bbox": null
+      },
+      {
+        "proef": "native-keten",
+        "volledig_verschil_bbox": [
+          285,
+          982,
+          800,
+          997
+        ],
+        "documentvak": [
+          0,
+          60,
+          1440,
+          979
+        ],
+        "documentvak_verschil_bbox": null
+      }
+    ],
+    "bekeken": "native-keten/selectie-gereed.png",
+    "grens": "Eén eindviewport met selectie; geen volledige glyph/layout/65pagina/functiedekking."
+  },
+  "behoud": {
+    "desktopreferenties_exact": 109,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "private_kandidaat_extra": 1,
+    "totaal_desktopreferenties": 110
+  },
+  "archief": "2026-12-02-writer-bodyanker-activering-keten.tar.gz",
+  "archief_sha256": "790de27d11c7ca00a90e1192aedc2d3d321448a52d6c93982beb31f1f9e9552f",
+  "leden": 58,
+  "manifest": {
+    "afhankelijkheden/anker-model.json": "6d2334828b476b406958070c6da7574f42081b5d0c53ed96affae1e7f969449a",
+    "afhankelijkheden/basis-native.py": "b23523fefe6d201ad72dcd4c0aba79aae7436300cd48b50b05adf4b8b83f92f7",
+    "afhankelijkheden/bronbundel.json": "578819500eb96ccd4b65c69ca172fa9b00dace8a8bc880b0ee8b945679c23928",
+    "afhankelijkheden/helpers-v2.js": "b73eb4f20adfe025c8fad09c328ee909dc59c6ef90ae67cb4cc381fa39c1e780",
+    "afhankelijkheden/kandidaat.json": "41f466255dcb2e668fa5e5a83acdb4e442c5c08f5e0ec289d2bf777eb474280d",
+    "afhankelijkheden/manifest.json": "d8171be3d64c2e746cc2490093f9176a2ea161c4613e42b924f72fbeaac4d196",
+    "afhankelijkheden/webkit_inspector.py": "91b9140e133162cac2e2c22a3b91884c13c6855f9bd0e7c49f6bebc25e35fe43",
+    "behoud.json": "dd77d7c12bf3d3e321f6b760555e295207edf9aacab908762a4462071d753b64",
+    "behoud.py": "07982e88b9e708b4dc5c6b379b8a59434c97ac7718cbae4e0b33cebe51b08352",
+    "bouw.json": "a7bf68b5bce81bbe582d745af7b2f52e8cd18fc1b4e600fd45bb49bd95d57d84",
+    "bouw.log": "649dd5442e190297eba7b36da30355dd5bed6c491ea3c4993a3072ac7269dd5f",
+    "bouw.py": "76a44a993971afa1a30caa4925b615ac7a845c4e25d560c7a83e7c6a55f4eefb",
+    "controle.json": "afe88b1dbeac02086f4287ceb9f3b5660de2f624450002588d123e8040d6172e",
+    "controle.py": "18a103aa850b3c47ab2b720e67b137672a54ca7d5c157156325c3f62d5794132",
+    "dist/assets/editors-BpYXvJ9w.js": "38a4c217a3ad466db8f81e22e2770dc4d6be874e93503232a5ae1af34ce5a8de",
+    "dist/assets/index-DierV_Wj.js": "7359ccc669a674e01c8a7c08a39f7cbcc74427a1791192f917edf4e63396b03d",
+    "guard-model.json": "a670ea42184768720d58d364cafd13ec731c3d15eec5a40fddca68c543a130a3",
+    "guard-model.mjs": "f8a4853680ad8c9a313cc7c1f60297120f47c4ccd9f8133662468c7b8bf93396",
+    "interval-model.json": "c55c30fa98e3092158a09958503aa5cd540f03954df6eac5524a2f6579dcdfdc",
+    "interval-model.mjs": "52db989765f86b8053949aa2e4b67e9b9acaa838ac056013bd317fcf8fe77115",
+    "kandidaat.json": "c5c9a8d55a15a8e5abb0043880aedf06e6f7b5d034618e47c28e132d8a0b4532",
+    "keten-bron.json": "32350a032abec00421b7c0c6e83b383d2f7fbe3654f3d55d5f692c6969c7362d",
+    "ketenhelpers-bron.json": "890f8fc30188bfa5e4973b6e775def3bc523bb2369cc64b1a0a38d4ddce846c7",
+    "ketenhelpers.js": "c3ab69d3316fe243d0a91283292f82454926bb6d955366fc7839db4ebd5495ce",
+    "lees-bron.mjs": "fa7cb6b2a56918c3cc6fb9591542f295039db3b608ff45895c651b7d44907deb",
+    "lees-keten.mjs": "f8098d4639015d505c1e724ab4a8843db2e9e18561298f76df3cf06d68c2fe6b",
+    "lees-vervolg.mjs": "61c185b235353484151261c0ed8f1bbf6d4731d379eb09dd494f636868513c94",
+    "maak-ketenhelpers.mjs": "561c1b4c012ba2db61e9da9e96321ccc9c40afc1997e4aa6e82cdc772ff0088f",
+    "maak.mjs": "3ca1a15f549a0ee6aebf2233093130386344d468e54b3853fddf43e7bb4bc102",
+    "model.json": "e05a24045d6a4d2b229676adfde0093a135227c651d9c73a255cead28f0210ef",
+    "model.mjs": "fb1221e8faa88662f7ea1bad1a4e2f26c2b0bab80f685bc54733b8eca0cb7bbd",
+    "native-diagnose/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "native-diagnose/bewaard.docx": "cd68b4bdeaf0d0c6a13e4f9ddd195cf5b01b001f48c9d016c2070adfb527d28e",
+    "native-diagnose/invoer-gereed.png": "b89cc64360b3bbd4398a3114fda3589b0bb2449c0171c56a37f06e6274c7d261",
+    "native-diagnose/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "native-diagnose/rapport.json": "97f120382bafd877682e54d7c49df14b9eb487792059aeb25c68663b0cae0157",
+    "native-diagnose/selectie-gereed.png": "a9eba6178744b95517a042270ceba0eadc07ce608b8085eda580b6b5b6329696",
+    "native-keten/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "native-keten/bewaard.docx": "de325be91852b745bb2668ad6846a62edc0c6314eba1b327fece2ec1ae5bfab9",
+    "native-keten/invoer-gereed.png": "7e816daaf19656065f73de120c6c6f41fb3633052bd92099f5afe1bd69c7d4ce",
+    "native-keten/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "native-keten/rapport.json": "5f9fe417d82f33c4a55a6122332339e216291991d3888b3862a87e9f5e0a2afa",
+    "native-keten/selectie-gereed.png": "a9eba6178744b95517a042270ceba0eadc07ce608b8085eda580b6b5b6329696",
+    "probe-keten.js": "5e735cfe78a96799666220706b98ffaf8c56f30978b585769225b92bf7d20114",
+    "proef-keten.json": "b15796edfe226bce816b3eb40253c56f6a39dd1f9ef93ba4c1d0c0d2067895f1",
+    "proef-keten.log": "24ca79170ece336f483ea825b1b27f8d04a38a6ec08d04f7fe8ed07521c65536",
+    "proef-keten.py": "ae1b47a078e80ba04b230d1edfbfa921479a4ac0258d8b0811ce9dc1be142af3",
+    "proef.json": "40d212657a336240c464d0310139f25cf387dc0e1a6b4127494216d679311ea6",
+    "proef.log": "324056dc1716855b18e2cb81343d6769c25f06e707896f725fabadbcebfd7bd0",
+    "proef.py": "a48d043c5a0dccf5835f22fed83a2e824c9bb8fe5e0ff098a4bd40328d88e272",
+    "referenties-nacontrole.json": "affb4ba5c233baa987da01b18d5bbaef4608cec94e30c341b8bb378a75db35a9",
+    "start-keten.py": "7f6368410dd66d5d22197c82e6c488665cf0970b1dc9c1e0cba9ad359fa2d351",
+    "start.py": "909d92684f4da6f63505bef9e8d505fc2e8387a604a00e18e9436e4365dfecb8",
+    "tableAtPosition-bron.json": "d8e327da809ec9f541813e41e100f052b30973f70bb41d6afb38b4bdc2535338",
+    "verpak.py": "7fcabf14eb22775e98b27409082ecfb04642afd2d8e6c741380e7acde592d710",
+    "verslag.md": "534e18fa25579d2e9bdcaacef182465e6ce932ac33200eb7731490c7e23b1a87",
+    "vervolg-bron.json": "6c2ee243414db2dc85362aa5aadb740265d16a1b4095fb9c5377bfa555c6c3b3",
+    "visueel.json": "b008e992714ec87e944eb450329fc6a31d8e9a35c183cbfe7f3f7760115ba55f"
+  }
+}
