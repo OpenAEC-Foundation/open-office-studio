@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   CalendarDays,
   CalendarPlus,
@@ -9,6 +9,7 @@ import {
   Download,
   PanelLeft,
   Pencil,
+  Plus,
   Printer,
   Send,
   Trash2,
@@ -50,20 +51,43 @@ import {
   type Voorkomen,
 } from "./model";
 import { agendaZone, leesIcs, lokaleZone, schrijfIcs, tijdzones } from "./ics";
-import { bewaarAfspraken, bewaarStand, importVoorbeeld, leesAfspraken, leesStand, type Agendaweergave } from "./opslag";
+import {
+  bewaarAfspraken,
+  bewaarKalenders,
+  bewaarStand,
+  importVoorbeeld,
+  inKalender,
+  kalenderVan,
+  leesAfspraken,
+  leesKalenders,
+  leesStand,
+  zichtbareAfspraken,
+  zonderKalender,
+  type Agendaweergave,
+  type Kalender,
+} from "./opslag";
+import { KalenderDialoog } from "./KalenderDialoog";
 import { AfspraakDialoog, Weblinks, type Bereik } from "./AfspraakDialoog";
 import "./agenda.css";
 
 /** Extra klassen voor een afspraak die vrij laat of privé is. */
-function kenmerk(v: Voorkomen) {
+function kenmerk(v: Voorkomen, kleur: string | undefined) {
   const e = leesEigenschappen(v.afspraak);
-  return `${e.vrij ? "is-vrij" : ""} ${e.prive ? "is-prive" : ""} ${e.kleur ? "heeft-kleur" : ""}`;
+  return `${e.vrij ? "is-vrij" : ""} ${e.prive ? "is-prive" : ""} ${kleur ? "heeft-kleur" : ""}`;
 }
 
-/** De eigen kleur van een afspraak als stijlvariabele; leeg zonder kleur. */
-function kleurStijl(v: Voorkomen): React.CSSProperties {
-  const kleur = leesEigenschappen(v.afspraak).kleur;
+/** De kleur van een afspraak als stijlvariabele; leeg zonder kleur. */
+function kleurStijl(kleur: string | undefined): React.CSSProperties {
   return kleur ? { ["--ag-kleur" as string]: kleur } : {};
+}
+
+/** De kleur van de agenda van een afspraak (#99), voor de rasters. */
+const Kalenderkleur = createContext<(a: Afspraak) => string | undefined>(() => undefined);
+
+/** De kleur waarin een afspraak getekend wordt: haar eigen kleur, anders die van haar agenda. */
+function useKleur() {
+  const vanKalender = useContext(Kalenderkleur);
+  return (v: Voorkomen) => leesEigenschappen(v.afspraak).kleur ?? vanKalender(v.afspraak);
 }
 
 /** De herinneringen die tussen `van` (exclusief) en `tot` (inclusief) afgaan. */
@@ -141,6 +165,9 @@ export default function Agenda(props: AgendaProps) {
   const [datum, setDatum] = useState<Date>(() => (props.naarDatum ? leesTijd(props.naarDatum) : stand ? leesTijd(stand.datum) : beginVanDag(new Date())));
   const [gekozen, setGekozen] = useState<{ id: string; sleutel: string } | null>(null);
   const [bewerking, setBewerking] = useState<Bewerking | null>(null);
+  // De agenda's in het zijpaneel (#99) en het venster voor naam en kleur.
+  const [kalenders, setKalenders] = useState<Kalender[]>(leesKalenders);
+  const [kalenderBewerking, setKalenderBewerking] = useState<{ kalender?: Kalender } | null>(null);
   // De snelle kaart bij een enkele klik (#97): welke keer en waar er geklikt is.
   const [kaart, setKaart] = useState<{ id: string; sleutel: string; x: number; y: number } | null>(null);
   // Standaardtijdzone van de agenda (#101); leeg = die van dit systeem.
@@ -149,6 +176,7 @@ export default function Agenda(props: AgendaProps) {
   const zones = useMemo(tijdzones, []);
   const actieveZone = agendaZone(zone);
   const [vraagElement, vraag, vraagOpen] = useVraag();
+  const modaal = !!bewerking || !!kalenderBewerking || vraagOpen;
   const ongedaan = useRef<Afspraak[][]>([]);
   const bestandInvoer = useRef<HTMLInputElement>(null);
   const recent = useRef(props);
@@ -156,8 +184,8 @@ export default function Agenda(props: AgendaProps) {
 
   useEffect(() => bewaarStand({ weergave, datum: datumTekst(datum), ...(zone ? { zone } : {}) }), [weergave, datum, zone]);
   useEffect(() => {
-    recent.current.onModaal?.(!!bewerking || vraagOpen);
-  }, [bewerking, vraagOpen]);
+    recent.current.onModaal?.(modaal);
+  }, [modaal]);
   useEffect(() => () => recent.current.onModaal?.(false), []);
 
   // De lijst in een ref, zodat opeenvolgende wijzigingen op elkaar voortbouwen.
@@ -182,8 +210,45 @@ export default function Agenda(props: AgendaProps) {
     bewaarAfspraken(vorige);
   }
 
+  // ---- Agenda's (#99) ----
+  const kalendersRef = useRef(kalenders);
+  kalendersRef.current = kalenders;
+  function zetKalenders(nieuw: Kalender[]) {
+    kalendersRef.current = nieuw;
+    setKalenders(nieuw);
+    if (!bewaarKalenders(nieuw)) props.melding(t("agenda.saveFailed"));
+  }
+  const kalenderNaam = (k: Kalender) => k.naam || t("agenda.localCalendar");
+  const kalenderKeuzes = kalenders.map((k) => ({ id: k.id, naam: kalenderNaam(k) }));
+  function bewaarKalender(waarden: { naam: string; kleur?: string }) {
+    const oud = kalenderBewerking?.kalender;
+    setKalenderBewerking(null);
+    if (oud) zetKalenders(kalenders.map((k) => (k.id === oud.id ? { id: k.id, ...waarden, ...(k.verborgen ? { verborgen: true } : {}) } : k)));
+    else zetKalenders([...kalenders, { id: nieuwId(), ...waarden }]);
+  }
+  async function verwijderKalender(k: Kalender) {
+    setKalenderBewerking(null);
+    const na = zonderKalender(lijst.current, kalenders, k.id);
+    if (na.kalenders === kalenders) return;
+    const keuze = await vraag({
+      titel: t("agenda.calendar.deleteTitle"),
+      tekst: t("agenda.calendar.deleteText", { name: kalenderNaam(k), n: na.verhuisd, target: kalenderNaam(na.kalenders[0]) }),
+      knoppen: [
+        { waarde: "nee", label: t("common:cancel") },
+        { waarde: "ja", label: t("common:delete"), soort: "gevaar" },
+      ],
+      annuleer: "nee",
+    });
+    if (keuze !== "ja") return;
+    wijzig((l) => zonderKalender(l, kalendersRef.current, k.id).afspraken);
+    zetKalenders(kalendersRef.current.filter((x) => x.id !== k.id));
+  }
+  const kleurVanKalender = useCallback((a: Afspraak) => kalenderVan(a, kalenders).kleur, [kalenders]);
+  const zichtbaar = useMemo(() => zichtbareAfspraken(afspraken, kalenders), [afspraken, kalenders]);
+  const nietsGetoond = kalenders.every((k) => k.verborgen);
+
   const { van, tot, dagen } = periode(weergave, datum);
-  const keren = useMemo(() => voorkomens(afspraken, van, tot), [afspraken, van.getTime(), tot.getTime()]);
+  const keren = useMemo(() => voorkomens(zichtbaar, van, tot), [zichtbaar, van.getTime(), tot.getTime()]);
   const gekozenKeer = gekozen ? keren.find((k) => k.afspraak.id === gekozen.id && k.sleutel === gekozen.sleutel) : undefined;
   const kaartKeer = kaart ? keren.find((k) => k.afspraak.id === kaart.id && k.sleutel === kaart.sleutel) : undefined;
   const toon = (v: Voorkomen, x: number, y: number) => setKaart({ id: v.afspraak.id, sleutel: v.sleutel, x, y });
@@ -196,7 +261,16 @@ export default function Agenda(props: AgendaProps) {
     const eind = bereik?.eind ?? (heleDag ? plusDagen(basis, 1) : new Date(basis.getTime() + 60 * 60_000));
     setBewerking({
       nieuw: true,
-      afspraak: { id: nieuwId(), titel: "", heleDag, begin: begintijdTekst(basis, heleDag), eind: begintijdTekst(eind, heleDag), gewijzigd: new Date().toISOString() },
+      afspraak: {
+        id: nieuwId(),
+        titel: "",
+        heleDag,
+        begin: begintijdTekst(basis, heleDag),
+        eind: begintijdTekst(eind, heleDag),
+        gewijzigd: new Date().toISOString(),
+        // Een nieuwe afspraak komt in een agenda die te zien is.
+        ...(kalenders.length > 1 ? { kalender: (kalenders.find((k) => !k.verborgen) ?? kalenders[0]).id } : {}),
+      },
     });
   }
   const nieuwRef = useRef(nieuw);
@@ -365,12 +439,26 @@ export default function Agenda(props: AgendaProps) {
     const overgeslagen = gelezen.reduce((n, u) => n + u.overgeslagen, 0);
     // Eerst laten zien wat er verandert (#100); zonder wijziging valt er niets te bevestigen.
     const vooraf = importVoorbeeld(afspraken, gelezen);
+    // In welke agenda nieuwe afspraken komen (#99): de eerste, tenzij de gebruiker een andere kiest.
+    let doel = kalendersRef.current[0].id;
     if (vooraf.nieuw || vooraf.bijgewerkt || vooraf.verwijderd) {
       const keuze = await vraag({
         titel: t("agenda.import.action"),
         tekst: (
           <>
             <p>{t("agenda.import.previewText", { added: vooraf.nieuw, updated: vooraf.bijgewerkt, removed: vooraf.verwijderd })}</p>
+            {vooraf.nieuw > 0 && kalenderKeuzes.length > 1 && (
+              <label className="agenda-importdoel">
+                {t("agenda.calendar.importInto")}
+                <select defaultValue={doel} onChange={(e) => (doel = e.target.value)}>
+                  {kalenderKeuzes.map((k) => (
+                    <option key={k.id} value={k.id}>
+                      {k.naam}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
             {vooraf.titels.length > 0 && (
               <ul className="agenda-importtitels">
                 {vooraf.titels.map((titel, i) => (
@@ -391,7 +479,7 @@ export default function Agenda(props: AgendaProps) {
     }
     let s = vooraf;
     wijzig((l) => {
-      s = importVoorbeeld(l, gelezen);
+      s = importVoorbeeld(l, gelezen.map((u) => ({ ...u, afspraken: inKalender(l, u.afspraken, doel) })));
       return s.nieuw || s.bijgewerkt || s.verwijderd ? s.lijst : l;
     });
     props.melding(t("agenda.import.done", { added: s.nieuw, updated: s.bijgewerkt, removed: s.verwijderd, skipped: overgeslagen }));
@@ -479,7 +567,7 @@ export default function Agenda(props: AgendaProps) {
   // ---- Sneltoetsen ----
   const toetsen = useRef<(e: KeyboardEvent) => void>(() => {});
   toetsen.current = (e: KeyboardEvent) => {
-    if (props.inactief || bewerking || vraagOpen || e.defaultPrevented) return;
+    if (props.inactief || modaal || e.defaultPrevented) return;
     const doel = e.target as HTMLElement | null;
     const invoer = !!doel && (doel instanceof HTMLInputElement || doel instanceof HTMLTextAreaElement || doel instanceof HTMLSelectElement || doel.isContentEditable);
     const ctrl = e.ctrlKey || e.metaKey;
@@ -588,17 +676,30 @@ export default function Agenda(props: AgendaProps) {
           e.target.value = "";
         }}
       />
-      <div className={`agenda-werkruimte ${props.toonZijpaneel ? "" : "zonder-zijpaneel"}`} inert={!!bewerking || vraagOpen}>
+      <div className={`agenda-werkruimte ${props.toonZijpaneel ? "" : "zonder-zijpaneel"}`} inert={modaal}>
         {props.toonZijpaneel && (
           <aside className="email-zijkolom" aria-label={t("agenda.sidePane")}>
             <div className="agenda-zijinhoud">
-              <MiniMaand datum={datum} kies={(d) => setDatum(d)} periode={{ van, tot }} afspraken={afspraken} />
+              <MiniMaand datum={datum} kies={(d) => setDatum(d)} periode={{ van, tot }} afspraken={zichtbaar} />
               <div className="agenda-bronnen">
                 <h3>{t("agenda.calendars")}</h3>
-                <p className="agenda-bron">
-                  <span className="agenda-bronkleur" aria-hidden="true" />
-                  {t("agenda.localCalendar")}
-                </p>
+                <ul className="agenda-kalenders">
+                  {kalenders.map((k) => (
+                    <li key={k.id} className="agenda-bron">
+                      <label>
+                        <input type="checkbox" checked={!k.verborgen} onChange={(e) => zetKalenders(kalenders.map((x) => (x.id === k.id ? { id: x.id, naam: x.naam, ...(x.kleur ? { kleur: x.kleur } : {}), ...(e.target.checked ? {} : { verborgen: true }) } : x)))} />
+                        <span className="agenda-bronkleur" style={k.kleur ? { background: k.kleur } : undefined} aria-hidden="true" />
+                        <span className="agenda-bronnaam">{kalenderNaam(k)}</span>
+                      </label>
+                      <button type="button" className="agenda-bronknop" title={t("agenda.calendar.edit")} aria-label={`${t("agenda.calendar.edit")}: ${kalenderNaam(k)}`} onClick={() => setKalenderBewerking({ kalender: k })}>
+                        <Pencil size={13} />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <button type="button" className="email-knop agenda-nieuwe-kalender" onClick={() => setKalenderBewerking({})}>
+                  <Plus size={14} /> {t("agenda.calendar.new")}
+                </button>
                 <label className="agenda-zone">
                   <span>{t("agenda.timeZone.label")}</span>
                   <select value={zone} onChange={(e) => setZone(e.target.value)}>
@@ -617,6 +718,7 @@ export default function Agenda(props: AgendaProps) {
           </aside>
         )}
         <section className="agenda-hoofd" aria-label={t("nav.calendar")}>
+          <Kalenderkleur.Provider value={kleurVanKalender}>
           <h2 className="agenda-titel">
             <span>{titel}</span>
             {weekTekst && <small>{weekTekst}</small>}
@@ -654,10 +756,11 @@ export default function Agenda(props: AgendaProps) {
               }}
             />
           )}
-          {!keren.length && <p className="agenda-leeg">{t("agenda.empty")}</p>}
+          </Kalenderkleur.Provider>
+          {!keren.length && <p className="agenda-leeg">{nietsGetoond ? t("agenda.calendar.noneShown") : t("agenda.empty")}</p>}
         </section>
       </div>
-      {kaartKeer && kaart && !bewerking && !vraagOpen && (
+      {kaartKeer && kaart && !modaal && (
         <AfspraakKaart
           key={`${kaart.id}|${kaart.sleutel}|${kaart.x}|${kaart.y}`}
           v={kaartKeer}
@@ -675,7 +778,16 @@ export default function Agenda(props: AgendaProps) {
           voorkomen={bewerking.voorkomen}
           sluit={() => setBewerking(null)}
           bewaar={bewaar}
+          kalenders={kalenderKeuzes}
           verwijder={bewerking.nieuw ? undefined : () => void verwijder(bewerking.voorkomen ?? { afspraak: bewerking.afspraak, begin: leesTijd(bewerking.afspraak.begin), eind: leesTijd(bewerking.afspraak.eind), sleutel: bewerking.afspraak.begin })}
+        />
+      )}
+      {kalenderBewerking && (
+        <KalenderDialoog
+          kalender={kalenderBewerking.kalender}
+          sluit={() => setKalenderBewerking(null)}
+          bewaar={bewaarKalender}
+          verwijder={kalenderBewerking.kalender && kalenders.length > 1 ? () => void verwijderKalender(kalenderBewerking.kalender!) : undefined}
         />
       )}
       {vraagElement}
@@ -837,6 +949,7 @@ function tijdBereik(v: Voorkomen, t: (k: string) => string) {
 
 function TijdRaster({ dagen, keren, gekozen, kies, open, toon, naarDag, nieuw, verplaats }: RasterProps & { nieuw: (b: Bereik) => void; verplaats: (v: Voorkomen, begin: Date, eind: Date, heleDag?: boolean) => void }) {
   const { t } = useTranslation("email");
+  const kleur = useKleur();
   const romp = useRef<HTMLDivElement>(null);
   const kolommen = useRef<HTMLDivElement>(null);
   const [nu, setNu] = useState(() => new Date());
@@ -1021,8 +1134,8 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, toon, naarDag, nieuw, v
             <button
               key={`${v.afspraak.id}|${v.sleutel}`}
               type="button"
-              className={`agenda-item agenda-balk ${kenmerk(v)} ${isGekozen(v, gekozen) ? "is-gekozen" : ""}`}
-              style={{ gridColumn: `${start + 1} / ${eind + 1}`, gridRow: baan + 1, ...kleurStijl(v) }}
+              className={`agenda-item agenda-balk ${kenmerk(v, kleur(v))} ${isGekozen(v, gekozen) ? "is-gekozen" : ""}`}
+              style={{ gridColumn: `${start + 1} / ${eind + 1}`, gridRow: baan + 1, ...kleurStijl(kleur(v)) }}
               onPointerDown={(e) => pakBalk(e, v)}
               onClick={(e) => {
                 kies(v);
@@ -1072,8 +1185,8 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, toon, naarDag, nieuw, v
                       key={`${v.afspraak.id}|${v.sleutel}`}
                       role="button"
                       tabIndex={0}
-                      className={`agenda-item agenda-blok ${kenmerk(v)} ${isGekozen(v, gekozen) ? "is-gekozen" : ""} ${v.afspraak.herhaling ? "is-reeks" : ""} ${kort ? "is-kort" : ""} ${voorbeeld?.v === v ? "is-gesleept" : ""}`}
-                      style={{ top: boven, height: hoogte, insetInlineStart: `calc(${(kolom / n) * 100}% + 2px)`, width: `calc(${100 / n}% - 4px)`, ...kleurStijl(v) }}
+                      className={`agenda-item agenda-blok ${kenmerk(v, kleur(v))} ${isGekozen(v, gekozen) ? "is-gekozen" : ""} ${v.afspraak.herhaling ? "is-reeks" : ""} ${kort ? "is-kort" : ""} ${voorbeeld?.v === v ? "is-gesleept" : ""}`}
+                      style={{ top: boven, height: hoogte, insetInlineStart: `calc(${(kolom / n) * 100}% + 2px)`, width: `calc(${100 / n}% - 4px)`, ...kleurStijl(kleur(v)) }}
                       onPointerDown={(e) => pak(e, v, "verplaats")}
                       onDoubleClick={() => open(v)}
                       onKeyDown={(e) => {
@@ -1136,6 +1249,7 @@ function MaandRaster({
   const gesleept = useRef<{ v: Voorkomen; dag: Date } | null>(null);
   const [doeldag, setDoeldag] = useState<string | null>(null);
   const { t } = useTranslation("email");
+  const kleur = useKleur();
   const vandaag = new Date();
   const dagnamen = dagen.slice(0, 7).map((d) => formatDatum(d, { weekday: "short" }));
   // De dag waarvan alle afspraken zijn uitgeklapt ("2026-12-03"), of null.
@@ -1206,8 +1320,8 @@ function MaandRaster({
                     <button
                       key={`${v.afspraak.id}|${v.sleutel}`}
                       type="button"
-                      className={`agenda-item agenda-maand-item ${kenmerk(v)} ${isBalk(v) ? "is-balk" : ""} ${isBalk(v) && v.begin < d && d.getDay() !== 1 ? "is-vervolg" : ""} ${isBalk(v) && v.eind > eind ? "loopt-door" : ""} ${isGekozen(v, gekozen) ? "is-gekozen" : ""}`}
-                      style={kleurStijl(v)}
+                      className={`agenda-item agenda-maand-item ${kenmerk(v, kleur(v))} ${isBalk(v) ? "is-balk" : ""} ${isBalk(v) && v.begin < d && d.getDay() !== 1 ? "is-vervolg" : ""} ${isBalk(v) && v.eind > eind ? "loopt-door" : ""} ${isGekozen(v, gekozen) ? "is-gekozen" : ""}`}
+                      style={kleurStijl(kleur(v))}
                       onClick={(e) => {
                         kies(v);
                         toon(v, ...klikPlek(e));

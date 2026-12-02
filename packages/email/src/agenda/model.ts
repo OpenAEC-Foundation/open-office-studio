@@ -47,6 +47,8 @@ export interface Afspraak {
   tijdzone?: string;
   /** Onbekende iCalendar-regels van de VEVENT, ongewijzigd terug te schrijven. */
   extra?: string[];
+  /** De lokale agenda waarin de afspraak staat (#99); ontbreekt = de eerste. Gaat niet mee in een .ics-bestand. */
+  kalender?: string;
 }
 
 export interface Voorkomen {

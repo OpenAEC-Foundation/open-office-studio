@@ -8,6 +8,78 @@ import type { Afspraak } from "./model";
 
 const SLEUTEL = "openaec-agenda-lokaal";
 const WEERGAVE = "openaec-agenda-weergave";
+const KALENDERS = "openaec-agenda-kalenders";
+
+/** Een lokale agenda in het zijpaneel (#99): naam, kleur en of ze getoond wordt. */
+export interface Kalender {
+  id: string;
+  /** Leeg = de standaardnaam in de taal van de gebruiker. */
+  naam: string;
+  /** CSS-kleurnaam; ontbreekt bij de standaardkleur. */
+  kleur?: string;
+  verborgen?: boolean;
+}
+
+/** De agenda's, altijd minstens één; afspraken zonder (bekende) agenda horen bij de eerste. */
+export function leesKalenders(): Kalender[] {
+  let uit: Kalender[] = [];
+  try {
+    const waarde = JSON.parse(localStorage.getItem(KALENDERS) ?? "[]");
+    if (Array.isArray(waarde))
+      uit = waarde
+        .filter((k) => !!k && typeof k.id === "string" && k.id)
+        .map((k) => ({
+          id: k.id,
+          naam: typeof k.naam === "string" ? k.naam : "",
+          // Alleen een kleurnaam; iets anders komt niet in een stijlregel terecht.
+          ...(typeof k.kleur === "string" && /^[a-z]+$/.test(k.kleur) ? { kleur: k.kleur } : {}),
+          ...(k.verborgen === true ? { verborgen: true } : {}),
+        }));
+  } catch {
+    // Onleesbaar: verder met de standaardagenda.
+  }
+  return uit.length ? uit : [{ id: "lokaal", naam: "" }];
+}
+
+export function bewaarKalenders(kalenders: Kalender[]): boolean {
+  try {
+    localStorage.setItem(KALENDERS, JSON.stringify(kalenders));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** De agenda van een afspraak; een onbekende of ontbrekende verwijzing valt op de eerste. */
+export function kalenderVan(afspraak: Pick<Afspraak, "kalender">, kalenders: Kalender[]): Kalender {
+  return kalenders.find((k) => k.id === afspraak.kalender) ?? kalenders[0];
+}
+
+/** De afspraken van de agenda's die aangevinkt zijn. */
+export function zichtbareAfspraken(afspraken: Afspraak[], kalenders: Kalender[]): Afspraak[] {
+  return kalenders.some((k) => k.verborgen) ? afspraken.filter((a) => !kalenderVan(a, kalenders).verborgen) : afspraken;
+}
+
+/**
+ * Haalt een agenda weg; haar afspraken verhuizen naar de eerste die overblijft.
+ * De laatste agenda blijft staan: dan komt alles ongewijzigd terug.
+ */
+export function zonderKalender(afspraken: Afspraak[], kalenders: Kalender[], id: string): { afspraken: Afspraak[]; kalenders: Kalender[]; verhuisd: number } {
+  const over = kalenders.filter((k) => k.id !== id);
+  if (!over.length || over.length === kalenders.length) return { afspraken, kalenders, verhuisd: 0 };
+  const vanDeze = (a: Afspraak) => kalenderVan(a, kalenders).id === id;
+  const verhuisd = afspraken.filter(vanDeze).length;
+  return { afspraken: verhuisd ? afspraken.map((a) => (vanDeze(a) ? { ...a, kalender: over[0].id } : a)) : afspraken, kalenders: over, verhuisd };
+}
+
+/** Zet geïmporteerde afspraken in een agenda; wat al in de lijst staat, blijft in zijn eigen agenda. */
+export function inKalender(huidig: Afspraak[], erbij: Afspraak[], id: string): Afspraak[] {
+  return erbij.map((a) => {
+    const bestaand = huidig.find((b) => b.id === a.id);
+    const kalender = bestaand ? bestaand.kalender : id;
+    return kalender ? { ...a, kalender } : a;
+  });
+}
 
 export function leesAfspraken(): Afspraak[] {
   try {

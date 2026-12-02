@@ -124,6 +124,7 @@ export function AfspraakDialoog({
   sluit,
   bewaar,
   verwijder,
+  kalenders = [],
 }: {
   afspraak: Afspraak;
   nieuw: boolean;
@@ -131,8 +132,11 @@ export function AfspraakDialoog({
   sluit: () => void;
   bewaar: (afspraak: Afspraak, bereik: "reeks" | "keer" | "vanaf") => void;
   verwijder?: () => void;
+  /** De agenda's om uit te kiezen (#99); het veld verschijnt vanaf twee. */
+  kalenders?: { id: string; naam: string }[];
 }) {
   const { t } = useTranslation("email");
+  const [kalender, setKalender] = useState(() => (kalenders.find((k) => k.id === afspraak.kalender) ?? kalenders[0])?.id);
   const reeks = !!afspraak.herhaling && !!voorkomen;
   const [bereik, setBereik] = useState<"reeks" | "keer" | "vanaf">("reeks");
   const bron = (b: "reeks" | "keer" | "vanaf") =>
@@ -198,6 +202,7 @@ export function AfspraakDialoog({
         begin: nieuwBegin,
         eind: begintijdTekst(eind, heleDag),
         extra: zetEigenschappen(afspraak.extra, kenmerken),
+        ...(kalenders.length > 1 && kalender ? { kalender } : {}),
         herhaling: alleenDezeKeer ? undefined : herhalingVan(keuze, begin, tot, afspraak.herhaling, eigen),
         // Een verschoven reeks laat oude uitzonderingen los; die horen bij de oude tijden.
         uitzonderingen: alleenDezeKeer || gewijzigdeStart ? undefined : afspraak.uitzonderingen,
@@ -260,6 +265,18 @@ export function AfspraakDialoog({
           <input autoFocus value={titel} onChange={(e) => setTitel(e.target.value)} aria-invalid={geprobeerd && titelOntbreekt} />
           {geprobeerd && titelOntbreekt && <small className="agenda-fout">{t("agenda.dialog.titleRequired")}</small>}
         </label>
+        {kalenders.length > 1 && (
+          <label>
+            {t("agenda.calendar.field")}
+            <select value={kalender} onChange={(e) => setKalender(e.target.value)}>
+              {kalenders.map((k) => (
+                <option key={k.id} value={k.id}>
+                  {k.naam}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         <label>
           {t("agenda.dialog.location")}
           <input value={locatie} onChange={(e) => setLocatie(e.target.value)} />

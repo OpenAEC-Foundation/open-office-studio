@@ -112,6 +112,54 @@
   background: var(--ag-item-rand);
 }
 
+/* Meerdere agenda's met vinkje en kleur (#99). */
+.agenda-kalenders {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.agenda-bron label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  cursor: pointer;
+}
+.agenda-bron .agenda-bronkleur {
+  flex: none;
+}
+.agenda-bronnaam {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.agenda-bronknop {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--em-tekst-3);
+  cursor: pointer;
+}
+.agenda-bronknop:hover,
+.agenda-bronknop:focus-visible {
+  color: var(--em-tekst);
+  background: color-mix(in srgb, var(--em-tekst) 8%, transparent);
+}
+.agenda-nieuwe-kalender {
+  margin: 4px 0 12px;
+}
+.agenda-importdoel {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+}
+
 /* Hoofdgedeelte */
 .agenda-hoofd {
   position: relative;
