@@ -56,6 +56,8 @@ export interface Afspraak {
   extra?: string[];
   /** De lokale agenda waarin de afspraak staat (#99); ontbreekt = de eerste. Gaat niet mee in een .ics-bestand. */
   kalender?: string;
+  /** Uit een agenda op abonnement (#102): te bekijken, niet te wijzigen. Gaat niet mee in een .ics-bestand. */
+  alleenLezen?: boolean;
 }
 
 export interface Voorkomen {

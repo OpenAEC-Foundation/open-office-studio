@@ -152,7 +152,22 @@
   background: color-mix(in srgb, var(--em-tekst) 8%, transparent);
 }
 .agenda-nieuwe-kalender {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
   margin: 4px 0 12px;
+}
+/* Agenda op abonnement (#102): onder de naam het laatste tijdstip en de laatste fout. */
+.agenda-abonnement {
+  margin: 0 0 6px;
+}
+.agenda-abonnement small {
+  display: block;
+  margin-left: 21px;
+}
+.agenda-bronknop:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 .agenda-importdoel {
   display: grid;

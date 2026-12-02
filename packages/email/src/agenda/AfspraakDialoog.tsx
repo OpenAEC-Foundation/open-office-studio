@@ -125,7 +125,10 @@ export function AfspraakDialoog({
   bewaar,
   verwijder,
   kalenders = [],
+  alleenLezen,
 }: {
+  /** Een afspraak uit een abonnement (#102): alles te zien, niets te bewaren. */
+  alleenLezen?: boolean;
   afspraak: Afspraak;
   nieuw: boolean;
   voorkomen?: Voorkomen;
@@ -217,30 +220,37 @@ export function AfspraakDialoog({
 
   return (
     <Dialoog
-      titel={nieuw ? t("agenda.dialog.newTitle") : t("agenda.dialog.editTitle")}
+      titel={alleenLezen ? `${afspraak.titel || t("agenda.noTitle")} · ${t("agenda.subscription.readOnly")}` : nieuw ? t("agenda.dialog.newTitle") : t("agenda.dialog.editTitle")}
       breed
       sluit={sluit}
       acties={
-        <>
-          {verwijder && (
-            <button type="button" className="email-knop is-gevaar agenda-verwijderknop" onClick={verwijder}>
-              <Trash2 size={14} /> {t("reader.delete")}
+        alleenLezen ? (
+          <button type="button" className="email-knop is-primair" onClick={sluit}>
+            {t("common:close")}
+          </button>
+        ) : (
+          <>
+            {verwijder && (
+              <button type="button" className="email-knop is-gevaar agenda-verwijderknop" onClick={verwijder}>
+                <Trash2 size={14} /> {t("reader.delete")}
+              </button>
+            )}
+            <button type="button" className="email-knop" onClick={sluit}>
+              {t("common:cancel")}
             </button>
-          )}
-          <button type="button" className="email-knop" onClick={sluit}>
-            {t("common:cancel")}
-          </button>
-          <button type="button" className="email-knop is-primair" onClick={opslaan}>
-            {t("common:save")}
-          </button>
-        </>
+            <button type="button" className="email-knop is-primair" onClick={opslaan}>
+              {t("common:save")}
+            </button>
+          </>
+        )
       }
     >
       <form
         className="email-formulier agenda-formulier"
+        inert={alleenLezen}
         onSubmit={(e) => {
           e.preventDefault();
-          opslaan();
+          if (!alleenLezen) opslaan();
         }}
       >
         {reeks && (

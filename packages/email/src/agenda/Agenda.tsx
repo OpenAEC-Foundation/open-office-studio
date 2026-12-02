@@ -11,6 +11,7 @@ import {
   Pencil,
   Plus,
   Printer,
+  RefreshCw,
   Send,
   Trash2,
   Undo2,
@@ -66,6 +67,7 @@ import {
   type Agendaweergave,
   type Kalender,
 } from "./opslag";
+import { bewaarAbonnementen, leesAbonnementen, leesTussenopslag, naamUitAdres, ververs, VERVERS_ELKE, wisTussenopslag, type Abonnement } from "./abonnement";
 import { KalenderDialoog } from "./KalenderDialoog";
 import { AfspraakDialoog, Weblinks, type Bereik } from "./AfspraakDialoog";
 import { afzegBijlage, isOrganisator } from "./uitnodiging";
@@ -168,7 +170,11 @@ export default function Agenda(props: AgendaProps) {
   const [bewerking, setBewerking] = useState<Bewerking | null>(null);
   // De agenda's in het zijpaneel (#99) en het venster voor naam en kleur.
   const [kalenders, setKalenders] = useState<Kalender[]>(leesKalenders);
-  const [kalenderBewerking, setKalenderBewerking] = useState<{ kalender?: Kalender } | null>(null);
+  const [kalenderBewerking, setKalenderBewerking] = useState<{ kalender?: Kalender; abonnement?: boolean } | null>(null);
+  // Agenda's op abonnement (#102) met hun laatst opgehaalde afspraken, alleen om te lezen.
+  const [abonnementen, setAbonnementen] = useState<Abonnement[]>(leesAbonnementen);
+  const [vanAbonnement, setVanAbonnement] = useState<Record<string, Afspraak[]>>(() => Object.fromEntries(leesAbonnementen().map((a) => [a.id, leesTussenopslag(a.id)])));
+  const [bezig, setBezig] = useState<string[]>([]);
   // De snelle kaart bij een enkele klik (#97): welke keer en waar er geklikt is.
   const [kaart, setKaart] = useState<{ id: string; sleutel: string; x: number; y: number } | null>(null);
   // Standaardtijdzone van de agenda (#101); leeg = die van dit systeem.
@@ -244,9 +250,75 @@ export default function Agenda(props: AgendaProps) {
     wijzig((l) => zonderKalender(l, kalendersRef.current, k.id).afspraken);
     zetKalenders(kalendersRef.current.filter((x) => x.id !== k.id));
   }
-  const kleurVanKalender = useCallback((a: Afspraak) => kalenderVan(a, kalenders).kleur, [kalenders]);
-  const zichtbaar = useMemo(() => zichtbareAfspraken(afspraken, kalenders), [afspraken, kalenders]);
-  const nietsGetoond = kalenders.every((k) => k.verborgen);
+
+  // ---- Agenda's op abonnement (#102) ----
+  const abonnementenRef = useRef(abonnementen);
+  /** Past de lijst aan op de laatste stand, zodat gelijktijdig verversen niets overschrijft. */
+  function wijzigAbonnementen(maak: (huidig: Abonnement[]) => Abonnement[]) {
+    const nieuw = maak(abonnementenRef.current);
+    abonnementenRef.current = nieuw;
+    setAbonnementen(nieuw);
+    if (!bewaarAbonnementen(nieuw)) recent.current.melding(t("agenda.saveFailed"));
+  }
+  /** Haalt de afspraken van één abonnement op; een fout komt bij dat abonnement te staan en houdt de andere niet op. */
+  async function ververs1(id: string) {
+    const abonnement = abonnementenRef.current.find((a) => a.id === id);
+    if (!abonnement) return;
+    setBezig((b) => [...b, id]);
+    const na = await ververs(abonnement);
+    setBezig((b) => b.filter((x) => x !== id));
+    // Tijdens het ophalen opgezegd: niets terugzetten.
+    if (!abonnementenRef.current.some((a) => a.id === id)) return wisTussenopslag(id);
+    wijzigAbonnementen((l) => l.map((a) => (a.id === id ? { ...a, ververst: na.abonnement.ververst, fout: na.abonnement.fout } : a)));
+    if (na.afspraken) setVanAbonnement((v) => ({ ...v, [id]: na.afspraken! }));
+  }
+  const ververs1Ref = useRef(ververs1);
+  ververs1Ref.current = ververs1;
+  // Bij het openen en daarna elk half uur, zolang de agenda open is.
+  useEffect(() => {
+    const alle = () => abonnementenRef.current.forEach((a) => void ververs1Ref.current(a.id));
+    alle();
+    const klok = setInterval(alle, VERVERS_ELKE);
+    return () => clearInterval(klok);
+  }, []);
+  function abonneer(waarden: { naam: string; kleur?: string; adres?: string }) {
+    setKalenderBewerking(null);
+    if (!waarden.adres) return;
+    const id = nieuwId();
+    wijzigAbonnementen((l) => [...l, { id, naam: waarden.naam || naamUitAdres(waarden.adres!), adres: waarden.adres!, ...(waarden.kleur ? { kleur: waarden.kleur } : {}) }]);
+    void ververs1(id);
+  }
+  async function zegOp(a: Abonnement) {
+    const keuze = await vraag({
+      titel: t("agenda.subscription.unsubscribe"),
+      tekst: t("agenda.subscription.unsubscribeText", { name: a.naam }),
+      knoppen: [
+        { waarde: "nee", label: t("common:cancel") },
+        { waarde: "ja", label: t("agenda.subscription.unsubscribe"), soort: "gevaar" },
+      ],
+      annuleer: "nee",
+    });
+    if (keuze !== "ja") return;
+    wijzigAbonnementen((l) => l.filter((x) => x.id !== a.id));
+    setVanAbonnement(({ [a.id]: _weg, ...rest }) => rest);
+    wisTussenopslag(a.id);
+  }
+  const abonnementFout = (a: Abonnement) =>
+    !a.fout
+      ? ""
+      : a.fout === "netwerk"
+        ? t("agenda.subscription.errorNetwork")
+        : a.fout === "inhoud"
+          ? t("agenda.subscription.errorContent")
+          : a.fout === "opslag"
+            ? t("agenda.saveFailed")
+            : t("agenda.subscription.errorStatus", { status: a.fout.slice(7) });
+
+  const alleKalenders = useMemo(() => [...kalenders, ...abonnementen], [kalenders, abonnementen]);
+  const alleAfspraken = useMemo(() => (abonnementen.length ? [...afspraken, ...abonnementen.flatMap((a) => vanAbonnement[a.id] ?? [])] : afspraken), [afspraken, abonnementen, vanAbonnement]);
+  const kleurVanKalender = useCallback((a: Afspraak) => kalenderVan(a, alleKalenders).kleur, [alleKalenders]);
+  const zichtbaar = useMemo(() => zichtbareAfspraken(alleAfspraken, alleKalenders), [alleAfspraken, alleKalenders]);
+  const nietsGetoond = alleKalenders.every((k) => k.verborgen);
 
   const { van, tot, dagen } = periode(weergave, datum);
   const keren = useMemo(() => voorkomens(zichtbaar, van, tot), [zichtbaar, van.getTime(), tot.getTime()]);
@@ -315,7 +387,7 @@ export default function Agenda(props: AgendaProps) {
   }
 
   async function verwijder(v: Voorkomen | undefined = gekozenKeer) {
-    if (!v) return;
+    if (!v || v.afspraak.alleenLezen) return;
     setKaart(null);
     const a = v.afspraak;
     let keuze: string | null;
@@ -380,6 +452,7 @@ export default function Agenda(props: AgendaProps) {
   }
 
   async function verplaats(v: Voorkomen, begin: Date, eind: Date, heleDag = v.afspraak.heleDag) {
+    if (v.afspraak.alleenLezen) return;
     const tijden = { heleDag, begin: begintijdTekst(begin, heleDag), eind: begintijdTekst(heleDag ? beginVanDag(eind) : eind, heleDag), gewijzigd: new Date().toISOString() };
     if (v.afspraak.herhaling) {
       // Bij een reeks eerst vragen: alleen deze keer of de hele reeks.
@@ -421,7 +494,7 @@ export default function Agenda(props: AgendaProps) {
   }
 
   function dupliceer(v: Voorkomen | undefined = gekozenKeer) {
-    if (!v) return;
+    if (!v || v.afspraak.alleenLezen) return;
     const kopie: Afspraak = { ...v.afspraak, id: nieuwId(), extra: undefined, gewijzigd: new Date().toISOString() };
     wijzig((l) => [...l, kopie]);
     setGekozen({ id: kopie.id, sleutel: kopie.begin });
@@ -444,6 +517,8 @@ export default function Agenda(props: AgendaProps) {
       begin: begintijdTekst(begin, heleDag),
       eind: begintijdTekst(heleDag ? beginVanDag(eind) : eind, heleDag),
       gewijzigd: new Date().toISOString(),
+      // Een kopie uit een abonnement wordt een gewone afspraak in de eigen agenda.
+      ...(bron.afspraak.alleenLezen ? { alleenLezen: undefined, kalender: undefined, extra: undefined } : {}),
     };
     wijzig((l) => [...l, kopie]);
     setGekozen({ id: kopie.id, sleutel: kopie.begin });
@@ -539,7 +614,7 @@ export default function Agenda(props: AgendaProps) {
     }
     // Met een gekozen afspraak: die alleen, of de hele agenda.
     let lijst = afspraken;
-    if (gekozenKeer) {
+    if (gekozenKeer && !gekozenKeer.afspraak.alleenLezen) {
       const keuze = await vraag({
         titel: t("agenda.export.action"),
         tekst: gekozenKeer.afspraak.titel || t("agenda.noTitle"),
@@ -560,7 +635,7 @@ export default function Agenda(props: AgendaProps) {
   }
 
   function nodigUit(v: Voorkomen | undefined = gekozenKeer) {
-    if (!v || !props.verstuur) return;
+    if (!v || !props.verstuur || v.afspraak.alleenLezen) return;
     const a = { ...v.afspraak, organisator: v.afspraak.organisator ?? props.eigenAdres };
     const ics = schrijfIcs([a], { methode: "REQUEST", zone: actieveZone });
     const wanneer = a.heleDag ? formatDatum(leesTijd(a.begin), { dateStyle: "full" }) : `${formatDatum(leesTijd(a.begin), { dateStyle: "full" })}, ${formatTijd(leesTijd(a.begin))}–${formatTijd(leesTijd(a.eind))}`;
@@ -634,6 +709,8 @@ export default function Agenda(props: AgendaProps) {
   const weekTekst = weergave === "maand" ? "" : t("agenda.weekNumber", { week: isoWeek(dagen[0]) });
 
   const heeftKeuze = !!gekozenKeer;
+  // Een afspraak uit een abonnement is te openen, niet te wijzigen.
+  const wijzigbaar = heeftKeuze && !gekozenKeer.afspraak.alleenLezen;
   const vergaderlink = gekozenKeer ? vindVergaderlink(gekozenKeer.afspraak) : null;
   const tabs = [
     {
@@ -657,12 +734,12 @@ export default function Agenda(props: AgendaProps) {
           </Groep>
           <Groep naam={t("agenda.groups.item")}>
             <Actie icoon={Pencil} naam={t("agenda.open")} groot disabled={!heeftKeuze} title={t("ribbon.withShortcut", { action: t("agenda.open"), shortcut: "Enter" })} onClick={() => gekozenKeer && open(gekozenKeer)} />
-            <Actie icoon={Trash2} naam={t("reader.delete")} disabled={!heeftKeuze} title={t("ribbon.withShortcut", { action: t("reader.delete"), shortcut: "Del" })} onClick={() => void verwijder()} />
-            <Actie icoon={Copy} naam={t("agenda.duplicate")} disabled={!heeftKeuze} onClick={() => dupliceer()} />
+            <Actie icoon={Trash2} naam={t("reader.delete")} disabled={!wijzigbaar} title={t("ribbon.withShortcut", { action: t("reader.delete"), shortcut: "Del" })} onClick={() => void verwijder()} />
+            <Actie icoon={Copy} naam={t("agenda.duplicate")} disabled={!wijzigbaar} onClick={() => dupliceer()} />
             <Actie icoon={Undo2} naam={t("agenda.undo")} title={t("ribbon.withShortcut", { action: t("agenda.undo"), shortcut: "Ctrl+Z" })} disabled={!ongedaan.current.length} onClick={maakOngedaan} />
           </Groep>
           <Groep naam={t("agenda.groups.share")}>
-            <Actie icoon={Send} naam={t("agenda.invite")} groot disabled={!heeftKeuze || !props.verstuur} title={t("agenda.inviteTitle")} onClick={() => nodigUit()} />
+            <Actie icoon={Send} naam={t("agenda.invite")} groot disabled={!wijzigbaar || !props.verstuur} title={t("agenda.inviteTitle")} onClick={() => nodigUit()} />
             <Actie icoon={Video} naam={t("agenda.meeting.join")} disabled={!vergaderlink} title={vergaderlink ? t("agenda.meeting.joinVia", { service: vergaderlink.dienst }) : t("agenda.meeting.none")} onClick={() => vergaderlink && void openExtern(vergaderlink.url)} />
             <Actie icoon={Upload} naam={t("agenda.import.action")} title={t("agenda.import.title")} onClick={() => bestandInvoer.current?.click()} />
             <Actie icoon={Download} naam={t("agenda.export.action")} title={t("agenda.export.title")} onClick={() => void exporteer()} />
@@ -722,9 +799,45 @@ export default function Agenda(props: AgendaProps) {
                     </li>
                   ))}
                 </ul>
-                <button type="button" className="email-knop agenda-nieuwe-kalender" onClick={() => setKalenderBewerking({})}>
-                  <Plus size={14} /> {t("agenda.calendar.new")}
-                </button>
+                {abonnementen.length > 0 && (
+                  <ul className="agenda-kalenders">
+                    {abonnementen.map((a) => (
+                      <li key={a.id} className="agenda-abonnement">
+                        <div className="agenda-bron">
+                          <label>
+                            <input type="checkbox" checked={!a.verborgen} onChange={(e) => wijzigAbonnementen((l) => l.map((x) => (x.id === a.id ? { ...x, verborgen: !e.target.checked || undefined } : x)))} />
+                            <span className="agenda-bronkleur" style={a.kleur ? { background: a.kleur } : undefined} aria-hidden="true" />
+                            <span className="agenda-bronnaam" title={a.adres}>
+                              {a.naam}
+                            </span>
+                          </label>
+                          <button type="button" className="agenda-bronknop" disabled={bezig.includes(a.id)} title={t("agenda.subscription.refresh")} aria-label={`${t("agenda.subscription.refresh")}: ${a.naam}`} onClick={() => void ververs1(a.id)}>
+                            <RefreshCw size={13} />
+                          </button>
+                          <button type="button" className="agenda-bronknop" title={t("agenda.subscription.unsubscribe")} aria-label={`${t("agenda.subscription.unsubscribe")}: ${a.naam}`} onClick={() => void zegOp(a)}>
+                            <Trash2 size={13} />
+                          </button>
+                        </div>
+                        <small className="email-hint">
+                          {t("agenda.subscription.readOnly")} · {a.ververst ? t("agenda.subscription.refreshed", { time: formatDatum(new Date(a.ververst), { dateStyle: "medium", timeStyle: "short" }) }) : t("agenda.subscription.notYet")}
+                        </small>
+                        {a.fout && (
+                          <small className="agenda-fout" role="status">
+                            {abonnementFout(a)}
+                          </small>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <div className="agenda-nieuwe-kalender">
+                  <button type="button" className="email-knop" onClick={() => setKalenderBewerking({})}>
+                    <Plus size={14} /> {t("agenda.calendar.new")}
+                  </button>
+                  <button type="button" className="email-knop" onClick={() => setKalenderBewerking({ abonnement: true })}>
+                    <Plus size={14} /> {t("agenda.subscription.action")}
+                  </button>
+                </div>
                 <label className="agenda-zone">
                   <span>{t("agenda.timeZone.label")}</span>
                   <select value={zone} onChange={(e) => setZone(e.target.value)}>
@@ -803,15 +916,17 @@ export default function Agenda(props: AgendaProps) {
           voorkomen={bewerking.voorkomen}
           sluit={() => setBewerking(null)}
           bewaar={bewaar}
-          kalenders={kalenderKeuzes}
-          verwijder={bewerking.nieuw ? undefined : () => void verwijder(bewerking.voorkomen ?? { afspraak: bewerking.afspraak, begin: leesTijd(bewerking.afspraak.begin), eind: leesTijd(bewerking.afspraak.eind), sleutel: bewerking.afspraak.begin })}
+          kalenders={bewerking.afspraak.alleenLezen ? [] : kalenderKeuzes}
+          alleenLezen={bewerking.afspraak.alleenLezen}
+          verwijder={bewerking.nieuw || bewerking.afspraak.alleenLezen ? undefined : () => void verwijder(bewerking.voorkomen ?? { afspraak: bewerking.afspraak, begin: leesTijd(bewerking.afspraak.begin), eind: leesTijd(bewerking.afspraak.eind), sleutel: bewerking.afspraak.begin })}
         />
       )}
       {kalenderBewerking && (
         <KalenderDialoog
           kalender={kalenderBewerking.kalender}
+          abonnement={kalenderBewerking.abonnement}
           sluit={() => setKalenderBewerking(null)}
-          bewaar={bewaarKalender}
+          bewaar={kalenderBewerking.abonnement ? abonneer : bewaarKalender}
           verwijder={kalenderBewerking.kalender && kalenders.length > 1 ? () => void verwijderKalender(kalenderBewerking.kalender!) : undefined}
         />
       )}
@@ -869,14 +984,23 @@ function AfspraakKaart({ v, x, y, sluit, bewerk, verwijder }: { v: Voorkomen; x:
       {a.locatie && <Weblinks tekst={a.locatie} />}
       {notitie && <p className="agenda-kaart-notitie">{notitie}</p>}
       {notitie && <Weblinks tekst={notitie} />}
-      <div className="agenda-kaart-knoppen">
-        <button type="button" className="email-knop is-primair" onClick={bewerk}>
-          <Pencil size={14} /> {t("common:edit")}
-        </button>
-        <button type="button" className="email-knop is-gevaar" onClick={verwijder}>
-          <Trash2 size={14} /> {t("common:delete")}
-        </button>
-      </div>
+      {a.alleenLezen ? (
+        <div className="agenda-kaart-knoppen">
+          <button type="button" className="email-knop" onClick={bewerk}>
+            {t("agenda.open")}
+          </button>
+          <small className="email-hint">{t("agenda.subscription.readOnly")}</small>
+        </div>
+      ) : (
+        <div className="agenda-kaart-knoppen">
+          <button type="button" className="email-knop is-primair" onClick={bewerk}>
+            <Pencil size={14} /> {t("common:edit")}
+          </button>
+          <button type="button" className="email-knop is-gevaar" onClick={verwijder}>
+            <Trash2 size={14} /> {t("common:delete")}
+          </button>
+        </div>
+      )}
     </div>
   );
 }
@@ -1070,6 +1194,8 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, toon, naarDag, nieuw, v
     let bewogen = false;
     let uitkomst: { begin: Date; eind: Date; heleDag?: boolean } | null = null;
     const beweeg = (ev: PointerEvent) => {
+      // Een afspraak uit een abonnement blijft staan (#102).
+      if (v.afspraak.alleenLezen) return;
       // Boven het raster: de afspraak wordt een hele dag op die dag (#96).
       if (soort === "verplaats" && !v.afspraak.heleDag && ev.clientY < romp.current!.getBoundingClientRect().top) {
         bewogen = true;
@@ -1108,7 +1234,7 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, toon, naarDag, nieuw, v
   /** Een hele dag naar beneden slepen: op het raster wordt het een afspraak van een uur (#96). */
   function pakBalk(e: React.PointerEvent, v: Voorkomen) {
     balkVersleept.current = false;
-    if (e.button !== 0 || !v.afspraak.heleDag) return;
+    if (e.button !== 0 || !v.afspraak.heleDag || v.afspraak.alleenLezen) return;
     const doel = e.currentTarget as HTMLElement;
     doel.setPointerCapture(e.pointerId);
     let uitkomst: { begin: Date; eind: Date } | null = null;
@@ -1352,7 +1478,7 @@ function MaandRaster({
                         toon(v, ...klikPlek(e));
                       }}
                       onDoubleClick={() => open(v)}
-                      draggable
+                      draggable={!v.afspraak.alleenLezen}
                       onDragStart={(e) => {
                         gesleept.current = { v, dag: d };
                         e.dataTransfer.effectAllowed = "move";
