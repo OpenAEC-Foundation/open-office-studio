@@ -68,6 +68,7 @@ import { kolommenVan } from "./ui/bron";
 import { leesbareFout } from "./ui/invoer";
 import { actieNaam, veiligeNaam } from "./ui/sql";
 import { csvUitWaarden, downloadBinair, type DatabaseBinaireUitvoer } from "./ui/export";
+import { xlsxUitWaarden } from "./ui/xlsx";
 import { vulVoorbeeld, VOORBEELD_MODULES } from "./ui/voorbeeld";
 
 export type { DatabaseBinaireUitvoer } from "./ui/export";
@@ -456,6 +457,12 @@ function Werkruimte({
     meld(bewaarUitvoer(veiligeNaam(naam), inhoud, type), wat);
   const exporteerCsv = (naam: string, kolommen: string[], rijen: Waarde[][], soorten: (Veldsoort | null)[] = []) =>
     bewaarTekst(`${naam}.csv`, csvUitWaarden(kolommen, rijen, soorten), "text/csv;charset=utf-8", t("studio.exportKind.csv"));
+
+  const exporteerXlsx = (naam: string, kolommen: string[], rijen: Waarde[][]) =>
+    meld(
+      bewaarBinair(veiligeNaam(`${naam}.xlsx`), xlsxUitWaarden(naam, kolommen, rijen), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),
+      "XLSX",
+    );
 
   async function exporteerTabel(naam: string) {
     if (!werkkopie) return;
@@ -897,7 +904,11 @@ function Werkruimte({
                 setWeergave({ soort: "query", naam, nr: teller.current++, modus: "sql" });
               }}
               onGewijzigd={() => void vernieuw()}
-              onExporteer={(u) => void exporteerCsv(u.titel, u.resultaat.kolommen, u.resultaat.rijen, u.resultaat.kolomsoorten ?? [])}
+              onExporteer={(u, formaat) =>
+                void (formaat === "xlsx"
+                  ? exporteerXlsx(u.titel, u.resultaat.kolommen, u.resultaat.rijen)
+                  : exporteerCsv(u.titel, u.resultaat.kolommen, u.resultaat.rijen, u.resultaat.kolomsoorten ?? []))
+              }
             />
           </>
         );
