@@ -1,0 +1,1718 @@
+{
+  "onderwerp": "Eigen sneltoetsen zoeken het editorvlak alleen bij een passende toets",
+  "bronbasis": "307f536594f87e09503de13a2cc8d4c7cc4c697e",
+  "bronbestanden": {
+    "src/lint/sneltoetsen.ts": "0d2cb9567789a9a593d4c6dcd9ca3d99e531986c26bb039d0edbe06388477460",
+    "src/lint/sneltoets-scope.test.ts": "99055ac20efa82f2c08ab36999417a5fa175750feffc3e8c72051b26eedfec8b"
+  },
+  "binary_S": "0dcbb260f7cf0ac7ce30e51c17ff9fcb126020e704eb99743667f74f076b2e8b",
+  "binary_R": "0fcffbcb2999f59864fe05de600b8147a73c2a9284f9ad42e26e34cc42032e00",
+  "variant": "Gewone Linux x86_64/schema2/269db-kern/geen journaalfeature; versie2026.45.52",
+  "wijziging": "useSneltoetsen zoekt eerst een passende actuele toetscombinatie. Alleen daarna documentfocus, dialoog/backstage en het verse editorvlak lezen. Zichtbaarheid, defaultPrevented/repeat, focusafbakening, beschikbaarheid, preventDefault/stopPropagation en uitvoering blijven staan. Geen cache, nieuwe toetsen of wijziging van de bewerkings-/flushwachtrij.",
+  "oorzaak_en_bewijs": "R telt5685 document.querySelectorAll('.office-tekst') bij1137keydown-gebeurtenissen voor1110tekens en80bij16keydown-gebeurtenissen voor acht Shift+Left: vijf zoekacties perkeydown. Vier stackvoorbeelden per fase lopen via zichtbaarElement/sle, vier verschillende vlakproviders (waaronder tekstVlak/qte) en de echte sneltoetsluisteraar/i. De R-runtimebytes zijn geverifieerd; de qte-/sle-/i-profielposities zijn afzonderlijk aan de kleinste AST-functie gebonden. Beide S-proeven tellen nul bij invoer én selectie. De handler draait in window-capture; dit werk valt vóór de eerdere document-capture→admit-meting van circa0–1ms. De eerdere meting omvat dit werk dus niet.",
+  "controles": {
+    "scope_regressie": {
+      "nieuw": 6,
+      "oude_bron": "2mislukt/4geslaagd",
+      "nieuwe_bron": "6geslaagd",
+      "gedrag": "Gewone invoer/selectie zonder focus-/vlaklezing, passende opdracht, dialoog/backstage-afbakening, vreemde focus/bodyterugval, actuele beschikbaarheid/opdrachtenlijst, verborgen/herhaalde/verwerkte toetsen en opruimen."
+    },
+    "gerichte_sneltoetstests": 32,
+    "volledige_frontendtests": {
+      "geslaagd": 2563,
+      "overgeslagen": 4,
+      "bestanden_geslaagd": 242,
+      "bestanden_overgeslagen": 1,
+      "opdracht": "pnpm exec vitest run --maxWorkers=2",
+      "grens": "Vier echte-host-journaalproeven overgeslagen."
+    },
+    "typescript": "pnpm exec tsc --noEmit, exit0, lege log",
+    "frontend": "vite build met eigen outDir, exit0;529 bestanden; bestaande waarschuwingen",
+    "native_bouw": {
+      "code": 0,
+      "duur_s": 242.50827331794426,
+      "opdracht": [
+        "cargo",
+        "build",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "--release",
+        "--locked",
+        "--offline",
+        "--features",
+        "tauri/custom-protocol"
+      ],
+      "programma": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/sneltoets-filter-bron/open-office-studio-sneltoets-filter",
+      "sha256": "0dcbb260f7cf0ac7ce30e51c17ff9fcb126020e704eb99743667f74f076b2e8b",
+      "frontend_uit_productbron": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/sneltoets-filter-bron/dist"
+    },
+    "native_behoud_selectors_F5_beelden_meting": {
+      "geslaagd": true,
+      "native_behoud": [
+        {
+          "pad": "selectie-react-r/native-1-R",
+          "binary": "0fcffbcb2999f59864fe05de600b8147a73c2a9284f9ad42e26e34cc42032e00",
+          "geslaagd": true,
+          "invoer_1110_extra": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "tabellen_XML_exact": 128,
+          "styles_settings_bytegelijk": true,
+          "proefbron_behouden": true,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          }
+        },
+        {
+          "pad": "selectie-react-r/native-2-R",
+          "binary": "0fcffbcb2999f59864fe05de600b8147a73c2a9284f9ad42e26e34cc42032e00",
+          "geslaagd": true,
+          "invoer_1110_extra": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "tabellen_XML_exact": 128,
+          "styles_settings_bytegelijk": true,
+          "proefbron_behouden": true,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          }
+        },
+        {
+          "pad": "selectie-react-r/native-3-R",
+          "binary": "0fcffbcb2999f59864fe05de600b8147a73c2a9284f9ad42e26e34cc42032e00",
+          "geslaagd": true,
+          "invoer_1110_extra": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "tabellen_XML_exact": 128,
+          "styles_settings_bytegelijk": true,
+          "proefbron_behouden": true,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          }
+        },
+        {
+          "pad": "sneltoets-filter-bron/native-1-S",
+          "binary": "0dcbb260f7cf0ac7ce30e51c17ff9fcb126020e704eb99743667f74f076b2e8b",
+          "geslaagd": true,
+          "invoer_1110_extra": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "tabellen_XML_exact": 128,
+          "styles_settings_bytegelijk": true,
+          "proefbron_behouden": true,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          }
+        },
+        {
+          "pad": "sneltoets-filter-bron/native-2-S",
+          "binary": "0dcbb260f7cf0ac7ce30e51c17ff9fcb126020e704eb99743667f74f076b2e8b",
+          "geslaagd": true,
+          "invoer_1110_extra": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "tabellen_XML_exact": 128,
+          "styles_settings_bytegelijk": true,
+          "proefbron_behouden": true,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          }
+        },
+        {
+          "pad": "sneltoets-filter-bron/native-3-R",
+          "binary": "0fcffbcb2999f59864fe05de600b8147a73c2a9284f9ad42e26e34cc42032e00",
+          "geslaagd": true,
+          "invoer_1110_extra": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "tabellen_XML_exact": 128,
+          "styles_settings_bytegelijk": true,
+          "proefbron_behouden": true,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          }
+        },
+        {
+          "pad": "sneltoets-filter-bron/native-4-S",
+          "binary": "0dcbb260f7cf0ac7ce30e51c17ff9fcb126020e704eb99743667f74f076b2e8b",
+          "geslaagd": true,
+          "invoer_1110_extra": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "tabellen_XML_exact": 128,
+          "styles_settings_bytegelijk": true,
+          "proefbron_behouden": true,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          }
+        },
+        {
+          "pad": "sneltoets-filter-bron/native-5-S",
+          "binary": "0dcbb260f7cf0ac7ce30e51c17ff9fcb126020e704eb99743667f74f076b2e8b",
+          "geslaagd": true,
+          "invoer_1110_extra": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "tabellen_XML_exact": 128,
+          "styles_settings_bytegelijk": true,
+          "proefbron_behouden": true,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          }
+        },
+        {
+          "pad": "sneltoets-filter-bron/native-6-R",
+          "binary": "0fcffbcb2999f59864fe05de600b8147a73c2a9284f9ad42e26e34cc42032e00",
+          "geslaagd": true,
+          "invoer_1110_extra": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "tabellen_XML_exact": 128,
+          "styles_settings_bytegelijk": true,
+          "proefbron_behouden": true,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          }
+        }
+      ],
+      "grepen_exact": 27,
+      "selectorproeven": [
+        {
+          "ronde": "3-R",
+          "fasen": {
+            "invoer": {
+              "keydown": 1137,
+              "selector": ".office-tekst",
+              "aantal": 5685,
+              "stackvoorbeelden": [
+                "value@\nsle@tauri://localhost/assets/index-29IZCXPd.js:19:32728\nqte@tauri://localhost/assets/editors-Bdg0VE5h.js:48:74446\ni@tauri://localhost/assets/index-29IZCXPd.js:19:43709",
+                "value@\nsle@tauri://localhost/assets/index-29IZCXPd.js:19:32728\nhre@tauri://localhost/assets/editors-Bdg0VE5h.js:49:6035\ni@tauri://localhost/assets/index-29IZCXPd.js:19:43709",
+                "value@\nsle@tauri://localhost/assets/index-29IZCXPd.js:19:32728\nKae@tauri://localhost/assets/editors-Bdg0VE5h.js:68:18718\ni@tauri://localhost/assets/index-29IZCXPd.js:19:43709",
+                "value@\nsle@tauri://localhost/assets/index-29IZCXPd.js:19:32728\nBC@tauri://localhost/assets/editors-Bdg0VE5h.js:48:6098\ni@tauri://localhost/assets/index-29IZCXPd.js:19:43709"
+              ]
+            },
+            "selectie": {
+              "keydown": 16,
+              "selector": ".office-tekst",
+              "aantal": 80,
+              "stackvoorbeelden": [
+                "value@\nsle@tauri://localhost/assets/index-29IZCXPd.js:19:32728\nqte@tauri://localhost/assets/editors-Bdg0VE5h.js:48:74446\ni@tauri://localhost/assets/index-29IZCXPd.js:19:43709",
+                "value@\nsle@tauri://localhost/assets/index-29IZCXPd.js:19:32728\nhre@tauri://localhost/assets/editors-Bdg0VE5h.js:49:6035\ni@tauri://localhost/assets/index-29IZCXPd.js:19:43709",
+                "value@\nsle@tauri://localhost/assets/index-29IZCXPd.js:19:32728\nKae@tauri://localhost/assets/editors-Bdg0VE5h.js:68:18718\ni@tauri://localhost/assets/index-29IZCXPd.js:19:43709",
+                "value@\nsle@tauri://localhost/assets/index-29IZCXPd.js:19:32728\nBC@tauri://localhost/assets/editors-Bdg0VE5h.js:48:6098\ni@tauri://localhost/assets/index-29IZCXPd.js:19:43709"
+              ]
+            }
+          },
+          "F5_dom": [
+            {
+              "klasse": "docx-outline-nav",
+              "tekst": "\nOutline\nVan eerste schets naar samenhang\nDrie uitgangspunten\n"
+            },
+            {
+              "klasse": "docx-outline-heading-btn",
+              "tekst": "Van eerste schets naar samenhang"
+            },
+            {
+              "klasse": "docx-outline-heading-btn",
+              "tekst": "Drie uitgangspunten"
+            }
+          ],
+          "F5_bron_selectie_versie_exact": true,
+          "herstel": {
+            "hersteld": true,
+            "bron_selectie_versie_exact": true,
+            "zelfde_sessie_en_wachtrij": true,
+            "editorref_over_invoer_gelijk": false,
+            "editorref_tijdens_herstel_exact": true,
+            "actuele_portaalwachtrij_exact": true,
+            "algemeen_pending": false,
+            "historie_pending": false,
+            "bbox_prototype_exact": true,
+            "canvas_prototype_exact": true,
+            "toetsluisteraars_en_observer_gestopt": true,
+            "react_luisteraar_en_rAF_gestopt": true,
+            "document_selector_exact_hersteld": true
+          }
+        },
+        {
+          "ronde": "1-S",
+          "fasen": {
+            "invoer": {
+              "keydown": 1137,
+              "selector": ".office-tekst",
+              "aantal": 0,
+              "stackvoorbeelden": []
+            },
+            "selectie": {
+              "keydown": 16,
+              "selector": ".office-tekst",
+              "aantal": 0,
+              "stackvoorbeelden": []
+            }
+          },
+          "F5_dom": [
+            {
+              "klasse": "docx-outline-nav",
+              "tekst": "\nOutline\nVan eerste schets naar samenhang\nDrie uitgangspunten\n"
+            },
+            {
+              "klasse": "docx-outline-heading-btn",
+              "tekst": "Van eerste schets naar samenhang"
+            },
+            {
+              "klasse": "docx-outline-heading-btn",
+              "tekst": "Drie uitgangspunten"
+            }
+          ],
+          "F5_bron_selectie_versie_exact": true,
+          "herstel": {
+            "hersteld": true,
+            "bron_selectie_versie_exact": true,
+            "zelfde_sessie_en_wachtrij": true,
+            "editorref_over_invoer_gelijk": false,
+            "editorref_tijdens_herstel_exact": true,
+            "actuele_portaalwachtrij_exact": true,
+            "algemeen_pending": false,
+            "historie_pending": false,
+            "bbox_prototype_exact": true,
+            "canvas_prototype_exact": true,
+            "toetsluisteraars_en_observer_gestopt": true,
+            "react_luisteraar_en_rAF_gestopt": true,
+            "document_selector_exact_hersteld": true
+          }
+        },
+        {
+          "ronde": "2-S",
+          "fasen": {
+            "invoer": {
+              "keydown": 1137,
+              "selector": ".office-tekst",
+              "aantal": 0,
+              "stackvoorbeelden": []
+            },
+            "selectie": {
+              "keydown": 16,
+              "selector": ".office-tekst",
+              "aantal": 0,
+              "stackvoorbeelden": []
+            }
+          },
+          "F5_dom": [
+            {
+              "klasse": "docx-outline-nav",
+              "tekst": "\nOutline\nVan eerste schets naar samenhang\nDrie uitgangspunten\n"
+            },
+            {
+              "klasse": "docx-outline-heading-btn",
+              "tekst": "Van eerste schets naar samenhang"
+            },
+            {
+              "klasse": "docx-outline-heading-btn",
+              "tekst": "Drie uitgangspunten"
+            }
+          ],
+          "F5_bron_selectie_versie_exact": true,
+          "herstel": {
+            "hersteld": true,
+            "bron_selectie_versie_exact": true,
+            "zelfde_sessie_en_wachtrij": true,
+            "editorref_over_invoer_gelijk": false,
+            "editorref_tijdens_herstel_exact": true,
+            "actuele_portaalwachtrij_exact": true,
+            "algemeen_pending": false,
+            "historie_pending": false,
+            "bbox_prototype_exact": true,
+            "canvas_prototype_exact": true,
+            "toetsluisteraars_en_observer_gestopt": true,
+            "react_luisteraar_en_rAF_gestopt": true,
+            "document_selector_exact_hersteld": true
+          }
+        }
+      ],
+      "React_identiteiten_R": [
+        {
+          "ronde": "1-R",
+          "opnamen": [
+            {
+              "reden": "begin",
+              "t": 38286,
+              "duur_ms": 3,
+              "nodes": 2111,
+              "toolbar": 1,
+              "context": 2,
+              "geometry": 3,
+              "getPageBounds": null,
+              "toOverlayRect": 4,
+              "nativeLayout": 5,
+              "snapshot": 6,
+              "snapshotLayout": 7,
+              "layoutData": {
+                "id": "layout-11",
+                "version": "287b82228b92384a-68",
+                "previewVersion": 0,
+                "reservationsVersion": null,
+                "zoom": 1,
+                "pageCount": 65
+              },
+              "version": "287b82228b92384a-68",
+              "generation": "document-1",
+              "mode": "editing",
+              "readOnly": false,
+              "selection": {
+                "story": "body",
+                "from": 97367,
+                "to": 97367,
+                "layoutId": "layout-11"
+              },
+              "typen": [
+                "jee",
+                "yee"
+              ],
+              "actuele_root_gebruikt": true
+            },
+            {
+              "reden": "ArrowLeft-na-rAF",
+              "t": 38366,
+              "duur_ms": 2,
+              "nodes": 2119,
+              "toolbar": 1,
+              "context": 8,
+              "geometry": 3,
+              "getPageBounds": null,
+              "toOverlayRect": 4,
+              "nativeLayout": 5,
+              "snapshot": 9,
+              "snapshotLayout": 7,
+              "layoutData": {
+                "id": "layout-11",
+                "version": "287b82228b92384a-68",
+                "previewVersion": 0,
+                "reservationsVersion": null,
+                "zoom": 1,
+                "pageCount": 65
+              },
+              "version": "287b82228b92384a-68",
+              "generation": "document-1",
+              "mode": "editing",
+              "readOnly": false,
+              "selection": {
+                "story": "body",
+                "from": 97366,
+                "to": 97367,
+                "layoutId": "layout-11"
+              },
+              "typen": [
+                "jee",
+                "yee"
+              ],
+              "actuele_root_gebruikt": true
+            },
+            {
+              "reden": "ArrowLeft-na-rAF",
+              "t": 38496,
+              "duur_ms": 1,
+              "nodes": 2119,
+              "toolbar": 1,
+              "context": 10,
+              "geometry": 3,
+              "getPageBounds": null,
+              "toOverlayRect": 4,
+              "nativeLayout": 5,
+              "snapshot": 11,
+              "snapshotLayout": 7,
+              "layoutData": {
+                "id": "layout-11",
+                "version": "287b82228b92384a-68",
+                "previewVersion": 0,
+                "reservationsVersion": null,
+                "zoom": 1,
+                "pageCount": 65
+              },
+              "version": "287b82228b92384a-68",
+              "generation": "document-1",
+              "mode": "editing",
+              "readOnly": false,
+              "selection": {
+                "story": "body",
+                "from": 97365,
+                "to": 97367,
+                "layoutId": "layout-11"
+              },
+              "typen": [
+                "jee",
+                "yee"
+              ],
+              "actuele_root_gebruikt": true
+            },
+            {
+              "reden": "ArrowLeft-na-rAF",
+              "t": 38632,
+              "duur_ms": 1,
+              "nodes": 2119,
+              "toolbar": 1,
+              "context": 12,
+              "geometry": 3,
+              "getPageBounds": null,
+              "toOverlayRect": 4,
+              "nativeLayout": 5,
+              "snapshot": 13,
+              "snapshotLayout": 7,
+              "layoutData": {
+                "id": "layout-11",
+                "version": "287b82228b92384a-68",
+                "previewVersion": 0,
+                "reservationsVersion": null,
+                "zoom": 1,
+                "pageCount": 65
+              },
+              "version": "287b82228b92384a-68",
+              "generation": "document-1",
+              "mode": "editing",
+              "readOnly": false,
+              "selection": {
+                "story": "body",
+                "from": 97364,
+                "to": 97367,
+                "layoutId": "layout-11"
+              },
+              "typen": [
+                "jee",
+                "yee"
+              ],
+              "actuele_root_gebruikt": true
+            },
+            {
+              "reden": "ArrowLeft-na-rAF",
+              "t": 38764,
+              "duur_ms": 2,
+              "nodes": 2119,
+              "toolbar": 1,
+              "context": 14,
+              "geometry": 3,
+              "getPageBounds": null,
+              "toOverlayRect": 4,
+              "nativeLayout": 5,
+              "snapshot": 15,
+              "snapshotLayout": 7,
+              "layoutData": {
+                "id": "layout-11",
+                "version": "287b82228b92384a-68",
+                "previewVersion": 0,
+                "reservationsVersion": null,
+                "zoom": 1,
+                "pageCount": 65
+              },
+              "version": "287b82228b92384a-68",
+              "generation": "document-1",
+              "mode": "editing",
+              "readOnly": false,
+              "selection": {
+                "story": "body",
+                "from": 97363,
+                "to": 97367,
+                "layoutId": "layout-11"
+              },
+              "typen": [
+                "jee",
+                "yee"
+              ],
+              "actuele_root_gebruikt": true
+            },
+            {
+              "reden": "ArrowLeft-na-rAF",
+              "t": 38887,
+              "duur_ms": 1,
+              "nodes": 2119,
+              "toolbar": 1,
+              "context": 16,
+              "geometry": 3,
+              "getPageBounds": null,
+              "toOverlayRect": 4,
+              "nativeLayout": 5,
+              "snapshot": 17,
+              "snapshotLayout": 7,
+              "layoutData": {
+                "id": "layout-11",
+                "version": "287b82228b92384a-68",
+                "previewVersion": 0,
+                "reservationsVersion": null,
+                "zoom": 1,
+                "pageCount": 65
+              },
+              "version": "287b82228b92384a-68",
+              "generation": "document-1",
+              "mode": "editing",
+              "readOnly": false,
+              "selection": {
+                "story": "body",
+                "from": 97362,
+                "to": 97367,
+                "layoutId": "layout-11"
+              },
+              "typen": [
+                "jee",
+                "yee"
+              ],
+              "actuele_root_gebruikt": true
+            },
+            {
+              "reden": "ArrowLeft-na-rAF",
+              "t": 39006,
+              "duur_ms": 1,
+              "nodes": 2119,
+              "toolbar": 1,
+              "context": 18,
+              "geometry": 3,
+              "getPageBounds": null,
+              "toOverlayRect": 4,
+              "nativeLayout": 5,
+              "snapshot": 19,
+              "snapshotLayout": 7,
+              "layoutData": {
+                "id": "layout-11",
+                "version": "287b82228b92384a-68",
+                "previewVersion": 0,
+                "reservationsVersion": null,
+                "zoom": 1,
+                "pageCount": 65
+              },
+              "version": "287b82228b92384a-68",
+              "generation": "document-1",
+              "mode": "editing",
+              "readOnly": false,
+              "selection": {
+                "story": "body",
+                "from": 97361,
+                "to": 97367,
+                "layoutId": "layout-11"
+              },
+              "typen": [
+                "jee",
+                "yee"
+              ],
+              "actuele_root_gebruikt": true
+            },
+            {
+              "reden": "ArrowLeft-na-rAF",
+              "t": 39130,
+              "duur_ms": 2,
+              "nodes": 2119,
+              "toolbar": 1,
+              "context": 20,
+              "geometry": 3,
+              "getPageBounds": null,
+              "toOverlayRect": 4,
+              "nativeLayout": 5,
+              "snapshot": 21,
+              "snapshotLayout": 7,
+              "layoutData": {
+                "id": "layout-11",
+                "version": "287b82228b92384a-68",
+                "previewVersion": 0,
+                "reservationsVersion": null,
+                "zoom": 1,
+                "pageCount": 65
+              },
+              "version": "287b82228b92384a-68",
+              "generation": "document-1",
+              "mode": "editing",
+              "readOnly": false,
+              "selection": {
+                "story": "body",
+                "from": 97360,
+                "to": 97367,
+                "layoutId": "layout-11"
+              },
+              "typen": [
+                "jee",
+                "yee"
+              ],
+              "actuele_root_gebruikt": true
+            },
+            {
+              "reden": "ArrowLeft-na-rAF",
+              "t": 39273,
+              "duur_ms": 2,
+              "nodes": 2119,
+              "toolbar": 1,
+              "context": 22,
+              "geometry": 3,
+              "getPageBounds": null,
+              "toOverlayRect": 4,
+              "nativeLayout": 5,
+              "snapshot": 23,
+              "snapshotLayout": 7,
+              "layoutData": {
+                "id": "layout-11",
+                "version": "287b82228b92384a-68",
+                "previewVersion": 0,
+                "reservationsVersion": null,
+                "zoom": 1,
+                "pageCount": 65
+              },
+              "version": "287b82228b92384a-68",
+              "generation": "document-1",
+              "mode": "editing",
+              "readOnly": false,
+              "selection": {
+                "story": "body",
+                "from": 97359,
+                "to": 97367,
+                "layoutId": "layout-11"
+              },
+              "typen": [
+                "jee",
+                "yee"
+              ],
+              "actuele_root_gebruikt": true
+            },
+            {
+              "reden": "einde",
+              "t": 39582,
+              "duur_ms": 2,
+              "nodes": 2119,
+              "toolbar": 1,
+              "context": 22,
+              "geometry": 3,
+              "getPageBounds": null,
+              "toOverlayRect": 4,
+              "nativeLayout": 5,
+              "snapshot": 23,
+              "snapshotLayout": 7,
+              "layoutData": {
+                "id": "layout-11",
+                "version": "287b82228b92384a-68",
+                "previewVersion": 0,
+                "reservationsVersion": null,
+                "zoom": 1,
+                "pageCount": 65
+              },
+              "version": "287b82228b92384a-68",
+              "generation": "document-1",
+              "mode": "editing",
+              "readOnly": false,
+              "selection": {
+                "story": "body",
+                "from": 97359,
+                "to": 97367,
+                "layoutId": "layout-11"
+              },
+              "typen": [
+                "jee",
+                "yee"
+              ],
+              "actuele_root_gebruikt": true
+            }
+          ],
+          "grens": "Alleen gelezen actuele root.stateNode.current; eigen leeswerk en rAF in de geprofileerde fase. Identiteit is geen afwezigheid van alle ander renderwerk."
+        },
+        {
+          "ronde": "2-R",
+          "opnamen": [
+            {
+              "reden": "begin",
+              "t": 37605.00000000001,
+              "duur_ms": 1.999999999992724,
+              "nodes": 2111,
+              "toolbar": 1,
+              "context": 2,
+              "geometry": 3,
+              "getPageBounds": null,
+              "toOverlayRect": 4,
+              "nativeLayout": 5,
+              "snapshot": 6,
+              "snapshotLayout": 7,
+              "layoutData": {
+                "id": "layout-11",
+                "version": "af50d3308dd007d8-68",
+                "previewVersion": 0,
+                "reservationsVersion": null,
+                "zoom": 1,
+                "pageCount": 65
+              },
+              "version": "af50d3308dd007d8-68",
+              "generation": "document-1",
+              "mode": "editing",
+              "readOnly": false,
+              "selection": {
+                "story": "body",
+                "from": 97367,
+                "to": 97367,
+                "layoutId": "layout-11"
+              },
+              "typen": [
+                "jee",
+                "yee"
+              ],
+              "actuele_root_gebruikt": true
+            },
+            {
+              "reden": "ArrowLeft-na-rAF",
+              "t": 37685,
+              "duur_ms": 2,
+              "nodes": 2119,
+              "toolbar": 1,
+              "context": 8,
+              "geometry": 3,
+              "getPageBounds": null,
+              "toOverlayRect": 4,
+              "nativeLayout": 5,
+              "snapshot": 9,
+              "snapshotLayout": 7,
+              "layoutData": {
+                "id": "layout-11",
+                "version": "af50d3308dd007d8-68",
+                "previewVersion": 0,
+                "reservationsVersion": null,
+                "zoom": 1,
+                "pageCount": 65
+              },
+              "version": "af50d3308dd007d8-68",
+              "generation": "document-1",
+              "mode": "editing",
+              "readOnly": false,
+              "selection": {
+                "story": "body",
+                "from": 97366,
+                "to": 97367,
+                "layoutId": "layout-11"
+              },
+              "typen": [
+                "jee",
+                "yee"
+              ],
+              "actuele_root_gebruikt": true
+            },
+            {
+              "reden": "ArrowLeft-na-rAF",
+              "t": 37815,
+              "duur_ms": 1,
+              "nodes": 2119,
+              "toolbar": 1,
+              "context": 10,
+              "geometry": 3,
+              "getPageBounds": null,
+              "toOverlayRect": 4,
+              "nativeLayout": 5,
+              "snapshot": 11,
+              "snapshotLayout": 7,
+              "layoutData": {
+                "id": "layout-11",
+                "version": "af50d3308dd007d8-68",
+                "previewVersion": 0,
+                "reservationsVersion": null,
+                "zoom": 1,
+                "pageCount": 65
+              },
+              "version": "af50d3308dd007d8-68",
+              "generation": "document-1",
+              "mode": "editing",
+              "readOnly": false,
+              "selection": {
+                "story": "body",
+                "from": 97365,
+                "to": 97367,
+                "layoutId": "layout-11"
+              },
+              "typen": [
+                "jee",
+                "yee"
+              ],
+              "actuele_root_gebruikt": true
+            },
+            {
+              "reden": "ArrowLeft-na-rAF",
+              "t": 37943,
+              "duur_ms": 1,
+              "nodes": 2119,
+              "toolbar": 1,
+              "context": 12,
+              "geometry": 3,
+              "getPageBounds": null,
+              "toOverlayRect": 4,
+              "nativeLayout": 5,
+              "snapshot": 13,
+              "snapshotLayout": 7,
+              "layoutData": {
+                "id": "layout-11",
+                "version": "af50d3308dd007d8-68",
+                "previewVersion": 0,
+                "reservationsVersion": null,
+                "zoom": 1,
+                "pageCount": 65
+              },
+              "version": "af50d3308dd007d8-68",
+              "generation": "document-1",
+              "mode": "editing",
+              "readOnly": false,
+              "selection": {
+                "story": "body",
+                "from": 97364,
+                "to": 97367,
+                "layoutId": "layout-11"
+              },
+              "typen": [
+                "jee",
+                "yee"
+              ],
+              "actuele_root_gebruikt": true
+            },
+            {
+              "reden": "ArrowLeft-na-rAF",
+              "t": 38062,
+              "duur_ms": 1,
+              "nodes": 2119,
+              "toolbar": 1,
+              "context": 14,
+              "geometry": 3,
+              "getPageBounds": null,
+              "toOverlayRect": 4,
+              "nativeLayout": 5,
+              "snapshot": 15,
+              "snapshotLayout": 7,
+              "layoutData": {
+                "id": "layout-11",
+                "version": "af50d3308dd007d8-68",
+                "previewVersion": 0,
+                "reservationsVersion": null,
+                "zoom": 1,
+                "pageCount": 65
+              },
+              "version": "af50d3308dd007d8-68",
+              "generation": "document-1",
+              "mode": "editing",
+              "readOnly": false,
+              "selection": {
+                "story": "body",
+                "from": 97363,
+                "to": 97367,
+                "layoutId": "layout-11"
+              },
+              "typen": [
+                "jee",
+                "yee"
+              ],
+              "actuele_root_gebruikt": true
+            },
+            {
+              "reden": "ArrowLeft-na-rAF",
+              "t": 38190,
+              "duur_ms": 1,
+              "nodes": 2119,
+              "toolbar": 1,
+              "context": 16,
+              "geometry": 3,
+              "getPageBounds": null,
+              "toOverlayRect": 4,
+              "nativeLayout": 5,
+              "snapshot": 17,
+              "snapshotLayout": 7,
+              "layoutData": {
+                "id": "layout-11",
+                "version": "af50d3308dd007d8-68",
+                "previewVersion": 0,
+                "reservationsVersion": null,
+                "zoom": 1,
+                "pageCount": 65
+              },
+              "version": "af50d3308dd007d8-68",
+              "generation": "document-1",
+              "mode": "editing",
+              "readOnly": false,
+              "selection": {
+                "story": "body",
+                "from": 97362,
+                "to": 97367,
+                "layoutId": "layout-11"
+              },
+              "typen": [
+                "jee",
+                "yee"
+              ],
+              "actuele_root_gebruikt": true
+            },
+            {
+              "reden": "ArrowLeft-na-rAF",
+              "t": 38341,
+              "duur_ms": 2,
+              "nodes": 2119,
+              "toolbar": 1,
+              "context": 18,
+              "geometry": 3,
+              "getPageBounds": null,
+              "toOverlayRect": 4,
+              "nativeLayout": 5,
+              "snapshot": 19,
+              "snapshotLayout": 7,
+              "layoutData": {
+                "id": "layout-11",
+                "version": "af50d3308dd007d8-68",
+                "previewVersion": 0,
+                "reservationsVersion": null,
+                "zoom": 1,
+                "pageCount": 65
+              },
+              "version": "af50d3308dd007d8-68",
+              "generation": "document-1",
+              "mode": "editing",
+              "readOnly": false,
+              "selection": {
+                "story": "body",
+                "from": 97361,
+                "to": 97367,
+                "layoutId": "layout-11"
+              },
+              "typen": [
+                "jee",
+                "yee"
+              ],
+              "actuele_root_gebruikt": true
+            },
+            {
+              "reden": "ArrowLeft-na-rAF",
+              "t": 38480.00000000001,
+              "duur_ms": 0.999999999992724,
+              "nodes": 2119,
+              "toolbar": 1,
+              "context": 20,
+              "geometry": 3,
+              "getPageBounds": null,
+              "toOverlayRect": 4,
+              "nativeLayout": 5,
+              "snapshot": 21,
+              "snapshotLayout": 7,
+              "layoutData": {
+                "id": "layout-11",
+                "version": "af50d3308dd007d8-68",
+                "previewVersion": 0,
+                "reservationsVersion": null,
+                "zoom": 1,
+                "pageCount": 65
+              },
+              "version": "af50d3308dd007d8-68",
+              "generation": "document-1",
+              "mode": "editing",
+              "readOnly": false,
+              "selection": {
+                "story": "body",
+                "from": 97360,
+                "to": 97367,
+                "layoutId": "layout-11"
+              },
+              "typen": [
+                "jee",
+                "yee"
+              ],
+              "actuele_root_gebruikt": true
+            },
+            {
+              "reden": "ArrowLeft-na-rAF",
+              "t": 38599.00000000001,
+              "duur_ms": 1.999999999992724,
+              "nodes": 2119,
+              "toolbar": 1,
+              "context": 22,
+              "geometry": 3,
+              "getPageBounds": null,
+              "toOverlayRect": 4,
+              "nativeLayout": 5,
+              "snapshot": 23,
+              "snapshotLayout": 7,
+              "layoutData": {
+                "id": "layout-11",
+                "version": "af50d3308dd007d8-68",
+                "previewVersion": 0,
+                "reservationsVersion": null,
+                "zoom": 1,
+                "pageCount": 65
+              },
+              "version": "af50d3308dd007d8-68",
+              "generation": "document-1",
+              "mode": "editing",
+              "readOnly": false,
+              "selection": {
+                "story": "body",
+                "from": 97359,
+                "to": 97367,
+                "layoutId": "layout-11"
+              },
+              "typen": [
+                "jee",
+                "yee"
+              ],
+              "actuele_root_gebruikt": true
+            },
+            {
+              "reden": "einde",
+              "t": 38954,
+              "duur_ms": 3,
+              "nodes": 2119,
+              "toolbar": 1,
+              "context": 22,
+              "geometry": 3,
+              "getPageBounds": null,
+              "toOverlayRect": 4,
+              "nativeLayout": 5,
+              "snapshot": 23,
+              "snapshotLayout": 7,
+              "layoutData": {
+                "id": "layout-11",
+                "version": "af50d3308dd007d8-68",
+                "previewVersion": 0,
+                "reservationsVersion": null,
+                "zoom": 1,
+                "pageCount": 65
+              },
+              "version": "af50d3308dd007d8-68",
+              "generation": "document-1",
+              "mode": "editing",
+              "readOnly": false,
+              "selection": {
+                "story": "body",
+                "from": 97359,
+                "to": 97367,
+                "layoutId": "layout-11"
+              },
+              "typen": [
+                "jee",
+                "yee"
+              ],
+              "actuele_root_gebruikt": true
+            }
+          ],
+          "grens": "Alleen gelezen actuele root.stateNode.current; eigen leeswerk en rAF in de geprofileerde fase. Identiteit is geen afwezigheid van alle ander renderwerk."
+        }
+      ],
+      "beelden": [
+        {
+          "beeld": "selectie-react-r/native-2-R/selectie-gereed.png",
+          "documentvak_RGB_exact": true,
+          "volledige_verschil_bbox": [
+            6,
+            159,
+            74,
+            161
+          ]
+        },
+        {
+          "beeld": "selectie-react-r/native-3-R/selectie-gereed.png",
+          "documentvak_RGB_exact": true,
+          "volledige_verschil_bbox": [
+            6,
+            159,
+            800,
+            997
+          ]
+        },
+        {
+          "beeld": "sneltoets-filter-bron/native-1-S/selectie-gereed.png",
+          "documentvak_RGB_exact": true,
+          "volledige_verschil_bbox": [
+            11,
+            4,
+            126,
+            34
+          ]
+        },
+        {
+          "beeld": "sneltoets-filter-bron/native-2-S/selectie-gereed.png",
+          "documentvak_RGB_exact": true,
+          "volledige_verschil_bbox": null
+        },
+        {
+          "beeld": "sneltoets-filter-bron/native-3-R/selectie-gereed.png",
+          "documentvak_RGB_exact": true,
+          "volledige_verschil_bbox": [
+            285,
+            982,
+            800,
+            997
+          ]
+        },
+        {
+          "beeld": "sneltoets-filter-bron/native-4-S/selectie-gereed.png",
+          "documentvak_RGB_exact": true,
+          "volledige_verschil_bbox": [
+            6,
+            159,
+            74,
+            161
+          ]
+        },
+        {
+          "beeld": "sneltoets-filter-bron/native-5-S/selectie-gereed.png",
+          "documentvak_RGB_exact": true,
+          "volledige_verschil_bbox": [
+            6,
+            159,
+            74,
+            161
+          ]
+        },
+        {
+          "beeld": "sneltoets-filter-bron/native-6-R/selectie-gereed.png",
+          "documentvak_RGB_exact": true,
+          "volledige_verschil_bbox": [
+            6,
+            159,
+            74,
+            161
+          ]
+        },
+        {
+          "beeld": "1-S/navigatie-F5.png",
+          "vak": [
+            0,
+            184,
+            1430,
+            979
+          ],
+          "RGB_exact": false,
+          "uitsluitend_exacte_cursorpixels": [
+            [
+              397,
+              292,
+              [
+                31,
+                31,
+                31
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              398,
+              292,
+              [
+                31,
+                31,
+                31
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              397,
+              293,
+              [
+                31,
+                31,
+                31
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              398,
+              293,
+              [
+                31,
+                31,
+                31
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              397,
+              294,
+              [
+                31,
+                31,
+                31
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              398,
+              294,
+              [
+                31,
+                31,
+                31
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              397,
+              295,
+              [
+                31,
+                31,
+                31
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              398,
+              295,
+              [
+                31,
+                31,
+                31
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              397,
+              296,
+              [
+                31,
+                31,
+                31
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              398,
+              296,
+              [
+                121,
+                96,
+                72
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              397,
+              297,
+              [
+                95,
+                77,
+                60
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              398,
+              297,
+              [
+                251,
+                190,
+                132
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              397,
+              298,
+              [
+                214,
+                163,
+                115
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              398,
+              298,
+              [
+                208,
+                159,
+                112
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              397,
+              299,
+              [
+                251,
+                190,
+                132
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              398,
+              299,
+              [
+                143,
+                112,
+                82
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              397,
+              300,
+              [
+                251,
+                190,
+                132
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              398,
+              300,
+              [
+                142,
+                111,
+                82
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              397,
+              301,
+              [
+                212,
+                162,
+                114
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              398,
+              301,
+              [
+                207,
+                158,
+                112
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              397,
+              302,
+              [
+                95,
+                77,
+                60
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              398,
+              302,
+              [
+                248,
+                187,
+                130
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              397,
+              303,
+              [
+                31,
+                31,
+                31
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              398,
+              303,
+              [
+                90,
+                73,
+                58
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              397,
+              304,
+              [
+                31,
+                31,
+                31
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              398,
+              304,
+              [
+                31,
+                31,
+                31
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              397,
+              305,
+              [
+                31,
+                31,
+                31
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              398,
+              305,
+              [
+                31,
+                31,
+                31
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              397,
+              306,
+              [
+                31,
+                31,
+                31
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ],
+            [
+              398,
+              306,
+              [
+                31,
+                31,
+                31
+              ],
+              [
+                237,
+                237,
+                237
+              ]
+            ]
+          ],
+          "volledige_verschil_bbox": [
+            397,
+            292,
+            399,
+            307
+          ]
+        },
+        {
+          "beeld": "2-S/navigatie-F5.png",
+          "vak": [
+            0,
+            184,
+            1430,
+            979
+          ],
+          "RGB_exact": true,
+          "uitsluitend_exacte_cursorpixels": [],
+          "volledige_verschil_bbox": null
+        }
+      ],
+      "documentvak": [
+        300,
+        184,
+        1430,
+        979
+      ],
+      "ongeprofileerde_reeks": [
+        {
+          "ronde": "3-R",
+          "invoer_ms": 10341,
+          "selectie_ms": 1251
+        },
+        {
+          "ronde": "4-S",
+          "invoer_ms": 9499,
+          "selectie_ms": 1093
+        },
+        {
+          "ronde": "5-S",
+          "invoer_ms": 10016,
+          "selectie_ms": 1134
+        },
+        {
+          "ronde": "6-R",
+          "invoer_ms": 9688,
+          "selectie_ms": 1051
+        }
+      ],
+      "gemiddelden_ms": {
+        "R": {
+          "invoer_ms": 10014.5,
+          "selectie_ms": 1151
+        },
+        "S": {
+          "invoer_ms": 9757.5,
+          "selectie_ms": 1113.5
+        }
+      },
+      "grenzen": "Eén fixture/eigen host,65pagina’s/128tabellen,1440x1000,DPR1. Getypte1110ASCII/2ms tot bron/renderlijst plus twee rAF, geen fysieke paint/FPS of garantie op koude OS/fontcaches. Telling en sampler zijn aparte processen met eigen meetkosten; hun tijden zijn geen snelheidsvergelijking. F5 en scopes getoetst, geen volledige sneltoets-/Writer-/andere module-/platformacceptatie."
+    },
+    "referenties": {
+      "bestaande_desktopreferenties_exact": 124,
+      "oudere_binaries_exact": 5,
+      "standaarddist_byte_mode_mtime_exact": 529,
+      "vendor_kern_exact": true,
+      "sneltoetsfilter_en_nieuwe_scopeproef": true,
+      "SDK_bytes_exact_aan_P": true,
+      "nieuwe_binaries": 1,
+      "totaal_desktopreferenties": 125
+    }
+  },
+  "selectieprofielen_R": {
+    "bron": "diagnose/analyse-profiel.json",
+    "samples": [
+      162,
+      219
+    ],
+    "inspectie_stacklidmaatschappen": [
+      29,
+      25
+    ],
+    "tabelgrepen_stacklidmaatschappen": [
+      16,
+      15
+    ],
+    "spellingcontrole_stacklidmaatschappen": [
+      0,
+      46
+    ],
+    "observatie": "Beide processen: tien actuele-rootopnamen rond acht ArrowLeft, dezelfde toolbar/geometrie/native-layout/snapshot-layout en bronversie; negen verschillende context-/snapshotobjecten. Dit bewijst een overblijvend contextverversingspad, geen veilige reden om bron-/cel-/modus-/sleeplifecycle over te slaan.",
+    "grens": "Eigen rootlezingen/rAF en doorsturende DOM/wachtrijmethoden voegen meetkosten toe; stacks overlappen en zijn geen exclusieve CPUtijd. Inspector gelabeld, indirect appwerk niet uitgesloten. Geen tijdlijn uit nulsamplerklokken en geen R/S-prestatieclaim uit de profilerprocessen."
+  },
+  "afkeuringen": [
+    "Twee negatieve nieuwe scopeproeven falen op de oude bron door onnodige focus-/vlaklezing. Dit is de bedoelde regressiereferentie; vier overige scopeproeven slagen al.",
+    "Eerste strikte F5-beeldassert weigert dertig pixels in1-S. Vergrote uitsneden bevestigen uitsluitend de knipperende invoercursor: exact2x15pixels op(397,292)-(399,307). Alleen de vastgelegde dertig coördinaten/RGB-paren toegestaan; alle andere inhoudspixels exact. Tweede S-F5-beeld volledig exact binnen dezelfde crop. Geen identieke cursorblinkfase geclaimd."
+  ],
+  "visueel": "Negen geslaagde native processen behouden ieder1110extra tekens,128tabellen XML-exact, styles/settings bytegelijk, oorspronkelijke proefkopie, bronexacte Undo/Redo en selectie8posities. Alle27DOM-grepen en acht documentbeeldparen(300,184)-(1430,979) exact. F5 opent/sluit in R en beide S-processen de echte Outline met dezelfde inhoud, zonder bron-/selectie-/versiewijziging. Beide F5-beelden bekeken; één uitsluitend met de exacte cursoruitzondering, de andere inhoudscrop exact. Geen volledige navigatie-/thema-/65pagina-/statusbalkselectietelleracceptatie.",
+  "grenzen": "Eén beperkte R/S/S/R-reeks, twee processen per variant, kleine gemiddelde verschillen en duidelijke spreiding; laatste R-selectie is sneller dan beide S-ronden. Geen consistente algemene snelheids- of volledige Writer-acceptatie. Ernstige invoer-/selectielag, eerdere15.839ms-P-uitschieter, selectieteller en gezamenlijke mutatie/Undo/Redo/laad/herstelrace blijven open. Geen volledige DOCX-pakketbytegelijkheid of fysieke paint/FPS-acceptatie. Geen Windows/macOS/ARM, overige editie/schema of release/CI-acceptatie. Geen Rust-testsuite opnieuw uitgevoerd bij ongewijzigde Rust-bron; geen issue of migratiegebied gesloten. Geïnstalleerde app, launcher, gebruikersdocumenten, profielen, vensters en hoofdkopie met andere schrijver ongemoeid.",
+  "volgende_stap": "S als functioneel getoetste bronbasis voor minder DOM-zoekwerk. Meet resterende pagina-/JSX-/React-opbouw bij stabiele layout-id en werkelijke selectie, zonder context-/cel-/bron-/modus-/sleeplifecycle weg te memoïseren. Bind invoerkaarten/payloads apart aan bron, revisie en verse frame-lease; geen FIFOwachten verwijderen. Overige issues/Rust daarna, Database laatst.",
+  "bewijs": {
+    "archief": "2026-12-02-writer-sneltoets-filter.tar.gz",
+    "sha256": "dcdf6fcb9500b6c5c30d60a1d5dc09eda22a9cb518b77530ad68153bf633798d",
+    "bytes": 12999547,
+    "leden": 149,
+    "manifest_sha256": "524811e5cac38fb3ac77aad4ffc1056d58799cfaeb7c8bb839e69b4ba5beb9a6"
+  }
+}

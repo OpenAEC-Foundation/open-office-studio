@@ -119,6 +119,8 @@ export function useSneltoetsen(
   useEffect(() => {
     function toets(e: KeyboardEvent) {
       if (e.defaultPrevented || e.repeat || !recent.current.zichtbaar) return;
+      const gevonden = recent.current.toetsen.find((s) => past(s.toets, e));
+      if (!gevonden) return;
       const actief = document.activeElement;
       const doel = e.target instanceof Element ? e.target : actief;
       if (doel?.closest(".office-backstage, [role='dialog'], dialog")) return;
@@ -126,8 +128,7 @@ export function useSneltoetsen(
       if (!editor) return;
       if (actief && actief !== document.body && !editor.contains(actief))
         return;
-      const gevonden = recent.current.toetsen.find((s) => past(s.toets, e));
-      if (!gevonden || gevonden.beschikbaar?.() === false) return;
+      if (gevonden.beschikbaar?.() === false) return;
       e.preventDefault();
       e.stopPropagation();
       gevonden.uitvoeren();
