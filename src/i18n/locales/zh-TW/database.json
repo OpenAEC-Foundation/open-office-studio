@@ -667,7 +667,9 @@
       "deleted": "Field ‘{{field}}’ deleted",
       "added": "Field ‘{{field}}’ added",
       "keySet": "Primary key set to ({{fields}})",
-      "keyRemoved": "Primary key removed"
+      "keyRemoved": "Primary key removed",
+      "indexSet": "已設定 ‘{{field}}’ 的索引",
+      "indexRemoved": "已移除 ‘{{field}}’ 的索引"
     },
     "changeType": {
       "title": "Change data type",
@@ -697,6 +699,7 @@
       "length": "Length of {{field}}",
       "required": "{{field}} is required",
       "default": "Default value of {{field}}",
+      "index": "{{field}} 的索引",
       "apply": "Apply change to {{field}}",
       "revert": "Revert change to {{field}}",
       "delete": "Delete {{field}}",
@@ -714,7 +717,13 @@
       "length": "Length",
       "required": "Required",
       "default": "Default Value",
+      "index": "索引",
       "actions": "Actions"
+    },
+    "indexed": {
+      "none": "否",
+      "duplicates": "是（可重複）",
+      "unique": "是（不可重複）"
     },
     "originAccess": "Taken from the Access original",
     "originWorkingCopy": "Created in the working copy",

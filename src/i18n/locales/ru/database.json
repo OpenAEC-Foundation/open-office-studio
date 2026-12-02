@@ -742,7 +742,9 @@
       "deleted": "Field ‘{{field}}’ deleted",
       "added": "Field ‘{{field}}’ added",
       "keySet": "Primary key set to ({{fields}})",
-      "keyRemoved": "Primary key removed"
+      "keyRemoved": "Primary key removed",
+      "indexSet": "Индекс для поля ‘{{field}}’ задан",
+      "indexRemoved": "Индекс для поля ‘{{field}}’ удалён"
     },
     "changeType": {
       "title": "Change data type",
@@ -772,6 +774,7 @@
       "length": "Length of {{field}}",
       "required": "{{field}} is required",
       "default": "Default value of {{field}}",
+      "index": "Индексирование поля {{field}}",
       "apply": "Apply change to {{field}}",
       "revert": "Revert change to {{field}}",
       "delete": "Delete {{field}}",
@@ -789,7 +792,13 @@
       "length": "Length",
       "required": "Required",
       "default": "Default Value",
+      "index": "Индексированное поле",
       "actions": "Actions"
+    },
+    "indexed": {
+      "none": "Нет",
+      "duplicates": "Да (допускаются совпадения)",
+      "unique": "Да (совпадения не допускаются)"
     },
     "originAccess": "Taken from the Access original",
     "originWorkingCopy": "Created in the working copy",

@@ -192,6 +192,13 @@ export class SqliteWerkkopie implements Werkkopie {
         if (r[4] !== null && r[4] !== undefined) veld.standaard = standaardUit(String(r[4]));
         return veld;
       });
+      // Losse index (CREATE INDEX) op precies één veld: die toont het tabelontwerp bij het veld.
+      for (const r of this.alle(`PRAGMA index_list(${citeer(naam)})`)) {
+        if (String(r[3]) !== "c" || Number(r[4]) || !kl(String(r[1])).startsWith(`${kl(naam)}.`)) continue;
+        const kol = this.alle(`PRAGMA index_info(${citeer(String(r[1]))})`);
+        const veld = kol.length === 1 ? velden.find((v) => v.naam === kol[0][2]) : undefined;
+        if (veld && !veld.index) veld.index = { naam: String(r[1]).slice(naam.length + 1), uniek: !!Number(r[2]) };
+      }
       kaart.set(kl(naam), {
         naam,
         kolommen: velden.map((v) => ({ naam: v.naam, soort: v.soort })),

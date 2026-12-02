@@ -667,7 +667,9 @@
       "deleted": "Field ‘{{field}}’ deleted",
       "added": "Field ‘{{field}}’ added",
       "keySet": "Primary key set to ({{fields}})",
-      "keyRemoved": "Primary key removed"
+      "keyRemoved": "Primary key removed",
+      "indexSet": "‘{{field}}’에 인덱스를 설정했습니다",
+      "indexRemoved": "‘{{field}}’의 인덱스를 제거했습니다"
     },
     "changeType": {
       "title": "Change data type",
@@ -697,6 +699,7 @@
       "length": "Length of {{field}}",
       "required": "{{field}} is required",
       "default": "Default value of {{field}}",
+      "index": "{{field}}의 인덱스",
       "apply": "Apply change to {{field}}",
       "revert": "Revert change to {{field}}",
       "delete": "Delete {{field}}",
@@ -714,7 +717,13 @@
       "length": "Length",
       "required": "Required",
       "default": "Default Value",
+      "index": "인덱스",
       "actions": "Actions"
+    },
+    "indexed": {
+      "none": "아니요",
+      "duplicates": "예 (중복 가능)",
+      "unique": "예 (중복 불가능)"
     },
     "originAccess": "Taken from the Access original",
     "originWorkingCopy": "Created in the working copy",

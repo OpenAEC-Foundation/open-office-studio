@@ -667,7 +667,9 @@
       "deleted": "Field ‘{{field}}’ deleted",
       "added": "Field ‘{{field}}’ added",
       "keySet": "Primary key set to ({{fields}})",
-      "keyRemoved": "Primary key removed"
+      "keyRemoved": "Primary key removed",
+      "indexSet": "‘{{field}}’ にインデックスを設定しました",
+      "indexRemoved": "‘{{field}}’ のインデックスを削除しました"
     },
     "changeType": {
       "title": "Change data type",
@@ -697,6 +699,7 @@
       "length": "Length of {{field}}",
       "required": "{{field}} is required",
       "default": "Default value of {{field}}",
+      "index": "{{field}} のインデックス",
       "apply": "Apply change to {{field}}",
       "revert": "Revert change to {{field}}",
       "delete": "Delete {{field}}",
@@ -714,7 +717,13 @@
       "length": "Length",
       "required": "Required",
       "default": "Default Value",
+      "index": "インデックス",
       "actions": "Actions"
+    },
+    "indexed": {
+      "none": "なし",
+      "duplicates": "あり (重複可)",
+      "unique": "あり (重複不可)"
     },
     "originAccess": "Taken from the Access original",
     "originWorkingCopy": "Created in the working copy",

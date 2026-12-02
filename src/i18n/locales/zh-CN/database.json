@@ -667,7 +667,9 @@
       "deleted": "字段“{{field}}”已删除",
       "added": "字段“{{field}}”已添加",
       "keySet": "主键已设置为（{{fields}}）",
-      "keyRemoved": "主键已删除"
+      "keyRemoved": "主键已删除",
+      "indexSet": "已设置 “{{field}}” 的索引",
+      "indexRemoved": "已删除 “{{field}}” 的索引"
     },
     "changeType": {
       "title": "更改数据类型",
@@ -697,6 +699,7 @@
       "length": "{{field}} 的长度",
       "required": "{{field}} 为必填项",
       "default": "{{field}} 的默认值",
+      "index": "{{field}} 的索引",
       "apply": "应用对 {{field}} 的更改",
       "revert": "撤消对 {{field}} 的更改",
       "delete": "删除 {{field}}",
@@ -714,7 +717,13 @@
       "length": "长度",
       "required": "必需",
       "default": "默认值",
+      "index": "索引",
       "actions": "操作"
+    },
+    "indexed": {
+      "none": "无",
+      "duplicates": "有（有重复）",
+      "unique": "有（无重复）"
     },
     "originAccess": "取自 Access 原始文件",
     "originWorkingCopy": "在工作副本中创建",

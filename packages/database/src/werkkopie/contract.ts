@@ -28,6 +28,8 @@ export interface VeldSchema {
   verplicht?: boolean;
   primair?: boolean;
   standaard?: Waarde;
+  /** Losse index op alleen dit veld (naam zonder tabelvoorvoegsel); alleen bij het lezen gevuld. */
+  index?: { naam: string; uniek: boolean };
 }
 
 export interface TabelSchema {

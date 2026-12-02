@@ -692,7 +692,9 @@
       "deleted": "Field ‘{{field}}’ deleted",
       "added": "Field ‘{{field}}’ added",
       "keySet": "Primary key set to ({{fields}})",
-      "keyRemoved": "Primary key removed"
+      "keyRemoved": "Primary key removed",
+      "indexSet": "Index on ‘{{field}}’ set",
+      "indexRemoved": "Index on ‘{{field}}’ removed"
     },
     "changeType": {
       "title": "Change data type",
@@ -722,6 +724,7 @@
       "length": "Length of {{field}}",
       "required": "{{field}} is required",
       "default": "Default value of {{field}}",
+      "index": "Indexing of {{field}}",
       "apply": "Apply change to {{field}}",
       "revert": "Revert change to {{field}}",
       "delete": "Delete {{field}}",
@@ -739,7 +742,13 @@
       "length": "Length",
       "required": "Required",
       "default": "Default Value",
+      "index": "Indexed",
       "actions": "Actions"
+    },
+    "indexed": {
+      "none": "No",
+      "duplicates": "Yes (duplicates allowed)",
+      "unique": "Yes (unique)"
     },
     "originAccess": "Taken from the Access original",
     "originWorkingCopy": "Created in the working copy",
