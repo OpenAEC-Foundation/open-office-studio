@@ -18,6 +18,7 @@ import type { AppPdfKeuze } from "./PdfOpties";
 import { bereidIfcxOpslag } from "../ifcx/opslag";
 import { MIME, type IfcxBron } from "../ifcx/dossier";
 import { presentatieVariant, PPSX_MIME } from "../presentatie/bestandsvariant";
+import { comprimeerAfbeeldingen } from "../tekst/afbeelding/comprimeren";
 
 /** Wat de gebruiker in Opslaan als heeft gekozen. */
 export interface OpslaanKeuze {
@@ -42,6 +43,8 @@ export interface OpslaanKeuze {
   wachtwoord?: string;
   /** PDF uit de app zelf: kwaliteit en inhoud. */
   pdf?: AppPdfKeuze;
+  /** Tekstdocument in het eigen formaat: grote afbeeldingen verkleinen. */
+  comprimeerAfbeeldingen?: boolean;
 }
 
 /** Kenmerken van het geopende document die bij opslaan meetellen. */
@@ -181,7 +184,10 @@ export async function bewaarInFormaat(
     // Het eigen formaat heeft geen exportmodule nodig: zo kan opslaan nooit
     // stranden op een onderdeel dat nog van de server moet komen.
     const klaar = await bereidOpslag({
-      bytes,
+      bytes:
+        soort === "docx" && keuze.comprimeerAfbeeldingen
+          ? (await comprimeerAfbeeldingen(bytes)).bytes
+          : bytes,
       soort,
       ext: keuze.ext,
       bron,
