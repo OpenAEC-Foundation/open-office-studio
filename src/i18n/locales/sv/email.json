@@ -208,7 +208,8 @@
     "tabs": {
       "start": "Start",
       "view": "Visa",
-      "tools": "Verktyg"
+      "tools": "Verktyg",
+      "folder": "Mapp"
     },
     "groups": {
       "new": "Nytt",
@@ -220,7 +221,8 @@
       "sort": "Sortera",
       "message": "Meddelande",
       "accounts": "Konton",
-      "folders": "Mappar"
+      "folders": "Mappar",
+      "move": "Flytta"
     },
     "withShortcut": "{{action}} · {{shortcut}}",
     "fetch": "Hämta meddelanden",
@@ -243,7 +245,14 @@
     "ascending": "Stigande",
     "descending": "Fallande",
     "viewSource": "Visa källa",
-    "accountSettings": "Kontoinställningar"
+    "accountSettings": "Kontoinställningar",
+    "junk": "Skräp",
+    "junkTitle": "Flytta till Skräppost · {{shortcut}}",
+    "markAllRead": "Markera alla som lästa",
+    "markAllReadTitle": "Markera alla inlästa meddelanden i den här mappen som lästa",
+    "newSubfolder": "Ny undermapp",
+    "expandAll": "Expandera alla",
+    "collapseAll": "Komprimera alla"
   },
   "studio": {
     "errors": {
@@ -320,7 +329,8 @@
     "source": {
       "title": "Meddelandekälla",
       "saveAs": "Spara som {{extension}}"
-    }
+    },
+    "noJunkFolder": "Det här kontot har ingen mapp för skräppost."
   },
   "address": {
     "invalid": "Ogiltig adress: {{address}}",
@@ -342,7 +352,9 @@
     "loading": "Läser in mappar…",
     "unread_one": "{{count}} oläst",
     "unread_other": "{{count}} olästa",
-    "inbox": "Inkorg"
+    "inbox": "Inkorg",
+    "expand": "Expandera {{folder}}",
+    "collapse": "Komprimera {{folder}}"
   },
   "reader": {
     "loadingMessage": "Läser in meddelande…",
@@ -1002,6 +1014,105 @@
         "revoked": "certifikatet har återkallats",
         "unknownIssuer": "certifikatet har inte utfärdats av en betrodd certifikatutfärdare (möjligen självsignerat)",
         "wrongName": "certifikatet hör inte till namnet {{host}}; använd servernamnet som anges i certifikatet"
+      }
+    }
+  },
+  "nav": {
+    "label": "Navigering",
+    "mail": "E-post",
+    "calendar": "Kalender"
+  },
+  "agenda": {
+    "new": "Ny händelse",
+    "today": "Idag",
+    "previous": "Föregående",
+    "next": "Nästa",
+    "groups": {
+      "goTo": "Gå till",
+      "arrange": "Ordna",
+      "item": "Händelse",
+      "share": "Dela"
+    },
+    "views": {
+      "day": "Dag",
+      "workWeek": "Arbetsvecka",
+      "week": "Vecka",
+      "month": "Månad"
+    },
+    "open": "Öppna",
+    "duplicate": "Duplicera",
+    "undo": "Ångra",
+    "invite": "Bjud in",
+    "inviteTitle": "Skicka händelsen som inbjudan (.ics) via e-post",
+    "import": {
+      "action": "Importera",
+      "title": "Importera en .ics-fil till kalendern",
+      "failed": "{{name}} kunde inte läsas som kalender.",
+      "done": "Kalendern uppdaterad: {{added}} nya, {{updated}} uppdaterade, {{removed}} borttagna, {{skipped}} överhoppade."
+    },
+    "export": {
+      "action": "Exportera",
+      "title": "Spara hela kalendern som .ics",
+      "empty": "Kalendern är tom; det finns inget att exportera.",
+      "fileName": "kalender"
+    },
+    "sidePane": "Sidopanel",
+    "calendars": "Kalendrar",
+    "localCalendar": "På den här datorn",
+    "weekNumber": "Vecka {{week}}",
+    "empty": "Inga händelser under den här perioden. Dubbelklicka eller dra i rutnätet för att skapa en.",
+    "allDay": "Heldag",
+    "noTitle": "(Ingen titel)",
+    "more": "+{{count}} till",
+    "saveFailed": "Kalendern kunde inte sparas: lagringen är full eller blockerad.",
+    "delete": {
+      "title": "Ta bort händelse",
+      "text": "Ta bort ”{{title}}”?",
+      "seriesText": "”{{title}}” är en återkommande händelse. Vad vill du ta bort?",
+      "series": "Hela serien",
+      "occurrence": "Endast denna förekomst",
+      "confirm": "Ta bort"
+    },
+    "addToCalendar": "Lägg till i kalendern",
+    "addToCalendarTitle": "Lägg in den här inbjudan i din kalender",
+    "dialog": {
+      "newTitle": "Ny händelse",
+      "editTitle": "Händelse",
+      "scope": "Ändra",
+      "scopeSeries": "Hela serien",
+      "scopeOccurrence": "Endast denna förekomst ({{date}})",
+      "title": "Titel",
+      "titleRequired": "Ge händelsen en titel.",
+      "location": "Plats",
+      "start": "Start",
+      "end": "Slut",
+      "endBeforeStart": "Slutet ligger före starten.",
+      "timeZone": "Tiderna har räknats om från tidszonen {{zone}}.",
+      "attendees": "Deltagare (e-postadresser)",
+      "organizer": "Arrangör: {{email}}",
+      "description": "Beskrivning"
+    },
+    "repeat": {
+      "label": "Upprepa",
+      "none": "Upprepas inte",
+      "daily": "Varje dag",
+      "weekdays": "Varje vardag (mån–fre)",
+      "weekly": "Varje vecka på {{day}}",
+      "biweekly": "Varannan vecka på {{day}}",
+      "monthly": "Varje månad den {{date}}",
+      "monthlyNth": "Varje månad den {{nth}} {{day}}",
+      "yearly": "Varje år",
+      "custom": "Egen regel",
+      "until": "Upprepa till",
+      "untilHint": "Lämna tomt för inget slutdatum",
+      "fromFile": "Den här serien följer en regel från filen. Kalendern visar bara den första förekomsten och skriver tillbaka regeln oförändrad.",
+      "nth": {
+        "1": "första",
+        "2": "andra",
+        "3": "tredje",
+        "4": "fjärde",
+        "5": "femte",
+        "last": "sista"
       }
     }
   }

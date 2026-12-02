@@ -210,7 +210,8 @@
     "tabs": {
       "start": "Domů",
       "view": "Zobrazení",
-      "tools": "Nástroje"
+      "tools": "Nástroje",
+      "folder": "Složka"
     },
     "groups": {
       "new": "Nová",
@@ -222,7 +223,8 @@
       "sort": "Seřadit",
       "message": "Zpráva",
       "accounts": "Účty",
-      "folders": "Složky"
+      "folders": "Složky",
+      "move": "Přesunout"
     },
     "withShortcut": "{{action}} · {{shortcut}}",
     "fetch": "Stáhnout zprávy",
@@ -245,7 +247,14 @@
     "ascending": "Vzestupně",
     "descending": "Sestupně",
     "viewSource": "Zobrazit zdroj",
-    "accountSettings": "Nastavení účtu"
+    "accountSettings": "Nastavení účtu",
+    "junk": "Nevyžádaná",
+    "junkTitle": "Přesunout do nevyžádané pošty · {{shortcut}}",
+    "markAllRead": "Označit vše jako přečtené",
+    "markAllReadTitle": "Označit všechny načtené zprávy v této složce jako přečtené",
+    "newSubfolder": "Nová podsložka",
+    "expandAll": "Rozbalit vše",
+    "collapseAll": "Sbalit vše"
   },
   "studio": {
     "errors": {
@@ -330,7 +339,8 @@
     "source": {
       "title": "Zdroj zprávy",
       "saveAs": "Uložit jako {{extension}}"
-    }
+    },
+    "noJunkFolder": "Tento účet nemá složku pro nevyžádanou poštu."
   },
   "address": {
     "invalid": "Neplatná adresa: {{address}}",
@@ -354,7 +364,9 @@
     "unread_few": "{{count}} nepřečtené",
     "unread_many": "{{count}} nepřečtené",
     "unread_other": "{{count}} nepřečtených",
-    "inbox": "Doručená pošta"
+    "inbox": "Doručená pošta",
+    "expand": "Rozbalit {{folder}}",
+    "collapse": "Sbalit {{folder}}"
   },
   "reader": {
     "loadingMessage": "Načítání zprávy…",
@@ -1020,6 +1032,105 @@
         "revoked": "certifikát byl odvolán",
         "unknownIssuer": "certifikát nevydala důvěryhodná certifikační autorita (možná je podepsaný sám sebou)",
         "wrongName": "certifikát nepatří k názvu {{host}}; použijte název serveru uvedený v certifikátu"
+      }
+    }
+  },
+  "nav": {
+    "label": "Navigace",
+    "mail": "E-mail",
+    "calendar": "Kalendář"
+  },
+  "agenda": {
+    "new": "Nová událost",
+    "today": "Dnes",
+    "previous": "Předchozí",
+    "next": "Další",
+    "groups": {
+      "goTo": "Přejít na",
+      "arrange": "Uspořádat",
+      "item": "Událost",
+      "share": "Sdílet"
+    },
+    "views": {
+      "day": "Den",
+      "workWeek": "Pracovní týden",
+      "week": "Týden",
+      "month": "Měsíc"
+    },
+    "open": "Otevřít",
+    "duplicate": "Duplikovat",
+    "undo": "Zpět",
+    "invite": "Pozvat",
+    "inviteTitle": "Odeslat událost jako pozvánku (.ics) e-mailem",
+    "import": {
+      "action": "Importovat",
+      "title": "Importovat soubor .ics do kalendáře",
+      "failed": "{{name}} nelze přečíst jako kalendář.",
+      "done": "Kalendář aktualizován: nové {{added}}, aktualizované {{updated}}, odstraněné {{removed}}, přeskočené {{skipped}}."
+    },
+    "export": {
+      "action": "Exportovat",
+      "title": "Uložit celý kalendář jako .ics",
+      "empty": "Kalendář je prázdný; není co exportovat.",
+      "fileName": "kalendar"
+    },
+    "sidePane": "Boční panel",
+    "calendars": "Kalendáře",
+    "localCalendar": "V tomto počítači",
+    "weekNumber": "Týden {{week}}",
+    "empty": "V tomto období nejsou žádné události. Dvakrát klikněte nebo táhněte v mřížce a vytvořte ji.",
+    "allDay": "Celý den",
+    "noTitle": "(Bez názvu)",
+    "more": "+{{count}} další",
+    "saveFailed": "Kalendář nelze uložit: úložiště je plné nebo blokované.",
+    "delete": {
+      "title": "Odstranit událost",
+      "text": "Odstranit „{{title}}“?",
+      "seriesText": "„{{title}}“ je opakovaná událost. Co chcete odstranit?",
+      "series": "Celou řadu",
+      "occurrence": "Jen tento výskyt",
+      "confirm": "Odstranit"
+    },
+    "addToCalendar": "Přidat do kalendáře",
+    "addToCalendarTitle": "Vložit tuto pozvánku do kalendáře",
+    "dialog": {
+      "newTitle": "Nová událost",
+      "editTitle": "Událost",
+      "scope": "Změnit",
+      "scopeSeries": "Celou řadu",
+      "scopeOccurrence": "Jen tento výskyt ({{date}})",
+      "title": "Název",
+      "titleRequired": "Zadejte název události.",
+      "location": "Místo",
+      "start": "Začátek",
+      "end": "Konec",
+      "endBeforeStart": "Konec je před začátkem.",
+      "timeZone": "Časy byly přepočteny z časového pásma {{zone}}.",
+      "attendees": "Účastníci (e-mailové adresy)",
+      "organizer": "Organizátor: {{email}}",
+      "description": "Popis"
+    },
+    "repeat": {
+      "label": "Opakovat",
+      "none": "Neopakuje se",
+      "daily": "Každý den",
+      "weekdays": "Každý pracovní den (po–pá)",
+      "weekly": "Každý týden: {{day}}",
+      "biweekly": "Každý druhý týden: {{day}}",
+      "monthly": "Každý měsíc dne {{date}}.",
+      "monthlyNth": "Každý měsíc: {{nth}} {{day}}",
+      "yearly": "Každý rok",
+      "custom": "Vlastní pravidlo",
+      "until": "Opakovat do",
+      "untilHint": "Ponechte prázdné bez data konce",
+      "fromFile": "Tato řada se řídí pravidlem ze souboru. Kalendář zobrazuje jen první výskyt a pravidlo zapíše zpět beze změny.",
+      "nth": {
+        "1": "první",
+        "2": "druhý",
+        "3": "třetí",
+        "4": "čtvrtý",
+        "5": "pátý",
+        "last": "poslední"
       }
     }
   }

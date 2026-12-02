@@ -212,7 +212,8 @@
     "tabs": {
       "start": "الصفحة الرئيسية",
       "view": "عرض",
-      "tools": "أدوات"
+      "tools": "أدوات",
+      "folder": "مجلد"
     },
     "groups": {
       "new": "جديد",
@@ -224,7 +225,8 @@
       "sort": "فرز",
       "message": "رسالة",
       "accounts": "الحسابات",
-      "folders": "المجلدات"
+      "folders": "المجلدات",
+      "move": "نقل"
     },
     "withShortcut": "{{action}} · {{shortcut}}",
     "fetch": "جلب الرسائل",
@@ -247,7 +249,14 @@
     "ascending": "تصاعدي",
     "descending": "تنازلي",
     "viewSource": "عرض المصدر",
-    "accountSettings": "إعدادات الحساب"
+    "accountSettings": "إعدادات الحساب",
+    "junk": "غير هام",
+    "junkTitle": "نقل إلى البريد غير الهام · {{shortcut}}",
+    "markAllRead": "تعليم الكل كمقروء",
+    "markAllReadTitle": "تعليم كل الرسائل المحمّلة في هذا المجلد كمقروءة",
+    "newSubfolder": "مجلد فرعي جديد",
+    "expandAll": "توسيع الكل",
+    "collapseAll": "طي الكل"
   },
   "studio": {
     "errors": {
@@ -340,7 +349,8 @@
     "source": {
       "title": "مصدر الرسالة",
       "saveAs": "حفظ كـ {{extension}}"
-    }
+    },
+    "noJunkFolder": "لا يحتوي هذا الحساب على مجلد للبريد غير الهام."
   },
   "address": {
     "invalid": "عنوان غير صالح: {{address}}",
@@ -366,7 +376,9 @@
     "unread_few": "{{count}} غير مقروءة",
     "unread_many": "{{count}} غير مقروءة",
     "unread_other": "{{count}} غير مقروءة",
-    "inbox": "البريد الوارد"
+    "inbox": "البريد الوارد",
+    "expand": "توسيع {{folder}}",
+    "collapse": "طي {{folder}}"
   },
   "reader": {
     "loadingMessage": "جارٍ تحميل الرسالة…",
@@ -1038,6 +1050,105 @@
         "revoked": "أُلغيت الشهادة",
         "unknownIssuer": "لم تُصدر الشهادة من جهة إصدار شهادات موثوقة (ربما موقّعة ذاتيًا)",
         "wrongName": "لا تخص الشهادة الاسم {{host}}؛ استخدم اسم الخادم الظاهر على الشهادة"
+      }
+    }
+  },
+  "nav": {
+    "label": "التنقل",
+    "mail": "البريد",
+    "calendar": "التقويم"
+  },
+  "agenda": {
+    "new": "موعد جديد",
+    "today": "اليوم",
+    "previous": "السابق",
+    "next": "التالي",
+    "groups": {
+      "goTo": "انتقال إلى",
+      "arrange": "ترتيب",
+      "item": "موعد",
+      "share": "مشاركة"
+    },
+    "views": {
+      "day": "يوم",
+      "workWeek": "أسبوع العمل",
+      "week": "أسبوع",
+      "month": "شهر"
+    },
+    "open": "فتح",
+    "duplicate": "تكرار",
+    "undo": "تراجع",
+    "invite": "دعوة",
+    "inviteTitle": "إرسال الموعد كدعوة (.ics) بالبريد",
+    "import": {
+      "action": "استيراد",
+      "title": "استيراد ملف .ics إلى التقويم",
+      "failed": "تعذّرت قراءة {{name}} كتقويم.",
+      "done": "تم تحديث التقويم: {{added}} جديد، {{updated}} محدّث، {{removed}} محذوف، {{skipped}} متخطّى."
+    },
+    "export": {
+      "action": "تصدير",
+      "title": "حفظ التقويم كله كملف .ics",
+      "empty": "التقويم فارغ؛ لا يوجد ما يُصدَّر.",
+      "fileName": "taqwim"
+    },
+    "sidePane": "الجزء الجانبي",
+    "calendars": "التقاويم",
+    "localCalendar": "على هذا الكمبيوتر",
+    "weekNumber": "الأسبوع {{week}}",
+    "empty": "لا مواعيد في هذه الفترة. انقر نقرًا مزدوجًا أو اسحب في الشبكة لإنشاء موعد.",
+    "allDay": "طوال اليوم",
+    "noTitle": "(بلا عنوان)",
+    "more": "+{{count}} أخرى",
+    "saveFailed": "تعذّر حفظ التقويم: التخزين ممتلئ أو محظور.",
+    "delete": {
+      "title": "حذف الموعد",
+      "text": "حذف «{{title}}»؟",
+      "seriesText": "«{{title}}» موعد متكرر. ماذا تريد أن تحذف؟",
+      "series": "السلسلة كلها",
+      "occurrence": "هذا التكرار فقط",
+      "confirm": "حذف"
+    },
+    "addToCalendar": "إضافة إلى التقويم",
+    "addToCalendarTitle": "إضافة هذه الدعوة إلى تقويمك",
+    "dialog": {
+      "newTitle": "موعد جديد",
+      "editTitle": "موعد",
+      "scope": "تغيير",
+      "scopeSeries": "السلسلة كلها",
+      "scopeOccurrence": "هذا التكرار فقط ({{date}})",
+      "title": "العنوان",
+      "titleRequired": "أعطِ الموعد عنوانًا.",
+      "location": "المكان",
+      "start": "البداية",
+      "end": "النهاية",
+      "endBeforeStart": "النهاية قبل البداية.",
+      "timeZone": "تم تحويل الأوقات من المنطقة الزمنية {{zone}}.",
+      "attendees": "المشاركون (عناوين البريد)",
+      "organizer": "المنظِّم: {{email}}",
+      "description": "الوصف"
+    },
+    "repeat": {
+      "label": "تكرار",
+      "none": "بدون تكرار",
+      "daily": "كل يوم",
+      "weekdays": "كل يوم عمل (الإثنين–الجمعة)",
+      "weekly": "كل أسبوع يوم {{day}}",
+      "biweekly": "كل أسبوعين يوم {{day}}",
+      "monthly": "كل شهر في اليوم {{date}}",
+      "monthlyNth": "كل شهر في {{nth}} {{day}}",
+      "yearly": "كل سنة",
+      "custom": "قاعدة مخصصة",
+      "until": "تكرار حتى",
+      "untilHint": "اتركه فارغًا لعدم وجود تاريخ انتهاء",
+      "fromFile": "تتبع هذه السلسلة قاعدة من الملف. يعرض التقويم التكرار الأول فقط ويعيد كتابة القاعدة دون تغيير.",
+      "nth": {
+        "1": "الأول",
+        "2": "الثاني",
+        "3": "الثالث",
+        "4": "الرابع",
+        "5": "الخامس",
+        "last": "الأخير"
       }
     }
   }

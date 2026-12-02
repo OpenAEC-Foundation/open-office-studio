@@ -209,7 +209,8 @@
     "tabs": {
       "start": "Home",
       "view": "Visualizza",
-      "tools": "Strumenti"
+      "tools": "Strumenti",
+      "folder": "Cartella"
     },
     "groups": {
       "new": "Nuovo",
@@ -221,7 +222,8 @@
       "sort": "Ordina",
       "message": "Messaggio",
       "accounts": "Account",
-      "folders": "Cartelle"
+      "folders": "Cartelle",
+      "move": "Sposta"
     },
     "withShortcut": "{{action}} · {{shortcut}}",
     "fetch": "Scarica messaggi",
@@ -244,7 +246,14 @@
     "ascending": "Crescente",
     "descending": "Decrescente",
     "viewSource": "Visualizza sorgente",
-    "accountSettings": "Impostazioni account"
+    "accountSettings": "Impostazioni account",
+    "junk": "Indesiderata",
+    "junkTitle": "Sposta in Posta indesiderata · {{shortcut}}",
+    "markAllRead": "Segna tutto come letto",
+    "markAllReadTitle": "Segna come letti tutti i messaggi caricati in questa cartella",
+    "newSubfolder": "Nuova sottocartella",
+    "expandAll": "Espandi tutto",
+    "collapseAll": "Comprimi tutto"
   },
   "studio": {
     "errors": {
@@ -325,7 +334,8 @@
     "source": {
       "title": "Sorgente del messaggio",
       "saveAs": "Salva come {{extension}}"
-    }
+    },
+    "noJunkFolder": "Questo account non ha una cartella per la posta indesiderata."
   },
   "address": {
     "invalid": "Indirizzo non valido: {{address}}",
@@ -348,7 +358,9 @@
     "unread_one": "{{count}} non letto",
     "unread_other": "{{count}} non letti",
     "unread_many": "{{count}} non letti",
-    "inbox": "Posta in arrivo"
+    "inbox": "Posta in arrivo",
+    "expand": "Espandi {{folder}}",
+    "collapse": "Comprimi {{folder}}"
   },
   "reader": {
     "loadingMessage": "Caricamento messaggio…",
@@ -1011,6 +1023,105 @@
         "revoked": "il certificato è stato revocato",
         "unknownIssuer": "il certificato non è stato emesso da un'autorità di certificazione attendibile (forse autofirmato)",
         "wrongName": "il certificato non appartiene al nome {{host}}; usa il nome del server indicato nel certificato"
+      }
+    }
+  },
+  "nav": {
+    "label": "Navigazione",
+    "mail": "Posta",
+    "calendar": "Calendario"
+  },
+  "agenda": {
+    "new": "Nuovo evento",
+    "today": "Oggi",
+    "previous": "Precedente",
+    "next": "Successivo",
+    "groups": {
+      "goTo": "Vai a",
+      "arrange": "Disponi",
+      "item": "Evento",
+      "share": "Condividi"
+    },
+    "views": {
+      "day": "Giorno",
+      "workWeek": "Settimana lavorativa",
+      "week": "Settimana",
+      "month": "Mese"
+    },
+    "open": "Apri",
+    "duplicate": "Duplica",
+    "undo": "Annulla",
+    "invite": "Invita",
+    "inviteTitle": "Invia l’evento come invito (.ics) via e-mail",
+    "import": {
+      "action": "Importa",
+      "title": "Importa un file .ics nel calendario",
+      "failed": "Impossibile leggere {{name}} come calendario.",
+      "done": "Calendario aggiornato: {{added}} nuovi, {{updated}} aggiornati, {{removed}} rimossi, {{skipped}} ignorati."
+    },
+    "export": {
+      "action": "Esporta",
+      "title": "Salva l’intero calendario come .ics",
+      "empty": "Il calendario è vuoto; non c’è nulla da esportare.",
+      "fileName": "calendario"
+    },
+    "sidePane": "Riquadro laterale",
+    "calendars": "Calendari",
+    "localCalendar": "Su questo computer",
+    "weekNumber": "Settimana {{week}}",
+    "empty": "Nessun evento in questo periodo. Fai doppio clic o trascina nella griglia per crearne uno.",
+    "allDay": "Tutto il giorno",
+    "noTitle": "(Senza titolo)",
+    "more": "+{{count}} altri",
+    "saveFailed": "Impossibile salvare il calendario: lo spazio è pieno o bloccato.",
+    "delete": {
+      "title": "Elimina evento",
+      "text": "Eliminare «{{title}}»?",
+      "seriesText": "«{{title}}» è un evento ricorrente. Cosa vuoi eliminare?",
+      "series": "Intera serie",
+      "occurrence": "Solo questa occorrenza",
+      "confirm": "Elimina"
+    },
+    "addToCalendar": "Aggiungi al calendario",
+    "addToCalendarTitle": "Inserisci questo invito nel tuo calendario",
+    "dialog": {
+      "newTitle": "Nuovo evento",
+      "editTitle": "Evento",
+      "scope": "Modifica",
+      "scopeSeries": "L’intera serie",
+      "scopeOccurrence": "Solo questa occorrenza ({{date}})",
+      "title": "Titolo",
+      "titleRequired": "Dai un titolo all’evento.",
+      "location": "Luogo",
+      "start": "Inizio",
+      "end": "Fine",
+      "endBeforeStart": "La fine precede l’inizio.",
+      "timeZone": "Gli orari sono stati convertiti dal fuso orario {{zone}}.",
+      "attendees": "Partecipanti (indirizzi e-mail)",
+      "organizer": "Organizzatore: {{email}}",
+      "description": "Descrizione"
+    },
+    "repeat": {
+      "label": "Ripeti",
+      "none": "Non si ripete",
+      "daily": "Ogni giorno",
+      "weekdays": "Ogni giorno feriale (lun–ven)",
+      "weekly": "Ogni settimana di {{day}}",
+      "biweekly": "Ogni due settimane di {{day}}",
+      "monthly": "Ogni mese il giorno {{date}}",
+      "monthlyNth": "Ogni mese il {{nth}} {{day}}",
+      "yearly": "Ogni anno",
+      "custom": "Regola personalizzata",
+      "until": "Ripeti fino al",
+      "untilHint": "Lascia vuoto per nessuna data di fine",
+      "fromFile": "Questa serie segue una regola del file. Il calendario mostra solo la prima occorrenza e riscrive la regola invariata.",
+      "nth": {
+        "1": "primo",
+        "2": "secondo",
+        "3": "terzo",
+        "4": "quarto",
+        "5": "quinto",
+        "last": "ultimo"
       }
     }
   }

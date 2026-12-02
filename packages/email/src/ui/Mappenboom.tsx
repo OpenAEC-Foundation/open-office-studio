@@ -39,30 +39,57 @@ export interface MapKeuze {
   map: string;
 }
 
+/** Sleutel van een map in de set met ingeklapte onderdelen (een account zelf is alleen het id). */
+export function mapSleutel(accountId: string, pad: string) {
+  return `${accountId}\u0000${pad}`;
+}
+
+export interface BoomRegel {
+  map: Map;
+  diepte: number;
+  /** Paden van de bovenliggende mappen, van boven naar beneden. */
+  ouders: string[];
+  kinderen: number;
+  /** Ongelezen in deze map en alle mappen eronder. */
+  ongelezenTotaal: number;
+}
+
 /** Hiërarchie uit de paden met scheidingsteken; speciale mappen eerst. */
-function boom(mappen: Map[]) {
+export function boom(mappen: Map[]): BoomRegel[] {
   const sorteer = (a: Map, b: Map) => {
     const va = a.speciaal ? VOLGORDE.indexOf(a.speciaal) : -1;
     const vb = b.speciaal ? VOLGORDE.indexOf(b.speciaal) : -1;
     if (va >= 0 || vb >= 0) return (va < 0 ? 99 : va) - (vb < 0 ? 99 : vb);
     return vergelijkTekst(a.naam, b.naam);
   };
-  const uit: { map: Map; diepte: number }[] = [];
-  const kinderen = (ouder: string | null, diepte: number) => {
-    const lijst = mappen.filter((m) => {
-      const deel = m.pad.lastIndexOf(m.scheiding || "/");
-      const ouderPad = deel < 0 ? null : m.pad.slice(0, deel);
-      // Een map waarvan de ouder niet bestaat hoort op het hoogste niveau.
-      const effectief = ouderPad && mappen.some((x) => x.pad === ouderPad) ? ouderPad : null;
-      return effectief === ouder;
-    });
-    for (const map of lijst.sort(sorteer)) {
-      uit.push({ map, diepte });
-      kinderen(map.pad, diepte + 1);
-    }
+  const bekend = new Set(mappen.map((m) => m.pad));
+  const ouderVan = (m: Map) => {
+    const deel = m.pad.lastIndexOf(m.scheiding || "/");
+    const ouderPad = deel < 0 ? null : m.pad.slice(0, deel);
+    // Een map waarvan de ouder niet bestaat hoort op het hoogste niveau.
+    return ouderPad && bekend.has(ouderPad) ? ouderPad : null;
   };
-  kinderen(null, 0);
+  const uit: BoomRegel[] = [];
+  const kinderen = (ouder: string | null, ouders: string[]): number => {
+    let ongelezen = 0;
+    for (const map of mappen.filter((m) => ouderVan(m) === ouder).sort(sorteer)) {
+      const regel: BoomRegel = { map, diepte: ouders.length, ouders, kinderen: 0, ongelezenTotaal: 0 };
+      uit.push(regel);
+      const start = uit.length;
+      const onder = kinderen(map.pad, [...ouders, map.pad]);
+      regel.kinderen = uit.slice(start).filter((r) => r.diepte === ouders.length + 1).length;
+      regel.ongelezenTotaal = (map.ongelezen ?? 0) + onder;
+      ongelezen += regel.ongelezenTotaal;
+    }
+    return ongelezen;
+  };
+  kinderen(null, []);
   return uit;
+}
+
+/** Alleen de regels waarvan geen bovenliggende map is ingeklapt. */
+export function zichtbareRegels(regels: BoomRegel[], accountId: string, ingeklapt: Set<string>) {
+  return regels.filter((r) => !r.ouders.some((pad) => ingeklapt.has(mapSleutel(accountId, pad))));
 }
 
 export function Mappenboom({
@@ -79,7 +106,8 @@ export function Mappenboom({
   actief: MapKeuze | null;
   kies: (keuze: MapKeuze) => void;
   ingeklapt: Set<string>;
-  wisselInklap: (accountId: string) => void;
+  /** Wisselt een account (id) of een map (mapSleutel) tussen in- en uitgeklapt. */
+  wisselInklap: (sleutel: string) => void;
   ladenFout: Record<string, string>;
 }) {
   const { t, i18n } = useTranslation("email");
@@ -109,24 +137,53 @@ export function Mappenboom({
                   </li>
                 )}
                 {!mappen[account.id] && !ladenFout[account.id] && <li className="email-mapladen">{t("folders.loading")}</li>}
-                {bomen[account.id]?.map(({ map, diepte }) => {
+                {zichtbareRegels(bomen[account.id] ?? [], account.id, ingeklapt).map(({ map, diepte, kinderen, ongelezenTotaal }) => {
                   const Icoon = map.speciaal ? ICONEN[map.speciaal] : Folder;
                   const gekozen = actief?.accountId === account.id && actief.map === map.pad;
+                  const sleutel = mapSleutel(account.id, map.pad);
+                  const mapDicht = kinderen > 0 && ingeklapt.has(sleutel);
+                  // Ingeklapt telt het ongelezen aantal van de mappen eronder mee.
+                  const teller = mapDicht ? ongelezenTotaal : (map.ongelezen ?? 0);
                   return (
-                    <li key={map.pad}>
+                    <li key={map.pad} className="email-mapregel">
+                      {kinderen > 0 && (
+                        <button
+                          className="email-mapklap"
+                          style={{ insetInlineStart: diepte * 14 }}
+                          aria-expanded={!mapDicht}
+                          aria-label={t(mapDicht ? "folders.expand" : "folders.collapse", { folder: mapNaam(map, t) })}
+                          title={t(mapDicht ? "folders.expand" : "folders.collapse", { folder: mapNaam(map, t) })}
+                          tabIndex={-1}
+                          onClick={() => wisselInklap(sleutel)}
+                        >
+                          {mapDicht ? <ChevronRight size={13} /> : <ChevronDown size={13} />}
+                        </button>
+                      )}
                       <button
-                        className={`email-map ${gekozen ? "is-gekozen" : ""} ${map.ongelezen ? "heeft-ongelezen" : ""}`}
-                        style={{ paddingInlineStart: 14 + diepte * 14 }}
-                        disabled={!map.selecteerbaar}
+                        className={`email-map ${gekozen ? "is-gekozen" : ""} ${teller ? "heeft-ongelezen" : ""}`}
+                        style={{ paddingInlineStart: 18 + diepte * 14 }}
+                        disabled={!map.selecteerbaar && kinderen === 0}
                         aria-current={gekozen ? "true" : undefined}
-                        onClick={() => kies({ accountId: account.id, map: map.pad })}
+                        aria-expanded={kinderen > 0 ? !mapDicht : undefined}
+                        onClick={() => (map.selecteerbaar ? kies({ accountId: account.id, map: map.pad }) : wisselInklap(sleutel))}
+                        onKeyDown={(e) => {
+                          // Pijl links/rechts klapt in en uit, zoals in een gangbare mappenboom.
+                          if (kinderen === 0) return;
+                          const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+                          const links = (e.key === "ArrowLeft") !== rtl;
+                          if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && links !== mapDicht) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            wisselInklap(sleutel);
+                          }
+                        }}
                         title={map.pad}
                       >
                         <Icoon size={15} strokeWidth={1.7} />
                         <span>{mapNaam(map, t)}</span>
-                        {!!map.ongelezen && (
-                          <b className="email-teller" aria-label={t("folders.unread", { count: map.ongelezen })}>
-                            {map.ongelezen}
+                        {!!teller && (
+                          <b className="email-teller" aria-label={t("folders.unread", { count: teller })}>
+                            {teller}
                           </b>
                         )}
                       </button>

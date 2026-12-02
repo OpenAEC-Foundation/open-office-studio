@@ -208,7 +208,8 @@
     "tabs": {
       "start": "Hjem",
       "view": "Vis",
-      "tools": "Verktøy"
+      "tools": "Verktøy",
+      "folder": "Mappe"
     },
     "groups": {
       "new": "Ny",
@@ -220,7 +221,8 @@
       "sort": "Sorter",
       "message": "Melding",
       "accounts": "Kontoer",
-      "folders": "Mapper"
+      "folders": "Mapper",
+      "move": "Flytt"
     },
     "withShortcut": "{{action}} · {{shortcut}}",
     "fetch": "Hent meldinger",
@@ -243,7 +245,14 @@
     "ascending": "Stigende",
     "descending": "Synkende",
     "viewSource": "Vis kilde",
-    "accountSettings": "Kontoinnstillinger"
+    "accountSettings": "Kontoinnstillinger",
+    "junk": "Søppelpost",
+    "junkTitle": "Flytt til Søppelpost · {{shortcut}}",
+    "markAllRead": "Merk alle som lest",
+    "markAllReadTitle": "Merk alle innlastede meldinger i denne mappen som lest",
+    "newSubfolder": "Ny undermappe",
+    "expandAll": "Utvid alle",
+    "collapseAll": "Skjul alle"
   },
   "studio": {
     "errors": {
@@ -320,7 +329,8 @@
     "source": {
       "title": "Meldingskilde",
       "saveAs": "Lagre som {{extension}}"
-    }
+    },
+    "noJunkFolder": "Denne kontoen har ingen mappe for søppelpost."
   },
   "address": {
     "invalid": "Ugyldig adresse: {{address}}",
@@ -342,7 +352,9 @@
     "loading": "Laster inn mapper…",
     "unread_one": "{{count}} ulest",
     "unread_other": "{{count}} uleste",
-    "inbox": "Innboks"
+    "inbox": "Innboks",
+    "expand": "Utvid {{folder}}",
+    "collapse": "Skjul {{folder}}"
   },
   "reader": {
     "loadingMessage": "Laster inn melding…",
@@ -1002,6 +1014,105 @@
         "revoked": "sertifikatet er tilbakekalt",
         "unknownIssuer": "sertifikatet er ikke utstedt av en klarert sertifiseringsinstans (muligens selvsignert)",
         "wrongName": "sertifikatet hører ikke til navnet {{host}}; bruk servernavnet som står på sertifikatet"
+      }
+    }
+  },
+  "nav": {
+    "label": "Navigasjon",
+    "mail": "E-post",
+    "calendar": "Kalender"
+  },
+  "agenda": {
+    "new": "Ny avtale",
+    "today": "I dag",
+    "previous": "Forrige",
+    "next": "Neste",
+    "groups": {
+      "goTo": "Gå til",
+      "arrange": "Ordne",
+      "item": "Avtale",
+      "share": "Del"
+    },
+    "views": {
+      "day": "Dag",
+      "workWeek": "Arbeidsuke",
+      "week": "Uke",
+      "month": "Måned"
+    },
+    "open": "Åpne",
+    "duplicate": "Dupliser",
+    "undo": "Angre",
+    "invite": "Inviter",
+    "inviteTitle": "Send avtalen som invitasjon (.ics) på e-post",
+    "import": {
+      "action": "Importer",
+      "title": "Importer en .ics-fil til kalenderen",
+      "failed": "{{name}} kunne ikke leses som kalender.",
+      "done": "Kalenderen er oppdatert: {{added}} nye, {{updated}} oppdatert, {{removed}} fjernet, {{skipped}} hoppet over."
+    },
+    "export": {
+      "action": "Eksporter",
+      "title": "Lagre hele kalenderen som .ics",
+      "empty": "Kalenderen er tom; det er ingenting å eksportere.",
+      "fileName": "kalender"
+    },
+    "sidePane": "Sidepanel",
+    "calendars": "Kalendere",
+    "localCalendar": "På denne datamaskinen",
+    "weekNumber": "Uke {{week}}",
+    "empty": "Ingen avtaler i denne perioden. Dobbeltklikk eller dra i rutenettet for å lage en.",
+    "allDay": "Hele dagen",
+    "noTitle": "(Ingen tittel)",
+    "more": "+{{count}} til",
+    "saveFailed": "Kalenderen kunne ikke lagres: lagringen er full eller blokkert.",
+    "delete": {
+      "title": "Slett avtale",
+      "text": "Slette «{{title}}»?",
+      "seriesText": "«{{title}}» er en gjentakende avtale. Hva vil du slette?",
+      "series": "Hele serien",
+      "occurrence": "Bare denne forekomsten",
+      "confirm": "Slett"
+    },
+    "addToCalendar": "Legg til i kalenderen",
+    "addToCalendarTitle": "Legg denne invitasjonen i kalenderen din",
+    "dialog": {
+      "newTitle": "Ny avtale",
+      "editTitle": "Avtale",
+      "scope": "Endre",
+      "scopeSeries": "Hele serien",
+      "scopeOccurrence": "Bare denne forekomsten ({{date}})",
+      "title": "Tittel",
+      "titleRequired": "Gi avtalen en tittel.",
+      "location": "Sted",
+      "start": "Start",
+      "end": "Slutt",
+      "endBeforeStart": "Slutten er før starten.",
+      "timeZone": "Tidene er regnet om fra tidssonen {{zone}}.",
+      "attendees": "Deltakere (e-postadresser)",
+      "organizer": "Arrangør: {{email}}",
+      "description": "Beskrivelse"
+    },
+    "repeat": {
+      "label": "Gjenta",
+      "none": "Gjentas ikke",
+      "daily": "Hver dag",
+      "weekdays": "Hver ukedag (man–fre)",
+      "weekly": "Hver uke på {{day}}",
+      "biweekly": "Annenhver uke på {{day}}",
+      "monthly": "Hver måned den {{date}}.",
+      "monthlyNth": "Hver måned den {{nth}} {{day}}",
+      "yearly": "Hvert år",
+      "custom": "Egen regel",
+      "until": "Gjenta til",
+      "untilHint": "La stå tomt for ingen sluttdato",
+      "fromFile": "Denne serien følger en regel fra filen. Kalenderen viser bare den første forekomsten og skriver regelen tilbake uendret.",
+      "nth": {
+        "1": "første",
+        "2": "andre",
+        "3": "tredje",
+        "4": "fjerde",
+        "5": "femte",
+        "last": "siste"
       }
     }
   }

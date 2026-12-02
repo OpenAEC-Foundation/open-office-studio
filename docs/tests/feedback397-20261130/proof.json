@@ -1,0 +1,211 @@
+{
+  "issue": 397,
+  "base": "55f303a170221ff518917cf0129149d9de842b42",
+  "source": "2d191934376b9a61500e4895dcf377a97b5529ce",
+  "tree": "8377b256fc41bcb70ce7571184b1ba1d7e272c18",
+  "version": "2026.48.2",
+  "status": "IMPLEMENTED_AND_FOCUSED_BROWSER_TESTED_PENDING_REVIEW_AND_INTEGRATION",
+  "serviceTests": {
+    "passed": 18,
+    "interceptedOnly": true
+  },
+  "browser": {
+    "passedSubcases": 24,
+    "results": [
+      {
+        "name": "office-and-initial-writer-load-fail",
+        "passed": false,
+        "cases": 9,
+        "failure": "page.goto: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5173/\", waiting until \"load\"\u001b[22m\n\n    at run (C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-app-feedback-20261130\\qa\\feedback\\browser.mjs:46:14)\n    at async file:///C:/Users/alper/Desktop/Documents/ChatGPT/code%20slaafjes/work/oos-app-feedback-20261130/qa/feedback/browser.mjs:152:260"
+      },
+      {
+        "name": "writer-pass",
+        "passed": true,
+        "cases": 2,
+        "failure": null
+      },
+      {
+        "name": "spreadsheet-and-presentation-load-fail",
+        "passed": false,
+        "cases": 2,
+        "failure": "page.goto: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5173/\", waiting until \"domcontentloaded\"\u001b[22m\n\n    at run (C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-app-feedback-20261130\\qa\\feedback\\browser.mjs:49:14)\n    at async file:///C:/Users/alper/Desktop/Documents/ChatGPT/code%20slaafjes/work/oos-app-feedback-20261130/qa/feedback/browser.mjs:155:321"
+      },
+      {
+        "name": "presentation-pass",
+        "passed": true,
+        "cases": 2,
+        "failure": null
+      },
+      {
+        "name": "email-pass",
+        "passed": true,
+        "cases": 2,
+        "failure": null
+      },
+      {
+        "name": "notition-pass",
+        "passed": true,
+        "cases": 2,
+        "failure": null
+      },
+      {
+        "name": "database-pass",
+        "passed": true,
+        "cases": 2,
+        "failure": null
+      },
+      {
+        "name": "dutch-form-edges-pass",
+        "passed": true,
+        "cases": 3,
+        "failure": null
+      }
+    ],
+    "liveFeedbackSent": false,
+    "imagesVisuallyViewed": 5
+  },
+  "typecheck": {
+    "command": "node node_modules/typescript/bin/tsc --noEmit",
+    "result": "PASS",
+    "source": "2d191934376b9a61500e4895dcf377a97b5529ce",
+    "exitCode": 0,
+    "observation": "Completed with no stdout/stderr; no app build"
+  },
+  "translations": {
+    "command": "node scripts/controleer-i18n.mjs --ns feedback",
+    "result": "PASS",
+    "locales": 9,
+    "keys": 29,
+    "preexistingPreparedLocaleWarnings": 23
+  },
+  "csp": {
+    "minimalExactOriginDeltaOnly": true,
+    "standalonePlatformConfigsInheritBase": 15,
+    "nativeRuntimeChecked": false
+  },
+  "mapping": {
+    "app": "open-office-studio",
+    "repository": "OpenAEC-Foundation/open-office-studio",
+    "installerCatalogBlob": "4b58be99590eda6867cddcb7d14d42dcf2c36cc8",
+    "liveAdminAppReposRow": "NOT VERIFIED; admin-only; no credentials or test POST used"
+  },
+  "helpers": {
+    "qa/feedback/browser.mjs": "ccb508e0ad2d18b1d213d793c0c586d911d441baae3a3c936305c5fb6d273c09",
+    "qa/feedback/form-edge-browser.mjs": "aa4fdbdef082dc59e160f678a0abf838e786bb4fc47b3c5f272ec89d99cfa8d1",
+    "qa/feedback/vitest.config.ts": "f456394d44b5971de6ad925ce75ee3536c04b02ab08c9391a3ec4f38f43e573b",
+    "src/feedback/service.test.ts": "1565c5a23263504d8a12bf56404a6539c9f30fde45bb6f03aecd9f31269c3118"
+  },
+  "retained": [
+    {
+      "name": "office-and-initial-writer-load-fail.json.gz",
+      "bytes": 1117,
+      "sha256": "65ec048e49271fff3ff6af51905ebcb5e0b67edf08c8e8cf5e53595691dfbd42",
+      "originalBytes": 2495,
+      "originalSha256": "cf179b970b467ee25038ff6edd398242d784b6812db086979da0e9061d9ca5a8"
+    },
+    {
+      "name": "writer-pass.json.gz",
+      "bytes": 6580,
+      "sha256": "c315b6d0abf072f0adffaf4ce5963a07c316f04652b631fed9e6e2fe3e7b78b7",
+      "originalBytes": 65247,
+      "originalSha256": "93d9d3c066b7342f85bacf6e87bc7e66a4159a724d8ca276011c2bee536f99d8"
+    },
+    {
+      "name": "spreadsheet-and-presentation-load-fail.json.gz",
+      "bytes": 2572,
+      "sha256": "e415b11d24d0c0733c7297a75a30a452dc75b56b02fdb4adc8d15e7f8170312b",
+      "originalBytes": 14963,
+      "originalSha256": "e647df335b93ebefdb1ae9916d873de26b80a588adc2666e4a29ae3701adf06e"
+    },
+    {
+      "name": "presentation-pass.json.gz",
+      "bytes": 6587,
+      "sha256": "1c6fd5166c0abb0b24eb9c16f16ee2d1fea6c9f4333e1cfac2445cbddfea5830",
+      "originalBytes": 65601,
+      "originalSha256": "0e472e170d3f91977ee1d280e99d4c7d418cf6c9b23635d9afa48cdbfdd80632"
+    },
+    {
+      "name": "email-pass.json.gz",
+      "bytes": 7001,
+      "sha256": "a83caab15fa77c5cbd09942fb2eb84379e48d32c8bfca35b5525bfcf650074e6",
+      "originalBytes": 68665,
+      "originalSha256": "10867aebbecfe94ff9b4485917eaea7fa07ec4f696218bf44d60ef04cf0268d8"
+    },
+    {
+      "name": "notition-pass.json.gz",
+      "bytes": 6716,
+      "sha256": "8a4725b015b3e7fd743fe01d8a7e03a5c792545aabcf25f2372da3e98287eee5",
+      "originalBytes": 66386,
+      "originalSha256": "4d9815bf93c88af040930edc2535e11fcc15d6f7d872f27bfd1dc89e25e2cae4"
+    },
+    {
+      "name": "database-pass.json.gz",
+      "bytes": 2074,
+      "sha256": "3bf4480a80d7833a01565fe4bcf3370c2d7a33796f722d77531f9331f25caa7b",
+      "originalBytes": 24610,
+      "originalSha256": "176ede17f8286ffa61e3593b3458c839ba97817631696d9b4b43eac7e4b86594"
+    },
+    {
+      "name": "dutch-form-edges-pass.json.gz",
+      "bytes": 321,
+      "sha256": "e7ace9fe7a553f8eccbb3b06bd73f5ee4fad65711ff754d3d132541d5bbe9c1f",
+      "originalBytes": 449,
+      "originalSha256": "1c0ad89670c1f65f4e99f6027ea9b245728819061e2e3201adc47e8391b3ed68"
+    },
+    {
+      "name": "initial-executed-browser.mjs",
+      "bytes": 12058,
+      "sha256": "76c3bf16240b23d36c24ab4a77954876fee41b32cba3129b325e07c5f8b79f7b"
+    },
+    {
+      "name": "office-light.png",
+      "bytes": 151769,
+      "sha256": "5fdd6ee50a93ba6f8496d785ceee77c54b0d6569bc312728bfd76563e56d2ae9"
+    },
+    {
+      "name": "office-dark.png",
+      "bytes": 148808,
+      "sha256": "860acf36e9e0ee661774ea45a2b3259104a066dd1f0516aa4398a047e963811f"
+    },
+    {
+      "name": "office-received.png",
+      "bytes": 125650,
+      "sha256": "7fc95d20e2f39980c7e955029d4ea5fb46d554b757bd3e4c7c4547a28f9770d6"
+    },
+    {
+      "name": "database-light.png",
+      "bytes": 121397,
+      "sha256": "a3c2f5d746cb76164a1437c9110e6d83a104a541034a3a3b2d7d86043bdde0d5"
+    },
+    {
+      "name": "dutch-800x600.png",
+      "bytes": 71615,
+      "sha256": "2d6b623011dea21dc81a01c55bcc4c64318e1c13b2f4ba769b8eda0c4aad56e7"
+    },
+    {
+      "name": "unit.json.gz",
+      "bytes": 1184,
+      "sha256": "04de7d696a4cda454a54ce8858c16f2c50293c39c82f15f35dad273fb13f7284",
+      "originalBytes": 7227,
+      "originalSha256": "c609d014811a390ec4b7a3d188b09e0b279c1d41778dc6eab8db0b368fa7753a"
+    },
+    {
+      "name": "unit.log",
+      "bytes": 142,
+      "sha256": "cb8989cb6d9e374615d8189e6f17f03042cb7e2997058a623d9ddf920e70ce66"
+    },
+    {
+      "name": "i18n.log",
+      "bytes": 1455,
+      "sha256": "b0fe8593a24ad7bcc2ced0daa48e1a73cfac3f6213747161f4970e2825c00d36"
+    }
+  ],
+  "limitations": [
+    "Windows-hosted headless Chromium actual Vite shells only; no release build/native Windows/Linux/macOS test",
+    "Actual hosted /office/ distribution and native external-link opening not exercised",
+    "Server deployment app_repos row, anti-bot policy and actual delivery were not tested; no live feedback submitted",
+    "Browser exercises English/Dutch; all nine locale files structurally checked, other locale runtimes not exercised",
+    "Two original multi-Vite-process load failures remain failures; passed subcases retained. Subsequent targeted shell probes used isolated Node/Vite processes; no underlying Vite timeout cause claimed"
+  ],
+  "cleanup": "All browser/context/Vite close promises completed and own Node test processes exited. No CI, native host, Computer Use or recording session started; dependency junction retained, shared processes untouched"
+}

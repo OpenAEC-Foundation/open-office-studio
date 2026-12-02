@@ -209,7 +209,8 @@
     "tabs": {
       "start": "בית",
       "view": "תצוגה",
-      "tools": "כלים"
+      "tools": "כלים",
+      "folder": "תיקייה"
     },
     "groups": {
       "new": "חדש",
@@ -221,7 +222,8 @@
       "sort": "מיון",
       "message": "הודעה",
       "accounts": "חשבונות",
-      "folders": "תיקיות"
+      "folders": "תיקיות",
+      "move": "העברה"
     },
     "withShortcut": "{{action}} · {{shortcut}}",
     "fetch": "קבלת הודעות",
@@ -244,7 +246,14 @@
     "ascending": "סדר עולה",
     "descending": "סדר יורד",
     "viewSource": "הצגת מקור",
-    "accountSettings": "הגדרות חשבון"
+    "accountSettings": "הגדרות חשבון",
+    "junk": "זבל",
+    "junkTitle": "העברה לדואר זבל · {{shortcut}}",
+    "markAllRead": "סימון הכול כנקרא",
+    "markAllReadTitle": "סימון כל ההודעות שנטענו בתיקייה זו כנקראו",
+    "newSubfolder": "תיקיית משנה חדשה",
+    "expandAll": "הרחבת הכול",
+    "collapseAll": "כיווץ הכול"
   },
   "studio": {
     "errors": {
@@ -325,7 +334,8 @@
     "source": {
       "title": "מקור ההודעה",
       "saveAs": "שמירה כ-{{extension}}"
-    }
+    },
+    "noJunkFolder": "לחשבון זה אין תיקיית דואר זבל."
   },
   "address": {
     "invalid": "כתובת לא חוקית: {{address}}",
@@ -348,7 +358,9 @@
     "unread_one": "{{count}} לא נקראה",
     "unread_two": "{{count}} לא נקראו",
     "unread_other": "{{count}} לא נקראו",
-    "inbox": "דואר נכנס"
+    "inbox": "דואר נכנס",
+    "expand": "הרחבת {{folder}}",
+    "collapse": "כיווץ {{folder}}"
   },
   "reader": {
     "loadingMessage": "טוען הודעה…",
@@ -1011,6 +1023,105 @@
         "revoked": "האישור בוטל",
         "unknownIssuer": "האישור לא הונפק על ידי רשות אישורים מהימנה (ייתכן שהוא בחתימה עצמית)",
         "wrongName": "האישור אינו שייך לשם {{host}}; השתמשו בשם השרת המופיע באישור"
+      }
+    }
+  },
+  "nav": {
+    "label": "ניווט",
+    "mail": "דואר",
+    "calendar": "לוח שנה"
+  },
+  "agenda": {
+    "new": "אירוע חדש",
+    "today": "היום",
+    "previous": "הקודם",
+    "next": "הבא",
+    "groups": {
+      "goTo": "מעבר אל",
+      "arrange": "סידור",
+      "item": "אירוע",
+      "share": "שיתוף"
+    },
+    "views": {
+      "day": "יום",
+      "workWeek": "שבוע עבודה",
+      "week": "שבוע",
+      "month": "חודש"
+    },
+    "open": "פתיחה",
+    "duplicate": "שכפול",
+    "undo": "ביטול פעולה",
+    "invite": "הזמנה",
+    "inviteTitle": "שליחת האירוע כהזמנה (.ics) בדואר",
+    "import": {
+      "action": "ייבוא",
+      "title": "ייבוא קובץ .ics ללוח השנה",
+      "failed": "לא ניתן לקרוא את {{name}} כלוח שנה.",
+      "done": "לוח השנה עודכן: {{added}} חדשים, {{updated}} עודכנו, {{removed}} הוסרו, {{skipped}} דולגו."
+    },
+    "export": {
+      "action": "ייצוא",
+      "title": "שמירת כל לוח השנה כ־.ics",
+      "empty": "לוח השנה ריק; אין מה לייצא.",
+      "fileName": "luach"
+    },
+    "sidePane": "חלונית צד",
+    "calendars": "לוחות שנה",
+    "localCalendar": "במחשב זה",
+    "weekNumber": "שבוע {{week}}",
+    "empty": "אין אירועים בתקופה זו. לחצו פעמיים או גררו ברשת כדי ליצור אירוע.",
+    "allDay": "כל היום",
+    "noTitle": "(ללא כותרת)",
+    "more": "+{{count}} נוספים",
+    "saveFailed": "לא ניתן לשמור את לוח השנה: האחסון מלא או חסום.",
+    "delete": {
+      "title": "מחיקת אירוע",
+      "text": "למחוק את ”{{title}}”?",
+      "seriesText": "”{{title}}” הוא אירוע חוזר. מה למחוק?",
+      "series": "את כל הסדרה",
+      "occurrence": "רק את המופע הזה",
+      "confirm": "מחיקה"
+    },
+    "addToCalendar": "הוספה ללוח השנה",
+    "addToCalendarTitle": "הכנסת ההזמנה הזו ללוח השנה שלך",
+    "dialog": {
+      "newTitle": "אירוע חדש",
+      "editTitle": "אירוע",
+      "scope": "שינוי",
+      "scopeSeries": "כל הסדרה",
+      "scopeOccurrence": "רק המופע הזה ({{date}})",
+      "title": "כותרת",
+      "titleRequired": "יש לתת לאירוע כותרת.",
+      "location": "מיקום",
+      "start": "התחלה",
+      "end": "סיום",
+      "endBeforeStart": "הסיום לפני ההתחלה.",
+      "timeZone": "השעות הומרו מאזור הזמן {{zone}}.",
+      "attendees": "משתתפים (כתובות דואר)",
+      "organizer": "מארגן: {{email}}",
+      "description": "תיאור"
+    },
+    "repeat": {
+      "label": "חזרה",
+      "none": "ללא חזרה",
+      "daily": "כל יום",
+      "weekdays": "כל יום עבודה (ב׳–ו׳)",
+      "weekly": "כל שבוע ביום {{day}}",
+      "biweekly": "כל שבועיים ביום {{day}}",
+      "monthly": "כל חודש ביום {{date}}",
+      "monthlyNth": "כל חודש ב{{nth}} {{day}}",
+      "yearly": "כל שנה",
+      "custom": "כלל מותאם",
+      "until": "חזרה עד",
+      "untilHint": "השאירו ריק ללא תאריך סיום",
+      "fromFile": "סדרה זו פועלת לפי כלל מהקובץ. לוח השנה מציג רק את המופע הראשון וכותב את הכלל חזרה ללא שינוי.",
+      "nth": {
+        "1": "הראשון",
+        "2": "השני",
+        "3": "השלישי",
+        "4": "הרביעי",
+        "5": "החמישי",
+        "last": "האחרון"
       }
     }
   }

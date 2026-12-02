@@ -208,7 +208,8 @@
     "tabs": {
       "start": "Kezdőlap",
       "view": "Nézet",
-      "tools": "Eszközök"
+      "tools": "Eszközök",
+      "folder": "Mappa"
     },
     "groups": {
       "new": "Új",
@@ -220,7 +221,8 @@
       "sort": "Rendezés",
       "message": "Üzenet",
       "accounts": "Fiókok",
-      "folders": "Mappák"
+      "folders": "Mappák",
+      "move": "Áthelyezés"
     },
     "withShortcut": "{{action}} · {{shortcut}}",
     "fetch": "Üzenetek letöltése",
@@ -243,7 +245,14 @@
     "ascending": "Növekvő",
     "descending": "Csökkenő",
     "viewSource": "Forrás megtekintése",
-    "accountSettings": "Fiókbeállítások"
+    "accountSettings": "Fiókbeállítások",
+    "junk": "Levélszemét",
+    "junkTitle": "Áthelyezés a levélszemétbe · {{shortcut}}",
+    "markAllRead": "Mind olvasott",
+    "markAllReadTitle": "A mappa összes betöltött üzenetének megjelölése olvasottként",
+    "newSubfolder": "Új almappa",
+    "expandAll": "Mind kibontása",
+    "collapseAll": "Mind összecsukása"
   },
   "studio": {
     "errors": {
@@ -320,7 +329,8 @@
     "source": {
       "title": "Üzenet forrása",
       "saveAs": "Mentés {{extension}} formátumban"
-    }
+    },
+    "noJunkFolder": "Ennek a fióknak nincs levélszemét mappája."
   },
   "address": {
     "invalid": "Érvénytelen cím: {{address}}",
@@ -342,7 +352,9 @@
     "loading": "Mappák betöltése…",
     "unread_one": "{{count}} olvasatlan",
     "unread_other": "{{count}} olvasatlan",
-    "inbox": "Beérkezett üzenetek"
+    "inbox": "Beérkezett üzenetek",
+    "expand": "{{folder}} kibontása",
+    "collapse": "{{folder}} összecsukása"
   },
   "reader": {
     "loadingMessage": "Üzenet betöltése…",
@@ -1002,6 +1014,105 @@
         "revoked": "a tanúsítványt visszavonták",
         "unknownIssuer": "a tanúsítványt nem megbízható hitelesítésszolgáltató állította ki (valószínűleg önaláírt)",
         "wrongName": "a tanúsítvány nem a(z) {{host}} névhez tartozik; használja a tanúsítványon szereplő kiszolgálónevet"
+      }
+    }
+  },
+  "nav": {
+    "label": "Navigáció",
+    "mail": "E-mail",
+    "calendar": "Naptár"
+  },
+  "agenda": {
+    "new": "Új esemény",
+    "today": "Ma",
+    "previous": "Előző",
+    "next": "Következő",
+    "groups": {
+      "goTo": "Ugrás",
+      "arrange": "Elrendezés",
+      "item": "Esemény",
+      "share": "Megosztás"
+    },
+    "views": {
+      "day": "Nap",
+      "workWeek": "Munkahét",
+      "week": "Hét",
+      "month": "Hónap"
+    },
+    "open": "Megnyitás",
+    "duplicate": "Másolat",
+    "undo": "Visszavonás",
+    "invite": "Meghívás",
+    "inviteTitle": "Az esemény elküldése meghívóként (.ics) e-mailben",
+    "import": {
+      "action": "Importálás",
+      "title": "Egy .ics fájl importálása a naptárba",
+      "failed": "A(z) {{name}} nem olvasható be naptárként.",
+      "done": "Naptár frissítve: {{added}} új, {{updated}} frissítve, {{removed}} törölve, {{skipped}} kihagyva."
+    },
+    "export": {
+      "action": "Exportálás",
+      "title": "A teljes naptár mentése .ics fájlként",
+      "empty": "A naptár üres; nincs mit exportálni.",
+      "fileName": "naptar"
+    },
+    "sidePane": "Oldalpanel",
+    "calendars": "Naptárak",
+    "localCalendar": "Ezen a számítógépen",
+    "weekNumber": "{{week}}. hét",
+    "empty": "Nincs esemény ebben az időszakban. Kattintson duplán vagy húzzon a rácson egy új létrehozásához.",
+    "allDay": "Egész nap",
+    "noTitle": "(Nincs cím)",
+    "more": "+{{count}} további",
+    "saveFailed": "A naptárt nem sikerült menteni: a tárhely megtelt vagy le van tiltva.",
+    "delete": {
+      "title": "Esemény törlése",
+      "text": "Törli: „{{title}}”?",
+      "seriesText": "„{{title}}” ismétlődő esemény. Mit szeretne törölni?",
+      "series": "A teljes sorozatot",
+      "occurrence": "Csak ezt az alkalmat",
+      "confirm": "Törlés"
+    },
+    "addToCalendar": "Hozzáadás a naptárhoz",
+    "addToCalendarTitle": "Meghívó felvétele a naptárba",
+    "dialog": {
+      "newTitle": "Új esemény",
+      "editTitle": "Esemény",
+      "scope": "Módosítás",
+      "scopeSeries": "A teljes sorozat",
+      "scopeOccurrence": "Csak ez az alkalom ({{date}})",
+      "title": "Cím",
+      "titleRequired": "Adjon címet az eseménynek.",
+      "location": "Helyszín",
+      "start": "Kezdés",
+      "end": "Befejezés",
+      "endBeforeStart": "A befejezés a kezdés előtt van.",
+      "timeZone": "Az időpontok át lettek számítva a(z) {{zone}} időzónából.",
+      "attendees": "Résztvevők (e-mail-címek)",
+      "organizer": "Szervező: {{email}}",
+      "description": "Leírás"
+    },
+    "repeat": {
+      "label": "Ismétlés",
+      "none": "Nem ismétlődik",
+      "daily": "Minden nap",
+      "weekdays": "Minden munkanap (h–p)",
+      "weekly": "Minden héten: {{day}}",
+      "biweekly": "Kéthetente: {{day}}",
+      "monthly": "Minden hónap {{date}}. napján",
+      "monthlyNth": "Minden hónap {{nth}} {{day}}",
+      "yearly": "Minden évben",
+      "custom": "Egyéni szabály",
+      "until": "Ismétlés eddig",
+      "untilHint": "Hagyja üresen, ha nincs záró dátum",
+      "fromFile": "Ez a sorozat a fájl egyik szabályát követi. A naptár csak az első alkalmat mutatja, és a szabályt változatlanul írja vissza.",
+      "nth": {
+        "1": "első",
+        "2": "második",
+        "3": "harmadik",
+        "4": "negyedik",
+        "5": "ötödik",
+        "last": "utolsó"
       }
     }
   }

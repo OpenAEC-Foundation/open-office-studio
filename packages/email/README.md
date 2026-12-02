@@ -21,7 +21,8 @@ dit pakket; de desktopapp voert het contract uit in Rust
 | `src/serverzoeker.ts` | Automatisch zoeken naar servers (debounce, verouderde zoekopdrachten negeren) en de kaartlogica. |
 | `src/oauth.ts` | Providerherkenning (Microsoft/Google) en standaardservers voor OAuth2. |
 | `src/kantoor.ts` | Welke bijlage in welke kantoormodule opent. |
-| `src/ui/` | React-interface: `EmailStudio` (hoofdscherm), `Opstelvenster`, `Leesvenster`, `AccountWizard`, `AccountInstellingen`, `VerzendAlsBijlage`. |
+| `src/ui/` | React-interface: `EmailStudio` (hoofdscherm), `Mappenboom` (inklapbare mappen), `Navigatie` (Mail/Agenda), `Opstelvenster`, `Leesvenster`, `AccountWizard`, `AccountInstellingen`, `VerzendAlsBijlage`. |
+| `src/agenda/` | Agenda: `model.ts` (afspraken, herhaling, voorkomens), `ics.ts` (iCalendar lezen en schrijven, tijdzones), `opslag.ts` (lokaal bewaren, samenvoegen), `Agenda.tsx` en `AfspraakDialoog.tsx`. |
 
 ## In de kantooromgeving
 
@@ -37,6 +38,35 @@ dit pakket; de desktopapp voert het contract uit in Rust
 - In het bestandsmenu (Start/backstage) van een open document staat
   **Verzenden als bijlage**: het document wordt geserialiseerd en een
   opstelvenster opent boven het document.
+
+## Mappen en lint
+
+- Mappen met submappen klappen in en uit met het pijltje of met ← en →;
+  de stand blijft bewaard. Een ingeklapte map toont het aantal ongelezen
+  berichten van zichzelf en alle submappen. Tabblad **Map** in het lint:
+  nieuwe map of submap, hernoemen, verwijderen, alles gelezen, alles in- of
+  uitklappen.
+- Tabblad **Start**: nieuw bericht of afspraak, verwijderen, archiveren,
+  naar Ongewenst (J), reageren, verplaatsen, markeren en zoeken met de
+  filters Ongelezen, Met ster en Met bijlage.
+
+## Agenda
+
+- Wissel tussen **E-mail** en **Agenda** onder in het zijpaneel, onder
+  Beeld › Navigatie of met Ctrl+1 en Ctrl+2.
+- Weergaven dag, werkweek, week en maand (Ctrl+Alt+1 t/m 4), met
+  weeknummers, een minimaand en een lijn op het huidige tijdstip.
+- Slepen in het raster maakt een afspraak; slepen of aan de onderrand
+  trekken verplaatst en verlengt hem (per kwartier). Ctrl+Z maakt ongedaan.
+- Terugkerende afspraken (dagelijks, werkdagen, wekelijks, om de week,
+  maandelijks op datum of op de n-de weekdag, jaarlijks), te wijzigen of te
+  verwijderen voor de hele reeks of alleen één keer.
+- Importeren en exporteren als `.ics` (RFC 5545, met tijdzones, ook
+  Windows-zonenamen). Een `.ics`-bijlage zet je met **Aan agenda toevoegen**
+  in de agenda; een afzegging (`METHOD:CANCEL`) haalt de afspraak weg.
+  **Uitnodigen** verstuurt de afspraak als uitnodiging per e-mail.
+- De agenda staat lokaal op deze computer (browseropslag); synchroniseren
+  met een agendaserver is er nog niet.
 
 ## Account toevoegen
 

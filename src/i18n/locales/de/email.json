@@ -208,7 +208,8 @@
     "tabs": {
       "start": "Start",
       "view": "Ansicht",
-      "tools": "Extras"
+      "tools": "Extras",
+      "folder": "Ordner"
     },
     "groups": {
       "new": "Neu",
@@ -220,7 +221,8 @@
       "sort": "Sortieren",
       "message": "Nachricht",
       "accounts": "Konten",
-      "folders": "Ordner"
+      "folders": "Ordner",
+      "move": "Verschieben"
     },
     "withShortcut": "{{action}} · {{shortcut}}",
     "fetch": "Nachrichten abrufen",
@@ -243,7 +245,14 @@
     "ascending": "Aufsteigend",
     "descending": "Absteigend",
     "viewSource": "Quelltext anzeigen",
-    "accountSettings": "Kontoeinstellungen"
+    "accountSettings": "Kontoeinstellungen",
+    "junk": "Junk",
+    "junkTitle": "In Junk-E-Mail verschieben · {{shortcut}}",
+    "markAllRead": "Alle gelesen",
+    "markAllReadTitle": "Alle geladenen Nachrichten in diesem Ordner als gelesen markieren",
+    "newSubfolder": "Neuer Unterordner",
+    "expandAll": "Alle aufklappen",
+    "collapseAll": "Alle zuklappen"
   },
   "studio": {
     "errors": {
@@ -320,7 +329,8 @@
     "source": {
       "title": "Nachrichtenquelltext",
       "saveAs": "Als {{extension}} speichern"
-    }
+    },
+    "noJunkFolder": "Dieses Konto hat keinen Ordner für Junk-E-Mail."
   },
   "address": {
     "invalid": "Ungültige Adresse: {{address}}",
@@ -342,7 +352,9 @@
     "loading": "Ordner werden geladen…",
     "unread_one": "{{count}} ungelesen",
     "unread_other": "{{count}} ungelesen",
-    "inbox": "Posteingang"
+    "inbox": "Posteingang",
+    "expand": "{{folder}} aufklappen",
+    "collapse": "{{folder}} zuklappen"
   },
   "reader": {
     "loadingMessage": "Nachricht wird geladen…",
@@ -1002,6 +1014,105 @@
         "revoked": "das Zertifikat wurde widerrufen",
         "unknownIssuer": "das Zertifikat wurde nicht von einer vertrauenswürdigen Zertifizierungsstelle ausgestellt (möglicherweise selbst signiert)",
         "wrongName": "das Zertifikat gehört nicht zum Namen {{host}}; verwenden Sie den auf dem Zertifikat angegebenen Servernamen"
+      }
+    }
+  },
+  "nav": {
+    "label": "Navigation",
+    "mail": "E-Mail",
+    "calendar": "Kalender"
+  },
+  "agenda": {
+    "new": "Neuer Termin",
+    "today": "Heute",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "groups": {
+      "goTo": "Gehe zu",
+      "arrange": "Anordnen",
+      "item": "Termin",
+      "share": "Teilen"
+    },
+    "views": {
+      "day": "Tag",
+      "workWeek": "Arbeitswoche",
+      "week": "Woche",
+      "month": "Monat"
+    },
+    "open": "Öffnen",
+    "duplicate": "Duplizieren",
+    "undo": "Rückgängig",
+    "invite": "Einladen",
+    "inviteTitle": "Termin als Einladung (.ics) per E-Mail senden",
+    "import": {
+      "action": "Importieren",
+      "title": "Eine .ics-Datei in den Kalender importieren",
+      "failed": "{{name}} konnte nicht als Kalender gelesen werden.",
+      "done": "Kalender aktualisiert: {{added}} neu, {{updated}} aktualisiert, {{removed}} entfernt, {{skipped}} übersprungen."
+    },
+    "export": {
+      "action": "Exportieren",
+      "title": "Den ganzen Kalender als .ics speichern",
+      "empty": "Der Kalender ist leer; es gibt nichts zu exportieren.",
+      "fileName": "kalender"
+    },
+    "sidePane": "Seitenbereich",
+    "calendars": "Kalender",
+    "localCalendar": "Auf diesem Computer",
+    "weekNumber": "Woche {{week}}",
+    "empty": "Keine Termine in diesem Zeitraum. Doppelklicken oder ziehen Sie im Raster, um einen zu erstellen.",
+    "allDay": "Ganztägig",
+    "noTitle": "(Kein Titel)",
+    "more": "+{{count}} weitere",
+    "saveFailed": "Der Kalender konnte nicht gespeichert werden: Der Speicher ist voll oder blockiert.",
+    "delete": {
+      "title": "Termin löschen",
+      "text": "„{{title}}“ löschen?",
+      "seriesText": "„{{title}}“ ist ein Serientermin. Was möchten Sie löschen?",
+      "series": "Ganze Serie",
+      "occurrence": "Nur dieses Vorkommen",
+      "confirm": "Löschen"
+    },
+    "addToCalendar": "Zum Kalender hinzufügen",
+    "addToCalendarTitle": "Diese Einladung in Ihren Kalender eintragen",
+    "dialog": {
+      "newTitle": "Neuer Termin",
+      "editTitle": "Termin",
+      "scope": "Ändern",
+      "scopeSeries": "Die ganze Serie",
+      "scopeOccurrence": "Nur dieses Vorkommen ({{date}})",
+      "title": "Titel",
+      "titleRequired": "Geben Sie dem Termin einen Titel.",
+      "location": "Ort",
+      "start": "Beginn",
+      "end": "Ende",
+      "endBeforeStart": "Das Ende liegt vor dem Beginn.",
+      "timeZone": "Zeiten wurden aus der Zeitzone {{zone}} umgerechnet.",
+      "attendees": "Teilnehmer (E-Mail-Adressen)",
+      "organizer": "Organisator: {{email}}",
+      "description": "Beschreibung"
+    },
+    "repeat": {
+      "label": "Wiederholen",
+      "none": "Nicht wiederholen",
+      "daily": "Jeden Tag",
+      "weekdays": "Jeden Werktag (Mo–Fr)",
+      "weekly": "Jede Woche am {{day}}",
+      "biweekly": "Alle zwei Wochen am {{day}}",
+      "monthly": "Jeden Monat am {{date}}.",
+      "monthlyNth": "Jeden Monat am {{nth}} {{day}}",
+      "yearly": "Jedes Jahr",
+      "custom": "Eigene Regel",
+      "until": "Wiederholen bis",
+      "untilHint": "Leer lassen für kein Enddatum",
+      "fromFile": "Diese Serie folgt einer Regel aus der Datei. Der Kalender zeigt nur das erste Vorkommen und schreibt die Regel unverändert zurück.",
+      "nth": {
+        "1": "ersten",
+        "2": "zweiten",
+        "3": "dritten",
+        "4": "vierten",
+        "5": "fünften",
+        "last": "letzten"
       }
     }
   }

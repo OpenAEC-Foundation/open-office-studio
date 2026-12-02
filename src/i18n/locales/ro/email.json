@@ -209,7 +209,8 @@
     "tabs": {
       "start": "Pornire",
       "view": "Vizualizare",
-      "tools": "Instrumente"
+      "tools": "Instrumente",
+      "folder": "Dosar"
     },
     "groups": {
       "new": "Nou",
@@ -221,7 +222,8 @@
       "sort": "Sortare",
       "message": "Mesaj",
       "accounts": "Conturi",
-      "folders": "Foldere"
+      "folders": "Foldere",
+      "move": "Mută"
     },
     "withShortcut": "{{action}} · {{shortcut}}",
     "fetch": "Preluați mesajele",
@@ -244,7 +246,14 @@
     "ascending": "Crescător",
     "descending": "Descrescător",
     "viewSource": "Vizualizați sursa",
-    "accountSettings": "Setări cont"
+    "accountSettings": "Setări cont",
+    "junk": "Nedorit",
+    "junkTitle": "Mută în E-mail nedorit · {{shortcut}}",
+    "markAllRead": "Marchează tot ca citit",
+    "markAllReadTitle": "Marchează ca citite toate mesajele încărcate din acest dosar",
+    "newSubfolder": "Subdosar nou",
+    "expandAll": "Extinde tot",
+    "collapseAll": "Restrânge tot"
   },
   "studio": {
     "errors": {
@@ -325,7 +334,8 @@
     "source": {
       "title": "Sursa mesajului",
       "saveAs": "Salvați ca {{extension}}"
-    }
+    },
+    "noJunkFolder": "Acest cont nu are un dosar pentru e-mail nedorit."
   },
   "address": {
     "invalid": "Adresă nevalidă: {{address}}",
@@ -348,7 +358,9 @@
     "unread_one": "{{count}} necitit",
     "unread_few": "{{count}} necitite",
     "unread_other": "{{count}} necitite",
-    "inbox": "Mesaje primite"
+    "inbox": "Mesaje primite",
+    "expand": "Extinde {{folder}}",
+    "collapse": "Restrânge {{folder}}"
   },
   "reader": {
     "loadingMessage": "Se încarcă mesajul…",
@@ -1011,6 +1023,105 @@
         "revoked": "certificatul a fost revocat",
         "unknownIssuer": "certificatul nu a fost emis de o autoritate de certificare de încredere (posibil autosemnat)",
         "wrongName": "certificatul nu aparține numelui {{host}}; folosiți numele serverului afișat pe certificat"
+      }
+    }
+  },
+  "nav": {
+    "label": "Navigare",
+    "mail": "E-mail",
+    "calendar": "Calendar"
+  },
+  "agenda": {
+    "new": "Eveniment nou",
+    "today": "Astăzi",
+    "previous": "Anterior",
+    "next": "Următor",
+    "groups": {
+      "goTo": "Salt la",
+      "arrange": "Aranjare",
+      "item": "Eveniment",
+      "share": "Partajare"
+    },
+    "views": {
+      "day": "Zi",
+      "workWeek": "Săptămână de lucru",
+      "week": "Săptămână",
+      "month": "Lună"
+    },
+    "open": "Deschide",
+    "duplicate": "Duplică",
+    "undo": "Anulează",
+    "invite": "Invită",
+    "inviteTitle": "Trimite evenimentul ca invitație (.ics) prin e-mail",
+    "import": {
+      "action": "Importă",
+      "title": "Importă un fișier .ics în calendar",
+      "failed": "{{name}} nu a putut fi citit ca un calendar.",
+      "done": "Calendar actualizat: {{added}} noi, {{updated}} actualizate, {{removed}} eliminate, {{skipped}} omise."
+    },
+    "export": {
+      "action": "Exportă",
+      "title": "Salvează tot calendarul ca .ics",
+      "empty": "Calendarul este gol; nu există nimic de exportat.",
+      "fileName": "calendar"
+    },
+    "sidePane": "Panou lateral",
+    "calendars": "Calendare",
+    "localCalendar": "Pe acest computer",
+    "weekNumber": "Săptămâna {{week}}",
+    "empty": "Niciun eveniment în această perioadă. Faceți dublu clic sau trageți în grilă pentru a crea unul.",
+    "allDay": "Toată ziua",
+    "noTitle": "(Fără titlu)",
+    "more": "+{{count}} în plus",
+    "saveFailed": "Calendarul nu a putut fi salvat: spațiul de stocare este plin sau blocat.",
+    "delete": {
+      "title": "Șterge evenimentul",
+      "text": "Ștergeți „{{title}}”?",
+      "seriesText": "„{{title}}” este un eveniment recurent. Ce doriți să ștergeți?",
+      "series": "Toată seria",
+      "occurrence": "Doar această apariție",
+      "confirm": "Șterge"
+    },
+    "addToCalendar": "Adaugă în calendar",
+    "addToCalendarTitle": "Adăugați această invitație în calendar",
+    "dialog": {
+      "newTitle": "Eveniment nou",
+      "editTitle": "Eveniment",
+      "scope": "Modificare",
+      "scopeSeries": "Toată seria",
+      "scopeOccurrence": "Doar această apariție ({{date}})",
+      "title": "Titlu",
+      "titleRequired": "Dați un titlu evenimentului.",
+      "location": "Locație",
+      "start": "Început",
+      "end": "Sfârșit",
+      "endBeforeStart": "Sfârșitul este înaintea începutului.",
+      "timeZone": "Orele au fost convertite din fusul orar {{zone}}.",
+      "attendees": "Participanți (adrese de e-mail)",
+      "organizer": "Organizator: {{email}}",
+      "description": "Descriere"
+    },
+    "repeat": {
+      "label": "Repetare",
+      "none": "Nu se repetă",
+      "daily": "În fiecare zi",
+      "weekdays": "În fiecare zi lucrătoare (lun–vin)",
+      "weekly": "În fiecare săptămână, {{day}}",
+      "biweekly": "La două săptămâni, {{day}}",
+      "monthly": "În fiecare lună, pe {{date}}",
+      "monthlyNth": "În fiecare lună, în {{nth}} {{day}}",
+      "yearly": "În fiecare an",
+      "custom": "Regulă proprie",
+      "until": "Repetă până la",
+      "untilHint": "Lăsați gol pentru nicio dată de sfârșit",
+      "fromFile": "Această serie urmează o regulă din fișier. Calendarul afișează doar prima apariție și rescrie regula nemodificată.",
+      "nth": {
+        "1": "prima",
+        "2": "a doua",
+        "3": "a treia",
+        "4": "a patra",
+        "5": "a cincea",
+        "last": "ultima"
       }
     }
   }

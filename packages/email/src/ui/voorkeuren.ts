@@ -94,3 +94,17 @@ export function bewaarIspdb(aan: boolean) {
     // Alleen voor deze sessie.
   }
 }
+
+const INGEKLAPT = "openaec-email-ingeklapt";
+/** Ingeklapte accounts (id) en mappen (mapSleutel) in het mappenpaneel. */
+export function leesIngeklapt(): Set<string> {
+  try {
+    const waarde = JSON.parse(localStorage.getItem(INGEKLAPT) ?? "[]");
+    return new Set(Array.isArray(waarde) ? waarde.filter((x): x is string => typeof x === "string") : []);
+  } catch {
+    return new Set();
+  }
+}
+export function bewaarIngeklapt(ingeklapt: Set<string>) {
+  schrijf(INGEKLAPT, [...ingeklapt]);
+}

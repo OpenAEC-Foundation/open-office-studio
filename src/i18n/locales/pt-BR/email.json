@@ -209,7 +209,8 @@
     "tabs": {
       "start": "Página inicial",
       "view": "Exibir",
-      "tools": "Ferramentas"
+      "tools": "Ferramentas",
+      "folder": "Pasta"
     },
     "groups": {
       "new": "Novo",
@@ -221,7 +222,8 @@
       "sort": "Classificar",
       "message": "Mensagem",
       "accounts": "Contas",
-      "folders": "Pastas"
+      "folders": "Pastas",
+      "move": "Mover"
     },
     "withShortcut": "{{action}} · {{shortcut}}",
     "fetch": "Obter mensagens",
@@ -244,7 +246,14 @@
     "ascending": "Crescente",
     "descending": "Decrescente",
     "viewSource": "Exibir código-fonte",
-    "accountSettings": "Configurações da conta"
+    "accountSettings": "Configurações da conta",
+    "junk": "Lixo eletrônico",
+    "junkTitle": "Mover para Lixo eletrônico · {{shortcut}}",
+    "markAllRead": "Marcar tudo como lido",
+    "markAllReadTitle": "Marcar como lidas todas as mensagens carregadas nesta pasta",
+    "newSubfolder": "Nova subpasta",
+    "expandAll": "Expandir tudo",
+    "collapseAll": "Recolher tudo"
   },
   "studio": {
     "errors": {
@@ -325,7 +334,8 @@
     "source": {
       "title": "Código-fonte da mensagem",
       "saveAs": "Salvar como {{extension}}"
-    }
+    },
+    "noJunkFolder": "Esta conta não tem pasta de lixo eletrônico."
   },
   "address": {
     "invalid": "Endereço inválido: {{address}}",
@@ -348,7 +358,9 @@
     "unread_one": "{{count}} não lida",
     "unread_other": "{{count}} não lidas",
     "unread_many": "{{count}} não lidas",
-    "inbox": "Caixa de entrada"
+    "inbox": "Caixa de entrada",
+    "expand": "Expandir {{folder}}",
+    "collapse": "Recolher {{folder}}"
   },
   "reader": {
     "loadingMessage": "Carregando mensagem…",
@@ -1011,6 +1023,105 @@
         "revoked": "o certificado foi revogado",
         "unknownIssuer": "o certificado não foi emitido por uma autoridade de certificação confiável (possivelmente autoassinado)",
         "wrongName": "o certificado não pertence ao nome {{host}}; use o nome do servidor mostrado no certificado"
+      }
+    }
+  },
+  "nav": {
+    "label": "Navegação",
+    "mail": "E-mail",
+    "calendar": "Agenda"
+  },
+  "agenda": {
+    "new": "Novo evento",
+    "today": "Hoje",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "groups": {
+      "goTo": "Ir para",
+      "arrange": "Organizar",
+      "item": "Evento",
+      "share": "Compartilhar"
+    },
+    "views": {
+      "day": "Dia",
+      "workWeek": "Semana de trabalho",
+      "week": "Semana",
+      "month": "Mês"
+    },
+    "open": "Abrir",
+    "duplicate": "Duplicar",
+    "undo": "Desfazer",
+    "invite": "Convidar",
+    "inviteTitle": "Enviar o evento como convite (.ics) por e-mail",
+    "import": {
+      "action": "Importar",
+      "title": "Importar um arquivo .ics para a agenda",
+      "failed": "Não foi possível ler {{name}} como agenda.",
+      "done": "Agenda atualizada: {{added}} novos, {{updated}} atualizados, {{removed}} removidos, {{skipped}} ignorados."
+    },
+    "export": {
+      "action": "Exportar",
+      "title": "Salvar a agenda inteira como .ics",
+      "empty": "A agenda está vazia; não há nada para exportar.",
+      "fileName": "agenda"
+    },
+    "sidePane": "Painel lateral",
+    "calendars": "Agendas",
+    "localCalendar": "Neste computador",
+    "weekNumber": "Semana {{week}}",
+    "empty": "Nenhum evento neste período. Clique duas vezes ou arraste na grade para criar um.",
+    "allDay": "Dia inteiro",
+    "noTitle": "(Sem título)",
+    "more": "+{{count}} mais",
+    "saveFailed": "Não foi possível salvar a agenda: o armazenamento está cheio ou bloqueado.",
+    "delete": {
+      "title": "Excluir evento",
+      "text": "Excluir “{{title}}”?",
+      "seriesText": "“{{title}}” é um evento recorrente. O que você deseja excluir?",
+      "series": "Série inteira",
+      "occurrence": "Somente esta ocorrência",
+      "confirm": "Excluir"
+    },
+    "addToCalendar": "Adicionar à agenda",
+    "addToCalendarTitle": "Colocar este convite na sua agenda",
+    "dialog": {
+      "newTitle": "Novo evento",
+      "editTitle": "Evento",
+      "scope": "Alterar",
+      "scopeSeries": "A série inteira",
+      "scopeOccurrence": "Somente esta ocorrência ({{date}})",
+      "title": "Título",
+      "titleRequired": "Dê um título ao evento.",
+      "location": "Local",
+      "start": "Início",
+      "end": "Fim",
+      "endBeforeStart": "O fim é anterior ao início.",
+      "timeZone": "Os horários foram convertidos do fuso horário {{zone}}.",
+      "attendees": "Participantes (endereços de e-mail)",
+      "organizer": "Organizador: {{email}}",
+      "description": "Descrição"
+    },
+    "repeat": {
+      "label": "Repetir",
+      "none": "Não se repete",
+      "daily": "Todos os dias",
+      "weekdays": "Todos os dias úteis (seg–sex)",
+      "weekly": "Toda semana na {{day}}",
+      "biweekly": "A cada duas semanas na {{day}}",
+      "monthly": "Todo mês no dia {{date}}",
+      "monthlyNth": "Todo mês na {{nth}} {{day}}",
+      "yearly": "Todo ano",
+      "custom": "Regra personalizada",
+      "until": "Repetir até",
+      "untilHint": "Deixe vazio para não ter data final",
+      "fromFile": "Esta série segue uma regra do arquivo. A agenda mostra apenas a primeira ocorrência e grava a regra de volta sem alterações.",
+      "nth": {
+        "1": "primeira",
+        "2": "segunda",
+        "3": "terceira",
+        "4": "quarta",
+        "5": "quinta",
+        "last": "última"
       }
     }
   }

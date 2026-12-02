@@ -53,6 +53,10 @@ import {
   type KwastStaat,
 } from "./kwast";
 import { puntStap, volgendeGrootte } from "./groottereeks";
+import { tabKeuze } from "./tabtoets";
+import { voegTabIn } from "./tabInvoegen";
+import { leesSelectie } from "../editor";
+import { lijstVan } from "../lijst/model";
 import { HERHAALBAAR, Herhaalgeheugen, naamVanOpdracht } from "./herhalen";
 import { Herhaalmelding } from "./herhaalmelding";
 import {
@@ -374,6 +378,39 @@ export function TekstBewerken({
   function herhaal() {
     if (!geheugen.herhaal()) fout(new Error(i18next.t("writer:editing.repeat.nothing")));
   }
+
+  // --- Tab: inspringen of een tab, nooit de focus naar het lint ------------
+  // In een tabel handelt de engine Tab zelf af (volgende cel) en zet dan
+  // defaultPrevented; daarom luisteren we in de bubbelfase, na de engine.
+  useEffect(() => {
+    if (!zichtbaar) return;
+    const toets = (e: KeyboardEvent) => {
+      if (e.key !== "Tab" || e.ctrlKey || e.altKey || e.metaKey || e.defaultPrevented) return;
+      const doel = e.target;
+      if (!(doel instanceof HTMLElement) || !doel.classList.contains("paged-editor__yrs-input")) return;
+      if (!recent.current.zichtbaar) return;
+      e.preventDefault();
+      if (!recent.current.bewerkbaar) return;
+      const shift = e.shiftKey;
+      void (async () => {
+        const s = await leesSelectie(api());
+        const eerste = s.alineas[0]?.properties as Record<string, unknown> | undefined;
+        const links = Number(eerste?.indentLeft ?? 0);
+        const keuze = tabKeuze({
+          shift,
+          lijst: !!lijstVan(eerste),
+          meerdereAlineas: s.alineas.length > 1,
+          begin: s.leeg && s.bereik.start.offset === 0,
+          ingesprongen: Number.isFinite(links) && links > 0,
+        });
+        if (keuze === "inspringen") voerUit("indent", null);
+        else if (keuze === "minderInspringen") voerUit("outdent", null);
+        else if (keuze === "tab") voegTabIn(s.ref);
+      })().catch(melding);
+    };
+    window.addEventListener("keydown", toets);
+    return () => window.removeEventListener("keydown", toets);
+  }, [zichtbaar]);
 
   // --- Plakken en plakopties ----------------------------------------------
   useEffect(() => {

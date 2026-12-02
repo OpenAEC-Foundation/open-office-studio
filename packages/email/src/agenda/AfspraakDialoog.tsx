@@ -1,0 +1,254 @@
+import { useState } from "react";
+import { Trash2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { formatDatum } from "../../../../src/i18n/opmaak";
+import { Dialoog } from "../ui/Dialoog";
+import { begintijdTekst, datumTekst, leesTijd, plusDagen, type Afspraak, type Herhaling, type Voorkomen } from "./model";
+
+export interface Bereik {
+  begin: Date;
+  eind: Date;
+  heleDag: boolean;
+}
+
+type Keuze = "geen" | "dag" | "werkdagen" | "week" | "tweeweken" | "maand" | "maandNde" | "jaar" | "eigen";
+
+function keuzeVan(h: Herhaling | undefined, begin: Date): Keuze {
+  if (!h) return "geen";
+  if (h.bronregel) return "eigen";
+  const dagen = h.dagen ?? [begin.getDay()];
+  if (h.freq === "dag" && h.interval === 1) return "dag";
+  if (h.freq === "week" && h.interval === 1 && dagen.length === 5 && [1, 2, 3, 4, 5].every((d) => dagen.includes(d))) return "werkdagen";
+  if (h.freq === "week" && dagen.length === 1 && dagen[0] === begin.getDay()) return h.interval === 1 ? "week" : h.interval === 2 ? "tweeweken" : "eigen";
+  if (h.freq === "maand" && h.interval === 1) return h.ndeWeekdag ? "maandNde" : "maand";
+  if (h.freq === "jaar" && h.interval === 1) return "jaar";
+  return "eigen";
+}
+
+function ndeVan(begin: Date) {
+  const nde = Math.ceil(begin.getDate() / 7);
+  const lengte = new Date(begin.getFullYear(), begin.getMonth() + 1, 0).getDate();
+  return { nde: nde >= 4 && begin.getDate() + 7 > lengte ? -1 : nde, dag: begin.getDay() };
+}
+
+function herhalingVan(keuze: Keuze, begin: Date, tot: string, oud: Herhaling | undefined): Herhaling | undefined {
+  const eind = tot ? { tot } : {};
+  switch (keuze) {
+    case "geen":
+      return undefined;
+    case "dag":
+      return { freq: "dag", interval: 1, ...eind };
+    case "werkdagen":
+      return { freq: "week", interval: 1, dagen: [1, 2, 3, 4, 5], ...eind };
+    case "week":
+      return { freq: "week", interval: 1, dagen: [begin.getDay()], ...eind };
+    case "tweeweken":
+      return { freq: "week", interval: 2, dagen: [begin.getDay()], ...eind };
+    case "maand":
+      return { freq: "maand", interval: 1, ...eind };
+    case "maandNde":
+      return { freq: "maand", interval: 1, ndeWeekdag: ndeVan(begin), ...eind };
+    case "jaar":
+      return { freq: "jaar", interval: 1, ...eind };
+    case "eigen":
+      return oud && !oud.bronregel ? { ...oud, aantal: tot ? undefined : oud.aantal, tot: tot || undefined } : oud;
+  }
+}
+
+const tijdDeel = (d: Date) => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+
+export function AfspraakDialoog({
+  afspraak,
+  nieuw,
+  voorkomen,
+  sluit,
+  bewaar,
+  verwijder,
+}: {
+  afspraak: Afspraak;
+  nieuw: boolean;
+  voorkomen?: Voorkomen;
+  sluit: () => void;
+  bewaar: (afspraak: Afspraak, alleenDezeKeer: boolean) => void;
+  verwijder?: () => void;
+}) {
+  const { t } = useTranslation("email");
+  const reeks = !!afspraak.herhaling && !!voorkomen;
+  const [bereik, setBereik] = useState<"reeks" | "keer">("reeks");
+  const bron = (b: "reeks" | "keer") =>
+    b === "keer" && voorkomen ? { begin: voorkomen.begin, eind: voorkomen.eind } : { begin: leesTijd(afspraak.begin), eind: leesTijd(afspraak.eind) };
+  const start = bron("reeks");
+  const [titel, setTitel] = useState(afspraak.titel);
+  const [locatie, setLocatie] = useState(afspraak.locatie ?? "");
+  const [notitie, setNotitie] = useState(afspraak.notitie ?? "");
+  const [deelnemers, setDeelnemers] = useState((afspraak.deelnemers ?? []).join(", "));
+  const [heleDag, setHeleDag] = useState(afspraak.heleDag);
+  // Bij een hele dag toont het formulier de laatste dag, niet de exclusieve einddatum.
+  const velden = (b: { begin: Date; eind: Date }) => ({
+    beginDatum: datumTekst(b.begin),
+    beginTijd: tijdDeel(b.begin),
+    eindDatum: datumTekst(afspraak.heleDag ? plusDagen(b.eind, -1) : b.eind),
+    eindTijd: tijdDeel(b.eind),
+  });
+  const [tijden, setTijden] = useState(() => velden(start));
+  const [keuze, setKeuze] = useState<Keuze>(() => keuzeVan(afspraak.herhaling, start.begin));
+  const [tot, setTot] = useState(afspraak.herhaling?.tot ?? "");
+  const [geprobeerd, setGeprobeerd] = useState(false);
+
+  const begin = leesTijd(heleDag ? tijden.beginDatum : `${tijden.beginDatum}T${tijden.beginTijd}`);
+  let eind = leesTijd(heleDag ? tijden.eindDatum : `${tijden.eindDatum}T${tijden.eindTijd}`);
+  if (heleDag) eind = plusDagen(eind, 1);
+  const geldig = !Number.isNaN(begin.getTime()) && !Number.isNaN(eind.getTime());
+  const eindVoorBegin = geldig && eind <= begin && !(heleDag && eind > begin);
+  const titelOntbreekt = !titel.trim();
+
+  function wisselBereik(b: "reeks" | "keer") {
+    setBereik(b);
+    setTijden(velden(bron(b)));
+  }
+
+  function opslaan() {
+    setGeprobeerd(true);
+    if (titelOntbreekt || !geldig || eindVoorBegin) return;
+    const alleenDezeKeer = reeks && bereik === "keer";
+    const nieuwBegin = begintijdTekst(begin, heleDag);
+    const gewijzigdeStart = nieuwBegin !== afspraak.begin;
+    bewaar(
+      {
+        ...afspraak,
+        titel: titel.trim(),
+        locatie: locatie.trim() || undefined,
+        notitie: notitie.trim() || undefined,
+        deelnemers: deelnemers.split(/[,;\s]+/).map((x) => x.trim()).filter((x) => x.includes("@")),
+        heleDag,
+        begin: nieuwBegin,
+        eind: begintijdTekst(eind, heleDag),
+        herhaling: alleenDezeKeer ? undefined : herhalingVan(keuze, begin, tot, afspraak.herhaling),
+        // Een verschoven reeks laat oude uitzonderingen los; die horen bij de oude tijden.
+        uitzonderingen: alleenDezeKeer || gewijzigdeStart ? undefined : afspraak.uitzonderingen,
+      },
+      alleenDezeKeer,
+    );
+  }
+
+  const dagnaam = formatDatum(begin, { weekday: "long" });
+  const nde = ndeVan(begin);
+  const ndeNaam = t(`agenda.repeat.nth.${nde.nde === -1 ? "last" : nde.nde}`);
+
+  return (
+    <Dialoog
+      titel={nieuw ? t("agenda.dialog.newTitle") : t("agenda.dialog.editTitle")}
+      breed
+      sluit={sluit}
+      acties={
+        <>
+          {verwijder && (
+            <button type="button" className="email-knop is-gevaar agenda-verwijderknop" onClick={verwijder}>
+              <Trash2 size={14} /> {t("reader.delete")}
+            </button>
+          )}
+          <button type="button" className="email-knop" onClick={sluit}>
+            {t("common:cancel")}
+          </button>
+          <button type="button" className="email-knop is-primair" onClick={opslaan}>
+            {t("common:save")}
+          </button>
+        </>
+      }
+    >
+      <form
+        className="email-formulier agenda-formulier"
+        onSubmit={(e) => {
+          e.preventDefault();
+          opslaan();
+        }}
+      >
+        {reeks && (
+          <fieldset className="agenda-bereik">
+            <legend>{t("agenda.dialog.scope")}</legend>
+            <label className="email-vinkje">
+              <input type="radio" name="bereik" checked={bereik === "reeks"} onChange={() => wisselBereik("reeks")} />
+              <span>{t("agenda.dialog.scopeSeries")}</span>
+            </label>
+            <label className="email-vinkje">
+              <input type="radio" name="bereik" checked={bereik === "keer"} onChange={() => wisselBereik("keer")} />
+              <span>{t("agenda.dialog.scopeOccurrence", { date: voorkomen ? formatDatum(voorkomen.begin, { dateStyle: "medium" }) : "" })}</span>
+            </label>
+          </fieldset>
+        )}
+        <label>
+          {t("agenda.dialog.title")}
+          <input autoFocus value={titel} onChange={(e) => setTitel(e.target.value)} aria-invalid={geprobeerd && titelOntbreekt} />
+          {geprobeerd && titelOntbreekt && <small className="agenda-fout">{t("agenda.dialog.titleRequired")}</small>}
+        </label>
+        <label>
+          {t("agenda.dialog.location")}
+          <input value={locatie} onChange={(e) => setLocatie(e.target.value)} />
+        </label>
+        <label className="email-vinkje">
+          <input type="checkbox" checked={heleDag} onChange={(e) => setHeleDag(e.target.checked)} />
+          <span>{t("agenda.allDay")}</span>
+        </label>
+        <div className="agenda-tijdvelden">
+          <label>
+            {t("agenda.dialog.start")}
+            <span className="agenda-tijdregel">
+              <input type="date" value={tijden.beginDatum} onChange={(e) => {
+                // De einddatum schuift mee, zodat de duur gelijk blijft.
+                const oud = leesTijd(tijden.beginDatum);
+                const nw = leesTijd(e.target.value);
+                const dagen = Math.round((nw.getTime() - oud.getTime()) / 86_400_000);
+                setTijden({ ...tijden, beginDatum: e.target.value, eindDatum: Number.isFinite(dagen) ? datumTekst(plusDagen(leesTijd(tijden.eindDatum), dagen)) : tijden.eindDatum });
+              }} required />
+              {!heleDag && <input type="time" step={900} value={tijden.beginTijd} onChange={(e) => setTijden({ ...tijden, beginTijd: e.target.value })} required />}
+            </span>
+          </label>
+          <label>
+            {t("agenda.dialog.end")}
+            <span className="agenda-tijdregel">
+              <input type="date" value={tijden.eindDatum} onChange={(e) => setTijden({ ...tijden, eindDatum: e.target.value })} required />
+              {!heleDag && <input type="time" step={900} value={tijden.eindTijd} onChange={(e) => setTijden({ ...tijden, eindTijd: e.target.value })} required />}
+            </span>
+          </label>
+        </div>
+        {geprobeerd && eindVoorBegin && <small className="agenda-fout">{t("agenda.dialog.endBeforeStart")}</small>}
+        {afspraak.tijdzone && <small className="email-hint">{t("agenda.dialog.timeZone", { zone: afspraak.tijdzone })}</small>}
+        {!(reeks && bereik === "keer") && (
+          <div className="agenda-tijdvelden">
+            <label>
+              {t("agenda.repeat.label")}
+              <select value={keuze} onChange={(e) => setKeuze(e.target.value as Keuze)}>
+                <option value="geen">{t("agenda.repeat.none")}</option>
+                <option value="dag">{t("agenda.repeat.daily")}</option>
+                <option value="werkdagen">{t("agenda.repeat.weekdays")}</option>
+                <option value="week">{t("agenda.repeat.weekly", { day: dagnaam })}</option>
+                <option value="tweeweken">{t("agenda.repeat.biweekly", { day: dagnaam })}</option>
+                <option value="maand">{t("agenda.repeat.monthly", { date: begin.getDate() })}</option>
+                <option value="maandNde">{t("agenda.repeat.monthlyNth", { nth: ndeNaam, day: dagnaam })}</option>
+                <option value="jaar">{t("agenda.repeat.yearly")}</option>
+                {keuzeVan(afspraak.herhaling, start.begin) === "eigen" && <option value="eigen">{t("agenda.repeat.custom")}</option>}
+              </select>
+            </label>
+            {keuze !== "geen" && (
+              <label>
+                {t("agenda.repeat.until")}
+                <input type="date" value={tot} min={tijden.beginDatum} onChange={(e) => setTot(e.target.value)} />
+                <small className="email-hint">{t("agenda.repeat.untilHint")}</small>
+              </label>
+            )}
+          </div>
+        )}
+        {afspraak.herhaling?.bronregel && keuze === "eigen" && <small className="email-hint">{t("agenda.repeat.fromFile")}</small>}
+        <label>
+          {t("agenda.dialog.attendees")}
+          <input value={deelnemers} onChange={(e) => setDeelnemers(e.target.value)} placeholder="naam@voorbeeld.nl" />
+        </label>
+        {afspraak.organisator && <small className="email-hint">{t("agenda.dialog.organizer", { email: afspraak.organisator })}</small>}
+        <label>
+          {t("agenda.dialog.description")}
+          <textarea rows={4} value={notitie} onChange={(e) => setNotitie(e.target.value)} />
+        </label>
+      </form>
+    </Dialoog>
+  );
+}

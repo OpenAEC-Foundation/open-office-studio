@@ -208,7 +208,8 @@
     "tabs": {
       "start": "Giriş",
       "view": "Görünüm",
-      "tools": "Araçlar"
+      "tools": "Araçlar",
+      "folder": "Klasör"
     },
     "groups": {
       "new": "Yeni",
@@ -220,7 +221,8 @@
       "sort": "Sırala",
       "message": "İleti",
       "accounts": "Hesaplar",
-      "folders": "Klasörler"
+      "folders": "Klasörler",
+      "move": "Taşı"
     },
     "withShortcut": "{{action}} · {{shortcut}}",
     "fetch": "İletileri al",
@@ -243,7 +245,14 @@
     "ascending": "Artan",
     "descending": "Azalan",
     "viewSource": "Kaynağı görüntüle",
-    "accountSettings": "Hesap Ayarları"
+    "accountSettings": "Hesap Ayarları",
+    "junk": "Gereksiz",
+    "junkTitle": "Gereksiz E-postaya taşı · {{shortcut}}",
+    "markAllRead": "Tümünü okundu yap",
+    "markAllReadTitle": "Bu klasördeki yüklenmiş tüm iletileri okundu olarak işaretle",
+    "newSubfolder": "Yeni alt klasör",
+    "expandAll": "Tümünü genişlet",
+    "collapseAll": "Tümünü daralt"
   },
   "studio": {
     "errors": {
@@ -320,7 +329,8 @@
     "source": {
       "title": "İleti kaynağı",
       "saveAs": "{{extension}} olarak kaydet"
-    }
+    },
+    "noJunkFolder": "Bu hesabın gereksiz e-posta klasörü yok."
   },
   "address": {
     "invalid": "Geçersiz adres: {{address}}",
@@ -342,7 +352,9 @@
     "loading": "Klasörler yükleniyor…",
     "unread_one": "{{count}} okunmamış",
     "unread_other": "{{count}} okunmamış",
-    "inbox": "Gelen Kutusu"
+    "inbox": "Gelen Kutusu",
+    "expand": "{{folder}} klasörünü genişlet",
+    "collapse": "{{folder}} klasörünü daralt"
   },
   "reader": {
     "loadingMessage": "İleti yükleniyor…",
@@ -1002,6 +1014,105 @@
         "revoked": "sertifika iptal edilmiş",
         "unknownIssuer": "sertifika güvenilir bir sertifika yetkilisi tarafından verilmemiş (muhtemelen kendinden imzalı)",
         "wrongName": "sertifika {{host}} adına ait değil; sertifikada gösterilen sunucu adını kullanın"
+      }
+    }
+  },
+  "nav": {
+    "label": "Gezinme",
+    "mail": "E-posta",
+    "calendar": "Takvim"
+  },
+  "agenda": {
+    "new": "Yeni etkinlik",
+    "today": "Bugün",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "groups": {
+      "goTo": "Git",
+      "arrange": "Düzenle",
+      "item": "Etkinlik",
+      "share": "Paylaş"
+    },
+    "views": {
+      "day": "Gün",
+      "workWeek": "Çalışma haftası",
+      "week": "Hafta",
+      "month": "Ay"
+    },
+    "open": "Aç",
+    "duplicate": "Çoğalt",
+    "undo": "Geri al",
+    "invite": "Davet et",
+    "inviteTitle": "Etkinliği davet (.ics) olarak e-postayla gönder",
+    "import": {
+      "action": "İçe aktar",
+      "title": "Takvime bir .ics dosyası aktar",
+      "failed": "{{name}} takvim olarak okunamadı.",
+      "done": "Takvim güncellendi: {{added}} yeni, {{updated}} güncellendi, {{removed}} kaldırıldı, {{skipped}} atlandı."
+    },
+    "export": {
+      "action": "Dışa aktar",
+      "title": "Tüm takvimi .ics olarak kaydet",
+      "empty": "Takvim boş; dışa aktarılacak bir şey yok.",
+      "fileName": "takvim"
+    },
+    "sidePane": "Yan bölme",
+    "calendars": "Takvimler",
+    "localCalendar": "Bu bilgisayarda",
+    "weekNumber": "Hafta {{week}}",
+    "empty": "Bu dönemde etkinlik yok. Oluşturmak için ızgarada çift tıklayın veya sürükleyin.",
+    "allDay": "Tüm gün",
+    "noTitle": "(Başlıksız)",
+    "more": "+{{count}} daha",
+    "saveFailed": "Takvim kaydedilemedi: depolama dolu veya engelli.",
+    "delete": {
+      "title": "Etkinliği sil",
+      "text": "“{{title}}” silinsin mi?",
+      "seriesText": "“{{title}}” yinelenen bir etkinlik. Neyi silmek istiyorsunuz?",
+      "series": "Tüm seri",
+      "occurrence": "Yalnızca bu tekrar",
+      "confirm": "Sil"
+    },
+    "addToCalendar": "Takvime ekle",
+    "addToCalendarTitle": "Bu daveti takviminize ekleyin",
+    "dialog": {
+      "newTitle": "Yeni etkinlik",
+      "editTitle": "Etkinlik",
+      "scope": "Değiştir",
+      "scopeSeries": "Tüm seri",
+      "scopeOccurrence": "Yalnızca bu tekrar ({{date}})",
+      "title": "Başlık",
+      "titleRequired": "Etkinliğe bir başlık verin.",
+      "location": "Konum",
+      "start": "Başlangıç",
+      "end": "Bitiş",
+      "endBeforeStart": "Bitiş başlangıçtan önce.",
+      "timeZone": "Saatler {{zone}} saat diliminden dönüştürüldü.",
+      "attendees": "Katılımcılar (e-posta adresleri)",
+      "organizer": "Düzenleyen: {{email}}",
+      "description": "Açıklama"
+    },
+    "repeat": {
+      "label": "Yinele",
+      "none": "Yinelenmez",
+      "daily": "Her gün",
+      "weekdays": "Her iş günü (Pzt–Cum)",
+      "weekly": "Her hafta {{day}}",
+      "biweekly": "İki haftada bir {{day}}",
+      "monthly": "Her ay {{date}}. gün",
+      "monthlyNth": "Her ay {{nth}} {{day}}",
+      "yearly": "Her yıl",
+      "custom": "Özel kural",
+      "until": "Şu tarihe kadar yinele",
+      "untilHint": "Bitiş tarihi olmaması için boş bırakın",
+      "fromFile": "Bu seri dosyadaki bir kuralı izler. Takvim yalnızca ilk tekrarı gösterir ve kuralı değiştirmeden geri yazar.",
+      "nth": {
+        "1": "ilk",
+        "2": "ikinci",
+        "3": "üçüncü",
+        "4": "dördüncü",
+        "5": "beşinci",
+        "last": "son"
       }
     }
   }
