@@ -93,7 +93,7 @@ export function herkenVersleuteling(bytes: Uint8Array): Versleuteling | null {
 
 /* ── Hulpfuncties ─────────────────────────────────────────────────────── */
 
-const subtle = () => {
+export const subtle = () => {
   const c = globalThis.crypto?.subtle;
   if (!c)
     throw new Error(i18next.t("import:errors.noWebCrypto"));
@@ -213,7 +213,7 @@ async function aesVersleutel(
  * voegen we één blok toe dat na ontsleutelen precies een volledig
  * opvulblok oplevert.
  */
-async function aesOntsleutel(
+export async function aesOntsleutel(
   sleutel: Uint8Array,
   iv: Uint8Array,
   data: Uint8Array,
@@ -246,7 +246,7 @@ async function aesEcbOntsleutel(sleutel: Uint8Array, data: Uint8Array) {
   return cbc;
 }
 
-function gelijk(a: Uint8Array, b: Uint8Array) {
+export function gelijk(a: Uint8Array, b: Uint8Array) {
   if (a.length !== b.length) return false;
   let verschil = 0;
   for (let i = 0; i < a.length; i++) verschil |= a[i] ^ b[i];

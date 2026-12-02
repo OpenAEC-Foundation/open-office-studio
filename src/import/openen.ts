@@ -36,6 +36,7 @@ import {
   ontsleutel,
   versleutelingsMelding,
 } from "./versleuteling";
+import { herkenOdfVersleuteling, ontsleutelOdf } from "./odfVersleuteling";
 
 export interface Openhulp {
   /** Omzetting via de kantoorruntime (desktop); gooit een fout zonder runtime. */
@@ -122,9 +123,16 @@ async function bereidBestandOpenen(
     };
   }
   const versleuteling = herkenVersleuteling(bytes);
-  if (!versleuteling) return bereidOnversleuteld(naam, bytes, hulp, []);
-  if (versleuteling.soort !== "agile" && versleuteling.soort !== "standard")
+  // ODF-pakketten (odt, ods, odp) beschrijven hun versleuteling in het manifest.
+  const odf = versleuteling ? null : herkenOdfVersleuteling(bytes);
+  if (!versleuteling && !odf) return bereidOnversleuteld(naam, bytes, hulp, []);
+  if (
+    versleuteling &&
+    versleuteling.soort !== "agile" &&
+    versleuteling.soort !== "standard"
+  )
     throw new Error(versleutelingsMelding(versleuteling));
+  const schema = odf ? "odf" : (versleuteling!.soort as "agile" | "standard");
   if (!hulp.vraagWachtwoord)
     throw new Error(i18next.t("import:errors.encrypted"));
   let fout: string | undefined;
@@ -133,7 +141,9 @@ async function bereidBestandOpenen(
     const wachtwoord = await hulp.vraagWachtwoord(naam, fout);
     if (wachtwoord === null) return null;
     try {
-      ontsleuteld = await ontsleutel(versleuteling, wachtwoord);
+      ontsleuteld = odf
+        ? await ontsleutelOdf(odf, wachtwoord)
+        : await ontsleutel(versleuteling!, wachtwoord);
       break;
     } catch (e) {
       if (!(e instanceof VerkeerdWachtwoord)) throw e;
@@ -146,14 +156,16 @@ async function bereidBestandOpenen(
       info: true,
       gevolg: i18next.t("import:sources.decrypted", {
         method:
-          versleuteling.soort === "agile"
-            ? "ECMA-376 Agile"
-            : "ECMA-376 Standard",
+          schema === "odf"
+            ? "ODF AES"
+            : schema === "agile"
+              ? "ECMA-376 Agile"
+              : "ECMA-376 Standard",
       }),
     },
   ]);
   if (resultaat)
-    resultaat.bron = { ...resultaat.bron, versleuteling: versleuteling.soort };
+    resultaat.bron = { ...resultaat.bron, versleuteling: schema };
   return resultaat;
 }
 
