@@ -82,6 +82,16 @@ export function beginVanDag(d: Date) {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate());
 }
 
+/**
+ * Splitst een reeks bij een keer: de oude reeks stopt de dag ervoor. Geeft null
+ * als de keer de eerste van de reeks is; dan gaat het om de hele reeks.
+ */
+export function kapReeksAf(reeks: Afspraak, keerBegin: Date): Afspraak | null {
+  if (!reeks.herhaling || beginVanDag(keerBegin).getTime() <= beginVanDag(leesTijd(reeks.begin)).getTime()) return null;
+  const { aantal: _aantal, ...regel } = reeks.herhaling;
+  return { ...reeks, herhaling: { ...regel, tot: datumTekst(plusDagen(keerBegin, -1)) } };
+}
+
 export function plusDagen(d: Date, n: number) {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, d.getHours(), d.getMinutes());
 }

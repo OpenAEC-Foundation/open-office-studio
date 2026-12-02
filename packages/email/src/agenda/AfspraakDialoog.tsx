@@ -104,14 +104,14 @@ export function AfspraakDialoog({
   nieuw: boolean;
   voorkomen?: Voorkomen;
   sluit: () => void;
-  bewaar: (afspraak: Afspraak, alleenDezeKeer: boolean) => void;
+  bewaar: (afspraak: Afspraak, bereik: "reeks" | "keer" | "vanaf") => void;
   verwijder?: () => void;
 }) {
   const { t } = useTranslation("email");
   const reeks = !!afspraak.herhaling && !!voorkomen;
-  const [bereik, setBereik] = useState<"reeks" | "keer">("reeks");
-  const bron = (b: "reeks" | "keer") =>
-    b === "keer" && voorkomen ? { begin: voorkomen.begin, eind: voorkomen.eind } : { begin: leesTijd(afspraak.begin), eind: leesTijd(afspraak.eind) };
+  const [bereik, setBereik] = useState<"reeks" | "keer" | "vanaf">("reeks");
+  const bron = (b: "reeks" | "keer" | "vanaf") =>
+    b !== "reeks" && voorkomen ? { begin: voorkomen.begin, eind: voorkomen.eind } : { begin: leesTijd(afspraak.begin), eind: leesTijd(afspraak.eind) };
   const start = bron("reeks");
   const [titel, setTitel] = useState(afspraak.titel);
   const [locatie, setLocatie] = useState(afspraak.locatie ?? "");
@@ -151,7 +151,7 @@ export function AfspraakDialoog({
   const eindVoorBegin = geldig && eind <= begin && !(heleDag && eind > begin);
   const titelOntbreekt = !titel.trim();
 
-  function wisselBereik(b: "reeks" | "keer") {
+  function wisselBereik(b: "reeks" | "keer" | "vanaf") {
     setBereik(b);
     setTijden(velden(bron(b)));
   }
@@ -177,7 +177,7 @@ export function AfspraakDialoog({
         // Een verschoven reeks laat oude uitzonderingen los; die horen bij de oude tijden.
         uitzonderingen: alleenDezeKeer || gewijzigdeStart ? undefined : afspraak.uitzonderingen,
       },
-      alleenDezeKeer,
+      reeks ? bereik : "reeks",
     );
   }
 
@@ -223,6 +223,10 @@ export function AfspraakDialoog({
             <label className="email-vinkje">
               <input type="radio" name="bereik" checked={bereik === "keer"} onChange={() => wisselBereik("keer")} />
               <span>{t("agenda.dialog.scopeOccurrence", { date: voorkomen ? formatDatum(voorkomen.begin, { dateStyle: "medium" }) : "" })}</span>
+            </label>
+            <label className="email-vinkje">
+              <input type="radio" name="bereik" checked={bereik === "vanaf"} onChange={() => wisselBereik("vanaf")} />
+              <span>{t("agenda.dialog.scopeFollowing")}</span>
             </label>
           </fieldset>
         )}
@@ -376,8 +380,12 @@ export function AfspraakDialoog({
           </label>
           <label>
             {t("agenda.dialog.showAs")}
-            <select value={kenmerken.vrij ? "vrij" : "bezet"} onChange={(e) => setKenmerken({ ...kenmerken, vrij: e.target.value === "vrij" })}>
+            <select
+              value={kenmerken.vrij ? "vrij" : kenmerken.voorlopig ? "voorlopig" : "bezet"}
+              onChange={(e) => setKenmerken({ ...kenmerken, vrij: e.target.value === "vrij", voorlopig: e.target.value === "voorlopig" })}
+            >
               <option value="bezet">{t("agenda.dialog.busy")}</option>
+              <option value="voorlopig">{t("agenda.dialog.tentative")}</option>
               <option value="vrij">{t("agenda.dialog.free")}</option>
             </select>
           </label>

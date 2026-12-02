@@ -12,6 +12,8 @@ export interface Eigenschappen {
   vrij: boolean;
   /** Minuten vóór het begin; null = geen herinnering. */
   herinnering: number | null;
+  /** Nog niet zeker (STATUS:TENTATIVE). */
+  voorlopig?: boolean;
 }
 
 const naam = (regel: string) => regel.split(/[:;]/, 1)[0].trim().toUpperCase();
@@ -69,11 +71,13 @@ export function leesEigenschappen(afspraak: Pick<Afspraak, "extra">): Eigenschap
   const los = delen.filter((b) => b.length === 1).map((b) => b[0]);
   const klasse = los.find((r) => naam(r) === "CLASS");
   const transp = los.find((r) => naam(r) === "TRANSP");
+  const status = los.find((r) => naam(r) === "STATUS");
   const alarmen = delen.filter(isAlarm).map(alarmMinuten).filter((m): m is number => m !== null);
   return {
     prive: !!klasse && waarde(klasse) !== "PUBLIC",
     vrij: !!transp && waarde(transp) === "TRANSPARENT",
     herinnering: alarmen.length ? Math.min(...alarmen) : null,
+    ...(status && waarde(status) === "TENTATIVE" ? { voorlopig: true } : {}),
   };
 }
 
@@ -86,11 +90,14 @@ export function zetEigenschappen(extra: readonly string[] | undefined, e: Eigens
   const uit: string[] = [];
   for (const blok of blokken(extra ?? [])) {
     if (blok.length === 1 && ["CLASS", "TRANSP"].includes(naam(blok[0]))) continue;
+    // Alleen "voorlopig" is hier in te stellen; een andere status (zoals geannuleerd) blijft staan.
+    if (blok.length === 1 && naam(blok[0]) === "STATUS" && (e.voorlopig || waarde(blok[0]) === "TENTATIVE")) continue;
     if (isAlarm(blok) && alarmMinuten(blok) !== null) continue;
     uit.push(...blok);
   }
   if (e.prive) uit.push("CLASS:PRIVATE");
   if (e.vrij) uit.push("TRANSP:TRANSPARENT");
+  if (e.voorlopig) uit.push("STATUS:TENTATIVE");
   if (e.herinnering !== null)
     uit.push("BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Reminder", `TRIGGER:${triggerTekst(e.herinnering)}`, "END:VALARM");
   return uit.length ? uit : undefined;

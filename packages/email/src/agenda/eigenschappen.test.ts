@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { leesEigenschappen, triggerMinuten, triggerTekst, zetEigenschappen } from "./eigenschappen";
 import { leesIcs, schrijfIcs } from "./ics";
 import { herinneringenTussen } from "./Agenda";
-import type { Afspraak } from "./model";
+import { kapReeksAf, type Afspraak } from "./model";
 
 describe("privé, beschikbaarheid en herinnering", () => {
   it("leest en schrijft de trigger van een herinnering", () => {
@@ -90,5 +90,29 @@ describe("herinneringen die afgaan", () => {
     expect(herinneringenTussen(afspraken, om(9, 44), om(9, 45)).map((v) => v.afspraak.id)).toEqual(["a"]);
     expect(herinneringenTussen(afspraken, om(9, 45), om(9, 46))).toEqual([]);
     expect(herinneringenTussen(afspraken, om(8, 59), om(9, 0)).map((v) => v.afspraak.id)).toEqual(["c"]);
+  });
+});
+
+describe("voorlopig en een reeks afkappen", () => {
+  it("bewaart voorlopig als status en laat een andere status staan", () => {
+    const e = { prive: false, vrij: false, herinnering: null };
+    expect(zetEigenschappen(undefined, { ...e, voorlopig: true })).toEqual(["STATUS:TENTATIVE"]);
+    expect(leesEigenschappen({ extra: ["STATUS:TENTATIVE"] }).voorlopig).toBe(true);
+    expect(zetEigenschappen(["STATUS:TENTATIVE"], e)).toBeUndefined();
+    expect(zetEigenschappen(["STATUS:CANCELLED"], e)).toEqual(["STATUS:CANCELLED"]);
+  });
+
+  it("stopt de oude reeks de dag voor de gekozen keer", () => {
+    const reeks: Afspraak = {
+      id: "r",
+      titel: "Wekelijks",
+      heleDag: false,
+      begin: "2026-11-05T09:00",
+      eind: "2026-11-05T09:30",
+      gewijzigd: "2026-12-01T00:00:00.000Z",
+      herhaling: { freq: "week", interval: 1, aantal: 10 },
+    };
+    expect(kapReeksAf(reeks, new Date(2026, 10, 19, 9, 0))?.herhaling).toEqual({ freq: "week", interval: 1, tot: "2026-11-18" });
+    expect(kapReeksAf(reeks, new Date(2026, 10, 5, 9, 0))).toBeNull();
   });
 });

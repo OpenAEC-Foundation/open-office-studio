@@ -34,6 +34,7 @@ import {
   begintijdTekst,
   datumTekst,
   isoWeek,
+  kapReeksAf,
   leesTijd,
   nieuwId,
   plaatsNaastElkaar,
@@ -185,12 +186,19 @@ export default function Agenda(props: AgendaProps) {
     setBewerking({ afspraak: v.afspraak, nieuw: false, voorkomen: v });
   }
 
-  function bewaar(afspraak: Afspraak, alleenDezeKeer: boolean) {
+  function bewaar(afspraak: Afspraak, bereik: "reeks" | "keer" | "vanaf") {
     const b = bewerking;
     setBewerking(null);
     if (!b) return;
     const gewijzigd = { ...afspraak, gewijzigd: new Date().toISOString() };
-    if (alleenDezeKeer && b.voorkomen) {
+    const alleenDezeKeer = bereik === "keer";
+    const oud = bereik === "vanaf" && b.voorkomen ? kapReeksAf(b.afspraak, b.voorkomen.begin) : null;
+    if (oud) {
+      // Deze en volgende: de oude reeks stopt de dag ervoor, de gewijzigde gaat als nieuwe reeks verder.
+      const nieuw: Afspraak = { ...gewijzigd, id: nieuwId(), uitzonderingen: undefined };
+      wijzig((l) => [...l.map((a) => (a.id === b.afspraak.id ? { ...oud, gewijzigd: nieuw.gewijzigd } : a)), nieuw]);
+      setGekozen({ id: nieuw.id, sleutel: nieuw.begin });
+    } else if (alleenDezeKeer && b.voorkomen) {
       // Eén keer uit de reeks: uitzondering in de reeks plus een losse afspraak (RECURRENCE-ID).
       const sleutel = b.voorkomen.sleutel;
       const los: Afspraak = { ...gewijzigd, id: `${b.afspraak.id.split("#")[0]}#${sleutel}`, herhaling: undefined, uitzonderingen: undefined };
@@ -217,6 +225,7 @@ export default function Agenda(props: AgendaProps) {
         knoppen: [
           { waarde: "nee", label: t("common:cancel") },
           { waarde: "reeks", label: t("agenda.delete.series"), soort: "gevaar" },
+          { waarde: "vanaf", label: t("agenda.delete.following") },
           { waarde: "keer", label: t("agenda.delete.occurrence") },
         ],
         annuleer: "nee",
@@ -233,7 +242,10 @@ export default function Agenda(props: AgendaProps) {
       });
     }
     if (keuze === "keer") wijzig((l) => l.map((x) => (x.id === a.id ? { ...x, uitzonderingen: [...new Set([...(x.uitzonderingen ?? []), v.sleutel])] } : x)));
-    else if (keuze === "reeks") {
+    else if (keuze === "vanaf" && kapReeksAf(a, v.begin)) {
+      const oud = kapReeksAf(a, v.begin)!;
+      wijzig((l) => l.map((x) => (x.id === a.id ? oud : x)));
+    } else if (keuze === "reeks" || keuze === "vanaf") {
       const uid = a.id.split("#")[0];
       // Een reeks gaat weg met de keren die eruit zijn losgemaakt.
       wijzig((l) => l.filter((x) => (a.herhaling ? x.id.split("#")[0] !== uid : x.id !== a.id)));
