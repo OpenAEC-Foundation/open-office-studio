@@ -363,6 +363,20 @@ export function lokaleZone(): string | null {
   }
 }
 
+/** De zone van de agenda (#101): de ingestelde zone als die geldig is, anders die van dit systeem. */
+export function agendaZone(ingesteld: string | null | undefined): string | null {
+  return ianaZone(ingesteld ?? undefined) ?? lokaleZone();
+}
+
+/** De tijdzones waaruit te kiezen valt; leeg als deze omgeving geen lijst geeft. */
+export function tijdzones(): string[] {
+  try {
+    return (Intl as unknown as { supportedValuesOf?: (soort: string) => string[] }).supportedValuesOf?.("timeZone") ?? [];
+  } catch {
+    return [];
+  }
+}
+
 /**
  * VTIMEZONE voor de lokale zone, afgeleid uit de zomertijdwissels van `jaar`
  * (zoals "laatste zondag van maart"). Zonder wissels alleen STANDARD.

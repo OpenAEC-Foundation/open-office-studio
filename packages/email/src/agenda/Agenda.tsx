@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   CalendarDays,
   CalendarPlus,
@@ -41,15 +41,17 @@ import {
   nieuwId,
   plaatsNaastElkaar,
   plusDagen,
+  kaartPlek,
+  eersteRegels,
   uurOpRaster,
   voorkomens,
   zelfdeDag,
   type Afspraak,
   type Voorkomen,
 } from "./model";
-import { leesIcs, schrijfIcs } from "./ics";
+import { agendaZone, leesIcs, lokaleZone, schrijfIcs, tijdzones } from "./ics";
 import { bewaarAfspraken, bewaarStand, importVoorbeeld, leesAfspraken, leesStand, type Agendaweergave } from "./opslag";
-import { AfspraakDialoog, type Bereik } from "./AfspraakDialoog";
+import { AfspraakDialoog, Weblinks, type Bereik } from "./AfspraakDialoog";
 import "./agenda.css";
 
 /** Extra klassen voor een afspraak die vrij laat of privé is. */
@@ -139,13 +141,20 @@ export default function Agenda(props: AgendaProps) {
   const [datum, setDatum] = useState<Date>(() => (props.naarDatum ? leesTijd(props.naarDatum) : stand ? leesTijd(stand.datum) : beginVanDag(new Date())));
   const [gekozen, setGekozen] = useState<{ id: string; sleutel: string } | null>(null);
   const [bewerking, setBewerking] = useState<Bewerking | null>(null);
+  // De snelle kaart bij een enkele klik (#97): welke keer en waar er geklikt is.
+  const [kaart, setKaart] = useState<{ id: string; sleutel: string; x: number; y: number } | null>(null);
+  // Standaardtijdzone van de agenda (#101); leeg = die van dit systeem.
+  const [zone, setZone] = useState(stand?.zone ?? "");
+  const systeemZone = useMemo(lokaleZone, []);
+  const zones = useMemo(tijdzones, []);
+  const actieveZone = agendaZone(zone);
   const [vraagElement, vraag, vraagOpen] = useVraag();
   const ongedaan = useRef<Afspraak[][]>([]);
   const bestandInvoer = useRef<HTMLInputElement>(null);
   const recent = useRef(props);
   recent.current = props;
 
-  useEffect(() => bewaarStand({ weergave, datum: datumTekst(datum) }), [weergave, datum]);
+  useEffect(() => bewaarStand({ weergave, datum: datumTekst(datum), ...(zone ? { zone } : {}) }), [weergave, datum, zone]);
   useEffect(() => {
     recent.current.onModaal?.(!!bewerking || vraagOpen);
   }, [bewerking, vraagOpen]);
@@ -176,6 +185,8 @@ export default function Agenda(props: AgendaProps) {
   const { van, tot, dagen } = periode(weergave, datum);
   const keren = useMemo(() => voorkomens(afspraken, van, tot), [afspraken, van.getTime(), tot.getTime()]);
   const gekozenKeer = gekozen ? keren.find((k) => k.afspraak.id === gekozen.id && k.sleutel === gekozen.sleutel) : undefined;
+  const kaartKeer = kaart ? keren.find((k) => k.afspraak.id === kaart.id && k.sleutel === kaart.sleutel) : undefined;
+  const toon = (v: Voorkomen, x: number, y: number) => setKaart({ id: v.afspraak.id, sleutel: v.sleutel, x, y });
 
   // ---- Nieuw en bewerken ----
   function nieuw(bereik?: Bereik) {
@@ -195,6 +206,7 @@ export default function Agenda(props: AgendaProps) {
   }, [props.nieuwBijStart]);
 
   function open(v: Voorkomen) {
+    setKaart(null);
     setGekozen({ id: v.afspraak.id, sleutel: v.sleutel });
     setBewerking({ afspraak: v.afspraak, nieuw: false, voorkomen: v });
   }
@@ -229,6 +241,7 @@ export default function Agenda(props: AgendaProps) {
 
   async function verwijder(v: Voorkomen | undefined = gekozenKeer) {
     if (!v) return;
+    setKaart(null);
     const a = v.afspraak;
     let keuze: string | null;
     if (a.herhaling) {
@@ -429,14 +442,14 @@ export default function Agenda(props: AgendaProps) {
         lijst = afspraken.filter((a) => a.id.split("#")[0] === uid);
       } else if (keuze !== "alles") return;
     }
-    const bytes = new TextEncoder().encode(schrijfIcs(lijst, { methode: "PUBLISH" }));
+    const bytes = new TextEncoder().encode(schrijfIcs(lijst, { methode: "PUBLISH", zone: actieveZone }));
     props.melding(await bewaarBestand(`${t("agenda.export.fileName")}.ics`, bytes, "text/calendar"));
   }
 
   function nodigUit(v: Voorkomen | undefined = gekozenKeer) {
     if (!v || !props.verstuur) return;
     const a = { ...v.afspraak, organisator: v.afspraak.organisator ?? props.eigenAdres };
-    const ics = schrijfIcs([a], { methode: "REQUEST" });
+    const ics = schrijfIcs([a], { methode: "REQUEST", zone: actieveZone });
     const wanneer = a.heleDag ? formatDatum(leesTijd(a.begin), { dateStyle: "full" }) : `${formatDatum(leesTijd(a.begin), { dateStyle: "full" })}, ${formatTijd(leesTijd(a.begin))}–${formatTijd(leesTijd(a.eind))}`;
     props.verstuur({
       aan: parseAdressen((a.deelnemers ?? []).join(", ")),
@@ -488,7 +501,8 @@ export default function Agenda(props: AgendaProps) {
     if (e.key === "PageUp" || e.key === "PageDown") return doe(() => setDatum((d) => verschuif(weergave, d, e.key === "PageUp" ? -1 : 1)));
     if (k === "t") return doe(() => setDatum(beginVanDag(new Date())));
     if (e.key === "Delete" && gekozenKeer) return doe(() => void verwijder());
-    if (e.key === "Enter" && gekozenKeer) return doe(() => open(gekozenKeer));
+    // In de snelle kaart hoort Enter bij de knop die de focus heeft.
+    if (e.key === "Enter" && gekozenKeer && !doel?.closest(".agenda-kaart")) return doe(() => open(gekozenKeer));
   };
   useEffect(() => {
     const luister = (e: KeyboardEvent) => toetsen.current(e);
@@ -585,6 +599,18 @@ export default function Agenda(props: AgendaProps) {
                   <span className="agenda-bronkleur" aria-hidden="true" />
                   {t("agenda.localCalendar")}
                 </p>
+                <label className="agenda-zone">
+                  <span>{t("agenda.timeZone.label")}</span>
+                  <select value={zone} onChange={(e) => setZone(e.target.value)}>
+                    <option value="">{t("agenda.timeZone.system", { zone: systeemZone ?? "–" })}</option>
+                    {[...new Set(zone ? [zone, ...zones] : zones)].sort().map((z) => (
+                      <option key={z} value={z}>
+                        {z}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                {actieveZone && systeemZone && actieveZone !== systeemZone && <small className="email-hint">{t("agenda.timeZone.hint", { system: systeemZone, zone: actieveZone })}</small>}
               </div>
             </div>
             {props.navigatie}
@@ -604,6 +630,7 @@ export default function Agenda(props: AgendaProps) {
               gekozen={gekozen}
               kies={(v) => setGekozen(v ? { id: v.afspraak.id, sleutel: v.sleutel } : null)}
               open={open}
+              toon={toon}
               verplaats={verplaats}
               naarDag={(d) => {
                 setDatum(d);
@@ -618,6 +645,7 @@ export default function Agenda(props: AgendaProps) {
               gekozen={gekozen}
               kies={(v) => setGekozen(v ? { id: v.afspraak.id, sleutel: v.sleutel } : null)}
               open={open}
+              toon={toon}
               nieuw={nieuw}
               verplaats={verplaats}
               naarDag={(d) => {
@@ -629,6 +657,17 @@ export default function Agenda(props: AgendaProps) {
           {!keren.length && <p className="agenda-leeg">{t("agenda.empty")}</p>}
         </section>
       </div>
+      {kaartKeer && kaart && !bewerking && !vraagOpen && (
+        <AfspraakKaart
+          key={`${kaart.id}|${kaart.sleutel}|${kaart.x}|${kaart.y}`}
+          v={kaartKeer}
+          x={kaart.x}
+          y={kaart.y}
+          sluit={() => setKaart(null)}
+          bewerk={() => open(kaartKeer)}
+          verwijder={() => void verwijder(kaartKeer)}
+        />
+      )}
       {bewerking && (
         <AfspraakDialoog
           afspraak={bewerking.afspraak}
@@ -640,6 +679,67 @@ export default function Agenda(props: AgendaProps) {
         />
       )}
       {vraagElement}
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ snelle kaart
+
+/** Kaart bij een enkele klik op een afspraak (#97): de kern, met Bewerken en Verwijderen. */
+function AfspraakKaart({ v, x, y, sluit, bewerk, verwijder }: { v: Voorkomen; x: number; y: number; sluit: () => void; bewerk: () => void; verwijder: () => void }) {
+  const { t } = useTranslation("email");
+  const el = useRef<HTMLDivElement>(null);
+  const [plek, setPlek] = useState<{ links: number; boven: number } | null>(null);
+  const sluitRef = useRef(sluit);
+  sluitRef.current = sluit;
+  useLayoutEffect(() => {
+    const r = el.current!.getBoundingClientRect();
+    setPlek(kaartPlek(x, y, r.width, r.height, { breedte: window.innerWidth, hoogte: window.innerHeight }));
+  }, [x, y]);
+  useEffect(() => {
+    // De focus gaat de kaart in en keert met Escape terug naar waar ze was.
+    const vorige = document.activeElement as HTMLElement | null;
+    el.current?.querySelector<HTMLElement>("button")?.focus({ preventScroll: true });
+    const toets = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      e.stopPropagation();
+      vorige?.focus?.({ preventScroll: true });
+      sluitRef.current();
+    };
+    const klik = (e: Event) => {
+      if (!el.current?.contains(e.target as Node)) sluitRef.current();
+    };
+    window.addEventListener("keydown", toets, true);
+    window.addEventListener("pointerdown", klik, true);
+    return () => {
+      window.removeEventListener("keydown", toets, true);
+      window.removeEventListener("pointerdown", klik, true);
+    };
+  }, []);
+  const a = v.afspraak;
+  const titel = a.titel || t("agenda.noTitle");
+  const laatsteDag = a.heleDag ? plusDagen(v.eind, -1) : v.eind;
+  const dagen = zelfdeDag(v.begin, laatsteDag) || laatsteDag < v.begin ? formatDatum(v.begin, { dateStyle: "full" }) : `${formatDatum(v.begin, { dateStyle: "medium" })} – ${formatDatum(laatsteDag, { dateStyle: "medium" })}`;
+  const notitie = a.notitie ? eersteRegels(a.notitie) : "";
+  return (
+    <div ref={el} className="agenda-kaart" role="dialog" aria-label={titel} style={plek ? { left: plek.links, top: plek.boven } : { visibility: "hidden" }}>
+      <strong className="agenda-kaart-titel">{titel}</strong>
+      <span className="agenda-kaart-tijd">
+        {dagen} · {tijdBereik(v, t)}
+      </span>
+      {a.locatie && <span className="agenda-kaart-locatie">{a.locatie}</span>}
+      {a.locatie && <Weblinks tekst={a.locatie} />}
+      {notitie && <p className="agenda-kaart-notitie">{notitie}</p>}
+      {notitie && <Weblinks tekst={notitie} />}
+      <div className="agenda-kaart-knoppen">
+        <button type="button" className="email-knop is-primair" onClick={bewerk}>
+          <Pencil size={14} /> {t("common:edit")}
+        </button>
+        <button type="button" className="email-knop is-gevaar" onClick={verwijder}>
+          <Trash2 size={14} /> {t("common:delete")}
+        </button>
+      </div>
     </div>
   );
 }
@@ -715,7 +815,16 @@ interface RasterProps {
   gekozen: { id: string; sleutel: string } | null;
   kies: (v: Voorkomen | null) => void;
   open: (v: Voorkomen) => void;
+  /** Toont de snelle kaart bij een enkele klik, op de plek van de aanwijzer. */
+  toon: (v: Voorkomen, x: number, y: number) => void;
   naarDag: (d: Date) => void;
+}
+
+/** Klik op een knop: de plek van de aanwijzer, of bij het toetsenbord de onderkant van de knop. */
+function klikPlek(e: React.MouseEvent): [number, number] {
+  if (e.detail) return [e.clientX, e.clientY];
+  const r = e.currentTarget.getBoundingClientRect();
+  return [r.left, r.bottom];
 }
 
 const isGekozen = (v: Voorkomen, g: RasterProps["gekozen"]) => !!g && g.id === v.afspraak.id && g.sleutel === v.sleutel;
@@ -726,7 +835,7 @@ function tijdBereik(v: Voorkomen, t: (k: string) => string) {
   return `${formatTijd(v.begin)}–${formatTijd(v.eind)}`;
 }
 
-function TijdRaster({ dagen, keren, gekozen, kies, open, naarDag, nieuw, verplaats }: RasterProps & { nieuw: (b: Bereik) => void; verplaats: (v: Voorkomen, begin: Date, eind: Date, heleDag?: boolean) => void }) {
+function TijdRaster({ dagen, keren, gekozen, kies, open, toon, naarDag, nieuw, verplaats }: RasterProps & { nieuw: (b: Bereik) => void; verplaats: (v: Voorkomen, begin: Date, eind: Date, heleDag?: boolean) => void }) {
   const { t } = useTranslation("email");
   const romp = useRef<HTMLDivElement>(null);
   const kolommen = useRef<HTMLDivElement>(null);
@@ -845,18 +954,22 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, naarDag, nieuw, verplaa
       }
       setVoorbeeld({ v, ...uitkomst });
     };
-    const los = () => {
+    const los = (ev: PointerEvent) => {
       doel.removeEventListener("pointermove", beweeg);
       doel.removeEventListener("pointerup", los);
       setVoorbeeld(null);
       if (bewogen && uitkomst) verplaats(v, uitkomst.begin, uitkomst.eind, uitkomst.heleDag ?? v.afspraak.heleDag);
+      else if (!bewogen && soort === "verplaats") toon(v, ev.clientX, ev.clientY);
     };
     doel.addEventListener("pointermove", beweeg);
     doel.addEventListener("pointerup", los);
   }
 
+  // Na het verslepen van een balk volgt nog een klik; die toont dan geen kaart.
+  const balkVersleept = useRef(false);
   /** Een hele dag naar beneden slepen: op het raster wordt het een afspraak van een uur (#96). */
   function pakBalk(e: React.PointerEvent, v: Voorkomen) {
+    balkVersleept.current = false;
     if (e.button !== 0 || !v.afspraak.heleDag) return;
     const doel = e.currentTarget as HTMLElement;
     doel.setPointerCapture(e.pointerId);
@@ -869,6 +982,7 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, naarDag, nieuw, verplaa
       doel.removeEventListener("pointermove", beweeg);
       doel.removeEventListener("pointerup", los);
       setVoorbeeld(null);
+      balkVersleept.current = !!uitkomst;
       if (uitkomst) verplaats(v, uitkomst.begin, uitkomst.eind, false);
     };
     doel.addEventListener("pointermove", beweeg);
@@ -910,7 +1024,10 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, naarDag, nieuw, verplaa
               className={`agenda-item agenda-balk ${kenmerk(v)} ${isGekozen(v, gekozen) ? "is-gekozen" : ""}`}
               style={{ gridColumn: `${start + 1} / ${eind + 1}`, gridRow: baan + 1, ...kleurStijl(v) }}
               onPointerDown={(e) => pakBalk(e, v)}
-              onClick={() => kies(v)}
+              onClick={(e) => {
+                kies(v);
+                if (!balkVersleept.current) toon(v, ...klikPlek(e));
+              }}
               onDoubleClick={() => open(v)}
               title={`${v.afspraak.titel || t("agenda.noTitle")} · ${tijdBereik(v, t)}`}
             >
@@ -1011,6 +1128,7 @@ function MaandRaster({
   gekozen,
   kies,
   open,
+  toon,
   naarDag,
   nieuw,
   verplaats,
@@ -1090,7 +1208,10 @@ function MaandRaster({
                       type="button"
                       className={`agenda-item agenda-maand-item ${kenmerk(v)} ${isBalk(v) ? "is-balk" : ""} ${isBalk(v) && v.begin < d && d.getDay() !== 1 ? "is-vervolg" : ""} ${isBalk(v) && v.eind > eind ? "loopt-door" : ""} ${isGekozen(v, gekozen) ? "is-gekozen" : ""}`}
                       style={kleurStijl(v)}
-                      onClick={() => kies(v)}
+                      onClick={(e) => {
+                        kies(v);
+                        toon(v, ...klikPlek(e));
+                      }}
                       onDoubleClick={() => open(v)}
                       draggable
                       onDragStart={(e) => {

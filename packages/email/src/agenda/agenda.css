@@ -589,6 +589,57 @@
   padding-inline-start: 18px;
 }
 
+/* Standaardtijdzone van de agenda (#101) */
+.agenda-zone {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--em-tekst-2);
+}
+.agenda-zone select {
+  min-width: 0;
+  width: 100%;
+}
+
+/* Snelle kaart bij een enkele klik op een afspraak (#97) */
+.agenda-kaart {
+  position: fixed;
+  z-index: 20;
+  display: grid;
+  gap: 6px;
+  width: min(320px, calc(100vw - 16px));
+  padding: 12px 14px;
+  border: 1px solid var(--em-rand-sterk);
+  border-radius: 9px;
+  background: var(--em-paneel);
+  color: var(--em-tekst);
+  box-shadow: var(--em-schaduw);
+  font-size: 13px;
+}
+.agenda-kaart-titel {
+  font-size: 14.5px;
+  overflow-wrap: anywhere;
+}
+.agenda-kaart-tijd,
+.agenda-kaart-locatie {
+  color: var(--em-tekst-2);
+  overflow-wrap: anywhere;
+}
+.agenda-kaart-notitie {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.agenda-kaart .agenda-weblinks {
+  margin-top: 0;
+}
+.agenda-kaart-knoppen {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
 /* Afdrukken (#100): alleen het zichtbare raster met de titel, zonder lint en zijpaneel. */
 @media print {
   .agenda-afdruk body * {

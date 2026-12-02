@@ -91,13 +91,16 @@ export type Agendaweergave = "dag" | "werkweek" | "week" | "maand";
 export interface AgendaStand {
   weergave: Agendaweergave;
   datum: string;
+  /** Standaardtijdzone van de agenda (IANA); ontbreekt als de systeemzone geldt (#101). */
+  zone?: string;
 }
 
 /** Laatste weergave en datum (#95: onthouden). */
 export function leesStand(): AgendaStand | null {
   try {
     const v = JSON.parse(localStorage.getItem(WEERGAVE) ?? "null");
-    return v && typeof v.datum === "string" && ["dag", "werkweek", "week", "maand"].includes(v.weergave) ? v : null;
+    if (!v || typeof v.datum !== "string" || !["dag", "werkweek", "week", "maand"].includes(v.weergave)) return null;
+    return { weergave: v.weergave, datum: v.datum, ...(typeof v.zone === "string" && v.zone ? { zone: v.zone } : {}) };
   } catch {
     return null;
   }

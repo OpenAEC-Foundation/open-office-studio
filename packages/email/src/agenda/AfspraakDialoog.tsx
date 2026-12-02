@@ -17,7 +17,7 @@ export interface Bereik {
 type Keuze = "geen" | "dag" | "werkdagen" | "week" | "tweeweken" | "maand" | "maandNde" | "jaar" | "eigen";
 
 /** Weblinks uit een veld als aanklikbare regels onder dat veld (#97). */
-function Weblinks({ tekst }: { tekst: string }) {
+export function Weblinks({ tekst }: { tekst: string }) {
   const links = vindWeblinks(tekst);
   if (!links.length) return null;
   return (

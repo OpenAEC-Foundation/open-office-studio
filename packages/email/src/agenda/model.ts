@@ -276,3 +276,23 @@ export function isoWeek(d: Date) {
   const eersteDonderdag = new Date(Date.UTC(t.getUTCFullYear(), 0, 4));
   return 1 + Math.round(((t.getTime() - eersteDonderdag.getTime()) / 86_400_000 - 3 + ((eersteDonderdag.getUTCDay() + 6) % 7)) / 7);
 }
+
+/** De eerste regels van een tekst voor de snelle kaart (#97); lege regels tellen niet mee. */
+export function eersteRegels(tekst: string, aantal = 4): string {
+  const regels = tekst.split(/\r?\n/).map((r) => r.trim()).filter(Boolean);
+  return regels.slice(0, aantal).join("\n") + (regels.length > aantal ? " …" : "");
+}
+
+/**
+ * Plek van de snelle kaart naast de aanwijzer: rechtsonder, en naar de andere
+ * kant als ze daar niet past. De aanwijzer blijft vrij, zodat een dubbelklik
+ * de afspraak nog raakt.
+ */
+export function kaartPlek(x: number, y: number, breedte: number, hoogte: number, venster: { breedte: number; hoogte: number }, afstand = 12) {
+  const langs = (p: number, maat: number, ruimte: number) => {
+    const na = p + afstand;
+    const plek = na + maat <= ruimte - 8 ? na : p - afstand - maat;
+    return Math.max(8, Math.min(plek, ruimte - maat - 8));
+  };
+  return { links: langs(x, breedte, venster.breedte), boven: langs(y, hoogte, venster.hoogte) };
+}
