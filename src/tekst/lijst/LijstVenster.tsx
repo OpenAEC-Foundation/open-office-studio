@@ -38,6 +38,7 @@ export function LijstVenster({
   niveau,
   pakketBeschikbaar,
   toepassen,
+  koppenNummeren,
   sluit,
 }: {
   /** De selectie staat (deels) in een lijst. */
@@ -47,6 +48,8 @@ export function LijstVenster({
   /** Zonder herlaadfunctie kunnen nieuwe notaties en opnieuw beginnen niet. */
   pakketBeschikbaar: boolean;
   toepassen: (keuze: LijstKeuze) => void;
+  /** Nummering 1 / 1.1 / 1.1.1 aan de kopstijlen koppelen (`true`) of die weghalen. */
+  koppenNummeren: (aan: boolean) => void;
   sluit: () => void;
 }) {
   const { t } = useTranslation(["writer", "common"]);
@@ -164,6 +167,15 @@ export function LijstVenster({
           waarde={inspringing}
           wijzig={(w) => setInspringing(w ?? twipsNaarCm(INSPRINGING))}
         />
+      </Sectie>
+      <Sectie titel={t("lists.headings")}>
+        <p className="tekstopmaak-melding">{t("lists.headingsHint")}</p>
+        <button type="button" className="werkruimte-knop" disabled={!pakketBeschikbaar} onClick={() => koppenNummeren(true)}>
+          {t("lists.numberHeadings")}
+        </button>{" "}
+        <button type="button" className="werkruimte-knop" disabled={!pakketBeschikbaar} onClick={() => koppenNummeren(false)}>
+          {t("lists.removeHeadingNumbering")}
+        </button>
       </Sectie>
       {herlaadt && (
         <p className="tekstopmaak-melding">{t("lists.reloadNotice")}</p>

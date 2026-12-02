@@ -288,7 +288,7 @@ const NUMMERING_TYPE = "application/vnd.openxmlformats-officedocument.wordproces
 const NUMMERING_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering";
 
 /** Pad van numbering.xml via de relatie van document.xml; maakt het onderdeel aan als het ontbreekt. */
-function nummeringPad(pakket: Pakket, aanmaken: boolean) {
+export function nummeringPad(pakket: Pakket, aanmaken: boolean) {
   const rel = pakket.relaties("word/document.xml").find((r) => r.type === NUMMERING_REL && !r.extern);
   if (rel) return Pakket.doelPad("word/document.xml", rel.target);
   if (!aanmaken) return null;
