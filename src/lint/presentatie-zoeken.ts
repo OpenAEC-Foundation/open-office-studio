@@ -7,6 +7,7 @@
  * posities altijd die van de engine zijn.
  */
 import type { PptxEditorApi } from "@betteroffice/pptx-react";
+import { notitieTekst, vervangNotitieTekst, type NotitieDocument } from "../presentatie/notitiesModel";
 
 export type ZoekApi = Pick<PptxEditorApi, "readContent" | "findText" | "applyEdits">;
 
@@ -18,6 +19,15 @@ export interface Treffer {
   storyId: string;
   start: number;
   end: number;
+  tekst: string;
+  /** Treffer in de sprekernotities van de dia; `slideId` is dan de sleutel van de notitie. */
+  notitie?: true;
+}
+
+/** De notitietekst van één dia (`dia` 1-gebaseerd), zoals de notitiesessie hem nu heeft. */
+export interface NotitieBron {
+  dia: number;
+  id: string;
   tekst: string;
 }
 
@@ -140,6 +150,58 @@ export async function zoekTreffers(
     }
   }
   return { versie: inhoud.version, treffers: ordenTreffers(treffers, volgorde) };
+}
+
+/** Buurtekens van een treffer zijn geen woordtekens (UTF-16-posities, zie `zoekTreffers`). */
+const heelWoord = (tekst: string, start: number, end: number) =>
+  !woordTeken.test(Array.from(tekst.slice(Math.max(0, start - 2), start)).at(-1) ?? "") &&
+  !woordTeken.test(Array.from(tekst.slice(end, end + 2))[0] ?? "");
+
+/** Treffers in de sprekernotities; de engine kent die tekst niet, dus zoeken we hem zelf door. */
+export function zoekInNotities(
+  notities: readonly NotitieBron[],
+  zoek: string,
+  hoofdletters: boolean,
+  heleWoorden = false,
+  regex = false,
+): Treffer[] {
+  if (!zoek) return [];
+  const patroon = regex ? maakPatroon(zoek, hoofdletters) : new RegExp(escape(zoek), hoofdletters ? "gu" : "giu");
+  const treffers: Treffer[] = [];
+  for (const n of notities)
+    for (const m of n.tekst.matchAll(patroon)) {
+      const start = m.index, end = start + m[0].length;
+      if (!m[0]) continue;
+      if (heleWoorden && !heelWoord(n.tekst, start, end)) continue;
+      treffers.push({ dia: n.dia, slideId: n.id, shapeId: "", storyId: "notities", start, end, tekst: m[0], notitie: true });
+    }
+  return treffers;
+}
+
+/** Per dia eerst de treffers op de dia, dan die in de notities. */
+export const metNotities = (opDia: readonly Treffer[], inNotities: readonly Treffer[]): Treffer[] =>
+  [...opDia, ...inNotities].sort((a, b) => a.dia - b.dia);
+
+/**
+ * Vervangt treffers in één notitie, van achter naar voren zodat eerdere posities blijven
+ * kloppen. Een treffer die niet meer klopt of een veld half zou raken, wordt overgeslagen.
+ */
+export function vervangInNotitie(
+  doc: NotitieDocument,
+  treffers: readonly Treffer[],
+  door: string,
+): { doc: NotitieDocument; aantal: number } {
+  let aantal = 0;
+  for (const t of [...treffers].sort((a, b) => b.start - a.start)) {
+    if (notitieTekst(doc).slice(t.start, t.end) !== t.tekst) continue;
+    try {
+      doc = vervangNotitieTekst(doc, t.start, t.end, door);
+      aantal++;
+    } catch {
+      // Veld of te groot: deze treffer blijft staan.
+    }
+  }
+  return { doc, aantal };
 }
 
 /**
