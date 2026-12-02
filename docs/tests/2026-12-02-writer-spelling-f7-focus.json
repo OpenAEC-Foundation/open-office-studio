@@ -1,0 +1,1432 @@
+{
+  "onderwerp": "Na F7-sluiten van spelling verder typen op de bestaande documentselectie",
+  "bronbasis": "ab6d6d11194b8ee61ec0dc75271f155a12d789b2",
+  "bronbestanden": {
+    "src/spelling/tekst/useTekstSpelling.tsx": "89d07ce98851248d634259b6575fa20cc69e71af5c08afadcf83bcbf97c866b9"
+  },
+  "binary_R": "0fcffbcb2999f59864fe05de600b8147a73c2a9284f9ad42e26e34cc42032e00",
+  "binary_Q": "aae53d229bf5ec69068d0423e1935b10f929098ec6d2a599da6c0159a76e82d8",
+  "variant": "Gewone Linux x86_64/schema2/269db-kern/geen journaalfeature; versie2026.45.52",
+  "wijziging": "Na F7-toggelen en meld alleen bij gesloten venster de bestaande sessie-editor focus geven, gelijk aan de bestaande sluitknop. Openen, selectie kiezen, bron, bewerkings-/flushwachtrij, menu en spellingrenderisolatie niet gewijzigd.",
+  "controles": {
+    "spellingtests": {
+      "geslaagd": 115,
+      "bestanden": 11,
+      "opdracht": "pnpm exec vitest run src/spelling --maxWorkers=2"
+    },
+    "typescript": "pnpm exec tsc --noEmit, exit0, lege log",
+    "frontend": "vite build met eigen outDir, exit0;529 bestanden; bestaande waarschuwingen",
+    "native_bouw": {
+      "code": 0,
+      "duur_s": 153.67671516304836,
+      "opdracht": [
+        "cargo",
+        "build",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "--release",
+        "--locked",
+        "--offline",
+        "--features",
+        "tauri/custom-protocol"
+      ],
+      "programma": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/spelling-f7-focus/open-office-studio-spelling-f7-focus",
+      "sha256": "0fcffbcb2999f59864fe05de600b8147a73c2a9284f9ad42e26e34cc42032e00",
+      "frontend_uit_productbron": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/spelling-f7-focus/dist"
+    },
+    "native": {
+      "geslaagd": true,
+      "ronden": [
+        {
+          "ronde": "1-Q",
+          "geslaagd": true,
+          "binary": "aae53d229bf5ec69068d0423e1935b10f929098ec6d2a599da6c0159a76e82d8",
+          "script_sha256": "b1253d3831a40e1f13898d0c0c38e0165ea3866bbce23232fb35ef7f5ee96430",
+          "focus_actief": false,
+          "direct_typen": {
+            "ingevoegd_exact": false,
+            "bron_ongewijzigd": true,
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p7",
+                "offset": 63
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p7",
+                "offset": 77
+              }
+            },
+            "marker_aantal": 0
+          },
+          "plaatsbepaling": {
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p7",
+                "offset": 63
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p7",
+                "offset": 77
+              }
+            },
+            "invoegpositie": 521,
+            "bronlengte": 65664
+          },
+          "sluitselectie_exact": null,
+          "marker_UndoRedo_bronexact": null,
+          "lange_invoer_UndoRedo_bronexact": true,
+          "export_tekst_1110_extra": true,
+          "128_tabellen_XML_exact": true,
+          "styles_settings_bytegelijk": true,
+          "origineel_behouden": true,
+          "selectie_8_posities": true,
+          "grepen_exact": 27,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          }
+        },
+        {
+          "ronde": "4-R",
+          "geslaagd": true,
+          "binary": "0fcffbcb2999f59864fe05de600b8147a73c2a9284f9ad42e26e34cc42032e00",
+          "script_sha256": "3339a3d1e73bdcd6d047c5c4f41100ccacbb82e507479f1bdc38f19f90ac2f9e",
+          "focus_actief": true,
+          "direct_typen": {
+            "ingevoegd_exact": true,
+            "bron_ongewijzigd": false,
+            "selectie": {
+              "anchor": {
+                "offset": 87,
+                "paraId": "body:p7",
+                "story": "body"
+              },
+              "head": {
+                "offset": 87,
+                "paraId": "body:p7",
+                "story": "body"
+              }
+            },
+            "marker_aantal": 1,
+            "werkelijke_plek": 520,
+            "verwachte_plek": 520,
+            "zonder_marker_exact": true,
+            "lengteverschil": 9,
+            "voor_context": " en bespreek de keuzes.OPENAEC   /   ONTWERPNOTITIE 01Ruimte",
+            "na_context": " en bespreek de keuzes.OPENAEC F7PROEF    /   ONTWERPNOTITIE 01Ruimte ",
+            "voor_alineas": [
+              {
+                "paraId": "body:p0",
+                "properties": {
+                  "_originalFormatting": {
+                    "spaceAfter": 300,
+                    "spacingExplicit": {
+                      "after": true
+                    }
+                  },
+                  "_originalRunBoundaries": [
+                    {
+                      "formatting": {
+                        "bold": true,
+                        "color": {
+                          "rgb": "A95606"
+                        },
+                        "fontSize": 18
+                      },
+                      "marksKey": "bold:{}|fontFamily:{\"ascii\":\"Carlito\",\"hAnsi\":\"Carlito\",\"eastAsia\":\"ＭＳ 明朝\",\"cs\":\"\",\"asciiTheme\":null,\"hAnsiTheme\":null,\"eastAsiaTheme\":\"minorEastAsia\",\"csTheme\":\"minorBidi\"}|fontSize:{\"size\":18,\"sizeCs\":22}|textColor:{\"rgb\":\"A95606\",\"themeColor\":null,\"themeTint\":null,\"themeShade\":null}",
+                      "text": "OPENAEC   /   ONTWERPNOTITIE 01"
+                    }
+                  ],
+                  "defaultTextFormatting": {
+                    "color": {
+                      "rgb": "455365"
+                    },
+                    "fontFamily": {
+                      "ascii": "Carlito",
+                      "cs": "",
+                      "csTheme": "minorBidi",
+                      "eastAsia": "ＭＳ 明朝",
+                      "eastAsiaTheme": "minorEastAsia",
+                      "hAnsi": "Carlito"
+                    },
+                    "fontSize": 22,
+                    "fontSizeCs": 22,
+                    "language": {
+                      "bidi": "ar-SA",
+                      "eastAsia": "en-US",
+                      "latin": "nl-NL"
+                    }
+                  },
+                  "hangingIndent": false,
+                  "lineSpacing": 288,
+                  "lineSpacingRule": "auto",
+                  "spaceAfter": 300,
+                  "spacingExplicit": {
+                    "after": true
+                  }
+                },
+                "text": "OPENAEC   /   ONTWERPNOTITIE 01"
+              },
+              {
+                "paraId": "body:p1",
+                "properties": {
+                  "_originalFormatting": {
+                    "spaceAfter": 180,
+                    "spacingExplicit": {
+                      "after": true
+                    }
+                  },
+                  "_originalRunBoundaries": [
+                    {
+                      "formatting": {
+                        "bold": true,
+                        "color": {
+                          "rgb": "28384B"
+                        },
+                        "fontSize": 64
+                      },
+                      "marksKey": "bold:{}|fontFamily:{\"ascii\":\"Carlito\",\"hAnsi\":\"Carlito\",\"eastAsia\":\"ＭＳ 明朝\",\"cs\":\"\",\"asciiTheme\":null,\"hAnsiTheme\":null,\"eastAsiaTheme\":\"minorEastAsia\",\"csTheme\":\"minorBidi\"}|fontSize:{\"size\":64,\"sizeCs\":22}|textColor:{\"rgb\":\"28384B\",\"themeColor\":null,\"themeTint\":null,\"themeShade\":null}",
+                      "text": "Ruimte voor ideeën."
+                    }
+                  ],
+                  "defaultTextFormatting": {
+                    "color": {
+                      "rgb": "455365"
+                    },
+                    "fontFamily": {
+                      "ascii": "Carlito",
+                      "cs": "",
+                      "csTheme": "minorBidi",
+                      "eastAsia": "ＭＳ 明朝",
+                      "eastAsiaTheme": "minorEastAsia",
+                      "hAnsi": "Carlito"
+                    },
+                    "fontSize": 22,
+                    "fontSizeCs": 22,
+                    "language": {
+                      "bidi": "ar-SA",
+                      "eastAsia": "en-US",
+                      "latin": "nl-NL"
+                    }
+                  },
+                  "hangingIndent": false,
+                  "lineSpacing": 288,
+                  "lineSpacingRule": "auto",
+                  "spaceAfter": 180,
+                  "spacingExplicit": {
+                    "after": true
+                  }
+                },
+                "text": "Ruimte voor ideeën."
+              },
+              {
+                "paraId": "body:p2",
+                "properties": {
+                  "_originalFormatting": {
+                    "spaceAfter": 440,
+                    "spacingExplicit": {
+                      "after": true
+                    }
+                  },
+                  "_originalRunBoundaries": [
+                    {
+                      "formatting": {
+                        "color": {
+                          "rgb": "7D8996"
+                        },
+                        "fontSize": 30
+                      },
+                      "marksKey": "fontFamily:{\"ascii\":\"Carlito\",\"hAnsi\":\"Carlito\",\"eastAsia\":\"ＭＳ 明朝\",\"cs\":\"\",\"asciiTheme\":null,\"hAnsiTheme\":null,\"eastAsiaTheme\":\"minorEastAsia\",\"csTheme\":\"minorBidi\"}|fontSize:{\"size\":30,\"sizeCs\":22}|textColor:{\"rgb\":\"7D8996\",\"themeColor\":null,\"themeTint\":null,\"themeShade\":null}",
+                      "text": "Een heldere basis voor een open werkplek."
+                    }
+                  ],
+                  "defaultTextFormatting": {
+                    "color": {
+                      "rgb": "455365"
+                    },
+                    "fontFamily": {
+                      "ascii": "Carlito",
+                      "cs": "",
+                      "csTheme": "minorBidi",
+                      "eastAsia": "ＭＳ 明朝",
+                      "eastAsiaTheme": "minorEastAsia",
+                      "hAnsi": "Carlito"
+                    },
+                    "fontSize": 22,
+                    "fontSizeCs": 22,
+                    "language": {
+                      "bidi": "ar-SA",
+                      "eastAsia": "en-US",
+                      "latin": "nl-NL"
+                    }
+                  },
+                  "hangingIndent": false,
+                  "lineSpacing": 288,
+                  "lineSpacingRule": "auto",
+                  "spaceAfter": 440,
+                  "spacingExplicit": {
+                    "after": true
+                  }
+                },
+                "text": "Een heldere basis voor een open werkplek."
+              },
+              {
+                "paraId": "body:p3",
+                "properties": {
+                  "_originalFormatting": {
+                    "styleId": "Heading1"
+                  },
+                  "_originalRunBoundaries": [
+                    {
+                      "marksKey": "bold:{}|fontFamily:{\"ascii\":\"Carlito\",\"hAnsi\":\"Carlito\",\"eastAsia\":\"ＭＳ ゴシック\",\"cs\":\"\",\"asciiTheme\":\"majorHAnsi\",\"hAnsiTheme\":\"majorHAnsi\",\"eastAsiaTheme\":\"majorEastAsia\",\"csTheme\":\"majorBidi\"}|fontSize:{\"size\":36,\"sizeCs\":28}|textColor:{\"rgb\":\"28384B\",\"themeColor\":null,\"themeTint\":null,\"themeShade\":null}",
+                      "text": "Van eerste schets naar samenhang"
+                    }
+                  ],
+                  "defaultTextFormatting": {
+                    "bold": true,
+                    "boldCs": true,
+                    "color": {
+                      "rgb": "28384B"
+                    },
+                    "fontFamily": {
+                      "ascii": "Carlito",
+                      "asciiTheme": "majorHAnsi",
+                      "cs": "",
+                      "csTheme": "majorBidi",
+                      "eastAsia": "ＭＳ ゴシック",
+                      "eastAsiaTheme": "majorEastAsia",
+                      "hAnsi": "Carlito",
+                      "hAnsiTheme": "majorHAnsi"
+                    },
+                    "fontSize": 36,
+                    "fontSizeCs": 28,
+                    "language": {
+                      "bidi": "ar-SA",
+                      "eastAsia": "en-US",
+                      "latin": "nl-NL"
+                    }
+                  },
+                  "hangingIndent": false,
+                  "keepLines": true,
+                  "keepNext": true,
+                  "lineSpacing": 288,
+                  "lineSpacingRule": "auto",
+                  "outlineLevel": 0,
+                  "pStyle": "Heading1",
+                  "spaceAfter": 0,
+                  "spaceBefore": 480
+                },
+                "text": "Van eerste schets naar samenhang"
+              },
+              {
+                "paraId": "body:p4",
+                "properties": {
+                  "_originalRunBoundaries": [
+                    {
+                      "marksKey": "fontFamily:{\"ascii\":\"Carlito\",\"hAnsi\":\"Carlito\",\"eastAsia\":\"ＭＳ 明朝\",\"cs\":\"\",\"asciiTheme\":null,\"hAnsiTheme\":null,\"eastAsiaTheme\":\"minorEastAsia\",\"csTheme\":\"minorBidi\"}|fontSize:{\"size\":22,\"sizeCs\":22}|textColor:{\"rgb\":\"455365\",\"themeColor\":null,\"themeTint\":null,\"themeShade\":null}",
+                      "text": "Goed werk begint met ruimte om te denken. Een rustige indeling, bruikbare materialen en duidelijke afspraken vormen samen de basis voor een prettige werkplek."
+                    }
+                  ],
+                  "defaultTextFormatting": {
+                    "color": {
+                      "rgb": "455365"
+                    },
+                    "fontFamily": {
+                      "ascii": "Carlito",
+                      "cs": "",
+                      "csTheme": "minorBidi",
+                      "eastAsia": "ＭＳ 明朝",
+                      "eastAsiaTheme": "minorEastAsia",
+                      "hAnsi": "Carlito"
+                    },
+                    "fontSize": 22,
+                    "fontSizeCs": 22,
+                    "language": {
+                      "bidi": "ar-SA",
+                      "eastAsia": "en-US",
+                      "latin": "nl-NL"
+                    }
+                  },
+                  "hangingIndent": false,
+                  "lineSpacing": 288,
+                  "lineSpacingRule": "auto",
+                  "spaceAfter": 180
+                },
+                "text": "Goed werk begint met ruimte om te denken. Een rustige indeling, bruikbare materialen en duidelijke afspraken vormen samen de basis voor een prettige werkplek."
+              },
+              {
+                "paraId": "body:p5",
+                "properties": {
+                  "_originalRunBoundaries": [
+                    {
+                      "marksKey": "fontFamily:{\"ascii\":\"Carlito\",\"hAnsi\":\"Carlito\",\"eastAsia\":\"ＭＳ 明朝\",\"cs\":\"\",\"asciiTheme\":null,\"hAnsiTheme\":null,\"eastAsiaTheme\":\"minorEastAsia\",\"csTheme\":\"minorBidi\"}|fontSize:{\"size\":22,\"sizeCs\":22}|textColor:{\"rgb\":\"455365\",\"themeColor\":null,\"themeTint\":null,\"themeShade\":null}",
+                      "text": "Deze notitie brengt de uitgangspunten bij elkaar. Van licht en materiaal tot de manier waarop we een ontwerp delen, bespreken en verder brengen."
+                    }
+                  ],
+                  "defaultTextFormatting": {
+                    "color": {
+                      "rgb": "455365"
+                    },
+                    "fontFamily": {
+                      "ascii": "Carlito",
+                      "cs": "",
+                      "csTheme": "minorBidi",
+                      "eastAsia": "ＭＳ 明朝",
+                      "eastAsiaTheme": "minorEastAsia",
+                      "hAnsi": "Carlito"
+                    },
+                    "fontSize": 22,
+                    "fontSizeCs": 22,
+                    "language": {
+                      "bidi": "ar-SA",
+                      "eastAsia": "en-US",
+                      "latin": "nl-NL"
+                    }
+                  },
+                  "hangingIndent": false,
+                  "lineSpacing": 288,
+                  "lineSpacingRule": "auto",
+                  "spaceAfter": 180
+                },
+                "text": "Deze notitie brengt de uitgangspunten bij elkaar. Van licht en materiaal tot de manier waarop we een ontwerp delen, bespreken en verder brengen."
+              },
+              {
+                "paraId": "body:p6",
+                "properties": {
+                  "_originalFormatting": {
+                    "styleId": "Heading1"
+                  },
+                  "_originalRunBoundaries": [
+                    {
+                      "marksKey": "bold:{}|fontFamily:{\"ascii\":\"Carlito\",\"hAnsi\":\"Carlito\",\"eastAsia\":\"ＭＳ ゴシック\",\"cs\":\"\",\"asciiTheme\":\"majorHAnsi\",\"hAnsiTheme\":\"majorHAnsi\",\"eastAsiaTheme\":\"majorEastAsia\",\"csTheme\":\"majorBidi\"}|fontSize:{\"size\":36,\"sizeCs\":28}|textColor:{\"rgb\":\"28384B\",\"themeColor\":null,\"themeTint\":null,\"themeShade\":null}",
+                      "text": "Drie uitgangspunten"
+                    }
+                  ],
+                  "defaultTextFormatting": {
+                    "bold": true,
+                    "boldCs": true,
+                    "color": {
+                      "rgb": "28384B"
+                    },
+                    "fontFamily": {
+                      "ascii": "Carlito",
+                      "asciiTheme": "majorHAnsi",
+                      "cs": "",
+                      "csTheme": "majorBidi",
+                      "eastAsia": "ＭＳ ゴシック",
+                      "eastAsiaTheme": "majorEastAsia",
+                      "hAnsi": "Carlito",
+                      "hAnsiTheme": "majorHAnsi"
+                    },
+                    "fontSize": 36,
+                    "fontSizeCs": 28,
+                    "language": {
+                      "bidi": "ar-SA",
+                      "eastAsia": "en-US",
+                      "latin": "nl-NL"
+                    }
+                  },
+                  "hangingIndent": false,
+                  "keepLines": true,
+                  "keepNext": true,
+                  "lineSpacing": 288,
+                  "lineSpacingRule": "auto",
+                  "outlineLevel": 0,
+                  "pStyle": "Heading1",
+                  "spaceAfter": 0,
+                  "spaceBefore": 480
+                },
+                "text": "Drie uitgangspunten"
+              },
+              {
+                "paraId": "body:p7",
+                "properties": {
+                  "_originalFormatting": {
+                    "spaceBefore": 360,
+                    "spacingExplicit": {
+                      "before": true
+                    }
+                  },
+                  "_originalRunBoundaries": [
+                    {
+                      "formatting": {
+                        "color": {
+                          "rgb": "7D8996"
+                        },
+                        "fontSize": 18
+                      },
+                      "marksKey": "fontFamily:{\"ascii\":\"Carlito\",\"hAnsi\":\"Carlito\",\"eastAsia\":\"ＭＳ 明朝\",\"cs\":\"\",\"asciiTheme\":null,\"hAnsiTheme\":null,\"eastAsiaTheme\":\"minorEastAsia\",\"csTheme\":\"minorBidi\"}|fontSize:{\"size\":18,\"sizeCs\":22}|textColor:{\"rgb\":\"7D8996\",\"themeColor\":null,\"themeTint\":null,\"themeShade\":null}",
+                      "text": "VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes."
+                    },
+                    {
+                      "formatting": {
+                        "color": {
+                          "rgb": "7D8996"
+                        },
+                        "fontSize": 18,
+                        "fontSizeCs": 18
+                      },
+                      "marksKey": "fontFamily:{\"ascii\":\"Carlito\",\"hAnsi\":\"Carlito\",\"eastAsia\":\"ＭＳ 明朝\",\"cs\":\"\",\"asciiTheme\":null,\"hAnsiTheme\":null,\"eastAsiaTheme\":\"minorEastAsia\",\"csTheme\":\"minorBidi\"}|fontSize:{\"size\":18,\"sizeCs\":18}|textColor:{\"rgb\":\"7D8996\",\"themeColor\":null,\"themeTint\":null,\"themeShade\":null}",
+                      "text": "OPENAEC   /   ONTWERPNOTITIE 0"
+                    },
+                    {
+                      "formatting": {
+                        "color": {
+                          "rgb": "7D8996"
+                        },
+                        "fontSize": 18
+                      },
+                      "marksKey": "fontFamily:{\"ascii\":\"Carlito\",\"hAnsi\":\"Carlito\",\"eastAsia\":\"ＭＳ 明朝\",\"cs\":\"\",\"asciiTheme\":null,\"hAnsiTheme\":null,\"eastAsiaTheme\":\"minorEastAsia\",\"csTheme\":\"minorBidi\"}|fontSize:{\"size\":18,\"sizeCs\":22}|textColor:{\"rgb\":\"7D8996\",\"themeColor\":null,\"themeTint\":null,\"themeShade\":null}",
+                      "text": "1"
+                    }
+                  ],
+                  "defaultTextFormatting": {
+                    "color": {
+                      "rgb": "455365"
+                    },
+                    "fontFamily": {
+                      "ascii": "Carlito",
+                      "cs": "",
+                      "csTheme": "minorBidi",
+                      "eastAsia": "ＭＳ 明朝",
+                      "eastAsiaTheme": "minorEastAsia",
+                      "hAnsi": "Carlito"
+                    },
+                    "fontSize": 22,
+                    "fontSizeCs": 22,
+                    "language": {
+                      "bidi": "ar-SA",
+                      "eastAsia": "en-US",
+                      "latin": "nl-NL"
+                    }
+                  },
+                  "hangingIndent": false,
+                  "lineSpacing": 288,
+                  "lineSpacingRule": "auto",
+                  "spaceAfter": 180,
+                  "spaceBefore": 360,
+                  "spacingExplicit": {
+                    "before": true
+                  }
+                },
+                "text": "VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes.OPENAEC F7PROEF    /   ONTWERPNOTITIE 01"
+              },
+              {
+                "paraId": "5EE86FF6",
+                "properties": {
+                  "_originalFormatting": {
+                    "spaceBefore": 360,
+                    "spacingExplicit": {
+                      "before": true
+                    }
+                  },
+                  "_originalRunBoundaries": [
+                    {
+                      "formatting": {
+                        "color": {
+                          "rgb": "7D8996"
+                        },
+                        "fontSize": 18,
+                        "fontSizeCs": 18
+                      },
+                      "marksKey": "fontFamily:{\"ascii\":\"Carlito\",\"hAnsi\":\"Carlito\",\"eastAsia\":\"ＭＳ 明朝\",\"cs\":\"\",\"asciiTheme\":null,\"hAnsiTheme\":null,\"eastAsiaTheme\":\"minorEastAsia\",\"csTheme\":\"minorBidi\"}|fontSize:{\"size\":18,\"sizeCs\":18}|textColor:{\"rgb\":\"7D8996\",\"themeColor\":null,\"themeTint\":null,\"themeShade\":null}",
+                      "text": "Ruimte voor ideeën."
+                    }
+                  ],
+                  "defaultTextFormatting": {
+                    "color": {
+                      "rgb": "455365"
+                    },
+                    "fontFamily": {
+                      "ascii": "Carlito",
+                      "cs": "",
+                      "csTheme": "minorBidi",
+                      "eastAsia": "ＭＳ 明朝",
+                      "eastAsiaTheme": "minorEastAsia",
+                      "hAnsi": "Carlito"
+                    },
+                    "fontSize": 22,
+                    "fontSizeCs": 22,
+                    "language": {
+                      "bidi": "ar-SA",
+                      "eastAsia": "en-US",
+                      "latin": "nl-NL"
+                    }
+                  },
+                  "hangingIndent": false,
+                  "lineSpacing": 288,
+                  "lineSpacingRule": "auto",
+                  "spaceAfter": 180,
+                  "spaceBefore": 360,
+                  "spacingExplicit": {
+                    "before": true
+                  }
+                },
+                "text": "Ruimte voor ideeën."
+              }
+            ]
+          },
+          "plaatsbepaling": {
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p7",
+                "offset": 77
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p7",
+                "offset": 77
+              }
+            },
+            "raw_offset": 77,
+            "voorafgaand_tabelobject": 1,
+            "geaccepteerde_offset": 76,
+            "alinea_lengte": 100,
+            "invoegpositie": 520,
+            "bronlengte": 65664
+          },
+          "sluitselectie_exact": true,
+          "marker_UndoRedo_bronexact": true,
+          "lange_invoer_UndoRedo_bronexact": true,
+          "export_tekst_1110_extra": true,
+          "128_tabellen_XML_exact": true,
+          "styles_settings_bytegelijk": true,
+          "origineel_behouden": true,
+          "selectie_8_posities": true,
+          "grepen_exact": 27,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          }
+        },
+        {
+          "ronde": "5-R",
+          "geslaagd": true,
+          "binary": "0fcffbcb2999f59864fe05de600b8147a73c2a9284f9ad42e26e34cc42032e00",
+          "script_sha256": "3339a3d1e73bdcd6d047c5c4f41100ccacbb82e507479f1bdc38f19f90ac2f9e",
+          "focus_actief": true,
+          "direct_typen": {
+            "ingevoegd_exact": true,
+            "bron_ongewijzigd": false,
+            "selectie": {
+              "anchor": {
+                "offset": 87,
+                "paraId": "body:p7",
+                "story": "body"
+              },
+              "head": {
+                "offset": 87,
+                "paraId": "body:p7",
+                "story": "body"
+              }
+            },
+            "marker_aantal": 1,
+            "werkelijke_plek": 520,
+            "verwachte_plek": 520,
+            "zonder_marker_exact": true,
+            "lengteverschil": 9,
+            "voor_context": " en bespreek de keuzes.OPENAEC   /   ONTWERPNOTITIE 01Ruimte",
+            "na_context": " en bespreek de keuzes.OPENAEC F7PROEF    /   ONTWERPNOTITIE 01Ruimte ",
+            "voor_alineas": [
+              {
+                "paraId": "body:p0",
+                "properties": {
+                  "_originalFormatting": {
+                    "spaceAfter": 300,
+                    "spacingExplicit": {
+                      "after": true
+                    }
+                  },
+                  "_originalRunBoundaries": [
+                    {
+                      "formatting": {
+                        "bold": true,
+                        "color": {
+                          "rgb": "A95606"
+                        },
+                        "fontSize": 18
+                      },
+                      "marksKey": "bold:{}|fontFamily:{\"ascii\":\"Carlito\",\"hAnsi\":\"Carlito\",\"eastAsia\":\"ＭＳ 明朝\",\"cs\":\"\",\"asciiTheme\":null,\"hAnsiTheme\":null,\"eastAsiaTheme\":\"minorEastAsia\",\"csTheme\":\"minorBidi\"}|fontSize:{\"size\":18,\"sizeCs\":22}|textColor:{\"rgb\":\"A95606\",\"themeColor\":null,\"themeTint\":null,\"themeShade\":null}",
+                      "text": "OPENAEC   /   ONTWERPNOTITIE 01"
+                    }
+                  ],
+                  "defaultTextFormatting": {
+                    "color": {
+                      "rgb": "455365"
+                    },
+                    "fontFamily": {
+                      "ascii": "Carlito",
+                      "cs": "",
+                      "csTheme": "minorBidi",
+                      "eastAsia": "ＭＳ 明朝",
+                      "eastAsiaTheme": "minorEastAsia",
+                      "hAnsi": "Carlito"
+                    },
+                    "fontSize": 22,
+                    "fontSizeCs": 22,
+                    "language": {
+                      "bidi": "ar-SA",
+                      "eastAsia": "en-US",
+                      "latin": "nl-NL"
+                    }
+                  },
+                  "hangingIndent": false,
+                  "lineSpacing": 288,
+                  "lineSpacingRule": "auto",
+                  "spaceAfter": 300,
+                  "spacingExplicit": {
+                    "after": true
+                  }
+                },
+                "text": "OPENAEC   /   ONTWERPNOTITIE 01"
+              },
+              {
+                "paraId": "body:p1",
+                "properties": {
+                  "_originalFormatting": {
+                    "spaceAfter": 180,
+                    "spacingExplicit": {
+                      "after": true
+                    }
+                  },
+                  "_originalRunBoundaries": [
+                    {
+                      "formatting": {
+                        "bold": true,
+                        "color": {
+                          "rgb": "28384B"
+                        },
+                        "fontSize": 64
+                      },
+                      "marksKey": "bold:{}|fontFamily:{\"ascii\":\"Carlito\",\"hAnsi\":\"Carlito\",\"eastAsia\":\"ＭＳ 明朝\",\"cs\":\"\",\"asciiTheme\":null,\"hAnsiTheme\":null,\"eastAsiaTheme\":\"minorEastAsia\",\"csTheme\":\"minorBidi\"}|fontSize:{\"size\":64,\"sizeCs\":22}|textColor:{\"rgb\":\"28384B\",\"themeColor\":null,\"themeTint\":null,\"themeShade\":null}",
+                      "text": "Ruimte voor ideeën."
+                    }
+                  ],
+                  "defaultTextFormatting": {
+                    "color": {
+                      "rgb": "455365"
+                    },
+                    "fontFamily": {
+                      "ascii": "Carlito",
+                      "cs": "",
+                      "csTheme": "minorBidi",
+                      "eastAsia": "ＭＳ 明朝",
+                      "eastAsiaTheme": "minorEastAsia",
+                      "hAnsi": "Carlito"
+                    },
+                    "fontSize": 22,
+                    "fontSizeCs": 22,
+                    "language": {
+                      "bidi": "ar-SA",
+                      "eastAsia": "en-US",
+                      "latin": "nl-NL"
+                    }
+                  },
+                  "hangingIndent": false,
+                  "lineSpacing": 288,
+                  "lineSpacingRule": "auto",
+                  "spaceAfter": 180,
+                  "spacingExplicit": {
+                    "after": true
+                  }
+                },
+                "text": "Ruimte voor ideeën."
+              },
+              {
+                "paraId": "body:p2",
+                "properties": {
+                  "_originalFormatting": {
+                    "spaceAfter": 440,
+                    "spacingExplicit": {
+                      "after": true
+                    }
+                  },
+                  "_originalRunBoundaries": [
+                    {
+                      "formatting": {
+                        "color": {
+                          "rgb": "7D8996"
+                        },
+                        "fontSize": 30
+                      },
+                      "marksKey": "fontFamily:{\"ascii\":\"Carlito\",\"hAnsi\":\"Carlito\",\"eastAsia\":\"ＭＳ 明朝\",\"cs\":\"\",\"asciiTheme\":null,\"hAnsiTheme\":null,\"eastAsiaTheme\":\"minorEastAsia\",\"csTheme\":\"minorBidi\"}|fontSize:{\"size\":30,\"sizeCs\":22}|textColor:{\"rgb\":\"7D8996\",\"themeColor\":null,\"themeTint\":null,\"themeShade\":null}",
+                      "text": "Een heldere basis voor een open werkplek."
+                    }
+                  ],
+                  "defaultTextFormatting": {
+                    "color": {
+                      "rgb": "455365"
+                    },
+                    "fontFamily": {
+                      "ascii": "Carlito",
+                      "cs": "",
+                      "csTheme": "minorBidi",
+                      "eastAsia": "ＭＳ 明朝",
+                      "eastAsiaTheme": "minorEastAsia",
+                      "hAnsi": "Carlito"
+                    },
+                    "fontSize": 22,
+                    "fontSizeCs": 22,
+                    "language": {
+                      "bidi": "ar-SA",
+                      "eastAsia": "en-US",
+                      "latin": "nl-NL"
+                    }
+                  },
+                  "hangingIndent": false,
+                  "lineSpacing": 288,
+                  "lineSpacingRule": "auto",
+                  "spaceAfter": 440,
+                  "spacingExplicit": {
+                    "after": true
+                  }
+                },
+                "text": "Een heldere basis voor een open werkplek."
+              },
+              {
+                "paraId": "body:p3",
+                "properties": {
+                  "_originalFormatting": {
+                    "styleId": "Heading1"
+                  },
+                  "_originalRunBoundaries": [
+                    {
+                      "marksKey": "bold:{}|fontFamily:{\"ascii\":\"Carlito\",\"hAnsi\":\"Carlito\",\"eastAsia\":\"ＭＳ ゴシック\",\"cs\":\"\",\"asciiTheme\":\"majorHAnsi\",\"hAnsiTheme\":\"majorHAnsi\",\"eastAsiaTheme\":\"majorEastAsia\",\"csTheme\":\"majorBidi\"}|fontSize:{\"size\":36,\"sizeCs\":28}|textColor:{\"rgb\":\"28384B\",\"themeColor\":null,\"themeTint\":null,\"themeShade\":null}",
+                      "text": "Van eerste schets naar samenhang"
+                    }
+                  ],
+                  "defaultTextFormatting": {
+                    "bold": true,
+                    "boldCs": true,
+                    "color": {
+                      "rgb": "28384B"
+                    },
+                    "fontFamily": {
+                      "ascii": "Carlito",
+                      "asciiTheme": "majorHAnsi",
+                      "cs": "",
+                      "csTheme": "majorBidi",
+                      "eastAsia": "ＭＳ ゴシック",
+                      "eastAsiaTheme": "majorEastAsia",
+                      "hAnsi": "Carlito",
+                      "hAnsiTheme": "majorHAnsi"
+                    },
+                    "fontSize": 36,
+                    "fontSizeCs": 28,
+                    "language": {
+                      "bidi": "ar-SA",
+                      "eastAsia": "en-US",
+                      "latin": "nl-NL"
+                    }
+                  },
+                  "hangingIndent": false,
+                  "keepLines": true,
+                  "keepNext": true,
+                  "lineSpacing": 288,
+                  "lineSpacingRule": "auto",
+                  "outlineLevel": 0,
+                  "pStyle": "Heading1",
+                  "spaceAfter": 0,
+                  "spaceBefore": 480
+                },
+                "text": "Van eerste schets naar samenhang"
+              },
+              {
+                "paraId": "body:p4",
+                "properties": {
+                  "_originalRunBoundaries": [
+                    {
+                      "marksKey": "fontFamily:{\"ascii\":\"Carlito\",\"hAnsi\":\"Carlito\",\"eastAsia\":\"ＭＳ 明朝\",\"cs\":\"\",\"asciiTheme\":null,\"hAnsiTheme\":null,\"eastAsiaTheme\":\"minorEastAsia\",\"csTheme\":\"minorBidi\"}|fontSize:{\"size\":22,\"sizeCs\":22}|textColor:{\"rgb\":\"455365\",\"themeColor\":null,\"themeTint\":null,\"themeShade\":null}",
+                      "text": "Goed werk begint met ruimte om te denken. Een rustige indeling, bruikbare materialen en duidelijke afspraken vormen samen de basis voor een prettige werkplek."
+                    }
+                  ],
+                  "defaultTextFormatting": {
+                    "color": {
+                      "rgb": "455365"
+                    },
+                    "fontFamily": {
+                      "ascii": "Carlito",
+                      "cs": "",
+                      "csTheme": "minorBidi",
+                      "eastAsia": "ＭＳ 明朝",
+                      "eastAsiaTheme": "minorEastAsia",
+                      "hAnsi": "Carlito"
+                    },
+                    "fontSize": 22,
+                    "fontSizeCs": 22,
+                    "language": {
+                      "bidi": "ar-SA",
+                      "eastAsia": "en-US",
+                      "latin": "nl-NL"
+                    }
+                  },
+                  "hangingIndent": false,
+                  "lineSpacing": 288,
+                  "lineSpacingRule": "auto",
+                  "spaceAfter": 180
+                },
+                "text": "Goed werk begint met ruimte om te denken. Een rustige indeling, bruikbare materialen en duidelijke afspraken vormen samen de basis voor een prettige werkplek."
+              },
+              {
+                "paraId": "body:p5",
+                "properties": {
+                  "_originalRunBoundaries": [
+                    {
+                      "marksKey": "fontFamily:{\"ascii\":\"Carlito\",\"hAnsi\":\"Carlito\",\"eastAsia\":\"ＭＳ 明朝\",\"cs\":\"\",\"asciiTheme\":null,\"hAnsiTheme\":null,\"eastAsiaTheme\":\"minorEastAsia\",\"csTheme\":\"minorBidi\"}|fontSize:{\"size\":22,\"sizeCs\":22}|textColor:{\"rgb\":\"455365\",\"themeColor\":null,\"themeTint\":null,\"themeShade\":null}",
+                      "text": "Deze notitie brengt de uitgangspunten bij elkaar. Van licht en materiaal tot de manier waarop we een ontwerp delen, bespreken en verder brengen."
+                    }
+                  ],
+                  "defaultTextFormatting": {
+                    "color": {
+                      "rgb": "455365"
+                    },
+                    "fontFamily": {
+                      "ascii": "Carlito",
+                      "cs": "",
+                      "csTheme": "minorBidi",
+                      "eastAsia": "ＭＳ 明朝",
+                      "eastAsiaTheme": "minorEastAsia",
+                      "hAnsi": "Carlito"
+                    },
+                    "fontSize": 22,
+                    "fontSizeCs": 22,
+                    "language": {
+                      "bidi": "ar-SA",
+                      "eastAsia": "en-US",
+                      "latin": "nl-NL"
+                    }
+                  },
+                  "hangingIndent": false,
+                  "lineSpacing": 288,
+                  "lineSpacingRule": "auto",
+                  "spaceAfter": 180
+                },
+                "text": "Deze notitie brengt de uitgangspunten bij elkaar. Van licht en materiaal tot de manier waarop we een ontwerp delen, bespreken en verder brengen."
+              },
+              {
+                "paraId": "body:p6",
+                "properties": {
+                  "_originalFormatting": {
+                    "styleId": "Heading1"
+                  },
+                  "_originalRunBoundaries": [
+                    {
+                      "marksKey": "bold:{}|fontFamily:{\"ascii\":\"Carlito\",\"hAnsi\":\"Carlito\",\"eastAsia\":\"ＭＳ ゴシック\",\"cs\":\"\",\"asciiTheme\":\"majorHAnsi\",\"hAnsiTheme\":\"majorHAnsi\",\"eastAsiaTheme\":\"majorEastAsia\",\"csTheme\":\"majorBidi\"}|fontSize:{\"size\":36,\"sizeCs\":28}|textColor:{\"rgb\":\"28384B\",\"themeColor\":null,\"themeTint\":null,\"themeShade\":null}",
+                      "text": "Drie uitgangspunten"
+                    }
+                  ],
+                  "defaultTextFormatting": {
+                    "bold": true,
+                    "boldCs": true,
+                    "color": {
+                      "rgb": "28384B"
+                    },
+                    "fontFamily": {
+                      "ascii": "Carlito",
+                      "asciiTheme": "majorHAnsi",
+                      "cs": "",
+                      "csTheme": "majorBidi",
+                      "eastAsia": "ＭＳ ゴシック",
+                      "eastAsiaTheme": "majorEastAsia",
+                      "hAnsi": "Carlito",
+                      "hAnsiTheme": "majorHAnsi"
+                    },
+                    "fontSize": 36,
+                    "fontSizeCs": 28,
+                    "language": {
+                      "bidi": "ar-SA",
+                      "eastAsia": "en-US",
+                      "latin": "nl-NL"
+                    }
+                  },
+                  "hangingIndent": false,
+                  "keepLines": true,
+                  "keepNext": true,
+                  "lineSpacing": 288,
+                  "lineSpacingRule": "auto",
+                  "outlineLevel": 0,
+                  "pStyle": "Heading1",
+                  "spaceAfter": 0,
+                  "spaceBefore": 480
+                },
+                "text": "Drie uitgangspunten"
+              },
+              {
+                "paraId": "body:p7",
+                "properties": {
+                  "_originalFormatting": {
+                    "spaceBefore": 360,
+                    "spacingExplicit": {
+                      "before": true
+                    }
+                  },
+                  "_originalRunBoundaries": [
+                    {
+                      "formatting": {
+                        "color": {
+                          "rgb": "7D8996"
+                        },
+                        "fontSize": 18
+                      },
+                      "marksKey": "fontFamily:{\"ascii\":\"Carlito\",\"hAnsi\":\"Carlito\",\"eastAsia\":\"ＭＳ 明朝\",\"cs\":\"\",\"asciiTheme\":null,\"hAnsiTheme\":null,\"eastAsiaTheme\":\"minorEastAsia\",\"csTheme\":\"minorBidi\"}|fontSize:{\"size\":18,\"sizeCs\":22}|textColor:{\"rgb\":\"7D8996\",\"themeColor\":null,\"themeTint\":null,\"themeShade\":null}",
+                      "text": "VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes."
+                    },
+                    {
+                      "formatting": {
+                        "color": {
+                          "rgb": "7D8996"
+                        },
+                        "fontSize": 18,
+                        "fontSizeCs": 18
+                      },
+                      "marksKey": "fontFamily:{\"ascii\":\"Carlito\",\"hAnsi\":\"Carlito\",\"eastAsia\":\"ＭＳ 明朝\",\"cs\":\"\",\"asciiTheme\":null,\"hAnsiTheme\":null,\"eastAsiaTheme\":\"minorEastAsia\",\"csTheme\":\"minorBidi\"}|fontSize:{\"size\":18,\"sizeCs\":18}|textColor:{\"rgb\":\"7D8996\",\"themeColor\":null,\"themeTint\":null,\"themeShade\":null}",
+                      "text": "OPENAEC   /   ONTWERPNOTITIE 0"
+                    },
+                    {
+                      "formatting": {
+                        "color": {
+                          "rgb": "7D8996"
+                        },
+                        "fontSize": 18
+                      },
+                      "marksKey": "fontFamily:{\"ascii\":\"Carlito\",\"hAnsi\":\"Carlito\",\"eastAsia\":\"ＭＳ 明朝\",\"cs\":\"\",\"asciiTheme\":null,\"hAnsiTheme\":null,\"eastAsiaTheme\":\"minorEastAsia\",\"csTheme\":\"minorBidi\"}|fontSize:{\"size\":18,\"sizeCs\":22}|textColor:{\"rgb\":\"7D8996\",\"themeColor\":null,\"themeTint\":null,\"themeShade\":null}",
+                      "text": "1"
+                    }
+                  ],
+                  "defaultTextFormatting": {
+                    "color": {
+                      "rgb": "455365"
+                    },
+                    "fontFamily": {
+                      "ascii": "Carlito",
+                      "cs": "",
+                      "csTheme": "minorBidi",
+                      "eastAsia": "ＭＳ 明朝",
+                      "eastAsiaTheme": "minorEastAsia",
+                      "hAnsi": "Carlito"
+                    },
+                    "fontSize": 22,
+                    "fontSizeCs": 22,
+                    "language": {
+                      "bidi": "ar-SA",
+                      "eastAsia": "en-US",
+                      "latin": "nl-NL"
+                    }
+                  },
+                  "hangingIndent": false,
+                  "lineSpacing": 288,
+                  "lineSpacingRule": "auto",
+                  "spaceAfter": 180,
+                  "spaceBefore": 360,
+                  "spacingExplicit": {
+                    "before": true
+                  }
+                },
+                "text": "VOLGENDE STAP   /   Werk de eerste variant uit en bespreek de keuzes.OPENAEC F7PROEF    /   ONTWERPNOTITIE 01"
+              },
+              {
+                "paraId": "5EE86FF6",
+                "properties": {
+                  "_originalFormatting": {
+                    "spaceBefore": 360,
+                    "spacingExplicit": {
+                      "before": true
+                    }
+                  },
+                  "_originalRunBoundaries": [
+                    {
+                      "formatting": {
+                        "color": {
+                          "rgb": "7D8996"
+                        },
+                        "fontSize": 18,
+                        "fontSizeCs": 18
+                      },
+                      "marksKey": "fontFamily:{\"ascii\":\"Carlito\",\"hAnsi\":\"Carlito\",\"eastAsia\":\"ＭＳ 明朝\",\"cs\":\"\",\"asciiTheme\":null,\"hAnsiTheme\":null,\"eastAsiaTheme\":\"minorEastAsia\",\"csTheme\":\"minorBidi\"}|fontSize:{\"size\":18,\"sizeCs\":18}|textColor:{\"rgb\":\"7D8996\",\"themeColor\":null,\"themeTint\":null,\"themeShade\":null}",
+                      "text": "Ruimte voor ideeën."
+                    }
+                  ],
+                  "defaultTextFormatting": {
+                    "color": {
+                      "rgb": "455365"
+                    },
+                    "fontFamily": {
+                      "ascii": "Carlito",
+                      "cs": "",
+                      "csTheme": "minorBidi",
+                      "eastAsia": "ＭＳ 明朝",
+                      "eastAsiaTheme": "minorEastAsia",
+                      "hAnsi": "Carlito"
+                    },
+                    "fontSize": 22,
+                    "fontSizeCs": 22,
+                    "language": {
+                      "bidi": "ar-SA",
+                      "eastAsia": "en-US",
+                      "latin": "nl-NL"
+                    }
+                  },
+                  "hangingIndent": false,
+                  "lineSpacing": 288,
+                  "lineSpacingRule": "auto",
+                  "spaceAfter": 180,
+                  "spaceBefore": 360,
+                  "spacingExplicit": {
+                    "before": true
+                  }
+                },
+                "text": "Ruimte voor ideeën."
+              }
+            ]
+          },
+          "plaatsbepaling": {
+            "selectie": {
+              "anchor": {
+                "story": "body",
+                "paraId": "body:p7",
+                "offset": 77
+              },
+              "head": {
+                "story": "body",
+                "paraId": "body:p7",
+                "offset": 77
+              }
+            },
+            "raw_offset": 77,
+            "voorafgaand_tabelobject": 1,
+            "geaccepteerde_offset": 76,
+            "alinea_lengte": 100,
+            "invoegpositie": 520,
+            "bronlengte": 65664
+          },
+          "sluitselectie_exact": true,
+          "marker_UndoRedo_bronexact": true,
+          "lange_invoer_UndoRedo_bronexact": true,
+          "export_tekst_1110_extra": true,
+          "128_tabellen_XML_exact": true,
+          "styles_settings_bytegelijk": true,
+          "origineel_behouden": true,
+          "selectie_8_posities": true,
+          "grepen_exact": 27,
+          "fouten": {
+            "gui": [],
+            "engine": [],
+            "console": []
+          }
+        }
+      ],
+      "beelden": [
+        {
+          "beeld": "spelling-venster",
+          "ronde": "4-R",
+          "documentvak": [
+            300,
+            184,
+            1120,
+            979
+          ],
+          "documentvak_RGB_exact": true,
+          "volledige_verschil_bbox": [
+            1139,
+            263,
+            1410,
+            596
+          ],
+          "zeven_vensterrandpixels_max1": [
+            [
+              1277,
+              263,
+              [
+                230,
+                97,
+                89
+              ],
+              [
+                230,
+                97,
+                90
+              ]
+            ],
+            [
+              1329,
+              263,
+              [
+                230,
+                97,
+                89
+              ],
+              [
+                230,
+                97,
+                90
+              ]
+            ],
+            [
+              1277,
+              264,
+              [
+                241,
+                191,
+                184
+              ],
+              [
+                240,
+                190,
+                185
+              ]
+            ],
+            [
+              1329,
+              264,
+              [
+                241,
+                191,
+                184
+              ],
+              [
+                240,
+                190,
+                185
+              ]
+            ],
+            [
+              1139,
+              404,
+              [
+                250,
+                235,
+                218
+              ],
+              [
+                249,
+                234,
+                217
+              ]
+            ],
+            [
+              1409,
+              594,
+              [
+                17,
+                17,
+                17
+              ],
+              [
+                18,
+                18,
+                18
+              ]
+            ],
+            [
+              1407,
+              595,
+              [
+                17,
+                17,
+                17
+              ],
+              [
+                18,
+                18,
+                18
+              ]
+            ]
+          ]
+        },
+        {
+          "beeld": "spelling-venster",
+          "ronde": "5-R",
+          "documentvak": [
+            300,
+            184,
+            1120,
+            979
+          ],
+          "documentvak_RGB_exact": true,
+          "volledige_verschil_bbox": [
+            1139,
+            263,
+            1410,
+            596
+          ],
+          "zeven_vensterrandpixels_max1": [
+            [
+              1277,
+              263,
+              [
+                230,
+                97,
+                89
+              ],
+              [
+                230,
+                97,
+                90
+              ]
+            ],
+            [
+              1329,
+              263,
+              [
+                230,
+                97,
+                89
+              ],
+              [
+                230,
+                97,
+                90
+              ]
+            ],
+            [
+              1277,
+              264,
+              [
+                241,
+                191,
+                184
+              ],
+              [
+                240,
+                190,
+                185
+              ]
+            ],
+            [
+              1329,
+              264,
+              [
+                241,
+                191,
+                184
+              ],
+              [
+                240,
+                190,
+                185
+              ]
+            ],
+            [
+              1139,
+              404,
+              [
+                250,
+                235,
+                218
+              ],
+              [
+                249,
+                234,
+                217
+              ]
+            ],
+            [
+              1409,
+              594,
+              [
+                17,
+                17,
+                17
+              ],
+              [
+                18,
+                18,
+                18
+              ]
+            ],
+            [
+              1407,
+              595,
+              [
+                17,
+                17,
+                17
+              ],
+              [
+                18,
+                18,
+                18
+              ]
+            ]
+          ]
+        },
+        {
+          "beeld": "selectie-gereed",
+          "ronde": "4-R",
+          "documentvak": [
+            300,
+            184,
+            1430,
+            979
+          ],
+          "documentvak_RGB_exact": true,
+          "volledige_verschil_bbox": [
+            285,
+            982,
+            800,
+            997
+          ],
+          "zeven_vensterrandpixels_max1": []
+        },
+        {
+          "beeld": "selectie-gereed",
+          "ronde": "5-R",
+          "documentvak": [
+            300,
+            184,
+            1430,
+            979
+          ],
+          "documentvak_RGB_exact": true,
+          "volledige_verschil_bbox": [
+            285,
+            982,
+            800,
+            997
+          ],
+          "zeven_vensterrandpixels_max1": []
+        }
+      ],
+      "documentvak": [
+        300,
+        184,
+        1430,
+        979
+      ],
+      "grens": "Fysieke F7,Right en negen ASCII-tekens via X11 op eigen fixture/DPR1. Bestaande sessie-API gebruikt voor uitlezen, niet voor focus of typen van de positieve proef. Eén negatieve en twee positieve processen. Geen alle sluitroutes, onzichtbare documenten, fysieke IME, alle Unicode, volledige Writer-functiedekking of prestatieacceptatie."
+    },
+    "behoud": {
+      "bestaande_desktopreferenties_exact": 123,
+      "oudere_binaries_exact": 5,
+      "standaarddist_byte_mode_mtime_exact": 529,
+      "vendor_kern_exact": true,
+      "uitsluitend_spellingweergavebron_gewijzigd": true,
+      "SDK_bytes_exact_aan_P": true,
+      "nieuwe_binaries": 1,
+      "totaal_desktopreferenties": 124
+    }
+  },
+  "onderbrekingen": {
+    "eerste_beeldassert": "Eerste cropassert neemt het geopende deelvenster mee en weigert zeven randpixels. Beide geopende vensters bekeken; exact zeven vaste coördinaten/RGB-paren met maximaal1 kanaalverschil. De definitieve controle staat uitsluitend deze zeven verschillen toe en vereist alle overige pixels van de geopende beelden exact; documentvak buiten venster en uiteindelijke documentvakken exact. Geen algemene vensterpixelgelijkheid geclaimd.",
+    "eerste_positieproeven": "R-processen2en3 herstellen focus en voegen exact negen tekens in, maar de verwachte tekstpositie was één te hoog: de proef gebruikte een raw Yrs-offset direct als index in paragraph.text. De concrete body:p7 begint met één table-embed, dat raw wel en geaccepteerd niet meetelt. Diagnose3-R ziet werkelijke plek520 tegenover verwachte521; marker verwijderen geeft de oorspronkelijke tekst exact terug. Beide afkeuringen, oorspronkelijke scripts en bronstructuur behouden. Definitieve proeven4/5 controleren expliciet één voorafgaand tabelobject, verder alleen niet-verwijderde tekst, en byte-equivalentie met paragraph.text; pas dan raw-offset minus dat object. Geen productwijziging voor deze proefcorrectie.",
+    "volledige_suite": "pnpm exec vitest run --maxWorkers=2 eindigt143/SIGTERM zonder eindoverzicht. Oorzaak onbekend. Geen geslaagde volledige suite voor R geclaimd; gedeeltelijke log behouden. De vorige Q-suite blijft afzonderlijk2557geslaagd/4overgeslagen.",
+    "eerste_native_bouw": "Eerste gecombineerde frontend-/native opdracht eindigt143/SIGTERM tijdens Rust-compilatie. Oorzaak onbekend, geen Rust-diagnostische fout. Eigen target in tweede opdracht hervat; definitieve native bouw exit0. Beide logs en opdrachten behouden."
+  },
+  "visueel": "Oude Q toont na F7-sluiten nog de gemarkeerde fout, negen fysieke ASCII-tekens ontbreken en documentbron blijft exact. Beide R-processen herstellen invoerfocus zonder expliciete testfocus, Right klapt selectie in en negen fysieke ASCII-tekens staan exact op de berekende bronplek. Het invoerbeeld handmatig bekeken. Na bronexacte Undo/Redo/Undo en gewone1110invoer blijven vier documentbeeldparen met Q RGB-exact: geopende beelden buiten het deelvenster tot x1120, eindbeelden tot x1430; beide geopende vensters verschillen uitsluitend in zeven vooraf bekeken randpixels met maximaal1 kanaalverschil. Alle overige vensterpixels en27DOM-grepen exact. Geen algemene pixel-/layoutacceptatie van65paginas of statusbalkselectieteller.",
+  "grenzen": "Een negatieve en twee positieve processen, eigen XDG/Xvfb/fixture,1440x1000,DPR1. F7 sluit na een korte weergavewacht; geen alle sluitroutes, verborgen documenten, ontbrekende editor, onmiddellijke keydown-races, fysieke IME of alle Unicode-acceptatie. Geen snelheidsmeting of oplossing van ernstige invoer-/selectielag; eerdere15.839ms-P-uitschieter, selectieteller en gezamenlijke mutatie/Undo/Redo/laad/herstelrace blijven open. Geen volledige frontend-/Rust-testsuite voor R geclaimd. Geen Windows/macOS/ARM, overige editie/schema of release/CI-acceptatie. Geen issue of migratiegebied gesloten. Geïnstalleerde app, launcher, gebruikersdocumenten, profielen, vensters en hoofdkopie met andere schrijver ongemoeid.",
+  "volgende_stap": "Q-renderisolatie plus R-focuscorrectie als getoetste bronbasis. Meet resterende React-/overlaypublicaties en invoerkaarten/payloads met echte bron-/revisie-/framebinding; geen FIFOwachten verwijderen. Selectieteller en gezamenlijke historie-/laad-/herstelrace blijven open. Overige issues/Rust daarna, Database laatst.",
+  "bewijs": {
+    "archief": "2026-12-02-writer-spelling-f7-focus.tar.gz",
+    "sha256": "ffd6798f100667a406f5f0be432ef9d44d3106c05e2a63df9aad5f52c979e7ac",
+    "bytes": 7567176,
+    "leden": 84,
+    "manifest_sha256": "9a129114f380b2bb4ab3d300307f9c3213b4718b24c8af801c4ad02978524998"
+  }
+}

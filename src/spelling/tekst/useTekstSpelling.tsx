@@ -100,6 +100,8 @@ export function useTekstSpelling(
         e.stopPropagation();
         sessie.vensterOpen = !sessie.vensterOpen;
         sessie.meld();
+        // Net als de sluitknop: direct verder typen op de documentselectie.
+        if (!sessie.vensterOpen) sessie.editor()?.getEditorRef()?.focus();
         return;
       }
       if (!(e.target instanceof Element) || !e.target.matches(INVOER)) return;
