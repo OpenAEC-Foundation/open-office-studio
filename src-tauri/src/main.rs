@@ -8,6 +8,7 @@ mod herstel;
 mod lettertypen;
 mod native_dialog;
 mod recent;
+mod sjabloonmappen;
 mod systeembestanden;
 mod taal;
 mod updates;
@@ -270,6 +271,9 @@ fn main() {
             voorkeuren::lees_voorkeuren,
             voorkeuren::bewaar_voorkeuren,
             voorkeuren::kies_opslagmap,
+            sjabloonmappen::sjabloonmap_lijst,
+            sjabloonmappen::sjabloonmap_lees,
+            sjabloonmappen::sjabloonmap_bewaar,
             taal::zet_taal,
             updates::update_status,
             updates::controleer_update,

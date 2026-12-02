@@ -382,6 +382,38 @@ function Algemeen({
             <p id={`${id}-map-uitleg`} className="instellingen-uitleg">
               {t("general.defaultFolderHelp")}
             </p>
+            {(["eigenMap", "organisatieMap"] as const).map((sleutel) => (
+              <Rij
+                key={sleutel}
+                label={t(sleutel === "eigenMap" ? "general.templatesFolder" : "general.organisationTemplatesFolder")}
+                id={`${id}-${sleutel}`}
+              >
+                <span className="instellingen-eenheid">
+                  <input
+                    id={`${id}-${sleutel}`}
+                    className="instellingen-invoer is-breed"
+                    type="text"
+                    value={instellingen.sjablonen[sleutel]}
+                    aria-describedby={`${id}-sjabloonmap-uitleg`}
+                    onChange={(e) => wijzig({ sjablonen: { [sleutel]: e.target.value } })}
+                  />
+                  <button
+                    type="button"
+                    className="oa-knop"
+                    onClick={() =>
+                      kiesOpslagmap()
+                        .then((map) => map && wijzig({ sjablonen: { [sleutel]: map } }))
+                        .catch((e) => console.warn("Map niet gekozen:", e))
+                    }
+                  >
+                    {t("general.defaultFolderBrowse")}
+                  </button>
+                </span>
+              </Rij>
+            ))}
+            <p id={`${id}-sjabloonmap-uitleg`} className="instellingen-uitleg">
+              {t("general.templatesFolderHelp")}
+            </p>
           </>
         )}
         <Rij label={t("general.recoveryInterval")} id={`${id}-herstel`}>

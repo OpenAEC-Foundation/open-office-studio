@@ -33,6 +33,8 @@ export interface Instellingen {
   opslagformaat: { docx: "docx" | "odt"; xlsx: "xlsx" | "ods"; pptx: "pptx" | "odp" };
   /** Opslaan: de map waarin Opslaan als begint voor een document zonder eigen pad; leeg = de systeemstandaard. */
   opslaan: { standaardMap: string };
+  /** Sjabloonmappen (#27, desktop): sjabloonbestanden uit deze mappen staan in de galerij; leeg = geen map. */
+  sjablonen: { eigenMap: string; organisatieMap: string };
   /** Recente bestanden (#13): hoeveel er worden bewaard en getoond (5 tot 50); vastgezette blijven altijd staan. */
   recent: { limiet: number };
   lint: { compact: boolean; ingeklapt: boolean };
@@ -82,6 +84,7 @@ export const standaardInstellingen: Instellingen = {
   eenheid: "cm",
   opslagformaat: { docx: "docx", xlsx: "xlsx", pptx: "pptx" },
   opslaan: { standaardMap: "" },
+  sjablonen: { eigenMap: "", organisatieMap: "" },
   recent: { limiet: 25 },
   lint: { compact: false, ingeklapt: false },
   statusbalk: {
@@ -131,6 +134,8 @@ export function normaliseerInstellingen(ruw: unknown, oudeAuteur = ""): Instelli
   const gebruiker = isObject(r.gebruiker) ? r.gebruiker : { naam: oudeAuteur };
   const formaat = isObject(r.opslagformaat) ? r.opslagformaat : {};
   const opslaan = isObject(r.opslaan) ? r.opslaan : {};
+  const sjablonen = isObject(r.sjablonen) ? r.sjablonen : {};
+  const map = (waarde: unknown) => (typeof waarde === "string" ? waarde.trim().slice(0, 1024) : "");
   const recent = isObject(r.recent) ? r.recent : {};
   const lint = isObject(r.lint) ? r.lint : {};
   const status = isObject(r.statusbalk) ? r.statusbalk : {};
@@ -154,8 +159,9 @@ export function normaliseerInstellingen(ruw: unknown, oudeAuteur = ""): Instelli
       pptx: kies(formaat.pptx, ["pptx", "odp"] as const, "pptx"),
     },
     opslaan: {
-      standaardMap: typeof opslaan.standaardMap === "string" ? opslaan.standaardMap.trim().slice(0, 1024) : "",
+      standaardMap: map(opslaan.standaardMap),
     },
+    sjablonen: { eigenMap: map(sjablonen.eigenMap), organisatieMap: map(sjablonen.organisatieMap) },
     recent: { limiet: heelGetal(recent.limiet, RECENT_MIN, RECENT_MAX, s.recent.limiet) },
     lint: {
       compact: waarOnwaar(lint.compact, s.lint.compact),
