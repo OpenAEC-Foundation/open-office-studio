@@ -17,7 +17,7 @@ function proef() {
   const s = { version: versieLezen, tablePayload: () => ({ grid: [1500], rows: [{ cells: [{ story: "body:t0:r0c0" }] }] }) } as unknown as S;
   const positie = vi.fn(() => ({ story: "body:t0:r0c0", paraId: "p", offset: 0 }));
   const w = { displayPositionToYrsLoc: positie } as unknown as W;
-  const layout = { id: "frame1", version: "bron1", previewVersion: 0, zoom: 1, pageCount: 2 };
+  const layout = { id: "frame1", version: "v1", previewVersion: 0, zoom: 1, pageCount: 2 };
   const queries = { displayList: lijst, isReady: () => true };
   const g = { layout, dom: { queries } } as unknown as DocxPluginGeometry;
   return { s, w, g, layout, queries, lijst, positie, versieLezen, versie: (v: string) => { versie=v; }, lees: (van=0, tot=0) => tabelBeelden(w,s,g,[],van,tot,versie) };
@@ -33,17 +33,32 @@ describe("tabelbeelden binnen hetzelfde bronmoment en getekende frame", () => {
     expect(p.lees()).toEqual(a);
   });
 
-  it.each(["frame", "bron", "layoutversie", "preview", "reserveringen", "zoom", "lijst", "paginatal"])("rekent opnieuw bij gewijzigde %s", soort => {
+  it.each(["frame", "bron", "preview", "reserveringen", "zoom", "lijst", "paginatal"])("rekent opnieuw bij gewijzigde %s", soort => {
     const p=proef(), a=p.lees(), n=p.positie.mock.calls.length;
     if(soort==="frame") p.layout.id="frame2";
-    if(soort==="bron") p.versie("v2");
-    if(soort==="layoutversie") p.layout.version="bron2";
+    if(soort==="bron") { p.versie("v2"); p.layout.version="v2"; }
     if(soort==="preview") p.layout.previewVersion++;
     if(soort==="reserveringen") Object.assign(p.layout,{reservationsVersion:"r2"});
     if(soort==="zoom") p.layout.zoom=1.25;
     if(soort==="lijst") p.queries.displayList={...p.lijst};
     if(soort==="paginatal") p.layout.pageCount++;
     expect(p.lees()).toEqual(a); expect(p.positie.mock.calls.length).toBeGreaterThan(n);
+  });
+
+  it("leest geen tabelposities uit een frame dat achterloopt op de bron en herstelt bij een vers frame", () => {
+    const p=proef(), beeld=p.lees(), n=p.positie.mock.calls.length;
+    p.versie("v2");
+    expect(p.lees()).toEqual([]); expect(p.positie).toHaveBeenCalledTimes(n);
+    p.layout.version="v2"; p.layout.id="frame2";
+    expect(p.lees()).toEqual(beeld); expect(p.positie.mock.calls.length).toBeGreaterThan(n);
+  });
+
+  it("verwijdert ook een eerder passend cachebeeld bij een bekende versietegenstrijdigheid", () => {
+    const p=proef(), beeld=p.lees(), n=p.positie.mock.calls.length;
+    p.layout.version="ander";
+    expect(p.lees()).toEqual([]); expect(p.positie).toHaveBeenCalledTimes(n);
+    p.layout.version="v1";
+    expect(p.lees()).toEqual(beeld); expect(p.positie.mock.calls.length).toBeGreaterThan(n);
   });
 
   it("verwerpt het bewaarde beeld zolang de displaylijst niet gereed is", () => {
@@ -101,6 +116,9 @@ describe("tabelbeelden binnen hetzelfde bronmoment en getekende frame", () => {
 
   it("bewaart geen berekening waarbij de bron tijdens de lezing verandert", () => {
     const p=proef();p.positie.mockImplementationOnce(()=>{p.versie("v2");return{story:"body:t0:r0c0",paraId:"p",offset:0}});
-    const a=p.lees(),n=p.positie.mock.calls.length;expect(p.lees()).toEqual(a);expect(p.positie.mock.calls.length).toBeGreaterThan(n);
+    const a=p.lees(),n=p.positie.mock.calls.length;
+    expect(p.lees()).toEqual([]);expect(p.positie).toHaveBeenCalledTimes(n);
+    p.layout.version="v2";
+    expect(p.lees()).toEqual(a);expect(p.positie.mock.calls.length).toBeGreaterThan(n);
   });
 });

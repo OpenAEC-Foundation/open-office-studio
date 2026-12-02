@@ -382,6 +382,13 @@ export function tabelBeelden(
 ): TabelBeeld[] {
   const lijst = displayLijst(geometrie);
   const layout = geometrie?.layout;
+  // Posities uit een oud frame horen niet bij de huidige bron. Wacht op
+  // de nieuwe indeling, ook als het vorige tabelbeeld nog in de cache staat.
+  if (typeof versie === "string" && versie.length
+    && typeof layout?.version === "string" && layout.version.length && layout.version !== versie) {
+    tabelBeeldCache.delete(weergave);
+    return [];
+  }
   // De engine geeft ieder getekend frame een nieuwe id. Zonder die zekerheid
   // blijft ook bij dezelfde bron de volledige geometrieberekening nodig.
   let sleutel: string | null = null;
