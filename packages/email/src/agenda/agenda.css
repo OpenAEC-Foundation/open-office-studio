@@ -529,3 +529,30 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.agenda-eigenregel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 12px;
+}
+
+.agenda-eigenregel input[type="number"] {
+  width: 5.5em;
+}
+
+.agenda-weekdagen {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.agenda-weekdagen legend {
+  padding: 0;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: var(--em-tekst-2);
+}

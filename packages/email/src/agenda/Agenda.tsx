@@ -280,7 +280,7 @@ export default function Agenda(props: AgendaProps) {
     const wanneer = a.heleDag ? formatDatum(leesTijd(a.begin), { dateStyle: "full" }) : `${formatDatum(leesTijd(a.begin), { dateStyle: "full" })}, ${formatTijd(leesTijd(a.begin))}–${formatTijd(leesTijd(a.eind))}`;
     props.verstuur({
       aan: parseAdressen((a.deelnemers ?? []).join(", ")),
-      onderwerp: a.titel || t("agenda.noTitle"),
+      onderwerp: t("agenda.inviteSubject", { title: a.titel || t("agenda.noTitle"), date: formatDatum(leesTijd(a.begin), { dateStyle: "medium" }) }),
       tekst: [a.titel, wanneer, a.locatie, a.notitie].filter(Boolean).join("\n"),
       bijlagen: [{ bestandsnaam: "uitnodiging.ics", inhoudstype: "text/calendar; method=REQUEST; charset=utf-8", bytes: new TextEncoder().encode(ics) }],
     });
