@@ -172,11 +172,11 @@ export function koppelEditor(
     koppeling.afdrukbron = () => ({
       soort: "pptx",
       titel,
-      maak: async (instellingen) => {
+      maak: async (instellingen, opties) => {
         const { presentatiePaginas } = await import(
           "../afdrukken/bronPresentatie"
         );
-        return presentatiePaginas(api, titel, instellingen);
+        return presentatiePaginas(api, titel, instellingen, opties);
       },
     });
   }

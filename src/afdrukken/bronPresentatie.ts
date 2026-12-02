@@ -162,6 +162,7 @@ export async function presentatiePaginas(
   api: PptxEditorApi,
   titel: string,
   instellingen: PresentatieInstellingen,
+  opties: { opmerkingen?: boolean } = {},
 ): Promise<AfdrukDocument> {
   await api.flushPendingInput();
   const snapshot = api.handle.snapshot();
@@ -359,6 +360,15 @@ export async function presentatiePaginas(
         });
       });
     });
+  }
+  // Dia-opmerkingen staan niet op de dia's; op verzoek komen ze achteraan (#37).
+  if (opties.opmerkingen) {
+    const { diaOpmerkingAnnotaties, opmerkingPaginas } = await import("./tekstOpmerkingen");
+    const blokken = diaOpmerkingAnnotaties(
+      snapshot.comments ?? [],
+      snapshot.slides.map((s) => s.id),
+    );
+    paginas.push(...opmerkingPaginas(titel, [], { breedte, hoogte }, blokken));
   }
   return { titel, paginas, bladwijzers };
 }

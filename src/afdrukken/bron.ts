@@ -11,7 +11,7 @@ import type { Indeling } from "./rekenbladIndeling";
 export interface TekstBron {
   soort: "docx";
   titel: string;
-  /** `opmerkingen`: de opmerkingen als extra pagina's achteraan (PDF-export). */
+  /** `opmerkingen`: de opmerkingen als extra pagina's achteraan. */
   maak: (opties?: { opmerkingen?: boolean }) => Promise<AfdrukDocument>;
 }
 
@@ -44,7 +44,11 @@ export interface RekenbladBron {
 export interface PresentatieBron {
   soort: "pptx";
   titel: string;
-  maak: (instellingen: PresentatieInstellingen) => Promise<AfdrukDocument>;
+  /** `opmerkingen`: de dia-opmerkingen als extra pagina's achteraan. */
+  maak: (
+    instellingen: PresentatieInstellingen,
+    opties?: { opmerkingen?: boolean },
+  ) => Promise<AfdrukDocument>;
 }
 
 export interface RapportBron {

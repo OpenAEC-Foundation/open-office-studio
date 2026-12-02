@@ -17,7 +17,7 @@ export interface AppPdfKeuze {
   indeling: "dias" | "notities" | "handout";
   /** Bladwijzers uit koppen (Tekst), dia-titels of bladnamen. */
   bladwijzers: boolean;
-  /** Tekst: opmerkingen als extra pagina's achteraan; standaard niet in de PDF. */
+  /** Tekst en presentatie: opmerkingen als extra pagina's achteraan; standaard niet in de PDF. */
   opmerkingen: boolean;
   /** PDF/A-2b voor archivering. */
   pdfa: boolean;
@@ -174,7 +174,7 @@ export function PdfOpties(props: {
                 ? t("pdfExport.bookmarksSlides")
                 : t("pdfExport.bookmarksSheets")}
           </label>
-          {props.soort === "docx" && (
+          {(props.soort === "docx" || props.soort === "pptx") && (
             <label className="opslaanals-vink">
               <input
                 type="checkbox"
