@@ -1,0 +1,326 @@
+{
+  "onderwerp": "Actuele L-invoercycli en aparte selectie/DOM-aanwijzing; spelling uitschakelen lost de lag niet op",
+  "productcode_gewijzigd": false,
+  "bron_head": "2e0e1c52751c2c1cc19af1a037e21becc9463b38",
+  "basis_binary_sha256": "5e04bf9f33d75d6a5160c46baa4077dda3627e30f995ae5ad677666622157144",
+  "controle": {
+    "geslaagd": true,
+    "ronden": [
+      {
+        "ronde": "1-aan",
+        "geslaagd": true,
+        "invoer_ms": 10021,
+        "selectie_ms": 1224,
+        "spelling_pref": {
+          "native": true,
+          "lokaal": true
+        },
+        "bron_selectie_export_groen": true,
+        "diagnostische_tellers": false,
+        "sampler": false
+      },
+      {
+        "ronde": "2-uit",
+        "geslaagd": true,
+        "invoer_ms": 9731,
+        "selectie_ms": 1126,
+        "spelling_pref": {
+          "native": false,
+          "lokaal": false
+        },
+        "bron_selectie_export_groen": true,
+        "diagnostische_tellers": false,
+        "sampler": false
+      },
+      {
+        "ronde": "3-uit",
+        "geslaagd": true,
+        "invoer_ms": 10202,
+        "selectie_ms": 1299,
+        "spelling_pref": {
+          "native": false,
+          "lokaal": false
+        },
+        "bron_selectie_export_groen": true,
+        "diagnostische_tellers": false,
+        "sampler": false
+      },
+      {
+        "ronde": "4-aan",
+        "geslaagd": true,
+        "invoer_ms": 10508,
+        "selectie_ms": 1283,
+        "spelling_pref": {
+          "native": true,
+          "lokaal": true
+        },
+        "bron_selectie_export_groen": true,
+        "diagnostische_tellers": false,
+        "sampler": false
+      },
+      {
+        "ronde": "5-aan",
+        "geslaagd": true,
+        "invoer_ms": 10491,
+        "selectie_ms": 1266,
+        "spelling_pref": {
+          "native": true,
+          "lokaal": true
+        },
+        "bron_selectie_export_groen": true,
+        "diagnostische_tellers": true,
+        "sampler": false
+      },
+      {
+        "ronde": "6-uit",
+        "geslaagd": true,
+        "invoer_ms": 12332,
+        "selectie_ms": 1426,
+        "spelling_pref": {
+          "native": false,
+          "lokaal": false
+        },
+        "bron_selectie_export_groen": true,
+        "diagnostische_tellers": true,
+        "sampler": false
+      },
+      {
+        "ronde": "7-aan",
+        "geslaagd": true,
+        "invoer_ms": 9932,
+        "selectie_ms": 1287,
+        "spelling_pref": {
+          "native": true,
+          "lokaal": true
+        },
+        "bron_selectie_export_groen": true,
+        "diagnostische_tellers": false,
+        "sampler": true
+      },
+      {
+        "ronde": "8-uit",
+        "geslaagd": true,
+        "invoer_ms": 10957,
+        "selectie_ms": 1315,
+        "spelling_pref": {
+          "native": false,
+          "lokaal": false
+        },
+        "bron_selectie_export_groen": true,
+        "diagnostische_tellers": false,
+        "sampler": true
+      }
+    ],
+    "gemiddelden": {
+      "aan": {
+        "invoer_ms": 10264.5,
+        "selectie_ms": 1253.5
+      },
+      "uit": {
+        "invoer_ms": 9966.5,
+        "selectie_ms": 1212.5
+      }
+    },
+    "aanwezige_canvasbuffers_exact": 65,
+    "DOM_grepen_exact": 27,
+    "golven_aan_uit": [
+      2,
+      0
+    ],
+    "visueel": [
+      {
+        "referentie": "1-aan",
+        "ronde": "4-aan",
+        "documentvak": [
+          0,
+          60,
+          1440,
+          979
+        ],
+        "verschil_bbox": null
+      },
+      {
+        "referentie": "2-uit",
+        "ronde": "3-uit",
+        "documentvak": [
+          0,
+          60,
+          1440,
+          979
+        ],
+        "verschil_bbox": null
+      }
+    ],
+    "grens": "Eén vierprocessenreeks met spelling aan/uit/uit/aan, losse doorsturende diagnoseprocessen. Geen globale snelheidsacceptatie, koude-cachegarantie, fysieke paint/FPS of volledige 65pagina-layoutacceptatie. Alleen eigen XDG-keuze, productinstellingen ongemoeid."
+  },
+  "aanroepbevindingen": {
+    "geslaagd": true,
+    "ronden": {
+      "5-aan": {
+        "invoerversies": 64,
+        "body_spans": 65,
+        "celstories": 20,
+        "cel_spans_per_story": [
+          64
+        ],
+        "payload": 320,
+        "body_voorbeelden_via_i6": 4,
+        "cel_voorbeelden_via_XJ": 4,
+        "payload_voorbeelden_via_XJ": 4,
+        "selectiefase_body_payload_cycli": null,
+        "selectiefase_stackvoorbeelden": 0
+      },
+      "6-uit": {
+        "invoerversies": 62,
+        "body_spans": 62,
+        "celstories": 20,
+        "cel_spans_per_story": [
+          62
+        ],
+        "payload": 310,
+        "body_voorbeelden_via_i6": 4,
+        "cel_voorbeelden_via_XJ": 4,
+        "payload_voorbeelden_via_XJ": 4,
+        "selectiefase_body_payload_cycli": null,
+        "selectiefase_stackvoorbeelden": 0
+      }
+    },
+    "grens": "Volledige doorsturende aantallen en body/payloadversies; maximaal vier voorbeelden per fase/methode/body-cel. Celstoryaantallen gelijk aan aantal invoerversies, niet alle cellijnen afzonderlijk van een versiestempel voorzien. Geen exclusieve kosten."
+  },
+  "selectieprofiel": {
+    "geslaagd": true,
+    "ronden": {
+      "7-aan": {
+        "getBoundingClientRect_leaf": 18,
+        "daarvan_naarLaag_TabelGrepen": 8,
+        "samples": 323,
+        "spelling_voerControleUit": 55,
+        "TabelGrepen": 31,
+        "greep_map_callback": 31
+      },
+      "8-uit": {
+        "getBoundingClientRect_leaf": 21,
+        "daarvan_naarLaag_TabelGrepen": 7,
+        "samples": 161,
+        "spelling_voerControleUit": 0,
+        "TabelGrepen": 26,
+        "greep_map_callback": 23
+      }
+    },
+    "grens": "Overlappende monsters, geen aantallen of exclusieve CPUtijd. Geometrybron en werkelijke ASTgrens apart in analyse-profiel.json gebonden."
+  },
+  "volledige_analyses_in_archief": [
+    "native-l-cyclus-spelling/analyse.json",
+    "native-l-cyclus-spelling/analyse-profiel.json"
+  ],
+  "behoud": {
+    "bestaande_desktopreferenties_exact": 120,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "standaarddist_byte_mode_mtime_exact": 529,
+    "vendor_exact": true,
+    "productbron_ongewijzigd": true,
+    "SDK_patch_lock_en_selectieZijbalktest_exact_aan_L": true
+  },
+  "archief": "2026-12-02-writer-cycli-spelling.tar.gz",
+  "archief_sha256": "e56a66da5e33c8278c4adf834763309d993134b8df53ea959c59a40bdce6bb27",
+  "leden": 97,
+  "manifest": {
+    "native-l-cyclus-spelling/analyse-profiel.json": "d4684763068e3a61e54e4a27882274daa7226bab90edccb9bdd5208c02bf47ce",
+    "native-l-cyclus-spelling/analyse-profiel.log": "9c7d592f7f4987fa39c71f72a4cb067e7e1c5ddf8929af0c9cbd52c6771b8275",
+    "native-l-cyclus-spelling/analyse-profiel.mjs": "3e759939116f819410ae84da79d7a70fbf34481d661f00fc724dfabc20bf11ce",
+    "native-l-cyclus-spelling/analyse.json": "91d18dfad5d981b6080387e37aac44b20756b20898eb4383e0cb0c7d43594e49",
+    "native-l-cyclus-spelling/analyse.log": "a5703d9631c6a020bc5f1390364f289039c5bfce8e36a67e10f2117312ec2023",
+    "native-l-cyclus-spelling/analyse.mjs": "70ed9c97467e46e38ee0580560bfd96365568ea39c37501f3c6b4960d0e14119",
+    "native-l-cyclus-spelling/basis-bronbundel.json": "c980f7560d19fcab319a80c0e3c5b5c38b9e566915a8dace4e32aea839ee0809",
+    "native-l-cyclus-spelling/behoud.json": "1d8df44bf64c2e44a2ee7c674d414fd4b7e289a35a06e1ec69c40d14fcf2ee79",
+    "native-l-cyclus-spelling/behoud.py": "8e41eb2aa1c4c7ec0a8c004786cd7dd5ce2bda090d426084fcd268400d5e9731",
+    "native-l-cyclus-spelling/bevindingen.json": "e415a0abc9f734517dc8f0e8659cfbca8dcd5617d8bf6da82e9fa5b52ac1c3de",
+    "native-l-cyclus-spelling/controle.json": "182d1a42b5651b08f2fba39a4337e9cef507808a4731d7ed01a332f41cfa25ad",
+    "native-l-cyclus-spelling/controle.log": "ce22ab1583f44c86aa62c412df33ca6c388d5c2e8023fb0f3be60b2f9386661e",
+    "native-l-cyclus-spelling/controle.py": "33875d46b5550bdd4d7e5446ea89c36d980d673decfdf5e3c206d006ab293393",
+    "native-l-cyclus-spelling/native-1-aan/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "native-l-cyclus-spelling/native-1-aan/bewaard.docx": "30a95022802c4d5ccf9940efea7a18def12deaf01330ff5e85e58bb736fb1eb7",
+    "native-l-cyclus-spelling/native-1-aan/invoer-gereed.png": "dbbcc56731a07eecf1f950a1eafb207f7201cfd85aefb8763f936e341b06299e",
+    "native-l-cyclus-spelling/native-1-aan/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "native-l-cyclus-spelling/native-1-aan/rapport.json": "f203cf8262b1b953bcecdda1434a7a6c9d6f08f1c1904676f0ad9a8e885b8115",
+    "native-l-cyclus-spelling/native-1-aan/selectie-gereed.png": "a9eba6178744b95517a042270ceba0eadc07ce608b8085eda580b6b5b6329696",
+    "native-l-cyclus-spelling/native-2-uit/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "native-l-cyclus-spelling/native-2-uit/bewaard.docx": "da34275e632a6acb802e207b9b090ebc92efcec173b361d76c3a78560eff77c1",
+    "native-l-cyclus-spelling/native-2-uit/invoer-gereed.png": "f8dec597642cdc83bf8a4b3d70f4ae1ac6ff0c9243a78f7c50fef583b9ee5c3e",
+    "native-l-cyclus-spelling/native-2-uit/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "native-l-cyclus-spelling/native-2-uit/rapport.json": "2e750955464968f0227214d2e3500970902f1f972e481aa56eaa53eec463d5a6",
+    "native-l-cyclus-spelling/native-2-uit/selectie-gereed.png": "b3afdd8476c274bc43fc1e202cf5d0efed4cd98803c2d6f155c9e2308535ddd1",
+    "native-l-cyclus-spelling/native-3-uit/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "native-l-cyclus-spelling/native-3-uit/bewaard.docx": "2da7869d4db313798e0e2682bb07cb88e1ed54246c175051a9ae924ec26fe69f",
+    "native-l-cyclus-spelling/native-3-uit/invoer-gereed.png": "e1af746a9679ec7f103a662330e4377397bd4d69630eafbfd34a7bc5cf455987",
+    "native-l-cyclus-spelling/native-3-uit/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "native-l-cyclus-spelling/native-3-uit/rapport.json": "620e362b6b708f30399cfacd4fe6ffb1f80e9982ba9d27fb44c824f9d06e9d9d",
+    "native-l-cyclus-spelling/native-3-uit/selectie-gereed.png": "28aeb37845bbc5b401187c53b740ccd46aaed5f3b7498d8e89167f5f46aeaf73",
+    "native-l-cyclus-spelling/native-4-aan/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "native-l-cyclus-spelling/native-4-aan/bewaard.docx": "dffc0e130cb30b05f4757de18700b74f8577d43433321ec8892217a5474d6eb4",
+    "native-l-cyclus-spelling/native-4-aan/invoer-gereed.png": "a8e768ca6dff7f12264686173542a775a6a781d07076ecae0266332f4f08bbea",
+    "native-l-cyclus-spelling/native-4-aan/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "native-l-cyclus-spelling/native-4-aan/rapport.json": "689bbcf5574133f55ee311aa6b881529f408957fc7acf579c5aad51c00b7f1d0",
+    "native-l-cyclus-spelling/native-4-aan/selectie-gereed.png": "a9eba6178744b95517a042270ceba0eadc07ce608b8085eda580b6b5b6329696",
+    "native-l-cyclus-spelling/native-5-aan/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "native-l-cyclus-spelling/native-5-aan/bewaard.docx": "21fc19a6c79877a5f13ffe35b1053ecd3949ebadad7f2f45f52c96699bc278ff",
+    "native-l-cyclus-spelling/native-5-aan/invoer-gereed.png": "763f62508ffb900bc93f5bac50335d5c4ebf4f5b6748e761d2f4eec3f87111a9",
+    "native-l-cyclus-spelling/native-5-aan/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "native-l-cyclus-spelling/native-5-aan/rapport.json": "a3ec1cd6f9eff20a208f37964be3d9c64073fc2ae7ab71def50633a9d7d35053",
+    "native-l-cyclus-spelling/native-5-aan/selectie-gereed.png": "a9eba6178744b95517a042270ceba0eadc07ce608b8085eda580b6b5b6329696",
+    "native-l-cyclus-spelling/native-6-uit/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "native-l-cyclus-spelling/native-6-uit/bewaard.docx": "c1afbfb28efd502a37c301496aee8def2d13cd8bf93f6693e3432b9f67187b52",
+    "native-l-cyclus-spelling/native-6-uit/invoer-gereed.png": "f8dec597642cdc83bf8a4b3d70f4ae1ac6ff0c9243a78f7c50fef583b9ee5c3e",
+    "native-l-cyclus-spelling/native-6-uit/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "native-l-cyclus-spelling/native-6-uit/rapport.json": "221f4b59c259bfc3f31e57460572c13452ed5e47518e726fca8e27e60f4b8aee",
+    "native-l-cyclus-spelling/native-6-uit/selectie-gereed.png": "28aeb37845bbc5b401187c53b740ccd46aaed5f3b7498d8e89167f5f46aeaf73",
+    "native-l-cyclus-spelling/native-7-aan/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "native-l-cyclus-spelling/native-7-aan/bewaard.docx": "0213aca3af563b3d3f038c9fc92955407e36aee626ed5edddc4fcdefb4970ec9",
+    "native-l-cyclus-spelling/native-7-aan/bron-chunk-XUXC3ZKS-DshDwBN4.js.gz": "1eb4633b0654f79807396d63872f5f35800771d9a439170368e6659ee0769fe5",
+    "native-l-cyclus-spelling/native-7-aan/bron-core-BUhCcD2K.js.gz": "5f9f76f89e365ba69008850da78f6e89412c11b6d4e71a1f3fb22591d8d9de43",
+    "native-l-cyclus-spelling/native-7-aan/bron-editors-D2Yka2Pm.js.gz": "55373c3ce6a7c44d2a1451e2a51acb217031cc9f97e141ae4c89a581167b3401",
+    "native-l-cyclus-spelling/native-7-aan/bron-index-Dc6hFVWu.js.gz": "06e779cb4fbec213935d00306ecbf1d9fd0a3543078918d89a150a8b87304118",
+    "native-l-cyclus-spelling/native-7-aan/bron-window-CkhQcx_D.js.gz": "7c377c345b29d3d2a809924ad5f6399b9b1df0226649407e63fc98c210430835",
+    "native-l-cyclus-spelling/native-7-aan/invoer-gereed.png": "55cc8db7a1c8de4f9261f65c9d8c5a3ff119ed691ff0a9a19dde1caf751340d4",
+    "native-l-cyclus-spelling/native-7-aan/profiel-invoer.json.gz": "8c2a3bdb83763a583297024bfe3dd159e7d488631f7a0151e0378201199a698b",
+    "native-l-cyclus-spelling/native-7-aan/profiel-kalibratie.json.gz": "3396bc6e9c7953b54c86fbdb08cd33accb254bdaf7814917a4594cfe13746a5a",
+    "native-l-cyclus-spelling/native-7-aan/profiel-selectie.json.gz": "bf1ce53978451aa90544dd542a4ff58cc17923721f3eeca83619d91e36797f79",
+    "native-l-cyclus-spelling/native-7-aan/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "native-l-cyclus-spelling/native-7-aan/rapport.json": "fcde1e2607ec846c16b67b1da8188c45e6346bb63c2d66c9266bf972007ebb6e",
+    "native-l-cyclus-spelling/native-7-aan/selectie-gereed.png": "5e473bc20f39636f611b9feb22e40dfc34b3daf8623a12af1a448c923507a089",
+    "native-l-cyclus-spelling/native-8-uit/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "native-l-cyclus-spelling/native-8-uit/bewaard.docx": "dc51350e357af332cc1d090428de3d22ea58fb769eee49cba715d2f718566847",
+    "native-l-cyclus-spelling/native-8-uit/bron-chunk-XUXC3ZKS-DshDwBN4.js.gz": "1eb4633b0654f79807396d63872f5f35800771d9a439170368e6659ee0769fe5",
+    "native-l-cyclus-spelling/native-8-uit/bron-core-BUhCcD2K.js.gz": "5f9f76f89e365ba69008850da78f6e89412c11b6d4e71a1f3fb22591d8d9de43",
+    "native-l-cyclus-spelling/native-8-uit/bron-editors-D2Yka2Pm.js.gz": "55373c3ce6a7c44d2a1451e2a51acb217031cc9f97e141ae4c89a581167b3401",
+    "native-l-cyclus-spelling/native-8-uit/bron-index-Dc6hFVWu.js.gz": "06e779cb4fbec213935d00306ecbf1d9fd0a3543078918d89a150a8b87304118",
+    "native-l-cyclus-spelling/native-8-uit/bron-window-CkhQcx_D.js.gz": "7c377c345b29d3d2a809924ad5f6399b9b1df0226649407e63fc98c210430835",
+    "native-l-cyclus-spelling/native-8-uit/invoer-gereed.png": "dc70c7eef65ed3059d7847e4674e6dea58cdef6f3c12510c96dc1f0d2e4caf8f",
+    "native-l-cyclus-spelling/native-8-uit/profiel-invoer.json.gz": "61619908fd9d9ace3dee5d4aa2e1d2ea62aa85aa2fe9145fcf7412640af663e9",
+    "native-l-cyclus-spelling/native-8-uit/profiel-kalibratie.json.gz": "9adef85fbdfca5179567278ebb0b9253087824ebacc3afe573162955dc94dcc7",
+    "native-l-cyclus-spelling/native-8-uit/profiel-selectie.json.gz": "7e888835167bd20b9a795dce3b5c4b60e7b549ba47b0d85382ac3dc652e26759",
+    "native-l-cyclus-spelling/native-8-uit/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "native-l-cyclus-spelling/native-8-uit/rapport.json": "d1245bf58b1f2116c42195a67127d8d121a19e209588067b11a264d5b6a8bdc5",
+    "native-l-cyclus-spelling/native-8-uit/selectie-gereed.png": "aade9c04f974e75c8a840a6902e582118f9dce29ca46f7b8e947e546e5adaccc",
+    "native-l-cyclus-spelling/proef-1-aan.log": "911d332823636dea6ad8df5a9d80f84f2cfffcb75ace4d756d34d05070e3127d",
+    "native-l-cyclus-spelling/proef-2-uit.log": "a6efe7e80bc64b283f239d04708c963a94499c71b535e96a08d3ed809fc4f72c",
+    "native-l-cyclus-spelling/proef-3-uit.log": "0f39cb8036ae2de84480b3a7ae1602f0c4c155e331f10b4b17d3be2c0c092715",
+    "native-l-cyclus-spelling/proef-4-aan.log": "9069405d61a644dbb1c3c2771b21fa37efe077ab5b37bd1899b86ebe9aaf2b7a",
+    "native-l-cyclus-spelling/proef-5-aan.log": "a3c38112cf62025dceb6f71166de0b6c4144afb4facc41b3859ab1956ccf5382",
+    "native-l-cyclus-spelling/proef-6-uit.log": "5d05e5937760587c5e3a7f72275e29b756129366009d3147977ba645f681e288",
+    "native-l-cyclus-spelling/proef-7-aan.log": "fcccc6b81f2099a6b928febed746fd20865ecec287763ac02bd9abf638c2b626",
+    "native-l-cyclus-spelling/proef-8-uit.log": "69e27a78598010ea17afc70517e9faf5380f4af463cd9fb8a16f734f344bad66",
+    "native-l-cyclus-spelling/proef-stacks.py": "f9b47138a8dffc308ec6dfb3ff3212ac3e80b0d5e745138468a604cbb96907fe",
+    "native-l-cyclus-spelling/proef.py": "402b2101f2032d2424195a3a1610a028b465b2b4ffb4042bbda39dfd95557266",
+    "native-l-cyclus-spelling/reeks-profielen.json": "51b67126db661d6b62b7b1731c09f22765e7f3ad096647f7b807b0fb4b28a400",
+    "native-l-cyclus-spelling/reeks-stacks.json": "ef459c83289648336731a31470d1b805e4df98a2bcf6372dbe42e75e6956c864",
+    "native-l-cyclus-spelling/reeks.json": "8f576ef1e3eea90639686175d2291ecc13abd1d4b4e292a1bec90824221eff52",
+    "native-l-cyclus-spelling/selectie-profielbevindingen.json": "c8783cd4938debb3aaea33119284f1c7a960799a078cc9a687b8c9b3d2b40c32",
+    "native-l-cyclus-spelling/start-profielen.py": "387c7e555d9d3e68fb48b469768ef0546a88d2768e1a760b89d376c8cd4c6537",
+    "native-l-cyclus-spelling/start-reeks.py": "eeb5e10c0ed4ecec134fdb6fc62fc98ace1e8055c12cfcf3d5cfe16311b3d0dd",
+    "native-l-cyclus-spelling/start-stacks.py": "97344b763bc79293235afe634d3126c4d4dba4e3090717d29551fd10f3ac1a83",
+    "native-l-cyclus-spelling/verpak.py": "58c538c1db118f671d49255e5841b8f718638b85a41c34a73fe23c320ee303d3",
+    "native-l-cyclus-spelling/verslag.md": "36fb4e87bd1b70cc805557ff4cb20cc5d7a0e15b17fb75700eafbf5e353a23f3",
+    "native-l-cyclus-spelling/voorbereiden.py": "2f8d60762b60942a3fef5f44668033bd22586682016cbea100054e617bda3f1a"
+  }
+}
