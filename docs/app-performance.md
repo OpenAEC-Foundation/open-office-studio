@@ -46,6 +46,25 @@ De laatste browserproef bevatte 11 native `displayList`-aanroepen tijdens de scr
 
 De laatste CPU4-run had nog een maximaal scrollframe van 417 ms en een selectieframe van 1,15 s. De globale tijden varieerden sterk met de computerbelasting. Het gehalveerde aantal rasterlezingen is een concrete besparing; volledige soepelheid is hiermee nog niet aangetoond.
 
+### Bewaakwaarden voor grote werkmappen (#74)
+
+`scripts/maak-rekenbladprestatie.py` maakt twee vaste referenties: 100.000 rijen × 30 kolommen (3.000.000 getallen) en 50.000 formules die van A1 afhangen. `scripts/meet-rekenbladkern.mjs` opent ze met de meegeleverde rekenkern in een aparte worker, zonder browser, en toetst de meting aan de grenzen in `scripts/rekenblad-drempels.mjs`.
+
+| Referentie                | Meting                                                     | Bewaakwaarde |    Lokaal gemeten |
+| ------------------------- | ---------------------------------------------------------- | -----------: | ----------------: |
+| 100k-rijen-30-kolommen    | Openen (`OPEN_100K_MAX_MS`)                                |   360.000 ms | 75.875–112.527 ms |
+| 100k-rijen-30-kolommen    | Piekgeheugen van het proces (`PIEK_100K_MAX_MIB`)          |    6.000 MiB |         1.871 MiB |
+| 50k-afhankelijke-formules | Herberekenen na wijziging van A1 (`HERBEREKEN_50K_MAX_MS`) |     2.000 ms |            119 ms |
+
+De lokale metingen zijn drie runs van 3 december 2026 op Windows x64 met Node 24, op een computer die tegelijk ander werk deed; het openen duurde 75.875, 96.487 en 112.527 ms. Dit zijn bewaakwaarden voor CI, geen toezegging aan gebruikers: ze liggen minstens driemaal boven de traagste lokale meting, zodat alleen een duidelijke terugval de taak laat mislukken en een tragere of drukke CI-machine niet. Ruim een minuut voor het openen van drie miljoen cellen is zelf nog geen aanvaardbaar gebruikersgedrag; het eerste punt van #74 blijft daarmee open. De meting gaat over de geïsoleerde kern en zegt niets over soepel scrollen of de workerroute van de app.
+
+Bij een overschrijding stopt het script met afsluitcode 1 en een melding met de gemeten waarde en de grens. De workflow `Bewaakwaarden grote werkmappen` (`.github/workflows/rekenblad-drempels.yml`) draait bij wijzigingen aan de kern, de referenties of het meetscript en zet de gemeten waarden naast de grenzen in de samenvatting van de taak. `OOS_OPEN_MAX_MS` en `OOS_OPEN_MAX_MIB` vervangen alleen de afbreekgrenzen van het proces, niet de bewaakwaarden.
+
+```powershell
+python scripts/maak-rekenbladprestatie.py
+node scripts/meet-rekenbladkern.mjs
+```
+
 ## Presentation
 
 `DiaTelling` bewaart alleen het aantal dia’s voor de huidige documentversie. Navigatie en DOM-mutaties kunnen dat aantal hergebruiken. Invoegen, verwijderen, Undo/Redo en andere documentwijzigingen laten de teller opnieuw lezen. De statusbalk publiceert gelijke dia-/totaalaantallen niet opnieuw.

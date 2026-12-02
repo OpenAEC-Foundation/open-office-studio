@@ -6,9 +6,14 @@ import {
   parentPort,
   workerData,
 } from "node:worker_threads";
-import { readFile, writeFile } from "node:fs/promises";
+import { appendFile, readFile, writeFile } from "node:fs/promises";
 import { performance } from "node:perf_hooks";
 import { createHash } from "node:crypto";
+import {
+  DREMPELS,
+  maakSamenvatting,
+  toetsDrempels,
+} from "./rekenblad-drempels.mjs";
 const map = process.env.OOS_PRESTATIE_UIT ?? ".local/prestatie/rekenbladen";
 const wasmPad =
   process.env.OOS_PRESTATIE_WASM ?? "vendor/rekenbladengine/xlsx_wasm_bg.wasm";
@@ -131,18 +136,25 @@ if (!isMainThread) {
       architectuur: process.arch,
       node: process.version,
     };
-    let timer, limiet;
+    let timer, limiet, worker;
     const gestart = performance.now();
     let fase = "initialisatie",
       piekRssMiB = process.memoryUsage().rss / 1048576;
     try {
       const resultaat = await new Promise((resolve, reject) => {
-        const worker = new Worker(new URL(import.meta.url), {
+        worker = new Worker(new URL(import.meta.url), {
           workerData: fixture,
           resourceLimits: { maxOldGenerationSizeMb: 1024 },
         });
-        const maxMs = Number(process.env.OOS_OPEN_MAX_MS ?? 60000),
-          maxMiB = Number(process.env.OOS_OPEN_MAX_MIB ?? 1800);
+        // De afbreekgrenzen volgen de bewaakwaarden, zodat het proces niet eerder stopt dan de grens.
+        const drempel = DREMPELS[fixture.naam] ?? {};
+        const maxMs = Number(
+            process.env.OOS_OPEN_MAX_MS ??
+              Math.max(60000, (drempel.openMs ?? 0) + 30000),
+          ),
+          maxMiB = Number(
+            process.env.OOS_OPEN_MAX_MIB ?? drempel.piekRssMiB ?? 1800,
+          );
         timer = setTimeout(() => {
           void worker.terminate();
           reject(new Error(`${maxMs}-ms benchmark limit`));
@@ -179,6 +191,11 @@ if (!isMainThread) {
         piekRssMiB: Math.round(piekRssMiB),
         ...omgeving,
       };
+      const overschreden = toetsDrempels(gemeten);
+      if (overschreden.length) {
+        gemeten.fout = `Guard value exceeded: ${overschreden.join("; ")}`;
+        console.error(gemeten.fout);
+      }
       rapport.push(gemeten);
       console.log(JSON.stringify(gemeten));
     } catch (e) {
@@ -195,11 +212,18 @@ if (!isMainThread) {
     } finally {
       clearTimeout(timer);
       clearInterval(limiet);
+      // Wacht tot de worker weg is, zodat zijn geheugen niet bij de volgende referentie telt.
+      await worker?.terminate();
       await writeFile(
         `${map}/kern-rapport.json`,
         JSON.stringify(rapport, null, 2),
       );
     }
   }
+  if (process.env.GITHUB_STEP_SUMMARY)
+    await appendFile(
+      process.env.GITHUB_STEP_SUMMARY,
+      maakSamenvatting(rapport),
+    );
   if (rapport.some((r) => r.fout)) process.exitCode = 1;
 }
