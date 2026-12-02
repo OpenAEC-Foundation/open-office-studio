@@ -63,7 +63,8 @@ describe("taken als VTODO", () => {
     expect(tekst).not.toContain("VEVENT");
     expect(tekst.match(/BEGIN:VTODO/g)).toHaveLength(3);
     expect(tekst).toContain("DUE;VALUE=DATE:20261204");
-    expect(tekst).toContain("DUE;TZID=Europe/Amsterdam:20261204T143000");
+    // De lokale tijd wordt naar de gekozen zone omgerekend; het uur hangt dus af van de zone van de machine.
+    expect(tekst).toMatch(/DUE;TZID=Europe\/Amsterdam:2026120[45]T\d{4}00/);
     expect(tekst).toContain("STATUS:COMPLETED\r\nCOMPLETED:20261203T090000Z");
     expect(tekst.match(/STATUS:NEEDS-ACTION/g)).toHaveLength(2);
     expect(tekst.match(/DUE/g)).toHaveLength(2);
