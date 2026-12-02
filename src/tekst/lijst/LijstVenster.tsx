@@ -1,10 +1,10 @@
 import { useTranslation } from "react-i18next";
 import { Dialoog } from "../../werkruimte/Dialoog";
 import "../../werkruimte/werkruimte.css";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { cmNaarTwips, twipsNaarCm } from "../eenheden";
 import { GetalVeld, Keuze, Sectie } from "../velden";
-import { INSPRINGING, lijstSjablonen, markering, sjabloon, type LijstSjabloon } from "./nummering";
+import { INSPRINGING, lijstSjablonen, markering, plaatjeSoort, sjabloon, type LijstSjabloon } from "./nummering";
 import type { LijstKeuze } from "./plan";
 
 type Nummeren = "ongewijzigd" | "doorgaan" | "opnieuw";
@@ -63,8 +63,23 @@ export function LijstVenster({
   const [eigenTeken, setEigenTeken] = useState("");
   const [inspringing, setInspringing] = useState(twipsNaarCm(INSPRINGING));
   const eigenId = useId();
+  // Afbeelding als opsommingsteken; het gekozen teken blijft staan voor wie geen afbeelding toont.
+  const [plaatje, setPlaatje] = useState<{ naam: string; bytes: Uint8Array } | null>(null);
+  const [plaatjeFout, setPlaatjeFout] = useState(false);
+  const plaatjeInvoer = useRef<HTMLInputElement>(null);
+  const metPlaatje = !!plaatje && !!gekozen?.startsWith("teken:");
+  async function kiesPlaatje(bestand: File | undefined) {
+    if (!bestand) return;
+    const bytes = new Uint8Array(await bestand.arrayBuffer());
+    const goed = !!plaatjeSoort(bytes);
+    setPlaatjeFout(!goed);
+    if (!goed) return;
+    setPlaatje({ naam: bestand.name, bytes });
+    if (!gekozen?.startsWith("teken:")) setGekozen("teken:•");
+  }
   const keuze: LijstKeuze = {
     ...(gekozen ? { sjabloon: gekozen } : {}),
+    ...(metPlaatje ? { plaatje: plaatje.bytes } : {}),
     ...(gekozen && cmNaarTwips(inspringing) !== INSPRINGING ? { inspringing: cmNaarTwips(inspringing) } : {}),
     ...(inLijst && nieuwNiveau !== niveau ? { niveau: nieuwNiveau } : {}),
     ...(nummeren === "doorgaan" ? { nummering: "doorgaan" as const } : nummeren === "opnieuw" ? { nummering: { beginBij } } : {}),
@@ -127,6 +142,27 @@ export function LijstVenster({
           }}
         />
       </div>
+      <div className="tekstopmaak-veld">
+        <button type="button" className="werkruimte-knop" disabled={!pakketBeschikbaar} onClick={() => plaatjeInvoer.current?.click()}>
+          {t("lists.pictureBullet")}
+        </button>
+        {metPlaatje && <span>{plaatje.naam}</span>}
+        <input
+          ref={plaatjeInvoer}
+          type="file"
+          hidden
+          accept="image/png,image/jpeg,image/gif"
+          onChange={(e) => {
+            void kiesPlaatje(e.target.files?.[0]);
+            e.target.value = "";
+          }}
+        />
+      </div>
+      {plaatjeFout && (
+        <p className="tekstopmaak-melding" role="alert">
+          {t("lists.errors.pictureUnsupported")}
+        </p>
+      )}
       {groep("nummering", t("lists.numberFormat"))}
       {groep("niveaus", t("lists.multilevel"))}
       <Sectie titel={t("lists.numbering")}>
