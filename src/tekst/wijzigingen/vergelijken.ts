@@ -37,11 +37,11 @@ const REVISIEMARKERINGEN = new Set([
   "customXmlMoveFromRangeStart", "customXmlMoveToRangeStart",
 ]);
 
-function bevatRevisie(el: XmlElement): boolean {
-  return (
-    (REVISIEMARKERINGEN.has(el.lokaal) && WORD_NAMESPACES.has(namespaceVan(el, el.voorvoegsel) ?? "")) ||
-    elementen(el).some(bevatRevisie)
-  );
+/** Of dit element zelf een revisiemarkering is. */
+export const isRevisie = (el: XmlElement) =>
+  REVISIEMARKERINGEN.has(el.lokaal) && WORD_NAMESPACES.has(namespaceVan(el, el.voorvoegsel) ?? "");
+export function bevatRevisie(el: XmlElement): boolean {
+  return isRevisie(el) || elementen(el).some(bevatRevisie);
 }
 
 /** Of het hoofddocument van een DOCX bijgehouden wijzigingen bevat, ongeacht XML-prefix. */

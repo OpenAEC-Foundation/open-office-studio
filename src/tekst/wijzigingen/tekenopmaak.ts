@@ -224,7 +224,8 @@ function deelRun(
     })
     .join("");
 }
-function deelPad(p: Pakket) {
+/** Pad van het hoofddocument, of null als dat niet eenduidig is. */
+export function deelPad(p: Pakket) {
   const rels = p
     .relaties("")
     .filter((r) => r.type === REL.officeDocument && !r.extern);
