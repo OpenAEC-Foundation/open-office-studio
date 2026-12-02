@@ -1,4 +1,4 @@
-//! Recente bestanden: hooguit 20 paden in `recent.json` in de app-gegevensmap.
+//! Recente bestanden: hooguit 25 paden in `recent.json` in de app-gegevensmap.
 //!
 //! Alleen paden en tijdstippen, nooit inhoud. De webview krijgt per bestand
 //! een id (afgeleid van het pad), de naam, de map, de extensie, de datum,
@@ -11,7 +11,7 @@ use std::{
 };
 use tauri::{Emitter, Manager};
 
-pub const MAX: usize = 20;
+pub const MAX: usize = 25;
 const BESTAND: &str = "recent.json";
 /// Gebeurtenis voor alle vensters: de lijst is veranderd.
 const GEBEURTENIS: &str = "office-recent";

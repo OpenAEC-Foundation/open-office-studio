@@ -10,7 +10,7 @@ describe("recente bestanden (browser: alleen namen)", () => {
     expect(l.map((i) => i.naam)).toEqual(["A.DOCX", "b.xlsx"]);
   });
 
-  it("hooguit 20; vastgezette blijven bovenaan staan", () => {
+  it("hooguit 25; vastgezette blijven bovenaan staan", () => {
     let l: ReturnType<typeof voegToe> = voegToe([], "vast.docx", 0).map(
       (i) => ({ ...i, vast: true }),
     );

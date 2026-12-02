@@ -25,7 +25,7 @@ export interface RecentBestand {
   bestaat: boolean;
 }
 
-export const MAX_RECENT = 20;
+export const MAX_RECENT = 25;
 const SLEUTEL = "openaec-office-recent";
 const desktop =
   typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
