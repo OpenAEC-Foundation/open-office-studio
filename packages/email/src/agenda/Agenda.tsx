@@ -20,6 +20,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { openExtern } from "../backend";
 import { vindVergaderlink } from "./vergaderlink";
+import { leesEigenschappen } from "./eigenschappen";
 import { Actie, Groep, Ribbon } from "../../../../src/Ribbon";
 import { formatDatum, formatTijd } from "../../../../src/i18n/opmaak";
 import { intlLocale } from "../../../../src/i18n/config";
@@ -46,6 +47,27 @@ import { leesIcs, schrijfIcs } from "./ics";
 import { bewaarAfspraken, bewaarStand, leesAfspraken, leesStand, voegSamen, type Agendaweergave } from "./opslag";
 import { AfspraakDialoog, type Bereik } from "./AfspraakDialoog";
 import "./agenda.css";
+
+/** Extra klassen voor een afspraak die vrij laat of privé is. */
+function kenmerk(v: Voorkomen) {
+  const e = leesEigenschappen(v.afspraak);
+  return `${e.vrij ? "is-vrij" : ""} ${e.prive ? "is-prive" : ""}`;
+}
+
+/** De herinneringen die tussen `van` (exclusief) en `tot` (inclusief) afgaan. */
+export function herinneringenTussen(afspraken: Afspraak[], van: Date, tot: Date): Voorkomen[] {
+  const uit: Voorkomen[] = [];
+  for (const afspraak of afspraken) {
+    const minuten = leesEigenschappen(afspraak).herinnering;
+    if (minuten === null) continue;
+    const marge = minuten * 60_000;
+    for (const v of voorkomens([afspraak], new Date(van.getTime() + marge - 86_400_000), new Date(tot.getTime() + marge + 86_400_000))) {
+      const moment = v.begin.getTime() - marge;
+      if (moment > van.getTime() && moment <= tot.getTime()) uit.push(v);
+    }
+  }
+  return uit;
+}
 
 const UUR = 44;
 const KWARTIER = 15 * 60_000;
@@ -286,6 +308,23 @@ export default function Agenda(props: AgendaProps) {
       bijlagen: [{ bestandsnaam: "uitnodiging.ics", inhoudstype: "text/calendar; method=REQUEST; charset=utf-8", bytes: new TextEncoder().encode(ics) }],
     });
   }
+
+  // ---- Herinneringen: een melding in de app zolang de agenda open is ----
+  const actueel = useRef(afspraken);
+  actueel.current = afspraken;
+  const laatstGekeken = useRef(Date.now());
+  useEffect(() => {
+    const kijk = () => {
+      const nu = Date.now();
+      // Na een slaapstand hooguit een kwartier terugkijken.
+      const van = Math.max(laatstGekeken.current, nu - KWARTIER);
+      laatstGekeken.current = nu;
+      for (const v of herinneringenTussen(actueel.current, new Date(van), new Date(nu)))
+        recent.current.melding(t("agenda.reminderDue", { title: v.afspraak.titel || t("agenda.noTitle"), time: v.afspraak.heleDag ? formatDatum(v.begin, { dateStyle: "medium" }) : formatTijd(v.begin) }));
+    };
+    const klok = setInterval(kijk, 20_000);
+    return () => clearInterval(klok);
+  }, [t]);
 
   // ---- Sneltoetsen ----
   const toetsen = useRef<(e: KeyboardEvent) => void>(() => {});
@@ -699,7 +738,7 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, naarDag, nieuw, verplaa
             <button
               key={`${v.afspraak.id}|${v.sleutel}`}
               type="button"
-              className={`agenda-item agenda-balk ${isGekozen(v, gekozen) ? "is-gekozen" : ""}`}
+              className={`agenda-item agenda-balk ${kenmerk(v)} ${isGekozen(v, gekozen) ? "is-gekozen" : ""}`}
               style={{ gridColumn: `${start + 1} / ${eind + 1}`, gridRow: baan + 1 }}
               onClick={() => kies(v)}
               onDoubleClick={() => open(v)}
@@ -745,7 +784,7 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, naarDag, nieuw, verplaa
                       key={`${v.afspraak.id}|${v.sleutel}`}
                       role="button"
                       tabIndex={0}
-                      className={`agenda-item agenda-blok ${isGekozen(v, gekozen) ? "is-gekozen" : ""} ${v.afspraak.herhaling ? "is-reeks" : ""} ${kort ? "is-kort" : ""} ${voorbeeld?.v === v ? "is-gesleept" : ""}`}
+                      className={`agenda-item agenda-blok ${kenmerk(v)} ${isGekozen(v, gekozen) ? "is-gekozen" : ""} ${v.afspraak.herhaling ? "is-reeks" : ""} ${kort ? "is-kort" : ""} ${voorbeeld?.v === v ? "is-gesleept" : ""}`}
                       style={{ top: boven, height: hoogte, insetInlineStart: `calc(${(kolom / n) * 100}% + 2px)`, width: `calc(${100 / n}% - 4px)` }}
                       onPointerDown={(e) => pak(e, v, "verplaats")}
                       onDoubleClick={() => open(v)}
@@ -830,7 +869,7 @@ function MaandRaster({ maand, dagen, keren, gekozen, kies, open, naarDag, nieuw 
                     <button
                       key={`${v.afspraak.id}|${v.sleutel}`}
                       type="button"
-                      className={`agenda-item agenda-maand-item ${isBalk(v) ? "is-balk" : ""} ${isGekozen(v, gekozen) ? "is-gekozen" : ""}`}
+                      className={`agenda-item agenda-maand-item ${kenmerk(v)} ${isBalk(v) ? "is-balk" : ""} ${isGekozen(v, gekozen) ? "is-gekozen" : ""}`}
                       onClick={() => kies(v)}
                       onDoubleClick={() => open(v)}
                       title={`${v.afspraak.titel || t("agenda.noTitle")} · ${tijdBereik(v, t)}`}

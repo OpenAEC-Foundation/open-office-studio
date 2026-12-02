@@ -1,0 +1,97 @@
+/**
+ * Privé, beschikbaarheid en herinnering van een afspraak. Deze staan als
+ * gewone iCalendar-regels (CLASS, TRANSP, VALARM) in `Afspraak.extra`, zodat
+ * ze zonder omweg mee gaan bij importeren, exporteren en uitnodigen.
+ */
+import type { Afspraak } from "./model";
+
+export interface Eigenschappen {
+  /** Alleen voor de eigenaar zichtbaar (CLASS:PRIVATE). */
+  prive: boolean;
+  /** Blokkeert de tijd niet (TRANSP:TRANSPARENT). */
+  vrij: boolean;
+  /** Minuten vóór het begin; null = geen herinnering. */
+  herinnering: number | null;
+}
+
+const naam = (regel: string) => regel.split(/[:;]/, 1)[0].trim().toUpperCase();
+const waarde = (regel: string) => regel.slice(regel.indexOf(":") + 1).trim().toUpperCase();
+
+/** "-PT15M", "-P1D", "PT0S" → minuten vóór het begin; null bij een tijdstip of een trigger na het begin. */
+export function triggerMinuten(trigger: string): number | null {
+  const m = /^([+-]?)P(?:(\d+)W)?(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/.exec(trigger.trim().toUpperCase());
+  if (!m) return null;
+  const minuten = (+(m[2] ?? 0) * 7 + +(m[3] ?? 0)) * 1440 + +(m[4] ?? 0) * 60 + +(m[5] ?? 0);
+  if (m[1] !== "-" && minuten > 0) return null;
+  return minuten;
+}
+
+export function triggerTekst(minuten: number): string {
+  if (minuten <= 0) return "PT0S";
+  if (minuten % 1440 === 0) return `-P${minuten / 1440}D`;
+  if (minuten % 60 === 0) return `-PT${minuten / 60}H`;
+  return `-PT${minuten}M`;
+}
+
+/** De regels van `extra` in stukken: losse regels en hele blokken (BEGIN…END). */
+function blokken(extra: readonly string[]): string[][] {
+  const uit: string[][] = [];
+  let open: string[] | null = null;
+  let diepte = 0;
+  for (const regel of extra) {
+    const n = naam(regel);
+    if (n === "BEGIN") {
+      if (!open) open = [];
+      diepte++;
+    }
+    if (open) open.push(regel);
+    else uit.push([regel]);
+    if (n === "END" && open && --diepte === 0) {
+      uit.push(open);
+      open = null;
+    }
+  }
+  if (open) uit.push(open);
+  return uit;
+}
+
+const isAlarm = (blok: string[]) => naam(blok[0]) === "BEGIN" && waarde(blok[0]) === "VALARM";
+
+/** Minuten van een alarm met een trigger ten opzichte van het begin; anders null. */
+function alarmMinuten(blok: string[]): number | null {
+  const trigger = blok.find((r) => naam(r) === "TRIGGER");
+  if (!trigger || /RELATED=END/i.test(trigger) || /VALUE=DATE-TIME/i.test(trigger)) return null;
+  return triggerMinuten(trigger.slice(trigger.indexOf(":") + 1));
+}
+
+export function leesEigenschappen(afspraak: Pick<Afspraak, "extra">): Eigenschappen {
+  const delen = blokken(afspraak.extra ?? []);
+  const los = delen.filter((b) => b.length === 1).map((b) => b[0]);
+  const klasse = los.find((r) => naam(r) === "CLASS");
+  const transp = los.find((r) => naam(r) === "TRANSP");
+  const alarmen = delen.filter(isAlarm).map(alarmMinuten).filter((m): m is number => m !== null);
+  return {
+    prive: !!klasse && waarde(klasse) !== "PUBLIC",
+    vrij: !!transp && waarde(transp) === "TRANSPARENT",
+    herinnering: alarmen.length ? Math.min(...alarmen) : null,
+  };
+}
+
+/**
+ * Geeft `extra` terug met de gekozen eigenschappen. Alarmen die de agenda niet
+ * zelf kan instellen (op een vast tijdstip of ten opzichte van het einde)
+ * blijven ongemoeid, net als alle andere regels.
+ */
+export function zetEigenschappen(extra: readonly string[] | undefined, e: Eigenschappen): string[] | undefined {
+  const uit: string[] = [];
+  for (const blok of blokken(extra ?? [])) {
+    if (blok.length === 1 && ["CLASS", "TRANSP"].includes(naam(blok[0]))) continue;
+    if (isAlarm(blok) && alarmMinuten(blok) !== null) continue;
+    uit.push(...blok);
+  }
+  if (e.prive) uit.push("CLASS:PRIVATE");
+  if (e.vrij) uit.push("TRANSP:TRANSPARENT");
+  if (e.herinnering !== null)
+    uit.push("BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Reminder", `TRIGGER:${triggerTekst(e.herinnering)}`, "END:VALARM");
+  return uit.length ? uit : undefined;
+}

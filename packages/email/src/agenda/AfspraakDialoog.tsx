@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { formatDatum } from "../../../../src/i18n/opmaak";
 import { openExtern } from "../backend";
 import { Dialoog } from "../ui/Dialoog";
+import { leesEigenschappen, zetEigenschappen } from "./eigenschappen";
 import { bewaarServer, jitsiLink, leesServer, ruimteVoorstel, vindVergaderlink } from "./vergaderlink";
 import { begintijdTekst, datumTekst, leesTijd, plusDagen, type Afspraak, type Herhaling, type Voorkomen } from "./model";
 
@@ -130,6 +131,7 @@ export function AfspraakDialoog({
   const [eigen, setEigen] = useState(() => eigenRegelVan(afspraak.herhaling, start.begin));
   const uitBestand = !!afspraak.herhaling?.bronregel;
   const [geprobeerd, setGeprobeerd] = useState(false);
+  const [kenmerken, setKenmerken] = useState(() => leesEigenschappen(afspraak));
   // Videovergadering: de velden verschijnen pas op verzoek.
   const [vergadering, setVergadering] = useState<{ server: string; ruimte: string } | null>(null);
   const vergaderlink = vindVergaderlink({ locatie, notitie }, vergadering?.server || undefined);
@@ -170,6 +172,7 @@ export function AfspraakDialoog({
         heleDag,
         begin: nieuwBegin,
         eind: begintijdTekst(eind, heleDag),
+        extra: zetEigenschappen(afspraak.extra, kenmerken),
         herhaling: alleenDezeKeer ? undefined : herhalingVan(keuze, begin, tot, afspraak.herhaling, eigen),
         // Een verschoven reeks laat oude uitzonderingen los; die horen bij de oude tijden.
         uitzonderingen: alleenDezeKeer || gewijzigdeStart ? undefined : afspraak.uitzonderingen,
@@ -353,6 +356,36 @@ export function AfspraakDialoog({
           </div>
         )}
         {uitBestand && keuze === "eigen" && <small className="email-hint">{t("agenda.repeat.fromFile")}</small>}
+        <div className="agenda-tijdvelden">
+          <label>
+            {t("agenda.dialog.reminder")}
+            <select value={kenmerken.herinnering ?? ""} onChange={(e) => setKenmerken({ ...kenmerken, herinnering: e.target.value === "" ? null : Number(e.target.value) })}>
+              <option value="">{t("agenda.dialog.reminderNone")}</option>
+              <option value={0}>{t("agenda.dialog.reminderAtStart")}</option>
+              {[5, 15, 30].map((n) => (
+                <option key={n} value={n}>{t("agenda.dialog.reminderMinutes", { n })}</option>
+              ))}
+              {[1, 2].map((n) => (
+                <option key={n} value={n * 60}>{t("agenda.dialog.reminderHours", { n })}</option>
+              ))}
+              <option value={1440}>{t("agenda.dialog.reminderDay")}</option>
+              {kenmerken.herinnering !== null && ![0, 5, 15, 30, 60, 120, 1440].includes(kenmerken.herinnering) && (
+                <option value={kenmerken.herinnering}>{t("agenda.dialog.reminderMinutes", { n: kenmerken.herinnering })}</option>
+              )}
+            </select>
+          </label>
+          <label>
+            {t("agenda.dialog.showAs")}
+            <select value={kenmerken.vrij ? "vrij" : "bezet"} onChange={(e) => setKenmerken({ ...kenmerken, vrij: e.target.value === "vrij" })}>
+              <option value="bezet">{t("agenda.dialog.busy")}</option>
+              <option value="vrij">{t("agenda.dialog.free")}</option>
+            </select>
+          </label>
+        </div>
+        <label className="email-vinkje">
+          <input type="checkbox" checked={kenmerken.prive} onChange={(e) => setKenmerken({ ...kenmerken, prive: e.target.checked })} />
+          <span>{t("agenda.dialog.private")}</span>
+        </label>
         <label>
           {t("agenda.dialog.attendees")}
           <input value={deelnemers} onChange={(e) => setDeelnemers(e.target.value)} placeholder="naam@voorbeeld.nl" />

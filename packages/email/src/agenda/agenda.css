@@ -574,3 +574,20 @@
   grid-column: 1 / -1;
   overflow-wrap: anywhere;
 }
+
+.agenda-item.is-vrij {
+  opacity: 0.72;
+  border-style: dashed;
+}
+
+.agenda-item.is-prive::before {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-right: 0.35em;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  vertical-align: baseline;
+  opacity: 0.8;
+}
