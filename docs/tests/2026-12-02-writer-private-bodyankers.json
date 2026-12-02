@@ -1,0 +1,519 @@
+{
+  "onderwerp": "Private actuele-E bodyankerkandidaat: renderer/export gelijk, invoersteekproef trager; niet overgenomen",
+  "productcode_gewijzigd": false,
+  "kandidaat": {
+    "basis_binary_sha256": "52ed06f1b3f8695287b9889c7cf38547c8ef61e5c13f0519b96da1f2e4ec616a",
+    "bestanden": 529,
+    "overige_bestanden_exact": 527,
+    "main": {
+      "pad": "assets/index-DierV_Wj.js",
+      "oud": "f531321d92eb47b5189be88ec257c41b56b0656f27ab57c12392f506fe436746",
+      "nieuw": "95e4c1043057b6b4f3b99727aae5cec6c2319ef9cd7a3e007b600294a9cdacdf"
+    },
+    "editors": {
+      "pad": "assets/editors-BpYXvJ9w.js",
+      "oud": "511a9b1e014cdc3dfcf26fc5a66d6df279f0cab480ea568409280ae0de7e35fc",
+      "nieuw": "297dee55959aaf247673f639e080961a34672d4004aaaf3da81b4810dbd277c9"
+    },
+    "helper": "const oosBodyAnkerProviders=new WeakMap;function oosBodyAnkerRegistreer(fn,frame,actueel){try{if(actueel())oosBodyAnkerProviders.set(fn,{frame,actueel})}catch{}return fn}function oosBodyAnkerGeldig(fn,frame,regio){if((regio.kind??\"body\")!==\"body\")return false;const lease=oosBodyAnkerProviders.get(fn);try{return !!lease&&lease.frame===frame&&lease.actueel()}catch{return false}}",
+    "productcode_gewijzigd": false,
+    "grens": "Private bevroren frontendkandidaat; twee aangemelde callbacks, frame/sessie/versie/revisieguard. Geen algemene callbackzuiverheid."
+  },
+  "bouw": {
+    "code": 0,
+    "duur_s": 123.47940290020779,
+    "opdracht": [
+      "cargo",
+      "build",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "--release",
+      "--locked",
+      "--offline",
+      "--features",
+      "tauri/custom-protocol"
+    ],
+    "programma": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/native-e-bodyanker-kandidaat/open-office-studio-bodyanker-kandidaat",
+    "sha256": "3576c636f5def528c42e7771d248dfa7d98312dc527b78dc465903f9561c0059",
+    "frontend_uit_productbron": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/native-e-bodyanker-kandidaat/dist"
+  },
+  "controle": {
+    "geslaagd": true,
+    "ronden": [
+      {
+        "ronde": "1-E",
+        "geslaagd": true,
+        "meting": {
+          "tekens": 1110,
+          "interval_ms": 2,
+          "keyup_aantal": 1136,
+          "eerste_keyup_tot_frame_ms": 6950,
+          "laatste_keyup_tot_bron_ms": 169,
+          "laatste_keyup_tot_frame_ms": 886,
+          "begin_tot_bron_ms": 6560,
+          "begin_tot_frame_ms": 7277,
+          "paginas": 65,
+          "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+          "wall_begin_tot_frame_ms": 7296,
+          "wall_verzonden_tot_frame_ms": 5474
+        },
+        "selectie": {
+          "waarde": {
+            "anchor": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1180
+            },
+            "head": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1172
+            }
+          },
+          "begin_tot_bron_en_twee_raf_ms": 1164,
+          "wall_ms": 1315
+        },
+        "cpu_invoer_selectie": [
+          {
+            "venster_ms": 7385,
+            "webkit_hoofdthread": {
+              "pid": 2942374,
+              "cpu_ms": 6780.0
+            }
+          },
+          {
+            "venster_ms": 1341,
+            "webkit_hoofdthread": {
+              "pid": 2942374,
+              "cpu_ms": 1090.0
+            }
+          }
+        ],
+        "undo_groepen": 1,
+        "documenttekst_exact_1110extra": true,
+        "tabellen_xml_exact": 128,
+        "styles_settings_bytegelijk": true,
+        "eigen_bron_ongewijzigd": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        },
+        "omgeving": {
+          "dpr": 1,
+          "zoom": "100%",
+          "fontHelper": "undefined",
+          "pixelHelper": "undefined"
+        }
+      },
+      {
+        "ronde": "2-F",
+        "geslaagd": true,
+        "meting": {
+          "tekens": 1110,
+          "interval_ms": 2,
+          "keyup_aantal": 1136,
+          "eerste_keyup_tot_frame_ms": 7470,
+          "laatste_keyup_tot_bron_ms": 160,
+          "laatste_keyup_tot_frame_ms": 890,
+          "begin_tot_bron_ms": 6983.999999999998,
+          "begin_tot_frame_ms": 7713.999999999998,
+          "paginas": 65,
+          "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+          "wall_begin_tot_frame_ms": 7728,
+          "wall_verzonden_tot_frame_ms": 5882
+        },
+        "selectie": {
+          "waarde": {
+            "anchor": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1180
+            },
+            "head": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1172
+            }
+          },
+          "begin_tot_bron_en_twee_raf_ms": 1142.9999999999964,
+          "wall_ms": 1178
+        },
+        "cpu_invoer_selectie": [
+          {
+            "venster_ms": 7850,
+            "webkit_hoofdthread": {
+              "pid": 2942720,
+              "cpu_ms": 7240.0
+            }
+          },
+          {
+            "venster_ms": 1193,
+            "webkit_hoofdthread": {
+              "pid": 2942720,
+              "cpu_ms": 1070.0
+            }
+          }
+        ],
+        "undo_groepen": 1,
+        "documenttekst_exact_1110extra": true,
+        "tabellen_xml_exact": 128,
+        "styles_settings_bytegelijk": true,
+        "eigen_bron_ongewijzigd": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        },
+        "omgeving": {
+          "dpr": 1,
+          "zoom": "100%",
+          "fontHelper": "undefined",
+          "pixelHelper": "undefined"
+        }
+      },
+      {
+        "ronde": "3-F",
+        "geslaagd": true,
+        "meting": {
+          "tekens": 1110,
+          "interval_ms": 2,
+          "keyup_aantal": 1136,
+          "eerste_keyup_tot_frame_ms": 7398,
+          "laatste_keyup_tot_bron_ms": 154,
+          "laatste_keyup_tot_frame_ms": 791,
+          "begin_tot_bron_ms": 7022,
+          "begin_tot_frame_ms": 7659,
+          "paginas": 65,
+          "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+          "wall_begin_tot_frame_ms": 7837,
+          "wall_verzonden_tot_frame_ms": 5999
+        },
+        "selectie": {
+          "waarde": {
+            "anchor": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1180
+            },
+            "head": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1172
+            }
+          },
+          "begin_tot_bron_en_twee_raf_ms": 1210,
+          "wall_ms": 1262
+        },
+        "cpu_invoer_selectie": [
+          {
+            "venster_ms": 7861,
+            "webkit_hoofdthread": {
+              "pid": 2943075,
+              "cpu_ms": 7210.0
+            }
+          },
+          {
+            "venster_ms": 1391,
+            "webkit_hoofdthread": {
+              "pid": 2943075,
+              "cpu_ms": 1240.0
+            }
+          }
+        ],
+        "undo_groepen": 1,
+        "documenttekst_exact_1110extra": true,
+        "tabellen_xml_exact": 128,
+        "styles_settings_bytegelijk": true,
+        "eigen_bron_ongewijzigd": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        },
+        "omgeving": {
+          "dpr": 1,
+          "zoom": "100%",
+          "fontHelper": "undefined",
+          "pixelHelper": "undefined"
+        }
+      },
+      {
+        "ronde": "4-E",
+        "geslaagd": true,
+        "meting": {
+          "tekens": 1110,
+          "interval_ms": 2,
+          "keyup_aantal": 1136,
+          "eerste_keyup_tot_frame_ms": 7016,
+          "laatste_keyup_tot_bron_ms": 164,
+          "laatste_keyup_tot_frame_ms": 867,
+          "begin_tot_bron_ms": 6640,
+          "begin_tot_frame_ms": 7343,
+          "paginas": 65,
+          "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+          "wall_begin_tot_frame_ms": 7363,
+          "wall_verzonden_tot_frame_ms": 5524
+        },
+        "selectie": {
+          "waarde": {
+            "anchor": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1180
+            },
+            "head": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1172
+            }
+          },
+          "begin_tot_bron_en_twee_raf_ms": 1102,
+          "wall_ms": 1115
+        },
+        "cpu_invoer_selectie": [
+          {
+            "venster_ms": 7416,
+            "webkit_hoofdthread": {
+              "pid": 2943448,
+              "cpu_ms": 6850.0
+            }
+          },
+          {
+            "venster_ms": 1140,
+            "webkit_hoofdthread": {
+              "pid": 2943448,
+              "cpu_ms": 1050.0
+            }
+          }
+        ],
+        "undo_groepen": 1,
+        "documenttekst_exact_1110extra": true,
+        "tabellen_xml_exact": 128,
+        "styles_settings_bytegelijk": true,
+        "eigen_bron_ongewijzigd": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        },
+        "omgeving": {
+          "dpr": 1,
+          "zoom": "100%",
+          "fontHelper": "undefined",
+          "pixelHelper": "undefined"
+        }
+      }
+    ],
+    "werkelijke_grepen_aantal": 27,
+    "werkelijke_grepen_exact": true,
+    "visueel": [
+      {
+        "referentie": 1,
+        "ronde": 2,
+        "volledig_verschil_bbox": null,
+        "documentvak": [
+          0,
+          60,
+          1440,
+          979
+        ],
+        "documentvak_verschil_bbox": null
+      },
+      {
+        "referentie": 1,
+        "ronde": 3,
+        "volledig_verschil_bbox": [
+          285,
+          982,
+          800,
+          997
+        ],
+        "documentvak": [
+          0,
+          60,
+          1440,
+          979
+        ],
+        "documentvak_verschil_bbox": null
+      },
+      {
+        "referentie": 1,
+        "ronde": 4,
+        "volledig_verschil_bbox": null,
+        "documentvak": [
+          0,
+          60,
+          1440,
+          979
+        ],
+        "documentvak_verschil_bbox": null
+      }
+    ],
+    "gemiddelden_ms": {
+      "invoer_E": 7329.5,
+      "invoer_F": 7782.5,
+      "selectie_E": 1215,
+      "selectie_F": 1220
+    },
+    "grens": "Vier verse processen E/F/F/E met eigen XDG, vaste bevroren frontend; geen garantie op koude OS/fontcaches. Eindpunt renderlijst/bron plus twee rAF, geen fysieke paint/FPS of algemene prestatieacceptatie. CPUvenster bevat inspectie en geplande appachtergrondtaken. Geen volledige pakket/bodyopmaak/65pagina/platform/functiedekking."
+  },
+  "controle_extra": {
+    "geslaagd": true,
+    "resultaten": [
+      {
+        "proef": "mutaties",
+        "fasen": 7,
+        "bron_selectie_frame_metadata_exact": true,
+        "export_document_styles_settings_exact_aan_E": true,
+        "kopvoetdelen_exact_aan_E": false,
+        "bronkopie_bytegelijk": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      },
+      {
+        "proef": "wissel",
+        "fasen": 3,
+        "bron_selectie_frame_metadata_exact": true,
+        "export_document_styles_settings_exact_aan_E": true,
+        "kopvoetdelen_exact_aan_E": true,
+        "bronkopie_bytegelijk": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      }
+    ],
+    "grens": "F-runtime werkelijk gebonden; gereconstrueerde helpers vergelijken ankers op actuele frames. Geen activeringstelling of algemene rendereracceptatie."
+  },
+  "behoud": {
+    "desktopreferenties_exact": 108,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "private_kandidaat_extra": 1,
+    "totaal_desktopreferenties": 109
+  },
+  "archief": "2026-12-02-writer-private-bodyankers.tar.gz",
+  "archief_sha256": "974b90d54683afa7d9523f4b3ad8a8b1fda153e5fa467018642e562f65c27cb9",
+  "leden": 112,
+  "manifest": {
+    "afhankelijkheden/anker-model.json": "6d2334828b476b406958070c6da7574f42081b5d0c53ed96affae1e7f969449a",
+    "afhankelijkheden/basis-native.py": "b23523fefe6d201ad72dcd4c0aba79aae7436300cd48b50b05adf4b8b83f92f7",
+    "afhankelijkheden/bronbundel.json": "578819500eb96ccd4b65c69ca172fa9b00dace8a8bc880b0ee8b945679c23928",
+    "afhankelijkheden/helpers-v2.js": "b73eb4f20adfe025c8fad09c328ee909dc59c6ef90ae67cb4cc381fa39c1e780",
+    "afhankelijkheden/helpers-v3.js": "672779ce5694d609fec78295d4265e1a081a54e3ce85f7edfbce0ab4d7c36543",
+    "afhankelijkheden/kopvoet-prefix.docx": "f66a2b892059c6db579386d17b00aaefab4593fbb98d4c3c725983d3c97c9af7",
+    "afhankelijkheden/manifest.json": "e7c2f8da34119c7ad60004b9ad47f2bcad0f49e4cb27959b2d14ef17f6c7e778",
+    "afhankelijkheden/probe-diagnose.js": "776b294ee43bf695025d15bd489c5030920fff9baadc9990e0d2fb8b3020c4a8",
+    "afhankelijkheden/probe-v2.js": "788350ad9ceeebc694c278c6e14bb698f598e4bf2c9c857ab27f85e230dceeb0",
+    "afhankelijkheden/webkit_inspector.py": "91b9140e133162cac2e2c22a3b91884c13c6855f9bd0e7c49f6bebc25e35fe43",
+    "behoud.json": "bf608d2dadb61a8b65f3257efa8f426265b47d5b6002116675b90b911e0cad5e",
+    "behoud.py": "3a83bc559f0acbc6e4563c43150663875195fd6abd618605f5b560340151cd88",
+    "bouw.json": "f7c0acc98f7bb5c689bf8a07c4f6c101f1cb33ecb352a8a6a3e4f6ac148662c9",
+    "bouw.log": "6d449b7f026a7911037d11894a64a1ac23a53207cfef21de7aab2601c3b7018e",
+    "bouw.py": "3e5664eff385f9bee8324c1cc2c9c011c59ec3bc5d5e83d042dd27849e5e0ee4",
+    "breakpoint.json": "e8e344335349b58265286dbd0204b062c6939fbd9c7148eaa43a5c0769fd700f",
+    "breakpoint2.json": "57e8d4b8c30b330b6c85cb99d00ad48db27027b489c0b3841764053a1da607b1",
+    "controle-debug.json": "c545790094ef8a42440e1f29ad35ebe7e6f6b4e8a54218f94b32116d08229cd5",
+    "controle-extra.json": "ccf16b8912d4e9d1ef58211ec17a7b49b36bdd581fd7fa79185f21f4da094bf1",
+    "controle-extra.py": "2c6b08eea7545adcead9cf8a5168fd55fe3bb8f5d06e3f6f4388aa2c8fd66d16",
+    "controle.json": "20dc40cfea0de1fd26b9d2516421bf09b4bbe95fcb6dd05e76b037d75164c3dc",
+    "controle.py": "21c6de1eec7dda24b49cf29b413e370790ff2342d717dca652731edaef8160fe",
+    "dist/assets/editors-BpYXvJ9w.js": "297dee55959aaf247673f639e080961a34672d4004aaaf3da81b4810dbd277c9",
+    "dist/assets/index-DierV_Wj.js": "95e4c1043057b6b4f3b99727aae5cec6c2319ef9cd7a3e007b600294a9cdacdf",
+    "eerste-editors.js": "3c235a1a159bd9ab59c07ae7223c67aef98ac5fc9ea0be16869ffe411fe273a7",
+    "eerste-kandidaat.json": "21867fc761a0f662fb15fb5a72ec0e97be3ff771c3d78c9772e008ddc20b83f3",
+    "guard-model.json": "a670ea42184768720d58d364cafd13ec731c3d15eec5a40fddca68c543a130a3",
+    "guard-model.mjs": "f8a4853680ad8c9a313cc7c1f60297120f47c4ccd9f8133662468c7b8bf93396",
+    "kandidaat.json": "41f466255dcb2e668fa5e5a83acdb4e442c5c08f5e0ec289d2bf777eb474280d",
+    "maak.mjs": "2b8a2edd24d2e73379429bf10ac43b73b02598f94a69f7c9ff8880558c7fa20f",
+    "model.json": "b36346a713bab2f0314b793bb947204fd63ef8dc44105163bd99de5700946993",
+    "model.mjs": "fb1221e8faa88662f7ea1bad1a4e2f26c2b0bab80f685bc54733b8eca0cb7bbd",
+    "native-1-E/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "native-1-E/bewaard.docx": "ce648a999253dda52469e70fc54dca05f8dec7e087fc856fdb020a3288351c9a",
+    "native-1-E/invoer-gereed.png": "7da600fd6fd55a62d232ce784dbb59fdf08332bc05db61d72d5884ae7415ac64",
+    "native-1-E/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "native-1-E/rapport.json": "f466b0c58e02286bfd77e9512d5fd1b58f168e3405fb9bb58743a4a88cae088b",
+    "native-1-E/selectie-gereed.png": "153b2e97dc0f28e36d403b8cf8f9076963211df7022acf76356db9839764b1d9",
+    "native-2-F/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "native-2-F/bewaard.docx": "43071125e5d55fe7d910be8fb7b6f9b25d4a9d3b5610cc19ff840428f4ec6fc5",
+    "native-2-F/invoer-gereed.png": "7da600fd6fd55a62d232ce784dbb59fdf08332bc05db61d72d5884ae7415ac64",
+    "native-2-F/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "native-2-F/rapport.json": "4ddfe8ceb469b9e819fb09e93bf1de83761dec69871e19f6280bb367d00247ed",
+    "native-2-F/selectie-gereed.png": "153b2e97dc0f28e36d403b8cf8f9076963211df7022acf76356db9839764b1d9",
+    "native-3-F/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "native-3-F/bewaard.docx": "2645a0cc6663a63c1a54c5be63d567154f649a730d08b88a70e625b34d2eb6d3",
+    "native-3-F/invoer-gereed.png": "7da600fd6fd55a62d232ce784dbb59fdf08332bc05db61d72d5884ae7415ac64",
+    "native-3-F/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "native-3-F/rapport.json": "bf9a7a8847b42d28b4e896911c1a81b18e142178abde466f5b4c39cf16e9665f",
+    "native-3-F/selectie-gereed.png": "a9eba6178744b95517a042270ceba0eadc07ce608b8085eda580b6b5b6329696",
+    "native-4-E/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "native-4-E/bewaard.docx": "3509615e3a37f7fbf8ab94c445280b4c9f2c7005c9b8632a2cdc832b7d00f0f0",
+    "native-4-E/invoer-gereed.png": "7da600fd6fd55a62d232ce784dbb59fdf08332bc05db61d72d5884ae7415ac64",
+    "native-4-E/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "native-4-E/rapport.json": "d753249c172c2633cd0c948a7715cb91423641939a6ae55dad4605fc6f64e440",
+    "native-4-E/selectie-gereed.png": "153b2e97dc0f28e36d403b8cf8f9076963211df7022acf76356db9839764b1d9",
+    "native-lease/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "native-lease/bewaard.docx": "d82ab3244f88164dea4e8a1d998e17b29e42c95bf1b38c93ef72db462bd45a6e",
+    "native-lease/invoer-gereed.png": "cf3df035fa5fccceb4cb16d3688fe5380cdc51bcbcb51c9caa03d51ae9f9d7c2",
+    "native-lease/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "native-lease/rapport.json": "741848c0c630a9d64c5ab89b6533ab1b31c0e7846c8757683c9133f0e1f204d4",
+    "native-lease/selectie-gereed.png": "a9eba6178744b95517a042270ceba0eadc07ce608b8085eda580b6b5b6329696",
+    "native-lease2/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "native-lease2/bewaard.docx": "18e8bbbb8f5b6428f3bf70bae3b1ee2f486932d1bdab477255474e44d4674d30",
+    "native-lease2/invoer-gereed.png": "8345c9ea3df572f22f46f4ca748077a4471b254226ca21b03bd8adc5479f7577",
+    "native-lease2/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "native-lease2/rapport.json": "fec3c5eee9efafb08d0d2cb1ad912472c72bcc3c579712e66a577169bad6867c",
+    "native-lease2/selectie-gereed.png": "a9eba6178744b95517a042270ceba0eadc07ce608b8085eda580b6b5b6329696",
+    "native-lease3/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "native-lease3/afgekeurd.png": "81e3c3f2d1aaa164dc440ed3f6f2c3a5f4258c5edc288bec1e88bb7656bd5142",
+    "native-lease3/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "native-lease3/rapport.json": "61fc9d6a9f7ed568d7c5d7e99ddef17a88c6b74d45aaa28121a26595a310ced6",
+    "native-mutaties/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "native-mutaties/bewaard.docx": "9f08c1c070a74970862380f1d622c7a1af2a1f762363852260aa74f835656a57",
+    "native-mutaties/mutaties-gereed.png": "cc82763b34d05b9975bc4acc0f2fa7be7c43e34ab4cfc28eecde6258c0455fc9",
+    "native-mutaties/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "native-mutaties/rapport.json": "1510a02d626a129c6d3e79d6479f8165176120b166ad3b660bb3b0dfaffadce6",
+    "native-wissel/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "native-wissel/kopvoet-bewaard.docx": "ec28f7b2bd9418a8792023478f01d7570a7e85179970bcb41a542fc6d00c7299",
+    "native-wissel/kopvoet-gereed.png": "e1b61a5248bbed96beadf98bfe1d0d4f07873651965b787f31811026123508c9",
+    "native-wissel/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "native-wissel/rapport.json": "d03be46179d283561e62cb96c533bccf2a5ab88b86d72aa050801709dbddae54",
+    "proef-1-E.log": "1982f29bd1c5a005edc44f07376de20a86ac13b1638e79a99f016c967cf49784",
+    "proef-2-F.log": "80269649ed1ef47568705e7228f213c2eace50f0c2ecd41b3a94b0c008e91b63",
+    "proef-3-F.log": "1738d674f1105c68e7aa0b727cdec5686ef7d9a7570aee7200eb2c25524b65f1",
+    "proef-4-E.log": "f7f6065f178dc6cbe583dcecd01e2c36b5e1e29966b96c18001c378f1e5186d3",
+    "proef-lease.json": "117d10da58694ea6f513c6e1b0266a3ac99cc2f640acd277b6268bec4f6bbc9c",
+    "proef-lease.log": "f7033653d90d2d8ce5f709c02b2620dedf8c0373e59824413b6115e5ba21e076",
+    "proef-lease.py": "72c019d2ac67fa40929681cd9544eae90d765bb2e0e18bba4a1dd9f51cc06c46",
+    "proef-lease2.json": "3ec7a990ef409ff807a8b554926bec3a6f8c53d2574af161d185e4da1d1a010d",
+    "proef-lease2.log": "c2410c03f558282c382a9a3907073dfb130d3fdd8568f2bcea6cdef7ab0b249e",
+    "proef-lease2.py": "f0ddcb03ad7055cf0ecc4707e3d274f404267e918130693bd9a0e5797a874201",
+    "proef-lease3.json": "ff4a98eb0aecc41fc320a8ae35234d11151a9a592837b6bbf41fbfeaf2382102",
+    "proef-lease3.log": "e90b9279c9119dee81c4a3a826cd1c1c0d5df6942148e373c8ad18c242817402",
+    "proef-lease3.py": "a1a5f4979fd628e302e40c197ee725ec10e67d1a478e220796128396116e93f6",
+    "proef-mutaties.json": "80ac92ef1beef4e255a86501f4b45616f04af968f254c32d52a901fa1e1edab3",
+    "proef-mutaties.log": "1919cc7f9eef8aba2b36a2e1e0b9d00856bc951fc25f5845aab8f48ca4d8e34c",
+    "proef-mutaties.py": "69e32b0c209660af7f8b516f1dc1d40c85e9a7a280cdf7430e16f3f2db0465a1",
+    "proef-wissel.json": "3ee1f7feacfa0a57463bd210764b1921049d752a24dc3c86c9711bac9250e5f4",
+    "proef-wissel.log": "958cf2b37dd55ef62857ccf74df1a6c485adcd208e2b8dd275c2c83c71d750a6",
+    "proef-wissel.py": "6ca226080a0a18a31dc489df65d6cb6b428590d1a06d6af1a9df5d2b6da48012",
+    "proef.py": "b6cf63974c7e3578ef59bfa7e71d9a2fa57c3fe389cac11e699ec5dacb290fd8",
+    "reeks.json": "4164fb8d68cf824f9381f4f7a933e65e198b1d3f808c14b8be71c7b535c1d423",
+    "referenties-nacontrole.json": "36ddd7f0d526a6e43ba16f8c0f8485145d1d8cdfa76d0e67b1e1444d608aba8f",
+    "start-lease.py": "73efefce87a944b77186971a6624f06e8fc88258aba6a6c2375ac49c778b8492",
+    "start-lease2.py": "4e7aaec04926b58ea822b19391abf186180d52f2a63c8525a50a70cfded06dd9",
+    "start-lease3.py": "d5dc88494e92935e26584f87d0b5ce76bc8ec86ad7940105017c42b1080aa8a2",
+    "start-mutaties.py": "492741aa458b3c7e20983104d31a12806b9de5e512870613732a8e2c29924a1b",
+    "start-reeks.py": "c5b1dc8f36453dde6b4c4f2592ba9a381bdf240edfbaad5a14246b579723f5e8",
+    "start-wissel.py": "cc9ae4ae5565b4fbe7144a14b7ea5d3622f9d14740d202d37a264d4b2b5bd40a",
+    "verpak.py": "0671e69a4f0b54bcc85b7cb7619af3d172a76c5a00f01ceb015e3ac55e1bd0d4",
+    "verslag.md": "7fb0825feb794a29865238034d9b040030f88946878ca1b9e745ddde1e4f9fbe"
+  }
+}
