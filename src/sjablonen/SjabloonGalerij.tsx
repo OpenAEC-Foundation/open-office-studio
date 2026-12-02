@@ -21,6 +21,8 @@ import {
   type Catalogus,
   type EigenSjabloon,
 } from "./catalogus";
+import { converteer } from "../formaten";
+import { ODF_SJABLONEN, odfSjabloon } from "./odf";
 import { SJABLOON_INVOER, SJABLOONFORMAAT, alsSjabloon } from "./pakket";
 import { StandaardSjablonen } from "./StandaardSjablonen";
 import "./sjablonen.css";
@@ -30,6 +32,7 @@ const ICOON = { docx: FileText, xlsx: Sheet, pptx: Presentation } as const;
 const MODULE = { docx: "tekst", xlsx: "rekenblad", pptx: "presentatie" } as const;
 const SOORT_VAN_EXT: Record<string, Soort> = {
   dotx: "docx", docx: "docx", xltx: "xlsx", xlsx: "xlsx", potx: "pptx", pptx: "pptx",
+  ...ODF_SJABLONEN,
 };
 
 export function SjabloonGalerij(props: {
@@ -103,7 +106,10 @@ export function SjabloonGalerij(props: {
         continue;
       }
       try {
-        const bytes = alsSjabloon(new Uint8Array(await f.arrayBuffer()), soort);
+        const bron = new Uint8Array(await f.arrayBuffer());
+        const bytes = ext in ODF_SJABLONEN
+          ? (await odfSjabloon(f.name, bron, { converteer })).bytes
+          : alsSjabloon(bron, soort);
         await bewaarEigenSjabloon(f.name.replace(/\.[^.]+$/, ""), soort, bytes);
         setFilter("eigen");
       } catch (e) {
