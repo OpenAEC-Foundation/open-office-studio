@@ -16,9 +16,10 @@ import {
   CalendarCheck,
   Columns3,
   Columns4,
-  Grid3x3,
-} from "lucide-react";
+  Grid3x3, Video } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { openExtern } from "../backend";
+import { vindVergaderlink } from "./vergaderlink";
 import { Actie, Groep, Ribbon } from "../../../../src/Ribbon";
 import { formatDatum, formatTijd } from "../../../../src/i18n/opmaak";
 import { intlLocale } from "../../../../src/i18n/config";
@@ -328,6 +329,7 @@ export default function Agenda(props: AgendaProps) {
   const weekTekst = weergave === "maand" ? "" : t("agenda.weekNumber", { week: isoWeek(dagen[0]) });
 
   const heeftKeuze = !!gekozenKeer;
+  const vergaderlink = gekozenKeer ? vindVergaderlink(gekozenKeer.afspraak) : null;
   const tabs = [
     {
       id: "start",
@@ -356,6 +358,7 @@ export default function Agenda(props: AgendaProps) {
           </Groep>
           <Groep naam={t("agenda.groups.share")}>
             <Actie icoon={Send} naam={t("agenda.invite")} groot disabled={!heeftKeuze || !props.verstuur} title={t("agenda.inviteTitle")} onClick={() => nodigUit()} />
+            <Actie icoon={Video} naam={t("agenda.meeting.join")} disabled={!vergaderlink} title={vergaderlink ? t("agenda.meeting.joinVia", { service: vergaderlink.dienst }) : t("agenda.meeting.none")} onClick={() => vergaderlink && void openExtern(vergaderlink.url)} />
             <Actie icoon={Upload} naam={t("agenda.import.action")} title={t("agenda.import.title")} onClick={() => bestandInvoer.current?.click()} />
             <Actie icoon={Download} naam={t("agenda.export.action")} title={t("agenda.export.title")} onClick={() => void exporteer()} />
           </Groep>

@@ -1,8 +1,10 @@
 import { useState } from "react";
-import { Trash2 } from "lucide-react";
+import { Trash2, Video } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { formatDatum } from "../../../../src/i18n/opmaak";
+import { openExtern } from "../backend";
 import { Dialoog } from "../ui/Dialoog";
+import { bewaarServer, jitsiLink, leesServer, ruimteVoorstel, vindVergaderlink } from "./vergaderlink";
 import { begintijdTekst, datumTekst, leesTijd, plusDagen, type Afspraak, type Herhaling, type Voorkomen } from "./model";
 
 export interface Bereik {
@@ -128,6 +130,17 @@ export function AfspraakDialoog({
   const [eigen, setEigen] = useState(() => eigenRegelVan(afspraak.herhaling, start.begin));
   const uitBestand = !!afspraak.herhaling?.bronregel;
   const [geprobeerd, setGeprobeerd] = useState(false);
+  // Videovergadering: de velden verschijnen pas op verzoek.
+  const [vergadering, setVergadering] = useState<{ server: string; ruimte: string } | null>(null);
+  const vergaderlink = vindVergaderlink({ locatie, notitie }, vergadering?.server || undefined);
+  const nieuweLink = vergadering ? jitsiLink(vergadering.server, vergadering.ruimte) : null;
+  function voegVergaderingToe() {
+    if (!vergadering || !nieuweLink) return;
+    bewaarServer(vergadering.server);
+    if (locatie.trim()) setNotitie([notitie.trim(), nieuweLink].filter(Boolean).join("\n"));
+    else setLocatie(nieuweLink);
+    setVergadering(null);
+  }
 
   const begin = leesTijd(heleDag ? tijden.beginDatum : `${tijden.beginDatum}T${tijden.beginTijd}`);
   let eind = leesTijd(heleDag ? tijden.eindDatum : `${tijden.eindDatum}T${tijden.eindTijd}`);
@@ -219,6 +232,39 @@ export function AfspraakDialoog({
           {t("agenda.dialog.location")}
           <input value={locatie} onChange={(e) => setLocatie(e.target.value)} />
         </label>
+        <div className="agenda-vergadering">
+          {vergaderlink && (
+            <button type="button" className="email-knop is-primair" onClick={() => void openExtern(vergaderlink.url)} title={vergaderlink.url}>
+              <Video size={14} /> {t("agenda.meeting.joinVia", { service: vergaderlink.dienst })}
+            </button>
+          )}
+          {!vergadering && (
+            <button type="button" className="email-knop" onClick={() => setVergadering({ server: leesServer(), ruimte: ruimteVoorstel(titel) })}>
+              <Video size={14} /> {t("agenda.meeting.add")}
+            </button>
+          )}
+        </div>
+        {vergadering && (
+          <div className="agenda-tijdvelden agenda-vergadervelden">
+            <label>
+              {t("agenda.meeting.server")}
+              <input value={vergadering.server} onChange={(e) => setVergadering({ ...vergadering, server: e.target.value })} aria-invalid={!nieuweLink} />
+            </label>
+            <label>
+              {t("agenda.meeting.room")}
+              <input value={vergadering.ruimte} onChange={(e) => setVergadering({ ...vergadering, ruimte: e.target.value })} aria-invalid={!nieuweLink} />
+            </label>
+            <small className="email-hint">{nieuweLink ?? t("agenda.meeting.invalid")}</small>
+            <span className="agenda-tijdregel">
+              <button type="button" className="email-knop is-primair" disabled={!nieuweLink} onClick={voegVergaderingToe}>
+                {t("agenda.meeting.insert")}
+              </button>
+              <button type="button" className="email-knop" onClick={() => setVergadering(null)}>
+                {t("common:cancel")}
+              </button>
+            </span>
+          </div>
+        )}
         <label className="email-vinkje">
           <input type="checkbox" checked={heleDag} onChange={(e) => setHeleDag(e.target.checked)} />
           <span>{t("agenda.allDay")}</span>

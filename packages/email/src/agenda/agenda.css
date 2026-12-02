@@ -556,3 +556,21 @@
   font-size: 12px;
   color: var(--em-tekst-2);
 }
+
+.agenda-vergadering {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.agenda-vergadering .email-knop,
+.agenda-vergadervelden .email-knop {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.agenda-vergadervelden .email-hint {
+  grid-column: 1 / -1;
+  overflow-wrap: anywhere;
+}
