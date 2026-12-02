@@ -442,7 +442,7 @@ async function pdfExport(
     indeling: "dias",
   };
   let doc;
-  if (bron.soort === "docx") doc = await bron.maak();
+  if (bron.soort === "docx") doc = await bron.maak({ opmerkingen: !!keuze.opmerkingen });
   else if (bron.soort === "pptx") {
     const { standaardPresentatie } = await import("../afdrukken/indeling");
     doc = await bron.maak(standaardPresentatie(keuze.indeling));

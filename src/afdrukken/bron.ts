@@ -11,7 +11,8 @@ import type { Indeling } from "./rekenbladIndeling";
 export interface TekstBron {
   soort: "docx";
   titel: string;
-  maak: () => Promise<AfdrukDocument>;
+  /** `opmerkingen`: de opmerkingen als extra pagina's achteraan (PDF-export). */
+  maak: (opties?: { opmerkingen?: boolean }) => Promise<AfdrukDocument>;
 }
 
 export interface RekenbladBron {

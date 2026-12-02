@@ -146,9 +146,9 @@ export function koppelEditor(
     koppeling.afdrukbron = () => ({
       soort: "docx",
       titel,
-      maak: async () => {
+      maak: async (opties) => {
         const { tekstPaginas } = await import("../afdrukken/bronTekst");
-        return tekstPaginas(ref, titel);
+        return tekstPaginas(ref, titel, opties);
       },
     });
   }
