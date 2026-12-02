@@ -82,7 +82,9 @@ export function ZoekenVervangen({
   const [hoofdletters, setHoofdletters] = useState(false);
   const [ditBlad, setDitBlad] = useState(false);
   const [heleCel, setHeleCel] = useState(false);
-  const opties = { ditBlad, heleCel };
+  const [inFormules, setInFormules] = useState(false);
+  const [regex, setRegex] = useState(false);
+  const opties = { ditBlad, heleCel, inFormules, regex };
   const [status, setStatus] = useState("");
   const bezig = useRef(false);
   async function doe(actie: () => Promise<string>) {
@@ -147,6 +149,22 @@ export function ZoekenVervangen({
             onChange={(e) => setDitBlad(e.target.checked)}
           />
           {t("spreadsheet.dialogs.find.thisSheet")}
+        </label>
+        <label className="rekenblad-vinkje">
+          <input
+            type="checkbox"
+            checked={inFormules}
+            onChange={(e) => setInFormules(e.target.checked)}
+          />
+          {t("spreadsheet.dialogs.find.inFormulas")}
+        </label>
+        <label className="rekenblad-vinkje">
+          <input
+            type="checkbox"
+            checked={regex}
+            onChange={(e) => setRegex(e.target.checked)}
+          />
+          {t("spreadsheet.dialogs.find.regex")}
         </label>
         <div className="rekenblad-knoppen">
           <button type="button" disabled={!zoek} onClick={() => zoeken(true)}>

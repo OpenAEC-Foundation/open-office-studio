@@ -307,19 +307,42 @@ export function bladnaamFout(naam: string, namen: string[], huidige?: number) {
   return null;
 }
 
-/** Vervangt alle voorkomens; geeft null als er niets te vervangen valt. */
+/**
+ * Het zoekpatroon voor een cel. Zonder `regex` wordt de zoektekst letterlijk
+ * genomen; een ongeldige reguliere expressie geeft een SyntaxError.
+ */
+export function zoekPatroon(
+  zoek: string,
+  hoofdlettergevoelig: boolean,
+  opties: { regex?: boolean; heleCel?: boolean } = {},
+  vlaggen = "",
+) {
+  const bron = opties.regex
+    ? zoek
+    : zoek.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(
+    opties.heleCel ? `^(?:${bron})$` : bron,
+    vlaggen + (hoofdlettergevoelig ? "" : "i"),
+  );
+}
+
+/**
+ * Vervangt alle voorkomens; geeft null als er niets te vervangen valt. Met
+ * `regex` is de zoektekst een reguliere expressie en mag de vervanging naar
+ * groepen verwijzen ($1, $2, $&).
+ */
 export function vervangTekst(
   tekst: string,
   zoek: string,
   door: string,
   hoofdlettergevoelig: boolean,
+  regex = false,
 ) {
   if (!zoek) return null;
-  const patroon = new RegExp(
-    zoek.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
-    hoofdlettergevoelig ? "g" : "gi",
-  );
-  const nieuw = tekst.replace(patroon, () => door);
+  const patroon = zoekPatroon(zoek, hoofdlettergevoelig, { regex }, "g");
+  const nieuw = regex
+    ? tekst.replace(patroon, door)
+    : tekst.replace(patroon, () => door);
   return nieuw === tekst ? null : nieuw;
 }
 
@@ -341,6 +364,10 @@ export interface ZoekOpties {
   ditBlad?: boolean;
   /** Alleen cellen waarvan de hele inhoud gelijk is aan de zoektekst. */
   heleCel?: boolean;
+  /** Zoeken in de invoer van de cel (formuletekst) in plaats van de weergave. */
+  inFormules?: boolean;
+  /** De zoektekst is een reguliere expressie. */
+  regex?: boolean;
 }
 
 /** Beperkt zoekresultaten tot één blad en/of tot cellen met precies de zoektekst. */

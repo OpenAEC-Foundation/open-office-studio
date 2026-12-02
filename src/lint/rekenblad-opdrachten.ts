@@ -28,6 +28,7 @@ import {
   tijdTekst,
   verborgenIndices,
   vervangTekst,
+  zoekPatroon,
   filterTreffers,
   type ZoekOpties,
   type Bereik,
@@ -541,6 +542,75 @@ export async function gaNaar(api: XlsxEditorApi, tekst: string) {
   api.focus();
 }
 
+/** Meer cellen doorzoeken we niet cel voor cel. */
+export const ZOEK_CELGRENS = 200_000;
+
+const zoekMelding = (sleutel: string) =>
+  new Melding(i18next.t(`ribbon:spreadsheet.dialogs.find.${sleutel}`) as string);
+
+/**
+ * Doorzoekt het gebruikte bereik van elk blad cel voor cel: de invoer
+ * (formuletekst) bij `inFormules`, anders de weergegeven tekst. Nodig voor
+ * zoeken in formules en voor reguliere expressies.
+ */
+export function zoekInCellen(
+  api: XlsxEditorApi,
+  zoek: string,
+  hoofdletters: boolean,
+  opties: ZoekOpties,
+): XlsxTextMatch[] {
+  let patroon: RegExp;
+  try {
+    patroon = zoekPatroon(zoek, hoofdletters, opties);
+  } catch {
+    throw zoekMelding("invalidPattern");
+  }
+  const h = api.handle;
+  const info = h.sheetInfo();
+  const uit: XlsxTextMatch[] = [];
+  let cellen = 0;
+  for (let sheet = 0; sheet < info.sheetNames.length; sheet++) {
+    if (opties.ditBlad && sheet !== info.activeSheet) continue;
+    let b: Bereik | null | undefined;
+    try {
+      b = h.selectionData(sheet, 0, 0, "usedRange").usedRange;
+    } catch {
+      b = null;
+    }
+    if (!b) continue;
+    const { top, left } = b;
+    cellen += (b.bottom - top + 1) * (b.right - left + 1);
+    if (cellen > ZOEK_CELGRENS) throw zoekMelding("tooManyCells");
+    const sheetId = info.sheetIds[sheet];
+    let teksten: string[][];
+    if (opties.inFormules) {
+      teksten = h.rangeCells(sheet, bereikA1(b)).map((rij) => rij.map((c) => c.input));
+    } else {
+      const lezing = h.readCells({ ranges: [doel(sheetId, b)] });
+      teksten = lezing.ok
+        ? (lezing.ranges[0]?.cells ?? []).map((rij) => rij.map((c) => c.displayText))
+        : [];
+    }
+    teksten.forEach((rij, r) =>
+      rij.forEach((tekst, c) => {
+        if (!tekst || !patroon.test(opties.heleCel ? tekst.trim() : tekst)) return;
+        const row = top + r;
+        const col = left + c;
+        uit.push({
+          sheet,
+          sheetId,
+          sheetName: info.sheetNames[sheet],
+          row,
+          col,
+          a1: `${kolomLetters(col)}${row + 1}`,
+          text: tekst,
+        });
+      }),
+    );
+  }
+  return uit;
+}
+
 function treffers(
   api: XlsxEditorApi,
   zoek: string,
@@ -548,6 +618,8 @@ function treffers(
   opties?: ZoekOpties,
 ) {
   if (!zoek) return [];
+  if (opties?.inFormules || opties?.regex)
+    return zoekInCellen(api, zoek, hoofdletters, opties);
   return filterTreffers(
     api.handle.searchText(zoek, { caseSensitive: hoofdletters, limit: 10000 }),
     zoek,
@@ -607,10 +679,11 @@ function vervangStap(
   zoek: string,
   door: string,
   hoofdletters: boolean,
+  opties?: ZoekOpties,
 ): XlsxEditStep | null {
   const cel = api.handle.cell(treffer.sheet, treffer.row, treffer.col);
-  if (cel.isFormula) return null;
-  const nieuw = vervangTekst(cel.input, zoek, door, hoofdletters);
+  if (cel.isFormula && !opties?.inFormules) return null;
+  const nieuw = vervangTekst(cel.input, zoek, door, hoofdletters, opties?.regex);
   if (nieuw === null) return null;
   return {
     op: "setCellInputs",
@@ -636,7 +709,7 @@ export async function vervangHuidige(
   const treffer = treffers(api, zoek, hoofdletters, opties).find(
     (t) => t.sheet === hier.sheet && t.row === hier.row && t.col === hier.col,
   );
-  const stap = treffer && vervangStap(api, treffer, zoek, door, hoofdletters);
+  const stap = treffer && vervangStap(api, treffer, zoek, door, hoofdletters, opties);
   if (stap) await bewerk(api, [stap]);
   return {
     vervangen: Boolean(stap),
@@ -653,7 +726,7 @@ export async function allesVervangen(
 ) {
   const lijst = treffers(api, zoek, hoofdletters, opties);
   const stappen = lijst
-    .map((t) => vervangStap(api, t, zoek, door, hoofdletters))
+    .map((t) => vervangStap(api, t, zoek, door, hoofdletters, opties))
     .filter((stap): stap is XlsxEditStep => stap !== null);
   await bewerk(api, stappen);
   return {
