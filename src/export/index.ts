@@ -50,6 +50,7 @@ const MIME: Record<string, string> = {
   tsv: "text/tab-separated-values;charset=utf-8",
   txt: "text/plain;charset=utf-8",
   html: "text/html;charset=utf-8",
+  rtf: "application/rtf",
   png: "image/png",
   pdf: "application/pdf",
 };
@@ -352,6 +353,24 @@ export async function maakExport(
       bytes: tekst(htmlDocument(titel, html)),
       mime,
       toelichting,
+    };
+  }
+  if (ext === "rtf" && soort === "docx") {
+    // Dezelfde inhoud als de HTML-export, als tekstmodel naar RTF geschreven.
+    const { markdown, waarschuwing } = await documentMarkdown(bytes, true);
+    const { htmlNaarModel } = await import("../import/htmlbestand");
+    const { modelNaarRtf } = await import("./rtf");
+    const model = htmlNaarModel(markdownNaarHtml(markdown));
+    const rtf = modelNaarRtf({ ...model.document, titel });
+    const gemist = model.nietIngesloten + rtf.afbeeldingenOvergeslagen;
+    return {
+      bytes: rtf.bytes,
+      mime,
+      toelichting:
+        gemist || waarschuwing
+          ? i18next.t("import:sources.rtfParts.unsupportedImages") +
+            (gemist ? `: ${gemist}` : "")
+          : undefined,
     };
   }
   if (ext === "png" && soort === "xlsx")
