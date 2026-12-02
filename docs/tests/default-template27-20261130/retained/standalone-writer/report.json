@@ -1,0 +1,18 @@
+{
+  "variant": "writer",
+  "soort": "docx",
+  "source": "270914a3bfdc3ccaf8e47304e12ae2d0d6f9ac99",
+  "harnessSha256": "38712c99c5a1df2e4ea3a9e1049db76bdcf1c067a0a27d99082f6413db2ca0d3",
+  "checks": [
+    "only own module default control",
+    "keyboard file-choice and source copy stored",
+    "own New opens unsaved copy"
+  ],
+  "cleanup": {
+    "browser": true,
+    "server": true
+  },
+  "passed": false,
+  "browser": "151.0.7922.34",
+  "failure": "TimeoutError: locator.fill: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Save as', exact: true }).getByLabel(/File name/i)\u001b[22m\n"
+}

@@ -1,0 +1,27 @@
+# Disabled complete Windows C2 combination
+
+Application fe4796f778524115e3769fcb88059b0588684d52 / tree51d9867740b7cafc461dd9729d336f4c52001d9b /2026.48.2. No package or host allocation. Producer/job/artifact/hash fields,nonce,times remain null. Workflow remains outside .github and disabled.
+
+Core: #398 Writer and #399 Presentation real input/ordinary Backspace/word-delete/UndoRedo,exact saved OOXML,normal fullquit/newPID reopening; #397 invalid-only modal/native field/cancel with abort-only guard installed first and zero request attempts. No send/Enter/backend mock. Save observer joins the exact request and its terminal,records body length/hash/token hash and file/Windows attributes. One disk content read only after source-qualified dirty→clean/same-document/save-ready/no-dialog UI completion,bracketed by unchanged metadata; any observed readonly/error,unexpectedSaveAs or mutation remains FAIL. Missing network receipt stays UNKNOWN. C1 anomaly is preserved and not causally explained by this observation change.
+
+#27 implemented: six frozen A/B fixtures and exact body-paragraph,title-shape or B2/sheet target maps. Use actual Start gallery file chooser to store A,then replace only own external source with B. Actual New creates a distinct unsaved tab; its expected first SaveAs is the ONLY permitted SaveAs mode. Native common-dialog helper verifies owned executable/PID/dialog/filename/keyboard focus,types only a different nonexistent own output,then invokes Save. An observable native receipt must match exact filename/path/new token. If transport is unobserved,owned native dialog success plus source-qualified renamed clean UI and exact disk output form an explicit new working-file chain; its token remains UNKNOWN. Existing-file saves reject every SaveAs. Actual edit/UndoRedo/save/normalquit/newPID follows. After restart,New must serialize A again while external source stays B,then Clear default is verified. No IDB or document setter.
+
+#380 implemented: reuse exact converted XLSX7b3410fa (no SXC conversion). Verify C13 and actual object3 chord SVG fill/endpoints/closed chord; real I1=40+2 and H1 marker with grid-focused UndoRedo; all original drawing/control/media/comment part hashes retained. Strict save/normalquit/newPID verifies data and visible chord. Source XLSX unchanged. #401 excluded for its separate owner.
+
+One absolute10min interaction budget for ALL cases;60sec cleanup;25min job with2min upload reserve.14 planned owned process lifetimes,hard cap16,and distinct PID plus creation time after preceding normal exit. Native Save-dialog helper obeys same absolute deadline and clipped20sec parent command timeout; no background helper/input after command return. All runtime focus/OSdialog/serialization/platform behavior remains unproved until a separately allocated native attempt.
+
+37 portable contracts/oracles PASS,JavaScript syntax and PowerShell parser PASS; no app/host/download was started during preparation. See readiness.json and extension-plan.json; code requires independent review and actual C2 package binding before activation.
+
+Independent review rejected three earlier QA false positives: extra DOCX tab,PPTX title break and XLSX Z99 value. Oracle-repair.json records the narrow corrections and exact retained negative binaries. Target-control inventories and strict parser failures now apply; nonempty cells are compared across every declared worksheet. Before physical native path typing and Save,the same owned-field/foreground checks are repeated without corrective focus actions. Native behavior remains unexecuted.
+
+## Original attempt 46407163124
+
+FAIL is retained: first Writer preflight could not observe a matching save terminal through either passive CDP observer. The retained real DOCX contains Een mooi woord! and screenshot shows the same text, actual editor focus and clean title, so no product save failure is inferred. Required terminal, normal fullquit/newPID and all functional398/399/397/27/380 cases remain unaccepted/NOT RUN. Package/source/fullZIP/NSIS/payload==installed and4actualNotSigned gates passed;30 pure guards passed. Exact original proof ZIP/raw report plus Q/W/R and queue/hash evidence are retained under attempt-46407163124. Request closed; no automatic retry.
+
+## Pending source-qualified UI save observation
+
+The7c7d original failure remains unchanged. New QA observes actual dirty beforeCtrlS and same-tab clean/save-ready/no-dialog afterwards, qualified against exact C2 source; then one stat-bracketed XMLread plus required normalquit/newPID. Passive CDP trace stays supplemental UNKNOWN when absent; any observed readonly/error is still FAIL and no atomic-write/backend receipt is invented. Isolation no-ops request no save. Explicit New initial native SaveAs can establish an observed UI+disk workingfile transition while its unobserved token remains UNKNOWN. See ui-save-qualification.json.37pure guards pass; no new runtime allocation/dispatch.
+
+## Pending title-wait synchronization correction
+
+Original464110 remainsFAIL and is retained on8971dcdb. The condition wait now includes the already-required clean title within the same30s bound; no pause or criterion removal. Before/returnedterminalUI states are recorded before assertions and supplemental transport is retained even on failure.40pure checks pass. Case-isolation-plan.json is NOT enabled; unknown save/driver/lifecycle conditions still hardSTOP. No new allocation or run.

@@ -1,0 +1,48 @@
+native	Native work15min maximum and original jobstart plus22min cutoff	﻿2026-11-30T11:53:41.0326914Z ##[group]Run python3 scripts/qa-linux-candidate-482/budget.py work dbus-run-session -- xvfb-run -a timeout --signal=TERM --kill-after=20s 15m node scripts/qa-linux-candidate-482/native.mjs .local/linux-candidate-482-native
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:53:41.0328101Z ^[[36;1mpython3 scripts/qa-linux-candidate-482/budget.py work dbus-run-session -- xvfb-run -a timeout --signal=TERM --kill-after=20s 15m node scripts/qa-linux-candidate-482/native.mjs .local/linux-candidate-482-native^[[0m
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:53:41.0384704Z shell: /usr/bin/bash -e {0}
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:53:41.0384920Z env:
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:53:41.0386905Z   GH_TOKEN: ***
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:53:41.0387152Z   OOS_ALLOCATION_TOKEN: d2e5e780-af11-4634-ace7-a267bae540fc
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:53:41.0387538Z   OOS_REQUEST_SHA256: 31c86f32afa1a2d67a9f03906657e368af00b63f377da8b1969b68c2ea41a06e
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:53:41.0387866Z   PYTHONUTF8: 1
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:53:41.0388218Z   OOS_CANDIDATE_SOURCE: /home/runner/work/open-office-studio/open-office-studio/.local/application-source
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:53:41.0388764Z   OOS_DRIVER_INSTALL_ROOT: /home/runner/work/open-office-studio/open-office-studio/.local/qa-tauri-driver
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:53:41.0389178Z   OOS_JOB_START_EPOCH: 1796039525
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:53:41.0389386Z ##[endgroup]
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:53:41.0594856Z work: 1223.9s remaining on original job clock
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:53:42.0381163Z {"cases": 29}
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9676240Z file:///home/runner/work/open-office-studio/open-office-studio/scripts/qa-linux-candidate-482/isolation.mjs:11
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9676808Z  return new SavedXmlMismatch(evidence);
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9677041Z         ^
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9677138Z 
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9677300Z SavedXmlMismatch: Persisted saved XML differs: writer-punctuation
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9677889Z     at persistedMismatch (file:///home/runner/work/open-office-studio/open-office-studio/scripts/qa-linux-candidate-482/isolation.mjs:11:9)
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9678601Z     at save (file:///home/runner/work/open-office-studio/open-office-studio/scripts/qa-linux-candidate-482/native.mjs:155:26)
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9679270Z     at async file:///home/runner/work/open-office-studio/open-office-studio/scripts/qa-linux-candidate-482/native.mjs:240:32 {
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9679697Z   evidence: {
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9679879Z     name: 'writer-punctuation',
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9680085Z     expected: '',
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9680244Z     actual: {
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9680405Z       kind: 'writer',
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9680571Z       text: 'woord',
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9680754Z       paragraphs: [ 'woord' ],
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9680972Z       structuralZipXmlValidated: true,
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9681430Z       file: '/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/writer-punctuation.docx',
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9681862Z       bytes: 36625,
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9682138Z       sha256: '11da909f780c3e3ee79d0df9857937f8d02ad01940349c81d0f5d513e70c04f0',
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9682451Z       expected: '',
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9682628Z       passed: false
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9682798Z     },
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9682964Z     persistedChange: true,
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9683244Z     terminal: { intendedTab: true, dialog: false, clean: true, ready: true },
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9683792Z     savedPath: '/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/writer-punctuation.docx',
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9684760Z     actualXmlPath: '/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/writer-punctuation.docx.xml',
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9685723Z     beforeSha256: '7ca76d06408810c2792a12d7d1763cb2a2e183ac11ac12b168c0287841c04244',
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9686233Z     beforeMtimeNs: '1796039658637154864',
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9686566Z     afterMtimeNs: '1796039659577170753'
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9686770Z   }
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9686925Z }
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9687048Z 
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:30.9687146Z Node.js v22.23.5
+native	Native work15min maximum and original jobstart plus22min cutoff	2026-11-30T11:56:31.0039903Z ##[error]Process completed with exit code 1.

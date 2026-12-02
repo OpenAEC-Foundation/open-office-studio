@@ -1,0 +1,95 @@
+{
+  "issue": 398,
+  "status": "BOUNDED_WINDOWS_CHROMIUM_PASS_NATIVE_PLATFORMS_OPEN",
+  "sourceCommit": "142a15687e22342a43c7e3aa10c3a60b199606d6",
+  "base": "55f303a170221ff518917cf0129149d9de842b42",
+  "productVersion": "2026.48.2",
+  "files": [
+    {
+      "path": "scripts/tekstengine-compatibiliteit.ts",
+      "localSha256": "ff8f400c040c47bdbf6ebf2f6716c3976e8a0c3e018ab351c47942aca00f232d",
+      "gitSha256": "e20a86d5eb0a1fde6ad59002ad6a12f4504dd385e69e485c5d8460b58f28e8b0",
+      "byteEqual": false,
+      "equalAfterCRLFNormalization": true
+    },
+    {
+      "path": "scripts/tekst-woordwissen.ts",
+      "localSha256": "b0b2d1aad9b016d5ebbf946796ff4c5fe72d23c98e0abd8d972941b55c890635",
+      "gitSha256": "b0b2d1aad9b016d5ebbf946796ff4c5fe72d23c98e0abd8d972941b55c890635",
+      "byteEqual": true,
+      "equalAfterCRLFNormalization": true
+    },
+    {
+      "path": "src/tekst/bewerken/woordwissen.ts",
+      "localSha256": "2b6d1ca265b763bc36b23d2378abbe0da7e72b87de3a418893175f7e10dc8da1",
+      "gitSha256": "2b6d1ca265b763bc36b23d2378abbe0da7e72b87de3a418893175f7e10dc8da1",
+      "byteEqual": true,
+      "equalAfterCRLFNormalization": true
+    },
+    {
+      "path": "src/tekst/bewerken/woordwissen.test.ts",
+      "localSha256": "ee60ff44e0c64408f929fe0d0e8961ce54889ad36f502467d0bd6f3dbf335bed",
+      "gitSha256": "ee60ff44e0c64408f929fe0d0e8961ce54889ad36f502467d0bd6f3dbf335bed",
+      "byteEqual": true,
+      "equalAfterCRLFNormalization": true
+    }
+  ],
+  "engine": {
+    "file": "node_modules/@betteroffice/docx-react/dist/index.mjs",
+    "sha256": "d17b7a630163623e99d73b8c4b3678397ec0598e332237df1e4737767799e58d"
+  },
+  "tests": {
+    "unit": {
+      "passed": 18,
+      "failed": 0,
+      "includes": "actual transformed SDK queue and held replay callbacks"
+    },
+    "typeScript": "PASS noEmit",
+    "browser": {
+      "hostPlatform": "win32",
+      "browser": "151.0.7922.34",
+      "passed": 18,
+      "failed": 0,
+      "route": "supported Suite browser route via private Vite server",
+      "documentSetup": "synthetic DOCX bytes opened via file input; all mutations real pointer/keyboard",
+      "readback": "independent saved word/document.xml",
+      "focusSelection": "canvas click then keyboard Control+End; middle/selection cases only keyboard navigation",
+      "reopen": "fresh browser page; not native app full-quit"
+    }
+  },
+  "notProven": [
+    "Windows native WebView2",
+    "Linux native",
+    "macOS Option+Backspace",
+    "same-candidate cross-platform browser controls",
+    "standalone package identity",
+    "full native application exit/new PID",
+    "integration candidate build and combination acceptance"
+  ],
+  "presentation": {
+    "issue": 399,
+    "independentCause": true,
+    "noPatchByThisOwner": true
+  },
+  "driverFailures": [
+    {
+      "kind": "Playwright fixture upload",
+      "cause": "Uint8Array passed instead of required Buffer; corrected before product test"
+    },
+    {
+      "kind": "Save helper",
+      "cause": "subsequent CtrlS downloads directly after naming; corrected optional SaveAs handling. Original aborted reports retained in ignored .local."
+    }
+  ],
+  "cleanup": {
+    "browserClosed": true,
+    "localUserAppStarted": false,
+    "captureStarted": false,
+    "ciOrNativeHostStarted": false,
+    "privateViteServer": "Both private server sessions stopped via Ctrl+C, exec returned exit1",
+    "finalHarnessBrowsers": "try/finally browser.close completed",
+    "captureSession": "No Computer Use or recording session started; none to dispose"
+  },
+  "mainOrReleaseWrites": false,
+  "sourceBindingLimit": "Browser ran development source before commit. Three changed files are byte equal to canonical Git; existing compatibility file differs only in CRLF line endings. This is not a packaged/native build receipt."
+}

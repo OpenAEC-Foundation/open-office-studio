@@ -8,6 +8,7 @@ import type { ReactNode } from "react";
 import type { Soort } from "../editors";
 import { isDocumentmodule, type Studio } from "./model";
 import { StudioBeeldmerk } from "./StudioBeeldmerk";
+import { StandaardSjablonen } from "../sjablonen/StandaardSjablonen";
 
 /** Dezelfde werkruimte en editors, met uitsluitend de ingang van deze installatie. */
 export function StudioStart({
@@ -53,7 +54,7 @@ export function StudioStart({
               </button>
               <button disabled={bezig} onClick={() => nieuw(soort)}>
                 <Plus size={18} />
-                {t(`start.modules.${soort}.new`)}
+                {t(`defaultTemplates:new.${soort}`)}
               </button>
             </>
           ) : (
@@ -99,13 +100,14 @@ export function StudioStart({
                       <StudioBeeldmerk studio={studio} grootte={32} />
                     </span>
                     <div>
-                      <strong>{t(`start.modules.${soort}.new`)}</strong>
+                      <strong>{t(`defaultTemplates:new.${soort}`)}</strong>
                       <span>{t(`common:modules.${sleutel}`)}</span>
                     </div>
                   </div>
                 </button>
               </div>
             </section>
+            <StandaardSjablonen soorten={[soort]} bezig={bezig} />
             <section className="start-voorbeelden">
               <div className="start-sectiekop">
                 <h2>{t("start.examplesTitle")}</h2>

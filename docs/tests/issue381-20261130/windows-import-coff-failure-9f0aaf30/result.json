@@ -1,0 +1,65 @@
+{
+  "status": "FAIL_ORIGINAL_COFF_POLICY_NO_RETRY_OR_EXPANSION",
+  "sourceCommit": "28757638452aac00adea2ececea2fcd65f27832d",
+  "nonce": "381-import-win-20261130-9f0aaf30b8bc4383",
+  "physicalHost": "MSI",
+  "startEpoch": 1796038743,
+  "finishedAtEpoch": 1796038745,
+  "toolDeadlineEpoch": 1796038863,
+  "finalDeadlineEpoch": 1796039043,
+  "recipeExitCode": 2,
+  "libraryToolOutcome": "Returned0 and generated LIB/EXP; validator then failed",
+  "originalValidatorError": "ValueError: Unexpected implementation section",
+  "derivedLibrary": {
+    "bytes": 80646,
+    "sha256": "cb5e37d7e95b696a3fd65e2873071425d036b0c29a430fd47ceaefe9a1530f7c",
+    "acceptedForUse": false
+  },
+  "derivedExp": {
+    "bytes": 49336,
+    "sha256": "9692d395a4d828a6b9f403071e6e8dbf595dcc78e7e7ef0109124ab5820741cc"
+  },
+  "readOnlyObservations": {
+    "descriptorDebugSections": 3,
+    "eachDebugBytes": 65,
+    "eachDebugFlags": "0x42100040",
+    "eachDebugCodeFlag": false,
+    "eachDebugRawSha256": "af556089b2cfc586e1d2befcee0f8d215feaf9b549b4680dc54ffb013f62df91",
+    "shortImports": 190,
+    "codeImports": 183,
+    "dataImports": 7,
+    "nameType0OrdinalImports": 190,
+    "rawOrdinalFieldMatchesOriginalExportOrdinal": 0,
+    "fieldNote": "Diagnostic JSON calls raw Ordinal/Hint field hint. With NameType0 it is an ORDINAL, not a named-import hint.",
+    "scope": "Raw static observations only; no harmlessness/fullABI/consumerlink pass",
+    "importNamesWithLiteralSurroundingQuotes": 190,
+    "exactOriginalExportNameMatches": 0,
+    "rawOrdinalRange": [
+      1,
+      190
+    ],
+    "additionalBoundary": "All190 import names literally contain surrounding quote bytes and match0 original names exactly. No trimming/normalization or policy admission is allowed."
+  },
+  "originalDllAndToolsUnchanged": true,
+  "requestUnchanged": true,
+  "policyChanged": false,
+  "retry": false,
+  "consumerOrCompilerStarted": false,
+  "archive": {
+    "file": "retained-local-coff-failure.zip",
+    "bytes": 25928,
+    "sha256": "36ec99162ccbf3cad06ff2115fc5609bf18f74b7189cfe49b0a0008f9790968e",
+    "members": 18
+  },
+  "cleanup": {
+    "ownedLibraryWrapperAndControllerExited": true,
+    "guiOrCaptureStarted": false,
+    "sharedProcessesTouched": false
+  },
+  "remaining": [
+    "Root review of actual debug metadata and ordinal-import versus intended named-import recipe",
+    "No consumer/compiler/component/runtime use of unaccepted library",
+    "No automatic retry or classifier expansion",
+    "Mac remains unallocated; official runtime/platform acceptance open"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "status": "FIVE_KEY_GROUPING_NOT_PREQUALIFIED_NO_PRODUCT_BUG_CLAIM",
+  "candidate": "fe4796f778524115e3769fcb88059b0588684d52",
+  "sources": [
+    {
+      "path": "scripts/presentatieengine-compatibiliteit.ts",
+      "sha256": "35b48c1048c0f3b2fe63ccf90ecfcabbea343a61530dddc883200d2571747890"
+    },
+    {
+      "path": "src/presentatie/weergaveSnapshot.ts",
+      "sha256": "51eda4fcaf10d11bc6587b4187fb54b368670daea9742023c1a66b38338a2e30"
+    },
+    {
+      "path": "node_modules/@betteroffice/pptx-react/dist/chunk-MCMFIO5A.js",
+      "sha256": "e3c0950a4c3b1f03dcf8b67fa0cff523c24ce8722812251c97788e842fcbb85d"
+    },
+    {
+      "path": "node_modules/@betteroffice/pptx/dist/chunk-DDNX2Z7E.js",
+      "sha256": "bc579100b9fc5daa7e05ad348c29ef83026f80bc1caef0400088f400a4902b37"
+    }
+  ],
+  "facts": [
+    "Actual keyboard.type(nieuw) sends five individual printable key events.",
+    "The pinned synchronous SDK keyboard route calls l.insertText(storyId,index,t.key,style) separately for each printable key. beginTyping/endTyping are guarded by E, the separate worker branch; the compatibility comment explicitly leaves that branch intact.",
+    "The handle insertText wrapper invokes a.insertTextJson per call; undo invokes a.undoJson. No guaranteed five-key synchronous coalescing contract was established before this test.",
+    "The actual same-package native baseline is Een mooi nieuw -> one CtrlZ -> Een mooi nieu, saved with fully qualified clean UI and exact disk XML.",
+    "The independent prior word-delete operation and its Undo/Redo pass; this five-character typing grouping is not their acceptance criterion."
+  ],
+  "limits": [
+    "Internal WASM capture semantics and possible time-based grouping not independently proved. No universal per-character Undo contract asserted.",
+    "No product issue or product change, no old failure rewritten."
+  ],
+  "next": "Review only pending scopes: fresh PPTX single ASCII Q -> Undo -> Redo with exact snapshots, normal exit/new PID, plus #27/#380. Do not replay the completed Writer or word-delete history groups."
+}

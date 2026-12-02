@@ -1,0 +1,712 @@
+﻿2026-11-30T12:15:43.6218743Z Current runner version: '2.338.2'
+2026-11-30T12:15:43.6526154Z ##[group]Runner Image Provisioner
+2026-11-30T12:15:43.6527079Z Hosted Compute Agent
+2026-11-30T12:15:43.6527655Z Version: 20261111.635
+2026-11-30T12:15:43.6528216Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T12:15:43.6528893Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T12:15:43.6529501Z Worker ID: {e11376c8-d1b9-4446-835a-0a5aa826e8cf}
+2026-11-30T12:15:43.6530109Z Region: westus3
+2026-11-30T12:15:43.6530607Z Cloud: Azure
+2026-11-30T12:15:43.6531127Z ##[endgroup]
+2026-11-30T12:15:43.6532607Z ##[group]Operating System
+2026-11-30T12:15:43.6533189Z Microsoft Windows Server 2025
+2026-11-30T12:15:43.6533712Z 10.0.26100
+2026-11-30T12:15:43.6534198Z Datacenter
+2026-11-30T12:15:43.6534657Z ##[endgroup]
+2026-11-30T12:15:43.6535130Z ##[group]Runner Image
+2026-11-30T12:15:43.6535663Z Image: windows-2025-vs2026
+2026-11-30T12:15:43.6536191Z Version: 20261123.321.1
+2026-11-30T12:15:43.6537731Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261123.321/images/windows/Windows2025-VS2026-Readme.md
+2026-11-30T12:15:43.6539815Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261123.321
+2026-11-30T12:15:43.6540907Z ##[endgroup]
+2026-11-30T12:15:43.6542062Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T12:15:43.6544191Z Actions: read
+2026-11-30T12:15:43.6544734Z Contents: read
+2026-11-30T12:15:43.6545298Z Metadata: read
+2026-11-30T12:15:43.6545810Z ##[endgroup]
+2026-11-30T12:15:43.6548064Z Secret source: Actions
+2026-11-30T12:15:43.6548907Z Cache mode: write
+2026-11-30T12:15:43.6549606Z Prepare workflow directory
+2026-11-30T12:15:43.8157791Z Prepare all required actions
+2026-11-30T12:15:43.8273795Z Getting action download info
+2026-11-30T12:15:44.2063528Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-30T12:15:44.3998303Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-11-30T12:15:44.8915451Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-11-30T12:15:45.1286842Z Download action repository 'pnpm/action-setup@v4' (SHA:b906affcce14559ad1aafd4ab0e942779e9f58b1)
+2026-11-30T12:15:45.8472430Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-30T12:15:47.1648800Z Complete job name: native
+2026-11-30T12:15:47.9123242Z ##[group]Run "COMBINATION_JOB_START_MS=$([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())" >> $env:GITHUB_ENV
+2026-11-30T12:15:47.9124509Z [36;1m"COMBINATION_JOB_START_MS=$([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())" >> $env:GITHUB_ENV[0m
+2026-11-30T12:15:48.0020162Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-30T12:15:48.0021419Z env:
+2026-11-30T12:15:48.0024909Z   GH_TOKEN: ***
+2026-11-30T12:15:48.0025155Z ##[endgroup]
+2026-11-30T12:15:54.9554566Z ##[group]Run actions/checkout@v4
+2026-11-30T12:15:54.9555192Z with:
+2026-11-30T12:15:54.9555785Z   fetch-depth: 2
+2026-11-30T12:15:54.9556130Z   repository: OpenAEC-Foundation/open-office-studio
+2026-11-30T12:15:54.9559378Z   token: ***
+2026-11-30T12:15:54.9559572Z   ssh-strict: true
+2026-11-30T12:15:54.9559770Z   ssh-user: git
+2026-11-30T12:15:54.9559975Z   persist-credentials: true
+2026-11-30T12:15:54.9560194Z   clean: true
+2026-11-30T12:15:54.9560395Z   sparse-checkout-cone-mode: true
+2026-11-30T12:15:54.9560647Z   fetch-tags: false
+2026-11-30T12:15:54.9560838Z   show-progress: true
+2026-11-30T12:15:54.9561024Z   lfs: false
+2026-11-30T12:15:54.9561213Z   submodules: false
+2026-11-30T12:15:54.9561409Z   set-safe-directory: true
+2026-11-30T12:15:54.9561640Z   allow-unsafe-pr-checkout: false
+2026-11-30T12:15:54.9561865Z env:
+2026-11-30T12:15:54.9564515Z   GH_TOKEN: ***
+2026-11-30T12:15:54.9564731Z   COMBINATION_JOB_START_MS: 1796040948537
+2026-11-30T12:15:54.9565029Z ##[endgroup]
+2026-11-30T12:15:55.1042375Z Syncing repository: OpenAEC-Foundation/open-office-studio
+2026-11-30T12:15:55.1046721Z ##[group]Getting Git version info
+2026-11-30T12:15:55.1047150Z Working directory is 'D:\a\open-office-studio\open-office-studio'
+2026-11-30T12:15:55.2044018Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-11-30T12:15:55.6717697Z git version 2.56.1.windows.1
+2026-11-30T12:15:55.6777161Z ##[endgroup]
+2026-11-30T12:15:55.6800924Z Temporarily overriding HOME='D:\a\_temp\23cd98b1-a215-479b-955e-9bf0f4f134a0' before making global git config changes
+2026-11-30T12:15:55.6801701Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T12:15:55.6811957Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\open-office-studio\open-office-studio
+2026-11-30T12:15:55.7640664Z Deleting the contents of 'D:\a\open-office-studio\open-office-studio'
+2026-11-30T12:15:55.7647693Z ##[group]Initializing the repository
+2026-11-30T12:15:55.7656613Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\open-office-studio\open-office-studio
+2026-11-30T12:15:55.9406411Z Initialized empty Git repository in D:/a/open-office-studio/open-office-studio/.git/
+2026-11-30T12:15:55.9471942Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/OpenAEC-Foundation/open-office-studio
+2026-11-30T12:15:56.0829686Z ##[endgroup]
+2026-11-30T12:15:56.0830377Z ##[group]Disabling automatic garbage collection
+2026-11-30T12:15:56.0840370Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-11-30T12:15:56.1247734Z ##[endgroup]
+2026-11-30T12:15:56.1248276Z ##[group]Setting up auth
+2026-11-30T12:15:56.1262342Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T12:15:56.1703582Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-11-30T12:15:57.9344967Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T12:15:57.9785089Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-11-30T12:15:58.5764727Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T12:15:58.6180777Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-11-30T12:15:59.1893989Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-11-30T12:15:59.2300771Z ##[endgroup]
+2026-11-30T12:15:59.2303948Z ##[group]Fetching the repository
+2026-11-30T12:15:59.2314607Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=2 origin +1ff05f527d8a606e21b15c32d6fa560d8f07a7fb:refs/remotes/origin/codex/windows-c2-combination-20261130
+2026-11-30T12:16:06.1878604Z From https://github.com/OpenAEC-Foundation/open-office-studio
+2026-11-30T12:16:06.1880883Z  * [new ref]         1ff05f527d8a606e21b15c32d6fa560d8f07a7fb -> origin/codex/windows-c2-combination-20261130
+2026-11-30T12:16:06.1932648Z ##[endgroup]
+2026-11-30T12:16:06.1933287Z ##[group]Determining the checkout info
+2026-11-30T12:16:06.1936400Z ##[endgroup]
+2026-11-30T12:16:06.1952305Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-11-30T12:16:06.2628727Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-11-30T12:16:06.3035488Z ##[group]Checking out the ref
+2026-11-30T12:16:06.3045432Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B codex/windows-c2-combination-20261130 refs/remotes/origin/codex/windows-c2-combination-20261130
+2026-11-30T12:16:07.3821718Z Updating files:  37% (2365/6357)
+2026-11-30T12:16:07.4056319Z Updating files:  38% (2416/6357)
+2026-11-30T12:16:07.4387878Z Updating files:  39% (2480/6357)
+2026-11-30T12:16:07.4664615Z Updating files:  40% (2543/6357)
+2026-11-30T12:16:07.4989846Z Updating files:  41% (2607/6357)
+2026-11-30T12:16:07.5989919Z Updating files:  42% (2670/6357)
+2026-11-30T12:16:07.6603840Z Updating files:  43% (2734/6357)
+2026-11-30T12:16:07.6760718Z Updating files:  44% (2798/6357)
+2026-11-30T12:16:07.6911126Z Updating files:  45% (2861/6357)
+2026-11-30T12:16:07.7079414Z Updating files:  46% (2925/6357)
+2026-11-30T12:16:07.7314256Z Updating files:  47% (2988/6357)
+2026-11-30T12:16:07.7626383Z Updating files:  48% (3052/6357)
+2026-11-30T12:16:07.7828088Z Updating files:  49% (3115/6357)
+2026-11-30T12:16:07.8150850Z Updating files:  50% (3179/6357)
+2026-11-30T12:16:07.8391842Z Updating files:  51% (3243/6357)
+2026-11-30T12:16:07.8565603Z Updating files:  52% (3306/6357)
+2026-11-30T12:16:07.8735280Z Updating files:  53% (3370/6357)
+2026-11-30T12:16:07.8897320Z Updating files:  54% (3433/6357)
+2026-11-30T12:16:07.9078451Z Updating files:  55% (3497/6357)
+2026-11-30T12:16:07.9242488Z Updating files:  56% (3560/6357)
+2026-11-30T12:16:07.9428925Z Updating files:  57% (3624/6357)
+2026-11-30T12:16:07.9590634Z Updating files:  58% (3688/6357)
+2026-11-30T12:16:07.9751373Z Updating files:  59% (3751/6357)
+2026-11-30T12:16:08.0057434Z Updating files:  60% (3815/6357)
+2026-11-30T12:16:08.0205794Z Updating files:  61% (3878/6357)
+2026-11-30T12:16:08.0359324Z Updating files:  62% (3942/6357)
+2026-11-30T12:16:08.0501026Z Updating files:  63% (4005/6357)
+2026-11-30T12:16:08.0644170Z Updating files:  64% (4069/6357)
+2026-11-30T12:16:08.0781933Z Updating files:  65% (4133/6357)
+2026-11-30T12:16:08.0916921Z Updating files:  66% (4196/6357)
+2026-11-30T12:16:08.1048743Z Updating files:  67% (4260/6357)
+2026-11-30T12:16:08.1192392Z Updating files:  68% (4323/6357)
+2026-11-30T12:16:08.1328429Z Updating files:  69% (4387/6357)
+2026-11-30T12:16:08.1635638Z Updating files:  70% (4450/6357)
+2026-11-30T12:16:08.1969558Z Updating files:  71% (4514/6357)
+2026-11-30T12:16:08.2236089Z Updating files:  72% (4578/6357)
+2026-11-30T12:16:08.2382201Z Updating files:  73% (4641/6357)
+2026-11-30T12:16:08.2545137Z Updating files:  74% (4705/6357)
+2026-11-30T12:16:08.2752654Z Updating files:  75% (4768/6357)
+2026-11-30T12:16:08.2936001Z Updating files:  76% (4832/6357)
+2026-11-30T12:16:08.3130464Z Updating files:  77% (4895/6357)
+2026-11-30T12:16:08.3304727Z Updating files:  78% (4959/6357)
+2026-11-30T12:16:08.3486779Z Updating files:  79% (5023/6357)
+2026-11-30T12:16:08.3685979Z Updating files:  80% (5086/6357)
+2026-11-30T12:16:08.3743173Z Updating files:  81% (5150/6357)
+2026-11-30T12:16:08.3877137Z Updating files:  81% (5168/6357)
+2026-11-30T12:16:08.4063416Z Updating files:  82% (5213/6357)
+2026-11-30T12:16:08.4248774Z Updating files:  83% (5277/6357)
+2026-11-30T12:16:08.4428698Z Updating files:  84% (5340/6357)
+2026-11-30T12:16:08.4575219Z Updating files:  85% (5404/6357)
+2026-11-30T12:16:08.4738904Z Updating files:  86% (5468/6357)
+2026-11-30T12:16:08.4893710Z Updating files:  87% (5531/6357)
+2026-11-30T12:16:08.5044382Z Updating files:  88% (5595/6357)
+2026-11-30T12:16:08.5209129Z Updating files:  89% (5658/6357)
+2026-11-30T12:16:08.5357380Z Updating files:  90% (5722/6357)
+2026-11-30T12:16:08.5513383Z Updating files:  91% (5785/6357)
+2026-11-30T12:16:08.5664966Z Updating files:  92% (5849/6357)
+2026-11-30T12:16:08.5798073Z Updating files:  93% (5913/6357)
+2026-11-30T12:16:08.5940815Z Updating files:  94% (5976/6357)
+2026-11-30T12:16:08.6078172Z Updating files:  95% (6040/6357)
+2026-11-30T12:16:08.6236878Z Updating files:  96% (6103/6357)
+2026-11-30T12:16:08.6365686Z Updating files:  97% (6167/6357)
+2026-11-30T12:16:08.6515472Z Updating files:  98% (6230/6357)
+2026-11-30T12:16:08.8407197Z Updating files:  99% (6294/6357)
+2026-11-30T12:16:08.8408294Z Updating files: 100% (6357/6357)
+2026-11-30T12:16:08.8408861Z Updating files: 100% (6357/6357), done.
+2026-11-30T12:16:08.8659573Z Switched to a new branch 'codex/windows-c2-combination-20261130'
+2026-11-30T12:16:08.8680119Z branch 'codex/windows-c2-combination-20261130' set up to track 'origin/codex/windows-c2-combination-20261130'.
+2026-11-30T12:16:08.8979291Z ##[endgroup]
+2026-11-30T12:16:08.9593665Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-11-30T12:16:09.0079220Z 1ff05f527d8a606e21b15c32d6fa560d8f07a7fb
+2026-11-30T12:16:09.0595482Z ##[group]Run actions/setup-node@v4
+2026-11-30T12:16:09.0596020Z with:
+2026-11-30T12:16:09.0596286Z   node-version: 22
+2026-11-30T12:16:09.0596553Z   always-auth: false
+2026-11-30T12:16:09.0596814Z   check-latest: false
+2026-11-30T12:16:09.0600526Z   token: ***
+2026-11-30T12:16:09.0600846Z env:
+2026-11-30T12:16:09.0603911Z   GH_TOKEN: ***
+2026-11-30T12:16:09.0604161Z   COMBINATION_JOB_START_MS: 1796040948537
+2026-11-30T12:16:09.0604487Z ##[endgroup]
+2026-11-30T12:16:09.3629203Z Found in cache @ C:\hostedtoolcache\windows\node\22.23.5\x64
+2026-11-30T12:16:09.3639864Z (node:8752) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T12:16:09.3641868Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T12:16:09.3644521Z ##[group]Environment details
+2026-11-30T12:16:38.9057940Z node: v22.23.5
+2026-11-30T12:16:38.9058275Z npm: 10.9.9
+2026-11-30T12:16:38.9058591Z yarn: 1.22.22
+2026-11-30T12:16:38.9059711Z ##[endgroup]
+2026-11-30T12:16:38.9371781Z ##[group]Run actions/setup-python@v5
+2026-11-30T12:16:38.9372343Z with:
+2026-11-30T12:16:38.9372644Z   python-version: 3.12
+2026-11-30T12:16:38.9372929Z   check-latest: false
+2026-11-30T12:16:38.9375542Z   token: ***
+2026-11-30T12:16:38.9375768Z   update-environment: true
+2026-11-30T12:16:38.9376027Z   allow-prereleases: false
+2026-11-30T12:16:38.9376287Z   freethreaded: false
+2026-11-30T12:16:38.9376496Z env:
+2026-11-30T12:16:38.9379121Z   GH_TOKEN: ***
+2026-11-30T12:16:38.9379338Z   COMBINATION_JOB_START_MS: 1796040948537
+2026-11-30T12:16:38.9379611Z ##[endgroup]
+2026-11-30T12:16:39.1015533Z ##[group]Installed versions
+2026-11-30T12:16:39.1198786Z (node:4656) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T12:16:39.1199663Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T12:16:39.1200300Z Successfully set up CPython (3.12.10)
+2026-11-30T12:16:39.1200844Z ##[endgroup]
+2026-11-30T12:16:39.1499699Z ##[group]Run pnpm/action-setup@v4
+2026-11-30T12:16:39.1500042Z with:
+2026-11-30T12:16:39.1500241Z   version: 11.25.0
+2026-11-30T12:16:39.1500455Z   dest: ~/setup-pnpm
+2026-11-30T12:16:39.1500669Z   run_install: null
+2026-11-30T12:16:39.1500868Z   cache: false
+2026-11-30T12:16:39.1501081Z   cache_dependency_path: pnpm-lock.yaml
+2026-11-30T12:16:39.1501386Z   package_json_file: package.json
+2026-11-30T12:16:39.1501645Z   standalone: false
+2026-11-30T12:16:39.1501842Z env:
+2026-11-30T12:16:39.1504403Z   GH_TOKEN: ***
+2026-11-30T12:16:39.1504626Z   COMBINATION_JOB_START_MS: 1796040948537
+2026-11-30T12:16:39.1504978Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T12:16:39.1505447Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-11-30T12:16:39.1505908Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T12:16:39.1506346Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T12:16:39.1506760Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T12:16:39.1507078Z ##[endgroup]
+2026-11-30T12:16:39.3324033Z ##[group]Running self-installer...
+2026-11-30T12:16:39.8525913Z (node:8560) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-30T12:16:39.8528000Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T12:16:40.0192518Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-11-30T12:16:40.0287191Z Packages: +1
+2026-11-30T12:16:40.0287792Z +
+2026-11-30T12:16:41.1674724Z Progress: resolved 1, reused 0, downloaded 1, added 0
+2026-11-30T12:16:41.7218575Z Progress: resolved 1, reused 0, downloaded 1, added 1, done
+2026-11-30T12:16:41.8009334Z 
+2026-11-30T12:16:41.8009900Z dependencies:
+2026-11-30T12:16:41.8010340Z + pnpm 11.25.0 (12.23.0 is available)
+2026-11-30T12:16:41.8010527Z 
+2026-11-30T12:16:41.8161229Z Done in 2.2s
+2026-11-30T12:16:41.8402787Z ##[endgroup]
+2026-11-30T12:16:41.8403256Z Installation Completed!
+2026-11-30T12:16:41.8719254Z ##[group]Run pnpm install --frozen-lockfile --ignore-scripts
+2026-11-30T12:16:41.8719909Z [36;1mpnpm install --frozen-lockfile --ignore-scripts[0m
+2026-11-30T12:16:41.8796297Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-30T12:16:41.8796656Z env:
+2026-11-30T12:16:41.8799489Z   GH_TOKEN: ***
+2026-11-30T12:16:41.8799812Z   COMBINATION_JOB_START_MS: 1796040948537
+2026-11-30T12:16:41.8800313Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T12:16:41.8800769Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-11-30T12:16:41.8801215Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T12:16:41.8801621Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T12:16:41.8802018Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T12:16:41.8802427Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-11-30T12:16:41.8802815Z ##[endgroup]
+2026-11-30T12:16:46.5592220Z Scope: all 2 workspace projects
+2026-11-30T12:16:47.5451431Z ? Verifying lockfile against supply-chain policies (359 entries)...
+2026-11-30T12:16:47.5585918Z Lockfile is up to date, resolution step is skipped
+2026-11-30T12:16:48.1707747Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-11-30T12:16:48.2488781Z Packages: +298
+2026-11-30T12:16:48.2490842Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-11-30T12:16:49.4033806Z Progress: resolved 298, reused 0, downloaded 0, added 0
+2026-11-30T12:16:50.0552444Z Packages are hard linked from the content-addressable store to the virtual store.
+2026-11-30T12:16:50.0555285Z   Content-addressable store is at: D:\.pnpm-store\v11
+2026-11-30T12:16:50.0568569Z   Virtual store is at:             node_modules/.pnpm
+2026-11-30T12:16:50.4076629Z Progress: resolved 298, reused 0, downloaded 12, added 4
+2026-11-30T12:16:51.4186460Z Progress: resolved 298, reused 0, downloaded 34, added 5
+2026-11-30T12:16:52.4249145Z Progress: resolved 298, reused 0, downloaded 73, added 8
+2026-11-30T12:16:52.8230220Z ✓ Lockfile passes supply-chain policies (359 entries in 5.2s)
+2026-11-30T12:16:53.4271026Z Progress: resolved 298, reused 0, downloaded 298, added 70
+2026-11-30T12:16:54.1977839Z Progress: resolved 298, reused 0, downloaded 298, added 298, done
+2026-11-30T12:16:54.4502541Z 
+2026-11-30T12:16:54.4503161Z dependencies:
+2026-11-30T12:16:54.4503631Z + @betteroffice/docx 0.5.1
+2026-11-30T12:16:54.4504215Z + @betteroffice/docx-i18n 0.5.1
+2026-11-30T12:16:54.4504741Z + @betteroffice/docx-react 0.5.1
+2026-11-30T12:16:54.4505225Z + @betteroffice/fonts 0.4.0
+2026-11-30T12:16:54.4505694Z + @betteroffice/fonts-cjk 0.4.0
+2026-11-30T12:16:54.4506176Z + @betteroffice/pptx 0.5.1
+2026-11-30T12:16:54.4506689Z + @betteroffice/pptx-i18n 0.5.1
+2026-11-30T12:16:54.4507204Z + @betteroffice/pptx-react 0.5.1
+2026-11-30T12:16:54.4507659Z + @betteroffice/xlsx 0.5.1
+2026-11-30T12:16:54.4508409Z + @betteroffice/xlsx-i18n 0.5.1
+2026-11-30T12:16:54.4508931Z + @betteroffice/xlsx-react 0.5.1
+2026-11-30T12:16:54.4509407Z + @fontsource/inter 5.3.0
+2026-11-30T12:16:54.4511680Z + @fontsource/space-grotesk 5.3.0
+2026-11-30T12:16:54.4512164Z + @tauri-apps/api 2.12.4
+2026-11-30T12:16:54.4512703Z + @tauri-apps/plugin-clipboard-manager 2.3.2
+2026-11-30T12:16:54.4513252Z + @xmldom/xmldom 0.9.12
+2026-11-30T12:16:54.4513691Z + buffer 6.0.3
+2026-11-30T12:16:54.4514014Z + events 3.3.0
+2026-11-30T12:16:54.4514336Z + fflate 0.8.3
+2026-11-30T12:16:54.4514647Z + i18next 26.5.3
+2026-11-30T12:16:54.4515026Z + lucide-react 0.468.0
+2026-11-30T12:16:54.4515425Z + mathjax-full 3.2.2
+2026-11-30T12:16:54.4515881Z + mdast-util-from-markdown 2.1.0
+2026-11-30T12:16:54.4516328Z + mdast-util-gfm 3.1.0
+2026-11-30T12:16:54.4516698Z + mdb-reader 3.2.0
+2026-11-30T12:16:54.4517133Z + micromark-extension-gfm 3.0.0
+2026-11-30T12:16:54.4517583Z + process 0.11.10
+2026-11-30T12:16:54.4517922Z + react 19.3.1
+2026-11-30T12:16:54.4520941Z + react-dom 19.3.1
+2026-11-30T12:16:54.4521521Z + react-i18next 17.1.0
+2026-11-30T12:16:54.4521934Z + react-markdown 10.1.0
+2026-11-30T12:16:54.4522490Z + remark-gfm 4.0.1
+2026-11-30T12:16:54.4522940Z + sql.js 1.14.2
+2026-11-30T12:16:54.4523319Z + stream-browserify 3.0.0
+2026-11-30T12:16:54.4523609Z 
+2026-11-30T12:16:54.4523758Z devDependencies:
+2026-11-30T12:16:54.4524177Z + @tauri-apps/cli 2.12.3
+2026-11-30T12:16:54.4524606Z + @types/node 22.20.5
+2026-11-30T12:16:54.4525001Z + @types/react 19.3.0
+2026-11-30T12:16:54.4525405Z + @types/react-dom 19.3.0
+2026-11-30T12:16:54.4525812Z + @types/sql.js 1.4.11
+2026-11-30T12:16:54.4526194Z + playwright 1.62.1
+2026-11-30T12:16:54.4526568Z + prettier 3.6.2
+2026-11-30T12:16:54.4526954Z + typescript 5.9.3
+2026-11-30T12:16:54.4527300Z + vite 7.3.7
+2026-11-30T12:16:54.4527632Z + vitest 3.2.7
+2026-11-30T12:16:54.4527831Z 
+2026-11-30T12:16:54.5037430Z Done in 12.2s using pnpm v11.25.0
+2026-11-30T12:16:54.7255470Z ##[group]Run node --test scripts/windows-c2-combination-policy-20261130.test.mjs scripts/windows-c2-combination-budget-20261130.test.mjs scripts/windows-c2-save-observer-20261130.test.mjs scripts/windows-c2-extensions-20261130.test.mjs scripts/windows-c2-save-ui-20261130.test.mjs scripts/windows-c2-pending-scopes-20261130.test.mjs
+2026-11-30T12:16:54.7257935Z [36;1mnode --test scripts/windows-c2-combination-policy-20261130.test.mjs scripts/windows-c2-combination-budget-20261130.test.mjs scripts/windows-c2-save-observer-20261130.test.mjs scripts/windows-c2-extensions-20261130.test.mjs scripts/windows-c2-save-ui-20261130.test.mjs scripts/windows-c2-pending-scopes-20261130.test.mjs[0m
+2026-11-30T12:16:54.7336567Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-30T12:16:54.7336923Z env:
+2026-11-30T12:16:54.7339851Z   GH_TOKEN: ***
+2026-11-30T12:16:54.7340075Z   COMBINATION_JOB_START_MS: 1796040948537
+2026-11-30T12:16:54.7340495Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T12:16:54.7340951Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-11-30T12:16:54.7341391Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T12:16:54.7341815Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T12:16:54.7342212Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T12:16:54.7342601Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-11-30T12:16:54.7342916Z ##[endgroup]
+2026-11-30T12:16:55.3355937Z TAP version 13
+2026-11-30T12:16:55.4499207Z # Subtest: absolute deadline aborts an unresolved operation and its shared signal
+2026-11-30T12:16:55.4506135Z ok 1 - absolute deadline aborts an unresolved operation and its shared signal
+2026-11-30T12:16:55.4506852Z   ---
+2026-11-30T12:16:55.4507236Z   duration_ms: 45.9688
+2026-11-30T12:16:55.4507592Z   type: 'test'
+2026-11-30T12:16:55.4507909Z   ...
+2026-11-30T12:16:55.4511561Z # Subtest: remaining time caps long external waits
+2026-11-30T12:16:55.4512500Z ok 2 - remaining time caps long external waits
+2026-11-30T12:16:55.4514265Z   ---
+2026-11-30T12:16:55.4515912Z   duration_ms: 0.3511
+2026-11-30T12:16:55.4516713Z   type: 'test'
+2026-11-30T12:16:55.4517041Z   ...
+2026-11-30T12:16:55.4517799Z # Subtest: new-process guard rejects reused PID, stale lifetime and incomplete prior exit
+2026-11-30T12:16:55.4523199Z ok 3 - new-process guard rejects reused PID, stale lifetime and incomplete prior exit
+2026-11-30T12:16:55.4523939Z   ---
+2026-11-30T12:16:55.4524265Z   duration_ms: 1.6553
+2026-11-30T12:16:55.4524637Z   type: 'test'
+2026-11-30T12:16:55.4524957Z   ...
+2026-11-30T12:16:56.1217302Z # Subtest: disabled, wrong candidate/producer and forbidden scopes reject before downloads
+2026-11-30T12:16:56.1219100Z ok 4 - disabled, wrong candidate/producer and forbidden scopes reject before downloads
+2026-11-30T12:16:56.1266064Z   ---
+2026-11-30T12:16:56.1276330Z   duration_ms: 7.5102
+2026-11-30T12:16:56.1277721Z   type: 'test'
+2026-11-30T12:16:56.1278887Z   ...
+2026-11-30T12:16:56.1279873Z # Subtest: missing package identity, expired consent and parent-sized archive reject
+2026-11-30T12:16:56.1281432Z ok 5 - missing package identity, expired consent and parent-sized archive reject
+2026-11-30T12:16:56.1282305Z   ---
+2026-11-30T12:16:56.1282767Z   duration_ms: 393.3466
+2026-11-30T12:16:56.1283484Z   type: 'test'
+2026-11-30T12:16:56.1308830Z   ...
+2026-11-30T12:16:56.1310085Z # Subtest: actual source fixtures independently contain the same exact before text
+2026-11-30T12:16:56.1311234Z ok 6 - actual source fixtures independently contain the same exact before text
+2026-11-30T12:16:56.1312100Z   ---
+2026-11-30T12:16:56.1312533Z   duration_ms: 53.3852
+2026-11-30T12:16:56.1313025Z   type: 'test'
+2026-11-30T12:16:56.1313484Z   ...
+2026-11-30T12:16:56.1314315Z # Subtest: no feedback UI before guard ready; an unexpected POST is aborted and forces FAIL
+2026-11-30T12:16:56.1321950Z ok 7 - no feedback UI before guard ready; an unexpected POST is aborted and forces FAIL
+2026-11-30T12:16:56.1322870Z   ---
+2026-11-30T12:16:56.1323211Z   duration_ms: 0.8606
+2026-11-30T12:16:56.1323613Z   type: 'test'
+2026-11-30T12:16:56.1323952Z   ...
+2026-11-30T12:16:56.1324816Z # Subtest: own successful Windows job gates readiness while unrelated OS run may still be in progress
+2026-11-30T12:16:56.1326177Z ok 8 - own successful Windows job gates readiness while unrelated OS run may still be in progress
+2026-11-30T12:16:56.1326971Z   ---
+2026-11-30T12:16:56.1327297Z   duration_ms: 1.1387
+2026-11-30T12:16:56.1327676Z   type: 'test'
+2026-11-30T12:16:56.1327999Z   ...
+2026-11-30T12:16:56.1328652Z # Subtest: PPTX identified title concatenates every split run exactly
+2026-11-30T12:16:56.1329933Z ok 9 - PPTX identified title concatenates every split run exactly
+2026-11-30T12:16:56.1330542Z   ---
+2026-11-30T12:16:56.1330872Z   duration_ms: 46.9671
+2026-11-30T12:16:56.1331263Z   type: 'test'
+2026-11-30T12:16:56.1331593Z   ...
+2026-11-30T12:16:56.1332420Z # Subtest: PPTX extra spoof after an expected first run must fail exact saved-title expectation
+2026-11-30T12:16:56.1333692Z ok 10 - PPTX extra spoof after an expected first run must fail exact saved-title expectation
+2026-11-30T12:16:56.1334450Z   ---
+2026-11-30T12:16:56.1334739Z   duration_ms: 21.0125
+2026-11-30T12:16:56.1335101Z   type: 'test'
+2026-11-30T12:16:56.1335427Z   ...
+2026-11-30T12:16:56.1336246Z # Subtest: PPTX unrelated shape text does not contaminate title and changed controls/identity reject
+2026-11-30T12:16:56.1337313Z ok 11 - PPTX unrelated shape text does not contaminate title and changed controls/identity reject
+2026-11-30T12:16:56.1338045Z   ---
+2026-11-30T12:16:56.1338318Z   duration_ms: 59.211
+2026-11-30T12:16:56.1338637Z   type: 'test'
+2026-11-30T12:16:56.1338910Z   ...
+2026-11-30T12:16:56.1339741Z # Subtest: binary XLSX witness rejects different invalid UTF8 bytes even when replacement strings are equal
+2026-11-30T12:16:56.1341102Z ok 12 - binary XLSX witness rejects different invalid UTF8 bytes even when replacement strings are equal
+2026-11-30T12:16:56.1341807Z   ---
+2026-11-30T12:16:56.1342088Z   duration_ms: 1.0472
+2026-11-30T12:16:56.1342794Z   type: 'test'
+2026-11-30T12:16:56.1343090Z   ...
+2026-11-30T12:16:56.1343835Z # Subtest: every exact witness is accepted before decoding including ZIP CRLF and retained CRLF JSON
+2026-11-30T12:16:56.1345057Z ok 13 - every exact witness is accepted before decoding including ZIP CRLF and retained CRLF JSON
+2026-11-30T12:16:56.1345764Z   ---
+2026-11-30T12:16:56.1346040Z   duration_ms: 0.9702
+2026-11-30T12:16:56.1346364Z   type: 'test'
+2026-11-30T12:16:56.1346647Z   ...
+2026-11-30T12:16:56.1347311Z # Subtest: ZIP unequal invalid UTF8 and distinct bytes plus modified retained raw JSON are rejected
+2026-11-30T12:16:56.1348348Z ok 14 - ZIP unequal invalid UTF8 and distinct bytes plus modified retained raw JSON are rejected
+2026-11-30T12:16:56.1349052Z   ---
+2026-11-30T12:16:56.1349345Z   duration_ms: 1.027
+2026-11-30T12:16:56.1350047Z   type: 'test'
+2026-11-30T12:16:56.1350417Z   ...
+2026-11-30T12:16:56.1351164Z # Subtest: only explicitly known valid UTF8 code/plan/workflow can normalize CRLF on either side
+2026-11-30T12:16:56.1352311Z ok 15 - only explicitly known valid UTF8 code/plan/workflow can normalize CRLF on either side
+2026-11-30T12:16:56.1352994Z   ---
+2026-11-30T12:16:56.1353291Z   duration_ms: 1.1687
+2026-11-30T12:16:56.1353601Z   type: 'test'
+2026-11-30T12:16:56.1353873Z   ...
+2026-11-30T12:16:56.1354723Z # Subtest: known test.mjs text may normalize CRLF but unknown dotted scripts and retained test names remain strict
+2026-11-30T12:16:56.1356873Z ok 16 - known test.mjs text may normalize CRLF but unknown dotted scripts and retained test names remain strict
+2026-11-30T12:16:56.1358027Z   ---
+2026-11-30T12:16:56.1358375Z   duration_ms: 0.3435
+2026-11-30T12:16:56.1359103Z   type: 'test'
+2026-11-30T12:16:56.1359418Z   ...
+2026-11-30T12:16:56.1410827Z # Subtest: all six frozen A/B packages independently match exact body/title/cell/control target maps
+2026-11-30T12:16:56.1413468Z ok 17 - all six frozen A/B packages independently match exact body/title/cell/control target maps
+2026-11-30T12:16:56.1414494Z   ---
+2026-11-30T12:16:56.1418316Z   duration_ms: 161.3552
+2026-11-30T12:16:56.1418904Z   type: 'test'
+2026-11-30T12:16:56.1419399Z   ...
+2026-11-30T12:16:56.1446382Z # Subtest: B in place of snapshot A is rejected for every module
+2026-11-30T12:16:56.1447679Z ok 18 - B in place of snapshot A is rejected for every module
+2026-11-30T12:16:56.1449686Z   ---
+2026-11-30T12:16:56.1450287Z   duration_ms: 9.9753
+2026-11-30T12:16:56.1450828Z   type: 'test'
+2026-11-30T12:16:56.1451261Z   ...
+2026-11-30T12:16:56.1452094Z # Subtest: XLSX marker in wrong cell or formula with same cached value is rejected
+2026-11-30T12:16:56.1453187Z ok 19 - XLSX marker in wrong cell or formula with same cached value is rejected
+2026-11-30T12:16:56.1454867Z   ---
+2026-11-30T12:16:56.1456263Z   duration_ms: 34.7531
+2026-11-30T12:16:56.1456887Z   type: 'test'
+2026-11-30T12:16:56.1457245Z   ...
+2026-11-30T12:16:56.1459319Z # Subtest: DOCX extra paragraph with equal concatenated marker is rejected
+2026-11-30T12:16:56.1461114Z ok 20 - DOCX extra paragraph with equal concatenated marker is rejected
+2026-11-30T12:16:56.1461734Z   ---
+2026-11-30T12:16:56.1462063Z   duration_ms: 69.4844
+2026-11-30T12:16:56.1462419Z   type: 'test'
+2026-11-30T12:16:56.1462727Z   ...
+2026-11-30T12:16:56.1463224Z # Subtest: chord source identity and every preserved object part are independently pinned
+2026-11-30T12:16:56.1463867Z ok 21 - chord source identity and every preserved object part are independently pinned
+2026-11-30T12:16:56.1464266Z   ---
+2026-11-30T12:16:56.1464450Z   duration_ms: 7.5224
+2026-11-30T12:16:56.1464664Z   type: 'test'
+2026-11-30T12:16:56.1464843Z   ...
+2026-11-30T12:16:56.1465274Z # Subtest: only explicit new-unsaved initial SaveAs to a different absent target is allowed
+2026-11-30T12:16:56.1465958Z ok 22 - only explicit new-unsaved initial SaveAs to a different absent target is allowed
+2026-11-30T12:16:56.1466353Z   ---
+2026-11-30T12:16:56.1466829Z   duration_ms: 1.7456
+2026-11-30T12:16:56.1467055Z   type: 'test'
+2026-11-30T12:16:56.1467249Z   ...
+2026-11-30T12:16:56.1467992Z # Subtest: legitimate new-file transition needs a matching native receipt and then preserves its token chain
+2026-11-30T12:16:56.1468761Z ok 23 - legitimate new-file transition needs a matching native receipt and then preserves its token chain
+2026-11-30T12:16:56.1469216Z   ---
+2026-11-30T12:16:56.1469402Z   duration_ms: 10.9194
+2026-11-30T12:16:56.1469615Z   type: 'test'
+2026-11-30T12:16:56.1469806Z   ...
+2026-11-30T12:16:56.1470236Z # Subtest: SaveAs without explicit New, wrong output receipt and old token on new file reject
+2026-11-30T12:16:56.1470862Z ok 24 - SaveAs without explicit New, wrong output receipt and old token on new file reject
+2026-11-30T12:16:56.1471263Z   ---
+2026-11-30T12:16:56.1471443Z   duration_ms: 2.2147
+2026-11-30T12:16:56.1471644Z   type: 'test'
+2026-11-30T12:16:56.1471828Z   ...
+2026-11-30T12:16:56.1472303Z # Subtest: exact independent root DOCX-tab and PPTX-break counterexamples reject unchanged-text spoofing
+2026-11-30T12:16:56.1473019Z ok 25 - exact independent root DOCX-tab and PPTX-break counterexamples reject unchanged-text spoofing
+2026-11-30T12:16:56.1473449Z   ---
+2026-11-30T12:16:56.1473623Z   duration_ms: 8.5372
+2026-11-30T12:16:56.1473824Z   type: 'test'
+2026-11-30T12:16:56.1474018Z   ...
+2026-11-30T12:16:56.1474449Z # Subtest: edited chord has exactly source nonempty cells plus H1/I1; extra Z99 in any sheet rejects
+2026-11-30T12:16:56.1475118Z ok 26 - edited chord has exactly source nonempty cells plus H1/I1; extra Z99 in any sheet rejects
+2026-11-30T12:16:56.1475566Z   ---
+2026-11-30T12:16:56.1475858Z   duration_ms: 11.222
+2026-11-30T12:16:56.1476113Z   type: 'test'
+2026-11-30T12:16:56.1476313Z   ...
+2026-11-30T12:16:56.1476934Z # Subtest: recovered malformed DOCX/PPTX/XLSX XML is rejected instead of accepted by text oracle
+2026-11-30T12:16:56.1477627Z ok 27 - recovered malformed DOCX/PPTX/XLSX XML is rejected instead of accepted by text oracle
+2026-11-30T12:16:56.1478043Z   ---
+2026-11-30T12:16:56.1478236Z   duration_ms: 50.1823
+2026-11-30T12:16:56.1478451Z   type: 'test'
+2026-11-30T12:16:56.1478652Z   ...
+2026-11-30T12:16:56.1479013Z # Subtest: PPTX subtitle control shape also rejects an unreported inline break
+2026-11-30T12:16:56.1479560Z ok 28 - PPTX subtitle control shape also rejects an unreported inline break
+2026-11-30T12:16:56.1479914Z   ---
+2026-11-30T12:16:56.1480110Z   duration_ms: 17.1256
+2026-11-30T12:16:56.1480315Z   type: 'test'
+2026-11-30T12:16:56.1480522Z   ...
+2026-11-30T12:16:56.1686866Z # Subtest: exact C2 retained real PASS subsets reused without rewriting whole-run FAIL
+2026-11-30T12:16:56.1688918Z ok 29 - exact C2 retained real PASS subsets reused without rewriting whole-run FAIL
+2026-11-30T12:16:56.1690016Z   ---
+2026-11-30T12:16:56.1690869Z   duration_ms: 74.4543
+2026-11-30T12:16:56.1691227Z   type: 'test'
+2026-11-30T12:16:56.1691539Z   ...
+2026-11-30T12:16:56.1696238Z # Subtest: other source/package, missing mode or mismatched raw artifact reject
+2026-11-30T12:16:56.1698719Z ok 30 - other source/package, missing mode or mismatched raw artifact reject
+2026-11-30T12:16:56.1699633Z   ---
+2026-11-30T12:16:56.1700162Z   duration_ms: 12.5916
+2026-11-30T12:16:56.1700718Z   type: 'test'
+2026-11-30T12:16:56.1701212Z   ...
+2026-11-30T12:16:56.1705310Z # Subtest: missing successful subset, feedback attempt or non-normal prior completed PID rejects reuse
+2026-11-30T12:16:56.1706828Z ok 31 - missing successful subset, feedback attempt or non-normal prior completed PID rejects reuse
+2026-11-30T12:16:56.1708267Z   ---
+2026-11-30T12:16:56.1708779Z   duration_ms: 449.5156
+2026-11-30T12:16:56.1712423Z   type: 'test'
+2026-11-30T12:16:56.1712917Z   ...
+2026-11-30T12:16:56.1713893Z # Subtest: single fixed Q frozen PPTX target is exact and preserves drawing/control structure
+2026-11-30T12:16:56.1715166Z ok 32 - single fixed Q frozen PPTX target is exact and preserves drawing/control structure
+2026-11-30T12:16:56.1718568Z   ---
+2026-11-30T12:16:56.1718918Z   duration_ms: 30.4853
+2026-11-30T12:16:56.1719296Z   type: 'test'
+2026-11-30T12:16:56.1719609Z   ...
+2026-11-30T12:16:56.1874105Z # Subtest: only exact own request response joins; pending and foreign response never unlock disk
+2026-11-30T12:16:56.1877002Z ok 33 - only exact own request response joins; pending and foreign response never unlock disk
+2026-11-30T12:16:56.1877693Z   ---
+2026-11-30T12:16:56.1878023Z   duration_ms: 7.0721
+2026-11-30T12:16:56.1878385Z   type: 'test'
+2026-11-30T12:16:56.1878654Z   ...
+2026-11-30T12:16:56.1879278Z # Subtest: wrong extension, changed token or duplicate saves remain hard failures
+2026-11-30T12:16:56.1880853Z ok 34 - wrong extension, changed token or duplicate saves remain hard failures
+2026-11-30T12:16:56.1881497Z   ---
+2026-11-30T12:16:56.1881809Z   duration_ms: 4.4295
+2026-11-30T12:16:56.1882166Z   type: 'test'
+2026-11-30T12:16:56.1882410Z   ...
+2026-11-30T12:16:56.1883246Z # Subtest: transport and malformed terminal fail instead of unblocking success
+2026-11-30T12:16:56.1884324Z ok 35 - transport and malformed terminal fail instead of unblocking success
+2026-11-30T12:16:56.1884951Z   ---
+2026-11-30T12:16:56.1885267Z   duration_ms: 1.2142
+2026-11-30T12:16:56.1885623Z   type: 'test'
+2026-11-30T12:16:56.1885941Z   ...
+2026-11-30T12:16:56.1886645Z # Subtest: no matching terminal or readonly terminal performs zero disk content reads
+2026-11-30T12:16:56.1887817Z ok 36 - no matching terminal or readonly terminal performs zero disk content reads
+2026-11-30T12:16:56.1888908Z   ---
+2026-11-30T12:16:56.1889252Z   duration_ms: 0.6696
+2026-11-30T12:16:56.1889604Z   type: 'test'
+2026-11-30T12:16:56.1889874Z   ...
+2026-11-30T12:16:56.1899617Z # Subtest: successful terminal reads exactly once and records bounded metadata bracket
+2026-11-30T12:16:56.1900938Z ok 37 - successful terminal reads exactly once and records bounded metadata bracket
+2026-11-30T12:16:56.1903262Z   ---
+2026-11-30T12:16:56.1903626Z   duration_ms: 0.3117
+2026-11-30T12:16:56.1903966Z   type: 'test'
+2026-11-30T12:16:56.1904261Z   ...
+2026-11-30T12:16:56.1904864Z # Subtest: post-terminal file mutation is FAIL with no content-read retry
+2026-11-30T12:16:56.1905740Z ok 38 - post-terminal file mutation is FAIL with no content-read retry
+2026-11-30T12:16:56.1906722Z   ---
+2026-11-30T12:16:56.1907030Z   duration_ms: 0.3624
+2026-11-30T12:16:56.1908406Z   type: 'test'
+2026-11-30T12:16:56.1908782Z   ...
+2026-11-30T12:16:56.2524528Z # Subtest: real dirty-to-clean same-document ready/no-dialog transition qualifies without invented transport receipt
+2026-11-30T12:16:56.2526254Z ok 39 - real dirty-to-clean same-document ready/no-dialog transition qualifies without invented transport receipt
+2026-11-30T12:16:56.2527224Z   ---
+2026-11-30T12:16:56.2527571Z   duration_ms: 1.9309
+2026-11-30T12:16:56.2528706Z   type: 'test'
+2026-11-30T12:16:56.2529784Z   ...
+2026-11-30T12:16:56.2530620Z # Subtest: already clean, dirty remains, busy, dialog and error cannot qualify an actual save
+2026-11-30T12:16:56.2532004Z ok 40 - already clean, dirty remains, busy, dialog and error cannot qualify an actual save
+2026-11-30T12:16:56.2532741Z   ---
+2026-11-30T12:16:56.2533074Z   duration_ms: 2.4965
+2026-11-30T12:16:56.2533441Z   type: 'test'
+2026-11-30T12:16:56.2533746Z   ...
+2026-11-30T12:16:56.2534636Z # Subtest: different tab/name/module/page or stale chronology cannot clean the intended document
+2026-11-30T12:16:56.2536204Z ok 41 - different tab/name/module/page or stale chronology cannot clean the intended document
+2026-11-30T12:16:56.2537195Z   ---
+2026-11-30T12:16:56.2537709Z   duration_ms: 35.2347
+2026-11-30T12:16:56.2538246Z   type: 'test'
+2026-11-30T12:16:56.2538749Z   ...
+2026-11-30T12:16:56.2540658Z # Subtest: observed readonly/error is FAIL even if UI seems clean; missing receipt stays UNKNOWN
+2026-11-30T12:16:56.2542089Z ok 42 - observed readonly/error is FAIL even if UI seems clean; missing receipt stays UNKNOWN
+2026-11-30T12:16:56.2543645Z   ---
+2026-11-30T12:16:56.2544156Z   duration_ms: 0.726
+2026-11-30T12:16:56.2544683Z   type: 'test'
+2026-11-30T12:16:56.2554814Z   ...
+2026-11-30T12:16:56.2555873Z # Subtest: UI terminal permits exactly one stat-bracketed read; invalid UI permits no read
+2026-11-30T12:16:56.2557383Z ok 43 - UI terminal permits exactly one stat-bracketed read; invalid UI permits no read
+2026-11-30T12:16:56.2558372Z   ---
+2026-11-30T12:16:56.2558895Z   duration_ms: 0.9649
+2026-11-30T12:16:56.2559924Z   type: 'test'
+2026-11-30T12:16:56.2560263Z   ...
+2026-11-30T12:16:56.2561306Z # Subtest: post-terminal mutation fails without retry; unchanged checks explicitly request no write
+2026-11-30T12:16:56.2562659Z ok 44 - post-terminal mutation fails without retry; unchanged checks explicitly request no write
+2026-11-30T12:16:56.2563475Z   ---
+2026-11-30T12:16:56.2563805Z   duration_ms: 0.6534
+2026-11-30T12:16:56.2564192Z   type: 'test'
+2026-11-30T12:16:56.2564517Z   ...
+2026-11-30T12:16:56.2565556Z # Subtest: UI-qualified new working-file chain requires explicit New, owned native save, exact destination and disk hash
+2026-11-30T12:16:56.2566838Z ok 45 - UI-qualified new working-file chain requires explicit New, owned native save, exact destination and disk hash
+2026-11-30T12:16:56.2567459Z   ---
+2026-11-30T12:16:56.2567682Z   duration_ms: 2.078
+2026-11-30T12:16:56.2567925Z   type: 'test'
+2026-11-30T12:16:56.2568147Z   ...
+2026-11-30T12:16:56.2568767Z # Subtest: exact UI predicate waits for late clean title without removing the title criterion
+2026-11-30T12:16:56.2569954Z ok 46 - exact UI predicate waits for late clean title without removing the title criterion
+2026-11-30T12:16:56.2570707Z   ---
+2026-11-30T12:16:56.2571051Z   duration_ms: 1.3987
+2026-11-30T12:16:56.2571438Z   type: 'test'
+2026-11-30T12:16:56.2573103Z   ...
+2026-11-30T12:16:56.2573735Z # Subtest: permanent dirty title or busy never qualify; error and wrong tab return immediate failing states
+2026-11-30T12:16:56.2574669Z ok 47 - permanent dirty title or busy never qualify; error and wrong tab return immediate failing states
+2026-11-30T12:16:56.2575235Z   ---
+2026-11-30T12:16:56.2575450Z   duration_ms: 1.1623
+2026-11-30T12:16:56.2575704Z   type: 'test'
+2026-11-30T12:16:56.2575919Z   ...
+2026-11-30T12:16:56.2576462Z # Subtest: before and every returned terminal UI state remain recorded even when qualification rejects
+2026-11-30T12:16:56.2577366Z ok 48 - before and every returned terminal UI state remain recorded even when qualification rejects
+2026-11-30T12:16:56.2577907Z   ---
+2026-11-30T12:16:56.2578106Z   duration_ms: 0.7674
+2026-11-30T12:16:56.2606073Z   type: 'test'
+2026-11-30T12:16:56.2606529Z   ...
+2026-11-30T12:16:56.2686590Z 1..48
+2026-11-30T12:16:56.2686978Z # tests 48
+2026-11-30T12:16:56.2687319Z # suites 0
+2026-11-30T12:16:56.2687604Z # pass 48
+2026-11-30T12:16:56.2688084Z # fail 0
+2026-11-30T12:16:56.2688421Z # cancelled 0
+2026-11-30T12:16:56.2689179Z # skipped 0
+2026-11-30T12:16:56.2689690Z # todo 0
+2026-11-30T12:16:56.2690766Z # duration_ms 1134.7206
+2026-11-30T12:16:56.4241749Z ##[group]Run node scripts/windows-c2-combination-native-20261130.mjs .github/windows-c2-combination-20261130.json .local/windows-c2-combination
+2026-11-30T12:16:56.4242862Z [36;1mnode scripts/windows-c2-combination-native-20261130.mjs .github/windows-c2-combination-20261130.json .local/windows-c2-combination[0m
+2026-11-30T12:16:56.4323129Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-30T12:16:56.4323505Z env:
+2026-11-30T12:16:56.4326647Z   GH_TOKEN: ***
+2026-11-30T12:16:56.4326962Z   COMBINATION_JOB_START_MS: 1796040948537
+2026-11-30T12:16:56.4327471Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T12:16:56.4328155Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-11-30T12:16:56.4328610Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T12:16:56.4328994Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T12:16:56.4329735Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T12:16:56.4330127Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-11-30T12:16:56.4330761Z ##[endgroup]
+2026-11-30T12:18:03.4491827Z {"member": "nsis/Open Office Studio_2026.48.2_x64-setup.exe", "bytes": 385092187}
+2026-11-30T12:21:35.2834057Z Expected owned initial Save dialog not exposed
+2026-11-30T12:21:35.2835448Z At D:\a\open-office-studio\open-office-studio\scripts\windows-c2-new-save-dialog-20261130.ps1:46 char:84
+2026-11-30T12:21:35.2836236Z + ... slaan als)$'){throw 'Expected owned initial Save dialog not exposed'}
+2026-11-30T12:21:35.2836778Z +                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-11-30T12:21:35.2837404Z     + CategoryInfo          : OperationStopped: (Expected owned ...log not exposed:String) [], RuntimeException
+2026-11-30T12:21:35.2838105Z     + FullyQualifiedErrorId : Expected owned initial Save dialog not exposed
+2026-11-30T12:21:35.2838653Z  
+2026-11-30T12:21:41.9009893Z {"status":"failed","error":"Error: Command failed: powershell.exe -NoProfile -NonInteractive -File scripts/windows-c2-new-save-dialog-20261130.ps1 -Mode NEW_UNSAVED_INITIAL_SAVEAS -OwnedPid 6840 -ExpectedExe D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-c2-combination\\installed\\open-office-studio.exe -Target D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-c2-combination\\C2 New docx.docx -ExpectedName C2 New docx.docx -DeadlineMs 1796041754429 -ReportPath D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-c2-combination\\C2 New docx.docx.native-dialog.json\n    at genericNodeError (node:internal/errors:983:15)\n    at wrappedFn (node:internal/errors:537:14)\n    at checkExecSyncError (node:child_process:916:11)\n    at execFileSync (node:child_process:952:15)\n    at Object.completeInitialNativeSave (file:///D:/a/open-office-studio/open-office-studio/scripts/windows-c2-combination-native-20261130.mjs:240:235)\n    at initialSave (file:///D:/a/open-office-studio/open-office-studio/scripts/windows-c2-extensions-20261130.mjs:23:103)\n    at async testExtensions (file:///D:/a/open-office-studio/open-office-studio/scripts/windows-c2-extensions-20261130.mjs:41:3)\n    at async file:///D:/a/open-office-studio/open-office-studio/scripts/windows-c2-combination-case-20261130.mjs:50:3\n    at async testCombination (file:///D:/a/open-office-studio/open-office-studio/scripts/windows-c2-combination-case-20261130.mjs:42:13)\n    at async file:///D:/a/open-office-studio/open-office-studio/scripts/windows-c2-combination-native-20261130.mjs:240:16","cleanup":{"startedAt":1796041295333,"ownedAppsClosed":true,"policyRestored":true,"uninstallerExited":true,"finishedAt":1796041301895,"maxBudgetMs":60000,"localComputerUseOrRecordingStarted":false,"limit":"Uninstaller exit is recorded; no separate remaining-file inventory is claimed."}}
+2026-11-30T12:21:42.0389412Z ##[error]Process completed with exit code 1.
+2026-11-30T12:21:42.0629432Z ##[group]Run actions/upload-artifact@v4
+2026-11-30T12:21:42.0629838Z with:
+2026-11-30T12:21:42.0630182Z   name: windows-c2-combination-1ff05f527d8a606e21b15c32d6fa560d8f07a7fb
+2026-11-30T12:21:42.0631421Z   path: .local/windows-c2-combination/*.json
+.local/windows-c2-combination/*.png
+.local/windows-c2-combination/*.docx
+.local/windows-c2-combination/*.pptx
+.local/windows-c2-combination/*.xlsx
+.local/windows-c2-combination/*.log
+.github/windows-c2-combination-20261130.json
+
+2026-11-30T12:21:42.0632451Z   include-hidden-files: true
+2026-11-30T12:21:42.0632704Z   if-no-files-found: warn
+2026-11-30T12:21:42.0632941Z   compression-level: 6
+2026-11-30T12:21:42.0633172Z   overwrite: false
+2026-11-30T12:21:42.0633361Z env:
+2026-11-30T12:21:42.0636011Z   GH_TOKEN: ***
+2026-11-30T12:21:42.0636244Z   COMBINATION_JOB_START_MS: 1796040948537
+2026-11-30T12:21:42.0636596Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T12:21:42.0637124Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-11-30T12:21:42.0637772Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T12:21:42.0638184Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T12:21:42.0638578Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-30T12:21:42.0638977Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-11-30T12:21:42.0639290Z ##[endgroup]
+2026-11-30T12:21:42.2594786Z (node:9004) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T12:21:42.2596158Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T12:21:42.2754476Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-11-30T12:21:42.2757469Z The least common ancestor is D:\a\open-office-studio\open-office-studio. This will be the root directory of the artifact
+2026-11-30T12:21:42.2758385Z With the provided path, there will be 16 files uploaded
+2026-11-30T12:21:42.2763370Z Artifact name is valid!
+2026-11-30T12:21:42.2765205Z Root directory input is valid!
+2026-11-30T12:21:42.6279767Z Beginning upload of artifact content to blob storage
+2026-11-30T12:21:42.6897735Z (node:9004) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-30T12:21:43.1375752Z Uploaded bytes 343479
+2026-11-30T12:21:43.1992299Z Finished uploading artifact content to blob storage!
+2026-11-30T12:21:43.1993325Z SHA256 digest of uploaded artifact zip is ec0519de8f83f5ad13759f9a2f7bea10699076cd39ded51b821fb4187d87b410
+2026-11-30T12:21:43.1995854Z Finalizing artifact upload
+2026-11-30T12:21:43.6419346Z Artifact windows-c2-combination-1ff05f527d8a606e21b15c32d6fa560d8f07a7fb.zip successfully finalized. Artifact ID 15376598522
+2026-11-30T12:21:43.6422334Z Artifact windows-c2-combination-1ff05f527d8a606e21b15c32d6fa560d8f07a7fb has been successfully uploaded! Final size is 343479 bytes. Artifact ID is 15376598522
+2026-11-30T12:21:43.6433350Z Artifact download URL: https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/46416886667/artifacts/15376598522
+2026-11-30T12:21:43.6820200Z Post job cleanup.
+2026-11-30T12:21:43.8672216Z Pruning is unnecessary.
+2026-11-30T12:21:43.9010958Z Post job cleanup.
+2026-11-30T12:21:44.1064726Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-11-30T12:21:44.1488388Z git version 2.56.1.windows.1
+2026-11-30T12:21:44.1560165Z Temporarily overriding HOME='D:\a\_temp\e25d69ae-3d94-478c-bce6-335afef67d29' before making global git config changes
+2026-11-30T12:21:44.1561034Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T12:21:44.1570995Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\open-office-studio\open-office-studio
+2026-11-30T12:21:44.1977044Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T12:21:44.2409246Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-11-30T12:21:44.8141106Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T12:21:44.8589287Z http.https://github.com/.extraheader
+2026-11-30T12:21:44.8643596Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-11-30T12:21:44.9041363Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-11-30T12:21:45.4580668Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T12:21:45.4979001Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-11-30T12:21:46.1104956Z Cleaning up orphan processes
+2026-11-30T12:21:46.1890278Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, actions/upload-artifact@v4, pnpm/action-setup@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

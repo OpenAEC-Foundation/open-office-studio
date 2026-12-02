@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-30",
+  "result": "PASS for bounded source/engine review; native UI acceptance not claimed",
+  "source": {
+    "commit": "55f303a170221ff518917cf0129149d9de842b42",
+    "tree": "229acc7e2df25daa42396ffc53ed12774b18b4b9",
+    "filesSha256": {
+      "src/tekst/zoeken/zoeken.ts": "628bc00eebe933cdbeace146d04e6d5e51458c53de9b051d0c1903661d0bb474",
+      "src/tekst/zoeken/vervangen-engine.test.ts": "03064b543cf9fe0e53459ed9d6810d64e2b2a1a90fb2f90bdeddc234d383c29c"
+    },
+    "filesByteIdenticalToMerge": true
+  },
+  "reuse": {
+    "issue": 388,
+    "issueState": "CLOSED",
+    "pullRequest": 391,
+    "prState": "MERGED",
+    "productCommit": "83c99f94e46a00955d408e332d992f1ad233ac0d",
+    "mergeCommit": "daa22379369f50dd5cdcf128899e2b2b1a6a56a9",
+    "mergedAt": "2026-11-24T17:49:28Z",
+    "mergeIsAncestorOfSource": true
+  },
+  "rootCauseReview": "applyEdits replaceText rejects ranges containing inline atoms. The old simple-route guard excluded paragraph/page breaks but not the manual-break marker. Existing PR391 routes those matches through replaceRange in the session, retaining the existing single undo capture.",
+  "localValidation": {
+    "platform": "Windows host / Node Vitest / real Yrs session with repository production WASM preload; no native GUI",
+    "command": "pnpm exec vitest run src/tekst/zoeken/vervangen-engine.test.ts --reporter=json --outputFile=.local/388-tests.json",
+    "tests": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "rawReportSha256": "ca5dac2e12f1bbdd4ab4e8c6d699ae9aa17807837c964b17b88b118ed7195920",
+    "checks": [
+      {
+        "title": "Alles vervangen zet hard^lline om in hard^tline, in de tabelcel en erbuiten",
+        "status": "passed"
+      },
+      {
+        "title": "Vervangen van \u00e9\u00e9n treffer laat de andere en de opmaak eromheen ongemoeid",
+        "status": "passed"
+      },
+      {
+        "title": "alleen het regeleinde vervangen (^l door een spatie of ^p) werkt ook",
+        "status": "passed"
+      },
+      {
+        "title": "legt de vervanging bij Wijzigingen bijhouden vast als voorstel",
+        "status": "passed"
+      },
+      {
+        "title": "treffers zonder regeleinde blijven via applyEdits lopen",
+        "status": "passed"
+      }
+    ]
+  },
+  "evidenceDistinctions": {
+    "oldP5Windows": "Run45402982685/job138476128880/a1 independently reproduced the old P5 failure; that failed result remains unchanged and is not a fixed-package pass.",
+    "prBrowser": "PR391 describes Linux Chromium pointer/keyboard replacement, Undo/Redo and saved DOCX reopen. This is the author report, not a new browser run by this review.",
+    "prCI": "PR391 desktop jobs for Windows/Linux/macOS completed SUCCESS. Build/test jobs do not prove this feature through actual installed native UI.",
+    "newNative": "No new native run, installer validation, app build or release acceptance performed."
+  },
+  "acceptanceMapping": [
+    {
+      "criterion": "Exact hard^lline to hard^tline in cell and body, unrelated content",
+      "result": "PASS real engine regression"
+    },
+    {
+      "criterion": "Undo/Redo and correct DOCX tab structure/persistence",
+      "result": "PASS real engine regression; UI focus/shortcut route not independently rerun"
+    },
+    {
+      "criterion": "Single replacement, control bold formatting, plain-text route",
+      "result": "PASS real engine regression"
+    },
+    {
+      "criterion": "Manual break only to space/paragraph; suggestion mode",
+      "result": "PASS real engine regression"
+    },
+    {
+      "criterion": "Actual native save/full quit/newPID reopen on the fixed candidate across Windows/Linux/macOS",
+      "result": "OPEN in this review; requires integration allocation and exact candidate package binding"
+    },
+    {
+      "criterion": "Supported browser UI on that same exact candidate",
+      "result": "OPEN for independently reproduced same-pin result in this review; author PR report retained separately"
+    }
+  ],
+  "limits": [
+    "No new failure reproduced on current source, so no product patch, issue reopening or duplicate issue was made.",
+    "Inline images/other objects are routed by the same existing guard but are outside the manual-break-only regression scope.",
+    "No new before-fix counter-run; old independently reproduced native failure and PR author counter-test are retained separately.",
+    "Engine tests mock editor display synchronization and do not establish actual pane focus or operating-system dialog behavior."
+  ],
+  "scopeControl": {
+    "branch": "codex/review-388-20261130",
+    "productChanges": false,
+    "mainTagReleaseWrites": false,
+    "appBuild": false,
+    "parentDownload": false,
+    "nativeRuns": 0,
+    "bookmarks": "Parked unchanged at b4517f797aa207709f844282e2f578b272149d84",
+    "newIssue": false,
+    "processesOrWatchersLeftRunning": false
+  }
+}

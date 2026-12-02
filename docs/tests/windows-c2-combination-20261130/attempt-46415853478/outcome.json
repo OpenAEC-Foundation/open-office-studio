@@ -1,0 +1,33 @@
+{
+  "status": "FAIL_QA_BINARY_ZIP_WITNESS_BEFORE_PACKAGE_OR_APP",
+  "run": 46415853478,
+  "job": 141838232879,
+  "attempt": 1,
+  "executedCommit": "bc534c3d1b1d3959a43746b7c6d8814fbcee09cf",
+  "reviewedFreeze": "2c0d4469235f2a0eaad6180a7e91eebd2b947f12",
+  "candidate": "fe4796f778524115e3769fcb88059b0588684d52",
+  "originalFailureRetained": true,
+  "artifact": {
+    "id": 15376341604,
+    "bytes": 3774,
+    "sha256": "3b36b3b18d7099d26f490c31e63dff20376447fa14ac69d5444cb735a3ddaeee",
+    "members": 1
+  },
+  "request": {
+    "canonicalSha256": "e716e9aa597a0652df630ca6cc87a47c30816c05cd32c7ac89a1a40f401a8451",
+    "executedSha256": "806c2aad214947012428c66555a397014dfb50cc952250ccffcc98af33b4881b",
+    "difference": "OnlyCRLF"
+  },
+  "guards": 44,
+  "pendingNativeCases": "NOT_RUN",
+  "packageDownloaded": false,
+  "appStarted": false,
+  "cause": "Retained proof artifact.zip was added to frozen inputs but assertFrozenWitnessBytes treats unknown extensions as text. CRLF normalization of identical ZIP-decoded text changes compressed byte sequences; strict compare fails before report/outputdir setup.",
+  "limits": [
+    "No product defect or package failure established.",
+    "No app/GUI/CUA/capture/native SaveAs helper started; hosted setup only.",
+    "Previous original464128FAIL and retained successful subsets unchanged.",
+    "No retry or correction execution."
+  ],
+  "proposedDelta": "Explicit binary .zip witness; exact equal-byte positive containing CRLF and different-invalid-UTF8 negative. Await root review/allocation."
+}

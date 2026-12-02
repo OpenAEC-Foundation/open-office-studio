@@ -1,0 +1,136 @@
+{
+  "source": "fe4796f778524115e3769fcb88059b0588684d52",
+  "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+  "version": "2026.48.2",
+  "qaCommit": "a395e770dcd2bf9eaa99c76274377a08f2cc1348",
+  "requestSha256": "1727284165bf636db226d66d8ca1c5a092e5c249a7938f8cafd190edb81b4ec3",
+  "allocationStartEpochMs": 1796038548149,
+  "deadlineEpochMs": 1796039448149,
+  "spellingCache": {
+    "sourceDigest": "663989181ec0cd4b",
+    "wasmSha256": "df537c45d45e504f3bc448b0b110137f47955866af596dc925f25604ab6ff103",
+    "licenseFiles": {
+      "BRONNEN.txt": "71edf1953322dda57dd723d9aa4a17cfdd104892613c5673b5371f9c7200ce98",
+      "foldhash-0.2.0-LICENSE": "b1181a40b2a7b25cf66fd01481713bc1005df082c53ef73e851e55071b102744",
+      "hashbrown-0.17.1-LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "hashbrown-0.17.1-LICENSE-MIT": "ff8f68cb076caf8cefe7a6430d4ac086ce6af2ca8ce2c4e5a2004d4552ef52a2",
+      "spellbook-0.4.2-LICENSE": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+    },
+    "origin": "git:8d1abfc16bb9457cb5286b128f544170b60c7128:docs/tests/integration-hosted-20261130-7d34/retained/build-office.json; same retained C1 cache bytes; current C2 Rust inputs byte-equal C1; compiler/toolchain reproducibility not claimed"
+  },
+  "verifiedQaFiles": {
+    "qa/hosted-office-c2-20261130/producer.mjs": "e6f25f192d248dd7ca1cc33358060f59bc15599f174fe13dd901c1dfe9ab26b6",
+    "qa/hosted-office-c2-20261130/office-contract.mjs": "9c015629c0dbfd430ad82ae423bd96492af87eba7a82ca79dbf2d3d74aae3b6f",
+    "qa/hosted-office-c2-20261130/contracts.mjs": "f09afa26ea5c72c227f1b5817947799e615da594045bd7696e606d3b7067d2ea",
+    "qa/hosted-office-c2-20261130/office-base-contracts.mjs": "eda83be47a712d81bb6d26ff7b83ad7db04ce63b24547ff6a0d85587ea013f92",
+    "qa/hosted-office-c2-20261130/run-hosted.mjs": "83f10ca4a8a9eb8e798422314922d04dcbe83ce0071a02547854fbd76fce23c4",
+    "qa/hosted-office-c2-20261130/diagnostics.mjs": "133a5220abc15ae3e11f4f3dd55a278cc4b222d6fcc08c5cf53266e381d4f08e",
+    "qa/hosted-office-c2-20261130/supervisor.mjs": "5ed9c543fdd492f69868cff829fa44672bc70cf80bcccb3b4d53eee030bee37a"
+  },
+  "actualProducerSha256": "e6f25f192d248dd7ca1cc33358060f59bc15599f174fe13dd901c1dfe9ab26b6",
+  "packages": [
+    {
+      "key": "writer",
+      "status": 0,
+      "signal": null,
+      "error": null,
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1119-907-0_26.1119.907.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe",
+        "scripts/writer-proefbuild.mjs",
+        "build",
+        ".local/hosted-c2-writer-86f2c9800377",
+        "/office/"
+      ],
+      "stdoutSha256": "202873100b13abb20aa21de5cbff0e68011d417e4170f577ac75362a04dcb924",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt": ".local/hosted-c2-writer-86f2c9800377.build.json",
+      "receiptSha256": "03e7876dae030158aa3e3b614591441f39842e02863007433fa44f1310fa4382",
+      "variantEnvelope": ".local/hosted-c2-five-producer-86f2c9800377/writer.variant.json",
+      "variantEnvelopeSha256": "979a223d4a4a1756e7a8bb437e69678a661908b1540cda4b6ee4942b9f05d8bf",
+      "outputFiles": 792
+    },
+    {
+      "key": "spreadsheet",
+      "status": 0,
+      "signal": null,
+      "error": null,
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1119-907-0_26.1119.907.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe",
+        "scripts/writer-proefbuild.mjs",
+        "build",
+        ".local/hosted-c2-spreadsheet-86f2c9800377",
+        "/office/"
+      ],
+      "stdoutSha256": "87f57d2fd974e1bbe6a13d260574a2c1999c65be1e18d0ff42e0421a5e0a21e7",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt": ".local/hosted-c2-spreadsheet-86f2c9800377.build.json",
+      "receiptSha256": "42a36c9d0c1f9d97720306eb6afbb5f1bb08891f2b503ba500a8359683660ea5",
+      "variantEnvelope": ".local/hosted-c2-five-producer-86f2c9800377/spreadsheet.variant.json",
+      "variantEnvelopeSha256": "850313418c7096d89d9b392d24771e34b8a42c1b1b391ede2fcd85a3c3ae23a5",
+      "outputFiles": 792
+    },
+    {
+      "key": "presentation",
+      "status": 0,
+      "signal": null,
+      "error": null,
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1119-907-0_26.1119.907.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe",
+        "scripts/writer-proefbuild.mjs",
+        "build",
+        ".local/hosted-c2-presentation-86f2c9800377",
+        "/office/"
+      ],
+      "stdoutSha256": "fa712a9170b9c674ac4a1e6a93e10f0b209148587af84ac41f31d14bdc382630",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt": ".local/hosted-c2-presentation-86f2c9800377.build.json",
+      "receiptSha256": "ddb5c1c5ef70ebed3cd230244e69a8e8bcd302a2e6097d0fdfae73e883836298",
+      "variantEnvelope": ".local/hosted-c2-five-producer-86f2c9800377/presentation.variant.json",
+      "variantEnvelopeSha256": "99a7235cd3aec6ca701f8db117c03332d0b2f48bcc8ac3bea5be4f8c5b577097",
+      "outputFiles": 792
+    },
+    {
+      "key": "email",
+      "status": 0,
+      "signal": null,
+      "error": null,
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1119-907-0_26.1119.907.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe",
+        "scripts/writer-proefbuild.mjs",
+        "build",
+        ".local/hosted-c2-email-86f2c9800377",
+        "/office/"
+      ],
+      "stdoutSha256": "b7583824d340bce1e54116926ffa576a6690ab0f572969b54c8f503dd5876c28",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt": ".local/hosted-c2-email-86f2c9800377.build.json",
+      "receiptSha256": "a4a5d0839577ef08c51169e8b5da76bd96afcaf88cbf62d502896ce48385798d",
+      "variantEnvelope": ".local/hosted-c2-five-producer-86f2c9800377/email.variant.json",
+      "variantEnvelopeSha256": "fbd0afd35de64e2ebf9daba2956ee86e15321710d82b731173dba3078e7e8566",
+      "outputFiles": 792
+    },
+    {
+      "key": "notition",
+      "status": 0,
+      "signal": null,
+      "error": null,
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1119-907-0_26.1119.907.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe",
+        "scripts/writer-proefbuild.mjs",
+        "build",
+        ".local/hosted-c2-notition-86f2c9800377",
+        "/office/"
+      ],
+      "stdoutSha256": "993169bb27a5473f0165c54f5d91fd60c57e27d31cdbba371b52afa98ebe5e3c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt": ".local/hosted-c2-notition-86f2c9800377.build.json",
+      "receiptSha256": "fad3c0625b611ef7b48746e32369481ed1bf0219c2767de38ead6db0f5f0c480",
+      "variantEnvelope": ".local/hosted-c2-five-producer-86f2c9800377/notition.variant.json",
+      "variantEnvelopeSha256": "8fe3a9c2b848a6aec9ba6a6a73e12a782502135ef40c8f4ce8cbaaeacd4e6938",
+      "outputFiles": 792
+    }
+  ],
+  "passed": true,
+  "sourceUnchangedAtFinish": true,
+  "finishedUTC": "2026-11-30T11:40:29.267Z"
+}

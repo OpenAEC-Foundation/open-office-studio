@@ -1,0 +1,1691 @@
+{
+  "status": "passed",
+  "identity": {
+    "executeNative": true,
+    "focusedCase": "bookmarks401-20261130",
+    "applicationCommit": "fe4796f778524115e3769fcb88059b0588684d52",
+    "applicationTree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+    "bookmarkFixBlob": "8b1f64d2ae3c6f0ec6577b0c8f8c04ac2547af85",
+    "version": "2026.48.2",
+    "developmentBuild": true,
+    "requireSigned": false,
+    "expectedSignatureStatus": "NotSigned",
+    "runId": 46400351205,
+    "producerRunAttempt": 1,
+    "producerJobId": 141784912417,
+    "artifactId": 15372715128,
+    "archiveBytes": 385193355,
+    "archiveSha256": "ae16301434484629f756efacf0b1d954fa2a9a01a1b494878497375be1b1b2f3",
+    "packageMember": "nsis/Open Office Studio_2026.48.2_x64-setup.exe",
+    "packageBytes": 385092187,
+    "packageSha256": "1894f0376f46a18fa1087206772ebbcc5c7ff92c02d151002eba483d053bfb00",
+    "reportArtifactId": 15371724288,
+    "reportArchiveBytes": 525,
+    "reportArchiveSha256": "bd9e946e9716a632a4c1e3564ef89e2b90543592b5c842cfd62c6e582b8341c6",
+    "reportSha256": "3bdb7f9f8a76c081398d5c66ea7fc50ca22d21ac9aca6161389b82d136683659",
+    "authorization": {
+      "requestId": "windows-bookmarks401-20261130-c2-01",
+      "maxInteractionMs": 600000,
+      "cleanupBudgetMs": 60000,
+      "jobMaxMinutes": 25,
+      "automaticRetry": false,
+      "saveAsAutofill": false,
+      "nonce": "9b356b99dbf4e8e432ab04d5ac86eacd",
+      "authorizedAt": "2026-11-30T11:08:48.982Z",
+      "expiresAt": "2026-11-30T11:38:48.982Z",
+      "scope": "One allocated isolated Windows host, #401 only, three normal process lifetimes; no retry/build/main/publication"
+    },
+    "qaWitness": {
+      "approvedCodeCommit": "ed666a5b7a5e303c7a82276b3f5ec6bf909ec439",
+      "approvedCodeTree": "835c2a32dd48451a11c55a03d4c79463c6eeaa69",
+      "independentReviewReceiptSha256": "8ff329c7a8bfbb01d0ba01242fcb103cc86953d72528b0b2f59a77272b2fc185",
+      "sourceGitBlobSha256": {
+        "scripts/windows-bookmarks-401-native.mjs": "b34f2269b55194f8e258e5bd83bf5f3c0a5b5283db7db5cd6ea8f2f94237e54b",
+        "scripts/windows-bookmarks-401-case.mjs": "6a84bc1daabd0edc10f112b71549fb96998bed686755ffae271377ac6295b82a",
+        "scripts/windows-bookmarks-401-contract.mjs": "3aa466cdf8da29083da835f37993afa492c85ee726d5b2edbf38a5f4d3ca52e4",
+        "scripts/windows-bookmarks-oracle-20261130.mjs": "e45a0e9adccd3cf5f86899ff990a7797097a33f735452e8a8656d9152a2df305",
+        "scripts/windows-saveas-budget-20261130.mjs": "1f69d29211d1ff3b387342dc092f22ad987d41e69a1e76049d2a6f87a17ea827",
+        "scripts/windows-388-zip-member-20261130.py": "173ae0e6464068a06aa4348b931ab517e0cd134b7e35c7ec3fda2d9801625a64",
+        "scripts/runtime-webview2-388-20261130.ps1": "de106d6daaeb3c03420a4dca5f823dd943e500948bcd5a6151f3171f16157e46",
+        ".github/workflows/windows-bookmarks-401-native.yml": "0e5dd3a6253e3abd8e4363d530ebd45f5b5abdf603f613b5b6c9d678221b297a"
+      }
+    }
+  },
+  "harnessCommit": "226f024996f3e8704dce2f0e6d28d2b8162aea1e",
+  "harnessSha256": "ef6a670a95efecebbe5ac24f27e4690265d9c9e38dbf981790af899ca838df0c",
+  "checks": [
+    {
+      "name": "Exact source/tree/reviewed fix blob/selected successful Windows attempt/job/archive/report binding"
+    },
+    {
+      "name": "Full official Office ZIP and NSIS hashes; independently extracted x64 payload equals installed PE/version; explicit unsigned status"
+    }
+  ],
+  "errors": [],
+  "cleanup": {
+    "startedAt": 1796037112154,
+    "ownedAppsClosed": true,
+    "policyRestored": true,
+    "uninstallerExited": true,
+    "finishedAt": 1796037116574,
+    "maxBudgetMs": 60000,
+    "localComputerUseOrRecordingStarted": false,
+    "limit": "Uninstaller exit is recorded; no separate remaining-file inventory is claimed."
+  },
+  "signatureObservations": [
+    {
+      "label": "unsigned Desktop installer",
+      "timestampThumbprint": null,
+      "status": "NotSigned",
+      "signerThumbprint": null,
+      "signerSubject": null,
+      "timestampSubject": null
+    },
+    {
+      "label": "unsigned independent NSIS payload",
+      "status": "NotSigned",
+      "signerThumbprint": null,
+      "timestampThumbprint": null,
+      "signerSubject": null,
+      "timestampSubject": null
+    },
+    {
+      "label": "unsigned installed application",
+      "timestampThumbprint": null,
+      "signerThumbprint": null,
+      "signerSubject": null,
+      "status": "NotSigned",
+      "timestampSubject": null
+    },
+    {
+      "label": "unsigned installed uninstaller",
+      "signerThumbprint": null,
+      "timestampThumbprint": null,
+      "status": "NotSigned",
+      "signerSubject": null,
+      "timestampSubject": null
+    }
+  ],
+  "platform": "Isolated github-hosted Windows / installed unsigned Desktop NSIS / actual WebView2 pointer and keyboard",
+  "limits": [
+    "Unsigned DEV build only; not signed release acceptance",
+    "Only bookmark #401, not broad Writer or signed release acceptance"
+  ],
+  "bookmarkFixSourceBinding": {
+    "path": "src/tekst/zoeken/ganaar.ts",
+    "blob": "8b1f64d2ae3c6f0ec6577b0c8f8c04ac2547af85",
+    "applicationCommit": "fe4796f778524115e3769fcb88059b0588684d52"
+  },
+  "producerBinding": {
+    "run": {
+      "id": 46400351205,
+      "head_sha": "fe4796f778524115e3769fcb88059b0588684d52",
+      "path": ".github/workflows/desktop.yml",
+      "run_attempt": 1
+    },
+    "job": {
+      "id": 141784912417,
+      "run_id": 46400351205,
+      "workflow_name": "Kantooromgeving controleren en bouwen",
+      "head_branch": "codex/integratie-20261130-c2",
+      "run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/runs/46400351205",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVRiTGs8AAAAhAwoSIQ",
+      "head_sha": "fe4796f778524115e3769fcb88059b0588684d52",
+      "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/jobs/141784912417",
+      "html_url": "https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/46400351205/job/141784912417",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T10:28:38Z",
+      "started_at": "2026-11-30T10:28:40Z",
+      "completed_at": "2026-11-30T11:04:57Z",
+      "name": "desktop (windows-latest)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-30T10:28:41Z",
+          "completed_at": "2026-11-30T10:28:42Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-30T10:28:42Z",
+          "completed_at": "2026-11-30T10:28:54Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-30T10:28:54Z",
+          "completed_at": "2026-11-30T10:28:58Z"
+        },
+        {
+          "name": "Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-30T10:28:58Z",
+          "completed_at": "2026-11-30T10:29:01Z"
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@stable",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-30T10:29:01Z",
+          "completed_at": "2026-11-30T10:29:24Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-30T10:29:24Z",
+          "completed_at": "2026-11-30T10:29:24Z"
+        },
+        {
+          "name": "Linux-bouwafhankelijkheden",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-11-30T10:29:24Z",
+          "completed_at": "2026-11-30T10:29:24Z"
+        },
+        {
+          "name": "Conversieruntime installeren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-11-30T10:29:24Z",
+          "completed_at": "2026-11-30T10:29:24Z"
+        },
+        {
+          "name": "Run pnpm install --frozen-lockfile",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-30T10:29:24Z",
+          "completed_at": "2026-11-30T10:29:33Z"
+        },
+        {
+          "name": "Cache van de vastgepinde kantoorruntime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-11-30T10:29:33Z",
+          "completed_at": "2026-11-30T10:29:38Z"
+        },
+        {
+          "name": "Run node scripts/voorbereiden-kantoorruntime.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-11-30T10:29:38Z",
+          "completed_at": "2026-11-30T10:30:43Z"
+        },
+        {
+          "name": "Lettertypencache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-11-30T10:30:43Z",
+          "completed_at": "2026-11-30T10:30:44Z"
+        },
+        {
+          "name": "Run node scripts/haal-lettertypen.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-11-30T10:30:44Z",
+          "completed_at": "2026-11-30T10:30:45Z"
+        },
+        {
+          "name": "Woordenboekencache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-11-30T10:30:45Z",
+          "completed_at": "2026-11-30T10:30:45Z"
+        },
+        {
+          "name": "Run node scripts/haal-woordenboeken.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-30T10:30:45Z",
+          "completed_at": "2026-11-30T10:30:46Z"
+        },
+        {
+          "name": "Run cargo test --manifest-path src/spelling/rust/Cargo.toml --locked --lib",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-30T10:30:46Z",
+          "completed_at": "2026-11-30T10:30:52Z"
+        },
+        {
+          "name": "Run node scripts/bouw-spelling-wasm.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-30T10:30:52Z",
+          "completed_at": "2026-11-30T10:31:02Z"
+        },
+        {
+          "name": "Run pnpm versie:check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-11-30T10:31:02Z",
+          "completed_at": "2026-11-30T10:31:03Z"
+        },
+        {
+          "name": "Vastgelegde versleutelde proefbestanden ophalen",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-11-30T10:31:03Z",
+          "completed_at": "2026-11-30T10:31:03Z"
+        },
+        {
+          "name": "Run pnpm test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-11-30T10:31:03Z",
+          "completed_at": "2026-11-30T10:36:13Z"
+        },
+        {
+          "name": "Run python -m unittest discover -s tests -v",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-11-30T10:36:13Z",
+          "completed_at": "2026-11-30T10:36:16Z"
+        },
+        {
+          "name": "Run node scripts/test-kantoor-engines.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-11-30T10:36:16Z",
+          "completed_at": "2026-11-30T10:36:17Z"
+        },
+        {
+          "name": "Run pnpm test:opdrachten",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-11-30T10:36:17Z",
+          "completed_at": "2026-11-30T10:36:27Z"
+        },
+        {
+          "name": "Experimenteel IFCX-bewaarvoorstel controleren",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-11-30T10:36:27Z",
+          "completed_at": "2026-11-30T10:36:27Z"
+        },
+        {
+          "name": "Windows-loader voorbereiden",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-11-30T10:36:27Z",
+          "completed_at": "2026-11-30T10:36:47Z"
+        },
+        {
+          "name": "Run pnpm build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-11-30T10:36:47Z",
+          "completed_at": "2026-11-30T10:38:01Z"
+        },
+        {
+          "name": "Chromium voor offline Writer-opslag",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 27,
+          "started_at": "2026-11-30T10:38:01Z",
+          "completed_at": "2026-11-30T10:38:01Z"
+        },
+        {
+          "name": "Writer werkelijk offline bewerken, opslaan en heropenen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 28,
+          "started_at": "2026-11-30T10:38:01Z",
+          "completed_at": "2026-11-30T10:38:01Z"
+        },
+        {
+          "name": "Native document-link path regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-11-30T10:38:01Z",
+          "completed_at": "2026-11-30T10:41:21Z"
+        },
+        {
+          "name": "Vastgelegde MDB-, ACCDB- en Strict-proefbestanden ophalen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 30,
+          "started_at": "2026-11-30T10:41:21Z",
+          "completed_at": "2026-11-30T10:41:21Z"
+        },
+        {
+          "name": "Gebouwde databaseparser controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 31,
+          "started_at": "2026-11-30T10:41:21Z",
+          "completed_at": "2026-11-30T10:41:21Z"
+        },
+        {
+          "name": "Run cargo test --manifest-path src-tauri/Cargo.toml --locked",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-11-30T10:41:21Z",
+          "completed_at": "2026-11-30T10:41:26Z"
+        },
+        {
+          "name": "ODF, oudere formaten en PDF werkelijk converteren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 33,
+          "started_at": "2026-11-30T10:41:26Z",
+          "completed_at": "2026-11-30T10:41:26Z"
+        },
+        {
+          "name": "Geconverteerde inhoud onafhankelijk controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 34,
+          "started_at": "2026-11-30T10:41:26Z",
+          "completed_at": "2026-11-30T10:41:26Z"
+        },
+        {
+          "name": "Linux-pakket bouwen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 35,
+          "started_at": "2026-11-30T10:41:26Z",
+          "completed_at": "2026-11-30T10:41:26Z"
+        },
+        {
+          "name": "Windows-pakket bouwen",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 36,
+          "started_at": "2026-11-30T10:41:26Z",
+          "completed_at": "2026-11-30T11:03:34Z"
+        },
+        {
+          "name": "macOS-pakket bouwen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 37,
+          "started_at": "2026-11-30T11:03:34Z",
+          "completed_at": "2026-11-30T11:03:34Z"
+        },
+        {
+          "name": "Bestandskoppelingen in de gebouwde macOS-app controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 38,
+          "started_at": "2026-11-30T11:03:34Z",
+          "completed_at": "2026-11-30T11:03:34Z"
+        },
+        {
+          "name": "Bestanden native via macOS openen bij starten en in de draaiende app",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 39,
+          "started_at": "2026-11-30T11:03:34Z",
+          "completed_at": "2026-11-30T11:03:34Z"
+        },
+        {
+          "name": "Linux-installers werkelijk uitpakken en controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 40,
+          "started_at": "2026-11-30T11:03:34Z",
+          "completed_at": "2026-11-30T11:03:34Z"
+        },
+        {
+          "name": "Windows-installer werkelijk uitpakken en controleren",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 41,
+          "started_at": "2026-11-30T11:03:34Z",
+          "completed_at": "2026-11-30T11:04:35Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 42,
+          "started_at": "2026-11-30T11:04:35Z",
+          "completed_at": "2026-11-30T11:04:50Z"
+        },
+        {
+          "name": "Pakketrapport bewaren",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 43,
+          "started_at": "2026-11-30T11:04:50Z",
+          "completed_at": "2026-11-30T11:04:51Z"
+        },
+        {
+          "name": "Native Linux Writer edit, save and full application reopen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 44,
+          "started_at": "2026-11-30T11:04:51Z",
+          "completed_at": "2026-11-30T11:04:51Z"
+        },
+        {
+          "name": "Preserve actual native Linux roundtrip proof",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 45,
+          "started_at": "2026-11-30T11:04:51Z",
+          "completed_at": "2026-11-30T11:04:51Z"
+        },
+        {
+          "name": "Post Woordenboekencache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 84,
+          "started_at": "2026-11-30T11:04:51Z",
+          "completed_at": "2026-11-30T11:04:52Z"
+        },
+        {
+          "name": "Post Lettertypencache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 85,
+          "started_at": "2026-11-30T11:04:52Z",
+          "completed_at": "2026-11-30T11:04:52Z"
+        },
+        {
+          "name": "Post Cache van de vastgepinde kantoorruntime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 86,
+          "started_at": "2026-11-30T11:04:52Z",
+          "completed_at": "2026-11-30T11:04:52Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 87,
+          "started_at": "2026-11-30T11:04:52Z",
+          "completed_at": "2026-11-30T11:04:52Z"
+        },
+        {
+          "name": "Post Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 88,
+          "started_at": "2026-11-30T11:04:52Z",
+          "completed_at": "2026-11-30T11:04:53Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 89,
+          "started_at": "2026-11-30T11:04:53Z",
+          "completed_at": "2026-11-30T11:04:53Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 90,
+          "started_at": "2026-11-30T11:04:53Z",
+          "completed_at": "2026-11-30T11:04:55Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 91,
+          "started_at": "2026-11-30T11:04:55Z",
+          "completed_at": "2026-11-30T11:04:55Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/check-runs/141784912417",
+      "labels": [
+        "windows-latest"
+      ],
+      "runner_id": 1000164922,
+      "runner_name": "GitHub Actions 1000164922",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    "packageArtifact": {
+      "id": 15372715128,
+      "node_id": "MDg6QXJ0aWZhY3QxNTM3MjcxNTEyOA==",
+      "name": "open-office-studio-Windows",
+      "size_in_bytes": 385193355,
+      "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15372715128",
+      "archive_download_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15372715128/zip",
+      "expired": false,
+      "digest": "sha256:ae16301434484629f756efacf0b1d954fa2a9a01a1b494878497375be1b1b2f3",
+      "created_at": "2026-11-30T11:04:50Z",
+      "updated_at": "2026-11-30T11:04:50Z",
+      "expires_at": "2027-02-28T10:28:38Z",
+      "workflow_run": {
+        "id": 46400351205,
+        "repository_id": 1427673882,
+        "head_repository_id": 1427673882,
+        "head_branch": "codex/integratie-20261130-c2",
+        "head_sha": "fe4796f778524115e3769fcb88059b0588684d52"
+      }
+    },
+    "reportArtifact": {
+      "id": 15371724288,
+      "node_id": "MDg6QXJ0aWZhY3QxNTM3MTcyNDI4OA==",
+      "name": "pakketcontrole-Windows",
+      "size_in_bytes": 525,
+      "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15371724288",
+      "archive_download_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15371724288/zip",
+      "expired": false,
+      "digest": "sha256:bd9e946e9716a632a4c1e3564ef89e2b90543592b5c842cfd62c6e582b8341c6",
+      "created_at": "2026-11-30T11:04:51Z",
+      "updated_at": "2026-11-30T11:04:51Z",
+      "expires_at": "2027-02-28T10:28:38Z",
+      "workflow_run": {
+        "id": 46400351205,
+        "repository_id": 1427673882,
+        "head_repository_id": 1427673882,
+        "head_branch": "codex/integratie-20261130-c2",
+        "head_sha": "fe4796f778524115e3769fcb88059b0588684d52"
+      }
+    },
+    "receipt": {
+      "platform": "windows",
+      "programma": "open-office-studio",
+      "versie": "2026.48.2",
+      "pakketten": [
+        {
+          "naam": "Open Office Studio_2026.48.2_x64-setup.exe",
+          "bytes": 385092187,
+          "sha256": "1894f0376f46a18fa1087206772ebbcc5c7ff92c02d151002eba483d053bfb00",
+          "controles": [
+            "NSIS-archief leesbaar",
+            "programma en WebView2-loader x64",
+            "WebView2-bootstrapper aanwezig",
+            "installer- en programma-iconen bytegelijk aan goedgekeurde bron"
+          ]
+        }
+      ],
+      "installatie_en_native_bediening": "niet_gecontroleerd"
+    }
+  },
+  "payloadExecutableSha256": "ee0d6d1ec44d90566697e6fa33659d7f38f79490e9beaebf36b69100e0c52585",
+  "installedExecutableSha256": "ee0d6d1ec44d90566697e6fa33659d7f38f79490e9beaebf36b69100e0c52585",
+  "fileVersion": "2026.48.2",
+  "bookmark401": {
+    "status": "passed",
+    "sourceFixtureSha256": "b738970e9a07f801dfac273640a01e6d01840f8a69f65dfdf5a64baec226272d",
+    "profileBinding": {
+      "APPDATA": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-bookmarks-401-native\\profile\\Roaming",
+      "LOCALAPPDATA": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-bookmarks-401-native\\profile\\Local",
+      "webview": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-bookmarks-401-native\\webview-profile"
+    },
+    "steps": [
+      {
+        "name": "Correct native focus, Ctrl+G, direct Ctrl+S, normal full exit and new-PID reopening confirmed; preflight prefix removed through keyboard",
+        "passed": true
+      },
+      {
+        "name": "Live offset5→6, independent saved bookmark range, full normal quit/newPID reopen and real numbered navigation/type/Undo/resave exact",
+        "passed": true
+      }
+    ],
+    "routes": [
+      {
+        "target": "BodyTarget",
+        "route": "single",
+        "passed": true,
+        "actualOffset": 5,
+        "expectedOffset": 5,
+        "savedSha256": "0a1f2dfc9033f68184aa10bdb5bcff24a6ad17517faaabebbe4c7710749115a2",
+        "undoRedoExact": true
+      },
+      {
+        "target": "BodyTarget",
+        "route": "double",
+        "passed": true,
+        "actualOffset": 5,
+        "expectedOffset": 5,
+        "savedSha256": "c142bcd43b37e566c7dc192967da66b27ce57080a2895512e3d3f468097f0238",
+        "undoRedoExact": true
+      },
+      {
+        "target": "BodyTarget",
+        "route": "number",
+        "passed": true,
+        "actualOffset": 5,
+        "expectedOffset": 5,
+        "savedSha256": "2bf910fb638cf166194c1e3af56fc619d8a5fca8626729efb9240777be8ac124",
+        "undoRedoExact": true
+      },
+      {
+        "target": "CellTarget",
+        "route": "double",
+        "passed": true,
+        "actualOffset": 5,
+        "expectedOffset": 5,
+        "undoRedoExact": true
+      }
+    ],
+    "sourcePlan": {
+      "bodyRoutes": [
+        "single+Escape",
+        "double",
+        "number"
+      ],
+      "cellRoute": "double",
+      "normalProcessLifetimes": 3,
+      "markers": [
+        "P",
+        "X",
+        "Z",
+        "R"
+      ],
+      "maxInteractionMs": 600000
+    },
+    "interactionDeadline": 1796037669775,
+    "firstPid": 1856,
+    "closedPreflightSha256": "f6e5d2dadf8941414e6ba6cb60f944e15bdea0efae0351b4aae15cffb04ce4f6",
+    "secondPid": 4728,
+    "beforeFinalReopen": {
+      "sha256": "13a20705c629f84ca10cfaec71df0ac950d8fe8ad71208c646d7fd2c45ef0a9e",
+      "body": "BZODY target tail",
+      "cells": [
+        "CELL target tail",
+        "bold",
+        "control",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "bodyMark": {
+        "name": "BodyTarget",
+        "id": "1",
+        "story": "body",
+        "paragraph": 0,
+        "start": 6,
+        "end": 12
+      },
+      "cellMark": {
+        "name": "CellTarget",
+        "id": "2",
+        "story": "cell:0",
+        "paragraph": 0,
+        "start": 5,
+        "end": 11
+      },
+      "bookmarks": [
+        {
+          "name": "BodyTarget",
+          "id": "1",
+          "story": "body",
+          "paragraph": 0,
+          "start": 6,
+          "end": 12
+        },
+        {
+          "name": "CellTarget",
+          "id": "2",
+          "story": "cell:0",
+          "paragraph": 0,
+          "start": 5,
+          "end": 11
+        },
+        {
+          "name": "_TocHidden1",
+          "id": "101",
+          "story": "body",
+          "paragraph": 0,
+          "start": 0,
+          "end": 0
+        },
+        {
+          "name": "_TocHidden2",
+          "id": "102",
+          "story": "cell:0",
+          "paragraph": 0,
+          "start": 0,
+          "end": 0
+        },
+        {
+          "name": "_GoBack",
+          "id": "199",
+          "story": "body",
+          "paragraph": 0,
+          "start": 0,
+          "end": 0
+        }
+      ],
+      "controls": []
+    },
+    "thirdPid": 9132,
+    "afterReopenInsertion": {
+      "sha256": "295788ebcdd0353242fb2067a8dda8e70264fc28097fb5f907d922e43800f947",
+      "body": "BZODY Rtarget tail",
+      "cells": [
+        "CELL target tail",
+        "bold",
+        "control",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "bodyMark": {
+        "name": "BodyTarget",
+        "id": "1",
+        "story": "body",
+        "paragraph": 0,
+        "start": 6,
+        "end": 13
+      },
+      "cellMark": {
+        "name": "CellTarget",
+        "id": "2",
+        "story": "cell:0",
+        "paragraph": 0,
+        "start": 5,
+        "end": 11
+      },
+      "bookmarks": [
+        {
+          "name": "BodyTarget",
+          "id": "1",
+          "story": "body",
+          "paragraph": 0,
+          "start": 6,
+          "end": 13
+        },
+        {
+          "name": "CellTarget",
+          "id": "2",
+          "story": "cell:0",
+          "paragraph": 0,
+          "start": 5,
+          "end": 11
+        },
+        {
+          "name": "_TocHidden1",
+          "id": "101",
+          "story": "body",
+          "paragraph": 0,
+          "start": 0,
+          "end": 0
+        },
+        {
+          "name": "_TocHidden2",
+          "id": "102",
+          "story": "cell:0",
+          "paragraph": 0,
+          "start": 0,
+          "end": 0
+        },
+        {
+          "name": "_GoBack",
+          "id": "199",
+          "story": "body",
+          "paragraph": 0,
+          "start": 0,
+          "end": 0
+        }
+      ],
+      "controls": []
+    },
+    "final": {
+      "sha256": "de5958423e40a8e86689781f86255d245906e6709bd2def7919b80c2969aa07a",
+      "body": "BZODY target tail",
+      "cells": [
+        "CELL target tail",
+        "bold",
+        "control",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "bodyMark": {
+        "name": "BodyTarget",
+        "id": "1",
+        "story": "body",
+        "paragraph": 0,
+        "start": 6,
+        "end": 12
+      },
+      "cellMark": {
+        "name": "CellTarget",
+        "id": "2",
+        "story": "cell:0",
+        "paragraph": 0,
+        "start": 5,
+        "end": 11
+      },
+      "bookmarks": [
+        {
+          "name": "BodyTarget",
+          "id": "1",
+          "story": "body",
+          "paragraph": 0,
+          "start": 6,
+          "end": 12
+        },
+        {
+          "name": "CellTarget",
+          "id": "2",
+          "story": "cell:0",
+          "paragraph": 0,
+          "start": 5,
+          "end": 11
+        },
+        {
+          "name": "_TocHidden1",
+          "id": "101",
+          "story": "body",
+          "paragraph": 0,
+          "start": 0,
+          "end": 0
+        },
+        {
+          "name": "_TocHidden2",
+          "id": "102",
+          "story": "cell:0",
+          "paragraph": 0,
+          "start": 0,
+          "end": 0
+        },
+        {
+          "name": "_GoBack",
+          "id": "199",
+          "story": "body",
+          "paragraph": 0,
+          "start": 0,
+          "end": 0
+        }
+      ],
+      "controls": []
+    }
+  },
+  "processes": [
+    {
+      "pid": 1856,
+      "executable": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-bookmarks-401-native\\installed\\open-office-studio.exe",
+      "stdout": "",
+      "stderr": "",
+      "requestedDocument": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-bookmarks-401-native\\Bookmark401 native.docx",
+      "arm": "owner-observed",
+      "ipcReceipts": [
+        {
+          "kind": "request",
+          "command": "claim_systeembestand",
+          "at": 1796037077627,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "request",
+          "command": "lees_werkbestand",
+          "at": 1796037077632,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "claim_systeembestand",
+          "at": 1796037077689,
+          "httpStatus": 200,
+          "status": "nieuw",
+          "tokenSha256": "6c74102474e80f3ccbbfa93c8e6b065f2a5893a27a4de2e7781b0e1479c04b89",
+          "name": "Bookmark401 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "conversie_status",
+          "at": 1796037083285,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "conversie_status",
+          "at": 1796037086291,
+          "httpStatus": 200,
+          "status": null,
+          "tokenSha256": null,
+          "name": null
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796037087411,
+          "format": "docx",
+          "tokenSha256": "6c74102474e80f3ccbbfa93c8e6b065f2a5893a27a4de2e7781b0e1479c04b89"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796037087438,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Bookmark401 native.docx"
+        }
+      ],
+      "ipcObservationLimit": "Passive network observation begins only after CDP attach; absent events do not establish absent IPC. conversie_status supplies a post-attach visibility control.",
+      "appIdentifier": "org.openaec.office-studio",
+      "runtimeStatus": {
+        "bron": "meegeleverd",
+        "gekozen": null,
+        "gevonden": true,
+        "pad": "\\\\?\\D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-bookmarks-401-native\\installed\\kantoorruntime\\program\\soffice.com",
+        "profiel": "veilig",
+        "versie": "LibreOffice 26.8.2.2 9dea406ab7695df6325b11b0e19fdca8db4b7276"
+      },
+      "startReadyAt": 1796037083286,
+      "ownerStartedAt": 1796037083286,
+      "processIdentity": {
+        "ProcessId": 1856,
+        "ParentProcessId": 4448,
+        "ExecutablePath": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-bookmarks-401-native\\installed\\open-office-studio.exe",
+        "CommandLine": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-bookmarks-401-native\\installed\\open-office-studio.exe \"D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-bookmarks-401-native\\Bookmark401 native.docx\"",
+        "CreationTimeUtc": "2026-11-30T11:11:09.7795140Z"
+      },
+      "cdpProcessChain": [
+        {
+          "parent": 1856,
+          "pid": 7916,
+          "exe": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\157.0.4341.60\\msedgewebview2.exe"
+        },
+        {
+          "parent": 4448,
+          "pid": 1856,
+          "exe": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-bookmarks-401-native\\installed\\open-office-studio.exe"
+        },
+        {
+          "parent": 2532,
+          "pid": 4448,
+          "exe": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node.exe"
+        },
+        {
+          "parent": 9100,
+          "pid": 2532,
+          "exe": "C:\\Program Files\\PowerShell\\7\\pwsh.EXE"
+        },
+        {
+          "parent": 8668,
+          "pid": 9100,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Worker.exe"
+        },
+        {
+          "parent": 8964,
+          "pid": 8668,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Listener.exe"
+        },
+        {
+          "parent": 2588,
+          "pid": 8964,
+          "exe": "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
+        },
+        {
+          "parent": 936,
+          "pid": 2588,
+          "exe": "C:\\Windows\\system32\\svchost.exe"
+        },
+        {
+          "parent": 816,
+          "pid": 936,
+          "exe": null
+        },
+        {
+          "parent": 704,
+          "pid": 816,
+          "exe": null
+        }
+      ],
+      "nativeStartedAt": 1796037069779,
+      "ownerEndedAt": 1796037086285,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796037087727
+      }
+    },
+    {
+      "pid": 4728,
+      "executable": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-bookmarks-401-native\\installed\\open-office-studio.exe",
+      "stdout": "",
+      "stderr": "",
+      "requestedDocument": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-bookmarks-401-native\\Bookmark401 native.docx",
+      "arm": "owner-observed",
+      "ipcReceipts": [
+        {
+          "kind": "request",
+          "command": "claim_systeembestand",
+          "at": 1796037091439,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "request",
+          "command": "lees_werkbestand",
+          "at": 1796037091445,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "claim_systeembestand",
+          "at": 1796037091498,
+          "httpStatus": 200,
+          "status": "nieuw",
+          "tokenSha256": "24b291443519e91f9f46bd440b47816bee19859be22bb19bf10b6803039074e7",
+          "name": "Bookmark401 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "conversie_status",
+          "at": 1796037095153,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "conversie_status",
+          "at": 1796037096425,
+          "httpStatus": 200,
+          "status": null,
+          "tokenSha256": null,
+          "name": null
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796037097452,
+          "format": "docx",
+          "tokenSha256": "24b291443519e91f9f46bd440b47816bee19859be22bb19bf10b6803039074e7"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796037097458,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Bookmark401 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796037098020,
+          "format": "docx",
+          "tokenSha256": "24b291443519e91f9f46bd440b47816bee19859be22bb19bf10b6803039074e7"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796037098031,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Bookmark401 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796037098264,
+          "format": "docx",
+          "tokenSha256": "24b291443519e91f9f46bd440b47816bee19859be22bb19bf10b6803039074e7"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796037098267,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Bookmark401 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796037098508,
+          "format": "docx",
+          "tokenSha256": "24b291443519e91f9f46bd440b47816bee19859be22bb19bf10b6803039074e7"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796037098514,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Bookmark401 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796037098838,
+          "format": "docx",
+          "tokenSha256": "24b291443519e91f9f46bd440b47816bee19859be22bb19bf10b6803039074e7"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796037098862,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Bookmark401 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796037099406,
+          "format": "docx",
+          "tokenSha256": "24b291443519e91f9f46bd440b47816bee19859be22bb19bf10b6803039074e7"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796037099417,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Bookmark401 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796037099641,
+          "format": "docx",
+          "tokenSha256": "24b291443519e91f9f46bd440b47816bee19859be22bb19bf10b6803039074e7"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796037099646,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Bookmark401 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796037099881,
+          "format": "docx",
+          "tokenSha256": "24b291443519e91f9f46bd440b47816bee19859be22bb19bf10b6803039074e7"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796037099892,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Bookmark401 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796037100191,
+          "format": "docx",
+          "tokenSha256": "24b291443519e91f9f46bd440b47816bee19859be22bb19bf10b6803039074e7"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796037100207,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Bookmark401 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796037100780,
+          "format": "docx",
+          "tokenSha256": "24b291443519e91f9f46bd440b47816bee19859be22bb19bf10b6803039074e7"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796037100793,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Bookmark401 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796037101010,
+          "format": "docx",
+          "tokenSha256": "24b291443519e91f9f46bd440b47816bee19859be22bb19bf10b6803039074e7"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796037101020,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Bookmark401 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796037101245,
+          "format": "docx",
+          "tokenSha256": "24b291443519e91f9f46bd440b47816bee19859be22bb19bf10b6803039074e7"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796037101252,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Bookmark401 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796037101564,
+          "format": "docx",
+          "tokenSha256": "24b291443519e91f9f46bd440b47816bee19859be22bb19bf10b6803039074e7"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796037101575,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Bookmark401 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796037102126,
+          "format": "docx",
+          "tokenSha256": "24b291443519e91f9f46bd440b47816bee19859be22bb19bf10b6803039074e7"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796037102133,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Bookmark401 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796037102355,
+          "format": "docx",
+          "tokenSha256": "24b291443519e91f9f46bd440b47816bee19859be22bb19bf10b6803039074e7"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796037102365,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Bookmark401 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796037102584,
+          "format": "docx",
+          "tokenSha256": "24b291443519e91f9f46bd440b47816bee19859be22bb19bf10b6803039074e7"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796037102592,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Bookmark401 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796037102870,
+          "format": "docx",
+          "tokenSha256": "24b291443519e91f9f46bd440b47816bee19859be22bb19bf10b6803039074e7"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796037102878,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Bookmark401 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796037103544,
+          "format": "docx",
+          "tokenSha256": "24b291443519e91f9f46bd440b47816bee19859be22bb19bf10b6803039074e7"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796037103554,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Bookmark401 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796037104087,
+          "format": "docx",
+          "tokenSha256": "24b291443519e91f9f46bd440b47816bee19859be22bb19bf10b6803039074e7"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796037104096,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Bookmark401 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796037104349,
+          "format": "docx",
+          "tokenSha256": "24b291443519e91f9f46bd440b47816bee19859be22bb19bf10b6803039074e7"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796037104359,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Bookmark401 native.docx"
+        }
+      ],
+      "ipcObservationLimit": "Passive network observation begins only after CDP attach; absent events do not establish absent IPC. conversie_status supplies a post-attach visibility control.",
+      "appIdentifier": "org.openaec.office-studio",
+      "runtimeStatus": {
+        "bron": "meegeleverd",
+        "gekozen": null,
+        "gevonden": true,
+        "pad": "\\\\?\\D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-bookmarks-401-native\\installed\\kantoorruntime\\program\\soffice.com",
+        "profiel": "veilig",
+        "versie": "LibreOffice 26.8.2.2 9dea406ab7695df6325b11b0e19fdca8db4b7276"
+      },
+      "startReadyAt": 1796037095154,
+      "ownerStartedAt": 1796037095154,
+      "processIdentity": {
+        "ProcessId": 4728,
+        "ParentProcessId": 4448,
+        "ExecutablePath": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-bookmarks-401-native\\installed\\open-office-studio.exe",
+        "CommandLine": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-bookmarks-401-native\\installed\\open-office-studio.exe \"D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-bookmarks-401-native\\Bookmark401 native.docx\"",
+        "CreationTimeUtc": "2026-11-30T11:11:27.7752630Z"
+      },
+      "cdpProcessChain": [
+        {
+          "parent": 4728,
+          "pid": 4140,
+          "exe": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\157.0.4341.60\\msedgewebview2.exe"
+        },
+        {
+          "parent": 4448,
+          "pid": 4728,
+          "exe": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-bookmarks-401-native\\installed\\open-office-studio.exe"
+        },
+        {
+          "parent": 2532,
+          "pid": 4448,
+          "exe": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node.exe"
+        },
+        {
+          "parent": 9100,
+          "pid": 2532,
+          "exe": "C:\\Program Files\\PowerShell\\7\\pwsh.EXE"
+        },
+        {
+          "parent": 8668,
+          "pid": 9100,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Worker.exe"
+        },
+        {
+          "parent": 8964,
+          "pid": 8668,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Listener.exe"
+        },
+        {
+          "parent": 2588,
+          "pid": 8964,
+          "exe": "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
+        },
+        {
+          "parent": 936,
+          "pid": 2588,
+          "exe": "C:\\Windows\\system32\\svchost.exe"
+        },
+        {
+          "parent": 816,
+          "pid": 936,
+          "exe": null
+        },
+        {
+          "parent": 704,
+          "pid": 816,
+          "exe": null
+        }
+      ],
+      "nativeStartedAt": 1796037087775,
+      "ownerEndedAt": 1796037096421,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796037104505
+      }
+    },
+    {
+      "pid": 9132,
+      "executable": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-bookmarks-401-native\\installed\\open-office-studio.exe",
+      "stdout": "",
+      "stderr": "",
+      "requestedDocument": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-bookmarks-401-native\\Bookmark401 native.docx",
+      "arm": "owner-observed",
+      "ipcReceipts": [
+        {
+          "kind": "request",
+          "command": "claim_systeembestand",
+          "at": 1796037105543,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "request",
+          "command": "lees_werkbestand",
+          "at": 1796037105548,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "claim_systeembestand",
+          "at": 1796037105612,
+          "httpStatus": 200,
+          "status": "nieuw",
+          "tokenSha256": "7060d088d4d1e9b5dddcc618884c74dd15c7da3f4f63c542d1d2473041af2b93",
+          "name": "Bookmark401 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "conversie_status",
+          "at": 1796037109413,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "conversie_status",
+          "at": 1796037110632,
+          "httpStatus": 200,
+          "status": null,
+          "tokenSha256": null,
+          "name": null
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796037111548,
+          "format": "docx",
+          "tokenSha256": "7060d088d4d1e9b5dddcc618884c74dd15c7da3f4f63c542d1d2473041af2b93"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796037111557,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Bookmark401 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796037111832,
+          "format": "docx",
+          "tokenSha256": "7060d088d4d1e9b5dddcc618884c74dd15c7da3f4f63c542d1d2473041af2b93"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796037111844,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Bookmark401 native.docx"
+        }
+      ],
+      "ipcObservationLimit": "Passive network observation begins only after CDP attach; absent events do not establish absent IPC. conversie_status supplies a post-attach visibility control.",
+      "appIdentifier": "org.openaec.office-studio",
+      "runtimeStatus": {
+        "bron": "meegeleverd",
+        "gekozen": null,
+        "gevonden": true,
+        "pad": "\\\\?\\D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-bookmarks-401-native\\installed\\kantoorruntime\\program\\soffice.com",
+        "profiel": "veilig",
+        "versie": "LibreOffice 26.8.2.2 9dea406ab7695df6325b11b0e19fdca8db4b7276"
+      },
+      "startReadyAt": 1796037109414,
+      "ownerStartedAt": 1796037109414,
+      "processIdentity": {
+        "ProcessId": 9132,
+        "ParentProcessId": 4448,
+        "ExecutablePath": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-bookmarks-401-native\\installed\\open-office-studio.exe",
+        "CommandLine": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-bookmarks-401-native\\installed\\open-office-studio.exe \"D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-bookmarks-401-native\\Bookmark401 native.docx\"",
+        "CreationTimeUtc": "2026-11-30T11:11:44.6530610Z"
+      },
+      "cdpProcessChain": [
+        {
+          "parent": 9132,
+          "pid": 860,
+          "exe": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\157.0.4341.60\\msedgewebview2.exe"
+        },
+        {
+          "parent": 4448,
+          "pid": 9132,
+          "exe": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-bookmarks-401-native\\installed\\open-office-studio.exe"
+        },
+        {
+          "parent": 2532,
+          "pid": 4448,
+          "exe": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node.exe"
+        },
+        {
+          "parent": 9100,
+          "pid": 2532,
+          "exe": "C:\\Program Files\\PowerShell\\7\\pwsh.EXE"
+        },
+        {
+          "parent": 8668,
+          "pid": 9100,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Worker.exe"
+        },
+        {
+          "parent": 8964,
+          "pid": 8668,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Listener.exe"
+        },
+        {
+          "parent": 2588,
+          "pid": 8964,
+          "exe": "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
+        },
+        {
+          "parent": 936,
+          "pid": 2588,
+          "exe": "C:\\Windows\\system32\\svchost.exe"
+        },
+        {
+          "parent": 816,
+          "pid": 936,
+          "exe": null
+        },
+        {
+          "parent": 704,
+          "pid": 816,
+          "exe": null
+        }
+      ],
+      "nativeStartedAt": 1796037104653,
+      "ownerEndedAt": 1796037110629,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796037112007
+      }
+    }
+  ]
+}

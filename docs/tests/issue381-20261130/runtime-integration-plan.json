@@ -1,0 +1,515 @@
+{
+  "issue": 381,
+  "date": "2026-11-30",
+  "status": "PLAN_ONLY_NO_RUNTIME_OR_PLATFORM_ALLOCATION",
+  "baseline": {
+    "commit": "55f303a170221ff518917cf0129149d9de842b42",
+    "tree": "229acc7e2df25daa42396ffc53ed12774b18b4b9",
+    "version": "2026.48.2"
+  },
+  "sourceBindings": [
+    {
+      "path": "AGENTS.md",
+      "gitblob": "2c6d584931c38cbe15114263d6f58afdcf0effb4",
+      "bytes": 2979,
+      "sha256": "54b2b508eab9bbec5c5da80c5087c0543d34a51f230960b6a3ec648a03f8d9dc",
+      "sameAsP5": true
+    },
+    {
+      "path": "assets/kantoorruntime.json",
+      "gitblob": "ba476b414625c8dae37c3372e75f13d8f8eea55b",
+      "bytes": 3988,
+      "sha256": "c37bfd9a8b7131c5edaa014599445110890b6c46e5e36085aa9232ff5bde90f9",
+      "sameAsP5": true
+    },
+    {
+      "path": "scripts/voorbereiden-kantoorruntime.mjs",
+      "gitblob": "ed64670b15c0cec716b7bfc761b8a808830a7a99",
+      "bytes": 15416,
+      "sha256": "8f517e1c0e6571a5a87aed96bbcb3703cc2662c1411768247d88d45107ee3a41",
+      "sameAsP5": true
+    },
+    {
+      "path": "src-tauri/src/kantoorruntime.rs",
+      "gitblob": "7cdb7205aa2b399b66abce5cd80c9d5f09898d88",
+      "bytes": 7345,
+      "sha256": "07234b81d467647922460636e2ac8348114fbaada8166e7c5ff4e2b60b6b20dc",
+      "sameAsP5": true
+    },
+    {
+      "path": "src-tauri/src/conversie.rs",
+      "gitblob": "275c04d4160b2bf7d7a51fef965db9e151e3b85d",
+      "bytes": 41512,
+      "sha256": "66643cf6596fa20542d15485f406d2196547843971e3980d6208dc5d87ede2d8",
+      "sameAsP5": true
+    },
+    {
+      "path": "src-tauri/src/conversieprofiel.xcu",
+      "gitblob": "e04dcf34d16d140a3664a7fbb1365da3cff740c4",
+      "bytes": 2867,
+      "sha256": "847721a36ebe27c89fa08ca5fc12f228ae11c8429be77940f80dc82b7ed89e40",
+      "sameAsP5": true
+    },
+    {
+      "path": "scripts/kantoorruntime.test.mjs",
+      "gitblob": "cb8c13943a0733eb46a48bc320e925b00f690a43",
+      "bytes": 3518,
+      "sha256": "ca83b58c2344fbc0622c492748639ca5559a2a935b83685aee2e48907b97a93b",
+      "sameAsP5": true
+    },
+    {
+      "path": "scripts/kantoorruntime-windows.test.mjs",
+      "gitblob": "fadb0191d792e70ef116c0532995c508ee165312",
+      "bytes": 2836,
+      "sha256": "6b0d2766112d1a475f21ea3a3815afc9b7f25c9333b07be55dee1f3504fdc61e",
+      "sameAsP5": true
+    },
+    {
+      "path": "scripts/bouw-studio.mjs",
+      "gitblob": "68390cd265c14b82fa4d7fdf5d3c394b4d402863",
+      "bytes": 2204,
+      "sha256": "d9628ed53216ae00c17c189f82916bc158bfd5459840371aebc58cc31881480e",
+      "sameAsP5": true
+    },
+    {
+      "path": "src-tauri/tauri.conf.json",
+      "gitblob": "8a937037c7280b1acab049a46e43326c4345769c",
+      "bytes": 2175,
+      "sha256": "85d4b6cba7929d84ae91a4c73736780f7adf7c282f13d458ce454411646cd2ab",
+      "sameAsP5": false
+    },
+    {
+      "path": "src-tauri/tauri.macos.conf.json",
+      "gitblob": "e98f5ceb306a6115c049a317eb1eea63f7078e63",
+      "bytes": 1754,
+      "sha256": "c5e3d6feb5e4147e90bdf1b7bd88613ab9a92c35f2124b98c4aa2b402c7b5056",
+      "sameAsP5": true
+    },
+    {
+      "path": "src-tauri/tauri.linux.conf.json",
+      "gitblob": "bb96eebcb38f56a5d0d565a00010c054bdae55fc",
+      "bytes": 6375,
+      "sha256": "3752aec2c18d72662b236d5d58da004baa323c7aed460d3631ff96580b12429c",
+      "sameAsP5": true
+    },
+    {
+      "path": "scripts/proef-gebundelde-runtime.mjs",
+      "gitblob": "0bdd78eee4632d22fda995170049914a84d340a1",
+      "bytes": 8470,
+      "sha256": "559d59bdfcefe86b02a862aaa1b43cc1374d9026e21a718ead57bf40b79369e7",
+      "sameAsP5": true
+    },
+    {
+      "path": "scripts/proef-runtime-interface.mjs",
+      "gitblob": "60d5b15a9b8e452ecb3a9eea17c476a6c87d71c2",
+      "bytes": 19213,
+      "sha256": "742e540a57eaf878b2163dc16808aab018b0b5015fab76396980ff77c5008e7d",
+      "sameAsP5": true
+    },
+    {
+      "path": "scripts/controleer-installers.py",
+      "gitblob": "803ee1ca4146bc86af70b6860f75bcd92be51258",
+      "bytes": 10019,
+      "sha256": "3a599a8aad0fff836f082be0dc288edf5ef11f7bc1216d0a40d40364261dc77f",
+      "sameAsP5": true
+    },
+    {
+      "path": "src-tauri/Cargo.toml",
+      "gitblob": "7eb97263c4dc4b4e7cce51e62f8f716a5d95c995",
+      "bytes": 2462,
+      "sha256": "b9a05cccbf9a1c11d4c01cda79e1a9c7f569b978cab22fd404f21c5d78325f63",
+      "sameAsP5": false
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "gitblob": "3c22538974c15f3f089ff36bacdcb69b95bbe9ee",
+      "bytes": 25073,
+      "sha256": "620e90485493163b87163a8763ffbbfcc2f0af5f03251b592af577721c5a9c64",
+      "sameAsP5": true
+    },
+    {
+      "path": "src/import/openen.ts",
+      "gitblob": "9b76305605ea317e3545ff4f3baf0b992e82b803",
+      "bytes": 15945,
+      "sha256": "d8dc81003f3b4633b5f12608b40517c0763061979f9520666e177242e1c12c05",
+      "sameAsP5": true
+    },
+    {
+      "path": "src/werkbestand.ts",
+      "gitblob": "9a5d080c8b01e9d61edfefcce9b47b634648f828",
+      "bytes": 6930,
+      "sha256": "292882613921d4a34a6877528973199f98a172b2157aee31882c1bf2b66cb4eb",
+      "sameAsP5": true
+    },
+    {
+      "path": "vendor/rekenbladengine/xlsx_wasm_bg.wasm",
+      "gitblob": "17b632e122e109cb7fed72126d2321e2c9cc4672",
+      "bytes": 7794993,
+      "sha256": "2b1b74a572ad97bfe0f5bf25798fd123a46505a85b80a477792a180a13deddad",
+      "sameAsP5": true
+    },
+    {
+      "path": "package.json",
+      "gitblob": "549a4423979338e601fc7d4ca354327ca63fa11f",
+      "bytes": 3108,
+      "sha256": "95c696318570db9c9d7234a05a5c82801b96a36cf21ff1e50c8afb740b94b70d",
+      "sameAsP5": false
+    }
+  ],
+  "retainedBindings": {
+    "patches/libwps-wq2-vlookup.patch": "757d58527ad30a6126ebbfe0d3f3a335be0ec8d3494904e261ef53da84b13887",
+    "patches/libwps-wq2-vlookup.json": "250f5c76019b8b6ef70205c134e811fae296736c8d81e7381747ce36cd344b28",
+    "qa/issue381/original-oracle/oracle.py": "f145c5278f6d1c8cb926c98943ed279884a80edb58820058fec73ae9c360dc66",
+    "qa/issue381/original-oracle/fixture.json": "20b776c38d2275590e4d2f08100ecb20d4fcc2585562ab5845fdefa0c68956e7",
+    "docs/tests/issue381-20261124/retained/libwps-0.4.14.tar.xz": "365b968e270e85a8469c6b160aa6af5619a4e6c995dbb04c1ecc1b4dd13e80de",
+    "docs/tests/issue381-20261124/retained/librevenge-0.0.6.tar.bz2": "52a65e904d255dbdd97a8b7bb28d6574e14f999eb01416aff004502406d0904d",
+    "docs/tests/issue381-20261124/retained/lo-ExternalProject_libwps.mk": "99901bc961eeee543410f12f3577f30c142d12125a79fda0c2b3597f4570c78d",
+    "docs/tests/issue381-20261124/retained/lo-UnpackedTarball_libwps.mk": "7a0cf3a3994bd60591f4f53a2490b9461d2b1cb1a6a06e3f8177f2f0a79c65e1",
+    "qa/issue381/abi-symbol-policy.json": "bd976623361d0692130cf0d0fc1f38dde87d0261ec4e33dbc313940f0b8ccd77",
+    "docs/tests/issue381-20261124/runtime-45404556426/build-proof/build.json": "7872790b401f9e2e9a73e019e8e3eddbfe6ff4bc1f4443687744834910550689"
+  },
+  "fixture": {
+    "source": {
+      "repository": "https://github.com/openpreserve/format-corpus",
+      "commit": "366f068cec399d0cdfd61fa473de3ab6dc858098",
+      "firstPublicationCommit": "a55fb95b5d2fe990ddd463e4a15eb11c00087f25",
+      "path": "office/spreadsheet/wq2/vlookup-compat-demo/TESTLU.WQ2",
+      "filename": "TESTLU.WQ2",
+      "blob": "d0acc8556b121c64d85089c9b19edf5a0bb280f7",
+      "bytes": 4784,
+      "sha256": "5431c7f8ae2840b93864049531448cdd7c79d939d31465e23abfefd1817703ce",
+      "url": "https://raw.githubusercontent.com/openpreserve/format-corpus/366f068cec399d0cdfd61fa473de3ab6dc858098/office/spreadsheet/wq2/vlookup-compat-demo/TESTLU.WQ2",
+      "license": "CC0-1.0",
+      "licenseOwner": "Johan van der Knijff",
+      "licenseUrl": "https://raw.githubusercontent.com/openpreserve/format-corpus/366f068cec399d0cdfd61fa473de3ab6dc858098/office/spreadsheet/wq2/readme.md",
+      "licenseSha256": "198532541daf9c71fccf0e89587a180ce75c44b817c9bf8587ea3fbe7e82b5d5",
+      "authorOracleUrl": "https://raw.githubusercontent.com/openpreserve/format-corpus/366f068cec399d0cdfd61fa473de3ab6dc858098/office/spreadsheet/wq2/vlookup-compat-demo/readme.md",
+      "authorOracleSha256": "934c3724edc361966779cfe930dde00c5bbf8b2960b247d1588ebcd904e411e6",
+      "variant": "Authentic Quattro Pro for DOS 5.0, author-created source, native BOF 000002002151 and EOF 01000000 (PRONOM x-fmt/122)",
+      "signatureAuthority": "https://pronom.nationalarchives.gov.uk/x-fmt/122",
+      "coverageLimit": "One native sheet, 61 populated cells/four VLOOKUP formulas including numeric and text caches. No chart/style/rendering, custom name, macro, encryption, external-link, WQ2 export or other variant acceptance.",
+      "knownHistoricalReport": "The source author reported zero-based Quattro VLOOKUP column semantics versus Calc one-based semantics with LibreOffice 6.4.7.2/25.3.2.3. That historical report is separate from this probe\u2019s actual P2 results."
+    },
+    "oracleOriginCommit": "10b52564213a0838c2cb0462f3f033e70c009e51",
+    "cells": 61,
+    "formulas": 4,
+    "unchangedOtherCells": 57
+  },
+  "upstream": {
+    "libreofficeTag": "libreoffice-26.8.2.2",
+    "libreofficeSourceCommit": "9dea406ab7695df6325b11b0e19fdca8db4b7276",
+    "libwpsVersion": "0.4.14",
+    "libwpsSourceSha256": "365b968e270e85a8469c6b160aa6af5619a4e6c995dbb04c1ecc1b4dd13e80de",
+    "librevengeHeadersVersion": "0.0.6",
+    "libreofficeSourceArchives": [
+      {
+        "file": "libreoffice-26.8.2.2.tar.xz",
+        "url": "https://download.documentfoundation.org/libreoffice/src/26.8.2/libreoffice-26.8.2.2.tar.xz",
+        "sha256": "f0012302d9cc70955bd55890d3aaccf6c55677c4a6a46e1003f996b1b0dae8e7"
+      },
+      {
+        "file": "libreoffice-dictionaries-26.8.2.2.tar.xz",
+        "url": "https://download.documentfoundation.org/libreoffice/src/26.8.2/libreoffice-dictionaries-26.8.2.2.tar.xz",
+        "sha256": "d1b206157ea69249d754cabd8e9213b9dc69fc072fca91f51a681e95228239e0"
+      },
+      {
+        "file": "libreoffice-help-26.8.2.2.tar.xz",
+        "url": "https://download.documentfoundation.org/libreoffice/src/26.8.2/libreoffice-help-26.8.2.2.tar.xz",
+        "sha256": "e7e0270c30b13c4c52acae57e6c7529dc2146d9946123b5da17ae236e3bb4f68"
+      },
+      {
+        "file": "libreoffice-translations-26.8.2.2.tar.xz",
+        "url": "https://download.documentfoundation.org/libreoffice/src/26.8.2/libreoffice-translations-26.8.2.2.tar.xz",
+        "sha256": "1a3b6077ebfac899f2c31666d283e29e94c2d30704dd162fda7ba06d77212dd2"
+      }
+    ],
+    "libreofficePatchSet": [
+      {
+        "name": "rpath.patch.0",
+        "sha256": "20fe1c9b4ccb08a65711ee6fcd3bb5110d622a629cd9d4cde11ec2c0ab5ea3ad",
+        "strip": 0
+      },
+      {
+        "name": "libtool.patch.0",
+        "sha256": "69580b7671074caca0fa1cc9baa1b35121f9ef6703aebaf7bd5664f1643336e4",
+        "strip": 0
+      },
+      {
+        "name": "enumarith.patch",
+        "sha256": "df79211ff1b3b354f5952594635518095670d7260f3326a70616013693398aea",
+        "strip": 0
+      },
+      {
+        "name": "0001-const-up-some-things.patch.1",
+        "sha256": "d37957e9bcd538266cf81a9d247cf4e74beacccbbf2f6b28403a131e328f3e0f",
+        "strip": 1
+      },
+      {
+        "name": "tdf148749.patch.1",
+        "sha256": "9d3a3c64ced4703f9d94f0f1170d3885dbe8017cc37994e2fe7bea5989e37bf8",
+        "strip": 1
+      },
+      {
+        "name": "libwps-bundled-soname.patch.0",
+        "sha256": "36f3058e6e60b5e85ed0f1cfc937d9580a9a29186fd27cf1a388adbab96a0f92",
+        "strip": 0
+      }
+    ],
+    "conditionalPatch": "libwps-bundled-soname.patch.0 applies on Linux, not WNT/MACOSX; rpath.patch conditional on bundled librevenge",
+    "macInstallNameSource": "9dea406ab7695df6325b11b0e19fdca8db4b7276:solenv/bin/macosx-change-install-names.pl; helper bytes not yet collected"
+  },
+  "productPatchCommit": "b9233f3c61322cd1f2d27aca49138829c8b7bc9c",
+  "linuxEvidence": {
+    "proofCommit": "40c01c7f5f0115b6206852859c85091dd6b51b6c",
+    "run": 45404556426,
+    "job": 138481622164,
+    "attempt": 1,
+    "qaCommit": "3a8d209555e10709f13277ed1e1eb7b9c6762abf",
+    "applicationCommit": "b696ab86bd1c128729a079b68c0082e6df3d36a5",
+    "artifact": 14925097859,
+    "zipSha256": "6ffd15ec37d659a0ecd62649ae2e4f0952d5f1cd30d556ab4c5aea13095bdd51",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "configure": [
+      "--with-pic",
+      "--enable-shared",
+      "--disable-static",
+      "--with-sharedptr=c++11",
+      "--without-docs",
+      "--disable-tools",
+      "--disable-debug",
+      "--disable-werror",
+      "--enable-silent-rules",
+      "CXXFLAGS=-O2 -fPIC",
+      "LDFLAGS=-Wl,-z,origin -Wl,-rpath,'$$ORIGIN'"
+    ],
+    "canonicalManifestSha256": "79204b36527a7fed0f073b5290df26a86c6a610ba4f78ddf36883507b28da029",
+    "libraryVersions": {
+      "packaged": {
+        "sha256": "c6f5c5dc6bcabf01e83591a9365983171a538fcf41f77294523bc0a77f82ecc4",
+        "requiredSymbolVersions": {
+          "libgcc_s.so.1": [
+            "GCC_3.0"
+          ],
+          "libm.so.6": [
+            "GLIBC_2.2.5",
+            "GLIBC_2.29"
+          ],
+          "libc.so.6": [
+            "GLIBC_2.14",
+            "GLIBC_2.2.5",
+            "GLIBC_2.3",
+            "GLIBC_2.32",
+            "GLIBC_2.4",
+            "GLIBC_2.7"
+          ],
+          "libstdc++.so.6": [
+            "CXXABI_1.3",
+            "CXXABI_1.3.9",
+            "GLIBCXX_3.4",
+            "GLIBCXX_3.4.11",
+            "GLIBCXX_3.4.14",
+            "GLIBCXX_3.4.15",
+            "GLIBCXX_3.4.20",
+            "GLIBCXX_3.4.21",
+            "GLIBCXX_3.4.26",
+            "GLIBCXX_3.4.29",
+            "GLIBCXX_3.4.9"
+          ]
+        }
+      },
+      "control": {
+        "sha256": "00186a57c76193646e28aa6b06a67eeaff5a1d39f109b0c1d1339878181017ad",
+        "requiredSymbolVersions": {
+          "libgcc_s.so.1": [
+            "GCC_3.0"
+          ],
+          "libm.so.6": [
+            "GLIBC_2.2.5",
+            "GLIBC_2.29"
+          ],
+          "libc.so.6": [
+            "GLIBC_2.14",
+            "GLIBC_2.2.5",
+            "GLIBC_2.3",
+            "GLIBC_2.3.4",
+            "GLIBC_2.32",
+            "GLIBC_2.4",
+            "GLIBC_2.7"
+          ],
+          "libstdc++.so.6": [
+            "CXXABI_1.3",
+            "CXXABI_1.3.9",
+            "GLIBCXX_3.4",
+            "GLIBCXX_3.4.11",
+            "GLIBCXX_3.4.14",
+            "GLIBCXX_3.4.15",
+            "GLIBCXX_3.4.20",
+            "GLIBCXX_3.4.21",
+            "GLIBCXX_3.4.26",
+            "GLIBCXX_3.4.29",
+            "GLIBCXX_3.4.9"
+          ]
+        }
+      },
+      "patched": {
+        "sha256": "e9f8123ab66523071efcef37790c29cd6cb19201d258df7d937e644bb6f03932",
+        "requiredSymbolVersions": {
+          "libgcc_s.so.1": [
+            "GCC_3.0"
+          ],
+          "libm.so.6": [
+            "GLIBC_2.2.5",
+            "GLIBC_2.29"
+          ],
+          "libc.so.6": [
+            "GLIBC_2.14",
+            "GLIBC_2.2.5",
+            "GLIBC_2.3",
+            "GLIBC_2.3.4",
+            "GLIBC_2.32",
+            "GLIBC_2.4",
+            "GLIBC_2.7"
+          ],
+          "libstdc++.so.6": [
+            "CXXABI_1.3",
+            "CXXABI_1.3.9",
+            "GLIBCXX_3.4",
+            "GLIBCXX_3.4.11",
+            "GLIBCXX_3.4.14",
+            "GLIBCXX_3.4.15",
+            "GLIBCXX_3.4.20",
+            "GLIBCXX_3.4.21",
+            "GLIBCXX_3.4.26",
+            "GLIBCXX_3.4.29",
+            "GLIBCXX_3.4.9"
+          ]
+        }
+      }
+    },
+    "scope": "Reviewed private DERIVED Linux converter/P5-engine evidence; central acceptance still pending, not an official production pin"
+  },
+  "targetMatrix": [
+    {
+      "target": "win32-x64",
+      "upstream": {
+        "url": "https://download.documentfoundation.org/libreoffice/stable/26.8.2/win/x86_64/LibreOffice_26.8.2_Win_x86-64.msi",
+        "sha256": "ff4b911403b67ee9e6249f820f9782c44bb32c94fdaa45b0da53a8e419e5307a",
+        "archive": "LibreOffice_26.8.2_Win_x86-64.msi",
+        "format": "msi",
+        "executable": "program/soffice.com"
+      },
+      "componentPath": null,
+      "componentState": "NOT_QUALIFIED",
+      "releasePilot": true
+    },
+    {
+      "target": "win32-arm64",
+      "upstream": {
+        "url": "https://download.documentfoundation.org/libreoffice/stable/26.8.2/win/aarch64/LibreOffice_26.8.2_Win_aarch64.msi",
+        "sha256": "73e6a15f5b2b9e6a87ffad7fdaacd6e992a597b08c911ee7e3baddd15e29bcc7",
+        "archive": "LibreOffice_26.8.2_Win_aarch64.msi",
+        "format": "msi",
+        "executable": "program/soffice.com"
+      },
+      "componentPath": null,
+      "componentState": "NOT_QUALIFIED",
+      "releasePilot": false
+    },
+    {
+      "target": "linux-x64",
+      "upstream": {
+        "url": "https://download.documentfoundation.org/libreoffice/stable/26.8.2/deb/x86_64/LibreOffice_26.8.2_Linux_x86-64_deb.tar.gz",
+        "sha256": "8290c8f46cb33d6df8f681cb796e0697461ea070f86ec55b63c94d7eb9d9a476",
+        "archive": "LibreOffice_26.8.2_Linux_x86-64_deb.tar.gz",
+        "format": "deb-tar",
+        "executable": "program/soffice"
+      },
+      "componentPath": "program/libwps-0.4-lo.so.4",
+      "componentState": "private-x64-Linux-witness-only",
+      "releasePilot": true
+    },
+    {
+      "target": "linux-arm64",
+      "upstream": {
+        "url": "https://download.documentfoundation.org/libreoffice/stable/26.8.2/deb/aarch64/LibreOffice_26.8.2_Linux_aarch64_deb.tar.gz",
+        "sha256": "54a780b666fcda7510c2eebe85265b71dd209db280fc16882fca5589015ca505",
+        "archive": "LibreOffice_26.8.2_Linux_aarch64_deb.tar.gz",
+        "format": "deb-tar",
+        "executable": "program/soffice"
+      },
+      "componentPath": null,
+      "componentState": "NOT_QUALIFIED",
+      "releasePilot": false
+    },
+    {
+      "target": "darwin-x64",
+      "upstream": {
+        "url": "https://download.documentfoundation.org/libreoffice/stable/26.8.2/mac/x86_64/LibreOffice_26.8.2_MacOS_x86-64.dmg",
+        "sha256": "0af062779cc17f6f852918b2424c745f7dd2d20d51d7fb8a0925eb92ec0417a7",
+        "archive": "LibreOffice_26.8.2_MacOS_x86-64.dmg",
+        "format": "dmg",
+        "executable": "LibreOffice.app/Contents/MacOS/soffice"
+      },
+      "componentPath": null,
+      "componentState": "NOT_QUALIFIED",
+      "releasePilot": false
+    },
+    {
+      "target": "darwin-arm64",
+      "upstream": {
+        "url": "https://download.documentfoundation.org/libreoffice/stable/26.8.2/mac/aarch64/LibreOffice_26.8.2_MacOS_aarch64.dmg",
+        "sha256": "9f24fe83ab1ed5c95eb3df580119f32932f713e577feeac02bf619fb00749b55",
+        "archive": "LibreOffice_26.8.2_MacOS_aarch64.dmg",
+        "format": "dmg",
+        "executable": "LibreOffice.app/Contents/MacOS/soffice"
+      },
+      "componentPath": null,
+      "componentState": "NOT_QUALIFIED",
+      "releasePilot": true
+    }
+  ],
+  "candidatePin": {
+    "status": "NOT_CREATED",
+    "baseCommit": "55f303a170221ff518917cf0129149d9de842b42",
+    "baseTree": "229acc7e2df25daa42396ffc53ed12774b18b4b9",
+    "requiredBeforeTesting": [
+      "root-approved implementation delta and target set",
+      "immutable app commit/tree/version",
+      "per-target immutable signed component archive+library hashes",
+      "producer commit/run/job/attempt+toolchain/source/recipe",
+      "final runtime manifest/receipt+installed-package binding"
+    ],
+    "prohibition": "Do not label P5, 55f303a1 or QA overlay as the future fixed production candidate"
+  },
+  "independentReview": {
+    "status": "PASS_BOUNDED_PRIVATE_LINUX_PROOF_ONLY",
+    "reportedOfflineChecks": 201,
+    "receiptSha256": "dfa7b5752575d1a9e6f1ea7c2e90e7a933bc84bd024ab47d5f7c4248457c297e",
+    "canonicalReceipt": "work/oos-review-381-proof-20261130/.local/review-receipt.json",
+    "acceptedScope": "Private Linux proof only, not official runtime/full ABI/full app quit/Windows/macOS/browser/IPC"
+  },
+  "owners": {
+    "issueFixAndPlan": "9d3b",
+    "coordinationReviewFreezeAllocation": "9635",
+    "independentProofReview": "root-assigned reviewer, bounded review complete with receipt above",
+    "runtimeProducer": "UNASSIGNED until reviewed plan and allocation",
+    "platformOperators": "UNASSIGNED per OS/route by root; historical owners are not automatically reactivated"
+  },
+  "remainingDecisions": [
+    "reserve shared runtime producer/manifest/consumer files before implementation",
+    "choose release pilot targets and disposition of the other three configured architectures",
+    "allocate existing per-OS metadata/selected-binary inventory only before any new component build",
+    "approve compiler/signing/source-offer and receipt schema; then assign producer and per-OS operators",
+    "freeze actual new app/component/package commit-tree-hash tuple before native/browser/IPC acceptance"
+  ],
+  "analysisMethod": "Git blob reads and static retained ELF .gnu.version_r parsing with previously available pyelftools0.32; no library execution or repeated runtime test",
+  "mutations": {
+    "product": false,
+    "manifestPin": false,
+    "main": false,
+    "release": false,
+    "build": false,
+    "runtimeDownload": false,
+    "nativeOrBrowserGui": false
+  }
+}
