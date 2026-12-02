@@ -1,0 +1,818 @@
+{
+  "onderwerp": "Native intervalcontract en private rendergebonden H: geen overtuigende netto snelheidswinst, niet overgenomen",
+  "productcode_gewijzigd": false,
+  "kandidaat": {
+    "basis_binary_sha256": "52ed06f1b3f8695287b9889c7cf38547c8ef61e5c13f0519b96da1f2e4ec616a",
+    "bestanden": 529,
+    "overige_bestanden_exact": 527,
+    "main": {
+      "pad": "assets/index-DierV_Wj.js",
+      "oud": "f531321d92eb47b5189be88ec257c41b56b0656f27ab57c12392f506fe436746",
+      "nieuw": "f17d3baf307175d812cb1eca269ae76e5fb7c5c7abbb3e55ce81c104b5e160a4"
+    },
+    "editors": {
+      "pad": "assets/editors-BpYXvJ9w.js",
+      "oud": "511a9b1e014cdc3dfcf26fc5a66d6df279f0cab480ea568409280ae0de7e35fc",
+      "nieuw": "bc5df4b1479b4c19b73636630fb9449167f84363a5bafc17972938e208b18458"
+    },
+    "helper": "const oosRenderTabelTellers={snel:0,terugval:0,gebruiktGesloten:0,open:0};function oosRenderTabelStatistiek(){return{...oosRenderTabelTellers}}\nconst oosRenderTabelMethode=sY.prototype.tableAtPosition;\nfunction oosMaakRenderTabelZoeker(projectie){\n const origineel=positie=>projectie.tableAtPosition(positie),terugval=()=>{oosRenderTabelTellers.terugval++;return{zoek:origineel,sluit(){},snel:false}};\n let tabellen,intervallen=[],maximum=[];\n try{\n  if(!projectie||Object.getPrototypeOf(projectie)!==sY.prototype||Object.getOwnPropertyDescriptor(projectie,'tableAtPosition')||Object.getOwnPropertyDescriptor(sY.prototype,'tableAtPosition')?.value!==oosRenderTabelMethode)return terugval();\n  const eigenschap=Object.getOwnPropertyDescriptor(projectie,'tables');if(!eigenschap||!('value'in eigenschap))return terugval();tabellen=eigenschap.value;\n  if(!Array.isArray(tabellen)||Object.getPrototypeOf(tabellen)!==Array.prototype)return terugval();\n  for(let i=0;i<tabellen.length;i++){\n   const element=Object.getOwnPropertyDescriptor(tabellen,String(i));if(!element||!('value'in element))return terugval();const tabel=element.value;\n   if(!tabel||Object.getPrototypeOf(tabel)!==Object.prototype)return terugval();const velden={};\n   for(const naam of ['start','nodeSize','rowCount','widthsTwips']){const d=Object.getOwnPropertyDescriptor(tabel,naam);if(!d||!('value'in d))return terugval();velden[naam]=d.value}\n   const start=velden.start,grootte=velden.nodeSize,einde=start+grootte,breedtes=velden.widthsTwips;\n   if(!Number.isFinite(start)||!Number.isFinite(grootte)||grootte<0||!Number.isFinite(einde)||!Number.isSafeInteger(velden.rowCount)||velden.rowCount<0||!Array.isArray(breedtes)||Object.getPrototypeOf(breedtes)!==Array.prototype)return terugval();\n   if(Object.getOwnPropertyNames(breedtes).length!==breedtes.length+1)return terugval();for(let j=0;j<breedtes.length;j++){const d=Object.getOwnPropertyDescriptor(breedtes,String(j));if(!d||!('value'in d)||!Number.isFinite(d.value))return terugval()}\n   intervallen.push({tabel,start,einde,grootte,volgorde:i});\n  }\n  intervallen.sort((a,b)=>a.start-b.start||a.volgorde-b.volgorde);let einde=-Infinity;for(const item of intervallen){einde=Math.max(einde,item.einde);maximum.push(einde)}\n }catch{return terugval()}\n // Alleen de bekende synchrone SDK-render gebruikt deze lokale momentopname.\n // De oorspronkelijke projectie en tabelobjecten worden niet bevroren of gewijzigd.\n const lengte=tabellen.length;let open=true,gebruikt=false;oosRenderTabelTellers.snel++;oosRenderTabelTellers.open++;\n return{snel:true,zoek(positie){\n  if(!open||Object.getOwnPropertyDescriptor(projectie,'tables')?.value!==tabellen||tabellen.length!==lengte||typeof positie!=='number'||!Number.isFinite(positie))return origineel(positie);\n  gebruikt=true;let onder=0,boven=intervallen.length;while(onder<boven){const midden=(onder+boven)>>>1;if(intervallen[midden].start<=positie)onder=midden+1;else boven=midden}\n  let beste=null;for(let i=onder-1;i>=0&&maximum[i]>=positie;i--){const item=intervallen[i];if(item.einde>=positie&&(!beste||item.grootte<beste.grootte||item.grootte===beste.grootte&&item.volgorde<beste.volgorde))beste=item}return beste?.tabel??null;\n },sluit(){if(open){open=false;oosRenderTabelTellers.open--;if(gebruikt)oosRenderTabelTellers.gebruiktGesloten++}intervallen=[];maximum=[]}};\n}\n",
+    "productcode_gewijzigd": false,
+    "grens": "Private kandidaat H: verse lokale intervalzoeker uitsluitend binnen bestaande synchrone SDK-kolomgreep-useMemo, try/finally sluit. Geen live cachecontract; mutaties binnen de bekende pure renderberekening vallen buiten het contract. Onbekende prototype/methode/getterdata valt terug. Geen algemene Proxyherkenning."
+  },
+  "bouw": {
+    "code": 0,
+    "duur_s": 124.98323809192516,
+    "opdracht": [
+      "cargo",
+      "build",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "--release",
+      "--locked",
+      "--offline",
+      "--features",
+      "tauri/custom-protocol"
+    ],
+    "programma": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/native-e-renderinterval-kandidaat/open-office-studio-renderinterval-kandidaat",
+    "sha256": "ff01061afb9743b46f3d6446ce0619f9f23dd4c53cf6b90012f194de5c43c37d",
+    "frontend_uit_productbron": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/native-e-renderinterval-kandidaat/dist"
+  },
+  "controle": {
+    "geslaagd": true,
+    "ronden": [
+      {
+        "ronde": "1-E",
+        "geslaagd": true,
+        "meting": {
+          "tekens": 1110,
+          "interval_ms": 2,
+          "keyup_aantal": 1136,
+          "eerste_keyup_tot_frame_ms": 7269,
+          "laatste_keyup_tot_bron_ms": 157,
+          "laatste_keyup_tot_frame_ms": 897.9999999999964,
+          "begin_tot_bron_ms": 6790.000000000004,
+          "begin_tot_frame_ms": 7531,
+          "paginas": 65,
+          "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+          "wall_begin_tot_frame_ms": 7560,
+          "wall_verzonden_tot_frame_ms": 5704
+        },
+        "selectie": {
+          "waarde": {
+            "anchor": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1180
+            },
+            "head": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1172
+            }
+          },
+          "begin_tot_bron_en_twee_raf_ms": 1225,
+          "wall_ms": 1370
+        },
+        "cpu_invoer_selectie": [
+          {
+            "venster_ms": 7597,
+            "webkit_hoofdthread": {
+              "pid": 2960577,
+              "cpu_ms": 6970.0
+            }
+          },
+          {
+            "venster_ms": 1384,
+            "webkit_hoofdthread": {
+              "pid": 2960577,
+              "cpu_ms": 1150.0
+            }
+          }
+        ],
+        "undo_groepen": 1,
+        "documenttekst_exact_1110extra": true,
+        "tabellen_xml_exact": 128,
+        "styles_settings_bytegelijk": true,
+        "eigen_bron_ongewijzigd": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        },
+        "omgeving": {
+          "dpr": 1,
+          "zoom": "100%",
+          "fontHelper": "undefined",
+          "pixelHelper": "undefined"
+        }
+      },
+      {
+        "ronde": "2-H",
+        "geslaagd": true,
+        "meting": {
+          "tekens": 1110,
+          "interval_ms": 2,
+          "keyup_aantal": 1136,
+          "eerste_keyup_tot_frame_ms": 7349.999999999998,
+          "laatste_keyup_tot_bron_ms": 142,
+          "laatste_keyup_tot_frame_ms": 859,
+          "begin_tot_bron_ms": 6914,
+          "begin_tot_frame_ms": 7631,
+          "paginas": 65,
+          "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+          "wall_begin_tot_frame_ms": 7652,
+          "wall_verzonden_tot_frame_ms": 5799
+        },
+        "selectie": {
+          "waarde": {
+            "anchor": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1180
+            },
+            "head": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1172
+            }
+          },
+          "begin_tot_bron_en_twee_raf_ms": 1293.9999999999964,
+          "wall_ms": 1304
+        },
+        "cpu_invoer_selectie": [
+          {
+            "venster_ms": 7703,
+            "webkit_hoofdthread": {
+              "pid": 2960928,
+              "cpu_ms": 7140.0
+            }
+          },
+          {
+            "venster_ms": 1326,
+            "webkit_hoofdthread": {
+              "pid": 2960928,
+              "cpu_ms": 1260.0
+            }
+          }
+        ],
+        "undo_groepen": 1,
+        "documenttekst_exact_1110extra": true,
+        "tabellen_xml_exact": 128,
+        "styles_settings_bytegelijk": true,
+        "eigen_bron_ongewijzigd": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        },
+        "omgeving": {
+          "dpr": 1,
+          "zoom": "100%",
+          "fontHelper": "undefined",
+          "pixelHelper": "undefined"
+        }
+      },
+      {
+        "ronde": "3-H",
+        "geslaagd": true,
+        "meting": {
+          "tekens": 1110,
+          "interval_ms": 2,
+          "keyup_aantal": 1136,
+          "eerste_keyup_tot_frame_ms": 7365,
+          "laatste_keyup_tot_bron_ms": 155,
+          "laatste_keyup_tot_frame_ms": 889,
+          "begin_tot_bron_ms": 6927,
+          "begin_tot_frame_ms": 7661,
+          "paginas": 65,
+          "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+          "wall_begin_tot_frame_ms": 7685,
+          "wall_verzonden_tot_frame_ms": 5831
+        },
+        "selectie": {
+          "waarde": {
+            "anchor": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1180
+            },
+            "head": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1172
+            }
+          },
+          "begin_tot_bron_en_twee_raf_ms": 1204,
+          "wall_ms": 1237
+        },
+        "cpu_invoer_selectie": [
+          {
+            "venster_ms": 7747,
+            "webkit_hoofdthread": {
+              "pid": 2961254,
+              "cpu_ms": 7150.0
+            }
+          },
+          {
+            "venster_ms": 1340,
+            "webkit_hoofdthread": {
+              "pid": 2961254,
+              "cpu_ms": 1230.0
+            }
+          }
+        ],
+        "undo_groepen": 1,
+        "documenttekst_exact_1110extra": true,
+        "tabellen_xml_exact": 128,
+        "styles_settings_bytegelijk": true,
+        "eigen_bron_ongewijzigd": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        },
+        "omgeving": {
+          "dpr": 1,
+          "zoom": "100%",
+          "fontHelper": "undefined",
+          "pixelHelper": "undefined"
+        }
+      },
+      {
+        "ronde": "4-E",
+        "geslaagd": true,
+        "meting": {
+          "tekens": 1110,
+          "interval_ms": 2,
+          "keyup_aantal": 1136,
+          "eerste_keyup_tot_frame_ms": 7239.999999999998,
+          "laatste_keyup_tot_bron_ms": 137.00000000000364,
+          "laatste_keyup_tot_frame_ms": 816,
+          "begin_tot_bron_ms": 6714.000000000004,
+          "begin_tot_frame_ms": 7393,
+          "paginas": 65,
+          "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+          "wall_begin_tot_frame_ms": 7548,
+          "wall_verzonden_tot_frame_ms": 5658
+        },
+        "selectie": {
+          "waarde": {
+            "anchor": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1180
+            },
+            "head": {
+              "story": "body",
+              "paraId": "60638A83",
+              "offset": 1172
+            }
+          },
+          "begin_tot_bron_en_twee_raf_ms": 1198.0000000000036,
+          "wall_ms": 1211
+        },
+        "cpu_invoer_selectie": [
+          {
+            "venster_ms": 7590,
+            "webkit_hoofdthread": {
+              "pid": 2961595,
+              "cpu_ms": 6950.0
+            }
+          },
+          {
+            "venster_ms": 1224,
+            "webkit_hoofdthread": {
+              "pid": 2961595,
+              "cpu_ms": 1110.0
+            }
+          }
+        ],
+        "undo_groepen": 1,
+        "documenttekst_exact_1110extra": true,
+        "tabellen_xml_exact": 128,
+        "styles_settings_bytegelijk": true,
+        "eigen_bron_ongewijzigd": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        },
+        "omgeving": {
+          "dpr": 1,
+          "zoom": "100%",
+          "fontHelper": "undefined",
+          "pixelHelper": "undefined"
+        }
+      }
+    ],
+    "werkelijke_grepen_aantal": 27,
+    "werkelijke_grepen_exact": true,
+    "visueel": [
+      {
+        "referentie": 1,
+        "ronde": 2,
+        "volledig_verschil_bbox": [
+          285,
+          982,
+          800,
+          997
+        ],
+        "documentvak": [
+          0,
+          60,
+          1440,
+          979
+        ],
+        "documentvak_verschil_bbox": null
+      },
+      {
+        "referentie": 1,
+        "ronde": 3,
+        "volledig_verschil_bbox": null,
+        "documentvak": [
+          0,
+          60,
+          1440,
+          979
+        ],
+        "documentvak_verschil_bbox": null
+      },
+      {
+        "referentie": 1,
+        "ronde": 4,
+        "volledig_verschil_bbox": [
+          285,
+          982,
+          800,
+          997
+        ],
+        "documentvak": [
+          0,
+          60,
+          1440,
+          979
+        ],
+        "documentvak_verschil_bbox": null
+      }
+    ],
+    "gemiddelden_ms": {
+      "invoer_E": 7554,
+      "invoer_H": 7668.5,
+      "selectie_E": 1290.5,
+      "selectie_H": 1270.5
+    },
+    "grens": "Vier verse processen E/H/H/E met eigen XDG, vaste bevroren frontend; geen garantie op koude OS/fontcaches. Eindpunt renderlijst/bron plus twee rAF, geen fysieke paint/FPS of algemene prestatieacceptatie. CPUvenster bevat inspectie en geplande appachtergrondtaken. Geen volledige pakket/bodyopmaak/65pagina/platform/functiedekking."
+  },
+  "controle_extra": {
+    "geslaagd": true,
+    "E_contractfasen": [
+      {
+        "proef": "mutaties",
+        "fase": "initieel",
+        "tabellen": 128,
+        "vergelijkingen": 2613,
+        "arrayFrozen": false,
+        "vorige": null,
+        "bron_selectie_frame_exact": true
+      },
+      {
+        "proef": "mutaties",
+        "fase": "cel-gewijzigd",
+        "tabellen": 128,
+        "vergelijkingen": 2604,
+        "arrayFrozen": false,
+        "vorige": {
+          "zelfdeProjectie": false,
+          "zelfdeArray": false,
+          "oudeArrayMetadataNogExact": true
+        },
+        "bron_selectie_frame_exact": true
+      },
+      {
+        "proef": "mutaties",
+        "fase": "cel-undo",
+        "tabellen": 128,
+        "vergelijkingen": 1839,
+        "arrayFrozen": false,
+        "vorige": {
+          "zelfdeProjectie": false,
+          "zelfdeArray": false,
+          "oudeArrayMetadataNogExact": true
+        },
+        "bron_selectie_frame_exact": true
+      },
+      {
+        "proef": "mutaties",
+        "fase": "cel-redo",
+        "tabellen": 128,
+        "vergelijkingen": 1854,
+        "arrayFrozen": false,
+        "vorige": {
+          "zelfdeProjectie": false,
+          "zelfdeArray": false,
+          "oudeArrayMetadataNogExact": true
+        },
+        "bron_selectie_frame_exact": true
+      },
+      {
+        "proef": "mutaties",
+        "fase": "body-gewijzigd",
+        "tabellen": 128,
+        "vergelijkingen": 2622,
+        "arrayFrozen": false,
+        "vorige": {
+          "zelfdeProjectie": false,
+          "zelfdeArray": false,
+          "oudeArrayMetadataNogExact": true
+        },
+        "bron_selectie_frame_exact": true
+      },
+      {
+        "proef": "mutaties",
+        "fase": "body-undo",
+        "tabellen": 128,
+        "vergelijkingen": 1854,
+        "arrayFrozen": false,
+        "vorige": {
+          "zelfdeProjectie": false,
+          "zelfdeArray": false,
+          "oudeArrayMetadataNogExact": true
+        },
+        "bron_selectie_frame_exact": true
+      },
+      {
+        "proef": "mutaties",
+        "fase": "body-redo-einde",
+        "tabellen": 128,
+        "vergelijkingen": 4233,
+        "arrayFrozen": false,
+        "vorige": {
+          "zelfdeProjectie": false,
+          "zelfdeArray": false,
+          "oudeArrayMetadataNogExact": true
+        },
+        "bron_selectie_frame_exact": true
+      },
+      {
+        "proef": "wissel",
+        "fase": "rijk-voor-wissel",
+        "tabellen": 128,
+        "vergelijkingen": 2613,
+        "arrayFrozen": false,
+        "vorige": null,
+        "bron_selectie_frame_exact": true
+      },
+      {
+        "proef": "wissel",
+        "fase": "kopvoet-na-wissel",
+        "tabellen": 128,
+        "vergelijkingen": 1920,
+        "arrayFrozen": false,
+        "vorige": {
+          "zelfdeProjectie": false,
+          "zelfdeArray": false,
+          "oudeArrayMetadataNogExact": true
+        },
+        "bron_selectie_frame_exact": true
+      },
+      {
+        "proef": "wissel",
+        "fase": "kopvoet-eindviewport",
+        "tabellen": 128,
+        "vergelijkingen": 2496,
+        "arrayFrozen": false,
+        "vorige": {
+          "zelfdeProjectie": true,
+          "zelfdeArray": true,
+          "oudeArrayMetadataNogExact": true
+        },
+        "bron_selectie_frame_exact": true
+      }
+    ],
+    "E_lookupVergelijkingen": 24648,
+    "H_regressies": [
+      {
+        "proef": "mutaties",
+        "fasen": 7,
+        "scopes": {
+          "snel": 20,
+          "terugval": 0,
+          "gebruiktGesloten": 19,
+          "open": 0
+        },
+        "bron_selectie_frame_ankers_groen": true,
+        "export_document_styles_settings_exact_aan_E": true,
+        "kopvoetdelen_exact_aan_E": false,
+        "eigen_bron_bytegelijk": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      },
+      {
+        "proef": "wissel",
+        "fasen": 3,
+        "scopes": {
+          "snel": 8,
+          "terugval": 0,
+          "gebruiktGesloten": 7,
+          "open": 0
+        },
+        "bron_selectie_frame_ankers_groen": true,
+        "export_document_styles_settings_exact_aan_E": true,
+        "kopvoetdelen_exact_aan_E": true,
+        "eigen_bron_bytegelijk": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      },
+      {
+        "proef": "helpercontract",
+        "fasen": 3,
+        "scopes": {
+          "snel": 9,
+          "terugval": 0,
+          "gebruiktGesloten": 8,
+          "open": 0
+        },
+        "bron_selectie_frame_ankers_groen": true,
+        "export_document_styles_settings_exact_aan_E": true,
+        "kopvoetdelen_exact_aan_E": true,
+        "eigen_bron_bytegelijk": true,
+        "fouten": {
+          "gui": [],
+          "engine": [],
+          "console": []
+        }
+      }
+    ],
+    "benchmark_scopes": [
+      {
+        "ronde": "1-E",
+        "checkpoint_scopes": [
+          {
+            "snel": 0,
+            "terugval": 0,
+            "gebruiktGesloten": 0,
+            "open": 0
+          },
+          {
+            "snel": 0,
+            "terugval": 0,
+            "gebruiktGesloten": 0,
+            "open": 0
+          },
+          {
+            "snel": 0,
+            "terugval": 0,
+            "gebruiktGesloten": 0,
+            "open": 0
+          },
+          {
+            "snel": 0,
+            "terugval": 0,
+            "gebruiktGesloten": 0,
+            "open": 0
+          }
+        ]
+      },
+      {
+        "ronde": "2-H",
+        "checkpoint_scopes": [
+          {
+            "snel": 5,
+            "terugval": 0,
+            "gebruiktGesloten": 4,
+            "open": 0
+          },
+          {
+            "snel": 70,
+            "terugval": 0,
+            "gebruiktGesloten": 69,
+            "open": 0
+          },
+          {
+            "snel": 76,
+            "terugval": 0,
+            "gebruiktGesloten": 75,
+            "open": 0
+          },
+          {
+            "snel": 76,
+            "terugval": 0,
+            "gebruiktGesloten": 75,
+            "open": 0
+          }
+        ]
+      },
+      {
+        "ronde": "3-H",
+        "checkpoint_scopes": [
+          {
+            "snel": 5,
+            "terugval": 0,
+            "gebruiktGesloten": 4,
+            "open": 0
+          },
+          {
+            "snel": 70,
+            "terugval": 0,
+            "gebruiktGesloten": 69,
+            "open": 0
+          },
+          {
+            "snel": 77,
+            "terugval": 0,
+            "gebruiktGesloten": 76,
+            "open": 0
+          },
+          {
+            "snel": 77,
+            "terugval": 0,
+            "gebruiktGesloten": 76,
+            "open": 0
+          }
+        ]
+      },
+      {
+        "ronde": "4-E",
+        "checkpoint_scopes": [
+          {
+            "snel": 0,
+            "terugval": 0,
+            "gebruiktGesloten": 0,
+            "open": 0
+          },
+          {
+            "snel": 0,
+            "terugval": 0,
+            "gebruiktGesloten": 0,
+            "open": 0
+          },
+          {
+            "snel": 0,
+            "terugval": 0,
+            "gebruiktGesloten": 0,
+            "open": 0
+          },
+          {
+            "snel": 0,
+            "terugval": 0,
+            "gebruiktGesloten": 0,
+            "open": 0
+          }
+        ]
+      }
+    ],
+    "grenzen": [
+      "Live-cacheprototype afgewezen bij mid-scope mutatie; H alleen bekende synchrone SDK-render zonder mutator/await, finally sluit",
+      "Geen algemene Proxyveiligheid, native nestingfixture of uitgebreide getteracceptatie",
+      "149760 zoekmodellen inclusief nesting/overlap,14 scope/fallbackgevallen; native bekende128tabellen",
+      "Geen renderer buiten één eindviewport visueel geaccepteerd",
+      "Kandidaat niet voor productovername: geen overtuigende netto snelheidswinst"
+    ]
+  },
+  "behoud": {
+    "desktopreferenties_exact": 110,
+    "oudere_onderzoeksbinaries_exact": 5,
+    "dist_byte_mode_mtime_exact": 529,
+    "vendor_wasm_exact": true,
+    "productcode_gewijzigd": false,
+    "private_kandidaat_extra": 1,
+    "totaal_desktopreferenties": 111
+  },
+  "archief": "2026-12-02-writer-renderinterval-contract.tar.gz",
+  "archief_sha256": "7a9785fc32d0800d58de7a37afa1abff7eb83f8a53fdf71c2b972f5ba14e3101",
+  "leden": 126,
+  "manifest": {
+    "afhankelijkheden/basis-native.py": "b23523fefe6d201ad72dcd4c0aba79aae7436300cd48b50b05adf4b8b83f92f7",
+    "afhankelijkheden/bronbundel.json": "578819500eb96ccd4b65c69ca172fa9b00dace8a8bc880b0ee8b945679c23928",
+    "afhankelijkheden/helpers-v2.js": "b73eb4f20adfe025c8fad09c328ee909dc59c6ef90ae67cb4cc381fa39c1e780",
+    "afhankelijkheden/helpers-v3.js": "672779ce5694d609fec78295d4265e1a081a54e3ce85f7edfbce0ab4d7c36543",
+    "afhankelijkheden/index.d.mts": "71180d26f7d522d790f3bc33fff76f01a8f90761861c290e467c8c5bdb4d7554",
+    "afhankelijkheden/interval-model.json": "c55c30fa98e3092158a09958503aa5cd540f03954df6eac5524a2f6579dcdfdc",
+    "afhankelijkheden/kopvoet-prefix.docx": "f66a2b892059c6db579386d17b00aaefab4593fbb98d4c3c725983d3c97c9af7",
+    "afhankelijkheden/manifest.json": "e69b793dd86e6425473c56402ffccdd05a4128474e0e60a121359c210dea241c",
+    "afhankelijkheden/probe-diagnose.js": "776b294ee43bf695025d15bd489c5030920fff9baadc9990e0d2fb8b3020c4a8",
+    "afhankelijkheden/probe-v2.js": "788350ad9ceeebc694c278c6e14bb698f598e4bf2c9c857ab27f85e230dceeb0",
+    "afhankelijkheden/probe-v3.js": "6c4c39ce34dfc4f0634263f844d14262dfd1db732c34a20d0bc9d7b23461011a",
+    "afhankelijkheden/webkit_inspector.py": "91b9140e133162cac2e2c22a3b91884c13c6855f9bd0e7c49f6bebc25e35fe43",
+    "behoud.json": "2dbe812b0b9afcf63af9c03d9dca1e13a01fc669ff4adc2c17d3b3fabe196e80",
+    "behoud.py": "cd1d5d35974c7414c206486808ec2f44db2e4d5bbfa11c5eab1acb5dc9af3d76",
+    "bouw.json": "71c15180d16b813884ffec6b622f2ce635e0a9977c3773f0268b5395056033ad",
+    "bouw.log": "649dd5442e190297eba7b36da30355dd5bed6c491ea3c4993a3072ac7269dd5f",
+    "bouw.py": "b4a7c07e7c5a85c6eae4ba64853333b6de843d12e27d35287a5196f920b5d62d",
+    "contract/interval-helper.js": "f90108c88865cc491817c2eaaf3214eb82454b25b62c88767ca9cb135a3e4065",
+    "contract/lees-klasse.mjs": "6f8cb0e83a63b34c148dc6cdf995b978b8b9200f43ff88fb3d6afe201f4b6450",
+    "contract/mutatie-model.json": "df87c96155eb92f20e359eb2eedbd23e48b6ade197c14869a977ac89fd0b4b37",
+    "contract/mutatie-model.mjs": "8705fb2dc86c01f3252e28f49282df65165097413b30cc9dcd2a65011341b375",
+    "contract/native-mutaties/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "contract/native-mutaties/bewaard.docx": "593f68049b1bcb076184c30742b9d6d55b639efa3764b68abb3fd3874985301a",
+    "contract/native-mutaties/mutaties-gereed.png": "cc82763b34d05b9975bc4acc0f2fa7be7c43e34ab4cfc28eecde6258c0455fc9",
+    "contract/native-mutaties/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "contract/native-mutaties/rapport.json": "0da35af27ec6c7db72d914031ac5e2e3b7fc5f12992f2318980bfb9988b28671",
+    "contract/native-wissel/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "contract/native-wissel/kopvoet-bewaard.docx": "591ce10ac197bd4ce47dd9c258ef71cfb634c60b14a619235769220a57b1ef12",
+    "contract/native-wissel/kopvoet-gereed.png": "0edb562eb56c5c6aba574c2efe6f7c3326523ee0d9eb8d54cbcaad236c56c586",
+    "contract/native-wissel/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "contract/native-wissel/rapport.json": "7b70fc59d2f882af30935755716b16d096023e9ad5da292a20bc4b8d8cb9ccf1",
+    "contract/probe-contract.js": "9f0e5b40acf6f1fdf4ee5dc724283ee64ae470c766abde462f16fb15f0df63c0",
+    "contract/probe-mutaties.js": "2d819257d265e9b3e467c8e2c5c959fcb9a91a72419cda5a4430acef3e2999f8",
+    "contract/probe-wissel.js": "522bb8706ec8bc400754a39c1710abcfd5b48be41fbc6187af53ccd1ec55204b",
+    "contract/proef-mutaties.json": "c4784061409454c5d8dc028d5bf3d312f3ddfd3d779b33c1f5c4f57103a4e10f",
+    "contract/proef-mutaties.log": "f76f6a9613d7d4ac6b7cc0dc4b6a50b47eaccd0681842f900967d249a956f7b1",
+    "contract/proef-mutaties.py": "a40c0ccd58511c0c7b94118d098a8526f06a5a8393c0f321302261957bd8f2ba",
+    "contract/proef-wissel.json": "d1a02cffb147347058ef0b521bf37b23d0fd149933cfc36a48c412c8effae674",
+    "contract/proef-wissel.log": "b22542c9a56e94e7a72f3390003086f7b55b31a786c5bc1c96824594cb7fd2ca",
+    "contract/proef-wissel.py": "5fe313038e172b73c6038680f4a5fd702ceb690c902764c5d99a377f3ed585fb",
+    "contract/projectieklasse.json": "c76176fa67092ae0ff765d2c92cb7e2f1d2dd1a6dc168f07f9ab4806c3a0899a",
+    "contract/start-mutaties.py": "17a6e20f37cf1e5871ac28cc9af718a7812c5372eb2e44f90e710ea256bb4848",
+    "contract/start-wissel.py": "907a399378d6a40f6ed7715954c7cfbf2ed78f36052730093bb7fe01dcfc4d96",
+    "controle-extra.json": "6453a69f9579349a019200e7643c19367990f6badd95a3daec64e8b81ce30e7a",
+    "controle-extra.py": "bcfab8a5499c7e72a02689d7f63446d5f746ba18ffba9885d3a7a81f2bc9f95b",
+    "controle-scope-eerste.mjs": "fbf308bb5934079163a7ca589e35095452567f9f322bdf87c13ab2384510741f",
+    "controle-scope.mjs": "f8c7ef2fe14556501ddc7bdec6655d8b564fddcb04be09cbbb72ec0b403024e7",
+    "controle.json": "0723ac12c31e17331d3bae9c0445cec710f9615cdbbc2d09c059922a6ad8c830",
+    "controle.py": "8db2fd9711e9bdb7a099dff641015adf65748272955950588e8c9e75ad1da458",
+    "dist/assets/editors-BpYXvJ9w.js": "bc5df4b1479b4c19b73636630fb9449167f84363a5bafc17972938e208b18458",
+    "dist/assets/index-DierV_Wj.js": "f17d3baf307175d812cb1eca269ae76e5fb7c5c7abbb3e55ce81c104b5e160a4",
+    "eerste-helper.js": "51fd47d81b3513eb95977974fbfad06cac0828cf7525aca5830f6f6cd1510d29",
+    "kandidaat.json": "8aad428500fc8f39deaf0679f8182440de2794a6bbcf3d38e3974ab41782b39c",
+    "lees-loc-lezer.mjs": "32dc5bd0e9104d0439c8d75707279ff78e9ef62556a7e8bf5a8ae7e28f596e6a",
+    "lees-positielezer.mjs": "d43272e922b605e9a73fbb446ad9633ffc857d990dc4e440c748d68ac98e4830",
+    "lees-positieroute.mjs": "07b7b6a9b1c0184001f33ee490f2f3794c70d138b263fcb60d00e18d8a3ec826",
+    "loc-lezer-bron.json": "b4c3c3ba02ce13243595d2daf427edd0cbf43a97273382337439192cb95bffa8",
+    "maak.mjs": "b9064967f480b3ddced2f35052bf47e76979bfb76478ea6ce4c02237e345c260",
+    "model.json": "280f2643b5efc0baa0407b022dafd776b9d9cd3b76690f7a6cdbb65a01ce9ef8",
+    "model.mjs": "38a09b1c6b9c6c4f754d16e582429ca7bfc76c1c5c10aa2e41387f6da5e978be",
+    "native-1-E/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "native-1-E/bewaard.docx": "9891210cf4b34c7999e3f081f566f2688922b4fe5da23140fbacc8c220b894d3",
+    "native-1-E/invoer-gereed.png": "dbbcc56731a07eecf1f950a1eafb207f7201cfd85aefb8763f936e341b06299e",
+    "native-1-E/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "native-1-E/rapport.json": "7bfcdb350e59ea2cad532794d1c95af2b0229df6f884eaaf40c17779d08a22a0",
+    "native-1-E/selectie-gereed.png": "153b2e97dc0f28e36d403b8cf8f9076963211df7022acf76356db9839764b1d9",
+    "native-2-H/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "native-2-H/bewaard.docx": "055dd57eb9408d10cffdaa0b8769ebc99cdba85c0df75b9bf5e4761effd4036e",
+    "native-2-H/invoer-gereed.png": "dbbcc56731a07eecf1f950a1eafb207f7201cfd85aefb8763f936e341b06299e",
+    "native-2-H/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "native-2-H/rapport.json": "9a3593c27bd267ffdc2268dbe2b5ce2b352770c9c5864382c57f2d5ba8f47c27",
+    "native-2-H/selectie-gereed.png": "a9eba6178744b95517a042270ceba0eadc07ce608b8085eda580b6b5b6329696",
+    "native-3-H/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "native-3-H/bewaard.docx": "b61dbd7e477d1b60b9703e80c18c9423bc59d59a22405d55a4f60fc9d40ffebe",
+    "native-3-H/invoer-gereed.png": "3f9e63b6762261c2b6e99c1ecf671c6c7c30f4aa359cc49a85fc1bddc9f32786",
+    "native-3-H/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "native-3-H/rapport.json": "dd9a9ad68b78180c2ae6391fe0db815d5028acf224eec8062cbd71c9a06ceab9",
+    "native-3-H/selectie-gereed.png": "153b2e97dc0f28e36d403b8cf8f9076963211df7022acf76356db9839764b1d9",
+    "native-4-E/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "native-4-E/bewaard.docx": "85ae9c56ae0440bbda37b4c03ed254336cc84604249e3cb3db82ba830a221021",
+    "native-4-E/invoer-gereed.png": "3ff6324a1f2104f08335a6f8745248524a1eaafba1c78581152b613e44409355",
+    "native-4-E/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "native-4-E/rapport.json": "2326f98d4d970c0fae49e06f108c9da195814b94bf04a99836a2a2a73c3d38a4",
+    "native-4-E/selectie-gereed.png": "a9eba6178744b95517a042270ceba0eadc07ce608b8085eda580b6b5b6329696",
+    "native-helpercontract/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "native-helpercontract/kopvoet-bewaard.docx": "a419acfff2d1c57c814e3f8b156ec0e6977c1455832a015c68ff21d944b855f9",
+    "native-helpercontract/kopvoet-gereed.png": "0edb562eb56c5c6aba574c2efe6f7c3326523ee0d9eb8d54cbcaad236c56c586",
+    "native-helpercontract/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "native-helpercontract/rapport.json": "fd4160d3cb9361501bce2da6d43dc4c966ede25ede31cb63d78e059102f6b6f4",
+    "native-mutaties/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "native-mutaties/bewaard.docx": "d24221af3de54351697f352915dc5002d7f14736516883c16f348797e4dcdfce",
+    "native-mutaties/mutaties-gereed.png": "cc82763b34d05b9975bc4acc0f2fa7be7c43e34ab4cfc28eecde6258c0455fc9",
+    "native-mutaties/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "native-mutaties/rapport.json": "4261a934a3c760f5583ad62f37c506a6c989cdb80ded96c3b79ce4f6f13a0ec9",
+    "native-wissel/Ontwerpnotitie.docx": "f69528bf0ee7b1e2d89aff2e893a131696e0485dd494b2a7c15b16f55d95b7a5",
+    "native-wissel/kopvoet-bewaard.docx": "f08684979331ef48762e2311f5603a07f645b9062918a5d0ef42af16272b27d2",
+    "native-wissel/kopvoet-gereed.png": "db7d8c3647656da81da52ecf5a591aecaeb91f7b89f4f1eb4362a42985a8f9dc",
+    "native-wissel/programma.log": "76050053c4b02071888d4c96a42008c20783652c7d6b1762457f640578a0d413",
+    "native-wissel/rapport.json": "ceecf99eb855fcc0569662dd2bbed3cbde4081032bcb59a48c56494dda8c10f1",
+    "positielezer-bron.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "positieroute-bron.json": "0595f920d1766722f8774b9402ec06de0b60635a4b48dffdc0e67840abd05ba8",
+    "proef-1-E.log": "64a30d078a286a382c085132fc55f27f12ffdadbd68de663528616640f6fa5e5",
+    "proef-2-H.log": "2a11b469b720c37f74ce590175284ecd6ca2e93781df11ed9cefb20925b92be9",
+    "proef-3-H.log": "bd1c18e98c0e33ad87734f05528f4a6006f6e3df26a07cef05de8b4408e95cc4",
+    "proef-4-E.log": "94de88e368da899b4b291fa91e6b50a292156e723ca5f285cecb2367a22a66ae",
+    "proef-helpercontract.json": "51b06e41e6ce955ec35484685b86f7cea5d3f238ae3cecf735a0c60aa7c3f3ca",
+    "proef-helpercontract.log": "252e3a62a04c42a401acfeadc19161741d5a5b64e2d1829e1c35c01b9b001fc0",
+    "proef-helpercontract.py": "b342da8bb744bd7fe70716a9b71c6478269771fa6b6456e58a75342955dc087d",
+    "proef-mutaties.json": "fc7fe76a9ad91e29c840f9a4eaf3fa0c12e1bce0e04671db9a92b26210a138a2",
+    "proef-mutaties.log": "97adfb412b7aa19590b451c6f701851ffecc4f96694cd0a72831508d1a58175d",
+    "proef-mutaties.py": "958a5a2cd275824a94a4f05100e04272bb394d8efeef6a5adea6f8e44dd96189",
+    "proef-wissel.json": "eff2396f38b5235f38b79a537c5054a1114b02d04b142f890eac401c3f42a187",
+    "proef-wissel.log": "2d003b6110b1c82f1c52258d71fcbfb8fe3c45529233dea698f1dc1015b675a0",
+    "proef-wissel.py": "c7926dbdf4367214b9a6075f9d05af03a681dcf38636cd632d20070085adfbad",
+    "proef.py": "1e4401f48f326ed6024705e961333da4f0f04a5f96ac5ca951761d27212d2b72",
+    "reeks.json": "43f434edb7f899ef5306fe7f14fdb09a6fc2b4c474905a1ce5759341b1b96576",
+    "referenties-nacontrole.json": "00c0d18db5cc004bf125f8d31a4dd1afe499a64e3e359c784dcb3d18968b1c46",
+    "renderinterval.js": "e22212811273073b88072f355be60fff50fefc5b283c9c9a80bfddc799e91ff7",
+    "scope-eerste-afkeuring.json": "8121fc99fe650ece43111356c2807dcb217aecdf5c7f280786d45dbd2d399f6e",
+    "scope.json": "2ad7b8f67f45b875a9c6592c93534e0471fbb5119be6fcd2535a0344f6d60bcf",
+    "start-helpercontract.py": "f9b23be6119e6a597b1628a1941b7c6b9c2d9772119c63da192bf01acb63f59d",
+    "start-mutaties.py": "6268ee2d7b7a649d2a3c0f0a1d55cc1fc0d71ffb3739603ee6741e167046d754",
+    "start-reeks.py": "61ede44b0db2d127d45a859e7c5a14958d7a81b5ca259d9f8214e0f0e23b4d18",
+    "start-wissel.py": "3474ac6afa9c66797282d028d52aac041f20b8f6a77a7b4bab923af404f5a431",
+    "verpak.py": "5b2e2434c8cbad97bf4e1aeb0bf6f1f49d2e9d50ed13a5b74f128c331197e33a",
+    "verslag.md": "4d3d1061e1a476e404d2fb23bbf4b374d6703a31e111b7b2672330c64d2e943d"
+  }
+}
