@@ -24,6 +24,24 @@ export interface Treffer {
 export interface Zoekuitkomst {
   versie: string;
   treffers: Treffer[];
+  /** Bij zoeken met een reguliere expressie: het patroon, voor groepen (`$1`) in de vervangtekst. */
+  patroon?: RegExp;
+}
+
+/** Maakt van de zoektekst een reguliere expressie; een ongeldig patroon geeft een melding. */
+export function maakPatroon(zoek: string, hoofdletters: boolean): RegExp {
+  try {
+    return new RegExp(zoek, hoofdletters ? "gu" : "giu");
+  } catch (fout) {
+    throw new ZoekFout(fout instanceof Error ? fout.message : String(fout));
+  }
+}
+
+/** De treffers van een patroon in één tekst; lege treffers tellen niet mee. */
+export function patroonTreffers(tekst: string, patroon: RegExp): { start: number; end: number; tekst: string }[] {
+  const uit: { start: number; end: number; tekst: string }[] = [];
+  for (const m of tekst.matchAll(patroon)) if (m[0]) uit.push({ start: m.index, end: m.index + m[0].length, tekst: m[0] });
+  return uit;
 }
 
 /** Een melding voor de gebruiker (engine weigerde), geen programmeerfout. */
@@ -70,12 +88,29 @@ export async function zoekTreffers(
   hoofdletters: boolean,
   heleWoorden = false,
   pogingen = 3,
+  regex = false,
 ): Promise<Zoekuitkomst> {
   const inhoud = await api.readContent();
   if (!inhoud.ok) throw new ZoekFout(inhoud.failure.message);
   if (!zoek) return { versie: inhoud.version, treffers: [] };
   const dia = new Map(inhoud.slides.map((s, i) => [s.id, i + 1]));
   const volgorde = new Map(inhoud.stories.map((s, i) => [`${s.slideId}/${s.storyId}`, i]));
+  if (regex) {
+    // De gelezen tekst en de posities van de engine zijn beide UTF-16; het patroon zoekt dus direct in de tekst.
+    const patroon = maakPatroon(zoek, hoofdletters);
+    const gevonden: Treffer[] = [];
+    for (const s of inhoud.stories)
+      for (const m of patroonTreffers(s.text, patroon)) {
+        if (heleWoorden) {
+          const voor = Array.from(s.text.slice(Math.max(0, m.start - 2), m.start)).at(-1) ?? "";
+          const na = Array.from(s.text.slice(m.end, m.end + 2))[0] ?? "";
+          if (woordTeken.test(voor) || woordTeken.test(na)) continue;
+        }
+        gevonden.push({ dia: dia.get(s.slideId) ?? 0, slideId: s.slideId, shapeId: s.shapeId, storyId: s.storyId, ...m });
+        if (gevonden.length > 10_000) throw new ZoekLimietFout();
+      }
+    return { versie: inhoud.version, treffers: ordenTreffers(gevonden, volgorde), patroon };
+  }
   const verhalen = heleWoorden ? new Map(inhoud.stories.map((s) => [verhaalSleutel(s), s.text])) : null;
   const varianten = hoofdletters ? [zoek] : schrijfwijzen(inhoud.stories.map((s) => s.text), zoek);
   const treffers: Treffer[] = [];
@@ -85,7 +120,7 @@ export async function zoekTreffers(
     // Een nieuwere versie dan gelezen: de gebruiker typte tussendoor; opnieuw beginnen is veilig.
     if (r.version !== inhoud.version) {
       if (pogingen <= 1) throw new ZoekFout(r.version);
-      return zoekTreffers(api, zoek, hoofdletters, heleWoorden, pogingen - 1);
+      return zoekTreffers(api, zoek, hoofdletters, heleWoorden, pogingen - 1, regex);
     }
     if (r.truncated) throw new ZoekLimietFout();
     for (const { text, range } of r.matches) {
@@ -146,13 +181,15 @@ export async function vervang(
   door: string,
 ): Promise<number> {
   if (!treffers.length) return 0;
+  // Met een patroon mag de vervangtekst naar groepen verwijzen ($1, $<naam>).
+  const enkel = uitkomst.patroon ? new RegExp(uitkomst.patroon.source, uitkomst.patroon.flags.replace("g", "")) : null;
   const r = await api.applyEdits({
     expectVersion: uitkomst.versie,
     history: "separate",
     steps: treffers.map((t) => ({
       op: "replaceText" as const,
       target: { kind: "range" as const, slideId: t.slideId, shapeId: t.shapeId, storyId: t.storyId, start: t.start, end: t.end },
-      text: door,
+      text: enkel ? t.tekst.replace(enkel, door) : door,
     })),
   });
   if (!r.ok) throw new ZoekFout(r.failure.message);

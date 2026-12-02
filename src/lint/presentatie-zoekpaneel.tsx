@@ -31,6 +31,7 @@ export function PresentatieZoeken({
   const [door, setDoor] = useState("");
   const [hoofdletters, setHoofdletters] = useState(false);
   const [heleWoorden, setHeleWoorden] = useState(false);
+  const [regex, setRegex] = useState(false);
   const [status, setStatus] = useState("");
   const huidig = useRef<Treffer | null>(null);
   const bezig = useRef(false);
@@ -61,7 +62,7 @@ export function PresentatieZoeken({
 
   /** Selecteert de volgende (of vorige) treffer; geeft de statustekst. */
   const ga = async (terug: boolean) => {
-    const { treffers } = await zoekTreffers(api, zoek, hoofdletters, heleWoorden);
+    const { treffers } = await zoekTreffers(api, zoek, hoofdletters, heleWoorden, 3, regex);
     const i = volgendeIndex(treffers, huidig.current, terug, huidigeIndex() + 1);
     if (i < 0) {
       huidig.current = null;
@@ -90,7 +91,7 @@ export function PresentatieZoeken({
   };
 
   const vervangHuidige = async () => {
-    const uitkomst = await zoekTreffers(api, zoek, hoofdletters, heleWoorden);
+    const uitkomst = await zoekTreffers(api, zoek, hoofdletters, heleWoorden, 3, regex);
     const doel = huidig.current;
     const treffer = doel
       ? uitkomst.treffers.find(
@@ -107,7 +108,7 @@ export function PresentatieZoeken({
   };
 
   const allesVervangen = async () => {
-    const uitkomst = await zoekTreffers(api, zoek, hoofdletters, heleWoorden);
+    const uitkomst = await zoekTreffers(api, zoek, hoofdletters, heleWoorden, 3, regex);
     const aantal = await vervang(api, uitkomst, uitkomst.treffers, door);
     huidig.current = null;
     return aantal
@@ -187,6 +188,18 @@ export function PresentatieZoeken({
             }}
           />
           {t("writer:find.pane.wholeWords")}
+        </label>
+        <label className="rekenblad-vinkje">
+          <input
+            type="checkbox"
+            checked={regex}
+            onChange={(e) => {
+              setRegex(e.target.checked);
+              huidig.current = null;
+              setStatus("");
+            }}
+          />
+          {t("writer:find.pane.regex")}
         </label>
         <div className="rekenblad-knoppen">
           <button type="button" disabled={!zoek} onClick={() => void doe(() => ga(true))}>
