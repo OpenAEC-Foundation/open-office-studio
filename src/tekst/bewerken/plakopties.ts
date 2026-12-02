@@ -9,6 +9,7 @@
  */
 import type { YrsInlineFormatDelta } from "@betteroffice/docx/yrs";
 import { leesHtmlTabel } from "../../rekenblad/klembordLogica";
+import { rtfNaarHtml } from "../../import/rtfbestand";
 
 export type PlakKeuze = "behouden" | "samenvoegen" | "tekst";
 
@@ -340,4 +341,23 @@ export function tabelUitKlembord(html: string): string[][] | null {
   if (rijen.length === 1 && rijen[0].length === 1) return null;
   if (rijen.length > MAX_RIJEN || rijen[0].length > MAX_KOLOMMEN) return null;
   return rijen;
+}
+
+// --- RTF van het klembord -------------------------------------------------------
+
+/**
+ * De HTML waarmee het plakken werkt: de HTML van het klembord, of anders de
+ * RTF (zoals andere toepassingen die aanbieden) omgezet naar HTML. Leeg als
+ * er geen van beide is of de RTF niet te lezen valt.
+ */
+export function htmlUitKlembord(geef: (soort: string) => string | undefined): string {
+  const html = geef("text/html") ?? "";
+  if (html.trim()) return html;
+  const rtf = geef("text/rtf") || geef("application/rtf") || "";
+  if (!rtf) return "";
+  try {
+    return rtfNaarHtml(rtf);
+  } catch {
+    return "";
+  }
 }

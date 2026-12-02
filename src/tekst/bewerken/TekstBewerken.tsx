@@ -62,6 +62,7 @@ import { Herhaalmelding } from "./herhaalmelding";
 import {
   deltaUitHtml,
   heeftHtmlOpmaak,
+  htmlUitKlembord,
   koppelOpmaak,
   leesHtml,
   platteTekst,
@@ -426,7 +427,8 @@ export function TekstBewerken({
       const ref = api();
       const begin = huidigBereik(ref);
       if (!ref || !begin) return;
-      const html = e.clipboardData?.getData("text/html") ?? "";
+      // Zonder HTML op het klembord levert de RTF de opmaak.
+      const html = htmlUitKlembord((soort) => e.clipboardData?.getData(soort));
       const tekst = platteTekst(e.clipboardData?.getData("text/plain") ?? "");
       const alsTekst = Date.now() - plakAlsTekst.current < 1500;
       // Een tabel (zoals een kopie uit Rekenblad) wordt een echte tabel, niet

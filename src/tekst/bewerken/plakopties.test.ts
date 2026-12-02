@@ -5,6 +5,7 @@ import {
   cssKleur,
   deltaUitHtml,
   heeftHtmlOpmaak,
+  htmlUitKlembord,
   koppelOpmaak,
   leesHtml,
   platteTekst,
@@ -99,5 +100,45 @@ describe("tabel uit het klembord", () => {
   });
   it("geen tabel", () => {
     expect(tabelUitKlembord("<p>a</p>")).toBeNull();
+  });
+});
+
+describe("plakopties: RTF van het klembord", () => {
+  const klembord = (inhoud: Record<string, string>) => (soort: string) => inhoud[soort];
+  const rtf =
+    String.raw`{\rtf1\ansi\ansicpg1252{\colortbl;\red192\green0\blue0;}` +
+    String.raw`\pard Een {\b vet} {\i cursief} {\ul onder}\ulnone  {\cf1\fs32 rood} caf\'e9 a<b\par ` +
+    String.raw`\pard {\listtext\'95\tab}punt\par }` +
+    "\0";
+
+  it("zet RTF om als er geen HTML is; de opmaak blijft per teken behouden", () => {
+    const html = htmlUitKlembord(klembord({ "text/rtf": rtf, "text/plain": "x" }));
+    const gelezen = leesHtml(html);
+    expect(gelezen.tekst.split("\n")[0]).toBe("Een vet cursief onder rood café a<b");
+    expect(gelezen.opmaak[4]).toEqual({ bold: true });
+    expect(gelezen.opmaak[8]).toEqual({ italic: true });
+    expect(gelezen.opmaak[16]).toEqual({ underline: true });
+    expect(gelezen.opmaak[22]).toEqual({ color: "C00000", fontSize: 16 });
+    expect(gelezen.tekst).toContain("punt");
+    expect(heeftHtmlOpmaak(gelezen)).toBe(true);
+  });
+
+  it("verkiest de HTML van het klembord boven RTF", () => {
+    expect(htmlUitKlembord(klembord({ "text/html": "<p>a</p>", "text/rtf": rtf }))).toBe("<p>a</p>");
+  });
+
+  it("geeft niets zonder HTML en RTF, of bij onleesbare RTF", () => {
+    expect(htmlUitKlembord(klembord({ "text/plain": "a" }))).toBe("");
+    expect(htmlUitKlembord(klembord({ "text/rtf": "geen rtf" }))).toBe("");
+  });
+
+  it("maakt van een RTF-tabel een tabel om te plakken", () => {
+    const tabel =
+      String.raw`{\rtf1\ansi\trowd\cellx1000\cellx2000\pard\intbl A1\cell {\b B1}\cell\row ` +
+      String.raw`\trowd\cellx1000\cellx2000\pard\intbl A2\cell B2\cell\row}`;
+    expect(tabelUitKlembord(htmlUitKlembord(klembord({ "text/rtf": tabel })))).toEqual([
+      ["A1", "B1"],
+      ["A2", "B2"],
+    ]);
   });
 });
