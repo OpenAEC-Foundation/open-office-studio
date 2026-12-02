@@ -835,6 +835,7 @@
       "controlMethodUnsupported": "La méthode « {{method}} » du contrôle « {{control}} » n'est pas (encore) prise en charge."
     },
     "loadFailed": "Le formulaire n'a pas pu charger ses données : {{error}}",
+    "listLoadFailed": "Impossible de charger les options pour {{field}} : {{error}}",
     "toolbar": "Formulaire",
     "datasheet": "Feuille de données",
     "design": "Création",
@@ -862,7 +863,8 @@
       "invalidControlName": "« {{name}} » n'est pas un nom de contrôle valide (pas de ! . [ ou ]).",
       "duplicateName": "Le nom « {{name}} » est utilisé plusieurs fois.",
       "invalidButtonName": "Le nom de bouton « {{name}} » doit commencer par une lettre et ne contenir que des lettres, des chiffres et _.",
-      "empty": "Choisissez au moins un champ ou un bouton."
+      "empty": "Choisissez au moins un champ ou un bouton.",
+      "listIncomplete": "La liste déroulante pour {{field}} est incomplète : saisissez des options ou choisissez une table et un champ de valeur."
     }
   },
   "formDesigner": {
@@ -898,7 +900,19 @@
     "buttonHint": "Lors d'un clic, un bouton exécute la procédure VBA {{button}}_Click du module de formulaire.",
     "saveForm": "Enregistrer le formulaire",
     "saveAndOpen": "Enregistrer et ouvrir",
-    "buttonNamePlaceholder": "[NomBouton]"
+    "buttonNamePlaceholder": "[NomBouton]",
+    "control": "Contrôle",
+    "controlOf": "Contrôle pour {{field}}",
+    "controlTextBox": "Zone de texte",
+    "controlListFixed": "Liste déroulante (liste fixe)",
+    "controlListTable": "Liste déroulante (depuis une table)",
+    "listOptions": "Options pour {{field}}, une par ligne",
+    "listTable": "Table contenant les options pour {{field}}",
+    "listValueField": "Champ de valeur pour {{field}}",
+    "listDisplayField": "Champ d’affichage pour {{field}}",
+    "chooseTable": "Choisir une table…",
+    "chooseValueField": "Champ de valeur…",
+    "chooseDisplayField": "Champ d’affichage…"
   },
   "report": {
     "nameRequired": "Donnez un nom à l'état.",

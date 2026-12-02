@@ -809,6 +809,7 @@
       "controlMethodUnsupported": "Method ‘{{method}}’ of control ‘{{control}}’ is not supported (yet)."
     },
     "loadFailed": "The form could not load its data: {{error}}",
+    "listLoadFailed": "Δεν ήταν δυνατή η φόρτωση των επιλογών για το {{field}}: {{error}}",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -835,7 +836,8 @@
       "invalidControlName": "‘{{name}}’ is not a valid control name (no ! . [ or ]).",
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
-      "empty": "Choose at least one field or button."
+      "empty": "Choose at least one field or button.",
+      "listIncomplete": "Η αναπτυσσόμενη λίστα για το {{field}} είναι ελλιπής: εισαγάγετε επιλογές ή επιλέξτε πίνακα και πεδίο τιμής."
     }
   },
   "formDesigner": {
@@ -871,7 +873,19 @@
     "buttonHint": "When clicked, a button runs the VBA procedure {{button}}_Click from the form module.",
     "saveForm": "Save form",
     "saveAndOpen": "Save and open",
-    "buttonNamePlaceholder": "[ButtonName]"
+    "buttonNamePlaceholder": "[ButtonName]",
+    "control": "Στοιχείο ελέγχου",
+    "controlOf": "Στοιχείο ελέγχου για το {{field}}",
+    "controlTextBox": "Πλαίσιο κειμένου",
+    "controlListFixed": "Αναπτυσσόμενη λίστα (σταθερή λίστα)",
+    "controlListTable": "Αναπτυσσόμενη λίστα (από πίνακα)",
+    "listOptions": "Επιλογές για το {{field}}, μία ανά γραμμή",
+    "listTable": "Πίνακας με τις επιλογές για το {{field}}",
+    "listValueField": "Πεδίο τιμής για το {{field}}",
+    "listDisplayField": "Πεδίο εμφάνισης για το {{field}}",
+    "chooseTable": "Επιλέξτε πίνακα…",
+    "chooseValueField": "Πεδίο τιμής…",
+    "chooseDisplayField": "Πεδίο εμφάνισης…"
   },
   "report": {
     "nameRequired": "Give the report a name.",

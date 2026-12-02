@@ -783,6 +783,7 @@
       "controlMethodUnsupported": "（暂）不支持控件“{{control}}”的方法“{{method}}”。"
     },
     "loadFailed": "窗体无法加载其数据：{{error}}",
+    "listLoadFailed": "无法加载 {{field}} 的选项：{{error}}",
     "toolbar": "窗体",
     "datasheet": "数据表",
     "design": "设计",
@@ -808,7 +809,8 @@
       "invalidControlName": "“{{name}}”不是有效的控件名称（不能包含 ! . [ 或 ]）。",
       "duplicateName": "名称“{{name}}”被使用了多次。",
       "invalidButtonName": "按钮名称“{{name}}”必须以字母开头，且只能包含字母、数字和 _。",
-      "empty": "请至少选择一个字段或按钮。"
+      "empty": "请至少选择一个字段或按钮。",
+      "listIncomplete": "{{field}} 的下拉列表不完整：请输入选项，或选择一个表和一个值字段。"
     }
   },
   "formDesigner": {
@@ -844,7 +846,19 @@
     "buttonHint": "单击按钮时，会运行窗体模块中的 VBA 过程 {{button}}_Click。",
     "saveForm": "保存窗体",
     "saveAndOpen": "保存并打开",
-    "buttonNamePlaceholder": "[按钮名称]"
+    "buttonNamePlaceholder": "[按钮名称]",
+    "control": "控件",
+    "controlOf": "{{field}} 的控件",
+    "controlTextBox": "文本框",
+    "controlListFixed": "下拉列表（固定列表）",
+    "controlListTable": "下拉列表（来自表）",
+    "listOptions": "{{field}} 的选项，每行一个",
+    "listTable": "包含 {{field}} 选项的表",
+    "listValueField": "{{field}} 的值字段",
+    "listDisplayField": "{{field}} 的显示字段",
+    "chooseTable": "选择表…",
+    "chooseValueField": "值字段…",
+    "chooseDisplayField": "显示字段…"
   },
   "report": {
     "nameRequired": "请为报表命名。",

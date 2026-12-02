@@ -913,6 +913,7 @@
       "controlMethodUnsupported": "Method ‘{{method}}’ of control ‘{{control}}’ is not supported (yet)."
     },
     "loadFailed": "The form could not load its data: {{error}}",
+    "listLoadFailed": "تعذّر تحميل خيارات الحقل {{field}}: {{error}}",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -943,7 +944,8 @@
       "invalidControlName": "‘{{name}}’ is not a valid control name (no ! . [ or ]).",
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
-      "empty": "Choose at least one field or button."
+      "empty": "Choose at least one field or button.",
+      "listIncomplete": "القائمة المنسدلة للحقل {{field}} غير مكتملة: أدخل الخيارات أو اختر جدولًا وحقل قيمة."
     }
   },
   "formDesigner": {
@@ -979,7 +981,19 @@
     "buttonHint": "When clicked, a button runs the VBA procedure {{button}}_Click from the form module.",
     "saveForm": "Save form",
     "saveAndOpen": "Save and open",
-    "buttonNamePlaceholder": "[ButtonName]"
+    "buttonNamePlaceholder": "[ButtonName]",
+    "control": "عنصر التحكم",
+    "controlOf": "عنصر التحكم للحقل {{field}}",
+    "controlTextBox": "مربع نص",
+    "controlListFixed": "قائمة منسدلة (قائمة ثابتة)",
+    "controlListTable": "قائمة منسدلة (من جدول)",
+    "listOptions": "خيارات الحقل {{field}}، خيار واحد في كل سطر",
+    "listTable": "الجدول الذي يحتوي على خيارات الحقل {{field}}",
+    "listValueField": "حقل القيمة للحقل {{field}}",
+    "listDisplayField": "حقل العرض للحقل {{field}}",
+    "chooseTable": "اختر جدولًا…",
+    "chooseValueField": "حقل القيمة…",
+    "chooseDisplayField": "حقل العرض…"
   },
   "report": {
     "nameRequired": "Give the report a name.",

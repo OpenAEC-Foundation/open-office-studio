@@ -783,6 +783,7 @@
       "controlMethodUnsupported": "(ຊົ່ວຄາວ) ຍັງບໍ່ຮອງຮັບເມທອດ “{{method}}” ຂອງຕົວຄວບຄຸມ “{{control}}”."
     },
     "loadFailed": "ຟອມບໍ່ສາມາດໂຫຼດຂໍ້ມູນຂອງມັນໄດ້: {{error}}",
+    "listLoadFailed": "ບໍ່ສາມາດໂຫຼດຕົວເລືອກສຳລັບ {{field}} ໄດ້: {{error}}",
     "toolbar": "ຟອມ",
     "datasheet": "ແຜ່ນຂໍ້ມູນ",
     "design": "ອອກແບບ",
@@ -808,7 +809,8 @@
       "invalidControlName": "“{{name}}” ບໍ່ແມ່ນຊື່ຕົວຄວບຄຸມທີ່ຖືກຕ້ອງ (ບໍ່ສາມາດມີ ! . [ ຫຼື ]).",
       "duplicateName": "ຊື່ “{{name}}” ຖືກນຳໃຊ້ຊ້ຳກັນຫຼາຍຄັ້ງ.",
       "invalidButtonName": "ຊື່ປຸ່ມ “{{name}}” ຕ້ອງເລີ່ມຕົ້ນດ້ວຍຕົວອັກສອນ ແລະ ປະກອບມີສະເພາະຕົວອັກສອນ, ຕົວເລກ ແລະ _ ເທົ່ານັ້ນ.",
-      "empty": "ກະລຸນາເລືອກຢ່າງໜ້ອຍໜຶ່ງຊ່ອງຂໍ້ມູນ ຫຼື ໜຶ່ງປຸ່ມ."
+      "empty": "ກະລຸນາເລືອກຢ່າງໜ້ອຍໜຶ່ງຊ່ອງຂໍ້ມູນ ຫຼື ໜຶ່ງປຸ່ມ.",
+      "listIncomplete": "ລາຍການແບບເລື່ອນລົງສຳລັບ {{field}} ຍັງບໍ່ຄົບຖ້ວນ: ໃຫ້ປ້ອນຕົວເລືອກ ຫຼື ເລືອກຕາຕະລາງ ແລະ ຊ່ອງຄ່າ."
     }
   },
   "formDesigner": {
@@ -844,7 +846,19 @@
     "buttonHint": "ເມື່ອຄລິກປຸ່ມ, ໂປຣຊີເຈີ VBA {{button}}_Click ໃນໂມດູນຟອມຈະຖືກດຳເນີນການ.",
     "saveForm": "ບັນທຶກຟອມ",
     "saveAndOpen": "ບັນທຶກ ແລະ ເປີດ",
-    "buttonNamePlaceholder": "[ຊື່ປຸ່ມ]"
+    "buttonNamePlaceholder": "[ຊື່ປຸ່ມ]",
+    "control": "ຕົວຄວບຄຸມ",
+    "controlOf": "ຕົວຄວບຄຸມສຳລັບ {{field}}",
+    "controlTextBox": "ກ່ອງຂໍ້ຄວາມ",
+    "controlListFixed": "ລາຍການແບບເລື່ອນລົງ (ລາຍການຄົງທີ່)",
+    "controlListTable": "ລາຍການແບບເລື່ອນລົງ (ຈາກຕາຕະລາງ)",
+    "listOptions": "ຕົວເລືອກສຳລັບ {{field}}, ແຖວລະໜຶ່ງຕົວເລືອກ",
+    "listTable": "ຕາຕະລາງທີ່ມີຕົວເລືອກສຳລັບ {{field}}",
+    "listValueField": "ຊ່ອງຄ່າສຳລັບ {{field}}",
+    "listDisplayField": "ຊ່ອງສະແດງຜົນສຳລັບ {{field}}",
+    "chooseTable": "ເລືອກຕາຕະລາງ…",
+    "chooseValueField": "ຊ່ອງຄ່າ…",
+    "chooseDisplayField": "ຊ່ອງສະແດງຜົນ…"
   },
   "report": {
     "nameRequired": "ກະລຸນາຕັ້ງຊື່ລາຍງານ.",

@@ -835,6 +835,7 @@
       "controlMethodUnsupported": "El método ‘{{method}}’ del control ‘{{control}}’ no se admite (todavía)."
     },
     "loadFailed": "El formulario no pudo cargar sus datos: {{error}}",
+    "listLoadFailed": "No se pudieron cargar las opciones para {{field}}: {{error}}",
     "toolbar": "Formulario",
     "datasheet": "Hoja de datos",
     "design": "Diseño",
@@ -862,7 +863,8 @@
       "invalidControlName": "‘{{name}}’ no es un nombre de control válido (sin ! . [ ni ]).",
       "duplicateName": "El nombre ‘{{name}}’ se usa más de una vez.",
       "invalidButtonName": "El nombre de botón ‘{{name}}’ debe empezar por una letra y contener solo letras, dígitos y _.",
-      "empty": "Elija al menos un campo o botón."
+      "empty": "Elija al menos un campo o botón.",
+      "listIncomplete": "La lista desplegable para {{field}} está incompleta: introduzca opciones o elija una tabla y un campo de valor."
     }
   },
   "formDesigner": {
@@ -898,7 +900,19 @@
     "buttonHint": "Al hacer clic, un botón ejecuta el procedimiento VBA {{button}}_Click del módulo de formulario.",
     "saveForm": "Guardar formulario",
     "saveAndOpen": "Guardar y abrir",
-    "buttonNamePlaceholder": "[NombreBotón]"
+    "buttonNamePlaceholder": "[NombreBotón]",
+    "control": "Control",
+    "controlOf": "Control para {{field}}",
+    "controlTextBox": "Cuadro de texto",
+    "controlListFixed": "Lista desplegable (lista fija)",
+    "controlListTable": "Lista desplegable (desde una tabla)",
+    "listOptions": "Opciones para {{field}}, una por línea",
+    "listTable": "Tabla con las opciones para {{field}}",
+    "listValueField": "Campo de valor para {{field}}",
+    "listDisplayField": "Campo de visualización para {{field}}",
+    "chooseTable": "Elija una tabla…",
+    "chooseValueField": "Campo de valor…",
+    "chooseDisplayField": "Campo de visualización…"
   },
   "report": {
     "nameRequired": "Asigne un nombre al informe.",

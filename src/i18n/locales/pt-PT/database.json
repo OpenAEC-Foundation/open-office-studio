@@ -835,6 +835,7 @@
       "controlMethodUnsupported": "Method ‘{{method}}’ of control ‘{{control}}’ is not supported (yet)."
     },
     "loadFailed": "The form could not load its data: {{error}}",
+    "listLoadFailed": "Não foi possível carregar as opções para {{field}}: {{error}}",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -862,7 +863,8 @@
       "invalidControlName": "‘{{name}}’ is not a valid control name (no ! . [ or ]).",
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
-      "empty": "Choose at least one field or button."
+      "empty": "Choose at least one field or button.",
+      "listIncomplete": "A lista pendente para {{field}} está incompleta: introduza opções ou escolha uma tabela e um campo de valor."
     }
   },
   "formDesigner": {
@@ -898,7 +900,19 @@
     "buttonHint": "When clicked, a button runs the VBA procedure {{button}}_Click from the form module.",
     "saveForm": "Save form",
     "saveAndOpen": "Save and open",
-    "buttonNamePlaceholder": "[ButtonName]"
+    "buttonNamePlaceholder": "[ButtonName]",
+    "control": "Controlo",
+    "controlOf": "Controlo para {{field}}",
+    "controlTextBox": "Caixa de texto",
+    "controlListFixed": "Lista pendente (lista fixa)",
+    "controlListTable": "Lista pendente (de uma tabela)",
+    "listOptions": "Opções para {{field}}, uma por linha",
+    "listTable": "Tabela com as opções para {{field}}",
+    "listValueField": "Campo de valor para {{field}}",
+    "listDisplayField": "Campo de apresentação para {{field}}",
+    "chooseTable": "Escolha uma tabela…",
+    "chooseValueField": "Campo de valor…",
+    "chooseDisplayField": "Campo de apresentação…"
   },
   "report": {
     "nameRequired": "Give the report a name.",

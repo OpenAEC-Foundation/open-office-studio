@@ -809,6 +809,7 @@
       "controlMethodUnsupported": "Die Methode ‘{{method}}’ des Steuerelements ‘{{control}}’ wird (noch) nicht unterstützt."
     },
     "loadFailed": "Das Formular konnte seine Daten nicht laden: {{error}}",
+    "listLoadFailed": "Die Optionen für {{field}} konnten nicht geladen werden: {{error}}",
     "toolbar": "Formular",
     "datasheet": "Datenblatt",
     "design": "Entwurf",
@@ -835,7 +836,8 @@
       "invalidControlName": "‘{{name}}’ ist kein gültiger Steuerelementname (kein ! . [ oder ]).",
       "duplicateName": "Der Name ‘{{name}}’ wird mehrfach verwendet.",
       "invalidButtonName": "Der Schaltflächenname ‘{{name}}’ muss mit einem Buchstaben beginnen und darf nur Buchstaben, Ziffern und _ enthalten.",
-      "empty": "Wählen Sie mindestens ein Feld oder eine Schaltfläche."
+      "empty": "Wählen Sie mindestens ein Feld oder eine Schaltfläche.",
+      "listIncomplete": "Die Auswahlliste für {{field}} ist unvollständig: Optionen eingeben oder eine Tabelle und ein Wertfeld wählen."
     }
   },
   "formDesigner": {
@@ -871,7 +873,19 @@
     "buttonHint": "Beim Klicken führt eine Schaltfläche die VBA-Prozedur {{button}}_Click aus dem Formularmodul aus.",
     "saveForm": "Formular speichern",
     "saveAndOpen": "Speichern und öffnen",
-    "buttonNamePlaceholder": "[SchaltflächenName]"
+    "buttonNamePlaceholder": "[SchaltflächenName]",
+    "control": "Steuerelement",
+    "controlOf": "Steuerelement für {{field}}",
+    "controlTextBox": "Textfeld",
+    "controlListFixed": "Auswahlliste (feste Liste)",
+    "controlListTable": "Auswahlliste (aus Tabelle)",
+    "listOptions": "Optionen für {{field}}, eine pro Zeile",
+    "listTable": "Tabelle mit den Optionen für {{field}}",
+    "listValueField": "Wertfeld für {{field}}",
+    "listDisplayField": "Anzeigefeld für {{field}}",
+    "chooseTable": "Tabelle wählen…",
+    "chooseValueField": "Wertfeld…",
+    "chooseDisplayField": "Anzeigefeld…"
   },
   "report": {
     "nameRequired": "Geben Sie dem Bericht einen Namen.",

@@ -809,6 +809,7 @@
       "controlMethodUnsupported": "Metoden ‘{{method}}’ för kontrollen ‘{{control}}’ stöds inte (ännu)."
     },
     "loadFailed": "Formuläret kunde inte läsa in sina data: {{error}}",
+    "listLoadFailed": "Alternativen för {{field}} kunde inte läsas in: {{error}}",
     "toolbar": "Formulär",
     "datasheet": "Datablad",
     "design": "Design",
@@ -835,7 +836,8 @@
       "invalidControlName": "‘{{name}}’ är inte ett giltigt kontrollnamn (inga ! . [ eller ]).",
       "duplicateName": "Namnet ‘{{name}}’ används mer än en gång.",
       "invalidButtonName": "Knappnamnet ‘{{name}}’ måste börja med en bokstav och får bara innehålla bokstäver, siffror och _.",
-      "empty": "Välj minst ett fält eller en knapp."
+      "empty": "Välj minst ett fält eller en knapp.",
+      "listIncomplete": "Listrutan för {{field}} är ofullständig: ange alternativ eller välj en tabell och ett värdefält."
     }
   },
   "formDesigner": {
@@ -871,7 +873,19 @@
     "buttonHint": "När du klickar på en knapp körs VBA-proceduren {{button}}_Click från formulärmodulen.",
     "saveForm": "Spara formulär",
     "saveAndOpen": "Spara och öppna",
-    "buttonNamePlaceholder": "[Knappnamn]"
+    "buttonNamePlaceholder": "[Knappnamn]",
+    "control": "Kontroll",
+    "controlOf": "Kontroll för {{field}}",
+    "controlTextBox": "Textruta",
+    "controlListFixed": "Listruta (fast lista)",
+    "controlListTable": "Listruta (från tabell)",
+    "listOptions": "Alternativ för {{field}}, ett per rad",
+    "listTable": "Tabell med alternativen för {{field}}",
+    "listValueField": "Värdefält för {{field}}",
+    "listDisplayField": "Visningsfält för {{field}}",
+    "chooseTable": "Välj en tabell…",
+    "chooseValueField": "Värdefält…",
+    "chooseDisplayField": "Visningsfält…"
   },
   "report": {
     "nameRequired": "Ge rapporten ett namn.",

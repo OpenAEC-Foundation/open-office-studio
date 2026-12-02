@@ -809,6 +809,7 @@
       "controlMethodUnsupported": "Metoden ‘{{method}}’ for kontrolelementet ‘{{control}}’ understøttes ikke (endnu)."
     },
     "loadFailed": "Formularen kunne ikke indlæse sine data: {{error}}",
+    "listLoadFailed": "Valgmulighederne for {{field}} kunne ikke indlæses: {{error}}",
     "toolbar": "Formular",
     "datasheet": "Dataark",
     "design": "Design",
@@ -835,7 +836,8 @@
       "invalidControlName": "‘{{name}}’ er ikke et gyldigt navn på et kontrolelement (ingen ! . [ eller ]).",
       "duplicateName": "Navnet ‘{{name}}’ bruges mere end én gang.",
       "invalidButtonName": "Knapnavnet ‘{{name}}’ skal starte med et bogstav og må kun indeholde bogstaver, cifre og _.",
-      "empty": "Vælg mindst ét felt eller én knap."
+      "empty": "Vælg mindst ét felt eller én knap.",
+      "listIncomplete": "Rullelisten for {{field}} er ufuldstændig: angiv valgmuligheder, eller vælg en tabel og et værdifelt."
     }
   },
   "formDesigner": {
@@ -871,7 +873,19 @@
     "buttonHint": "Når der klikkes på en knap, kører den VBA-proceduren {{button}}_Click fra formularmodulet.",
     "saveForm": "Gem formular",
     "saveAndOpen": "Gem og åbn",
-    "buttonNamePlaceholder": "[Knapnavn]"
+    "buttonNamePlaceholder": "[Knapnavn]",
+    "control": "Kontrolelement",
+    "controlOf": "Kontrolelement til {{field}}",
+    "controlTextBox": "Tekstfelt",
+    "controlListFixed": "Rulleliste (fast liste)",
+    "controlListTable": "Rulleliste (fra tabel)",
+    "listOptions": "Valgmuligheder for {{field}}, én pr. linje",
+    "listTable": "Tabel med valgmulighederne for {{field}}",
+    "listValueField": "Værdifelt for {{field}}",
+    "listDisplayField": "Visningsfelt for {{field}}",
+    "chooseTable": "Vælg en tabel…",
+    "chooseValueField": "Værdifelt…",
+    "chooseDisplayField": "Visningsfelt…"
   },
   "report": {
     "nameRequired": "Giv rapporten et navn.",

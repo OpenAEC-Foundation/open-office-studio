@@ -809,6 +809,7 @@
       "controlMethodUnsupported": "Method ‘{{method}}’ of control ‘{{control}}’ is not supported (yet)."
     },
     "loadFailed": "The form could not load its data: {{error}}",
+    "listLoadFailed": "Kentän {{field}} vaihtoehtoja ei voitu ladata: {{error}}",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -835,7 +836,8 @@
       "invalidControlName": "‘{{name}}’ is not a valid control name (no ! . [ or ]).",
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
-      "empty": "Choose at least one field or button."
+      "empty": "Choose at least one field or button.",
+      "listIncomplete": "Kentän {{field}} avattava luettelo on puutteellinen: anna vaihtoehdot tai valitse taulu ja arvokenttä."
     }
   },
   "formDesigner": {
@@ -871,7 +873,19 @@
     "buttonHint": "When clicked, a button runs the VBA procedure {{button}}_Click from the form module.",
     "saveForm": "Save form",
     "saveAndOpen": "Save and open",
-    "buttonNamePlaceholder": "[ButtonName]"
+    "buttonNamePlaceholder": "[ButtonName]",
+    "control": "Ohjausobjekti",
+    "controlOf": "Kentän {{field}} ohjausobjekti",
+    "controlTextBox": "Tekstiruutu",
+    "controlListFixed": "Avattava luettelo (kiinteä luettelo)",
+    "controlListTable": "Avattava luettelo (taulusta)",
+    "listOptions": "Kentän {{field}} vaihtoehdot, yksi riviä kohden",
+    "listTable": "Taulu, jossa kentän {{field}} vaihtoehdot ovat",
+    "listValueField": "Kentän {{field}} arvokenttä",
+    "listDisplayField": "Kentän {{field}} näyttökenttä",
+    "chooseTable": "Valitse taulu…",
+    "chooseValueField": "Arvokenttä…",
+    "chooseDisplayField": "Näyttökenttä…"
   },
   "report": {
     "nameRequired": "Give the report a name.",

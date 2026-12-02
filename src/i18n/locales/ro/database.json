@@ -835,6 +835,7 @@
       "controlMethodUnsupported": "Method ‘{{method}}’ of control ‘{{control}}’ is not supported (yet)."
     },
     "loadFailed": "The form could not load its data: {{error}}",
+    "listLoadFailed": "Opțiunile pentru {{field}} nu au putut fi încărcate: {{error}}",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -862,7 +863,8 @@
       "invalidControlName": "‘{{name}}’ is not a valid control name (no ! . [ or ]).",
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
-      "empty": "Choose at least one field or button."
+      "empty": "Choose at least one field or button.",
+      "listIncomplete": "Lista verticală pentru {{field}} este incompletă: introduceți opțiuni sau alegeți un tabel și un câmp de valoare."
     }
   },
   "formDesigner": {
@@ -898,7 +900,19 @@
     "buttonHint": "When clicked, a button runs the VBA procedure {{button}}_Click from the form module.",
     "saveForm": "Save form",
     "saveAndOpen": "Save and open",
-    "buttonNamePlaceholder": "[ButtonName]"
+    "buttonNamePlaceholder": "[ButtonName]",
+    "control": "Control",
+    "controlOf": "Control pentru {{field}}",
+    "controlTextBox": "Casetă text",
+    "controlListFixed": "Listă verticală (listă fixă)",
+    "controlListTable": "Listă verticală (din tabel)",
+    "listOptions": "Opțiuni pentru {{field}}, câte una pe linie",
+    "listTable": "Tabelul cu opțiunile pentru {{field}}",
+    "listValueField": "Câmp de valoare pentru {{field}}",
+    "listDisplayField": "Câmp afișat pentru {{field}}",
+    "chooseTable": "Alegeți un tabel…",
+    "chooseValueField": "Câmp de valoare…",
+    "chooseDisplayField": "Câmp afișat…"
   },
   "report": {
     "nameRequired": "Give the report a name.",

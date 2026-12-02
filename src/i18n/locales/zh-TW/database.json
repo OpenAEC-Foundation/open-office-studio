@@ -783,6 +783,7 @@
       "controlMethodUnsupported": "Method ‘{{method}}’ of control ‘{{control}}’ is not supported (yet)."
     },
     "loadFailed": "The form could not load its data: {{error}}",
+    "listLoadFailed": "無法載入 {{field}} 的選項：{{error}}",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -808,7 +809,8 @@
       "invalidControlName": "‘{{name}}’ is not a valid control name (no ! . [ or ]).",
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
-      "empty": "Choose at least one field or button."
+      "empty": "Choose at least one field or button.",
+      "listIncomplete": "{{field}} 的下拉式清單不完整：請輸入選項，或選擇一個資料表和一個值欄位。"
     }
   },
   "formDesigner": {
@@ -844,7 +846,19 @@
     "buttonHint": "When clicked, a button runs the VBA procedure {{button}}_Click from the form module.",
     "saveForm": "Save form",
     "saveAndOpen": "Save and open",
-    "buttonNamePlaceholder": "[ButtonName]"
+    "buttonNamePlaceholder": "[ButtonName]",
+    "control": "控制項",
+    "controlOf": "{{field}} 的控制項",
+    "controlTextBox": "文字方塊",
+    "controlListFixed": "下拉式清單（固定清單）",
+    "controlListTable": "下拉式清單（來自資料表）",
+    "listOptions": "{{field}} 的選項，每行一個",
+    "listTable": "包含 {{field}} 選項的資料表",
+    "listValueField": "{{field}} 的值欄位",
+    "listDisplayField": "{{field}} 的顯示欄位",
+    "chooseTable": "選擇資料表…",
+    "chooseValueField": "值欄位…",
+    "chooseDisplayField": "顯示欄位…"
   },
   "report": {
     "nameRequired": "Give the report a name.",

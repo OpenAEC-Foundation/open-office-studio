@@ -11,7 +11,19 @@ import { ChevronFirst, ChevronLast, ChevronLeft, ChevronRight, Plus, Save, Table
 import type { HostWaarde } from "../../../vba/src/host.ts";
 import type { QueryResultaat, TabelSchema, VeldSchema, Veldsoort, Waarde, Werkkopie } from "../werkkopie/contract.ts";
 import { bewerkbaar, bewerkTekst, leesbareFout, leesInvoer, SOORTNAMEN } from "./invoer.ts";
-import { kan, navigeer, naVerwijderen, positieTekst, type FormulierDefinitie, type Navigatie, type Navigatieactie } from "./formulier-logica.ts";
+import {
+  kan,
+  keuzelijstQuery,
+  keuzes,
+  metHuidige,
+  navigeer,
+  naVerwijderen,
+  positieTekst,
+  type FormulierDefinitie,
+  type Keuze,
+  type Navigatie,
+  type Navigatieactie,
+} from "./formulier-logica.ts";
 import { laadBron, bronsoort } from "./bron.ts";
 import { useDialogen } from "./Dialoog.tsx";
 import { Raster } from "./Raster.tsx";
@@ -496,6 +508,34 @@ export function Formulier({
     return weg;
   }, [vba.sessie, naam, definitie, id, soortVan]);
 
+  // ------------------------------------------------------------ keuzelijsten
+  const [keuzelijsten, setKeuzelijsten] = useState<Record<string, Keuze[]>>({});
+  const bronGeladen = !!s.bron;
+  useEffect(() => {
+    let actief = true;
+    if (!bronGeladen) return;
+    (async () => {
+      const uit: Record<string, Keuze[]> = {};
+      for (const v of definitie.velden) {
+        if (!v.keuzelijst) continue;
+        const sql = keuzelijstQuery(v.keuzelijst);
+        try {
+          const rijen = sql ? (await werkkopie.query(sql, { limiet: 5000 })).rijen : [];
+          uit[v.veld] = keuzes(v.keuzelijst, rijen, (w) => bewerkTekst(w, soortVan(v.veld)));
+        } catch (e) {
+          uit[v.veld] = [];
+          if (actief) setFout(t("form.listLoadFailed", { field: v.label, error: leesbareFout(e) }));
+        }
+      }
+      if (actief) setKeuzelijsten(uit);
+    })();
+    return () => {
+      actief = false;
+    };
+    // Pas na het laden van de bron zijn de veldsoorten bekend.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [werkkopie, definitie, bronGeladen]);
+
   // ------------------------------------------------------------ openen
   useEffect(() => {
     let actief = true;
@@ -627,6 +667,24 @@ export function Formulier({
                       teken();
                     }}
                   />
+                ) : v.keuzelijst ? (
+                  <select
+                    id={veldId}
+                    disabled={vergrendeld || e.enabled === false || laden}
+                    value={s.concept[v.veld] ?? ""}
+                    onChange={(ev) => {
+                      s.concept[v.veld] = ev.target.value;
+                      s.dirty = true;
+                      teken();
+                      void gebeurtenis(`${v.besturing}_AfterUpdate`);
+                    }}
+                  >
+                    {metHuidige(keuzelijsten[v.veld] ?? [], s.concept[v.veld] ?? "").map((o) => (
+                      <option key={o.waarde} value={o.waarde}>
+                        {o.label}
+                      </option>
+                    ))}
+                  </select>
                 ) : soort === "memo" ? (
                   <textarea
                     id={veldId}

@@ -835,6 +835,7 @@
       "controlMethodUnsupported": "Il metodo ‘{{method}}’ del controllo ‘{{control}}’ non è (ancora) supportato."
     },
     "loadFailed": "La maschera non ha potuto caricare i dati: {{error}}",
+    "listLoadFailed": "Impossibile caricare le opzioni per {{field}}: {{error}}",
     "toolbar": "Maschera",
     "datasheet": "Foglio dati",
     "design": "Struttura",
@@ -862,7 +863,8 @@
       "invalidControlName": "‘{{name}}’ non è un nome di controllo valido (senza ! . [ o ]).",
       "duplicateName": "Il nome ‘{{name}}’ è usato più di una volta.",
       "invalidButtonName": "Il nome del pulsante ‘{{name}}’ deve iniziare con una lettera e contenere solo lettere, cifre e _.",
-      "empty": "Scegli almeno un campo o un pulsante."
+      "empty": "Scegli almeno un campo o un pulsante.",
+      "listIncomplete": "L’elenco a discesa per {{field}} è incompleto: inserisci le opzioni oppure scegli una tabella e un campo valore."
     }
   },
   "formDesigner": {
@@ -898,7 +900,19 @@
     "buttonHint": "Quando viene fatto clic, un pulsante esegue la routine VBA {{button}}_Click del modulo di maschera.",
     "saveForm": "Salva maschera",
     "saveAndOpen": "Salva e apri",
-    "buttonNamePlaceholder": "[NomePulsante]"
+    "buttonNamePlaceholder": "[NomePulsante]",
+    "control": "Controllo",
+    "controlOf": "Controllo per {{field}}",
+    "controlTextBox": "Casella di testo",
+    "controlListFixed": "Elenco a discesa (elenco fisso)",
+    "controlListTable": "Elenco a discesa (da tabella)",
+    "listOptions": "Opzioni per {{field}}, una per riga",
+    "listTable": "Tabella con le opzioni per {{field}}",
+    "listValueField": "Campo valore per {{field}}",
+    "listDisplayField": "Campo visualizzato per {{field}}",
+    "chooseTable": "Scegli una tabella…",
+    "chooseValueField": "Campo valore…",
+    "chooseDisplayField": "Campo visualizzato…"
   },
   "report": {
     "nameRequired": "Assegna un nome al report.",

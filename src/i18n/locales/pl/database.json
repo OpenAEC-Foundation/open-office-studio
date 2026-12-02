@@ -861,6 +861,7 @@
       "controlMethodUnsupported": "Method ‘{{method}}’ of control ‘{{control}}’ is not supported (yet)."
     },
     "loadFailed": "The form could not load its data: {{error}}",
+    "listLoadFailed": "Nie udało się wczytać opcji dla pola {{field}}: {{error}}",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -889,7 +890,8 @@
       "invalidControlName": "‘{{name}}’ is not a valid control name (no ! . [ or ]).",
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
-      "empty": "Choose at least one field or button."
+      "empty": "Choose at least one field or button.",
+      "listIncomplete": "Lista rozwijana dla pola {{field}} jest niekompletna: wpisz opcje albo wybierz tabelę i pole wartości."
     }
   },
   "formDesigner": {
@@ -925,7 +927,19 @@
     "buttonHint": "When clicked, a button runs the VBA procedure {{button}}_Click from the form module.",
     "saveForm": "Save form",
     "saveAndOpen": "Save and open",
-    "buttonNamePlaceholder": "[ButtonName]"
+    "buttonNamePlaceholder": "[ButtonName]",
+    "control": "Kontrolka",
+    "controlOf": "Kontrolka dla pola {{field}}",
+    "controlTextBox": "Pole tekstowe",
+    "controlListFixed": "Lista rozwijana (stała lista)",
+    "controlListTable": "Lista rozwijana (z tabeli)",
+    "listOptions": "Opcje dla pola {{field}}, po jednej w wierszu",
+    "listTable": "Tabela z opcjami dla pola {{field}}",
+    "listValueField": "Pole wartości dla pola {{field}}",
+    "listDisplayField": "Pole wyświetlane dla pola {{field}}",
+    "chooseTable": "Wybierz tabelę…",
+    "chooseValueField": "Pole wartości…",
+    "chooseDisplayField": "Pole wyświetlane…"
   },
   "report": {
     "nameRequired": "Give the report a name.",

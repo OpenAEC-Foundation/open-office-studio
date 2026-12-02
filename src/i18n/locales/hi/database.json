@@ -809,6 +809,7 @@
       "controlMethodUnsupported": "Method ‘{{method}}’ of control ‘{{control}}’ is not supported (yet)."
     },
     "loadFailed": "The form could not load its data: {{error}}",
+    "listLoadFailed": "{{field}} के विकल्प लोड नहीं हो सके: {{error}}",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -835,7 +836,8 @@
       "invalidControlName": "‘{{name}}’ is not a valid control name (no ! . [ or ]).",
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
-      "empty": "Choose at least one field or button."
+      "empty": "Choose at least one field or button.",
+      "listIncomplete": "{{field}} की ड्रॉप-डाउन सूची अधूरी है: विकल्प दर्ज करें या एक तालिका और एक मान फ़ील्ड चुनें।"
     }
   },
   "formDesigner": {
@@ -871,7 +873,19 @@
     "buttonHint": "When clicked, a button runs the VBA procedure {{button}}_Click from the form module.",
     "saveForm": "Save form",
     "saveAndOpen": "Save and open",
-    "buttonNamePlaceholder": "[ButtonName]"
+    "buttonNamePlaceholder": "[ButtonName]",
+    "control": "नियंत्रण",
+    "controlOf": "{{field}} के लिए नियंत्रण",
+    "controlTextBox": "टेक्स्ट बॉक्स",
+    "controlListFixed": "ड्रॉप-डाउन सूची (निश्चित सूची)",
+    "controlListTable": "ड्रॉप-डाउन सूची (तालिका से)",
+    "listOptions": "{{field}} के विकल्प, प्रति पंक्ति एक",
+    "listTable": "{{field}} के विकल्पों वाली तालिका",
+    "listValueField": "{{field}} के लिए मान फ़ील्ड",
+    "listDisplayField": "{{field}} के लिए प्रदर्शन फ़ील्ड",
+    "chooseTable": "तालिका चुनें…",
+    "chooseValueField": "मान फ़ील्ड…",
+    "chooseDisplayField": "प्रदर्शन फ़ील्ड…"
   },
   "report": {
     "nameRequired": "Give the report a name.",

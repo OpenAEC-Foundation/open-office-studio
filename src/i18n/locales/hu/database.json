@@ -809,6 +809,7 @@
       "controlMethodUnsupported": "Method ‘{{method}}’ of control ‘{{control}}’ is not supported (yet)."
     },
     "loadFailed": "The form could not load its data: {{error}}",
+    "listLoadFailed": "A(z) {{field}} mező lehetőségeit nem sikerült betölteni: {{error}}",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -835,7 +836,8 @@
       "invalidControlName": "‘{{name}}’ is not a valid control name (no ! . [ or ]).",
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
-      "empty": "Choose at least one field or button."
+      "empty": "Choose at least one field or button.",
+      "listIncomplete": "A(z) {{field}} mező legördülő listája hiányos: adjon meg lehetőségeket, vagy válasszon táblát és értékmezőt."
     }
   },
   "formDesigner": {
@@ -871,7 +873,19 @@
     "buttonHint": "When clicked, a button runs the VBA procedure {{button}}_Click from the form module.",
     "saveForm": "Save form",
     "saveAndOpen": "Save and open",
-    "buttonNamePlaceholder": "[ButtonName]"
+    "buttonNamePlaceholder": "[ButtonName]",
+    "control": "Vezérlőelem",
+    "controlOf": "Vezérlőelem a(z) {{field}} mezőhöz",
+    "controlTextBox": "Szövegmező",
+    "controlListFixed": "Legördülő lista (rögzített lista)",
+    "controlListTable": "Legördülő lista (táblából)",
+    "listOptions": "A(z) {{field}} mező lehetőségei, soronként egy",
+    "listTable": "A(z) {{field}} mező lehetőségeit tartalmazó tábla",
+    "listValueField": "Értékmező a(z) {{field}} mezőhöz",
+    "listDisplayField": "Megjelenített mező a(z) {{field}} mezőhöz",
+    "chooseTable": "Válasszon táblát…",
+    "chooseValueField": "Értékmező…",
+    "chooseDisplayField": "Megjelenített mező…"
   },
   "report": {
     "nameRequired": "Give the report a name.",

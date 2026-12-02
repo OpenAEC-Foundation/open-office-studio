@@ -809,6 +809,7 @@
       "controlMethodUnsupported": "Metoden ‘{{method}}’ for kontrollen ‘{{control}}’ støttes ikke (ennå)."
     },
     "loadFailed": "Skjemaet kunne ikke laste inn dataene sine: {{error}}",
+    "listLoadFailed": "Alternativene for {{field}} kunne ikke lastes inn: {{error}}",
     "toolbar": "Skjema",
     "datasheet": "Dataark",
     "design": "Utforming",
@@ -835,7 +836,8 @@
       "invalidControlName": "‘{{name}}’ er ikke et gyldig kontrollnavn (ingen ! . [ eller ]).",
       "duplicateName": "Navnet ‘{{name}}’ brukes mer enn én gang.",
       "invalidButtonName": "Knappenavnet ‘{{name}}’ må begynne med en bokstav og kan bare inneholde bokstaver, sifre og _.",
-      "empty": "Velg minst ett felt eller én knapp."
+      "empty": "Velg minst ett felt eller én knapp.",
+      "listIncomplete": "Rullegardinlisten for {{field}} er ufullstendig: skriv inn alternativer, eller velg en tabell og et verdifelt."
     }
   },
   "formDesigner": {
@@ -871,7 +873,19 @@
     "buttonHint": "Når du klikker på en knapp, kjøres VBA-prosedyren {{button}}_Click fra skjemamodulen.",
     "saveForm": "Lagre skjema",
     "saveAndOpen": "Lagre og åpne",
-    "buttonNamePlaceholder": "[Knappenavn]"
+    "buttonNamePlaceholder": "[Knappenavn]",
+    "control": "Kontroll",
+    "controlOf": "Kontroll for {{field}}",
+    "controlTextBox": "Tekstboks",
+    "controlListFixed": "Rullegardinliste (fast liste)",
+    "controlListTable": "Rullegardinliste (fra tabell)",
+    "listOptions": "Alternativer for {{field}}, ett per linje",
+    "listTable": "Tabell med alternativene for {{field}}",
+    "listValueField": "Verdifelt for {{field}}",
+    "listDisplayField": "Visningsfelt for {{field}}",
+    "chooseTable": "Velg en tabell…",
+    "chooseValueField": "Verdifelt…",
+    "chooseDisplayField": "Visningsfelt…"
   },
   "report": {
     "nameRequired": "Gi rapporten et navn.",

@@ -861,6 +861,7 @@
       "controlMethodUnsupported": "Method ‘{{method}}’ of control ‘{{control}}’ is not supported (yet)."
     },
     "loadFailed": "The form could not load its data: {{error}}",
+    "listLoadFailed": "Možnosti pro pole {{field}} se nepodařilo načíst: {{error}}",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -889,7 +890,8 @@
       "invalidControlName": "‘{{name}}’ is not a valid control name (no ! . [ or ]).",
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
-      "empty": "Choose at least one field or button."
+      "empty": "Choose at least one field or button.",
+      "listIncomplete": "Rozevírací seznam pro pole {{field}} není úplný: zadejte možnosti, nebo vyberte tabulku a pole hodnoty."
     }
   },
   "formDesigner": {
@@ -925,7 +927,19 @@
     "buttonHint": "When clicked, a button runs the VBA procedure {{button}}_Click from the form module.",
     "saveForm": "Save form",
     "saveAndOpen": "Save and open",
-    "buttonNamePlaceholder": "[ButtonName]"
+    "buttonNamePlaceholder": "[ButtonName]",
+    "control": "Ovládací prvek",
+    "controlOf": "Ovládací prvek pro pole {{field}}",
+    "controlTextBox": "Textové pole",
+    "controlListFixed": "Rozevírací seznam (pevný seznam)",
+    "controlListTable": "Rozevírací seznam (z tabulky)",
+    "listOptions": "Možnosti pro pole {{field}}, jedna na řádek",
+    "listTable": "Tabulka s možnostmi pro pole {{field}}",
+    "listValueField": "Pole hodnoty pro pole {{field}}",
+    "listDisplayField": "Zobrazované pole pro pole {{field}}",
+    "chooseTable": "Vyberte tabulku…",
+    "chooseValueField": "Pole hodnoty…",
+    "chooseDisplayField": "Zobrazované pole…"
   },
   "report": {
     "nameRequired": "Give the report a name.",

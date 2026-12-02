@@ -809,6 +809,7 @@
       "controlMethodUnsupported": "Methode ‘{{method}}’ van besturingselement ‘{{control}}’ wordt (nog) niet ondersteund."
     },
     "loadFailed": "Het formulier kon zijn gegevens niet laden: {{error}}",
+    "listLoadFailed": "De opties voor {{field}} konden niet worden geladen: {{error}}",
     "toolbar": "Formulier",
     "datasheet": "Gegevensblad",
     "design": "Ontwerp",
@@ -835,7 +836,8 @@
       "invalidControlName": "‘{{name}}’ is geen geldige naam voor een besturingselement (geen ! . [ of ]).",
       "duplicateName": "De naam ‘{{name}}’ komt meer dan één keer voor.",
       "invalidButtonName": "Knopnaam ‘{{name}}’ moet met een letter beginnen en alleen letters, cijfers en _ bevatten.",
-      "empty": "Kies minstens één veld of knop."
+      "empty": "Kies minstens één veld of knop.",
+      "listIncomplete": "De keuzelijst voor {{field}} is onvolledig: vul opties in of kies een tabel en een waardeveld."
     }
   },
   "formDesigner": {
@@ -871,7 +873,19 @@
     "buttonHint": "Een knop voert bij klikken de VBA-procedure {{button}}_Click uit de formuliermodule uit.",
     "saveForm": "Formulier opslaan",
     "saveAndOpen": "Opslaan en openen",
-    "buttonNamePlaceholder": "[knopnaam]"
+    "buttonNamePlaceholder": "[knopnaam]",
+    "control": "Besturingselement",
+    "controlOf": "Besturingselement voor {{field}}",
+    "controlTextBox": "Tekstvak",
+    "controlListFixed": "Keuzelijst (vaste lijst)",
+    "controlListTable": "Keuzelijst (uit tabel)",
+    "listOptions": "Opties voor {{field}}, één per regel",
+    "listTable": "Tabel met de opties voor {{field}}",
+    "listValueField": "Waardeveld voor {{field}}",
+    "listDisplayField": "Weergaveveld voor {{field}}",
+    "chooseTable": "Kies een tabel…",
+    "chooseValueField": "Waardeveld…",
+    "chooseDisplayField": "Weergaveveld…"
   },
   "report": {
     "nameRequired": "Geef het rapport een naam.",

@@ -835,6 +835,7 @@
       "controlMethodUnsupported": "Method ‘{{method}}’ of control ‘{{control}}’ is not supported (yet)."
     },
     "loadFailed": "The form could not load its data: {{error}}",
+    "listLoadFailed": "לא ניתן היה לטעון את האפשרויות עבור {{field}}: {{error}}",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -862,7 +863,8 @@
       "invalidControlName": "‘{{name}}’ is not a valid control name (no ! . [ or ]).",
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
-      "empty": "Choose at least one field or button."
+      "empty": "Choose at least one field or button.",
+      "listIncomplete": "הרשימה הנפתחת עבור {{field}} אינה שלמה: הזן אפשרויות או בחר טבלה ושדה ערך."
     }
   },
   "formDesigner": {
@@ -898,7 +900,19 @@
     "buttonHint": "When clicked, a button runs the VBA procedure {{button}}_Click from the form module.",
     "saveForm": "Save form",
     "saveAndOpen": "Save and open",
-    "buttonNamePlaceholder": "[ButtonName]"
+    "buttonNamePlaceholder": "[ButtonName]",
+    "control": "פקד",
+    "controlOf": "פקד עבור {{field}}",
+    "controlTextBox": "תיבת טקסט",
+    "controlListFixed": "רשימה נפתחת (רשימה קבועה)",
+    "controlListTable": "רשימה נפתחת (מטבלה)",
+    "listOptions": "אפשרויות עבור {{field}}, אחת בכל שורה",
+    "listTable": "טבלה עם האפשרויות עבור {{field}}",
+    "listValueField": "שדה ערך עבור {{field}}",
+    "listDisplayField": "שדה תצוגה עבור {{field}}",
+    "chooseTable": "בחר טבלה…",
+    "chooseValueField": "שדה ערך…",
+    "chooseDisplayField": "שדה תצוגה…"
   },
   "report": {
     "nameRequired": "Give the report a name.",
