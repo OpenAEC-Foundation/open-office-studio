@@ -71,6 +71,9 @@ import {
 } from "./opslag";
 import { bewaarAbonnementen, leesAbonnementen, leesTussenopslag, naamUitAdres, ververs, VERVERS_ELKE, wisTussenopslag, type Abonnement } from "./abonnement";
 import { KalenderDialoog } from "./KalenderDialoog";
+import { bewaarCaldavAccounts, haalAfspraken, haalItem, leesCaldavAccounts, metBron, metItem, metKalender, schrijf, stuurViaSchil, syncBewerkingen, zonderVreemdeBron, type Bewerking as Serverbewerking, type CaldavAccount, type GevondenKalender } from "./caldav";
+import { CaldavDialoog, caldavFoutTekst, wisCaldavWachtwoord } from "./CaldavDialoog";
+import { isDesktop } from "./desktop";
 import { AfspraakDialoog, Weblinks, type Bereik } from "./AfspraakDialoog";
 import { TaakDialoog } from "./TaakDialoog";
 import { afzegBijlage, isOrganisator } from "./uitnodiging";
@@ -186,7 +189,8 @@ export default function Agenda(props: AgendaProps) {
   const zones = useMemo(tijdzones, []);
   const actieveZone = agendaZone(zone);
   const [vraagElement, vraag, vraagOpen] = useVraag();
-  const modaal = !!bewerking || !!kalenderBewerking || vraagOpen;
+  const [caldavOpen, setCaldavOpen] = useState(false);
+  const modaal = !!bewerking || !!kalenderBewerking || caldavOpen || vraagOpen;
   const ongedaan = useRef<Afspraak[][]>([]);
   const bestandInvoer = useRef<HTMLInputElement>(null);
   const recent = useRef(props);
@@ -200,21 +204,26 @@ export default function Agenda(props: AgendaProps) {
 
   // De lijst in een ref, zodat opeenvolgende wijzigingen op elkaar voortbouwen.
   const lijst = useRef(afspraken);
+  // Wat een wijziging voor de agenda's op een server betekent (#103); verderop ingevuld.
+  const naarServer = useRef<(oud: Afspraak[], nieuw: Afspraak[]) => void>(() => undefined);
   const wijzig = useCallback(
     (maak: (huidig: Afspraak[]) => Afspraak[]) => {
       const huidig = lijst.current;
-      const nieuw = maak(huidig);
-      if (nieuw === huidig) return;
+      const gemaakt = maak(huidig);
+      if (gemaakt === huidig) return;
+      const nieuw = zonderVreemdeBron(huidig, gemaakt);
       ongedaan.current = [...ongedaan.current.slice(-49), huidig];
       lijst.current = nieuw;
       setAfspraken(nieuw);
       if (!bewaarAfspraken(nieuw)) recent.current.melding(t("agenda.saveFailed"));
+      naarServer.current(huidig, nieuw);
     },
     [t],
   );
   function maakOngedaan() {
     const vorige = ongedaan.current.pop();
     if (!vorige) return;
+    naarServer.current(lijst.current, vorige);
     lijst.current = vorige;
     setAfspraken(vorige);
     bewaarAfspraken(vorige);
@@ -233,11 +242,12 @@ export default function Agenda(props: AgendaProps) {
   function bewaarKalender(waarden: { naam: string; kleur?: string }) {
     const oud = kalenderBewerking?.kalender;
     setKalenderBewerking(null);
-    if (oud) zetKalenders(kalenders.map((k) => (k.id === oud.id ? { id: k.id, ...waarden, ...(k.verborgen ? { verborgen: true } : {}) } : k)));
+    if (oud) zetKalenders(kalenders.map((k) => (k.id === oud.id ? { id: k.id, ...waarden, ...(k.verborgen ? { verborgen: true } : {}), ...(k.caldav ? { caldav: k.caldav } : {}) } : k)));
     else zetKalenders([...kalenders, { id: nieuwId(), ...waarden }]);
   }
   async function verwijderKalender(k: Kalender) {
     setKalenderBewerking(null);
+    if (k.caldav) return void ontkoppel(k);
     const na = zonderKalender(lijst.current, kalenders, k.id);
     if (na.kalenders === kalenders) return;
     const keuze = await vraag({
@@ -316,6 +326,142 @@ export default function Agenda(props: AgendaProps) {
           : a.fout === "opslag"
             ? t("agenda.saveFailed")
             : t("agenda.subscription.errorStatus", { status: a.fout.slice(7) });
+
+  // ---- Agenda's op een CalDAV-server (#103) ----
+  // De afspraken staan in de gewone lijst (dat is meteen de tussenopslag); elke
+  // wijziging in zo'n agenda gaat daarna, één voor één, naar de server.
+  const accounts = useRef<CaldavAccount[]>(leesCaldavAccounts());
+  const rij = useRef<Promise<unknown>>(Promise.resolve());
+  const inRij = (taak: () => Promise<unknown>) => (rij.current = rij.current.then(taak, taak));
+  /** De laatst bekende versie per item op de server; "" als de server er geen gaf. */
+  const versies = useRef(new Map<string, string>());
+  const opgehaald = useRef<Record<string, { van: number; tot: number }>>({});
+  /** Wijzigingen die nog naar de server moeten; zolang die er zijn, wacht ophalen op zijn beurt. */
+  const wachtend = useRef(0);
+  const getoond = useRef(periode(weergave, datum));
+  getoond.current = periode(weergave, datum);
+  const zoneRef = useRef(zone);
+  zoneRef.current = zone;
+  /** Zet wat van de server komt in de lijst: niet ongedaan te maken en niet terug naar de server. */
+  function zetStil(maak: (huidig: Afspraak[]) => Afspraak[]) {
+    const nieuw = maak(lijst.current);
+    if (nieuw === lijst.current) return;
+    lijst.current = nieuw;
+    setAfspraken(nieuw);
+    if (!bewaarAfspraken(nieuw)) recent.current.melding(t("agenda.saveFailed"));
+  }
+  const accountVan = (k: Kalender | undefined) => accounts.current.find((a) => a.id === k?.caldav?.account);
+  /** Haalt één agenda op: een ruime periode rond wat getoond wordt, plus de taken. */
+  async function haalKalender(id: string, luid: boolean) {
+    const k = kalendersRef.current.find((x) => x.id === id);
+    const account = accountVan(k);
+    if (!k || !account) return;
+    const bereik = { van: plusDagen(getoond.current.van, -183), tot: plusDagen(getoond.current.tot, 366) };
+    setBezig((b) => [...b, id]);
+    try {
+      const vanServer = await haalAfspraken(stuurViaSchil, account, k, bereik);
+      // Tijdens het ophalen ontkoppeld: niets terugzetten.
+      if (!kalendersRef.current.some((x) => x.id === id)) return;
+      // Intussen is er iets gewijzigd: eerst dat schrijven, dan opnieuw ophalen.
+      if (wachtend.current) return void inRij(() => haalRef.current(id, luid));
+      for (const a of vanServer) if (a.bron) versies.current.set(a.bron.href, a.bron.etag ?? "");
+      opgehaald.current[id] = { van: bereik.van.getTime(), tot: bereik.tot.getTime() };
+      zetStil((l) => metKalender(l, id, vanServer));
+    } catch (fout) {
+      if (luid) recent.current.melding(`${kalenderNaam(k)}: ${caldavFoutTekst(t, fout)}`);
+    } finally {
+      setBezig((b) => b.filter((x) => x !== id));
+    }
+  }
+  /** Schrijft één wijziging naar de server; bij een conflict komt de versie van de server terug. */
+  async function voerUit(b: Serverbewerking) {
+    const k = kalendersRef.current.find((x) => x.id === b.kalender);
+    const account = accountVan(k);
+    if (!k || !account) return;
+    // De versie van nu: een eerdere wijziging in de rij kan het item al hebben geschreven.
+    const bekend = versies.current.get(b.href);
+    if (b.soort === "wis" && b.nieuw && bekend === undefined) return;
+    const nu: Serverbewerking = { ...b, nieuw: b.nieuw && bekend === undefined, etag: bekend ?? b.etag };
+    if (!nu.etag) delete nu.etag;
+    const titel = (b.afspraken[0]?.titel ?? "") || t("agenda.noTitle");
+    try {
+      const na = await schrijf(stuurViaSchil, account, nu, zoneRef.current || undefined);
+      if (na.soort === "conflict" || (b.soort === "zet" && !na.etag)) {
+        // Conflict, of de server gaf geen versie terug: het item opnieuw lezen.
+        const vanServer = await haalItem(stuurViaSchil, account, b.kalender, b.href);
+        const bron = vanServer?.[0]?.bron;
+        if (bron) versies.current.set(bron.href, bron.etag ?? "");
+        else versies.current.delete(b.href);
+        zetStil((l) => metItem(l, b.kalender, b.uid, vanServer ?? []));
+        if (na.soort === "conflict") recent.current.melding(t("agenda.caldav.conflict", { title: titel }));
+      } else if (b.soort === "wis") versies.current.delete(b.href);
+      else {
+        versies.current.set(b.href, na.etag!);
+        zetStil((l) => metBron(l, b.kalender, b.uid, { href: b.href, etag: na.etag }));
+      }
+    } catch (fout) {
+      recent.current.melding(t("agenda.caldav.writeFailed", { title: titel, detail: caldavFoutTekst(t, fout) }));
+      await haalKalender(b.kalender, false);
+    }
+  }
+  naarServer.current = (oud, nieuw) => {
+    for (const b of syncBewerkingen(oud, nieuw, kalendersRef.current)) {
+      wachtend.current++;
+      void inRij(() => voerUit(b).finally(() => wachtend.current--));
+    }
+  };
+  const haalRef = useRef(haalKalender);
+  haalRef.current = haalKalender;
+  const caldavIds = kalenders.filter((k) => k.caldav).map((k) => k.id).join("|");
+  // Bij het openen en daarna elk half uur, zolang de agenda open is.
+  useEffect(() => {
+    const alle = (luid: boolean) => kalendersRef.current.filter((k) => k.caldav).forEach((k) => void inRij(() => haalRef.current(k.id, luid)));
+    alle(true);
+    const klok = setInterval(() => alle(false), VERVERS_ELKE);
+    return () => clearInterval(klok);
+  }, []);
+  // Bladert de gebruiker buiten wat is opgehaald, dan komt die periode erbij.
+  const vanaf = getoond.current.van.getTime();
+  const totEn = getoond.current.tot.getTime();
+  useEffect(() => {
+    for (const id of caldavIds ? caldavIds.split("|") : []) {
+      const w = opgehaald.current[id];
+      if (w && (vanaf < w.van || totEn > w.tot)) void inRij(() => haalRef.current(id, false));
+    }
+  }, [vanaf, totEn, caldavIds]);
+  function koppelCaldav(account: CaldavAccount, gekozen: GevondenKalender[]) {
+    setCaldavOpen(false);
+    accounts.current = [...accounts.current, account];
+    if (!bewaarCaldavAccounts(accounts.current)) recent.current.melding(t("agenda.saveFailed"));
+    const erbij = gekozen.map((g) => ({ id: nieuwId(), naam: g.naam, ...(g.kleur ? { kleur: g.kleur } : {}), caldav: { account: account.id, href: g.href } }));
+    zetKalenders([...kalendersRef.current, ...erbij]);
+    for (const k of erbij) void inRij(() => haalRef.current(k.id, true));
+  }
+  /** Toont een agenda van een server niet meer; op de server verandert niets. */
+  async function ontkoppel(k: Kalender) {
+    const keuze = await vraag({
+      titel: kalenderNaam(k),
+      tekst: t("agenda.caldav.removeText", { name: kalenderNaam(k) }),
+      knoppen: [
+        { waarde: "nee", label: t("common:cancel") },
+        { waarde: "ja", label: t("common:delete"), soort: "gevaar" },
+      ],
+      annuleer: "nee",
+    });
+    if (keuze !== "ja") return;
+    const over = kalendersRef.current.filter((x) => x.id !== k.id);
+    zetKalenders(over);
+    // Eerdere standen bevatten deze afspraken nog: ongedaan maken zou ze als lokale afspraken terugzetten.
+    ongedaan.current = [];
+    zetStil((l) => l.filter((a) => a.kalender !== k.id));
+    delete opgehaald.current[k.id];
+    const account = k.caldav!.account;
+    if (!over.some((x) => x.caldav?.account === account)) {
+      accounts.current = accounts.current.filter((a) => a.id !== account);
+      bewaarCaldavAccounts(accounts.current);
+      void wisCaldavWachtwoord(account);
+    }
+  }
 
   const alleKalenders = useMemo(() => [...kalenders, ...abonnementen], [kalenders, abonnementen]);
   const alleAfspraken = useMemo(() => (abonnementen.length ? [...afspraken, ...abonnementen.flatMap((a) => vanAbonnement[a.id] ?? [])] : afspraken), [afspraken, abonnementen, vanAbonnement]);
@@ -826,10 +972,15 @@ export default function Agenda(props: AgendaProps) {
                   {kalenders.map((k) => (
                     <li key={k.id} className="agenda-bron">
                       <label>
-                        <input type="checkbox" checked={!k.verborgen} onChange={(e) => zetKalenders(kalenders.map((x) => (x.id === k.id ? { id: x.id, naam: x.naam, ...(x.kleur ? { kleur: x.kleur } : {}), ...(e.target.checked ? {} : { verborgen: true }) } : x)))} />
+                        <input type="checkbox" checked={!k.verborgen} onChange={(e) => zetKalenders(kalenders.map((x) => (x.id === k.id ? { ...x, verborgen: e.target.checked ? undefined : true } : x)))} />
                         <span className="agenda-bronkleur" style={k.kleur ? { background: k.kleur } : undefined} aria-hidden="true" />
                         <span className="agenda-bronnaam">{kalenderNaam(k)}</span>
                       </label>
+                      {k.caldav && (
+                        <button type="button" className="agenda-bronknop" disabled={bezig.includes(k.id)} title={t("agenda.subscription.refresh")} aria-label={`${t("agenda.subscription.refresh")}: ${kalenderNaam(k)}`} onClick={() => void inRij(() => haalKalender(k.id, true))}>
+                          <RefreshCw size={13} />
+                        </button>
+                      )}
                       <button type="button" className="agenda-bronknop" title={t("agenda.calendar.edit")} aria-label={`${t("agenda.calendar.edit")}: ${kalenderNaam(k)}`} onClick={() => setKalenderBewerking({ kalender: k })}>
                         <Pencil size={13} />
                       </button>
@@ -874,6 +1025,11 @@ export default function Agenda(props: AgendaProps) {
                   <button type="button" className="email-knop" onClick={() => setKalenderBewerking({ abonnement: true })}>
                     <Plus size={14} /> {t("agenda.subscription.action")}
                   </button>
+                  {isDesktop() && (
+                    <button type="button" className="email-knop" onClick={() => setCaldavOpen(true)}>
+                      <Plus size={14} /> {t("agenda.caldav.action")}
+                    </button>
+                  )}
                 </div>
                 <label className="agenda-zone">
                   <span>{t("agenda.timeZone.label")}</span>
@@ -975,9 +1131,10 @@ export default function Agenda(props: AgendaProps) {
           abonnement={kalenderBewerking.abonnement}
           sluit={() => setKalenderBewerking(null)}
           bewaar={kalenderBewerking.abonnement ? abonneer : bewaarKalender}
-          verwijder={kalenderBewerking.kalender && kalenders.length > 1 ? () => void verwijderKalender(kalenderBewerking.kalender!) : undefined}
+          verwijder={kalenderBewerking.kalender && (kalenderBewerking.kalender.caldav || kalenders.filter((k) => !k.caldav).length > 1) ? () => void verwijderKalender(kalenderBewerking.kalender!) : undefined}
         />
       )}
+      {caldavOpen && <CaldavDialoog sluit={() => setCaldavOpen(false)} koppel={koppelCaldav} />}
       {vraagElement}
     </div>
   );

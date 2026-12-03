@@ -19,6 +19,8 @@ export interface Kalender {
   /** CSS-kleurnaam; ontbreekt bij de standaardkleur. */
   kleur?: string;
   verborgen?: boolean;
+  /** Een agenda op een CalDAV-server (#103): het account en het adres van de verzameling. */
+  caldav?: { account: string; href: string };
 }
 
 /** De agenda's, altijd minstens één; afspraken zonder (bekende) agenda horen bij de eerste. */
@@ -35,6 +37,7 @@ export function leesKalenders(): Kalender[] {
           // Alleen een kleurnaam; iets anders komt niet in een stijlregel terecht.
           ...(typeof k.kleur === "string" && /^[a-z]+$/.test(k.kleur) ? { kleur: k.kleur } : {}),
           ...(k.verborgen === true ? { verborgen: true } : {}),
+          ...(typeof k.caldav?.account === "string" && typeof k.caldav?.href === "string" && /^https:\/\//.test(k.caldav.href) ? { caldav: { account: k.caldav.account, href: k.caldav.href } } : {}),
         }));
   } catch {
     // Onleesbaar: verder met de standaardagenda.

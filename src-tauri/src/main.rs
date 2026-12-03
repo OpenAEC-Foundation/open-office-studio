@@ -1,5 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 use std::{io::Write, path::Path};
+mod agenda;
 mod conversie;
 mod database_export;
 mod documentkoppeling;
@@ -275,6 +276,10 @@ fn main() {
             sjabloonmappen::sjabloonmap_lees,
             sjabloonmappen::sjabloonmap_bewaar,
             taal::zet_taal,
+            agenda::agenda_haal_ics,
+            agenda::agenda_caldav_bewaar_wachtwoord,
+            agenda::agenda_caldav_wis_wachtwoord,
+            agenda::agenda_caldav,
             updates::update_status,
             updates::controleer_update,
             updates::installeer_update,

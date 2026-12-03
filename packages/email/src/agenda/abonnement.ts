@@ -3,6 +3,7 @@
  * wordt. De afspraken staan in een eigen tussenopslag per abonnement, zodat ze
  * zonder verbinding te zien blijven en nooit in de lokale agenda terechtkomen.
  */
+import { isDesktop, roep } from "./desktop";
 import { leesIcs } from "./ics";
 import type { Afspraak } from "./model";
 import type { Kalender } from "./opslag";
@@ -117,11 +118,24 @@ export function alsAbonnement(id: string, afspraken: Afspraak[]): Afspraak[] {
 type Haal = (adres: string, opties: RequestInit) => Promise<Pick<Response, "ok" | "status" | "url" | "text">>;
 
 /**
+ * Ophalen in de desktopapp: de schil haalt het adres op (alleen https, zonder
+ * inloggegevens, met een grens aan grootte en tijd), want het inhoudsbeleid
+ * staat de webview geen verzoek naar een andere server toe.
+ */
+export async function haalViaSchil(adres: string, schil: typeof roep = roep): ReturnType<Haal> {
+  const uit = await schil<{ status: number; tekst: string; url: string }>("agenda_haal_ics", { url: adres });
+  return { ok: uit.status >= 200 && uit.status < 300, status: uit.status, url: uit.url, text: async () => uit.tekst };
+}
+
+const standaardHaal: Haal = (a, o) => (isDesktop() ? haalViaSchil(a) : fetch(a, o));
+
+/**
  * Haalt het adres op, zonder cookies of andere inloggegevens, en leest de
  * afspraken. Gooit een AbonnementFout. Een server die verzoeken van een andere
- * herkomst weigert, is hier niet te onderscheiden van geen verbinding: "netwerk".
+ * herkomst weigert, is in de browser niet te onderscheiden van geen verbinding:
+ * "netwerk". In de desktopapp haalt de schil het adres op.
  */
-export async function haalAbonnement(adres: string, haal: Haal = (a, o) => fetch(a, o)): Promise<Afspraak[]> {
+export async function haalAbonnement(adres: string, haal: Haal = standaardHaal): Promise<Afspraak[]> {
   let antwoord: Awaited<ReturnType<Haal>>;
   try {
     antwoord = await haal(adres, { credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer", headers: { Accept: "text/calendar, text/plain;q=0.8" } });

@@ -58,6 +58,8 @@ export interface Afspraak {
   kalender?: string;
   /** Uit een agenda op abonnement (#102): te bekijken, niet te wijzigen. Gaat niet mee in een .ics-bestand. */
   alleenLezen?: boolean;
+  /** Uit een agenda op een server (#103): waar de afspraak daar staat en de versie (ETag) die hier bekend is. Gaat niet mee in een .ics-bestand. */
+  bron?: { href: string; etag?: string };
   /** Een taak in plaats van een afspraak (#96, #97): `begin` is de einddatum en is leeg zonder datum. */
   taak?: boolean;
   /** Wanneer de taak is afgerond (ISO 8601, UTC); ontbreekt zolang ze open staat. */
