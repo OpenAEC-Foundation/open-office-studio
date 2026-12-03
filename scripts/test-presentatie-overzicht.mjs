@@ -136,6 +136,7 @@ try {
           "application/vnd.openxmlformats-officedocument.presentationml.presentation",
         buffer: await readFile(resolve(output, "outline-saved.pptx")),
       });
+    await page.getByRole("tab", { name: /Reopened-outline\.pptx/, selected: true }).waitFor();
     await view.click();
     await openOutline.click();
     await outline.waitFor();
