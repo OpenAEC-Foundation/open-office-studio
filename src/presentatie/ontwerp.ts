@@ -110,6 +110,17 @@ export function ontwerpIds(p: Pakket) {
   ];
 }
 
+/** Levert vrije nummers, ook als het hoogste toegestane nummer al voorkomt. */
+function vrijeOntwerpIds(p: Pakket) {
+  const bezet = new Set(ontwerpIds(p));
+  let volgende = 2147483648;
+  return () => {
+    while (bezet.has(volgende)) volgende++;
+    if (volgende > 4294967295) throw new OntwerpFout("invalid");
+    return volgende++;
+  };
+}
+
 function attrs(xml: string, el: XmlElement, updates: Record<string, string>) {
   return vervang(xml, [
     {
@@ -188,9 +199,7 @@ function voegLayoutToe(p: Pakket, master: string, pad: string) {
     root = leesXml(xml);
   const lijst = kind(root, "sldLayoutIdLst");
   // IDs zijn presentatiebreed uniek, inclusief alle diamodellen.
-  const ids = ontwerpIds(p);
-  const id = Math.max(2147483648, ...ids) + 1;
-  if (id > 4294967295) throw new OntwerpFout("invalid");
+  const id = vrijeOntwerpIds(p)();
   const regel = `<p:sldLayoutId xmlns:p="${P}" xmlns:r="${R}" id="${id}" r:id="${r}"/>`;
   if (lijst)
     p.schrijf(
@@ -866,14 +875,13 @@ function kopieerMaster(p: Pakket, bron: string) {
       veranderRelatie(p, master, r.id, pad);
   }
   // Layout IDs zijn ook tussen meerdere masters uniek.
-  let max = Math.max(2147483647, ...ontwerpIds(p));
+  const volgendId = vrijeOntwerpIds(p);
   let xml = p.lees(master);
   const edits = zoekAlle(leesXml(xml), "sldLayoutId").map((e) => {
-    if (++max > 4294967295) throw new OntwerpFout("invalid");
     return {
       start: e.start,
       eind: e.inhoudStart,
-      tekst: `<${e.naam}${attrTekst({ ...e.attrs, id: String(max) })}${e.leeg ? "/>" : ">"}`,
+      tekst: `<${e.naam}${attrTekst({ ...e.attrs, id: String(volgendId()) })}${e.leeg ? "/>" : ">"}`,
     };
   });
   p.schrijf(master, vervang(xml, edits));
@@ -881,12 +889,7 @@ function kopieerMaster(p: Pakket, bron: string) {
     id = p.voegRelatieToe(doc.pad, MASTER, master),
     list = kind(doc.root, "sldMasterIdLst");
   if (!list) throw new OntwerpFout("invalid");
-  const mid =
-    Math.max(
-      max,
-      ...kinderen(list, "sldMasterId").map((e) => Number(attr(e, "id")) || 0),
-    ) + 1;
-  if (mid > 4294967295) throw new OntwerpFout("invalid");
+  const mid = volgendId();
   const regel = `<p:sldMasterId xmlns:p="${P}" xmlns:r="${R}" id="${mid}" r:id="${id}"/>`;
   p.schrijf(
     doc.pad,

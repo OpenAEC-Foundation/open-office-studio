@@ -6,12 +6,12 @@ export interface Themakleur {
   kleur: string;
 }
 
-/** De donker/licht-paren en de zes accenten; de hyperlinkkleuren blijven weg. */
+/** Alle bruikbare kleuren uit het diathema, inclusief de twee koppelingkleuren. */
 export function themakleuren(thema?: Thema): Themakleur[] {
   if (!thema) return [];
   return KLEUREN.flatMap((naam, i) => {
     const kleur = thema.kleuren[i] ?? "";
-    return /^(dk|lt|accent)\d$/.test(naam) && /^#[0-9a-f]{6}$/i.test(kleur)
+    return /^#[0-9a-f]{6}$/i.test(kleur)
       ? [{ naam, kleur: kleur.toLowerCase() }]
       : [];
   });

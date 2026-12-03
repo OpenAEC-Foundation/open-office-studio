@@ -18,6 +18,7 @@
 import { useEffect, useRef } from "react";
 import type { XlsxEditorApi } from "@betteroffice/xlsx-react";
 import type { XlsxEditStep } from "@betteroffice/xlsx";
+import { begrensToetssprong } from "../rekenblad/rasterWeergave";
 import { leesNederlands } from "../rekenbladinvoer";
 import { alleenLezen, Melding, rekenbladHost } from "./rekenblad-opdrachten";
 import { MAX_KOLOMMEN, MAX_RIJEN, verschuifFormule, type Bereik, type Cel } from "./rekenblad-logica";
@@ -222,7 +223,8 @@ export function selecteerHeel(api: XlsxEditorApi, laag: RekenbladLaag | null | u
 export async function springNaarRand(api: XlsxEditorApi, laag: RekenbladLaag | null | undefined, richting: Richting, uitbreiden: boolean) {
   const s = selectie(api, laag);
   if (!s) return;
-  const doelcel = await dataRand(api, s.blad, s.sheetId, s.focus, richting);
+  const rand = await dataRand(api, s.blad, s.sheetId, s.focus, richting);
+  const doelcel = begrensToetssprong(api.handle, s.blad, rand);
   api.selectCells(s.blad, uitbreiden ? { anchor: s.anker, focus: doelcel } : { anchor: doelcel, focus: doelcel });
 }
 

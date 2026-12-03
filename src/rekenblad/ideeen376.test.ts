@@ -67,6 +67,9 @@ describe("doortrekken tot cel (#376)", () => {
     expect(leesDoel("$B$500", bron)).toEqual({ row: 499, col: 1 });
     expect(leesDoel("500", bron)).toEqual({ row: 499, col: 2 });
     expect(leesDoel("h", bron)).toEqual({ row: 2, col: 7 });
+    expect(leesDoel("k(LAST)", bron, { rijen: 50, kolommen: 11 })).toEqual({ row: 49, col: 10 });
+    expect(leesDoel("L(last)", bron, { rijen: 50, kolommen: 11 })).toBeNull();
+    expect(leesDoel("K(last)", bron)).toBeNull();
     expect(leesDoel("0", bron)).toBeNull();
     expect(leesDoel("1048577", bron)).toBeNull();
     expect(leesDoel("XFE", bron)).toBeNull();

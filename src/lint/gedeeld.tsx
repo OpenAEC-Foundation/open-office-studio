@@ -72,6 +72,11 @@ export function W<K extends DocxCommandId>({
           }),
       }
     : opdracht;
+  // Tijdens lopende tekstinvoer meldt de engine de opdracht alvast als beschikbaar.
+  if (id === "redo" && opdracht.state.enabled && !editor()?.getEditorRef()?.canRedo()) {
+    const state = { ...opdracht.state, enabled: false, disabledReason: { message: "There is nothing to redo." } };
+    return <OpdrachtKnop {...props} opdracht={{ ...opdracht, state }} />;
+  }
   return <OpdrachtKnop {...props} opdracht={metFocus} />;
 }
 export function C<K extends XlsxCommandId>({

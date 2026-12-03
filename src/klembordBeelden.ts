@@ -71,15 +71,21 @@ export async function leesKlembordItems(): Promise<{ tekst: string; html: string
     let tekst = "",
       html = "";
     const beelden: File[] = [];
-    for (const item of items)
-      for (const soort of item.types) {
-        if (soort === "text/plain") tekst = await (await item.getType(soort)).text();
-        else if (soort === "text/html") html = await (await item.getType(soort)).text();
-        else if (PLAKBARE_BEELDEN.includes(soort)) {
+    for (const item of items) {
+      if (item.types.includes("text/plain")) tekst += await (await item.getType("text/plain")).text();
+      if (item.types.includes("text/html")) html += await (await item.getType("text/html")).text();
+      // Eén ClipboardItem kan hetzelfde beeld in meerdere coderingen aanbieden.
+      for (const soort of PLAKBARE_BEELDEN) {
+        if (!item.types.includes(soort)) continue;
+        try {
           const blob = await item.getType(soort);
           beelden.push(new File([blob], beeldNaam({ type: soort }), { type: soort }));
+          break;
+        } catch {
+          // Probeer de volgende aangeboden codering.
         }
       }
+    }
     return { tekst, html, beelden };
   } catch {
     return null;

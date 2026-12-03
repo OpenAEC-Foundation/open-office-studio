@@ -11,6 +11,8 @@ import {
   type Cel,
 } from "../lint/rekenblad-logica";
 
+import { laatsteRasterCel, type Omvang } from "./begrensdRaster";
+
 export type DoortrekRichting = "omlaag" | "omhoog" | "rechts" | "links";
 export interface Doortrekdoel {
   richting: DoortrekRichting;
@@ -24,7 +26,7 @@ export interface Doortrekdoel {
  * Leest het doel: een cel ("B500"), een rijnummer ("500") of een kolom ("H").
  * Een rijnummer of kolomletter houdt de andere as van de bron aan.
  */
-export function leesDoel(tekst: string, bron: Bereik): Cel | null {
+export function leesDoel(tekst: string, bron: Bereik, omvang?: Omvang): Cel | null {
   const schoon = tekst.trim().replace(/\$/g, "");
   if (/^\d{1,7}$/.test(schoon)) {
     const row = Number(schoon) - 1;
@@ -34,7 +36,7 @@ export function leesDoel(tekst: string, bron: Bereik): Cel | null {
     const col = kolomNummer(schoon.toUpperCase());
     return col >= 0 && col < MAX_KOLOMMEN ? { row: bron.bottom, col } : null;
   }
-  return ontleedAdres(schoon);
+  return ontleedAdres(schoon) ?? laatsteRasterCel(tekst, omvang);
 }
 
 /**

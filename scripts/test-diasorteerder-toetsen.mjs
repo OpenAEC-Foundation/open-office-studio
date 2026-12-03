@@ -89,6 +89,15 @@ const selected = (sorter) =>
     .locator('[data-dia][aria-selected="true"]')
     .evaluateAll((items) => items.map((el) => el.dataset.dia));
 try {
+  await run("ArrowUp from a short section chooses the nearest column in the row above", async (_page, sorter) => {
+    const slides = sorter.getByRole("option");
+    await slides.nth(2).press("ArrowUp");
+    assert.equal(await slides.nth(0).evaluate(el => el === document.activeElement), true);
+    await slides.nth(1).press("ArrowUp");
+    assert.equal(await slides.nth(1).evaluate(el => el === document.activeElement), true);
+    await slides.nth(1).press("ArrowDown");
+    assert.equal(await slides.nth(2).evaluate(el => el === document.activeElement), true);
+  });
   await run(
     "Enter activates New slide and keeps sorter open",
     async (page, sorter) => {
@@ -117,6 +126,7 @@ try {
     assert.equal(await sorter.isVisible(), true);
     assert.equal(await section.getAttribute("aria-expanded"), "false");
     assert.equal(await sorter.getByRole("option").count(), 1);
+    assert.equal(await sorter.getByRole("option").getAttribute("tabindex"), "0");
     await section.press("Enter");
     await pause(page);
     assert.equal(await section.getAttribute("aria-expanded"), "true");

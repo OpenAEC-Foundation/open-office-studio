@@ -15,6 +15,7 @@ import {
   pasThemaToe,
   schrijfAchtergrond,
   themaAchtergrond,
+  KLEUREN,
   THEMAS,
   valideerThema,
 } from "./ontwerp";
@@ -77,6 +78,14 @@ function maakThmx(naam = "Huisstijl") {
 }
 
 describe("themakleuren blijven aan het thema gekoppeld (#78a)", () => {
+  it.each(["hlink", "folHlink"] as const)("bewaart de gekozen koppelingkleur %s als themaverwijzing", (naam) => {
+    const bytes = pasThemaToe(bron(), [0], THEMAS[0]);
+    const vak = leesThemakleuren(bytes, 0).find(kleur => kleur.naam === naam)!;
+    const dia = leesOntwerp(bytes).dias[0].pad;
+    const aangepast = schrijfAchtergrond(bytes, [dia], { soort: "kleur", kleur: vak.kleur, thema: naam });
+    expect(attr(zoekAlle(bgVan(aangepast)!, "schemeClr")[0], "val")).toBe(naam);
+    opent(aangepast);
+  });
   it("schrijft een als themakleur gekozen achtergrond als themaverwijzing", () => {
     const b = pasThemaToe(bron(), [0], THEMAS[0]),
       dia = leesOntwerp(b).dias[0].pad;
@@ -92,7 +101,7 @@ describe("themakleuren blijven aan het thema gekoppeld (#78a)", () => {
     expect(leesOntwerpMetThema(effen, 0).thema?.achtergrond).toBe(
       THEMAS[0].kleuren[4],
     );
-    expect(leesThemakleuren(effen, 0)).toHaveLength(10);
+    expect(leesThemakleuren(effen, 0).map(k => k.naam)).toEqual(KLEUREN);
     opent(effen);
 
     // Licht en donker worden de diaverwijzingen bg1/tx1; een verloop kan vast en thema mengen.
@@ -235,7 +244,7 @@ describe("meer ingebouwde thema's (#78b)", () => {
       new Pakket(b).namen().some((n) => /oosBackground\d+\.png$/.test(n)),
     ).toBe(true);
     // De themakleuren blijven ook met een afbeeldingsachtergrond leesbaar.
-    expect(leesThemakleuren(b, 0)).toHaveLength(10);
+    expect(leesThemakleuren(b, 0).map(k => k.naam)).toEqual(KLEUREN);
     opent(b);
     expect(themaAchtergrond(THEMAS[0])).toEqual({
       soort: "kleur",

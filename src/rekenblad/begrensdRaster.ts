@@ -10,13 +10,21 @@
  */
 import { Pakket } from "../grafieken/pakket";
 import { attr, kinderen, leesXml, ontcijfer, ontsnap, vervang } from "../grafieken/xml";
-import { MAX_KOLOMMEN, MAX_RIJEN, type Bereik } from "../lint/rekenblad-logica";
+import { kolomNummer, MAX_KOLOMMEN, MAX_RIJEN, type Bereik } from "../lint/rekenblad-logica";
 
 /** Aantal zichtbare rijen en kolommen, geteld vanaf A1. */
 export interface Omvang {
   rijen: number;
   kolommen: number;
 }
+/** Adres als K(last) in een begrensd raster, volgens de huidige zichtbare omvang. */
+export function laatsteRasterCel(tekst: string, omvang?: Omvang) {
+  const match = /^([a-z]{1,3})\(last\)$/i.exec(tekst.trim());
+  if (!match || !omvang) return null;
+  const col = kolomNummer(match[1].toUpperCase());
+  return col < omvang.kolommen ? { row: omvang.rijen - 1, col } : null;
+}
+
 export type RasterMarge = Omvang;
 export interface Selectie {
   anchor: { row: number; col: number };

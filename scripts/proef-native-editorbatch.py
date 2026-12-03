@@ -1,4 +1,4 @@
-"""Linux WebKitGTK-proef voor de eerste Writer-tekening en native titelopslag.
+"""Linux WebKitGTK-proef voor Writer-tekst, presentatieopslag en het begrensde rekenblad.
 Start onder dbus-run-session met een X11-display en WebKitWebDriver op PATH.
 De proef werkt op tijdelijke kopieën en een eigen app-profiel.
 """
@@ -18,7 +18,7 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
-from zipfile import ZipFile
+from zipfile import BadZipFile, ZipFile
 
 from writer_glyphs import leesbaar, maak_document
 
@@ -232,6 +232,48 @@ def presentatie(driver, programma, bestand, beeld):
     return bewaarde_hash
 
 
+def rekenblad(driver, programma, bestand):
+    # Een grote maar inhoudelijk lege werkmap doorloopt de lettertype-worker.
+    with ZipFile("public/templates/nieuw.xlsx") as bron, ZipFile(bestand, "w") as doel:
+        for pad in bron.namelist():
+            inhoud = bron.read(pad)
+            if pad == "xl/styles.xml":
+                inhoud += b" " * (1024 * 1024)
+            doel.writestr(pad, inhoud)
+    selectie = "return document.querySelector('.rekenblad-naamvak').value"
+    begrensd = "return document.querySelector('[data-testid=raster-statusknop]').getAttribute('aria-pressed') === 'true'"
+    with driver.open(programma, bestand, ".rekenblad-naamvak"):
+        driver.js("document.querySelector('[data-testid=raster-statusknop]').click()")
+        wacht(lambda: driver.js(begrensd), "Begrensd raster is niet actief.")
+        driver.js("const veld = document.querySelector('.rekenblad-naamvak'); veld.focus(); veld.select()")
+        for teken in "H(last)":
+            driver.toetsen(teken)
+        driver.toetsen("\ue007")  # Enter
+        wacht(lambda: driver.js(selectie) == "H20", "Het naamvak springt niet naar H20.")
+        driver.toetsen("\ue015", ctrl=True)  # Ctrl+pijl-omlaag op de laatste rij
+        wacht(lambda: "20" in driver.js("return document.querySelector('.rekenblad-rastermelding')?.textContent ?? ''"),
+              "De laatste rij is niet aangekondigd.")
+        assert driver.js(selectie) == "H20"
+        driver.toetsen("\ue011", ctrl=True)  # Ctrl+Home
+        wacht(lambda: driver.js(selectie) == "A1", "Cel A1 is niet actief.")
+        for teken in "Rasterproef":
+            driver.toetsen(teken)
+        driver.toetsen("\ue007")
+        driver.toetsen("s", ctrl=True)
+        def opgeslagen():
+            try:
+                with ZipFile(bestand) as zip_:
+                    return "docProps/custom.xml" in zip_.namelist() and any(
+                        b"Rasterproef" in zip_.read(pad) for pad in ("xl/worksheets/sheet1.xml", "xl/sharedStrings.xml")
+                        if pad in zip_.namelist())
+            except (OSError, BadZipFile):
+                return False
+        wacht(opgeslagen, "De rasterkeuze is niet in XLSX opgeslagen.")
+    with driver.open(programma, bestand, ".rekenblad-naamvak"):
+        wacht(lambda: driver.js(begrensd), "De opgeslagen rasterkeuze is niet hersteld.")
+    return {"laatsteCel": "H20", "rasterHeropend": True}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("programma", type=Path)
@@ -277,6 +319,7 @@ def main():
                     maak_document(Path("public/templates/nieuw.docx"), bestand)
                     rapport[soort] = {}
                     writer(driver, rapport[soort], programma, bestand, args.uit)
+                rapport["xlsx"] = rekenblad(driver, programma, map_ / "Raster.xlsx")
                 rapport["geslaagd"] = True
             finally:
                 proces.terminate()

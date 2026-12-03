@@ -1,6 +1,8 @@
 import type { XlsxEditorApi } from "@betteroffice/xlsx-react";
 import i18next from "../i18n/config";
 import { leesBladZichtbaarheid, verborgenBladMelding } from "../rekenblad/bladzichtbaarheid";
+import { laatsteRasterCel } from "../rekenblad/begrensdRaster";
+import { rasterBlad } from "../rekenblad/rasterWeergave";
 import { groepsStappen } from "../rekenblad/bladgroep";
 import { schuifOpmaak, schuifVerwijzingen, type CelSchuif } from "../rekenblad/formuleVerwijzing";
 import { meldWijziging, zichtbaarElement } from "./editorApi";
@@ -15,6 +17,7 @@ import type {
   XlsxTextMatch,
 } from "@betteroffice/xlsx";
 import {
+  adres,
   autoSom,
   bereikA1,
   bladnaamFout,
@@ -621,7 +624,13 @@ export async function gaNaar(api: XlsxEditorApi, tekst: string) {
   const naam = benoemdeBereiken(api).find(
     (n) => n.naam.toLowerCase() === tekst.trim().toLowerCase(),
   );
-  const verwijzing = ontleedVerwijzing(naam ? naam.verwijzing : tekst);
+  let invoer = naam?.verwijzing ?? tekst;
+  if (!naam && /\(last\)\s*$/i.test(invoer)) {
+    const raster = rasterBlad(api.handle, info.activeSheet);
+    const cel = laatsteRasterCel(invoer, raster?.begrensd ? raster.omvang : undefined);
+    if (cel) invoer = adres(cel);
+  }
+  const verwijzing = ontleedVerwijzing(invoer);
   if (!verwijzing)
     throw new Melding(melding("invalidReference", { text: tekst.trim() }));
   const blad =
