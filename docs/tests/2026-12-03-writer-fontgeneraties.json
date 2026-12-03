@@ -1,0 +1,76 @@
+{
+  "datum": "2026-12-03",
+  "basis_commit": "c200d3e3af474debf743304bf10963aafb8110b5",
+  "productwijziging": false,
+  "nieuwe_native_proef": false,
+  "volledige_gui_acceptatie": false,
+  "nieuwe_contractgevallen": 37,
+  "modelcontracten_totaal": 208,
+  "opgeslagen_reeksen_en_afwijkingen": {
+    "herhaling_groen": true,
+    "nieuwe_native_proef": false,
+    "opname_sha256": "104afa5a5fe2b10e87037a3e03b1553c7d5535b3c2cc083b3c7f3ca261685cf5",
+    "oorspronkelijke_request_id": 19,
+    "gevallen": [
+      {
+        "naam": "opgeslagen volledige reeks met oorspronkelijke terugkeer-ID’s",
+        "geslaagd": true
+      },
+      {
+        "naam": "clear ontbreekt",
+        "geslaagd": true
+      },
+      {
+        "naam": "laatste registratie ontbreekt",
+        "geslaagd": true
+      },
+      {
+        "naam": "eerste fontbyte verschilt",
+        "geslaagd": true
+      },
+      {
+        "naam": "aanvraagobject vervangen bij gelijk numeriek id",
+        "geslaagd": true
+      },
+      {
+        "naam": "substitutiedoel verschilt",
+        "geslaagd": true
+      },
+      {
+        "naam": "terugkeer-ID van eerste font verandert",
+        "geslaagd": true
+      },
+      {
+        "naam": "onverwachte volgende clear trekt opgeslagen reeks in",
+        "geslaagd": true
+      }
+    ],
+    "grens": "Opgeslagen eerdere native argumenten/resultaten worden door het nieuwe model verwerkt met eigen owner-/aanvraagobjecten. Geen live binding aan managed eigenaar of oorspronkelijke workerrequest, geen native foutinjectie of nieuwe visuele controle."
+  },
+  "bewijsbron": {
+    "archief": "docs/tests/2026-12-03-writer-native-fontset.tar.gz",
+    "sha256": "e4620d3406fa44458b5568dc52b7ebe0d5cef4d6576e052e7d5730d592e67aa2",
+    "opname": ".local/integratiecontrole/native-fontset/fontset-gereed/rapport.json",
+    "opname_sha256": "104afa5a5fe2b10e87037a3e03b1553c7d5535b3c2cc083b3c7f3ca261685cf5"
+  },
+  "bronnen": {
+    "native/onderzoek/writer-layoutcyclus/font-generaties.mjs": "1d3d61969de8715122057fc1322067aab544f35204a9291cfc24d4eafba23e49",
+    "native/onderzoek/writer-layoutcyclus/font-generaties.test.mjs": "7e2532a95fb93014836f518e794acb93ced66ce7b71092326f3d8385060c4f94",
+    "native/onderzoek/writer-fontgeneraties/herhalen.mjs": "ccc71c4eeca8a081ffd88437623283ee1834ad743927ff96915b8c7c8116c3c7"
+  },
+  "niet_opnieuw_gecontroleerd": [
+    "native/visueel",
+    "fontbroncontracten14",
+    "protocoltests31",
+    "volledige frontend-/Rust-suite",
+    "TypeScript",
+    "builds",
+    "platforms/edities/schema’s/installers/release/CI"
+  ],
+  "vervolg": "Helper in eigen native proef vóór de volledige reeks aan de echte managed aanroepen en originele workerrequest koppelen. Daarna fout/gedeeltelijk/herstel en echte fontquery/layout toetsen. Geen producttoelating versoepelen.",
+  "modeltestlog": {
+    "pad": "docs/tests/2026-12-03-writer-fontgeneraties-model.txt",
+    "bytes": 15976,
+    "sha256": "db34cfba51fe66fd45c25aa7a5ce0e995c52bad06f04100fbd26afe9264a835e"
+  }
+}

@@ -188,3 +188,11 @@ roteert conservatief, ook bij A-B-A naar dezelfde eindmaten. Ontbrekende maten
 weigeren; stoppen meldt af. Geen certificaat voor de andere contextassen.
 Zie [de vensterproef](../writer-viewport/README.md) voor hetzelfde oorspronkelijke
 fontantwoord na een echte vensterresize en de exacte native bewijsgrenzen.
+
+
+`font-generaties.mjs` begint onbekend en toetst een aangeleverde volledige
+clear-/registratiereeks per eigenaar, aanvraagobject en numeriek aanvraag-id.
+Terugkeer-ID’s bepalen substitutiereferenties; aliassen blijven mogelijk.
+Nieuwe/onvolledige/foutieve reeksen en onbekende mutaties trekken oude leases
+in. Dit is een observercontract, geen zelfstandig bewijs van volledige native
+fontstaat of glyphomgeving. Zie [contracten en opgeslagen herhaling](../writer-fontgeneraties/README.md).
