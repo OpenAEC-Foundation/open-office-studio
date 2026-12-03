@@ -1,0 +1,97 @@
+{
+  "broncontracten_groen": true,
+  "nieuwe_native_proef": false,
+  "volledige_gui_acceptatie": false,
+  "worker": {
+    "pad": ".local/integratiecontrole/native-workerbinding/dist/assets/chunk-Q7OC7M5Q-hSWNb2B7.js",
+    "bytes": 683969,
+    "sha256": "cdbc4e8e33c45204c6a081ff6121dde4c6b6ec7a03fde8b70877fee26a9fee36"
+  },
+  "regels": [
+    {
+      "naam": "hostregistratie verhoogt teller en kopieert fontbytes",
+      "geslaagd": true
+    },
+    {
+      "naam": "hostsubstitutie verhoogt teller en bewaart volgorde",
+      "geslaagd": true
+    },
+    {
+      "naam": "hostclear verhoogt teller en stelt nieuwe ondergrens",
+      "geslaagd": true
+    },
+    {
+      "naam": "workerregistratie verandert eigen raw-dubbel zonder hostteller te verhogen",
+      "geslaagd": true
+    },
+    {
+      "naam": "workersubstitutie verandert eigen raw-dubbel zonder hostteller te verhogen",
+      "geslaagd": true
+    },
+    {
+      "naam": "workerclear verandert eigen raw-dubbel zonder hostteller te verhogen",
+      "geslaagd": true
+    },
+    {
+      "naam": "oorspronkelijke deltaselectie bij bekende revisie undefined",
+      "geslaagd": true
+    },
+    {
+      "naam": "oorspronkelijke deltaselectie bij bekende revisie 8",
+      "geslaagd": true
+    },
+    {
+      "naam": "oorspronkelijke deltaselectie bij bekende revisie 9",
+      "geslaagd": true
+    },
+    {
+      "naam": "oorspronkelijke deltaselectie bij bekende revisie 10",
+      "geslaagd": true
+    },
+    {
+      "naam": "oorspronkelijke deltaselectie bij bekende revisie 12",
+      "geslaagd": true
+    },
+    {
+      "naam": "oorspronkelijke deltaselectie bij bekende revisie 13",
+      "geslaagd": true
+    },
+    {
+      "naam": "oorspronkelijke deltaselectie bij bekende revisie 9.5",
+      "geslaagd": true
+    },
+    {
+      "naam": "bestaande workerbasisguard weigert verkeerde basis",
+      "geslaagd": true
+    }
+  ],
+  "aantal": 14,
+  "bronvensters": {
+    "host_fontmethoden": {
+      "utf8_begin": 167883,
+      "utf8_einde": 168163,
+      "tekst": "registerFont:_=>{let P=e.register_measure_font(_);return g.push(_.slice()),I+=1,P},registerSubstituteFont:(_,P)=>{let z=e.register_substitute_measure_font(_,P);return g.push({substituteOf:_,family:P}),I+=1,z},clearFonts:()=>{e.clear_measure_fonts(),g.length=0,b.clear(),I+=1,A=I},"
+    },
+    "worker_fontmethoden": {
+      "utf8_begin": 599897,
+      "utf8_einde": 600049,
+      "tekst": "registerFont:w=>r.register_measure_font(w),registerSubstituteFont:(w,x)=>r.register_substitute_measure_font(w,x),clearFonts:()=>r.clear_measure_fonts(),"
+    },
+    "host_fontselectie": {
+      "utf8_begin": 170566,
+      "utf8_einde": 170665,
+      "tekst": "St=$e!=null&&Number.isInteger($e)&&$e>=A&&$e<=I?$e:void 0,lr=St===void 0?g:g.slice(g.length-(I-St))"
+    },
+    "worker_baseguard": {
+      "utf8_begin": 667022,
+      "utf8_einde": 667158,
+      "tekst": "function gg(e){if(e.fontsBaseRevision!==void 0&&e.fontsBaseRevision!==dn)throw new Error(\"Document worker font base revision mismatch\")}"
+    },
+    "worker_registratie": {
+      "utf8_begin": 668086,
+      "utf8_einde": 668593,
+      "tekst": "e.fontsRevision!==dn){if(e.fontsBaseRevision===void 0){N.clearFonts(),tr=null;for(let f of or)_t.add(f);Wr.clear()}if(dn=-1,o){let f=ag(N,e.fonts),h=typeof o.fontRegistrationSlots==\"object\"?o.fontRegistrationSlots.fontChains:void 0;e.layoutInput=f.remap(e.layoutInput,h),o.layoutInput=e.layoutInput,o.extras=f.remap(o.extras,h),o.fontRegistrationSlots=void 0,o.fonts=[]}else for(let f of e.fonts)f instanceof Uint8Array?N.registerFont(f):N.registerSubstituteFont(f.substituteOf,f.family);dn=e.fontsRevision}"
+    }
+  },
+  "grens": "Exacte oorspronkelijke JavaScript-methoden tegen eigen controledubbels; geen native Rust-fontset, payload, glyphmeting, uitvoering van workerregistratiebranches of onjuiste productacceptatie bewezen. Eerdere native verslagen legden fontsRevision/fontsBaseRevision vast, niet de volledige fonts-lijst. Gelijke teller en lege delta bewijzen geen zelfstandig bekende volledige fontset."
+}
