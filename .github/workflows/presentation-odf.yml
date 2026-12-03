@@ -83,16 +83,9 @@ jobs:
       - name: Install macOS converter
         if: runner.os == 'macOS'
         run: |
-          # De pakketbron op de runner kan achterlopen op de download; eerst bijwerken,
-          # en bij een mislukte download de cache legen en het opnieuw proberen.
-          brew update
-          for poging in 1 2 3; do
-            brew install --cask libreoffice && break
-            if [ "$poging" = 3 ]; then exit 1; fi
-            rm -rf "$(brew --cache)/downloads"/*libreoffice* || true
-            sleep 30
-          done
-          echo "OPENAEC_CONVERSIE_PROGRAMMA=/Applications/LibreOffice.app/Contents/MacOS/soffice" >> "$GITHUB_ENV"
+          # Alleen het vergelijkingsprogramma voor deze proef; gebruik het archief met vastgelegde SHA-256.
+          node scripts/voorbereiden-kantoorruntime.mjs
+          echo "OPENAEC_CONVERSIE_PROGRAMMA=$GITHUB_WORKSPACE/src-tauri/resources/kantoorruntime/LibreOffice.app/Contents/MacOS/soffice" >> "$GITHUB_ENV"
       - name: Install pinned schema validator
         run: python -m pip install lxml==6.1.1
       - name: Targeted media and ODF tests
