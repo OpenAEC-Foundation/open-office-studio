@@ -15,7 +15,16 @@ import { Dialoog } from "../werkruimte/Dialoog";
 import { diaKeuze } from "./voetteksten";
 import { leesWeergave } from "./weergave";
 import { bewaarBytes } from "../afdrukken/bewaren";
-import { organisatieThemas } from "./organisatieThemas";
+import {
+  bewaardeOrganisatieThemas,
+  organisatieThemas,
+  THEMA_ACCEPT,
+  TOEVOEG_MAX,
+  verwijderOrganisatieThema,
+  voegOrganisatieThemaToe,
+} from "./organisatieThemas";
+import { keuzesNaThema, themakeuzes, zetThemakeuzes } from "./themakeuzes";
+import { PATRONEN, patroonDataUrl, type Patroon } from "./patroon";
 import {
   leesThemaBestand,
   schrijfThemaBestand,
@@ -70,6 +79,29 @@ function eigenThemas(): Thema[] {
     return [];
   }
 }
+
+const voorbeelden = new Map<string, string>();
+/** CSS-achtergrond voor het voorbeeld van een thema: effen, verloop of patroon. */
+function themaVoorbeeld(t: Thema) {
+  if (t.verloop)
+    return `linear-gradient(${t.verloop.hoek + 90}deg,${t.achtergrond},${t.verloop.kleur})`;
+  if (t.patroon) {
+    const sleutel = `${t.patroon.soort}${t.achtergrond}${t.patroon.kleur}`;
+    if (!voorbeelden.has(sleutel))
+      voorbeelden.set(
+        sleutel,
+        patroonDataUrl(t.patroon.soort, t.achtergrond, t.patroon.kleur),
+      );
+    const url = voorbeelden.get(sleutel);
+    return url
+      ? `${t.achtergrond} url("${url}") center / cover`
+      : t.achtergrond;
+  }
+  return t.achtergrond;
+}
+type ThemaVulling = "kleur" | "verloop" | "afbeelding";
+const themaVulling = (t: Thema): ThemaVulling =>
+  t.verloop ? "verloop" : t.patroon ? "afbeelding" : "kleur";
 
 export function DiaOntwerp() {
   const { t } = useTranslation("presentation"),
@@ -163,7 +195,8 @@ function OntwerpVenster({
   opslaan: (werk: (bytes: Uint8Array) => Uint8Array) => Promise<void>;
   fout: (e: unknown) => string;
 }) {
-  const { t } = useTranslation("presentation");
+  const { t } = useTranslation("presentation"),
+    { herlaad } = useEditorApi();
   const { info, index, modus } = begin;
   const [doel, setDoel] = useState<"current" | "all" | "range">(
     begin.selectie.length > 1 ? "range" : "current",
@@ -187,11 +220,16 @@ function OntwerpVenster({
   const [kleur, setKleur] = useState("#FFFFFF"),
     [tweede, setTweede] = useState("#356BC4"),
     [hoek, setHoek] = useState(90);
+  // Als themakleur gekozen: de achtergrond verwijst dan naar het thema (#78).
+  const [kleurThema, setKleurThema] = useState<string>(),
+    [tweedeThema, setTweedeThema] = useState<string>();
   const afbeeldingVersie = useRef(0);
-  const themaInvoer = useRef<HTMLInputElement>(null);
+  const themaInvoer = useRef<HTMLInputElement>(null),
+    organisatieInvoer = useRef<HTMLInputElement>(null);
   const [afbeelding, setAfbeelding] = useState<Uint8Array | null>(null);
   const [custom, setCustom] = useState(eigenThemas);
-  const [organisatie, setOrganisatie] = useState<Thema[]>([]);
+  const [organisatie, setOrganisatie] = useState<Thema[]>([]),
+    [toegevoegd, setToegevoegd] = useState(bewaardeOrganisatieThemas);
   useEffect(() => {
     if (modus !== "themes") return;
     let actief = true;
@@ -227,14 +265,21 @@ function OntwerpVenster({
     uitvoeren((bytes) => {
       if (modus === "layouts")
         return pasLayoutToe(bytes, selectie(), deel, reset);
-      if (modus === "themes") return pasThemaToe(bytes, selectie(), thema);
+      if (modus === "themes") {
+        // Vaste kleuren die als themakleur gekozen waren, gaan mee naar het nieuwe thema.
+        const keuzes = herlaad ? themakeuzes(herlaad) : [];
+        const nieuw = pasThemaToe(bytes, selectie(), thema, keuzes);
+        if (herlaad)
+          zetThemakeuzes(herlaad, keuzesNaThema(keuzes, thema.kleuren));
+        return nieuw;
+      }
       const bg: Achtergrond =
         soort === "erven"
           ? { soort }
           : soort === "kleur"
-            ? { soort, kleur }
+            ? { soort, kleur, thema: kleurThema }
             : soort === "verloop"
-              ? { soort, kleur, tweede, hoek }
+              ? { soort, kleur, tweede, hoek, thema: kleurThema, tweedeThema }
               : { soort, bytes: afbeelding ?? new Uint8Array() };
       const current = info.layouts.find(
         (l) => l.pad === info.dias[index]?.layout,
@@ -280,6 +325,38 @@ function OntwerpVenster({
       setBezig(false);
     }
   }
+  /** Een themabestand of sjabloon aan de organisatielijst toevoegen; ook in de browser (#78). */
+  async function voegOrganisatieToe(file: File) {
+    setBezig(true);
+    setMelding("");
+    try {
+      if (file.size > TOEVOEG_MAX) throw new ThemaBestandFout("tooLarge");
+      const lijst = voegOrganisatieThemaToe(
+        file.name,
+        new Uint8Array(await file.arrayBuffer()),
+      );
+      if (!lijst) throw new ThemaBestandFout("invalid");
+      setToegevoegd(lijst);
+      const nieuw = lijst[lijst.length - 1];
+      setThema({ ...nieuw, kleuren: [...nieuw.kleuren] });
+      setMelding(t("design.organisationAdded"));
+    } catch (e) {
+      setMelding(
+        e instanceof ThemaBestandFout
+          ? themaFout(e)
+          : t("design.errors.themeSave"),
+      );
+    } finally {
+      setBezig(false);
+    }
+  }
+  function verwijderOrganisatie(naam: string) {
+    try {
+      setToegevoegd(verwijderOrganisatieThema(naam));
+    } catch {
+      setMelding(t("design.errors.themeSave"));
+    }
+  }
   async function exporteerThema() {
     setBezig(true);
     setMelding("");
@@ -300,8 +377,27 @@ function OntwerpVenster({
       setBezig(false);
     }
   }
-  const themaKnoppen = (lijst: Thema[]) =>
-    lijst.map((preset, i) => (
+  const themaKnoppen = (lijst: Thema[], verwijder?: (naam: string) => void) =>
+    lijst.map((preset, i) => {
+      const knop = themaKnop(preset, i);
+      return verwijder ? (
+        <span key={i} className="ontwerp-thema-weg">
+          {knop}
+          <button
+            type="button"
+            className="werkruimte-knop"
+            aria-label={`${t("design.removeTheme")}: ${preset.naam}`}
+            title={t("design.removeTheme")}
+            onClick={() => verwijder(preset.naam)}
+          >
+            ×
+          </button>
+        </span>
+      ) : (
+        knop
+      );
+    });
+  const themaKnop = (preset: Thema, i: number) => (
       <button
         key={i}
         className="ontwerp-thema"
@@ -311,7 +407,7 @@ function OntwerpVenster({
       >
         <span
           style={{
-            background: preset.achtergrond,
+            background: themaVoorbeeld(preset),
             color: preset.kleuren[0],
             fontFamily: preset.kop,
           }}
@@ -325,7 +421,7 @@ function OntwerpVenster({
         </span>
         {preset.naam}
       </button>
-    ));
+    );
   const veld = (
     key: string,
     value: string,
@@ -467,18 +563,37 @@ function OntwerpVenster({
             >
               {themaKnoppen([...THEMAS, ...custom])}
             </div>
-            {organisatie.length > 0 && (
-              <>
-                <strong>{t("design.organisation")}</strong>
-                <div
-                  className="ontwerp-themas"
-                  role="group"
-                  aria-label={t("design.organisation")}
-                >
-                  {themaKnoppen(organisatie)}
-                </div>
-              </>
+            <strong>{t("design.organisation")}</strong>
+            {(organisatie.length > 0 || toegevoegd.length > 0) && (
+              <div
+                className="ontwerp-themas"
+                role="group"
+                aria-label={t("design.organisation")}
+              >
+                {themaKnoppen(organisatie)}
+                {themaKnoppen(toegevoegd, verwijderOrganisatie)}
+              </div>
             )}
+            <div className="ontwerp-acties">
+              <button
+                className="werkruimte-knop"
+                onClick={() => organisatieInvoer.current?.click()}
+              >
+                {t("design.addThemeFile")}
+              </button>
+            </div>
+            <input
+              ref={organisatieInvoer}
+              type="file"
+              accept={THEMA_ACCEPT}
+              hidden
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                e.target.value = "";
+                if (f) void voegOrganisatieToe(f);
+              }}
+            />
+            <p>{t("design.organisationHelp")}</p>
             {veld("name", thema.naam, (v) => setThema({ ...thema, naam: v }))}
             <div className="ontwerp-doel">
               {veld("headingFont", thema.kop, (v) =>
@@ -513,6 +628,113 @@ function OntwerpVenster({
                 "color",
               )}
             </div>
+            <div className="ontwerp-doel">
+              <label>
+                {t("design.fill")}
+                <select
+                  aria-label={t("design.fill")}
+                  value={themaVulling(thema)}
+                  onChange={(e) => {
+                    const { verloop, patroon, ...basis } = thema;
+                    const keuze = e.target.value as ThemaVulling;
+                    setThema(
+                      keuze === "verloop"
+                        ? {
+                            ...basis,
+                            verloop: verloop ?? {
+                              kleur: thema.kleuren[3],
+                              hoek: 90,
+                            },
+                          }
+                        : keuze === "afbeelding"
+                          ? {
+                              ...basis,
+                              patroon: patroon ?? {
+                                soort: "stippen",
+                                kleur: thema.kleuren[3],
+                              },
+                            }
+                          : basis,
+                    );
+                  }}
+                >
+                  {(["kleur", "verloop", "afbeelding"] as const).map((d) => (
+                    <option key={d} value={d}>
+                      {t(`design.${d}`)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {thema.verloop && (
+                <>
+                  {veld(
+                    "secondColor",
+                    thema.verloop.kleur,
+                    (v) =>
+                      setThema({
+                        ...thema,
+                        verloop: { ...thema.verloop!, kleur: v },
+                      }),
+                    "color",
+                  )}
+                  {veld(
+                    "angle",
+                    String(thema.verloop.hoek),
+                    (v) =>
+                      setThema({
+                        ...thema,
+                        verloop: {
+                          ...thema.verloop!,
+                          hoek: Math.min(360, Math.max(0, Number(v) || 0)),
+                        },
+                      }),
+                    "number",
+                  )}
+                </>
+              )}
+              {thema.patroon && (
+                <>
+                  <label>
+                    {t("design.pattern")}
+                    <select
+                      aria-label={t("design.pattern")}
+                      value={thema.patroon.soort}
+                      onChange={(e) =>
+                        setThema({
+                          ...thema,
+                          patroon: {
+                            ...thema.patroon!,
+                            soort: e.target.value as Patroon,
+                          },
+                        })
+                      }
+                    >
+                      {PATRONEN.map((p) => (
+                        <option key={p} value={p}>
+                          {t(`design.patterns.${p}`)}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  {veld(
+                    "secondColor",
+                    thema.patroon.kleur,
+                    (v) =>
+                      setThema({
+                        ...thema,
+                        patroon: { ...thema.patroon!, kleur: v },
+                      }),
+                    "color",
+                  )}
+                </>
+              )}
+            </div>
+            <div
+              className="ontwerp-voorbeeld"
+              role="img"
+              aria-label={t("design.preview")}
+              style={{ background: themaVoorbeeld(thema) }}
+            />
             <button className="werkruimte-knop" onClick={bewaarThema}>
               {t("design.saveTheme")}
             </button>
@@ -575,16 +797,41 @@ function OntwerpVenster({
             </label>
             {(soort === "kleur" || soort === "verloop") && (
               <>
-                {veld("color", kleur, setKleur, "color")}
-                <ThemaKleurKeuze naam={t("design.color")} kies={setKleur} />
+                {veld(
+                  "color",
+                  kleur,
+                  (v) => {
+                    setKleur(v);
+                    setKleurThema(undefined);
+                  },
+                  "color",
+                )}
+                <ThemaKleurKeuze
+                  naam={t("design.color")}
+                  kies={(k, naam) => {
+                    setKleur(k);
+                    setKleurThema(naam);
+                  }}
+                />
               </>
             )}
             {soort === "verloop" && (
               <>
-                {veld("secondColor", tweede, setTweede, "color")}
+                {veld(
+                  "secondColor",
+                  tweede,
+                  (v) => {
+                    setTweede(v);
+                    setTweedeThema(undefined);
+                  },
+                  "color",
+                )}
                 <ThemaKleurKeuze
                   naam={t("design.secondColor")}
-                  kies={setTweede}
+                  kies={(k, naam) => {
+                    setTweede(k);
+                    setTweedeThema(naam);
+                  }}
                 />
                 {veld(
                   "angle",

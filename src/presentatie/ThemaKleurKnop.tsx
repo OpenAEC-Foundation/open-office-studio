@@ -5,11 +5,14 @@ import { RibbonFout, type GebondenOpdracht } from "../Ribbon";
 import { useEditorApi } from "../lint/editorApi";
 import { huidigeIndex } from "../lint/presentatie-acties";
 import { leesThemakleuren, type Themakleur } from "./themakleuren";
+import { onthoudThemakeuze, type ThemaKleurNaam } from "./themakeuzes";
 import "./ontwerp.css";
 
 /**
  * Knop naast een kleuropdracht van het presentatielint: toont de kleuren van
- * het thema van de huidige dia, één klik past er een toe.
+ * het thema van de huidige dia, één klik past er een toe. De engine neemt
+ * alleen een hexwaarde aan; daarom wordt onthouden dat deze waarde een
+ * themakleur was, zodat een latere themawissel hem omzet (#78).
  */
 export function ThemaKleuren({
   opdracht,
@@ -18,7 +21,7 @@ export function ThemaKleuren({
 }: {
   opdracht: GebondenOpdracht;
   naam: string;
-  args: (kleur: string) => unknown;
+  args: (kleur: string, thema: ThemaKleurNaam) => unknown;
 }) {
   const { t } = useTranslation("presentation"),
     { herlaad } = useEditorApi(),
@@ -63,12 +66,13 @@ export function ThemaKleuren({
       meld(t("design.themeColorsMissing"));
     }
   }
-  function kies(kleur: string) {
+  function kies(kleur: string, thema: ThemaKleurNaam) {
     setOpen(null);
     void opdracht
-      .execute(args(kleur) as never)
+      .execute(args(kleur, thema) as never)
       .then((r) => {
         if (!r.ok) meld(r.failure?.message ?? t("design.errors.missing"));
+        else if (herlaad) onthoudThemakeuze(herlaad, { naam: thema, kleur });
       })
       .catch((e) => meld(e instanceof Error ? e.message : String(e)));
   }
@@ -107,7 +111,7 @@ export function ThemaKleuren({
                 aria-label={t(`design.colors.${sleutel}`)}
                 style={{ background: kleur }}
                 onMouseDown={(e) => e.preventDefault()}
-                onClick={() => kies(kleur)}
+                onClick={() => kies(kleur, sleutel)}
               />
             ))}
           </div>
@@ -119,7 +123,8 @@ export function ThemaKleuren({
 
 /**
  * Dezelfde knop naast een kleurveld in een venster of paneel: de gekozen
- * themakleur gaat naar `kies` in plaats van naar een lintopdracht.
+ * themakleur gaat naar `kies` in plaats van naar een lintopdracht, met de
+ * naam van de themakleur erbij voor wie die als themaverwijzing kan bewaren.
  */
 export function ThemaKleurKeuze({
   naam,
@@ -127,19 +132,23 @@ export function ThemaKleurKeuze({
   uit = false,
 }: {
   naam: string;
-  kies: (kleur: string) => void;
+  kies: (kleur: string, thema: ThemaKleurNaam) => void;
   uit?: boolean;
 }) {
   return (
     <ThemaKleuren
       naam={naam}
-      args={(kleur) => kleur}
+      args={(kleur, thema) => ({ kleur, thema })}
       opdracht={{
         label: naam,
         shortcut: null,
         state: { enabled: !uit },
-        execute: async (kleur?: never) => {
-          kies(kleur as unknown as string);
+        execute: async (keuze?: never) => {
+          const { kleur, thema } = keuze as unknown as {
+            kleur: string;
+            thema: ThemaKleurNaam;
+          };
+          kies(kleur, thema);
           return { ok: true };
         },
       }}

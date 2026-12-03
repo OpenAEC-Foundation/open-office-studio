@@ -13,6 +13,8 @@ import {
   zoekAlle,
   type XmlElement,
 } from "../grafieken/xml";
+import { PATRONEN, patroonPng, type Patroon } from "./patroon";
+import { zetThemakeuzesOm, type Themakeuze } from "./themakeuzes";
 
 const P = "http://schemas.openxmlformats.org/presentationml/2006/main";
 const A = "http://schemas.openxmlformats.org/drawingml/2006/main";
@@ -300,24 +302,52 @@ export function pasLayoutToe(
   return p.inpakken();
 }
 
+/**
+ * Een achtergrond. Een kleur die als themakleur is gekozen (`thema`,
+ * `tweedeThema`) wordt als verwijzing naar het thema geschreven en volgt een
+ * latere themawissel; de hexwaarde is dan alleen het voorbeeld.
+ */
 export type Achtergrond =
   | { soort: "erven" }
-  | { soort: "kleur"; kleur: string }
-  | { soort: "verloop"; kleur: string; tweede: string; hoek: number }
+  | { soort: "kleur"; kleur: string; thema?: string }
+  | {
+      soort: "verloop";
+      kleur: string;
+      tweede: string;
+      hoek: number;
+      thema?: string;
+      tweedeThema?: string;
+    }
   | { soort: "afbeelding"; bytes: Uint8Array };
 const hex = (s: string) => {
   if (!/^#[0-9a-f]{6}$/i.test(s)) throw new OntwerpFout("invalid");
   return s.slice(1).toUpperCase();
 };
+/** Hoe een dia naar de donkere en lichte themakleuren verwijst (standaard kleurtoewijzing). */
+const IN_DIA: Record<string, string> = {
+  dk1: "tx1",
+  lt1: "bg1",
+  dk2: "tx2",
+  lt2: "bg2",
+};
+/** Kleurelement: een themaverwijzing wanneer `thema` een themakleur noemt, anders de vaste waarde. */
+export function kleurXml(kleur: string, thema?: string) {
+  if (thema !== undefined) {
+    if (!(KLEUREN as readonly string[]).includes(thema))
+      throw new OntwerpFout("invalid");
+    return `<a:schemeClr val="${IN_DIA[thema] ?? thema}"/>`;
+  }
+  return `<a:srgbClr val="${hex(kleur)}"/>`;
+}
 function achtergrondXml(p: Pakket, pad: string, a: Achtergrond) {
   if (a.soort === "erven") return "";
   let fill: string;
   if (a.soort === "kleur")
-    fill = `<a:solidFill><a:srgbClr val="${hex(a.kleur)}"/></a:solidFill>`;
+    fill = `<a:solidFill>${kleurXml(a.kleur, a.thema)}</a:solidFill>`;
   else if (a.soort === "verloop") {
     if (!Number.isFinite(a.hoek) || a.hoek < 0 || a.hoek > 360)
       throw new OntwerpFout("invalid");
-    fill = `<a:gradFill rotWithShape="1"><a:gsLst><a:gs pos="0"><a:srgbClr val="${hex(a.kleur)}"/></a:gs><a:gs pos="100000"><a:srgbClr val="${hex(a.tweede)}"/></a:gs></a:gsLst><a:lin ang="${Math.round(a.hoek * 60000)}" scaled="1"/></a:gradFill>`;
+    fill = `<a:gradFill rotWithShape="1"><a:gsLst><a:gs pos="0">${kleurXml(a.kleur, a.thema)}</a:gs><a:gs pos="100000">${kleurXml(a.tweede, a.tweedeThema)}</a:gs></a:gsLst><a:lin ang="${Math.round(a.hoek * 60000)}" scaled="1"/></a:gradFill>`;
   } else {
     const b = a.bytes;
     const png =
@@ -385,7 +415,12 @@ export interface Thema {
   kleuren: string[];
   kop: string;
   tekst: string;
+  /** Effen achtergrond, of de beginkleur van het verloop of de grondkleur van het patroon. */
   achtergrond: string;
+  /** Achtergrond als verloop van `achtergrond` naar `kleur` onder `hoek` graden. */
+  verloop?: { kleur: string; hoek: number };
+  /** Achtergrond als afbeelding: een patroon in `kleur` op `achtergrond`. */
+  patroon?: { soort: Patroon; kleur: string };
 }
 export const THEMAS: Thema[] = [
   {
@@ -448,6 +483,132 @@ export const THEMAS: Thema[] = [
     tekst: "Arial",
     achtergrond: "#192334",
   },
+  {
+    naam: "Forest",
+    kleuren: [
+      "#1E2B22",
+      "#FFFFFF",
+      "#2F4A38",
+      "#EEF3EA",
+      "#3C7D4F",
+      "#C9853A",
+      "#7DA453",
+      "#8C6A4F",
+      "#D2B54C",
+      "#4E8C86",
+      "#2E6FA8",
+      "#7A5A84",
+    ],
+    kop: "Georgia",
+    tekst: "Verdana",
+    achtergrond: "#FFFFFF",
+    verloop: { kleur: "#DDEAD6", hoek: 90 },
+  },
+  {
+    naam: "Sunset",
+    kleuren: [
+      "#2D1B2E",
+      "#FFFFFF",
+      "#5C2E46",
+      "#FFF1E6",
+      "#E2583E",
+      "#F2A541",
+      "#B83B5E",
+      "#6A2C70",
+      "#3F7CAC",
+      "#2A9D8F",
+      "#C1440E",
+      "#6A2C70",
+    ],
+    kop: "Trebuchet MS",
+    tekst: "Trebuchet MS",
+    achtergrond: "#FFF1E6",
+    verloop: { kleur: "#FBD3B9", hoek: 45 },
+  },
+  {
+    naam: "Aurora",
+    kleuren: [
+      "#FFFFFF",
+      "#101828",
+      "#D6E4F5",
+      "#1D2B4A",
+      "#5EE0C4",
+      "#8E7CF0",
+      "#F178B6",
+      "#5AB2F7",
+      "#F5C46B",
+      "#7BE495",
+      "#5AB2F7",
+      "#C3A6F5",
+    ],
+    kop: "Segoe UI",
+    tekst: "Segoe UI",
+    achtergrond: "#101828",
+    verloop: { kleur: "#24305E", hoek: 135 },
+  },
+  {
+    naam: "Blueprint",
+    kleuren: [
+      "#FFFFFF",
+      "#173A68",
+      "#D9E7F7",
+      "#21497F",
+      "#8FC1F0",
+      "#F0C36D",
+      "#9ED9A8",
+      "#F2A3A3",
+      "#C9B6F2",
+      "#7FD6E0",
+      "#B5D8FA",
+      "#E0C8F5",
+    ],
+    kop: "Consolas",
+    tekst: "Calibri",
+    achtergrond: "#173A68",
+    patroon: { soort: "raster", kleur: "#21497F" },
+  },
+  {
+    naam: "Linen",
+    kleuren: [
+      "#3B3027",
+      "#FFFFFF",
+      "#6B5A4A",
+      "#F6F0E6",
+      "#A0623A",
+      "#5E7D6A",
+      "#C49A45",
+      "#7A6C9E",
+      "#B5574B",
+      "#4F7A8C",
+      "#2F6690",
+      "#7A6C9E",
+    ],
+    kop: "Garamond",
+    tekst: "Calibri",
+    achtergrond: "#F6F0E6",
+    patroon: { soort: "stippen", kleur: "#EAE0D0" },
+  },
+  {
+    naam: "Graphite",
+    kleuren: [
+      "#F2F2F2",
+      "#2A2D31",
+      "#C9CDD2",
+      "#3A3F45",
+      "#F28C28",
+      "#4FB3D9",
+      "#A3D16E",
+      "#E05D5D",
+      "#B39DDB",
+      "#FFD166",
+      "#4FB3D9",
+      "#B39DDB",
+    ],
+    kop: "Arial Black",
+    tekst: "Arial",
+    achtergrond: "#2A2D31",
+    patroon: { soort: "diagonaal", kleur: "#30343A" },
+  },
 ];
 export function valideerThema(t: Thema): Thema {
   if (
@@ -467,7 +628,49 @@ export function valideerThema(t: Thema): Thema {
     throw new OntwerpFout("invalid");
   t.kleuren.forEach(hex);
   hex(t.achtergrond);
+  if (t.verloop !== undefined) {
+    const v = t.verloop;
+    if (
+      !v ||
+      typeof v !== "object" ||
+      typeof v.hoek !== "number" ||
+      !Number.isFinite(v.hoek) ||
+      v.hoek < 0 ||
+      v.hoek > 360 ||
+      typeof v.kleur !== "string"
+    )
+      throw new OntwerpFout("invalid");
+    hex(v.kleur);
+  }
+  if (t.patroon !== undefined) {
+    const v = t.patroon;
+    if (
+      !v ||
+      typeof v !== "object" ||
+      !PATRONEN.includes(v.soort) ||
+      typeof v.kleur !== "string" ||
+      t.verloop !== undefined
+    )
+      throw new OntwerpFout("invalid");
+    hex(v.kleur);
+  }
   return t;
+}
+/** De achtergrond die een thema op de dia's zet. */
+export function themaAchtergrond(t: Thema): Achtergrond {
+  if (t.verloop)
+    return {
+      soort: "verloop",
+      kleur: t.achtergrond,
+      tweede: t.verloop.kleur,
+      hoek: t.verloop.hoek,
+    };
+  if (t.patroon)
+    return {
+      soort: "afbeelding",
+      bytes: patroonPng(t.patroon.soort, t.achtergrond, t.patroon.kleur),
+    };
+  return { soort: "kleur", kleur: t.achtergrond };
 }
 /** Namen waaronder een achtergrond naar de donkere en lichte themakleuren verwijst. */
 const ALIAS: Record<string, string> = {
@@ -489,57 +692,91 @@ function themaVan(
   try {
     const theme = keten.map((pad) => doel(p, pad, THEME)).find(Boolean);
     if (!theme) return undefined;
-    const root = leesXml(p.lees(theme)),
-      te = kind(root, "themeElements"),
-      cs = kind(te, "clrScheme"),
-      fs = kind(te, "fontScheme");
-    const leesKleur = (e: XmlElement | null): string => {
-      const rgb = kind(e, "srgbClr"),
-        sys = kind(e, "sysClr"),
-        value = attr(rgb, "val") ?? attr(sys, "lastClr");
-      if (
-        !value ||
-        (rgb && elementen(rgb).length) ||
-        (sys && elementen(sys).length)
-      )
-        throw new OntwerpFout("invalid");
-      return "#" + hex("#" + value);
+    const basis = themaUitXml(p.lees(theme));
+    const { kleuren } = basis;
+    let achtergrond = kleuren[1],
+      verloop: Thema["verloop"];
+    /** Een vaste kleur of een verwijzing naar een themakleur; `undefined` als die niet te lezen is. */
+    const kleurIn = (e: XmlElement | null) => {
+      const scheme = kind(e, "schemeClr");
+      if (scheme) {
+        const name = attr(scheme, "val") ?? "",
+          i = KLEUREN.findIndex((k) => k === name || k === ALIAS[name]);
+        return i >= 0 && (ruim || !elementen(scheme).length)
+          ? kleuren[i]
+          : undefined;
+      }
+      try {
+        return leesKleur(e);
+      } catch {
+        return undefined;
+      }
     };
-    const kleuren = KLEUREN.map((k) => leesKleur(kind(cs, k)));
-    let achtergrond = kleuren[1];
     for (const pad of keten) {
       const bg = kind(kind(leesXml(p.lees(pad)), "cSld"), "bg");
       if (!bg) continue;
-      const solid =
-        kind(kind(bg, "bgPr"), "solidFill") ??
-        (ruim ? kind(bg, "bgRef") : null);
-      if (!solid) {
-        if (ruim) break;
-        return undefined;
-      }
-      const scheme = kind(solid, "schemeClr");
-      if (scheme) {
-        const name = attr(scheme, "val") ?? "",
-          i = KLEUREN.findIndex(
-            (k) => k === name || (ruim && k === ALIAS[name]),
-          );
-        if (i >= 0 && (ruim || !elementen(scheme).length))
-          achtergrond = kleuren[i];
+      const bgPr = kind(bg, "bgPr"),
+        solid = kind(bgPr, "solidFill") ?? (ruim ? kind(bg, "bgRef") : null),
+        grad = kind(bgPr, "gradFill");
+      if (solid) {
+        const k = kleurIn(solid);
+        if (k) achtergrond = k;
         else if (!ruim) return undefined;
-      } else if (!ruim || kind(solid, "srgbClr"))
-        achtergrond = leesKleur(solid);
+      } else if (grad) {
+        // Een verloop met twee stappen is weer als themaverloop te lezen.
+        const stappen = kinderen(kind(grad, "gsLst"), "gs").map(kleurIn),
+          hoek = Number(attr(kind(grad, "lin"), "ang") ?? 0) / 60000;
+        if (stappen[0]) achtergrond = stappen[0];
+        else if (!ruim) return undefined;
+        if (stappen.length === 2 && stappen[1] && hoek >= 0 && hoek <= 360)
+          verloop = { kleur: stappen[1], hoek: Math.round(hoek) };
+      } else if (!ruim && !kind(bgPr, "blipFill")) return undefined;
       break;
     }
     return valideerThema({
-      naam: attr(root, "name") ?? attr(cs, "name") ?? "Theme",
-      kleuren,
-      kop: attr(kind(kind(fs, "majorFont"), "latin"), "typeface") ?? "",
-      tekst: attr(kind(kind(fs, "minorFont"), "latin"), "typeface") ?? "",
+      ...basis,
       achtergrond,
+      ...(verloop ? { verloop } : {}),
     });
   } catch {
     return undefined;
   }
+}
+function leesKleur(e: XmlElement | null): string {
+  const rgb = kind(e, "srgbClr"),
+    sys = kind(e, "sysClr"),
+    value = attr(rgb, "val") ?? attr(sys, "lastClr");
+  if (!value || (rgb && elementen(rgb).length) || (sys && elementen(sys).length))
+    throw new OntwerpFout("invalid");
+  return "#" + hex("#" + value);
+}
+/** Kleuren, lettertypen en naam uit een themaonderdeel (`a:theme`); de achtergrond is Licht 1. */
+export function themaUitXml(xml: string): Thema {
+  const root = leesXml(xml),
+    te = kind(root, "themeElements"),
+    cs = kind(te, "clrScheme"),
+    fs = kind(te, "fontScheme");
+  if (root.lokaal !== "theme" || !cs || !fs) throw new OntwerpFout("invalid");
+  const kleuren = KLEUREN.map((k) => leesKleur(kind(cs, k)));
+  return valideerThema({
+    naam: attr(root, "name") ?? attr(cs, "name") ?? "Theme",
+    kleuren,
+    kop: attr(kind(kind(fs, "majorFont"), "latin"), "typeface") ?? "",
+    tekst: attr(kind(kind(fs, "minorFont"), "latin"), "typeface") ?? "",
+    achtergrond: kleuren[1],
+  });
+}
+/** Het thema uit een themabestand (.thmx): het themaonderdeel waar het pakket naar verwijst. */
+export function leesThmx(bytes: Uint8Array): Thema {
+  const p = new Pakket(bytes);
+  const rel = p
+    .relaties("")
+    .find((r) => r.type === REL.officeDocument && !r.extern);
+  const pad = rel
+    ? Pakket.doelPad("", rel.target)
+    : p.namen().find((n) => /^theme\/theme\/theme\d*\.xml$/i.test(n));
+  if (!pad || !p.heeft(pad)) throw new OntwerpFout("invalid");
+  return themaUitXml(p.lees(pad));
 }
 /** Begin de thema-editor met het ontwerp van de huidige dia. Eén pakketlezing. */
 export function leesOntwerpMetThema(
@@ -670,10 +907,16 @@ export function dupliceerMaster(bytes: Uint8Array, bron: string, naam: string) {
   const { master } = kopieerMaster(p, bron);
   return hernoemOntwerp(p.inpakken(), master, naam);
 }
+/**
+ * Pas het thema toe op de gekozen dia's. Vaste kleuren die als themakleur
+ * gekozen waren (`keuzes`) krijgen de waarde van dezelfde themakleur in het
+ * nieuwe thema.
+ */
 export function pasThemaToe(
   bytes: Uint8Array,
   selectie: readonly number[],
   thema: Thema,
+  keuzes: readonly Themakeuze[] = [],
 ) {
   valideerThema(thema);
   const p = new Pakket(bytes),
@@ -703,9 +946,11 @@ export function pasThemaToe(
       koppel(p, pad, LAYOUT, layouts.get(l)!);
     }
   }
+  for (const pad of dias) {
+    const xml = p.lees(pad),
+      nieuw = zetThemakeuzesOm(xml, keuzes, thema.kleuren);
+    if (nieuw !== xml) p.schrijf(pad, nieuw);
+  }
   // Een expliciete achtergrond is onderdeel van het gekozen ontwerp.
-  return schrijfAchtergrond(p.inpakken(), dias, {
-    soort: "kleur",
-    kleur: thema.achtergrond,
-  });
+  return schrijfAchtergrond(p.inpakken(), dias, themaAchtergrond(thema));
 }
