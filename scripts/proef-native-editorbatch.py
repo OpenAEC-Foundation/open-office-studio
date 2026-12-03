@@ -98,28 +98,37 @@ class WebKit:
             if len(pids) != 1:
                 raise RuntimeError("Geen unieke instantie voor het geopende proefbestand.")
             yield
-            # Laat het WebDriver-antwoord eerst terugkomen. Het activeren van de
-            # sluitknop kan de WebKit-context al tijdens execute/sync vernietigen.
-            self.js("const knop = document.querySelector('.office-vensterknop-sluiten');"
-                    "knop.focus(); if (document.activeElement !== knop) throw Error('Geen sluitfocus')")
-            vensters = subprocess.check_output(
-                ["xdotool", "search", "--onlyvisible", "--pid", pids[0].name], text=True,
-            ).splitlines()
-            if len(vensters) != 1:
-                raise RuntimeError("Geen uniek zichtbaar venster voor de proefapp.")
-            def activeer():
-                subprocess.run(["xdotool", "windowfocus", "--sync", vensters[0], "key", "Return"], check=True,
-                               timeout=10)
-            activeer()
-            if bestand.suffix == ".odt":
-                def kies_verwerpen():
-                    return self.js("const p = document.querySelector('#verlaat-uitleg');"
-                                   "if (!p || !p.textContent.includes(arguments[0])) return false;"
-                                   "const knop = [...p.parentElement.querySelectorAll('button')].find("
-                                   "b => ['Don’t save','Discard changes'].includes(b.textContent.trim()));"
-                                   "if (!knop) return false; knop.focus(); return document.activeElement === knop", tabnaam)
-                wacht(kies_verwerpen, "Geen bevestiging voor het sluiten van de ODT-werkkopie.", 15)
-                activeer()
+            def sluitknop(selector, *argumenten, laatste):
+                # De WebKit-context mag verdwijnen tussen de klik en het HTTP-antwoord.
+                # Alleen de laatste opdracht mag haar context verliezen. De eigen PID
+                # moet daarna verdwijnen; protocolfouten met een levend venster blijven rood.
+                script = "const knop = " + selector + "; if (!knop) return false; knop.click(); return true"
+                try:
+                    return self.js(script, *argumenten)
+                except HTTPError as fout:
+                    if not laatste or fout.code not in (404, 500):
+                        raise
+                    details = fout.read().decode(errors="replace")
+                    try:
+                        wacht(lambda: not (pids[0] / "exe").exists(), "Venster bleef open.", 5)
+                    except RuntimeError:
+                        raise RuntimeError(f"WebKit kon het venster niet sluiten: {details}") from fout
+                    return True
+
+            is_import = bestand.suffix == ".odt"
+            sluit = "document.querySelector('.office-vensterknop-sluiten')"
+            if not self.js("return !!" + sluit):
+                raise RuntimeError("Geen sluitknop voor het geopende proefbestand.")
+            if not sluitknop(sluit, laatste=not is_import):
+                raise RuntimeError("Sluitknop verdwenen.")
+            if is_import:
+                verwerp = """(() => { const p = document.querySelector('#verlaat-uitleg');
+                    if (!p?.textContent.includes(arguments[0])) return null;
+                    return [...p.parentElement.querySelectorAll('button')].find(
+                        b => ['Don’t save','Discard changes'].includes(b.textContent.trim())); })()"""
+                wacht(lambda: self.js("return !!" + verwerp, tabnaam), "Geen verwerpknop voor de ODT-werkkopie.", 15)
+                if not sluitknop(verwerp, tabnaam, laatste=True):
+                    raise RuntimeError("Verwerpknop verdwenen.")
             wacht(lambda: not (pids[0] / "exe").exists(), "De proefapp sloot niet normaal af.", 15)
         finally:
             try:
