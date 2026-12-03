@@ -23,7 +23,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { openExtern } from "../backend";
 import { vindVergaderlink } from "./vergaderlink";
-import { leesEigenschappen, zonderPriveDetails } from "./eigenschappen";
+import { leesEigenschappen } from "./eigenschappen";
 import { Actie, Groep, Ribbon } from "../../../../src/Ribbon";
 import { formatDatum, formatTijd } from "../../../../src/i18n/opmaak";
 import { intlLocale } from "../../../../src/i18n/config";
@@ -74,8 +74,31 @@ import {
 } from "./opslag";
 import { aanDeBeurt, bewaarAbonnementen, kluisId, leesAbonnementen, leesTussenopslag, naamUitAdres, ververs, VERVERS_ELKE, wisTussenopslag, type Abonnement } from "./abonnement";
 import { KalenderDialoog, type KalenderWaarden } from "./KalenderDialoog";
-import { exportLijst, metZichtbaarheid, verplaatsVanaf, zoekAfspraken, zoekresultaten, type Kalendersoort } from "./overzicht";
-import { bewaarCaldavAccounts, haalAfspraken, haalItem, leesCaldavAccounts, metBron, metItem, metKalender, schrijf, stuurViaSchil, syncBewerkingen, zonderVreemdeBron, type Bewerking as Serverbewerking, type CaldavAccount, type GevondenKalender } from "./caldav";
+import { alsBezet, bezetVanAnderen, exportLijst, losseKeer, metZichtbaarheid, verplaatsVanaf, weggehaaldeDeelnemers, zoekAfspraken, zoekresultaten, type Kalendersoort } from "./overzicht";
+import {
+  bewaarCaldavAccounts,
+  bewaarWachtrij,
+  haalAfspraken,
+  haalItem,
+  inWachtrij,
+  leesCaldavAccounts,
+  leesWachtrij,
+  metBron,
+  metItem,
+  metKalender,
+  metWachtrij,
+  schrijf,
+  stuurViaSchil,
+  syncBewerkingen,
+  terugNaVerplaatsing,
+  voerOpVolgordeUit,
+  zonderVreemdeBron,
+  type Bewerking as Serverbewerking,
+  type CaldavAccount,
+  type CaldavFout,
+  type GevondenKalender,
+} from "./caldav";
+import { toonSysteemmelding, vraagMeldingToestemming } from "./systeemmelding";
 import { CaldavDialoog, caldavFoutTekst, wisCaldavWachtwoord } from "./CaldavDialoog";
 import { isDesktop } from "./desktop";
 import { AfspraakDialoog, Weblinks, type Bereik } from "./AfspraakDialoog";
@@ -199,6 +222,8 @@ export default function Agenda(props: AgendaProps) {
   const actieveZone = agendaZone(zone);
   const [vraagElement, vraag, vraagOpen] = useVraag();
   const [caldavOpen, setCaldavOpen] = useState(false);
+  // Het keuzemenu onder de knop Nieuw (#96): afspraak of taak.
+  const [nieuwMenu, setNieuwMenu] = useState<{ x: number; y: number } | null>(null);
   const modaal = !!bewerking || !!kalenderBewerking || caldavOpen || vraagOpen;
   const ongedaan = useRef<Afspraak[][]>([]);
   const bestandInvoer = useRef<HTMLInputElement>(null);
@@ -380,6 +405,20 @@ export default function Agenda(props: AgendaProps) {
     if (!bewaarAfspraken(nieuw)) recent.current.melding(t("agenda.saveFailed"));
   }
   const accountVan = (k: Kalender | undefined) => accounts.current.find((a) => a.id === k?.caldav?.account);
+  /** De laatste fout bij het ophalen per serveragenda (#99): blijft op de rij staan tot ophalen weer lukt, ook bij stil ophalen. */
+  const [serverFout, setServerFout] = useState<Record<string, CaldavFout>>({});
+  /** Wijzigingen per serveragenda die nog naar de server moeten (#103); bewaard, zodat ze een herstart overleven. */
+  const wachtrij = useRef(new Map<string, Serverbewerking[]>());
+  const [wachtrijAantal, setWachtrijAantal] = useState<Record<string, number>>(() => Object.fromEntries(kalenders.filter((k) => k.caldav).map((k) => [k.id, leesWachtrij(k.id).length])));
+  const rijVan = (id: string) => {
+    if (!wachtrij.current.has(id)) wachtrij.current.set(id, leesWachtrij(id));
+    return wachtrij.current.get(id)!;
+  };
+  function zetRij(id: string, rij: Serverbewerking[]) {
+    wachtrij.current.set(id, rij);
+    if (!bewaarWachtrij(id, rij)) recent.current.melding(t("agenda.saveFailed"));
+    setWachtrijAantal((w) => ({ ...w, [id]: rij.length }));
+  }
   /** Haalt één agenda op: een ruime periode rond wat getoond wordt, plus de taken. */
   async function haalKalender(id: string, luid: boolean) {
     const k = kalendersRef.current.find((x) => x.id === id);
@@ -393,23 +432,34 @@ export default function Agenda(props: AgendaProps) {
       if (!kalendersRef.current.some((x) => x.id === id)) return;
       // Intussen is er iets gewijzigd: eerst dat schrijven, dan opnieuw ophalen.
       if (wachtend.current) return void inRij(() => haalRef.current(id, luid));
-      for (const a of vanServer) if (a.bron) versies.current.set(a.bron.href, a.bron.etag ?? "");
+      setServerFout(({ [id]: _weg, ...rest }) => rest);
+      // Wat nog in de wachtrij staat, gaat voor: ophalen overschrijft het niet.
+      const rij = rijVan(id);
+      const wacht = new Set(rij.map((b) => b.uid));
+      for (const a of vanServer) if (a.bron && !wacht.has(a.id.split("#")[0])) versies.current.set(a.bron.href, a.bron.etag ?? "");
       opgehaald.current[id] = { van: bereik.van.getTime(), tot: bereik.tot.getTime() };
-      zetStil((l) => metKalender(l, id, vanServer));
+      zetStil((l) => metKalender(l, id, metWachtrij(vanServer, rij)));
+      // De server is er weer: wat nog wachtte, gaat er nu heen.
+      if (rij.length) await leegWachtrij(id);
     } catch (fout) {
+      setServerFout((f) => ({ ...f, [id]: fout as CaldavFout }));
       if (luid) recent.current.melding(`${kalenderNaam(k)}: ${caldavFoutTekst(t, fout)}`);
     } finally {
       setBezig((b) => b.filter((x) => x !== id));
     }
   }
-  /** Schrijft één wijziging naar de server; bij een conflict komt de versie van de server terug. */
-  async function voerUit(b: Serverbewerking) {
+  /**
+   * Schrijft één wijziging naar de server; bij een conflict komt de versie van
+   * de server terug. "netwerk": de server is niet bereikbaar en de wijziging kan
+   * in de wachtrij (behalve bij een verplaatsing, die wordt teruggedraaid).
+   */
+  async function schrijfNaarServer(b: Serverbewerking, verplaatsing: boolean): Promise<"gelukt" | "conflict" | "netwerk" | "fout"> {
     const k = kalendersRef.current.find((x) => x.id === b.kalender);
     const account = accountVan(k);
-    if (!k || !account) return;
+    if (!k || !account) return "fout";
     // De versie van nu: een eerdere wijziging in de rij kan het item al hebben geschreven.
     const bekend = versies.current.get(b.href);
-    if (b.soort === "wis" && b.nieuw && bekend === undefined) return;
+    if (b.soort === "wis" && b.nieuw && bekend === undefined) return "gelukt";
     const nu: Serverbewerking = { ...b, nieuw: b.nieuw && bekend === undefined, etag: bekend ?? b.etag };
     if (!nu.etag) delete nu.etag;
     const titel = (b.afspraken[0]?.titel ?? "") || t("agenda.noTitle");
@@ -422,22 +472,60 @@ export default function Agenda(props: AgendaProps) {
         if (bron) versies.current.set(bron.href, bron.etag ?? "");
         else versies.current.delete(b.href);
         zetStil((l) => metItem(l, b.kalender, b.uid, vanServer ?? []));
-        if (na.soort === "conflict") recent.current.melding(t("agenda.caldav.conflict", { title: titel }));
+        if (na.soort === "conflict") {
+          recent.current.melding(`${kalenderNaam(k)}: ${t("agenda.caldav.conflict", { title: titel })}`);
+          return "conflict";
+        }
       } else if (b.soort === "wis") versies.current.delete(b.href);
       else {
         versies.current.set(b.href, na.etag!);
         zetStil((l) => metBron(l, b.kalender, b.uid, { href: b.href, etag: na.etag }));
       }
+      return "gelukt";
     } catch (fout) {
-      recent.current.melding(t("agenda.caldav.writeFailed", { title: titel, detail: caldavFoutTekst(t, fout) }));
+      if (fout === "netwerk" && !verplaatsing) return "netwerk";
+      // De naam van de agenda erbij: bij een verplaatsing is anders niet te zien welke het was (#96).
+      recent.current.melding(`${kalenderNaam(k)}: ${t("agenda.caldav.writeFailed", { title: titel, detail: caldavFoutTekst(t, fout) })}`);
       await haalKalender(b.kalender, false);
+      return "fout";
     }
   }
-  naarServer.current = (oud, nieuw) => {
-    for (const b of syncBewerkingen(oud, nieuw, kalendersRef.current)) {
-      wachtend.current++;
-      void inRij(() => voerUit(b).finally(() => wachtend.current--));
+  /** Probeert de wachtrij van één agenda op volgorde opnieuw; false zodra de server weer niet bereikbaar is. */
+  async function leegWachtrij(id: string): Promise<boolean> {
+    for (let b = rijVan(id)[0]; b; b = rijVan(id)[0]) {
+      // Eerst uit de rij: een fout van de server laat dan de versie van de server staan, zonder opnieuw te proberen.
+      zetRij(id, rijVan(id).slice(1));
+      if ((await schrijfNaarServer(b, false)) === "netwerk") {
+        zetRij(id, [b, ...rijVan(id)]);
+        return false;
+      }
     }
+    return true;
+  }
+  /** Eén wijziging naar de server, of in de wachtrij als de server er niet is (#103). True als ze er staat. */
+  async function voerUit(b: Serverbewerking, verplaatsing: boolean): Promise<boolean> {
+    // Wacht er nog iets voor deze agenda, dan eerst dat: zo blijft de volgorde van de wijzigingen goed.
+    if (!verplaatsing && rijVan(b.kalender).length && !(await leegWachtrij(b.kalender))) {
+      zetRij(b.kalender, inWachtrij(rijVan(b.kalender), b));
+      return false;
+    }
+    const uitkomst = await schrijfNaarServer(b, verplaatsing);
+    if (uitkomst === "netwerk") zetRij(b.kalender, inWachtrij(rijVan(b.kalender), b));
+    return uitkomst === "gelukt";
+  }
+  naarServer.current = (oud, nieuw) => {
+    const bewerkingen = syncBewerkingen(oud, nieuw, kalendersRef.current);
+    if (!bewerkingen.length) return;
+    wachtend.current += bewerkingen.length;
+    void inRij(async () => {
+      try {
+        // Eerst schrijven, dan weghalen; een mislukte verplaatsing zet de afspraak terug in de oude agenda (#96).
+        const terug = await voerOpVolgordeUit(bewerkingen, voerUit);
+        for (const w of terug) zetStil((l) => terugNaVerplaatsing(l, w));
+      } finally {
+        wachtend.current -= bewerkingen.length;
+      }
+    });
   };
   const haalRef = useRef(haalKalender);
   haalRef.current = haalKalender;
@@ -484,6 +572,8 @@ export default function Agenda(props: AgendaProps) {
     ongedaan.current = [];
     zetStil((l) => l.filter((a) => a.kalender !== k.id));
     delete opgehaald.current[k.id];
+    zetRij(k.id, []);
+    setServerFout(({ [k.id]: _weg, ...rest }) => rest);
     const account = k.caldav!.account;
     if (!over.some((x) => x.caldav?.account === account)) {
       accounts.current = accounts.current.filter((a) => a.id !== account);
@@ -493,7 +583,12 @@ export default function Agenda(props: AgendaProps) {
   }
 
   const alleKalenders = useMemo(() => [...kalenders, ...abonnementen], [kalenders, abonnementen]);
-  const alleAfspraken = useMemo(() => (abonnementen.length ? [...afspraken, ...abonnementen.flatMap((a) => vanAbonnement[a.id] ?? [])] : afspraken), [afspraken, abonnementen, vanAbonnement]);
+  // Een privé-afspraak van iemand anders is hier alleen bezet, zonder details (#103).
+  const bezet = t("agenda.busy");
+  const alleAfspraken = useMemo(
+    () => (abonnementen.length ? [...afspraken, ...abonnementen.flatMap((a) => (vanAbonnement[a.id] ?? []).map((x) => bezetVanAnderen(x, bezet)))] : afspraken),
+    [afspraken, abonnementen, vanAbonnement, bezet],
+  );
   const kleurVanKalender = useCallback((a: Afspraak) => kalenderVan(a, alleKalenders).kleur, [alleKalenders]);
   const zichtbaar = useMemo(() => zichtbareAfspraken(alleAfspraken, alleKalenders), [alleAfspraken, alleKalenders]);
   const nietsGetoond = alleKalenders.every((k) => k.verborgen);
@@ -596,7 +691,17 @@ export default function Agenda(props: AgendaProps) {
     if (dag < van || dag >= tot) setDatum(beginVanDag(dag));
     // Tijd of plaats veranderd: de deelnemers kunnen een bijgewerkte uitnodiging krijgen (#104).
     const was = bereik !== "reeks" && b.voorkomen ? { ...b.afspraak, begin: b.voorkomen.sleutel, eind: begintijdTekst(b.voorkomen.eind, b.afspraak.heleDag) } : b.afspraak;
-    if (!uitnodigen && !b.nieuw && !bewaard.taak && tijdOfPlaatsGewijzigd(was, bewaard)) void biedBijwerkingAan(bewaard);
+    // Van de lijst gehaalde deelnemers kunnen een afzegging krijgen, alleen zij (#104).
+    const weg = b.nieuw || bewaard.taak ? [] : weggehaaldeDeelnemers(b.afspraak, bewaard);
+    const bijwerken = !uitnodigen && !b.nieuw && !bewaard.taak && tijdOfPlaatsGewijzigd(was, bewaard);
+    if (weg.length || bijwerken)
+      void (async () => {
+        // Na elkaar: er staat steeds hooguit één vraag open.
+        if (weg.length) await biedAfzeggingAan(bereik === "keer" && b.voorkomen ? losseKeer(b.voorkomen) : b.afspraak, weg);
+        if (bijwerken) await biedBijwerkingAan(bewaard);
+      })();
+    // Een herinnering kan ook als melding van het systeem komen (#97); toestemming vragen mag alleen na een handeling.
+    if (leesEigenschappen(bewaard).herinnering !== null) void vraagMeldingToestemming();
     return bewaard;
   }
 
@@ -629,8 +734,11 @@ export default function Agenda(props: AgendaProps) {
         annuleer: "nee",
       });
     }
-    if (keuze === "keer") wijzig((l) => l.map((x) => (x.id === a.id ? { ...x, uitzonderingen: [...new Set([...(x.uitzonderingen ?? []), v.sleutel])] } : x)));
-    else if (keuze === "vanaf" && kapReeksAf(a, v.begin)) {
+    if (keuze === "keer") {
+      wijzig((l) => l.map((x) => (x.id === a.id ? { ...x, uitzonderingen: [...new Set([...(x.uitzonderingen ?? []), v.sleutel])] } : x)));
+      // Alleen deze keer valt af: de afzegging noemt die keer (RECURRENCE-ID) (#104).
+      void biedAfzeggingAan(losseKeer(v));
+    } else if (keuze === "vanaf" && kapReeksAf(a, v.begin)) {
       const oud = kapReeksAf(a, v.begin)!;
       wijzig((l) => l.map((x) => (x.id === a.id ? oud : x)));
     } else if (keuze === "reeks" || keuze === "vanaf") {
@@ -660,23 +768,32 @@ export default function Agenda(props: AgendaProps) {
   }
 
   /** Vraagt de organisator of de deelnemers een afzegging (METHOD:CANCEL) krijgen en zet die klaar. */
-  async function biedAfzeggingAan(afgezegd: Afspraak) {
-    // Van een privé-afspraak gaan alleen titel en tijd mee (#97).
-    const a = zonderPriveDetails(afgezegd);
-    if (!props.verstuur || !a.deelnemers?.length || !isOrganisator(a, props.eigenAdres)) return;
-    const titel = a.titel || t("agenda.noTitle");
+  async function biedAfzeggingAan(afgezegd: Afspraak, alleen?: string[]) {
+    // Met `alleen`: een afzegging aan alleen de deelnemers die van de lijst zijn gehaald (#104).
+    const deelnemers = alleen ?? afgezegd.deelnemers ?? [];
+    if (!props.verstuur || !deelnemers.length || !isOrganisator(afgezegd, props.eigenAdres)) return;
+    const prive = leesEigenschappen(afgezegd).prive;
     const keuze = await vraag({
-      titel,
-      tekst: t("agenda.invitation.cancelText"),
+      titel: afgezegd.titel || t("agenda.noTitle"),
+      tekst: (
+        <>
+          <p>{alleen ? t("agenda.invitation.removedText", { names: alleen.join(", ") }) : t("agenda.invitation.cancelText")}</p>
+          {prive && <p>{t("agenda.invitation.privateBusy", { busy: t("agenda.busy") })}</p>}
+        </>
+      ),
       knoppen: [
         { waarde: "nee", label: t("agenda.invitation.cancelSkip") },
-        { waarde: "ja", label: t("agenda.invitation.cancelSend"), soort: "primair" },
+        ...(prive ? [{ waarde: "met", label: t("agenda.invitation.cancelSendDetails") }] : []),
+        { waarde: "ja", label: t("agenda.invitation.cancelSend"), soort: "primair" as const },
       ],
       annuleer: "nee",
     });
-    if (keuze !== "ja") return;
+    if (keuze !== "ja" && keuze !== "met") return;
+    // Privé is voor anderen alleen bezet (#97), tenzij de organisator de details bewust meestuurt.
+    const a: Afspraak = { ...(keuze === "met" ? afgezegd : alsBezet(afgezegd, t("agenda.busy"))), deelnemers };
+    const titel = a.titel || t("agenda.noTitle");
     props.verstuur({
-      aan: parseAdressen(a.deelnemers.join(", ")),
+      aan: parseAdressen(deelnemers.join(", ")),
       onderwerp: t("agenda.invitation.cancelSubject", { title: titel }),
       tekst: [titel, formatDatum(leesTijd(a.begin), { dateStyle: "full" }), a.locatie].filter(Boolean).join("\n"),
       bijlagen: [afzegBijlage(a, props.eigenAdres, { zone: actieveZone })],
@@ -862,7 +979,10 @@ export default function Agenda(props: AgendaProps) {
     let lijst = afspraken;
     const keer = gekozenKeer && !gekozenKeer.afspraak.alleenLezen ? gekozenKeer : undefined;
     const meerdere = kalenders.length > 1;
-    if (keer || meerdere) {
+    // Privé is voor anderen alleen bezet (#97); de details gaan alleen mee als de gebruiker dat aanvinkt.
+    const heeftPrive = afspraken.some((a) => leesEigenschappen(a).prive);
+    let metDetails = false;
+    if (keer || meerdere || heeftPrive) {
       let uit = kalenderVan(keer?.afspraak ?? {}, kalenders).id;
       const keuze = await vraag({
         titel: t("agenda.export.action"),
@@ -879,6 +999,12 @@ export default function Agenda(props: AgendaProps) {
                     </option>
                   ))}
                 </select>
+              </label>
+            )}
+            {heeftPrive && (
+              <label className="agenda-importdoel">
+                <input type="checkbox" onChange={(e) => (metDetails = e.target.checked)} />
+                {t("agenda.export.privateDetails", { busy: t("agenda.busy") })}
               </label>
             )}
           </>
@@ -899,24 +1025,26 @@ export default function Agenda(props: AgendaProps) {
         return;
       }
     }
-    const bytes = new TextEncoder().encode(schrijfIcs(lijst, { methode: "PUBLISH", zone: actieveZone }));
+    // Met details gaat het bestand zonder METHOD:PUBLISH, want dat laat de details van privé-afspraken weg.
+    const ics = metDetails ? schrijfIcs(lijst, { zone: actieveZone }) : schrijfIcs(lijst.map((a) => alsBezet(a, t("agenda.busy"))), { methode: "PUBLISH", zone: actieveZone });
+    const bytes = new TextEncoder().encode(ics);
     props.melding(await bewaarBestand(`${t("agenda.export.fileName")}.ics`, bytes, "text/calendar"));
   }
 
   /**
    * Zet een uitnodiging (METHOD:REQUEST) klaar in het opstelvenster. Van een
-   * privé-afspraak gaan alleen titel en tijd mee (#97), tenzij de organisator
-   * zelf de deelnemers uitnodigt en ervoor kiest de rest mee te sturen.
+   * privé-afspraak krijgen anderen alleen dat de tijd bezet is (#97), tenzij de
+   * organisator zelf de deelnemers uitnodigt en ervoor kiest de details mee te sturen.
    */
   async function nodigUit(v: Voorkomen | undefined = gekozenKeer, bijgewerkt = false) {
     if (!v || !props.verstuur || v.afspraak.alleenLezen) return;
     let a: Afspraak = { ...v.afspraak, organisator: v.afspraak.organisator ?? props.eigenAdres };
     if (leesEigenschappen(a).prive) {
       let metDetails = false;
-      if (a.deelnemers?.length && isOrganisator(v.afspraak, props.eigenAdres) && (a.locatie || a.notitie)) {
+      if (a.deelnemers?.length && isOrganisator(v.afspraak, props.eigenAdres)) {
         const keuze = await vraag({
           titel: a.titel || t("agenda.noTitle"),
-          tekst: t("agenda.invitation.privateText"),
+          tekst: t("agenda.invitation.privateBusy", { busy: t("agenda.busy") }),
           knoppen: [
             { waarde: "nee", label: t("common:cancel") },
             { waarde: "zonder", label: t("agenda.invitation.privateOmit") },
@@ -927,7 +1055,7 @@ export default function Agenda(props: AgendaProps) {
         if (keuze !== "met" && keuze !== "zonder") return;
         metDetails = keuze === "met";
       }
-      if (!metDetails) a = zonderPriveDetails(a);
+      if (!metDetails) a = alsBezet(a, t("agenda.busy"));
     }
     const ics = schrijfIcs([a], { methode: "REQUEST", zone: actieveZone });
     const wanneer = a.heleDag ? formatDatum(leesTijd(a.begin), { dateStyle: "full" }) : `${formatDatum(leesTijd(a.begin), { dateStyle: "full" })}, ${formatTijd(leesTijd(a.begin))}–${formatTijd(leesTijd(a.eind))}`;
@@ -941,7 +1069,7 @@ export default function Agenda(props: AgendaProps) {
     });
   }
 
-  // ---- Herinneringen: een melding in de app zolang de agenda open is ----
+  // ---- Herinneringen: een melding in de app en van het systeem (#97), zolang de agenda open is ----
   const actueel = useRef(afspraken);
   actueel.current = afspraken;
   const laatstGekeken = useRef(Date.now());
@@ -951,8 +1079,12 @@ export default function Agenda(props: AgendaProps) {
       // Na een slaapstand hooguit een kwartier terugkijken.
       const van = Math.max(laatstGekeken.current, nu - KWARTIER);
       laatstGekeken.current = nu;
-      for (const v of herinneringenTussen(actueel.current, new Date(van), new Date(nu)))
-        recent.current.melding(t("agenda.reminderDue", { title: v.afspraak.titel || t("agenda.noTitle"), time: v.afspraak.heleDag ? formatDatum(v.begin, { dateStyle: "medium" }) : formatTijd(v.begin) }));
+      for (const v of herinneringenTussen(actueel.current, new Date(van), new Date(nu))) {
+        const titel = v.afspraak.titel || t("agenda.noTitle");
+        const tijd = v.afspraak.heleDag ? formatDatum(v.begin, { dateStyle: "medium" }) : formatTijd(v.begin);
+        recent.current.melding(t("agenda.reminderDue", { title: titel, time: tijd }));
+        toonSysteemmelding(titel, [tijd, v.afspraak.locatie].filter(Boolean).join(" · "), `${v.afspraak.id}|${v.sleutel}`);
+      }
     };
     const klok = setInterval(kijk, 20_000);
     return () => clearInterval(klok);
@@ -1013,8 +1145,19 @@ export default function Agenda(props: AgendaProps) {
       inhoud: (
         <>
           <Groep naam={t("ribbon.groups.new")}>
-            <Actie icoon={CalendarPlus} naam={t("agenda.new")} groot title={t("ribbon.withShortcut", { action: t("agenda.new"), shortcut: "Ctrl+N" })} onClick={() => nieuw()} />
-            <Actie icoon={ListTodo} naam={t("agenda.task.new")} groot onClick={nieuweTaak} />
+            {/* Eén knop Nieuw met de keuze afspraak of taak (#96). */}
+            <Actie
+              icoon={CalendarPlus}
+              naam={t("ribbon.groups.new")}
+              groot
+              aria-haspopup="menu"
+              aria-expanded={!!nieuwMenu}
+              title={`${t("agenda.new")} · ${t("agenda.task.new")}`}
+              onClick={(e) => {
+                const r = e.currentTarget.getBoundingClientRect();
+                setNieuwMenu(nieuwMenu ? null : { x: r.left, y: r.bottom + 2 });
+              }}
+            />
           </Groep>
           <Groep naam={t("agenda.groups.goTo")}>
             <Actie icoon={CalendarCheck} naam={t("agenda.today")} groot title={t("ribbon.withShortcut", { action: t("agenda.today"), shortcut: "T" })} onClick={() => setDatum(beginVanDag(new Date()))} />
@@ -1076,22 +1219,57 @@ export default function Agenda(props: AgendaProps) {
       ))}
     </div>
   );
-  const kalenderRij = (k: Kalender) => (
-    <li key={k.id} className="agenda-bron">
-      <label>
-        <input type="checkbox" checked={!k.verborgen} onChange={(e) => zetKalenders(kalenders.map((x) => (x.id === k.id ? { ...x, verborgen: e.target.checked ? undefined : true } : x)))} />
-        <span className="agenda-bronkleur" style={k.kleur ? { background: k.kleur } : undefined} aria-hidden="true" />
-        <span className="agenda-bronnaam">{kalenderNaam(k)}</span>
-      </label>
-      {k.caldav && (
-        <button type="button" className="agenda-bronknop" disabled={bezig.includes(k.id)} title={t("agenda.subscription.refresh")} aria-label={`${t("agenda.subscription.refresh")}: ${kalenderNaam(k)}`} onClick={() => void inRij(() => haalKalender(k.id, true))}>
-          <RefreshCw size={13} />
+  const kalenderRij = (k: Kalender) => {
+    const rij = (
+      <>
+        <label>
+          <input type="checkbox" checked={!k.verborgen} onChange={(e) => zetKalenders(kalenders.map((x) => (x.id === k.id ? { ...x, verborgen: e.target.checked ? undefined : true } : x)))} />
+          <span className="agenda-bronkleur" style={k.kleur ? { background: k.kleur } : undefined} aria-hidden="true" />
+          <span className="agenda-bronnaam">{kalenderNaam(k)}</span>
+        </label>
+        {k.caldav && (
+          <button type="button" className="agenda-bronknop" disabled={bezig.includes(k.id)} title={t("agenda.subscription.refresh")} aria-label={`${t("agenda.subscription.refresh")}: ${kalenderNaam(k)}`} onClick={() => void inRij(() => haalKalender(k.id, true))}>
+            <RefreshCw size={13} />
+          </button>
+        )}
+        <button type="button" className="agenda-bronknop" title={t("agenda.calendar.edit")} aria-label={`${t("agenda.calendar.edit")}: ${kalenderNaam(k)}`} onClick={() => setKalenderBewerking({ kalender: k })}>
+          <Pencil size={13} />
         </button>
-      )}
-      <button type="button" className="agenda-bronknop" title={t("agenda.calendar.edit")} aria-label={`${t("agenda.calendar.edit")}: ${kalenderNaam(k)}`} onClick={() => setKalenderBewerking({ kalender: k })}>
-        <Pencil size={13} />
-      </button>
-    </li>
+      </>
+    );
+    if (!k.caldav)
+      return (
+        <li key={k.id} className="agenda-bron">
+          {rij}
+        </li>
+      );
+    // Een serveragenda houdt haar foutstatus (#99) en het aantal wachtende wijzigingen (#103) op haar rij.
+    const fout = serverFout[k.id];
+    const wacht = wachtrijAantal[k.id] ?? 0;
+    return (
+      <li key={k.id} className="agenda-abonnement">
+        <div className="agenda-bron">{rij}</div>
+        {wacht > 0 && <small className="email-hint">{t("agenda.caldav.pending", { n: wacht })}</small>}
+        {fout && (
+          <small className="agenda-fout" role="status">
+            {caldavFoutTekst(t, fout)}
+          </small>
+        )}
+      </li>
+    );
+  };
+  // De getoonde agenda's met hun kleur (#99); zonder zijpaneel compact onder het raster.
+  const legenda = alleKalenders.length > 1 && (
+    <ul className={`agenda-legenda ${props.toonZijpaneel ? "" : "is-compact"}`} aria-label={t("agenda.calendar.legend")}>
+      {alleKalenders
+        .filter((k) => !k.verborgen)
+        .map((k) => (
+          <li key={k.id}>
+            <span className="agenda-bronkleur" style={k.kleur ? { background: k.kleur } : undefined} aria-hidden="true" />
+            <span className="agenda-bronnaam">{kalenderNaam(k)}</span>
+          </li>
+        ))}
+    </ul>
   );
   /** Het zijpaneel breder of smaller slepen; de breedte wordt met de stand onthouden. */
   function versleepZijpaneel(e: React.PointerEvent) {
@@ -1238,18 +1416,7 @@ export default function Agenda(props: AgendaProps) {
                 {actieveZone && systeemZone && actieveZone !== systeemZone && <small className="email-hint">{t("agenda.timeZone.hint", { system: systeemZone, zone: actieveZone })}</small>}
               </div>
             </div>
-            {alleKalenders.length > 1 && (
-              <ul className="agenda-legenda" aria-label={t("agenda.calendar.legend")}>
-                {alleKalenders
-                  .filter((k) => !k.verborgen)
-                  .map((k) => (
-                    <li key={k.id}>
-                      <span className="agenda-bronkleur" style={k.kleur ? { background: k.kleur } : undefined} aria-hidden="true" />
-                      <span className="agenda-bronnaam">{kalenderNaam(k)}</span>
-                    </li>
-                  ))}
-              </ul>
-            )}
+            {legenda}
             {props.navigatie}
           </aside>
         )}
@@ -1316,8 +1483,20 @@ export default function Agenda(props: AgendaProps) {
           </Agendaklok.Provider>
           </Kalenderkleur.Provider>
           {!keren.length && <p className="agenda-leeg">{nietsGetoond ? t("agenda.calendar.noneShown") : t("agenda.empty")}</p>}
+          {!props.toonZijpaneel && legenda}
         </section>
       </div>
+      {nieuwMenu && (
+        <NieuwMenu
+          x={nieuwMenu.x}
+          y={nieuwMenu.y}
+          sluit={() => setNieuwMenu(null)}
+          keuzes={[
+            { naam: t("agenda.new"), icoon: CalendarPlus, sneltoets: "Ctrl+N", kies: () => nieuw() },
+            { naam: t("agenda.task.new"), icoon: ListTodo, kies: nieuweTaak },
+          ]}
+        />
+      )}
       {kaartKeer && kaart && !modaal && (
         <AfspraakKaart
           key={`${kaart.id}|${kaart.sleutel}|${kaart.x}|${kaart.y}`}
@@ -1371,6 +1550,67 @@ export default function Agenda(props: AgendaProps) {
       {caldavOpen && <CaldavDialoog sluit={() => setCaldavOpen(false)} koppel={koppelCaldav} />}
       {vraagElement}
     </div>
+  );
+}
+
+// ------------------------------------------------------------------ menu bij Nieuw
+
+/** Het keuzemenu onder de knop Nieuw (#96): sluit bij een keuze, Escape of een klik ernaast. */
+function NieuwMenu({ x, y, sluit, keuzes }: { x: number; y: number; sluit: () => void; keuzes: { naam: string; icoon: typeof CalendarPlus; sneltoets?: string; kies: () => void }[] }) {
+  const el = useRef<HTMLUListElement>(null);
+  const sluitRef = useRef(sluit);
+  sluitRef.current = sluit;
+  useEffect(() => {
+    el.current?.querySelector("button")?.focus();
+    const buiten = (e: PointerEvent) => {
+      if (!el.current?.contains(e.target as Node)) sluitRef.current();
+    };
+    const toets = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        sluitRef.current();
+      }
+    };
+    // Na deze klik pas luisteren, anders sluit de klik die het menu opende het meteen.
+    const klok = setTimeout(() => document.addEventListener("pointerdown", buiten), 0);
+    window.addEventListener("keydown", toets, true);
+    return () => {
+      clearTimeout(klok);
+      document.removeEventListener("pointerdown", buiten);
+      window.removeEventListener("keydown", toets, true);
+    };
+  }, []);
+  return (
+    <ul
+      ref={el}
+      className="agenda-nieuwmenu"
+      role="menu"
+      style={{ left: x, top: y }}
+      onKeyDown={(e) => {
+        if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+        e.preventDefault();
+        const knoppen = [...(el.current?.querySelectorAll("button") ?? [])];
+        const i = knoppen.indexOf(document.activeElement as HTMLButtonElement);
+        knoppen[(i + (e.key === "ArrowDown" ? 1 : knoppen.length - 1)) % knoppen.length]?.focus();
+      }}
+    >
+      {keuzes.map(({ naam, icoon: Icoon, sneltoets, kies }) => (
+        <li key={naam} role="none">
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              sluit();
+              kies();
+            }}
+          >
+            <Icoon size={15} aria-hidden="true" />
+            <span>{naam}</span>
+            {sneltoets && <small>{sneltoets}</small>}
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -1567,7 +1807,8 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, toon, vinkAf, naarDag, 
   const nuInZone = useContext(Agendaklok);
   const [nu, setNu] = useState(nuInZone);
   const [slepen, setSlepen] = useState<{ dag: number; van: number; tot: number } | null>(null);
-  const [voorbeeld, setVoorbeeld] = useState<{ v: Voorkomen; begin: Date; eind: Date; heleDag?: boolean } | null>(null);
+  // `balk`: het voorbeeld staat in de balken boven het raster (een balk die naar een andere dag gaat).
+  const [voorbeeld, setVoorbeeld] = useState<{ v: Voorkomen; begin: Date; eind: Date; heleDag?: boolean; balk?: boolean } | null>(null);
 
   useEffect(() => {
     setNu(nuInZone());
@@ -1605,6 +1846,13 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, toon, vinkAf, naarDag, 
     banen.push({ v, start, eind: Math.max(start + 1, eind), baan });
   }
   const aantalBanen = Math.max(1, ...banen.map((b) => b.baan + 1));
+  /** De kolommen van een balk die (deels) in de getoonde dagen valt, als gridColumn. */
+  const balkKolommen = (b: { begin: Date; eind: Date }) => {
+    const start = Math.max(0, dagen.findIndex((d) => plusDagen(d, 1) > b.begin));
+    let eind = dagen.findIndex((d) => d >= b.eind);
+    if (eind < 0) eind = dagen.length;
+    return `${start + 1} / ${Math.max(start + 1, eind) + 1}`;
+  };
 
   function tijdOp(dagIndex: number, clientY: number) {
     const el = romp.current!;
@@ -1696,23 +1944,35 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, toon, vinkAf, naarDag, 
 
   // Na het verslepen van een balk volgt nog een klik; die toont dan geen kaart.
   const balkVersleept = useRef(false);
-  /** Een hele dag naar beneden slepen: op het raster wordt het een afspraak van een uur (#96). */
+  /**
+   * Een balk verslepen (#96): opzij naar een andere dag (hele dagen, meerdaagse
+   * afspraken en taken), of een hele dag naar beneden, waar ze op het raster een
+   * afspraak van een uur wordt.
+   */
   function pakBalk(e: React.PointerEvent, v: Voorkomen) {
     balkVersleept.current = false;
-    if (e.button !== 0 || !v.afspraak.heleDag || v.afspraak.alleenLezen) return;
+    if (e.button !== 0 || v.afspraak.alleenLezen) return;
     const doel = e.currentTarget as HTMLElement;
     doel.setPointerCapture(e.pointerId);
-    let uitkomst: { begin: Date; eind: Date } | null = null;
+    const startDag = dagOp(e.clientX);
+    let uitkomst: { begin: Date; eind: Date; heleDag: boolean } | null = null;
     const beweeg = (ev: PointerEvent) => {
-      uitkomst = ev.clientY > romp.current!.getBoundingClientRect().top ? uurOpRaster(tijdOp(dagOp(ev.clientX), ev.clientY)) : null;
-      setVoorbeeld(uitkomst ? { v, ...uitkomst } : null);
+      const opRaster = ev.clientY > romp.current!.getBoundingClientRect().top;
+      if (opRaster && v.afspraak.heleDag) {
+        uitkomst = { ...uurOpRaster(tijdOp(dagOp(ev.clientX), ev.clientY)), heleDag: false };
+        setVoorbeeld({ v, ...uitkomst });
+        return;
+      }
+      const dagen = opRaster ? 0 : dagOp(ev.clientX) - startDag;
+      uitkomst = dagen ? { begin: plusDagen(v.begin, dagen), eind: plusDagen(v.eind, dagen), heleDag: v.afspraak.heleDag } : null;
+      setVoorbeeld(uitkomst ? { v, ...uitkomst, balk: true } : null);
     };
     const los = () => {
       doel.removeEventListener("pointermove", beweeg);
       doel.removeEventListener("pointerup", los);
       setVoorbeeld(null);
       balkVersleept.current = !!uitkomst;
-      if (uitkomst) verplaats(v, uitkomst.begin, uitkomst.eind, false);
+      if (uitkomst) verplaats(v, uitkomst.begin, uitkomst.eind, uitkomst.heleDag);
     };
     doel.addEventListener("pointermove", beweeg);
     doel.addEventListener("pointerup", los);
@@ -1750,7 +2010,7 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, toon, vinkAf, naarDag, 
             <button
               key={`${v.afspraak.id}|${v.sleutel}`}
               type="button"
-              className={`agenda-item agenda-balk ${kenmerk(v, kleur(v))} ${isGekozen(v, gekozen) ? "is-gekozen" : ""}`}
+              className={`agenda-item agenda-balk ${kenmerk(v, kleur(v))} ${isGekozen(v, gekozen) ? "is-gekozen" : ""} ${voorbeeld?.v === v ? "is-gesleept" : ""}`}
               style={{ gridColumn: `${start + 1} / ${eind + 1}`, gridRow: baan + 1, ...kleurStijl(kleur(v)) }}
               onPointerDown={(e) => pakBalk(e, v)}
               onClick={(e) => {
@@ -1764,7 +2024,7 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, toon, vinkAf, naarDag, 
               {v.afspraak.titel || t("agenda.noTitle")}
             </button>
           ))}
-          {voorbeeld?.heleDag && <span className="agenda-balkvoorbeeld" style={{ gridColumn: dagen.findIndex((d) => zelfdeDag(d, voorbeeld.begin)) + 1, gridRow: 1 }} aria-hidden="true" />}
+          {voorbeeld && (voorbeeld.heleDag || voorbeeld.balk) && <span className="agenda-balkvoorbeeld" style={{ gridColumn: balkKolommen(voorbeeld), gridRow: 1 }} aria-hidden="true" />}
         </div>
       </div>
       <div className="agenda-romp" ref={romp}>
@@ -1824,7 +2084,7 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, toon, vinkAf, naarDag, 
                     </div>
                   );
                 })}
-                {voorbeeld && !voorbeeld.heleDag && zelfdeDag(voorbeeld.begin, d) && (
+                {voorbeeld && !voorbeeld.heleDag && !voorbeeld.balk && zelfdeDag(voorbeeld.begin, d) && (
                   <div
                     className="agenda-voorbeeld"
                     style={{ top: ((voorbeeld.begin.getTime() - d.getTime()) / 3_600_000) * UUR, height: Math.max(UUR / 4, ((voorbeeld.eind.getTime() - voorbeeld.begin.getTime()) / 3_600_000) * UUR) }}

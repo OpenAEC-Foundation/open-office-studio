@@ -1,9 +1,11 @@
 /**
  * Rekenwerk voor het zijpaneel en de bestandsacties van de agenda: de soorten
  * agenda's met hun kopjes (#99), zoeken (#99), kiezen wat er geëxporteerd wordt
- * (#100) en een reeks vanaf één keer verslepen (#96).
+ * (#100), een reeks vanaf één keer verslepen (#96), privé als bezet voor
+ * anderen (#97) en afzeggingen voor één keer of één deelnemer (#104).
  */
-import { kapReeksAf, leesTijd, nieuwId, plusDagen, voorkomens, type Afspraak, type Herhaling, type Voorkomen } from "./model";
+import { leesEigenschappen, zonderPriveDetails } from "./eigenschappen";
+import { begintijdTekst, kapReeksAf, leesTijd, nieuwId, plusDagen, voorkomens, type Afspraak, type Herhaling, type Voorkomen } from "./model";
 import { kalenderVan, type Kalender } from "./opslag";
 
 export type Kalendersoort = "lokaal" | "abonnement" | "server";
@@ -96,4 +98,37 @@ export function verplaatsVanaf(
     uitzonderingen: undefined,
   };
   return { lijst: [...lijst.map((a) => (a.id === v.afspraak.id ? { ...oud, gewijzigd: tijden.gewijzigd } : a)), nieuw], nieuw };
+}
+
+/**
+ * Een privé-afspraak zoals anderen haar krijgen (#97): alleen dat de tijd bezet
+ * is, met `bezet` als titel en zonder locatie en omschrijving. Een afspraak die
+ * niet privé is, komt ongewijzigd terug.
+ */
+export function alsBezet(afspraak: Afspraak, bezet: string): Afspraak {
+  if (!leesEigenschappen(afspraak).prive) return afspraak;
+  return { ...zonderPriveDetails(afspraak), titel: bezet };
+}
+
+/**
+ * Een privé-afspraak van iemand anders (uit een gedeelde agenda of abonnement)
+ * toont alleen dat de tijd bezet is (#103): geen titel, plaats, omschrijving,
+ * organisator of deelnemers. Eigen afspraken blijven zoals ze zijn.
+ */
+export function bezetVanAnderen(afspraak: Afspraak, bezet: string): Afspraak {
+  if (!afspraak.alleenLezen || !leesEigenschappen(afspraak).prive) return afspraak;
+  const { organisator: _o, deelnemers: _d, deelnemerstatus: _s, ...rest } = alsBezet(afspraak, bezet);
+  return rest;
+}
+
+/** Eén keer uit een reeks als losse afspraak met RECURRENCE-ID, voor een afzegging van alleen die keer (#104). */
+export function losseKeer(v: Voorkomen): Afspraak {
+  const uid = v.afspraak.id.split("#")[0];
+  return { ...v.afspraak, id: `${uid}#${v.sleutel}`, begin: v.sleutel, eind: begintijdTekst(v.eind, v.afspraak.heleDag), herhaling: undefined, uitzonderingen: undefined };
+}
+
+/** De deelnemers die er bij een wijziging af zijn gehaald (hoofdletters tellen niet). */
+export function weggehaaldeDeelnemers(oud: Afspraak, nieuw: Afspraak): string[] {
+  const blijft = new Set((nieuw.deelnemers ?? []).map((d) => d.toLowerCase()));
+  return (oud.deelnemers ?? []).filter((d) => !blijft.has(d.toLowerCase()));
 }

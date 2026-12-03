@@ -20,6 +20,12 @@ import {
   reportVraag,
   schrijf,
   syncBewerkingen,
+  bewaarWachtrij,
+  inWachtrij,
+  leesWachtrij,
+  metWachtrij,
+  terugNaVerplaatsing,
+  voerOpVolgordeUit,
   volledigAdres,
   vraagServer,
   zonderVreemdeBron,
@@ -66,6 +72,19 @@ const werk: Kalender = { id: "k-werk", naam: "Werk", caldav: { account: "acc-1",
 const lokaal: Kalender = { id: "lokaal", naam: "" };
 const antwoord = (status: number, tekst = "", meer: Partial<CaldavAntwoord> = {}): CaldavAntwoord => ({ status, tekst, url: "", ...meer });
 const afspraak = (id: string, meer: Partial<Afspraak> = {}): Afspraak => ({ id, titel: id, heleDag: false, begin: "2026-12-03T10:00", eind: "2026-12-03T11:00", gewijzigd: "2026-12-01T08:00:00.000Z", ...meer });
+
+/** Een nagebootste server: antwoord per methode en adres, en wat er gevraagd is. */
+function server(antwoorden: Record<string, CaldavAntwoord | CaldavAntwoord[]>) {
+  const gevraagd: CaldavVerzoek[] = [];
+  const stuur = async (v: CaldavVerzoek) => {
+    gevraagd.push(v);
+    const uit = antwoorden[`${v.methode} ${v.url}`];
+    const een = Array.isArray(uit) ? uit.shift() : uit;
+    return een ? { ...een, url: v.url } : antwoord(404);
+  };
+  return { stuur, gevraagd };
+}
+
 
 describe("CalDAV: verzoeken opbouwen (#103)", () => {
   it("vraagt wie de gebruiker is, waar de agendamap staat en wat erin zit", () => {
@@ -167,16 +186,18 @@ describe("CalDAV: wijzigingen naar de server (#103)", () => {
     expect(syncBewerkingen([reeks], [gewijzigd, keer], kalenders)).toEqual([{ soort: "zet", kalender: "k-werk", uid: "a@test", href: bron.href, nieuw: false, etag: '"v1"', afspraken: [gewijzigd, keer] }]);
   });
 
-  it("haalt weg met de bekende versie; verplaatsen naar een andere agenda is weghalen en nieuw schrijven", () => {
+  it("haalt weg met de bekende versie; verplaatsen naar een andere agenda is eerst schrijven en dan weghalen", () => {
     const a = afspraak("a@test", { kalender: "k-werk", bron });
     expect(syncBewerkingen([a], [], kalenders)).toEqual([{ soort: "wis", kalender: "k-werk", uid: "a@test", href: bron.href, nieuw: false, etag: '"v1"', afspraken: [] }]);
     expect(syncBewerkingen([a], [{ ...a, kalender: "lokaal" }], kalenders).map((b) => b.soort)).toEqual(["wis"]);
     const tweede: Kalender = { id: "k-thuis", naam: "Thuis", caldav: { account: "acc-1", href: "https://dav.test/dav/calendars/anna/thuis/" } };
     const verplaatst = syncBewerkingen([a], [{ ...a, kalender: "k-thuis" }], [...kalenders, tweede]);
-    expect(verplaatst.map((b) => [b.soort, b.href, b.nieuw, b.etag])).toEqual([
-      ["wis", bron.href, false, '"v1"'],
-      ["zet", "https://dav.test/dav/calendars/anna/thuis/a%40test.ics", true, undefined],
+    expect(verplaatst.map((b) => [b.soort, b.href, b.nieuw, b.etag, b.naar])).toEqual([
+      ["zet", "https://dav.test/dav/calendars/anna/thuis/a%40test.ics", true, undefined, undefined],
+      ["wis", bron.href, false, '"v1"', "k-thuis"],
     ]);
+    // Het weghalen onthoudt hoe de afspraak er stond, om haar bij een fout terug te zetten.
+    expect(verplaatst[1].afspraken).toEqual([a]);
   });
 
   it("laat een kopie niet naar het item van haar voorbeeld wijzen", () => {
@@ -203,18 +224,6 @@ describe("CalDAV: wijzigingen naar de server (#103)", () => {
 });
 
 describe("CalDAV: met de server praten (#103)", () => {
-  /** Een nagebootste server: antwoord per methode en adres, en wat er gevraagd is. */
-  function server(antwoorden: Record<string, CaldavAntwoord | CaldavAntwoord[]>) {
-    const gevraagd: CaldavVerzoek[] = [];
-    const stuur = async (v: CaldavVerzoek) => {
-      gevraagd.push(v);
-      const uit = antwoorden[`${v.methode} ${v.url}`];
-      const een = Array.isArray(uit) ? uit.shift() : uit;
-      return een ? { ...een, url: v.url } : antwoord(404);
-    };
-    return { stuur, gevraagd };
-  }
-
   it("ontdekt de agenda's via de gebruiker en haar agendamap", async () => {
     const { stuur, gevraagd } = server({
       "PROPFIND https://dav.test/dav/": antwoord(207, BEGIN),
@@ -292,6 +301,106 @@ describe("CalDAV: met de server praten (#103)", () => {
     const { stuur } = server({ [`GET ${href}`]: [antwoord(200, ics("a@test", "Van een collega"), { etag: '"v5"' }), antwoord(404)] });
     expect((await haalItem(stuur, account, "k-werk", href))?.map((a) => [a.titel, a.kalender, a.bron])).toEqual([["Van een collega", "k-werk", { href, etag: '"v5"' }]]);
     expect(await haalItem(stuur, account, "k-werk", href)).toBeNull();
+  });
+});
+
+describe("CalDAV: verplaatsen tussen twee serveragenda's (#96)", () => {
+  const bron = { href: "https://dav.test/dav/calendars/anna/werk/a.ics", etag: '"v1"' };
+  const thuis: Kalender = { id: "k-thuis", naam: "Thuis", caldav: { account: "acc-1", href: "https://dav.test/dav/calendars/anna/thuis/" } };
+  const kalenders = [lokaal, werk, thuis];
+  const a = afspraak("a@test", { kalender: "k-werk", bron });
+  const verplaatst = { ...a, kalender: "k-thuis" };
+  const doel = "https://dav.test/dav/calendars/anna/thuis/a%40test.ics";
+
+  it("schrijft eerst naar de nieuwe agenda en haalt pas daarna weg bij de oude", async () => {
+    const { stuur, gevraagd } = server({ [`PUT ${doel}`]: antwoord(201, "", { etag: '"t1"' }), [`DELETE ${bron.href}`]: antwoord(204) });
+    const voer = async (b: Parameters<typeof schrijf>[2]) => (await schrijf(stuur, account, b, "UTC")).soort === "gelukt";
+    const terug = await voerOpVolgordeUit(syncBewerkingen([a], [verplaatst], kalenders), voer);
+    expect(terug).toEqual([]);
+    expect(gevraagd.map((v) => [v.methode, v.url])).toEqual([
+      ["PUT", doel],
+      ["DELETE", bron.href],
+    ]);
+  });
+
+  it("raakt de afspraak niet kwijt als schrijven naar de nieuwe agenda mislukt", async () => {
+    const { stuur, gevraagd } = server({ [`PUT ${doel}`]: antwoord(507), [`DELETE ${bron.href}`]: antwoord(204) });
+    const voer = async (b: Parameters<typeof schrijf>[2]) => {
+      try {
+        return (await schrijf(stuur, account, b, "UTC")).soort === "gelukt";
+      } catch {
+        return false;
+      }
+    };
+    const bewerkingen = syncBewerkingen([a], [verplaatst], kalenders);
+    const terug = await voerOpVolgordeUit(bewerkingen, voer);
+    // Bij de bron is niets weggehaald.
+    expect(gevraagd.map((v) => v.methode)).toEqual(["PUT"]);
+    expect(terug).toHaveLength(1);
+    // Hier staat de afspraak weer in de oude agenda, met haar adres en versie.
+    const hersteld = terugNaVerplaatsing([verplaatst, afspraak("x")], terug[0]);
+    expect(hersteld.map((x) => [x.id, x.kalender, x.bron?.etag])).toEqual([
+      ["x", undefined, undefined],
+      ["a@test", "k-werk", '"v1"'],
+    ]);
+  });
+
+  it("geeft door welke schrijfactie bij een verplaatsing hoort", async () => {
+    const gezien: [string, boolean][] = [];
+    const b = afspraak("b@test", { kalender: "k-werk" });
+    await voerOpVolgordeUit(syncBewerkingen([a, b], [verplaatst, { ...b, titel: "nieuw" }], kalenders), async (x, verplaatsing) => {
+      gezien.push([`${x.soort} ${x.uid}`, verplaatsing]);
+      return true;
+    });
+    expect(gezien.sort()).toEqual([
+      ["wis a@test", false],
+      ["zet a@test", true],
+      ["zet b@test", false],
+    ]);
+  });
+});
+
+describe("CalDAV: wachtrij voor als de server weg is (#103)", () => {
+  const href = "https://dav.test/dav/calendars/anna/werk/a.ics";
+  type B = Parameters<typeof inWachtrij>[1];
+  const zet = (titel: string, extra: Partial<B> = {}): B => ({ soort: "zet", kalender: "k-werk", uid: "a@test", href, nieuw: false, etag: '"v1"', afspraken: [afspraak("a@test", { kalender: "k-werk", titel })], ...extra });
+
+  beforeEach(() => {
+    const opslag = new Map<string, string>();
+    vi.stubGlobal("localStorage", {
+      getItem: (k: string) => opslag.get(k) ?? null,
+      setItem: (k: string, v: string) => void opslag.set(k, v),
+      removeItem: (k: string) => void opslag.delete(k),
+    });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("bewaart per agenda wat nog naar de server moet", () => {
+    expect(leesWachtrij("k-werk")).toEqual([]);
+    expect(bewaarWachtrij("k-werk", [zet("Eén")])).toBe(true);
+    expect(leesWachtrij("k-werk").map((b) => b.afspraken[0].titel)).toEqual(["Eén"]);
+    expect(leesWachtrij("k-thuis")).toEqual([]);
+    bewaarWachtrij("k-werk", []);
+    expect(localStorage.getItem("openaec-agenda-caldav-wachtrij:k-werk")).toBeNull();
+  });
+
+  it("houdt per item de laatste wijziging, met de versie die de server nog heeft", () => {
+    let rij = inWachtrij([], zet("Eén"));
+    rij = inWachtrij(rij, zet("Twee", { etag: '"v9"' }));
+    expect(rij).toHaveLength(1);
+    expect([rij[0].afspraken[0].titel, rij[0].etag]).toEqual(["Twee", '"v1"']);
+    // Een nieuw item dat weer weg is, hoeft niet naar de server.
+    const nieuw = inWachtrij([], zet("Nieuw", { nieuw: true, etag: undefined }));
+    expect(inWachtrij(nieuw, { ...zet(""), soort: "wis", afspraken: [] })).toEqual([]);
+  });
+
+  it("laat ophalen een wijziging in de wachtrij niet overschrijven", () => {
+    const vanServer = [afspraak("a@test", { kalender: "k-werk", titel: "Server" }), afspraak("b@test", { kalender: "k-werk" })];
+    expect(metWachtrij(vanServer, [zet("Lokaal")]).map((a) => [a.id, a.titel])).toEqual([
+      ["b@test", vanServer[1].titel],
+      ["a@test", "Lokaal"],
+    ]);
+    expect(metWachtrij(vanServer, [{ ...zet(""), soort: "wis", afspraken: [] }]).map((a) => a.id)).toEqual(["b@test"]);
   });
 });
 

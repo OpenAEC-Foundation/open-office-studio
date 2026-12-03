@@ -1071,7 +1071,8 @@
       "all": "Tout le calendrier",
       "selected": "Seulement le rendez-vous sélectionné",
       "everything": "Tous les agendas",
-      "oneCalendar": "Cet agenda uniquement"
+      "oneCalendar": "Cet agenda uniquement",
+      "privateDetails": "Inclure les détails des rendez-vous privés (sinon « {{busy}} » s'affiche)"
     },
     "sidePane": "Volet latéral",
     "calendars": "Calendriers",
@@ -1117,9 +1118,11 @@
       "free": "Vous êtes disponible",
       "conflicts": "Conflits avec des rendez-vous de votre calendrier : {{count}}",
       "notInvited": "Vous ne figurez pas sur la liste des participants",
-      "privateText": "Ce rendez-vous est privé. Voulez-vous inclure la description et le lieu dans l’invitation ?",
+      "privateBusy": "Ce rendez-vous est privé. Les autres ne voient que « {{busy}} », sans description ni lieu, sauf si vous joignez délibérément les détails.",
       "privateInclude": "Inclure",
-      "privateOmit": "Ne pas inclure"
+      "privateOmit": "Ne pas inclure",
+      "cancelSendDetails": "Annuler avec les détails",
+      "removedText": "Retirés de la liste des participants : {{names}}. Voulez-vous leur envoyer une annulation ?"
     },
     "dialog": {
       "newTitle": "Nouvel événement",
@@ -1273,7 +1276,8 @@
       "errorKeychain": "Le trousseau du système d’exploitation n’est pas disponible ; le mot de passe ne peut pas être conservé en sécurité.",
       "conflict": "« {{title}} » a été modifié sur le serveur par quelqu’un d’autre. La version du serveur a été rétablie ; votre modification n’a pas été enregistrée.",
       "writeFailed": "« {{title}} » n’a pas pu être écrit sur le serveur : {{detail}}",
-      "removeText": "Ne plus afficher « {{name}} » ? Les rendez-vous restent sur le serveur."
+      "removeText": "Ne plus afficher « {{name}} » ? Les rendez-vous restent sur le serveur.",
+      "pending": "En attente du serveur : {{n}}"
     },
     "task": {
       "new": "Nouvelle tâche",
@@ -1287,6 +1291,7 @@
     "search": {
       "label": "Rechercher des rendez-vous",
       "none": "Aucun rendez-vous trouvé"
-    }
+    },
+    "busy": "Occupé"
   }
 }
