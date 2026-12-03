@@ -58,7 +58,7 @@ export default defineConfig({
   },
   worker: {
     format: "es",
-    plugins: () => [tekstengineCompatibiliteit(), tekstnavigatieCompatibiliteit(), rekenbladengineCompatibiliteit(), databaseWorkerIngangBewaken()],
+    plugins: () => [fontsUitPublic(), tekstengineCompatibiliteit(), tekstnavigatieCompatibiliteit(), rekenbladengineCompatibiliteit(), databaseWorkerIngangBewaken()],
     rollupOptions: { output: { manualChunks: databaseWorkerDelen } },
   },
   build: {
