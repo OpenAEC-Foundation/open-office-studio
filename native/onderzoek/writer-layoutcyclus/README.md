@@ -180,3 +180,11 @@ layout/raw reset en stop trekken de betrokken context in. Deze observerlease
 certificeert geen encoded payload of commit. Vijf extra contractgevallen,
 totaal 157; twee native controles en werkelijke managed layoutargumenten na
 `R(w)` zijn vastgelegd in [de framebasisproef](../writer-framebasis-input/README.md).
+
+
+`viewport.mjs` vervangt uitsluitend de viewport-controledubbel in een extra
+onderzoeksvolger door een echte vensterlezer en resize-abonnement. Elke melding
+roteert conservatief, ook bij A-B-A naar dezelfde eindmaten. Ontbrekende maten
+weigeren; stoppen meldt af. Geen certificaat voor de andere contextassen.
+Zie [de vensterproef](../writer-viewport/README.md) voor hetzelfde oorspronkelijke
+fontantwoord na een echte vensterresize en de exacte native bewijsgrenzen.
