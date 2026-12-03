@@ -1101,7 +1101,16 @@
       "cancelText": "The attendees were invited to this event. Do you want to send them a cancellation?",
       "cancelSkip": "Don't send",
       "cancelSend": "Send cancellation",
-      "cancelSubject": "Cancelled: {{title}}"
+      "cancelSubject": "Cancelled: {{title}}",
+      "updateText": "The time or location of this event has changed. Do you want to send the attendees an updated invitation?",
+      "updateSend": "Send update",
+      "updateSubject": "Updated: {{title}}",
+      "free": "You are free",
+      "conflicts": "Conflicts with appointments in your calendar: {{count}}",
+      "notInvited": "You are not on the attendee list",
+      "privateText": "This event is private. Do you want to include the description and location in the invitation?",
+      "privateInclude": "Include",
+      "privateOmit": "Leave out"
     },
     "dialog": {
       "newTitle": "New event",
@@ -1143,7 +1152,8 @@
       "reminderDay": "1 day before",
       "scopeFollowing": "This and following",
       "tentative": "Tentative",
-      "away": "Away"
+      "away": "Away",
+      "saveAndInvite": "Save and invite"
     },
     "repeat": {
       "label": "Repeat",
@@ -1159,6 +1169,7 @@
       "until": "Repeat until",
       "untilHint": "Leave empty for no end date",
       "fromFile": "This series follows a rule from the file. The calendar shows only the first occurrence and writes the rule back unchanged.",
+      "fromFileCalculated": "This series follows a rule from the file. The calendar shows every occurrence, but the rule cannot be changed here.",
       "every": "Every",
       "units": {
         "dag": "day(s)",
@@ -1221,7 +1232,20 @@
       "notYet": "Not fetched yet",
       "errorNetwork": "The calendar could not be fetched. There is no connection, or the server does not allow requests from this app (cross-origin).",
       "errorStatus": "The server answered with HTTP {{status}}.",
-      "errorContent": "This address does not return calendar data."
+      "errorContent": "This address does not return calendar data.",
+      "test": "Test",
+      "testResult": "Items found: {{count}}",
+      "interval": "Refresh interval",
+      "intervals": {
+        "m15": "Every 15 minutes",
+        "m30": "Every 30 minutes",
+        "h1": "Every hour",
+        "h6": "Every 6 hours",
+        "d1": "Daily"
+      },
+      "auth": "Sign-in",
+      "authNone": "None – public calendar",
+      "authBasic": "User name and password"
     },
     "caldav": {
       "action": "Connect CalDAV calendar…",

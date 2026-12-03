@@ -3,11 +3,11 @@
 //! De webview mag door het inhoudsbeleid niet zelf naar een agendaserver. Deze
 //! opdrachten doen dat voor haar, met vaste grenzen:
 //! - alleen https, nooit inloggegevens in het adres;
-//! - een abonnement volgt alleen doorverwijzingen naar https en gaat zonder
-//!   aanmelding; een CalDAV-verzoek volgt geen doorverwijzingen (de frontend
-//!   krijgt het nieuwe adres en vraagt opnieuw);
+//! - een openbaar abonnement volgt alleen doorverwijzingen naar https en gaat
+//!   zonder aanmelding; een besloten abonnement en een CalDAV-verzoek volgen
+//!   geen doorverwijzingen, zodat het wachtwoord bij de eigen server blijft;
 //! - een antwoord is hooguit 20 MB en moet binnen de tijdslimiet binnen zijn;
-//! - het CalDAV-wachtwoord staat alleen in de sleutelhanger van het
+//! - het wachtwoord (CalDAV of besloten abonnement) staat alleen in de sleutelhanger van het
 //!   besturingssysteem, samen met de server waarvoor het geldt. Het gaat nooit
 //!   terug naar de frontend en nooit naar een andere server.
 
@@ -147,16 +147,38 @@ async fn lees(mut antwoord: reqwest::Response) -> Result<Antwoord, String> {
     Ok(Antwoord { status, tekst: String::from_utf8_lossy(&bytes).into_owned(), url, etag, locatie })
 }
 
-/// Haalt een openbare agenda op (#102): zonder aanmelding en zonder cookies.
+/// De aanmelding voor een besloten abonnement: gebruikersnaam en het wachtwoord
+/// uit de sleutelhanger, alleen voor de server waarbij het bewaard is. Zonder
+/// account en gebruikersnaam is de agenda openbaar: geen aanmelding.
+pub fn aanmelding_voor(
+    kluis: &dyn Kluis,
+    account: Option<&str>,
+    gebruiker: Option<&str>,
+    url: &Url,
+) -> Result<Option<(String, String)>, String> {
+    match (account, gebruiker.map(str::trim).filter(|g| !g.is_empty())) {
+        (Some(account), Some(gebruiker)) => {
+            Ok(Some((gebruiker.to_string(), wachtwoord_voor(kluis, account, url)?)))
+        }
+        (None, None) => Ok(None),
+        _ => Err("adres".into()),
+    }
+}
+
+/// Haalt een agenda op abonnement op (#102), zonder cookies. Een openbare agenda
+/// gaat zonder aanmelding; een besloten agenda met basisaanmelding over https,
+/// met het wachtwoord uit de sleutelhanger en zonder doorverwijzingen te volgen.
 #[tauri::command]
-pub async fn agenda_haal_ics(url: String) -> Result<Antwoord, String> {
+pub async fn agenda_haal_ics(url: String, account: Option<String>, gebruiker: Option<String>) -> Result<Antwoord, String> {
     let adres = veilig_adres(&url)?;
-    let antwoord = client(true)?
+    let aanmelding = aanmelding_voor(&OsKluis, account.as_deref(), gebruiker.as_deref(), &adres)?;
+    let mut bouw = client(aanmelding.is_none())?
         .get(adres)
-        .header("Accept", "text/calendar, text/plain;q=0.8")
-        .send()
-        .await
-        .map_err(|_| "netwerk".to_string())?;
+        .header("Accept", "text/calendar, text/plain;q=0.8");
+    if let Some((gebruiker, wachtwoord)) = &aanmelding {
+        bouw = bouw.basic_auth(gebruiker, Some(wachtwoord));
+    }
+    let antwoord = bouw.send().await.map_err(|_| "netwerk".to_string())?;
     // Een doorverwijzing naar iets anders dan https is niet gevolgd en telt als geweigerd.
     if antwoord.status().is_redirection() || antwoord.url().scheme() != "https" {
         return Err("netwerk".into());
@@ -240,6 +262,26 @@ mod tests {
         assert_eq!(wachtwoord_voor(&kluis, "onbekend", &zelfde).unwrap_err(), "wachtwoord");
         assert_eq!(bewaar_wachtwoord(&kluis, "abc 1", "https://dav.example/", "x").unwrap_err(), "adres");
         assert_eq!(bewaar_wachtwoord(&kluis, "abc-2", "http://dav.example/", "x").unwrap_err(), "adres");
+    }
+
+    #[test]
+    fn abonnement_meldt_alleen_aan_bij_de_eigen_server() {
+        let kluis = GeheugenKluis::default();
+        bewaar_wachtwoord(&kluis, "abo-1", "https://agenda.example/besloten.ics", "geheim").unwrap();
+        let eigen = Url::parse("https://agenda.example/besloten.ics").unwrap();
+        let ander = Url::parse("https://elders.example/besloten.ics").unwrap();
+        // Openbaar: geen aanmelding, ook niet als er een wachtwoord in de sleutelhanger staat.
+        assert_eq!(aanmelding_voor(&kluis, None, None, &eigen).unwrap(), None);
+        assert_eq!(
+            aanmelding_voor(&kluis, Some("abo-1"), Some(" anna "), &eigen).unwrap(),
+            Some(("anna".to_string(), "geheim".to_string()))
+        );
+        assert_eq!(aanmelding_voor(&kluis, Some("abo-1"), Some("anna"), &ander).unwrap_err(), "server");
+        assert_eq!(aanmelding_voor(&kluis, Some("abo-2"), Some("anna"), &eigen).unwrap_err(), "wachtwoord");
+        // Half ingevuld is een fout, geen stille val terug op zonder aanmelding.
+        assert_eq!(aanmelding_voor(&kluis, Some("abo-1"), None, &eigen).unwrap_err(), "adres");
+        assert_eq!(aanmelding_voor(&kluis, None, Some("anna"), &eigen).unwrap_err(), "adres");
+        assert_eq!(aanmelding_voor(&kluis, Some("abo-1"), Some("  "), &eigen).unwrap_err(), "adres");
     }
 
     #[test]

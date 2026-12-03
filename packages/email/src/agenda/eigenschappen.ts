@@ -108,6 +108,23 @@ export function leesEigenschappen(afspraak: Pick<Afspraak, "extra">): Eigenschap
   };
 }
 
+/** De losse regels die van een privé-afspraak nog mee naar buiten gaan; geen omschrijving, link of bijlage. */
+const NAAR_BUITEN = new Set(["CLASS", "TRANSP", "STATUS", "SEQUENCE", "COLOR"]);
+
+/**
+ * Een privé-afspraak zoals ze naar buiten gaat (#97): alleen titel en tijd, zonder
+ * locatie, notitie en de regels en blokken die daarover iets kunnen zeggen. Een
+ * afspraak die niet privé is, komt ongewijzigd terug.
+ */
+export function zonderPriveDetails(afspraak: Afspraak): Afspraak {
+  if (!leesEigenschappen(afspraak).prive) return afspraak;
+  const { locatie: _locatie, notitie: _notitie, extra, ...rest } = afspraak;
+  const over = blokken(extra ?? [])
+    .filter((b) => b.length === 1 && NAAR_BUITEN.has(naam(b[0])))
+    .map((b) => b[0]);
+  return { ...rest, ...(over.length ? { extra: over } : {}) };
+}
+
 /**
  * Geeft `extra` terug met de gekozen eigenschappen. Alarmen die de agenda niet
  * zelf kan instellen (op een vast tijdstip of ten opzichte van het einde)

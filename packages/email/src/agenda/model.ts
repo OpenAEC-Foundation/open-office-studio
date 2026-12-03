@@ -8,6 +8,23 @@
 
 export type Frequentie = "dag" | "week" | "maand" | "jaar";
 
+/**
+ * Delen van een regel uit een bestand die de agenda uitrekent, maar die het
+ * afspraakvenster niet kan instellen (#98).
+ */
+export interface Regeldelen {
+  /** BYMONTH: alleen in deze maanden (1 = januari). */
+  maanden?: number[];
+  /** BYMONTHDAY: dagen van de maand; negatief telt vanaf het einde (-1 = laatste dag). */
+  maanddagen?: number[];
+  /** BYDAY zonder rangnummer bij een maand- of jaarregel: al deze weekdagen, 0 = zondag. */
+  weekdagen?: number[];
+  /** BYSETPOS: welke van de dagen binnen de maand of het jaar; negatief telt vanaf het einde. */
+  positie?: number[];
+  /** BYYEARDAY: dagen van het jaar; negatief telt vanaf het einde. */
+  jaardagen?: number[];
+}
+
 export interface Herhaling {
   freq: Frequentie;
   /** Elke n dagen, weken, maanden of jaren (minimaal 1). */
@@ -18,13 +35,18 @@ export interface Herhaling {
   tot?: string;
   /** Bij een wekelijkse reeks: weekdagen, 0 = zondag … 6 = zaterdag. */
   dagen?: number[];
-  /** Bij een maandelijkse reeks: de n-de weekdag (nde -1 = laatste), zoals "tweede dinsdag". */
+  /** Bij een maandelijkse reeks (of een jaarlijkse met `delen.maanden`): de n-de weekdag (nde -1 = laatste), zoals "tweede dinsdag". */
   ndeWeekdag?: { nde: number; dag: number };
   /**
-   * Een RRULE uit een bestand die de agenda niet zelf kan uitrekenen. Die gaat
-   * ongewijzigd terug bij het schrijven; de weergave toont dan alleen de eerste keer.
+   * Een RRULE uit een bestand die het afspraakvenster niet kan instellen. Zonder
+   * `delen` kan de agenda haar ook niet uitrekenen: ze gaat dan ongewijzigd terug
+   * bij het schrijven en de weergave toont alleen de eerste keer.
    */
   bronregel?: string;
+  /** De delen van `bronregel` die de agenda wel uitrekent (#98). */
+  delen?: Regeldelen;
+  /** Onbekende delen van de regel (zoals WKST of X-…), ongewijzigd terug te schrijven. */
+  rest?: string[];
 }
 
 /** Antwoord van een deelnemer op een uitnodiging (PARTSTAT). */
@@ -148,6 +170,47 @@ function ndeWeekdag(basis: Date, maanden: number, { nde, dag }: { nde: number; d
   return uit.getMonth() === new Date(j, m, 1).getMonth() && d >= 1 ? uit : null;
 }
 
+/** De dagen van één maand die bij de regel passen; zonder dagdeel de dag van de eerste keer. */
+function dagenVanMaand(jaar: number, maand: number, h: Herhaling, eerste: Date): Date[] {
+  const d = h.delen ?? {};
+  const lengte = new Date(jaar, maand + 1, 0).getDate();
+  let dagen = Array.from({ length: lengte }, (_, i) => i + 1);
+  const beperkt = d.maanddagen || d.weekdagen || h.ndeWeekdag;
+  if (d.maanddagen) {
+    const lijst = d.maanddagen.map((n) => (n > 0 ? n : lengte + 1 + n));
+    dagen = dagen.filter((x) => lijst.includes(x));
+  }
+  if (d.weekdagen) dagen = dagen.filter((x) => d.weekdagen!.includes(new Date(jaar, maand, x).getDay()));
+  if (h.ndeWeekdag) {
+    const nde = ndeWeekdag(new Date(jaar, maand, 1), 0, h.ndeWeekdag)?.getDate();
+    dagen = dagen.filter((x) => x === nde);
+  }
+  if (!beperkt) dagen = dagen.filter((x) => x === eerste.getDate());
+  return dagen.map((x) => new Date(jaar, maand, x));
+}
+
+/** De dagen van één maand (maandregel) of één jaar (jaarregel) die bij de regeldelen passen, oplopend. */
+function dagenVanPeriode(h: Herhaling, eerste: Date, jaar: number, maand: number): Date[] {
+  const d = h.delen ?? {};
+  const inMaand = (dag: Date) => !d.maanden || d.maanden.includes(dag.getMonth() + 1);
+  let dagen: Date[];
+  if (h.freq === "maand") dagen = dagenVanMaand(jaar, maand, h, eerste).filter(inMaand);
+  else if (d.jaardagen) {
+    const lengte = Math.round((new Date(jaar + 1, 0, 1).getTime() - new Date(jaar, 0, 1).getTime()) / 86_400_000);
+    dagen = d.jaardagen.map((n) => new Date(jaar, 0, n > 0 ? n : lengte + 1 + n)).filter((dag) => dag.getFullYear() === jaar && inMaand(dag));
+  } else {
+    // Zonder BYMONTH: met een dagdeel alle maanden, anders de maand van de eerste keer.
+    const maanden = d.maanden ?? (d.maanddagen || d.weekdagen ? Array.from({ length: 12 }, (_, i) => i + 1) : [eerste.getMonth() + 1]);
+    dagen = maanden.flatMap((m) => dagenVanMaand(jaar, m - 1, h, eerste));
+  }
+  dagen = [...new Map(dagen.map((dag) => [dag.getTime(), dag])).values()].sort((a, b) => a.getTime() - b.getTime());
+  if (d.positie) {
+    const gekozen = d.positie.map((p) => dagen[p > 0 ? p - 1 : dagen.length + p]).filter((dag): dag is Date => !!dag);
+    dagen = [...new Set(gekozen)].sort((a, b) => a.getTime() - b.getTime());
+  }
+  return dagen;
+}
+
 export function zelfdeDag(a: Date, b: Date) {
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 }
@@ -199,7 +262,7 @@ export function kerenVan(afspraak: Afspraak, van: Date, tot: Date): Voorkomen[] 
     if (eind > van && begin < tot) uit.push({ afspraak, begin, eind, sleutel });
   };
   const h = afspraak.herhaling;
-  if (!h || h.bronregel) {
+  if (!h || (h.bronregel && !h.delen)) {
     voegToe(eerste);
     return uit;
   }
@@ -208,8 +271,9 @@ export function kerenVan(afspraak: Afspraak, van: Date, tot: Date): Voorkomen[] 
   const stop = grens && grens < tot ? grens : tot;
   let geteld = 0;
   const klaar = () => (h.aantal !== undefined && geteld >= h.aantal) || geteld >= MAX_KEREN;
+  const maanden = h.delen?.maanden;
   const kandidaat = (begin: Date) => {
-    if (begin < eerste) return true;
+    if (begin < eerste || (maanden && !maanden.includes(begin.getMonth() + 1))) return true;
     if (grens && begin >= grens) return false;
     geteld++;
     voegToe(begin);
@@ -228,6 +292,20 @@ export function kerenVan(afspraak: Afspraak, van: Date, tot: Date): Voorkomen[] 
         const begin = new Date(d.getFullYear(), d.getMonth(), d.getDate(), eerste.getHours(), eerste.getMinutes());
         if (begin >= stop) break;
         if (!kandidaat(begin)) break;
+      }
+    }
+    return uit;
+  }
+
+  if (h.delen && (h.freq === "maand" || h.freq === "jaar")) {
+    // Per maand of per jaar alle dagen die bij de regel passen (#98).
+    for (let i = 0; !klaar(); i++) {
+      const periode = h.freq === "maand" ? new Date(eerste.getFullYear(), eerste.getMonth() + i * interval, 1) : new Date(eerste.getFullYear() + i * interval, 0, 1);
+      if (periode >= stop) break;
+      for (const dag of dagenVanPeriode(h, eerste, periode.getFullYear(), periode.getMonth())) {
+        if (klaar()) break;
+        const begin = new Date(dag.getFullYear(), dag.getMonth(), dag.getDate(), eerste.getHours(), eerste.getMinutes());
+        if (begin >= stop || !kandidaat(begin)) return uit;
       }
     }
     return uit;

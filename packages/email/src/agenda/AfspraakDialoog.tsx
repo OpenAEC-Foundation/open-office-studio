@@ -131,6 +131,7 @@ export function AfspraakDialoog({
   voorkomen,
   sluit,
   bewaar,
+  bewaarEnNodigUit,
   verwijder,
   kalenders = [],
   alleenLezen,
@@ -138,6 +139,8 @@ export function AfspraakDialoog({
 }: {
   /** De standaardtijdzone van de agenda (#101); zonder geldt die van het systeem. */
   agendazone?: string | null;
+  /** Bewaren en meteen de uitnodiging klaarzetten (#104); ontbreekt zonder e-mailaccount. */
+  bewaarEnNodigUit?: (afspraak: Afspraak, bereik: "reeks" | "keer" | "vanaf") => void;
   /** Een afspraak uit een abonnement (#102): alles te zien, niets te bewaren. */
   alleenLezen?: boolean;
   afspraak: Afspraak;
@@ -199,25 +202,29 @@ export function AfspraakDialoog({
     setTijden(velden(bron(b)));
   }
 
-  function opslaan() {
+  const adressen = deelnemers.split(/[,;\s]+/).map((x) => x.trim()).filter((x) => x.includes("@"));
+
+  function opslaan(uitnodigen = false) {
     setGeprobeerd(true);
     if (titelOntbreekt || !geldig || eindVoorBegin) return;
     const alleenDezeKeer = reeks && bereik === "keer";
     const nieuwBegin = begintijdTekst(begin, heleDag);
     const gewijzigdeStart = nieuwBegin !== afspraak.begin;
-    bewaar(
+    const regel = alleenDezeKeer ? undefined : herhalingVan(keuze, begin, tot, afspraak.herhaling, eigen);
+    (uitnodigen && bewaarEnNodigUit ? bewaarEnNodigUit : bewaar)(
       {
         ...afspraak,
         titel: titel.trim(),
         locatie: locatie.trim() || undefined,
         notitie: notitie.trim() || undefined,
-        deelnemers: deelnemers.split(/[,;\s]+/).map((x) => x.trim()).filter((x) => x.includes("@")),
+        deelnemers: adressen,
         heleDag,
         begin: nieuwBegin,
         eind: begintijdTekst(eind, heleDag),
         extra: zetEigenschappen(afspraak.extra, kenmerken),
         ...(kalenders.length > 1 && kalender ? { kalender } : {}),
-        herhaling: alleenDezeKeer ? undefined : herhalingVan(keuze, begin, tot, afspraak.herhaling, eigen),
+        // Onbekende delen van de regel uit een bestand (WKST, X-…) blijven erbij (#98).
+        herhaling: regel && !regel.rest && afspraak.herhaling?.rest ? { ...regel, rest: afspraak.herhaling.rest } : regel,
         // Een verschoven reeks laat oude uitzonderingen los; die horen bij de oude tijden.
         uitzonderingen: alleenDezeKeer || gewijzigdeStart ? undefined : afspraak.uitzonderingen,
       },
@@ -249,9 +256,14 @@ export function AfspraakDialoog({
             <button type="button" className="email-knop" onClick={sluit}>
               {t("common:cancel")}
             </button>
-            <button type="button" className="email-knop is-primair" onClick={opslaan}>
+            <button type="button" className="email-knop is-primair" onClick={() => opslaan()}>
               {t("common:save")}
             </button>
+            {bewaarEnNodigUit && adressen.length > 0 && (
+              <button type="button" className="email-knop is-primair" onClick={() => opslaan(true)}>
+                {t("agenda.dialog.saveAndInvite")}
+              </button>
+            )}
           </>
         )
       }
@@ -449,7 +461,7 @@ export function AfspraakDialoog({
             )}
           </div>
         )}
-        {uitBestand && keuze === "eigen" && <small className="email-hint">{t("agenda.repeat.fromFile")}</small>}
+        {uitBestand && keuze === "eigen" && <small className="email-hint">{t(afspraak.herhaling?.delen ? "agenda.repeat.fromFileCalculated" : "agenda.repeat.fromFile")}</small>}
         <div className="agenda-tijdvelden">
           <label>
             {t("agenda.dialog.reminder")}

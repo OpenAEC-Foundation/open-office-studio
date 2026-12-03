@@ -1,7 +1,9 @@
 /**
- * Agenda's op abonnement (#102): een openbaar iCalendar-adres dat alleen gelezen
- * wordt. De afspraken staan in een eigen tussenopslag per abonnement, zodat ze
- * zonder verbinding te zien blijven en nooit in de lokale agenda terechtkomen.
+ * Agenda's op abonnement (#102): een iCalendar-adres dat alleen gelezen wordt.
+ * De afspraken staan in een eigen tussenopslag per abonnement, zodat ze zonder
+ * verbinding te zien blijven en nooit in de lokale agenda terechtkomen. Een
+ * besloten agenda kan in de desktopapp met een gebruikersnaam en wachtwoord; het
+ * wachtwoord staat alleen in de sleutelhanger van het besturingssysteem.
  */
 import { isDesktop, roep } from "./desktop";
 import { leesIcs } from "./ics";
@@ -11,8 +13,18 @@ import type { Kalender } from "./opslag";
 const ABONNEMENTEN = "openaec-agenda-abonnementen";
 const TUSSENOPSLAG = "openaec-agenda-abonnement:";
 
-/** Om de hoeveel tijd een open agenda haar abonnementen opnieuw ophaalt. */
+/** Om de hoeveel tijd een open agenda haar agenda's van een server opnieuw ophaalt. */
 export const VERVERS_ELKE = 30 * 60_000;
+
+/** De keuzes voor het verversen van een abonnement, in minuten. */
+export const INTERVALLEN = [15, 30, 60, 360, 1440] as const;
+const STANDAARD_INTERVAL = 30;
+
+/** Aanmelding bij een besloten agenda: de sleutel van het wachtwoord in de sleutelhanger en de gebruikersnaam. */
+export interface Aanmelding {
+  account: string;
+  gebruiker: string;
+}
 
 /** Waarom ophalen mislukte: geen verbinding of geweigerd, een HTTP-status, geen agenda, of opslag vol. */
 export type AbonnementFout = "netwerk" | `status:${number}` | "inhoud" | "opslag";
@@ -24,6 +36,25 @@ export interface Abonnement extends Kalender {
   ververst?: string;
   /** De laatste fout; verdwijnt bij een geslaagde keer. */
   fout?: AbonnementFout;
+  /** Om de hoeveel minuten verversen (een van INTERVALLEN); ontbreekt = elk half uur. */
+  interval?: number;
+  /** Gebruikersnaam van een besloten agenda (alleen in de desktopapp); het wachtwoord staat in de sleutelhanger. */
+  gebruiker?: string;
+}
+
+/** De sleutel waaronder het wachtwoord van een abonnement in de sleutelhanger staat. */
+export function kluisId(id: string): string {
+  return id.split("@")[0].replace(/[^A-Za-z0-9_-]/g, "").slice(0, 80);
+}
+
+/** De aanmelding van een abonnement; ontbreekt bij een openbare agenda. */
+export function aanmeldingVan(a: Pick<Abonnement, "id" | "gebruiker">): Aanmelding | undefined {
+  return a.gebruiker ? { account: kluisId(a.id), gebruiker: a.gebruiker } : undefined;
+}
+
+/** Is het abonnement aan de beurt? `laatstePoging` is het tijdstip (ms) van de vorige keer ophalen in deze sessie. */
+export function aanDeBeurt(a: Pick<Abonnement, "interval">, laatstePoging: number | undefined, nu: number): boolean {
+  return laatstePoging === undefined || nu - laatstePoging >= (a.interval ?? STANDAARD_INTERVAL) * 60_000;
 }
 
 /**
@@ -64,6 +95,8 @@ export function leesAbonnementen(): Abonnement[] {
         ...(k.verborgen === true ? { verborgen: true } : {}),
         ...(typeof k.ververst === "string" ? { ververst: k.ververst } : {}),
         ...(typeof k.fout === "string" && /^(netwerk|inhoud|opslag|status:\d+)$/.test(k.fout) ? { fout: k.fout as AbonnementFout } : {}),
+        ...((INTERVALLEN as readonly number[]).includes(k.interval) ? { interval: k.interval } : {}),
+        ...(typeof k.gebruiker === "string" && k.gebruiker ? { gebruiker: k.gebruiker } : {}),
       }));
   } catch {
     return [];
@@ -119,15 +152,26 @@ type Haal = (adres: string, opties: RequestInit) => Promise<Pick<Response, "ok" 
 
 /**
  * Ophalen in de desktopapp: de schil haalt het adres op (alleen https, zonder
- * inloggegevens, met een grens aan grootte en tijd), want het inhoudsbeleid
- * staat de webview geen verzoek naar een andere server toe.
+ * inloggegevens in het adres, met een grens aan grootte en tijd), want het
+ * inhoudsbeleid staat de webview geen verzoek naar een andere server toe. Met
+ * een aanmelding haalt de schil het wachtwoord zelf uit de sleutelhanger.
  */
-export async function haalViaSchil(adres: string, schil: typeof roep = roep): ReturnType<Haal> {
-  const uit = await schil<{ status: number; tekst: string; url: string }>("agenda_haal_ics", { url: adres });
+export async function haalViaSchil(adres: string, schil: typeof roep = roep, aanmelding?: Aanmelding): ReturnType<Haal> {
+  const uit = await schil<{ status: number; tekst: string; url: string }>("agenda_haal_ics", { url: adres, ...aanmelding });
   return { ok: uit.status >= 200 && uit.status < 300, status: uit.status, url: uit.url, text: async () => uit.tekst };
 }
 
-const standaardHaal: Haal = (a, o) => (isDesktop() ? haalViaSchil(a) : fetch(a, o));
+/** Ophalen zoals het hier kan: in de desktopapp via de schil (met aanmelding als die er is), anders rechtstreeks en altijd zonder. */
+const haalMet =
+  (aanmelding?: Aanmelding): Haal =>
+  (a, o) =>
+    isDesktop() ? haalViaSchil(a, roep, aanmelding) : fetch(a, o);
+const standaardHaal = haalMet();
+
+/** Proef voor het abonneren (#102): haalt het adres één keer op en geeft het aantal afspraken en taken. Gooit een AbonnementFout. */
+export async function testAbonnement(adres: string, aanmelding?: Aanmelding, haal: Haal = haalMet(aanmelding)): Promise<number> {
+  return (await haalAbonnement(adres, haal)).length;
+}
 
 /**
  * Haalt het adres op, zonder cookies of andere inloggegevens, en leest de
@@ -163,7 +207,7 @@ export async function haalAbonnement(adres: string, haal: Haal = standaardHaal):
 export async function ververs(abonnement: Abonnement, nu: Date = new Date(), haal?: Haal): Promise<{ abonnement: Abonnement; afspraken: Afspraak[] | null }> {
   const { fout: _oud, ...rest } = abonnement;
   try {
-    const afspraken = alsAbonnement(abonnement.id, await haalAbonnement(abonnement.adres, haal));
+    const afspraken = alsAbonnement(abonnement.id, await haalAbonnement(abonnement.adres, haal ?? haalMet(aanmeldingVan(abonnement))));
     const bewaard = bewaarTussenopslag(abonnement.id, afspraken);
     return { abonnement: { ...rest, ververst: nu.toISOString(), ...(bewaard ? {} : { fout: "opslag" as const }) }, afspraken };
   } catch (fout) {

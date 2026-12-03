@@ -23,6 +23,8 @@ import {
 } from "lucide-react";
 import { isAgendaBijlage, leesIcs } from "../agenda/ics";
 import type { Deelname } from "../agenda/model";
+import { leesAfspraken } from "../agenda/opslag";
+import { conflicten, opDeelnemerslijst } from "../agenda/uitnodiging";
 import type { Account, Bericht, BijlageInfo, MailBackend } from "../contract";
 import { formatAdres, formatAdressen, toonAdres } from "../adressen";
 import { formatDatum } from "../citaat";
@@ -48,6 +50,7 @@ export function Leesvenster({
   bewaarBijlage,
   naarAgenda,
   beantwoordUitnodiging,
+  eigenAdressen,
   link,
   openBytes,
   bewaarBytes,
@@ -69,6 +72,8 @@ export function Leesvenster({
   naarAgenda?: (bijlage: BijlageInfo) => void;
   /** Uitnodiging (METHOD:REQUEST) aannemen, onder voorbehoud aannemen of afwijzen. */
   beantwoordUitnodiging?: (bijlage: BijlageInfo, status: Deelname) => void;
+  /** De adressen van de gebruiker, om te zien of die op de deelnemerslijst staat; standaard dat van het account. */
+  eigenAdressen?: string[];
   link: (href: string, tekst: string) => void;
   /** Voor de voorvertoning: bytes openen in een module of opslaan. */
   openBytes: (naam: string, bytes: Uint8Array) => void;
@@ -93,17 +98,20 @@ export function Leesvenster({
   }, [bericht?.map, bericht?.uid, backend, account.id]);
   useEffect(() => setVoorbeeld(null), [bericht?.map, bericht?.uid]);
   useEffect(() => voorbeeldOpen?.(voorbeeld !== null), [voorbeeld, voorbeeldOpen]);
-  // Welke agendabijlagen een uitnodiging zijn (METHOD:REQUEST): die krijgen de antwoordknoppen.
-  const [uitnodigingen, setUitnodigingen] = useState<number[]>([]);
+  // Welke agendabijlagen een uitnodiging zijn (METHOD:REQUEST): die krijgen de antwoordknoppen,
+  // met erbij of de tijd in de eigen agenda vrij is en of de gebruiker op de deelnemerslijst staat (#104).
+  const [uitnodigingen, setUitnodigingen] = useState<Record<number, { botsingen: number; genodigd: boolean }>>({});
   useEffect(() => {
-    setUitnodigingen([]);
+    setUitnodigingen({});
     if (!bericht || !beantwoordUitnodiging) return;
     let actueel = true;
     for (const b of bericht.bijlagen.filter(isAgendaBijlage))
       void backend.bijlage(account.id, bericht.map, bericht.uid, b.index).then(
         (bytes) => {
           const u = leesIcs(new TextDecoder("utf-8").decode(new Uint8Array(bytes)));
-          if (actueel && u.methode === "REQUEST" && u.afspraken.length) setUitnodigingen((l) => [...l, b.index]);
+          if (!actueel || u.methode !== "REQUEST" || !u.afspraken.length) return;
+          const over = { botsingen: conflicten(u.afspraken[0], leesAfspraken()), genodigd: opDeelnemerslijst(u.afspraken[0], eigenAdressen ?? [account.email]) };
+          setUitnodigingen((l) => ({ ...l, [b.index]: over }));
         },
         () => undefined,
       );
@@ -316,6 +324,7 @@ export function Leesvenster({
             const module = kantoorModule(b.bestandsnaam);
             const Icoon = module ? MODULE_ICOON[module] : Paperclip;
             const direct = module && (kanDirectOpenen(b.bestandsnaam) || isDesktop());
+            const uitnodiging = uitnodigingen[b.index];
             return (
               <li key={b.index}>
                 <button
@@ -341,7 +350,13 @@ export function Leesvenster({
                     <ExternalLink size={14} /> {t("reader.attachments.openIn", { module: moduleNaam(module!) })}
                   </button>
                 )}
-                {beantwoordUitnodiging && uitnodigingen.includes(b.index) && (
+                {uitnodiging && (
+                  <small className="email-hint" role="status">
+                    {!uitnodiging.genodigd && `${t("agenda.invitation.notInvited")} · `}
+                    {uitnodiging.botsingen ? t("agenda.invitation.conflicts", { count: uitnodiging.botsingen }) : t("agenda.invitation.free")}
+                  </small>
+                )}
+                {beantwoordUitnodiging && uitnodiging?.genodigd && (
                   <>
                     <button className="email-knop is-primair" onClick={() => beantwoordUitnodiging(b, "ACCEPTED")}>
                       <CalendarCheck size={14} /> {t("agenda.invitation.accept")}
@@ -354,7 +369,8 @@ export function Leesvenster({
                     </button>
                   </>
                 )}
-                {naarAgenda && isAgendaBijlage(b) && !uitnodigingen.includes(b.index) && (
+                {/* Niet op de deelnemerslijst: wel in de agenda te zetten, zonder antwoord aan de organisator. */}
+                {naarAgenda && isAgendaBijlage(b) && !uitnodiging?.genodigd && (
                   <button className="email-knop is-primair" onClick={() => naarAgenda(b)} title={t("agenda.addToCalendarTitle")}>
                     <CalendarPlus size={14} /> {t("agenda.addToCalendar")}
                   </button>

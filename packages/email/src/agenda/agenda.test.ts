@@ -167,10 +167,10 @@ describe("iCalendar schrijven", () => {
   });
 
   it("bewaart een RRULE die de agenda niet zelf uitrekent", () => {
-    const [a] = leesIcs(ics("BEGIN:VEVENT", "UID:r", "DTSTART:20261203T090000Z", "RRULE:FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=1,15", "END:VEVENT")).afspraken;
-    expect(a.herhaling?.bronregel).toBe("FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=1,15");
+    const [a] = leesIcs(ics("BEGIN:VEVENT", "UID:r", "DTSTART:20261203T090000Z", "RRULE:FREQ=YEARLY;BYWEEKNO=20;BYDAY=MO", "END:VEVENT")).afspraken;
+    expect(a.herhaling?.bronregel).toBe("FREQ=YEARLY;BYWEEKNO=20;BYDAY=MO");
     expect(kerenVan(a, new Date(2026, 0, 1), new Date(2030, 0, 1))).toHaveLength(1);
-    expect(schrijfIcs([a], { zone: "UTC" })).toContain("RRULE:FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=1,15");
+    expect(schrijfIcs([a], { zone: "UTC" })).toContain("RRULE:FREQ=YEARLY;BYWEEKNO=20;BYDAY=MO");
   });
 
   it("vouwt lange regels op 75 octets zonder een teken te splitsen", () => {

@@ -23,7 +23,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { openExtern } from "../backend";
 import { vindVergaderlink } from "./vergaderlink";
-import { leesEigenschappen } from "./eigenschappen";
+import { leesEigenschappen, zonderPriveDetails } from "./eigenschappen";
 import { Actie, Groep, Ribbon } from "../../../../src/Ribbon";
 import { formatDatum, formatTijd } from "../../../../src/i18n/opmaak";
 import { intlLocale } from "../../../../src/i18n/config";
@@ -71,15 +71,15 @@ import {
   type Agendaweergave,
   type Kalender,
 } from "./opslag";
-import { bewaarAbonnementen, leesAbonnementen, leesTussenopslag, naamUitAdres, ververs, VERVERS_ELKE, wisTussenopslag, type Abonnement } from "./abonnement";
-import { KalenderDialoog } from "./KalenderDialoog";
+import { aanDeBeurt, bewaarAbonnementen, kluisId, leesAbonnementen, leesTussenopslag, naamUitAdres, ververs, VERVERS_ELKE, wisTussenopslag, type Abonnement } from "./abonnement";
+import { KalenderDialoog, type KalenderWaarden } from "./KalenderDialoog";
 import { exportLijst, metZichtbaarheid, verplaatsVanaf, zoekAfspraken, zoekresultaten, type Kalendersoort } from "./overzicht";
 import { bewaarCaldavAccounts, haalAfspraken, haalItem, leesCaldavAccounts, metBron, metItem, metKalender, schrijf, stuurViaSchil, syncBewerkingen, zonderVreemdeBron, type Bewerking as Serverbewerking, type CaldavAccount, type GevondenKalender } from "./caldav";
 import { CaldavDialoog, caldavFoutTekst, wisCaldavWachtwoord } from "./CaldavDialoog";
 import { isDesktop } from "./desktop";
 import { AfspraakDialoog, Weblinks, type Bereik } from "./AfspraakDialoog";
 import { TaakDialoog } from "./TaakDialoog";
-import { afzegBijlage, isOrganisator } from "./uitnodiging";
+import { afzegBijlage, alsKeer, isOrganisator, tijdOfPlaatsGewijzigd } from "./uitnodiging";
 import "./agenda.css";
 
 /** Extra klassen voor een afspraak die vrij laat of privé is. */
@@ -272,6 +272,8 @@ export default function Agenda(props: AgendaProps) {
 
   // ---- Agenda's op abonnement (#102) ----
   const abonnementenRef = useRef(abonnementen);
+  /** Wanneer elk abonnement in deze sessie voor het laatst is opgehaald (ms); een mislukte keer telt ook. */
+  const laatstePoging = useRef<Record<string, number>>({});
   /** Past de lijst aan op de laatste stand, zodat gelijktijdig verversen niets overschrijft. */
   function wijzigAbonnementen(maak: (huidig: Abonnement[]) => Abonnement[]) {
     const nieuw = maak(abonnementenRef.current);
@@ -283,6 +285,7 @@ export default function Agenda(props: AgendaProps) {
   async function ververs1(id: string) {
     const abonnement = abonnementenRef.current.find((a) => a.id === id);
     if (!abonnement) return;
+    laatstePoging.current[id] = Date.now();
     setBezig((b) => [...b, id]);
     const na = await ververs(abonnement);
     setBezig((b) => b.filter((x) => x !== id));
@@ -293,18 +296,31 @@ export default function Agenda(props: AgendaProps) {
   }
   const ververs1Ref = useRef(ververs1);
   ververs1Ref.current = ververs1;
-  // Bij het openen en daarna elk half uur, zolang de agenda open is.
+  // Bij het openen en daarna elk abonnement om zijn eigen tijd (#102), zolang de agenda open is.
   useEffect(() => {
-    const alle = () => abonnementenRef.current.forEach((a) => void ververs1Ref.current(a.id));
-    alle();
-    const klok = setInterval(alle, VERVERS_ELKE);
+    const kijk = () => {
+      const nu = Date.now();
+      for (const a of abonnementenRef.current) if (aanDeBeurt(a, laatstePoging.current[a.id], nu)) void ververs1Ref.current(a.id);
+    };
+    kijk();
+    const klok = setInterval(kijk, 60_000);
     return () => clearInterval(klok);
   }, []);
-  function abonneer(waarden: { naam: string; kleur?: string; adres?: string }) {
+  function abonneer(waarden: KalenderWaarden) {
     setKalenderBewerking(null);
     if (!waarden.adres) return;
-    const id = nieuwId();
-    wijzigAbonnementen((l) => [...l, { id, naam: waarden.naam || naamUitAdres(waarden.adres!), adres: waarden.adres!, ...(waarden.kleur ? { kleur: waarden.kleur } : {}) }]);
+    const id = waarden.id ?? nieuwId();
+    wijzigAbonnementen((l) => [
+      ...l,
+      {
+        id,
+        naam: waarden.naam || naamUitAdres(waarden.adres!),
+        adres: waarden.adres!,
+        ...(waarden.kleur ? { kleur: waarden.kleur } : {}),
+        ...(waarden.interval ? { interval: waarden.interval } : {}),
+        ...(waarden.gebruiker ? { gebruiker: waarden.gebruiker } : {}),
+      },
+    ]);
     void ververs1(id);
   }
   async function zegOp(a: Abonnement) {
@@ -321,6 +337,8 @@ export default function Agenda(props: AgendaProps) {
     wijzigAbonnementen((l) => l.filter((x) => x.id !== a.id));
     setVanAbonnement(({ [a.id]: _weg, ...rest }) => rest);
     wisTussenopslag(a.id);
+    // Het wachtwoord van een besloten agenda gaat uit de sleutelhanger.
+    if (a.gebruiker) void wisCaldavWachtwoord(kluisId(a.id));
   }
   const abonnementFout = (a: Abonnement) =>
     !a.fout
@@ -331,7 +349,9 @@ export default function Agenda(props: AgendaProps) {
           ? t("agenda.subscription.errorContent")
           : a.fout === "opslag"
             ? t("agenda.saveFailed")
-            : t("agenda.subscription.errorStatus", { status: a.fout.slice(7) });
+            : a.fout === "status:401" && a.gebruiker
+              ? t("agenda.caldav.errorAuth")
+              : t("agenda.subscription.errorStatus", { status: a.fout.slice(7) });
 
   // ---- Agenda's op een CalDAV-server (#103) ----
   // De afspraken staan in de gewone lijst (dat is meteen de tussenopslag); elke
@@ -535,11 +555,13 @@ export default function Agenda(props: AgendaProps) {
     setBewerking({ afspraak: v.afspraak, nieuw: false, voorkomen: v });
   }
 
-  function bewaar(afspraak: Afspraak, bereik: "reeks" | "keer" | "vanaf") {
+  /** Bewaart de afspraak uit het venster en geeft terug wat er nu in de agenda staat. Met `uitnodigen` volgt de uitnodiging meteen; dan komt er geen vraag over een bijgewerkte. */
+  function bewaar(afspraak: Afspraak, bereik: "reeks" | "keer" | "vanaf", uitnodigen = false): Afspraak | undefined {
     const b = bewerking;
     setBewerking(null);
     if (!b) return;
     const gewijzigd = { ...afspraak, gewijzigd: new Date().toISOString() };
+    let bewaard: Afspraak = gewijzigd;
     const alleenDezeKeer = bereik === "keer";
     const oud = bereik === "vanaf" && b.voorkomen ? kapReeksAf(b.afspraak, b.voorkomen.begin) : null;
     if (oud) {
@@ -547,12 +569,14 @@ export default function Agenda(props: AgendaProps) {
       const nieuw: Afspraak = { ...gewijzigd, id: nieuwId(), uitzonderingen: undefined };
       wijzig((l) => [...l.map((a) => (a.id === b.afspraak.id ? { ...oud, gewijzigd: nieuw.gewijzigd } : a)), nieuw]);
       setGekozen({ id: nieuw.id, sleutel: nieuw.begin });
+      bewaard = nieuw;
     } else if (alleenDezeKeer && b.voorkomen) {
       // Eén keer uit de reeks: uitzondering in de reeks plus een losse afspraak (RECURRENCE-ID).
       const sleutel = b.voorkomen.sleutel;
       const los: Afspraak = { ...gewijzigd, id: `${b.afspraak.id.split("#")[0]}#${sleutel}`, herhaling: undefined, uitzonderingen: undefined };
       wijzig((l) => [...l.map((a) => (a.id === b.afspraak.id ? { ...a, uitzonderingen: [...new Set([...(a.uitzonderingen ?? []), sleutel])], gewijzigd: los.gewijzigd } : a)), los]);
       setGekozen({ id: los.id, sleutel: los.begin });
+      bewaard = los;
     } else if (b.nieuw) {
       wijzig((l) => [...l, gewijzigd]);
       setGekozen({ id: gewijzigd.id, sleutel: gewijzigd.begin });
@@ -561,6 +585,10 @@ export default function Agenda(props: AgendaProps) {
     }
     const dag = leesTijd(gewijzigd.begin);
     if (dag < van || dag >= tot) setDatum(beginVanDag(dag));
+    // Tijd of plaats veranderd: de deelnemers kunnen een bijgewerkte uitnodiging krijgen (#104).
+    const was = bereik !== "reeks" && b.voorkomen ? { ...b.afspraak, begin: b.voorkomen.sleutel, eind: begintijdTekst(b.voorkomen.eind, b.afspraak.heleDag) } : b.afspraak;
+    if (!uitnodigen && !b.nieuw && !bewaard.taak && tijdOfPlaatsGewijzigd(was, bewaard)) void biedBijwerkingAan(bewaard);
+    return bewaard;
   }
 
   async function verwijder(v: Voorkomen | undefined = gekozenKeer) {
@@ -606,8 +634,25 @@ export default function Agenda(props: AgendaProps) {
     setGekozen(null);
   }
 
+  /** Vraagt de organisator of de deelnemers een bijgewerkte uitnodiging krijgen en zet die klaar. */
+  async function biedBijwerkingAan(a: Afspraak) {
+    if (!props.verstuur || !a.deelnemers?.length || !isOrganisator(a, props.eigenAdres)) return;
+    const keuze = await vraag({
+      titel: a.titel || t("agenda.noTitle"),
+      tekst: t("agenda.invitation.updateText"),
+      knoppen: [
+        { waarde: "nee", label: t("agenda.invitation.cancelSkip") },
+        { waarde: "ja", label: t("agenda.invitation.updateSend"), soort: "primair" },
+      ],
+      annuleer: "nee",
+    });
+    if (keuze === "ja") void nodigUit(alsKeer(a), true);
+  }
+
   /** Vraagt de organisator of de deelnemers een afzegging (METHOD:CANCEL) krijgen en zet die klaar. */
-  async function biedAfzeggingAan(a: Afspraak) {
+  async function biedAfzeggingAan(afgezegd: Afspraak) {
+    // Van een privé-afspraak gaan alleen titel en tijd mee (#97).
+    const a = zonderPriveDetails(afgezegd);
     if (!props.verstuur || !a.deelnemers?.length || !isOrganisator(a, props.eigenAdres)) return;
     const titel = a.titel || t("agenda.noTitle");
     const keuze = await vraag({
@@ -843,14 +888,39 @@ export default function Agenda(props: AgendaProps) {
     props.melding(await bewaarBestand(`${t("agenda.export.fileName")}.ics`, bytes, "text/calendar"));
   }
 
-  function nodigUit(v: Voorkomen | undefined = gekozenKeer) {
+  /**
+   * Zet een uitnodiging (METHOD:REQUEST) klaar in het opstelvenster. Van een
+   * privé-afspraak gaan alleen titel en tijd mee (#97), tenzij de organisator
+   * zelf de deelnemers uitnodigt en ervoor kiest de rest mee te sturen.
+   */
+  async function nodigUit(v: Voorkomen | undefined = gekozenKeer, bijgewerkt = false) {
     if (!v || !props.verstuur || v.afspraak.alleenLezen) return;
-    const a = { ...v.afspraak, organisator: v.afspraak.organisator ?? props.eigenAdres };
+    let a: Afspraak = { ...v.afspraak, organisator: v.afspraak.organisator ?? props.eigenAdres };
+    if (leesEigenschappen(a).prive) {
+      let metDetails = false;
+      if (a.deelnemers?.length && isOrganisator(v.afspraak, props.eigenAdres) && (a.locatie || a.notitie)) {
+        const keuze = await vraag({
+          titel: a.titel || t("agenda.noTitle"),
+          tekst: t("agenda.invitation.privateText"),
+          knoppen: [
+            { waarde: "nee", label: t("common:cancel") },
+            { waarde: "zonder", label: t("agenda.invitation.privateOmit") },
+            { waarde: "met", label: t("agenda.invitation.privateInclude"), soort: "primair" },
+          ],
+          annuleer: "nee",
+        });
+        if (keuze !== "met" && keuze !== "zonder") return;
+        metDetails = keuze === "met";
+      }
+      if (!metDetails) a = zonderPriveDetails(a);
+    }
     const ics = schrijfIcs([a], { methode: "REQUEST", zone: actieveZone });
     const wanneer = a.heleDag ? formatDatum(leesTijd(a.begin), { dateStyle: "full" }) : `${formatDatum(leesTijd(a.begin), { dateStyle: "full" })}, ${formatTijd(leesTijd(a.begin))}–${formatTijd(leesTijd(a.eind))}`;
     props.verstuur({
       aan: parseAdressen((a.deelnemers ?? []).join(", ")),
-      onderwerp: t("agenda.inviteSubject", { title: a.titel || t("agenda.noTitle"), date: formatDatum(leesTijd(a.begin), { dateStyle: "medium" }) }),
+      onderwerp: bijgewerkt
+        ? t("agenda.invitation.updateSubject", { title: a.titel || t("agenda.noTitle") })
+        : t("agenda.inviteSubject", { title: a.titel || t("agenda.noTitle"), date: formatDatum(leesTijd(a.begin), { dateStyle: "medium" }) }),
       tekst: [a.titel, wanneer, a.locatie, a.notitie].filter(Boolean).join("\n"),
       bijlagen: [{ bestandsnaam: "uitnodiging.ics", inhoudstype: "text/calendar; method=REQUEST; charset=utf-8", bytes: new TextEncoder().encode(ics) }],
     });
@@ -1258,6 +1328,14 @@ export default function Agenda(props: AgendaProps) {
           voorkomen={bewerking.voorkomen}
           sluit={() => setBewerking(null)}
           bewaar={bewaar}
+          bewaarEnNodigUit={
+            props.verstuur
+              ? (a, bereik) => {
+                  const bewaard = bewaar(a, bereik, true);
+                  if (bewaard) void nodigUit(alsKeer(bewaard));
+                }
+              : undefined
+          }
           kalenders={bewerking.afspraak.alleenLezen ? [] : kalenderKeuzes}
           agendazone={actieveZone}
           alleenLezen={bewerking.afspraak.alleenLezen}

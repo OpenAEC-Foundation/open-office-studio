@@ -8,7 +8,8 @@
  * Een VTODO wordt een taak (#96, #97): DUE is de einddatum, STATUS en
  * COMPLETED zeggen of ze is afgerond.
  */
-import { beginVanDag, begintijdTekst, datumTekst, leesTijd, nieuwId, plusDagen, tijdTekst, type Afspraak, type Deelname, type Frequentie, type Herhaling } from "./model";
+import { zonderPriveDetails } from "./eigenschappen";
+import { beginVanDag, begintijdTekst, datumTekst, leesTijd, nieuwId, plusDagen, tijdTekst, type Afspraak, type Deelname, type Frequentie, type Herhaling, type Regeldelen } from "./model";
 
 /** Antwoord van een deelnemer op een uitnodiging (METHOD:REPLY). */
 export interface IcsAntwoord {
@@ -162,16 +163,28 @@ function leesDuur(waarde: string): number | null {
   return m[1] === "-" ? -ms : ms;
 }
 
-/** RRULE-delen die de agenda niet zelf kan uitrekenen. */
-const ONBEKENDE_REGELDELEN = new Set(["BYSETPOS", "BYYEARDAY", "BYWEEKNO", "BYHOUR", "BYMINUTE", "BYSECOND", "BYMONTH", "BYMONTHDAY"]);
+/** RRULE-delen die de agenda niet zelf kan uitrekenen: de regel toont dan alleen de eerste keer. */
+const ONBEKENDE_REGELDELEN = new Set(["BYWEEKNO", "BYHOUR", "BYMINUTE", "BYSECOND"]);
+/** RRULE-delen die de agenda leest; al het andere (WKST, X-…) gaat ongewijzigd terug. */
+const BEGREPEN_REGELDELEN = new Set(["FREQ", "INTERVAL", "COUNT", "UNTIL", "BYDAY", "BYMONTH", "BYMONTHDAY", "BYSETPOS", "BYYEARDAY"]);
+
+/** "1,15,-1" → getallen binnen ±max (nooit 0); null als de lijst niet klopt. */
+function getallen(tekst: string, max: number, negatief = true): number[] | null {
+  const lijst = tekst.split(",").map((x) => x.trim());
+  if (!lijst.every((x) => /^[+-]?\d+$/.test(x))) return null;
+  const uit = lijst.map((x) => parseInt(x, 10));
+  return uit.every((n) => n !== 0 && Math.abs(n) <= max && (negatief || n > 0)) ? uit : null;
+}
 
 function leesHerhaling(waarde: string, begin: Tijdstip): Herhaling | null {
-  const delen = Object.fromEntries(
-    waarde.split(";").map((p) => {
+  const paren = waarde
+    .split(";")
+    .filter(Boolean)
+    .map((p) => {
       const [k, v = ""] = p.split("=");
-      return [k.toUpperCase(), v];
-    }),
-  );
+      return [k.toUpperCase(), v, p] as const;
+    });
+  const delen: Record<string, string> = Object.fromEntries(paren.map(([k, v]) => [k, v]));
   const freq = FREQ[delen.FREQ?.toUpperCase()];
   if (!freq) return null;
   const h: Herhaling = { freq, interval: Math.max(1, parseInt(delen.INTERVAL || "1", 10) || 1) };
@@ -180,22 +193,47 @@ function leesHerhaling(waarde: string, begin: Tijdstip): Herhaling | null {
     const tot = leesIcsTijd(delen.UNTIL, {});
     if (tot) h.tot = datumTekst(tot.datum);
   }
+  const rest = paren.filter(([k]) => !BEGREPEN_REGELDELEN.has(k) && !ONBEKENDE_REGELDELEN.has(k)).map(([, , p]) => p);
+  if (rest.length) h.rest = rest;
+  const periodiek = freq === "maand" || freq === "jaar";
+  const extra: Regeldelen = {};
+  let onbekend = paren.some(([k]) => ONBEKENDE_REGELDELEN.has(k));
   if (delen.BYDAY) {
     const items = delen.BYDAY.split(",").map((x: string) => /^([+-]?\d+)?(SU|MO|TU|WE|TH|FR|SA)$/i.exec(x.trim())).filter(Boolean) as RegExpExecArray[];
     const metNde = items.filter((x) => x[1]);
-    if (freq === "maand" && metNde.length === 1 && items.length === 1) {
-      h.ndeWeekdag = { nde: parseInt(metNde[0][1], 10), dag: DAGCODES.indexOf(metNde[0][2].toUpperCase()) };
+    const dagen = items.map((x) => DAGCODES.indexOf(x[2].toUpperCase()));
+    if ((freq === "maand" || (freq === "jaar" && delen.BYMONTH)) && metNde.length === 1 && items.length === 1) {
+      h.ndeWeekdag = { nde: parseInt(metNde[0][1], 10), dag: dagen[0] };
     } else if (freq === "week" || (freq === "dag" && !metNde.length)) {
-      h.dagen = items.map((x) => DAGCODES.indexOf(x[2].toUpperCase()));
+      h.dagen = dagen;
       if (freq === "dag") h.freq = "week";
+    } else if (!metNde.length && items.length) {
+      extra.weekdagen = dagen;
     } else {
-      h.bronregel = waarde;
+      onbekend = true;
     }
   }
-  if (Object.keys(delen).some((k) => ONBEKENDE_REGELDELEN.has(k))) {
+  // Delen die de agenda uitrekent maar die het venster niet kan instellen (#98).
+  const lijst = (naam: string, sleutel: keyof Regeldelen, max: number, mag: boolean, negatief = true) => {
+    if (delen[naam] === undefined) return;
+    const waarden = getallen(delen[naam], max, negatief);
+    if (waarden && mag) extra[sleutel] = waarden;
+    else onbekend = true;
+  };
+  lijst("BYMONTH", "maanden", 12, true, false);
+  lijst("BYMONTHDAY", "maanddagen", 31, periodiek);
+  lijst("BYSETPOS", "positie", 366, periodiek);
+  lijst("BYYEARDAY", "jaardagen", 366, freq === "jaar" && !extra.maanddagen && !extra.weekdagen && !h.ndeWeekdag);
+  // Wat de eerste keer al zegt, hoeft niet apart: "elke maand op de 3e" met BYMONTHDAY=3.
+  const dagdeel = extra.weekdagen || h.ndeWeekdag || extra.positie || extra.jaardagen;
+  if (!dagdeel && extra.maanddagen?.length === 1 && extra.maanddagen[0] === begin.datum.getDate() && (freq === "maand" || extra.maanden)) delete extra.maanddagen;
+  if (!dagdeel && !extra.maanddagen && freq === "jaar" && extra.maanden?.length === 1 && extra.maanden[0] === begin.datum.getMonth() + 1) delete extra.maanden;
+  if (onbekend) {
     // Bewaren en ongewijzigd terugschrijven; de weergave toont dan alleen de eerste keer.
-    if (!(freq === "maand" && Object.keys(delen).every((k) => ["FREQ", "INTERVAL", "COUNT", "UNTIL", "BYMONTHDAY", "WKST"].includes(k)) && delen.BYMONTHDAY === String(begin.datum.getDate())))
-      h.bronregel = waarde;
+    h.bronregel = waarde;
+  } else if (Object.keys(extra).length) {
+    h.delen = extra;
+    h.bronregel = waarde;
   }
   return h;
 }
@@ -514,17 +552,26 @@ export function vtimezone(zone: string, jaar: number): string[] {
 }
 
 function rrule(h: Herhaling) {
-  if (h.bronregel) return h.bronregel;
+  if (h.bronregel && !h.delen) return h.bronregel;
+  const d = h.delen ?? {};
   const delen = [`FREQ=${FREQ_TERUG[h.freq]}`];
   if (h.interval > 1) delen.push(`INTERVAL=${h.interval}`);
-  if (h.freq === "week" && h.dagen?.length) delen.push(`BYDAY=${h.dagen.map((d) => DAGCODES[d]).join(",")}`);
-  if (h.freq === "maand" && h.ndeWeekdag) delen.push(`BYDAY=${h.ndeWeekdag.nde}${DAGCODES[h.ndeWeekdag.dag]}`);
+  if (d.maanden) delen.push(`BYMONTH=${d.maanden.join(",")}`);
+  if (d.jaardagen) delen.push(`BYYEARDAY=${d.jaardagen.join(",")}`);
+  if (d.maanddagen) delen.push(`BYMONTHDAY=${d.maanddagen.join(",")}`);
+  if (h.freq === "week" && h.dagen?.length) delen.push(`BYDAY=${h.dagen.map((x) => DAGCODES[x]).join(",")}`);
+  if ((h.freq === "maand" || h.freq === "jaar") && h.ndeWeekdag) delen.push(`BYDAY=${h.ndeWeekdag.nde}${DAGCODES[h.ndeWeekdag.dag]}`);
+  if (d.weekdagen) delen.push(`BYDAY=${d.weekdagen.map((x) => DAGCODES[x]).join(",")}`);
+  if (d.positie) delen.push(`BYSETPOS=${d.positie.join(",")}`);
   if (h.aantal) delen.push(`COUNT=${h.aantal}`);
   else if (h.tot) delen.push(`UNTIL=${icsDatum(leesTijd(h.tot))}T235959`);
+  // Onbekende delen (WKST, X-…) gaan ongewijzigd terug.
+  delen.push(...(h.rest ?? []));
   return delen.join(";");
 }
 
 export interface SchrijfOpties {
+  /** Met PUBLISH (de export naar een bestand) gaan van een privé-afspraak alleen titel en tijd mee (#97). */
   methode?: "PUBLISH" | "REQUEST" | "REPLY" | "CANCEL";
   /** Tijdzone voor tijden; standaard die van dit systeem. */
   zone?: string | null;
@@ -532,7 +579,8 @@ export interface SchrijfOpties {
 }
 
 /** Schrijft afspraken als één VCALENDAR (CRLF, gevouwen regels). */
-export function schrijfIcs(afspraken: Afspraak[], opties: SchrijfOpties = {}): string {
+export function schrijfIcs(alle: Afspraak[], opties: SchrijfOpties = {}): string {
+  const afspraken = opties.methode === "PUBLISH" ? alle.map(zonderPriveDetails) : alle;
   const zone = opties.zone === undefined ? lokaleZone() : opties.zone;
   const nu = opties.nu ?? new Date();
   const regels = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//OpenAEC Foundation//Open Office Studio//NL", "CALSCALE:GREGORIAN"];

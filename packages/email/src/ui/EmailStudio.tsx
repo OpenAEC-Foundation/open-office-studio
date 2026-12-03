@@ -1040,6 +1040,7 @@ export default function EmailStudio(props: EmailStudioProps) {
                     bewaarBijlage={(b) => void bewaarBijlage(b)}
                     naarAgenda={(b) => void bijlageNaarAgenda(b)}
                     beantwoordUitnodiging={(b, status) => void beantwoordUitnodiging(b, status)}
+                    eigenAdressen={accounts?.map((a) => a.email)}
                     link={volgLink}
                     openBytes={props.openInKantoor}
                     bewaarBytes={(naam, bytes, type) => void bewaarBestand(naam, bytes, type).then(props.melding, (e) => props.melding(foutTekst(e, t("studio.errors.saveFile", { name: naam }))))}
