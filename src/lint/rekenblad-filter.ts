@@ -12,6 +12,7 @@ import { bewaarCelnotitieAnkers } from "../rekenblad/celnotitieAnkers";
 import { Pakket } from "../grafieken/pakket";
 import { bewaarTekenAnkers } from "../rekenblad/tekenAnkers";
 import { bewaarRasterKeuze } from "../rekenblad/rasterWeergave";
+import { bewaarSplitsing } from "../rekenblad/splitsingBestand";
 import {
   attr,
   attrTekst,
@@ -654,5 +655,9 @@ export function werkboekBytes(api: { save(): Uint8Array; handle: object & { shee
     // Liever opslaan zonder bijgewerkt filter dan niet opslaan.
   }
   // De weergavekeuze van het begrensde raster (#371) reist mee als documenteigenschap.
-  return bewaarRasterKeuze(api.handle, bewaarTekenAnkers(api.handle, bewaarCelnotitieAnkers(api.handle, gefilterd)));
+  // De gesplitste weergave (#60) gaat als splitsing van het actieve blad mee.
+  return bewaarSplitsing(
+    api.handle,
+    bewaarRasterKeuze(api.handle, bewaarTekenAnkers(api.handle, bewaarCelnotitieAnkers(api.handle, gefilterd))),
+  );
 }

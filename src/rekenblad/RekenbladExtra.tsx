@@ -75,7 +75,7 @@ import { DraaitabelVenster } from "./DraaitabelUi";
 import { DiscussieVenster } from "./DiscussieUi";
 import { ValidatieVenster } from "./ValidatieUi";
 import { BeveiligingVenster } from "./BeveiligingUi";
-import { DoortrekkenVenster, FormuleVenster, InvoegenVenster } from "./HulpVensters";
+import { CellenVenster, DoortrekkenVenster, FormuleVenster, InvoegenVenster } from "./HulpVensters";
 
 const TABS = '[data-testid="xlsx-sheet-tabs"]';
 
@@ -331,6 +331,8 @@ export function RekenbladExtra() {
             { naam: t("menu.insertColumnsLeft"), icoon: BetweenVerticalStart, uit, doe: () => uitvoeren((a) => kolommenInvoegen(a, false)) },
             { naam: t("insertCount.menuRows"), icoon: ListPlus, uit, doe: () => setVenster({ soort: "invoegenAantal", as: "rij" }) },
             { naam: t("insertCount.menuColumns"), icoon: ListPlus, uit, doe: () => setVenster({ soort: "invoegenAantal", as: "kolom" }) },
+            { naam: t("shiftCells.menuInsert"), icoon: ListPlus, uit, doe: () => setVenster({ soort: "cellen", verwijderen: false }) },
+            { naam: t("shiftCells.menuDelete"), icoon: Trash2, uit, doe: () => setVenster({ soort: "cellen", verwijderen: true }) },
             { naam: t("menu.deleteRows"), icoon: Trash2, uit, doe: () => uitvoeren(rijenVerwijderen) },
             { naam: t("menu.deleteColumns"), icoon: Trash2, uit, doe: () => uitvoeren(kolommenVerwijderen) },
           ],
@@ -492,6 +494,7 @@ export function RekenbladExtra() {
       {venster?.soort === "bladVerplaatsen" && <BladVerplaatsen api={api} sluiten={sluiten} beginPositie={venster.positie} beginKopie={venster.kopie} />}
       {venster?.soort === "bladHernoemen" && <BladHernoemen api={api} sluiten={sluiten} />}
       {venster?.soort === "invoegenAantal" && <InvoegenVenster api={api} as={venster.as} sluiten={sluiten} />}
+      {venster?.soort === "cellen" && <CellenVenster api={api} verwijderen={venster.verwijderen} sluiten={sluiten} />}
       {venster?.soort === "doortrekken" && <DoortrekkenVenster api={api} sluiten={sluiten} />}
       {venster?.soort === "formule" && <FormuleVenster api={api} sluiten={sluiten} />}
     </>

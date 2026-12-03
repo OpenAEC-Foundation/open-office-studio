@@ -1,21 +1,36 @@
 /**
- * Gesplitste weergave (#60): een tweede venster op hetzelfde blad, onder het
- * raster. Hier staan de stand per document en de rekenregels; het venster zelf
- * staat in SplitsVenster.tsx.
+ * Gesplitste weergave (#60): een tweede venster op hetzelfde blad, onder of
+ * rechts van het raster. Hier staan de stand per document en de rekenregels;
+ * het venster zelf staat in SplitsVenster.tsx en het bewaren in het bestand
+ * in splitsingBestand.ts.
  */
 import type { CellRange, GridMeta } from "@betteroffice/xlsx";
 
+/** Onder: het tweede venster onder het raster; rechts: ernaast. */
+export type SplitsRichting = "onder" | "rechts";
+
 export interface SplitsStand {
   aan: boolean;
+  richting: SplitsRichting;
   /** Hoogte van het onderste venster in schermpixels, met greep en kolomkoppen. */
   hoogte: number;
+  /** Breedte van het rechter venster in schermpixels, met greep en rijkoppen. */
+  breedte: number;
+  /**
+   * Uit het bestand: de grootte van het eerste venster (boven of links) in
+   * pixels. Het venster rekent dit bij de eerste meting om naar zijn eigen
+   * grootte en wist het dan.
+   */
+  eersteUitBestand?: number;
 }
 
 export const SPLITS_MIN = 90;
-const UIT: SplitsStand = { aan: false, hoogte: 240 };
+const UIT: SplitsStand = { aan: false, richting: "onder", hoogte: 240, breedte: 320 };
 
-// Onthouden per document zolang de app open is; niets hiervan gaat het bestand in.
+// Onthouden per document zolang de app open is; bij opslaan gaat de stand als
+// splitsing van het actieve blad het bestand in.
 const standen = new Map<string, SplitsStand>();
+const ruimtes = new Map<string, number>();
 const luisteraars = new Set<() => void>();
 
 export function splitsStand(sleutel: string): SplitsStand {
@@ -25,6 +40,26 @@ export function splitsStand(sleutel: string): SplitsStand {
 export function zetSplitsing(sleutel: string, deel: Partial<SplitsStand>) {
   standen.set(sleutel, { ...splitsStand(sleutel), ...deel });
   luisteraars.forEach((l) => l());
+}
+
+/** De grootte van het tweede venster langs de splitsas. */
+export const tweedeGrootte = (s: SplitsStand) => (s.richting === "rechts" ? s.breedte : s.hoogte);
+
+/** De gemeten ruimte van beide vensters samen langs de splitsas; het venster meldt die. */
+export function meetRuimte(sleutel: string, ruimte: number) {
+  ruimtes.set(sleutel, ruimte);
+}
+
+/**
+ * De grootte van het eerste venster (boven of links) in pixels, om in het
+ * bestand te bewaren; null als de splitsing uit staat.
+ */
+export function eersteGrootte(sleutel: string): number | null {
+  const s = splitsStand(sleutel);
+  if (!s.aan) return null;
+  if (s.eersteUitBestand !== undefined) return s.eersteUitBestand;
+  const ruimte = ruimtes.get(sleutel);
+  return Math.max(SPLITS_MIN, Math.round(ruimte !== undefined ? ruimte - tweedeGrootte(s) : tweedeGrootte(s)));
 }
 
 export function volgSplitsing(luisteraar: () => void): () => void {

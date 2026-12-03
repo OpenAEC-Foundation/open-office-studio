@@ -2,6 +2,7 @@ import type { XlsxEditorApi } from "@betteroffice/xlsx-react";
 import i18next from "../i18n/config";
 import { leesBladZichtbaarheid, verborgenBladMelding } from "../rekenblad/bladzichtbaarheid";
 import { groepsStappen } from "../rekenblad/bladgroep";
+import { schuifOpmaak, schuifVerwijzingen, type CelSchuif } from "../rekenblad/formuleVerwijzing";
 import { meldWijziging, zichtbaarElement } from "./editorApi";
 import { filtersNaOps } from "./rekenblad-filter";
 import type {
@@ -20,6 +21,8 @@ import {
   DATUMNOTATIE,
   datumTekst,
   kolomLetters,
+  MAX_KOLOMMEN,
+  MAX_RIJEN,
   nieuweBladnaam,
   ontleedAdres,
   ontleedVerwijzing,
@@ -236,10 +239,10 @@ export async function kolommenVerwijderen(api: XlsxEditorApi) {
 
 /**
  * Cellen invoegen of verwijderen met schuiven (#60). De engine kent dit niet;
- * de rest van de rij of kolom wordt tot het gebruikte bereik gelezen en in één
- * bewerking verschoven teruggeschreven. Alleen de celinvoer schuift: formules
- * gaan als tekst mee, opmaak blijft staan en verwijzingen naar het verschoven
- * gebied worden niet aangepast.
+ * de rest van de rij of kolom wordt tot het gebruikte bereik gelezen en
+ * verschoven teruggeschreven. De opmaak schuift mee (vooraf, eigen stap als
+ * ze verandert) en verwijzingen naar het verschoven gebied worden in de hele
+ * werkmap aangepast; verwijzingen naar verwijderde cellen worden #REF!.
  */
 export async function verschuifBereik(
   api: XlsxEditorApi,
@@ -252,11 +255,71 @@ export async function verschuifBereik(
   const plan = verschuifPlan(bereik, h.selectionData(blad, 0, 0, "usedRange").usedRange, richting);
   if (plan === "buiten") throw new Melding(melding("outOfRange"));
   if (!plan) return;
+  const info = h.sheetInfo();
+  const aantal = Math.abs(plan.stap);
+  const invoegen = plan.stap > 0;
+  const schuif: CelSchuif = {
+    blad: info.sheetNames[blad],
+    kolommen: plan.kolommen,
+    band: plan.kolommen ? { van: bereik.top, tot: bereik.bottom } : { van: bereik.left, tot: bereik.right },
+    start: plan.kolommen ? bereik.left : bereik.top,
+    aantal,
+    invoegen,
+  };
+  const pasAan = (tekst: string, eigen: number) => schuifVerwijzingen(tekst, info.sheetNames[eigen], schuif);
+
   const invoer = h.rangeCells(blad, bereikA1(plan.bron)).map((rij) => rij.map((c) => c.input));
-  await bewerk(api, [
-    { op: "setCellInputs", target: doel(sheetId, plan.doel), inputs: verschuifInvoer(invoer, plan) },
-  ]);
+  const verschoven = verschuifInvoer(invoer, plan).map((rij) => rij.map((t) => pasAan(t, blad)));
+  const stappen: XlsxEditStep[] = [
+    { op: "setCellInputs", target: doel(sheetId, plan.doel), inputs: verschoven },
+  ];
+  // Formules elders in de werkmap die naar het verschoven gebied wijzen.
+  info.sheetIds.forEach((id, i) => {
+    const gebruikt = h.selectionData(i, 0, 0, "usedRange").usedRange;
+    if (!gebruikt) return;
+    h.rangeCells(i, bereikA1(gebruikt)).forEach((rij, r) =>
+      rij.forEach((cel, c) => {
+        if (!cel.isFormula) return;
+        const plek = { row: gebruikt.top + r, col: gebruikt.left + c };
+        if (i === blad && binnen(plan.doel, plek)) return;
+        const nieuw = pasAan(cel.input, i);
+        if (nieuw !== cel.input)
+          stappen.push({ op: "setCellInputs", target: doel(id, { top: plek.row, bottom: plek.row, left: plek.col, right: plek.col }), inputs: [[nieuw]] });
+      }),
+    );
+  });
+
+  // De opmaak schuift mee; bij verwijderen schuift de opmaak achter de bron in.
+  const veld = invoegen
+    ? plan.doel
+    : plan.kolommen
+      ? { ...plan.bron, right: Math.min(MAX_KOLOMMEN - 1, plan.bron.right + aantal) }
+      : { ...plan.bron, bottom: Math.min(MAX_RIJEN - 1, plan.bron.bottom + aantal) };
+  const gevangen = h.captureFormat(blad, bereikA1(veld));
+  const raster = Array.from({ length: gevangen.rows }, (_, r) =>
+    gevangen.formats.slice(r * gevangen.columns, (r + 1) * gevangen.columns),
+  );
+  const hoog = plan.doel.bottom - plan.doel.top + 1;
+  const breed = plan.doel.right - plan.doel.left + 1;
+  const opvullen = <T>(l: T[], n: number) => [...l, ...Array<T>(Math.max(0, n - l.length)).fill(l[l.length - 1])];
+  const nieuweOpmaak = opvullen(
+    schuifOpmaak(raster, plan.kolommen, aantal, invoegen).map((rij) => opvullen(rij, breed)),
+    hoog,
+  );
+  const huidig = raster.slice(0, hoog).map((rij) => rij.slice(0, breed));
+  if (JSON.stringify(nieuweOpmaak) !== JSON.stringify(huidig))
+    await voerOpsUit(api, [
+      {
+        type: "applyRangeFormat",
+        sheet: blad,
+        range: { start: { row: plan.doel.top, col: plan.doel.left }, end: { row: plan.doel.bottom, col: plan.doel.right } },
+        format: { rows: hoog, columns: breed, formats: nieuweOpmaak.flat() },
+      },
+    ]);
+  await bewerk(api, stappen);
 }
+
+const binnen = (b: Bereik, c: Cel) => c.row >= b.top && c.row <= b.bottom && c.col >= b.left && c.col <= b.right;
 
 export async function cellenVerschuiven(api: XlsxEditorApi, richting: CelVerschuiving) {
   const { blad, sheetId, bereik } = leesSelectie(api);

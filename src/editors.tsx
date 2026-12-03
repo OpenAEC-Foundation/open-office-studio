@@ -56,6 +56,7 @@ import { tekstSelectiePlugin } from "./lettertypen/koppeling";
 import { installeerFontCitering } from "./lettertypen/canvasFont";
 import { useTekstSpelling } from "./spelling/tekst/useTekstSpelling";
 import { SplitsVenster } from "./rekenblad/SplitsVenster";
+import { laadSplitsing } from "./rekenblad/splitsingBestand";
 import { useRekenbladSpelling } from "./spelling/rekenblad/useRekenbladSpelling";
 import { usePresentatieSpelling } from "./spelling/presentatie/usePresentatieSpelling";
 import { TEKST_PLUGINS } from "./tekst/gedeeld/markering";
@@ -416,6 +417,8 @@ export default function OfficeEditor(props: EditorProps) {
       // Na validatie en beveiliging, zodat die ook de groepsbewerking toetsen.
       installeerBladgroep(api.handle);
       bereidRasterWeergave(api, herladenRecent.current.bytes, recent.current.naam);
+      // De gesplitste weergave uit het bestand (#60).
+      laadSplitsing(api.handle, recent.current.naam, herladenRecent.current.bytes);
       setRekenbladApi(api);
       const stopWijziging = registreerWijziging(api.handle, () =>
         recent.current.gewijzigd(),
