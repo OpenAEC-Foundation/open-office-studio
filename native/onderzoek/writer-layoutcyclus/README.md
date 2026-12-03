@@ -170,3 +170,13 @@ Wasm-instance aparte opaque invoer/reset/layouttokens bij. Dit zijn afgeleide
 observergeneraties; ontbrekende hooks, bron-/omgevingswijziging en echte
 Rust-/framegeneraties volgen daar niet automatisch uit.
 Zie [de actieve raw-aanroepen](../../../docs/tests/2026-12-03-writer-native-raw-generaties.json).
+
+
+`frameBasisReset(owner)` roteert alleen de afzonderlijke framebasis.
+`frameContext(owner, layoutLease)` bindt een opaque context aan eigenaar,
+reset, layout en framebasis; `frameActueel` weigert oude of vreemde contexten.
+Invoer en layout blijven bij uitsluitend een framebasisreset geldig. Nieuwe
+layout/raw reset en stop trekken de betrokken context in. Deze observerlease
+certificeert geen encoded payload of commit. Vijf extra contractgevallen,
+totaal 157; twee native controles en werkelijke managed layoutargumenten na
+`R(w)` zijn vastgelegd in [de framebasisproef](../writer-framebasis-input/README.md).
