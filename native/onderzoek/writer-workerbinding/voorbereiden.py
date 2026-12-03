@@ -1,0 +1,25 @@
+from pathlib import Path
+import json,shutil,hashlib
+r=Path.cwd();p=Path(__file__).resolve().parent;b=p.parent/'layout-toelating';dist=p/'dist';shutil.copytree(b/'dist',dist);m=json.loads((b/'bronbundel.json').read_text());patches=[]
+def edit(s,a,z,role):
+ assert s.count(a)==1,(role,a,s.count(a));patches.append({'role':role,'voor':a,'na':z});return s.replace(a,z)
+s=(dist/m['main']['pad']).read_text();pairs=[
+('Xe(this,"worker",t),Xe(this,"pending",new Map)','Xe(this,"worker",t),globalThis.__officeLeaseClient?.(this,t),Xe(this,"pending",new Map)'),
+('this.worker.onmessage=n=>{let r=n.data;','this.worker.onmessage=n=>{let r=n.data;globalThis.__officeLeaseReceive?.(this,r);'),
+('this.fail(this.commandSession?new na("message",n):new dn(n))}}isReady(){','this.fail(this.commandSession?new na("message",n):new dn(n))},globalThis.__officeLeaseInstallDispatch?.(this)}isReady(){'),
+('rebootstrap(){this.commandSession&&this.fenceCommands()','rebootstrap(){globalThis.__officeLeaseEnd?.(this,"rebootstrap");this.commandSession&&this.fenceCommands()'),
+('fail(t,n=!0){let r=this.terminalError===null;','fail(t,n=!0){globalThis.__officeLeaseEnd?.(this,"fail");let r=this.terminalError===null;'),
+('destroy(){if(this._openaecWachtendeUpdates=[],this.terminalError)return;','destroy(){globalThis.__officeLeaseEnd?.(this,"destroy");if(this._openaecWachtendeUpdates=[],this.terminalError)return;'),
+('fenceCommands(){this.commandReplacementPending=!0,','fenceCommands(){globalThis.__officeLeaseEnd?.(this,"fenceCommands");this.commandReplacementPending=!0,'),
+('async attachCanvases(t,n,r,a,o){let i=t.map(s=>s.canvas);','async attachCanvases(t,n,r,a,o){globalThis.__officeLeaseCanvas?.(this,t,n,r,a);let i=t.map(s=>s.canvas);'),
+('request(t,n=[],r){if(this.terminalError)','request(t,n=[],r){globalThis.__officeLeaseBegin?.(this,t);if(this.terminalError)'),
+('return Promise.resolve(this._openaecBootstrapKlaar).then(()=>this.request(o.bericht,o.overdrachten,r))','globalThis.__officeLeaseCarry?.(t,o.bericht);return Promise.resolve(this._openaecBootstrapKlaar).then(()=>this.request(o.bericht,o.overdrachten,r))'),
+('this.pending.set(a,{type:t.type,resolve:o,reject:i}),r?.(),this.worker.postMessage','this.pending.set(a,{type:t.type,resolve:o,reject:i}),globalThis.__officeLeasePost?.(this,a,t),r?.(),this.worker.postMessage')]
+for a,z in pairs:s=edit(s,a,z,'main')
+helper=(p.parent/'native-owner-lease/lease.js.txt').read_text();bridge=';(()=>{const bind=globalThis.__officeLeaseBind;globalThis.__officeLeaseBind=(slot,scope,read)=>{const result=bind(slot,scope,read);globalThis.__oosLaatsteOwner={slot,scope,read};globalThis.__oosOwnerChanged?.(slot.client,"bind");return result};const bronnen=new WeakMap;for(const name of ["End","Load","Source"]){const key="__officeLease"+name,fn=globalThis[key];globalThis[key]=function(...args){const changed=name!=="Source"||bronnen.get(args[0])!==args[1];if(name==="Source")bronnen.set(args[0],args[1]);const result=Reflect.apply(fn,this,args);if(changed)globalThis.__oosOwnerChanged?.(name==="End"?args[0]:null,name);return result}}})();\n';(p/'owner-helper.js').write_text(helper);(p/'owner-brug.js').write_text(bridge);(dist/m['main']['pad']).write_text(helper+bridge+s)
+s=(dist/m['editors']['pad']).read_text();s=edit(s,'let h=u.useRef(o);h.current=o;let m=u.useRef(new WeakMap)','let h=u.useRef(o);h.current=o;globalThis.__officeLeaseSource?.(h,o);let m=u.useRef(new WeakMap)','editors');callback='globalThis.__officeLeaseBind?.(G.current,h,()=>({slot:G.current,source:h.current,load:Z.current,unmounted:Fn.current})),'
+s=edit(s,'G.current={engine:D,client:Se.client,load:lt},xo(Se.client)','G.current={engine:D,client:Se.client,load:lt},'+callback+'xo(Se.client)','editors')
+s=edit(s,'G.current={engine:D,client:Se.client,load:lt},G.current.client.setRetainBuiltPages','G.current={engine:D,client:Se.client,load:lt},'+callback+'G.current.client.setRetainBuiltPages','editors')
+s=edit(s,'G.current={engine:D,client:Mt??new EO,load:lt},Bt&&','G.current={engine:D,client:Mt??new EO,load:lt},'+callback+'Bt&&','editors')
+s=edit(s,'Z.current+=1,fe.current={layout:re.current','Z.current+=1,globalThis.__officeLeaseLoad?.(h,Z.current),fe.current={layout:re.current','editors');(dist/m['editors']['pad']).write_text(s)
+(p/'wijzigingen.json').write_text(json.dumps(patches,indent=2)+'\n');sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest();manifest={str(f.relative_to(dist)):{'bytes':f.stat().st_size,'sha256':sha(f)}for f in dist.rglob('*')if f.is_file()};changes=[n for n in manifest if manifest[n]!=m['manifest'][n]];assert set(changes)=={m['main']['pad'],m['editors']['pad']};out={role:{'pad':m[role]['pad'],**manifest[m[role]['pad']]}for role in ['main','editors','kern','worker']};out.update(bestanden=529,manifest=manifest,gewijzigd=changes,basis='Actieve269db/oorspronkelijke worker, bestaande19diagnosepunten plus bestaande ownerlease op actuele U-client/renderer; alleen private waarneming.');(p/'bronbundel.json').write_text(json.dumps(out,indent=2)+'\n');print({'hooks':len(patches),'main':out['main'],'editors':out['editors']})
