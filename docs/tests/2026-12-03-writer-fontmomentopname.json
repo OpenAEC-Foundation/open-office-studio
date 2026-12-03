@@ -1,0 +1,1014 @@
+{
+  "datum": "2026-12-03",
+  "onderzoek_afgerond": true,
+  "productpromotie": false,
+  "reden": "Tussenfeedback niet aangetoond in beide native kandidaatproeven. Componentwinst is geen bruikbare native invoeracceptatie.",
+  "basis_commit": "f45451eea0d5104b016ca16c5a7738e2109eed97",
+  "actieve_kern": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81",
+  "vorige_private_kern_ongemoeid": {
+    "sha256": "e53dc0165c0dcf81534d18c6cc870bdfcedeac9f27e652f0d89e6bf9fd73ad01",
+    "bytes": 24666017,
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "basis_actieve_wasm_sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81"
+  },
+  "private_kern": {
+    "sha256": "f18c9073c6a2ef439d85caeecbcc69f9b0596c90e001efe23309ae41dec0f067",
+    "bytes": 24657259,
+    "basis_e53dc": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/font-mapping/kern/docx_edit_bg.wasm",
+    "actieve_kern": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81"
+  },
+  "private_native": {
+    "code": 0,
+    "duur_s": 198.0367965598125,
+    "minimum_vrije_bytes": 7596474368,
+    "reden": null,
+    "opdracht": [
+      "cargo",
+      "build",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "--release",
+      "--locked",
+      "--offline",
+      "--features",
+      "tauri/custom-protocol"
+    ],
+    "programma": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/font-doorlopende-momentopname/native/open-office-studio-fontmomentopname",
+    "sha256": "59e8e79b06c5a67ffb0934ebdec797a61424dbc9526d9bbc65d7c8e53e117a69"
+  },
+  "bron": {
+    "geslaagd": true,
+    "basis": "private correctiekern e53dc uit font-mapping, geen actieve productpatch",
+    "bronbestanden": 4421,
+    "alleen_verwachte_drie_bestanden_gewijzigd": true,
+    "wijzigingen": [
+      {
+        "bestand": "crates/docx-edit/src/bridge/local.rs",
+        "voor": "3793c6c501fb1755c887f621cf96cf5929e05a2574aec55cc6c5beaeab69fcb0",
+        "na": "8f6321e899ec32a9a2d7986ad7613ef7f43ed15d41e140de7b7694055ee19b46"
+      },
+      {
+        "bestand": "crates/docx-edit/src/engine/font_reuse_tests.rs",
+        "voor": "259a7e5c4b75728190ae9bb5649c849b60d520bc48621db46d96fcc61bbf6d68",
+        "na": "0e44ee1a9984d1c5cbf97b162bce77638c8730649ac49b0d10a78793aaf7ebd2"
+      },
+      {
+        "bestand": "crates/docx-edit/src/engine/font_reuse.rs",
+        "voor": "1d976ebf30189ad30fde49be114b334a6efa997282c3fb7f0f6008f141d2ddeb",
+        "na": "86698714f86788f3fb7e57954cf07acb31476ad492d28ed84627fbd6652632e3"
+      }
+    ],
+    "Cargo_lock_exact": true,
+    "snapshot_grenzen": {
+      "top_level_blokken": 2048,
+      "seeds": 2048,
+      "spans": 131072,
+      "revealable_blokken": 2048,
+      "diffs_per_chunk": 16384,
+      "seed_tekstbytes_initieel": 4194304,
+      "max_stappen": 128,
+      "max_extra_tekstbytes": 1048576
+    },
+    "grens": "Tellers/tekstgrenzen zijn geen algemene RSS- of levenduuracceptatie. De kern bouwt voort op een eerder private, niet gepromoveerde fontcorrectie."
+  },
+  "volledige_patch": {
+    "geslaagd": true,
+    "actieve_kern": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81",
+    "basis_bron": "Basistoestand-productie recept-standaard, eerder4418bestanden exact aan actieve bouwketen vergeleken.",
+    "basis_bestanden": 4418,
+    "kandidaat_bestanden": 4421,
+    "veranderd": [
+      "crates/docx-edit/src/bridge/local.rs",
+      "crates/docx-edit/src/engine.rs",
+      "crates/docx-edit/src/lib.rs",
+      "crates/docx-edit/src/wasm.rs",
+      "crates/docx-layout/src/measure_blocks.rs"
+    ],
+    "toegevoegd": [
+      "crates/docx-edit/src/engine/font_reuse.rs",
+      "crates/docx-edit/src/engine/font_reuse_tests.rs",
+      "crates/docx-edit/src/mutation_proof.rs"
+    ],
+    "Cargo_lock_exact": true,
+    "patch_sha256": "7aa1b582a3ea495d96f5453df7e93d95675e3ef5ae5595fe430cb776c03d71db",
+    "grens": "Dit is de gehele private kandidaat inclusief eerdere niet-gepromoveerde paragraafbijdrage-/fontcorrectie en diagnostiek; niet slechts de drie nieuwe bestanden en geen productpromotie."
+  },
+  "ABI": {
+    "imports": 30,
+    "exports": 298,
+    "namen_en_soorten_exact": true,
+    "geen_volledige_signatuur_of_functiedekking": true
+  },
+  "Rust": {
+    "gerichte_tests_groen": 8,
+    "laatste_engine_run": {
+      "code": 0,
+      "duur_s": 94.35815156414174,
+      "opdracht": [
+        "cargo",
+        "test",
+        "-p",
+        "betteroffice-docx-edit",
+        "--lib",
+        "--features",
+        "wasm,tiff,metafile,heap-stats",
+        "font_reuse_tests",
+        "--locked",
+        "--offline",
+        "--",
+        "--nocapture"
+      ]
+    },
+    "eigendomstest_log": "breedtecellen.log",
+    "fouten_behouden": [
+      "eerste compile: Diff niet Clone en private testvelden; expliciete veldkopie en testaccessors toegepast",
+      "eigendomstestfixture las lege root chunks; fixture leest nu chunks via seeds",
+      "eerste native pollrij werd vóór pending/partials gekopieerd; 81 tekststaarten wel bewaard, herhaling bewaart rijreferentie"
+    ]
+  },
+  "componenten": {
+    "geslaagd": true,
+    "corpus": [
+      {
+        "mode": "warm",
+        "gevallen": 30,
+        "updates": 43,
+        "font_blokken_layout_frames_bron_exact": true,
+        "bron_en_vector_na_font_en_layout_in_script_gecontroleerd": true
+      },
+      {
+        "mode": "koud",
+        "gevallen": 30,
+        "updates": 43,
+        "font_blokken_layout_frames_bron_exact": true,
+        "bron_en_vector_na_font_en_layout_in_script_gecontroleerd": true
+      },
+      {
+        "mode": "zonder-lokaal",
+        "gevallen": 30,
+        "updates": 43,
+        "font_blokken_layout_frames_bron_exact": true,
+        "bron_en_vector_na_font_en_layout_in_script_gecontroleerd": true
+      }
+    ],
+    "levensduur": [
+      {
+        "kind": "eenmalig",
+        "uitvoer_exact": true,
+        "cachehits": 1,
+        "certificaat_voor_grens": {
+          "accepted": true,
+          "after_epoch": 3,
+          "before_epoch": 2,
+          "font_certified": true,
+          "font_reuse_hits": 0,
+          "observed": {
+            "attribute_keys": [
+              "fontFamily",
+              "fontSize",
+              "textColor"
+            ],
+            "commits": 1,
+            "insertions": 1,
+            "reasons": [],
+            "roots": [
+              "stories"
+            ],
+            "start": 66687,
+            "text": " proef",
+            "text_events": 1
+          },
+          "offset": 69,
+          "paragraph": "60638A83"
+        }
+      },
+      {
+        "kind": "opnieuw-laden",
+        "uitvoer_exact": true,
+        "cachehits": 0,
+        "certificaat_voor_grens": {
+          "accepted": true,
+          "after_epoch": 3,
+          "before_epoch": 2,
+          "font_certified": true,
+          "font_reuse_hits": 0,
+          "observed": {
+            "attribute_keys": [
+              "fontFamily",
+              "fontSize",
+              "textColor"
+            ],
+            "commits": 1,
+            "insertions": 1,
+            "reasons": [],
+            "roots": [
+              "stories"
+            ],
+            "start": 66687,
+            "text": " proef",
+            "text_events": 1
+          },
+          "offset": 69,
+          "paragraph": "60638A83"
+        }
+      },
+      {
+        "kind": "opnieuw-openen",
+        "uitvoer_exact": true,
+        "cachehits": 0,
+        "certificaat_voor_grens": {
+          "accepted": true,
+          "after_epoch": 3,
+          "before_epoch": 2,
+          "font_certified": true,
+          "font_reuse_hits": 0,
+          "observed": {
+            "attribute_keys": [
+              "fontFamily",
+              "fontSize",
+              "textColor"
+            ],
+            "commits": 1,
+            "insertions": 1,
+            "reasons": [],
+            "roots": [
+              "stories"
+            ],
+            "start": 66687,
+            "text": " proef",
+            "text_events": 1
+          },
+          "offset": 69,
+          "paragraph": "60638A83"
+        }
+      },
+      {
+        "kind": "lokaal-uit",
+        "uitvoer_exact": true,
+        "cachehits": 0,
+        "certificaat_voor_grens": {
+          "accepted": true,
+          "after_epoch": 3,
+          "before_epoch": 2,
+          "font_certified": true,
+          "font_reuse_hits": 0,
+          "observed": {
+            "attribute_keys": [
+              "fontFamily",
+              "fontSize",
+              "textColor"
+            ],
+            "commits": 1,
+            "insertions": 1,
+            "reasons": [],
+            "roots": [
+              "stories"
+            ],
+            "start": 66687,
+            "text": " proef",
+            "text_events": 1
+          },
+          "offset": 69,
+          "paragraph": "60638A83"
+        }
+      },
+      {
+        "kind": "andere-omgeving",
+        "uitvoer_exact": true,
+        "cachehits": 0,
+        "certificaat_voor_grens": {
+          "accepted": true,
+          "after_epoch": 3,
+          "before_epoch": 2,
+          "font_certified": true,
+          "font_reuse_hits": 0,
+          "observed": {
+            "attribute_keys": [
+              "fontFamily",
+              "fontSize",
+              "textColor"
+            ],
+            "commits": 1,
+            "insertions": 1,
+            "reasons": [],
+            "roots": [
+              "stories"
+            ],
+            "start": 66687,
+            "text": " proef",
+            "text_events": 1
+          },
+          "offset": 69,
+          "paragraph": "60638A83"
+        }
+      },
+      {
+        "kind": "foute-update",
+        "uitvoer_exact": true,
+        "cachehits": 0,
+        "certificaat_voor_grens": {
+          "accepted": true,
+          "after_epoch": 3,
+          "before_epoch": 2,
+          "font_certified": true,
+          "font_reuse_hits": 0,
+          "observed": {
+            "attribute_keys": [
+              "fontFamily",
+              "fontSize",
+              "textColor"
+            ],
+            "commits": 1,
+            "insertions": 1,
+            "reasons": [],
+            "roots": [
+              "stories"
+            ],
+            "start": 66687,
+            "text": " proef",
+            "text_events": 1
+          },
+          "offset": 69,
+          "paragraph": "60638A83"
+        }
+      },
+      {
+        "kind": "layout-voor-font",
+        "uitvoer_exact": true,
+        "cachehits": 0,
+        "certificaat_voor_grens": {
+          "accepted": true,
+          "after_epoch": 3,
+          "before_epoch": 2,
+          "font_certified": true,
+          "font_reuse_hits": 0,
+          "observed": {
+            "attribute_keys": [
+              "fontFamily",
+              "fontSize",
+              "textColor"
+            ],
+            "commits": 1,
+            "insertions": 1,
+            "reasons": [],
+            "roots": [
+              "stories"
+            ],
+            "start": 66687,
+            "text": " proef",
+            "text_events": 1
+          },
+          "offset": 69,
+          "paragraph": "60638A83"
+        }
+      },
+      {
+        "kind": "mediabronnen",
+        "uitvoer_exact": true,
+        "cachehits": 0,
+        "certificaat_voor_grens": {
+          "accepted": true,
+          "after_epoch": 3,
+          "before_epoch": 2,
+          "font_certified": true,
+          "font_reuse_hits": 0,
+          "observed": {
+            "attribute_keys": [
+              "fontFamily",
+              "fontSize",
+              "textColor"
+            ],
+            "commits": 1,
+            "insertions": 1,
+            "reasons": [],
+            "roots": [
+              "stories"
+            ],
+            "start": 66687,
+            "text": " proef",
+            "text_events": 1
+          },
+          "offset": 69,
+          "paragraph": "60638A83"
+        }
+      },
+      {
+        "kind": "scheidingsnoten",
+        "uitvoer_exact": true,
+        "cachehits": 0,
+        "certificaat_voor_grens": {
+          "accepted": true,
+          "after_epoch": 2,
+          "before_epoch": 1,
+          "font_certified": true,
+          "font_reuse_hits": 0,
+          "observed": {
+            "attribute_keys": [
+              "fontFamily",
+              "fontSize",
+              "textColor"
+            ],
+            "commits": 1,
+            "insertions": 1,
+            "reasons": [],
+            "roots": [
+              "stories"
+            ],
+            "start": 66687,
+            "text": " proef",
+            "text_events": 1
+          },
+          "offset": 69,
+          "paragraph": "60638A83"
+        }
+      },
+      {
+        "kind": "directe-layout",
+        "uitvoer_exact": true,
+        "cachehits": 1,
+        "certificaat_voor_grens": {
+          "accepted": true,
+          "after_epoch": 3,
+          "before_epoch": 2,
+          "font_certified": true,
+          "font_reuse_hits": 0,
+          "observed": {
+            "attribute_keys": [
+              "fontFamily",
+              "fontSize",
+              "textColor"
+            ],
+            "commits": 1,
+            "insertions": 1,
+            "reasons": [],
+            "roots": [
+              "stories"
+            ],
+            "start": 66687,
+            "text": " proef",
+            "text_events": 1
+          },
+          "offset": 69,
+          "paragraph": "60638A83"
+        }
+      }
+    ],
+    "ABBA": [
+      {
+        "ronde": "reeks-a-een",
+        "apply_ms": 64.64248999999995,
+        "font_ms": 754.2963030000005,
+        "blokken_ms": 17.558454999999867,
+        "layout_ms": 33.7227969999999,
+        "frame_ms": 45.00619700000016,
+        "gemeten_callketen_ms": 915.2262420000004,
+        "script_wall_inclusief_controles_ms": 1498.248725,
+        "cachehits": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "eind_font_blokken_layout_frame_bron_vector_exact": true
+      },
+      {
+        "ronde": "reeks-b-een",
+        "apply_ms": 74.98793200000068,
+        "font_ms": 185.37666400000057,
+        "blokken_ms": 107.71108999999979,
+        "layout_ms": 52.92084699999987,
+        "frame_ms": 60.744686,
+        "gemeten_callketen_ms": 481.7412190000009,
+        "script_wall_inclusief_controles_ms": 1030.1162849999998,
+        "cachehits": [
+          1,
+          2,
+          3,
+          3,
+          3,
+          4,
+          5,
+          6
+        ],
+        "eind_font_blokken_layout_frame_bron_vector_exact": true
+      },
+      {
+        "ronde": "reeks-b-twee",
+        "apply_ms": 86.02534700000069,
+        "font_ms": 315.8756560000006,
+        "blokken_ms": 96.172908,
+        "layout_ms": 34.126370999999835,
+        "frame_ms": 53.23660000000018,
+        "gemeten_callketen_ms": 585.4368820000013,
+        "script_wall_inclusief_controles_ms": 1216.9892220000002,
+        "cachehits": [
+          1,
+          2,
+          3,
+          3,
+          3,
+          4,
+          5,
+          6
+        ],
+        "eind_font_blokken_layout_frame_bron_vector_exact": true
+      },
+      {
+        "ronde": "reeks-a-twee",
+        "apply_ms": 63.722699999998895,
+        "font_ms": 781.0126869999995,
+        "blokken_ms": 20.877914000000146,
+        "layout_ms": 36.19140900000002,
+        "frame_ms": 53.18563899999981,
+        "gemeten_callketen_ms": 954.9903489999983,
+        "script_wall_inclusief_controles_ms": 1542.261188,
+        "cachehits": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "eind_font_blokken_layout_frame_bron_vector_exact": true
+      }
+    ],
+    "grenzen": [
+      "Componenten in verse Nodeprocessen, geen native GUI-/pixel-/IME-/paint-/FPS- of algemene snelheidsacceptatie.",
+      "Gemeten callketen omvat apply-update inclusief het laden/controleren van de updatebytes, fontquery, afsluitende bloklezing/layout/frame. Scriptwall bevat ook bron-/vector-/hashcontroles. Geen exclusieve CPUtijd.",
+      "Geen eigen compilers of bron-/behoudshashruns tijdens de ABBA; geen garantie op afwezigheid van externe hostbelasting. Twee ronden per variant, acht gemengde invoegingen.",
+      "Zes hergebruikgevallen, twee vereiste terugvallen bij nieuw Arabisch/CJK; geen fontdekking of corpusgeval overgeslagen."
+    ]
+  },
+  "native": {
+    "geslaagd": true,
+    "ronden": [
+      {
+        "variant": "pilot",
+        "geslaagd": true,
+        "kern_runtime": {
+          "bytes": 24657259,
+          "sha256": "f18c9073c6a2ef439d85caeecbcc69f9b0596c90e001efe23309ae41dec0f067"
+        },
+        "worker_runtime": {
+          "bytes": 685118,
+          "sha256": "90062c6e24c3f44844b5c0b5078018c59afdd34b6c241d75ced272b496ed1dbe"
+        },
+        "1110_tekens_128_tabellen_XML_exact_styles_settings_bytegelijk": true,
+        "bronexacte_UndoRedo_selectie8": true,
+        "documentvak_RGB_exact": true,
+        "grepen": 27,
+        "hele_beeldverschil_bbox": null,
+        "invoer": {
+          "tekens": 1110,
+          "story_ms": 2,
+          "keyup_aantal": 1136,
+          "eerste_keyup_tot_frame_ms": 10889,
+          "laatste_keyup_tot_bron_ms": 166.99999999999636,
+          "laatste_keyup_tot_frame_ms": 1488.9999999999964,
+          "begin_tot_bron_ms": 9865,
+          "begin_tot_frame_ms": 11187,
+          "paginas": 65,
+          "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+          "wall_begin_tot_frame_ms": 11253,
+          "wall_verzonden_tot_frame_ms": 9104
+        },
+        "polls": 81,
+        "alle_current_tekststaarten_bewaard": true,
+        "unieke_tekststaarten": 2,
+        "losse_marker_zonder_eindmarker": 0,
+        "gedeeltelijke_tekst_voor_laatste_toets": 0,
+        "pending_polls": null,
+        "pending_eerste_pilot_niet_gepersisteerd": true,
+        "font_antwoorden_met_diagnose": 80,
+        "laatste_cachehits": 62,
+        "verzoektypen": {
+          "applyUpdate": 80,
+          "fontRequirements": 80,
+          "sync": 18,
+          "buildPages": 1
+        },
+        "syncs": [
+          {
+            "request_t": 20426.000000000004,
+            "reply_t": 20815,
+            "host_version_request": "8026403bd9a2083f-4",
+            "host_version_reply": "8026403bd9a2083f-7",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 21062,
+            "reply_t": 21489,
+            "host_version_request": "8026403bd9a2083f-9",
+            "host_version_reply": "8026403bd9a2083f-12",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 21816,
+            "reply_t": 22155,
+            "host_version_request": "8026403bd9a2083f-15",
+            "host_version_reply": "8026403bd9a2083f-17",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 22353,
+            "reply_t": 22689,
+            "host_version_request": "8026403bd9a2083f-19",
+            "host_version_reply": "8026403bd9a2083f-22",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 22893,
+            "reply_t": 23208.000000000004,
+            "host_version_request": "8026403bd9a2083f-24",
+            "host_version_reply": "8026403bd9a2083f-27",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 23470,
+            "reply_t": 23838,
+            "host_version_request": "8026403bd9a2083f-29",
+            "host_version_reply": "8026403bd9a2083f-32",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 23972,
+            "reply_t": 24329,
+            "host_version_request": "8026403bd9a2083f-33",
+            "host_version_reply": "8026403bd9a2083f-36",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 24541,
+            "reply_t": 24831,
+            "host_version_request": "8026403bd9a2083f-38",
+            "host_version_reply": "8026403bd9a2083f-41",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 25049,
+            "reply_t": 25447,
+            "host_version_request": "8026403bd9a2083f-43",
+            "host_version_reply": "8026403bd9a2083f-47",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 25581,
+            "reply_t": 25904,
+            "host_version_request": "8026403bd9a2083f-48",
+            "host_version_reply": "8026403bd9a2083f-51",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 26087,
+            "reply_t": 26416,
+            "host_version_request": "8026403bd9a2083f-52",
+            "host_version_reply": "8026403bd9a2083f-55",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 26652,
+            "reply_t": 27000,
+            "host_version_request": "8026403bd9a2083f-57",
+            "host_version_reply": "8026403bd9a2083f-60",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 27211.000000000004,
+            "reply_t": 27561,
+            "host_version_request": "8026403bd9a2083f-62",
+            "host_version_reply": "8026403bd9a2083f-65",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 27766,
+            "reply_t": 28110,
+            "host_version_request": "8026403bd9a2083f-67",
+            "host_version_reply": "8026403bd9a2083f-70",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 28316,
+            "reply_t": 28635,
+            "host_version_request": "8026403bd9a2083f-71",
+            "host_version_reply": "8026403bd9a2083f-74",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 28835,
+            "reply_t": 29142,
+            "host_version_request": "8026403bd9a2083f-76",
+            "host_version_reply": "8026403bd9a2083f-79",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 29339.000000000004,
+            "reply_t": 29616,
+            "host_version_request": "8026403bd9a2083f-81",
+            "host_version_reply": "8026403bd9a2083f-82",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 29729,
+            "reply_t": 30082,
+            "host_version_request": "8026403bd9a2083f-82",
+            "host_version_reply": "8026403bd9a2083f-82",
+            "host_version_veranderd_tijdens_request": false
+          }
+        ],
+        "tussenbeelden": [],
+        "observator_descriptors_luisteraars_hersteld": true
+      },
+      {
+        "variant": "kandidaat",
+        "geslaagd": true,
+        "kern_runtime": {
+          "bytes": 24657259,
+          "sha256": "f18c9073c6a2ef439d85caeecbcc69f9b0596c90e001efe23309ae41dec0f067"
+        },
+        "worker_runtime": {
+          "bytes": 685118,
+          "sha256": "90062c6e24c3f44844b5c0b5078018c59afdd34b6c241d75ced272b496ed1dbe"
+        },
+        "1110_tekens_128_tabellen_XML_exact_styles_settings_bytegelijk": true,
+        "bronexacte_UndoRedo_selectie8": true,
+        "documentvak_RGB_exact": true,
+        "grepen": 27,
+        "hele_beeldverschil_bbox": null,
+        "invoer": {
+          "tekens": 1110,
+          "story_ms": 2,
+          "keyup_aantal": 1136,
+          "eerste_keyup_tot_frame_ms": 10720,
+          "laatste_keyup_tot_bron_ms": 100.99999999999636,
+          "laatste_keyup_tot_frame_ms": 1347.9999999999964,
+          "begin_tot_bron_ms": 9712,
+          "begin_tot_frame_ms": 10959,
+          "paginas": 65,
+          "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+          "wall_begin_tot_frame_ms": 11149,
+          "wall_verzonden_tot_frame_ms": 8947
+        },
+        "polls": 82,
+        "alle_current_tekststaarten_bewaard": true,
+        "unieke_tekststaarten": 2,
+        "losse_marker_zonder_eindmarker": 0,
+        "gedeeltelijke_tekst_voor_laatste_toets": 0,
+        "pending_polls": 73,
+        "pending_eerste_pilot_niet_gepersisteerd": false,
+        "font_antwoorden_met_diagnose": 80,
+        "laatste_cachehits": 62,
+        "verzoektypen": {
+          "applyUpdate": 80,
+          "fontRequirements": 80,
+          "sync": 18,
+          "buildPages": 1
+        },
+        "syncs": [
+          {
+            "request_t": 19528,
+            "reply_t": 19945,
+            "host_version_request": "9b7b21b7ea9ea3a9-4",
+            "host_version_reply": "9b7b21b7ea9ea3a9-7",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 20179.000000000004,
+            "reply_t": 20609,
+            "host_version_request": "9b7b21b7ea9ea3a9-9",
+            "host_version_reply": "9b7b21b7ea9ea3a9-12",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 20802,
+            "reply_t": 21218,
+            "host_version_request": "9b7b21b7ea9ea3a9-13",
+            "host_version_reply": "9b7b21b7ea9ea3a9-17",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 21464.000000000004,
+            "reply_t": 21807.000000000004,
+            "host_version_request": "9b7b21b7ea9ea3a9-19",
+            "host_version_reply": "9b7b21b7ea9ea3a9-22",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 22022.000000000004,
+            "reply_t": 22364,
+            "host_version_request": "9b7b21b7ea9ea3a9-24",
+            "host_version_reply": "9b7b21b7ea9ea3a9-27",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 22523,
+            "reply_t": 22824,
+            "host_version_request": "9b7b21b7ea9ea3a9-28",
+            "host_version_reply": "9b7b21b7ea9ea3a9-31",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 23071,
+            "reply_t": 23381,
+            "host_version_request": "9b7b21b7ea9ea3a9-33",
+            "host_version_reply": "9b7b21b7ea9ea3a9-36",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 23578,
+            "reply_t": 23883,
+            "host_version_request": "9b7b21b7ea9ea3a9-38",
+            "host_version_reply": "9b7b21b7ea9ea3a9-41",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 24034,
+            "reply_t": 24337,
+            "host_version_request": "9b7b21b7ea9ea3a9-42",
+            "host_version_reply": "9b7b21b7ea9ea3a9-45",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 24538,
+            "reply_t": 24864,
+            "host_version_request": "9b7b21b7ea9ea3a9-47",
+            "host_version_reply": "9b7b21b7ea9ea3a9-50",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 25114,
+            "reply_t": 25475,
+            "host_version_request": "9b7b21b7ea9ea3a9-52",
+            "host_version_reply": "9b7b21b7ea9ea3a9-55",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 25702,
+            "reply_t": 26012,
+            "host_version_request": "9b7b21b7ea9ea3a9-57",
+            "host_version_reply": "9b7b21b7ea9ea3a9-60",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 26196,
+            "reply_t": 26503,
+            "host_version_request": "9b7b21b7ea9ea3a9-61",
+            "host_version_reply": "9b7b21b7ea9ea3a9-64",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 26687,
+            "reply_t": 27039,
+            "host_version_request": "9b7b21b7ea9ea3a9-66",
+            "host_version_reply": "9b7b21b7ea9ea3a9-69",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 27265,
+            "reply_t": 27623,
+            "host_version_request": "9b7b21b7ea9ea3a9-71",
+            "host_version_reply": "9b7b21b7ea9ea3a9-74",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 27815,
+            "reply_t": 28133,
+            "host_version_request": "9b7b21b7ea9ea3a9-76",
+            "host_version_reply": "9b7b21b7ea9ea3a9-79",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 28321,
+            "reply_t": 28606,
+            "host_version_request": "9b7b21b7ea9ea3a9-81",
+            "host_version_reply": "9b7b21b7ea9ea3a9-82",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 28718,
+            "reply_t": 29026,
+            "host_version_request": "9b7b21b7ea9ea3a9-82",
+            "host_version_reply": "9b7b21b7ea9ea3a9-82",
+            "host_version_veranderd_tijdens_request": false
+          }
+        ],
+        "tussenbeelden": [],
+        "observator_descriptors_luisteraars_hersteld": true
+      },
+      {
+        "variant": "controle",
+        "geslaagd": true,
+        "kern_runtime": {
+          "bytes": 24411622,
+          "sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81"
+        },
+        "worker_runtime": {
+          "bytes": 683969,
+          "sha256": "cdbc4e8e33c45204c6a081ff6121dde4c6b6ec7a03fde8b70877fee26a9fee36"
+        },
+        "1110_tekens_128_tabellen_XML_exact_styles_settings_bytegelijk": true,
+        "bronexacte_UndoRedo_selectie8": true,
+        "documentvak_RGB_exact": true,
+        "grepen": 27,
+        "hele_beeldverschil_bbox": null,
+        "invoer": {
+          "tekens": 1110,
+          "story_ms": 2,
+          "keyup_aantal": 1136,
+          "eerste_keyup_tot_frame_ms": 10970,
+          "laatste_keyup_tot_bron_ms": 151,
+          "laatste_keyup_tot_frame_ms": 2539,
+          "begin_tot_bron_ms": 8887,
+          "begin_tot_frame_ms": 11275,
+          "paginas": 65,
+          "staart": "s. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties. gewone woorden en spaties.  EINDEPROEF.",
+          "wall_begin_tot_frame_ms": 11450,
+          "wall_verzonden_tot_frame_ms": 8822
+        },
+        "polls": 80,
+        "alle_current_tekststaarten_bewaard": true,
+        "unieke_tekststaarten": 2,
+        "losse_marker_zonder_eindmarker": 0,
+        "gedeeltelijke_tekst_voor_laatste_toets": 0,
+        "pending_polls": 64,
+        "pending_eerste_pilot_niet_gepersisteerd": false,
+        "font_antwoorden_met_diagnose": 0,
+        "laatste_cachehits": null,
+        "verzoektypen": {
+          "applyUpdate": 72,
+          "fontRequirements": 72,
+          "sync": 2,
+          "buildPages": 1
+        },
+        "syncs": [
+          {
+            "request_t": 19702,
+            "reply_t": 20178,
+            "host_version_request": "d280b4df1a66bf2a-3",
+            "host_version_reply": "d280b4df1a66bf2a-5",
+            "host_version_veranderd_tijdens_request": true
+          },
+          {
+            "request_t": 29269.000000000004,
+            "reply_t": 29487.000000000004,
+            "host_version_request": "d280b4df1a66bf2a-74",
+            "host_version_reply": "d280b4df1a66bf2a-74",
+            "host_version_veranderd_tijdens_request": false
+          }
+        ],
+        "tussenbeelden": [],
+        "observator_descriptors_luisteraars_hersteld": true
+      }
+    ],
+    "promotie": false,
+    "reden": "Tussenfeedback niet aangetoond; componentwinst bewijst geen bruikbare native invoerwinst. Geen native ABBA of verdere acceptatie gestart.",
+    "grenzen": [
+      "100ms gevraagde observatie kan door geblokkeerde browserturns later zijn; geen fysieke paint-/FPS- of uitsluiting van ongeobserveerde korte tussenframes.",
+      "Eerste pilot kopieerde pollrij vóór pending/partials werden toegevoegd. Alle81tekststaarten wel bewaard; pending ontbreekt en wordt niet als false geteld. Herhaling bewaart de eigen rijreferentie.",
+      "Hostversieverschil tussen syncverzoek en antwoord begrenst verandering, maar bewijst zonder worker-statevectorvergelijking niet zelfstandig welke SDK-guard een frame weigert.",
+      "Kandidaat heeft een getoetste workerdiagnostiekasset; controle gebruikt oorspronkelijke worker. Beide waarnemers beïnvloeden timing, geen causale snelheid-/regressieclaim uit deze drie native processen.",
+      "Geen volledige-interface-/65pagina-, glyph-/IME-/langelevensduur-/platform- of oorspronkelijke-pakketbyteacceptatie."
+    ]
+  },
+  "visueel": {
+    "handmatig_bekeken": "native-herhaling/kandidaat/selectie-gereed.png",
+    "eindbeeld": "Eindtekst en selectie zichtbaar, selectieteller 2 bij acht bronposities blijft open.",
+    "drie_documentvakken_RGB_exact": true,
+    "hele_afbeelding_bbox_ook_null_in_deze_drie_proeven": true,
+    "geen_65pagina_of_fysieke_tussenpaint_acceptatie": true
+  },
+  "behoud": {
+    "geslaagd": true,
+    "referenties_exact": 127,
+    "standaarddist_byte_mode_mtime": 529,
+    "SDK_exact_aan_U": true,
+    "productbron_exact_aan_geteste_U": true,
+    "vendor_kern_exact": true,
+    "geen_productcode_of_build_gewijzigd": true
+  },
+  "desktopreferenties": 128,
+  "runtime": "Gewone Linux x86_64, schema2, versie2026.45.52, geen journaalfeature. Private kopie van U-dist529: alleen kern en bestaande diagnostische workerasset vervangen; geen nieuwe Vite-build. Controle gebruikt oorspronkelijke U-worker; geen matched native snelheidsclaim.",
+  "niet_gecontroleerd": [
+    "Volledige Rustworkspace/frontendtests en TypeScript niet opnieuw uitgevoerd; productcode en geïnstalleerde SDK ongewijzigd.",
+    "Geen Windows/macOS/ARM, andere edities/schema’s, installers, release of CI.",
+    "Geen fysieke IME-/paint-/FPS-, langdurige geheugendruk-, volledige-interface-/65pagina- of oorspronkelijke pakketbyteacceptatie.",
+    "Geen gezamenlijke mutatie/UndoRedo/load/herstelrace- of preview/splits/rijsleepacceptatie.",
+    "Geen native ABBA of verdere acceptatie gestart nadat tussenfeedback niet aantoonbaar was."
+  ],
+  "vervolg": "Onderzoek wanneer tussen-syncantwoorden worden gepubliceerd/weigeren, met expliciete bron-, worker-, publicatie- en passidentiteit; behoud versheidsbewaking en raadpleeg eerdere verworpen coalescing/fontcacheproeven. Ernstige invoer-/selectielag blijft open; daarna overige issues/Rust, Database laatst.",
+  "bewijsarchief": {
+    "pad": "docs/tests/2026-12-03-writer-fontmomentopname.tar.gz",
+    "sha256": "51042999494553ead4db6e3d83a686f6abe76cc0ae898238429ac9c587f5956b",
+    "bytes": 8501339,
+    "bestanden": 210,
+    "alle_leden_na_schrijven_gehasht": true,
+    "bevat": "Scripts, logs, bronpatches/gewijzigde Rustbestanden, corpusinputbytes en native outputs/beelden.",
+    "niet_ingesloten": "Bestaande volledige bronrecepten, SDK/node_modules, systeemgereedschap, targets en ELF/WASM-binaries blijven lokale gehashte referenties; archief alleen is geen zelfstandige bouwomgeving."
+  }
+}

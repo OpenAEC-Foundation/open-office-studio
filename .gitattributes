@@ -74,3 +74,6 @@ vendor/rekenbladengine/*.wasm binary
 
 # Bevroren onderzoeksbronnen behouden ook op Windows hun exacte Git-bytes.
 native/onderzoek/referenties/*.rs -text -whitespace
+
+# Private onderzoeksdiffs: lege contextregels bevatten een verplichte spatie.
+native/onderzoek/writer-fontmomentopname/*.patch text eol=lf -whitespace

@@ -1,0 +1,1793 @@
+--- a/crates/docx-edit/src/bridge/local.rs
++++ b/crates/docx-edit/src/bridge/local.rs
+@@ -4,7 +4,7 @@
+ 
+ use super::*;
+ 
+-#[derive(Debug, Default)]
++#[derive(Clone, Debug, Default)]
+ pub(crate) struct LocalLowering {
+     pub(crate) blocked: bool,
+     pub(crate) preview_blocked: bool,
+@@ -23,7 +23,7 @@
+     discarded: BTreeSet<String>,
+ }
+ 
+-#[derive(Debug, Default)]
++#[derive(Clone, Debug, Default)]
+ pub(super) struct ParagraphSeed {
+     tainted: bool,
+     raw_start: u32,
+@@ -156,7 +156,17 @@
+     }
+ }
+ 
+-#[derive(Debug)]
++pub(crate) struct RebuiltParagraph {
++    pub(crate) paragraph: ParagraphBlock,
++    segments: Vec<TextSegment>,
++    replacement: super::preview::LoweringOutput,
++    raw: u32,
++    slot: usize,
++    pm_start: u64,
++    old_units: u32,
++}
++
++#[derive(Clone, Debug)]
+ pub(crate) struct TextEdit {
+     pub(crate) paragraph: String,
+     pub(crate) offset: u32,
+@@ -866,15 +876,13 @@
+         self.discarded.insert(paragraph.to_owned());
+     }
+ 
+-    pub(crate) fn patch<T: ReadTxn>(
+-        &mut self,
+-        blocks: &mut [Rc<LayoutBlock>],
+-        map: &mut LoweringMap,
+-        revealable: &mut [LayoutBlock],
++    pub(crate) fn rebuild_paragraph<T: ReadTxn>(
++        &self,
++        blocks: &[Rc<LayoutBlock>],
+         txn: &T,
+         env: &RenderEnv,
+         edit: &TextEdit,
+-    ) -> Option<super::preview::ParagraphEdit> {
++    ) -> Option<RebuiltParagraph> {
+         if self.blocked
+             || edit
+                 .attributes
+@@ -883,7 +891,7 @@
+         {
+             return None;
+         }
+-        let seed = self.seeds.get_mut(&edit.paragraph)?;
++        let seed = self.seeds.get(&edit.paragraph)?;
+         let pilcrow = seed.pilcrow.as_ref()?;
+         let (raw, slot, source) = (seed.raw_start, seed.slot, seed.source);
+         let pm_start = seed.pm_start;
+@@ -892,10 +900,8 @@
+             .iter()
+             .map(|segment| utf16_len(&segment.text))
+             .sum();
+-        let old_end = pm_start + u64::from(old_units) + 2;
+         let segments = patch_segments(&old_segments, edit)?;
+         drop(old_segments);
+-        let delta = i64::from(utf16_len(&edit.text)) - i64::from(edit.removed);
+         let mut runs = Vec::new();
+         let mut units = 0;
+         for segment in &segments {
+@@ -934,6 +940,141 @@
+         {
+             paragraph.attrs = old.attrs.clone();
+         }
++        Some(RebuiltParagraph {
++            paragraph,
++            segments,
++            replacement,
++            raw,
++            slot,
++            pm_start,
++            old_units,
++        })
++    }
++
++    /// Eigen, begrensde fontmomentopname; deel geen mutabele breedtecellen met de renderer.
++    pub(crate) fn fork_for_font(&self) -> Option<Self> {
++        if self.blocked
++            || self.preview_blocked
++            || self.deferred
++            || self.legacy
++            || self.seeds.len() > 2048
++        {
++            return None;
++        }
++        let mut source_bytes = self
++            .seeds
++            .values()
++            .flat_map(|seed| seed.segments.iter())
++            .try_fold(0usize, |total, segment| {
++                total.checked_add(segment.text.len())
++            })?;
++        if source_bytes > 4 * 1024 * 1024 {
++            return None;
++        }
++        let mut copied = BTreeMap::<usize, Rc<SeedChunks>>::new();
++        let mut fork = |chunks: &Rc<SeedChunks>| -> Option<Rc<SeedChunks>> {
++            let key = Rc::as_ptr(chunks) as usize;
++            if let Some(value) = copied.get(&key) {
++                return Some(Rc::clone(value));
++            }
++            if chunks.diffs.len() > 16384 {
++                return None;
++            }
++            source_bytes = chunks
++                .diffs
++                .iter()
++                .filter_map(|d| match &d.insert {
++                    Out::Any(Any::String(text)) => Some(text.len()),
++                    _ => None,
++                })
++                .try_fold(source_bytes, |total, len| total.checked_add(len))?;
++            if source_bytes > 4 * 1024 * 1024 {
++                return None;
++            }
++            let value = Rc::new(SeedChunks {
++                diffs: chunks
++                    .diffs
++                    .iter()
++                    .map(|d| yrs::types::text::Diff {
++                        insert: d.insert.clone(),
++                        attributes: d.attributes.clone(),
++                        ychange: d.ychange.clone(),
++                    })
++                    .collect(),
++                units: chunks
++                    .units
++                    .iter()
++                    .map(|v| std::cell::Cell::new(v.get()))
++                    .collect(),
++            });
++            copied.insert(key, Rc::clone(&value));
++            Some(value)
++        };
++        let mut result = self.clone();
++        result.chunks = match &self.chunks {
++            Some(c) => Some(fork(c)?),
++            None => None,
++        };
++        for (id, seed) in &mut result.seeds {
++            seed.chunks = match &self.seeds[id].chunks {
++                Some((c, range)) => Some((fork(c)?, range.clone())),
++                None => None,
++            };
++        }
++        Some(result)
++    }
++
++    pub(crate) fn font_contribution_unchanged<T: ReadTxn>(
++        &self,
++        blocks: &[Rc<LayoutBlock>],
++        txn: &T,
++        env: &RenderEnv,
++        edit: &TextEdit,
++        default_family: &str,
++    ) -> Option<bool> {
++        if !env.revision_preview.is_empty()
++            || self.preview_blocked
++            || edit.removed != 0
++            || edit.text.is_empty()
++            || edit.text.contains(['\r', '\n'])
++            || !self.can_patch(edit)
++        {
++            return None;
++        }
++        let rebuilt = self.rebuild_paragraph(blocks, txn, env, edit)?;
++        let LayoutBlock::Paragraph(before) = blocks.get(rebuilt.slot)?.as_ref() else {
++            return None;
++        };
++        Some(
++            docx_layout::measure_blocks::FontRequirementCollector::same_paragraph_contribution(
++                before,
++                &rebuilt.paragraph,
++                default_family,
++            ),
++        )
++    }
++
++    pub(crate) fn patch<T: ReadTxn>(
++        &mut self,
++        blocks: &mut [Rc<LayoutBlock>],
++        map: &mut LoweringMap,
++        revealable: &mut [LayoutBlock],
++        txn: &T,
++        env: &RenderEnv,
++        edit: &TextEdit,
++    ) -> Option<super::preview::ParagraphEdit> {
++        let RebuiltParagraph {
++            paragraph,
++            segments,
++            replacement,
++            raw,
++            slot,
++            pm_start,
++            old_units,
++        } = self.rebuild_paragraph(blocks, txn, env, edit)?;
++        let old_end = pm_start + u64::from(old_units) + 2;
++        let delta = i64::from(utf16_len(&edit.text)) - i64::from(edit.removed);
++        let seed = self.seeds.get_mut(&edit.paragraph)?;
+         seed.segments = segments;
+         #[cfg(test)]
+         if seed.chunks.is_some() {
+@@ -1472,3 +1613,27 @@
+         }
+     }
+ }
++
++#[test]
++fn font_snapshot_owns_mutable_chunk_widths() {
++    let doc = EditingDoc::new(9644);
++    doc.create_story("body", "Latin😀", "Normal", "left")
++        .unwrap();
++    let env = RenderEnv::default();
++    let mut local = LocalLowering::new(true);
++    yrs_doc_to_mapped_layout_blocks_with_revealable(&doc, "body", &env, &mut local).unwrap();
++    let snapshot = local.fork_for_font().unwrap();
++    let id = local.seeds.keys().next().unwrap();
++    let original = &local.seeds[id].chunks.as_ref().unwrap().0;
++    let copied = &snapshot.seeds[id].chunks.as_ref().unwrap().0;
++    assert!(!Rc::ptr_eq(original, copied));
++    assert_eq!(original.units.len(), copied.units.len());
++    let first = original.units[0].get();
++    copied.units[0].set(first.wrapping_add(1));
++    assert_eq!(original.units[0].get(), first);
++    for seed in snapshot.seeds.values() {
++        if let Some((chunk, _)) = &seed.chunks {
++            assert!(Rc::ptr_eq(chunk, copied));
++        }
++    }
++}
+--- a/crates/docx-edit/src/engine.rs
++++ b/crates/docx-edit/src/engine.rs
+@@ -54,6 +54,11 @@
+     AnchorScope, DocxLayoutMap, DocxPagedStructuredContent, DocxSnapshotLayoutMap, ExportFailure,
+     ExportFailureCode, ExportRead, ExportRefusal, PageExportOptions, RevisionView, StoryKind,
+ };
++
++mod font_reuse;
++#[cfg(all(test, feature = "wasm"))]
++mod font_reuse_tests;
++use font_reuse::FontReuse;
+ 
+ const PREVIEW_PARAGRAPH_EDIT_CAP: usize = 16;
+ 
+@@ -1444,12 +1449,20 @@
+     ) -> bool {
+         let mut changed = false;
+         for run in &mut p.runs {
+-            let docx_layout::types::Run::Text(run) = run else { continue };
+-            let key = run.fmt.footnote_ref_id.map(|id| id as i64).or_else(||
+-                run.fmt.endnote_ref_id.map(|id| docx_layout::footnotes::note_reference_map_id(
+-                    id as i64, docx_layout::footnotes::NoteKind::Endnote)));
++            let docx_layout::types::Run::Text(run) = run else {
++                continue;
++            };
++            let key = run.fmt.footnote_ref_id.map(|id| id as i64).or_else(|| {
++                run.fmt.endnote_ref_id.map(|id| {
++                    docx_layout::footnotes::note_reference_map_id(
++                        id as i64,
++                        docx_layout::footnotes::NoteKind::Endnote,
++                    )
++                })
++            });
+             if let Some(label) = key.and_then(|id| labels.get(&id))
+-                && run.text != label.display_label {
++                && run.text != label.display_label
++            {
+                 run.text.clone_from(&label.display_label);
+                 changed = true;
+             }
+@@ -1468,7 +1481,9 @@
+                 }
+             }
+             LayoutBlock::TextBox(t) => {
+-                for p in &mut t.content { changed |= paragraph(p, labels); }
++                for p in &mut t.content {
++                    changed |= paragraph(p, labels);
++                }
+             }
+             _ => {}
+         }
+@@ -1498,8 +1513,11 @@
+         .collect::<Vec<_>>();
+     let unequal = unequal_column_blocks(input, regions);
+     let has_unequal = unequal.iter().any(|unequal| *unequal);
+-    let note_refs = input.measured.iter().flat_map(|measured|
+-        collect_note_refs(std::slice::from_ref(&measured.block))).collect::<Vec<_>>();
++    let note_refs = input
++        .measured
++        .iter()
++        .flat_map(|measured| collect_note_refs(std::slice::from_ref(&measured.block)))
++        .collect::<Vec<_>>();
+     if shapes.is_empty() && !has_unequal && note_refs.is_empty() {
+         return Ok(false);
+     }
+@@ -1561,7 +1579,11 @@
+             .collect::<BTreeMap<_, _>>();
+         let labels = build_note_presentations(&note_refs, &layout.pages, regions);
+         let notes_changed = herstel_nootverwijzingen(&mut blocks, &labels);
+-        if offsets == previous_offsets && next_widths == widths && bands == previous_bands && !notes_changed {
++        if offsets == previous_offsets
++            && next_widths == widths
++            && bands == previous_bands
++            && !notes_changed
++        {
+             return Ok(touched);
+         }
+         let repeated = visited
+@@ -2112,6 +2134,8 @@
+     render: RefCell<RenderState>,
+     note_separators: RefCell<Option<LoweredNoteSeparators>>,
+     preview_font_requirements: RefCell<Option<PreviewFontRequirements>>,
++    font_reuse: RefCell<Option<FontReuse>>,
++    font_reuse_hits: Cell<u64>,
+     preview_locality: RefCell<Option<PreviewLocality>>,
+     measurement: RefCell<MeasurementState>,
+     #[cfg(test)]
+@@ -4535,6 +4559,8 @@
+             render: RefCell::new(RenderState::default()),
+             note_separators: RefCell::new(None),
+             preview_font_requirements: RefCell::new(None),
++            font_reuse: RefCell::new(None),
++            font_reuse_hits: Cell::new(0),
+             preview_locality: RefCell::new(None),
+             measurement: RefCell::new(MeasurementState::default()),
+             #[cfg(test)]
+@@ -6150,6 +6176,9 @@
+     }
+ 
+     pub fn layout_font_requirements_json(&self, input_json: &str) -> Result<String, String> {
++        if let Some(json) = self.take_certified_font_result(input_json) {
++            return Ok(json);
++        }
+         self.layout_font_requirements(input_json, true)
+     }
+ 
+@@ -6354,6 +6383,7 @@
+                     json: Some(json.clone()),
+                 }));
+         }
++        self.remember_font_result(input_json, &json);
+         Ok(json)
+     }
+ 
+@@ -11880,6 +11910,113 @@
+     }
+ 
+     #[test]
++    fn font_contribution_reconstruction_matches_full_lowering_without_cache_writes() {
++        for (index, (old_text, text, formatting, unchanged)) in [
++            ("Latin", "x", None, true),
++            ("Latin", "骨", None, false),
++            ("骨Latin", "界", None, true),
++            ("かなLatin", "字", None, true),
++            ("Latin", "سلام", None, false),
++            ("سلامLatin", "ع", None, true),
++            ("Latin", "אב", None, false),
++            ("אבLatin", "ג", None, true),
++            ("Latin", "😀", None, true),
++            ("Latin", "x", Some(("bold", yrs::Any::Bool(true))), false),
++            ("Latin", "x", Some(("italic", yrs::Any::Bool(true))), false),
++            (
++                "Latin",
++                "x",
++                Some(("fontFamily", yrs::Any::from("New"))),
++                false,
++            ),
++            (
++                "Latin",
++                "x",
++                Some(("textColor", yrs::Any::from("ff0000"))),
++                true,
++            ),
++        ]
++        .into_iter()
++        .enumerate()
++        {
++            let engine = EngineSession::new(19100 + index as u64);
++            engine.set_local_lowering(true);
++            let para = engine
++                .doc()
++                .create_story("body", old_text, "Normal", "left")
++                .unwrap();
++            let env = RenderEnv::default();
++            engine.with_resident_story("body", &env, |_| ()).unwrap();
++            let offset = {
++                let render = engine.render.borrow();
++                render
++                    .stories
++                    .get("body")
++                    .unwrap()
++                    .local
++                    .offset(&para, 2)
++                    .unwrap()
++            };
++            let before_epoch = engine.doc_epoch();
++            let mut attrs = None;
++            let policy = formatting.map_or(crate::FormatPolicy::Inherit, |(key, value)| {
++                crate::FormatPolicy::Explicit(BTreeMap::from([(key.into(), value)]))
++            });
++            engine
++                .doc()
++                .insert_text_observed(
++                    &crate::EditCtx::local("", ""),
++                    crate::Position::new("body", 2),
++                    text,
++                    policy,
++                    |value| attrs = Some(value.clone()),
++                )
++                .unwrap();
++            let edit = crate::bridge::local::TextEdit {
++                paragraph: para,
++                offset,
++                removed: 0,
++                text: text.into(),
++                attributes: attrs,
++                epochs: (before_epoch, engine.doc_epoch()),
++                delete_bounds: None,
++            };
++            let state = engine.doc().encode_state_as_update_v1();
++            let vector = engine.doc().encode_state_vector_v1();
++            let stats = engine.stats();
++            let rebuilt = {
++                let render = engine.render.borrow();
++                let cached = render.stories.get("body").unwrap();
++                let txn = engine.doc().yrs_doc().transact();
++                assert_eq!(
++                    cached.local.font_contribution_unchanged(
++                        cached.blocks.shared(),
++                        &txn,
++                        &env,
++                        &edit,
++                        "Calibri"
++                    ),
++                    Some(unchanged),
++                    "{old_text}/{text}"
++                );
++                cached
++                    .local
++                    .rebuild_paragraph(cached.blocks.shared(), &txn, &env, &edit)
++                    .unwrap()
++                    .paragraph
++            };
++            assert_eq!(engine.stats(), stats);
++            assert_eq!(engine.doc().encode_state_as_update_v1(), state);
++            assert_eq!(engine.doc().encode_state_vector_v1(), vector);
++            let full = crate::bridge::yrs_doc_to_layout_blocks(engine.doc(), "body", &env).unwrap();
++            assert_eq!(
++                serde_json::to_value(LayoutBlock::Paragraph(rebuilt)).unwrap(),
++                serde_json::to_value(&full[0]).unwrap()
++            );
++        }
++    }
++
++    #[test]
+     fn column_anchored_wide_tables_keep_main_margins() {
+         for section in [
+             table_wrap_section(600.0, serde_json::Value::Null),
+@@ -25461,7 +25598,11 @@
+     #[test]
+     fn nootverwijzingen_gebruiken_de_ingestelde_nummering() {
+         let engine = EngineSession::new(19);
+-        crate::seed::seed_from_docx(engine.doc(), include_bytes!("../tests/fixtures/footnote-anchor.docx")).unwrap();
++        crate::seed::seed_from_docx(
++            engine.doc(),
++            include_bytes!("../tests/fixtures/footnote-anchor.docx"),
++        )
++        .unwrap();
+         let request = serde_json::json!({
+             "bodyStory": "body", "renderEnv": {},
+             "regions": {"sections": [{"sectionId": "main", "properties": {}}],
+@@ -25472,39 +25613,62 @@
+             "measurement": {"fontChains": {}, "defaults": {"fontSize": 11, "fontFamily": "Calibri"},
+                 "authoritativeShaping": false}
+         });
+-        let output = engine.layout_document_with_regions_json(&request.to_string()).unwrap();
+-        let list: serde_json::Value = serde_json::from_str(&engine.build_display_list_json(&output).unwrap()).unwrap();
+-        let labels: Vec<&str> = list["pages"].as_array().unwrap().iter()
++        let output = engine
++            .layout_document_with_regions_json(&request.to_string())
++            .unwrap();
++        let list: serde_json::Value =
++            serde_json::from_str(&engine.build_display_list_json(&output).unwrap()).unwrap();
++        let labels: Vec<&str> = list["pages"]
++            .as_array()
++            .unwrap()
++            .iter()
+             .flat_map(|p| p["primitives"].as_array().unwrap())
+             .filter(|r| !r["noteRef"].is_null())
+-            .map(|r| r["text"].as_str().unwrap()).collect();
++            .map(|r| r["text"].as_str().unwrap())
++            .collect();
+         assert_eq!(labels, ["iii", "iii"]);
+     }
+ 
+     #[test]
+     fn nootverwijzingen_chicago_worden_voor_meting_herhaald() {
+-        for (begin, verwacht) in [(1, "*".to_owned()), (3, "‡".to_owned()),
+-            (5, "**".to_owned()), (8, "§§".to_owned()), (9, "***".to_owned()),
+-            (256, "§".repeat(64))] {
+-        let engine = EngineSession::new(19);
+-        crate::seed::seed_from_docx(engine.doc(), include_bytes!("../tests/fixtures/footnote-anchor.docx")).unwrap();
+-        let request = serde_json::json!({
+-            "bodyStory": "body", "renderEnv": {},
+-            "regions": {"sections": [{"sectionId": "main", "properties": {}}],
+-                "noteSettings": {"footnote": {"numFmt": "chicago", "numStart": begin},
+-                    "endnote": {"numFmt": "chicago", "numStart": begin}}},
+-            "notes": {"contents": [{"id": 2, "noteKind": "footnote", "height": 0},
+-                {"id": 3, "noteKind": "endnote", "height": 0}]},
+-            "measurement": {"fontChains": {}, "defaults": {"fontSize": 11, "fontFamily": "Calibri"},
+-                "authoritativeShaping": false}
+-        });
+-        let output = engine.layout_document_with_regions_json(&request.to_string()).unwrap();
+-        let list: serde_json::Value = serde_json::from_str(&engine.build_display_list_json(&output).unwrap()).unwrap();
+-        let labels: Vec<&str> = list["pages"].as_array().unwrap().iter()
+-            .flat_map(|p| p["primitives"].as_array().unwrap())
+-            .filter(|r| !r["noteRef"].is_null())
+-            .map(|r| r["text"].as_str().unwrap()).collect();
+-        assert_eq!(labels, [verwacht.as_str(), verwacht.as_str()]);
++        for (begin, verwacht) in [
++            (1, "*".to_owned()),
++            (3, "‡".to_owned()),
++            (5, "**".to_owned()),
++            (8, "§§".to_owned()),
++            (9, "***".to_owned()),
++            (256, "§".repeat(64)),
++        ] {
++            let engine = EngineSession::new(19);
++            crate::seed::seed_from_docx(
++                engine.doc(),
++                include_bytes!("../tests/fixtures/footnote-anchor.docx"),
++            )
++            .unwrap();
++            let request = serde_json::json!({
++                "bodyStory": "body", "renderEnv": {},
++                "regions": {"sections": [{"sectionId": "main", "properties": {}}],
++                    "noteSettings": {"footnote": {"numFmt": "chicago", "numStart": begin},
++                        "endnote": {"numFmt": "chicago", "numStart": begin}}},
++                "notes": {"contents": [{"id": 2, "noteKind": "footnote", "height": 0},
++                    {"id": 3, "noteKind": "endnote", "height": 0}]},
++                "measurement": {"fontChains": {}, "defaults": {"fontSize": 11, "fontFamily": "Calibri"},
++                    "authoritativeShaping": false}
++            });
++            let output = engine
++                .layout_document_with_regions_json(&request.to_string())
++                .unwrap();
++            let list: serde_json::Value =
++                serde_json::from_str(&engine.build_display_list_json(&output).unwrap()).unwrap();
++            let labels: Vec<&str> = list["pages"]
++                .as_array()
++                .unwrap()
++                .iter()
++                .flat_map(|p| p["primitives"].as_array().unwrap())
++                .filter(|r| !r["noteRef"].is_null())
++                .map(|r| r["text"].as_str().unwrap())
++                .collect();
++            assert_eq!(labels, [verwacht.as_str(), verwacht.as_str()]);
+         }
+     }
+ 
+--- a/crates/docx-edit/src/lib.rs
++++ b/crates/docx-edit/src/lib.rs
+@@ -97,6 +97,8 @@
+ #[cfg_attr(not(feature = "wasm"), allow(dead_code))]
+ mod resident_geometry;
+ pub use resident_font::{ResidentFontError, decode_resident_font};
++#[cfg(feature = "wasm")]
++mod mutation_proof;
+ mod op;
+ mod ops;
+ mod paragraph_patch_plan;
+--- a/crates/docx-edit/src/wasm.rs
++++ b/crates/docx-edit/src/wasm.rs
+@@ -1672,7 +1672,9 @@
+             selection: RefCell::new(None),
+             cell_selection: RefCell::new(None),
+             last_apply_profile_json: RefCell::new("{}".to_owned()),
+-            unit_digest_cache: RefCell::new(crate::digest_cache::Cache::new(crate::segments_digest)),
++            unit_digest_cache: RefCell::new(crate::digest_cache::Cache::new(
++                crate::segments_digest,
++            )),
+             resident_deleted_units: Cell::new(0),
+             resident_text_edit: RefCell::new(None),
+             compared: RefCell::new(None),
+@@ -2266,7 +2268,14 @@
+     /// "displayInputMs","displayBuildMs","displayFinalizeMs","displayMs",
+     /// "encodeMs"}`. `{}` before the first profiled call.
+     pub fn apply_input_profile_json(&self) -> String {
+-        self.last_apply_profile_json.borrow().clone()
++        let json = self.last_apply_profile_json.borrow().clone();
++        if let Ok(mut value) = serde_json::from_str::<serde_json::Value>(&json)
++            && value.get("font_certified").is_some()
++        {
++            value["font_reuse_hits"] = json!(self.engine.font_reuse_hits());
++            return value.to_string();
++        }
++        json
+     }
+ 
+     /// Region-aware hit test against the resident display list, so no
+@@ -2829,8 +2838,23 @@
+     /// than one client, ends in a non-text insertion, or inserts nothing.
+     /// Errors on a malformed update.
+     pub fn apply_update_with_inference(&self, update: &[u8]) -> Result<String, JsValue> {
++        let cached = self.engine.take_font_candidate();
++        *self.last_apply_profile_json.borrow_mut() =
++            json!({"font_certified":false,"error":"incomplete_update"}).to_string();
++        let watch = cached
++            .as_ref()
++            .map(|_| crate::mutation_proof::UpdateWatch::new(self.engine.doc()));
+         let inference =
+             apply_update_with_typing_inference(self.engine.doc(), update).map_err(js_err)?;
++        let mut profile = json!({"font_certified":false});
++        if let Some(watch) = watch {
++            let proof = watch.finish(self.engine.doc());
++            let certified = self.engine.certify_font_update(cached, &proof);
++            profile = serde_json::to_value(&proof).map_err(js_err)?;
++            profile["font_certified"] = json!(certified);
++        }
++        *self.last_apply_profile_json.borrow_mut() =
++            serde_json::to_string(&profile).map_err(js_err)?;
+         serde_json::to_string(&inference.map(|inference| {
+             json!({
+                 "clientId": inference.client_id,
+@@ -5277,9 +5301,14 @@
+     pub fn paragraph_spans(&self, story: &str) -> Result<String, JsValue> {
+         let _pin = self.engine.doc().yrs_doc().try_transact().map_err(js_err)?;
+         if story == "body" {
+-            if let Some(spans) = self.unit_digest_cache.borrow_mut()
+-                .paragraph_spans(self.engine.doc()).map_err(js_err)? {
+-                let items: Vec<Value> = spans.into_iter()
++            if let Some(spans) = self
++                .unit_digest_cache
++                .borrow_mut()
++                .paragraph_spans(self.engine.doc())
++                .map_err(js_err)?
++            {
++                let items: Vec<Value> = spans
++                    .into_iter()
+                     .map(|(para_id, length)| json!({"paraId": para_id, "length": length}))
+                     .collect();
+                 return serde_json::to_string(&items).map_err(js_err);
+@@ -5327,10 +5356,18 @@
+     /// per unit: `["digest", …]`. Equal digests mean equal segments.
+     pub fn story_segment_unit_digests(&self, story: &str) -> Result<String, JsValue> {
+         let values = if story == "body" {
+-            self.unit_digest_cache.borrow_mut().get(self.engine.doc()).map_err(js_err)?
++            self.unit_digest_cache
++                .borrow_mut()
++                .get(self.engine.doc())
++                .map_err(js_err)?
+         } else {
+-            self.engine.doc().story_segment_units(story).map_err(js_err)?
+-                .iter().map(|unit| crate::segments_digest(unit)).collect()
++            self.engine
++                .doc()
++                .story_segment_units(story)
++                .map_err(js_err)?
++                .iter()
++                .map(|unit| crate::segments_digest(unit))
++                .collect()
+         };
+         let digests: Vec<String> = values.iter().map(|value| format!("{value:032x}")).collect();
+         serde_json::to_string(&digests).map_err(js_err)
+--- a/crates/docx-layout/src/measure_blocks.rs
++++ b/crates/docx-layout/src/measure_blocks.rs
+@@ -102,7 +102,7 @@
+     pub authoritative_shaping: bool,
+ }
+ 
+-#[derive(Clone, Debug, Serialize)]
++#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+ #[serde(rename_all = "camelCase")]
+ pub struct FontRequirement {
+     pub key: String,
+@@ -166,6 +166,25 @@
+ }
+ 
+ impl FontRequirementCollector {
++    /// Compares all contributions, including slots another paragraph may reach.
++    pub fn same_paragraph_contribution(
++        before: &ParagraphBlock,
++        after: &ParagraphBlock,
++        default_family: &str,
++    ) -> bool {
++        let contribution = |paragraph: &ParagraphBlock| {
++            let mut out = Self::default();
++            let scripts = paragraph_scripts(paragraph);
++            collect_paragraph_font_requirements(paragraph, &scripts, default_family, &mut out);
++            out
++        };
++        let before = contribution(before);
++        let after = contribution(after);
++        before.named == after.named
++            && before.implicit == after.implicit
++            && before.used == after.used
++    }
++
+     /// Adds the fonts `blocks` need, as [`collect_font_requirements`] does.
+     pub fn collect<'a>(
+         &mut self,
+@@ -6570,6 +6589,112 @@
+         }));
+     }
+ 
++    fn contribution_paragraph(text: &str) -> ParagraphBlock {
++        serde_json::from_value(json!({
++            "id": "p", "attrs": {"defaultFontFamily": "Fallback"},
++            "runs": [{"kind": "text", "text": text, "fontFamily": "Main",
++                "fontSlots": {"ascii": "Ascii", "hAnsi": "Ansi", "eastAsia": "East", "cs": "Complex"}}]
++        })).unwrap()
++    }
++
++    #[test]
++    fn font_contribution_detects_unused_slot_changes_even_when_finished_fonts_match() {
++        let mut before = contribution_paragraph("かな");
++        let Run::Text(run) = &mut before.runs[0] else {
++            unreachable!()
++        };
++        run.fmt.font_slots.as_mut().unwrap().cs = Some("Arial".into());
++        let mut after = before.clone();
++        let Run::Text(run) = &mut after.runs[0] else {
++            unreachable!()
++        };
++        run.fmt.font_slots.as_mut().unwrap().cs = Some("Other".into());
++        let blocks = [
++            LayoutBlock::Paragraph(before.clone()),
++            LayoutBlock::Paragraph(after.clone()),
++        ];
++        assert_eq!(
++            collect_font_requirements([&blocks[0]], "Fallback"),
++            collect_font_requirements([&blocks[1]], "Fallback")
++        );
++        assert!(!FontRequirementCollector::same_paragraph_contribution(
++            &before, &after, "Fallback"
++        ));
++        let tail: LayoutBlock = serde_json::from_value(json!({"kind":"paragraph", "id":"tail",
++            "runs":[{"kind":"text", "text":"漢字", "fontFamily":"Arial"}]}))
++        .unwrap();
++        assert_ne!(
++            collect_font_requirements([&blocks[0], &tail], "Fallback"),
++            collect_font_requirements([&blocks[1], &tail], "Fallback")
++        );
++    }
++
++    #[test]
++    fn equal_font_contributions_preserve_prefix_and_suffix_contexts() {
++        let pairs = [
++            ("Latin", "Longer Latin"),
++            ("漢字 a", "漢字 abc"),
++            ("かな a", "かな b"),
++            ("سلام a", "سلام xyz"),
++            ("אב a", "אב b"),
++            ("a😀b", "a😀😀b"),
++        ];
++        let contexts = ["Latin", "漢字", "かな", "سلام", "אב", ""];
++        for (before, after) in pairs {
++            let before = contribution_paragraph(before);
++            let after = contribution_paragraph(after);
++            assert!(FontRequirementCollector::same_paragraph_contribution(
++                &before, &after, "Fallback"
++            ));
++            for prefix in contexts {
++                for suffix in contexts {
++                    let first = LayoutBlock::Paragraph(contribution_paragraph(prefix));
++                    let last = LayoutBlock::Paragraph(contribution_paragraph(suffix));
++                    let old = LayoutBlock::Paragraph(before.clone());
++                    let new = LayoutBlock::Paragraph(after.clone());
++                    assert_eq!(
++                        collect_font_requirements([&first, &old, &last], "Fallback"),
++                        collect_font_requirements([&first, &new, &last], "Fallback")
++                    );
++                }
++            }
++        }
++    }
++
++    #[test]
++    fn font_contribution_checks_scripts_styles_defaults_markers_and_hidden_slots() {
++        let before = contribution_paragraph("Latin");
++        let mut variants = Vec::new();
++        for text in ["Latin骨", "Latinかな", "Latinسلام", "Latinאב"] {
++            variants.push(contribution_paragraph(text));
++        }
++        for patch in [
++            json!({"bold":true}),
++            json!({"italic":true}),
++            json!({"fontFamily":"New"}),
++            json!({"fontSlots":{"ascii":"New"}}),
++            json!({"fontSlots":{"cs":"UnusedNew"}}),
++        ] {
++            let mut value = serde_json::to_value(&before).unwrap();
++            for (key, item) in patch.as_object().unwrap() {
++                value["runs"][0][key] = item.clone();
++            }
++            variants.push(serde_json::from_value(value).unwrap());
++        }
++        let mut defaults = before.clone();
++        defaults.attrs.as_mut().unwrap().default_font_family = Some("New".into());
++        variants.push(defaults);
++        let mut marker = before.clone();
++        marker.attrs.as_mut().unwrap().list_marker = Some("1.".into());
++        marker.attrs.as_mut().unwrap().list_marker_font_family = Some("Marker".into());
++        variants.push(marker);
++        for after in variants {
++            assert!(!FontRequirementCollector::same_paragraph_contribution(
++                &before, &after, "Fallback"
++            ));
++        }
++    }
++
+     fn font_requirement_keys(run: Value) -> Vec<String> {
+         let block: LayoutBlock = serde_json::from_value(json!({
+             "kind": "paragraph", "id": "p", "runs": [run]
+--- /dev/null
++++ b/crates/docx-edit/src/engine/font_reuse.rs
+@@ -0,0 +1,300 @@
++use super::*;
++
++struct FontSnapshot {
++    steps: u32,
++    grown_bytes: usize,
++    local: crate::bridge::local::LocalLowering,
++    blocks: Vec<Rc<LayoutBlock>>,
++    map: crate::bridge::LoweringMap,
++    revealable: Vec<LayoutBlock>,
++}
++
++pub(crate) struct FontReuse {
++    request: String,
++    json: String,
++    env: RenderEnv,
++    default_family: String,
++    source: std::sync::Weak<crate::seed::SourceMetadata>,
++    media: crate::media::MediaSources,
++    separators: Option<Arc<[u8]>>,
++    version: crate::DocumentVersion,
++    epoch: u64,
++    committed_epoch: u64,
++    generation: u64,
++    certified: bool,
++    resident_epoch: u64,
++    snapshot: Option<FontSnapshot>,
++}
++
++impl EngineSession {
++    #[cfg(test)]
++    pub(super) fn has_font_snapshot(&self) -> bool {
++        self.font_reuse
++            .borrow()
++            .as_ref()
++            .is_some_and(|c| c.snapshot.is_some() && !c.certified)
++    }
++
++    #[cfg(test)]
++    pub(super) fn exhaust_font_snapshot(&self, bytes: bool) {
++        let mut cached = self.font_reuse.borrow_mut();
++        let snapshot = cached.as_mut().unwrap().snapshot.as_mut().unwrap();
++        if bytes {
++            snapshot.grown_bytes = 1_048_576;
++        } else {
++            snapshot.steps = 128;
++        }
++    }
++
++    fn font_reuse_enabled(&self) -> bool {
++        self.local_lowering.get()
++            && !self.partial_document.get()
++            && !self.doc.holds_pending_update()
++    }
++
++    fn font_reuse_inputs_current(&self, cached: &FontReuse) -> bool {
++        cached.media == self.doc.media_sources()
++            && self
++                .doc
++                .note_separator_state()
++                .is_ok_and(|state| state == cached.separators)
++    }
++
++    fn font_reuse_current(&self, cached: &FontReuse) -> bool {
++        self.font_reuse_enabled()
++            && self.font_reuse_inputs_current(cached)
++            && cached.epoch == self.doc_epoch()
++            && cached.version == self.doc.version()
++            && cached.source.ptr_eq(
++                &self
++                    .doc
++                    .source_metadata()
++                    .as_ref()
++                    .map(Arc::downgrade)
++                    .unwrap_or_default(),
++            )
++    }
++
++    pub(super) fn take_certified_font_result(&self, request: &str) -> Option<String> {
++        let mut cached = self.font_reuse.borrow_mut().take()?;
++        if !cached.certified
++            || !self.interactive_pending.get()
++            || cached.request != request
++            || !self.font_reuse_current(&cached)
++        {
++            return None;
++        }
++        self.font_reuse_hits
++            .set(self.font_reuse_hits.get().saturating_add(1));
++        let json = cached.json.clone();
++        // Alleen de eigen fontmomentopname gaat mee naar een volgend mutatiebewijs.
++        if cached.snapshot.is_some() {
++            cached.certified = false;
++            self.font_reuse.replace(Some(cached));
++        }
++        Some(json)
++    }
++
++    pub(super) fn remember_font_result(&self, request: &str, json: &str) {
++        self.font_reuse.borrow_mut().take();
++        if !self.font_reuse_enabled() || request.len() > 1_048_576 || json.len() > 1_048_576 {
++            return;
++        }
++        let Ok(input) = serde_json::from_str::<RegionLayoutInput>(request) else {
++            return;
++        };
++        let (_, _, _, measurement, env, body) = input.split();
++        if body.as_deref() != Some("body") {
++            return;
++        }
++        let Ok(env) = serde_json::from_value::<RenderEnv>(env) else {
++            return;
++        };
++        if !env.revision_preview.is_empty() {
++            return;
++        }
++        let Ok(separators) = self.doc.note_separator_state() else {
++            return;
++        };
++        if separators
++            .as_ref()
++            .is_some_and(|state| state.len() > 1_048_576)
++        {
++            return;
++        }
++        let render = self.render.borrow();
++        let Some(body) = render.stories.get("body") else {
++            return;
++        };
++        if body.doc_epoch != self.doc_epoch()
++            || body.env != env
++            || body.media != self.doc.media_sources()
++            || !body.local.matches_source(&self.doc)
++        {
++            return;
++        }
++        let snapshot = if body.blocks.shared().len() <= 2048
++            && body.map.spans.len() <= 131072
++            && body.revealable_blocks.len() <= 2048
++        {
++            body.local.fork_for_font().map(|local| FontSnapshot {
++                steps: 0,
++                grown_bytes: 0,
++                local,
++                blocks: body.blocks.shared().to_vec(),
++                map: body.map.as_ref().clone(),
++                revealable: body.revealable_blocks.iter().cloned().collect(),
++            })
++        } else {
++            None
++        };
++        self.font_reuse.replace(Some(FontReuse {
++            request: request.into(),
++            json: json.into(),
++            env,
++            default_family: docx_layout::measure_blocks::default_font_family(&measurement.defaults)
++                .into(),
++            source: self
++                .doc
++                .source_metadata()
++                .as_ref()
++                .map(Arc::downgrade)
++                .unwrap_or_default(),
++            media: self.doc.media_sources(),
++            separators,
++            version: self.doc.version(),
++            epoch: self.doc_epoch(),
++            committed_epoch: self.doc.committed_epoch(),
++            generation: body.generation,
++            certified: false,
++            resident_epoch: self.doc_epoch(),
++            snapshot,
++        }));
++    }
++
++    #[cfg(feature = "wasm")]
++    pub(crate) fn take_font_candidate(&self) -> Option<FontReuse> {
++        let cached = self.font_reuse.borrow_mut().take()?;
++        if cached.certified || !self.font_reuse_current(&cached) {
++            return None;
++        }
++        let render = self.render.borrow();
++        let body = render.stories.get("body")?;
++        (body.doc_epoch == cached.resident_epoch
++            && body.generation == cached.generation
++            && body.env == cached.env
++            && body.media == self.doc.media_sources()
++            && body.local.matches_source(&self.doc))
++        .then_some(cached)
++    }
++
++    #[cfg(feature = "wasm")]
++    pub(crate) fn certify_font_update(
++        &self,
++        cached: Option<FontReuse>,
++        proof: &crate::mutation_proof::Proof,
++    ) -> bool {
++        let Some((mut cached, insertion)) = cached.zip(proof.insertion()) else {
++            return false;
++        };
++        if !self.font_reuse_enabled()
++            || !self.font_reuse_inputs_current(&cached)
++            || insertion.before_epoch != cached.committed_epoch
++            || insertion.after_epoch != self.doc.committed_epoch()
++            || self.doc_epoch() != cached.epoch.wrapping_add(1)
++            || !cached.source.ptr_eq(
++                &self
++                    .doc
++                    .source_metadata()
++                    .as_ref()
++                    .map(Arc::downgrade)
++                    .unwrap_or_default(),
++            )
++        {
++            return false;
++        }
++        let render = self.render.borrow();
++        let Some(body) = render.stories.get("body") else {
++            return false;
++        };
++        if body.doc_epoch != cached.resident_epoch
++            || body.generation != cached.generation
++            || body.env != cached.env
++            || body.media != self.doc.media_sources()
++            || !body.local.matches_source(&self.doc)
++        {
++            return false;
++        }
++        let local = cached
++            .snapshot
++            .as_ref()
++            .map(|s| &s.local)
++            .unwrap_or(&body.local);
++        let Some(local_offset) = local.offset(&insertion.paragraph, insertion.start) else {
++            return false;
++        };
++        let edit = crate::bridge::local::TextEdit {
++            paragraph: insertion.paragraph.clone(),
++            offset: local_offset,
++            removed: 0,
++            text: insertion.text.clone(),
++            attributes: Some(insertion.attributes.clone()),
++            epochs: (cached.epoch, self.doc_epoch()),
++            delete_bounds: None,
++        };
++        let txn = self.doc.yrs_doc().transact();
++        let valid = if let Some(snapshot) = &mut cached.snapshot {
++            let Some(grown) = snapshot.grown_bytes.checked_add(insertion.text.len()) else {
++                return false;
++            };
++            if snapshot.steps >= 128 || grown > 1_048_576 {
++                return false;
++            }
++            let valid = snapshot.local.font_contribution_unchanged(
++                &snapshot.blocks,
++                &txn,
++                &cached.env,
++                &edit,
++                &cached.default_family,
++            ) == Some(true)
++                && snapshot
++                    .local
++                    .patch(
++                        &mut snapshot.blocks,
++                        &mut snapshot.map,
++                        &mut snapshot.revealable,
++                        &txn,
++                        &cached.env,
++                        &edit,
++                    )
++                    .is_some();
++            if valid {
++                snapshot.steps += 1;
++                snapshot.grown_bytes = grown;
++            }
++            valid
++        } else {
++            body.local.font_contribution_unchanged(
++                body.blocks.shared(),
++                &txn,
++                &cached.env,
++                &edit,
++                &cached.default_family,
++            ) == Some(true)
++        };
++        if !valid {
++            return false;
++        }
++        cached.committed_epoch = insertion.after_epoch;
++        cached.version = self.doc.version();
++        cached.epoch = self.doc_epoch();
++        cached.certified = true;
++        self.font_reuse.replace(Some(cached));
++        true
++    }
++
++    #[cfg(feature = "wasm")]
++    pub(crate) fn font_reuse_hits(&self) -> u64 {
++        self.font_reuse_hits.get()
++    }
++}
+--- /dev/null
++++ b/crates/docx-edit/src/engine/font_reuse_tests.rs
+@@ -0,0 +1,395 @@
++use super::*;
++
++const REQUEST: &str = r#"{"bodyStory":"body","renderEnv":{}}"#;
++
++fn warm(text: &str) -> EngineSession {
++    let engine = EngineSession::new(19801);
++    engine.set_local_lowering(true);
++    engine
++        .doc()
++        .create_story("body", text, "Normal", "left")
++        .unwrap();
++    engine.layout_font_requirements_json(REQUEST).unwrap();
++    assert!(engine.font_reuse.borrow().is_some());
++    engine
++}
++
++fn update(engine: &EngineSession, text: &str, format: crate::FormatPolicy) -> Vec<u8> {
++    let peer = EditingDoc::new(19802);
++    peer.load_state_v1(&engine.doc().encode_state_as_update_v1())
++        .unwrap();
++    peer.insert_text(
++        &crate::EditCtx::local("", ""),
++        crate::Position::new("body", 2),
++        text,
++        format,
++    )
++    .unwrap();
++    peer.encode_diff_v1(&engine.doc().encode_state_vector_v1())
++        .unwrap()
++}
++
++fn certify(engine: &EngineSession, update: &[u8]) -> bool {
++    let cached = engine.take_font_candidate();
++    let watch = crate::mutation_proof::UpdateWatch::new(engine.doc());
++    crate::presence::apply_update_with_typing_inference(engine.doc(), update).unwrap();
++    engine.certify_font_update(cached, &watch.finish(engine.doc()))
++}
++
++#[test]
++fn certified_font_reuse_matches_full_query_without_resident_or_source_writes() {
++    for (old, text, format, expected) in [
++        ("Latin", "x", None, true),
++        ("Latin", "骨", None, false),
++        ("骨Latin", "界", None, true),
++        ("かなLatin", "字", None, true),
++        ("Latin", "سلام", None, false),
++        ("سلامLatin", "ع", None, true),
++        ("Latin", "אב", None, false),
++        ("אבLatin", "ג", None, true),
++        ("Latin", "😀", None, true),
++        ("Latin", "x", Some(("bold", yrs::Any::Bool(true))), false),
++        ("Latin", "x", Some(("italic", yrs::Any::Bool(true))), false),
++        (
++            "Latin",
++            "x",
++            Some(("fontFamily", yrs::Any::from("New"))),
++            false,
++        ),
++        (
++            "Latin",
++            "x",
++            Some(("textColor", yrs::Any::from("ff0000"))),
++            true,
++        ),
++    ] {
++        let engine = warm(old);
++        let format = format.map_or(crate::FormatPolicy::Inherit, |(key, value)| {
++            crate::FormatPolicy::Explicit(BTreeMap::from([(key.into(), value)]))
++        });
++        let bytes = update(&engine, text, format);
++        assert_eq!(certify(&engine, &bytes), expected, "{old}/{text}");
++        let state = engine.doc().encode_state_as_update_v1();
++        let vector = engine.doc().encode_state_vector_v1();
++        let stats = engine.stats();
++        let actual = engine.layout_font_requirements_json(REQUEST).unwrap();
++        assert_eq!(engine.font_reuse_hits(), u64::from(expected));
++        if expected {
++            assert_eq!(engine.stats(), stats);
++            assert!(engine.has_font_snapshot());
++        }
++        assert_eq!(engine.doc().encode_state_as_update_v1(), state);
++        assert_eq!(engine.doc().encode_state_vector_v1(), vector);
++        let full = engine.layout_font_requirements_json(REQUEST).unwrap();
++        assert_eq!(actual, full);
++        assert_eq!(engine.font_reuse_hits(), u64::from(expected));
++    }
++}
++
++#[test]
++fn certified_font_reuse_rejects_changed_request_version_epoch_and_switches() {
++    for case in 0..11 {
++        let engine = warm("Latin");
++        let bytes = update(&engine, "x", crate::FormatPolicy::Inherit);
++        assert!(certify(&engine, &bytes));
++        let request = match case {
++            0 => {
++                r#"{"bodyStory":"body","renderEnv":{},"measurement":{"defaults":{"fontFamily":"New"}}}"#
++            }
++            1 => r#"{"bodyStory":"body","renderEnv":{"showHiddenText":true}}"#,
++            2 => r#"{"bodyStory":"body","renderEnv":{"revisionPreview":{"1:1":"accepted"}}}"#,
++            3 => {
++                engine.doc().rotate_version(77);
++                REQUEST
++            }
++            4 => {
++                engine
++                    .doc()
++                    .insert_text(
++                        &crate::EditCtx::local("", ""),
++                        crate::Position::new("body", 2),
++                        "y",
++                        crate::FormatPolicy::Inherit,
++                    )
++                    .unwrap();
++                REQUEST
++            }
++            5 => {
++                engine.set_local_lowering(false);
++                REQUEST
++            }
++            6 => {
++                engine.partial_document.set(true);
++                REQUEST
++            }
++            8 => {
++                engine.interactive_pending.set(false);
++                REQUEST
++            }
++            9 => {
++                let version = engine.doc().version();
++                engine.doc().set_media_sources(
++                    crate::media::MediaSources::from_json(r#"{"key":["1","2"],"parts":[["3",0]]}"#)
++                        .unwrap(),
++                );
++                assert_eq!(engine.doc().version(), version);
++                REQUEST
++            }
++            10 => {
++                let version = engine.doc().version();
++                let separator = EditingDoc::new(19803);
++                separator
++                    .create_story("footnote", "Separator", "Normal", "left")
++                    .unwrap();
++                engine.doc().set_note_separator_state(Some(Arc::from(
++                    separator.encode_state_as_update_v1(),
++                )));
++                assert_eq!(engine.doc().version(), version);
++                REQUEST
++            }
++            _ => "{",
++        };
++        let actual = engine.layout_font_requirements_json(request);
++        assert_eq!(engine.font_reuse_hits(), 0, "case {case}");
++        if case == 7 {
++            assert!(actual.is_err());
++            assert!(engine.font_reuse.borrow().is_none());
++        } else {
++            assert_eq!(
++                actual.unwrap(),
++                engine.layout_font_requirements(request, true).unwrap()
++            );
++        }
++    }
++}
++
++#[test]
++fn certified_font_reuse_rejects_missing_proof_and_second_unrendered_update() {
++    let engine = warm("Latin");
++    let bytes = update(&engine, "x", crate::FormatPolicy::Inherit);
++    crate::presence::apply_update_with_typing_inference(engine.doc(), &bytes).unwrap();
++    assert!(engine.take_font_candidate().is_none());
++    engine.layout_font_requirements_json(REQUEST).unwrap();
++    assert_eq!(engine.font_reuse_hits(), 0);
++    let bytes = update(&engine, "y", crate::FormatPolicy::Inherit);
++    assert!(certify(&engine, &bytes));
++    assert!(engine.take_font_candidate().is_none());
++    assert!(engine.font_reuse.borrow().is_none());
++    engine.layout_font_requirements_json(REQUEST).unwrap();
++    assert_eq!(engine.font_reuse_hits(), 0);
++}
++
++#[test]
++fn certified_font_reuse_does_not_store_preview_or_oversized_results() {
++    let engine = warm("Latin");
++    engine.remember_font_result(REQUEST, &"x".repeat(1_048_577));
++    assert!(engine.font_reuse.borrow().is_none());
++    engine.remember_font_result(&" ".repeat(1_048_577), "[]");
++    assert!(engine.font_reuse.borrow().is_none());
++    engine
++        .doc()
++        .set_note_separator_state(Some(Arc::from(vec![0_u8; 1_048_577])));
++    engine.remember_font_result(REQUEST, "[]");
++    assert!(engine.font_reuse.borrow().is_none());
++    engine.doc().set_note_separator_state(None);
++    engine
++        .layout_font_requirements_json(
++            r#"{"bodyStory":"body","renderEnv":{"revisionPreview":{"1:1":"accepted"}}}"#,
++        )
++        .unwrap();
++    assert!(engine.font_reuse.borrow().is_none());
++}
++
++#[test]
++fn certified_font_reuse_maps_raw_insertions_after_leading_tables() {
++    for prefix in 0..=2_u32 {
++        for (text, offset) in [("Latin", 2), ("a😀b", 3), ("سلامa", 2)] {
++            for color in [false, true] {
++                let engine = EngineSession::new(19810);
++                engine.set_local_lowering(true);
++                let para = engine
++                    .doc()
++                    .create_story("body", text, "Normal", "left")
++                    .unwrap();
++                for _ in 0..prefix {
++                    engine
++                        .doc()
++                        .insert_table(
++                            &crate::EditCtx::local("", ""),
++                            crate::Position::new("body", 0),
++                            1,
++                            1,
++                        )
++                        .unwrap();
++                }
++                engine.layout_font_requirements_json(REQUEST).unwrap();
++                let peer = EditingDoc::new(19811);
++                peer.load_state_v1(&engine.doc().encode_state_as_update_v1())
++                    .unwrap();
++                let format = if color {
++                    crate::FormatPolicy::Explicit(BTreeMap::from([(
++                        "textColor".into(),
++                        yrs::Any::from("ff0000"),
++                    )]))
++                } else {
++                    crate::FormatPolicy::Inherit
++                };
++                peer.insert_text(
++                    &crate::EditCtx::local("", ""),
++                    crate::Position::new("body", prefix + offset),
++                    "x",
++                    format,
++                )
++                .unwrap();
++                let bytes = peer
++                    .encode_diff_v1(&engine.doc().encode_state_vector_v1())
++                    .unwrap();
++                let cached = engine.take_font_candidate();
++                assert!(cached.is_some());
++                let watch = crate::mutation_proof::UpdateWatch::new(engine.doc());
++                crate::presence::apply_update_with_typing_inference(engine.doc(), &bytes).unwrap();
++                let proof = watch.finish(engine.doc());
++                let insertion = proof.insertion().unwrap();
++                assert_eq!(insertion.offset, prefix + offset);
++                let state = engine.doc().encode_state_as_update_v1();
++                let vector = engine.doc().encode_state_vector_v1();
++                let stats = engine.stats();
++                let rebuilt = {
++                    let render = engine.render.borrow();
++                    let body = render.stories.get("body").unwrap();
++                    let mapped = body.local.offset(&para, insertion.start).unwrap();
++                    assert_eq!(mapped, offset);
++                    if prefix > 0 {
++                        assert_ne!(mapped, insertion.offset);
++                    }
++                    let txn = engine.doc().yrs_doc().transact();
++                    let edit = crate::bridge::local::TextEdit {
++                        paragraph: para.clone(),
++                        offset: mapped,
++                        removed: 0,
++                        text: insertion.text.clone(),
++                        attributes: Some(insertion.attributes.clone()),
++                        epochs: (body.doc_epoch, engine.doc_epoch()),
++                        delete_bounds: None,
++                    };
++                    body.local
++                        .rebuild_paragraph(body.blocks.shared(), &txn, &RenderEnv::default(), &edit)
++                        .unwrap()
++                        .paragraph
++                };
++                let full = crate::bridge::yrs_doc_to_layout_blocks(
++                    engine.doc(),
++                    "body",
++                    &RenderEnv::default(),
++                )
++                .unwrap();
++                let target = full.iter().find(|block| matches!(block, LayoutBlock::Paragraph(p) if p.id==BlockId::Str(para.clone()))).unwrap();
++                assert_eq!(
++                    serde_json::to_value(LayoutBlock::Paragraph(rebuilt)).unwrap(),
++                    serde_json::to_value(target).unwrap()
++                );
++                assert_eq!(engine.stats(), stats);
++                assert!(
++                    engine.certify_font_update(cached, &proof),
++                    "prefix={prefix}, text={text}, color={color}"
++                );
++                let value = engine.layout_font_requirements_json(REQUEST).unwrap();
++                assert_eq!(engine.font_reuse_hits(), 1);
++                assert_eq!(engine.stats(), stats);
++                assert_eq!(engine.doc().encode_state_as_update_v1(), state);
++                assert_eq!(engine.doc().encode_state_vector_v1(), vector);
++                assert_eq!(
++                    value,
++                    engine.layout_font_requirements_json(REQUEST).unwrap()
++                );
++            }
++        }
++    }
++}
++
++#[test]
++fn font_snapshot_preserves_consecutive_proofs_without_resident_writes() {
++    for (old, text) in [
++        ("Latin", "x"),
++        ("骨Latin", "界"),
++        ("سلامLatin", "ع"),
++        ("Latin", "😀"),
++    ] {
++        let engine = warm(old);
++        assert!(engine.has_font_snapshot());
++        let resident =
++            serde_json::to_value(engine.render.borrow().stories["body"].blocks.as_ref()).unwrap();
++        let map = format!("{:?}", engine.render.borrow().stories["body"].map);
++        let seeds = format!("{:?}", engine.render.borrow().stories["body"].local);
++        let generation = engine.render.borrow().generation;
++        for step in 1..=8 {
++            let bytes = update(&engine, text, crate::FormatPolicy::Inherit);
++            assert!(certify(&engine, &bytes), "{old}/{text}/{step}");
++            let state = engine.doc().encode_state_as_update_v1();
++            let vector = engine.doc().encode_state_vector_v1();
++            let stats = engine.stats();
++            let actual = engine.layout_font_requirements_json(REQUEST).unwrap();
++            assert_eq!(engine.font_reuse_hits(), step);
++            assert_eq!(engine.stats(), stats);
++            assert_eq!(engine.doc().encode_state_as_update_v1(), state);
++            assert_eq!(engine.doc().encode_state_vector_v1(), vector);
++            assert_eq!(
++                serde_json::to_value(engine.render.borrow().stories["body"].blocks.as_ref())
++                    .unwrap(),
++                resident
++            );
++            assert_eq!(
++                format!("{:?}", engine.render.borrow().stories["body"].map),
++                map
++            );
++            assert_eq!(
++                format!("{:?}", engine.render.borrow().stories["body"].local),
++                seeds
++            );
++            assert_eq!(engine.render.borrow().generation, generation);
++            let oracle = EngineSession::new(19801);
++            oracle.doc().load_state_v1(&state).unwrap();
++            assert_eq!(
++                actual,
++                oracle.layout_font_requirements_json(REQUEST).unwrap()
++            );
++        }
++    }
++}
++
++#[test]
++fn font_snapshot_boundaries_and_new_script_force_full_query() {
++    for kind in ["stappen", "bytes", "nieuw-schrift", "layout"] {
++        let engine = warm("Latin");
++        for _ in 0..3 {
++            let bytes = update(&engine, "x", crate::FormatPolicy::Inherit);
++            assert!(certify(&engine, &bytes));
++            engine.layout_font_requirements_json(REQUEST).unwrap();
++        }
++        if kind == "stappen" {
++            engine.exhaust_font_snapshot(false);
++        }
++        if kind == "bytes" {
++            engine.exhaust_font_snapshot(true);
++        }
++        if kind == "layout" {
++            engine
++                .lower_story_json("body", &RenderEnv::default())
++                .unwrap();
++        }
++        let text = if kind == "nieuw-schrift" { "骨" } else { "x" };
++        let bytes = update(&engine, text, crate::FormatPolicy::Inherit);
++        assert!(!certify(&engine, &bytes), "{kind}");
++        let state = engine.doc().encode_state_as_update_v1();
++        let vector = engine.doc().encode_state_vector_v1();
++        let oracle = EngineSession::new(19801);
++        oracle.doc().load_state_v1(&state).unwrap();
++        assert_eq!(
++            engine.layout_font_requirements_json(REQUEST).unwrap(),
++            oracle.layout_font_requirements_json(REQUEST).unwrap()
++        );
++        assert_eq!(engine.font_reuse_hits(), 3);
++        assert_eq!(engine.doc().encode_state_as_update_v1(), state);
++        assert_eq!(engine.doc().encode_state_vector_v1(), vector);
++    }
++}
+--- /dev/null
++++ b/crates/docx-edit/src/mutation_proof.rs
+@@ -0,0 +1,256 @@
++use std::collections::BTreeSet;
++use std::sync::{Arc, Mutex};
++
++use serde::Serialize;
++use yrs::types::{DeepObservable, Delta, Event, PathSegment};
++use yrs::{Any, BranchID, Out, ReadTxn, Transact};
++
++use crate::{CommitHook, EditingDoc};
++
++#[derive(Default, Serialize)]
++struct Observed {
++    commits: u32,
++    text_events: u32,
++    insertions: u32,
++    start: Option<u32>,
++    text: Option<String>,
++    attribute_keys: Vec<String>,
++    #[serde(skip)]
++    attributes: yrs::types::Attrs,
++    roots: BTreeSet<String>,
++    reasons: BTreeSet<&'static str>,
++}
++
++#[derive(Serialize)]
++pub(crate) struct Proof {
++    accepted: bool,
++    before_epoch: u64,
++    after_epoch: u64,
++    paragraph: Option<String>,
++    offset: Option<u32>,
++    observed: Observed,
++    #[serde(skip)]
++    candidate: Option<Insertion>,
++}
++
++pub(crate) struct Insertion {
++    pub(crate) before_epoch: u64,
++    pub(crate) after_epoch: u64,
++    pub(crate) start: u32,
++    pub(crate) offset: u32,
++    pub(crate) paragraph: String,
++    pub(crate) text: String,
++    pub(crate) attributes: yrs::types::Attrs,
++}
++
++impl Proof {
++    pub(crate) fn insertion(&self) -> Option<&Insertion> {
++        self.candidate.as_ref()
++    }
++}
++
++pub(crate) struct UpdateWatch {
++    state: Arc<Mutex<Observed>>,
++    before_epoch: u64,
++    before_roots: Option<Vec<String>>,
++    before_index: Option<Arc<crate::segments::ParagraphIndex>>,
++    pending_before: bool,
++    subscription: Option<yrs::Subscription>,
++    hook: CommitHook,
++}
++
++fn roots(doc: &EditingDoc) -> Option<Vec<String>> {
++    let txn = doc.yrs_doc().transact();
++    let mut names: Vec<_> = txn
++        .root_refs()
++        .take(33)
++        .map(|(name, _)| name.to_owned())
++        .collect();
++    if names.len() > 32 || names.iter().any(|name| name.len() > 256) {
++        return None;
++    }
++    names.sort();
++    Some(names)
++}
++
++impl UpdateWatch {
++    pub(crate) fn new(doc: &EditingDoc) -> Self {
++        let state = Arc::new(Mutex::new(Observed::default()));
++        let recording = Arc::clone(&state);
++        let subscription = {
++            let txn = doc.yrs_doc().transact();
++            txn.get_map(crate::STORIES).map(|stories| stories.observe_deep(move |txn, events| {
++                let mut state = recording.lock().unwrap();
++                for event in events.iter() {
++                    let Event::Text(event) = event else {
++                        state.reasons.insert("non_text_event");
++                        continue;
++                    };
++                    state.text_events = state.text_events.saturating_add(1);
++                    if state.text_events > 32 {
++                        state.reasons.insert("event_bound");
++                        continue;
++                    }
++                    let path = event.path();
++                    if path.len() != 1 || !matches!(path.front(), Some(PathSegment::Key(key)) if key.as_ref() == "body") {
++                        state.reasons.insert("not_body_text");
++                    }
++                    let mut index = 0_u32;
++                    for delta in event.delta(txn) {
++                        match delta {
++                            Delta::Retain(length, attributes) => {
++                                if attributes.is_some() {
++                                    state.reasons.insert("retained_format_change");
++                                }
++                                index = index.saturating_add(*length);
++                            }
++                            Delta::Deleted(_) => {
++                                state.reasons.insert("deletion");
++                            }
++                            Delta::Inserted(Out::Any(Any::String(text)), attributes) => {
++                                state.insertions = state.insertions.saturating_add(1);
++                                let units = text.encode_utf16().count();
++                                if units == 0 || units > 4096 || text.chars().any(|c| matches!(c, '\r' | '\n')) {
++                                    state.reasons.insert("text_boundary");
++                                } else if state.insertions == 1 {
++                                    state.start = Some(index);
++                                    state.text = Some(text.to_string());
++                                }
++                                if let Some(attributes) = attributes {
++                                    if attributes.len() > 32 || attributes.keys().any(|key| key.len() > 128) {
++                                        state.reasons.insert("attribute_bound");
++                                    } else {
++                                        state.attribute_keys = attributes.keys().map(|key| key.to_string()).collect();
++                                        state.attribute_keys.sort();
++                                        state.attributes = (**attributes).clone();
++                                    }
++                                }
++                                index = index.saturating_add(u32::try_from(units).unwrap_or(u32::MAX));
++                            }
++                            Delta::Inserted(_, _) => {
++                                state.reasons.insert("embedded_content");
++                                index = index.saturating_add(1);
++                            }
++                        }
++                    }
++                }
++            }))
++        };
++        let recording = Arc::clone(&state);
++        let hook = doc.observe_commit(move |txn| {
++            if txn.before_state() == txn.after_state() && txn.delete_set().is_empty() {
++                return;
++            }
++            let mut state = recording.lock().unwrap();
++            state.commits = state.commits.saturating_add(1);
++            let mut found_root = false;
++            for branch in txn.changed_parent_types() {
++                if let BranchID::Root(name) = branch.id() {
++                    found_root = true;
++                    if state.roots.len() >= 32 {
++                        state.reasons.insert("root_bound");
++                        break;
++                    }
++                    if name.len() > 256 {
++                        state.reasons.insert("root_name_bound");
++                        continue;
++                    }
++                    state.roots.insert(name.to_string());
++                    if name.as_ref() != crate::STORIES {
++                        state.reasons.insert("other_root");
++                    }
++                }
++            }
++            if !found_root {
++                state.reasons.insert("missing_root_event");
++            }
++        });
++        Self {
++            state,
++            before_epoch: doc.committed_epoch(),
++            before_roots: roots(doc),
++            before_index: doc.paragraph_index("body").ok(),
++            pending_before: doc.holds_pending_update(),
++            subscription,
++            hook,
++        }
++    }
++
++    pub(crate) fn finish(self, doc: &EditingDoc) -> Proof {
++        let Self {
++            state,
++            before_epoch,
++            before_roots,
++            before_index,
++            pending_before,
++            subscription,
++            hook,
++        } = self;
++        drop(subscription);
++        drop(hook);
++        let mut observed = std::mem::take(&mut *state.lock().unwrap());
++        if observed.attribute_keys.iter().any(|key| {
++            matches!(
++                key.as_str(),
++                "ins" | "del" | "rPrIns" | "rPrDel" | "moveFrom" | "moveTo"
++            )
++        }) {
++            observed.reasons.insert("revision_attributes");
++        }
++        let after_epoch = doc.committed_epoch();
++        if before_roots.is_none() || roots(doc) != before_roots {
++            observed.reasons.insert("root_set_changed");
++        }
++        if pending_before || doc.holds_pending_update() {
++            observed.reasons.insert("pending_update");
++        }
++        if observed.commits != 1 || after_epoch != before_epoch.wrapping_add(1) {
++            observed.reasons.insert("commit_boundary");
++        }
++        if observed.text_events != 1 || observed.insertions != 1 {
++            observed.reasons.insert("not_one_insertion");
++        }
++        if observed.roots.len() != 1 || !observed.roots.contains(crate::STORIES) {
++            observed.reasons.insert("not_one_root");
++        }
++        let (paragraph, offset) = (|| {
++            let start = observed.start?;
++            let before = before_index.as_ref()?.para_at(start)?;
++            let after_index = doc.paragraph_index("body").ok()?;
++            let after = after_index.para_at(start)?;
++            if before.para_id != after.para_id
++                || before.start != after.start
++                || start < before.node_start
++                || before
++                    .pilcrow
++                    .checked_add(observed.text.as_ref()?.encode_utf16().count() as u32)
++                    != Some(after.pilcrow)
++            {
++                return None;
++            }
++            Some((Some(before.para_id.to_string()), Some(start - before.start)))
++        })()
++        .unwrap_or_else(|| {
++            observed.reasons.insert("paragraph_boundary");
++            (None, None)
++        });
++        let candidate = observed.reasons.is_empty().then(|| Insertion {
++            before_epoch,
++            after_epoch,
++            start: observed.start.unwrap(),
++            offset: offset.unwrap(),
++            paragraph: paragraph.clone().unwrap(),
++            text: observed.text.clone().unwrap(),
++            attributes: observed.attributes.clone(),
++        });
++        Proof {
++            accepted: observed.reasons.is_empty(),
++            candidate,
++            before_epoch,
++            after_epoch,
++            paragraph,
++            offset,
++            observed,
++        }
++    }
++}
