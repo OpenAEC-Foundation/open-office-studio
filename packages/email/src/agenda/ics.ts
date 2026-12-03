@@ -68,6 +68,8 @@ const WINDOWS: Record<string, string> = {
   "China Standard Time": "Asia/Shanghai",
   "Tokyo Standard Time": "Asia/Tokyo",
   "AUS Eastern Standard Time": "Australia/Sydney",
+  "Canberra, Melbourne, Sydney": "Australia/Sydney",
+  "Kuala Lumpur, Singapore": "Asia/Singapore",
   "UTC": "UTC",
   "Coordinated Universal Time": "UTC",
 };
@@ -294,7 +296,7 @@ export function leesIcs(tekst: string): IcsUitkomst {
     if (!r) continue;
     if (zoneblok) {
       zoneblok.push(ruw);
-      if (r.naam === "TZID") zoneblokken.set(r.waarde.trim(), zoneblok);
+      if (r.naam === "TZID") zoneblokken.set(r.waarde.trim().replace(/\\,/g, ","), zoneblok);
       if (r.naam === "END" && r.waarde.toUpperCase() === "VTIMEZONE") zoneblok = null;
       continue;
     }
@@ -700,7 +702,7 @@ export function schrijfIcs(alle: Afspraak[], opties: SchrijfOpties = {}): string
   const eigenTzid = (a: Afspraak) => {
     if (a.heleDag) return undefined;
     const bron = a.zoneblok?.map(leesRegel).find((r) => r?.naam === "TZID")?.waarde.trim();
-    if (bron) return bron;
+    if (bron) return bron.replace(/\\,/g, ",");
     const iana = a.herhaling ? ianaZone(a.tijdzone) : null;
     return iana && iana !== zone ? iana : undefined;
   };
@@ -732,7 +734,9 @@ export function schrijfIcs(alle: Afspraak[], opties: SchrijfOpties = {}): string
       continue;
     }
     const tzid = eigenTzid(a);
-    const tijd = (naam: string, d: Date, heleDag: boolean) => (tzid && !heleDag ? `${naam};TZID=${tzid}:${icsInZone(d, ianaZone(tzid) ?? "")}` : inZone(naam, d, heleDag));
+    // In een parameter horen komma’s binnen aanhalingstekens, ook bij oude Outlook-zones.
+    const zoneParam = tzid && /[,:;]/.test(tzid) ? `"${tzid}"` : tzid;
+    const tijd = (naam: string, d: Date, heleDag: boolean) => (tzid && !heleDag ? `${naam};TZID=${zoneParam}:${icsInZone(d, ianaZone(tzid) ?? "")}` : inZone(naam, d, heleDag));
     regels.push("BEGIN:VEVENT", `UID:${uid}`, `DTSTAMP:${icsUtc(nu)}`);
     if (vervangt) regels.push(tijd("RECURRENCE-ID", leesTijd(vervangt), a.heleDag));
     regels.push(tijd("DTSTART", leesTijd(a.begin), a.heleDag), tijd("DTEND", leesTijd(a.eind), a.heleDag));

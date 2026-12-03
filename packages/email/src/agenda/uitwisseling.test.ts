@@ -157,3 +157,20 @@ it.each([
   expect(new Date(afspraak.begin).toISOString()).toBe(verwacht);
   expect(leesIcs(schrijfIcs([afspraak])).afspraken[0].begin).toBe(afspraak.begin);
 });
+
+it.each([
+  ["Canberra, Melbourne, Sydney", "Australia/Sydney", "20090310T093000", "2009-03-09T22:30:00.000Z"],
+  ["Kuala Lumpur, Singapore", "Asia/Singapore", "20081031T093000", "2008-10-31T01:30:00.000Z"],
+])("behoudt tijdstip en zoneblok van een oude Outlook-stedenlijst (%s)", (naam, iana, klok, utc) => {
+  const bronId = naam.replace(/,/g, "\\,");
+  const zoneblok = ["BEGIN:VTIMEZONE", `TZID:${bronId}`, "X-BRON:zoneproef", "END:VTIMEZONE"];
+  const bron = ["BEGIN:VCALENDAR", "VERSION:2.0", ...zoneblok, "BEGIN:VEVENT", "UID:zoneproef",
+    `DTSTART;TZID="${naam}":${klok}`, "RRULE:FREQ=WEEKLY", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const [afspraak] = leesIcs(bron).afspraken;
+  expect(afspraak.tijdzone).toBe(iana);
+  expect(new Date(afspraak.begin).toISOString()).toBe(utc);
+  const exportTekst = schrijfIcs([afspraak], { zone: "UTC" });
+  expect(exportTekst).toContain(zoneblok.join("\r\n"));
+  expect(exportTekst).toContain(`DTSTART;TZID="${naam}":${klok}`);
+  expect(leesIcs(exportTekst).afspraken[0].begin).toBe(afspraak.begin);
+});
