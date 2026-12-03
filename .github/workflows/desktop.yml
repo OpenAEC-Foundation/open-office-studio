@@ -167,7 +167,9 @@ jobs:
           python scripts/controleer-macos-koppelingen.py --rapport .local/pakketcontrole-macOS.json
       - name: Bestanden native via macOS openen bij starten en in de draaiende app
         if: runner.os == 'macOS'
-        run: python scripts/proef-macos-openen.py --rapport .local/pakketcontrole-macOS-openen.json
+        run: |
+          command -v tesseract || HOMEBREW_NO_AUTO_UPDATE=1 brew install tesseract
+          python scripts/proef-macos-openen.py --rapport .local/pakketcontrole-macOS-openen.json
       - name: Linux-installers werkelijk uitpakken en controleren
         if: runner.os == 'Linux'
         run: python scripts/controleer-installers.py --platform linux --rapport .local/pakketcontrole-Linux.json

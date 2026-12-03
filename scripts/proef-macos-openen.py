@@ -98,8 +98,19 @@ def toets_document(app, programma, lezer, doel, rapportpad, rapport):
                         titel = subprocess.check_output([lezer, "ax-title", str(pids[0])], text=True, timeout=10).strip()
                         meting = {"seconden": seconden, "lint": lint, "documenttekst": lichaam, "axTitelNaOpname": titel,
                                   "sha256": hashlib.sha256(pad.read_bytes()).hexdigest()}
-                        meting["scherm"] = {"seconden": schermtijd, "regio": regio,
-                            "lint": writer_lint_zichtbaar(schermtekst), "documenttekst": leesbaar(schermtekst, doel),
+                        schermlint = writer_lint_zichtbaar(schermtekst)
+                        schermlichaam = leesbaar(schermtekst, doel)
+                        lintlezer = "Vision"
+                        # Vision mist soms de kleine lintlabels in de compositie. Dezelfde
+                        # twee lintgroepen moeten ook bij de onafhankelijke lezer herkenbaar zijn.
+                        if lint and lichaam and schermlichaam and not schermlint:
+                            andere_tekst = subprocess.check_output(
+                                ["tesseract", scherm, "stdout", "-l", "eng"], text=True,
+                                stderr=subprocess.DEVNULL, timeout=15)
+                            schermlint = writer_lint_zichtbaar(andere_tekst)
+                            lintlezer = "Tesseract"
+                        meting["scherm"] = {"seconden": schermtijd, "regio": regio, "lintlezer": lintlezer,
+                            "lint": schermlint, "documenttekst": schermlichaam,
                             "sha256": hashlib.sha256(scherm.read_bytes()).hexdigest()}
                         metingen.append(meting)
                         if eerste is None:
