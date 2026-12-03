@@ -282,6 +282,38 @@ describe("round-trip met de echte engines", () => {
     const bewerkt = bewerkGrafiek(opgeslagen, "xlsx", lijst[0].chartPad, { ...voorbeeld("vlak"), titel: "Nieuw" });
     expect(lijstGrafieken(bewerkt, "xlsx")[0]).toMatchObject({ soort: "vlak", titel: "Nieuw" });
   });
+  it("XLSX: na het wijzigen van de brondata ververst de engine de grafiekcache bij opslaan (#66)", async () => {
+    const xlsx = await import("@betteroffice/xlsx");
+    await xlsx.initWasm(readFileSync("node_modules/@betteroffice/xlsx/dist/generated/xlsx_wasm_bg.wasm"));
+    // Gegevens in de cellen zetten, dan een zwevende grafiek erop.
+    let boek = xlsx.openWorkbook(lees("public/templates/nieuw.xlsx"));
+    const blad = boek.sheetInfo().sheetNames[0];
+    const raster = [["", "Beton", "Staal"], ["2024", "12", "8"], ["2025", "14", "9"]];
+    boek.editCells(0, raster.flatMap((r, row) => r.map((input, col) => ({ row, col, input }))));
+    const basis = boek.save();
+    boek.dispose();
+    const model = standaardModel({ soort: "kolom", ...gegevensUitRaster(raster, herkenKoppen(raster), { blad, top: 0, left: 0 }) });
+    const r = voegGrafiekToeXlsx(basis, model, { blad: 0, col: 5, row: 1 });
+    // Brondata wijzigen in de engine en opslaan.
+    boek = xlsx.openWorkbook(r.bytes);
+    boek.editCell(0, 1, 1, "77");
+    boek.editCell(0, 2, 2, "=B3*2");
+    boek.editCell(0, 0, 1, "Hout");
+    boek.editCell(0, 2, 0, "2030");
+    const opgeslagen = boek.save();
+    boek.dispose();
+    const xml = delen(opgeslagen)[r.chartPad];
+    expect(xml).toContain("<c:v>77</c:v>");
+    expect(xml).toContain("<c:v>28</c:v>");
+    expect(xml).toContain("<c:v>Hout</c:v>");
+    expect(xml).toContain("<c:v>2030</c:v>");
+    const terug = lijstGrafieken(opgeslagen, "xlsx")[0];
+    const gelezen = leesGrafiekXml(xml).model;
+    expect(terug.chartPad).toBe(r.chartPad);
+    expect(gelezen.reeksen.map((x) => x.waarden)).toEqual([[77, 14], [8, 28]]);
+    expect(gelezen.reeksen[0].naam).toBe("Hout");
+    expect(gelezen.categorieen).toEqual(["2024", "2030"]);
+  });
   it("XLSX: de engine laat tot de hoek van een nieuwe grafiek naast de gegevens scrollen", async () => {
     const xlsx = await import("@betteroffice/xlsx");
     await xlsx.initWasm(readFileSync("node_modules/@betteroffice/xlsx/dist/generated/xlsx_wasm_bg.wasm"));

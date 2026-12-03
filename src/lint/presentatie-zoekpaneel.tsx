@@ -9,7 +9,7 @@ import { useTranslation } from "react-i18next";
 import type { PptxEditorApi } from "@betteroffice/pptx-react";
 import { formatGetal } from "../i18n/opmaak";
 import { huidigeIndex } from "./presentatie-acties";
-import { notitieTekst } from "../presentatie/notitiesModel";
+import { notitieTekst, type NotitieDocument } from "../presentatie/notitiesModel";
 import { rijkeNotitieSessie } from "../presentatie/notitiesSessie";
 import {
   metNotities,
@@ -158,12 +158,40 @@ export function PresentatieZoeken({
     return gedaan ? `${t("presentation.find.replacedCurrent")} ${volgende}` : volgende;
   };
 
+  /**
+   * De notitiewijzigingen voor Alles vervangen: per dia het nieuwe document.
+   * Ze gaan met de dia's in één transactie mee, zodat één keer ongedaan maken
+   * alles terugzet (#29).
+   */
+  const notitieWijzigingen = (treffers: readonly Treffer[]) => {
+    const uit: { index: number; doc: NotitieDocument }[] = [];
+    let aantal = 0;
+    for (const dia of new Set(treffers.map((x) => x.dia))) {
+      const n = sessie!.lees(dia - 1);
+      if (n.error) continue;
+      const r = vervangInNotitie(n.doc, treffers.filter((x) => x.dia === dia), door);
+      if (!r.aantal) continue;
+      uit.push({ index: dia - 1, doc: r.doc });
+      aantal += r.aantal;
+    }
+    return { uit, aantal };
+  };
+
   const allesVervangen = async () => {
     const uitkomst = await zoekNu();
-    // Eerst de dia's (één transactie); lukt dat niet, dan blijven ook de notities ongemoeid.
-    const aantal =
-      (await vervang(api, uitkomst, uitkomst.treffers.filter((x) => !x.notitie), door)) +
-      vervangNotities(uitkomst.treffers.filter((x) => x.notitie));
+    const inNotities = uitkomst.treffers.filter((x) => x.notitie);
+    const notitie = sessie && inNotities.length ? notitieWijzigingen(inNotities) : { uit: [], aantal: 0 };
+    const koppeling = notitie.uit.length ? sessie!.gekoppeld(notitie.uit) : null;
+    // Dia's en notities in één transactie; lukt die niet, dan blijft alles ongemoeid.
+    const inDias = await vervang(
+      api,
+      uitkomst,
+      uitkomst.treffers.filter((x) => !x.notitie),
+      door,
+      koppeling?.stappen ?? [],
+    );
+    koppeling?.vastleggen();
+    const aantal = inDias + notitie.aantal;
     huidig.current = null;
     return aantal
       ? t("presentation.find.replacedAll", { number: formatGetal(aantal) })

@@ -1062,7 +1062,8 @@
       "all": "De hele agenda",
       "selected": "Alleen de gekozen afspraak",
       "everything": "Alle agenda's",
-      "oneCalendar": "Alleen deze agenda"
+      "oneCalendar": "Alleen deze agenda",
+      "privateDetails": "Details van privé-afspraken meesturen (anders staat er ‘{{busy}}’)"
     },
     "sidePane": "Zijpaneel",
     "calendars": "Agenda's",
@@ -1070,7 +1071,7 @@
     "timeZone": {
       "label": "Tijdzone",
       "system": "Systeem ({{zone}})",
-      "hint": "Tijden worden getoond in {{system}}; exporteren gebruikt {{zone}}."
+      "hint": "Tijden worden getoond en ingevoerd in {{zone}}; deze computer gebruikt {{system}}."
     },
     "weekNumber": "Week {{week}}",
     "empty": "Geen afspraken in deze periode. Dubbelklik of sleep in het raster om er een te maken.",
@@ -1108,9 +1109,11 @@
       "free": "Je bent vrij",
       "conflicts": "Botst met afspraken in je agenda: {{count}}",
       "notInvited": "Je staat niet op de deelnemerslijst",
-      "privateText": "Deze afspraak is privé. Wil je de omschrijving en de locatie meesturen in de uitnodiging?",
+      "privateBusy": "Deze afspraak is privé. Anderen zien alleen ‘{{busy}}’, zonder omschrijving en locatie, tenzij je de details bewust meestuurt.",
       "privateInclude": "Meesturen",
-      "privateOmit": "Weglaten"
+      "privateOmit": "Weglaten",
+      "cancelSendDetails": "Met details afzeggen",
+      "removedText": "Van de deelnemerslijst gehaald: {{names}}. Wil je hun een afzegging sturen?"
     },
     "dialog": {
       "newTitle": "Nieuwe afspraak",
@@ -1264,7 +1267,8 @@
       "errorKeychain": "De sleutelhanger van het besturingssysteem is niet beschikbaar; het wachtwoord kan niet veilig worden bewaard.",
       "conflict": "‘{{title}}’ is op de server door iemand anders gewijzigd. De versie van de server staat er weer; je eigen wijziging is niet bewaard.",
       "writeFailed": "‘{{title}}’ kon niet naar de server worden geschreven: {{detail}}",
-      "removeText": "‘{{name}}’ niet meer tonen? De afspraken blijven op de server staan."
+      "removeText": "‘{{name}}’ niet meer tonen? De afspraken blijven op de server staan.",
+      "pending": "Wacht op de server: {{n}}"
     },
     "task": {
       "new": "Nieuwe taak",
@@ -1278,6 +1282,7 @@
     "search": {
       "label": "Afspraken zoeken",
       "none": "Geen afspraken gevonden"
-    }
+    },
+    "busy": "Bezet"
   }
 }

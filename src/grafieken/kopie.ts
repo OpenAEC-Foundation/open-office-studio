@@ -7,7 +7,9 @@ import { maakOnderdeelKopie } from "../pakket/kopieren";
 import {
   bewerkGrafiek,
   leesGrafiek,
+  voegGrafiekToeDocx,
   voegGrafiekToePptx,
+  type DocxPlaatsing,
   type Formaat,
 } from "./documenten";
 import { controleerModel, leesGetal, type GrafiekModel } from "./model";
@@ -86,18 +88,22 @@ export function leesGrafiekKopie(tekst: string) {
   controleerModel(gelezen.model);
   return gelezen;
 }
-export function plakGrafiekKopie(
-  bytes: Uint8Array,
+/**
+ * Zet de grafiek uit de kopie in het doel: `voegToe` maakt het grafiekdeel aan,
+ * daarna vervangt de kopie (met zijn eigen relaties) het tijdelijke gegevensblad.
+ */
+function plakIn<R extends { bytes: Uint8Array; chartPad: string }>(
   tekst: string,
-  dia: number,
-  model?: GrafiekModel,
-) {
+  formaat: "docx" | "pptx",
+  model: GrafiekModel | undefined,
+  voegToe: (data: GrafiekModel) => R,
+): R {
   const bron = pakketVanTekst(tekst),
     gelezen = leesGrafiek(bron.inpakken(), ROOT);
   if (!gelezen.bewerkbaar) throw fout();
   const data = model ?? gelezen.model;
   controleerModel(data);
-  const r = voegGrafiekToePptx(bytes, data, { dia }),
+  const r = voegToe(data),
     doel = new Pakket(r.bytes);
   // Verwijder alleen het zojuist gegenereerde tijdelijke gegevensblad en zijn relaties.
   for (const rel of doel
@@ -113,10 +119,31 @@ export function plakGrafiekKopie(
   kopieer(bron, doel, ROOT, r.chartPad);
   return {
     ...r,
-    bytes: bewerkGrafiek(doel.inpakken(), "pptx", r.chartPad, data),
+    bytes: bewerkGrafiek(doel.inpakken(), formaat, r.chartPad, data),
   };
 }
-
+/** Plak een grafiekkopie op een dia van een presentatie. */
+export function plakGrafiekKopie(
+  bytes: Uint8Array,
+  tekst: string,
+  dia: number,
+  model?: GrafiekModel,
+) {
+  return plakIn(tekst, "pptx", model, (data) =>
+    voegGrafiekToePptx(bytes, data, { dia }),
+  );
+}
+/** Plak een grafiekkopie in een tekstdocument, na (of in) de alinea van de plaatsing. */
+export function plakGrafiekKopieDocx(
+  bytes: Uint8Array,
+  tekst: string,
+  plaatsing: DocxPlaatsing = {},
+  model?: GrafiekModel,
+) {
+  return plakIn(tekst, "docx", model, (data) =>
+    voegGrafiekToeDocx(bytes, data, plaatsing),
+  );
+}
 /** Lees de huidige broncellen in één begrensde batch; oude grafiekcaches zijn niet leidend. */
 export async function actueleGrafiek(
   api: Pick<XlsxEditorApi, "handle" | "readCells">,

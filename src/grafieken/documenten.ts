@@ -87,6 +87,33 @@ function hoofdDeel(pakket: Pakket) {
   return Pakket.doelPad("", rel.target);
 }
 
+/**
+ * De zes accentkleuren uit het thema van het document (hex zonder #), voor
+ * kleurstalen in het grafiekvenster. Leeg als er geen (leesbaar) thema is.
+ */
+export function leesThemakleuren(bytes: Uint8Array): string[] {
+  try {
+    const pakket = new Pakket(bytes);
+    const nummer = (n: string) => Number(/(\d+)\.xml$/.exec(n)?.[1] ?? 0);
+    const thema = pakket
+      .namen()
+      .filter((n) => /^(xl|word|ppt)\/theme\/theme\d*\.xml$/.test(n))
+      .sort((a, b) => nummer(a) - nummer(b))[0];
+    if (!thema) return [];
+    const schema = zoekAlle(leesXml(pakket.lees(thema)), "clrScheme")[0];
+    if (!schema) return [];
+    const uit: string[] = [];
+    for (let i = 1; i <= 6; i++) {
+      const accent = kind(schema, `accent${i}`);
+      const kleur = attr(kind(accent, "srgbClr"), "val") ?? attr(kind(accent, "sysClr"), "lastClr");
+      if (kleur && /^[0-9A-Fa-f]{6}$/.test(kleur)) uit.push(kleur.toUpperCase());
+    }
+    return uit;
+  } catch {
+    return [];
+  }
+}
+
 const grafiekFragment = (rid: string) =>
   `<a:graphicData uri="${GRAFIEK_URI}"><c:chart xmlns:c="${NS_C}" xmlns:r="${NS_R}" r:id="${ontsnap(rid)}"/></a:graphicData>`;
 

@@ -17,7 +17,8 @@ describe("bestanden slepen", () => {
   });
 
   it("geeft een duidelijke melding bij afbeeldingen en onbekende formaten", () => {
-    expect(neerzetMelding("foto.JPG")).toMatch(/afbeelding/);
+    expect(neerzetMelding("foto.JPG")).toMatch(/Zet hem neer op een open, bewerkbaar/);
+    expect(neerzetMelding("scan.TIFF")).toMatch(/TIFF-afbeeldingen worden niet ondersteund/);
     expect(neerzetMelding("setup.exe")).toMatch(/\.exe wordt niet ondersteund/);
     expect(neerzetMelding("LEESMIJ")).toMatch(/niet ondersteund/);
   });

@@ -16,6 +16,7 @@ import { TabelVenster, openTekstNaarTabel, splitsHuidigeTabel } from "./tabel/Ta
 import { kolommenGelijk } from "./tabel/opdrachten";
 import { AfbeeldingVenster, kiesNieuweAfbeelding, leesBeeld } from "./afbeelding/AfbeeldingGroepen";
 import { neergezetteBeelden, zetBeeldenNeer } from "./afbeelding/neerzetten";
+import { alsRasterbeeld } from "./afbeelding/svgNaarPng";
 import { beeldNeerzetten } from "../neerzetBeelden";
 import { MarkeringVoorbeeld, WijzigingenPaneel, wijzigingenWinkel } from "./wijzigingen/Wijzigingen";
 import { usePaneelStaat } from "./zoeken/paneelstaat";
@@ -82,7 +83,7 @@ export function WordHost() {
       !doel.closest("[hidden], [inert]") &&
       !!api()?.commands.getState("insertImage").enabled;
     const zet = (punt: { x: number; y: number }, bestanden: File[]) =>
-      void Promise.all(bestanden.map(async (bestand) => ({ naam: bestand.name, ...(await leesBeeld(bestand)) })))
+      void Promise.all(bestanden.map(async (bestand) => ({ naam: bestand.name, ...(await leesBeeld(await alsRasterbeeld(bestand))) })))
         .then((beelden) => zetBeeldenNeer(api(), punt, beelden))
         .then(() => api()?.focus())
         .catch((error) => recent.meld(fout(error)));

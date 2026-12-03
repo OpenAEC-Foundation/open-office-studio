@@ -174,6 +174,51 @@
   width: 9px;
   height: 9px;
 }
+/* Zonder zijpaneel staat de legenda compact onder het raster (#99). */
+.agenda-legenda.is-compact {
+  flex: none;
+  padding: 4px 10px;
+  background: var(--em-paneel);
+}
+/* Het keuzemenu onder de knop Nieuw (#96). */
+.agenda-nieuwmenu {
+  position: fixed;
+  z-index: 30;
+  display: grid;
+  min-width: 180px;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid var(--em-rand-sterk);
+  border-radius: 7px;
+  background: var(--em-paneel);
+  color: var(--em-tekst);
+  box-shadow: var(--em-schaduw);
+  list-style: none;
+  font-size: 13px;
+}
+.agenda-nieuwmenu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.agenda-nieuwmenu button:hover,
+.agenda-nieuwmenu button:focus-visible {
+  background: var(--em-accent-zacht);
+  outline: none;
+}
+.agenda-nieuwmenu small {
+  margin-inline-start: auto;
+  color: var(--em-tekst-3);
+}
 /* Taken (#96, #97): het vinkje in het raster en de lijst in het zijpaneel. */
 .agenda-taakvinkje {
   display: inline-block;
@@ -494,7 +539,8 @@
 .agenda-blok:not(.is-reeks) {
   cursor: grab;
 }
-.agenda-blok.is-gesleept {
+.agenda-blok.is-gesleept,
+.agenda-balk.is-gesleept {
   opacity: 0.45;
 }
 .agenda-rek {

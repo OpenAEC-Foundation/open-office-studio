@@ -6,6 +6,7 @@ import { PptxEditor, type PptxEditorApi } from "@betteroffice/pptx-react";
 import { PresentatieOpenwijze } from "./presentatie/PresentatieOpenwijze";
 import { werkDianummersBij } from "./presentatie/dianummers";
 import { useAfbeeldingNeerzetten } from "./presentatie/useAfbeeldingNeerzetten";
+import { usePresentatieKlembord } from "./presentatie/useKlembord";
 import { metRijkeNotities } from "./presentatie/notitiesSessie";
 import { RijkeNotitiesPaneel } from "./presentatie/RijkeNotitiesPaneel";
 import type { PptxFontFace } from "@betteroffice/pptx";
@@ -55,6 +56,7 @@ import { tekstSelectiePlugin } from "./lettertypen/koppeling";
 import { installeerFontCitering } from "./lettertypen/canvasFont";
 import { useTekstSpelling } from "./spelling/tekst/useTekstSpelling";
 import { SplitsVenster } from "./rekenblad/SplitsVenster";
+import { laadSplitsing } from "./rekenblad/splitsingBestand";
 import { useRekenbladSpelling } from "./spelling/rekenblad/useRekenbladSpelling";
 import { usePresentatieSpelling } from "./spelling/presentatie/usePresentatieSpelling";
 import { TEKST_PLUGINS } from "./tekst/gedeeld/markering";
@@ -67,6 +69,7 @@ import { herstelLijstvervolg } from "./tekst/lijst/vervolg";
 import { laadTekenobjecten, metTekenAnkers } from "./rekenblad/tekenAnkers";
 import { laadGrafiekbladen } from "./grafieken/ui/Grafiekblad";
 import { maakMarkeringenPlugin } from "./tekst/pagina/Markeringen";
+import { maakOpsommingsplaatjesPlugin } from "./tekst/lijst/Opsommingsplaatjes";
 import { bereidTekstOpslagVoor } from "./tekst/gedeeld/opslagvoorbereiding";
 import { useSamen, useSamenVerbinding } from "./samen/samen";
 import { SamenStatus } from "./samen/SamenStatus";
@@ -253,7 +256,9 @@ export default function OfficeEditor(props: EditorProps) {
     }
   }, [props.soort, props.naam, documentGereed, herladen.sleutel]);
   const markeringenPlugin = useMemo(() => maakMarkeringenPlugin(() => docx.current), []);
-  const tekstPlugins = useMemo(() => [...TEKST_PLUGINS, markeringenPlugin, ...spelling.plugins], [spelling.plugins, markeringenPlugin]);
+  // Afbeelding als opsommingsteken: de engine tekent alleen het terugvalteken (#46).
+  const plaatjesPlugin = useMemo(() => maakOpsommingsplaatjesPlugin(() => docx.current), []);
+  const tekstPlugins = useMemo(() => [...TEKST_PLUGINS, plaatjesPlugin, markeringenPlugin, ...spelling.plugins], [spelling.plugins, markeringenPlugin, plaatjesPlugin]);
   // Tekst: wijzigingen buiten de engine (zoals Bestand › Info) als gewijzigd melden.
   useEffect(
     () => registreerWijziging(herladen.api, () => recent.current.gewijzigd()),
@@ -271,6 +276,7 @@ export default function OfficeEditor(props: EditorProps) {
   );
   usePresentatieStatus(presentatieApi, props.zichtbaar !== false);
   useAfbeeldingNeerzetten(presentatieApi, props.zichtbaar !== false, (f) => recent.current.fout(f));
+  usePresentatieKlembord(presentatieApi, herladen.api, props.zichtbaar !== false, (f) => recent.current.fout(f));
   // Opslaan als gebruikt het actieve blad, de huidige dia en het afdrukvenster.
   useEffect(() => {
     if (props.zichtbaar === false) return;
@@ -414,6 +420,8 @@ export default function OfficeEditor(props: EditorProps) {
       // Na validatie en beveiliging, zodat die ook de groepsbewerking toetsen.
       installeerBladgroep(api.handle);
       bereidRasterWeergave(api, herladenRecent.current.bytes, recent.current.naam);
+      // De gesplitste weergave uit het bestand (#60).
+      laadSplitsing(api.handle, recent.current.naam, herladenRecent.current.bytes);
       setRekenbladApi(api);
       const stopWijziging = registreerWijziging(api.handle, () =>
         recent.current.gewijzigd(),

@@ -91,6 +91,7 @@ describe("cellen verschuiven in een werkmap", () => {
     ].forEach((rij, r) => rij.forEach((tekst, c) => handle.editCell(0, r, c, tekst)));
     const api = {
       handle,
+      commands: { getState: () => ({}) },
       version: async () => handle.version(),
       applyEdits: async (r: Parameters<WorkbookHandle["applyEdits"]>[0]) => handle.applyEdits(r),
     } as unknown as XlsxEditorApi;
@@ -108,7 +109,7 @@ describe("cellen verschuiven in een werkmap", () => {
       ["4", "=A2*2", "6", ""],
     ]);
   });
-  it("voegt een cel in en schuift de kolom omlaag; de formule gaat als tekst mee", async () => {
+  it("voegt een cel in en schuift de kolom omlaag; een verwijzing buiten de kolom blijft staan", async () => {
     const { invoer, doe } = werkmap();
     await doe(b(0, 1, 0, 1), "omlaag");
     expect(invoer("A1:C3")).toEqual([
@@ -120,24 +121,50 @@ describe("cellen verschuiven in een werkmap", () => {
   it("verwijdert cellen naar links en omhoog en maakt de vrijgekomen cellen leeg", async () => {
     const links = werkmap();
     await links.doe(b(1, 0, 1, 0), "links");
+    // A2 is verwijderd: de verwijzing ernaar wordt #REF!.
     expect(links.invoer("A1:C2")).toEqual([
       ["1", "2", "3"],
-      ["=A2*2", "6", ""],
+      ["=#REF!*2", "6", ""],
     ]);
     const omhoog = werkmap();
     await omhoog.doe(b(0, 0, 0, 1), "omhoog");
+    // A2 schuift naar A1 en de formule wijst mee.
     expect(omhoog.invoer("A1:C2")).toEqual([
-      ["4", "=A2*2", "3"],
+      ["4", "=A1*2", "3"],
       ["", "", "6"],
     ]);
   });
-  it("schuift meerdere rijen in één bewerking", async () => {
+  it("schuift meerdere rijen in één bewerking en verwijzingen schuiven mee", async () => {
     const { invoer, doe } = werkmap();
     await doe(b(0, 0, 1, 0), "rechts");
     expect(invoer("A1:D2")).toEqual([
       ["", "1", "2", "3"],
-      ["", "4", "=A2*2", "6"],
+      ["", "4", "=B2*2", "6"],
     ]);
+  });
+  it("past formules buiten het verschoven gebied aan", async () => {
+    const { handle, invoer, doe } = werkmap();
+    handle.editCell(0, 5, 0, "=SUM(A1:C1)+C2");
+    handle.editCell(0, 6, 0, "=B1+A2");
+    await doe(b(0, 1, 0, 1), "rechts");
+    // A1:C1 ligt in de verschoven rij: het eind schuift mee; C2 ligt erbuiten.
+    expect(invoer("A6:A7")).toEqual([["=SUM(A1:D1)+C2"], ["=C1+A2"]]);
+  });
+  it("laat de opmaak met de cellen meeschuiven", async () => {
+    const { handle, doe } = werkmap();
+    const sheetId = handle.sheetInfo().sheetIds[0];
+    handle.applyEdits({
+      expectVersion: handle.version(),
+      steps: [{ op: "patchStyle", target: { sheetId, range: { kind: "a1", a1: "B1" } }, patch: { bold: true } }],
+    });
+    const vet = (a1: string) => JSON.stringify(handle.captureFormat(0, a1).formats[0]).includes('"bold":true');
+    expect(vet("B1")).toBe(true);
+    await doe(b(0, 0, 0, 0), "rechts");
+    expect(vet("C1")).toBe(true);
+    expect(vet("B1")).toBe(false);
+    await doe(b(0, 0, 0, 1), "links");
+    expect(vet("A1")).toBe(true);
+    expect(vet("C1")).toBe(false);
   });
   it("meldt het als inhoud van het blad zou vallen", async () => {
     const { handle, doe } = werkmap();

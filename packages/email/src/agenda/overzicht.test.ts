@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { leesTijd, voorkomens, type Afspraak } from "./model";
 import type { Kalender } from "./opslag";
-import { exportLijst, kalendersoort, metZichtbaarheid, verplaatsVanaf, zoekAfspraken, zoekresultaten } from "./overzicht";
+import { alsBezet, bezetVanAnderen, exportLijst, kalendersoort, losseKeer, weggehaaldeDeelnemers, metZichtbaarheid, verplaatsVanaf, zoekAfspraken, zoekresultaten } from "./overzicht";
 
 const afspraak = (id: string, begin: string, meer: Partial<Afspraak> = {}): Afspraak => ({
   id,
@@ -116,5 +116,42 @@ describe("deze en volgende keren verslepen (#96)", () => {
   it("doet niets bij de eerste keer van de reeks: dan verschuift de hele reeks", () => {
     const reeks = afspraak("r", "2026-11-03T10:00", { herhaling: { freq: "week", interval: 1 } });
     expect(verplaatsVanaf([reeks], keer(reeks, "2026-11-03T10:00"), tijden("2026-11-04T10:00", "2026-11-04T11:00"))).toBeNull();
+  });
+});
+
+describe("privé is voor anderen alleen bezet (#97, #103)", () => {
+  const prive = afspraak("p", "2026-12-03T10:00", { titel: "Tandarts", locatie: "Kerkstraat 1", notitie: "Wortelkanaal", extra: ["CLASS:PRIVATE"], organisator: "a@test", deelnemers: ["b@test"] });
+
+  it("geeft anderen van een privé-afspraak alleen 'bezet' met de tijd", () => {
+    const uit = alsBezet(prive, "Bezet");
+    expect([uit.titel, uit.locatie, uit.notitie, uit.begin, uit.eind]).toEqual(["Bezet", undefined, undefined, prive.begin, prive.eind]);
+    // De deelnemers blijven: een uitnodiging moet hen bereiken.
+    expect(uit.deelnemers).toEqual(["b@test"]);
+    const gewoon = afspraak("g", "2026-12-03T10:00");
+    expect(alsBezet(gewoon, "Bezet")).toBe(gewoon);
+  });
+
+  it("toont een privé-afspraak van iemand anders zonder details, een eigen afspraak gewoon", () => {
+    const vanAnderen = bezetVanAnderen({ ...prive, alleenLezen: true }, "Bezet");
+    expect([vanAnderen.titel, vanAnderen.locatie, vanAnderen.organisator, vanAnderen.deelnemers]).toEqual(["Bezet", undefined, undefined, undefined]);
+    expect(bezetVanAnderen(prive, "Bezet")).toBe(prive);
+    const openbaar = { ...afspraak("o", "2026-12-03T10:00"), alleenLezen: true };
+    expect(bezetVanAnderen(openbaar, "Bezet")).toBe(openbaar);
+  });
+});
+
+describe("afzeggingen voor één keer of één deelnemer (#104)", () => {
+  it("maakt van één keer uit een reeks een losse afspraak met RECURRENCE-ID", () => {
+    const reeks = afspraak("r@test", "2026-12-03T10:00", { herhaling: { freq: "week", interval: 1 }, uitzonderingen: ["2026-12-17T10:00"] });
+    const keer = voorkomens([reeks], leesTijd("2026-12-10T00:00"), leesTijd("2026-12-11T00:00"))[0];
+    const los = losseKeer(keer);
+    expect([los.id, los.begin, los.eind, los.herhaling, los.uitzonderingen]).toEqual(["r@test#2026-12-10T10:00", "2026-12-10T10:00", "2026-12-10T11:00", undefined, undefined]);
+  });
+
+  it("vindt de deelnemers die eraf zijn gehaald", () => {
+    const oud = afspraak("a", "2026-12-03T10:00", { deelnemers: ["Piet@test", "kees@test", "an@test"] });
+    expect(weggehaaldeDeelnemers(oud, { ...oud, deelnemers: ["piet@test"] })).toEqual(["kees@test", "an@test"]);
+    expect(weggehaaldeDeelnemers(oud, oud)).toEqual([]);
+    expect(weggehaaldeDeelnemers(oud, { ...oud, deelnemers: undefined })).toHaveLength(3);
   });
 });

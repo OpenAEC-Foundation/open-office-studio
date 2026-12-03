@@ -7,6 +7,7 @@ import type { DocxEditorRef } from "@betteroffice/docx-react";
 import i18next from "../../i18n/config";
 import { engine } from "../gedeeld/engine.ts";
 import { ONDERSTEUNDE_BEELDEN, passendeMaat } from "./logica.ts";
+import { SVG_SOORT } from "./svgNaarPng.ts";
 
 export interface NeergezetBeeld {
   src: string;
@@ -14,9 +15,9 @@ export interface NeergezetBeeld {
   natuurlijk: { breedte: number; hoogte: number };
 }
 
-/** De bestanden als ze allemaal een ondersteunde afbeelding zijn; anders opent de app ze zelf. */
+/** De bestanden als ze allemaal een ondersteunde afbeelding zijn (SVG wordt PNG); anders opent de app ze zelf. */
 export function neergezetteBeelden<T extends { type: string }>(bestanden: readonly T[]): T[] | null {
-  return bestanden.length && bestanden.every((b) => ONDERSTEUNDE_BEELDEN.includes(b.type)) ? [...bestanden] : null;
+  return bestanden.length && bestanden.every((b) => ONDERSTEUNDE_BEELDEN.includes(b.type) || b.type === SVG_SOORT) ? [...bestanden] : null;
 }
 
 /** Eigenschappen van een nieuw beeld in lijn met de tekst, hooguit zo breed als de tekst. */
@@ -57,4 +58,14 @@ export async function zetBeeldenNeer(ref: DocxEditorRef | null, punt: { x: numbe
     if (!e.weergave.applyYrsCommand({ type: "insertImage", image: beeldInvoer(beeld, breedte) }))
       throw new Error(i18next.t("writer:general.placeCursorFirst"));
   }
+}
+
+/** Voegt geplakte beelden in bij de cursor (#20), via dezelfde engine-opdracht. */
+export async function voegBeeldenInBijCursor(ref: DocxEditorRef | null, beelden: readonly NeergezetBeeld[]) {
+  const e = engine(ref);
+  await e.ref.flushPendingInput();
+  const breedte = tekstbreedte(e.ref);
+  for (const beeld of beelden)
+    if (!e.weergave.applyYrsCommand({ type: "insertImage", image: beeldInvoer(beeld, breedte) }))
+      throw new Error(i18next.t("writer:general.placeCursorFirst"));
 }

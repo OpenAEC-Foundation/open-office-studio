@@ -300,8 +300,10 @@ export interface Bewerking {
   nieuw: boolean;
   /** De versie die hier bekend is. */
   etag?: string;
-  /** De hele afspraak met haar losgemaakte keren, bij "zet". */
+  /** De hele afspraak met haar losgemaakte keren, bij "zet". Bij het weghalen na een verplaatsing: de afspraken zoals ze hier stonden. */
   afspraken: Afspraak[];
+  /** Bij een verplaatsing naar een andere serveragenda (#96): de agenda waar het item heen gaat. Weghalen wacht tot het daar staat. */
+  naar?: string;
 }
 
 const uidVan = (a: Afspraak) => a.id.split("#")[0];
@@ -331,23 +333,27 @@ export function syncBewerkingen(oud: Afspraak[], nieuw: Afspraak[], kalenders: K
   };
   const was = groepeer(oud);
   const wordt = groepeer(nieuw);
-  const uit: Bewerking[] = [];
+  const zetten: Bewerking[] = [];
+  const wissen: Bewerking[] = [];
   const bekend = (groep: Afspraak[], kalender: string) => groep.map((a) => a.bron).find((b) => b && b.href.startsWith(verzameling.get(kalender)!));
-  // Eerst weghalen, dan schrijven: een verplaatsing naar een andere agenda botst dan niet op de UID.
-  for (const [sleutel, groep] of was) {
-    if (wordt.has(sleutel)) continue;
-    const [kalender, uid] = sleutel.split("\n");
-    const bron = bekend(groep, kalender);
-    // Zonder bekend adres is het item nieuw; het gaat alleen weg als het intussen op de server is aangekomen.
-    uit.push({ soort: "wis", kalender, uid, href: bron?.href ?? itemAdres(verzameling.get(kalender)!, uid), nieuw: !bron, ...(bron?.etag ? { etag: bron.etag } : {}), afspraken: [] });
-  }
   for (const [sleutel, groep] of wordt) {
     const vorige = was.get(sleutel);
     if (vorige && JSON.stringify(vorige) === JSON.stringify(groep)) continue;
     const [kalender, uid] = sleutel.split("\n");
     const bron = vorige && bekend(vorige, kalender);
-    uit.push({ soort: "zet", kalender, uid, href: bron?.href ?? itemAdres(verzameling.get(kalender)!, uid), nieuw: !bron, ...(bron?.etag ? { etag: bron.etag } : {}), afspraken: groep });
+    zetten.push({ soort: "zet", kalender, uid, href: bron?.href ?? itemAdres(verzameling.get(kalender)!, uid), nieuw: !bron, ...(bron?.etag ? { etag: bron.etag } : {}), afspraken: groep });
   }
+  for (const [sleutel, groep] of was) {
+    if (wordt.has(sleutel)) continue;
+    const [kalender, uid] = sleutel.split("\n");
+    const bron = bekend(groep, kalender);
+    // Verplaatst naar een andere agenda op een server: hier pas weghalen als het daar staat (#96).
+    const naar = zetten.find((z) => z.uid === uid && z.kalender !== kalender)?.kalender;
+    // Zonder bekend adres is het item nieuw; het gaat alleen weg als het intussen op de server is aangekomen.
+    wissen.push({ soort: "wis", kalender, uid, href: bron?.href ?? itemAdres(verzameling.get(kalender)!, uid), nieuw: !bron, ...(bron?.etag ? { etag: bron.etag } : {}), afspraken: naar ? groep : [], ...(naar ? { naar } : {}) });
+  }
+  // Eerst schrijven, dan weghalen: bij een verplaatsing raakt de afspraak zo nooit kwijt.
+  const uit = [...zetten, ...wissen];
   return uit;
 }
 
@@ -360,6 +366,98 @@ export function zonderVreemdeBron(oud: Afspraak[], nieuw: Afspraak[]): Afspraak[
   const bekend = new Set(oud.map((a) => a.id));
   const vreemd = (a: Afspraak) => !!a.bron && !bekend.has(a.id);
   return nieuw.some(vreemd) ? nieuw.map((a) => (vreemd(a) ? { ...a, bron: undefined } : a)) : nieuw;
+}
+
+/**
+ * Voert de bewerkingen na een wijziging op volgorde uit. Lukt het schrijven
+ * naar de nieuwe agenda van een verplaatsing niet, dan blijft het item in de
+ * oude agenda staan: dat weghalen wordt overgeslagen en komt terug in de
+ * uitkomst, zodat de afspraak hier weer in de oude agenda kan worden gezet.
+ */
+export async function voerOpVolgordeUit(bewerkingen: Bewerking[], voer: (b: Bewerking, verplaatsing: boolean) => Promise<boolean>): Promise<Bewerking[]> {
+  const mislukt = new Set<string>();
+  const terug: Bewerking[] = [];
+  for (const b of bewerkingen) {
+    if (b.soort === "wis" && b.naar) {
+      if (mislukt.has(`${b.naar}\n${b.uid}`)) {
+        terug.push(b);
+        continue;
+      }
+    }
+    const verplaatsing = b.soort === "zet" && bewerkingen.some((w) => w.soort === "wis" && w.naar === b.kalender && w.uid === b.uid);
+    if (!(await voer(b, verplaatsing)) && verplaatsing) mislukt.add(`${b.kalender}\n${b.uid}`);
+  }
+  return terug;
+}
+
+/**
+ * Items die uit een agenda zonder server naar een serveragenda zijn verplaatst,
+ * met hoe ze er stonden: weigert de server ze, dan kunnen ze zo terug (#96).
+ */
+export function lokaleHerkomst(oud: Afspraak[], nieuw: Afspraak[], bewerkingen: Bewerking[]): { uid: string; naar: string; afspraken: Afspraak[] }[] {
+  const uit: { uid: string; naar: string; afspraken: Afspraak[] }[] = [];
+  for (const b of bewerkingen) {
+    if (b.soort !== "zet" || !b.nieuw || bewerkingen.some((w) => w.soort === "wis" && w.naar === b.kalender && w.uid === b.uid)) continue;
+    const was = oud.filter((a) => uidVan(a) === b.uid && a.kalender !== b.kalender);
+    if (!was.length || nieuw.some((a) => uidVan(a) === b.uid && a.kalender !== b.kalender)) continue;
+    uit.push({ uid: b.uid, naar: b.kalender, afspraken: was });
+  }
+  return uit;
+}
+
+/** Een mislukte verplaatsing terugdraaien: het item weg uit de nieuwe agenda en zoals het was terug in de oude. */
+export function terugNaVerplaatsing(lijst: Afspraak[], wis: Bewerking): Afspraak[] {
+  if (!wis.naar) return lijst;
+  return metItem(metItem(lijst, wis.naar, wis.uid, []), wis.kalender, wis.uid, wis.afspraken);
+}
+
+// ------------------------------------------------------------------ wachtrij voor als de server even weg is
+
+const WACHTRIJ = "openaec-agenda-caldav-wachtrij:";
+
+/** De wijzigingen aan één serveragenda die nog niet op de server staan (#103). */
+export function leesWachtrij(kalender: string): Bewerking[] {
+  try {
+    const waarde = JSON.parse(localStorage.getItem(WACHTRIJ + kalender) ?? "[]");
+    if (!Array.isArray(waarde)) return [];
+    return waarde.filter((b) => !!b && (b.soort === "zet" || b.soort === "wis") && b.kalender === kalender && typeof b.uid === "string" && typeof b.href === "string" && Array.isArray(b.afspraken));
+  } catch {
+    return [];
+  }
+}
+
+export function bewaarWachtrij(kalender: string, rij: Bewerking[]): boolean {
+  try {
+    if (rij.length) localStorage.setItem(WACHTRIJ + kalender, JSON.stringify(rij));
+    else localStorage.removeItem(WACHTRIJ + kalender);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Zet een wijziging in de wachtrij. Per item telt alleen de laatste wijziging,
+ * met de versie en het nieuw-zijn van de eerste: dat is wat de server nog heeft.
+ * Een nieuw item dat weer weg is, hoeft nooit naar de server.
+ */
+export function inWachtrij(rij: Bewerking[], b: Bewerking): Bewerking[] {
+  const eerste = rij.find((x) => x.uid === b.uid);
+  const rest = rij.filter((x) => x.uid !== b.uid);
+  if (!eerste) return [...rest, b];
+  if (eerste.nieuw && b.soort === "wis") return rest;
+  const { etag: _etag, ...zonder } = b;
+  return [...rest, { ...zonder, href: eerste.href, nieuw: eerste.nieuw, ...(eerste.etag ? { etag: eerste.etag } : {}) }];
+}
+
+/** Wat de server heeft, met daaroverheen de wijzigingen die nog in de wachtrij staan: ophalen overschrijft die niet. */
+export function metWachtrij(vanServer: Afspraak[], rij: Bewerking[]): Afspraak[] {
+  let uit = vanServer;
+  for (const b of rij) {
+    const rest = uit.filter((a) => uidVan(a) !== b.uid);
+    uit = b.soort === "zet" ? [...rest, ...b.afspraken.map((a) => ({ ...a, kalender: b.kalender }))] : rest;
+  }
+  return uit;
 }
 
 /** Zet adres en versie bij de afspraken van een item; de rest blijft dezelfde lijst. */

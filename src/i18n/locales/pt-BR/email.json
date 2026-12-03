@@ -1071,7 +1071,8 @@
       "all": "Todo o calendário",
       "selected": "Somente o compromisso selecionado",
       "everything": "Todos os calendários",
-      "oneCalendar": "Somente este calendário"
+      "oneCalendar": "Somente este calendário",
+      "privateDetails": "Incluir detalhes de compromissos privados (caso contrário, aparece “{{busy}}”)"
     },
     "sidePane": "Painel lateral",
     "calendars": "Agendas",
@@ -1079,7 +1080,7 @@
     "timeZone": {
       "label": "Fuso horário",
       "system": "Sistema ({{zone}})",
-      "hint": "Os horários são exibidos em {{system}}; a exportação usa {{zone}}."
+      "hint": "Os horários são exibidos e inseridos em {{zone}}; este computador usa {{system}}."
     },
     "weekNumber": "Semana {{week}}",
     "empty": "Nenhum evento neste período. Clique duas vezes ou arraste na grade para criar um.",
@@ -1117,9 +1118,11 @@
       "free": "Você está livre",
       "conflicts": "Conflitos com compromissos na sua agenda: {{count}}",
       "notInvited": "Você não está na lista de participantes",
-      "privateText": "Este compromisso é particular. Deseja incluir a descrição e o local no convite?",
+      "privateBusy": "Este compromisso é privado. Os outros veem apenas “{{busy}}”, sem descrição nem local, a menos que você inclua os detalhes de propósito.",
       "privateInclude": "Incluir",
-      "privateOmit": "Omitir"
+      "privateOmit": "Omitir",
+      "cancelSendDetails": "Cancelar com detalhes",
+      "removedText": "Removidos da lista de participantes: {{names}}. Deseja enviar a eles um cancelamento?"
     },
     "dialog": {
       "newTitle": "Novo evento",
@@ -1273,7 +1276,8 @@
       "errorKeychain": "O chaveiro do sistema operacional não está disponível; a senha não pode ser guardada com segurança.",
       "conflict": "“{{title}}” foi alterado no servidor por outra pessoa. A versão do servidor foi restaurada; a sua alteração não foi salva.",
       "writeFailed": "Não foi possível gravar “{{title}}” no servidor: {{detail}}",
-      "removeText": "Deixar de mostrar “{{name}}”? Os compromissos permanecem no servidor."
+      "removeText": "Deixar de mostrar “{{name}}”? Os compromissos permanecem no servidor.",
+      "pending": "Aguardando o servidor: {{n}}"
     },
     "task": {
       "new": "Nova tarefa",
@@ -1287,6 +1291,7 @@
     "search": {
       "label": "Pesquisar compromissos",
       "none": "Nenhum compromisso encontrado"
-    }
+    },
+    "busy": "Ocupado"
   }
 }

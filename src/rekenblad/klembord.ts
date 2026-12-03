@@ -11,6 +11,9 @@ import type { XlsxEditorApi } from "@betteroffice/xlsx-react";
 import type { CapturedFormat, XlsxEditStep } from "@betteroffice/xlsx";
 import i18next from "../i18n/config";
 import { leesWerkmapinstelling } from "./werkmapregio";
+import type { Herladen } from "../lint/editorApi";
+import { beeldNaam, PLAKBARE_BEELDEN, plakbareBeelden } from "../klembordBeelden";
+import { plakBeeldInRekenblad } from "./beeldPlakken";
 import { laadInvoerlezer } from "./invoerlezer";
 import { regionaleInvoer } from "./regionaleInvoer";
 import {
@@ -65,6 +68,8 @@ export const heeftKopie = () => laatste !== null;
 export interface KlembordInhoud {
   tekst: string;
   html?: string;
+  /** Afbeeldingen op het klembord (een schermafdruk of een kopie uit een ander programma). */
+  beelden?: File[];
 }
 
 const doel = (sheetId: string, b: Bereik) => ({
@@ -227,11 +232,14 @@ export async function leesKlembord(): Promise<KlembordInhoud | null> {
       const items = await klembord.read();
       let tekst = "";
       let html: string | undefined;
+      const beelden: File[] = [];
       for (const item of items) {
         if (item.types.includes("text/html")) html = await (await item.getType("text/html")).text();
         if (item.types.includes("text/plain")) tekst = await (await item.getType("text/plain")).text();
+        const soort = item.types.find((s) => PLAKBARE_BEELDEN.includes(s));
+        if (soort) beelden.push(new File([await item.getType(soort)], beeldNaam({ type: soort }), { type: soort }));
       }
-      if (tekst || html) return { tekst, html };
+      if (tekst || html || beelden.length) return { tekst, html, ...(beelden.length ? { beelden } : {}) };
     }
   } catch {
     // Geen toestemming of niet ondersteund: platte tekst proberen.
@@ -245,6 +253,25 @@ export async function leesKlembord(): Promise<KlembordInhoud | null> {
     // Ook geen tekst: de laatste kopie binnen de app.
   }
   return laatste ? { tekst: laatste.tsv } : null;
+}
+
+/**
+ * Plakken vanaf het lint, het menu of Ctrl+V: een afbeelding zonder tekst
+ * (#20) wordt een afbeeldingsobject op de actieve cel, anders gaan de cellen
+ * via `plak`.
+ */
+export async function plakKlembord(
+  api: XlsxEditorApi,
+  herlaad: Herladen | null | undefined,
+  inhoud: KlembordInhoud,
+  opties?: PlakOpties,
+) {
+  const beelden = plakbareBeelden(inhoud.beelden ?? [], inhoud.tekst, inhoud.html);
+  if (beelden && herlaad) {
+    await plakBeeldInRekenblad(api, herlaad, beelden[0]);
+    return null;
+  }
+  return plak(api, inhoud, opties);
 }
 
 /** Of de inhoud de laatste kopie uit de app is (dan met formules en opmaak). */

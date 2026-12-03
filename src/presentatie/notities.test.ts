@@ -406,6 +406,37 @@ describe("documentgebonden notitieconcepten", () => {
     expect(again.slides[0].notes).toBe("Second rich");
     expect(again.slides[2].notes).toBe("First rich");
   });
+  it("maakt een notitiewijziging uit een diatransactie in één stap ongedaan en opnieuw (#29)", () => {
+    const b = baseline(),
+      h = open(b),
+      s = new RijkeNotitieSessie(h, b, () => {}),
+      x = s.lees(0);
+    // Vet opgemaakte notitie; daarna vervangen in dezelfde transactie als een diawijziging.
+    s.schrijf(x.id, formatteerNotities(x.doc, 0, 4, { bold: true }));
+    const voor = s.huidig(x.id).doc;
+    const na = vervangNotitieTekst(voor, 5, 9, "tekst");
+    const { stappen, vastleggen } = s.gekoppeld([{ index: 0, doc: na }]);
+    const r = h.applyEdits({ expectVersion: h.version(), history: "separate", steps: stappen });
+    expect(r.ok).toBe(true);
+    vastleggen();
+    expect(notitieTekst(s.huidig(x.id).doc)).toBe(notitieTekst(na));
+    expect(h.snapshot().slides[0].notes).toBe(notitieTekst(na).replaceAll(" ", "\n"));
+    const versie = s.version();
+    h.undo();
+    // Het notitiepaneel hoort het meteen, zonder eerst opnieuw te lezen.
+    expect(s.version()).toBeGreaterThan(versie);
+    expect(s.huidig(x.id).doc).toEqual(voor);
+    expect(s.lees(0).doc).toEqual(voor);
+    expect(s.lees(0).error).toBeUndefined();
+    h.redo();
+    expect(s.lees(0).doc).toEqual(na);
+    // De rijke opmaak gaat bij opslaan mee, ook na ongedaan maken en opnieuw.
+    expect(read(s.serialiseer(h.save())).paragraphs[0].runs[0].style.bold).toBe(true);
+    h.undo();
+    const terug = read(s.serialiseer(h.save()));
+    expect(notitieTekst(terug)).toBe(notitieTekst(voor));
+    expect(terug.paragraphs[0].runs[0].style.bold).toBe(true);
+  });
   it("rejects a concurrent native notes change and can explicitly discard the draft", () => {
     const b = baseline(),
       h = open(b),

@@ -1,0 +1,23 @@
+.writer-opsommingsplaatjes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+/* Het vak dekt het terugvalteken van de engine af; de pagina is wit. */
+.writer-opsommingsplaatje {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  background: #fff;
+}
+.writer-opsommingsplaatje img {
+  display: block;
+  object-fit: contain;
+}
+@media print {
+  .writer-opsommingsplaatjes {
+    display: none !important;
+  }
+}

@@ -1071,7 +1071,8 @@
       "all": "Todo el calendario",
       "selected": "Solo la cita seleccionada",
       "everything": "Todos los calendarios",
-      "oneCalendar": "Solo este calendario"
+      "oneCalendar": "Solo este calendario",
+      "privateDetails": "Incluir los detalles de las citas privadas (si no, aparece «{{busy}}»)"
     },
     "sidePane": "Panel lateral",
     "calendars": "Calendarios",
@@ -1079,7 +1080,7 @@
     "timeZone": {
       "label": "Zona horaria",
       "system": "Sistema ({{zone}})",
-      "hint": "Las horas se muestran en {{system}}; la exportación usa {{zone}}."
+      "hint": "Las horas se muestran e introducen en {{zone}}; este equipo usa {{system}}."
     },
     "weekNumber": "Semana {{week}}",
     "empty": "No hay eventos en este periodo. Haga doble clic o arrastre en la cuadrícula para crear uno.",
@@ -1117,9 +1118,11 @@
       "free": "Estás libre",
       "conflicts": "Conflictos con citas de tu calendario: {{count}}",
       "notInvited": "No estás en la lista de asistentes",
-      "privateText": "Esta cita es privada. ¿Quieres incluir la descripción y el lugar en la invitación?",
+      "privateBusy": "Esta cita es privada. Los demás solo ven «{{busy}}», sin descripción ni ubicación, a menos que incluyas los detalles a propósito.",
       "privateInclude": "Incluir",
-      "privateOmit": "Omitir"
+      "privateOmit": "Omitir",
+      "cancelSendDetails": "Cancelar con detalles",
+      "removedText": "Quitados de la lista de asistentes: {{names}}. ¿Quieres enviarles una cancelación?"
     },
     "dialog": {
       "newTitle": "Nuevo evento",
@@ -1273,7 +1276,8 @@
       "errorKeychain": "El llavero del sistema operativo no está disponible; la contraseña no se puede guardar de forma segura.",
       "conflict": "«{{title}}» ha sido modificada en el servidor por otra persona. Se ha restaurado la versión del servidor; tu cambio no se ha guardado.",
       "writeFailed": "No se ha podido escribir «{{title}}» en el servidor: {{detail}}",
-      "removeText": "¿Dejar de mostrar «{{name}}»? Las citas permanecen en el servidor."
+      "removeText": "¿Dejar de mostrar «{{name}}»? Las citas permanecen en el servidor.",
+      "pending": "Esperando al servidor: {{n}}"
     },
     "task": {
       "new": "Nueva tarea",
@@ -1287,6 +1291,7 @@
     "search": {
       "label": "Buscar citas",
       "none": "No se encontraron citas"
-    }
+    },
+    "busy": "Ocupado"
   }
 }

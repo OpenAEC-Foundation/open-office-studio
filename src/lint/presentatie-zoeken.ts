@@ -7,6 +7,7 @@
  * posities altijd die van de engine zijn.
  */
 import type { PptxEditorApi } from "@betteroffice/pptx-react";
+import type { PptxEditStep } from "@betteroffice/pptx";
 import { notitieTekst, vervangNotitieTekst, type NotitieDocument } from "../presentatie/notitiesModel";
 
 export type ZoekApi = Pick<PptxEditorApi, "readContent" | "findText" | "applyEdits">;
@@ -241,18 +242,23 @@ export async function vervang(
   uitkomst: Zoekuitkomst,
   treffers: readonly Treffer[],
   door: string,
+  /** Stappen die in dezelfde transactie meegaan, zoals notities (`setSlideNotes`, #29). */
+  extra: readonly PptxEditStep[] = [],
 ): Promise<number> {
-  if (!treffers.length) return 0;
+  if (!treffers.length && !extra.length) return 0;
   // Met een patroon mag de vervangtekst naar groepen verwijzen ($1, $<naam>).
   const enkel = uitkomst.patroon ? new RegExp(uitkomst.patroon.source, uitkomst.patroon.flags.replace("g", "")) : null;
   const r = await api.applyEdits({
     expectVersion: uitkomst.versie,
     history: "separate",
-    steps: treffers.map((t) => ({
-      op: "replaceText" as const,
-      target: { kind: "range" as const, slideId: t.slideId, shapeId: t.shapeId, storyId: t.storyId, start: t.start, end: t.end },
-      text: enkel ? t.tekst.replace(enkel, door) : door,
-    })),
+    steps: [
+      ...treffers.map((t) => ({
+        op: "replaceText" as const,
+        target: { kind: "range" as const, slideId: t.slideId, shapeId: t.shapeId, storyId: t.storyId, start: t.start, end: t.end },
+        text: enkel ? t.tekst.replace(enkel, door) : door,
+      })),
+      ...extra,
+    ],
   });
   if (!r.ok) throw new ZoekFout(r.failure.message);
   return treffers.length;

@@ -1062,7 +1062,8 @@
       "all": "Gesamter Kalender",
       "selected": "Nur der gewählte Termin",
       "everything": "Alle Kalender",
-      "oneCalendar": "Nur dieser Kalender"
+      "oneCalendar": "Nur dieser Kalender",
+      "privateDetails": "Details privater Termine mitsenden (sonst steht dort „{{busy}}“)"
     },
     "sidePane": "Seitenbereich",
     "calendars": "Kalender",
@@ -1070,7 +1071,7 @@
     "timeZone": {
       "label": "Zeitzone",
       "system": "System ({{zone}})",
-      "hint": "Zeiten werden in {{system}} angezeigt; der Export verwendet {{zone}}."
+      "hint": "Zeiten werden in {{zone}} angezeigt und eingegeben; dieser Computer verwendet {{system}}."
     },
     "weekNumber": "Woche {{week}}",
     "empty": "Keine Termine in diesem Zeitraum. Doppelklicken oder ziehen Sie im Raster, um einen zu erstellen.",
@@ -1108,9 +1109,11 @@
       "free": "Sie sind frei",
       "conflicts": "Überschneidungen mit Terminen in Ihrem Kalender: {{count}}",
       "notInvited": "Sie stehen nicht auf der Teilnehmerliste",
-      "privateText": "Dieser Termin ist privat. Möchten Sie Beschreibung und Ort in die Einladung aufnehmen?",
+      "privateBusy": "Dieser Termin ist privat. Andere sehen nur „{{busy}}“, ohne Beschreibung und Ort, es sei denn, du sendest die Details bewusst mit.",
       "privateInclude": "Aufnehmen",
-      "privateOmit": "Weglassen"
+      "privateOmit": "Weglassen",
+      "cancelSendDetails": "Mit Details absagen",
+      "removedText": "Von der Teilnehmerliste entfernt: {{names}}. Möchtest du ihnen eine Absage senden?"
     },
     "dialog": {
       "newTitle": "Neuer Termin",
@@ -1264,7 +1267,8 @@
       "errorKeychain": "Der Schlüsselbund des Betriebssystems ist nicht verfügbar; das Passwort kann nicht sicher gespeichert werden.",
       "conflict": "„{{title}}“ wurde auf dem Server von jemand anderem geändert. Die Version des Servers wurde wiederhergestellt; Ihre eigene Änderung wurde nicht gespeichert.",
       "writeFailed": "„{{title}}“ konnte nicht auf den Server geschrieben werden: {{detail}}",
-      "removeText": "„{{name}}“ nicht mehr anzeigen? Die Termine bleiben auf dem Server."
+      "removeText": "„{{name}}“ nicht mehr anzeigen? Die Termine bleiben auf dem Server.",
+      "pending": "Wartet auf den Server: {{n}}"
     },
     "task": {
       "new": "Neue Aufgabe",
@@ -1278,6 +1282,7 @@
     "search": {
       "label": "Termine suchen",
       "none": "Keine Termine gefunden"
-    }
+    },
+    "busy": "Beschäftigt"
   }
 }

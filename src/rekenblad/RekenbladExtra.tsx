@@ -60,7 +60,8 @@ import { GroepenBesturing } from "./GroepenBesturing";
 import { BladEigenschappenVenster } from "./BladEigenschappenVenster";
 import { koppelTabKleuren } from "./bladEigenschappen";
 import { bladgroep, koppelBladgroep, zetBladgroep } from "./bladgroep";
-import { kopieer, leesKlembord, plak, type KlembordInhoud } from "./klembord";
+import { kopieer, leesKlembord, plak, plakKlembord, type KlembordInhoud } from "./klembord";
+import { klembordBestanden } from "../klembordBeelden";
 import { MaatVenster } from "./MaatVenster";
 import { RekenbladMenu, type MenuItem } from "./Menu";
 import { PlakkenSpeciaal } from "./PlakkenSpeciaal";
@@ -74,7 +75,7 @@ import { DraaitabelVenster } from "./DraaitabelUi";
 import { DiscussieVenster } from "./DiscussieUi";
 import { ValidatieVenster } from "./ValidatieUi";
 import { BeveiligingVenster } from "./BeveiligingUi";
-import { DoortrekkenVenster, FormuleVenster, InvoegenVenster } from "./HulpVensters";
+import { CellenVenster, DoortrekkenVenster, FormuleVenster, InvoegenVenster } from "./HulpVensters";
 
 const TABS = '[data-testid="xlsx-sheet-tabs"]';
 
@@ -85,7 +86,7 @@ export function openRekenbladVenster(venster: Venster) {
 
 export function RekenbladExtra() {
   const { t } = useTranslation("spreadsheet");
-  const api = useEditorApi().rekenblad;
+  const { rekenblad: api, herlaad } = useEditorApi();
   const zichtbaar = useEditorZichtbaar();
   const fout = useContext(RibbonFout);
   const anker = useRef<HTMLSpanElement>(null);
@@ -130,9 +131,9 @@ export function RekenbladExtra() {
       uitvoeren(async (a) => {
         const inhoud = await leesKlembord();
         if (!inhoud) throw new Error(t("clipboard.empty"));
-        await plak(a, inhoud, waarden ? { wat: "waarden", bewerking: "geen", legeOverslaan: false, transponeren: false } : undefined);
+        await plakKlembord(a, herlaad, inhoud, waarden ? { wat: "waarden", bewerking: "geen", legeOverslaan: false, transponeren: false } : undefined);
       }),
-    [t, uitvoeren],
+    [t, uitvoeren, herlaad],
   );
 
   // Toetsen: klembord en Celeigenschappen, alleen in het raster (niet tijdens het typen in een cel).
@@ -330,6 +331,8 @@ export function RekenbladExtra() {
             { naam: t("menu.insertColumnsLeft"), icoon: BetweenVerticalStart, uit, doe: () => uitvoeren((a) => kolommenInvoegen(a, false)) },
             { naam: t("insertCount.menuRows"), icoon: ListPlus, uit, doe: () => setVenster({ soort: "invoegenAantal", as: "rij" }) },
             { naam: t("insertCount.menuColumns"), icoon: ListPlus, uit, doe: () => setVenster({ soort: "invoegenAantal", as: "kolom" }) },
+            { naam: t("shiftCells.menuInsert"), icoon: ListPlus, uit, doe: () => setVenster({ soort: "cellen", verwijderen: false }) },
+            { naam: t("shiftCells.menuDelete"), icoon: Trash2, uit, doe: () => setVenster({ soort: "cellen", verwijderen: true }) },
             { naam: t("menu.deleteRows"), icoon: Trash2, uit, doe: () => uitvoeren(rijenVerwijderen) },
             { naam: t("menu.deleteColumns"), icoon: Trash2, uit, doe: () => uitvoeren(kolommenVerwijderen) },
           ],
@@ -395,12 +398,14 @@ export function RekenbladExtra() {
                 const inhoud: KlembordInhoud = {
                   tekst: e.clipboardData.getData("text/plain"),
                   html: e.clipboardData.getData("text/html") || undefined,
+                  beelden: klembordBestanden(e.clipboardData),
                 };
                 api.focus();
                 if (!doel) return;
                 uitvoeren((a) =>
-                  plak(
+                  plakKlembord(
                     a,
+                    herlaad,
                     inhoud,
                     doel === "waarden"
                       ? { wat: "waarden", bewerking: "geen", legeOverslaan: false, transponeren: false }
@@ -489,6 +494,7 @@ export function RekenbladExtra() {
       {venster?.soort === "bladVerplaatsen" && <BladVerplaatsen api={api} sluiten={sluiten} beginPositie={venster.positie} beginKopie={venster.kopie} />}
       {venster?.soort === "bladHernoemen" && <BladHernoemen api={api} sluiten={sluiten} />}
       {venster?.soort === "invoegenAantal" && <InvoegenVenster api={api} as={venster.as} sluiten={sluiten} />}
+      {venster?.soort === "cellen" && <CellenVenster api={api} verwijderen={venster.verwijderen} sluiten={sluiten} />}
       {venster?.soort === "doortrekken" && <DoortrekkenVenster api={api} sluiten={sluiten} />}
       {venster?.soort === "formule" && <FormuleVenster api={api} sluiten={sluiten} />}
     </>

@@ -139,10 +139,19 @@ export function voegSamen(huidig: Afspraak[], erbij: Afspraak[], afgezegd: strin
     uit.bijgewerkt++;
   }
   if (afgezegd.length) {
-    const weg = new Set(afgezegd);
+    // Een afzegging van één keer (uid#keer) haalt alleen die keer weg: de reeks slaat haar over en een losgemaakte keer verdwijnt (#98).
+    const keren = afgezegd.filter((id) => id.includes("#"));
+    const weg = new Set(afgezegd.filter((id) => !id.includes("#")));
     const voor = uit.lijst.length;
-    uit.lijst = uit.lijst.filter((a) => !weg.has(a.id.split("#")[0]));
+    uit.lijst = uit.lijst.filter((a) => !weg.has(a.id.split("#")[0]) && !keren.includes(a.id));
     uit.verwijderd = voor - uit.lijst.length;
+    for (const id of keren) {
+      const [uid, keer] = [id.slice(0, id.indexOf("#")), id.slice(id.indexOf("#") + 1)];
+      const i = uit.lijst.findIndex((a) => a.id === uid && !!a.herhaling);
+      if (i < 0 || uit.lijst[i].uitzonderingen?.includes(keer)) continue;
+      uit.lijst[i] = { ...uit.lijst[i], uitzonderingen: [...(uit.lijst[i].uitzonderingen ?? []), keer] };
+      uit.verwijderd++;
+    }
   }
   return uit;
 }
@@ -184,6 +193,39 @@ export interface AgendaStand {
 export const ZIJBREEDTE = 236;
 
 /** Het zijpaneel blijft bruikbaar smal en laat het raster ruimte. */
+const COMPONENTEN = "openaec-agenda-componenten";
+
+/** Onderdelen die de agenda niet toont (VJOURNAL, VFREEBUSY …), per agenda bewaard zodat ze bij exporteren terugkomen (#100). */
+export function leesComponenten(): Record<string, string[][]> {
+  try {
+    const waarde = JSON.parse(localStorage.getItem(COMPONENTEN) ?? "{}");
+    return waarde && typeof waarde === "object" && !Array.isArray(waarde) ? waarde : {};
+  } catch {
+    return {};
+  }
+}
+
+/** Voegt onderdelen uit een import toe aan een agenda; een onderdeel met dezelfde UID vervangt het oude. */
+export function voegComponentenToe(kalender: string, erbij: string[][]): void {
+  if (!erbij.length) return;
+  const alle = leesComponenten();
+  const uid = (c: string[]) => c.find((r) => /^UID[:;]/i.test(r)) ?? c.join("\n");
+  const nieuw = new Map((alle[kalender] ?? []).map((c) => [uid(c), c]));
+  for (const c of erbij) nieuw.set(uid(c), c);
+  alle[kalender] = [...nieuw.values()];
+  try {
+    localStorage.setItem(COMPONENTEN, JSON.stringify(alle));
+  } catch {
+    // Vol of geblokkeerd: de afspraken zelf zijn al bewaard.
+  }
+}
+
+/** De bewaarde onderdelen van de gegeven agenda's, of van alle agenda's zonder lijst. */
+export function componentenVoor(kalenders?: string[]): string[][] {
+  const alle = leesComponenten();
+  return (kalenders ?? Object.keys(alle)).flatMap((k) => alle[k] ?? []);
+}
+
 export function begrensZijbreedte(breedte: number): number {
   return Math.round(Math.min(480, Math.max(180, breedte)));
 }

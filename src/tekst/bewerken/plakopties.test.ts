@@ -3,6 +3,9 @@ import {
   tabelUitKlembord,
   cssGrootte,
   cssKleur,
+  cssUitlijning,
+  koppelAlineas,
+  kopStijl,
   deltaUitHtml,
   heeftHtmlOpmaak,
   htmlUitKlembord,
@@ -140,5 +143,56 @@ describe("plakopties: RTF van het klembord", () => {
       ["A1", "B1"],
       ["A2", "B2"],
     ]);
+  });
+});
+
+describe("plakopties: alineaopmaak uit HTML", () => {
+  it("leest koppen, opsommingen, nummering en uitlijning per regel", () => {
+    const bron = leesHtml(
+      '<h1>Titel</h1><p style="text-align:center">Midden</p><ul><li>Een</li><li>Twee<ol><li>Sub</li></ol></li></ul><p align="right">Rechts</p><h3 style="text-align: justify">Kop drie</h3>',
+    );
+    expect(bron.tekst).toBe("Titel\nMidden\nEen\nTwee\nSub\nRechts\nKop drie");
+    expect(bron.alineas).toEqual([
+      { kop: 1 },
+      { uitlijning: "center" },
+      { lijst: "bullet", lijstNiveau: 0 },
+      { lijst: "bullet", lijstNiveau: 0 },
+      { lijst: "decimal", lijstNiveau: 1 },
+      { uitlijning: "right" },
+      { kop: 3, uitlijning: "both" },
+    ]);
+  });
+
+  it("geeft uitlijning door aan blokken in een uitgelijnd blok en een lijst aan alinea's in een lijstpunt", () => {
+    const bron = leesHtml('<div style="text-align:center"><p>A</p><p>B</p></div><ol><li><p>C</p></li></ol>');
+    expect(bron.alineas).toEqual([
+      { uitlijning: "center" },
+      { uitlijning: "center" },
+      { lijst: "decimal", lijstNiveau: 0 },
+    ]);
+  });
+
+  it("alleen alineaopmaak telt ook als opmaak", () => {
+    expect(heeftHtmlOpmaak(leesHtml("<ul><li>punt</li></ul>"))).toBe(true);
+    expect(heeftHtmlOpmaak(leesHtml("<p>gewoon</p>"))).toBe(false);
+    expect(heeftHtmlOpmaak(leesHtml('<p style="text-align:left">links</p>'))).toBe(false);
+  });
+
+  it("koppelt geplakte alinea's op tekst aan de HTML-regels", () => {
+    const bron = leesHtml("<h2>Kop</h2><p></p><ul><li>Een  punt</li></ul>");
+    expect(koppelAlineas(["Kop", "", "Een punt", "onbekend"], bron)).toEqual([
+      { kop: 2 },
+      undefined,
+      { lijst: "bullet", lijstNiveau: 0 },
+      undefined,
+    ]);
+  });
+
+  it("zet CSS-uitlijning en kopniveaus om", () => {
+    expect(cssUitlijning("justify")).toBe("both");
+    expect(cssUitlijning("END")).toBe("right");
+    expect(cssUitlijning("inherit")).toBeUndefined();
+    expect(kopStijl(2)).toBe("Heading2");
+    expect(kopStijl(9)).toBe("Heading6");
   });
 });

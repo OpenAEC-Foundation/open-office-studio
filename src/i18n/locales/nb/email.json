@@ -1062,7 +1062,8 @@
       "all": "Hele kalenderen",
       "selected": "Bare den valgte avtalen",
       "everything": "Alle kalendere",
-      "oneCalendar": "Bare denne kalenderen"
+      "oneCalendar": "Bare denne kalenderen",
+      "privateDetails": "Send med detaljer om private avtaler (ellers står det «{{busy}}»)"
     },
     "sidePane": "Sidepanel",
     "calendars": "Kalendere",
@@ -1070,7 +1071,7 @@
     "timeZone": {
       "label": "Tidssone",
       "system": "System ({{zone}})",
-      "hint": "Tider vises i {{system}}; eksport bruker {{zone}}."
+      "hint": "Tider vises og skrives inn i {{zone}}; denne datamaskinen bruker {{system}}."
     },
     "weekNumber": "Uke {{week}}",
     "empty": "Ingen avtaler i denne perioden. Dobbeltklikk eller dra i rutenettet for å lage en.",
@@ -1108,9 +1109,11 @@
       "free": "Du er ledig",
       "conflicts": "Konflikter med avtaler i kalenderen din: {{count}}",
       "notInvited": "Du står ikke på deltakerlisten",
-      "privateText": "Denne avtalen er privat. Vil du ta med beskrivelsen og stedet i invitasjonen?",
+      "privateBusy": "Denne avtalen er privat. Andre ser bare «{{busy}}», uten beskrivelse og sted, med mindre du bevisst sender med detaljene.",
       "privateInclude": "Ta med",
-      "privateOmit": "Utelat"
+      "privateOmit": "Utelat",
+      "cancelSendDetails": "Avlys med detaljer",
+      "removedText": "Fjernet fra deltakerlisten: {{names}}. Vil du sende dem en avlysning?"
     },
     "dialog": {
       "newTitle": "Ny avtale",
@@ -1264,7 +1267,8 @@
       "errorKeychain": "Operativsystemets nøkkelring er ikke tilgjengelig; passordet kan ikke lagres sikkert.",
       "conflict": "«{{title}}» er endret på serveren av noen andre. Serverens versjon er gjenopprettet; din egen endring ble ikke lagret.",
       "writeFailed": "«{{title}}» kunne ikke skrives til serveren: {{detail}}",
-      "removeText": "Slutte å vise «{{name}}»? Avtalene blir værende på serveren."
+      "removeText": "Slutte å vise «{{name}}»? Avtalene blir værende på serveren.",
+      "pending": "Venter på serveren: {{n}}"
     },
     "task": {
       "new": "Ny oppgave",
@@ -1278,6 +1282,7 @@
     "search": {
       "label": "Søk i avtaler",
       "none": "Fant ingen avtaler"
-    }
+    },
+    "busy": "Opptatt"
   }
 }

@@ -31,6 +31,10 @@ export function neerzetMelding(naam: string): string | null {
     isAgendabestand(naam)
   )
     return null;
+  // TIFF neemt geen enkel document op; andere beelden wel, als ze op een
+  // open, bewerkbaar document worden neergezet (#17).
+  if (ext === "tif" || ext === "tiff")
+    return i18next.t("shell:dropZone.imageFormat", { name: naam });
   if (AFBEELDINGEN.has(ext))
     return i18next.t("shell:dropZone.image", { name: naam });
   return i18next.t("shell:dropZone.unsupported", {

@@ -120,7 +120,23 @@ describe("PPTX diamodellen, indelingen en thema's", () => {
         tweede: "#000000",
         hoek: 90,
       });
-    expect(leesOntwerpMetThema(gradient, 0).thema).toBeUndefined();
+    // Een verloop met twee stappen is als themaverloop te lezen (#78) ...
+    expect(leesOntwerpMetThema(gradient, 0).thema).toMatchObject({
+      achtergrond: "#FFFFFF",
+      verloop: { kleur: "#000000", hoek: 90 },
+    });
+    // ... een arcering niet.
+    const p = new Pakket(gradient),
+      pad = i.dias[0].pad,
+      xml = p.lees(pad);
+    p.schrijf(
+      pad,
+      xml.replace(
+        /<a:gradFill[\s\S]*?<\/a:gradFill>/,
+        '<a:pattFill prst="pct5"><a:fgClr><a:srgbClr val="000000"/></a:fgClr><a:bgClr><a:srgbClr val="FFFFFF"/></a:bgClr></a:pattFill>',
+      ),
+    );
+    expect(leesOntwerpMetThema(p.inpakken(), 0).thema).toBeUndefined();
     expect(leesOntwerpMetThema(b, 99).thema).toBeUndefined();
     expect(leesOntwerpMetThema(gradient, 0).info).toEqual(
       leesOntwerp(gradient),

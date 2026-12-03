@@ -15,7 +15,7 @@ import {
   type RefObject,
 } from "react";
 import { useTranslation } from "react-i18next";
-import { Rows2 } from "lucide-react";
+import { Columns2, Rows2 } from "lucide-react";
 import type { GridMeta } from "@betteroffice/xlsx";
 import type { XlsxEditorApi } from "@betteroffice/xlsx-react";
 import { Actie } from "../Ribbon";
@@ -25,10 +25,13 @@ import {
   begrensHoogte,
   bereikRechthoek,
   celOpPunt,
+  meetRuimte,
   splitsStand,
   sporen,
+  tweedeGrootte,
   volgSplitsing,
   zetSplitsing,
+  type SplitsRichting,
   type Spoor,
 } from "./splitsing";
 import "./splitsing.css";
@@ -53,21 +56,32 @@ function kolomnaam(nummer: number) {
   return naam;
 }
 
-/** De wisselknop in Beeld, naast Titels blokkeren. */
+/** De wisselknoppen in Beeld, naast Titels blokkeren: splitsen onder of rechts. */
 export function SplitsKnop({ sleutel, uit }: { sleutel: string; uit: boolean }) {
   const { t } = useTranslation("spreadsheet");
   const stand = useSplitsStand(sleutel);
+  const knop = (richting: SplitsRichting) => {
+    const actief = stand.aan && stand.richting === richting;
+    const onder = richting === "onder";
+    return (
+      <Actie
+        key={richting}
+        naam={t(onder ? "splitView.toggle" : "splitView.toggleRight")}
+        icoon={onder ? Rows2 : Columns2}
+        groot
+        disabled={uit}
+        actief={actief}
+        title={t(onder ? "splitView.hint" : "splitView.hintRight")}
+        onMouseDown={(event) => event.preventDefault()}
+        onClick={() => zetSplitsing(sleutel, actief ? { aan: false } : { aan: true, richting, eersteUitBestand: undefined })}
+      />
+    );
+  };
   return (
-    <Actie
-      naam={t("splitView.toggle")}
-      icoon={Rows2}
-      groot
-      disabled={uit}
-      actief={stand.aan}
-      title={t("splitView.hint")}
-      onMouseDown={(event) => event.preventDefault()}
-      onClick={() => zetSplitsing(sleutel, { aan: !stand.aan })}
-    />
+    <>
+      {knop("onder")}
+      {knop("rechts")}
+    </>
   );
 }
 
@@ -85,10 +99,14 @@ export function SplitsVenster({
   const { t } = useTranslation("spreadsheet");
   const stand = useSplitsStand(sleutel);
   const aan = stand.aan && !!api;
+  const rechts = stand.richting === "rechts";
+  const grootte = tweedeGrootte(stand);
   const schuif = useRef<HTMLDivElement>(null);
   const doek = useRef<HTMLCanvasElement>(null);
   const raster = useRef<GridMeta | undefined>(undefined);
-  const [boven, setBoven] = useState<number | null>(null);
+  // Plek van het venster in de host: onder het raster of rechts ernaast.
+  const [plek, setPlek] = useState<{ top: number; left: number; hoogte: number } | null>(null);
+  const boven = plek?.top ?? null;
   const [beeld, setBeeld] = useState<{
     kolommen: Spoor[];
     rijen: Spoor[];
@@ -97,28 +115,40 @@ export function SplitsVenster({
     hoogte: number;
   } | null>(null);
 
-  // Het raster maakt onderaan plaats; het venster ligt in die vrije strook.
+  // Het raster maakt onderaan (of rechts) plaats; het venster ligt in die vrije strook.
   useLayoutEffect(() => {
     const werkruimte = host.current?.querySelector<HTMLElement>('[data-testid="xlsx-workspace"]');
     if (!aan || !werkruimte || !host.current) return;
     const buiten = host.current;
-    werkruimte.style.marginBottom = `${stand.hoogte}px`;
+    const marge = rechts ? "marginRight" : "marginBottom";
+    werkruimte.style[marge] = `${grootte}px`;
     const meet = () => {
-      const ruimte = werkruimte.offsetHeight + stand.hoogte;
-      const past = begrensHoogte(stand.hoogte, ruimte);
-      // Een kleiner venster: het onderste deel krimpt mee.
-      if (past !== stand.hoogte && ruimte > 2 * SPLITS_MIN) zetSplitsing(sleutel, { hoogte: past });
-      setBoven(werkruimte.getBoundingClientRect().bottom - buiten.getBoundingClientRect().top);
+      const ruimte = (rechts ? werkruimte.offsetWidth : werkruimte.offsetHeight) + grootte;
+      meetRuimte(sleutel, ruimte);
+      const nu = splitsStand(sleutel);
+      // Een splitsing uit het bestand geeft de grootte van het eerste venster.
+      const gewenst = nu.eersteUitBestand !== undefined && ruimte > 2 * SPLITS_MIN ? ruimte - nu.eersteUitBestand : grootte;
+      const past = begrensHoogte(gewenst, ruimte);
+      // Een kleiner venster: het tweede deel krimpt mee.
+      if ((past !== grootte || nu.eersteUitBestand !== undefined) && ruimte > 2 * SPLITS_MIN)
+        zetSplitsing(sleutel, { [rechts ? "breedte" : "hoogte"]: past, eersteUitBestand: undefined });
+      const vak = werkruimte.getBoundingClientRect();
+      const host = buiten.getBoundingClientRect();
+      setPlek(
+        rechts
+          ? { top: vak.top - host.top, left: vak.right - host.left, hoogte: vak.height }
+          : { top: vak.bottom - host.top, left: 0, hoogte: grootte },
+      );
     };
-    const grootte = new ResizeObserver(meet);
-    grootte.observe(werkruimte);
-    grootte.observe(buiten);
+    const waarnemer = new ResizeObserver(meet);
+    waarnemer.observe(werkruimte);
+    waarnemer.observe(buiten);
     meet();
     return () => {
-      grootte.disconnect();
-      werkruimte.style.marginBottom = "";
+      waarnemer.disconnect();
+      werkruimte.style[marge] = "";
     };
-  }, [aan, api, host, sleutel, stand.hoogte]);
+  }, [aan, api, host, sleutel, grootte, rechts]);
 
   useEffect(() => {
     const vlak = schuif.current;
@@ -207,14 +237,17 @@ export function SplitsVenster({
 
   if (!aan || !api || boven === null) return null;
 
-  const ruimte = () =>
-    (host.current?.querySelector<HTMLElement>('[data-testid="xlsx-workspace"]')?.offsetHeight ?? 0) + stand.hoogte;
-  const zetHoogte = (hoogte: number) => zetSplitsing(sleutel, { hoogte: begrensHoogte(hoogte, ruimte()) });
+  const ruimte = () => {
+    const werkruimte = host.current?.querySelector<HTMLElement>('[data-testid="xlsx-workspace"]');
+    return (rechts ? werkruimte?.offsetWidth : werkruimte?.offsetHeight) ?? 0;
+  };
+  const zetHoogte = (maat: number) =>
+    zetSplitsing(sleutel, { [rechts ? "breedte" : "hoogte"]: begrensHoogte(maat, ruimte() + grootte) });
   const sleep = (e: ReactMouseEvent) => {
     e.preventDefault();
-    const start = e.clientY;
-    const begin = stand.hoogte;
-    const verplaats = (ev: MouseEvent) => zetHoogte(begin - (ev.clientY - start));
+    const start = rechts ? e.clientX : e.clientY;
+    const begin = grootte;
+    const verplaats = (ev: MouseEvent) => zetHoogte(begin - ((rechts ? ev.clientX : ev.clientY) - start));
     const los = () => {
       window.removeEventListener("mousemove", verplaats);
       window.removeEventListener("mouseup", los);
@@ -223,10 +256,11 @@ export function SplitsVenster({
     window.addEventListener("mouseup", los);
   };
   const toets = (e: KeyboardEvent) => {
-    const stap = e.key === "ArrowUp" ? 16 : e.key === "ArrowDown" ? -16 : 0;
+    const [groter, kleiner] = rechts ? ["ArrowLeft", "ArrowRight"] : ["ArrowUp", "ArrowDown"];
+    const stap = e.key === groter ? 16 : e.key === kleiner ? -16 : 0;
     if (!stap) return;
     e.preventDefault();
-    zetHoogte(stand.hoogte + stap);
+    zetHoogte(grootte + stap);
   };
   const kies = (e: ReactMouseEvent) => {
     if (e.button !== 0 || !doek.current) return;
@@ -244,43 +278,50 @@ export function SplitsVenster({
     api.focus();
   };
   const zoom = beeld?.zoom ?? 1;
+  // De greep ligt boven (onder-splitsing) of links (rechts-splitsing) van de inhoud.
+  const dx = rechts ? GREEP : 0;
+  const dy = rechts ? 0 : GREEP;
 
   return (
     <div
       className="rekenblad-splitsing"
       role="region"
       aria-label={t("splitView.pane")}
-      style={{ top: boven, height: stand.hoogte }}
+      style={
+        rechts
+          ? { top: boven, left: plek!.left, right: "auto", width: grootte, height: plek!.hoogte }
+          : { top: boven, height: grootte }
+      }
     >
       <div
-        className="rekenblad-splitsgreep"
+        className={rechts ? "rekenblad-splitsgreep rekenblad-splitsgreep-rechts" : "rekenblad-splitsgreep"}
         role="separator"
-        aria-orientation="horizontal"
-        aria-label={t("splitView.divider")}
-        aria-valuenow={stand.hoogte}
+        aria-orientation={rechts ? "vertical" : "horizontal"}
+        aria-label={t(rechts ? "splitView.dividerRight" : "splitView.divider")}
+        aria-valuenow={grootte}
         aria-valuemin={SPLITS_MIN}
         tabIndex={0}
-        title={t("splitView.divider")}
-        style={{ height: GREEP }}
+        title={t(rechts ? "splitView.dividerRight" : "splitView.divider")}
+        style={rechts ? { width: GREEP } : { height: GREEP }}
         onMouseDown={sleep}
         onKeyDown={toets}
         onDoubleClick={() => zetSplitsing(sleutel, { aan: false })}
       />
-      <div className="rekenblad-kolomkoppen" aria-hidden="true" style={{ top: GREEP, left: 38, right: 0 }}>
+      <div className="rekenblad-kolomkoppen" aria-hidden="true" style={{ top: dy, left: dx + 38, right: 0 }}>
         {beeld?.kolommen.map((k) => (
           <span key={k.nummer} style={{ left: k.positie * zoom, width: k.grootte * zoom }}>
             {k.grootte * zoom >= 12 ? kolomnaam(k.nummer) : ""}
           </span>
         ))}
       </div>
-      <div className="rekenblad-rijkoppen" aria-hidden="true" style={{ top: GREEP + KOPHOOGTE, left: 0, bottom: 0 }}>
+      <div className="rekenblad-rijkoppen" aria-hidden="true" style={{ top: dy + KOPHOOGTE, left: dx, bottom: 0 }}>
         {beeld?.rijen.map((r) => (
           <span key={r.nummer} style={{ top: r.positie * zoom, height: r.grootte * zoom }}>
             {r.grootte * zoom >= 10 ? r.nummer + 1 : ""}
           </span>
         ))}
       </div>
-      <div className="rekenblad-splitsschuif" ref={schuif} style={{ top: GREEP + KOPHOOGTE }} onMouseDown={kies}>
+      <div className="rekenblad-splitsschuif" ref={schuif} style={{ top: dy + KOPHOOGTE, left: dx + 38 }} onMouseDown={kies}>
         <div style={{ width: beeld?.breedte, height: beeld?.hoogte, minWidth: "100%", minHeight: "100%" }}>
           <canvas ref={doek} />
         </div>

@@ -1053,7 +1053,8 @@
       "all": "整个日历",
       "selected": "仅所选约会",
       "everything": "所有日历",
-      "oneCalendar": "仅此日历"
+      "oneCalendar": "仅此日历",
+      "privateDetails": "附带私人约会的详细信息（否则显示“{{busy}}”）"
     },
     "sidePane": "侧边窗格",
     "calendars": "日历",
@@ -1061,7 +1062,7 @@
     "timeZone": {
       "label": "时区",
       "system": "系统（{{zone}}）",
-      "hint": "时间按 {{system}} 显示；导出使用 {{zone}}。"
+      "hint": "时间按 {{zone}} 显示和输入；此计算机使用 {{system}}。"
     },
     "weekNumber": "第 {{week}} 周",
     "empty": "此期间没有日程。在网格中双击或拖动即可创建。",
@@ -1099,9 +1100,11 @@
       "free": "您有空",
       "conflicts": "与您日历中的约会冲突:{{count}}",
       "notInvited": "您不在与会者名单中",
-      "privateText": "此约会为私密约会。要在邀请中包含说明和地点吗?",
+      "privateBusy": "此约会为私人约会。除非你有意附上详细信息，否则其他人只能看到“{{busy}}”，不含描述和地点。",
       "privateInclude": "包含",
-      "privateOmit": "不包含"
+      "privateOmit": "不包含",
+      "cancelSendDetails": "附带详细信息取消",
+      "removedText": "已从参与者列表中移除：{{names}}。要向他们发送取消通知吗？"
     },
     "dialog": {
       "newTitle": "新建日程",
@@ -1255,7 +1258,8 @@
       "errorKeychain": "操作系统的钥匙串不可用，无法安全地保存密码。",
       "conflict": "“{{title}}”已被其他人在服务器上修改。已恢复服务器上的版本，你的更改未保存。",
       "writeFailed": "无法将“{{title}}”写入服务器：{{detail}}",
-      "removeText": "不再显示“{{name}}”？日程仍保留在服务器上。"
+      "removeText": "不再显示“{{name}}”？日程仍保留在服务器上。",
+      "pending": "等待服务器：{{n}}"
     },
     "task": {
       "new": "新建任务",
@@ -1269,6 +1273,7 @@
     "search": {
       "label": "搜索约会",
       "none": "未找到约会"
-    }
+    },
+    "busy": "忙碌"
   }
 }

@@ -23,7 +23,7 @@ import {
   type DocxCommandId,
   type DocxEditorRef,
 } from "@betteroffice/docx-react";
-import type { YrsLoc } from "@betteroffice/docx/yrs";
+import type { YrsLoc, YrsSession, YrsStoryRange } from "@betteroffice/docx/yrs";
 import { AArrowDown, AArrowUp, CalendarClock, Paintbrush } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import i18next from "../../i18n/config";
@@ -68,15 +68,22 @@ import {
   platteTekst,
   stukken,
   zelfdeDelta,
+  type HtmlAlinea,
   type HtmlTekst,
   type PlakKeuze,
+  koppelAlineas,
+  kopStijl,
   tabelUitKlembord,
 } from "./plakopties";
+import { alineaAttrs } from "../opmaak";
 import { kanTabelPlakken, plakTabel } from "../tabel/opdrachten";
+import { beeldNaam, klembordBestanden, plakbareBeelden } from "../../klembordBeelden";
+import { leesBeeld } from "../afbeelding/AfbeeldingGroepen";
+import { voegBeeldenInBijCursor } from "../afbeelding/neerzetten";
 import { DatumTijdDialoog } from "./DatumTijdDialoog";
 import { ontbrekendeStijl } from "../stijlen/model";
 import { metHeleAlinea } from "../stijlen/toepassen";
-import { wisselLijst } from "../lijst/opsomming";
+import { lijstAttrs, wisselLijst } from "../lijst/opsomming";
 import { Contextmenu, type MenuPlek } from "../menu/Contextmenu";
 import { MiniWerkbalk, toonBijSelectie } from "../menu/MiniWerkbalk";
 import { Plakopties } from "../menu/Plakopties";
@@ -95,6 +102,8 @@ export interface Plaksessie {
   basis: GekopieerdeOpmaak | null;
   keuze: PlakKeuze;
   plek: { x: number; y: number };
+  /** Alinea-eigenschappen direct na het plakken, om ‘bron behouden’ terug te draaien. */
+  alineaBasis?: Map<string, Record<string, unknown>>;
 }
 
 interface Bewerken {
@@ -117,6 +126,42 @@ function useBewerken() {
   const waarde = useContext(BewerkenContext);
   if (!waarde) throw new Error("TekstBewerken ontbreekt rond het lint.");
   return waarde;
+}
+
+/**
+ * Alineaopmaak uit de HTML (kop, lijst, uitlijning) op een geplakte alinea
+ * (#20), of zonder `alinea` terug naar de stand direct na het plakken.
+ */
+function zetPlakAlinea(
+  ref: DocxEditorRef | null,
+  s: YrsSession,
+  range: YrsStoryRange,
+  alinea: HtmlAlinea | undefined,
+  basis: Record<string, unknown>,
+  huidig: Record<string, unknown>,
+) {
+  const kop = alinea?.kop ? kopStijl(alinea.kop) : undefined;
+  const stijl =
+    kop && !ontbrekendeStijl(ref?.getDocument()?.package.styles, kop)
+      ? kop
+      : (basis.pStyle as string | undefined);
+  if ((stijl ?? "Normal") !== ((huidig.pStyle as string | undefined) ?? "Normal")) {
+    try {
+      s.applyParagraphStyle(range, stijl ?? "Normal");
+    } catch {
+      // Zonder die stijl in het document blijft de alinea zoals hij is.
+    }
+  }
+  const nu = s.paragraphs(range.story).find((p) => p.paraId === range.start.paraId)?.properties ?? huidig;
+  const uitlijning = alinea?.uitlijning ?? (basis.alignment as HtmlAlinea["uitlijning"]);
+  if ((uitlijning ?? null) !== ((nu.alignment as string | undefined) ?? null))
+    s.setParagraphAttrs(range, alineaAttrs(nu, { alignment: uitlijning ?? null }));
+  // Een lijst alleen op een alinea die er nog geen had; terugdraaien wist hem weer.
+  if (lijstVan(basis)) return;
+  const lijst = alinea?.lijst ?? null;
+  if (!lijst && !lijstVan(nu)) return;
+  const attrs = lijstAttrs(ref, nu, lijst, alinea?.lijstNiveau ?? 0);
+  if (attrs) s.setParagraphAttrs(range, attrs);
 }
 
 /** Het invoervlak van de engine (een textarea onder <body>) of het document. */
@@ -431,6 +476,16 @@ export function TekstBewerken({
       const html = htmlUitKlembord((soort) => e.clipboardData?.getData(soort));
       const tekst = platteTekst(e.clipboardData?.getData("text/plain") ?? "");
       const alsTekst = Date.now() - plakAlsTekst.current < 1500;
+      // Een afbeelding uit een ander programma (#20) komt als beeld bij de cursor.
+      const beelden = alsTekst ? null : plakbareBeelden(klembordBestanden(e.clipboardData), tekst, html);
+      if (beelden) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        void Promise.all(beelden.map(async (b) => ({ naam: beeldNaam(b), ...(await leesBeeld(b)) })))
+          .then((gelezen) => voegBeeldenInBijCursor(ref, gelezen))
+          .catch(fout);
+        return;
+      }
       // Een tabel (zoals een kopie uit Rekenblad) wordt een echte tabel, niet
       // tabgescheiden tekst; de engine plakt dan niet zelf.
       const cellen = !alsTekst && html ? tabelUitKlembord(html) : null;
@@ -504,10 +559,31 @@ export function TekstBewerken({
   ) {
     const geplakt = sessie.stukken.map((s) => s.tekst).join("\n");
     const per = sessie.html ? koppelOpmaak(geplakt, sessie.html) : [];
+    const alineaPer = sessie.html ? koppelAlineas(sessie.stukken.map((s) => s.tekst), sessie.html) : [];
     return alsEenStap(
       ref,
       sessie.story,
       (s) => {
+        const eigen = new Map(s.paragraphs(sessie.story).map((p) => [p.paraId, p.properties]));
+        const basis = (sessie.alineaBasis ??= new Map(
+          sessie.stukken.map((st) => [st.paraId, eigen.get(st.paraId) ?? {}]),
+        ));
+        for (const [k, stuk] of sessie.stukken.entries()) {
+          // Een eerste stuk midden in bestaande tekst houdt de alinea van de plakplek.
+          if (k === 0 && stuk.begin > 0) continue;
+          zetPlakAlinea(
+            ref,
+            s,
+            {
+              story: sessie.story,
+              start: { paraId: stuk.paraId, offset: stuk.begin },
+              end: { paraId: stuk.paraId, offset: stuk.eind },
+            },
+            keuze === "behouden" ? alineaPer[k] : undefined,
+            basis.get(stuk.paraId) ?? {},
+            eigen.get(stuk.paraId) ?? {},
+          );
+        }
         let plek = 0;
         for (const stuk of sessie.stukken) {
           const range = {

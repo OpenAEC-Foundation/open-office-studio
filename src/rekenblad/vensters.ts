@@ -26,6 +26,7 @@ export type Venster =
   | { soort: "bladVerplaatsen"; positie?: number; kopie?: boolean }
   | { soort: "bladHernoemen" }
   | { soort: "invoegenAantal"; as: "rij" | "kolom" }
+  | { soort: "cellen"; verwijderen: boolean }
   | { soort: "doortrekken" }
   | { soort: "formule" }
   | { soort: "menu"; menu: MenuSoort; x: number; y: number };

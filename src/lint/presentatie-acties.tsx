@@ -59,6 +59,8 @@ function bewerktTekst() {
       kind instanceof HTMLElement && kind.style.borderStyle === "dashed",
   );
 }
+/** Of er nu tekst op een dia wordt bewerkt (voor het klembord, #20). */
+export const bewerktDiaTekst = () => bewerktTekst();
 function inInvoer() {
   const actief = document.activeElement;
   return (

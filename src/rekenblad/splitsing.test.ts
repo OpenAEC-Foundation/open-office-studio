@@ -26,7 +26,7 @@ describe("gesplitste weergave", () => {
     expect(splitsStand("a.xlsx").aan).toBe(false);
     zetSplitsing("a.xlsx", { aan: true });
     zetSplitsing("a.xlsx", { hoogte: 300 });
-    expect(splitsStand("a.xlsx")).toEqual({ aan: true, hoogte: 300 });
+    expect(splitsStand("a.xlsx")).toEqual({ aan: true, richting: "onder", hoogte: 300, breedte: 320 });
     expect(splitsStand("b.xlsx").aan).toBe(false);
     expect(gemeld).toHaveBeenCalledTimes(2);
     stop();

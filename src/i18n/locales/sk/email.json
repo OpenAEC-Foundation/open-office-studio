@@ -1080,7 +1080,8 @@
       "all": "Celý kalendár",
       "selected": "Len vybraná udalosť",
       "everything": "Všetky kalendáre",
-      "oneCalendar": "Iba tento kalendár"
+      "oneCalendar": "Iba tento kalendár",
+      "privateDetails": "Priložiť podrobnosti súkromných stretnutí (inak sa zobrazí „{{busy}}“)"
     },
     "sidePane": "Bočný panel",
     "calendars": "Kalendáre",
@@ -1088,7 +1089,7 @@
     "timeZone": {
       "label": "Časové pásmo",
       "system": "Systém ({{zone}})",
-      "hint": "Časy sa zobrazujú v pásme {{system}}; export používa {{zone}}."
+      "hint": "Časy sa zobrazujú a zadávajú v pásme {{zone}}; tento počítač používa {{system}}."
     },
     "weekNumber": "Týždeň {{week}}",
     "empty": "V tomto období nie sú žiadne udalosti. Dvakrát kliknite alebo ťahajte v mriežke a vytvorte ju.",
@@ -1126,9 +1127,11 @@
       "free": "Máte voľno",
       "conflicts": "Kolízie s udalosťami vo vašom kalendári: {{count}}",
       "notInvited": "Nie ste na zozname účastníkov",
-      "privateText": "Táto udalosť je súkromná. Chcete do pozvánky zahrnúť popis a miesto?",
+      "privateBusy": "Toto stretnutie je súkromné. Ostatní uvidia iba „{{busy}}“, bez popisu a miesta, ak podrobnosti zámerne nepriložíte.",
       "privateInclude": "Zahrnúť",
-      "privateOmit": "Vynechať"
+      "privateOmit": "Vynechať",
+      "cancelSendDetails": "Zrušiť s podrobnosťami",
+      "removedText": "Odobratí zo zoznamu účastníkov: {{names}}. Chcete im poslať zrušenie?"
     },
     "dialog": {
       "newTitle": "Nová udalosť",
@@ -1282,7 +1285,8 @@
       "errorKeychain": "Kľúčenka operačného systému nie je k dispozícii; heslo nemožno bezpečne uložiť.",
       "conflict": "Položku „{{title}}“ na serveri zmenil niekto iný. Bola obnovená verzia zo servera; vaša zmena nebola uložená.",
       "writeFailed": "Položku „{{title}}“ sa nepodarilo zapísať na server: {{detail}}",
-      "removeText": "Prestať zobrazovať „{{name}}“? Udalosti zostanú na serveri."
+      "removeText": "Prestať zobrazovať „{{name}}“? Udalosti zostanú na serveri.",
+      "pending": "Čaká na server: {{n}}"
     },
     "task": {
       "new": "Nová úloha",
@@ -1296,6 +1300,7 @@
     "search": {
       "label": "Hľadať udalosti",
       "none": "Nenašli sa žiadne udalosti"
-    }
+    },
+    "busy": "Obsadené"
   }
 }

@@ -62,3 +62,49 @@ export async function wisselLijst(ref: DocxEditorRef | null, soort: "bullet" | "
 
 /** De bestaande opsommingsroute, ook voor de miniwerkbalk. */
 export const wisselOpsomming = (ref: DocxEditorRef | null) => wisselLijst(ref, "bullet");
+
+/**
+ * Alinea-eigenschappen om een alinea in een bestaande lijst van de gevraagde
+ * soort te zetten (zoals een geplakte HTML-lijst), of om de lijst te wissen
+ * (`soort` null). Null als het document geen passende lijstdefinitie heeft.
+ */
+export function lijstAttrs(
+  ref: DocxEditorRef | null,
+  huidig: Record<string, unknown>,
+  soort: "bullet" | "decimal" | null,
+  niveau = 0,
+) {
+  if (!soort)
+    return {
+      ...alineaAttrs(huidig, { numPr: { numId: 0, ilvl: 0 }, indentLeft: null, indentFirstLine: null, hangingIndent: null }),
+      listNumFmt: null,
+      listIsBullet: null,
+      listMarker: null,
+      listMarkerFontFamily: null,
+      listLevelNumFmts: null,
+      listAbstractNumId: null,
+    };
+  const nummering = ref?.getDocument()?.package.numbering;
+  if (!nummering) return null;
+  for (const nummer of nummering.nums) {
+    const abstract = nummering.abstractNums.find((n) => n.abstractNumId === nummer.abstractNumId);
+    if (!abstract?.levels.some((l) => l.ilvl === 0 && l.numFmt === soort)) continue;
+    const lvl = abstract.levels.find((l) => l.ilvl === niveau) ?? abstract.levels.find((l) => l.ilvl === 0);
+    if (!lvl) continue;
+    return {
+      ...alineaAttrs(huidig, {
+        numPr: { numId: nummer.numId, ilvl: lvl.ilvl },
+        indentLeft: lvl.pPr?.indentLeft,
+        indentFirstLine: lvl.pPr?.indentFirstLine,
+        hangingIndent: lvl.pPr?.hangingIndent,
+      }),
+      listNumFmt: lvl.numFmt ?? soort,
+      listIsBullet: soort === "bullet",
+      listMarker: soort === "bullet" ? lvl.lvlText : null,
+      listMarkerFontFamily: lvl.rPr?.fontFamily?.ascii ?? null,
+      listLevelNumFmts: abstract.levels.map((l) => l.numFmt),
+      listAbstractNumId: abstract.abstractNumId,
+    };
+  }
+  return null;
+}

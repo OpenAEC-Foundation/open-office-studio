@@ -29,7 +29,9 @@ describe("afbeelding op een tekstdocument slepen (#17)", () => {
     const png = { type: "image/png" }, jpg = { type: "image/jpeg" };
     expect(neergezetteBeelden([png, jpg])).toEqual([png, jpg]);
     expect(neergezetteBeelden([png, { type: "application/pdf" }])).toBeNull();
-    expect(neergezetteBeelden([{ type: "image/svg+xml" }])).toBeNull();
+    // SVG wordt bij het invoegen omgezet naar PNG.
+    expect(neergezetteBeelden([{ type: "image/svg+xml" }])).toEqual([{ type: "image/svg+xml" }]);
+    expect(neergezetteBeelden([{ type: "image/tiff" }])).toBeNull();
     expect(neergezetteBeelden([])).toBeNull();
   });
 

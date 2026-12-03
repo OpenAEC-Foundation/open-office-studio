@@ -1062,7 +1062,8 @@
       "all": "Entire calendar",
       "selected": "Selected appointment only",
       "everything": "All calendars",
-      "oneCalendar": "This calendar only"
+      "oneCalendar": "This calendar only",
+      "privateDetails": "Include details of private appointments (otherwise it says ‘{{busy}}’)"
     },
     "sidePane": "Side pane",
     "calendars": "Calendars",
@@ -1070,7 +1071,7 @@
     "timeZone": {
       "label": "Time zone",
       "system": "System ({{zone}})",
-      "hint": "Times are shown in {{system}}; exports use {{zone}}."
+      "hint": "Times are shown and entered in {{zone}}; this computer uses {{system}}."
     },
     "weekNumber": "Week {{week}}",
     "empty": "No events in this period. Double-click or drag in the grid to create one.",
@@ -1108,9 +1109,11 @@
       "free": "You are free",
       "conflicts": "Conflicts with appointments in your calendar: {{count}}",
       "notInvited": "You are not on the attendee list",
-      "privateText": "This event is private. Do you want to include the description and location in the invitation?",
+      "privateBusy": "This appointment is private. Others only see ‘{{busy}}’, without description or location, unless you deliberately include the details.",
       "privateInclude": "Include",
-      "privateOmit": "Leave out"
+      "privateOmit": "Leave out",
+      "cancelSendDetails": "Cancel with details",
+      "removedText": "Removed from the attendee list: {{names}}. Do you want to send them a cancellation?"
     },
     "dialog": {
       "newTitle": "New event",
@@ -1264,7 +1267,8 @@
       "errorKeychain": "The operating system keychain is not available; the password cannot be stored safely.",
       "conflict": "‘{{title}}’ was changed on the server by someone else. The server version has been restored; your own change was not saved.",
       "writeFailed": "‘{{title}}’ could not be written to the server: {{detail}}",
-      "removeText": "Stop showing ‘{{name}}’? The appointments stay on the server."
+      "removeText": "Stop showing ‘{{name}}’? The appointments stay on the server.",
+      "pending": "Waiting for the server: {{n}}"
     },
     "task": {
       "new": "New task",
@@ -1278,6 +1282,7 @@
     "search": {
       "label": "Search appointments",
       "none": "No appointments found"
-    }
+    },
+    "busy": "Busy"
   }
 }

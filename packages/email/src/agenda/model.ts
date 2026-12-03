@@ -6,7 +6,8 @@
  * afspraak van één hele dag op 3 december eindigt op "2026-12-04".
  */
 
-export type Frequentie = "dag" | "week" | "maand" | "jaar";
+/** "uur" en "minuut" komen alleen uit een bestand (FREQ=HOURLY/MINUTELY); het afspraakvenster stelt ze niet in. */
+export type Frequentie = "dag" | "week" | "maand" | "jaar" | "uur" | "minuut";
 
 /**
  * Delen van een regel uit een bestand die de agenda uitrekent, maar die het
@@ -23,6 +24,14 @@ export interface Regeldelen {
   positie?: number[];
   /** BYYEARDAY: dagen van het jaar; negatief telt vanaf het einde. */
   jaardagen?: number[];
+  /** BYDAY met rangnummers (1MO,3MO of -1FR): de n-de weekdag van de maand, of van het jaar bij een jaarregel zonder BYMONTH. */
+  ndeDagen?: { nde: number; dag: number }[];
+  /** BYWEEKNO bij een jaarregel: ISO-weken (maandag eerst); negatief telt vanaf het einde. */
+  weken?: number[];
+  /** BYHOUR: uren van de dag (0-23), oplopend. */
+  uren?: number[];
+  /** BYMINUTE: minuten van het uur (0-59), oplopend. */
+  minuten?: number[];
 }
 
 export interface Herhaling {
@@ -70,8 +79,22 @@ export interface Afspraak {
   deelnemerstatus?: Record<string, Deelname>;
   /** Laatste wijziging (ISO 8601, UTC). */
   gewijzigd: string;
-  /** Tijdzone uit de bron (TZID), alleen ter informatie; tijden staan al in lokale tijd. */
+  /**
+   * Tijdzone uit de bron (TZID). Tijden staan al in lokale tijd; een reeks herhaalt
+   * wel op de wandklok van deze zone (#101), zodat ze rond een zomertijdwissel die
+   * hier op een andere dag valt niet een uur verschuift.
+   */
   tijdzone?: string;
+  /** Losse extra keren van de reeks (RDATE), in de vorm van `begin`. */
+  losseKeren?: string[];
+  /** Versie van de uitnodiging (SEQUENCE); hoger na elke ingrijpende wijziging of afzegging (#104). */
+  versie?: number;
+  /** Parameters van ORGANIZER (zoals CN), ongewijzigd terug te schrijven (#100). */
+  organisatorparams?: string;
+  /** Parameters per deelnemer (adres in kleine letters) zonder PARTSTAT, zoals CN, ROLE, CUTYPE en RSVP (#100). */
+  deelnemerparams?: Record<string, string>;
+  /** Regels op agendaniveau uit de bron (X-WR-CALNAME, X-WR-TIMEZONE …); gaan terug als alle geschreven afspraken dezelfde hebben (#100). */
+  kalenderregels?: string[];
   /** Het VTIMEZONE-blok uit de bron bij deze afspraak; gaat ongewijzigd terug bij het schrijven. */
   zoneblok?: string[];
   /** Onbekende iCalendar-regels van de VEVENT, ongewijzigd terug te schrijven. */
@@ -175,17 +198,18 @@ function dagenVanMaand(jaar: number, maand: number, h: Herhaling, eerste: Date):
   const d = h.delen ?? {};
   const lengte = new Date(jaar, maand + 1, 0).getDate();
   let dagen = Array.from({ length: lengte }, (_, i) => i + 1);
-  const beperkt = d.maanddagen || d.weekdagen || h.ndeWeekdag;
+  const rangen = [...(d.ndeDagen ?? []), ...(h.ndeWeekdag ? [h.ndeWeekdag] : [])];
+  const dagfilter = d.weekdagen || rangen.length;
   if (d.maanddagen) {
     const lijst = d.maanddagen.map((n) => (n > 0 ? n : lengte + 1 + n));
     dagen = dagen.filter((x) => lijst.includes(x));
   }
-  if (d.weekdagen) dagen = dagen.filter((x) => d.weekdagen!.includes(new Date(jaar, maand, x).getDay()));
-  if (h.ndeWeekdag) {
-    const nde = ndeWeekdag(new Date(jaar, maand, 1), 0, h.ndeWeekdag)?.getDate();
-    dagen = dagen.filter((x) => x === nde);
+  if (dagfilter) {
+    // BYDAY: elke genoemde weekdag, of de n-de daarvan (1MO,3MO; ook gemengd met MO).
+    const nde = rangen.map((r) => ndeWeekdag(new Date(jaar, maand, 1), 0, r)?.getDate());
+    dagen = dagen.filter((x) => !!d.weekdagen?.includes(new Date(jaar, maand, x).getDay()) || nde.includes(x));
   }
-  if (!beperkt) dagen = dagen.filter((x) => x === eerste.getDate());
+  if (!d.maanddagen && !dagfilter) dagen = dagen.filter((x) => x === eerste.getDate());
   return dagen.map((x) => new Date(jaar, maand, x));
 }
 
@@ -195,12 +219,47 @@ function dagenVanPeriode(h: Herhaling, eerste: Date, jaar: number, maand: number
   const inMaand = (dag: Date) => !d.maanden || d.maanden.includes(dag.getMonth() + 1);
   let dagen: Date[];
   if (h.freq === "maand") dagen = dagenVanMaand(jaar, maand, h, eerste).filter(inMaand);
-  else if (d.jaardagen) {
+  else if (d.weken) {
+    // BYWEEKNO: de dagen van die ISO-weken, op de weekdagen uit BYDAY of anders die van de eerste keer.
+    const weekdagen = d.weekdagen ?? (d.maanddagen ? [0, 1, 2, 3, 4, 5, 6] : [eerste.getDay()]);
+    const aantalWeken = isoWeek(new Date(jaar, 11, 28));
+    const week1 = beginVanWeek(new Date(jaar, 0, 4));
+    dagen = d.weken
+      .map((n) => (n > 0 ? n : aantalWeken + 1 + n))
+      .filter((n) => n >= 1 && n <= aantalWeken)
+      .flatMap((n) => Array.from({ length: 7 }, (_, i) => plusDagen(week1, (n - 1) * 7 + i)))
+      .filter((dag) => weekdagen.includes(dag.getDay()) && inMaand(dag));
+    if (d.maanddagen) {
+      const lijst = d.maanddagen;
+      dagen = dagen.filter((dag) => {
+        const lengte = new Date(dag.getFullYear(), dag.getMonth() + 1, 0).getDate();
+        return lijst.some((n) => (n > 0 ? n : lengte + 1 + n) === dag.getDate());
+      });
+    }
+  } else if (d.ndeDagen && !d.maanden) {
+    // Rangnummers binnen het jaar: 20MO is de twintigste maandag, -1FR de laatste vrijdag.
+    const alle = Array.from({ length: 366 }, (_, i) => new Date(jaar, 0, 1 + i)).filter((dag) => dag.getFullYear() === jaar);
+    dagen = [
+      ...alle.filter((dag) => !!d.weekdagen?.includes(dag.getDay())),
+      ...d.ndeDagen.flatMap(({ nde, dag }) => {
+        const zelfde = alle.filter((x) => x.getDay() === dag);
+        const gekozen = zelfde[nde > 0 ? nde - 1 : zelfde.length + nde];
+        return gekozen ? [gekozen] : [];
+      }),
+    ];
+    if (d.maanddagen) {
+      const lijst = d.maanddagen;
+      dagen = dagen.filter((dag) => {
+        const lengte = new Date(dag.getFullYear(), dag.getMonth() + 1, 0).getDate();
+        return lijst.some((n) => (n > 0 ? n : lengte + 1 + n) === dag.getDate());
+      });
+    }
+  } else if (d.jaardagen) {
     const lengte = Math.round((new Date(jaar + 1, 0, 1).getTime() - new Date(jaar, 0, 1).getTime()) / 86_400_000);
     dagen = d.jaardagen.map((n) => new Date(jaar, 0, n > 0 ? n : lengte + 1 + n)).filter((dag) => dag.getFullYear() === jaar && inMaand(dag));
   } else {
     // Zonder BYMONTH: met een dagdeel alle maanden, anders de maand van de eerste keer.
-    const maanden = d.maanden ?? (d.maanddagen || d.weekdagen ? Array.from({ length: 12 }, (_, i) => i + 1) : [eerste.getMonth() + 1]);
+    const maanden = d.maanden ?? (d.maanddagen || d.weekdagen || d.ndeDagen ? Array.from({ length: 12 }, (_, i) => i + 1) : [eerste.getMonth() + 1]);
     dagen = maanden.flatMap((m) => dagenVanMaand(jaar, m - 1, h, eerste));
   }
   dagen = [...new Map(dagen.map((dag) => [dag.getTime(), dag])).values()].sort((a, b) => a.getTime() - b.getTime());
@@ -248,83 +307,245 @@ function eindBij(begin: Date, afspraak: Afspraak) {
 }
 
 const MAX_KEREN = 5000;
+/** Bovengrens van het aantal stappen bij een reeks per uur of minuut, zodat een venster snel blijft. */
+const MAX_STAPPEN = 200_000;
+
+// ---------------------------------------------------------------- tijdzone van een reeks (#101)
+
+const zoneFormatters = new Map<string, Intl.DateTimeFormat | null>();
+function zoneFormatter(zone: string) {
+  if (!zoneFormatters.has(zone)) {
+    try {
+      zoneFormatters.set(
+        zone,
+        new Intl.DateTimeFormat("en-US", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+      );
+    } catch {
+      zoneFormatters.set(zone, null);
+    }
+  }
+  return zoneFormatters.get(zone)!;
+}
+
+/** De wandklok van `zone` op tijdstip `d`, als Date waarvan de lokale velden die wandklok zijn. */
+function wandklokIn(d: Date, f: Intl.DateTimeFormat): Date {
+  const v = Object.fromEntries(f.formatToParts(d).map((p) => [p.type, p.value]));
+  return new Date(+v.year, +v.month - 1, +v.day, +v.hour % 24, +v.minute, +v.second);
+}
+
+/** Omgekeerd: een wandklok in `zone` (lokale velden van `w`) naar het echte tijdstip. */
+function uitWandklok(w: Date, f: Intl.DateTimeFormat): Date {
+  const gok = Date.UTC(w.getFullYear(), w.getMonth(), w.getDate(), w.getHours(), w.getMinutes(), w.getSeconds());
+  const verschil = (ms: number) => {
+    const v = Object.fromEntries(f.formatToParts(new Date(ms)).map((p) => [p.type, p.value]));
+    return Date.UTC(+v.year, +v.month - 1, +v.day, +v.hour % 24, +v.minute, +v.second) - Math.floor(ms / 1000) * 1000;
+  };
+  let t = gok - verschil(gok);
+  t = gok - verschil(t);
+  return new Date(t);
+}
+
+/** De zone waarop een reeks herhaalt, of null als dat de systeemzone is (of de zone onbekend is). */
+function reekszone(afspraak: Afspraak): Intl.DateTimeFormat | null {
+  if (afspraak.heleDag || !afspraak.tijdzone || (!afspraak.herhaling && !afspraak.losseKeren?.length)) return null;
+  let systeem = "";
+  try {
+    systeem = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  } catch {
+    // Geen systeemzone bekend: dan altijd omrekenen.
+  }
+  return afspraak.tijdzone === systeem ? null : zoneFormatter(afspraak.tijdzone);
+}
 
 /** Alle keren van een afspraak die (deels) binnen [van, tot) vallen. */
 export function kerenVan(afspraak: Afspraak, van: Date, tot: Date): Voorkomen[] {
   const eerste = leesTijd(afspraak.begin);
   if (Number.isNaN(eerste.getTime())) return [];
   const overgeslagen = new Set(afspraak.uitzonderingen ?? []);
+  const gezien = new Set<string>();
   const uit: Voorkomen[] = [];
   const voegToe = (begin: Date) => {
     const sleutel = begintijdTekst(begin, afspraak.heleDag);
-    if (overgeslagen.has(sleutel)) return;
+    if (overgeslagen.has(sleutel) || gezien.has(sleutel)) return;
+    gezien.add(sleutel);
     const eind = eindBij(begin, afspraak);
     if (eind > van && begin < tot) uit.push({ afspraak, begin, eind, sleutel });
   };
+  const vanaf = new Date(van.getTime() - duur(afspraak));
+  const zone = reekszone(afspraak);
+  if (zone) {
+    // De reeks loopt op de wandklok van haar eigen zone; elke keer gaat daarna naar lokale tijd (#101).
+    const naar = (d: Date) => wandklokIn(d, zone);
+    reeksKeren(afspraak, naar(eerste), plusDagen(naar(vanaf), -1), plusDagen(naar(tot), 1), (w) => voegToe(uitWandklok(w, zone)));
+  } else reeksKeren(afspraak, eerste, vanaf, tot, voegToe);
+  // Losse extra keren (RDATE) staan in lokale tijd en tellen niet mee voor COUNT.
+  const los = (afspraak.losseKeren ?? []).map(leesTijd).filter((d) => !Number.isNaN(d.getTime()));
+  for (const d of los) voegToe(d);
+  if (los.length) uit.sort((a, b) => a.begin.getTime() - b.begin.getTime());
+  return uit;
+}
+
+/** Loopt de begintijden van een reeks af (in de wandklok waarin `eerste` staat) tot het venster voorbij is. */
+function reeksKeren(afspraak: Afspraak, eerste: Date, van: Date, tot: Date, voegToe: (begin: Date) => void) {
   const h = afspraak.herhaling;
   if (!h || (h.bronregel && !h.delen)) {
     voegToe(eerste);
-    return uit;
+    return;
   }
+  const d = h.delen ?? {};
   const interval = Math.max(1, Math.floor(h.interval || 1));
   const grens = h.tot ? plusDagen(leesTijd(h.tot), 1) : null;
   const stop = grens && grens < tot ? grens : tot;
   let geteld = 0;
-  const klaar = () => (h.aantal !== undefined && geteld >= h.aantal) || geteld >= MAX_KEREN;
-  const maanden = h.delen?.maanden;
+  let gemaakt = 0;
+  const klaar = () => (h.aantal !== undefined && geteld >= h.aantal) || gemaakt >= MAX_KEREN;
   const kandidaat = (begin: Date) => {
-    if (begin < eerste || (maanden && !maanden.includes(begin.getMonth() + 1))) return true;
+    if (begin < eerste || (d.maanden && !d.maanden.includes(begin.getMonth() + 1))) return true;
     if (grens && begin >= grens) return false;
     geteld++;
+    gemaakt++;
     voegToe(begin);
     return true;
   };
+  /** De tijden van één dag: BYHOUR en BYMINUTE, anders de tijd van de eerste keer. */
+  const uren = d.uren ?? [eerste.getHours()];
+  const minuten = d.minuten ?? [eerste.getMinutes()];
+  /** Alle keren van één dag; false zodra de reeks voorbij is. */
+  const dagKeren = (dag: Date) => {
+    for (const u of uren)
+      for (const m of minuten) {
+        if (klaar()) return false;
+        const begin = new Date(dag.getFullYear(), dag.getMonth(), dag.getDate(), u, m);
+        if (begin >= stop || !kandidaat(begin)) return false;
+      }
+    return true;
+  };
+
+  if (h.freq === "uur" || h.freq === "minuut") {
+    perUurOfMinuut(h, eerste, van, stop, interval, kandidaat, klaar, (i) => {
+      geteld = i;
+    });
+    return;
+  }
 
   if (h.freq === "week") {
     const dagen = [...new Set(h.dagen?.length ? h.dagen : [eerste.getDay()])].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7));
     const week = beginVanWeek(eerste);
     for (let w = 0; !klaar(); w += interval) {
       const weekBegin = plusDagen(week, w * 7);
-      if (weekBegin >= stop) break;
-      for (const dag of dagen) {
-        if (klaar()) break;
-        const d = plusDagen(weekBegin, (dag + 6) % 7);
-        const begin = new Date(d.getFullYear(), d.getMonth(), d.getDate(), eerste.getHours(), eerste.getMinutes());
-        if (begin >= stop) break;
-        if (!kandidaat(begin)) break;
-      }
+      if (weekBegin >= stop) return;
+      for (const dag of dagen) if (!dagKeren(plusDagen(weekBegin, (dag + 6) % 7))) return;
     }
-    return uit;
+    return;
   }
 
   if (h.delen && (h.freq === "maand" || h.freq === "jaar")) {
     // Per maand of per jaar alle dagen die bij de regel passen (#98).
     for (let i = 0; !klaar(); i++) {
       const periode = h.freq === "maand" ? new Date(eerste.getFullYear(), eerste.getMonth() + i * interval, 1) : new Date(eerste.getFullYear() + i * interval, 0, 1);
-      if (periode >= stop) break;
-      for (const dag of dagenVanPeriode(h, eerste, periode.getFullYear(), periode.getMonth())) {
-        if (klaar()) break;
-        const begin = new Date(dag.getFullYear(), dag.getMonth(), dag.getDate(), eerste.getHours(), eerste.getMinutes());
-        if (begin >= stop || !kandidaat(begin)) return uit;
-      }
+      if (periode >= stop) return;
+      for (const dag of dagenVanPeriode(h, eerste, periode.getFullYear(), periode.getMonth())) if (!dagKeren(dag)) return;
     }
-    return uit;
+    return;
+  }
+
+  if (h.freq === "dag") {
+    const dag0 = beginVanDag(eerste);
+    for (let i = 0; !klaar(); i++) {
+      const dag = plusDagen(dag0, i * interval);
+      if (dag >= stop || !dagKeren(dag)) return;
+    }
+    return;
   }
 
   for (let i = 0; !klaar(); i++) {
     let begin: Date | null;
-    if (h.freq === "dag") begin = plusDagen(eerste, i * interval);
-    else if (h.freq === "maand" && h.ndeWeekdag) begin = ndeWeekdag(eerste, i * interval, h.ndeWeekdag);
+    if (h.freq === "maand" && h.ndeWeekdag) begin = ndeWeekdag(eerste, i * interval, h.ndeWeekdag);
     else begin = plusMaanden(eerste, i * interval * (h.freq === "jaar" ? 12 : 1));
     if (begin === null) {
       // 31e van een kortere maand of 29 februari: deze keer bestaat niet.
-      if (i > MAX_KEREN) break;
+      if (i > MAX_KEREN) return;
       continue;
     }
-    if (begin >= stop) break;
-    if (!kandidaat(begin)) break;
+    if (begin >= stop || !kandidaat(begin)) return;
   }
-  return uit;
+}
+
+/**
+ * Een reeks per uur of per minuut (FREQ=HOURLY/MINUTELY). Zonder COUNT begint
+ * het tellen vlak voor het venster; met COUNT alleen als elke stap precies één
+ * keer is. Het aantal stappen heeft een bovengrens.
+ */
+function perUurOfMinuut(
+  h: Herhaling,
+  eerste: Date,
+  van: Date,
+  stop: Date,
+  interval: number,
+  kandidaat: (begin: Date) => boolean,
+  klaar: () => boolean,
+  zetGeteld: (n: number) => void,
+) {
+  const d = h.delen ?? {};
+  const stap = interval * (h.freq === "uur" ? 3_600_000 : 60_000);
+  // Bij een uurreeks breidt BYMINUTE elk uur uit; bij een minutenreeks beperkt het.
+  const uitbreiden = h.freq === "uur" && d.minuten;
+  const past = (b: Date) => {
+    if (d.weekdagen && !d.weekdagen.includes(b.getDay())) return false;
+    if (d.maanddagen) {
+      const lengte = new Date(b.getFullYear(), b.getMonth() + 1, 0).getDate();
+      if (!d.maanddagen.some((n) => (n > 0 ? n : lengte + 1 + n) === b.getDate())) return false;
+    }
+    if (d.uren && !d.uren.includes(b.getHours())) return false;
+    return !(h.freq === "minuut" && d.minuten && !d.minuten.includes(b.getMinutes()));
+  };
+  const gefilterd = d.weekdagen || d.maanddagen || d.uren || d.minuten || d.maanden;
+  let i = 0;
+  if (h.aantal === undefined || !gefilterd) {
+    i = Math.max(0, Math.floor((van.getTime() - eerste.getTime()) / stap));
+    if (h.aantal !== undefined) zetGeteld(i);
+  }
+  for (let stappen = 0; !klaar() && stappen < MAX_STAPPEN; i++, stappen++) {
+    const basis = new Date(eerste.getTime() + i * stap);
+    if (basis >= stop) return;
+    const keren = uitbreiden ? d.minuten!.map((m) => new Date(basis.getFullYear(), basis.getMonth(), basis.getDate(), basis.getHours(), m)) : [basis];
+    for (const b of keren) {
+      if (klaar()) return;
+      if (b >= stop) return;
+      if (!past(b)) continue;
+      if (!kandidaat(b)) return;
+    }
+  }
+}
+
+/**
+ * Een wijziging waarvoor deelnemers een bijgewerkte uitnodiging moeten krijgen
+ * (#104): andere tijden, herhaling, overgeslagen of extra keren, plaats of titel,
+ * of een andere status (zoals voorlopig).
+ */
+export function ingrijpendGewijzigd(oud: Afspraak, nieuw: Afspraak): boolean {
+  const status = (a: Afspraak) => (a.extra ?? []).filter((r) => /^STATUS[:;]/i.test(r)).join("|").toUpperCase();
+  const lijst = (l?: string[]) => [...(l ?? [])].sort().join("|");
+  return (
+    oud.begin !== nieuw.begin ||
+    oud.eind !== nieuw.eind ||
+    oud.heleDag !== nieuw.heleDag ||
+    JSON.stringify(oud.herhaling ?? null) !== JSON.stringify(nieuw.herhaling ?? null) ||
+    lijst(oud.uitzonderingen) !== lijst(nieuw.uitzonderingen) ||
+    lijst(oud.losseKeren) !== lijst(nieuw.losseKeren) ||
+    (oud.locatie ?? "") !== (nieuw.locatie ?? "") ||
+    oud.titel !== nieuw.titel ||
+    status(oud) !== status(nieuw)
+  );
+}
+
+/**
+ * De afspraak met de volgende versie (SEQUENCE + 1, #104). Te gebruiken bij elke
+ * wijziging die als bijgewerkte uitnodiging naar de deelnemers gaat. Een
+ * afzegging (METHOD:CANCEL) hoogt bij het schrijven zelf al op.
+ */
+export function volgendeVersie(afspraak: Afspraak): Afspraak {
+  return { ...afspraak, versie: (afspraak.versie ?? 0) + 1 };
 }
 
 /** Alle keren van alle afspraken in [van, tot), op begintijd gesorteerd (hele dagen eerst). */

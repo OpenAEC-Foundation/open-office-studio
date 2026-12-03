@@ -12,6 +12,7 @@ import {
   herkenKoppen,
   kanTweedeAs,
   kiesReeksen,
+  kleurVan,
   leesGetal,
   toonGetal,
   SOORTEN,
@@ -27,6 +28,7 @@ import {
 } from "../model.ts";
 import { Voorvertoning, SoortIcoon } from "./Voorvertoning.tsx";
 import { Gegevensblad } from "./Gegevensblad.tsx";
+import { ReeksKleuren, gekozenKleur } from "./ReeksKleuren.tsx";
 import "./grafieken.css";
 
 export interface GeladenBereik {
@@ -137,6 +139,7 @@ export function GrafiekVenster({
   begin,
   gegevens,
   waarschuwingen = [],
+  themakleuren,
   bevestig,
   sluit,
 }: {
@@ -145,6 +148,8 @@ export function GrafiekVenster({
   begin: GrafiekModel;
   gegevens: Gegevensinvoer;
   waarschuwingen?: string[];
+  /** Accentkleuren uit het documentthema, als stalen voor de reekskleuren. */
+  themakleuren?: readonly string[];
   bevestig: (b: Bevestiging) => Promise<void>;
   sluit: () => void;
 }) {
@@ -155,6 +160,8 @@ export function GrafiekVenster({
   const id = useId();
   const vak = useRef<HTMLDivElement>(null);
   const [opmaak, setOpmaak] = useState<GrafiekModel>(begin);
+  // Gekozen kleuren per reeks; een sleutel met undefined is ‘automatisch’.
+  const [kleuren, setKleuren] = useState<ReadonlyMap<string, string | undefined>>(new Map());
   const [trends, setTrends] = useState(() => new Map(begin.reeksen.map((r, i) => [reeksSleutel(r, i), r.trendlijnen ?? []])));
   // Reeksen die de gebruiker op de tweede waardeas zet.
   const [opTweede, setOpTweede] = useState<ReadonlySet<string>>(
@@ -229,7 +236,7 @@ export function GrafiekVenster({
         data = begin;
       } else return { fout: t("dialog.enterRange") };
       // Kleuren per reeks bewaren als het aantal gelijk blijft.
-      const reeksen = data.reeksen.map((r, i) => ({ ...r, tweedeAs: opTweede.has(reeksSleutel(r, i)) || undefined, kleur: begin.reeksen.length === data.reeksen.length ? begin.reeksen[i]?.kleur : undefined,
+      const reeksen = data.reeksen.map((r, i) => ({ ...r, tweedeAs: opTweede.has(reeksSleutel(r, i)) || undefined, kleur: gekozenKleur(kleuren, reeksSleutel(r, i), begin.reeksen.length === data.reeksen.length ? begin.reeksen[i]?.kleur : undefined),
         trendlijnen: trends.get(reeksSleutel(r, i)) ?? (begin.reeksen.length === data.reeksen.length ? begin.reeksen[i]?.trendlijnen : undefined) }));
       const model = { ...opmaak, categorieen: data.categorieen, categorieenRef: data.categorieenRef, reeksen };
       controleerModel(model);
@@ -237,7 +244,7 @@ export function GrafiekVenster({
     } catch (e) {
       return { fout: tekstVan(e) };
     }
-  }, [gegevens.soort, raster, richting, bereikData, opties, overslaan, bereikTekst, begin, opmaak, trends, opTweede, t, taal]);
+  }, [gegevens.soort, raster, richting, bereikData, opties, overslaan, bereikTekst, begin, opmaak, trends, opTweede, kleuren, t, taal]);
 
 
   async function doorgaan() {
@@ -471,6 +478,18 @@ export function GrafiekVenster({
                 </label>
               </div>
             </fieldset>
+            {metAssen && "model" in resultaat && (
+              <fieldset>
+                <legend>{t("dialog.colors")}</legend>
+                <ReeksKleuren
+                  reeksen={resultaat.model.reeksen}
+                  sleutel={reeksSleutel}
+                  kleurVan={(i) => kleurVan(resultaat.model, i)}
+                  thema={themakleuren}
+                  wijzig={(key, kleur) => setKleuren((oud) => new Map(oud).set(key, kleur))}
+                />
+              </fieldset>
+            )}
             <fieldset>
               <legend>{t("trend.title")}</legend>
               {getoond.map((r, i) => {
