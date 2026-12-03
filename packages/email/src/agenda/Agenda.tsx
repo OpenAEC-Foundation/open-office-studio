@@ -54,6 +54,7 @@ import {
   type Voorkomen,
 } from "./model";
 import { agendaZone, leesIcs, lokaleZone, schrijfIcs, tijdzones } from "./ics";
+import { afspraakNaarWeergave, afspraakUitWeergave, keerNaarWeergave, kerenInWeergave, naarWeergave, origineleKeer, rastertijdUit } from "./agendazone";
 import {
   bewaarAfspraken,
   bewaarKalenders,
@@ -95,6 +96,8 @@ function kleurStijl(kleur: string | undefined): React.CSSProperties {
 
 /** De kleur van de agenda van een afspraak (#99), voor de rasters. */
 const Kalenderkleur = createContext<(a: Afspraak) => string | undefined>(() => undefined);
+/** Het huidige tijdstip als wandklok in de agendazone (#101), voor de nu-lijn en vandaag. */
+const Agendaklok = createContext<() => Date>(() => new Date());
 
 /** De kleur waarin een afspraak getekend wordt: haar eigen kleur, anders die van haar agenda. */
 function useKleur() {
@@ -500,17 +503,22 @@ export default function Agenda(props: AgendaProps) {
   const zoekt = !!zoek.trim();
   const gevonden = useMemo(() => zoekAfspraken(zichtbaar, zoek), [zichtbaar, zoek]);
   const resultaten = useMemo(() => (zoekt ? zoekresultaten(gevonden, beginVanDag(new Date())) : []), [gevonden, zoekt]);
-  const keren = useMemo(() => voorkomens(gevonden, van, tot), [gevonden, van.getTime(), tot.getTime()]);
+  // Het raster toont de tijden in de agendazone (#101); bij het opslaan gaan ze terug naar de systeemtijd.
+  const keren = useMemo(() => kerenInWeergave(gevonden, van, tot, actieveZone), [gevonden, van.getTime(), tot.getTime(), actieveZone]);
+  const nuInZone = useCallback(() => naarWeergave(new Date(), actieveZone), [actieveZone]);
   const gekozenKeer = gekozen ? keren.find((k) => k.afspraak.id === gekozen.id && k.sleutel === gekozen.sleutel) : undefined;
   const kaartKeer = kaart ? keren.find((k) => k.afspraak.id === kaart.id && k.sleutel === kaart.sleutel) : undefined;
   const toon = (v: Voorkomen, x: number, y: number) => setKaart({ id: v.afspraak.id, sleutel: v.sleutel, x, y });
 
   // ---- Nieuw en bewerken ----
   function nieuw(bereik?: Bereik) {
-    const nu = new Date();
-    const basis = bereik?.begin ?? (zelfdeDag(datum, nu) ? new Date(Math.ceil(nu.getTime() / (30 * 60_000)) * 30 * 60_000) : new Date(datum.getFullYear(), datum.getMonth(), datum.getDate(), 9));
+    const nu = nuInZone();
     const heleDag = bereik?.heleDag ?? false;
-    const eind = bereik?.eind ?? (heleDag ? plusDagen(basis, 1) : new Date(basis.getTime() + 60 * 60_000));
+    // Het bereik en de getoonde dag zijn tijden in de agendazone; opgeslagen wordt de systeemtijd.
+    const weergaveBegin = bereik?.begin ?? (zelfdeDag(datum, nu) ? new Date(Math.ceil(nu.getTime() / (30 * 60_000)) * 30 * 60_000) : new Date(datum.getFullYear(), datum.getMonth(), datum.getDate(), 9));
+    const weergaveEind = bereik?.eind ?? (heleDag ? plusDagen(weergaveBegin, 1) : new Date(weergaveBegin.getTime() + 60 * 60_000));
+    const basis = rastertijdUit(weergaveBegin, heleDag, actieveZone);
+    const eind = rastertijdUit(weergaveEind, heleDag, actieveZone);
     setBewerking({
       nieuw: true,
       afspraak: {
@@ -552,7 +560,7 @@ export default function Agenda(props: AgendaProps) {
   function open(v: Voorkomen) {
     setKaart(null);
     setGekozen({ id: v.afspraak.id, sleutel: v.sleutel });
-    setBewerking({ afspraak: v.afspraak, nieuw: false, voorkomen: v });
+    setBewerking({ afspraak: v.afspraak, nieuw: false, voorkomen: origineleKeer(v) });
   }
 
   /** Bewaart de afspraak uit het venster en geeft terug wat er nu in de agenda staat. Met `uitnodigen` volgt de uitnodiging meteen; dan komt er geen vraag over een bijgewerkte. */
@@ -560,7 +568,8 @@ export default function Agenda(props: AgendaProps) {
     const b = bewerking;
     setBewerking(null);
     if (!b) return;
-    const gewijzigd = { ...afspraak, gewijzigd: new Date().toISOString() };
+    // Het venster toont de tijden in de agendazone (#101).
+    const gewijzigd = { ...afspraakUitWeergave(afspraak, actieveZone), gewijzigd: new Date().toISOString() };
     let bewaard: Afspraak = gewijzigd;
     const alleenDezeKeer = bereik === "keer";
     const oud = bereik === "vanaf" && b.voorkomen ? kapReeksAf(b.afspraak, b.voorkomen.begin) : null;
@@ -591,8 +600,9 @@ export default function Agenda(props: AgendaProps) {
     return bewaard;
   }
 
-  async function verwijder(v: Voorkomen | undefined = gekozenKeer) {
-    if (!v || v.afspraak.alleenLezen) return;
+  async function verwijder(keer: Voorkomen | undefined = gekozenKeer) {
+    if (!keer || keer.afspraak.alleenLezen) return;
+    const v = origineleKeer(keer);
     setKaart(null);
     const a = v.afspraak;
     let keuze: string | null;
@@ -673,8 +683,12 @@ export default function Agenda(props: AgendaProps) {
     });
   }
 
-  async function verplaats(v: Voorkomen, begin: Date, eind: Date, heleDag = v.afspraak.heleDag) {
-    if (v.afspraak.alleenLezen) return;
+  async function verplaats(keer: Voorkomen, rasterBegin: Date, rasterEind: Date, heleDag = keer.afspraak.heleDag) {
+    if (keer.afspraak.alleenLezen) return;
+    // Het raster geeft tijden in de agendazone (#101); opgeslagen wordt de systeemtijd.
+    const v = origineleKeer(keer);
+    const begin = rastertijdUit(rasterBegin, heleDag, actieveZone);
+    const eind = rastertijdUit(rasterEind, heleDag, actieveZone);
     const tijden = { heleDag, begin: begintijdTekst(begin, heleDag), eind: begintijdTekst(heleDag ? beginVanDag(eind) : eind, heleDag), gewijzigd: new Date().toISOString() };
     if (v.afspraak.herhaling) {
       // Bij een reeks eerst vragen: alleen deze keer, deze en volgende, of de hele reeks.
@@ -737,9 +751,10 @@ export default function Agenda(props: AgendaProps) {
   function plak() {
     const bron = gekopieerd.current;
     if (!bron) return;
-    const begin = new Date(datum.getFullYear(), datum.getMonth(), datum.getDate(), bron.begin.getHours(), bron.begin.getMinutes());
-    const eind = new Date(begin.getTime() + (bron.eind.getTime() - bron.begin.getTime()));
     const heleDag = bron.afspraak.heleDag;
+    // De getoonde dag en de tijd van de bron zijn in de agendazone (#101).
+    const begin = rastertijdUit(new Date(datum.getFullYear(), datum.getMonth(), datum.getDate(), bron.begin.getHours(), bron.begin.getMinutes()), heleDag, actieveZone);
+    const eind = new Date(begin.getTime() + (bron.eind.getTime() - bron.begin.getTime()));
     const kopie: Afspraak = {
       ...bron.afspraak,
       id: nieuwId(),
@@ -1258,6 +1273,7 @@ export default function Agenda(props: AgendaProps) {
         )}
         <section className="agenda-hoofd" aria-label={t("nav.calendar")}>
           <Kalenderkleur.Provider value={kleurVanKalender}>
+          <Agendaklok.Provider value={nuInZone}>
           <h2 className="agenda-titel">
             <span>{titel}</span>
             {weekTekst && <small>{weekTekst}</small>}
@@ -1297,6 +1313,7 @@ export default function Agenda(props: AgendaProps) {
               }}
             />
           )}
+          </Agendaklok.Provider>
           </Kalenderkleur.Provider>
           {!keren.length && <p className="agenda-leeg">{nietsGetoond ? t("agenda.calendar.noneShown") : t("agenda.empty")}</p>}
         </section>
@@ -1323,9 +1340,9 @@ export default function Agenda(props: AgendaProps) {
       )}
       {bewerking && !bewerking.afspraak.taak && (
         <AfspraakDialoog
-          afspraak={bewerking.afspraak}
+          afspraak={afspraakNaarWeergave(bewerking.afspraak, actieveZone)}
           nieuw={bewerking.nieuw}
-          voorkomen={bewerking.voorkomen}
+          voorkomen={bewerking.voorkomen && keerNaarWeergave(bewerking.voorkomen, actieveZone)}
           sluit={() => setBewerking(null)}
           bewaar={bewaar}
           bewaarEnNodigUit={
@@ -1547,20 +1564,22 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, toon, vinkAf, naarDag, 
   const kleur = useKleur();
   const romp = useRef<HTMLDivElement>(null);
   const kolommen = useRef<HTMLDivElement>(null);
-  const [nu, setNu] = useState(() => new Date());
+  const nuInZone = useContext(Agendaklok);
+  const [nu, setNu] = useState(nuInZone);
   const [slepen, setSlepen] = useState<{ dag: number; van: number; tot: number } | null>(null);
   const [voorbeeld, setVoorbeeld] = useState<{ v: Voorkomen; begin: Date; eind: Date; heleDag?: boolean } | null>(null);
 
   useEffect(() => {
-    const klok = setInterval(() => setNu(new Date()), 60_000);
+    setNu(nuInZone());
+    const klok = setInterval(() => setNu(nuInZone()), 60_000);
     return () => clearInterval(klok);
-  }, []);
+  }, [nuInZone]);
   // Begin rond de werkdag (of net voor nu), niet om middernacht.
   useEffect(() => {
     const el = romp.current;
     if (!el) return;
-    const vandaag = dagen.some((d) => zelfdeDag(d, new Date()));
-    const uur = vandaag ? Math.max(0, new Date().getHours() - 2) : 7.5;
+    const vandaag = dagen.some((d) => zelfdeDag(d, nuInZone()));
+    const uur = vandaag ? Math.max(0, nuInZone().getHours() - 2) : 7.5;
     el.scrollTop = uur * UUR;
     // Alleen bij een andere periode.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1699,7 +1718,7 @@ function TijdRaster({ dagen, keren, gekozen, kies, open, toon, vinkAf, naarDag, 
     doel.addEventListener("pointerup", los);
   }
 
-  const vandaag = new Date();
+  const vandaag = nu;
   const nuMinuten = nu.getHours() * 60 + nu.getMinutes();
   const kolomStijl = { gridTemplateColumns: `repeat(${dagen.length}, minmax(0, 1fr))` };
 
@@ -1849,7 +1868,7 @@ function MaandRaster({
   const [doeldag, setDoeldag] = useState<string | null>(null);
   const { t } = useTranslation("email");
   const kleur = useKleur();
-  const vandaag = new Date();
+  const vandaag = useContext(Agendaklok)();
   const dagnamen = dagen.slice(0, 7).map((d) => formatDatum(d, { weekday: "short" }));
   // De dag waarvan alle afspraken zijn uitgeklapt ("2026-12-03"), of null.
   const [uitgeklapt, setUitgeklapt] = useState<string | null>(null);
