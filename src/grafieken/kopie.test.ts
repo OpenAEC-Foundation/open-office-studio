@@ -11,11 +11,13 @@ import {
   leesGrafiekKopie,
   maakGrafiekKopie,
   plakGrafiekKopie,
+  plakGrafiekKopieDocx,
 } from "./kopie";
 import {
   bewerkGrafiek,
   leesGrafiek,
   lijstGrafieken,
+  voegGrafiekToeDocx,
   voegGrafiekToeXlsx,
 } from "./documenten";
 import { SOORTEN, standaardModel } from "./model";
@@ -259,5 +261,78 @@ describe("grafieken kopiëren naar Presentatie (#82)", () => {
       },
     } as unknown as Pick<XlsxEditorApi, "handle" | "readCells">;
     await expect(actueleGrafiek(api, model())).rejects.toThrow();
+  });
+});
+
+describe("grafieken kopiëren naar Tekst (#66)", () => {
+  const notitie = () =>
+    new Uint8Array(readFileSync("docs/voorbeelden/Ontwerpnotitie.docx"));
+  it("plakt een rekenbladgrafiek als bewerkbare grafiek met eigen gegevensblad", () => {
+    const b = bron(),
+      clip = maakGrafiekKopie(b.bytes, "xlsx", b.chartPad),
+      r = plakGrafiekKopieDocx(notitie(), clip);
+    const lijst = lijstGrafieken(r.bytes, "docx");
+    expect(lijst).toHaveLength(1);
+    expect(lijst[0].chartPad).toBe(r.chartPad);
+    const gelezen = leesGrafiek(r.bytes, r.chartPad);
+    expect(gelezen.bewerkbaar).toBe(true);
+    expect(gelezen.model.titel).toBe("Projectkosten");
+    expect(gelezen.model.reeksen.map((x) => x.waarden)).toEqual([
+      [12, 14],
+      [8, 9],
+    ]);
+    expect(gelezen.model.reeksen.map((x) => x.kleur)).toEqual([
+      "336699",
+      "996633",
+    ]);
+    const p = new Pakket(r.bytes),
+      werkboek = p
+        .relaties(r.chartPad)
+        .filter((x) => x.type.endsWith("/package"));
+    // Precies één gegevensblad: het tijdelijke is vervangen door dat uit de kopie.
+    expect(werkboek).toHaveLength(1);
+    expect(p.doel(r.chartPad, werkboek[0].id)).toMatch(/^word\/.*\.xlsx$/);
+    expect(p.lees("word/document.xml")).toContain("<wp:inline");
+    // Na plakken blijft de grafiek te bewerken.
+    const bewerkt = bewerkGrafiek(r.bytes, "docx", r.chartPad, {
+      ...gelezen.model,
+      titel: "Nieuw",
+    });
+    expect(leesGrafiek(bewerkt, r.chartPad).model.titel).toBe("Nieuw");
+  });
+  it("plakt na de alinea met de cursor en neemt een gewijzigd model over", () => {
+    const b = bron(),
+      clip = maakGrafiekKopie(b.bytes, "xlsx", b.chartPad),
+      m = leesGrafiekKopie(clip).model,
+      voor = notitie(),
+      // Alinea's met één tekstrun; de plaatsing vindt ze terug op hun tekst.
+      teksten = new Pakket(voor)
+        .lees("word/document.xml")
+        .split("</w:p>")
+        .map((p) =>
+          [...p.matchAll(/<w:t(?: [^>]*)?>([^<]*)<\/w:t>/g)]
+            .map((x) => x[1])
+            .join(""),
+        )
+        .filter((t) => t.length > 10 && !t.includes("&"));
+    expect(teksten.length).toBeGreaterThan(2);
+    m.titel = "Aangepast";
+    const r = plakGrafiekKopieDocx(voor, clip, { alineaTekst: teksten[1] }, m),
+      xml = new Pakket(r.bytes).lees("word/document.xml"),
+      grafiek = xml.indexOf("<wp:inline");
+    expect(leesGrafiek(r.bytes, r.chartPad).model.titel).toBe("Aangepast");
+    expect(grafiek).toBeGreaterThan(xml.indexOf(teksten[1]));
+    expect(grafiek).toBeLessThan(xml.indexOf(teksten[2]));
+  });
+  it("kopieert een grafiek uit Tekst naar Presentatie en weigert ongeldige kopieën", () => {
+    const m = model(),
+      d = voegGrafiekToeDocx(notitie(), m),
+      clip = maakGrafiekKopie(d.bytes, "docx", d.chartPad),
+      r = plakGrafiekKopie(doel(), clip, 0);
+    expect(leesGrafiek(r.bytes, r.chartPad).model.titel).toBe("Projectkosten");
+    const leeg = notitie(),
+      kopie = leeg.slice();
+    expect(() => plakGrafiekKopieDocx(leeg, "tekst")).toThrow();
+    expect(leeg).toEqual(kopie);
   });
 });

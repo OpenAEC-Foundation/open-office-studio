@@ -16,6 +16,7 @@ import {
   bladnamen,
   bewerkGrafiek,
   leesGrafiek,
+  leesThemakleuren,
   lijstGrafieken,
   verplaatsGrafiekNaarEigenBlad,
   verwijderGrafiek,
@@ -198,6 +199,7 @@ export function useRekenbladGrafieken() {
         modus="edit"
         begin={gelezen.model}
         waarschuwingen={gelezen.waarschuwingen}
+        themakleuren={leesThemakleuren(bytes)}
         gegevens={{
           soort: "bereik",
           bereik: bron ? `${bladVerwijzing(bron.blad)}!${bereikA1(bron.bereik)}` : "",

@@ -4,6 +4,7 @@ import { VerwijsNavigatie } from "../tekst/verwijzingen/VerwijsNavigatie";
 import { FormuleWeergave } from "../tekst/vergelijking/FormuleWeergave";
 import { vraagAfdrukvoorbeeld } from "../afdrukken/openen";
 import { GrafiekGroep, useIngeslotenGrafieken } from "../grafieken/ui/ingesloten";
+import { GrafiekPlakListener } from "../grafieken/ui/GrafiekOverdracht";
 import {
   useDocxCommand,
   ToolbarCommand as TekstControl,
@@ -924,6 +925,7 @@ export function TekstRibbon({
       <TekstStatus opdrachten={opdrachten} />
       <TekstInfo />
       {grafieken.venster}
+      <GrafiekPlakListener formaat="docx" tekstBewerkbaar={opdrachten.bewerkbaar} />
       {pagina.venster}
     </StijlenBeheer>
     </TekstOpmaakProvider>

@@ -18,14 +18,18 @@ import {
   leesGrafiekKopie,
   maakGrafiekKopie,
   plakGrafiekKopie,
+  plakGrafiekKopieDocx,
 } from "../kopie";
 import {
   leesGrafiek,
+  leesThemakleuren,
   lijstGrafieken,
   type GrafiekVerwijzing,
 } from "../documenten";
 import { rasterUitModel } from "../model";
 import { GrafiekVenster } from "./GrafiekVenster";
+import { herstelPlek, leesPlek } from "../../tekst/pagina/ui/engine";
+import { planNaHerladen } from "../../tekst/pagina/ui/staat";
 
 async function schrijf(tekst: string) {
   if ("__TAURI_INTERNALS__" in window) {
@@ -33,13 +37,23 @@ async function schrijf(tekst: string) {
     await writeText(tekst);
   } else await navigator.clipboard.writeText(tekst);
 }
+/** Of de plakgebeurtenis voor de grafiekluisteraar is: niet in velden of vensters, wel in de tekstinvoer van Tekst. */
+export function plakDoelToegestaan(doel: EventTarget | null, formaat: "xlsx" | "pptx" | "docx") {
+  if (!(doel instanceof Element)) return true;
+  if (doel.closest('[role="dialog"]')) return false;
+  if (formaat === "docx" && doel.classList.contains("paged-editor__yrs-input")) return true;
+  return !doel.closest('input,textarea,[contenteditable="true"]');
+}
 /** Afzonderlijke bediening; de drie apps blijven dezelfde grafiekeditor gebruiken. */
 export function GrafiekOverdracht({
   formaat,
   bediening = true,
+  tekstBewerkbaar = true,
 }: {
-  formaat: "xlsx" | "pptx";
+  formaat: "xlsx" | "pptx" | "docx";
   bediening?: boolean;
+  /** Tekst: of het document nu te bewerken is (alleen-lezen of wijzigingen bijhouden). */
+  tekstBewerkbaar?: boolean;
 }) {
   const { t } = useTranslation("charts"),
     apis = useEditorApi(),
@@ -54,10 +68,12 @@ export function GrafiekOverdracht({
   } | null>(null);
   const [plakvenster, setPlakvenster] = useState<React.ReactNode>(null);
   const [laden, setLaden] = useState(false);
-  const bewerkbaar = useSyncExternalStore(
+  const diaBewerkbaar = useSyncExternalStore(
     (l) => pptx?.commands.subscribe(l) ?? (() => {}),
     () => pptx?.commands.getState("insertSlide").enabled ?? false,
   );
+  const bewerkbaar =
+    formaat === "docx" ? tekstBewerkbaar && !!herlaad : diaBewerkbaar;
   const fout = (e: unknown) =>
     meld(e instanceof Error ? e.message : t("transfer.invalid"));
   async function openKopie() {
@@ -69,10 +85,16 @@ export function GrafiekOverdracht({
       if (!grafieken.length) throw new Error(t("transfer.empty"));
       const id = apis.grafiekSelectie?.lees(),
         vorm = pptx ? geselecteerdeVorm(pptx)?.vorm.sourceId : null;
+      const paraId =
+        formaat === "docx"
+          ? apis.tekst()?.getSelectionInfo()?.paraId?.toUpperCase()
+          : undefined;
       const index = grafieken.findIndex((g) =>
         formaat === "xlsx"
           ? `${g.houderPad}#${g.ankerIndex}` === id
-          : g.dia === huidigeIndex() && g.vormId === vorm,
+          : formaat === "docx"
+            ? !!paraId && g.paraId?.toUpperCase() === paraId
+            : g.dia === huidigeIndex() && g.vormId === vorm,
       );
       setKopie({ grafieken, keuze: Math.max(0, index) });
     } catch (e) {
@@ -81,13 +103,61 @@ export function GrafiekOverdracht({
       setLaden(false);
     }
   }
+  /** Tekst: plakken na de alinea met de cursor, zoals Grafiek invoegen. */
+  async function plakDocx(tekst?: string) {
+    const reloader = herlaad;
+    if (!reloader || !bewerkbaar) return;
+    // Plek nu vastleggen: het venster neemt de focus over.
+    const selectie = apis.tekst()?.getSelectionInfo();
+    try {
+      const bytes = await reloader.bytes();
+      const inhoud = tekst ?? (await leesKlembordTekst()),
+        gelezen = leesGrafiekKopie(inhoud);
+      if (live.current.herlaad !== reloader)
+        throw new Error(t("transfer.changed"));
+      setPlakvenster(
+        <GrafiekVenster
+          modus="insert"
+          begin={gelezen.model}
+          waarschuwingen={gelezen.waarschuwingen}
+          themakleuren={leesThemakleuren(bytes)}
+          gegevens={{ soort: "blad", raster: rasterUitModel(gelezen.model) }}
+          sluit={() => {
+            setPlakvenster(null);
+            live.current.tekst()?.focus();
+          }}
+          bevestig={async ({ model }) => {
+            if (live.current.herlaad !== reloader)
+              throw new Error(t("transfer.changed"));
+            const editor = live.current.tekst();
+            const plek = editor ? await leesPlek(editor) : null;
+            const actueel = await reloader.bytes();
+            const r = plakGrafiekKopieDocx(
+              actueel,
+              inhoud,
+              { paraId: selectie?.paraId, alineaTekst: selectie?.paragraphText },
+              model,
+            );
+            setPlakvenster(null);
+            // De grafiek komt ná de alinea met de cursor: de cursor blijft daar.
+            if (editor && plek)
+              planNaHerladen(reloader, (n) => herstelPlek(n, { ...plek, pagina: 0 }, "begin"), editor);
+            reloader.vervang(r.bytes, { paraId: r.paraId });
+          }}
+        />,
+      );
+    } catch (e) {
+      fout(e);
+    }
+  }
   async function plak(tekst?: string) {
+    if (formaat === "docx") return plakDocx(tekst);
     if (!herlaad || !pptx || !bewerkbaar) return;
     const owner = pptx,
       reloader = herlaad,
       dia = huidigeIndex();
     try {
-      await reloader.bytes();
+      const bytes = await reloader.bytes();
       const versie = owner.handle.version();
       const inhoud = tekst ?? (await leesKlembordTekst()),
         gelezen = leesGrafiekKopie(inhoud);
@@ -98,6 +168,7 @@ export function GrafiekOverdracht({
           modus="insert"
           begin={gelezen.model}
           waarschuwingen={gelezen.waarschuwingen}
+          themakleuren={leesThemakleuren(bytes)}
           gegevens={{ soort: "blad", raster: rasterUitModel(gelezen.model) }}
           sluit={() => setPlakvenster(null)}
           bevestig={async ({ model }) => {
@@ -121,16 +192,10 @@ export function GrafiekOverdracht({
     }
   }
   useEffect(() => {
-    if (bediening || formaat !== "pptx" || !zichtbaar || !pptx) return;
+    if (bediening || formaat === "xlsx" || !zichtbaar) return;
+    if (formaat === "pptx" ? !pptx : !herlaad) return;
     const onPaste = (e: ClipboardEvent) => {
-      if (
-        e.defaultPrevented ||
-        (e.target instanceof Element &&
-          e.target.closest(
-            'input,textarea,[contenteditable="true"],[role="dialog"]',
-          ))
-      )
-        return;
+      if (e.defaultPrevented || !plakDoelToegestaan(e.target, formaat)) return;
       const inhoud = e.clipboardData?.getData("text/plain") ?? "";
       if (!isGrafiekKopie(inhoud)) return;
       e.preventDefault();
@@ -151,7 +216,7 @@ export function GrafiekOverdracht({
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => void openKopie()}
           />
-          {formaat === "pptx" && (
+          {formaat !== "xlsx" && (
             <Actie
               naam={t("transfer.paste")}
               icoon={ClipboardPaste}
@@ -194,8 +259,20 @@ export function GrafiekOverdracht({
   );
 }
 /** Blijft gemonteerd als het tabblad Invoegen sluit; verborgen documenten luisteren niet mee. */
-export function GrafiekPlakListener() {
-  return <GrafiekOverdracht formaat="pptx" bediening={false} />;
+export function GrafiekPlakListener({
+  formaat = "pptx",
+  tekstBewerkbaar,
+}: {
+  formaat?: "pptx" | "docx";
+  tekstBewerkbaar?: boolean;
+}) {
+  return (
+    <GrafiekOverdracht
+      formaat={formaat}
+      bediening={false}
+      tekstBewerkbaar={tekstBewerkbaar}
+    />
+  );
 }
 function KopieVenster({
   grafieken,
@@ -254,8 +331,12 @@ function KopieVenster({
         >
           {grafieken.map((g, i) => (
             <option key={i} value={i}>
-              {g.titel || g.naam} —{" "}
-              {g.bladNaam ?? t("transfer.slide", { number: (g.dia ?? 0) + 1 })}
+              {g.titel || g.naam}
+              {g.bladNaam
+                ? ` — ${g.bladNaam}`
+                : g.dia !== undefined
+                  ? ` — ${t("transfer.slide", { number: g.dia + 1 })}`
+                  : ""}
             </option>
           ))}
         </select>
