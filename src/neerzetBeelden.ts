@@ -13,6 +13,8 @@ const SOORTEN: Record<string, string> = {
   gif: "image/gif",
   bmp: "image/bmp",
   webp: "image/webp",
+  // Wordt bij het invoegen omgezet naar PNG.
+  svg: "image/svg+xml",
 };
 
 /** Zo lang mag de inhoud na het loslaten op zich laten wachten. */

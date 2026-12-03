@@ -21,7 +21,8 @@ describe("afbeeldingen slepen in de desktopapp (#17)", () => {
   it("herkent de beeldsoorten die een document opneemt", () => {
     for (const naam of ["a.png", "B.JPG", "c.jpeg", "d.gif", "e.bmp", "f.webp"])
       expect(ONDERSTEUNDE_BEELDEN).toContain(beeldsoort(naam));
-    for (const naam of ["a.svg", "b.tiff", "c.docx", "png", "map.png/leesmij"]) expect(beeldsoort(naam)).toBeNull();
+    expect(beeldsoort("tekening.SVG")).toBe("image/svg+xml");
+    for (const naam of ["b.tiff", "c.docx", "png", "map.png/leesmij"]) expect(beeldsoort(naam)).toBeNull();
   });
 
   it("rekent het schermpunt van de schil om naar CSS-pixels", () => {
