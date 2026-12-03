@@ -66,6 +66,8 @@ export function uitWeergave(d: Date, zone: string | null | undefined): Date {
     if (volgende === ms) break;
     ms = volgende;
   }
+  // Het dubbele uur bij het einde van de zomertijd: de eerste van de twee, zoals gebruikelijk.
+  if (wandklokMs(ms - 3_600_000, f) === doel) ms -= 3_600_000;
   return new Date(ms + d.getMilliseconds());
 }
 
