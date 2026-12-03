@@ -1,0 +1,16 @@
+from pathlib import Path
+import hashlib,json,shutil
+r=Path.cwd();b=r/'.local/integratiecontrole/render-publicatiegrenzen';p=b.parent/'layout-toelating';p.mkdir();dist=p/'dist';shutil.copytree(b/'controle/dist',dist);m=json.loads((b/'controle/bronbundel.json').read_text());f=dist/m['editors']['pad'];s=f.read_text();pairs=[]
+def change(a,c):
+ global s
+ assert s.count(a)==1,(a,s.count(a));s=s.replace(a,c);pairs.append({'voor':a,'na':c})
+change('be=Ie.current;if(($t||', 'be=Ie.current;officeBoundary.point("admission-read",{currentPass:Q.current,session:n,onHost:Fe?.onHost,workerOwned:we,onHostPath:$e,remotePending:$t,pending:J.current,deferred:he.current,flightPass:be?.pass,flightOpening:be?.opening,flightSameSession:be?.session===n});if(($t||')
+change('&&n&&be?.session===n){J.current=!0,qa(n,!0),De.current??(De.current="remote");return}J.current=!1,he.current=null;', '&&n&&be?.session===n){officeBoundary.point("admission-deferred",{currentPass:Q.current,session:n,flightPass:be?.pass});J.current=!0,qa(n,!0),De.current??(De.current="remote");return}officeBoundary.point("admission-start",{previousPass:Q.current,session:n,flightPass:be?.pass});J.current=!1,he.current=null;')
+change('if(Yt){let cn=N.current?.canSyncHostUpdates?.(n)===!0?Jt():void 0;', 'if(Yt){officeBoundary.point("font-wait",{pass:yn,session:n,flightPass:Ie.current?.pass,flightSameSession:Ie.current?.session===n});let cn=N.current?.canSyncHostUpdates?.(n)===!0?Jt():void 0;')
+change('Ie.current={pass:yn,session:n,opening:!$t&&!Ft},Vt.then(ut=>', 'Ie.current={pass:yn,session:n,opening:!$t&&!Ft},officeBoundary.point("layout-flight-set",{pass:yn,session:n,opening:Ie.current.opening}),Vt.then(ut=>')
+change('Ie.current?.pass===yn&&(Ie.current=null,J.current&&ie.current===n&&Te())', 'Ie.current?.pass===yn&&(officeBoundary.point("layout-flight-clear",{pass:yn,pending:J.current,sameSession:ie.current===n}),Ie.current=null,J.current&&ie.current===n&&Te())')
+# De bestaande sourceguard blijft exact; alleen de genomen herstarttak krijgt een punt.
+change('officeBoundary.different("font-source",Jt(),cn,{pass:yn,session:n})){De.current=', 'officeBoundary.different("font-source",Jt(),cn,{pass:yn,session:n})){officeBoundary.point("font-restart",{pass:yn,session:n,flightPass:Ie.current?.pass});De.current=')
+f.write_text(s);(p/'wijzigingen.json').write_text(json.dumps(pairs,indent=2)+'\n');sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest();manifest={str(f.relative_to(dist)):{'bytes':f.stat().st_size,'sha256':sha(f)}for f in dist.rglob('*')if f.is_file()};changes=[n for n in manifest if manifest[n]!=m['manifest'][n]];assert changes==[m['editors']['pad']];out={role:{'pad':m[role]['pad'],**manifest[m[role]['pad']]}for role in ['main','editors','kern','worker']};out.update(bestanden=529,manifest=manifest,gewijzigd=changes,basis='Actieve269db/oorspronkelijke worker, twaalf eerdere diagnosepunten plus zeven nieuwe punten; uitsluitend extra waarneming, geen guardwijziging.');(p/'bronbundel.json').write_text(json.dumps(out,indent=2)+'\n')
+# De tweede vervanging voegt twee punten toe; totaal zeven.
+(p/'instrumenteren.py').write_text(Path(__file__).read_text());print({'editors':out['editors'],'vervangingen':len(pairs)})
