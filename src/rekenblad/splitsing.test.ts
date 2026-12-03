@@ -5,6 +5,9 @@ import {
   bereikRechthoek,
   celOpPunt,
   splitsStand,
+  meetRuimte,
+  eersteGrootte,
+  vergeetSplitsing,
   sporen,
   volgSplitsing,
   zetSplitsing,
@@ -34,6 +37,18 @@ describe("gesplitste weergave", () => {
     expect(gemeld).toHaveBeenCalledTimes(2);
     // Dezelfde stand geeft hetzelfde object: de weergave tekent dan niet opnieuw.
     expect(splitsStand("a.xlsx")).toBe(splitsStand("a.xlsx"));
+  });
+
+  it("ruimt bij sluiten alleen de stand en meting van het betreffende tabblad op", () => {
+    for (const id of ["tab1", "tab2"]) {
+      zetSplitsing(id, { aan: true, hoogte: 200 });
+      meetRuimte(id, 700);
+    }
+    vergeetSplitsing("tab1");
+    expect(eersteGrootte("tab1")).toBeNull();
+    expect(eersteGrootte("tab2")).toBe(500);
+    zetSplitsing("tab1", { aan: true, hoogte: 300 });
+    expect(eersteGrootte("tab1")).toBe(300);
   });
 
   it("laat beide vensters een minimale hoogte houden", () => {

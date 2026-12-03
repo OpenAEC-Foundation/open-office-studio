@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { createYrsSession } from "@betteroffice/docx/yrs";
+import { createYrsSession, saveYrsDocx } from "@betteroffice/docx/yrs";
 import { Pakket } from "../../grafieken/pakket";
 import { kind, leesXml } from "../../grafieken/xml";
 import { kopStijlen, koppenGenummerd, leesKopnummering, nummerKoppen, ontkoppelStijlen } from "./koppen";
@@ -81,7 +81,7 @@ describe("koppen nummeren (#46)", () => {
 
   it("meldt een document zonder kopstijlen", () => {
     const pakket = new Pakket(BRON);
-    pakket.schrijf("word/styles.xml", stijlen(BRON).replace(/w:val="heading (\d)"/g, 'w:val="titel $1"'));
+    pakket.schrijf("word/styles.xml", '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:style w:type="paragraph" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>');
     expect(() => nummerKoppen(pakket.inpakken(), true)).toThrow();
   });
 
@@ -98,4 +98,33 @@ describe("koppen nummeren (#46)", () => {
       sessie.destroy();
     }
   });
+});
+
+it("behoudt gelokaliseerde kopnummering na een echte tekstbewerking, opslag en heropening", async () => {
+  const bron = new Pakket(metKoppen(BRON));
+  bron.schrijf("word/styles.xml", bron.lees("word/styles.xml").replace(/w:val="heading (\d)"/gi, 'w:val="Kop $1"'));
+  expect(bron.lees("word/styles.xml")).toContain('w:val="Kop 1"');
+  const sessie = await createYrsSession();
+  const terug = await createYrsSession();
+  try {
+    sessie.openDocx(nummerKoppen(bron.inpakken(), true), true);
+    const kop = sessie.paragraphs("body")[1];
+    sessie.insertText({ story: "body", paraId: kop.paraId, offset: kop.text.length }, " gewijzigd");
+    terug.openDocx((await saveYrsDocx(sessie)).bytes, true);
+    const alineas = terug.paragraphs("body").slice(0, 3);
+    expect(alineas[1].text).toBe("Twee gewijzigd");
+    expect(alineas.map(a => a.properties.listMarker)).toEqual(["%1", "%1.%2", "%1"]);
+    expect(alineas.map(a => a.properties.pStyle)).toEqual(["Heading1", "Heading2", "Heading1"]);
+  } finally {
+    terug.destroy();
+    sessie.destroy();
+  }
+});
+
+it("herkent gelokaliseerde kopnamen en kiest de ingebouwde stijl vóór een afgeleide stijl", () => {
+  const xml = '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+    '<w:style w:type="paragraph" w:styleId="Titel"><w:name w:val="Titel"/><w:pPr><w:outlineLvl w:val="0"/></w:pPr></w:style>' +
+    '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="Kop 1"/></w:style>' +
+    '<w:style w:type="paragraph" w:styleId="Sectie"><w:name w:val="Afdeling"/><w:pPr><w:outlineLvl w:val="1"/></w:pPr></w:style></w:styles>';
+  expect([...kopStijlen(xml)]).toEqual([[0, "Heading1"], [1, "Sectie"]]);
 });

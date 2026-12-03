@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { DocxEditor, type DocxEditorRef } from "@betteroffice/docx-react";
 import { configureDefaultFonts } from "@betteroffice/docx/layout";
 import { XlsxEditor, type XlsxEditorApi } from "@betteroffice/xlsx-react";
@@ -55,6 +55,7 @@ import { DocumentLettertypen } from "./lettertypen/context";
 import { tekstSelectiePlugin } from "./lettertypen/koppeling";
 import { installeerFontCitering } from "./lettertypen/canvasFont";
 import { useTekstSpelling } from "./spelling/tekst/useTekstSpelling";
+import { vergeetSplitsing } from "./rekenblad/splitsing";
 import { SplitsVenster } from "./rekenblad/SplitsVenster";
 import { laadSplitsing } from "./rekenblad/splitsingBestand";
 import { useRekenbladSpelling } from "./spelling/rekenblad/useRekenbladSpelling";
@@ -99,7 +100,7 @@ export interface EditorProps {
   /** Melding rechtsonder met een eigen toon; zonder valt het terug op `fout`. */
   melding?: (tekst: string, toon: "info" | "waarschuwing") => void;
   registreer: (opslaan: Serialiseerder | null) => void;
-  opslaan: () => void;
+  opslaan: () => void | Promise<void>;
   bestandsmenu: () => void;
   inactief: boolean;
   /** Onwaar als dit document in een verborgen tabblad staat. */
@@ -144,6 +145,8 @@ export default function OfficeEditor(props: EditorProps) {
   const [liniaal, setLiniaal] = useState(true);
   const [navigatie, setNavigatie] = useState(false);
   const [documentGereed, setDocumentGereed] = useState(false);
+  const splitsSleutel = useId();
+  useEffect(() => () => vergeetSplitsing(splitsSleutel), [splitsSleutel]);
   const rekenbladHost = useRef<HTMLDivElement>(null);
   const presentatieNotitieHost = useRef<HTMLDivElement>(null);
   const [rekenbladApi, setRekenbladApi] = useState<XlsxEditorApi | null>(null);
@@ -410,7 +413,7 @@ export default function OfficeEditor(props: EditorProps) {
         // Source XML remains in the package if table metadata cannot be read.
       }
       try {
-        laadCelnotities(api.handle, api.save());
+        laadCelnotities(api.handle, rekenbladBytes);
       } catch {
         // Een onleesbare notitie blokkeert het raster niet.
       }
@@ -421,7 +424,7 @@ export default function OfficeEditor(props: EditorProps) {
       installeerBladgroep(api.handle);
       bereidRasterWeergave(api, herladenRecent.current.bytes, recent.current.naam);
       // De gesplitste weergave uit het bestand (#60).
-      laadSplitsing(api.handle, recent.current.naam, herladenRecent.current.bytes);
+      laadSplitsing(api.handle, splitsSleutel, herladenRecent.current.bytes);
       setRekenbladApi(api);
       const stopWijziging = registreerWijziging(api.handle, () =>
         recent.current.gewijzigd(),
@@ -465,7 +468,7 @@ export default function OfficeEditor(props: EditorProps) {
         props.registreer(null);
       };
     },
-    [props.registreer],
+    [rekenbladBytes, splitsSleutel, props.registreer],
   );
   const gereedPptx = useCallback(
     (nativeApi: PptxEditorApi) => {
@@ -484,10 +487,13 @@ export default function OfficeEditor(props: EditorProps) {
       stopDiaWijzigingen.current = api.handle.onUpdate((_, herkomst) => {
         if (herkomst === "local") recent.current.gewijzigd();
       });
-      props.registreer(async () => {
-        await api.flushPendingInput();
-        return werkDianummersBij(await api.save());
-      });
+      props.registreer(Object.assign(
+        async () => {
+          await api.flushPendingInput();
+          return werkDianummersBij(api.save());
+        },
+        { bereidVoor: () => api.flushPendingInput() },
+      ));
     },
     [props.registreer],
   );
@@ -601,12 +607,12 @@ export default function OfficeEditor(props: EditorProps) {
                   <RekenbladRibbon
                     bestand={props.bestandsmenu}
                     zoomKoppeling={zoomKoppeling}
-                    splitsSleutel={props.naam}
+                    splitsSleutel={splitsSleutel}
                   />
                 }
               />
               <RekenbladKoppen host={rekenbladHost} api={rekenbladApi} laag={rekenbladLaag} />
-              <SplitsVenster host={rekenbladHost} api={rekenbladApi} laag={rekenbladLaag} sleutel={props.naam} />
+              <SplitsVenster host={rekenbladHost} api={rekenbladApi} laag={rekenbladLaag} sleutel={splitsSleutel} />
               {rekenbladSpelling.element}
               {samenLabel}
             </div>
@@ -636,7 +642,7 @@ export default function OfficeEditor(props: EditorProps) {
               props.gewijzigd();
             }}
             onError={props.fout}
-            onSave={props.opslaan}
+            onSaveRequest={props.opslaan}
             i18n={engineTaal.dia}
             className="office-presentatie"
             readOnly={props.inactief || meekijken}

@@ -250,3 +250,16 @@ it("leest geen iteratie-instelling uit XML-commentaar", () => {
     { calcPr: '<!-- <calcPr iterate="1"/> --><calcPr iterate="0"/>' }));
   expect(rekenbladMelding(controle)).toBeNull();
 });
+
+it("leest functienamen buiten tabelkolommen met haakjes en ontsnapte haken", () => {
+  expect(functiesInFormule('SUM(T[Caption"with"quotes(])+ABS(1)+"Ignored([x])"')).toEqual(["SUM", "ABS"]);
+  expect(functiesInFormule("SUM(T[[#Data],[Missing(]])+ABS(T[Een']kolom(])")).toEqual(["SUM", "ABS"]);
+});
+it("telt alleen echte externe delen en meldt een aanwezige rekenketen", () => {
+  const r = inventariseerRekenblad(werkboek({Data: ""}, {extra: {
+    "xl/calcChain.xml": "<calcChain/>", "xl/externalLinks/externalLink1.xml": "<externalLink/>",
+    "xl/externalLinks/_rels/externalLink1.xml.rels": "<Relationships/>",
+  }}));
+  expect(r.rekenketen).toBe(true);
+  expect(r.externeKoppelingen).toBe(1);
+});

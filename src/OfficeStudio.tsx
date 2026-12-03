@@ -1243,7 +1243,7 @@ export function OfficeStudio() {
                         fout={koppeling.fout}
                         melding={koppeling.melding}
                         registreer={koppeling.registreer}
-                        opslaan={() => void opslaan(tabblad.id)}
+                        opslaan={async () => { await opslaan(tabblad.id); }}
                         bestandsmenu={toonStart}
                         inactief={!zichtbaar || editorInactief}
                         zichtbaar={zichtbaar}

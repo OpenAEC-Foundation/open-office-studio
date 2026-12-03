@@ -41,7 +41,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo python3 scripts/gebruik-ubuntu-hoofdarchief.py /etc/apt
-          sudo apt-get update && sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf squashfs-tools poppler-utils webkit2gtk-driver xvfb dbus-x11
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf squashfs-tools poppler-utils webkit2gtk-driver xvfb dbus-x11 tesseract-ocr tesseract-ocr-eng
       # De conversieruntime staat niet in deze repository: zet de Actions-variabelen
       # CONVERSIE_APT_PAKKETTEN en CONVERSIE_PROGRAMMA om de echte conversieproeven te draaien.
       - name: Conversieruntime installeren
@@ -135,6 +135,7 @@ jobs:
         run: |
           node scripts/proef-writer-offline.mjs dist
           node scripts/test-writer-picture-bullet.mjs
+          node scripts/test-writer-review-bestandskeuze.mjs
       - name: Native document-link path regressions
         run: cargo test --manifest-path src-tauri/Cargo.toml --locked documentkoppeling --no-default-features
       - name: Gebouwde databaseparser controleren
@@ -186,7 +187,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: pakketcontrole-${{ runner.os }}
-          path: .local/pakketcontrole-*.json
+          path: |
+            .local/pakketcontrole-*.json
+            .local/writer-*.png
           include-hidden-files: true
           if-no-files-found: error
       # Keep the exact checked packages even when the subsequent native UI gate
@@ -201,11 +204,16 @@ jobs:
           package=$(find src-tauri/target/release/bundle/deb -maxdepth 1 -name '*.deb' -print -quit)
           test -n "$package"
           dbus-run-session -- xvfb-run -a node scripts/proef-native-linux-basis.mjs "$package"
+      - name: Check native Presentation title saves and Writer first paint
+        if: runner.os == 'Linux'
+        run: dbus-run-session -- xvfb-run -a -s '-screen 0 1280x900x24' python3 scripts/proef-native-editorbatch.py /usr/bin/open-office-studio --dist dist
       - name: Preserve actual native Linux roundtrip proof
         if: always() && runner.os == 'Linux'
         uses: actions/upload-artifact@v4
         with:
           name: native-linux-writer-roundtrip
-          path: .local/native-linux-basis
+          path: |
+            .local/native-linux-basis
+            .local/native-editorbatch
           include-hidden-files: true
           if-no-files-found: warn

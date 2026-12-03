@@ -85,7 +85,7 @@ export function VergelijkVenster({ sluit }: { sluit: () => void }) {
     }
   }
   const keuze = (titel: string, k: Keuze, zet: (k: Keuze) => void, soort: "origineel" | "gewijzigd") => (
-    <fieldset>
+    <fieldset disabled={bezig}>
       <legend>{titel}</legend>
       <div className="werkruimte-keuzes" role="radiogroup" aria-label={titel}>
         <label>
@@ -201,11 +201,12 @@ export function VergelijkVenster({ sluit }: { sluit: () => void }) {
           if (!file) return;
           const soort = kiesVoor.current;
           const nummer = ++leesnummer.current[soort];
+          const zet = soort === "origineel" ? setOrigineel : setGewijzigd;
+          zet({ bron: "bestand", bestand: null });
           void file.arrayBuffer().then((buffer) => {
             if (nummer !== leesnummer.current[soort]) return;
             const bestand = { naam: file.name, bytes: new Uint8Array(buffer) };
-            if (soort === "origineel") setOrigineel({ bron: "bestand", bestand });
-            else setGewijzigd({ bron: "bestand", bestand });
+            zet({ bron: "bestand", bestand });
           }).catch((e) => {
             if (nummer === leesnummer.current[soort]) setFouttekst(fout(e));
           });
