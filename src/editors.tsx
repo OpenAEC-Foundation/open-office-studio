@@ -6,6 +6,7 @@ import { PptxEditor, type PptxEditorApi } from "@betteroffice/pptx-react";
 import { PresentatieOpenwijze } from "./presentatie/PresentatieOpenwijze";
 import { werkDianummersBij } from "./presentatie/dianummers";
 import { useAfbeeldingNeerzetten } from "./presentatie/useAfbeeldingNeerzetten";
+import { usePresentatieKlembord } from "./presentatie/useKlembord";
 import { metRijkeNotities } from "./presentatie/notitiesSessie";
 import { RijkeNotitiesPaneel } from "./presentatie/RijkeNotitiesPaneel";
 import type { PptxFontFace } from "@betteroffice/pptx";
@@ -271,6 +272,7 @@ export default function OfficeEditor(props: EditorProps) {
   );
   usePresentatieStatus(presentatieApi, props.zichtbaar !== false);
   useAfbeeldingNeerzetten(presentatieApi, props.zichtbaar !== false, (f) => recent.current.fout(f));
+  usePresentatieKlembord(presentatieApi, herladen.api, props.zichtbaar !== false, (f) => recent.current.fout(f));
   // Opslaan als gebruikt het actieve blad, de huidige dia en het afdrukvenster.
   useEffect(() => {
     if (props.zichtbaar === false) return;

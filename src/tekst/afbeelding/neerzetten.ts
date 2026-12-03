@@ -59,3 +59,13 @@ export async function zetBeeldenNeer(ref: DocxEditorRef | null, punt: { x: numbe
       throw new Error(i18next.t("writer:general.placeCursorFirst"));
   }
 }
+
+/** Voegt geplakte beelden in bij de cursor (#20), via dezelfde engine-opdracht. */
+export async function voegBeeldenInBijCursor(ref: DocxEditorRef | null, beelden: readonly NeergezetBeeld[]) {
+  const e = engine(ref);
+  await e.ref.flushPendingInput();
+  const breedte = tekstbreedte(e.ref);
+  for (const beeld of beelden)
+    if (!e.weergave.applyYrsCommand({ type: "insertImage", image: beeldInvoer(beeld, breedte) }))
+      throw new Error(i18next.t("writer:general.placeCursorFirst"));
+}

@@ -138,7 +138,7 @@ import {
 } from "../grafieken/ui/rekenblad";
 import "./rekenblad.css";
 import { openRekenbladVenster, RekenbladExtra } from "../rekenblad/RekenbladExtra";
-import { kopieer, leesKlembord, plak } from "../rekenblad/klembord";
+import { kopieer, leesKlembord, plakKlembord } from "../rekenblad/klembord";
 import { optimaleBreedte, optimaleHoogte } from "../rekenblad/structuur";
 import { valutaNotatie } from "../rekenblad/notatieOpdrachten";
 import { NamenBeheer } from "../rekenblad/NamenBeheer";
@@ -389,6 +389,7 @@ function RekenbladGetal({ uitgebreid }: { uitgebreid?: boolean }) {
 }
 function Klembord() {
   const { t } = useTranslation("ribbon");
+  const { herlaad } = useEditorApi();
   return (
     <Groep naam={t("spreadsheet.groups.clipboard")}>
       <A
@@ -398,7 +399,7 @@ function Klembord() {
         groot
         doe={async (api) => {
           const inhoud = await leesKlembord();
-          if (inhoud) await plak(api, inhoud);
+          if (inhoud) await plakKlembord(api, herlaad, inhoud);
         }}
       />
       <div className="ribbon-stapel">

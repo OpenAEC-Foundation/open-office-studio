@@ -5,7 +5,9 @@
  * plakplek. De opties werken daarom op de geplakte tekst: ‘bron behouden’
  * legt de opmaak uit de klembord-HTML er alsnog op, ‘samenvoegen’ alleen de
  * nadruk (vet, cursief, onderstrepen) en ‘alleen tekst’ laat het resultaat
- * van de engine staan.
+ * van de engine staan. ‘Bron behouden’ zet ook de alineaopmaak terug die uit
+ * de HTML te reconstrueren valt: koppen (h1-h6 als Kop-stijl), opsommingen
+ * en nummering (ul/ol) en uitlijning.
  */
 import type { YrsInlineFormatDelta } from "@betteroffice/docx/yrs";
 import { leesHtmlTabel } from "../../rekenblad/klembordLogica";
@@ -45,10 +47,23 @@ export interface HtmlOpmaak {
   fontSize?: number;
 }
 
+/** Alineaopmaak die we uit HTML reconstrueren (koppen, lijsten, uitlijning). */
+export interface HtmlAlinea {
+  /** Kopniveau 1-6 (h1-h6). */
+  kop?: number;
+  /** Opsomming (ul) of nummering (ol). */
+  lijst?: "bullet" | "decimal";
+  /** Lijstniveau, 0 voor de buitenste lijst. */
+  lijstNiveau?: number;
+  uitlijning?: "left" | "center" | "right" | "both";
+}
+
 export interface HtmlTekst {
   tekst: string;
   /** Opmaak per UTF-16-eenheid van `tekst` (zelfde lengte). */
   opmaak: HtmlOpmaak[];
+  /** Alineaopmaak per regel van `tekst` (zelfde aantal als de regels). */
+  alineas?: HtmlAlinea[];
 }
 
 const ENTITEITEN: Record<string, string> = {
@@ -166,6 +181,52 @@ function stijlOpmaak(stijl: string, basis: HtmlOpmaak): HtmlOpmaak {
   return opmaak;
 }
 
+/** CSS- of HTML-uitlijning naar de alineauitlijning van een document. */
+export function cssUitlijning(waarde: string | undefined): HtmlAlinea["uitlijning"] {
+  const w = waarde?.trim().toLowerCase();
+  if (w === "center" || w === "middle") return "center";
+  if (w === "right" || w === "end") return "right";
+  if (w === "left" || w === "start") return "left";
+  if (w === "justify") return "both";
+  return undefined;
+}
+
+/** Alineaopmaak van een bloktag, met wat de omliggende blokken doorgeven. */
+function tagAlinea(
+  naam: string,
+  tag: string,
+  basis: HtmlAlinea,
+  stapel: readonly { naam: string }[],
+): HtmlAlinea {
+  const alinea: HtmlAlinea = {};
+  // Uitlijning erft door, een lijst alleen naar de inhoud van een lijstpunt.
+  if (basis.uitlijning) alinea.uitlijning = basis.uitlijning;
+  if (basis.lijst) {
+    alinea.lijst = basis.lijst;
+    alinea.lijstNiveau = basis.lijstNiveau;
+  }
+  const kop = /^h([1-6])$/.exec(naam);
+  if (kop) alinea.kop = Number(kop[1]);
+  if (naam === "ul" || naam === "ol") {
+    delete alinea.lijst;
+    delete alinea.lijstNiveau;
+  }
+  if (naam === "li") {
+    const lijsten = stapel.filter((s) => s.naam === "ul" || s.naam === "ol");
+    const lijst = lijsten.at(-1);
+    if (lijst) {
+      alinea.lijst = lijst.naam === "ol" ? "decimal" : "bullet";
+      alinea.lijstNiveau = Math.min(8, lijsten.length - 1);
+    }
+  }
+  const stijl = attribuut(tag, "style");
+  const uit =
+    cssUitlijning(stijl ? /(?:^|;)\s*text-align\s*:\s*([a-z-]+)/i.exec(stijl)?.[1] : undefined) ??
+    cssUitlijning(attribuut(tag, "align"));
+  if (uit) alinea.uitlijning = uit;
+  return alinea;
+}
+
 function attribuut(tag: string, naam: string): string | undefined {
   const m = new RegExp(`\\s${naam}\\s*=\\s*("([^"]*)"|'([^']*)'|([^\\s>]+))`, "i").exec(tag);
   return m ? (m[2] ?? m[3] ?? m[4]) : undefined;
@@ -202,14 +263,25 @@ export function leesHtml(html: string): HtmlTekst {
     .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/<!\[CDATA\[[\s\S]*?\]\]>/g, "")
     .split(/(<[^>]+>)/);
-  const stapel: { naam: string; opmaak: HtmlOpmaak }[] = [{ naam: "", opmaak: {} }];
+  const stapel: { naam: string; opmaak: HtmlOpmaak; alinea: HtmlAlinea }[] = [
+    { naam: "", opmaak: {}, alinea: {} },
+  ];
   let tekst = "";
   const opmaak: HtmlOpmaak[] = [];
+  /** Alineaopmaak per regelnummer; de eerste tekst of het eerste blok op een regel bepaalt die. */
+  const alineas: HtmlAlinea[] = [];
+  let regels = 0;
+  const zetAlinea = (alinea: HtmlAlinea) => {
+    if (!alineas[regels]) alineas[regels] = alinea;
+  };
   let overslaan = 0;
   let pre = 0;
   const voegToe = (stuk: string, o: HtmlOpmaak) => {
     tekst += stuk;
-    for (let i = 0; i < stuk.length; i++) opmaak.push(o);
+    for (let i = 0; i < stuk.length; i++) {
+      opmaak.push(o);
+      if (stuk[i] === "\n") regels++;
+    }
   };
   const regel = () => {
     if (tekst && !tekst.endsWith("\n")) voegToe("\n", {});
@@ -228,6 +300,7 @@ export function leesHtml(html: string): HtmlTekst {
       }
       if (overslaan) continue;
       if (naam === "br") {
+        zetAlinea(stapel.at(-1)!.alinea);
         voegToe("\n", {});
         continue;
       }
@@ -242,17 +315,31 @@ export function leesHtml(html: string): HtmlTekst {
       if (naam === "pre") pre++;
       if (deel.endsWith("/>") || LEEG.has(naam)) continue;
       if ((naam === "td" || naam === "th") && tekst && !/[\n\t]$/.test(tekst)) voegToe("\t", {});
-      stapel.push({ naam, opmaak: tagOpmaak(naam, deel, stapel.at(-1)!.opmaak) });
+      const boven = stapel.at(-1)!;
+      stapel.push({
+        naam,
+        opmaak: tagOpmaak(naam, deel, boven.opmaak),
+        alinea: BLOK.has(naam) ? tagAlinea(naam, deel, boven.alinea, stapel) : boven.alinea,
+      });
       continue;
     }
     if (overslaan) continue;
     let stuk = ontcijfer(pre ? deel : deel.replace(/[ \t\r\n\f]+/g, " "));
     if (!pre && (tekst === "" || /\s$/.test(tekst))) stuk = stuk.replace(/^ /, "");
-    if (stuk) voegToe(stuk, stapel.at(-1)!.opmaak);
+    if (stuk) {
+      if (stuk.trim()) zetAlinea(stapel.at(-1)!.alinea);
+      voegToe(stuk, stapel.at(-1)!.opmaak);
+    }
   }
   // Witruimte aan het eind weg.
   const eind = tekst.replace(/\s+$/u, "").length;
-  return { tekst: tekst.slice(0, eind), opmaak: opmaak.slice(0, eind) };
+  const geknipt = tekst.slice(0, eind);
+  const aantal = geknipt.split("\n").length;
+  return {
+    tekst: geknipt,
+    opmaak: opmaak.slice(0, eind),
+    alineas: Array.from({ length: aantal }, (_, i) => alineas[i] ?? {}),
+  };
 }
 
 /**
@@ -282,8 +369,41 @@ export function koppelOpmaak(geplakt: string, bron: HtmlTekst): (HtmlOpmaak | un
 
 /** Of de HTML iets van opmaak bevat (anders heeft ‘bron behouden’ geen zin). */
 export function heeftHtmlOpmaak(bron: HtmlTekst): boolean {
-  return bron.opmaak.some((o) => Object.values(o).some((w) => w !== undefined && w !== false));
+  return (
+    bron.opmaak.some((o) => Object.values(o).some((w) => w !== undefined && w !== false)) ||
+    !!bron.alineas?.some(heeftAlineaOpmaak)
+  );
 }
+
+/** Of een alinea iets heeft om over te nemen (een kop, lijst of andere uitlijning dan links). */
+export function heeftAlineaOpmaak(a: HtmlAlinea | undefined): boolean {
+  return !!a && (!!a.kop || !!a.lijst || (!!a.uitlijning && a.uitlijning !== "left"));
+}
+
+const vergelijkbaar = (tekst: string) => tekst.replace(/[\s\u00a0]+/g, " ").trim();
+
+/**
+ * Koppelt de geplakte alinea's aan de regels uit de HTML, op volgorde en op
+ * gelijke tekst (witruimte telt niet mee). Een alinea zonder overeenkomende
+ * regel krijgt geen alineaopmaak.
+ */
+export function koppelAlineas(geplakt: readonly string[], bron: HtmlTekst): (HtmlAlinea | undefined)[] {
+  const regels = bron.tekst.split("\n").map(vergelijkbaar);
+  const alineas = bron.alineas ?? [];
+  let j = 0;
+  return geplakt.map((alinea) => {
+    const tekst = vergelijkbaar(alinea);
+    if (!tekst) return undefined;
+    let k = j;
+    while (k < regels.length && regels[k] !== tekst) k++;
+    if (k >= regels.length) return undefined;
+    j = k + 1;
+    return alineas[k];
+  });
+}
+
+/** De alineastijl voor een kop (`Heading1` tot `Heading6`), zoals in Word-documenten. */
+export const kopStijl = (niveau: number) => `Heading${Math.min(6, Math.max(1, Math.round(niveau)))}`;
 
 /** Delta voor een stuk tekst met HTML-opmaak; `alleenNadruk` voor ‘samenvoegen’. */
 export function deltaUitHtml(o: HtmlOpmaak, alleenNadruk = false): YrsInlineFormatDelta {

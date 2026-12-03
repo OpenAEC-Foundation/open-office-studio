@@ -60,7 +60,8 @@ import { GroepenBesturing } from "./GroepenBesturing";
 import { BladEigenschappenVenster } from "./BladEigenschappenVenster";
 import { koppelTabKleuren } from "./bladEigenschappen";
 import { bladgroep, koppelBladgroep, zetBladgroep } from "./bladgroep";
-import { kopieer, leesKlembord, plak, type KlembordInhoud } from "./klembord";
+import { kopieer, leesKlembord, plak, plakKlembord, type KlembordInhoud } from "./klembord";
+import { klembordBestanden } from "../klembordBeelden";
 import { MaatVenster } from "./MaatVenster";
 import { RekenbladMenu, type MenuItem } from "./Menu";
 import { PlakkenSpeciaal } from "./PlakkenSpeciaal";
@@ -85,7 +86,7 @@ export function openRekenbladVenster(venster: Venster) {
 
 export function RekenbladExtra() {
   const { t } = useTranslation("spreadsheet");
-  const api = useEditorApi().rekenblad;
+  const { rekenblad: api, herlaad } = useEditorApi();
   const zichtbaar = useEditorZichtbaar();
   const fout = useContext(RibbonFout);
   const anker = useRef<HTMLSpanElement>(null);
@@ -130,9 +131,9 @@ export function RekenbladExtra() {
       uitvoeren(async (a) => {
         const inhoud = await leesKlembord();
         if (!inhoud) throw new Error(t("clipboard.empty"));
-        await plak(a, inhoud, waarden ? { wat: "waarden", bewerking: "geen", legeOverslaan: false, transponeren: false } : undefined);
+        await plakKlembord(a, herlaad, inhoud, waarden ? { wat: "waarden", bewerking: "geen", legeOverslaan: false, transponeren: false } : undefined);
       }),
-    [t, uitvoeren],
+    [t, uitvoeren, herlaad],
   );
 
   // Toetsen: klembord en Celeigenschappen, alleen in het raster (niet tijdens het typen in een cel).
@@ -395,12 +396,14 @@ export function RekenbladExtra() {
                 const inhoud: KlembordInhoud = {
                   tekst: e.clipboardData.getData("text/plain"),
                   html: e.clipboardData.getData("text/html") || undefined,
+                  beelden: klembordBestanden(e.clipboardData),
                 };
                 api.focus();
                 if (!doel) return;
                 uitvoeren((a) =>
-                  plak(
+                  plakKlembord(
                     a,
+                    herlaad,
                     inhoud,
                     doel === "waarden"
                       ? { wat: "waarden", bewerking: "geen", legeOverslaan: false, transponeren: false }
