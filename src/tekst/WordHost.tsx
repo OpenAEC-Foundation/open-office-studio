@@ -16,6 +16,7 @@ import { TabelVenster, openTekstNaarTabel, splitsHuidigeTabel } from "./tabel/Ta
 import { kolommenGelijk } from "./tabel/opdrachten";
 import { AfbeeldingVenster, kiesNieuweAfbeelding, leesBeeld } from "./afbeelding/AfbeeldingGroepen";
 import { neergezetteBeelden, zetBeeldenNeer } from "./afbeelding/neerzetten";
+import { beeldNeerzetten } from "../neerzetBeelden";
 import { MarkeringVoorbeeld, WijzigingenPaneel, wijzigingenWinkel } from "./wijzigingen/Wijzigingen";
 import { usePaneelStaat } from "./zoeken/paneelstaat";
 import { VergelijkVenster, neemPaneelVerzoek } from "./wijzigingen/VergelijkVenster";
@@ -71,25 +72,36 @@ export function WordHost() {
     return () => afmelden.forEach((weg) => weg());
   }, [zichtbaar, api, apis.herlaad]);
 
-  // Een afbeelding op het document slepen voegt haar in op die plek (#17,
-  // browser); andere bestanden opent de werkruimte zoals altijd.
+  // Een afbeelding op het document slepen voegt haar in op die plek (#17);
+  // andere bestanden opent de werkruimte zoals altijd.
   useEffect(() => {
     if (!zichtbaar) return;
-    const los = (e: DragEvent) => {
-      const doel = e.target;
-      if (!(doel instanceof Element) || !doel.closest(".office-tekst .docx-editor__viewport") || doel.closest("[hidden], [inert]")) return;
-      const bestanden = neergezetteBeelden([...(e.dataTransfer?.files ?? [])]);
-      if (!bestanden || !api()?.commands.getState("insertImage").enabled) return;
-      // De werkruimte slaat een drop over die hier al is afgehandeld.
-      e.preventDefault();
-      const punt = { x: e.clientX, y: e.clientY };
+    const neemtAan = (doel: EventTarget | null) =>
+      doel instanceof Element &&
+      !!doel.closest(".office-tekst .docx-editor__viewport") &&
+      !doel.closest("[hidden], [inert]") &&
+      !!api()?.commands.getState("insertImage").enabled;
+    const zet = (punt: { x: number; y: number }, bestanden: File[]) =>
       void Promise.all(bestanden.map(async (bestand) => ({ naam: bestand.name, ...(await leesBeeld(bestand)) })))
         .then((beelden) => zetBeeldenNeer(api(), punt, beelden))
         .then(() => api()?.focus())
         .catch((error) => recent.meld(fout(error)));
+    const los = (e: DragEvent) => {
+      const bestanden = neemtAan(e.target) ? neergezetteBeelden([...(e.dataTransfer?.files ?? [])]) : null;
+      if (!bestanden) return;
+      // De werkruimte slaat een drop over die hier al is afgehandeld.
+      e.preventDefault();
+      zet({ x: e.clientX, y: e.clientY }, bestanden);
     };
     document.addEventListener("drop", los, true);
-    return () => document.removeEventListener("drop", los, true);
+    // Desktopapp: de schil meldt het punt, de beelden komen via de werkruimte.
+    const meldAf = beeldNeerzetten.meldAan((punt) =>
+      neemtAan(document.elementFromPoint(punt.x, punt.y)) ? (bestanden) => zet(punt, bestanden) : null,
+    );
+    return () => {
+      document.removeEventListener("drop", los, true);
+      meldAf();
+    };
   }, [zichtbaar, api]);
 
   // Enginevensters (Cel splitsen, Eigenschappen, Koppeling) krijgen de focus,

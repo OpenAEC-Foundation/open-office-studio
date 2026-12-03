@@ -80,6 +80,7 @@ import { noteerBrowser } from "./recent";
 import { useHerstel } from "./useHerstel";
 import { useUpdateBijStart } from "./updates";
 import { neerzetMelding, useNeerzetten } from "./Neerzetzone";
+import { beeldNeerzetten } from "./neerzetBeelden";
 import { VensterMenu, useVenstermenu } from "./VensterMenu";
 import {
   bevestigFormaat,
@@ -996,6 +997,8 @@ export function OfficeStudio() {
     while (bezigRef.current) await new Promise((r) => setTimeout(r, 100));
     let bytes: Uint8Array;
     try {
+      // Een afbeelding die op een open document is gesleept, gaat dat document in (#17).
+      if (await beeldNeerzetten.neem(naam, lees)) return false;
       bytes = await lees();
     } catch (error) {
       meld(

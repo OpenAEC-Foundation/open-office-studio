@@ -5,6 +5,7 @@ import i18next from "./i18n/config";
 import { isAgendabestand, kantoorModule } from "../packages/email/src/kantoor";
 import { bestandssoort } from "./formaten";
 import { luisterNaarNeerzetten } from "./neerzetten";
+import { beeldNeerzetten } from "./neerzetBeelden";
 import "./levenscyclus.css";
 
 const tauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
@@ -48,8 +49,9 @@ interface Opties {
 /**
  * Bestanden op het venster slepen opent ze. In de desktopapp vangt Rust de
  * neergezette paden op (`systeembestanden.rs`, zelfde route als een
- * dubbelklik, met pad-token voor Ctrl+S); hier tonen we alleen de zone. In
- * de browser komen de bestanden als File-objecten binnen.
+ * dubbelklik, met pad-token voor Ctrl+S); hier tonen we de zone en onthouden
+ * we het punt van loslaten voor afbeeldingen op een document (#17). In de
+ * browser komen de bestanden als File-objecten binnen.
  */
 export function useNeerzetten({ open, uit }: Opties) {
   const { t } = useTranslation("shell");
@@ -65,6 +67,13 @@ export function useNeerzetten({ open, uit }: Opties) {
         .then(({ getCurrentWebview }) =>
           getCurrentWebview().onDragDropEvent((e) => {
             const soort = e.payload.type;
+            // Afbeeldingen op een document: de editor voegt ze in op dit punt (#17).
+            if (e.payload.type === "drop")
+              beeldNeerzetten.noteer(
+                e.payload.paths,
+                e.payload.position,
+                window.devicePixelRatio,
+              );
             setZichtbaar(
               (soort === "enter" || soort === "over") && !recent.current.uit,
             );
