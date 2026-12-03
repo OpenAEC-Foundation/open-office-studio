@@ -299,8 +299,8 @@ jobs:
             ControleerApp "dist-installers/$($studio.sleutel)" $studio.naam $studio.programma
           }
       # De .app uit de DMG: handtekening, Gatekeeper en het geniete notarisatieticket.
-      - name: Handtekening en notarisatie controleren (macOS)
-        if: runner.os == 'macOS' && env.MAC_SIGN == 'true'
+      - name: DMG-inhoud en ondertekening controleren (macOS)
+        if: runner.os == 'macOS'
         run: |
           set -euo pipefail
           for bundel in dist-installers/*; do
@@ -315,10 +315,14 @@ jobs:
             hdiutil detach "$koppel"
             app="$RUNNER_TEMP/controle/$(basename "$app")"
             python scripts/controleer_pakketinhoud.py "$app"
-            codesign --verify --deep --strict --verbose=2 "$app"
-            spctl --assess --type execute --verbose=4 "$app"
-            xcrun stapler validate "$app"
+            if [[ "$MAC_SIGN" == true ]]; then
+              codesign --verify --deep --strict --verbose=2 "$app"
+              spctl --assess --type execute --verbose=4 "$app"
+              xcrun stapler validate "$app"
+            fi
           done
+      - name: Writer, Spreadsheet en Presentation bewerken, opslaan en heropenen
+        run: pnpm test:engines
       - name: Linux-installers werkelijk uitpakken en controleren
         if: runner.os == 'Linux'
         run: |
