@@ -7,7 +7,7 @@ const bron = () =>
   new Uint8Array(readFileSync("docs/voorbeelden/Ontwerpvisie.pptx"));
 
 describe("themakleuren", () => {
-  it("geeft de donker/licht-paren en de zes accenten in themavolgorde", () => {
+  it("geeft de donker/licht-paren en de accent- en koppelingkleuren in themavolgorde", () => {
     const kleuren = themakleuren({
       ...THEMAS[0],
       kleuren: [
@@ -36,9 +36,11 @@ describe("themakleuren", () => {
       "accent4",
       "accent5",
       "accent6",
+      "hlink",
+      "folHlink",
     ]);
     expect(kleuren[4].kleur).toBe("#aa0001");
-    expect(kleuren.map((k) => k.kleur)).not.toContain("#0000ff");
+    expect(kleuren.slice(-2).map((k) => k.kleur)).toEqual(["#0000ff", "#800080"]);
   });
   it("is leeg zonder thema en slaat ongeldige kleuren over", () => {
     expect(themakleuren()).toEqual([]);
@@ -48,7 +50,7 @@ describe("themakleuren", () => {
   it("leest de kleuren van het thema van de gekozen dia", () => {
     const bytes = pasThemaToe(bron(), [0], THEMAS[1]);
     expect(leesThemakleuren(bytes, 0).map((k) => k.kleur)).toEqual(
-      THEMAS[1].kleuren.slice(0, 10).map((k) => k.toLowerCase()),
+      THEMAS[1].kleuren.map((k) => k.toLowerCase()),
     );
     expect(leesThemakleuren(bytes, 99)).toEqual([]);
     expect(leesThemakleuren(bytes.slice(0, 20), 0)).toEqual([]);

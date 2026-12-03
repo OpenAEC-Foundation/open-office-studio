@@ -113,3 +113,9 @@ describe("agendazone: weergave en invoer (#101)", () => {
     expect(keren).toEqual([]);
   });
 });
+
+it("kiest bij een halfuur-overlap de eerste tijd en schuift een ontbrekende tijd vooruit", () => {
+  const zone = "Australia/Lord_Howe";
+  expect(uitWeergave(new Date(2026, 3, 5, 1, 45, 0, 123), zone).toISOString()).toBe("2026-04-04T14:45:00.123Z");
+  expect(uitWeergave(new Date(2026, 9, 4, 2, 15), zone).toISOString()).toBe("2026-10-03T15:45:00.000Z");
+});

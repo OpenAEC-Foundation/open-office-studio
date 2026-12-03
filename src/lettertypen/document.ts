@@ -6,7 +6,8 @@
 import * as fonts from "@betteroffice/fonts";
 import type { PptxFontFace } from "@betteroffice/pptx";
 import { laadSysteemLettertypen, opSysteem, systeemLettertypeBytes } from "./systeem";
-import { lettertypenInDocument, vervangerVoor, type Vervanging } from "./vervanging";
+import { lettertypenInDocument } from "./inventaris";
+import { vervangerVoor, type Vervanging } from "./vervanging";
 import { ALLE_STIJLEN as STIJLEN, binnenTijd, extraFace, isExtraFamilie, laadExtraBytes, lettertypeBasis, registreerCss } from "./catalogus";
 
 const basis = lettertypeBasis;
@@ -28,6 +29,28 @@ export interface DocumentLettertypen {
 /** Zo lang wacht het openen op de lijst met systeemlettertypen (desktop: schijfscan). */
 export const SYSTEEMLIJST_TIJDSLIMIET = 5_000;
 
+/** Grote pakketten buiten de UI-thread doorzoeken; de editor houdt de oorspronkelijke bytes. */
+async function documentNamen(bytes: Uint8Array, tijdslimiet: number): Promise<string[]> {
+  if (bytes.byteLength < 1024 * 1024 || typeof Worker === "undefined") return lettertypenInDocument(bytes);
+  let worker: Worker;
+  try {
+    worker = new Worker(new URL("./document.worker.ts", import.meta.url), { type: "module" });
+  } catch {
+    return [];
+  }
+  try {
+    const resultaat = new Promise<string[]>((klaar) => {
+      worker.onmessage = (bericht: MessageEvent<string[]>) => klaar(bericht.data);
+      worker.onerror = () => klaar([]);
+      worker.onmessageerror = () => klaar([]);
+      worker.postMessage(bytes);
+    });
+    return await binnenTijd(resultaat, tijdslimiet, []);
+  } finally {
+    worker.terminate();
+  }
+}
+
 /**
  * Lettertypen van het document en de vervangingen voor wat hier ontbreekt.
  * Het wachten op de systeemlijst is begrensd (#370): komt die niet op tijd,
@@ -37,12 +60,10 @@ export async function documentLettertypen(
   bytes: Uint8Array,
   tijdslimiet = SYSTEEMLIJST_TIJDSLIMIET,
 ): Promise<DocumentLettertypen> {
-  const namen = lettertypenInDocument(bytes);
-  const systeemBekend = await binnenTijd(
-    laadSysteemLettertypen().then(() => true),
-    tijdslimiet,
-    false,
-  );
+  const [namen, systeemBekend] = await Promise.all([
+    documentNamen(bytes, tijdslimiet),
+    binnenTijd(laadSysteemLettertypen().then((families) => families.length > 0), tijdslimiet, false),
+  ]);
   const vervangingen = namen
     .map((naam) =>
       vervangerVoor(

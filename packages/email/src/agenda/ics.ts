@@ -1,3 +1,4 @@
+import { formatter, tijdstipVoorWandklok, verschuiving } from "./zoneklok";
 /**
  * iCalendar (RFC 5545): .ics lezen en schrijven.
  *
@@ -77,33 +78,19 @@ const FREQ_TERUG: Record<Frequentie, string> = { minuut: "MINUTELY", uur: "HOURL
 
 // ---------------------------------------------------------------- tijdzones
 
-const formatters = new Map<string, Intl.DateTimeFormat | null>();
-function formatter(zone: string) {
-  if (!formatters.has(zone)) {
-    try {
-      formatters.set(
-        zone,
-        new Intl.DateTimeFormat("en-US", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }),
-      );
-    } catch {
-      formatters.set(zone, null);
-    }
-  }
-  return formatters.get(zone)!;
-}
-
-/** Verschil tussen de wandklok in `zone` en UTC op tijdstip `ms`, in milliseconden. */
-function verschuiving(ms: number, f: Intl.DateTimeFormat) {
-  const delen = Object.fromEntries(f.formatToParts(new Date(ms)).map((p) => [p.type, p.value]));
-  const alsUtc = Date.UTC(+delen.year, +delen.month - 1, +delen.day, +delen.hour % 24, +delen.minute, +delen.second);
-  return alsUtc - Math.floor(ms / 1000) * 1000;
-}
-
 export function ianaZone(tzid: string | undefined): string | null {
   if (!tzid) return null;
   let schoon = tzid.replace(/^"|"$/g, "").trim();
   // Mozilla-stijl: "/mozilla.org/20050126_1/Europe/Amsterdam".
-  if (schoon.startsWith("/")) schoon = schoon.split("/").slice(-2).join("/");
+  if (schoon.startsWith("/")) {
+    const delen = schoon.slice(1).split("/");
+    // Zoek de volledige IANA-naam, ook bij zones met een subregio.
+    for (let i = Math.max(0, delen.length - 3); i < delen.length - 1; i++) {
+      const zone = delen.slice(i).join("/");
+      if (formatter(zone)) return zone;
+    }
+    schoon = delen.length === 1 ? delen[0] : schoon;
+  }
   const kandidaat = WINDOWS[schoon] ?? schoon;
   return formatter(kandidaat) ? kandidaat : null;
 }
@@ -112,10 +99,7 @@ export function ianaZone(tzid: string | undefined): string | null {
 function uitZone(j: number, m: number, d: number, u: number, mi: number, s: number, zone: string | null): Date {
   const f = zone ? formatter(zone) : null;
   if (!f) return new Date(j, m - 1, d, u, mi, s);
-  const gok = Date.UTC(j, m - 1, d, u, mi, s);
-  let t = gok - verschuiving(gok, f);
-  t = gok - verschuiving(t, f);
-  return new Date(t);
+  return new Date(tijdstipVoorWandklok(Date.UTC(j, m - 1, d, u, mi, s), f));
 }
 
 // ---------------------------------------------------------------- lezen

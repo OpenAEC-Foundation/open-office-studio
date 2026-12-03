@@ -49,7 +49,6 @@ import { registreerVeldNaam, werkDocumentVeldenBij } from "./tekst/veldenDocumen
 import type { Serialiseerder } from "./opslag";
 import { koppelEditor } from "./export/editorKoppeling";
 import { lettertypeModule } from "./lettertypen/provider";
-import { laadSysteemLettertypen } from "./lettertypen/systeem";
 import { lettertypeBasis } from "./lettertypen/catalogus";
 import { DocumentLettertypen } from "./lettertypen/context";
 import { tekstSelectiePlugin } from "./lettertypen/koppeling";
@@ -87,7 +86,6 @@ configureDefaultFonts({
   fonts: lettertypeModule,
   baseUrl: lettertypeBasis(),
 });
-void laadSysteemLettertypen();
 // "Source Serif 4" e.d. alleen geldig tussen aanhalingstekens op het canvas.
 installeerFontCitering();
 export type Soort = "docx" | "xlsx" | "pptx";
@@ -377,7 +375,8 @@ export default function OfficeEditor(props: EditorProps) {
       } catch {
         // Zonder inventaris: alleen de standaardvervanging (Calibri → Carlito).
       }
-      if (actief) setDocumentLettertypen(info.namen);
+      if (!actief) return;
+      setDocumentLettertypen(info.namen);
       if (props.soort === "pptx") {
         const faces = await lt.presentatieLettertypen(info);
         if (actief) setFontFaces(faces);

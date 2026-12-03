@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { aanDeBeurt, aanmeldingVan, bewaarAbonnementen, haalViaSchil, kluisId, leesAbonnementen, testAbonnement, type Abonnement } from "./abonnement";
 import { zetEigenschappen, zonderPriveDetails } from "./eigenschappen";
-import { leesIcs, schrijfIcs } from "./ics";
+import { ianaZone, leesIcs, schrijfIcs } from "./ics";
 import { ingrijpendGewijzigd, type Afspraak } from "./model";
 import { alsKeer, conflicten, opDeelnemerslijst } from "./uitnodiging";
 
@@ -136,4 +136,24 @@ describe("een privé-afspraak naar buiten: alleen titel en tijd (#97)", () => {
     // Naar de eigen server of als uitnodiging van de organisator gaat alles mee.
     expect(schrijfIcs([prive], { zone: null })).toContain("LOCATION:Huisarts\\, Dorpsstraat 1");
   });
+});
+
+it("opent een geprefixte zone met subregio en bewaart het tijdstip bij heropenen", () => {
+  const tzid = "/mozilla.org/20050126_1/America/Argentina/Buenos_Aires";
+  expect(ianaZone(tzid)).toBe("America/Argentina/Buenos_Aires");
+  expect(ianaZone("/vendor/Unknown/City")).toBeNull();
+  const bron = ICS.replace("DTSTART;VALUE=DATE:20261225", `DTSTART;TZID=${tzid}:20261225T090000`);
+  const [afspraak] = leesIcs(bron).afspraken;
+  expect(new Date(afspraak.begin).toISOString()).toBe("2026-12-25T12:00:00.000Z");
+  expect(leesIcs(schrijfIcs([afspraak])).afspraken[0].begin).toBe(afspraak.begin);
+});
+
+it.each([
+  ["20260405T014500", "2026-04-04T14:45:00.000Z"],
+  ["20261004T021500", "2026-10-03T15:45:00.000Z"],
+])("behoudt het tijdstip bij een halfuur-overgang in een geïmporteerde afspraak (%s)", (wandklok, verwacht) => {
+  const bron = ICS.replace("DTSTART;VALUE=DATE:20261225", `DTSTART;TZID=Australia/Lord_Howe:${wandklok}`);
+  const [afspraak] = leesIcs(bron).afspraken;
+  expect(new Date(afspraak.begin).toISOString()).toBe(verwacht);
+  expect(leesIcs(schrijfIcs([afspraak])).afspraken[0].begin).toBe(afspraak.begin);
 });

@@ -24,6 +24,7 @@ export function focusbare(wortel: HTMLElement): HTMLElement[] {
       !element.matches(":disabled") &&
       element.tabIndex >= 0 &&
       element.getClientRects().length > 0 &&
+      getComputedStyle(element).visibility === "visible" &&
       !element.closest("[inert], [aria-hidden='true']"),
   );
 }

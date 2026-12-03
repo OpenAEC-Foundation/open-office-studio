@@ -61,6 +61,26 @@ try {
       assert(await page.getByRole("dialog").evaluate(d => d.contains(document.activeElement)), "Focus blijft in de dialoog");
     });
   }
+  await proef("Tab slaat verborgen elementen met behouden lay-out over", async page => {
+    await page.keyboard.press("F1");
+    const dialoog = page.getByRole("dialog");
+    await dialoog.waitFor();
+    await dialoog.evaluate(el => {
+      const groep = document.createElement("div");
+      for (const stand of ["visible", "hidden", "collapse", "visible"]) {
+        const knop = document.createElement("button");
+        knop.style.visibility = stand;
+        groep.append(knop);
+      }
+      el.append(groep);
+      groep.firstElementChild.id = "focus-voor";
+      groep.lastElementChild.id = "focus-na";
+    });
+    await page.locator("#focus-voor").press("Tab");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "focus-na");
+    await page.keyboard.press("Shift+Tab");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "focus-voor");
+  });
   await proef("overzicht: verloren focus mag Ctrl+W niet laten doorwerken", async page => {
     await page.keyboard.press("F1"); await page.getByRole("dialog").waitFor();
     const voor = await toestand(page);

@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { beeldNaam, klembordBestanden, plakbareBeelden } from "./klembordBeelden";
+import { describe, expect, it, vi } from "vitest";
+import { beeldNaam, klembordBestanden, leesKlembordItems, plakbareBeelden } from "./klembordBeelden";
 
 const bestand = (type: string, name = "image.png") => ({ type, name }) as File;
 
@@ -41,4 +41,24 @@ describe("klembord: afbeeldingen plakken", () => {
     expect(beeldNaam({ type: "image/png", name: "image.png" })).toBe("afbeelding.png");
     expect(beeldNaam({ type: "image/png", name: "schets.png" })).toBe("schets.png");
   });
+});
+
+it("behoudt afzonderlijke items en kiest één leesbare codering per beeld", async () => {
+  const item = (types: string[], ontbreekt = "") => ({
+    types,
+    getType: async (type: string) => {
+      if (type === ontbreekt) throw new Error("Onbeschikbaar");
+      return new Blob([type], { type });
+    },
+  });
+  vi.stubGlobal("navigator", { clipboard: { read: async () => [
+    item(["image/jpeg", "image/png", "text/plain"]), item(["image/png", "image/jpeg"], "image/png"),
+  ] } });
+  try {
+    const inhoud = await leesKlembordItems();
+    expect(inhoud?.beelden.map((b) => b.type)).toEqual(["image/png", "image/jpeg"]);
+    expect(plakbareBeelden(inhoud!.beelden, inhoud!.tekst)).toBeNull();
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });

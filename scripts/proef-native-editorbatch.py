@@ -1,4 +1,4 @@
-"""Linux WebKitGTK-proef voor de eerste Writer-tekening en native titelopslag.
+"""Linux WebKitGTK-proef voor Writer-tekst, presentatieopslag en het begrensde rekenblad.
 Start onder dbus-run-session met een X11-display en WebKitWebDriver op PATH.
 De proef werkt op tijdelijke kopieën en een eigen app-profiel.
 """
@@ -18,7 +18,7 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
-from zipfile import ZipFile
+from zipfile import BadZipFile, ZipFile
 
 from writer_glyphs import leesbaar, maak_document
 
@@ -98,19 +98,37 @@ class WebKit:
             if len(pids) != 1:
                 raise RuntimeError("Geen unieke instantie voor het geopende proefbestand.")
             yield
-            self.js("const knop = document.querySelector('.office-vensterknop-sluiten');"
-                    "if (!knop) throw Error('Geen sluitknop'); setTimeout(() => knop.click(), 0)")
-            if bestand.suffix == ".odt":
-                # De import is een onbewaarde werkkopie, expliciet verwerpen via de app.
-                def sluit_import():
-                    if not (pids[0] / "exe").exists():
-                        return True
-                    return self.js("const p = document.querySelector('#verlaat-uitleg');"
-                                   "if (!p || !p.textContent.includes(arguments[0])) return false;"
-                                   "const knop = [...p.parentElement.querySelectorAll('button')].find("
-                                   "b => ['Don’t save','Discard changes'].includes(b.textContent.trim()));"
-                                   "if (!knop) return false; setTimeout(() => knop.click(), 0); return true", tabnaam)
-                wacht(sluit_import, "De geopende ODT-werkkopie kon niet worden gesloten.", 15)
+            def sluitknop(selector, *argumenten, laatste):
+                # De WebKit-context mag verdwijnen tussen de klik en het HTTP-antwoord.
+                # Alleen de laatste opdracht mag haar context verliezen. De eigen PID
+                # moet daarna verdwijnen; protocolfouten met een levend venster blijven rood.
+                script = "const knop = " + selector + "; if (!knop) return false; knop.click(); return true"
+                try:
+                    return self.js(script, *argumenten)
+                except HTTPError as fout:
+                    if not laatste or fout.code not in (404, 500):
+                        raise
+                    details = fout.read().decode(errors="replace")
+                    try:
+                        wacht(lambda: not (pids[0] / "exe").exists(), "Venster bleef open.", 5)
+                    except RuntimeError:
+                        raise RuntimeError(f"WebKit kon het venster niet sluiten: {details}") from fout
+                    return True
+
+            is_import = bestand.suffix == ".odt"
+            sluit = "document.querySelector('.office-vensterknop-sluiten')"
+            if not self.js("return !!" + sluit):
+                raise RuntimeError("Geen sluitknop voor het geopende proefbestand.")
+            if not sluitknop(sluit, laatste=not is_import):
+                raise RuntimeError("Sluitknop verdwenen.")
+            if is_import:
+                verwerp = """(() => { const p = document.querySelector('#verlaat-uitleg');
+                    if (!p?.textContent.includes(arguments[0])) return null;
+                    return [...p.parentElement.querySelectorAll('button')].find(
+                        b => ['Don’t save','Discard changes'].includes(b.textContent.trim())); })()"""
+                wacht(lambda: self.js("return !!" + verwerp, tabnaam), "Geen verwerpknop voor de ODT-werkkopie.", 15)
+                if not sluitknop(verwerp, tabnaam, laatste=True):
+                    raise RuntimeError("Verwerpknop verdwenen.")
             wacht(lambda: not (pids[0] / "exe").exists(), "De proefapp sloot niet normaal af.", 15)
         finally:
             try:
@@ -232,6 +250,48 @@ def presentatie(driver, programma, bestand, beeld):
     return bewaarde_hash
 
 
+def rekenblad(driver, programma, bestand):
+    # Een grote maar inhoudelijk lege werkmap doorloopt de lettertype-worker.
+    with ZipFile("public/templates/nieuw.xlsx") as bron, ZipFile(bestand, "w") as doel:
+        for pad in bron.namelist():
+            inhoud = bron.read(pad)
+            if pad == "xl/styles.xml":
+                inhoud += b" " * (1024 * 1024)
+            doel.writestr(pad, inhoud)
+    selectie = "return document.querySelector('.rekenblad-naamvak').value"
+    begrensd = "return document.querySelector('[data-testid=raster-statusknop]').getAttribute('aria-pressed') === 'true'"
+    with driver.open(programma, bestand, ".rekenblad-naamvak"):
+        driver.js("document.querySelector('[data-testid=raster-statusknop]').click()")
+        wacht(lambda: driver.js(begrensd), "Begrensd raster is niet actief.")
+        driver.js("const veld = document.querySelector('.rekenblad-naamvak'); veld.focus(); veld.select()")
+        for teken in "H(last)":
+            driver.toetsen(teken)
+        driver.toetsen("\ue007")  # Enter
+        wacht(lambda: driver.js(selectie) == "H20", "Het naamvak springt niet naar H20.")
+        driver.toetsen("\ue015", ctrl=True)  # Ctrl+pijl-omlaag op de laatste rij
+        wacht(lambda: "20" in driver.js("return document.querySelector('.rekenblad-rastermelding')?.textContent ?? ''"),
+              "De laatste rij is niet aangekondigd.")
+        assert driver.js(selectie) == "H20"
+        driver.toetsen("\ue011", ctrl=True)  # Ctrl+Home
+        wacht(lambda: driver.js(selectie) == "A1", "Cel A1 is niet actief.")
+        for teken in "Rasterproef":
+            driver.toetsen(teken)
+        driver.toetsen("\ue007")
+        driver.toetsen("s", ctrl=True)
+        def opgeslagen():
+            try:
+                with ZipFile(bestand) as zip_:
+                    return "docProps/custom.xml" in zip_.namelist() and any(
+                        b"Rasterproef" in zip_.read(pad) for pad in ("xl/worksheets/sheet1.xml", "xl/sharedStrings.xml")
+                        if pad in zip_.namelist())
+            except (OSError, BadZipFile):
+                return False
+        wacht(opgeslagen, "De rasterkeuze is niet in XLSX opgeslagen.")
+    with driver.open(programma, bestand, ".rekenblad-naamvak"):
+        wacht(lambda: driver.js(begrensd), "De opgeslagen rasterkeuze is niet hersteld.")
+    return {"laatsteCel": "H20", "rasterHeropend": True}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("programma", type=Path)
@@ -277,6 +337,7 @@ def main():
                     maak_document(Path("public/templates/nieuw.docx"), bestand)
                     rapport[soort] = {}
                     writer(driver, rapport[soort], programma, bestand, args.uit)
+                rapport["xlsx"] = rekenblad(driver, programma, map_ / "Raster.xlsx")
                 rapport["geslaagd"] = True
             finally:
                 proces.terminate()

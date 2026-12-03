@@ -136,6 +136,7 @@ jobs:
           node scripts/proef-writer-offline.mjs dist
           node scripts/test-writer-picture-bullet.mjs
           node scripts/test-writer-review-bestandskeuze.mjs
+          node scripts/test-writer-redo.mjs
       - name: Native document-link path regressions
         run: cargo test --manifest-path src-tauri/Cargo.toml --locked documentkoppeling --no-default-features
       - name: Gebouwde databaseparser controleren

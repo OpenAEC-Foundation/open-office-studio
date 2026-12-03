@@ -12,26 +12,7 @@
  */
 import { begintijdTekst, leesTijd, plusDagen, voorkomens, type Afspraak, type Voorkomen } from "./model";
 
-const opmakers = new Map<string, Intl.DateTimeFormat | null>();
-function opmaker(zone: string) {
-  if (!opmakers.has(zone)) {
-    try {
-      opmakers.set(
-        zone,
-        new Intl.DateTimeFormat("en-US", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }),
-      );
-    } catch {
-      opmakers.set(zone, null);
-    }
-  }
-  return opmakers.get(zone)!;
-}
-
-/** De wandklok in `zone` op tijdstip `ms`, als UTC-milliseconden gelezen. */
-function wandklokMs(ms: number, f: Intl.DateTimeFormat) {
-  const d = Object.fromEntries(f.formatToParts(new Date(ms)).map((p) => [p.type, p.value]));
-  return Date.UTC(+d.year, +d.month - 1, +d.day, +d.hour % 24, +d.minute, +d.second);
-}
+import { formatter as opmaker, tijdstipVoorWandklok, verschuiving } from "./zoneklok";
 
 /** De zone van dit systeem volgens Intl. */
 export function procesZone(): string | undefined {
@@ -50,7 +31,7 @@ export function rekentOm(zone: string | null | undefined): zone is string {
 /** Tijdstip → weergavetijd met de wandklok van `zone`. */
 export function naarWeergave(d: Date, zone: string | null | undefined): Date {
   if (!rekentOm(zone) || Number.isNaN(d.getTime())) return d;
-  const w = new Date(wandklokMs(d.getTime(), opmaker(zone)!));
+  const w = new Date(d.getTime() + verschuiving(d.getTime(), opmaker(zone)!));
   return new Date(w.getUTCFullYear(), w.getUTCMonth(), w.getUTCDate(), w.getUTCHours(), w.getUTCMinutes(), w.getUTCSeconds(), d.getMilliseconds());
 }
 
@@ -59,16 +40,7 @@ export function uitWeergave(d: Date, zone: string | null | undefined): Date {
   if (!rekentOm(zone) || Number.isNaN(d.getTime())) return d;
   const f = opmaker(zone)!;
   const doel = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), d.getMinutes(), d.getSeconds());
-  // De verschuiving hangt van het tijdstip zelf af (zomertijd): bijstellen tot ze klopt.
-  let ms = doel;
-  for (let i = 0; i < 3; i++) {
-    const volgende = doel - (wandklokMs(ms, f) - ms);
-    if (volgende === ms) break;
-    ms = volgende;
-  }
-  // Het dubbele uur bij het einde van de zomertijd: de eerste van de twee, zoals gebruikelijk.
-  if (wandklokMs(ms - 3_600_000, f) === doel) ms -= 3_600_000;
-  return new Date(ms + d.getMilliseconds());
+  return new Date(tijdstipVoorWandklok(doel, f) + d.getMilliseconds());
 }
 
 /** Een begin- of eindtekst van een afspraak in de vorm voor de weergave. */

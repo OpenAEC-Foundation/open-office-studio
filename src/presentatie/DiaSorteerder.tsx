@@ -51,6 +51,7 @@ import {
   nieuweVolgorde,
   schuifStand,
   stapInRaster,
+  verticaleBuur,
   verplaatsStappen,
   MINIATUUR,
 } from "./sorteerder-logica";
@@ -386,12 +387,12 @@ export function DiaSorteerder({ api, herlaad, anker, bewerkbaar, huidig, fout }:
     }
   };
 
-  const kolommen = () => {
-    const tegels = [...(raster.current?.querySelectorAll<HTMLElement>("[data-dia]") ?? [])];
-    if (tegels.length < 2) return 1;
-    const top = tegels[0].offsetTop;
-    const n = tegels.findIndex((el) => el.offsetTop !== top);
-    return n < 0 ? tegels.length : n;
+  const verticaleStap = (index: number, richting: number) => {
+    const tegels = Array.from(raster.current?.querySelectorAll<HTMLElement>("[data-dia]") ?? [], (el) => {
+      const vak = el.getBoundingClientRect();
+      return { index: Number(el.dataset.dia), top: vak.top, x: vak.left + vak.width / 2 };
+    });
+    return verticaleBuur(tegels, index, richting);
   };
 
   // Raster met sectiekoppen (zonder secties: één reeks).
@@ -400,6 +401,8 @@ export function DiaSorteerder({ api, herlaad, anker, bewerkbaar, huidig, fout }:
     : [{ sectie: null, indexen: dias.map((_, i) => i) }];
 
   const zichtbaar = groepen.filter(g => !g.sectie || !dicht.has(g.sectie.id)).flatMap(g => g.indexen);
+
+  const tabFocus = zichtbaar.includes(focus) ? focus : zichtbaar[0];
 
   const toets = (e: ReactKeyboardEvent) => {
     // Houd toetsen binnen de sorteerder, maar laat knoppen, schuiven en
@@ -415,7 +418,9 @@ export function DiaSorteerder({ api, herlaad, anker, bewerkbaar, huidig, fout }:
     const ctrl = e.ctrlKey || e.metaKey;
     if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) {
       e.preventDefault();
-      const doel = zichtbaar[stapInRaster(zichtbaar.indexOf(focus), e.key, kolommen(), zichtbaar.length)];
+      const doel = e.key === "ArrowUp" || e.key === "ArrowDown"
+        ? verticaleStap(focus, e.key === "ArrowUp" ? -1 : 1)
+        : zichtbaar[stapInRaster(zichtbaar.indexOf(focus), e.key, 1, zichtbaar.length)];
       if (doel === undefined) return;
       if (ctrl && e.shiftKey && bewerkbaar && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
         // Ctrl+Shift+pijl: de selectie één plaats opschuiven.
@@ -531,7 +536,7 @@ export function DiaSorteerder({ api, herlaad, anker, bewerkbaar, huidig, fout }:
         role="option"
         aria-selected={gekozenNu}
         aria-label={naam}
-        tabIndex={index === focus ? 0 : -1}
+        tabIndex={index === tabFocus ? 0 : -1}
         data-dia={index}
         className="sorteerder-tegel"
         data-gekozen={gekozenNu || undefined}

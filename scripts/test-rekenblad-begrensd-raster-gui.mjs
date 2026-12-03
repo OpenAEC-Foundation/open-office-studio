@@ -9,7 +9,7 @@
  */
 import assert from "node:assert/strict";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { unzipSync } from "fflate";
+import { unzipSync, zipSync, strFromU8, strToU8 } from "fflate";
 import { preview } from "vite";
 
 const { chromium } = await import(process.env.OOS_PLAYWRIGHT_MODULE ?? "playwright");
@@ -29,6 +29,14 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, loc
 const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));
 await page.addInitScript(() => {
+  const EchteWorker = window.Worker;
+  window.Worker = class extends EchteWorker {
+    constructor(url, opties) {
+      super(url, opties);
+      if (String(url).includes("document.worker-"))
+        this.addEventListener("message", e => { window.proefLettertypen = e.data; });
+    }
+  };
   if (!localStorage.getItem("openaec-office-instellingen"))
     localStorage.setItem("openaec-office-instellingen", JSON.stringify({ taal: "nl" }));
 });
@@ -58,7 +66,13 @@ const bytes = async () => new Uint8Array(await page.evaluate(async () => Array.f
 const delen = (b) => Object.fromEntries(Object.entries(unzipSync(b)).map(([n, v]) => [n, Buffer.from(v).toString("latin1")]));
 const raster = () => page.evaluate(() => { const b = document.querySelector('[data-testid="raster-statusknop"]'); return { aan: b?.getAttribute("aria-pressed"), titel: b?.title }; });
 try {
-  await open(await readFile("public/templates/nieuw.xlsx"), "Proef.xlsx");
+  const pakket = unzipSync(await readFile("public/templates/nieuw.xlsx"));
+  const stijlen = strFromU8(pakket["xl/styles.xml"]);
+  const familie = /<name val="([^"]+)"/.exec(stijlen)[1];
+  pakket["xl/styles.xml"] = strToU8(stijlen + " ".repeat(1024 * 1024));
+  await open(zipSync(pakket, { level: 0 }), "Proef.xlsx");
+  await page.waitForFunction(naam => window.proefLettertypen?.includes(naam), familie);
+  stap("lettertypen van een grote werkmap gelezen buiten de UI-thread");
   await sluitMeldingen();
   assert.equal((await raster()).aan, "false", "standaard onbeperkt");
   await page.screenshot({ path: `${uit}/01-onbeperkt-leeg.png` });
@@ -72,6 +86,12 @@ try {
   await page.screenshot({ path: `${uit}/02-begrensd-leeg.png` });
   stap(`leeg blad begrensd: ${s.koppen[1]} rijen × ${s.koppen[0]} kolommen, geen schuifbalken`);
 
+  const naamvak = page.locator(".rekenblad-naamvak:visible");
+  await naamvak.fill("H(last)");
+  await naamvak.press("Enter");
+  await page.waitForFunction(() => document.querySelector('[data-testid="xlsx-name-box"]').value === "H20");
+  await naamvak.fill("A1");
+  await naamvak.press("Enter");
   // Toegankelijke namen.
   const namen = await page.evaluate(() => [...document.querySelectorAll('.rekenblad-rastergrens button')].map((b) => b.getAttribute("aria-label")));
   assert.deepEqual(namen, ["Kolom toevoegen", "Rij toevoegen", "Raster aanpassen aan inhoud"]);
@@ -123,7 +143,7 @@ try {
   assert.deepEqual((await stand()).koppen, [14, 30]);
 
   // Naamvak naar een cel buiten het raster breidt uit.
-  const nb = page.locator('.rekenblad-naamvak'); await nb.click(); await nb.fill("R60"); await nb.press("Enter"); await page.waitForTimeout(700);
+  await naamvak.click(); await naamvak.fill("R60"); await naamvak.press("Enter"); await page.waitForTimeout(700);
   s = await stand(); assert.equal(s.naam, "R60"); assert.match(s.vars, /schuif-y: auto/); assert.match(s.melding, /65 rijen en 21 kolommen/);
   await page.screenshot({ path: `${uit}/06-naamvak-uitgebreid.png` });
   stap("naamvak R60: raster breidt uit tot 65 × 21, met verticale schuifbalk");
@@ -212,6 +232,21 @@ try {
   await page.locator('[role="tab"]:has-text("Heropend.xlsx")').first().click(); await page.waitForTimeout(600);
   assert.equal((await raster()).aan, "false");
   stap("twee tabbladen: de rasterknop in de statusbalk volgt het zichtbare document");
+  await page.getByRole("tab", { name: /Proef\.xlsx/ }).click();
+  await naamvak.fill("D1");
+  await naamvak.press("Enter");
+  await page.keyboard.type("Rastervulling");
+  await page.keyboard.press("Enter");
+  await naamvak.fill("D1");
+  await naamvak.press("Enter");
+  await page.locator(".rekenblad-vulgreep:visible").click({ button: "right" });
+  const doorvoeren = page.getByRole("dialog", { name: "Doorvoeren tot cel" });
+  await doorvoeren.getByRole("textbox").fill("D(last)");
+  assert.match(await doorvoeren.innerText(), /D2:D25/);
+  await doorvoeren.getByRole("button", { name: "Doorvoeren", exact: true }).click();
+  await page.waitForFunction(() => proefApi().handle.cell(0, 24, 3).input === "Rastervulling");
+  assert.ok(!await page.evaluate(() => proefApi().handle.cell(0, 25, 3)?.input));
+  stap("Doorvoeren tot D(last) vult tot en met D25 en laat de volgende cel leeg");
   console.log("fouten:", errors);
   assert.deepEqual(errors, []);
 } catch (e) {

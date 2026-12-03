@@ -8,6 +8,7 @@ import {
 import { Pakket } from "../grafieken/pakket";
 import { attr, kind, leesXml, zoekAlle } from "../grafieken/xml";
 import {
+  ontwerpIds,
   dupliceerLayout,
   dupliceerMaster,
   hernoemOntwerp,
@@ -383,4 +384,20 @@ describe("PPTX diamodellen, indelingen en thema's", () => {
     );
     expect(bytes).toEqual(copy);
   });
+});
+
+it("dupliceert een indeling en diamodel wanneer het hoogste ontwerpnummer bezet is", () => {
+  const p = new Pakket(bron());
+  const pad = "ppt/presentation.xml";
+  const xml = p.lees(pad).replace(/(<p:sldMasterId\b[^>]*? id=")\d+"/, (_, begin: string) => `${begin}4294967295"`);
+  p.schrijf(pad, xml);
+  expect(ontwerpIds(p)).toContain(4294967295);
+  const bytes = p.inpakken();
+  const i = leesOntwerp(bytes);
+  const metLayout = dupliceerLayout(bytes, i.layouts[0].pad, "Extra");
+  const kopie = dupliceerMaster(metLayout, i.masters[0].pad, "Nieuw");
+  const ids = ontwerpIds(new Pakket(kopie));
+  expect(new Set(ids).size).toBe(ids.length);
+  relatiesGeldig(kopie);
+  expect(open(kopie).snapshot().slides.length).toBe(i.dias.length);
 });
