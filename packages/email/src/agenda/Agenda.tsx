@@ -47,6 +47,8 @@ import {
   kaartPlek,
   eersteRegels,
   uurOpRaster,
+  ingrijpendGewijzigd,
+  volgendeVersie,
   voorkomens,
   zelfdeDag,
   zetAfgerond,
@@ -59,6 +61,7 @@ import {
   bewaarAfspraken,
   bewaarKalenders,
   bewaarStand,
+  componentenVoor,
   importVoorbeeld,
   begrensZijbreedte,
   inKalender,
@@ -67,6 +70,7 @@ import {
   leesKalenders,
   leesStand,
   zichtbareAfspraken,
+  voegComponentenToe,
   zonderKalender,
   ZIJBREEDTE,
   type Agendaweergave,
@@ -664,7 +668,9 @@ export default function Agenda(props: AgendaProps) {
     setBewerking(null);
     if (!b) return;
     // Het venster toont de tijden in de agendazone (#101).
-    const gewijzigd = { ...afspraakUitWeergave(afspraak, actieveZone), gewijzigd: new Date().toISOString() };
+    const ingevuld: Afspraak = { ...afspraakUitWeergave(afspraak, actieveZone), gewijzigd: new Date().toISOString() };
+    // Een ingrijpende wijziging krijgt een nieuwe versie (SEQUENCE), zodat agenda's van deelnemers de bijgewerkte uitnodiging herkennen (#104).
+    const gewijzigd = !b.nieuw && ingrijpendGewijzigd(b.afspraak, ingevuld) ? volgendeVersie(ingevuld) : ingevuld;
     let bewaard: Afspraak = gewijzigd;
     const alleenDezeKeer = bereik === "keer";
     const oud = bereik === "vanaf" && b.voorkomen ? kapReeksAf(b.afspraak, b.voorkomen.begin) : null;
@@ -945,6 +951,8 @@ export default function Agenda(props: AgendaProps) {
       s = importVoorbeeld(l, gelezen.map((u) => ({ ...u, afspraken: inKalender(l, u.afspraken, doel) })));
       return s.nieuw || s.bijgewerkt || s.verwijderd ? s.lijst : l;
     });
+    // Dagboek- en vrij/bezet-onderdelen gaan niet verloren: ze komen bij exporteren terug (#100).
+    voegComponentenToe(doel, gelezen.flatMap((u) => u.componenten ?? []));
     props.melding(t("agenda.import.done", { added: s.nieuw, updated: s.bijgewerkt, removed: s.verwijderd, skipped: overgeslagen }));
     const eerste = gelezen.find((u) => u.afspraken.length)?.afspraken[0].begin;
     if (eerste) setDatum(beginVanDag(leesTijd(eerste)));
@@ -977,6 +985,7 @@ export default function Agenda(props: AgendaProps) {
     }
     // Alles, één agenda of de gekozen afspraak (#100); zonder keus gaat alles meteen mee.
     let lijst = afspraken;
+    let componenten = componentenVoor();
     const keer = gekozenKeer && !gekozenKeer.afspraak.alleenLezen ? gekozenKeer : undefined;
     const meerdere = kalenders.length > 1;
     // Privé is voor anderen alleen bezet (#97); de details gaan alleen mee als de gebruiker dat aanvinkt.
@@ -1017,8 +1026,13 @@ export default function Agenda(props: AgendaProps) {
         ],
         annuleer: "nee",
       });
-      if (keuze === "keuze" && keer) lijst = exportLijst(afspraken, kalenders, { soort: "afspraak", id: keer.afspraak.id });
-      else if (keuze === "kalender") lijst = exportLijst(afspraken, kalenders, { soort: "kalender", id: uit });
+      if (keuze === "keuze" && keer) {
+        lijst = exportLijst(afspraken, kalenders, { soort: "afspraak", id: keer.afspraak.id });
+        componenten = [];
+      } else if (keuze === "kalender") {
+        lijst = exportLijst(afspraken, kalenders, { soort: "kalender", id: uit });
+        componenten = componentenVoor([uit]);
+      }
       else if (keuze !== "alles") return;
       if (!lijst.length) {
         props.melding(t("agenda.export.empty"));
@@ -1026,7 +1040,9 @@ export default function Agenda(props: AgendaProps) {
       }
     }
     // Met details gaat het bestand zonder METHOD:PUBLISH, want dat laat de details van privé-afspraken weg.
-    const ics = metDetails ? schrijfIcs(lijst, { zone: actieveZone }) : schrijfIcs(lijst.map((a) => alsBezet(a, t("agenda.busy"))), { methode: "PUBLISH", zone: actieveZone });
+    const ics = metDetails
+      ? schrijfIcs(lijst, { zone: actieveZone, componenten })
+      : schrijfIcs(lijst.map((a) => alsBezet(a, t("agenda.busy"))), { methode: "PUBLISH", zone: actieveZone, componenten });
     const bytes = new TextEncoder().encode(ics);
     props.melding(await bewaarBestand(`${t("agenda.export.fileName")}.ics`, bytes, "text/calendar"));
   }

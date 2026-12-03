@@ -184,6 +184,39 @@ export interface AgendaStand {
 export const ZIJBREEDTE = 236;
 
 /** Het zijpaneel blijft bruikbaar smal en laat het raster ruimte. */
+const COMPONENTEN = "openaec-agenda-componenten";
+
+/** Onderdelen die de agenda niet toont (VJOURNAL, VFREEBUSY …), per agenda bewaard zodat ze bij exporteren terugkomen (#100). */
+export function leesComponenten(): Record<string, string[][]> {
+  try {
+    const waarde = JSON.parse(localStorage.getItem(COMPONENTEN) ?? "{}");
+    return waarde && typeof waarde === "object" && !Array.isArray(waarde) ? waarde : {};
+  } catch {
+    return {};
+  }
+}
+
+/** Voegt onderdelen uit een import toe aan een agenda; een onderdeel met dezelfde UID vervangt het oude. */
+export function voegComponentenToe(kalender: string, erbij: string[][]): void {
+  if (!erbij.length) return;
+  const alle = leesComponenten();
+  const uid = (c: string[]) => c.find((r) => /^UID[:;]/i.test(r)) ?? c.join("\n");
+  const nieuw = new Map((alle[kalender] ?? []).map((c) => [uid(c), c]));
+  for (const c of erbij) nieuw.set(uid(c), c);
+  alle[kalender] = [...nieuw.values()];
+  try {
+    localStorage.setItem(COMPONENTEN, JSON.stringify(alle));
+  } catch {
+    // Vol of geblokkeerd: de afspraken zelf zijn al bewaard.
+  }
+}
+
+/** De bewaarde onderdelen van de gegeven agenda's, of van alle agenda's zonder lijst. */
+export function componentenVoor(kalenders?: string[]): string[][] {
+  const alle = leesComponenten();
+  return (kalenders ?? Object.keys(alle)).flatMap((k) => alle[k] ?? []);
+}
+
 export function begrensZijbreedte(breedte: number): number {
   return Math.round(Math.min(480, Math.max(180, breedte)));
 }
