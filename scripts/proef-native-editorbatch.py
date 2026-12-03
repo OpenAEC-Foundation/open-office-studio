@@ -134,10 +134,36 @@ def lees_dia(bestand):
     return uit
 
 
-def lees_scherm(driver, pad):
+def lees_scherm(driver, pad, pagina=False):
     driver.screenshot(pad)
+    if pagina:
+        # WebDriver meet in CSS-pixels; het opgeslagen originele scherm blijft het bewijs.
+        rect = driver.js("const r = document.querySelector('.canvas-page').getBoundingClientRect();"
+                         "return [r.left, r.top, r.right, r.bottom, innerWidth, innerHeight]")
+        return lees_pagina(pad, rect)
     return subprocess.check_output(["tesseract", str(pad), "stdout", "-l", "eng"], text=True, timeout=30,
                                    env={**os.environ, "OMP_THREAD_LIMIT": "1"})
+
+
+def lees_pagina(pad, rect):
+    from PIL import Image, ImageOps
+    from io import BytesIO
+
+    x, y, rechts, onder, breedte, hoogte = rect
+    with Image.open(pad) as scherm:
+        schaal_x, schaal_y = scherm.width / breedte, scherm.height / hoogte
+        grenzen = (round(max(0, x) * schaal_x), round(max(0, y) * schaal_y),
+                   round(min(breedte, rechts) * schaal_x), round(min(hoogte, onder) * schaal_y))
+        if grenzen[2] <= grenzen[0] or grenzen[3] <= grenzen[1]:
+            return ""
+        # Het groene kanaal onderdrukt rode spellinglijnen in de donkere documentweergave.
+        vlak = ImageOps.autocontrast(ImageOps.invert(scherm.convert("RGB").crop(grenzen).getchannel("G")))
+    invoer = BytesIO()
+    vlak.resize((vlak.width * 3, vlak.height * 3), Image.Resampling.LANCZOS).save(invoer, "PNG")
+    tekst = subprocess.run(["tesseract", "stdin", "stdout", "--psm", "6", "-l", "eng"],
+                           input=invoer.getvalue(), stdout=subprocess.PIPE, check=True, timeout=30,
+                           env={**os.environ, "OMP_THREAD_LIMIT": "1"})
+    return tekst.stdout.decode()
 
 
 def writer(driver, rapport, programma, bestand, doel):
@@ -150,7 +176,7 @@ def writer(driver, rapport, programma, bestand, doel):
             begin = time.monotonic()
             pad = doel / f"writer-{bestand.suffix[1:]}-{fase}.png"
             def pixels():
-                tekst = lees_scherm(driver, pad)
+                tekst = lees_scherm(driver, pad, pagina=True)
                 sleutel = fase + "-eerste"
                 if sleutel not in rapport:
                     rapport[sleutel] = leesbaar(tekst, bestand)
