@@ -1,0 +1,96 @@
+# Private cyclus van fontvraag tot framepublicatie
+
+Dit is een uitvoerbaar onderzoeksmodel met contractproeven. Het is niet op de
+SDK/app aangesloten, wijzigt geen workerplanner en levert geen invoerwinst of
+native/visuele acceptatie. De actieve productbasis blijft U/269db.
+
+De eerdere host-fontpoort is eerst nagelezen: die bundelde alleen nog niet
+verzonden vragen, maar slaagde niet voor de native/fontacceptatie. De bestaande
+owner-/load-/canvaslease en volledige bronbindingsadapter blijven nodig.
+Dit model vervangt die niet. Het voegt één expliciete levensduur toe vóór de
+fontvraag en tot de synchrone publicatiegrens, met afzonderlijke producent-
+en payloadbewijzen. Het is geen nieuwe timer, cache of verzoekplanner.
+
+| Fase | Aanroep | Vereiste grens |
+| --- | --- | --- |
+| font-wacht | begin | Owner, sessie, worker en volledige context vastleggen vóór fontdispatch |
+| font-klaar | fontKlaar | Dezelfde bron/context; bestaand fontantwoord blijft bij zijn oorspronkelijke verzoek |
+| layout-wacht | startLayout | Alleen na actuele fontfase, vóór oorspronkelijke layoutdispatch |
+| layout-klaar | layoutKlaar | Geverifieerde herkomst van de daadwerkelijk voltooide layout |
+| frame-wacht | startFrame | Frame aan die layout en bron/context koppelen |
+| frame-klaar | frameKlaar | Afzonderlijk framebewijs; een actuele broncapture alleen is onvoldoende |
+| afgesloten | publiceer | Payload aan frame koppelen, vóór/na voorbereiding opnieuw toetsen, eenmaal consumeren |
+
+`begin` vervangt een oude cyclus, maar annuleert geen toegelaten workerbericht.
+Late resultaten kunnen hun oorspronkelijke Promise afmaken; oude tokens kunnen
+geen fase doorlopen of opnieuw publiceren. Een ongeldig bewijs sluit de cyclus.
+Primaire verificatie-/voorbereidings-/commitfouten blijven behouden. Een commit
+consumeert het token vóór de callback, ook bij herintreding.
+
+`lees` moet een zuivere synchrone capture opleveren. Document/sessie/worker zijn
+exacte eigenaaridentiteiten. Load/generatie/bron/omgeving/fonts/media/preview/
+reserveringen/viewport vereisen afzonderlijke gebeurtenistokens (`Symbol`).
+De adapter moet ze bij iedere relevante wijziging vervangen, ook bij A-B-A
+zonder tussentijdse lezing. Gelijke versietekst, statevector, objectidentiteit
+of in-place veranderde fontmap is geen vervanging voor die gebeurtenisdekking.
+Layoutinput en extras blijven exact aan de capture gebonden. Ontbrekende
+velden vallen dicht terug. Het model ontdekt ontbrekende mutatiehooks niet.
+
+Alle drie bewijscontroles zijn verplicht, strikt synchroon en leveren alleen
+`true` voor geverifieerd bewijs. Ze moeten inhoud/herkomst lezen, niet een
+mutable bewijsobject blind vertrouwen. Layout/frame worden vóór én na
+payloadvoorbereiding opnieuw gecontroleerd. De payloadcontrole bindt het
+werkelijk te publiceren object aan dat frame. `publiceer` vereist een zuivere,
+synchrone voorbereiding en een synchrone commitfunctie. Het is geen certificaat
+voor een later uitgevoerde React-commit, canvaspaint of asynchrone callback.
+De bestaande frame-, query-, selectie- en paintguards blijven daarom intact.
+
+## Componentcontroles
+
+`node --test native/onderzoek/writer-layoutcyclus/cyclus.test.mjs` toetst de
+fasen, alle contextvelden, annulering/vervanging, late/dubbele afleveringen,
+verificatiefouten, herintreding en gewijzigde bron/frame/payload vóór commit.
+
+`wasm-proef.mjs <wasm> <sha256> <label>` gebruikt echte bronupdates uit het
+bestaande corpus. De proefadapter vervangt bij elke update expliciet het
+brontoken. Een eigen bewijsregister accepteert alleen de bestaande expliciete
+verse layout/frameproducent. Onbekende rauwe frames krijgen geen bewijs.
+Dit is een gecontroleerde componentproducent; geen aangesloten native ontvanger.
+De volledige staat/vectorhashes zijn bewijswerk in de proef, geen voorstel
+voor extra volledige layout- of hashpasses tijdens gewone invoer.
+
+De bewijzen worden hier in één bekende synchrone producent opgebouwd en door
+de afzonderlijke modelgrenzen gevoerd. Dit bewijst niet de asynchrone native
+layout-/frameherkomst of volledige fonts/media-/preview-/viewportdekking.
+Een bestaande tegenproef bewijst juist dat een frame bij actuele bron nog
+oude retained-layoutprimitives kan bevatten. Die grens blijft gelden.
+
+## Vervolg naar een native kandidaat
+
+1. Koppel alle mutatie-, raw-layout/reset-, owner/load-/worker- en omgevingsroutes
+   aan echte monotone generaties. Onbekende interne herbouw moet bewijs intrekken.
+2. Bind oorspronkelijke request-id/pendingreferentie, werkelijke layoutbron en
+   framebytes aan de bestaande owner-/bronbewijzen, zonder extra layoutpass.
+3. Bepaal afzonderlijk de toelating van nog niet verzonden werk. Dit model
+   vervangt geen planner en verplaatst geen toegelaten fontvraag over bronupdates.
+4. Bewaak ook de werkelijke renderer-/paintcommit; alleen een setter aanroepen
+   maakt een later frame niet vanzelf actueel. Native late antwoorden,
+   mutatie/UndoRedo/load/herstel, glyphs, bediening, pixels en tussenfeedback
+   moeten slagen vóór overname of een snelheidsclaim.
+
+Zie [het bewijsverslag](../../../docs/tests/2026-12-03-writer-layoutcyclus.json).
+
+## Gecontroleerde uitkomst
+
+100 modelcontracten en31bestaande protocoltests in vier bestanden zijn groen.
+Op actieve269db en privatef18c elk48componentgevallen met lokale lowering aan:
+twaalf corpusupdates onderbroken in vier fasen. Bron-/vectorparen tussen de
+kernen zijn exact; delete-only behoudt de vector maar wijzigt de volle staat.
+Geen frame-/pixelpariteit tussen kernen uit deze proef geclaimd.
+
+Een eerdere proef met de standaard loweringvlag blijft apart bewaard. Twee
+fixturefouten zijn eveneens bewaard: een numerieke payload kwam terecht niet
+door de nieuwe payloadcontrole heen, en een rauwe framevraag miste een eerste
+layout. De fouttest gebruikt nu een geldig frame; de bronfixture krijgt een
+expliciete warmte-layout vóór het toetsen van retained frames. Dit zijn geen
+productfouten of native acceptaties.
