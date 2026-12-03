@@ -51,9 +51,11 @@ Foutcodes blijven canoniek in het bestand; de uitleg volgt de interfacetaal.
 
 Zie de [onafhankelijke formulematrix](tests/2026-11-06-rekenbladmatrix.md) voor
 het geteste synthetische corpus, matrix-/uitvloeiende formules en bronbehoud.
-Dat historische rapport hoort bij de daar genoemde kernhash; het is geen
-nieuwe onafhankelijke beoordeling van de uitgebreide kern in deze werkstand.
-De nieuwe kern krijgt afzonderlijke regressie- en opslagcontroles.
+De huidige Linux-matrix opent na de Office-bewerking exact dezelfde opgeslagen
+XLSX in IronCalc 0.9.1. Na herberekening komen de 6.034 formulewaarden van
+de acht synthetische bestanden overeen met de onafhankelijke evaluator. De
+Office-kern meldt afzonderlijk drie onbekende of daarvan afhankelijke uitkomsten.
+[Uitvoering en grenzen](vervolgissues/rekenbladen.md).
 
 Optioneel iteratief rekenen en een volledig praktijkcorpus zijn nog open
 acceptatiepunten van [#59](https://github.com/OpenAEC-Foundation/open-office-studio/issues/59).

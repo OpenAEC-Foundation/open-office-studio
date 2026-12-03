@@ -1,5 +1,6 @@
 // Geef het venster van de proefapp terug of lees zichtbare tekst uit zijn schermafbeelding.
 import AppKit
+import ApplicationServices
 import CoreGraphics
 import Foundation
 import Vision
@@ -20,6 +21,16 @@ case "window":
           }),
           let id = window[kCGWindowNumber as String] as? Int else { exit(1) }
     print(id)
+case "ax-title":
+    guard let pid = Int32(args[2]) else { throw ProbeError.invalidArguments }
+    guard AXIsProcessTrusted() else { print("unavailable"); break }
+    var window: CFTypeRef?
+    let app = AXUIElementCreateApplication(pid)
+    guard AXUIElementCopyAttributeValue(app, kAXFocusedWindowAttribute as CFString, &window) == .success,
+          let focused = window else { print("no-focused-window"); break }
+    var title: CFTypeRef?
+    let result = AXUIElementCopyAttributeValue(focused as! AXUIElement, kAXTitleAttribute as CFString, &title)
+    print(result == .success ? (title as? String ?? "") : "no-title")
 case "quit":
     guard let pid = Int32(args[2]), let app = NSRunningApplication(processIdentifier: pid), app.terminate()
     else { throw ProbeError.noWindow }

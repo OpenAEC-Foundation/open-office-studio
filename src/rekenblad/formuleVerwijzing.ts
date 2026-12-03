@@ -55,7 +55,7 @@ export interface CelSchuif {
 }
 
 const LOSSE_VERWIJZING =
-  /^((?:'(?:[^']|'')+'|[A-Za-z_][A-Za-z0-9_.]*)!)?(\$?)([A-Za-z]{1,3})(\$?)(\d{1,7})(?::(\$?)([A-Za-z]{1,3})(\$?)(\d{1,7}))?$/;
+  /^((?:'(?:[^']|'')+'|[\p{L}_][\p{L}\p{M}\p{N}_.]*)!)?(\$?)([A-Za-z]{1,3})(\$?)(\d{1,7})(?::(\$?)([A-Za-z]{1,3})(\$?)(\d{1,7}))?$/u;
 
 /** Nieuwe grenzen van een bereik langs de schuifas, of `null` als het verdwijnt. */
 function schuifAs(lo: number, hi: number, s: CelSchuif): [number, number] | null {

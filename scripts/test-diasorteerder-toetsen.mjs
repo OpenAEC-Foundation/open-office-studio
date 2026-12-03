@@ -89,6 +89,59 @@ const selected = (sorter) =>
     .locator('[data-dia][aria-selected="true"]')
     .evaluateAll((items) => items.map((el) => el.dataset.dia));
 try {
+  await run("Rename a section and create another between existing slides", async (_, sorter) => {
+    await sorter.getByRole("button", { name: "Rename section" }).first().click();
+    const form = sorter.locator(".sorteerder-naam");
+    await form.getByRole("textbox").fill("Design review");
+    await form.getByRole("button", { name: "OK", exact: true }).click();
+    await sorter.getByRole("button", { name: /Design review/ }).waitFor();
+    await sorter.getByRole("option").nth(1).click();
+    await sorter.getByRole("button", { name: "New section", exact: true }).click();
+    await form.getByRole("textbox").fill("Details");
+    await form.getByRole("button", { name: "OK", exact: true }).click();
+    await sorter.getByRole("button", { name: /Details/ }).waitFor();
+    assert.equal(await sorter.locator(".sorteerder-sectie-knop").count(), 3);
+  });
+  await run("Drag a slide past another", async (page, sorter) => {
+    const slides = sorter.getByRole("option");
+    await page.evaluate(() => {
+      window.slideIds = () => {
+        const el = document.querySelector(".sorteerder");
+        const key = Object.keys(el).find(k => k.startsWith("__reactFiber$"));
+        for (let f = el[key]; f; f = f.return) {
+          const api = f.memoizedProps?.value?.presentatie;
+          if (api) return api.handle.snapshot().slides.map(s => s.id);
+        }
+        throw new Error("Missing presentation API");
+      };
+    });
+    const ids = await page.evaluate(() => window.slideIds());
+    assert.equal(new Set(ids).size, 3);
+    const from = await slides.nth(0).boundingBox(), to = await slides.nth(1).boundingBox();
+    assert.ok(from && to);
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(to.x + to.width * .8, to.y + to.height / 2, { steps: 10 });
+    await page.mouse.up();
+    await sorter.locator('[data-dia="1"][aria-selected="true"]').waitFor();
+    await page.waitForFunction(expected => JSON.stringify(window.slideIds()) === JSON.stringify(expected),
+      [ids[1], ids[0], ids[2]]);
+    await slides.nth(1).press("Control+z");
+    await page.waitForFunction(expected => JSON.stringify(window.slideIds()) === JSON.stringify(expected), ids);
+  });
+  await run("Hide and duplicate two selected slides", async (_, sorter) => {
+    const slides = sorter.getByRole("option");
+    await slides.nth(0).click();
+    await slides.nth(1).click({ modifiers: ["Shift"] });
+    await sorter.locator('[aria-selected="true"][data-dia]').nth(1).waitFor();
+    assert.deepEqual(await selected(sorter), ["0", "1"]);
+    await sorter.getByRole("button", { name: "Hide", exact: true }).click();
+    await sorter.locator("[data-dia][data-verborgen]").nth(1).waitFor();
+    assert.equal(await sorter.locator("[data-dia][data-verborgen]").count(), 2);
+    await sorter.getByRole("button", { name: "Duplicate", exact: true }).click();
+    await slides.nth(4).waitFor();
+    assert.equal(await slides.count(), 5);
+  });
   await run("ArrowUp from a short section chooses the nearest column in the row above", async (_page, sorter) => {
     const slides = sorter.getByRole("option");
     await slides.nth(2).press("ArrowUp");

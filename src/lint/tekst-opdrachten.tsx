@@ -25,6 +25,7 @@ import { leesAlleAlineas } from "../tekst/gedeeld/engine";
 import { ontbrekendeStijl } from "../tekst/stijlen/model";
 import { metHeleAlinea } from "../tekst/stijlen/toepassen";
 import { tabelInvoegen } from "../tekst/tabel/opdrachten";
+import { leesPlakTekst } from "../tekst/bewerken/plakopties";
 import { leesKlembordTekst } from "../klembord";
 import { hoofdletterVervangingen } from "../tekst/bewerken/hoofdletters";
 import { bouwsteenViaNaam } from "../tekst/bouwstenen/Bouwstenen";
@@ -186,11 +187,14 @@ export function useTekstOpdrachten({
         const data = new DataTransfer();
         for (const item of items)
           for (const soort of item.types) {
-            const blob = await item.getType(soort);
-            if (soort === "text/plain" || soort === "text/html") data.setData(soort, await blob.text());
+            if (["text/plain", "text/html", "text/rtf", "application/rtf"].includes(soort))
+              data.setData(soort, await (await item.getType(soort)).text());
             else if (soort.startsWith("image/"))
-              data.items.add(new File([blob], `afbeelding.${soort.slice(6)}`, { type: soort }));
+              data.items.add(new File([await item.getType(soort)], `afbeelding.${soort.slice(6)}`, { type: soort }));
           }
+        const { tekst, html } = leesPlakTekst((soort) => data.getData(soort));
+        if (tekst) data.setData("text/plain", tekst);
+        if (html) data.setData("text/html", html);
         if (!data.types.length) return plakken();
         editor().focus();
         const invoer = tekstVlak();

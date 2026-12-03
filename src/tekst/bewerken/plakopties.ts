@@ -481,3 +481,11 @@ export function htmlUitKlembord(geef: (soort: string) => string | undefined): st
     return "";
   }
 }
+
+
+/** Lees dezelfde tekst en tabel bij plakken via het lint en via Ctrl+V. */
+export function leesPlakTekst(geef: (type: string) => string | undefined) {
+  const html = htmlUitKlembord(geef);
+  const tekst = geef("text/plain") || (html ? leesHtml(html).tekst : "");
+  return { tekst, html };
+}

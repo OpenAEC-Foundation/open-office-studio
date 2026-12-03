@@ -1,3 +1,4 @@
+import { leesPlakTekst } from "../tekst/bewerken/plakopties";
 import { useEffect, useRef } from "react";
 import type { PptxEditorApi } from "@betteroffice/pptx-react";
 import i18next from "../i18n/config";
@@ -6,7 +7,7 @@ import { bewerktDiaTekst, geselecteerdeVorm, huidigeIndex } from "../lint/presen
 import { leesBeeld } from "../tekst/afbeelding/AfbeeldingGroepen";
 import { beeldNaam, klembordBestanden, plakbareBeelden } from "../klembordBeelden";
 import { zetBeeldenOpDia } from "./neerzetten";
-import { diaTekstInvoer } from "./plakkenTekst";
+import { diaTekstInvoer, plakTekst } from "./plakkenTekst";
 import { schrijfTabel } from "./tabellen";
 import { TabelFout } from "./tabelrooster";
 import {
@@ -80,8 +81,14 @@ export function usePresentatieKlembord(
 
     const plakken = (e: ClipboardEvent) => {
       if (e.defaultPrevented || !binnen(e.target) || eigenInvoer(e.target) || !kanBewerken()) return;
-      const tekst = e.clipboardData?.getData("text/plain") ?? "";
-      const html = e.clipboardData?.getData("text/html") ?? "";
+      const { tekst, html } = leesPlakTekst((soort) => e.clipboardData?.getData(soort));
+      const invoer = e.target instanceof HTMLElement ? diaTekstInvoer(e.target) : null;
+      if (invoer && bewerktDiaTekst() && tekst && !e.clipboardData?.getData("text/plain")) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        plakTekst(invoer, tekst);
+        return;
+      }
       const beelden = plakbareBeelden(klembordBestanden(e.clipboardData), tekst, html);
       if (beelden) {
         e.preventDefault();

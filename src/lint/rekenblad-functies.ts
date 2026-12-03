@@ -372,12 +372,22 @@ export function argumentBij(f: Functie, n: number): number {
 // ------------------------------------------------------------ typen
 
 /** Teksten en bladnamen tussen aanhalingstekens tellen niet mee. */
-function maskeer(formule: string) {
+function maskeer(formule: string, verbergHaken = false) {
+  let haken = 0;
   let uit = "";
   let modus: '"' | "'" | null = null;
   for (let i = 0; i < formule.length; i++) {
     const c = formule[i];
-    if (modus) {
+    if (verbergHaken && !modus && (haken > 0 || c === "[")) {
+      if (haken && c === "'" && "[]'#@".includes(formule[i + 1] ?? "\0")) {
+        uit += "  ";
+        i++;
+        continue;
+      }
+      if (c === "[") haken++;
+      if (c === "]") haken--;
+      uit += haken === 0 ? "]" : " ";
+    } else if (modus) {
       if (c === modus) {
         if (formule[i + 1] === modus) {
           uit += "  ";
@@ -451,7 +461,7 @@ export function argumentOnderCursor(invoer: string, cursor: number): { functie: 
 // ------------------------------------------------------------ verwijzingen
 
 const VERWIJZING =
-  /((?:'(?:[^']|'')+'|[A-Za-z_][A-Za-z0-9_.]*)!)?(\$?)([A-Za-z]{1,3})(\$?)(\d{1,7})(?::(\$?)([A-Za-z]{1,3})(\$?)(\d{1,7}))?(?![A-Za-z0-9_(!])/g;
+  /((?:'(?:[^']|'')+'|[\p{L}_][\p{L}\p{M}\p{N}_.]*)!)?(\$?)([A-Za-z]{1,3})(\$?)(\d{1,7})(?::(\$?)([A-Za-z]{1,3})(\$?)(\d{1,7}))?(?![\p{L}\p{M}\p{N}_(!])/gu;
 
 export interface Verwijzing {
   begin: number;
@@ -469,18 +479,18 @@ const kolomNr = (letters: string) => {
 
 /** De A1-verwijzingen in een formule (buiten teksten), met hun plaats. */
 export function verwijzingenIn(formule: string): Verwijzing[] {
-  const { tekst } = maskeer(formule);
+  const { tekst } = maskeer(formule, true);
   const uit: Verwijzing[] = [];
   for (const m of tekst.matchAll(VERWIJZING)) {
     const begin = m.index!;
     const ervoor = tekst[begin - 1] ?? "";
-    if (/[A-Za-z0-9_.$]/.test(ervoor)) continue;
+    if (/[\p{L}\p{N}_.$\]]/u.test(ervoor)) continue;
     const eind = begin + m[0].length;
     const c1 = kolomNr(m[3]);
     const r1 = Number(m[5]) - 1;
     const c2 = m[7] ? kolomNr(m[7]) : c1;
     const r2 = m[9] ? Number(m[9]) - 1 : r1;
-    if (c1 > 16383 || c2 > 16383 || r1 < 0 || r2 < 0) continue;
+    if (c1 > 16383 || c2 > 16383 || r1 < 0 || r2 < 0 || r1 >= 1048576 || r2 >= 1048576) continue;
     const blad = m[1] ? formule.slice(begin, begin + m[1].length - 1).replace(/^'|'$/g, "").replace(/''/g, "'") : null;
     uit.push({
       begin,
