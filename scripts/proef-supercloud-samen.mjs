@@ -1,0 +1,220 @@
+// Two independent browser contexts run the production editors. A local relay uses the public SDK provider
+// to request a complete state from the first session before the second session joins.
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { chromium } from "playwright";
+import { preview } from "vite";
+import { unzipSync, strFromU8 } from "fflate";
+import { CollaborationProvider as Writer } from "@betteroffice/docx/collaboration";
+import { CollaborationProvider as Sheet } from "@betteroffice/xlsx/collaboration";
+import { CollaborationProvider as Slides } from "@betteroffice/pptx/collaboration";
+
+const outDir = process.argv[2] ?? "dist-hosted";
+const server = await preview({
+  configFile: false,
+  build: { outDir },
+  preview: { host: "127.0.0.1", port: 0 },
+});
+const url = "http://127.0.0.1:" + server.httpServer.address().port;
+const browser = await chromium.launch();
+const wait = async (check, ms = 60000) => {
+  const end = Date.now() + ms;
+  let last;
+  do {
+    try {
+      const r = await check();
+      if (r) return r;
+    } catch (e) {
+      last = e;
+    }
+    await new Promise((r) => setTimeout(r, 50));
+  } while (Date.now() < end);
+  throw last ?? Error("Timed out");
+};
+try {
+  for (const [ext, Provider] of Object.entries({
+    docx: Writer,
+    xlsx: Sheet,
+    pptx: Slides,
+  })) {
+    const file = Array.from(await readFile("public/templates/nieuw." + ext)),
+      peers = new Map(),
+      listeners = new Map();
+    let snapshot,
+      capture = false,
+      stored;
+    const replica = {
+      clientId: 0x7ffffff0,
+      encodeStateVector: () => Uint8Array.of(0),
+      encodeStateAsUpdate: () => Uint8Array.of(0, 0),
+      applyUpdate: (update) => {
+        if (capture && update.length > 2) snapshot = Array.from(update);
+      },
+      onUpdate: () => () => {},
+    };
+    function observer(id) {
+      const transport = {
+        onEvent: (fn) => {
+          listeners.set(id, fn);
+          return () => listeners.delete(id);
+        },
+        connect: () => listeners.get(id)?.({ type: "open" }),
+        disconnect() {},
+        send: (data) => {
+          void peers
+            .get(id)
+            ?.evaluate((bytes) => globalThis.receive?.(bytes), Array.from(data))
+            .catch(() => {});
+          return true;
+        },
+      };
+      const provider = new Provider(replica, transport, {
+        user: { name: "Relay" },
+      });
+      provider.connect();
+      return provider;
+    }
+    async function client(id, stand) {
+      const page = await browser.newPage();
+      peers.set(id, page);
+      await page.exposeFunction("relay", (data) => {
+        listeners.get(id)?.({ type: "message", data: Uint8Array.from(data) });
+        for (const [key, p] of peers)
+          if (key !== id)
+            void p
+              .evaluate((bytes) => globalThis.receive?.(bytes), data)
+              .catch(() => {});
+      });
+      await page.exposeFunction("saveVersion", (bytes, options) => {
+        assert.deepEqual(options, { id: "room", expectedVersion: 1 });
+        stored = { bytes: Uint8Array.from(bytes), author: id };
+        return { id: "room", name: "Shared." + ext, version: 2 };
+      });
+      let mirror;
+      await page.exposeFunction("connected", () => {
+        mirror?.destroy();
+        mirror = observer(id);
+      });
+      await page.addInitScript(
+        ({ ext, id, stand, file }) => {
+          const events = new Set(),
+            transport = {
+              connect() {
+                for (const fn of events) fn({ type: "open" });
+                void globalThis.connected();
+              },
+              disconnect() {},
+              send(bytes) {
+                void globalThis.relay(Array.from(bytes));
+                return true;
+              },
+              onEvent(fn) {
+                events.add(fn);
+                return () => events.delete(fn);
+              },
+            };
+          globalThis.receive = (data) => {
+            for (const fn of events)
+              fn({ type: "message", data: Uint8Array.from(data) });
+          };
+          globalThis.openaecHost = {
+            initialFileId: "room",
+            list: async () => [],
+            open: async () => ({
+              id: "room",
+              name: "Shared." + ext,
+              version: 1,
+              bytes: Uint8Array.from(file),
+            }),
+            save: (bytes, options) =>
+              window.saveVersion(Array.from(bytes), options),
+            samen: {
+              kom: async (_naam, doc) => ({
+                engineVersion: doc.engineVersion,
+                kamer: "room",
+                recht: "schrijven",
+                gebruiker: { naam: id },
+                stand: stand ? Uint8Array.from(stand) : null,
+                leden: 2,
+                transport,
+                opLeden: () => () => {},
+                opVerbinding: () => () => {},
+                stop() {},
+              }),
+            },
+          };
+        },
+        { ext, id, stand, file },
+      );
+      await page.goto(url);
+      const run = (tool, args) =>
+        page.evaluate(
+          ([tool, args]) => window.__OPDS_APP__.run(tool, args),
+          [tool, args],
+        );
+      await wait(async () => {
+        const s = await run("office_stand");
+        return s.document === "Shared." + ext && s.gereed !== false;
+      });
+      return {
+        page,
+        run,
+        snapshot: async () => {
+          await wait(() => !!mirror);
+          capture = true;
+          mirror.destroy();
+          mirror = observer(id);
+          const full = await wait(() => snapshot, 10000);
+          capture = false;
+          return full;
+        },
+        close: async () => {
+          mirror?.destroy();
+          peers.delete(id);
+          await page.close();
+        },
+      };
+    }
+    const a = await client("alpha", null);
+    const write = async (c, token) =>
+      ext === "docx"
+        ? c.run("office_tekst_invoegen", { tekst: token })
+        : ext === "xlsx"
+          ? c.run("office_cellen_zetten", {
+              cel: token === "First" ? "B2" : "B3",
+              waarden: [[token]],
+            })
+          : c.run("office_dia_toevoegen", { teksten: [token] });
+    await write(a, "First");
+    const b = await client("beta", await a.snapshot());
+    const find = async (c, text) =>
+      (await c.run("office_zoeken", { zoek: text })).matches.length;
+    assert.equal(await wait(() => find(b, "First")), 1);
+    const start = Date.now();
+    await write(b, "Second");
+    assert.equal(await wait(() => find(a, "Second"), 5000), 1);
+    const elapsed = Date.now() - start;
+    const author = ext === "xlsx" ? b : a;
+    await author.page.keyboard.press("Control+s");
+    await wait(() => !!stored);
+    const documents = Object.entries(unzipSync(stored.bytes))
+      .filter(([n]) => n.endsWith(".xml"))
+      .map(([, v]) => strFromU8(v))
+      .join("");
+    assert.match(documents, /First/);
+    assert.match(documents, /Second/);
+    console.log(
+      "PASS",
+      ext,
+      "late join and edit propagation",
+      elapsed,
+      "ms; merged version saved by",
+      stored.author,
+    );
+    await b.close();
+    await a.close();
+  }
+} finally {
+  await browser.close();
+  await new Promise((r) => server.httpServer.close(r));
+}

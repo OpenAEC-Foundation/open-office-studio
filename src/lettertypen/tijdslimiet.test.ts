@@ -96,17 +96,17 @@ describe("tijdslimieten bij lettertypen (#370)", () => {
   });
 });
 
-it("breekt een vastgelopen documentinventaris af en houdt de werkmap beschikbaar", async () => {
+it.each([256, 1024 * 1024])("breekt een vastgelopen inventaris van %i bytes af en behoudt de werkmap", async grootte => {
   vi.useRealTimers();
   const stop = vi.fn();
   const stuur = vi.fn();
   vi.stubGlobal("Worker", class { postMessage = stuur; terminate = stop; });
   scan.mockResolvedValueOnce(["Carlito"]);
-  const bytes = new Uint8Array(1024 * 1024);
+  const bytes = new Uint8Array(grootte);
   const uit = await documentLettertypen(bytes, 100);
   expect(uit).toEqual({ namen: [], vervangingen: [], systeemBekend: true });
   expect(stuur.mock.calls.length).toBe(1);
   expect(stuur.mock.calls[0][0] === bytes).toBe(true);
   expect(stop).toHaveBeenCalledOnce();
-  expect(bytes.byteLength).toBe(1024 * 1024);
+  expect(bytes.byteLength).toBe(grootte);
 });

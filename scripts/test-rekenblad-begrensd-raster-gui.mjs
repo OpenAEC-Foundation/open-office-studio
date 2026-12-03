@@ -90,6 +90,13 @@ try {
   await naamvak.fill("H(last)");
   await naamvak.press("Enter");
   await page.waitForFunction(() => document.querySelector('[data-testid="xlsx-name-box"]').value === "H20");
+  await naamvak.fill("B2:H(last)");
+  await naamvak.press("Enter");
+  await page.waitForFunction(() => {
+    const selectie = proefApi().commands.getState("merge").value;
+    return selectie?.rows === 19 && selectie?.columns === 7;
+  });
+  assert.equal((await page.evaluate(() => window.__OPDS_APP__.run("office_stand"))).selectie, "B2:H20");
   await naamvak.fill("A1");
   await naamvak.press("Enter");
   // Toegankelijke namen.

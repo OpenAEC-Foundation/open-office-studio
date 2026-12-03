@@ -135,7 +135,7 @@ export function StartScherm({
   terug?: () => void;
   open: () => void;
   nieuw: (soort: Soort) => void;
-  openDatabase: () => void;
+  openDatabase?: () => void;
   openNotities: () => void;
   openEmail: () => void;
   bewaar?: () => void;
@@ -260,7 +260,7 @@ export function StartScherm({
           </button>
         </div>
         <div className="start-navonder">
-          <button
+          {openDatabase && <button
             disabled={bezig}
             onClick={openDatabase}
             aria-label="Database Studio"
@@ -271,7 +271,7 @@ export function StartScherm({
               Database Studio<small>{t("start.databaseSubtitle")}</small>
             </span>
             <ArrowRight size={14} />
-          </button>
+          </button>}
           <div className="start-hulp">
             <button onClick={toonInstellingen} title={t("start.settingsTitle")}>
               <Settings size={16} />

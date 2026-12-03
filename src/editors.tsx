@@ -48,6 +48,7 @@ import { werkEigenschappenBij } from "./tekst/info/opslaan";
 import { registreerVeldNaam, werkDocumentVeldenBij } from "./tekst/veldenDocument/opdrachten";
 import type { Serialiseerder } from "./opslag";
 import { koppelEditor } from "./export/editorKoppeling";
+import { registreerActieveEditor } from "./assistent/actieveEditor";
 import { lettertypeModule } from "./lettertypen/provider";
 import { lettertypeBasis } from "./lettertypen/catalogus";
 import { DocumentLettertypen } from "./lettertypen/context";
@@ -90,6 +91,7 @@ configureDefaultFonts({
 installeerFontCitering();
 export type Soort = "docx" | "xlsx" | "pptx";
 export interface EditorProps {
+  docs?: import("./docsHost").DocsBestand;
   soort: Soort;
   bytes: Uint8Array;
   naam: string;
@@ -121,10 +123,10 @@ export default function OfficeEditor(props: EditorProps) {
   const { t } = useTranslation("shell");
   const docx = useRef<DocxEditorRef>(null);
   // Samen bewerken als de host (de SuperCloud-werkplek) het aanbiedt; anders opent het document gewoon (src/samen).
-  const samen = useSamen(props.naam, props.soort);
+  const samen = useSamen(props.naam, props.soort, props.docs?.id);
   const samenVerbinding = useSamenVerbinding(samen, props.soort);
   const samenKamer = samen.status === "samen" ? samen : null;
-  const meekijken = samenKamer?.kamer.recht === "lezen";
+  const meekijken = !!props.docs?.readOnly || samenKamer?.kamer.recht === "lezen";
   const samenOpties = samenKamer
     ? {
         clientId: samenKamer.clientId,
@@ -300,6 +302,18 @@ export default function OfficeEditor(props: EditorProps) {
     presentatieApi,
     herladen.api,
   ]);
+  // De assistent van de SuperCloud-werkplek leest en bewerkt het zichtbare document (src/assistent/appTools.ts).
+  useEffect(() => {
+    if (props.zichtbaar === false) return;
+    return registreerActieveEditor({
+      soort: props.soort,
+      naam: props.naam,
+      alleenLezen: props.inactief || meekijken,
+      tekst: documentGereed ? docx.current : null,
+      rekenblad: rekenbladApi,
+      presentatie: presentatieApi,
+    });
+  }, [props.soort, props.zichtbaar, props.naam, props.inactief, meekijken, documentGereed, rekenbladApi, presentatieApi]);
   const zoomKoppeling = useMemo(
     () => ({
       sleutel: `${props.soort}:${props.naam}:${props.bytes.byteLength}`,
@@ -308,7 +322,7 @@ export default function OfficeEditor(props: EditorProps) {
     [props.soort, props.naam, props.bytes],
   );
   useEffect(() => {
-    if (props.soort !== "docx" || !documentGereed) return;
+    if (props.soort !== "docx" || !documentGereed || meekijken) return;
     let actief = true;
     const ref = docx.current;
     // De eerste pagina kan al getekend zijn vóór de synchrone sessie gereed
@@ -324,9 +338,14 @@ export default function OfficeEditor(props: EditorProps) {
       stopLijstvervolg.current?.();
       stopLijstvervolg.current = null;
     };
-  }, [documentGereed, herladen.sleutel, props.soort]);
+  }, [documentGereed, herladen.sleutel, props.soort, meekijken]);
   useEffect(() => {
     if (props.soort !== "docx" || !documentGereed) return;
+    if (props.docs?.readOnly && !samenKamer) {
+      // Een historische Docs-versie is onveranderlijk. Opslaan als behoudt de oorspronkelijke bytes.
+      props.registreer(async () => props.bytes.slice());
+      return () => props.registreer(null);
+    }
     props.registreer(Object.assign(async () => {
       if (!docx.current?.getDocument())
         throw new Error(i18next.t("shell:errors.documentNotReady"));
@@ -361,7 +380,7 @@ export default function OfficeEditor(props: EditorProps) {
       window.clearTimeout(proef);
       props.registreer(null);
     };
-  }, [documentGereed]);
+  }, [documentGereed, props.docs?.readOnly, props.bytes, samenKamer?.kamer]);
   // Lettertypen van het document: vervangers voor wat hier ontbreekt, met een
   // melding; de presentatie-engine krijgt de lettertypebestanden zelf.
   useEffect(() => {
@@ -497,6 +516,7 @@ export default function OfficeEditor(props: EditorProps) {
     [props.registreer],
   );
   // Eerst weten of er al een gedeelde stand is: daaruit openen, of uit de bytes.
+  if (samen.status === "geweigerd") return <p role="alert">{t(`collaboration.${samen.reden}`)}</p>;
   if (samen.status === "wachten") return <p className="office-loading">{t("loading.document")}</p>;
   if (props.soort === "docx")
     return (
@@ -506,7 +526,7 @@ export default function OfficeEditor(props: EditorProps) {
           <EditorZichtbaar.Provider value={props.zichtbaar ?? true}>
             <DocxEditor
               legacySyncApi
-              key={herladen.sleutel}
+              key={String(herladen.sleutel) + (meekijken ? "-viewer" : "-editor")}
               ref={docx}
               documentBuffer={herladen.bytes}
               collaboration={
@@ -541,7 +561,7 @@ export default function OfficeEditor(props: EditorProps) {
               rulerUnit="cm"
               onFirstPagePainted={() => {
                 setDocumentGereed(true);
-                herladenRecent.current.naDocx(docx.current);
+                if (!meekijken) herladenRecent.current.naDocx(docx.current);
               }}
               loadingIndicator={
                 <p className="office-loading">{t("loading.document")}</p>
@@ -557,7 +577,7 @@ export default function OfficeEditor(props: EditorProps) {
               // Het tabpaneel blokkeert invoer met inert. Een verborgen editor
               // moet zijn bewerksessie houden: readOnly kiest een viewer zonder
               // de synchrone document-API die het eigen lint gebruikt.
-              toolbar={
+              toolbar={meekijken ? <></> :
                 <TekstRibbon
                   bestand={props.bestandsmenu}
                   liniaal={liniaal}
@@ -568,7 +588,7 @@ export default function OfficeEditor(props: EditorProps) {
                 />
               }
             />
-            {spelling.element}
+            {!meekijken && spelling.element}
             {samenLabel}
           </EditorZichtbaar.Provider>
           </DocumentLettertypen.Provider>

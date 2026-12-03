@@ -42,6 +42,7 @@ export interface HostSamenTransport {
 
 /** Een samenwerksessie van de host voor één geopend document (zie src/samen/samen.ts). */
 export interface HostSamenKamer {
+  engineVersion?: string;
   kamer: string;
   /** `lezen`: meekijken; de editor opent alleen-lezen. */
   recht: "lezen" | "schrijven";
@@ -59,7 +60,7 @@ export interface HostSamenKamer {
 
 export interface HostSamen {
   /** De kamer van het document `naam` als de host het samen laat bewerken, anders null. */
-  kom(naam: string): Promise<HostSamenKamer | null>;
+  kom(naam: string, document?: { id?: string; soort: "docx" | "xlsx" | "pptx"; engineVersion: string }): Promise<HostSamenKamer | null>;
 }
 
 export interface OfficeHost {

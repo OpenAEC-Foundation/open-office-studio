@@ -1,3 +1,4 @@
+import type { DocsBestand } from "./docsHost";
 import i18next from "./i18n/config";
 import type { Werkbestand } from "./werkbestand";
 
@@ -12,6 +13,7 @@ export type BewaarUitkomst = (
       pad: string;
       /** Na Opslaan als in het eigen formaat: het nieuwe werkbestand. */
       werkbestand?: Werkbestand;
+      docs?: DocsBestand;
     }
   /** Terugschrijven kan niet (alleen-lezen, ander formaat): toon Opslaan als. */
   | { status: "opslaan-als" }

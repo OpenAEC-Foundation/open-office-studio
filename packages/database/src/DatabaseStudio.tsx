@@ -1,3 +1,4 @@
+import "./database.css";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { registreerDatabaseBron } from "../../../src/gegevensbronnen/database";
 import {

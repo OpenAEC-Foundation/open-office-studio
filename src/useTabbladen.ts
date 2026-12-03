@@ -1,3 +1,4 @@
+import type { DocsBestand } from "./docsHost";
 import { useCallback, useRef, useState } from "react";
 import i18next from "./i18n/config";
 import { DocumentOpslag, type Serialiseerder } from "./opslag";
@@ -134,6 +135,7 @@ export function useTabbladen(opties: Opties) {
     bytes: Uint8Array;
     vingerafdruk?: string | null;
     werkbestand?: Werkbestand | null;
+    docs?: DocsBestand;
     exportFormaat?: string;
     gewijzigd?: boolean;
     melding?: string;

@@ -55,3 +55,11 @@ describe("tekstworker met gedeelde modulecache (#135)", () => {
     expect(opruimen).toHaveBeenCalledWith("blob:proef");
   });
 });
+
+it("start in het opaque Docs-frame vanuit een data-URL", () => {
+  vi.stubGlobal("window", { parent: {}, origin: "null" });
+  vi.stubGlobal("Worker", ProefWorker);
+  const worker = new TekstWorker("https://example.invalid/engine.js", { type: "module" });
+  expect(decodeURIComponent((worker as unknown as ProefWorker).url)).toBe('data:text/javascript;charset=utf-8,import "https://example.invalid/engine.js";');
+  worker.terminate();
+});

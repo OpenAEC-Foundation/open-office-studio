@@ -625,10 +625,18 @@ export async function gaNaar(api: XlsxEditorApi, tekst: string) {
     (n) => n.naam.toLowerCase() === tekst.trim().toLowerCase(),
   );
   let invoer = naam?.verwijzing ?? tekst;
-  if (!naam && /\(last\)\s*$/i.test(invoer)) {
-    const raster = rasterBlad(api.handle, info.activeSheet);
-    const cel = laatsteRasterCel(invoer, raster?.begrensd ? raster.omvang : undefined);
-    if (cel) invoer = adres(cel);
+  if (!naam && /\(last\)/i.test(invoer)) {
+    const scheiding = invoer.lastIndexOf("!") + 1;
+    const voorvoegsel = invoer.slice(0, scheiding);
+    const doel = ontleedVerwijzing(voorvoegsel + "A1")?.blad;
+    const index = doel ? info.sheetNames.findIndex(n => n.toLowerCase() === doel.toLowerCase()) : info.activeSheet;
+    if (index < 0) throw new Melding(melding("sheetNotFound", { name: doel }));
+    const raster = rasterBlad(api.handle, index);
+    const delen = invoer.slice(scheiding).split(":").map(deel => {
+      const cel = laatsteRasterCel(deel, raster?.begrensd ? raster.omvang : undefined);
+      return cel ? adres(cel) : deel;
+    });
+    invoer = voorvoegsel + delen.join(":");
   }
   const verwijzing = ontleedVerwijzing(invoer);
   if (!verwijzing)

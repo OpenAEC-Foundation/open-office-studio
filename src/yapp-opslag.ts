@@ -115,7 +115,7 @@ function metadata(m: Record<string, unknown>): BronMetadata {
     !isSha256(sha256) ||
     typeof can_save !== "boolean" ||
     typeof max_size !== "number" ||
-    !(max_size > 0)
+    (!Number.isSafeInteger(max_size) || max_size <= 0)
   )
     throw new OpslagFout("ongeldig-antwoord");
   const bron: BronMetadata = {
@@ -206,13 +206,37 @@ export class YappOpslag implements OpslagAdapter {
       throw new OpslagFout("niet-ondersteund");
     const inhoud = await this.lees("file_content", { file_name: bronId });
     if (!inhoud.ok) throw fout(await leesJson(inhoud));
-    let bytes: Uint8Array;
+    const lezer = inhoud.body?.getReader();
+    if (!lezer) throw new OpslagFout("ongeldig-antwoord");
+    const delen: Uint8Array<ArrayBuffer>[] = [];
+    let lengte = 0;
+    let verlopen = false;
+    const klok = this.opties.tijdslimietMs ? setTimeout(() => {
+      verlopen = true;
+      void lezer.cancel().catch(() => undefined);
+    }, this.opties.tijdslimietMs) : undefined;
     try {
-      bytes = new Uint8Array(await inhoud.arrayBuffer());
-    } catch {
+      while (true) {
+        const { done, value } = await lezer.read();
+        if (verlopen) throw new OpslagFout("netwerk");
+        if (done) break;
+        lengte += value.byteLength;
+        if (lengte > bron.maxGrootte) {
+          void lezer.cancel().catch(() => undefined);
+          throw new OpslagFout("te-groot");
+        }
+        delen.push(new Uint8Array(value));
+      }
+    } catch (e) {
+      if (e instanceof OpslagFout) throw e;
       throw new OpslagFout("netwerk");
+    } finally {
+      clearTimeout(klok);
+      lezer.releaseLock();
     }
-    if (bytes.byteLength > bron.maxGrootte) throw new OpslagFout("te-groot");
+    const bytes = new Uint8Array(lengte);
+    let offset = 0;
+    for (const deel of delen) { bytes.set(deel, offset); offset += deel.byteLength; }
     if ((await sha256Hex(bytes)) !== bron.sha256)
       throw new OpslagFout("hash-mismatch");
     return { bron, bytes };
