@@ -108,7 +108,7 @@ import { CaldavDialoog, caldavFoutTekst, wisCaldavWachtwoord } from "./CaldavDia
 import { isDesktop } from "./desktop";
 import { AfspraakDialoog, Weblinks, type Bereik } from "./AfspraakDialoog";
 import { TaakDialoog } from "./TaakDialoog";
-import { afzegBijlage, alsKeer, isOrganisator, tijdOfPlaatsGewijzigd } from "./uitnodiging";
+import { afzegBijlage, alsKeer, isOrganisator } from "./uitnodiging";
 import "./agenda.css";
 
 /** Extra klassen voor een afspraak die vrij laat of privé is. */
@@ -218,7 +218,7 @@ export default function Agenda(props: AgendaProps) {
   // De snelle kaart bij een enkele klik (#97): welke keer en waar er geklikt is.
   const [kaart, setKaart] = useState<{ id: string; sleutel: string; x: number; y: number } | null>(null);
   // Standaardtijdzone van de agenda (#101); leeg = die van dit systeem.
-  const [zone, setZone] = useState(stand?.zone ?? "");
+  const [zone, setZone] = useState(stand ? (stand.zone ?? "") : "Europe/Amsterdam");
   // Zoektekst en breedte van het zijpaneel (#99).
   const [zoek, setZoek] = useState("");
   const [zijbreedte, setZijbreedte] = useState(stand?.zijbreedte ?? ZIJBREEDTE);
@@ -704,11 +704,11 @@ export default function Agenda(props: AgendaProps) {
     }
     const dag = leesTijd(gewijzigd.begin);
     if (dag < van || dag >= tot) setDatum(beginVanDag(dag));
-    // Tijd of plaats veranderd: de deelnemers kunnen een bijgewerkte uitnodiging krijgen (#104).
+    // Belangrijke wijziging (ook een herhaalregel of afzegging): de deelnemers kunnen een bijgewerkte uitnodiging krijgen (#104).
     const was = bereik !== "reeks" && b.voorkomen ? { ...b.afspraak, begin: b.voorkomen.sleutel, eind: begintijdTekst(b.voorkomen.eind, b.afspraak.heleDag) } : b.afspraak;
     // Van de lijst gehaalde deelnemers kunnen een afzegging krijgen, alleen zij (#104).
     const weg = b.nieuw || bewaard.taak ? [] : weggehaaldeDeelnemers(b.afspraak, bewaard);
-    const bijwerken = !uitnodigen && !b.nieuw && !bewaard.taak && tijdOfPlaatsGewijzigd(was, bewaard);
+    const bijwerken = !uitnodigen && !b.nieuw && !bewaard.taak && ingrijpendGewijzigd(was, bewaard);
     if (weg.length || bijwerken)
       void (async () => {
         // Na elkaar: er staat steeds hooguit één vraag open.
@@ -1299,18 +1299,23 @@ export default function Agenda(props: AgendaProps) {
   /** Het zijpaneel breder of smaller slepen; de breedte wordt met de stand onthouden. */
   function versleepZijpaneel(e: React.PointerEvent) {
     e.preventDefault();
+    if (!e.isPrimary || e.button !== 0) return;
     const start = e.clientX;
     const begin = zijbreedte;
     const doel = e.currentTarget as HTMLElement;
     const richting = getComputedStyle(doel).direction === "rtl" ? -1 : 1;
     doel.setPointerCapture(e.pointerId);
-    const beweeg = (ev: PointerEvent) => setZijbreedte(begrensZijbreedte(begin + (ev.clientX - start) * richting));
-    const los = () => {
+    const pointer = e.pointerId;
+    const beweeg = (ev: PointerEvent) => {
+      if (ev.pointerId === pointer) setZijbreedte(begrensZijbreedte(begin + (ev.clientX - start) * richting));
+    };
+    const los = (ev: PointerEvent) => {
+      if (ev.pointerId !== pointer) return;
       doel.removeEventListener("pointermove", beweeg);
-      doel.removeEventListener("pointerup", los);
+      doel.removeEventListener("lostpointercapture", los);
     };
     doel.addEventListener("pointermove", beweeg);
-    doel.addEventListener("pointerup", los);
+    doel.addEventListener("lostpointercapture", los);
   }
 
   return (
@@ -1451,6 +1456,8 @@ export default function Agenda(props: AgendaProps) {
             role="separator"
             aria-orientation="vertical"
             aria-label={t("agenda.sidePaneWidth")}
+            aria-valuemin={begrensZijbreedte(0)}
+            aria-valuemax={begrensZijbreedte(Infinity)}
             aria-valuenow={zijbreedte}
             tabIndex={0}
             onPointerDown={versleepZijpaneel}

@@ -44,11 +44,6 @@ export function conflicten(uitnodiging: Afspraak, eigen: Afspraak[]): number {
   return new Set(voorkomens(mee, begin, eind > begin ? eind : new Date(begin.getTime() + 60_000)).map((v) => v.afspraak.id)).size;
 }
 
-/** Zijn tijd of plaats veranderd? Dan kunnen de deelnemers een bijgewerkte uitnodiging krijgen. */
-export function tijdOfPlaatsGewijzigd(oud: Afspraak, nieuw: Afspraak): boolean {
-  return oud.begin !== nieuw.begin || oud.eind !== nieuw.eind || oud.heleDag !== nieuw.heleDag || (oud.locatie ?? "") !== (nieuw.locatie ?? "");
-}
-
 /** Een afspraak als één keer, voor functies die een keer uit het raster verwachten. */
 export function alsKeer(afspraak: Afspraak): Voorkomen {
   return { afspraak, begin: leesTijd(afspraak.begin), eind: leesTijd(afspraak.eind), sleutel: afspraak.begin };

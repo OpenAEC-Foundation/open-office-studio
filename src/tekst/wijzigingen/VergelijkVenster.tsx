@@ -46,6 +46,8 @@ export function VergelijkVenster({ sluit }: { sluit: () => void }) {
   const invoer = useRef<HTMLInputElement>(null);
   const kiesVoor = useRef<"origineel" | "gewijzigd">("origineel");
 
+  const leesnummer = useRef({ origineel: 0, gewijzigd: 0 });
+
   // Een andere keuze maakt de vorige uitkomst (of foutmelding) ongeldig.
   useEffect(() => {
     setUitkomst(null);
@@ -87,7 +89,7 @@ export function VergelijkVenster({ sluit }: { sluit: () => void }) {
       <legend>{titel}</legend>
       <div className="werkruimte-keuzes" role="radiogroup" aria-label={titel}>
         <label>
-          <input type="radio" checked={k.bron === "dit"} onChange={() => zet({ ...k, bron: "dit" })} /> {t("changes.compare.thisDocument")}
+          <input type="radio" checked={k.bron === "dit"} onChange={() => { leesnummer.current[soort]++; zet({ ...k, bron: "dit" }); }} /> {t("changes.compare.thisDocument")}
         </label>
         <label>
           <input type="radio" checked={k.bron === "bestand"} onChange={() => zet({ ...k, bron: "bestand" })} /> {t("changes.compare.otherFile")}
@@ -197,10 +199,15 @@ export function VergelijkVenster({ sluit }: { sluit: () => void }) {
           const file = e.target.files?.[0];
           e.target.value = "";
           if (!file) return;
+          const soort = kiesVoor.current;
+          const nummer = ++leesnummer.current[soort];
           void file.arrayBuffer().then((buffer) => {
+            if (nummer !== leesnummer.current[soort]) return;
             const bestand = { naam: file.name, bytes: new Uint8Array(buffer) };
-            if (kiesVoor.current === "origineel") setOrigineel({ bron: "bestand", bestand });
+            if (soort === "origineel") setOrigineel({ bron: "bestand", bestand });
             else setGewijzigd({ bron: "bestand", bestand });
+          }).catch((e) => {
+            if (nummer === leesnummer.current[soort]) setFouttekst(fout(e));
           });
         }}
       />

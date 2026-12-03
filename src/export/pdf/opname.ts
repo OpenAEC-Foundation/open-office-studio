@@ -115,7 +115,7 @@ function legBronVast(bron: CanvasImageSource): Beeldbron | null {
   const isCanvas =
     (typeof HTMLCanvasElement !== "undefined" && bron instanceof HTMLCanvasElement) ||
     (typeof OffscreenCanvas !== "undefined" && bron instanceof OffscreenCanvas);
-  if (isCanvas) {
+  if (isCanvas || (typeof ImageBitmap !== "undefined" && bron instanceof ImageBitmap)) {
     // Een canvas kan daarna nog veranderen: nu een kopie maken.
     const kopie = document.createElement("canvas");
     kopie.width = breedte;

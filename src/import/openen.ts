@@ -10,6 +10,7 @@ import {
   bestandssoort,
   bestandstypen,
   kiesRoute,
+  isNativeOdf,
   uitvoerformaat,
 } from "../formaten";
 import { LIEVER_RUNTIME, TEKSTFORMATEN, zetTekstOm } from "./tekstimport";
@@ -329,6 +330,8 @@ async function bereidOnversleuteld(
     };
   }
 
+  if (isNativeOdf(ext)) return viaConversie();
+
   const runtime =
     (await hulp.runtimeBeschikbaar?.().catch(() => false)) ?? false;
   /** Voorstel voor Ctrl+S: het bronformaat als de app dat nu kan maken. */
@@ -343,7 +346,7 @@ async function bereidOnversleuteld(
     let fout: unknown = null;
     if (runtime && LIEVER_RUNTIME.has(ext)) {
       try {
-        return await viaRuntime();
+        return await viaConversie();
       } catch (e) {
         fout = e;
       }
@@ -431,10 +434,10 @@ async function bereidOnversleuteld(
     };
   }
 
-  return viaRuntime();
+  return viaConversie();
 
   // Overige formaten (en Strict-XLSX) via de kantoorruntime.
-  async function viaRuntime(): Promise<Openresultaat> {
+  async function viaConversie(): Promise<Openresultaat> {
     if (!soort) throw new Error(i18next.t("import:errors.unknownModule"));
     let risicos: ReturnType<typeof controleerPakket>["risicos"] = [];
     let macros = false;
@@ -460,6 +463,14 @@ async function bereidOnversleuteld(
     let controle: ReturnType<typeof controleerPakket>;
     try {
       omgezet = await hulp.converteer(bytes, ext, soort, soort);
+      if (ext === "wq2" && soort === "xlsx") {
+        const { herstelWq2Zoekkolom } = await import("./wq2");
+        omgezet = herstelWq2Zoekkolom(bytes, omgezet);
+      }
+      if (ext === "uop" && soort === "pptx") {
+        const { herstelUopVullingen } = await import("../presentatie/uop");
+        omgezet = herstelUopVullingen(bytes, omgezet);
+      }
       controle = controleerPakket(omgezet, soort);
     } catch (oorzaak) {
       // Een catalogusvermelding is geen garantie voor iedere bestandsvariant.
@@ -497,7 +508,7 @@ async function bereidOnversleuteld(
         soort,
         risicos,
         macros,
-        route: "conversie",
+        route: isNativeOdf(ext) ? "native-odf" : "conversie",
         bronformaat: ext,
         extra: bronregels,
       }),

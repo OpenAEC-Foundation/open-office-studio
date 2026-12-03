@@ -92,7 +92,7 @@ export function schrijfSplitsing(
   } else {
     const blok = `<${prefix}sheetView workbookViewId="0">${nieuw}</${prefix}sheetView>`;
     if (views)
-      p.schrijf(pad, vervang(xml, [{ start: views.inhoudEind, eind: views.inhoudEind, tekst: blok }]));
+      p.schrijf(pad, vervang(xml, [{ start: views.start, eind: views.eind, tekst: metInhoud(xml, views, xml.slice(views.inhoudStart, views.inhoudEind) + blok) }]));
     else {
       const na = kind(root, "dimension") ?? kind(root, "sheetPr");
       const plek = na ? na.eind : leesXml(xml).inhoudStart;

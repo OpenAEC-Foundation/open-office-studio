@@ -1,6 +1,6 @@
 # Bestandsformaten
 
-DOCX, XLSX en PPTX werken rechtstreeks in de editors. Eenvoudige tekst- en tabelbestanden hebben een eigen import; OOXML-varianten hebben eigen pakketbehandeling. De overige invoerformaten worden in de desktopversie lokaal geconverteerd. Daarvoor moet een kantoorruntime (LibreOffice) geïnstalleerd zijn. De app zoekt die zelf; zie [Kantoorruntime](#kantoorruntime-conversieprogramma). Een catalogusvermelding betekent dat conversie geprobeerd kan worden; niet dat iedere variant getest of verliesvrij is.
+DOCX, XLSX en PPTX werken rechtstreeks in de editors. Eenvoudige tekst- en tabelbestanden hebben een eigen import; OOXML-varianten hebben eigen pakketbehandeling. ODS, ODT en ODP worden in de desktopapp door ingebouwde Rust-bibliotheken geopend en opgeslagen. Getest zijn celwaarden en formules, alineatekst en gepositioneerde diatekst. Complexe opmaak en ingesloten objecten kunnen verloren gaan. De overige invoerformaten worden in de desktopversie lokaal geconverteerd. Daarvoor moet een kantoorruntime (LibreOffice) geïnstalleerd zijn. De app zoekt die zelf; zie [Kantoorruntime](#kantoorruntime-conversieprogramma). Een catalogusvermelding betekent dat conversie geprobeerd kan worden; niet dat iedere variant getest of verliesvrij is.
 
 | Module | Rechtstreeks | Overige invoer |
 |---|---|---|
@@ -70,7 +70,7 @@ Alleen het eigen formaat (DOCX/XLSX/PPTX) haalt de markering "gewijzigd" weg. El
 ## Opslaan (Ctrl+S)
 
 - **Bestand van schijf** (desktop: bestandsmenu, dubbelklik in Verkenner, recente bestanden, slepen): Ctrl+S schrijft atomair terug naar hetzelfde bestand. Het pad blijft in Rust (`src-tauri/src/werkbestanden.rs`); de webview kent alleen een token en de bestandsnaam.
-- **Geïmporteerd ODT, DOC, enz.**: de eerste Ctrl+S vraagt eenmalig of het bestand in zijn eigen formaat bijgewerkt mag worden, met de verliesmelding. Daarna zet de kantoorruntime het document om en wordt het origineel bijgewerkt. Kies je "Opslaan als…", of is er geen runtime, dan opent Opslaan als.
+- **Geïmporteerd ODT, DOC, enz.**: de eerste Ctrl+S vraagt eenmalig of het bestand in zijn eigen formaat bijgewerkt mag worden, met de verliesmelding. Daarna zet de app het document om (voor ODT, ODS en ODP met de ingebouwde omzetter) en wordt het origineel bijgewerkt. Kies je "Opslaan als…", of is er geen runtime, dan opent Opslaan als.
 - **Buiten de app gewijzigd of verdwenen** (grootte, wijzigingstijd en SHA-256 sinds openen of het laatste opslaan): keuze tussen overschrijven, Opslaan als en annuleren.
 - **Alleen-lezen of geen schrijfrechten**: melding en Opslaan als.
 - **Nieuw document of browser**: de eerste Ctrl+S opent Opslaan als; daarna bewaart Ctrl+S opnieuw met dezelfde keuze (in de browser als download).
@@ -167,7 +167,7 @@ Versleutelde DOCX, XLSX en PPTX (en de macro- en sjabloonvarianten) herkent de a
 
 - **ECMA-376 Agile** (Office 2010 en later; AES met SHA-1/256/384/512) en **ECMA-376 Standard** (Office 2007 en LibreOffice; AES-128/192/256 met SHA-1). Bij Agile wordt de gegevensintegriteit (HMAC) gecontroleerd.
 - **RC4** in `.doc`, `.xls` en `.ppt` (en RC4 CryptoAPI) wordt alleen herkend, met een duidelijke melding; openen kan niet.
-- ODF-versleuteling wordt niet herkend; ODT/ODS/ODP gaan via de runtime, die zonder wachtwoord weigert.
+- De importroute ontsleutelt ondersteunde ODF-versleuteling vóór de ingebouwde omzetting. De nieuwe ODF-kopie is onversleuteld.
 - Schrijfbeveiliging, documentbeveiliging en werkmapbeveiliging zijn geen versleuteling. Het rapport noemt ze apart: het bestand opent zonder wachtwoord, de app dwingt ze niet af en bewaart de instelling ongewijzigd.
 
 Opslaan:

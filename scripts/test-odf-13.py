@@ -77,7 +77,7 @@ def run(exe, args, directory):
     return round((time.monotonic() - started) * 1000)
 
 
-def validate(path, document_schema, manifest_schema, mime):
+def validate(path, document_schema, manifest_schema, mime, *, optional=()):
     parser = ET.XMLParser(resolve_entities=False, no_network=True)
     checks = []
     with zipfile.ZipFile(path) as package:
@@ -87,6 +87,8 @@ def validate(path, document_schema, manifest_schema, mime):
                        and package.read("mimetype").decode() == mime})
         for name in ["content.xml", "styles.xml", "meta.xml", "settings.xml", "META-INF/manifest.xml"]:
             if name not in package.namelist():
+                if name in optional:
+                    continue
                 checks.append({"part": name, "valid": False, "errors": ["missing"]})
                 continue
             xml = ET.fromstring(package.read(name), parser)
@@ -149,4 +151,16 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    if len(sys.argv) == 3 and sys.argv[1] == "--native":
+        document = schema("OpenDocument-v1.3-schema.rng")
+        manifest = schema("OpenDocument-v1.3-manifest-schema.rng")
+        for ext, family in (("ods", "spreadsheet"), ("odt", "text"), ("odp", "presentation")):
+            path = Path(sys.argv[2]) / f"saved.{ext}"
+            checks = validate(path, document, manifest, "application/vnd.oasis.opendocument." + family,
+                              optional=("meta.xml", "settings.xml"))
+            failures = [check for check in checks if not check["valid"]]
+            if failures:
+                raise ValueError(f"{path}: {failures}")
+            print(f"{path}: {len(checks)} package checks passed")
+    else:
+        sys.exit(main())

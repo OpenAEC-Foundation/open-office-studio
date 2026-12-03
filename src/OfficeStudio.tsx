@@ -54,6 +54,7 @@ import {
   conversieStatus,
   converteer,
   invoerformaten,
+  isNativeOdf,
   uitvoerformaat,
 } from "./formaten";
 import { opslagMelding } from "./documentOpslaan";
@@ -523,7 +524,7 @@ export function OfficeStudio() {
   ) {
     const formaat = uitvoerformaat(tabblad.soort, ext);
     return formaat
-      ? verliesmelding(tabblad.bytes, tabblad.soort, formaat, "runtime")
+      ? verliesmelding(tabblad.bytes, tabblad.soort, formaat, isNativeOdf(ext) ? "native-odf" : "runtime")
       : null;
   }
 

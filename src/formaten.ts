@@ -33,7 +33,9 @@ export interface Uitvoerformaat {
 }
 
 /** Hoe dit formaat nu daadwerkelijk wordt gemaakt. */
-export type Route = "engine" | "runtime" | "afdrukken" | "tekst" | "html";
+export const isNativeOdf = (ext: string) => ["ods", "odt", "odp"].includes(ext);
+
+export type Route = "native-odf" | "engine" | "runtime" | "afdrukken" | "tekst" | "html";
 
 export function uitvoerlijst(soort: Soort): Uitvoerformaat[] {
   return Object.entries(catalogus[soort].uitvoer).map(([ext, formaat]) => ({
@@ -52,7 +54,9 @@ export function uitvoerformaat(soort: Soort, ext: string) {
 export function kiesRoute(
   formaat: Uitvoerformaat,
   runtimeBeschikbaar: boolean,
+  desktop = false,
 ): Route | null {
+  if (desktop && isNativeOdf(formaat.ext)) return "native-odf";
   if (formaat.route === "engine") return "engine";
   if (runtimeBeschikbaar && formaat.filter) return "runtime";
   return formaat.zonderRuntime ?? null;

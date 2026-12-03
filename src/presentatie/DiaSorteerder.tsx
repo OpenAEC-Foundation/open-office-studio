@@ -394,6 +394,13 @@ export function DiaSorteerder({ api, herlaad, anker, bewerkbaar, huidig, fout }:
     return n < 0 ? tegels.length : n;
   };
 
+  // Raster met sectiekoppen (zonder secties: één reeks).
+  const groepen: { sectie: Sectie | null; indexen: number[] }[] = secties.length
+    ? secties.map((s) => ({ sectie: s, indexen: Array.from({ length: s.aantal }, (_, i) => s.begin + i).filter((i) => i < dias.length) }))
+    : [{ sectie: null, indexen: dias.map((_, i) => i) }];
+
+  const zichtbaar = groepen.filter(g => !g.sectie || !dicht.has(g.sectie.id)).flatMap(g => g.indexen);
+
   const toets = (e: ReactKeyboardEvent) => {
     // Houd toetsen binnen de sorteerder, maar laat knoppen, schuiven en
     // invoervelden hun eigen toetsen afhandelen. Alleen miniaturen bedienen dia's.
@@ -408,14 +415,18 @@ export function DiaSorteerder({ api, herlaad, anker, bewerkbaar, huidig, fout }:
     const ctrl = e.ctrlKey || e.metaKey;
     if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) {
       e.preventDefault();
-      const doel = stapInRaster(focus, e.key, kolommen(), dias.length);
+      const doel = zichtbaar[stapInRaster(zichtbaar.indexOf(focus), e.key, kolommen(), zichtbaar.length)];
+      if (doel === undefined) return;
       if (ctrl && e.shiftKey && bewerkbaar && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
         // Ctrl+Shift+pijl: de selectie één plaats opschuiven.
         verplaats(e.key === "ArrowLeft" ? Math.max(0, Math.min(...selectie) - 1) : Math.max(...selectie) + 2);
         return;
       }
       setFocus(doel);
-      if (e.shiftKey) setSelectie(kies(selectie, anker_, doel, { shift: true }).selectie);
+      if (e.shiftKey) {
+        const gekozen = kies(selectie, anker_, doel, { shift: true }).selectie;
+        setSelectie(new Set(zichtbaar.filter(i => gekozen.has(i))));
+      }
       else if (!ctrl) {
         setSelectie(new Set([doel]));
         setAnker(doel);
@@ -464,7 +475,7 @@ export function DiaSorteerder({ api, herlaad, anker, bewerkbaar, huidig, fout }:
     const ctrl = e.ctrlKey || e.metaKey;
     if (ctrl || e.shiftKey) {
       const r = kies(selectie, anker_, index, { ctrl, shift: e.shiftKey });
-      setSelectie(r.selectie);
+      setSelectie(e.shiftKey ? new Set(zichtbaar.filter(i => r.selectie.has(i))) : r.selectie);
       setAnker(r.anker);
       setFocus(index);
       return;
@@ -545,11 +556,6 @@ export function DiaSorteerder({ api, herlaad, anker, bewerkbaar, huidig, fout }:
       </div>
     );
   };
-
-  // Raster met sectiekoppen (zonder secties: één reeks).
-  const groepen: { sectie: Sectie | null; indexen: number[] }[] = secties.length
-    ? secties.map((s) => ({ sectie: s, indexen: Array.from({ length: s.aantal }, (_, i) => s.begin + i).filter((i) => i < dias.length) }))
-    : [{ sectie: null, indexen: dias.map((_, i) => i) }];
 
   const uitPakket = !herlaad || !bewerkbaar || bezig;
   const herlaadUitleg = t("sorter.reloadHint");

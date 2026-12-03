@@ -79,7 +79,7 @@ Alle beelden tonen versie 2026-W44.5 in een lokale productiebuild, met de eigen 
 
 ### In de hele suite
 - **Documenttabbladen** in één venster; op de desktop sleep je een tabblad naar een eigen venster.
-- **Opslaan als** in ongeveer vijftien formaten per module. De app schrijft zelf DOCX/XLSX/PPTX, de macrovarianten (voor bestanden die als macrobestand zijn geopend), Markdown, CSV/TSV, HTML, PNG en **PDF**. OpenDocument (ODT/ODS/ODP), oudere Office-formaten (DOC/XLS/PPT), sjablonen, RTF en EPUB gaan via een geïnstalleerde **LibreOffice**, die de desktopapp zelf vindt en met uitgeschakelde macro's gebruikt. LibreOffice wordt niet meegeleverd. Zie [docs/formaten.md](docs/formaten.md).
+- **Opslaan als** in ongeveer vijftien formaten per module. De app schrijft zelf DOCX/XLSX/PPTX, de macrovarianten (voor bestanden die als macrobestand zijn geopend), Markdown, CSV/TSV, HTML, PNG en **PDF**. De desktopapp leest en schrijft ODS, ODT en ODP met ingebouwde Rust-bibliotheken. Complexe opmaak en ingesloten objecten kunnen veranderen bij de omzetting. Oudere Office-formaten (DOC/XLS/PPT), sjablonen, RTF en EPUB gaan via een geïnstalleerde **LibreOffice**, die de desktopapp zelf vindt en met uitgeschakelde macro's gebruikt. LibreOffice wordt niet meegeleverd. Zie [docs/formaten.md](docs/formaten.md).
 - **Grafieken** (elf soorten) invoegen en bewerken in documenten, rekenbladen en presentaties.
 - **Spellingcontrole** voor Nederlands, Engels (VK) en Engels (VS) met Hunspell-woordenboeken: golflijnen, suggesties, een F7-venster en autocorrectie.
 - Afdrukvoorbeeld, documentzoom, een inklapbaar lint, een lichte en donkere appweergave, recente bestanden en automatisch herstel na een crash.
@@ -125,7 +125,7 @@ sudo apt install gstreamer1.0-plugins-base gstreamer1.0-plugins-good
 
 ### Optioneel: LibreOffice voor meer formaten
 
-Voor DOCX, XLSX en PPTX is niets extra nodig. Voor OpenDocument en oudere Office-formaten installeer je [LibreOffice](https://www.libreoffice.org/). De desktopapp zoekt op de standaardinstallatieplekken, of je kiest het programma bij *Opslaan als*. Zie [docs/formaten.md](docs/formaten.md#kantoorruntime-conversieprogramma).
+Voor DOCX, XLSX, PPTX, ODS, ODT en ODP is in de desktopapp niets extra nodig. Voor oudere Office-formaten installeer je [LibreOffice](https://www.libreoffice.org/). De desktopapp zoekt op de standaardinstallatieplekken, of je kiest het programma bij *Opslaan als*. Zie [docs/formaten.md](docs/formaten.md#kantoorruntime-conversieprogramma).
 
 ## Bouwen vanuit de broncode
 

@@ -1,0 +1,22 @@
+[package]
+name = "openaec-odf"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[workspace]
+
+[dependencies]
+calamine = { version = "=0.39.0", features = ["dates"] }
+rust_xlsxwriter = { version = "=0.105.0", features = ["chrono"] }
+spreadsheet-ods = { version = "=1.0.4", default-features = false }
+lo_writer = "=0.5.6"
+roxmltree = "0.20"
+lo_odf = "=0.5.3"
+rust-odf = "=0.2.0"
+regex = "1"
+tempfile = "3"
+zip = { version = "6", default-features = false, features = ["deflate"] }
+quick-xml = "0.41"
+pptx-rs2 = "=0.5.0"
