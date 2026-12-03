@@ -208,6 +208,9 @@ jobs:
       - name: Check native Presentation title saves and Writer first paint
         if: runner.os == 'Linux'
         run: dbus-run-session -- xvfb-run -a -s '-screen 0 1280x900x24' python3 scripts/proef-native-editorbatch.py /usr/bin/open-office-studio --dist dist
+      - name: Verify the installed Office MCP server
+        if: runner.os == 'Linux'
+        run: dbus-run-session -- xvfb-run -a -s '-screen 0 1280x900x24' python3 scripts/proef-office-mcp.py /usr/bin/open-office-studio
       - name: Preserve actual native Linux roundtrip proof
         if: always() && runner.os == 'Linux'
         uses: actions/upload-artifact@v4

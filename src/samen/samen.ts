@@ -52,7 +52,8 @@ export function verbindKamer(
     .then(gevonden => {
       clearTimeout(timer);
       if (!actief) { gevonden?.stop(); return; }
-      if (gevonden?.engineVersion && gevonden.engineVersion !== engineVersion) {
+      // Docs-kamers moeten de overeengekomen versie bevestigen voordat hun stand wordt geladen.
+      if (gevonden && (id || gevonden.engineVersion) && gevonden.engineVersion !== engineVersion) {
         gevonden.stop();
         meld({ status: "geweigerd", reden: "version" });
         return;

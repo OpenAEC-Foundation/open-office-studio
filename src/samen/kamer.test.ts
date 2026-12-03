@@ -5,9 +5,9 @@ import { dependencies } from "../../package.json";
 
 afterEach(() => vi.useRealTimers());
 
-it("onderhandelt over de engineversie voor de juiste Docs-identiteit", async () => {
+it.each(["ander", undefined])("weigert een afwijkende of ontbrekende engineversie voor de juiste Docs-identiteit", async versie => {
   const meld = vi.fn();
-  const kamer = { engineVersion: "ander", stop: vi.fn() } as unknown as HostSamenKamer;
+  const kamer = { engineVersion: versie, stop: vi.fn() } as unknown as HostSamenKamer;
   const kom = vi.fn(async () => kamer);
   verbindKamer({ kom }, "bestand.xlsx", "xlsx", "doc-2", meld);
   await vi.waitFor(() => expect(meld).toHaveBeenCalledWith({ status: "geweigerd", reden: "version" }));
