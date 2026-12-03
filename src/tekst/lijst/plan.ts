@@ -4,7 +4,7 @@
  */
 import { lijstBlok, lijstVan, restVanBlok, vorigeLijst } from "./model.ts";
 import { vertaal } from "../stijlen/vertaling.ts";
-import { sjabloon as zoekSjabloon, vrijeIds, type GelezenNummering, type NummeringWijziging } from "./nummering.ts";
+import { sjabloon as zoekSjabloon, vrijeIds, type GelezenNummering, type NiveauMaat, type NummeringWijziging } from "./nummering.ts";
 
 export type Nummering = "ongewijzigd" | "doorgaan" | { beginBij: number };
 
@@ -13,6 +13,8 @@ export interface LijstKeuze {
   sjabloon?: string;
   /** Inspringing per niveau in twips voor de nieuwe notatie. */
   inspringing?: number;
+  /** Eigen tekst- en nummerpositie per niveau (index 0–8) in twips voor de nieuwe notatie. */
+  maten?: readonly NiveauMaat[];
   /** Bytes van een PNG, JPEG of GIF als opsommingsteken; `sjabloon` levert het teken voor wie geen afbeelding toont. */
   plaatje?: Uint8Array;
   /** Niveau 0–8 voor de geselecteerde alinea's. */
@@ -73,7 +75,7 @@ export function planLijst(
       if (i < van || i > tot) if (!lijstVan(alle[i].properties)) continue;
       zet(i, ids.numId, plan.get(i)?.ilvl ?? keuze.niveau, true);
     }
-    pakket = { soort: "sjabloon", sjabloon: keuze.inspringing ? { ...s, inspringing: Math.round(keuze.inspringing) } : s, ...ids, beginBij: beginBij ?? 1, ...(keuze.plaatje && s.soort === "opsomming" ? { plaatje: keuze.plaatje } : {}) };
+    pakket = { soort: "sjabloon", sjabloon: { ...s, ...(keuze.inspringing ? { inspringing: Math.round(keuze.inspringing) } : {}), ...(keuze.maten ? { maten: keuze.maten } : {}) }, ...ids, beginBij: beginBij ?? 1, ...(keuze.plaatje && s.soort === "opsomming" ? { plaatje: keuze.plaatje } : {}) };
   } else if (beginBij !== undefined) {
     if (!huidig) throw new Error(vertaal("writer:lists.errors.notInList", "Zet de cursor eerst in een lijst om opnieuw te nummeren."));
     const num = nummering.nums.get(huidig.numId);

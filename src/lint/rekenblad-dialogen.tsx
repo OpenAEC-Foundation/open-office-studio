@@ -84,7 +84,8 @@ export function ZoekenVervangen({
   const [heleCel, setHeleCel] = useState(false);
   const [inFormules, setInFormules] = useState(false);
   const [regex, setRegex] = useState(false);
-  const opties = { ditBlad, heleCel, inFormules, regex };
+  const [heleWoorden, setHeleWoorden] = useState(false);
+  const opties = { ditBlad, heleCel, inFormules, regex, heleWoorden };
   const [status, setStatus] = useState("");
   const bezig = useRef(false);
   async function doe(actie: () => Promise<string>) {
@@ -133,6 +134,14 @@ export function ZoekenVervangen({
             onChange={(e) => setHoofdletters(e.target.checked)}
           />
           {t("spreadsheet.dialogs.find.matchCase")}
+        </label>
+        <label className="rekenblad-vinkje">
+          <input
+            type="checkbox"
+            checked={heleWoorden}
+            onChange={(e) => setHeleWoorden(e.target.checked)}
+          />
+          {t("spreadsheet.dialogs.find.wholeWords")}
         </label>
         <label className="rekenblad-vinkje">
           <input

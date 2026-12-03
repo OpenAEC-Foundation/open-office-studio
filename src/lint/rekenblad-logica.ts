@@ -314,12 +314,21 @@ export function bladnaamFout(naam: string, namen: string[], huidige?: number) {
 export function zoekPatroon(
   zoek: string,
   hoofdlettergevoelig: boolean,
-  opties: { regex?: boolean; heleCel?: boolean } = {},
+  opties: { regex?: boolean; heleCel?: boolean; heleWoorden?: boolean } = {},
   vlaggen = "",
 ) {
-  const bron = opties.regex
+  let bron = opties.regex
     ? zoek
     : zoek.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  if (opties.heleWoorden) {
+    // Valideer de bron vóór het toevoegen van grenzen: hun haakjes kunnen
+    // anders een onvolledige groep uit de zoekopdracht geldig maken.
+    new RegExp(bron, "u");
+    // Een woord grenst aan iets anders dan een letter, cijfer of onderstreping,
+    // ook bij letters met accenten (daarom de unicode-vlag).
+    bron = `(?<![\\p{L}\\p{N}_])(?:${bron})(?![\\p{L}\\p{N}_])`;
+    vlaggen += "u";
+  }
   return new RegExp(
     opties.heleCel ? `^(?:${bron})$` : bron,
     vlaggen + (hoofdlettergevoelig ? "" : "i"),
@@ -337,9 +346,10 @@ export function vervangTekst(
   door: string,
   hoofdlettergevoelig: boolean,
   regex = false,
+  heleWoorden = false,
 ) {
   if (!zoek) return null;
-  const patroon = zoekPatroon(zoek, hoofdlettergevoelig, { regex }, "g");
+  const patroon = zoekPatroon(zoek, hoofdlettergevoelig, { regex, heleWoorden }, "g");
   const nieuw = regex
     ? tekst.replace(patroon, door)
     : tekst.replace(patroon, () => door);
@@ -368,6 +378,8 @@ export interface ZoekOpties {
   inFormules?: boolean;
   /** De zoektekst is een reguliere expressie. */
   regex?: boolean;
+  /** Alleen treffers die op woordgrenzen beginnen en eindigen. */
+  heleWoorden?: boolean;
 }
 
 /** Beperkt zoekresultaten tot één blad en/of tot cellen met precies de zoektekst. */

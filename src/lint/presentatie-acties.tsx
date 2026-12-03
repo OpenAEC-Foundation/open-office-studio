@@ -25,6 +25,8 @@ import {
   type Uitlijning,
   type Verplaatsing,
 } from "./presentatie-opdrachten";
+import { leesKlembordTekst } from "../klembord";
+import { diaTekstInvoer, plakTekst } from "../presentatie/plakkenTekst";
 
 const Voorstelling = lazy(() =>
   import("../presentatie/Voorstelling").then((m) => ({ default: m.Voorstelling })),
@@ -265,6 +267,19 @@ export function useDiaActies() {
     });
 
   const geenTekst = () => focusOpDia() && !bewerktTekst();
+  /** Ctrl+Shift+V: de tekst van het klembord zonder opmaak bij de cursor in de dia. */
+  const plakkenAlsTekst = () => {
+    const invoer = diaTekstInvoer(document.activeElement as HTMLElement | null);
+    if (!invoer) return;
+    leesKlembordTekst()
+      .then((tekst) => {
+        // Alleen als de cursor intussen niet is verplaatst naar iets anders.
+        if (document.activeElement === invoer) plakTekst(invoer, tekst);
+      })
+      .catch(() =>
+        fout(i18next.t("ribbon:writer.errors.clipboardUnavailable", { shortcut: "Ctrl+V" })),
+      );
+  };
   const sneltoetsen: Sneltoets[] = [
     {
       toets: "F5",
@@ -290,6 +305,14 @@ export function useDiaActies() {
       toets: "Ctrl+H",
       uitvoeren: () => setZoeken("vervangen"),
       beschikbaar: () => !inVoorstelling() && Boolean(api) && bewerkbaar,
+    },
+    {
+      toets: "Ctrl+Shift+V",
+      uitvoeren: plakkenAlsTekst,
+      beschikbaar: () =>
+        !inVoorstelling() &&
+        bewerkbaar &&
+        Boolean(diaTekstInvoer(document.activeElement as HTMLElement | null)),
     },
     // De engine kent alleen Ctrl+Shift+Z; Ctrl+Y zoals in PowerPoint.
     {

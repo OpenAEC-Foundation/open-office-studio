@@ -28,10 +28,30 @@ export interface LijstSjabloon {
   niveaus: Niveau[];
   /** Inspringing per niveau in twips; standaard `INSPRINGING`. */
   inspringing?: number;
+  /** Eigen maten per niveau (index 0–8); een niveau zonder maat volgt `inspringing`. */
+  maten?: readonly NiveauMaat[];
+}
+
+/** Waar een niveau staat, in twips vanaf de linkermarge. */
+export interface NiveauMaat {
+  /** Waar de tekst begint (`w:left` en de tabstop na het nummer). */
+  tekst: number;
+  /** Waar het nummer of opsommingsteken begint (`w:left` min `w:hanging`). */
+  nummer: number;
 }
 
 /** Standaardinspringing per niveau in twips (1,27 cm). */
 export const INSPRINGING = 720;
+/** Ruimte voor het nummer of teken, links van de tekst (0,63 cm). */
+export const NUMMERRUIMTE = 360;
+
+/** De maten van de negen niveaus bij één inspringing per niveau. */
+export function standaardMaten(inspringing = INSPRINGING): NiveauMaat[] {
+  return Array.from({ length: 9 }, (_, i) => {
+    const tekst = inspringing * (i + 1);
+    return { tekst, nummer: tekst - NUMMERRUIMTE };
+  });
+}
 
 const ROTATIE: NummerNotatie[] = ["decimal", "lowerLetter", "lowerRoman"];
 
@@ -216,7 +236,12 @@ export function vrijeIds(n: GelezenNummering) {
 
 // --- numbering.xml schrijven ------------------------------------------------
 
-function lvlXml(niveau: Niveau, ilvl: number, start: number, inspringing: number) {
+function lvlXml(niveau: Niveau, ilvl: number, start: number, inspringing: number, maat?: NiveauMaat) {
+  // Een eigen maat krijgt ook een tabstop op de tekstpositie: de tekst begint
+  // daar dan ook als het nummer breder is dan de ruimte ervoor.
+  const tekst = maat ? Math.max(0, Math.round(maat.tekst)) : inspringing * (ilvl + 1);
+  const verkeerd = maat ? Math.max(0, tekst - Math.max(0, Math.round(maat.nummer))) : NUMMERRUIMTE;
+  const tabs = maat ? `<w:tabs><w:tab${attrTekst({ "w:val": "num", "w:pos": tekst })}/></w:tabs>` : "";
   const tekens = niveau.font
     ? `<w:rPr><w:rFonts${attrTekst({ "w:ascii": niveau.font, "w:hAnsi": niveau.font, "w:hint": "default" })}/></w:rPr>`
     : "";
@@ -227,7 +252,7 @@ function lvlXml(niveau: Niveau, ilvl: number, start: number, inspringing: number
     `<w:lvlText w:val="${ontsnap(niveau.lvlText)}"/>` +
     (niveau.plaatje === undefined ? "" : `<w:lvlPicBulletId${attrTekst({ "w:val": niveau.plaatje })}/>`) +
     `<w:lvlJc w:val="left"/>` +
-    `<w:pPr><w:ind${attrTekst({ "w:left": inspringing * (ilvl + 1), "w:hanging": 360 })}/></w:pPr>` +
+    `<w:pPr>${tabs}<w:ind${attrTekst({ "w:left": tekst, "w:hanging": verkeerd })}/></w:pPr>` +
     tekens +
     `</w:lvl>`
   );
@@ -240,7 +265,7 @@ export function abstractNumXml(s: LijstSjabloon, abstractNumId: number, beginBij
     `<w:abstractNum${attrTekst({ "w:abstractNumId": abstractNumId })}>` +
     `<w:nsid${attrTekst({ "w:val": nsid })}/>` +
     `<w:multiLevelType w:val="${s.soort === "niveaus" ? "multilevel" : "hybridMultilevel"}"/>` +
-    s.niveaus.map((n, i) => lvlXml(n, i, i === 0 ? beginBij : 1, s.inspringing ?? INSPRINGING)).join("") +
+    s.niveaus.map((n, i) => lvlXml(n, i, i === 0 ? beginBij : 1, s.inspringing ?? INSPRINGING, s.maten?.[i])).join("") +
     `</w:abstractNum>`
   );
 }

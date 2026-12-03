@@ -587,7 +587,7 @@ const zoekMelding = (sleutel: string) =>
 /**
  * Doorzoekt het gebruikte bereik van elk blad cel voor cel: de invoer
  * (formuletekst) bij `inFormules`, anders de weergegeven tekst. Nodig voor
- * zoeken in formules en voor reguliere expressies.
+ * zoeken in formules, reguliere expressies en hele woorden.
  */
 export function zoekInCellen(
   api: XlsxEditorApi,
@@ -654,7 +654,7 @@ function treffers(
   opties?: ZoekOpties,
 ) {
   if (!zoek) return [];
-  if (opties?.inFormules || opties?.regex)
+  if (opties?.inFormules || opties?.regex || opties?.heleWoorden)
     return zoekInCellen(api, zoek, hoofdletters, opties);
   return filterTreffers(
     api.handle.searchText(zoek, { caseSensitive: hoofdletters, limit: 10000 }),
@@ -719,7 +719,14 @@ function vervangStap(
 ): XlsxEditStep | null {
   const cel = api.handle.cell(treffer.sheet, treffer.row, treffer.col);
   if (cel.isFormula && !opties?.inFormules) return null;
-  const nieuw = vervangTekst(cel.input, zoek, door, hoofdletters, opties?.regex);
+  const nieuw = vervangTekst(
+    cel.input,
+    zoek,
+    door,
+    hoofdletters,
+    opties?.regex,
+    opties?.heleWoorden,
+  );
   if (nieuw === null) return null;
   return {
     op: "setCellInputs",

@@ -85,6 +85,38 @@ describe("zoeken in formules en met een reguliere expressie", () => {
     h.dispose();
   });
 
+  it("vindt met hele woorden alleen losse woorden, ook naast leestekens en accenten (#29)", () => {
+    const heel = (zoek: string, tekst: string, opties = {}) =>
+      zoekPatroon(zoek, false, { heleWoorden: true, ...opties }).test(tekst);
+    expect(heel("post", "Post 2026")).toBe(true);
+    expect(heel("post", "(post)")).toBe(true);
+    expect(heel("post", "postbus")).toBe(false);
+    expect(heel("post", "pakketpost")).toBe(false);
+    expect(heel("post", "post_1")).toBe(false);
+    expect(heel("post", "post2")).toBe(false);
+    // Een letter met accent hoort bij het woord.
+    expect(heel("caf", "café")).toBe(false);
+    expect(heel("café", "het café.")).toBe(true);
+    // Tekens van de zoektekst blijven letterlijk; met een expressie gelden de grenzen om het geheel.
+    expect(heel("1.5", "1x5")).toBe(false);
+    expect(heel("a|b", "ab", { regex: true })).toBe(false);
+    expect(heel("a|b", "a b", { regex: true })).toBe(true);
+    expect(heel("post", "post bus", { heleCel: true })).toBe(false);
+    expect(() => zoekPatroon(")(", false, { regex: true, heleWoorden: true })).toThrow(SyntaxError);
+    expect(vervangTekst("post en postbus", "post", "brief", false, false, true)).toBe("brief en postbus");
+    expect(vervangTekst("postbus", "post", "brief", false, false, true)).toBeNull();
+  });
+
+  it("zoekt en vervangt hele woorden in het rekenblad (#29)", async () => {
+    const h = werkmap();
+    h.editCell(0, 4, 0, "postbus 12");
+    const api = maakApi(h);
+    expect(zoekInCellen(api, "post", false, { heleWoorden: true }).map((t) => t.a1)).toEqual(["A3", "A4"]);
+    expect(await allesVervangen(api, "post", "brief", false, { heleWoorden: true })).toEqual({ vervangen: 2, overgeslagen: 0 });
+    expect(invoer(h, "A3:A5")).toEqual(["brief 2026-A", "brief 2027-B", "postbus 12"]);
+    h.dispose();
+  });
+
   it("meldt een ongeldige expressie en een te groot bereik", () => {
     const h = werkmap();
     const api = maakApi(h);

@@ -1,10 +1,10 @@
 import { useTranslation } from "react-i18next";
 import { Dialoog } from "../../werkruimte/Dialoog";
 import "../../werkruimte/werkruimte.css";
-import { useId, useRef, useState } from "react";
+import { Fragment, useId, useRef, useState } from "react";
 import { cmNaarTwips, twipsNaarCm } from "../eenheden";
 import { GetalVeld, Keuze, Sectie } from "../velden";
-import { INSPRINGING, lijstSjablonen, markering, plaatjeSoort, sjabloon, type LijstSjabloon } from "./nummering";
+import { INSPRINGING, lijstSjablonen, markering, plaatjeSoort, sjabloon, standaardMaten, type LijstSjabloon, type NiveauMaat } from "./nummering";
 import type { LijstKeuze } from "./plan";
 
 type Nummeren = "ongewijzigd" | "doorgaan" | "opnieuw";
@@ -62,6 +62,11 @@ export function LijstVenster({
   const [beginBij, setBeginBij] = useState(1);
   const [eigenTeken, setEigenTeken] = useState("");
   const [inspringing, setInspringing] = useState(twipsNaarCm(INSPRINGING));
+  // Eigen maten per niveau; zonder eigen maten volgt elk niveau de inspringing per niveau.
+  const [eigenMaten, setEigenMaten] = useState<NiveauMaat[] | null>(null);
+  const maten = eigenMaten ?? standaardMaten(cmNaarTwips(inspringing));
+  const zetMaat = (i: number, deel: Partial<NiveauMaat>) =>
+    setEigenMaten(maten.map((m, j) => (j === i ? { ...m, ...deel } : m)));
   const eigenId = useId();
   // Afbeelding als opsommingsteken; het gekozen teken blijft staan voor wie geen afbeelding toont.
   const [plaatje, setPlaatje] = useState<{ naam: string; bytes: Uint8Array } | null>(null);
@@ -81,6 +86,7 @@ export function LijstVenster({
     ...(gekozen ? { sjabloon: gekozen } : {}),
     ...(metPlaatje ? { plaatje: plaatje.bytes } : {}),
     ...(gekozen && cmNaarTwips(inspringing) !== INSPRINGING ? { inspringing: cmNaarTwips(inspringing) } : {}),
+    ...(gekozen && eigenMaten ? { maten: eigenMaten } : {}),
     ...(inLijst && nieuwNiveau !== niveau ? { niveau: nieuwNiveau } : {}),
     ...(nummeren === "doorgaan" ? { nummering: "doorgaan" as const } : nummeren === "opnieuw" ? { nummering: { beginBij } } : {}),
   };
@@ -201,8 +207,44 @@ export function LijstVenster({
           max={5}
           uit={!gekozen}
           waarde={inspringing}
-          wijzig={(w) => setInspringing(w ?? twipsNaarCm(INSPRINGING))}
+          wijzig={(w) => {
+            // Eén inspringing voor alle niveaus zet de tabel terug op die waarden.
+            setInspringing(w ?? twipsNaarCm(INSPRINGING));
+            setEigenMaten(null);
+          }}
         />
+      </Sectie>
+      <Sectie titel={t("lists.levelPositions")}>
+        <div className="lijst-niveaus" role="group" aria-label={t("lists.levelPositions")}>
+          <span />
+          <span>{t("lists.textIndent")}</span>
+          <span>{t("lists.numberPosition")}</span>
+          {maten.map((m, i) => (
+            <Fragment key={i}>
+              <span>{t("lists.levelN", { n: i + 1 })}</span>
+              <GetalVeld
+                label={`${t("lists.levelN", { n: i + 1 })}: ${t("lists.textIndent")}`}
+                eenheid="cm"
+                stap={0.25}
+                min={0}
+                max={40}
+                uit={!gekozen}
+                waarde={twipsNaarCm(m.tekst)}
+                wijzig={(w) => w !== null && zetMaat(i, { tekst: cmNaarTwips(w) })}
+              />
+              <GetalVeld
+                label={`${t("lists.levelN", { n: i + 1 })}: ${t("lists.numberPosition")}`}
+                eenheid="cm"
+                stap={0.25}
+                min={0}
+                max={40}
+                uit={!gekozen}
+                waarde={twipsNaarCm(m.nummer)}
+                wijzig={(w) => w !== null && zetMaat(i, { nummer: cmNaarTwips(w) })}
+              />
+            </Fragment>
+          ))}
+        </div>
       </Sectie>
       <Sectie titel={t("lists.headings")}>
         <p className="tekstopmaak-melding">{t("lists.headingsHint")}</p>
