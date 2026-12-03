@@ -60,6 +60,12 @@ describe("verwijzingen na cellen invoegen of verwijderen met schuiven (#60)", ()
   });
 });
 
+it("schuift uitsluitend lokale celverwijzingen en laat tabelkoppen en externe werkmappen staan", () => {
+  const schuif = { blad: "Étage", kolommen: true, band: { van: 0, tot: 0 }, start: 0, aantal: 1, invoegen: true };
+  expect(schuifVerwijzingen("=SUM(Tabel1[[#Data],[A1]])+[1]Étage!A1+Étage!A1+A1", "Étage", schuif))
+    .toBe("=SUM(Tabel1[[#Data],[A1]])+[1]Étage!A1+Étage!B1+B1");
+});
+
 describe("opmaak na cellen invoegen of verwijderen met schuiven (#60)", () => {
   it("schuift opmaak mee en houdt de opmaak op de ingevoegde plek", () => {
     expect(schuifOpmaak([["a", "b", "c", "x"]], true, 1, true)).toEqual([["a", "a", "b", "c"]]);

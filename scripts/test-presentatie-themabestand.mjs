@@ -184,6 +184,19 @@ try {
       await d.getByRole("button", { name: "Cancel", exact: true }).click();
     },
   );
+  await run("An organisation theme stays available after reopening the gallery", async () => {
+    const d = await dialog();
+    const chooser = page.waitForEvent("filechooser");
+    await d.getByRole("button", { name: "Add theme file", exact: true }).click();
+    await (await chooser).setFiles({ name: "identity.oos-theme", mimeType: "application/json", buffer: exported });
+    await d.getByRole("status").filter({ hasText: "Theme added" }).waitFor();
+    await d.getByRole("button", { name: "Cancel", exact: true }).click();
+    const reopened = await dialog();
+    const organisation = reopened.getByRole("group", { name: "Organisation", exact: true });
+    await organisation.getByRole("button", { name, exact: true }).click();
+    assert.equal(await reopened.getByLabel("Accent 1", { exact: true }).inputValue(), "#12ab34");
+    await reopened.getByRole("button", { name: "Cancel", exact: true }).click();
+  });
   await run(
     "Import on a fresh device, review the preview and persist the custom preset before applying",
     async () => {
@@ -216,7 +229,7 @@ try {
       await d.screenshot({ path: resolve(output, "theme-imported.png") });
       await d.getByRole("button", { name: "Cancel", exact: true }).click();
       const reopened = await dialog();
-      await reopened.getByRole("button", { name, exact: true }).click();
+      await reopened.locator(".ontwerp-themas").first().getByRole("button", { name, exact: true }).click();
       await page.evaluate(() => (window.beforeTheme = proefApi()));
       await reopened
         .getByRole("button", { name: "Apply", exact: true })

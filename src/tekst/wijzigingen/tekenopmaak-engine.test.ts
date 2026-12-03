@@ -149,6 +149,12 @@ describe("directe tekenopmaak vergelijken (#297, onderdeel van #57)", () => {
       }
     },
   );
+  it("behoudt de tabel bij accepteren en weigeren van opmaak in een cel", async () => {
+    const tabel = (opmaak: string) => doc(p(r("Kop")) +
+      `<w:tbl><w:tblPr/><w:tblGrid><w:gridCol w:w="2000"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="2000" w:type="dxa"/></w:tcPr>${p(r("In de cel", opmaak))}</w:tc></w:tr></w:tbl>`);
+    const uit = await controleer(tabel(""), tabel("<w:b/>"));
+    expect(uit.wijzigingen[0].original.path).toEqual([0, 1, 2, 0, 1]);
+  });
   it("markeert alleen de gewijzigde tekst bij verschillende runverdelingen en behoudt Unicode/spaties", async () => {
     const rood = '<w:color w:val="FF0000"/>',
       blauw = '<w:color w:val="0000FF"/>';

@@ -20,6 +20,7 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 from zipfile import BadZipFile, ZipFile
 
+from matrix_kenmerken import Pakket
 from writer_glyphs import leesbaar, maak_document
 
 
@@ -64,8 +65,12 @@ class WebKit:
         bron = {"type": soort, "id": soort, "actions": reeks}
         if soort == "pointer":
             bron["parameters"] = {"pointerType": "mouse"}
-        self.vraag("POST", self.sessie + "/actions", {"actions": [bron]})
-        self.vraag("DELETE", self.sessie + "/actions")
+        try:
+            self.vraag("POST", self.sessie + "/actions", {"actions": [bron]})
+            self.vraag("DELETE", self.sessie + "/actions")
+        except HTTPError as fout:
+            melding = fout.read().decode(errors="replace")[:1000]
+            raise RuntimeError(f"WebKit {soort} HTTP {fout.code}: {melding}") from fout
 
     @contextmanager
     def open(self, programma, bestand, selector):
@@ -205,7 +210,7 @@ def writer(driver, rapport, programma, bestand, doel):
         assert hashlib.sha256(bestand.read_bytes()).digest() == bronhash
 
 
-def presentatie(driver, programma, bestand, beeld):
+def presentatie(driver, programma, bestand, beeld, *, toets_opslaan_na_fout=False):
     verwacht = lees_dia(bestand)
     assert verwacht[0] == ["2", "Title 1", "Een mooi woord"]
     canvas = '[data-testid="pptx-slide-canvas"]'
@@ -216,8 +221,21 @@ def presentatie(driver, programma, bestand, beeld):
                   "![...document.querySelectorAll('[role=dialog]')].some(e=>e.getClientRects().length)")
         wacht(lambda: driver.js(gereed), "Presentatie is nog niet klaar om op te slaan.")
         # Genormaliseerd punt binnen de titel uit de dia-indeling van de vaste fixture.
-        x, y = driver.js("const c=[...document.querySelectorAll(arguments[0])].find(e=>e.getClientRects().length);"
-                         "const r=c.getBoundingClientRect();return [Math.round(r.x+r.width*.31125),Math.round(r.y+r.height*.417824)]", canvas)
+        vorig_punt = None
+        def titel_in_beeld():
+            nonlocal vorig_punt
+            punt = driver.js("""
+                const c = [...document.querySelectorAll(arguments[0])].find(e => e.getClientRects().length);
+                if (!c) return null;
+                const r = c.getBoundingClientRect();
+                const x = Math.round(r.x + r.width * .31125), y = Math.round(r.y + r.height * .417824);
+                return r.width > 0 && r.height > 0 && x >= 0 && x < innerWidth && y >= 0 && y < innerHeight
+                    && document.elementFromPoint(x, y) ? [x, y] : null;
+            """, canvas)
+            stabiel = punt is not None and punt == vorig_punt
+            vorig_punt = punt
+            return punt if stabiel else None
+        x, y = wacht(titel_in_beeld, "De diatitel heeft geen stabiel aanklikbaar punt in het venster.")
         klik = [{"type": "pointerDown", "button": 0}, {"type": "pointerUp", "button": 0}]
         driver.actie("pointer", [{"type": "pointerMove", "x": x, "y": y}] + klik + [{"type": "pause", "duration": 80}] + klik)
         assert driver.js("return document.activeElement?.getAttribute('role')") == "application"
@@ -230,7 +248,36 @@ def presentatie(driver, programma, bestand, beeld):
             stabiel = stabiel + 1 if driver.js(gereed) and lees_dia(bestand) == verwacht else 0
             return stabiel >= 3
         wacht(eerste_opslag_klaar, "De eerste opslag is niet afgerond.")
+        if toets_opslaan_na_fout:
+            # Eén gewone opslagfout in het testproces, zonder de presentatie te wijzigen.
+            driver.js("""
+                const el = document.querySelector('.office-tabpaneel:not([hidden]) .office-presentatie');
+                const key = Object.keys(el).find(k => k.startsWith('__reactFiber$'));
+                for (let f = el[key]; f; f = f.return) {
+                    const api = f.memoizedProps?.value?.presentatie;
+                    if (!api) continue;
+                    const descriptor = Object.getOwnPropertyDescriptor(api, 'save');
+                    Object.defineProperty(api, 'save', {configurable: true, value() {
+                        throw new Error('PPTX retry control');
+                    }});
+                    window.herstelOpslagproef = () => {
+                        if (descriptor) Object.defineProperty(api, 'save', descriptor);
+                        else delete api.save;
+                        delete window.herstelOpslagproef;
+                    };
+                    return;
+                }
+                throw new Error('Presentatie-API niet gevonden');
+            """)
         driver.toetsen("\ue003", ctrl=True)
+        if toets_opslaan_na_fout:
+            voor_fout = hashlib.sha256(bestand.read_bytes()).digest()
+            driver.toetsen("s", ctrl=True)
+            wacht(lambda: driver.js("return document.body.innerText.includes('PPTX retry control')"),
+                  "De editor meldt de opgewekte opslagfout niet.")
+            assert driver.js("return !!document.querySelector('.office-tab.is-gewijzigd[aria-selected=true]')")
+            assert hashlib.sha256(bestand.read_bytes()).digest() == voor_fout
+            driver.js("window.herstelOpslagproef()")
         driver.toetsen("s", ctrl=True)
         verwacht[0][2] = "Een mooi "
         try:
@@ -248,6 +295,66 @@ def presentatie(driver, programma, bestand, beeld):
         wacht(titel_zichtbaar, "De gewijzigde titel is na heropenen niet zichtbaar.")
         assert hashlib.sha256(bestand.read_bytes()).hexdigest() == bewaarde_hash
     return bewaarde_hash
+
+
+def sorter_en_thema(driver, programma, bestand):
+    """Echte lint-, sorteer- en bewaarroute, met controle van de PPTX op schijf."""
+    def klik(selector, naam):
+        wacht(lambda: driver.js("""
+            const el = [...document.querySelectorAll(arguments[0])].find(e => !e.disabled && e.getClientRects().length &&
+                [e.getAttribute('aria-label'), e.title, e.textContent.trim()].includes(arguments[1]));
+            if (el) el.click();
+            return !!el;
+        """, selector, naam), f"Knop {naam} ontbreekt.")
+    def heeft_sectie():
+        try:
+            with ZipFile(bestand) as zip_:
+                return any(s.get("name") == "Technical review"
+                           for s in ET.fromstring(zip_.read("ppt/presentation.xml")).findall(".//{*}section"))
+        except (BadZipFile, ET.ParseError):
+            return False
+    def heeft_thema():
+        try:
+            pakket = Pakket(bestand)
+            deel = "ppt/slides/slide1.xml"
+            for soort in ("slideLayout", "slideMaster", "theme"):
+                doelen = pakket.rel_doelen(deel, soort)
+                if len(doelen) != 1:
+                    return False
+                deel = doelen[0]
+            accent = pakket.xml(deel).find(".//{*}clrScheme/{*}accent1/{*}srgbClr")
+            return accent is not None and accent.get("val", "").upper() == "007F8B"
+        except (BadZipFile, ET.ParseError):
+            return False
+    canvas = '[data-testid="pptx-slide-canvas"]'
+    with driver.open(programma, bestand, canvas):
+        assert not heeft_sectie() and not heeft_thema()
+        klik(".statusbalk-weergave button", "Slide Sorter")
+        wacht(lambda: driver.js("return document.querySelectorAll('.sorteerder [data-dia]').length === 3"), "Verwacht drie dia's.")
+        klik(".sorteerder button", "New section")
+        wacht(lambda: driver.js("return document.activeElement.matches('.sorteerder-naam input')"), "Het naamveld heeft geen focus.")
+        for teken in "Technical review":
+            driver.toetsen(teken)
+        klik(".sorteerder-naam button", "OK")
+        wacht(lambda: driver.js("return document.querySelector('.sorteerder-sectie-knop')?.textContent.includes('Technical review')"),
+              "Sectienaam ontbreekt.")
+        klik(".sorteerder button", "Normal view")
+        driver.toetsen("s", ctrl=True)
+        wacht(heeft_sectie, "De sectie staat niet in de opgeslagen PPTX.")
+        klik('button[role="tab"]', "Slide")
+        klik("button", "Themes")
+        klik('[role="dialog"] button', "Ocean")
+        klik('[role="dialog"] button', "Apply")
+        wacht(lambda: driver.js("return ![...document.querySelectorAll('[role=dialog]')].some(e=>e.getClientRects().length)"),
+              "Themadialoog bleef geopend.")
+        driver.toetsen("s", ctrl=True)
+        wacht(heeft_thema, "Het gekozen thema staat niet in de opgeslagen PPTX.")
+    with driver.open(programma, bestand, canvas):
+        klik(".statusbalk-weergave button", "Slide Sorter")
+        wacht(lambda: driver.js("return document.querySelector('.sorteerder-sectie-knop')?.textContent.includes('Technical review')"),
+              "Sectie ontbreekt na heropenen.")
+        assert heeft_thema()
+    return {"sectie": "Technical review", "thema": "Ocean", "heropend": True}
 
 
 def rekenblad(driver, programma, bestand):
@@ -274,9 +381,16 @@ def rekenblad(driver, programma, bestand):
         assert driver.js(selectie) == "H20"
         driver.toetsen("\ue011", ctrl=True)  # Ctrl+Home
         wacht(lambda: driver.js(selectie) == "A1", "Cel A1 is niet actief.")
+        # Geef de formulebalk focus nadat de selectie is verplaatst. De eerste
+        # letter op het raster start anders asynchroon een nieuwe celinvoer.
+        formule = "document.querySelector('[data-testid=xlsx-formula-input]')"
+        driver.js(f"const veld = {formule}; veld.focus(); veld.select()")
+        wacht(lambda: driver.js(f"return document.activeElement === {formule}"), "De formulebalk heeft geen focus.")
         for teken in "Rasterproef":
             driver.toetsen(teken)
+        wacht(lambda: driver.js(f"return {formule}.value") == "Rasterproef", "De invoer in A1 is onvolledig.")
         driver.toetsen("\ue007")
+        wacht(lambda: driver.js(selectie) == "A2", "De invoer in A1 is nog niet vastgelegd.")
         driver.toetsen("s", ctrl=True)
         def opgeslagen():
             try:
@@ -332,6 +446,13 @@ def main():
                     bestand = map_ / f"Dia {i}.pptx"
                     shutil.copyfile(bron, bestand)
                     rapport["pptx"].append(presentatie(driver, programma, bestand, args.uit / f"dia-{i}-heropen.png"))
+                bestand = map_ / "Opslagcontrole.pptx"
+                shutil.copyfile(bron, bestand)
+                rapport["pptxOpslagNaFout"] = presentatie(driver, programma, bestand,
+                    args.uit / "dia-herstel-heropen.png", toets_opslaan_na_fout=True)
+                bestand = map_ / "Presentation.pptx"
+                shutil.copyfile("docs/voorbeelden/Ontwerpvisie.pptx", bestand)
+                rapport["sorteerderEnThema"] = sorter_en_thema(driver, programma, bestand)
                 for soort in ("docx", "odt"):
                     bestand = map_ / ("Document.docx" if soort == "docx" else "Import.odt")
                     maak_document(Path("public/templates/nieuw.docx"), bestand)

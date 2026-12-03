@@ -7,6 +7,7 @@
  * opmaak). Staat die tekst nog op het klembord, dan plakken we met formules
  * die meeschuiven en met opmaak, net als in Excel.
  */
+import { leesPlakTekst } from "../tekst/bewerken/plakopties";
 import type { XlsxEditorApi } from "@betteroffice/xlsx-react";
 import type { CapturedFormat, XlsxEditStep } from "@betteroffice/xlsx";
 import i18next from "../i18n/config";
@@ -230,15 +231,16 @@ export async function leesKlembord(): Promise<KlembordInhoud | null> {
   try {
     if (klembord?.read) {
       const items = await klembord.read();
-      let tekst = "";
-      let html: string | undefined;
+      const tekstsoorten = new Map<string, string>();
       const beelden: File[] = [];
       for (const item of items) {
-        if (item.types.includes("text/html")) html = await (await item.getType("text/html")).text();
-        if (item.types.includes("text/plain")) tekst = await (await item.getType("text/plain")).text();
+        for (const soort of ["text/plain", "text/html", "text/rtf", "application/rtf"]) {
+          if (item.types.includes(soort)) tekstsoorten.set(soort, await (await item.getType(soort)).text());
+        }
         const soort = item.types.find((s) => PLAKBARE_BEELDEN.includes(s));
         if (soort) beelden.push(new File([await item.getType(soort)], beeldNaam({ type: soort }), { type: soort }));
       }
+      const { tekst, html } = leesPlakTekst((soort) => tekstsoorten.get(soort));
       if (tekst || html || beelden.length) return { tekst, html, ...(beelden.length ? { beelden } : {}) };
     }
   } catch {

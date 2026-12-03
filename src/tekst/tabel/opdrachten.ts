@@ -198,14 +198,18 @@ export function breedteBijCursor(e: Engine) {
   const head = e.sessie.selection()?.head;
   // Alleen het verhaal van de cursor telt: de sessie onthoudt een celselectie
   // ook nadat de cursor de tabel heeft verlaten.
-  const cel = /^(.*):t(\d+):r(\d+)c(\d+)$/.exec(head?.story ?? "");
+  const cel = head && actueleCel(e.sessie, head.story);
   if (cel) {
-    try {
-      const breedtes = huidigeBreedtes(tabelEmbed(e.sessie, { story: cel[1], tableIndex: +cel[2] }).payload);
-      // Standaard celmarge links en rechts (108 twips).
-      if (breedtes[+cel[4]]) return Math.max(MIN_KOLOM, breedtes[+cel[4]] - 216);
-    } catch {
-      // Valt terug op de pagina.
+    const { payload } = tabelEmbed(e.sessie, cel);
+    const eigenschappen = payload.rows[cel.row].cells.find((c) => c.story === head.story)?.tcPr;
+    const span = Math.max(1, Number(eigenschappen?.colspan ?? 1));
+    const breedtes = huidigeBreedtes(payload).slice(cel.column, cel.column + span);
+    if (breedtes.length === span) {
+      const marges = eigenschappen?.margins as Partial<Marges> | undefined;
+      const standaard = payload.tblPr?.cellMargins as Partial<Marges> | undefined;
+      const inhoud = breedtes.reduce((som, breedte) => som + breedte, 0)
+        - (marges?.left ?? standaard?.left ?? 108) - (marges?.right ?? standaard?.right ?? 108);
+      return Math.max(MIN_KOLOM, inhoud);
     }
   }
   const positie = head ? e.weergave.yrsLocToDisplayPosition(head) : null;
@@ -254,7 +258,7 @@ export function kanTabelPlakken(ref: DocxEditorRef | null) {
     if (e.ref.commands.getState("editingMode").value === "suggesting") return false;
     const sel = e.sessie.selection();
     // In een cel zou het een geneste tabel worden; die tekent de engine nog niet goed.
-    return !!sel && sel.anchor.story === sel.head.story && !/:t\d+:r\d+c\d+$/.test(sel.head.story);
+    return !!sel && sel.anchor.story === sel.head.story && !actueleCel(e.sessie, sel.head.story);
   } catch {
     return false;
   }

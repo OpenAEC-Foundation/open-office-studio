@@ -83,8 +83,8 @@ export async function vergelijk(origineel: Uint8Array, gewijzigd: Uint8Array, op
     unsupported: "report" as const,
   };
   const uit = await compareDocx(a, b, instellingen);
-  if (!uit.ok && uit.diagnostics.some(d => d.code === "formatting-change") &&
-    uit.diagnostics.every(d => d.code === "formatting-change" || d.code === "metadata-difference")) {
+  if (!uit.ok && uit.diagnostics.some(d => d.code === "formatting-change" || d.code === "table-change") &&
+    uit.diagnostics.every(d => d.code === "formatting-change" || d.code === "table-change" || d.code === "metadata-difference")) {
     const kandidaat = await vergelijkTekenopmaak(a,b,auteur,instellingen.date);
     if (kandidaat) {
       // Beide review-uitkomsten moeten de onafhankelijke native vergelijking
@@ -95,7 +95,7 @@ export async function vergelijk(origineel: Uint8Array, gewijzigd: Uint8Array, op
       const oud = await compareDocx(zonderLegeSlotSectie(geweigerd.bytes),zonderLegeSlotSectie(a),instellingen);
       if (nieuw.ok && !nieuw.changes.length && oud.ok && !oud.changes.length)
         return {ok:true,bytes:kandidaat.bytes,wijzigingen:kandidaat.wijzigingen,verschillen:kandidaat.wijzigingen.length,
-          meldingen:uit.diagnostics.filter(d=>d.code!=="formatting-change")};
+          meldingen:uit.diagnostics.filter(d=>d.code==="metadata-difference")};
     }
   }
   if (!uit.ok) return { ok: false, meldingen: uit.diagnostics };

@@ -9,6 +9,7 @@ import {
   deltaUitHtml,
   heeftHtmlOpmaak,
   htmlUitKlembord,
+  leesPlakTekst,
   koppelOpmaak,
   leesHtml,
   platteTekst,
@@ -124,6 +125,13 @@ describe("plakopties: RTF van het klembord", () => {
     expect(gelezen.opmaak[22]).toEqual({ color: "C00000", fontSize: 16 });
     expect(gelezen.tekst).toContain("punt");
     expect(heeftHtmlOpmaak(gelezen)).toBe(true);
+  });
+
+  it("levert de engine bij uitsluitend RTF ook de invoertekst", () => {
+    const { html, tekst } = leesPlakTekst(klembord({ "application/rtf": String.raw`{\rtf1\ansi {\b Hallo} wereld}` }));
+    expect(tekst).toBe("Hallo wereld");
+    expect(heeftHtmlOpmaak(leesHtml(html))).toBe(true);
+    expect(leesPlakTekst(klembord({ "text/plain": "andere tekst", "text/html": "<b>rijk</b>" })).tekst).toBe("andere tekst");
   });
 
   it("verkiest de HTML van het klembord boven RTF", () => {

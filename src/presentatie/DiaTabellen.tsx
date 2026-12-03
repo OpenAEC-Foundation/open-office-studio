@@ -1,3 +1,4 @@
+import { leesPlakTekst } from "../tekst/bewerken/plakopties";
 import {
   useContext,
   useEffect,
@@ -181,8 +182,7 @@ function TabelVenster({
     );
   }
   function onPaste(e: ClipboardEvent) {
-    const tekst = e.clipboardData.getData("text/plain"),
-      html = e.clipboardData.getData("text/html");
+    const { tekst, html } = leesPlakTekst((soort) => e.clipboardData.getData(soort));
     if (!html.includes("<table") && !/[\t\n]/.test(tekst)) return;
     e.preventDefault();
     e.stopPropagation();

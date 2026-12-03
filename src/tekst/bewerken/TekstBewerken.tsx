@@ -62,7 +62,7 @@ import { Herhaalmelding } from "./herhaalmelding";
 import {
   deltaUitHtml,
   heeftHtmlOpmaak,
-  htmlUitKlembord,
+  leesPlakTekst,
   koppelOpmaak,
   leesHtml,
   platteTekst,
@@ -473,8 +473,19 @@ export function TekstBewerken({
       const begin = huidigBereik(ref);
       if (!ref || !begin) return;
       // Zonder HTML op het klembord levert de RTF de opmaak.
-      const html = htmlUitKlembord((soort) => e.clipboardData?.getData(soort));
-      const tekst = platteTekst(e.clipboardData?.getData("text/plain") ?? "");
+      const inhoud = leesPlakTekst((soort) => e.clipboardData?.getData(soort));
+      const { html } = inhoud;
+      const tekst = platteTekst(inhoud.tekst);
+      // De engine leest text/plain. Geef ook een uitsluitend rijke kopie dezelfde invoer.
+      if (tekst && !e.clipboardData?.getData("text/plain")) {
+        const data = new DataTransfer();
+        data.setData("text/plain", tekst);
+        data.setData("text/html", html);
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        doel.dispatchEvent(new ClipboardEvent("paste", { clipboardData: data, bubbles: true, cancelable: true }));
+        return;
+      }
       const alsTekst = Date.now() - plakAlsTekst.current < 1500;
       // Een afbeelding uit een ander programma (#20) komt als beeld bij de cursor.
       const beelden = alsTekst ? null : plakbareBeelden(klembordBestanden(e.clipboardData), tekst, html);

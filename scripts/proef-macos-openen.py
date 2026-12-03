@@ -12,7 +12,7 @@ import sys
 import tempfile
 import time
 
-from writer_glyphs import leesbaar, maak_document
+from writer_glyphs import leesbaar, maak_document, writer_lint_zichtbaar
 
 
 def processen(programma):
@@ -60,6 +60,11 @@ def toets_document(app, programma, lezer, doel, rapportpad, rapport):
         subprocess.run(["open", "-a", app, doel], check=True, timeout=20)
         begin = time.monotonic()
         eerste = None
+        eerste_lint = None
+        metingen = []
+        stap = {"writer": fase, "formaat": doel.suffix[1:], "bronSha256": bronhash,
+                "vorigProcesAfgeslotenVia": afsluiting, "opnamen": metingen}
+        rapport["stappen"].append(stap)
         pad = rapportpad.with_name(f"writer-{doel.suffix[1:]}-{fase}.png")
         while time.monotonic() - begin < 60:
             pids = processen(programma)
@@ -68,18 +73,29 @@ def toets_document(app, programma, lezer, doel, rapportpad, rapport):
                 if venster.returncode == 0:
                     beeld = subprocess.run(["screencapture", "-x", "-l", venster.stdout.strip(), pad], capture_output=True, timeout=10)
                     if beeld.returncode == 0 and pad.is_file():
+                        seconden = round(time.monotonic() - begin, 2)
                         tekst = subprocess.check_output([lezer, "text", pad], text=True, timeout=20)
+                        lichaam = leesbaar(tekst, doel)
+                        lint = writer_lint_zichtbaar(tekst)
+                        titel = subprocess.check_output([lezer, "ax-title", str(pids[0])], text=True, timeout=10).strip()
+                        meting = {"seconden": seconden, "lint": lint, "documenttekst": lichaam, "axTitelNaOpname": titel,
+                                  "sha256": hashlib.sha256(pad.read_bytes()).hexdigest()}
+                        metingen.append(meting)
                         if eerste is None:
-                            eerste = leesbaar(tekst, doel)
+                            eerste = lichaam
                             shutil.copyfile(pad, pad.with_stem(pad.stem + "-eerste"))
-                        if leesbaar(tekst, doel):
-                            rapport["stappen"].append({"writer": fase, "formaat": doel.suffix[1:], "pid": pids[0], "vorigProcesAfgeslotenVia": afsluiting, "eersteOpnameLeesbaar": eerste,
-                                                     "secondenTotLeesbaar": round(time.monotonic() - begin, 2)})
+                        if lint and eerste_lint is None:
+                            eerste_lint = meting
+                            stap["eersteLint"] = meting
+                            shutil.copyfile(pad, pad.with_stem(pad.stem + "-lint"))
+                        if lichaam and lint:
+                            stap.update({"pid": pids[0], "eersteOpnameLeesbaar": eerste,
+                                         "secondenTotLeesbaar": seconden})
                             voor = pids
                             break
             time.sleep(.5)
         else:
-            raise RuntimeError(f"De drie regels documenttekst ontbreken bij {fase} in het native venster.")
+            raise RuntimeError(f"Lint of documenttekst ontbreekt bij {fase} in het native venster.")
         if hashlib.sha256(doel.read_bytes()).hexdigest() != bronhash:
             raise RuntimeError("De leesproef veranderde het document.")
 
@@ -107,7 +123,7 @@ def main():
     instellingen = json.loads(vorige_voorkeuren) if vorige_voorkeuren else {}
     instellingen.setdefault('tekst', {})['documentWeergave'] = 'donker'
     instellingen.setdefault('updates', {})['automatisch'] = False
-    instellingen.setdefault('taal', 'nl')
+    instellingen['taal'] = 'nl'  # Het lint heeft in elke CI-opname dezelfde opschriften.
     voorkeuren.parent.mkdir(parents=True, exist_ok=True)
     voorkeuren.write_text(json.dumps(instellingen), encoding='utf-8')
     rapport = {'stappen': []}

@@ -43,3 +43,11 @@ def maak_document(sjabloon: Path, doel: Path):
 def leesbaar(tekst: str, doel: Path):
     woorden = " ".join(tekst.casefold().split())
     return all(regel.casefold() in woorden for regel in REGELS[doel.suffix])
+
+
+def writer_lint_zichtbaar(tekst: str):
+    """Zoek twee onafhankelijke lintgroepen; een titelbalk of splash telt niet."""
+    woorden = set(re.findall(r"[^\W\d_]+", tekst.casefold()))
+    groepen = ({"insert", "invoegen"}, {"clipboard", "klembord"},
+               {"paragraph", "alinea"}, {"font", "lettertype"})
+    return sum(bool(woorden & groep) for groep in groepen) >= 2

@@ -4,6 +4,7 @@
  * klembord (Ctrl+C/X/V, Ctrl+Shift+V, Ctrl+Alt+V) en Ctrl+1. Ook de vensters
  * die het lint via `openVenster` opent, staan hier.
  */
+import { leesPlakTekst } from "../tekst/bewerken/plakopties";
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
@@ -396,8 +397,7 @@ export function RekenbladExtra() {
                 plakDoel.current = null;
                 e.preventDefault();
                 const inhoud: KlembordInhoud = {
-                  tekst: e.clipboardData.getData("text/plain"),
-                  html: e.clipboardData.getData("text/html") || undefined,
+                  ...leesPlakTekst((soort) => e.clipboardData.getData(soort)),
                   beelden: klembordBestanden(e.clipboardData),
                 };
                 api.focus();
