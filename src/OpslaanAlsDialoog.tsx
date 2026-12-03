@@ -304,9 +304,7 @@ export function OpslaanAlsDialoog(props: OpslaanAlsProps) {
                       ? t("saveAs.sourceEnvironment")
                       : status.bron === "instelling"
                         ? t("saveAs.sourceSetting")
-                        : status.bron === "meegeleverd"
-                          ? t("saveAs.sourceBundled")
-                          : t("saveAs.sourceAutomatic"),
+                        : t("saveAs.sourceAutomatic"),
                   profile:
                     status.profiel === "veilig"
                       ? t("saveAs.profileSafe")

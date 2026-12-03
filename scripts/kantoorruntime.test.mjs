@@ -38,49 +38,17 @@ describe("meegeleverde conversieruntime (#30)", () => {
     );
   });
 
-  it("bewaart de macOS-helper als ondertekende app buiten de generieke resourcekopie", () => {
-    const conf = JSON.parse(
-      readFileSync("src-tauri/tauri.macos.conf.json", "utf8"),
-    );
-    expect(conf.bundle.macOS.files["Helpers/LibreOffice.app"]).toBe(
-      "resources/kantoorruntime/LibreOffice.app",
-    );
-    expect(conf.bundle.resources["resources/kantoorruntime/"]).toBeNull();
-    expect(conf.bundle.resources["resources/kantoorruntime/meta/"]).toBe(
-      "kantoorruntime/meta/",
-    );
-  });
-
-  it.each(["linux", "win32", "darwin"])(
-    "sluit de runtime uit voor Notition op %s en behoudt kantoorbijlagen in Email",
-    async (platform) => {
-      const notes = await studioConfig("notition", platform);
-      expect(notes.bundle.resources["resources/kantoorruntime/"]).toBeNull();
-      expect(notes.bundle.macOS.files["Helpers/LibreOffice.app"]).toBeNull();
-      expect(notes.bundle.macOS.minimumSystemVersion).toBeNull();
-      for (const name of ["writer", "spreadsheet", "presentation", "email"]) {
-        const office = await studioConfig(name, platform);
-        expect(office.bundle.resources).toBeUndefined();
-        expect(office.bundle.macOS).toBeUndefined();
-      }
-    },
-  );
-
-  it("houdt de Linux vendor-ELF-boom buiten linuxdeploy en gescheiden per app", async () => {
-    const conf = JSON.parse(readFileSync("src-tauri/tauri.linux.conf.json", "utf8"));
-    expect(conf.bundle.resources["resources/kantoorruntime/"]).toBeNull();
-    for (const kind of ["deb", "rpm", "appimage"])
-      expect(conf.bundle.linux[kind].files["/usr/libexec/Open Office Studio/kantoorruntime"]).toBe("resources/kantoorruntime");
-    for (const name of ["writer", "spreadsheet", "presentation", "email", "notition"]) {
-      const config = await studioConfig(name, "linux");
-      for (const kind of ["deb", "rpm", "appimage"]) {
-        if (name === "notition") expect(config.bundle.linux[kind].files).toBeNull();
-        else {
-          const files = config.bundle.linux[kind].files;
-          expect(files["/usr/libexec/Open Office Studio/kantoorruntime"]).toBeNull();
-          expect(files[`/usr/libexec/${config.productName}/kantoorruntime`]).toBe("resources/kantoorruntime");
-        }
-      }
-    }
+  it("houdt de converter buiten alle standaardinstallers en bouwhooks", async () => {
+    const lees = (pad) => JSON.parse(readFileSync(pad, "utf8"));
+    const configs = [
+      ...["", ".linux", ".windows", ".macos"].map(platform =>
+        lees(`src-tauri/tauri${platform}.conf.json`)),
+      lees("apps/database-studio/src-tauri/tauri.conf.json"),
+    ];
+    for (const platform of ["linux", "win32", "darwin"])
+      for (const naam of ["writer", "spreadsheet", "presentation", "email", "notition"])
+        configs.push(await studioConfig(naam, platform));
+    for (const config of configs)
+      expect(JSON.stringify(config)).not.toMatch(/kantoorruntime|libreoffice|soffice/i);
   });
 });

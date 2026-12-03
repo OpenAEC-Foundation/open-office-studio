@@ -26,12 +26,7 @@ for (const studio of studios) {
     for (const kind of ['deb', 'rpm']) {
       assert.ok(effective.bundle.linux[kind].depends.includes('zenity'), `${studio.sleutel}/${kind}`);
     }
-    if (studio.sleutel !== 'database') {
-      const knownFiles = effective.bundle.linux.deb.files ?? {};
-      if (!['notition'].includes(studio.sleutel)) {
-        assert.ok(Object.hasOwn(knownFiles, `/usr/libexec/${studio.naam}/kantoorruntime`));
-      }
-    }
+    assert.doesNotMatch(JSON.stringify(effective.bundle), /kantoorruntime|libreoffice|soffice/i);
   });
 }
 
@@ -62,6 +57,9 @@ test('all seven native confirmation sites use the requirement guard', async () =
 
 test('pinned portal backend remains the dependency choice in both Rust products', async () => {
   for (const path of ['src-tauri/Cargo.toml', 'apps/database-studio/src-tauri/Cargo.toml']) {
-    assert.match(await readFile(path, 'utf8'), /^rfd = "0\.15"$/m);
+    const dependency = (await readFile(path, 'utf8')).match(/^rfd = (.+)$/m)?.[1];
+    assert.match(dependency, /version = "0\.15"/);
+    assert.match(dependency, /default-features = false/);
+    assert.match(dependency, /features = \["xdg-portal", "tokio"\]/);
   }
 });

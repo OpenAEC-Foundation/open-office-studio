@@ -10,7 +10,7 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 tauri = { version = "2", features = [] }
-rfd = "0.15"
+rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "tokio"] }
 # Een tweede start (dubbelklik op een gekoppeld bestand) gaat naar de draaiende app.
 tauri-plugin-single-instance = "2"
 # Automatische updates (#26, src/updates.rs): ondertekende pakketten uit GitHub Releases.

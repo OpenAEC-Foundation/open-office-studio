@@ -49,18 +49,6 @@ export async function studioConfig(sleutel, platform = process.platform) {
             "linux/ifcx-office-mime.xml",
         }
       : null;
-  const linuxBestanden = (pakket) => {
-    if (platform !== "linux") return mimeBestanden(pakket);
-    if (sleutel === "notition") return null;
-    const mime = pakket === "appimage" ? {} : (mimeBestanden(pakket) ?? {
-      "/usr/share/mime/packages/open-office-studio.xml": null,
-    });
-    return {
-      ...mime,
-      [`/usr/libexec/${hoofdconfig.productName}/kantoorruntime`]: null,
-      [`/usr/libexec/${studio.naam}/kantoorruntime`]: "resources/kantoorruntime",
-    };
-  };
   return {
     productName: studio.naam,
     mainBinaryName: studio.programma,
@@ -83,14 +71,6 @@ export async function studioConfig(sleutel, platform = process.platform) {
       ],
     },
     bundle: {
-      // Notition opent geen kantoorbijlagen en heeft de runtime niet nodig.
-      ...(sleutel === "notition" ? {
-        resources: {
-          "resources/kantoorruntime/": null,
-          "resources/kantoorruntime/meta/": null,
-        },
-        macOS: { minimumSystemVersion: null, files: { "Helpers/LibreOffice.app": null } },
-      } : {}),
       icon: ["32x32.png", "128x128.png", "128x128@2x.png", "512x512.png", "icon.icns", "icon.ico"]
         .map(naam => `icons/${studio.sleutel}/${naam}`),
       fileAssociations: koppelingen,
@@ -103,13 +83,12 @@ export async function studioConfig(sleutel, platform = process.platform) {
       linux: {
         deb: {
           desktopTemplate: "linux/studio.desktop.hbs",
-          files: linuxBestanden("deb"),
+          files: mimeBestanden("deb"),
         },
         rpm: {
           desktopTemplate: "linux/studio.desktop.hbs",
-          files: linuxBestanden("rpm"),
+          files: mimeBestanden("rpm"),
         },
-        ...(platform === "linux" ? { appimage: { files: linuxBestanden("appimage") } } : {}),
       },
       createUpdaterArtifacts: false,
     },

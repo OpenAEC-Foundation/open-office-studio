@@ -230,28 +230,9 @@
         "mimeType": "application/x-openaec-office-ifcx"
       }
     ],
-    "resources": {
-      "resources/kantoorruntime/": null,
-      "resources/kantoorruntime/meta/": "kantoorruntime/meta/"
-    },
     "linux": {
-      "deb": {
-        "depends": ["zenity"],
-        "files": {
-          "/usr/libexec/Open Office Studio/kantoorruntime": "resources/kantoorruntime"
-        }
-      },
-      "rpm": {
-        "depends": ["zenity"],
-        "files": {
-          "/usr/libexec/Open Office Studio/kantoorruntime": "resources/kantoorruntime"
-        }
-      },
-      "appimage": {
-        "files": {
-          "/usr/libexec/Open Office Studio/kantoorruntime": "resources/kantoorruntime"
-        }
-      }
+      "deb": { "depends": ["zenity"] },
+      "rpm": { "depends": ["zenity"] }
     }
   }
 }
