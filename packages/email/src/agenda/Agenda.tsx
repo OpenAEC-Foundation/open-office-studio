@@ -94,6 +94,7 @@ import {
   schrijf,
   stuurViaSchil,
   syncBewerkingen,
+  lokaleHerkomst,
   terugNaVerplaatsing,
   voerOpVolgordeUit,
   zonderVreemdeBron,
@@ -514,18 +515,26 @@ export default function Agenda(props: AgendaProps) {
       return false;
     }
     const uitkomst = await schrijfNaarServer(b, verplaatsing);
+    if (uitkomst === "fout") geweigerd.current.add(`${b.kalender}\n${b.uid}`);
     if (uitkomst === "netwerk") zetRij(b.kalender, inWachtrij(rijVan(b.kalender), b));
     return uitkomst === "gelukt";
   }
+  const geweigerd = useRef(new Set<string>());
   naarServer.current = (oud, nieuw) => {
     const bewerkingen = syncBewerkingen(oud, nieuw, kalendersRef.current);
     if (!bewerkingen.length) return;
+    // Uit een lokale agenda naar een serveragenda gesleept: weigert de server, dan gaat de afspraak terug (#96).
+    const lokaal = lokaleHerkomst(oud, nieuw, bewerkingen);
     wachtend.current += bewerkingen.length;
     void inRij(async () => {
       try {
         // Eerst schrijven, dan weghalen; een mislukte verplaatsing zet de afspraak terug in de oude agenda (#96).
         const terug = await voerOpVolgordeUit(bewerkingen, voerUit);
         for (const w of terug) zetStil((l) => terugNaVerplaatsing(l, w));
+        for (const h of lokaal) {
+          if (!geweigerd.current.delete(`${h.naar}\n${h.uid}`)) continue;
+          zetStil((l) => [...l.filter((a) => !(a.kalender === h.naar && a.id.split("#")[0] === h.uid)), ...h.afspraken]);
+        }
       } finally {
         wachtend.current -= bewerkingen.length;
       }

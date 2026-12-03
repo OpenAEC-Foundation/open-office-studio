@@ -139,10 +139,19 @@ export function voegSamen(huidig: Afspraak[], erbij: Afspraak[], afgezegd: strin
     uit.bijgewerkt++;
   }
   if (afgezegd.length) {
-    const weg = new Set(afgezegd);
+    // Een afzegging van één keer (uid#keer) haalt alleen die keer weg: de reeks slaat haar over en een losgemaakte keer verdwijnt (#98).
+    const keren = afgezegd.filter((id) => id.includes("#"));
+    const weg = new Set(afgezegd.filter((id) => !id.includes("#")));
     const voor = uit.lijst.length;
-    uit.lijst = uit.lijst.filter((a) => !weg.has(a.id.split("#")[0]));
+    uit.lijst = uit.lijst.filter((a) => !weg.has(a.id.split("#")[0]) && !keren.includes(a.id));
     uit.verwijderd = voor - uit.lijst.length;
+    for (const id of keren) {
+      const [uid, keer] = [id.slice(0, id.indexOf("#")), id.slice(id.indexOf("#") + 1)];
+      const i = uit.lijst.findIndex((a) => a.id === uid && !!a.herhaling);
+      if (i < 0 || uit.lijst[i].uitzonderingen?.includes(keer)) continue;
+      uit.lijst[i] = { ...uit.lijst[i], uitzonderingen: [...(uit.lijst[i].uitzonderingen ?? []), keer] };
+      uit.verwijderd++;
+    }
   }
   return uit;
 }

@@ -437,3 +437,20 @@ describe("abonnement in de desktopapp (#102)", () => {
     expect(mis.ok).toBe(false);
   });
 });
+
+describe("uit een lokale agenda naar een serveragenda (#96)", () => {
+  it("onthoudt hoe de afspraak er stond, zodat ze terug kan als de server weigert", async () => {
+    const { lokaleHerkomst, syncBewerkingen } = await import("./caldav");
+    const kalenders = [
+      { id: "lokaal", naam: "Lokaal", kleur: "#111111", zichtbaar: true },
+      { id: "srv", naam: "Server", kleur: "#222222", zichtbaar: true, caldav: { href: "https://dav.test/cal/", account: "a" } },
+    ] as never[];
+    const a = { id: "x@test", titel: "Overleg", heleDag: false, begin: "2026-12-03T10:00", eind: "2026-12-03T11:00", gewijzigd: "x", kalender: "lokaal" };
+    const oud = [a];
+    const nieuw = [{ ...a, kalender: "srv" }];
+    const bewerkingen = syncBewerkingen(oud as never, nieuw as never, kalenders);
+    expect(lokaleHerkomst(oud as never, nieuw as never, bewerkingen)).toEqual([{ uid: "x@test", naar: "srv", afspraken: oud }]);
+    // Een kopie (het origineel blijft lokaal staan) is geen verplaatsing.
+    expect(lokaleHerkomst(oud as never, [...oud, { ...a, kalender: "srv" }] as never, syncBewerkingen(oud as never, [...oud, { ...a, kalender: "srv" }] as never, kalenders))).toEqual([]);
+  });
+});

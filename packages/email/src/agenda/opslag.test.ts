@@ -46,3 +46,17 @@ describe("versie bij een ingrijpende wijziging (#104)", () => {
     expect(schrijfIcs([nieuw], { methode: "REQUEST" })).toContain("SEQUENCE:2");
   });
 });
+
+describe("afzegging van één keer zonder de reeks erbij (#98)", () => {
+  it("laat de reeks die keer overslaan en haalt de losgemaakte keer weg", async () => {
+    const { voegSamen } = await import("./opslag");
+    const reeks: Afspraak = { id: "r@test", titel: "Wekelijks", heleDag: false, begin: "2026-12-03T10:00", eind: "2026-12-03T11:00", gewijzigd: "x", herhaling: { freq: "week", interval: 1 } };
+    const los: Afspraak = { ...reeks, id: "r@test#2026-12-10T10:00", herhaling: undefined, begin: "2026-12-10T12:00", eind: "2026-12-10T13:00" };
+    const uit = voegSamen([reeks, los], [], ["r@test#2026-12-10T10:00"]);
+    expect(uit.lijst).toHaveLength(1);
+    expect(uit.lijst[0].uitzonderingen).toEqual(["2026-12-10T10:00"]);
+    expect(uit.verwijderd).toBe(2);
+    // Nog een keer dezelfde afzegging verandert niets.
+    expect(voegSamen(uit.lijst, [], ["r@test#2026-12-10T10:00"]).verwijderd).toBe(0);
+  });
+});

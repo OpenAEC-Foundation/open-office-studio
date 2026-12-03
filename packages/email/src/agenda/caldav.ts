@@ -390,6 +390,21 @@ export async function voerOpVolgordeUit(bewerkingen: Bewerking[], voer: (b: Bewe
   return terug;
 }
 
+/**
+ * Items die uit een agenda zonder server naar een serveragenda zijn verplaatst,
+ * met hoe ze er stonden: weigert de server ze, dan kunnen ze zo terug (#96).
+ */
+export function lokaleHerkomst(oud: Afspraak[], nieuw: Afspraak[], bewerkingen: Bewerking[]): { uid: string; naar: string; afspraken: Afspraak[] }[] {
+  const uit: { uid: string; naar: string; afspraken: Afspraak[] }[] = [];
+  for (const b of bewerkingen) {
+    if (b.soort !== "zet" || !b.nieuw || bewerkingen.some((w) => w.soort === "wis" && w.naar === b.kalender && w.uid === b.uid)) continue;
+    const was = oud.filter((a) => uidVan(a) === b.uid && a.kalender !== b.kalender);
+    if (!was.length || nieuw.some((a) => uidVan(a) === b.uid && a.kalender !== b.kalender)) continue;
+    uit.push({ uid: b.uid, naar: b.kalender, afspraken: was });
+  }
+  return uit;
+}
+
 /** Een mislukte verplaatsing terugdraaien: het item weg uit de nieuwe agenda en zoals het was terug in de oude. */
 export function terugNaVerplaatsing(lijst: Afspraak[], wis: Bewerking): Afspraak[] {
   if (!wis.naar) return lijst;
