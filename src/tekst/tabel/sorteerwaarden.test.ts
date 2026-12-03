@@ -32,3 +32,7 @@ describe("geldige sorteerwaarden in Writer-tabellen (#48)", () => {
     expect(raadSoort(["31-02-2026", "01-03-2026"])).toBe("tekst");
   });
 });
+
+it.each(["2026-03-04 extra", "01/02-2026", "1/2/026", "1 januari 2026 later", "1 junk 2026"])(
+  "houdt de volledige tabelwaarde %s als tekst", (waarde) => expect(leesDatum(waarde)).toBeNull(),
+);

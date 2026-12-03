@@ -158,17 +158,18 @@ function kalenderdatum(jaar: number, maand: number, dag: number): number | null 
 /** Datum als dd-mm-jjjj, d/m/jj of jjjj-mm-dd; als tijdstip (ms) of null. */
 export function leesDatum(tekst: string): number | null {
   const t = tekst.trim();
-  let m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(t);
+  let m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(t);
   if (m) return kalenderdatum(+m[1], +m[2], +m[3]);
-  m = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})/.exec(t);
+  m = /^(\d{1,2})([-/.])(\d{1,2})\2(\d{2}|\d{4})$/.exec(t);
   if (m) {
-    const jaar = m[3].length === 2 ? 2000 + +m[3] : +m[3];
-    return kalenderdatum(jaar, +m[2], +m[1]);
+    const jaar = m[4].length === 2 ? 2000 + +m[4] : +m[4];
+    return kalenderdatum(jaar, +m[3], +m[1]);
   }
-  const maanden = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
-  m = /^(\d{1,2})\s+([a-z]{3})[a-z]*\.?\s+(\d{4})/i.exec(t);
+  const maanden = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
+  m = /^(\d{1,2})\s+([a-z]{3,})\.?\s+(\d{4})$/i.exec(t);
   if (m) {
-    const maand = maanden.indexOf(m[2].toLowerCase().replace("maa", "mrt"));
+    const naam = m[2].toLowerCase();
+    const maand = maanden.findIndex((voluit) => naam === voluit || naam === voluit.slice(0, 3) || (naam === "mrt" && voluit === "maart"));
     if (maand >= 0) return kalenderdatum(+m[3], maand + 1, +m[1]);
   }
   return null;

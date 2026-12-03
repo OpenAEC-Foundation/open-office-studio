@@ -202,3 +202,12 @@ describe("grenzen van grafiekverwijzingen", () => {
     });
   });
 });
+
+it.each(["'[Source.xlsx]Data'!A1:B3", "Data:Summary!A1:B3", "[Book]Data!A1"])(
+  "behandelt %s als een niet-lokaal grafiekbereik", (ref) => {
+    expect(ontleedVerwijzing(ref)).toBeNull();
+    const model = kolommen();
+    model.reeksen[0].waardenRef = ref;
+    expect(bronUitModel(model)).toBeNull();
+  },
+);

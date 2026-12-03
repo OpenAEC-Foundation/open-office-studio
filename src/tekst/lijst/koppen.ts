@@ -16,9 +16,21 @@ const STIJLEN_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relat
 /** De kopstijlen van het document: niveau (0–8) naar styleId. */
 export function kopStijlen(stijlenXml: string): Map<number, string> {
   const uit = new Map<number, string>();
-  for (const s of leesStijlen(stijlenXml)) {
+  const stijlen = leesStijlen(stijlenXml).filter((s) => s.soort === "paragraph");
+  for (const s of stijlen) {
     const m = /^heading ([1-9])$/i.exec(s.naam.trim());
-    if (m && s.soort === "paragraph" && !uit.has(Number(m[1]) - 1)) uit.set(Number(m[1]) - 1, s.styleId);
+    if (m && !uit.has(Number(m[1]) - 1)) uit.set(Number(m[1]) - 1, s.styleId);
+  }
+  // Gelokaliseerde stijlnamen kunnen een ingebouwde ID of een expliciet
+  // overzichtsniveau hebben. Voorkom dat een afgeleide stijl Heading1 verdringt.
+  for (const s of stijlen) {
+    const id = /^Heading([1-9])$/i.exec(s.styleId);
+    if (id && !uit.has(Number(id[1]) - 1) && ![...uit.values()].includes(s.styleId)) uit.set(Number(id[1]) - 1, s.styleId);
+  }
+  for (const s of stijlen) {
+    const niveau = s.eigenschappen.overzichtsniveau;
+    if (niveau != null && niveau >= 0 && niveau < 9 && !uit.has(niveau) && ![...uit.values()].includes(s.styleId))
+      uit.set(niveau, s.styleId);
   }
   return uit;
 }

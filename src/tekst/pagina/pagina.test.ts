@@ -330,8 +330,8 @@ describe("inhoudsopgave", () => {
       layout: { pages: [{ pageIndex: 0, displayedLabel: "i" }, { pageIndex: 1, displayedLabel: "ii" }], fragments: [{ blockId: "b1", pageIndex: 0 }, { blockId: "b4", pageIndex: 1 }] },
     });
     expect(k).toEqual([
-      { tekst: "Inleiding", niveau: 1, pagina: "i" },
-      { tekst: "Sub deel", niveau: 2, pagina: "ii" },
+      { tekst: "Inleiding", niveau: 1, stijlId: "Heading1", pagina: "i" },
+      { tekst: "Sub deel", niveau: 2, stijlId: "Heading2", pagina: "ii" },
     ]);
   });
 
@@ -361,7 +361,7 @@ describe("inhoudsopgave", () => {
       },
       layout: { pages: [{ pageIndex: 0, displayedLabel: "1" }], fragments: [{ blockId: "b1", pageIndex: 0 }] },
     });
-    expect(k).toEqual([{ tekst: "Nieuwe kop", niveau: 1, pagina: "1" }]);
+    expect(k).toEqual([{ tekst: "Nieuwe kop", niveau: 1, stijlId: "Heading1", pagina: "1" }]);
   });
 });
 

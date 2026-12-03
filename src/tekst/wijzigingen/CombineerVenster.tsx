@@ -29,6 +29,7 @@ export function CombineerVenster({ sluit }: { sluit: () => void }) {
   const [bezig, setBezig] = useState(false);
   const [uitkomst, setUitkomst] = useState<Combinatie | null>(null);
   const [fouttekst, setFouttekst] = useState("");
+  const [leest, setLeest] = useState(false);
   const invoerOrigineel = useRef<HTMLInputElement>(null);
   const invoerExemplaren = useRef<HTMLInputElement>(null);
 
@@ -38,7 +39,7 @@ export function CombineerVenster({ sluit }: { sluit: () => void }) {
     setFouttekst("");
     doe();
   };
-  const geldig = (dit || !!origineel) && exemplaren.length >= 2;
+  const geldig = !leest && (dit || !!origineel) && exemplaren.length >= 2;
 
   function open(bytes: Uint8Array) {
     paneelBijVolgendTabblad();
@@ -89,7 +90,7 @@ export function CombineerVenster({ sluit }: { sluit: () => void }) {
       }
     >
       <p className="werkruimte-uitleg">{t("changes.combine.intro")}</p>
-      <fieldset>
+      <fieldset disabled={bezig || leest}>
         <legend>{t("changes.compare.original")}</legend>
         <div className="werkruimte-keuzes" role="radiogroup" aria-label={t("changes.compare.original")}>
           <label>
@@ -104,7 +105,7 @@ export function CombineerVenster({ sluit }: { sluit: () => void }) {
         </div>
         {origineel && <p className="werkruimte-uitleg">{origineel.naam}</p>}
       </fieldset>
-      <fieldset>
+      <fieldset disabled={bezig || leest}>
         <legend>{t("changes.combine.copies")}</legend>
         {exemplaren.map((e, i) => (
           <div className="tw-raster2" key={i}>
@@ -182,12 +183,15 @@ export function CombineerVenster({ sluit }: { sluit: () => void }) {
           const file = e.target.files?.[0];
           e.target.value = "";
           if (!file) return;
-          void file.arrayBuffer().then((buffer) =>
-            wijzig(() => {
-              setOrigineel({ naam: file.name, bytes: new Uint8Array(buffer) });
-              setDit(false);
-            }),
-          );
+          wijzig(() => {
+            setOrigineel(null);
+            setDit(false);
+            setLeest(true);
+          });
+          void file.arrayBuffer()
+            .then((buffer) => setOrigineel({ naam: file.name, bytes: new Uint8Array(buffer) }))
+            .catch((e) => setFouttekst(fout(e)))
+            .finally(() => setLeest(false));
         }}
       />
       <input
@@ -199,9 +203,12 @@ export function CombineerVenster({ sluit }: { sluit: () => void }) {
         onChange={(e) => {
           const files = [...(e.target.files ?? [])];
           e.target.value = "";
+          if (!files.length) return;
+          wijzig(() => setLeest(true));
           void Promise.all(
             files.map(async (f) => ({ naam: f.name, auteur: auteurUitBestand(f.name), bytes: new Uint8Array(await f.arrayBuffer()) })),
-          ).then((nieuw) => wijzig(() => setExemplaren((oud) => [...oud, ...nieuw])));
+          ).then((nieuw) => wijzig(() => setExemplaren((oud) => [...oud, ...nieuw])))
+            .catch((e) => setFouttekst(fout(e))).finally(() => setLeest(false));
         }}
       />
     </Dialoog>

@@ -1,0 +1,288 @@
+"""Linux WebKitGTK-proef voor de eerste Writer-tekening en native titelopslag.
+Start onder dbus-run-session met een X11-display en WebKitWebDriver op PATH.
+De proef werkt op tijdelijke kopieën en een eigen app-profiel.
+"""
+import argparse
+import base64
+from contextlib import contextmanager
+import hashlib
+import json
+import os
+import re
+from pathlib import Path
+import shutil
+import socket
+import subprocess
+import tempfile
+import time
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+from xml.etree import ElementTree as ET
+from zipfile import ZipFile
+
+from writer_glyphs import leesbaar, maak_document
+
+
+def wacht(lezen, omschrijving, seconden=45):
+    einde = time.monotonic() + seconden
+    while time.monotonic() < einde:
+        uitkomst = lezen()
+        if uitkomst:
+            return uitkomst
+        time.sleep(.25)
+    raise RuntimeError(omschrijving)
+
+
+class WebKit:
+    def __init__(self, poort, ingang):
+        self.ingang = ingang
+        self.adres = f"http://127.0.0.1:{poort}"
+        self.sessie = ""
+
+    def vraag(self, methode, pad, data=None):
+        req = Request(self.adres + pad, method=methode, headers={"Content-Type": "application/json"},
+                      data=None if data is None else json.dumps(data).encode())
+        with urlopen(req, timeout=60) as antwoord:
+            return json.load(antwoord)["value"]
+
+    def gereed(self):
+        try:
+            return self.vraag("GET", "/status")["ready"]
+        except URLError:
+            return False
+
+    def js(self, script, *args):
+        return self.vraag("POST", self.sessie + "/execute/sync", {"script": script, "args": args})
+
+    def toetsen(self, toets, ctrl=False):
+        reeks = ([("keyDown", "\ue009")] if ctrl else []) + [("keyDown", toets), ("keyUp", toets)]
+        if ctrl:
+            reeks.append(("keyUp", "\ue009"))
+        self.actie("key", [{"type": soort, "value": waarde} for soort, waarde in reeks])
+
+    def actie(self, soort, reeks):
+        bron = {"type": soort, "id": soort, "actions": reeks}
+        if soort == "pointer":
+            bron["parameters"] = {"pointerType": "mouse"}
+        self.vraag("POST", self.sessie + "/actions", {"actions": [bron]})
+        self.vraag("DELETE", self.sessie + "/actions")
+
+    @contextmanager
+    def open(self, programma, bestand, selector):
+        caps = {"webkitgtk:browserOptions": {"binary": str(programma), "args": [str(bestand)]}}
+        sessie = self.vraag("POST", "/session", {"capabilities": {"alwaysMatch": caps}})
+        self.sessie = "/session/" + sessie["sessionId"]
+        try:
+            try:
+                wacht(lambda: self.js("return [...document.querySelectorAll(arguments[0])].some(e=>e.getClientRects().length)", selector),
+                      "Editor is niet zichtbaar.", 90)
+            except RuntimeError as fout:
+                zichtbaar = self.js("return {tekst:document.body.innerText.slice(-700), "
+                                    "invoer:!!document.querySelector('[data-testid=yrs-input]'), "
+                                    "donker:!!document.querySelector('.office-tekst-donker')}")
+                raise RuntimeError(f"{bestand.name}: {zichtbaar}") from fout
+            if self.ingang and not self.js("return [...document.scripts].some(s => s.src.endsWith(arguments[0]))", self.ingang):
+                raise RuntimeError("Het pakket bevat een andere frontend dan de lokale productiebuild.")
+            # Een geïmporteerde ODT opent als bewerkbare DOCX-kopie.
+            tabnaam = bestand.with_suffix(".docx").name if bestand.suffix == ".odt" else bestand.name
+            wacht(lambda: self.js("return document.querySelector('.office-tab[aria-selected=true]')?.textContent.includes(arguments[0])",
+                                  tabnaam), "Een ander document is actief.")
+            # De eigen WebDriver start het pakket met exact dit proefbestand.
+            pids = []
+            for proces in Path("/proc").glob("[0-9]*"):
+                try:
+                    if (proces / "exe").readlink() == programma and os.fsencode(bestand) in (proces / "cmdline").read_bytes().split(b"\0"):
+                        pids.append(proces)
+                except (FileNotFoundError, PermissionError, ProcessLookupError):
+                    continue
+            if len(pids) != 1:
+                raise RuntimeError("Geen unieke instantie voor het geopende proefbestand.")
+            yield
+            self.js("const knop = document.querySelector('.office-vensterknop-sluiten');"
+                    "if (!knop) throw Error('Geen sluitknop'); setTimeout(() => knop.click(), 0)")
+            if bestand.suffix == ".odt":
+                # De import is een onbewaarde werkkopie, expliciet verwerpen via de app.
+                def sluit_import():
+                    if not (pids[0] / "exe").exists():
+                        return True
+                    return self.js("const p = document.querySelector('#verlaat-uitleg');"
+                                   "if (!p || !p.textContent.includes(arguments[0])) return false;"
+                                   "const knop = [...p.parentElement.querySelectorAll('button')].find("
+                                   "b => ['Don’t save','Discard changes'].includes(b.textContent.trim()));"
+                                   "if (!knop) return false; setTimeout(() => knop.click(), 0); return true", tabnaam)
+                wacht(sluit_import, "De geopende ODT-werkkopie kon niet worden gesloten.", 15)
+            wacht(lambda: not (pids[0] / "exe").exists(), "De proefapp sloot niet normaal af.", 15)
+        finally:
+            try:
+                self.vraag("DELETE", self.sessie)
+            except HTTPError as fout:
+                if fout.code != 404:
+                    raise
+            self.sessie = ""
+
+    def screenshot(self, pad):
+        pad.write_bytes(base64.b64decode(self.vraag("GET", self.sessie + "/screenshot")))
+
+
+def lees_dia(bestand):
+    with ZipFile(bestand) as zip_:
+        xml = ET.fromstring(zip_.read("ppt/slides/slide1.xml"))
+    uit = []
+    for shape in xml.findall(".//{*}sp"):
+        naam = shape.find("./{*}nvSpPr/{*}cNvPr")
+        uit.append([naam.get("id"), naam.get("name"), "".join(t.text or "" for t in shape.findall(".//{*}t"))])
+    return uit
+
+
+def lees_scherm(driver, pad, pagina=False):
+    driver.screenshot(pad)
+    if pagina:
+        # WebDriver meet in CSS-pixels; het opgeslagen originele scherm blijft het bewijs.
+        rect = driver.js("const r = document.querySelector('.canvas-page').getBoundingClientRect();"
+                         "return [r.left, r.top, r.right, r.bottom, innerWidth, innerHeight]")
+        return lees_pagina(pad, rect)
+    return subprocess.check_output(["tesseract", str(pad), "stdout", "-l", "eng"], text=True, timeout=30,
+                                   env={**os.environ, "OMP_THREAD_LIMIT": "1"})
+
+
+def lees_pagina(pad, rect):
+    from PIL import Image, ImageOps
+    from io import BytesIO
+
+    x, y, rechts, onder, breedte, hoogte = rect
+    with Image.open(pad) as scherm:
+        schaal_x, schaal_y = scherm.width / breedte, scherm.height / hoogte
+        grenzen = (round(max(0, x) * schaal_x), round(max(0, y) * schaal_y),
+                   round(min(breedte, rechts) * schaal_x), round(min(hoogte, onder) * schaal_y))
+        if grenzen[2] <= grenzen[0] or grenzen[3] <= grenzen[1]:
+            return ""
+        # Het groene kanaal onderdrukt rode spellinglijnen in de donkere documentweergave.
+        vlak = ImageOps.autocontrast(ImageOps.invert(scherm.convert("RGB").crop(grenzen).getchannel("G")))
+    invoer = BytesIO()
+    vlak.resize((vlak.width * 3, vlak.height * 3), Image.Resampling.LANCZOS).save(invoer, "PNG")
+    tekst = subprocess.run(["tesseract", "stdin", "stdout", "--psm", "6", "-l", "eng"],
+                           input=invoer.getvalue(), stdout=subprocess.PIPE, check=True, timeout=30,
+                           env={**os.environ, "OMP_THREAD_LIMIT": "1"})
+    return tekst.stdout.decode()
+
+
+def writer(driver, rapport, programma, bestand, doel):
+    bronhash = hashlib.sha256(bestand.read_bytes()).digest()
+    for fase in ("open", "heropen"):
+        with driver.open(programma, bestand, ".canvas-page"):
+            if not driver.js("return [...document.querySelectorAll('.canvas-page')].some("
+                             "el => getComputedStyle(el).filter.includes('invert'))"):
+                raise RuntimeError("De pagina van de proef staat niet in donkere documentweergave.")
+            begin = time.monotonic()
+            pad = doel / f"writer-{bestand.suffix[1:]}-{fase}.png"
+            def pixels():
+                tekst = lees_scherm(driver, pad, pagina=True)
+                sleutel = fase + "-eerste"
+                if sleutel not in rapport:
+                    rapport[sleutel] = leesbaar(tekst, bestand)
+                    shutil.copyfile(pad, pad.with_stem(pad.stem + "-eerste"))
+                return leesbaar(tekst, bestand)
+            wacht(pixels, "Niet alle drie de regels zijn zichtbaar vóór de eerste bewerking.")
+            rapport[fase + "-seconden"] = round(time.monotonic() - begin, 2)
+        assert hashlib.sha256(bestand.read_bytes()).digest() == bronhash
+
+
+def presentatie(driver, programma, bestand, beeld):
+    verwacht = lees_dia(bestand)
+    assert verwacht[0] == ["2", "Title 1", "Een mooi woord"]
+    canvas = '[data-testid="pptx-slide-canvas"]'
+    with driver.open(programma, bestand, canvas):
+        gereed = ("const k=document.querySelector('.office-snelknop[aria-label=Save]');"
+                  "const t=document.querySelector('.office-tab[aria-selected=true]');"
+                  "return !!k && !k.disabled && !!t && !t.classList.contains('is-gewijzigd') && "
+                  "![...document.querySelectorAll('[role=dialog]')].some(e=>e.getClientRects().length)")
+        wacht(lambda: driver.js(gereed), "Presentatie is nog niet klaar om op te slaan.")
+        # Genormaliseerd punt binnen de titel uit de dia-indeling van de vaste fixture.
+        x, y = driver.js("const c=[...document.querySelectorAll(arguments[0])].find(e=>e.getClientRects().length);"
+                         "const r=c.getBoundingClientRect();return [Math.round(r.x+r.width*.31125),Math.round(r.y+r.height*.417824)]", canvas)
+        klik = [{"type": "pointerDown", "button": 0}, {"type": "pointerUp", "button": 0}]
+        driver.actie("pointer", [{"type": "pointerMove", "x": x, "y": y}] + klik + [{"type": "pause", "duration": 80}] + klik)
+        assert driver.js("return document.activeElement?.getAttribute('role')") == "application"
+        driver.toetsen("\ue011")
+        driver.toetsen("\ue010")
+        driver.toetsen("s", ctrl=True)
+        stabiel = 0
+        def eerste_opslag_klaar():
+            nonlocal stabiel
+            stabiel = stabiel + 1 if driver.js(gereed) and lees_dia(bestand) == verwacht else 0
+            return stabiel >= 3
+        wacht(eerste_opslag_klaar, "De eerste opslag is niet afgerond.")
+        driver.toetsen("\ue003", ctrl=True)
+        driver.toetsen("s", ctrl=True)
+        verwacht[0][2] = "Een mooi "
+        try:
+            wacht(lambda: lees_dia(bestand) == verwacht and driver.js(gereed), "De titelopslag is niet afgerond.")
+        except RuntimeError as fout:
+            driver.screenshot(beeld.with_stem(beeld.stem + "-opslagfout"))
+            raise RuntimeError(f"{lees_dia(bestand)!r}; verwacht {verwacht!r}. "
+                               f"Appmelding: {driver.js('return document.body.innerText.slice(-650)')}") from fout
+        bewaarde_hash = hashlib.sha256(bestand.read_bytes()).hexdigest()
+    with driver.open(programma, bestand, canvas):
+        assert lees_dia(bestand) == verwacht
+        def titel_zichtbaar():
+            tekst = " ".join(lees_scherm(driver, beeld).casefold().split())
+            return "een mooi" in tekst and "een mooi woord" not in tekst
+        wacht(titel_zichtbaar, "De gewijzigde titel is na heropenen niet zichtbaar.")
+        assert hashlib.sha256(bestand.read_bytes()).hexdigest() == bewaarde_hash
+    return bewaarde_hash
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("programma", type=Path)
+    parser.add_argument("--uit", type=Path, default=Path(".local/native-editorbatch"))
+    parser.add_argument("--dist", type=Path, help="Controleer de frontend van het pakket tegen deze productiebuild")
+    args = parser.parse_args()
+    ingang = None
+    if args.dist:
+        scripts = re.findall(r'<script[^>]+type="module"[^>]+src="([^"]+)"', (args.dist / "index.html").read_text())
+        if len(scripts) != 1:
+            raise RuntimeError("Geen unieke module-ingang in de productiebuild.")
+        ingang = scripts[0].removeprefix(".")
+    programma = args.programma.resolve(strict=True)
+    args.uit.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="office-editorbatch-") as tijdelijk:
+        map_ = Path(tijdelijk)
+        env = dict(os.environ, XDG_CONFIG_HOME=str(map_ / "config"), XDG_DATA_HOME=str(map_ / "data"),
+                   XDG_CACHE_HOME=str(map_ / "cache"), GDK_BACKEND="x11", LIBGL_ALWAYS_SOFTWARE="1",
+                   TAURI_WEBVIEW_AUTOMATION="true", WEBKIT_DISABLE_DMABUF_RENDERER="1")
+        profiel = map_ / "config/org.openaec.office-studio"
+        profiel.mkdir(parents=True)
+        (profiel / "voorkeuren.json").write_text(json.dumps({"taal":"en", "tekst":{"documentWeergave":"donker"},
+                                                              "updates":{"automatisch":False}}))
+        with socket.socket() as sock:
+            sock.bind(("127.0.0.1", 0))
+            poort = sock.getsockname()[1]
+        rapport = {"frontend": ingang, "programmaSha256": hashlib.sha256(programma.read_bytes()).hexdigest(),
+                   "pptx": [], "geslaagd": False}
+        with subprocess.Popen(["WebKitWebDriver", "-p", str(poort)], env=env) as proces:
+            try:
+                driver = WebKit(poort, ingang)
+                wacht(driver.gereed, "WebKitWebDriver is niet gestart.")
+                # Ongewijzigde source.pptx uit docs/tests/linux-c3-reference-20261130/save-triage
+                # bij revisie 9235dd784473922b9d598aa65b8de7d0b1783868 (issue #403).
+                bron = Path("tests/fixtures/presentatie-403.pptx")
+                assert hashlib.sha256(bron.read_bytes()).hexdigest() == "d3177101ccf40e13a9a6ecbd8a3bf1a1b9e059b9fd4481d444e748933f435723"
+                for i in range(3):
+                    bestand = map_ / f"Dia {i}.pptx"
+                    shutil.copyfile(bron, bestand)
+                    rapport["pptx"].append(presentatie(driver, programma, bestand, args.uit / f"dia-{i}-heropen.png"))
+                for soort in ("docx", "odt"):
+                    bestand = map_ / ("Document.docx" if soort == "docx" else "Import.odt")
+                    maak_document(Path("public/templates/nieuw.docx"), bestand)
+                    rapport[soort] = {}
+                    writer(driver, rapport[soort], programma, bestand, args.uit)
+                rapport["geslaagd"] = True
+            finally:
+                proces.terminate()
+                print(json.dumps(rapport, indent=2))
+                (args.uit / "resultaat.json").write_text(json.dumps(rapport, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()

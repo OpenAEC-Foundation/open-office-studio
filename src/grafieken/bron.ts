@@ -8,6 +8,8 @@ export function ontleedVerwijzing(ref: string | undefined): { blad: string; bere
   const m = /^(?:'((?:[^']|'')+)'|([^!'\s()]+))!(\$?[A-Za-z]{1,3}\$?\d{1,7}(?::\$?[A-Za-z]{1,3}\$?\d{1,7})?)$/.exec(ref.trim());
   if (!m) return null;
   const blad = m[1] !== undefined ? m[1].replace(/''/g, "'") : m[2];
+  // Een externe of 3D-verwijzing kan niet als lokaal werkblad worden bewerkt.
+  if (/[\[\]:]/.test(blad)) return null;
   const bereik = ontleedBereik(m[3]);
   return bereik ? { blad, bereik } : null;
 }

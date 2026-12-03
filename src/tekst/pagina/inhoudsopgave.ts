@@ -36,6 +36,8 @@ export interface Kop {
   tekst: string;
   /** 1 = Kop 1. */
   niveau: number;
+  /** Alineastijl uit de engine, om dubbele koptekst te onderscheiden. */
+  stijlId?: string;
   /** Getoond paginanummer (volgens de paginanummering), of null als onbekend. */
   pagina: string | null;
 }
@@ -144,7 +146,7 @@ export function koppenUitExport(inhoud: PaginaExport): Kop[] {
       const tekst = inlineTekst(b.paragraph.inlines).replace(/\s+/g, " ").trim();
       if (!tekst) continue;
       const p = pagina.get(b.id);
-      uit.push({ tekst, niveau, pagina: p === undefined ? null : (label.get(p) ?? String(p + 1)) });
+      uit.push({ tekst, niveau, ...(b.paragraph.styleId && { stijlId: b.paragraph.styleId }), pagina: p === undefined ? null : (label.get(p) ?? String(p + 1)) });
     }
   };
   for (const s of inhoud.structured.stories) if (s.kind === "body") loop(s.blocks);
@@ -270,19 +272,29 @@ interface Koppeling {
 function koppelKoppen(doc: WordDocument, koppen: Kop[], buiten: { start: number; eind: number } | null, markering: string | null = null): Koppeling[] {
   const alineas = zoekAlle(doc.body, "p").filter((p) => !buiten || p.eind <= buiten.start || p.start >= buiten.eind);
   // De tijdelijke cursor op een kop is geen deel van de gezochte koptekst.
-  const teksten = alineas.map((p) => {
+  const perTekst = new Map<string, number[]>();
+  alineas.forEach((p, index) => {
     const tekst = alineaTekst(p);
-    return vergelijkTekst(markering ? tekst.replace(markering, "") : tekst);
+    const sleutel = vergelijkTekst(markering ? tekst.replace(markering, "") : tekst);
+    const indices = perTekst.get(sleutel);
+    if (indices) indices.push(index);
+    else perTekst.set(sleutel, [index]);
   });
   let vanaf = 0;
   return koppen.map((kop) => {
     const doel = vergelijkTekst(kop.tekst);
     let gevonden = -1;
-    for (let i = vanaf; i < alineas.length; i++)
-      if (teksten[i] === doel) {
+    for (const i of perTekst.get(doel) ?? []) {
+      if (i < vanaf) continue;
+      const eigenschappen = kind(alineas[i], "pPr");
+      if (kop.stijlId && attr(kind(eigenschappen, "pStyle"), "val") !== kop.stijlId) continue;
+      if (gevonden < 0) gevonden = i;
+      const direct = attr(kind(eigenschappen, "outlineLvl"), "val");
+      if (kop.stijlId || direct === String(kop.niveau - 1)) {
         gevonden = i;
         break;
       }
+    }
     if (gevonden < 0) return { kop, alinea: null, bladwijzer: null };
     vanaf = gevonden + 1;
     const p = alineas[gevonden];

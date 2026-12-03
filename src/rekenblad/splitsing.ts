@@ -33,6 +33,11 @@ const standen = new Map<string, SplitsStand>();
 const ruimtes = new Map<string, number>();
 const luisteraars = new Set<() => void>();
 
+export function vergeetSplitsing(sleutel: string) {
+  standen.delete(sleutel);
+  ruimtes.delete(sleutel);
+}
+
 export function splitsStand(sleutel: string): SplitsStand {
   return standen.get(sleutel) ?? UIT;
 }
