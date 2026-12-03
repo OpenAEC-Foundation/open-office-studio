@@ -1,8 +1,6 @@
 name: Zelfstandige databasebrowser controleren en bouwen
 on:
-  push:
-    branches: [main, "feat/**"]
-  pull_request:
+  # The release matrix already packages Database Studio on each platform.
   workflow_dispatch:
 permissions:
   contents: read

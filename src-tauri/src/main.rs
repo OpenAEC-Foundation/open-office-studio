@@ -52,6 +52,15 @@ async fn converteer_document(
     let bron = kop("x-office-bron")?;
     let doel = kop("x-office-doel")?;
     let module = kop("x-office-module")?;
+    if openaec_odf::ondersteunt(&bron, &doel, &module) {
+        return tauri::async_runtime::spawn_blocking(move || {
+            openaec_odf::converteer(&bytes, &bron, &doel, &module)
+                .map(tauri::ipc::Response::new)
+                .map_err(|e| e.to_string())
+        })
+        .await
+        .map_err(|e| e.to_string())?;
+    }
     // Optionele filteropties (CSV, PDF); Rust controleert en bouwt het filterargument zelf.
     let opties = match kop("x-office-opties") {
         Ok(tekst) => conversie::Opties::uit_json(&tekst)?,

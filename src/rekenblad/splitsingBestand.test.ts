@@ -12,6 +12,13 @@ const blad = (bytes: Uint8Array) => {
 };
 
 describe("gesplitste weergave in het bestand (#60)", () => {
+  it("voegt een venster toe aan een zelfsluitende sheetViews", () => {
+    const p = new Pakket(leeg());
+    const { pad } = werkbladDeel(p, 0);
+    p.schrijf(pad, p.lees(pad).replace(/<sheetViews>[\s\S]*?<\/sheetViews>/, "<sheetViews/>"));
+    const uit = schrijfSplitsing(p.inpakken(), 0, { richting: "rechts", eerste: 320 });
+    expect(leesSplitsing(uit)).toEqual({ blad: 0, richting: "rechts", eerste: 320 });
+  });
   it("schrijft een horizontale splitsing als pane met state=split en leest haar terug", () => {
     const bytes = schrijfSplitsing(leeg(), 0, { richting: "onder", eerste: 200 });
     expect(blad(bytes)).toMatch(/<(\w+:)?pane ySplit="3000" topLeftCell="A1" activePane="bottomLeft" state="split"\/>/);

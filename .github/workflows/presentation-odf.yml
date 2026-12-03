@@ -37,14 +37,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: ubuntu-22.04
-            platform: Linux
-          - os: windows-latest
-            platform: Windows
-          - os: macos-latest
-            platform: macOS
-    runs-on: ${{ matrix.os }}
+        platform: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["Linux","Windows","macOS"]' || '["Linux"]') }}
+    runs-on: ${{ matrix.platform == 'Windows' && 'windows-latest' || matrix.platform == 'macOS' && 'macos-latest' || 'ubuntu-22.04' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4

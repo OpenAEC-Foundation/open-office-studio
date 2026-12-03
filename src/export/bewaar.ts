@@ -170,7 +170,7 @@ export async function bewaarInFormaat(
     // Een PPSX is hetzelfde OOXML-pakket met het diavoorstelling-inhoudstype.
     uitvoer = presentatieVariant(bytes, "ppsx");
     mime = PPSX_MIME;
-  } else if (keuze.route === "runtime") {
+  } else if (keuze.route === "runtime" || keuze.route === "native-odf") {
     uitvoer = await converteer(
       bytes,
       soort,
@@ -345,6 +345,6 @@ export function standaardKeuze(
   return {
     naam: naam.replace(/\.[^.]+$/, ""),
     ext: formaat.ext,
-    route: kiesRoute(formaat, desktop) ?? "engine",
+    route: kiesRoute(formaat, desktop, desktop) ?? "engine",
   };
 }

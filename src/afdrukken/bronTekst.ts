@@ -1,3 +1,5 @@
+import type { DocxLayoutMap } from "@betteroffice/docx";
+import { tekenOpsommingsplaatjes } from "./opsommingsplaatjes";
 /**
  * Pagina's van een tekstdocument, precies zoals de editor ze afdrukt.
  *
@@ -104,6 +106,7 @@ async function vangPaginas(ref: DocxEditorRef) {
  * paginakaart van de editor. Mislukt dit, dan blijft de PDF gewoon bruikbaar.
  */
 async function koppenEnKoppelingen(ref: DocxEditorRef) {
+  const fragmenten: DocxLayoutMap["fragments"] = [];
   const bladwijzers: Bladwijzer[] = [];
   const koppelingen = new Map<number, Koppeling[]>();
   try {
@@ -117,18 +120,18 @@ async function koppenEnKoppelingen(ref: DocxEditorRef) {
     let r = await ref.exportStructuredWithPages(opties);
     if (!r.ok && r.failure.code === "unsupported-revision-layout")
       r = await ref.exportStructuredWithPages({ ...opties, revisionView: "markup" });
-    if (!r.ok) return { bladwijzers, koppelingen };
+    if (!r.ok) return { bladwijzers, koppelingen, fragmenten };
     const zelfdeBron = sessie && ref.getEditorRef()?.getYrsSession() === sessie && sessie.version() === r.version;
     let doelen: BladwijzerDoel[] = [];
     if (zelfdeBron) {
       try { doelen = documentBladwijzers(sessie); } catch { /* Externe links en koppen blijven bruikbaar. */ }
       if (ref.getEditorRef()?.getYrsSession() !== sessie || sessie.version() !== r.version) doelen = [];
     }
-    return tekstKoppelingen(r.content, doelen);
+    return { ...tekstKoppelingen(r.content, doelen), fragmenten: zelfdeBron ? r.content.layout.fragments : fragmenten };
   } catch {
     // Zonder paginakaart: geen bladwijzers of koppelingen.
   }
-  return { bladwijzers, koppelingen };
+  return { bladwijzers, koppelingen, fragmenten };
 }
 
 /** Pagina's met de maat uit het document; tekenen gebeurt eenmalig op 192 dpi. */
@@ -143,8 +146,12 @@ export async function tekstPaginas(
   await ref.whenLayoutComplete({ timeoutMs: 60_000 }).catch(() => 0);
   // Met opname van de canvasopdrachten: de PDF maakt er vectoren met echte tekst van (#18).
   const { metVectoropname } = await import("../export/pdf/opname");
-  const paginas = await metVectoropname(() => vangPaginas(ref));
-  const { bladwijzers, koppelingen } = await koppenEnKoppelingen(ref);
+  const { bladwijzers, koppelingen, fragmenten } = await koppenEnKoppelingen(ref);
+  const paginas = await metVectoropname(async () => {
+    const opgenomen = await vangPaginas(ref);
+    await tekenOpsommingsplaatjes(ref, fragmenten, opgenomen.map(p => p.canvas), BEELDPUNTEN_PER_PX);
+    return opgenomen;
+  });
   if (!paginas.length)
     throw new Error(i18next.t("print:errors.noPages"));
   const uit: AfdrukPagina[] = paginas.map(({ canvas, tekst }, index) => {

@@ -1,4 +1,5 @@
 import { strFromU8, unzipSync } from "fflate";
+import { xmlTags } from "./pakket/xmlTags.ts";
 import type { Soort } from "./editors";
 import {
   alleenLegeAppBibliografie,
@@ -260,7 +261,7 @@ function risicosVan(
 
 /** Snelle pakketcontrole vóór een engine geheugen voor documentinhoud reserveert. */
 /** Zo diep mogen inhoudsbesturingselementen (`w:sdt`) in elkaar zitten. */
-export const MAX_SDT_DIEPTE = 24;
+export const MAX_SDT_DIEPTE = 27;
 
 /**
  * De grootste nestdiepte van `w:sdt` in een XML-onderdeel. De tekstkern loopt
@@ -268,17 +269,20 @@ export const MAX_SDT_DIEPTE = 24;
  * onbruikbaar (#400); zo'n bestand weigeren we daarom vóór het openen.
  */
 export function sdtDiepte(xml: Uint8Array): number {
-  // "<w:sdt" gevolgd door ">", " " of "/" opent; "</w:sdt>" sluit.
-  const naam = [0x77, 0x3a, 0x73, 0x64, 0x74];
-  const is = (i: number) => naam.every((c, k) => xml[i + k] === c);
-  let diepte = 0;
-  let diepst = 0;
-  for (let i = xml.indexOf(0x3c); i >= 0; i = xml.indexOf(0x3c, i + 1)) {
-    if (xml[i + 1] === 0x2f) {
-      if (is(i + 2) && xml[i + 7] === 0x3e && diepte > 0) diepte--;
-    } else if (is(i + 1)) {
-      const na = xml[i + 6];
-      if (na === 0x3e || na === 0x20) diepst = Math.max(diepst, ++diepte);
+  // OOXML kan ook UTF-16 gebruiken. Vermijd het ontleden van gewone onderdelen.
+  const utf16 = xml[0] === 0xff || xml[0] === 0xfe || xml[0] === 0 || xml[1] === 0;
+  if (!utf16 && xml.indexOf(0x73) === -1) return 0;
+  const tekst = utf16
+    ? new TextDecoder(xml[0] === 0xfe || xml[0] === 0 ? "utf-16be" : "utf-16le").decode(xml)
+    : strFromU8(xml);
+  if (!tekst.includes("sdt")) return 0;
+  let diepte = 0, diepst = 0;
+  for (const tag of xmlTags(tekst)) {
+    if (tag.lokaal !== "sdt") continue;
+    if (tag.sluit) diepte = Math.max(0, diepte - 1);
+    else {
+      diepst = Math.max(diepst, diepte + 1);
+      if (!tag.leeg) diepte++;
     }
   }
   return diepst;

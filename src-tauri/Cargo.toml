@@ -1,6 +1,6 @@
 [package]
 name = "open-office-studio"
-version = "2026.49.1"
+version = "2026.49.2"
 description = "Lokale OpenAEC-kantooromgeving"
 license = "Apache-2.0"
 edition = "2021"
@@ -9,6 +9,7 @@ edition = "2021"
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
+openaec-odf = { path = "../packages/odf" }
 tauri = { version = "2", features = [] }
 rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "tokio"] }
 # Een tweede start (dubbelklik op een gekoppeld bestand) gaat naar de draaiende app.

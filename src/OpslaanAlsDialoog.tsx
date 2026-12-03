@@ -24,6 +24,7 @@ import "./OpslaanAlsDialoog.css";
 
 /** Sleutel onder `backstage:saveAs.routes` per route. */
 const ROUTENAMEN: Record<Route, string> = {
+  "native-odf": "inApp",
   engine: "inApp",
   runtime: "runtime",
   afdrukken: "print",
@@ -137,7 +138,7 @@ export function OpslaanAlsDialoog(props: OpslaanAlsProps) {
   const gekozen = formaten.find((f) => f.ext === ext) ?? formaten[0];
   // Zolang de status laadt, rekenen we in de desktopapp op de runtime.
   const routeVan = (f: Uitvoerformaat) =>
-    kiesRoute(f, desktop && (status === null || runtime));
+    kiesRoute(f, desktop && (status === null || runtime), desktop);
   // PDF maakt de app zelf; met runtime kan de gebruiker ervoor kiezen (PDF/A).
   const route =
     gekozen.ext === "pdf" && pdfViaRuntime && runtime

@@ -79,7 +79,7 @@ All screenshots show version 2026-W44.5 in a local production build, with the pr
 
 ### Across the suite
 - **Document tabs** in one window; on the desktop you can drag a tab out into its own window.
-- **Save As** in about fifteen formats per module. The app itself writes DOCX/XLSX/PPTX, the macro-enabled variants (for files opened as such), Markdown, CSV/TSV, HTML, PNG and **PDF**. OpenDocument (ODT/ODS/ODP), older Office formats (DOC/XLS/PPT), templates, RTF and EPUB use an installed **LibreOffice**, which the desktop app finds by itself and runs with macros disabled. LibreOffice is not bundled. See [docs/formaten.md](docs/formaten.md).
+- **Save As** in about fifteen formats per module. The app itself writes DOCX/XLSX/PPTX, the macro-enabled variants (for files opened as such), Markdown, CSV/TSV, HTML, PNG and **PDF**. The desktop app reads and writes ODS, ODT and ODP using built-in Rust libraries. Advanced formatting and embedded objects may change during conversion. Older Office formats (DOC/XLS/PPT), templates, RTF and EPUB use an installed **LibreOffice**, which the desktop app finds by itself and runs with macros disabled. LibreOffice is not bundled. See [docs/formaten.md](docs/formaten.md).
 - **Charts** (eleven types) can be inserted and edited in documents, spreadsheets and presentations.
 - **Spell checking** for Dutch, English (UK) and English (US) with Hunspell dictionaries, wavy underlines, suggestions, an F7 dialog and autocorrect.
 - Print preview, document zoom, a collapsible ribbon, light and dark app themes, recent files and automatic crash recovery.
@@ -136,7 +136,7 @@ sudo apt install gstreamer1.0-plugins-base gstreamer1.0-plugins-good
 
 ### Optional: LibreOffice for more formats
 
-DOCX, XLSX and PPTX need nothing else. For OpenDocument and older Office formats, install [LibreOffice](https://www.libreoffice.org/). The desktop app looks in the standard install locations, or you can choose the program under *Save As*. See [docs/formaten.md](docs/formaten.md#kantoorruntime-conversieprogramma).
+DOCX, XLSX, PPTX, ODS, ODT and ODP need nothing else in the desktop app. For older Office formats, install [LibreOffice](https://www.libreoffice.org/). The desktop app looks in the standard install locations, or you can choose the program under *Save As*. See [docs/formaten.md](docs/formaten.md#kantoorruntime-conversieprogramma).
 
 ## Build from source
 

@@ -26,7 +26,8 @@ import {
   xmlAttribuut,
 } from "./pakket";
 import { zetBladSelectie } from "./bladEigenschappen";
-import { kopieFormule, xmlTags } from "./bladkopieFormules";
+import { kopieFormule } from "./bladkopieFormules";
+import { xmlTags } from "../pakket/xmlTags";
 import i18next from "../i18n/config";
 
 const fout = (code: string) =>

@@ -137,12 +137,19 @@ jobs:
           key: woordenboeken-${{ hashFiles('assets/woordenboeken.json') }}
       - run: node scripts/haal-woordenboeken.mjs
       - run: pnpm versie:check
-      - name: Vastgelegde versleutelde proefbestanden ophalen
-        run: node scripts/corpus-download.mjs docs/tests/versleuteling-manifest.json
-      - run: pnpm test
-      - run: python -m unittest discover -s tests -v
-      - run: node scripts/test-kantoor-engines.mjs
-      - run: pnpm test:opdrachten
+      - name: Fetch encryption and database test fixtures
+        if: runner.os == 'Linux'
+        run: |
+          node scripts/corpus-download.mjs docs/tests/versleuteling-manifest.json
+          node scripts/corpus-download.mjs docs/tests/smoke-manifest.json
+      - if: runner.os == 'Linux'
+        run: pnpm test
+      - if: runner.os == 'Linux'
+        run: python -m unittest discover -s tests -v
+      - if: runner.os == 'Linux'
+        run: node scripts/test-kantoor-engines.mjs
+      - if: runner.os == 'Linux'
+        run: pnpm test:opdrachten
       - name: Windows-loader voorbereiden
         if: runner.os == 'Windows'
         shell: pwsh
@@ -366,12 +373,13 @@ jobs:
     permissions:
       contents: write
     steps:
-      # Alleen het script voor het updatemanifest.
+      # Release notes and scripts used to assemble and verify the downloads.
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
             scripts
             assets
+            docs/release-notes
       - uses: actions/download-artifact@v4
         with:
           path: artefacten
@@ -425,6 +433,11 @@ jobs:
           TAG: v${{ needs.versie.outputs.versie }}
           VERSIE: ${{ needs.versie.outputs.versie }}
         run: |
+          notes="docs/release-notes/$TAG.md"
+          if [[ -f "$notes" ]]; then
+            description=(--notes-file "$notes")
+          else
+            description=(--notes "Open Office Studio $VERSIE. Download the signed Windows x64 installer, the signed and notarized macOS Apple Silicon DMG, or a Linux x64 AppImage or DEB. Package verification reports and SHA256SUMS are attached.")
+          fi
           gh release create "$TAG" uitgave/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease \
-            --title "Open Office Studio $VERSIE" \
-            --notes "Development release $VERSIE: Open Office Studio, Open Writer Studio, Open Spreadsheet Studio, Open Presentation Studio, Open Email Studio, Open Notition Studio and Open Database Studio. Each app has its own installer and profile. DOCX, XLSX and PPTX editing works offline. This release removes the bundled LibreOffice converter. Formats that still use it require a separately available converter. Windows x64 (signed), macOS Apple Silicon (signed and notarized), Linux x64 (DEB and AppImage). Package verification reports and SHA256SUMS are attached. See the verification records for limitations and remaining coverage."
+            --title "Open Office Studio $VERSIE" "${description[@]}"

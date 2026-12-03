@@ -2,8 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { aanDeBeurt, aanmeldingVan, bewaarAbonnementen, haalViaSchil, kluisId, leesAbonnementen, testAbonnement, type Abonnement } from "./abonnement";
 import { zetEigenschappen, zonderPriveDetails } from "./eigenschappen";
 import { leesIcs, schrijfIcs } from "./ics";
-import type { Afspraak } from "./model";
-import { alsKeer, conflicten, opDeelnemerslijst, tijdOfPlaatsGewijzigd } from "./uitnodiging";
+import { ingrijpendGewijzigd, type Afspraak } from "./model";
+import { alsKeer, conflicten, opDeelnemerslijst } from "./uitnodiging";
 
 const afspraak = (deel: Partial<Afspraak>): Afspraak => ({
   id: "a@test",
@@ -99,10 +99,12 @@ describe("ontvangen uitnodiging: vrij of bezet, en op de lijst of niet (#104)", 
 
   it("alleen een andere tijd of plaats vraagt om een bijgewerkte uitnodiging", () => {
     const oud = afspraak({ locatie: "Zaal 1", notitie: "Agenda volgt" });
-    expect(tijdOfPlaatsGewijzigd(oud, { ...oud, notitie: "Punt 1", titel: "Ander" })).toBe(false);
-    expect(tijdOfPlaatsGewijzigd(oud, { ...oud, locatie: "Zaal 2" })).toBe(true);
-    expect(tijdOfPlaatsGewijzigd(oud, { ...oud, eind: "2026-12-03T11:30" })).toBe(true);
-    expect(tijdOfPlaatsGewijzigd(afspraak({}), afspraak({ locatie: "" }))).toBe(false);
+    expect(ingrijpendGewijzigd(oud, { ...oud, notitie: "Punt 1" })).toBe(false);
+    expect(ingrijpendGewijzigd(oud, { ...oud, titel: "Ander" })).toBe(true);
+    expect(ingrijpendGewijzigd(oud, { ...oud, uitzonderingen: ["2026-12-10T10:00"] })).toBe(true);
+    expect(ingrijpendGewijzigd(oud, { ...oud, locatie: "Zaal 2" })).toBe(true);
+    expect(ingrijpendGewijzigd(oud, { ...oud, eind: "2026-12-03T11:30" })).toBe(true);
+    expect(ingrijpendGewijzigd(afspraak({}), afspraak({ locatie: "" }))).toBe(false);
     expect(alsKeer(oud)).toMatchObject({ afspraak: oud, sleutel: "2026-12-03T10:00" });
   });
 });

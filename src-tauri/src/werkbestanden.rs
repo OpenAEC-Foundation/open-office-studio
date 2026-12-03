@@ -462,10 +462,14 @@ pub fn bij_venstergebeurtenis<R: tauri::Runtime>(
 pub async fn bevestig_formaat(naam: String, melding: Option<String>) -> Result<String, String> {
     let naam: String = naam.chars().take(200).collect();
     let ext = extensie(Path::new(&naam)).to_uppercase();
-    let mut tekst = crate::taal::t_met(
-        "dialogs.foreignFormat.message",
-        &[("name", &naam), ("format", &ext)],
-    );
+    let mut tekst = if matches!(ext.as_str(), "ODS" | "ODT" | "ODP") {
+        naam.clone()
+    } else {
+        crate::taal::t_met(
+            "dialogs.foreignFormat.message",
+            &[("name", &naam), ("format", &ext)],
+        )
+    };
     if let Some(melding) = melding.filter(|m| !m.trim().is_empty()) {
         tekst.push_str("\n\n");
         tekst.extend(melding.chars().take(1000));

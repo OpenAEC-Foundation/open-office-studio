@@ -119,6 +119,11 @@ if (!alleenVoorbeeld) {
     `${uitvoermap}/OpenAEC-style-bron.json`,
   );
 }
+if (!alleenDatabase && !alleenVoorbeeld)
+  await copyFile(
+    "docs/licenties/opendocument-rust.txt",
+    `${uitvoermap}/opendocument-rust.txt`,
+  );
 // E-mailbackend (Rust) bevat code uit Y-app-ERPNext onder de MIT-licentie.
 if (!alleenDatabase && !alleenVoorbeeld)
   await copyFile(
