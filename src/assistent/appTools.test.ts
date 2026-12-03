@@ -113,9 +113,9 @@ function presentatieEngine() {
 }
 
 describe("office-tools: contract", () => {
-  it("noemt tien tools met het voorvoegsel office_ en een definitie per tool", async () => {
+  it("noemt elf tools met het voorvoegsel office_ en een definitie per tool", async () => {
     const namen = tools.tools();
-    expect(namen).toHaveLength(10);
+    expect(namen).toHaveLength(11);
     expect(namen.every((n) => n.startsWith("office_"))).toBe(true);
     const definities = await tools.definitions();
     expect(definities.map((d) => d.name)).toEqual(namen);

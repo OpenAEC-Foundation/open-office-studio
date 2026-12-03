@@ -110,3 +110,11 @@ Een nagebootste werkplekpagina laadt `dist-hosted` in een opaque sandbox, met CO
 - Ctrl+S bewaart met basisversie 4 en daarna 5;
 - een conflict geeft de melding, en de volgende opslag gaat naar de conflictkopie met versie 1;
 - de spellingcontrole werkt via de data-URL-worker.
+
+### Docs en de Office-assistent
+
+De Blueprint-host wordt bij het starten en bij het event `openaec-host-ready` herkend. Het bestands-ID en de versie horen bij het tabblad. Opslaan schrijft met `expectedVersion` naar hetzelfde bestand. Opslaan als vraagt de host een nieuw ID. Een oudere, alleen-lezenversie kan als kopie worden bewaard.
+
+De browser publiceert zijn gereedschap via `window.__OPDS_APP__`. Het manifest staat naast de bundel in `mcp-tools.json`. Voor een lokale desktopsessie kan een MCP-client het Office-programma starten met `--mcp-stdio`. Sluit eerst een bestaande Office-instantie zodat de nieuwe instantie het hoofdvenster beheert. Open het document in dat venster. De cliënt gebruikt JSON-RPC over de standaardinvoer en -uitvoer. Beide routes roepen dezelfde implementatie voor het zichtbare document aan.
+
+De proef `node scripts/proef-supercloud-docs.mjs dist-hosted` gebruikt twee gelijknamige testbestanden in een opaque iframe. Ze controleert de mutatie via de assistent, de versie in Docs en de tekst in het daadwerkelijk opgeslagen DOCX-pakket.

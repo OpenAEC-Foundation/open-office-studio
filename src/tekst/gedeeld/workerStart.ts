@@ -42,12 +42,13 @@ export async function bereidTekstWerkersOpslagVoor(): Promise<void> {
 }
 
 function startWorker(bron: string | URL, opties?: WorkerOptions): Worker {
-  const start = URL.createObjectURL(
-    new Blob([`import ${JSON.stringify(String(bron))};`], {
-      type: "text/javascript",
-    }),
-  );
-  const opruimen = () => URL.revokeObjectURL(start);
+  const script = `import ${JSON.stringify(String(bron))};`;
+  // Een blob-worker faalt asynchroon in het opaque Docs-frame.
+  const opaque = typeof window !== "undefined" && window.parent !== window && window.origin === "null";
+  const start = opaque
+    ? "data:text/javascript;charset=utf-8," + encodeURIComponent(script)
+    : URL.createObjectURL(new Blob([script], { type: "text/javascript" }));
+  const opruimen = () => { if (!opaque) URL.revokeObjectURL(start); };
   let worker: Worker;
   try {
     worker = new globalThis.Worker(start, opties);

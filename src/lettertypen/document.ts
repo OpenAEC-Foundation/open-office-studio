@@ -1,3 +1,5 @@
+import { startWorker } from "../startWorker";
+import inventarisUrl from "./document.worker.ts?worker&url";
 /**
  * Lettertypen per geopend document (#22): welke zijn vervangen (voor de
  * melding), en de lettertypebestanden die de presentatie-engine en het
@@ -29,12 +31,12 @@ export interface DocumentLettertypen {
 /** Zo lang wacht het openen op de lijst met systeemlettertypen (desktop: schijfscan). */
 export const SYSTEEMLIJST_TIJDSLIMIET = 5_000;
 
-/** Grote pakketten buiten de UI-thread doorzoeken; de editor houdt de oorspronkelijke bytes. */
+/** Ook een klein gecomprimeerd bestand kan grote stijlonderdelen bevatten. Doorzoek het buiten de UI-thread; de editor houdt de oorspronkelijke bytes. */
 async function documentNamen(bytes: Uint8Array, tijdslimiet: number): Promise<string[]> {
-  if (bytes.byteLength < 1024 * 1024 || typeof Worker === "undefined") return lettertypenInDocument(bytes);
+  if (typeof Worker === "undefined") return bytes.byteLength < 1024 * 1024 ? lettertypenInDocument(bytes) : [];
   let worker: Worker;
   try {
-    worker = new Worker(new URL("./document.worker.ts", import.meta.url), { type: "module" });
+    worker = startWorker(inventarisUrl);
   } catch {
     return [];
   }

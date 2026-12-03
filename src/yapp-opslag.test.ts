@@ -595,3 +595,21 @@ describe("Koppeling met DocumentOpslag", () => {
     expect(editie.laatsteFout?.code).toBe("onbekende-uitkomst");
   });
 });
+
+it.each(["te-groot", "netwerk"])("breekt een onvolledige download af met %s", async code => {
+  const server = new NepServer();
+  const id = server.voegToe("test.docx", new Uint8Array([1]));
+  server.maxSize = 1;
+  const cancel = vi.fn();
+  const transport: HostTransport = (pad, init) => {
+    if (!pad.includes("file_content")) return server.transport(pad, init);
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) { if (code === "te-groot") controller.enqueue(new Uint8Array([1, 2])); },
+      cancel,
+    });
+    return Promise.resolve(new Response(body));
+  };
+  const adapter = new YappOpslag({ transport, tijdslimietMs: 100 });
+  await expect(adapter.open(id)).rejects.toMatchObject({ code });
+  expect(cancel).toHaveBeenCalledOnce();
+});

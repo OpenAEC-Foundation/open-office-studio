@@ -10,7 +10,7 @@ enum ProbeError: Error { case noWindow, invalidArguments }
 let args = CommandLine.arguments
 guard args.count == 3 else { throw ProbeError.invalidArguments }
 switch args[1] {
-case "window":
+case "window", "bounds":
     let windows = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements],
                                               kCGNullWindowID) as? [[String: Any]] ?? []
     guard let pid = Int(args[2]),
@@ -20,7 +20,12 @@ case "window":
               (($0[kCGWindowBounds as String] as? [String: Any])?["Width"] as? Double ?? 0) >= 600
           }),
           let id = window[kCGWindowNumber as String] as? Int else { exit(1) }
-    print(id)
+    if args[1] == "bounds" {
+        guard let bounds = window[kCGWindowBounds as String] as? [String: NSNumber],
+              let x = bounds["X"], let y = bounds["Y"], let w = bounds["Width"], let h = bounds["Height"]
+        else { throw ProbeError.noWindow }
+        print([x, y, w, h].map { String($0.intValue) }.joined(separator: ","))
+    } else { print(id) }
 case "ax-title":
     guard let pid = Int32(args[2]) else { throw ProbeError.invalidArguments }
     guard AXIsProcessTrusted() else { print("unavailable"); break }

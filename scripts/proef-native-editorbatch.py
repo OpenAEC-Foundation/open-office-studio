@@ -278,8 +278,11 @@ def presentatie(driver, programma, bestand, beeld, *, toets_opslaan_na_fout=Fals
             assert driver.js("return !!document.querySelector('.office-tab.is-gewijzigd[aria-selected=true]')")
             assert hashlib.sha256(bestand.read_bytes()).digest() == voor_fout
             driver.js("window.herstelOpslagproef()")
+            # Het document moet na de fout ook echt verder bewerkbaar zijn.
+            for teken in "boek":
+                driver.toetsen(teken)
         driver.toetsen("s", ctrl=True)
-        verwacht[0][2] = "Een mooi "
+        verwacht[0][2] = "Een mooi boek" if toets_opslaan_na_fout else "Een mooi "
         try:
             wacht(lambda: lees_dia(bestand) == verwacht and driver.js(gereed), "De titelopslag is niet afgerond.")
         except RuntimeError as fout:
@@ -291,7 +294,7 @@ def presentatie(driver, programma, bestand, beeld, *, toets_opslaan_na_fout=Fals
         assert lees_dia(bestand) == verwacht
         def titel_zichtbaar():
             tekst = " ".join(lees_scherm(driver, beeld).casefold().split())
-            return "een mooi" in tekst and "een mooi woord" not in tekst
+            return verwacht[0][2].strip().casefold() in tekst and "een mooi woord" not in tekst
         wacht(titel_zichtbaar, "De gewijzigde titel is na heropenen niet zichtbaar.")
         assert hashlib.sha256(bestand.read_bytes()).hexdigest() == bewaarde_hash
     return bewaarde_hash

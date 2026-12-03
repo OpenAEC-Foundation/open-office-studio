@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { projectTaken, bewaarProjectTaak } from "./projecttaken";
 import { Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Dialoog } from "../ui/Dialoog";
@@ -26,14 +27,34 @@ export function TaakDialoog({
   const [klaar, setKlaar] = useState(!!taak.afgerond);
   const [geprobeerd, setGeprobeerd] = useState(false);
   const titelOntbreekt = !titel.trim();
-  const opslaan = () => {
+  const host = nieuw ? projectTaken() : undefined;
+  const [projecten, zetProjecten] = useState<{ id: string; title: string }[]>([]);
+  const [project, zetProject] = useState("");
+  const [fout, zetFout] = useState("");
+  const [bezig, zetBezig] = useState(false);
+  const onderweg = useRef(false);
+  useEffect(() => {
+    let actief = true;
+    if (host) void host.projects().then(lijst => { if (actief) zetProjecten(lijst); })
+      .catch(e => { if (actief) zetFout(String(e)); });
+    return () => { actief = false; };
+  }, [host]);
+  const opslaan = async () => {
     setGeprobeerd(true);
-    if (!titelOntbreekt) bewaar(taakMet(taak, { titel, datum, tijd, notitie, klaar }));
+    if (titelOntbreekt || onderweg.current) return;
+    const gewijzigd = taakMet(taak, { titel, datum, tijd, notitie, klaar });
+    onderweg.current = true;
+    zetBezig(true);
+    try {
+      if (project && host) await bewaarProjectTaak(host, project, gewijzigd);
+      bewaar(gewijzigd);
+    } catch (e) { zetFout(String(e)); }
+    finally { onderweg.current = false; zetBezig(false); }
   };
   return (
     <Dialoog
       titel={nieuw ? t("agenda.task.new") : t("agenda.task.edit")}
-      sluit={sluit}
+      sluit={() => { if (!onderweg.current) sluit(); }}
       acties={
         <>
           {verwijder && (
@@ -41,10 +62,10 @@ export function TaakDialoog({
               <Trash2 size={14} /> {t("common:delete")}
             </button>
           )}
-          <button type="button" className="email-knop" onClick={sluit}>
+          <button type="button" className="email-knop" onClick={sluit} disabled={bezig}>
             {t("common:cancel")}
           </button>
-          <button type="button" className="email-knop is-primair" onClick={opslaan}>
+          <button type="button" className="email-knop is-primair" onClick={opslaan} disabled={bezig}>
             {t("common:save")}
           </button>
         </>
@@ -62,6 +83,13 @@ export function TaakDialoog({
           <input autoFocus value={titel} onChange={(e) => setTitel(e.target.value)} aria-invalid={geprobeerd && titelOntbreekt} />
           {geprobeerd && titelOntbreekt && <small className="agenda-fout">{t("agenda.dialog.titleRequired")}</small>}
         </label>
+        {projecten.length > 0 && <label>ERPNext
+          <select value={project} disabled={bezig} onChange={e => zetProject(e.target.value)}>
+            <option value="">{t("agenda.calendar.kindLocal")}</option>
+            {projecten.map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
+          </select>
+        </label>}
+        {fout && <p role="alert">{fout}</p>}
         <label>
           {t("agenda.task.due")}
           <span className="agenda-tijdregel">

@@ -8,6 +8,7 @@ mod email;
 mod herstel;
 mod lettertypen;
 mod native_dialog;
+mod mcp;
 mod recent;
 mod sjabloonmappen;
 mod systeembestanden;
@@ -201,6 +202,7 @@ mod klembord_proef;
 
 fn main() {
     tauri::Builder::default()
+        .manage(mcp::Brug::default())
         // Eerst registreren: een tweede instantie (dubbelklik terwijl de app al
         // draait) geeft haar bestanden door en stopt meteen.
         .plugin(tauri_plugin_single_instance::init(
@@ -236,6 +238,8 @@ fn main() {
             herstel::bij_venstergebeurtenis(venster, gebeurtenis);
         })
         .invoke_handler(tauri::generate_handler![
+            mcp::mcp_gereed,
+            mcp::mcp_antwoord,
             bewaar_kopie,
             lettertypen::systeemlettertypen,
             lettertypen::systeemlettertype,

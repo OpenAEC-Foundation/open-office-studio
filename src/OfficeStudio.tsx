@@ -1,3 +1,5 @@
+import { DocsKiezer } from "./DocsKiezer";
+import { docsHost, openDocsBestand, type DocsBestand } from "./docsHost";
 import {
   Component,
   Suspense,
@@ -14,10 +16,7 @@ import type { EmailActies } from "../packages/email/src/ui/EmailStudio";
 import { isAgendabestand, kantoorModule } from "../packages/email/src/kantoor";
 import type { NotitieActies } from "./notities/NotitiesStudio";
 import type { Soort } from "./editors";
-import {
-  DatabaseStudio,
-  type DatabaseBinaireUitvoer,
-} from "../packages/database/src/DatabaseStudio";
+import type { DatabaseBinaireUitvoer } from "../packages/database/src/DatabaseStudio";
 import type { DatabaseUitvoer } from "../packages/database/src/uitvoer";
 import "./office.css";
 import { StartScherm, modules } from "./StartScherm";
@@ -110,6 +109,10 @@ const bewaarDatabaseUitvoer: DatabaseUitvoer | undefined = tauri
 const bewaarDatabaseBinair: DatabaseBinaireUitvoer | undefined = tauri
   ? (naam, inhoud) => bewaarDatabaseNatief(naam, inhoud)
   : undefined;
+const DatabaseStudio = import.meta.env.MODE === "hosted" ? null : lazy(async () => {
+  const { DatabaseStudio } = await import("../packages/database/src/DatabaseStudio");
+  return { default: DatabaseStudio };
+});
 const NotitiesStudio = lazy(() => import("./notities/NotitiesStudio"));
 const EmailStudio = lazy(() => import("../packages/email/src/ui/EmailStudio"));
 const VerzendAlsBijlage = lazy(
@@ -309,7 +312,13 @@ export function OfficeStudio() {
   }
 
   /** Desktop: native kiezer, zodat Rust het pad onthoudt voor Ctrl+S. */
+  const [docsLijst, setDocsLijst] = useState<{ id: string; name: string }[] | null>(null);
   function kiesDocument() {
+    const host = docsHost();
+    if (host) {
+      void host.list().then(setDocsLijst).catch(e => meld(t("errors.openFailed", { error: String(e) }), null, "fout"));
+      return;
+    }
     if (!tauri) {
       input.current?.click();
       return;
@@ -357,6 +366,7 @@ export function OfficeStudio() {
     }
     const opslag = tabs.opslag(tabblad.id);
     let ongewijzigd = !!opslag?.ongewijzigdSindsOpenen && !tabblad.gewijzigd;
+    if (!als && tabblad.docs?.readOnly) return vraagOpslaanAls(tabblad.id);
     const plan = als
       ? ({ route: "keuze" } as const)
       : opslagplan({
@@ -365,7 +375,8 @@ export function OfficeStudio() {
           // Een document uit de host (SuperCloud-werkplek) gaat met Ctrl+S direct terug.
           heeftKeuze:
             opslaanKeuzes.current.has(tabblad.id) ||
-            (!!officeHost() && hostBestandBekend(tabblad.naam)),
+            !!tabblad.docs ||
+            (!docsHost() && !!officeHost() && hostBestandBekend(tabblad.naam)),
         });
     if (plan.route === "opslaanAls") return vraagOpslaanAls(tabblad.id);
     // Een versleuteld origineel nooit stil onversleuteld terugschrijven.
@@ -453,7 +464,7 @@ export function OfficeStudio() {
               keuze,
               werkbestand?.token,
               tabblad.bron,
-              { ongewijzigd: !als && ongewijzigd },
+              { ongewijzigd: !als && ongewijzigd, docs: als ? undefined : tabblad.docs },
             );
       });
       if (resultaat.status === "mislukt") {
@@ -507,6 +518,9 @@ export function OfficeStudio() {
           werkbestand: uitkomst.werkbestand,
           naam: uitkomst.werkbestand.naam,
         });
+      if (uitkomst.status === "opgeslagen" && uitkomst.docs) {
+        tabs.werkBij(tabblad.id, { docs: uitkomst.docs, naam: uitkomst.docs.name, vingerafdruk: "docs:" + uitkomst.docs.id });
+      }
       if (resultaat.schoon) tabs.werkBij(tabblad.id, { gewijzigd: false });
       // In de browser is een aangevraagde download het beste dat we weten.
       return resultaat.schoon || uitkomst.status === "download";
@@ -780,6 +794,7 @@ export function OfficeStudio() {
       alsNieuw?: boolean;
       vingerafdruk?: string;
       werkbestand?: Werkbestand | null;
+      docs?: DocsBestand;
       gewijzigd?: boolean;
       melding?: string;
       rapport?: import("./import/rapport").Rapport | null;
@@ -848,7 +863,7 @@ export function OfficeStudio() {
       });
     });
 
-  async function openBestand(file: File) {
+  async function openBestand(file: File, docs?: DocsBestand) {
     if (!file.size || file.size > 100 * 1024 * 1024) {
       meld(t("errors.fileSize"), null, "fout");
       return;
@@ -862,7 +877,7 @@ export function OfficeStudio() {
       openAgendabestand(file.name, bytes);
       return;
     }
-    if (await importeer(file.name, bytes)) noteerBrowser(file.name);
+    if (await importeer(file.name, bytes, null, docs)) noteerBrowser(file.name);
   }
 
   /**
@@ -873,6 +888,7 @@ export function OfficeStudio() {
     naam: string,
     bytes: Uint8Array,
     werkbestand: Werkbestand | null = null,
+    docs?: DocsBestand,
   ) {
     const ext = naam.split(".").pop()?.toLowerCase();
     const soort = bestandssoort(ext ?? "");
@@ -890,7 +906,7 @@ export function OfficeStudio() {
     let geopend = false;
     await bezigMet(async () => {
       try {
-        const vinger = await vingerafdruk(naam, bytes);
+        const vinger = docs ? "docs:" + docs.id : await vingerafdruk(naam, bytes);
         // Hetzelfde document opnieuw openen activeert zijn tabblad; een sjabloon maakt telkens een kopie.
         if (!isSjabloon(naam) && tabs.openBestaand(vinger)) return;
         const resultaat = await bereidOpenen(naam, bytes, {
@@ -905,9 +921,10 @@ export function OfficeStudio() {
         geopend = true;
         const { id } = openDocument(
           resultaat.soort,
-          resultaat.naam,
+          docs?.name ?? resultaat.naam,
           resultaat.bytes,
           {
+            docs,
             alsNieuw: resultaat.alsNieuw,
             werkbestand,
             vingerafdruk: vinger,
@@ -948,7 +965,7 @@ export function OfficeStudio() {
     bytes: Uint8Array,
     wat: "bestand" | "bijlage",
   ) {
-    if (studio.module !== null && studio.module !== "email") {
+    if (!DatabaseStudio || (studio.module !== null && studio.module !== "email")) {
       meld(t("errors.unsupportedFormat", { name: naam }), null, "fout");
       return;
     }
@@ -1051,7 +1068,7 @@ export function OfficeStudio() {
   const vorigeTab = toestand.tabbladen.find((t) => t.id === toestand.vorige);
   const vorigDocument = vorigeTab?.type === "document" ? vorigeTab : null;
   const dialoogOpen =
-    verlaatvraag || opslaanAls !== null || herstel.open || importvragen.open;
+    docsLijst !== null || verlaatvraag || opslaanAls !== null || herstel.open || importvragen.open;
   const editorInactief =
     dialoogOpen || !!verzending || (bezig && !opslaanBezig);
   const opslaanTabblad = toestand.tabbladen.find((t) => t.id === opslaanAls);
@@ -1191,7 +1208,7 @@ export function OfficeStudio() {
                   tabblad.type === "document" ? tabblad.soort : tabblad.module
                 }
                 zichtbaar={tabblad.id === actief?.id}
-                inactief={editorInactief}
+                inactief={editorInactief || (tabblad.type === "document" && !!tabblad.docs?.readOnly)}
                 registreer={registreerLintPlek}
               />
             ))}
@@ -1246,6 +1263,7 @@ export function OfficeStudio() {
                         opslaan={async () => { await opslaan(tabblad.id); }}
                         bestandsmenu={toonStart}
                         inactief={!zichtbaar || editorInactief}
+                        docs={tabblad.docs}
                         zichtbaar={zichtbaar}
                         voorstellingBijOpenen={voorstellingBijOpenen.has(tabblad.id)}
                         voorstellingKeuzeGedaan={() =>
@@ -1284,10 +1302,10 @@ export function OfficeStudio() {
                     />
                   </Suspense>,
                 );
-              if (tabblad.module === "database")
+              if (tabblad.module === "database" && DatabaseStudio)
                 return paneel(
                   tabblad,
-                  <DatabaseStudio
+                  <Suspense fallback={null}><DatabaseStudio
                     bestandsmenu={toonStart}
                     inactief={!zichtbaar || dialoogOpen}
                     registreerOpenen={registreerDatabaseOpenen}
@@ -1296,7 +1314,7 @@ export function OfficeStudio() {
                     gewijzigd={databaseBewerkt}
                     startbestand={databaseStart}
                     startbestandGelezen={databaseStartGelezen}
-                  />,
+                  /></Suspense>,
                 );
               return paneel(
                 tabblad,
@@ -1409,7 +1427,7 @@ export function OfficeStudio() {
                   />
                 }
                 openNotities={() => tabs.openModule("notities")}
-                openDatabase={() => tabs.openModule("database")}
+                openDatabase={DatabaseStudio ? () => tabs.openModule("database") : undefined}
                 openEmail={() => tabs.openModule("email")}
                 emailOngelezen={emailOngelezen}
                 bewaar={
@@ -1503,6 +1521,13 @@ export function OfficeStudio() {
       <Werkruimtehulp soort={actiefDocument?.soort ?? actieveModule} />
       {herstel.dialoog}
       {neerzetzone}
+      {docsLijst !== null && <DocsKiezer bestanden={docsLijst} sluit={() => setDocsLijst(null)} open={async id => {
+        setDocsLijst(null);
+        try {
+          const bestand = await openDocsBestand(docsHost()!, id);
+          await openBestand(bestand.file, bestand.docs);
+        } catch (e) { meld(t("errors.openFailed", { error: String(e) }), null, "fout"); }
+      }} />}
       {opslaanDocument && (
         <OpslaanAlsDialoog
           soort={opslaanDocument.soort}

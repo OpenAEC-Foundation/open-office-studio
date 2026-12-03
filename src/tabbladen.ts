@@ -1,3 +1,4 @@
+import type { DocsBestand } from "./docsHost";
 import i18next from "./i18n/config";
 import type { Soort } from "./editors";
 import type { Bronkenmerken } from "./import/bron";
@@ -16,6 +17,7 @@ export interface DocumentTabblad {
   vingerafdruk: string | null;
   /** Bestand op schijf waar Ctrl+S naar terugschrijft (desktop); null = nog nooit opgeslagen. */
   werkbestand: Werkbestand | null;
+  docs?: DocsBestand;
   gereed: boolean;
   gewijzigd: boolean;
   exportFormaat: string;
@@ -62,6 +64,7 @@ export type TabbladActie =
       bytes: Uint8Array;
       vingerafdruk?: string | null;
       werkbestand?: Werkbestand | null;
+      docs?: DocsBestand;
       exportFormaat?: string;
       gewijzigd?: boolean;
       bron?: Bronkenmerken | null;
@@ -85,6 +88,8 @@ export type TabbladActie =
           | "exportFormaat"
           | "zoom"
           | "naam"
+          | "vingerafdruk"
+          | "docs"
           | "werkbestand"
           | "bron"
         >
@@ -199,6 +204,7 @@ export function tabbladReducer(
         soort: actie.soort,
         bytes: actie.bytes,
         vingerafdruk: actie.alsNieuw ? null : actie.vingerafdruk ?? null,
+        ...(actie.docs && !actie.alsNieuw && { docs: actie.docs }),
         werkbestand: actie.alsNieuw ? null : actie.werkbestand ?? null,
         gereed: false,
         gewijzigd: actie.alsNieuw || (actie.gewijzigd ?? false),

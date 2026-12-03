@@ -74,12 +74,21 @@ def toets_document(app, programma, lezer, doel, rapportpad, rapport):
                     beeld = subprocess.run(["screencapture", "-x", "-l", venster.stdout.strip(), pad], capture_output=True, timeout=10)
                     if beeld.returncode == 0 and pad.is_file():
                         seconden = round(time.monotonic() - begin, 2)
+                        # Vergelijk de losse vensterlaag met het door macOS samengestelde scherm op dezelfde plek.
+                        regio = subprocess.check_output([lezer, "bounds", str(pids[0])], text=True, timeout=10).strip()
+                        scherm = pad.with_stem(pad.stem + f"-scherm-{len(metingen)}")
+                        subprocess.run(["screencapture", "-x", "-R" + regio, scherm], check=True, timeout=10)
+                        schermtijd = round(time.monotonic() - begin, 2)
+                        schermtekst = subprocess.check_output([lezer, "text", scherm], text=True, timeout=20)
                         tekst = subprocess.check_output([lezer, "text", pad], text=True, timeout=20)
                         lichaam = leesbaar(tekst, doel)
                         lint = writer_lint_zichtbaar(tekst)
                         titel = subprocess.check_output([lezer, "ax-title", str(pids[0])], text=True, timeout=10).strip()
                         meting = {"seconden": seconden, "lint": lint, "documenttekst": lichaam, "axTitelNaOpname": titel,
                                   "sha256": hashlib.sha256(pad.read_bytes()).hexdigest()}
+                        meting["scherm"] = {"seconden": schermtijd, "regio": regio,
+                            "lint": writer_lint_zichtbaar(schermtekst), "documenttekst": leesbaar(schermtekst, doel),
+                            "sha256": hashlib.sha256(scherm.read_bytes()).hexdigest()}
                         metingen.append(meting)
                         if eerste is None:
                             eerste = lichaam
@@ -88,7 +97,7 @@ def toets_document(app, programma, lezer, doel, rapportpad, rapport):
                             eerste_lint = meting
                             stap["eersteLint"] = meting
                             shutil.copyfile(pad, pad.with_stem(pad.stem + "-lint"))
-                        if lichaam and lint:
+                        if lichaam and lint and meting["scherm"]["documenttekst"] and meting["scherm"]["lint"]:
                             stap.update({"pid": pids[0], "eersteOpnameLeesbaar": eerste,
                                          "secondenTotLeesbaar": seconden})
                             voor = pids

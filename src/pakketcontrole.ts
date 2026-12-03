@@ -268,7 +268,7 @@ export const MAX_SDT_DIEPTE = 27;
  * bij zeer diepe nesting vast en is daarna ook voor volgende documenten
  * onbruikbaar (#400); zo'n bestand weigeren we daarom vóór het openen.
  */
-export function sdtDiepte(xml: Uint8Array): number {
+export function sdtDiepte(xml: Uint8Array, stopBoven = Infinity): number {
   // OOXML kan ook UTF-16 gebruiken. Vermijd het ontleden van gewone onderdelen.
   const utf16 = xml[0] === 0xff || xml[0] === 0xfe || xml[0] === 0 || xml[1] === 0;
   if (!utf16 && xml.indexOf(0x73) === -1) return 0;
@@ -282,6 +282,7 @@ export function sdtDiepte(xml: Uint8Array): number {
     if (tag.sluit) diepte = Math.max(0, diepte - 1);
     else {
       diepst = Math.max(diepst, diepte + 1);
+      if (diepst > stopBoven) return diepst;
       if (!tag.leeg) diepte++;
     }
   }
@@ -331,7 +332,7 @@ export function controleerPakket(bytes: Uint8Array, soort: Soort) {
   });
   if (soort === "docx")
     for (const [naam, inhoud] of Object.entries(bestanden))
-      if (naam.startsWith("word/") && naam.endsWith(".xml") && sdtDiepte(inhoud) > MAX_SDT_DIEPTE)
+      if (naam.startsWith("word/") && naam.endsWith(".xml") && sdtDiepte(inhoud, MAX_SDT_DIEPTE) > MAX_SDT_DIEPTE)
         throw new Error(
           `Dit document bevat inhoudsbesturingselementen die meer dan ${MAX_SDT_DIEPTE} niveaus diep in elkaar zitten en kan daardoor niet veilig worden geopend.`,
         );

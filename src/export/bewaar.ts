@@ -1,3 +1,4 @@
+import { bewaarDocsBestand, docsHost, type DocsBestand } from "../docsHost";
 import type { Soort } from "../editors";
 import type { BewaarUitkomst } from "../opslag";
 import i18next from "../i18n/config";
@@ -134,7 +135,7 @@ export async function bewaarInFormaat(
   token?: string,
   /** Versleuteling en macro’s van het origineel. */
   bron?: Bronkenmerken | null,
-  extra: { ongewijzigd?: boolean } = {},
+  extra: { ongewijzigd?: boolean; docs?: DocsBestand } = {},
 ): Promise<BewaarUitkomst> {
   const formaat = uitvoerformaat(soort, keuze.ext);
   if (!formaat) throw new Error("Dit formaat wordt niet ondersteund.");
@@ -244,7 +245,13 @@ export async function bewaarInFormaat(
     };
   }
   // Gehoste bouw: de host bewaart het document zelf (src/host.ts, #109).
-  const host = officeHost();
+  const docs = docsHost();
+  if (docs && ["docx", "xlsx", "pptx", "md"].includes(keuze.ext)) {
+    const bestand = await bewaarDocsBestand(docs, extra.docs, bestandsnaam, uitvoer);
+    return bestand.id ? { status: "opgeslagen", pad: bestand.name, docs: bestand, toelichting, ifcx }
+      : { status: "download", toelichting };
+  }
+  const host = docs ? undefined : officeHost();
   if (host && HOST_SOORTEN.includes(keuze.ext)) {
     const uit = await bewaarBijHost(host, bestandsnaam, uitvoer);
     const conflict = uit.conflict

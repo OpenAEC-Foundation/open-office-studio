@@ -7,6 +7,7 @@
  * bewerking is één stap in de geschiedenis, dus `office_undo` draait haar terug. Een fout is een `Error` met een korte
  * code vooraan; een antwoord is gewone JSON. Geen netwerk, geen berichten naar buiten.
  */
+import DEFINITIES from "../../public/mcp-tools.json";
 import type { DocxEditorRef } from "@betteroffice/docx-react";
 import type { XlsxEditorApi } from "@betteroffice/xlsx-react";
 import type { PptxEditorApi } from "@betteroffice/pptx-react";
@@ -423,6 +424,19 @@ async function stand() {
   return { ...basis, gereed: false };
 }
 
+async function zoeken(args: Args) {
+  const text = tekstArg(args.zoek, "zoek")!;
+  if (!text) throw fout("ongeldig_argument", "zoek mag niet leeg zijn");
+  const e = actieveEditor();
+  if (!e) throw fout("geen_document");
+  const vraag = { text, limit: 25 };
+  const antwoord = e.soort === "docx" ? await editor("docx", "tekst").findText({ ...vraag, view: "accepted", within: { kind: "story", story: "body" } })
+    : e.soort === "xlsx" ? await editor("xlsx", "rekenblad").findText(vraag)
+    : await editor("pptx", "presentatie").findText(vraag);
+  if (!antwoord.ok) throw weigering(antwoord.failure);
+  return { matches: antwoord.matches.map(m => ({ ...m, text: m.text.slice(0, 300) })), truncated: antwoord.truncated };
+}
+
 async function ongedaanMaken() {
   const e = actieveEditor();
   if (!e) throw fout("geen_document", "open eerst een document");
@@ -435,128 +449,9 @@ async function ongedaanMaken() {
 
 // ── Definities ─────────────────────────────────────────────────────────────
 
-const leeg = { type: "object", properties: {}, additionalProperties: false };
-const bladArg = { type: ["string", "integer"], description: "Bladnaam of bladnummer (1 = eerste); zonder: het actieve blad." };
-
-const DEFINITIES: AppToolDefinitie[] = [
-  {
-    name: "office_stand",
-    description: "Het open document: naam, soort (docx, xlsx of pptx), alleen-lezen, aantal pagina's/alinea's, bladen of dia's, en de selectie.",
-    inputSchema: leeg,
-  },
-  {
-    name: "office_tekst_lezen",
-    description: "Tekstdocument: lees alinea's met nummer, tekst, stijl en kopniveau.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        vanaf: { type: "integer", minimum: 1, description: "Eerste alinea (1 = begin)." },
-        aantal: { type: "integer", minimum: 1, description: `Aantal alinea's, standaard ${STANDAARD_ALINEAS}.` },
-      },
-      additionalProperties: false,
-    },
-  },
-  {
-    name: "office_tekst_invoegen",
-    description: "Tekstdocument: voeg nieuwe alinea's in (elke regel wordt een alinea) na alinea `na`; 0 = vooraan, zonder = achteraan.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        tekst: { type: "string" },
-        na: { type: "integer", minimum: 0 },
-      },
-      required: ["tekst"],
-      additionalProperties: false,
-    },
-  },
-  {
-    name: "office_tekst_vervangen",
-    description: "Tekstdocument: vervang `zoek` door `door` (exact, hoofdlettergevoelig; `alles` voor elke plek), of geef `alinea` en `tekst` om een hele alinea te vervangen.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        zoek: { type: "string" },
-        door: { type: "string" },
-        alles: { type: "boolean" },
-        alinea: { type: "integer", minimum: 1 },
-        tekst: { type: "string" },
-      },
-      additionalProperties: false,
-    },
-  },
-  {
-    name: "office_cellen_lezen",
-    description: `Rekenblad: lees de cellen van een bereik (zonder: het gebruikte deel van het blad), als getoonde tekst plus formules; hooguit ${MAX_CELLEN} cellen.`,
-    inputSchema: {
-      type: "object",
-      properties: { blad: bladArg, bereik: { type: "string", description: "Bijvoorbeeld A1:D20." } },
-      additionalProperties: false,
-    },
-  },
-  {
-    name: "office_cellen_zetten",
-    description: "Rekenblad: zet waarden vanaf cel `cel`, rij voor rij. Tekst die met = begint is een formule (Engelse functienamen, komma als scheidingsteken); null maakt een cel leeg. Geeft het resultaat terug.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        blad: bladArg,
-        cel: { type: "string", description: "Linkerbovencel, bijvoorbeeld B2." },
-        waarden: {
-          type: "array",
-          items: { type: "array", items: { type: ["string", "number", "boolean", "null"] } },
-          description: 'Rijen met waarden, bijvoorbeeld [["Aantal", 3], ["Totaal", "=SUM(B1:B1)"]].',
-        },
-      },
-      required: ["cel", "waarden"],
-      additionalProperties: false,
-    },
-  },
-  {
-    name: "office_dias_lezen",
-    description: "Presentatie: lees de tekst per dia, per tekstvak, met de notities.",
-    inputSchema: {
-      type: "object",
-      properties: { dia: { type: "integer", minimum: 1, description: "Alleen deze dia (1 = eerste)." } },
-      additionalProperties: false,
-    },
-  },
-  {
-    name: "office_dia_tekst",
-    description: "Presentatie: vervang de tekst van tekstvak `vak` op dia `dia` door `tekst` (vaknummers uit office_dias_lezen), of vervang `zoek` door `door` op die dia.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        dia: { type: "integer", minimum: 1 },
-        vak: { type: "integer", minimum: 1 },
-        tekst: { type: "string" },
-        zoek: { type: "string" },
-        door: { type: "string" },
-      },
-      required: ["dia"],
-      additionalProperties: false,
-    },
-  },
-  {
-    name: "office_dia_toevoegen",
-    description: "Presentatie: voeg een dia toe na dia `na` (zonder: achteraan) met de indeling van die dia; `teksten` vult de tekstvakken op volgorde (zo nodig in nieuwe tekstvakken). Kan meer dan één ongedaan-stap zijn (zie ongedaanStappen).",
-    inputSchema: {
-      type: "object",
-      properties: {
-        na: { type: "integer", minimum: 1 },
-        teksten: { type: "array", items: { type: "string" } },
-      },
-      additionalProperties: false,
-    },
-  },
-  {
-    name: "office_undo",
-    description: "Maak de laatste bewerking in het open document ongedaan.",
-    inputSchema: leeg,
-  },
-];
-
 const UITVOERING: Record<string, (args: Args) => Promise<unknown>> = {
   office_stand: stand,
+  office_zoeken: zoeken,
   office_tekst_lezen: tekstLezen,
   office_tekst_invoegen: tekstInvoegen,
   office_tekst_vervangen: tekstVervangen,
