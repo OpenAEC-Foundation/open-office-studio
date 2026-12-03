@@ -62,6 +62,7 @@ def toets_document(app, programma, lezer, doel, rapportpad, rapport):
         eerste = None
         eerste_lint = None
         metingen = []
+        doelregio = None
         stap = {"writer": fase, "formaat": doel.suffix[1:], "bronSha256": bronhash,
                 "vorigProcesAfgeslotenVia": afsluiting, "opnamen": metingen}
         rapport["stappen"].append(stap)
@@ -71,11 +72,22 @@ def toets_document(app, programma, lezer, doel, rapportpad, rapport):
             if len(pids) == 1 and pids != voor:
                 venster = subprocess.run([lezer, "window", str(pids[0])], capture_output=True, text=True, timeout=10)
                 if venster.returncode == 0:
+                    if doelregio is None:
+                        passend = subprocess.run([lezer, "fit", str(pids[0])], capture_output=True, text=True, timeout=10)
+                        if passend.returncode:
+                            time.sleep(.25)
+                            continue
+                        doelregio = passend.stdout.strip()
+                        stap["gevraagdeVensterregio"] = doelregio
+                    regio = subprocess.check_output([lezer, "bounds", str(pids[0])], text=True, timeout=10).strip()
+                    stap["gemetenVensterregio"] = regio
+                    if regio != doelregio:
+                        time.sleep(.25)
+                        continue
                     beeld = subprocess.run(["screencapture", "-x", "-l", venster.stdout.strip(), pad], capture_output=True, timeout=10)
                     if beeld.returncode == 0 and pad.is_file():
                         seconden = round(time.monotonic() - begin, 2)
                         # Vergelijk de losse vensterlaag met het door macOS samengestelde scherm op dezelfde plek.
-                        regio = subprocess.check_output([lezer, "bounds", str(pids[0])], text=True, timeout=10).strip()
                         scherm = pad.with_stem(pad.stem + f"-scherm-{len(metingen)}")
                         subprocess.run(["screencapture", "-x", "-R" + regio, scherm], check=True, timeout=10)
                         schermtijd = round(time.monotonic() - begin, 2)

@@ -26,6 +26,23 @@ case "window", "bounds":
         else { throw ProbeError.noWindow }
         print([x, y, w, h].map { String($0.intValue) }.joined(separator: ","))
     } else { print(id) }
+case "fit":
+    // The full ribbon and page must fit on the actual virtual display for both captures.
+    guard let pid = Int32(args[2]), AXIsProcessTrusted() else { throw ProbeError.noWindow }
+    let app = AXUIElementCreateApplication(pid)
+    var value: CFTypeRef?
+    guard AXUIElementCopyAttributeValue(app, kAXFocusedWindowAttribute as CFString, &value) == .success,
+          let focused = value else { exit(1) }
+    let window = focused as! AXUIElement
+    let screen = CGDisplayBounds(CGMainDisplayID())
+    var size = CGSize(width: min(1000, screen.width - 24), height: min(668, screen.height - 64))
+    var origin = CGPoint(x: screen.minX + 12, y: screen.minY + 31)
+    guard size.width >= 800, size.height >= 600,
+          let dimensions = AXValueCreate(.cgSize, &size), let position = AXValueCreate(.cgPoint, &origin),
+          AXUIElementSetAttributeValue(window, kAXSizeAttribute as CFString, dimensions) == .success,
+          AXUIElementSetAttributeValue(window, kAXPositionAttribute as CFString, position) == .success
+    else { throw ProbeError.noWindow }
+    print([origin.x, origin.y, size.width, size.height].map { String(Int($0)) }.joined(separator: ","))
 case "ax-title":
     guard let pid = Int32(args[2]) else { throw ProbeError.invalidArguments }
     guard AXIsProcessTrusted() else { print("unavailable"); break }
