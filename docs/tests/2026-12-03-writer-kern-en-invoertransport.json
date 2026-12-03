@@ -1,0 +1,370 @@
+{
+  "datum": "2026-12-03",
+  "stap": "Resterende U-invoer begrensd geprofileerd; kernquerygrenzen en toetsenverzender van renderlijstwachttijd gescheiden",
+  "productbron_ongewijzigd": true,
+  "basis_commit": "17b0ade2c7bf055ba0c8eb1df19eb107e6aec414",
+  "binary_sha256": "9d8c422d07058a5785feb8518e438cb5441aefb5605d069e97553cc76abdc428",
+  "scope": "Gewone Linux x86_64/schema2/269db-kern/geen journaalfeature. Bestaande U-binary, geen nieuwe build.",
+  "native_proeven": {
+    "geslaagd": true,
+    "native": [
+      {
+        "ronde": 1,
+        "1110_extra_tekens": true,
+        "128_tabellen_XML_exact": true,
+        "styles_settings_bytegelijk": true,
+        "bronkopie_exact": true,
+        "UndoRedo_bronexact": true,
+        "selectie_8_posities": true
+      },
+      {
+        "ronde": 2,
+        "1110_extra_tekens": true,
+        "128_tabellen_XML_exact": true,
+        "styles_settings_bytegelijk": true,
+        "bronkopie_exact": true,
+        "UndoRedo_bronexact": true,
+        "selectie_8_posities": true
+      },
+      {
+        "ronde": 3,
+        "1110_extra_tekens": true,
+        "128_tabellen_XML_exact": true,
+        "styles_settings_bytegelijk": true,
+        "bronkopie_exact": true,
+        "UndoRedo_bronexact": true,
+        "selectie_8_posities": true
+      },
+      {
+        "ronde": 4,
+        "1110_extra_tekens": true,
+        "128_tabellen_XML_exact": true,
+        "styles_settings_bytegelijk": true,
+        "bronkopie_exact": true,
+        "UndoRedo_bronexact": true,
+        "selectie_8_posities": true
+      }
+    ],
+    "vensters": [
+      {
+        "ronde": 1,
+        "label": "invoer-vroeg",
+        "gevraagde_duur_ms": 800,
+        "snapshot_bracket_ms": 1342,
+        "keydown_toename": 80,
+        "body_tekens_toename": 44,
+        "bronversie_voor": "58052caa24706ba8-2",
+        "bronversie_na": "58052caa24706ba8-9",
+        "samples": 270,
+        "samplerklokwaarden": [
+          0
+        ]
+      },
+      {
+        "ronde": 2,
+        "label": "invoer-midden",
+        "gevraagde_duur_ms": 800,
+        "snapshot_bracket_ms": 1275.0000000000036,
+        "keydown_toename": 141,
+        "body_tekens_toename": 147,
+        "bronversie_voor": "4b46f9cdab5de291-21",
+        "bronversie_na": "4b46f9cdab5de291-32",
+        "samples": 347,
+        "samplerklokwaarden": [
+          0
+        ]
+      },
+      {
+        "ronde": 3,
+        "label": "invoer-laat",
+        "gevraagde_duur_ms": 800,
+        "snapshot_bracket_ms": 1182,
+        "keydown_toename": 190,
+        "body_tekens_toename": 202,
+        "bronversie_voor": "0576fd4c9db74d17-54",
+        "bronversie_na": "0576fd4c9db74d17-65",
+        "samples": 331,
+        "samplerklokwaarden": [
+          0
+        ]
+      }
+    ],
+    "cache_waarnemingen": [],
+    "beelden": [
+      {
+        "ronde": 1,
+        "documentvak": [
+          300,
+          184,
+          1430,
+          979
+        ],
+        "RGB_exact": true,
+        "hele_verschil_bbox": null
+      },
+      {
+        "ronde": 2,
+        "documentvak": [
+          300,
+          184,
+          1430,
+          979
+        ],
+        "RGB_exact": true,
+        "hele_verschil_bbox": null
+      },
+      {
+        "ronde": 3,
+        "documentvak": [
+          300,
+          184,
+          1430,
+          979
+        ],
+        "RGB_exact": true,
+        "hele_verschil_bbox": null
+      },
+      {
+        "ronde": 4,
+        "documentvak": [
+          300,
+          184,
+          1430,
+          979
+        ],
+        "RGB_exact": true,
+        "hele_verschil_bbox": null
+      }
+    ],
+    "normale_controle_4": true,
+    "grenzen": [
+      "Geen productbronwijziging, nieuwe build of nieuwe binary. Geen prestatieclaim uit de geprofileerde processen.",
+      "800ms is de gevraagde wachttijd. Voor/na-snapshots begrenzen de fase en bevatten protocol-/planningskosten; samplerklokken zijn nul. Geen precieze tijdlijn, exclusieve CPUtijd of exacte functieaanroepaantallen uit samples.",
+      "Vier documentcroppen en27grepen zijn geen gehele-interface-/65pagina- of volledige-pakketbyteacceptatie."
+    ]
+  },
+  "kernexports_samples": {
+    "geslaagd": true,
+    "ronden": [
+      {
+        "ronde": "1-U",
+        "samples": 270,
+        "WASM_leaf": 82,
+        "onder_paragraph_spans": 42,
+        "onder_set_selection": 19,
+        "onder_apply_local_update": 11,
+        "buildStory_JS_leaf": 9,
+        "leaf_bron": "Expliciete .wasm-function als eerste frame, dichtstbijzijnde JS-ancestor exact aan UTF16/bundel gebonden; native interne functienummers niet gesymboliseerd."
+      },
+      {
+        "ronde": "2-U",
+        "samples": 347,
+        "WASM_leaf": 160,
+        "onder_paragraph_spans": 81,
+        "onder_set_selection": 36,
+        "onder_apply_local_update": 17,
+        "buildStory_JS_leaf": 14,
+        "leaf_bron": "Expliciete .wasm-function als eerste frame, dichtstbijzijnde JS-ancestor exact aan UTF16/bundel gebonden; native interne functienummers niet gesymboliseerd."
+      },
+      {
+        "ronde": "3-U",
+        "samples": 331,
+        "WASM_leaf": 130,
+        "onder_paragraph_spans": 73,
+        "onder_set_selection": 29,
+        "onder_apply_local_update": 16,
+        "buildStory_JS_leaf": 14,
+        "leaf_bron": "Expliciete .wasm-function als eerste frame, dichtstbijzijnde JS-ancestor exact aan UTF16/bundel gebonden; native interne functienummers niet gesymboliseerd."
+      }
+    ],
+    "grenzen": [
+      "Geen precieze tijdlijn of CPUpercentages: alle samplerklokken nul.",
+      "Leafsamples zijn samples, geen API-aanroepen. Dichtstbijzijnde JS-wrapper bindt exportgrens, geen interne Rust-functie.",
+      "Vroege/midden/late vensters zijn verschillende processen en geen gepaarde T/U-prestatieacceptatie."
+    ]
+  },
+  "bronbinding": "Alle geprofileerde JS-frames aan kleinste AST-functie op exacte UTF16-offset in de runtime opgehaalde en aan bevroren U-dist gehashte bronbytes gebonden. Rust/WASM-leaf is expliciet .wasm-function als eerste frame, dichtstbijzijnde JS-ancestor duidt exportgrens. Geen symbolisatie van interne Rust-functienummers.",
+  "callers": {
+    "paragraph_spans": "WASM-export → paragraphSpans JSON-wrapper → invoerpositiemap → l6/selectielezing → invoercomponentcallback; voorbeelden per venster in het archief.",
+    "set_selection": "WASM-export → setSelection-wrapper → plak/invoerbatch; voorbeelden per venster in het archief."
+  },
+  "JS_rootbouw_leafsamples": [
+    9,
+    14,
+    14
+  ],
+  "interpretatie": [
+    "Onder paragraph_spans zijn42/81/73WASM-leafsamples zichtbaar en onder set_selection19/36/29; deze grenzen keren in alle drie vensters terug.",
+    "Alle samplerklokken nul; geen exacte tijdlijn, CPUpercentages, API-aanroepaantallen of volledige hoofdoorzaak uit samples.",
+    "Vensters gevraagd800ms bij startvertraging0/3/6s; snapshots begrenzen1342/1275/1182ms en omvatten protocol/planning. Laatste venster kan ook eindverwerking bevatten.",
+    "Geen gepaarde T/U-prestatieacceptatie en geen nieuwe cache/SDK-/kernwijziging."
+  ],
+  "transport_native_controle": {
+    "geslaagd": true,
+    "native": [
+      {
+        "ronde": 1,
+        "variant": "U",
+        "1110_extra_tekens": true,
+        "128_tabellen_XML_exact": true,
+        "styles_settings_bytegelijk": true,
+        "bronkopie_exact": true,
+        "UndoRedo_bronexact": true,
+        "selectie_8_posities": true,
+        "grepen": 27
+      },
+      {
+        "ronde": 2,
+        "variant": "U",
+        "1110_extra_tekens": true,
+        "128_tabellen_XML_exact": true,
+        "styles_settings_bytegelijk": true,
+        "bronkopie_exact": true,
+        "UndoRedo_bronexact": true,
+        "selectie_8_posities": true,
+        "grepen": 27
+      }
+    ],
+    "probes": [],
+    "gewone_twee_U_met_transportcontrole": [
+      {
+        "ronde": 1,
+        "variant": "U",
+        "invoer_ms": 9418.999999999996,
+        "selectie_ms": 972
+      },
+      {
+        "ronde": 2,
+        "variant": "U",
+        "invoer_ms": 9093,
+        "selectie_ms": 991
+      }
+    ],
+    "gemiddelden": {
+      "U": {
+        "invoer_ms": 9255.999999999998,
+        "selectie_ms": 981.5
+      }
+    },
+    "beelden": [
+      {
+        "ronde": 1,
+        "documentvak": [
+          300,
+          184,
+          1430,
+          979
+        ],
+        "RGB_exact": true,
+        "hele_beeldverschil_bbox": [
+          11,
+          4,
+          126,
+          34
+        ]
+      },
+      {
+        "ronde": 2,
+        "documentvak": [
+          300,
+          184,
+          1430,
+          979
+        ],
+        "RGB_exact": true,
+        "hele_beeldverschil_bbox": [
+          11,
+          4,
+          126,
+          34
+        ]
+      }
+    ],
+    "grenzen": [
+      "Twee eigen U-processen met tijdelijke textarea-controle vooraf en daarna gewone Writer-invoer, geen profiler of methodevervanging.",
+      "Beide eigen DOCX-kopieën,128tabellen,styles/settings,bronexacte UndoRedo enselectie8gecontroleerd;27DOM-grepen en twee documentvakken exact aan gewone U-controle.",
+      "Tekstvak en Writer verschillen in eventpad/batching/rendering. Geen aftrekbare transportbaseline, snelheids-, fysieke paint-/FPS-, volledige-interface-/65pagina- of oorspronkelijke-pakketbyteacceptatie."
+    ]
+  },
+  "transport": {
+    "geslaagd": true,
+    "ronden": [
+      {
+        "ronde": 1,
+        "tekstvak_1110_tot_twee_raf_ms": 11759,
+        "tekstvak_verzender_wall_ms": 1896,
+        "tekstvak_acht_selectie_tot_twee_raf_ms": 241.00000000000364,
+        "Writer_1110_tot_renderlijst_en_twee_raf_ms": 9418.999999999996,
+        "Writer_laatste_keyup_tot_bron_ms": 124,
+        "Writer_laatste_keyup_tot_renderlijst_en_twee_raf_ms": 2604,
+        "Writer_acht_selectie_tot_twee_raf_ms": 972,
+        "bron_selectie_versie_exact_bij_tekstvak_en_opruimen": true
+      },
+      {
+        "ronde": 2,
+        "tekstvak_1110_tot_twee_raf_ms": 11324,
+        "tekstvak_verzender_wall_ms": 1899,
+        "tekstvak_acht_selectie_tot_twee_raf_ms": 236.00000000000364,
+        "Writer_1110_tot_renderlijst_en_twee_raf_ms": 9093,
+        "Writer_laatste_keyup_tot_bron_ms": 162,
+        "Writer_laatste_keyup_tot_renderlijst_en_twee_raf_ms": 2529,
+        "Writer_acht_selectie_tot_twee_raf_ms": 991,
+        "bron_selectie_versie_exact_bij_tekstvak_en_opruimen": true
+      }
+    ],
+    "grenzen": [
+      "Zelfde eigen native WebView en app met een tijdelijk eenvoudig textarea-element; globale apphandlers blijven aanwezig. Geen kale OS-/toetsenverzenderbenchmark.",
+      "Tekstvak en Writer verschillen in eventafhandeling, batching en rendering. Geen aftrekbare vaste transportkosten of algemene snelheidsvergelijking.",
+      "Verzender-walltijd eindigt vóór browserverwerking; beide worden afzonderlijk vastgelegd.",
+      "Writer-eindcriterium is eindtekst in de geobserveerde committed renderlijst plus twee rAF, geen fysieke pixels/paint/FPS. Committed React-root kan achterlopen op work-in-progress.",
+      "Geen prestatieverbetering of volledige verklaring van de ernstige lag uit deze twee processen."
+    ]
+  },
+  "betekenis_transport": [
+    "Een 1110-toetsenproef tot bron/renderlijst bevat verzending, browserqueue, events, bronwerk, rendererwerk en inspectie. Zij bewijst op zichzelf geen even grote Writer-specifieke rekentijd.",
+    "Het tijdelijke gewone textarea-veld in dezelfde app is geen kale OS-baseline: globale apphandlers blijven aanwezig, eventpad/batching/rendering verschillen. Tekstvak kan daarom niet als constante van Writer worden afgetrokken.",
+    "Writer heeft in twee proeven na laatste keyup124/162ms tot bronflush en2604/2529ms tot eindtekst in committed renderlijst plus twee rAF. Dit begrenst een resterend traject, maar bewijst geen fysieke painttijd of oorzakelijke worker-/Reactvertraging.",
+    "Acht selectieposities: textarea241/236ms, Writer972/991ms. Geen gelijkstelling van hun renderingpaden of volledige selectielagverklaring."
+  ],
+  "visueel": {
+    "handmatig_bekeken": "profielen-U/native-4-U/selectie-gereed.png",
+    "zes_documentvakken_RGB_exact_aan_U_controle": true,
+    "documentvak": [
+      300,
+      184,
+      1430,
+      979
+    ],
+    "DOM_grepen": 27,
+    "grens": "Geen alle65pagina’s-, volledige-interface-, oorspronkelijke-pakketbyte- of fysieke paint-/FPSacceptatie. Statusselectieteller1bij8bronposities zichtbaar en open."
+  },
+  "behoud": {
+    "geslaagd": true,
+    "referenties_exact": 127,
+    "standaarddist_byte_mode_mtime": 529,
+    "SDK_exact_aan_U": true,
+    "productbron_exact_aan_geteste_U": true,
+    "vendor_kern_exact": true,
+    "geen_productcode_of_build_gewijzigd": true
+  },
+  "controles_niet_opnieuw": [
+    "Geen productbron gewijzigd: frontend-/Rust-testsuite, TypeScript, frontend-/nativebouw niet opnieuw uitgevoerd. Eerdere U-controles blijven apart.",
+    "Geen Windows/macOS/ARM, andere edities/schema’s, installers/release/CI, echte-host-journaal of fysieke IME-/paint-/FPSacceptatie.",
+    "Geen nieuwe splits-/samenvoeg-/rijsleep-/preview-/gezamenlijke mutatie/UndoRedo/laad/herstelrace-acceptatie."
+  ],
+  "volgende_concrete_stap": "Meet op dezelfde U-basis de staart ná laatste invoertoets apart: bronversie, workerantwoord, publicatie en geobserveerde renderlijstgrenzen. Meet paragraphSpans en setSelection aan hun echte API-grens met behoud van resultaten; valideer een eventuele compacte Rust-paragraafkaart tegen volledige oude uitvoer voor UTF16, pilcrows, embeds, tabellen, bronmutatie/UndoRedo/load/herstel. Geen bron-/previewcache uitsluitend uit deze samples.",
+  "open": [
+    "Ernstige invoer-/selectielag en eerdere15839ms-uitschieter.",
+    "Statusselectieteller1of2bij8posities.",
+    "Gezamenlijke mutatie/UndoRedo/laad/herstelrace.",
+    "Overige issues/Rust daarna; Database laatst."
+  ],
+  "issue_of_migratiegebied_voltooid": false,
+  "bewijsarchief": {
+    "pad": "docs/tests/2026-12-03-writer-kern-en-invoertransport.tar.gz",
+    "sha256": "6e7563934fb48b4805f464b2ba4225c5cbf1ff7574b2c5688a0f41a1f201c5c1",
+    "bytes": 8748167,
+    "leden": 86,
+    "ieder_lid_bytegelijk_gecontroleerd": true
+  }
+}
