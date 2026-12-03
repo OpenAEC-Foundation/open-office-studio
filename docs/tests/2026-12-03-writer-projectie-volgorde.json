@@ -1,0 +1,794 @@
+{
+  "datum": "2026-12-03",
+  "stap": "Writer-projectie vernieuwen vóór de eerste afgeleide selectielezing",
+  "basis_commit": "95265edb24e7361144657d393d1951380d60baed",
+  "basis_code_commit": "aa8ee3f33c5ef4293fb544facd40342f46fd66dd",
+  "scope": {
+    "platform": "gewone Linux x86_64",
+    "schema": 2,
+    "versie": "2026.45.52",
+    "kern": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81",
+    "journaalfeature": false,
+    "variant": "U op T",
+    "binary": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/projectie-volgorde-bron/open-office-studio-projectie-volgorde",
+    "binary_sha256": "9d8c422d07058a5785feb8518e438cb5441aefb5605d069e97553cc76abdc428"
+  },
+  "bron": {
+    "hashes": {
+      "patches/@betteroffice__docx-react@0.5.1.patch": "ff4d34b9b7720ea2b358cd8cb0e7b024301e46dde8e25101e7d5132e35a80b6f",
+      "pnpm-lock.yaml": "11b82ffa653c2da4c402d6b1bb9b2a8b6a75ae1793b1b8076afbb1c6ffe00fc0",
+      "src/tekst/projectie-publicatie.test.ts": "5a0ac6fab1577d9319f768deec585033670dc6fd15cdc5b073c3770e4a3b67b2"
+    },
+    "SDK": {
+      "verschil_tov_T": [
+        "dist/index.mjs"
+      ],
+      "geinstalleerde_SDK_exact_aan_nieuwe_patch": true,
+      "nieuw_index_sha256": "a5689fae2b418f8ac838debb21e5c6c4dd1e04d26d336b788fe0af4c4aab3a5b"
+    },
+    "patch_toepassing": {
+      "oude_patchhash": "664f3460d7ba2f7a45bba06d960cf0b8b809cc7e19085605a4a9b86feb4eb81c",
+      "nieuwe_patchhash": "ff4d34b9b7720ea2b358cd8cb0e7b024301e46dde8e25101e7d5132e35a80b6f",
+      "gewijzigde_packagebestanden": [
+        "dist/chunk-LZ2DPBZ6.mjs",
+        "dist/index.d.mts",
+        "dist/index.mjs",
+        "dist/openaec-lijst.mjs",
+        "dist/openaec-navigatietekst.mjs",
+        "dist/openaec-plakken.d.mts",
+        "dist/openaec-plakken.mjs",
+        "dist/openaec-renderer.d.mts",
+        "dist/openaec-renderer.mjs",
+        "dist/openaec-selectie.d.mts",
+        "dist/openaec-selectie.mjs",
+        "dist/openaec-tekst.d.mts",
+        "dist/openaec-tekst.mjs"
+      ],
+      "verse_toepassing_exact": true,
+      "SDK_wijziging_tov_T": [
+        "dist/index.mjs"
+      ]
+    },
+    "gedrag": [
+      "Beide bestaande invoer-epochverhogingen blijven behouden. De tweede gaat vóór de eerste displayselectielezing van de invoercomponent, in plaats van na afgeleide selectielezingen.",
+      "Optionele private voorbereiding geeft een expliciete vlag door aan de bestaande parentcallback; parent verhoogt zelf als voorbereiding ontbreekt.",
+      "Zelfstandige remote-renderaanmelding invalideert nog steeds. Statusvolgnummer, renderverzoek en publicatie behouden hun volgorde.",
+      "Geen versiecache of verruimd hergebruik; replica-ready-, load-/sessiewissel- en preview-invalidaties niet verwijderd. Alleen SDK dist/index.mjs verschilt inhoudelijk van T."
+    ]
+  },
+  "causaliteit_T": {
+    "bron": "diagnose-T/ in het archief",
+    "epoch_routes": [
+      "publishDirectInput gevolgd door eerste root",
+      "late renderaanmelding gevolgd door tweede root"
+    ],
+    "native_trace_versies": 63,
+    "grens": "Tijdelijke getter/setter op de unieke onbevroren numerieke epochref geeft iedere waarde door; herstel bewaart de bijgewerkte huidige waarde, niet de beginwaarde."
+  },
+  "native_U": {
+    "bronversies": 61,
+    "epoch_writes": 122,
+    "root_buildStory": 61,
+    "body_paragraphSpans": 62,
+    "patroon": [
+      "epoch",
+      "epoch",
+      "root"
+    ],
+    "native_T_vergelijking": {
+      "bronversies": 64,
+      "epoch_writes": 128,
+      "root_buildStory": 128,
+      "body_paragraphSpans": 65,
+      "patroon": [
+        "epoch",
+        "root",
+        "epoch",
+        "root"
+      ]
+    },
+    "per_root": {
+      "verhalen": 769,
+      "nodes": 1793,
+      "tabellen": 128,
+      "deeloproepen": 768
+    },
+    "selectie_acht_ShiftLeft": "Geen epochverhoging, rootbouw of bodyparagraaflezing in beide probeprocessen.",
+    "bronbinding": "Alle opgeslagen runtimecallsites via exacte UTF16-offset aan kleinste AST-functie in bijbehorende gehashte T- of U-bundel gebonden. Geen koppeling van U-stacks aan T-bytes.",
+    "grens": "Doorstuur-/stack-/JSON-metingen voegen kosten toe; geen snelheidsacceptatie uit probeprocessen."
+  },
+  "controles": {
+    "contract_T": {
+      "geslaagd": 5,
+      "mislukt": 3,
+      "code": 1
+    },
+    "contract_eerste_kandidaat_zes": {
+      "geslaagd": 6,
+      "code": 0
+    },
+    "contract_eerste_kandidaat_met_producent": {
+      "geslaagd": 7,
+      "mislukt": 1,
+      "code": 1
+    },
+    "contract_definitief": {
+      "geslaagd": 8,
+      "code": 0
+    },
+    "typescript_definitief": {
+      "code": 0
+    },
+    "volledige_suite_definitief": {
+      "geslaagd": 2572,
+      "overgeslagen": 4,
+      "bestanden_geslaagd": 243,
+      "bestanden_overgeslagen": 1,
+      "code": 0,
+      "workers": 2,
+      "verruimde_tijdslimieten": false
+    },
+    "pnpm_definitief": {
+      "frozen_lockfile": true,
+      "scripts_uitgeschakeld": true,
+      "beleid_entries": 351,
+      "beleid_geslaagd": true,
+      "offline_metadata_onvolledig": true,
+      "opgelost_met_netwerk": true
+    },
+    "frontendbouw_definitief": {
+      "code": 0,
+      "uitvoer": "private dist, 529 bestanden"
+    },
+    "nativebouw_definitief": {
+      "code": 0,
+      "duur_s": 164.34410233981907,
+      "opdracht": [
+        "cargo",
+        "build",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "--release",
+        "--locked",
+        "--offline",
+        "--features",
+        "tauri/custom-protocol"
+      ],
+      "programma": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/projectie-volgorde-bron/open-office-studio-projectie-volgorde",
+      "sha256": "9d8c422d07058a5785feb8518e438cb5441aefb5605d069e97553cc76abdc428",
+      "frontend_uit_productbron": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/projectie-volgorde-bron/dist"
+    },
+    "native_controle": {
+      "geslaagd": true,
+      "native": [
+        {
+          "ronde": 1,
+          "variant": "U",
+          "1110_extra_tekens": true,
+          "128_tabellen_XML_exact": true,
+          "styles_settings_bytegelijk": true,
+          "bronkopie_exact": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "grepen": 27
+        },
+        {
+          "ronde": 2,
+          "variant": "T",
+          "1110_extra_tekens": true,
+          "128_tabellen_XML_exact": true,
+          "styles_settings_bytegelijk": true,
+          "bronkopie_exact": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "grepen": 27
+        },
+        {
+          "ronde": 3,
+          "variant": "T",
+          "1110_extra_tekens": true,
+          "128_tabellen_XML_exact": true,
+          "styles_settings_bytegelijk": true,
+          "bronkopie_exact": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "grepen": 27
+        },
+        {
+          "ronde": 4,
+          "variant": "U",
+          "1110_extra_tekens": true,
+          "128_tabellen_XML_exact": true,
+          "styles_settings_bytegelijk": true,
+          "bronkopie_exact": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "grepen": 27
+        },
+        {
+          "ronde": 5,
+          "variant": "U",
+          "1110_extra_tekens": true,
+          "128_tabellen_XML_exact": true,
+          "styles_settings_bytegelijk": true,
+          "bronkopie_exact": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "grepen": 27
+        },
+        {
+          "ronde": 6,
+          "variant": "T",
+          "1110_extra_tekens": true,
+          "128_tabellen_XML_exact": true,
+          "styles_settings_bytegelijk": true,
+          "bronkopie_exact": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "grepen": 27
+        }
+      ],
+      "probes": [
+        {
+          "ronde": 1,
+          "variant": "U",
+          "fase": "invoer",
+          "aanroepen": {
+            "epoch-write": 122,
+            "body-paragraphSpans": 62,
+            "root-buildStory": 61
+          },
+          "native_versies": 61,
+          "patroon": [
+            "epoch-write",
+            "epoch-write",
+            "root-buildStory"
+          ],
+          "descriptors_met_bijgewerkte_epoch_hersteld": true
+        },
+        {
+          "ronde": 1,
+          "variant": "U",
+          "fase": "selectie",
+          "aanroepen": {},
+          "native_versies": 0,
+          "patroon": [],
+          "descriptors_met_bijgewerkte_epoch_hersteld": true
+        },
+        {
+          "ronde": 2,
+          "variant": "T",
+          "fase": "invoer",
+          "aanroepen": {
+            "epoch-write": 128,
+            "body-paragraphSpans": 65,
+            "root-buildStory": 128
+          },
+          "native_versies": 64,
+          "patroon": [
+            "epoch-write",
+            "root-buildStory",
+            "epoch-write",
+            "root-buildStory"
+          ],
+          "descriptors_met_bijgewerkte_epoch_hersteld": true
+        },
+        {
+          "ronde": 2,
+          "variant": "T",
+          "fase": "selectie",
+          "aanroepen": {},
+          "native_versies": 0,
+          "patroon": [],
+          "descriptors_met_bijgewerkte_epoch_hersteld": true
+        }
+      ],
+      "ongeprofileerde_TUUT_reeks": [
+        {
+          "ronde": 3,
+          "variant": "T",
+          "invoer_ms": 9574.000000000004,
+          "selectie_ms": 1235.0000000000073
+        },
+        {
+          "ronde": 4,
+          "variant": "U",
+          "invoer_ms": 10586,
+          "selectie_ms": 1016
+        },
+        {
+          "ronde": 5,
+          "variant": "U",
+          "invoer_ms": 9996,
+          "selectie_ms": 1166.9999999999927
+        },
+        {
+          "ronde": 6,
+          "variant": "T",
+          "invoer_ms": 9827.000000000004,
+          "selectie_ms": 1047
+        }
+      ],
+      "gemiddelden": {
+        "T": {
+          "invoer_ms": 9700.500000000004,
+          "selectie_ms": 1141.0000000000036
+        },
+        "U": {
+          "invoer_ms": 10291,
+          "selectie_ms": 1091.4999999999964
+        }
+      },
+      "beelden": [
+        {
+          "ronde": 1,
+          "documentvak": [
+            300,
+            184,
+            1430,
+            979
+          ],
+          "RGB_exact": true,
+          "hele_beeldverschil_bbox": null
+        },
+        {
+          "ronde": 2,
+          "documentvak": [
+            300,
+            184,
+            1430,
+            979
+          ],
+          "RGB_exact": true,
+          "hele_beeldverschil_bbox": null
+        },
+        {
+          "ronde": 3,
+          "documentvak": [
+            300,
+            184,
+            1430,
+            979
+          ],
+          "RGB_exact": true,
+          "hele_beeldverschil_bbox": null
+        },
+        {
+          "ronde": 4,
+          "documentvak": [
+            300,
+            184,
+            1430,
+            979
+          ],
+          "RGB_exact": true,
+          "hele_beeldverschil_bbox": null
+        },
+        {
+          "ronde": 5,
+          "documentvak": [
+            300,
+            184,
+            1430,
+            979
+          ],
+          "RGB_exact": true,
+          "hele_beeldverschil_bbox": [
+            11,
+            4,
+            800,
+            997
+          ]
+        },
+        {
+          "ronde": 6,
+          "documentvak": [
+            300,
+            184,
+            1430,
+            979
+          ],
+          "RGB_exact": true,
+          "hele_beeldverschil_bbox": null
+        }
+      ],
+      "grenzen": [
+        "Probetellingen zijn onderliggende API-lezingen; root-/stack-/JSON-lezingen voegen kosten toe. Geen prestatieclaim uit de probeprocessen. De gelezen actuele root is de committed root: gedurende een render kan die achterlopen op de callerprops in work-in-progress. Deze lease is daarom geen directe meting van het geometrieargument in tabelBeelden; de sourceguard wordt afzonderlijk functioneel getoetst.",
+        "Vier gewone processen, twee per variant, geen koude-cachegarantie of algemene snelheids-, paint- of FPSacceptatie.",
+        "Zes documentcroppen en27grepen bewijzen geen volledige interface, alle65pagina’s of volledige DOCX-pakketbytegelijkheid."
+      ]
+    },
+    "native_herhaling": {
+      "geslaagd": true,
+      "native": [
+        {
+          "ronde": 7,
+          "variant": "U",
+          "1110_extra_tekens": true,
+          "128_tabellen_XML_exact": true,
+          "styles_settings_bytegelijk": true,
+          "bronkopie_exact": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "grepen": 27
+        },
+        {
+          "ronde": 8,
+          "variant": "T",
+          "1110_extra_tekens": true,
+          "128_tabellen_XML_exact": true,
+          "styles_settings_bytegelijk": true,
+          "bronkopie_exact": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "grepen": 27
+        },
+        {
+          "ronde": 9,
+          "variant": "T",
+          "1110_extra_tekens": true,
+          "128_tabellen_XML_exact": true,
+          "styles_settings_bytegelijk": true,
+          "bronkopie_exact": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "grepen": 27
+        },
+        {
+          "ronde": 10,
+          "variant": "U",
+          "1110_extra_tekens": true,
+          "128_tabellen_XML_exact": true,
+          "styles_settings_bytegelijk": true,
+          "bronkopie_exact": true,
+          "UndoRedo_bronexact": true,
+          "selectie_8_posities": true,
+          "grepen": 27
+        }
+      ],
+      "probes": [],
+      "ongeprofileerde_UTTU_reeks": [
+        {
+          "ronde": 7,
+          "variant": "U",
+          "invoer_ms": 9444,
+          "selectie_ms": 982.0000000000073
+        },
+        {
+          "ronde": 8,
+          "variant": "T",
+          "invoer_ms": 9314,
+          "selectie_ms": 1052
+        },
+        {
+          "ronde": 9,
+          "variant": "T",
+          "invoer_ms": 10359,
+          "selectie_ms": 1152
+        },
+        {
+          "ronde": 10,
+          "variant": "U",
+          "invoer_ms": 9785,
+          "selectie_ms": 1008
+        }
+      ],
+      "gemiddelden": {
+        "T": {
+          "invoer_ms": 9836.5,
+          "selectie_ms": 1102
+        },
+        "U": {
+          "invoer_ms": 9614.5,
+          "selectie_ms": 995.0000000000036
+        }
+      },
+      "beelden": [
+        {
+          "ronde": 7,
+          "documentvak": [
+            300,
+            184,
+            1430,
+            979
+          ],
+          "RGB_exact": true,
+          "hele_beeldverschil_bbox": null
+        },
+        {
+          "ronde": 8,
+          "documentvak": [
+            300,
+            184,
+            1430,
+            979
+          ],
+          "RGB_exact": true,
+          "hele_beeldverschil_bbox": [
+            285,
+            982,
+            800,
+            997
+          ]
+        },
+        {
+          "ronde": 9,
+          "documentvak": [
+            300,
+            184,
+            1430,
+            979
+          ],
+          "RGB_exact": true,
+          "hele_beeldverschil_bbox": [
+            285,
+            982,
+            800,
+            997
+          ]
+        },
+        {
+          "ronde": 10,
+          "documentvak": [
+            300,
+            184,
+            1430,
+            979
+          ],
+          "RGB_exact": true,
+          "hele_beeldverschil_bbox": null
+        }
+      ],
+      "grenzen": [
+        "Vier extra gewone processen U/T/T/U, twee per variant, geen koude-cachegarantie of algemene snelheids-, paint- of FPSacceptatie.",
+        "Een bronvergelijkingsscript met difflib/SequenceMatcher zonder autojunk is circa6seconden na starten gestopt met SIGTERM (eigen PID3357901). Liep tijdens de extra reeks; mogelijke belasting in ronden9/10 niet uitgesloten. Deze reeks is geen geïsoleerde prestatieacceptatie.",
+        "Vier extra documentvakken en27grepen exact; geen alle65pagina’s- of volledige-interfaceacceptatie."
+      ]
+    },
+    "lifecycle": {
+      "geslaagd": true,
+      "ronden": [
+        {
+          "variant": "T",
+          "celinvoer_UndoRedo_bronexact": true,
+          "zooms": [
+            1.25,
+            1.0
+          ],
+          "modusgrepen": [
+            0,
+            5,
+            0,
+            5
+          ],
+          "fysiek_slepen_breedtes": [
+            [
+              907,
+              8731
+            ]
+          ],
+          "UndoRedo_greep_binnen_een_pixel": true,
+          "fysiek_opslaan_en_heropenen": true
+        },
+        {
+          "variant": "U",
+          "celinvoer_UndoRedo_bronexact": true,
+          "zooms": [
+            1.25,
+            1.0
+          ],
+          "modusgrepen": [
+            0,
+            5,
+            0,
+            5
+          ],
+          "fysiek_slepen_breedtes": [
+            [
+              907,
+              8731
+            ]
+          ],
+          "UndoRedo_greep_binnen_een_pixel": true,
+          "fysiek_opslaan_en_heropenen": true
+        }
+      ],
+      "T_U_bronteksten_en_tabelbreedtes_exact": true,
+      "beelden": [
+        {
+          "beeld": "zoom-125",
+          "hele_bbox": null,
+          "documentvak_bbox": null
+        },
+        {
+          "beeld": "zoom-100",
+          "hele_bbox": [
+            1171,
+            981,
+            1191,
+            997
+          ],
+          "documentvak_bbox": null
+        },
+        {
+          "beeld": "cel-invoer",
+          "hele_bbox": [
+            1433,
+            228,
+            1438,
+            753
+          ],
+          "documentvak_bbox": null
+        },
+        {
+          "beeld": "voor-slepen",
+          "hele_bbox": null,
+          "documentvak_bbox": null
+        },
+        {
+          "beeld": "na-slepen",
+          "hele_bbox": null,
+          "documentvak_bbox": null
+        },
+        {
+          "beeld": "heropend",
+          "hele_bbox": [
+            397,
+            292,
+            399,
+            307
+          ],
+          "documentvak_bbox": [
+            97,
+            108,
+            99,
+            123
+          ]
+        }
+      ],
+      "grens": "Twee kleine-documentproeven, geen volledige pakketbyte- of platformacceptatie. Beeldverschillen apart vastgelegd en te bekijken; geen automatische blanketpixelclaim bij een verschillend beeld."
+    },
+    "eindcontrole": {
+      "geslaagd": true,
+      "oude_referenties_exact": 126,
+      "referenties_met_U": 127,
+      "standaarddist_byte_mode_mtime_exact": 529,
+      "bron_exact_aan_geteste_bouw": true,
+      "SDK_exact_aan_patch": true,
+      "SDK_verschil_tov_T": [
+        "dist/index.mjs"
+      ],
+      "beelden": [
+        {
+          "beeld": "zoom-125",
+          "alle_verschillende_pixels": 0,
+          "documentvak_verschillende_pixels": 0,
+          "bbox": null
+        },
+        {
+          "beeld": "zoom-100",
+          "alle_verschillende_pixels": 56,
+          "documentvak_verschillende_pixels": 0,
+          "bbox": [
+            1171,
+            981,
+            1191,
+            997
+          ]
+        },
+        {
+          "beeld": "cel-invoer",
+          "alle_verschillende_pixels": 1057,
+          "documentvak_verschillende_pixels": 0,
+          "bbox": [
+            1433,
+            228,
+            1438,
+            753
+          ]
+        },
+        {
+          "beeld": "voor-slepen",
+          "alle_verschillende_pixels": 0,
+          "documentvak_verschillende_pixels": 0,
+          "bbox": null
+        },
+        {
+          "beeld": "na-slepen",
+          "alle_verschillende_pixels": 0,
+          "documentvak_verschillende_pixels": 0,
+          "bbox": null
+        },
+        {
+          "beeld": "heropend",
+          "alle_verschillende_pixels": 30,
+          "documentvak_verschillende_pixels": 30,
+          "bbox": [
+            397,
+            292,
+            399,
+            307
+          ]
+        }
+      ],
+      "lifecycle_pakket_onderdelen_bytegelijk": [
+        "[Content_Types].xml",
+        "_rels/.rels",
+        "docProps/app.xml",
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "word/styles.xml",
+        "word/stylesWithEffects.xml",
+        "word/settings.xml",
+        "word/webSettings.xml",
+        "word/fontTable.xml",
+        "word/theme/theme1.xml",
+        "word/numbering.xml",
+        "docProps/thumbnail.jpeg"
+      ],
+      "lifecycle_pakket_onderdelen_verschillend": [
+        "docProps/core.xml"
+      ],
+      "handmatig_bekeken": [
+        "native-5-U/selectie-gereed.png",
+        "lifecycle-U/na-slepen.png",
+        "lifecycle-U/heropend.png",
+        "cursor-heropend-T.png",
+        "cursor-heropend-U.png"
+      ],
+      "grens": "Geen volledige-interface- of pakketbyteacceptatie. Alleen heropende cursor binnen documentvak verschilt, exact 2x15 pixels; uitsneden afzonderlijk bekijken.",
+      "cursoruitsneden_bekeken_alleen_cursorverschil": true,
+      "vendor_kern_sha256": "269db5458fe4489d95716079585a29f9861d9bacaba8e16f0c8515786dbe0d81",
+      "extra_native_vier_geslaagd": true
+    }
+  },
+  "opzet_en_afkeuringen": [
+    "Eerste callbackselector trof minified naamaliassen; unieke semantische AST-selectie ingevoerd vóór bruikbare contractuitslagen.",
+    "Eerste kandidaat slaagde voor zes beperkte contracten en 2570 frontendtests, maar de toegevoegde echte invoercomponent-ketentest faalde: 7 groen/1 rood. Voorbereiding verplaatst vóór die eerdere lezing. Alleen aangescherpte kandidaat native gebouwd.",
+    "Definitieve acht contracten: oude T-SDK 5 groen/3 rood, U 8 groen. Test voert echte SDK-callbackbron uit met gecontroleerde afhankelijkheden; geen volledige React/native vervanging.",
+    "Eerste patchopbouw moest bestaande toegevoegde pakketbestanden en EOF-markers ondersteunen; mislukte voorbereidingen schreven geen repositorypatch. Definitieve Git-diff vers toegepast: alle 13 bestaande gepatchte pakketbestanden exact.",
+    "Offline pakketinstallatie miste beleidsmetadata voor dependencies. Netwerkherhaling met frozen lockfile/ignore-scripts slaagde en alle 351 beleidspunten groen; geen beleid omzeild.",
+    "Eerste aangevraagde beeldnaam bestond niet; juiste selectie-gereed.png daarna bekeken. Geen native fout.",
+    "Aanvullende minified bronvergelijking met SequenceMatcher/autojunk=False circa6seconden na starten afgebroken met SIGTERM, eigen PID3357901. Geen bron gewijzigd. Mogelijke belasting in ronden9/10 van de extra reeks niet uitgesloten; geen prestatieacceptatie uit die reeks."
+  ],
+  "visueel": {
+    "handmatig_bekeken": [
+      "native-5-U/selectie-gereed.png",
+      "lifecycle-U/na-slepen.png",
+      "lifecycle-U/heropend.png",
+      "cursor-heropend-T.png",
+      "cursor-heropend-U.png"
+    ],
+    "bevinding": "Heropend verschil binnen documentvak exact30pixels op(397,292)-(399,307), zichtbaar alleen cursor. Zoom100-status56pixels en celinvoer-scrollbalk1057pixels buiten documentvak; zoom125/voor-slepen/na-slepen volledig gelijk.",
+    "grens": "Geen alle65pagina’s-, volledige-interface-, oorspronkelijke pakketbyte- of algemene functieacceptatie."
+  },
+  "niet_gecontroleerd": [
+    "Ongewijzigde Rust-unit-testsuite niet opnieuw uitgevoerd.",
+    "Windows, macOS, ARM, andere edities/schema’s, installers, releasevarianten en CI niet geaccepteerd.",
+    "Geen fysieke IME-, paint-/FPS-, echte-host-journaal- of volledige spellingcorrectieacceptatie. Vier echte-host-journaaltests blijven overgeslagen.",
+    "Geen nieuwe splits-/samenvoeg-/rijsleep-/gelijktijdige toets-tijdens-slepen- of previewacceptatie uit de twee kleine-documentproeven.",
+    "Geen algemene cachecorrectheid voor iedere mutatie/UndoRedo/laad/herstelrace bewezen."
+  ],
+  "behoud": {
+    "referenties_oud": 126,
+    "referenties_met_U": 127,
+    "standaarddist_byte_mode_mtime": 529,
+    "gebruikersdocumenten": "Alleen eigen fixturekopieën, eigen XDG/dbus/Xvfb/inspectorprocessen. Geïnstalleerde app, startkoppeling en hoofdkopie/andere schrijver ongemoeid.",
+    "oude_binaries_en_vendor": "Bestaande referenties bytegelijk; U toegevoegd, kern ongewijzigd."
+  },
+  "open": [
+    "Ernstige invoer-/selectielag; eerdere 15839ms-uitschieter.",
+    "Statusselectieteller toont1of2 bij8bronposities.",
+    "Gezamenlijke mutatie/UndoRedo/laad/herstelrace en brede preview-/tabelbewijzen.",
+    "Overige GitHub-issues/Rust-migratie daarna; Database laatst."
+  ],
+  "volgende_stap": "Meet resterende input-/React-/bodykaartkosten op de bronbasis met begrensde native vensters. Bepaal de tijd buiten rootbouw zonder nieuwe versiecache of invasieve frameworkbreakpoints.",
+  "issue_of_migratiegebied_voltooid": false,
+  "bewijsarchief": {
+    "pad": "docs/tests/2026-12-03-writer-projectie-volgorde.tar.gz",
+    "sha256": "66128f1c42759b0129f2566a0840372f655ca1d0493a35d8120980286974a972",
+    "bytes": 16515780,
+    "leden": 228,
+    "ieder_lid_bytegelijk_gecontroleerd": true
+  }
+}
