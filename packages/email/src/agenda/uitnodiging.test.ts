@@ -234,8 +234,12 @@ describe("antwoorden op een uitnodiging (#104)", () => {
     const ics = tekst(b);
     expect(ics).toContain("METHOD:REPLY");
     expect(ics).toContain("UID:5f2k9c1p0q7r3s8t4u6v@bron-b.voorbeeld");
-    expect(ics).toContain("ORGANIZER:mailto:eva@voorbeeld.nl");
-    expect(ics.match(/^ATTENDEE.*$/gm)).toEqual([`ATTENDEE;PARTSTAT=${status}:mailto:Tom@Voorbeeld.nl`]);
+    // Parameters van organisator en deelnemer gaan mee terug (#100); PARTSTAT is het antwoord.
+    const ontvouwen = ics.replace(/\r\n[ \t]/g, "");
+    expect(ontvouwen).toContain("ORGANIZER;CN=Eva Jansen:mailto:eva@voorbeeld.nl");
+    expect(ontvouwen.match(/^ATTENDEE.*$/gm)?.map((r) => r.trim())).toEqual([
+      `ATTENDEE;CUTYPE=INDIVIDUAL;ROLE=REQ-PARTICIPANT;RSVP=TRUE;CN=tom@voorbeeld.nl;X-NUM-GUESTS=0;PARTSTAT=${status}:mailto:Tom@Voorbeeld.nl`,
+    ]);
     expect(ics).toContain("DTSTART:20270715T080000Z");
     // Teruglezen: een antwoord, geen afspraak.
     const u = leesIcs(ics);

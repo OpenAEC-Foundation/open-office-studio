@@ -64,11 +64,11 @@ describe("herhaalregels met BYMONTH, BYMONTHDAY, BYSETPOS en BYYEARDAY (#98)", (
   });
 
   it("een regel met een deel dat de agenda niet uitrekent, blijft zoals ze is", () => {
-    const a = metRegel("20260518T090000", "FREQ=YEARLY;BYWEEKNO=21;BYDAY=MO");
-    expect(a.herhaling?.bronregel).toBe("FREQ=YEARLY;BYWEEKNO=21;BYDAY=MO");
+    const a = metRegel("20260518T090000", "FREQ=YEARLY;BYMONTH=5;BYSECOND=0,30");
+    expect(a.herhaling?.bronregel).toBe("FREQ=YEARLY;BYMONTH=5;BYSECOND=0,30");
     expect(a.herhaling?.delen).toBeUndefined();
     expect(kerenVan(a, new Date(2026, 0, 1), new Date(2030, 0, 1))).toHaveLength(1);
-    expect(regelIn(schrijfIcs([a], { zone: null }))).toBe("FREQ=YEARLY;BYWEEKNO=21;BYDAY=MO");
+    expect(regelIn(schrijfIcs([a], { zone: null }))).toBe("FREQ=YEARLY;BYMONTH=5;BYSECOND=0,30");
     expect(metRegel("20260518T090000", "FREQ=MONTHLY;BYMONTHDAY=40").herhaling?.delen).toBeUndefined();
   });
 });
