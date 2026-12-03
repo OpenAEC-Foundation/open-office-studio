@@ -94,3 +94,21 @@ door de nieuwe payloadcontrole heen, en een rauwe framevraag miste een eerste
 layout. De fouttest gebruikt nu een geldig frame; de bronfixture krijgt een
 expliciete warmte-layout vóór het toetsen van retained frames. Dit zijn geen
 productfouten of native acceptaties.
+
+## Eerste native intrekkingskoppeling
+
+`native-bron.mjs` abonneert zich via de bestaande `onUpdate`-API. Elke ontvangen
+bronmutatie vervangt een gebeurtenistoken en trekt de gekoppelde cyclus in.
+Opnieuw binden (ook A-B-A), stoppen en late callbacks zijn aan de eigen
+inschrijving gebonden; andere abonnees of sessiemethoden worden niet gewijzigd.
+Opruimen blijft gebeuren bij een intrekkingsfout en de primaire foutwaarde
+blijft behouden. De caller moet sessie-/load-/ownerwissels expliciet aansluiten;
+deze adapter ontdekt nog geen ontbrekende hook of stille raw-mutatie.
+
+De native proef koppelt deze adapter aan een echte Tauri/SDK-sessie, maar gebruikt
+alleen **eigen controlecycli in font-wacht**. Overige contextgeneraties zijn
+testdubbels en alle layout-/frame-/payloadverifiers weigeren. Dit levert geen
+native framecertificaat, gewijzigde SDK-toelating of snellere invoer op. De echte
+workerberichten en bestaande bron-/frameguards blijven hun normale werk doen.
+Zie [de intrekkingsproef](../../../docs/tests/2026-12-03-writer-native-intrekking.json)
+voor bronhashes, daadwerkelijk uitgevoerde native controles en grenzen.
