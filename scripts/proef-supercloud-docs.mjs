@@ -90,6 +90,7 @@ try {
   const shortcut = async key => { await frame.locator("body").click({ position: { x: 2, y: 2 } }); await page.keyboard.press(key); };
   await shortcut("Control+s");
   await waitFor(() => files.get("first").version === 2);
+  await frame.getByText("Docs · Budget.docx · v2", { exact: true }).waitFor();
   assert.deepEqual(saves[0].options, { id: "first", expectedVersion: 1 });
   const xml = strFromU8(unzipSync(Uint8Array.from(files.get("first").bytes))["word/document.xml"]);
   assert.match(xml, /Cloud proof/);
