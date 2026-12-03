@@ -1,0 +1,41 @@
+/* Gesplitste weergave (#60): het tweede venster onder het raster. */
+.office .rekenblad-splitsing {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 8;
+  background: #ffffff;
+}
+.office .rekenblad-splitsgreep {
+  position: absolute;
+  inset: 0 0 auto 0;
+  background: #c9d1d9;
+  cursor: row-resize;
+}
+.office .rekenblad-splitsgreep:hover,
+.office .rekenblad-splitsgreep:focus-visible {
+  background: #bc6a15;
+  outline: none;
+}
+.office .rekenblad-splitsschuif {
+  position: absolute;
+  left: 38px;
+  right: 0;
+  bottom: 0;
+  overflow: auto;
+}
+.office .rekenblad-splitsschuif canvas {
+  position: sticky;
+  top: 0;
+  left: 0;
+  display: block;
+}
+@media (forced-colors: active) {
+  .office .rekenblad-splitsgreep {
+    background: CanvasText;
+  }
+  .office .rekenblad-splitsgreep:hover,
+  .office .rekenblad-splitsgreep:focus-visible {
+    background: Highlight;
+  }
+}

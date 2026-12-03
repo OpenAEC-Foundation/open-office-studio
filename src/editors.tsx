@@ -54,6 +54,7 @@ import { DocumentLettertypen } from "./lettertypen/context";
 import { tekstSelectiePlugin } from "./lettertypen/koppeling";
 import { installeerFontCitering } from "./lettertypen/canvasFont";
 import { useTekstSpelling } from "./spelling/tekst/useTekstSpelling";
+import { SplitsVenster } from "./rekenblad/SplitsVenster";
 import { useRekenbladSpelling } from "./spelling/rekenblad/useRekenbladSpelling";
 import { usePresentatieSpelling } from "./spelling/presentatie/usePresentatieSpelling";
 import { TEKST_PLUGINS } from "./tekst/gedeeld/markering";
@@ -592,10 +593,12 @@ export default function OfficeEditor(props: EditorProps) {
                   <RekenbladRibbon
                     bestand={props.bestandsmenu}
                     zoomKoppeling={zoomKoppeling}
+                    splitsSleutel={props.naam}
                   />
                 }
               />
               <RekenbladKoppen host={rekenbladHost} api={rekenbladApi} laag={rekenbladLaag} />
+              <SplitsVenster host={rekenbladHost} api={rekenbladApi} laag={rekenbladLaag} sleutel={props.naam} />
               {rekenbladSpelling.element}
               {samenLabel}
             </div>

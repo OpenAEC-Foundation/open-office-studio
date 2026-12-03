@@ -81,6 +81,7 @@ import {
   RibbonFout,
 } from "../Ribbon";
 import { useDocumentZoom, type ZoomKoppeling } from "../useDocumentZoom";
+import { SplitsKnop } from "../rekenblad/SplitsVenster";
 import { gebruikteBreedte } from "../rekenblad/passend";
 import { C, CK, CL, Geschiedenis, Zoom } from "./gedeeld";
 import { useEditorApi, zichtbaarElement } from "./editorApi";
@@ -483,9 +484,12 @@ function Cellen({ uit }: { uit: boolean }) {
 export function RekenbladRibbon({
   bestand,
   zoomKoppeling,
+  splitsSleutel,
 }: {
   bestand: () => void;
   zoomKoppeling?: ZoomKoppeling;
+  /** Het document waarvoor de gesplitste weergave wordt onthouden (#60). */
+  splitsSleutel?: string;
 }) {
   const { t } = useTranslation("ribbon");
   const zoom = useXlsxCommand("zoom"),
@@ -1098,6 +1102,7 @@ export function RekenbladRibbon({
                       doe={(a) => fixeren(a, "kolom")}
                     />
                   </div>
+                  {splitsSleutel !== undefined && <SplitsKnop sleutel={splitsSleutel} uit={!api} />}
                 </Groep>
                 <RasterGroep />
                 {navigator}
