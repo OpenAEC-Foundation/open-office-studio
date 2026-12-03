@@ -116,3 +116,33 @@ export function ThemaKleuren({
     </>
   );
 }
+
+/**
+ * Dezelfde knop naast een kleurveld in een venster of paneel: de gekozen
+ * themakleur gaat naar `kies` in plaats van naar een lintopdracht.
+ */
+export function ThemaKleurKeuze({
+  naam,
+  kies,
+  uit = false,
+}: {
+  naam: string;
+  kies: (kleur: string) => void;
+  uit?: boolean;
+}) {
+  return (
+    <ThemaKleuren
+      naam={naam}
+      args={(kleur) => kleur}
+      opdracht={{
+        label: naam,
+        shortcut: null,
+        state: { enabled: !uit },
+        execute: async (kleur?: never) => {
+          kies(kleur as unknown as string);
+          return { ok: true };
+        },
+      }}
+    />
+  );
+}

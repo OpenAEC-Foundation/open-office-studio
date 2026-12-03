@@ -6,8 +6,10 @@ import {
   isCirkel,
   kleurVan,
   leesGetal,
+  opTweedeAs,
   toonGetal,
   PALET,
+  type AsInstelling,
   type GrafiekModel,
 } from "../model.ts";
 
@@ -30,6 +32,17 @@ export function asSchaal(min: number, max: number, stappen = 5) {
   const macht = 10 ** Math.floor(Math.log10(ruw));
   const stap = [1, 2, 2.5, 5, 10].map((f) => f * macht).find((s) => s >= ruw) ?? 10 * macht;
   return { min: Math.floor(min / stap) * stap, max: Math.ceil(max / stap) * stap, stap };
+}
+
+/** Legt de ingestelde grenzen en hoofdeenheid over een automatische asindeling. */
+export function metAsInstelling(schaal: { min: number; max: number; stap: number }, as?: AsInstelling) {
+  if (!as) return schaal;
+  const min = as.min ?? schaal.min, max = as.max ?? schaal.max;
+  if (!(max > min)) return schaal;
+  // Een eigen grens zonder eigen eenheid: de ruimte in vijf stappen verdelen.
+  const eigen = as.min !== undefined || as.max !== undefined;
+  const stap = as.stap && as.stap > 0 && (max - min) / as.stap <= 30 ? as.stap : eigen ? (max - min) / 5 : schaal.stap;
+  return { min, max, stap };
 }
 
 function afkorten(t: string, n: number) {
@@ -161,8 +174,11 @@ function teken(model: GrafiekModel) {
   const combinatie = model.soort === "combinatie";
   const stapel = model.soort === "kolomGestapeld" || model.soort === "kolom100";
   const procent = model.soort === "kolom100";
+  // Staven en de tweede as: bij een combinatie is de laatste reeks de lijn.
   const hoofd = combinatie ? reeksen.slice(0, -1) : reeksen;
-  const tweede = combinatie ? reeksen.slice(-1) : [];
+  const opTweede = opTweedeAs(model);
+  const eerste = reeksen.filter((_, i) => !opTweede[i]);
+  const tweede = reeksen.filter((_, i) => opTweede[i]);
   const waardenVan = (rs: typeof reeksen) => rs.flatMap((r) => r.waarden).filter((w): w is number => w !== null && Number.isFinite(w));
   let lo: number, hi: number;
   if (procent) {
@@ -174,23 +190,27 @@ function teken(model: GrafiekModel) {
     lo = Math.min(0, ...neg);
     hi = Math.max(0, ...sommen);
   } else {
-    const alle = waardenVan(hoofd);
+    const alle = waardenVan(eerste);
     lo = Math.min(...alle, 0);
     hi = Math.max(...alle, 0);
   }
-  const schaal = procent ? { min: 0, max: 1, stap: 0.2 } : asSchaal(lo, hi);
-  const schaal2 = combinatie ? asSchaal(Math.min(...waardenVan(tweede), 0), Math.max(...waardenVan(tweede), 0)) : null;
+  const schaal = metAsInstelling(procent ? { min: 0, max: 1, stap: 0.2 } : asSchaal(lo, hi), model.asY);
+  const schaal2 = tweede.length ? metAsInstelling(asSchaal(Math.min(...waardenVan(tweede), 0), Math.max(...waardenVan(tweede), 0)), model.asY2) : null;
+  /** De schaal van de as waar reeks `ri` op staat. */
+  const schaalVan = (ri: number) => (opTweede[ri] && schaal2 ? schaal2 : schaal);
   const xs = spreiding ? model.categorieen.map((c) => leesGetal(c) ?? 0) : [];
   const xSchaal = spreiding ? asSchaal(Math.min(...xs), Math.max(...xs)) : null;
   const asLabel = (w: number) => (procent ? procentTekst(w) : toonGetal(w, Math.abs(schaal.stap) < 1 ? Math.min(3, Math.ceil(-Math.log10(schaal.stap))) : 0));
   const breedteLabels = horizontaal ? Math.min(70, 6 + 5.5 * Math.max(...model.categorieen.map((c) => afkorten(c, 12).length))) : 8 + 5.5 * Math.max(...[schaal.min, schaal.max].map((w) => asLabel(w).length));
   if (model.asTitelY) links += 14;
   if (model.asTitelX) onder -= 14;
-  const x0 = links + breedteLabels, x1 = rechts - (schaal2 ? 34 : 6) - (combinatie && model.asTitelY2 ? 14 : 0);
-  const y0 = boven + 8, y1 = onder - 16;
+  const x0 = links + breedteLabels, x1 = rechts - (schaal2 && !horizontaal ? 34 : 6) - (schaal2 && !horizontaal && model.asTitelY2 ? 14 : 0);
+  const y0 = boven + 8 + (schaal2 && horizontaal ? 10 : 0), y1 = onder - 16;
   const W = Math.max(10, x1 - x0), Hh = Math.max(10, y1 - y0);
   // Waarde → pixel langs de waardeas.
-  const vw = (w: number, s = schaal) => (horizontaal ? x0 + ((w - s.min) / (s.max - s.min)) * W : y1 - ((w - s.min) / (s.max - s.min)) * Hh);
+  // Waarden buiten een ingestelde grens blijven binnen het tekengebied.
+  const deel = (w: number, s: typeof schaal) => Math.max(0, Math.min(1, (w - s.min) / (s.max - s.min)));
+  const vw = (w: number, s = schaal) => (horizontaal ? x0 + deel(w, s) * W : y1 - deel(w, s) * Hh);
   for (let w = schaal.min, k = 0; w <= schaal.max + schaal.stap / 1e6 && k < 30; w += schaal.stap, k++) {
     const p = vw(w);
     if (model.rasterlijnen)
@@ -207,7 +227,13 @@ function teken(model: GrafiekModel) {
   }
   if (schaal2)
     for (let w = schaal2.min, k = 0; w <= schaal2.max + schaal2.stap / 1e6 && k < 30; w += schaal2.stap, k++)
-      delen.push(<text key={`b${k}`} x={x1 + 4} y={vw(w, schaal2) + 3} fontSize="9" fill={TEKST}>{toonGetal(w)}</text>);
+      delen.push(
+        horizontaal ? (
+          <text key={`b${k}`} x={vw(w, schaal2)} y={y0 - 3} textAnchor="middle" fontSize="9" fill={TEKST}>{toonGetal(w)}</text>
+        ) : (
+          <text key={`b${k}`} x={x1 + 4} y={vw(w, schaal2) + 3} fontSize="9" fill={TEKST}>{toonGetal(w)}</text>
+        ),
+      );
   // Categorie-as.
   const nul = vw(Math.max(schaal.min, Math.min(0, schaal.max)));
   delen.push(
@@ -222,7 +248,7 @@ function teken(model: GrafiekModel) {
     reeksen.forEach((r, ri) =>
       r.waarden.forEach((w, i) => {
         if (w === null) return;
-        delen.push(<circle key={`s${ri}-${i}`} cx={xw(xs[i])} cy={vw(w)} r="3.5" fill={`#${kleurVan(model, ri)}`} stroke="#fff" />);
+        delen.push(<circle key={`s${ri}-${i}`} cx={xw(xs[i])} cy={vw(w, schaalVan(ri))} r="3.5" fill={`#${kleurVan(model, ri)}`} stroke="#fff" />);
       }),
     );
   } else
@@ -254,7 +280,7 @@ function teken(model: GrafiekModel) {
         if (stapel) {
           if (w >= 0) { a = plus; b = plus += w; } else { a = min; b = min += w; }
         } else { a = 0; b = w; }
-        const p1 = vw(a), p2 = vw(b);
+        const p1 = vw(a, schaalVan(ri)), p2 = vw(b, schaalVan(ri));
         const start = vak * i + (vak - groep) / 2 + (stapel ? 0 : ri * dik);
         const kleur = `#${kleurVan(model, ri)}`;
         if (horizontaal) {
@@ -270,10 +296,10 @@ function teken(model: GrafiekModel) {
     });
   }
   // Lijnen en vlakken.
-  const lijnen = model.soort === "lijn" || model.soort === "lijnMarkering" || model.soort === "vlak" ? reeksen : tweede;
+  const lijnen = model.soort === "lijn" || model.soort === "lijnMarkering" || model.soort === "vlak" ? reeksen : combinatie ? tweede : [];
   lijnen.forEach((r, j) => {
     const ri = combinatie ? reeksen.length - 1 : j;
-    const s = combinatie && schaal2 ? schaal2 : schaal;
+    const s = schaalVan(ri);
     const punten = r.waarden.map((w, i) => (w === null ? null : [x0 + vak * (i + 0.5), vw(w, s)] as const));
     const kleur = `#${kleurVan(model, ri)}`;
     let d = "";
@@ -296,7 +322,7 @@ function teken(model: GrafiekModel) {
   });
   reeksen.forEach((r, ri) => (r.trendlijnen ?? []).forEach((trend, ti) => {
     const punten = r.waarden.flatMap((y, i) => y !== null && Number.isFinite(y) ? [{ x: spreiding ? xs[i] : i + 1, y }] : []);
-    const result = berekenTrendlijn(punten, trend), s = combinatie && ri === reeksen.length - 1 && schaal2 ? schaal2 : schaal;
+    const result = berekenTrendlijn(punten, trend), s = schaalVan(ri);
     const d = result.punten.map((p, i) => {
       const x = horizontaal ? vw(p.y, s) : spreiding && xSchaal ? x0 + (p.x - xSchaal.min) / (xSchaal.max - xSchaal.min) * W : x0 + vak * (p.x - .5);
       const y = horizontaal ? y1 - vak * (p.x - .5) : vw(p.y, s);
@@ -312,7 +338,7 @@ function teken(model: GrafiekModel) {
     delen.push(
       <text key="ty" x={links - 4} y={(y0 + y1) / 2} textAnchor="middle" fontSize="10" fill={TEKST} transform={`rotate(-90 ${links - 4} ${(y0 + y1) / 2})`}>{afkorten(model.asTitelY, 34)}</text>,
     );
-  if (combinatie && model.asTitelY2)
+  if (schaal2 && !horizontaal && model.asTitelY2)
     delen.push(
       <text key="ty2" x={rechts - 4} y={(y0 + y1) / 2} textAnchor="middle" fontSize="10" fill={TEKST} transform={`rotate(90 ${rechts - 4} ${(y0 + y1) / 2})`}>{afkorten(model.asTitelY2, 34)}</text>,
     );

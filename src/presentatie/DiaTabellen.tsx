@@ -32,6 +32,7 @@ import {
   type TabelRooster,
 } from "./tabelrooster";
 import { leesTabelKlembord, plakRooster } from "./tabellen-klembord";
+import { ThemaKleurKeuze } from "./ThemaKleurKnop";
 import "./tabellen.css";
 
 interface Begin {
@@ -487,6 +488,10 @@ function TabelVenster({
               onChange={(e) => setStijl({ ...stijl, vulling: e.target.value })}
             />
           </label>
+          <ThemaKleurKeuze
+            naam={t("tables.fill")}
+            kies={(vulling) => setStijl({ ...stijl, vulling })}
+          />
           <label>
             {t("tables.border")}
             <input
@@ -495,6 +500,10 @@ function TabelVenster({
               onChange={(e) => setStijl({ ...stijl, rand: e.target.value })}
             />
           </label>
+          <ThemaKleurKeuze
+            naam={t("tables.border")}
+            kies={(rand) => setStijl({ ...stijl, rand })}
+          />
           <label>
             {t("tables.borderWidth")}
             <input

@@ -41,6 +41,7 @@ import {
   type OntwerpInfo,
   type Thema,
 } from "./ontwerp";
+import { ThemaKleurKeuze } from "./ThemaKleurKnop";
 import "./ontwerp.css";
 
 type Modus = "layouts" | "themes" | "background";
@@ -572,11 +573,19 @@ function OntwerpVenster({
                 ))}
               </select>
             </label>
-            {(soort === "kleur" || soort === "verloop") &&
-              veld("color", kleur, setKleur, "color")}
+            {(soort === "kleur" || soort === "verloop") && (
+              <>
+                {veld("color", kleur, setKleur, "color")}
+                <ThemaKleurKeuze naam={t("design.color")} kies={setKleur} />
+              </>
+            )}
             {soort === "verloop" && (
               <>
                 {veld("secondColor", tweede, setTweede, "color")}
+                <ThemaKleurKeuze
+                  naam={t("design.secondColor")}
+                  kies={setTweede}
+                />
                 {veld(
                   "angle",
                   String(hoek),
