@@ -144,6 +144,17 @@ export interface BeeldAttrs {
 
 export const ZWEVEND = new Set(["square", "tight", "through", "topAndBottom", "behind", "inFront"]);
 
+/**
+ * Het begin van de alinea waaraan een zwevende afbeelding verankerd is: de
+ * alinea die het beeld bevat. Een afbeelding in de tekstregel heeft geen anker.
+ */
+export function ankerAlinea<L extends { story: string; paraId: string; offset: number }>(
+  plek: { loc: L; attrs: BeeldAttrs } | null,
+): { story: string; paraId: string; offset: 0 } | null {
+  if (!plek || !plek.attrs.wrapType || !ZWEVEND.has(plek.attrs.wrapType)) return null;
+  return { story: plek.loc.story, paraId: plek.loc.paraId, offset: 0 };
+}
+
 const getal = (n: unknown) => (typeof n === "number" && Number.isFinite(n) ? n : null);
 const naam = (s: unknown) => (typeof s === "string" && s.length > 0 ? s : null);
 

@@ -68,6 +68,8 @@
     "selectData": "Markera data",
     "layout": "Layout",
     "titleAndLegend": "Rubrik och förklaring",
+    "location": "Plats",
+    "moveToOwnSheet": "Flytta till eget blad",
     "delete": "Ta bort",
     "deleteChart": "Ta bort diagram",
     "withShortcut": "{{name}} · {{shortcut}}"
@@ -109,6 +111,13 @@
     "horizontalAxis": "Vågrät axel",
     "verticalAxis": "Lodrät axel",
     "secondaryAxis": "Sekundär axel",
+    "axes": "Axlar",
+    "secondaryAxisSeries": "Serier på den sekundära axeln",
+    "axisMin": "Minimum",
+    "axisMax": "Maximum",
+    "axisMajorUnit": "Huvudenhet",
+    "axisNumberFormat": "Talformat",
+    "axisAutomatic": "Automatiskt",
     "format": "Format",
     "legend": "Förklaring",
     "gridlines": "Stödlinjer",
@@ -183,6 +192,7 @@
     "scatterNeedsNumbers": "Ett punktdiagram behöver tal som X-värden i första kolumnen eller raden.",
     "titleTooLong": "Rubriker får vara högst {{max}} tecken långa.",
     "invalidColor": "Färgen ‘{{color}}’ är inte en giltig färg.",
+    "invalidAxis": "Axelinställningarna är ogiltiga: minimum måste vara mindre än maximum och huvudenheten större än noll.",
     "noNumericColumn": "Ingen av kolumnerna i området innehåller tal, så det finns inget att rita. Välj ett område med minst en kolumn med tal, eller ställ in ‘Serier i’ på rader.",
     "noNumericRow": "Ingen av raderna i området innehåller tal, så det finns inget att rita. Välj ett område med minst en rad med tal, eller ställ in ‘Serier i’ på kolumner.",
     "chooseSeries": "Välj minst en serie för diagrammet.",
@@ -238,8 +248,12 @@
       "noShapeTree": "Bilden har inget formträd.",
       "chartRemoved": "Diagrammet finns inte längre i dokumentet.",
       "chartNotFound": "Diagrammet hittades inte.",
+      "alreadyChartSheet": "Det här diagrammet ligger redan på ett eget blad.",
       "cannotRemove": "Det går inte att ta bort diagramobjektet."
     }
+  },
+  "chartSheet": {
+    "noPreview": "Det här diagrammet kan inte visas här."
   },
   "read": {
     "reasons": {

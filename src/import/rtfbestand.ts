@@ -862,3 +862,85 @@ function kopniveauVanStijl(naam: string | undefined) {
   const m = /^(?:heading|kop)\s*(\d)$/i.exec(naam.trim());
   return m ? Number(m[1]) - 1 : undefined;
 }
+
+// --- RTF van het klembord naar HTML ---------------------------------------
+
+const htmlTekst = (t: string) =>
+  t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+function inlineHtml(inhoud: Inline[]): string {
+  return inhoud
+    .map((deel) => {
+      if (deel.soort === "regeleinde") return "<br>";
+      if (deel.soort === "tab") return "\t";
+      if (deel.soort !== "tekst") return "";
+      let uit = htmlTekst(deel.tekst);
+      const stijl = [
+        deel.kleur && `color:#${deel.kleur}`,
+        deel.grootte && `font-size:${deel.grootte}pt`,
+      ].filter(Boolean);
+      if (stijl.length) uit = `<span style="${stijl.join(";")}">${uit}</span>`;
+      const tags: [boolean | undefined, string][] = [
+        [deel.vet, "b"],
+        [deel.cursief, "i"],
+        [deel.onderstreept, "u"],
+        [deel.doorgehaald, "s"],
+        [deel.superschrift, "sup"],
+        [deel.subschrift, "sub"],
+      ];
+      for (const [aan, tag] of tags) if (aan) uit = `<${tag}>${uit}</${tag}>`;
+      if (deel.link)
+        uit = `<a href="${htmlTekst(deel.link).replace(/"/g, "&quot;")}">${uit}</a>`;
+      return uit;
+    })
+    .join("");
+}
+
+function blokkenHtml(blokken: Blok[]): string {
+  return blokken
+    .map((blok) => {
+      switch (blok.soort) {
+        case "alinea":
+          return `<p>${inlineHtml(blok.inhoud)}</p>`;
+        case "kop":
+          return `<h${blok.niveau}>${inlineHtml(blok.inhoud)}</h${blok.niveau}>`;
+        case "lijst": {
+          const tag = blok.geordend ? "ol" : "ul";
+          return `<${tag}>${blok.items.map((item) => `<li>${blokkenHtml(item)}</li>`).join("")}</${tag}>`;
+        }
+        case "code":
+          return `<pre>${htmlTekst(blok.tekst)}</pre>`;
+        case "citaat":
+          return `<blockquote>${blokkenHtml(blok.blokken)}</blockquote>`;
+        case "tabel":
+          return `<table>${blok.rijen
+            .map(
+              (rij) =>
+                `<tr>${rij.map((cel) => `<td>${blokkenHtml(cel)}</td>`).join("")}</tr>`,
+            )
+            .join("")}</table>`;
+        default:
+          return "";
+      }
+    })
+    .join("");
+}
+
+/**
+ * RTF-tekst van het klembord als HTML, voor de plakroute die HTML al kent
+ * (tekenopmaak, koppen, tabellen). Afbeeldingen vallen weg; de zichtbare
+ * opsommingstekens van lijsten blijven als tekst staan.
+ */
+export function rtfNaarHtml(rtf: string): string {
+  // Klembord-RTF is 7-bits; een enkel breder teken wordt een \uN-code.
+  const bron = rtf.replace(/^\s+/, "").replace(/\0+$/, "");
+  const bytes: number[] = [];
+  for (let i = 0; i < bron.length; i++) {
+    const c = bron.charCodeAt(i);
+    if (c < 256) bytes.push(c);
+    else
+      for (const teken of `\\u${c > 32767 ? c - 65536 : c}?`)
+        bytes.push(teken.charCodeAt(0));
+  }
+  return blokkenHtml(rtfNaarModel(Uint8Array.from(bytes)).document.blokken);
+}

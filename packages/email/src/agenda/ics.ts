@@ -5,13 +5,25 @@
  * TZID worden omgerekend (IANA-namen en de gangbare Windows-namen); UTC-tijden
  * ook. Onbekende eigenschappen en blokken binnen de VEVENT (zoals VALARM)
  * blijven als ruwe regels bewaard en gaan bij het schrijven ongewijzigd mee.
+ * Een VTODO wordt een taak (#96, #97): DUE is de einddatum, STATUS en
+ * COMPLETED zeggen of ze is afgerond.
  */
-import { beginVanDag, begintijdTekst, datumTekst, leesTijd, nieuwId, plusDagen, tijdTekst, type Afspraak, type Frequentie, type Herhaling } from "./model";
+import { zonderPriveDetails } from "./eigenschappen";
+import { beginVanDag, begintijdTekst, datumTekst, leesTijd, nieuwId, plusDagen, tijdTekst, type Afspraak, type Deelname, type Frequentie, type Herhaling, type Regeldelen } from "./model";
+
+/** Antwoord van een deelnemer op een uitnodiging (METHOD:REPLY). */
+export interface IcsAntwoord {
+  uid: string;
+  adres: string;
+  status: Deelname;
+}
 
 export interface IcsUitkomst {
   afspraken: Afspraak[];
   /** UID's die de afzender heeft afgezegd (METHOD:CANCEL of STATUS:CANCELLED). */
   afgezegd: string[];
+  /** Antwoorden van deelnemers; een antwoord is zelf geen afspraak. */
+  antwoorden: IcsAntwoord[];
   methode?: string;
   /** Overgeslagen VEVENT's zonder bruikbare begintijd. */
   overgeslagen: number;
@@ -151,16 +163,28 @@ function leesDuur(waarde: string): number | null {
   return m[1] === "-" ? -ms : ms;
 }
 
-/** RRULE-delen die de agenda niet zelf kan uitrekenen. */
-const ONBEKENDE_REGELDELEN = new Set(["BYSETPOS", "BYYEARDAY", "BYWEEKNO", "BYHOUR", "BYMINUTE", "BYSECOND", "BYMONTH", "BYMONTHDAY"]);
+/** RRULE-delen die de agenda niet zelf kan uitrekenen: de regel toont dan alleen de eerste keer. */
+const ONBEKENDE_REGELDELEN = new Set(["BYWEEKNO", "BYHOUR", "BYMINUTE", "BYSECOND"]);
+/** RRULE-delen die de agenda leest; al het andere (WKST, X-…) gaat ongewijzigd terug. */
+const BEGREPEN_REGELDELEN = new Set(["FREQ", "INTERVAL", "COUNT", "UNTIL", "BYDAY", "BYMONTH", "BYMONTHDAY", "BYSETPOS", "BYYEARDAY"]);
+
+/** "1,15,-1" → getallen binnen ±max (nooit 0); null als de lijst niet klopt. */
+function getallen(tekst: string, max: number, negatief = true): number[] | null {
+  const lijst = tekst.split(",").map((x) => x.trim());
+  if (!lijst.every((x) => /^[+-]?\d+$/.test(x))) return null;
+  const uit = lijst.map((x) => parseInt(x, 10));
+  return uit.every((n) => n !== 0 && Math.abs(n) <= max && (negatief || n > 0)) ? uit : null;
+}
 
 function leesHerhaling(waarde: string, begin: Tijdstip): Herhaling | null {
-  const delen = Object.fromEntries(
-    waarde.split(";").map((p) => {
+  const paren = waarde
+    .split(";")
+    .filter(Boolean)
+    .map((p) => {
       const [k, v = ""] = p.split("=");
-      return [k.toUpperCase(), v];
-    }),
-  );
+      return [k.toUpperCase(), v, p] as const;
+    });
+  const delen: Record<string, string> = Object.fromEntries(paren.map(([k, v]) => [k, v]));
   const freq = FREQ[delen.FREQ?.toUpperCase()];
   if (!freq) return null;
   const h: Herhaling = { freq, interval: Math.max(1, parseInt(delen.INTERVAL || "1", 10) || 1) };
@@ -169,22 +193,47 @@ function leesHerhaling(waarde: string, begin: Tijdstip): Herhaling | null {
     const tot = leesIcsTijd(delen.UNTIL, {});
     if (tot) h.tot = datumTekst(tot.datum);
   }
+  const rest = paren.filter(([k]) => !BEGREPEN_REGELDELEN.has(k) && !ONBEKENDE_REGELDELEN.has(k)).map(([, , p]) => p);
+  if (rest.length) h.rest = rest;
+  const periodiek = freq === "maand" || freq === "jaar";
+  const extra: Regeldelen = {};
+  let onbekend = paren.some(([k]) => ONBEKENDE_REGELDELEN.has(k));
   if (delen.BYDAY) {
     const items = delen.BYDAY.split(",").map((x: string) => /^([+-]?\d+)?(SU|MO|TU|WE|TH|FR|SA)$/i.exec(x.trim())).filter(Boolean) as RegExpExecArray[];
     const metNde = items.filter((x) => x[1]);
-    if (freq === "maand" && metNde.length === 1 && items.length === 1) {
-      h.ndeWeekdag = { nde: parseInt(metNde[0][1], 10), dag: DAGCODES.indexOf(metNde[0][2].toUpperCase()) };
+    const dagen = items.map((x) => DAGCODES.indexOf(x[2].toUpperCase()));
+    if ((freq === "maand" || (freq === "jaar" && delen.BYMONTH)) && metNde.length === 1 && items.length === 1) {
+      h.ndeWeekdag = { nde: parseInt(metNde[0][1], 10), dag: dagen[0] };
     } else if (freq === "week" || (freq === "dag" && !metNde.length)) {
-      h.dagen = items.map((x) => DAGCODES.indexOf(x[2].toUpperCase()));
+      h.dagen = dagen;
       if (freq === "dag") h.freq = "week";
+    } else if (!metNde.length && items.length) {
+      extra.weekdagen = dagen;
     } else {
-      h.bronregel = waarde;
+      onbekend = true;
     }
   }
-  if (Object.keys(delen).some((k) => ONBEKENDE_REGELDELEN.has(k))) {
+  // Delen die de agenda uitrekent maar die het venster niet kan instellen (#98).
+  const lijst = (naam: string, sleutel: keyof Regeldelen, max: number, mag: boolean, negatief = true) => {
+    if (delen[naam] === undefined) return;
+    const waarden = getallen(delen[naam], max, negatief);
+    if (waarden && mag) extra[sleutel] = waarden;
+    else onbekend = true;
+  };
+  lijst("BYMONTH", "maanden", 12, true, false);
+  lijst("BYMONTHDAY", "maanddagen", 31, periodiek);
+  lijst("BYSETPOS", "positie", 366, periodiek);
+  lijst("BYYEARDAY", "jaardagen", 366, freq === "jaar" && !extra.maanddagen && !extra.weekdagen && !h.ndeWeekdag);
+  // Wat de eerste keer al zegt, hoeft niet apart: "elke maand op de 3e" met BYMONTHDAY=3.
+  const dagdeel = extra.weekdagen || h.ndeWeekdag || extra.positie || extra.jaardagen;
+  if (!dagdeel && extra.maanddagen?.length === 1 && extra.maanddagen[0] === begin.datum.getDate() && (freq === "maand" || extra.maanden)) delete extra.maanddagen;
+  if (!dagdeel && !extra.maanddagen && freq === "jaar" && extra.maanden?.length === 1 && extra.maanden[0] === begin.datum.getMonth() + 1) delete extra.maanden;
+  if (onbekend) {
     // Bewaren en ongewijzigd terugschrijven; de weergave toont dan alleen de eerste keer.
-    if (!(freq === "maand" && Object.keys(delen).every((k) => ["FREQ", "INTERVAL", "COUNT", "UNTIL", "BYMONTHDAY", "WKST"].includes(k)) && delen.BYMONTHDAY === String(begin.datum.getDate())))
-      h.bronregel = waarde;
+    h.bronregel = waarde;
+  } else if (Object.keys(extra).length) {
+    h.delen = extra;
+    h.bronregel = waarde;
   }
   return h;
 }
@@ -192,24 +241,37 @@ function leesHerhaling(waarde: string, begin: Tijdstip): Herhaling | null {
 /** Leest een .ics-bestand. Gooit nooit; onbruikbare onderdelen tellen als overgeslagen. */
 export function leesIcs(tekst: string): IcsUitkomst {
   const regels = ontvouw(tekst);
-  const uit: IcsUitkomst = { afspraken: [], afgezegd: [], overgeslagen: 0 };
+  const uit: IcsUitkomst = { afspraken: [], afgezegd: [], antwoorden: [], overgeslagen: 0 };
   const uitzonderingen = new Map<string, string[]>();
+  // VTIMEZONE-blokken per TZID en welke afspraak welke TZID gebruikt.
+  const zoneblokken = new Map<string, string[]>();
+  const zoneVan = new Map<Afspraak, string>();
+  let zoneblok: string[] | null = null;
   let blok: string[] | null = null;
+  let soort = "";
   let diepte = 0;
   for (const ruw of regels) {
     const r = leesRegel(ruw);
     if (!r) continue;
+    if (zoneblok) {
+      zoneblok.push(ruw);
+      if (r.naam === "TZID") zoneblokken.set(r.waarde.trim(), zoneblok);
+      if (r.naam === "END" && r.waarde.toUpperCase() === "VTIMEZONE") zoneblok = null;
+      continue;
+    }
     if (!blok) {
       if (r.naam === "METHOD") uit.methode = r.waarde.trim().toUpperCase();
-      if (r.naam === "BEGIN" && r.waarde.toUpperCase() === "VEVENT") {
+      if (r.naam === "BEGIN" && r.waarde.toUpperCase() === "VTIMEZONE") zoneblok = [ruw];
+      if (r.naam === "BEGIN" && ["VEVENT", "VTODO"].includes(r.waarde.toUpperCase())) {
         blok = [];
+        soort = r.waarde.toUpperCase();
         diepte = 0;
       }
       continue;
     }
     if (r.naam === "BEGIN") diepte++;
-    if (r.naam === "END" && r.waarde.toUpperCase() === "VEVENT" && diepte === 0) {
-      const a = leesVevent(blok, uit);
+    if (r.naam === "END" && r.waarde.toUpperCase() === soort && diepte === 0) {
+      const a: ReturnType<typeof leesVevent> = soort === "VTODO" ? { afspraak: leesVtodo(blok) } : leesVevent(blok, uit);
       if (a) {
         if (a.vervangt) {
           const lijst = uitzonderingen.get(a.afspraak.id) ?? [];
@@ -217,6 +279,7 @@ export function leesIcs(tekst: string): IcsUitkomst {
           uitzonderingen.set(a.afspraak.id, lijst);
           a.afspraak.id = `${a.afspraak.id}#${a.vervangt}`;
         }
+        if (a.tzid) zoneVan.set(a.afspraak, a.tzid);
         uit.afspraken.push(a.afspraak);
       }
       blok = null;
@@ -229,6 +292,17 @@ export function leesIcs(tekst: string): IcsUitkomst {
   for (const a of uit.afspraken) {
     const extra = uitzonderingen.get(a.id);
     if (extra && a.herhaling) a.uitzonderingen = [...new Set([...(a.uitzonderingen ?? []), ...extra])];
+  }
+  for (const [a, tzid] of zoneVan) {
+    const z = zoneblokken.get(tzid);
+    // Een blok dat de agenda zelf zo zou afleiden (eigen export) hoeft niet bewaard.
+    const iana = ianaZone(tzid);
+    if (z && !(iana === tzid && vtimezone(iana, leesTijd(a.begin).getFullYear()).join("\n") === z.join("\n"))) a.zoneblok = z;
+  }
+  if (uit.methode === "REPLY") {
+    for (const a of uit.afspraken)
+      for (const [adres, status] of Object.entries(a.deelnemerstatus ?? {})) uit.antwoorden.push({ uid: a.id.split("#")[0], adres, status });
+    uit.afspraken = [];
   }
   if (uit.methode === "CANCEL") {
     uit.afgezegd.push(...uit.afspraken.map((a) => a.id));
@@ -243,7 +317,51 @@ function adres(waarde: string) {
   return waarde.replace(/^mailto:/i, "").trim();
 }
 
-function leesVevent(blok: string[], uit: IcsUitkomst): { afspraak: Afspraak; vervangt?: string } | null {
+const DEELNAMES = new Set(["ACCEPTED", "TENTATIVE", "DECLINED"]);
+
+const BEKEND_TAAK = new Set(["UID", "SUMMARY", "DESCRIPTION", "DUE", "STATUS", "COMPLETED", "PERCENT-COMPLETE", "DTSTAMP", "LAST-MODIFIED"]);
+
+/** Een VTODO als taak; zonder DUE heeft ze geen einddatum. */
+function leesVtodo(blok: string[]): Afspraak {
+  const velden = new Map<string, Regel>();
+  const extra: string[] = [];
+  let diepte = 0;
+  for (const ruw of blok) {
+    const r = leesRegel(ruw);
+    if (!r) continue;
+    if (r.naam === "BEGIN") diepte++;
+    if (diepte > 0 || !BEKEND_TAAK.has(r.naam)) extra.push(ruw);
+    else if (!velden.has(r.naam)) velden.set(r.naam, r);
+    if (r.naam === "END") diepte = Math.max(0, diepte - 1);
+  }
+  const tijd = (naam: string) => {
+    const r = velden.get(naam);
+    return r ? leesIcsTijd(r.waarde, r.params) : null;
+  };
+  const due = tijd("DUE");
+  const heleDag = due?.heleDag ?? true;
+  const taak: Afspraak = {
+    id: velden.get("UID")?.waarde.trim() || nieuwId(),
+    titel: ontsnap(velden.get("SUMMARY")?.waarde ?? "").trim(),
+    heleDag,
+    begin: due ? begintijdTekst(due.datum, heleDag) : "",
+    eind: due ? begintijdTekst(heleDag ? plusDagen(due.datum, 1) : due.datum, heleDag) : "",
+    gewijzigd: new Date().toISOString(),
+    taak: true,
+  };
+  const notitie = velden.get("DESCRIPTION")?.waarde;
+  if (notitie) taak.notitie = ontsnap(notitie).trim();
+  const g = tijd("LAST-MODIFIED") ?? tijd("DTSTAMP");
+  if (g && !g.heleDag) taak.gewijzigd = g.datum.toISOString();
+  const status = velden.get("STATUS")?.waarde.trim().toUpperCase();
+  const klaar = tijd("COMPLETED");
+  // STATUS beslist; zonder STATUS telt een COMPLETED-tijd als afgerond.
+  if (status ? status === "COMPLETED" : klaar) taak.afgerond = klaar && !klaar.heleDag ? klaar.datum.toISOString() : taak.gewijzigd;
+  if (extra.length) taak.extra = extra;
+  return taak;
+}
+
+function leesVevent(blok: string[], uit: IcsUitkomst): { afspraak: Afspraak; vervangt?: string; tzid?: string } | null {
   const velden = new Map<string, Regel[]>();
   const extra: string[] = [];
   let diepte = 0;
@@ -294,6 +412,12 @@ function leesVevent(blok: string[], uit: IcsUitkomst): { afspraak: Afspraak; ver
   if (org) afspraak.organisator = adres(org.waarde);
   const deelnemers = (velden.get("ATTENDEE") ?? []).map((r) => adres(r.waarde)).filter(Boolean);
   if (deelnemers.length) afspraak.deelnemers = deelnemers;
+  const status: Record<string, Deelname> = {};
+  for (const r of velden.get("ATTENDEE") ?? []) {
+    const p = r.params.PARTSTAT?.toUpperCase();
+    if (adres(r.waarde) && p && DEELNAMES.has(p)) status[adres(r.waarde).toLowerCase()] = p as Deelname;
+  }
+  if (Object.keys(status).length) afspraak.deelnemerstatus = status;
   const gewijzigd = een("LAST-MODIFIED") ?? een("DTSTAMP");
   const g = gewijzigd ? leesIcsTijd(gewijzigd.waarde, gewijzigd.params) : null;
   if (g && !g.heleDag) afspraak.gewijzigd = g.datum.toISOString();
@@ -310,7 +434,7 @@ function leesVevent(blok: string[], uit: IcsUitkomst): { afspraak: Afspraak; ver
   if (extra.length) afspraak.extra = extra;
   const rid = een("RECURRENCE-ID");
   const vervangt = rid ? leesIcsTijd(rid.waarde, rid.params) : null;
-  return { afspraak, vervangt: vervangt ? begintijdTekst(vervangt.datum, vervangt.heleDag) : undefined };
+  return { afspraak, vervangt: vervangt ? begintijdTekst(vervangt.datum, vervangt.heleDag) : undefined, tzid: zone?.replace(/^"|"$/g, "") };
 }
 
 // ---------------------------------------------------------------- schrijven
@@ -360,6 +484,20 @@ export function lokaleZone(): string | null {
     return zone && formatter(zone) ? zone : null;
   } catch {
     return null;
+  }
+}
+
+/** De zone van de agenda (#101): de ingestelde zone als die geldig is, anders die van dit systeem. */
+export function agendaZone(ingesteld: string | null | undefined): string | null {
+  return ianaZone(ingesteld ?? undefined) ?? lokaleZone();
+}
+
+/** De tijdzones waaruit te kiezen valt; leeg als deze omgeving geen lijst geeft. */
+export function tijdzones(): string[] {
+  try {
+    return (Intl as unknown as { supportedValuesOf?: (soort: string) => string[] }).supportedValuesOf?.("timeZone") ?? [];
+  } catch {
+    return [];
   }
 }
 
@@ -414,35 +552,68 @@ export function vtimezone(zone: string, jaar: number): string[] {
 }
 
 function rrule(h: Herhaling) {
-  if (h.bronregel) return h.bronregel;
+  if (h.bronregel && !h.delen) return h.bronregel;
+  const d = h.delen ?? {};
   const delen = [`FREQ=${FREQ_TERUG[h.freq]}`];
   if (h.interval > 1) delen.push(`INTERVAL=${h.interval}`);
-  if (h.freq === "week" && h.dagen?.length) delen.push(`BYDAY=${h.dagen.map((d) => DAGCODES[d]).join(",")}`);
-  if (h.freq === "maand" && h.ndeWeekdag) delen.push(`BYDAY=${h.ndeWeekdag.nde}${DAGCODES[h.ndeWeekdag.dag]}`);
+  if (d.maanden) delen.push(`BYMONTH=${d.maanden.join(",")}`);
+  if (d.jaardagen) delen.push(`BYYEARDAY=${d.jaardagen.join(",")}`);
+  if (d.maanddagen) delen.push(`BYMONTHDAY=${d.maanddagen.join(",")}`);
+  if (h.freq === "week" && h.dagen?.length) delen.push(`BYDAY=${h.dagen.map((x) => DAGCODES[x]).join(",")}`);
+  if ((h.freq === "maand" || h.freq === "jaar") && h.ndeWeekdag) delen.push(`BYDAY=${h.ndeWeekdag.nde}${DAGCODES[h.ndeWeekdag.dag]}`);
+  if (d.weekdagen) delen.push(`BYDAY=${d.weekdagen.map((x) => DAGCODES[x]).join(",")}`);
+  if (d.positie) delen.push(`BYSETPOS=${d.positie.join(",")}`);
   if (h.aantal) delen.push(`COUNT=${h.aantal}`);
   else if (h.tot) delen.push(`UNTIL=${icsDatum(leesTijd(h.tot))}T235959`);
+  // Onbekende delen (WKST, X-…) gaan ongewijzigd terug.
+  delen.push(...(h.rest ?? []));
   return delen.join(";");
 }
 
 export interface SchrijfOpties {
-  methode?: "PUBLISH" | "REQUEST";
+  /** Met PUBLISH (de export naar een bestand) gaan van een privé-afspraak alleen titel en tijd mee (#97). */
+  methode?: "PUBLISH" | "REQUEST" | "REPLY" | "CANCEL";
   /** Tijdzone voor tijden; standaard die van dit systeem. */
   zone?: string | null;
   nu?: Date;
 }
 
 /** Schrijft afspraken als één VCALENDAR (CRLF, gevouwen regels). */
-export function schrijfIcs(afspraken: Afspraak[], opties: SchrijfOpties = {}): string {
+export function schrijfIcs(alle: Afspraak[], opties: SchrijfOpties = {}): string {
+  const afspraken = opties.methode === "PUBLISH" ? alle.map(zonderPriveDetails) : alle;
   const zone = opties.zone === undefined ? lokaleZone() : opties.zone;
   const nu = opties.nu ?? new Date();
   const regels = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//OpenAEC Foundation//Open Office Studio//NL", "CALSCALE:GREGORIAN"];
   if (opties.methode) regels.push(`METHOD:${opties.methode}`);
-  const metTijd = afspraken.filter((a) => !a.heleDag);
-  if (zone && zone !== "UTC" && metTijd.length) regels.push(...vtimezone(zone, leesTijd(metTijd[0].begin).getFullYear()));
-  const tijd = (naam: string, d: Date, heleDag: boolean) =>
+  // Een VTIMEZONE uit de bron gaat ongewijzigd terug (#100); de afspraak houdt dan haar eigen TZID.
+  const eigenTzid = (a: Afspraak) => (a.heleDag ? undefined : a.zoneblok?.map(leesRegel).find((r) => r?.naam === "TZID")?.waarde.trim());
+  const bewaard = new Map<string, string[]>();
+  for (const a of afspraken) {
+    const tzid = eigenTzid(a);
+    if (tzid && !bewaard.has(tzid)) bewaard.set(tzid, a.zoneblok!);
+  }
+  for (const z of bewaard.values()) regels.push(...z);
+  const metTijd = afspraken.filter((a) => !a.heleDag && !eigenTzid(a));
+  if (zone && zone !== "UTC" && metTijd.length && !bewaard.has(zone)) regels.push(...vtimezone(zone, leesTijd(metTijd[0].begin).getFullYear()));
+  const inZone = (naam: string, d: Date, heleDag: boolean) =>
     heleDag ? `${naam};VALUE=DATE:${icsDatum(d)}` : zone === "UTC" ? `${naam}:${icsUtc(d)}` : zone ? `${naam};TZID=${zone}:${icsInZone(d, zone)}` : `${naam}:${icsLokaal(d)}`;
   for (const a of afspraken) {
     const [uid, vervangt] = a.id.split("#");
+    if (a.taak) {
+      regels.push("BEGIN:VTODO", `UID:${uid}`, `DTSTAMP:${icsUtc(nu)}`);
+      if (a.begin) regels.push(inZone("DUE", leesTijd(a.begin), a.heleDag));
+      regels.push(`SUMMARY:${escape(a.titel)}`);
+      if (a.notitie) regels.push(`DESCRIPTION:${escape(a.notitie)}`);
+      regels.push(`STATUS:${a.afgerond ? "COMPLETED" : "NEEDS-ACTION"}`);
+      for (const [naam, tekst] of [["COMPLETED", a.afgerond], ["LAST-MODIFIED", a.gewijzigd]] as const) {
+        const d = new Date(tekst ?? NaN);
+        if (!Number.isNaN(d.getTime())) regels.push(`${naam}:${icsUtc(d)}`);
+      }
+      regels.push(...(a.extra ?? []), "END:VTODO");
+      continue;
+    }
+    const tzid = eigenTzid(a);
+    const tijd = (naam: string, d: Date, heleDag: boolean) => (tzid && !heleDag ? `${naam};TZID=${tzid}:${icsInZone(d, ianaZone(tzid) ?? "")}` : inZone(naam, d, heleDag));
     regels.push("BEGIN:VEVENT", `UID:${uid}`, `DTSTAMP:${icsUtc(nu)}`);
     if (vervangt) regels.push(tijd("RECURRENCE-ID", leesTijd(vervangt), a.heleDag));
     regels.push(tijd("DTSTART", leesTijd(a.begin), a.heleDag), tijd("DTEND", leesTijd(a.eind), a.heleDag));
@@ -452,7 +623,11 @@ export function schrijfIcs(afspraken: Afspraak[], opties: SchrijfOpties = {}): s
     if (a.herhaling) regels.push(`RRULE:${rrule(a.herhaling)}`);
     if (a.uitzonderingen?.length) regels.push(...a.uitzonderingen.map((u) => tijd("EXDATE", leesTijd(u), a.heleDag)));
     if (a.organisator) regels.push(`ORGANIZER:mailto:${a.organisator}`);
-    for (const d of a.deelnemers ?? []) regels.push(`ATTENDEE;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION;RSVP=TRUE:mailto:${d}`);
+    for (const d of a.deelnemers ?? []) {
+      const status = a.deelnemerstatus?.[d.toLowerCase()];
+      regels.push(status ? `ATTENDEE;PARTSTAT=${status}:mailto:${d}` : `ATTENDEE;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION;RSVP=TRUE:mailto:${d}`);
+    }
+    if (opties.methode === "CANCEL") regels.push("STATUS:CANCELLED");
     const g = new Date(a.gewijzigd);
     if (!Number.isNaN(g.getTime())) regels.push(`LAST-MODIFIED:${icsUtc(g)}`);
     regels.push(...(a.extra ?? []));

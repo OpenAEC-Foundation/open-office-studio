@@ -75,3 +75,29 @@ describe("rekenblad: standaardraster (#371)", () => {
     expect(begrensd.rekenblad).toEqual({ raster: "begrensd", rastermarge: { rijen: 5, kolommen: 3 } });
   });
 });
+
+describe("recente bestanden: limiet (#13)", () => {
+  it("is standaard 25 en blijft tussen 5 en 50", () => {
+    expect(normaliseerInstellingen({}).recent).toEqual({ limiet: 25 });
+    expect(normaliseerInstellingen({ recent: { limiet: 2 } }).recent.limiet).toBe(5);
+    expect(normaliseerInstellingen({ recent: { limiet: 400 } }).recent.limiet).toBe(50);
+    expect(normaliseerInstellingen({ recent: { limiet: 12.4 } }).recent.limiet).toBe(12);
+    expect(normaliseerInstellingen({ recent: { limiet: "veel" } }).recent.limiet).toBe(25);
+    expect(normaliseerInstellingen({ recent: 10 }).recent.limiet).toBe(25);
+    expect(pasToe(normaliseerInstellingen({}), { recent: { limiet: 40 } }).recent.limiet).toBe(40);
+  });
+});
+
+describe("opslaan: standaardmap (#23)", () => {
+  it("is standaard leeg, zodat de systeemstandaard geldt", () => {
+    expect(normaliseerInstellingen({}).opslaan).toEqual({ standaardMap: "" });
+  });
+  it("bewaart een gekozen map en herstelt ongeldige waarden", () => {
+    const gekozen = pasToe(normaliseerInstellingen({}), { opslaan: { standaardMap: "  C:\Werk\Documenten " } });
+    expect(gekozen.opslaan.standaardMap).toBe("C:\Werk\Documenten");
+    expect(normaliseerInstellingen(JSON.parse(JSON.stringify(gekozen))).opslaan.standaardMap).toBe("C:\Werk\Documenten");
+    expect(normaliseerInstellingen({ opslaan: { standaardMap: 12 } }).opslaan.standaardMap).toBe("");
+    expect(normaliseerInstellingen({ opslaan: "map" }).opslaan.standaardMap).toBe("");
+    expect(normaliseerInstellingen({ opslaan: { standaardMap: "a".repeat(2000) } }).opslaan.standaardMap).toHaveLength(1024);
+  });
+});

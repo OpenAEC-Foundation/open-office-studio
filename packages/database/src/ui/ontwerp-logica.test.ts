@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
+import initSqlJs from "sql.js";
 import type { TabelSchema } from "../werkkopie/contract.ts";
-import { conceptNaarVeld, conceptUitVeld, relatieUitConcept, sleutelPlan, sleutelVelden, structuurTekst, veldPlan } from "./ontwerp-logica.ts";
+import { nieuweWerkkopie } from "../werkkopie/werkkopie.ts";
+import { conceptNaarVeld, conceptUitVeld, indexPlan, relatieUitConcept, sleutelPlan, sleutelVelden, structuurTekst, veldPlan } from "./ontwerp-logica.ts";
 import { controleerModulenaam, moduleUitRecord, nieuweModuleBron } from "./vba-sessie.ts";
 
 const klant: TabelSchema = {
@@ -45,6 +47,50 @@ describe("tabelontwerp", () => {
     expect(structuurTekst("Gewijzigd", { herbouwd: true, querys: [], meldingen: ["Index ‘x’ is vervallen."] })).toBe(
       "Gewijzigd (tabel veilig herbouwd). Index ‘x’ is vervallen.",
     );
+  });
+
+  it("plant de index van een veld", () => {
+    const naam = klant.velden[1];
+    expect(conceptUitVeld(naam, 1).index).toBe("nee");
+    expect(indexPlan("Klant", naam, "nee", "Naam")).toEqual([]);
+    expect(indexPlan("Klant", naam, "ja", "Naam")).toEqual(["CREATE INDEX [Naam] ON [Klant] ([Naam])"]);
+    expect(indexPlan("Klant", null, "uniek", "Code")).toEqual(["CREATE UNIQUE INDEX [Code] ON [Klant] ([Code])"]);
+    const metIndex = { ...naam, index: { naam: "OpNaam", uniek: false } };
+    expect(conceptUitVeld(metIndex, 1).index).toBe("ja");
+    expect(indexPlan("Klant", metIndex, "ja", "Naam")).toEqual([]);
+    expect(indexPlan("Klant", metIndex, "nee", "Naam")).toEqual(["DROP INDEX [OpNaam] ON [Klant]"]);
+    expect(indexPlan("Klant", metIndex, "uniek", "Klantnaam")).toEqual(["DROP INDEX [OpNaam] ON [Klant]", "CREATE UNIQUE INDEX [Klantnaam] ON [Klant] ([Klantnaam])"]);
+  });
+
+  it("maakt, wijzigt en verwijdert de index op de werkkopie en leest hem terug", async () => {
+    const w = nieuweWerkkopie(await initSqlJs());
+    await w.maakTabel({ naam: "Klant", velden: [{ naam: "ID", soort: "autonummer", primair: true }, { naam: "Naam", soort: "tekst", lengte: 50 }] });
+    await w.voegToe("Klant", { Naam: "Jansen" });
+    await w.voegToe("Klant", { Naam: "Jansen" });
+    const veld = async () => (await w.tabellen())[0].velden[1];
+    const zet = async (keuze: "nee" | "ja" | "uniek") => {
+      const sql = indexPlan("Klant", await veld(), keuze, "Naam");
+      // Zoals het ontwerp: als één geheel, zodat een geweigerde index de oude laat staan.
+      await w.begin();
+      try {
+        for (const s of sql) await w.query(s);
+        await w.bevestig();
+      } catch (e) {
+        await w.terugdraaien();
+        throw e;
+      }
+    };
+    expect((await veld()).index).toBeUndefined();
+    await zet("ja");
+    expect((await veld()).index).toEqual({ naam: "Naam", uniek: false });
+    await expect(zet("uniek")).rejects.toThrow();
+    expect(conceptUitVeld(await veld(), 1).index).toBe("ja");
+    await w.verwijder("Klant", 2);
+    await zet("uniek");
+    expect((await veld()).index).toEqual({ naam: "Naam", uniek: true });
+    await zet("nee");
+    expect((await veld()).index).toBeUndefined();
+    expect((await w.tabellen())[0].velden[0].index).toBeUndefined();
   });
 });
 

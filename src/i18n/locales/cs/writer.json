@@ -232,6 +232,23 @@
         "serializationFailed": "The result could not be saved.",
         "roundtripMismatch": "The result did not match the revised version."
       }
+    },
+    "combine": {
+      "open": "Sloučit…",
+      "title": "Sloučit dokumenty",
+      "intro": "Vyberte originál a dvě nebo více zrevidovaných kopií. Změny každého recenzenta se v jednom novém dokumentu zobrazí jako sledované změny pod jeho jménem.",
+      "copies": "Zrevidované kopie",
+      "addFiles": "Přidat soubory…",
+      "reviewer": "Recenzent souboru {{name}}",
+      "remove": "Odebrat {{name}}",
+      "combine": "Sloučit",
+      "resultName": "Sloučené změny",
+      "nothing": "Nejsou žádné změny ke sloučení.",
+      "openResult": "Otevřít výsledek",
+      "report": "Výsledek podle souborů:",
+      "skipped": "Přeskočeno.",
+      "differences": "Rozdíly oproti originálu: {{number}}.",
+      "conflicts": "Odstavce, ve kterých se změny nevešly vedle změn jiného recenzenta a byly vynechány: {{number}}."
     }
   },
   "editing": {
@@ -695,6 +712,8 @@
     "title": "List Options",
     "bulletTemplate": "Bullet {{symbol}}",
     "bullets": "Bullets",
+    "customBullet": "Vlastní symbol",
+    "pictureBullet": "Obrázek jako odrážka…",
     "numberFormat": "Number format",
     "multilevel": "Multilevel list",
     "numbering": "Numbering",
@@ -706,13 +725,23 @@
     "startAt": "Start at",
     "restartAt": "Restart at",
     "startValue": "Start value",
+    "indentPerLevel": "Odsazení na úroveň",
+    "levelPositions": "Pozice podle úrovně",
+    "textIndent": "Odsazení textu",
+    "numberPosition": "Pozice čísla",
     "reloadNotice": "A new number format or restart is written to the file. The document is then reloaded; earlier steps can no longer be undone.",
     "notAvailable": "New number formats are not available here.",
+    "headings": "Nadpisy",
+    "numberHeadings": "Číslovat nadpisy",
+    "removeHeadingNumbering": "Odebrat číslování nadpisů",
+    "headingsHint": "Propojí číslování 1 / 1.1 / 1.1.1 se styly nadpisů, takže každý nadpis bude očíslován. Dokument se poté znovu načte; dřívější kroky už nelze vrátit zpět.",
     "errors": {
       "noPreviousList": "There is no previous list to continue.",
       "unknownFormat": "Unknown list format.",
       "notInList": "Place the cursor in a list first to restart numbering.",
-      "numberingMissing": "The numbering of this list is not in the document."
+      "numberingMissing": "The numbering of this list is not in the document.",
+      "noHeadingStyles": "Tento dokument neobsahuje žádné styly nadpisů k číslování.",
+      "pictureUnsupported": "Vyberte obrázek ve formátu PNG, JPEG nebo GIF."
     }
   },
   "menu": {
@@ -947,6 +976,10 @@
       "updateHint": "Update the table of contents: page numbers only or the entire table",
       "defaultTitle": "Table of Contents",
       "shortTitle": "Contents",
+      "listOfFigures": "Seznam obrázků",
+      "listOfTables": "Seznam tabulek",
+      "captionListHint": "Jeden řádek na titulek s číslem stránky; existující seznam se aktualizuje",
+      "noCaptions": "Nebyly nalezeny žádné titulky. Vložte titulky a aktualizujte seznam.",
       "noHeadings": "No headings found. Give titles a heading style (Heading 1, Heading 2 …) and update the table of contents.",
       "dialog": {
         "title": "Table of Contents",
@@ -1070,6 +1103,8 @@
       "tocUpToDate": "The table of contents is already up to date.",
       "tocPageNumbersUpdated": "Table of contents page numbers updated",
       "tocUpdated": "Table of contents updated",
+      "captionListInserted": "Seznam vložen",
+      "captionListUpdated": "Seznam aktualizován",
       "tocRemoved": "Table of contents removed",
       "footnoteInserted": "Footnote inserted",
       "endnoteInserted": "Endnote inserted",
@@ -1097,6 +1132,7 @@
       "columnBreakBodyOnly": "A column break can only be inserted in the main text.",
       "tocExists": "This document already has a table of contents. Use ‘Update Table’ or remove it first.",
       "tocBodyOnly": "A table of contents can only be inserted in the main text. Place the cursor in the text.",
+      "captionListBodyOnly": "Seznam lze vložit jen do hlavního textu. Umístěte kurzor do textu.",
       "noToc": "This document has no table of contents.",
       "pageNumberUseCursor": "For the current position, use inserting at the cursor.",
       "noSectionForPageNumber": "There is no section to put the page number in.",
@@ -1635,6 +1671,8 @@
       "alignBottom": "Bottom",
       "alignBottomTip": "Align cell contents to the bottom",
       "cellMargins": "Cell Margins",
+      "wrap": "Obtékání textu",
+      "wrapTip": "Nechat text obtékat tabulku a zvolit umístění tabulky",
       "sort": "Sort",
       "sortTip": "Sort rows by one or more columns",
       "repeatHeader": "Repeat Header Rows",
@@ -1669,6 +1707,16 @@
       "bottom": "Bottom",
       "left": "Left",
       "right": "Right"
+    },
+    "wrap": {
+      "title": "Obtékání textu kolem tabulky",
+      "none": "Žádné",
+      "around": "Okolo",
+      "position": "Vodorovné umístění (vzhledem k okraji)",
+      "left": "Vlevo",
+      "center": "Na střed",
+      "right": "Vpravo",
+      "distance": "Vzdálenost od okolního textu"
     },
     "sort": {
       "title": "Sort",

@@ -84,6 +84,10 @@
       "buildFailed": "Arbetskopian kunde inte byggas: {{error}} Du visar nu databasen skrivskyddad.",
       "createFailed": "Databasen kunde inte skapas: {{error}}",
       "exportFailed": "Exporten misslyckades: {{error}}",
+      "importFailed": "Importen misslyckades: {{error}}",
+      "csvEmpty": "CSV-filen innehåller inga data.",
+      "linkFailed": "Det gick inte att läsa den länkade filen: {{error}}",
+      "linkEmpty": "Filen innehåller inga data.",
       "saveFailed": "Arbetskopian kunde inte sparas: {{error}}",
       "formNotReadable": "Formuläret ‘{{name}}’ finns i Access-originalet, men Access-formulärdesigner kan inte läsas. Skapa ett formulär med samma namn via Skapa › Formulärdesign; VBA-modulen Form_{{name}} kopplas då till det.",
       "formMissing": "Formuläret ‘{{name}}’ finns inte i arbetskopian.",
@@ -117,7 +121,11 @@
       "moduleSaved": "Modulen ‘{{name}}’ sparades i arbetskopian.",
       "moduleDeleted": "Modulen ‘{{name}}’ togs bort från arbetskopian.",
       "tableDeleted": "Tabellen ‘{{name}}’ togs bort från arbetskopian.",
-      "tableCreated": "Tabellen ‘{{name}}’ skapades."
+      "tableCreated": "Tabellen ‘{{name}}’ skapades.",
+      "csvImported": "‘{{file}}’ importerad som tabellen ‘{{name}}’: {{rows}} rader, {{fields}} fält.",
+      "linked": "‘{{file}}’ länkad som tabellen ‘{{name}}’: {{rows}} rader.",
+      "linkRefreshed": "‘{{name}}’ uppdaterad från ‘{{file}}’: {{rows}} rader.",
+      "unlinked": "‘{{name}}’ är nu en egen tabell; länken till ‘{{file}}’ har tagits bort."
     },
     "exportKind": {
       "export": "Export",
@@ -155,6 +163,7 @@
       "label": "Databasobjekt",
       "noDatabase": "Ingen databas är öppen",
       "noTables": "Inga tabeller ännu",
+      "linkedFiles": "Länkade filer",
       "noQueries": "Inga sparade frågor",
       "noForms": "Inga formulär ännu",
       "noReports": "Inga rapporter ännu",
@@ -194,9 +203,21 @@
     "table": {
       "fromAccess": "Tabell · från Access",
       "inCopy": "Tabell · i arbetskopian",
+      "linked": "Länkad fil · skrivskyddad · {{file}}",
+      "unlink": "Ta bort länk",
       "view": "Visa",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "Länka ‘{{file}}’",
+      "name": "Tabellnamn",
+      "sheet": "Blad",
+      "delimiter": "Avgränsare",
+      "delimiterAuto": "Automatiskt",
+      "delimiterTab": "Tabb",
+      "header": "Första raden innehåller fältnamn",
+      "nameTaken": "Namnet används redan eller innehåller ett otillåtet tecken ([ ] ` \")."
     },
     "newTable": "Ny tabell",
     "query": {
@@ -234,6 +255,7 @@
       "noUploads": "Inga uppladdningar · VBA endast på begäran"
     },
     "fileInput": "Välj en databas eller arbetskopia",
+    "csvInput": "Välj en CSV-fil",
     "closeMessage": "Stäng meddelandet",
     "less": "Mindre",
     "more": "Mer",
@@ -299,6 +321,12 @@
     "export": "Exportera",
     "csv": "CSV",
     "csvTitle": "Aktuell tabell eller frågeresultat som CSV",
+    "import": "Importera",
+    "importCsvTitle": "Importera en CSV-fil som ny tabell",
+    "link": "Länka",
+    "linkFile": "Fil",
+    "linkFileTitle": "Länka CSV- eller kalkylbladsfil…",
+    "refreshLinksTitle": "Läs in alla länkade filer igen",
     "sqlite": "SQLite",
     "sqliteTitle": "Arbetskopian som SQLite-fil",
     "source": "Källkod (.sql/.bas)",
@@ -643,6 +671,17 @@
       "chooseTables": "Välj båda tabellerna.",
       "chooseFields": "Välj ett fält på båda sidor.",
       "selfReference": "Ett fält kan inte referera till sig självt."
+    },
+    "diagram": {
+      "view": "Vy",
+      "list": "Lista",
+      "diagram": "Diagram",
+      "label": "Relationsdiagram",
+      "zoomIn": "Zooma in",
+      "zoomOut": "Zooma ut",
+      "fit": "Anpassa",
+      "export": "Exportera som bild",
+      "hint": "Dra en tabell för att flytta den och dra i bakgrunden för att panorera. Zooma med Ctrl och mushjulet."
     }
   },
   "tableView": {
@@ -660,6 +699,10 @@
     "searchPlaceholder": "Sök i textfält…",
     "addRow": "Lägg till rad",
     "refresh": "Uppdatera",
+    "undo": "Ångra",
+    "redo": "Gör om",
+    "undoFailed": "Det gick inte att ångra: {{error}}",
+    "redoFailed": "Det gick inte att göra om: {{error}}",
     "newRow": "Ny rad",
     "automatic": "(automatiskt)",
     "datePlaceholder": "dd-mm-åååå",
@@ -692,7 +735,9 @@
       "deleted": "Fältet ‘{{field}}’ togs bort",
       "added": "Fältet ‘{{field}}’ lades till",
       "keySet": "Primärnyckeln sattes till ({{fields}})",
-      "keyRemoved": "Primärnyckeln togs bort"
+      "keyRemoved": "Primärnyckeln togs bort",
+      "indexSet": "Index på ‘{{field}}’ har angetts",
+      "indexRemoved": "Index på ‘{{field}}’ har tagits bort"
     },
     "changeType": {
       "title": "Ändra datatyp",
@@ -722,6 +767,7 @@
       "length": "Längd på {{field}}",
       "required": "{{field}} är obligatoriskt",
       "default": "Standardvärde för {{field}}",
+      "index": "Indexering av {{field}}",
       "apply": "Tillämpa ändringen på {{field}}",
       "revert": "Återställ ändringen av {{field}}",
       "delete": "Ta bort {{field}}",
@@ -739,7 +785,13 @@
       "length": "Längd",
       "required": "Obligatoriskt",
       "default": "Standardvärde",
+      "index": "Indexerat",
       "actions": "Åtgärder"
+    },
+    "indexed": {
+      "none": "Nej",
+      "duplicates": "Ja (dubbletter tillåtna)",
+      "unique": "Ja (unikt)"
     },
     "originAccess": "Hämtad från Access-originalet",
     "originWorkingCopy": "Skapad i arbetskopian",
@@ -779,6 +831,10 @@
       "controlMethodUnsupported": "Metoden ‘{{method}}’ för kontrollen ‘{{control}}’ stöds inte (ännu)."
     },
     "loadFailed": "Formuläret kunde inte läsa in sina data: {{error}}",
+    "listLoadFailed": "Alternativen för {{field}} kunde inte läsas in: {{error}}",
+    "subformSaveFirst": "Spara den här posten först; sedan kan du lägga till relaterade rader här.",
+    "subformCell": "{{field}}, rad {{row}}",
+    "subformDeleteRow": "Ta bort rad {{row}}",
     "toolbar": "Formulär",
     "datasheet": "Datablad",
     "design": "Design",
@@ -805,7 +861,9 @@
       "invalidControlName": "‘{{name}}’ är inte ett giltigt kontrollnamn (inga ! . [ eller ]).",
       "duplicateName": "Namnet ‘{{name}}’ används mer än en gång.",
       "invalidButtonName": "Knappnamnet ‘{{name}}’ måste börja med en bokstav och får bara innehålla bokstäver, siffror och _.",
-      "empty": "Välj minst ett fält eller en knapp."
+      "empty": "Välj minst ett fält eller en knapp.",
+      "listIncomplete": "Listrutan för {{field}} är ofullständig: ange alternativ eller välj en tabell och ett värdefält.",
+      "subformIncomplete": "Underformuläret ‘{{name}}’ är ofullständigt: välj en tabell, länkfälten och minst ett fält att visa."
     }
   },
   "formDesigner": {
@@ -841,7 +899,27 @@
     "buttonHint": "När du klickar på en knapp körs VBA-proceduren {{button}}_Click från formulärmodulen.",
     "saveForm": "Spara formulär",
     "saveAndOpen": "Spara och öppna",
-    "buttonNamePlaceholder": "[Knappnamn]"
+    "buttonNamePlaceholder": "[Knappnamn]",
+    "control": "Kontroll",
+    "controlOf": "Kontroll för {{field}}",
+    "controlTextBox": "Textruta",
+    "controlListFixed": "Listruta (fast lista)",
+    "controlListTable": "Listruta (från tabell)",
+    "listOptions": "Alternativ för {{field}}, ett per rad",
+    "listTable": "Tabell med alternativen för {{field}}",
+    "listValueField": "Värdefält för {{field}}",
+    "listDisplayField": "Visningsfält för {{field}}",
+    "chooseTable": "Välj en tabell…",
+    "chooseValueField": "Värdefält…",
+    "chooseDisplayField": "Visningsfält…",
+    "subforms": "Underformulär",
+    "addSubform": "Lägg till underformulär",
+    "subformTable": "Tabell för underformulär {{number}}",
+    "subformLabel": "Etikett för underformulär {{number}}",
+    "deleteSubform": "Ta bort underformulär {{number}}",
+    "subformChildField": "Länkfält i tabellen för underformulär {{number}}",
+    "subformParentField": "Formulärets länkfält för underformulär {{number}}",
+    "subformFields": "Visade fält i underformulär {{number}}"
   },
   "report": {
     "nameRequired": "Ge rapporten ett namn.",

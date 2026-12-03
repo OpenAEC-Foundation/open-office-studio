@@ -68,6 +68,8 @@
     "selectData": "Seleccionar datos",
     "layout": "Diseño",
     "titleAndLegend": "Título y leyenda",
+    "location": "Ubicación",
+    "moveToOwnSheet": "Mover a una hoja propia",
     "delete": "Eliminar",
     "deleteChart": "Eliminar gráfico",
     "withShortcut": "{{name}} · {{shortcut}}"
@@ -109,6 +111,13 @@
     "horizontalAxis": "Eje horizontal",
     "verticalAxis": "Eje vertical",
     "secondaryAxis": "Eje secundario",
+    "axes": "Ejes",
+    "secondaryAxisSeries": "Series en el eje secundario",
+    "axisMin": "Mínimo",
+    "axisMax": "Máximo",
+    "axisMajorUnit": "Unidad principal",
+    "axisNumberFormat": "Formato de número",
+    "axisAutomatic": "Automático",
     "format": "Formato",
     "legend": "Leyenda",
     "gridlines": "Líneas de cuadrícula",
@@ -185,6 +194,7 @@
     "scatterNeedsNumbers": "Un gráfico de dispersión necesita números como valores X en la primera columna o fila.",
     "titleTooLong": "Los títulos pueden tener como máximo {{max}} caracteres.",
     "invalidColor": "El color «{{color}}» no es un color válido.",
+    "invalidAxis": "La configuración del eje no es válida: el mínimo debe ser menor que el máximo y la unidad principal mayor que cero.",
     "noNumericColumn": "Ninguna de las columnas del rango contiene números, así que no hay nada que representar. Elija un rango con al menos una columna de números o establezca «Series en» en filas.",
     "noNumericRow": "Ninguna de las filas del rango contiene números, así que no hay nada que representar. Elija un rango con al menos una fila de números o establezca «Series en» en columnas.",
     "chooseSeries": "Elija al menos una serie para el gráfico.",
@@ -240,8 +250,12 @@
       "noShapeTree": "La diapositiva no tiene árbol de formas.",
       "chartRemoved": "El gráfico ya no existe en el documento.",
       "chartNotFound": "No se encontró el gráfico.",
+      "alreadyChartSheet": "Este gráfico ya está en su propia hoja.",
       "cannotRemove": "No se puede quitar el objeto de gráfico."
     }
+  },
+  "chartSheet": {
+    "noPreview": "Este gráfico no se puede mostrar aquí."
   },
   "read": {
     "reasons": {

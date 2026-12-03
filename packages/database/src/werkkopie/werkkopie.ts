@@ -9,6 +9,7 @@ import type { BindParams, Database, SqlJsStatic, SqlValue, Statement } from "sql
 import {
   VREEMDE_SQLITE,
   WerkkopieFout,
+  type BestandKoppeling,
   type NieuweRelatie,
   type OpgeslagenQuery,
   type Ontwerp,
@@ -192,6 +193,13 @@ export class SqliteWerkkopie implements Werkkopie {
         if (r[4] !== null && r[4] !== undefined) veld.standaard = standaardUit(String(r[4]));
         return veld;
       });
+      // Losse index (CREATE INDEX) op precies één veld: die toont het tabelontwerp bij het veld.
+      for (const r of this.alle(`PRAGMA index_list(${citeer(naam)})`)) {
+        if (String(r[3]) !== "c" || Number(r[4]) || !kl(String(r[1])).startsWith(`${kl(naam)}.`)) continue;
+        const kol = this.alle(`PRAGMA index_info(${citeer(String(r[1]))})`);
+        const veld = kol.length === 1 ? velden.find((v) => v.naam === kol[0][2]) : undefined;
+        if (veld && !veld.index) veld.index = { naam: String(r[1]).slice(naam.length + 1), uniek: !!Number(r[2]) };
+      }
       kaart.set(kl(naam), {
         naam,
         kolommen: velden.map((v) => ({ naam: v.naam, soort: v.soort })),
@@ -1181,6 +1189,23 @@ export class SqliteWerkkopie implements Werkkopie {
         binnen: weg,
       });
     }
+    this.ddlGewijzigd = true;
+  }
+
+  // ------------------------------------------------------------- gekoppelde bestanden
+
+  async koppelingen(): Promise<BestandKoppeling[]> {
+    const rij = this.alle("SELECT waarde FROM _openaec_meta WHERE sleutel = 'koppelingen'")[0];
+    try {
+      const lijst: unknown = rij ? JSON.parse(String(rij[0])) : [];
+      return Array.isArray(lijst) ? (lijst as BestandKoppeling[]) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  async bewaarKoppelingen(koppelingen: BestandKoppeling[]): Promise<void> {
+    this.open.run("INSERT OR REPLACE INTO _openaec_meta (sleutel, waarde) VALUES ('koppelingen', ?)", [JSON.stringify(koppelingen ?? [])]);
     this.ddlGewijzigd = true;
   }
 

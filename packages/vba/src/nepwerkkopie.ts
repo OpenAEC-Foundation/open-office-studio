@@ -349,6 +349,8 @@ export async function maakNepWerkkopie(opzet: string, querys: OpgeslagenQuery[] 
     ontwerpen: async () => [],
     bewaarOntwerp: async () => {},
     verwijderOntwerp: async () => {},
+    koppelingen: async () => [],
+    bewaarKoppelingen: async () => {},
     gewijzigd: async () => gewijzigd,
     exporteer: async () => db.export(),
     sluit: async () => db.close(),

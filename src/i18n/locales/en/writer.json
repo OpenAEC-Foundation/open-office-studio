@@ -227,6 +227,23 @@
         "roundtripMismatch": "The result did not match the revised version."
       },
       "formattingReplacements": "Supported character formatting differences appear as a replacement of the same text. Accept the changes for the new formatting or reject them for the old formatting."
+    },
+    "combine": {
+      "open": "Combine…",
+      "title": "Combine documents",
+      "intro": "Choose the original and two or more reviewed copies. Each reviewer’s changes become tracked changes under their own name in one new document.",
+      "copies": "Reviewed copies",
+      "addFiles": "Add files…",
+      "reviewer": "Reviewer of {{name}}",
+      "remove": "Remove {{name}}",
+      "combine": "Combine",
+      "resultName": "Combined changes",
+      "nothing": "There are no changes to combine.",
+      "openResult": "Open result",
+      "report": "Result per file:",
+      "skipped": "Skipped.",
+      "differences": "Differences from the original: {{number}}.",
+      "conflicts": "Paragraphs where the changes did not fit alongside another reviewer’s and were left out: {{number}}."
     }
   },
   "editing": {
@@ -685,6 +702,8 @@
     "title": "List Options",
     "bulletTemplate": "Bullet {{symbol}}",
     "bullets": "Bullets",
+    "customBullet": "Own symbol",
+    "pictureBullet": "Picture as bullet…",
     "numberFormat": "Number format",
     "multilevel": "Multilevel list",
     "numbering": "Numbering",
@@ -696,13 +715,23 @@
     "startAt": "Start at",
     "restartAt": "Restart at",
     "startValue": "Start value",
+    "indentPerLevel": "Indent per level",
+    "levelPositions": "Position per level",
+    "textIndent": "Text indent",
+    "numberPosition": "Number position",
     "reloadNotice": "A new number format or restart is written to the file. The document is then reloaded; earlier steps can no longer be undone.",
     "notAvailable": "New number formats are not available here.",
+    "headings": "Headings",
+    "numberHeadings": "Number headings",
+    "removeHeadingNumbering": "Remove heading numbering",
+    "headingsHint": "Links a 1 / 1.1 / 1.1.1 numbering to the heading styles, so every heading is numbered. The document is then reloaded; earlier steps can no longer be undone.",
     "errors": {
       "noPreviousList": "There is no previous list to continue.",
       "unknownFormat": "Unknown list format.",
       "notInList": "Place the cursor in a list first to restart numbering.",
-      "numberingMissing": "The numbering of this list is not in the document."
+      "numberingMissing": "The numbering of this list is not in the document.",
+      "noHeadingStyles": "This document has no heading styles to number.",
+      "pictureUnsupported": "Choose a PNG, JPEG or GIF picture."
     }
   },
   "menu": {
@@ -937,6 +966,10 @@
       "updateHint": "Update the table of contents: page numbers only or the entire table",
       "defaultTitle": "Table of Contents",
       "shortTitle": "Contents",
+      "listOfFigures": "List of figures",
+      "listOfTables": "List of tables",
+      "captionListHint": "One line per caption with its page number; an existing list is updated",
+      "noCaptions": "No captions found. Insert captions and update the list.",
       "noHeadings": "No headings found. Give titles a heading style (Heading 1, Heading 2 …) and update the table of contents.",
       "dialog": {
         "title": "Table of Contents",
@@ -1060,6 +1093,8 @@
       "tocUpToDate": "The table of contents is already up to date.",
       "tocPageNumbersUpdated": "Table of contents page numbers updated",
       "tocUpdated": "Table of contents updated",
+      "captionListInserted": "List inserted",
+      "captionListUpdated": "List updated",
       "tocRemoved": "Table of contents removed",
       "footnoteInserted": "Footnote inserted",
       "endnoteInserted": "Endnote inserted",
@@ -1088,6 +1123,7 @@
       "columnBreakBodyOnly": "A column break can only be inserted in the main text.",
       "tocExists": "This document already has a table of contents. Use ‘Update Table’ or remove it first.",
       "tocBodyOnly": "A table of contents can only be inserted in the main text. Place the cursor in the text.",
+      "captionListBodyOnly": "A list can only be placed in the body text. Put the cursor in the text.",
       "noToc": "This document has no table of contents.",
       "pageNumberUseCursor": "For the current position, use inserting at the cursor.",
       "noSectionForPageNumber": "There is no section to put the page number in.",
@@ -1624,6 +1660,8 @@
       "alignBottom": "Bottom",
       "alignBottomTip": "Align cell contents to the bottom",
       "cellMargins": "Cell Margins",
+      "wrap": "Text Wrapping",
+      "wrapTip": "Wrap text around the table and choose where the table sits",
       "sort": "Sort",
       "sortTip": "Sort rows by one or more columns",
       "repeatHeader": "Repeat Header Rows",
@@ -1669,6 +1707,16 @@
       "bottom": "Bottom",
       "left": "Left",
       "right": "Right"
+    },
+    "wrap": {
+      "title": "Text wrapping around the table",
+      "none": "None",
+      "around": "Around",
+      "position": "Horizontal position (relative to the margin)",
+      "left": "Left",
+      "center": "Centered",
+      "right": "Right",
+      "distance": "Distance from surrounding text"
     },
     "sort": {
       "title": "Sort",

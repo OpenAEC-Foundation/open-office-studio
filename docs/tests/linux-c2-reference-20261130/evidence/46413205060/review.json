@@ -1,0 +1,1280 @@
+{
+  "status": "FAIL scoped functional; complete allocated matrix executed; no criteria relaxed",
+  "application": {
+    "commit": "fe4796f778524115e3769fcb88059b0588684d52",
+    "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+    "version": "2026.48.2"
+  },
+  "harness": "4d4d557bd35e157fcd5e8565572c236614a13681",
+  "run": 46413205060,
+  "job": 141829172458,
+  "attempt": 1,
+  "originalConclusion": "failure",
+  "artifact": {
+    "id": 15374463759,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM3NDQ2Mzc1OQ==",
+    "name": "linux-c2-398-399-397-native-proof",
+    "size_in_bytes": 3062451,
+    "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15374463759",
+    "archive_download_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15374463759/zip",
+    "expired": false,
+    "digest": "sha256:1a89fea0dfe1c71299f36fbb2fab3f627aec9057f57505a47041fc008fd6c3f1",
+    "created_at": "2026-11-30T11:56:37Z",
+    "updated_at": "2026-11-30T11:56:37Z",
+    "expires_at": "2027-02-28T11:52:02Z",
+    "workflow_run": {
+      "id": 46413205060,
+      "repository_id": 1427673882,
+      "head_repository_id": 1427673882,
+      "head_branch": "codex/linux-c2-reference-20261130",
+      "head_sha": "4d4d557bd35e157fcd5e8565572c236614a13681"
+    }
+  },
+  "verifiedInput": {
+    "status": "verified-original-artifacts-deb-report-payload",
+    "application": {
+      "commit": "fe4796f778524115e3769fcb88059b0588684d52",
+      "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+      "version": "2026.48.2"
+    },
+    "producer": {
+      "run": 46400351205,
+      "job": 141784911945,
+      "attempt": 1,
+      "artifactId": 15370461630,
+      "artifactZipSha256": "f17e39863bc9b619cb5bea0b3f4308f5f34bcfa409d72212d95ece4b69797c09",
+      "artifactBytes": 813030583,
+      "packageMember": "deb/Open Office Studio_2026.48.2_amd64.deb",
+      "packageSha256": "a09b7f91ef3d52924e15f38d82e93056c62791dc9c0e32f77c0e4b4996970a5a",
+      "canonicalReportSha256": "262867ff031f0c79da028fee6bb5130670c6b36b6f405f3699a31486472601a8",
+      "installedPayloadSha256": null,
+      "packageBytes": 384440812,
+      "reportArtifact": {
+        "id": 15370331722,
+        "bytes": 674,
+        "sha256": "e22ca40a312d7ddac821d0b447b54884b6e376f6f3dd4204b38284cf5814f6d7"
+      },
+      "reportMember": "pakketcontrole-Linux.json",
+      "centralDirectorySha256": "d4ecaa6872051313ace31419e00cd4c9c4638e2167e8fe89b6b452d03575cedc"
+    },
+    "payloadSha256": "80eedf13f9eec4dfc738e89557067e0c25bf57423d43a5bdbd8fbc73139df6b2",
+    "canonicalReportSha256": "262867ff031f0c79da028fee6bb5130670c6b36b6f405f3699a31486472601a8",
+    "desktop": "[Desktop Entry]\n# Gemaakt door scripts/maak-desktopbestanden.mjs uit src/i18n/locales/*/desktop.json; niet met de hand bewerken.\n# Tauri vult de Handlebars-variabelen in (bundle.linux.deb/rpm.desktopTemplate in tauri.conf.json).\nType=Application\nName=Open Office Studio\nGenericName=Office suite\nGenericName[nl]=Kantoorpakket\nGenericName[de]=Office-Paket\nGenericName[fr]=Suite bureautique\nGenericName[es]=Paquete ofimático\nGenericName[it]=Suite per ufficio\nGenericName[pt_BR]=Pacote de escritório\nGenericName[zh_CN]=办公套件\nComment=Local OpenAEC office environment\nComment[nl]=Lokale OpenAEC-kantooromgeving\nComment[de]=Lokale OpenAEC-Büroumgebung\nComment[fr]=Environnement bureautique local OpenAEC\nComment[es]=Entorno ofimático local de OpenAEC\nComment[it]=Ambiente per ufficio locale di OpenAEC\nComment[pt_BR]=Ambiente de escritório local da OpenAEC\nComment[zh_CN]=本地 OpenAEC 办公环境\nKeywords=word processor;spreadsheet;presentation;database;email;office;\nKeywords[nl]=tekstverwerker;rekenblad;presentatie;database;e-mail;kantoor;\nKeywords[de]=Textverarbeitung;Tabellenkalkulation;Präsentation;Datenbank;E-Mail;Büro;Office;\nKeywords[fr]=traitement de texte;tableur;présentation;base de données;courriel;bureautique;\nKeywords[es]=procesador de textos;hoja de cálculo;presentación;base de datos;correo;ofimática;\nKeywords[it]=elaboratore di testi;foglio di calcolo;presentazione;database;email;ufficio;\nKeywords[pt_BR]=processador de texto;planilha;apresentação;banco de dados;e-mail;escritório;\nKeywords[zh_CN]=文字处理;电子表格;演示文稿;数据库;电子邮件;办公;office;\nExec=open-office-studio %F\nStartupWMClass=open-office-studio\nIcon=open-office-studio\nTerminal=false\nCategories=Office;\nMimeType=application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/vnd.ms-word.document.macroEnabled.12;application/vnd.openxmlformats-officedocument.wordprocessingml.template;application/vnd.ms-word.template.macroEnabled.12;application/msword;application/msword-template;application/vnd.oasis.opendocument.text;application/vnd.oasis.opendocument.text-template;application/rtf;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;application/vnd.ms-excel.sheet.macroEnabled.12;application/vnd.openxmlformats-officedocument.spreadsheetml.template;application/vnd.ms-excel.template.macroEnabled.12;application/vnd.ms-excel.sheet.binary.macroEnabled.12;application/vnd.ms-excel;application/vnd.oasis.opendocument.spreadsheet;application/vnd.oasis.opendocument.spreadsheet-template;application/vnd.openxmlformats-officedocument.presentationml.presentation;application/vnd.ms-powerpoint.presentation.macroEnabled.12;application/vnd.openxmlformats-officedocument.presentationml.template;application/vnd.ms-powerpoint.template.macroEnabled.12;application/vnd.openxmlformats-officedocument.presentationml.slideshow;application/vnd.ms-powerpoint;application/vnd.oasis.opendocument.presentation;application/vnd.oasis.opendocument.presentation-template;application/vnd.ms-access;application/x-openaec-office-ifcx\n",
+    "package": "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-input/Open Office Studio_2026.48.2_amd64.deb",
+    "executionRun": "46413205060",
+    "harness": "4d4d557bd35e157fcd5e8565572c236614a13681"
+  },
+  "sourceFixturesIndependentlyRehashed": 29,
+  "savedComparisonsIndependentlyRead": 65,
+  "referenceSeal": {
+    "path": "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/references.sealed.json",
+    "sha256": "e1d1608698a6a19c8b53479bb094361147afce6844393e932ab2b2672942a3b2",
+    "count": 9,
+    "identity": {
+      "referenceRoute": "ordinary-native-textarea",
+      "engineWordDeleteObserved": false,
+      "preflightAlreadyObserved": true,
+      "application": {
+        "commit": "fe4796f778524115e3769fcb88059b0588684d52",
+        "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+        "version": "2026.48.2"
+      },
+      "harness": "4d4d557bd35e157fcd5e8565572c236614a13681",
+      "executionRun": "46413205060",
+      "producer": {
+        "run": 46400351205,
+        "job": 141784911945,
+        "attempt": 1,
+        "artifactId": 15370461630,
+        "artifactZipSha256": "f17e39863bc9b619cb5bea0b3f4308f5f34bcfa409d72212d95ece4b69797c09",
+        "artifactBytes": 813030583,
+        "packageMember": "deb/Open Office Studio_2026.48.2_amd64.deb",
+        "packageSha256": "a09b7f91ef3d52924e15f38d82e93056c62791dc9c0e32f77c0e4b4996970a5a",
+        "canonicalReportSha256": "262867ff031f0c79da028fee6bb5130670c6b36b6f405f3699a31486472601a8",
+        "installedPayloadSha256": null,
+        "packageBytes": 384440812,
+        "reportArtifact": {
+          "id": 15370331722,
+          "bytes": 674,
+          "sha256": "e22ca40a312d7ddac821d0b447b54884b6e376f6f3dd4204b38284cf5814f6d7"
+        },
+        "reportMember": "pakketcontrole-Linux.json",
+        "centralDirectorySha256": "d4ecaa6872051313ace31419e00cd4c9c4638e2167e8fe89b6b452d03575cedc"
+      },
+      "payloadSha256": "80eedf13f9eec4dfc738e89557067e0c25bf57423d43a5bdbd8fbc73139df6b2",
+      "pid": 4556,
+      "node": "v22.23.5",
+      "webkit": "libwebkit2gtk-4.1-0:amd64\t2.50.4-0ubuntu0.22.04.1\nwebkit2gtk-driver\t2.50.4-0ubuntu0.22.04.1",
+      "fixtures": [
+        {
+          "kind": "writer",
+          "name": "word",
+          "sha256": "6698f590e23d2f84e59d2c65283dd0740a8df85cef79e1ef0d858d39d51fb329"
+        },
+        {
+          "kind": "writer",
+          "name": "spaces",
+          "sha256": "9403e4c5c18923de28ff09e4e05e7efe70589d513326e0187881df1f7102295c"
+        },
+        {
+          "kind": "writer",
+          "name": "punctuation",
+          "sha256": "a6a8d200bd2583d2f762ddc212ac727e1477e70c1f3b4dff2c4f02f2d70c3d81"
+        },
+        {
+          "kind": "writer",
+          "name": "dutch",
+          "sha256": "82f47fcc6f2c0a0f3fbbf6bf6924cfe194845014e43053a26dfa7a004a465830"
+        },
+        {
+          "kind": "writer",
+          "name": "combining",
+          "sha256": "bfddf934ef3dd6277c5b0a8ce4076461f619f603c4bcc4adb0b02111a6f52ff8"
+        },
+        {
+          "kind": "writer",
+          "name": "emoji",
+          "sha256": "ebe4e0bd858763c1de7b649d21e420f7e404f60f1b211530c12900cbe1c6ca39"
+        },
+        {
+          "kind": "writer",
+          "name": "middle",
+          "sha256": "6698f590e23d2f84e59d2c65283dd0740a8df85cef79e1ef0d858d39d51fb329"
+        },
+        {
+          "kind": "writer",
+          "name": "start",
+          "sha256": "6698f590e23d2f84e59d2c65283dd0740a8df85cef79e1ef0d858d39d51fb329"
+        },
+        {
+          "kind": "writer",
+          "name": "selection",
+          "sha256": "6698f590e23d2f84e59d2c65283dd0740a8df85cef79e1ef0d858d39d51fb329"
+        },
+        {
+          "kind": "writer",
+          "name": "preflight",
+          "sha256": "6698f590e23d2f84e59d2c65283dd0740a8df85cef79e1ef0d858d39d51fb329"
+        },
+        {
+          "kind": "writer",
+          "name": "history",
+          "sha256": "6698f590e23d2f84e59d2c65283dd0740a8df85cef79e1ef0d858d39d51fb329"
+        },
+        {
+          "kind": "writer",
+          "name": "repeat",
+          "sha256": "7f008d7adf8a6e631bf460f92e82790b46be39a546d50410740a21ad03f4ce6b"
+        },
+        {
+          "kind": "writer",
+          "name": "rapid",
+          "sha256": "6698f590e23d2f84e59d2c65283dd0740a8df85cef79e1ef0d858d39d51fb329"
+        },
+        {
+          "kind": "writer",
+          "name": "ordinary",
+          "sha256": "6698f590e23d2f84e59d2c65283dd0740a8df85cef79e1ef0d858d39d51fb329"
+        },
+        {
+          "kind": "presentation",
+          "name": "word",
+          "sha256": "ce1ddc5a08a66c7af40137e38bb50d73ccf714de6fac88da19261b198df99b21"
+        },
+        {
+          "kind": "presentation",
+          "name": "spaces",
+          "sha256": "8efd24a4883209a2c22ec96d1e2c8bdc7ef867f2b60d38bf525b32bbaa770249"
+        },
+        {
+          "kind": "presentation",
+          "name": "punctuation",
+          "sha256": "96ccfba3d656bc879daf9d7f9a556af6fc5d4fb75cefd409283213e3b6ef0db2"
+        },
+        {
+          "kind": "presentation",
+          "name": "dutch",
+          "sha256": "2b62ed91545988e5a86f59e08b9b59911a50397df7d4a33f4f9f2ab692946185"
+        },
+        {
+          "kind": "presentation",
+          "name": "combining",
+          "sha256": "d2337a5044368686c58d700ccc1d5532e59bd2dcd6b27b2db6d961e2a3d8d09b"
+        },
+        {
+          "kind": "presentation",
+          "name": "emoji",
+          "sha256": "83450190affc698b247b166262cd9a3446e25285f37473c6c30f689d2c8fcaab"
+        },
+        {
+          "kind": "presentation",
+          "name": "middle",
+          "sha256": "ce1ddc5a08a66c7af40137e38bb50d73ccf714de6fac88da19261b198df99b21"
+        },
+        {
+          "kind": "presentation",
+          "name": "start",
+          "sha256": "ce1ddc5a08a66c7af40137e38bb50d73ccf714de6fac88da19261b198df99b21"
+        },
+        {
+          "kind": "presentation",
+          "name": "selection",
+          "sha256": "ce1ddc5a08a66c7af40137e38bb50d73ccf714de6fac88da19261b198df99b21"
+        },
+        {
+          "kind": "presentation",
+          "name": "preflight",
+          "sha256": "ce1ddc5a08a66c7af40137e38bb50d73ccf714de6fac88da19261b198df99b21"
+        },
+        {
+          "kind": "presentation",
+          "name": "history",
+          "sha256": "ce1ddc5a08a66c7af40137e38bb50d73ccf714de6fac88da19261b198df99b21"
+        },
+        {
+          "kind": "presentation",
+          "name": "repeat",
+          "sha256": "2d990cb9645185ecb3c0d4b758c69c4fa929747ff79b0ef3d0ca4c193bb70cbe"
+        },
+        {
+          "kind": "presentation",
+          "name": "rapid",
+          "sha256": "ce1ddc5a08a66c7af40137e38bb50d73ccf714de6fac88da19261b198df99b21"
+        },
+        {
+          "kind": "presentation",
+          "name": "ordinary",
+          "sha256": "ce1ddc5a08a66c7af40137e38bb50d73ccf714de6fac88da19261b198df99b21"
+        },
+        {
+          "kind": "writer",
+          "name": "table",
+          "sha256": "c32de032ca5ba726e9092a6d5fe52342fea9af6136cbbab20c5c023c1fdaf690"
+        }
+      ],
+      "source": "prior real ordinary native textarea; no editor/converter expectation"
+    },
+    "sealedAt": "2026-11-30T11:53:54.284Z"
+  },
+  "matrixCounts": {
+    "total": 27,
+    "passed": 22,
+    "persistedMismatches": 5
+  },
+  "caseSummary": [
+    {
+      "kind": "writer",
+      "name": "word",
+      "status": "passed"
+    },
+    {
+      "kind": "writer",
+      "name": "spaces",
+      "status": "passed"
+    },
+    {
+      "kind": "writer",
+      "name": "punctuation",
+      "status": "failed-persisted-xml"
+    },
+    {
+      "kind": "writer",
+      "name": "dutch",
+      "status": "passed"
+    },
+    {
+      "kind": "writer",
+      "name": "combining",
+      "status": "passed"
+    },
+    {
+      "kind": "writer",
+      "name": "emoji",
+      "status": "failed-persisted-xml"
+    },
+    {
+      "kind": "writer",
+      "name": "middle",
+      "status": "passed"
+    },
+    {
+      "kind": "writer",
+      "name": "start",
+      "status": "passed"
+    },
+    {
+      "kind": "writer",
+      "name": "selection",
+      "status": "passed"
+    },
+    {
+      "kind": "writer",
+      "name": "history",
+      "status": "passed"
+    },
+    {
+      "kind": "writer",
+      "name": "repeat",
+      "status": "passed"
+    },
+    {
+      "kind": "writer",
+      "name": "rapid",
+      "status": "passed"
+    },
+    {
+      "kind": "writer",
+      "name": "ordinary",
+      "status": "passed"
+    },
+    {
+      "kind": "writer",
+      "name": "table",
+      "status": "failed-persisted-xml"
+    },
+    {
+      "kind": "presentation",
+      "name": "word",
+      "status": "passed"
+    },
+    {
+      "kind": "presentation",
+      "name": "spaces",
+      "status": "passed"
+    },
+    {
+      "kind": "presentation",
+      "name": "punctuation",
+      "status": "failed-persisted-xml"
+    },
+    {
+      "kind": "presentation",
+      "name": "dutch",
+      "status": "passed"
+    },
+    {
+      "kind": "presentation",
+      "name": "combining",
+      "status": "passed"
+    },
+    {
+      "kind": "presentation",
+      "name": "emoji",
+      "status": "failed-persisted-xml"
+    },
+    {
+      "kind": "presentation",
+      "name": "middle",
+      "status": "passed"
+    },
+    {
+      "kind": "presentation",
+      "name": "start",
+      "status": "passed"
+    },
+    {
+      "kind": "presentation",
+      "name": "selection",
+      "status": "passed"
+    },
+    {
+      "kind": "presentation",
+      "name": "history",
+      "status": "passed"
+    },
+    {
+      "kind": "presentation",
+      "name": "repeat",
+      "status": "passed"
+    },
+    {
+      "kind": "presentation",
+      "name": "rapid",
+      "status": "passed"
+    },
+    {
+      "kind": "presentation",
+      "name": "ordinary",
+      "status": "passed"
+    }
+  ],
+  "actualSavedComparisons": [
+    {
+      "name": "presentation-combining-before",
+      "text": "café",
+      "expected": "café",
+      "passed": true,
+      "sha256": "ee539e305d70fd66162004a37086f4300b54e597c858914d5abd8b3804077bf8"
+    },
+    {
+      "name": "presentation-combining",
+      "text": "",
+      "expected": "",
+      "passed": true,
+      "sha256": "2a95df3f4c2647987add41a8327a26d081253f78727101372cccb973babaa165"
+    },
+    {
+      "name": "presentation-dutch-before",
+      "text": "één café",
+      "expected": "één café",
+      "passed": true,
+      "sha256": "d5c352a8c1c68bfd6c63bbba09d7f24c7a85ba7d636952ba761335e1217f562c"
+    },
+    {
+      "name": "presentation-dutch",
+      "text": "één ",
+      "expected": "één ",
+      "passed": true,
+      "sha256": "60effca26a223ba9ddb8eaf6ef0730a2638fc95440634367b70347651441461c"
+    },
+    {
+      "name": "presentation-emoji-before",
+      "text": "Hoi 👩‍👩‍👧‍👦",
+      "expected": "Hoi 👩‍👩‍👧‍👦",
+      "passed": true,
+      "sha256": "162e2b7cac3f6b2424353efc4931c1f36de53c60aefedf1c6cabb8b2c14ac320"
+    },
+    {
+      "name": "presentation-emoji",
+      "text": "Hoi ",
+      "expected": "",
+      "passed": false,
+      "sha256": "42a0241373926a20dcebc8190cabc7e3ae846aae86cfeec061b15959e957a208"
+    },
+    {
+      "name": "presentation-history-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "passed": true,
+      "sha256": "479d51317e8b46a8c7ebb1e416d3984c57a1b88373ba4340e9d027564450d800"
+    },
+    {
+      "name": "presentation-history-deleted",
+      "text": "Een mooi ",
+      "expected": "Een mooi ",
+      "passed": true,
+      "sha256": "f7acaae8bbad87e6661d79954a5df7b1f00e4f2634c54ee3dccf0c887002d790"
+    },
+    {
+      "name": "presentation-history-redo",
+      "text": "Een mooi ",
+      "expected": "Een mooi ",
+      "passed": true,
+      "sha256": "f7acaae8bbad87e6661d79954a5df7b1f00e4f2634c54ee3dccf0c887002d790"
+    },
+    {
+      "name": "presentation-history-undo",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "passed": true,
+      "sha256": "479d51317e8b46a8c7ebb1e416d3984c57a1b88373ba4340e9d027564450d800"
+    },
+    {
+      "name": "presentation-middle-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "passed": true,
+      "sha256": "479d51317e8b46a8c7ebb1e416d3984c57a1b88373ba4340e9d027564450d800"
+    },
+    {
+      "name": "presentation-middle",
+      "text": "Een mooi rd",
+      "expected": "Een mooi rd",
+      "passed": true,
+      "sha256": "984df6ba3940b594896560f27166fa63b2ff4a4a69c1674160165d34faeeb309"
+    },
+    {
+      "name": "presentation-newpid-reopen-type",
+      "text": "Een mooi nieuw",
+      "expected": "Een mooi nieuw",
+      "passed": true,
+      "sha256": "2ced40d8bb7ba2de2bda27aa0de944d44fdeced7aa30486ab90a71aa790a3e4f"
+    },
+    {
+      "name": "presentation-ordinary-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "passed": true,
+      "sha256": "479d51317e8b46a8c7ebb1e416d3984c57a1b88373ba4340e9d027564450d800"
+    },
+    {
+      "name": "presentation-ordinary",
+      "text": "Een mooi woor",
+      "expected": "Een mooi woor",
+      "passed": true,
+      "sha256": "65d8079d3cc8152024160b95626b297cd3dce930a2ac81cd2ec508c1df336315"
+    },
+    {
+      "name": "presentation-preflight-reopen-type",
+      "text": "Een mooi woord!?",
+      "expected": "Een mooi woord!?",
+      "passed": true,
+      "sha256": "43cff01adc0ba242dc8d737af9e715ebcad63b4b641eea481448bdc1c06e937c"
+    },
+    {
+      "name": "presentation-preflight-save",
+      "text": "Een mooi woord!",
+      "expected": "Een mooi woord!",
+      "passed": true,
+      "sha256": "e4214114a0bdc9043492f9c41ce7223b3f7b679619ddd7a678b0c10907d9ae8c"
+    },
+    {
+      "name": "presentation-punctuation-before",
+      "text": "woord!!!",
+      "expected": "woord!!!",
+      "passed": true,
+      "sha256": "dd5b9cd404ae60731c1b73b0ba206046b03263dacf939291d8402642b2cd846e"
+    },
+    {
+      "name": "presentation-punctuation",
+      "text": "woord",
+      "expected": "",
+      "passed": false,
+      "sha256": "8f3743e2b970adb0e31c1bca22494204a9af8f87e8a2a24f1bb342bc798454a8"
+    },
+    {
+      "name": "presentation-rapid-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "passed": true,
+      "sha256": "479d51317e8b46a8c7ebb1e416d3984c57a1b88373ba4340e9d027564450d800"
+    },
+    {
+      "name": "presentation-rapid",
+      "text": "Een mooi woord!",
+      "expected": "Een mooi woord!",
+      "passed": true,
+      "sha256": "e4214114a0bdc9043492f9c41ce7223b3f7b679619ddd7a678b0c10907d9ae8c"
+    },
+    {
+      "name": "presentation-repeat-before",
+      "text": "een twee drie",
+      "expected": "een twee drie",
+      "passed": true,
+      "sha256": "624219979374baf525311643cfbd72ef2769eef2bd475b09ade1ddbd5a11d14d"
+    },
+    {
+      "name": "presentation-repeat",
+      "text": "een ",
+      "expected": "een ",
+      "passed": true,
+      "sha256": "640e2821bc9911dca9958e6b573c998267216b9e641998c7fbd6a16d3c79df66"
+    },
+    {
+      "name": "presentation-selection-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "passed": true,
+      "sha256": "479d51317e8b46a8c7ebb1e416d3984c57a1b88373ba4340e9d027564450d800"
+    },
+    {
+      "name": "presentation-selection",
+      "text": "Een mooi woo",
+      "expected": "Een mooi woo",
+      "passed": true,
+      "sha256": "2eeb3a7087a5b31f6ebb36950cffdc82d75fd3c02b156f9be9a92a5993004184"
+    },
+    {
+      "name": "presentation-spaces-before",
+      "text": "Een mooi woord  ",
+      "expected": "Een mooi woord  ",
+      "passed": true,
+      "sha256": "2b84b90bda9f8ab05b1d956888e6d9b7ed306aa41f91b7f08e3f8ab19c21aba8"
+    },
+    {
+      "name": "presentation-spaces",
+      "text": "Een mooi ",
+      "expected": "Een mooi ",
+      "passed": true,
+      "sha256": "f7acaae8bbad87e6661d79954a5df7b1f00e4f2634c54ee3dccf0c887002d790"
+    },
+    {
+      "name": "presentation-start-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "passed": true,
+      "sha256": "479d51317e8b46a8c7ebb1e416d3984c57a1b88373ba4340e9d027564450d800"
+    },
+    {
+      "name": "presentation-start",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "passed": true,
+      "sha256": "479d51317e8b46a8c7ebb1e416d3984c57a1b88373ba4340e9d027564450d800"
+    },
+    {
+      "name": "presentation-word-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "passed": true,
+      "sha256": "479d51317e8b46a8c7ebb1e416d3984c57a1b88373ba4340e9d027564450d800"
+    },
+    {
+      "name": "presentation-word",
+      "text": "Een mooi ",
+      "expected": "Een mooi ",
+      "passed": true,
+      "sha256": "f7acaae8bbad87e6661d79954a5df7b1f00e4f2634c54ee3dccf0c887002d790"
+    },
+    {
+      "name": "writer-combining-before",
+      "text": "café",
+      "expected": "café",
+      "passed": true,
+      "sha256": "869963a4ddf8b4679cf61f9f58eea5f67e2a6ff71394964a6a1d4a81b74d4c4c"
+    },
+    {
+      "name": "writer-combining",
+      "text": "",
+      "expected": "",
+      "passed": true,
+      "sha256": "b10c97aa7f5e2ba8b683be9b6188f1156390bf254354ab062d7f9c0dba329932"
+    },
+    {
+      "name": "writer-dutch-before",
+      "text": "één café",
+      "expected": "één café",
+      "passed": true,
+      "sha256": "2af4890c560f47ed0ac5b8fea2efebf649449670a454748fb3e791f91e30c84e"
+    },
+    {
+      "name": "writer-dutch",
+      "text": "één ",
+      "expected": "één ",
+      "passed": true,
+      "sha256": "a16b313d463f2428e863188df68864c4284c6a46d148b0ff64fd53a25c12dbd0"
+    },
+    {
+      "name": "writer-emoji-before",
+      "text": "Hoi 👩‍👩‍👧‍👦",
+      "expected": "Hoi 👩‍👩‍👧‍👦",
+      "passed": true,
+      "sha256": "d3a66bcc62b47430235a737e3756f831cf72fac613aa64dfcae125e9576c3980"
+    },
+    {
+      "name": "writer-emoji",
+      "text": "Hoi ",
+      "expected": "",
+      "passed": false,
+      "sha256": "cc749ff102f8ea6a45516c39edddf0529d7ce2f82beaf57883cabdc52a276a58"
+    },
+    {
+      "name": "writer-feedback-document-isolation",
+      "text": "Een mooi woord!",
+      "expected": "Een mooi woord!",
+      "passed": true,
+      "sha256": "32f7128cd49a5fe93e350b7463040d9a24bbabbb09d3890a16bddcdfe615fade"
+    },
+    {
+      "name": "writer-history-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "passed": true,
+      "sha256": "3a81116b6e5fd75bb9463009a05fe06efde4aff4b0ee17875db479c673620a0e"
+    },
+    {
+      "name": "writer-history-deleted",
+      "text": "Een mooi ",
+      "expected": "Een mooi ",
+      "passed": true,
+      "sha256": "7efb796ed1a3a6909e1ce7cec385ff261d5ce1e4a07bb20f0c073808134c96e1"
+    },
+    {
+      "name": "writer-history-redo",
+      "text": "Een mooi ",
+      "expected": "Een mooi ",
+      "passed": true,
+      "sha256": "dcd6b6d73fead6ea8816810b753fcba7d4f6ccfdc45bf41299b509fdc5674b60"
+    },
+    {
+      "name": "writer-history-undo",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "passed": true,
+      "sha256": "ecd17c00aa07b6d2a3ae2836014ebab37e6be7440a72883c616e3593b4d84954"
+    },
+    {
+      "name": "writer-middle-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "passed": true,
+      "sha256": "89ac2355ce49d1e7daba45730d5203284240354f2074c547bc3b45d1dc3936fc"
+    },
+    {
+      "name": "writer-middle",
+      "text": "Een mooi rd",
+      "expected": "Een mooi rd",
+      "passed": true,
+      "sha256": "78e4a17dd16bca93e7d8b005b406c5da0f63bebcfaa71347ca0cf81696732b6f"
+    },
+    {
+      "name": "writer-newpid-reopen-type",
+      "text": "Een mooi nieuw",
+      "expected": "Een mooi nieuw",
+      "passed": true,
+      "sha256": "07383f9cbbba6efdd68f8ac10d83ffe56bf5f338a3b6f8989e765d6f731db204"
+    },
+    {
+      "name": "writer-ordinary-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "passed": true,
+      "sha256": "e850e330ed7de86bba84acaa8fbc58b3b24f371bc148e8bb18928d95e1a9fee4"
+    },
+    {
+      "name": "writer-ordinary",
+      "text": "Een mooi woor",
+      "expected": "Een mooi woor",
+      "passed": true,
+      "sha256": "670b6ce8c81012c99c51e41b4a6a7fbce19542ded8d9e4c5eb9ef7cf25f76a08"
+    },
+    {
+      "name": "writer-preflight-reopen-type",
+      "text": "Een mooi woord!?",
+      "expected": "Een mooi woord!?",
+      "passed": true,
+      "sha256": "b0268076cde87b1ef4b27d6bb266b0611c0753dea2ce5e57ff6f76a36203c3ec"
+    },
+    {
+      "name": "writer-preflight-save",
+      "text": "Een mooi woord!",
+      "expected": "Een mooi woord!",
+      "passed": true,
+      "sha256": "23040d7758528419402cb672bf738cbd71c734fd4b037b9ffc1d17a02345b97c"
+    },
+    {
+      "name": "writer-punctuation-before",
+      "text": "woord!!!",
+      "expected": "woord!!!",
+      "passed": true,
+      "sha256": "7ca76d06408810c2792a12d7d1763cb2a2e183ac11ac12b168c0287841c04244"
+    },
+    {
+      "name": "writer-punctuation",
+      "text": "woord",
+      "expected": "",
+      "passed": false,
+      "sha256": "11da909f780c3e3ee79d0df9857937f8d02ad01940349c81d0f5d513e70c04f0"
+    },
+    {
+      "name": "writer-rapid-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "passed": true,
+      "sha256": "93bada3f57cd5268ae740403a7c558d0ef7c5c1cb6b0bd6166e501f39cdf2b0a"
+    },
+    {
+      "name": "writer-rapid",
+      "text": "Een mooi woord!",
+      "expected": "Een mooi woord!",
+      "passed": true,
+      "sha256": "65668451bf13905a9ab42dba4de5913b1fb1336ebdbaf021071d16ef4ac16603"
+    },
+    {
+      "name": "writer-repeat-before",
+      "text": "een twee drie",
+      "expected": "een twee drie",
+      "passed": true,
+      "sha256": "c492ea95f03262ab6b5a2d43b0d210e598c0f7e900fe5c269159b8690db6348b"
+    },
+    {
+      "name": "writer-repeat",
+      "text": "een ",
+      "expected": "een ",
+      "passed": true,
+      "sha256": "97dfba6b7cacf5e12f6e23230a4fd5357e1a4ed6f972e4986db3cce442d039dd"
+    },
+    {
+      "name": "writer-selection-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "passed": true,
+      "sha256": "23db07cd01ee22e3f5dc8383ccbc6f734fc231edcd40811982338dbbc18c5a3d"
+    },
+    {
+      "name": "writer-selection",
+      "text": "Een mooi woo",
+      "expected": "Een mooi woo",
+      "passed": true,
+      "sha256": "3208f5d3c4cc85c8dec7bc1a19b79c727125c5169bc2db2ce55c3c570b953047"
+    },
+    {
+      "name": "writer-spaces-before",
+      "text": "Een mooi woord  ",
+      "expected": "Een mooi woord  ",
+      "passed": true,
+      "sha256": "bd90783b685d8226c83519d30f7769cb83ff732a0dd8ae7391b5c277a5313ad3"
+    },
+    {
+      "name": "writer-spaces",
+      "text": "Een mooi ",
+      "expected": "Een mooi ",
+      "passed": true,
+      "sha256": "faadede972a7a8bb9126a215f88ad00ca878bdd181d30db43c6852b52d01f66f"
+    },
+    {
+      "name": "writer-start-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "passed": true,
+      "sha256": "e1666f289f1ee6dcc3ddf1345d5c886e36b839aaeecda8b704a2e0ea4fdcf4d8"
+    },
+    {
+      "name": "writer-start",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "passed": true,
+      "sha256": "65ce9c341604da099e43ac91be6783fdfca8cca586ccc1d4c394af3a5e8aff7f"
+    },
+    {
+      "name": "writer-table-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "passed": true,
+      "sha256": "33f1c9d57e4ff2ad40cf53ba7adfe5ef2f2d9a5e5c8e33a9f79639bc85adef0a"
+    },
+    {
+      "name": "writer-table",
+      "text": "Een mooi woord",
+      "expected": "Een mooi ",
+      "passed": false,
+      "sha256": "e1a19e58a77e809dc687e28a99b245932499fa5922b7b2591fd4de68ac768256"
+    },
+    {
+      "name": "writer-word-before",
+      "text": "Een mooi woord",
+      "expected": "Een mooi woord",
+      "passed": true,
+      "sha256": "e8adc015b62a81b923ce6dd1f424910dfad8210cdd74b2ec7e4d1c6ddf9c8004"
+    },
+    {
+      "name": "writer-word",
+      "text": "Een mooi ",
+      "expected": "Een mooi ",
+      "passed": true,
+      "sha256": "07d35a48311a2aab1216d26d60505042b64119665fe16a2e3641607de43a4a75"
+    }
+  ],
+  "persistedFailures": [
+    {
+      "kind": "writer",
+      "name": "punctuation",
+      "sourceSha256": "a6a8d200bd2583d2f762ddc212ac727e1477e70c1f3b4dff2c4f02f2d70c3d81",
+      "status": "failed-persisted-xml",
+      "error": "SavedXmlMismatch: Persisted saved XML differs: writer-punctuation",
+      "evidence": {
+        "name": "writer-punctuation",
+        "expected": "",
+        "actual": {
+          "kind": "writer",
+          "text": "woord",
+          "paragraphs": [
+            "woord"
+          ],
+          "structuralZipXmlValidated": true,
+          "file": "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/writer-punctuation.docx",
+          "bytes": 36625,
+          "sha256": "11da909f780c3e3ee79d0df9857937f8d02ad01940349c81d0f5d513e70c04f0",
+          "expected": "",
+          "passed": false
+        },
+        "persistedChange": true,
+        "terminal": {
+          "intendedTab": true,
+          "dialog": false,
+          "clean": true,
+          "ready": true
+        },
+        "savedPath": "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/writer-punctuation.docx",
+        "actualXmlPath": "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/writer-punctuation.docx.xml",
+        "beforeSha256": "7ca76d06408810c2792a12d7d1763cb2a2e183ac11ac12b168c0287841c04244",
+        "beforeMtimeNs": "1796039658637154864",
+        "afterMtimeNs": "1796039659577170753"
+      },
+      "normalCloseReceipt": {
+        "command": [
+          "/usr/bin/open-office-studio",
+          "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/writer-working.docx"
+        ],
+        "launcherPid": 4954,
+        "started": 1796039653.968208,
+        "forwardedSignals": [],
+        "state": "exited",
+        "pid": 4955,
+        "exitCode": 0,
+        "ended": 1796039660.0040395,
+        "normalExit": true
+      }
+    },
+    {
+      "kind": "writer",
+      "name": "emoji",
+      "sourceSha256": "ebe4e0bd858763c1de7b649d21e420f7e404f60f1b211530c12900cbe1c6ca39",
+      "status": "failed-persisted-xml",
+      "error": "SavedXmlMismatch: Persisted saved XML differs: writer-emoji",
+      "evidence": {
+        "name": "writer-emoji",
+        "expected": "",
+        "actual": {
+          "kind": "writer",
+          "text": "Hoi ",
+          "paragraphs": [
+            "Hoi "
+          ],
+          "structuralZipXmlValidated": true,
+          "file": "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/writer-emoji.docx",
+          "bytes": 36626,
+          "sha256": "cc749ff102f8ea6a45516c39edddf0529d7ce2f82beaf57883cabdc52a276a58",
+          "expected": "",
+          "passed": false
+        },
+        "persistedChange": true,
+        "terminal": {
+          "intendedTab": true,
+          "dialog": false,
+          "clean": true,
+          "ready": true
+        },
+        "savedPath": "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/writer-emoji.docx",
+        "actualXmlPath": "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/writer-emoji.docx.xml",
+        "beforeSha256": "d3a66bcc62b47430235a737e3756f831cf72fac613aa64dfcae125e9576c3980",
+        "beforeMtimeNs": "1796039676920461757",
+        "afterMtimeNs": "1796039677845477465"
+      },
+      "normalCloseReceipt": {
+        "command": [
+          "/usr/bin/open-office-studio",
+          "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/writer-working.docx"
+        ],
+        "launcherPid": 5211,
+        "started": 1796039672.4105768,
+        "forwardedSignals": [],
+        "state": "exited",
+        "pid": 5212,
+        "exitCode": 0,
+        "ended": 1796039678.3598418,
+        "normalExit": true
+      }
+    },
+    {
+      "kind": "writer",
+      "name": "table",
+      "sourceSha256": "c32de032ca5ba726e9092a6d5fe52342fea9af6136cbbab20c5c023c1fdaf690",
+      "status": "failed-persisted-xml",
+      "error": "SavedXmlMismatch: Persisted saved XML differs: writer-table",
+      "evidence": {
+        "name": "writer-table",
+        "expected": "Een mooi ",
+        "actual": {
+          "kind": "writer",
+          "text": "Een mooi woord",
+          "paragraphs": [
+            "Een mooi woord",
+            ""
+          ],
+          "structuralZipXmlValidated": true,
+          "file": "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/writer-table.docx",
+          "bytes": 36668,
+          "sha256": "e1a19e58a77e809dc687e28a99b245932499fa5922b7b2591fd4de68ac768256",
+          "expected": "Een mooi ",
+          "passed": false
+        },
+        "persistedChange": true,
+        "terminal": {
+          "intendedTab": true,
+          "dialog": false,
+          "clean": true,
+          "ready": true
+        },
+        "savedPath": "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/writer-table.docx",
+        "actualXmlPath": "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/writer-table.docx.xml",
+        "beforeSha256": "33f1c9d57e4ff2ad40cf53ba7adfe5ef2f2d9a5e5c8e33a9f79639bc85adef0a",
+        "beforeMtimeNs": "1796039735759442688",
+        "afterMtimeNs": "1796039736588456696"
+      },
+      "normalCloseReceipt": {
+        "command": [
+          "/usr/bin/open-office-studio",
+          "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/writer-working.docx"
+        ],
+        "launcherPid": 5980,
+        "started": 1796039731.1465094,
+        "forwardedSignals": [],
+        "state": "exited",
+        "pid": 5983,
+        "exitCode": 0,
+        "ended": 1796039736.9005814,
+        "normalExit": true
+      }
+    },
+    {
+      "kind": "presentation",
+      "name": "punctuation",
+      "sourceSha256": "96ccfba3d656bc879daf9d7f9a556af6fc5d4fb75cefd409283213e3b6ef0db2",
+      "status": "failed-persisted-xml",
+      "error": "SavedXmlMismatch: Persisted saved XML differs: presentation-punctuation",
+      "evidence": {
+        "name": "presentation-punctuation",
+        "expected": "",
+        "actual": {
+          "kind": "presentation",
+          "text": "woord",
+          "shapeId": "2",
+          "shapeName": "Title 1",
+          "titleParagraphs": [
+            "woord"
+          ],
+          "drawingIdentities": [
+            {
+              "kind": "cNvPr",
+              "id": "1",
+              "name": ""
+            },
+            {
+              "kind": "cNvPr",
+              "id": "2",
+              "name": "Title 1"
+            },
+            {
+              "kind": "cNvPr",
+              "id": "3",
+              "name": "Subtitle 2"
+            }
+          ],
+          "drawingOrder": [
+            {
+              "kind": "sp",
+              "identity": {
+                "kind": "cNvPr",
+                "id": "2",
+                "name": "Title 1"
+              }
+            },
+            {
+              "kind": "sp",
+              "identity": {
+                "kind": "cNvPr",
+                "id": "3",
+                "name": "Subtitle 2"
+              }
+            }
+          ],
+          "otherDrawingParagraphs": [
+            {
+              "identity": {
+                "kind": "cNvPr",
+                "id": "3",
+                "name": "Subtitle 2"
+              },
+              "kind": "sp",
+              "paragraphs": [
+                "Voeg een ondertitel toe"
+              ]
+            }
+          ],
+          "titleHitpoint": {
+            "x": 0.3112500255290375,
+            "y": 0.41782407407407407
+          },
+          "structuralZipXmlValidated": true,
+          "file": "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/presentation-punctuation.pptx",
+          "bytes": 28243,
+          "sha256": "8f3743e2b970adb0e31c1bca22494204a9af8f87e8a2a24f1bb342bc798454a8",
+          "expected": "",
+          "passed": false
+        },
+        "persistedChange": true,
+        "terminal": {
+          "intendedTab": true,
+          "dialog": false,
+          "clean": true,
+          "ready": true
+        },
+        "savedPath": "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/presentation-punctuation.pptx",
+        "actualXmlPath": "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/presentation-punctuation.pptx.xml",
+        "beforeSha256": "dd5b9cd404ae60731c1b73b0ba206046b03263dacf939291d8402642b2cd846e",
+        "beforeMtimeNs": "1796039752022717111",
+        "afterMtimeNs": "1796039752484724906"
+      },
+      "normalCloseReceipt": {
+        "command": [
+          "/usr/bin/open-office-studio",
+          "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/presentation-working.pptx"
+        ],
+        "launcherPid": 6392,
+        "started": 1796039749.5497985,
+        "forwardedSignals": [],
+        "state": "exited",
+        "pid": 6393,
+        "exitCode": 0,
+        "ended": 1796039752.7595232,
+        "normalExit": true
+      }
+    },
+    {
+      "kind": "presentation",
+      "name": "emoji",
+      "sourceSha256": "83450190affc698b247b166262cd9a3446e25285f37473c6c30f689d2c8fcaab",
+      "status": "failed-persisted-xml",
+      "error": "SavedXmlMismatch: Persisted saved XML differs: presentation-emoji",
+      "evidence": {
+        "name": "presentation-emoji",
+        "expected": "",
+        "actual": {
+          "kind": "presentation",
+          "text": "Hoi ",
+          "shapeId": "2",
+          "shapeName": "Title 1",
+          "titleParagraphs": [
+            "Hoi "
+          ],
+          "drawingIdentities": [
+            {
+              "kind": "cNvPr",
+              "id": "1",
+              "name": ""
+            },
+            {
+              "kind": "cNvPr",
+              "id": "2",
+              "name": "Title 1"
+            },
+            {
+              "kind": "cNvPr",
+              "id": "3",
+              "name": "Subtitle 2"
+            }
+          ],
+          "drawingOrder": [
+            {
+              "kind": "sp",
+              "identity": {
+                "kind": "cNvPr",
+                "id": "2",
+                "name": "Title 1"
+              }
+            },
+            {
+              "kind": "sp",
+              "identity": {
+                "kind": "cNvPr",
+                "id": "3",
+                "name": "Subtitle 2"
+              }
+            }
+          ],
+          "otherDrawingParagraphs": [
+            {
+              "identity": {
+                "kind": "cNvPr",
+                "id": "3",
+                "name": "Subtitle 2"
+              },
+              "kind": "sp",
+              "paragraphs": [
+                "Voeg een ondertitel toe"
+              ]
+            }
+          ],
+          "titleHitpoint": {
+            "x": 0.3112500255290375,
+            "y": 0.41782407407407407
+          },
+          "structuralZipXmlValidated": true,
+          "file": "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/presentation-emoji.pptx",
+          "bytes": 28243,
+          "sha256": "42a0241373926a20dcebc8190cabc7e3ae846aae86cfeec061b15959e957a208",
+          "expected": "",
+          "passed": false
+        },
+        "persistedChange": true,
+        "terminal": {
+          "intendedTab": true,
+          "dialog": false,
+          "clean": true,
+          "ready": true
+        },
+        "savedPath": "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/presentation-emoji.pptx",
+        "actualXmlPath": "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/presentation-emoji.pptx.xml",
+        "beforeSha256": "162e2b7cac3f6b2424353efc4931c1f36de53c60aefedf1c6cabb8b2c14ac320",
+        "beforeMtimeNs": "1796039761972889349",
+        "afterMtimeNs": "1796039762435897501"
+      },
+      "normalCloseReceipt": {
+        "command": [
+          "/usr/bin/open-office-studio",
+          "/home/runner/work/open-office-studio/open-office-studio/.local/linux-candidate-482-native/presentation-working.pptx"
+        ],
+        "launcherPid": 6637,
+        "started": 1796039759.4819846,
+        "forwardedSignals": [],
+        "state": "exited",
+        "pid": 6638,
+        "exitCode": 0,
+        "ended": 1796039762.7232301,
+        "normalExit": true
+      }
+    }
+  ],
+  "causalQualification": {
+    "punctuationAndEmoji": "Writer and Presentation saved bytes differ from independently sealed ordinary Linux native-field reference; original text/real key path preserved. No product issue/fix registered without root decision.",
+    "writerTable": "Saved mismatch retained, but actual document table-caret/target not independently proven by textarea keyboard-sink selection0..0; no table product bug claim."
+  },
+  "feedback397": {
+    "scope": "actual open/required title blank/invalid Send disabled/Escape/reopen/Cancel",
+    "before": [
+      {
+        "unexpected": false,
+        "attempts": [],
+        "installed": true,
+        "guardSource": "function(input,init){\n let url;\n try{url=new URL(typeof input==='string'||input instanceof URL?String(input):input.url,location.href);}\n catch(error){state.unexpected=true;state.attempts.push({invalidUrl:true});return Promise.reject(error);}\n if(url.origin===origin){\n  state.unexpected=true;state.attempts.push({url:url.href,method:init?.method||input?.method||'GET',aborted:true});\n  return Promise.reject(new DOMException('QA abort: feedback origin never delegated','AbortError'));\n }\n return Reflect.apply(original,this,arguments);\n}",
+        "origin": "https://open-feedback-studio.pages.dev"
+      }
+    ],
+    "after": [
+      {
+        "unexpected": false,
+        "attempts": [],
+        "installed": true,
+        "guardSource": "function(input,init){\n let url;\n try{url=new URL(typeof input==='string'||input instanceof URL?String(input):input.url,location.href);}\n catch(error){state.unexpected=true;state.attempts.push({invalidUrl:true});return Promise.reject(error);}\n if(url.origin===origin){\n  state.unexpected=true;state.attempts.push({url:url.href,method:init?.method||input?.method||'GET',aborted:true});\n  return Promise.reject(new DOMException('QA abort: feedback origin never delegated','AbortError'));\n }\n return Reflect.apply(original,this,arguments);\n}",
+        "origin": "https://open-feedback-studio.pages.dev"
+      }
+    ],
+    "documentIsolation": true,
+    "noSubmitAction": true,
+    "backendAcceptance": false
+  },
+  "nativePreflights": {
+    "writerAndPresentation": "Actual intended module focus/type/save/normalwait0/newPID/reopen/type/savedXML reached; exact source/app/payload bindings retained",
+    "normalOwnedExits": 33,
+    "allActualWait0NoSignals": true,
+    "lostReplyRemainsCommandPassFalse": true
+  },
+  "cleanup": {
+    "ownedApplicationExited": true,
+    "driverExited": true,
+    "residualProfileProcesses": [],
+    "finishedAt": 1796039790941,
+    "insideReserve": true,
+    "ownedProfileDisposed": true
+  },
+  "budget": {
+    "jobStart": 1796039525000,
+    "workDeadline": 1796040521268,
+    "cleanupDeadline": 1796040905000,
+    "uploadDeadline": 1796041025000
+  },
+  "visualEvidence": {
+    "routineScreenshots": false,
+    "status": "not-collected",
+    "functionalAcceptance": false,
+    "visualAcceptance": false,
+    "reason": "Optional pixels only on failure inside original separate diagnostic reserve; actual UI state/input/XML/lifecycle gates remain mandatory"
+  },
+  "notRun": [
+    "#27",
+    "#380",
+    "#401"
+  ],
+  "allocation": "Consumed; no automatic retry; product followup requires root scope decision"
+}

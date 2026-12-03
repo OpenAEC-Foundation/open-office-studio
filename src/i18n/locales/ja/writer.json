@@ -220,6 +220,23 @@
         "serializationFailed": "結果を保存できませんでした。",
         "roundtripMismatch": "結果が変更されたバージョンと一致しませんでした。"
       }
+    },
+    "combine": {
+      "open": "結合…",
+      "title": "ドキュメントの結合",
+      "intro": "元のドキュメントと、校閲済みのコピーを 2 つ以上選択します。各校閲者の変更は、その校閲者の名前の変更履歴として 1 つの新しいドキュメントにまとめられます。",
+      "copies": "校閲済みのコピー",
+      "addFiles": "ファイルを追加…",
+      "reviewer": "{{name}} の校閲者",
+      "remove": "{{name}} を削除",
+      "combine": "結合",
+      "resultName": "結合された変更",
+      "nothing": "結合する変更はありません。",
+      "openResult": "結果を開く",
+      "report": "ファイルごとの結果:",
+      "skipped": "スキップしました。",
+      "differences": "元のドキュメントとの相違点: {{number}}。",
+      "conflicts": "ほかの校閲者の変更と並べられず、変更を省略した段落: {{number}}。"
     }
   },
   "editing": {
@@ -665,6 +682,8 @@
     "title": "リストのオプション",
     "bulletTemplate": "行頭文字 {{symbol}}",
     "bullets": "箇条書き",
+    "customBullet": "独自の記号",
+    "pictureBullet": "画像を行頭文字にする…",
     "numberFormat": "番号書式",
     "multilevel": "アウトライン",
     "numbering": "段落番号",
@@ -676,13 +695,23 @@
     "startAt": "開始番号",
     "restartAt": "番号を振り直す",
     "startValue": "開始値",
+    "indentPerLevel": "レベルごとのインデント",
+    "levelPositions": "レベルごとの位置",
+    "textIndent": "テキストのインデント",
+    "numberPosition": "番号の位置",
     "reloadNotice": "新しい番号書式または振り直しはファイルに書き込まれます。その後ドキュメントが再読み込みされ、それまでの操作は元に戻せなくなります。",
     "notAvailable": "ここでは新しい番号書式を使用できません。",
+    "headings": "見出し",
+    "numberHeadings": "見出しに番号を付ける",
+    "removeHeadingNumbering": "見出しの番号を削除",
+    "headingsHint": "1 / 1.1 / 1.1.1 形式の番号を見出しスタイルに関連付け、すべての見出しに番号を付けます。その後、文書が再読み込みされ、以前の操作は元に戻せなくなります。",
     "errors": {
       "noPreviousList": "継続する前のリストがありません。",
       "unknownFormat": "不明なリスト形式です。",
       "notInList": "番号を振り直すには、先にリスト内にカーソルを置いてください。",
-      "numberingMissing": "このリストの番号設定がドキュメントにありません。"
+      "numberingMissing": "このリストの番号設定がドキュメントにありません。",
+      "noHeadingStyles": "この文書には番号を付ける見出しスタイルがありません。",
+      "pictureUnsupported": "PNG、JPEG、GIF のいずれかの画像を選択してください。"
     }
   },
   "menu": {
@@ -917,6 +946,10 @@
       "updateHint": "目次を更新します: ページ番号だけ、または目次全体",
       "defaultTitle": "目次",
       "shortTitle": "目次",
+      "listOfFigures": "図目次",
+      "listOfTables": "表目次",
+      "captionListHint": "図表番号ごとに 1 行とページ番号。既存の目次は更新されます",
+      "noCaptions": "図表番号が見つかりません。図表番号を挿入して目次を更新してください。",
       "noHeadings": "見出しが見つかりません。タイトルに見出しスタイル (見出し 1、見出し 2 …) を設定してから、目次を更新してください。",
       "dialog": {
         "title": "目次",
@@ -1040,6 +1073,8 @@
       "tocUpToDate": "目次は既に最新です。",
       "tocPageNumbersUpdated": "目次のページ番号を更新しました",
       "tocUpdated": "目次を更新しました",
+      "captionListInserted": "目次を挿入しました",
+      "captionListUpdated": "目次を更新しました",
       "tocRemoved": "目次を削除しました",
       "footnoteInserted": "脚注を挿入しました",
       "endnoteInserted": "文末脚注を挿入しました",
@@ -1067,6 +1102,7 @@
       "columnBreakBodyOnly": "段区切りは本文にのみ挿入できます。",
       "tocExists": "このドキュメントには既に目次があります。‘目次の更新’ を使用するか、先に目次を削除してください。",
       "tocBodyOnly": "目次は本文にのみ挿入できます。テキスト内にカーソルを置いてください。",
+      "captionListBodyOnly": "目次は本文にのみ配置できます。カーソルを本文に置いてください。",
       "noToc": "このドキュメントには目次がありません。",
       "pageNumberUseCursor": "現在の位置に挿入するには、カーソル位置への挿入を使用してください。",
       "noSectionForPageNumber": "ページ番号を配置するセクションがありません。",
@@ -1602,6 +1638,8 @@
       "alignBottom": "下",
       "alignBottomTip": "セルの内容を下揃えにします",
       "cellMargins": "セルの配置",
+      "wrap": "文字列の折り返し",
+      "wrapTip": "表の周囲に文字列を回り込ませ、表の位置を選びます",
       "sort": "並べ替え",
       "sortTip": "1 つ以上の列を基準に行を並べ替えます",
       "repeatHeader": "タイトル行の繰り返し",
@@ -1636,6 +1674,16 @@
       "bottom": "下",
       "left": "左",
       "right": "右"
+    },
+    "wrap": {
+      "title": "表の周囲の文字列の折り返し",
+      "none": "なし",
+      "around": "周囲",
+      "position": "水平方向の位置(余白基準)",
+      "left": "左",
+      "center": "中央",
+      "right": "右",
+      "distance": "周囲の文字列との間隔"
     },
     "sort": {
       "title": "並べ替え",

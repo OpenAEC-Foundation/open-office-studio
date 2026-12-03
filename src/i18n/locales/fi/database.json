@@ -84,6 +84,10 @@
       "buildFailed": "The working copy could not be built: {{error}} You are now viewing the database read-only.",
       "createFailed": "The database could not be created: {{error}}",
       "exportFailed": "Export failed: {{error}}",
+      "importFailed": "Tuonti epäonnistui: {{error}}",
+      "csvEmpty": "CSV-tiedostossa ei ole tietoja.",
+      "linkFailed": "Linkitetyn tiedoston lukeminen epäonnistui: {{error}}",
+      "linkEmpty": "Tiedostossa ei ole tietoja.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -117,7 +121,11 @@
       "moduleSaved": "Module ‘{{name}}’ saved in the working copy.",
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
-      "tableCreated": "Table ‘{{name}}’ created."
+      "tableCreated": "Table ‘{{name}}’ created.",
+      "csvImported": "‘{{file}}’ tuotu tauluksi ‘{{name}}’: {{rows}} riviä, {{fields}} kenttää.",
+      "linked": "‘{{file}}’ linkitetty tauluksi ‘{{name}}’: {{rows}} riviä.",
+      "linkRefreshed": "‘{{name}}’ päivitetty tiedostosta ‘{{file}}’: {{rows}} riviä.",
+      "unlinked": "‘{{name}}’ on nyt oma taulunsa; linkki tiedostoon ‘{{file}}’ on poistettu."
     },
     "exportKind": {
       "export": "Export",
@@ -155,6 +163,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "Linkitetyt tiedostot",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -194,9 +203,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "Linkitetty tiedosto · vain luku · {{file}}",
+      "unlink": "Poista linkitys",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "Linkitä ‘{{file}}’",
+      "name": "Taulun nimi",
+      "sheet": "Taulukko",
+      "delimiter": "Erotin",
+      "delimiterAuto": "Automaattinen",
+      "delimiterTab": "Sarkain",
+      "header": "Ensimmäinen rivi sisältää kenttien nimet",
+      "nameTaken": "Nimi on jo käytössä tai siinä on merkki, jota ei sallita ([ ] ` \")."
     },
     "newTable": "New table",
     "query": {
@@ -234,6 +255,7 @@
       "noUploads": "No uploads · VBA only on request"
     },
     "fileInput": "Choose a database or working copy",
+    "csvInput": "Valitse CSV-tiedosto",
     "closeMessage": "Close message",
     "less": "Less",
     "more": "More",
@@ -299,6 +321,12 @@
     "export": "Export",
     "csv": "CSV",
     "csvTitle": "Current table or query result as CSV",
+    "import": "Tuonti",
+    "importCsvTitle": "Tuo CSV-tiedosto uudeksi tauluksi",
+    "link": "Linkitä",
+    "linkFile": "Tiedosto",
+    "linkFileTitle": "Linkitä CSV- tai laskentataulukkotiedosto…",
+    "refreshLinksTitle": "Lue kaikki linkitetyt tiedostot uudelleen",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",
@@ -643,6 +671,17 @@
       "chooseTables": "Choose both tables.",
       "chooseFields": "Choose a field on both sides.",
       "selfReference": "A field cannot refer to itself."
+    },
+    "diagram": {
+      "view": "Näkymä",
+      "list": "Luettelo",
+      "diagram": "Kaavio",
+      "label": "Yhteyskaavio",
+      "zoomIn": "Lähennä",
+      "zoomOut": "Loitonna",
+      "fit": "Sovita",
+      "export": "Vie kuvana",
+      "hint": "Siirrä taulukkoa vetämällä ja vieritä näkymää vetämällä taustaa. Zoomaa Ctrl-näppäimellä ja hiiren rullalla."
     }
   },
   "tableView": {
@@ -660,6 +699,10 @@
     "searchPlaceholder": "Search text fields…",
     "addRow": "Add row",
     "refresh": "Refresh",
+    "undo": "Kumoa",
+    "redo": "Tee uudelleen",
+    "undoFailed": "Kumoaminen epäonnistui: {{error}}",
+    "redoFailed": "Uudelleen tekeminen epäonnistui: {{error}}",
     "newRow": "New row",
     "automatic": "(automatic)",
     "datePlaceholder": "dd-mm-yyyy",
@@ -692,7 +735,9 @@
       "deleted": "Field ‘{{field}}’ deleted",
       "added": "Field ‘{{field}}’ added",
       "keySet": "Primary key set to ({{fields}})",
-      "keyRemoved": "Primary key removed"
+      "keyRemoved": "Primary key removed",
+      "indexSet": "Kentän ‘{{field}}’ indeksi asetettu",
+      "indexRemoved": "Kentän ‘{{field}}’ indeksi poistettu"
     },
     "changeType": {
       "title": "Change data type",
@@ -722,6 +767,7 @@
       "length": "Length of {{field}}",
       "required": "{{field}} is required",
       "default": "Default value of {{field}}",
+      "index": "Kentän {{field}} indeksointi",
       "apply": "Apply change to {{field}}",
       "revert": "Revert change to {{field}}",
       "delete": "Delete {{field}}",
@@ -739,7 +785,13 @@
       "length": "Length",
       "required": "Required",
       "default": "Default Value",
+      "index": "Indeksoitu",
       "actions": "Actions"
+    },
+    "indexed": {
+      "none": "Ei",
+      "duplicates": "Kyllä (kaksoisarvot sallittu)",
+      "unique": "Kyllä (yksilöllinen)"
     },
     "originAccess": "Taken from the Access original",
     "originWorkingCopy": "Created in the working copy",
@@ -779,6 +831,10 @@
       "controlMethodUnsupported": "Method ‘{{method}}’ of control ‘{{control}}’ is not supported (yet)."
     },
     "loadFailed": "The form could not load its data: {{error}}",
+    "listLoadFailed": "Kentän {{field}} vaihtoehtoja ei voitu ladata: {{error}}",
+    "subformSaveFirst": "Tallenna ensin tämä tietue; sen jälkeen voit lisätä tähän liittyviä rivejä.",
+    "subformCell": "{{field}}, rivi {{row}}",
+    "subformDeleteRow": "Poista rivi {{row}}",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -805,7 +861,9 @@
       "invalidControlName": "‘{{name}}’ is not a valid control name (no ! . [ or ]).",
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
-      "empty": "Choose at least one field or button."
+      "empty": "Choose at least one field or button.",
+      "listIncomplete": "Kentän {{field}} avattava luettelo on puutteellinen: anna vaihtoehdot tai valitse taulu ja arvokenttä.",
+      "subformIncomplete": "Alilomake ‘{{name}}’ on puutteellinen: valitse taulu, linkityskentät ja vähintään yksi näytettävä kenttä."
     }
   },
   "formDesigner": {
@@ -841,7 +899,27 @@
     "buttonHint": "When clicked, a button runs the VBA procedure {{button}}_Click from the form module.",
     "saveForm": "Save form",
     "saveAndOpen": "Save and open",
-    "buttonNamePlaceholder": "[ButtonName]"
+    "buttonNamePlaceholder": "[ButtonName]",
+    "control": "Ohjausobjekti",
+    "controlOf": "Kentän {{field}} ohjausobjekti",
+    "controlTextBox": "Tekstiruutu",
+    "controlListFixed": "Avattava luettelo (kiinteä luettelo)",
+    "controlListTable": "Avattava luettelo (taulusta)",
+    "listOptions": "Kentän {{field}} vaihtoehdot, yksi riviä kohden",
+    "listTable": "Taulu, jossa kentän {{field}} vaihtoehdot ovat",
+    "listValueField": "Kentän {{field}} arvokenttä",
+    "listDisplayField": "Kentän {{field}} näyttökenttä",
+    "chooseTable": "Valitse taulu…",
+    "chooseValueField": "Arvokenttä…",
+    "chooseDisplayField": "Näyttökenttä…",
+    "subforms": "Alilomakkeet",
+    "addSubform": "Lisää alilomake",
+    "subformTable": "Alilomakkeen {{number}} taulu",
+    "subformLabel": "Alilomakkeen {{number}} otsikko",
+    "deleteSubform": "Poista alilomake {{number}}",
+    "subformChildField": "Linkityskenttä alilomakkeen {{number}} taulussa",
+    "subformParentField": "Lomakkeen linkityskenttä alilomakkeelle {{number}}",
+    "subformFields": "Alilomakkeessa {{number}} näytettävät kentät"
   },
   "report": {
     "nameRequired": "Give the report a name.",

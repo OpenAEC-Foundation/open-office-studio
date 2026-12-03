@@ -1061,22 +1061,35 @@
     "duplicate": "Duplikuj",
     "undo": "Cofnij",
     "invite": "Zaproś",
+    "inviteSubject": "Zaproszenie: {{title}} — {{date}}",
     "inviteTitle": "Wyślij wydarzenie jako zaproszenie (.ics) e-mailem",
+    "print": "Drukuj",
+    "printTitle": "Drukuj widoczny widok kalendarza",
     "import": {
       "action": "Importuj",
       "title": "Importuj plik .ics do kalendarza",
       "failed": "Nie udało się odczytać {{name}} jako kalendarza.",
-      "done": "Kalendarz zaktualizowany: nowe {{added}}, zaktualizowane {{updated}}, usunięte {{removed}}, pominięte {{skipped}}."
+      "done": "Kalendarz zaktualizowany: nowe {{added}}, zaktualizowane {{updated}}, usunięte {{removed}}, pominięte {{skipped}}.",
+      "previewText": "Nowe: {{added}}, zaktualizowane: {{updated}}, usunięte: {{removed}}."
     },
     "export": {
       "action": "Eksportuj",
       "title": "Zapisz cały kalendarz jako .ics",
       "empty": "Kalendarz jest pusty; nie ma nic do wyeksportowania.",
-      "fileName": "kalendarz"
+      "fileName": "kalendarz",
+      "all": "Cały kalendarz",
+      "selected": "Tylko wybrane spotkanie",
+      "everything": "Wszystkie kalendarze",
+      "oneCalendar": "Tylko ten kalendarz"
     },
     "sidePane": "Panel boczny",
     "calendars": "Kalendarze",
     "localCalendar": "Na tym komputerze",
+    "timeZone": {
+      "label": "Strefa czasowa",
+      "system": "System ({{zone}})",
+      "hint": "Godziny są wyświetlane w strefie {{system}}; eksport używa strefy {{zone}}."
+    },
     "weekNumber": "Tydzień {{week}}",
     "empty": "Brak wydarzeń w tym okresie. Kliknij dwukrotnie lub przeciągnij w siatce, aby utworzyć wydarzenie.",
     "allDay": "Cały dzień",
@@ -1089,10 +1102,34 @@
       "seriesText": "„{{title}}” to wydarzenie cykliczne. Co chcesz usunąć?",
       "series": "Całą serię",
       "occurrence": "Tylko to wystąpienie",
-      "confirm": "Usuń"
+      "confirm": "Usuń",
+      "following": "To i następne"
     },
     "addToCalendar": "Dodaj do kalendarza",
     "addToCalendarTitle": "Dodaj to zaproszenie do kalendarza",
+    "invitation": {
+      "accept": "Zaakceptuj",
+      "decline": "Odrzuć",
+      "status": {
+        "ACCEPTED": "Zaakceptowano",
+        "TENTATIVE": "Wstępnie",
+        "DECLINED": "Odrzucono",
+        "NONE": "Brak odpowiedzi"
+      },
+      "cancelText": "Uczestnicy zostali zaproszeni na to spotkanie. Czy chcesz wysłać im odwołanie?",
+      "cancelSkip": "Nie wysyłaj",
+      "cancelSend": "Wyślij odwołanie",
+      "cancelSubject": "Odwołano: {{title}}",
+      "updateText": "Czas lub miejsce tego spotkania uległy zmianie. Czy chcesz wysłać uczestnikom zaktualizowane zaproszenie?",
+      "updateSend": "Wyślij aktualizację",
+      "updateSubject": "Zaktualizowano: {{title}}",
+      "free": "Masz wolny termin",
+      "conflicts": "Konflikty ze spotkaniami w Twoim kalendarzu: {{count}}",
+      "notInvited": "Nie ma Cię na liście uczestników",
+      "privateText": "To spotkanie jest prywatne. Czy chcesz dołączyć opis i miejsce do zaproszenia?",
+      "privateInclude": "Dołącz",
+      "privateOmit": "Pomiń"
+    },
     "dialog": {
       "newTitle": "Nowe wydarzenie",
       "editTitle": "Wydarzenie",
@@ -1108,7 +1145,33 @@
       "timeZone": "Godziny przeliczono ze strefy czasowej {{zone}}.",
       "attendees": "Uczestnicy (adresy e-mail)",
       "organizer": "Organizator: {{email}}",
-      "description": "Opis"
+      "description": "Opis",
+      "private": "Prywatne",
+      "showAs": "Pokaż jako",
+      "color": "Kolor",
+      "colors": {
+        "none": "Brak",
+        "red": "Czerwony",
+        "orange": "Pomarańczowy",
+        "yellow": "Żółty",
+        "green": "Zielony",
+        "teal": "Turkusowy",
+        "blue": "Niebieski",
+        "purple": "Fioletowy",
+        "gray": "Szary"
+      },
+      "busy": "Zajęty",
+      "free": "Wolny",
+      "reminder": "Przypomnienie",
+      "reminderNone": "Brak",
+      "reminderAtStart": "Na początku",
+      "reminderMinutes": "{{n}} min przed",
+      "reminderHours": "{{n}} godz. przed",
+      "reminderDay": "1 dzień przed",
+      "scopeFollowing": "To i następne",
+      "tentative": "Wstępnie",
+      "away": "Nieobecny",
+      "saveAndInvite": "Zapisz i zaproś"
     },
     "repeat": {
       "label": "Powtarzaj",
@@ -1124,6 +1187,18 @@
       "until": "Powtarzaj do",
       "untilHint": "Pozostaw puste, aby nie ustalać daty końcowej",
       "fromFile": "Ta seria korzysta z reguły z pliku. Kalendarz pokazuje tylko pierwsze wystąpienie i zapisuje regułę bez zmian.",
+      "fromFileCalculated": "Ta seria korzysta z reguły z pliku. Kalendarz pokazuje wszystkie wystąpienia, ale reguły nie można tutaj zmienić.",
+      "every": "Co",
+      "units": {
+        "dag": "dni",
+        "week": "tygodni",
+        "maand": "miesięcy",
+        "jaar": "lat"
+      },
+      "onDays": "W dniach",
+      "monthDay": "Dzień miesiąca",
+      "onDate": "Dzień {{date}}",
+      "count": "Liczba powtórzeń",
       "nth": {
         "1": "pierwszy",
         "2": "drugi",
@@ -1132,6 +1207,95 @@
         "5": "piąty",
         "last": "ostatni"
       }
+    },
+    "meeting": {
+      "add": "Dodaj wideospotkanie",
+      "server": "Serwer",
+      "room": "Nazwa pokoju",
+      "insert": "Dodaj link",
+      "join": "Dołącz",
+      "joinVia": "Dołącz przez {{service}}",
+      "none": "To spotkanie nie ma linku",
+      "invalid": "Podaj prawidłowy serwer https i nazwę pokoju."
+    },
+    "reminderDue": "Przypomnienie: {{title}} o {{time}}",
+    "calendar": {
+      "field": "Kalendarz",
+      "new": "Nowy kalendarz",
+      "edit": "Edytuj kalendarz",
+      "name": "Nazwa",
+      "deleteTitle": "Usuń kalendarz",
+      "deleteText": "Usunąć kalendarz „{{name}}”? Jego wydarzenia ({{n}}) zostaną przeniesione do „{{target}}”.",
+      "importInto": "Importuj do",
+      "noneShown": "Żaden kalendarz nie jest wyświetlany. Zaznacz jeden w panelu bocznym.",
+      "kindLocal": "Lokalne",
+      "kindSubscriptions": "Subskrypcje",
+      "kindServer": "Serwer",
+      "showAll": "Pokaż wszystkie",
+      "hideAll": "Ukryj wszystkie",
+      "legend": "Wyświetlane kalendarze"
+    },
+    "subscription": {
+      "action": "Subskrybuj…",
+      "title": "Subskrybuj kalendarz",
+      "address": "Adres",
+      "addressHint": "Adres https:// lub webcal:// publicznego kalendarza. Zwykłe http i adresy z danymi logowania są odrzucane.",
+      "invalidAddress": "Podaj adres https:// lub webcal:// bez danych logowania.",
+      "confirm": "Subskrybuj",
+      "refresh": "Odśwież",
+      "unsubscribe": "Anuluj subskrypcję",
+      "unsubscribeText": "Anulować subskrypcję „{{name}}”? Zapisane terminy zostaną usunięte z tego urządzenia.",
+      "readOnly": "Tylko do odczytu",
+      "refreshed": "Odświeżono: {{time}}",
+      "notYet": "Jeszcze nie pobrano",
+      "errorNetwork": "Nie udało się pobrać kalendarza. Brak połączenia albo serwer nie zezwala na żądania z tej aplikacji (cross-origin).",
+      "errorStatus": "Serwer odpowiedział kodem HTTP {{status}}.",
+      "errorContent": "Ten adres nie zwraca danych kalendarza.",
+      "test": "Testuj",
+      "testResult": "Znalezione elementy: {{count}}",
+      "interval": "Częstotliwość odświeżania",
+      "intervals": {
+        "m15": "Co 15 minut",
+        "m30": "Co 30 minut",
+        "h1": "Co godzinę",
+        "h6": "Co 6 godzin",
+        "d1": "Codziennie"
+      },
+      "auth": "Logowanie",
+      "authNone": "Brak – kalendarz publiczny",
+      "authBasic": "Nazwa użytkownika i hasło"
+    },
+    "caldav": {
+      "action": "Połącz kalendarz CalDAV…",
+      "title": "Połącz kalendarz CalDAV",
+      "server": "Adres serwera",
+      "user": "Nazwa użytkownika",
+      "password": "Hasło",
+      "passwordHint": "Hasło jest przechowywane w pęku kluczy systemu operacyjnego i nigdzie indziej.",
+      "find": "Znajdź kalendarze",
+      "choose": "Które kalendarze chcesz wyświetlać?",
+      "connect": "Połącz",
+      "none": "Pod tym adresem nie znaleziono kalendarzy.",
+      "invalidAddress": "Podaj adres https://, nazwę użytkownika i hasło.",
+      "errorAuth": "Logowanie zostało odrzucone. Sprawdź nazwę użytkownika i hasło.",
+      "errorNetwork": "Serwer jest nieosiągalny lub przekierowuje pod inny adres.",
+      "errorKeychain": "Pęk kluczy systemu operacyjnego jest niedostępny; hasła nie można bezpiecznie zapisać.",
+      "conflict": "„{{title}}” zostało zmienione na serwerze przez kogoś innego. Przywrócono wersję z serwera; Twoja zmiana nie została zapisana.",
+      "writeFailed": "Nie udało się zapisać „{{title}}” na serwerze: {{detail}}",
+      "removeText": "Przestać wyświetlać „{{name}}”? Terminy pozostaną na serwerze."
+    },
+    "task": {
+      "new": "Nowe zadanie",
+      "edit": "Zadanie",
+      "list": "Zadania",
+      "due": "Termin",
+      "done": "Ukończone",
+      "none": "Brak otwartych zadań"
+    },
+    "sidePaneWidth": "Szerokość panelu bocznego",
+    "search": {
+      "label": "Szukaj spotkań",
+      "none": "Nie znaleziono spotkań"
     }
   }
 }

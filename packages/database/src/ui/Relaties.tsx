@@ -5,6 +5,8 @@ import { useTranslation } from "react-i18next";
 import type { RelatieSchema, TabelSchema, Werkkopie } from "../werkkopie/contract.ts";
 import { useDialogen } from "./Dialoog.tsx";
 import { leesbareFout } from "./invoer.ts";
+import { downloadDatabaseUitvoer } from "../uitvoer.ts";
+import { RelatieDiagram } from "./RelatieDiagram.tsx";
 import { relatieUitConcept, sleutelVelden, type RelatieConcept } from "./ontwerp-logica.ts";
 
 export function RelatieVenster({
@@ -12,17 +14,21 @@ export function RelatieVenster({
   relaties,
   tabellen,
   onGewijzigd,
+  onExporteerDiagram = (naam, svg) => void downloadDatabaseUitvoer(naam, svg, "image/svg+xml"),
 }: {
   werkkopie: Werkkopie;
   relaties: RelatieSchema[];
   tabellen: TabelSchema[];
   onGewijzigd: (melding: string) => void | Promise<void>;
+  /** Bewaart het diagram als SVG; standaard een browserdownload. */
+  onExporteerDiagram?: (naam: string, svg: string) => void;
 }) {
   const id = useId();
   const dialogen = useDialogen();
   const { t } = useTranslation("database");
   const [fout, setFout] = useState("");
   const [bezig, setBezig] = useState(false);
+  const [weergave, setWeergave] = useState<"lijst" | "diagram">("lijst");
   const eerste = tabellen[0]?.naam ?? "";
   const [concept, setConcept] = useState<RelatieConcept>(() => ({
     naam: "",
@@ -104,7 +110,19 @@ export function RelatieVenster({
   return (
     <div className="database-overzicht" aria-busy={bezig}>
       <h2>{t("relationships.title")}</h2>
-      {!relaties.length ? (
+      <div className="database-werkbalk">
+        <div className="database-weergavekeuze" role="group" aria-label={t("relationships.diagram.view")}>
+          <button type="button" aria-pressed={weergave === "lijst"} onClick={() => setWeergave("lijst")}>
+            {t("relationships.diagram.list")}
+          </button>
+          <button type="button" aria-pressed={weergave === "diagram"} onClick={() => setWeergave("diagram")}>
+            {t("relationships.diagram.diagram")}
+          </button>
+        </div>
+      </div>
+      {weergave === "diagram" ? (
+        <RelatieDiagram key={werkkopie.bron.sha256} tabellen={tabellen} relaties={relaties} bron={werkkopie.bron} onExporteer={onExporteerDiagram} />
+      ) : !relaties.length ? (
         <p>{t("relationships.none")}</p>
       ) : (
         <div className="table-wrap">

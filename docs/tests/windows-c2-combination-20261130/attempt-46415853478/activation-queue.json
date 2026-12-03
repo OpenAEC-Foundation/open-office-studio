@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-11-30T12:09:02.699Z",
+  "runs": [
+    {
+      "id": 46415592599,
+      "name": "Disabled C2 CI as-is functional check (signature FAIL)",
+      "status": "in_progress",
+      "jobs": [
+        {
+          "id": 141837343327,
+          "name": "Validate frozen C2 request",
+          "status": "completed",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "runner_id": 1000165008
+        },
+        {
+          "id": 141837556966,
+          "name": "Mac native C2 core",
+          "status": "in_progress",
+          "labels": [
+            "macos-latest"
+          ],
+          "runner_id": 1000165009
+        }
+      ]
+    }
+  ],
+  "blockers": []
+}

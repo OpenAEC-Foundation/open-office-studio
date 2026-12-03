@@ -227,6 +227,23 @@
         "roundtripMismatch": "Das Ergebnis stimmte nicht mit der überarbeiteten Version überein."
       },
       "formattingReplacements": "Supported character formatting differences appear as a replacement of the same text. Accept the changes for the new formatting or reject them for the old formatting."
+    },
+    "combine": {
+      "open": "Kombinieren…",
+      "title": "Dokumente kombinieren",
+      "intro": "Wählen Sie das Original und zwei oder mehr überprüfte Exemplare. Die Änderungen jedes Prüfers erscheinen als nachverfolgte Änderungen unter eigenem Namen in einem neuen Dokument.",
+      "copies": "Überprüfte Exemplare",
+      "addFiles": "Dateien hinzufügen…",
+      "reviewer": "Prüfer von {{name}}",
+      "remove": "{{name}} entfernen",
+      "combine": "Kombinieren",
+      "resultName": "Kombinierte Änderungen",
+      "nothing": "Es gibt keine Änderungen zum Kombinieren.",
+      "openResult": "Ergebnis öffnen",
+      "report": "Ergebnis pro Datei:",
+      "skipped": "Übersprungen.",
+      "differences": "Unterschiede zum Original: {{number}}.",
+      "conflicts": "Absätze, in denen die Änderungen nicht neben die eines anderen Prüfers passten und weggelassen wurden: {{number}}."
     }
   },
   "editing": {
@@ -685,6 +702,8 @@
     "title": "Listenoptionen",
     "bulletTemplate": "Aufzählungszeichen {{symbol}}",
     "bullets": "Aufzählungszeichen",
+    "customBullet": "Eigenes Zeichen",
+    "pictureBullet": "Bild als Aufzählungszeichen…",
     "numberFormat": "Zahlenformat",
     "multilevel": "Liste mit mehreren Ebenen",
     "numbering": "Nummerierung",
@@ -696,13 +715,23 @@
     "startAt": "Beginnen bei",
     "restartAt": "Neu beginnen bei",
     "startValue": "Startwert",
+    "indentPerLevel": "Einzug pro Ebene",
+    "levelPositions": "Position pro Ebene",
+    "textIndent": "Texteinzug",
+    "numberPosition": "Nummernposition",
     "reloadNotice": "Ein neues Zahlenformat oder ein Neubeginn wird in die Datei geschrieben. Das Dokument wird dann neu geladen; frühere Schritte können nicht mehr rückgängig gemacht werden.",
     "notAvailable": "Neue Zahlenformate sind hier nicht verfügbar.",
+    "headings": "Überschriften",
+    "numberHeadings": "Überschriften nummerieren",
+    "removeHeadingNumbering": "Überschriftennummerierung entfernen",
+    "headingsHint": "Verknüpft eine Nummerierung 1 / 1.1 / 1.1.1 mit den Überschriftenformatvorlagen, sodass jede Überschrift nummeriert wird. Das Dokument wird dann neu geladen; frühere Schritte können nicht mehr rückgängig gemacht werden.",
     "errors": {
       "noPreviousList": "Es gibt keine vorherige Liste zum Fortsetzen.",
       "unknownFormat": "Unbekanntes Listenformat.",
       "notInList": "Setzen Sie den Cursor zuerst in eine Liste, um die Nummerierung neu zu beginnen.",
-      "numberingMissing": "Die Nummerierung dieser Liste ist nicht im Dokument vorhanden."
+      "numberingMissing": "Die Nummerierung dieser Liste ist nicht im Dokument vorhanden.",
+      "noHeadingStyles": "Dieses Dokument enthält keine Überschriftenformatvorlagen zum Nummerieren.",
+      "pictureUnsupported": "Wählen Sie ein PNG-, JPEG- oder GIF-Bild."
     }
   },
   "menu": {
@@ -937,6 +966,10 @@
       "updateHint": "Inhaltsverzeichnis aktualisieren: nur Seitenzahlen oder gesamtes Verzeichnis",
       "defaultTitle": "Inhaltsverzeichnis",
       "shortTitle": "Inhalt",
+      "listOfFigures": "Abbildungsverzeichnis",
+      "listOfTables": "Tabellenverzeichnis",
+      "captionListHint": "Eine Zeile pro Beschriftung mit Seitenzahl; ein vorhandenes Verzeichnis wird aktualisiert",
+      "noCaptions": "Keine Beschriftungen gefunden. Fügen Sie Beschriftungen ein und aktualisieren Sie das Verzeichnis.",
       "noHeadings": "Keine Überschriften gefunden. Weisen Sie Titeln eine Überschrift-Formatvorlage zu (Überschrift 1, Überschrift 2 …) und aktualisieren Sie das Inhaltsverzeichnis.",
       "dialog": {
         "title": "Inhaltsverzeichnis",
@@ -1060,6 +1093,8 @@
       "tocUpToDate": "Das Inhaltsverzeichnis ist bereits aktuell.",
       "tocPageNumbersUpdated": "Seitenzahlen des Inhaltsverzeichnisses aktualisiert",
       "tocUpdated": "Inhaltsverzeichnis aktualisiert",
+      "captionListInserted": "Verzeichnis eingefügt",
+      "captionListUpdated": "Verzeichnis aktualisiert",
       "tocRemoved": "Inhaltsverzeichnis entfernt",
       "footnoteInserted": "Fußnote eingefügt",
       "endnoteInserted": "Endnote eingefügt",
@@ -1088,6 +1123,7 @@
       "columnBreakBodyOnly": "Ein Spaltenumbruch kann nur im Haupttext eingefügt werden.",
       "tocExists": "Dieses Dokument hat bereits ein Inhaltsverzeichnis. Verwenden Sie ‚Tabelle aktualisieren‘ oder entfernen Sie es zuerst.",
       "tocBodyOnly": "Ein Inhaltsverzeichnis kann nur im Haupttext eingefügt werden. Setzen Sie den Cursor in den Text.",
+      "captionListBodyOnly": "Ein Verzeichnis ist nur im Haupttext möglich. Setzen Sie den Cursor in den Text.",
       "noToc": "Dieses Dokument hat kein Inhaltsverzeichnis.",
       "pageNumberUseCursor": "Verwenden Sie für die aktuelle Position das Einfügen am Cursor.",
       "noSectionForPageNumber": "Es gibt keinen Abschnitt für die Seitenzahl.",
@@ -1624,6 +1660,8 @@
       "alignBottom": "Unten",
       "alignBottomTip": "Zellinhalt unten ausrichten",
       "cellMargins": "Zellenbegrenzungen",
+      "wrap": "Textumbruch",
+      "wrapTip": "Text um die Tabelle fließen lassen und die Position der Tabelle wählen",
       "sort": "Sortieren",
       "sortTip": "Zeilen nach einer oder mehreren Spalten sortieren",
       "repeatHeader": "Überschriften wiederholen",
@@ -1669,6 +1707,16 @@
       "bottom": "Unten",
       "left": "Links",
       "right": "Rechts"
+    },
+    "wrap": {
+      "title": "Textumbruch um die Tabelle",
+      "none": "Ohne",
+      "around": "Umgebend",
+      "position": "Horizontale Position (relativ zum Seitenrand)",
+      "left": "Links",
+      "center": "Zentriert",
+      "right": "Rechts",
+      "distance": "Abstand zum umgebenden Text"
     },
     "sort": {
       "title": "Sortieren",

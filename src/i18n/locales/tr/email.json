@@ -1043,22 +1043,35 @@
     "duplicate": "Çoğalt",
     "undo": "Geri al",
     "invite": "Davet et",
+    "inviteSubject": "Davet: {{title}} — {{date}}",
     "inviteTitle": "Etkinliği davet (.ics) olarak e-postayla gönder",
+    "print": "Yazdır",
+    "printTitle": "Görünen takvim görünümünü yazdır",
     "import": {
       "action": "İçe aktar",
       "title": "Takvime bir .ics dosyası aktar",
       "failed": "{{name}} takvim olarak okunamadı.",
-      "done": "Takvim güncellendi: {{added}} yeni, {{updated}} güncellendi, {{removed}} kaldırıldı, {{skipped}} atlandı."
+      "done": "Takvim güncellendi: {{added}} yeni, {{updated}} güncellendi, {{removed}} kaldırıldı, {{skipped}} atlandı.",
+      "previewText": "{{added}} yeni, {{updated}} güncellendi, {{removed}} kaldırıldı."
     },
     "export": {
       "action": "Dışa aktar",
       "title": "Tüm takvimi .ics olarak kaydet",
       "empty": "Takvim boş; dışa aktarılacak bir şey yok.",
-      "fileName": "takvim"
+      "fileName": "takvim",
+      "all": "Tüm takvim",
+      "selected": "Yalnızca seçili randevu",
+      "everything": "Tüm takvimler",
+      "oneCalendar": "Yalnızca bu takvim"
     },
     "sidePane": "Yan bölme",
     "calendars": "Takvimler",
     "localCalendar": "Bu bilgisayarda",
+    "timeZone": {
+      "label": "Saat dilimi",
+      "system": "Sistem ({{zone}})",
+      "hint": "Saatler {{system}} diliminde gösterilir; dışa aktarma {{zone}} dilimini kullanır."
+    },
     "weekNumber": "Hafta {{week}}",
     "empty": "Bu dönemde etkinlik yok. Oluşturmak için ızgarada çift tıklayın veya sürükleyin.",
     "allDay": "Tüm gün",
@@ -1071,10 +1084,34 @@
       "seriesText": "“{{title}}” yinelenen bir etkinlik. Neyi silmek istiyorsunuz?",
       "series": "Tüm seri",
       "occurrence": "Yalnızca bu tekrar",
-      "confirm": "Sil"
+      "confirm": "Sil",
+      "following": "Bu ve sonrakiler"
     },
     "addToCalendar": "Takvime ekle",
     "addToCalendarTitle": "Bu daveti takviminize ekleyin",
+    "invitation": {
+      "accept": "Kabul et",
+      "decline": "Reddet",
+      "status": {
+        "ACCEPTED": "Kabul edildi",
+        "TENTATIVE": "Belirsiz",
+        "DECLINED": "Reddedildi",
+        "NONE": "Henüz yanıt yok"
+      },
+      "cancelText": "Katılımcılar bu etkinliğe davet edildi. Onlara bir iptal bildirimi göndermek ister misiniz?",
+      "cancelSkip": "Gönderme",
+      "cancelSend": "İptal bildirimi gönder",
+      "cancelSubject": "İptal edildi: {{title}}",
+      "updateText": "Bu etkinliğin zamanı veya yeri değişti. Katılımcılara güncellenmiş bir davet göndermek ister misiniz?",
+      "updateSend": "Güncelleme gönder",
+      "updateSubject": "Güncellendi: {{title}}",
+      "free": "Müsaitsiniz",
+      "conflicts": "Takviminizdeki etkinliklerle çakışmalar: {{count}}",
+      "notInvited": "Katılımcı listesinde değilsiniz",
+      "privateText": "Bu etkinlik özel. Açıklamayı ve konumu davete eklemek ister misiniz?",
+      "privateInclude": "Ekle",
+      "privateOmit": "Ekleme"
+    },
     "dialog": {
       "newTitle": "Yeni etkinlik",
       "editTitle": "Etkinlik",
@@ -1090,7 +1127,33 @@
       "timeZone": "Saatler {{zone}} saat diliminden dönüştürüldü.",
       "attendees": "Katılımcılar (e-posta adresleri)",
       "organizer": "Düzenleyen: {{email}}",
-      "description": "Açıklama"
+      "description": "Açıklama",
+      "private": "Özel",
+      "showAs": "Gösterim",
+      "color": "Renk",
+      "colors": {
+        "none": "Yok",
+        "red": "Kırmızı",
+        "orange": "Turuncu",
+        "yellow": "Sarı",
+        "green": "Yeşil",
+        "teal": "Turkuaz",
+        "blue": "Mavi",
+        "purple": "Mor",
+        "gray": "Gri"
+      },
+      "busy": "Meşgul",
+      "free": "Serbest",
+      "reminder": "Anımsatıcı",
+      "reminderNone": "Yok",
+      "reminderAtStart": "Başlangıçta",
+      "reminderMinutes": "{{n}} dk önce",
+      "reminderHours": "{{n}} sa önce",
+      "reminderDay": "1 gün önce",
+      "scopeFollowing": "Bu ve sonrakiler",
+      "tentative": "Geçici",
+      "away": "Dışarıda",
+      "saveAndInvite": "Kaydet ve davet et"
     },
     "repeat": {
       "label": "Yinele",
@@ -1106,6 +1169,18 @@
       "until": "Şu tarihe kadar yinele",
       "untilHint": "Bitiş tarihi olmaması için boş bırakın",
       "fromFile": "Bu seri dosyadaki bir kuralı izler. Takvim yalnızca ilk tekrarı gösterir ve kuralı değiştirmeden geri yazar.",
+      "fromFileCalculated": "Bu dizi dosyadaki bir kuralı izler. Takvim tüm yinelemeleri gösterir, ancak kural burada değiştirilemez.",
+      "every": "Her",
+      "units": {
+        "dag": "gün",
+        "week": "hafta",
+        "maand": "ay",
+        "jaar": "yıl"
+      },
+      "onDays": "Günlerde",
+      "monthDay": "Ayın günü",
+      "onDate": "{{date}}. gün",
+      "count": "Tekrar sayısı",
       "nth": {
         "1": "ilk",
         "2": "ikinci",
@@ -1114,6 +1189,95 @@
         "5": "beşinci",
         "last": "son"
       }
+    },
+    "meeting": {
+      "add": "Görüntülü toplantı ekle",
+      "server": "Sunucu",
+      "room": "Oda adı",
+      "insert": "Bağlantı ekle",
+      "join": "Katıl",
+      "joinVia": "{{service}} ile katıl",
+      "none": "Bu randevuda toplantı bağlantısı yok",
+      "invalid": "Geçerli bir https sunucusu ve oda adı girin."
+    },
+    "reminderDue": "Anımsatıcı: {{title}}, {{time}}",
+    "calendar": {
+      "field": "Takvim",
+      "new": "Yeni takvim",
+      "edit": "Takvimi düzenle",
+      "name": "Ad",
+      "deleteTitle": "Takvimi sil",
+      "deleteText": "“{{name}}” takvimi silinsin mi? İçindeki etkinlikler ({{n}}) “{{target}}” takvimine taşınır.",
+      "importInto": "Şuraya içe aktar",
+      "noneShown": "Hiçbir takvim gösterilmiyor. Yan bölmede birini işaretleyin.",
+      "kindLocal": "Yerel",
+      "kindSubscriptions": "Abonelikler",
+      "kindServer": "Sunucu",
+      "showAll": "Tümünü göster",
+      "hideAll": "Tümünü gizle",
+      "legend": "Gösterilen takvimler"
+    },
+    "subscription": {
+      "action": "Abone ol…",
+      "title": "Bir takvime abone ol",
+      "address": "Adres",
+      "addressHint": "Herkese açık bir takvimin https:// veya webcal:// adresi. Düz http ve oturum açma bilgisi içeren adresler reddedilir.",
+      "invalidAddress": "Oturum açma bilgisi içermeyen bir https:// veya webcal:// adresi girin.",
+      "confirm": "Abone ol",
+      "refresh": "Yenile",
+      "unsubscribe": "Abonelikten çık",
+      "unsubscribeText": "“{{name}}” aboneliğinden çıkılsın mı? Saklanan randevular bu cihazdan kaldırılır.",
+      "readOnly": "Salt okunur",
+      "refreshed": "Yenilendi: {{time}}",
+      "notYet": "Henüz alınmadı",
+      "errorNetwork": "Takvim alınamadı. Bağlantı yok veya sunucu bu uygulamadan gelen isteklere izin vermiyor (cross-origin).",
+      "errorStatus": "Sunucu HTTP {{status}} ile yanıt verdi.",
+      "errorContent": "Bu adres takvim verisi döndürmüyor.",
+      "test": "Test et",
+      "testResult": "Bulunan öğeler: {{count}}",
+      "interval": "Yenileme sıklığı",
+      "intervals": {
+        "m15": "15 dakikada bir",
+        "m30": "30 dakikada bir",
+        "h1": "Saatte bir",
+        "h6": "6 saatte bir",
+        "d1": "Günlük"
+      },
+      "auth": "Oturum açma",
+      "authNone": "Yok – herkese açık takvim",
+      "authBasic": "Kullanıcı adı ve parola"
+    },
+    "caldav": {
+      "action": "CalDAV takvimi bağla…",
+      "title": "CalDAV takvimi bağla",
+      "server": "Sunucu adresi",
+      "user": "Kullanıcı adı",
+      "password": "Parola",
+      "passwordHint": "Parola işletim sisteminin anahtar zincirinde saklanır, başka hiçbir yerde saklanmaz.",
+      "find": "Takvimleri bul",
+      "choose": "Hangi takvimleri göstermek istiyorsunuz?",
+      "connect": "Bağla",
+      "none": "Bu adreste takvim bulunamadı.",
+      "invalidAddress": "Bir https:// adresi, kullanıcı adı ve parola girin.",
+      "errorAuth": "Oturum açma reddedildi. Kullanıcı adını ve parolayı denetleyin.",
+      "errorNetwork": "Sunucuya ulaşılamıyor veya sunucu başka bir adrese yönlendiriyor.",
+      "errorKeychain": "İşletim sisteminin anahtar zinciri kullanılamıyor; parola güvenli biçimde saklanamıyor.",
+      "conflict": "“{{title}}” sunucuda başka biri tarafından değiştirildi. Sunucudaki sürüm geri yüklendi; kendi değişikliğiniz kaydedilmedi.",
+      "writeFailed": "“{{title}}” sunucuya yazılamadı: {{detail}}",
+      "removeText": "“{{name}}” artık gösterilmesin mi? Randevular sunucuda kalır."
+    },
+    "task": {
+      "new": "Yeni görev",
+      "edit": "Görev",
+      "list": "Görevler",
+      "due": "Son tarih",
+      "done": "Tamamlandı",
+      "none": "Açık görev yok"
+    },
+    "sidePaneWidth": "Yan bölme genişliği",
+    "search": {
+      "label": "Randevularda ara",
+      "none": "Randevu bulunamadı"
     }
   }
 }

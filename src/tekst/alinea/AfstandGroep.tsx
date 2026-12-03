@@ -4,7 +4,8 @@ import { useTranslation } from "react-i18next";
 import { Groep } from "../../Ribbon";
 import { useEditorApi } from "../../lint/editorApi";
 import { EigenKnop } from "../../lint/tekst-opdrachten";
-import { cmNaarTwips, getalTekst, leesGetal, ptNaarTwips, rond, twipsNaarCm, twipsNaarPt } from "../eenheden";
+import { useInstellingen } from "../../instellingen";
+import { cmNaarLengte, cmNaarTwips, getalTekst, leesGetal, leesLengte, lengteNaarCm, lengteStap, ptNaarTwips, rond, twipsNaarCm, twipsNaarPt } from "../eenheden";
 import { useTekstOpmaak, AlineaKnop } from "../TekstOpmaak";
 
 type Waarden = { links: number; rechts: number; voor: number; na: number };
@@ -61,6 +62,8 @@ function Veld({
   waarde,
   eenheid,
   stap,
+  min = 0,
+  lees = leesGetal,
   uit,
   zet,
 }: {
@@ -68,6 +71,8 @@ function Veld({
   waarde: number | undefined;
   eenheid: string;
   stap: number;
+  min?: number;
+  lees?: (tekst: string) => number | null;
   uit: boolean;
   zet: (waarde: number) => void;
 }) {
@@ -80,8 +85,8 @@ function Veld({
   const afgehandeld = useRef(false);
   const getoond = bewerken ? tekst : waarde === undefined ? "" : `${getalTekst(waarde, 2)} ${eenheid}`;
   const bevestig = (invoer: string) => {
-    const n = leesGetal(invoer);
-    if (n !== null && n >= (eenheid === "pt" ? 0 : -20)) zet(n);
+    const n = lees(invoer);
+    if (n !== null && n >= min) zet(n);
   };
   return (
     <>
@@ -118,7 +123,7 @@ function Veld({
             e.currentTarget.blur();
           } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
             e.preventDefault();
-            const n = Math.max(eenheid === "pt" ? 0 : -20, rond((leesGetal(tekst) ?? waarde ?? 0) + (e.key === "ArrowUp" ? stap : -stap)));
+            const n = Math.max(min, rond((lees(tekst) ?? waarde ?? 0) + (e.key === "ArrowUp" ? stap : -stap)));
             const nieuw = getalTekst(n, 2);
             // Al toegepast: bij het verlaten niet nog eens.
             begin.current = nieuw;
@@ -137,12 +142,30 @@ export function AfstandGroep() {
   const opmaak = useTekstOpmaak();
   const w = useHuidigeAlinea();
   const uit = !opmaak.bewerkbaar;
+  // Inspringing in de maateenheid uit de instellingen; het document krijgt twips.
+  const e = useInstellingen().eenheid;
+  const inspringing = (label: string, cm: number | undefined, zet: (twips: number | null) => void) => (
+    <Veld
+      key={e}
+      label={label}
+      eenheid={e}
+      stap={lengteStap(0.25, e)}
+      min={cmNaarLengte(-20, e)}
+      lees={(tekst) => {
+        const n = leesLengte(tekst, e);
+        return n === null ? null : cmNaarLengte(n, e);
+      }}
+      waarde={cm === undefined ? undefined : cmNaarLengte(cm, e)}
+      uit={uit}
+      zet={(n) => zet(n ? cmNaarTwips(lengteNaarCm(n, e)) : null)}
+    />
+  );
   return (
     <>
       <Groep naam={t("paragraph.ribbon.indent")}>
         <div className="tekst-afstand">
-          <Veld label={t("paragraph.left")} eenheid="cm" stap={0.25} waarde={w?.links} uit={uit} zet={(n) => opmaak.alinea({ indentLeft: n ? cmNaarTwips(n) : null })} />
-          <Veld label={t("paragraph.right")} eenheid="cm" stap={0.25} waarde={w?.rechts} uit={uit} zet={(n) => opmaak.alinea({ indentRight: n ? cmNaarTwips(n) : null })} />
+          {inspringing(t("paragraph.left"), w?.links, (indentLeft) => opmaak.alinea({ indentLeft }))}
+          {inspringing(t("paragraph.right"), w?.rechts, (indentRight) => opmaak.alinea({ indentRight }))}
         </div>
       </Groep>
       <Groep naam={t("paragraph.spacing")}>

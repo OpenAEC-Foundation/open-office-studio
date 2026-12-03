@@ -68,6 +68,8 @@
     "selectData": "選取資料",
     "layout": "版面配置",
     "titleAndLegend": "標題與圖例",
+    "location": "位置",
+    "moveToOwnSheet": "移至獨立工作表",
     "delete": "刪除",
     "deleteChart": "刪除圖表",
     "withShortcut": "{{name}} · {{shortcut}}"
@@ -109,6 +111,13 @@
     "horizontalAxis": "水平軸",
     "verticalAxis": "垂直軸",
     "secondaryAxis": "副座標軸",
+    "axes": "座標軸",
+    "secondaryAxisSeries": "副座標軸上的數列",
+    "axisMin": "最小值",
+    "axisMax": "最大值",
+    "axisMajorUnit": "主要刻度間距",
+    "axisNumberFormat": "數字格式",
+    "axisAutomatic": "自動",
     "format": "格式",
     "legend": "圖例",
     "gridlines": "格線",
@@ -181,6 +190,7 @@
     "scatterNeedsNumbers": "散佈圖需要第一欄或第一列中的數字作為 X 值。",
     "titleTooLong": "標題最多可包含 {{max}} 個字元。",
     "invalidColor": "色彩「{{color}}」不是有效的色彩。",
+    "invalidAxis": "座標軸設定無效：最小值必須小於最大值，主要刻度間距必須大於零。",
     "noNumericColumn": "範圍中沒有任何欄包含數字，因此沒有可繪製的內容。請選擇至少包含一欄數字的範圍，或將「數列資料取自」設為列。",
     "noNumericRow": "範圍中沒有任何列包含數字，因此沒有可繪製的內容。請選擇至少包含一列數字的範圍，或將「數列資料取自」設為欄。",
     "chooseSeries": "請為圖表至少選擇一個數列。",
@@ -236,8 +246,12 @@
       "noShapeTree": "投影片沒有圖形樹狀結構。",
       "chartRemoved": "文件中已不存在該圖表。",
       "chartNotFound": "找不到圖表。",
+      "alreadyChartSheet": "此圖表已位於獨立工作表中。",
       "cannotRemove": "無法移除圖表物件。"
     }
+  },
+  "chartSheet": {
+    "noPreview": "此處無法顯示此圖表。"
   },
   "read": {
     "reasons": {

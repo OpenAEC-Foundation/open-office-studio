@@ -36,6 +36,15 @@ import {
   ontsleutel,
   versleutelingsMelding,
 } from "./versleuteling";
+import { herkenOdfVersleuteling, ontsleutelOdf } from "./odfVersleuteling";
+import {
+  WEIGER_BESTAND,
+  WEIGER_BLADEN,
+  beoordeelWerkmap,
+  inMb,
+  schatCellen,
+  werkbladBytes,
+} from "./werkmapgrootte";
 
 export interface Openhulp {
   /** Omzetting via de kantoorruntime (desktop); gooit een fout zonder runtime. */
@@ -55,6 +64,11 @@ export interface Openhulp {
   ) => Promise<CsvInstellingen | null>;
   /** Wachtwoordvenster; null = geannuleerd. `fout` na een onjuist wachtwoord. */
   vraagWachtwoord?: (naam: string, fout?: string) => Promise<string | null>;
+  /**
+   * Zeer grote werkmap: toch openen? `cellen` is 0 als het aantal onbekend
+   * is. Zonder deze vraag opent de route tot aan de bovengrens.
+   */
+  vraagGroot?: (naam: string, mb: number, cellen: number) => Promise<boolean>;
 }
 
 export interface Openresultaat {
@@ -122,9 +136,16 @@ async function bereidBestandOpenen(
     };
   }
   const versleuteling = herkenVersleuteling(bytes);
-  if (!versleuteling) return bereidOnversleuteld(naam, bytes, hulp, []);
-  if (versleuteling.soort !== "agile" && versleuteling.soort !== "standard")
+  // ODF-pakketten (odt, ods, odp) beschrijven hun versleuteling in het manifest.
+  const odf = versleuteling ? null : herkenOdfVersleuteling(bytes);
+  if (!versleuteling && !odf) return bereidOnversleuteld(naam, bytes, hulp, []);
+  if (
+    versleuteling &&
+    versleuteling.soort !== "agile" &&
+    versleuteling.soort !== "standard"
+  )
     throw new Error(versleutelingsMelding(versleuteling));
+  const schema = odf ? "odf" : (versleuteling!.soort as "agile" | "standard");
   if (!hulp.vraagWachtwoord)
     throw new Error(i18next.t("import:errors.encrypted"));
   let fout: string | undefined;
@@ -133,7 +154,9 @@ async function bereidBestandOpenen(
     const wachtwoord = await hulp.vraagWachtwoord(naam, fout);
     if (wachtwoord === null) return null;
     try {
-      ontsleuteld = await ontsleutel(versleuteling, wachtwoord);
+      ontsleuteld = odf
+        ? await ontsleutelOdf(odf, wachtwoord)
+        : await ontsleutel(versleuteling!, wachtwoord);
       break;
     } catch (e) {
       if (!(e instanceof VerkeerdWachtwoord)) throw e;
@@ -146,14 +169,16 @@ async function bereidBestandOpenen(
       info: true,
       gevolg: i18next.t("import:sources.decrypted", {
         method:
-          versleuteling.soort === "agile"
-            ? "ECMA-376 Agile"
-            : "ECMA-376 Standard",
+          schema === "odf"
+            ? "ODF AES"
+            : schema === "agile"
+              ? "ECMA-376 Agile"
+              : "ECMA-376 Standard",
       }),
     },
   ]);
   if (resultaat)
-    resultaat.bron = { ...resultaat.bron, versleuteling: versleuteling.soort };
+    resultaat.bron = { ...resultaat.bron, versleuteling: schema };
   return resultaat;
 }
 
@@ -168,6 +193,33 @@ async function bereidOnversleuteld(
   const ext = extensieVan(naam);
   const soort = bestandssoort(ext);
   if (!soort) throw new Error(i18next.t("import:errors.unsupportedFormat"));
+
+  // Zeer grote werkmappen: eerst vragen, boven de bovengrens niet openen.
+  if (soort === "xlsx") {
+    const { besluit, reden, cellen } = beoordeelWerkmap(
+      bytes.byteLength,
+      werkbladBytes(bytes),
+    );
+    const mb = inMb(bytes.byteLength);
+    if (besluit === "weiger")
+      throw new Error(
+        reden === "bladen"
+          ? i18next.t("import:largeWorkbook.tooLargeCells", {
+              cells: formatGetal(cellen),
+              max: formatGetal(schatCellen(WEIGER_BLADEN)),
+            })
+          : i18next.t("import:largeWorkbook.tooLarge", {
+              size: formatGetal(mb),
+              max: formatGetal(inMb(WEIGER_BESTAND)),
+            }),
+      );
+    if (
+      besluit === "vraag" &&
+      hulp.vraagGroot &&
+      !(await hulp.vraagGroot(naam, mb, cellen))
+    )
+      return null;
+  }
 
   if (ext === soort || (OOXML_SJABLONEN.has(ext) && ext !== "potx")) {
     const controle = controleerPakket(bytes, soort);

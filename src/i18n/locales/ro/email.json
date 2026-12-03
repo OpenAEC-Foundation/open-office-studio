@@ -1052,22 +1052,35 @@
     "duplicate": "Duplică",
     "undo": "Anulează",
     "invite": "Invită",
+    "inviteSubject": "Invitație: {{title}} — {{date}}",
     "inviteTitle": "Trimite evenimentul ca invitație (.ics) prin e-mail",
+    "print": "Tipărire",
+    "printTitle": "Tipărește vizualizarea afișată a calendarului",
     "import": {
       "action": "Importă",
       "title": "Importă un fișier .ics în calendar",
       "failed": "{{name}} nu a putut fi citit ca un calendar.",
-      "done": "Calendar actualizat: {{added}} noi, {{updated}} actualizate, {{removed}} eliminate, {{skipped}} omise."
+      "done": "Calendar actualizat: {{added}} noi, {{updated}} actualizate, {{removed}} eliminate, {{skipped}} omise.",
+      "previewText": "{{added}} noi, {{updated}} actualizate, {{removed}} eliminate."
     },
     "export": {
       "action": "Exportă",
       "title": "Salvează tot calendarul ca .ics",
       "empty": "Calendarul este gol; nu există nimic de exportat.",
-      "fileName": "calendar"
+      "fileName": "calendar",
+      "all": "Tot calendarul",
+      "selected": "Doar întâlnirea selectată",
+      "everything": "Toate calendarele",
+      "oneCalendar": "Doar acest calendar"
     },
     "sidePane": "Panou lateral",
     "calendars": "Calendare",
     "localCalendar": "Pe acest computer",
+    "timeZone": {
+      "label": "Fus orar",
+      "system": "Sistem ({{zone}})",
+      "hint": "Orele sunt afișate în {{system}}; exportul folosește {{zone}}."
+    },
     "weekNumber": "Săptămâna {{week}}",
     "empty": "Niciun eveniment în această perioadă. Faceți dublu clic sau trageți în grilă pentru a crea unul.",
     "allDay": "Toată ziua",
@@ -1080,10 +1093,34 @@
       "seriesText": "„{{title}}” este un eveniment recurent. Ce doriți să ștergeți?",
       "series": "Toată seria",
       "occurrence": "Doar această apariție",
-      "confirm": "Șterge"
+      "confirm": "Șterge",
+      "following": "Aceasta și următoarele"
     },
     "addToCalendar": "Adaugă în calendar",
     "addToCalendarTitle": "Adăugați această invitație în calendar",
+    "invitation": {
+      "accept": "Acceptă",
+      "decline": "Refuză",
+      "status": {
+        "ACCEPTED": "Acceptat",
+        "TENTATIVE": "Provizoriu",
+        "DECLINED": "Refuzat",
+        "NONE": "Încă fără răspuns"
+      },
+      "cancelText": "Participanții au fost invitați la această întâlnire. Vrei să le trimiți o anulare?",
+      "cancelSkip": "Nu trimite",
+      "cancelSend": "Trimite anularea",
+      "cancelSubject": "Anulat: {{title}}",
+      "updateText": "Ora sau locul acestei întâlniri s-a schimbat. Vrei să trimiți participanților o invitație actualizată?",
+      "updateSend": "Trimite actualizarea",
+      "updateSubject": "Actualizat: {{title}}",
+      "free": "Ești liber",
+      "conflicts": "Conflicte cu întâlniri din calendarul tău: {{count}}",
+      "notInvited": "Nu ești pe lista participanților",
+      "privateText": "Această întâlnire este privată. Vrei să incluzi descrierea și locul în invitație?",
+      "privateInclude": "Include",
+      "privateOmit": "Omite"
+    },
     "dialog": {
       "newTitle": "Eveniment nou",
       "editTitle": "Eveniment",
@@ -1099,7 +1136,33 @@
       "timeZone": "Orele au fost convertite din fusul orar {{zone}}.",
       "attendees": "Participanți (adrese de e-mail)",
       "organizer": "Organizator: {{email}}",
-      "description": "Descriere"
+      "description": "Descriere",
+      "private": "Privat",
+      "showAs": "Afișează ca",
+      "color": "Culoare",
+      "colors": {
+        "none": "Niciuna",
+        "red": "Roșu",
+        "orange": "Portocaliu",
+        "yellow": "Galben",
+        "green": "Verde",
+        "teal": "Turcoaz",
+        "blue": "Albastru",
+        "purple": "Violet",
+        "gray": "Gri"
+      },
+      "busy": "Ocupat",
+      "free": "Liber",
+      "reminder": "Memento",
+      "reminderNone": "Niciunul",
+      "reminderAtStart": "La început",
+      "reminderMinutes": "cu {{n}} min înainte",
+      "reminderHours": "cu {{n}} h înainte",
+      "reminderDay": "cu 1 zi înainte",
+      "scopeFollowing": "Aceasta și următoarele",
+      "tentative": "Provizoriu",
+      "away": "Absent",
+      "saveAndInvite": "Salvează și invită"
     },
     "repeat": {
       "label": "Repetare",
@@ -1115,6 +1178,18 @@
       "until": "Repetă până la",
       "untilHint": "Lăsați gol pentru nicio dată de sfârșit",
       "fromFile": "Această serie urmează o regulă din fișier. Calendarul afișează doar prima apariție și rescrie regula nemodificată.",
+      "fromFileCalculated": "Această serie urmează o regulă din fișier. Calendarul afișează toate aparițiile, dar regula nu poate fi modificată aici.",
+      "every": "La fiecare",
+      "units": {
+        "dag": "zile",
+        "week": "săptămâni",
+        "maand": "luni",
+        "jaar": "ani"
+      },
+      "onDays": "În zilele",
+      "monthDay": "Ziua din lună",
+      "onDate": "Ziua {{date}}",
+      "count": "Număr de repetări",
       "nth": {
         "1": "prima",
         "2": "a doua",
@@ -1123,6 +1198,95 @@
         "5": "a cincea",
         "last": "ultima"
       }
+    },
+    "meeting": {
+      "add": "Adaugă videoconferință",
+      "server": "Server",
+      "room": "Numele camerei",
+      "insert": "Adaugă linkul",
+      "join": "Participă",
+      "joinVia": "Participă prin {{service}}",
+      "none": "Această întâlnire nu are link",
+      "invalid": "Introduceți un server https valid și un nume de cameră."
+    },
+    "reminderDue": "Memento: {{title}} la {{time}}",
+    "calendar": {
+      "field": "Calendar",
+      "new": "Calendar nou",
+      "edit": "Editează calendarul",
+      "name": "Nume",
+      "deleteTitle": "Șterge calendarul",
+      "deleteText": "Ștergeți calendarul „{{name}}”? Evenimentele sale ({{n}}) se mută în „{{target}}”.",
+      "importInto": "Importă în",
+      "noneShown": "Nu este afișat niciun calendar. Bifați unul în panoul lateral.",
+      "kindLocal": "Locale",
+      "kindSubscriptions": "Abonamente",
+      "kindServer": "Server",
+      "showAll": "Afișează tot",
+      "hideAll": "Ascunde tot",
+      "legend": "Calendare afișate"
+    },
+    "subscription": {
+      "action": "Abonare…",
+      "title": "Abonare la un calendar",
+      "address": "Adresă",
+      "addressHint": "O adresă https:// sau webcal:// a unui calendar public. Adresele http simple și cele cu date de autentificare sunt refuzate.",
+      "invalidAddress": "Introduceți o adresă https:// sau webcal:// fără date de autentificare.",
+      "confirm": "Abonare",
+      "refresh": "Reîmprospătare",
+      "unsubscribe": "Dezabonare",
+      "unsubscribeText": "Vă dezabonați de la „{{name}}”? Programările stocate sunt eliminate de pe acest dispozitiv.",
+      "readOnly": "Doar citire",
+      "refreshed": "Reîmprospătat: {{time}}",
+      "notYet": "Încă nepreluat",
+      "errorNetwork": "Calendarul nu a putut fi preluat. Nu există conexiune sau serverul nu permite solicitări din această aplicație (cross-origin).",
+      "errorStatus": "Serverul a răspuns cu HTTP {{status}}.",
+      "errorContent": "Această adresă nu returnează date de calendar.",
+      "test": "Testează",
+      "testResult": "Elemente găsite: {{count}}",
+      "interval": "Interval de reîmprospătare",
+      "intervals": {
+        "m15": "La fiecare 15 minute",
+        "m30": "La fiecare 30 de minute",
+        "h1": "La fiecare oră",
+        "h6": "La fiecare 6 ore",
+        "d1": "Zilnic"
+      },
+      "auth": "Autentificare",
+      "authNone": "Niciuna – calendar public",
+      "authBasic": "Nume de utilizator și parolă"
+    },
+    "caldav": {
+      "action": "Conectează un calendar CalDAV…",
+      "title": "Conectează un calendar CalDAV",
+      "server": "Adresa serverului",
+      "user": "Nume de utilizator",
+      "password": "Parolă",
+      "passwordHint": "Parola este păstrată în portcheiul sistemului de operare și nicăieri altundeva.",
+      "find": "Caută calendare",
+      "choose": "Ce calendare vrei să afișezi?",
+      "connect": "Conectează",
+      "none": "Nu s-au găsit calendare la această adresă.",
+      "invalidAddress": "Introdu o adresă https://, un nume de utilizator și o parolă.",
+      "errorAuth": "Autentificarea a fost refuzată. Verifică numele de utilizator și parola.",
+      "errorNetwork": "Serverul nu este accesibil sau redirecționează către altă adresă.",
+      "errorKeychain": "Portcheiul sistemului de operare nu este disponibil; parola nu poate fi păstrată în siguranță.",
+      "conflict": "„{{title}}” a fost modificat pe server de altcineva. A fost restabilită versiunea de pe server; modificarea ta nu a fost salvată.",
+      "writeFailed": "„{{title}}” nu a putut fi scris pe server: {{detail}}",
+      "removeText": "Nu mai afișezi „{{name}}”? Programările rămân pe server."
+    },
+    "task": {
+      "new": "Sarcină nouă",
+      "edit": "Sarcină",
+      "list": "Sarcini",
+      "due": "Termen",
+      "done": "Finalizată",
+      "none": "Nicio sarcină deschisă"
+    },
+    "sidePaneWidth": "Lățimea panoului lateral",
+    "search": {
+      "label": "Caută programări",
+      "none": "Nu s-au găsit programări"
     }
   }
 }

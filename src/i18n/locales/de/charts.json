@@ -68,6 +68,8 @@
     "selectData": "Daten auswählen",
     "layout": "Layout",
     "titleAndLegend": "Titel und Legende",
+    "location": "Position",
+    "moveToOwnSheet": "Auf eigenes Blatt verschieben",
     "delete": "Löschen",
     "deleteChart": "Diagramm löschen",
     "withShortcut": "{{name}} · {{shortcut}}"
@@ -109,6 +111,13 @@
     "horizontalAxis": "Horizontale Achse",
     "verticalAxis": "Vertikale Achse",
     "secondaryAxis": "Sekundärachse",
+    "axes": "Achsen",
+    "secondaryAxisSeries": "Reihen auf der Sekundärachse",
+    "axisMin": "Minimum",
+    "axisMax": "Maximum",
+    "axisMajorUnit": "Hauptintervall",
+    "axisNumberFormat": "Zahlenformat",
+    "axisAutomatic": "Automatisch",
     "format": "Format",
     "legend": "Legende",
     "gridlines": "Gitternetzlinien",
@@ -183,6 +192,7 @@
     "scatterNeedsNumbers": "Ein Punktdiagramm benötigt Zahlen als X-Werte in der ersten Spalte oder Zeile.",
     "titleTooLong": "Titel dürfen höchstens {{max}} Zeichen lang sein.",
     "invalidColor": "Farbe ‘{{color}}’ ist keine gültige Farbe.",
+    "invalidAxis": "Die Achseneinstellungen sind ungültig: Das Minimum muss kleiner als das Maximum und das Hauptintervall größer als null sein.",
     "noNumericColumn": "Keine der Spalten im Bereich enthält Zahlen, daher gibt es nichts darzustellen. Wählen Sie einen Bereich mit mindestens einer Spalte mit Zahlen, oder stellen Sie ‘Reihen in’ auf Zeilen.",
     "noNumericRow": "Keine der Zeilen im Bereich enthält Zahlen, daher gibt es nichts darzustellen. Wählen Sie einen Bereich mit mindestens einer Zeile mit Zahlen, oder stellen Sie ‘Reihen in’ auf Spalten.",
     "chooseSeries": "Wählen Sie mindestens eine Reihe für das Diagramm.",
@@ -238,8 +248,12 @@
       "noShapeTree": "Die Folie hat keinen Formenbaum.",
       "chartRemoved": "Das Diagramm existiert nicht mehr im Dokument.",
       "chartNotFound": "Das Diagramm wurde nicht gefunden.",
+      "alreadyChartSheet": "Dieses Diagramm befindet sich bereits auf einem eigenen Blatt.",
       "cannotRemove": "Das Diagrammobjekt kann nicht entfernt werden."
     }
+  },
+  "chartSheet": {
+    "noPreview": "Dieses Diagramm kann hier nicht angezeigt werden."
   },
   "read": {
     "reasons": {

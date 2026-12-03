@@ -91,6 +91,10 @@
       "buildFailed": "The working copy could not be built: {{error}} You are now viewing the database read-only.",
       "createFailed": "The database could not be created: {{error}}",
       "exportFailed": "Export failed: {{error}}",
+      "importFailed": "Importul a eșuat: {{error}}",
+      "csvEmpty": "Fișierul CSV nu conține date.",
+      "linkFailed": "Citirea fișierului legat a eșuat: {{error}}",
+      "linkEmpty": "Fișierul nu conține date.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -124,7 +128,11 @@
       "moduleSaved": "Module ‘{{name}}’ saved in the working copy.",
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
-      "tableCreated": "Table ‘{{name}}’ created."
+      "tableCreated": "Table ‘{{name}}’ created.",
+      "csvImported": "‘{{file}}’ importat ca tabelul ‘{{name}}’: rânduri: {{rows}}, câmpuri: {{fields}}.",
+      "linked": "‘{{file}}’ legat ca tabelul ‘{{name}}’: rânduri: {{rows}}.",
+      "linkRefreshed": "‘{{name}}’ reîmprospătat din ‘{{file}}’: rânduri: {{rows}}.",
+      "unlinked": "‘{{name}}’ este acum un tabel propriu; legătura cu ‘{{file}}’ a fost eliminată."
     },
     "exportKind": {
       "export": "Export",
@@ -162,6 +170,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "Fișiere legate",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -201,9 +210,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "Fișier legat · doar citire · {{file}}",
+      "unlink": "Eliminați legătura",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "Legați ‘{{file}}’",
+      "name": "Numele tabelului",
+      "sheet": "Foaie",
+      "delimiter": "Delimitator",
+      "delimiterAuto": "Automat",
+      "delimiterTab": "Tabulator",
+      "header": "Primul rând conține numele câmpurilor",
+      "nameTaken": "Acest nume este deja utilizat sau conține un caracter nepermis ([ ] ` \")."
     },
     "newTable": "New table",
     "query": {
@@ -241,6 +262,7 @@
       "noUploads": "No uploads · VBA only on request"
     },
     "fileInput": "Choose a database or working copy",
+    "csvInput": "Alegeți un fișier CSV",
     "closeMessage": "Close message",
     "less": "Less",
     "more": "More",
@@ -306,6 +328,12 @@
     "export": "Export",
     "csv": "CSV",
     "csvTitle": "Current table or query result as CSV",
+    "import": "Import",
+    "importCsvTitle": "Importați un fișier CSV ca tabel nou",
+    "link": "Legare",
+    "linkFile": "Fișier",
+    "linkFileTitle": "Legați un fișier CSV sau o foaie de calcul…",
+    "refreshLinksTitle": "Citiți din nou toate fișierele legate",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",
@@ -665,6 +693,17 @@
       "chooseTables": "Choose both tables.",
       "chooseFields": "Choose a field on both sides.",
       "selfReference": "A field cannot refer to itself."
+    },
+    "diagram": {
+      "view": "Vizualizare",
+      "list": "Listă",
+      "diagram": "Diagramă",
+      "label": "Diagrama relațiilor",
+      "zoomIn": "Mărire",
+      "zoomOut": "Micșorare",
+      "fit": "Încadrare",
+      "export": "Exportă ca imagine",
+      "hint": "Trageți un tabel pentru a-l muta și trageți fundalul pentru a deplasa vizualizarea. Folosiți Ctrl și rotița mouse-ului pentru zoom."
     }
   },
   "tableView": {
@@ -682,6 +721,10 @@
     "searchPlaceholder": "Search text fields…",
     "addRow": "Add row",
     "refresh": "Refresh",
+    "undo": "Anulare",
+    "redo": "Refacere",
+    "undoFailed": "Anularea a eșuat: {{error}}",
+    "redoFailed": "Refacerea a eșuat: {{error}}",
     "newRow": "New row",
     "automatic": "(automatic)",
     "datePlaceholder": "dd-mm-yyyy",
@@ -717,7 +760,9 @@
       "deleted": "Field ‘{{field}}’ deleted",
       "added": "Field ‘{{field}}’ added",
       "keySet": "Primary key set to ({{fields}})",
-      "keyRemoved": "Primary key removed"
+      "keyRemoved": "Primary key removed",
+      "indexSet": "Index pe ‘{{field}}’ stabilit",
+      "indexRemoved": "Index pe ‘{{field}}’ eliminat"
     },
     "changeType": {
       "title": "Change data type",
@@ -747,6 +792,7 @@
       "length": "Length of {{field}}",
       "required": "{{field}} is required",
       "default": "Default value of {{field}}",
+      "index": "Indexarea câmpului {{field}}",
       "apply": "Apply change to {{field}}",
       "revert": "Revert change to {{field}}",
       "delete": "Delete {{field}}",
@@ -764,7 +810,13 @@
       "length": "Length",
       "required": "Required",
       "default": "Default Value",
+      "index": "Indexat",
       "actions": "Actions"
+    },
+    "indexed": {
+      "none": "Nu",
+      "duplicates": "Da (cu dubluri)",
+      "unique": "Da (unic)"
     },
     "originAccess": "Taken from the Access original",
     "originWorkingCopy": "Created in the working copy",
@@ -805,6 +857,10 @@
       "controlMethodUnsupported": "Method ‘{{method}}’ of control ‘{{control}}’ is not supported (yet)."
     },
     "loadFailed": "The form could not load its data: {{error}}",
+    "listLoadFailed": "Opțiunile pentru {{field}} nu au putut fi încărcate: {{error}}",
+    "subformSaveFirst": "Salvați mai întâi această înregistrare; apoi puteți adăuga aici rânduri asociate.",
+    "subformCell": "{{field}}, rândul {{row}}",
+    "subformDeleteRow": "Șterge rândul {{row}}",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -832,7 +888,9 @@
       "invalidControlName": "‘{{name}}’ is not a valid control name (no ! . [ or ]).",
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
-      "empty": "Choose at least one field or button."
+      "empty": "Choose at least one field or button.",
+      "listIncomplete": "Lista verticală pentru {{field}} este incompletă: introduceți opțiuni sau alegeți un tabel și un câmp de valoare.",
+      "subformIncomplete": "Subformularul ‘{{name}}’ este incomplet: alegeți un tabel, câmpurile de legătură și cel puțin un câmp de afișat."
     }
   },
   "formDesigner": {
@@ -868,7 +926,27 @@
     "buttonHint": "When clicked, a button runs the VBA procedure {{button}}_Click from the form module.",
     "saveForm": "Save form",
     "saveAndOpen": "Save and open",
-    "buttonNamePlaceholder": "[ButtonName]"
+    "buttonNamePlaceholder": "[ButtonName]",
+    "control": "Control",
+    "controlOf": "Control pentru {{field}}",
+    "controlTextBox": "Casetă text",
+    "controlListFixed": "Listă verticală (listă fixă)",
+    "controlListTable": "Listă verticală (din tabel)",
+    "listOptions": "Opțiuni pentru {{field}}, câte una pe linie",
+    "listTable": "Tabelul cu opțiunile pentru {{field}}",
+    "listValueField": "Câmp de valoare pentru {{field}}",
+    "listDisplayField": "Câmp afișat pentru {{field}}",
+    "chooseTable": "Alegeți un tabel…",
+    "chooseValueField": "Câmp de valoare…",
+    "chooseDisplayField": "Câmp afișat…",
+    "subforms": "Subformulare",
+    "addSubform": "Adaugă subformular",
+    "subformTable": "Tabelul subformularului {{number}}",
+    "subformLabel": "Eticheta subformularului {{number}}",
+    "deleteSubform": "Șterge subformularul {{number}}",
+    "subformChildField": "Câmp de legătură în tabelul subformularului {{number}}",
+    "subformParentField": "Câmpul de legătură al formularului pentru subformularul {{number}}",
+    "subformFields": "Câmpuri afișate în subformularul {{number}}"
   },
   "report": {
     "nameRequired": "Give the report a name.",

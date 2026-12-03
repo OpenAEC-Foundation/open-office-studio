@@ -4,10 +4,86 @@
  * crash). Een externe bron (CalDAV, JMAP, iCal-abonnement) kan later naast deze
  * lokale agenda komen via dezelfde vorm.
  */
+import type { IcsAntwoord } from "./ics";
 import type { Afspraak } from "./model";
 
 const SLEUTEL = "openaec-agenda-lokaal";
 const WEERGAVE = "openaec-agenda-weergave";
+const KALENDERS = "openaec-agenda-kalenders";
+
+/** Een lokale agenda in het zijpaneel (#99): naam, kleur en of ze getoond wordt. */
+export interface Kalender {
+  id: string;
+  /** Leeg = de standaardnaam in de taal van de gebruiker. */
+  naam: string;
+  /** CSS-kleurnaam; ontbreekt bij de standaardkleur. */
+  kleur?: string;
+  verborgen?: boolean;
+  /** Een agenda op een CalDAV-server (#103): het account en het adres van de verzameling. */
+  caldav?: { account: string; href: string };
+}
+
+/** De agenda's, altijd minstens één; afspraken zonder (bekende) agenda horen bij de eerste. */
+export function leesKalenders(): Kalender[] {
+  let uit: Kalender[] = [];
+  try {
+    const waarde = JSON.parse(localStorage.getItem(KALENDERS) ?? "[]");
+    if (Array.isArray(waarde))
+      uit = waarde
+        .filter((k) => !!k && typeof k.id === "string" && k.id)
+        .map((k) => ({
+          id: k.id,
+          naam: typeof k.naam === "string" ? k.naam : "",
+          // Alleen een kleurnaam; iets anders komt niet in een stijlregel terecht.
+          ...(typeof k.kleur === "string" && /^[a-z]+$/.test(k.kleur) ? { kleur: k.kleur } : {}),
+          ...(k.verborgen === true ? { verborgen: true } : {}),
+          ...(typeof k.caldav?.account === "string" && typeof k.caldav?.href === "string" && /^https:\/\//.test(k.caldav.href) ? { caldav: { account: k.caldav.account, href: k.caldav.href } } : {}),
+        }));
+  } catch {
+    // Onleesbaar: verder met de standaardagenda.
+  }
+  return uit.length ? uit : [{ id: "lokaal", naam: "" }];
+}
+
+export function bewaarKalenders(kalenders: Kalender[]): boolean {
+  try {
+    localStorage.setItem(KALENDERS, JSON.stringify(kalenders));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** De agenda van een afspraak; een onbekende of ontbrekende verwijzing valt op de eerste. */
+export function kalenderVan(afspraak: Pick<Afspraak, "kalender">, kalenders: Kalender[]): Kalender {
+  return kalenders.find((k) => k.id === afspraak.kalender) ?? kalenders[0];
+}
+
+/** De afspraken van de agenda's die aangevinkt zijn. */
+export function zichtbareAfspraken(afspraken: Afspraak[], kalenders: Kalender[]): Afspraak[] {
+  return kalenders.some((k) => k.verborgen) ? afspraken.filter((a) => !kalenderVan(a, kalenders).verborgen) : afspraken;
+}
+
+/**
+ * Haalt een agenda weg; haar afspraken verhuizen naar de eerste die overblijft.
+ * De laatste agenda blijft staan: dan komt alles ongewijzigd terug.
+ */
+export function zonderKalender(afspraken: Afspraak[], kalenders: Kalender[], id: string): { afspraken: Afspraak[]; kalenders: Kalender[]; verhuisd: number } {
+  const over = kalenders.filter((k) => k.id !== id);
+  if (!over.length || over.length === kalenders.length) return { afspraken, kalenders, verhuisd: 0 };
+  const vanDeze = (a: Afspraak) => kalenderVan(a, kalenders).id === id;
+  const verhuisd = afspraken.filter(vanDeze).length;
+  return { afspraken: verhuisd ? afspraken.map((a) => (vanDeze(a) ? { ...a, kalender: over[0].id } : a)) : afspraken, kalenders: over, verhuisd };
+}
+
+/** Zet geïmporteerde afspraken in een agenda; wat al in de lijst staat, blijft in zijn eigen agenda. */
+export function inKalender(huidig: Afspraak[], erbij: Afspraak[], id: string): Afspraak[] {
+  return erbij.map((a) => {
+    const bestaand = huidig.find((b) => b.id === a.id);
+    const kalender = bestaand ? bestaand.kalender : id;
+    return kalender ? { ...a, kalender } : a;
+  });
+}
 
 export function leesAfspraken(): Afspraak[] {
   try {
@@ -38,9 +114,10 @@ export interface Samenvoeging {
 
 /**
  * Voegt geïmporteerde afspraken samen op UID: een bekende UID wordt bijgewerkt
- * (een nieuwere uitnodiging vervangt de oude), afgezegde UID's verdwijnen.
+ * (een nieuwere uitnodiging vervangt de oude), afgezegde UID's verdwijnen. Een
+ * antwoord van een deelnemer zet alleen diens status op de afspraak met die UID.
  */
-export function voegSamen(huidig: Afspraak[], erbij: Afspraak[], afgezegd: string[] = []): Samenvoeging {
+export function voegSamen(huidig: Afspraak[], erbij: Afspraak[], afgezegd: string[] = [], antwoorden: IcsAntwoord[] = []): Samenvoeging {
   const uit: Samenvoeging = { lijst: [...huidig], nieuw: 0, bijgewerkt: 0, ongewijzigd: 0, verwijderd: 0 };
   for (const a of erbij) {
     const i = uit.lijst.findIndex((b) => b.id === a.id);
@@ -54,6 +131,13 @@ export function voegSamen(huidig: Afspraak[], erbij: Afspraak[], afgezegd: strin
       uit.bijgewerkt++;
     }
   }
+  for (const w of antwoorden) {
+    const i = uit.lijst.findIndex((b) => b.id.split("#")[0] === w.uid);
+    const sleutel = w.adres.toLowerCase();
+    if (i < 0 || uit.lijst[i].deelnemerstatus?.[sleutel] === w.status) continue;
+    uit.lijst[i] = { ...uit.lijst[i], deelnemerstatus: { ...uit.lijst[i].deelnemerstatus, [sleutel]: w.status } };
+    uit.bijgewerkt++;
+  }
   if (afgezegd.length) {
     const weg = new Set(afgezegd);
     const voor = uit.lijst.length;
@@ -63,18 +147,58 @@ export function voegSamen(huidig: Afspraak[], erbij: Afspraak[], afgezegd: strin
   return uit;
 }
 
+export interface Importvoorbeeld extends Samenvoeging {
+  /** De eerste titels van nieuwe en bijgewerkte afspraken. */
+  titels: string[];
+  /** Hoeveel nieuwe en bijgewerkte afspraken niet bij de titels staan. */
+  meer: number;
+}
+
+/** Wat een import zou doen (#100): de samenvoeging van alle bestanden, nog zonder iets te bewaren. */
+export function importVoorbeeld(huidig: Afspraak[], bestanden: { afspraken: Afspraak[]; afgezegd?: string[]; antwoorden?: IcsAntwoord[] }[], aantalTitels = 5): Importvoorbeeld {
+  const uit: Samenvoeging = { lijst: huidig, nieuw: 0, bijgewerkt: 0, ongewijzigd: 0, verwijderd: 0 };
+  for (const b of bestanden) {
+    const s = voegSamen(uit.lijst, b.afspraken, b.afgezegd, b.antwoorden);
+    uit.lijst = s.lijst;
+    uit.nieuw += s.nieuw;
+    uit.bijgewerkt += s.bijgewerkt;
+    uit.ongewijzigd += s.ongewijzigd;
+    uit.verwijderd += s.verwijderd;
+  }
+  // Nieuw of bijgewerkt: wat in de uitkomst staat en niet al in de agenda stond.
+  const anders = uit.lijst.filter((a) => !huidig.includes(a));
+  return { ...uit, titels: anders.slice(0, aantalTitels).map((a) => a.titel), meer: Math.max(0, anders.length - aantalTitels) };
+}
+
 export type Agendaweergave = "dag" | "werkweek" | "week" | "maand";
 
 export interface AgendaStand {
   weergave: Agendaweergave;
   datum: string;
+  /** Standaardtijdzone van de agenda (IANA); ontbreekt als de systeemzone geldt (#101). */
+  zone?: string;
+  /** Breedte van het zijpaneel in beeldpunten; ontbreekt bij de standaardbreedte (#99). */
+  zijbreedte?: number;
+}
+
+export const ZIJBREEDTE = 236;
+
+/** Het zijpaneel blijft bruikbaar smal en laat het raster ruimte. */
+export function begrensZijbreedte(breedte: number): number {
+  return Math.round(Math.min(480, Math.max(180, breedte)));
 }
 
 /** Laatste weergave en datum (#95: onthouden). */
 export function leesStand(): AgendaStand | null {
   try {
     const v = JSON.parse(localStorage.getItem(WEERGAVE) ?? "null");
-    return v && typeof v.datum === "string" && ["dag", "werkweek", "week", "maand"].includes(v.weergave) ? v : null;
+    if (!v || typeof v.datum !== "string" || !["dag", "werkweek", "week", "maand"].includes(v.weergave)) return null;
+    return {
+      weergave: v.weergave,
+      datum: v.datum,
+      ...(typeof v.zone === "string" && v.zone ? { zone: v.zone } : {}),
+      ...(typeof v.zijbreedte === "number" && Number.isFinite(v.zijbreedte) ? { zijbreedte: begrensZijbreedte(v.zijbreedte) } : {}),
+    };
   } catch {
     return null;
   }

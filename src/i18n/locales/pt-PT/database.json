@@ -91,6 +91,10 @@
       "buildFailed": "The working copy could not be built: {{error}} You are now viewing the database read-only.",
       "createFailed": "The database could not be created: {{error}}",
       "exportFailed": "Export failed: {{error}}",
+      "importFailed": "Falha ao importar: {{error}}",
+      "csvEmpty": "O ficheiro CSV não contém dados.",
+      "linkFailed": "Falha ao ler o ficheiro ligado: {{error}}",
+      "linkEmpty": "O ficheiro não contém dados.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -124,7 +128,11 @@
       "moduleSaved": "Module ‘{{name}}’ saved in the working copy.",
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
-      "tableCreated": "Table ‘{{name}}’ created."
+      "tableCreated": "Table ‘{{name}}’ created.",
+      "csvImported": "‘{{file}}’ importado como tabela ‘{{name}}’: {{rows}} linhas, {{fields}} campos.",
+      "linked": "‘{{file}}’ ligado como tabela ‘{{name}}’: {{rows}} linhas.",
+      "linkRefreshed": "‘{{name}}’ atualizada a partir de ‘{{file}}’: {{rows}} linhas.",
+      "unlinked": "‘{{name}}’ é agora uma tabela própria; a ligação a ‘{{file}}’ foi removida."
     },
     "exportKind": {
       "export": "Export",
@@ -162,6 +170,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "Ficheiros ligados",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -201,9 +210,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "Ficheiro ligado · só de leitura · {{file}}",
+      "unlink": "Desligar",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "Ligar ‘{{file}}’",
+      "name": "Nome da tabela",
+      "sheet": "Folha",
+      "delimiter": "Delimitador",
+      "delimiterAuto": "Automático",
+      "delimiterTab": "Tabulação",
+      "header": "A primeira linha contém os nomes dos campos",
+      "nameTaken": "Este nome já está a ser utilizado ou contém um carácter não permitido ([ ] ` \")."
     },
     "newTable": "New table",
     "query": {
@@ -241,6 +262,7 @@
       "noUploads": "No uploads · VBA only on request"
     },
     "fileInput": "Choose a database or working copy",
+    "csvInput": "Escolher um ficheiro CSV",
     "closeMessage": "Close message",
     "less": "Less",
     "more": "More",
@@ -306,6 +328,12 @@
     "export": "Export",
     "csv": "CSV",
     "csvTitle": "Current table or query result as CSV",
+    "import": "Importar",
+    "importCsvTitle": "Importar um ficheiro CSV como nova tabela",
+    "link": "Ligar",
+    "linkFile": "Ficheiro",
+    "linkFileTitle": "Ligar ficheiro CSV ou folha de cálculo…",
+    "refreshLinksTitle": "Ler novamente todos os ficheiros ligados",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",
@@ -665,6 +693,17 @@
       "chooseTables": "Choose both tables.",
       "chooseFields": "Choose a field on both sides.",
       "selfReference": "A field cannot refer to itself."
+    },
+    "diagram": {
+      "view": "Vista",
+      "list": "Lista",
+      "diagram": "Diagrama",
+      "label": "Diagrama de relações",
+      "zoomIn": "Ampliar",
+      "zoomOut": "Reduzir",
+      "fit": "Ajustar",
+      "export": "Exportar como imagem",
+      "hint": "Arraste uma tabela para a mover e arraste o fundo para deslocar a vista. Utilize Ctrl e a roda do rato para ampliar ou reduzir."
     }
   },
   "tableView": {
@@ -682,6 +721,10 @@
     "searchPlaceholder": "Search text fields…",
     "addRow": "Add row",
     "refresh": "Refresh",
+    "undo": "Anular",
+    "redo": "Refazer",
+    "undoFailed": "Falha ao anular: {{error}}",
+    "redoFailed": "Falha ao refazer: {{error}}",
     "newRow": "New row",
     "automatic": "(automatic)",
     "datePlaceholder": "dd-mm-yyyy",
@@ -717,7 +760,9 @@
       "deleted": "Field ‘{{field}}’ deleted",
       "added": "Field ‘{{field}}’ added",
       "keySet": "Primary key set to ({{fields}})",
-      "keyRemoved": "Primary key removed"
+      "keyRemoved": "Primary key removed",
+      "indexSet": "Índice em ‘{{field}}’ definido",
+      "indexRemoved": "Índice em ‘{{field}}’ removido"
     },
     "changeType": {
       "title": "Change data type",
@@ -747,6 +792,7 @@
       "length": "Length of {{field}}",
       "required": "{{field}} is required",
       "default": "Default value of {{field}}",
+      "index": "Indexação de {{field}}",
       "apply": "Apply change to {{field}}",
       "revert": "Revert change to {{field}}",
       "delete": "Delete {{field}}",
@@ -764,7 +810,13 @@
       "length": "Length",
       "required": "Required",
       "default": "Default Value",
+      "index": "Indexado",
       "actions": "Actions"
+    },
+    "indexed": {
+      "none": "Não",
+      "duplicates": "Sim (duplicados permitidos)",
+      "unique": "Sim (único)"
     },
     "originAccess": "Taken from the Access original",
     "originWorkingCopy": "Created in the working copy",
@@ -805,6 +857,10 @@
       "controlMethodUnsupported": "Method ‘{{method}}’ of control ‘{{control}}’ is not supported (yet)."
     },
     "loadFailed": "The form could not load its data: {{error}}",
+    "listLoadFailed": "Não foi possível carregar as opções para {{field}}: {{error}}",
+    "subformSaveFirst": "Guarde primeiro este registo; depois poderá adicionar aqui linhas relacionadas.",
+    "subformCell": "{{field}}, linha {{row}}",
+    "subformDeleteRow": "Eliminar a linha {{row}}",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -832,7 +888,9 @@
       "invalidControlName": "‘{{name}}’ is not a valid control name (no ! . [ or ]).",
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
-      "empty": "Choose at least one field or button."
+      "empty": "Choose at least one field or button.",
+      "listIncomplete": "A lista pendente para {{field}} está incompleta: introduza opções ou escolha uma tabela e um campo de valor.",
+      "subformIncomplete": "O subformulário ‘{{name}}’ está incompleto: escolha uma tabela, os campos de ligação e pelo menos um campo a apresentar."
     }
   },
   "formDesigner": {
@@ -868,7 +926,27 @@
     "buttonHint": "When clicked, a button runs the VBA procedure {{button}}_Click from the form module.",
     "saveForm": "Save form",
     "saveAndOpen": "Save and open",
-    "buttonNamePlaceholder": "[ButtonName]"
+    "buttonNamePlaceholder": "[ButtonName]",
+    "control": "Controlo",
+    "controlOf": "Controlo para {{field}}",
+    "controlTextBox": "Caixa de texto",
+    "controlListFixed": "Lista pendente (lista fixa)",
+    "controlListTable": "Lista pendente (de uma tabela)",
+    "listOptions": "Opções para {{field}}, uma por linha",
+    "listTable": "Tabela com as opções para {{field}}",
+    "listValueField": "Campo de valor para {{field}}",
+    "listDisplayField": "Campo de apresentação para {{field}}",
+    "chooseTable": "Escolha uma tabela…",
+    "chooseValueField": "Campo de valor…",
+    "chooseDisplayField": "Campo de apresentação…",
+    "subforms": "Subformulários",
+    "addSubform": "Adicionar subformulário",
+    "subformTable": "Tabela do subformulário {{number}}",
+    "subformLabel": "Etiqueta do subformulário {{number}}",
+    "deleteSubform": "Eliminar o subformulário {{number}}",
+    "subformChildField": "Campo de ligação na tabela do subformulário {{number}}",
+    "subformParentField": "Campo de ligação do formulário para o subformulário {{number}}",
+    "subformFields": "Campos apresentados no subformulário {{number}}"
   },
   "report": {
     "nameRequired": "Give the report a name.",

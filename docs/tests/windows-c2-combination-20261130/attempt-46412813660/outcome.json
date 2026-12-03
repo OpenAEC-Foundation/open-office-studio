@@ -1,0 +1,650 @@
+{
+  "status": "FAIL_FIVE_KEY_UNDO_GROUPING_ORACLE_NOT_PREQUALIFIED",
+  "run": 46412813660,
+  "job": 141827796987,
+  "attempt": 1,
+  "executedCommit": "700ed554ad37d568963b2785eaeacc1a3980f4e1",
+  "reviewedFreeze": "c69fdfed10edb479fc661bf638cb2d9dcfc3d154",
+  "candidate": "fe4796f778524115e3769fcb88059b0588684d52",
+  "tree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+  "version": "2026.48.2",
+  "originalRunRemainsFAIL": true,
+  "artifact": {
+    "id": 15375462585,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM3NTQ2MjU4NQ==",
+    "name": "windows-c2-combination-700ed554ad37d568963b2785eaeacc1a3980f4e1",
+    "size_in_bytes": 626811,
+    "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15375462585",
+    "archive_download_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15375462585/zip",
+    "expired": false,
+    "digest": "sha256:7b445a3ae6214860a795379195c2bef0d2ad0fc20748217c85d267b24c4213eb",
+    "created_at": "2026-11-30T11:53:10Z",
+    "updated_at": "2026-11-30T11:53:10Z",
+    "expires_at": "2027-02-28T11:49:24Z",
+    "workflow_run": {
+      "id": 46412813660,
+      "repository_id": 1427673882,
+      "head_repository_id": 1427673882,
+      "head_branch": "codex/windows-c2-combination-20261130",
+      "head_sha": "700ed554ad37d568963b2785eaeacc1a3980f4e1"
+    }
+  },
+  "rawReportSha256": "51934c5266f224fc2007f6116b3ca6b3ae5eaa849024a3e12209e9bc7b5323af",
+  "requestBinding": {
+    "canonicalSha256": "a9853763078f869111263fa9124604874f9cffb7f423d497991d4f6031750af3",
+    "executedRawSha256": "333d58db3ecc2d52fc162151261d1bb3170f5958ef18237113437d518636615c",
+    "difference": "OnlyCRLF"
+  },
+  "sourceAndPackage": {
+    "fullOfficeArchive": "ae16301434484629f756efacf0b1d954fa2a9a01a1b494878497375be1b1b2f3",
+    "installer": "1894f0376f46a18fa1087206772ebbcc5c7ff92c02d151002eba483d053bfb00",
+    "payloadInstalled": "ee0d6d1ec44d90566697e6fa33659d7f38f79490e9beaebf36b69100e0c52585",
+    "actualSignatures": [
+      "NotSigned",
+      "NotSigned",
+      "NotSigned",
+      "NotSigned"
+    ]
+  },
+  "completedSteps": [
+    {
+      "name": "docx-preflight",
+      "passed": true,
+      "saveEvidence": "SOURCE_QUALIFIED_UI_AND_EXACT_DISK",
+      "backendTransport": "UNKNOWN",
+      "sha256": "722bdf0b2ffc07b55f23087804254bf524000e277743a0adc93d6963b7a65abb",
+      "xmlSha256": "ba14ae3f90503ede0a6c73f06c02a9c18232724b66d5371a341b7150358e99c5",
+      "part": "word/document.xml",
+      "bytes": 36621,
+      "text": "Een mooi woord!",
+      "controls": [],
+      "paragraphs": [
+        "Een mooi woord!"
+      ]
+    },
+    {
+      "name": "docx normal full quit / closed-file snapshot",
+      "passed": true,
+      "sha256": "722bdf0b2ffc07b55f23087804254bf524000e277743a0adc93d6963b7a65abb",
+      "xmlSha256": "ba14ae3f90503ede0a6c73f06c02a9c18232724b66d5371a341b7150358e99c5",
+      "part": "word/document.xml",
+      "bytes": 36621,
+      "text": "Een mooi woord!",
+      "controls": [],
+      "paragraphs": [
+        "Een mooi woord!"
+      ]
+    },
+    {
+      "name": "docx-ordinary-backspace",
+      "passed": true,
+      "saveEvidence": "SOURCE_QUALIFIED_UI_AND_EXACT_DISK",
+      "backendTransport": "UNKNOWN",
+      "sha256": "151216f5239fec024cae36b2891da3c355665fd80f4b702014dc73b0442d9aff",
+      "xmlSha256": "263c2bfa0c6faa3238b48cace18961d603c1085faf65337cc3db005059d0e7ab",
+      "part": "word/document.xml",
+      "bytes": 36620,
+      "text": "Een mooi woord",
+      "controls": [],
+      "paragraphs": [
+        "Een mooi woord"
+      ]
+    },
+    {
+      "name": "writer-pane-input-isolation",
+      "passed": true,
+      "noWriteRequested": true,
+      "backendWrite": "NOT_CLAIMED",
+      "sha256": "151216f5239fec024cae36b2891da3c355665fd80f4b702014dc73b0442d9aff",
+      "xmlSha256": "263c2bfa0c6faa3238b48cace18961d603c1085faf65337cc3db005059d0e7ab",
+      "part": "word/document.xml",
+      "bytes": 36620,
+      "text": "Een mooi woord",
+      "controls": [],
+      "paragraphs": [
+        "Een mooi woord"
+      ]
+    },
+    {
+      "name": "docx feedback empty-disabled/private-copy/native input/cancel/document isolation; NO submit",
+      "passed": true
+    },
+    {
+      "name": "docx-word-delete",
+      "passed": true,
+      "saveEvidence": "SOURCE_QUALIFIED_UI_AND_EXACT_DISK",
+      "backendTransport": "UNKNOWN",
+      "sha256": "c6253355d88d26404b6069d664679cc1d909015672f0cdc13fb24b28c22cd2e4",
+      "xmlSha256": "3f7c025273ba4d9284582fd87694c86b48893abfa2f1ae476e07e4ab847c9a3a",
+      "part": "word/document.xml",
+      "bytes": 36629,
+      "text": "Een mooi ",
+      "controls": [],
+      "paragraphs": [
+        "Een mooi "
+      ]
+    },
+    {
+      "name": "docx-word-undo",
+      "passed": true,
+      "saveEvidence": "SOURCE_QUALIFIED_UI_AND_EXACT_DISK",
+      "backendTransport": "UNKNOWN",
+      "sha256": "f0b31e2b63cc441ee6eee36518ecee2ba9db943620fbd67048fe1f6cfe03bdc4",
+      "xmlSha256": "263c2bfa0c6faa3238b48cace18961d603c1085faf65337cc3db005059d0e7ab",
+      "part": "word/document.xml",
+      "bytes": 36620,
+      "text": "Een mooi woord",
+      "controls": [],
+      "paragraphs": [
+        "Een mooi woord"
+      ]
+    },
+    {
+      "name": "docx-word-redo",
+      "passed": true,
+      "saveEvidence": "SOURCE_QUALIFIED_UI_AND_EXACT_DISK",
+      "backendTransport": "UNKNOWN",
+      "sha256": "9c5d968c95693788134310aaacd752592737ad4dcd8fd1b3205c1430e6c3e59d",
+      "xmlSha256": "3f7c025273ba4d9284582fd87694c86b48893abfa2f1ae476e07e4ab847c9a3a",
+      "part": "word/document.xml",
+      "bytes": 36631,
+      "text": "Een mooi ",
+      "controls": [],
+      "paragraphs": [
+        "Een mooi "
+      ]
+    },
+    {
+      "name": "docx normal full quit / closed-file snapshot",
+      "passed": true,
+      "sha256": "9c5d968c95693788134310aaacd752592737ad4dcd8fd1b3205c1430e6c3e59d",
+      "xmlSha256": "3f7c025273ba4d9284582fd87694c86b48893abfa2f1ae476e07e4ab847c9a3a",
+      "part": "word/document.xml",
+      "bytes": 36631,
+      "text": "Een mooi ",
+      "controls": [],
+      "paragraphs": [
+        "Een mooi "
+      ]
+    },
+    {
+      "name": "docx-fresh-input",
+      "passed": true,
+      "saveEvidence": "SOURCE_QUALIFIED_UI_AND_EXACT_DISK",
+      "backendTransport": "OBSERVED",
+      "sha256": "5a01f86afb3d21fc8d42ffc408b76ccd7fd614b3ba0b4c0b6e306b3b289ed402",
+      "xmlSha256": "17530d133c0a81f5e26c89c79cd496aeb3b30d7a13da8434706514ec4fd76fdb",
+      "part": "word/document.xml",
+      "bytes": 36635,
+      "text": "Een mooi nieuw",
+      "controls": [],
+      "paragraphs": [
+        "Een mooi nieuw"
+      ]
+    },
+    {
+      "name": "docx-fresh-undo",
+      "passed": true,
+      "saveEvidence": "SOURCE_QUALIFIED_UI_AND_EXACT_DISK",
+      "backendTransport": "OBSERVED",
+      "sha256": "749a47120df1b7abae9a142a3cc03ebd7f6a69b1df02b78174681a1a2b589dcd",
+      "xmlSha256": "3f7c025273ba4d9284582fd87694c86b48893abfa2f1ae476e07e4ab847c9a3a",
+      "part": "word/document.xml",
+      "bytes": 36631,
+      "text": "Een mooi ",
+      "controls": [],
+      "paragraphs": [
+        "Een mooi "
+      ]
+    },
+    {
+      "name": "docx normal full quit / closed-file snapshot",
+      "passed": true,
+      "sha256": "749a47120df1b7abae9a142a3cc03ebd7f6a69b1df02b78174681a1a2b589dcd",
+      "xmlSha256": "3f7c025273ba4d9284582fd87694c86b48893abfa2f1ae476e07e4ab847c9a3a",
+      "part": "word/document.xml",
+      "bytes": 36631,
+      "text": "Een mooi ",
+      "controls": [],
+      "paragraphs": [
+        "Een mooi "
+      ]
+    },
+    {
+      "name": "pptx-preflight",
+      "passed": true,
+      "saveEvidence": "SOURCE_QUALIFIED_UI_AND_EXACT_DISK",
+      "backendTransport": "OBSERVED",
+      "sha256": "54ea8b5a14741e4ecf21a9735f117117e6474b549565e6b2d275db7a1e1857b3",
+      "xmlSha256": "12ead809b38b06df248454192bc0911c917a744758a3f5d93f111160887cb811",
+      "part": "ppt/slides/slide1.xml",
+      "bytes": 28798,
+      "text": "Een mooi woord!",
+      "titleParagraphs": 1,
+      "titleControls": [],
+      "drawingIdentity": [
+        {
+          "type": "sp",
+          "id": "2",
+          "name": "Title 1"
+        },
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2"
+        }
+      ],
+      "controlShapes": [
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2",
+          "text": "Voeg een ondertitel toe",
+          "paragraphs": 1,
+          "controls": []
+        }
+      ]
+    },
+    {
+      "name": "pptx normal full quit / closed-file snapshot",
+      "passed": true,
+      "sha256": "54ea8b5a14741e4ecf21a9735f117117e6474b549565e6b2d275db7a1e1857b3",
+      "xmlSha256": "12ead809b38b06df248454192bc0911c917a744758a3f5d93f111160887cb811",
+      "part": "ppt/slides/slide1.xml",
+      "bytes": 28798,
+      "text": "Een mooi woord!",
+      "titleParagraphs": 1,
+      "titleControls": [],
+      "drawingIdentity": [
+        {
+          "type": "sp",
+          "id": "2",
+          "name": "Title 1"
+        },
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2"
+        }
+      ],
+      "controlShapes": [
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2",
+          "text": "Voeg een ondertitel toe",
+          "paragraphs": 1,
+          "controls": []
+        }
+      ]
+    },
+    {
+      "name": "pptx-ordinary-backspace",
+      "passed": true,
+      "saveEvidence": "SOURCE_QUALIFIED_UI_AND_EXACT_DISK",
+      "backendTransport": "UNKNOWN",
+      "sha256": "0a003ba0ef0c5080f492566a7874b249ec2f200c40f1f55168fbf5515e9d5a75",
+      "xmlSha256": "71e3360ed05d9892ea8c4e760918f0c90bd95a72add78441a8829264d9bb098f",
+      "part": "ppt/slides/slide1.xml",
+      "bytes": 28724,
+      "text": "Een mooi woord",
+      "titleParagraphs": 1,
+      "titleControls": [],
+      "drawingIdentity": [
+        {
+          "type": "sp",
+          "id": "2",
+          "name": "Title 1"
+        },
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2"
+        }
+      ],
+      "controlShapes": [
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2",
+          "text": "Voeg een ondertitel toe",
+          "paragraphs": 1,
+          "controls": []
+        }
+      ]
+    },
+    {
+      "name": "pptx feedback empty-disabled/private-copy/native input/cancel/document isolation; NO submit",
+      "passed": true
+    },
+    {
+      "name": "pptx-word-delete",
+      "passed": true,
+      "saveEvidence": "SOURCE_QUALIFIED_UI_AND_EXACT_DISK",
+      "backendTransport": "UNKNOWN",
+      "sha256": "071f0b520ad11ce0489fe0536d8a319a46837877ada8c3b33d81c4b83da82c47",
+      "xmlSha256": "950508658ae0b5fec75f18101001c6dbf5abaf5fddab286cf4c438ed890f93b6",
+      "part": "ppt/slides/slide1.xml",
+      "bytes": 28720,
+      "text": "Een mooi ",
+      "titleParagraphs": 1,
+      "titleControls": [],
+      "drawingIdentity": [
+        {
+          "type": "sp",
+          "id": "2",
+          "name": "Title 1"
+        },
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2"
+        }
+      ],
+      "controlShapes": [
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2",
+          "text": "Voeg een ondertitel toe",
+          "paragraphs": 1,
+          "controls": []
+        }
+      ]
+    },
+    {
+      "name": "pptx-word-undo",
+      "passed": true,
+      "saveEvidence": "SOURCE_QUALIFIED_UI_AND_EXACT_DISK",
+      "backendTransport": "UNKNOWN",
+      "sha256": "0a003ba0ef0c5080f492566a7874b249ec2f200c40f1f55168fbf5515e9d5a75",
+      "xmlSha256": "71e3360ed05d9892ea8c4e760918f0c90bd95a72add78441a8829264d9bb098f",
+      "part": "ppt/slides/slide1.xml",
+      "bytes": 28724,
+      "text": "Een mooi woord",
+      "titleParagraphs": 1,
+      "titleControls": [],
+      "drawingIdentity": [
+        {
+          "type": "sp",
+          "id": "2",
+          "name": "Title 1"
+        },
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2"
+        }
+      ],
+      "controlShapes": [
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2",
+          "text": "Voeg een ondertitel toe",
+          "paragraphs": 1,
+          "controls": []
+        }
+      ]
+    },
+    {
+      "name": "pptx-word-redo",
+      "passed": true,
+      "saveEvidence": "SOURCE_QUALIFIED_UI_AND_EXACT_DISK",
+      "backendTransport": "UNKNOWN",
+      "sha256": "071f0b520ad11ce0489fe0536d8a319a46837877ada8c3b33d81c4b83da82c47",
+      "xmlSha256": "950508658ae0b5fec75f18101001c6dbf5abaf5fddab286cf4c438ed890f93b6",
+      "part": "ppt/slides/slide1.xml",
+      "bytes": 28720,
+      "text": "Een mooi ",
+      "titleParagraphs": 1,
+      "titleControls": [],
+      "drawingIdentity": [
+        {
+          "type": "sp",
+          "id": "2",
+          "name": "Title 1"
+        },
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2"
+        }
+      ],
+      "controlShapes": [
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2",
+          "text": "Voeg een ondertitel toe",
+          "paragraphs": 1,
+          "controls": []
+        }
+      ]
+    },
+    {
+      "name": "pptx normal full quit / closed-file snapshot",
+      "passed": true,
+      "sha256": "071f0b520ad11ce0489fe0536d8a319a46837877ada8c3b33d81c4b83da82c47",
+      "xmlSha256": "950508658ae0b5fec75f18101001c6dbf5abaf5fddab286cf4c438ed890f93b6",
+      "part": "ppt/slides/slide1.xml",
+      "bytes": 28720,
+      "text": "Een mooi ",
+      "titleParagraphs": 1,
+      "titleControls": [],
+      "drawingIdentity": [
+        {
+          "type": "sp",
+          "id": "2",
+          "name": "Title 1"
+        },
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2"
+        }
+      ],
+      "controlShapes": [
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2",
+          "text": "Voeg een ondertitel toe",
+          "paragraphs": 1,
+          "controls": []
+        }
+      ]
+    },
+    {
+      "name": "pptx-fresh-input",
+      "passed": true,
+      "saveEvidence": "SOURCE_QUALIFIED_UI_AND_EXACT_DISK",
+      "backendTransport": "UNKNOWN",
+      "sha256": "d121b118fd48213d944488696a711952a0f514699632e265551e531b2586d82a",
+      "xmlSha256": "af0a0549fc0b654e3a25ffc2049721933e9a8e2d2cfc34c82ddf18886630d7b3",
+      "part": "ppt/slides/slide1.xml",
+      "bytes": 28797,
+      "text": "Een mooi nieuw",
+      "titleParagraphs": 1,
+      "titleControls": [],
+      "drawingIdentity": [
+        {
+          "type": "sp",
+          "id": "2",
+          "name": "Title 1"
+        },
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2"
+        }
+      ],
+      "controlShapes": [
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2",
+          "text": "Voeg een ondertitel toe",
+          "paragraphs": 1,
+          "controls": []
+        }
+      ]
+    }
+  ],
+  "actualFailure": {
+    "label": "pptx-fresh-undo",
+    "expected": "Een mooi ",
+    "actual": "Een mooi nieu",
+    "snapshot": {
+      "sha256": "f9723e4067bfa5d61c1691f88055d4456da9c1c08c5f8cc60760c17df26bf2ca",
+      "xmlSha256": "d78aa43fae67a53e2f55e631c7dd12603d0621b8118aff502d9a73e397dc5025",
+      "part": "ppt/slides/slide1.xml",
+      "bytes": 28795,
+      "text": "Een mooi nieu",
+      "titleParagraphs": 1,
+      "titleControls": [],
+      "drawingIdentity": [
+        {
+          "type": "sp",
+          "id": "2",
+          "name": "Title 1"
+        },
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2"
+        }
+      ],
+      "controlShapes": [
+        {
+          "type": "sp",
+          "id": "3",
+          "name": "Subtitle 2",
+          "text": "Voeg een ondertitel toe",
+          "paragraphs": 1,
+          "controls": []
+        }
+      ]
+    },
+    "classification": "Unqualified multi-key typing Undo grouping assumption; not a word-delete failure or independently established product bug."
+  },
+  "subsetResults": {
+    "writerCore": "PASS",
+    "presentationWordDeleteOrdinaryBackspaceHistorySaveFreshProcess": "PASS",
+    "feedbackInvalidOnlyNativeUiBothModules": "PASS_NO_SEND",
+    "presentationFreshInput": "PASS",
+    "presentationFreshInputUndoFiveKeyGrouping": "UNQUALIFIED_EXPECTATION_ORIGINAL_RUN_FAIL",
+    "defaultTemplates27": "NOT_RUN",
+    "convertedXlsx380": "NOT_RUN",
+    "bookmark401": "REUSE_SEPARATE_d073a385"
+  },
+  "feedback": [
+    {
+      "pid": 3612,
+      "ready": true,
+      "requests": []
+    },
+    {
+      "pid": 2912,
+      "ready": true,
+      "requests": []
+    },
+    {
+      "pid": 1980,
+      "ready": true,
+      "requests": []
+    },
+    {
+      "pid": 1528,
+      "ready": true,
+      "requests": []
+    },
+    {
+      "pid": 8932,
+      "ready": true,
+      "requests": []
+    },
+    {
+      "pid": 2288,
+      "ready": true,
+      "requests": []
+    }
+  ],
+  "processes": [
+    {
+      "pid": 3612,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796039521599
+      }
+    },
+    {
+      "pid": 2912,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796039538855
+      }
+    },
+    {
+      "pid": 1980,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796039550012
+      }
+    },
+    {
+      "pid": 1528,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796039557852
+      }
+    },
+    {
+      "pid": 8932,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796039569661
+      }
+    },
+    {
+      "pid": 2288,
+      "exit": {
+        "code": null,
+        "signal": "SIGTERM",
+        "at": 1796039579957
+      }
+    }
+  ],
+  "cleanup": {
+    "startedAt": 1796039579099,
+    "ownedAppsClosed": true,
+    "policyRestored": true,
+    "uninstallerExited": true,
+    "finishedAt": 1796039588667,
+    "maxBudgetMs": 60000,
+    "localComputerUseOrRecordingStarted": false,
+    "limit": "Uninstaller exit is recorded; no separate remaining-file inventory is claimed."
+  },
+  "visualReview": {
+    "files": [
+      "failure.png",
+      "docx-fresh-visible.png"
+    ],
+    "observations": [
+      "Saved Presentation title visibly Een mooi nieu with unchanged subtitle; clean title and saved toast visible.",
+      "Writer final Een mooi text and caret visible, clean title and saved toast."
+    ],
+    "limits": "Static captured PNGs only, no new app or capture session."
+  },
+  "limits": [
+    "Backend IPC and atomic write success UNKNOWN where transport absent; source-qualified UI plus stable bracketed exact disk read is the evidence.",
+    "Last Presentation PID2288 forced after assertion; no final normal quit/newPID after fresh Undo.",
+    "No remaining-file inventory beyond reported successful uninstaller. No local GUI/CUA/recording started.",
+    "No retry, product edit, appbuild, main/tag/pub or issue mutation. All earlier FAILs retained."
+  ]
+}

@@ -10,6 +10,8 @@ import {
   mediaFormaat,
   wijzigMedia,
   voegMediaToe,
+  voegVideokoppelingToe,
+  videoKoppeling,
   MediaFout,
   STANDAARD_MEDIA,
   type DiaMedium,
@@ -90,16 +92,24 @@ export function DiaMedia() {
               throw new Error("readOnly");
             const bytes = await herlaad.bytes(),
               na =
-                id === null
-                  ? voegMediaToe(
-                      bytes,
-                      begin.index,
-                      medium.naam,
-                      medium.bytes!,
-                      poster!,
-                      s,
-                    )
-                  : wijzigMedia(bytes, begin.index, id, s, poster);
+                id !== null
+                  ? wijzigMedia(bytes, begin.index, id, s, poster)
+                  : medium.extern
+                    ? voegVideokoppelingToe(
+                        bytes,
+                        begin.index,
+                        medium.naam,
+                        poster!,
+                        s,
+                      )
+                    : voegMediaToe(
+                        bytes,
+                        begin.index,
+                        medium.naam,
+                        medium.bytes!,
+                        poster!,
+                        s,
+                      );
             zetBegin(null);
             if (na !== bytes) herlaad.vervang(na, { dia: begin.index });
           }}
@@ -131,7 +141,8 @@ function MediaVenster({
     [poster, zetPoster] = useState<Uint8Array>();
   const [bezig, zetBezig] = useState(false),
     [fout, zetFout] = useState(""),
-    [duur, zetDuur] = useState(NaN);
+    [duur, zetDuur] = useState(NaN),
+    [adres, zetAdres] = useState("");
   const frame = useRef<HTMLVideoElement | null>(null),
     request = useRef(0);
   const m = nieuw ?? begin.lijst.find((m) => m.id === gekozen),
@@ -168,6 +179,47 @@ function MediaVenster({
       zetDuur(NaN);
     } catch {
       zetFout(t("media.invalidFile"));
+    } finally {
+      if (ticket === request.current) zetBezig(false);
+    }
+  }
+  /** Zet een online video klaar als koppeling; er gaat geen verzoek naar het adres. */
+  async function koppel() {
+    const ticket = ++request.current;
+    zetFout("");
+    let url: string;
+    try {
+      url = videoKoppeling(adres);
+    } catch {
+      zetFout(t("media.invalidUrl"));
+      return;
+    }
+    zetBezig(true);
+    try {
+      const p = await standaardPoster(new URL(url).hostname, true);
+      if (ticket !== request.current) return;
+      zetNieuw({
+        id: -1,
+        naam: url,
+        bytes: null,
+        soort: "video",
+        mime: "",
+        ...STANDAARD_MEDIA,
+        extern: true,
+        bewerkbaar: true,
+        opDia: true,
+        x: 0,
+        y: 0,
+        breedte: 1,
+        hoogte: 1,
+        rotatie: 0,
+      });
+      kies(-1);
+      zet({ ...STANDAARD_MEDIA });
+      zetPoster(p);
+      zetDuur(NaN);
+    } catch {
+      zetFout(t("sorter.packageFailed"));
     } finally {
       if (ticket === request.current) zetBezig(false);
     }
@@ -252,6 +304,25 @@ function MediaVenster({
           }}
         />
       </label>
+      <label>
+        {t("media.linkUrl")}
+        <input
+          type="url"
+          inputMode="url"
+          placeholder="https://"
+          value={adres}
+          disabled={bezig}
+          onChange={(e) => zetAdres(e.target.value)}
+        />
+        <button
+          type="button"
+          disabled={bezig || !adres.trim()}
+          onClick={() => void koppel()}
+        >
+          {t("media.linkInsert")}
+        </button>
+      </label>
+      <p>{t("media.linkNotice")}</p>
       {!!begin.lijst.length && (
         <label>
           {t("media.existing")}
@@ -274,7 +345,11 @@ function MediaVenster({
               }
             }}
           >
-            {nieuw && <option value="">{t("media.newFile")}</option>}
+            {nieuw && (
+              <option value="">
+                {t(nieuw.extern ? "media.newLink" : "media.newFile")}
+              </option>
+            )}
             {begin.lijst.map((m) => (
               <option key={m.id} value={m.id}>
                 {mediaWeergavenaam(m, t)}
@@ -298,11 +373,17 @@ function MediaVenster({
             />
           ) : (
             <p role="status">
-              {t(m.extern ? "media.external" : "media.missing")}
+              {t(
+                nieuw
+                  ? "media.linkNotice"
+                  : m.extern
+                    ? "media.external"
+                    : "media.missing",
+              )}
             </p>
           )}
           {readOnly && <p role="status">{t("media.readOnly")}</p>}
-          <fieldset disabled={readOnly || bezig}>
+          <fieldset disabled={readOnly || bezig || !!nieuw?.extern}>
             <legend>{t("media.settings")}</legend>
             <label>
               <input

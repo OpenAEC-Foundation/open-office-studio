@@ -77,6 +77,10 @@
       "buildFailed": "The working copy could not be built: {{error}} You are now viewing the database read-only.",
       "createFailed": "The database could not be created: {{error}}",
       "exportFailed": "Export failed: {{error}}",
+      "importFailed": "가져오기 실패: {{error}}",
+      "csvEmpty": "CSV 파일에 데이터가 없습니다.",
+      "linkFailed": "연결된 파일을 읽지 못했습니다: {{error}}",
+      "linkEmpty": "파일에 데이터가 없습니다.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -110,7 +114,11 @@
       "moduleSaved": "Module ‘{{name}}’ saved in the working copy.",
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
-      "tableCreated": "Table ‘{{name}}’ created."
+      "tableCreated": "Table ‘{{name}}’ created.",
+      "csvImported": "‘{{file}}’을(를) 테이블 ‘{{name}}’(으)로 가져왔습니다: 행 {{rows}}개, 필드 {{fields}}개.",
+      "linked": "‘{{file}}’을(를) 테이블 ‘{{name}}’(으)로 연결했습니다: 행 {{rows}}개.",
+      "linkRefreshed": "‘{{name}}’을(를) ‘{{file}}’에서 새로 고쳤습니다: 행 {{rows}}개.",
+      "unlinked": "‘{{name}}’은(는) 이제 독립된 테이블입니다. ‘{{file}}’과(와)의 연결이 해제되었습니다."
     },
     "exportKind": {
       "export": "Export",
@@ -148,6 +156,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "연결된 파일",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -187,9 +196,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "연결된 파일 · 읽기 전용 · {{file}}",
+      "unlink": "연결 해제",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "‘{{file}}’ 연결",
+      "name": "테이블 이름",
+      "sheet": "시트",
+      "delimiter": "구분 기호",
+      "delimiterAuto": "자동",
+      "delimiterTab": "탭",
+      "header": "첫 행에 필드 이름 포함",
+      "nameTaken": "이 이름은 이미 사용 중이거나 허용되지 않는 문자([ ] ` \")를 포함합니다."
     },
     "newTable": "New table",
     "query": {
@@ -227,6 +248,7 @@
       "noUploads": "No uploads · VBA only on request"
     },
     "fileInput": "Choose a database or working copy",
+    "csvInput": "CSV 파일 선택",
     "closeMessage": "Close message",
     "less": "Less",
     "more": "More",
@@ -292,6 +314,12 @@
     "export": "Export",
     "csv": "CSV",
     "csvTitle": "Current table or query result as CSV",
+    "import": "가져오기",
+    "importCsvTitle": "CSV 파일을 새 테이블로 가져오기",
+    "link": "연결",
+    "linkFile": "파일",
+    "linkFileTitle": "CSV 또는 스프레드시트 파일 연결…",
+    "refreshLinksTitle": "연결된 모든 파일 다시 읽기",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",
@@ -621,6 +649,17 @@
       "chooseTables": "Choose both tables.",
       "chooseFields": "Choose a field on both sides.",
       "selfReference": "A field cannot refer to itself."
+    },
+    "diagram": {
+      "view": "보기",
+      "list": "목록",
+      "diagram": "다이어그램",
+      "label": "관계 다이어그램",
+      "zoomIn": "확대",
+      "zoomOut": "축소",
+      "fit": "맞춤",
+      "export": "이미지로 내보내기",
+      "hint": "테이블을 끌어 옮기고 배경을 끌어 보기를 이동합니다. Ctrl 키와 마우스 휠로 확대/축소합니다."
     }
   },
   "tableView": {
@@ -638,6 +677,10 @@
     "searchPlaceholder": "Search text fields…",
     "addRow": "Add row",
     "refresh": "Refresh",
+    "undo": "실행 취소",
+    "redo": "다시 실행",
+    "undoFailed": "실행 취소 실패: {{error}}",
+    "redoFailed": "다시 실행 실패: {{error}}",
     "newRow": "New row",
     "automatic": "(automatic)",
     "datePlaceholder": "dd-mm-yyyy",
@@ -667,7 +710,9 @@
       "deleted": "Field ‘{{field}}’ deleted",
       "added": "Field ‘{{field}}’ added",
       "keySet": "Primary key set to ({{fields}})",
-      "keyRemoved": "Primary key removed"
+      "keyRemoved": "Primary key removed",
+      "indexSet": "‘{{field}}’에 인덱스를 설정했습니다",
+      "indexRemoved": "‘{{field}}’의 인덱스를 제거했습니다"
     },
     "changeType": {
       "title": "Change data type",
@@ -697,6 +742,7 @@
       "length": "Length of {{field}}",
       "required": "{{field}} is required",
       "default": "Default value of {{field}}",
+      "index": "{{field}}의 인덱스",
       "apply": "Apply change to {{field}}",
       "revert": "Revert change to {{field}}",
       "delete": "Delete {{field}}",
@@ -714,7 +760,13 @@
       "length": "Length",
       "required": "Required",
       "default": "Default Value",
+      "index": "인덱스",
       "actions": "Actions"
+    },
+    "indexed": {
+      "none": "아니요",
+      "duplicates": "예 (중복 가능)",
+      "unique": "예 (중복 불가능)"
     },
     "originAccess": "Taken from the Access original",
     "originWorkingCopy": "Created in the working copy",
@@ -753,6 +805,10 @@
       "controlMethodUnsupported": "Method ‘{{method}}’ of control ‘{{control}}’ is not supported (yet)."
     },
     "loadFailed": "The form could not load its data: {{error}}",
+    "listLoadFailed": "{{field}}의 선택 항목을 불러올 수 없습니다: {{error}}",
+    "subformSaveFirst": "먼저 이 레코드를 저장하세요. 그런 다음 여기에 관련 행을 추가할 수 있습니다.",
+    "subformCell": "{{field}}, 행 {{row}}",
+    "subformDeleteRow": "행 {{row}} 삭제",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -778,7 +834,9 @@
       "invalidControlName": "‘{{name}}’ is not a valid control name (no ! . [ or ]).",
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
-      "empty": "Choose at least one field or button."
+      "empty": "Choose at least one field or button.",
+      "listIncomplete": "{{field}}의 드롭다운 목록이 완전하지 않습니다. 선택 항목을 입력하거나 테이블과 값 필드를 선택하세요.",
+      "subformIncomplete": "하위 폼 ‘{{name}}’이(가) 불완전합니다. 테이블, 연결 필드, 표시할 필드를 하나 이상 선택하세요."
     }
   },
   "formDesigner": {
@@ -814,7 +872,27 @@
     "buttonHint": "When clicked, a button runs the VBA procedure {{button}}_Click from the form module.",
     "saveForm": "Save form",
     "saveAndOpen": "Save and open",
-    "buttonNamePlaceholder": "[ButtonName]"
+    "buttonNamePlaceholder": "[ButtonName]",
+    "control": "컨트롤",
+    "controlOf": "{{field}}의 컨트롤",
+    "controlTextBox": "텍스트 상자",
+    "controlListFixed": "드롭다운 목록(고정 목록)",
+    "controlListTable": "드롭다운 목록(테이블에서)",
+    "listOptions": "{{field}}의 선택 항목(한 줄에 하나씩)",
+    "listTable": "{{field}}의 선택 항목이 있는 테이블",
+    "listValueField": "{{field}}의 값 필드",
+    "listDisplayField": "{{field}}의 표시 필드",
+    "chooseTable": "테이블 선택…",
+    "chooseValueField": "값 필드…",
+    "chooseDisplayField": "표시 필드…",
+    "subforms": "하위 폼",
+    "addSubform": "하위 폼 추가",
+    "subformTable": "하위 폼 {{number}}의 테이블",
+    "subformLabel": "하위 폼 {{number}}의 레이블",
+    "deleteSubform": "하위 폼 {{number}} 삭제",
+    "subformChildField": "하위 폼 {{number}} 테이블의 연결 필드",
+    "subformParentField": "하위 폼 {{number}}에 대한 폼의 연결 필드",
+    "subformFields": "하위 폼 {{number}}에 표시되는 필드"
   },
   "report": {
     "nameRequired": "Give the report a name.",

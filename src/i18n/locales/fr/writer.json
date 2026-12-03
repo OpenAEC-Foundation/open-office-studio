@@ -231,6 +231,23 @@
         "roundtripMismatch": "Le résultat ne correspondait pas à la version révisée."
       },
       "formattingReplacements": "Supported character formatting differences appear as a replacement of the same text. Accept the changes for the new formatting or reject them for the old formatting."
+    },
+    "combine": {
+      "open": "Combiner…",
+      "title": "Combiner des documents",
+      "intro": "Choisissez l’original et au moins deux exemplaires relus. Les modifications de chaque relecteur deviennent des modifications suivies à son nom dans un seul nouveau document.",
+      "copies": "Exemplaires relus",
+      "addFiles": "Ajouter des fichiers…",
+      "reviewer": "Relecteur de {{name}}",
+      "remove": "Retirer {{name}}",
+      "combine": "Combiner",
+      "resultName": "Modifications combinées",
+      "nothing": "Il n’y a aucune modification à combiner.",
+      "openResult": "Ouvrir le résultat",
+      "report": "Résultat par fichier :",
+      "skipped": "Ignoré.",
+      "differences": "Différences avec l’original : {{number}}.",
+      "conflicts": "Paragraphes où les modifications ne pouvaient pas coexister avec celles d’un autre relecteur et ont été omises : {{number}}."
     }
   },
   "editing": {
@@ -695,6 +712,8 @@
     "title": "Options de liste",
     "bulletTemplate": "Puce {{symbol}}",
     "bullets": "Puces",
+    "customBullet": "Symbole personnalisé",
+    "pictureBullet": "Image comme puce…",
     "numberFormat": "Format de numéro",
     "multilevel": "Liste à plusieurs niveaux",
     "numbering": "Numérotation",
@@ -706,13 +725,23 @@
     "startAt": "Commencer à",
     "restartAt": "Recommencer à",
     "startValue": "Valeur de départ",
+    "indentPerLevel": "Retrait par niveau",
+    "levelPositions": "Position par niveau",
+    "textIndent": "Retrait du texte",
+    "numberPosition": "Position du numéro",
     "reloadNotice": "Un nouveau format de numéro ou un redémarrage est écrit dans le fichier. Le document est ensuite rechargé ; les étapes précédentes ne peuvent plus être annulées.",
     "notAvailable": "Les nouveaux formats de numéro ne sont pas disponibles ici.",
+    "headings": "Titres",
+    "numberHeadings": "Numéroter les titres",
+    "removeHeadingNumbering": "Supprimer la numérotation des titres",
+    "headingsHint": "Associe une numérotation 1 / 1.1 / 1.1.1 aux styles de titre, afin que chaque titre soit numéroté. Le document est ensuite rechargé ; les étapes précédentes ne peuvent plus être annulées.",
     "errors": {
       "noPreviousList": "Il n'y a pas de liste précédente à continuer.",
       "unknownFormat": "Format de liste inconnu.",
       "notInList": "Placez d'abord le curseur dans une liste pour recommencer la numérotation.",
-      "numberingMissing": "La numérotation de cette liste ne figure pas dans le document."
+      "numberingMissing": "La numérotation de cette liste ne figure pas dans le document.",
+      "noHeadingStyles": "Ce document ne contient aucun style de titre à numéroter.",
+      "pictureUnsupported": "Choisissez une image PNG, JPEG ou GIF."
     }
   },
   "menu": {
@@ -947,6 +976,10 @@
       "updateHint": "Mettre à jour la table des matières : numéros de page uniquement ou toute la table",
       "defaultTitle": "Table des matières",
       "shortTitle": "Sommaire",
+      "listOfFigures": "Table des figures",
+      "listOfTables": "Table des tableaux",
+      "captionListHint": "Une ligne par légende avec son numéro de page ; une table existante est mise à jour",
+      "noCaptions": "Aucune légende trouvée. Insérez des légendes et mettez la table à jour.",
       "noHeadings": "Aucun titre trouvé. Appliquez un style de titre aux titres (Titre 1, Titre 2 …) et mettez à jour la table des matières.",
       "dialog": {
         "title": "Table des matières",
@@ -1070,6 +1103,8 @@
       "tocUpToDate": "La table des matières est déjà à jour.",
       "tocPageNumbersUpdated": "Numéros de page de la table des matières mis à jour",
       "tocUpdated": "Table des matières mise à jour",
+      "captionListInserted": "Table insérée",
+      "captionListUpdated": "Table mise à jour",
       "tocRemoved": "Table des matières supprimée",
       "footnoteInserted": "Note de bas de page insérée",
       "endnoteInserted": "Note de fin insérée",
@@ -1098,6 +1133,7 @@
       "columnBreakBodyOnly": "Un saut de colonne ne peut être inséré que dans le texte principal.",
       "tocExists": "Ce document a déjà une table des matières. Utilisez « Mettre à jour la table » ou supprimez-la d'abord.",
       "tocBodyOnly": "Une table des matières ne peut être insérée que dans le texte principal. Placez le curseur dans le texte.",
+      "captionListBodyOnly": "Une table ne peut être placée que dans le corps du texte. Placez le curseur dans le texte.",
       "noToc": "Ce document n'a pas de table des matières.",
       "pageNumberUseCursor": "Pour la position actuelle, utilisez l'insertion au curseur.",
       "noSectionForPageNumber": "Il n'y a aucune section où placer le numéro de page.",
@@ -1635,6 +1671,8 @@
       "alignBottom": "Bas",
       "alignBottomTip": "Aligner le contenu de la cellule en bas",
       "cellMargins": "Marges de cellule",
+      "wrap": "Habillage du texte",
+      "wrapTip": "Faire passer le texte autour du tableau et choisir la position du tableau",
       "sort": "Trier",
       "sortTip": "Trier les lignes selon une ou plusieurs colonnes",
       "repeatHeader": "Répéter les lignes d'en-tête",
@@ -1680,6 +1718,16 @@
       "bottom": "Bas",
       "left": "Gauche",
       "right": "Droite"
+    },
+    "wrap": {
+      "title": "Habillage du texte autour du tableau",
+      "none": "Aucun",
+      "around": "Autour",
+      "position": "Position horizontale (par rapport à la marge)",
+      "left": "Gauche",
+      "center": "Centré",
+      "right": "Droite",
+      "distance": "Distance du texte environnant"
     },
     "sort": {
       "title": "Trier",

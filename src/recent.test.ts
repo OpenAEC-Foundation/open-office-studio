@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { MAX_RECENT, sorteer, voegToe } from "./recent";
+import { beperk, sorteer, voegToe } from "./recent";
 import { datumTekst } from "./RecenteBestanden";
 
 describe("recente bestanden (browser: alleen namen)", () => {
@@ -10,16 +10,26 @@ describe("recente bestanden (browser: alleen namen)", () => {
     expect(l.map((i) => i.naam)).toEqual(["A.DOCX", "b.xlsx"]);
   });
 
-  it("hooguit 20; vastgezette blijven bovenaan staan", () => {
+  it("hooguit 25; vastgezette blijven bovenaan staan", () => {
     let l: ReturnType<typeof voegToe> = voegToe([], "vast.docx", 0).map(
       (i) => ({ ...i, vast: true }),
     );
     for (let n = 1; n <= 30; n++) l = voegToe(l, `${n}.docx`, n);
-    expect(l).toHaveLength(MAX_RECENT);
+    expect(l).toHaveLength(25);
     expect(l[0]).toMatchObject({ naam: "vast.docx", vast: true });
     expect(l[1].naam).toBe("30.docx");
     l = voegToe(l, "vast.docx", 99);
     expect(l[0].vast).toBe(true);
+  });
+
+  it("volgt een ingestelde limiet; vastgezette blijven ook boven de limiet staan (#13)", () => {
+    let l: ReturnType<typeof voegToe> = [];
+    for (let n = 1; n <= 12; n++) l = voegToe(l, `${n}.docx`, n, 10);
+    expect(l.map((i) => i.naam)).toEqual(["12", "11", "10", "9", "8", "7", "6", "5", "4", "3"].map((n) => `${n}.docx`));
+    expect(beperk(l, 5).map((i) => i.naam)).toEqual(["12", "11", "10", "9", "8"].map((n) => `${n}.docx`));
+    const vast = [{ naam: "a", vast: true }, { naam: "b", vast: true }, { naam: "c" }, { naam: "d" }];
+    expect(beperk(vast, 3).map((i) => i.naam)).toEqual(["a", "b", "c"]);
+    expect(beperk(vast, 1).map((i) => i.naam)).toEqual(["a", "b"]);
   });
 
   it("sorteert vastgezet vóór recent", () => {

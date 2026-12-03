@@ -26,6 +26,10 @@ const HUNKS = [
     "v=F=>({handled:true,selection:Ys(F)})",
     "openaecEdit=E?null:openaecTekstBeurt(l,L$1.current,o,t.key),v=F=>({handled:true,selection:Ys(F,openaecEdit)})",
   ],
+  [
+    "let C=Bl(l.story(o.storyId),m);",
+    "let C=openaecWoordToets(t)?openaecVorigWoord(Tt(l.story(o.storyId)),m):Bl(l.story(o.storyId),m);",
+  ],
 ] as const;
 
 /** Alleen de gecontroleerde synchrone 0.5.1-invoerroute aanpassen; de workerroute blijft intact. */
@@ -44,6 +48,7 @@ export function herstelPresentatieSnapshots(bron: string): string {
   }
   return (
     'import { leesPresentatieSnapshot as openaecSnapshot, beginPresentatieTekst as openaecTekstBeurt } from "openaec-presentatie-snapshot";\n' +
+    'import { vorigPresentatieWoord as openaecVorigWoord, isPresentatieWoordWissen as openaecWoordToets } from "openaec-presentatie-woordwissen";\n' +
     uit
   );
 }
@@ -57,6 +62,8 @@ export function presentatieengineCompatibiliteit(): Plugin {
         return fileURLToPath(
           new URL("../src/presentatie/weergaveSnapshot.ts", import.meta.url),
         );
+      if (id === "openaec-presentatie-woordwissen")
+        return fileURLToPath(new URL("./presentatie-woordwissen.ts", import.meta.url));
     },
     transform(bron, id) {
       if (

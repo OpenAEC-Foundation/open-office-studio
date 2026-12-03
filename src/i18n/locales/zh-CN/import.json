@@ -66,6 +66,7 @@
     "rc4Binary": "此 .{{format}} 文件受密码保护（RC4，旧二进制格式）。应用能识别此类加密，但无法打开。请在原程序中打开并不设密码保存，或另存为带密码的 .{{format}}x。",
     "unknownEncryption": "此文件使用未知的加密方式（版本 {{version}}），无法打开。",
     "encryptedGeneric": "此文件已加密。",
+    "odfEncryptionNotSupported": "此文档使用了应用无法打开的加密方式（{{method}}）进行密码保护。请在原程序中打开，并在不设密码的情况下保存。",
     "choosePassword": "请设置密码。",
     "passwordTooLong": "密码最多 255 个字符。",
     "conversionVariant": "无法打开此 {{ext}} 文件。{{reason}} {{alternative}}",
@@ -82,6 +83,14 @@
     "explanation": "<b>{{name}}</b> 已使用密码加密。密码仅用于在此设备上打开文件，不会被保存。",
     "password": "密码",
     "wrong": "密码不正确，请重试。"
+  },
+  "largeWorkbook": {
+    "title": "大型工作簿",
+    "explanation": "<b>{{name}}</b> 非常大（{{size}} MB）。打开可能需要很长时间，也可能失败。",
+    "explanationCells": "<b>{{name}}</b> 非常大（{{size}} MB，约 {{cells}} 个单元格）。打开可能需要很长时间，也可能失败。",
+    "openAnyway": "仍然打开",
+    "tooLarge": "此工作簿过大，无法打开（{{size}} MB；上限为 {{max}} MB）。",
+    "tooLargeCells": "此工作簿过大，无法打开（约 {{cells}} 个单元格；上限约为 {{max}} 个）。"
   },
   "pdfExport": {
     "viaRuntime": "使用 Office 运行时（PDF/A，标题作为书签）",
@@ -101,6 +110,7 @@
     "bookmarksHeadings": "根据标题生成书签",
     "bookmarksSlides": "根据幻灯片标题生成书签",
     "bookmarksSheets": "根据工作表名称生成书签",
+    "includeComments": "包含批注（置于末尾）",
     "pdfa": "PDF/A-2b（存档）",
     "pdfaInfo": "PDF/A-2b 会嵌入字体和 sRGB 颜色配置文件，用于长期存档。此时不允许设置密码。",
     "protect": "使用密码和权限保护",

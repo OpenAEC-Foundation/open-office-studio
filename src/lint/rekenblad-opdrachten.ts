@@ -1,6 +1,7 @@
 import type { XlsxEditorApi } from "@betteroffice/xlsx-react";
 import i18next from "../i18n/config";
 import { leesBladZichtbaarheid, verborgenBladMelding } from "../rekenblad/bladzichtbaarheid";
+import { groepsStappen } from "../rekenblad/bladgroep";
 import { meldWijziging, zichtbaarElement } from "./editorApi";
 import { filtersNaOps } from "./rekenblad-filter";
 import type {
@@ -27,8 +28,14 @@ import {
   TIJDNOTATIE,
   tijdTekst,
   verborgenIndices,
+  verschuifInvoer,
+  verschuifPlan,
   vervangTekst,
+  zoekPatroon,
+  filterTreffers,
+  type ZoekOpties,
   type Bereik,
+  type CelVerschuiving,
   type Cel,
 } from "./rekenblad-logica";
 
@@ -227,6 +234,35 @@ export async function kolommenVerwijderen(api: XlsxEditorApi) {
   ]);
 }
 
+/**
+ * Cellen invoegen of verwijderen met schuiven (#60). De engine kent dit niet;
+ * de rest van de rij of kolom wordt tot het gebruikte bereik gelezen en in één
+ * bewerking verschoven teruggeschreven. Alleen de celinvoer schuift: formules
+ * gaan als tekst mee, opmaak blijft staan en verwijzingen naar het verschoven
+ * gebied worden niet aangepast.
+ */
+export async function verschuifBereik(
+  api: XlsxEditorApi,
+  blad: number,
+  sheetId: string,
+  bereik: Bereik,
+  richting: CelVerschuiving,
+) {
+  const h = api.handle;
+  const plan = verschuifPlan(bereik, h.selectionData(blad, 0, 0, "usedRange").usedRange, richting);
+  if (plan === "buiten") throw new Melding(melding("outOfRange"));
+  if (!plan) return;
+  const invoer = h.rangeCells(blad, bereikA1(plan.bron)).map((rij) => rij.map((c) => c.input));
+  await bewerk(api, [
+    { op: "setCellInputs", target: doel(sheetId, plan.doel), inputs: verschuifInvoer(invoer, plan) },
+  ]);
+}
+
+export async function cellenVerschuiven(api: XlsxEditorApi, richting: CelVerschuiving) {
+  const { blad, sheetId, bereik } = leesSelectie(api);
+  await verschuifBereik(api, blad, sheetId, bereik, richting);
+}
+
 function verborgen(api: XlsxEditorApi, blad: number, bereik: Bereik) {
   const uitvoer = api.handle.exportStructured({
     scope: [{ sheet: blad, range: bereikA1(bereik) }],
@@ -322,15 +358,18 @@ export async function bladInvoegen(api: XlsxEditorApi) {
   await gaNaarBlad(api, index);
 }
 
-export async function bladVerwijderen(api: XlsxEditorApi) {
-  const info = api.handle.sheetInfo();
-  const zichtbaar = leesBladZichtbaarheid(api.handle).filter(b => !b.verborgen);
-  if (zichtbaar.length < 2)
-    throw new Melding(melding("keepOneSheet"));
-  const index = info.activeSheet;
-  const doel = zichtbaar.find(b => b.index !== index)!.index;
-  await voerOpsUit(api, [{ type: "removeSheet", index }]);
-  await gaNaarBlad(api, doel > index ? doel - 1 : doel);
+/** Verwijdert het actieve blad, of alle opgegeven bladen in één stap. */
+export async function bladVerwijderen(api: XlsxEditorApi, bladen?: number[]) {
+  const weg = bladen?.length ? bladen : [api.handle.sheetInfo().activeSheet];
+  const doel = leesBladZichtbaarheid(api.handle).find(
+    (b) => !b.verborgen && !weg.includes(b.index),
+  )?.index;
+  if (doel === undefined) throw new Melding(melding("keepOneSheet"));
+  await voerOpsUit(
+    api,
+    [...weg].sort((a, b) => b - a).map((index) => ({ type: "removeSheet", index })),
+  );
+  await gaNaarBlad(api, doel - weg.filter((i) => i < doel).length);
 }
 
 export async function bladHernoemen(api: XlsxEditorApi, naam: string) {
@@ -382,7 +421,7 @@ export async function autoSomInvoegen(api: XlsxEditorApi) {
   if (!plan)
     throw new Melding(melding("autoSumNoNumbers"));
   if (plan.soort === "cel") {
-    await bewerk(api, [
+    await bewerk(api, groepsStappen(api.handle, [
       {
         op: "setFormulas",
         target: doel(sheetId, {
@@ -393,7 +432,7 @@ export async function autoSomInvoegen(api: XlsxEditorApi) {
         }),
         formulas: [[`SUM(${bereikA1(plan.bron)})`]],
       },
-    ]);
+    ]));
     api.selectCells(blad, { anchor: plan.doel, focus: plan.doel });
     return;
   }
@@ -402,7 +441,7 @@ export async function autoSomInvoegen(api: XlsxEditorApi) {
     formules.push(
       `SUM(${kolomLetters(c)}${plan.vanaf + 1}:${kolomLetters(c)}${plan.tot + 1})`,
     );
-  await bewerk(api, [
+  await bewerk(api, groepsStappen(api.handle, [
     {
       op: "setFormulas",
       target: doel(sheetId, {
@@ -413,7 +452,7 @@ export async function autoSomInvoegen(api: XlsxEditorApi) {
       }),
       formulas: [formules],
     },
-  ]);
+  ]));
 }
 
 const tekstveld = (element: Element | null): element is HTMLElement =>
@@ -443,7 +482,7 @@ export async function datumTijdInvoegen(api: XlsxEditorApi, tijd: boolean) {
     left: focus.col,
     right: focus.col,
   });
-  await bewerk(api, [
+  await bewerk(api, groepsStappen(api.handle, [
     {
       op: "setCellInputs",
       target,
@@ -454,18 +493,18 @@ export async function datumTijdInvoegen(api: XlsxEditorApi, tijd: boolean) {
       target,
       format: { type: "custom", pattern: tijd ? TIJDNOTATIE : DATUMNOTATIE },
     },
-  ]);
+  ]));
 }
 
 export async function datumnotatie(api: XlsxEditorApi) {
   const { sheetId, bereik } = leesSelectie(api);
-  await bewerk(api, [
+  await bewerk(api, groepsStappen(api.handle, [
     {
       op: "setNumberFormat",
       target: doel(sheetId, bereik),
       format: { type: "custom", pattern: DATUMNOTATIE },
     },
-  ]);
+  ]));
 }
 
 /** Klembord via de eigen toetsafhandeling van de engine. */
@@ -539,10 +578,91 @@ export async function gaNaar(api: XlsxEditorApi, tekst: string) {
   api.focus();
 }
 
-function treffers(api: XlsxEditorApi, zoek: string, hoofdletters: boolean) {
-  return zoek
-    ? api.handle.searchText(zoek, { caseSensitive: hoofdletters, limit: 10000 })
-    : [];
+/** Meer cellen doorzoeken we niet cel voor cel. */
+export const ZOEK_CELGRENS = 200_000;
+
+const zoekMelding = (sleutel: string) =>
+  new Melding(i18next.t(`ribbon:spreadsheet.dialogs.find.${sleutel}`) as string);
+
+/**
+ * Doorzoekt het gebruikte bereik van elk blad cel voor cel: de invoer
+ * (formuletekst) bij `inFormules`, anders de weergegeven tekst. Nodig voor
+ * zoeken in formules, reguliere expressies en hele woorden.
+ */
+export function zoekInCellen(
+  api: XlsxEditorApi,
+  zoek: string,
+  hoofdletters: boolean,
+  opties: ZoekOpties,
+): XlsxTextMatch[] {
+  let patroon: RegExp;
+  try {
+    patroon = zoekPatroon(zoek, hoofdletters, opties);
+  } catch {
+    throw zoekMelding("invalidPattern");
+  }
+  const h = api.handle;
+  const info = h.sheetInfo();
+  const uit: XlsxTextMatch[] = [];
+  let cellen = 0;
+  for (let sheet = 0; sheet < info.sheetNames.length; sheet++) {
+    if (opties.ditBlad && sheet !== info.activeSheet) continue;
+    let b: Bereik | null | undefined;
+    try {
+      b = h.selectionData(sheet, 0, 0, "usedRange").usedRange;
+    } catch {
+      b = null;
+    }
+    if (!b) continue;
+    const { top, left } = b;
+    cellen += (b.bottom - top + 1) * (b.right - left + 1);
+    if (cellen > ZOEK_CELGRENS) throw zoekMelding("tooManyCells");
+    const sheetId = info.sheetIds[sheet];
+    let teksten: string[][];
+    if (opties.inFormules) {
+      teksten = h.rangeCells(sheet, bereikA1(b)).map((rij) => rij.map((c) => c.input));
+    } else {
+      const lezing = h.readCells({ ranges: [doel(sheetId, b)] });
+      teksten = lezing.ok
+        ? (lezing.ranges[0]?.cells ?? []).map((rij) => rij.map((c) => c.displayText))
+        : [];
+    }
+    teksten.forEach((rij, r) =>
+      rij.forEach((tekst, c) => {
+        if (!tekst || !patroon.test(opties.heleCel ? tekst.trim() : tekst)) return;
+        const row = top + r;
+        const col = left + c;
+        uit.push({
+          sheet,
+          sheetId,
+          sheetName: info.sheetNames[sheet],
+          row,
+          col,
+          a1: `${kolomLetters(col)}${row + 1}`,
+          text: tekst,
+        });
+      }),
+    );
+  }
+  return uit;
+}
+
+function treffers(
+  api: XlsxEditorApi,
+  zoek: string,
+  hoofdletters: boolean,
+  opties?: ZoekOpties,
+) {
+  if (!zoek) return [];
+  if (opties?.inFormules || opties?.regex || opties?.heleWoorden)
+    return zoekInCellen(api, zoek, hoofdletters, opties);
+  return filterTreffers(
+    api.handle.searchText(zoek, { caseSensitive: hoofdletters, limit: 10000 }),
+    zoek,
+    hoofdletters,
+    opties,
+    api.handle.sheetInfo().activeSheet,
+  );
 }
 
 function huidige(api: XlsxEditorApi) {
@@ -577,8 +697,9 @@ export async function zoekVolgende(
   zoek: string,
   hoofdletters: boolean,
   terug = false,
+  opties?: ZoekOpties,
 ) {
-  const lijst = treffers(api, zoek, hoofdletters);
+  const lijst = treffers(api, zoek, hoofdletters, opties);
   if (!lijst.length) return null;
   const hier = huidige(api);
   const treffer = terug
@@ -594,10 +715,18 @@ function vervangStap(
   zoek: string,
   door: string,
   hoofdletters: boolean,
+  opties?: ZoekOpties,
 ): XlsxEditStep | null {
   const cel = api.handle.cell(treffer.sheet, treffer.row, treffer.col);
-  if (cel.isFormula) return null;
-  const nieuw = vervangTekst(cel.input, zoek, door, hoofdletters);
+  if (cel.isFormula && !opties?.inFormules) return null;
+  const nieuw = vervangTekst(
+    cel.input,
+    zoek,
+    door,
+    hoofdletters,
+    opties?.regex,
+    opties?.heleWoorden,
+  );
   if (nieuw === null) return null;
   return {
     op: "setCellInputs",
@@ -617,16 +746,17 @@ export async function vervangHuidige(
   zoek: string,
   door: string,
   hoofdletters: boolean,
+  opties?: ZoekOpties,
 ) {
   const hier = huidige(api);
-  const treffer = treffers(api, zoek, hoofdletters).find(
+  const treffer = treffers(api, zoek, hoofdletters, opties).find(
     (t) => t.sheet === hier.sheet && t.row === hier.row && t.col === hier.col,
   );
-  const stap = treffer && vervangStap(api, treffer, zoek, door, hoofdletters);
+  const stap = treffer && vervangStap(api, treffer, zoek, door, hoofdletters, opties);
   if (stap) await bewerk(api, [stap]);
   return {
     vervangen: Boolean(stap),
-    volgende: await zoekVolgende(api, zoek, hoofdletters),
+    volgende: await zoekVolgende(api, zoek, hoofdletters, false, opties),
   };
 }
 
@@ -635,10 +765,11 @@ export async function allesVervangen(
   zoek: string,
   door: string,
   hoofdletters: boolean,
+  opties?: ZoekOpties,
 ) {
-  const lijst = treffers(api, zoek, hoofdletters);
+  const lijst = treffers(api, zoek, hoofdletters, opties);
   const stappen = lijst
-    .map((t) => vervangStap(api, t, zoek, door, hoofdletters))
+    .map((t) => vervangStap(api, t, zoek, door, hoofdletters, opties))
     .filter((stap): stap is XlsxEditStep => stap !== null);
   await bewerk(api, stappen);
   return {

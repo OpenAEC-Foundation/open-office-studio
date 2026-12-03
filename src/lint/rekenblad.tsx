@@ -81,6 +81,7 @@ import {
   RibbonFout,
 } from "../Ribbon";
 import { useDocumentZoom, type ZoomKoppeling } from "../useDocumentZoom";
+import { SplitsKnop } from "../rekenblad/SplitsVenster";
 import { gebruikteBreedte } from "../rekenblad/passend";
 import { C, CK, CL, Geschiedenis, Zoom } from "./gedeeld";
 import { useEditorApi, zichtbaarElement } from "./editorApi";
@@ -96,6 +97,7 @@ import {
   datumTijdInvoegen,
   fixeren,
   gaNaarBlad,
+  cellenVerschuiven,
   kolommenInvoegen,
   kolommenVerwijderen,
   kolommenZichtbaarheid,
@@ -459,6 +461,22 @@ function Cellen({ uit }: { uit: boolean }) {
           />
         </div>
       </Groep>
+      <Groep naam={t("spreadsheet.groups.cells")}>
+        <div className="ribbon-stapel">
+          <A
+            naam={t("spreadsheet.commands.insertCellsShiftRight")}
+            icoon={ArrowRightToLine}
+            uit={uit}
+            doe={(api) => cellenVerschuiven(api, "rechts")}
+          />
+          <A
+            naam={t("spreadsheet.commands.insertCellsShiftDown")}
+            icoon={ArrowDownToLine}
+            uit={uit}
+            doe={(api) => cellenVerschuiven(api, "omlaag")}
+          />
+        </div>
+      </Groep>
     </>
   );
 }
@@ -466,9 +484,12 @@ function Cellen({ uit }: { uit: boolean }) {
 export function RekenbladRibbon({
   bestand,
   zoomKoppeling,
+  splitsSleutel,
 }: {
   bestand: () => void;
   zoomKoppeling?: ZoomKoppeling;
+  /** Het document waarvoor de gesplitste weergave wordt onthouden (#60). */
+  splitsSleutel?: string;
 }) {
   const { t } = useTranslation("ribbon");
   const zoom = useXlsxCommand("zoom"),
@@ -891,6 +912,20 @@ export function RekenbladRibbon({
                       doe={kolommenVerwijderen}
                     />
                   </div>
+                  <div className="ribbon-stapel">
+                    <A
+                      naam={t("spreadsheet.commands.deleteCellsShiftLeft")}
+                      icoon={Trash2}
+                      uit={uit}
+                      doe={(a) => cellenVerschuiven(a, "links")}
+                    />
+                    <A
+                      naam={t("spreadsheet.commands.deleteCellsShiftUp")}
+                      icoon={Trash2}
+                      uit={uit}
+                      doe={(a) => cellenVerschuiven(a, "omhoog")}
+                    />
+                  </div>
                 </Groep>
                 <Groep naam={t("spreadsheet.groups.hide")}>
                   <div className="ribbon-stapel">
@@ -1067,6 +1102,7 @@ export function RekenbladRibbon({
                       doe={(a) => fixeren(a, "kolom")}
                     />
                   </div>
+                  {splitsSleutel !== undefined && <SplitsKnop sleutel={splitsSleutel} uit={!api} />}
                 </Groep>
                 <RasterGroep />
                 {navigator}

@@ -1,0 +1,339 @@
+{
+  "date": "2026-11-30",
+  "result": "NOT REPRODUCED; original cause remains INCONCLUSIVE, not resolved",
+  "run": {
+    "id": 46390716678,
+    "job": 141752184165,
+    "attempt": 1,
+    "head": "cb909a092cde9b17e911802f2e13da9111c9c37b",
+    "startedAt": "2026-11-30T09:27:42Z",
+    "completedAt": "2026-11-30T09:31:15Z",
+    "url": "https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/46390716678"
+  },
+  "application": {
+    "commit": "55f303a170221ff518917cf0129149d9de842b42",
+    "tree": "229acc7e2df25daa42396ffc53ed12774b18b4b9",
+    "version": "2026.48.2",
+    "installerSha256": "b5d03bfe1438c08f69a3d9fc72542179ad6a0ecb3fd69321c20427abf7286b3e",
+    "payloadEqualsInstalledSha256": "a3ad9a30e433a4a8a14eae705b27f2665af39759324be951c00b5bc12aa0e6d4",
+    "signature": "Explicit unsigned DEV package, four current NotSigned observations"
+  },
+  "reviewedQA": {
+    "approvedCodeCommit": "070bf0d1bf2364e3fd652f656dc5c28d390a1382",
+    "approvedCodeTree": "bb9b7e2af1efb49c539017e2410ef0e84ad26905",
+    "independentReviewReceiptSha256": "0f26f1b5b28693bd2a07843b23fa4ecacaf8da7af64a87b71ae2ec9ec63937c5",
+    "sourceGitBlobSha256": {
+      "scripts/windows-saveas-native-20261130.mjs": "eb83ff5e2bdd753dd6eafd9d7f77781b818a0b9ec243477806832f719044734d",
+      "scripts/windows-saveas-case-20261130.mjs": "c814ebbfbeea2bfed85dc52293eb053bb26b69742af147a9de01f2c8f2d589fd",
+      "scripts/windows-saveas-arms-20261130.mjs": "78101e50c71f33ffd22965ce9655d709f0769e72b94b1181587fd7757ae3c3e8",
+      "scripts/windows-saveas-budget-20261130.mjs": "1f69d29211d1ff3b387342dc092f22ad987d41e69a1e76049d2a6f87a17ea827",
+      "scripts/windows-388-zip-member-20261130.py": "173ae0e6464068a06aa4348b931ab517e0cd134b7e35c7ec3fda2d9801625a64",
+      "scripts/runtime-webview2-388-20261130.ps1": "de106d6daaeb3c03420a4dca5f823dd943e500948bcd5a6151f3171f16157e46",
+      "docs/tests/windows-saveas-investigation-20261130/plan.json": "2306005f57050254dda0532add7ed5ecc586fedd06ce2a501d1f315b9e4a658b",
+      ".github/workflows/windows-saveas-investigation-20261130.yml": "3f5335d27ba839bda1a0a8884c536b38dd592044e45733838356614be378c5f8"
+    }
+  },
+  "artifact": {
+    "id": 15364025915,
+    "bytes": 85848,
+    "sha256": "72bfaf9b9f9afcf82f10a96b3147ce3fa83c38fb75d7a70f0a513adf4b3f1df6",
+    "expiresAt": "2027-02-28T09:27:40Z"
+  },
+  "rawReportSha256": "daa25d281fb3e38bef7e9ac34a1e0a29b4d1c0a97345b1e7bd893bba47c05edb",
+  "fixtureSha256": "b177a8efd83ce0c764b5165f6ffd22b562a590516a139690109663545dfc67cf",
+  "sameFixtureAndPrivateProfileAcrossFourRounds": true,
+  "phases": [
+    {
+      "round": 1,
+      "arm": "fast",
+      "name": "prefix-save",
+      "pid": 3180,
+      "directSave": "persisted",
+      "keyUpCtrl": true,
+      "keyUpShift": false,
+      "inputStartedAt": 1796030989005,
+      "terminalAt": 1796030990010,
+      "ownerStartedAt": 1796030990019,
+      "ownerEndedAt": 1796030995987
+    },
+    {
+      "round": 1,
+      "arm": "fast",
+      "name": "reopen-remove-save",
+      "pid": 1384,
+      "directSave": "persisted",
+      "keyUpCtrl": true,
+      "keyUpShift": false,
+      "inputStartedAt": 1796031004693,
+      "terminalAt": 1796031005791,
+      "ownerStartedAt": 1796031005797,
+      "ownerEndedAt": 1796031007472
+    },
+    {
+      "round": 2,
+      "arm": "owner-observed",
+      "name": "prefix-save",
+      "pid": 1716,
+      "directSave": "persisted",
+      "keyUpCtrl": true,
+      "keyUpShift": false,
+      "inputStartedAt": 1796031015253,
+      "terminalAt": 1796031016588,
+      "ownerStartedAt": 1796031013654,
+      "ownerEndedAt": 1796031015250
+    },
+    {
+      "round": 2,
+      "arm": "owner-observed",
+      "name": "reopen-remove-save",
+      "pid": 2896,
+      "directSave": "persisted",
+      "keyUpCtrl": true,
+      "keyUpShift": false,
+      "inputStartedAt": 1796031025110,
+      "terminalAt": 1796031026153,
+      "ownerStartedAt": 1796031023384,
+      "ownerEndedAt": 1796031025102
+    },
+    {
+      "round": 3,
+      "arm": "fast",
+      "name": "prefix-save",
+      "pid": 3020,
+      "directSave": "persisted",
+      "keyUpCtrl": true,
+      "keyUpShift": false,
+      "inputStartedAt": 1796031032917,
+      "terminalAt": 1796031034081,
+      "ownerStartedAt": 1796031034088,
+      "ownerEndedAt": 1796031036173
+    },
+    {
+      "round": 3,
+      "arm": "fast",
+      "name": "reopen-remove-save",
+      "pid": 5220,
+      "directSave": "persisted",
+      "keyUpCtrl": true,
+      "keyUpShift": false,
+      "inputStartedAt": 1796031043344,
+      "terminalAt": 1796031044339,
+      "ownerStartedAt": 1796031044346,
+      "ownerEndedAt": 1796031046094
+    },
+    {
+      "round": 4,
+      "arm": "owner-observed",
+      "name": "prefix-save",
+      "pid": 4920,
+      "directSave": "persisted",
+      "keyUpCtrl": true,
+      "keyUpShift": false,
+      "inputStartedAt": 1796031054661,
+      "terminalAt": 1796031055864,
+      "ownerStartedAt": 1796031052939,
+      "ownerEndedAt": 1796031054657
+    },
+    {
+      "round": 4,
+      "arm": "owner-observed",
+      "name": "reopen-remove-save",
+      "pid": 3184,
+      "directSave": "persisted",
+      "keyUpCtrl": true,
+      "keyUpShift": false,
+      "inputStartedAt": 1796031064111,
+      "terminalAt": 1796031065137,
+      "ownerStartedAt": 1796031062406,
+      "ownerEndedAt": 1796031064104
+    }
+  ],
+  "processes": [
+    {
+      "pid": 3180,
+      "nativeStartedAt": 1796030976038,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796030996193
+      },
+      "freshNativeLifetime": true,
+      "cdpOwned": true,
+      "newWorkingFileTokenAndMatchingSave": true,
+      "saveResponse": "opgeslagen",
+      "observationControl": true
+    },
+    {
+      "pid": 1384,
+      "nativeStartedAt": 1796030996250,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796031007584
+      },
+      "freshNativeLifetime": true,
+      "cdpOwned": true,
+      "newWorkingFileTokenAndMatchingSave": true,
+      "saveResponse": "opgeslagen",
+      "observationControl": true
+    },
+    {
+      "pid": 1716,
+      "nativeStartedAt": 1796031007729,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796031016760
+      },
+      "freshNativeLifetime": true,
+      "cdpOwned": true,
+      "newWorkingFileTokenAndMatchingSave": true,
+      "saveResponse": "opgeslagen",
+      "observationControl": true
+    },
+    {
+      "pid": 2896,
+      "nativeStartedAt": 1796031016855,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796031026297
+      },
+      "freshNativeLifetime": true,
+      "cdpOwned": true,
+      "newWorkingFileTokenAndMatchingSave": true,
+      "saveResponse": "opgeslagen",
+      "observationControl": true
+    },
+    {
+      "pid": 3020,
+      "nativeStartedAt": 1796031026433,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796031036345
+      },
+      "freshNativeLifetime": true,
+      "cdpOwned": true,
+      "newWorkingFileTokenAndMatchingSave": true,
+      "saveResponse": "opgeslagen",
+      "observationControl": true
+    },
+    {
+      "pid": 5220,
+      "nativeStartedAt": 1796031036436,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796031046241
+      },
+      "freshNativeLifetime": true,
+      "cdpOwned": true,
+      "newWorkingFileTokenAndMatchingSave": true,
+      "saveResponse": "opgeslagen",
+      "observationControl": true
+    },
+    {
+      "pid": 4920,
+      "nativeStartedAt": 1796031046354,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796031056020
+      },
+      "freshNativeLifetime": true,
+      "cdpOwned": true,
+      "newWorkingFileTokenAndMatchingSave": true,
+      "saveResponse": "opgeslagen",
+      "observationControl": true
+    },
+    {
+      "pid": 3184,
+      "nativeStartedAt": 1796031056120,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796031065264
+      },
+      "freshNativeLifetime": true,
+      "cdpOwned": true,
+      "newWorkingFileTokenAndMatchingSave": true,
+      "saveResponse": "opgeslagen",
+      "observationControl": true
+    }
+  ],
+  "independentFinalXML": {
+    "cells": [
+      "plain alpha",
+      "bold control",
+      "ASCII token",
+      "hard\u000bline",
+      "left\tright",
+      "split\nparagraph",
+      "keep six",
+      "keep seven",
+      "keep eight"
+    ],
+    "tableCount": 1,
+    "rowCount": 3,
+    "cellCount": 9,
+    "manualBreaks": 1,
+    "tabs": 1,
+    "twoParagraphControl": true,
+    "boldControl": true,
+    "sha256": "a53f51d8901e8c11e39d1a9e93f54f3bb3310c78f032364d3a82ffd053cdfa35"
+  },
+  "timing": {
+    "interactionMs": 89373,
+    "maxInteractionMs": 600000,
+    "cleanupMs": 5493,
+    "maxCleanupMs": 60000
+  },
+  "observationVerdict": {
+    "eightDirectSaves": true,
+    "allEightKeyUpCtrlWithoutShift": true,
+    "eightFreshTokensAndSuccessfulWrites": true,
+    "noSaveAsDialogObserved": true,
+    "armSeparationVerifiedFromRuntimeTimestamps": true,
+    "noObserverErrors": true,
+    "limits": [
+      "The handled S-keydown may be stopped before the late passive observer; keyup is observed.",
+      "Four ordered rounds on one host retain cache/order effects, and passive instrumentation can perturb timing.",
+      "Successful fast rounds do not establish the cause of the original run, whose modifier/IPC/owner observations were absent."
+    ]
+  },
+  "originalEvidence": {
+    "failureRun": 46383040594,
+    "status": "FAIL unchanged; SaveAs anomaly before #388",
+    "later388Run": 46385558367,
+    "status388": "bounded PASS unchanged"
+  },
+  "issueDecision": {
+    "created": false,
+    "reopened": false,
+    "reason": "No qualified new product failure reproduced or causal diagnosis established; no driver fault is claimed either.",
+    "duplicateBodiesRead": [
+      15,
+      153
+    ],
+    "searches": "Open and closed SaveAs/working file/save dialog/Ctrl+S/token/opslaan-als queries reviewed"
+  },
+  "cleanup": {
+    "startedAt": 1796031065392,
+    "ownedAppsClosed": true,
+    "policyRestored": true,
+    "uninstallerExited": true,
+    "finishedAt": 1796031070885,
+    "maxBudgetMs": 60000,
+    "localComputerUseOrRecordingStarted": false,
+    "limit": "Uninstaller exit is recorded; no separate remaining-file inventory is claimed."
+  },
+  "scope": {
+    "sourceEdits": false,
+    "appBuild": false,
+    "additionalHostOrRetry": false,
+    "mainTagPublicationWrites": false,
+    "localUserPcGuiOrRecording": false,
+    "futureAutomaticResume": false
+  }
+}

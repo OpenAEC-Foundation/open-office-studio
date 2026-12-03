@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { geselecteerdeAfbeelding } from "./opdrachten";
+import { ZWEVEND, ankerAlinea } from "./logica";
 import {
   beeldGeometrie,
   beeldmaat,
@@ -100,5 +102,33 @@ describe("beeldmaat uit bytes", () => {
     const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 4, 0, 0, 0xff, 0xc0, 0, 11, 8, 0, 30, 0, 50, 3, 0, 0, 0]);
     expect(beeldmaat(jpeg)).toEqual({ breedte: 50, hoogte: 30 });
     expect(beeldmaat(new Uint8Array([1, 2, 3]))).toBeNull();
+  });
+});
+
+describe("anker van een zwevende afbeelding (#49)", () => {
+  const sessie = (wrapType: string | undefined, selectie = [3, 4]) =>
+    ({
+      selection: () => ({
+        anchor: { story: "body", paraId: "p2", offset: selectie[0] },
+        head: { story: "body", paraId: "p2", offset: selectie[1] },
+      }),
+      storySegments: () => [
+        { kind: "text", text: "een" },
+        { kind: "pilcrow", paraId: "p1" },
+        { kind: "text", text: "abc" },
+        { kind: "embed", embedKind: "image", payload: { wrapType, width: 10, height: 10 } },
+        { kind: "pilcrow", paraId: "p2" },
+      ],
+    }) as never;
+
+  it("wijst naar het begin van de alinea die het zwevende beeld bevat", () => {
+    for (const wrap of ZWEVEND)
+      expect(ankerAlinea(geselecteerdeAfbeelding(sessie(wrap)))).toEqual({ story: "body", paraId: "p2", offset: 0 });
+  });
+  it("geeft geen anker voor een beeld in de tekstregel of zonder beeldselectie", () => {
+    expect(ankerAlinea(geselecteerdeAfbeelding(sessie("inline")))).toBeNull();
+    expect(ankerAlinea(geselecteerdeAfbeelding(sessie(undefined)))).toBeNull();
+    expect(ankerAlinea(geselecteerdeAfbeelding(sessie("square", [1, 2])))).toBeNull();
+    expect(ankerAlinea(null)).toBeNull();
   });
 });

@@ -1043,22 +1043,35 @@
     "duplicate": "Monista",
     "undo": "Kumoa",
     "invite": "Kutsu",
+    "inviteSubject": "Kutsu: {{title}} — {{date}}",
     "inviteTitle": "Lähetä tapahtuma kutsuna (.ics) sähköpostilla",
+    "print": "Tulosta",
+    "printTitle": "Tulosta näkyvä kalenterinäkymä",
     "import": {
       "action": "Tuo",
       "title": "Tuo .ics-tiedosto kalenteriin",
       "failed": "Tiedostoa {{name}} ei voitu lukea kalenterina.",
-      "done": "Kalenteri päivitetty: {{added}} uutta, {{updated}} päivitetty, {{removed}} poistettu, {{skipped}} ohitettu."
+      "done": "Kalenteri päivitetty: {{added}} uutta, {{updated}} päivitetty, {{removed}} poistettu, {{skipped}} ohitettu.",
+      "previewText": "Uusia {{added}}, päivitettyjä {{updated}}, poistettuja {{removed}}."
     },
     "export": {
       "action": "Vie",
       "title": "Tallenna koko kalenteri .ics-tiedostona",
       "empty": "Kalenteri on tyhjä; vietävää ei ole.",
-      "fileName": "kalenteri"
+      "fileName": "kalenteri",
+      "all": "Koko kalenteri",
+      "selected": "Vain valittu tapaaminen",
+      "everything": "Kaikki kalenterit",
+      "oneCalendar": "Vain tämä kalenteri"
     },
     "sidePane": "Sivupaneeli",
     "calendars": "Kalenterit",
     "localCalendar": "Tässä tietokoneessa",
+    "timeZone": {
+      "label": "Aikavyöhyke",
+      "system": "Järjestelmä ({{zone}})",
+      "hint": "Ajat näytetään vyöhykkeellä {{system}}; vienti käyttää vyöhykettä {{zone}}."
+    },
     "weekNumber": "Viikko {{week}}",
     "empty": "Ei tapahtumia tällä jaksolla. Luo tapahtuma kaksoisnapsauttamalla tai vetämällä ruudukossa.",
     "allDay": "Koko päivän",
@@ -1071,10 +1084,34 @@
       "seriesText": "”{{title}}” on toistuva tapahtuma. Mitä haluat poistaa?",
       "series": "Koko sarja",
       "occurrence": "Vain tämä kerta",
-      "confirm": "Poista"
+      "confirm": "Poista",
+      "following": "Tämä ja seuraavat"
     },
     "addToCalendar": "Lisää kalenteriin",
     "addToCalendarTitle": "Lisää tämä kutsu kalenteriisi",
+    "invitation": {
+      "accept": "Hyväksy",
+      "decline": "Hylkää",
+      "status": {
+        "ACCEPTED": "Hyväksytty",
+        "TENTATIVE": "Alustava",
+        "DECLINED": "Hylätty",
+        "NONE": "Ei vielä vastausta"
+      },
+      "cancelText": "Osallistujat on kutsuttu tähän tapahtumaan. Haluatko lähettää heille peruutuksen?",
+      "cancelSkip": "Älä lähetä",
+      "cancelSend": "Lähetä peruutus",
+      "cancelSubject": "Peruttu: {{title}}",
+      "updateText": "Tämän tapahtuman aika tai paikka on muuttunut. Haluatko lähettää osallistujille päivitetyn kutsun?",
+      "updateSend": "Lähetä päivitys",
+      "updateSubject": "Päivitetty: {{title}}",
+      "free": "Olet vapaana",
+      "conflicts": "Päällekkäisyyksiä kalenterisi tapahtumien kanssa: {{count}}",
+      "notInvited": "Et ole osallistujaluettelossa",
+      "privateText": "Tämä tapahtuma on yksityinen. Haluatko sisällyttää kuvauksen ja paikan kutsuun?",
+      "privateInclude": "Sisällytä",
+      "privateOmit": "Jätä pois"
+    },
     "dialog": {
       "newTitle": "Uusi tapahtuma",
       "editTitle": "Tapahtuma",
@@ -1090,7 +1127,33 @@
       "timeZone": "Ajat on muunnettu aikavyöhykkeestä {{zone}}.",
       "attendees": "Osallistujat (sähköpostiosoitteet)",
       "organizer": "Järjestäjä: {{email}}",
-      "description": "Kuvaus"
+      "description": "Kuvaus",
+      "private": "Yksityinen",
+      "showAs": "Näytä tilana",
+      "color": "Väri",
+      "colors": {
+        "none": "Ei väriä",
+        "red": "Punainen",
+        "orange": "Oranssi",
+        "yellow": "Keltainen",
+        "green": "Vihreä",
+        "teal": "Turkoosi",
+        "blue": "Sininen",
+        "purple": "Violetti",
+        "gray": "Harmaa"
+      },
+      "busy": "Varattu",
+      "free": "Vapaa",
+      "reminder": "Muistutus",
+      "reminderNone": "Ei mitään",
+      "reminderAtStart": "Alkaessa",
+      "reminderMinutes": "{{n}} min ennen",
+      "reminderHours": "{{n}} t ennen",
+      "reminderDay": "1 päivä ennen",
+      "scopeFollowing": "Tämä ja seuraavat",
+      "tentative": "Alustava",
+      "away": "Poissa",
+      "saveAndInvite": "Tallenna ja kutsu"
     },
     "repeat": {
       "label": "Toista",
@@ -1106,6 +1169,18 @@
       "until": "Toista asti",
       "untilHint": "Jätä tyhjäksi, jos päättymispäivää ei ole",
       "fromFile": "Tämä sarja noudattaa tiedoston sääntöä. Kalenteri näyttää vain ensimmäisen kerran ja kirjoittaa säännön takaisin muuttamattomana.",
+      "fromFileCalculated": "Tämä sarja noudattaa tiedoston sääntöä. Kalenteri näyttää kaikki esiintymät, mutta sääntöä ei voi muuttaa tässä.",
+      "every": "Joka",
+      "units": {
+        "dag": "päivä",
+        "week": "viikko",
+        "maand": "kuukausi",
+        "jaar": "vuosi"
+      },
+      "onDays": "Päivinä",
+      "monthDay": "Kuukauden päivä",
+      "onDate": "Päivä {{date}}",
+      "count": "Kertojen määrä",
       "nth": {
         "1": "ensimmäinen",
         "2": "toinen",
@@ -1114,6 +1189,95 @@
         "5": "viides",
         "last": "viimeinen"
       }
+    },
+    "meeting": {
+      "add": "Lisää videokokous",
+      "server": "Palvelin",
+      "room": "Huoneen nimi",
+      "insert": "Lisää linkki",
+      "join": "Liity",
+      "joinVia": "Liity palvelulla {{service}}",
+      "none": "Tapahtumassa ei ole kokouslinkkiä",
+      "invalid": "Anna kelvollinen https-palvelin ja huoneen nimi."
+    },
+    "reminderDue": "Muistutus: {{title}} klo {{time}}",
+    "calendar": {
+      "field": "Kalenteri",
+      "new": "Uusi kalenteri",
+      "edit": "Muokkaa kalenteria",
+      "name": "Nimi",
+      "deleteTitle": "Poista kalenteri",
+      "deleteText": "Poistetaanko kalenteri ”{{name}}”? Sen tapahtumat ({{n}}) siirtyvät kalenteriin ”{{target}}”.",
+      "importInto": "Tuo kalenteriin",
+      "noneShown": "Yhtään kalenteria ei näytetä. Valitse jokin sivupaneelista.",
+      "kindLocal": "Paikallinen",
+      "kindSubscriptions": "Tilaukset",
+      "kindServer": "Palvelin",
+      "showAll": "Näytä kaikki",
+      "hideAll": "Piilota kaikki",
+      "legend": "Näytetyt kalenterit"
+    },
+    "subscription": {
+      "action": "Tilaa…",
+      "title": "Tilaa kalenteri",
+      "address": "Osoite",
+      "addressHint": "Julkisen kalenterin https://- tai webcal://-osoite. Tavallinen http ja kirjautumistietoja sisältävät osoitteet hylätään.",
+      "invalidAddress": "Anna https://- tai webcal://-osoite ilman kirjautumistietoja.",
+      "confirm": "Tilaa",
+      "refresh": "Päivitä",
+      "unsubscribe": "Peru tilaus",
+      "unsubscribeText": "Perutaanko kalenterin ”{{name}}” tilaus? Tallennetut tapahtumat poistetaan tästä laitteesta.",
+      "readOnly": "Vain luku",
+      "refreshed": "Päivitetty: {{time}}",
+      "notYet": "Ei vielä haettu",
+      "errorNetwork": "Kalenteria ei voitu hakea. Yhteyttä ei ole, tai palvelin ei salli pyyntöjä tästä sovelluksesta (cross-origin).",
+      "errorStatus": "Palvelin vastasi HTTP-tilalla {{status}}.",
+      "errorContent": "Tämä osoite ei palauta kalenteritietoja.",
+      "test": "Testaa",
+      "testResult": "Löydettyjä kohteita: {{count}}",
+      "interval": "Päivitysväli",
+      "intervals": {
+        "m15": "15 minuutin välein",
+        "m30": "30 minuutin välein",
+        "h1": "Tunnin välein",
+        "h6": "6 tunnin välein",
+        "d1": "Päivittäin"
+      },
+      "auth": "Kirjautuminen",
+      "authNone": "Ei mitään – julkinen kalenteri",
+      "authBasic": "Käyttäjätunnus ja salasana"
+    },
+    "caldav": {
+      "action": "Yhdistä CalDAV-kalenteri…",
+      "title": "Yhdistä CalDAV-kalenteri",
+      "server": "Palvelimen osoite",
+      "user": "Käyttäjätunnus",
+      "password": "Salasana",
+      "passwordHint": "Salasana tallennetaan käyttöjärjestelmän avainnippuun eikä minnekään muualle.",
+      "find": "Etsi kalenterit",
+      "choose": "Mitkä kalenterit haluat näyttää?",
+      "connect": "Yhdistä",
+      "none": "Tästä osoitteesta ei löytynyt kalentereita.",
+      "invalidAddress": "Anna https://-osoite, käyttäjätunnus ja salasana.",
+      "errorAuth": "Kirjautuminen hylättiin. Tarkista käyttäjätunnus ja salasana.",
+      "errorNetwork": "Palvelimeen ei saada yhteyttä tai se ohjaa toiseen osoitteeseen.",
+      "errorKeychain": "Käyttöjärjestelmän avainnippu ei ole käytettävissä; salasanaa ei voi tallentaa turvallisesti.",
+      "conflict": "Joku muu on muuttanut kohdetta ”{{title}}” palvelimella. Palvelimen versio on palautettu; omaa muutostasi ei tallennettu.",
+      "writeFailed": "Kohdetta ”{{title}}” ei voitu kirjoittaa palvelimelle: {{detail}}",
+      "removeText": "Lopetetaanko kalenterin ”{{name}}” näyttäminen? Tapahtumat säilyvät palvelimella."
+    },
+    "task": {
+      "new": "Uusi tehtävä",
+      "edit": "Tehtävä",
+      "list": "Tehtävät",
+      "due": "Määräpäivä",
+      "done": "Valmis",
+      "none": "Ei avoimia tehtäviä"
+    },
+    "sidePaneWidth": "Sivupaneelin leveys",
+    "search": {
+      "label": "Hae tapaamisia",
+      "none": "Tapaamisia ei löytynyt"
     }
   }
 }

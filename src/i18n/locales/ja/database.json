@@ -77,6 +77,10 @@
       "buildFailed": "The working copy could not be built: {{error}} You are now viewing the database read-only.",
       "createFailed": "The database could not be created: {{error}}",
       "exportFailed": "Export failed: {{error}}",
+      "importFailed": "インポートに失敗しました: {{error}}",
+      "csvEmpty": "CSV ファイルにデータがありません。",
+      "linkFailed": "リンクされたファイルを読み込めませんでした: {{error}}",
+      "linkEmpty": "ファイルにデータがありません。",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -110,7 +114,11 @@
       "moduleSaved": "Module ‘{{name}}’ saved in the working copy.",
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
-      "tableCreated": "Table ‘{{name}}’ created."
+      "tableCreated": "Table ‘{{name}}’ created.",
+      "csvImported": "‘{{file}}’ をテーブル ‘{{name}}’ としてインポートしました: {{rows}} 行、{{fields}} フィールド。",
+      "linked": "‘{{file}}’ をテーブル ‘{{name}}’ としてリンクしました: {{rows}} 行。",
+      "linkRefreshed": "‘{{name}}’ を ‘{{file}}’ から更新しました: {{rows}} 行。",
+      "unlinked": "‘{{name}}’ は独立したテーブルになりました。‘{{file}}’ とのリンクは解除されました。"
     },
     "exportKind": {
       "export": "Export",
@@ -148,6 +156,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "リンクされたファイル",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -187,9 +196,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "リンクされたファイル · 読み取り専用 · {{file}}",
+      "unlink": "リンクを解除",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "‘{{file}}’ をリンク",
+      "name": "テーブル名",
+      "sheet": "シート",
+      "delimiter": "区切り文字",
+      "delimiterAuto": "自動",
+      "delimiterTab": "タブ",
+      "header": "先頭行をフィールド名として使う",
+      "nameTaken": "この名前は既に使われているか、使用できない文字 ([ ] ` \") を含んでいます。"
     },
     "newTable": "New table",
     "query": {
@@ -227,6 +248,7 @@
       "noUploads": "No uploads · VBA only on request"
     },
     "fileInput": "Choose a database or working copy",
+    "csvInput": "CSV ファイルを選択",
     "closeMessage": "Close message",
     "less": "Less",
     "more": "More",
@@ -292,6 +314,12 @@
     "export": "Export",
     "csv": "CSV",
     "csvTitle": "Current table or query result as CSV",
+    "import": "インポート",
+    "importCsvTitle": "CSV ファイルを新しいテーブルとしてインポート",
+    "link": "リンク",
+    "linkFile": "ファイル",
+    "linkFileTitle": "CSV またはスプレッドシート ファイルをリンク…",
+    "refreshLinksTitle": "リンクされたすべてのファイルを再読み込み",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",
@@ -621,6 +649,17 @@
       "chooseTables": "Choose both tables.",
       "chooseFields": "Choose a field on both sides.",
       "selfReference": "A field cannot refer to itself."
+    },
+    "diagram": {
+      "view": "表示",
+      "list": "一覧",
+      "diagram": "ダイアグラム",
+      "label": "リレーションシップ図",
+      "zoomIn": "拡大",
+      "zoomOut": "縮小",
+      "fit": "全体表示",
+      "export": "画像としてエクスポート",
+      "hint": "テーブルをドラッグして移動し、背景をドラッグして表示をスクロールします。Ctrl キーとマウスホイールで拡大・縮小します。"
     }
   },
   "tableView": {
@@ -638,6 +677,10 @@
     "searchPlaceholder": "Search text fields…",
     "addRow": "Add row",
     "refresh": "Refresh",
+    "undo": "元に戻す",
+    "redo": "やり直す",
+    "undoFailed": "元に戻せませんでした: {{error}}",
+    "redoFailed": "やり直せませんでした: {{error}}",
     "newRow": "New row",
     "automatic": "(automatic)",
     "datePlaceholder": "dd-mm-yyyy",
@@ -667,7 +710,9 @@
       "deleted": "Field ‘{{field}}’ deleted",
       "added": "Field ‘{{field}}’ added",
       "keySet": "Primary key set to ({{fields}})",
-      "keyRemoved": "Primary key removed"
+      "keyRemoved": "Primary key removed",
+      "indexSet": "‘{{field}}’ にインデックスを設定しました",
+      "indexRemoved": "‘{{field}}’ のインデックスを削除しました"
     },
     "changeType": {
       "title": "Change data type",
@@ -697,6 +742,7 @@
       "length": "Length of {{field}}",
       "required": "{{field}} is required",
       "default": "Default value of {{field}}",
+      "index": "{{field}} のインデックス",
       "apply": "Apply change to {{field}}",
       "revert": "Revert change to {{field}}",
       "delete": "Delete {{field}}",
@@ -714,7 +760,13 @@
       "length": "Length",
       "required": "Required",
       "default": "Default Value",
+      "index": "インデックス",
       "actions": "Actions"
+    },
+    "indexed": {
+      "none": "なし",
+      "duplicates": "あり (重複可)",
+      "unique": "あり (重複不可)"
     },
     "originAccess": "Taken from the Access original",
     "originWorkingCopy": "Created in the working copy",
@@ -753,6 +805,10 @@
       "controlMethodUnsupported": "Method ‘{{method}}’ of control ‘{{control}}’ is not supported (yet)."
     },
     "loadFailed": "The form could not load its data: {{error}}",
+    "listLoadFailed": "{{field}} の選択肢を読み込めませんでした: {{error}}",
+    "subformSaveFirst": "先にこのレコードを保存してください。その後、ここに関連する行を追加できます。",
+    "subformCell": "{{field}}、行 {{row}}",
+    "subformDeleteRow": "行 {{row}} を削除",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -778,7 +834,9 @@
       "invalidControlName": "‘{{name}}’ is not a valid control name (no ! . [ or ]).",
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
-      "empty": "Choose at least one field or button."
+      "empty": "Choose at least one field or button.",
+      "listIncomplete": "{{field}} のドロップダウン リストが不完全です。選択肢を入力するか、テーブルと値フィールドを選択してください。",
+      "subformIncomplete": "サブフォーム ‘{{name}}’ は不完全です。テーブル、リンク フィールド、表示するフィールドを 1 つ以上選択してください。"
     }
   },
   "formDesigner": {
@@ -814,7 +872,27 @@
     "buttonHint": "When clicked, a button runs the VBA procedure {{button}}_Click from the form module.",
     "saveForm": "Save form",
     "saveAndOpen": "Save and open",
-    "buttonNamePlaceholder": "[ButtonName]"
+    "buttonNamePlaceholder": "[ButtonName]",
+    "control": "コントロール",
+    "controlOf": "{{field}} のコントロール",
+    "controlTextBox": "テキスト ボックス",
+    "controlListFixed": "ドロップダウン リスト (固定リスト)",
+    "controlListTable": "ドロップダウン リスト (テーブルから)",
+    "listOptions": "{{field}} の選択肢 (1 行に 1 つ)",
+    "listTable": "{{field}} の選択肢を含むテーブル",
+    "listValueField": "{{field}} の値フィールド",
+    "listDisplayField": "{{field}} の表示フィールド",
+    "chooseTable": "テーブルを選択…",
+    "chooseValueField": "値フィールド…",
+    "chooseDisplayField": "表示フィールド…",
+    "subforms": "サブフォーム",
+    "addSubform": "サブフォームを追加",
+    "subformTable": "サブフォーム {{number}} のテーブル",
+    "subformLabel": "サブフォーム {{number}} のラベル",
+    "deleteSubform": "サブフォーム {{number}} を削除",
+    "subformChildField": "サブフォーム {{number}} のテーブルのリンク フィールド",
+    "subformParentField": "サブフォーム {{number}} に対するフォームのリンク フィールド",
+    "subformFields": "サブフォーム {{number}} に表示するフィールド"
   },
   "report": {
     "nameRequired": "Give the report a name.",

@@ -1043,22 +1043,35 @@
     "duplicate": "Dupliker",
     "undo": "Fortryd",
     "invite": "Inviter",
+    "inviteSubject": "Invitation: {{title}} — {{date}}",
     "inviteTitle": "Send aftalen som invitation (.ics) via mail",
+    "print": "Udskriv",
+    "printTitle": "Udskriv den viste kalendervisning",
     "import": {
       "action": "Importer",
       "title": "Importer en .ics-fil i kalenderen",
       "failed": "{{name}} kunne ikke læses som kalender.",
-      "done": "Kalender opdateret: {{added}} nye, {{updated}} opdateret, {{removed}} fjernet, {{skipped}} sprunget over."
+      "done": "Kalender opdateret: {{added}} nye, {{updated}} opdateret, {{removed}} fjernet, {{skipped}} sprunget over.",
+      "previewText": "{{added}} nye, {{updated}} opdateret, {{removed}} fjernet."
     },
     "export": {
       "action": "Eksporter",
       "title": "Gem hele kalenderen som .ics",
       "empty": "Kalenderen er tom; der er intet at eksportere.",
-      "fileName": "kalender"
+      "fileName": "kalender",
+      "all": "Hele kalenderen",
+      "selected": "Kun den valgte aftale",
+      "everything": "Alle kalendere",
+      "oneCalendar": "Kun denne kalender"
     },
     "sidePane": "Sidepanel",
     "calendars": "Kalendere",
     "localCalendar": "På denne computer",
+    "timeZone": {
+      "label": "Tidszone",
+      "system": "System ({{zone}})",
+      "hint": "Tider vises i {{system}}; eksport bruger {{zone}}."
+    },
     "weekNumber": "Uge {{week}}",
     "empty": "Ingen aftaler i denne periode. Dobbeltklik eller træk i gitteret for at oprette en.",
     "allDay": "Hele dagen",
@@ -1071,10 +1084,34 @@
       "seriesText": "“{{title}}” er en tilbagevendende aftale. Hvad vil du slette?",
       "series": "Hele serien",
       "occurrence": "Kun denne forekomst",
-      "confirm": "Slet"
+      "confirm": "Slet",
+      "following": "Denne og følgende"
     },
     "addToCalendar": "Føj til kalender",
     "addToCalendarTitle": "Sæt denne invitation i din kalender",
+    "invitation": {
+      "accept": "Acceptér",
+      "decline": "Afslå",
+      "status": {
+        "ACCEPTED": "Accepteret",
+        "TENTATIVE": "Foreløbig",
+        "DECLINED": "Afslået",
+        "NONE": "Intet svar endnu"
+      },
+      "cancelText": "Deltagerne er inviteret til denne aftale. Vil du sende dem en aflysning?",
+      "cancelSkip": "Send ikke",
+      "cancelSend": "Send aflysning",
+      "cancelSubject": "Aflyst: {{title}}",
+      "updateText": "Tid eller sted for denne aftale er ændret. Vil du sende deltagerne en opdateret invitation?",
+      "updateSend": "Send opdatering",
+      "updateSubject": "Opdateret: {{title}}",
+      "free": "Du er ledig",
+      "conflicts": "Konflikter med aftaler i din kalender: {{count}}",
+      "notInvited": "Du står ikke på deltagerlisten",
+      "privateText": "Denne aftale er privat. Vil du tage beskrivelsen og stedet med i invitationen?",
+      "privateInclude": "Tag med",
+      "privateOmit": "Udelad"
+    },
     "dialog": {
       "newTitle": "Ny aftale",
       "editTitle": "Aftale",
@@ -1090,7 +1127,33 @@
       "timeZone": "Tiderne er omregnet fra tidszonen {{zone}}.",
       "attendees": "Deltagere (mailadresser)",
       "organizer": "Arrangør: {{email}}",
-      "description": "Beskrivelse"
+      "description": "Beskrivelse",
+      "private": "Privat",
+      "showAs": "Vis som",
+      "color": "Farve",
+      "colors": {
+        "none": "Ingen",
+        "red": "Rød",
+        "orange": "Orange",
+        "yellow": "Gul",
+        "green": "Grøn",
+        "teal": "Turkis",
+        "blue": "Blå",
+        "purple": "Lilla",
+        "gray": "Grå"
+      },
+      "busy": "Optaget",
+      "free": "Ledig",
+      "reminder": "Påmindelse",
+      "reminderNone": "Ingen",
+      "reminderAtStart": "Ved start",
+      "reminderMinutes": "{{n}} min. før",
+      "reminderHours": "{{n}} t. før",
+      "reminderDay": "1 dag før",
+      "scopeFollowing": "Denne og følgende",
+      "tentative": "Foreløbig",
+      "away": "Ikke til stede",
+      "saveAndInvite": "Gem og inviter"
     },
     "repeat": {
       "label": "Gentag",
@@ -1106,6 +1169,18 @@
       "until": "Gentag indtil",
       "untilHint": "Lad stå tom for ingen slutdato",
       "fromFile": "Denne serie følger en regel fra filen. Kalenderen viser kun den første forekomst og skriver reglen tilbage uændret.",
+      "fromFileCalculated": "Denne serie følger en regel fra filen. Kalenderen viser alle forekomster, men reglen kan ikke ændres her.",
+      "every": "Hver",
+      "units": {
+        "dag": "dag(e)",
+        "week": "uge(r)",
+        "maand": "måned(er)",
+        "jaar": "år"
+      },
+      "onDays": "På dagene",
+      "monthDay": "Dag i måneden",
+      "onDate": "Den {{date}}.",
+      "count": "Antal gange",
       "nth": {
         "1": "første",
         "2": "anden",
@@ -1114,6 +1189,95 @@
         "5": "femte",
         "last": "sidste"
       }
+    },
+    "meeting": {
+      "add": "Tilføj videomøde",
+      "server": "Server",
+      "room": "Rumnavn",
+      "insert": "Tilføj link",
+      "join": "Deltag",
+      "joinVia": "Deltag via {{service}}",
+      "none": "Aftalen har intet mødelink",
+      "invalid": "Angiv en gyldig https-server og et rumnavn."
+    },
+    "reminderDue": "Påmindelse: {{title}} kl. {{time}}",
+    "calendar": {
+      "field": "Kalender",
+      "new": "Ny kalender",
+      "edit": "Rediger kalender",
+      "name": "Navn",
+      "deleteTitle": "Slet kalender",
+      "deleteText": "Slet kalenderen “{{name}}”? Dens aftaler ({{n}}) flyttes til “{{target}}”.",
+      "importInto": "Importer til",
+      "noneShown": "Der vises ingen kalendere. Sæt flueben ved en i sidepanelet.",
+      "kindLocal": "Lokal",
+      "kindSubscriptions": "Abonnementer",
+      "kindServer": "Server",
+      "showAll": "Vis alle",
+      "hideAll": "Skjul alle",
+      "legend": "Viste kalendere"
+    },
+    "subscription": {
+      "action": "Abonner…",
+      "title": "Abonner på en kalender",
+      "address": "Adresse",
+      "addressHint": "En https://- eller webcal://-adresse til en offentlig kalender. Almindelig http og adresser med loginoplysninger afvises.",
+      "invalidAddress": "Angiv en https://- eller webcal://-adresse uden loginoplysninger.",
+      "confirm": "Abonner",
+      "refresh": "Opdater",
+      "unsubscribe": "Opsig abonnement",
+      "unsubscribeText": "Opsig abonnementet på “{{name}}”? De gemte aftaler fjernes fra denne enhed.",
+      "readOnly": "Skrivebeskyttet",
+      "refreshed": "Opdateret: {{time}}",
+      "notYet": "Endnu ikke hentet",
+      "errorNetwork": "Kalenderen kunne ikke hentes. Der er ingen forbindelse, eller serveren tillader ikke forespørgsler fra denne app (cross-origin).",
+      "errorStatus": "Serveren svarede med HTTP {{status}}.",
+      "errorContent": "Denne adresse returnerer ikke kalenderdata.",
+      "test": "Test",
+      "testResult": "Fundne elementer: {{count}}",
+      "interval": "Opdateringsinterval",
+      "intervals": {
+        "m15": "Hvert 15. minut",
+        "m30": "Hvert 30. minut",
+        "h1": "Hver time",
+        "h6": "Hver 6. time",
+        "d1": "Dagligt"
+      },
+      "auth": "Login",
+      "authNone": "Ingen – offentlig kalender",
+      "authBasic": "Brugernavn og adgangskode"
+    },
+    "caldav": {
+      "action": "Tilknyt CalDAV-kalender…",
+      "title": "Tilknyt CalDAV-kalender",
+      "server": "Serveradresse",
+      "user": "Brugernavn",
+      "password": "Adgangskode",
+      "passwordHint": "Adgangskoden gemmes i operativsystemets nøglering og ingen andre steder.",
+      "find": "Find kalendere",
+      "choose": "Hvilke kalendere vil du vise?",
+      "connect": "Tilknyt",
+      "none": "Der blev ikke fundet nogen kalendere på denne adresse.",
+      "invalidAddress": "Angiv en https://-adresse, et brugernavn og en adgangskode.",
+      "errorAuth": "Login blev afvist. Kontrollér brugernavn og adgangskode.",
+      "errorNetwork": "Serveren kan ikke nås eller viderestiller til en anden adresse.",
+      "errorKeychain": "Operativsystemets nøglering er ikke tilgængelig; adgangskoden kan ikke gemmes sikkert.",
+      "conflict": "“{{title}}” er blevet ændret på serveren af en anden. Serverens version er gendannet; din egen ændring blev ikke gemt.",
+      "writeFailed": "“{{title}}” kunne ikke skrives til serveren: {{detail}}",
+      "removeText": "Vil du ikke længere vise “{{name}}”? Aftalerne bliver på serveren."
+    },
+    "task": {
+      "new": "Ny opgave",
+      "edit": "Opgave",
+      "list": "Opgaver",
+      "due": "Forfaldsdato",
+      "done": "Fuldført",
+      "none": "Ingen åbne opgaver"
+    },
+    "sidePaneWidth": "Sidepanelets bredde",
+    "search": {
+      "label": "Søg i aftaler",
+      "none": "Ingen aftaler fundet"
     }
   }
 }

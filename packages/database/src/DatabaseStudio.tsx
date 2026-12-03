@@ -30,6 +30,7 @@ import {
   TableProperties,
   Terminal,
   Unplug,
+  Upload,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -41,7 +42,7 @@ import { DatabaseClient, DatabaseFout, WerkkopieClient } from "./database-client
 import { Ribbon, Groep, Actie } from "../../../src/Ribbon";
 import { past } from "../../../src/lint/sneltoetsen";
 import { downloadDatabaseUitvoer, type DatabaseUitvoer } from "./uitvoer";
-import { isVreemdeSqlite, type OpgeslagenQuery, type Ontwerp, type RelatieSchema, type TabelSchema, type Veldsoort, type Waarde } from "./werkkopie/contract";
+import { isVreemdeSqlite, type BestandKoppeling, type OpgeslagenQuery, type Ontwerp, type RelatieSchema, type TabelSchema, type Veldsoort, type Waarde } from "./werkkopie/contract";
 import { modulesUitAnalyse as analyseModules } from "./werkkopie/modules";
 import type { Voortgang } from "./werkkopie/opbouw";
 import { DialoogBron, useDialogen } from "./ui/Dialoog";
@@ -67,7 +68,13 @@ import { leegRapport, leesRapportDefinitie, type RapportDefinitie } from "./ui/r
 import { kolommenVan } from "./ui/bron";
 import { leesbareFout } from "./ui/invoer";
 import { actieNaam, veiligeNaam } from "./ui/sql";
+import { csvNaarTabel, vrijeTabelnaam } from "./ui/csv-import";
+import { KoppelDialoog } from "./ui/KoppelDialoog";
+import { kiesBestand, leesBestand, leesBron, onthoudBestand, vergeetBestand, type BestandBron } from "./ui/koppeling-bestanden";
+import { koppelingSoort, laadInWerkkopie, leesGekoppeld, type KoppelInstellingen } from "./ui/koppeling-logica";
+import { leesXlsx } from "./ui/xlsx-lezen";
 import { csvUitWaarden, downloadBinair, type DatabaseBinaireUitvoer } from "./ui/export";
+import { xlsxUitWaarden } from "./ui/xlsx";
 import { vulVoorbeeld, VOORBEELD_MODULES } from "./ui/voorbeeld";
 
 export type { DatabaseBinaireUitvoer } from "./ui/export";
@@ -93,8 +100,9 @@ interface Objecten {
   querys: OpgeslagenQuery[];
   ontwerpen: Ontwerp[];
   relaties: RelatieSchema[];
+  koppelingen: BestandKoppeling[];
 }
-const LEEG: Objecten = { tabellen: [], querys: [], ontwerpen: [], relaties: [] };
+const LEEG: Objecten = { tabellen: [], querys: [], ontwerpen: [], relaties: [], koppelingen: [] };
 
 /** Sleutel per objectsoort (`objects.plural.*` / `objects.singular.*`); de soort zelf is een vaste code. */
 const SOORTSLEUTEL: Record<Objectsoort, string> = {
@@ -175,6 +183,10 @@ function Werkruimte({
   const [gewijzigd, setGewijzigd] = useState(false);
   const [queryUitvoer, setQueryUitvoer] = useState<QueryUitvoer | null>(null);
   const invoer = useRef<HTMLInputElement>(null);
+  const csvInvoer = useRef<HTMLInputElement>(null);
+  const koppelInvoer = useRef<HTMLInputElement>(null);
+  const koppelKeuze = useRef<((bestand: File | null) => void) | null>(null);
+  const [koppelVraag, setKoppelVraag] = useState<{ bron: BestandBron; bestand: string; bytes: Uint8Array; bladen: string[] } | null>(null);
   const lezer = useRef<DatabaseClient | null>(null);
   const actief = useRef(true);
   const teller = useRef(1);
@@ -236,16 +248,17 @@ function Werkruimte({
   const vernieuw = useCallback(async () => {
     if (!werkkopie) return setObjecten(LEEG);
     try {
-      const [tabellen, querys, ontwerpen, relaties, opgeslagenModules, isGewijzigd] = await Promise.all([
+      const [tabellen, querys, ontwerpen, relaties, koppelingen, opgeslagenModules, isGewijzigd] = await Promise.all([
         werkkopie.tabellen(),
         werkkopie.querys(),
         werkkopie.ontwerpen(),
         werkkopie.relaties(),
+        werkkopie.koppelingen(),
         werkkopie.modules(),
         werkkopie.gewijzigd(),
       ]);
       if (!actief.current) return;
-      setObjecten({ tabellen, querys, ontwerpen, relaties });
+      setObjecten({ tabellen, querys, ontwerpen, relaties, koppelingen });
       // VBA-modules komen uit de werkkopie (_openaec_modules); gelijke inhoud niet vervangen (geen onnodig herladen).
       const nieuw = opgeslagenModules.map(moduleUitRecord);
       setModules((oud) => (JSON.stringify(oud) === JSON.stringify(nieuw) ? oud : nieuw));
@@ -457,6 +470,12 @@ function Werkruimte({
   const exporteerCsv = (naam: string, kolommen: string[], rijen: Waarde[][], soorten: (Veldsoort | null)[] = []) =>
     bewaarTekst(`${naam}.csv`, csvUitWaarden(kolommen, rijen, soorten), "text/csv;charset=utf-8", t("studio.exportKind.csv"));
 
+  const exporteerXlsx = (naam: string, kolommen: string[], rijen: Waarde[][]) =>
+    meld(
+      bewaarBinair(veiligeNaam(`${naam}.xlsx`), xlsxUitWaarden(naam, kolommen, rijen), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),
+      "XLSX",
+    );
+
   async function exporteerTabel(naam: string) {
     if (!werkkopie) return;
     try {
@@ -467,6 +486,156 @@ function Werkruimte({
       setFout(t("studio.errors.exportFailed", { error: leesbareFout(e) }));
     }
   }
+
+  /** Leest een CSV-bestand in als nieuwe tabel; tabel en rijen in één transactie. */
+  async function importeerCsv(bestand: File) {
+    if (!werkkopie) return;
+    setFout("");
+    setBezig(true);
+    try {
+      const tabel = csvNaarTabel(await bestand.text(), (n) => t("tableDesign.defaultFieldName", { n }));
+      if (!tabel) return setFout(t("studio.errors.csvEmpty"));
+      const naam = vrijeTabelnaam(bestand.name, [...objecten.tabellen, ...objecten.querys].map((x) => x.naam));
+      await werkkopie.begin();
+      try {
+        await werkkopie.maakTabel({ naam, velden: tabel.velden });
+        for (const rij of tabel.rijen) await werkkopie.voegToe(naam, Object.fromEntries(tabel.velden.map((v, i) => [v.naam, rij[i]])));
+        await werkkopie.bevestig();
+      } catch (e) {
+        await werkkopie.terugdraaien();
+        throw e;
+      }
+      await vernieuw();
+      if (!actief.current) return;
+      setMelding(t("studio.messages.csvImported", { file: bestand.name, name: naam, rows: tabel.rijen.length, fields: tabel.velden.length }));
+      toon({ soort: "tabel", naam, modus: "gegevens" });
+    } catch (e) {
+      if (actief.current) setFout(t("studio.errors.importFailed", { error: leesbareFout(e) }));
+    } finally {
+      if (actief.current) setBezig(false);
+    }
+  }
+
+  // ---------------------------------------------------------------- gekoppelde bestanden
+  const veldnaam = (n: number) => t("tableDesign.defaultFieldName", { n });
+  /** Bestandskeuze via het verborgen invoerveld, voor omgevingen zonder bestandsgrepen. */
+  const viaInvoer = () =>
+    new Promise<File | null>((klaar) => {
+      koppelKeuze.current = klaar;
+      koppelInvoer.current?.click();
+    });
+
+  // Geen keuze gemaakt: de wachtende vraag afronden (React kent geen onCancel op een invoerveld).
+  useEffect(() => {
+    const veld = koppelInvoer.current;
+    const geen = () => {
+      koppelKeuze.current?.(null);
+      koppelKeuze.current = null;
+    };
+    veld?.addEventListener("cancel", geen);
+    return () => veld?.removeEventListener("cancel", geen);
+  }, []);
+
+  /** Kiest een bestand en vraagt daarna de instellingen van de koppeling. */
+  async function koppelBestand() {
+    if (!werkkopie) return;
+    setFout("");
+    try {
+      const bron = await kiesBestand(viaInvoer);
+      if (!bron) return;
+      const { naam, bytes } = await leesBron(bron);
+      const bladen = koppelingSoort(naam) === "xlsx" ? leesXlsx(bytes).bladen : [];
+      if (actief.current) setKoppelVraag({ bron, bestand: naam, bytes, bladen });
+    } catch (e) {
+      if (actief.current) setFout(t("studio.errors.linkFailed", { error: leesbareFout(e) }));
+    }
+  }
+
+  async function maakKoppeling(naam: string, instellingen: KoppelInstellingen) {
+    const vraag = koppelVraag;
+    if (!werkkopie || !vraag) return;
+    setKoppelVraag(null);
+    setBezig(true);
+    try {
+      const tabel = leesGekoppeld(vraag.bytes, instellingen, veldnaam);
+      if (!tabel) return setFout(t("studio.errors.linkEmpty"));
+      const koppeling: BestandKoppeling = { id: crypto.randomUUID(), naam, bestand: vraag.bestand, ...instellingen, ververst: new Date().toISOString() };
+      await laadInWerkkopie(werkkopie, naam, tabel);
+      await werkkopie.bewaarKoppelingen([...(await werkkopie.koppelingen()), koppeling]);
+      onthoudBestand(koppeling.id, vraag.bron);
+      await vernieuw();
+      if (!actief.current) return;
+      setMelding(t("studio.messages.linked", { file: vraag.bestand, name: naam, rows: tabel.rijen.length }));
+      toon({ soort: "tabel", naam, modus: "gegevens" });
+    } catch (e) {
+      if (actief.current) setFout(t("studio.errors.linkFailed", { error: leesbareFout(e) }));
+    } finally {
+      if (actief.current) setBezig(false);
+    }
+  }
+
+  /**
+   * Leest de rijen van een koppeling opnieuw uit het bestand. Met `metGebaar`
+   * mag om toestemming of een nieuwe bestandskeuze worden gevraagd; zonder
+   * gebeurt er niets als het bestand niet bereikbaar is. Geeft het aantal rijen, of null.
+   */
+  async function ververs(wk: NonNullable<typeof werkkopie>, koppeling: BestandKoppeling, metGebaar: boolean): Promise<number | null> {
+    let gelezen = await leesBestand(koppeling.id, metGebaar);
+    if (!gelezen && metGebaar) {
+      const bron = await kiesBestand(viaInvoer);
+      if (!bron) return null;
+      gelezen = await leesBron(bron);
+      onthoudBestand(koppeling.id, bron);
+    }
+    if (!gelezen) return null;
+    const tabel = leesGekoppeld(gelezen.bytes, koppeling, veldnaam);
+    if (!tabel) throw new Error(t("studio.errors.linkEmpty"));
+    await laadInWerkkopie(wk, koppeling.naam, tabel);
+    const lijst = await wk.koppelingen();
+    await wk.bewaarKoppelingen(lijst.map((k) => (k.id === koppeling.id ? { ...k, bestand: gelezen.naam, ververst: new Date().toISOString() } : k)));
+    return tabel.rijen.length;
+  }
+
+  async function verversKoppelingen(lijst: BestandKoppeling[]) {
+    if (!werkkopie) return;
+    setFout("");
+    setBezig(true);
+    try {
+      const meldingen: string[] = [];
+      for (const k of lijst) {
+        const rijen = await ververs(werkkopie, k, true);
+        if (rijen !== null) meldingen.push(t("studio.messages.linkRefreshed", { file: k.bestand, name: k.naam, rows: rijen }));
+      }
+      await vernieuw();
+      if (actief.current && meldingen.length) setMelding(meldingen.join(" "));
+    } catch (e) {
+      if (actief.current) setFout(t("studio.errors.linkFailed", { error: leesbareFout(e) }));
+    } finally {
+      if (actief.current) setBezig(false);
+    }
+  }
+
+  /** De koppeling vervalt; de tabel blijft als eigen tabel in de werkkopie staan. */
+  async function ontkoppel(koppeling: BestandKoppeling) {
+    if (!werkkopie) return;
+    try {
+      await werkkopie.bewaarKoppelingen((await werkkopie.koppelingen()).filter((k) => k.id !== koppeling.id));
+      vergeetBestand(koppeling.id);
+      await structuurGewijzigd(t("studio.messages.unlinked", { file: koppeling.bestand, name: koppeling.naam }));
+    } catch (e) {
+      setFout(t("studio.errors.linkFailed", { error: leesbareFout(e) }));
+    }
+  }
+
+  // Bij het openen: koppelingen waarvan het bestand zonder nieuwe keuze te lezen is, meteen verversen.
+  useEffect(() => {
+    if (!werkkopie) return;
+    void (async () => {
+      let ververst = false;
+      for (const k of await werkkopie.koppelingen()) ververst = (await ververs(werkkopie, k, false).catch(() => null)) !== null || ververst;
+      if (ververst && actief.current) await vernieuw();
+    })().catch(() => undefined);
+  }, [werkkopie]);
 
   async function bewaarWerkkopie() {
     if (!werkkopie) return;
@@ -634,6 +803,7 @@ function Werkruimte({
   }, []);
 
   // ---------------------------------------------------------------- objectbrowser
+  const koppelingVan = (tabel: string) => objecten.koppelingen.find((k) => k.naam.toLowerCase() === tabel.toLowerCase());
   const formulieren = objecten.ontwerpen.filter((o) => o.soort === "formulier");
   const rapporten = objecten.ontwerpen.filter((o) => o.soort === "rapport");
   const accessFormulieren = (analyse?.objecten ?? []).filter(
@@ -665,10 +835,17 @@ function Werkruimte({
       {werkkopie ? (
         <>
           <Sectie titel={meervoud(t, "Tabel")} leeg={t("studio.browser.noTables")}>
-            {objecten.tabellen.map((tabel) => (
+            {objecten.tabellen.filter((tabel) => !koppelingVan(tabel.naam)).map((tabel) => (
               <ObjectKnop key={tabel.naam} gekozen={weergave.soort === "tabel" && weergave.naam === tabel.naam} uit={bezig || !!opbouw} icoon={Table2} naam={tabel.naam} sub={opmaak.getal(tabel.aantal)} doel={() => toon({ soort: "tabel", naam: tabel.naam, modus: "gegevens" })} />
             ))}
           </Sectie>
+          {objecten.koppelingen.length > 0 && (
+            <Sectie titel={t("studio.browser.linkedFiles")}>
+              {objecten.koppelingen.map((k) => (
+                <ObjectKnop key={k.id} gekozen={weergave.soort === "tabel" && weergave.naam === k.naam} uit={bezig || !!opbouw} icoon={Link2} naam={k.naam} sub={k.bestand} doel={() => toon({ soort: "tabel", naam: k.naam, modus: "gegevens" })} />
+              ))}
+            </Sectie>
+          )}
           <Sectie titel={meervoud(t, "Query")} leeg={t("studio.browser.noQueries")}>
             {objecten.querys.filter((q) => !q.naam.startsWith("~")).map((q) => (
               <ObjectKnop key={q.naam} gekozen={weergave.soort === "query" && weergave.naam === q.naam} uit={bezig || !!opbouw} icoon={Braces} naam={q.naam} sub={q.soort === "select" ? undefined : actieNaam(q.soort)} doel={() => toon({ soort: "query", naam: q.naam, nr: teller.current++ })} />
@@ -823,6 +1000,28 @@ function Werkruimte({
       case "tabel": {
         const schema = objecten.tabellen.find((t) => t.naam === weergave.naam);
         if (!schema) return <p role="status">{t("studio.loadingTable")}</p>;
+        const koppeling = koppelingVan(schema.naam);
+        // Een gekoppeld bestand is alleen-lezen: geen ontwerp, wel vernieuwen en ontkoppelen.
+        if (koppeling)
+          return (
+            <>
+              <div className="object-toolbar">
+                <h2>
+                  {schema.naam}
+                  <small>{t("studio.table.linked", { file: koppeling.bestand })}</small>
+                </h2>
+                <div className="database-weergavekeuze" role="group" aria-label={t("ribbon.link")}>
+                  <button disabled={bezig} onClick={() => void verversKoppelingen([koppeling])}>
+                    <RefreshCw size={16} /> {t("ribbon.refresh")}
+                  </button>
+                  <button disabled={bezig} onClick={() => void ontkoppel(koppeling)}>
+                    <Unplug size={16} /> {t("studio.table.unlink")}
+                  </button>
+                </div>
+              </div>
+              <TabelWeergave key={`${schema.naam}:${koppeling.ververst}`} alleenLezen werkkopie={werkkopie} schema={schema} onGewijzigd={() => void vernieuw()} onExporteer={() => void exporteerTabel(schema.naam)} />
+            </>
+          );
         return (
           <>
             <div className="object-toolbar">
@@ -897,7 +1096,11 @@ function Werkruimte({
                 setWeergave({ soort: "query", naam, nr: teller.current++, modus: "sql" });
               }}
               onGewijzigd={() => void vernieuw()}
-              onExporteer={(u) => void exporteerCsv(u.titel, u.resultaat.kolommen, u.resultaat.rijen, u.resultaat.kolomsoorten ?? [])}
+              onExporteer={(u, formaat) =>
+                void (formaat === "xlsx"
+                  ? exporteerXlsx(u.titel, u.resultaat.kolommen, u.resultaat.rijen)
+                  : exporteerCsv(u.titel, u.resultaat.kolommen, u.resultaat.rijen, u.resultaat.kolomsoorten ?? []))
+              }
             />
           </>
         );
@@ -1039,7 +1242,7 @@ function Werkruimte({
           />
         );
       case "relaties":
-        return <RelatieVenster werkkopie={werkkopie} relaties={objecten.relaties} tabellen={objecten.tabellen} onGewijzigd={structuurGewijzigd} />;
+        return <RelatieVenster werkkopie={werkkopie} relaties={objecten.relaties} tabellen={objecten.tabellen} onGewijzigd={structuurGewijzigd} onExporteerDiagram={(naam, svg) => void bewaarTekst(naam, svg, "image/svg+xml")} />;
       case "opbouw":
         return werkkopie.rapport ? <OpbouwRapportWeergave rapport={werkkopie.rapport} onExporteer={exporteerOpbouw} /> : null;
       default:
@@ -1135,6 +1338,13 @@ function Werkruimte({
             naam: t("ribbon.externalData"),
             inhoud: (
               <>
+                <Groep naam={t("ribbon.import")}>
+                  <Actie icoon={Upload} naam={t("ribbon.csv")} groot disabled={geenWk} onClick={() => csvInvoer.current?.click()} title={t("ribbon.importCsvTitle")} />
+                </Groep>
+                <Groep naam={t("ribbon.link")}>
+                  <Actie icoon={Link2} naam={t("ribbon.linkFile")} groot disabled={geenWk || bezig} onClick={() => void koppelBestand()} title={t("ribbon.linkFileTitle")} />
+                  <Actie icoon={RefreshCw} naam={t("ribbon.refresh")} groot disabled={!objecten.koppelingen.length || bezig} onClick={() => void verversKoppelingen(objecten.koppelingen)} title={t("ribbon.refreshLinksTitle")} />
+                </Groep>
                 <Groep naam={t("ribbon.export")}>
                   <Actie icoon={Download} naam={t("ribbon.csv")} groot disabled={!csvMogelijk || bezig} onClick={exporteerHuidig} title={t("ribbon.csvTitle")} />
                   <Actie icoon={Database} naam={t("ribbon.sqlite")} groot disabled={geenWk} onClick={() => void bewaarWerkkopie()} title={t("ribbon.sqliteTitle")} />
@@ -1207,6 +1417,41 @@ function Werkruimte({
           if (bestand) void openBestand(bestand);
         }}
       />
+      <input
+        ref={csvInvoer}
+        hidden
+        type="file"
+        accept=".csv,.tsv,.txt,text/csv"
+        aria-label={t("studio.csvInput")}
+        onChange={(event) => {
+          const bestand = event.target.files?.[0];
+          event.target.value = "";
+          if (bestand) void importeerCsv(bestand);
+        }}
+      />
+      <input
+        ref={koppelInvoer}
+        hidden
+        type="file"
+        accept=".csv,.tsv,.txt,.xlsx,.xlsm,text/csv"
+        aria-label={t("ribbon.linkFileTitle")}
+        onChange={(event) => {
+          koppelKeuze.current?.(event.target.files?.[0] ?? null);
+          koppelKeuze.current = null;
+          event.target.value = "";
+        }}
+      />
+      {koppelVraag && (
+        <KoppelDialoog
+          bestand={koppelVraag.bestand}
+          soort={koppelingSoort(koppelVraag.bestand)}
+          bladen={koppelVraag.bladen}
+          standaardNaam={vrijeTabelnaam(koppelVraag.bestand, [...objecten.tabellen, ...objecten.querys].map((x) => x.naam))}
+          bezet={[...objecten.tabellen, ...objecten.querys].map((x) => x.naam)}
+          onKoppel={(naam, instellingen) => void maakKoppeling(naam, instellingen)}
+          onSluit={() => setKoppelVraag(null)}
+        />
+      )}
       {fout && (
         <div role="alert" className="melding fout database-balkmelding">
           <span>{fout}</span>

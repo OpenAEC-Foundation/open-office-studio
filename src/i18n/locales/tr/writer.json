@@ -224,6 +224,23 @@
         "serializationFailed": "The result could not be saved.",
         "roundtripMismatch": "The result did not match the revised version."
       }
+    },
+    "combine": {
+      "open": "Birleştir…",
+      "title": "Belgeleri birleştir",
+      "intro": "Özgün belgeyi ve iki veya daha fazla gözden geçirilmiş kopyayı seçin. Her gözden geçirenin değişiklikleri, kendi adıyla izlenen değişiklikler olarak tek bir yeni belgede yer alır.",
+      "copies": "Gözden geçirilmiş kopyalar",
+      "addFiles": "Dosya ekle…",
+      "reviewer": "{{name}} dosyasını gözden geçiren",
+      "remove": "{{name}} dosyasını kaldır",
+      "combine": "Birleştir",
+      "resultName": "Birleştirilmiş değişiklikler",
+      "nothing": "Birleştirilecek değişiklik yok.",
+      "openResult": "Sonucu aç",
+      "report": "Dosya başına sonuç:",
+      "skipped": "Atlandı.",
+      "differences": "Özgün belgeden farklar: {{number}}.",
+      "conflicts": "Değişikliklerin başka bir gözden geçirenin değişikliklerinin yanına sığmadığı ve atlandığı paragraflar: {{number}}."
     }
   },
   "editing": {
@@ -675,6 +692,8 @@
     "title": "List Options",
     "bulletTemplate": "Bullet {{symbol}}",
     "bullets": "Bullets",
+    "customBullet": "Kendi simgeniz",
+    "pictureBullet": "Madde işareti olarak resim…",
     "numberFormat": "Number format",
     "multilevel": "Multilevel list",
     "numbering": "Numbering",
@@ -686,13 +705,23 @@
     "startAt": "Start at",
     "restartAt": "Restart at",
     "startValue": "Start value",
+    "indentPerLevel": "Düzey başına girinti",
+    "levelPositions": "Düzey başına konum",
+    "textIndent": "Metin girintisi",
+    "numberPosition": "Numara konumu",
     "reloadNotice": "A new number format or restart is written to the file. The document is then reloaded; earlier steps can no longer be undone.",
     "notAvailable": "New number formats are not available here.",
+    "headings": "Başlıklar",
+    "numberHeadings": "Başlıkları numarala",
+    "removeHeadingNumbering": "Başlık numaralandırmasını kaldır",
+    "headingsHint": "1 / 1.1 / 1.1.1 numaralandırmasını başlık stillerine bağlar; böylece her başlık numaralanır. Belge daha sonra yeniden yüklenir; önceki adımlar artık geri alınamaz.",
     "errors": {
       "noPreviousList": "There is no previous list to continue.",
       "unknownFormat": "Unknown list format.",
       "notInList": "Place the cursor in a list first to restart numbering.",
-      "numberingMissing": "The numbering of this list is not in the document."
+      "numberingMissing": "The numbering of this list is not in the document.",
+      "noHeadingStyles": "Bu belgede numaralanacak başlık stili yok.",
+      "pictureUnsupported": "Bir PNG, JPEG veya GIF resmi seçin."
     }
   },
   "menu": {
@@ -927,6 +956,10 @@
       "updateHint": "Update the table of contents: page numbers only or the entire table",
       "defaultTitle": "Table of Contents",
       "shortTitle": "Contents",
+      "listOfFigures": "Şekiller listesi",
+      "listOfTables": "Tablolar listesi",
+      "captionListHint": "Her resim yazısı için sayfa numarasıyla bir satır; mevcut liste güncellenir",
+      "noCaptions": "Resim yazısı bulunamadı. Resim yazıları ekleyin ve listeyi güncelleyin.",
       "noHeadings": "No headings found. Give titles a heading style (Heading 1, Heading 2 …) and update the table of contents.",
       "dialog": {
         "title": "Table of Contents",
@@ -1050,6 +1083,8 @@
       "tocUpToDate": "The table of contents is already up to date.",
       "tocPageNumbersUpdated": "Table of contents page numbers updated",
       "tocUpdated": "Table of contents updated",
+      "captionListInserted": "Liste eklendi",
+      "captionListUpdated": "Liste güncellendi",
       "tocRemoved": "Table of contents removed",
       "footnoteInserted": "Footnote inserted",
       "endnoteInserted": "Endnote inserted",
@@ -1077,6 +1112,7 @@
       "columnBreakBodyOnly": "A column break can only be inserted in the main text.",
       "tocExists": "This document already has a table of contents. Use ‘Update Table’ or remove it first.",
       "tocBodyOnly": "A table of contents can only be inserted in the main text. Place the cursor in the text.",
+      "captionListBodyOnly": "Liste yalnızca ana metne eklenebilir. İmleci metne yerleştirin.",
       "noToc": "This document has no table of contents.",
       "pageNumberUseCursor": "For the current position, use inserting at the cursor.",
       "noSectionForPageNumber": "There is no section to put the page number in.",
@@ -1613,6 +1649,8 @@
       "alignBottom": "Bottom",
       "alignBottomTip": "Align cell contents to the bottom",
       "cellMargins": "Cell Margins",
+      "wrap": "Metin kaydırma",
+      "wrapTip": "Metni tablonun çevresine kaydırın ve tablonun konumunu seçin",
       "sort": "Sort",
       "sortTip": "Sort rows by one or more columns",
       "repeatHeader": "Repeat Header Rows",
@@ -1647,6 +1685,16 @@
       "bottom": "Bottom",
       "left": "Left",
       "right": "Right"
+    },
+    "wrap": {
+      "title": "Tablo çevresinde metin kaydırma",
+      "none": "Yok",
+      "around": "Çevresinde",
+      "position": "Yatay konum (kenar boşluğuna göre)",
+      "left": "Sol",
+      "center": "Ortalanmış",
+      "right": "Sağ",
+      "distance": "Çevredeki metne uzaklık"
     },
     "sort": {
       "title": "Sort",

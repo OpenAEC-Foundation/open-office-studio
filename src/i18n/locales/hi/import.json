@@ -67,6 +67,7 @@
     "rc4Binary": "This .{{format}} file is password protected (RC4, old binary format). The app can recognise this kind of encryption but cannot open it. Open it in the original program and save it without a password, or as .{{format}}x with a password.",
     "unknownEncryption": "This file uses an unknown encryption (version {{version}}) and cannot be opened.",
     "encryptedGeneric": "This file is encrypted.",
+    "odfEncryptionNotSupported": "यह दस्तावेज़ ऐसे एन्क्रिप्शन से पासवर्ड-सुरक्षित है जिसे ऐप नहीं खोल सकता ({{method}})। इसे मूल प्रोग्राम में खोलें और बिना पासवर्ड के सहेजें।",
     "choosePassword": "Choose a password.",
     "passwordTooLong": "The password can be at most 255 characters long.",
     "conversionVariant": "This {{ext}} file could not be opened. {{reason}} {{alternative}}",
@@ -84,6 +85,14 @@
     "password": "Password",
     "wrong": "Incorrect password. Please try again."
   },
+  "largeWorkbook": {
+    "title": "बड़ी कार्यपुस्तिका",
+    "explanation": "<b>{{name}}</b> बहुत बड़ी है ({{size}} MB)। इसे खोलने में बहुत समय लग सकता है या यह विफल हो सकता है।",
+    "explanationCells": "<b>{{name}}</b> बहुत बड़ी है ({{size}} MB, लगभग {{cells}} सेल)। इसे खोलने में बहुत समय लग सकता है या यह विफल हो सकता है।",
+    "openAnyway": "फिर भी खोलें",
+    "tooLarge": "यह कार्यपुस्तिका खोलने के लिए बहुत बड़ी है ({{size}} MB; अधिकतम {{max}} MB)।",
+    "tooLargeCells": "यह कार्यपुस्तिका खोलने के लिए बहुत बड़ी है (लगभग {{cells}} सेल; अधिकतम लगभग {{max}})।"
+  },
   "pdfExport": {
     "viaRuntime": "Use the office runtime (PDF/A, headings as bookmarks)",
     "pages": "Pages",
@@ -98,7 +107,8 @@
     "activeSheet": "Active sheet",
     "slides": "Slides",
     "notesPages": "Notes pages",
-    "handouts": "Handouts (6 per page)"
+    "handouts": "Handouts (6 per page)",
+    "includeComments": "टिप्पणियाँ शामिल करें (अंत में)"
   },
   "report": {
     "ui": {

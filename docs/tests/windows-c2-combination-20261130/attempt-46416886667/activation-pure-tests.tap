@@ -1,0 +1,298 @@
+TAP version 13
+# Subtest: absolute deadline aborts an unresolved operation and its shared signal
+ok 1 - absolute deadline aborts an unresolved operation and its shared signal
+  ---
+  duration_ms: 31.6201
+  type: 'test'
+  ...
+# Subtest: remaining time caps long external waits
+ok 2 - remaining time caps long external waits
+  ---
+  duration_ms: 0.6016
+  type: 'test'
+  ...
+# Subtest: new-process guard rejects reused PID, stale lifetime and incomplete prior exit
+ok 3 - new-process guard rejects reused PID, stale lifetime and incomplete prior exit
+  ---
+  duration_ms: 1.7955
+  type: 'test'
+  ...
+# Subtest: disabled, wrong candidate/producer and forbidden scopes reject before downloads
+ok 4 - disabled, wrong candidate/producer and forbidden scopes reject before downloads
+  ---
+  duration_ms: 4.7265
+  type: 'test'
+  ...
+# Subtest: missing package identity, expired consent and parent-sized archive reject
+ok 5 - missing package identity, expired consent and parent-sized archive reject
+  ---
+  duration_ms: 5.0859
+  type: 'test'
+  ...
+# Subtest: actual source fixtures independently contain the same exact before text
+ok 6 - actual source fixtures independently contain the same exact before text
+  ---
+  duration_ms: 20.3748
+  type: 'test'
+  ...
+# Subtest: no feedback UI before guard ready; an unexpected POST is aborted and forces FAIL
+ok 7 - no feedback UI before guard ready; an unexpected POST is aborted and forces FAIL
+  ---
+  duration_ms: 0.7794
+  type: 'test'
+  ...
+# Subtest: own successful Windows job gates readiness while unrelated OS run may still be in progress
+ok 8 - own successful Windows job gates readiness while unrelated OS run may still be in progress
+  ---
+  duration_ms: 0.8607
+  type: 'test'
+  ...
+# Subtest: PPTX identified title concatenates every split run exactly
+ok 9 - PPTX identified title concatenates every split run exactly
+  ---
+  duration_ms: 26.4862
+  type: 'test'
+  ...
+# Subtest: PPTX extra spoof after an expected first run must fail exact saved-title expectation
+ok 10 - PPTX extra spoof after an expected first run must fail exact saved-title expectation
+  ---
+  duration_ms: 12.6575
+  type: 'test'
+  ...
+# Subtest: PPTX unrelated shape text does not contaminate title and changed controls/identity reject
+ok 11 - PPTX unrelated shape text does not contaminate title and changed controls/identity reject
+  ---
+  duration_ms: 42.1702
+  type: 'test'
+  ...
+# Subtest: binary XLSX witness rejects different invalid UTF8 bytes even when replacement strings are equal
+ok 12 - binary XLSX witness rejects different invalid UTF8 bytes even when replacement strings are equal
+  ---
+  duration_ms: 0.6165
+  type: 'test'
+  ...
+# Subtest: every exact witness is accepted before decoding including ZIP CRLF and retained CRLF JSON
+ok 13 - every exact witness is accepted before decoding including ZIP CRLF and retained CRLF JSON
+  ---
+  duration_ms: 0.3593
+  type: 'test'
+  ...
+# Subtest: ZIP unequal invalid UTF8 and distinct bytes plus modified retained raw JSON are rejected
+ok 14 - ZIP unequal invalid UTF8 and distinct bytes plus modified retained raw JSON are rejected
+  ---
+  duration_ms: 0.5197
+  type: 'test'
+  ...
+# Subtest: only explicitly known valid UTF8 code/plan/workflow can normalize CRLF on either side
+ok 15 - only explicitly known valid UTF8 code/plan/workflow can normalize CRLF on either side
+  ---
+  duration_ms: 0.6399
+  type: 'test'
+  ...
+# Subtest: known test.mjs text may normalize CRLF but unknown dotted scripts and retained test names remain strict
+ok 16 - known test.mjs text may normalize CRLF but unknown dotted scripts and retained test names remain strict
+  ---
+  duration_ms: 0.2737
+  type: 'test'
+  ...
+# Subtest: all six frozen A/B packages independently match exact body/title/cell/control target maps
+ok 17 - all six frozen A/B packages independently match exact body/title/cell/control target maps
+  ---
+  duration_ms: 36.5027
+  type: 'test'
+  ...
+# Subtest: B in place of snapshot A is rejected for every module
+ok 18 - B in place of snapshot A is rejected for every module
+  ---
+  duration_ms: 9.9888
+  type: 'test'
+  ...
+# Subtest: XLSX marker in wrong cell or formula with same cached value is rejected
+ok 19 - XLSX marker in wrong cell or formula with same cached value is rejected
+  ---
+  duration_ms: 17.5345
+  type: 'test'
+  ...
+# Subtest: DOCX extra paragraph with equal concatenated marker is rejected
+ok 20 - DOCX extra paragraph with equal concatenated marker is rejected
+  ---
+  duration_ms: 29.7203
+  type: 'test'
+  ...
+# Subtest: chord source identity and every preserved object part are independently pinned
+ok 21 - chord source identity and every preserved object part are independently pinned
+  ---
+  duration_ms: 5.5051
+  type: 'test'
+  ...
+# Subtest: only explicit new-unsaved initial SaveAs to a different absent target is allowed
+ok 22 - only explicit new-unsaved initial SaveAs to a different absent target is allowed
+  ---
+  duration_ms: 0.5262
+  type: 'test'
+  ...
+# Subtest: legitimate new-file transition needs a matching native receipt and then preserves its token chain
+ok 23 - legitimate new-file transition needs a matching native receipt and then preserves its token chain
+  ---
+  duration_ms: 8.7414
+  type: 'test'
+  ...
+# Subtest: SaveAs without explicit New, wrong output receipt and old token on new file reject
+ok 24 - SaveAs without explicit New, wrong output receipt and old token on new file reject
+  ---
+  duration_ms: 1.2137
+  type: 'test'
+  ...
+# Subtest: exact independent root DOCX-tab and PPTX-break counterexamples reject unchanged-text spoofing
+ok 25 - exact independent root DOCX-tab and PPTX-break counterexamples reject unchanged-text spoofing
+  ---
+  duration_ms: 6.7654
+  type: 'test'
+  ...
+# Subtest: edited chord has exactly source nonempty cells plus H1/I1; extra Z99 in any sheet rejects
+ok 26 - edited chord has exactly source nonempty cells plus H1/I1; extra Z99 in any sheet rejects
+  ---
+  duration_ms: 5.5629
+  type: 'test'
+  ...
+# Subtest: recovered malformed DOCX/PPTX/XLSX XML is rejected instead of accepted by text oracle
+ok 27 - recovered malformed DOCX/PPTX/XLSX XML is rejected instead of accepted by text oracle
+  ---
+  duration_ms: 30.8694
+  type: 'test'
+  ...
+# Subtest: PPTX subtitle control shape also rejects an unreported inline break
+ok 28 - PPTX subtitle control shape also rejects an unreported inline break
+  ---
+  duration_ms: 11.9681
+  type: 'test'
+  ...
+# Subtest: exact C2 retained real PASS subsets reused without rewriting whole-run FAIL
+ok 29 - exact C2 retained real PASS subsets reused without rewriting whole-run FAIL
+  ---
+  duration_ms: 38.0709
+  type: 'test'
+  ...
+# Subtest: other source/package, missing mode or mismatched raw artifact reject
+ok 30 - other source/package, missing mode or mismatched raw artifact reject
+  ---
+  duration_ms: 23.3225
+  type: 'test'
+  ...
+# Subtest: missing successful subset, feedback attempt or non-normal prior completed PID rejects reuse
+ok 31 - missing successful subset, feedback attempt or non-normal prior completed PID rejects reuse
+  ---
+  duration_ms: 210.5272
+  type: 'test'
+  ...
+# Subtest: single fixed Q frozen PPTX target is exact and preserves drawing/control structure
+ok 32 - single fixed Q frozen PPTX target is exact and preserves drawing/control structure
+  ---
+  duration_ms: 16.4697
+  type: 'test'
+  ...
+# Subtest: only exact own request response joins; pending and foreign response never unlock disk
+ok 33 - only exact own request response joins; pending and foreign response never unlock disk
+  ---
+  duration_ms: 4.8564
+  type: 'test'
+  ...
+# Subtest: wrong extension, changed token or duplicate saves remain hard failures
+ok 34 - wrong extension, changed token or duplicate saves remain hard failures
+  ---
+  duration_ms: 2.9401
+  type: 'test'
+  ...
+# Subtest: transport and malformed terminal fail instead of unblocking success
+ok 35 - transport and malformed terminal fail instead of unblocking success
+  ---
+  duration_ms: 1.0473
+  type: 'test'
+  ...
+# Subtest: no matching terminal or readonly terminal performs zero disk content reads
+ok 36 - no matching terminal or readonly terminal performs zero disk content reads
+  ---
+  duration_ms: 0.7537
+  type: 'test'
+  ...
+# Subtest: successful terminal reads exactly once and records bounded metadata bracket
+ok 37 - successful terminal reads exactly once and records bounded metadata bracket
+  ---
+  duration_ms: 0.6929
+  type: 'test'
+  ...
+# Subtest: post-terminal file mutation is FAIL with no content-read retry
+ok 38 - post-terminal file mutation is FAIL with no content-read retry
+  ---
+  duration_ms: 0.2635
+  type: 'test'
+  ...
+# Subtest: real dirty-to-clean same-document ready/no-dialog transition qualifies without invented transport receipt
+ok 39 - real dirty-to-clean same-document ready/no-dialog transition qualifies without invented transport receipt
+  ---
+  duration_ms: 1.4964
+  type: 'test'
+  ...
+# Subtest: already clean, dirty remains, busy, dialog and error cannot qualify an actual save
+ok 40 - already clean, dirty remains, busy, dialog and error cannot qualify an actual save
+  ---
+  duration_ms: 1.663
+  type: 'test'
+  ...
+# Subtest: different tab/name/module/page or stale chronology cannot clean the intended document
+ok 41 - different tab/name/module/page or stale chronology cannot clean the intended document
+  ---
+  duration_ms: 12.2
+  type: 'test'
+  ...
+# Subtest: observed readonly/error is FAIL even if UI seems clean; missing receipt stays UNKNOWN
+ok 42 - observed readonly/error is FAIL even if UI seems clean; missing receipt stays UNKNOWN
+  ---
+  duration_ms: 0.7522
+  type: 'test'
+  ...
+# Subtest: UI terminal permits exactly one stat-bracketed read; invalid UI permits no read
+ok 43 - UI terminal permits exactly one stat-bracketed read; invalid UI permits no read
+  ---
+  duration_ms: 0.8612
+  type: 'test'
+  ...
+# Subtest: post-terminal mutation fails without retry; unchanged checks explicitly request no write
+ok 44 - post-terminal mutation fails without retry; unchanged checks explicitly request no write
+  ---
+  duration_ms: 0.6057
+  type: 'test'
+  ...
+# Subtest: UI-qualified new working-file chain requires explicit New, owned native save, exact destination and disk hash
+ok 45 - UI-qualified new working-file chain requires explicit New, owned native save, exact destination and disk hash
+  ---
+  duration_ms: 2.1896
+  type: 'test'
+  ...
+# Subtest: exact UI predicate waits for late clean title without removing the title criterion
+ok 46 - exact UI predicate waits for late clean title without removing the title criterion
+  ---
+  duration_ms: 1.506
+  type: 'test'
+  ...
+# Subtest: permanent dirty title or busy never qualify; error and wrong tab return immediate failing states
+ok 47 - permanent dirty title or busy never qualify; error and wrong tab return immediate failing states
+  ---
+  duration_ms: 0.6792
+  type: 'test'
+  ...
+# Subtest: before and every returned terminal UI state remain recorded even when qualification rejects
+ok 48 - before and every returned terminal UI state remain recorded even when qualification rejects
+  ---
+  duration_ms: 0.4755
+  type: 'test'
+  ...
+1..48
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 543.019

@@ -9,6 +9,7 @@ import { useSyncExternalStore } from "react";
 export type VensterId =
   | "tabel.rij"
   | "tabel.marges"
+  | "tabel.omloop"
   | "tabel.sorteren"
   | "tabel.naarTekst"
   | "tabel.tekstNaarTabel"

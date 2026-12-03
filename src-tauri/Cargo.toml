@@ -53,3 +53,7 @@ tokio = { version = "1", features = ["net", "time", "io-util", "sync", "rt", "rt
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+# Recente documenten van Windows bijwerken (#13, src/recent.rs).
+windows-sys = { version = "0.61", features = ["Win32_UI_Shell"] }

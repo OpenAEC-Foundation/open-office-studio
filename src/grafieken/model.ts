@@ -71,6 +71,23 @@ export interface Reeks {
   trendlijnen?: Trendlijn[];
   /** Spreiding: als lijn zonder markeringen tekenen (bijvoorbeeld een trendlijn uit de regressie). */
   lijn?: boolean;
+  /** Op de tweede waardeas tekenen (bij de soorten uit `kanTweedeAs`). */
+  tweedeAs?: boolean;
+}
+
+/** Instellingen van een waardeas; een ontbrekend veld is automatisch. */
+export interface AsInstelling {
+  min?: number;
+  max?: number;
+  /** Afstand tussen de hoofdmaatstreepjes. */
+  stap?: number;
+  /** Getalnotatie op de as; leeg volgt het aantal decimalen. */
+  notatie?: string;
+}
+/** Laat lege velden weg; geeft niets terug als alles automatisch is. */
+export function asInstelling(a: AsInstelling): AsInstelling | undefined {
+  const r = Object.fromEntries(Object.entries(a).filter(([, w]) => w !== undefined && w !== ""));
+  return Object.keys(r).length ? (r as AsInstelling) : undefined;
 }
 
 export interface GrafiekModel {
@@ -82,6 +99,9 @@ export interface GrafiekModel {
   asTitelY: string;
   /** Titel van de tweede as bij een combinatie. */
   asTitelY2: string;
+  /** Instellingen van de waardeas en van de tweede waardeas. */
+  asY?: AsInstelling;
+  asY2?: AsInstelling;
   rasterlijnen: boolean;
   gegevenslabels: boolean;
   /** Decimalen in labels en op de waardeas (notatie van de gebruiker via numFmt). */
@@ -126,6 +146,25 @@ export function standaardModel(deel: Partial<GrafiekModel> = {}): GrafiekModel {
 export const isCirkel = (soort: GrafiekSoort) => soort === "taart" || soort === "ring";
 export const heeftAssen = (soort: GrafiekSoort) => !isCirkel(soort);
 
+/** Soorten waarbij een reeks naar keuze op een tweede waardeas kan staan. */
+export const kanTweedeAs = (soort: GrafiekSoort) =>
+  ["kolom", "staaf", "lijn", "lijnMarkering", "vlak", "spreiding"].includes(soort);
+/**
+ * Per reeks of die op de tweede waardeas staat. Bij een combinatie is dat de
+ * lijn (de laatste reeks); anders de aangevinkte reeksen, mits er ook een
+ * reeks op de eerste as overblijft.
+ */
+export function opTweedeAs(model: Pick<GrafiekModel, "soort" | "reeksen">): boolean[] {
+  const n = model.reeksen.length;
+  if (model.soort === "combinatie") return model.reeksen.map((_, i) => n > 1 && i === n - 1);
+  const keuze = model.reeksen.map((r) => !!r.tweedeAs);
+  return kanTweedeAs(model.soort) && keuze.includes(true) && keuze.includes(false)
+    ? keuze
+    : keuze.map(() => false);
+}
+export const heeftTweedeAs = (model: Pick<GrafiekModel, "soort" | "reeksen">) =>
+  opTweedeAs(model).includes(true);
+
 /** Excel-getalnotatie; Excel en LibreOffice tonen die met de scheidingstekens van de gebruiker. */
 export function getalnotatie(decimalen: number, procent = false) {
   const d = Math.max(0, Math.min(6, Math.round(decimalen)));
@@ -168,6 +207,15 @@ export function controleerModel(model: GrafiekModel) {
   for (const r of model.reeksen)
     if (r.kleur && !/^[0-9A-Fa-f]{6}$/.test(r.kleur))
       throw new GrafiekFout(i18next.t("charts:errors.invalidColor", { color: r.kleur }));
+  for (const a of [model.asY, model.asY2])
+    if (
+      a &&
+      ([a.min, a.max, a.stap].some((n) => n !== undefined && !Number.isFinite(n)) ||
+        (a.min !== undefined && a.max !== undefined && a.min >= a.max) ||
+        (a.stap !== undefined && a.stap <= 0) ||
+        (a.notatie?.length ?? 0) > LIMIETEN.titel)
+    )
+      throw new GrafiekFout(i18next.t("charts:errors.invalidAxis"));
   for (const r of model.reeksen) for (const t of r.trendlijnen ?? []) {
     if (["taart", "ring", "kolomGestapeld", "kolom100"].includes(model.soort)) throw new GrafiekFout(i18next.t("charts:trend.unsupportedChart"));
     if (t.soort === "unknown" && t.bronXml) continue;

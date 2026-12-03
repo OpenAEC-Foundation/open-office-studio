@@ -22,15 +22,18 @@ import {
   cellenNaarTekst,
   gelijkeKolommen,
   gemiddeldeRijhoogte,
+  leesOmloop,
   passendBijInhoud,
   passendInVenster,
   rijMet,
   somVan,
   sorteerVolgorde,
+  tabelMetOmloop,
   tekstNaarCellen,
   tekstbreedteOpPagina,
   verdeelKolommen,
   type IndelingPagina,
+  type Omloop,
   type Scheiding,
   type SomRichting,
   type Sorteersleutel,
@@ -582,6 +585,17 @@ export function geenTerugloop(ref: DocxEditorRef | null, aan: boolean) {
   metPlek(ref, (e, plek) => e.sessie.setCellTextFormat(plek.bereik, { noWrap: aan }));
 }
 
+/**
+ * Tekstterugloop rond de tabel met de cursor: geen, of rondom met de plek ten
+ * opzichte van de marge en de afstand tot de tekst (`w:tblpPr`).
+ */
+export function zetOmloop(ref: DocxEditorRef | null, omloop: Omloop) {
+  metPlek(ref, (e, plek) => {
+    const { payload } = tabelEmbed(e.sessie, plek.tabel);
+    zetEmbed(e.sessie, plek.tabel, "tblPr", tabelMetOmloop(payload.tblPr, omloop));
+  });
+}
+
 /** Huidige waarden voor het lint en de vensters. */
 export function tabelStaat(ref: DocxEditorRef | null) {
   try {
@@ -606,6 +620,7 @@ export function tabelStaat(ref: DocxEditorRef | null) {
       marges,
       tabelMarges: (payload.tblPr?.cellMargins as Marges | undefined) ?? marges,
       indeling: (payload.tblPr?.tableLayout as string | undefined) ?? "autofit",
+      omloop: leesOmloop(payload.tblPr),
     };
   } catch {
     return null;

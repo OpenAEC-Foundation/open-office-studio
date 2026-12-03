@@ -12,6 +12,7 @@ import "../../werkruimte/werkruimte.css";
 import { openNieuwDocument } from "../../werkruimte/gebeurtenissen";
 import { useEditorApi } from "../../lint/editorApi";
 import { eigenAuteur, fout } from "../gedeeld/engine";
+import { CombineerVenster } from "./CombineerVenster";
 import { heeftWijzigingen, meldingen, resultaatNaam, verschilTekst, vergelijk, type Vergelijking } from "./vergelijken";
 
 /** Het volgende tekst-tabblad dat opent (het resultaat) krijgt het deelvenster. */
@@ -41,6 +42,7 @@ export function VergelijkVenster({ sluit }: { sluit: () => void }) {
   const [bezig, setBezig] = useState(false);
   const [uitkomst, setUitkomst] = useState<Vergelijking | null>(null);
   const [fouttekst, setFouttekst] = useState("");
+  const [combineren, setCombineren] = useState(false);
   const invoer = useRef<HTMLInputElement>(null);
   const kiesVoor = useRef<"origineel" | "gewijzigd">("origineel");
 
@@ -110,6 +112,8 @@ export function VergelijkVenster({ sluit }: { sluit: () => void }) {
       )}
     </fieldset>
   );
+  // Meerdere nagekeken exemplaren samenvoegen heeft een eigen venster.
+  if (combineren) return <CombineerVenster sluit={sluit} />;
   const fout1 = uitkomst && !uitkomst.ok ? meldingen(uitkomst.meldingen) : [];
   return (
     <Dialoog
@@ -125,6 +129,9 @@ export function VergelijkVenster({ sluit }: { sluit: () => void }) {
                 ? t("changes.compare.noDifferences")
                 : ""}
           </span>
+          <button type="button" className="werkruimte-knop" disabled={bezig} onClick={() => setCombineren(true)}>
+            {t("changes.combine.open")}
+          </button>
           <button type="button" className="werkruimte-knop" onClick={sluit}>
             {t("common:close")}
           </button>

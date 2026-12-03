@@ -220,6 +220,23 @@
         "serializationFailed": "The result could not be saved.",
         "roundtripMismatch": "The result did not match the revised version."
       }
+    },
+    "combine": {
+      "open": "Kết hợp…",
+      "title": "Kết hợp tài liệu",
+      "intro": "Chọn bản gốc và hai hoặc nhiều bản sao đã được duyệt. Thay đổi của mỗi người duyệt trở thành thay đổi được theo dõi dưới tên của chính họ trong một tài liệu mới.",
+      "copies": "Bản sao đã duyệt",
+      "addFiles": "Thêm tệp…",
+      "reviewer": "Người duyệt của {{name}}",
+      "remove": "Gỡ bỏ {{name}}",
+      "combine": "Kết hợp",
+      "resultName": "Thay đổi đã kết hợp",
+      "nothing": "Không có thay đổi nào để kết hợp.",
+      "openResult": "Mở kết quả",
+      "report": "Kết quả theo từng tệp:",
+      "skipped": "Đã bỏ qua.",
+      "differences": "Khác biệt so với bản gốc: {{number}}.",
+      "conflicts": "Đoạn văn mà thay đổi không thể đặt cạnh thay đổi của người duyệt khác và đã bị bỏ qua: {{number}}."
     }
   },
   "editing": {
@@ -665,6 +682,8 @@
     "title": "List Options",
     "bulletTemplate": "Bullet {{symbol}}",
     "bullets": "Bullets",
+    "customBullet": "Ký hiệu riêng",
+    "pictureBullet": "Hình ảnh làm dấu đầu dòng…",
     "numberFormat": "Number format",
     "multilevel": "Multilevel list",
     "numbering": "Numbering",
@@ -676,13 +695,23 @@
     "startAt": "Start at",
     "restartAt": "Restart at",
     "startValue": "Start value",
+    "indentPerLevel": "Thụt lề mỗi cấp",
+    "levelPositions": "Vị trí theo cấp",
+    "textIndent": "Thụt lề văn bản",
+    "numberPosition": "Vị trí số",
     "reloadNotice": "A new number format or restart is written to the file. The document is then reloaded; earlier steps can no longer be undone.",
     "notAvailable": "New number formats are not available here.",
+    "headings": "Đề mục",
+    "numberHeadings": "Đánh số đề mục",
+    "removeHeadingNumbering": "Bỏ đánh số đề mục",
+    "headingsHint": "Liên kết kiểu đánh số 1 / 1.1 / 1.1.1 với các kiểu đề mục để mọi đề mục đều được đánh số. Sau đó tài liệu được tải lại; không thể hoàn tác các bước trước đó nữa.",
     "errors": {
       "noPreviousList": "There is no previous list to continue.",
       "unknownFormat": "Unknown list format.",
       "notInList": "Place the cursor in a list first to restart numbering.",
-      "numberingMissing": "The numbering of this list is not in the document."
+      "numberingMissing": "The numbering of this list is not in the document.",
+      "noHeadingStyles": "Tài liệu này không có kiểu đề mục nào để đánh số.",
+      "pictureUnsupported": "Hãy chọn hình ảnh PNG, JPEG hoặc GIF."
     }
   },
   "menu": {
@@ -917,6 +946,10 @@
       "updateHint": "Update the table of contents: page numbers only or the entire table",
       "defaultTitle": "Table of Contents",
       "shortTitle": "Contents",
+      "listOfFigures": "Danh mục hình",
+      "listOfTables": "Danh mục bảng",
+      "captionListHint": "Mỗi chú thích một dòng kèm số trang; danh mục hiện có sẽ được cập nhật",
+      "noCaptions": "Không tìm thấy chú thích. Hãy chèn chú thích rồi cập nhật danh mục.",
       "noHeadings": "No headings found. Give titles a heading style (Heading 1, Heading 2 …) and update the table of contents.",
       "dialog": {
         "title": "Table of Contents",
@@ -1040,6 +1073,8 @@
       "tocUpToDate": "The table of contents is already up to date.",
       "tocPageNumbersUpdated": "Table of contents page numbers updated",
       "tocUpdated": "Table of contents updated",
+      "captionListInserted": "Đã chèn danh mục",
+      "captionListUpdated": "Đã cập nhật danh mục",
       "tocRemoved": "Table of contents removed",
       "footnoteInserted": "Footnote inserted",
       "endnoteInserted": "Endnote inserted",
@@ -1067,6 +1102,7 @@
       "columnBreakBodyOnly": "A column break can only be inserted in the main text.",
       "tocExists": "This document already has a table of contents. Use ‘Update Table’ or remove it first.",
       "tocBodyOnly": "A table of contents can only be inserted in the main text. Place the cursor in the text.",
+      "captionListBodyOnly": "Danh mục chỉ có thể đặt trong phần nội dung chính. Hãy đặt con trỏ vào văn bản.",
       "noToc": "This document has no table of contents.",
       "pageNumberUseCursor": "For the current position, use inserting at the cursor.",
       "noSectionForPageNumber": "There is no section to put the page number in.",
@@ -1602,6 +1638,8 @@
       "alignBottom": "Bottom",
       "alignBottomTip": "Align cell contents to the bottom",
       "cellMargins": "Cell Margins",
+      "wrap": "Ngắt dòng văn bản",
+      "wrapTip": "Cho văn bản chạy quanh bảng và chọn vị trí của bảng",
       "sort": "Sort",
       "sortTip": "Sort rows by one or more columns",
       "repeatHeader": "Repeat Header Rows",
@@ -1636,6 +1674,16 @@
       "bottom": "Bottom",
       "left": "Left",
       "right": "Right"
+    },
+    "wrap": {
+      "title": "Ngắt dòng văn bản quanh bảng",
+      "none": "Không",
+      "around": "Bao quanh",
+      "position": "Vị trí ngang (so với lề)",
+      "left": "Trái",
+      "center": "Giữa",
+      "right": "Phải",
+      "distance": "Khoảng cách đến văn bản xung quanh"
     },
     "sort": {
       "title": "Sort",

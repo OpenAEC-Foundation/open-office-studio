@@ -112,6 +112,179 @@
   background: var(--ag-item-rand);
 }
 
+/* Meerdere agenda's met vinkje en kleur (#99). */
+/* Kopje per soort agenda's, met alles tonen en alles verbergen. */
+.agenda-groepskop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin: 8px 0 4px;
+}
+.agenda-groepskop h4 {
+  flex: 1;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--em-tekst-2);
+}
+.agenda-tekstknop {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--em-accent);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.agenda-tekstknop:hover,
+.agenda-tekstknop:focus-visible {
+  text-decoration: underline;
+}
+/* Zoeken in de getoonde agenda's, met de vondsten eronder. */
+.agenda-zoek {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+}
+.agenda-zoek input {
+  min-width: 0;
+  width: 100%;
+}
+/* Legenda van de getoonde agenda's, onder in het zijpaneel. */
+.agenda-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin: 0;
+  padding: 6px 10px;
+  border-top: 1px solid var(--em-rand);
+  list-style: none;
+  font-size: 11.5px;
+  color: var(--em-tekst-2);
+}
+.agenda-legenda li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.agenda-legenda .agenda-bronkleur {
+  flex: none;
+  width: 9px;
+  height: 9px;
+}
+/* Taken (#96, #97): het vinkje in het raster en de lijst in het zijpaneel. */
+.agenda-taakvinkje {
+  display: inline-block;
+  flex: none;
+  align-self: center;
+  width: 11px;
+  height: 11px;
+  margin-inline-end: 5px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  vertical-align: -1px;
+  cursor: pointer;
+}
+.agenda-taakvinkje[aria-checked="true"] {
+  background: currentColor;
+}
+.agenda-item.is-klaar {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.agenda-taakknop {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  align-items: baseline;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.agenda-taakknop small {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--em-tekst-3);
+  font-size: 11px;
+}
+.agenda-kalenders {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.agenda-bron label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  cursor: pointer;
+}
+.agenda-bron .agenda-bronkleur {
+  flex: none;
+}
+.agenda-bronnaam {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.agenda-bronknop {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--em-tekst-3);
+  cursor: pointer;
+}
+.agenda-bronknop:hover,
+.agenda-bronknop:focus-visible {
+  color: var(--em-tekst);
+  background: color-mix(in srgb, var(--em-tekst) 8%, transparent);
+}
+.agenda-nieuwe-kalender {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 12px;
+}
+/* De agenda's van een CalDAV-account om uit te kiezen (#103). */
+.agenda-caldavkeuze {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Agenda op abonnement (#102): onder de naam het laatste tijdstip en de laatste fout. */
+.agenda-abonnement {
+  margin: 0 0 6px;
+}
+.agenda-abonnement small {
+  display: block;
+  margin-left: 21px;
+}
+.agenda-bronknop:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.agenda-importdoel {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+}
+
 /* Hoofdgedeelte */
 .agenda-hoofd {
   position: relative;
@@ -522,10 +695,273 @@
   .agenda-werkruimte {
     grid-template-columns: minmax(0, 1fr) !important;
   }
-  .agenda-werkruimte > .email-zijkolom {
+  .agenda-werkruimte > .email-zijkolom,
+  .agenda-werkruimte > .email-splitter {
     display: none;
   }
   .agenda-tijdvelden {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.agenda-eigenregel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 12px;
+}
+
+.agenda-eigenregel input[type="number"] {
+  width: 5.5em;
+}
+
+.agenda-weekdagen {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.agenda-weekdagen legend {
+  padding: 0;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: var(--em-tekst-2);
+}
+
+.agenda-vergadering {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.agenda-vergadering .email-knop,
+.agenda-vergadervelden .email-knop {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.agenda-vergadervelden .email-hint {
+  grid-column: 1 / -1;
+  overflow-wrap: anywhere;
+}
+
+.agenda-weblinks {
+  display: grid;
+  justify-items: start;
+  margin-top: -8px;
+  gap: 2px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* Deelnemers met hun antwoord op de uitnodiging (#104) */
+.agenda-deelnemers {
+  display: grid;
+  gap: 2px;
+  margin: -4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+}
+
+.agenda-deelnemers li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+
+.agenda-importtitels {
+  margin: 8px 0 0;
+  padding-inline-start: 18px;
+}
+
+/* Standaardtijdzone van de agenda (#101) */
+.agenda-zone {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--em-tekst-2);
+}
+.agenda-zone select {
+  min-width: 0;
+  width: 100%;
+}
+
+/* Snelle kaart bij een enkele klik op een afspraak (#97) */
+.agenda-kaart {
+  position: fixed;
+  z-index: 20;
+  display: grid;
+  gap: 6px;
+  width: min(320px, calc(100vw - 16px));
+  padding: 12px 14px;
+  border: 1px solid var(--em-rand-sterk);
+  border-radius: 9px;
+  background: var(--em-paneel);
+  color: var(--em-tekst);
+  box-shadow: var(--em-schaduw);
+  font-size: 13px;
+}
+.agenda-kaart-titel {
+  font-size: 14.5px;
+  overflow-wrap: anywhere;
+}
+.agenda-kaart-tijd,
+.agenda-kaart-locatie {
+  color: var(--em-tekst-2);
+  overflow-wrap: anywhere;
+}
+.agenda-kaart-notitie {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.agenda-kaart .agenda-weblinks {
+  margin-top: 0;
+}
+.agenda-kaart-knoppen {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* Afdrukken (#100): alleen het zichtbare raster met de titel, zonder lint en zijpaneel. */
+@media print {
+  .agenda-afdruk body * {
+    visibility: hidden;
+  }
+  .agenda-afdruk .agenda-hoofd,
+  .agenda-afdruk .agenda-hoofd * {
+    visibility: visible;
+  }
+  .agenda-afdruk .agenda-hoofd {
+    position: fixed;
+    inset: 0;
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+.agenda-item.is-vrij {
+  opacity: 0.72;
+  border-style: dashed;
+}
+/* Afwezig (#97): schuin gestreept, zodat het van gewoon bezet te onderscheiden is. */
+.agenda-item.is-afwezig {
+  background-image: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, currentColor 14%, transparent) 6px 8px);
+}
+
+.agenda-item.is-prive::before {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-right: 0.35em;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  vertical-align: baseline;
+  opacity: 0.8;
+}
+
+/* Maandweergave: een uitgeklapte dag toont alle afspraken boven het raster. */
+.agenda-maand-week {
+  position: relative;
+}
+.agenda-maand-dag.is-uitgeklapt {
+  overflow: visible;
+  z-index: 5;
+}
+.agenda-maand-dag.is-uitgeklapt {
+  align-self: start;
+  min-height: 100%;
+  height: max-content;
+  background: var(--em-paneel);
+  border: 1px solid var(--em-accent);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.28);
+}
+
+/* Een afspraak over meer dagen loopt als één balk door. */
+.agenda-maand-item.is-balk.is-vervolg {
+  margin-inline-start: -5px;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.agenda-maand-item.is-balk.is-vervolg span {
+  visibility: hidden;
+}
+.agenda-maand-item.is-balk.loopt-door {
+  margin-inline-end: -5px;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.agenda-rek.is-boven {
+  top: 0;
+  bottom: auto;
+}
+
+.agenda-maand-dag[data-doel] {
+  outline: 2px dashed var(--em-accent);
+  outline-offset: -2px;
+}
+
+/* Eigen kleur van een afspraak (#97). */
+.agenda-item.heeft-kleur {
+  --ag-item-rand: var(--ag-kleur);
+  --ag-item: color-mix(in srgb, var(--ag-kleur) 26%, var(--em-paneel));
+  --ag-item-tekst: var(--em-tekst);
+}
+
+.agenda-kleuren {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.agenda-kleuren legend {
+  padding: 0;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: var(--em-tekst-2);
+}
+
+.agenda-kleurvak {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--ag-lijn);
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.agenda-kleurvak[aria-pressed="true"] {
+  outline: 2px solid var(--em-accent-donker);
+  outline-offset: 2px;
+}
+
+.agenda-maanddag {
+  grid-column: 1 / -1;
+}
+
+/* Doel op de baan voor hele dagen tijdens het slepen (#96). */
+.agenda-balkvoorbeeld {
+  z-index: 3;
+  margin: 0 2px;
+  border: 2px dashed var(--em-accent);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--em-accent) 14%, transparent);
+  pointer-events: none;
 }

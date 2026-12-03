@@ -60,9 +60,69 @@ pub fn zet_begintaal(app: &tauri::AppHandle) {
     crate::taal::zet_keuze(keuze.as_deref());
 }
 
+/// De keuze `opslaan.standaardMap` uit de inhoud van het voorkeurenbestand; leeg telt als geen keuze.
+fn standaardmap_uit(inhoud: &str) -> Option<PathBuf> {
+    let waarde = serde_json::from_str::<serde_json::Value>(inhoud).ok()?;
+    let map = waarde.get("opslaan")?.get("standaardMap")?.as_str()?.trim();
+    (!map.is_empty()).then(|| PathBuf::from(map))
+}
+
+/// Beginmap van Opslaan als voor een document zonder eigen pad: de gekozen
+/// standaardmap als die bestaat, anders de systeemstandaard (`None`).
+pub fn standaard_opslagmap(app: &tauri::AppHandle) -> Option<PathBuf> {
+    let inhoud = fs::read_to_string(bestand(app)?).ok()?;
+    standaardmap_uit(&inhoud).filter(|map| map.is_dir())
+}
+
+/// De keuze `sjablonen.eigenMap` ("eigen") of `sjablonen.organisatieMap` ("organisatie"); leeg telt als geen keuze.
+fn sjabloonmap_uit(inhoud: &str, bron: &str) -> Option<PathBuf> {
+    let sleutel = match bron {
+        "eigen" => "eigenMap",
+        "organisatie" => "organisatieMap",
+        _ => return None,
+    };
+    let waarde = serde_json::from_str::<serde_json::Value>(inhoud).ok()?;
+    let map = waarde.get("sjablonen")?.get(sleutel)?.as_str()?.trim();
+    (!map.is_empty()).then(|| PathBuf::from(map))
+}
+
+/// De ingestelde sjabloonmap van een bron (#27), als die is gekozen.
+pub fn sjabloonmap(app: &tauri::AppHandle, bron: &str) -> Option<PathBuf> {
+    sjabloonmap_uit(&fs::read_to_string(bestand(app)?).ok()?, bron)
+}
+
+/// Native mapkeuze voor de mappen in het instellingenvenster.
+#[tauri::command]
+pub async fn kies_opslagmap() -> Option<String> {
+    let map = rfd::AsyncFileDialog::new().pick_folder().await?;
+    Some(map.path().display().to_string())
+}
+
 #[cfg(test)]
 mod tests {
-    use super::controleer;
+    use super::{controleer, sjabloonmap_uit, standaardmap_uit};
+    use std::path::PathBuf;
+
+    #[test]
+    fn standaardmap_alleen_uit_een_gevulde_tekst() {
+        assert_eq!(
+            standaardmap_uit(r#"{"opslaan":{"standaardMap":" /werk/documenten "}}"#),
+            Some(PathBuf::from("/werk/documenten"))
+        );
+        assert_eq!(standaardmap_uit(r#"{"opslaan":{"standaardMap":""}}"#), None);
+        assert_eq!(standaardmap_uit(r#"{"opslaan":{"standaardMap":3}}"#), None);
+        assert_eq!(standaardmap_uit(r#"{"thema":"light"}"#), None);
+        assert_eq!(standaardmap_uit("geen json"), None);
+    }
+
+    #[test]
+    fn sjabloonmap_per_bron() {
+        let inhoud = r#"{"sjablonen":{"eigenMap":" /werk/sjablonen ","organisatieMap":""}}"#;
+        assert_eq!(sjabloonmap_uit(inhoud, "eigen"), Some(PathBuf::from("/werk/sjablonen")));
+        assert_eq!(sjabloonmap_uit(inhoud, "organisatie"), None);
+        assert_eq!(sjabloonmap_uit(inhoud, "anders"), None);
+        assert_eq!(sjabloonmap_uit(r#"{"thema":"light"}"#, "eigen"), None);
+    }
 
     #[test]
     fn alleen_kleine_json_objecten() {

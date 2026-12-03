@@ -1043,22 +1043,35 @@
     "duplicate": "Dupliceren",
     "undo": "Ongedaan maken",
     "invite": "Uitnodigen",
+    "inviteSubject": "Uitnodiging: {{title}} — {{date}}",
     "inviteTitle": "Afspraak als uitnodiging (.ics) per e-mail versturen",
+    "print": "Afdrukken",
+    "printTitle": "De zichtbare agendaweergave afdrukken",
     "import": {
       "action": "Importeren",
       "title": "Een .ics-bestand in de agenda importeren",
       "failed": "{{name}} kon niet als agenda worden gelezen.",
-      "done": "Agenda bijgewerkt: {{added}} nieuw, {{updated}} bijgewerkt, {{removed}} verwijderd, {{skipped}} overgeslagen."
+      "done": "Agenda bijgewerkt: {{added}} nieuw, {{updated}} bijgewerkt, {{removed}} verwijderd, {{skipped}} overgeslagen.",
+      "previewText": "{{added}} nieuw, {{updated}} bijgewerkt, {{removed}} verwijderd."
     },
     "export": {
       "action": "Exporteren",
       "title": "De hele agenda opslaan als .ics",
       "empty": "De agenda is leeg; er is niets om te exporteren.",
-      "fileName": "agenda"
+      "fileName": "agenda",
+      "all": "De hele agenda",
+      "selected": "Alleen de gekozen afspraak",
+      "everything": "Alle agenda's",
+      "oneCalendar": "Alleen deze agenda"
     },
     "sidePane": "Zijpaneel",
     "calendars": "Agenda's",
     "localCalendar": "Op deze computer",
+    "timeZone": {
+      "label": "Tijdzone",
+      "system": "Systeem ({{zone}})",
+      "hint": "Tijden worden getoond in {{system}}; exporteren gebruikt {{zone}}."
+    },
     "weekNumber": "Week {{week}}",
     "empty": "Geen afspraken in deze periode. Dubbelklik of sleep in het raster om er een te maken.",
     "allDay": "Hele dag",
@@ -1071,10 +1084,34 @@
       "seriesText": "‘{{title}}’ is een terugkerende afspraak. Wat wil je verwijderen?",
       "series": "Hele reeks",
       "occurrence": "Alleen deze keer",
-      "confirm": "Verwijderen"
+      "confirm": "Verwijderen",
+      "following": "Deze en volgende"
     },
     "addToCalendar": "Aan agenda toevoegen",
     "addToCalendarTitle": "Deze uitnodiging in je agenda zetten",
+    "invitation": {
+      "accept": "Accepteren",
+      "decline": "Afwijzen",
+      "status": {
+        "ACCEPTED": "Geaccepteerd",
+        "TENTATIVE": "Onder voorbehoud",
+        "DECLINED": "Afgewezen",
+        "NONE": "Nog geen antwoord"
+      },
+      "cancelText": "De deelnemers zijn uitgenodigd voor deze afspraak. Wil je hun een afzegging sturen?",
+      "cancelSkip": "Niet versturen",
+      "cancelSend": "Afzegging versturen",
+      "cancelSubject": "Afgezegd: {{title}}",
+      "updateText": "Tijd of plaats van deze afspraak is gewijzigd. Wil je de deelnemers een bijgewerkte uitnodiging sturen?",
+      "updateSend": "Bijgewerkte uitnodiging versturen",
+      "updateSubject": "Bijgewerkt: {{title}}",
+      "free": "Je bent vrij",
+      "conflicts": "Botst met afspraken in je agenda: {{count}}",
+      "notInvited": "Je staat niet op de deelnemerslijst",
+      "privateText": "Deze afspraak is privé. Wil je de omschrijving en de locatie meesturen in de uitnodiging?",
+      "privateInclude": "Meesturen",
+      "privateOmit": "Weglaten"
+    },
     "dialog": {
       "newTitle": "Nieuwe afspraak",
       "editTitle": "Afspraak",
@@ -1090,7 +1127,33 @@
       "timeZone": "Tijden zijn omgerekend uit de tijdzone {{zone}}.",
       "attendees": "Deelnemers (e-mailadressen)",
       "organizer": "Organisator: {{email}}",
-      "description": "Beschrijving"
+      "description": "Beschrijving",
+      "private": "Privé",
+      "showAs": "Tonen als",
+      "color": "Kleur",
+      "colors": {
+        "none": "Geen",
+        "red": "Rood",
+        "orange": "Oranje",
+        "yellow": "Geel",
+        "green": "Groen",
+        "teal": "Turquoise",
+        "blue": "Blauw",
+        "purple": "Paars",
+        "gray": "Grijs"
+      },
+      "busy": "Bezet",
+      "free": "Vrij",
+      "reminder": "Herinnering",
+      "reminderNone": "Geen",
+      "reminderAtStart": "Bij aanvang",
+      "reminderMinutes": "{{n}} min vooraf",
+      "reminderHours": "{{n}} uur vooraf",
+      "reminderDay": "1 dag vooraf",
+      "scopeFollowing": "Deze en volgende",
+      "tentative": "Voorlopig",
+      "away": "Afwezig",
+      "saveAndInvite": "Opslaan en uitnodigen"
     },
     "repeat": {
       "label": "Herhalen",
@@ -1102,10 +1165,22 @@
       "monthly": "Elke maand op dag {{date}}",
       "monthlyNth": "Elke maand op de {{nth}} {{day}}",
       "yearly": "Elk jaar",
-      "custom": "Eigen regel",
+      "custom": "Aangepast…",
       "until": "Herhalen tot",
       "untilHint": "Leeg laten voor geen einddatum",
       "fromFile": "Deze reeks volgt een regel uit het bestand. De agenda toont alleen de eerste keer en schrijft de regel ongewijzigd terug.",
+      "fromFileCalculated": "Deze reeks volgt een regel uit het bestand. De agenda toont alle keren, maar de regel is hier niet te wijzigen.",
+      "every": "Elke",
+      "units": {
+        "dag": "dag(en)",
+        "week": "week/weken",
+        "maand": "maand(en)",
+        "jaar": "jaar"
+      },
+      "onDays": "Op de dagen",
+      "monthDay": "Dag in de maand",
+      "onDate": "Dag {{date}}",
+      "count": "Aantal keren",
       "nth": {
         "1": "eerste",
         "2": "tweede",
@@ -1114,6 +1189,95 @@
         "5": "vijfde",
         "last": "laatste"
       }
+    },
+    "meeting": {
+      "add": "Videovergadering toevoegen",
+      "server": "Server",
+      "room": "Naam van de ruimte",
+      "insert": "Link toevoegen",
+      "join": "Deelnemen",
+      "joinVia": "Deelnemen via {{service}}",
+      "none": "Deze afspraak heeft geen vergaderlink",
+      "invalid": "Vul een geldige https-server en een naam voor de ruimte in."
+    },
+    "reminderDue": "Herinnering: {{title}} om {{time}}",
+    "calendar": {
+      "field": "Agenda",
+      "new": "Nieuwe agenda",
+      "edit": "Agenda bewerken",
+      "name": "Naam",
+      "deleteTitle": "Agenda verwijderen",
+      "deleteText": "De agenda ‘{{name}}’ verwijderen? De afspraken erin ({{n}}) verhuizen naar ‘{{target}}’.",
+      "importInto": "Importeren in",
+      "noneShown": "Er wordt geen agenda getoond. Vink er een aan in het zijpaneel.",
+      "kindLocal": "Lokaal",
+      "kindSubscriptions": "Abonnementen",
+      "kindServer": "Server",
+      "showAll": "Alles tonen",
+      "hideAll": "Alles verbergen",
+      "legend": "Getoonde agenda's"
+    },
+    "subscription": {
+      "action": "Abonneren…",
+      "title": "Abonneren op een agenda",
+      "address": "Adres",
+      "addressHint": "Een https://- of webcal://-adres van een openbare agenda. Gewoon http en adressen met inloggegevens worden geweigerd.",
+      "invalidAddress": "Vul een https://- of webcal://-adres in, zonder inloggegevens.",
+      "confirm": "Abonneren",
+      "refresh": "Verversen",
+      "unsubscribe": "Abonnement opzeggen",
+      "unsubscribeText": "Het abonnement op ‘{{name}}’ opzeggen? De bewaarde afspraken verdwijnen van dit apparaat.",
+      "readOnly": "Alleen-lezen",
+      "refreshed": "Ververst: {{time}}",
+      "notYet": "Nog niet opgehaald",
+      "errorNetwork": "De agenda kon niet worden opgehaald. Er is geen verbinding, of de server staat verzoeken vanuit deze app niet toe (cross-origin).",
+      "errorStatus": "De server antwoordde met HTTP {{status}}.",
+      "errorContent": "Dit adres geeft geen agendagegevens terug.",
+      "test": "Testen",
+      "testResult": "Gevonden items: {{count}}",
+      "interval": "Hoe vaak verversen",
+      "intervals": {
+        "m15": "Elke 15 minuten",
+        "m30": "Elke 30 minuten",
+        "h1": "Elk uur",
+        "h6": "Elke 6 uur",
+        "d1": "Dagelijks"
+      },
+      "auth": "Aanmelding",
+      "authNone": "Geen – openbare agenda",
+      "authBasic": "Gebruikersnaam en wachtwoord"
+    },
+    "caldav": {
+      "action": "CalDAV-agenda koppelen…",
+      "title": "CalDAV-agenda koppelen",
+      "server": "Serveradres",
+      "user": "Gebruikersnaam",
+      "password": "Wachtwoord",
+      "passwordHint": "Het wachtwoord wordt bewaard in de sleutelhanger van het besturingssysteem, nergens anders.",
+      "find": "Agenda's zoeken",
+      "choose": "Welke agenda's wil je tonen?",
+      "connect": "Koppelen",
+      "none": "Op dit adres zijn geen agenda's gevonden.",
+      "invalidAddress": "Vul een https://-adres, een gebruikersnaam en een wachtwoord in.",
+      "errorAuth": "Aanmelden is geweigerd. Controleer de gebruikersnaam en het wachtwoord.",
+      "errorNetwork": "De server is niet bereikbaar of verwijst naar een ander adres.",
+      "errorKeychain": "De sleutelhanger van het besturingssysteem is niet beschikbaar; het wachtwoord kan niet veilig worden bewaard.",
+      "conflict": "‘{{title}}’ is op de server door iemand anders gewijzigd. De versie van de server staat er weer; je eigen wijziging is niet bewaard.",
+      "writeFailed": "‘{{title}}’ kon niet naar de server worden geschreven: {{detail}}",
+      "removeText": "‘{{name}}’ niet meer tonen? De afspraken blijven op de server staan."
+    },
+    "task": {
+      "new": "Nieuwe taak",
+      "edit": "Taak",
+      "list": "Taken",
+      "due": "Einddatum",
+      "done": "Afgerond",
+      "none": "Geen open taken"
+    },
+    "sidePaneWidth": "Breedte van het zijpaneel",
+    "search": {
+      "label": "Afspraken zoeken",
+      "none": "Geen afspraken gevonden"
     }
   }
 }

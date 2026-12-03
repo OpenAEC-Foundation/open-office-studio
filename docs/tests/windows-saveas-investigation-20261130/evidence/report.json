@@ -1,0 +1,4658 @@
+{
+  "status": "completed-not-reproduced",
+  "identity": {
+    "executeNative": true,
+    "focusedCase": "saveas-20261130",
+    "applicationCommit": "55f303a170221ff518917cf0129149d9de842b42",
+    "applicationTree": "229acc7e2df25daa42396ffc53ed12774b18b4b9",
+    "version": "2026.48.2",
+    "developmentBuild": true,
+    "requireSigned": false,
+    "expectedSignatureStatus": "NotSigned",
+    "runId": 46356709477,
+    "producerRunAttempt": 1,
+    "producerJobId": 141642403061,
+    "artifactId": 15350071471,
+    "archiveBytes": 385148390,
+    "archiveSha256": "70cb5545ab239722e2d7418e7c7aa9fb78c57068d561eec9bdd6fc7eea4a6d81",
+    "packageMember": "nsis/Open Office Studio_2026.48.2_x64-setup.exe",
+    "packageBytes": 385047251,
+    "packageSha256": "b5d03bfe1438c08f69a3d9fc72542179ad6a0ecb3fd69321c20427abf7286b3e",
+    "reportArtifactId": 15349343567,
+    "reportArchiveBytes": 524,
+    "reportArchiveSha256": "6cc7928cb2c2bc25e3d23a8a7dc7a6c08624ee3f88767d31941aab98864abf3e",
+    "reportSha256": "bfdc425b78d6da220d52e55e7d666657f87ea20b42084cd3afa80b8170561c6c",
+    "authorization": {
+      "date": "2026-11-30",
+      "requestId": "windows-saveas-20261130-01",
+      "scope": "One separately approved host, fixed four-arm SaveAs diagnosis only; stop first deviation",
+      "maxInteractionMs": 600000,
+      "cleanupBudgetMs": 60000,
+      "jobMaxMinutes": 25,
+      "automaticRetry": false,
+      "saveAsAutofill": false,
+      "productChanges": false,
+      "originalFailureRun": 46383040594,
+      "prior388PassRun": 46385558367
+    },
+    "qaWitness": {
+      "approvedCodeCommit": "070bf0d1bf2364e3fd652f656dc5c28d390a1382",
+      "approvedCodeTree": "bb9b7e2af1efb49c539017e2410ef0e84ad26905",
+      "independentReviewReceiptSha256": "0f26f1b5b28693bd2a07843b23fa4ecacaf8da7af64a87b71ae2ec9ec63937c5",
+      "sourceGitBlobSha256": {
+        "scripts/windows-saveas-native-20261130.mjs": "eb83ff5e2bdd753dd6eafd9d7f77781b818a0b9ec243477806832f719044734d",
+        "scripts/windows-saveas-case-20261130.mjs": "c814ebbfbeea2bfed85dc52293eb053bb26b69742af147a9de01f2c8f2d589fd",
+        "scripts/windows-saveas-arms-20261130.mjs": "78101e50c71f33ffd22965ce9655d709f0769e72b94b1181587fd7757ae3c3e8",
+        "scripts/windows-saveas-budget-20261130.mjs": "1f69d29211d1ff3b387342dc092f22ad987d41e69a1e76049d2a6f87a17ea827",
+        "scripts/windows-388-zip-member-20261130.py": "173ae0e6464068a06aa4348b931ab517e0cd134b7e35c7ec3fda2d9801625a64",
+        "scripts/runtime-webview2-388-20261130.ps1": "de106d6daaeb3c03420a4dca5f823dd943e500948bcd5a6151f3171f16157e46",
+        "docs/tests/windows-saveas-investigation-20261130/plan.json": "2306005f57050254dda0532add7ed5ecc586fedd06ce2a501d1f315b9e4a658b",
+        ".github/workflows/windows-saveas-investigation-20261130.yml": "3f5335d27ba839bda1a0a8884c536b38dd592044e45733838356614be378c5f8"
+      }
+    }
+  },
+  "harnessCommit": "cb909a092cde9b17e911802f2e13da9111c9c37b",
+  "harnessSha256": "e711ad39ed4c9acc87d41a0a69c4b8500f5f1b17af7508390a9404cd3d5fbed0",
+  "checks": [
+    {
+      "name": "Exact source/tree/fix ancestry/selected successful Windows attempt/job/archive/report binding"
+    },
+    {
+      "name": "Full official Office ZIP and NSIS hashes; independently extracted x64 payload equals installed PE/version; explicit unsigned status"
+    },
+    {
+      "name": "SaveAs experiment completed without reproducing anomaly; not a causal resolution",
+      "rounds": 4
+    }
+  ],
+  "errors": [],
+  "cleanup": {
+    "startedAt": 1796031065392,
+    "ownedAppsClosed": true,
+    "policyRestored": true,
+    "uninstallerExited": true,
+    "finishedAt": 1796031070885,
+    "maxBudgetMs": 60000,
+    "localComputerUseOrRecordingStarted": false,
+    "limit": "Uninstaller exit is recorded; no separate remaining-file inventory is claimed."
+  },
+  "signatureObservations": [
+    {
+      "label": "unsigned Desktop installer",
+      "timestampSubject": null,
+      "signerSubject": null,
+      "status": "NotSigned",
+      "signerThumbprint": null,
+      "timestampThumbprint": null
+    },
+    {
+      "label": "unsigned independent NSIS payload",
+      "timestampThumbprint": null,
+      "timestampSubject": null,
+      "status": "NotSigned",
+      "signerThumbprint": null,
+      "signerSubject": null
+    },
+    {
+      "label": "unsigned installed application",
+      "status": "NotSigned",
+      "timestampSubject": null,
+      "timestampThumbprint": null,
+      "signerThumbprint": null,
+      "signerSubject": null
+    },
+    {
+      "label": "unsigned installed uninstaller",
+      "signerThumbprint": null,
+      "status": "NotSigned",
+      "timestampThumbprint": null,
+      "signerSubject": null,
+      "timestampSubject": null
+    }
+  ],
+  "platform": "Isolated github-hosted Windows / installed unsigned Desktop NSIS / actual WebView2 pointer and keyboard",
+  "limits": [
+    "Unsigned DEV build only; not signed release acceptance",
+    "Only SaveAs investigation, not #388 replacement or broad Writer acceptance"
+  ],
+  "issue388FixAncestorVerified": "83c99f94e46a00955d408e332d992f1ad233ac0d",
+  "producerBinding": {
+    "run": {
+      "id": 46356709477,
+      "head_sha": "55f303a170221ff518917cf0129149d9de842b42",
+      "path": ".github/workflows/desktop.yml",
+      "run_attempt": 1
+    },
+    "job": {
+      "id": 141642403061,
+      "run_id": 46356709477,
+      "workflow_name": "Kantooromgeving controleren en bouwen",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/runs/46356709477",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVRiTGs8AAAAg-ouM9Q",
+      "head_sha": "55f303a170221ff518917cf0129149d9de842b42",
+      "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/jobs/141642403061",
+      "html_url": "https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/46356709477/job/141642403061",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T05:00:05Z",
+      "started_at": "2026-11-30T05:00:07Z",
+      "completed_at": "2026-11-30T05:25:41Z",
+      "name": "desktop (windows-latest)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-30T05:00:07Z",
+          "completed_at": "2026-11-30T05:00:09Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-30T05:00:09Z",
+          "completed_at": "2026-11-30T05:00:18Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-30T05:00:18Z",
+          "completed_at": "2026-11-30T05:00:21Z"
+        },
+        {
+          "name": "Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-30T05:00:21Z",
+          "completed_at": "2026-11-30T05:00:23Z"
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@stable",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-30T05:00:23Z",
+          "completed_at": "2026-11-30T05:00:42Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-30T05:00:42Z",
+          "completed_at": "2026-11-30T05:00:42Z"
+        },
+        {
+          "name": "Linux-bouwafhankelijkheden",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-11-30T05:00:42Z",
+          "completed_at": "2026-11-30T05:00:42Z"
+        },
+        {
+          "name": "Conversieruntime installeren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-11-30T05:00:42Z",
+          "completed_at": "2026-11-30T05:00:42Z"
+        },
+        {
+          "name": "Run pnpm install --frozen-lockfile",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-30T05:00:42Z",
+          "completed_at": "2026-11-30T05:00:47Z"
+        },
+        {
+          "name": "Cache van de vastgepinde kantoorruntime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-11-30T05:00:47Z",
+          "completed_at": "2026-11-30T05:00:52Z"
+        },
+        {
+          "name": "Run node scripts/voorbereiden-kantoorruntime.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-11-30T05:00:52Z",
+          "completed_at": "2026-11-30T05:01:41Z"
+        },
+        {
+          "name": "Lettertypencache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-11-30T05:01:41Z",
+          "completed_at": "2026-11-30T05:01:42Z"
+        },
+        {
+          "name": "Run node scripts/haal-lettertypen.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-11-30T05:01:42Z",
+          "completed_at": "2026-11-30T05:01:42Z"
+        },
+        {
+          "name": "Woordenboekencache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-11-30T05:01:42Z",
+          "completed_at": "2026-11-30T05:01:43Z"
+        },
+        {
+          "name": "Run node scripts/haal-woordenboeken.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-30T05:01:43Z",
+          "completed_at": "2026-11-30T05:01:43Z"
+        },
+        {
+          "name": "Run cargo test --manifest-path src/spelling/rust/Cargo.toml --locked --lib",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-30T05:01:43Z",
+          "completed_at": "2026-11-30T05:01:48Z"
+        },
+        {
+          "name": "Run node scripts/bouw-spelling-wasm.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-30T05:01:48Z",
+          "completed_at": "2026-11-30T05:01:54Z"
+        },
+        {
+          "name": "Run pnpm versie:check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-11-30T05:01:54Z",
+          "completed_at": "2026-11-30T05:01:55Z"
+        },
+        {
+          "name": "Vastgelegde versleutelde proefbestanden ophalen",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-11-30T05:01:55Z",
+          "completed_at": "2026-11-30T05:01:55Z"
+        },
+        {
+          "name": "Run pnpm test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-11-30T05:01:55Z",
+          "completed_at": "2026-11-30T05:05:06Z"
+        },
+        {
+          "name": "Run python -m unittest discover -s tests -v",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-11-30T05:05:06Z",
+          "completed_at": "2026-11-30T05:05:10Z"
+        },
+        {
+          "name": "Run node scripts/test-kantoor-engines.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-11-30T05:05:10Z",
+          "completed_at": "2026-11-30T05:05:10Z"
+        },
+        {
+          "name": "Run pnpm test:opdrachten",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-11-30T05:05:10Z",
+          "completed_at": "2026-11-30T05:05:18Z"
+        },
+        {
+          "name": "Experimenteel IFCX-bewaarvoorstel controleren",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-11-30T05:05:18Z",
+          "completed_at": "2026-11-30T05:05:18Z"
+        },
+        {
+          "name": "Windows-loader voorbereiden",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-11-30T05:05:18Z",
+          "completed_at": "2026-11-30T05:05:57Z"
+        },
+        {
+          "name": "Run pnpm build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-11-30T05:05:57Z",
+          "completed_at": "2026-11-30T05:06:43Z"
+        },
+        {
+          "name": "Chromium voor offline Writer-opslag",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 27,
+          "started_at": "2026-11-30T05:06:43Z",
+          "completed_at": "2026-11-30T05:06:43Z"
+        },
+        {
+          "name": "Writer werkelijk offline bewerken, opslaan en heropenen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 28,
+          "started_at": "2026-11-30T05:06:43Z",
+          "completed_at": "2026-11-30T05:06:43Z"
+        },
+        {
+          "name": "Native document-link path regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-11-30T05:06:43Z",
+          "completed_at": "2026-11-30T05:08:42Z"
+        },
+        {
+          "name": "Vastgelegde MDB-, ACCDB- en Strict-proefbestanden ophalen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 30,
+          "started_at": "2026-11-30T05:08:42Z",
+          "completed_at": "2026-11-30T05:08:42Z"
+        },
+        {
+          "name": "Gebouwde databaseparser controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 31,
+          "started_at": "2026-11-30T05:08:42Z",
+          "completed_at": "2026-11-30T05:08:42Z"
+        },
+        {
+          "name": "Run cargo test --manifest-path src-tauri/Cargo.toml --locked",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-11-30T05:08:42Z",
+          "completed_at": "2026-11-30T05:08:47Z"
+        },
+        {
+          "name": "ODF, oudere formaten en PDF werkelijk converteren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 33,
+          "started_at": "2026-11-30T05:08:47Z",
+          "completed_at": "2026-11-30T05:08:47Z"
+        },
+        {
+          "name": "Geconverteerde inhoud onafhankelijk controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 34,
+          "started_at": "2026-11-30T05:08:47Z",
+          "completed_at": "2026-11-30T05:08:47Z"
+        },
+        {
+          "name": "Linux-pakket bouwen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 35,
+          "started_at": "2026-11-30T05:08:47Z",
+          "completed_at": "2026-11-30T05:08:47Z"
+        },
+        {
+          "name": "Windows-pakket bouwen",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 36,
+          "started_at": "2026-11-30T05:08:47Z",
+          "completed_at": "2026-11-30T05:24:44Z"
+        },
+        {
+          "name": "macOS-pakket bouwen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 37,
+          "started_at": "2026-11-30T05:24:44Z",
+          "completed_at": "2026-11-30T05:24:44Z"
+        },
+        {
+          "name": "Bestandskoppelingen in de gebouwde macOS-app controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 38,
+          "started_at": "2026-11-30T05:24:44Z",
+          "completed_at": "2026-11-30T05:24:44Z"
+        },
+        {
+          "name": "Bestanden native via macOS openen bij starten en in de draaiende app",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 39,
+          "started_at": "2026-11-30T05:24:44Z",
+          "completed_at": "2026-11-30T05:24:44Z"
+        },
+        {
+          "name": "Linux-installers werkelijk uitpakken en controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 40,
+          "started_at": "2026-11-30T05:24:44Z",
+          "completed_at": "2026-11-30T05:24:44Z"
+        },
+        {
+          "name": "Windows-installer werkelijk uitpakken en controleren",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 41,
+          "started_at": "2026-11-30T05:24:44Z",
+          "completed_at": "2026-11-30T05:25:26Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 42,
+          "started_at": "2026-11-30T05:25:26Z",
+          "completed_at": "2026-11-30T05:25:35Z"
+        },
+        {
+          "name": "Pakketrapport bewaren",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 43,
+          "started_at": "2026-11-30T05:25:35Z",
+          "completed_at": "2026-11-30T05:25:36Z"
+        },
+        {
+          "name": "Native Linux Writer edit, save and full application reopen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 44,
+          "started_at": "2026-11-30T05:25:36Z",
+          "completed_at": "2026-11-30T05:25:36Z"
+        },
+        {
+          "name": "Preserve actual native Linux roundtrip proof",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 45,
+          "started_at": "2026-11-30T05:25:36Z",
+          "completed_at": "2026-11-30T05:25:36Z"
+        },
+        {
+          "name": "Post Woordenboekencache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 84,
+          "started_at": "2026-11-30T05:25:36Z",
+          "completed_at": "2026-11-30T05:25:37Z"
+        },
+        {
+          "name": "Post Lettertypencache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 85,
+          "started_at": "2026-11-30T05:25:37Z",
+          "completed_at": "2026-11-30T05:25:37Z"
+        },
+        {
+          "name": "Post Cache van de vastgepinde kantoorruntime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 86,
+          "started_at": "2026-11-30T05:25:37Z",
+          "completed_at": "2026-11-30T05:25:37Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 87,
+          "started_at": "2026-11-30T05:25:37Z",
+          "completed_at": "2026-11-30T05:25:37Z"
+        },
+        {
+          "name": "Post Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 88,
+          "started_at": "2026-11-30T05:25:37Z",
+          "completed_at": "2026-11-30T05:25:37Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 89,
+          "started_at": "2026-11-30T05:25:37Z",
+          "completed_at": "2026-11-30T05:25:37Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 90,
+          "started_at": "2026-11-30T05:25:37Z",
+          "completed_at": "2026-11-30T05:25:39Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 91,
+          "started_at": "2026-11-30T05:25:39Z",
+          "completed_at": "2026-11-30T05:25:39Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/check-runs/141642403061",
+      "labels": [
+        "windows-latest"
+      ],
+      "runner_id": 1000164084,
+      "runner_name": "GitHub Actions 1000164084",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    "packageArtifact": {
+      "id": 15350071471,
+      "node_id": "MDg6QXJ0aWZhY3QxNTM1MDA3MTQ3MQ==",
+      "name": "open-office-studio-Windows",
+      "size_in_bytes": 385148390,
+      "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15350071471",
+      "archive_download_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15350071471/zip",
+      "expired": false,
+      "digest": "sha256:70cb5545ab239722e2d7418e7c7aa9fb78c57068d561eec9bdd6fc7eea4a6d81",
+      "created_at": "2026-11-30T05:25:35Z",
+      "updated_at": "2026-11-30T05:25:35Z",
+      "expires_at": "2027-02-28T05:00:04Z",
+      "workflow_run": {
+        "id": 46356709477,
+        "repository_id": 1427673882,
+        "head_repository_id": 1427673882,
+        "head_branch": "main",
+        "head_sha": "55f303a170221ff518917cf0129149d9de842b42"
+      }
+    },
+    "reportArtifact": {
+      "id": 15349343567,
+      "node_id": "MDg6QXJ0aWZhY3QxNTM0OTM0MzU2Nw==",
+      "name": "pakketcontrole-Windows",
+      "size_in_bytes": 524,
+      "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15349343567",
+      "archive_download_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15349343567/zip",
+      "expired": false,
+      "digest": "sha256:6cc7928cb2c2bc25e3d23a8a7dc7a6c08624ee3f88767d31941aab98864abf3e",
+      "created_at": "2026-11-30T05:25:36Z",
+      "updated_at": "2026-11-30T05:25:36Z",
+      "expires_at": "2027-02-28T05:00:04Z",
+      "workflow_run": {
+        "id": 46356709477,
+        "repository_id": 1427673882,
+        "head_repository_id": 1427673882,
+        "head_branch": "main",
+        "head_sha": "55f303a170221ff518917cf0129149d9de842b42"
+      }
+    },
+    "receipt": {
+      "platform": "windows",
+      "programma": "open-office-studio",
+      "versie": "2026.48.2",
+      "pakketten": [
+        {
+          "naam": "Open Office Studio_2026.48.2_x64-setup.exe",
+          "bytes": 385047251,
+          "sha256": "b5d03bfe1438c08f69a3d9fc72542179ad6a0ecb3fd69321c20427abf7286b3e",
+          "controles": [
+            "NSIS-archief leesbaar",
+            "programma en WebView2-loader x64",
+            "WebView2-bootstrapper aanwezig",
+            "installer- en programma-iconen bytegelijk aan goedgekeurde bron"
+          ]
+        }
+      ],
+      "installatie_en_native_bediening": "niet_gecontroleerd"
+    }
+  },
+  "payloadExecutableSha256": "a3ad9a30e433a4a8a14eae705b27f2665af39759324be951c00b5bc12aa0e6d4",
+  "installedExecutableSha256": "a3ad9a30e433a4a8a14eae705b27f2665af39759324be951c00b5bc12aa0e6d4",
+  "fileVersion": "2026.48.2",
+  "saveAsCase": {
+    "plan": {
+      "applicationCommit": "55f303a170221ff518917cf0129149d9de842b42",
+      "applicationTree": "229acc7e2df25daa42396ffc53ed12774b18b4b9",
+      "version": "2026.48.2",
+      "arms": [
+        "fast",
+        "owner-observed",
+        "fast",
+        "owner-observed"
+      ],
+      "maxInteractionMs": 600000,
+      "stopOnFirstDeviation": true,
+      "sharedFixture": true,
+      "sharedPrivateProfile": true,
+      "saveAsAutofill": false,
+      "productChanges": false,
+      "templateSha256": "d9086d4aa437d814620135a6dffb06ff940a9dbf5c34a6589d537d9112c41f74",
+      "baseline": [
+        "plain alpha",
+        "bold control",
+        "ASCII token",
+        "hard\u000bline",
+        "left\tright",
+        "split\nparagraph",
+        "keep six",
+        "keep seven",
+        "keep eight"
+      ],
+      "scope": "Save preflight only; no #388 replacement, bookmarks or other Writer families",
+      "observations": [
+        "Read-only key event modifiers; handled keydown events may be stopped before observer",
+        "Native IPC status/token hashes with post-attach visibility control",
+        "DOM dialogs/focus and independently parsed on-disk DOCX",
+        "Actual app/CDP process ownership, deferred until after save terminal in fast arm"
+      ],
+      "failureComparison": "Preserve untouched screenshot and DOCX before real Cancel and exactly one toolbar Save comparison; never complete SaveAs",
+      "limitations": [
+        "One host with persistent private profile; arm order fixed but later rounds can have cache/order effects",
+        "No observation timing loss may be interpreted as causal proof",
+        "A missing passive event does not itself establish absent IPC",
+        "A toolbar save that succeeds after Cancel can also reflect late readiness; it does not alone prove a shortcut cause."
+      ],
+      "sourceSha256": {
+        "src/useTabSneltoetsen.ts": "dde71791c0983ad5269f1174eb3300afb100896059e05b251d3e0dd279aca9cb",
+        "src/OfficeStudio.tsx": "9d5307d04a67dbc8682f6c7bc1c948c3fd919e3829032caeef0b83e2ae421be7",
+        "src/werkbestand.ts": "292882613921d4a34a6877528973199f98a172b2157aee31882c1bf2b66cb4eb",
+        "src/systeembestanden.ts": "b389416316342ff61bfc59ccc18f5c2aca7559b3f8ab1dcd51970108483f6e94",
+        "src-tauri/src/werkbestanden.rs": "1b3fe52e199b234f626fc7f3a89f4f23ff61ce9b966620d2d9183b9f7ed5ca1e"
+      }
+    },
+    "fixtureSha256": "b177a8efd83ce0c764b5165f6ffd22b562a590516a139690109663545dfc67cf",
+    "profileBinding": {
+      "APPDATA": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\profile\\Roaming",
+      "LOCALAPPDATA": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\profile\\Local",
+      "webview": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\webview-profile"
+    },
+    "rounds": [
+      {
+        "number": 1,
+        "arm": "fast",
+        "fixtureSha256": "b177a8efd83ce0c764b5165f6ffd22b562a590516a139690109663545dfc67cf",
+        "profileBinding": {
+          "APPDATA": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\profile\\Roaming",
+          "LOCALAPPDATA": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\profile\\Local",
+          "webview": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\webview-profile"
+        },
+        "phases": [
+          {
+            "name": "prefix-save",
+            "pid": 3180,
+            "arm": "fast",
+            "requestedKeys": [
+              {
+                "key": "Control+Home",
+                "at": 1796030989143
+              },
+              {
+                "type": "text",
+                "text": "QA ",
+                "at": 1796030989165
+              }
+            ],
+            "inputStartedAt": 1796030989005,
+            "requestedSave": "Control+s",
+            "saveRequestedAt": 1796030989396,
+            "saveReturnedAt": 1796030989456,
+            "terminal": {
+              "kind": "persisted",
+              "at": 1796030990010,
+              "state": {
+                "disk": {
+                  "sha256": "fbcbc9d1492732a0b3f85a0d14ae5fca73d49e0ed867a6f1d067d1a7c5b2ddd4",
+                  "cells": [
+                    "QA plain alpha",
+                    "bold control",
+                    "ASCII token",
+                    "hard\u000bline",
+                    "left\tright",
+                    "split\nparagraph",
+                    "keep six",
+                    "keep seven",
+                    "keep eight"
+                  ],
+                  "boldControl": true
+                },
+                "ui": {
+                  "title": "Issue388 native.docx — Open Office Studio (Text)",
+                  "keys": [
+                    {
+                      "type": "keydown",
+                      "at": 1796030989148.6,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796030989150.6,
+                      "key": "Home",
+                      "code": "Home",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796030989162.4001,
+                      "key": "Home",
+                      "code": "Home",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796030989165.3,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796030989168.3,
+                      "key": "Q",
+                      "code": "KeyQ",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "beforeinput",
+                      "at": 1796030989168.6,
+                      "key": null,
+                      "code": null,
+                      "ctrl": null,
+                      "shift": null,
+                      "alt": null,
+                      "meta": null,
+                      "trusted": true,
+                      "inputType": "insertText",
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "input",
+                      "at": 1796030989169.5,
+                      "key": null,
+                      "code": null,
+                      "ctrl": null,
+                      "shift": null,
+                      "alt": null,
+                      "meta": null,
+                      "trusted": true,
+                      "inputType": "insertText",
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796030989174.1,
+                      "key": "Q",
+                      "code": "KeyQ",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796030989175.6,
+                      "key": "A",
+                      "code": "KeyA",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "beforeinput",
+                      "at": 1796030989175.7002,
+                      "key": null,
+                      "code": null,
+                      "ctrl": null,
+                      "shift": null,
+                      "alt": null,
+                      "meta": null,
+                      "trusted": true,
+                      "inputType": "insertText",
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "input",
+                      "at": 1796030989176.4001,
+                      "key": null,
+                      "code": null,
+                      "ctrl": null,
+                      "shift": null,
+                      "alt": null,
+                      "meta": null,
+                      "trusted": true,
+                      "inputType": "insertText",
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796030989180.1,
+                      "key": "A",
+                      "code": "KeyA",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796030989183.2002,
+                      "key": " ",
+                      "code": "Space",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "beforeinput",
+                      "at": 1796030989183.4001,
+                      "key": null,
+                      "code": null,
+                      "ctrl": null,
+                      "shift": null,
+                      "alt": null,
+                      "meta": null,
+                      "trusted": true,
+                      "inputType": "insertText",
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "input",
+                      "at": 1796030989183.9001,
+                      "key": null,
+                      "code": null,
+                      "ctrl": null,
+                      "shift": null,
+                      "alt": null,
+                      "meta": null,
+                      "trusted": true,
+                      "inputType": "insertText",
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796030989185.6,
+                      "key": " ",
+                      "code": "Space",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796030989399,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796030989448,
+                      "key": "s",
+                      "code": "KeyS",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796030989452.6,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    }
+                  ]
+                }
+              }
+            },
+            "observedSaveKeyUp": {
+              "type": "keyup",
+              "at": 1796030989448,
+              "key": "s",
+              "code": "KeyS",
+              "ctrl": true,
+              "shift": false,
+              "alt": false,
+              "meta": false,
+              "trusted": true,
+              "inputType": null,
+              "target": "Document input"
+            },
+            "modifierObservation": "keyup observed; handled keydown may be unavailable",
+            "ownerStartedAt": 1796030990019,
+            "ownerEndedAt": 1796030995987,
+            "terminalAt": 1796030990010,
+            "closedProducerSnapshot": {
+              "sha256": "fbcbc9d1492732a0b3f85a0d14ae5fca73d49e0ed867a6f1d067d1a7c5b2ddd4",
+              "cells": [
+                "QA plain alpha",
+                "bold control",
+                "ASCII token",
+                "hard\u000bline",
+                "left\tright",
+                "split\nparagraph",
+                "keep six",
+                "keep seven",
+                "keep eight"
+              ],
+              "boldControl": true
+            }
+          },
+          {
+            "name": "reopen-remove-save",
+            "pid": 1384,
+            "arm": "fast",
+            "requestedKeys": [
+              {
+                "key": "Control+Home",
+                "at": 1796031004797
+              },
+              {
+                "key": "Shift+ArrowRight",
+                "at": 1796031004820
+              },
+              {
+                "key": "Shift+ArrowRight",
+                "at": 1796031004853
+              },
+              {
+                "key": "Shift+ArrowRight",
+                "at": 1796031004876
+              },
+              {
+                "key": "Backspace",
+                "at": 1796031004890
+              }
+            ],
+            "inputStartedAt": 1796031004693,
+            "requestedSave": "Control+s",
+            "saveRequestedAt": 1796031005194,
+            "saveReturnedAt": 1796031005231,
+            "terminal": {
+              "kind": "persisted",
+              "at": 1796031005791,
+              "state": {
+                "disk": {
+                  "sha256": "731e94f02ece0c4cff2e45516587dda5a6e963336fc5057256f9fc80488e6731",
+                  "cells": [
+                    "plain alpha",
+                    "bold control",
+                    "ASCII token",
+                    "hard\u000bline",
+                    "left\tright",
+                    "split\nparagraph",
+                    "keep six",
+                    "keep seven",
+                    "keep eight"
+                  ],
+                  "boldControl": true
+                },
+                "ui": {
+                  "title": "Issue388 native.docx — Open Office Studio (Text)",
+                  "keys": [
+                    {
+                      "type": "keydown",
+                      "at": 1796031004802,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031004805.7002,
+                      "key": "Home",
+                      "code": "Home",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031004816.7002,
+                      "key": "Home",
+                      "code": "Home",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031004820.5,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031004823.7002,
+                      "key": "Shift",
+                      "code": "ShiftLeft",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031004825,
+                      "key": "ArrowRight",
+                      "code": "ArrowRight",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031004841,
+                      "key": "ArrowRight",
+                      "code": "ArrowRight",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031004853.9001,
+                      "key": "Shift",
+                      "code": "ShiftLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031004857.8,
+                      "key": "Shift",
+                      "code": "ShiftLeft",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031004860,
+                      "key": "ArrowRight",
+                      "code": "ArrowRight",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031004875.8,
+                      "key": "ArrowRight",
+                      "code": "ArrowRight",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031004877.2002,
+                      "key": "Shift",
+                      "code": "ShiftLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031004879,
+                      "key": "Shift",
+                      "code": "ShiftLeft",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031004880.2002,
+                      "key": "ArrowRight",
+                      "code": "ArrowRight",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031004889.6,
+                      "key": "ArrowRight",
+                      "code": "ArrowRight",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031004891.1,
+                      "key": "Shift",
+                      "code": "ShiftLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031004893,
+                      "key": "Backspace",
+                      "code": "Backspace",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031004953,
+                      "key": "Backspace",
+                      "code": "Backspace",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031005197.2002,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031005230.2002,
+                      "key": "s",
+                      "code": "KeyS",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031005231.4001,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    }
+                  ]
+                }
+              }
+            },
+            "observedSaveKeyUp": {
+              "type": "keyup",
+              "at": 1796031005230.2002,
+              "key": "s",
+              "code": "KeyS",
+              "ctrl": true,
+              "shift": false,
+              "alt": false,
+              "meta": false,
+              "trusted": true,
+              "inputType": null,
+              "target": "Document input"
+            },
+            "modifierObservation": "keyup observed; handled keydown may be unavailable",
+            "ownerStartedAt": 1796031005797,
+            "ownerEndedAt": 1796031007472,
+            "terminalAt": 1796031005791,
+            "closedProducerSnapshot": {
+              "sha256": "731e94f02ece0c4cff2e45516587dda5a6e963336fc5057256f9fc80488e6731",
+              "cells": [
+                "plain alpha",
+                "bold control",
+                "ASCII token",
+                "hard\u000bline",
+                "left\tright",
+                "split\nparagraph",
+                "keep six",
+                "keep seven",
+                "keep eight"
+              ],
+              "boldControl": true
+            }
+          }
+        ],
+        "closedProducerSha256": "fbcbc9d1492732a0b3f85a0d14ae5fca73d49e0ed867a6f1d067d1a7c5b2ddd4",
+        "result": "both direct saves and normal exits completed"
+      },
+      {
+        "number": 2,
+        "arm": "owner-observed",
+        "fixtureSha256": "b177a8efd83ce0c764b5165f6ffd22b562a590516a139690109663545dfc67cf",
+        "profileBinding": {
+          "APPDATA": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\profile\\Roaming",
+          "LOCALAPPDATA": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\profile\\Local",
+          "webview": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\webview-profile"
+        },
+        "phases": [
+          {
+            "name": "prefix-save",
+            "pid": 1716,
+            "arm": "owner-observed",
+            "requestedKeys": [
+              {
+                "key": "Control+Home",
+                "at": 1796031015403
+              },
+              {
+                "type": "text",
+                "text": "QA ",
+                "at": 1796031015424
+              }
+            ],
+            "inputStartedAt": 1796031015253,
+            "requestedSave": "Control+s",
+            "saveRequestedAt": 1796031015654,
+            "saveReturnedAt": 1796031015708,
+            "terminal": {
+              "kind": "persisted",
+              "at": 1796031016588,
+              "state": {
+                "disk": {
+                  "sha256": "2410a30d2fb48285939f619d196e0ad21483d449e5f2aa17ceeba5c7203a7cf8",
+                  "cells": [
+                    "QA plain alpha",
+                    "bold control",
+                    "ASCII token",
+                    "hard\u000bline",
+                    "left\tright",
+                    "split\nparagraph",
+                    "keep six",
+                    "keep seven",
+                    "keep eight"
+                  ],
+                  "boldControl": true
+                },
+                "ui": {
+                  "title": "Issue388 native.docx — Open Office Studio (Text)",
+                  "keys": [
+                    {
+                      "type": "keydown",
+                      "at": 1796031015407.2002,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031015409.4001,
+                      "key": "Home",
+                      "code": "Home",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031015422.7002,
+                      "key": "Home",
+                      "code": "Home",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031015424.4001,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031015427.6,
+                      "key": "Q",
+                      "code": "KeyQ",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "beforeinput",
+                      "at": 1796031015427.9001,
+                      "key": null,
+                      "code": null,
+                      "ctrl": null,
+                      "shift": null,
+                      "alt": null,
+                      "meta": null,
+                      "trusted": true,
+                      "inputType": "insertText",
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "input",
+                      "at": 1796031015428.9001,
+                      "key": null,
+                      "code": null,
+                      "ctrl": null,
+                      "shift": null,
+                      "alt": null,
+                      "meta": null,
+                      "trusted": true,
+                      "inputType": "insertText",
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031015434.7002,
+                      "key": "Q",
+                      "code": "KeyQ",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031015437.6,
+                      "key": "A",
+                      "code": "KeyA",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "beforeinput",
+                      "at": 1796031015437.8,
+                      "key": null,
+                      "code": null,
+                      "ctrl": null,
+                      "shift": null,
+                      "alt": null,
+                      "meta": null,
+                      "trusted": true,
+                      "inputType": "insertText",
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "input",
+                      "at": 1796031015438.4001,
+                      "key": null,
+                      "code": null,
+                      "ctrl": null,
+                      "shift": null,
+                      "alt": null,
+                      "meta": null,
+                      "trusted": true,
+                      "inputType": "insertText",
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031015440.9001,
+                      "key": "A",
+                      "code": "KeyA",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031015443.2002,
+                      "key": " ",
+                      "code": "Space",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "beforeinput",
+                      "at": 1796031015443.6,
+                      "key": null,
+                      "code": null,
+                      "ctrl": null,
+                      "shift": null,
+                      "alt": null,
+                      "meta": null,
+                      "trusted": true,
+                      "inputType": "insertText",
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "input",
+                      "at": 1796031015444,
+                      "key": null,
+                      "code": null,
+                      "ctrl": null,
+                      "shift": null,
+                      "alt": null,
+                      "meta": null,
+                      "trusted": true,
+                      "inputType": "insertText",
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031015450.9001,
+                      "key": " ",
+                      "code": "Space",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031015656.8,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031015700.9001,
+                      "key": "s",
+                      "code": "KeyS",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031015706.8,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    }
+                  ]
+                }
+              }
+            },
+            "observedSaveKeyUp": {
+              "type": "keyup",
+              "at": 1796031015700.9001,
+              "key": "s",
+              "code": "KeyS",
+              "ctrl": true,
+              "shift": false,
+              "alt": false,
+              "meta": false,
+              "trusted": true,
+              "inputType": null,
+              "target": "Document input"
+            },
+            "modifierObservation": "keyup observed; handled keydown may be unavailable",
+            "ownerStartedAt": 1796031013654,
+            "ownerEndedAt": 1796031015250,
+            "terminalAt": 1796031016588,
+            "closedProducerSnapshot": {
+              "sha256": "2410a30d2fb48285939f619d196e0ad21483d449e5f2aa17ceeba5c7203a7cf8",
+              "cells": [
+                "QA plain alpha",
+                "bold control",
+                "ASCII token",
+                "hard\u000bline",
+                "left\tright",
+                "split\nparagraph",
+                "keep six",
+                "keep seven",
+                "keep eight"
+              ],
+              "boldControl": true
+            }
+          },
+          {
+            "name": "reopen-remove-save",
+            "pid": 2896,
+            "arm": "owner-observed",
+            "requestedKeys": [
+              {
+                "key": "Control+Home",
+                "at": 1796031025227
+              },
+              {
+                "key": "Shift+ArrowRight",
+                "at": 1796031025255
+              },
+              {
+                "key": "Shift+ArrowRight",
+                "at": 1796031025280
+              },
+              {
+                "key": "Shift+ArrowRight",
+                "at": 1796031025298
+              },
+              {
+                "key": "Backspace",
+                "at": 1796031025316
+              }
+            ],
+            "inputStartedAt": 1796031025110,
+            "requestedSave": "Control+s",
+            "saveRequestedAt": 1796031025458,
+            "saveReturnedAt": 1796031025539,
+            "terminal": {
+              "kind": "persisted",
+              "at": 1796031026153,
+              "state": {
+                "disk": {
+                  "sha256": "ae74cfbe2d2933c6862f7de34e86f0b459b7b45f4c07a9e4d6603ac1aa561a16",
+                  "cells": [
+                    "plain alpha",
+                    "bold control",
+                    "ASCII token",
+                    "hard\u000bline",
+                    "left\tright",
+                    "split\nparagraph",
+                    "keep six",
+                    "keep seven",
+                    "keep eight"
+                  ],
+                  "boldControl": true
+                },
+                "ui": {
+                  "title": "Issue388 native.docx — Open Office Studio (Text)",
+                  "keys": [
+                    {
+                      "type": "keydown",
+                      "at": 1796031025235.1,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031025237.6,
+                      "key": "Home",
+                      "code": "Home",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031025252.1,
+                      "key": "Home",
+                      "code": "Home",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031025255.9,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031025257.8,
+                      "key": "Shift",
+                      "code": "ShiftLeft",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031025259.9,
+                      "key": "ArrowRight",
+                      "code": "ArrowRight",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031025278.4,
+                      "key": "ArrowRight",
+                      "code": "ArrowRight",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031025281.1,
+                      "key": "Shift",
+                      "code": "ShiftLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031025283,
+                      "key": "Shift",
+                      "code": "ShiftLeft",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031025284.3,
+                      "key": "ArrowRight",
+                      "code": "ArrowRight",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031025297.1,
+                      "key": "ArrowRight",
+                      "code": "ArrowRight",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031025299,
+                      "key": "Shift",
+                      "code": "ShiftLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031025300.8,
+                      "key": "Shift",
+                      "code": "ShiftLeft",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031025302.1,
+                      "key": "ArrowRight",
+                      "code": "ArrowRight",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031025314.7,
+                      "key": "ArrowRight",
+                      "code": "ArrowRight",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031025316.9,
+                      "key": "Shift",
+                      "code": "ShiftLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031025318.7,
+                      "key": "Backspace",
+                      "code": "Backspace",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031025391.1,
+                      "key": "Backspace",
+                      "code": "Backspace",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031025462.4,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031025512.5,
+                      "key": "s",
+                      "code": "KeyS",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031025538.3,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    }
+                  ]
+                }
+              }
+            },
+            "observedSaveKeyUp": {
+              "type": "keyup",
+              "at": 1796031025512.5,
+              "key": "s",
+              "code": "KeyS",
+              "ctrl": true,
+              "shift": false,
+              "alt": false,
+              "meta": false,
+              "trusted": true,
+              "inputType": null,
+              "target": "Document input"
+            },
+            "modifierObservation": "keyup observed; handled keydown may be unavailable",
+            "ownerStartedAt": 1796031023384,
+            "ownerEndedAt": 1796031025102,
+            "terminalAt": 1796031026153,
+            "closedProducerSnapshot": {
+              "sha256": "ae74cfbe2d2933c6862f7de34e86f0b459b7b45f4c07a9e4d6603ac1aa561a16",
+              "cells": [
+                "plain alpha",
+                "bold control",
+                "ASCII token",
+                "hard\u000bline",
+                "left\tright",
+                "split\nparagraph",
+                "keep six",
+                "keep seven",
+                "keep eight"
+              ],
+              "boldControl": true
+            }
+          }
+        ],
+        "closedProducerSha256": "2410a30d2fb48285939f619d196e0ad21483d449e5f2aa17ceeba5c7203a7cf8",
+        "result": "both direct saves and normal exits completed"
+      },
+      {
+        "number": 3,
+        "arm": "fast",
+        "fixtureSha256": "b177a8efd83ce0c764b5165f6ffd22b562a590516a139690109663545dfc67cf",
+        "profileBinding": {
+          "APPDATA": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\profile\\Roaming",
+          "LOCALAPPDATA": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\profile\\Local",
+          "webview": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\webview-profile"
+        },
+        "phases": [
+          {
+            "name": "prefix-save",
+            "pid": 3020,
+            "arm": "fast",
+            "requestedKeys": [
+              {
+                "key": "Control+Home",
+                "at": 1796031033108
+              },
+              {
+                "type": "text",
+                "text": "QA ",
+                "at": 1796031033127
+              }
+            ],
+            "inputStartedAt": 1796031032917,
+            "requestedSave": "Control+s",
+            "saveRequestedAt": 1796031033386,
+            "saveReturnedAt": 1796031033461,
+            "terminal": {
+              "kind": "persisted",
+              "at": 1796031034081,
+              "state": {
+                "disk": {
+                  "sha256": "450b970168394fe821b896e2a00460cc2055efc63de097e14df759afba528913",
+                  "cells": [
+                    "QA plain alpha",
+                    "bold control",
+                    "ASCII token",
+                    "hard\u000bline",
+                    "left\tright",
+                    "split\nparagraph",
+                    "keep six",
+                    "keep seven",
+                    "keep eight"
+                  ],
+                  "boldControl": true
+                },
+                "ui": {
+                  "title": "Issue388 native.docx — Open Office Studio (Text)",
+                  "keys": [
+                    {
+                      "type": "keydown",
+                      "at": 1796031033112.8,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031033115.3,
+                      "key": "Home",
+                      "code": "Home",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031033127.8,
+                      "key": "Home",
+                      "code": "Home",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031033128.5,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031033133.8,
+                      "key": "Q",
+                      "code": "KeyQ",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "beforeinput",
+                      "at": 1796031033134.2,
+                      "key": null,
+                      "code": null,
+                      "ctrl": null,
+                      "shift": null,
+                      "alt": null,
+                      "meta": null,
+                      "trusted": true,
+                      "inputType": "insertText",
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "input",
+                      "at": 1796031033135.4,
+                      "key": null,
+                      "code": null,
+                      "ctrl": null,
+                      "shift": null,
+                      "alt": null,
+                      "meta": null,
+                      "trusted": true,
+                      "inputType": "insertText",
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031033139.6,
+                      "key": "Q",
+                      "code": "KeyQ",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031033141,
+                      "key": "A",
+                      "code": "KeyA",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "beforeinput",
+                      "at": 1796031033141.2,
+                      "key": null,
+                      "code": null,
+                      "ctrl": null,
+                      "shift": null,
+                      "alt": null,
+                      "meta": null,
+                      "trusted": true,
+                      "inputType": "insertText",
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "input",
+                      "at": 1796031033141.6,
+                      "key": null,
+                      "code": null,
+                      "ctrl": null,
+                      "shift": null,
+                      "alt": null,
+                      "meta": null,
+                      "trusted": true,
+                      "inputType": "insertText",
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031033142.7,
+                      "key": "A",
+                      "code": "KeyA",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031033144,
+                      "key": " ",
+                      "code": "Space",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "beforeinput",
+                      "at": 1796031033144,
+                      "key": null,
+                      "code": null,
+                      "ctrl": null,
+                      "shift": null,
+                      "alt": null,
+                      "meta": null,
+                      "trusted": true,
+                      "inputType": "insertText",
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "input",
+                      "at": 1796031033144.4,
+                      "key": null,
+                      "code": null,
+                      "ctrl": null,
+                      "shift": null,
+                      "alt": null,
+                      "meta": null,
+                      "trusted": true,
+                      "inputType": "insertText",
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031033148.6,
+                      "key": " ",
+                      "code": "Space",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031033389,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031033442.5,
+                      "key": "s",
+                      "code": "KeyS",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031033460.2,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    }
+                  ]
+                }
+              }
+            },
+            "observedSaveKeyUp": {
+              "type": "keyup",
+              "at": 1796031033442.5,
+              "key": "s",
+              "code": "KeyS",
+              "ctrl": true,
+              "shift": false,
+              "alt": false,
+              "meta": false,
+              "trusted": true,
+              "inputType": null,
+              "target": "Document input"
+            },
+            "modifierObservation": "keyup observed; handled keydown may be unavailable",
+            "ownerStartedAt": 1796031034088,
+            "ownerEndedAt": 1796031036173,
+            "terminalAt": 1796031034081,
+            "closedProducerSnapshot": {
+              "sha256": "450b970168394fe821b896e2a00460cc2055efc63de097e14df759afba528913",
+              "cells": [
+                "QA plain alpha",
+                "bold control",
+                "ASCII token",
+                "hard\u000bline",
+                "left\tright",
+                "split\nparagraph",
+                "keep six",
+                "keep seven",
+                "keep eight"
+              ],
+              "boldControl": true
+            }
+          },
+          {
+            "name": "reopen-remove-save",
+            "pid": 5220,
+            "arm": "fast",
+            "requestedKeys": [
+              {
+                "key": "Control+Home",
+                "at": 1796031043456
+              },
+              {
+                "key": "Shift+ArrowRight",
+                "at": 1796031043484
+              },
+              {
+                "key": "Shift+ArrowRight",
+                "at": 1796031043521
+              },
+              {
+                "key": "Shift+ArrowRight",
+                "at": 1796031043548
+              },
+              {
+                "key": "Backspace",
+                "at": 1796031043566
+              }
+            ],
+            "inputStartedAt": 1796031043344,
+            "requestedSave": "Control+s",
+            "saveRequestedAt": 1796031043718,
+            "saveReturnedAt": 1796031043763,
+            "terminal": {
+              "kind": "persisted",
+              "at": 1796031044339,
+              "state": {
+                "disk": {
+                  "sha256": "466871fecd1d52ccf94efa44402bc271cad9f272ae165741dfad7169eb4d09d9",
+                  "cells": [
+                    "plain alpha",
+                    "bold control",
+                    "ASCII token",
+                    "hard\u000bline",
+                    "left\tright",
+                    "split\nparagraph",
+                    "keep six",
+                    "keep seven",
+                    "keep eight"
+                  ],
+                  "boldControl": true
+                },
+                "ui": {
+                  "title": "Issue388 native.docx — Open Office Studio (Text)",
+                  "keys": [
+                    {
+                      "type": "keydown",
+                      "at": 1796031043463.7,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031043466.7,
+                      "key": "Home",
+                      "code": "Home",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031043481.5,
+                      "key": "Home",
+                      "code": "Home",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031043485.4,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031043487.2,
+                      "key": "Shift",
+                      "code": "ShiftLeft",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031043488.4,
+                      "key": "ArrowRight",
+                      "code": "ArrowRight",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031043508.7,
+                      "key": "ArrowRight",
+                      "code": "ArrowRight",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031043522.8,
+                      "key": "Shift",
+                      "code": "ShiftLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031043526.5999,
+                      "key": "Shift",
+                      "code": "ShiftLeft",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031043530.0999,
+                      "key": "ArrowRight",
+                      "code": "ArrowRight",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031043547.7,
+                      "key": "ArrowRight",
+                      "code": "ArrowRight",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031043549.5999,
+                      "key": "Shift",
+                      "code": "ShiftLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031043551.5999,
+                      "key": "Shift",
+                      "code": "ShiftLeft",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031043553.2,
+                      "key": "ArrowRight",
+                      "code": "ArrowRight",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031043565.7,
+                      "key": "ArrowRight",
+                      "code": "ArrowRight",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031043567.5999,
+                      "key": "Shift",
+                      "code": "ShiftLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031043569.5999,
+                      "key": "Backspace",
+                      "code": "Backspace",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031043639,
+                      "key": "Backspace",
+                      "code": "Backspace",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031043727.4,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031043763.3,
+                      "key": "s",
+                      "code": "KeyS",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031043764.3,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    }
+                  ]
+                }
+              }
+            },
+            "observedSaveKeyUp": {
+              "type": "keyup",
+              "at": 1796031043763.3,
+              "key": "s",
+              "code": "KeyS",
+              "ctrl": true,
+              "shift": false,
+              "alt": false,
+              "meta": false,
+              "trusted": true,
+              "inputType": null,
+              "target": "Document input"
+            },
+            "modifierObservation": "keyup observed; handled keydown may be unavailable",
+            "ownerStartedAt": 1796031044346,
+            "ownerEndedAt": 1796031046094,
+            "terminalAt": 1796031044339,
+            "closedProducerSnapshot": {
+              "sha256": "466871fecd1d52ccf94efa44402bc271cad9f272ae165741dfad7169eb4d09d9",
+              "cells": [
+                "plain alpha",
+                "bold control",
+                "ASCII token",
+                "hard\u000bline",
+                "left\tright",
+                "split\nparagraph",
+                "keep six",
+                "keep seven",
+                "keep eight"
+              ],
+              "boldControl": true
+            }
+          }
+        ],
+        "closedProducerSha256": "450b970168394fe821b896e2a00460cc2055efc63de097e14df759afba528913",
+        "result": "both direct saves and normal exits completed"
+      },
+      {
+        "number": 4,
+        "arm": "owner-observed",
+        "fixtureSha256": "b177a8efd83ce0c764b5165f6ffd22b562a590516a139690109663545dfc67cf",
+        "profileBinding": {
+          "APPDATA": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\profile\\Roaming",
+          "LOCALAPPDATA": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\profile\\Local",
+          "webview": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\webview-profile"
+        },
+        "phases": [
+          {
+            "name": "prefix-save",
+            "pid": 4920,
+            "arm": "owner-observed",
+            "requestedKeys": [
+              {
+                "key": "Control+Home",
+                "at": 1796031054790
+              },
+              {
+                "type": "text",
+                "text": "QA ",
+                "at": 1796031054812
+              }
+            ],
+            "inputStartedAt": 1796031054661,
+            "requestedSave": "Control+s",
+            "saveRequestedAt": 1796031055047,
+            "saveReturnedAt": 1796031055111,
+            "terminal": {
+              "kind": "persisted",
+              "at": 1796031055864,
+              "state": {
+                "disk": {
+                  "sha256": "657eb7d710760a2e8aa11054be59a1f1018fb3de72c4139e022e89d8f91be35b",
+                  "cells": [
+                    "QA plain alpha",
+                    "bold control",
+                    "ASCII token",
+                    "hard\u000bline",
+                    "left\tright",
+                    "split\nparagraph",
+                    "keep six",
+                    "keep seven",
+                    "keep eight"
+                  ],
+                  "boldControl": true
+                },
+                "ui": {
+                  "title": "Issue388 native.docx — Open Office Studio (Text)",
+                  "keys": [
+                    {
+                      "type": "keydown",
+                      "at": 1796031054796.0999,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031054798.7,
+                      "key": "Home",
+                      "code": "Home",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031054811.2,
+                      "key": "Home",
+                      "code": "Home",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031054813.5,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031054815.4,
+                      "key": "Q",
+                      "code": "KeyQ",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "beforeinput",
+                      "at": 1796031054815.5999,
+                      "key": null,
+                      "code": null,
+                      "ctrl": null,
+                      "shift": null,
+                      "alt": null,
+                      "meta": null,
+                      "trusted": true,
+                      "inputType": "insertText",
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "input",
+                      "at": 1796031054816.7,
+                      "key": null,
+                      "code": null,
+                      "ctrl": null,
+                      "shift": null,
+                      "alt": null,
+                      "meta": null,
+                      "trusted": true,
+                      "inputType": "insertText",
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031054823.2,
+                      "key": "Q",
+                      "code": "KeyQ",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031054827.5,
+                      "key": "A",
+                      "code": "KeyA",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "beforeinput",
+                      "at": 1796031054827.5999,
+                      "key": null,
+                      "code": null,
+                      "ctrl": null,
+                      "shift": null,
+                      "alt": null,
+                      "meta": null,
+                      "trusted": true,
+                      "inputType": "insertText",
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "input",
+                      "at": 1796031054828.3,
+                      "key": null,
+                      "code": null,
+                      "ctrl": null,
+                      "shift": null,
+                      "alt": null,
+                      "meta": null,
+                      "trusted": true,
+                      "inputType": "insertText",
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031054832.4,
+                      "key": "A",
+                      "code": "KeyA",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031054837.5,
+                      "key": " ",
+                      "code": "Space",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "beforeinput",
+                      "at": 1796031054837.7,
+                      "key": null,
+                      "code": null,
+                      "ctrl": null,
+                      "shift": null,
+                      "alt": null,
+                      "meta": null,
+                      "trusted": true,
+                      "inputType": "insertText",
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "input",
+                      "at": 1796031054838.2,
+                      "key": null,
+                      "code": null,
+                      "ctrl": null,
+                      "shift": null,
+                      "alt": null,
+                      "meta": null,
+                      "trusted": true,
+                      "inputType": "insertText",
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031054840,
+                      "key": " ",
+                      "code": "Space",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031055050,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031055098.3,
+                      "key": "s",
+                      "code": "KeyS",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031055107.5999,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    }
+                  ]
+                }
+              }
+            },
+            "observedSaveKeyUp": {
+              "type": "keyup",
+              "at": 1796031055098.3,
+              "key": "s",
+              "code": "KeyS",
+              "ctrl": true,
+              "shift": false,
+              "alt": false,
+              "meta": false,
+              "trusted": true,
+              "inputType": null,
+              "target": "Document input"
+            },
+            "modifierObservation": "keyup observed; handled keydown may be unavailable",
+            "ownerStartedAt": 1796031052939,
+            "ownerEndedAt": 1796031054657,
+            "terminalAt": 1796031055864,
+            "closedProducerSnapshot": {
+              "sha256": "657eb7d710760a2e8aa11054be59a1f1018fb3de72c4139e022e89d8f91be35b",
+              "cells": [
+                "QA plain alpha",
+                "bold control",
+                "ASCII token",
+                "hard\u000bline",
+                "left\tright",
+                "split\nparagraph",
+                "keep six",
+                "keep seven",
+                "keep eight"
+              ],
+              "boldControl": true
+            }
+          },
+          {
+            "name": "reopen-remove-save",
+            "pid": 3184,
+            "arm": "owner-observed",
+            "requestedKeys": [
+              {
+                "key": "Control+Home",
+                "at": 1796031064228
+              },
+              {
+                "key": "Shift+ArrowRight",
+                "at": 1796031064250
+              },
+              {
+                "key": "Shift+ArrowRight",
+                "at": 1796031064273
+              },
+              {
+                "key": "Shift+ArrowRight",
+                "at": 1796031064288
+              },
+              {
+                "key": "Backspace",
+                "at": 1796031064306
+              }
+            ],
+            "inputStartedAt": 1796031064111,
+            "requestedSave": "Control+s",
+            "saveRequestedAt": 1796031064628,
+            "saveReturnedAt": 1796031064667,
+            "terminal": {
+              "kind": "persisted",
+              "at": 1796031065137,
+              "state": {
+                "disk": {
+                  "sha256": "a53f51d8901e8c11e39d1a9e93f54f3bb3310c78f032364d3a82ffd053cdfa35",
+                  "cells": [
+                    "plain alpha",
+                    "bold control",
+                    "ASCII token",
+                    "hard\u000bline",
+                    "left\tright",
+                    "split\nparagraph",
+                    "keep six",
+                    "keep seven",
+                    "keep eight"
+                  ],
+                  "boldControl": true
+                },
+                "ui": {
+                  "title": "Issue388 native.docx — Open Office Studio (Text)",
+                  "keys": [
+                    {
+                      "type": "keydown",
+                      "at": 1796031064233.4001,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031064236.2,
+                      "key": "Home",
+                      "code": "Home",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031064249.5,
+                      "key": "Home",
+                      "code": "Home",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031064251.5,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031064253.3,
+                      "key": "Shift",
+                      "code": "ShiftLeft",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031064254.6,
+                      "key": "ArrowRight",
+                      "code": "ArrowRight",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031064272.1,
+                      "key": "ArrowRight",
+                      "code": "ArrowRight",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031064274.5,
+                      "key": "Shift",
+                      "code": "ShiftLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031064276.2,
+                      "key": "Shift",
+                      "code": "ShiftLeft",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031064277.4001,
+                      "key": "ArrowRight",
+                      "code": "ArrowRight",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031064286.2,
+                      "key": "ArrowRight",
+                      "code": "ArrowRight",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031064288.9001,
+                      "key": "Shift",
+                      "code": "ShiftLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031064291.5,
+                      "key": "Shift",
+                      "code": "ShiftLeft",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031064292.9001,
+                      "key": "ArrowRight",
+                      "code": "ArrowRight",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031064305.3,
+                      "key": "ArrowRight",
+                      "code": "ArrowRight",
+                      "ctrl": false,
+                      "shift": true,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031064307.2,
+                      "key": "Shift",
+                      "code": "ShiftLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031064309,
+                      "key": "Backspace",
+                      "code": "Backspace",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031064379.1,
+                      "key": "Backspace",
+                      "code": "Backspace",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keydown",
+                      "at": 1796031064631.6,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031064663.2,
+                      "key": "s",
+                      "code": "KeyS",
+                      "ctrl": true,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    },
+                    {
+                      "type": "keyup",
+                      "at": 1796031064668,
+                      "key": "Control",
+                      "code": "ControlLeft",
+                      "ctrl": false,
+                      "shift": false,
+                      "alt": false,
+                      "meta": false,
+                      "trusted": true,
+                      "inputType": null,
+                      "target": "Document input"
+                    }
+                  ]
+                }
+              }
+            },
+            "observedSaveKeyUp": {
+              "type": "keyup",
+              "at": 1796031064663.2,
+              "key": "s",
+              "code": "KeyS",
+              "ctrl": true,
+              "shift": false,
+              "alt": false,
+              "meta": false,
+              "trusted": true,
+              "inputType": null,
+              "target": "Document input"
+            },
+            "modifierObservation": "keyup observed; handled keydown may be unavailable",
+            "ownerStartedAt": 1796031062406,
+            "ownerEndedAt": 1796031064104,
+            "terminalAt": 1796031065137,
+            "closedProducerSnapshot": {
+              "sha256": "a53f51d8901e8c11e39d1a9e93f54f3bb3310c78f032364d3a82ffd053cdfa35",
+              "cells": [
+                "plain alpha",
+                "bold control",
+                "ASCII token",
+                "hard\u000bline",
+                "left\tright",
+                "split\nparagraph",
+                "keep six",
+                "keep seven",
+                "keep eight"
+              ],
+              "boldControl": true
+            }
+          }
+        ],
+        "closedProducerSha256": "657eb7d710760a2e8aa11054be59a1f1018fb3de72c4139e022e89d8f91be35b",
+        "result": "both direct saves and normal exits completed"
+      }
+    ],
+    "status": "completed-not-reproduced",
+    "observationLimits": [
+      "Keydown may be stopped by the existing window shortcut handler before this later observer; keyup is recorded separately.",
+      "Passive tracing can itself perturb timing; four ordered rounds cannot establish general reliability."
+    ],
+    "interactionDeadline": 1796031576019,
+    "cause": "INCONCLUSIVE: no SaveAs observed in these four ordered rounds; original failure remains unchanged"
+  },
+  "processes": [
+    {
+      "pid": 3180,
+      "executable": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe",
+      "stdout": "",
+      "stderr": "",
+      "requestedDocument": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\Issue388 native.docx",
+      "arm": "fast",
+      "ipcReceipts": [
+        {
+          "kind": "request",
+          "command": "claim_systeembestand",
+          "at": 1796030982491,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "request",
+          "command": "lees_werkbestand",
+          "at": 1796030982499,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "claim_systeembestand",
+          "at": 1796030982532,
+          "httpStatus": 200,
+          "status": "nieuw",
+          "tokenSha256": "883f6d8b816615b1ce521f47778acaff6463b72caa441f55d1d2a4284c715d23",
+          "name": "Issue388 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "conversie_status",
+          "at": 1796030988999,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "conversie_status",
+          "at": 1796030989001,
+          "httpStatus": 200,
+          "status": null,
+          "tokenSha256": null,
+          "name": null
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796030989916,
+          "format": "docx",
+          "tokenSha256": "883f6d8b816615b1ce521f47778acaff6463b72caa441f55d1d2a4284c715d23"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796030989938,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Issue388 native.docx"
+        }
+      ],
+      "ipcObservationLimit": "Passive network observation begins only after CDP attach; absent events do not establish absent IPC. conversie_status supplies a post-attach visibility control.",
+      "appIdentifier": "org.openaec.office-studio",
+      "runtimeStatus": {
+        "bron": "meegeleverd",
+        "gekozen": null,
+        "gevonden": true,
+        "pad": "\\\\?\\D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\kantoorruntime\\program\\soffice.com",
+        "profiel": "veilig",
+        "versie": "LibreOffice 26.8.2.2 9dea406ab7695df6325b11b0e19fdca8db4b7276"
+      },
+      "startReadyAt": 1796030989000,
+      "ownerStartedAt": 1796030990019,
+      "processIdentity": {
+        "ProcessId": 3180,
+        "ParentProcessId": 804,
+        "ExecutablePath": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe",
+        "CommandLine": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe \"D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\Issue388 native.docx\"",
+        "CreationTimeUtc": "2026-11-30T09:29:36.0383290Z"
+      },
+      "cdpProcessChain": [
+        {
+          "parent": 3180,
+          "pid": 7272,
+          "exe": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\157.0.4341.60\\msedgewebview2.exe"
+        },
+        {
+          "parent": 804,
+          "pid": 3180,
+          "exe": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe"
+        },
+        {
+          "parent": 7576,
+          "pid": 804,
+          "exe": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node.exe"
+        },
+        {
+          "parent": 2816,
+          "pid": 7576,
+          "exe": "C:\\Program Files\\PowerShell\\7\\pwsh.EXE"
+        },
+        {
+          "parent": 4952,
+          "pid": 2816,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Worker.exe"
+        },
+        {
+          "parent": 2024,
+          "pid": 4952,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Listener.exe"
+        },
+        {
+          "parent": 2704,
+          "pid": 2024,
+          "exe": "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
+        },
+        {
+          "parent": 956,
+          "pid": 2704,
+          "exe": "C:\\Windows\\system32\\svchost.exe"
+        },
+        {
+          "parent": 844,
+          "pid": 956,
+          "exe": null
+        },
+        {
+          "parent": 732,
+          "pid": 844,
+          "exe": null
+        }
+      ],
+      "nativeStartedAt": 1796030976038,
+      "ownerEndedAt": 1796030995987,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796030996193
+      }
+    },
+    {
+      "pid": 1384,
+      "executable": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe",
+      "stdout": "",
+      "stderr": "",
+      "requestedDocument": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\Issue388 native.docx",
+      "arm": "fast",
+      "ipcReceipts": [
+        {
+          "kind": "request",
+          "command": "claim_systeembestand",
+          "at": 1796030999849,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "request",
+          "command": "lees_werkbestand",
+          "at": 1796030999854,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "claim_systeembestand",
+          "at": 1796030999884,
+          "httpStatus": 200,
+          "status": "nieuw",
+          "tokenSha256": "4274656095e6c2cfb8774ab4b1b2a7e6fb40f232151b33c41c4dc48d6d73bc66",
+          "name": "Issue388 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "conversie_status",
+          "at": 1796031004662,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "conversie_status",
+          "at": 1796031004664,
+          "httpStatus": 200,
+          "status": null,
+          "tokenSha256": null,
+          "name": null
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796031005702,
+          "format": "docx",
+          "tokenSha256": "4274656095e6c2cfb8774ab4b1b2a7e6fb40f232151b33c41c4dc48d6d73bc66"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796031005717,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Issue388 native.docx"
+        }
+      ],
+      "ipcObservationLimit": "Passive network observation begins only after CDP attach; absent events do not establish absent IPC. conversie_status supplies a post-attach visibility control.",
+      "appIdentifier": "org.openaec.office-studio",
+      "runtimeStatus": {
+        "bron": "meegeleverd",
+        "gekozen": null,
+        "gevonden": true,
+        "pad": "\\\\?\\D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\kantoorruntime\\program\\soffice.com",
+        "profiel": "veilig",
+        "versie": "LibreOffice 26.8.2.2 9dea406ab7695df6325b11b0e19fdca8db4b7276"
+      },
+      "startReadyAt": 1796031004663,
+      "ownerStartedAt": 1796031005797,
+      "processIdentity": {
+        "ProcessId": 1384,
+        "ParentProcessId": 804,
+        "ExecutablePath": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe",
+        "CommandLine": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe \"D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\Issue388 native.docx\"",
+        "CreationTimeUtc": "2026-11-30T09:29:56.2507870Z"
+      },
+      "cdpProcessChain": [
+        {
+          "parent": 1384,
+          "pid": 3572,
+          "exe": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\157.0.4341.60\\msedgewebview2.exe"
+        },
+        {
+          "parent": 804,
+          "pid": 1384,
+          "exe": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe"
+        },
+        {
+          "parent": 7576,
+          "pid": 804,
+          "exe": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node.exe"
+        },
+        {
+          "parent": 2816,
+          "pid": 7576,
+          "exe": "C:\\Program Files\\PowerShell\\7\\pwsh.EXE"
+        },
+        {
+          "parent": 4952,
+          "pid": 2816,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Worker.exe"
+        },
+        {
+          "parent": 2024,
+          "pid": 4952,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Listener.exe"
+        },
+        {
+          "parent": 2704,
+          "pid": 2024,
+          "exe": "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
+        },
+        {
+          "parent": 956,
+          "pid": 2704,
+          "exe": "C:\\Windows\\system32\\svchost.exe"
+        },
+        {
+          "parent": 844,
+          "pid": 956,
+          "exe": null
+        },
+        {
+          "parent": 732,
+          "pid": 844,
+          "exe": null
+        }
+      ],
+      "nativeStartedAt": 1796030996250,
+      "ownerEndedAt": 1796031007472,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796031007584
+      }
+    },
+    {
+      "pid": 1716,
+      "executable": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe",
+      "stdout": "",
+      "stderr": "",
+      "requestedDocument": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\Issue388 native.docx",
+      "arm": "owner-observed",
+      "ipcReceipts": [
+        {
+          "kind": "request",
+          "command": "claim_systeembestand",
+          "at": 1796031008920,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "request",
+          "command": "lees_werkbestand",
+          "at": 1796031008924,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "claim_systeembestand",
+          "at": 1796031008998,
+          "httpStatus": 200,
+          "status": "nieuw",
+          "tokenSha256": "2c6e9d527c3fe72548ae1904236aabfd844802133c5605786cc95390c30726eb",
+          "name": "Issue388 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "conversie_status",
+          "at": 1796031013653,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "conversie_status",
+          "at": 1796031015251,
+          "httpStatus": 200,
+          "status": null,
+          "tokenSha256": null,
+          "name": null
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796031016537,
+          "format": "docx",
+          "tokenSha256": "2c6e9d527c3fe72548ae1904236aabfd844802133c5605786cc95390c30726eb"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796031016556,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Issue388 native.docx"
+        }
+      ],
+      "ipcObservationLimit": "Passive network observation begins only after CDP attach; absent events do not establish absent IPC. conversie_status supplies a post-attach visibility control.",
+      "appIdentifier": "org.openaec.office-studio",
+      "runtimeStatus": {
+        "bron": "meegeleverd",
+        "gekozen": null,
+        "gevonden": true,
+        "pad": "\\\\?\\D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\kantoorruntime\\program\\soffice.com",
+        "profiel": "veilig",
+        "versie": "LibreOffice 26.8.2.2 9dea406ab7695df6325b11b0e19fdca8db4b7276"
+      },
+      "startReadyAt": 1796031013654,
+      "ownerStartedAt": 1796031013654,
+      "processIdentity": {
+        "ProcessId": 1716,
+        "ParentProcessId": 804,
+        "ExecutablePath": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe",
+        "CommandLine": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe \"D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\Issue388 native.docx\"",
+        "CreationTimeUtc": "2026-11-30T09:30:07.7297300Z"
+      },
+      "cdpProcessChain": [
+        {
+          "parent": 1716,
+          "pid": 2804,
+          "exe": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\157.0.4341.60\\msedgewebview2.exe"
+        },
+        {
+          "parent": 804,
+          "pid": 1716,
+          "exe": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe"
+        },
+        {
+          "parent": 7576,
+          "pid": 804,
+          "exe": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node.exe"
+        },
+        {
+          "parent": 2816,
+          "pid": 7576,
+          "exe": "C:\\Program Files\\PowerShell\\7\\pwsh.EXE"
+        },
+        {
+          "parent": 4952,
+          "pid": 2816,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Worker.exe"
+        },
+        {
+          "parent": 2024,
+          "pid": 4952,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Listener.exe"
+        },
+        {
+          "parent": 2704,
+          "pid": 2024,
+          "exe": "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
+        },
+        {
+          "parent": 956,
+          "pid": 2704,
+          "exe": "C:\\Windows\\system32\\svchost.exe"
+        },
+        {
+          "parent": 844,
+          "pid": 956,
+          "exe": null
+        },
+        {
+          "parent": 732,
+          "pid": 844,
+          "exe": null
+        }
+      ],
+      "nativeStartedAt": 1796031007729,
+      "ownerEndedAt": 1796031015250,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796031016760
+      }
+    },
+    {
+      "pid": 2896,
+      "executable": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe",
+      "stdout": "",
+      "stderr": "",
+      "requestedDocument": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\Issue388 native.docx",
+      "arm": "owner-observed",
+      "ipcReceipts": [
+        {
+          "kind": "request",
+          "command": "claim_systeembestand",
+          "at": 1796031018110,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "request",
+          "command": "lees_werkbestand",
+          "at": 1796031018217,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "claim_systeembestand",
+          "at": 1796031018229,
+          "httpStatus": 200,
+          "status": "nieuw",
+          "tokenSha256": "1e551f97991c4e1a80707c890256763a58419cbee62a4204dd14a08b92bfd2f7",
+          "name": "Issue388 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "conversie_status",
+          "at": 1796031023383,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "conversie_status",
+          "at": 1796031025104,
+          "httpStatus": 200,
+          "status": null,
+          "tokenSha256": null,
+          "name": null
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796031026061,
+          "format": "docx",
+          "tokenSha256": "1e551f97991c4e1a80707c890256763a58419cbee62a4204dd14a08b92bfd2f7"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796031026083,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Issue388 native.docx"
+        }
+      ],
+      "ipcObservationLimit": "Passive network observation begins only after CDP attach; absent events do not establish absent IPC. conversie_status supplies a post-attach visibility control.",
+      "appIdentifier": "org.openaec.office-studio",
+      "runtimeStatus": {
+        "bron": "meegeleverd",
+        "gekozen": null,
+        "gevonden": true,
+        "pad": "\\\\?\\D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\kantoorruntime\\program\\soffice.com",
+        "profiel": "veilig",
+        "versie": "LibreOffice 26.8.2.2 9dea406ab7695df6325b11b0e19fdca8db4b7276"
+      },
+      "startReadyAt": 1796031023384,
+      "ownerStartedAt": 1796031023384,
+      "processIdentity": {
+        "ProcessId": 2896,
+        "ParentProcessId": 804,
+        "ExecutablePath": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe",
+        "CommandLine": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe \"D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\Issue388 native.docx\"",
+        "CreationTimeUtc": "2026-11-30T09:30:16.8558950Z"
+      },
+      "cdpProcessChain": [
+        {
+          "parent": 2896,
+          "pid": 872,
+          "exe": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\157.0.4341.60\\msedgewebview2.exe"
+        },
+        {
+          "parent": 804,
+          "pid": 2896,
+          "exe": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe"
+        },
+        {
+          "parent": 7576,
+          "pid": 804,
+          "exe": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node.exe"
+        },
+        {
+          "parent": 2816,
+          "pid": 7576,
+          "exe": "C:\\Program Files\\PowerShell\\7\\pwsh.EXE"
+        },
+        {
+          "parent": 4952,
+          "pid": 2816,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Worker.exe"
+        },
+        {
+          "parent": 2024,
+          "pid": 4952,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Listener.exe"
+        },
+        {
+          "parent": 2704,
+          "pid": 2024,
+          "exe": "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
+        },
+        {
+          "parent": 956,
+          "pid": 2704,
+          "exe": "C:\\Windows\\system32\\svchost.exe"
+        },
+        {
+          "parent": 844,
+          "pid": 956,
+          "exe": null
+        },
+        {
+          "parent": 732,
+          "pid": 844,
+          "exe": null
+        }
+      ],
+      "nativeStartedAt": 1796031016855,
+      "ownerEndedAt": 1796031025102,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796031026297
+      }
+    },
+    {
+      "pid": 3020,
+      "executable": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe",
+      "stdout": "",
+      "stderr": "",
+      "requestedDocument": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\Issue388 native.docx",
+      "arm": "fast",
+      "ipcReceipts": [
+        {
+          "kind": "request",
+          "command": "claim_systeembestand",
+          "at": 1796031027813,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "request",
+          "command": "lees_werkbestand",
+          "at": 1796031027924,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "claim_systeembestand",
+          "at": 1796031027934,
+          "httpStatus": 200,
+          "status": "nieuw",
+          "tokenSha256": "e5e90960054d2ec3d44aa5684acc587860f0c0c447653583ab601aa8d3e40d21",
+          "name": "Issue388 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "conversie_status",
+          "at": 1796031032911,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "conversie_status",
+          "at": 1796031032913,
+          "httpStatus": 200,
+          "status": null,
+          "tokenSha256": null,
+          "name": null
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796031034020,
+          "format": "docx",
+          "tokenSha256": "e5e90960054d2ec3d44aa5684acc587860f0c0c447653583ab601aa8d3e40d21"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796031034040,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Issue388 native.docx"
+        }
+      ],
+      "ipcObservationLimit": "Passive network observation begins only after CDP attach; absent events do not establish absent IPC. conversie_status supplies a post-attach visibility control.",
+      "appIdentifier": "org.openaec.office-studio",
+      "runtimeStatus": {
+        "bron": "meegeleverd",
+        "gekozen": null,
+        "gevonden": true,
+        "pad": "\\\\?\\D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\kantoorruntime\\program\\soffice.com",
+        "profiel": "veilig",
+        "versie": "LibreOffice 26.8.2.2 9dea406ab7695df6325b11b0e19fdca8db4b7276"
+      },
+      "startReadyAt": 1796031032912,
+      "ownerStartedAt": 1796031034088,
+      "processIdentity": {
+        "ProcessId": 3020,
+        "ParentProcessId": 804,
+        "ExecutablePath": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe",
+        "CommandLine": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe \"D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\Issue388 native.docx\"",
+        "CreationTimeUtc": "2026-11-30T09:30:26.4331510Z"
+      },
+      "cdpProcessChain": [
+        {
+          "parent": 3020,
+          "pid": 6188,
+          "exe": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\157.0.4341.60\\msedgewebview2.exe"
+        },
+        {
+          "parent": 804,
+          "pid": 3020,
+          "exe": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe"
+        },
+        {
+          "parent": 7576,
+          "pid": 804,
+          "exe": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node.exe"
+        },
+        {
+          "parent": 2816,
+          "pid": 7576,
+          "exe": "C:\\Program Files\\PowerShell\\7\\pwsh.EXE"
+        },
+        {
+          "parent": 4952,
+          "pid": 2816,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Worker.exe"
+        },
+        {
+          "parent": 2024,
+          "pid": 4952,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Listener.exe"
+        },
+        {
+          "parent": 2704,
+          "pid": 2024,
+          "exe": "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
+        },
+        {
+          "parent": 956,
+          "pid": 2704,
+          "exe": "C:\\Windows\\system32\\svchost.exe"
+        },
+        {
+          "parent": 844,
+          "pid": 956,
+          "exe": null
+        },
+        {
+          "parent": 732,
+          "pid": 844,
+          "exe": null
+        }
+      ],
+      "nativeStartedAt": 1796031026433,
+      "ownerEndedAt": 1796031036173,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796031036345
+      }
+    },
+    {
+      "pid": 5220,
+      "executable": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe",
+      "stdout": "",
+      "stderr": "",
+      "requestedDocument": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\Issue388 native.docx",
+      "arm": "fast",
+      "ipcReceipts": [
+        {
+          "kind": "request",
+          "command": "claim_systeembestand",
+          "at": 1796031038134,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "request",
+          "command": "lees_werkbestand",
+          "at": 1796031038166,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "claim_systeembestand",
+          "at": 1796031038277,
+          "httpStatus": 200,
+          "status": "nieuw",
+          "tokenSha256": "273bc0c2ed9ad4c32d8ea8d5efe6b2a503aa89962ad75a023195fff8590d7fe7",
+          "name": "Issue388 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "conversie_status",
+          "at": 1796031043333,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "conversie_status",
+          "at": 1796031043336,
+          "httpStatus": 200,
+          "status": null,
+          "tokenSha256": null,
+          "name": null
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796031044297,
+          "format": "docx",
+          "tokenSha256": "273bc0c2ed9ad4c32d8ea8d5efe6b2a503aa89962ad75a023195fff8590d7fe7"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796031044333,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Issue388 native.docx"
+        }
+      ],
+      "ipcObservationLimit": "Passive network observation begins only after CDP attach; absent events do not establish absent IPC. conversie_status supplies a post-attach visibility control.",
+      "appIdentifier": "org.openaec.office-studio",
+      "runtimeStatus": {
+        "bron": "meegeleverd",
+        "gekozen": null,
+        "gevonden": true,
+        "pad": "\\\\?\\D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\kantoorruntime\\program\\soffice.com",
+        "profiel": "veilig",
+        "versie": "LibreOffice 26.8.2.2 9dea406ab7695df6325b11b0e19fdca8db4b7276"
+      },
+      "startReadyAt": 1796031043335,
+      "ownerStartedAt": 1796031044346,
+      "processIdentity": {
+        "ProcessId": 5220,
+        "ParentProcessId": 804,
+        "ExecutablePath": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe",
+        "CommandLine": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe \"D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\Issue388 native.docx\"",
+        "CreationTimeUtc": "2026-11-30T09:30:36.4364940Z"
+      },
+      "cdpProcessChain": [
+        {
+          "parent": 5220,
+          "pid": 3996,
+          "exe": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\157.0.4341.60\\msedgewebview2.exe"
+        },
+        {
+          "parent": 804,
+          "pid": 5220,
+          "exe": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe"
+        },
+        {
+          "parent": 7576,
+          "pid": 804,
+          "exe": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node.exe"
+        },
+        {
+          "parent": 2816,
+          "pid": 7576,
+          "exe": "C:\\Program Files\\PowerShell\\7\\pwsh.EXE"
+        },
+        {
+          "parent": 4952,
+          "pid": 2816,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Worker.exe"
+        },
+        {
+          "parent": 2024,
+          "pid": 4952,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Listener.exe"
+        },
+        {
+          "parent": 2704,
+          "pid": 2024,
+          "exe": "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
+        },
+        {
+          "parent": 956,
+          "pid": 2704,
+          "exe": "C:\\Windows\\system32\\svchost.exe"
+        },
+        {
+          "parent": 844,
+          "pid": 956,
+          "exe": null
+        },
+        {
+          "parent": 732,
+          "pid": 844,
+          "exe": null
+        }
+      ],
+      "nativeStartedAt": 1796031036436,
+      "ownerEndedAt": 1796031046094,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796031046241
+      }
+    },
+    {
+      "pid": 4920,
+      "executable": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe",
+      "stdout": "",
+      "stderr": "",
+      "requestedDocument": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\Issue388 native.docx",
+      "arm": "owner-observed",
+      "ipcReceipts": [
+        {
+          "kind": "request",
+          "command": "claim_systeembestand",
+          "at": 1796031047649,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "request",
+          "command": "lees_werkbestand",
+          "at": 1796031047699,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "claim_systeembestand",
+          "at": 1796031047786,
+          "httpStatus": 200,
+          "status": "nieuw",
+          "tokenSha256": "173c518fa81ed5c57ad4cf9b5204532d1ad2a29d2f518bcfe8abf000136d40a9",
+          "name": "Issue388 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "conversie_status",
+          "at": 1796031052938,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "conversie_status",
+          "at": 1796031054658,
+          "httpStatus": 200,
+          "status": null,
+          "tokenSha256": null,
+          "name": null
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796031055812,
+          "format": "docx",
+          "tokenSha256": "173c518fa81ed5c57ad4cf9b5204532d1ad2a29d2f518bcfe8abf000136d40a9"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796031055842,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Issue388 native.docx"
+        }
+      ],
+      "ipcObservationLimit": "Passive network observation begins only after CDP attach; absent events do not establish absent IPC. conversie_status supplies a post-attach visibility control.",
+      "appIdentifier": "org.openaec.office-studio",
+      "runtimeStatus": {
+        "bron": "meegeleverd",
+        "gekozen": null,
+        "gevonden": true,
+        "pad": "\\\\?\\D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\kantoorruntime\\program\\soffice.com",
+        "profiel": "veilig",
+        "versie": "LibreOffice 26.8.2.2 9dea406ab7695df6325b11b0e19fdca8db4b7276"
+      },
+      "startReadyAt": 1796031052939,
+      "ownerStartedAt": 1796031052939,
+      "processIdentity": {
+        "ProcessId": 4920,
+        "ParentProcessId": 804,
+        "ExecutablePath": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe",
+        "CommandLine": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe \"D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\Issue388 native.docx\"",
+        "CreationTimeUtc": "2026-11-30T09:30:46.3540860Z"
+      },
+      "cdpProcessChain": [
+        {
+          "parent": 4920,
+          "pid": 5672,
+          "exe": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\157.0.4341.60\\msedgewebview2.exe"
+        },
+        {
+          "parent": 804,
+          "pid": 4920,
+          "exe": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe"
+        },
+        {
+          "parent": 7576,
+          "pid": 804,
+          "exe": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node.exe"
+        },
+        {
+          "parent": 2816,
+          "pid": 7576,
+          "exe": "C:\\Program Files\\PowerShell\\7\\pwsh.EXE"
+        },
+        {
+          "parent": 4952,
+          "pid": 2816,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Worker.exe"
+        },
+        {
+          "parent": 2024,
+          "pid": 4952,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Listener.exe"
+        },
+        {
+          "parent": 2704,
+          "pid": 2024,
+          "exe": "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
+        },
+        {
+          "parent": 956,
+          "pid": 2704,
+          "exe": "C:\\Windows\\system32\\svchost.exe"
+        },
+        {
+          "parent": 844,
+          "pid": 956,
+          "exe": null
+        },
+        {
+          "parent": 732,
+          "pid": 844,
+          "exe": null
+        }
+      ],
+      "nativeStartedAt": 1796031046354,
+      "ownerEndedAt": 1796031054657,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796031056020
+      }
+    },
+    {
+      "pid": 3184,
+      "executable": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe",
+      "stdout": "",
+      "stderr": "",
+      "requestedDocument": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\Issue388 native.docx",
+      "arm": "owner-observed",
+      "ipcReceipts": [
+        {
+          "kind": "request",
+          "command": "claim_systeembestand",
+          "at": 1796031057402,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "request",
+          "command": "lees_werkbestand",
+          "at": 1796031057414,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "claim_systeembestand",
+          "at": 1796031057514,
+          "httpStatus": 200,
+          "status": "nieuw",
+          "tokenSha256": "29674bc76686606ce79fe0595ea54cfd9877992016a11d6530656154228f8339",
+          "name": "Issue388 native.docx"
+        },
+        {
+          "kind": "request",
+          "command": "conversie_status",
+          "at": 1796031062405,
+          "format": null,
+          "tokenSha256": null
+        },
+        {
+          "kind": "response",
+          "command": "conversie_status",
+          "at": 1796031064105,
+          "httpStatus": 200,
+          "status": null,
+          "tokenSha256": null,
+          "name": null
+        },
+        {
+          "kind": "request",
+          "command": "bewaar_document",
+          "at": 1796031065092,
+          "format": "docx",
+          "tokenSha256": "29674bc76686606ce79fe0595ea54cfd9877992016a11d6530656154228f8339"
+        },
+        {
+          "kind": "response",
+          "command": "bewaar_document",
+          "at": 1796031065102,
+          "httpStatus": 200,
+          "status": "opgeslagen",
+          "tokenSha256": null,
+          "name": "Issue388 native.docx"
+        }
+      ],
+      "ipcObservationLimit": "Passive network observation begins only after CDP attach; absent events do not establish absent IPC. conversie_status supplies a post-attach visibility control.",
+      "appIdentifier": "org.openaec.office-studio",
+      "runtimeStatus": {
+        "bron": "meegeleverd",
+        "gekozen": null,
+        "gevonden": true,
+        "pad": "\\\\?\\D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\kantoorruntime\\program\\soffice.com",
+        "profiel": "veilig",
+        "versie": "LibreOffice 26.8.2.2 9dea406ab7695df6325b11b0e19fdca8db4b7276"
+      },
+      "startReadyAt": 1796031062406,
+      "ownerStartedAt": 1796031062406,
+      "processIdentity": {
+        "ProcessId": 3184,
+        "ParentProcessId": 804,
+        "ExecutablePath": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe",
+        "CommandLine": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe \"D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\Issue388 native.docx\"",
+        "CreationTimeUtc": "2026-11-30T09:30:56.1206900Z"
+      },
+      "cdpProcessChain": [
+        {
+          "parent": 3184,
+          "pid": 7532,
+          "exe": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\157.0.4341.60\\msedgewebview2.exe"
+        },
+        {
+          "parent": 804,
+          "pid": 3184,
+          "exe": "D:\\a\\open-office-studio\\open-office-studio\\.local\\windows-saveas-probe\\installed\\open-office-studio.exe"
+        },
+        {
+          "parent": 7576,
+          "pid": 804,
+          "exe": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node.exe"
+        },
+        {
+          "parent": 2816,
+          "pid": 7576,
+          "exe": "C:\\Program Files\\PowerShell\\7\\pwsh.EXE"
+        },
+        {
+          "parent": 4952,
+          "pid": 2816,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Worker.exe"
+        },
+        {
+          "parent": 2024,
+          "pid": 4952,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Listener.exe"
+        },
+        {
+          "parent": 2704,
+          "pid": 2024,
+          "exe": "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
+        },
+        {
+          "parent": 956,
+          "pid": 2704,
+          "exe": "C:\\Windows\\system32\\svchost.exe"
+        },
+        {
+          "parent": 844,
+          "pid": 956,
+          "exe": null
+        },
+        {
+          "parent": 732,
+          "pid": 844,
+          "exe": null
+        }
+      ],
+      "nativeStartedAt": 1796031056120,
+      "ownerEndedAt": 1796031064104,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1796031065264
+      }
+    }
+  ]
+}

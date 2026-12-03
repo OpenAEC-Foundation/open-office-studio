@@ -259,6 +259,31 @@ function risicosVan(
 }
 
 /** Snelle pakketcontrole vóór een engine geheugen voor documentinhoud reserveert. */
+/** Zo diep mogen inhoudsbesturingselementen (`w:sdt`) in elkaar zitten. */
+export const MAX_SDT_DIEPTE = 24;
+
+/**
+ * De grootste nestdiepte van `w:sdt` in een XML-onderdeel. De tekstkern loopt
+ * bij zeer diepe nesting vast en is daarna ook voor volgende documenten
+ * onbruikbaar (#400); zo'n bestand weigeren we daarom vóór het openen.
+ */
+export function sdtDiepte(xml: Uint8Array): number {
+  // "<w:sdt" gevolgd door ">", " " of "/" opent; "</w:sdt>" sluit.
+  const naam = [0x77, 0x3a, 0x73, 0x64, 0x74];
+  const is = (i: number) => naam.every((c, k) => xml[i + k] === c);
+  let diepte = 0;
+  let diepst = 0;
+  for (let i = xml.indexOf(0x3c); i >= 0; i = xml.indexOf(0x3c, i + 1)) {
+    if (xml[i + 1] === 0x2f) {
+      if (is(i + 2) && xml[i + 7] === 0x3e && diepte > 0) diepte--;
+    } else if (is(i + 1)) {
+      const na = xml[i + 6];
+      if (na === 0x3e || na === 0x20) diepst = Math.max(diepst, ++diepte);
+    }
+  }
+  return diepst;
+}
+
 export function controleerPakket(bytes: Uint8Array, soort: Soort) {
   if (bytes[0] !== 0x50 || bytes[1] !== 0x4b)
     throw new Error(
@@ -300,6 +325,12 @@ export function controleerPakket(bytes: Uint8Array, soort: Soort) {
       );
     },
   });
+  if (soort === "docx")
+    for (const [naam, inhoud] of Object.entries(bestanden))
+      if (naam.startsWith("word/") && naam.endsWith(".xml") && sdtDiepte(inhoud) > MAX_SDT_DIEPTE)
+        throw new Error(
+          `Dit document bevat inhoudsbesturingselementen die meer dan ${MAX_SDT_DIEPTE} niveaus diep in elkaar zitten en kan daardoor niet veilig worden geopend.`,
+        );
   const hoofd = {
     docx: "word/document.xml",
     xlsx: "xl/workbook.xml",

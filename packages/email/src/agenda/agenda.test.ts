@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isAgendaBijlage, leesIcs, schrijfIcs, vouw } from "./ics";
-import { isoWeek, kerenVan, leesTijd, plaatsNaastElkaar, voorkomens, type Afspraak } from "./model";
-import { voegSamen } from "./opslag";
+import { heleDagOp, isoWeek, kerenVan, leesTijd, plaatsNaastElkaar, uurOpRaster, voorkomens, type Afspraak } from "./model";
+import { importVoorbeeld, voegSamen } from "./opslag";
 
 const basis = (deel: Partial<Afspraak>): Afspraak => ({
   id: "a@test",
@@ -167,10 +167,10 @@ describe("iCalendar schrijven", () => {
   });
 
   it("bewaart een RRULE die de agenda niet zelf uitrekent", () => {
-    const [a] = leesIcs(ics("BEGIN:VEVENT", "UID:r", "DTSTART:20261203T090000Z", "RRULE:FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=1,15", "END:VEVENT")).afspraken;
-    expect(a.herhaling?.bronregel).toBe("FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=1,15");
+    const [a] = leesIcs(ics("BEGIN:VEVENT", "UID:r", "DTSTART:20261203T090000Z", "RRULE:FREQ=YEARLY;BYWEEKNO=20;BYDAY=MO", "END:VEVENT")).afspraken;
+    expect(a.herhaling?.bronregel).toBe("FREQ=YEARLY;BYWEEKNO=20;BYDAY=MO");
     expect(kerenVan(a, new Date(2026, 0, 1), new Date(2030, 0, 1))).toHaveLength(1);
-    expect(schrijfIcs([a], { zone: "UTC" })).toContain("RRULE:FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=1,15");
+    expect(schrijfIcs([a], { zone: "UTC" })).toContain("RRULE:FREQ=YEARLY;BYWEEKNO=20;BYDAY=MO");
   });
 
   it("vouwt lange regels op 75 octets zonder een teken te splitsen", () => {
@@ -202,5 +202,35 @@ describe("samenvoegen bij import", () => {
     const s = voegSamen(oud, [basis({ id: "1", gewijzigd: "later" }), basis({ id: "2", titel: "Nieuw" }), basis({ id: "4" })], ["3"]);
     expect([s.nieuw, s.bijgewerkt, s.ongewijzigd, s.verwijderd]).toEqual([1, 1, 1, 2]);
     expect(s.lijst.map((a) => a.id)).toEqual(["1", "2", "4"]);
+  });
+
+  it("geeft vooraf de aantallen en de eerste titels van een import, zonder de agenda te wijzigen", () => {
+    const oud = [basis({ id: "1" }), basis({ id: "2" }), basis({ id: "3" })];
+    const v = importVoorbeeld(
+      oud,
+      [
+        { afspraken: [basis({ id: "1" }), basis({ id: "2", titel: "Verplaatst" }), basis({ id: "4", titel: "Nieuw A" })] },
+        { afspraken: [basis({ id: "5", titel: "Nieuw B" }), basis({ id: "6", titel: "" })], afgezegd: ["3"] },
+      ],
+      2,
+    );
+    expect([v.nieuw, v.bijgewerkt, v.ongewijzigd, v.verwijderd]).toEqual([3, 1, 1, 1]);
+    expect(v.titels).toEqual(["Verplaatst", "Nieuw A"]);
+    expect(v.meer).toBe(2);
+    expect(v.lijst.map((a) => a.id)).toEqual(["1", "2", "4", "5", "6"]);
+    expect(oud.map((a) => a.titel)).toEqual(["Overleg", "Overleg", "Overleg"]);
+  });
+});
+
+describe("slepen tussen de baan voor hele dagen en het tijdraster", () => {
+  it("maakt van een hele dag op het raster een afspraak van een uur", () => {
+    expect(uurOpRaster(new Date(2026, 11, 3, 14, 15))).toEqual({ begin: new Date(2026, 11, 3, 14, 15), eind: new Date(2026, 11, 3, 15, 15) });
+    // Onderaan het raster blijft het uur binnen de dag.
+    expect(uurOpRaster(new Date(2026, 11, 3, 23, 45))).toEqual({ begin: new Date(2026, 11, 3, 23, 0), eind: new Date(2026, 11, 4, 0, 0) });
+    expect(uurOpRaster(new Date(2026, 11, 4, 0, 0)).begin).toEqual(new Date(2026, 11, 4, 0, 0));
+  });
+
+  it("maakt van een afspraak met tijd op de baan een hele dag op die dag", () => {
+    expect(heleDagOp(new Date(2026, 11, 3, 14, 15))).toEqual({ begin: new Date(2026, 11, 3), eind: new Date(2026, 11, 4) });
   });
 });

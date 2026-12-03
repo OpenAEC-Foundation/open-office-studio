@@ -98,6 +98,10 @@
       "buildFailed": "The working copy could not be built: {{error}} You are now viewing the database read-only.",
       "createFailed": "The database could not be created: {{error}}",
       "exportFailed": "Export failed: {{error}}",
+      "importFailed": "Не удалось импортировать: {{error}}",
+      "csvEmpty": "CSV-файл не содержит данных.",
+      "linkFailed": "Не удалось прочитать связанный файл: {{error}}",
+      "linkEmpty": "Файл не содержит данных.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -131,7 +135,11 @@
       "moduleSaved": "Module ‘{{name}}’ saved in the working copy.",
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
-      "tableCreated": "Table ‘{{name}}’ created."
+      "tableCreated": "Table ‘{{name}}’ created.",
+      "csvImported": "‘{{file}}’ импортирован как таблица ‘{{name}}’: строк: {{rows}}, полей: {{fields}}.",
+      "linked": "‘{{file}}’ связан как таблица ‘{{name}}’: строк: {{rows}}.",
+      "linkRefreshed": "‘{{name}}’ обновлена из ‘{{file}}’: строк: {{rows}}.",
+      "unlinked": "‘{{name}}’ теперь обычная таблица; связь с ‘{{file}}’ удалена."
     },
     "exportKind": {
       "export": "Export",
@@ -169,6 +177,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "Связанные файлы",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -208,9 +217,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "Связанный файл · только чтение · {{file}}",
+      "unlink": "Разорвать связь",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "Связать ‘{{file}}’",
+      "name": "Имя таблицы",
+      "sheet": "Лист",
+      "delimiter": "Разделитель",
+      "delimiterAuto": "Автоматически",
+      "delimiterTab": "Табуляция",
+      "header": "Первая строка содержит имена полей",
+      "nameTaken": "Это имя уже используется или содержит недопустимый символ ([ ] ` \")."
     },
     "newTable": "New table",
     "query": {
@@ -248,6 +269,7 @@
       "noUploads": "No uploads · VBA only on request"
     },
     "fileInput": "Choose a database or working copy",
+    "csvInput": "Выбрать CSV-файл",
     "closeMessage": "Close message",
     "less": "Less",
     "more": "More",
@@ -313,6 +335,12 @@
     "export": "Export",
     "csv": "CSV",
     "csvTitle": "Current table or query result as CSV",
+    "import": "Импорт",
+    "importCsvTitle": "Импортировать CSV-файл как новую таблицу",
+    "link": "Связь",
+    "linkFile": "Файл",
+    "linkFileTitle": "Связать файл CSV или электронную таблицу…",
+    "refreshLinksTitle": "Заново прочитать все связанные файлы",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",
@@ -687,6 +715,17 @@
       "chooseTables": "Choose both tables.",
       "chooseFields": "Choose a field on both sides.",
       "selfReference": "A field cannot refer to itself."
+    },
+    "diagram": {
+      "view": "Вид",
+      "list": "Список",
+      "diagram": "Схема",
+      "label": "Схема связей",
+      "zoomIn": "Увеличить",
+      "zoomOut": "Уменьшить",
+      "fit": "Вписать",
+      "export": "Экспортировать как изображение",
+      "hint": "Перетащите таблицу, чтобы переместить её, и перетащите фон, чтобы сдвинуть вид. Масштаб меняется клавишей Ctrl и колесом мыши."
     }
   },
   "tableView": {
@@ -704,6 +743,10 @@
     "searchPlaceholder": "Search text fields…",
     "addRow": "Add row",
     "refresh": "Refresh",
+    "undo": "Отменить",
+    "redo": "Повторить",
+    "undoFailed": "Не удалось отменить: {{error}}",
+    "redoFailed": "Не удалось повторить: {{error}}",
     "newRow": "New row",
     "automatic": "(automatic)",
     "datePlaceholder": "dd-mm-yyyy",
@@ -742,7 +785,9 @@
       "deleted": "Field ‘{{field}}’ deleted",
       "added": "Field ‘{{field}}’ added",
       "keySet": "Primary key set to ({{fields}})",
-      "keyRemoved": "Primary key removed"
+      "keyRemoved": "Primary key removed",
+      "indexSet": "Индекс для поля ‘{{field}}’ задан",
+      "indexRemoved": "Индекс для поля ‘{{field}}’ удалён"
     },
     "changeType": {
       "title": "Change data type",
@@ -772,6 +817,7 @@
       "length": "Length of {{field}}",
       "required": "{{field}} is required",
       "default": "Default value of {{field}}",
+      "index": "Индексирование поля {{field}}",
       "apply": "Apply change to {{field}}",
       "revert": "Revert change to {{field}}",
       "delete": "Delete {{field}}",
@@ -789,7 +835,13 @@
       "length": "Length",
       "required": "Required",
       "default": "Default Value",
+      "index": "Индексированное поле",
       "actions": "Actions"
+    },
+    "indexed": {
+      "none": "Нет",
+      "duplicates": "Да (допускаются совпадения)",
+      "unique": "Да (совпадения не допускаются)"
     },
     "originAccess": "Taken from the Access original",
     "originWorkingCopy": "Created in the working copy",
@@ -831,6 +883,10 @@
       "controlMethodUnsupported": "Method ‘{{method}}’ of control ‘{{control}}’ is not supported (yet)."
     },
     "loadFailed": "The form could not load its data: {{error}}",
+    "listLoadFailed": "Не удалось загрузить варианты для поля {{field}}: {{error}}",
+    "subformSaveFirst": "Сначала сохраните эту запись; затем здесь можно будет добавлять связанные строки.",
+    "subformCell": "{{field}}, строка {{row}}",
+    "subformDeleteRow": "Удалить строку {{row}}",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -859,7 +915,9 @@
       "invalidControlName": "‘{{name}}’ is not a valid control name (no ! . [ or ]).",
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
-      "empty": "Choose at least one field or button."
+      "empty": "Choose at least one field or button.",
+      "listIncomplete": "Раскрывающийся список для поля {{field}} заполнен не полностью: введите варианты или выберите таблицу и поле значения.",
+      "subformIncomplete": "Подчинённая форма ‘{{name}}’ неполная: выберите таблицу, поля связи и хотя бы одно поле для показа."
     }
   },
   "formDesigner": {
@@ -895,7 +953,27 @@
     "buttonHint": "When clicked, a button runs the VBA procedure {{button}}_Click from the form module.",
     "saveForm": "Save form",
     "saveAndOpen": "Save and open",
-    "buttonNamePlaceholder": "[ButtonName]"
+    "buttonNamePlaceholder": "[ButtonName]",
+    "control": "Элемент управления",
+    "controlOf": "Элемент управления для поля {{field}}",
+    "controlTextBox": "Текстовое поле",
+    "controlListFixed": "Раскрывающийся список (фиксированный список)",
+    "controlListTable": "Раскрывающийся список (из таблицы)",
+    "listOptions": "Варианты для поля {{field}}, по одному в строке",
+    "listTable": "Таблица с вариантами для поля {{field}}",
+    "listValueField": "Поле значения для поля {{field}}",
+    "listDisplayField": "Отображаемое поле для поля {{field}}",
+    "chooseTable": "Выберите таблицу…",
+    "chooseValueField": "Поле значения…",
+    "chooseDisplayField": "Отображаемое поле…",
+    "subforms": "Подчинённые формы",
+    "addSubform": "Добавить подчинённую форму",
+    "subformTable": "Таблица подчинённой формы {{number}}",
+    "subformLabel": "Подпись подчинённой формы {{number}}",
+    "deleteSubform": "Удалить подчинённую форму {{number}}",
+    "subformChildField": "Поле связи в таблице подчинённой формы {{number}}",
+    "subformParentField": "Поле связи формы для подчинённой формы {{number}}",
+    "subformFields": "Поля, показываемые в подчинённой форме {{number}}"
   },
   "report": {
     "nameRequired": "Give the report a name.",

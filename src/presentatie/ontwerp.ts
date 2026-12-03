@@ -469,22 +469,26 @@ export function valideerThema(t: Thema): Thema {
   hex(t.achtergrond);
   return t;
 }
-/** Begin de thema-editor met het ontwerp van de huidige dia. Eén pakketlezing. */
-export function leesOntwerpMetThema(
-  bytes: Uint8Array,
-  index: number,
-): { info: OntwerpInfo; thema?: Thema } {
-  const p = new Pakket(bytes),
-    lijst = info(p),
-    dia = lijst.dias[index],
-    layout = lijst.layouts.find((l) => l.pad === dia?.layout);
-  if (!dia || !layout) return { info: lijst };
+/** Namen waaronder een achtergrond naar de donkere en lichte themakleuren verwijst. */
+const ALIAS: Record<string, string> = {
+  tx1: "dk1",
+  bg1: "lt1",
+  tx2: "dk2",
+  bg2: "lt2",
+};
+/**
+ * Het thema van de eerste schakel in de keten (dia, indeling, model) die er een
+ * heeft. Met `ruim` telt ook een achtergrond via een stijlverwijzing met een
+ * themakleur, en houdt elke andere achtergrond de lichte themakleur.
+ */
+function themaVan(
+  p: Pakket,
+  keten: string[],
+  ruim = false,
+): Thema | undefined {
   try {
-    const theme =
-      doel(p, dia.pad, THEME) ||
-      doel(p, layout.pad, THEME) ||
-      doel(p, layout.master, THEME);
-    if (!theme) return { info: lijst };
+    const theme = keten.map((pad) => doel(p, pad, THEME)).find(Boolean);
+    if (!theme) return undefined;
     const root = leesXml(p.lees(theme)),
       te = kind(root, "themeElements"),
       cs = kind(te, "clrScheme"),
@@ -503,30 +507,67 @@ export function leesOntwerpMetThema(
     };
     const kleuren = KLEUREN.map((k) => leesKleur(kind(cs, k)));
     let achtergrond = kleuren[1];
-    for (const pad of [dia.pad, layout.pad, layout.master]) {
+    for (const pad of keten) {
       const bg = kind(kind(leesXml(p.lees(pad)), "cSld"), "bg");
       if (!bg) continue;
-      const solid = kind(kind(bg, "bgPr"), "solidFill");
-      if (!solid) return { info: lijst };
+      const solid =
+        kind(kind(bg, "bgPr"), "solidFill") ??
+        (ruim ? kind(bg, "bgRef") : null);
+      if (!solid) {
+        if (ruim) break;
+        return undefined;
+      }
       const scheme = kind(solid, "schemeClr");
       if (scheme) {
-        const name = attr(scheme, "val"),
-          i = KLEUREN.findIndex((k) => k === name);
-        if (i < 0 || elementen(scheme).length) return { info: lijst };
-        achtergrond = kleuren[i];
-      } else achtergrond = leesKleur(solid);
+        const name = attr(scheme, "val") ?? "",
+          i = KLEUREN.findIndex(
+            (k) => k === name || (ruim && k === ALIAS[name]),
+          );
+        if (i >= 0 && (ruim || !elementen(scheme).length))
+          achtergrond = kleuren[i];
+        else if (!ruim) return undefined;
+      } else if (!ruim || kind(solid, "srgbClr"))
+        achtergrond = leesKleur(solid);
       break;
     }
-    const thema = valideerThema({
+    return valideerThema({
       naam: attr(root, "name") ?? attr(cs, "name") ?? "Theme",
       kleuren,
       kop: attr(kind(kind(fs, "majorFont"), "latin"), "typeface") ?? "",
       tekst: attr(kind(kind(fs, "minorFont"), "latin"), "typeface") ?? "",
       achtergrond,
     });
-    return { info: lijst, thema };
   } catch {
-    return { info: lijst };
+    return undefined;
+  }
+}
+/** Begin de thema-editor met het ontwerp van de huidige dia. Eén pakketlezing. */
+export function leesOntwerpMetThema(
+  bytes: Uint8Array,
+  index: number,
+): { info: OntwerpInfo; thema?: Thema } {
+  const p = new Pakket(bytes),
+    lijst = info(p),
+    dia = lijst.dias[index],
+    layout = lijst.layouts.find((l) => l.pad === dia?.layout);
+  if (!dia || !layout) return { info: lijst };
+  const thema = themaVan(p, [dia.pad, layout.pad, layout.master]);
+  return thema ? { info: lijst, thema } : { info: lijst };
+}
+/** Het thema van een presentatie of sjabloon: dat van de eerste dia, anders van het eerste diamodel. */
+export function leesBestandsThema(bytes: Uint8Array): Thema | undefined {
+  try {
+    const p = new Pakket(bytes),
+      lijst = info(p),
+      dia = lijst.dias[0],
+      layout = lijst.layouts.find((l) => l.pad === dia?.layout);
+    if (dia && layout)
+      return themaVan(p, [dia.pad, layout.pad, layout.master], true);
+    return lijst.masters[0]
+      ? themaVan(p, [lijst.masters[0].pad], true)
+      : undefined;
+  } catch {
+    return undefined;
   }
 }
 function themaXml(xml: string, t: Thema) {

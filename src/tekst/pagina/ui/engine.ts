@@ -5,7 +5,7 @@
  */
 import type { DocxEditorRef } from "@betteroffice/docx-react";
 import { zichtbaarElement } from "../../../lint/editorApi";
-import { isVerwijderd, koppenUitExport, type Kop, type PaginaExport } from "../inhoudsopgave.ts";
+import { alineasUitExport, isVerwijderd, koppenUitExport, type Kop, type PaginaExport } from "../inhoudsopgave.ts";
 import { nieuweMarkering } from "../ooxml.ts";
 import { paginaTekst } from "../tekst.ts";
 import { actieveSectie } from "../actieveSectie";
@@ -68,6 +68,11 @@ async function pagedExport(api: DocxEditorRef, stories: ("body" | "footnotes" | 
 /** De koppen van de hoofdtekst met hun (getoonde) paginanummer. */
 export async function haalKoppen(api: DocxEditorRef): Promise<Kop[]> {
   return koppenUitExport((await pagedExport(api, ["body"])) as unknown as PaginaExport);
+}
+
+/** Alle alinea's van de hoofdtekst met hun (getoonde) paginanummer. */
+export async function haalAlineas(api: DocxEditorRef): Promise<Kop[]> {
+  return alineasUitExport((await pagedExport(api, ["body"])) as unknown as PaginaExport);
 }
 
 export interface NootInfo {

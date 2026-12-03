@@ -38,6 +38,7 @@ import { LijstVenster } from "./lijst/LijstVenster";
 import { lijstVan } from "./lijst/model";
 import { leesNummering, leesNummeringUitPakket, pasNummeringToe, type GelezenNummering } from "./lijst/nummering";
 import { planLijst, type LijstKeuze } from "./lijst/plan";
+import { nummerKoppen } from "./lijst/koppen";
 
 type Venster =
   | { soort: "alinea"; selectie: TekstSelectie; begin: AlineaFormulier; tab?: AlineaTab }
@@ -213,6 +214,15 @@ export function TekstOpmaakProvider({ children }: { children: ReactNode }) {
     herlaad.vervang(pasNummeringToe(bytes, plan.pakket), { paraId });
   }
 
+  /** Pakketroute: kopnummering aan de kopstijlen koppelen of weghalen, en herladen. */
+  async function koppenNummeren(selectie: TekstSelectie, aan: boolean) {
+    if (!herlaad) throw new Error(i18next.t("writer:general.listFormatsUnavailable"));
+    const bytes = await herlaad.bytes();
+    const nieuw = nummerKoppen(bytes, aan);
+    if (nieuw === bytes) return;
+    herlaad.vervang(nieuw, { paraId: selectie.ref.getSelectionInfo()?.paraId ?? undefined });
+  }
+
   async function randenToepassen(selectie: TekstSelectie, w: RandenWijziging) {
     if (Object.keys(w.alinea).length) alineaToepassen(selectie, w.alinea);
     if (!w.pagina) return;
@@ -308,6 +318,10 @@ export function TekstOpmaakProvider({ children }: { children: ReactNode }) {
           toepassen={(keuze) => {
             setVenster(null);
             void lijstToepassen(venster.selectie, venster.nummering, keuze).catch(fout);
+          }}
+          koppenNummeren={(aan) => {
+            setVenster(null);
+            void koppenNummeren(venster.selectie, aan).catch(fout);
           }}
         />
       )}

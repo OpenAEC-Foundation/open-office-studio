@@ -223,6 +223,23 @@
         "roundtripMismatch": "结果与修订的版本不一致。"
       },
       "formattingReplacements": "Supported character formatting differences appear as a replacement of the same text. Accept the changes for the new formatting or reject them for the old formatting."
+    },
+    "combine": {
+      "open": "合并…",
+      "title": "合并文档",
+      "intro": "选择原始文档和两份或更多已审阅的副本。每位审阅者的更改将以其本人的名义作为修订出现在一份新文档中。",
+      "copies": "已审阅的副本",
+      "addFiles": "添加文件…",
+      "reviewer": "{{name}} 的审阅者",
+      "remove": "移除 {{name}}",
+      "combine": "合并",
+      "resultName": "合并的更改",
+      "nothing": "没有可合并的更改。",
+      "openResult": "打开结果",
+      "report": "各文件的结果：",
+      "skipped": "已跳过。",
+      "differences": "与原始文档的差异：{{number}}。",
+      "conflicts": "更改无法与其他审阅者的更改并存而被省略的段落：{{number}}。"
     }
   },
   "editing": {
@@ -675,6 +692,8 @@
     "title": "列表选项",
     "bulletTemplate": "项目符号 {{symbol}}",
     "bullets": "项目符号",
+    "customBullet": "自定义符号",
+    "pictureBullet": "图片作为项目符号…",
     "numberFormat": "编号格式",
     "multilevel": "多级列表",
     "numbering": "编号",
@@ -686,13 +705,23 @@
     "startAt": "起始于",
     "restartAt": "重新开始于",
     "startValue": "起始值",
+    "indentPerLevel": "每级缩进",
+    "levelPositions": "每级位置",
+    "textIndent": "文本缩进",
+    "numberPosition": "编号位置",
     "reloadNotice": "新的编号格式或重新编号将写入文件。随后将重新加载文档；之前的步骤将无法撤消。",
     "notAvailable": "此处不提供新的编号格式。",
+    "headings": "标题",
+    "numberHeadings": "为标题编号",
+    "removeHeadingNumbering": "删除标题编号",
+    "headingsHint": "将 1 / 1.1 / 1.1.1 编号链接到标题样式，使每个标题都带有编号。随后文档将重新加载；之前的步骤无法再撤销。",
     "errors": {
       "noPreviousList": "没有可继续的上一列表。",
       "unknownFormat": "未知的列表格式。",
       "notInList": "请先将光标置于列表中以重新开始编号。",
-      "numberingMissing": "文档中不存在此列表的编号。"
+      "numberingMissing": "文档中不存在此列表的编号。",
+      "noHeadingStyles": "此文档没有可编号的标题样式。",
+      "pictureUnsupported": "请选择 PNG、JPEG 或 GIF 图片。"
     }
   },
   "menu": {
@@ -927,6 +956,10 @@
       "updateHint": "更新目录：只更新页码或更新整个目录",
       "defaultTitle": "目录",
       "shortTitle": "目录",
+      "listOfFigures": "图目录",
+      "listOfTables": "表目录",
+      "captionListHint": "每个题注一行并带页码；已有目录会被更新",
+      "noCaptions": "未找到题注。请插入题注后更新目录。",
       "noHeadings": "未找到标题。请为标题应用标题样式（标题 1、标题 2 …）并更新目录。",
       "dialog": {
         "title": "目录",
@@ -1050,6 +1083,8 @@
       "tocUpToDate": "目录已是最新。",
       "tocPageNumbersUpdated": "已更新目录页码",
       "tocUpdated": "已更新目录",
+      "captionListInserted": "已插入目录",
+      "captionListUpdated": "已更新目录",
       "tocRemoved": "已删除目录",
       "footnoteInserted": "已插入脚注",
       "endnoteInserted": "已插入尾注",
@@ -1078,6 +1113,7 @@
       "columnBreakBodyOnly": "分栏符只能插入正文中。",
       "tocExists": "此文档已有目录。请使用“更新目录”或先将其删除。",
       "tocBodyOnly": "目录只能插入正文中。请将光标置于文本中。",
+      "captionListBodyOnly": "目录只能放在正文中。请将光标置于正文。",
       "noToc": "此文档没有目录。",
       "pageNumberUseCursor": "对于当前位置，请使用在光标处插入。",
       "noSectionForPageNumber": "没有可放置页码的节。",
@@ -1613,6 +1649,8 @@
       "alignBottom": "底端",
       "alignBottomTip": "单元格内容底端对齐",
       "cellMargins": "单元格边距",
+      "wrap": "文字环绕",
+      "wrapTip": "让文字环绕表格并选择表格的位置",
       "sort": "排序",
       "sortTip": "按一列或多列对行排序",
       "repeatHeader": "重复标题行",
@@ -1658,6 +1696,16 @@
       "bottom": "下",
       "left": "左",
       "right": "右"
+    },
+    "wrap": {
+      "title": "表格的文字环绕",
+      "none": "无",
+      "around": "环绕",
+      "position": "水平位置(相对于页边距)",
+      "left": "左",
+      "center": "居中",
+      "right": "右",
+      "distance": "与周围文字的距离"
     },
     "sort": {
       "title": "排序",

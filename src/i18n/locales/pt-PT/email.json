@@ -1052,22 +1052,35 @@
     "duplicate": "Duplicar",
     "undo": "Anular",
     "invite": "Convidar",
+    "inviteSubject": "Convite: {{title}} — {{date}}",
     "inviteTitle": "Enviar o evento como convite (.ics) por correio eletrónico",
+    "print": "Imprimir",
+    "printTitle": "Imprimir a vista do calendário apresentada",
     "import": {
       "action": "Importar",
       "title": "Importar um ficheiro .ics para o calendário",
       "failed": "Não foi possível ler {{name}} como calendário.",
-      "done": "Calendário atualizado: {{added}} novos, {{updated}} atualizados, {{removed}} removidos, {{skipped}} ignorados."
+      "done": "Calendário atualizado: {{added}} novos, {{updated}} atualizados, {{removed}} removidos, {{skipped}} ignorados.",
+      "previewText": "{{added}} novos, {{updated}} atualizados, {{removed}} removidos."
     },
     "export": {
       "action": "Exportar",
       "title": "Guardar todo o calendário como .ics",
       "empty": "O calendário está vazio; não há nada para exportar.",
-      "fileName": "calendario"
+      "fileName": "calendario",
+      "all": "Todo o calendário",
+      "selected": "Apenas o compromisso selecionado",
+      "everything": "Todos os calendários",
+      "oneCalendar": "Apenas este calendário"
     },
     "sidePane": "Painel lateral",
     "calendars": "Calendários",
     "localCalendar": "Neste computador",
+    "timeZone": {
+      "label": "Fuso horário",
+      "system": "Sistema ({{zone}})",
+      "hint": "As horas são apresentadas em {{system}}; a exportação utiliza {{zone}}."
+    },
     "weekNumber": "Semana {{week}}",
     "empty": "Sem eventos neste período. Faça duplo clique ou arraste na grelha para criar um.",
     "allDay": "Dia inteiro",
@@ -1080,10 +1093,34 @@
       "seriesText": "«{{title}}» é um evento periódico. O que pretende eliminar?",
       "series": "Série inteira",
       "occurrence": "Apenas esta ocorrência",
-      "confirm": "Eliminar"
+      "confirm": "Eliminar",
+      "following": "Esta e as seguintes"
     },
     "addToCalendar": "Adicionar ao calendário",
     "addToCalendarTitle": "Colocar este convite no seu calendário",
+    "invitation": {
+      "accept": "Aceitar",
+      "decline": "Recusar",
+      "status": {
+        "ACCEPTED": "Aceite",
+        "TENTATIVE": "Provisório",
+        "DECLINED": "Recusado",
+        "NONE": "Ainda sem resposta"
+      },
+      "cancelText": "Os participantes foram convidados para este compromisso. Pretende enviar-lhes um cancelamento?",
+      "cancelSkip": "Não enviar",
+      "cancelSend": "Enviar cancelamento",
+      "cancelSubject": "Cancelado: {{title}}",
+      "updateText": "A hora ou o local deste compromisso foi alterado. Pretende enviar um convite atualizado aos participantes?",
+      "updateSend": "Enviar atualização",
+      "updateSubject": "Atualizado: {{title}}",
+      "free": "Está livre",
+      "conflicts": "Conflitos com compromissos no seu calendário: {{count}}",
+      "notInvited": "Não consta da lista de participantes",
+      "privateText": "Este compromisso é privado. Pretende incluir a descrição e o local no convite?",
+      "privateInclude": "Incluir",
+      "privateOmit": "Omitir"
+    },
     "dialog": {
       "newTitle": "Novo evento",
       "editTitle": "Evento",
@@ -1099,7 +1136,33 @@
       "timeZone": "As horas foram convertidas a partir do fuso horário {{zone}}.",
       "attendees": "Participantes (endereços de correio eletrónico)",
       "organizer": "Organizador: {{email}}",
-      "description": "Descrição"
+      "description": "Descrição",
+      "private": "Privado",
+      "showAs": "Mostrar como",
+      "color": "Cor",
+      "colors": {
+        "none": "Nenhuma",
+        "red": "Vermelho",
+        "orange": "Laranja",
+        "yellow": "Amarelo",
+        "green": "Verde",
+        "teal": "Turquesa",
+        "blue": "Azul",
+        "purple": "Roxo",
+        "gray": "Cinzento"
+      },
+      "busy": "Ocupado",
+      "free": "Livre",
+      "reminder": "Lembrete",
+      "reminderNone": "Nenhum",
+      "reminderAtStart": "No início",
+      "reminderMinutes": "{{n}} min antes",
+      "reminderHours": "{{n}} h antes",
+      "reminderDay": "1 dia antes",
+      "scopeFollowing": "Esta e as seguintes",
+      "tentative": "Provisório",
+      "away": "Ausente",
+      "saveAndInvite": "Guardar e convidar"
     },
     "repeat": {
       "label": "Repetir",
@@ -1115,6 +1178,18 @@
       "until": "Repetir até",
       "untilHint": "Deixe vazio para não ter data de fim",
       "fromFile": "Esta série segue uma regra do ficheiro. O calendário mostra apenas a primeira ocorrência e volta a escrever a regra sem alterações.",
+      "fromFileCalculated": "Esta série segue uma regra do ficheiro. O calendário mostra todas as ocorrências, mas a regra não pode ser alterada aqui.",
+      "every": "A cada",
+      "units": {
+        "dag": "dia(s)",
+        "week": "semana(s)",
+        "maand": "mês(es)",
+        "jaar": "ano(s)"
+      },
+      "onDays": "Nos dias",
+      "monthDay": "Dia do mês",
+      "onDate": "Dia {{date}}",
+      "count": "Número de vezes",
       "nth": {
         "1": "primeira",
         "2": "segunda",
@@ -1123,6 +1198,95 @@
         "5": "quinta",
         "last": "última"
       }
+    },
+    "meeting": {
+      "add": "Adicionar videoconferência",
+      "server": "Servidor",
+      "room": "Nome da sala",
+      "insert": "Adicionar ligação",
+      "join": "Participar",
+      "joinVia": "Participar via {{service}}",
+      "none": "Este compromisso não tem ligação de reunião",
+      "invalid": "Indique um servidor https válido e um nome de sala."
+    },
+    "reminderDue": "Lembrete: {{title}} às {{time}}",
+    "calendar": {
+      "field": "Calendário",
+      "new": "Novo calendário",
+      "edit": "Editar calendário",
+      "name": "Nome",
+      "deleteTitle": "Eliminar calendário",
+      "deleteText": "Eliminar o calendário «{{name}}»? Os eventos dele ({{n}}) passam para «{{target}}».",
+      "importInto": "Importar para",
+      "noneShown": "Não está a ser mostrado nenhum calendário. Assinale um no painel lateral.",
+      "kindLocal": "Local",
+      "kindSubscriptions": "Subscrições",
+      "kindServer": "Servidor",
+      "showAll": "Mostrar tudo",
+      "hideAll": "Ocultar tudo",
+      "legend": "Calendários apresentados"
+    },
+    "subscription": {
+      "action": "Subscrever…",
+      "title": "Subscrever um calendário",
+      "address": "Endereço",
+      "addressHint": "Um endereço https:// ou webcal:// de um calendário público. O http simples e os endereços com dados de início de sessão são recusados.",
+      "invalidAddress": "Introduza um endereço https:// ou webcal:// sem dados de início de sessão.",
+      "confirm": "Subscrever",
+      "refresh": "Atualizar",
+      "unsubscribe": "Anular subscrição",
+      "unsubscribeText": "Anular a subscrição de «{{name}}»? Os compromissos guardados são removidos deste dispositivo.",
+      "readOnly": "Só de leitura",
+      "refreshed": "Atualizado: {{time}}",
+      "notYet": "Ainda não obtido",
+      "errorNetwork": "Não foi possível obter o calendário. Não há ligação ou o servidor não permite pedidos a partir desta aplicação (cross-origin).",
+      "errorStatus": "O servidor respondeu com HTTP {{status}}.",
+      "errorContent": "Este endereço não devolve dados de calendário.",
+      "test": "Testar",
+      "testResult": "Itens encontrados: {{count}}",
+      "interval": "Frequência de atualização",
+      "intervals": {
+        "m15": "A cada 15 minutos",
+        "m30": "A cada 30 minutos",
+        "h1": "A cada hora",
+        "h6": "A cada 6 horas",
+        "d1": "Diariamente"
+      },
+      "auth": "Autenticação",
+      "authNone": "Nenhuma – calendário público",
+      "authBasic": "Nome de utilizador e palavra-passe"
+    },
+    "caldav": {
+      "action": "Ligar calendário CalDAV…",
+      "title": "Ligar calendário CalDAV",
+      "server": "Endereço do servidor",
+      "user": "Nome de utilizador",
+      "password": "Palavra-passe",
+      "passwordHint": "A palavra-passe é guardada no porta-chaves do sistema operativo e em mais lado nenhum.",
+      "find": "Procurar calendários",
+      "choose": "Que calendários pretende mostrar?",
+      "connect": "Ligar",
+      "none": "Não foram encontrados calendários neste endereço.",
+      "invalidAddress": "Introduza um endereço https://, um nome de utilizador e uma palavra-passe.",
+      "errorAuth": "O início de sessão foi recusado. Verifique o nome de utilizador e a palavra-passe.",
+      "errorNetwork": "O servidor não está acessível ou redireciona para outro endereço.",
+      "errorKeychain": "O porta-chaves do sistema operativo não está disponível; a palavra-passe não pode ser guardada em segurança.",
+      "conflict": "«{{title}}» foi alterado no servidor por outra pessoa. A versão do servidor foi reposta; a sua alteração não foi guardada.",
+      "writeFailed": "Não foi possível gravar «{{title}}» no servidor: {{detail}}",
+      "removeText": "Deixar de mostrar «{{name}}»? Os compromissos permanecem no servidor."
+    },
+    "task": {
+      "new": "Nova tarefa",
+      "edit": "Tarefa",
+      "list": "Tarefas",
+      "due": "Data limite",
+      "done": "Concluída",
+      "none": "Sem tarefas por concluir"
+    },
+    "sidePaneWidth": "Largura do painel lateral",
+    "search": {
+      "label": "Procurar compromissos",
+      "none": "Nenhum compromisso encontrado"
     }
   }
 }

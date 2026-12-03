@@ -98,6 +98,10 @@
       "buildFailed": "The working copy could not be built: {{error}} You are now viewing the database read-only.",
       "createFailed": "The database could not be created: {{error}}",
       "exportFailed": "Export failed: {{error}}",
+      "importFailed": "Не вдалося імпортувати: {{error}}",
+      "csvEmpty": "CSV-файл не містить даних.",
+      "linkFailed": "Не вдалося прочитати зв’язаний файл: {{error}}",
+      "linkEmpty": "Файл не містить даних.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -131,7 +135,11 @@
       "moduleSaved": "Module ‘{{name}}’ saved in the working copy.",
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
-      "tableCreated": "Table ‘{{name}}’ created."
+      "tableCreated": "Table ‘{{name}}’ created.",
+      "csvImported": "‘{{file}}’ імпортовано як таблицю ‘{{name}}’: рядків: {{rows}}, полів: {{fields}}.",
+      "linked": "‘{{file}}’ зв’язано як таблицю ‘{{name}}’: рядків: {{rows}}.",
+      "linkRefreshed": "‘{{name}}’ оновлено з ‘{{file}}’: рядків: {{rows}}.",
+      "unlinked": "‘{{name}}’ тепер звичайна таблиця; зв’язок із ‘{{file}}’ вилучено."
     },
     "exportKind": {
       "export": "Export",
@@ -169,6 +177,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "Зв’язані файли",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -208,9 +217,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "Зв’язаний файл · лише читання · {{file}}",
+      "unlink": "Розірвати зв’язок",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "Зв’язати ‘{{file}}’",
+      "name": "Назва таблиці",
+      "sheet": "Аркуш",
+      "delimiter": "Роздільник",
+      "delimiterAuto": "Автоматично",
+      "delimiterTab": "Табуляція",
+      "header": "Перший рядок містить назви полів",
+      "nameTaken": "Ця назва вже використовується або містить недозволений символ ([ ] ` \")."
     },
     "newTable": "New table",
     "query": {
@@ -248,6 +269,7 @@
       "noUploads": "No uploads · VBA only on request"
     },
     "fileInput": "Choose a database or working copy",
+    "csvInput": "Вибрати CSV-файл",
     "closeMessage": "Close message",
     "less": "Less",
     "more": "More",
@@ -313,6 +335,12 @@
     "export": "Export",
     "csv": "CSV",
     "csvTitle": "Current table or query result as CSV",
+    "import": "Імпорт",
+    "importCsvTitle": "Імпортувати CSV-файл як нову таблицю",
+    "link": "Зв’язок",
+    "linkFile": "Файл",
+    "linkFileTitle": "Зв’язати файл CSV або електронну таблицю…",
+    "refreshLinksTitle": "Заново прочитати всі зв’язані файли",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",
@@ -687,6 +715,17 @@
       "chooseTables": "Choose both tables.",
       "chooseFields": "Choose a field on both sides.",
       "selfReference": "A field cannot refer to itself."
+    },
+    "diagram": {
+      "view": "Вигляд",
+      "list": "Список",
+      "diagram": "Схема",
+      "label": "Схема зв’язків",
+      "zoomIn": "Збільшити",
+      "zoomOut": "Зменшити",
+      "fit": "Вписати",
+      "export": "Експортувати як зображення",
+      "hint": "Перетягніть таблицю, щоб перемістити її, і перетягніть тло, щоб зсунути вигляд. Масштаб змінюється клавішею Ctrl і коліщатком миші."
     }
   },
   "tableView": {
@@ -704,6 +743,10 @@
     "searchPlaceholder": "Search text fields…",
     "addRow": "Add row",
     "refresh": "Refresh",
+    "undo": "Скасувати",
+    "redo": "Повторити",
+    "undoFailed": "Не вдалося скасувати: {{error}}",
+    "redoFailed": "Не вдалося повторити: {{error}}",
     "newRow": "New row",
     "automatic": "(automatic)",
     "datePlaceholder": "dd-mm-yyyy",
@@ -742,7 +785,9 @@
       "deleted": "Field ‘{{field}}’ deleted",
       "added": "Field ‘{{field}}’ added",
       "keySet": "Primary key set to ({{fields}})",
-      "keyRemoved": "Primary key removed"
+      "keyRemoved": "Primary key removed",
+      "indexSet": "Індекс для поля ‘{{field}}’ задано",
+      "indexRemoved": "Індекс для поля ‘{{field}}’ вилучено"
     },
     "changeType": {
       "title": "Change data type",
@@ -772,6 +817,7 @@
       "length": "Length of {{field}}",
       "required": "{{field}} is required",
       "default": "Default value of {{field}}",
+      "index": "Індексування поля {{field}}",
       "apply": "Apply change to {{field}}",
       "revert": "Revert change to {{field}}",
       "delete": "Delete {{field}}",
@@ -789,7 +835,13 @@
       "length": "Length",
       "required": "Required",
       "default": "Default Value",
+      "index": "Індексоване",
       "actions": "Actions"
+    },
+    "indexed": {
+      "none": "Ні",
+      "duplicates": "Так (повторення дозволені)",
+      "unique": "Так (без повторень)"
     },
     "originAccess": "Taken from the Access original",
     "originWorkingCopy": "Created in the working copy",
@@ -831,6 +883,10 @@
       "controlMethodUnsupported": "Method ‘{{method}}’ of control ‘{{control}}’ is not supported (yet)."
     },
     "loadFailed": "The form could not load its data: {{error}}",
+    "listLoadFailed": "Не вдалося завантажити варіанти для поля {{field}}: {{error}}",
+    "subformSaveFirst": "Спочатку збережіть цей запис; потім тут можна буде додавати пов’язані рядки.",
+    "subformCell": "{{field}}, рядок {{row}}",
+    "subformDeleteRow": "Видалити рядок {{row}}",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -859,7 +915,9 @@
       "invalidControlName": "‘{{name}}’ is not a valid control name (no ! . [ or ]).",
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
-      "empty": "Choose at least one field or button."
+      "empty": "Choose at least one field or button.",
+      "listIncomplete": "Розкривний список для поля {{field}} заповнено не повністю: введіть варіанти або виберіть таблицю й поле значення.",
+      "subformIncomplete": "Підлегла форма ‘{{name}}’ неповна: виберіть таблицю, поля зв’язку та принаймні одне поле для показу."
     }
   },
   "formDesigner": {
@@ -895,7 +953,27 @@
     "buttonHint": "When clicked, a button runs the VBA procedure {{button}}_Click from the form module.",
     "saveForm": "Save form",
     "saveAndOpen": "Save and open",
-    "buttonNamePlaceholder": "[ButtonName]"
+    "buttonNamePlaceholder": "[ButtonName]",
+    "control": "Елемент керування",
+    "controlOf": "Елемент керування для поля {{field}}",
+    "controlTextBox": "Текстове поле",
+    "controlListFixed": "Розкривний список (сталий список)",
+    "controlListTable": "Розкривний список (з таблиці)",
+    "listOptions": "Варіанти для поля {{field}}, по одному в рядку",
+    "listTable": "Таблиця з варіантами для поля {{field}}",
+    "listValueField": "Поле значення для поля {{field}}",
+    "listDisplayField": "Поле відображення для поля {{field}}",
+    "chooseTable": "Виберіть таблицю…",
+    "chooseValueField": "Поле значення…",
+    "chooseDisplayField": "Поле відображення…",
+    "subforms": "Підлеглі форми",
+    "addSubform": "Додати підлеглу форму",
+    "subformTable": "Таблиця підлеглої форми {{number}}",
+    "subformLabel": "Підпис підлеглої форми {{number}}",
+    "deleteSubform": "Видалити підлеглу форму {{number}}",
+    "subformChildField": "Поле зв’язку в таблиці підлеглої форми {{number}}",
+    "subformParentField": "Поле зв’язку форми для підлеглої форми {{number}}",
+    "subformFields": "Поля, що показуються в підлеглій формі {{number}}"
   },
   "report": {
     "nameRequired": "Give the report a name.",

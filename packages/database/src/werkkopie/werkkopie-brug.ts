@@ -42,6 +42,8 @@ export const WERKKOPIE_METHODEN = [
   "ontwerpen",
   "bewaarOntwerp",
   "verwijderOntwerp",
+  "koppelingen",
+  "bewaarKoppelingen",
   "modules",
   "bewaarModule",
   "verwijderModule",

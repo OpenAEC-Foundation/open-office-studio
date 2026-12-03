@@ -227,12 +227,27 @@ export function opmerkingDoelen(ref: DocxEditorRef): Doel[] {
     });
 }
 
-/** De sessie houdt deze exacte bladwijzeroffsets bij tijdens typen en Undo. */
+/** Bladwijzers bewaren tekstoffsets; selectie gebruikt ook de ruwe blok-embeds. */
 function bladwijzerPlekken(sessie: Sessie) {
   const plekken = new Map<string, { story: string; paraId: string; offset: number }>();
   for (const story of verhaalVolgorde(sessie)) {
+    let tekstLengte = 0;
+    let blokken: number[] = [];
     for (const deel of sessie.storySegments(story)) {
-      if (deel.kind !== "pilcrow") continue;
+      if (deel.kind === "text") {
+        tekstLengte += deel.text.length;
+        continue;
+      }
+      if (deel.kind === "embed") {
+        if (deel.embedKind === "table" || deel.embedKind === "pageBreak") blokken.push(tekstLengte);
+        else tekstLengte++;
+        continue;
+      }
+      // De pilcrow sluit de ruwe alinea af, inclusief voorafgaande tabellen.
+      // Inline-objecten tellen in beide coördinaten als één teken.
+      const lengte = tekstLengte, alineaBlokken = blokken;
+      tekstLengte = 0;
+      blokken = [];
       const markeringen = deel.properties.bookmarks;
       if (!Array.isArray(markeringen)) continue;
       for (const markering of markeringen) {
@@ -240,8 +255,9 @@ function bladwijzerPlekken(sessie: Sessie) {
         const { kind, name, offset = 0 } = markering as { kind?: unknown; name?: unknown; offset?: unknown };
         // Word gebruikt _Toc... en _GoBack voor interne navigatie.
         if (kind !== "start" || typeof name !== "string" || !name || name.startsWith("_")) continue;
-        if (typeof offset !== "number" || !Number.isInteger(offset) || offset < 0 || plekken.has(name)) continue;
-        plekken.set(name, { story, paraId: deel.paraId, offset });
+        if (typeof offset !== "number" || !Number.isInteger(offset) || offset < 0 || offset > lengte || plekken.has(name)) continue;
+        const rauw = offset + alineaBlokken.filter(positie => positie <= offset).length;
+        plekken.set(name, { story, paraId: deel.paraId, offset: rauw });
       }
     }
   }

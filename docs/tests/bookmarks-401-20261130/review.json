@@ -1,0 +1,142 @@
+{
+  "issue": 401,
+  "productCommit": "7173b585e94b972d5bfcfa70f58eb0324a5c9294",
+  "testCommit": "349b7b378fdd0a1b43f34bcc99546a266847b0d9",
+  "base": "7d34e682694dd5c9f4afaf525abd1627863e9883",
+  "runtimeDeltaAfterProduct": "",
+  "unit": {
+    "passed": 20,
+    "failed": 0,
+    "rawReportSha256": "979efff3be1d08c8e29031014bc413d7db9a3d852bc66daf6582e69958bf719b",
+    "cases": [
+      {
+        "name": "naar bestaande bladwijzers navigeren (#52) toont gebruikersbladwijzers in hoofdtekst en tabel, zonder interne TOC-markeringen",
+        "status": "passed"
+      },
+      {
+        "name": "naar bestaande bladwijzers navigeren (#52) volgt actuele offsets na typen, Undo/Redo en opslaan/heropenen",
+        "status": "passed"
+      },
+      {
+        "name": "naar bestaande bladwijzers navigeren (#52) weigert een inmiddels verwijderde bladwijzer zonder de cursor te verplaatsen",
+        "status": "passed"
+      },
+      {
+        "name": "bladwijzertekstposities na tabellen (#401) typt op de zichtbare doelpositie: {\"tabellen\":0,\"offset\":5}",
+        "status": "passed"
+      },
+      {
+        "name": "bladwijzertekstposities na tabellen (#401) typt op de zichtbare doelpositie: {\"tabellen\":1,\"voorTabel\":true,\"offset\":5}",
+        "status": "passed"
+      },
+      {
+        "name": "bladwijzertekstposities na tabellen (#401) typt op de zichtbare doelpositie: {\"tabellen\":1,\"offset\":0}",
+        "status": "passed"
+      },
+      {
+        "name": "bladwijzertekstposities na tabellen (#401) typt op de zichtbare doelpositie: {\"tabellen\":1,\"offset\":5}",
+        "status": "passed"
+      },
+      {
+        "name": "bladwijzertekstposities na tabellen (#401) typt op de zichtbare doelpositie: {\"tabellen\":1,\"offset\":16}",
+        "status": "passed"
+      },
+      {
+        "name": "bladwijzertekstposities na tabellen (#401) typt op de zichtbare doelpositie: {\"tabellen\":2,\"offset\":5}",
+        "status": "passed"
+      },
+      {
+        "name": "bladwijzertekstposities na tabellen (#401) typt op de zichtbare doelpositie: {\"tabellen\":1,\"offset\":5,\"inline\":true}",
+        "status": "passed"
+      },
+      {
+        "name": "bladwijzertekstposities na tabellen (#401) typt op de zichtbare doelpositie: {\"tabellen\":1,\"offset\":5,\"paginaEinde\":true}",
+        "status": "passed"
+      },
+      {
+        "name": "bladwijzertekstposities na tabellen (#401) laat een tabelceldoel op dezelfde tekstpositie staan",
+        "status": "passed"
+      },
+      {
+        "name": "bladwijzertekstposities na tabellen (#401) neemt blokken niet mee naar een volgende alinea zonder die blokken",
+        "status": "passed"
+      },
+      {
+        "name": "bladwijzertekstposities na tabellen (#401) resolvet het bewaarde doel opnieuw na bewerken, Undo/Redo en DOCX-heropenen",
+        "status": "passed"
+      },
+      {
+        "name": "bladwijzertekstposities na tabellen (#401) herstelt tekst en doel bij Undo/Redo van de invoeging op de bladwijzer",
+        "status": "passed"
+      },
+      {
+        "name": "bladwijzertekstposities na tabellen (#401) weigert een ongeldig geworden tekstoffset zonder selectie of focus te wijzigen",
+        "status": "passed"
+      },
+      {
+        "name": "ga naar het begin van een pagina (#127) plaatst de cursor voor de eerste tekst, onafhankelijk van de oude cursor",
+        "status": "passed"
+      },
+      {
+        "name": "ga naar het begin van een pagina (#127) gebruikt bij een doorlopende alinea de eerste regel op de gekozen pagina",
+        "status": "passed"
+      },
+      {
+        "name": "ga naar het begin van een pagina (#127) vindt op een lege alinea en een lege tussenpagina een invoegpositie",
+        "status": "passed"
+      },
+      {
+        "name": "ga naar het begin van een pagina (#127) verandert niets bij een onbekende pagina of ontbrekende indeling",
+        "status": "passed"
+      }
+    ]
+  },
+  "browser": {
+    "source": "7173b585e94b972d5bfcfa70f58eb0324a5c9294",
+    "passed": true,
+    "cases": 4,
+    "platform": "win32",
+    "version": "151.0.7922.34",
+    "productionBuild": false,
+    "desktopNative": false,
+    "limits": [
+      "Development server, bundled fonts only; optional extra-font/dictionary caches absent, spelling disabled.",
+      "Three earlier driver assumption failures preserved locally; no product bug or pass inferred from those failed attempts.",
+      "Fresh browser contexts do not prove native fullquit/newPID lifecycle."
+    ]
+  },
+  "native": {
+    "Windows": "NOTRUN on fixed combined package; pending integration pin/allocation",
+    "Linux": "NOTRUN on fixed combined package; integration allocation required",
+    "macOS": "NOTRUN on fixed combined package; integration allocation required"
+  },
+  "cleanup": {
+    "browserClosed": true,
+    "serverClosed": true,
+    "desktopCaptureStarted": false
+  },
+  "hashes": {
+    "source.docx": "b738970e9a07f801dfac273640a01e6d01840f8a69f65dfdf5a64baec226272d",
+    "browser/report.json": "26675b57aa16e1d2d08a773f69d3d7009846a0ab7e8a45b135d16244228b7b1d",
+    "browser/structure-audit.json": "9667efab3bbd15970095742d75bcdaecbcf06354a1a8f52e5cb9fa7206dfba50",
+    "browser/single-BodyTarget.png": "fe5e11a17a90329cef188848be5472a7534397bfa2274317eb418894fc6a93c5",
+    "browser/double-CellTarget.png": "d5c69f05a6b09ac8e0c80cf222cc627c10d8a38202f00b9d3d31172d71c5b9e2",
+    "browser/single-BodyTarget-saved.docx": "f05bde1f070b7cad6894f610dbb061bb96de4e81138426e616aca0ac48268b92",
+    "browser/single-BodyTarget-reopened.docx": "f8ef9fb910732e459cdd39f48e01062910af1994c06fc7a8b66272330a270b96",
+    "browser/double-BodyTarget-saved.docx": "3c1cae693acdcca5ce189d9358f7633b29ae6d69b21fb27081171992d4783cd4",
+    "browser/double-BodyTarget-reopened.docx": "916cb9d7cc173c38a7c3ee57b4b13b770912566740d29872e4b0438752dcc463",
+    "browser/number-BodyTarget-saved.docx": "5cf2790f8c5163c8300537271c291298cfc2561f30e2b280ccda44159c7f593e",
+    "browser/number-BodyTarget-reopened.docx": "55a328eea0fffed71c35294e41fb54839cee6fe3799c3300dfa484b92f7d24e6",
+    "browser/double-CellTarget-saved.docx": "d2a03c1ae4388110a5460e89c91c0f898bc39c2dd2dc99791b553fbbd8de90a4",
+    "browser/double-CellTarget-reopened.docx": "b44707fd1d75362625815346c34573cc5daec8f692ab575de81ae73718fa4ae1"
+  },
+  "scripts": {
+    "scripts/proef-bladwijzers-401-browser.mjs": "9b2de0ed43eb2a311c65402d8334392b9ad074629e830119be0bc211451f5538",
+    "scripts/audit-bladwijzers-401-browser.mjs": "bd49dcbf03846ff683083f1f924314216f96a400992b185374e5f33d0cb2c6b4"
+  },
+  "typecheck": {
+    "command": "pnpm exec tsc --noEmit --incremental false",
+    "exitCode": 0,
+    "source": "349b7b378fdd0a1b43f34bcc99546a266847b0d9"
+  }
+}

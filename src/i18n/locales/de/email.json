@@ -1043,22 +1043,35 @@
     "duplicate": "Duplizieren",
     "undo": "Rückgängig",
     "invite": "Einladen",
+    "inviteSubject": "Einladung: {{title}} — {{date}}",
     "inviteTitle": "Termin als Einladung (.ics) per E-Mail senden",
+    "print": "Drucken",
+    "printTitle": "Die angezeigte Kalenderansicht drucken",
     "import": {
       "action": "Importieren",
       "title": "Eine .ics-Datei in den Kalender importieren",
       "failed": "{{name}} konnte nicht als Kalender gelesen werden.",
-      "done": "Kalender aktualisiert: {{added}} neu, {{updated}} aktualisiert, {{removed}} entfernt, {{skipped}} übersprungen."
+      "done": "Kalender aktualisiert: {{added}} neu, {{updated}} aktualisiert, {{removed}} entfernt, {{skipped}} übersprungen.",
+      "previewText": "{{added}} neu, {{updated}} aktualisiert, {{removed}} entfernt."
     },
     "export": {
       "action": "Exportieren",
       "title": "Den ganzen Kalender als .ics speichern",
       "empty": "Der Kalender ist leer; es gibt nichts zu exportieren.",
-      "fileName": "kalender"
+      "fileName": "kalender",
+      "all": "Gesamter Kalender",
+      "selected": "Nur der gewählte Termin",
+      "everything": "Alle Kalender",
+      "oneCalendar": "Nur dieser Kalender"
     },
     "sidePane": "Seitenbereich",
     "calendars": "Kalender",
     "localCalendar": "Auf diesem Computer",
+    "timeZone": {
+      "label": "Zeitzone",
+      "system": "System ({{zone}})",
+      "hint": "Zeiten werden in {{system}} angezeigt; der Export verwendet {{zone}}."
+    },
     "weekNumber": "Woche {{week}}",
     "empty": "Keine Termine in diesem Zeitraum. Doppelklicken oder ziehen Sie im Raster, um einen zu erstellen.",
     "allDay": "Ganztägig",
@@ -1071,10 +1084,34 @@
       "seriesText": "„{{title}}“ ist ein Serientermin. Was möchten Sie löschen?",
       "series": "Ganze Serie",
       "occurrence": "Nur dieses Vorkommen",
-      "confirm": "Löschen"
+      "confirm": "Löschen",
+      "following": "Dieser und folgende"
     },
     "addToCalendar": "Zum Kalender hinzufügen",
     "addToCalendarTitle": "Diese Einladung in Ihren Kalender eintragen",
+    "invitation": {
+      "accept": "Zusagen",
+      "decline": "Absagen",
+      "status": {
+        "ACCEPTED": "Zugesagt",
+        "TENTATIVE": "Mit Vorbehalt",
+        "DECLINED": "Abgesagt",
+        "NONE": "Noch keine Antwort"
+      },
+      "cancelText": "Die Teilnehmer wurden zu diesem Termin eingeladen. Möchten Sie ihnen eine Absage senden?",
+      "cancelSkip": "Nicht senden",
+      "cancelSend": "Absage senden",
+      "cancelSubject": "Abgesagt: {{title}}",
+      "updateText": "Zeit oder Ort dieses Termins wurde geändert. Möchten Sie den Teilnehmern eine aktualisierte Einladung senden?",
+      "updateSend": "Aktualisierung senden",
+      "updateSubject": "Aktualisiert: {{title}}",
+      "free": "Sie sind frei",
+      "conflicts": "Überschneidungen mit Terminen in Ihrem Kalender: {{count}}",
+      "notInvited": "Sie stehen nicht auf der Teilnehmerliste",
+      "privateText": "Dieser Termin ist privat. Möchten Sie Beschreibung und Ort in die Einladung aufnehmen?",
+      "privateInclude": "Aufnehmen",
+      "privateOmit": "Weglassen"
+    },
     "dialog": {
       "newTitle": "Neuer Termin",
       "editTitle": "Termin",
@@ -1090,7 +1127,33 @@
       "timeZone": "Zeiten wurden aus der Zeitzone {{zone}} umgerechnet.",
       "attendees": "Teilnehmer (E-Mail-Adressen)",
       "organizer": "Organisator: {{email}}",
-      "description": "Beschreibung"
+      "description": "Beschreibung",
+      "private": "Privat",
+      "showAs": "Anzeigen als",
+      "color": "Farbe",
+      "colors": {
+        "none": "Keine",
+        "red": "Rot",
+        "orange": "Orange",
+        "yellow": "Gelb",
+        "green": "Grün",
+        "teal": "Türkis",
+        "blue": "Blau",
+        "purple": "Violett",
+        "gray": "Grau"
+      },
+      "busy": "Gebucht",
+      "free": "Frei",
+      "reminder": "Erinnerung",
+      "reminderNone": "Keine",
+      "reminderAtStart": "Bei Beginn",
+      "reminderMinutes": "{{n}} Min. vorher",
+      "reminderHours": "{{n}} Std. vorher",
+      "reminderDay": "1 Tag vorher",
+      "scopeFollowing": "Dieser und folgende",
+      "tentative": "Vorläufig",
+      "away": "Abwesend",
+      "saveAndInvite": "Speichern und einladen"
     },
     "repeat": {
       "label": "Wiederholen",
@@ -1106,6 +1169,18 @@
       "until": "Wiederholen bis",
       "untilHint": "Leer lassen für kein Enddatum",
       "fromFile": "Diese Serie folgt einer Regel aus der Datei. Der Kalender zeigt nur das erste Vorkommen und schreibt die Regel unverändert zurück.",
+      "fromFileCalculated": "Diese Serie folgt einer Regel aus der Datei. Der Kalender zeigt alle Termine an, die Regel kann hier jedoch nicht geändert werden.",
+      "every": "Alle",
+      "units": {
+        "dag": "Tag(e)",
+        "week": "Woche(n)",
+        "maand": "Monat(e)",
+        "jaar": "Jahr(e)"
+      },
+      "onDays": "An den Tagen",
+      "monthDay": "Tag im Monat",
+      "onDate": "Tag {{date}}",
+      "count": "Anzahl Termine",
       "nth": {
         "1": "ersten",
         "2": "zweiten",
@@ -1114,6 +1189,95 @@
         "5": "fünften",
         "last": "letzten"
       }
+    },
+    "meeting": {
+      "add": "Videobesprechung hinzufügen",
+      "server": "Server",
+      "room": "Raumname",
+      "insert": "Link hinzufügen",
+      "join": "Teilnehmen",
+      "joinVia": "Über {{service}} teilnehmen",
+      "none": "Dieser Termin enthält keinen Besprechungslink",
+      "invalid": "Geben Sie einen gültigen https-Server und einen Raumnamen ein."
+    },
+    "reminderDue": "Erinnerung: {{title}} um {{time}}",
+    "calendar": {
+      "field": "Kalender",
+      "new": "Neuer Kalender",
+      "edit": "Kalender bearbeiten",
+      "name": "Name",
+      "deleteTitle": "Kalender löschen",
+      "deleteText": "Den Kalender „{{name}}“ löschen? Seine Termine ({{n}}) werden nach „{{target}}“ verschoben.",
+      "importInto": "Importieren in",
+      "noneShown": "Es wird kein Kalender angezeigt. Aktivieren Sie einen im Seitenbereich.",
+      "kindLocal": "Lokal",
+      "kindSubscriptions": "Abonnements",
+      "kindServer": "Server",
+      "showAll": "Alle anzeigen",
+      "hideAll": "Alle ausblenden",
+      "legend": "Angezeigte Kalender"
+    },
+    "subscription": {
+      "action": "Abonnieren…",
+      "title": "Kalender abonnieren",
+      "address": "Adresse",
+      "addressHint": "Eine https://- oder webcal://-Adresse eines öffentlichen Kalenders. Einfaches http und Adressen mit Anmeldedaten werden abgelehnt.",
+      "invalidAddress": "Geben Sie eine https://- oder webcal://-Adresse ohne Anmeldedaten ein.",
+      "confirm": "Abonnieren",
+      "refresh": "Aktualisieren",
+      "unsubscribe": "Abonnement beenden",
+      "unsubscribeText": "Das Abonnement von „{{name}}“ beenden? Die gespeicherten Termine werden von diesem Gerät entfernt.",
+      "readOnly": "Schreibgeschützt",
+      "refreshed": "Aktualisiert: {{time}}",
+      "notYet": "Noch nicht abgerufen",
+      "errorNetwork": "Der Kalender konnte nicht abgerufen werden. Es besteht keine Verbindung, oder der Server lässt Anfragen aus dieser App nicht zu (Cross-Origin).",
+      "errorStatus": "Der Server antwortete mit HTTP {{status}}.",
+      "errorContent": "Diese Adresse liefert keine Kalenderdaten.",
+      "test": "Testen",
+      "testResult": "Gefundene Einträge: {{count}}",
+      "interval": "Aktualisierungsintervall",
+      "intervals": {
+        "m15": "Alle 15 Minuten",
+        "m30": "Alle 30 Minuten",
+        "h1": "Stündlich",
+        "h6": "Alle 6 Stunden",
+        "d1": "Täglich"
+      },
+      "auth": "Anmeldung",
+      "authNone": "Keine – öffentlicher Kalender",
+      "authBasic": "Benutzername und Passwort"
+    },
+    "caldav": {
+      "action": "CalDAV-Kalender verbinden…",
+      "title": "CalDAV-Kalender verbinden",
+      "server": "Serveradresse",
+      "user": "Benutzername",
+      "password": "Passwort",
+      "passwordHint": "Das Passwort wird im Schlüsselbund des Betriebssystems gespeichert und nirgendwo sonst.",
+      "find": "Kalender suchen",
+      "choose": "Welche Kalender möchten Sie anzeigen?",
+      "connect": "Verbinden",
+      "none": "Unter dieser Adresse wurden keine Kalender gefunden.",
+      "invalidAddress": "Geben Sie eine https://-Adresse, einen Benutzernamen und ein Passwort ein.",
+      "errorAuth": "Die Anmeldung wurde abgelehnt. Prüfen Sie Benutzername und Passwort.",
+      "errorNetwork": "Der Server ist nicht erreichbar oder leitet auf eine andere Adresse um.",
+      "errorKeychain": "Der Schlüsselbund des Betriebssystems ist nicht verfügbar; das Passwort kann nicht sicher gespeichert werden.",
+      "conflict": "„{{title}}“ wurde auf dem Server von jemand anderem geändert. Die Version des Servers wurde wiederhergestellt; Ihre eigene Änderung wurde nicht gespeichert.",
+      "writeFailed": "„{{title}}“ konnte nicht auf den Server geschrieben werden: {{detail}}",
+      "removeText": "„{{name}}“ nicht mehr anzeigen? Die Termine bleiben auf dem Server."
+    },
+    "task": {
+      "new": "Neue Aufgabe",
+      "edit": "Aufgabe",
+      "list": "Aufgaben",
+      "due": "Fällig am",
+      "done": "Erledigt",
+      "none": "Keine offenen Aufgaben"
+    },
+    "sidePaneWidth": "Breite der Seitenleiste",
+    "search": {
+      "label": "Termine suchen",
+      "none": "Keine Termine gefunden"
     }
   }
 }

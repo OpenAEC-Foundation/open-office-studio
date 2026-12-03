@@ -216,3 +216,23 @@
   color: inherit;
   font: inherit;
 }
+/* Lijstvenster: tekst- en nummerpositie per niveau, als tabel van drie kolommen. */
+.lijst-niveaus {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: auto repeat(2, minmax(0, 1fr));
+  gap: 4px 10px;
+  align-items: center;
+}
+.lijst-niveaus > span {
+  color: var(--w-tekst-zacht);
+  font-size: 12px;
+}
+/* De kolomkop en het niveau staan er al; het label blijft voor schermlezers. */
+.lijst-niveaus .tekstopmaak-veld > label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

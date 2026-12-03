@@ -1,0 +1,153 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 141841735324,
+      "run_id": 46416886667,
+      "workflow_name": "Frozen candidate Windows combination",
+      "head_branch": "codex/windows-c2-combination-20261130",
+      "run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/runs/46416886667",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVRiTGs8AAAAhBm0enA",
+      "head_sha": "1ff05f527d8a606e21b15c32d6fa560d8f07a7fb",
+      "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/jobs/141841735324",
+      "html_url": "https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/46416886667/job/141841735324",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-30T12:15:36Z",
+      "started_at": "2026-11-30T12:15:39Z",
+      "completed_at": "2026-11-30T12:21:47Z",
+      "name": "native",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-30T12:15:43Z",
+          "completed_at": "2026-11-30T12:15:47Z"
+        },
+        {
+          "name": "Record bounded job clock before dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-30T12:15:47Z",
+          "completed_at": "2026-11-30T12:15:54Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-30T12:15:54Z",
+          "completed_at": "2026-11-30T12:16:09Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-30T12:16:09Z",
+          "completed_at": "2026-11-30T12:16:38Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-30T12:16:38Z",
+          "completed_at": "2026-11-30T12:16:39Z"
+        },
+        {
+          "name": "Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-30T12:16:39Z",
+          "completed_at": "2026-11-30T12:16:41Z"
+        },
+        {
+          "name": "Run pnpm install --frozen-lockfile --ignore-scripts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-30T12:16:41Z",
+          "completed_at": "2026-11-30T12:16:54Z"
+        },
+        {
+          "name": "Run node --test scripts/windows-c2-combination-policy-20261130.test.mjs scripts/windows-c2-combination-budget-20261130.test.mjs scripts/windows-c2-save-observer-20261130.test.mjs scripts/windows-c2-extensions-20261130.test.mjs scripts/windows-c2-save-ui-20261130.test.mjs scripts/windows-c2-pending-scopes-20261130.test.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-30T12:16:54Z",
+          "completed_at": "2026-11-30T12:16:56Z"
+        },
+        {
+          "name": "One existing Suite package, native combination only",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 9,
+          "started_at": "2026-11-30T12:16:56Z",
+          "completed_at": "2026-11-30T12:21:42Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-11-30T12:21:42Z",
+          "completed_at": "2026-11-30T12:21:43Z"
+        },
+        {
+          "name": "Post Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-30T12:21:43Z",
+          "completed_at": "2026-11-30T12:21:43Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 18,
+          "started_at": "2026-11-30T12:21:43Z",
+          "completed_at": "2026-11-30T12:21:43Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 19,
+          "started_at": "2026-11-30T12:21:43Z",
+          "completed_at": "2026-11-30T12:21:43Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-11-30T12:21:43Z",
+          "completed_at": "2026-11-30T12:21:46Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-11-30T12:21:46Z",
+          "completed_at": "2026-11-30T12:21:46Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/check-runs/141841735324",
+      "labels": [
+        "windows-latest"
+      ],
+      "runner_id": 1000165019,
+      "runner_name": "GitHub Actions 1000165019",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

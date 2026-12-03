@@ -1043,22 +1043,35 @@
     "duplicate": "Dupliser",
     "undo": "Angre",
     "invite": "Inviter",
+    "inviteSubject": "Invitasjon: {{title}} — {{date}}",
     "inviteTitle": "Send avtalen som invitasjon (.ics) på e-post",
+    "print": "Skriv ut",
+    "printTitle": "Skriv ut den synlige kalendervisningen",
     "import": {
       "action": "Importer",
       "title": "Importer en .ics-fil til kalenderen",
       "failed": "{{name}} kunne ikke leses som kalender.",
-      "done": "Kalenderen er oppdatert: {{added}} nye, {{updated}} oppdatert, {{removed}} fjernet, {{skipped}} hoppet over."
+      "done": "Kalenderen er oppdatert: {{added}} nye, {{updated}} oppdatert, {{removed}} fjernet, {{skipped}} hoppet over.",
+      "previewText": "{{added}} nye, {{updated}} oppdatert, {{removed}} fjernet."
     },
     "export": {
       "action": "Eksporter",
       "title": "Lagre hele kalenderen som .ics",
       "empty": "Kalenderen er tom; det er ingenting å eksportere.",
-      "fileName": "kalender"
+      "fileName": "kalender",
+      "all": "Hele kalenderen",
+      "selected": "Bare den valgte avtalen",
+      "everything": "Alle kalendere",
+      "oneCalendar": "Bare denne kalenderen"
     },
     "sidePane": "Sidepanel",
     "calendars": "Kalendere",
     "localCalendar": "På denne datamaskinen",
+    "timeZone": {
+      "label": "Tidssone",
+      "system": "System ({{zone}})",
+      "hint": "Tider vises i {{system}}; eksport bruker {{zone}}."
+    },
     "weekNumber": "Uke {{week}}",
     "empty": "Ingen avtaler i denne perioden. Dobbeltklikk eller dra i rutenettet for å lage en.",
     "allDay": "Hele dagen",
@@ -1071,10 +1084,34 @@
       "seriesText": "«{{title}}» er en gjentakende avtale. Hva vil du slette?",
       "series": "Hele serien",
       "occurrence": "Bare denne forekomsten",
-      "confirm": "Slett"
+      "confirm": "Slett",
+      "following": "Denne og følgende"
     },
     "addToCalendar": "Legg til i kalenderen",
     "addToCalendarTitle": "Legg denne invitasjonen i kalenderen din",
+    "invitation": {
+      "accept": "Godta",
+      "decline": "Avslå",
+      "status": {
+        "ACCEPTED": "Godtatt",
+        "TENTATIVE": "Foreløpig",
+        "DECLINED": "Avslått",
+        "NONE": "Ikke besvart ennå"
+      },
+      "cancelText": "Deltakerne er invitert til denne avtalen. Vil du sende dem en avlysning?",
+      "cancelSkip": "Ikke send",
+      "cancelSend": "Send avlysning",
+      "cancelSubject": "Avlyst: {{title}}",
+      "updateText": "Tid eller sted for denne avtalen er endret. Vil du sende deltakerne en oppdatert invitasjon?",
+      "updateSend": "Send oppdatering",
+      "updateSubject": "Oppdatert: {{title}}",
+      "free": "Du er ledig",
+      "conflicts": "Konflikter med avtaler i kalenderen din: {{count}}",
+      "notInvited": "Du står ikke på deltakerlisten",
+      "privateText": "Denne avtalen er privat. Vil du ta med beskrivelsen og stedet i invitasjonen?",
+      "privateInclude": "Ta med",
+      "privateOmit": "Utelat"
+    },
     "dialog": {
       "newTitle": "Ny avtale",
       "editTitle": "Avtale",
@@ -1090,7 +1127,33 @@
       "timeZone": "Tidene er regnet om fra tidssonen {{zone}}.",
       "attendees": "Deltakere (e-postadresser)",
       "organizer": "Arrangør: {{email}}",
-      "description": "Beskrivelse"
+      "description": "Beskrivelse",
+      "private": "Privat",
+      "showAs": "Vis som",
+      "color": "Farge",
+      "colors": {
+        "none": "Ingen",
+        "red": "Rød",
+        "orange": "Oransje",
+        "yellow": "Gul",
+        "green": "Grønn",
+        "teal": "Turkis",
+        "blue": "Blå",
+        "purple": "Lilla",
+        "gray": "Grå"
+      },
+      "busy": "Opptatt",
+      "free": "Ledig",
+      "reminder": "Påminnelse",
+      "reminderNone": "Ingen",
+      "reminderAtStart": "Ved start",
+      "reminderMinutes": "{{n}} min før",
+      "reminderHours": "{{n}} t før",
+      "reminderDay": "1 dag før",
+      "scopeFollowing": "Denne og følgende",
+      "tentative": "Foreløpig",
+      "away": "Borte",
+      "saveAndInvite": "Lagre og inviter"
     },
     "repeat": {
       "label": "Gjenta",
@@ -1106,6 +1169,18 @@
       "until": "Gjenta til",
       "untilHint": "La stå tomt for ingen sluttdato",
       "fromFile": "Denne serien følger en regel fra filen. Kalenderen viser bare den første forekomsten og skriver regelen tilbake uendret.",
+      "fromFileCalculated": "Denne serien følger en regel fra filen. Kalenderen viser alle forekomster, men regelen kan ikke endres her.",
+      "every": "Hver",
+      "units": {
+        "dag": "dag(er)",
+        "week": "uke(r)",
+        "maand": "måned(er)",
+        "jaar": "år"
+      },
+      "onDays": "På dagene",
+      "monthDay": "Dag i måneden",
+      "onDate": "Den {{date}}.",
+      "count": "Antall ganger",
       "nth": {
         "1": "første",
         "2": "andre",
@@ -1114,6 +1189,95 @@
         "5": "femte",
         "last": "siste"
       }
+    },
+    "meeting": {
+      "add": "Legg til videomøte",
+      "server": "Tjener",
+      "room": "Romnavn",
+      "insert": "Legg til lenke",
+      "join": "Bli med",
+      "joinVia": "Bli med via {{service}}",
+      "none": "Avtalen har ingen møtelenke",
+      "invalid": "Oppgi en gyldig https-tjener og et romnavn."
+    },
+    "reminderDue": "Påminnelse: {{title}} kl. {{time}}",
+    "calendar": {
+      "field": "Kalender",
+      "new": "Ny kalender",
+      "edit": "Rediger kalender",
+      "name": "Navn",
+      "deleteTitle": "Slett kalender",
+      "deleteText": "Slette kalenderen «{{name}}»? Avtalene i den ({{n}}) flyttes til «{{target}}».",
+      "importInto": "Importer til",
+      "noneShown": "Ingen kalendere vises. Kryss av for en i sidepanelet.",
+      "kindLocal": "Lokal",
+      "kindSubscriptions": "Abonnementer",
+      "kindServer": "Server",
+      "showAll": "Vis alle",
+      "hideAll": "Skjul alle",
+      "legend": "Viste kalendere"
+    },
+    "subscription": {
+      "action": "Abonner…",
+      "title": "Abonner på en kalender",
+      "address": "Adresse",
+      "addressHint": "En https://- eller webcal://-adresse til en offentlig kalender. Vanlig http og adresser med påloggingsopplysninger avvises.",
+      "invalidAddress": "Skriv inn en https://- eller webcal://-adresse uten påloggingsopplysninger.",
+      "confirm": "Abonner",
+      "refresh": "Oppdater",
+      "unsubscribe": "Si opp abonnement",
+      "unsubscribeText": "Si opp abonnementet på «{{name}}»? De lagrede avtalene fjernes fra denne enheten.",
+      "readOnly": "Skrivebeskyttet",
+      "refreshed": "Oppdatert: {{time}}",
+      "notYet": "Ikke hentet ennå",
+      "errorNetwork": "Kalenderen kunne ikke hentes. Det er ingen tilkobling, eller serveren tillater ikke forespørsler fra denne appen (cross-origin).",
+      "errorStatus": "Serveren svarte med HTTP {{status}}.",
+      "errorContent": "Denne adressen returnerer ikke kalenderdata.",
+      "test": "Test",
+      "testResult": "Elementer funnet: {{count}}",
+      "interval": "Oppdateringsintervall",
+      "intervals": {
+        "m15": "Hvert 15. minutt",
+        "m30": "Hvert 30. minutt",
+        "h1": "Hver time",
+        "h6": "Hver 6. time",
+        "d1": "Daglig"
+      },
+      "auth": "Pålogging",
+      "authNone": "Ingen – offentlig kalender",
+      "authBasic": "Brukernavn og passord"
+    },
+    "caldav": {
+      "action": "Koble til CalDAV-kalender…",
+      "title": "Koble til CalDAV-kalender",
+      "server": "Serveradresse",
+      "user": "Brukernavn",
+      "password": "Passord",
+      "passwordHint": "Passordet lagres i operativsystemets nøkkelring og ingen andre steder.",
+      "find": "Finn kalendere",
+      "choose": "Hvilke kalendere vil du vise?",
+      "connect": "Koble til",
+      "none": "Fant ingen kalendere på denne adressen.",
+      "invalidAddress": "Skriv inn en https://-adresse, et brukernavn og et passord.",
+      "errorAuth": "Påloggingen ble avvist. Kontroller brukernavn og passord.",
+      "errorNetwork": "Serveren kan ikke nås eller viser videre til en annen adresse.",
+      "errorKeychain": "Operativsystemets nøkkelring er ikke tilgjengelig; passordet kan ikke lagres sikkert.",
+      "conflict": "«{{title}}» er endret på serveren av noen andre. Serverens versjon er gjenopprettet; din egen endring ble ikke lagret.",
+      "writeFailed": "«{{title}}» kunne ikke skrives til serveren: {{detail}}",
+      "removeText": "Slutte å vise «{{name}}»? Avtalene blir værende på serveren."
+    },
+    "task": {
+      "new": "Ny oppgave",
+      "edit": "Oppgave",
+      "list": "Oppgaver",
+      "due": "Forfallsdato",
+      "done": "Fullført",
+      "none": "Ingen åpne oppgaver"
+    },
+    "sidePaneWidth": "Bredde på sidepanelet",
+    "search": {
+      "label": "Søk i avtaler",
+      "none": "Fant ingen avtaler"
     }
   }
 }

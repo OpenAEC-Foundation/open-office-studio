@@ -59,6 +59,7 @@ import { GroepenVenster } from "./GroepenVenster";
 import { GroepenBesturing } from "./GroepenBesturing";
 import { BladEigenschappenVenster } from "./BladEigenschappenVenster";
 import { koppelTabKleuren } from "./bladEigenschappen";
+import { bladgroep, koppelBladgroep, zetBladgroep } from "./bladgroep";
 import { kopieer, leesKlembord, plak, type KlembordInhoud } from "./klembord";
 import { MaatVenster } from "./MaatVenster";
 import { RekenbladMenu, type MenuItem } from "./Menu";
@@ -117,6 +118,7 @@ export function RekenbladExtra() {
   const sluitMenu = useCallback(() => setVenster(null), [setVenster]);
   useEffect(() => host && api ? koppelBladSlepen(host, api, positie => setVenster({ soort: "bladVerplaatsen", positie, kopie: true }), fout) : undefined, [host, api, setVenster, fout]);
   useEffect(() => host && api ? koppelTabKleuren(host, api.handle) : undefined, [host, api]);
+  useEffect(() => host && api ? koppelBladgroep(host, api.handle) : undefined, [host, api]);
 
   const plakkenSpeciaal = useCallback(async () => {
     setPlakInhoud(await leesKlembord());
@@ -355,6 +357,9 @@ export function RekenbladExtra() {
             { naam: t("sheets.unhide"), icoon: Eye, uit, doe: () => setVenster({ soort: "bladEigenschappen", actie: "zichtbaar" }) },
             { naam: t("sheets.tabColor"), icoon: Palette, uit, doe: () => setVenster({ soort: "bladEigenschappen", actie: "kleur" }) },
           ],
+          ...(bladgroep(api.handle).length
+            ? [[{ naam: t("sheets.ungroup"), icoon: Ungroup, doe: () => zetBladgroep(api.handle, []) }]]
+            : []),
         ];
       }
       default: {

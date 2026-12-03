@@ -1,4 +1,10 @@
-import { useContext, useState, useSyncExternalStore, useRef } from "react";
+import {
+  useContext,
+  useEffect,
+  useState,
+  useSyncExternalStore,
+  useRef,
+} from "react";
 import { useTranslation } from "react-i18next";
 import type { PptxEditorApi } from "@betteroffice/pptx-react";
 import { GalleryVerticalEnd, Paintbrush, Palette } from "lucide-react";
@@ -9,6 +15,7 @@ import { Dialoog } from "../werkruimte/Dialoog";
 import { diaKeuze } from "./voetteksten";
 import { leesWeergave } from "./weergave";
 import { bewaarBytes } from "../afdrukken/bewaren";
+import { organisatieThemas } from "./organisatieThemas";
 import {
   leesThemaBestand,
   schrijfThemaBestand,
@@ -34,6 +41,7 @@ import {
   type OntwerpInfo,
   type Thema,
 } from "./ontwerp";
+import { ThemaKleurKeuze } from "./ThemaKleurKnop";
 import "./ontwerp.css";
 
 type Modus = "layouts" | "themes" | "background";
@@ -183,6 +191,17 @@ function OntwerpVenster({
   const themaInvoer = useRef<HTMLInputElement>(null);
   const [afbeelding, setAfbeelding] = useState<Uint8Array | null>(null);
   const [custom, setCustom] = useState(eigenThemas);
+  const [organisatie, setOrganisatie] = useState<Thema[]>([]);
+  useEffect(() => {
+    if (modus !== "themes") return;
+    let actief = true;
+    void organisatieThemas().then((lijst) => {
+      if (actief) setOrganisatie(lijst);
+    });
+    return () => {
+      actief = false;
+    };
+  }, [modus]);
   const [thema, setThema] = useState<Thema>(() => ({
     ...(begin.thema ?? THEMAS[0]),
     kleuren: [...(begin.thema ?? THEMAS[0]).kleuren],
@@ -281,6 +300,32 @@ function OntwerpVenster({
       setBezig(false);
     }
   }
+  const themaKnoppen = (lijst: Thema[]) =>
+    lijst.map((preset, i) => (
+      <button
+        key={i}
+        className="ontwerp-thema"
+        aria-label={preset.naam}
+        aria-pressed={JSON.stringify(preset) === JSON.stringify(thema)}
+        onClick={() => setThema({ ...preset, kleuren: [...preset.kleuren] })}
+      >
+        <span
+          style={{
+            background: preset.achtergrond,
+            color: preset.kleuren[0],
+            fontFamily: preset.kop,
+          }}
+        >
+          <b>Aa</b>
+          <i>
+            {preset.kleuren.slice(4, 10).map((c, n) => (
+              <em key={n} style={{ background: c }} />
+            ))}
+          </i>
+        </span>
+        {preset.naam}
+      </button>
+    ));
   const veld = (
     key: string,
     value: string,
@@ -420,36 +465,20 @@ function OntwerpVenster({
               role="group"
               aria-label={t("design.presets")}
             >
-              {[...THEMAS, ...custom].map((preset, i) => (
-                <button
-                  key={i}
-                  className="ontwerp-thema"
-                  aria-label={preset.naam}
-                  aria-pressed={
-                    JSON.stringify(preset) === JSON.stringify(thema)
-                  }
-                  onClick={() =>
-                    setThema({ ...preset, kleuren: [...preset.kleuren] })
-                  }
-                >
-                  <span
-                    style={{
-                      background: preset.achtergrond,
-                      color: preset.kleuren[0],
-                      fontFamily: preset.kop,
-                    }}
-                  >
-                    <b>Aa</b>
-                    <i>
-                      {preset.kleuren.slice(4, 10).map((c, n) => (
-                        <em key={n} style={{ background: c }} />
-                      ))}
-                    </i>
-                  </span>
-                  {preset.naam}
-                </button>
-              ))}
+              {themaKnoppen([...THEMAS, ...custom])}
             </div>
+            {organisatie.length > 0 && (
+              <>
+                <strong>{t("design.organisation")}</strong>
+                <div
+                  className="ontwerp-themas"
+                  role="group"
+                  aria-label={t("design.organisation")}
+                >
+                  {themaKnoppen(organisatie)}
+                </div>
+              </>
+            )}
             {veld("name", thema.naam, (v) => setThema({ ...thema, naam: v }))}
             <div className="ontwerp-doel">
               {veld("headingFont", thema.kop, (v) =>
@@ -544,11 +573,19 @@ function OntwerpVenster({
                 ))}
               </select>
             </label>
-            {(soort === "kleur" || soort === "verloop") &&
-              veld("color", kleur, setKleur, "color")}
+            {(soort === "kleur" || soort === "verloop") && (
+              <>
+                {veld("color", kleur, setKleur, "color")}
+                <ThemaKleurKeuze naam={t("design.color")} kies={setKleur} />
+              </>
+            )}
             {soort === "verloop" && (
               <>
                 {veld("secondColor", tweede, setTweede, "color")}
+                <ThemaKleurKeuze
+                  naam={t("design.secondColor")}
+                  kies={setTweede}
+                />
                 {veld(
                   "angle",
                   String(hoek),

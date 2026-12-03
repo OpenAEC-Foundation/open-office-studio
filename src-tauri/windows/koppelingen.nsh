@@ -37,6 +37,7 @@
   !insertmacro ${MACRO} otp OpenAEC.OfficeStudio.Presentatie
   !insertmacro ${MACRO} mdb OpenAEC.OfficeStudio.Database
   !insertmacro ${MACRO} accdb OpenAEC.OfficeStudio.Database
+  !insertmacro ${MACRO} ics OpenAEC.OfficeStudio.Agenda
 !macroend
 
 ; Bij een herinstallatie wijst de extensie al naar deze app. Zonder herstel zou de

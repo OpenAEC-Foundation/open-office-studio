@@ -135,6 +135,7 @@ async function koppenEnKoppelingen(ref: DocxEditorRef) {
 export async function tekstPaginas(
   ref: DocxEditorRef,
   titel: string,
+  opties: { opmerkingen?: boolean } = {},
 ): Promise<AfdrukDocument> {
   await ref.flushPendingInput();
   await werkFormuleWeergaveBij(ref);
@@ -163,5 +164,10 @@ export async function tekstPaginas(
       }),
     };
   });
+  // De editor tekent opmerkingen niet mee; op verzoek komen ze achteraan (#37).
+  if (opties.opmerkingen) {
+    const { opmerkingPaginas } = await import("./tekstOpmerkingen");
+    uit.push(...opmerkingPaginas(titel, ref.getComments(), uit[0]));
+  }
   return { titel, paginas: uit, bladwijzers };
 }

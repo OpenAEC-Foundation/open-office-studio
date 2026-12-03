@@ -1,0 +1,134 @@
+{
+  "base": "55f303a170221ff518917cf0129149d9de842b42",
+  "head": "391009cb4cb13039eb0356d897bc368f1306c1c5",
+  "workingTree": " M scripts/tekstengine-compatibiliteit.ts\n?? qa/ctrl-backspace/verify-controls.mjs\n?? qa/ctrl-backspace/verify-writer.mjs\n?? scripts/tekst-woordwissen.ts\n?? src/tekst/bewerken/woordwissen.test.ts\n?? src/tekst/bewerken/woordwissen.ts\n",
+  "browser": "151.0.7922.34",
+  "platform": "win32",
+  "records": [
+    {
+      "name": "table",
+      "expected": "Een mooi ",
+      "actual": "Een mooi ",
+      "passed": true,
+      "sha256": "4efd56d96674946f0583aeea41d594735e239360cac6957964976b398469a04d"
+    },
+    {
+      "name": "word",
+      "expected": "Een mooi ",
+      "actual": "Een mooi ",
+      "passed": true,
+      "sha256": "e620aa96097ddc3a0322542f0039a831832a270bcea2abc7e4176b65596e106d"
+    },
+    {
+      "name": "undo",
+      "expected": "Een mooi woord",
+      "actual": "Een mooi woord",
+      "passed": true,
+      "sha256": "b1c9469b582ff965b9f245a45075a0ca789a5f47975f6bfcb588fe1aeeb91650"
+    },
+    {
+      "name": "redo",
+      "expected": "Een mooi ",
+      "actual": "Een mooi ",
+      "passed": true,
+      "sha256": "57b921117f745d05e0faa99c40006e4818fc30233b88b94dd4f55531bdba4548"
+    },
+    {
+      "name": "fresh-page",
+      "expected": "Een mooi ",
+      "actual": "Een mooi ",
+      "passed": true,
+      "sha256": "2735858fe9dbc236a313b2dce02f86c459a632a860e2d2c4befe7909204c7bc4"
+    },
+    {
+      "name": "fresh-page-type",
+      "expected": "Een mooi nieuw",
+      "actual": "Een mooi nieuw",
+      "passed": true,
+      "sha256": "e4066878aec3066892c81f7f0086cdd2e104fc75362ce024d55e8217b291826a"
+    },
+    {
+      "name": "spaces",
+      "expected": "Een mooi ",
+      "actual": "Een mooi ",
+      "passed": true,
+      "sha256": "68670e5158c705296813ceffff674297d71870d8e8025edad07799b55b0bbf2f"
+    },
+    {
+      "name": "punctuation",
+      "expected": "woord",
+      "actual": "woord",
+      "passed": true,
+      "sha256": "fb1fa8061d006c8c7dd5386feb1fff9097dad360b4d36c691b0d12432107adef"
+    },
+    {
+      "name": "unicode",
+      "expected": "één ",
+      "actual": "één ",
+      "passed": true,
+      "sha256": "b157d0224538fbb71e64bd8164a7ff4960a9ca158b93a513119a69a604d48d99"
+    },
+    {
+      "name": "combining",
+      "expected": "",
+      "actual": "",
+      "passed": true,
+      "sha256": "e4f5d2dc287100e24a4e8a285b3ebab7d3a98e8105655424f1654615ef03f9b6"
+    },
+    {
+      "name": "emoji",
+      "expected": "Hoi ",
+      "actual": "Hoi ",
+      "passed": true,
+      "sha256": "d9f1bc51197698b227f41ae3257247c31dc33085abcb204480f8f6b341e3ee12"
+    },
+    {
+      "name": "middle",
+      "expected": "Een mooi rd",
+      "actual": "Een mooi rd",
+      "passed": true,
+      "sha256": "24f910c970e4a2104673d6023163cb3bcd2a48d32839abbcc68968763a81190a"
+    },
+    {
+      "name": "selection",
+      "expected": "Een mooi w",
+      "actual": "Een mooi w",
+      "passed": true,
+      "sha256": "2e600136ccdc60c437790a1447a1d9bee2f38d9217eaabd61e67d166fc74c50e"
+    },
+    {
+      "name": "begin",
+      "expected": "Een mooi woord",
+      "actual": "Een mooi woord",
+      "passed": true,
+      "sha256": "899e4e743a3c6d66f88f831d0b8e741e3cc84446ecf37219d96ca8368b586bd4"
+    },
+    {
+      "name": "rapid-mixed",
+      "expected": "een twee",
+      "actual": "een twee",
+      "passed": true,
+      "sha256": "85f2484de3ed6ae9b06a46cf89065845609acf69ad1210d63ef2192fc8f7e58a"
+    },
+    {
+      "name": "repeat",
+      "expected": "een ",
+      "actual": "een ",
+      "passed": true,
+      "sha256": "3c7213849a85cf9acd8ac72035e6a38bd1cb7d44f02489a83fda944280d6e61f"
+    },
+    {
+      "name": "modal-native-word-delete",
+      "expected": "Een mooi ",
+      "actual": "Een mooi ",
+      "passed": true
+    },
+    {
+      "name": "modal-document-isolation",
+      "expected": "Een mooi woord",
+      "actual": "Een mooi woord",
+      "passed": true,
+      "sha256": "06c45286e6cb60e6c308dcf252d1f425527c96bbef4d75122989e906a34ea439"
+    }
+  ]
+}

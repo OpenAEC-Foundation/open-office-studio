@@ -314,7 +314,7 @@ export function StartScherm({
         <section className="start-nieuw" aria-labelledby="start-nieuw-titel">
           <div className="start-sectiekop">
             <h2 id="start-nieuw-titel">{t("start.newFileTitle")}</h2>
-            <span>{t("start.newFileHint")}</span>
+            <span>{t("defaultTemplates:newHint")}</span>
           </div>
           <div className="start-sjablonen">
             {modules.map((module) => (
@@ -331,7 +331,7 @@ export function StartScherm({
                     <StudioBeeldmerk module={module.soort} grootte={32} />
                   </span>
                   <div>
-                    <strong>{t(`start.modules.${module.soort}.new`)}</strong>
+                    <strong>{t(`defaultTemplates:new.${module.soort}`)}</strong>
                     <span>{t(`common:modules.${module.module}`)}</span>
                   </div>
                   <ArrowRight size={16} />

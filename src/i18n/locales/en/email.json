@@ -1043,22 +1043,35 @@
     "duplicate": "Duplicate",
     "undo": "Undo",
     "invite": "Invite",
+    "inviteSubject": "Invitation: {{title}} — {{date}}",
     "inviteTitle": "Send the event as an invitation (.ics) by email",
+    "print": "Print",
+    "printTitle": "Print the visible calendar view",
     "import": {
       "action": "Import",
       "title": "Import an .ics file into the calendar",
       "failed": "{{name}} could not be read as a calendar.",
-      "done": "Calendar updated: {{added}} added, {{updated}} updated, {{removed}} removed, {{skipped}} skipped."
+      "done": "Calendar updated: {{added}} added, {{updated}} updated, {{removed}} removed, {{skipped}} skipped.",
+      "previewText": "{{added}} new, {{updated}} updated, {{removed}} removed."
     },
     "export": {
       "action": "Export",
       "title": "Save the whole calendar as .ics",
       "empty": "The calendar is empty; there is nothing to export.",
-      "fileName": "calendar"
+      "fileName": "calendar",
+      "all": "Entire calendar",
+      "selected": "Selected appointment only",
+      "everything": "All calendars",
+      "oneCalendar": "This calendar only"
     },
     "sidePane": "Side pane",
     "calendars": "Calendars",
     "localCalendar": "On this computer",
+    "timeZone": {
+      "label": "Time zone",
+      "system": "System ({{zone}})",
+      "hint": "Times are shown in {{system}}; exports use {{zone}}."
+    },
     "weekNumber": "Week {{week}}",
     "empty": "No events in this period. Double-click or drag in the grid to create one.",
     "allDay": "All day",
@@ -1071,10 +1084,34 @@
       "seriesText": "“{{title}}” is a recurring event. What do you want to delete?",
       "series": "Entire series",
       "occurrence": "This occurrence only",
-      "confirm": "Delete"
+      "confirm": "Delete",
+      "following": "This and following"
     },
     "addToCalendar": "Add to calendar",
     "addToCalendarTitle": "Put this invitation in your calendar",
+    "invitation": {
+      "accept": "Accept",
+      "decline": "Decline",
+      "status": {
+        "ACCEPTED": "Accepted",
+        "TENTATIVE": "Tentative",
+        "DECLINED": "Declined",
+        "NONE": "No reply yet"
+      },
+      "cancelText": "The attendees were invited to this event. Do you want to send them a cancellation?",
+      "cancelSkip": "Don't send",
+      "cancelSend": "Send cancellation",
+      "cancelSubject": "Cancelled: {{title}}",
+      "updateText": "The time or location of this event has changed. Do you want to send the attendees an updated invitation?",
+      "updateSend": "Send update",
+      "updateSubject": "Updated: {{title}}",
+      "free": "You are free",
+      "conflicts": "Conflicts with appointments in your calendar: {{count}}",
+      "notInvited": "You are not on the attendee list",
+      "privateText": "This event is private. Do you want to include the description and location in the invitation?",
+      "privateInclude": "Include",
+      "privateOmit": "Leave out"
+    },
     "dialog": {
       "newTitle": "New event",
       "editTitle": "Event",
@@ -1090,7 +1127,33 @@
       "timeZone": "Times were converted from the time zone {{zone}}.",
       "attendees": "Attendees (email addresses)",
       "organizer": "Organizer: {{email}}",
-      "description": "Description"
+      "description": "Description",
+      "private": "Private",
+      "showAs": "Show as",
+      "color": "Color",
+      "colors": {
+        "none": "None",
+        "red": "Red",
+        "orange": "Orange",
+        "yellow": "Yellow",
+        "green": "Green",
+        "teal": "Teal",
+        "blue": "Blue",
+        "purple": "Purple",
+        "gray": "Gray"
+      },
+      "busy": "Busy",
+      "free": "Free",
+      "reminder": "Reminder",
+      "reminderNone": "None",
+      "reminderAtStart": "At start",
+      "reminderMinutes": "{{n}} min before",
+      "reminderHours": "{{n}} h before",
+      "reminderDay": "1 day before",
+      "scopeFollowing": "This and following",
+      "tentative": "Tentative",
+      "away": "Away",
+      "saveAndInvite": "Save and invite"
     },
     "repeat": {
       "label": "Repeat",
@@ -1102,10 +1165,22 @@
       "monthly": "Every month on day {{date}}",
       "monthlyNth": "Every month on the {{nth}} {{day}}",
       "yearly": "Every year",
-      "custom": "Custom rule",
+      "custom": "Custom…",
       "until": "Repeat until",
       "untilHint": "Leave empty for no end date",
       "fromFile": "This series follows a rule from the file. The calendar shows only the first occurrence and writes the rule back unchanged.",
+      "fromFileCalculated": "This series follows a rule from the file. The calendar shows every occurrence, but the rule cannot be changed here.",
+      "every": "Every",
+      "units": {
+        "dag": "day(s)",
+        "week": "week(s)",
+        "maand": "month(s)",
+        "jaar": "year(s)"
+      },
+      "onDays": "On days",
+      "monthDay": "Day of the month",
+      "onDate": "Day {{date}}",
+      "count": "Number of times",
       "nth": {
         "1": "first",
         "2": "second",
@@ -1114,6 +1189,95 @@
         "5": "fifth",
         "last": "last"
       }
+    },
+    "meeting": {
+      "add": "Add video meeting",
+      "server": "Server",
+      "room": "Room name",
+      "insert": "Add link",
+      "join": "Join",
+      "joinVia": "Join via {{service}}",
+      "none": "This appointment has no meeting link",
+      "invalid": "Enter a valid https server and a room name."
+    },
+    "reminderDue": "Reminder: {{title}} at {{time}}",
+    "calendar": {
+      "field": "Calendar",
+      "new": "New calendar",
+      "edit": "Edit calendar",
+      "name": "Name",
+      "deleteTitle": "Delete calendar",
+      "deleteText": "Delete the calendar “{{name}}”? Its events ({{n}}) move to “{{target}}”.",
+      "importInto": "Import into",
+      "noneShown": "No calendars are shown. Tick one in the side pane.",
+      "kindLocal": "Local",
+      "kindSubscriptions": "Subscriptions",
+      "kindServer": "Server",
+      "showAll": "Show all",
+      "hideAll": "Hide all",
+      "legend": "Shown calendars"
+    },
+    "subscription": {
+      "action": "Subscribe…",
+      "title": "Subscribe to a calendar",
+      "address": "Address",
+      "addressHint": "An https:// or webcal:// address of a public calendar. Plain http and addresses with sign-in details are refused.",
+      "invalidAddress": "Enter an https:// or webcal:// address without sign-in details.",
+      "confirm": "Subscribe",
+      "refresh": "Refresh",
+      "unsubscribe": "Unsubscribe",
+      "unsubscribeText": "Unsubscribe from ‘{{name}}’? The stored appointments are removed from this device.",
+      "readOnly": "Read-only",
+      "refreshed": "Refreshed: {{time}}",
+      "notYet": "Not fetched yet",
+      "errorNetwork": "The calendar could not be fetched. There is no connection, or the server does not allow requests from this app (cross-origin).",
+      "errorStatus": "The server answered with HTTP {{status}}.",
+      "errorContent": "This address does not return calendar data.",
+      "test": "Test",
+      "testResult": "Items found: {{count}}",
+      "interval": "Refresh interval",
+      "intervals": {
+        "m15": "Every 15 minutes",
+        "m30": "Every 30 minutes",
+        "h1": "Every hour",
+        "h6": "Every 6 hours",
+        "d1": "Daily"
+      },
+      "auth": "Sign-in",
+      "authNone": "None – public calendar",
+      "authBasic": "User name and password"
+    },
+    "caldav": {
+      "action": "Connect CalDAV calendar…",
+      "title": "Connect CalDAV calendar",
+      "server": "Server address",
+      "user": "User name",
+      "password": "Password",
+      "passwordHint": "The password is stored in the operating system keychain and nowhere else.",
+      "find": "Find calendars",
+      "choose": "Which calendars do you want to show?",
+      "connect": "Connect",
+      "none": "No calendars were found at this address.",
+      "invalidAddress": "Enter an https:// address, a user name and a password.",
+      "errorAuth": "Sign-in was refused. Check the user name and the password.",
+      "errorNetwork": "The server cannot be reached or redirects to another address.",
+      "errorKeychain": "The operating system keychain is not available; the password cannot be stored safely.",
+      "conflict": "‘{{title}}’ was changed on the server by someone else. The server version has been restored; your own change was not saved.",
+      "writeFailed": "‘{{title}}’ could not be written to the server: {{detail}}",
+      "removeText": "Stop showing ‘{{name}}’? The appointments stay on the server."
+    },
+    "task": {
+      "new": "New task",
+      "edit": "Task",
+      "list": "Tasks",
+      "due": "Due date",
+      "done": "Completed",
+      "none": "No open tasks"
+    },
+    "sidePaneWidth": "Side pane width",
+    "search": {
+      "label": "Search appointments",
+      "none": "No appointments found"
     }
   }
 }

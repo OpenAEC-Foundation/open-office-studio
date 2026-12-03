@@ -68,6 +68,8 @@
     "selectData": "Valitse tiedot",
     "layout": "Asettelu",
     "titleAndLegend": "Otsikko ja selite",
+    "location": "Sijainti",
+    "moveToOwnSheet": "Siirrä omalle taulukolle",
     "delete": "Poista",
     "deleteChart": "Poista kaavio",
     "withShortcut": "{{name}} · {{shortcut}}"
@@ -109,6 +111,13 @@
     "horizontalAxis": "Vaaka-akseli",
     "verticalAxis": "Pystyakseli",
     "secondaryAxis": "Toissijainen akseli",
+    "axes": "Akselit",
+    "secondaryAxisSeries": "Sarjat toissijaisella akselilla",
+    "axisMin": "Vähimmäisarvo",
+    "axisMax": "Enimmäisarvo",
+    "axisMajorUnit": "Pääyksikkö",
+    "axisNumberFormat": "Lukumuoto",
+    "axisAutomatic": "Automaattinen",
     "format": "Muoto",
     "legend": "Selite",
     "gridlines": "Ruudukko",
@@ -183,6 +192,7 @@
     "scatterNeedsNumbers": "Pistekaavio tarvitsee lukuja X-arvoiksi ensimmäiseen sarakkeeseen tai riviin.",
     "titleTooLong": "Otsikoiden enimmäispituus on {{max}} merkkiä.",
     "invalidColor": "Väri ‘{{color}}’ ei ole kelvollinen väri.",
+    "invalidAxis": "Akselin asetukset eivät kelpaa: vähimmäisarvon on oltava enimmäisarvoa pienempi ja pääyksikön nollaa suurempi.",
     "noNumericColumn": "Mikään alueen sarakkeista ei sisällä lukuja, joten piirrettävää ei ole. Valitse alue, jossa on vähintään yksi lukusarake, tai aseta ‘Sarjat’-asetukseksi rivit.",
     "noNumericRow": "Mikään alueen riveistä ei sisällä lukuja, joten piirrettävää ei ole. Valitse alue, jossa on vähintään yksi lukurivi, tai aseta ‘Sarjat’-asetukseksi sarakkeet.",
     "chooseSeries": "Valitse kaavioon vähintään yksi sarja.",
@@ -238,8 +248,12 @@
       "noShapeTree": "Diassa ei ole muotopuuta.",
       "chartRemoved": "Kaaviota ei enää ole asiakirjassa.",
       "chartNotFound": "Kaaviota ei löytynyt.",
+      "alreadyChartSheet": "Tämä kaavio on jo omalla taulukollaan.",
       "cannotRemove": "Kaavio-objektia ei voi poistaa."
     }
+  },
+  "chartSheet": {
+    "noPreview": "Tätä kaaviota ei voi näyttää tässä."
   },
   "read": {
     "reasons": {

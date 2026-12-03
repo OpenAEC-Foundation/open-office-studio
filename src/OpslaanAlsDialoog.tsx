@@ -19,6 +19,7 @@ import { Verliesrapport } from "./import/RapportMelding";
 import { VERSLEUTELBAAR } from "./import/bron";
 import type { Codering, Scheidingsteken } from "./export/csv";
 import { PdfOpties, pdfKeuzeFout, standaardAppPdf } from "./export/PdfOpties";
+import { MAX_ZIJDE } from "./tekst/afbeelding/comprimeren";
 import "./OpslaanAlsDialoog.css";
 
 /** Sleutel onder `backstage:saveAs.routes` per route. */
@@ -93,6 +94,7 @@ export function OpslaanAlsDialoog(props: OpslaanAlsProps) {
   const [bereik, setBereik] = useState("");
   const [pdfViaRuntime, setPdfViaRuntime] = useState(false);
   const [appPdf, setAppPdf] = useState(standaardAppPdf);
+  const [comprimeren, setComprimeren] = useState(false);
 
   useEffect(() => {
     if (!desktop) return;
@@ -143,6 +145,11 @@ export function OpslaanAlsDialoog(props: OpslaanAlsProps) {
       : routeVan(gekozen);
   const kanBeveiligen = VERSLEUTELBAAR.has(gekozen.ext) && route === "engine";
   const metWachtwoord = kanBeveiligen && beveiligen;
+  // Afbeeldingen comprimeren kan alleen in het eigen formaat van een tekstdocument.
+  const kanComprimeren =
+    props.soort === "docx" &&
+    route === "engine" &&
+    (gekozen.ext === "docx" || gekozen.groep === "macro");
   const wachtwoordFout = !metWachtwoord
     ? ""
     : !wachtwoord
@@ -184,6 +191,7 @@ export function OpslaanAlsDialoog(props: OpslaanAlsProps) {
           }
         : {}),
       ...(metWachtwoord ? { wachtwoord } : {}),
+      ...(kanComprimeren && comprimeren ? { comprimeerAfbeeldingen: true } : {}),
       ...(gekozen.ext === "txt" && route === "tekst"
         ? { codering: tekstcodering }
         : {}),
@@ -444,6 +452,18 @@ export function OpslaanAlsDialoog(props: OpslaanAlsProps) {
                 <span className="opslaanals-fout"> {wachtwoordFout}</span>
               ) : null}
             </p>
+          </div>
+        )}
+        {kanComprimeren && (
+          <div className="opslaanals-opties">
+            <label className="opslaanals-vink">
+              <input
+                type="checkbox"
+                checked={comprimeren}
+                onChange={(e) => setComprimeren(e.target.checked)}
+              />
+              {t("saveAs.compressImages", { max: MAX_ZIJDE })}
+            </label>
           </div>
         )}
         {gekozen.ext === "txt" && route === "tekst" && (

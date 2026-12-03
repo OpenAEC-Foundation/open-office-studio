@@ -231,6 +231,23 @@
         "roundtripMismatch": "O resultado não correspondeu à versão revisada."
       },
       "formattingReplacements": "Supported character formatting differences appear as a replacement of the same text. Accept the changes for the new formatting or reject them for the old formatting."
+    },
+    "combine": {
+      "open": "Combinar…",
+      "title": "Combinar documentos",
+      "intro": "Escolha o original e duas ou mais cópias revisadas. As alterações de cada revisor viram alterações controladas com o próprio nome em um único documento novo.",
+      "copies": "Cópias revisadas",
+      "addFiles": "Adicionar arquivos…",
+      "reviewer": "Revisor de {{name}}",
+      "remove": "Remover {{name}}",
+      "combine": "Combinar",
+      "resultName": "Alterações combinadas",
+      "nothing": "Não há alterações para combinar.",
+      "openResult": "Abrir resultado",
+      "report": "Resultado por arquivo:",
+      "skipped": "Ignorado.",
+      "differences": "Diferenças em relação ao original: {{number}}.",
+      "conflicts": "Parágrafos em que as alterações não cabiam ao lado das de outro revisor e foram omitidas: {{number}}."
     }
   },
   "editing": {
@@ -695,6 +712,8 @@
     "title": "Opções de lista",
     "bulletTemplate": "Marcador {{symbol}}",
     "bullets": "Marcadores",
+    "customBullet": "Símbolo próprio",
+    "pictureBullet": "Imagem como marcador…",
     "numberFormat": "Formato de número",
     "multilevel": "Lista de vários níveis",
     "numbering": "Numeração",
@@ -706,13 +725,23 @@
     "startAt": "Iniciar em",
     "restartAt": "Reiniciar em",
     "startValue": "Valor inicial",
+    "indentPerLevel": "Recuo por nível",
+    "levelPositions": "Posição por nível",
+    "textIndent": "Recuo do texto",
+    "numberPosition": "Posição do número",
     "reloadNotice": "Um novo formato de número ou reinício é gravado no arquivo. O documento é então recarregado; as etapas anteriores não podem mais ser desfeitas.",
     "notAvailable": "Novos formatos de número não estão disponíveis aqui.",
+    "headings": "Títulos",
+    "numberHeadings": "Numerar títulos",
+    "removeHeadingNumbering": "Remover numeração dos títulos",
+    "headingsHint": "Vincula uma numeração 1 / 1.1 / 1.1.1 aos estilos de título, para que cada título seja numerado. Em seguida o documento é recarregado; as etapas anteriores não podem mais ser desfeitas.",
     "errors": {
       "noPreviousList": "Não há lista anterior para continuar.",
       "unknownFormat": "Formato de lista desconhecido.",
       "notInList": "Coloque primeiro o cursor em uma lista para reiniciar a numeração.",
-      "numberingMissing": "A numeração desta lista não está no documento."
+      "numberingMissing": "A numeração desta lista não está no documento.",
+      "noHeadingStyles": "Este documento não tem estilos de título para numerar.",
+      "pictureUnsupported": "Escolha uma imagem PNG, JPEG ou GIF."
     }
   },
   "menu": {
@@ -947,6 +976,10 @@
       "updateHint": "Atualizar o sumário: somente números de página ou o sumário inteiro",
       "defaultTitle": "Sumário",
       "shortTitle": "Conteúdo",
+      "listOfFigures": "Índice de figuras",
+      "listOfTables": "Índice de tabelas",
+      "captionListHint": "Uma linha por legenda com o número da página; um índice existente é atualizado",
+      "noCaptions": "Nenhuma legenda encontrada. Insira legendas e atualize o índice.",
       "noHeadings": "Nenhum título encontrado. Aplique um estilo de título aos títulos (Título 1, Título 2 …) e atualize o sumário.",
       "dialog": {
         "title": "Sumário",
@@ -1070,6 +1103,8 @@
       "tocUpToDate": "O sumário já está atualizado.",
       "tocPageNumbersUpdated": "Números de página do sumário atualizados",
       "tocUpdated": "Sumário atualizado",
+      "captionListInserted": "Índice inserido",
+      "captionListUpdated": "Índice atualizado",
       "tocRemoved": "Sumário removido",
       "footnoteInserted": "Nota de rodapé inserida",
       "endnoteInserted": "Nota de fim inserida",
@@ -1098,6 +1133,7 @@
       "columnBreakBodyOnly": "Uma quebra de coluna só pode ser inserida no texto principal.",
       "tocExists": "Este documento já tem um sumário. Use ‘Atualizar sumário’ ou remova-o primeiro.",
       "tocBodyOnly": "Um sumário só pode ser inserido no texto principal. Coloque o cursor no texto.",
+      "captionListBodyOnly": "Um índice só pode ficar no corpo do texto. Coloque o cursor no texto.",
       "noToc": "Este documento não tem sumário.",
       "pageNumberUseCursor": "Para a posição atual, use a inserção no cursor.",
       "noSectionForPageNumber": "Não há seção para colocar o número da página.",
@@ -1635,6 +1671,8 @@
       "alignBottom": "Inferior",
       "alignBottomTip": "Alinhar o conteúdo da célula na parte inferior",
       "cellMargins": "Margens da célula",
+      "wrap": "Quebra de texto",
+      "wrapTip": "Fazer o texto contornar a tabela e escolher a posição da tabela",
       "sort": "Classificar",
       "sortTip": "Classificar linhas por uma ou mais colunas",
       "repeatHeader": "Repetir linhas de cabeçalho",
@@ -1680,6 +1718,16 @@
       "bottom": "Inferior",
       "left": "Esquerda",
       "right": "Direita"
+    },
+    "wrap": {
+      "title": "Quebra de texto ao redor da tabela",
+      "none": "Nenhuma",
+      "around": "Ao redor",
+      "position": "Posição horizontal (em relação à margem)",
+      "left": "Esquerda",
+      "center": "Centralizada",
+      "right": "Direita",
+      "distance": "Distância do texto ao redor"
     },
     "sort": {
       "title": "Classificar",

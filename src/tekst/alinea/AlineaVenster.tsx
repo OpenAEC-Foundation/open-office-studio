@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useOpmaak } from "../../i18n/opmaak";
 import { Dialoog } from "../../werkruimte/Dialoog";
 import "../../werkruimte/werkruimte.css";
-import type { EersteRegel, RegelSoort, Regelafstand } from "../eenheden";
+import { lengteTekst, type EersteRegel, type RegelSoort, type Regelafstand } from "../eenheden";
 import type { AlineaOpmaak } from "../opmaak";
 import { GetalVeld, Keuze, Sectie, Tabbladen, Vink } from "../velden";
 import {
@@ -243,7 +243,7 @@ export function AlineaVenster({
                         <button
                           type="button"
                           className="werkruimte-knop"
-                          aria-label={t("paragraph.tabs.remove", { position: `${getal(tab.cm)} cm` })}
+                          aria-label={t("paragraph.tabs.remove", { position: lengteTekst(tab.cm) })}
                           onClick={() => zet("tabs", f.tabs.filter((_, j) => j !== i))}
                         >
                           <Trash2 size={14} />

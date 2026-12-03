@@ -4,11 +4,15 @@
 import i18next from "../i18n/config";
 import { GrafiekFout } from "./fouten.ts";
 import {
+  asInstelling,
   controleerModel,
   getalnotatie,
+  kanTweedeAs,
   kleurVan,
   leesGetal,
+  opTweedeAs,
   standaardModel,
+  type AsInstelling,
   type GrafiekModel,
   type GrafiekSoort,
   type LegendaPositie,
@@ -185,29 +189,35 @@ function asXml(
   soort: "cat" | "val",
   id: number,
   kruis: number,
-  positie: "b" | "l" | "r",
-  opties: { titel?: string; raster?: boolean; verborgen?: boolean; notatie?: string; kruist?: "autoZero" | "max"; tussen?: "between" | "midCat" },
+  positie: "b" | "l" | "r" | "t",
+  opties: { titel?: string; raster?: boolean; verborgen?: boolean; notatie?: string; kruist?: "autoZero" | "max"; tussen?: "between" | "midCat"; as?: AsInstelling },
 ) {
+  const as = opties.as ?? {};
+  const notatie = as.notatie || opties.notatie;
+  // Volgorde binnen c:scaling: orientation, max, min.
+  const grenzen = (as.max !== undefined ? v("max", as.max) : "") + (as.min !== undefined ? v("min", as.min) : "");
   const titel = asTitel(opties.titel ?? "", positie !== "b");
   const raster = opties.raster
     ? `<c:majorGridlines><c:spPr>${lijn(RASTERKLEUR)}</c:spPr></c:majorGridlines>`
     : "";
-  const gemeen = `${v("axId", id)}<c:scaling>${v("orientation", "minMax")}</c:scaling>${v("delete", opties.verborgen ? 1 : 0)}${v("axPos", positie)}${raster}${titel}<c:numFmt formatCode="${ontsnap(opties.notatie ?? "General")}" sourceLinked="${opties.notatie ? 0 : 1}"/>${v("majorTickMark", soort === "cat" ? "out" : "none")}${v("minorTickMark", "none")}${v("tickLblPos", "nextTo")}<c:spPr><a:noFill/>${soort === "cat" ? lijn(LIJNKLEUR) : "<a:ln><a:noFill/></a:ln>"}</c:spPr>${tekstOpmaak()}${v("crossAx", kruis)}${v("crosses", opties.kruist ?? "autoZero")}`;
+  const gemeen = `${v("axId", id)}<c:scaling>${v("orientation", "minMax")}${grenzen}</c:scaling>${v("delete", opties.verborgen ? 1 : 0)}${v("axPos", positie)}${raster}${titel}<c:numFmt formatCode="${ontsnap(notatie ?? "General")}" sourceLinked="${notatie ? 0 : 1}"/>${v("majorTickMark", soort === "cat" ? "out" : "none")}${v("minorTickMark", "none")}${v("tickLblPos", "nextTo")}<c:spPr><a:noFill/>${soort === "cat" ? lijn(LIJNKLEUR) : "<a:ln><a:noFill/></a:ln>"}</c:spPr>${tekstOpmaak()}${v("crossAx", kruis)}${v("crosses", opties.kruist ?? "autoZero")}`;
   void model;
   if (soort === "cat")
     return `<c:catAx>${gemeen}${v("auto", 1)}${v("lblAlgn", "ctr")}${v("lblOffset", 100)}${v("noMultiLvlLbl", 0)}</c:catAx>`;
-  return `<c:valAx>${gemeen}${v("crossBetween", opties.tussen ?? "between")}</c:valAx>`;
+  return `<c:valAx>${gemeen}${v("crossBetween", opties.tussen ?? "between")}${as.stap !== undefined ? v("majorUnit", as.stap) : ""}</c:valAx>`;
 }
 
 /** De groepen (`c:barChart` enz.) en assen binnen `c:plotArea`. */
 function plotInhoud(model: GrafiekModel) {
   const s = model.soort;
   const notatie = getalnotatie(model.decimalen);
-  const reeksen = (groep: "bar" | "line" | "area" | "pie" | "scatter", van = 0, tot = model.reeksen.length, markering = false) =>
-    model.reeksen
-      .slice(van, tot)
-      .map((r, j) => reeksXml(model, r, van + j, groep, markering))
-      .join("");
+  const tweede = opTweedeAs(model);
+  const dubbel = tweede.includes(true);
+  const opEerste = (i: number) => !tweede[i];
+  const opTweede = (i: number) => tweede[i];
+  type Groep = "bar" | "line" | "area" | "pie" | "scatter";
+  const reeksen = (groep: Groep, kies: (i: number) => boolean, markering = false) =>
+    model.reeksen.map((r, i) => (kies(i) ? reeksXml(model, r, i, groep, markering) : "")).join("");
   const assen = (horizontaal = false, tussen: "between" | "midCat" = "between", procent = false) => {
     const valNot = procent ? "0%" : notatie;
     return (
@@ -217,43 +227,66 @@ function plotInhoud(model: GrafiekModel) {
         raster: model.rasterlijnen,
         notatie: valNot,
         tussen,
+        as: model.asY,
       })
     );
   };
+  /** De tweede waardeas, met een verborgen categorie-as waar die op kruist. */
+  const assen2 = (horizontaal = false, tussen?: "between" | "midCat") =>
+    dubbel
+      ? asXml(model, "cat", AS.cat2, AS.val2, horizontaal ? "l" : "b", { verborgen: true }) +
+        asXml(model, "val", AS.val2, AS.cat2, horizontaal ? "t" : "r", { titel: model.asTitelY2, notatie, kruist: "max", tussen, as: model.asY2 })
+      : "";
   const ids = (a: number, b: number) => v("axId", a) + v("axId", b);
+  /** Eén groep voor de eerste as en, als er reeksen op de tweede as staan, nog een. */
+  const groepen = (maak: (kies: (i: number) => boolean, assen: string) => string) =>
+    maak(opEerste, ids(AS.cat, AS.val)) + (dubbel ? maak(opTweede, ids(AS.cat2, AS.val2)) : "");
   switch (s) {
     case "kolom":
     case "kolomGestapeld":
     case "kolom100":
     case "staaf": {
       const groepering = s === "kolomGestapeld" ? "stacked" : s === "kolom100" ? "percentStacked" : "clustered";
-      return `<c:barChart>${v("barDir", s === "staaf" ? "bar" : "col")}${v("grouping", groepering)}${v("varyColors", 0)}${reeksen("bar")}${labelsXml(model, false)}${v("gapWidth", 80)}${groepering === "clustered" ? v("overlap", -10) : v("overlap", 100)}${ids(AS.cat, AS.val)}</c:barChart>${assen(s === "staaf", "between", s === "kolom100")}`;
+      return (
+        groepen((kies, as) => `<c:barChart>${v("barDir", s === "staaf" ? "bar" : "col")}${v("grouping", groepering)}${v("varyColors", 0)}${reeksen("bar", kies)}${labelsXml(model, false)}${v("gapWidth", 80)}${groepering === "clustered" ? v("overlap", -10) : v("overlap", 100)}${as}</c:barChart>`) +
+        assen(s === "staaf", "between", s === "kolom100") +
+        assen2(s === "staaf")
+      );
     }
     case "lijn":
     case "lijnMarkering":
-      return `<c:lineChart>${v("grouping", "standard")}${v("varyColors", 0)}${reeksen("line", 0, undefined, s === "lijnMarkering")}${labelsXml(model, false)}${v("marker", 1)}${ids(AS.cat, AS.val)}</c:lineChart>${assen()}`;
+      return (
+        groepen((kies, as) => `<c:lineChart>${v("grouping", "standard")}${v("varyColors", 0)}${reeksen("line", kies, s === "lijnMarkering")}${labelsXml(model, false)}${v("marker", 1)}${as}</c:lineChart>`) +
+        assen() +
+        assen2()
+      );
     case "vlak":
-      return `<c:areaChart>${v("grouping", "standard")}${v("varyColors", 0)}${reeksen("area")}${labelsXml(model, false)}${ids(AS.cat, AS.val)}</c:areaChart>${assen(false, "midCat")}`;
+      return (
+        groepen((kies, as) => `<c:areaChart>${v("grouping", "standard")}${v("varyColors", 0)}${reeksen("area", kies)}${labelsXml(model, false)}${as}</c:areaChart>`) +
+        assen(false, "midCat") +
+        assen2(false, "midCat")
+      );
     case "taart":
-      return `<c:pieChart>${v("varyColors", 1)}${reeksen("pie", 0, 1)}${labelsXml(model, true)}${v("firstSliceAng", 0)}</c:pieChart>`;
+      return `<c:pieChart>${v("varyColors", 1)}${reeksen("pie", (i) => i === 0)}${labelsXml(model, true)}${v("firstSliceAng", 0)}</c:pieChart>`;
     case "ring":
-      return `<c:doughnutChart>${v("varyColors", 1)}${reeksen("pie")}${labelsXml(model, true)}${v("firstSliceAng", 0)}${v("holeSize", 55)}</c:doughnutChart>`;
+      return `<c:doughnutChart>${v("varyColors", 1)}${reeksen("pie", () => true)}${labelsXml(model, true)}${v("firstSliceAng", 0)}${v("holeSize", 55)}</c:doughnutChart>`;
     case "spreiding":
       return (
-        `<c:scatterChart>${v("scatterStyle", "lineMarker")}${v("varyColors", 0)}${reeksen("scatter", 0, undefined, true)}${labelsXml(model, false)}${ids(AS.cat, AS.val)}</c:scatterChart>` +
+        groepen((kies, as) => `<c:scatterChart>${v("scatterStyle", "lineMarker")}${v("varyColors", 0)}${reeksen("scatter", kies, true)}${labelsXml(model, false)}${as}</c:scatterChart>`) +
         asXml(model, "val", AS.cat, AS.val, "b", { titel: model.asTitelX, notatie: "General", tussen: "midCat" }) +
-        asXml(model, "val", AS.val, AS.cat, "l", { titel: model.asTitelY, raster: model.rasterlijnen, notatie, tussen: "midCat" })
+        asXml(model, "val", AS.val, AS.cat, "l", { titel: model.asTitelY, raster: model.rasterlijnen, notatie, tussen: "midCat", as: model.asY }) +
+        (dubbel
+          ? asXml(model, "val", AS.cat2, AS.val2, "b", { verborgen: true, notatie: "General", tussen: "midCat" }) +
+            asXml(model, "val", AS.val2, AS.cat2, "r", { titel: model.asTitelY2, notatie, kruist: "max", tussen: "midCat", as: model.asY2 })
+          : "")
       );
-    case "combinatie": {
-      const n = model.reeksen.length;
+    case "combinatie":
       return (
-        `<c:barChart>${v("barDir", "col")}${v("grouping", "clustered")}${v("varyColors", 0)}${reeksen("bar", 0, n - 1)}${labelsXml(model, false)}${v("gapWidth", 80)}${v("overlap", -10)}${ids(AS.cat, AS.val)}</c:barChart>` +
-        `<c:lineChart>${v("grouping", "standard")}${v("varyColors", 0)}${reeksen("line", n - 1, n, true)}${labelsXml(model, false)}${v("marker", 1)}${ids(AS.cat2, AS.val2)}</c:lineChart>` +
+        `<c:barChart>${v("barDir", "col")}${v("grouping", "clustered")}${v("varyColors", 0)}${reeksen("bar", opEerste)}${labelsXml(model, false)}${v("gapWidth", 80)}${v("overlap", -10)}${ids(AS.cat, AS.val)}</c:barChart>` +
+        `<c:lineChart>${v("grouping", "standard")}${v("varyColors", 0)}${reeksen("line", opTweede, true)}${labelsXml(model, false)}${v("marker", 1)}${ids(AS.cat2, AS.val2)}</c:lineChart>` +
         assen() +
-        asXml(model, "cat", AS.cat2, AS.val2, "b", { verborgen: true }) +
-        asXml(model, "val", AS.val2, AS.cat2, "r", { titel: model.asTitelY2, notatie, kruist: "max" })
+        assen2()
       );
-    }
   }
 }
 
@@ -378,6 +411,28 @@ function decimalenUit(notatie?: string) {
   if (/^(General|Standaard)$/i.test(notatie)) return null;
   return m ? m[1].length : 0;
 }
+/** De notatie die `getalnotatie` uit het aantal decimalen maakt. */
+const STANDAARDNOTATIE = /^#,##0(\.0+)?$/;
+/** Grenzen, hoofdeenheid en een eigen getalnotatie van een waardeas. */
+function leesAs(sleutel: "asY" | "asY2", as: XmlElement | null, procent: boolean) {
+  if (!as) return {};
+  const getal = (el: XmlElement | null) => {
+    const w = attr(el, "val");
+    return w && w.trim() !== "" && Number.isFinite(Number(w)) ? Number(w) : undefined;
+  };
+  const schaal = kind(as, "scaling"), fmt = kind(as, "numFmt"), code = attr(fmt, "formatCode");
+  // De notatie die uit het aantal decimalen volgt (of procenten bij 100%) is geen eigen keuze.
+  const eigen =
+    code && attr(fmt, "sourceLinked") !== "1" && decimalenUit(code) !== null &&
+    !STANDAARDNOTATIE.test(code) && !(procent && code === "0%");
+  const instelling = asInstelling({
+    min: getal(kind(schaal, "min")),
+    max: getal(kind(schaal, "max")),
+    stap: getal(kind(as, "majorUnit")),
+    notatie: eigen && code ? code : undefined,
+  });
+  return instelling ? { [sleutel]: instelling } : {};
+}
 const AAN = (el: XmlElement | null) => !!el && attr(el, "val") !== "0" && attr(el, "val") !== "false";
 
 /** Leest een grafiek zo ver als ons model reikt. */
@@ -459,7 +514,16 @@ export function leesGrafiekXml(xml: string): GelezenGrafiek {
   else if (groepen.length === 2 && groepen[0] === "lineChart" && groepen[1] === "barChart") {
     soort = "combinatie";
     waarschuwingen.push(i18next.t("charts:read.warnings.linesAfterColumns"));
-  } else if (groepen.length > 1 && !reden)
+  }
+  // Twee groepen van dezelfde soort op eigen assen: de tweede groep staat op de tweede waardeas.
+  const asIds = (g: XmlElement) => kinderen(g, "axId").map((a) => attr(a, "val") ?? "");
+  const dubbel =
+    groepen.length === 2 &&
+    groepen[0] === groepen[1] &&
+    kanTweedeAs(soort) &&
+    asIds(groepenEl[0]).join() !== asIds(groepenEl[1]).join() &&
+    attr(kind(groepenEl[0], "barDir"), "val") === attr(kind(groepenEl[1], "barDir"), "val");
+  if (groepen.length > 1 && soort !== "combinatie" && !dubbel && !reden)
     reden = i18next.t("charts:read.reasons.unsupportedCombination");
   if (soort === "combinatie" && kinderen(groepenEl[groepen.indexOf("lineChart")], "ser").length > 1)
     waarschuwingen.push(i18next.t("charts:read.warnings.lastSeriesAsLine"));
@@ -491,7 +555,7 @@ export function leesGrafiekXml(xml: string): GelezenGrafiek {
     }
     const waarden = Array.from({ length: categorieen.length }, (_, k) => val.getal[k] ?? null);
     const naam = reeksNaam(ser, i);
-    reeksen.push({ naam: naam.naam, naamRef: naam.ref, waarden, waardenRef: val.ref, kleur: reeksKleur(ser), ...(kind(ser, "trendline") ? { trendlijnen: leesTrendlijnen(ser, xml) } : {}) });
+    reeksen.push({ naam: naam.naam, naamRef: naam.ref, waarden, waardenRef: val.ref, kleur: reeksKleur(ser), ...(dubbel && ser.ouder === groepenEl[1] ? { tweedeAs: true } : {}), ...(kind(ser, "trendline") ? { trendlijnen: leesTrendlijnen(ser, xml) } : {}) });
     if (val.getal.length > categorieen.length) waarschuwingen.push(i18next.t("charts:read.warnings.moreValuesThanCategories", { name: naam.naam }));
   });
   if (!series.length && !reden) reden = i18next.t("charts:read.reasons.noSeries");
@@ -503,7 +567,20 @@ export function leesGrafiekXml(xml: string): GelezenGrafiek {
   const valAssen = kinderen(plot, "valAx");
   const zichtbaar = (a: XmlElement) => !AAN(kind(a, "delete"));
   let asX: XmlElement | null = null, asY: XmlElement | null = null, asY2: XmlElement | null = null;
-  if (soort === "spreiding") {
+  const staand = (a: XmlElement) => ["l", "r"].includes(attr(kind(a, "axPos"), "val") ?? "");
+  if (dubbel) {
+    const bij = (g: XmlElement) => valAssen.filter((a) => asIds(g).includes(attr(kind(a, "axId"), "val") ?? ""));
+    const a1 = bij(groepenEl[0]), a2 = bij(groepenEl[1]);
+    if (soort === "spreiding") {
+      asX = a1.find((a) => !staand(a)) ?? a1[0] ?? null;
+      asY = a1.find((a) => a !== asX) ?? null;
+      asY2 = a2.find(staand) ?? a2[1] ?? null;
+    } else {
+      asX = catAssen.find(zichtbaar) ?? catAssen[0] ?? null;
+      asY = a1[0] ?? null;
+      asY2 = a2[0] ?? null;
+    }
+  } else if (soort === "spreiding") {
     asX = valAssen.find((a) => ["b", "t"].includes(attr(kind(a, "axPos"), "val") ?? "")) ?? valAssen[0] ?? null;
     asY = valAssen.find((a) => a !== asX) ?? null;
   } else {
@@ -516,6 +593,8 @@ export function leesGrafiekXml(xml: string): GelezenGrafiek {
   const labels = dLbls.some((d) => !AAN(kind(d, "delete")) && (AAN(kind(d, "showVal")) || AAN(kind(d, "showPercent"))));
   const decimalen =
     decimalenUit(attr(dLbls.map((d) => kind(d, "numFmt")).find(Boolean), "formatCode")) ??
+    // Eerst een as met de standaardnotatie: een eigen notatie zegt niets over de labels.
+    decimalenUit([asY, asY2].map((a) => attr(kind(a, "numFmt"), "formatCode") ?? "").find((c) => STANDAARDNOTATIE.test(c))) ??
     decimalenUit(attr(kind(asY, "numFmt"), "formatCode")) ??
     0;
 
@@ -530,6 +609,8 @@ export function leesGrafiekXml(xml: string): GelezenGrafiek {
     rasterlijnen: valAssen.some((a) => !!kind(a, "majorGridlines")),
     gegevenslabels: labels,
     decimalen: Math.min(decimalen, 6),
+    ...leesAs("asY", asY, soort === "kolom100"),
+    ...leesAs("asY2", asY2, false),
     categorieen,
     categorieenRef,
     reeksen,

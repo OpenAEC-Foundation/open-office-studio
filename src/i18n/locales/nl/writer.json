@@ -227,6 +227,23 @@
         "roundtripMismatch": "Het resultaat kwam niet overeen met de gewijzigde versie."
       },
       "formattingReplacements": "Ondersteunde verschillen in tekenopmaak verschijnen als een vervanging van dezelfde tekst. Accepteer de wijzigingen voor de nieuwe opmaak of weiger ze voor de oude."
+    },
+    "combine": {
+      "open": "Combineren…",
+      "title": "Documenten combineren",
+      "intro": "Kies het origineel en twee of meer nagekeken exemplaren. De wijzigingen van elke reviewer komen als bijgehouden wijzigingen op eigen naam in één nieuw document.",
+      "copies": "Nagekeken exemplaren",
+      "addFiles": "Bestanden toevoegen…",
+      "reviewer": "Reviewer van {{name}}",
+      "remove": "{{name}} verwijderen",
+      "combine": "Combineren",
+      "resultName": "Gecombineerde wijzigingen",
+      "nothing": "Er zijn geen wijzigingen om te combineren.",
+      "openResult": "Resultaat openen",
+      "report": "Uitkomst per bestand:",
+      "skipped": "Overgeslagen.",
+      "differences": "Verschillen met het origineel: {{number}}.",
+      "conflicts": "Alinea’s waarin de wijzigingen niet naast die van een andere reviewer pasten en zijn weggelaten: {{number}}."
     }
   },
   "editing": {
@@ -685,6 +702,8 @@
     "title": "Lijstopties",
     "bulletTemplate": "Opsomming {{symbol}}",
     "bullets": "Opsommingsteken",
+    "customBullet": "Eigen teken",
+    "pictureBullet": "Afbeelding als opsommingsteken…",
     "numberFormat": "Nummernotatie",
     "multilevel": "Lijst met meerdere niveaus",
     "numbering": "Nummering",
@@ -696,13 +715,23 @@
     "startAt": "Beginnen bij",
     "restartAt": "Opnieuw beginnen bij",
     "startValue": "Beginwaarde",
+    "indentPerLevel": "Inspringing per niveau",
+    "levelPositions": "Positie per niveau",
+    "textIndent": "Tekst inspringen",
+    "numberPosition": "Positie van nummer",
     "reloadNotice": "Een nieuwe notatie of opnieuw beginnen wordt in het bestand gezet. Het document wordt daarna opnieuw geladen; eerdere stappen kun je dan niet meer ongedaan maken.",
     "notAvailable": "Nieuwe notaties zijn hier niet beschikbaar.",
+    "headings": "Koppen",
+    "numberHeadings": "Koppen nummeren",
+    "removeHeadingNumbering": "Kopnummering verwijderen",
+    "headingsHint": "Koppelt een nummering 1 / 1.1 / 1.1.1 aan de kopstijlen, zodat elke kop een nummer krijgt. Het document wordt daarna opnieuw geladen; eerdere stappen kun je dan niet meer ongedaan maken.",
     "errors": {
       "noPreviousList": "Er is geen eerdere lijst om bij aan te sluiten.",
       "unknownFormat": "Onbekende lijstnotatie.",
       "notInList": "Zet de cursor eerst in een lijst om opnieuw te nummeren.",
-      "numberingMissing": "De nummering van deze lijst staat niet in het document."
+      "numberingMissing": "De nummering van deze lijst staat niet in het document.",
+      "noHeadingStyles": "Dit document heeft geen kopstijlen om te nummeren.",
+      "pictureUnsupported": "Kies een PNG-, JPEG- of GIF-afbeelding."
     }
   },
   "menu": {
@@ -937,6 +966,10 @@
       "updateHint": "Inhoudsopgave bijwerken: alleen paginanummers of de hele tabel",
       "defaultTitle": "Inhoudsopgave",
       "shortTitle": "Inhoud",
+      "listOfFigures": "Lijst met figuren",
+      "listOfTables": "Lijst met tabellen",
+      "captionListHint": "Eén regel per bijschrift met paginanummer; een bestaande lijst wordt bijgewerkt",
+      "noCaptions": "Geen bijschriften gevonden. Voeg bijschriften in en werk de lijst bij.",
       "noHeadings": "Geen koppen gevonden. Geef titels een kopstijl (Kop 1, Kop 2 …) en werk de inhoudsopgave bij.",
       "dialog": {
         "title": "Inhoudsopgave",
@@ -1060,6 +1093,8 @@
       "tocUpToDate": "De inhoudsopgave is al actueel.",
       "tocPageNumbersUpdated": "Paginanummers van de inhoudsopgave bijgewerkt",
       "tocUpdated": "Inhoudsopgave bijgewerkt",
+      "captionListInserted": "Lijst ingevoegd",
+      "captionListUpdated": "Lijst bijgewerkt",
       "tocRemoved": "Inhoudsopgave verwijderd",
       "footnoteInserted": "Voetnoot ingevoegd",
       "endnoteInserted": "Eindnoot ingevoegd",
@@ -1088,6 +1123,7 @@
       "columnBreakBodyOnly": "Een kolomeinde kan alleen in de hoofdtekst.",
       "tocExists": "Dit document heeft al een inhoudsopgave. Gebruik ‘Bijwerken’ of verwijder die eerst.",
       "tocBodyOnly": "Een inhoudsopgave kan alleen in de hoofdtekst. Zet de cursor in de tekst.",
+      "captionListBodyOnly": "Een lijst kan alleen in de hoofdtekst. Zet de cursor in de tekst.",
       "noToc": "Dit document heeft geen inhoudsopgave.",
       "pageNumberUseCursor": "Gebruik voor de cursorpositie het invoegen bij de cursor.",
       "noSectionForPageNumber": "Er is geen sectie om het paginanummer in te zetten.",
@@ -1624,6 +1660,8 @@
       "alignBottom": "Onder",
       "alignBottomTip": "Celinhoud onderaan uitlijnen",
       "cellMargins": "Celmarges",
+      "wrap": "Tekstterugloop",
+      "wrapTip": "Tekst rond de tabel laten lopen en de plek van de tabel kiezen",
       "sort": "Sorteren",
       "sortTip": "Rijen sorteren op een of meer kolommen",
       "repeatHeader": "Kopregels herhalen",
@@ -1669,6 +1707,16 @@
       "bottom": "Onder",
       "left": "Links",
       "right": "Rechts"
+    },
+    "wrap": {
+      "title": "Tekstterugloop rond de tabel",
+      "none": "Geen",
+      "around": "Rondom",
+      "position": "Horizontale positie (ten opzichte van de marge)",
+      "left": "Links",
+      "center": "Gecentreerd",
+      "right": "Rechts",
+      "distance": "Afstand tot omringende tekst"
     },
     "sort": {
       "title": "Sorteren",

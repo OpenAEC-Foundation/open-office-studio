@@ -5,6 +5,7 @@ import { XlsxEditor, type XlsxEditorApi } from "@betteroffice/xlsx-react";
 import { PptxEditor, type PptxEditorApi } from "@betteroffice/pptx-react";
 import { PresentatieOpenwijze } from "./presentatie/PresentatieOpenwijze";
 import { werkDianummersBij } from "./presentatie/dianummers";
+import { useAfbeeldingNeerzetten } from "./presentatie/useAfbeeldingNeerzetten";
 import { metRijkeNotities } from "./presentatie/notitiesSessie";
 import { RijkeNotitiesPaneel } from "./presentatie/RijkeNotitiesPaneel";
 import type { PptxFontFace } from "@betteroffice/pptx";
@@ -25,6 +26,7 @@ import {
   registreerWijziging,
 } from "./lint/editorApi";
 import { bereidStructuurBeveiliging } from "./rekenblad/structuurbeveiliging";
+import { registreerWerkmap } from "./rekenblad/bladNaarWerkmap";
 import { installeerValidatie } from "./rekenblad/gegevensvalidatie";
 import { laadTabellen } from "./rekenblad/tabellen";
 import { bereidTabelweergave } from "./rekenblad/tabelweergave";
@@ -33,6 +35,7 @@ import { installeerBladBeveiliging, installeerBeveiligdeSelectie } from "./reken
 import { bereidVoorwaardelijkeWeergave } from "./rekenblad/voorwaardelijke-weergave";
 import { bereidBladEigenschappen } from "./rekenblad/bladEigenschappen";
 import { bereidGroepen } from "./rekenblad/groepsbediening";
+import { installeerBladgroep } from "./rekenblad/bladgroep";
 import { metBeginregio } from "./rekenblad/werkmapregio";
 import { intlLocale } from "./i18n/config";
 import { useHerladen } from "./grafieken/ui/herladen";
@@ -51,6 +54,7 @@ import { DocumentLettertypen } from "./lettertypen/context";
 import { tekstSelectiePlugin } from "./lettertypen/koppeling";
 import { installeerFontCitering } from "./lettertypen/canvasFont";
 import { useTekstSpelling } from "./spelling/tekst/useTekstSpelling";
+import { SplitsVenster } from "./rekenblad/SplitsVenster";
 import { useRekenbladSpelling } from "./spelling/rekenblad/useRekenbladSpelling";
 import { usePresentatieSpelling } from "./spelling/presentatie/usePresentatieSpelling";
 import { TEKST_PLUGINS } from "./tekst/gedeeld/markering";
@@ -61,6 +65,7 @@ import { leesBewaardeInstellingen } from "./instellingen";
 import { noteerNieuweOpmerkingInitialen } from "./tekst/opmerkingen/initialen";
 import { herstelLijstvervolg } from "./tekst/lijst/vervolg";
 import { laadTekenobjecten, metTekenAnkers } from "./rekenblad/tekenAnkers";
+import { laadGrafiekbladen } from "./grafieken/ui/Grafiekblad";
 import { maakMarkeringenPlugin } from "./tekst/pagina/Markeringen";
 import { bereidTekstOpslagVoor } from "./tekst/gedeeld/opslagvoorbereiding";
 import { useSamen, useSamenVerbinding } from "./samen/samen";
@@ -256,7 +261,16 @@ export default function OfficeEditor(props: EditorProps) {
   );
   // Selectie en huidige dia voor de statusbalk.
   useRekenbladStatus(rekenbladApi, props.zichtbaar !== false);
+  // Andere werkmappen kunnen een blad naar deze werkmap kopiëren (#61); niet bij meekijken.
+  useEffect(
+    () =>
+      rekenbladApi && !meekijken
+        ? registreerWerkmap(rekenbladApi, () => recent.current.naam)
+        : undefined,
+    [rekenbladApi, meekijken],
+  );
   usePresentatieStatus(presentatieApi, props.zichtbaar !== false);
+  useAfbeeldingNeerzetten(presentatieApi, props.zichtbaar !== false, (f) => recent.current.fout(f));
   // Opslaan als gebruikt het actieve blad, de huidige dia en het afdrukvenster.
   useEffect(() => {
     if (props.zichtbaar === false) return;
@@ -397,6 +411,8 @@ export default function OfficeEditor(props: EditorProps) {
       bereidBladEigenschappen(api.handle, herladenRecent.current.bytes);
       bereidVoorwaardelijkeWeergave(api.handle);
       bereidGroepen(api.handle, herladenRecent.current.bytes);
+      // Na validatie en beveiliging, zodat die ook de groepsbewerking toetsen.
+      installeerBladgroep(api.handle);
       bereidRasterWeergave(api, herladenRecent.current.bytes, recent.current.naam);
       setRekenbladApi(api);
       const stopWijziging = registreerWijziging(api.handle, () =>
@@ -433,6 +449,7 @@ export default function OfficeEditor(props: EditorProps) {
       });
       laadFiltersUitBestand(api, herladenRecent.current.bytes);
       laadTekenobjecten(api.handle, herladenRecent.current.bytes);
+      laadGrafiekbladen(api.handle, herladenRecent.current.bytes);
       herladenRecent.current.naXlsx(api);
       return () => {
         stopWijziging();
@@ -576,10 +593,12 @@ export default function OfficeEditor(props: EditorProps) {
                   <RekenbladRibbon
                     bestand={props.bestandsmenu}
                     zoomKoppeling={zoomKoppeling}
+                    splitsSleutel={props.naam}
                   />
                 }
               />
               <RekenbladKoppen host={rekenbladHost} api={rekenbladApi} laag={rekenbladLaag} />
+              <SplitsVenster host={rekenbladHost} api={rekenbladApi} laag={rekenbladLaag} sleutel={props.naam} />
               {rekenbladSpelling.element}
               {samenLabel}
             </div>

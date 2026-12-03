@@ -1,11 +1,13 @@
 import { readFileSync } from "node:fs";
 import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { attr, elementen, kind, leesXml } from "../grafieken/xml";
 import {
   leesMedia,
   mediaFormaat,
   voegMediaToe,
+  voegVideokoppelingToe,
+  videoKoppeling,
   wijzigMedia,
   STANDAARD_MEDIA,
 } from "./media";
@@ -215,6 +217,53 @@ describe("ingesloten presentatiemedia (#85)", () => {
       bytes: null,
       extern: true,
     });
+  });
+  it("koppelt een online video als externe relatie met poster, zonder netwerkverzoek", () => {
+    const fetch = vi.fn();
+    vi.stubGlobal("fetch", fetch);
+    const url = "https://video.example.org/kijk?v=a&b=1",
+      voor = unzipSync(bron()),
+      b = voegVideokoppelingToe(bron(), 0, ` ${url} `, png, STANDAARD_MEDIA),
+      na = unzipSync(b);
+    vi.unstubAllGlobals();
+    expect(fetch).not.toHaveBeenCalled();
+    const rels = leesXml(strFromU8(na["ppt/slides/_rels/slide1.xml.rels"])),
+      rel = elementen(rels).filter((r) => attr(r, "TargetMode") === "External");
+    expect(rel).toHaveLength(1);
+    expect(attr(rel[0], "Target")).toBe(url);
+    expect(attr(rel[0], "Type")).toMatch(/\/relationships\/video$/);
+    expect(
+      Object.keys(na)
+        .filter((k) => !(k in voor))
+        .sort(),
+    ).toEqual(["ppt/media/oos-poster1.png"]);
+    expect(leesMedia(b, 0)).toMatchObject([
+      { naam: url, soort: "video", extern: true, bytes: null, poster: png },
+    ]);
+    // Opnieuw inpakken na een andere bewerking behoudt de koppeling.
+    const later = unzipSync(voeg(b));
+    expect(strFromU8(later["ppt/slides/_rels/slide1.xml.rels"])).toContain(
+      'Target="https://video.example.org/kijk?v=a&amp;b=1" TargetMode="External"',
+    );
+    expect(leesMedia(zipSync(later), 0).map((m) => m.extern)).toEqual([
+      true,
+      false,
+    ]);
+  });
+  it.each([
+    "http://video.example.org/a",
+    "ftp://video.example.org/a",
+    "javascript:alert(1)",
+    "video.example.org/a",
+    "https://localhost/a",
+    "https://naam:geheim@video.example.org/a",
+    "",
+    `https://video.example.org/${"a".repeat(2048)}`,
+  ])("weigert het videoadres %s", (adres) => {
+    expect(() => videoKoppeling(adres)).toThrow("invalidUrl");
+    expect(() =>
+      voegVideokoppelingToe(bron(), 0, adres, png, STANDAARD_MEDIA),
+    ).toThrow("invalidUrl");
   });
   it.each([-1, NaN, Infinity, 1.1])("weigert ongeldig volume %s", (volume) => {
     const b = voeg(),

@@ -9,6 +9,7 @@ import {
   bladTabKleur,
   bladToestand,
 } from "./bladEigenschappen";
+import { bladgroep } from "./bladgroep";
 
 export type BladEigenschapActie = "verbergen" | "zichtbaar" | "kleur";
 export function BladEigenschappenVenster({
@@ -25,6 +26,9 @@ export function BladEigenschappenVenster({
   const [info] = useState(() => api.handle.sheetInfo()),
     [versie] = useState(() => api.handle.version());
   const [bladen] = useState(() => bladEigenschappen(api.handle));
+  /** Verbergen en tabkleur gelden voor alle bladen van een groep. */
+  const [groep] = useState(() => bladgroep(api.handle));
+  const doelen = groep.length ? groep : [info.activeSheet];
   const verborgen = bladen
     .map((b, index) => ({ ...b, index }))
     .filter((b) => b.verborgen && !b.zeerVerborgen);
@@ -37,7 +41,7 @@ export function BladEigenschappenVenster({
     [bezig, setBezig] = useState(false);
   const kan =
     actie === "verbergen"
-      ? bladen.filter((b) => !b.verborgen).length > 1
+      ? bladen.filter((b) => !b.verborgen).length > doelen.length
       : actie === "zichtbaar"
         ? verborgen.length > 0
         : true;
@@ -69,16 +73,19 @@ export function BladEigenschappenVenster({
             let nieuw: Uint8Array,
               actief = info.activeSheet;
             if (actie === "kleur")
-              nieuw = bladTabKleur(
+              nieuw = doelen.reduce(
+                (b, i) => bladTabKleur(b, i, geen ? null : kleur),
                 bytes,
-                info.activeSheet,
-                geen ? null : kleur,
               );
-            else {
+            else if (actie === "verbergen") {
+              nieuw = bytes;
+              for (const i of doelen)
+                ({ bytes: nieuw, actief } = bladToestand(nieuw, i, true, actief));
+            } else {
               const result = bladToestand(
                 bytes,
-                actie === "zichtbaar" ? index : info.activeSheet,
-                actie === "verbergen",
+                index,
+                false,
                 info.activeSheet,
               );
               nieuw = result.bytes;
@@ -95,9 +102,11 @@ export function BladEigenschappenVenster({
       >
         {actie === "verbergen" && (
           <p>
-            {t("sheetProperties.hideQuestion", {
-              name: info.sheetNames[info.activeSheet],
-            })}
+            {groep.length
+              ? t("sheetProperties.hideQuestionGroup", { number: groep.length })
+              : t("sheetProperties.hideQuestion", {
+                  name: info.sheetNames[info.activeSheet],
+                })}
           </p>
         )}
         {actie === "zichtbaar" && (

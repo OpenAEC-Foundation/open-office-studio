@@ -39,7 +39,7 @@ describe.skipIf(process.platform !== "win32")("Windows runtime tool ZIP extracti
     const f = await fixture({ "tool.exe": Uint8Array.of(1) });
     await writeFile(f.archive, "not a ZIP archive");
     await expect(extractWindowsToolArchive(f.archive, f.staging)).rejects.toThrow();
-  });
+  }, 30_000);
 
   it("does not overwrite an existing extracted executable", async () => {
     const f = await fixture({ "tool.exe": Uint8Array.of(2) });

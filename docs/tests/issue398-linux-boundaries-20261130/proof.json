@@ -1,0 +1,143 @@
+{
+  "status": "SMALL_WRITER_PRODUCT_PROPOSAL_LOCAL_UNITS_PASS_NATIVE_C3_PENDING",
+  "issue": 398,
+  "baseSource": "fe4796f778524115e3769fcb88059b0588684d52",
+  "baseTree": "51d9867740b7cafc461dd9729d336f4c52001d9b",
+  "version": "2026.48.2",
+  "pureProductCommit": "cdbd970f09d546e851736f719ec9d90e16fb41e1",
+  "productFiles": [
+    "src/tekst/bewerken/woordwissen.ts"
+  ],
+  "addedProductLines": 18,
+  "canonicalProductHelperSha256": "163ed30ce03ba02f62e818003ebfb3d52015a5a5038f6c6810884ac39c38e768",
+  "testedWorkingHelperSha256": "d064e3044432a1f4e7b43eb1f5c817b6294b452ed95e5261644ee782c8999b51",
+  "workingCodeEqualAfterOnlyCRLFNormalization": true,
+  "defaultBodyAndModifierFunctionUnchanged": true,
+  "unchangedBridgeQueueAndPresentationFiles": [
+    {
+      "path": "scripts/tekst-woordwissen.ts",
+      "canonicalSha256": "b0b2d1aad9b016d5ebbf946796ff4c5fe72d23c98e0abd8d972941b55c890635",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/tekstengine-compatibiliteit.ts",
+      "canonicalSha256": "e20a86d5eb0a1fde6ad59002ad6a12f4504dd385e69e485c5d8460b58f28e8b0",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/presentatie-woordwissen.ts",
+      "canonicalSha256": "ad11ba47e172e7c559944cdb2e70f280849d406e4c7e4dced9b100faeb09769a",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/presentatieengine-compatibiliteit.ts",
+      "canonicalSha256": "c5dbfa481e9bb6ba21a0ba63c432f82597b3c4e7de9569976670285d27a976de",
+      "unchanged": true
+    }
+  ],
+  "existingLinuxEvidenceCommit": "8775cbff7d0d064aa07c9a23508215120904b257",
+  "existingLinuxExecutionRun": "46413205060",
+  "existingLinuxWebKit": "2.50.4-0ubuntu0.22.04.1",
+  "sealedNativeFieldReferences": 9,
+  "sealedRawSha256": "e1d1608698a6a19c8b53479bb094361147afce6844393e932ab2b2672942a3b2",
+  "beforeNativeVectorReplay": {
+    "pass": 7,
+    "fail": 2
+  },
+  "afterNativeVectorReplay": {
+    "pass": 9,
+    "fail": 0
+  },
+  "originalWindowsVectors": {
+    "pass": 14,
+    "fail": 0
+  },
+  "existingSavedC2MismatchesIndependentlyRead": [
+    {
+      "case": "punctuation",
+      "existingSourceFile": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-linux-c2-reference-20261130\\.local\\linux-c2-lifecycle-46413205060\\proof\\linux-candidate-482-native\\writer-punctuation.docx",
+      "originalSavedDocxSha256": "11da909f780c3e3ee79d0df9857937f8d02ad01940349c81d0f5d513e70c04f0",
+      "originalXmlSha256": "71df8a82d1076eff595973d3a75c67f1ed318df8ad34c41bf7664df9d3c59967",
+      "actualC2SavedText": "woord",
+      "sealedFieldExpectedText": "",
+      "oldHelperReplayMatchesSavedC2": true
+    },
+    {
+      "case": "emoji",
+      "existingSourceFile": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-linux-c2-reference-20261130\\.local\\linux-c2-lifecycle-46413205060\\proof\\linux-candidate-482-native\\writer-emoji.docx",
+      "originalSavedDocxSha256": "cc749ff102f8ea6a45516c39edddf0529d7ce2f82beaf57883cabdc52a276a58",
+      "originalXmlSha256": "9ae1202821712b6e63d48ba4f4037460161ccc2fb6ff15db97991f4709835a25",
+      "actualC2SavedText": "Hoi ",
+      "sealedFieldExpectedText": "",
+      "oldHelperReplayMatchesSavedC2": true
+    }
+  ],
+  "unitCommand": "node node_modules/vitest/vitest.mjs run src/tekst/bewerken/woordwissen.test.ts",
+  "unitResults": {
+    "passed": 44,
+    "failed": 0,
+    "environment": "Vitest node; existing project setup may initialize the existing SDK WASM; not app/native/UI acceptance",
+    "realTransformedSdkCallbacksWithExplicitAdapters": [
+      "selection once",
+      "start-of-story no deletion",
+      "original table-boundary early return only (not actual layout/caret acceptance)",
+      "word count recomputed on current text",
+      "ordinary character route",
+      "existing mixed batch and held replay"
+    ]
+  },
+  "upstreamPolicyReference": {
+    "url": "https://raw.githubusercontent.com/WebKit/WebKit/webkitgtk-2.50.4/Source/WebCore/platform/text/TextBoundaries.cpp",
+    "function": "findNextWordFromIndex backward branch lines59-84",
+    "callerUrl": "https://raw.githubusercontent.com/WebKit/WebKit/webkitgtk-2.50.4/Source/WebCore/editing/VisibleUnits.cpp",
+    "caller": "previousWordPositionBoundary lines639-650",
+    "observedUsing": "primary web.open; no local upstream-byte SHA/apt-source attestation claimed",
+    "interpretation": "Skip backward ICU boundaries until the following UTF-16 code unit is a letter or decimal digit, else start0; sealed punctuation/emoji support that behavior."
+  },
+  "runtimeGate": {
+    "requires": [
+      "window.__TAURI_INTERNALS__ presence",
+      "navigator.platform starts Linux",
+      "AppleWebKit token in UA"
+    ],
+    "rejects": [
+      "Chrome",
+      "Chromium",
+      "Edg",
+      "Firefox"
+    ],
+    "unitUaProfilesSynthetic": true,
+    "exactNativeUaNotInOldSeal": true,
+    "defaultBrowsersWindowsMacRemainUnchanged": true
+  },
+  "gaps": [
+    "Independent review of product proposal",
+    "C3 pinned package/build identity and actual native gate values before keyboard tests",
+    "Real Linux native9vectors+Writer edit/UndoRedo/save/full-exit/freshPIDreopen and XML",
+    "Relevant Windows/macOS/browser regression on one C3 pin; unit defaults are not native passes",
+    "No table caret/layout fix or acceptance; old table observation unresolved",
+    "No new native/app/browser/build/CI/main/tag/publication/issueclose"
+  ],
+  "retained": [
+    {
+      "path": "docs/tests/issue398-linux-boundaries-20261130/retained/replay.json",
+      "bytes": 11143,
+      "sha256": "ee2839e9c7f8468fa56a9f0e37c3512cfe4c1d3e29faa7b0e2f40e79ba40ee9f"
+    },
+    {
+      "path": "docs/tests/issue398-linux-boundaries-20261130/retained/replay.mjs",
+      "bytes": 3436,
+      "sha256": "372e8c7d91d5ade186477df71ad51fb166a9dd558d903f24ae67d31f0876439c"
+    },
+    {
+      "path": "docs/tests/issue398-linux-boundaries-20261130/retained/vitest.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/tests/issue398-linux-boundaries-20261130/retained/vitest.stdout",
+      "bytes": 360,
+      "sha256": "250309cee78ba106834efc4504da2dfc5303a018af7825e9ebcb5d4d2f91c758"
+    }
+  ]
+}

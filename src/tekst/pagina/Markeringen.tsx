@@ -17,6 +17,9 @@ import {
 import type { YrsSession } from "@betteroffice/docx/yrs";
 import { Actie } from "../../Ribbon";
 import { useEditorApi } from "../../lint/editorApi";
+import { useEditorTik } from "../gedeeld/ui";
+import { ankerAlinea } from "../afbeelding/logica";
+import { geselecteerdeAfbeelding } from "../afbeelding/opdrachten";
 import "./markeringen.css";
 
 const standen = new WeakMap<object, boolean>();
@@ -238,6 +241,30 @@ function Markeringen({
     sectieAnkers,
     tik,
   ]);
+  // Anker van de geselecteerde zwevende afbeelding (#49): links naast het
+  // begin van de alinea die het beeld bevat.
+  const selectieTik = useEditorTik();
+  const anker = useMemo(() => {
+    if (!aan || !s || !ed || !context.snapshot.layout) return null;
+    try {
+      const loc = ankerAlinea(geselecteerdeAfbeelding(s));
+      const pos = loc && ed.yrsLocToDisplayPosition(loc);
+      if (pos === null || pos === undefined) return null;
+      const coords = geometry.dom.getCoordinatesForPosition(pos);
+      return (coords && geometry.toOverlayRect({ ...coords, width: 0 })) || null;
+    } catch {
+      return null;
+    }
+  }, [
+    aan,
+    s,
+    ed,
+    context.snapshot.layout,
+    context.snapshot.version,
+    geometry,
+    selectieTik,
+    tik,
+  ]);
   return (
     <div
       ref={laag}
@@ -263,6 +290,18 @@ function Markeringen({
             : "¶"}
         </span>
       ))}
+      {anker && (
+        <span
+          className="writer-ankermarkering"
+          style={{
+            left: anker.x - 16 * geometry.layout.zoom,
+            top: anker.y,
+            fontSize: Math.max(8, 13 * geometry.layout.zoom),
+          }}
+        >
+          ⚓
+        </span>
+      )}
     </div>
   );
 }

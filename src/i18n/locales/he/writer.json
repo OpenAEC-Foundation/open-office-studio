@@ -228,6 +228,23 @@
         "serializationFailed": "The result could not be saved.",
         "roundtripMismatch": "The result did not match the revised version."
       }
+    },
+    "combine": {
+      "open": "שילוב…",
+      "title": "שילוב מסמכים",
+      "intro": "בחרו את המקור ושני עותקים שנסקרו או יותר. השינויים של כל סוקר יופיעו כשינויים במעקב בשמו במסמך חדש אחד.",
+      "copies": "עותקים שנסקרו",
+      "addFiles": "הוספת קבצים…",
+      "reviewer": "הסוקר של {{name}}",
+      "remove": "הסרת {{name}}",
+      "combine": "שילוב",
+      "resultName": "שינויים משולבים",
+      "nothing": "אין שינויים לשילוב.",
+      "openResult": "פתיחת התוצאה",
+      "report": "תוצאה לכל קובץ:",
+      "skipped": "דולג.",
+      "differences": "הבדלים מהמקור: {{number}}.",
+      "conflicts": "פסקאות שבהן השינויים לא התאימו לצד שינויי סוקר אחר והושמטו: {{number}}."
     }
   },
   "editing": {
@@ -685,6 +702,8 @@
     "title": "List Options",
     "bulletTemplate": "Bullet {{symbol}}",
     "bullets": "Bullets",
+    "customBullet": "סמל משלך",
+    "pictureBullet": "תמונה כתבליט…",
     "numberFormat": "Number format",
     "multilevel": "Multilevel list",
     "numbering": "Numbering",
@@ -696,13 +715,23 @@
     "startAt": "Start at",
     "restartAt": "Restart at",
     "startValue": "Start value",
+    "indentPerLevel": "הזחה לכל רמה",
+    "levelPositions": "מיקום לכל רמה",
+    "textIndent": "הזחת טקסט",
+    "numberPosition": "מיקום המספר",
     "reloadNotice": "A new number format or restart is written to the file. The document is then reloaded; earlier steps can no longer be undone.",
     "notAvailable": "New number formats are not available here.",
+    "headings": "כותרות",
+    "numberHeadings": "מספור כותרות",
+    "removeHeadingNumbering": "הסרת מספור הכותרות",
+    "headingsHint": "מקשר מספור 1 / 1.1 / 1.1.1 לסגנונות הכותרת, כך שכל כותרת ממוספרת. לאחר מכן המסמך נטען מחדש; לא ניתן עוד לבטל שלבים קודמים.",
     "errors": {
       "noPreviousList": "There is no previous list to continue.",
       "unknownFormat": "Unknown list format.",
       "notInList": "Place the cursor in a list first to restart numbering.",
-      "numberingMissing": "The numbering of this list is not in the document."
+      "numberingMissing": "The numbering of this list is not in the document.",
+      "noHeadingStyles": "במסמך זה אין סגנונות כותרת למספור.",
+      "pictureUnsupported": "בחרו תמונה בתבנית PNG,‏ JPEG או GIF."
     }
   },
   "menu": {
@@ -937,6 +966,10 @@
       "updateHint": "Update the table of contents: page numbers only or the entire table",
       "defaultTitle": "Table of Contents",
       "shortTitle": "Contents",
+      "listOfFigures": "רשימת איורים",
+      "listOfTables": "רשימת טבלאות",
+      "captionListHint": "שורה אחת לכל כיתוב עם מספר העמוד; רשימה קיימת מתעדכנת",
+      "noCaptions": "לא נמצאו כיתובים. הוסיפו כיתובים ועדכנו את הרשימה.",
       "noHeadings": "No headings found. Give titles a heading style (Heading 1, Heading 2 …) and update the table of contents.",
       "dialog": {
         "title": "Table of Contents",
@@ -1060,6 +1093,8 @@
       "tocUpToDate": "The table of contents is already up to date.",
       "tocPageNumbersUpdated": "Table of contents page numbers updated",
       "tocUpdated": "Table of contents updated",
+      "captionListInserted": "הרשימה נוספה",
+      "captionListUpdated": "הרשימה עודכנה",
       "tocRemoved": "Table of contents removed",
       "footnoteInserted": "Footnote inserted",
       "endnoteInserted": "Endnote inserted",
@@ -1087,6 +1122,7 @@
       "columnBreakBodyOnly": "A column break can only be inserted in the main text.",
       "tocExists": "This document already has a table of contents. Use ‘Update Table’ or remove it first.",
       "tocBodyOnly": "A table of contents can only be inserted in the main text. Place the cursor in the text.",
+      "captionListBodyOnly": "אפשר למקם רשימה רק בגוף הטקסט. מקמו את הסמן בטקסט.",
       "noToc": "This document has no table of contents.",
       "pageNumberUseCursor": "For the current position, use inserting at the cursor.",
       "noSectionForPageNumber": "There is no section to put the page number in.",
@@ -1624,6 +1660,8 @@
       "alignBottom": "Bottom",
       "alignBottomTip": "Align cell contents to the bottom",
       "cellMargins": "Cell Margins",
+      "wrap": "גלישת טקסט",
+      "wrapTip": "הטקסט יזרום סביב הטבלה; בחירת מיקום הטבלה",
       "sort": "Sort",
       "sortTip": "Sort rows by one or more columns",
       "repeatHeader": "Repeat Header Rows",
@@ -1658,6 +1696,16 @@
       "bottom": "Bottom",
       "left": "Left",
       "right": "Right"
+    },
+    "wrap": {
+      "title": "גלישת טקסט סביב הטבלה",
+      "none": "ללא",
+      "around": "מסביב",
+      "position": "מיקום אופקי (ביחס לשוליים)",
+      "left": "שמאל",
+      "center": "ממורכז",
+      "right": "ימין",
+      "distance": "מרחק מהטקסט שמסביב"
     },
     "sort": {
       "title": "Sort",

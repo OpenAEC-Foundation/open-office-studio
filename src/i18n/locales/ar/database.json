@@ -112,6 +112,10 @@
       "buildFailed": "The working copy could not be built: {{error}} You are now viewing the database read-only.",
       "createFailed": "The database could not be created: {{error}}",
       "exportFailed": "Export failed: {{error}}",
+      "importFailed": "فشل الاستيراد: {{error}}",
+      "csvEmpty": "ملف CSV لا يحتوي على بيانات.",
+      "linkFailed": "تعذرت قراءة الملف المرتبط: {{error}}",
+      "linkEmpty": "الملف لا يحتوي على بيانات.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -145,7 +149,11 @@
       "moduleSaved": "Module ‘{{name}}’ saved in the working copy.",
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
-      "tableCreated": "Table ‘{{name}}’ created."
+      "tableCreated": "Table ‘{{name}}’ created.",
+      "csvImported": "تم استيراد ‘{{file}}’ كجدول ‘{{name}}’: الصفوف: {{rows}}، الحقول: {{fields}}.",
+      "linked": "تم ربط ‘{{file}}’ كجدول ‘{{name}}’: الصفوف: {{rows}}.",
+      "linkRefreshed": "تم تحديث ‘{{name}}’ من ‘{{file}}’: الصفوف: {{rows}}.",
+      "unlinked": "أصبح ‘{{name}}’ جدولاً مستقلاً؛ أُزيل الارتباط مع ‘{{file}}’."
     },
     "exportKind": {
       "export": "Export",
@@ -183,6 +191,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "الملفات المرتبطة",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -222,9 +231,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "ملف مرتبط · للقراءة فقط · {{file}}",
+      "unlink": "إلغاء الربط",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "ربط ‘{{file}}’",
+      "name": "اسم الجدول",
+      "sheet": "الورقة",
+      "delimiter": "الفاصل",
+      "delimiterAuto": "تلقائي",
+      "delimiterTab": "علامة جدولة",
+      "header": "الصف الأول يحتوي على أسماء الحقول",
+      "nameTaken": "هذا الاسم مستخدم بالفعل أو يحتوي على حرف غير مسموح به ([ ] ` \")."
     },
     "newTable": "New table",
     "query": {
@@ -262,6 +283,7 @@
       "noUploads": "No uploads · VBA only on request"
     },
     "fileInput": "Choose a database or working copy",
+    "csvInput": "اختيار ملف CSV",
     "closeMessage": "Close message",
     "less": "Less",
     "more": "More",
@@ -327,6 +349,12 @@
     "export": "Export",
     "csv": "CSV",
     "csvTitle": "Current table or query result as CSV",
+    "import": "استيراد",
+    "importCsvTitle": "استيراد ملف CSV كجدول جديد",
+    "link": "ربط",
+    "linkFile": "ملف",
+    "linkFileTitle": "ربط ملف CSV أو جدول بيانات…",
+    "refreshLinksTitle": "إعادة قراءة جميع الملفات المرتبطة",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",
@@ -731,6 +759,17 @@
       "chooseTables": "Choose both tables.",
       "chooseFields": "Choose a field on both sides.",
       "selfReference": "A field cannot refer to itself."
+    },
+    "diagram": {
+      "view": "العرض",
+      "list": "قائمة",
+      "diagram": "مخطط",
+      "label": "مخطط العلاقات",
+      "zoomIn": "تكبير",
+      "zoomOut": "تصغير",
+      "fit": "ملاءمة",
+      "export": "تصدير كصورة",
+      "hint": "اسحب جدولًا لنقله واسحب الخلفية لتحريك العرض. استخدم Ctrl وعجلة الفأرة للتكبير والتصغير."
     }
   },
   "tableView": {
@@ -748,6 +787,10 @@
     "searchPlaceholder": "Search text fields…",
     "addRow": "Add row",
     "refresh": "Refresh",
+    "undo": "تراجع",
+    "redo": "إعادة",
+    "undoFailed": "تعذّر التراجع: {{error}}",
+    "redoFailed": "تعذّرت الإعادة: {{error}}",
     "newRow": "New row",
     "automatic": "(automatic)",
     "datePlaceholder": "dd-mm-yyyy",
@@ -792,7 +835,9 @@
       "deleted": "Field ‘{{field}}’ deleted",
       "added": "Field ‘{{field}}’ added",
       "keySet": "Primary key set to ({{fields}})",
-      "keyRemoved": "Primary key removed"
+      "keyRemoved": "Primary key removed",
+      "indexSet": "تم تعيين فهرس على ‘{{field}}’",
+      "indexRemoved": "تمت إزالة الفهرس عن ‘{{field}}’"
     },
     "changeType": {
       "title": "Change data type",
@@ -822,6 +867,7 @@
       "length": "Length of {{field}}",
       "required": "{{field}} is required",
       "default": "Default value of {{field}}",
+      "index": "فهرسة {{field}}",
       "apply": "Apply change to {{field}}",
       "revert": "Revert change to {{field}}",
       "delete": "Delete {{field}}",
@@ -839,7 +885,13 @@
       "length": "Length",
       "required": "Required",
       "default": "Default Value",
+      "index": "مفهرس",
       "actions": "Actions"
+    },
+    "indexed": {
+      "none": "لا",
+      "duplicates": "نعم (التكرار مسموح)",
+      "unique": "نعم (فريد)"
     },
     "originAccess": "Taken from the Access original",
     "originWorkingCopy": "Created in the working copy",
@@ -883,6 +935,10 @@
       "controlMethodUnsupported": "Method ‘{{method}}’ of control ‘{{control}}’ is not supported (yet)."
     },
     "loadFailed": "The form could not load its data: {{error}}",
+    "listLoadFailed": "تعذّر تحميل خيارات الحقل {{field}}: {{error}}",
+    "subformSaveFirst": "احفظ هذا السجل أولاً؛ بعد ذلك يمكنك إضافة صفوف مرتبطة هنا.",
+    "subformCell": "{{field}}، الصف {{row}}",
+    "subformDeleteRow": "حذف الصف {{row}}",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -913,7 +969,9 @@
       "invalidControlName": "‘{{name}}’ is not a valid control name (no ! . [ or ]).",
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
-      "empty": "Choose at least one field or button."
+      "empty": "Choose at least one field or button.",
+      "listIncomplete": "القائمة المنسدلة للحقل {{field}} غير مكتملة: أدخل الخيارات أو اختر جدولًا وحقل قيمة.",
+      "subformIncomplete": "النموذج الفرعي ‘{{name}}’ غير مكتمل: اختر جدولاً وحقول الربط وحقلاً واحداً على الأقل للعرض."
     }
   },
   "formDesigner": {
@@ -949,7 +1007,27 @@
     "buttonHint": "When clicked, a button runs the VBA procedure {{button}}_Click from the form module.",
     "saveForm": "Save form",
     "saveAndOpen": "Save and open",
-    "buttonNamePlaceholder": "[ButtonName]"
+    "buttonNamePlaceholder": "[ButtonName]",
+    "control": "عنصر التحكم",
+    "controlOf": "عنصر التحكم للحقل {{field}}",
+    "controlTextBox": "مربع نص",
+    "controlListFixed": "قائمة منسدلة (قائمة ثابتة)",
+    "controlListTable": "قائمة منسدلة (من جدول)",
+    "listOptions": "خيارات الحقل {{field}}، خيار واحد في كل سطر",
+    "listTable": "الجدول الذي يحتوي على خيارات الحقل {{field}}",
+    "listValueField": "حقل القيمة للحقل {{field}}",
+    "listDisplayField": "حقل العرض للحقل {{field}}",
+    "chooseTable": "اختر جدولًا…",
+    "chooseValueField": "حقل القيمة…",
+    "chooseDisplayField": "حقل العرض…",
+    "subforms": "النماذج الفرعية",
+    "addSubform": "إضافة نموذج فرعي",
+    "subformTable": "جدول النموذج الفرعي {{number}}",
+    "subformLabel": "تسمية النموذج الفرعي {{number}}",
+    "deleteSubform": "حذف النموذج الفرعي {{number}}",
+    "subformChildField": "حقل الربط في جدول النموذج الفرعي {{number}}",
+    "subformParentField": "حقل الربط في النموذج للنموذج الفرعي {{number}}",
+    "subformFields": "الحقول المعروضة في النموذج الفرعي {{number}}"
   },
   "report": {
     "nameRequired": "Give the report a name.",

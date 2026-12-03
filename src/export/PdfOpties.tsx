@@ -17,6 +17,8 @@ export interface AppPdfKeuze {
   indeling: "dias" | "notities" | "handout";
   /** Bladwijzers uit koppen (Tekst), dia-titels of bladnamen. */
   bladwijzers: boolean;
+  /** Tekst en presentatie: opmerkingen als extra pagina's achteraan; standaard niet in de PDF. */
+  opmerkingen: boolean;
   /** PDF/A-2b voor archivering. */
   pdfa: boolean;
   /** Wachtwoord en rechten (niet samen met PDF/A). */
@@ -35,6 +37,7 @@ export const standaardAppPdf = (): AppPdfKeuze => ({
   omvang: "werkmap",
   indeling: "dias",
   bladwijzers: true,
+  opmerkingen: false,
   pdfa: false,
   beveiligen: false,
   openWachtwoord: "",
@@ -171,6 +174,16 @@ export function PdfOpties(props: {
                 ? t("pdfExport.bookmarksSlides")
                 : t("pdfExport.bookmarksSheets")}
           </label>
+          {(props.soort === "docx" || props.soort === "pptx") && (
+            <label className="opslaanals-vink">
+              <input
+                type="checkbox"
+                checked={keuze.opmerkingen}
+                onChange={(e) => wijzig({ ...keuze, opmerkingen: e.target.checked })}
+              />
+              {t("pdfExport.includeComments")}
+            </label>
+          )}
           <label className="opslaanals-vink" title={t("pdfExport.pdfaInfo")}>
             <input
               type="checkbox"

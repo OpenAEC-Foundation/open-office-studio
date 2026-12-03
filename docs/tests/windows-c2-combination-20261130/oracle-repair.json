@@ -1,0 +1,42 @@
+{
+  "priorReviewPin": "170f57cec5509c1015fe1b47babf353b9557028b",
+  "scope": "QA only; three independent root counterexamples and existing native ownership recheck",
+  "productChanged": false,
+  "nativeExecuted": false,
+  "rootOriginalCounterexampleReceiptSha256": "b4577325dc2a810c029584b48871f6a7eb2a5e5a08ad51032867dcf16fc1eb61",
+  "retainedCounterexamples": [
+    {
+      "path": "qa/windows-c2-combination-20261130/fixtures/oracle-negatives/root-extra-control.docx",
+      "sha256": "24c70e20bacc82c963a4e606db980198148f9d8586a097182980bbcf40730866",
+      "rejected": true
+    },
+    {
+      "path": "qa/windows-c2-combination-20261130/fixtures/oracle-negatives/root-extra-control.pptx",
+      "sha256": "a811c9c42c97ab0b1e1e7a44243749199503c76d4024ce020446313b7a0cf8c0",
+      "rejected": true
+    }
+  ],
+  "repairs": [
+    "Explicit A-fixture inline-control inventories for DOCX body paragraphs and all PPTX text shapes, preserving original text/paragraph/drawing control expectations. Unexpected tab/br/fld/etc fails even when flattened text is equal.",
+    "Strict parser callbacks reject every XML recovery warning/error; expected root namespaces are checked.",
+    "Declared workbook relationship-resolved worksheet maps are complete; exact nonempty cell maps across ALL worksheets retain source, with only first-sheet H1/I1 allowed changes. Extra Z99 in any sheet fails.",
+    "Native helper rechecks current owned executable, OS foreground dialog handle/PID, field PID/ID/keyboard focus immediately before physical path typing and before native Save; typed target and enabled owned Save action rechecked. No refocus/fallback/retry added."
+  ],
+  "validation": {
+    "portableTests": {
+      "passed": 29,
+      "failed": 0,
+      "skipped": 0
+    },
+    "positive": "All6 original frozen A/B fixtures and original converted chord fixture still pass; original fixture package bytes unchanged.",
+    "negative": "Exact root DOCX-tab/PPTX-break binaries reject; extraZ99 rejected in3sheets; malformed DOCX/PPTX/XLSX XML rejects; subtitle inline break rejects.",
+    "powershellParser": "PASS; helper was not executed",
+    "nativeAndPackage": "OPEN; no live package metadata/nonce/host/CI"
+  },
+  "limits": [
+    "No product bug/cause claim",
+    "No allocation from this QA correction",
+    "C1 failed runtime retained unchanged",
+    "Same10min/60sec/25min budgets and process cap16"
+  ]
+}

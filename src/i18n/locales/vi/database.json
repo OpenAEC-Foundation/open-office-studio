@@ -77,6 +77,10 @@
       "buildFailed": "The working copy could not be built: {{error}} You are now viewing the database read-only.",
       "createFailed": "The database could not be created: {{error}}",
       "exportFailed": "Export failed: {{error}}",
+      "importFailed": "Nhập thất bại: {{error}}",
+      "csvEmpty": "Tệp CSV không có dữ liệu.",
+      "linkFailed": "Không đọc được tệp đã liên kết: {{error}}",
+      "linkEmpty": "Tệp không chứa dữ liệu.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -110,7 +114,11 @@
       "moduleSaved": "Module ‘{{name}}’ saved in the working copy.",
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
-      "tableCreated": "Table ‘{{name}}’ created."
+      "tableCreated": "Table ‘{{name}}’ created.",
+      "csvImported": "Đã nhập ‘{{file}}’ thành bảng ‘{{name}}’: {{rows}} hàng, {{fields}} trường.",
+      "linked": "Đã liên kết ‘{{file}}’ thành bảng ‘{{name}}’: {{rows}} hàng.",
+      "linkRefreshed": "Đã làm mới ‘{{name}}’ từ ‘{{file}}’: {{rows}} hàng.",
+      "unlinked": "‘{{name}}’ giờ là một bảng riêng; liên kết với ‘{{file}}’ đã bị gỡ."
     },
     "exportKind": {
       "export": "Export",
@@ -148,6 +156,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "Tệp đã liên kết",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -187,9 +196,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "Tệp đã liên kết · chỉ đọc · {{file}}",
+      "unlink": "Gỡ liên kết",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "Liên kết ‘{{file}}’",
+      "name": "Tên bảng",
+      "sheet": "Trang tính",
+      "delimiter": "Dấu phân cách",
+      "delimiterAuto": "Tự động",
+      "delimiterTab": "Tab",
+      "header": "Hàng đầu tiên chứa tên trường",
+      "nameTaken": "Tên này đã được dùng hoặc chứa ký tự không được phép ([ ] ` \")."
     },
     "newTable": "New table",
     "query": {
@@ -227,6 +248,7 @@
       "noUploads": "No uploads · VBA only on request"
     },
     "fileInput": "Choose a database or working copy",
+    "csvInput": "Chọn tệp CSV",
     "closeMessage": "Close message",
     "less": "Less",
     "more": "More",
@@ -292,6 +314,12 @@
     "export": "Export",
     "csv": "CSV",
     "csvTitle": "Current table or query result as CSV",
+    "import": "Nhập",
+    "importCsvTitle": "Nhập tệp CSV thành bảng mới",
+    "link": "Liên kết",
+    "linkFile": "Tệp",
+    "linkFileTitle": "Liên kết tệp CSV hoặc bảng tính…",
+    "refreshLinksTitle": "Đọc lại tất cả các tệp đã liên kết",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",
@@ -621,6 +649,17 @@
       "chooseTables": "Choose both tables.",
       "chooseFields": "Choose a field on both sides.",
       "selfReference": "A field cannot refer to itself."
+    },
+    "diagram": {
+      "view": "Chế độ xem",
+      "list": "Danh sách",
+      "diagram": "Sơ đồ",
+      "label": "Sơ đồ quan hệ",
+      "zoomIn": "Phóng to",
+      "zoomOut": "Thu nhỏ",
+      "fit": "Vừa khít",
+      "export": "Xuất dưới dạng hình ảnh",
+      "hint": "Kéo một bảng để di chuyển và kéo nền để dịch chuyển chế độ xem. Thu phóng bằng Ctrl và con lăn chuột."
     }
   },
   "tableView": {
@@ -638,6 +677,10 @@
     "searchPlaceholder": "Search text fields…",
     "addRow": "Add row",
     "refresh": "Refresh",
+    "undo": "Hoàn tác",
+    "redo": "Làm lại",
+    "undoFailed": "Hoàn tác thất bại: {{error}}",
+    "redoFailed": "Làm lại thất bại: {{error}}",
     "newRow": "New row",
     "automatic": "(automatic)",
     "datePlaceholder": "dd-mm-yyyy",
@@ -667,7 +710,9 @@
       "deleted": "Field ‘{{field}}’ deleted",
       "added": "Field ‘{{field}}’ added",
       "keySet": "Primary key set to ({{fields}})",
-      "keyRemoved": "Primary key removed"
+      "keyRemoved": "Primary key removed",
+      "indexSet": "Đã đặt chỉ mục trên ‘{{field}}’",
+      "indexRemoved": "Đã xóa chỉ mục trên ‘{{field}}’"
     },
     "changeType": {
       "title": "Change data type",
@@ -697,6 +742,7 @@
       "length": "Length of {{field}}",
       "required": "{{field}} is required",
       "default": "Default value of {{field}}",
+      "index": "Chỉ mục của {{field}}",
       "apply": "Apply change to {{field}}",
       "revert": "Revert change to {{field}}",
       "delete": "Delete {{field}}",
@@ -714,7 +760,13 @@
       "length": "Length",
       "required": "Required",
       "default": "Default Value",
+      "index": "Có chỉ mục",
       "actions": "Actions"
+    },
+    "indexed": {
+      "none": "Không",
+      "duplicates": "Có (cho phép trùng lặp)",
+      "unique": "Có (duy nhất)"
     },
     "originAccess": "Taken from the Access original",
     "originWorkingCopy": "Created in the working copy",
@@ -753,6 +805,10 @@
       "controlMethodUnsupported": "Method ‘{{method}}’ of control ‘{{control}}’ is not supported (yet)."
     },
     "loadFailed": "The form could not load its data: {{error}}",
+    "listLoadFailed": "Không thể tải các lựa chọn cho {{field}}: {{error}}",
+    "subformSaveFirst": "Hãy lưu bản ghi này trước; sau đó bạn có thể thêm các hàng liên quan tại đây.",
+    "subformCell": "{{field}}, hàng {{row}}",
+    "subformDeleteRow": "Xóa hàng {{row}}",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -778,7 +834,9 @@
       "invalidControlName": "‘{{name}}’ is not a valid control name (no ! . [ or ]).",
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
-      "empty": "Choose at least one field or button."
+      "empty": "Choose at least one field or button.",
+      "listIncomplete": "Danh sách thả xuống cho {{field}} chưa đầy đủ: hãy nhập các lựa chọn hoặc chọn một bảng và một trường giá trị.",
+      "subformIncomplete": "Biểu mẫu con ‘{{name}}’ chưa đầy đủ: hãy chọn một bảng, các trường liên kết và ít nhất một trường để hiển thị."
     }
   },
   "formDesigner": {
@@ -814,7 +872,27 @@
     "buttonHint": "When clicked, a button runs the VBA procedure {{button}}_Click from the form module.",
     "saveForm": "Save form",
     "saveAndOpen": "Save and open",
-    "buttonNamePlaceholder": "[ButtonName]"
+    "buttonNamePlaceholder": "[ButtonName]",
+    "control": "Điều khiển",
+    "controlOf": "Điều khiển cho {{field}}",
+    "controlTextBox": "Hộp văn bản",
+    "controlListFixed": "Danh sách thả xuống (danh sách cố định)",
+    "controlListTable": "Danh sách thả xuống (từ bảng)",
+    "listOptions": "Các lựa chọn cho {{field}}, mỗi dòng một lựa chọn",
+    "listTable": "Bảng chứa các lựa chọn cho {{field}}",
+    "listValueField": "Trường giá trị cho {{field}}",
+    "listDisplayField": "Trường hiển thị cho {{field}}",
+    "chooseTable": "Chọn một bảng…",
+    "chooseValueField": "Trường giá trị…",
+    "chooseDisplayField": "Trường hiển thị…",
+    "subforms": "Biểu mẫu con",
+    "addSubform": "Thêm biểu mẫu con",
+    "subformTable": "Bảng của biểu mẫu con {{number}}",
+    "subformLabel": "Nhãn của biểu mẫu con {{number}}",
+    "deleteSubform": "Xóa biểu mẫu con {{number}}",
+    "subformChildField": "Trường liên kết trong bảng của biểu mẫu con {{number}}",
+    "subformParentField": "Trường liên kết của biểu mẫu cho biểu mẫu con {{number}}",
+    "subformFields": "Các trường hiển thị trong biểu mẫu con {{number}}"
   },
   "report": {
     "nameRequired": "Give the report a name.",

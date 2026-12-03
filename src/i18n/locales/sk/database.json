@@ -98,6 +98,10 @@
       "buildFailed": "The working copy could not be built: {{error}} You are now viewing the database read-only.",
       "createFailed": "The database could not be created: {{error}}",
       "exportFailed": "Export failed: {{error}}",
+      "importFailed": "Import zlyhal: {{error}}",
+      "csvEmpty": "Súbor CSV neobsahuje žiadne údaje.",
+      "linkFailed": "Prepojený súbor sa nepodarilo načítať: {{error}}",
+      "linkEmpty": "Súbor neobsahuje žiadne údaje.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -131,7 +135,11 @@
       "moduleSaved": "Module ‘{{name}}’ saved in the working copy.",
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
-      "tableCreated": "Table ‘{{name}}’ created."
+      "tableCreated": "Table ‘{{name}}’ created.",
+      "csvImported": "Súbor ‘{{file}}’ importovaný ako tabuľka ‘{{name}}’: riadky: {{rows}}, polia: {{fields}}.",
+      "linked": "Súbor ‘{{file}}’ prepojený ako tabuľka ‘{{name}}’: riadky: {{rows}}.",
+      "linkRefreshed": "Tabuľka ‘{{name}}’ obnovená zo súboru ‘{{file}}’: riadky: {{rows}}.",
+      "unlinked": "‘{{name}}’ je teraz samostatná tabuľka; prepojenie so súborom ‘{{file}}’ bolo zrušené."
     },
     "exportKind": {
       "export": "Export",
@@ -169,6 +177,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "Prepojené súbory",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -208,9 +217,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "Prepojený súbor · len na čítanie · {{file}}",
+      "unlink": "Zrušiť prepojenie",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "Prepojiť ‘{{file}}’",
+      "name": "Názov tabuľky",
+      "sheet": "Hárok",
+      "delimiter": "Oddeľovač",
+      "delimiterAuto": "Automaticky",
+      "delimiterTab": "Tabulátor",
+      "header": "Prvý riadok obsahuje názvy polí",
+      "nameTaken": "Tento názov sa už používa alebo obsahuje nepovolený znak ([ ] ` \")."
     },
     "newTable": "New table",
     "query": {
@@ -248,6 +269,7 @@
       "noUploads": "No uploads · VBA only on request"
     },
     "fileInput": "Choose a database or working copy",
+    "csvInput": "Vybrať súbor CSV",
     "closeMessage": "Close message",
     "less": "Less",
     "more": "More",
@@ -313,6 +335,12 @@
     "export": "Export",
     "csv": "CSV",
     "csvTitle": "Current table or query result as CSV",
+    "import": "Import",
+    "importCsvTitle": "Importovať súbor CSV ako novú tabuľku",
+    "link": "Prepojiť",
+    "linkFile": "Súbor",
+    "linkFileTitle": "Prepojiť súbor CSV alebo tabuľkový súbor…",
+    "refreshLinksTitle": "Znova načítať všetky prepojené súbory",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",
@@ -687,6 +715,17 @@
       "chooseTables": "Choose both tables.",
       "chooseFields": "Choose a field on both sides.",
       "selfReference": "A field cannot refer to itself."
+    },
+    "diagram": {
+      "view": "Zobrazenie",
+      "list": "Zoznam",
+      "diagram": "Diagram",
+      "label": "Diagram relácií",
+      "zoomIn": "Priblížiť",
+      "zoomOut": "Oddialiť",
+      "fit": "Prispôsobiť",
+      "export": "Exportovať ako obrázok",
+      "hint": "Tabuľku presuniete ťahaním, ťahaním pozadia posuniete zobrazenie. Mierku zmeníte klávesom Ctrl a kolieskom myši."
     }
   },
   "tableView": {
@@ -704,6 +743,10 @@
     "searchPlaceholder": "Search text fields…",
     "addRow": "Add row",
     "refresh": "Refresh",
+    "undo": "Späť",
+    "redo": "Znova",
+    "undoFailed": "Vrátenie späť zlyhalo: {{error}}",
+    "redoFailed": "Opakovanie zlyhalo: {{error}}",
     "newRow": "New row",
     "automatic": "(automatic)",
     "datePlaceholder": "dd-mm-yyyy",
@@ -742,7 +785,9 @@
       "deleted": "Field ‘{{field}}’ deleted",
       "added": "Field ‘{{field}}’ added",
       "keySet": "Primary key set to ({{fields}})",
-      "keyRemoved": "Primary key removed"
+      "keyRemoved": "Primary key removed",
+      "indexSet": "Index poľa ‘{{field}}’ nastavený",
+      "indexRemoved": "Index poľa ‘{{field}}’ odstránený"
     },
     "changeType": {
       "title": "Change data type",
@@ -772,6 +817,7 @@
       "length": "Length of {{field}}",
       "required": "{{field}} is required",
       "default": "Default value of {{field}}",
+      "index": "Indexovanie poľa {{field}}",
       "apply": "Apply change to {{field}}",
       "revert": "Revert change to {{field}}",
       "delete": "Delete {{field}}",
@@ -789,7 +835,13 @@
       "length": "Length",
       "required": "Required",
       "default": "Default Value",
+      "index": "Indexované",
       "actions": "Actions"
+    },
+    "indexed": {
+      "none": "Nie",
+      "duplicates": "Áno (duplicity povolené)",
+      "unique": "Áno (jedinečné)"
     },
     "originAccess": "Taken from the Access original",
     "originWorkingCopy": "Created in the working copy",
@@ -831,6 +883,10 @@
       "controlMethodUnsupported": "Method ‘{{method}}’ of control ‘{{control}}’ is not supported (yet)."
     },
     "loadFailed": "The form could not load its data: {{error}}",
+    "listLoadFailed": "Možnosti pre pole {{field}} sa nepodarilo načítať: {{error}}",
+    "subformSaveFirst": "Najprv tento záznam uložte; potom tu môžete pridávať súvisiace riadky.",
+    "subformCell": "{{field}}, riadok {{row}}",
+    "subformDeleteRow": "Odstrániť riadok {{row}}",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -859,7 +915,9 @@
       "invalidControlName": "‘{{name}}’ is not a valid control name (no ! . [ or ]).",
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
-      "empty": "Choose at least one field or button."
+      "empty": "Choose at least one field or button.",
+      "listIncomplete": "Rozbaľovací zoznam pre pole {{field}} nie je úplný: zadajte možnosti alebo vyberte tabuľku a pole hodnoty.",
+      "subformIncomplete": "Podformulár ‘{{name}}’ je neúplný: vyberte tabuľku, prepájacie polia a aspoň jedno pole na zobrazenie."
     }
   },
   "formDesigner": {
@@ -895,7 +953,27 @@
     "buttonHint": "When clicked, a button runs the VBA procedure {{button}}_Click from the form module.",
     "saveForm": "Save form",
     "saveAndOpen": "Save and open",
-    "buttonNamePlaceholder": "[ButtonName]"
+    "buttonNamePlaceholder": "[ButtonName]",
+    "control": "Ovládací prvok",
+    "controlOf": "Ovládací prvok pre pole {{field}}",
+    "controlTextBox": "Textové pole",
+    "controlListFixed": "Rozbaľovací zoznam (pevný zoznam)",
+    "controlListTable": "Rozbaľovací zoznam (z tabuľky)",
+    "listOptions": "Možnosti pre pole {{field}}, jedna na riadok",
+    "listTable": "Tabuľka s možnosťami pre pole {{field}}",
+    "listValueField": "Pole hodnoty pre pole {{field}}",
+    "listDisplayField": "Zobrazované pole pre pole {{field}}",
+    "chooseTable": "Vyberte tabuľku…",
+    "chooseValueField": "Pole hodnoty…",
+    "chooseDisplayField": "Zobrazované pole…",
+    "subforms": "Podformuláre",
+    "addSubform": "Pridať podformulár",
+    "subformTable": "Tabuľka podformulára {{number}}",
+    "subformLabel": "Menovka podformulára {{number}}",
+    "deleteSubform": "Odstrániť podformulár {{number}}",
+    "subformChildField": "Prepájacie pole v tabuľke podformulára {{number}}",
+    "subformParentField": "Prepájacie pole formulára pre podformulár {{number}}",
+    "subformFields": "Polia zobrazené v podformulári {{number}}"
   },
   "report": {
     "nameRequired": "Give the report a name.",

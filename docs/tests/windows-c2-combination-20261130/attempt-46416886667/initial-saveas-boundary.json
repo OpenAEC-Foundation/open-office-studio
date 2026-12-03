@@ -1,0 +1,61 @@
+{
+  "status": "NATIVE_DIALOG_MATCH_NOT_ESTABLISHED_NO_PRODUCT_CAUSE",
+  "candidate": "fe4796f778524115e3769fcb88059b0588684d52",
+  "sources": [
+    {
+      "path": "src/OfficeStudio.tsx",
+      "sha256": "0f3809a07fb3feb46635881f46d1a29517a9b14b81799f47d8e0910dddc09251"
+    },
+    {
+      "path": "src/opslag.ts",
+      "sha256": "9f500b9b56a5bf4b233f0e9fcd8061758a2dfd3f710593b340460887262cfded"
+    },
+    {
+      "path": "src/export/bewaar.ts",
+      "sha256": "ef10906b3d1a40fad9394c958fde15027a704391b3a56177fb07fecfd43f853a"
+    },
+    {
+      "path": "src-tauri/src/main.rs",
+      "sha256": "ca5f06bf20fb923f4c9f5edb083be4238556e99093fc13c43973b030627fb68e"
+    },
+    {
+      "path": "src-tauri/src/werkbestanden.rs",
+      "sha256": "1b3fe52e199b234f626fc7f3a89f4f23ff61ce9b966620d2d9183b9f7ed5ca1e"
+    }
+  ],
+  "observed": {
+    "htmlNewDoc": "Untitled 1.docx, dirty, tab2, sourceA marker visibly rendered",
+    "externalSource": "OriginalA chosen through UI then only source file replaced withB; retained sourceDOCX exactB.",
+    "htmlSaveAs": "Expected for new unsaved mode; filename typed using real keyboard; Save clicked. Native helper then invoked.",
+    "helper": {
+      "mode": "NEW_UNSAVED_INITIAL_SAVEAS",
+      "finishedAt": 1796041295211,
+      "startedAt": 1796041280124,
+      "ownedPid": 6840,
+      "error": "Expected owned initial Save dialog not exposed",
+      "status": "failed",
+      "focusChecks": []
+    },
+    "saveTransport": {
+      "state": "UNKNOWN",
+      "reason": "No CDP network save receipt observed"
+    },
+    "finalHtml": {
+      "title": "Untitled 1.docx • — Open Office Studio (Text)",
+      "active": "<textarea class=\"paged-editor__yrs-input paged-editor__hidden-pm ProseMirror ProseMirror-focused\" data-testid=\"yrs-input\" data-yrs-story=\"body\" aria-label=\"Document input\" autocapitalize=\"sentences\" autocorrect=\"on\" spellcheck=\"true\" rows=\"1\" style=\"position: fixed; width: 1px; min-width: 1px; padding: 0px; margin: 0px; border: 0px; outline: 0px; opacity: 0; overflow: hidden; resize: none; z-index: -1; background: transparent; color: transparent; caret-color: transparent; left: 235px; top: 346.533px; height: 18.3337px;\"></textarea>",
+      "dialogs": []
+    }
+  },
+  "sourceRoute": [
+    "OfficeStudio OpslaanAlsDialoog bevestig storeskeuze, closes HTML modal and calls opslaan(id,true).",
+    "DocumentOpslag waits for editor preparation/serialization; obsolete document or other early return can stop before write; only current success clears dirty.",
+    "bewaarInFormaat invokes bewaar_als for desktop; Rust werkbestanden calls kies_opslagpad; main uses rfd AsyncFileDialog save_file with requested title/name/filter."
+  ],
+  "causalLimits": [
+    "Helper uses the same error for absent own-PID root #32770 and mismatching title; no root inventory or discovered title was retained.",
+    "Failure PNG is WebView page capture, not desktop screenshot. It cannot prove absence of a native dialog or its foreground/focus.",
+    "No observed backend request/response does not prove no call; passive CDP capture has known transport gaps.",
+    "New-file disk save, working-file binding, persisted default snapshot and later modulecases are not proved."
+  ],
+  "smallestFutureDiagnosis": "If separately reviewed/allocated: preserve own-process UIA top-window identity/title/class/parent/foreground and bounds BEFORE optional field discovery, timestamped HTML save transition and supplemental request terminal. Do not relax ownership, type into unmatched windows, clear attributes, retry Save or autofill unexpected working-file SaveAs. No new run/code was done in this triage."
+}

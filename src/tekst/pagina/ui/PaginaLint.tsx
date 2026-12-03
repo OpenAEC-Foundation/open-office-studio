@@ -317,6 +317,10 @@ export function verwijzingenTab(p: PaginaFuncties): RibbonTab {
               { scheiding: true },
               { naam: t("page.toc.custom"), uitleg: t("page.toc.customHint"), icoon: Settings2, kies: () => void p.inhoudVenster() },
               { naam: t("page.toc.remove"), icoon: Trash2, kies: p.inhoudWeg },
+              { scheiding: true },
+              // Het label is dat van de bijschriften: de standaard in de interfacetaal.
+              { naam: t("page.toc.listOfFigures"), uitleg: t("page.toc.captionListHint"), icoon: ListOrdered, uit: !p.bewerkbaar, kies: () => void p.bijschriftLijst(t("references.figure")) },
+              { naam: t("page.toc.listOfTables"), uitleg: t("page.toc.captionListHint"), icoon: ListOrdered, uit: !p.bewerkbaar, kies: () => void p.bijschriftLijst(t("references.table")) },
             ]}
           />
           <EigenKnop naam={t("page.toc.update")} icoon={RefreshCw} groot uitleg={t("page.toc.updateHint")} disabled={!p.beschikbaar} onClick={() => void p.inhoudBijwerken()} />

@@ -13,6 +13,7 @@ import {
   AlignVerticalJustifyStart,
   ArrowDownAZ,
   Columns3,
+  PictureInPicture2,
   Repeat2,
   Rows3,
   Scaling,
@@ -46,17 +47,20 @@ import {
   tekstNaarTabel,
   tekstrichting,
   voegSomIn,
+  zetOmloop,
   zetRijen,
   type TabelStaat,
 } from "./opdrachten";
 import { splitsTabelSessie } from "./splitsen";
 import { lijnCelUit } from "./uitlijnen";
 import {
+  MAX_OMLOOP_AFSTAND,
   cmNaarTwips,
   raadScheiding,
   raadSoort,
   tekstNaarCellen,
   twipsNaarCm,
+  type OmloopPositie,
   type Scheiding,
   type Sorteersleutel,
   type Sorteersoort,
@@ -91,7 +95,7 @@ export function TabelIndeling() {
   const voorstel = useDocxCommand("editingMode").state.value === "suggesting";
   const uit = !bewerkbaar || !staat || voorstel;
   const reden = voorstel ? t("table.unavailableWhileTracking") : undefined;
-  const setVenster = (id: "rij" | "marges" | "sorteren" | "naarTekst") => openVenster(api.tekst, `tabel.${id}`);
+  const setVenster = (id: "rij" | "marges" | "omloop" | "sorteren" | "naarTekst") => openVenster(api.tekst, `tabel.${id}`);
   const splitsen = () => uitvoeren((ref) => splitsHuidigeTabel(ref), false);
 
   return (
@@ -171,6 +175,14 @@ export function TabelIndeling() {
             disabled={uit}
             uitleg={reden}
             onClick={() => setVenster("marges")}
+          />
+          <EigenKnop
+            naam={t("table.buttons.wrap")}
+            icoon={PictureInPicture2}
+            actief={staat?.omloop.soort === "rondom"}
+            disabled={uit}
+            uitleg={reden ?? t("table.buttons.wrapTip")}
+            onClick={() => setVenster("omloop")}
           />
           <Keuzemenu
             naam={t("table.buttons.textDirection")}
@@ -252,6 +264,7 @@ export function TabelVenster({ id, gegevens, sluit }: { id: string; gegevens?: u
   if (!staat) return null;
   if (id === "tabel.rij") return <RijVenster staat={staat} sluit={sluit} />;
   if (id === "tabel.marges") return <MargesVenster staat={staat} sluit={sluit} />;
+  if (id === "tabel.omloop") return <OmloopVenster staat={staat} sluit={sluit} />;
   if (id === "tabel.sorteren") return <SorteerVenster staat={staat} sluit={sluit} />;
   if (id === "tabel.naarTekst") return <NaarTekstVenster sluit={sluit} />;
   return null;
@@ -386,6 +399,44 @@ function MargesVenster({ staat, sluit }: { staat: TabelStaat; sluit: () => void 
         {veld("left", t("table.margins.left"))}
         {veld("right", t("table.margins.right"))}
       </div>
+    </Dialoog>
+  );
+}
+
+function OmloopVenster({ staat, sluit }: { staat: TabelStaat; sluit: () => void }) {
+  const { t } = useTranslation("writer");
+  const uitvoeren = useUitvoeren();
+  const nu = staat.omloop;
+  const [rondom, setRondom] = useState(nu.soort === "rondom");
+  const [positie, setPositie] = useState<OmloopPositie>(nu.soort === "rondom" ? nu.positie : "left");
+  // Zonder terugloop: 0,32 cm als beginwaarde voor de afstand.
+  const [afstand, setAfstand] = useState(toonGetal(twipsNaarCm(nu.soort === "rondom" ? nu.afstand : 180)));
+  const cm = getalUit(afstand);
+  const geldig = !rondom || (cm >= 0 && cmNaarTwips(cm) <= MAX_OMLOOP_AFSTAND);
+  function ok() {
+    if (!geldig) return;
+    sluit();
+    uitvoeren((r) => zetOmloop(r, rondom ? { soort: "rondom", positie, afstand: cmNaarTwips(cm) } : { soort: "geen" }));
+  }
+  return (
+    <Dialoog titel={t("table.wrap.title")} sluit={sluit} className="tw-venster" acties={<Acties ok={ok} sluit={sluit} disabled={!geldig} />}>
+      <div className="werkruimte-keuzes" role="radiogroup" aria-label={t("table.wrap.title")}>
+        <label>
+          <input type="radio" checked={!rondom} onChange={() => setRondom(false)} data-autofocus="" /> {t("table.wrap.none")}
+        </label>
+        <label>
+          <input type="radio" checked={rondom} onChange={() => setRondom(true)} /> {t("table.wrap.around")}
+        </label>
+      </div>
+      <label className="werkruimte-veld">
+        <span>{t("table.wrap.position")}</span>
+        <select value={positie} disabled={!rondom} onChange={(e) => setPositie(e.target.value as OmloopPositie)}>
+          <option value="left">{t("table.wrap.left")}</option>
+          <option value="center">{t("table.wrap.center")}</option>
+          <option value="right">{t("table.wrap.right")}</option>
+        </select>
+      </label>
+      <Maatveld label={t("table.wrap.distance")} waarde={afstand} wijzig={setAfstand} disabled={!rondom} />
     </Dialoog>
   );
 }

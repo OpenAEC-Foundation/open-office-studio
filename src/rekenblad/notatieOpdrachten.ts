@@ -4,6 +4,7 @@ import { leesWerkmapregio } from "./werkmapregio";
 import { huidigeTaal } from "../i18n/config";
 import { leesSelectie, Melding } from "../lint/rekenblad-opdrachten";
 import { bouwCode, STANDAARD_KEUZES } from "./getalnotatie";
+import { groepsStappen } from "./bladgroep";
 
 /** De gebruikelijke valuta bij de bestandsregio (of een oudere taalcode): € vóór (nl), € na (de, fr, es, it). */
 export function standaardValuta(taal: string = huidigeTaal()) {
@@ -26,7 +27,7 @@ export async function valutaNotatie(api: XlsxEditorApi) {
   const pattern = bouwCode("valuta", { ...STANDAARD_KEUZES, valuta: standaardValuta(leesWerkmapregio(api)) });
   const resultaat = await api.applyEdits({
     expectVersion: await api.version(),
-    steps: [
+    steps: groepsStappen(api.handle, [
       {
         op: "setNumberFormat",
         target: {
@@ -39,7 +40,7 @@ export async function valutaNotatie(api: XlsxEditorApi) {
         },
         format: { type: "custom", pattern },
       },
-    ],
+    ]),
   });
   if (!resultaat.ok) throw new Melding(resultaat.failure.message);
 }

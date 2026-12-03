@@ -393,7 +393,14 @@ pub async fn bewaar_als(
     let bytes = crate::lees_binaire_inhoud(request.body(), ext == "md")?;
     let oud = kop(&request, "x-office-token");
     let label = venster.label().to_owned();
-    let Some(pad) = crate::kies_opslagpad(&crate::taal::t("dialogs.saveAs"), &bestandsnaam, &ext).await? else {
+    // Een document zonder eigen pad begint in de standaardmap uit de voorkeuren.
+    let heeft_pad = oud
+        .as_deref()
+        .is_some_and(|token| app.state::<Werkbestanden>().pad(token, &label).is_some());
+    let beginmap = if heeft_pad { None } else { crate::voorkeuren::standaard_opslagmap(&app) };
+    let Some(pad) =
+        crate::kies_opslagpad(&crate::taal::t("dialogs.saveAs"), &bestandsnaam, &ext, beginmap.as_deref()).await?
+    else {
         return Ok(serde_json::json!({ "status": "geannuleerd" }));
     };
     let werkbestanden = app.state::<Werkbestanden>();

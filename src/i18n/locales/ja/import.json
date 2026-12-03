@@ -66,6 +66,7 @@
     "rc4Binary": "この .{{format}} ファイルはパスワードで保護されています (RC4、旧バイナリ形式)。アプリはこの種類の暗号化を認識できますが、開くことはできません。元のプログラムで開き、パスワードなしで保存するか、パスワード付きの .{{format}}x として保存してください。",
     "unknownEncryption": "このファイルは不明な暗号化 (バージョン {{version}}) を使用しているため、開けません。",
     "encryptedGeneric": "このファイルは暗号化されています。",
+    "odfEncryptionNotSupported": "この文書は、アプリで開けない暗号化方式（{{method}}）でパスワード保護されています。元のプログラムで開き、パスワードなしで保存してください。",
     "choosePassword": "パスワードを指定してください。",
     "passwordTooLong": "パスワードは 255 文字以内で指定してください。",
     "conversionVariant": "This {{ext}} file could not be opened. {{reason}} {{alternative}}",
@@ -83,6 +84,14 @@
     "password": "パスワード",
     "wrong": "パスワードが正しくありません。もう一度お試しください。"
   },
+  "largeWorkbook": {
+    "title": "大きなブック",
+    "explanation": "<b>{{name}}</b> は非常に大きいファイルです（{{size}} MB）。開くのに時間がかかるか、失敗する可能性があります。",
+    "explanationCells": "<b>{{name}}</b> は非常に大きいファイルです（{{size}} MB、約 {{cells}} セル）。開くのに時間がかかるか、失敗する可能性があります。",
+    "openAnyway": "それでも開く",
+    "tooLarge": "このブックは大きすぎて開けません（{{size}} MB、上限は {{max}} MB）。",
+    "tooLargeCells": "このブックは大きすぎて開けません（約 {{cells}} セル、上限は約 {{max}}）。"
+  },
   "pdfExport": {
     "viaRuntime": "Office ランタイムを使用 (PDF/A、見出しをしおりに)",
     "pages": "ページ",
@@ -97,7 +106,8 @@
     "activeSheet": "作業中のシート",
     "slides": "スライド",
     "notesPages": "ノート",
-    "handouts": "配布資料 (1 ページに 6 枚)"
+    "handouts": "配布資料 (1 ページに 6 枚)",
+    "includeComments": "コメントを含める (末尾)"
   },
   "report": {
     "ui": {

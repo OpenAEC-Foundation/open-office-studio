@@ -1043,22 +1043,35 @@
     "duplicate": "Másolat",
     "undo": "Visszavonás",
     "invite": "Meghívás",
+    "inviteSubject": "Meghívó: {{title}} — {{date}}",
     "inviteTitle": "Az esemény elküldése meghívóként (.ics) e-mailben",
+    "print": "Nyomtatás",
+    "printTitle": "A látható naptárnézet nyomtatása",
     "import": {
       "action": "Importálás",
       "title": "Egy .ics fájl importálása a naptárba",
       "failed": "A(z) {{name}} nem olvasható be naptárként.",
-      "done": "Naptár frissítve: {{added}} új, {{updated}} frissítve, {{removed}} törölve, {{skipped}} kihagyva."
+      "done": "Naptár frissítve: {{added}} új, {{updated}} frissítve, {{removed}} törölve, {{skipped}} kihagyva.",
+      "previewText": "{{added}} új, {{updated}} frissített, {{removed}} eltávolított."
     },
     "export": {
       "action": "Exportálás",
       "title": "A teljes naptár mentése .ics fájlként",
       "empty": "A naptár üres; nincs mit exportálni.",
-      "fileName": "naptar"
+      "fileName": "naptar",
+      "all": "A teljes naptár",
+      "selected": "Csak a kijelölt esemény",
+      "everything": "Minden naptár",
+      "oneCalendar": "Csak ez a naptár"
     },
     "sidePane": "Oldalpanel",
     "calendars": "Naptárak",
     "localCalendar": "Ezen a számítógépen",
+    "timeZone": {
+      "label": "Időzóna",
+      "system": "Rendszer ({{zone}})",
+      "hint": "Az időpontok a(z) {{system}} zónában jelennek meg; az exportálás a(z) {{zone}} zónát használja."
+    },
     "weekNumber": "{{week}}. hét",
     "empty": "Nincs esemény ebben az időszakban. Kattintson duplán vagy húzzon a rácson egy új létrehozásához.",
     "allDay": "Egész nap",
@@ -1071,10 +1084,34 @@
       "seriesText": "„{{title}}” ismétlődő esemény. Mit szeretne törölni?",
       "series": "A teljes sorozatot",
       "occurrence": "Csak ezt az alkalmat",
-      "confirm": "Törlés"
+      "confirm": "Törlés",
+      "following": "Ez és a következők"
     },
     "addToCalendar": "Hozzáadás a naptárhoz",
     "addToCalendarTitle": "Meghívó felvétele a naptárba",
+    "invitation": {
+      "accept": "Elfogadás",
+      "decline": "Elutasítás",
+      "status": {
+        "ACCEPTED": "Elfogadva",
+        "TENTATIVE": "Feltételes",
+        "DECLINED": "Elutasítva",
+        "NONE": "Még nincs válasz"
+      },
+      "cancelText": "A résztvevők meghívást kaptak erre az eseményre. Szeretne lemondást küldeni nekik?",
+      "cancelSkip": "Ne küldje el",
+      "cancelSend": "Lemondás küldése",
+      "cancelSubject": "Lemondva: {{title}}",
+      "updateText": "Az esemény időpontja vagy helye megváltozott. Szeretne frissített meghívót küldeni a résztvevőknek?",
+      "updateSend": "Frissítés küldése",
+      "updateSubject": "Frissítve: {{title}}",
+      "free": "Ön szabad",
+      "conflicts": "Ütközések a naptárában lévő eseményekkel: {{count}}",
+      "notInvited": "Ön nem szerepel a résztvevők listáján",
+      "privateText": "Ez az esemény magánjellegű. Szeretné a leírást és a helyszínt is belefoglalni a meghívóba?",
+      "privateInclude": "Belefoglalás",
+      "privateOmit": "Kihagyás"
+    },
     "dialog": {
       "newTitle": "Új esemény",
       "editTitle": "Esemény",
@@ -1090,7 +1127,33 @@
       "timeZone": "Az időpontok át lettek számítva a(z) {{zone}} időzónából.",
       "attendees": "Résztvevők (e-mail-címek)",
       "organizer": "Szervező: {{email}}",
-      "description": "Leírás"
+      "description": "Leírás",
+      "private": "Magánjellegű",
+      "showAs": "Megjelenítés",
+      "color": "Szín",
+      "colors": {
+        "none": "Nincs",
+        "red": "Piros",
+        "orange": "Narancssárga",
+        "yellow": "Sárga",
+        "green": "Zöld",
+        "teal": "Türkiz",
+        "blue": "Kék",
+        "purple": "Lila",
+        "gray": "Szürke"
+      },
+      "busy": "Elfoglalt",
+      "free": "Szabad",
+      "reminder": "Emlékeztető",
+      "reminderNone": "Nincs",
+      "reminderAtStart": "Kezdéskor",
+      "reminderMinutes": "{{n}} perccel előtte",
+      "reminderHours": "{{n}} órával előtte",
+      "reminderDay": "1 nappal előtte",
+      "scopeFollowing": "Ez és a következők",
+      "tentative": "Feltételes",
+      "away": "Távol",
+      "saveAndInvite": "Mentés és meghívás"
     },
     "repeat": {
       "label": "Ismétlés",
@@ -1106,6 +1169,18 @@
       "until": "Ismétlés eddig",
       "untilHint": "Hagyja üresen, ha nincs záró dátum",
       "fromFile": "Ez a sorozat a fájl egyik szabályát követi. A naptár csak az első alkalmat mutatja, és a szabályt változatlanul írja vissza.",
+      "fromFileCalculated": "Ez a sorozat a fájlban lévő szabályt követi. A naptár minden előfordulást megjelenít, de a szabály itt nem módosítható.",
+      "every": "Minden",
+      "units": {
+        "dag": "nap",
+        "week": "hét",
+        "maand": "hónap",
+        "jaar": "év"
+      },
+      "onDays": "Napokon",
+      "monthDay": "A hónap napja",
+      "onDate": "{{date}}. nap",
+      "count": "Alkalmak száma",
       "nth": {
         "1": "első",
         "2": "második",
@@ -1114,6 +1189,95 @@
         "5": "ötödik",
         "last": "utolsó"
       }
+    },
+    "meeting": {
+      "add": "Videómegbeszélés hozzáadása",
+      "server": "Kiszolgáló",
+      "room": "Szoba neve",
+      "insert": "Hivatkozás hozzáadása",
+      "join": "Csatlakozás",
+      "joinVia": "Csatlakozás: {{service}}",
+      "none": "Ehhez az eseményhez nincs megbeszéléshivatkozás",
+      "invalid": "Adjon meg érvényes https-kiszolgálót és szobanevet."
+    },
+    "reminderDue": "Emlékeztető: {{title}}, {{time}}",
+    "calendar": {
+      "field": "Naptár",
+      "new": "Új naptár",
+      "edit": "Naptár szerkesztése",
+      "name": "Név",
+      "deleteTitle": "Naptár törlése",
+      "deleteText": "Törli a(z) „{{name}}” naptárat? Az eseményei ({{n}}) átkerülnek ide: „{{target}}”.",
+      "importInto": "Importálás ide",
+      "noneShown": "Egyetlen naptár sem látható. Jelöljön be egyet az oldalpanelen.",
+      "kindLocal": "Helyi",
+      "kindSubscriptions": "Feliratkozások",
+      "kindServer": "Kiszolgáló",
+      "showAll": "Összes megjelenítése",
+      "hideAll": "Összes elrejtése",
+      "legend": "Megjelenített naptárak"
+    },
+    "subscription": {
+      "action": "Feliratkozás…",
+      "title": "Feliratkozás naptárra",
+      "address": "Cím",
+      "addressHint": "Egy nyilvános naptár https:// vagy webcal:// címe. A sima http és a bejelentkezési adatokat tartalmazó címek elutasításra kerülnek.",
+      "invalidAddress": "Adjon meg egy https:// vagy webcal:// címet bejelentkezési adatok nélkül.",
+      "confirm": "Feliratkozás",
+      "refresh": "Frissítés",
+      "unsubscribe": "Leiratkozás",
+      "unsubscribeText": "Leiratkozik a(z) „{{name}}” naptárról? A tárolt események törlődnek erről az eszközről.",
+      "readOnly": "Csak olvasható",
+      "refreshed": "Frissítve: {{time}}",
+      "notYet": "Még nincs letöltve",
+      "errorNetwork": "A naptárat nem sikerült letölteni. Nincs kapcsolat, vagy a kiszolgáló nem engedélyezi a kéréseket ebből az alkalmazásból (cross-origin).",
+      "errorStatus": "A kiszolgáló HTTP {{status}} válasszal felelt.",
+      "errorContent": "Ez a cím nem ad vissza naptáradatokat.",
+      "test": "Teszt",
+      "testResult": "Talált elemek: {{count}}",
+      "interval": "Frissítési gyakoriság",
+      "intervals": {
+        "m15": "15 percenként",
+        "m30": "30 percenként",
+        "h1": "Óránként",
+        "h6": "6 óránként",
+        "d1": "Naponta"
+      },
+      "auth": "Bejelentkezés",
+      "authNone": "Nincs – nyilvános naptár",
+      "authBasic": "Felhasználónév és jelszó"
+    },
+    "caldav": {
+      "action": "CalDAV-naptár csatlakoztatása…",
+      "title": "CalDAV-naptár csatlakoztatása",
+      "server": "Kiszolgáló címe",
+      "user": "Felhasználónév",
+      "password": "Jelszó",
+      "passwordHint": "A jelszót az operációs rendszer kulcstartója őrzi, máshol nem tároljuk.",
+      "find": "Naptárak keresése",
+      "choose": "Mely naptárakat szeretné megjeleníteni?",
+      "connect": "Csatlakoztatás",
+      "none": "Ezen a címen nem található naptár.",
+      "invalidAddress": "Adjon meg egy https:// címet, egy felhasználónevet és egy jelszót.",
+      "errorAuth": "A bejelentkezést a kiszolgáló elutasította. Ellenőrizze a felhasználónevet és a jelszót.",
+      "errorNetwork": "A kiszolgáló nem érhető el, vagy másik címre irányít át.",
+      "errorKeychain": "Az operációs rendszer kulcstartója nem érhető el; a jelszó nem tárolható biztonságosan.",
+      "conflict": "„{{title}}” időközben megváltozott a kiszolgálón. A kiszolgálón lévő változat lett visszaállítva; az Ön módosítása nem lett mentve.",
+      "writeFailed": "„{{title}}” nem írható a kiszolgálóra: {{detail}}",
+      "removeText": "Ne jelenjen meg többé a(z) „{{name}}” naptár? Az események a kiszolgálón megmaradnak."
+    },
+    "task": {
+      "new": "Új feladat",
+      "edit": "Feladat",
+      "list": "Feladatok",
+      "due": "Határidő",
+      "done": "Befejezve",
+      "none": "Nincs nyitott feladat"
+    },
+    "sidePaneWidth": "Az oldalpanel szélessége",
+    "search": {
+      "label": "Események keresése",
+      "none": "Nincs találat"
     }
   }
 }

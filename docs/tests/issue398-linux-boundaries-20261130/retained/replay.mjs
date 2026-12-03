@@ -1,0 +1,17 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {createRequire} from 'node:module';
+const require=createRequire(path.join(process.cwd(),'package.json')),ts=require('typescript'),hash=b=>createHash('sha256').update(b).digest('hex');
+const base='fe4796f778524115e3769fcb88059b0588684d52',file='src/tekst/bewerken/woordwissen.ts',before=execFileSync('git',['show',base+':'+file]),after=fs.readFileSync(file);
+const sealedBytes=fs.readFileSync('docs/tests/issue398-linux-boundaries-20261130/references.sealed.json'),sealed=JSON.parse(sealedBytes),windows=JSON.parse(fs.readFileSync('docs/tests/ctrl-backspace-20261130/native-boundaries.json'));
+if(hash(sealedBytes)!=='e1d1608698a6a19c8b53479bb094361147afce6844393e932ab2b2672942a3b2')throw Error('Seal changed');
+function load(bytes,native){const context={exports:{},Intl,window:native?{__TAURI_INTERNALS__:{}}:{},navigator:{platform:native?'Linux x86_64':'Win32',userAgent:native?'AppleWebKit/605.1.15':'AppleWebKit/537.36 Chrome/151.0.0.0'}};vm.runInNewContext(ts.transpileModule(bytes.toString('utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,context);return context.exports.vorigWoordBegin;}
+const old=load(before,true),fixed=load(after,true),oldDefault=load(before,false),fixedDefault=load(after,false);
+const remove=(fn,text,start,end)=>text.slice(0,start===end?fn(text,start):start)+text.slice(end);
+const native=sealed.references.map(r=>{if(r.before.tag!=='TEXTAREA'||!r.before.focused||r.before.disabled||r.before.readOnly||!r.before.documentHasFocus)throw Error('Invalid sealed reference');const text=r.before.value,start=r.before.start,end=r.before.end;return {name:r.name,text,start,end,expected:r.after.value,before:remove(old,text,start,end),after:remove(fixed,text,start,end)};});
+const originalWindows=windows.records.map(r=>({text:r.before.text,expected:r.after,before:oldDefault(r.before.text,r.before.start),after:fixedDefault(r.before.text,r.before.start),beforeValue:r.before.text.slice(0,oldDefault(r.before.text,r.before.start)),afterValue:r.before.text.slice(0,fixedDefault(r.before.text,r.before.start))}));
+if(native.filter(r=>r.before!==r.expected).length!==2||native.some(r=>r.after!==r.expected)||originalWindows.some(r=>r.beforeValue!==r.expected||r.afterValue!==r.expected))throw Error('Unexpected causal replay');
+const result={scope:'Offline real-helper replay in explicit synthetic native/default profile; NOT native app execution',source:base,productCommit:'cdbd970f09d546e851736f719ec9d90e16fb41e1',baselineHelperSha256:hash(before),fixedWorkingHelperSha256:hash(after),nativeSealSha256:hash(sealedBytes),nativeIdentity:sealed.identity,nativeProfile:{platform:'Linux x86_64',userAgent:'AppleWebKit/605.1.15',tauriMarker:true,syntheticNotObservedUserAgent:true},beforeNative:{pass:7,fail:2},afterNative:{pass:9,fail:0},defaultWindows:{pass:originalWindows.length,fail:0},nativeVectors:native,originalWindowsVectors:originalWindows};fs.writeFileSync('.local/issue398-linux-proof/replay.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({before:result.beforeNative,after:result.afterNative,windows:result.defaultWindows,sealSha:result.nativeSealSha256,baselineHelperSha:result.baselineHelperSha256,fixedWorkingHelperSha:result.fixedWorkingHelperSha256}));

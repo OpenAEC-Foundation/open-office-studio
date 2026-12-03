@@ -9,10 +9,17 @@ import { isTaalKeuze, type TaalKeuze } from "./i18n/talen";
 
 export type Thema = "light" | "forge" | "systeem";
 export type DocumentWeergave = "thema" | "papier" | "donker";
+/** Maateenheid waarin lengtes worden getoond en ingevoerd; het document zelf bewaart ze ongewijzigd. */
+export const EENHEDEN = ["cm", "mm", "inch", "pt"] as const;
+export type Eenheid = (typeof EENHEDEN)[number];
 export type DocumentSoort = "docx" | "xlsx" | "pptx";
 export const REKENBLAD_STATISTIEKEN = {
   gemiddelde: "average", aantal: "count", som: "sum", minimum: "minimum", maximum: "maximum",
 } as const;
+
+/** Grenzen van `recent.limiet`; Rust bewaart hooguit RECENT_MAX paden (src-tauri/src/recent.rs). */
+export const RECENT_MIN = 5;
+export const RECENT_MAX = 50;
 
 export interface Instellingen {
   /** Identiteit voor nieuwe opmerkingen en bijgehouden wijzigingen. */
@@ -20,8 +27,16 @@ export interface Instellingen {
   /** Taal van de interface; "auto" volgt de systeemtaal (terugval Engels). Zie docs/i18n.md. */
   taal: TaalKeuze;
   thema: Thema;
+  /** Maateenheid van lengtevelden (inspringing, tabs); alleen weergave en invoer. */
+  eenheid: Eenheid;
   /** Standaardformaat voor nieuwe documenten: OOXML of ODF. */
   opslagformaat: { docx: "docx" | "odt"; xlsx: "xlsx" | "ods"; pptx: "pptx" | "odp" };
+  /** Opslaan: de map waarin Opslaan als begint voor een document zonder eigen pad; leeg = de systeemstandaard. */
+  opslaan: { standaardMap: string };
+  /** Sjabloonmappen (#27, desktop): sjabloonbestanden uit deze mappen staan in de galerij; leeg = geen map. */
+  sjablonen: { eigenMap: string; organisatieMap: string };
+  /** Recente bestanden (#13): hoeveel er worden bewaard en getoond (5 tot 50); vastgezette blijven altijd staan. */
+  recent: { limiet: number };
   lint: { compact: boolean; ingeklapt: boolean };
   statusbalk: {
     zoom: boolean;
@@ -66,7 +81,11 @@ export const standaardInstellingen: Instellingen = {
   gebruiker: { naam: "", initialen: "" },
   taal: "auto",
   thema: "forge",
+  eenheid: "cm",
   opslagformaat: { docx: "docx", xlsx: "xlsx", pptx: "pptx" },
+  opslaan: { standaardMap: "" },
+  sjablonen: { eigenMap: "", organisatieMap: "" },
+  recent: { limiet: 25 },
   lint: { compact: false, ingeklapt: false },
   statusbalk: {
     zoom: true,
@@ -114,6 +133,10 @@ export function normaliseerInstellingen(ruw: unknown, oudeAuteur = ""): Instelli
   const r = isObject(ruw) ? ruw : {};
   const gebruiker = isObject(r.gebruiker) ? r.gebruiker : { naam: oudeAuteur };
   const formaat = isObject(r.opslagformaat) ? r.opslagformaat : {};
+  const opslaan = isObject(r.opslaan) ? r.opslaan : {};
+  const sjablonen = isObject(r.sjablonen) ? r.sjablonen : {};
+  const map = (waarde: unknown) => (typeof waarde === "string" ? waarde.trim().slice(0, 1024) : "");
+  const recent = isObject(r.recent) ? r.recent : {};
   const lint = isObject(r.lint) ? r.lint : {};
   const status = isObject(r.statusbalk) ? r.statusbalk : {};
   const statistiek = isObject(r.rekenbladStatistiek) ? r.rekenbladStatistiek : {};
@@ -129,11 +152,17 @@ export function normaliseerInstellingen(ruw: unknown, oudeAuteur = ""): Instelli
     },
     taal: isTaalKeuze(r.taal) ? r.taal : s.taal,
     thema: kies(r.thema, ["light", "forge", "systeem"] as const, s.thema),
+    eenheid: kies(r.eenheid, EENHEDEN, s.eenheid),
     opslagformaat: {
       docx: kies(formaat.docx, ["docx", "odt"] as const, "docx"),
       xlsx: kies(formaat.xlsx, ["xlsx", "ods"] as const, "xlsx"),
       pptx: kies(formaat.pptx, ["pptx", "odp"] as const, "pptx"),
     },
+    opslaan: {
+      standaardMap: map(opslaan.standaardMap),
+    },
+    sjablonen: { eigenMap: map(sjablonen.eigenMap), organisatieMap: map(sjablonen.organisatieMap) },
+    recent: { limiet: heelGetal(recent.limiet, RECENT_MIN, RECENT_MAX, s.recent.limiet) },
     lint: {
       compact: waarOnwaar(lint.compact, s.lint.compact),
       ingeklapt: waarOnwaar(lint.ingeklapt, s.lint.ingeklapt),

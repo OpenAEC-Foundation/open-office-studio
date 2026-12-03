@@ -9,7 +9,19 @@ import { useTranslation } from "react-i18next";
 import type { PptxEditorApi } from "@betteroffice/pptx-react";
 import { formatGetal } from "../i18n/opmaak";
 import { huidigeIndex } from "./presentatie-acties";
-import { vervang, volgendeIndex, zoekTreffers, ZoekLimietFout, type Treffer } from "./presentatie-zoeken";
+import { notitieTekst } from "../presentatie/notitiesModel";
+import { rijkeNotitieSessie } from "../presentatie/notitiesSessie";
+import {
+  metNotities,
+  vervang,
+  vervangInNotitie,
+  volgendeIndex,
+  zoekInNotities,
+  zoekTreffers,
+  ZoekLimietFout,
+  type NotitieBron,
+  type Treffer,
+} from "./presentatie-zoeken";
 // Dezelfde paneelstijl als Zoeken en vervangen in Rekenblad.
 import "./rekenblad.css";
 
@@ -31,9 +43,43 @@ export function PresentatieZoeken({
   const [door, setDoor] = useState("");
   const [hoofdletters, setHoofdletters] = useState(false);
   const [heleWoorden, setHeleWoorden] = useState(false);
+  const [regex, setRegex] = useState(false);
+  const [notities, setNotities] = useState(false);
   const [status, setStatus] = useState("");
   const huidig = useRef<Treffer | null>(null);
   const bezig = useRef(false);
+  const sessie = rijkeNotitieSessie(api);
+
+  /** De notitietekst per dia; een notitie die niet te lezen is, doorzoeken we als platte tekst. */
+  const leesNotities = (): NotitieBron[] =>
+    api.handle.snapshot().slides.flatMap((dia, i) => {
+      try {
+        const n = sessie!.lees(i);
+        return [{ dia: i + 1, id: n.id, tekst: n.error ? (dia.notes ?? "") : notitieTekst(n.doc) }];
+      } catch {
+        return [];
+      }
+    });
+
+  const zoekNu = async () => {
+    const uitkomst = await zoekTreffers(api, zoek, hoofdletters, heleWoorden, 3, regex);
+    if (!notities || !sessie) return uitkomst;
+    const inNotities = zoekInNotities(leesNotities(), zoek, hoofdletters, heleWoorden, regex);
+    return { ...uitkomst, treffers: metNotities(uitkomst.treffers, inNotities) };
+  };
+
+  /** Vervangt treffers in de notities via de notitiesessie (eigen ongedaan-stap per notitie). */
+  const vervangNotities = (treffers: readonly Treffer[]) => {
+    let aantal = 0;
+    for (const dia of new Set(treffers.map((x) => x.dia))) {
+      const n = sessie!.lees(dia - 1);
+      if (n.error) continue;
+      const r = vervangInNotitie(n.doc, treffers.filter((x) => x.dia === dia), door);
+      if (r.aantal) sessie!.schrijf(n.id, r.doc, "replace");
+      aantal += r.aantal;
+    }
+    return aantal;
+  };
 
   useEffect(() => {
     const veld = paneel.current?.querySelector<HTMLInputElement>(
@@ -61,7 +107,7 @@ export function PresentatieZoeken({
 
   /** Selecteert de volgende (of vorige) treffer; geeft de statustekst. */
   const ga = async (terug: boolean) => {
-    const { treffers } = await zoekTreffers(api, zoek, hoofdletters, heleWoorden);
+    const { treffers } = await zoekNu();
     const i = volgendeIndex(treffers, huidig.current, terug, huidigeIndex() + 1);
     if (i < 0) {
       huidig.current = null;
@@ -71,18 +117,21 @@ export function PresentatieZoeken({
     huidig.current = treffer;
     // selectText zet de focus in de dia; houd hem in het paneel (Enter = volgende, Esc = sluiten).
     const focus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    api.selectText({
-      slide: treffer.dia,
-      shapeId: treffer.shapeId,
-      storyId: treffer.storyId,
-      start: treffer.start,
-      end: treffer.end,
-    });
+    // Een treffer in de notities: toon de dia; het notitiepaneel volgt de dia in beeld.
+    if (treffer.notitie) api.goToSlide(treffer.dia);
+    else
+      api.selectText({
+        slide: treffer.dia,
+        shapeId: treffer.shapeId,
+        storyId: treffer.storyId,
+        start: treffer.start,
+        end: treffer.end,
+      });
     if (focus && paneel.current?.contains(focus)) {
       focus.focus();
       requestAnimationFrame(() => paneel.current?.contains(focus) && focus.focus());
     }
-    return t("presentation.find.found", {
+    return t(treffer.notitie ? "presentation.find.foundNote" : "presentation.find.found", {
       current: formatGetal(i + 1),
       total: formatGetal(treffers.length),
       slide: formatGetal(treffer.dia),
@@ -90,7 +139,7 @@ export function PresentatieZoeken({
   };
 
   const vervangHuidige = async () => {
-    const uitkomst = await zoekTreffers(api, zoek, hoofdletters, heleWoorden);
+    const uitkomst = await zoekNu();
     const doel = huidig.current;
     const treffer = doel
       ? uitkomst.treffers.find(
@@ -99,16 +148,22 @@ export function PresentatieZoeken({
       : undefined;
     // Nog niets geselecteerd (of de selectie is geen treffer meer): eerst naar de volgende.
     if (!treffer) return ga(false);
-    await vervang(api, uitkomst, [treffer], door);
-    // Na het vervangen naar de volgende treffer, vanaf dezelfde plek.
-    huidig.current = { ...treffer, start: treffer.start + door.length, end: treffer.start + door.length };
+    const gedaan = treffer.notitie ? vervangNotities([treffer]) : await vervang(api, uitkomst, [treffer], door);
+    // Na het vervangen naar de volgende treffer, vanaf dezelfde plek. Een overgeslagen
+    // notitietreffer (veld) blijft de huidige, zodat we erna verdergaan.
+    huidig.current = gedaan
+      ? { ...treffer, start: treffer.start + door.length, end: treffer.start + door.length }
+      : treffer;
     const volgende = await ga(false);
-    return `${t("presentation.find.replacedCurrent")} ${volgende}`;
+    return gedaan ? `${t("presentation.find.replacedCurrent")} ${volgende}` : volgende;
   };
 
   const allesVervangen = async () => {
-    const uitkomst = await zoekTreffers(api, zoek, hoofdletters, heleWoorden);
-    const aantal = await vervang(api, uitkomst, uitkomst.treffers, door);
+    const uitkomst = await zoekNu();
+    // Eerst de dia's (één transactie); lukt dat niet, dan blijven ook de notities ongemoeid.
+    const aantal =
+      (await vervang(api, uitkomst, uitkomst.treffers.filter((x) => !x.notitie), door)) +
+      vervangNotities(uitkomst.treffers.filter((x) => x.notitie));
     huidig.current = null;
     return aantal
       ? t("presentation.find.replacedAll", { number: formatGetal(aantal) })
@@ -188,6 +243,32 @@ export function PresentatieZoeken({
           />
           {t("writer:find.pane.wholeWords")}
         </label>
+        <label className="rekenblad-vinkje">
+          <input
+            type="checkbox"
+            checked={regex}
+            onChange={(e) => {
+              setRegex(e.target.checked);
+              huidig.current = null;
+              setStatus("");
+            }}
+          />
+          {t("writer:find.pane.regex")}
+        </label>
+        {sessie && (
+          <label className="rekenblad-vinkje">
+            <input
+              type="checkbox"
+              checked={notities}
+              onChange={(e) => {
+                setNotities(e.target.checked);
+                huidig.current = null;
+                setStatus("");
+              }}
+            />
+            {t("presentation.find.includeNotes")}
+          </label>
+        )}
         <div className="rekenblad-knoppen">
           <button type="button" disabled={!zoek} onClick={() => void doe(() => ga(true))}>
             {t("presentation.find.previous")}
