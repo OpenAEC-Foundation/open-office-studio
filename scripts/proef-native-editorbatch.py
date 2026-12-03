@@ -381,9 +381,16 @@ def rekenblad(driver, programma, bestand):
         assert driver.js(selectie) == "H20"
         driver.toetsen("\ue011", ctrl=True)  # Ctrl+Home
         wacht(lambda: driver.js(selectie) == "A1", "Cel A1 is niet actief.")
+        # Geef de formulebalk focus nadat de selectie is verplaatst. De eerste
+        # letter op het raster start anders asynchroon een nieuwe celinvoer.
+        formule = "document.querySelector('[data-testid=xlsx-formula-input]')"
+        driver.js(f"const veld = {formule}; veld.focus(); veld.select()")
+        wacht(lambda: driver.js(f"return document.activeElement === {formule}"), "De formulebalk heeft geen focus.")
         for teken in "Rasterproef":
             driver.toetsen(teken)
+        wacht(lambda: driver.js(f"return {formule}.value") == "Rasterproef", "De invoer in A1 is onvolledig.")
         driver.toetsen("\ue007")
+        wacht(lambda: driver.js(selectie) == "A2", "De invoer in A1 is nog niet vastgelegd.")
         driver.toetsen("s", ctrl=True)
         def opgeslagen():
             try:
