@@ -112,3 +112,44 @@ native framecertificaat, gewijzigde SDK-toelating of snellere invoer op. De echt
 workerberichten en bestaande bron-/frameguards blijven hun normale werk doen.
 Zie [de intrekkingsproef](../../../docs/tests/2026-12-03-writer-native-intrekking.json)
 voor bronhashes, daadwerkelijk uitgevoerde native controles en grenzen.
+
+## Fontaanvraag vóór het versturen aan een eigen editor binden
+
+`native-aanvraag.mjs` koppelt uitsluitend `fontRequirements` aan een cyclus,
+per echte client en ownerscope. `bind` registreert de owner; `volgBron` moet
+vervolgens expliciet de native sessie via `onUpdate` aansluiten. Zonder bekende
+owner/bron ontstaat geen token. `begin` bewaart de oorspronkelijke aanvraag,
+`carry` behoudt het token over een identieke clone en `post` bewaart de echte
+pendingentry. De volger verwijdert nooit een entry uit `client.pending`.
+`receive` verbruikt het eigen ontvangstbewijs eenmaal. Een oude afgewezen
+ontvangst of dubbele post mag een nieuwere cyclus niet intrekken.
+
+Source-, load-, client- en abonnementswissels trekken alleen de betrokken
+cycli in. Een nieuw tabblad laat de verborgen, behouden editor bestaan.
+De caller sluit de native grenzen aan; ontbrekende hooks of stille mutaties
+worden hiermee niet vanzelf ontdekt. Stoppen verwijdert de eigen inschrijving.
+
+De private native koppeling gebruikt bestaande begin/carry/post/receive- en
+ownerhooks, zonder SDK-berichten of planning te veranderen. Twee echte
+fontantwoorden zijn vóór hun oorspronkelijke dispatcher vastgehouden. Eén
+fonttoken blijft actief over openen van een tweede document en bereikt bij
+ontvangst `font-klaar`. In de andere ronde trekt een echte bronmelding het
+token in; hetzelfde oorspronkelijke antwoord brengt het niet verder. Beide
+documenten behouden bron/versie/selectie na twee rAF. Hooks en workerhandler
+zijn na afloop hersteld. De constructorfase zonder bekend bronabonnement is
+niet positief gevalideerd; clonecarry is in deze ronden niet doorlopen.
+
+**De fontfase certificeert geen layoutInput uit de juiste bron.** De zes
+omgevings-/font-/media-/preview-/reserverings-/viewportgeneraties zijn hier
+controledubbels. `extras` is een onderzoeksplaceholder. Alle layout-, frame-
+en payloadverifiers weigeren; elk verslag blijft `certified:false`. Echte
+raw-layout/reset-, omgevings- en commitbewijzen en doorlopende binding naar de
+volgende SDK-pass blijven nodig voordat producttoelating kan veranderen.
+
+Achttien nieuwe contracttests en 110 bestaande model-/broncontracten zijn groen;
+31 bestaande protocoltests eveneens. Beide native ronden behouden 1110 fysieke
+ASCII-tekens, Undo/Redo, acht selectieposities, 128 tabellen en styles/settings.
+De 27 eigen tabelgrepen zijn aanwezig; documentuitsneden verschillen 0/1 pixels
+van de opstartreferentie. Geen volledige GUI-, snelheid-, IME- of platformclaim.
+Zie [de fontaanvraagproef](../../../docs/tests/2026-12-03-writer-native-aanvraag.json)
+voor bronhashes, uitvoerbare proefbronnen, beelden, controles en grenzen.
