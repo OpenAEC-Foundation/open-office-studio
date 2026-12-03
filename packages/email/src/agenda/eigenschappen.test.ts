@@ -124,3 +124,34 @@ describe("voorlopig en een reeks afkappen", () => {
     expect(kapReeksAf(reeks, new Date(2026, 10, 5, 9, 0))).toBeNull();
   });
 });
+
+describe("afwezig als beschikbaarheid (#97)", () => {
+  it("schrijft afwezig als bezet met een eigen regel en leest die terug", () => {
+    const extra = zetEigenschappen(["X-ANDERS:1", "TRANSP:TRANSPARENT"], { prive: false, vrij: false, herinnering: null, afwezig: true });
+    expect(extra).toEqual(["X-ANDERS:1", "TRANSP:OPAQUE", "X-OPENAEC-AFWEZIG:TRUE"]);
+    expect(leesEigenschappen({ extra })).toEqual({ prive: false, vrij: false, herinnering: null, afwezig: true });
+  });
+
+  it("haalt de regels weer weg bij bezet of vrij", () => {
+    const afwezig = ["TRANSP:OPAQUE", "X-OPENAEC-AFWEZIG:TRUE"];
+    expect(zetEigenschappen(afwezig, { prive: false, vrij: false, herinnering: null })).toBeUndefined();
+    expect(zetEigenschappen(afwezig, { prive: false, vrij: true, herinnering: null, afwezig: true })).toEqual(["TRANSP:TRANSPARENT"]);
+    // Een afspraak die vrij laat, is niet afwezig, wat de eigen regel ook zegt.
+    expect(leesEigenschappen({ extra: ["TRANSP:TRANSPARENT", "X-OPENAEC-AFWEZIG:TRUE"] }).afwezig).toBeUndefined();
+  });
+
+  it("gaat mee door exporteren en importeren", () => {
+    const bron: Afspraak = {
+      id: "weg@test",
+      titel: "Vakantie",
+      heleDag: true,
+      begin: "2026-12-21",
+      eind: "2026-12-24",
+      gewijzigd: "2026-12-01T08:00:00.000Z",
+      extra: zetEigenschappen(undefined, { prive: false, vrij: false, herinnering: null, afwezig: true }),
+    };
+    const terug = leesIcs(schrijfIcs([bron])).afspraken[0];
+    expect(terug.extra).toEqual(["TRANSP:OPAQUE", "X-OPENAEC-AFWEZIG:TRUE"]);
+    expect(leesEigenschappen(terug).afwezig).toBe(true);
+  });
+});

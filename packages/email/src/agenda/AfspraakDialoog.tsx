@@ -117,6 +117,14 @@ function herhalingVan(keuze: Keuze, begin: Date, tot: string, oud: Herhaling | u
 
 const tijdDeel = (d: Date) => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 
+/**
+ * Of de tijden van een afspraak uit een andere zone komen dan die van de agenda
+ * (#101): de gekozen standaardzone, en zonder keuze die van het systeem.
+ */
+export function andereZone(tijdzone: string | undefined, agendazone?: string | null): boolean {
+  return !!tijdzone && tijdzone !== (agendazone || Intl.DateTimeFormat().resolvedOptions().timeZone);
+}
+
 export function AfspraakDialoog({
   afspraak,
   nieuw,
@@ -126,7 +134,10 @@ export function AfspraakDialoog({
   verwijder,
   kalenders = [],
   alleenLezen,
+  agendazone,
 }: {
+  /** De standaardtijdzone van de agenda (#101); zonder geldt die van het systeem. */
+  agendazone?: string | null;
   /** Een afspraak uit een abonnement (#102): alles te zien, niets te bewaren. */
   alleenLezen?: boolean;
   afspraak: Afspraak;
@@ -352,7 +363,7 @@ export function AfspraakDialoog({
           </label>
         </div>
         {geprobeerd && eindVoorBegin && <small className="agenda-fout">{t("agenda.dialog.endBeforeStart")}</small>}
-        {afspraak.tijdzone && afspraak.tijdzone !== Intl.DateTimeFormat().resolvedOptions().timeZone && <small className="email-hint">{t("agenda.dialog.timeZone", { zone: afspraak.tijdzone })}</small>}
+        {andereZone(afspraak.tijdzone, agendazone) && <small className="email-hint">{t("agenda.dialog.timeZone", { zone: afspraak.tijdzone })}</small>}
         {!(reeks && bereik === "keer") && (
           <div className="agenda-tijdvelden">
             <label>
@@ -460,12 +471,13 @@ export function AfspraakDialoog({
           <label>
             {t("agenda.dialog.showAs")}
             <select
-              value={kenmerken.vrij ? "vrij" : kenmerken.voorlopig ? "voorlopig" : "bezet"}
-              onChange={(e) => setKenmerken({ ...kenmerken, vrij: e.target.value === "vrij", voorlopig: e.target.value === "voorlopig" })}
+              value={kenmerken.vrij ? "vrij" : kenmerken.afwezig ? "afwezig" : kenmerken.voorlopig ? "voorlopig" : "bezet"}
+              onChange={(e) => setKenmerken({ ...kenmerken, vrij: e.target.value === "vrij", voorlopig: e.target.value === "voorlopig", afwezig: e.target.value === "afwezig" })}
             >
               <option value="bezet">{t("agenda.dialog.busy")}</option>
               <option value="voorlopig">{t("agenda.dialog.tentative")}</option>
               <option value="vrij">{t("agenda.dialog.free")}</option>
+              <option value="afwezig">{t("agenda.dialog.away")}</option>
             </select>
           </label>
         </div>

@@ -177,6 +177,15 @@ export interface AgendaStand {
   datum: string;
   /** Standaardtijdzone van de agenda (IANA); ontbreekt als de systeemzone geldt (#101). */
   zone?: string;
+  /** Breedte van het zijpaneel in beeldpunten; ontbreekt bij de standaardbreedte (#99). */
+  zijbreedte?: number;
+}
+
+export const ZIJBREEDTE = 236;
+
+/** Het zijpaneel blijft bruikbaar smal en laat het raster ruimte. */
+export function begrensZijbreedte(breedte: number): number {
+  return Math.round(Math.min(480, Math.max(180, breedte)));
 }
 
 /** Laatste weergave en datum (#95: onthouden). */
@@ -184,7 +193,12 @@ export function leesStand(): AgendaStand | null {
   try {
     const v = JSON.parse(localStorage.getItem(WEERGAVE) ?? "null");
     if (!v || typeof v.datum !== "string" || !["dag", "werkweek", "week", "maand"].includes(v.weergave)) return null;
-    return { weergave: v.weergave, datum: v.datum, ...(typeof v.zone === "string" && v.zone ? { zone: v.zone } : {}) };
+    return {
+      weergave: v.weergave,
+      datum: v.datum,
+      ...(typeof v.zone === "string" && v.zone ? { zone: v.zone } : {}),
+      ...(typeof v.zijbreedte === "number" && Number.isFinite(v.zijbreedte) ? { zijbreedte: begrensZijbreedte(v.zijbreedte) } : {}),
+    };
   } catch {
     return null;
   }

@@ -12,6 +12,8 @@ export interface Eigenschappen {
   vrij: boolean;
   /** Minuten vóór het begin; null = geen herinnering. */
   herinnering: number | null;
+  /** Afwezig (#97): bezet én niet bereikbaar (TRANSP:OPAQUE met X-OPENAEC-AFWEZIG:TRUE). */
+  afwezig?: boolean;
   /** Nog niet zeker (STATUS:TENTATIVE). */
   voorlopig?: boolean;
   /** Kleur als CSS-kleurnaam (COLOR, RFC 7986); ontbreekt zonder eigen kleur. */
@@ -29,6 +31,9 @@ export const KLEUREN = [
   ["purple", "darkorchid"],
   ["gray", "slategray"],
 ] as const;
+
+/** Eigen regel voor "afwezig"; wie die niet kent, leest alleen TRANSP en ziet de tijd als bezet. */
+const AFWEZIG = "X-OPENAEC-AFWEZIG";
 
 const naam = (regel: string) => regel.split(/[:;]/, 1)[0].trim().toUpperCase();
 const waarde = (regel: string) => regel.slice(regel.indexOf(":") + 1).trim().toUpperCase();
@@ -86,13 +91,17 @@ export function leesEigenschappen(afspraak: Pick<Afspraak, "extra">): Eigenschap
   const klasse = los.find((r) => naam(r) === "CLASS");
   const transp = los.find((r) => naam(r) === "TRANSP");
   const status = los.find((r) => naam(r) === "STATUS");
+  const afwezig = los.find((r) => naam(r) === AFWEZIG);
+  const vrij = !!transp && waarde(transp) === "TRANSPARENT";
   const kleur = los.find((r) => naam(r) === "COLOR");
   const kleurnaam = kleur ? waarde(kleur).toLowerCase() : "";
   const alarmen = delen.filter(isAlarm).map(alarmMinuten).filter((m): m is number => m !== null);
   return {
     prive: !!klasse && waarde(klasse) !== "PUBLIC",
-    vrij: !!transp && waarde(transp) === "TRANSPARENT",
+    vrij,
     herinnering: alarmen.length ? Math.min(...alarmen) : null,
+    // Afwezig is een vorm van bezet: een afspraak die vrij laat, is het niet.
+    ...(afwezig && waarde(afwezig) === "TRUE" && !vrij ? { afwezig: true } : {}),
     ...(status && waarde(status) === "TENTATIVE" ? { voorlopig: true } : {}),
     // Alleen een kleurnaam; iets anders komt niet in een stijlregel terecht.
     ...(/^[a-z]+$/.test(kleurnaam) ? { kleur: kleurnaam } : {}),
@@ -107,7 +116,7 @@ export function leesEigenschappen(afspraak: Pick<Afspraak, "extra">): Eigenschap
 export function zetEigenschappen(extra: readonly string[] | undefined, e: Eigenschappen): string[] | undefined {
   const uit: string[] = [];
   for (const blok of blokken(extra ?? [])) {
-    if (blok.length === 1 && ["CLASS", "TRANSP", "COLOR"].includes(naam(blok[0]))) continue;
+    if (blok.length === 1 && ["CLASS", "TRANSP", "COLOR", AFWEZIG].includes(naam(blok[0]))) continue;
     // Alleen "voorlopig" is hier in te stellen; een andere status (zoals geannuleerd) blijft staan.
     if (blok.length === 1 && naam(blok[0]) === "STATUS" && (e.voorlopig || waarde(blok[0]) === "TENTATIVE")) continue;
     if (isAlarm(blok) && alarmMinuten(blok) !== null) continue;
@@ -115,6 +124,7 @@ export function zetEigenschappen(extra: readonly string[] | undefined, e: Eigens
   }
   if (e.prive) uit.push("CLASS:PRIVATE");
   if (e.vrij) uit.push("TRANSP:TRANSPARENT");
+  else if (e.afwezig) uit.push("TRANSP:OPAQUE", `${AFWEZIG}:TRUE`);
   if (e.voorlopig) uit.push("STATUS:TENTATIVE");
   if (e.kleur) uit.push(`COLOR:${e.kleur}`);
   if (e.herinnering !== null)

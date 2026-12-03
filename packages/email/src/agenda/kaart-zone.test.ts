@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { agendaZone, leesIcs, lokaleZone, schrijfIcs, tijdzones } from "./ics";
 import { eersteRegels, kaartPlek, type Afspraak } from "./model";
-import { bewaarStand, leesStand } from "./opslag";
+import { begrensZijbreedte, bewaarStand, leesStand } from "./opslag";
+import { andereZone } from "./AfspraakDialoog";
 
 const afspraak: Afspraak = { id: "z@test", titel: "Overleg", heleDag: false, begin: "2026-12-01T10:00", eind: "2026-12-01T11:00", gewijzigd: "2026-12-01T00:00:00.000Z" };
 
@@ -60,5 +61,32 @@ describe("standaardtijdzone van de agenda", () => {
     // Een stand van vóór deze instelling, of met een onbruikbare waarde, blijft leesbaar.
     opslag.set("openaec-agenda-weergave", JSON.stringify({ weergave: "dag", datum: "2026-12-02", zone: 5 }));
     expect(leesStand()).toEqual({ weergave: "dag", datum: "2026-12-02" });
+  });
+});
+
+describe("zonehint in het afspraakvenster (#101)", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("vergelijkt met de standaardzone van de agenda en pas zonder keuze met die van het systeem", () => {
+    vi.stubGlobal("Intl", { ...Intl, DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone: "Europe/Amsterdam" }) }) });
+    expect(andereZone("Asia/Tokyo", "Asia/Tokyo")).toBe(false);
+    expect(andereZone("Europe/Amsterdam", "Asia/Tokyo")).toBe(true);
+    expect(andereZone("Europe/Amsterdam", null)).toBe(false);
+    expect(andereZone("Asia/Tokyo")).toBe(true);
+    expect(andereZone(undefined, "Asia/Tokyo")).toBe(false);
+  });
+});
+
+describe("breedte van het zijpaneel (#99)", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("wordt met de stand onthouden en blijft binnen de grenzen", () => {
+    const opslag = new Map<string, string>();
+    vi.stubGlobal("localStorage", { getItem: (k: string) => opslag.get(k) ?? null, setItem: (k: string, v: string) => void opslag.set(k, v) });
+    bewaarStand({ weergave: "week", datum: "2026-12-03", zijbreedte: 300 });
+    expect(leesStand()).toEqual({ weergave: "week", datum: "2026-12-03", zijbreedte: 300 });
+    bewaarStand({ weergave: "week", datum: "2026-12-03", zijbreedte: 9000 });
+    expect(leesStand()?.zijbreedte).toBe(480);
+    expect([begrensZijbreedte(20), begrensZijbreedte(9000), begrensZijbreedte(250.4)]).toEqual([180, 480, 250]);
   });
 });
