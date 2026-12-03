@@ -153,3 +153,12 @@ De 27 eigen tabelgrepen zijn aanwezig; documentuitsneden verschillen 0/1 pixels
 van de opstartreferentie. Geen volledige GUI-, snelheid-, IME- of platformclaim.
 Zie [de fontaanvraagproef](../../../docs/tests/2026-12-03-writer-native-aanvraag.json)
 voor bronhashes, uitvoerbare proefbronnen, beelden, controles en grenzen.
+
+`startLayout(client, bericht)` brengt hetzelfde ontvangen, nog actuele
+fonttoken eenmaal naar layout-wacht. Verkeerde owner, vroege start, mutatie,
+workerwissel of vervangen aanvraag weigert. Het maakt geen nieuw token en
+certificeert geen syncbericht of layout. De private meetadapter koppelt de
+echte sync-pendingentry en vergelijkt bronkopieën vóór doorsturen; native
+producentopnamen worden achteraf gecontroleerd. Ook bij broncontinuïteit is
+een `loadState`-aanroep gezien. Raw reset-, omgeving- en framegeneraties zijn
+daarmee nog niet bewezen. Zie [de font/layoutproef](../../../docs/tests/2026-12-03-writer-native-font-layout.json).

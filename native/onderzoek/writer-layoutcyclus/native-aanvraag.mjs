@@ -116,6 +116,11 @@ export function maakNativeAanvraagvolger({ leesOverig }) {
       } else r.fontKlaar = c.cyclus.fontKlaar(r.token);
       return toon(r);
     },
+    startLayout(client, bericht) {
+      const r = object(bericht) && berichten.get(bericht);
+      if (!r || r.owner.client !== client || !r.afgeleverd || r.fontKlaar !== true || !actueel(r)) return false;
+      return r.owner.cyclus.startLayout(r.token);
+    },
     status(bericht) { return object(bericht) ? toon(berichten.get(bericht)) : null; },
     stop(client) { const c = clients.get(client); if (c) { c.einde = true; c.scope.clients.delete(c); intrekken(c, "native-volger-gestopt"); c.volger.stop(); } },
   });
