@@ -162,3 +162,11 @@ echte sync-pendingentry en vergelijkt bronkopieën vóór doorsturen; native
 producentopnamen worden achteraf gecontroleerd. Ook bij broncontinuïteit is
 een `loadState`-aanroep gezien. Raw reset-, omgeving- en framegeneraties zijn
 daarmee nog niet bewezen. Zie [de font/layoutproef](../../../docs/tests/2026-12-03-writer-native-font-layout.json).
+
+`rawReset(client)` roteert een eigen generatietoken en trekt de bekende
+clientcyclus conservatief in, ook zonder bronmutatie. Het keurt nooit een
+layout of frame goed. `raw-generaties.mjs` houdt daarnaast per geobserveerde
+Wasm-instance aparte opaque invoer/reset/layouttokens bij. Dit zijn afgeleide
+observergeneraties; ontbrekende hooks, bron-/omgevingswijziging en echte
+Rust-/framegeneraties volgen daar niet automatisch uit.
+Zie [de actieve raw-aanroepen](../../../docs/tests/2026-12-03-writer-native-raw-generaties.json).

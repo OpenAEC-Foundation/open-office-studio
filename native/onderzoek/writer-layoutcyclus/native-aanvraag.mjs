@@ -116,6 +116,10 @@ export function maakNativeAanvraagvolger({ leesOverig }) {
       } else r.fontKlaar = c.cyclus.fontKlaar(r.token);
       return toon(r);
     },
+    rawReset(client) {
+      const c = clients.get(client); if (!c || c.einde) return false;
+      c.generatie = Symbol("native-raw-reset"); intrekken(c, "native-raw-reset"); return true;
+    },
     startLayout(client, bericht) {
       const r = object(bericht) && berichten.get(bericht);
       if (!r || r.owner.client !== client || !r.afgeleverd || r.fontKlaar !== true || !actueel(r)) return false;
