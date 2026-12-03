@@ -9,7 +9,7 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 tauri = { version = "2", features = [] }
-rfd = "0.15"
+rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "tokio"] }
 tempfile = "3"
 percent-encoding = "2"
 # Native teksten uit src/i18n/locales/<taal>/desktop.json (gedeelde module taal.rs)

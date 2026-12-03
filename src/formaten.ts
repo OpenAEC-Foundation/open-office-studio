@@ -152,7 +152,7 @@ export interface ConversieStatus {
   gevonden: boolean;
   pad?: string;
   versie?: string | null;
-  bron?: "omgeving" | "instelling" | "meegeleverd" | "automatisch";
+  bron?: "omgeving" | "instelling" | "automatisch";
   profiel: "eigen" | "veilig";
   gekozen?: string | null;
 }

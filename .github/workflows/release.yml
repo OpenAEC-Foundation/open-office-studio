@@ -121,12 +121,6 @@ jobs:
           sudo python3 scripts/gebruik-ubuntu-hoofdarchief.py /etc/apt
           sudo apt-get update && sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf squashfs-tools poppler-utils webkit2gtk-driver xvfb
       - run: pnpm install --frozen-lockfile
-      - name: Cache van de vastgepinde kantoorruntime
-        uses: actions/cache@v4
-        with:
-          path: .local/kantoorruntime-cache
-          key: kantoorruntime-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('assets/kantoorruntime.json') }}
-          restore-keys: kantoorruntime-${{ runner.os }}-${{ runner.arch }}-
       # Extra open lettertypen (assets/lettertypen.json): bewaard per manifestversie,
       # zodat een build zonder netwerk naar GitHub ook werkt.
       - name: Lettertypencache
@@ -320,6 +314,7 @@ jobs:
             cp -R "$app" "$RUNNER_TEMP/controle/"
             hdiutil detach "$koppel"
             app="$RUNNER_TEMP/controle/$(basename "$app")"
+            python scripts/controleer_pakketinhoud.py "$app"
             codesign --verify --deep --strict --verbose=2 "$app"
             spctl --assess --type execute --verbose=4 "$app"
             xcrun stapler validate "$app"
@@ -344,24 +339,6 @@ jobs:
             python scripts/controleer-installers.py --platform windows --programma $studio.programma --bundels "dist-installers/$($studio.sleutel)" --rapport ".local/pakketcontrole-$($studio.sleutel)-Windows.json"
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
-      - name: Meet- en inhoudscontrole voor de meegeleverde runtime
-        run: python -m pip install -r scripts/requirements-runtime-probe.txt
-      - name: Standaardinstaller controleren met uitsluitend de private runtime
-        if: runner.os != 'Linux'
-        run: node scripts/proef-gebundelde-runtime.mjs dist-installers/office
-      - name: Linux native WebKit-interface en private installer controleren
-        if: runner.os == 'Linux'
-        run: |
-          cargo install tauri-driver --version 2.1.0 --locked
-          xvfb-run -a node scripts/proef-gebundelde-runtime.mjs dist-installers/office
-      - name: Runtimebewijs bewaren
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: gebundelde-runtime-uitgave-${{ matrix.label }}
-          path: .local/gebundelde-runtime-proef
-          include-hidden-files: true
-          if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         with:
           name: uitgave-${{ matrix.label }}
@@ -446,4 +423,4 @@ jobs:
         run: |
           gh release create "$TAG" uitgave/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease \
             --title "Open Office Studio $VERSIE" \
-            --notes "Development release $VERSIE: Open Office Studio, Open Writer Studio, Open Spreadsheet Studio, Open Presentation Studio, Open Email Studio, Open Notition Studio and Open Database Studio. Each app has its own installer and profile. Windows x64 (signed), macOS Apple Silicon (signed and notarized), Linux x64 (DEB and AppImage). Package verification reports and SHA256SUMS are attached. See the verification records for limitations and remaining coverage."
+            --notes "Development release $VERSIE: Open Office Studio, Open Writer Studio, Open Spreadsheet Studio, Open Presentation Studio, Open Email Studio, Open Notition Studio and Open Database Studio. Each app has its own installer and profile. DOCX, XLSX and PPTX editing works offline. This release removes the bundled LibreOffice converter. Formats that still use it require a separately available converter. Windows x64 (signed), macOS Apple Silicon (signed and notarized), Linux x64 (DEB and AppImage). Package verification reports and SHA256SUMS are attached. See the verification records for limitations and remaining coverage."

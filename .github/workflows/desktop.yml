@@ -44,17 +44,6 @@ jobs:
           PAKKETTEN: ${{ vars.CONVERSIE_APT_PAKKETTEN }}
         run: sudo apt-get install -y --no-install-recommends $PAKKETTEN
       - run: pnpm install --frozen-lockfile
-      - name: Cache van de vastgepinde kantoorruntime
-        uses: actions/cache@v4
-        with:
-          path: .local/kantoorruntime-cache
-          key: kantoorruntime-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('assets/kantoorruntime.json') }}
-          restore-keys: |
-            kantoorruntime-${{ runner.os }}-${{ runner.arch }}-
-            runtime317-assets-${{ runner.os }}-${{ runner.arch }}-
-      # Native resource mappings must exist before Rust checks and packaging.
-      # The preparer validates the pinned archive/receipt hashes on every host.
-      - run: node scripts/voorbereiden-kantoorruntime.mjs
       # Extra open lettertypen (assets/lettertypen.json): bewaard per manifestversie,
       # zodat een build zonder netwerk naar GitHub ook werkt.
       - name: Lettertypencache
@@ -130,7 +119,9 @@ jobs:
         run: python scripts/registreer-macos-pakketidentiteit.py --app "src-tauri/target/release/bundle/macos/Open Office Studio.app" --rapport .local/pakketcontrole-macOS-signature.json
       - name: Bestandskoppelingen in de gebouwde macOS-app controleren
         if: runner.os == 'macOS'
-        run: python scripts/controleer-macos-koppelingen.py --rapport .local/pakketcontrole-macOS.json
+        run: |
+          python scripts/controleer_pakketinhoud.py "src-tauri/target/release/bundle/macos/Open Office Studio.app"
+          python scripts/controleer-macos-koppelingen.py --rapport .local/pakketcontrole-macOS.json
       - name: Bestanden native via macOS openen bij starten en in de draaiende app
         if: runner.os == 'macOS'
         run: python scripts/proef-macos-openen.py --rapport .local/pakketcontrole-macOS-openen.json

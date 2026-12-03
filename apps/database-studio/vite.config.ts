@@ -1,8 +1,10 @@
 import { defineConfig } from "vite";
 import { fileURLToPath } from "node:url";
+import { interfacefonts } from "../../scripts/interfacefonts";
 import { databaseWorkerDelen, databaseWorkerIngangBewaken } from "../../scripts/worker-ingang.mjs";
 
 export default defineConfig({
+  plugins: [interfacefonts()],
   root: fileURLToPath(new URL(".", import.meta.url)),
   worker: {
     format: "es",
