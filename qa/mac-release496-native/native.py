@@ -8,6 +8,7 @@ from oracles import exact,read
 from darwin_xattr import DarwinXattrReader
 from planner_role import bind_role,role_env
 from acquisition import acquire
+from max_readiness import maximize_once
 
 
 class Session:
@@ -32,7 +33,7 @@ class Session:
             'packageGatesVerified':True,'signatureQualificationMode':self.a['signatureQualificationMode'],
             'signatureVerificationPassed':self.identity['signatureVerificationPassed'],'notarized':self.identity['notarized'],'teamIdentifier':self.identity['teamIdentifier'],'signedReleaseAcceptance':False,
             'context':'feedback' if feedback else self.kind,'action':action,'proof':proof}
-    def invoke(self,op,request=None,check=True,timeout=30):
+    def invoke(self,op,request=None,check=True,timeout=30,with_command=False):
         self.number+=1;n=self.number;request=self.request() if request is None else request
         path=self.proof/'requests'/f'{n:03d}.json';write_json(path,request)
         args=[self.helper,op,path]
@@ -45,7 +46,7 @@ class Session:
         except (ValueError,UnicodeDecodeError):value={'status':'invalid-helper-output'}
         write_json(self.proof/'responses'/f'{n:03d}.json',value)
         if check:require(record['exitCode']==0,'Native helper blocked; see response '+str(n))
-        return value
+        return (record['exitCode'],value) if with_command else value
     def inspect(self,timeout=30):
         o=self.invoke('inspect',timeout=timeout)
         require(o.get('treeComplete') is True and o.get('active') is True and o.get('frontmostPid')==self.pid,'Actual native tree/focus not ready')
@@ -90,10 +91,16 @@ class Session:
     def launch(self,document,kind):
         self.document=document;self.kind=kind;self.pid=0;self.birth=0.;self.window_title=''
         before=self.invoke('list');require(before.get('apps')==[],'An existing Suite process would overlap this own case')
-        original=digest(document);self.commands.run(['/usr/bin/open','-n','-a',self.app,document],env=self.env,timeout=20)
-        end=time.monotonic()+45;ready=None
+        started=time.time();work_until=float(os.environ['OOS_WORK_UNTIL']);deadline=min(started+45,work_until)
+        end=time.monotonic()+max(0,deadline-started)
+        require(deadline>started,'No original launch budget remains')
+        def remaining():
+            value=min(deadline-time.time(),end-time.monotonic(),work_until-time.time())
+            require(value>0,'Original45s launch/work budget exhausted');return value
+        original=digest(document);self.commands.run(['/usr/bin/open','-n','-a',self.app,document],env=self.env,timeout=min(20,remaining()))
+        ready=None
         while time.monotonic()<end:
-            apps=self.invoke('list').get('apps',[])
+            apps=self.invoke('list',timeout=remaining()).get('apps',[])
             owned=[app for app in apps if app['executable']==str(self.exe)]
             if len(owned)==1:
                 self.pid=owned[0]['pid'];self.birth=owned[0]['birth']
@@ -101,17 +108,25 @@ class Session:
                 if not record.exists():write_json(record,self.request())
             require(len(apps)<=1 and len(owned)==len(apps),'Unexpected or foreign Suite process')
             if owned and owned[0]['active']:
-                try:ready=self.inspect();break
+                try:ready=self.inspect(timeout=remaining());break
                 except (ValueError,OSError):pass
-            time.sleep(.25)
+            time.sleep(min(.25,remaining()))
         require(ready is not None,'Normal LaunchServices/active own native window blocked; no direct executable fallback')
         recent=Path.home()/'Library/Application Support/org.openaec.office-studio/recent.json'
         rows=json.loads(recent.read_bytes())
         require(any(Path(row.get('pad','')).resolve()==document.resolve() for row in rows),'Native open did not record the actual own document path')
         require(digest(document)==original,'Ordinary native opening changed the source')
         write_json(self.proof/f'launch-{self.pid}.json',{'pid':self.pid,'birth':self.birth,'nativeRoute':'LaunchServices open -n -a app document (no direct binary/IPC stub)','actualRecentPath':str(document),'documentSha256':original,'windowTitle':ready['windowTitle'],'executableSha256':self.identity['executableSha256']})
-        if not self.onscreen(ready):self.invoke('maximize-once')
-        require(self.onscreen(self.inspect()),'One native Maximize did not produce a wholly onscreen window')
+        if not self.onscreen(ready):
+            scope={'pid':self.pid,'birth':self.birth,'executable':str(self.exe),'executableSha256':self.identity['executableSha256'],
+                   'document':str(document),'windowTitle':ready['windowTitle'],'windowId':ready['windowId'],'window':ready['window'],'screen':ready['screen']}
+            def step(attempt,timeout):
+                request=self.request();request['maxReadiness']={'attempt':attempt,'identity':scope,'launchStartedUTCSeconds':started,'launchDeadlineUTCSeconds':deadline}
+                return self.invoke('maximize-prepared-step',request,check=False,timeout=timeout,with_command=True)
+            maximize_once(step=step,save=lambda row:write_json(self.proof/f'max-readiness-{self.pid}.json',row),identity=scope,
+                launch_started=started,launch_deadline=deadline,launch_monotonic_deadline=end,work_until=work_until)
+        require(self.onscreen(self.inspect(timeout=remaining())),'One native Maximize did not produce a wholly onscreen window')
+        remaining()
         return self.pid
     @staticmethod
     def onscreen(o):

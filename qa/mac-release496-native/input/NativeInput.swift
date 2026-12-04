@@ -7,6 +7,24 @@ import Foundation
 import Darwin
 
 enum C1InputError: Error { case blocked(String) }
+struct C1AXReadContext: Sendable {
+    var phase:String = "unscoped"
+    var nodeIndex:Int? = nil
+    var path:[Int] = []
+    var role:String? = nil
+}
+struct C1AXReadFailure: Error, CustomStringConvertible {
+    let error:AXError
+    let attribute:String
+    let context:C1AXReadContext
+    var description:String { "Unreadable AX attribute: \(attribute), rawValue=\(error.rawValue), phase=\(context.phase)" }
+    var record:[String:Any] {
+        ["rawValue":Int(error.rawValue),"name":error == .cannotComplete ? "cannotComplete" : "other",
+         "readUnavailable":error == .cannotComplete,"attribute":attribute,"phase":context.phase,
+         "nodeIndex":context.nodeIndex.map {$0 as Any} ?? NSNull(),"path":context.path,
+         "role":context.role.map {$0 as Any} ?? NSNull(),"successWithoutValue":error == .success]
+    }
+}
 // Only this helper's actual posted downs are eligible for abort releases.
 // A separate signal queue can release them even while the main AX call is blocked.
 final class C2DownLedger: @unchecked Sendable {
@@ -67,28 +85,31 @@ enum C1NativeInput {
         var value: CFTypeRef?
         return AXUIElementCopyAttributeValue(element, name as CFString, &value) == .success ? value : nil
     }
-    static func strictAttribute(_ element: AXUIElement, _ name: String, required: Bool = false) throws -> CFTypeRef? {
+    static func strictAttribute(_ element: AXUIElement, _ name: String, required: Bool = false, context:C1AXReadContext = C1AXReadContext()) throws -> CFTypeRef? {
         var value: CFTypeRef?
         let error = AXUIElementCopyAttributeValue(element, name as CFString, &value)
         if error == .success, let value { return value }
         if !required && (error == .attributeUnsupported || error == .noValue) { return nil }
-        throw C1InputError.blocked("Unreadable AX attribute: " + name)
+        throw C1AXReadFailure(error:error,attribute:name,context:context)
     }
-    static func strictString(_ element: AXUIElement, _ name: String, required: Bool = false) throws -> String {
-        guard let raw = try strictAttribute(element, name, required: required) else { return "" }
+    static func strictString(_ element: AXUIElement, _ name: String, required: Bool = false, context:C1AXReadContext = C1AXReadContext()) throws -> String {
+        guard let raw = try strictAttribute(element, name, required: required,context:context) else { return "" }
         guard let text = raw as? String, !required || !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw C1InputError.blocked("Bad AX string: " + name) }
         return text
     }
-    static func strictBool(_ element: AXUIElement, _ name: String) throws -> Bool? {
-        guard let raw = try strictAttribute(element, name) else { return nil }
+    static func strictBool(_ element: AXUIElement, _ name: String, context:C1AXReadContext = C1AXReadContext()) throws -> Bool? {
+        guard let raw = try strictAttribute(element, name,context:context) else { return nil }
         try require(CFGetTypeID(raw) == CFBooleanGetTypeID(), "Bad AX boolean: " + name)
         return (raw as! Bool)
     }
-    static func isModal(_ e: AXUIElement) throws -> Bool {
-        let role = try strictString(e, kAXRoleAttribute, required: true)
-        let sub = try strictString(e, kAXSubroleAttribute)
-        let id = try strictString(e, kAXIdentifierAttribute)
-        let declared = try strictBool(e, kAXModalAttribute)
+    static func isModal(_ e: AXUIElement, context:C1AXReadContext = C1AXReadContext(), knownRole:String? = nil) throws -> Bool {
+        var context=context
+        let role:String
+        if let knownRole { role=knownRole } else { role=try strictString(e, kAXRoleAttribute, required: true,context:context) }
+        context.role=role
+        let sub = try strictString(e, kAXSubroleAttribute,context:context)
+        let id = try strictString(e, kAXIdentifierAttribute,context:context)
+        let declared = try strictBool(e, kAXModalAttribute,context:context)
         return ["AXDialog", "AXSheet"].contains(role) || sub.contains("Dialog") || declared == true || ["open-panel", "save-panel"].contains(id)
     }
     static func element(_ value: CFTypeRef?) -> AXUIElement? {
@@ -130,7 +151,7 @@ enum C1NativeInput {
         try require(try sha(exe) == request["executableSha256"] as? String, "Actual MachO hash differs")
         return (running, root, exe)
     }
-    static func observe(_ request: [String: Any]) throws -> Live {
+    static func observe(_ request: [String: Any], phase:String = "observe", until:Double? = nil, expectedWindow:[String:Any]? = nil) throws -> Live {
         let (running, root, exe) = try initial(request)
         let app = AXUIElementCreateApplication(running.processIdentifier)
         AXUIElementSetMessagingTimeout(app, 0.05)
@@ -152,26 +173,47 @@ enum C1NativeInput {
               let identifier = running.bundleIdentifier,
               let version = bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
               let windowID = matches[0][kCGWindowNumber as String] as? Int else { throw C1InputError.blocked("Incomplete live identity") }
-        let deadline = Date().addingTimeInterval(3)
-        var queue: [(AXUIElement, Int?, Int)] = [(window, nil, 0)]
+        // For Maximize, a failed tree read must not conceal a changed window.
+        // Bind native identity/geometry before any retry-eligible traversal.
+        if let expected=expectedWindow {
+            try require(running.isActive && frontmost==running.processIdentifier && AXIsProcessTrusted() && CGPreflightPostEventAccess() && CGPreflightScreenCaptureAccess(),"Maximize focus/capability changed before traversal")
+            let ownTitle=try strictString(window,kAXTitleAttribute,required:true,context:C1AXReadContext(phase:phase+".identity",nodeIndex:0,path:[]))
+            let actual:[String:Any]=["pid":running.processIdentifier,"birth":birth,"executable":exe.path,"executableSha256":try sha(exe),
+                "windowId":windowID,"windowTitle":ownTitle,"window":rectangle(bounds),"screen":rectangle(CGDisplayBounds(CGMainDisplayID()))]
+            for key in ["pid","birth","executable","executableSha256","windowId","windowTitle","window","screen"] {
+                guard let value=actual[key],let reference=expected[key] else {throw C1InputError.blocked("Missing pre-traversal Maximize identity")}
+                try require(NSDictionary(dictionary:["v":value]).isEqual(NSDictionary(dictionary:["v":reference])),"Maximize identity/geometry changed before traversal: "+key)
+            }
+        }
+        let deadline = min(Date().addingTimeInterval(3),until.map {Date(timeIntervalSince1970:$0)} ?? .distantFuture)
+        var queue: [(AXUIElement, Int?, Int,[Int])] = [(window, nil, 0,[])]
         var nodes: [[String: Any]] = []; var elements: [AXUIElement] = []
         var complete = true; var focusIndex: Int?
         while nodes.count < queue.count {
             if Date() >= deadline || nodes.count >= 12000 { complete = false; break }
-            let index = nodes.count, (e, parent, depth) = queue[index]
+            let index = nodes.count, (e, parent, depth,path) = queue[index]
             AXUIElementSetMessagingTimeout(e, 0.05)
             if depth > 48 || elements.contains(where: { CFEqual($0, e) }) { complete = false; break }
             elements.append(e)
             if CFEqual(e, focus) { focusIndex = index }
-            let observedRole = try strictString(e,kAXRoleAttribute,required:true)
-            let observedSubrole = try strictString(e,kAXSubroleAttribute)
+            var context=C1AXReadContext(phase:phase,nodeIndex:index,path:path)
+            let observedRole = try strictString(e,kAXRoleAttribute,required:true,context:context);context.role=observedRole
+            let observedSubrole = try strictString(e,kAXSubroleAttribute,context:context)
+            let title:String,description:String,enabled:Bool,hidden:Bool
+            if expectedWindow != nil {
+                title=try strictString(e,kAXTitleAttribute,context:context);description=try strictString(e,kAXDescriptionAttribute,context:context)
+                enabled=(try strictBool(e,kAXEnabledAttribute,context:context)) == true;hidden=(try strictBool(e,"AXHidden",context:context)) == true
+            } else {
+                title=string(e,kAXTitleAttribute);description=string(e,kAXDescriptionAttribute)
+                enabled=attribute(e,kAXEnabledAttribute) as? Bool == true;hidden=attribute(e,"AXHidden") as? Bool == true
+            }
             var n: [String: Any] = ["index": index, "parent": parent.map { $0 as Any } ?? NSNull(),
                 "role": observedRole, "subrole": observedSubrole,
-                "title": string(e, kAXTitleAttribute), "description": string(e, kAXDescriptionAttribute),
-                "identifier": try strictString(e, kAXIdentifierAttribute), "enabled": attribute(e, kAXEnabledAttribute) as? Bool == true,
-                "hidden": attribute(e, "AXHidden") as? Bool == true,
+                "title": title, "description": description,
+                "identifier": try strictString(e, kAXIdentifierAttribute,context:context), "enabled": enabled,
+                "hidden": hidden,
                 "secure": observedSubrole == "AXSecureTextField",
-                "modal": try strictBool(e, kAXModalAttribute) == true, "discriminatorsComplete": true]
+                "modal": try strictBool(e, kAXModalAttribute,context:context) == true, "discriminatorsComplete": true]
             if let f = frame(e) { n["frame"] = rectangle(f) }
             // Never read/log secure or arbitrary document field contents.
             if n["role"] as? String == "AXTextField" && (n["title"] as? String == "Title" || n["description"] as? String == "Title") && n["secure"] as? Bool == false {
@@ -182,8 +224,8 @@ enum C1NativeInput {
             let status = AXUIElementCopyAttributeValue(e, kAXChildrenAttribute as CFString, &childValue)
             if status == .success {
                 guard let children = childValue as? [AXUIElement], children.count <= 12000-queue.count else { complete = false; break }
-                queue.append(contentsOf: children.map { ($0, Optional(index), depth+1) })
-            } else if status != .attributeUnsupported && status != .noValue { complete = false; break }
+                queue.append(contentsOf: children.enumerated().map { ($0.element, Optional(index), depth+1,path+[$0.offset]) })
+            } else if status != .attributeUnsupported && status != .noValue { throw C1AXReadFailure(error:status,attribute:kAXChildrenAttribute,context:context) }
         }
         if Date() >= deadline || nodes.count != queue.count { complete = false }
         let physicalFlags = CGEventSource.flagsState(.combinedSessionState)
@@ -228,19 +270,21 @@ enum C1NativeInput {
         try require(frame(live.window).map { rectangle($0) } == (live.value["window"] as? [String: Double]), "Window geometry changed")
         try require(Date().timeIntervalSince1970 < (request["expires"] as? Double ?? 0), "Input approval expired")
     }
-    static func freshModals(_ window: AXUIElement) throws -> [AXUIElement] {
-        let until = Date().addingTimeInterval(1.5)
-        var queue: [(AXUIElement, Int)] = [(window, 0)], visited: [AXUIElement] = [], found: [AXUIElement] = []
+    static func freshModals(_ window: AXUIElement, phase:String = "freshModals", deadline:Double? = nil) throws -> [AXUIElement] {
+        let until = min(Date().addingTimeInterval(1.5),deadline.map {Date(timeIntervalSince1970:$0)} ?? .distantFuture)
+        var queue: [(AXUIElement, Int,[Int])] = [(window, 0,[])], visited: [AXUIElement] = [], found: [AXUIElement] = []
         while visited.count < queue.count {
             try require(Date() < until && queue.count <= 12000, "Fresh modal tree timed out/truncated")
-            let (e, depth) = queue[visited.count]
+            let index=visited.count, (e, depth,path) = queue[index]
             AXUIElementSetMessagingTimeout(e, 0.05)
             try require(depth <= 48 && !visited.contains(where: { CFEqual($0, e) }), "Incomplete/cyclic fresh modal tree")
             visited.append(e)
-            if try isModal(e) { found.append(e) }
-            if let raw = try strictAttribute(e, kAXChildrenAttribute) {
+            var context=C1AXReadContext(phase:phase,nodeIndex:index,path:path)
+            let role=try strictString(e,kAXRoleAttribute,required:true,context:context);context.role=role
+            if try isModal(e,context:context,knownRole:role) { found.append(e) }
+            if let raw = try strictAttribute(e, kAXChildrenAttribute,context:context) {
                 guard let children = raw as? [AXUIElement] else { throw C1InputError.blocked("Unreadable fresh children") }
-                queue.append(contentsOf: children.map { ($0, depth+1) })
+                queue.append(contentsOf: children.enumerated().map { ($0.element, depth+1,path+[$0.offset]) })
             }
         }
         try require(Date() < until, "Fresh modal tree exceeded deadline")
