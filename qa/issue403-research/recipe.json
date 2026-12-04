@@ -1,0 +1,181 @@
+{
+  "schema": "issue403-linux-research-recipe-v1",
+  "base": {
+    "source": "25ab02b9cd386c62b81e61abd2f25c44d403aefe",
+    "tree": "5b5cdd84e1b9dce5e52aabbe340ed8aa42c004e0",
+    "version": "2026.49.7"
+  },
+  "observer": {
+    "source": "325b9fb0fedfc091da7cf6578f5cac2ea9ed5de7",
+    "patchSha256": "ae48ef9c2fae2b93fb0e1d4c4e7f0aa3bf87823decdff67b6c039d05a59beedf",
+    "independentReview": "PENDING",
+    "applyNow": false,
+    "historicalChangesRequired": "43dd96fd49db3ba4b0923786930820c762839b3a",
+    "historicalStackFollowup": "edf46ab353fdf82be8cd5d61be9db9d548114165"
+  },
+  "executionApproved": false,
+  "workflowCreated": false,
+  "platform": "ubuntu-22.04 x86_64",
+  "build": {
+    "variant": "office",
+    "count": 1,
+    "frontendCount": 1,
+    "bundle": "deb",
+    "environment": {
+      "VITE_STUDIO_VARIANT": "office",
+      "VITE_PPTX_SAVE_TRACE": "1"
+    },
+    "privateIdentity": {
+      "productName": "Open Office Studio QA403 Save Research",
+      "identifier": "org.openaec.office-studio.qa403",
+      "windowTitle": "Open Office Studio QA403 Save Research",
+      "version": "2026.49.7",
+      "releaseOrUserTestbuild": false
+    },
+    "command": [
+      "pnpm",
+      "desktop:build",
+      "--bundles",
+      "deb",
+      "--config",
+      "<frozen-private-overlay.json>"
+    ],
+    "fullProjectTypecheckBeforeAllocation": "REQUIRED_NOT_RUN",
+    "noOtherAppsPlatformsOrPackageFallback": true,
+    "privateOverlayPath": "qa/issue403-research/overlay.proposed.json",
+    "privateOverlaySha256": "0379f9d27eff6198c41ec6db119468f3c00807dd8392f94d503a3a8f8ee46573"
+  },
+  "sharedClock": {
+    "captureBeforeSetupOrCheckout": true,
+    "resetAllowed": false,
+    "totalMinutes": 90,
+    "workMinutes": 75,
+    "cleanupMinutes": 85,
+    "uploadMinutes": 90,
+    "phaseCapsMinutes": {
+      "setup": 15,
+      "build": 45,
+      "native": 15
+    },
+    "workCalendarCutoff": "2026-12-04T14:40:00Z",
+    "cleanupCalendarCutoff": "2026-12-04T14:50:00Z",
+    "uploadCalendarCutoff": "2026-12-04T14:55:00Z",
+    "hardStop": "2026-12-04T15:00:00Z",
+    "latestStart": "2026-12-04T13:25:00Z",
+    "onExpiry": "stop own work/processes; retain partial proof; never green or restart clock"
+  },
+  "checkouts": {
+    "app": "exact future research commit/tree, not branch HEAD",
+    "harness": "exact future harness commit/manifest",
+    "rootsSeparate": true,
+    "fetch": "depth1 exact refs only"
+  },
+  "prerequisites": {
+    "node": "22",
+    "pnpm": "11.25.0",
+    "python": "3.12",
+    "rust": "stable+wasm32-unknown-unknown; record actual toolchain, locked Cargo",
+    "sourceRecipe": ".github/workflows/desktop.yml@25ab02b9; selected Suite prerequisites only, never dispatch this matrix",
+    "systemPackages": [
+      "libwebkit2gtk-4.1-dev",
+      "libgtk-3-dev",
+      "libayatana-appindicator3-dev",
+      "librsvg2-dev",
+      "patchelf",
+      "squashfs-tools",
+      "poppler-utils",
+      "webkit2gtk-driver",
+      "xvfb",
+      "dbus-x11",
+      "tesseract-ocr",
+      "tesseract-ocr-eng"
+    ],
+    "pythonPackage": "Pillow==12.0.0; no unrelated corpus/DB installs",
+    "cacheKeys": [
+      "lettertypen-<exact assets/lettertypen.json hash>",
+      "woordenboeken-<exact assets/woordenboeken.json hash>"
+    ],
+    "noGenericCargoOrWasmAlias": true
+  },
+  "producerStages": [
+    "root authority/source/host guard and one clock before setup",
+    "provision existing desktop prerequisites; pnpm install --frozen-lockfile and exact declared asset caches/helpers inside setup cap",
+    "require independently bound full-project typecheck receipt for final research source before host GO",
+    "one original Suite desktop build; original beforeBuildCommand pnpm build includes tsc and exactly one Vite frontend build; no childapp/database/multiOS commands",
+    "retain DEB/frontend inventory/build report; independently verify extracted ELF, private identity/version/source/build flag and installed/running ELF",
+    "native consumes only that exact package; first trace endpoint must be enabled/complete; no alternative packages",
+    "own cleanup and artifact upload inside original deadlines"
+  ],
+  "fixture": {
+    "path": "tests/fixtures/presentatie-403.pptx",
+    "sha256": "d3177101ccf40e13a9a6ecbd8a3bf1a1b9e059b9fd4481d444e748933f435723",
+    "normalizedBeforeSha256": "3767aafa060420897ee6d2395e7e469ed382699dd4a84ac653f14144c4f971f4",
+    "deletedSha256": "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae",
+    "shape": {
+      "id": "2",
+      "name": "Title 1",
+      "before": "Een mooi woord",
+      "after": "Een mooi "
+    },
+    "originalNeverModified": true
+  },
+  "native": {
+    "armCount": 2,
+    "arms": [
+      {
+        "name": "matched-ordinary",
+        "history": false
+      },
+      {
+        "name": "matched-history",
+        "history": true
+      }
+    ],
+    "reuse": "scripts/proef-native-editorbatch.py::presentatie, lees_dia, WebKit protocol/PID guards; never main() or forced-error/other families",
+    "profiles": "two own byte-cloned baseline seeds; fresh actual PID per arm and actual newPID reopen; identical package/source/preferences and keys through first deleted Save",
+    "commonSteps": [
+      "open fixture copy; actual title double-click, Home, End, Ctrl+S",
+      "retain/independently verify exact normalized-before bytes and original controls",
+      "one Ctrl+Backspace, one Ctrl+S; exact native saved-state and disk/OOXML check",
+      "seal trace/PPTX/screenshots; normal own window close through native/WebDriver pointer; PID exit",
+      "new PID open same saved file, visible target/disk XML/hash unchanged, read-only trace seal, normal close"
+    ],
+    "historyExtension": "only after first deleted Save succeeds: one Ctrl+Z+Save then one Ctrl+Y+Save, independent original/deleted bytes/controls, before normal close/reopen",
+    "input": "real WebDriver/native pointer+keyboard only; DOM reads and read-only trace retrieval; no API/model setter or JS state write",
+    "noForcedException": true,
+    "no24Loop": true,
+    "noAutomaticRetry": true,
+    "firstQualifiedFailure": "STOP; raw loss-free trace/full error stack, dirty/error UI, last saved disk bytes, PNG, cleanup; no next arm/recovery Save",
+    "driverOrTraceMismatch": "STOP INCONCLUSIVE; preserve proof, no implicit rerun",
+    "successVerdict": "NOT_REPRODUCED; no fix/issue closure",
+    "traceCoverage": [
+      "ready/actual handle joins",
+      "storage prepare/serialize and existing editor flush",
+      "SDK save enter/exit or full error and document/renderer IDs",
+      "shell write callback and actual native write entry/exit",
+      "any observed SDK dispose boundaries, not invented process-exit events",
+      "pre-close trace seal plus external normal PID exit/newPID evidence"
+    ]
+  },
+  "retention": {
+    "mandatory": [
+      "original/normalized/every saved edit/Undo/Redo/fresh-reopen PPTX bytes",
+      "independent exact title id/name/text plus all other drawing identities/order/text/relationships",
+      "raw trace per owned process, complete full stack and stage/object joins",
+      "fixture/package/source/ELF/frontend inventory hashes",
+      "native PNG and raw keyboard/focus/protocol outcomes",
+      "actual normal/forced cleanup per owned PID/start identity and last complete stage",
+      "one exact DEB and complete small proof"
+    ],
+    "uploadWithinClock": true,
+    "noXMLClaimWithoutActualFiles": true
+  },
+  "pending": [
+    "Independent delta review of 325b9 must close first; 43dd/EDF/fresh-checkout failure and legacy proof/setup failures immutable",
+    "Create/freeze derived source plus private overlay and reviewed observer patch",
+    "Full project typecheck/passable research source NOT RUN; local app dependency links stale, no install/build authorized",
+    "Implement/freeze minimal adapter for two selected arms, trace/byte sealing, real pointer close and first-failure stop; stock main() is too broad and has no trace seal",
+    "Bind sole-owner overall supervisor/authority and cleanup+upload timeouts; no workflow/registration currently exists",
+    "No host GO until all pending code/source/clock reviews and root allocation"
+  ]
+}
