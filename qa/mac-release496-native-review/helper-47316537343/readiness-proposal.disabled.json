@@ -1,0 +1,88 @@
+{
+  "status": "READ_ONLY_DISABLED_PROPOSAL_PENDING_COORDINATOR_ASSESSMENT",
+  "appCommit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+  "version": "2026.49.6",
+  "consumerBase": "5b2685b30ddd439a8772ea45e92602fec31374fe",
+  "originalRun": 47316537343,
+  "originalProofSha256": "a3bb9e63d84d352b151b9de6697b88838e6df7a9a5e8bd0680fba9e977da4fd7",
+  "auditSha256": "31ff255e90e617c490d9fb6776e7488a892fa790460ba467a313817c9e588146",
+  "verifiedBoundary": [
+    "Session.launch stops its read-only45s loop after the first complete owned active window/tree with the correct title; this does not require the document editor to be mounted or body text visible.",
+    "Actual015 is a complete35-node snapshot with focused AXWebArea, no Document input, no recorded modal, and an oversized/offscreen1440x950 window. Actual016 invokes Maximize-once and fails reading AXSubrole before the exclusive marker. No image, body action or acquisition follows.",
+    "Canonical maximize observes the tree, scans fresh modals and selects the button before writing its marker. It retains additional ownership/modifier/modal/action checks before one AXPress, followed by another observe. Old proof does not identify which read failed, the element, or the underlying AXError code.",
+    "This supports a readiness/AX-observation hypothesis only. It proves neither missing rendered text nor a privacy denial, permanent unsupported attribute, product mutation or original save cause."
+  ],
+  "primarySourceJoins": [
+    {
+      "source": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1:src/editors.tsx",
+      "sha256": "020dfd34fe72ebe0cc1ce8330c3686437de6372c32d438e413959dfb016a710a",
+      "observation": "DocxEditor/PptxEditor are separate React engine components. The document waiting branch returns a loading paragraph; Presentation also returns a fonts-loading status before mounting PptxEditor. These are source-qualified distinctions between a host window and an editor. They are not native readiness acknowledgments."
+    },
+    {
+      "source": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1:src/nederlands.ts",
+      "sha256": "dc8a33b4595b064fa7d912b26fd924f57c275ef5a322335843f171f87dfae6e8",
+      "observation": "editor.documentInput is an engine accessibility label key. The current English native label Document input is independently present in actual473106 AX records; it is not guessed from a CSS selector. No current49.6 Presentation pre-focus input-label readiness proof is available."
+    },
+    {
+      "source": "5b2685b30ddd439a8772ea45e92602fec31374fe:qa/mac-release496-native/native.py",
+      "observation": "launch read-only45s loop, then Session.onscreen and one maximize-once. Source hash remains in the reviewed40-file manifest79eddeb9."
+    },
+    {
+      "source": "5b2685b30ddd439a8772ea45e92602fec31374fe:qa/mac-release496-native/main.swift",
+      "observation": "maximize read-only preparation precedes a create-new exclusive PID/birth marker and one native AXPress. A post-marker error cannot authorize a second input attempt."
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "A_EDITOR_READY_BEFORE_MAXIMIZE",
+      "design": "Retain the original absolute launch45s deadline and require a complete, owned, modal-free native editor tree before any window action. Writer can use the uniquely labelled enabled/nonsecure Document input observed on this exact asset, without requiring it to be focused before the first focus-only action.",
+      "benefit": "Avoids equating an active correctly titled WebArea shell with an editor ready for body focus.",
+      "limit": "A complete35-node tree is not necessarily a failure. Node-count thresholds and fixed sleeps are not readiness evidence. Presentation uses a double-click body-entry route; requiring Slide text before that action is not source/runtime-qualified and could deadlock a genuinely ready slide. No onReady/DOM/private IPC injection is allowed.",
+      "selection": "Not selected as a generic shared Writer/Presentation readiness rule without the missing Presentation qualification. Writer predicate may be assessed separately; no guessed Presentation equivalent."
+    },
+    {
+      "id": "B_BOUNDED_READ_ONLY_PRE_MARKER_REACQUISITION",
+      "design": "Prefer a narrowly separated read-only Maximize preparation phase: at most3 full preparation observations total, all inside the existing launchStart+45s and original work deadline. Each preparation performs a fresh complete strict observe, current owned-window/focus/identity check, full strict modal scan and unique enabled native Maximize-control qualification. UNKNOWN stops that preparation with no marker/action; a later independently complete preparation is a new observation, never a reinterpretation of the failed one.",
+      "benefit": "Addresses the observed AX-read boundary without inventing a renderer acknowledgment, node-count target or pre-focus Presentation text area. One input attempt is possible only after a wholly new readable preparation and the existing final checks.",
+      "limits": [
+        "Exact permissible read-only reacquisition errors and budget clipping need source review before implementation. Missing/unsupported optional attributes retain only the existing narrowly defined semantics; unreadable/cannot-complete/malformed/unknown status never becomes empty or absent.",
+        "Never retry the current maximize-once operation wholesale: its post-action observe can fail after input. The read-only phase must be structurally separated from marker creation and action first.",
+        "Once the exclusive marker exists, any error is terminal for this allocation, even if an action receipt is absent. Never remove/reset/clobber the marker or replay AXPress.",
+        "Wrong PID/birth/executable/document/window, owner/focus loss, modal/ambiguity, source/hash, capability, malformed tree or geometry failure is a hard stop, not an eligible reacquisition. No input from a partial tree.",
+        "A known oversized window is precisely the reason for Maximize, not itself a pre-Maximize failure. Pre-action geometry must be finite and agree between AX/CG for the uniquely owned window; wholly-onscreen remains a required post-action result. Focus here means the current active owned window, preserving the existing Maximize preserveFocus=false semantics; body keys retain their separate exact input-focus requirement.",
+        "No extension of45s launch budget or global workclock. No change to0.05s AX messaging timeout,3s full-tree bound,1.5s fresh-modal bound,12000-node/depth48 guards,5s planner,2s liveAX,10s image proof,20min host or cleanup reserve.",
+        "Even after preparation, preserve every current final ownership/executable/modifier/fresh-modal/native action-availability guard. AXPress remains at most once and functional success still needs onscreen validation, exact fresh body OCR and the unchanged native W/P cases."
+      ],
+      "selection": "Preferred narrow shared proposal, pending explicit coordinator source-design assessment; no executable code is supplied or approved here."
+    }
+  ],
+  "requiredPassiveDiagnostics": {
+    "typedFailure": [
+      "Actual numeric AXError rawValue plus attribute name and success-with-nil distinction; never infer or retroactively populate these fields for473165.",
+      "Known traversal node index/depth and child-index ancestry path; record role/label only if already successfully read. Do not query extra failing attributes recursively or log document field values.",
+      "Explicit phase: launch.inspect, maximize.pre.observe, maximize.pre.modalScan, maximize.pre.control, maximize.markerCreated, maximize.finalChecks, maximize.pressAttempted, maximize.post.observe.",
+      "Own create-new incremental stage receipts, start/deadline/remaining time, marker status and inputNotReached. The field is true only when the source/ledger positively establishes that no action boundary was crossed; missing post-action evidence is never inputNotReached=true."
+    ],
+    "trustBoundary": "Diagnostics are read-only metadata about the own synthetic session, not a bypass, renderer receiver acknowledgment or general claim that all OS events are absent."
+  },
+  "requiredReviewAndChecksBeforeExecution": [
+    "A small separate QA-only delta and exact source/workflow/request freeze, then the existing independent reviewer and coordinator assessment. Old5b acquisition approval does not authorize an unreviewed Swift/readiness edit.",
+    "Retained015/016 and marker absence remain unchanged. Replay tests cannot invent the old AXError code or which node failed.",
+    "Pure structured failure tests: optional unsupported/noValue keep old handling; unreadable/unknown/malformed stays UNKNOWN with node/path/stage, no marker/input. Complete fresh preparation may qualify only inside fixed3-attempt/45s/workclock limits.",
+    "Wrong identity/focus/modal/button ambiguity/tree/geometry/source/hash/capability stop; exhaustion/timeout stop; any failure after marker/press never retries. Exclusive marker collision prevents a second AXPress. Count action calls in synthetic tests, not only returned status.",
+    "Actual Swift compile, capabilities and fresh source/package/signature/DER/identity qualification remain necessary on a separately allocated host. No compile/native PASS can be derived from this proposal.",
+    "Current passive OCR delta5b remains independently reviewed but not exercised in473165. Exact W/P visible edit/ordinary and OptionBackspace/history/existing-file CmdS/normalCmdQ/newPID/post-identity criteria remain unchanged. Spreadsheet NOTRUN."
+  ],
+  "authority": {
+    "approved": false,
+    "allowRuntimeEdit": false,
+    "allowHost": false,
+    "allowDownload": false,
+    "allowNative": false,
+    "allowRetry": false,
+    "allowMain": false,
+    "allowPublish": false,
+    "nonce": null,
+    "expiresUTC": null
+  }
+}
