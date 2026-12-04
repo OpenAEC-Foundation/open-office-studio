@@ -1,0 +1,55 @@
+{
+  "appCommit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+  "appTree": "81857cb3072bd83259e61a71314b2f33e4ea312a",
+  "version": "2026.49.6",
+  "package": {
+    "releaseId": 468767133,
+    "assetId": 830794952,
+    "name": "Open.Office.Studio_2026.49.6_aarch64.dmg",
+    "bytes": 74639643,
+    "sha256": "3ebfb6b03ef449654ba3f813ffceacb29597cf7e9483b789cf1c9878fc2a88e9",
+    "url": "https://github.com/OpenAEC-Foundation/open-office-studio/releases/download/v2026.49.6/Open.Office.Studio_2026.49.6_aarch64.dmg",
+    "expectedIdentifier": "org.openaec.office-studio",
+    "expectedExecutable": "open-office-studio",
+    "tag": "v2026.49.6",
+    "tagObject": "90eb99baa5a25eea341eb739e3daa940404b0651",
+    "runId": 47271903268,
+    "attempt": 1,
+    "jobId": 144837109283,
+    "parentArtifactId": 15813724188,
+    "parentBytes": 486711572,
+    "parentSha256": "c246dcb5dd5e4dbd6775f24af8c41a6cfeb2c4028f2e7737fc6bb6a435bb0e97"
+  },
+  "fixtures": [
+    {
+      "role": "writer",
+      "source": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+      "path": "docs/tests/ctrl-backspace-20261130/preflight.docx",
+      "bytes": 36620,
+      "sha256": "0ade183fe9fae3e871b0590996afba8338f02e7fa59d2cf1699a0857d688c6dd",
+      "baselineText": "Een mooi woord",
+      "sourceMustRemainUnchanged": true
+    },
+    {
+      "role": "presentation",
+      "source": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+      "path": "docs/tests/issue399-20261130/retained/browser3/word-before.pptx",
+      "bytes": 28803,
+      "sha256": "50d06b122d263c8e1d745a3fb72a58781fcb66c688df1455eb8962441066f0bd",
+      "baselineText": "Een mooi woord",
+      "sourceMustRemainUnchanged": true
+    }
+  ],
+  "implementedCases": [
+    "writer-word-delete",
+    "presentation-word-delete"
+  ],
+  "openCoverage": [
+    "Spreadsheet native NOTRUN",
+    "Feedback outside scope",
+    "No format/performance/release/cause acceptance"
+  ],
+  "allowedActor": "jungle-diff",
+  "historicalReference": "196ad713c288b4e028eb476a9c30921b5a033016",
+  "runtimeAuthority": false
+}
