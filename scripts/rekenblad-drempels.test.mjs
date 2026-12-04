@@ -55,6 +55,11 @@ describe("bewaakwaarden voor grote werkmappen", () => {
     expect(toetsDrempels({ naam: "300k-cellen", openMs: 1e9 })).toEqual([]);
     expect(Object.keys(DREMPELS)).toEqual([groot, formules]);
   });
+  it.each([NaN, Infinity, -1])("rejects an invalid benchmark measurement %s", value => {
+    const row = { naam: formules, herberekenMs: value };
+    expect(toetsDrempels(row)).toHaveLength(1);
+    expect(maakSamenvatting([row])).toContain("not measured");
+  });
   it("zet gemeten waarden, grenzen en fouten in de samenvatting", () => {
     const tekst = maakSamenvatting([
       { naam: groot, openMs: 75875, piekRssMiB: 1866 },

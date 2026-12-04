@@ -7,8 +7,8 @@ import { unzipSync, zipSync, strFromU8, strToU8 } from "fflate";
 import { preview } from "vite";
 import { nepTransport, voerProefUit } from "./yapp-opslagproef.mjs";
 
-const source = await readFile("public/templates/nieuw.docx");
 const site = process.env.YAPP_SITE_URL;
+const source = await readFile(site ? "public/templates/nieuw.docx" : (process.argv[3] ?? "public/templates/nieuw.docx"));
 const client = site ? JSON.parse(await readFile(process.env.YAPP_SITE_CLIENT, "utf8")) : { id: "bron", readonly: "lezen" };
 if (site) assert.match(site, /^http:\/\/127\.0\.0\.1:\d+$/);
 const reference = nepTransport(source);

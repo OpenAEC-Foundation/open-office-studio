@@ -54,7 +54,7 @@ const W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
 const isW = (e: XmlElement, naam: string) => e.lokaal === naam && namespaceVan(e, e.voorvoegsel) === W;
 
 /** Bestandsnaam zonder extensie: de voorgestelde naam van de reviewer. */
-export const auteurUitBestand = (naam: string) => naam.replace(/\.[^.\\/]+$/, "");
+export const auteurUitBestand = (naam: string) => (naam.split(/[\\/]/).at(-1) ?? "").replace(/\.[^.]+$/, "");
 
 /** Buitenste alinea's in documentvolgorde (ook in tabellen), niet die in een tekstvak. */
 function alineas(el: XmlElement, uit: XmlElement[] = []) {
@@ -216,7 +216,14 @@ export async function combineer(origineel: Uint8Array, exemplaren: readonly Exem
   const uitkomsten: ExemplaarUitkomst[] = [];
   const bronnen: { xml: string; alineas: XmlElement[]; uitkomst: ExemplaarUitkomst }[] = [];
   for (const e of exemplaren) {
-    const uit = await vergelijk(basis, e.bytes, { ...opties, auteur: e.auteur.trim() || auteurUitBestand(e.naam) });
+    let uit: Awaited<ReturnType<typeof vergelijk>>;
+    try {
+      uit = await vergelijk(basis, e.bytes, { ...opties, auteur: e.auteur.trim() || auteurUitBestand(e.naam) });
+    } catch (fout) {
+      uitkomsten.push({ naam: e.naam, verschillen: 0, overgeslagen: true, botsingen: 0,
+        meldingen: [{ code: "batch-refused", severity: "error", message: String(fout), locations: [] }] });
+      continue;
+    }
     const uitkomst: ExemplaarUitkomst = {
       naam: e.naam,
       verschillen: uit.ok ? uit.verschillen : 0,

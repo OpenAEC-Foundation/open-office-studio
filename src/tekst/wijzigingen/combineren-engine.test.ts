@@ -31,6 +31,8 @@ async function verwachtOrigineelNaWeigeren(bytes: Uint8Array) {
 
 describe("documenten van meerdere reviewers combineren (#57)", { timeout: 60000 }, () => {
   it("stelt de bestandsnaam zonder extensie voor als reviewer", () => {
+    expect(auteurUitBestand("C:\\Review\\Reviewer.docx")).toBe("Reviewer");
+    expect(auteurUitBestand("/tmp/review/Reviewer.docx")).toBe("Reviewer");
     expect(auteurUitBestand("Rapport Anna.v2.docx")).toBe("Rapport Anna.v2");
   });
 

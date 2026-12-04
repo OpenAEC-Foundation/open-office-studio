@@ -195,17 +195,23 @@ const instructieVan = (p: XmlElement) => zoekAlle(p, "instrText").map(tekstVan).
 /** De alinea's van het veld dat in `alle[begin]` start, tot en met de alinea met het einde. */
 function veldAlineas(alle: XmlElement[], begin: number) {
   let diepte = 0;
-  let eind = begin;
+  let begonnen = false;
   for (let i = begin; i < alle.length; i++) {
     for (const f of zoekAlle(alle[i], "fldChar")) {
       const t = attr(f, "fldCharType");
-      if (t === "begin") diepte++;
-      else if (t === "end") diepte--;
+      if (t === "begin") {
+        begonnen = true;
+        diepte++;
+      } else if (t === "end") {
+        if (!diepte) throw new PaginaFout(paginaTekst("errors.unusualXml"));
+        diepte--;
+      }
     }
-    eind = i;
-    if (diepte <= 0) break;
+    if (begonnen && diepte === 0) return alle.slice(begin, i + 1);
+    if (!begonnen) break;
   }
-  return alle.slice(begin, eind + 1);
+  // An incomplete field has no safe replacement range in the document.
+  throw new PaginaFout(paginaTekst("errors.unusualXml"));
 }
 
 function optiesUit(alineas: XmlElement[], titel: string | null): InhoudOpties {

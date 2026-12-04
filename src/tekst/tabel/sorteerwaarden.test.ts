@@ -16,12 +16,12 @@ describe("geldige sorteerwaarden in Writer-tabellen (#48)", () => {
     expect(leesDatum(tekst)).toBe(d.getTime());
   });
 
-  it.each(["31-02-2026", "12 dozen", "1e", "1,2,3", "12-3"])("leest geen numerieke prefix uit %s", (tekst) => {
+  it.each(["31-02-2026", "12 dozen", "1e", "1,2,3", "12-3", "1.2.3", "1$2", "1 2", "1,23,456.50"])("leest geen numerieke prefix uit %s", (tekst) => {
     expect(leesGetal(tekst)).toBeNull();
     expect(raadSoort([tekst])).toBe("tekst");
   });
 
-  it.each([["€ 1.234,50", 1234.5], ["1,234.5", 1234.5], ["12%", 12], ["-0,5", -0.5], ["1e-3", 0.001]] as const)("behoudt getal %s", (tekst, verwacht) => {
+  it.each([["1,234,567", 1234567], ["1.234.567", 1234567], ["12 345,50", 12345.5], ["€ 1.234,50", 1234.5], ["1,234.5", 1234.5], ["12%", 12], ["-0,5", -0.5], ["1e-3", 0.001]] as const)("behoudt getal %s", (tekst, verwacht) => {
     expect(leesGetal(tekst)).toBe(verwacht);
   });
 
