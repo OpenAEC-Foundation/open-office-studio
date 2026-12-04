@@ -1,0 +1,137 @@
+{
+  "kind": "Closed factual V2 Mac Writer evidence handoff; no remediation authorization",
+  "run": 47343498691,
+  "job": 145077289723,
+  "attempt": 1,
+  "runtimeSourceUnchanged": "bdeee5b290129a60ba34c9971152ebc4746132a6",
+  "appSource": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+  "verdict": "FAIL_PRESERVED_AT_THIRD_OCR_COMMAND_AFTER_REAL_V2_FINAL_FOCUS_AND_ORDINARY_SAVE_PARTIAL_PASS",
+  "auditSha256": "b1ffaefd61cb0eee9730e52b7dc137c4ec2e8ccc2f6fbfb1f961971cc5c298be",
+  "auditScriptSha256": "7d850d454c1d5f8830dcea91a78ca4395122536743e8fd61761d36c11dc1c61b",
+  "independentReview": {
+    "original": {
+      "file": "review-native-47343498691.json",
+      "sha256": "7e2635b86dd44d841de2f5f860948d771ccb581314e557aa239c939a33acce6e"
+    },
+    "finalOwnerAnchorDelta": {
+      "file": "review-native-47343498691-final-owner-delta.json",
+      "sha256": "4d25dfde4b5150eae4f38eb8caa1373374cc432ac03519c3861c513b1fcf0fce"
+    },
+    "meaning": "Independent whole-proof audit agrees; final derived recipe strengthened owner reference to fixed launch/anchor/request030. Full run remains FAIL."
+  },
+  "originalProofSha256": "0baeeafa3a331e09ea3c4e98371783e04879a22f351b22f39a953873b4eb4a5b",
+  "originalApprovalSha256": "52460475165669006ab634aa350955401b3f5ae42c24484e75f1dda8b8ebf604",
+  "verified": {
+    "members": 427,
+    "indexRows": 425,
+    "canonicalSourceFiles": 53,
+    "commandReceipts": 82,
+    "rawCommandStreams": 164
+  },
+  "boundedPass": {
+    "actualNewSwiftCompileAndCapabilities": true,
+    "prelaunchAppleSigningAndPayloadJoins": true,
+    "realV2FinalReadReceipts": 13,
+    "sameProcessFinalReadSuccessTypeAndCFEqual": true,
+    "actualLeafOrdinalOnlyChange": [
+      15,
+      14
+    ],
+    "allOtherComparedFieldsHardEqual": true,
+    "ordinaryDeleteAndOneSave": {
+      "scope": "This fixed Writer fixture/session: source-qualified MetaDown125+55, ordinary Backspace and one CmdS",
+      "status": "BOUNDED_PASS_FOR_ORDINARY_DELETE_AND_SAVE_ONLY",
+      "originalText": "Een mooi woord",
+      "savedText": "Een mooi woor",
+      "savedFileBytes": 36619,
+      "savedFileSha256": "54eb0417c8fe8a8ee05efcbaa425ad9c8346c28877e54b69be6aff5d74a01764",
+      "savedXmlSha256": "5fa0e9d061590498657f8795c1d3670f807b559859d1d9bd9121907f23553270",
+      "oneFinalCharacterRemoved": true,
+      "fullOrdinaryPreflight": "NOT_COMPLETE",
+      "normalQuitNewPid": "NOTRUN"
+    },
+    "threeReadinessPreparationsAndOnlyOneAXPress": true
+  },
+  "formalFailure": {
+    "command": 75,
+    "phase": "acquisition005 attempt3 OCR before postcapture AX/target/Undo",
+    "record": {
+      "argv": [
+        "/Users/runner/work/_temp/mac496-db6deb6fe3c1b168b477cc5005aac46c/mac496-ocr",
+        "/Users/runner/work/_temp/mac496-db6deb6fe3c1b168b477cc5005aac46c/proof/images/046.png",
+        "/Users/runner/work/_temp/mac496-db6deb6fe3c1b168b477cc5005aac46c/proof/images/046.ocr.json"
+      ],
+      "cwd": null,
+      "exitCode": null,
+      "startedUTCSeconds": 1796390827.661748,
+      "completedUTCSeconds": 1796390828.96311,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "667c00a6dd0859e27b8e3fb6eb2b222e0d573d6b05f6ff7d72bd3801c8e4d21c",
+      "rawBeforeSecretRedactionSha256": {
+        ".stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".stderr": "667c00a6dd0859e27b8e3fb6eb2b222e0d573d6b05f6ff7d72bd3801c8e4d21c"
+      },
+      "secretFieldsRedacted": [],
+      "processGroupDrained": true,
+      "ownGroupDescendantsStopped": true,
+      "posixOwnSession": true,
+      "nonPosixSyntheticTestOnly": false
+    },
+    "stderrLiteral": "IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver\n",
+    "thirdImageSha256": "f29987bf2d2deed1c495fd38bdf7a77185744f0dc568dfc1db0101bda9675ca3",
+    "thirdOCRResult": "ABSENT",
+    "thirdTarget": "ABSENT",
+    "acquisitionStatus": "HARD_FAILURE_NOT_EXHAUSTION_SUCCESS",
+    "acquisitionElapsedSeconds": 10.126657749999993,
+    "estimatedUtc10sBoundary": 1796390828.837423,
+    "estimatedRemainingSecondsAtCommandStart": 1.1756751537322998,
+    "commandWallSeconds": 1.3013620376586914,
+    "interpretation": "Command returncode unavailable and own POSIX group stopped/drained, then terminal failure. Source clips wait to remaining acquisition/work budget. Logger elapsed includes own drain after10s; no late frame/target or input accepted.",
+    "causeLimit": "Receipt does not store a timedOut flag or original wait return before drain. Null can result from wait timeout or forced own-group cleanup after wait. Exact trigger and meaning of driver stderr are NOT proven; no product/package/OCR cause claim."
+  },
+  "stderrIndependentComparison": {
+    "file": "ocr-stderr-comparison.json",
+    "sha256": "1c38f253c439a67dff7387ccdd4de74a430f946c244324451f272c2ed4732809",
+    "sameWarningInSevenSuccessesAndFailure": true,
+    "warningDoesNotProveCause": true
+  },
+  "notRun": [
+    "Undo/Redo",
+    "restored baseline save",
+    "OptionBackspace",
+    "normalCmdQ/newPIDreopen",
+    "full Writer case",
+    "third OCR classification/target and aftercapture AX",
+    "post-trial signing/identity",
+    "Presentation",
+    "Spreadsheet",
+    "original P5 save cause"
+  ],
+  "limits": [
+    "No general native/platform/product/cause/release acceptance",
+    "Same-process CFEqual at two boundaries is not atomic/continuous or cross-process identity",
+    "Old473362/83e5 FAILs unchanged; no historical snapshot granted a V2 receipt",
+    "Saved XML precedes failed Undo acquisition; no completed aftercapture OCR046/AX/body target",
+    "No new probe or remediation proposal; OCR command termination trigger unresolved"
+  ],
+  "cleanup": {
+    "status": "CLEANUP_PASS",
+    "forcedOwnAppStop": true,
+    "normalLifecycle": false,
+    "errors": [],
+    "ownRoot": "/Users/runner/work/_temp/mac496-db6deb6fe3c1b168b477cc5005aac46c"
+  },
+  "localOwnerCleanup": {
+    "noGuiCaptureAppOrWatchersStarted": true,
+    "allOwnShellCallsFinite": true,
+    "reviewerHasStoppedAndReportsNoActiveResources": true,
+    "runtimeRequestStillClosed": true,
+    "noHostApiDownloadRetry": true,
+    "noConsumerMainOrReleaseEdits": true
+  },
+  "deadline": {
+    "hardStopCET": "2026-12-04 15:25",
+    "evidenceCleanupTargetCET": "2026-12-04 15:20"
+  },
+  "nextActions": "None authorized; no auto-resume or retry."
+}

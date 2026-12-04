@@ -1,0 +1,38 @@
+{
+  "kind": "Independent final derived-audit fixed-reference delta closure",
+  "recordedUTC": "2026-12-04T13:37:55.180048+00:00",
+  "reviewer": "/root/independent_save_observer_review",
+  "run": 47343498691,
+  "attempt": 1,
+  "job": 145077289723,
+  "consumerCommit": "bdeee5b290129a60ba34c9971152ebc4746132a6",
+  "verdict": "AUDIT_PASS_FOR_LIMITED_FACTUAL_V2_AND_ORDINARY_SAVE_OBSERVATIONS; FULL_NATIVE_FAIL_PRESERVED",
+  "priorIndependentReceipt": {
+    "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-mac-release496-qualification-20261204-6f92\\.local\\independent-release496-review\\review-native-47343498691.json",
+    "sha256": "7e2635b86dd44d841de2f5f860948d771ccb581314e557aa239c939a33acce6e",
+    "preserved": true
+  },
+  "finalAuthorAudit": {
+    "sourcePath": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-mac-release496-review-20261204-6f92\\qa\\mac-release496-native-review\\native-47343498691\\audit.py",
+    "sourceSha256": "7d850d454c1d5f8830dcea91a78ca4395122536743e8fd61761d36c11dc1c61b",
+    "receiptPath": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-mac-release496-review-20261204-6f92\\qa\\mac-release496-native-review\\native-47343498691\\audit.json",
+    "receiptSha256": "b1ffaefd61cb0eee9730e52b7dc137c4ec2e8ccc2f6fbfb1f961971cc5c298be"
+  },
+  "delta": "qualified() now uses fixed expected_identity joined from original launch2050, immutable identity anchor and authenticated own030 request; it no longer defines its expected PID/birth/exe/app/version from each snapshot under test.",
+  "checks": [
+    "Exact final audit/source hashes verified",
+    "Seven-line reference construction and its required owner/document/nonce joins source-reviewed",
+    "Final offline audit replay equals final ownerreceipt after removing recordedUTC only; prior result is identical after removing only the newly added fixedIdentityFromLaunchAnchorRequest diagnostic",
+    "All13 real V2 observations now explicitly checked against this fixed identity; independent previous audit already did equivalent fixed-launch/anchor joins"
+  ],
+  "conclusion": "No altered native data or conclusion; full native FAIL preserved, all partial observations and limits in prior independent receipt remain authoritative.",
+  "materialFindings": [],
+  "originalProofSha256": "0baeeafa3a331e09ea3c4e98371783e04879a22f351b22f39a953873b4eb4a5b",
+  "approvalSha256": "52460475165669006ab634aa350955401b3f5ae42c24484e75f1dda8b8ebf604",
+  "runtimeSourceUnchanged": true,
+  "newExecutionAuthority": false,
+  "newRemediationProposal": false,
+  "newHostOrInput": false,
+  "originalEvidenceChanged": false,
+  "writes": "Own .local/independent-release496-review only"
+}
