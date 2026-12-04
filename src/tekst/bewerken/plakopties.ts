@@ -348,6 +348,7 @@ export function leesHtml(html: string): HtmlTekst {
  * ervoor. Geeft per teken van `geplakt` de opmaak (of undefined).
  */
 export function koppelOpmaak(geplakt: string, bron: HtmlTekst): (HtmlOpmaak | undefined)[] {
+  if (geplakt === bron.tekst) return bron.opmaak;
   const uit: (HtmlOpmaak | undefined)[] = new Array(geplakt.length).fill(undefined);
   let j = 0;
   let vorige: HtmlOpmaak | undefined;
@@ -447,7 +448,16 @@ const MAX_RIJEN = 2000;
  * gekopieerde celwaarde), als de tabel te groot is, of als er ook tekst buiten
  * de tabel staat (die zou anders verloren gaan).
  */
-export function tabelUitKlembord(html: string): string[][] | null {
+export interface PlakTabelCel {
+  bron?: HtmlTekst;
+  vulling?: string;
+  rijSpan: number;
+  kolomSpan: number;
+}
+export function tabelUitKlembord(
+  html: string,
+  bewaarOpmaak?: (rij: number, kolom: number, opmaak: PlakTabelCel) => void,
+): string[][] | null {
   if (!/<table[\s>]/i.test(html)) return null;
   const buiten = html
     .replace(/<!--[\s\S]*?-->/g, "")
@@ -456,7 +466,16 @@ export function tabelUitKlembord(html: string): string[][] | null {
     .replace(/<[^>]+>/g, "");
   if (ontcijfer(buiten).replace(/[\s\u00a0]+/g, "")) return null;
   if ((html.match(/<table[\s>]/gi) ?? []).length > 1) return null;
-  const rijen = leesHtmlTabel(html);
+  const rijen = leesHtmlTabel(html, undefined, { weergavetekst: true, cel: bewaarOpmaak && ((rij, kolom, _tekst, cel, rijSpan, kolomSpan) => {
+    const tag = cel.slice(0, cel.indexOf(">") + 1);
+    const stijl = attribuut(tag, "style") || "";
+    const achtergrond = /(?:^|;)\s*background(?:-color)?\s*:\s*([^;]+)/i.exec(stijl)?.[1];
+    const vulling = cssKleur(achtergrond || attribuut(tag, "bgcolor") || "");
+    const bron = leesHtml(cel);
+    const heeftOpmaak = heeftHtmlOpmaak(bron);
+    if (heeftOpmaak || vulling || rijSpan > 1 || kolomSpan > 1)
+      bewaarOpmaak(rij, kolom, { bron: heeftOpmaak ? bron : undefined, rijSpan, kolomSpan, vulling });
+  }) });
   if (!rijen?.length || !rijen[0].length) return null;
   if (rijen.length === 1 && rijen[0].length === 1) return null;
   if (rijen.length > MAX_RIJEN || rijen[0].length > MAX_KOLOMMEN) return null;

@@ -3,6 +3,12 @@ import { heeftHtmlOpmaak, koppelAlineas, koppelOpmaak, leesHtml, platteTekst, st
 
 type Alineas = Parameters<PresentationHandle["setStoryParagraphs"]>[1];
 
+export function platteAlineas(tekst: string): Alineas {
+  return platteTekst(tekst).split("\n").map(regel => ({
+    runs: [{ text: regel, style: {} }],
+  }));
+}
+
 /** Behoud verschillen tussen runs en alinea's uit HTML en uit als HTML gelezen RTF. */
 export function tekstvakAlineas(tekst: string, html: string): Alineas | null {
   if (!html || !tekst.trim()) return null;

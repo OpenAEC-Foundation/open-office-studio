@@ -38,6 +38,8 @@ export interface Kop {
   niveau: number;
   /** Alineastijl uit de engine, om dubbele koptekst te onderscheiden. */
   stijlId?: string;
+  /** Expliciet bladwijzerdoel bij import van een bestaande index. */
+  anker?: string;
   /** Getoond paginanummer (volgens de paginanummering), of null als onbekend. */
   pagina: string | null;
 }
@@ -291,8 +293,19 @@ function koppelKoppen(doc: WordDocument, koppen: Kop[], buiten: { start: number;
     if (indices) indices.push(index);
     else perTekst.set(sleutel, [index]);
   });
+  const expliciet = new Map<string, XmlElement>();
+  if (koppen.some(kop => kop.anker)) {
+    for (const p of alineas) {
+      for (const b of zoekAlle(p, "bookmarkStart")) {
+        const naam = attr(b, "name");
+        if (naam) expliciet.set(naam, p);
+      }
+    }
+  }
   let vanaf = 0;
   return koppen.map((kop) => {
+    const doelAlinea = kop.anker && expliciet.get(kop.anker);
+    if (doelAlinea) return { kop, alinea: doelAlinea, bladwijzer: kop.anker! };
     const doel = vergelijkTekst(kop.tekst);
     let gevonden = -1;
     for (const i of perTekst.get(doel) ?? []) {

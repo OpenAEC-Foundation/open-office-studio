@@ -173,18 +173,24 @@ export function leesXml(bron: string, opties?: { slaInhoudOver?: readonly string
     if (!leeg && opties?.slaInhoudOver?.includes(element.lokaal)) {
       // Alleen expliciete metadata-lezers mogen de celboom overslaan. Behoud
       // bronposities voor verliesvrije wijzigingen vóór en ná sheetData.
-      let n = i;
+      const naam = element.naam.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const grens = new RegExp(`<!--|<!\\[CDATA\\[|<\\?|</${naam}(?=[\\s>])`, "g");
+      grens.lastIndex = i;
       for (;;) {
-        n = bron.indexOf("<", n); if (n < 0) fout();
-        if (bron.startsWith("<!--", n) || bron.startsWith("<![CDATA[", n) || bron.startsWith("<?", n)) {
-          const eind = bron.startsWith("<!--", n) ? "-->" : bron.startsWith("<?", n) ? "?>" : "]]>";
-          const e = bron.indexOf(eind, n); if (e < 0) fout(); n = e + eind.length; continue;
+        const match = grens.exec(bron);
+        if (!match) return fout();
+        if (match[0].startsWith("</")) {
+          const eind = bron.indexOf(">", grens.lastIndex);
+          if (eind < 0) return fout();
+          element.inhoudEind = match.index;
+          element.eind = i = eind + 1;
+          stapel.pop();
+          break;
         }
-        if (bron.startsWith(`</${element.naam}`, n) && /[\s>]/.test(bron[n + element.naam.length + 2])) {
-          const e = bron.indexOf(">", n); if (e < 0) fout();
-          element.inhoudEind = n; element.eind = e + 1; stapel.pop(); i = e + 1; break;
-        }
-        n++;
+        const sluit = match[0] === "<!--" ? "-->" : match[0] === "<?" ? "?>" : "]]>";
+        const eind = bron.indexOf(sluit, grens.lastIndex);
+        if (eind < 0) return fout();
+        grens.lastIndex = eind + sluit.length;
       }
     }
   }

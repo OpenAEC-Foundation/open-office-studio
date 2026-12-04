@@ -12,6 +12,7 @@ import { elementen, leesXml, namespaceVan, type XmlElement } from "../../grafiek
 import { voorbeeld } from "./opdrachten.ts";
 import { vergelijkTekenopmaak, zonderLegeSlotSectie, type OpmaakWijziging } from "./tekenopmaak";
 
+import { koppelVerplaatsing } from "./verplaatsing";
 import { vergelijkTabelrijen, zonderLegeRijEigenschappen, type RijWijziging } from "./tabelrijen";
 
 export interface VergelijkOpties {
@@ -101,6 +102,18 @@ export async function vergelijk(origineel: Uint8Array, gewijzigd: Uint8Array, op
       if (nieuw.ok && !nieuw.changes.length && oud.ok && !oud.changes.length)
         return {ok:true,bytes:kandidaat.bytes,wijzigingen:kandidaat.wijzigingen,verschillen:kandidaat.wijzigingen.length,
           meldingen:uit.diagnostics.filter(d=>d.code==="metadata-difference")};
+    }
+  }
+  if (uit.ok && uit.docx) {
+    const verplaatst = koppelVerplaatsing(uit.docx, uit.changes);
+    if (verplaatst) {
+      const beide = await Promise.all(([["accepteren", b], ["weigeren", a]] as const).map(async ([besluit, doel]) => {
+        const gekozen = await voorbeeld(verplaatst, besluit);
+        const controle = await compareDocx(zonderLegeSlotSectie(gekozen.bytes), zonderLegeSlotSectie(doel), instellingen);
+        return controle.ok && controle.changes.length === 0;
+      }));
+      if (beide.every(Boolean))
+        return {ok:true, bytes:verplaatst, wijzigingen:uit.changes, meldingen:uit.diagnostics, verschillen:1};
     }
   }
   if (!uit.ok) return { ok: false, meldingen: uit.diagnostics };

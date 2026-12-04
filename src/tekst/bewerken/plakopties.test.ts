@@ -96,6 +96,13 @@ describe("tabel uit het klembord", () => {
       ["Peer & appel", "3,5"],
     ]);
   });
+  it("keeps the displayed date and percentage with independent cell formatting", () => {
+    const cells: {r:number; c:number; text:string; style:unknown}[] = [];
+    const result = tabelUitKlembord('<table><tr><td x:num="45000" style="font-weight:bold">15 Mar</td><td sdval="0.125"><i>12.5%</i></td></tr></table>',
+      (r, c, cel) => cells.push({r, c, text: cel.bron!.tekst, style: cel.bron!.opmaak[0]}));
+    expect(result).toEqual([["15 Mar", "12.5%"]]);
+    expect(cells).toMatchObject([{r:0,c:0,style:{bold:true}}, {r:0,c:1,style:{italic:true}}]);
+  });
   it("één cel blijft tekst", () => {
     expect(tabelUitKlembord("<table><tr><td>42</td></tr></table>")).toBeNull();
   });

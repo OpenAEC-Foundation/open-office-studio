@@ -14,6 +14,7 @@
 import type { DocxEditorRef } from "@betteroffice/docx-react";
 import i18next from "../../i18n/config";
 import { formatGetal } from "../../i18n/opmaak";
+import { deltaUitHtml, koppelOpmaak, stukken, zelfdeDelta, type PlakTabelCel } from "../bewerken/plakopties";
 import { actueleCel } from "./navigatie";
 import { begin, engine, klaar, ruw, voorstel, type Engine, type Sessie } from "../gedeeld/engine.ts";
 import {
@@ -278,7 +279,7 @@ export function kanTabelPlakken(ref: DocxEditorRef | null, kolommen: number) {
  * tabel bij de cursor; een selectie wordt eerst vervangen. Kolommen gelijk
  * verdeeld over de tekstbreedte, de cursor na de tabel. Eén ongedaan-maakstap.
  */
-export async function plakTabel(ref: DocxEditorRef | null, cellen: readonly (readonly string[])[]) {
+export async function plakTabel(ref: DocxEditorRef | null, cellen: readonly (readonly string[])[], opmaak: PlakTabelCel[][] = []) {
   const e = engine(ref);
   await e.ref.flushPendingInput();
   const s = e.sessie;
@@ -305,15 +306,31 @@ export async function plakTabel(ref: DocxEditorRef | null, cellen: readonly (rea
     const ontvangst = s.insertTable(plek, cellen.length, kolommen);
     verhalen.push(...ontvangst.createdStoryIds);
     ontvangst.createdStoryIds.forEach((verhaal, n) => {
-      const tekst = cellen[Math.floor(n / kolommen)]?.[n % kolommen] ?? "";
+      const rij = Math.floor(n / kolommen), kolom = n % kolommen;
+      const tekst = cellen[rij]?.[kolom] ?? "";
+      const bron = opmaak[rij]?.[kolom]?.bron;
+      const stijlen = bron ? koppelOpmaak(tekst, bron) : [];
+      let start = 0;
       let alinea = s.paragraphs(verhaal)[0]?.paraId;
       tekst.split("\n").forEach((regel, i) => {
         if (!alinea) return;
         if (i > 0) alinea = s.splitParagraph({ story: verhaal, paraId: alinea, offset: s.paragraphs(verhaal).find((p) => p.paraId === alinea)?.text.length ?? 0 }).secondParaId;
         if (regel) s.insertText({ story: verhaal, paraId: alinea, offset: 0 }, regel);
+        const deltas = stijlen.slice(start, start + regel.length).map(stijl => stijl ? deltaUitHtml(stijl) : null);
+        for (const deel of stukken(deltas, zelfdeDelta)) {
+          if (deel.waarde) s.formatRange({ story: verhaal, start: { paraId: alinea, offset: deel.begin },
+            end: { paraId: alinea, offset: deel.eind } }, deel.waarde);
+        }
+        start += regel.length + 1;
       });
     });
     zetBreedtes(s, ontvangst.table, gelijkeKolommen(breedte, kolommen), "autofit", { w: breedte, type: "dxa" });
+    opmaak.forEach((cellen, row) => cellen.forEach((cel, column) => {
+      const anchor = { ...ontvangst.table, row, column };
+      if (cel.rijSpan > 1 || cel.kolomSpan > 1)
+        s.mergeCells({ anchor, head: { ...anchor, row: row + cel.rijSpan - 1, column: column + cel.kolomSpan - 1 } });
+      if (cel.vulling) s.setCellShading({ anchor, head: anchor }, "#" + cel.vulling);
+    }));
     // De alinea na de tabel draagt het tabel-embed vooraan: de cursor komt erna.
     const offset = tekstBegin(s, plek.story, plek.paraId) - s.locateParagraph(plek.story, plek.paraId).start;
     doel = { story: plek.story, paraId: plek.paraId, offset: Math.max(0, offset) };

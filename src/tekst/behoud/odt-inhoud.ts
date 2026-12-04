@@ -13,7 +13,7 @@ import {
   type Vervanging,
   type XmlElement,
 } from "../../grafieken/xml";
-import { alineaTekst, openDocument, Pakket, NS_W } from "../pagina/ooxml";
+import { alineaTekst, hoogsteId, openDocument, Pakket, NS_W } from "../pagina/ooxml";
 import {
   vindInhoudsopgave,
   voegInhoudsopgaveIn,
@@ -30,6 +30,7 @@ const leiders = { punt: ".", streep: "-", lijn: "_", geen: "" };
 export interface InhoudOverdracht {
   marker: string;
   ankers?: string[];
+  importDoelen?: { marker: string; naam: string }[];
   naam?: string;
   opties: InhoudOpties;
   regels: (Kop & { anker?: string })[];
@@ -245,6 +246,16 @@ export function bereidOdtInhoud(xml: string) {
             ? "lijn"
             : "geen",
   };
+  const marker = nieuweMarker(xml);
+  const links = new Map<string, XmlElement | null>();
+  for (const b of [...zoekAlle(lichaam, "bookmark"), ...zoekAlle(lichaam, "bookmark-start")]) {
+    const naam = attrNs(b, T, "name");
+    if (!naam || namespaceVan(b, b.voorvoegsel) !== T || (b.start >= toc.start && b.start < toc.eind)) continue;
+    let p = b.ouder;
+    while (p && !(namespaceVan(p, p.voorvoegsel) === T && ["h", "p"].includes(p.lokaal))) p = p.ouder;
+    links.set(naam, links.has(naam) ? null : p);
+  }
+  const doelen = new Map<XmlElement, { marker: string; naam: string }>();
   const koppen = new Set(zoekAlle(lichaam, "h").map(tekstVan));
   const regels = kinderen(body, "p").map((p) => {
     const delen: string[] = [""];
@@ -275,32 +286,72 @@ export function bereidOdtInhoud(xml: string) {
         break;
       }
     }
+    const href = attrNs(zoekAlle(p, "a")[0], LINK, "href");
+    const doel = href?.startsWith("#") && links.get(href.slice(1));
+    if (doel && !doelen.has(doel)) {
+      const i = doelen.size.toString(36);
+      doelen.set(doel, { marker: marker + "D" + i + "Z", naam: "_Toc" + marker.slice(6, 34) + i });
+    }
     const niveau = stijlen.get(attrNs(p, T, "style-name")) ?? 1;
     return {
       tekst: delen.join("\t"),
+      anker: doel ? doelen.get(doel)?.naam : undefined,
       niveau: niveau >= 1 && niveau <= 9 ? niveau : 1,
       pagina,
     };
   });
-  const marker = nieuweMarker(xml);
   return {
     xml: vervang(xml, [
+      ...Array.from(doelen, ([p, doel]) => ({
+        start: p.inhoudStart, eind: p.inhoudStart, tekst: doel.marker,
+      })),
       {
         start: toc.start,
         eind: toc.eind,
         tekst: `<text:p xmlns:text="${T}">${marker}</text:p>`,
       },
     ]),
-    inhoud: { marker, opties, regels, naam: attrNs(toc, T, "name") },
+    inhoud: { marker, opties, regels, importDoelen: [...doelen.values()], naam: attrNs(toc, T, "name") },
   };
 }
 
 export function herstelDocxInhoud(bytes: Uint8Array, bron: InhoudOverdracht) {
-  const d = openDocument(new Pakket(bytes));
+  const z = new Pakket(bytes);
+  const d = openDocument(z);
   if (
     kinderen(d.body, "p").filter((p) => alineaTekst(p) === bron.marker)
       .length !== 1
   )
     throw new Error("Could not locate the table of contents after conversion");
+  if (bron.importDoelen?.length) {
+    const wijzigingen: Vervanging[] = [];
+    let id = hoogsteId(d.xml, "bookmarkStart") + 1;
+    const doelen = new Map(bron.importDoelen.map(doel => [doel.marker, doel]));
+    const patroon = new RegExp(bron.marker + "D[0-9a-z]+Z", "g");
+    for (const p of zoekAlle(d.body, "p")) {
+      for (const t of kinderen(p, "r").flatMap(r => kinderen(r, "t"))) {
+        const tekst = tekstVan(t);
+        const namen: string[] = [];
+        const nieuw = tekst.replace(patroon, sleutel => {
+          const doel = doelen.get(sleutel);
+          if (!doel) throw new Error("Ambiguous imported index destination");
+          doelen.delete(sleutel);
+          namen.push(doel.naam);
+          return "";
+        });
+        if (!namen.length) continue;
+        wijzigingen.push({ start: t.inhoudStart, eind: t.inhoudEind, tekst: ontsnap(nieuw) });
+        for (const naam of namen) {
+          const begin = kind(p, "pPr")?.eind ?? p.inhoudStart;
+          wijzigingen.push({ start: begin, eind: begin, tekst: `<w:bookmarkStart xmlns:w="${NS_W}" w:id="${id}" w:name="${naam}"/>` });
+          wijzigingen.push({ start: p.inhoudEind, eind: p.inhoudEind, tekst: `<w:bookmarkEnd xmlns:w="${NS_W}" w:id="${id}"/>` });
+          id++;
+        }
+      }
+    }
+    if (doelen.size) throw new Error("Missing imported index destination");
+    z.schrijf(d.pad, vervang(d.xml, wijzigingen));
+    bytes = z.inpakken();
+  }
   return voegInhoudsopgaveIn(bytes, bron.marker, bron.regels, bron.opties, { naam: bron.naam });
 }

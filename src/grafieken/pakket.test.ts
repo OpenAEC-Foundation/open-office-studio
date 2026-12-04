@@ -5,6 +5,23 @@ import { zipDelen, voegZipDelenSamen } from "./zipdelen";
 import { attr, kind, leesWerkbladXml, leesXml, tekstVan, vervang } from "./xml";
 const types = '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="xml" ContentType="application/xml"/></Types>';
 describe("grote OOXML-pakketten (#74)", () => {
+  it("uses the current relationship after edits, borrowed-byte changes and deletion", () => {
+    const path = "xl/_rels/workbook.xml.rels", part = "xl/workbook.xml";
+    const rel = (target: string) => `<Relationships><Relationship Id="r1" Type="worksheet" Target="${target}"/></Relationships>`;
+    const p = new Pakket(zipSync({ "[Content_Types].xml": strToU8("<Types/>"), [path]:strToU8(rel("a.xml")) }));
+    expect(p.doel(part,"r1")).toBe("xl/a.xml");
+    const bytes = p.bytes(path)!;
+    bytes.set(strToU8(rel("b.xml")));
+    expect(p.doel(part,"r1")).toBe("xl/b.xml");
+    p.schrijf(path, rel("c.xml"));
+    expect(p.doel(part,"r1")).toBe("xl/c.xml");
+    p.verwijder(path);
+    expect(p.doel(part,"r1")).toBeNull();
+    const untouched = new Pakket(zipSync({ "[Content_Types].xml": strToU8("<Types/>"), [path]:strToU8(rel("a.xml")) }));
+    expect(untouched.doel(part,"r1")).toBe("xl/a.xml");
+    untouched.verwijder(path);
+    expect(untouched.doel(part,"r1")).toBeNull();
+  });
   it("kopieert een ongewijzigd groot onderdeel gecomprimeerd en isoleert afzonderlijke pakketten", () => {
     const groot = strToU8("<sheetData>" + '<row><c r="A1"><v>1234</v></c></row>'.repeat(100000) + "</sheetData>");
     const bron = zipSync({ "[Content_Types].xml": strToU8(types), "xl/large.xml": groot, "metadata.xml": strToU8("<a/>") });
@@ -34,6 +51,15 @@ describe("grote OOXML-pakketten (#74)", () => {
     const d = new DataView(bron.buffer); let pos = 0;
     for (; pos < bron.length - 46; pos++) if (d.getUint32(pos, true) === 0x02014b50 && d.getUint32(pos + 24, true) === 1) { d.setUint32(pos + 24, 401 * 1024 * 1024, true); break; }
     expect(() => new Pakket(bron)).toThrow();
+  });
+  it("keeps qualified sheet-data boundaries exact across XML comments and processing instructions", () => {
+    const data = "<!-- </s.x:sheetData> --><?probe </s.x:sheetData>?>" +
+      "<![CDATA[</s.x:sheetData>]]><sAx:sheetData/><s.x:sheetDataExtra/>";
+    const xml = '<s.x:worksheet xmlns:s.x="urn:sheet" xmlns:sAx="urn:other">' +
+      '<s.x:sheetData>' + data + '</s.x:sheetData ><s.x:autoFilter ref="A1:B8"/></s.x:worksheet>';
+    const root = leesWerkbladXml(xml), cells = kind(root, "sheetData")!;
+    expect(xml.slice(cells.inhoudStart, cells.inhoudEind)).toBe(data);
+    expect(attr(kind(root, "autoFilter"), "ref")).toBe("A1:B8");
   });
   it("leest metadata naast honderdduizend rijen zonder celboom en behoudt exacte bronposities", () => {
     const data = '<row><c><v>12</v><is><t><![CDATA[</x:sheetData>]]></t></is></c></row>'.repeat(100000);

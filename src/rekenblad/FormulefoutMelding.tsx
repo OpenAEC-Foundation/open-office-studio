@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { TriangleAlert } from "lucide-react";
 import type { XlsxEditorApi } from "@betteroffice/xlsx-react";
-import { leesFormulefout, type Formulefout } from "./formulefouten";
+import { leesFormulefout, toonFoutcode, type Formulefout } from "./formulefouten";
 
 export function FormulefoutMelding({
   api,
@@ -15,7 +15,7 @@ export function FormulefoutMelding({
   row: number;
   col: number;
 }) {
-  const { t } = useTranslation("spreadsheet");
+  const { t, i18n } = useTranslation("spreadsheet");
   const [fout, setFout] = useState<Formulefout | null>(null);
   useEffect(() => {
     const ververs = () => {
@@ -31,34 +31,32 @@ export function FormulefoutMelding({
     ververs();
     return api.handle.onUpdate(ververs);
   }, [api, sheetId, row, col]);
-  if (!fout) return null;
-  const titel = t(`formulaErrors.${fout.soort}.title`),
-    uitleg = t(`formulaErrors.${fout.soort}.help`);
+  const titel = fout ? t(`formulaErrors.${fout.soort}.title`) : "";
+  const uitleg = fout ? t(`formulaErrors.${fout.soort}.help`) : "";
   return (
-    <details
-      className="rekenblad-formulefout"
-      key={`${sheetId}:${row}:${col}:${fout.soort}`}
-    >
-      <summary
-        aria-label={t("formulaErrors.explain", {
-          cell: fout.cel,
-          error: titel,
-        })}
-        title={`${fout.cel}: ${titel} — ${uitleg}`}
-      >
-        <TriangleAlert size={16} />
-        <span>
-          {fout.soort === "cycle" || fout.soort === "limited"
-            ? titel
-            : fout.waarde}
-        </span>
-      </summary>
-      <div role="status">
-        <strong>
-          {fout.cel}: {titel}
-        </strong>
-        <p>{uitleg}</p>
-      </div>
-    </details>
+    <>
+      <span className="visueel-verborgen" role="status" aria-atomic="true" data-testid="xlsx-formula-error-status">
+        {fout ? `${fout.cel}: ${titel}. ${uitleg}` : ""}
+      </span>
+      {fout && (
+        <details className="rekenblad-formulefout" key={`${sheetId}:${row}:${col}:${fout.soort}`}>
+          <summary
+            aria-label={t("formulaErrors.explain", { cell: fout.cel, error: titel })}
+            title={`${fout.cel}: ${titel} — ${uitleg}`}
+          >
+            <TriangleAlert size={16} aria-hidden="true" />
+            <span>
+              {fout.soort === "cycle" || fout.soort === "limited"
+                ? titel
+                : toonFoutcode(fout.waarde, i18n.resolvedLanguage ?? i18n.language)}
+            </span>
+          </summary>
+          <div>
+            <strong>{fout.cel}: {titel}</strong>
+            <p>{uitleg}</p>
+          </div>
+        </details>
+      )}
+    </>
   );
 }

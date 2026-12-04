@@ -27,6 +27,16 @@ const codes: Record<string, Formulefout["soort"]> = {
   "#SPILL!": "spill",
   "#CALC!": "calculation",
 };
+const nederlandseCodes: Record<string, string> = {
+  "#DIV/0!": "#DEEL/0!", "#REF!": "#VERW!", "#NAME?": "#NAAM?", "#N/A": "#N/B",
+  "#NUM!": "#GETAL!", "#VALUE!": "#WAARDE!", "#NULL!": "#LEEG!",
+};
+
+/** Error tokens in the file stay in their standard form. */
+export function toonFoutcode(waarde: string, taal: string) {
+  return /^nl(?:-|$)/i.test(taal) ? nederlandseCodes[waarde] ?? waarde : waarde;
+}
+
 /** Alleen de geselecteerde cel lezen; geen export of scan van het werkboek. */
 export function leesFormulefout(
   h: WorkbookHandle,

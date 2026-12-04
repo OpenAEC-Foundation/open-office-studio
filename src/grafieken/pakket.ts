@@ -40,6 +40,7 @@ export class Pakket {
   private volgorde: string[];
   private tekst = new Map<string, string>();
   private gewijzigd = new Set<string>();
+  private relatiesPerId = new Map<string, Map<string, Relatie>>();
 
   constructor(bytes: Uint8Array) {
     if (bytes.byteLength > LIMIETEN.pakketBytes)
@@ -175,7 +176,22 @@ export class Pakket {
     return [...Array(a.length - i).fill(".."), ...b.slice(i)].join("/");
   }
   doel(deel: string, rid: string) {
-    const r = this.relaties(deel).find((x) => x.id === rid);
+    const relsPad = Pakket.relsPad(deel);
+    if (!this.heeft(relsPad)) return null;
+    let r: Relatie | undefined;
+    if (this.gewijzigd.has(relsPad)) {
+      // Uitgeleende bytes kunnen ook na een eerdere zoekactie wijzigen.
+      r = this.relaties(deel).find(x => x.id === rid);
+    } else {
+      let ids = this.relatiesPerId.get(deel);
+      if (!ids) {
+        ids = new Map();
+        for (const relatie of this.relaties(deel))
+          if (!ids.has(relatie.id)) ids.set(relatie.id, relatie);
+        this.relatiesPerId.set(deel, ids);
+      }
+      r = ids.get(rid);
+    }
     if (!r || r.extern) return null;
     return Pakket.doelPad(deel, r.target);
   }
