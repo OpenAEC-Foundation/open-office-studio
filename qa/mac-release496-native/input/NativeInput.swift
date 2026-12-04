@@ -52,6 +52,7 @@ final class C2DownLedger: @unchecked Sendable {
 }
 enum C1NativeInput {
     static let source = "460c5dd9fb22db337cbfcb00f49d68a88cb253d1"
+    static let passiveV2 = "WRITER_PASSIVE_FOCUSED_LEAF_ENUMERATION_V2"
     static func require(_ ok: Bool, _ why: String) throws {
         if !ok { throw C1InputError.blocked(why) }
     }
@@ -171,13 +172,31 @@ enum C1NativeInput {
         try require(request["context"] as? String == "writer" && value["sourceFixtureSha256"] as? String == "0ade183fe9fae3e871b0590996afba8338f02e7fa59d2cf1699a0857d688c6dd","Wrong Writer endpoint fixture")
         try require(try sha(document ?? canonical(path))==expected,"Writer endpoint document changed before input")
     }
-    static func observe(_ request: [String: Any], phase:String = "observe", until:Double? = nil, expectedWindow:[String:Any]? = nil) throws -> Live {
+    static func observedFocus(_ app:AXUIElement,passiveV2:Bool,stage:String) throws -> AXUIElement? {
+        if !passiveV2 {return element(attribute(app,kAXFocusedUIElementAttribute))}
+        let context=C1AXReadContext(phase:"inspect.v2."+stage+"-focus")
+        var row:[String:Any]=["phase":context.phase,"startedUTCSeconds":Date().timeIntervalSince1970]
+        currentPassiveFocusReceipt?[stage+"Read"]=row
+        var value:CFTypeRef?
+        let outcome=AXUIElementCopyAttributeValue(app,kAXFocusedUIElementAttribute as CFString,&value)
+        let focus=element(value)
+        row["completedUTCSeconds"]=Date().timeIntervalSince1970;row["rawValue"]=Int(outcome.rawValue);row["typeValid"]=focus != nil
+        currentPassiveFocusReceipt?[stage+"Read"]=row
+        if outcome != .success {throw C1AXReadFailure(error:outcome,attribute:kAXFocusedUIElementAttribute,context:context)}
+        guard let focus else {throw C1InputError.blocked("V2 native focused element has wrong/missing type")}
+        return focus
+    }
+    static func observe(_ request: [String: Any], phase:String = "observe", until:Double? = nil, expectedWindow:[String:Any]? = nil, passiveFocusedV2:Bool = false) throws -> Live {
         let (running, root, exe) = try initial(request)
         let app = AXUIElementCreateApplication(running.processIdentifier)
         AXUIElementSetMessagingTimeout(app, 0.05)
+        if passiveFocusedV2 {
+            try require(phase=="observe" && expectedWindow==nil && request["context"] as? String=="writer","V2 only in own passive Writer inspect")
+            currentPassiveFocusReceipt=["contract":passiveV2,"helperPid":Int(getpid()),"ownerPid":running.processIdentifier,"noInputSent":true,"status":"STARTED"]
+        }
         guard let all = windows(app), all.count == 1, let window = all.first,
               let focusedWindow = element(attribute(app, kAXFocusedWindowAttribute)), CFEqual(window, focusedWindow),
-              let focus = element(attribute(app, kAXFocusedUIElementAttribute)), let bounds = frame(window),
+              let focus = try observedFocus(app,passiveV2:passiveFocusedV2,stage:"initial"), let bounds = frame(window),
               let bundle = running.bundleURL.flatMap({ Bundle(url: $0) }) else { throw C1InputError.blocked("Unique focused owned window required") }
         let cg = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []
         let matches = cg.filter { row in
@@ -193,6 +212,7 @@ enum C1NativeInput {
               let identifier = running.bundleIdentifier,
               let version = bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
               let windowID = matches[0][kCGWindowNumber as String] as? Int else { throw C1InputError.blocked("Incomplete live identity") }
+        if passiveFocusedV2 {currentPassiveFocusReceipt?["ownerBirth"]=birth}
         // For Maximize, a failed tree read must not conceal a changed window.
         // Bind native identity/geometry before any retry-eligible traversal.
         if let expected=expectedWindow {
@@ -205,7 +225,8 @@ enum C1NativeInput {
                 try require(NSDictionary(dictionary:["v":value]).isEqual(NSDictionary(dictionary:["v":reference])),"Maximize identity/geometry changed before traversal: "+key)
             }
         }
-        let deadline = min(Date().addingTimeInterval(3),until.map {Date(timeIntervalSince1970:$0)} ?? .distantFuture)
+        let originalDeadline = min(Date().addingTimeInterval(3),until.map {Date(timeIntervalSince1970:$0)} ?? .distantFuture)
+        let deadline = passiveFocusedV2 ? min(originalDeadline,Date(timeIntervalSince1970:request["expires"] as? Double ?? 0)) : originalDeadline
         var queue: [(AXUIElement, Int?, Int,[Int])] = [(window, nil, 0,[])]
         var nodes: [[String: Any]] = []; var elements: [AXUIElement] = []
         var complete = true; var focusIndex: Int?
@@ -272,7 +293,24 @@ enum C1NativeInput {
             value["proofPathOwned"] = inside(image, root.appendingPathComponent("proof"))
             if value["proofPathOwned"] as? Bool == true { value["proofImageSha256"] = try sha(image) }
         }
+        if passiveFocusedV2 {
+            currentPassiveFocusReceipt?["deadlineUTCSeconds"]=deadline.timeIntervalSince1970
+            currentPassiveFocusReceipt?["treeComplete"]=complete
+            currentPassiveFocusReceipt?["focusIndex"]=focusIndex.map {$0 as Any} ?? NSNull()
+            try require(complete && focusIndex != nil,"V2 incomplete current native focus mapping")
+            let remaining=deadline.timeIntervalSinceNow
+            try require(remaining>0,"V2 original AX/work deadline exhausted before final focus read")
+            AXUIElementSetMessagingTimeout(app,Float(min(0.05,remaining)))
+            guard let finalFocus=try observedFocus(app,passiveV2:true,stage:"final") else {throw C1InputError.blocked("No V2 final native focus")}
+            let same=CFEqual(focus,finalFocus);currentPassiveFocusReceipt?["nativeCFEqual"]=same
+            try require(Date()<deadline,"V2 original AX/work deadline exhausted after final focus read")
+            try require(same,"V2 actual native focus changed during snapshot")
+            currentPassiveFocusReceipt?["status"]="NATIVE_FINAL_FOCUS_CONFIRMED"
+            guard let receipt=currentPassiveFocusReceipt else {throw C1InputError.blocked("Missing V2 native read receipt")}
+            value["nativeFocusReadReceipt"]=receipt
+        }
         value["at"] = Date().timeIntervalSince1970
+        if passiveFocusedV2 {try require(Date()<deadline,"V2 original AX/work deadline exhausted before output")}
         return Live(value: value, elements: elements, app: app, window: window, focus: focus)
     }
     static func guardedPlan(_ request: [String: Any], _ live: Live, policy: URL, policySHA: String) throws -> [String: Any] {

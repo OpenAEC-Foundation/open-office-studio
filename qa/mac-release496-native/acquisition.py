@@ -1,6 +1,7 @@
 """Bounded passive original-frame acquisition. No input, network or app APIs."""
 import copy, math, re, time
 from input.policy import ancestors, modal, contains, LABELS
+from focus_contract import V1,V2,VERSIONS,comparison
 
 MAX_CAPTURES = 3
 MAX_SECONDS = 10.0
@@ -111,17 +112,21 @@ def original_target(ocr, legacy, pid, image_sha, text, target, *, diagnostics=No
 
 
 def acquire(*, inspect, capture, identity, context, input_focus, text, target, save,
-            work_until, monotonic=time.monotonic, wall=time.time):
+            work_until, monotonic=time.monotonic, wall=time.time,contract_version=V1):
     need(context=='writer','This fixed OCR interaction mode is Writer-only')
+    need(contract_version in VERSIONS and (contract_version!=V2 or input_focus is True),'Invalid passive focus contract/phase')
     budget=Budget(work_until,monotonic,wall)
     report={'startedUTCSeconds':budget.started_utc,'startedMonotonic':budget.started,'absoluteMonotonicDeadline':budget.deadline,
             'originalWorkUntilUTCSeconds':work_until,'maximumSeconds':MAX_SECONDS,'maximumCaptures':MAX_CAPTURES,
             'noInputSent':True,'context':context,'expectedExactText':text,'attempts':[],'status':'RUNNING'}
     baseline=None
+    if contract_version==V2:report['focusBindingContract']=V2
     try:
         for number in range(1,MAX_CAPTURES+1):
             row={'attempt':number,'startedUTCSeconds':wall()}; report['attempts'].append(row)
             before=inspect(budget.remaining()); bound=binding(before,identity,context,input_focus,wall())
+            bound,bd=comparison(before,bound,contract_version,context=context,input_focus=input_focus)
+            if bd is not None:row['beforeFocusOrdinalDiagnostic']=bd
             if baseline is None: baseline=bound
             need(bound==baseline, 'Acquisition identity/focus/window geometry changed')
             row.update(beforeAXAtUTCSeconds=before['at'],windowId=before['windowId'],actualFocus=before['focus'])
@@ -129,6 +134,8 @@ def acquire(*, inspect, capture, identity, context, input_focus, text, target, s
             frame=capture(budget,row)  # No input; each command clips its timeout.
             budget.remaining()
             after=inspect(budget.remaining()); current=binding(after,identity,context,input_focus,wall())
+            current,ad=comparison(after,current,contract_version,context=context,input_focus=input_focus)
+            if ad is not None:row['afterFocusOrdinalDiagnostic']=ad
             need(current==baseline, 'Acquisition identity/focus/window geometry changed during capture')
             row['afterAXAtUTCSeconds']=after['at']
             budget.remaining()

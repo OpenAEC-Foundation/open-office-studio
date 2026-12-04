@@ -196,11 +196,16 @@ func maximizePreparedStep(_ request:[String:Any]) throws -> [String:Any] {
     try ledger.checkTime();try ledger.record("completed")
     return ["status":"maximize-attempted","before":live.value,"after":after,"noSizeSetter":true,"functionalPass":false,"maxReadiness":ledger.state]
 }
+// One synchronous helper operation per process; no persistent cross-inspect AX identity.
+var currentPassiveFocusReceipt:[String:Any]?
 var result:[String:Any]=[:];var exitCode:Int32=0
 do {
     let args=CommandLine.arguments
     try C1NativeInput.require(args.count>=3,"Operation and explicit request file required")
     let operation=args[1],data=try Data(contentsOf:URL(fileURLWithPath:args[2])),request=try C1NativeInput.json(data)
+    if let mode=request["passiveFocusContract"] {
+        try C1NativeInput.require(operation=="inspect" && ["WRITER_PASSIVE_ALL_ORDINALS_V1",C1NativeInput.passiveV2].contains(mode as? String ?? ""),"Passive focus contract cannot authorize input or another operation")
+    }
     try check(request,cleanup:["identity-cleanup","list-cleanup"].contains(operation))
     try installOwnAbortRelease(request)
     switch operation {
@@ -209,7 +214,7 @@ do {
     case "list": result=["status":"observed","apps":identities(),"noInputSent":true]
     case "list-cleanup": result=["status":"observed","apps":identities(),"noInputSent":true]
     case "identity-cleanup":result=try cleanupIdentity(request)
-    case "inspect": result=try C1NativeInput.observe(request).value
+    case "inspect": result=try C1NativeInput.observe(request,passiveFocusedV2:request["passiveFocusContract"] as? String==C1NativeInput.passiveV2).value
     case "maximize-prepared-step":result=try maximizePreparedStep(request)
     case "planner-transport-preflight":
         try C1NativeInput.require(args.count==5 && request["syntheticTransportOnly"] as? Bool==true,"Explicit synthetic transport-only preflight required")
@@ -227,6 +232,7 @@ do {
     }
 } catch {
     result=["status":"blocked","error":String(describing:error),"functionalPass":false]
+    if let receipt=currentPassiveFocusReceipt {result["nativeFocusReadReceipt"]=receipt}
     if let ax=error as? C1AXReadFailure {result["axReadFailure"]=ax.record}
     if let ledger=currentMaxLedger {
         // A read error cannot stand in for currently valid owner/capability guards.

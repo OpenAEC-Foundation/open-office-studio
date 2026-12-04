@@ -2,6 +2,7 @@
 from pathlib import Path
 from datetime import datetime,timezone
 import hashlib,json,os,re,subprocess,time,urllib.request
+from focus_contract import V1,V2,VERSIONS
 
 HERE=Path(__file__).resolve().parent
 REPO='OpenAEC-Foundation/open-office-studio'
@@ -52,6 +53,7 @@ def validate_request(a,env,root,now=None,verify_git=True):
     require(a.get('signatureQualificationMode')==SIGNATURE_MODE,'No CI/unsigned signature fallback')
     require(a.get('appCommit')==APP and a.get('appTree')==TREE and a.get('version')==VERSION,'Wrong application identity')
     require(a.get('cases')==CASES and canonical(a.get('package'))==canonical(p['package']),'Wrong implemented cases or exact public package')
+    require(a.get('passiveFocusContract',V1) in VERSIONS,'Unknown explicit passive focus contract')
     require(isinstance(a.get('userConsent'),str) and len(a['userConsent'].strip())>=20,'Current literal scope authority required')
     require(re.fullmatch('[a-f0-9]{32}',a.get('nonce','')) is not None,'Fresh nonce required')
     issued,expiry=utc(a.get('issuedUTC')),utc(a.get('expiresUTC'))

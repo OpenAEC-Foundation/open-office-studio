@@ -47,14 +47,21 @@ class Session:
         write_json(self.proof/'responses'/f'{n:03d}.json',value)
         if check:require(record['exitCode']==0,'Native helper blocked; see response '+str(n))
         return (record['exitCode'],value) if with_command else value
-    def inspect(self,timeout=30):
-        o=self.invoke('inspect',timeout=timeout)
+    def inspect(self,timeout=30,passive_contract=None):
+        if passive_contract is None:o=self.invoke('inspect',timeout=timeout)
+        else:
+            require(passive_contract==V2,'Only explicit V2 passive inspect extension')
+            request=self.request();request['passiveFocusContract']=V2
+            o=self.invoke('inspect',request,timeout=timeout)
         require(o.get('treeComplete') is True and o.get('active') is True and o.get('frontmostPid')==self.pid,'Actual native tree/focus not ready')
         name=self.document.name
         require(o.get('windowTitle','').startswith(name+' ') and 'Open Office Studio' in o['windowTitle'],'Actual native window is not own opened file')
         self.window_title=o['windowTitle'];return o
     def body(self,expected,input_focus=False):
         self.acquisition_number+=1
+        selected=getattr(self,'a',{}).get('passiveFocusContract',V1)
+        require(selected in VERSIONS,'Unknown passive focus contract')
+        selected=V2 if selected==V2 and input_focus else V1
         def capture(budget,row):
             self.number+=1;stem=self.proof/'images'/f'{self.number:03d}'
             stem.parent.mkdir(parents=True,exist_ok=True);png=stem.with_suffix('.png');ocr=stem.with_suffix('.ocr.json')
@@ -70,12 +77,13 @@ class Session:
             return {'ocr':json.loads(raw),'ocrSha256':row['ocrSha256'],'imageSha256':image_sha,'imagePath':str(png),
                     'ocrPath':str(ocr),'stem':str(stem),'capturedUTCSeconds':row['capturedUTCSeconds']}
         def inspect(timeout):
-            o=self.inspect(timeout=timeout);self.window_id=o['windowId'];return o
+            o=self.inspect(timeout=timeout,passive_contract=V2) if selected==V2 else self.inspect(timeout=timeout)
+            self.window_id=o['windowId'];return o
         identity={'pid':self.pid,'birth':self.birth,'executable':str(self.exe),'executableSha256':self.identity['executableSha256'],
                   'bundleIdentifier':'org.openaec.office-studio','version':VERSION,'documentName':self.document.name}
         target,frame,o=acquire(inspect=inspect,capture=capture,identity=identity,context=self.kind,input_focus=input_focus,
             text=expected.strip(),target=self.target,save=lambda row:write_json(self.proof/'acquisitions'/f'{self.acquisition_number:03d}.json',row),
-            work_until=float(os.environ['OOS_WORK_UNTIL']))
+            work_until=float(os.environ['OOS_WORK_UNTIL']),contract_version=selected)
         w=o['window'];image_sha=frame['imageSha256'];stem=Path(frame['stem'])
         proof={'pid':self.pid,'windowId':o['windowId'],'kind':'writer-body' if self.kind=='writer' else 'slide-body',
             'source':target['source'],'confidence':target['confidence'],'text':expected.strip(),'at':frame['capturedUTCSeconds'],
