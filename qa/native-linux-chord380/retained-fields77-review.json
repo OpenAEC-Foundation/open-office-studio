@@ -1,0 +1,236 @@
+{
+  "status": "CHANGES_REQUIRED_FIELDS_COMMITTED_SELECTION",
+  "reviewedUtc": "2026-12-04T13:22:41.084791+00:00",
+  "qaCommit": "77e70b4b0e57c65584f5f1ea478ddd55fd92b3aa",
+  "qaTree": "2b0b9fa0f64f428b53859b373879bfdb83624590",
+  "base": "eec235a278496c585594b8d2aeb9ebca4d4f8d8c",
+  "priorEecReviewSha256": "494959e536cfcccec0d53dcc8ca9cb9859375c294086ed58ab2361b78655b6c3",
+  "applicationCommit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+  "applicationTree": "81857cb3072bd83259e61a71314b2f33e4ea312a",
+  "version": "2026.49.6",
+  "finding": {
+    "id": "FIELDS-DRAFT-SELECTION-1",
+    "scope": "QA navigation/selection readiness, not a product defect or oldinterceptcause",
+    "file": "qa/native-linux-chord380/fields.mjs",
+    "draftReadLine": 9,
+    "navigationPredicateLine": 71,
+    "actualCode": "fieldProbe.selectedCell is just editableNamebox.value. navigate accepts this value equaladdress, without independently observing that selection committed or that namebox draft focus ended.",
+    "releasedSourceFacts": [
+      "Naamvak value is tekst ?? naam ?? actual selection address. onFocus/onChange maintain tekst draft.",
+      "Enter invokes async gaNaar; gaNaar awaits gaNaarBlad before selectCells+focus. onBlur clears tekst. Thus focused draft text is not independent committed-selection evidence."
+    ],
+    "releasedSourceEvidence": [
+      {
+        "path": "src/lint/rekenblad-formulebalk.tsx",
+        "sha256": "8f7fb0b317ed22ab43e6d9d875835f0421a84be54576f5d4824f6af04f3bb21f"
+      },
+      {
+        "path": "src/lint/rekenblad-opdrachten.ts",
+        "sha256": "43db5c6e31557928c58c4dc692f0b06166dbe0bb3ca11b36e8611c873884e2a1"
+      }
+    ],
+    "actualHelperPureReproduction": {
+      "helperUnchanged": true,
+      "fixture": "Author source-shaped DOM/input fixture with only pending NameboxEnter handling + actualselected getter, avoiding realOSinput.",
+      "condition": "Namebox Enter is acknowledged by fake transport but source navigation has not committed; input remains focused with typed draft H1.",
+      "actualSelected": "A1",
+      "nameboxDraft": "H1",
+      "inputStillFocused": true,
+      "accepted": "read-only-verified",
+      "inputActions": 4,
+      "evidenceSha256": "d5d028f0aa30387585e3679e1c9a213ec88373e9923f2b0fb117b0ea16c9bbdf"
+    },
+    "consequence": "Operator can declare H1 navigation complete and proceed to formula editing before independently proving H1 is actually selected. Later source/XLSXoracle may reject wrongcell output, but does not make this pre-input selection claim valid.",
+    "requiredBoundary": "Before navigation succeeds or further cell editing, passively distinguish draft address from committed actual selection using source-bound UI evidence; pending/missing Enter or commit must only wait inside the same original clock or fail. No extra navigation/input/fallback/modelsetter.",
+    "actualSilentDropTimingOrProductBugClaim": false,
+    "original473356CauseClaim": false
+  },
+  "positiveBoundedSourceReview": {
+    "exactSourceManifestSha256": "510ff11bc4ae7fd3c7aa616430b264a40604c4ae12e29759f7e80915ed8a046b",
+    "canonicalQaFiles": 56,
+    "manifestEntriesExcludingItsOwnMetadata": 55,
+    "completeImmutableFreezeFilesExcludingPlanAndRequest": 54,
+    "controllerSha256": "0d184b39bd04471cdf8c7d0bcee2f3f75a5375b388f5a81584381759fd8f7989",
+    "nativeSha256": "6e40733ac551d01331f0a797b34a832b93a5a27e9b69565c63490c87a9c46f8c",
+    "pointerSha256": "46597a34005414a41f37ac10f12e508114602c14835e7a7542303d0e1524f6dd",
+    "old19FilesExactAndOnly3ExactHashExceptions": true,
+    "sameGlobalFirstUniqueOwnInputW3cReferenceContextAnd150msBounds": true,
+    "oneViewportPointerSeparateTrustedInputTargetFocusReceipt": true,
+    "focusAndContextBeforeEachCtrlATypeEnter": true,
+    "noModelFocusSetterOrClickFallback": true,
+    "explicitOneNavigationAndReadonlyPollsNotNavigationCallbacks": true,
+    "onePostCommit10sIncludesBackNavigationAndTransport": true,
+    "optionalDeadlineOnlyShortensGlobals": true,
+    "partialTransportFailuresTerminalNoSubsequentNormalInput": true,
+    "exactControllerCloseCleanupAndTransportBodyBelowDeadline": true,
+    "allFourNativeCasesFromGridFocusThroughFinalCleanupExactEec": true,
+    "sourceFixtureGeometrySvgPngSaveXmlNormalWait0NewPidCriteriaPreserved": true,
+    "privacyScope": "Boundedhitstack metadata and actualfield values only from pinnedpublicfixture/syntheticmarkers; no externaluserdocument orprivatehost/UIdata queried.",
+    "loopbackTestBoundary": "Author full review-field-controller source inspected and syntax checked, but its real-loopback HTTP server was NOT run by this noAPIreview. No loopback or app/backend API execution claimed."
+  },
+  "checks": {
+    "actualFieldProbeAndOperatorModels": {
+      "status": "PASS_ACTUAL_FIELDS_AND_PASSIVE_PROBE_OFFLINE",
+      "sourceDomNegatives": 18,
+      "beforeInputNegatives": 10,
+      "deliveryNegatives": 4,
+      "partialInputTerminalAtEveryAction": 12,
+      "focusOrContextLossBetweenKeys": 5,
+      "readOnlyPollsNeverRepeatInput": true,
+      "shared10sAndTransportDeadlines": true,
+      "abortAndGlobalClipping": true,
+      "nativeExecuted": false
+    },
+    "authorityModelAndTemporaryGit": {
+      "status": "PASS_OFFLINE_ONLY",
+      "authorityNegatives": 39,
+      "colonSpaceQuoted": true,
+      "duplicateKeysRejected": true,
+      "actualGuardWithRealGitPositiveAndEightNegatives": true,
+      "disabledEntryRejected": true,
+      "nativeExecuted": false,
+      "hostAllocated": false
+    },
+    "real825ActualInventory": {
+      "oldFiles": 22,
+      "unchangedFiles": 19,
+      "onlyExactPointerControllerNativePins": true,
+      "all22MutationsRefused": true
+    },
+    "fullActualHistory": {
+      "status": "PASS_BOUNDED_REAL_HISTORY_CONTROL",
+      "candidate": "77e70b4b0e57c65584f5f1ea478ddd55fd92b3aa",
+      "syntheticFutureChild": "881e21fa1d425f3323274d618090e15c0cd0f89c",
+      "realCore": "825275f0e7fd9a595228812d2ceed1aade51a63f",
+      "real825Files": 22,
+      "objectsRead": 1330,
+      "objectBytes": 1020142,
+      "seconds": 10.12,
+      "outcomes": {
+        "depth4": {
+          "isShallow": true,
+          "reachableCommits": 4,
+          "actualCorePresent": false,
+          "actualLoop": "REJECT_MISSING_REAL825"
+        },
+        "depth0": {
+          "isShallow": false,
+          "reachableCommits": 1265,
+          "actualCorePresent": true,
+          "actualLoop": "PASS_FULL_ACTUAL825_LOOP"
+        }
+      },
+      "noNetworkOrHost": true,
+      "downloadSpeedQualified": false,
+      "prepare7minAndTotal25minUnchanged": true
+    },
+    "nodeSyntaxChecks": 5,
+    "pythonAstChecks": 4,
+    "additionalActualHelperDraftSelectionCounterexampleReproduced": true,
+    "commands": [
+      {
+        "name": "actual-fields-models",
+        "cwd": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-integratie-2026-11-16-9635\\.local\\reviews\\native-linux-chord380-fields-77e70b4b-browser-evidence-audit\\snapshot",
+        "exitCode": 0,
+        "stdoutSha256": "7529fda381009d493db913a2a0bcd3396846515606b5e58a0147104242e60812",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "authority-models-and-real-git",
+        "cwd": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-integratie-2026-11-16-9635\\.local\\reviews\\native-linux-chord380-fields-77e70b4b-browser-evidence-audit\\snapshot",
+        "exitCode": 0,
+        "stdoutSha256": "972024279dbf8d8cb499edbe8f1f0f2a04a43d708c3a23a48e5ed00a5ebc3dde",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "real825-new-freeze",
+        "cwd": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-linux-chord380-fields-native-20261204",
+        "exitCode": 0,
+        "stdoutSha256": "fe62bc3e720b0bd8f292a342fc1ab173894d6cdbfe34cb16d5fab136d4937cf8",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "full-real-history-new-freeze",
+        "cwd": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-linux-chord380-fields-native-20261204",
+        "exitCode": 0,
+        "stdoutSha256": "0fd0c1c58301f4a98d9335e2f376aab8804815d1ac01661f5a589692dd5dd236",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "syntax-fields.mjs",
+        "cwd": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-integratie-2026-11-16-9635\\.local\\reviews\\native-linux-chord380-fields-77e70b4b-browser-evidence-audit\\snapshot",
+        "exitCode": 0,
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "syntax-controller.mjs",
+        "cwd": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-integratie-2026-11-16-9635\\.local\\reviews\\native-linux-chord380-fields-77e70b4b-browser-evidence-audit\\snapshot",
+        "exitCode": 0,
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "syntax-native.mjs",
+        "cwd": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-integratie-2026-11-16-9635\\.local\\reviews\\native-linux-chord380-fields-77e70b4b-browser-evidence-audit\\snapshot",
+        "exitCode": 0,
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "syntax-review-fields.mjs",
+        "cwd": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-integratie-2026-11-16-9635\\.local\\reviews\\native-linux-chord380-fields-77e70b4b-browser-evidence-audit\\snapshot",
+        "exitCode": 0,
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "syntax-review-field-controller.mjs",
+        "cwd": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-integratie-2026-11-16-9635\\.local\\reviews\\native-linux-chord380-fields-77e70b4b-browser-evidence-audit\\snapshot",
+        "exitCode": 0,
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "retainedOld473356": {
+    "run": 47335657260,
+    "job": 145050215476,
+    "overall": "FAIL/consumed",
+    "sourceOfStatus": "Root/owner retainedproof, not rerun or re-audited here",
+    "actualUiReadinessTrustedGridPointerSvgAndMarkerInput": "Prior boundedsubsets retained only",
+    "saveNormalQuitNewPidCoreAndPng": "NOT_PROVEN onpriorrun",
+    "interceptingElementOrOverlayCause": "NOT_OBSERVED; cause UNPROVEN"
+  },
+  "activationAndClocks": {
+    "planReady": false,
+    "requestApproved": false,
+    "allocation": null,
+    "nonce": null,
+    "activeWorkflowRegistered": false,
+    "checkoutMinutes": 2,
+    "prepareMinutes": 7,
+    "nativeMinutes": 15,
+    "workCeilingOriginalClockMinutes": 22,
+    "cleanupCeilingOriginalClockMinutes": 23,
+    "totalMinutes": 25,
+    "fieldNavigationMaximumMs": 45000,
+    "postCommitSharedWindowMs": 10000,
+    "noWindowRenewal": true,
+    "hardStopCET": "4Decwinddown15:40/cleanup15:50/hardstop16unchanged",
+    "rootSoleAllocator": true
+  },
+  "decision": "CHANGES_REQUIRED. Do not allocate this exactfreeze before the bounded committed-selection finding is closed/reviewed. Source/pure findings do not establish nativeproductfailure or actualoldcause.",
+  "actualHostOsGuiInputApiNetworkSdkAppDownloadCiActivationGitWrites": false,
+  "cleanup": {
+    "allOwnPureProcessesExited": true,
+    "temporaryGitDatabasesDisposed": true,
+    "nativeOrCaptureSessionCreated": false
+  },
+  "limits": [
+    "Counterexample models pending/unhandled navigation and observes actual unchangedoperator falsely accepting draft text. It is not a realnative missedEnter or timing reproduction.",
+    "Existing passingoperator models auto-commit on NameboxEnter and therefore do not cover the demonstrated draft/selection divergence.",
+    "OwnVMcounterexample harness needed globalAbortController andJSON to preserve ordinaryrealmobjects; corrections affected only reviewerfixture scaffolding, never helper or its guard.",
+    "No unsupported broad/native/platform/fidelity/sourcecatalog/main/tag/publication/issue acceptance."
+  ]
+}

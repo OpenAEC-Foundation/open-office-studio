@@ -1,0 +1,683 @@
+{
+  "status": "REPRODUCED_DRAFT_NAMEBOX_IS_NOT_COMMITTED_SELECTION",
+  "candidate": "77e70b4b0e57c65584f5f1ea478ddd55fd92b3aa",
+  "actualHelper": true,
+  "pureModelOnly": true,
+  "modelCondition": "Namebox Enter is acknowledged by fake transport but source navigation has not committed; input remains focused with typed draft H1.",
+  "actualSelected": "A1",
+  "nameboxDraft": "H1",
+  "inputStillFocused": true,
+  "helperAccepted": "read-only-verified",
+  "events": [
+    {
+      "kind": "pointer",
+      "detail": {
+        "x": 60,
+        "y": 60
+      },
+      "end": 46000
+    },
+    {
+      "kind": "press",
+      "detail": {
+        "key": "a",
+        "modifier": "CTRL"
+      },
+      "end": 46000
+    },
+    {
+      "kind": "type",
+      "detail": "H1",
+      "end": 46000
+    },
+    {
+      "kind": "press",
+      "detail": {
+        "key": ""
+      },
+      "end": 46000
+    }
+  ],
+  "readback": {
+    "label": "selected cell H1",
+    "deadline": 46000,
+    "first": {
+      "at": 1150,
+      "snapshot": {
+        "url": "tauri://localhost/index.html",
+        "readyState": "complete",
+        "documentContext": {
+          "timeOrigin": 1000000,
+          "rootConnected": true
+        },
+        "native": true,
+        "documentHasFocus": true,
+        "active": {
+          "tag": "INPUT",
+          "role": null,
+          "testid": null,
+          "connected": true,
+          "ownPane": true
+        },
+        "tabCount": 1,
+        "tab": {
+          "id": "tab-1",
+          "connected": true,
+          "visible": true,
+          "role": "tab",
+          "kind": "xlsx",
+          "controls": "pane-1",
+          "fileMatches": true
+        },
+        "pane": {
+          "id": "pane-1",
+          "role": "tabpanel",
+          "labelMatches": true,
+          "visible": true,
+          "inert": false
+        },
+        "namebox": {
+          "count": 1,
+          "visibleCount": 1,
+          "firstIsOnly": true,
+          "tag": "INPUT",
+          "connected": true,
+          "visible": true,
+          "disabled": false,
+          "readOnly": false,
+          "tabIndex": 0,
+          "inert": false,
+          "ownPane": true,
+          "topmost": true,
+          "rect": {
+            "x": 10,
+            "y": 50,
+            "width": 100,
+            "height": 20
+          }
+        },
+        "formula": {
+          "count": 1,
+          "visibleCount": 1,
+          "firstIsOnly": true,
+          "tag": "INPUT",
+          "connected": true,
+          "visible": true,
+          "disabled": false,
+          "readOnly": false,
+          "tabIndex": 0,
+          "inert": false,
+          "ownPane": true,
+          "topmost": true,
+          "rect": {
+            "x": 120,
+            "y": 50,
+            "width": 400,
+            "height": 20
+          }
+        },
+        "fatalOwnEditorCount": 0,
+        "nodeMatches": true,
+        "activeIsTarget": true,
+        "point": {
+          "x": 60,
+          "y": 60
+        },
+        "pointHitsTarget": true,
+        "hitstack": [
+          {
+            "tag": "INPUT",
+            "role": null,
+            "testid": null,
+            "className": null,
+            "ownPane": "pane-1",
+            "rect": {
+              "x": 10,
+              "y": 50,
+              "width": 100,
+              "height": 20
+            }
+          },
+          {
+            "tag": "DIV",
+            "role": "tabpanel",
+            "testid": null,
+            "className": null,
+            "ownPane": "pane-1",
+            "rect": {
+              "x": 10,
+              "y": 10,
+              "width": 100,
+              "height": 20
+            }
+          },
+          {
+            "tag": "BODY",
+            "role": null,
+            "testid": null,
+            "className": null,
+            "ownPane": null,
+            "rect": {
+              "x": 10,
+              "y": 10,
+              "width": 100,
+              "height": 20
+            }
+          },
+          {
+            "tag": "HTML",
+            "role": null,
+            "testid": null,
+            "className": null,
+            "ownPane": null,
+            "rect": {
+              "x": 10,
+              "y": 10,
+              "width": 100,
+              "height": 20
+            }
+          }
+        ],
+        "selectedCell": "H1",
+        "formulaValue": "",
+        "traceBoundMatches": true,
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "button": 0,
+            "x": 60,
+            "y": 60,
+            "sameTarget": true,
+            "tag": "INPUT",
+            "testid": null
+          },
+          {
+            "type": "mousedown",
+            "trusted": true,
+            "button": 0,
+            "x": 60,
+            "y": 60,
+            "sameTarget": true,
+            "tag": "INPUT",
+            "testid": null
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "button": 0,
+            "x": 60,
+            "y": 60,
+            "sameTarget": true,
+            "tag": "INPUT",
+            "testid": null
+          },
+          {
+            "type": "mouseup",
+            "trusted": true,
+            "button": 0,
+            "x": 60,
+            "y": 60,
+            "sameTarget": true,
+            "tag": "INPUT",
+            "testid": null
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "button": 0,
+            "x": 60,
+            "y": 60,
+            "sameTarget": true,
+            "tag": "INPUT",
+            "testid": null
+          }
+        ],
+        "binding": {
+          "session": "owned-session",
+          "pid": 123,
+          "source": {
+            "commit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+            "tree": "81857cb3072bd83259e61a71314b2f33e4ea312a",
+            "version": "2026.49.6",
+            "payloadSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          },
+          "process": {
+            "session": "owned-session",
+            "pid": 123,
+            "startTicks": "100",
+            "launcherStarted": 10
+          },
+          "fileName": "Linux chord380 preflight.xlsx"
+        }
+      }
+    },
+    "last": {
+      "at": 1150,
+      "snapshot": {
+        "url": "tauri://localhost/index.html",
+        "readyState": "complete",
+        "documentContext": {
+          "timeOrigin": 1000000,
+          "rootConnected": true
+        },
+        "native": true,
+        "documentHasFocus": true,
+        "active": {
+          "tag": "INPUT",
+          "role": null,
+          "testid": null,
+          "connected": true,
+          "ownPane": true
+        },
+        "tabCount": 1,
+        "tab": {
+          "id": "tab-1",
+          "connected": true,
+          "visible": true,
+          "role": "tab",
+          "kind": "xlsx",
+          "controls": "pane-1",
+          "fileMatches": true
+        },
+        "pane": {
+          "id": "pane-1",
+          "role": "tabpanel",
+          "labelMatches": true,
+          "visible": true,
+          "inert": false
+        },
+        "namebox": {
+          "count": 1,
+          "visibleCount": 1,
+          "firstIsOnly": true,
+          "tag": "INPUT",
+          "connected": true,
+          "visible": true,
+          "disabled": false,
+          "readOnly": false,
+          "tabIndex": 0,
+          "inert": false,
+          "ownPane": true,
+          "topmost": true,
+          "rect": {
+            "x": 10,
+            "y": 50,
+            "width": 100,
+            "height": 20
+          }
+        },
+        "formula": {
+          "count": 1,
+          "visibleCount": 1,
+          "firstIsOnly": true,
+          "tag": "INPUT",
+          "connected": true,
+          "visible": true,
+          "disabled": false,
+          "readOnly": false,
+          "tabIndex": 0,
+          "inert": false,
+          "ownPane": true,
+          "topmost": true,
+          "rect": {
+            "x": 120,
+            "y": 50,
+            "width": 400,
+            "height": 20
+          }
+        },
+        "fatalOwnEditorCount": 0,
+        "nodeMatches": true,
+        "activeIsTarget": true,
+        "point": {
+          "x": 60,
+          "y": 60
+        },
+        "pointHitsTarget": true,
+        "hitstack": [
+          {
+            "tag": "INPUT",
+            "role": null,
+            "testid": null,
+            "className": null,
+            "ownPane": "pane-1",
+            "rect": {
+              "x": 10,
+              "y": 50,
+              "width": 100,
+              "height": 20
+            }
+          },
+          {
+            "tag": "DIV",
+            "role": "tabpanel",
+            "testid": null,
+            "className": null,
+            "ownPane": "pane-1",
+            "rect": {
+              "x": 10,
+              "y": 10,
+              "width": 100,
+              "height": 20
+            }
+          },
+          {
+            "tag": "BODY",
+            "role": null,
+            "testid": null,
+            "className": null,
+            "ownPane": null,
+            "rect": {
+              "x": 10,
+              "y": 10,
+              "width": 100,
+              "height": 20
+            }
+          },
+          {
+            "tag": "HTML",
+            "role": null,
+            "testid": null,
+            "className": null,
+            "ownPane": null,
+            "rect": {
+              "x": 10,
+              "y": 10,
+              "width": 100,
+              "height": 20
+            }
+          }
+        ],
+        "selectedCell": "H1",
+        "formulaValue": "",
+        "traceBoundMatches": true,
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "button": 0,
+            "x": 60,
+            "y": 60,
+            "sameTarget": true,
+            "tag": "INPUT",
+            "testid": null
+          },
+          {
+            "type": "mousedown",
+            "trusted": true,
+            "button": 0,
+            "x": 60,
+            "y": 60,
+            "sameTarget": true,
+            "tag": "INPUT",
+            "testid": null
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "button": 0,
+            "x": 60,
+            "y": 60,
+            "sameTarget": true,
+            "tag": "INPUT",
+            "testid": null
+          },
+          {
+            "type": "mouseup",
+            "trusted": true,
+            "button": 0,
+            "x": 60,
+            "y": 60,
+            "sameTarget": true,
+            "tag": "INPUT",
+            "testid": null
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "button": 0,
+            "x": 60,
+            "y": 60,
+            "sameTarget": true,
+            "tag": "INPUT",
+            "testid": null
+          }
+        ],
+        "binding": {
+          "session": "owned-session",
+          "pid": 123,
+          "source": {
+            "commit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+            "tree": "81857cb3072bd83259e61a71314b2f33e4ea312a",
+            "version": "2026.49.6",
+            "payloadSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          },
+          "process": {
+            "session": "owned-session",
+            "pid": 123,
+            "startTicks": "100",
+            "launcherStarted": 10
+          },
+          "fileName": "Linux chord380 preflight.xlsx"
+        }
+      }
+    },
+    "changes": [
+      {
+        "at": 1150,
+        "snapshot": {
+          "url": "tauri://localhost/index.html",
+          "readyState": "complete",
+          "documentContext": {
+            "timeOrigin": 1000000,
+            "rootConnected": true
+          },
+          "native": true,
+          "documentHasFocus": true,
+          "active": {
+            "tag": "INPUT",
+            "role": null,
+            "testid": null,
+            "connected": true,
+            "ownPane": true
+          },
+          "tabCount": 1,
+          "tab": {
+            "id": "tab-1",
+            "connected": true,
+            "visible": true,
+            "role": "tab",
+            "kind": "xlsx",
+            "controls": "pane-1",
+            "fileMatches": true
+          },
+          "pane": {
+            "id": "pane-1",
+            "role": "tabpanel",
+            "labelMatches": true,
+            "visible": true,
+            "inert": false
+          },
+          "namebox": {
+            "count": 1,
+            "visibleCount": 1,
+            "firstIsOnly": true,
+            "tag": "INPUT",
+            "connected": true,
+            "visible": true,
+            "disabled": false,
+            "readOnly": false,
+            "tabIndex": 0,
+            "inert": false,
+            "ownPane": true,
+            "topmost": true,
+            "rect": {
+              "x": 10,
+              "y": 50,
+              "width": 100,
+              "height": 20
+            }
+          },
+          "formula": {
+            "count": 1,
+            "visibleCount": 1,
+            "firstIsOnly": true,
+            "tag": "INPUT",
+            "connected": true,
+            "visible": true,
+            "disabled": false,
+            "readOnly": false,
+            "tabIndex": 0,
+            "inert": false,
+            "ownPane": true,
+            "topmost": true,
+            "rect": {
+              "x": 120,
+              "y": 50,
+              "width": 400,
+              "height": 20
+            }
+          },
+          "fatalOwnEditorCount": 0,
+          "nodeMatches": true,
+          "activeIsTarget": true,
+          "point": {
+            "x": 60,
+            "y": 60
+          },
+          "pointHitsTarget": true,
+          "hitstack": [
+            {
+              "tag": "INPUT",
+              "role": null,
+              "testid": null,
+              "className": null,
+              "ownPane": "pane-1",
+              "rect": {
+                "x": 10,
+                "y": 50,
+                "width": 100,
+                "height": 20
+              }
+            },
+            {
+              "tag": "DIV",
+              "role": "tabpanel",
+              "testid": null,
+              "className": null,
+              "ownPane": "pane-1",
+              "rect": {
+                "x": 10,
+                "y": 10,
+                "width": 100,
+                "height": 20
+              }
+            },
+            {
+              "tag": "BODY",
+              "role": null,
+              "testid": null,
+              "className": null,
+              "ownPane": null,
+              "rect": {
+                "x": 10,
+                "y": 10,
+                "width": 100,
+                "height": 20
+              }
+            },
+            {
+              "tag": "HTML",
+              "role": null,
+              "testid": null,
+              "className": null,
+              "ownPane": null,
+              "rect": {
+                "x": 10,
+                "y": 10,
+                "width": 100,
+                "height": 20
+              }
+            }
+          ],
+          "selectedCell": "H1",
+          "formulaValue": "",
+          "traceBoundMatches": true,
+          "events": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "button": 0,
+              "x": 60,
+              "y": 60,
+              "sameTarget": true,
+              "tag": "INPUT",
+              "testid": null
+            },
+            {
+              "type": "mousedown",
+              "trusted": true,
+              "button": 0,
+              "x": 60,
+              "y": 60,
+              "sameTarget": true,
+              "tag": "INPUT",
+              "testid": null
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "button": 0,
+              "x": 60,
+              "y": 60,
+              "sameTarget": true,
+              "tag": "INPUT",
+              "testid": null
+            },
+            {
+              "type": "mouseup",
+              "trusted": true,
+              "button": 0,
+              "x": 60,
+              "y": 60,
+              "sameTarget": true,
+              "tag": "INPUT",
+              "testid": null
+            },
+            {
+              "type": "click",
+              "trusted": true,
+              "button": 0,
+              "x": 60,
+              "y": 60,
+              "sameTarget": true,
+              "tag": "INPUT",
+              "testid": null
+            }
+          ],
+          "binding": {
+            "session": "owned-session",
+            "pid": 123,
+            "source": {
+              "commit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+              "tree": "81857cb3072bd83259e61a71314b2f33e4ea312a",
+              "version": "2026.49.6",
+              "payloadSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            },
+            "process": {
+              "session": "owned-session",
+              "pid": 123,
+              "startTicks": "100",
+              "launcherStarted": 10
+            },
+            "fileName": "Linux chord380 preflight.xlsx"
+          }
+        }
+      }
+    ],
+    "suppressed": 0,
+    "status": "read-only-verified"
+  },
+  "sourceBoundary": "Released Naamvak value=tekst??selection; onChange updates tekst. gaNaar is async and onBlur clears draft. Reading .value alone is not independent selected-cell evidence."
+}

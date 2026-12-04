@@ -1,0 +1,20 @@
+/** Pure actual-helper counterexample: committed selection differs from the namebox draft. */
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {UI_SOURCE,readinessProbe} from './snapshot/qa/native-linux-chord380/readiness.mjs';
+import {createFields,fieldProbe,recordFieldPointer,selectors} from './snapshot/qa/native-linux-chord380/fields.mjs';
+const raw=readFileSync(new URL('./snapshot/qa/native-linux-chord380/review-fields.mjs',import.meta.url),'utf8');
+let fixture=raw.slice(raw.indexOf('const expected='),raw.indexOf('\nconst nav=fixture()'));
+fixture=fixture.replace("new URL('./review-readiness.mjs',import.meta.url)",JSON.stringify(fileURLToPath(new URL('./snapshot/qa/native-linux-chord380/review-readiness.mjs',import.meta.url))));
+fixture=fixture.replace("if(d.document.activeElement===d.name){selected=d.name.value.toUpperCase();d.name.value=selected;d.formula.value=store.get(selected)??'';}","if(d.document.activeElement===d.name){if(!options.deferNameEnter){selected=d.name.value.toUpperCase();d.name.value=selected;d.formula.value=store.get(selected)??'';}}");
+fixture=fixture.replace('d.document.activeElement=span;',"if(!(options.deferNameEnter&&d.document.activeElement===d.name))d.document.activeElement=span;");
+fixture=fixture.replace('get probes(){return probes;}', 'get actualSelected(){return selected;},get probes(){return probes;}');
+const ctx=vm.createContext({vm,assert,readFileSync,UI_SOURCE,readinessProbe,createFields,fieldProbe,recordFieldPointer,selectors,structuredClone,AbortController,JSON});
+const f=vm.runInContext(fixture+';fixture({deferNameEnter:true})',ctx);
+const value=await f.fields.navigate('H1');
+assert.equal(f.actualSelected,'A1');assert.equal(f.d.name.value,'H1');assert.equal(f.d.document.activeElement,f.d.name);assert.equal(value,'');assert.equal(f.events.length,4);
+const readback=f.report.steps.findLast(s=>s.fieldReadback).fieldReadback;assert.equal(readback.status,'read-only-verified');assert.equal(readback.last.snapshot.selectedCell,'H1');assert.equal(readback.last.snapshot.activeIsTarget,true);
+const output={status:'REPRODUCED_DRAFT_NAMEBOX_IS_NOT_COMMITTED_SELECTION',candidate:'77e70b4b0e57c65584f5f1ea478ddd55fd92b3aa',actualHelper:true,pureModelOnly:true,modelCondition:'Namebox Enter is acknowledged by fake transport but source navigation has not committed; input remains focused with typed draft H1.',actualSelected:'A1',nameboxDraft:'H1',inputStillFocused:true,helperAccepted:readback.status,events:f.events,readback,sourceBoundary:'Released Naamvak value=tekst??selection; onChange updates tekst. gaNaar is async and onBlur clears draft. Reading .value alone is not independent selected-cell evidence.'};
+writeFileSync(new URL('./namebox-draft-control.json',import.meta.url),JSON.stringify(output,null,2)+'\n');console.log(JSON.stringify({status:output.status,actualSelected:'A1',nameboxDraft:'H1',helperAccepted:readback.status,inputStillFocused:true,osInput:false}));

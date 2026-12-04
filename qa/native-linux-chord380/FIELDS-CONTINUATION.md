@@ -84,3 +84,45 @@ are superseded only by the explicit current delta controls above; they are not
 silently claimed current PASS. No additional application-wide tests or build.
 A separate exact freeze review then fresh single root allocation is still required
 before activation/registration/download/native execution. Hard16:00CET unchanged.
+
+
+## Committed-selection closure after77e (still disabled)
+
+77e70b4b remains CHANGES_REQUIRED. Its original independent review and pure
+counterexample are retained as retained-fields77-review.json/draft.json/.mjs.txt;
+review JSON is canonical LF, and retained-fields77-review.raw.base64 preserves
+the exact original CRLF bytes/SHA6e53dab2...603 for independent reconstruction;
+actual historical helper is still executed unchanged and falsely accepts H1 draft
+while true selection remains A1. No product bug or oldinterceptcause follows.
+
+Namebox.value is now diagnostic nameboxDraft only. Navigation and committed edit
+verification instead require one source-qualified selected mirror, its independent
+row/column/id and source sheet0, and actual normal app focus on that same cell.
+The ordinary gaNaar -> selectCells -> focus -> useRasterFocus route drives this;
+QA never focuses/clicks the opacity0 accessibility mirror. No draft fallback,
+SDK/model getter, direct setter or additional navigation. Missing/pending/dropped
+Enter or mirror/focus waits only inside the same existing45s/10s or fails.
+
+Source460 is pinned in committed-selection-source.json: ordinary Naamvak state,
+async gaNaar, actual selection accessibility, exact compat/vendor/final transform.
+The vendor te state feeds buildA11yGrid; the mirror selected/id/address is separate
+from Namebox draft. Exact published fixture7b3410...1196 has no mergeCells. The
+observer requires unique visible own host/grid, selected source sheet0, exactly
+one selected connected SPAN/gridcell, its row/group/sticky-own-grid chain and exact
+source id/indices. Wrong/missing/unfocused/duplicate/source-inconsistent mirrors
+cannot succeed. No second fallback UI route. Source evidence metadata is exact
+hash-bound in the helper and new immutable inventory.
+
+Actual regression runs both old77 false-pass and current helper. Pending draft
+cannot permit formula editing; delayed actual commit succeeds with exactly the
+same four input actions and one clock.18 source-selection negatives refuse wrong
+sheet/grid/row/group/id/selection/indices/focusability, without repeated input.
+All existing actual field/controller/deadline/delivery controls remain PASS.
+Controller/native/pointer hashes and all19 other historical825 bytes are unchanged.
+Current additional entry: node qa/native-linux-chord380/review-committed-selection.mjs.
+
+NEW ROOT HARD STOP supersedes the earlier16:00CET record: 4Dec15:25CET (14:25Z),
+wind-down15:10CET/14:10Z, evidence+cleanup15:20CET/14:20Z. Historical plan clock
+bytes remain pinned unchanged; no fourth825exception is introduced. Any later
+fresh allocation must itself strictly fit these new absolute bounds (prefer full
+25min expiry at/before14:10Z), otherwise NO execution today. No nonce/host/GO yet.
