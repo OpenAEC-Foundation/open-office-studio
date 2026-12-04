@@ -1,0 +1,62 @@
+{
+  "status": "DISABLED_CONCRETE_PARSER_CONTRACT_PROPOSAL_AWAITING_ROOT_ASSESSMENT",
+  "authority": {
+    "codeChange": false,
+    "host": false,
+    "download": false,
+    "native": false,
+    "retry": false,
+    "main": false,
+    "publish": false
+  },
+  "baseConsumer": "b536e6306b3d9feca123b4246cb12e5ca72a0d2a",
+  "fixedSource": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+  "fixedAsset": {
+    "id": 830794952,
+    "bytes": 74639643,
+    "sha256": "3ebfb6b03ef449654ba3f813ffceacb29597cf7e9483b789cf1c9878fc2a88e9"
+  },
+  "originalFailure": {
+    "run": 47303924574,
+    "artifact": 15825529119,
+    "zipSha256": "5b9cab8323eaa365e148937bb298b68ad75f084ab238f84f4bb9337a478b63d2",
+    "requestSha256": "c57aefbcc520489f1cdc78559847c506cc8fc0766081bdd3a04a5332029889c0",
+    "verdict": "FAIL remains unchanged; no app/native lifecycle acceptance"
+  },
+  "observedAssessorFormat": [
+    "<exact actual app path>: accepted",
+    "source=Notarized Developer ID"
+  ],
+  "proposedNarrowDelta": [
+    "Keep actual strict/deep codesign exit0, valid DeveloperID chain, hardened/runtime/noad-hoc flags, exact CF identity, spctl exit0+accepted+Notarized source, stapler0 and explicit-debug-grantSTOP unchanged.",
+    "Read the actual exported leaf DER through the already bound CPython3.12 read-only SSL decoder into a create-new own public PEM/identity receipt; require bounded regular file, a present decoder symbol, exactly one subjectCN and one subjectOU; decode errors/ambiguous/missing fields STOP. This is field decoding, never a substitute for Apple trust/notary commands. Check decoder availability on the actual bound Mac Python before the74MB intake; actual certificate decoding remains before any app start/input.",
+    "Require actual DER leaf hash equals the reviewed exact-package leaf hash2c707e1d\u2026; DER CN must equal the single codesign DeveloperID Application leaf Authority; DER OU must equal the single nonempty codesignTeam (and UID must match if present). This pins identity to the actually read same-package certificate, not bundle.publisher/P5 or a display default.",
+    "If origin= is present: exactly one nonempty field and it must equal that same DER CN/codesign leaf. Any mismatch/duplicate/empty value STOP.",
+    "Only the exact observed two-line accepted+Notarized output may omit origin, and only after all previous actual Apple gates and new DER coherence pass. Record originDisplayPresent=false and assessorTeamDisplayUnavailable=true; never invent an assessor-origin/Team observation. Unknown/missing source, extra lines in this no-origin format, nonzero/incomplete command or absent DER still STOP.",
+    "Keep full current bundleInfo/MachO/mode/link/file/quarantine/certificate/Team pre-copy-post joins, own normal launch/focus/save/newPID/cleanup and20min+5reserve criteria unchanged. No OS/security/CLI-bypass or old-CI fallback."
+  ],
+  "actualCertificateBinding": {
+    "sourceProofZip": "5b9cab8323eaa365e148937bb298b68ad75f084ab238f84f4bb9337a478b63d2",
+    "member": "certificates/mounted-before/certificate0",
+    "bytes": 1498,
+    "sha256": "2c707e1de72e68120f52658dbf0d2e8075cc160e930e69ab061b4db2b0218d75",
+    "subjectCommonName": "Developer ID Application: Maarten Vroegindeweij (7KFV4QY98M)",
+    "subjectOrganizationalUnit": "7KFV4QY98M",
+    "subjectUserId": "7KFV4QY98M",
+    "runtimeComparison": "Exact actual exported leaf DER SHA must match this same-asset proof; CN/OU decoded on the future own host must match this identity and codesign. No cached-subject substitution for a changed/missing DER."
+  },
+  "readerPortabilityLimit": "ssl._ssl._test_decode_cert was observed available in local audit Python only. It is not a public stability guarantee; the bound actual Mac CPython3.12 must check availability and fail closed before input. No missing-reader fallback. Alternative reader/tool choice requires root review, not auto-substitution.",
+  "requiredNegatives": [
+    "origin present wrong/duplicate/empty",
+    "origin absent with wrong/missing Notarized source or extra/unknown lines",
+    "DER changed hash/CN/OU/UID/missing/unreadable/ambiguous/decoder absent",
+    "codesign/spctl/stapler/entitlement command nonzero/timeout/crash",
+    "adhoc/unsealed/unhardened/debuggrant true",
+    "wrong source/asset/actor/attempt/ref/expiry/nonce and copy/postidentity mismatch"
+  ],
+  "validationBeforeAnyFurtherHost": [
+    "Root assesses this exact proposal first; no production patch or allocation inferred.",
+    "If approved, implement only this narrow parser/DER-record delta, preserve original raw fixtures, independently review/freeze exact code+tests.",
+    "Then only root may bind fresh current authority/queue/request/nonce and allocate a separately approved bounded run. No automatic retry of47303924574."
+  ]
+}

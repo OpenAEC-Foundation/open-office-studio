@@ -1,0 +1,186 @@
+[
+  {
+    "argv": [
+      "/usr/bin/xcrun",
+      "swiftc",
+      "/Users/runner/work/open-office-studio/open-office-studio/producer/qa/mac-release496-native/input/NativeInput.swift",
+      "/Users/runner/work/open-office-studio/open-office-studio/producer/qa/mac-release496-native/input/PlannerTransport.swift",
+      "/Users/runner/work/open-office-studio/open-office-studio/producer/qa/mac-release496-native/main.swift",
+      "-o",
+      "/Users/runner/work/_temp/mac496-c98a038ae4e849657361e971e36daab5/mac496-helper"
+    ],
+    "exitCode": 0,
+    "processGroupDrained": true,
+    "ownGroupDescendantsStopped": false,
+    "startedUTCSeconds": 1796375447.945229,
+    "completedUTCSeconds": 1796375466.7108538
+  },
+  {
+    "argv": [
+      "/usr/bin/xcrun",
+      "swiftc",
+      "/Users/runner/work/open-office-studio/open-office-studio/producer/qa/mac-release496-native/vendor/body-ocr.swift",
+      "-o",
+      "/Users/runner/work/_temp/mac496-c98a038ae4e849657361e971e36daab5/mac496-ocr"
+    ],
+    "exitCode": 0,
+    "processGroupDrained": true,
+    "ownGroupDescendantsStopped": false,
+    "startedUTCSeconds": 1796375466.71195,
+    "completedUTCSeconds": 1796375470.686265
+  },
+  {
+    "argv": [
+      "/Users/runner/work/_temp/mac496-c98a038ae4e849657361e971e36daab5/mac496-helper",
+      "planner-transport-preflight",
+      "/Users/runner/work/_temp/mac496-c98a038ae4e849657361e971e36daab5/proof/synthetic-transport-request.json",
+      "/Users/runner/work/open-office-studio/open-office-studio/producer/qa/mac-release496-native/input/policy.py",
+      "e6ee1c79509db67324397e48bab31329427f2deb61dd2144683e6b13949371c2"
+    ],
+    "exitCode": 0,
+    "processGroupDrained": true,
+    "ownGroupDescendantsStopped": false,
+    "startedUTCSeconds": 1796375470.688072,
+    "completedUTCSeconds": 1796375470.83408
+  },
+  {
+    "argv": [
+      "/usr/bin/curl",
+      "--fail",
+      "--silent",
+      "--show-error",
+      "--location",
+      "--proto",
+      "=https",
+      "--proto-redir",
+      "=https",
+      "--max-redirs",
+      "5",
+      "--connect-timeout",
+      "10",
+      "--max-time",
+      "120",
+      "--max-filesize",
+      "74639643",
+      "--output",
+      "/Users/runner/work/_temp/mac496-c98a038ae4e849657361e971e36daab5/released-office.dmg",
+      "https://github.com/OpenAEC-Foundation/open-office-studio/releases/download/v2026.49.6/Open.Office.Studio_2026.49.6_aarch64.dmg"
+    ],
+    "exitCode": 0,
+    "processGroupDrained": true,
+    "ownGroupDescendantsStopped": false,
+    "startedUTCSeconds": 1796375473.387035,
+    "completedUTCSeconds": 1796375476.0690691
+  },
+  {
+    "argv": [
+      "hdiutil",
+      "attach",
+      "-readonly",
+      "-nobrowse",
+      "-mountpoint",
+      "/Users/runner/work/_temp/mac496-c98a038ae4e849657361e971e36daab5/mount",
+      "/Users/runner/work/_temp/mac496-c98a038ae4e849657361e971e36daab5/released-office.dmg"
+    ],
+    "exitCode": 0,
+    "processGroupDrained": true,
+    "ownGroupDescendantsStopped": false,
+    "startedUTCSeconds": 1796375476.1260512,
+    "completedUTCSeconds": 1796375479.3289568
+  },
+  {
+    "argv": [
+      "/usr/bin/lipo",
+      "-archs",
+      "/Users/runner/work/_temp/mac496-c98a038ae4e849657361e971e36daab5/mount/Open Office Studio.app/Contents/MacOS/open-office-studio"
+    ],
+    "exitCode": 0,
+    "processGroupDrained": true,
+    "ownGroupDescendantsStopped": false,
+    "startedUTCSeconds": 1796375479.332491,
+    "completedUTCSeconds": 1796375480.573365
+  },
+  {
+    "argv": [
+      "/usr/bin/codesign",
+      "--verify",
+      "--deep",
+      "--strict",
+      "--verbose=2",
+      "/Users/runner/work/_temp/mac496-c98a038ae4e849657361e971e36daab5/mount/Open Office Studio.app"
+    ],
+    "exitCode": 0,
+    "processGroupDrained": true,
+    "ownGroupDescendantsStopped": false,
+    "startedUTCSeconds": 1796375480.714069,
+    "completedUTCSeconds": 1796375481.044611
+  },
+  {
+    "argv": [
+      "/usr/bin/codesign",
+      "--display",
+      "--verbose=4",
+      "/Users/runner/work/_temp/mac496-c98a038ae4e849657361e971e36daab5/mount/Open Office Studio.app"
+    ],
+    "exitCode": 0,
+    "processGroupDrained": true,
+    "ownGroupDescendantsStopped": false,
+    "startedUTCSeconds": 1796375481.046067,
+    "completedUTCSeconds": 1796375481.109628
+  },
+  {
+    "argv": [
+      "/usr/sbin/spctl",
+      "--assess",
+      "--type",
+      "execute",
+      "--verbose=4",
+      "/Users/runner/work/_temp/mac496-c98a038ae4e849657361e971e36daab5/mount/Open Office Studio.app"
+    ],
+    "exitCode": 0,
+    "processGroupDrained": true,
+    "ownGroupDescendantsStopped": false,
+    "startedUTCSeconds": 1796375481.110066,
+    "completedUTCSeconds": 1796375481.494196
+  },
+  {
+    "argv": [
+      "/usr/bin/xcrun",
+      "stapler",
+      "validate",
+      "/Users/runner/work/_temp/mac496-c98a038ae4e849657361e971e36daab5/mount/Open Office Studio.app"
+    ],
+    "exitCode": 0,
+    "processGroupDrained": true,
+    "ownGroupDescendantsStopped": false,
+    "startedUTCSeconds": 1796375481.495408,
+    "completedUTCSeconds": 1796375483.0753841
+  },
+  {
+    "argv": [
+      "/usr/bin/codesign",
+      "--display",
+      "--entitlements",
+      "-",
+      "/Users/runner/work/_temp/mac496-c98a038ae4e849657361e971e36daab5/mount/Open Office Studio.app"
+    ],
+    "exitCode": 0,
+    "processGroupDrained": true,
+    "ownGroupDescendantsStopped": false,
+    "startedUTCSeconds": 1796375483.076043,
+    "completedUTCSeconds": 1796375483.133287
+  },
+  {
+    "argv": [
+      "/usr/bin/codesign",
+      "--display",
+      "--extract-certificates=/Users/runner/work/_temp/mac496-c98a038ae4e849657361e971e36daab5/proof/certificates/mounted-before/certificate",
+      "/Users/runner/work/_temp/mac496-c98a038ae4e849657361e971e36daab5/mount/Open Office Studio.app"
+    ],
+    "exitCode": 0,
+    "processGroupDrained": true,
+    "ownGroupDescendantsStopped": false,
+    "startedUTCSeconds": 1796375483.1338801,
+    "completedUTCSeconds": 1796375483.278864
+  }
+]
