@@ -137,7 +137,6 @@ export async function pasObjectKadersToe(
     const oud = verwacht?.get(id) ?? huidig;
     if (!zelfdeKader(oud, huidig)) throw new Error(i18next.t("presentation:objects.changed"));
     if (zelfdeKader(rect, o.rect)) return [];
-    return [];
     return [
       {
         op: "setShapeRect" as const,
