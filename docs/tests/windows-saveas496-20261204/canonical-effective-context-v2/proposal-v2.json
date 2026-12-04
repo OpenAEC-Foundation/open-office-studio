@@ -1,0 +1,128 @@
+{
+  "status": "V2_STRICTER_DESIGN_SOURCE_IMPLEMENTATION_ONLY_AUTHORIZED_RUNTIME_DISABLED",
+  "preparedAt": "2026-12-04T12:17:25.813Z",
+  "implemented": false,
+  "implementationApproved": true,
+  "executionApproved": false,
+  "hostApproved": false,
+  "requestOpen": false,
+  "application": {
+    "version": "2026.49.6",
+    "commit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+    "assetSha256": "96b2a9422a4b5e9d2a321cbbb5cfd6e2c80812f969c9b54e5e10e923a13499d6"
+  },
+  "historical": {
+    "proofCommit": "7654d33aa102d907cf9bc8b372c0fcde4c1afbf5",
+    "run": 47330595881,
+    "status": "FAIL unchanged",
+    "outcomeSha256": "16dbd14d787de59080f20ac15bba8814f50db8e111652bf6be0e2b846cf32a72",
+    "cause": "OPEN",
+    "getterLimit": "Own-pseudo-handle API contexts follow thread overrides even without SendWait; no independent process-default transition established"
+  },
+  "assessment": {
+    "verdict": "Conditionally defensible for isolated disposable research helper under a new effective-context contract; insufficient for old opaque/inherited/full-environment restoration requirement",
+    "oldContract": "Restore actual initial returned opaque context, with original strict outside equality",
+    "proposedContract": "Preserve initial effective thread context via unique prebody API-equivalent canonical anchor, initial awareness and same native thread",
+    "notEquivalent": true,
+    "noInheritedOrProcessDefaultTransparencyClaim": true,
+    "noCauseFixClaim": true
+  },
+  "selection": {
+    "stage": "Before initial existing setter and any body/input; same caller thread",
+    "initialSnapshot": "Actual current context, validity, awareness, native thread ID",
+    "candidates": [
+      {
+        "value": -1,
+        "name": "DPI_AWARENESS_CONTEXT_UNAWARE"
+      },
+      {
+        "value": -2,
+        "name": "DPI_AWARENESS_CONTEXT_SYSTEM_AWARE"
+      },
+      {
+        "value": -3,
+        "name": "DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE"
+      },
+      {
+        "value": -4,
+        "name": "DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2"
+      },
+      {
+        "value": -5,
+        "name": "DPI_AWARENESS_CONTEXT_UNAWARE_GDISCALED"
+      }
+    ],
+    "predicate": "Exactly one candidate has IsValid(candidate)==true AND AreContextsEqual(initial,candidate)==true; every required API observation completed",
+    "missingOrAmbiguous": "STOP before initial setter/input, no raw-token or coarse-enum fallback",
+    "actualCandidateMatrix": null,
+    "forbidden": [
+      "Raw-bit stripping/masking",
+      "Awareness-to-constant mapping",
+      "GDIScaled to Unaware downgrade",
+      "Multiple/zero-match fallback",
+      "Priming/new thread/process-global DPI setter"
+    ]
+  },
+  "restore": {
+    "maxSettersNormalPath": 2,
+    "initialSetter": "Existing PMA_V2 setter and original raw old return unchanged",
+    "singleRestoreArgument": "Selected documented canonical constant; deliberate change from old opaque-return argument",
+    "noOldFirstTry": true,
+    "noRetry": true,
+    "required": [
+      "Successful valid restore return",
+      "Same native thread entry/initial/body/restore/final read",
+      "Valid current context and AreContextsEqual(after, selectedCanonical)==true",
+      "GetAwareness(after)==initialAwareness as secondary cross-check",
+      "Final outside same-thread canonical equality guard",
+      "Original first-body and all cleanup failures retained",
+      "ALWAYS AreContextsEqual(actualAfter, originalOldOpaque)==true, in addition to canonical equality; false/unknown never PASS",
+      "Owned separate PowerShell child/report and exit0 before parent accepts"
+    ],
+    "rawDiagnostics": [
+      "Original initial snapshot and old actual opaque return",
+      "Complete candidate validity/equality matrix",
+      "Actual canonical restore argument and actual restore previous return",
+      "After context and equality with canonical",
+      "Original-old opaque equality remains raw AND a hard acceptance condition; never diagnostic-only in V2"
+    ],
+    "passLabelConstraint": "V2 identifies explicit canonical restore-target semantics while retaining hard old-opaque API equality. No oldeqfalse green result; no inheritance/window/process transparency claim."
+  },
+  "risks": [
+    "Explicit canonical context can replace inherited/default relationship; full environment/process/window state is not restored or certified",
+    "Message-window initialization, cleanup/reentrant message handling and timing can still differ",
+    "Exact candidate uniqueness on this actual host is unmeasured",
+    "A new passing helper run would not establish old failure cause",
+    "Appropriate only if root/independent assessment accepts disposable-helper lifetime boundary; not a transparent general application/library scope"
+  ],
+  "plannedTestsNotRun": [
+    "Each of five distinct canonical modes",
+    "Unsupported candidate exclusion with exactly one valid match",
+    "Zero/multiple/missing/failed matches STOP before input",
+    "GDIScaled/Unaware and PMAv1/PMAv2 ambiguity/downgrade rejected",
+    "Stale snapshot/native thread change rejected",
+    "Failed setter/invalid after/context mismatch despite same coarse enum rejected",
+    "Original opaque-equality diagnostic mismatch kept without historical redwashing",
+    "First-body error versus cleanup errors preserved",
+    "Exactly two setters normal path/no second restore/no retry/action arguments otherwise unchanged",
+    "Old-opaque equality false/unknown ALWAYS fails despite canonical equality true",
+    "Legacy/raw default unchanged and no canonical selection calls",
+    "Failed initial bindings can only raw-cleanup before body and can NEVER pass V2"
+  ],
+  "futureGates": [
+    "Exact implementation source/pure-test and independent V2-policy review",
+    "Fresh separate root allocation/request/nonce and <=5sec mandatory new-mode baseline before asset",
+    "Unchanged actual package/DER/PID/focus/path/XML/directsave/normalquit/newPID criteria"
+  ],
+  "sources": [
+    "https://learn.microsoft.com/en-us/windows/win32/hidpi/dpi-awareness-context",
+    "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-isvaliddpiawarenesscontext",
+    "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-aredpiawarenesscontextsequal",
+    "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getawarenessfromdpiawarenesscontext",
+    "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setthreaddpiawarenesscontext"
+  ],
+  "version": 2,
+  "supersedesProposalSha256": "67fe2cc99a652437c70ff5d5078c6dde701a42d0d97b21e8aecdb3e1898978b1",
+  "rootAssessmentSha256": "379da60f2891004a30c4acd165198918f988a2aecaa7b77b4f535c262abfc2d4",
+  "contractName": "CANONICAL_AND_ORIGINAL_OPAQUE_HARD_V2"
+}
