@@ -577,7 +577,10 @@ export type Schrijfuitkomst = { soort: "gelukt"; etag?: string } | { soort: "con
  * server heeft een andere versie. Iets weghalen dat al weg is, is gelukt.
  */
 export async function schrijf(stuur: Stuur, account: CaldavAccount, b: Bewerking, zone?: string | null): Promise<Schrijfuitkomst> {
-  const voorwaarde = b.etag ? { alsGelijk: b.etag } : b.soort === "zet" && b.nieuw ? { alsNieuw: true } : {};
+  // Alleen een sterke ETag identificeert de daadwerkelijk geopende versie.
+  const aanmaken = b.nieuw && b.soort === "zet";
+  if (!aanmaken && (!b.etag || !/^"[^"\x00-\x20\x7f]*"$/.test(b.etag))) return { soort: "conflict" };
+  const voorwaarde = aanmaken ? { alsNieuw: true } : { alsGelijk: b.etag };
   const antwoord =
     b.soort === "wis"
       ? await vraagServer(stuur, account, { url: b.href, methode: "DELETE", ...voorwaarde })

@@ -72,6 +72,23 @@ try {
       console.log(`OK: ${route} with RTF-only clipboard retained text and bold in DOCX`);
     } finally { await page.close(); }
   }
+  const slidePage = await openBestand(browser, "pptx");
+  try {
+    const canvas = slidePage.locator("[data-testid=pptx-slide-canvas]:visible").first();
+    await plakBij(canvas, String.raw`{\rtf1\ansi {\b Vertex} slab}`);
+    await slidePage.locator(".office-tab.is-gewijzigd").waitFor();
+    const xml = strFromU8(unzipSync(await opslaan(slidePage))["ppt/slides/slide1.xml"]);
+    const runs = await slidePage.evaluate(xml => {
+      const doc = new DOMParser().parseFromString(xml, "text/xml");
+      return Array.from(doc.getElementsByTagNameNS("*", "r"), r => ({
+        text: r.getElementsByTagNameNS("*", "t")[0]?.textContent,
+        bold: r.getElementsByTagNameNS("*", "rPr")[0]?.getAttribute("b"),
+      }));
+    }, xml);
+    assert.ok(runs.some(r => r.text?.trim() === "Vertex" && ["1", "true"].includes(r.bold)), JSON.stringify(runs));
+    assert.ok(runs.some(r => r.text?.trim() === "slab" && !["1", "true"].includes(r.bold)), JSON.stringify(runs));
+    console.log("OK: a rich RTF text box retains mixed formatting in the saved PPTX");
+  } finally { await slidePage.close(); }
   const tabel = String.raw`{\rtf1\ansi\trowd\cellx1000\cellx2000\pard\intbl North\cell East\cell\row ` +
     String.raw`\trowd\cellx1000\cellx2000\pard\intbl South\cell West\cell\row}`;
   for (const ext of ["xlsx", "pptx"]) {

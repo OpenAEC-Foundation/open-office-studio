@@ -21,12 +21,14 @@ export interface IcsAntwoord {
   uid: string;
   adres: string;
   status: Deelname;
+  versie?: number;
 }
 
 export interface IcsUitkomst {
   afspraken: Afspraak[];
   /** UID's die de afzender heeft afgezegd (METHOD:CANCEL of STATUS:CANCELLED). */
   afgezegd: string[];
+  afzegversies?: Map<string, number>;
   /** Antwoorden van deelnemers; een antwoord is zelf geen afspraak. */
   antwoorden: IcsAntwoord[];
   methode?: string;
@@ -289,6 +291,7 @@ export function leesIcs(tekst: string): IcsUitkomst {
   const componenten: string[][] = [];
   // Afgezegde losse keren (STATUS:CANCELLED met RECURRENCE-ID) van een reeks (#98).
   const afgezegdeKeren = new Set<Afspraak>();
+  const gebeurtenissen: { soort: string; regels: string[] }[] = [];
   let soort = "";
   let diepte = 0;
   for (const ruw of regels) {
@@ -323,23 +326,27 @@ export function leesIcs(tekst: string): IcsUitkomst {
     }
     if (r.naam === "BEGIN") diepte++;
     if (r.naam === "END" && r.waarde.toUpperCase() === soort && diepte === 0) {
-      const a: ReturnType<typeof leesVevent> = soort === "VTODO" ? { afspraak: leesVtodo(blok) } : leesVevent(blok, uit);
-      if (a) {
-        if (a.vervangt) {
-          const lijst = uitzonderingen.get(a.afspraak.id) ?? [];
-          lijst.push(a.vervangt);
-          uitzonderingen.set(a.afspraak.id, lijst);
-          a.afspraak.id = `${a.afspraak.id}#${a.vervangt}`;
-          if (a.afgezegd) afgezegdeKeren.add(a.afspraak);
-        }
-        if (a.tzid) zoneVan.set(a.afspraak, a.tzid);
-        uit.afspraken.push(a.afspraak);
-      }
+      gebeurtenissen.push({ soort, regels: blok });
       blok = null;
       continue;
     }
     if (r.naam === "END") diepte = Math.max(0, diepte - 1);
     blok.push(ruw);
+  }
+  // METHOD mag achter VEVENT staan. Verwerk componenten pas zodra de kalendervelden bekend zijn.
+  for (const { soort, regels } of gebeurtenissen) {
+    const a: ReturnType<typeof leesVevent> = soort === "VTODO" ? { afspraak: leesVtodo(regels) } : leesVevent(regels, uit);
+    if (a) {
+      if (a.vervangt) {
+        const lijst = uitzonderingen.get(a.afspraak.id) ?? [];
+        lijst.push(a.vervangt);
+        uitzonderingen.set(a.afspraak.id, lijst);
+        a.afspraak.id = `${a.afspraak.id}#${a.vervangt}`;
+        if (a.afgezegd) afgezegdeKeren.add(a.afspraak);
+      }
+      if (a.tzid) zoneVan.set(a.afspraak, a.tzid);
+      uit.afspraken.push(a.afspraak);
+    }
   }
   if (kalenderregels.length) {
     uit.kalenderregels = kalenderregels;
@@ -445,6 +452,33 @@ function leesVevent(blok: string[], uit: IcsUitkomst): { afspraak: Afspraak; ver
     if (r.naam === "END") diepte = Math.max(0, diepte - 1);
   }
   const een = (naam: string) => velden.get(naam)?.[0];
+  // iTIP-antwoorden en afzeggingen mogen zonder DTSTART aankomen (RFC 5546 §3.2).
+  // UID en eventueel RECURRENCE-ID identificeren de afspraak zonder een tijd te verzinnen.
+  if (uit.methode === "REPLY" || uit.methode === "CANCEL") {
+    const uid = een("UID")?.waarde.trim();
+    const rid = een("RECURRENCE-ID");
+    const keer = rid && leesIcsTijd(rid.waarde, rid.params);
+    const nummer = een("SEQUENCE")?.waarde.trim();
+    const versie = nummer === undefined ? 0 : Number(nummer);
+    if (!uid || (rid && !keer) || (nummer !== undefined && !/^\d+$/.test(nummer)) || !Number.isSafeInteger(versie)) {
+      uit.overgeslagen++;
+      return null;
+    }
+    const id = keer ? uid + "#" + begintijdTekst(keer.datum, keer.heleDag) : uid;
+    if (uit.methode === "CANCEL") {
+      uit.afgezegd.push(id);
+      (uit.afzegversies ??= new Map()).set(id, Math.max(uit.afzegversies?.get(id) ?? 0, versie));
+    } else {
+      for (const r of velden.get("ATTENDEE") ?? []) {
+        const deelnemer = adres(r.waarde).toLowerCase();
+        const status = r.params.PARTSTAT?.toUpperCase();
+        if (deelnemer && status && DEELNAMES.has(status)) {
+          uit.antwoorden.push({ uid: id, adres: deelnemer, status: status as Deelname, ...(versie ? { versie } : {}) });
+        }
+      }
+    }
+    return null;
+  }
   const start = een("DTSTART");
   const begin = start ? leesIcsTijd(start.waarde, start.params) : null;
   if (!begin) {

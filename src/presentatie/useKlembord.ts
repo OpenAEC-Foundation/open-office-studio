@@ -1,3 +1,4 @@
+import { plakTekstvak, tekstvakAlineas } from "./plakTekstvak";
 import { leesPlakTekst } from "../tekst/bewerken/plakopties";
 import { useEffect, useRef } from "react";
 import type { PptxEditorApi } from "@betteroffice/pptx-react";
@@ -108,7 +109,23 @@ export function usePresentatieKlembord(
         melding(error);
         return;
       }
-      if (!rooster) return;
+      if (!rooster) {
+        if (geselecteerdeVorm(api) || !html) return;
+        const alineas = tekstvakAlineas(tekst, html);
+        if (!alineas) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const dia = huidigeIndex(), versie = api.handle.version();
+        void api.flushPendingInput().then(() => {
+          if (!kanBewerken() || api.handle.version() !== versie || huidigeIndex() !== dia)
+            throw new Error(i18next.t("ribbon:presentation.messages.cannotEdit"));
+          if (plakTekstvak(api.handle, dia, i18next.t("ribbon:presentation.commands.textBox"), alineas)) {
+            api.refresh();
+            api.focus();
+          }
+        }).catch(melding);
+        return;
+      }
       e.preventDefault();
       e.stopImmediatePropagation();
       tabelPlakken(rooster);

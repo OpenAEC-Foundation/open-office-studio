@@ -79,4 +79,13 @@ describe("Y-app calendar sources and writes", () => {
       "owner@example.invalid", "owner@example.invalid,reader@example.invalid",
     ]);
   });
+  it("counts omitted calendars and external recipients separately from confirmed writes", async () => {
+    const transport = vi.fn(async () => json({ actie: "opslaan", uid: event.id, geschreven: ["OWNER@example.invalid"], mislukt: [], extern: ["elsewhere@example.org"] }));
+    const api = yappAgenda({ transport, ownEmail: "owner@example.invalid" }, "Busy");
+    const meeting = { ...event, deelnemers: ["missing@example.invalid", "MISSING@example.invalid", "elsewhere@example.org"] };
+    await expect(api.create!.save("mail", meeting, true)).resolves.toEqual({ partial: 2 });
+    transport.mockResolvedValueOnce(json({ actie: "opslaan", uid: event.id, geschreven: ["unrequested@example.invalid"], mislukt: [] }));
+    await expect(api.create!.save("mail", meeting, true)).rejects.toThrow("Unconfirmed");
+  });
+
 });

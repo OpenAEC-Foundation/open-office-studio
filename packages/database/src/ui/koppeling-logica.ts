@@ -53,7 +53,7 @@ export function leesGekoppeld(bytes: Uint8Array, instellingen: KoppelInstellinge
  * gelijke velden worden alleen de rijen vervangen (relaties en indexen blijven);
  * anders wordt de tabel opnieuw gemaakt.
  */
-export async function laadInWerkkopie(werkkopie: Werkkopie, naam: string, tabel: CsvTabel): Promise<void> {
+export async function laadInWerkkopie(werkkopie: Werkkopie, naam: string, tabel: CsvTabel, koppeling?: BestandKoppeling): Promise<void> {
   const bestaand = (await werkkopie.tabellen()).find((t) => t.naam.toLowerCase() === naam.toLowerCase());
   const gelijk =
     !!bestaand &&
@@ -67,6 +67,13 @@ export async function laadInWerkkopie(werkkopie: Werkkopie, naam: string, tabel:
       await werkkopie.maakTabel({ naam, velden: tabel.velden });
     }
     for (const rij of tabel.rijen) await werkkopie.voegToe(naam, Object.fromEntries(tabel.velden.map((v, i) => [v.naam, rij[i]])));
+    if (koppeling) {
+      const lijst = await werkkopie.koppelingen();
+      const index = lijst.findIndex((k) => k.id === koppeling.id);
+      if (index < 0) lijst.push(koppeling);
+      else lijst[index] = koppeling;
+      await werkkopie.bewaarKoppelingen(lijst);
+    }
     await werkkopie.bevestig();
   } catch (e) {
     await werkkopie.terugdraaien();

@@ -45,6 +45,7 @@ describe("rekenblad lezen", () => {
       ["Jansen & Zn", { datum: "2026-10-26" }, 1.234, true],
       ["Piet", null, 20, false],
     ]);
+    expect(() => blad.rijen("Verwijderd")).toThrow();
     expect(blad.rijen("Prijzen & korting")).toEqual([[1, "stuk"]]);
   });
 
@@ -128,6 +129,18 @@ describe("gekoppeld bestand in de werkkopie", () => {
     hapert.voegToe = (tabel, waarden) => (++nr === 2 ? Promise.reject(new Error("vol")) : w.voegToe(tabel, waarden));
     await expect(laadInWerkkopie(hapert, "Prijslijst", csv("Artikel;Prijs\nMoer;0,10\nRing;0,50"))).rejects.toThrow("vol");
     expect((await w.query("SELECT Artikel FROM Prijslijst")).rijen).toEqual([["Bout"]]);
+  });
+
+  it("behoudt de oorspronkelijke tabel en bron als het opslaan van de nieuwe koppeling mislukt", async () => {
+    const w = nieuweWerkkopie(SQL, "Koppeltest");
+    const bron: BestandKoppeling = { id: "bron", naam: "Artikelen", bestand: "oud.csv", soort: "csv", scheiding: ";", kop: true, ververst: "2026-01-01" };
+    await laadInWerkkopie(w, bron.naam, csv("Artikel;Prijs\nBout;0,25"), bron);
+    const hapert: typeof w = Object.create(w);
+    hapert.bewaarKoppelingen = () => Promise.reject(new Error("vol"));
+    await expect(laadInWerkkopie(hapert, bron.naam, csv("Artikel;Prijs\nMoer;0,50"), { ...bron, bestand: "nieuw.csv" })).rejects.toThrow("vol");
+    const heropend = laadWerkkopie(SQL, await w.exporteer());
+    expect((await heropend.query("SELECT Artikel FROM Artikelen")).rijen).toEqual([["Bout"]]);
+    expect(await heropend.koppelingen()).toEqual([bron]);
   });
 
   it("bewaart de koppelingen in de werkkopie zelf", async () => {

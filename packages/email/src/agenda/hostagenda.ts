@@ -95,11 +95,15 @@ export function yappAgenda(host: YappAgendaOpties, bezet: string): HostAgenda {
         if (target === "mail") {
           if (!host.ownEmail) throw new Error("Mail account unavailable");
           const ics = schrijfIcs([{ ...afspraak, organisator: host.ownEmail }]);
-          const agendas = [...new Set([host.ownEmail, ...(iedereen ? afspraak.deelnemers ?? [] : [])])].join(",");
-          const r = await schrijf("y_next.api.mailserver.agenda.agenda_schrijven", { actie: "opslaan", uid: afspraak.id, ics, agendas });
-          if (r?.uid !== afspraak.id || r.actie !== "opslaan" || !Array.isArray(r.geschreven) || !r.geschreven.length || !Array.isArray(r.mislukt))
+          const adressen = [...new Set([host.ownEmail, ...(iedereen ? afspraak.deelnemers ?? [] : [])].map(a => a.trim().toLowerCase()).filter(Boolean))];
+          const r = await schrijf("y_next.api.mailserver.agenda.agenda_schrijven", { actie: "opslaan", uid: afspraak.id, ics, agendas: adressen.join(",") });
+          if (r?.uid !== afspraak.id || r.actie !== "opslaan" || !Array.isArray(r.geschreven) || !Array.isArray(r.mislukt))
             throw new Error("Unconfirmed calendar write");
-          return { partial: r.mislukt.length };
+          const bevestigd = new Set(r.geschreven.filter((a: unknown): a is string => typeof a === "string").map((a: string) => a.toLowerCase()));
+          const mislukt = new Set(r.mislukt.map((f: { agenda?: string } | null) => f?.agenda?.toLowerCase()));
+          const partial = adressen.filter(a => !bevestigd.has(a) || mislukt.has(a)).length;
+          if (partial === adressen.length) throw new Error("Unconfirmed calendar write");
+          return { partial };
         }
         // Recurrence and invitee delivery belong to the mail server; do not silently flatten them into one Event.
         if (afspraak.herhaling || afspraak.deelnemers?.length) throw new Error("Choose the mail server for recurrence or attendees");

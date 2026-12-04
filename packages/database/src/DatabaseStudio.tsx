@@ -561,8 +561,7 @@ function Werkruimte({
       const tabel = leesGekoppeld(vraag.bytes, instellingen, veldnaam);
       if (!tabel) return setFout(t("studio.errors.linkEmpty"));
       const koppeling: BestandKoppeling = { id: crypto.randomUUID(), naam, bestand: vraag.bestand, ...instellingen, ververst: new Date().toISOString() };
-      await laadInWerkkopie(werkkopie, naam, tabel);
-      await werkkopie.bewaarKoppelingen([...(await werkkopie.koppelingen()), koppeling]);
+      await laadInWerkkopie(werkkopie, naam, tabel, koppeling);
       onthoudBestand(koppeling.id, vraag.bron);
       await vernieuw();
       if (!actief.current) return;
@@ -581,19 +580,21 @@ function Werkruimte({
    * gebeurt er niets als het bestand niet bereikbaar is. Geeft het aantal rijen, of null.
    */
   async function ververs(wk: NonNullable<typeof werkkopie>, koppeling: BestandKoppeling, metGebaar: boolean): Promise<number | null> {
+    let gekozen: BestandBron | null = null;
     let gelezen = await leesBestand(koppeling.id, metGebaar);
     if (!gelezen && metGebaar) {
       const bron = await kiesBestand(viaInvoer);
       if (!bron) return null;
       gelezen = await leesBron(bron);
-      onthoudBestand(koppeling.id, bron);
+      gekozen = bron;
     }
     if (!gelezen) return null;
+    if (koppelingSoort(gelezen.naam) !== koppeling.soort)
+      throw new Error(t("shell:errors.unsupportedFormat", { name: gelezen.naam }));
     const tabel = leesGekoppeld(gelezen.bytes, koppeling, veldnaam);
     if (!tabel) throw new Error(t("studio.errors.linkEmpty"));
-    await laadInWerkkopie(wk, koppeling.naam, tabel);
-    const lijst = await wk.koppelingen();
-    await wk.bewaarKoppelingen(lijst.map((k) => (k.id === koppeling.id ? { ...k, bestand: gelezen.naam, ververst: new Date().toISOString() } : k)));
+    await laadInWerkkopie(wk, koppeling.naam, tabel, { ...koppeling, bestand: gelezen.naam, ververst: new Date().toISOString() });
+    if (gekozen) onthoudBestand(koppeling.id, gekozen);
     return tabel.rijen.length;
   }
 
