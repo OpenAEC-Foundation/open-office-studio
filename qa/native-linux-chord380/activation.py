@@ -4,11 +4,12 @@ from datetime import datetime
 from pathlib import Path
 BASE='qa/native-linux-chord380/'
 PLAN=BASE+'plan.json';REQUEST=BASE+'activation-request.json'
-WORKFLOW='.github/workflows/linux496-chord380-20261204.yml'
+WORKFLOW='.github/workflows/linux496-chord380-chain-20261204.yml'
 DRAFT=BASE+'activation-workflow.yml.disabled';QUEUE=BASE+'activation/queue-before.json'
-REPO='OpenAEC-Foundation/open-office-studio';BRANCH='codex/linux-chord380-native-20261204'
+REPO='OpenAEC-Foundation/open-office-studio';BRANCH='codex/linux-chord380-chain-native-20261204'
 ROOT='01a1bf9c-9635-7733-aa46-eb3bd68262aa';CORE='825275f0e7fd9a595228812d2ceed1aade51a63f'
 ADMIN={PLAN,REQUEST,WORKFLOW,QUEUE};DAY='2026-12-04'
+CORRECTED_POINTER_SHA256='f760a81d32c2a1da74ad3c3737fd99ebb44bfbb18bfb460d6f44e2635f21c6f7'
 def sha(b):return hashlib.sha256(b).hexdigest()
 def blob(b):return hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()
 def unique(pairs):
@@ -65,9 +66,13 @@ def main():
   b=git('show',code+':'+path);entries.append({'path':path,'bytes':len(b),'sha256':sha(b),'gitBlob':oid})
   assert Path(path).read_bytes()==b and blob(b)==oid,'Immutable Git bytes including guard/template; LF must match'
  assert entries==r['immutableCodeFiles'],'Complete immutable code inventory, no omitted helper/guard'
- # The reviewed825 native core and its plan metadata are unchanged in the guard freeze.
+ # Preserve825 case/plan bytes except the exact root-reviewed corrected pointer pin below.
  for line in git('ls-tree','-r',CORE,'--',BASE).decode().splitlines():
-  path=line.split('\t')[1];assert git('show',code+':'+path)==git('show',CORE+':'+path),path
+  path=line.split('\t')[1]
+  if path==BASE+'pointer.mjs':
+   assert sha(git('show',code+':'+path))==CORRECTED_POINTER_SHA256,'Only exact root-reviewed corrected pointer bytes may differ from825'
+   continue
+  assert git('show',code+':'+path)==git('show',CORE+':'+path),path
  p=parse(Path(PLAN).read_bytes());baseline=parse(git('show',code+':'+PLAN));event=parse(Path(env['GITHUB_EVENT_PATH']).read_bytes())
  raw=subprocess.check_output(['gh','api',f"repos/{REPO}/actions/runs/{env['GITHUB_RUN_ID']}/attempts/1"]);run=parse(raw)
  authority(r,p,baseline,env,event,run,time.time())

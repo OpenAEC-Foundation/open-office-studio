@@ -53,8 +53,8 @@ with tempfile.TemporaryDirectory(prefix='oos380-guard-review-')as tmp:
  def put(name,b):
   p=Path(tmp)/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b);return p
  git('init','-q');git('config','user.name','offline-control');git('config','user.email','qa@example.invalid')
- git('config','core.autocrlf','false');put(a.PLAN,json.dumps(baseline).encode());corefile=put(a.BASE+'native.mjs',b'// synthetic immutable test file\n');git('add','.');git('commit','-qm','synthetic core');core=git('rev-parse','HEAD').decode().strip()
- put(a.DRAFT,draft);put(a.REQUEST,json.dumps(disabled).encode());put(a.BASE+'activation.py',(HERE/'activation.py').read_bytes());git('add','.');git('commit','-qm','synthetic review freeze');code=git('rev-parse','HEAD').decode().strip()
+ git('config','core.autocrlf','false');put(a.PLAN,json.dumps(baseline).encode());corefile=put(a.BASE+'native.mjs',b'// synthetic immutable test file\n');put(a.BASE+'pointer.mjs',b'// historical pointer\n');git('add','.');git('commit','-qm','synthetic core');core=git('rev-parse','HEAD').decode().strip()
+ put(a.BASE+'pointer.mjs',b'// reviewed chain pointer\n');put(a.DRAFT,draft);put(a.REQUEST,json.dumps(disabled).encode());put(a.BASE+'activation.py',(HERE/'activation.py').read_bytes());git('add','.');git('commit','-qm','synthetic review freeze');code=git('rev-parse','HEAD').decode().strip()
  rr=copy.deepcopy(r);rr.update(coreCommit=core,qaCodeCommit=code,qaCodeTree=git('rev-parse',code+'^{tree}').decode().strip())
  inventory=[]
  for line in git('ls-tree','-r',code,'--',a.BASE).decode().splitlines():
@@ -69,9 +69,9 @@ with tempfile.TemporaryDirectory(prefix='oos380-guard-review-')as tmp:
   if args[0]=='gh':return json.dumps(api).encode()
   if args[:3]==['git','-C','/synthetic-source-read-only']:return (baseline['application']['tree'if args[-1]=='HEAD^{tree}'else'commit']+'\n').encode()
   return real_output(args,*rest,**kw)
- previous_dir=Path.cwd();previous_env=dict(os.environ);previous_core=a.CORE;previous_time=a.time.time
+ previous_dir=Path.cwd();previous_env=dict(os.environ);previous_core=a.CORE;previous_pointer_pin=a.CORRECTED_POINTER_SHA256;previous_time=a.time.time
  try:
-  os.chdir(tmp);os.environ.update(ee);a.CORE=core;a.time.time=lambda:now;subprocess.check_output=output
+  os.chdir(tmp);os.environ.update(ee);a.CORE=core;a.CORRECTED_POINTER_SHA256=a.sha(b'// reviewed chain pointer\n');a.time.time=lambda:now;subprocess.check_output=output
   def denied(name,mutate,restore):
    mutate()
    try:
@@ -80,6 +80,7 @@ with tempfile.TemporaryDirectory(prefix='oos380-guard-review-')as tmp:
    else:raise AssertionError('Actual guard accepted '+name)
    finally:restore()
    assert not Path('.local/linux-chord380-activation/receipt.json').exists(),name+' cannot issue a receipt'
+  pointerfile=Path(a.BASE+'pointer.mjs');oldpointer=pointerfile.read_bytes();denied('dirty corrected pointer',lambda:pointerfile.write_bytes(oldpointer+b'changed'),lambda:pointerfile.write_bytes(oldpointer))
   original=corefile.read_bytes();denied('dirty immutable Git bytes',lambda:corefile.write_bytes(original+b'changed'),lambda:corefile.write_bytes(original))
   def altered_request(change):
    changed=copy.deepcopy(rr);change(changed);raw=json.dumps(changed).encode();Path(a.REQUEST).write_bytes(raw);os.environ.update(OOS_REQUEST_SHA256=a.sha(raw),OOS_REQUEST_GIT_BLOB=a.blob(raw))
@@ -100,11 +101,11 @@ with tempfile.TemporaryDirectory(prefix='oos380-guard-review-')as tmp:
   with contextlib.redirect_stdout(io.StringIO()):a.main()
   receipt=a.parse(Path('.local/linux-chord380-activation/receipt.json').read_bytes());assert receipt['codeCommit']==code and receipt['changedAdminPaths']==sorted(a.ADMIN)
  finally:
-  subprocess.check_output=real_output;a.CORE=previous_core;a.time.time=previous_time
+  subprocess.check_output=real_output;a.CORE=previous_core;a.CORRECTED_POINTER_SHA256=previous_pointer_pin;a.time.time=previous_time
   for k in ee:
    if k in previous_env:os.environ[k]=previous_env[k]
    else:os.environ.pop(k,None)
   os.chdir(previous_dir)
 blocked=subprocess.run([sys.executable,'-B',str(HERE/'activation.py')],capture_output=True);assert blocked.returncode!=0 and b'BLOCKED: root allocation not approved'in blocked.stderr
 assert not (HERE.parents[1]/a.WORKFLOW).exists(),'No registered activation workflow during review'
-print(json.dumps({'status':'PASS_OFFLINE_ONLY','authorityNegatives':len(cases)+1,'colonSpaceQuoted':True,'duplicateKeysRejected':True,'actualGuardWithRealGitPositiveAndSixNegatives':True,'disabledEntryRejected':True,'nativeExecuted':False,'hostAllocated':False}))
+print(json.dumps({'status':'PASS_OFFLINE_ONLY','authorityNegatives':len(cases)+1,'colonSpaceQuoted':True,'duplicateKeysRejected':True,'actualGuardWithRealGitPositiveAndSevenNegatives':True,'disabledEntryRejected':True,'nativeExecuted':False,'hostAllocated':False}))

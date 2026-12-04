@@ -1,0 +1,518 @@
+{
+  "status": "SOURCE_ONLY_NOT_NATIVE_OBSERVED",
+  "source": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+  "vendor": {
+    "package": "@betteroffice/xlsx-react",
+    "version": "0.5.1",
+    "bytes": 131094,
+    "sha256": "4084beb8e5db4ba05e8b023c4ddbcb2a3cf7713bfbbe2864356aff1c32c4eaae",
+    "chunkSha256": "16e36a7514b3d53d89c3552d0c016394cc0810a18f37940e103703f5fd2d04a7"
+  },
+  "compatSha256": "f21dbd241697181f41eee9bffc09b8fe6d9d62c1452bfbab4daeee13199425d3",
+  "editorsSha256": "020dfd34fe72ebe0cc1ce8330c3686437de6372c32d438e413959dfb016a710a",
+  "tabsTransformSha256": "6776afcb596c48dd4d386423158b5cef433848ad118738398b816b6fd461f33d",
+  "finalTransformSha256": "767d8a1180398f531cf6ec98147cd9de32fb1e99aa4c4628679929658302df98",
+  "parser": {
+    "name": "TypeScript",
+    "version": "5.9.3"
+  },
+  "routes": {
+    "Pa": "function Pa(n){let r=useMemo(()=>n.file instanceof ArrayBuffer?new Uint8Array(n.file):n.file,[n.file]),l={...n,file:r};return jsx(G,{i18n:n.i18n,children:l[Ua]===true?jsx(Ra,{...l}):jsx(ka,{...l})})}",
+    "Ra": "function Ra(n){useEffect(()=>{Lo(\"legacy-sync-api\");},[]);let r=n.experimentalWorkerOpen,l=n.collaboration,c=useMemo(()=>({}),[n.file,l,r]),y=()=>({identity:c,reason:r===false?\"deprecated\":r!==true?\"in-thread\":typeof Worker!=\"function\"?\"no-worker\":void 0,editor:!n.readOnly}),[f,A]=useState(y),I=f.identity===c?f:y(),d=I.editor||!n.readOnly;return (f!==I||f.editor!==d)&&A({...I,editor:d}),useEffect(()=>{I.reason&&I.reason!==\"in-thread\"&&Lo(I.reason);},[I.reason]),I.reason?jsx(Rs,{...n}):d?jsx(ii,{...n}):jsx(Qi,{...n})}"
+  },
+  "legacySyncProp": true,
+  "experimentalWorkerOpenProp": false,
+  "grids": [
+    {
+      "owner": "Qi",
+      "tag": "div",
+      "testid": "xlsx-scroll",
+      "role": null,
+      "handlers": {
+        "onKeyDown": "ft",
+        "onMouseDown": "xr",
+        "onClick": "vt"
+      },
+      "offset": 32517,
+      "style": {
+        "position": "relative",
+        "flex": 1,
+        "overflow": "auto",
+        "minHeight": 0,
+        "outline": "none"
+      },
+      "children": [
+        {
+          "tag": "div",
+          "testid": null,
+          "role": null,
+          "handlers": {},
+          "offset": 32799,
+          "style": {
+            "position": "absolute",
+            "top": 0,
+            "left": 0,
+            "width": "g?.view?g.view.contentWidth*A:\"100%\"",
+            "height": "g?.view?g.view.contentHeight*A:\"100%\""
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "testid": null,
+          "role": null,
+          "handlers": {},
+          "offset": 32941,
+          "style": {
+            "position": "sticky",
+            "top": 0,
+            "left": 0,
+            "width": 0,
+            "height": 0
+          },
+          "children": [
+            {
+              "tag": "canvas",
+              "testid": null,
+              "role": null,
+              "handlers": {},
+              "offset": 33019,
+              "style": {
+                "display": "block",
+                "position": "absolute",
+                "top": 0,
+                "left": 0
+              },
+              "children": []
+            },
+            {
+              "tag": "div",
+              "testid": "xlsx-overlay-host",
+              "role": null,
+              "handlers": {},
+              "offset": 33098,
+              "style": {
+                "position": "absolute",
+                "top": 0,
+                "left": 0,
+                "width": 0,
+                "height": 0,
+                "pointerEvents": "none"
+              },
+              "children": [
+                {
+                  "tag": "div",
+                  "testid": "xlsx-selection",
+                  "role": null,
+                  "handlers": {},
+                  "offset": 33241,
+                  "style": null,
+                  "children": [],
+                  "condition": "Pt&&!b"
+                },
+                {
+                  "tag": "div",
+                  "testid": null,
+                  "role": null,
+                  "handlers": {},
+                  "offset": 33350,
+                  "style": null,
+                  "children": [],
+                  "condition": "kr&&!b"
+                },
+                {
+                  "tag": "div",
+                  "testid": "xlsx-chart-selection",
+                  "role": null,
+                  "handlers": {},
+                  "offset": 33398,
+                  "style": {
+                    "boxShadow": "0 1px 6px rgba(0, 0, 0, 0.25)"
+                  },
+                  "children": [],
+                  "condition": "pt"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "owner": "Yl",
+      "tag": "div",
+      "testid": "xlsx-scroll",
+      "role": null,
+      "handlers": {
+        "onKeyDown": "zt",
+        "onMouseDown": "Oo",
+        "onClick": "Ho",
+        "onDoubleClick": "e=>{if(jn(e)||U.current||Or(e).chart)return;let o=Or(e).cell;o&&je&&hyperlinkAtCell(je,o.row,o.col)||Qt();}"
+      },
+      "offset": 88587,
+      "style": {
+        "position": "relative",
+        "flex": 1,
+        "overflow": "auto",
+        "minHeight": 0,
+        "outline": "none"
+      },
+      "children": [
+        {
+          "tag": "div",
+          "testid": null,
+          "role": null,
+          "handlers": {},
+          "offset": 88993,
+          "style": {
+            "position": "absolute",
+            "top": 0,
+            "left": 0,
+            "width": "W?W.contentWidth*C:\"100%\"",
+            "height": "W?W.contentHeight*C:\"100%\""
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "testid": null,
+          "role": null,
+          "handlers": {},
+          "offset": 89113,
+          "style": {
+            "position": "sticky",
+            "top": 0,
+            "left": 0,
+            "width": 0,
+            "height": 0
+          },
+          "children": [
+            {
+              "tag": "canvas",
+              "testid": null,
+              "role": null,
+              "handlers": {},
+              "offset": 89191,
+              "style": {
+                "display": "block",
+                "position": "absolute",
+                "top": 0,
+                "left": 0
+              },
+              "children": []
+            },
+            {
+              "opaqueExpression": "(p?.ready?jsx(\"div\",{\"data-testid\":\"xlsx-commit-preview\",\"aria-hidden\":true,style:{...Wr(rr??{x:0,y:0,w:96,h:24},\"none\",",
+              "condition": "Se"
+            },
+            {
+              "tag": "Ba",
+              "testid": null,
+              "role": null,
+              "handlers": {},
+              "offset": 89807,
+              "style": null,
+              "children": [],
+              "condition": "xt.managed"
+            },
+            {
+              "tag": "div",
+              "testid": "xlsx-overlay-host",
+              "role": null,
+              "handlers": {},
+              "offset": 89935,
+              "style": {
+                "position": "absolute",
+                "top": 0,
+                "left": 0,
+                "width": 0,
+                "height": 0,
+                "pointerEvents": "none"
+              },
+              "children": [
+                {
+                  "tag": "div",
+                  "testid": "xlsx-selection",
+                  "role": null,
+                  "handlers": {},
+                  "offset": 90079,
+                  "style": null,
+                  "children": [],
+                  "condition": "Br&&!Be"
+                },
+                {
+                  "tag": "div",
+                  "testid": null,
+                  "role": null,
+                  "handlers": {},
+                  "offset": 90194,
+                  "style": null,
+                  "children": [],
+                  "condition": "dr&&!Be&&!le"
+                },
+                {
+                  "tag": "div",
+                  "testid": "xlsx-chart-selection",
+                  "role": null,
+                  "handlers": {},
+                  "offset": 90242,
+                  "style": {
+                    "transform": "`translate(${ft?.x??0}px, ${ft?.y??0}px)`",
+                    "boxShadow": "0 1px 6px rgba(0, 0, 0, 0.25)"
+                  },
+                  "children": [],
+                  "condition": "zr"
+                },
+                {
+                  "tag": "input",
+                  "testid": "xlsx-cell-editor",
+                  "role": null,
+                  "handlers": {
+                    "onKeyDown": "e=>{q(e)||e.stopPropagation(),!(e.nativeEvent.isComposing||e.keyCode===229)&&(e.key===\"Enter\"?(Dt(\"cell\",e.shiftKey?\"up\":\"down\"),e.preventDefault()):e.key===\"Tab\"?(Dt(\"cell\",e.shiftKey?\"left\":\"right\"),e.preventDefault()):e.key===\"Escape\"&&(Qr(),e.preventDefault()));}"
+                  },
+                  "offset": 90472,
+                  "style": {
+                    "padding": "0 3px",
+                    "font": "`${13*Wt}px system-ui, sans-serif`",
+                    "pointerEvents": "auto",
+                    "outline": "none"
+                  },
+                  "children": [],
+                  "condition": "le&&so"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "owner": "Rs",
+      "tag": "div",
+      "testid": "xlsx-scroll",
+      "role": "grid",
+      "handlers": {
+        "onKeyDown": "i$1",
+        "onMouseDown": "a",
+        "onClick": "P$1",
+        "onDoubleClick": "B"
+      },
+      "offset": 127493,
+      "style": {
+        "position": "relative",
+        "flex": 1,
+        "overflow": "auto",
+        "minHeight": 0
+      },
+      "children": [
+        {
+          "tag": "div",
+          "testid": null,
+          "role": null,
+          "handlers": {},
+          "offset": 127887,
+          "style": {
+            "position": "absolute",
+            "top": 0,
+            "left": 0,
+            "width": "Fn??\"100%\"",
+            "height": "ir??\"100%\""
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "testid": null,
+          "role": null,
+          "handlers": {},
+          "offset": 127976,
+          "style": {
+            "position": "sticky",
+            "top": 0,
+            "left": 0,
+            "width": 0,
+            "height": 0
+          },
+          "children": [
+            {
+              "tag": "canvas",
+              "testid": null,
+              "role": null,
+              "handlers": {},
+              "offset": 128054,
+              "style": {
+                "display": "block",
+                "position": "absolute",
+                "top": 0,
+                "left": 0
+              },
+              "children": []
+            },
+            {
+              "tag": "div",
+              "testid": null,
+              "role": "rowgroup",
+              "handlers": {},
+              "offset": 128138,
+              "style": {
+                "position": "absolute",
+                "top": 0,
+                "left": 0,
+                "width": "(Qe?.width??0)*re",
+                "height": "(Qe?.height??0)*re",
+                "pointerEvents": "none"
+              },
+              "children": [
+                {
+                  "tag": "div",
+                  "testid": null,
+                  "role": "row",
+                  "handlers": {},
+                  "offset": 128312,
+                  "style": null,
+                  "children": [
+                    {
+                      "tag": "span",
+                      "testid": null,
+                      "role": "columnheader",
+                      "handlers": {},
+                      "offset": 128372,
+                      "style": null,
+                      "children": []
+                    },
+                    {
+                      "opaqueExpression": "ur.columnHeaders.map(t=>jsx(\"span\",{role:\"columnheader\",\"aria-colindex\":t.col+2,children:t.label},t.col))"
+                    }
+                  ]
+                },
+                {
+                  "opaqueExpression": "ur.rows.map(t=>jsxs(\"div\",{role:\"row\",style:{position:\"absolute\",inset:0},\"aria-rowindex\":t.row+2,children:[jsx(\"span\",{"
+                }
+              ],
+              "condition": "ur"
+            },
+            {
+              "tag": "Ba",
+              "testid": null,
+              "role": null,
+              "handlers": {},
+              "offset": 129104,
+              "style": null,
+              "children": [],
+              "condition": "zt.managed"
+            },
+            {
+              "tag": "div",
+              "testid": "xlsx-overlay-host",
+              "role": null,
+              "handlers": {},
+              "offset": 129232,
+              "style": {
+                "position": "absolute",
+                "top": 0,
+                "left": 0,
+                "width": 0,
+                "height": 0,
+                "pointerEvents": "none"
+              },
+              "children": [
+                {
+                  "tag": "div",
+                  "testid": "xlsx-selection",
+                  "role": null,
+                  "handlers": {},
+                  "offset": 129376,
+                  "style": {
+                    "position": "absolute",
+                    "left": "Je.x",
+                    "top": "Je.y",
+                    "width": "Je.w",
+                    "height": "Je.h",
+                    "boxSizing": "border-box",
+                    "border": "`1px solid ${eo}`",
+                    "background": "rgba(33, 115, 70, 0.12)"
+                  },
+                  "children": [],
+                  "condition": "Je&&!ke"
+                },
+                {
+                  "tag": "div",
+                  "testid": "xlsx-chart-selection",
+                  "role": null,
+                  "handlers": {},
+                  "offset": 129579,
+                  "style": {
+                    "position": "absolute",
+                    "left": "or.x+(st?.x??0)+(ue?.x??0)*re",
+                    "top": "or.y+(st?.y??0)+(ue?.y??0)*re",
+                    "width": "or.w",
+                    "height": "or.h",
+                    "boxSizing": "border-box",
+                    "border": "`2px solid ${eo}`",
+                    "boxShadow": "0 1px 6px rgba(0, 0, 0, 0.25)",
+                    "background": "st?\"rgba(33, 115, 70, 0.08)\":\"transparent\""
+                  },
+                  "children": [],
+                  "condition": "or"
+                },
+                {
+                  "tag": "div",
+                  "testid": null,
+                  "role": null,
+                  "handlers": {},
+                  "offset": 129949,
+                  "style": {
+                    "position": "absolute",
+                    "left": "De.x",
+                    "top": "De.y",
+                    "width": "De.w",
+                    "height": "De.h",
+                    "boxSizing": "border-box",
+                    "border": "`2px solid ${eo}`"
+                  },
+                  "children": [],
+                  "condition": "De&&!ke&&!pe"
+                },
+                {
+                  "tag": "wa$1",
+                  "testid": null,
+                  "role": null,
+                  "handlers": {},
+                  "offset": 130080,
+                  "style": null,
+                  "children": []
+                },
+                {
+                  "tag": "input",
+                  "testid": "xlsx-cell-editor",
+                  "role": null,
+                  "handlers": {
+                    "onKeyDown": "t=>{q(t)||t.stopPropagation(),!(t.nativeEvent.isComposing||t.keyCode===229)&&(t.key===\"Enter\"?(dr(t.shiftKey?\"up\":\"down\"),t.preventDefault()):t.key===\"Tab\"?(dr(t.shiftKey?\"left\":\"right\"),t.preventDefault()):t.key===\"Escape\"&&(so(),t.preventDefault()));}"
+                  },
+                  "offset": 130184,
+                  "style": {
+                    "position": "absolute",
+                    "left": "et.x",
+                    "top": "et.y",
+                    "width": "et.w",
+                    "height": "et.h",
+                    "boxSizing": "border-box",
+                    "border": "`2px solid ${eo}`",
+                    "padding": "0 3px",
+                    "font": "`${13*re}px system-ui, sans-serif`",
+                    "background": "#ffffff",
+                    "pointerEvents": "auto",
+                    "outline": "none"
+                  },
+                  "children": [],
+                  "condition": "!W&&pe&&et"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "actualRuntimeAncestry": "NOT_OBSERVED in47310964331; source topology is not runtime proof"
+}
