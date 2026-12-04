@@ -166,6 +166,59 @@ describe("cellen verschuiven in een werkmap", () => {
     expect(vet("A1")).toBe(true);
     expect(vet("C1")).toBe(false);
   });
+  it("commits typed cells, imported formatting, cross-sheet formulas and scoped names together", async () => {
+    const { handle, doe } = werkmap();
+    handle.applyOps([
+      { type: "addSheet", index: 1, name: "Totals" },
+      { type: "setDefinedName", name: "LocalPick", scope: 0, hidden: true, refers_to: "$B$1" },
+      { type: "setDefinedName", name: "LocalPick", scope: 1, hidden: false, refers_to: "$B$1" },
+    ]);
+    const naam = handle.sheetInfo().sheetNames[0];
+    handle.applyOps([{ type: "setDefinedName", name: "VisibleSum", scope: null, refers_to: `'${naam}'!$B$1:$C$1` }]);
+    const target = { sheetId: handle.sheetInfo().sheetIds[0], range: { kind: "a1" as const, a1: "B1" } };
+    expect(handle.applyEdits({ expectVersion: handle.version(), steps: [{ op: "setCellValues", target, values: [[{ kind: "text", value: "00017" }]] }] }).ok).toBe(true);
+    expect(handle.applyEdits({ expectVersion: handle.version(), steps: [{ op: "patchStyle", target, patch: { bold: true } }] }).ok).toBe(true);
+    handle.editCell(1, 0, 0, `='${naam}'!B1`);
+    handle.editCell(1, 800000, 88, "far marker");
+    const namen = (h: WorkbookHandle) => h.listDefinedNames().items.map(n => [n.name, n.scope, n.refersTo, n.hidden]);
+    const oud = namen(handle);
+    const na = () => expect(namen(handle)).toEqual(expect.arrayContaining([
+      ["VisibleSum",null,`'${naam}'!$C$1:$D$1`,false], ["LocalPick",0,"$C$1",true], ["LocalPick",1,"$B$1",false],
+    ]));
+    await doe(b(0,1,0,1),"rechts");
+    na();
+    expect(handle.cell(1,0,0).input).toBe(`='${naam}'!C1`);
+    expect(handle.cell(1,800000,88).input).toBe("far marker");
+    const typed = handle.readCells({ ranges: [{ ...target, range: { kind: "a1", a1: "C1" } }] });
+    expect(typed.ok && typed.ranges[0].cells[0][0].value).toEqual({kind:"text",value:"00017"});
+    expect(JSON.stringify(handle.captureFormat(0,"C1").formats)).toContain('"bold":true');
+    handle.undo();
+    expect(namen(handle)).toEqual(oud);
+    expect(handle.cell(1,0,0).input).toBe(`='${naam}'!B1`);
+    expect(JSON.stringify(handle.captureFormat(0,"B1").formats)).toContain('"bold":true');
+    handle.redo();
+    na();
+    const x = await import("@betteroffice/xlsx");
+    const fresh = x.openWorkbook(handle.save());
+    try {
+      expect(namen(fresh)).toEqual(namen(handle));
+      expect(fresh.cell(1,0,0).input).toBe(`='${naam}'!C1`);
+      expect(JSON.stringify(fresh.captureFormat(0,"C1").formats)).toContain('"bold":true');
+    } finally { fresh.dispose(); handle.dispose(); }
+  });
+
+  it("updates formulas and names pointing into a currently empty band", async () => {
+    const { handle, doe } = werkmap();
+    handle.applyOps([{ type: "setDefinedName", name: "FutureEntry", scope: 0, refers_to: "$B$90" }]);
+    handle.editCell(0,0,0,"=B90");
+    await doe(b(89,1,89,1),"rechts");
+    expect(handle.cell(0,0,0).input).toBe("=C90");
+    expect(handle.listDefinedNames().items.find(n => n.name === "FutureEntry")?.refersTo).toBe("$C$90");
+    handle.undo();
+    expect(handle.cell(0,0,0).input).toBe("=B90");
+    handle.dispose();
+  });
+
   it("meldt het als inhoud van het blad zou vallen", async () => {
     const { handle, doe } = werkmap();
     handle.editCell(0, 0, MAX_KOLOMMEN - 1, "rand");
