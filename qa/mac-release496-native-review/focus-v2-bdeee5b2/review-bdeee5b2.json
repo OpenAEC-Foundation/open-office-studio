@@ -1,0 +1,493 @@
+{
+  "kind": "Independent disabled Writer passive-focus V2 source and pure-contract review",
+  "recordedUTC": "2026-12-04T13:18:41.949727+00:00",
+  "reviewer": "/root/independent_save_observer_review",
+  "candidateCommit": "bdeee5b290129a60ba34c9971152ebc4746132a6",
+  "candidateTree": "41f5fad080c9cf0ce145e7e59e46c8320ad329eb",
+  "reviewedBase": "83e5b0e8d3615b96e02bf2ba4716a9d2c96d323c",
+  "branch": "codex/mac-release-496-qualification-20261204",
+  "verdict": "PASS_STATIC_SOURCE_AND_148_PURE_TESTS_ONLY; NEW_SWIFT_COMPILE_AND_V2_NATIVE_NOT_RUN",
+  "blockingFindings": [],
+  "canonicalGitFiles": [
+    {
+      "path": ".github/workflows/release.yml",
+      "sha256": "3d8b5b779330c633641f7e1540af9fd213204ed783c93ddb5c2aae9b42a5b72e",
+      "bytes": 3375,
+      "gitBlob": "fb4e47dc674dd545dd74319c383f470e89efdc30"
+    },
+    {
+      "path": "qa/mac-release496-native/.gitattributes",
+      "sha256": "8963f86f0b3a91d2a84fff2f820fc2b6c615e2598205c7e3ef4d2a831d6bd322",
+      "bytes": 39,
+      "gitBlob": "0d8360cf27b021703f8e2d93764f3e6d4a773f91"
+    },
+    {
+      "path": "qa/mac-release496-native/acquisition.py",
+      "sha256": "956b24889ea885327bf0ade4b74f6336f27664ac556913e4d85bb56cd34c2bd9",
+      "bytes": 13022,
+      "gitBlob": "f5e8b7e8ab5165268f95da8f8ab8d7d13d8a8d8c"
+    },
+    {
+      "path": "qa/mac-release496-native/cleanup.py",
+      "sha256": "2b87920436d867c00c4d88bc927a0e7485989466d45fd88cbbc3eb37eba0e875",
+      "bytes": 6405,
+      "gitBlob": "0261827ac4efca3eacba67a15fdea7c71b4675c8"
+    },
+    {
+      "path": "qa/mac-release496-native/commands.py",
+      "sha256": "58c817bf6fbae8f49b5e13f54990fabc8fcd0db1b218fc432bc297a466a660b7",
+      "bytes": 5283,
+      "gitBlob": "f67b90d609ed163e7dceb0c5a72ec0c4b7e91a3b"
+    },
+    {
+      "path": "qa/mac-release496-native/contract.py",
+      "sha256": "71fcdfaf6aa7e548f399da25af42ee68e036a6fecd6d01beb91605ce3652829d",
+      "bytes": 10491,
+      "gitBlob": "1d4b0dcf51d7079396ef52cad9cf7370cf4d25af"
+    },
+    {
+      "path": "qa/mac-release496-native/darwin_xattr.py",
+      "sha256": "0082b3d59b5bcc2c3c2f6405237a3940e8e9a264d5d38dd06fe0f0cc1960b56e",
+      "bytes": 4183,
+      "gitBlob": "390f8b42917d98e90f7ffbfa25c648ace23a8602"
+    },
+    {
+      "path": "qa/mac-release496-native/fixtures/body-021-47310611915.ocr.json",
+      "sha256": "a2be8ae95c01ca1e065511a837624ae043a19fbc6b0eedab968a6b362b1d230a",
+      "bytes": 29015,
+      "gitBlob": "955007268ca646b63ef7fc78107fb0b0e4aff6ce"
+    },
+    {
+      "path": "qa/mac-release496-native/fixtures/body-024-47310611915.ocr.json",
+      "sha256": "ac66e0f831349db3ee28349c956a319b500308a1c8c69229e04adf1cf8e363fa",
+      "bytes": 29048,
+      "gitBlob": "878770cb420feb183761095af01f2713735d4a03"
+    },
+    {
+      "path": "qa/mac-release496-native/fixtures/body-038-47327040805.ocr.json",
+      "sha256": "bba998addb235616b677fc03404e28ccc9f136c4ffe7896e34bc0dc1ca0f16e4",
+      "bytes": 29965,
+      "gitBlob": "4e6cea88afc1566815ce1d094180a8bbc0c243bf"
+    },
+    {
+      "path": "qa/mac-release496-native/fixtures/body-042-47336285111.ocr.json",
+      "sha256": "87d1a9c620b9fa82ed3a1d9c8ab49c4260898baa5aca2f6becaf5c27a2552608",
+      "bytes": 34210,
+      "gitBlob": "616b67cfe3e206a40cb753f090e8273cd7df65d8"
+    },
+    {
+      "path": "qa/mac-release496-native/fixtures/body-replay-provenance.json",
+      "sha256": "be4b4e2140b1c437af6f863f9d15c0166c32ae90702dce467864b70202870772",
+      "bytes": 669,
+      "gitBlob": "1051de6f8c002eac1f48e0776f8b9cd865128f1b"
+    },
+    {
+      "path": "qa/mac-release496-native/fixtures/focus-041-47336285111.json",
+      "sha256": "6f829ad8180df6b374f0b5b8b38740cb7508b5605df8161286d73bf88746e96b",
+      "bytes": 168750,
+      "gitBlob": "b495bb073c79c30cfdbce31ec4e205532fe770f5"
+    },
+    {
+      "path": "qa/mac-release496-native/fixtures/focus-043-47336285111.json",
+      "sha256": "17c8ba69ee45b9cdab5f447c4d3925839f20d262a6d5f304a279dd50cfac47c1",
+      "bytes": 165848,
+      "gitBlob": "8f1eab3d4d705ef398830f74912a45dda3371712"
+    },
+    {
+      "path": "qa/mac-release496-native/fixtures/focus-v2-provenance.json",
+      "sha256": "cce47a8f9f1ab6bc1060e4f7f8e2ffa9844cad2c2effafc0f49afb0599bb30eb",
+      "bytes": 1182,
+      "gitBlob": "2d5fdcc8e77b6cf0faeabfdc9a3b8b04bb479577"
+    },
+    {
+      "path": "qa/mac-release496-native/fixtures/observed-signature-47303924574.json",
+      "sha256": "5392c9ff5d11dac41328cf1ceaeda1e8b3d4bec1cdc16843fb9f713ac5a3e894",
+      "bytes": 2613,
+      "gitBlob": "984dc6335e10cd6a57fd435059f9df76f91a440e"
+    },
+    {
+      "path": "qa/mac-release496-native/fixtures/released496-leaf.der",
+      "sha256": "2c707e1de72e68120f52658dbf0d2e8075cc160e930e69ab061b4db2b0218d75",
+      "bytes": 1498,
+      "gitBlob": "0872dab164bcd42f85e2394bf6ae360a41c8534b"
+    },
+    {
+      "path": "qa/mac-release496-native/fixtures/released496-signer.json",
+      "sha256": "b7b72daa7a2fc535220c0936b83728619fd0710d338d9c993bd4fc9a0a41bb73",
+      "bytes": 1097,
+      "gitBlob": "0fb3b3f65f7b8cac0301a22721fe6e8f808d3443"
+    },
+    {
+      "path": "qa/mac-release496-native/fixtures/untyped-ax-failure-47316537343.json",
+      "sha256": "ed9e9faa0bce96f9943b2601821c824346a88bc965f59f6762c8baa367271b88",
+      "bytes": 452,
+      "gitBlob": "0d8e961b5839d19ac66d8d82d04c8b0ceedccd12"
+    },
+    {
+      "path": "qa/mac-release496-native/fixtures/writer-control-provenance.json",
+      "sha256": "0e91ace6544552822bdc158bcfaed7e01d47a1fb4dcc33227c979420fd4738d0",
+      "bytes": 1385,
+      "gitBlob": "8223c7845550308153514cdd1b945498c830db19"
+    },
+    {
+      "path": "qa/mac-release496-native/fixtures/writer-preflight-460c.docx",
+      "sha256": "0ade183fe9fae3e871b0590996afba8338f02e7fa59d2cf1699a0857d688c6dd",
+      "bytes": 36620,
+      "gitBlob": "c756393355133cd783e9ef23384b0a0fdae2dab3"
+    },
+    {
+      "path": "qa/mac-release496-native/focus_contract.py",
+      "sha256": "d06db1307a394744ea1f5ea952f08fc8f9a9ec533b3e68434b8ef726620aa5af",
+      "bytes": 3094,
+      "gitBlob": "885c763f9aad76df5dbd89ac624d3ec8a043c051"
+    },
+    {
+      "path": "qa/mac-release496-native/gate.py",
+      "sha256": "de791aa00daca48500069a8d390287e9d7f81758408b2368ea04ac2353286b05",
+      "bytes": 2035,
+      "gitBlob": "c2ee9562d937c6a5074670f50dd1bc34fd8a2d50"
+    },
+    {
+      "path": "qa/mac-release496-native/input/NativeInput.swift",
+      "sha256": "75d8223e305873c1fa9f6dddbbe00d16670b50407bb3beda1dd36aa4c7ea130b",
+      "bytes": 40544,
+      "gitBlob": "df4e2ab6a4b0613f4e4ae86484f06ca1fa9d699f"
+    },
+    {
+      "path": "qa/mac-release496-native/input/PlannerTransport.swift",
+      "sha256": "9ef6645948f1b669b05d63def0204dc7c3b52f73e1ce6b67a800d668022cabf6",
+      "bytes": 7477,
+      "gitBlob": "07ec91787e7fc368a4fe6340324be34e57420cb5"
+    },
+    {
+      "path": "qa/mac-release496-native/input/policy.py",
+      "sha256": "feea9e40e9cd98aa06473b662476b78c829ba3774a5725a0322869440671a8f5",
+      "bytes": 12380,
+      "gitBlob": "a2614671edfc12bdaf3bbbf1e5c31de82afb4915"
+    },
+    {
+      "path": "qa/mac-release496-native/input/test_policy.py",
+      "sha256": "96b501f64c6ed54f9834305f1b5588f680711be8b2ea9c9ae83ddef6fe497cc3",
+      "bytes": 11520,
+      "gitBlob": "711f50e65d0e2835de0137b217007b5b08b0a206"
+    },
+    {
+      "path": "qa/mac-release496-native/main.swift",
+      "sha256": "0df145d8b569fb6c2aedc50e71087a460dccb4e2213db2ad4d47bdb2b5eec750",
+      "bytes": 19599,
+      "gitBlob": "ad7b408de1d55d92f4d55152d7ddf9b3e813450b"
+    },
+    {
+      "path": "qa/mac-release496-native/max_readiness.py",
+      "sha256": "7776aa49aa685f3cd1cf370994f32f6d0c32048a85b48e8beaf3b6fcb6be42f1",
+      "bytes": 4608,
+      "gitBlob": "c250376a072afc7929dd68ce3e9266dbabea6c80"
+    },
+    {
+      "path": "qa/mac-release496-native/native.py",
+      "sha256": "410941a7096920f37243abad8a1b1c91d7b69a1bc2e0a0ded6091058fac7ca58",
+      "bytes": 23691,
+      "gitBlob": "04cb4a06191a0628412aff6027ea8c8ca915000e"
+    },
+    {
+      "path": "qa/mac-release496-native/oracles.py",
+      "sha256": "954c39d24fc26b23b862481b829908b66b82e4f0bed2c35ac7a45867ce8df635",
+      "bytes": 2600,
+      "gitBlob": "4438e97d83fd43bd6b4c8cb0d531cb1d1a0813ad"
+    },
+    {
+      "path": "qa/mac-release496-native/package.py",
+      "sha256": "812474bbb140aad8d199b88bb9a76d8ab193fb7b39be56992169902567648c92",
+      "bytes": 9195,
+      "gitBlob": "a128d93187616ce68b14a4fe00db8cbdb6238d0d"
+    },
+    {
+      "path": "qa/mac-release496-native/pins.json",
+      "sha256": "a8c27f21622783ac34b5c9f52c1ff7c6e24450f1604244cfd7a853e374efe61b",
+      "bytes": 1948,
+      "gitBlob": "c2adb3c927cbd1c9449ccdeff5a6e162475c9ffb"
+    },
+    {
+      "path": "qa/mac-release496-native/planner_role.py",
+      "sha256": "6ac6070e39567713aab5b065ee98b61962dbe061242929f96b9a5aec626e378d",
+      "bytes": 1300,
+      "gitBlob": "a2b744f7a229cf50dc4b5a4194797610be8e9d12"
+    },
+    {
+      "path": "qa/mac-release496-native/request.disabled.json",
+      "sha256": "cd209043cd2214fd3ecca9733b0a8f5aa7b2cfa33bac90228ee24d295eb943f0",
+      "bytes": 1769,
+      "gitBlob": "9b4b19846c568c98221bb326efdd1a7f141abd06"
+    },
+    {
+      "path": "qa/mac-release496-native/signature.py",
+      "sha256": "cd27284198152f339ac21daa668dfc48bebadd4faaf81a01be8f579126adce70",
+      "bytes": 8069,
+      "gitBlob": "08b7e54ba7488abd110fb41d7efe70e7c24d2400"
+    },
+    {
+      "path": "qa/mac-release496-native/test_acquisition.py",
+      "sha256": "27d9b84ef72a25bd14a61f35fc7213405debfceaa5f7f9e2d4b0f1b6976415ad",
+      "bytes": 14416,
+      "gitBlob": "a64f248e1e19660bcdcf86a82430038adbc26a49"
+    },
+    {
+      "path": "qa/mac-release496-native/test_contract.py",
+      "sha256": "f4db5394942491f2a8f62dce108d4024b401518d59414acac4f1c7045f30ba28",
+      "bytes": 7551,
+      "gitBlob": "1bfc1ae6002ed5f80d4fa9d20296f0c91324d167"
+    },
+    {
+      "path": "qa/mac-release496-native/test_darwin_xattr.py",
+      "sha256": "8db86af44bd462263700bf210dca63377f8af9b45c2dab3d80ecc16d2e6f6442",
+      "bytes": 5575,
+      "gitBlob": "25cfcd1d3baf47c2e96da5a7a9e367dbbbe635f6"
+    },
+    {
+      "path": "qa/mac-release496-native/test_focus_contract.py",
+      "sha256": "2d675c41ec9015ddbded2819ce62bab5f15e506dbedb58892a6905ed6a2ee596",
+      "bytes": 14126,
+      "gitBlob": "96834c525a15353b49dbd5fa1d3cbd594bff5168"
+    },
+    {
+      "path": "qa/mac-release496-native/test_max_readiness.py",
+      "sha256": "c4fb8635d707ab86ddc6c2b977832fdf0a7ef722c25b20012159233bc8aba5ca",
+      "bytes": 12439,
+      "gitBlob": "25394eb4db19d5c17a602a72757f726a4f747801"
+    },
+    {
+      "path": "qa/mac-release496-native/test_planner_role.py",
+      "sha256": "eb44d9a2ec0bb9a9167fceb412e44bdbe6cd6b470c70de3a612f41d825066541",
+      "bytes": 3458,
+      "gitBlob": "4b85d2588cc1a40022a690515eafc508500c2cd9"
+    },
+    {
+      "path": "qa/mac-release496-native/test_signature.py",
+      "sha256": "5a2dd2c9ad4c7a63a10225721ac764bb7d654f66b9303382c405dd98c54d5f57",
+      "bytes": 6422,
+      "gitBlob": "3fb1096db9032852b03eb33952db036724ed9426"
+    },
+    {
+      "path": "qa/mac-release496-native/test_writer_control.py",
+      "sha256": "20c229f6b9222b151fa294411b1195a438f39c35318b718d967b56bf49c79179",
+      "bytes": 9913,
+      "gitBlob": "775fab228b6de8a7c976e419e9d2ef4b2cfd791b"
+    },
+    {
+      "path": "qa/mac-release496-native/vendor/body-ocr.swift",
+      "sha256": "97fff21fd71fc40db46c6560681ce2fed814e22ac5dbbade1df3b98429372a7c",
+      "bytes": 2514,
+      "gitBlob": "35029b00381ddd456e0f8e45aa192b769af8e0ca"
+    },
+    {
+      "path": "qa/mac-release496-native/vendor/body-target.py",
+      "sha256": "6599c101e8cfa6895ace2728748265b0af24142a13b58a09cff8acf57e7b8f02",
+      "bytes": 3020,
+      "gitBlob": "844fe7dd4053b8d830074bfd8ffdafbf61b96ccd"
+    },
+    {
+      "path": "qa/mac-release496-qualification/evidence/annotated-release-tag.json",
+      "sha256": "837a14e8ed46e516eaff3c25d548d88686f70b92c2edef3ace9a091d908271f6",
+      "bytes": 728,
+      "gitBlob": "08ec4c2369576d94c1c944f18fd6cce9c593ed4a"
+    },
+    {
+      "path": "qa/mac-release496-qualification/evidence/office-dmg-asset.json",
+      "sha256": "ef2c1c8cdddf1611b4fab5d8f6cd6f5c748a587b931e16d4807bab9b270a96d9",
+      "bytes": 1732,
+      "gitBlob": "c68617bb8d571b90c01767ce27b0558b3490de57"
+    },
+    {
+      "path": "qa/mac-release496-qualification/evidence/producer-artifacts.json",
+      "sha256": "9e80223e475e531f9cbc220196d6f41a48525740253bb365724e2110300296c6",
+      "bytes": 2209,
+      "gitBlob": "d094789cde0044a7fc0a1073da32522a1cf8cac2"
+    },
+    {
+      "path": "qa/mac-release496-qualification/evidence/producer-jobs.json",
+      "sha256": "2be7cbd6aa0682c96d981bfa3ed896e9451aa0e43b96d115ce1b730399f92513",
+      "bytes": 29485,
+      "gitBlob": "066d991995dc49abcc6a8050503acf6ecb844d69"
+    },
+    {
+      "path": "qa/mac-release496-qualification/evidence/producer-run.json",
+      "sha256": "5b023f4b5cffa9779b9dfafdc4640f1d4e6c0e88dc5856248146f566df188b7a",
+      "bytes": 14123,
+      "gitBlob": "dcce90d240dd7418b3d9817ae8629a6b26d60b6d"
+    },
+    {
+      "path": "qa/mac-release496-qualification/evidence/release-49.6.json",
+      "sha256": "d70e18c41783ed3d6050fff26436d15824779d84aaac912a238d11f34666b2cb",
+      "bytes": 111258,
+      "gitBlob": "2dd54104d35d2e6834236462ebbc9475e538dddf"
+    },
+    {
+      "path": "qa/mac-release496-qualification/evidence/release-tag-ref.json",
+      "sha256": "74ab68c6aed077b03e12f9782896fb5a049bac1c40186f4bdfdebae9dcf30c05",
+      "bytes": 383,
+      "gitBlob": "f17e4b81381f487a4655d29634d61b23ace0407d"
+    }
+  ],
+  "filesManifestSha256": "c2a173caca4d7e4b5610f375fe77f1e4f4c33a749c38c71fdc8635ce3d89034a",
+  "workflowSha256": "3d8b5b779330c633641f7e1540af9fd213204ed783c93ddb5c2aae9b42a5b72e",
+  "disabledRequestSha256": "cd209043cd2214fd3ecca9733b0a8f5aa7b2cfa33bac90228ee24d295eb943f0",
+  "reviewedDesignDocuments": {
+    "focus-ordinal-source-qualification.json": {
+      "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-mac-release496-review-20261204-6f92\\qa\\mac-release496-native-review\\native-47336285111\\focus-ordinal-source-qualification.json",
+      "sha256": "bd79ede83e50d936d6b32982f026fadd3ab003d5a9356b65dd880fec98fe7fa2"
+    },
+    "focus-ordinal-proposal.disabled.json": {
+      "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-mac-release496-review-20261204-6f92\\qa\\mac-release496-native-review\\native-47336285111\\focus-ordinal-proposal.disabled.json",
+      "sha256": "60fadefc2f8cab16074726e540ed51612549e206bd47b79074b37de20f07fe33"
+    }
+  },
+  "coordinatorAdditionalRequirement": "Actual strict second AXFocusedUIElement Copy/type/success read in same inspect helper, real CFEqual to retained initial focus required; original tree/work deadline only clipped, no timer reset. No cross-process CF object continuity claim.",
+  "sourceReview": [
+    {
+      "path": "qa/mac-release496-native/focus_contract.py",
+      "result": "Explicit V1 preserves original full bound and returns no ordinal diagnostic. V2 only for focused Writer; missing/unknown/error receipt never falls back. Required status/contract/noInput, positive integer helperPid/current ownerPid+birth, nativeCFEqualtrue, complete tree/current integer focusIndex, strict0 integer raw statuses/typeValidtrue, correctly ordered finite stage clocks, final read<=observation<deadline and final read age<=2s."
+    },
+    {
+      "path": "qa/mac-release496-native/focus_contract.py",
+      "result": "The entire unchanged V1 per-snapshot binding runs first: all nodes current index, unique actual focused Document input, all complete modal discriminators/ancestry/identity/window/capability/freshness checks. V2 additionally requires exact finite positive frame dictionaries for every chain entry. Comparison removes only current leaf index; leaf parent and other original fields plus every ancestor row/index/parent stay hard. Original observations are never mutated."
+    },
+    {
+      "path": "qa/mac-release496-native/acquisition.py",
+      "result": "Default contract remains V1; explicit V2 requires input_focus is True. Before and after each unchanged capture run original binding then V2 validation/key comparison. Unknown/missing/false receipt or any other bound change is terminal. Diagnostics retain raw leaf ordinal and complete native read receipt with false action/input-point/persistent-object authority. Maximum3 total captures/10s/original workclock and literal target/geometry logic unchanged."
+    },
+    {
+      "path": "qa/mac-release496-native/native.py",
+      "result": "Outer explicit opt-in selects V2 only for focused-body phases; initial focus-only acquisition deterministically remains V1. Inspect alone receives passiveFocusContract. Action proof contains no passive ordinal; each perform is new current observe/planner/native-focus path. No V2 field or diagnostic is passed to the input action."
+    },
+    {
+      "path": "qa/mac-release496-native/main.swift",
+      "result": "Only inspect may carry recognized passiveFocusContract field; other operations or unknown/type-invalid values are rejected before switch. One synchronous helper process has one native receipt, similar to pre-existing ledger. Catch preserves partial/false/unknown/typed failure receipt and exits blocked; no readmiss or input fallback."
+    },
+    {
+      "path": "qa/mac-release496-native/input/NativeInput.swift",
+      "result": "V1 observedFocus branch performs the same original optional focused-element attribute read/type cast. V2 initial and final reads directly call AXUIElementCopyAttributeValue; actual raw result/type/read start/end recorded. Non-success throws typed C1AXReadFailure; nil/wrong-type success hard-stops. Original focus must map by CFEqual into complete current tree, and final actual focus must CFEqual retained initial focus before confirmation. No synthetic true or cross-process identifier."
+    },
+    {
+      "path": "qa/mac-release496-native/input/NativeInput.swift",
+      "result": "Original AX-tree3s timer is established at its original traversal location; V2 only clips it by until/current request expiry-work deadline. Final read uses same deadline and min(.05,remaining) AX messaging timeout; deadline checked before/after final read and before observe output. Initial identity/window/focus reads retain original pre-traversal timing; no claim that entire inspect invocation is an atomic3s transaction. Outer acquisition and own command budget remain hard."
+    },
+    {
+      "path": "qa/mac-release496-native/input/NativeInput.swift",
+      "result": "guardedPlan, stillOwned, beforeDown and perform source slices byte-identical to83e5. Existing fresh same-process focus CFEqual after planner and before every own down, modal/owner/window/file/modifier/expiry/own-release guards not weakened. Native policy/PlannerTransport unchanged; no stale ordinal alias/action mapping introduced."
+    },
+    {
+      "path": "qa/mac-release496-native/request.disabled.json",
+      "result": "V2 enum is present only in disabled allocation template. approved/host/native/download/build/retry/main/tag/publish and other mutation flags remainfalse; current producer/workflow nonce/issue/expiry/user consent fields remainnull. Explicit future root allocation required; no review-derived authority."
+    }
+  ],
+  "unchangedCriticalFiles": [
+    "signature.py",
+    "package.py",
+    "cleanup.py",
+    "commands.py",
+    "max_readiness.py",
+    "darwin_xattr.py",
+    "planner_role.py",
+    "input/policy.py",
+    "input/PlannerTransport.swift",
+    "oracles.py",
+    "gate.py",
+    "pins.json"
+  ],
+  "unchangedFunctions": [
+    "acquisition.binding",
+    "acquisition.original_target",
+    "Swift.guardedPlan",
+    "Swift.stillOwned",
+    "Swift.beforeDown",
+    "Swift.perform"
+  ],
+  "checks": {
+    "canonicalFiles": 53,
+    "PythonAST": "PASS",
+    "independentlyExecutedPureTests": [
+      {
+        "name": "consumer",
+        "count": 115,
+        "exitCode": 0,
+        "stderrSha256": "069e443e2ebf8ec77e05d74f1b7cf1980eacdd85866e2b02c5e31f522621a5c3",
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "input",
+        "count": 33,
+        "exitCode": 0,
+        "stderrSha256": "892cfaf668e77d788aebc0a1b8cca462d5205a97edfbf1d9312885742a32bd8b",
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "totalPassed": 148,
+    "skipped": 0,
+    "newFocusContractMethods": 18,
+    "runtimeMeaning": "Synthetic Python fixtures/callbacks only; source-order assertions are not Swift compilation/native API evidence.",
+    "negativeCoverage": [
+      "Historical V1 mismatch retained and actual historical V2 receipts missing -> STOP",
+      "Only explicitly modelled synthetic native receipts can make ordinal keys comparable",
+      "Bad current focus/index/duplicate or impostor Writer input/current modal/identity/geometry stop",
+      "All leaf parent/other attributes/caret, every ancestor/index/parent and finite positive frames remain hard",
+      "Missing/false/null/type-invalid/rawerror/owner mismatch/future/reversed/stale/expired receipt stop",
+      "Unknown mode/wrong context/focus-only V2 never falls back",
+      "Actual fresh pure planner ignores injected old ordinal; uses current focus",
+      "Real Python passive loop stays max3/10s/workbudget with zero events",
+      "Driver focus-only V1/focused V2 wiring and no ordinal actionproof",
+      "Native strict final AX copy/type/CFEqual and old per-down guards visible in source"
+    ]
+  },
+  "historicalEvidence": {
+    "originalZipSha256": "d2617f1c5d515681c3eb255e0ad9b0295c96918f63d9addca872fea923c53b24",
+    "verbatimFiles": [
+      {
+        "file": "focus-041-47336285111.json",
+        "originalMember": "mac496-native-proof/responses/041.json",
+        "bytes": 168750,
+        "sha256": "6f829ad8180df6b374f0b5b8b38740cb7508b5605df8161286d73bf88746e96b"
+      },
+      {
+        "file": "focus-043-47336285111.json",
+        "originalMember": "mac496-native-proof/responses/043.json",
+        "bytes": 165848,
+        "sha256": "17c8ba69ee45b9cdab5f447c4d3925839f20d262a6d5f304a279dd50cfac47c1"
+      },
+      {
+        "file": "body-042-47336285111.ocr.json",
+        "originalMember": "mac496-native-proof/images/042.ocr.json",
+        "bytes": 34210,
+        "sha256": "87d1a9c620b9fa82ed3a1d9c8ab49c4260898baa5aca2f6becaf5c27a2552608"
+      }
+    ],
+    "realV2ReceiptsPresent": false,
+    "originalStatus": "FAIL_UNCHANGED",
+    "interpretation": "Actual041/043 retain strict V1 mismatch15->14. Missing actual V2 final-focus receipts cannot be manufactured from old snapshots. Test helper adds plainly modelled receipts only in memory; no historical native/pass claim. Original042 OCR Een mooi woorl remains zero exact expected Een mooi woor and cannot supply body/action target."
+  },
+  "limits": [
+    "New Swift source has been reviewed for type/API/control-flow plausibility only. Windows has no Mac SDK compiler here. New native final-read receipt format/CFEqual behavior/serialization/timing must be actually compiled and observed on any separately approved future host.",
+    "An AXFocusedUIElement re-read/CFEqual within one process proves only that API equality at the two read boundaries. It does not prove atomic whole-tree capture, uninterrupted focus between reads, cross-process persistent object identity, stable logical selection or receiver acknowledgment.",
+    "Current key changes exactly one historical invariant: leaf traversal ordinal is not compared in V2 focused phases. It is an explicit new contract, not equivalence to V1 or a retroactive repair of historical FAIL.",
+    "Matching surfaced fields on controls recreated between inspect helpers cannot prove same CF object. Future fresh perform/owned per-down checks remain required and do not retroactively grant passive object continuity.",
+    "V2 raw read receipt is trusted only through independently authenticated source/helper execution chain; the pure Python validator is not cryptographic proof that an arbitrary manually supplied JSON came from macOS.",
+    "Ancestor or any other hard-field changes remain conservative stops; this delta does not promise to complete the future run. OCRwoorl/absence may still stop even with valid V2 focus comparison.",
+    "Existing signing/DER/full asset/identity, ordinary-delete/history/XMLsave/normalCmdQ/newPID gates,45s launch/5s planner/2sAXfreshness/10sbody/max3/20min5reserve unchanged. No completed native, product, cause, release or performance acceptance.",
+    "No API/download/host/GUI/compile/build/input/POST/retry/main/tag/publication or author-file edits. Own local Python tests used no capture/client resources."
+  ],
+  "baseSourceReview": {
+    "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-mac-release496-qualification-20261204-6f92\\.local\\independent-release496-review\\review-83e5b0e8.json",
+    "sha256": "c064e334ef82095cb3e7c9890c6b575516b30ea854dd69bb349aa7bdf00c289f",
+    "preserved": true
+  },
+  "lastProofAudit": {
+    "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-mac-release496-qualification-20261204-6f92\\.local\\independent-release496-review\\review-native-47336285111.json",
+    "sha256": "17cec5d582d531068903e22e5158a94b2fd3970656547a5141336b7b90ab95a9",
+    "preserved": true
+  },
+  "allRuntimeAuthoritiesFalse": true,
+  "executionAuthority": false,
+  "newNativePass": false,
+  "authorFilesChanged": false,
+  "originalEvidenceChanged": false,
+  "writes": "Own .local/independent-release496-review only"
+}
