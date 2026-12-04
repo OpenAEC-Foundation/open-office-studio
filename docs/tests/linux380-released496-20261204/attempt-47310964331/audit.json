@@ -1,0 +1,127 @@
+{
+  "status": "FAIL_QA_POINTER_PARENT_GUARD_BEFORE_NATIVE_CORE",
+  "recordedUTC": "2026-12-04T09:58:56.750630+00:00",
+  "issue": 380,
+  "issueStateUnchanged": "CLOSED",
+  "application": {
+    "commit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+    "tree": "81857cb3072bd83259e61a71314b2f33e4ea312a",
+    "version": "2026.49.6",
+    "id": "org.openaec.office-studio",
+    "name": "Open Office Studio",
+    "executable": "/usr/bin/open-office-studio"
+  },
+  "release": {
+    "tag": "v2026.49.6",
+    "assetId": 830795057,
+    "assetName": "Open.Office.Studio_2026.49.6_amd64.deb",
+    "bytes": 74280926,
+    "sha256": "30a830a8943e464dccf34c0afe3df717936e95c51304c456b2e961ff7630f298",
+    "createdAt": "2026-12-04T06:21:31Z",
+    "updatedAt": "2026-12-04T06:21:33Z",
+    "producerRun": 47271903268,
+    "attempt": 1,
+    "linuxJob": 144837109193,
+    "publishJob": 144864427895
+  },
+  "qaCommit": "cc99c9a5b990b08950bfcb063d3ac72fb72abf9e",
+  "activationCommit": "3acecbf0744e6342f007d97b6a80c612627c46b7",
+  "requestSha256": "4f65228b028f20622b8bd18f542d19d55ead4a43950be40cabdfff0a0d9bd25a",
+  "run": 47310964331,
+  "job": 144965901160,
+  "attempt": 1,
+  "runnerStart": "2026-12-04T09:55:09Z",
+  "runnerId": 1000194070,
+  "originalOverallConclusion": "failure",
+  "artifact": {
+    "id": 15829465620,
+    "bytes": 45417,
+    "sha256": "41977466f2a635bdbd3bc95f77126dcd174820cdb77399472eef2f726caee969",
+    "expiresAt": "2027-03-04T09:54:53Z"
+  },
+  "passedSubsets": [
+    "Root immutable/admin/actor/nonce/source/expiry guard",
+    "Whole official releasedDEB and independent payload/installed actual running ELF binding, as asserted by gated consumer",
+    "NativeSuite appID/version/name/LinuxUA and ownPID/profile",
+    "Actual XLSXopen+selectedtab+C13 source value/H1I1 blank and real namebox keyboard navigation"
+  ],
+  "payloadSha256": "d817af45f3c56572ad2fa83f24c14289198314d4f5a22a3f4821a38f3c5ff52f",
+  "actualPointerBefore": {
+    "gridRole": "grid",
+    "documentHasFocus": true,
+    "gridConnected": true,
+    "focus": {
+      "gridOrIntendedCell": true,
+      "id": "_r_5_-b0-r0-k0",
+      "tag": "SPAN"
+    },
+    "nameBox": "A1",
+    "viewport": {
+      "height": 950,
+      "width": 1440
+    },
+    "point": {
+      "x": 70,
+      "y": 252
+    },
+    "hit": {
+      "isMirror": false,
+      "bounds": {
+        "x": 38,
+        "height": 652,
+        "width": 1402,
+        "y": 244
+      },
+      "directGridCanvas": false,
+      "visible": true,
+      "tag": "CANVAS"
+    },
+    "events": [],
+    "mirror": {
+      "bounds": {
+        "x": 38,
+        "height": 17.0625,
+        "width": 64,
+        "y": 244
+      },
+      "selected": "true",
+      "connected": true,
+      "pointerEvents": "none",
+      "id": "_r_5_-b0-r0-k0",
+      "opacity": "0"
+    },
+    "address": "A1"
+  },
+  "failedBoundary": "Required direct parent relation fails; raw hit is visible CANVAS. Membership/ancestry not recorded, so no additional causal claim.",
+  "pointerCommandSent": false,
+  "functionalNotRun": [
+    "Preflight marker edit/save/normalwait0/newPID",
+    "Core SVG/source-ray geometry/PNG",
+    "I1/H1 edits/UndoRedo",
+    "Actual CtrlS and independent saved XLSXXML",
+    "Normalquit/newPID/freshreopen"
+  ],
+  "preflightFileUnchangedSha256": "7b3410fa3b5cb0897bf6a4caf61390e65199aa5e9f5c1f95f3025c49932c1196",
+  "cleanup": {
+    "forcedOwnedApplication": [
+      4511
+    ],
+    "ownedApplicationExited": true,
+    "driverExited": true,
+    "residualProfileProcesses": [],
+    "finishedAt": 1796378188828,
+    "insideReserve": true,
+    "ownedProfileDisposed": true
+  },
+  "normalExitPass": false,
+  "cleanupMethod": "Own PID4511 SIGTERM after guard failure; launcher wait-15, forwarded signal15; never accepted as normal exit",
+  "nativeAcceptance": false,
+  "productBugProven": false,
+  "allocationConsumed": true,
+  "hostCount": 1,
+  "pushCount": 1,
+  "retryCount": 0,
+  "localWatch": "ghwatch22154 exited1; no remaining watcher",
+  "localGUIOrCaptureUsed": false,
+  "nextExecutionRequires": "Separate scoped QA review and new explicit allocation; none performed"
+}
