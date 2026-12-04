@@ -196,3 +196,14 @@ Terugkeer-ID’s bepalen substitutiereferenties; aliassen blijven mogelijk.
 Nieuwe/onvolledige/foutieve reeksen en onbekende mutaties trekken oude leases
 in. Dit is een observercontract, geen zelfstandig bewijs van volledige native
 fontstaat of glyphomgeving. Zie [contracten en opgeslagen herhaling](../writer-fontgeneraties/README.md).
+
+
+`selectie-generaties.mjs` voegt uitsluitend een afzonderlijk onderzoeksmodel toe.
+Eén aangeleverde setterwaarneming bindt eigenaar, aanvraagidentiteit/id/type,
+selectiepayload, oorspronkelijke argumenten, void-retour en managed getter-JSON.
+Iedere setter/mutatie trekt oude leases in; mutatievoltooiing geeft geen lease.
+Overlap/onvolgbaar begin vergrendelt; stop is onomkeerbaar. Dit is geen detector
+voor ontbrekende native hooks en verandert geen productguard.41nieuwe contracten,
+249modeltests totaal, plus herhaling van opgeslagen native setter-/mutatorgegevens;
+geen nieuwe native/visuele proef of live helperbinding. Zie het
+[selectiegeneratiemodel](../writer-selectiegeneraties/README.md).
