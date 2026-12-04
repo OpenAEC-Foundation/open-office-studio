@@ -1,6 +1,20 @@
 # Office integration resumption — 4 December 2026
 
-The user resumed work today with a hard stop at 16:00 Europe/Amsterdam. Wind down at 15:40 and preserve evidence/clean up at 15:50. At initial resumption no main merge was authorized; the later bounded conditional main instruction is recorded below. No tag, release, publication or automatic resumption is authorized.
+The latest explicit user direction sets a HARD STOP at **15:25 Europe/Amsterdam (14:25 UTC)**, superseding the earlier 16:00 limit. Wind down at 15:10 and preserve evidence/clean up at 15:20. Earlier times in the historical checkpoints below are obsolete. No tag, release, publication or automatic resumption is authorized; the other computer remains release owner.
+
+## Current checkpoint: 4 December, 13:33 UTC
+
+Integration remains `codex/integratie-2026-11-16` at `43d5ed059a37ee813d514f3a16bd9b4a37d3342e`, with the exact tree of main `c680282f1eed89f796806953427564d833cd0942`. No new reviewed product correction has been established by the research attempts, so these QA consumers and observer experiments are not product merge candidates.
+
+The ordinary 49.7 installer is ready and the bounded local Windows practice below passed. Existing current-source browser run47308980485 was independently joined to original archives: 54 tab/history checks and 24 executions of four assigned Writer issue suites across `/` and `/office/`, Chromium on three host OSes. See `../browser497-existing-47308980485/`. This is browser evidence, not native macOS acceptance.
+
+Windows SaveAs run47343939514 failed its mandatory five-second no-input baseline before installer download; no app or module case ran. The previous SaveAsA output remains a bounded saved-XML success, with its strict restoration failure retained. Mac run47343498691 failed at OCR command075; original proof is retained and action/output boundaries are under audit. Its own resource cleanup passed using forced app termination, not normal lifecycle acceptance. Prior Mac47336285111 independently persisted ordinary Backspace output `Een mooi woor`, then stopped before Undo on a focus-enumeration comparison.
+
+Linux380 run47335657260 passed package/source and complete UI readiness, then stopped on an intercepted namebox click before save. The later field helper is not approved while its draft namebox text can be mistaken for committed selection. Existing proof directories retain original FAIL results and the exact subsets reached; no native chord completion is claimed.
+
+Research403 consumer47344581870 passed the exact published key payload and protected-copy qualification, then stopped at owned APT configuration parsing (`Acquire::Languages`) before installation/native save arms. No product cause or fix is established. Its owner is preparing only a narrowly source-qualified parser correction with the original evidence retained; a later run still needs exact review and fresh authority within the shortened deadline.
+
+Exactly one explicitly authorized local synthetic Feedback submission received the app's private-inbox acknowledgement. Raw backend bytes and an independent private inbox read were not captured; no second submission occurred. Only the sanitized receipt is retained centrally under `../feedback497-private-receipt-20261204/`. The user's existing app/tabs were intentionally preserved; the operator reset its own runtime, without claiming verified disappearance of the recording indicator.
 
 ## Latest functional checkpoint: 4 December, 12:03 UTC
 

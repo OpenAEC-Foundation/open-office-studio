@@ -1,0 +1,85 @@
+{
+  "status": "FAIL_REQUIRED_FIVE_SECOND_NO_INPUT_BASELINE_TIMEOUT_BEFORE_INSTALLER_ACCESS",
+  "run": 47343939514,
+  "attempt": 1,
+  "job": 145078604084,
+  "runner": 1000195457,
+  "executionCommit": "8bf53da11828889f9db786194071e85bc2d88053",
+  "frozenHarnessCommit": "3aaa407e273f236324ac63a8d7404da78c5de194",
+  "requestSha256": "1269bfaab41e0a06c89a9348cdc06a9409dc4a904bb434a94fa68229cb3e4398",
+  "applicationCommit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+  "version": "2026.49.6",
+  "start": "2026-12-04T13:27:44Z",
+  "end": "2026-12-04T13:28:55Z",
+  "artifact": {
+    "artifact": {
+      "id": 15845727502,
+      "node_id": "MDg6QXJ0aWZhY3QxNTg0NTcyNzUwMg==",
+      "name": "windows-saveas496-47343939514",
+      "size_in_bytes": 18178,
+      "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15845727502",
+      "archive_download_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15845727502/zip",
+      "expired": false,
+      "digest": "sha256:8b4296fcb1e2f0f4ba4714365030a0c759953f9cae40b6321babb4714c64b35e",
+      "created_at": "2026-12-04T13:28:51Z",
+      "updated_at": "2026-12-04T13:28:51Z",
+      "expires_at": "2027-01-03T13:28:50Z",
+      "workflow_run": {
+        "id": 47343939514,
+        "repository_id": 1427673882,
+        "head_repository_id": 1427673882,
+        "head_branch": "codex/windows-saveas-release496-20261204",
+        "head_sha": "8bf53da11828889f9db786194071e85bc2d88053"
+      }
+    },
+    "zipSha256": "8b4296fcb1e2f0f4ba4714365030a0c759953f9cae40b6321babb4714c64b35e",
+    "members": [
+      {
+        "name": "dpi-baseline-preflight.json",
+        "bytes": 330,
+        "sha256": "787febd2aa7f40b5a8b0a7334da58b1d3fa19c25ea26d011c827c624587afd8c"
+      },
+      {
+        "name": "report.json",
+        "bytes": 188084,
+        "sha256": "f85a7efa0bc20334cf7c928d293309dfa14815dd9342e8dd4f98a87728592748"
+      }
+    ]
+  },
+  "observed": {
+    "error": "Error: spawnSync powershell.exe ETIMEDOUT\n    at Object.spawnSync (node:internal/child_process:1120:20)\n    at spawnSync (node:child_process:902:24)\n    at execFileSync (node:child_process:945:15)\n    at file:///D:/a/open-office-studio/open-office-studio/qa/windows-saveas496-20261204/run.mjs:177:7",
+    "baseline": {
+      "assemblyOrder": [],
+      "scope": "DPI_BASELINE_ONLY_NOT_POST_SAVE",
+      "primaryError": null,
+      "cleanupErrors": [],
+      "passed": false,
+      "started": 1796390923309,
+      "noInput": true,
+      "deadline": 1796390928038,
+      "status": "running"
+    },
+    "baselineAbsoluteDeadline": 1796390928038,
+    "baselineRawSha256": "787febd2aa7f40b5a8b0a7334da58b1d3fa19c25ea26d011c827c624587afd8c",
+    "reportRawSha256": "f85a7efa0bc20334cf7c928d293309dfa14815dd9342e8dd4f98a87728592748",
+    "producerReleaseMetadataBound": true,
+    "installerDownloaded": false,
+    "installationStarted": false,
+    "ownedAppPids": [],
+    "cleanup": {
+      "startedAt": 1796390928051,
+      "ownedAppsClosed": true,
+      "finishedAt": 1796390928051,
+      "maxBudgetMs": 60000,
+      "localComputerUseOrRecordingStarted": false,
+      "limit": "Uninstaller exit is recorded; no separate remaining-file inventory is claimed."
+    }
+  },
+  "qualification": [
+    "Baseline raw status running/passed=false; no final child exit0, no canonical candidate matrix, no restoration result. Mandatory gate FAIL and no installer download follows.",
+    "Last retained baseline is initial Persist with assemblyOrder empty. Source only persists again after loading assembly/declaration scope. This does not identify which assembly or compilation phase consumed the budget, nor prove each intermediate in-memory step absent.",
+    "No product or SaveAs functional failure is inferred; Writer/Spreadsheet/Presentation template/save/directsave/normalquit/newPID cases all NOT RUN.",
+    "Source/pure V2 review remains source-only; historical R6 and every previous FAIL remain unchanged. No deadline uplift, retry, live request renewal or main/publication change.",
+    "No local GUI/CUA/capture/PInvoke started. gh-watch88530 ended exit1. Hosted job Complete job and upload success; no app/PID/installation needed cleanup. No independent residual-file or UI-boundary proof claimed."
+  ]
+}
