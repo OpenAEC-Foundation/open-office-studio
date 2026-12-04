@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { focusbare, focusViaToets } from "../../../../src/openaec-lint/focus";
+import { registreerDialoog } from "../../../../src/werkruimte/dialoogstapel";
 import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -22,14 +24,23 @@ export function Dialoog({
 }) {
   const { t } = useTranslation("email");
   const ref = useRef<HTMLElement>(null);
+  // React zet autoFocus al bij het plaatsen van de kinderen; onthoud de opener daarvoor.
+  const [opener] = useState(() => document.activeElement instanceof HTMLElement ? document.activeElement : null);
+  const laatsteSluit = useRef(sluit);
+  laatsteSluit.current = sluit;
   useEffect(() => {
-    const vorige = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const eerste = ref.current?.querySelector<HTMLElement>("[autofocus], input:not([disabled]), select, textarea, button:not(.email-dialoog-sluit)");
-    (eerste ?? ref.current)?.focus();
+    const dialoog = ref.current;
+    if (!dialoog) return;
+    if (!dialoog.contains(document.activeElement)) {
+      const eerste = focusbare(dialoog).find(el => !el.classList.contains("email-dialoog-sluit"));
+      (eerste ?? dialoog).focus();
+    }
+    const verwijder = registreerDialoog(() => laatsteSluit.current?.());
     return () => {
-      if (vorige?.isConnected) vorige.focus();
+      verwijder();
+      if (opener?.isConnected) opener.focus();
     };
-  }, []);
+  }, [opener]);
   return (
     <div className="email-dialoogachtergrond" onMouseDown={(e) => e.target === e.currentTarget && sluit?.()}>
       <section
@@ -46,19 +57,11 @@ export function Dialoog({
             sluit();
           }
           if (e.key === "Tab") {
-            const focusbaar = Array.from(
-              ref.current?.querySelectorAll<HTMLElement>(
-                'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [contenteditable="true"], [tabindex="0"], a[href]',
-              ) ?? [],
-            ).filter((el) => el.offsetParent !== null);
-            if (!focusbaar.length) return;
-            const index = focusbaar.indexOf(document.activeElement as HTMLElement);
-            if (e.shiftKey && index <= 0) {
+            const lijst = focusbare(e.currentTarget);
+            const index = lijst.indexOf(document.activeElement as HTMLElement);
+            if (!lijst.length || index < 0 || (e.shiftKey ? index === 0 : index === lijst.length - 1)) {
               e.preventDefault();
-              focusbaar[focusbaar.length - 1].focus();
-            } else if (!e.shiftKey && index === focusbaar.length - 1) {
-              e.preventDefault();
-              focusbaar[0].focus();
+              focusViaToets((e.shiftKey ? lijst.at(-1) : lijst[0]) ?? e.currentTarget);
             }
           }
         }}

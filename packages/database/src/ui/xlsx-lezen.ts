@@ -3,6 +3,7 @@
  * Bewust klein: gedeelde teksten, tekst in de cel, getallen, ja/nee en datums
  * (herkend aan de getalnotatie). Formules leveren hun bewaarde uitkomst.
  */
+import i18next from "i18next";
 import { strFromU8, unzipSync } from "fflate";
 
 /** Celwaarde; een datum komt als ISO-tekst in een eigen vorm, zodat hij van gewone tekst te onderscheiden is. */
@@ -10,7 +11,7 @@ export type XlsxCel = null | string | number | boolean | { datum: string };
 
 export interface Rekenblad {
   bladen: string[];
-  /** Rijen van het blad met deze naam (zonder naam of onbekend: het eerste blad); lege rijen vervallen. */
+  /** Rijen van het blad met deze naam (zonder naam: het eerste blad); lege rijen vervallen. */
   rijen(blad?: string): XlsxCel[][];
 }
 
@@ -87,7 +88,8 @@ export function leesXlsx(bytes: Uint8Array): Rekenblad {
   return {
     bladen: bladen.map((b) => b.naam),
     rijen(naam) {
-      const blad = bladen.find((b) => b.naam === naam) ?? bladen[0];
+      const blad = naam ? bladen.find((b) => b.naam === naam) : bladen[0];
+      if (naam && !blad) throw new Error(i18next.t("ribbon:spreadsheet.messages.sheetNotFound", { name: naam }));
       const rijen: XlsxCel[][] = [];
       for (const r of deel(blad?.pad ?? "").matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)) {
         const rij: XlsxCel[] = [];

@@ -30,6 +30,15 @@ try {
     await page.getByRole("checkbox", { name: "Shared appointments" }).waitFor();
   }
   await calendar();
+  const today = page.getByRole("button", { name: "Today", exact: true }).first();
+  await today.focus();
+  await page.keyboard.press("Control+n");
+  const dialog = page.getByRole("dialog", { name: "New event" });
+  await dialog.waitFor();
+  assert.ok(await dialog.getByRole("textbox", { name: "Title", exact: true }).evaluate(el => el === document.activeElement));
+  await page.keyboard.press("Escape");
+  await dialog.waitFor({ state: "hidden" });
+  assert.ok(await today.evaluate(el => el === document.activeElement));
   const group = page.getByRole("region", { name: "Y-app" });
   const colleagues = group.locator(".agenda-groepskop").filter({ hasText: "Colleagues" });
   const colleague = group.getByRole("checkbox", { name: "Colleague A" });

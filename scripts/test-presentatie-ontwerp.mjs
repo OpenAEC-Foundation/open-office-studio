@@ -148,6 +148,22 @@ try {
     );
     await d.getByRole("button", { name: "Cancel", exact: true }).click();
   });
+  await run("Insert a logo on the duplicated layout and edit its transparency", async () => {
+    let d = await open("Masters and layouts");
+    await d.getByLabel("Master or layout", { exact: true }).selectOption(layout);
+    await d.locator('input[type="file"]').setInputFiles("public/studio-icons/presentation.png");
+    await d.waitFor({state: "hidden"});
+    await ready();
+    d = await open("Masters and layouts");
+    await d.getByLabel("Master or layout", { exact: true }).selectOption(layout);
+    await d.getByRole("button", { name: "Edit picture", exact: true }).click();
+    const picture = page.getByRole("dialog", { name: "Edit picture", exact: true });
+    const logos = picture.getByRole("combobox");
+    await logos.selectOption({label: "presentation.png"});
+    await picture.getByLabel("Transparency (%)", { exact: true }).fill("40");
+    await reload(picture);
+    assert.ok(part(await liveBytes(), layout).includes('amt="60000"'));
+  });
   await run("Invalid slide range leaves the document unchanged", async () => {
     const before = Buffer.from(await liveBytes());
     const d = await open("Themes");

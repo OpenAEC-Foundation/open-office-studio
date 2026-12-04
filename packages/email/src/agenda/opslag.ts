@@ -4,7 +4,7 @@
  * crash). Een externe bron (CalDAV, JMAP, iCal-abonnement) kan later naast deze
  * lokale agenda komen via dezelfde vorm.
  */
-import type { IcsAntwoord } from "./ics";
+import type { IcsAntwoord, IcsUitkomst } from "./ics";
 import type { Afspraak } from "./model";
 
 const SLEUTEL = "openaec-agenda-lokaal";
@@ -117,13 +117,15 @@ export interface Samenvoeging {
  * (een nieuwere uitnodiging vervangt de oude), afgezegde UID's verdwijnen. Een
  * antwoord van een deelnemer zet alleen diens status op de afspraak met die UID.
  */
-export function voegSamen(huidig: Afspraak[], erbij: Afspraak[], afgezegd: string[] = [], antwoorden: IcsAntwoord[] = []): Samenvoeging {
+export function voegSamen(huidig: Afspraak[], erbij: Afspraak[], afgezegd: string[] = [], antwoorden: IcsAntwoord[] = [], bericht: Pick<IcsUitkomst, "methode" | "afzegversies"> = {}): Samenvoeging {
   const uit: Samenvoeging = { lijst: [...huidig], nieuw: 0, bijgewerkt: 0, ongewijzigd: 0, verwijderd: 0 };
   for (const a of erbij) {
     const i = uit.lijst.findIndex((b) => b.id === a.id);
     if (i < 0) {
       uit.lijst.push(a);
       uit.nieuw++;
+    } else if (bericht.methode === "REQUEST" && (a.versie ?? 0) < (uit.lijst[i].versie ?? 0)) {
+      uit.ongewijzigd++;
     } else if (JSON.stringify({ ...uit.lijst[i], gewijzigd: "" }) === JSON.stringify({ ...a, gewijzigd: "" })) {
       uit.ongewijzigd++;
     } else {
@@ -132,16 +134,25 @@ export function voegSamen(huidig: Afspraak[], erbij: Afspraak[], afgezegd: strin
     }
   }
   for (const w of antwoorden) {
-    const i = uit.lijst.findIndex((b) => b.id.split("#")[0] === w.uid);
+    const i = uit.lijst.findIndex((b) => b.id === w.uid);
     const sleutel = w.adres.toLowerCase();
-    if (i < 0 || uit.lijst[i].deelnemerstatus?.[sleutel] === w.status) continue;
+    if (i < 0) continue;
+    const afspraak = uit.lijst[i];
+    if ((w.versie ?? 0) !== (afspraak.versie ?? 0) || afspraak.deelnemerstatus?.[sleutel] === w.status) continue;
+    if (!afspraak.deelnemers?.some((d) => d.toLowerCase() === sleutel)) continue;
     uit.lijst[i] = { ...uit.lijst[i], deelnemerstatus: { ...uit.lijst[i].deelnemerstatus, [sleutel]: w.status } };
     uit.bijgewerkt++;
   }
   if (afgezegd.length) {
     // Een afzegging van één keer (uid#keer) haalt alleen die keer weg: de reeks slaat haar over en een losgemaakte keer verdwijnt (#98).
-    const keren = afgezegd.filter((id) => id.includes("#"));
-    const weg = new Set(afgezegd.filter((id) => !id.includes("#")));
+    const geldig = afgezegd.filter((id) => {
+      const versie = bericht.afzegversies?.get(id);
+      if (versie === undefined) return true;
+      const reeks = id.split("#")[0];
+      return !uit.lijst.some((a) => (a.id === id || a.id === reeks || (id === reeks && a.id.startsWith(reeks + "#"))) && (a.versie ?? 0) > versie);
+    });
+    const keren = geldig.filter((id) => id.includes("#"));
+    const weg = new Set(geldig.filter((id) => !id.includes("#")));
     const voor = uit.lijst.length;
     uit.lijst = uit.lijst.filter((a) => !weg.has(a.id.split("#")[0]) && !keren.includes(a.id));
     uit.verwijderd = voor - uit.lijst.length;
@@ -164,10 +175,10 @@ export interface Importvoorbeeld extends Samenvoeging {
 }
 
 /** Wat een import zou doen (#100): de samenvoeging van alle bestanden, nog zonder iets te bewaren. */
-export function importVoorbeeld(huidig: Afspraak[], bestanden: { afspraken: Afspraak[]; afgezegd?: string[]; antwoorden?: IcsAntwoord[] }[], aantalTitels = 5): Importvoorbeeld {
+export function importVoorbeeld(huidig: Afspraak[], bestanden: (Pick<IcsUitkomst, "afspraken"> & Partial<IcsUitkomst>)[], aantalTitels = 5): Importvoorbeeld {
   const uit: Samenvoeging = { lijst: huidig, nieuw: 0, bijgewerkt: 0, ongewijzigd: 0, verwijderd: 0 };
   for (const b of bestanden) {
-    const s = voegSamen(uit.lijst, b.afspraken, b.afgezegd, b.antwoorden);
+    const s = voegSamen(uit.lijst, b.afspraken, b.afgezegd, b.antwoorden, b);
     uit.lijst = s.lijst;
     uit.nieuw += s.nieuw;
     uit.bijgewerkt += s.bijgewerkt;

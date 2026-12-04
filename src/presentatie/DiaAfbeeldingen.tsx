@@ -102,13 +102,13 @@ export function DiaAfbeeldingen() {
   );
 }
 type Edit = Parameters<typeof schrijfAfbeelding>[3];
-function BeeldVenster({
+export function BeeldVenster({
   begin,
   sluit,
   doe,
   fout,
 }: {
-  begin: Begin;
+  begin: Pick<Begin, "afbeeldingen" | "keuze">;
   sluit: () => void;
   doe: (id: string, edit: Edit) => Promise<void>;
   fout: (e: unknown) => string;

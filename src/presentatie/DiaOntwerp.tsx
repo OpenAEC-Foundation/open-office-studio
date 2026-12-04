@@ -51,6 +51,8 @@ import {
   type Thema,
 } from "./ontwerp";
 import { ThemaKleurKeuze } from "./ThemaKleurKnop";
+import { BeeldVenster } from "./DiaAfbeeldingen";
+import { AfbeeldingFout, leesAfbeeldingen, schrijfAfbeelding, voegOntwerpAfbeeldingToe, type DiaAfbeelding } from "./afbeeldingen";
 import "./ontwerp.css";
 
 type Modus = "layouts" | "themes" | "background";
@@ -61,6 +63,7 @@ interface Begin {
   selectie: number[];
   versie: string;
   modus: Modus;
+  ontwerpBytes?: Uint8Array;
   thema?: Thema;
 }
 const OPSLAG = "oos.presentatie.themas.v1";
@@ -131,6 +134,7 @@ export function DiaOntwerp() {
         api,
         modus,
         ...actueel,
+        ontwerpBytes: modus === "layouts" ? bytes : undefined,
         index,
         selectie: leesWeergave(herlaad).selectie,
         versie: api.handle.version(),
@@ -212,6 +216,7 @@ function OntwerpVenster({
   const [naam, setNaam] = useState(
     info.layouts.find((l) => l.pad === deel)?.naam ?? "",
   );
+  const [beelden, setBeelden] = useState<DiaAfbeelding[]>([]);
   const [reset, setReset] = useState(false);
   const [bgDoel, setBgDoel] = useState<"slides" | "layout" | "master">(
     "slides",
@@ -437,6 +442,16 @@ function OntwerpVenster({
       />
     </label>
   );
+  const beeldFout = (e: unknown) =>
+    e instanceof OntwerpFout ? fout(e) : t(`pictures.errors.${e instanceof AfbeeldingFout ? e.code : "invalid"}`);
+  if (beelden.length) return (
+    <BeeldVenster
+      begin={{ afbeeldingen: beelden, keuze: beelden[0].id }}
+      sluit={() => setBeelden([])}
+      doe={(id, edit) => opslaan((bytes) => schrijfAfbeelding(bytes, deel, id, edit))}
+      fout={beeldFout}
+    />
+  );
   return (
     <Dialoog
       titel={t(`design.${modus}`)}
@@ -516,6 +531,34 @@ function OntwerpVenster({
               </select>
             </label>
             {veld("name", naam, setNaam)}
+            <label>
+              {t("design.image")}
+              <input type="file" accept="image/png,image/jpeg" onChange={async (e) => {
+                const f = e.target.files?.[0];
+                if (!f) return;
+                setBezig(true);
+                setMelding("");
+                try {
+                  if (f.size > 20 * 1024 * 1024) throw new AfbeeldingFout("tooLarge");
+                  const image = new Uint8Array(await f.arrayBuffer());
+                  await opslaan((bytes) => voegOntwerpAfbeeldingToe(bytes, deel, image, f.name));
+                } catch (e) {
+                  setMelding(beeldFout(e));
+                } finally {
+                  setBezig(false);
+                }
+              }} />
+            </label>
+            <button type="button" className="werkruimte-knop" onClick={() => {
+              try {
+                const lijst = leesAfbeeldingen(begin.ontwerpBytes!, deel);
+                if (!lijst.length) throw new AfbeeldingFout("missing");
+                setMelding("");
+                setBeelden(lijst);
+              } catch (e) {
+                setMelding(beeldFout(e));
+              }
+            }}>{t("pictures.title")}</button>
             <div className="ontwerp-acties">
               <button
                 className="werkruimte-knop"

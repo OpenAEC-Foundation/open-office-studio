@@ -280,6 +280,17 @@ describe("CalDAV: met de server praten (#103)", () => {
     expect(gevraagd[0].inhoud).not.toMatch(/METHOD:|etag|k-werk/i);
   });
 
+  it("weigert schrijven en wissen zonder de exacte geopende versie", async () => {
+    const { stuur, gevraagd } = server({});
+    for (const soort of ["zet", "wis"] as const) {
+      for (const etag of [undefined, "", "*", 'W/"oud"', '"a", "b"']) {
+        const b = { soort, href: werk.caldav!.href + "a.ics", kalender: werk.id, uid: "a@test", nieuw: false, etag, afspraken: [] };
+        expect(await schrijf(stuur, account, b)).toEqual({ soort: "conflict" });
+      }
+    }
+    expect(gevraagd).toHaveLength(0);
+  });
+
   it("schrijft een nieuw item alleen als er nog niets staat en meldt 412 als conflict", async () => {
     const href = `${werk.caldav!.href}n.ics`;
     const { stuur, gevraagd } = server({ [`PUT ${href}`]: [antwoord(201), antwoord(412)], [`DELETE ${href}`]: [antwoord(412), antwoord(404)] });

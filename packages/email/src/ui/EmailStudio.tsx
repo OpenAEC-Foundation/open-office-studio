@@ -471,7 +471,7 @@ export default function EmailStudio(props: EmailStudioProps) {
         props.melding(t("agenda.import.failed", { name: b.bestandsnaam }));
         return;
       }
-      const s = voegSamen(leesAfspraken(), uitkomst.afspraken, uitkomst.afgezegd, uitkomst.antwoorden);
+      const s = voegSamen(leesAfspraken(), uitkomst.afspraken, uitkomst.afgezegd, uitkomst.antwoorden, uitkomst);
       if (!bewaarAfspraken(s.lijst)) {
         props.melding(t("agenda.saveFailed"));
         return;
@@ -496,7 +496,7 @@ export default function EmailStudio(props: EmailStudioProps) {
         props.melding(t("agenda.import.failed", { name: b.bestandsnaam }));
         return;
       }
-      const s = voegSamen(leesAfspraken(), uitkomst.afspraken.map((a) => metAntwoord(a, adres, status)));
+      const s = voegSamen(leesAfspraken(), uitkomst.afspraken.map((a) => metAntwoord(a, adres, status)), [], [], uitkomst);
       // De agenda en het antwoord staan los van elkaar: een mislukte opslag houdt het antwoord niet tegen.
       props.melding(bewaarAfspraken(s.lijst) ? t("agenda.import.done", { added: s.nieuw, updated: s.bijgewerkt, removed: 0, skipped: uitkomst.overgeslagen }) : t("agenda.saveFailed"));
       const titel = eerste.titel || t("agenda.noTitle");

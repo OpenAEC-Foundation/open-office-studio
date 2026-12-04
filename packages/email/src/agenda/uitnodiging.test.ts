@@ -288,3 +288,31 @@ describe("afzeggen als organisator (#104)", () => {
     expect(voegSamen([eigen], u.afspraken, u.afgezegd).lijst).toEqual([]);
   });
 });
+
+describe("iTIP-berichten zonder begintijd (#104)", () => {
+  const reeks: Afspraak = { id: "series@test", titel: "Afspraak", begin: "2026-12-04T10:00", eind: "2026-12-04T11:00", heleDag: false, gewijzigd: "", versie: 3, deelnemers: ["member@example.test"], herhaling: { freq: "week", interval: 1 } };
+  const los = { ...reeks, id: "series@test#2026-12-11T10:00", herhaling: undefined };
+  const lees = (methode: string, ...velden: string[]) => leesIcs(crlf([
+    "BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT", "UID:series@test", "DTSTAMP:20261201T120000Z",
+    "ORGANIZER:mailto:owner@example.test", ...velden, "END:VEVENT", "METHOD:" + methode, "END:VCALENDAR",
+  ]));
+  const verwerk = (bericht: ReturnType<typeof lees>) => voegSamen([reeks, los], bericht.afspraken, bericht.afgezegd, bericht.antwoorden, bericht);
+  const lid = "ATTENDEE;PARTSTAT=ACCEPTED:mailto:member@example.test";
+  const keer = "RECURRENCE-ID:20261211T100000";
+
+  it("verwerkt het antwoord op de bedoelde versie en keer", () => {
+    const bericht = lees("REPLY", lid, "SEQUENCE:3", keer);
+    expect(bericht.overgeslagen).toBe(0);
+    expect(verwerk(bericht).lijst).toEqual([reeks, { ...los, deelnemerstatus: { "member@example.test": "ACCEPTED" } }]);
+    expect(verwerk(lees("REPLY", lid, "SEQUENCE:1")).bijgewerkt).toBe(0);
+    expect(verwerk(lees("REPLY", "ATTENDEE;PARTSTAT=ACCEPTED:mailto:other@example.test", "SEQUENCE:3")).bijgewerkt).toBe(0);
+  });
+
+  it("behoudt de recentere afspraak en accepteert een actuele afzegging", () => {
+    expect(verwerk(lees("REQUEST", "DTSTART:20261204T090000", "SEQUENCE:2")).lijst).toEqual([reeks, los]);
+    expect(verwerk(lees("CANCEL", "SEQUENCE:2")).lijst).toEqual([reeks, los]);
+    expect(verwerk(lees("CANCEL", "SEQUENCE:4", keer)).lijst).toEqual([{ ...reeks, uitzonderingen: ["2026-12-11T10:00"] }]);
+    expect(verwerk(lees("CANCEL", "SEQUENCE:4")).lijst).toEqual([]);
+    expect(verwerk(lees("CANCEL", "SEQUENCE:4", "RECURRENCE-ID:invalid")).lijst).toEqual([reeks, los]);
+  });
+});

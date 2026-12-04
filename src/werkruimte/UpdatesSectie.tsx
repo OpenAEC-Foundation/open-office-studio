@@ -18,7 +18,7 @@ import {
   type UpdateStatus,
 } from "../updates";
 
-const UITGAVEN = "https://github.com/OpenAEC-Foundation/open-office-studio/releases/";
+const UITGAVEN = "https://github.com/OpenAEC-Foundation/open-office-studio/releases/latest";
 
 export function UpdatesSectie({
   instellingen,

@@ -7,10 +7,10 @@
 **An open-source office suite from the OpenAEC Foundation: documents, spreadsheets, presentations, notes, Access databases and email in one desktop app.**
 
 [![License: Apache-2.0](https://img.shields.io/github/license/OpenAEC-Foundation/open-office-studio)](LICENSE)
-[![Latest release](https://img.shields.io/github/v/release/OpenAEC-Foundation/open-office-studio?include_prereleases&label=release)](https://github.com/OpenAEC-Foundation/open-office-studio/releases)
+[![Latest release](https://img.shields.io/github/v/release/OpenAEC-Foundation/open-office-studio?label=release)](https://github.com/OpenAEC-Foundation/open-office-studio/releases/latest)
 [![CI](https://github.com/OpenAEC-Foundation/open-office-studio/actions/workflows/desktop.yml/badge.svg)](https://github.com/OpenAEC-Foundation/open-office-studio/actions/workflows/desktop.yml)
 
-### [Download](https://github.com/OpenAEC-Foundation/open-office-studio/releases) &nbsp;·&nbsp; [Build from source](#build-from-source) &nbsp;·&nbsp; [Documentation](#documentation)
+### [Download](https://github.com/OpenAEC-Foundation/open-office-studio/releases/latest) &nbsp;·&nbsp; [Build from source](#build-from-source) &nbsp;·&nbsp; [Documentation](#documentation)
 
 ![Open Office Studio: a Word document with the ribbon, rulers and live spell checking](docs/screenshots/readme-writer-2026-W44.5.jpg)
 
@@ -18,11 +18,11 @@
 
 Open Office Studio is a local office environment for Windows, macOS and Linux. It opens and saves Word, Excel and PowerPoint files directly, opens old Microsoft Access databases as an editable copy, and includes a notes module and an email client. Everything runs on your own computer; there is no account and no cloud service.
 
-> **Status:** Open Office Studio is under active development. Releases are published as *pre-releases* (development builds). Test it with copies of your files before relying on it. Eight interface languages are available. See the [release audit and known limitations](docs/tests/2026-10-30-vrijgavecontrole.md), including a confirmed spreadsheet engine crash with `=ISOWEEKNUM()` without an argument.
+> **Status:** Open Office Studio is under active development. The latest stable release includes signed desktop installers. Test it with copies of your files before relying on it. Eight interface languages are available. See the [release audit and known limitations](docs/tests/2026-10-30-vrijgavecontrole.md), including a confirmed spreadsheet engine crash with `=ISOWEEKNUM()` without an argument.
 
 ## Suite or a separate app
 
-Version **2026-W44.8** provides seven installation choices: **Open Office Studio**, **Open Writer Studio**, **Open Spreadsheet Studio**, **Open Presentation Studio**, **Open Email Studio**, **Open Notition Studio** and **Open Database Studio**. Each has its own installer, application identity and local profile. The suite retains all modules; the dedicated apps open their own workspace. See [the application list, builds, data transfer and screenshots](docs/studios.md).
+Choose from seven desktop installers: **Open Office Studio**, **Open Writer Studio**, **Open Spreadsheet Studio**, **Open Presentation Studio**, **Open Email Studio**, **Open Notition Studio** and **Open Database Studio**. Each has its own installer, application identity and local profile. The suite retains all modules; the dedicated apps open their own workspace. See [the application list, builds, data transfer and screenshots](docs/studios.md).
 
 Office and Notition have separate note storage: use a `.openaec-notities` backup to transfer your notebooks. Dedicated apps currently use manual installer updates, so they cannot accidentally install a suite update.
 
@@ -40,14 +40,14 @@ All screenshots show version 2026-W44.5 in a local production build, with the pr
 
 ## What's inside
 
-### Writer (Open Tekst Studio)
+### Open Writer Studio
 - Edits DOCX directly, with a page view, rulers, a ribbon and keyboard shortcuts that follow common office suites.
 - Paragraph and character formatting, styles with a style editor, lists, borders and shading, tables and images.
 - Headers and footers, page numbers, sections and columns, a table of contents, footnotes and endnotes, watermarks.
 - Comments, track changes, and comparing two versions of a document.
 - Find and replace, Go to, word count, document properties and a reading mode.
 
-### Spreadsheet (Open Rekenblad Studio)
+### Open Spreadsheet Studio
 
 <img src="docs/branding/open-spreadsheet-studio.png" width="64" height="64" alt="Open Spreadsheet Studio">
 
@@ -56,21 +56,21 @@ All screenshots show version 2026-W44.5 in a local production build, with the pr
 - CSV/TSV import and export.
 - Optionally a **bounded grid** that grows with your content instead of endless empty rows and columns; the XLSX file stays the same. See [the design note](docs/ontwerp/begrensd-raster.md) (Dutch).
 
-### Presentation (Open Presentatie Studio)
+### Open Presentation Studio
 - Edits PPTX directly: slides, shapes, text, alignment, speaker notes, and a slideshow from the first or current slide.
 
-### Notes (Open Notities Studio)
+### Open Notition Studio
 - Notebooks, sections and pages, saved locally and automatically, with backups.
 - Each section is either a free canvas with text boxes you place yourself, or a Markdown page with source editor, live preview, tables and task lists. Markdown import and export. See [docs/notities.md](docs/notities.md).
 
-### Database Studio (Open Database Studio)
+### Open Database Studio
 - Opens Microsoft Access **MDB and ACCDB** files without Access. After a read-only analysis it builds an editable **SQLite working copy**; the original file is never modified.
 - Tables (grid and design view), saved queries and an Access-SQL editor, simple forms and reports, and a compatibility report per file.
 - **VBA** runs in its own sandboxed interpreter with a DAO subset, only after you give explicit permission. Nothing runs automatically (no AutoExec). Access form designs and macros are inventoried, not executed.
 - Save the working copy as `.sqlite`; export tables and query results as CSV, source as SQL or BAS, reports as JSON or text.
 - Available inside the suite and as a separate desktop app. See [apps/database-studio](apps/database-studio/README.md) and [packages/vba](packages/vba/README.md).
 
-### Email Studio
+### Open Email Studio
 - A standalone IMAP/SMTP email client: folders, search, reply, reply all, forward, drafts and attachments.
 - When you add an account, it suggests server settings from a built-in provider list, your domain's autoconfig, DNS (SRV/MX) and a connection test. Looking up Mozilla's Thunderbird database is optional and off by default.
 - Sign in with **Microsoft or Google via OAuth2** (PKCE, system browser). This needs an OAuth client ID that you configure yourself; see [docs/email-oauth.md](docs/email-oauth.md).
@@ -84,13 +84,13 @@ All screenshots show version 2026-W44.5 in a local production build, with the pr
 - **Spell checking** for Dutch, English (UK) and English (US) with Hunspell dictionaries, wavy underlines, suggestions, an F7 dialog and autocorrect.
 - Print preview, document zoom, a collapsible ribbon, light and dark app themes, recent files and automatic crash recovery.
 - The installers register Open Office Studio for Office, OpenDocument, RTF and MDB/ACCDB files (30 extensions): on Windows under *Open with* and *Default apps*, on macOS as document types (Finder › *Open With*, also while the app is running) and on Linux through MIME types in the launcher of the DEB/RPM package (several files at once). Double-clicking a file while the app is running opens it in the most recently used window.
-- Automatic updates (desktop): at startup or from Settings › About the app checks GitHub Releases for a new, signed version and installs it only after you confirm. No telemetry; can be turned off in the settings or by an administrator. See [docs/updates.md](docs/updates.md) (Dutch).
+- Desktop updates: open Settings › About to find the latest installers. Automatic installation requires a release configured with the dedicated updater signing key. See [docs/updates.md](docs/updates.md) (Dutch).
 
 What works per file format, and what does not, is documented in [docs/formaten.md](docs/formaten.md) and the test reports in [docs/tests](docs/tests).
 
 ## Download and install
 
-Download the files from the [releases page](https://github.com/OpenAEC-Foundation/open-office-studio/releases). `VERSION` below is the release version, for example `2026.44.0`.
+Download the files from the [releases page](https://github.com/OpenAEC-Foundation/open-office-studio/releases/latest). `VERSION` below is the release version, as shown on the download page.
 
 | System | File | Notes |
 |---|---|---|
@@ -212,7 +212,7 @@ The document, spreadsheet and presentation engines come from the [`@betteroffice
 
 ## Privacy and security
 
-- **No telemetry.** The app contains no analytics or tracking code and does not check for updates by itself.
+- **No telemetry.** The app contains no analytics or tracking code.
 - Your files stay on your computer. Network connections are made only for things you set up: your mail servers, OAuth sign-in, the mail server lookup (and the Thunderbird database only if you turn it on), and external images in an email after you allow them.
 - **Passwords and OAuth refresh tokens** are stored in the operating system's keychain (Windows Credential Manager, macOS Keychain, Secret Service on Linux), not in plain files.
 - **VBA** from Access databases runs only after explicit permission, in a sandboxed interpreter without COM, Windows APIs or file access; nothing runs automatically.

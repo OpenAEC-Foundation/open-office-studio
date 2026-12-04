@@ -12,6 +12,7 @@ import {
   controleerBijsnijden,
   leesAfbeeldingen,
   schrijfAfbeelding,
+  voegOntwerpAfbeeldingToe,
 } from "./afbeeldingen";
 beforeAll(async () =>
   initWasm(
@@ -60,6 +61,21 @@ function imageXml(b: Uint8Array) {
   return { p, xml, pics: zoekAlle(leesXml(xml), "pic") };
 }
 describe("afbeeldingen bewerken (#80)", () => {
+  it.each(["ppt/slideMasters/slideMaster1.xml", "ppt/slideLayouts/slideLayout1.xml"])("inserts and replaces a scoped logo after reopening %s", (deel) => {
+    const { b } = fixture();
+    const toegevoegd = voegOntwerpAfbeeldingToe(b, deel, logo, "Office & Co");
+    const opgeslagen = open(toegevoegd).save();
+    const beeld = leesAfbeeldingen(opgeslagen, deel).find((b) => b.naam === "Office & Co")!;
+    expect(beeld.bytes).toEqual(logo);
+    const vervanging = schrijfAfbeelding(opgeslagen, deel, beeld.id, { vervanging: replacement, bijsnijden: crop, transparantie: 35 });
+    const heropend = open(vervanging).save();
+    const nieuw = leesAfbeeldingen(heropend, deel).find((b) => b.id === beeld.id)!;
+    expect(nieuw.bytes).toEqual(replacement);
+    expect(nieuw.bijsnijden).toEqual(crop);
+    expect(nieuw.transparantie).toEqual(35);
+    expect(leesAfbeeldingen(heropend, 0).find((b) => b.naam === "Picture A")?.bytes).toEqual(logo);
+    expect(() => voegOntwerpAfbeeldingToe(b, "ppt/slides/slide1.xml", logo, "Wrong scope")).toThrow();
+  });
   it("reads source image, dimensions and default effects", () => {
     const { b } = fixture(),
       [i] = leesAfbeeldingen(b, 0);

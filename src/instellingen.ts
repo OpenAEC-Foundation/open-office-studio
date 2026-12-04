@@ -108,8 +108,7 @@ export const standaardInstellingen: Instellingen = {
     standaardTaal: "auto",
   },
   tekst: { sneltoetsprofiel: "standaard", miniWerkbalk: true, documentWeergave: "thema" },
-  // Alle uitgaven zijn (nog) pre-releases; het ontwikkelkanaal neemt ze mee.
-  updates: { automatisch: true, kanaal: "ontwikkel" },
+  updates: { automatisch: true, kanaal: "stabiel" },
 };
 
 const SLEUTEL = "openaec-office-instellingen";
