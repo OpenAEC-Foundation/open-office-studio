@@ -170,6 +170,19 @@ try {
   assert.equal(tagObject.type,'commit');assert.equal(tagObject.sha,identity.applicationCommit);
   const release=api(`releases/${identity.releaseId}`),asset=release.assets.find(a=>a.id===identity.assetId);validateRelease(release,asset);
   report.producerBinding={run,job,release,asset};
+  if(identity.runDpiBaselinePreflight===true){
+    const path=join(out,'dpi-baseline-preflight.json'),deadline=Date.now()+prepTimeout(5000);
+    report.dpiBaselinePreflight={requested:true,deadline,scope:'No input before installer download; baseline only, not post-Save restoration'};
+    try{
+      execFileSync('powershell.exe',['-NoProfile','-NonInteractive','-File','qa/windows-saveas496-20261204/dpi-preflight.ps1','-Nonce',identity.nonce,'-OutputRoot',out,'-ReportPath',path,'-DeadlineMs',String(deadline)],{env:{...env,OOS_SAVEAS496_NONCE:identity.nonce},windowsHide:true,stdio:'pipe',timeout:Math.max(1,deadline-Date.now())});
+      const actual=JSON.parse(await readFile(path,'utf8').then(s=>s.replace(/^\uFEFF/,'')));report.dpiBaselinePreflight.actual=actual;
+      assert.equal(actual.passed,true);assert.equal(actual.status,'PASS_DPI_BASELINE_ONLY');assert.equal(actual.noInput,true);
+      assert(actual.finished<=deadline,'Shared absolute five-second preflight budget');
+    }finally{
+      // Retain a partial/error report too; absent diagnostics never qualify the probe.
+      report.dpiBaselinePreflight.raw=await readFile(path,'utf8').catch(()=>null);
+    }
+  }
   const installer=join(out,'installer-setup.exe');
   const response=await fetch(asset.browser_download_url,{signal:AbortSignal.timeout(prepTimeout(180000))});assert.equal(response.status,200);
   const fd=openSync(installer,'wx');let bytes=0;

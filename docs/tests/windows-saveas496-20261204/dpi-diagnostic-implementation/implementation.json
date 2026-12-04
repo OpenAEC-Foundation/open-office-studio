@@ -1,0 +1,75 @@
+{
+  "status": "SOURCE_IMPLEMENTED_PENDING_INDEPENDENT_REVIEW_NO_RUNTIME",
+  "preparedAt": "2026-12-04T11:04:39.645Z",
+  "baseCommit": "7258728edef8c2a24664abd168379d781391cca1",
+  "application": {
+    "commit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+    "version": "2026.49.6",
+    "assetId": 830795120,
+    "assetSha256": "96b2a9422a4b5e9d2a321cbbb5cfd6e2c80812f969c9b54e5e10e923a13499d6"
+  },
+  "authorizations": {
+    "requestOpen": false,
+    "noInputProbeRun": false,
+    "nativeApisInvoked": false,
+    "hostStarted": false,
+    "installerDownloaded": false,
+    "productChanged": false,
+    "mainChanged": false
+  },
+  "sourceHashes": {
+    "qa/windows-saveas496-20261204/DPI-DIAGNOSTIC-IMPLEMENTATION.md": "b12460411e51560221c68968f9e14512175b91340cd7331daf4d11bbd32921b5",
+    "qa/windows-saveas496-20261204/dpi-declarations.check.ps1": "70f8d49a66cee1090982a2b50577055212a7c1d995c5f7ed9358aa7e9c6826ca",
+    "qa/windows-saveas496-20261204/dpi-policy.ps1": "a2f093c67b6a967132c0b5ddbbc67ea9d95549e2f4ba00eb382ab7335f4a8513",
+    "qa/windows-saveas496-20261204/dpi-policy.test.ps1": "6bb8a39b40bb10d8a36a04796bc4fe6e760e9bb8cb9b294e0e5643192320c51e",
+    "qa/windows-saveas496-20261204/dpi-preflight.ps1": "0ba96d1eb843732d08c34b614e6a3273ca3f58dcafc0ea4e8dacf6d5dc9dcad6",
+    "qa/windows-saveas496-20261204/dpi-scope.ps1": "2c7e97ed27fac0c46cd85c6e63ac4928c47fc59ed92ab043d69db1abd0c6f4fd",
+    "qa/windows-saveas496-20261204/native-saveas.ps1": "270309cc863b5b0280fbf731b523373d04d00813012239989f4c5fb18edde61a",
+    "qa/windows-saveas496-20261204/policy.mjs": "a614de11d1ec361f8f51ce34053baa9601abf041ae0169a083cbd2dcc0573ebc",
+    "qa/windows-saveas496-20261204/run.mjs": "1fae0e7271eccbb37b41005d619eeb9ad74961f572c8121b461f3d2072741504",
+    "qa/windows-saveas496-20261204/tests.mjs": "b9cf9d2dd543171722e10a2b2f65f3f7e1c17875ad37d48e5855118e96896b1b",
+    "qa/windows-saveas496-20261204/win32-lane.ps1": "5f456c3f54e525b8e98832cff31f7ec64fb80bc91ffbef1bc7a3ca41f9925e37",
+    "qa/windows-saveas496-20261204/workflow.yml.disabled": "17cc7e733deae555685c736b6bdcb5cdd6807f4bd2cd1a36e8b2174c02b7d020"
+  },
+  "receiptHashes": {
+    "docs/tests/windows-saveas496-20261204/dpi-diagnostic-implementation/.gitattributes": "730a35ae3d558080083c3103d9ac8100c3f6561678092abe341701dfa331eb1d",
+    "docs/tests/windows-saveas496-20261204/dpi-diagnostic-implementation/declarations-windows-powershell.json": "0460d8712c0e8793be2356fd97c1faab6695ef52f102c2bfea09acb2c4867f85",
+    "docs/tests/windows-saveas496-20261204/dpi-diagnostic-implementation/dpi-policy.json": "655495f564c0fc6af9752ab68829b4d715251f326f855494bc6012b95274513f",
+    "docs/tests/windows-saveas496-20261204/dpi-diagnostic-implementation/node-tests.txt": "b8c04915f520e7898fcb509a7fd5a775aa5f26fbeab7ac2553a0aee6c1fe63fb",
+    "docs/tests/windows-saveas496-20261204/dpi-diagnostic-implementation/old-uia-policy.json": "d717027415c13f35127a1715a9deb96e86e6d94a6a0fa80e89eb9f9cd9ce8371",
+    "docs/tests/windows-saveas496-20261204/dpi-diagnostic-implementation/win32-policy.json": "1104e0650dfe9205683b079e6f69abf8417a83cf6e7045452fc7d416d1431415"
+  },
+  "workflowCanonicalSha256": "17cc7e733deae555685c736b6bdcb5cdd6807f4bd2cd1a36e8b2174c02b7d020",
+  "inputBodyUnchanged": {
+    "sourceCommit": "6a151bdd2bdaf2a44056d7bc69b1ba78422bc059",
+    "sourceSha256": "6208b7163ed3a4423081d35f3462534f33b1c41db6fb41709a9348aab0bd48f0",
+    "actualSha256": "6208b7163ed3a4423081d35f3462534f33b1c41db6fb41709a9348aab0bd48f0"
+  },
+  "checks": {
+    "nodeContracts": 21,
+    "dpiPositiveModels": 6,
+    "dpiNegativeModels": 29,
+    "oldUiaPolicy": 21,
+    "win32NegativeModels": 38,
+    "win32SyntheticReadyModels": 4,
+    "actualOldMissingObservations": 28,
+    "psFilesParsed": 7,
+    "csharpDeclarationsCompiled": 3,
+    "compileRuntime": "WindowsPowerShell5.1/.NET Framework x64; no declared native method invoked"
+  },
+  "original": {
+    "run": 47315891177,
+    "status": "FAIL",
+    "restoreEvidence": "RESTORE_UNKNOWN_FAIL",
+    "nativeRawSha256": "7046c6b8159578f9f3dcdea3917e55464a84a8ec71197e2a6cd4c908017e5aaa",
+    "savedAAndFiveReadinessPhases": "BOUNDED_PASS_ONLY",
+    "callerTerminalDirectSaveNormalQuitNewPid": "NOT_RUN"
+  },
+  "limits": [
+    "No PInvoke or no-input baseline executed",
+    "Same existing setter pair and original strict restore guard; cause remains OPEN",
+    "Optional <=5sec probe off; future review and separate root host choice required",
+    "Earlier proposals/failures/allocations/proof bytes retained unchanged",
+    "No product patch, issue or acceptance of main/49.7"
+  ]
+}

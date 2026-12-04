@@ -87,6 +87,7 @@ function Snapshot {
 }
 function Ready([string]$path='', [bool]$initialFocusPending=$false) { $a=Snapshot;if(!$a){return $null};if($initialFocusPending -and ($a.foreground -ne $a.modal.hwnd -or $a.focus.pid -ne $OwnedPid -or !$a.focus.inModal)){return @{audit=$a;ready=$null}};$v=Get-ReadySave496 $a $OwnedPid $ExpectedName $path;return @{audit=$a;ready=$v} }
 function Same($v,$initial){if(!$v -or !$v.ready -or $v.ready.state -cne 'READY' -or $v.ready.fieldId -cne $initial.fieldId -or $v.ready.saveId -cne $initial.saveId){throw 'Owned filename focus/control identity changed before physical input'}}
+$nativePrimary=$null
 try {
  if($NativeDialogLane -ceq 'WIN32_COMMON_FILE_DIALOG_V1'){. "$PSScriptRoot/win32-lane.ps1";Invoke-Win32Lane496}else{
  $discoveryEnd=[Math]::Min($DeadlineMs,[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()+15000);$v=$null
@@ -106,4 +107,7 @@ try {
  if(!$button.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern,[ref]$pattern)){throw 'Save InvokePattern disappeared'}
  $pattern.Invoke();$r.saveInvoked=$true;$r.nativeSaveInvoked=$true;$r.passed=$true;$r.status='passed'
  }
-}catch{$r.passed=$false;$r.status='failed';$r.error=$_.Exception.ToString();throw}finally{Persist}
+}catch{$nativePrimary=$_;$r.passed=$false;$r.status='failed';$r.error=$_.Exception.ToString()}finally{
+ try{Persist}catch{$proofWriteError=$_;$r.passed=$false;$r.status='failed';$r.finalProofWriteError=$proofWriteError.Exception.ToString();try{[Console]::Error.WriteLine((@{primary=$(if($nativePrimary){$nativePrimary.Exception.ToString()}else{$null});win32Cleanup=$(if($r.ContainsKey('win32') -and $r.win32.ContainsKey('cleanupErrors')){$r.win32.cleanupErrors}else{@()});proofWriteFailure=$r.finalProofWriteError}|ConvertTo-Json -Depth 10 -Compress))}catch{};if(!$nativePrimary){$nativePrimary=$proofWriteError}}
+}
+if($nativePrimary){throw $nativePrimary}

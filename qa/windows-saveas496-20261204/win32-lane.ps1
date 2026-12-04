@@ -19,7 +19,6 @@ public static class SaveAs496Win32 {
  [DllImport("user32.dll")]public static extern IntPtr GetAncestor(IntPtr h,uint flags);
  [DllImport("user32.dll",SetLastError=true)]static extern bool GetClientRect(IntPtr h,out RECT r);
  [DllImport("user32.dll",SetLastError=true)]static extern bool ClientToScreen(IntPtr h,ref POINT p);
- [DllImport("user32.dll")]public static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);
  [DllImport("user32.dll")]public static extern IntPtr GetThreadDpiAwarenessContext();
  [DllImport("user32.dll")]public static extern bool AreDpiAwarenessContextsEqual(IntPtr a,IntPtr b);
  [DllImport("user32.dll")]public static extern uint GetDpiForWindow(IntPtr h);
@@ -52,6 +51,7 @@ public static class SaveAs496Win32 {
  public static uint ReleaseOwnPartialDown(){var inputs=new[]{Mouse(0x0004)};return SendInput(1,inputs,Marshal.SizeOf(typeof(INPUT)));}
 }
 '@
+. "$PSScriptRoot/dpi-scope.ps1"
 function Message-Timeout496 {Check;return [int][Math]::Max(1,[Math]::Min(250,$DeadlineMs-[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()))}
 function Read-Win32Node496([long]$hwnd) {
  Check;$styles=[SaveAs496Win32]::Styles($hwnd);$rect=[SaveAs496Win32]::Rect($hwnd)
@@ -72,7 +72,7 @@ function Observe-Win32Lane496 {
  $o.field=Read-Win32Node496 $shape.fieldHwnd;$o.save=Read-Win32Node496 $shape.saveHwnd;$o.plannedPoint=@{x=[int][Math]::Floor(($o.save.rect.left+$o.save.rect.right)/2);y=[int][Math]::Floor(($o.save.rect.top+$o.save.rect.bottom)/2)}
  $mr=[SaveAs496Win32]::Rect($shape.modalHwnd);$o.modalRectSucceeded=$mr.succeeded;$o.modalRect=@{left=$mr.left;top=$mr.top;right=$mr.right;bottom=$mr.bottom};$o.windowDpi=[SaveAs496Win32]::GetDpiForWindow([IntPtr]$shape.modalHwnd);$o.virtualScreen=@([SaveAs496Win32]::VirtualScreen())
  $gi=New-Object SaveAs496Native+GUITHREADINFO;$gi.cbSize=[Runtime.InteropServices.Marshal]::SizeOf($gi);if(![SaveAs496Native]::GetGUIThreadInfo([SaveAs496Native]::Thread($shape.modalHwnd),[ref]$gi)){throw 'Final native focus unreadable'}
- $focus=$gi.focus.ToInt64();$o.finalForeground=[SaveAs496Native]::GetForegroundWindow().ToInt64();$o.finalFocus=@{hwnd=$focus;pid=[SaveAs496Native]::Pid($focus);root=[SaveAs496Win32]::GetAncestor([IntPtr]$focus,2).ToInt64()};$cursor=[SaveAs496Win32]::Cursor();$o.cursor=@{x=$cursor.x;y=$cursor.y};$o.hitHwnd=[SaveAs496Win32]::WindowFromPhysicalPoint($cursor).ToInt64();$o.pressedKeys=@([SaveAs496Win32]::Pressed());$o.noModifiersOrButtons=$o.pressedKeys.Count -eq 0;$o.targetExists=Test-Path -LiteralPath $Target;$o.finalFenceAt=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+ $focus=$gi.focus.ToInt64();$o.finalForeground=[SaveAs496Native]::GetForegroundWindow().ToInt64();$o.finalFocus=@{hwnd=$focus;pid=[SaveAs496Native]::Pid($focus);root=[SaveAs496Win32]::GetAncestor([IntPtr]$focus,2).ToInt64()};$cursor=[SaveAs496Win32]::Cursor();$o.cursor=@{x=$cursor.x;y=$cursor.y};$o.hitHwnd=[SaveAs496Win32]::WindowFromPhysicalPoint($cursor).ToInt64();$o.pressedKeys=@([SaveAs496Win32]::Pressed());$o.noModifiersOrButtons=$o.pressedKeys.Count -eq 0;$o.targetExists=Test-Path -LiteralPath $Target;$o.finalFenceAt=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds();$o.dpiDiagnostic=[SaveAs496Dpi]::Read()
  $record.stage='complete-readonly-observation';$record.native=$o;Persist;return @{audit=$a;native=$o;shape=$shape}
  }catch{$record.error=$_.Exception.ToString();Persist;throw}
 }
@@ -83,9 +83,9 @@ function Require-Win32Phase496([string]$phase,$previous=$null) {
 }
 function Invoke-Win32Lane496 {
  if([IntPtr]::Size -ne 8 -or [SaveAs496Win32]::InputSize() -ne 40 -or !$ExpectedCreationTimeUtc){throw 'Explicit x64 Win32 lane requires correct INPUT ABI and owned CIM creation time'}
- $r.win32=@{lane='WIN32_COMMON_FILE_DIALOG_V1';observations=@();dpiRestored=$false;partialMouseDown=$false};$old=[SaveAs496Win32]::SetThreadDpiAwarenessContext([IntPtr](-4))
- if($old -eq [IntPtr]::Zero){throw 'Own thread per-monitor DPI context unavailable'}
+ $r.win32=@{lane='WIN32_COMMON_FILE_DIALOG_V1';observations=@();dpiRestored=$false;partialMouseDown=$false;dpiDiagnostics=@{host=(Dpi-Host496)}};$scope=$null;$bodyError=$null;$cleanupErrors=@()
  try{
+  Check;$scope=[SaveAs496Dpi]::CaptureSet([IntPtr](-4),'initial',0);$r.win32.dpiDiagnostics.initial=$scope.Record;Persist;Assert-DpiTransition496 $scope.Record
   $end=[Math]::Min($DeadlineMs,[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()+15000);$first=$null
   while([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() -lt $end){Check;$a=Snapshot;if($a){$first=Require-Win32Phase496 'initial';break};Start-Sleep -Milliseconds 100}
   if(!$first){throw 'Own Win32 SaveAs modal never appeared'};$initial=$first.ready
@@ -104,11 +104,25 @@ function Invoke-Win32Lane496 {
   if($count -eq 1){$r.win32.partialMouseDown=$true;throw 'Partial click is failure; release only our injected down in cleanup'}
   if($count -ne 2){throw 'Own physical Save click not completely inserted'}
   $r.saveInvoked=$true;$r.nativeSaveInvoked=$true;$r.passed=$true;$r.status='passed'
- }catch{$r.win32.failure=$_.Exception.ToString();throw}finally{
-  # Sole compensating input: release an actually reported own partial left-down; never another click/retry.
-  if($r.win32.partialMouseDown){$r.win32.partialReleaseEvents=[SaveAs496Win32]::ReleaseOwnPartialDown();$r.win32.leftDownObservedAfterRelease=@([SaveAs496Win32]::Pressed()) -contains 1;$r.win32.partialMouseDown=$r.win32.partialReleaseEvents -ne 1 -or $r.win32.leftDownObservedAfterRelease}
-  [void][SaveAs496Win32]::SetThreadDpiAwarenessContext($old);$r.win32.dpiRestored=[SaveAs496Win32]::AreDpiAwarenessContextsEqual([SaveAs496Win32]::GetThreadDpiAwarenessContext(),$old);Persist
-  if(!$r.win32.dpiRestored){throw 'Own thread DPI context was not restored'}
-  if($r.win32.partialMouseDown){throw 'Own partial mouse-down release was not confirmed'}
+ }catch{$bodyError=$_;$r.win32.failure=$_.Exception.ToString()}finally{
+  # Cleanup cannot replace the original try-body error or prevent the independent restore attempt.
+  try{if($r.win32.partialMouseDown){$r.win32.partialReleaseEvents=[SaveAs496Win32]::ReleaseOwnPartialDown();$r.win32.leftDownObservedAfterRelease=@([SaveAs496Win32]::Pressed()) -contains 1;$r.win32.partialMouseDown=$r.win32.partialReleaseEvents -ne 1 -or $r.win32.leftDownObservedAfterRelease;if($r.win32.partialMouseDown){throw 'Own partial mouse-down release was not confirmed'}}}catch{$cleanupErrors+=,@{phase='own-input-release';message=$_.Exception.ToString()}}
+  try{
+   if($scope -and $scope.PreviousRaw -ne [IntPtr]::Zero){
+    # Keep the actual IntPtr returned by the existing initial setter; no serialization/masking/retry.
+    $restore=[SaveAs496Dpi]::CaptureSet($scope.PreviousRaw,'restore',$scope.Record.nativeThreadBefore);$r.win32.dpiDiagnostics.restore=$restore.Record
+    $r.win32.dpiDiagnostics.afterRestoreRead=[SaveAs496Dpi]::Read()
+    # Original strict API-equivalence guard remains, alongside managed-wrapper diagnostics.
+    $r.win32.dpiRestored=[SaveAs496Win32]::AreDpiAwarenessContextsEqual([SaveAs496Win32]::GetThreadDpiAwarenessContext(),$scope.PreviousRaw)
+    $r.win32.dpiDiagnostics.originalGuardEquivalent=$r.win32.dpiRestored;Assert-DpiTransition496 $restore.Record $scope.Record.nativeThreadBefore
+    if($r.win32.dpiDiagnostics.afterRestoreRead.nativeThread -ne $scope.Record.nativeThreadBefore){throw 'DPI caller thread changed after restore wrapper'}
+    if(!$r.win32.dpiRestored){throw 'Own thread DPI context was not restored'}
+   }else{$r.win32.dpiDiagnostics.restoreSkipped='No valid prior context from initial setter; initial failure remains FAIL'}
+  }catch{$cleanupErrors+=,@{phase='dpi-restore';message=$_.Exception.ToString()};$r.win32.dpiRestored=$false}
+  $r.win32.cleanupErrors=$cleanupErrors
+  $primary=if($bodyError){$bodyError.Exception.ToString()}else{''};$r.win32.errorOrder=Resolve-DpiErrors496 $primary @($cleanupErrors|ForEach-Object{$_.message})
+  try{Persist}catch{$cleanupErrors+=,@{phase='proof-write';message=$_.Exception.ToString()};$r.win32.cleanupErrors=$cleanupErrors;$r.win32.errorOrder=Resolve-DpiErrors496 $primary @($cleanupErrors|ForEach-Object{$_.message})}
  }
+ if($bodyError){$r.passed=$false;throw $bodyError}
+ if($cleanupErrors.Count){$r.passed=$false;throw $cleanupErrors[0].message}
 }

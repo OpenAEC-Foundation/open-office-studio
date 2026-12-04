@@ -1,0 +1,27 @@
+param([Parameter(Mandatory)][string]$Nonce,[Parameter(Mandatory)][string]$OutputRoot,[Parameter(Mandatory)][string]$ReportPath,[Parameter(Mandatory)][long]$DeadlineMs)
+$ErrorActionPreference='Stop';Set-StrictMode -Version Latest
+if($env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:OOS_SAVEAS496_NONCE -cne $Nonce -or $Nonce -notmatch '^[a-f0-9]{32}$'){throw 'No-input DPI entry disabled outside explicitly allocated own host'}
+$start=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds();if($DeadlineMs -le $start -or $DeadlineMs -gt $start+5000){throw 'No-input probe requires remaining absolute <=5sec deadline'}
+if([IntPtr]::Size -ne 8 -or $PSVersionTable.PSEdition -cne 'Desktop'){throw 'Same x64 powershell.exe/.NET Framework context required'}
+$OutputRoot=[IO.Path]::GetFullPath($OutputRoot);$ReportPath=[IO.Path]::GetFullPath($ReportPath)
+if(!$ReportPath.StartsWith($OutputRoot+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase) -or !(Test-Path -LiteralPath $OutputRoot -PathType Container) -or (Test-Path -LiteralPath $ReportPath)){throw 'Only absent own output report allowed'}
+. "$PSScriptRoot/dpi-policy.ps1"
+$r=@{status='running';passed=$false;noInput=$true;scope='DPI_BASELINE_ONLY_NOT_POST_SAVE';started=$start;deadline=$DeadlineMs;assemblyOrder=@();primaryError=$null;cleanupErrors=@()};$scope=$null;$primary=$null;$cleanup=@()
+function Persist-Dpi496 {$r|ConvertTo-Json -Depth 30|Set-Content -LiteralPath $ReportPath -Encoding utf8}
+function Check-Dpi496 {if([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() -ge $DeadlineMs){throw 'Absolute no-input DPI probe deadline'}}
+try{
+ Persist-Dpi496;Check-Dpi496
+ # Same assembly/declaration order as native helper. Compilation only; no UIA/window/input methods called.
+ foreach($assembly in @('UIAutomationClient','UIAutomationTypes','System.Windows.Forms')){Check-Dpi496;Add-Type -AssemblyName $assembly;$r.assemblyOrder+=,$assembly}
+ foreach($name in @('native-saveas.ps1','win32-lane.ps1')){Check-Dpi496;$source=[IO.File]::ReadAllText((Join-Path $PSScriptRoot $name));$declarations=[regex]::Matches($source,"(?s)Add-Type @'\r?\n(.*?)\r?\n'@");if($declarations.Count -ne 1){throw 'Exactly one frozen native declaration block required'};Add-Type -TypeDefinition $declarations[0].Groups[1].Value;$r.assemblyOrder+=,$name}
+ . "$PSScriptRoot/dpi-scope.ps1";$r.assemblyOrder+=,'dpi-scope.ps1';$r.host=Dpi-Host496;Persist-Dpi496;Check-Dpi496
+ $scope=[SaveAs496Dpi]::CaptureSet([IntPtr](-4),'no-input-initial',0);$r.initial=$scope.Record;Assert-DpiTransition496 $scope.Record;Check-Dpi496
+}catch{$primary=$_;$r.primaryError=$_.Exception.ToString()}finally{
+ # Restore even after an expired deadline/body error. No new thread, no retry and no alternative token.
+ try{if($scope -and $scope.PreviousRaw -ne [IntPtr]::Zero){$restored=[SaveAs496Dpi]::CaptureSet($scope.PreviousRaw,'no-input-restore',$scope.Record.nativeThreadBefore);$r.restore=$restored.Record;$r.afterRestoreRead=[SaveAs496Dpi]::Read();$r.originalGuardEquivalent=[SaveAs496Win32]::AreDpiAwarenessContextsEqual([SaveAs496Win32]::GetThreadDpiAwarenessContext(),$scope.PreviousRaw);Assert-DpiTransition496 $restored.Record $scope.Record.nativeThreadBefore;if($r.afterRestoreRead.nativeThread -ne $scope.Record.nativeThreadBefore -or !$r.originalGuardEquivalent){throw 'No-input original strict restore guard/thread failed'}}else{throw 'No valid initial returned context; baseline not established'}}catch{$cleanup+=,$_.Exception.ToString()}
+ $r.cleanupErrors=$cleanup;$r.errorOrder=Resolve-DpiErrors496 $(if($primary){$primary.Exception.ToString()}else{''}) $cleanup
+ if(!$primary -and !$cleanup.Count){try{Check-Dpi496;$r.passed=$true;$r.status='PASS_DPI_BASELINE_ONLY'}catch{$primary=$_;$r.primaryError=$_.Exception.ToString();$r.errorOrder=Resolve-DpiErrors496 $r.primaryError $cleanup}}
+ if(!$r.passed){$r.status='FAIL_DPI_BASELINE';$r.passed=$false};$r.finished=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+ try{Persist-Dpi496}catch{$cleanup+=,$_.Exception.ToString();$r.passed=$false;$r.status='FAIL_DPI_BASELINE';$r.cleanupErrors=$cleanup;$r.errorOrder=Resolve-DpiErrors496 $(if($primary){$primary.Exception.ToString()}else{''}) $cleanup;try{[Console]::Error.WriteLine(($r.errorOrder|ConvertTo-Json -Depth 10 -Compress))}catch{}}
+}
+if($primary){throw $primary};if($cleanup.Count){throw $cleanup[0]};if(!$r.passed){throw 'No-input baseline incomplete'}

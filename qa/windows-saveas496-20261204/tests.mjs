@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join,resolve,dirname,basename} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {unzipSync,zipSync,strFromU8,strToU8} from 'fflate';
-import {fixed,validateIdentity,validateRequest,validateRelease,validateProducer,validateSignature,validateNativeLane,assertCanonicalWorkflow,sha,dir} from './policy.mjs';
+import {fixed,validateIdentity,validateRequest,validateRelease,validateProducer,validateSignature,validateNativeLane,validateDpiPreflightChoice,assertCanonicalWorkflow,sha,dir} from './policy.mjs';
 import {inspect,assertExpected,assertStoredCopy} from './template-oracle.mjs';
 import {readDefault} from './case.mjs';
 import {installSaveObserver} from './save-observer.mjs';
@@ -14,6 +14,22 @@ const fixtures=JSON.parse(readFileSync(dir+'/fixtures.json'));
 const bytes=(kind,v='A')=>readFileSync(fixtures.find(f=>f.kind===kind&&f.variant===v).path);
 const r={...fixed,scope:'RELEASE496_TEMPLATE_SAVEAS_ONLY',interactionMs:600000,cleanupMs:60000,maxProcessLifetimes:6,allowBuild:false,allowMain:false,allowPublish:false,allowRetry:false,allowFeedbackSend:false,executionApproved:false};
 test('native lane must be explicitly named; no missing, Pane, ID or automatic fallback mode',()=>{validateNativeLane('UIA_VALUE_INVOKE_V1');validateNativeLane('WIN32_COMMON_FILE_DIALOG_V1');for(const mode of[undefined,null,'','automatic','Pane','1001'])assert.throws(()=>validateNativeLane(mode));});
+test('no-input DPI baseline defaults off and requires explicit boolean and Win32 lane',()=>{validateDpiPreflightChoice({});validateDpiPreflightChoice({runDpiBaselinePreflight:false});validateDpiPreflightChoice({runDpiBaselinePreflight:true,nativeDialogLane:'WIN32_COMMON_FILE_DIALOG_V1'});for(const choice of['true',1,null,{},undefined])assert.throws(()=>validateDpiPreflightChoice({runDpiBaselinePreflight:choice}));assert.throws(()=>validateDpiPreflightChoice({runDpiBaselinePreflight:true,nativeDialogLane:'UIA_VALUE_INVOKE_V1'}));});
+test('DPI diagnostics keep two existing functional setters, actual IntPtr and original strict restore guard',()=>{
+ const scope=readFileSync(dir+'/dpi-scope.ps1','utf8'),lane=readFileSync(dir+'/win32-lane.ps1','utf8'),entry=readFileSync(dir+'/dpi-preflight.ps1','utf8'),run=readFileSync(dir+'/run.mjs','utf8');
+ assert.equal((scope.match(/IntPtr previous=SetThreadDpiAwarenessContext\(requested\)/g)||[]).length,1);
+ assert.equal((lane.match(/\[SaveAs496Dpi\]::CaptureSet\(/g)||[]).length,2);
+ assert.equal((entry.match(/\[SaveAs496Dpi\]::CaptureSet\(/g)||[]).length,2);
+ assert.match(scope,/SetLastError=true/);assert.match(scope,/SetLastError\(0\);r\.lastErrorBefore=GetLastError\(\)/);
+ assert.match(scope,/r\.lastErrorCached=Marshal.GetLastWin32Error\(\);r\.lastErrorNative=GetLastError\(\)/);
+ assert.match(lane,/\$restore=\[SaveAs496Dpi\]::CaptureSet\(\$scope\.PreviousRaw,'restore',\$scope\.Record\.nativeThreadBefore\)/);
+ assert.match(lane,/AreDpiAwarenessContextsEqual\(\[SaveAs496Win32\]::GetThreadDpiAwarenessContext\(\),\$scope\.PreviousRaw\)/);
+ for(const forbidden of[/SetProcessDpi/,/new Thread\(/,/Task\.Run\(/,/Dispatcher\.Invoke/]){assert.doesNotMatch(scope,forbidden);assert.doesNotMatch(entry,forbidden);}
+ for(const forbidden of[/SendWait/,/::(?:Move|Click|Snapshot|FromHandle)\(/,/Get-Process/,/GetForegroundWindow\(/,/Start-Process/,/SetValue/,/WM_SETTEXT/])assert.doesNotMatch(entry,forbidden);
+ assert(run.indexOf('if(identity.runDpiBaselinePreflight===true)')<run.indexOf("const installer=join(out,'installer-setup.exe')"));
+ assert.match(run,/deadline=Date\.now\(\)\+prepTimeout\(5000\)/);assert.match(run,/timeout:Math\.max\(1,deadline-Date\.now\(\)\)/);
+ assert.match(entry,/\$DeadlineMs -gt \$start\+5000/);assert.match(entry,/PSEdition -cne 'Desktop'/);
+});
 test('real bundled YAML parser accepts quoted gate and rejects original colon-space and duplicate keys',()=>{const source=readFileSync(dir+'/workflow.yml.disabled','utf8');parseWorkflow(source);const original=readFileSync(dir+'/retained/fd1b-workflow.yml.disabled','utf8');assert.throws(()=>parseWorkflow(original));assert.throws(()=>parseWorkflow(source.replace('    timeout-minutes: 25','    timeout-minutes: 25\n    timeout-minutes: 26')));});
 test('real Git autocrlf checkout differs but canonical HEAD workflow is exact; changed Git blob rejected',()=>{
  const temp=mkdtempSync(join(tmpdir(),'oos-saveas496-git-')),active='.github/workflows/own.yml',reviewed='qa/reviewed.yml.disabled',bytes=readFileSync(dir+'/workflow.yml.disabled');

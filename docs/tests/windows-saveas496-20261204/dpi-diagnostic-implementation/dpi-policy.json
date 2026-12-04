@@ -1,0 +1,50 @@
+{
+  "negativeModels": [
+    "same coarse awareness but API equivalence false",
+    "previous state not equivalent to returned context",
+    "failed setter",
+    "setter skipped on wrong caller thread",
+    "last error reset absent",
+    "last error clear not observed",
+    "cached last error missing",
+    "native last error not captured",
+    "string equivalent is not an API boolean",
+    "same-thread flag false",
+    "before thread differs",
+    "after thread differs",
+    "exit thread differs",
+    "missing native thread",
+    "entire other thread differs from scope owner",
+    "invalid before context",
+    "missing before context",
+    "invalid requested context",
+    "missing requested context",
+    "invalid previousReturn context",
+    "missing previousReturn context",
+    "invalid after context",
+    "missing after context",
+    "raw opaque context omitted",
+    "coarse awareness observation omitted",
+    "missing whole transition",
+    "original outside API-equivalence false",
+    "missing initial record",
+    "missing restore record"
+  ],
+  "nativeApisInvoked": false,
+  "limits": "Pure synthetic record policy and read-only original replay; no real DPI API/thread/restore claim",
+  "originalReplay": {
+    "originalRestoreGuard": false,
+    "run": 47315891177,
+    "status": "RESTORE_UNKNOWN_FAIL",
+    "sha256": "7046c6b8159578f9f3dcdea3917e55464a84a8ec71197e2a6cd4c908017e5aaa"
+  },
+  "passed": true,
+  "positiveModels": [
+    "complete synthetic transition",
+    "different opaque flags accepted only with valid tokens and actual API-equivalence true",
+    "complete two-transition scope model",
+    "first body error and both cleanup failures retained",
+    "cleanup-only ordering retained",
+    "no-error model"
+  ]
+}

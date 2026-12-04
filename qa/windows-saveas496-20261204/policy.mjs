@@ -8,9 +8,10 @@ export const fixed=Object.freeze({version:'2026.49.6',applicationCommit:'460c5dd
 export const sha=b=>createHash('sha256').update(b).digest('hex');
 export function assertCanonicalWorkflow(canonicalGitBlob,reviewedBytes){assert(canonicalGitBlob.equals(reviewedBytes),'GitHub canonical workflow must equal reviewed disabled workflow exactly');}
 export function validateNativeLane(lane){assert(['UIA_VALUE_INVOKE_V1','WIN32_COMMON_FILE_DIALOG_V1'].includes(lane),'Explicit reviewed native dialog lane required');}
+export function validateDpiPreflightChoice(r){if(Object.hasOwn(r,'runDpiBaselinePreflight')){assert.equal(typeof r.runDpiBaselinePreflight,'boolean','Optional no-input DPI probe must be explicit boolean');if(r.runDpiBaselinePreflight)assert.equal(r.nativeDialogLane,'WIN32_COMMON_FILE_DIALOG_V1');}}
 export function validateIdentity(r){for(const[k,v]of Object.entries(fixed))assert.equal(r[k],v,k);assert.equal(r.scope,'RELEASE496_TEMPLATE_SAVEAS_ONLY');assert.equal(r.interactionMs,600000);assert.equal(r.cleanupMs,60000);assert.equal(r.maxProcessLifetimes,6);for(const p of['allowBuild','allowMain','allowPublish','allowRetry','allowFeedbackSend'])assert.equal(r[p],false,p);}
 export function validateRequest(r,{runtime=false,manifestFile,now=Date.now()}={}){
- validateIdentity(r);if(!runtime)return;
+ validateIdentity(r);validateDpiPreflightChoice(r);if(!runtime)return;
  assert.equal(r.executionApproved,true);validateNativeLane(r.nativeDialogLane);assert.match(r.nonce,/^[a-f0-9]{32}$/);const issued=Date.parse(r.issuedUtc),expiry=Date.parse(r.expiresUtc);assert(Number.isFinite(issued)&&Number.isFinite(expiry)&&issued<=now&&now<expiry&&expiry-issued<=7200000&&expiry>issued);
  assert(r.allocationReceipt&&r.queueCheck?.blocking?.length===0&&Array.isArray(r.queueCheck?.checked));assert(Math.abs(issued-Date.parse(r.queueCheck.at))<=120000,'Fresh own Windows queue check required');
  assert.match(r.frozenHarnessCommit,/^[a-f0-9]{40}$/);assert.equal(process.env.GITHUB_EVENT_NAME,'push');assert.equal(process.env.GITHUB_REF,'refs/heads/codex/windows-saveas-release496-20261204');assert.equal(manifestFile.replaceAll('\\','/'),manifestPath);
