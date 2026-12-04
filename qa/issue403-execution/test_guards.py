@@ -15,6 +15,12 @@ def positive_trace():
         rows += [{'stage':s,'owner':'h' if s.startswith('sdk.') else 'file' if s.startswith('native.') else 'proxy-api' if s.startswith('editor.') else 'store','fields':{'disposed':False,'bytes':1,'document':'doc','renderer':'render','handle':'proxy-h','status':'afgerond' if s=='shell.save.exit' else 'opgeslagen'}} for s in ['shell.save.enter','storage.request','storage.prepare.enter','storage.prepare.exit','storage.serialize.enter','editor.flush.enter','editor.flush.exit','editor.save.enter','sdk.save.enter','sdk.save.exit','editor.save.exit','editor.postprocess.exit','storage.serialize.exit','storage.write.enter','shell.write.callback','native.write.enter','native.write.exit','storage.write.exit','storage.finish','shell.save.exit']]
     for n,r in enumerate(rows,1):r['seq']=n
     return {'enabled':True,'complete':True,'lost':0,'rows':rows}
+
+def failed_trace():
+    t=positive_trace()
+    t['rows'] += [{'stage':'storage.serialize.enter','owner':'store','fields':{}},{'stage':'editor.flush.enter','owner':'proxy-api','fields':{'handle':'proxy-h'}},{'stage':'editor.flush.exit','owner':'proxy-api','fields':{}},{'stage':'editor.save.enter','owner':'proxy-api','fields':{}},{'stage':'sdk.save.enter','owner':'h','fields':{'disposed':False,'document':'doc','renderer':'render'}},{'stage':'sdk.save.error','owner':'h','fields':{},'error':{'message':'Unreachable code','stack':'at pptxrenderer_saveBytes'}}]
+    for n,r in enumerate(t['rows'],1):r['seq']=n
+    return t
 class Guards(unittest.TestCase):
     def test_closed_request(self):
         r=json.loads((HERE/'request.disabled.json').read_bytes())
@@ -60,15 +66,17 @@ class Guards(unittest.TestCase):
                     if r['stage']=='sdk.save.enter':r['owner']='foreign'
             with self.subTest(variant=variant),self.assertRaises(AssertionError):verify_trace(t)
     def test_qualified_renderer_trap_requires_full_join(self):
-        t=positive_trace()
-        t['rows'] += [{'stage':'storage.serialize.enter','owner':'store','fields':{}},{'stage':'editor.flush.enter','owner':'proxy-api','fields':{'handle':'proxy-h'}},{'stage':'editor.flush.exit','owner':'proxy-api','fields':{}},{'stage':'editor.save.enter','owner':'proxy-api','fields':{}},{'stage':'sdk.save.enter','owner':'h','fields':{'disposed':False,'document':'doc','renderer':'render'}},{'stage':'sdk.save.error','owner':'h','fields':{},'error':{'message':'Unreachable code','stack':'at pptxrenderer_saveBytes'}}]
-        for n,r in enumerate(t['rows'],1):r['seq']=n
+        t=failed_trace()
         self.assertTrue(qualified_error(t))
         for field,value in [('stack',''),('message','different')]:
             q=copy.deepcopy(t);q['rows'][-1]['error'][field]=value
             if field=='message':q['rows'][-1]['error']['stack']='generic failure'
             self.assertFalse(qualified_error(q))
         t['rows'][-1]['owner']='foreign';self.assertFalse(qualified_error(t))
+    def test_failed_call_changed_document_is_inconclusive(self):
+        t=failed_trace();[r for r in t['rows'] if r['stage']=='sdk.save.enter'][-1]['fields']['document']='different-lifetime';self.assertFalse(qualified_error(t))
+    def test_failed_call_changed_renderer_is_inconclusive(self):
+        t=failed_trace();[r for r in t['rows'] if r['stage']=='sdk.save.enter'][-1]['fields']['renderer']='different-lifetime';self.assertFalse(qualified_error(t))
     def test_completed_save_cannot_qualify_later_unrelated_error(self):
         t=positive_trace();t['rows'].append({'seq':len(t['rows'])+1,'stage':'sdk.save.error','owner':'h','fields':{},'error':{'message':'unreachable','stack':'at saveBytes'}})
         self.assertFalse(qualified_error(t))

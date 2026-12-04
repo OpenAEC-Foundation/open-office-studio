@@ -81,7 +81,14 @@ def qualified_error(t):
         if r.get('stage')!='sdk.save.error' or not isinstance(stack,str) or not stack.strip() or 'unreachable' not in message or 'savebytes' not in message:continue
         starts=[p for p in rows if p.get('stage')=='storage.serialize.enter' and p['seq']<r['seq']]
         if not starts:continue
-        try:sdk_invocation(rows,starts[-1],r,True);return True
+        try:
+            current=sdk_invocation(rows,starts[-1],r,True)
+            for prior in [p for p in rows if p['stage']=='sdk.save.enter' and p['owner']==current['nativeHandle'] and p['seq']<current['sdkSave']]:
+                previous_starts=[p for p in rows if p['stage']=='storage.serialize.enter' and p['seq']<prior['seq']];assert previous_starts
+                previous_end=next((p for p in rows if prior['seq']<p['seq']<starts[-1]['seq'] and p['stage']=='storage.serialize.exit' and p['owner']==previous_starts[-1]['owner']),None);assert previous_end
+                previous=sdk_invocation(rows,previous_starts[-1],previous_end)
+                assert all(current[k]==previous[k] for k in ('nativeApi','nativeHandle','facadeApi','facadeHandle','document','renderer')),'inconsistent failed SDK lifetime'
+            return True
         except (AssertionError,KeyError,TypeError):continue
     return False
 def validate_document(path,source,digest,text):

@@ -1,8 +1,8 @@
 {
   "schema": "issue403-harness-preparation-v1",
-  "pureGuardTests": 26,
+  "pureGuardTests": 28,
   "guardExitCode": 0,
-  "guardOutputSha256": "3d7a9c3d4fbab398e2059d8a76e8dd7de299559f4d766a4c56f718a705a1f23a",
+  "guardOutputSha256": "1380aa4c86f983d307962f45d66233557bde10283a8e8c8c30b55a206292743f",
   "yamlExitCode": 0,
   "yamlOutputSha256": "8d61f3be023a1b6794827beb0d9b983c3fe3eb403c8e2d1934295ea4546d53e2",
   "fullProjectTypecheckReceiptSha256": "e1c25f684de1a66935c863c561a5903aa8b66c882fd9581f4bfd031dc393e1bc",
@@ -19,6 +19,9 @@
   "notes": "Pure tests use explicit synthetic context dictionaries, never environment spoof or native/SDK entrypoints.",
   "traceReview455NegativesRejected": 4,
   "unchangedApplicationSource": true,
-  "pending": "Independent corrected-harness review and actual Linux allocation; prior controller/cleanup20manifest/YAML/clock checks passed in retained751288review",
-  "historicalChangesRequiredReceiptSha256": "751288e8bc13ad3a1c6cb1f51ee974e82273bb069c18d7c9ac65de6893ffe5c1"
+  "pending": "Independent final error-lifetime delta review and actual Linux allocation; unchanged source/controller/clock prior reviews retained",
+  "historicalChangesRequiredReceiptSha256": "751288e8bc13ad3a1c6cb1f51ee974e82273bb069c18d7c9ac65de6893ffe5c1",
+  "traceReviewBed34ErrorLifetimeNegativesRejected": 2,
+  "qualifiedStableLifetimePositiveRetained": true,
+  "historicalBed34ChangesRequiredReceiptSha256": "e851be0b60131cea59ddf2cf0e2ae8a48b71552de736dc0e52118620b2296f24"
 }
