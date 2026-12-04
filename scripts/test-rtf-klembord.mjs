@@ -243,6 +243,105 @@ async function plakDiaTekstInWerkblad(browser) {
   }
 }
 
+async function plakWriterTekstInEditors(browser) {
+  const context = await browser.newContext({
+    permissions: ["clipboard-read", "clipboard-write"],
+  });
+  try {
+    const parts = unzipSync(await readFile("public/templates/nieuw.docx"));
+    const file = "word/document.xml";
+    const xml = strFromU8(parts[file]);
+    parts[file] = strToU8(
+      xml.replace(
+        /<w:body>[\s\S]*?<w:sectPr/,
+        "<w:body><w:p><w:r><w:rPr><w:b/></w:rPr><w:t>North example</w:t></w:r></w:p><w:p><w:r><w:rPr><w:i/></w:rPr><w:t>South example</w:t></w:r></w:p><w:sectPr",
+      ),
+    );
+    const page = await openBestand(context, "docx", {
+      name: "Source.docx",
+      mimeType: "application/octet-stream",
+      buffer: Buffer.from(zipSync(parts)),
+    });
+    const canvas = page.locator(".canvas-page").first();
+    await canvas.waitFor();
+    await page.waitForLoadState("networkidle");
+    const bounds = await canvas.boundingBox();
+    await page.mouse.click(bounds.x + 120, bounds.y + 105);
+    await page.locator("[data-testid=yrs-input]:visible").first().focus();
+    await page.keyboard.press("Control+a");
+    await page.keyboard.press("Control+c");
+    const clipboard = await page.evaluate(async () => {
+      const [item] = await navigator.clipboard.read();
+      return {
+        html: await (await item.getType("text/html")).text(),
+        text: await (await item.getType("text/plain")).text(),
+      };
+    });
+    assert.equal(clipboard.text, "North example\nSouth example");
+    assert.match(clipboard.html, /font-weight:bold/);
+    assert.match(clipboard.html, /font-style:italic/);
+
+    const sheet = await openBestand(context, "xlsx");
+    await sheet.bringToFront();
+    const cell = sheet.locator(".rekenblad-naamvak:visible");
+    await cell.fill("C3");
+    await cell.press("Enter");
+    await sheet.keyboard.press("Control+v");
+    await sheet.locator(".office-tab.is-gewijzigd").waitFor();
+    const xlsx = await import("@betteroffice/xlsx");
+    await xlsx.initWasm(
+      await readFile("vendor/rekenbladengine/xlsx_wasm_bg.wasm"),
+    );
+    const workbook = xlsx.openWorkbook(await opslaanAls(sheet));
+    try {
+      assert.equal(workbook.cell(0, 2, 2).input, "North example");
+      assert.equal(workbook.selectionFormatting(0, "C3").bold, true);
+      assert.equal(workbook.cell(0, 3, 2).input, "South example");
+      assert.equal(workbook.selectionFormatting(0, "C4").italic, true);
+    } finally {
+      workbook.dispose();
+    }
+    const slide = await openBestand(context, "pptx");
+    await slide.bringToFront();
+    const surface = slide
+      .locator("[data-testid=pptx-slide-canvas]:visible")
+      .first();
+    await surface.waitFor();
+    await slide.waitForLoadState("networkidle");
+    const rect = await surface.boundingBox();
+    await slide.mouse.click(
+      rect.x + rect.width * 0.94,
+      rect.y + rect.height * 0.92,
+    );
+    await slide.keyboard.press("Control+v");
+    await slide.locator(".office-tab.is-gewijzigd").waitFor();
+    const saved = strFromU8(
+      unzipSync(await opslaanAls(slide))["ppt/slides/slide1.xml"],
+    );
+    const runs = await slide.evaluate((xml) => {
+      const doc = new DOMParser().parseFromString(xml, "text/xml");
+      return [...doc.getElementsByTagNameNS("*", "r")].map((r) => ({
+        text: r.getElementsByTagNameNS("*", "t")[0]?.textContent,
+        bold: r.getElementsByTagNameNS("*", "rPr")[0]?.getAttribute("b"),
+        italic: r.getElementsByTagNameNS("*", "rPr")[0]?.getAttribute("i"),
+      }));
+    }, saved);
+    assert.match(
+      String(runs.find((r) => r.text === "North example")?.bold),
+      /^(?:true|1)$/,
+    );
+    assert.match(
+      String(runs.find((r) => r.text === "South example")?.italic),
+      /^(?:true|1)$/,
+    );
+    console.log(
+      "OK: actual Writer clipboard preserves distinct paragraph formatting in saved Spreadsheet and Presentation files",
+    );
+  } finally {
+    await context.close();
+  }
+}
+
 async function plakExterneAfbeelding(browser) {
   const context = await browser.newContext({
     viewport: { width: 1440, height: 1000 }, permissions: ["clipboard-read", "clipboard-write"],
@@ -361,6 +460,7 @@ try {
   browser = await chromium.launch();
   await plakWerkbladInEditors(browser);
   await plakDiaTekstInWerkblad(browser);
+  await plakWriterTekstInEditors(browser);
   await plakExterneAfbeelding(browser);
   await plakPlatteTekst(browser);
   {
