@@ -197,7 +197,7 @@ async function routesUitManifest(perPad) {
     return s;
   };
   const entry = Object.keys(m).find((k) => m[k].isEntry);
-  const dyn = (patroon) => Object.keys(m).find((k) => m[k].isDynamicEntry && patroon.test(k + " " + m[k].file));
+  const chunk = (patroon) => Object.keys(m).find((k) => patroon.test(m[k].file));
   const eerste = sluiting(entry);
   const eersteBestanden = new Set(["index.html", ...bestandenVan(eerste, false)]);
   // CSS-fonts van de entry (Inter/Space Grotesk, alle subsets): de browser haalt alleen wat hij nodig heeft.
@@ -216,7 +216,9 @@ async function routesUitManifest(perPad) {
     rekenblad: { bestanden: [...nieuwVan(editorSleutel), ...wasmVan(/xlsx_wasm/)], opmerking: "gedeelde editorchunk + XLSX-WASM" },
     presentatie: { bestanden: [...nieuwVan(editorSleutel), ...wasmVan(/pptx_wasm/)], opmerking: "gedeelde editorchunk + PPTX-WASM" },
     notities: { bestanden: nieuwVan(notitieSleutel), opmerking: "NotitiesStudio-chunk met statische imports en CSS" },
-    database: { bestanden: worker, opmerking: "DatabaseStudio zit in de entry; bij openen van een bestand komen de databaseworker en de mdb-reader-chunk erbij" },
+    email: { bestanden: nieuwVan(chunk(/\/EmailStudio-[^/]+\.js$/)), opmerking: "Email Studio met statische imports en CSS" },
+    agenda: { bestanden: [...new Set([...nieuwVan(chunk(/\/EmailStudio-[^/]+\.js$/)), ...nieuwVan(chunk(/\/Agenda-[^/]+\.js$/))])], opmerking: "Email Studio en de agendachunk met hun statische imports en CSS" },
+    database: { bestanden: [...new Set([...nieuwVan(chunk(/\/DatabaseStudio-[^/]+\.js$/)), ...worker])], opmerking: "Database Studio met statische imports, CSS en databaseworker" },
   };
   for (const r of Object.values(routes)) r.som = som(r.bestanden.map((f) => perPad[f]).filter(Boolean));
   routes.eerste.somMetAlleFontsubsets = som([...routes.eerste.bestanden, ...eersteFontsMax].map((f) => perPad[f]).filter(Boolean));
@@ -287,6 +289,8 @@ async function rssVan(pids) {
 async function browserScenario(chrome, basis, scenario, perPad) {
   const profiel = await mkdtemp(join(os.tmpdir(), "bundelmeting-chrome-"));
   const proces = spawn(chrome, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profiel}`, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--disable-default-apps", "--window-size=1440,900", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+  let sampler, boomVerversen;
+  try {
   const wsUrl = await new Promise((k, f) => {
     let buf = "";
     const t = setTimeout(() => f(new Error("Chromium start niet")), 20000);
@@ -332,8 +336,8 @@ async function browserScenario(chrome, basis, scenario, perPad) {
   const pids = () => rssBoom(proces.pid);
   let piek = 0, boom = pids();
   const basisRss = await rssVan(boom);
-  const sampler = setInterval(async () => { piek = Math.max(piek, await rssVan(boom)); }, 100);
-  const boomVerversen = setInterval(() => { boom = pids(); }, 1000);
+  sampler = setInterval(async () => { piek = Math.max(piek, await rssVan(boom)); }, 100);
+  boomVerversen = setInterval(() => { boom = pids(); }, 1000);
   const evalueer = async (expr) => (await cdp.send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true })).result.value;
   const wachtStil = async (stil = 1500, max = 90000) => {
     const t0 = performance.now();
@@ -387,7 +391,7 @@ async function browserScenario(chrome, basis, scenario, perPad) {
           // Database: bestand via het verborgen invoerveld aanbieden (geen dialoog in headless).
           await new Promise((k) => setTimeout(k, 500));
           const { root } = await cdp.send("DOM.getDocument", { depth: -1 });
-          const { nodeId } = await cdp.send("DOM.querySelector", { nodeId: root.nodeId, selector: 'input[type=file][accept=".mdb,.accdb"]' });
+          const { nodeId } = await cdp.send("DOM.querySelector", { nodeId: root.nodeId, selector: 'input[type=file][accept*=".mdb"][accept*=".accdb"]' });
           await cdp.send("DOM.setFileInputFiles", { nodeId, files: [resolve(scenario.bestand)] });
         }
       }, fase);
@@ -397,12 +401,17 @@ async function browserScenario(chrome, basis, scenario, perPad) {
       }
     }
   }
-  clearInterval(sampler); clearInterval(boomVerversen);
-  proces.kill("SIGTERM");
-  await new Promise((k) => proces.on("exit", k));
-  await new Promise((k) => setTimeout(k, 500));
-  await rm(profiel, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }).catch(() => {});
   return { scenario: scenario.naam, basisRssMiB: +(basisRss / 1048576).toFixed(0), metingen };
+  } finally {
+    clearInterval(sampler);
+    clearInterval(boomVerversen);
+    if (proces.exitCode === null && proces.signalCode === null) {
+      const gesloten = new Promise((klaar) => proces.once("exit", klaar));
+      proces.kill("SIGTERM");
+      await gesloten;
+    }
+    await rm(profiel, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }).catch(() => {});
+  }
 }
 async function meetBrowser(chrome, perPad, herhaal) {
   const srv = await statischeServer(DIST);
@@ -417,8 +426,9 @@ async function meetBrowser(chrome, perPad, herhaal) {
     { id: "rekenblad-vb", naam: "Rekenblad (voorbeeld)", klik: ".start-voorbeeldbestand.module-xlsx" },
     { id: "presentatie-vb", naam: "Presentatie (voorbeeld)", klik: ".start-voorbeeldbestand.module-pptx" },
     { id: "notities", naam: "Notities", klik: ".start-notities" },
-    { id: "database", naam: "Database (paneel)", klik: 'button[aria-label="Database Studio (experimenteel)"]' },
-    ...(mdb ? [{ id: "database-mdb", naam: "Database (MDB openen)", klik: 'button[aria-label="Database Studio (experimenteel)"]', bestand: mdb }] : []),
+    { id: "email", naam: "Email Studio", klik: ".start-email" },
+    { id: "database", naam: "Database (paneel)", klik: 'button[aria-label="Database Studio"]' },
+    ...(mdb ? [{ id: "database-mdb", naam: "Database (MDB openen)", klik: 'button[aria-label="Database Studio"]', bestand: mdb }] : []),
   ];
   const filter = arg("scenario");
   const gekozen = typeof filter === "string" ? scenario.filter((s) => filter.split(",").includes(s.id)) : scenario;
