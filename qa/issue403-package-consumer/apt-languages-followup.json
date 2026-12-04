@@ -1,0 +1,31 @@
+{
+  "schema": "issue403-apt-languages-dump-closure-v1",
+  "actualRun": 47344581870,
+  "originalRunRemains": "FAIL",
+  "actualRawDumpSha256": "012212ac3efe49210e4e9901977b9b7a4daa696121c69ddcb1926f4e67d6ad1b",
+  "onlyRuntimeFunctionChanged": "verify_dump",
+  "recognizedExactSubtree": [
+    "Acquire::Languages \"\";",
+    "Acquire::Languages:: \"none\";"
+  ],
+  "unknownExtraMissingDuplicateScalarAndSecurityMutationsRefused": true,
+  "primaryDefinition": "https://manpages.ubuntu.com/manpages/jammy/man5/apt.conf.5.html",
+  "sourceMeaning": "Languages is a list; none selects no Translation files. Actual retained APT output is the representation evidence; no internal canonicalization function is claimed.",
+  "tests": {
+    "test_contracts.py": {
+      "passed": 29,
+      "rawSha256": "1b138bc34e3b3f52f772db4e6b676aa510497e1c89dcdab963274ec12d20be44"
+    },
+    "test_apt_scope.py": {
+      "passed": 11,
+      "rawSha256": "aebb7c934dd62d1518d0c8568fe2ea95694e3ddd9ddb23383ec09587f56163d6"
+    },
+    "test_actual_dump.py": {
+      "passed": 5,
+      "rawSha256": "58b032685525d10d7eb33fd2372272386f46edcc924c4d9126737cda17608793"
+    }
+  },
+  "sameControllerSourceNativeIndexBudget": true,
+  "newAPTOrHostRun": false,
+  "executionApproved": false
+}

@@ -49,7 +49,12 @@ def apt_argv(scope,tool,args):
 def verify_dump(scope,raw):
     verify_scope(scope);actual={}
     for key,value in re.findall(r'^([^\s]+) "([^"\n]*)";$',raw.decode('utf-8'),re.M):actual.setdefault(key.lower(),[]).append(value)
-    for key,value in scope['values'].items():assert actual.get(key.lower())==[value],key
+    for key,value in scope['values'].items():
+        if key=='Acquire::Languages':
+            assert value=='none' and actual.get(key.lower())==[''],key
+            children={k:v for k,v in actual.items() if k.startswith(key.lower()+'::')}
+            assert children=={'acquire::languages::':['none']},'unexpected Languages subtree'
+        else:assert actual.get(key.lower())==[value],key
 
 def lists_inventory(scope):
     verify_scope(scope);root=pathlib.Path(scope['base'])/'state/lists';result={}

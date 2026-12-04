@@ -37,7 +37,7 @@ class OwnedAPTTests(unittest.TestCase):
         v=self.scope['values'];self.assertEqual(v['Dir::State::status'],'/var/lib/dpkg/status');self.assertEqual(v['Acquire::Check-Valid-Until'],'true');self.assertEqual(v['Acquire::AllowInsecureRepositories'],'false');self.assertEqual(v['APT::Get::AllowUnauthenticated'],'false');self.assertEqual(v['APT::Update::Error-Mode'],'any')
         for key in ['Dir::State::lists','Dir::Cache','Dir::Cache::archives','Dir::Cache::pkgcache','Dir::Cache::srcpkgcache','Dir::Etc::parts','Dir::Etc::sourceparts']:self.assertTrue(v[key].startswith(pathlib.Path(self.scope['base']).as_posix()+'/'))
     def test_effective_dump_exact_values_only(self):
-        raw=''.join(k+' "'+v+'";\n' for k,v in self.scope['values'].items()).encode();verify_dump(self.scope,raw)
+        raw=''.join((k+' "";\n'+k+':: "none";\n') if k=='Acquire::Languages' else k+' "'+v+'";\n' for k,v in self.scope['values'].items()).encode();verify_dump(self.scope,raw)
         for changed in [raw.replace(b'Acquire::AllowInsecureRepositories "false"',b'Acquire::AllowInsecureRepositories "true"'),raw+b'Dir::State::lists "/var/lib/apt/lists";\n']:
             with self.assertRaises(AssertionError):verify_dump(self.scope,changed)
     def test_lists_can_only_be_fresh_owned_files(self):
