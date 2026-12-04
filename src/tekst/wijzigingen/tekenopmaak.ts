@@ -92,7 +92,7 @@ const bytesGelijk = (a: Uint8Array, b: Uint8Array) => {
   for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
   return true;
 };
-function andereDelenGelijk(a: Uint8Array, b: Uint8Array, hoofdpakket: string) {
+export function andereDelenGelijk(a: Uint8Array, b: Uint8Array, hoofdpakket: string) {
   const za = zipDelen(a),
     zb = zipDelen(b);
   if (!za || !zb) return false;

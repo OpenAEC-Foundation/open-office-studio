@@ -178,8 +178,28 @@ function breedteLaatsteSectie(e: Engine) {
   return 9026;
 }
 
+function breedteInCel(e: Engine, verhaal: string): number | null {
+  const cel = actueleCel(e.sessie, verhaal);
+  if (cel) {
+    const { payload } = tabelEmbed(e.sessie, cel);
+    const eigenschappen = payload.rows[cel.row].cells.find((c) => c.story === verhaal)?.tcPr;
+    const span = Math.max(1, Number(eigenschappen?.colspan ?? 1));
+    const breedtes = huidigeBreedtes(payload).slice(cel.column, cel.column + span);
+    if (breedtes.length === span) {
+      const marges = eigenschappen?.margins as Partial<Marges> | undefined;
+      const standaard = payload.tblPr?.cellMargins as Partial<Marges> | undefined;
+      const inhoud = breedtes.reduce((som, breedte) => som + breedte, 0)
+        - (marges?.left ?? standaard?.left ?? 108) - (marges?.right ?? standaard?.right ?? 108);
+      return Math.max(0, inhoud);
+    }
+  }
+  return null;
+}
+
 /** Beschikbare tekstbreedte (twips) op de pagina waar de tabel staat. */
 export function beschikbareBreedte(e: Engine, loc: TabelLoc) {
+  const celbreedte = breedteInCel(e, loc.story);
+  if (celbreedte !== null) return celbreedte;
   const eersteCel = tabelEmbed(e.sessie, loc).payload.rows[0]?.cells[0]?.story;
   for (const p of paginasVan(e)) {
     if (eersteCel && p.fragments.some((f) => f.kind === "table" && f.blockId?.endsWith(`:${eersteCel}`)) && p.size && p.margins)
@@ -198,20 +218,8 @@ export function breedteBijCursor(e: Engine) {
   const head = e.sessie.selection()?.head;
   // Alleen het verhaal van de cursor telt: de sessie onthoudt een celselectie
   // ook nadat de cursor de tabel heeft verlaten.
-  const cel = head && actueleCel(e.sessie, head.story);
-  if (cel) {
-    const { payload } = tabelEmbed(e.sessie, cel);
-    const eigenschappen = payload.rows[cel.row].cells.find((c) => c.story === head.story)?.tcPr;
-    const span = Math.max(1, Number(eigenschappen?.colspan ?? 1));
-    const breedtes = huidigeBreedtes(payload).slice(cel.column, cel.column + span);
-    if (breedtes.length === span) {
-      const marges = eigenschappen?.margins as Partial<Marges> | undefined;
-      const standaard = payload.tblPr?.cellMargins as Partial<Marges> | undefined;
-      const inhoud = breedtes.reduce((som, breedte) => som + breedte, 0)
-        - (marges?.left ?? standaard?.left ?? 108) - (marges?.right ?? standaard?.right ?? 108);
-      return Math.max(MIN_KOLOM, inhoud);
-    }
-  }
+  const celbreedte = head && breedteInCel(e, head.story);
+  if (celbreedte != null) return celbreedte;
   const positie = head ? e.weergave.yrsLocToDisplayPosition(head) : null;
   return tekstbreedteOpPagina(paginasVan(e), positie) ?? breedteLaatsteSectie(e);
 }
@@ -251,14 +259,15 @@ export async function tabelInvoegen(ref: DocxEditorRef | null, rijen: number, ko
 }
 
 /** Of een geplakte tabel hier als echte tabel kan komen (anders plakt de engine tekst). */
-export function kanTabelPlakken(ref: DocxEditorRef | null) {
+export function kanTabelPlakken(ref: DocxEditorRef | null, kolommen: number) {
   try {
     const e = engine(ref);
     if (!e.ref.commands.getState("insertTable").enabled) return false;
     if (e.ref.commands.getState("editingMode").value === "suggesting") return false;
     const sel = e.sessie.selection();
-    // In een cel zou het een geneste tabel worden; die tekent de engine nog niet goed.
-    return !!sel && sel.anchor.story === sel.head.story && !actueleCel(e.sessie, sel.head.story);
+    if (!sel || sel.anchor.story !== sel.head.story) return false;
+    const breedte = breedteInCel(e, sel.head.story);
+    return breedte === null || breedte >= MIN_KOLOM * kolommen;
   } catch {
     return false;
   }
