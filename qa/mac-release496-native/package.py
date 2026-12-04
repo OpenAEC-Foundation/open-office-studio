@@ -72,7 +72,10 @@ def quarantine(app):
 
 
 IDENTITY_FIELDS=['identifier','version','bundleVersion','infoSha256','executableSha256','inventorySha256','inventoryEntries','quarantineSha256','actualArchitecture',
- 'signatureType','signatureVerificationPassed','notarized','hardenedRuntime','teamIdentifier','certificateAuthorities','certificateSha256','codeDirectoryHashFull','entitlementsStdoutSha256','entitlementsStdoutBytes','parsedEntitlements','entitlementsObservation']
+ 'signatureType','signatureVerificationPassed','notarized','hardenedRuntime','teamIdentifier','certificateAuthorities','certificateSha256','codeDirectoryHashFull','entitlementsStdoutSha256','entitlementsStdoutBytes','parsedEntitlements','entitlementsObservation',
+ 'leafDerSha256','leafSubjectCommonName','leafSubjectOrganizationalUnit','leafSubjectUserId','leafDerByteIdenticalToReference','signerReferenceSha256']
+# Assessor display availability is recorded per phase. It is not a payload
+# identity field; every present origin must still match the exact same DER CN.
 
 def same_identity(before,after):
     require(all(before[k]==after[k] for k in IDENTITY_FIELDS),'Actual signed mounted/copied/post identity changed')
@@ -106,7 +109,7 @@ def qualify(app,commands,phase):
     certificates=[]
     for i in range(len(files)):
         path=folder/('certificate'+str(i));require(path.is_file() and not path.is_symlink() and 0<path.stat().st_size<=128*1024,'Actual bounded regular certificate DER required');certificates.append(digest(path))
-    signing=classify(app,info['CFBundleIdentifier'],verify['exitCode'],display['exitCode'],(so+se).decode('utf-8',errors='strict'),assess['exitCode'],(go+ge).decode('utf-8',errors='strict'),staple['exitCode'],ent['exitCode'],eo,ee,certificates)
+    signing=classify(app,info['CFBundleIdentifier'],verify['exitCode'],display['exitCode'],(so+se).decode('utf-8',errors='strict'),assess['exitCode'],(go+ge).decode('utf-8',errors='strict'),staple['exitCode'],ent['exitCode'],eo,ee,certificates,(folder/'certificate0').read_bytes())
     after=full_inventory(app,time.monotonic()+max(0,min(180,float(os.environ['OOS_WORK_UNTIL'])-time.time())))
     require(inv==after,'App changed during read-only signature qualification')
     require(q==quarantine(app),'Quarantine changed during read-only signature qualification')
