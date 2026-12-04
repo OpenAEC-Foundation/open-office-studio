@@ -1,0 +1,773 @@
+{
+  "status": "PROPOSAL_ONLY_SOURCE_REVIEW_REQUIRED",
+  "executionApproved": false,
+  "implementationApproved": false,
+  "hostApproved": false,
+  "proposedRequestField": {
+    "nativeDialogLane": "WIN32_COMMON_FILE_DIALOG_V1"
+  },
+  "automaticFallback": false,
+  "source": {
+    "app": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+    "qa": "6ba70d64122072976c5b1aeae5952c021ed55f87",
+    "helperPath": "qa/windows-saveas496-20261204/native-saveas.ps1",
+    "helperSha256": "6dde2354e334260fc901e11d4cb5ccdf5882a80d8dcbfdf442734e601065eb48"
+  },
+  "retainedAudit": {
+    "path": "docs/tests/windows-saveas496-20261204/attempt-47307900560/raw/docx-native-saveas.json.gz",
+    "uncompressedSha256": "26361bba261ed277d4e306e7a1695e1be4227fb2c77829638cf2e1510cae997b",
+    "audits": 28
+  },
+  "lastActual": {
+    "modal": {
+      "ownerChain": [],
+      "visible": true,
+      "class": "#32770",
+      "pid": 9356,
+      "title": "Save as",
+      "hwnd": 196644
+    },
+    "foreground": 196644,
+    "nativeFocus": {
+      "hwnd": 66294,
+      "inModal": true,
+      "pid": 9356
+    },
+    "semanticHost": {
+      "nativePid": 9356,
+      "automationId": "FileNameControlHost",
+      "nativeInModal": true,
+      "accessKey": "Alt+n",
+      "value": null,
+      "ancestors": [
+        "9356,264078960,422",
+        "9356,269294704,422",
+        "42,66252",
+        "42,66250",
+        "42,196644"
+      ],
+      "framework": "DirectUI",
+      "providerPid": 9356,
+      "name": "File name:",
+      "class": "AppControlHost",
+      "valuePattern": false,
+      "nativeHwnd": 66290,
+      "hasFocus": false,
+      "type": "Pane",
+      "offscreen": false,
+      "password": false,
+      "invokePattern": false,
+      "enabled": true,
+      "readonly": true,
+      "labeledBy": "9356,269291376,422",
+      "runtimeId": "42,66290"
+    },
+    "label": {
+      "nativePid": 0,
+      "automationId": "SaveDialogLabel",
+      "nativeInModal": false,
+      "accessKey": "Alt+n",
+      "value": "",
+      "ancestors": [
+        "9356,264078960,422",
+        "9356,269294704,422",
+        "42,66252",
+        "42,66250",
+        "42,196644"
+      ],
+      "framework": "DirectUI",
+      "providerPid": 9356,
+      "name": "File name:",
+      "class": "CIDLabel",
+      "valuePattern": true,
+      "nativeHwnd": 0,
+      "hasFocus": false,
+      "type": "Text",
+      "offscreen": false,
+      "password": false,
+      "invokePattern": false,
+      "enabled": true,
+      "readonly": true,
+      "labeledBy": "",
+      "runtimeId": "9356,269291376,422"
+    },
+    "field": {
+      "nativePid": 9356,
+      "automationId": "1001",
+      "nativeInModal": true,
+      "accessKey": "",
+      "value": null,
+      "ancestors": [
+        "42,66290",
+        "9356,264078960,422",
+        "9356,269294704,422",
+        "42,66252",
+        "42,66250",
+        "42,196644"
+      ],
+      "framework": "Win32",
+      "providerPid": 9356,
+      "name": "Qualified New docx",
+      "class": "Edit",
+      "valuePattern": false,
+      "nativeHwnd": 66294,
+      "hasFocus": true,
+      "type": "Pane",
+      "offscreen": false,
+      "password": false,
+      "invokePattern": false,
+      "enabled": true,
+      "readonly": true,
+      "labeledBy": "",
+      "runtimeId": "42,66294"
+    },
+    "nativeHost": {
+      "pid": 9356,
+      "hwnd": 66290,
+      "parentChain": [
+        66288,
+        66252,
+        66250,
+        196644
+      ],
+      "visible": true,
+      "title": "",
+      "id": 0,
+      "enabled": true,
+      "class": "ComboBox"
+    },
+    "nativeField": {
+      "pid": 9356,
+      "hwnd": 66294,
+      "parentChain": [
+        66290,
+        66288,
+        66252,
+        66250,
+        196644
+      ],
+      "visible": true,
+      "title": "",
+      "id": 1001,
+      "enabled": true,
+      "class": "Edit"
+    },
+    "save": {
+      "nativePid": 9356,
+      "automationId": "1",
+      "nativeInModal": true,
+      "accessKey": "",
+      "value": null,
+      "ancestors": [
+        "42,196644"
+      ],
+      "framework": "Win32",
+      "providerPid": 9356,
+      "name": "Save",
+      "class": "Button",
+      "valuePattern": false,
+      "nativeHwnd": 66202,
+      "hasFocus": false,
+      "type": "Pane",
+      "offscreen": false,
+      "password": false,
+      "invokePattern": false,
+      "enabled": true,
+      "readonly": true,
+      "labeledBy": "",
+      "runtimeId": "42,66202"
+    },
+    "nativeSave": {
+      "pid": 9356,
+      "hwnd": 66202,
+      "parentChain": [
+        196644
+      ],
+      "visible": true,
+      "title": "&Save",
+      "id": 1,
+      "enabled": true,
+      "class": "Button"
+    }
+  },
+  "allAuditObservations": [
+    {
+      "at": 1796377184092,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377184912,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377185372,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377185866,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377186319,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377186831,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377187313,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377187788,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377188280,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377188815,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377189313,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377189795,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377190299,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377190789,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377191269,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377191778,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377192294,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377192786,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377193283,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377193784,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377194300,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377194820,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377195341,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377195861,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377196384,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377196899,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377197423,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    },
+    {
+      "at": 1796377197942,
+      "complete": true,
+      "modal": 196644,
+      "foreground": 196644,
+      "nativeFocus": {
+        "hwnd": 66294,
+        "inModal": true,
+        "pid": 9356
+      },
+      "hostCount": 1,
+      "hostNativeHwnd": 66290,
+      "fieldClass": "Edit",
+      "fieldUiaType": "Pane",
+      "fieldValuePattern": false,
+      "saveCount": 1,
+      "saveNativeHwnd": 66202,
+      "saveUiaType": "Pane",
+      "saveInvokePattern": false
+    }
+  ],
+  "alreadyProven": "Owned exact modal/foreground/focused native Edit below labelled filename host and owned native Save; provider type/patterns missing. Numeric HWNDs/IDs are retained-instance observations, never future pins.",
+  "missingBeforeReadiness": [
+    "Native GWL_STYLE/EXSTYLE",
+    "SendMessageTimeout WM_GETTEXT actual initial filename and full target readback",
+    "EM_GETSEL actual full selection after real CtrlA",
+    "Button client/screen rectangle and explicit physical DPI coordinate contract",
+    "WindowFromPhysicalPoint + GetPhysicalCursorPos own button hit immediately before one pointer click",
+    "Input modifier/button state and complete SendInput result",
+    "All functional save/XML/full-exit/newPID criteria"
+  ],
+  "limits": [
+    "UIA readonly=true here is a no-ValuePattern sentinel, not native ES_READONLY evidence",
+    "UIA.Name filename is not WM_GETTEXT",
+    "WebView screenshot is not an OS dialog image",
+    "Underlying provider cause unknown",
+    "No runtimecode/host/request has changed"
+  ],
+  "proposalDocument": "qa/windows-saveas496-20261204/WIN32-LANE-PROPOSAL.md"
+}
