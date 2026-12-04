@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 const root=resolve(fileURLToPath(new URL('../..',import.meta.url)));
-const qa=join(root,'qa/issue403-observability'),out=join(root,'docs/tests/issue403-observer-stack-followup-20261204');mkdirSync(out,{recursive:true});
+const qa=join(root,'qa/issue403-observability'),out=join(root,'docs/tests/issue403-observer-eol-followup-20261204');mkdirSync(out,{recursive:true});
 const tsPath=resolve(root,'../open-office-studio/node_modules/.pnpm/typescript@5.9.3/node_modules/typescript/lib/typescript.js');
 const ts=(await import('file:///'+tsPath.replaceAll('\\','/'))).default;
 const sha=b=>createHash('sha256').update(b).digest('hex');
@@ -45,7 +45,10 @@ const disposeMethod=traced.slice(disposeStart,disposeEnd);
 check('transformed dispose frees renderer/document once and records actual completion',()=>{const r=createSaveTrace(true),calls=[];const api=new Function('qaSaveTrace','qaSaveTraceId','O','a','l','E','i','s','h','U','D',`return ({${disposeMethod}});`)(r.record,r.id,{}, {free(){calls.push('document');}},{free(){calls.push('renderer');}},false,[],new Map(),[],false,e=>e);api.dispose();api.dispose();assert.deepEqual(calls,['renderer','document']);assert.deepEqual(r.read().rows.map(e=>e.stage),['sdk.dispose.enter','sdk.dispose.exit','sdk.dispose.enter']);assert.equal(r.read().rows.at(-1).fields.alreadyDisposed,true);});
 check('transformed dispose keeps original first error normalization and frees both',()=>{const r=createSaveTrace(true),error=new Error('free failure'),wrapped=new Error('wrapped'),calls=[];let normalizations=0;const api=new Function('qaSaveTrace','qaSaveTraceId','O','a','l','E','i','s','h','U','D',`return ({${disposeMethod}});`)(r.record,r.id,{}, {free(){calls.push('document');}},{free(){calls.push('renderer');throw error;}},false,[],new Map(),[],false,e=>{assert.equal(e,error);normalizations++;return wrapped;});assert.throws(()=>api.dispose(),e=>e===wrapped);assert.deepEqual(calls,['renderer','document']);assert.equal(normalizations,1);assert.equal(r.read().rows.at(-1).fields.failed,true);assert.equal(r.read().rows.at(-1).error.stack,error.stack);});
 // Reconstruct proposed patch in memory; no app files are written/applied.
-const patch=readFileSync(join(qa,'instrumentation.proposed.patch'),'utf8'),parts=patch.split(/^diff --git /m).slice(1),sources=[];
+function canonicalPatch(bytes){assert.equal(bytes.includes(13),false,'QA patch must contain canonical LF bytes; refuse EOL normalization');return bytes.toString('utf8');}
+const patch=canonicalPatch(readFileSync(join(qa,'instrumentation.proposed.patch'))),parts=patch.split(/^diff --git /m).slice(1),sources=[];
+check('patch input is exact LF bytes',()=>assert.equal(sha(patch),JSON.parse(readFileSync(join(qa,'proposal.json'),'utf8')).patchSha256));
+check('CRLF patch is rejected without normalization or hash fallback',()=>assert.throws(()=>canonicalPatch(Buffer.from(patch.replaceAll('\n','\r\n'))),/canonical LF/));
 for(const part of parts){const [headline,...lines]=part.split('\n'),path=/ b\/(.*)$/.exec(headline)[1];const fresh=part.includes('\nnew file mode ');const before=fresh?'':execFileSync('git',['show','25ab02b9cd386c62b81e61abd2f25c44d403aefe:'+path],{cwd:root,encoding:'utf8'});const old=before.split('\n');if(old.at(-1)==='')old.pop();const result=[];let cursor=0;
  for(let i=0;i<lines.length;i++){const m=/^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@/.exec(lines[i]);if(!m)continue;const start=Number(m[1])===0?0:Number(m[1])-1;result.push(...old.slice(cursor,start));cursor=start;for(i++;i<lines.length&&!lines[i].startsWith('@@ ');i++){const line=lines[i];if(line.startsWith(' ')){assert.equal(old[cursor++],line.slice(1));result.push(line.slice(1));}else if(line.startsWith('-'))assert.equal(old[cursor++],line.slice(1));else if(line.startsWith('+'))result.push(line.slice(1));}i--;}
  result.push(...old.slice(cursor));const after=result.join('\n')+'\n';compile(after,path);const awaitCount=s=>(s.match(/\bawait\b/g)??[]).length;
