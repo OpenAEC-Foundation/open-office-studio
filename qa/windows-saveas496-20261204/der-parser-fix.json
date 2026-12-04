@@ -1,0 +1,69 @@
+{
+  "scope": "R496-3-DN: decode real public certificate DER; no comma parser",
+  "supersededQ": "ee7b4608a90cf34981a757ac796142c5d5ab798f",
+  "independentChangesRequiredSHA256": "66f4409c6b63825865e9ce25215925942027a44c6e256eb1c2f88f7dd5ce8af3",
+  "syntheticPublicFixtureCases": [
+    {
+      "name": "exact-holder",
+      "expectedAccept": true,
+      "sha256": "b6bc76074955f8de93f5e3348fd9fe678b6454b8b439ccd573ec278f87e19aee",
+      "structuredSubject": {
+        "O": "Impertio Studio B.V.",
+        "CN": "Impertio Studio B.V."
+      }
+    },
+    {
+      "name": "quoted-OU-only-target-O",
+      "expectedAccept": false,
+      "sha256": "68b875df98e69ea3d3d6dcc68654ad1fc7192bafc20449023a256ee22351da63",
+      "structuredSubject": {
+        "OU": "memo, O=Impertio Studio B.V., trailing",
+        "O": "Another organization",
+        "CN": "Impertio Studio B.V."
+      }
+    },
+    {
+      "name": "duplicate-conflicting-O",
+      "expectedAccept": false,
+      "sha256": "7bbc4a838958abaf8b9752b4240cc968b90ec1fe587c889b31f13c4e0faac5a9",
+      "structuredSubject": {
+        "O": [
+          "Another organization",
+          "Impertio Studio B.V."
+        ],
+        "CN": "Impertio Studio B.V."
+      }
+    },
+    {
+      "name": "duplicate-conflicting-CN",
+      "expectedAccept": false,
+      "sha256": "a7bdd220285a3c494eb38f737f20175d60b94d0a76a9654e2392c53c46a1f4d4",
+      "structuredSubject": {
+        "CN": [
+          "Another signer",
+          "Impertio Studio B.V."
+        ],
+        "O": "Impertio Studio B.V."
+      }
+    },
+    {
+      "name": "duplicate-identical-O",
+      "expectedAccept": false,
+      "sha256": "202a42ab0fb399ba09f114bfc094792182ce24ba98bccd9fa284890e209dfd7f",
+      "structuredSubject": {
+        "O": [
+          "Impertio Studio B.V.",
+          "Impertio Studio B.V."
+        ],
+        "CN": "Impertio Studio B.V."
+      }
+    }
+  ],
+  "fixtureSafety": "Synthetic public DER fixtures for X.500 parser only. Not Authenticode/Windows trust/native evidence. Ephemeral key disposed; no store/private-key file.",
+  "realTrustLimit": "Synthetic certificate/parser checks only; model Valid/timestamp fields are not actual Authenticode validation. No store/trust alteration or private key file. Old473036 target record lacks publicDER and is intentionally rejected by the new complete parser until a future actual query.",
+  "captureChange": "Every future actual signature record includes publicRawData Base64; its decoded DER hash must equal the same measured certificateSHA and its parsed CN/O must each be one exact string. SimpleName, Valid, timestamps and existing wholepackage/source gates unchanged.",
+  "reportChange": "Actual installer stat size, stream size and computed whole SHA emitted in report and installer-download.json BEFORE signature validation.",
+  "nativeStarted": false,
+  "newAllocation": false,
+  "old473036ProofUnchanged": true
+}

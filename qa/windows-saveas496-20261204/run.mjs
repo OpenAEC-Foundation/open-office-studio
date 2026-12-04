@@ -50,7 +50,7 @@ function ps(script,cleanup=false) {
 }
 function signature(label,path) {
  const quoted=path.replaceAll("'","''");
- const script=`$ErrorActionPreference='Stop';$s=Get-AuthenticodeSignature -LiteralPath '${quoted}';$h=[Security.Cryptography.SHA256]::Create();@{status=$s.Status.ToString();publisher=if($s.SignerCertificate){$s.SignerCertificate.GetNameInfo([Security.Cryptography.X509Certificates.X509NameType]::SimpleName,$false)}else{''};signerSubject=$s.SignerCertificate.Subject;signerIssuer=$s.SignerCertificate.Issuer;signerThumbprint=$s.SignerCertificate.Thumbprint;signerCertificateSha256=if($s.SignerCertificate){([BitConverter]::ToString($h.ComputeHash($s.SignerCertificate.RawData))).Replace('-','').ToLowerInvariant()}else{''};timestampSubject=$s.TimeStamperCertificate.Subject;timestampThumbprint=$s.TimeStamperCertificate.Thumbprint}|ConvertTo-Json -Compress`;
+ const script=`$ErrorActionPreference='Stop';$s=Get-AuthenticodeSignature -LiteralPath '${quoted}';$h=[Security.Cryptography.SHA256]::Create();@{status=$s.Status.ToString();publisher=if($s.SignerCertificate){$s.SignerCertificate.GetNameInfo([Security.Cryptography.X509Certificates.X509NameType]::SimpleName,$false)}else{''};signerSubject=$s.SignerCertificate.Subject;signerCertificateDerBase64=if($s.SignerCertificate){[Convert]::ToBase64String($s.SignerCertificate.RawData)}else{''};signerIssuer=$s.SignerCertificate.Issuer;signerThumbprint=$s.SignerCertificate.Thumbprint;signerCertificateSha256=if($s.SignerCertificate){([BitConverter]::ToString($h.ComputeHash($s.SignerCertificate.RawData))).Replace('-','').ToLowerInvariant()}else{''};timestampSubject=$s.TimeStamperCertificate.Subject;timestampThumbprint=$s.TimeStamperCertificate.Thumbprint}|ConvertTo-Json -Compress`;
  const result=JSON.parse(execFileSync('pwsh',['-NoProfile','-NonInteractive','-Command',script],{encoding:'utf8',windowsHide:true,timeout:prepTimeout(60000)}));
  report.signatureObservations.push({label,...result});validateSignature(result);
 }
@@ -174,7 +174,9 @@ try {
   const response=await fetch(asset.browser_download_url,{signal:AbortSignal.timeout(prepTimeout(180000))});assert.equal(response.status,200);
   const fd=openSync(installer,'wx');let bytes=0;
   try {for await(const chunk of response.body){bytes+=chunk.length;assert(bytes<=identity.packageBytes);await import('node:fs').then(fs=>fs.writeSync(fd,chunk));}}finally{closeSync(fd);}
-  assert.equal(bytes,identity.packageBytes);assert.equal(await fileSha(installer),identity.packageSha256);
+  report.installerDownload={assetId:identity.assetId,actualBytes:(await stat(installer)).size,streamBytes:bytes,actualSha256:await fileSha(installer),expectedBytes:identity.packageBytes,expectedSha256:identity.packageSha256,measuredAt:Date.now()};
+  await writeFile(join(out,'installer-download.json'),JSON.stringify(report.installerDownload,null,2));
+  assert.equal(report.installerDownload.actualBytes,identity.packageBytes);assert.equal(bytes,identity.packageBytes);assert.equal(report.installerDownload.actualSha256,identity.packageSha256);
   const afterRelease=api(`releases/${identity.releaseId}`);validateRelease(afterRelease,afterRelease.assets.find(a=>a.id===identity.assetId));
   signature('published signed installer',installer);
   report.checks.push({name:'Official release/source/tree/tag/successful Windows job and full public asset SHA256 before input'});

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
-import {createHash} from 'node:crypto';
+import {createHash,X509Certificate} from 'node:crypto';
 export const dir='qa/windows-saveas496-20261204';
 export const manifestPath=dir+'/request.json';
 export const fixed=Object.freeze({version:'2026.49.6',applicationCommit:'460c5dd9fb22db337cbfcb00f49d68a88cb253d1',applicationTree:'81857cb3072bd83259e61a71314b2f33e4ea312a',releaseId:468767133,tag:'v2026.49.6',runId:47271903268,producerRunAttempt:1,producerJobId:144837109171,assetId:830795120,packageName:'Open.Office.Studio_2026.49.6_x64-setup.exe',packageBytes:74065216,packageSha256:'96b2a9422a4b5e9d2a321cbbb5cfd6e2c80812f969c9b54e5e10e923a13499d6',productPublisher:'OpenAEC Foundation',signerPublisher:'Impertio Studio B.V.'});
@@ -20,4 +20,11 @@ export function validateRequest(r,{runtime=false,manifestFile,now=Date.now()}={}
 }
 export function validateRelease(release,asset){assert.equal(release.id,fixed.releaseId);assert.equal(release.tag_name,fixed.tag);assert.equal(release.draft,false);assert.equal(release.prerelease,false);const found=release.assets.filter(a=>a.id===fixed.assetId&&a.name===fixed.packageName);assert.equal(found.length,1);assert.deepEqual(found[0],asset);assert.equal(asset.size,fixed.packageBytes);assert.equal(asset.digest,`sha256:${fixed.packageSha256}`);assert.equal(asset.state,'uploaded');assert.equal(asset.browser_download_url,`https://github.com/OpenAEC-Foundation/open-office-studio/releases/download/${fixed.tag}/${fixed.packageName}`);}
 export function validateProducer(run,job,tree){assert.equal(run.id,fixed.runId);assert.equal(run.run_attempt,1);assert.equal(run.head_sha,fixed.applicationCommit);assert.equal(run.path,'.github/workflows/release.yml');assert.equal(run.head_repository.full_name,'OpenAEC-Foundation/open-office-studio');assert.equal(run.conclusion,'success');assert.equal(tree,fixed.applicationTree);assert.equal(job.id,fixed.producerJobId);assert.equal(job.run_id,fixed.runId);assert.equal(job.run_attempt,1);assert.equal(job.head_sha,fixed.applicationCommit);assert.equal(job.name,'Bouwen – Windows');assert.equal(job.status,'completed');assert.equal(job.conclusion,'success');for(const name of['Pakket bouwen (Windows, ondertekend)','Authenticode controleren (installer, programma en uninstaller)','Windows-installer werkelijk uitpakken en controleren']){const s=job.steps.filter(s=>s.name===name);assert.equal(s.length,1);assert.equal(s[0].conclusion,'success');}}
-export function validateSignature(s){assert.equal(s.status,'Valid');assert.equal(s.publisher,fixed.signerPublisher,'Actual certificate holder, distinct from product publisher');assert(/(?:^|,\s*)CN=Impertio Studio B\.V\.(?=,|$)/.test(s.signerSubject));assert(/(?:^|,\s*)O=Impertio Studio B\.V\.(?=,|$)/.test(s.signerSubject));for(const key of['signerSubject','signerIssuer','signerThumbprint','signerCertificateSha256','timestampSubject','timestampThumbprint'])assert(typeof s[key]==='string'&&s[key].length>0,key);assert.match(s.signerCertificateSha256,/^[a-f0-9]{64}$/);}
+export function validateSignature(s){
+ assert.equal(s.status,'Valid');assert.equal(s.publisher,fixed.signerPublisher,'Actual certificate holder, distinct from product publisher');
+ for(const key of['signerSubject','signerIssuer','signerThumbprint','signerCertificateSha256','signerCertificateDerBase64','timestampSubject','timestampThumbprint'])assert(typeof s[key]==='string'&&s[key].length>0,key);
+ assert.match(s.signerCertificateSha256,/^[a-f0-9]{64}$/);assert.match(s.signerCertificateDerBase64,/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/);
+ const der=Buffer.from(s.signerCertificateDerBase64,'base64');assert.equal(der.toString('base64'),s.signerCertificateDerBase64);assert.equal(sha(der),s.signerCertificateSha256,'Recorded DER must match the measured certificate hash');
+ const certificate=new X509Certificate(der);assert(certificate.raw.equals(der),'Exactly one canonical DER certificate required');
+ const subject=certificate.toLegacyObject().subject;for(const key of['CN','O']){assert.equal(typeof subject[key],'string','Exactly one structured '+key+' required; duplicates/arrays forbidden');assert.equal(subject[key],fixed.signerPublisher);}
+}

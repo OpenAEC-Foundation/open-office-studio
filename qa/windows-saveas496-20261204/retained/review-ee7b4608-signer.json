@@ -1,0 +1,513 @@
+{
+  "schema": "independent-saveas496-signer-contract-review-v1",
+  "reviewedAtUtc": "2026-12-04T09:23:55.704214+00:00",
+  "status": "CHANGES_REQUIRED",
+  "reviewedCommit": "ee7b4608a90cf34981a757ac796142c5d5ab798f",
+  "reviewedTree": "89f2eb23bd5189ea8b2ea08ed6eada7c19345ab7",
+  "finding": {
+    "id": "R496-3-DN",
+    "path": "qa/windows-saveas496-20261204/policy.mjs",
+    "line": 23,
+    "problem": "Comma-boundary regex does not parse X.500 subject attributes. It accepts a different real O with the expected O text only inside quoted OU; also conflicting duplicate CN/O.",
+    "negativeCases": [
+      {
+        "name": "Other real O, target O only inside quoted OU",
+        "subject": "CN=Impertio Studio B.V., O=Another organization, OU=\"memo, O=Impertio Studio B.V., trailing\"",
+        "accepted": true,
+        "error": null
+      },
+      {
+        "name": "Conflicting duplicate O",
+        "subject": "CN=Impertio Studio B.V., O=Impertio Studio B.V., O=Another organization",
+        "accepted": true,
+        "error": null
+      },
+      {
+        "name": "Conflicting duplicate CN",
+        "subject": "CN=Impertio Studio B.V., O=Impertio Studio B.V., CN=Another signer",
+        "accepted": true,
+        "error": null
+      }
+    ],
+    "requestedChange": "Quote/escape-aware DN field validation with exactly one exact CN and O, or equally strict source-bound structured certificate fields; retain SimpleName/Valid/timestamp/DER checks and add these negatives."
+  },
+  "checks": {
+    "authorNodeContracts": {
+      "passed": 18,
+      "failed": 0
+    },
+    "independentExpectedRefusalCases": {
+      "cases": 3,
+      "wronglyAccepted": 3
+    },
+    "historicalIndependentSourceRefs": 5,
+    "historicalSubjectMatches": 3,
+    "historicalREADMEParagraph": "Exact hash and literal paragraph verifies certificate/product publisher separation predates target failure",
+    "productPublisher": "Pinned released config bundle.publisher == OpenAEC Foundation",
+    "actualCurrentReport": "Exact retained report signature equals signer-contract.currentSigner; failed, zero processes, no install/input",
+    "retainedOriginalProofFilesUnchanged": 12,
+    "retainedZip": "Full local15320bytes SHA/CRC/member report verified; no network/download",
+    "otherPriorQAFileBytesUnchanged": 34,
+    "currentCanonicalWorkingBindings": 41,
+    "requestClosed": true,
+    "nativeNotRun": true
+  },
+  "limitations": [
+    "Signer identity is independently justified by older source records; strict current DN field parser remains blocker.",
+    "No independent raw certificate DER verification: retained report records DER SHA256 only. No new package, certificate chain or native signature query executed.",
+    "Original47303697506 failure retained. Exact official size/SHA gates were reached before signature by source-qualified control flow; report did not emit a separate actual computed download digest field.",
+    "No native SaveAs/module/payload-install/normalexit/newPID acceptance, GUI/CI/host/build/download/interop or issue/main/release action.",
+    "Previous28templateunits/21PSauditcases not repeated."
+  ],
+  "references": [
+    {
+      "commit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+      "path": "src-tauri/tauri.conf.json",
+      "sha256": "8a21171fe2f2a84f95b760ab2ec4566205b0e42418996a357d378e1e3b1e1cf8",
+      "bytes": 2087
+    },
+    {
+      "commit": "25ab02b9cd386c62b81e61abd2f25c44d403aefe",
+      "path": "docs/releases/2026-11-20/signing-capability/root-audit.json",
+      "sha256": "3ac6d0cb908da89d3791ffcdaf0d1734adb0c1a3a3d0285175d1fa0ca545919b",
+      "bytes": 3467
+    },
+    {
+      "commit": "25ab02b9cd386c62b81e61abd2f25c44d403aefe",
+      "path": "docs/releases/2026-11-20/signing-capability/synthetic-authenticode-preflight/result.json",
+      "sha256": "1bfd680fa0e57ce919a40730e83ad5855b593d792e0bf03dedd4b6401fb288fc",
+      "bytes": 809
+    },
+    {
+      "commit": "25ab02b9cd386c62b81e61abd2f25c44d403aefe",
+      "path": "docs/releases/2026-11-20/P5-Windows-Presentation-boundary-audit/report.json",
+      "sha256": "0b89187a9a53918703d06abdda42bac3c9f8c590684132d8a73fc6fb1055c013",
+      "bytes": 9051
+    },
+    {
+      "commit": "25ab02b9cd386c62b81e61abd2f25c44d403aefe",
+      "path": "docs/releases/2026-11-20/README.md",
+      "sha256": "6b584addf0de2810a26433f0404324b08ca86f7e8a0070a9a69d4793e9a8991d",
+      "literalParagraph": "Een [afzonderlijke niet-publicerende signeerproef](https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/45140566799) slaagt voor OpenPGP en Authenticode met tijdstempel op kleine synthetische bestanden. De [root-audit](signing-capability/root-audit.json) verifieert beide artifactdigests, de payloadhashes en onafhankelijk de handtekening van de gedownloade Windows-testexe. OpenPGP-verificatie gebruikt op CI een tweede homedir met uitsluitend de publieke sleutel. De Windows-certificaatnaam is `Impertio Studio B.V.`; de geïnstalleerde productuitgever blijft afzonderlijke pakketmetadata. De eerste proef faalde in het synthetische compilerpad vóór tekenen; de gecorrigeerde proef slaagt. Dit bewijst beschikbaarheid van de signeerroute, geen definitieve installerhandtekening of native werking. Er is geen tag, release of publicatie gemaakt.",
+      "bytes": 31640
+    }
+  ],
+  "retainedProof": [
+    {
+      "path": "docs/tests/windows-saveas496-20261204/attempt-47303697506/.gitattributes",
+      "bytes": 29,
+      "sha256": "730a35ae3d558080083c3103d9ac8100c3f6561678092abe341701dfa331eb1d"
+    },
+    {
+      "path": "docs/tests/windows-saveas496-20261204/attempt-47303697506/README.md",
+      "bytes": 1504,
+      "sha256": "35c2149e68b9d9d812420938f7d5a766080e6a97b05f926813fcc69ed53e818f"
+    },
+    {
+      "path": "docs/tests/windows-saveas496-20261204/attempt-47303697506/allocation.json",
+      "bytes": 2138,
+      "sha256": "6fadbd20c12153bc795c7404c2db9042e9b5a03d555a61b9feb8de6a28e62600"
+    },
+    {
+      "path": "docs/tests/windows-saveas496-20261204/attempt-47303697506/artifact.zip",
+      "bytes": 15320,
+      "sha256": "5796f1e266af0d4bd1cc684979a7d9b0b8c17375712fa94d337ae3c37c4dadde"
+    },
+    {
+      "path": "docs/tests/windows-saveas496-20261204/attempt-47303697506/artifacts.json",
+      "bytes": 798,
+      "sha256": "31c6cf7f421065e2614aa768ee6373e2840844e11a5ab4b0d744315a2a55dc2d"
+    },
+    {
+      "path": "docs/tests/windows-saveas496-20261204/attempt-47303697506/inventory.json",
+      "bytes": 297,
+      "sha256": "2e31cb60bcbb9bcfe99d10ecce8465d81c84556c1f32cb8c6da3442ac9e95f0f"
+    },
+    {
+      "path": "docs/tests/windows-saveas496-20261204/attempt-47303697506/jobs.json",
+      "bytes": 3451,
+      "sha256": "3fadc0e25fdcadbbf1392b5289f7e7fb21309f9ea1009eb9500a88b4c50312ba"
+    },
+    {
+      "path": "docs/tests/windows-saveas496-20261204/attempt-47303697506/original-request.json",
+      "bytes": 8446,
+      "sha256": "28ade27059d9351a29a9c5767204028893c155ec27dc5059f80fb30a0bdb547f"
+    },
+    {
+      "path": "docs/tests/windows-saveas496-20261204/attempt-47303697506/outcome.json",
+      "bytes": 3103,
+      "sha256": "e811bf5a6f9738258aecb0d636948cd6bdc48dee7a0f62425a8d7364ec034af8"
+    },
+    {
+      "path": "docs/tests/windows-saveas496-20261204/attempt-47303697506/raw-job.log",
+      "bytes": 54297,
+      "sha256": "3f4abf6e1f8dd890c427ae090ba090d92fca939598e5103435c72a4de08c7e68"
+    },
+    {
+      "path": "docs/tests/windows-saveas496-20261204/attempt-47303697506/report.json",
+      "bytes": 181668,
+      "sha256": "0c0485da33ec0b5e8d787bd05b0e0e04b78ea450a64b9eaccc14ebaf09627e5d"
+    },
+    {
+      "path": "docs/tests/windows-saveas496-20261204/attempt-47303697506/run.json",
+      "bytes": 14140,
+      "sha256": "676147f07a212b608eab9c41e45eef1351fa57bb67a6a8f143686e550c379a8f"
+    }
+  ],
+  "unchangedFiles": [
+    {
+      "path": "qa/windows-saveas496-20261204/.gitattributes",
+      "sha256": "730a35ae3d558080083c3103d9ac8100c3f6561678092abe341701dfa331eb1d"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/budget.mjs",
+      "sha256": "1f69d29211d1ff3b387342dc092f22ad987d41e69a1e76049d2a6f87a17ea827"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/case.mjs",
+      "sha256": "bc629e974853db124a97335b3235a1404399c41073cf76b8ece119b225cd5801"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/checkout-fix-checks.txt",
+      "sha256": "583cf599b900c72450453fd7ce16b15fb8591f019b8ae4d9199dfa198beca791"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/checkout-fix.json",
+      "sha256": "2e1b23d6f8553503ebd6e7cd01fa7597152741dee5243acec8bb774970075781"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/control-checks.json",
+      "sha256": "1c8c5e2df55b644868724a39e420840713118398161a2afd646f61315eace1f8"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/control-policy.ps1",
+      "sha256": "12ee31f981bef3c3414c9acb3152ffff71c31d139b63acc6581632fc4cdaf9e9"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/control-policy.test.ps1",
+      "sha256": "6bd55bac81624a69075d145cce72ecca87b5695fb509c02f7905cd4d42bd27ed"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/default-template-unit-results.json",
+      "sha256": "d7d27fd1c472826565ba2e7ec9c22b44e217bc785c9bd04c3b9bf41f9e6df703"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/feedback-guard.mjs",
+      "sha256": "3f84a7f2c89377c91262743742885abf18be454a672c601e978cf2c7b7adee07"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/fixtures.json",
+      "sha256": "41fb4f34b150e506560214f545137a7beedd19b574bad7b8692b09d917f50771"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/fixtures/template-docx-A.docx",
+      "sha256": "a4f5cf7c2b5c6e53d81dd3023317e53e26f65c0bf0a7d68ba07051a2c364305a"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/fixtures/template-docx-B.docx",
+      "sha256": "2066157ef2ab994799d0dd724bb34087a7595d3225834b51608f312f0c4971bc"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/fixtures/template-pptx-A.pptx",
+      "sha256": "96abebcaec4d9ba4fbcad03ad2dd064dba517b4eed279451721ae297ff49feaa"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/fixtures/template-pptx-B.pptx",
+      "sha256": "1cd40bfa14b2b1331bb74dbc1d5bae323dc7927cb42d742a75342862308e0b26"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/fixtures/template-xlsx-A.xlsx",
+      "sha256": "8b18899a38de37ee387a3776c0758991582cd20ee705f65f67ecdb4f4c724e66"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/fixtures/template-xlsx-B.xlsx",
+      "sha256": "e6913fb5d8e56d82156715b0d90ab975676fe241dbeb26e6cab0910dd2af47ec"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/native-saveas.ps1",
+      "sha256": "6dde2354e334260fc901e11d4cb5ccdf5882a80d8dcbfdf442734e601065eb48"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/node-checks.txt",
+      "sha256": "6b8381012e24b2e5e8482be27db99bcf71276d852ca004eb20c2a1d52fc9894c"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/oracles.mjs",
+      "sha256": "ede89544e34ecaa1e62898b136ba8dc1488edccd5965a68684460ab7499a810c"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/retained/fd1b-workflow.yml.disabled",
+      "sha256": "790fc9539e089ad87d2e088fc15bf3ef6c1696abbb63b1a86bce941d5526fb5e"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/retained/review-fd1b2290.json",
+      "sha256": "0fd8e4a8f1a93de046b80635ce2c8fc517fbc6c45872d91b0f93581e83cb5bcf"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/retained/unused-allocation-464c39fe.json",
+      "sha256": "464c39fe9564ecad05d851d3b8612ead53992ae111a9392f04ea4d534076e52e"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/reused-sources.json",
+      "sha256": "dfe4749fcf6124eb27bbb80aa83d819a49df2b4b12bcc8e933922d160de30f6e"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/run.mjs",
+      "sha256": "e53f117b2e208eaaaec98def3e55e65c35b445a169905da33be6bf68a35ebdc1"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/save-observer.mjs",
+      "sha256": "d48c1b952be73edaa5868a473567a2d41bc2a579e3141daae92fdc21ae5348f7"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/save-ui.mjs",
+      "sha256": "3510da79f70e5c55eedd8df7297579d1c4197bf576bdb0330932699e67ec9ac5"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/source-intake.json",
+      "sha256": "12bea7f8e45c9b9ef7ec160d6c1ce430de13150a0e4348553058dd9e126e2766"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/template-oracle.mjs",
+      "sha256": "a5645e508e96c43b1c5aea895fb755cae23a96db383677008b7fabf7bd43c081"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/webview2.ps1",
+      "sha256": "de106d6daaeb3c03420a4dca5f823dd943e500948bcd5a6151f3171f16157e46"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/workflow.yml.disabled",
+      "sha256": "2fb3b37491ec8d327b393a8955d208c931908e7535f07978a60a81de36217d3d"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/yaml-check.mjs",
+      "sha256": "edd1876292b2f510ac2030bef6686bc9475de089f406b097f7ea521bb9be3b64"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/yaml-fix-checks.txt",
+      "sha256": "6a0007f4894382c8ad54549c9eafb5020dcf5d02116ab1476fc94998d9b8c891"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/yaml-fix.json",
+      "sha256": "f2bfdef956510a9931df0167b357c794197274be3fe508d09ec7c192585b106c"
+    }
+  ],
+  "filePins": [
+    {
+      "path": "qa/windows-saveas496-20261204/.gitattributes",
+      "blob": "4f7fc3ef1406bfab189a4a14744c344f36d77d9a",
+      "sha256": "730a35ae3d558080083c3103d9ac8100c3f6561678092abe341701dfa331eb1d"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/README.md",
+      "blob": "afde8bc5bf101ee54f854129886d7b37ff71e01c",
+      "sha256": "164f37c6c02072ed3d5362ebe6f9394a511e71d159705985b201ca601d2ba521"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/budget.mjs",
+      "blob": "5d98093025dc2c9921ad43ac0c635511b687b961",
+      "sha256": "1f69d29211d1ff3b387342dc092f22ad987d41e69a1e76049d2a6f87a17ea827"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/case.mjs",
+      "blob": "56bcea26729b9d8219b418d711eb375c1540b29d",
+      "sha256": "bc629e974853db124a97335b3235a1404399c41073cf76b8ece119b225cd5801"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/checkout-fix-checks.txt",
+      "blob": "5574140b61025809cb94f96d9b17ce0f074c3c9d",
+      "sha256": "583cf599b900c72450453fd7ce16b15fb8591f019b8ae4d9199dfa198beca791"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/checkout-fix.json",
+      "blob": "b3b1a875e51ce050391a4f0b768b40e46403b5ef",
+      "sha256": "2e1b23d6f8553503ebd6e7cd01fa7597152741dee5243acec8bb774970075781"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/checks.json",
+      "blob": "271d0d0b109d9158d21e397f087657e95544c26d",
+      "sha256": "13652ef0a5d255562682c3920a4df44597552ea0a54e25b0ad814e96cfe60b58"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/control-checks.json",
+      "blob": "70d8de693dc18a19b0e43c0cebfc307fe0f6e4d5",
+      "sha256": "1c8c5e2df55b644868724a39e420840713118398161a2afd646f61315eace1f8"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/control-policy.ps1",
+      "blob": "14cdc6f9a67cee2da3a7f00e24a062acd3f93595",
+      "sha256": "12ee31f981bef3c3414c9acb3152ffff71c31d139b63acc6581632fc4cdaf9e9"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/control-policy.test.ps1",
+      "blob": "bba863dd473f5cedfa3e712f6ad162193aece217",
+      "sha256": "6bd55bac81624a69075d145cce72ecca87b5695fb509c02f7905cd4d42bd27ed"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/default-template-unit-results.json",
+      "blob": "b759ed48056e7f04e51aa9037c3b8d662b3f4e25",
+      "sha256": "d7d27fd1c472826565ba2e7ec9c22b44e217bc785c9bd04c3b9bf41f9e6df703"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/feedback-guard.mjs",
+      "blob": "8c5d8d58b55a773115ff4913fd32a44913b58794",
+      "sha256": "3f84a7f2c89377c91262743742885abf18be454a672c601e978cf2c7b7adee07"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/fixtures.json",
+      "blob": "294aefef7851ebe39f421c7d1ff0e44ec0c3d4a5",
+      "sha256": "41fb4f34b150e506560214f545137a7beedd19b574bad7b8692b09d917f50771"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/fixtures/template-docx-A.docx",
+      "blob": "0acce9722daa32cb543dece9912e5f1a5f06d229",
+      "sha256": "a4f5cf7c2b5c6e53d81dd3023317e53e26f65c0bf0a7d68ba07051a2c364305a"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/fixtures/template-docx-B.docx",
+      "blob": "4817a8c863501ca6a59ebdf86baf35d09fc49bad",
+      "sha256": "2066157ef2ab994799d0dd724bb34087a7595d3225834b51608f312f0c4971bc"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/fixtures/template-pptx-A.pptx",
+      "blob": "f05dfe0f2de27225c285b95eed4c5b4783a64bd2",
+      "sha256": "96abebcaec4d9ba4fbcad03ad2dd064dba517b4eed279451721ae297ff49feaa"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/fixtures/template-pptx-B.pptx",
+      "blob": "1c6bae0563a35993cf325d865b5c64fee6c46626",
+      "sha256": "1cd40bfa14b2b1331bb74dbc1d5bae323dc7927cb42d742a75342862308e0b26"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/fixtures/template-xlsx-A.xlsx",
+      "blob": "6907e5661d93f70e32f6ceb721146ec45cc4eef9",
+      "sha256": "8b18899a38de37ee387a3776c0758991582cd20ee705f65f67ecdb4f4c724e66"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/fixtures/template-xlsx-B.xlsx",
+      "blob": "33501f1c5f4aa8768a5446fcd20ecdeee233f7d4",
+      "sha256": "e6913fb5d8e56d82156715b0d90ab975676fe241dbeb26e6cab0910dd2af47ec"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/native-saveas.ps1",
+      "blob": "a275a51a3188e91723394253a690f891cdd3b66a",
+      "sha256": "6dde2354e334260fc901e11d4cb5ccdf5882a80d8dcbfdf442734e601065eb48"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/node-checks.txt",
+      "blob": "291eb8474a57d55e7f327f538a2a90ed779c49e3",
+      "sha256": "6b8381012e24b2e5e8482be27db99bcf71276d852ca004eb20c2a1d52fc9894c"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/oracles.mjs",
+      "blob": "e29a47542519a4557949c734302b3bfdf4f37b9c",
+      "sha256": "ede89544e34ecaa1e62898b136ba8dc1488edccd5965a68684460ab7499a810c"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/policy.mjs",
+      "blob": "979d754421374f0e6c093c24427faba3248681e8",
+      "sha256": "489fd17e16e0952e7acabd30ab5748c418dcede5bbdaa88bca1f86f00cb5078d"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/request.json",
+      "blob": "f97a7b2e55aba1b9abff9fb5ca711bd90af232de",
+      "sha256": "2ad7131d57eb6a46b2ed2cba9a2e73db7661e94cb5efefb4df1aa22a2591696f"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/retained/fd1b-workflow.yml.disabled",
+      "blob": "c8797057f918ed1d4bd3ea3c8ae6c141571679b2",
+      "sha256": "790fc9539e089ad87d2e088fc15bf3ef6c1696abbb63b1a86bce941d5526fb5e"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/retained/review-fd1b2290.json",
+      "blob": "18377dd90c4f4777d46ec0c3c365ce83c4649ba3",
+      "sha256": "0fd8e4a8f1a93de046b80635ce2c8fc517fbc6c45872d91b0f93581e83cb5bcf"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/retained/unused-allocation-464c39fe.json",
+      "blob": "563fced083358d50557420726f734e6fff6ff70a",
+      "sha256": "464c39fe9564ecad05d851d3b8612ead53992ae111a9392f04ea4d534076e52e"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/reused-sources.json",
+      "blob": "688e36215e5854e03737bd3078bf20cc1d287fc6",
+      "sha256": "dfe4749fcf6124eb27bbb80aa83d819a49df2b4b12bcc8e933922d160de30f6e"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/run.mjs",
+      "blob": "ececb1edc8f3057ad850dad5b43cc4cc017948a2",
+      "sha256": "e53f117b2e208eaaaec98def3e55e65c35b445a169905da33be6bf68a35ebdc1"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/save-observer.mjs",
+      "blob": "8c6d58c8f00b674644c4a088ffe2156a6723e70d",
+      "sha256": "d48c1b952be73edaa5868a473567a2d41bc2a579e3141daae92fdc21ae5348f7"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/save-ui.mjs",
+      "blob": "f00b5af9d8749c38dfcaf30408c07fedff51a38b",
+      "sha256": "3510da79f70e5c55eedd8df7297579d1c4197bf576bdb0330932699e67ec9ac5"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/signer-contract.json",
+      "blob": "df986ceed83a01e368471ae7a6b4ac2a964a7902",
+      "sha256": "db54f168775bf4182eb671da92af8a86ee32f4bbe9053bdd0d0b06ee0fdf75aa"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/signer-fix-checks.txt",
+      "blob": "809b8b5702eee04265bc479847a568ddb9b1e5a5",
+      "sha256": "b84c55d0486c15d554c69c14130ee472f29f4c4d1ca9acb7b863781a4d4d463a"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/source-intake.json",
+      "blob": "c22e1a104a841bfe312e2aad3762f1822a83259e",
+      "sha256": "12bea7f8e45c9b9ef7ec160d6c1ce430de13150a0e4348553058dd9e126e2766"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/template-oracle.mjs",
+      "blob": "8139a07838611e0fc1cafcdf7f5b3db7bf80da00",
+      "sha256": "a5645e508e96c43b1c5aea895fb755cae23a96db383677008b7fabf7bd43c081"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/tests.mjs",
+      "blob": "ec73f126ac6e87a00b70e71978103dfb0023a096",
+      "sha256": "d7f11619f98a6138173252790c9145de90263275ec4d706f70b1788eb143a9c8"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/webview2.ps1",
+      "blob": "32d4a6180015cbc855e2584f7c36a1493a7e2f3c",
+      "sha256": "de106d6daaeb3c03420a4dca5f823dd943e500948bcd5a6151f3171f16157e46"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/workflow.yml.disabled",
+      "blob": "c39338e3c94ef1122be2a5d9dc30f5062b2704cf",
+      "sha256": "2fb3b37491ec8d327b393a8955d208c931908e7535f07978a60a81de36217d3d"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/yaml-check.mjs",
+      "blob": "82634363650d3ee5b2461a7eb8baa39262141564",
+      "sha256": "edd1876292b2f510ac2030bef6686bc9475de089f406b097f7ea521bb9be3b64"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/yaml-fix-checks.txt",
+      "blob": "fcf518ac94b962629129c000e094d1fb8e6ab3bc",
+      "sha256": "6a0007f4894382c8ad54549c9eafb5020dcf5d02116ab1476fc94998d9b8c891"
+    },
+    {
+      "path": "qa/windows-saveas496-20261204/yaml-fix.json",
+      "blob": "6d92784fe7e77fa4a525a192642cc382ddc7b9a8",
+      "sha256": "f2bfdef956510a9931df0167b357c794197274be3fe508d09ec7c192585b106c"
+    }
+  ],
+  "results": {
+    ".local/node-contracts-ee7b4608.txt": {
+      "sha256": "83e6b0addef0c40249a90bf3069f1ca98c0464dbf20f4eac863c2c1248011319"
+    },
+    ".local/check-signer-ee7b4608.mjs": {
+      "sha256": "14284807dce7131eeb775d60509cffce0dbf44f5f66a6f3b49e7744228cf18a5"
+    },
+    ".local/signer-adversarial-ee7b4608.json": {
+      "sha256": "6f94c47b073b2665cb624f79a4b2ed380a6d65d5b978be8ccba0c8397be5c300"
+    }
+  }
+}
