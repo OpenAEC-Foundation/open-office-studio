@@ -25,7 +25,7 @@ export function Dialoog({
   const { t } = useTranslation("email");
   const ref = useRef<HTMLElement>(null);
   // React zet autoFocus al bij het plaatsen van de kinderen; onthoud de opener daarvoor.
-  const [opener] = useState(() => document.activeElement instanceof HTMLElement ? document.activeElement : null);
+  const [opener] = useState(() => typeof document !== "undefined" && document.activeElement instanceof HTMLElement ? document.activeElement : null);
   const laatsteSluit = useRef(sluit);
   laatsteSluit.current = sluit;
   useEffect(() => {

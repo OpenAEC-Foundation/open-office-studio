@@ -65,16 +65,19 @@ if (process.argv[2] === "--engine") {
     res.voorbeeldBewarenMs = bew;
     res.wasm = [];
     for (const deel of ["parse/docx_parse_bg.wasm", "layout/docx_layout_bg.wasm", "edit/docx_edit_bg.wasm", "opc/ooxml_opc_bg.wasm"]) {
-      const bytes = await readFile(`node_modules/@betteroffice/docx/dist/generated/${deel}`);
+      const bytes = await readFile(/^(layout|edit)\//.test(deel)
+        ? "vendor/tekstengine/" + deel.split("/")[1]
+        : `node_modules/@betteroffice/docx/dist/generated/${deel}`);
       const [, ms] = await t(() => WebAssembly.compile(bytes))();
-      res.wasm.push({ deel, mib: +(bytes.length / 1048576).toFixed(2), compileMs: ms });
+      res.wasm.push({ deel, sha256: sha256(bytes), mib: +(bytes.length / 1048576).toFixed(2), compileMs: ms });
     }
   } else {
     const [engine, laad] = await t(() => import(`@betteroffice/${soort}`))();
     res.moduleLadenMs = laad;
-    const bytes = await readFile(`node_modules/@betteroffice/${soort}/dist/generated/${soort}_wasm_bg.wasm`);
+    const bytes = await readFile(soort === "xlsx" ? "vendor/rekenbladengine/xlsx_wasm_bg.wasm"
+      : `node_modules/@betteroffice/${soort}/dist/generated/${soort}_wasm_bg.wasm`);
     const [, comp] = await t(() => WebAssembly.compile(bytes))();
-    res.wasm = [{ deel: `${soort}_wasm_bg.wasm`, mib: +(bytes.length / 1048576).toFixed(2), compileMs: comp }];
+    res.wasm = [{ deel: `${soort}_wasm_bg.wasm`, sha256: sha256(bytes), mib: +(bytes.length / 1048576).toFixed(2), compileMs: comp }];
     const [, init] = await t(() => engine.initWasm(bytes))();
     res.initWasmMs = init; // compileren + instantiëren (los van de compile hierboven)
     res.naInit = geheugen();
