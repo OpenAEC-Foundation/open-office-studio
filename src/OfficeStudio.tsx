@@ -1,3 +1,4 @@
+import { qaSaveTrace } from "./presentatie/saveTrace";
 import { DocsKiezer } from "./DocsKiezer";
 import { docsHost, openDocsBestand, type DocsBestand } from "./docsHost";
 import {
@@ -444,7 +445,9 @@ export function OfficeStudio() {
               return bron.bytes;
             }, { bereidVoor: serialiseer.bereidVoor })
           : serialiseer;
+      qaSaveTrace("shell.save.enter", opslag, {tabId:tabblad.id,route:plan.route});
       const resultaat = await opslag.opslaan(bronSerialiseer, (bytes) => {
+        qaSaveTrace("shell.write.callback", opslag, {tabId:tabblad.id,bytes:bytes.byteLength});
         if (
           doelExt === "ifcx" &&
           tabblad.bron?.versleuteling &&
@@ -467,6 +470,7 @@ export function OfficeStudio() {
               { ongewijzigd: !als && ongewijzigd, docs: als ? undefined : tabblad.docs },
             );
       });
+      qaSaveTrace("shell.save.exit", opslag, {tabId:tabblad.id,status:resultaat.status});
       if (resultaat.status === "mislukt") {
         meld(
           t("errors.saveFailed", { error: resultaat.fout }),

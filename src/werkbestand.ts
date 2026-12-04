@@ -1,3 +1,4 @@
+import { qaSaveTrace } from "./presentatie/saveTrace";
 import type { Soort } from "./editors";
 import type { BewaarUitkomst } from "./opslag";
 import { blokkeerBijVerlies } from "./export/bewaar";
@@ -142,6 +143,7 @@ export async function schrijfTerug(
     }
   }
   const { invoke } = await core();
+  qaSaveTrace("native.write.enter", werkbestand, {bytes:uitvoer.byteLength,ext});
   const uitkomst = await invoke<Terugschrijfuitkomst>(
     "bewaar_document",
     uitvoer,
@@ -152,6 +154,7 @@ export async function schrijfTerug(
       },
     },
   );
+  qaSaveTrace("native.write.exit", werkbestand, {status:uitkomst.status});
   const vertaald = vertaal(uitkomst, werkbestand.naam);
   return vertaald.status === "opgeslagen"
     ? { ...vertaald, toelichting, ifcx }
