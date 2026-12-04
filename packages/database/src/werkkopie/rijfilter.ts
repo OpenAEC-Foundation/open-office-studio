@@ -1,3 +1,4 @@
+import type MDBReader from "mdb-reader";
 /**
  * Correctie op mdb-reader 3.2.0: die leest rijplaatsen met de verwijdervlag
  * (0x8000) gewoon mee en slaat juist de levende overlooprijen (0x4000, een
@@ -68,4 +69,17 @@ export function levendeRecords(scan: Datascan, tabelPagina: number): boolean[] |
     });
   }
   return iets ? houden : null;
+}
+
+export function onleesbareSamengesteldeVelden(
+  tabel: ReturnType<MDBReader["getTable"]>, namen: string[], start: number, aantal: number,
+): { naam: string; fout: unknown }[] {
+  return namen.flatMap(naam => {
+    try {
+      tabel.getData({ columns: [naam], rowOffset: start, rowLimit: aantal });
+      return [];
+    } catch (fout) {
+      return [{ naam, fout }];
+    }
+  });
 }

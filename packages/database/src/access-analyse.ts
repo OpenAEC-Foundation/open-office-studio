@@ -10,6 +10,7 @@ import {
 } from "./access-pagina.ts";
 import {
   levendeRecords,
+  onleesbareSamengesteldeVelden,
   scanDatapaginas,
   type Datascan,
 } from "./werkkopie/rijfilter.ts";
@@ -649,6 +650,7 @@ export async function analyseVersleuteld(
   };
 }
 
+
 /**
  * Rijcorrectie voor het alleen-lezen-tabelpad, gelijk aan die van de
  * werkkopie (zie werkkopie/rijfilter.ts): mdb-reader 3.2.0 leest verwijderde
@@ -665,7 +667,7 @@ export interface Rijfilter {
     naam: string,
     start: number,
     aantal: number,
-  ): { rijen: Rij[]; totaal: number; overgeslagen: number };
+  ): { rijen: Rij[]; totaal: number; overgeslagen: number; onleesbaar: string[] };
 }
 export function maakRijfilter(db: MDBReader, bytes: Uint8Array): Rijfilter {
   let formaat: RuwFormaat | null = null;
@@ -713,23 +715,27 @@ export function maakRijfilter(db: MDBReader, bytes: Uint8Array): Rijfilter {
     lees(naam, start, aantal) {
       const tabel = db.getTable(naam);
       const indexen = levend(naam);
-      if (!indexen)
-        return {
-          rijen: tabel.getData({ rowOffset: start, rowLimit: aantal }) as Rij[],
-          totaal: tabel.rowCount,
-          overgeslagen: 0,
-        };
-      const deel = indexen.slice(start, start + aantal);
-      const ruw = deel.length
-        ? (tabel.getData({
-            rowOffset: deel[0],
-            rowLimit: deel[deel.length - 1] - deel[0] + 1,
-          }) as Rij[])
+      const deel = indexen?.slice(start, start + aantal);
+      const offset = deel?.[0] ?? start;
+      const limiet = deel ? (deel.length ? deel[deel.length - 1] - offset + 1 : 0) : aantal;
+      const lees = (columns?: string[]) => limiet
+        ? tabel.getData({ rowOffset: offset, rowLimit: limiet, columns }) as Rij[]
         : [];
+      let onleesbaar: string[] = [];
+      let ruw: Rij[];
+      try {
+        ruw = lees();
+      } catch (fout) {
+        const complex = tabel.getColumns().filter(k => k.type === "complex").map(k => k.name);
+        onleesbaar = onleesbareSamengesteldeVelden(tabel, complex, offset, limiet).map(k => k.naam);
+        if (!onleesbaar.length) throw fout;
+        ruw = lees(tabel.getColumnNames().filter(naam => !onleesbaar.includes(naam)));
+      }
       return {
-        rijen: deel.map((i) => ruw[i - deel[0]]),
-        totaal: indexen.length,
-        overgeslagen: (ruwTotaal.get(naam) ?? indexen.length) - indexen.length,
+        rijen: deel ? deel.map(i => ruw[i - offset]) : ruw,
+        totaal: indexen?.length ?? tabel.rowCount,
+        overgeslagen: indexen ? (ruwTotaal.get(naam) ?? indexen.length) - indexen.length : 0,
+        onleesbaar,
       };
     },
   };

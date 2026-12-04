@@ -74,7 +74,7 @@ try {
       provider.connect();
       return provider;
     }
-    async function client(id, stand) {
+    async function client(id, stand, readOnly = false) {
       const page = await browser.newPage();
       peers.set(id, page);
       await page.exposeFunction("relay", (data) => {
@@ -96,7 +96,7 @@ try {
         mirror = observer(id);
       });
       await page.addInitScript(
-        ({ ext, id, stand, file }) => {
+        ({ ext, id, stand, file, readOnly }) => {
           const events = new Set(),
             transport = {
               connect() {
@@ -132,19 +132,19 @@ try {
               kom: async (_naam, doc) => ({
                 engineVersion: doc.engineVersion,
                 kamer: "room",
-                recht: "schrijven",
+                recht: readOnly ? "lezen" : "schrijven",
                 gebruiker: { naam: id },
                 stand: stand ? Uint8Array.from(stand) : null,
                 leden: 2,
                 transport,
-                opLeden: () => () => {},
-                opVerbinding: () => () => {},
+                opLeden: fn => { globalThis.setMembers = fn; return () => { delete globalThis.setMembers; }; },
+                opVerbinding: fn => { globalThis.setConnection = fn; return () => { delete globalThis.setConnection; }; },
                 stop() {},
               }),
             },
           };
         },
-        { ext, id, stand, file },
+        { ext, id, stand, file, readOnly },
       );
       await page.goto(url);
       const run = (tool, args) =>
@@ -161,6 +161,7 @@ try {
         run,
         snapshot: async () => {
           await wait(() => !!mirror);
+          snapshot = undefined;
           capture = true;
           mirror.destroy();
           mirror = observer(id);
@@ -211,6 +212,21 @@ try {
       "ms; merged version saved by",
       stored.author,
     );
+    await b.page.evaluate(() => window.setConnection(false));
+    await b.page.locator(".office-samen-weg").waitFor();
+    await b.page.evaluate(() => window.setConnection(true));
+    await b.page.locator(".office-samen:not(.office-samen-weg)").waitFor();
+    const reader = await client("observer", await a.snapshot(), true);
+    await reader.page.evaluate(() => window.setMembers(3));
+    await reader.page.locator(".office-samen").filter({ hasText: "3" }).waitFor();
+    await assert.rejects(() => write(reader, "Blocked"), /alleen_lezen/);
+    assert.equal(await find(a, "Blocked"), 0);
+    const previousSave = stored;
+    await reader.page.keyboard.press("Control+s");
+    await reader.page.locator(".opslaanals-dialoog, dialog[open], [role=dialog]").last().waitFor();
+    assert.equal(stored, previousSave, "a read-only relay participant must save into a separate file");
+    await reader.page.keyboard.press("Escape");
+    await reader.close();
     await b.close();
     await a.close();
   }

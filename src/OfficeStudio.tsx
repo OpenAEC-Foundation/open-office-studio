@@ -366,7 +366,7 @@ export function OfficeStudio() {
     }
     const opslag = tabs.opslag(tabblad.id);
     let ongewijzigd = !!opslag?.ongewijzigdSindsOpenen && !tabblad.gewijzigd;
-    if (!als && tabblad.docs?.readOnly) return vraagOpslaanAls(tabblad.id);
+    if (!als && (tabblad.docs?.readOnly || tabblad.kamerAlleenLezen)) return vraagOpslaanAls(tabblad.id);
     const plan = als
       ? ({ route: "keuze" } as const)
       : opslagplan({
@@ -1208,7 +1208,7 @@ export function OfficeStudio() {
                   tabblad.type === "document" ? tabblad.soort : tabblad.module
                 }
                 zichtbaar={tabblad.id === actief?.id}
-                inactief={editorInactief || (tabblad.type === "document" && !!tabblad.docs?.readOnly)}
+                inactief={editorInactief || (tabblad.type === "document" && (!!tabblad.docs?.readOnly || !!tabblad.kamerAlleenLezen))}
                 registreer={registreerLintPlek}
               />
             ))}
@@ -1257,6 +1257,10 @@ export function OfficeStudio() {
                         bytes={tabblad.bytes}
                         naam={tabblad.naam}
                         gewijzigd={koppeling.gewijzigd}
+                        kamerRecht={alleenLezen => {
+                          if (!!tabblad.kamerAlleenLezen !== alleenLezen)
+                            tabs.werkBij(tabblad.id, { kamerAlleenLezen: alleenLezen });
+                        }}
                         fout={koppeling.fout}
                         melding={koppeling.melding}
                         registreer={koppeling.registreer}

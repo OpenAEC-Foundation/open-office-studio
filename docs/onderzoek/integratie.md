@@ -95,8 +95,8 @@ vóór het lezen van de bytes en vóór iedere save geweigerd.
 
 ### Aanroep door een host
 
-De UI is nog niet gekoppeld. Een host die Office Studio op dezelfde oorsprong
-als de Frappe-site serveert, gebruikt het zo:
+De ingebouwde hostkoppeling staat onder Office host integration. De onderliggende
+opslagadapter kan ook rechtstreeks vanuit een andere editor worden gebruikt:
 
 ```ts
 import { DocumentOpslag } from "./opslag";
@@ -158,16 +158,37 @@ rechten, CSRF, grootte en ondersteunde typen.
 `node scripts/yapp-opslagproef.mjs --zelftest` draait het proefscript tegen een
 ingebouwde nep-server zonder netwerk.
 
-## Wat niet getest is
+## Office host integration
 
-- **De live proef is nog niet uitgevoerd.** Er is geen testsite of sessie
-  beschikbaar geweest. Er is geen verkeer naar een Y-app-server gestuurd.
-- Echte OOXML-validatie (`validate_package`), Frappe-rechten, de werkelijke
-  foutvorm van Frappe-responses en de CSRF-afhandeling zijn alleen nagebootst.
-- Bewerken in de echte editor en heropenen in de UI: de adapter is nog niet in
-  `OfficeStudio.tsx` gekoppeld.
-- Cross-origin gebruik (CORS, cookies van een andere oorsprong) en de
-  Tauri-desktopapp als host.
+The host supplies the attachment selected by the user and its existing authenticated
+transport. Install the capability before mounting Office, or dispatch
+`openaec-host-ready` afterwards. The Office file picker calls the host's
+permission-filtered attachment list. Each entry contains an `id`, `name` and
+`modified` timestamp.
+
+```js
+window.openaecHost = { yapp: {
+  initialFileId: selectedFileId,
+  list: listAttachmentsInCurrentProject,
+  transport: requestWithCurrentSession,
+  csrfToken: currentSessionCsrfToken,
+} };
+window.dispatchEvent(new Event("openaec-host-ready"));
+```
+
+Writer opens the source by its File ID. On Save it validates the receipt and uses
+the confirmed private copy as the next save's source. A new browser session can
+open that copy by its own ID. The local browser regression edits a DOCX, reopens
+the copy, inspects its document XML and checks the original bytes. Run
+`node scripts/proef-yapp-editor.mjs <production-frontend>` for this contract test.
+
+The Linux browser job also runs `scripts/yapp-testsite/start.sh <production-frontend>`.
+It creates a temporary ERPNext site, installs the pinned Y-app, attaches a synthetic
+DOCX to a Communication and runs the same editor test with an authenticated
+fixture user. The job result records the live environment and individual checks.
+Tenant branding, server-side template selection, cross-origin cookies and the
+desktop account connection require separate acceptance. The pinned server
+accepts DOCX, XLSX and XLSM. See the format table below for PPTX.
 
 Nodig voor de live proef:
 

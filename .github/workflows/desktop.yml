@@ -69,11 +69,11 @@ jobs:
       # De spelling-WASM vóór de tests, zodat ook de echte spellingtest draait.
       - run: node scripts/bouw-spelling-wasm.mjs
       - run: pnpm versie:check
-      - name: Fetch encryption and database test fixtures
+      - name: Fetch encryption test fixtures
         if: runner.os == 'Linux'
-        run: |
-          node scripts/corpus-download.mjs docs/tests/versleuteling-manifest.json
-          node scripts/corpus-download.mjs docs/tests/smoke-manifest.json
+        run: node scripts/corpus-download.mjs docs/tests/versleuteling-manifest.json
+      - name: Fetch pinned database test fixtures
+        run: node scripts/corpus-download.mjs docs/tests/smoke-manifest.json
       - name: Build the native OpenDocument test adapter
         if: runner.os == 'Linux'
         env:
@@ -102,7 +102,7 @@ jobs:
           CARGO_TARGET_DIR: ${{ github.workspace }}/src-tauri/target
         run: |
           pnpm database:build
-          node scripts/test-database-worker.mjs .local/corpus/bestanden/jackcess-b9d004aa5f8287ae413074a933e2c54235f1de29.mdb .local/corpus/bestanden/jackcess-e16c664c03d368bc37fb55265544ba23c201f174.accdb .local/corpus/bestanden/jackcess-6121fc34bed66f15e836e8130cd9489184e7a384.mdb
+          node scripts/test-database-worker.mjs .local/corpus/bestanden/jackcess-b9d004aa5f8287ae413074a933e2c54235f1de29.mdb .local/corpus/bestanden/jackcess-e16c664c03d368bc37fb55265544ba23c201f174.accdb .local/corpus/bestanden/jackcess-6121fc34bed66f15e836e8130cd9489184e7a384.mdb .local/corpus/bestanden/jackcess-3f9ff364cae15aa4e9ded880e456635f3728ac45.accdb .local/corpus/bestanden/jackcess-6946b32798ad039300b80ad12aad1e9edd9656d1.accdb
           node scripts/database-corpusproef.mjs
           cargo test --manifest-path apps/database-studio/src-tauri/Cargo.toml --locked
       - if: runner.os == 'Linux'
@@ -139,9 +139,8 @@ jobs:
           node scripts/test-writer-redo.mjs
       - name: Native document-link path regressions
         run: cargo test --manifest-path src-tauri/Cargo.toml --locked documentkoppeling --no-default-features
-      - name: Gebouwde databaseparser controleren
-        if: runner.os == 'Linux'
-        run: node scripts/test-database-worker.mjs .local/corpus/bestanden/jackcess-b9d004aa5f8287ae413074a933e2c54235f1de29.mdb .local/corpus/bestanden/jackcess-e16c664c03d368bc37fb55265544ba23c201f174.accdb .local/corpus/bestanden/jackcess-6121fc34bed66f15e836e8130cd9489184e7a384.mdb
+      - name: Verify the packaged database parser on this platform
+        run: node scripts/test-database-worker.mjs .local/corpus/bestanden/jackcess-b9d004aa5f8287ae413074a933e2c54235f1de29.mdb .local/corpus/bestanden/jackcess-e16c664c03d368bc37fb55265544ba23c201f174.accdb .local/corpus/bestanden/jackcess-6121fc34bed66f15e836e8130cd9489184e7a384.mdb .local/corpus/bestanden/jackcess-3f9ff364cae15aa4e9ded880e456635f3728ac45.accdb .local/corpus/bestanden/jackcess-6946b32798ad039300b80ad12aad1e9edd9656d1.accdb
       - run: cargo test --manifest-path src-tauri/Cargo.toml --locked
       - name: ODF, oudere formaten en PDF werkelijk converteren
         if: runner.os == 'Linux' && vars.CONVERSIE_PROGRAMMA != ''

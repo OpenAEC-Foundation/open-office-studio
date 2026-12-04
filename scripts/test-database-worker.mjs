@@ -89,6 +89,22 @@ for (const pad of process.argv.slice(2)) {
       const pagina = await vraag({ type: "tabel", naam: tabel.naam, start: 0 });
       assert.ok(pagina.rijen.length <= 200);
       assert.equal(pagina.kolommen.length, pagina.kolomtypen.length);
+      if (hashVoor === "66c655ad9f9f290c51ed808d704c2a09a7b0d6047583c6a4c67405f708cac0c3" && tabel.naam === "Table1") {
+        // mdb-count independently reports four rows in the pinned ACE complex-data fixture.
+        assert.equal(pagina.totaalRijen, 4);
+        assert.equal(pagina.rijen.length, 4);
+        assert.deepEqual(pagina.kolommen, ["id", "memo-data", "append-memo-data", "attach-data"]);
+        for (const veld of ["VersionHistory_F5F8918F-0A3F-4DA9-AE71-184EE5012880", "multi-value-data"])
+          assert.ok(pagina.beperkingen.some(melding => melding.includes(veld)));
+        const vervolg = await vraag({ type: "tabel", naam: tabel.naam, start: 2 });
+        assert.deepEqual(vervolg.rijen.map(rij => rij[0]), pagina.rijen.slice(2).map(rij => rij[0]));
+      }
+      if (hashVoor === "67cfa2706fba8bba2699c38b760db37e38b88c83e617e1d8ec0361dc7f0d3a76" && tabel.naam === "Table1") {
+        // mdb-schema --relations separately identifies integer keys, varchar data and this FK.
+        assert.deepEqual(pagina.kolomtypen, ["long", "long", "long", "text", "long"]);
+        assert.ok(objecten.some(o => o.soort === "Relatie" &&
+          ["Table1 (otherfk1)", "Table2 (id)"].every(k => o.eigenschappen.some(([, v]) => v === k))));
+      }
       rijen += pagina.rijen.length;
       if (pagina.totaalRijen > 200) {
         const tweede = await vraag({

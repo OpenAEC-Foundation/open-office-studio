@@ -96,6 +96,7 @@ export interface EditorProps {
   bytes: Uint8Array;
   naam: string;
   gewijzigd: () => void;
+  kamerRecht?: (alleenLezen: boolean) => void;
   fout: (f: Error) => void;
   /** Melding rechtsonder met een eigen toon; zonder valt het terug op `fout`. */
   melding?: (tekst: string, toon: "info" | "waarschuwing") => void;
@@ -158,6 +159,10 @@ export default function OfficeEditor(props: EditorProps) {
   useEffect(() => () => stopDiaWijzigingen.current?.(), []);
   const recent = useRef(props);
   recent.current = props;
+  const kamerAlleenLezen = samenKamer?.kamer.recht === "lezen";
+  useEffect(() => {
+    recent.current.kamerRecht?.(kamerAlleenLezen);
+  }, [kamerAlleenLezen]);
   const meldEditor = (tekst: string, toon: "info" | "waarschuwing") =>
     recent.current.melding
       ? recent.current.melding(tekst, toon)

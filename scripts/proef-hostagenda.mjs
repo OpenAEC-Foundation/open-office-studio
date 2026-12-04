@@ -1,0 +1,55 @@
+// Exercise Calendar through the Office home screen and an explicitly supplied workplace session.
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import { preview } from "vite";
+
+const server = await preview({ configFile: false, build: { outDir: process.argv[2] }, preview: { host: "127.0.0.1", port: 0 } });
+const browser = await chromium.launch();
+try {
+  const page = await browser.newPage({ locale: "en-GB" });
+  await page.addInitScript(() => {
+    window.openaecHost = { agenda: {
+      preferenceScope: "fixture-workspace",
+      sources: async () => [
+        { id: "events", naam: "Shared appointments", kleur: "#123456" },
+        { id: "leave", naam: "Unavailable source", kleur: "#789abc" },
+        { id: "mail:colleague", naam: "Colleague A", kleur: "#456789" },
+      ],
+      events: async (source, from) => {
+        if (source.id === "leave") throw new Error("Permission denied");
+        return [{ id: "day-" + source.id, kalender: "host:" + source.id, titel: "Fixture " + source.naam,
+          begin: from + "T10:00", eind: from + "T11:00", heleDag: false, gewijzigd: "", alleenLezen: true }];
+      },
+    } };
+  });
+  const origin = "http://127.0.0.1:" + server.httpServer.address().port;
+  async function calendar() {
+    await page.goto(origin);
+    await page.getByRole("button", { name: /^Email\b/ }).first().click();
+    await page.getByRole("button", { name: /^Calendar\b/ }).first().click();
+    await page.getByRole("checkbox", { name: "Shared appointments" }).waitFor();
+  }
+  await calendar();
+  const group = page.getByRole("region", { name: "Y-app" });
+  const colleagues = group.locator(".agenda-groepskop").filter({ hasText: "Colleagues" });
+  const colleague = group.getByRole("checkbox", { name: "Colleague A" });
+  assert.equal(await colleague.isChecked(), false);
+  await group.getByText("Unavailable source", { exact: true }).locator("xpath=ancestor::li").getByRole("status").waitFor();
+  await colleagues.getByRole("button").first().click();
+  assert.ok(await colleague.isChecked());
+  const source = group.getByRole("checkbox", { name: "Shared appointments" });
+  assert.ok(await source.isChecked());
+  await page.locator(".agenda-legenda").getByText("Colleague A").waitFor();
+  await page.getByRole("searchbox").fill("Fixture Colleague A");
+  await page.locator(".agenda-zoek").getByRole("button", { name: /Fixture Colleague A/ }).waitFor();
+  await colleagues.getByRole("button").last().click();
+  await page.locator(".agenda-zoek").getByRole("status").waitFor();
+  assert.ok(await source.isChecked());
+  await source.uncheck();
+  await calendar();
+  assert.equal(await source.isChecked(), false);
+  console.log("PASS Calendar: independent source errors, colleague controls, legend, search and persisted visibility");
+} finally {
+  await browser.close();
+  await new Promise(resolve => server.httpServer.close(resolve));
+}

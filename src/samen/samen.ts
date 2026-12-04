@@ -126,6 +126,7 @@ export function useSamenVerbinding(stand: SamenStand, soort: SamenSoort): SamenV
 
   useEffect(() => {
     if (!kamer) return;
+    setVerbonden(true);
     setLeden(kamer.leden);
     const stopLeden = kamer.opLeden(setLeden);
     const stopVerbinding = kamer.opVerbinding((terug) => {

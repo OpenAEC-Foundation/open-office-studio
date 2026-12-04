@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Trash2, Video } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { formatDatum } from "../../../../src/i18n/opmaak";
@@ -132,6 +132,7 @@ export function AfspraakDialoog({
   sluit,
   bewaar,
   bewaarEnNodigUit,
+  hostOpslaan,
   verwijder,
   kalenders = [],
   alleenLezen,
@@ -142,6 +143,7 @@ export function AfspraakDialoog({
   /** Bewaren en meteen de uitnodiging klaarzetten (#104); ontbreekt zonder e-mailaccount. */
   bewaarEnNodigUit?: (afspraak: Afspraak, bereik: "reeks" | "keer" | "vanaf") => void;
   /** Een afspraak uit een abonnement (#102): alles te zien, niets te bewaren. */
+  hostOpslaan?: (doel: "erpnext" | "mail", afspraak: Afspraak, iedereen: boolean) => Promise<void>;
   alleenLezen?: boolean;
   afspraak: Afspraak;
   nieuw: boolean;
@@ -154,6 +156,11 @@ export function AfspraakDialoog({
 }) {
   const { t } = useTranslation("email");
   const [kalender, setKalender] = useState(() => (kalenders.find((k) => k.id === afspraak.kalender) ?? kalenders[0])?.id);
+  const hostDoel = hostOpslaan && (kalender === "host:create:mail" || kalender === "host:create:erpnext") ? kalender : null;
+  const [iedereen, zetIedereen] = useState(false);
+  const [hostBezig, zetHostBezig] = useState(false);
+  const [hostFout, zetHostFout] = useState("");
+  const wachtOpHost = useRef(false);
   const reeks = !!afspraak.herhaling && !!voorkomen;
   const [bereik, setBereik] = useState<"reeks" | "keer" | "vanaf">("reeks");
   const bron = (b: "reeks" | "keer" | "vanaf") =>
@@ -211,8 +218,7 @@ export function AfspraakDialoog({
     const nieuwBegin = begintijdTekst(begin, heleDag);
     const gewijzigdeStart = nieuwBegin !== afspraak.begin;
     const regel = alleenDezeKeer ? undefined : herhalingVan(keuze, begin, tot, afspraak.herhaling, eigen);
-    (uitnodigen && bewaarEnNodigUit ? bewaarEnNodigUit : bewaar)(
-      {
+    const invoer: Afspraak = {
         ...afspraak,
         titel: titel.trim(),
         locatie: locatie.trim() || undefined,
@@ -227,9 +233,17 @@ export function AfspraakDialoog({
         herhaling: regel && !regel.rest && afspraak.herhaling?.rest ? { ...regel, rest: afspraak.herhaling.rest } : regel,
         // Een verschoven reeks laat oude uitzonderingen los; die horen bij de oude tijden.
         uitzonderingen: alleenDezeKeer || gewijzigdeStart ? undefined : afspraak.uitzonderingen,
-      },
-      reeks ? bereik : "reeks",
-    );
+    };
+    if (hostDoel && hostOpslaan) {
+      if (wachtOpHost.current) return;
+      wachtOpHost.current = true;
+      zetHostBezig(true); zetHostFout("");
+      void hostOpslaan(hostDoel === "host:create:mail" ? "mail" : "erpnext", invoer, iedereen)
+        .catch(e => zetHostFout(t("agenda.caldav.writeFailed", { title: invoer.titel, detail: String(e) })))
+        .finally(() => { wachtOpHost.current = false; zetHostBezig(false); });
+      return;
+    }
+    (uitnodigen && bewaarEnNodigUit ? bewaarEnNodigUit : bewaar)(invoer, reeks ? bereik : "reeks");
   }
 
   const dagnaam = formatDatum(begin, { weekday: "long" });
@@ -240,10 +254,10 @@ export function AfspraakDialoog({
     <Dialoog
       titel={alleenLezen ? `${afspraak.titel || t("agenda.noTitle")} · ${t("agenda.subscription.readOnly")}` : nieuw ? t("agenda.dialog.newTitle") : t("agenda.dialog.editTitle")}
       breed
-      sluit={sluit}
+      sluit={() => { if (!wachtOpHost.current) sluit(); }}
       acties={
         alleenLezen ? (
-          <button type="button" className="email-knop is-primair" onClick={sluit}>
+          <button type="button" className="email-knop is-primair" disabled={hostBezig} onClick={sluit}>
             {t("common:close")}
           </button>
         ) : (
@@ -253,13 +267,13 @@ export function AfspraakDialoog({
                 <Trash2 size={14} /> {t("reader.delete")}
               </button>
             )}
-            <button type="button" className="email-knop" onClick={sluit}>
+            <button type="button" className="email-knop" disabled={hostBezig} onClick={sluit}>
               {t("common:cancel")}
             </button>
-            <button type="button" className="email-knop is-primair" onClick={() => opslaan()}>
+            <button type="button" className="email-knop is-primair" disabled={hostBezig} onClick={() => opslaan()}>
               {t("common:save")}
             </button>
-            {bewaarEnNodigUit && adressen.length > 0 && (
+            {!hostDoel && bewaarEnNodigUit && adressen.length > 0 && (
               <button type="button" className="email-knop is-primair" onClick={() => opslaan(true)}>
                 {t("agenda.dialog.saveAndInvite")}
               </button>
@@ -270,12 +284,17 @@ export function AfspraakDialoog({
     >
       <form
         className="email-formulier agenda-formulier"
-        inert={alleenLezen}
+        inert={alleenLezen || hostBezig}
         onSubmit={(e) => {
           e.preventDefault();
           if (!alleenLezen) opslaan();
         }}
       >
+        {hostFout && <p role="alert" className="agenda-fout">{hostFout}</p>}
+        {hostDoel === "host:create:mail" && adressen.length > 0 && <label>
+          <input type="checkbox" checked={iedereen} onChange={e => zetIedereen(e.target.checked)} />
+          {t("agenda.participantCalendars")}
+        </label>}
         {reeks && (
           <fieldset className="agenda-bereik">
             <legend>{t("agenda.dialog.scope")}</legend>

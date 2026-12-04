@@ -79,14 +79,16 @@ context.onmessage = async ({ data }) => {
       });
     } else if (data.type === "tabel" && database) {
       const tabel = database.getTable(data.naam);
-      const kolommen = tabel.getColumnNames();
-      const { rijen, totaal, overgeslagen } = rijfilter
+      const { rijen, totaal, overgeslagen, onleesbaar } = rijfilter
         ? rijfilter.lees(data.naam, data.start, 200)
         : {
             rijen: tabel.getData({ rowOffset: data.start, rowLimit: 200 }),
             totaal: tabel.rowCount,
             overgeslagen: 0,
+            onleesbaar: [],
           };
+      const velden = tabel.getColumns().filter(k => !onleesbaar.includes(k.name));
+      const kolommen = velden.map(k => k.name);
       context.postMessage({
         id: data.id,
         resultaat: {
@@ -94,14 +96,16 @@ context.onmessage = async ({ data }) => {
           naam: data.naam,
           soort: "Tabel",
           kolommen,
-          kolomtypen: tabel.getColumns().map((k) => k.type),
+          kolomtypen: velden.map(k => k.type),
           rijen: rijen.map((rij) => kolommen.map((kolom) => tekst(rij[kolom]))),
           totaalRijen: totaal,
-          beperkingen: overgeslagen
-            ? [
+          beperkingen: [
+            ...onleesbaar.map(naam => i18next.t("database:analysis.columnsUnreadable", { error: naam })),
+            ...(overgeslagen ? [
                 `${overgeslagen} verwijderde of verouderde rijversie(s) in het bestand zijn overgeslagen (eigen paginascan, zoals de werkkopie).`,
               ]
-            : [],
+            : []),
+          ],
         },
       });
     } else if (data.type === "werkkopie:open") {

@@ -12,12 +12,14 @@ export function TaakDialoog({
   sluit,
   bewaar,
   verwijder,
+  bewaarHostTaak,
 }: {
   taak: Afspraak;
   nieuw: boolean;
   sluit: () => void;
   bewaar: (taak: Afspraak) => void;
   verwijder?: () => void;
+  bewaarHostTaak?: (taak: Afspraak) => Promise<void>;
 }) {
   const { t } = useTranslation("email");
   const [titel, setTitel] = useState(taak.titel);
@@ -29,6 +31,7 @@ export function TaakDialoog({
   const titelOntbreekt = !titel.trim();
   const host = nieuw ? projectTaken() : undefined;
   const [projecten, zetProjecten] = useState<{ id: string; title: string }[]>([]);
+  const [inErp, zetInErp] = useState(false);
   const [project, zetProject] = useState("");
   const [fout, zetFout] = useState("");
   const [bezig, zetBezig] = useState(false);
@@ -46,6 +49,11 @@ export function TaakDialoog({
     onderweg.current = true;
     zetBezig(true);
     try {
+      if (inErp && bewaarHostTaak) {
+        await bewaarHostTaak(gewijzigd);
+        sluit();
+        return;
+      }
       if (project && host) await bewaarProjectTaak(host, project, gewijzigd);
       bewaar(gewijzigd);
     } catch (e) { zetFout(String(e)); }
@@ -83,7 +91,11 @@ export function TaakDialoog({
           <input autoFocus value={titel} onChange={(e) => setTitel(e.target.value)} aria-invalid={geprobeerd && titelOntbreekt} />
           {geprobeerd && titelOntbreekt && <small className="agenda-fout">{t("agenda.dialog.titleRequired")}</small>}
         </label>
-        {projecten.length > 0 && <label>ERPNext
+        {bewaarHostTaak && <label className="email-vinkje">
+          <input type="checkbox" checked={inErp} disabled={bezig}
+            onChange={e => zetInErp(e.target.checked)} />ERPNext
+        </label>}
+        {!inErp && projecten.length > 0 && <label>ERPNext
           <select value={project} disabled={bezig} onChange={e => zetProject(e.target.value)}>
             <option value="">{t("agenda.calendar.kindLocal")}</option>
             {projecten.map(p => <option key={p.id} value={p.id}>{p.title}</option>)}

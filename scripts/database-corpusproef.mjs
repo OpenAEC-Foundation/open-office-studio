@@ -176,11 +176,12 @@ for (const bestand of bestanden) {
           );
         }
         // Alleen-lezen-tabelpad (zelfde rijcorrectie als de werkkopie).
-        let alleenLezen = null;
-        if (gelezen !== null) {
-          const levend = rijfilter.levend(naam);
-          if (levend) resultaat.tabellenGecorrigeerd++;
-          alleenLezen = rijfilter.lees(naam, 0, gelezen + 1).rijen.length;
+        const levend = rijfilter.levend(naam);
+        if (levend) resultaat.tabellenGecorrigeerd++;
+        const paginaRijen = rijfilter.lees(naam, 0, (gelezen ?? tabel.rowCount) + 1);
+        const alleenLezen = paginaRijen.rijen.length;
+        if (paginaRijen.onleesbaar.length) {
+          (resultaat.onleesbareVelden ??= []).push({ tabel: naam, velden: paginaRijen.onleesbaar });
         }
         const eigen = tellingen.get(pagina) ?? 0;
         resultaat.rijenMdbReader += tabel.rowCount;
