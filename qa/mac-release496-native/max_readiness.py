@@ -40,6 +40,7 @@ def maximize_once(*,step,save,identity,launch_started,launch_deadline,launch_mon
             need(state.get('markerExistsBefore') is False and state.get('markerCreated') is False and state.get('markerPresent') is False and state.get('inputNotReached') is True and state.get('actionNotReached') is True and state.get('axPressCalled') is False and state.get('axPressResult') is None,'Action boundary unknown/reached; never retry')
             need(state.get('phase') in PRE_PHASES and failure.get('phase')==state['phase'],'Failure outside read-only preparation')
             need(type(failure.get('rawValue')) is int and failure['rawValue']==AX_CANNOT_COMPLETE and failure.get('name')=='cannotComplete' and isinstance(failure.get('attribute'),str) and failure['attribute'].strip() and failure.get('readUnavailable') is True and failure.get('successWithoutValue') is False,'Untyped/non-eligible AX failure')
+            need(failure.get('role') not in ('AXDialog','AXSheet'),'Known modal is terminal, not a read-unavailability retry')
             need(type(failure.get('nodeIndex')) is int and failure['nodeIndex']>=0 and isinstance(failure.get('path'),list) and all(type(i) is int and i>=0 for i in failure['path']),'Unqualified AX failure location')
             row['verdict']='UNKNOWN_AX_READ_NO_INPUT_NEW_PREPARATION_ONLY'
             if attempt==3:raise PermissionError('Three read-only preparations exhausted')

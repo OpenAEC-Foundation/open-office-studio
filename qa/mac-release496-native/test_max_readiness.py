@@ -91,6 +91,23 @@ class Readiness(unittest.TestCase):
         h=Harness();h.mutate=lambda r:r['maxReadiness'].update(axReadFailure={})
         with self.assertRaises(PermissionError):h.run()
         self.assertEqual(len(h.calls),1)
+    def test_known_modal_role_cannot_be_hidden_by_later_unreadable_attribute(self):
+        for role in ['AXDialog','AXSheet']:
+            h=Harness();h.mutate=lambda r:r['axReadFailure'].update(role=role)
+            with self.subTest(role=role),self.assertRaisesRegex(PermissionError,'Known modal'):h.run()
+            self.assertEqual(len(h.calls),1);self.assertEqual(h.press_calls,0)
+    def test_native_known_modal_discriminators_stop_before_later_attributes_or_siblings(self):
+        # Source-only ordering assertion; not a Swift/AX execution claim.
+        swift=(HERE/'input/NativeInput.swift').read_text(encoding='utf-8')
+        modal=swift[swift.index('static func isModal('):swift.index('static func element(')]
+        for guard,next_read in [('rejectKnownMaxModal(context,role:role)','let sub ='),('rejectKnownMaxModal(context,subrole:sub)','let id ='),('rejectKnownMaxModal(context,identifier:id)','let declared =')]:
+            self.assertLess(modal.index(guard),modal.index(next_read))
+        observe=swift[swift.index('static func observe('):swift.index('static func guardedPlan(')]
+        self.assertLess(observe.index('rejectKnownMaxModal(context,role:observedRole)'),observe.index('let observedSubrole'))
+        self.assertLess(observe.index('rejectKnownMaxModal(context,subrole:observedSubrole)'),observe.index('let title:String'))
+        self.assertLess(observe.index('rejectKnownMaxModal(context,identifier:observedIdentifier)'),observe.index('let declaredModal'))
+        self.assertLess(observe.index('rejectKnownMaxModal(context,declared:declaredModal)'),observe.index('AXUIElementCopyAttributeValue(e, kAXChildrenAttribute'))
+        self.assertIn('if context.phase.hasPrefix("maximize.")',swift)
     def test_impostor_pid_root_document_window_and_geometry_stop(self):
         for field in ['pid','birth','executable','executableSha256','document','windowTitle','windowId','window','screen']:
             h=Harness();h.mutate=lambda r,f=field:r['maxReadiness']['identity'].update({f:'different'})

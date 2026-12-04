@@ -102,14 +102,25 @@ enum C1NativeInput {
         try require(CFGetTypeID(raw) == CFBooleanGetTypeID(), "Bad AX boolean: " + name)
         return (raw as! Bool)
     }
+    static func rejectKnownMaxModal(_ context:C1AXReadContext,role:String? = nil,subrole:String? = nil,identifier:String? = nil,declared:Bool? = nil) throws {
+        // Max-only short circuit: a known modal cannot be hidden by a later
+        // unreadable attribute or sibling. Generic/Feedback scans keep semantics.
+        if context.phase.hasPrefix("maximize.") {
+            try require(!["AXDialog","AXSheet"].contains(role ?? "") && !(subrole?.contains("Dialog") ?? false) && !["open-panel","save-panel"].contains(identifier ?? "") && declared != true,"Known modal blocks Maximize")
+        }
+    }
     static func isModal(_ e: AXUIElement, context:C1AXReadContext = C1AXReadContext(), knownRole:String? = nil) throws -> Bool {
         var context=context
         let role:String
         if let knownRole { role=knownRole } else { role=try strictString(e, kAXRoleAttribute, required: true,context:context) }
         context.role=role
+        try rejectKnownMaxModal(context,role:role)
         let sub = try strictString(e, kAXSubroleAttribute,context:context)
+        try rejectKnownMaxModal(context,subrole:sub)
         let id = try strictString(e, kAXIdentifierAttribute,context:context)
+        try rejectKnownMaxModal(context,identifier:id)
         let declared = try strictBool(e, kAXModalAttribute,context:context)
+        try rejectKnownMaxModal(context,declared:declared)
         return ["AXDialog", "AXSheet"].contains(role) || sub.contains("Dialog") || declared == true || ["open-panel", "save-panel"].contains(id)
     }
     static func element(_ value: CFTypeRef?) -> AXUIElement? {
@@ -198,7 +209,9 @@ enum C1NativeInput {
             if CFEqual(e, focus) { focusIndex = index }
             var context=C1AXReadContext(phase:phase,nodeIndex:index,path:path)
             let observedRole = try strictString(e,kAXRoleAttribute,required:true,context:context);context.role=observedRole
+            try rejectKnownMaxModal(context,role:observedRole)
             let observedSubrole = try strictString(e,kAXSubroleAttribute,context:context)
+            try rejectKnownMaxModal(context,subrole:observedSubrole)
             let title:String,description:String,enabled:Bool,hidden:Bool
             if expectedWindow != nil {
                 title=try strictString(e,kAXTitleAttribute,context:context);description=try strictString(e,kAXDescriptionAttribute,context:context)
@@ -207,13 +220,17 @@ enum C1NativeInput {
                 title=string(e,kAXTitleAttribute);description=string(e,kAXDescriptionAttribute)
                 enabled=attribute(e,kAXEnabledAttribute) as? Bool == true;hidden=attribute(e,"AXHidden") as? Bool == true
             }
+            let observedIdentifier=try strictString(e,kAXIdentifierAttribute,context:context)
+            try rejectKnownMaxModal(context,identifier:observedIdentifier)
+            let declaredModal=try strictBool(e,kAXModalAttribute,context:context)
+            try rejectKnownMaxModal(context,declared:declaredModal)
             var n: [String: Any] = ["index": index, "parent": parent.map { $0 as Any } ?? NSNull(),
                 "role": observedRole, "subrole": observedSubrole,
                 "title": title, "description": description,
-                "identifier": try strictString(e, kAXIdentifierAttribute,context:context), "enabled": enabled,
+                "identifier": observedIdentifier, "enabled": enabled,
                 "hidden": hidden,
                 "secure": observedSubrole == "AXSecureTextField",
-                "modal": try strictBool(e, kAXModalAttribute,context:context) == true, "discriminatorsComplete": true]
+                "modal": declaredModal == true, "discriminatorsComplete": true]
             if let f = frame(e) { n["frame"] = rectangle(f) }
             // Never read/log secure or arbitrary document field contents.
             if n["role"] as? String == "AXTextField" && (n["title"] as? String == "Title" || n["description"] as? String == "Title") && n["secure"] as? Bool == false {
