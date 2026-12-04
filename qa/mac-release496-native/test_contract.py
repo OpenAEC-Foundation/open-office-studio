@@ -23,6 +23,12 @@ def authority():
     return a,env,root,now
 
 class Contract(unittest.TestCase):
+    def test_exact_native_job_selector_matches_workflow_display_name(self):
+        import re
+        workflow=(HERE.parents[1]/WORKFLOW).read_text(encoding='utf-8')
+        match=re.search(r'^  native:\n    name: (.+)$',workflow,re.M)
+        self.assertIsNotNone(match);self.assertEqual(match[1],NATIVE_JOB_NAME)
+        self.assertIn("j['name']==NATIVE_JOB_NAME",(HERE/'gate.py').read_text(encoding='utf-8'))
     def test_strict_swift_basename_guard_matches_driver_fixture_roles(self):
         import re
         swift=(HERE/'input/NativeInput.swift').read_text(encoding='utf-8')

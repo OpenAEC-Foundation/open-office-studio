@@ -15,7 +15,7 @@ def main():
         run=api(base,token);jobs=api(base+'/jobs?per_page=100',token)
         require(run['head_sha']==a['producerCommit'] and type(run['run_attempt']) is int and run['run_attempt']==1 and run['event']=='workflow_dispatch','Own allocated run differs')
         require(jobs['total_count']<=100,'Ambiguous own Mac allocation')
-        matches=[j for j in jobs['jobs'] if j['name']=='Mac released49.6 native Writer Presentation']
+        matches=[j for j in jobs['jobs'] if j['name']==NATIVE_JOB_NAME]
         require(len(matches)==1 and matches[0]['status']=='in_progress' and matches[0]['runner_id']>0,'Own actual runner must be assigned')
         start=utc(matches[0]['started_at']);require(start+1200<=HARD_END,'Late allocation; no partial slot or input')
         end=start+1200;work=min(end-300,utc(a['expiresUTC']))

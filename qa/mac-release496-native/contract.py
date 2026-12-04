@@ -12,6 +12,7 @@ BRANCH='codex/mac-release-496-qualification-20261204'
 WORKFLOW='.github/workflows/release.yml'
 SIGNATURE_MODE='DEVELOPER_ID_NOTARIZED_RELEASE_AS_IS'
 CASES=['writer-word-delete']
+NATIVE_JOB_NAME='Mac released49.6 native Writer'
 HARD_END=datetime(2026,12,4,14,40,tzinfo=timezone.utc).timestamp()
 FORBIDDEN=['allowBuild','allowMain','allowTag','allowPublish','allowRetry','allowFeedbackSubmit','allowCIUnsealedFunctional','allowResign','allowQuarantineChange','allowPrivacyGrant','allowDirectAppExecutable','allowDebuggerAttach']
 
