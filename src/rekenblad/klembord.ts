@@ -7,7 +7,7 @@
  * opmaak). Staat die tekst nog op het klembord, dan plakken we met formules
  * die meeschuiven en met opmaak, net als in Excel.
  */
-import { leesPlakTekst } from "../tekst/bewerken/plakopties";
+import { leesHtml, leesPlakTekst } from "../tekst/bewerken/plakopties";
 import type { XlsxEditorApi } from "@betteroffice/xlsx-react";
 import type { CapturedFormat, XlsxEditStep } from "@betteroffice/xlsx";
 import i18next from "../i18n/config";
@@ -284,19 +284,49 @@ export function isEigenKopie(inhoud: KlembordInhoud) {
 interface Bron {
   cellen: BronCel[][];
   intern: Kopie | null;
+  stijlen?: { rij: number; kolom: number; patch: Celstijl }[];
+}
+
+type Celstijl = Extract<XlsxEditStep, { op: "patchStyle" }>["patch"];
+
+/** A native cell style can represent properties shared by every non-space character. */
+function gedeeldeCelstijl(html: string): Celstijl | null {
+  if (!/(?:\sstyle\s*=|<(?:b|strong|i|em|s|strike|del|font)\b)/i.test(html)) return null;
+  const bron = leesHtml(html);
+  const runs = bron.opmaak.filter((_, i) => !/\s/.test(bron.tekst[i]));
+  if (!runs.length) return null;
+  const [basis] = runs;
+  const patch: Celstijl = {};
+  if (basis.bold && runs.every(r => r.bold)) patch.bold = true;
+  if (basis.italic && runs.every(r => r.italic)) patch.italic = true;
+  if (basis.strike && runs.every(r => r.strike)) patch.strikethrough = true;
+  if (basis.fontFamily && runs.every(r => r.fontFamily === basis.fontFamily)) patch.fontFamily = basis.fontFamily;
+  if (basis.fontSize && runs.every(r => r.fontSize === basis.fontSize)) patch.fontSize = basis.fontSize;
+  if (basis.color && runs.every(r => r.color === basis.color)) patch.textColor = "#" + basis.color;
+  return Object.keys(patch).length ? patch : null;
 }
 
 function bronVan(inhoud: KlembordInhoud): Bron {
   if (isEigenKopie(inhoud))
     return { cellen: laatste!.cellen, intern: laatste };
   const getallen = new Map<string, number>();
-  const rijen = (inhoud.html && leesHtmlTabel(inhoud.html, (r, k, waarde) => getallen.set(`${r}:${k}`, waarde))) || leesTsv(inhoud.tekst);
+  const stijlen: NonNullable<Bron["stijlen"]> = [];
+  const bewaarStijl = (rij: number, kolom: number, html: string) => {
+    const patch = gedeeldeCelstijl(html);
+    if (patch) stijlen.push({ rij, kolom, patch });
+  };
+  const tabel = inhoud.html && leesHtmlTabel(inhoud.html,
+    (r, k, waarde) => getallen.set(`${r}:${k}`, waarde),
+    { cel: (rij, kolom, _tekst, html) => bewaarStijl(rij, kolom, html) });
+  const rijen = tabel || leesTsv(inhoud.tekst);
+  if (!tabel && inhoud.html && rijen.length === 1 && rijen[0].length === 1)
+    bewaarStijl(0, 0, inhoud.html);
   const cellen = rijen.map((rij, r) => rij.map((invoer, k): BronCel => ({
     invoer, formule: invoer.startsWith("="),
     waarde: getallen.has(`${r}:${k}`) ? { kind: "number", value: getallen.get(`${r}:${k}`)! } : invoer === "" ? { kind: "empty" } : { kind: "text", value: invoer },
     canoniek: getallen.has(`${r}:${k}`),
   })));
-  return { cellen, intern: null };
+  return { cellen, intern: null, stijlen };
 }
 
 /** Opmaak in doelvorm: bij transponeren rij en kolom van de cellen gewisseld. */
@@ -334,7 +364,7 @@ export async function plak(
   if (gebied.bottom >= MAX_RIJEN || gebied.right >= MAX_KOLOMMEN)
     throw new Melding(melding("outOfSheet"));
   const intern = bron.intern;
-  if (opties.wat === "opmaak" && !intern?.opmaak) throw new Melding(melding("noFormats"));
+  if (opties.wat === "opmaak" && !intern?.opmaak && !bron.stijlen?.length) throw new Melding(melding("noFormats"));
   const bronOngewijzigd = intern?.versie === versie;
   const verplaatsen = intern?.knippen && opties.wat !== "opmaak";
   const zelfdeWerkmap = intern?.api.handle === api.handle;
@@ -397,7 +427,15 @@ export async function plak(
     ? cellen.map((rij) => rij.map((c) => opties.legeOverslaan && c.invoer === "" ? null : c.invoer))
     : plakInvoer(cellen, huidig, opties, verschuiving);
 
-  const stappen: XlsxEditStep[] = invoerStappen(sheetId, gebied, nieuw, regionaal, cellen.map((rij) => rij.map((c) => !!c.canoniek)));
+  const stappen: XlsxEditStep[] = opties.wat === "opmaak" ? [] :
+    invoerStappen(sheetId, gebied, nieuw, regionaal, cellen.map((rij) => rij.map((c) => !!c.canoniek)));
+  if (opties.wat === "alles" || opties.wat === "opmaak") {
+    for (const { rij, kolom, patch } of bron.stijlen ?? []) {
+      const row = gebied.top + (opties.transponeren ? kolom : rij);
+      const col = gebied.left + (opties.transponeren ? rij : kolom);
+      stappen.push({ op: "patchStyle", target: doel(sheetId, { top: row, bottom: row, left: col, right: col }), patch });
+    }
+  }
   if (zelfdeWerkmap) stappen.push(...wissen);
   const opmaakOps:RuweOp[]=[];
   if (intern?.opmaak && (opties.wat === "alles" || opties.wat === "opmaak")) {

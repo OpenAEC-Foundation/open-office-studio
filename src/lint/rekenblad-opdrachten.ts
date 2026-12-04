@@ -24,6 +24,7 @@ import {
   DATUMNOTATIE,
   datumTekst,
   kolomLetters,
+  kolomNummer,
   MAX_KOLOMMEN,
   MAX_RIJEN,
   nieuweBladnaam,
@@ -661,6 +662,38 @@ export function benoemdeBereiken(api: XlsxEditorApi) {
   }
 }
 
+/** Table data-region shorthand from the name box. A whole region includes its
+ * header, while a numbered or lettered data column excludes header and totals. */
+function tabelRegio(api: XlsxEditorApi, tekst: string) {
+  const match = /^(.+)\.dr(?:\.([a-z]{1,3}|[1-9]\d{0,4}))?$/i.exec(tekst.trim());
+  if (!match) return null;
+  const { sheetNames } = api.handle.sheetInfo();
+  for (const [blad, naam] of sheetNames.entries()) {
+    const resultaat = api.handle.exportStructured({
+      scope: [{ sheet: blad }], maxCells: 1,
+      includeHiddenSheets: true, includeDefinedNames: false,
+    });
+    if (!resultaat.ok) throw new Error(resultaat.failure.message);
+    for (const sheet of resultaat.content.sheets) {
+      const t = sheet.tables.find(t => t.name.toLowerCase() === match[1].toLowerCase());
+      if (!t || t.anchor.kind !== "range") continue;
+      const bereik = ontleedVerwijzing(t.anchor.a1)?.bereik;
+      if (!bereik) return null;
+      bereik.bottom -= t.totalsRows;
+      if (match[2]) {
+        const col = /^\d+$/.test(match[2]) ? Number(match[2]) - 1 : kolomNummer(match[2].toUpperCase());
+        if (bereik.left + col > bereik.right) return null;
+        bereik.left += col;
+        bereik.right = bereik.left;
+        bereik.top += t.headerRows;
+      }
+      if (bereik.top > bereik.bottom) return null;
+      return { blad: naam, bereik };
+    }
+  }
+  return null;
+}
+
 export async function gaNaar(api: XlsxEditorApi, tekst: string) {
   const info = api.handle.sheetInfo();
   const naam = benoemdeBereiken(api).find(
@@ -680,7 +713,7 @@ export async function gaNaar(api: XlsxEditorApi, tekst: string) {
     });
     invoer = voorvoegsel + delen.join(":");
   }
-  const verwijzing = ontleedVerwijzing(invoer);
+  const verwijzing = ontleedVerwijzing(invoer) ?? (!naam && tabelRegio(api, invoer));
   if (!verwijzing)
     throw new Melding(melding("invalidReference", { text: tekst.trim() }));
   const blad =

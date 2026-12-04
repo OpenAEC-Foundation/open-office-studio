@@ -99,6 +99,21 @@ try {
   assert.equal((await page.evaluate(() => window.__OPDS_APP__.run("office_stand"))).selectie, "B2:H20");
   await naamvak.fill("A1");
   await naamvak.press("Enter");
+  // Announce the selected error independently of opening its explanation.
+  await naamvak.fill("E2");
+  await naamvak.press("Enter");
+  await page.keyboard.type("=1/0");
+  await page.keyboard.press("Enter");
+  await naamvak.fill("E2");
+  await naamvak.press("Enter");
+  const foutmelding = page.getByTestId("xlsx-formula-error-status");
+  await page.waitForFunction(() => document.querySelector('[data-testid="xlsx-formula-error-status"]')?.textContent?.includes("E2:"));
+  assert.match(await foutmelding.textContent(), /nul/i);
+  assert.match(await page.locator(".rekenblad-formulefout summary").innerText(), /#DEEL\/0!/);
+  await page.keyboard.press("Delete");
+  await page.waitForFunction(() => document.querySelector('[data-testid="xlsx-formula-error-status"]')?.textContent === "");
+  await naamvak.fill("A1");
+  await naamvak.press("Enter");
   // Toegankelijke namen.
   const namen = await page.evaluate(() => [...document.querySelectorAll('.rekenblad-rastergrens button')].map((b) => b.getAttribute("aria-label")));
   assert.deepEqual(namen, ["Kolom toevoegen", "Rij toevoegen", "Raster aanpassen aan inhoud"]);

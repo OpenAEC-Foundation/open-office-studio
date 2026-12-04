@@ -190,6 +190,35 @@ describe.skipIf(!bin)("Desktop OpenDocument zonder conversieprogramma", () => {
     expect(strFromU8(unzipSync(reopened)["word/document.xml"])).toContain("vii");
   });
 
+  it("keeps out-of-order internal links to identically named headings when a cached label differs", async () => {
+    const source = fixture("odt", `<text:table-of-content text:name="Routes"><text:table-of-content-source text:outline-level="1">
+      <text:index-title-template>Routes</text:index-title-template></text:table-of-content-source><text:index-body>
+      <text:p><text:a xlink:href="#south">Second route<text:tab/>7</text:a></text:p>
+      <text:p><text:a xlink:href="#north">First route<text:tab/>2</text:a></text:p>
+      </text:index-body></text:table-of-content>
+      <text:h text:outline-level="1"><text:bookmark text:name="north"/>Overview</text:h><text:p>North details</text:p>
+      <text:h text:outline-level="1"><text:bookmark text:name="south"/>Overview</text:h><text:p>South details</text:p>`);
+    const first = await open("odt", source);
+    const saved = await bewaar("odt", "docx", first, "explicit-index-destinations");
+    const content = leesXml(strFromU8(unzipSync(saved)["content.xml"]));
+    const links = zoekAlle(zoekAlle(content, "index-body")[0], "a");
+    expect(links.map(tekstVan)).toEqual(["Second route7", "First route2"]);
+    const destinations = [...zoekAlle(content, "bookmark"), ...zoekAlle(content, "bookmark-start")];
+    expect(links.map(link => {
+      const target = destinations.find(b => attr(b, "name") === attr(link, "href").slice(1));
+      let heading = target?.ouder;
+      while (heading && heading.lokaal !== "h") heading = heading.ouder;
+      expect(tekstVan(heading)).toBe("Overview");
+      const siblings = heading?.ouder?.kinderen.filter(k => k.soort === "element") ?? [];
+      return tekstVan(siblings[siblings.indexOf(heading) + 1]);
+    })).toEqual(["South details", "North details"]);
+    const reopened = leesXml(strFromU8(unzipSync(await open("odt", saved))["word/document.xml"]));
+    const again = zoekAlle(reopened, "hyperlink");
+    expect(again).toHaveLength(2);
+    expect(attr(again[0], "anchor")).not.toBe(attr(again[1], "anchor"));
+    expect(tekstVan(reopened)).not.toContain("OOSTOC");
+  });
+
   it("keeps both outline indexes in place when an external ODT has two", async () => {
     const index = (name,label) => `<text:table-of-content text:name="${name}"><text:table-of-content-source text:outline-level="1">
       <text:index-title-template>${name}</text:index-title-template></text:table-of-content-source><text:index-body><text:p>${label}<text:tab/>1</text:p></text:index-body></text:table-of-content>`;

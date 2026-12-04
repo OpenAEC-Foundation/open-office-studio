@@ -1,4 +1,4 @@
-import { plakTekstvak, tekstvakAlineas } from "./plakTekstvak";
+import { plakTekstvak, platteAlineas, tekstvakAlineas } from "./plakTekstvak";
 import { leesPlakTekst } from "../tekst/bewerken/plakopties";
 import { useEffect, useRef } from "react";
 import type { PptxEditorApi } from "@betteroffice/pptx-react";
@@ -110,9 +110,8 @@ export function usePresentatieKlembord(
         return;
       }
       if (!rooster) {
-        if (geselecteerdeVorm(api) || !html) return;
-        const alineas = tekstvakAlineas(tekst, html);
-        if (!alineas) return;
+        if (geselecteerdeVorm(api) || !tekst.trim()) return;
+        const alineas = tekstvakAlineas(tekst, html) ?? platteAlineas(tekst);
         e.preventDefault();
         e.stopImmediatePropagation();
         const dia = huidigeIndex(), versie = api.handle.version();

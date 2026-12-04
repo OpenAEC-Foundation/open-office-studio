@@ -5,6 +5,8 @@ on:
       - ".github/workflows/rekenblad-drempels.yml"
       - "scripts/maak-rekenbladprestatie.py"
       - "scripts/meet-rekenbladkern.mjs"
+      - "scripts/meet-werkbladmetadata.mjs"
+      - "src/grafieken/xml.ts"
       - "scripts/rekenblad-drempels.mjs"
       - "patches/rekenbladengine-*"
       - "vendor/rekenbladengine/**"
@@ -29,11 +31,15 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Vaste 100k x 30 en 50k-formulereferenties maken
         run: python scripts/maak-rekenbladprestatie.py
+      - name: Read metadata for three million cells
+        run: node scripts/meet-werkbladmetadata.mjs
       - name: Open 100k x 30 and recalculate 50k formulas within the guard values
         run: node scripts/meet-rekenbladkern.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: rekenblad-drempels
-          path: .local/prestatie/rekenbladen/kern-rapport.json
+          path: |
+            .local/prestatie/rekenbladen/kern-rapport.json
+            .local/prestatie/rekenbladen/metadata-report.json
           include-hidden-files: true

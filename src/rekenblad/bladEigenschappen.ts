@@ -10,6 +10,7 @@ import {
   kind,
   leesWerkbladXml,
   leesXml,
+  rid,
   vervang,
   type XmlElement,
 } from "../grafieken/xml";
@@ -65,8 +66,7 @@ const INDEX =
   );
 
 function tabKleur(
-  p: Pakket,
-  werkmap: string,
+  leesThema: () => XmlElement | null,
   node: XmlElement | null,
 ): string | null {
   if (!node) return null;
@@ -80,15 +80,12 @@ function tabKleur(
         ? INDEX[Number(index)]
         : undefined;
   if (!hex && thema !== null && thema !== undefined) {
-    const i = Number(thema),
-      rel = p
-        .relaties(werkmap)
-        .find((r) => !r.extern && r.type.endsWith("/theme"));
+    const i = Number(thema);
+    const schema = leesThema();
     hex = BASIS[i];
-    if (rel) {
-      const root = leesXml(p.lees(Pakket.doelPad(werkmap, rel.target))),
-        kleur = kind(kind(kind(root, "themeElements"), "clrScheme"), THEMA[i]);
-      const waarde = elementen(kleur ?? root)[0];
+    if (schema) {
+      const kleur = kind(schema, THEMA[i]);
+      const waarde = kleur && elementen(kleur)[0];
       hex =
         (waarde?.lokaal === "sysClr"
           ? attr(waarde, "lastClr")
@@ -107,15 +104,25 @@ export function leesBladEigenschappen(bytes: Uint8Array): BladEigenschappen[] {
   const p = new Pakket(bytes),
     eerste = werkbladDeel(p, 0),
     lijst = kinderen(kind(eerste.root, "sheets"), "sheet");
-  return lijst.map((s, i) => {
-    const { pad, werkmap } = werkbladDeel(p, i),
-      root = leesWerkbladXml(p.lees(pad));
+  const werkmap = eerste.werkmap;
+  let schema: XmlElement | null | undefined;
+  function leesThema() {
+    if (schema !== undefined) return schema;
+    const rel = p.relaties(werkmap).find(r => !r.extern && r.type.endsWith("/theme"));
+    if (!rel) return (schema = null);
+    const root = leesXml(p.lees(Pakket.doelPad(werkmap, rel.target)));
+    return (schema = kind(kind(root, "themeElements"), "clrScheme"));
+  }
+  return lijst.map(s => {
+    const pad = p.doel(werkmap, rid(s) ?? "");
+    if (!pad) throw new Error("Missing worksheet relationship");
+    const root = leesWerkbladXml(p.lees(pad));
     const staat = attr(s, "state");
     return {
       naam: attr(s, "name") ?? "",
       verborgen: staat === "hidden" || staat === "veryHidden",
       zeerVerborgen: staat === "veryHidden",
-      kleur: tabKleur(p, werkmap, kind(kind(root, "sheetPr"), "tabColor")),
+      kleur: tabKleur(leesThema, kind(kind(root, "sheetPr"), "tabColor")),
     };
   });
 }

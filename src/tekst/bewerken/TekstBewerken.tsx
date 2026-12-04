@@ -70,6 +70,7 @@ import {
   zelfdeDelta,
   type HtmlAlinea,
   type HtmlTekst,
+  type PlakTabelCel,
   type PlakKeuze,
   koppelAlineas,
   kopStijl,
@@ -499,11 +500,14 @@ export function TekstBewerken({
       }
       // Een tabel (zoals een kopie uit Rekenblad) wordt een echte tabel, niet
       // tabgescheiden tekst; de engine plakt dan niet zelf.
-      const cellen = !alsTekst && html ? tabelUitKlembord(html) : null;
+      const celopmaak: PlakTabelCel[][] = [];
+      const cellen = !alsTekst && html ? tabelUitKlembord(html, (r, k, bron) => {
+        (celopmaak[r] ??= [])[k] = bron;
+      }) : null;
       if (cellen && kanTabelPlakken(ref, Math.max(...cellen.map(rij => rij.length)))) {
         e.preventDefault();
         e.stopImmediatePropagation();
-        void plakTabel(ref, cellen).catch(fout);
+        void plakTabel(ref, cellen, celopmaak).catch(fout);
         return;
       }
       if (!tekst) return;
