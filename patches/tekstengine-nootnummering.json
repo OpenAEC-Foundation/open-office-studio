@@ -5,10 +5,10 @@
   "versie": "0.5.1",
   "bronarchiefSha256": "a773c08b10e0a09e1f4f349cae7889b9f79f2e560ac3f16a0e5b94e25316ade7",
   "patch": "tekstengine-nootnummering.patch",
-  "patchSha256": "4ab76ce09642d6e4a5c77a025f41ce1844f41b680ab35322068507d3d3e4bf9a",
+  "patchSha256": "2c69ecf9a6e8d177e3a85108c0a3779a3883e16c99a69636587fcb17acae1d15",
   "rustc": "1.98.1",
   "wasmBindgen": "0.2.129",
-  "stand": "Pinned-source Linux build and required native regression plus JS/WASM contract checks passed for both replacement kernels. Issue374 browser and new-package native acceptance remain pending.",
+  "stand": "Pinned-source Linux build of both Writer kernels, including the story container limit and edit stack configuration. Both JS/WASM contracts match the pinned npm release.",
   "bronarchiefUrl": "https://api.github.com/repos/openooxml/betteroffice/tarball/4e982c3aea0065578604c3fe7727938533888f66",
   "binaryen": "132",
   "binaryenLinuxSha256": "195ddc94f9bc89f45abdabb0b9eea86023d727ba90eac8b35b80f2544fc30572",
@@ -16,11 +16,11 @@
     "-O3"
   ],
   "oorspronkelijkWasmSha256": "ff775228796835f0007a20742c67b5926e1e3f1f12d23e69fc295f7ff9511431",
-  "wasmSha256": "4364eb8065228c805d8fbefe7e58c29e392516b6e7cca419e191766881d324ce",
-  "wasmBytes": 24560084,
+  "wasmSha256": "728af1f684e9a85119f375445a4904388d8cb52c0c41bd9c978f69cb3f105005",
+  "wasmBytes": 24561040,
   "oorspronkelijkLayoutWasmSha256": "070296adf0c3940fa75c1cb7dde8a5d3350c742fe8a1cd8f3e9e2cefead2080a",
-  "layoutWasmSha256": "c5a59ce0d980cd7f85775aaf283bcac1c19fba976b47bbe08c0387e2ca7d2569",
-  "layoutWasmBytes": 4373099,
+  "layoutWasmSha256": "51bd8fede50dd27a1619e8bcb709fbd51328395d6d3109011fac66a2aed51ec9",
+  "layoutWasmBytes": 4372978,
   "veldHoofdletters374": {
     "scope": "Measure only allCaps field display text, including tracking and Canvas horizontal scaling once; preserve stored field/cache, atomic span1, primary-font policy, original bounds and ordinary non-caps path",
     "upstreamCommit": "4e982c3aea0065578604c3fe7727938533888f66",
@@ -67,5 +67,10 @@
         "bytes": 4373099
       }
     }
+  },
+  "storyContainers400": {
+    "stackSource": "https://github.com/openooxml/betteroffice/pull/2903",
+    "maxContainers": 32,
+    "wasmStackBytes": 8388608
   }
 }
