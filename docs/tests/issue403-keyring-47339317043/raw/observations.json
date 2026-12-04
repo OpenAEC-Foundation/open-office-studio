@@ -1,0 +1,500 @@
+{
+  "schema": "issue403-keyring-observations-v2",
+  "startedAtMs": 1796389149792,
+  "workDeadlineMs": 1796389182766,
+  "closureDeadlineMs": 1796389192766,
+  "commands": [
+    {
+      "argv": [
+        "dpkg-query",
+        "-W",
+        "-f",
+        "${Package} ${db:Status-Status} ${Version}\n",
+        "ubuntu-keyring"
+      ],
+      "startedAtMs": 1796389149793,
+      "deadline": 1796389154793,
+      "wrapper": "import os,sys; assert os.read(0,1)==b'G'; os.execvp(sys.argv[1],sys.argv[1:])",
+      "exit": 0,
+      "timeout": false,
+      "streams": {
+        "stdout": {
+          "retainedBytes": 36,
+          "observedBytesAtLeast": 36,
+          "overflow": false,
+          "truncated": false,
+          "eof": true,
+          "prefixSha256": "ba4a21c580d061c6e812943d4759744ed3b951b61855928e91f83786056bbafe",
+          "fullSha256": "ba4a21c580d061c6e812943d4759744ed3b951b61855928e91f83786056bbafe"
+        },
+        "stderr": {
+          "retainedBytes": 0,
+          "observedBytesAtLeast": 0,
+          "overflow": false,
+          "truncated": false,
+          "eof": true,
+          "prefixSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "fullSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "overflow": false,
+      "group": {
+        "qualified": true,
+        "closed": true,
+        "signals": [],
+        "everMembers": [
+          {
+            "pid": 1911,
+            "pgid": 1911,
+            "sid": 1911,
+            "startTicks": 3900,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          }
+        ],
+        "leader": 1911,
+        "leaderStartTicks": 3900,
+        "sid": 1911,
+        "pgid": 1911,
+        "uid": 1001,
+        "lastSnapshot": {
+          "members": [],
+          "unknown": []
+        },
+        "closedAtMs": 1796389149823
+      },
+      "endedAtMs": 1796389149823,
+      "complete": true
+    },
+    {
+      "argv": [
+        "dpkg",
+        "--verify",
+        "ubuntu-keyring"
+      ],
+      "startedAtMs": 1796389149823,
+      "deadline": 1796389154823,
+      "wrapper": "import os,sys; assert os.read(0,1)==b'G'; os.execvp(sys.argv[1],sys.argv[1:])",
+      "exit": 0,
+      "timeout": false,
+      "streams": {
+        "stdout": {
+          "retainedBytes": 0,
+          "observedBytesAtLeast": 0,
+          "overflow": false,
+          "truncated": false,
+          "eof": true,
+          "prefixSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "fullSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "retainedBytes": 0,
+          "observedBytesAtLeast": 0,
+          "overflow": false,
+          "truncated": false,
+          "eof": true,
+          "prefixSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "fullSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "overflow": false,
+      "group": {
+        "qualified": true,
+        "closed": true,
+        "signals": [],
+        "everMembers": [
+          {
+            "pid": 1912,
+            "pgid": 1912,
+            "sid": 1912,
+            "startTicks": 3903,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          }
+        ],
+        "leader": 1912,
+        "leaderStartTicks": 3903,
+        "sid": 1912,
+        "pgid": 1912,
+        "uid": 1001,
+        "lastSnapshot": {
+          "members": [],
+          "unknown": []
+        },
+        "closedAtMs": 1796389149888
+      },
+      "endedAtMs": 1796389149888,
+      "complete": true
+    },
+    {
+      "argv": [
+        "dpkg-query",
+        "--search",
+        "/usr/share/keyrings/ubuntu-archive-keyring.gpg"
+      ],
+      "startedAtMs": 1796389149888,
+      "deadline": 1796389154888,
+      "wrapper": "import os,sys; assert os.read(0,1)==b'G'; os.execvp(sys.argv[1],sys.argv[1:])",
+      "exit": 0,
+      "timeout": false,
+      "streams": {
+        "stdout": {
+          "retainedBytes": 63,
+          "observedBytesAtLeast": 63,
+          "overflow": false,
+          "truncated": false,
+          "eof": true,
+          "prefixSha256": "075219863187b3e270538f9bf3e7e2506c342dc7ecb5557b97504840dc0ba718",
+          "fullSha256": "075219863187b3e270538f9bf3e7e2506c342dc7ecb5557b97504840dc0ba718"
+        },
+        "stderr": {
+          "retainedBytes": 0,
+          "observedBytesAtLeast": 0,
+          "overflow": false,
+          "truncated": false,
+          "eof": true,
+          "prefixSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "fullSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "overflow": false,
+      "group": {
+        "qualified": true,
+        "closed": true,
+        "signals": [],
+        "everMembers": [
+          {
+            "pid": 1913,
+            "pgid": 1913,
+            "sid": 1913,
+            "startTicks": 3909,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          }
+        ],
+        "leader": 1913,
+        "leaderStartTicks": 3909,
+        "sid": 1913,
+        "pgid": 1913,
+        "uid": 1001,
+        "lastSnapshot": {
+          "members": [],
+          "unknown": []
+        },
+        "closedAtMs": 1796389151346
+      },
+      "endedAtMs": 1796389151346,
+      "complete": true
+    }
+  ],
+  "consumerEligible": false,
+  "nativeArms": 0,
+  "artifactTransferred": false,
+  "installedAnything": false,
+  "outputCaps": {
+    "perStream": 32768,
+    "perCommand": 49152,
+    "allCommands": 131072
+  },
+  "osReleaseSha256": "594d5ddd35aedb47f00d9c34d140017907a5b9f93c975aba125fc924daac5c07",
+  "uname": [
+    "Linux",
+    "runnervm986ps",
+    "6.8.0-1073-azure",
+    "#82~22.04.1-Ubuntu SMP Tue Oct 27 22:13:07 UTC 2026",
+    "x86_64"
+  ],
+  "uid": 1001,
+  "euid": 1001,
+  "host": {
+    "RUNNER_OS": "Linux",
+    "RUNNER_ARCH": "X64",
+    "RUNNER_ENVIRONMENT": "github-hosted",
+    "ImageOS": "ubuntu22",
+    "ImageVersion": "20261129.378.1",
+    "GITHUB_RUN_ID": "47339317043",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_JOB": "observe",
+    "GITHUB_SHA": "e78b1fcf3beb1e118d8861f16a2e10f623378b26",
+    "GITHUB_WORKFLOW_SHA": "e78b1fcf3beb1e118d8861f16a2e10f623378b26",
+    "GITHUB_WORKFLOW_REF": "OpenAEC-Foundation/open-office-studio/.github/workflows/office-tab-focus.yml@refs/heads/codex/research403-keyring-preflight-20261204"
+  },
+  "parents": [
+    {
+      "path": "/usr",
+      "lstat": {
+        "device": 2049,
+        "inode": 1530,
+        "mode": 16877,
+        "permissionsOctal": "0o755",
+        "uid": 0,
+        "gid": 0,
+        "size": 4096,
+        "mtimeNs": 1794383338687330204,
+        "regular": false,
+        "symlink": false
+      },
+      "stat": {
+        "device": 2049,
+        "inode": 1530,
+        "mode": 16877,
+        "permissionsOctal": "0o755",
+        "uid": 0,
+        "gid": 0,
+        "size": 4096,
+        "mtimeNs": 1794383338687330204,
+        "regular": false,
+        "symlink": false
+      },
+      "realpath": "/usr"
+    },
+    {
+      "path": "/usr/share",
+      "lstat": {
+        "device": 2049,
+        "inode": 17224,
+        "mode": 16895,
+        "permissionsOctal": "0o777",
+        "uid": 0,
+        "gid": 0,
+        "size": 4096,
+        "mtimeNs": 1795989361960608428,
+        "regular": false,
+        "symlink": false
+      },
+      "stat": {
+        "device": 2049,
+        "inode": 17224,
+        "mode": 16895,
+        "permissionsOctal": "0o777",
+        "uid": 0,
+        "gid": 0,
+        "size": 4096,
+        "mtimeNs": 1795989361960608428,
+        "regular": false,
+        "symlink": false
+      },
+      "realpath": "/usr/share"
+    },
+    {
+      "path": "/usr/share/keyrings",
+      "lstat": {
+        "device": 2049,
+        "inode": 36062,
+        "mode": 16895,
+        "permissionsOctal": "0o777",
+        "uid": 0,
+        "gid": 0,
+        "size": 4096,
+        "mtimeNs": 1795989456097811219,
+        "regular": false,
+        "symlink": false
+      },
+      "stat": {
+        "device": 2049,
+        "inode": 36062,
+        "mode": 16895,
+        "permissionsOctal": "0o777",
+        "uid": 0,
+        "gid": 0,
+        "size": 4096,
+        "mtimeNs": 1795989456097811219,
+        "regular": false,
+        "symlink": false
+      },
+      "realpath": "/usr/share/keyrings"
+    }
+  ],
+  "keyring": {
+    "before": {
+      "path": "/usr/share/keyrings/ubuntu-archive-keyring.gpg",
+      "lstat": {
+        "device": 2049,
+        "inode": 36074,
+        "mode": 33279,
+        "permissionsOctal": "0o777",
+        "uid": 0,
+        "gid": 0,
+        "size": 7399,
+        "mtimeNs": 1537225777000000000,
+        "regular": true,
+        "symlink": false
+      },
+      "stat": {
+        "device": 2049,
+        "inode": 36074,
+        "mode": 33279,
+        "permissionsOctal": "0o777",
+        "uid": 0,
+        "gid": 0,
+        "size": 7399,
+        "mtimeNs": 1537225777000000000,
+        "regular": true,
+        "symlink": false
+      },
+      "realpath": "/usr/share/keyrings/ubuntu-archive-keyring.gpg"
+    },
+    "openedFD": {
+      "device": 2049,
+      "inode": 36074,
+      "mode": 33279,
+      "permissionsOctal": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "size": 7399,
+      "mtimeNs": 1537225777000000000,
+      "regular": true,
+      "symlink": false
+    },
+    "bytes": 7399,
+    "sha256": "1a4dd63e5c76728960a2edddae22e2e0fc53df8e8b87806deb971030ac704eb0",
+    "after": {
+      "path": "/usr/share/keyrings/ubuntu-archive-keyring.gpg",
+      "lstat": {
+        "device": 2049,
+        "inode": 36074,
+        "mode": 33279,
+        "permissionsOctal": "0o777",
+        "uid": 0,
+        "gid": 0,
+        "size": 7399,
+        "mtimeNs": 1537225777000000000,
+        "regular": true,
+        "symlink": false
+      },
+      "stat": {
+        "device": 2049,
+        "inode": 36074,
+        "mode": 33279,
+        "permissionsOctal": "0o777",
+        "uid": 0,
+        "gid": 0,
+        "size": 7399,
+        "mtimeNs": 1537225777000000000,
+        "regular": true,
+        "symlink": false
+      },
+      "realpath": "/usr/share/keyrings/ubuntu-archive-keyring.gpg"
+    },
+    "stableBeforeAfter": true
+  },
+  "originalGateObservation": {
+    "known": true,
+    "predicates": {
+      "isFile": true,
+      "notSymlink": true,
+      "uid0": true,
+      "notGroupOrOtherWritable": false
+    },
+    "result": false,
+    "consumerAuthorization": false
+  },
+  "observationsComplete": true,
+  "everCreatedGroups": [
+    {
+      "qualified": true,
+      "closed": true,
+      "signals": [],
+      "everMembers": [
+        {
+          "pid": 1911,
+          "pgid": 1911,
+          "sid": 1911,
+          "startTicks": 3900,
+          "uids": [
+            1001,
+            1001,
+            1001,
+            1001
+          ]
+        }
+      ],
+      "leader": 1911,
+      "leaderStartTicks": 3900,
+      "sid": 1911,
+      "pgid": 1911,
+      "uid": 1001,
+      "lastSnapshot": {
+        "members": [],
+        "unknown": []
+      },
+      "closedAtMs": 1796389149823
+    },
+    {
+      "qualified": true,
+      "closed": true,
+      "signals": [],
+      "everMembers": [
+        {
+          "pid": 1912,
+          "pgid": 1912,
+          "sid": 1912,
+          "startTicks": 3903,
+          "uids": [
+            1001,
+            1001,
+            1001,
+            1001
+          ]
+        }
+      ],
+      "leader": 1912,
+      "leaderStartTicks": 3903,
+      "sid": 1912,
+      "pgid": 1912,
+      "uid": 1001,
+      "lastSnapshot": {
+        "members": [],
+        "unknown": []
+      },
+      "closedAtMs": 1796389149888
+    },
+    {
+      "qualified": true,
+      "closed": true,
+      "signals": [],
+      "everMembers": [
+        {
+          "pid": 1913,
+          "pgid": 1913,
+          "sid": 1913,
+          "startTicks": 3909,
+          "uids": [
+            1001,
+            1001,
+            1001,
+            1001
+          ]
+        }
+      ],
+      "leader": 1913,
+      "leaderStartTicks": 3909,
+      "sid": 1913,
+      "pgid": 1913,
+      "uid": 1001,
+      "lastSnapshot": {
+        "members": [],
+        "unknown": []
+      },
+      "closedAtMs": 1796389151346
+    }
+  ],
+  "retainedCommandOutputBytes": 99,
+  "ownCommandsClosed": true,
+  "noCommandsSpawned": false,
+  "endedAtMs": 1796389151346,
+  "withinWorkDeadline": true,
+  "withinClosureDeadline": true
+}
