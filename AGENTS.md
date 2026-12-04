@@ -12,7 +12,9 @@
 ## Vaste releases van de Tauri-apps
 
 - De releaseagent verzorgt op dinsdag en vrijdag om 12.00 uur in `Europe/Amsterdam` één gezamenlijke release van de suite en de afzonderlijke apps. Sla een ronde zonder nieuwe productwijzigingen over. Een PR-merge start op zichzelf geen release.
+- Haal vóór het vastzetten van iedere release de nieuwste `origin/main` op. Vergelijk de sinds de vorige stabiele release gemergde product-PR's en de verwachte fixes van beide computers met de gekozen releasecommit. Controleer opname via de uiteindelijke merge-, squash- of rebasecommits en hun wijzigingen; alleen een branchnaam of een bestaande PR is geen bewijs van opname. Ontbreekt een verwachte gemergde fix of een vereiste groene controle, rond de release dan niet af voordat dit is opgehelderd.
 - Kies een geteste groene commit op `main` en leg deze vast voor de release. Neem alle gemergde productwijzigingen sinds de vorige stabiele release mee. Wijzigingen die daarna op `main` komen, gaan mee in de volgende ronde. Controleer vooraf of dezelfde uitgave al loopt.
+- Vermeld de vastgelegde broncommit en alle opgenomen PR-nummers met een korte omschrijving in de releasenotities of een gelinkt overzicht. Benoem verwachte fixes die nog niet gemergd zijn of pas na de releasefreeze zijn samengevoegd als niet opgenomen in deze ronde; deze blijven voor een volgende release.
 - Gebruik de bestaande weekversie en releaseworkflow. Schrijf releasenotities en downloadnamen in het Engels. Controleer de Windows x64-installers, de ondertekende en genotariseerde DMG's voor Apple Silicon, en de Linux x64-AppImages en DEB-pakketten met hun handtekeningen.
 - Publiceer de stabiele release zodra alle platformen, bestanden en ondertekende checksums zijn gecontroleerd. Verifieer vervolgens dat de downloadlinks voor elke app publiek werken.
 
