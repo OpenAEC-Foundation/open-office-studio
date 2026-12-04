@@ -1,0 +1,214 @@
+{
+  "schema": "issue403-no-build-controller-v1",
+  "clock": {
+    "startedAtMs": 1796384835384,
+    "prep": 1796385255384,
+    "work": 1796386155384,
+    "cleanup": 1796386455384,
+    "upload": 1796386635384
+  },
+  "requestSha256": "9b5545fbeaff5ceb2f74c866897bcba5c518cb734bac59410493dd4a1ff0d023",
+  "stages": [
+    {
+      "name": "api-run",
+      "argv": [
+        "gh",
+        "api",
+        "repos/OpenAEC-Foundation/open-office-studio/actions/runs/47318665402/attempts/1"
+      ],
+      "startedAtMs": 1796384846830,
+      "deadline": 1796385255384,
+      "pid": 1953,
+      "endedAtMs": 1796384848603,
+      "exit": 0
+    },
+    {
+      "name": "api-jobs",
+      "argv": [
+        "gh",
+        "api",
+        "repos/OpenAEC-Foundation/open-office-studio/actions/runs/47318665402/attempts/1/jobs"
+      ],
+      "startedAtMs": 1796384848603,
+      "deadline": 1796385255384,
+      "pid": 1960,
+      "endedAtMs": 1796384849019,
+      "exit": 0
+    },
+    {
+      "name": "api-artifact",
+      "argv": [
+        "gh",
+        "api",
+        "repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15833121505"
+      ],
+      "startedAtMs": 1796384849020,
+      "deadline": 1796385255384,
+      "pid": 1968,
+      "endedAtMs": 1796384849335,
+      "exit": 0
+    },
+    {
+      "name": "artifact-zip",
+      "argv": [
+        "gh",
+        "api",
+        "repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15833121505/zip"
+      ],
+      "startedAtMs": 1796384849336,
+      "deadline": 1796385255384,
+      "pid": 1975,
+      "endedAtMs": 1796384850653,
+      "exit": 0
+    },
+    {
+      "name": "init",
+      "argv": [
+        "git",
+        "init",
+        "--quiet",
+        "/home/runner/work/_temp/qa403-consumer-work/app"
+      ],
+      "startedAtMs": 1796384852037,
+      "deadline": 1796385255384,
+      "pid": 1982,
+      "endedAtMs": 1796384852046,
+      "exit": 0
+    },
+    {
+      "name": "remote",
+      "argv": [
+        "git",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/OpenAEC-Foundation/open-office-studio.git"
+      ],
+      "startedAtMs": 1796384852046,
+      "deadline": 1796385255384,
+      "pid": 1983,
+      "endedAtMs": 1796384852050,
+      "exit": 0
+    },
+    {
+      "name": "source",
+      "argv": [
+        "git",
+        "fetch",
+        "--no-tags",
+        "--depth=1",
+        "origin",
+        "b1b1d85c6f428fdbdf25763aea6f4bfe56ac174e"
+      ],
+      "startedAtMs": 1796384852051,
+      "deadline": 1796385255384,
+      "pid": 1984,
+      "endedAtMs": 1796384856275,
+      "exit": 0
+    },
+    {
+      "name": "checkout",
+      "argv": [
+        "git",
+        "checkout",
+        "--detach",
+        "b1b1d85c6f428fdbdf25763aea6f4bfe56ac174e"
+      ],
+      "startedAtMs": 1796384856276,
+      "deadline": 1796385255384,
+      "pid": 1997,
+      "endedAtMs": 1796384857594,
+      "exit": 0
+    },
+    {
+      "name": "python-version",
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "--version"
+      ],
+      "startedAtMs": 1796384857625,
+      "deadline": 1796385255384,
+      "pid": 2000,
+      "endedAtMs": 1796384857891,
+      "exit": 0
+    },
+    {
+      "name": "apt-source",
+      "argv": [
+        "sudo",
+        "-n",
+        "env",
+        "OOS_SCOPE=fddc2878accc1057abfbcaefe4c77249",
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=3s",
+        "396",
+        "python3",
+        "/home/runner/work/_temp/qa403-consumer-work/app/scripts/gebruik-ubuntu-hoofdarchief.py",
+        "/etc/apt"
+      ],
+      "startedAtMs": 1796384857892,
+      "deadline": 1796385255384,
+      "pid": 2001,
+      "endedAtMs": 1796384857957,
+      "exit": 0
+    },
+    {
+      "name": "apt-update",
+      "argv": [
+        "sudo",
+        "-n",
+        "env",
+        "OOS_SCOPE=fddc2878accc1057abfbcaefe4c77249",
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=3s",
+        "396",
+        "apt-get",
+        "update"
+      ],
+      "startedAtMs": 1796384857958,
+      "deadline": 1796385255384,
+      "pid": 2004,
+      "endedAtMs": 1796384869702,
+      "exit": 0
+    },
+    {
+      "name": "official-apt-candidates",
+      "argv": [
+        "apt-cache",
+        "policy",
+        "zenity",
+        "libwebkit2gtk-4.1-0",
+        "libgtk-3-0",
+        "libwebkit2gtk-4.1-dev",
+        "libgtk-3-dev",
+        "libayatana-appindicator3-dev",
+        "librsvg2-dev",
+        "patchelf",
+        "squashfs-tools",
+        "poppler-utils",
+        "webkit2gtk-driver",
+        "xvfb",
+        "dbus-x11",
+        "tesseract-ocr",
+        "tesseract-ocr-eng"
+      ],
+      "startedAtMs": 1796384869703,
+      "deadline": 1796385255384,
+      "pid": 2428,
+      "endedAtMs": 1796384869824,
+      "exit": 0
+    }
+  ],
+  "package": null,
+  "workPassed": false,
+  "passed": false,
+  "python": {
+    "path": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+    "sha256": "5fdebc75f95ada5e32869d605b61f6499f0e362969626ecbaa654bf7c9d103d7"
+  },
+  "error": "foreign/unknown candidate origin",
+  "scopeClosed": true,
+  "cleanupCompletedAtMs": 1796384870002
+}
