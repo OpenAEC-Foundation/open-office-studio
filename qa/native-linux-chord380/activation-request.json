@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "approved": false,
-  "singleIssued": false,
+  "approved": true,
+  "singleIssued": true,
   "noRetry": true,
   "executionDate": "2026-12-04",
   "rootThread": "01a1bf9c-9635-7733-aa46-eb3bd68262aa",
@@ -10,13 +10,239 @@
   "workflowPath": ".github/workflows/linux496-chord380-chain-20261204.yml",
   "planPath": "qa/native-linux-chord380/plan.json",
   "coreCommit": "825275f0e7fd9a595228812d2ceed1aade51a63f",
-  "qaCodeCommit": null,
-  "qaCodeTree": null,
-  "immutableCodeFiles": null,
-  "nonce": null,
-  "issuedAt": null,
-  "expiresAt": null,
-  "rootGo": null,
-  "rootGoSha256": null,
-  "queueWitness": null
+  "qaCodeCommit": "13f314f04cfbbecbe1f2457149dee776764b4cd0",
+  "qaCodeTree": "dc0369801d7464f252efee899ce0af4fd88c71ca",
+  "immutableCodeFiles": [
+    {
+      "path": "qa/native-linux-chord380/.gitattributes",
+      "bytes": 14,
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
+      "gitBlob": "fcadb2cf97913f58a2523f535336e725c6b59d1f"
+    },
+    {
+      "path": "qa/native-linux-chord380/ACTIVATION.md",
+      "bytes": 4709,
+      "sha256": "fae5cf4ad39d08142fa0c24d9fdd739e10708eba7714347780943bb3b9fa81b6",
+      "gitBlob": "533e4d92c690ab77b4104685abb7e6d328d76f82"
+    },
+    {
+      "path": "qa/native-linux-chord380/CHAIN-CONTINUATION.md",
+      "bytes": 4972,
+      "sha256": "cc99a27964c71fd52b753372c4e3e4d6ffee2ebd5007ed7ec345f5f5ad9d5108",
+      "gitBlob": "87481d25a2587849e043aa9634aa0618872d04f7"
+    },
+    {
+      "path": "qa/native-linux-chord380/README.md",
+      "bytes": 7793,
+      "sha256": "57976f126abc60c300696a2828cc90ddcd7fcb985902afd269c4bddb82b4b6d2",
+      "gitBlob": "4fba97830c944fe5cfef7b59cc8fdb41c7f16401"
+    },
+    {
+      "path": "qa/native-linux-chord380/activation-review.json",
+      "bytes": 1168,
+      "sha256": "2fb4cd3a3a506d6de3547134558a6eb132729ea910c25959e64c660ecf1e83f9",
+      "gitBlob": "7299894346601dfc059d10065614610d64d5d1cc"
+    },
+    {
+      "path": "qa/native-linux-chord380/activation-workflow.yml.disabled",
+      "bytes": 3435,
+      "sha256": "0582d730e83bc3941cd32f23b544992054838e87dd40a3152a912348cbcbd917",
+      "gitBlob": "640938790c5b40c67366e71696bdb66361c0d11c"
+    },
+    {
+      "path": "qa/native-linux-chord380/activation.py",
+      "bytes": 8329,
+      "sha256": "0e4b2d9ded2351620bb401dadddf6e0ae034388d6bfe1d72e734c2f6af7a969e",
+      "gitBlob": "d3137ad40209be314644d11ae04e2885f4c87006"
+    },
+    {
+      "path": "qa/native-linux-chord380/analyze-chain.mjs",
+      "bytes": 5623,
+      "sha256": "d0247b39cf407b70aba154191987ecfd72ec1414ec6531182a92f059040fce5c",
+      "gitBlob": "8950635cf38ac0b0e0bdf1abb3264d5dafbce499"
+    },
+    {
+      "path": "qa/native-linux-chord380/budget.py",
+      "bytes": 1084,
+      "sha256": "f1f538d11b0fb6996ead46b3051779ca0ce1b41e4a2d9ee3fac35645ce768d0d",
+      "gitBlob": "2cf5021d1faaa7f00666a921a3e4f8296a15b0c6"
+    },
+    {
+      "path": "qa/native-linux-chord380/chain.mjs",
+      "bytes": 7079,
+      "sha256": "ecbd2ed76ec3054a086644bda38cd2c3467de08d6d2e1cac08501c49dfd7b9ea",
+      "gitBlob": "542baf42682e7949fb7704776448259025b1b34b"
+    },
+    {
+      "path": "qa/native-linux-chord380/continuation-review.json",
+      "bytes": 5864,
+      "sha256": "b5933b87348965bd4b9ab5cfaaeecca5821d4513cf8fc7b89afa214558515109",
+      "gitBlob": "271ce7b4986e02e0165bf11c000305b7711d1782"
+    },
+    {
+      "path": "qa/native-linux-chord380/controller.mjs",
+      "bytes": 14620,
+      "sha256": "124149244f9f1d3a4e71f115119f5b0faf4c2b8c1cd7fc5e3f6553750affc0df",
+      "gitBlob": "0f1c7e1ce1572034b6c0cdbdc8796eb710777448"
+    },
+    {
+      "path": "qa/native-linux-chord380/delta-review.json",
+      "bytes": 2863,
+      "sha256": "c705b58043c046c7ced9c23c3c83610e0e04cb21ba05a7b492de33e071b04cc7",
+      "gitBlob": "a531a02858bd5de29cc7247d558c936b3e7ec247"
+    },
+    {
+      "path": "qa/native-linux-chord380/geometry.mjs",
+      "bytes": 2343,
+      "sha256": "03c8a84d868e1f6ed6c36bb6b3661461aa45f31167f24665f2dade79a95f6b23",
+      "gitBlob": "070dcb53c2d1be15c35913160d987c52c696c663"
+    },
+    {
+      "path": "qa/native-linux-chord380/inspect.mjs",
+      "bytes": 3230,
+      "sha256": "419f3b8fb4f0922c2bda4dffbdc0053e1fb3cca78ebcb240a3f40d4898f44f15",
+      "gitBlob": "55bcd82d44734ed8713457db36be720c513c2a36"
+    },
+    {
+      "path": "qa/native-linux-chord380/intake.py",
+      "bytes": 6256,
+      "sha256": "2e4d2b5f340d5d71b7e732726166a103c2f6f497bb3f3a641de51441c4a4fffa",
+      "gitBlob": "b3c388c827d0fb4d5687c33f9b4df86c9fba1562"
+    },
+    {
+      "path": "qa/native-linux-chord380/launcher.py",
+      "bytes": 1584,
+      "sha256": "605b34a77c1e519dbde2669203fb22367405faec373eb68722814327ddff9134",
+      "gitBlob": "c80026930259e173f99c6ef8269fc43c7f0381cc"
+    },
+    {
+      "path": "qa/native-linux-chord380/native.mjs",
+      "bytes": 9346,
+      "sha256": "615147c86621e84215633c5da8d3c5a6f2a9c56683ad8b97bc7122d904cc1715",
+      "gitBlob": "43f671bc6d1f98d2b5402933666945c9422af814"
+    },
+    {
+      "path": "qa/native-linux-chord380/offline-review.json",
+      "bytes": 2546,
+      "sha256": "2c4d32b0287d9b87e8911d1983c555713b65da583483897b54fb3614d8e4beb6",
+      "gitBlob": "823af05aeb2ae88c279a4c03c25d66aa105cbd3f"
+    },
+    {
+      "path": "qa/native-linux-chord380/oracle.py",
+      "bytes": 4738,
+      "sha256": "fe0c6888cfda0a142424ede67cf4e4d10c1d665bc035c6978e3467e967a3a247",
+      "gitBlob": "ffcb02d68b33e1c210954e8ec5818b05656a6b63"
+    },
+    {
+      "path": "qa/native-linux-chord380/pointer.mjs",
+      "bytes": 1538,
+      "sha256": "f760a81d32c2a1da74ad3c3737fd99ebb44bfbb18bfb460d6f44e2635f21c6f7",
+      "gitBlob": "354f68833eece17c3cb63a25f4d8f4a2dd50b5a3"
+    },
+    {
+      "path": "qa/native-linux-chord380/prepare-host.sh",
+      "bytes": 716,
+      "sha256": "d6fdbf84678d9c0e3bc6b7869cb0c25d64551eda713605f335e67fa6ae22adbb",
+      "gitBlob": "6132faa103694e1ad571378e2d2aa4e3af9de4a6"
+    },
+    {
+      "path": "qa/native-linux-chord380/probe-model.mjs",
+      "bytes": 3897,
+      "sha256": "5ebad2c85508fb43106e4fe246840f8e4806637f3f1208f04005487cf31aa997",
+      "gitBlob": "71c130f8930294dea26bd94b3613daee252d60e1"
+    },
+    {
+      "path": "qa/native-linux-chord380/reuse.json",
+      "bytes": 977,
+      "sha256": "aa65c1da166edc28101ee93e245074d2ef643814d9ad1c8e98ec8e942c7c1e87",
+      "gitBlob": "301892683dab90aaadad78eb894538330c2f6889"
+    },
+    {
+      "path": "qa/native-linux-chord380/review-70409c03.json",
+      "bytes": 1020,
+      "sha256": "170b37b323471307fd03fecbd3b5abff345d052f225bd371d7c69c06032054af",
+      "gitBlob": "4c0975d7571b88fd658c36fd4eea382829339b76"
+    },
+    {
+      "path": "qa/native-linux-chord380/review-activation.py",
+      "bytes": 13146,
+      "sha256": "ab0e5633a340b59ea41fcd3468e7f5302eba86cc07d9dd1376a7eb21303ce202",
+      "gitBlob": "5a1fa793fcd89322b539d22622efb7a7589e7a49"
+    },
+    {
+      "path": "qa/native-linux-chord380/review-chain-pointer.mjs",
+      "bytes": 4201,
+      "sha256": "87c68b6513b1d0468b777ebbf2c0145f06ccce4d802cfdbb017b113784e1debb",
+      "gitBlob": "98d5aa4500e4727d25168c3e3c705583a5217519"
+    },
+    {
+      "path": "qa/native-linux-chord380/review-chain.mjs",
+      "bytes": 5103,
+      "sha256": "c4f02e249b758967e8f801ae2af13f732915199c6ad71e90ca8802795cca2e7a",
+      "gitBlob": "1083fcf5ac9bcde177b67eee2248c589730d57f6"
+    },
+    {
+      "path": "qa/native-linux-chord380/review-controller.mjs",
+      "bytes": 5659,
+      "sha256": "36d8cfdbc049408e168907fa541013482f419156f866f0b41eecf6aba72a2d9b",
+      "gitBlob": "b404357410a0830c306681e449ad94e2d6329dda"
+    },
+    {
+      "path": "qa/native-linux-chord380/review-geometry.mjs",
+      "bytes": 1266,
+      "sha256": "e8c0c4ca2f5321ebe6bc5316871bc8b1d55ab84fd23bff4d4fcf5288f5b4efb1",
+      "gitBlob": "7a21223a06adb122b1b7bfac77f2014ac04c0bfa"
+    },
+    {
+      "path": "qa/native-linux-chord380/review-historical-inventory.py",
+      "bytes": 2962,
+      "sha256": "66e3b9a3366eeda69b49b1ef8ec433b1aea5619c4183fe02659704530d6459f0",
+      "gitBlob": "e449ce948a29c3e0fbbe15dc6a62a5053c1fbad9"
+    },
+    {
+      "path": "qa/native-linux-chord380/review-history.py",
+      "bytes": 5283,
+      "sha256": "6db296fdfa0fd5b1c33c9a6a46063af73bc3b7ba2e7f2a923490ed103ac19ebc",
+      "gitBlob": "bf326fd16f04896da70412b1bb06e51d61f6b21b"
+    },
+    {
+      "path": "qa/native-linux-chord380/review-oracle.py",
+      "bytes": 4105,
+      "sha256": "374a1cccef86b1b92953e79e5a761366232913f0030a642d547f4bb6e3c2733d",
+      "gitBlob": "19a3d24f08302f0e3e49a3e520ce849c0d701e7c"
+    },
+    {
+      "path": "qa/native-linux-chord380/review-pointer.mjs",
+      "bytes": 4694,
+      "sha256": "2d19b4b0636e587f2d6dd8b677807e6fb91a113fdd43af500f1225586737d257",
+      "gitBlob": "aa5875fc5780acbac193c206efd06efa83f3f7ac"
+    },
+    {
+      "path": "qa/native-linux-chord380/review-probe-model.mjs",
+      "bytes": 2176,
+      "sha256": "dd66d98f60e1f39450b4a52f5f0c6402cf2f9201f14a6465fb8c3405db57f358",
+      "gitBlob": "73a47a7d2c61756738e6a1cb02d1405977229507"
+    },
+    {
+      "path": "qa/native-linux-chord380/source-chain-model.json",
+      "bytes": 16873,
+      "sha256": "a09566fa6a1beb6ea1756324e2c5a300963d063075d78d0346a9a6a39de06749",
+      "gitBlob": "e1c99a8677b68d4f674aa4f5a31e83406d34fa86"
+    },
+    {
+      "path": "qa/native-linux-chord380/workflow.yml.disabled",
+      "bytes": 2497,
+      "sha256": "9bb4880fded9e515a32e0f43f3a858d904af98109cc9a219731d38328e623cd5",
+      "gitBlob": "459bc0a1cb48e5deb5041e85076bbd1e3f9d6491"
+    }
+  ],
+  "nonce": "1ac0962c94974f61b82f6ee800fe888c",
+  "issuedAt": "2026-12-04T10:49:10Z",
+  "expiresAt": "2026-12-04T11:22:00Z",
+  "rootGo": "Integration root authorizes exactly one new Ubuntu22.04 native380 chain-qualified attempt on independently reviewed 13f314f04cfbbecbe1f2457149dee776764b4cd0/dc0369801d7464f252efee899ce0af4fd88c71ca, review22a7d296f06e8c91d0d3976b432122ae6adf406a63f98f8aeed9852d806c6d09. Same immutable released49.6 source460c/asset830795057/30a830a8943e464dccf34c0afe3df717936e95c51304c456b2e961ff7630f298. One25minhost incl cleanup/upload; no retry/build/main/tag/publication. Nonce1ac0962c94974f61b82f6ee800fe888c, notbefore2026-12-04T10:47:00Z, expires2026-12-04T11:22:00Z. Exact4adminchild of13f must be root-reviewed before one ordinary push, no silent renewal. Historical825onlypointerexception exactf760 and allcurrent39files are required, fullhistorycheckout0 stillbounded2min/prep7/global25. Any identity/focus/chain/geometry/save/lifecycle ambiguity STOP. This is native released49.6, not currentmain49.7/SXC/PDF/generalimage proof. Preserve previous473109FAIL and no-start receipts; hardstop16CET.",
+  "rootGoSha256": "3029cd3e09c1a3f54bee3cc4c77d8d9adf5d47246c437da90f10e6138776c138",
+  "queueWitness": {
+    "path": "qa/native-linux-chord380/activation/queue-before.json",
+    "sha256": "8f9a6e67a2a0a6a8b46b1474b9409907818d0043130326839aa740d78ea1e544"
+  }
 }
