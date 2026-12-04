@@ -1,0 +1,58 @@
+{
+  "status": "PROPOSAL_ONLY_NOT_IMPLEMENTED",
+  "executionApproved": false,
+  "hostApproved": false,
+  "codeApproved": false,
+  "source": {
+    "qa": "6a151bdd2bdaf2a44056d7bc69b1ba78422bc059",
+    "path": "qa/windows-saveas496-20261204/win32-lane.ps1",
+    "sha256": "ba1e1ff3414b65827caed2cd1e8cae41d53072a32c000a6b3f99e52f03e72db5"
+  },
+  "originalProof": {
+    "run": 47315891177,
+    "head": "1c321017ca03281982d0307de8aa00d1431e67fa",
+    "retained": "docs/tests/windows-saveas496-20261204/attempt-47315891177",
+    "closureCommit": "76f8ba067c58d50306cdc3b0acf47196d8070303",
+    "restoreAssertion": {
+      "assertionPassed": false,
+      "tryBodyFailure": null,
+      "error": "System.Management.Automation.RuntimeException: Own thread DPI context was not restored",
+      "rawOldContextCaptured": false,
+      "restoreSetterReturnCaptured": false,
+      "afterContextCaptured": false,
+      "nativeThreadIDsCaptured": false,
+      "cause": "OPEN. Existing code already uses AreDpiAwarenessContextsEqual; no direct-bitwise comparison explanation established."
+    }
+  },
+  "observationRequirements": [
+    "Initial before/current/requested context raw+validity+awareness",
+    "Exact setter previous-context return and immediate native/cached last-error",
+    "GetCurrentThreadId before/after every context set/query/restore stage",
+    "Native thread consistency between initial set and restore",
+    "Original opaque IntPtr preserved without serialization or masking",
+    "Current context before and after restore; restore setter return and error",
+    "AreDpiAwarenessContextsEqual for before-vs-return, after-set-vs-requested and after-restore-vs-old",
+    "Primary try error plus separate cleanup errors preserved even if both occur"
+  ],
+  "noInputPreflight": {
+    "proposedOnly": true,
+    "stage": "before any installer download on a separate explicitly allocated future host",
+    "host": "same x64 WindowsPowerShell/.NET/apartment/runspace/assembly context as actual helper",
+    "maxMs": 5000,
+    "budgetSource": "existing preparation reserve; no uplift",
+    "allowed": "same own thread DPI set/query/restore pair, passive diagnostics only",
+    "denied": [
+      "app launch",
+      "UIA desktop/window query",
+      "keyboard",
+      "mouse",
+      "capture",
+      "global/process DPI setters",
+      "security or store change",
+      "a second restore retry"
+    ],
+    "limit": "Does not prove post-UIA/messagepump/input restoration; actual helper diagnostics remain mandatory"
+  },
+  "unchanged": "All source/wholeasset/DER/control/path/XML/save/fullnormalquit/newPID/deadlines/cleanup guards; current data cannot establish DPI restore cause",
+  "document": "qa/windows-saveas496-20261204/DPI-DIAGNOSTIC-PROPOSAL.md"
+}
