@@ -1,0 +1,67 @@
+{
+  "scope": "R496-3: product branding and actual Authenticode certificate holder are distinct",
+  "productPublisher": "OpenAEC Foundation",
+  "signerPublisher": "Impertio Studio B.V.",
+  "productSource": {
+    "commit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+    "path": "src-tauri/tauri.conf.json",
+    "sha256": "8a21171fe2f2a84f95b760ab2ec4566205b0e42418996a357d378e1e3b1e1cf8"
+  },
+  "primaryReferences": [
+    {
+      "commit": "25ab02b9cd386c62b81e61abd2f25c44d403aefe",
+      "path": "docs/releases/2026-11-20/signing-capability/root-audit.json",
+      "sha256": "3ac6d0cb908da89d3791ffcdaf0d1734adb0c1a3a3d0285175d1fa0ca545919b"
+    },
+    {
+      "commit": "25ab02b9cd386c62b81e61abd2f25c44d403aefe",
+      "path": "docs/releases/2026-11-20/signing-capability/synthetic-authenticode-preflight/result.json",
+      "sha256": "1bfd680fa0e57ce919a40730e83ad5855b593d792e0bf03dedd4b6401fb288fc"
+    },
+    {
+      "commit": "25ab02b9cd386c62b81e61abd2f25c44d403aefe",
+      "path": "docs/releases/2026-11-20/P5-Windows-Presentation-boundary-audit/report.json",
+      "sha256": "0b89187a9a53918703d06abdda42bac3c9f8c590684132d8a73fc6fb1055c013"
+    }
+  ],
+  "primaryREADME": {
+    "commit": "25ab02b9cd386c62b81e61abd2f25c44d403aefe",
+    "path": "docs/releases/2026-11-20/README.md",
+    "sha256": "6b584addf0de2810a26433f0404324b08ca86f7e8a0070a9a69d4793e9a8991d",
+    "literalParagraph": "Een [afzonderlijke niet-publicerende signeerproef](https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/45140566799) slaagt voor OpenPGP en Authenticode met tijdstempel op kleine synthetische bestanden. De [root-audit](signing-capability/root-audit.json) verifieert beide artifactdigests, de payloadhashes en onafhankelijk de handtekening van de gedownloade Windows-testexe. OpenPGP-verificatie gebruikt op CI een tweede homedir met uitsluitend de publieke sleutel. De Windows-certificaatnaam is `Impertio Studio B.V.`; de geïnstalleerde productuitgever blijft afzonderlijke pakketmetadata. De eerste proef faalde in het synthetische compilerpad vóór tekenen; de gecorrigeerde proef slaagt. Dit bewijst beschikbaarheid van de signeerroute, geen definitieve installerhandtekening of native werking. Er is geen tag, release of publicatie gemaakt."
+  },
+  "pathQualification": "The requested signing-capability/README.md is absent in pinnedmain25; actual parent README paragraph links the root-audit and explicitly separates the certificate name from installed product publisher metadata.",
+  "historicalSubjects": {
+    "synthetic": "CN=Impertio Studio B.V., O=Impertio Studio B.V., STREET=Burg de Raadtsingel 31, L=Dordrecht, S=Zuid-Holland, C=NL, PostalCode=3311 JG",
+    "independentRoot": "CN=Impertio Studio B.V., O=Impertio Studio B.V., STREET=Burg de Raadtsingel 31, L=Dordrecht, S=Zuid-Holland, C=NL, PostalCode=3311 JG",
+    "presentationInstaller": "CN=Impertio Studio B.V., O=Impertio Studio B.V., STREET=Burg de Raadtsingel 31, L=Dordrecht, S=Zuid-Holland, C=NL, PostalCode=3311 JG"
+  },
+  "historicalLimits": "Old thumbs are historical only and are not acceptance pins for this release. Synthetic capability is not native package acceptance.",
+  "currentOfficialAsset": {
+    "id": 830795120,
+    "bytes": 74065216,
+    "sha256": "96b2a9422a4b5e9d2a321cbbb5cfd6e2c80812f969c9b54e5e10e923a13499d6",
+    "producerRun": 47271903268,
+    "source": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1"
+  },
+  "currentReport": {
+    "run": 47303697506,
+    "path": "docs/tests/windows-saveas496-20261204/attempt-47303697506/report.json",
+    "sha256": "0c0485da33ec0b5e8d787bd05b0e0e04b78ea450a64b9eaccc14ebaf09627e5d",
+    "status": "FAIL retained unchanged; stopped before install/app"
+  },
+  "currentSigner": {
+    "label": "published signed installer",
+    "signerCertificateSha256": "add821fb050fd12cca62cf240ddd46f9abe90de08f9fb77450bd03102d7f40bc",
+    "signerSubject": "CN=Impertio Studio B.V., O=Impertio Studio B.V., STREET=Burg de Raadtsingel 31, L=Dordrecht, S=Zuid-Holland, C=NL, PostalCode=3311 JG",
+    "signerIssuer": "CN=Microsoft ID Verified CS AOC CA 03, O=Microsoft Corporation, C=US",
+    "timestampThumbprint": "97BF33C8C2BD4964F3E22D63AD095162A3754237",
+    "timestampSubject": "CN=Microsoft Public RSA Time Stamping Authority, OU=nShield TSS ESN:A500-05E0-D947, OU=Microsoft America Operations, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+    "publisher": "Impertio Studio B.V.",
+    "status": "Valid",
+    "signerThumbprint": "CD3B5FBDC1A0488DDEAB71FFBB9267DB6EF3CB3B"
+  },
+  "policy": "Four actual Valid Authenticode signatures + timestamp subjects/thumbs and signer certificate DER SHA256 remain required; exact holder SimpleName+CN+O, not arbitraryValid or product publisher. No old/new leaf thumbprint fabricated or reused. Whole official asset/source/payload identity unchanged.",
+  "executionApproved": false,
+  "newHostStarted": false
+}

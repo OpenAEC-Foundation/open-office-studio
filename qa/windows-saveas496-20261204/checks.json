@@ -6,11 +6,10 @@
     "raw": "default-template-unit-results.json"
   },
   "nodeGuards": {
-    "passed": 17,
+    "passed": 18,
     "failed": 0,
-    "raw": "checkout-fix-checks.txt",
-    "original15": "node-checks.txt",
-    "yamlFix16": "yaml-fix-checks.txt"
+    "raw": "signer-fix-checks.txt",
+    "prior17": "checkout-fix-checks.txt"
   },
   "purePowerShellAuditPolicy": {
     "passed": 21,
@@ -28,13 +27,13 @@
     "installerDownload": false,
     "nativeAppOrUIAStarted": false,
     "liveRequest": false,
-    "activeWorkflow": "Registered admin W, byte-identical canonical workflow; request remains closed",
+    "activeWorkflow": "Previously registered admin W, canonical workflow unchanged; request closed and no new host",
     "mainChanged": false
   },
   "remaining": [
-    "Independent exact freeze review",
-    "Fresh single-host allocation + queue/nonce/time/manifest",
-    "Actual signed package/PE/signatures and native SaveAs/focus/save/normalexit/newPID"
+    "Independent review of separate productPublisher/signerPublisher QA policy",
+    "Separate fresh allocation if approved; consumed attempt47303697506 remains FAIL",
+    "All actual template/native save/normalexit/newPID cases still NOT RUN"
   ],
   "cleanup": "No local GUI/CUA/capture/app or long-running testhelper started"
 }
