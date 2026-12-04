@@ -1,0 +1,18 @@
+param([Parameter(Mandatory)][string]$RepoRoot)
+$ErrorActionPreference='Stop';Set-StrictMode -Version Latest
+$policy=Join-Path $RepoRoot 'qa/windows-saveas496-20261204/win32-policy.ps1';$dpi=Join-Path $RepoRoot 'qa/windows-saveas496-20261204/dpi-policy.ps1'
+if((Get-FileHash $policy -Algorithm SHA256).Hash.ToLowerInvariant() -cne '92c868f2807e6af2681677d5749e95598edebab0fcf5fa5d8edca75b7bab076c'){throw 'Only frozen actual Win32 policy permitted'}
+if((Get-FileHash $dpi -Algorithm SHA256).Hash.ToLowerInvariant() -cne 'a2f093c67b6a967132c0b5ddbbc67ea9d95549e2f4ba00eb382ab7335f4a8513'){throw 'Only frozen444 DPI policy permitted'}
+. (Join-Path $RepoRoot 'qa/windows-saveas496-20261204/control-policy.ps1');. $policy;. $dpi
+function Read-Raw496([string]$name,[string]$expected){$stream=[IO.File]::OpenRead((Join-Path $PSScriptRoot ('raw/'+$name+'.gz')));$gzip=[IO.Compression.GZipStream]::new($stream,[IO.Compression.CompressionMode]::Decompress);$memory=[IO.MemoryStream]::new();try{$gzip.CopyTo($memory);$bytes=$memory.ToArray()}finally{$gzip.Dispose();$stream.Dispose();$memory.Dispose()};$sha=[Security.Cryptography.SHA256]::Create();try{$actual=([BitConverter]::ToString($sha.ComputeHash($bytes))).Replace('-','').ToLowerInvariant()}finally{$sha.Dispose()};if($actual -cne $expected){throw 'Original raw bytes changed'};return ([Text.Encoding]::UTF8.GetString($bytes).TrimStart([char]0xfeff)|ConvertFrom-Json -AsHashtable -Depth 100 -DateKind String)}
+$n=Read-Raw496 'docx-native-saveas.json' '573ec3423d9b02b8bbe198353d684f84ee7445d829413aa80a19f167124d849b'
+$r=Read-Raw496 'report.json' '53fea268fe89d65fbe66b24a41ba380b3c7052e003a63f05a30b6b12e659d67e'
+$b=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'dpi-baseline-preflight.json') -Raw|ConvertFrom-Json -AsHashtable -Depth 100 -DateKind String
+$ops=@('initial','initial','selected','typed','click');if($n.win32.observations.Count -ne 5){throw 'Expected all5 actual recorded phases'}
+$life=$r.processes[0].processIdentity.CreationTimeUtc;$target=$r.templateQualification.modules[0].targetPath;$name=[IO.Path]::GetFileName($target);$previous=$null;$results=@()
+for($i=0;$i -lt 5;$i++){$record=$n.win32.observations[$i];$audit=@($n.audits|Where-Object{$_.at -eq $record.auditAt});if($audit.Count -ne 1){throw 'Exact audit/observation join required'};$ready=Get-Win32Ready496 $audit[0] $record.native $r.processes[0].pid $life $name $target $ops[$i] $previous;if($ready.state -cne 'READY'){throw 'Actual phase did not qualify'};if(!$previous){$previous=$ready};$results+=@{phase=$ops[$i];auditAt=$record.auditAt;state=$ready.state;nativeFocus=$record.native.finalFocus.hwnd;textCharacters=$record.native.text.count;selection=@($record.native.selection.start,$record.native.selection.end);physicalHit=$record.native.hitHwnd;nativeThread=$record.native.dpiDiagnostic.nativeThread}}
+$baseline=Get-DpiEvidence496 $b.initial $b.restore $b.originalGuardEquivalent
+$d=$n.win32.dpiDiagnostics;$actual=Get-DpiEvidence496 $d.initial $d.restore $d.originalGuardEquivalent
+if($baseline -cne 'RESTORE_CONFIRMED_SCOPE_ONLY' -or $actual -cne 'RESTORE_FAILED_OR_INCOMPLETE' -or $n.win32.dpiRestored -ne $false){throw 'Original baseline/actual outcomes must stay distinct'}
+Assert-DpiTransition496 $d.initial
+@{readOnlyReplayPassed=$true;nativeApisInvoked=$false;baselineDpi=$baseline;actualDpi=$actual;actualRestoreGuard=$n.win32.dpiRestored;actualPhases=$results;limits='Actual retained data only; no PInvoke/input or new runtime. Baseline is not post-Save restoration. Full original run remains FAIL; caller/directsave/normalquit/newPID NOT RUN.'}|ConvertTo-Json -Depth 10
