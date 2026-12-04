@@ -1,0 +1,38 @@
+{
+  "target": "release49.6/source460c only",
+  "defaultTemplateUnits": {
+    "passed": 28,
+    "failed": 0,
+    "raw": "default-template-unit-results.json"
+  },
+  "nodeGuards": {
+    "passed": 15,
+    "failed": 0,
+    "raw": "node-checks.txt"
+  },
+  "purePowerShellAuditPolicy": {
+    "passed": 21,
+    "failed": 0,
+    "raw": "control-checks.json"
+  },
+  "syntax": {
+    "JavaScript": true,
+    "PowerShell": true,
+    "CSharpInteropDeclarationCompileOnly": true,
+    "CSharpPInvokeCalled": false,
+    "YAML": "manually reviewed; no YAML parser available, no dependency installed"
+  },
+  "execution": {
+    "installerDownload": false,
+    "nativeAppOrUIAStarted": false,
+    "liveRequest": false,
+    "activeWorkflow": false,
+    "mainChanged": false
+  },
+  "remaining": [
+    "Independent exact freeze review",
+    "Fresh single-host allocation + queue/nonce/time/manifest",
+    "Actual signed package/PE/signatures and native SaveAs/focus/save/normalexit/newPID"
+  ],
+  "cleanup": "No local GUI/CUA/capture/app or long-running testhelper started"
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "path": "budget.mjs",
+    "source": "38a77e52808bf93c1c485b89892f81150eff1024:scripts/windows-c2-combination-budget-20261130.mjs",
+    "sha256": "1f69d29211d1ff3b387342dc092f22ad987d41e69a1e76049d2a6f87a17ea827",
+    "localSha256": "1f69d29211d1ff3b387342dc092f22ad987d41e69a1e76049d2a6f87a17ea827",
+    "adaptation": "byte-identical"
+  },
+  {
+    "path": "save-ui.mjs",
+    "source": "38a77e52808bf93c1c485b89892f81150eff1024:scripts/windows-c2-save-ui-20261130.mjs",
+    "sha256": "3510da79f70e5c55eedd8df7297579d1c4197bf576bdb0330932699e67ec9ac5",
+    "localSha256": "3510da79f70e5c55eedd8df7297579d1c4197bf576bdb0330932699e67ec9ac5",
+    "adaptation": "byte-identical"
+  },
+  {
+    "path": "save-observer.mjs",
+    "source": "38a77e52808bf93c1c485b89892f81150eff1024:scripts/windows-c2-save-observer-20261130.mjs",
+    "sha256": "ddf7d73b186c3d9e70bb0d0245c350c4d5e46f686814569a7f19c8d5f063cbd1",
+    "localSha256": "d48c1b952be73edaa5868a473567a2d41bc2a579e3141daae92fdc21ae5348f7",
+    "adaptation": "only relative import to own save-ui.mjs"
+  },
+  {
+    "path": "feedback-guard.mjs",
+    "source": "38a77e52808bf93c1c485b89892f81150eff1024:scripts/windows-c2-combination-feedback-guard-20261130.mjs",
+    "sha256": "3f84a7f2c89377c91262743742885abf18be454a672c601e978cf2c7b7adee07",
+    "localSha256": "3f84a7f2c89377c91262743742885abf18be454a672c601e978cf2c7b7adee07",
+    "adaptation": "byte-identical"
+  },
+  {
+    "path": "webview2.ps1",
+    "source": "38a77e52808bf93c1c485b89892f81150eff1024:scripts/windows-c2-combination-webview2-20261130.ps1",
+    "sha256": "de106d6daaeb3c03420a4dca5f823dd943e500948bcd5a6151f3171f16157e46",
+    "localSha256": "de106d6daaeb3c03420a4dca5f823dd943e500948bcd5a6151f3171f16157e46",
+    "adaptation": "byte-identical"
+  },
+  {
+    "path": "oracles.mjs",
+    "source": "38a77e52808bf93c1c485b89892f81150eff1024:scripts/windows-c2-extension-oracles-20261130.mjs",
+    "sha256": "ede89544e34ecaa1e62898b136ba8dc1488edccd5965a68684460ab7499a810c",
+    "localSha256": "ede89544e34ecaa1e62898b136ba8dc1488edccd5965a68684460ab7499a810c",
+    "adaptation": "byte-identical"
+  },
+  {
+    "path": "run.mjs",
+    "source": "b5d696b5eff93459e9a1fc828c04dda5e6e48eee:scripts/windows-c3-writer-copy-native-20261130.mjs",
+    "adaptation": "own imports/case; released asset+signatures replace unsigned artifact binding;6 lifetimes; own paths; same absolute budget/ownership/normalclose/cleanup structure",
+    "localSha256": "e53f117b2e208eaaaec98def3e55e65c35b445a169905da33be6bf68a35ebdc1"
+  }
+]

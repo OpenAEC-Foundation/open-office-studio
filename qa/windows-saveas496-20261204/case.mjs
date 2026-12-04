@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {readFile,writeFile,access} from 'node:fs/promises';
+import {basename,join,resolve} from 'node:path';
+import {createInteractionBudget} from './budget.mjs';
+import {hash} from './oracles.mjs';
+import {inspect,assertExpected,assertStoredCopy} from './template-oracle.mjs';
+import {readSaveUi,assertUiReady,recordUiTerminal,qualifyNoWrite,supplementalSaveEvidence,uiDiskSnapshot} from './save-ui.mjs';
+/** Browser-side read-only snapshot observation. Never creates or mutates a database/store. */
+export async function readDefault(kind){
+ const name='open-office-studio-standaardsjablonen';if(!(await indexedDB.databases()).some(d=>d.name===name))throw Error('Default database absent');
+ return new Promise((ok,bad)=>{const q=indexedDB.open(name);q.onupgradeneeded=()=>{q.transaction.abort();bad(Error('Read-only audit refuses DB creation/upgrade'));};q.onerror=()=>bad(q.error);q.onsuccess=()=>{const db=q.result;let result;const tx=db.transaction(['voorkeuren','kopieen'],'readonly');tx.onerror=()=>bad(tx.error);tx.onabort=()=>bad(tx.error);tx.oncomplete=()=>{db.close();ok(result);};const m=tx.objectStore('voorkeuren').get(kind);m.onsuccess=()=>{const meta=m.result;if(!meta?.id){tx.abort();return;}const s=tx.objectStore('kopieen').get(meta.id);s.onsuccess=()=>{const v=s.result;if(!(v?.bytes instanceof Uint8Array)||v.id!==meta.id||v.soort!==kind){tx.abort();return;}result={meta,snapshotId:v.id,kind:v.soort,bytes:[...v.bytes]};};};};});
+}
+export async function testCombination(c){
+ const fixtures=JSON.parse(await readFile('qa/windows-saveas496-20261204/fixtures.json'));
+ const budget=createInteractionBudget(600000,{onExpire:c.abortInteraction});c.setInteractionBudget(budget);
+ const e=c.report.templateQualification={status:'running',modules:[],limits:['Windows released49.6 only; historical1001 failure not relabeled','No internal atomic-write claim from UI clean state'],deadline:budget.expiresAt};
+ let page;
+ async function open(path,kind){budget.check();const pid=await c.startApplication(c.exe,c.port,path,kind==='docx'?false:kind);page=c.getPage();return pid;}
+ async function clean(id){const handle=await page.waitForFunction(readSaveUi,{until:'clean',id,allowInitialSaveAsPending:true},{timeout:budget.timeout(30000)});return handle.jsonValue();}
+ async function snapshotDefault(kind,source,record,label){const d=await budget.run(()=>page.evaluate(readDefault,kind)),bytes=Buffer.from(d.bytes);delete d.bytes;d.sha256=assertStoredCopy(source,bytes,kind);record[label]=d;return d;}
+ async function disk(path,kind,expected,baseline,proof,record){const r=await uiDiskSnapshot({proof,metadata:()=>c.observeFile(path),read:()=>readFile(path),inspect:b=>assertExpected(b,kind,expected,baseline),record});record.sha256=hash(r.bytes);await writeFile(join(c.out,record.label+'.'+kind),r.bytes,{flag:'wx'});return r;}
+ async function focus(kind){budget.check();if(kind==='docx'){await page.locator('.canvas-page canvas:visible').first().click({position:{x:150,y:100}});await page.waitForFunction(()=>document.activeElement?.matches('.paged-editor__yrs-input'));await page.keyboard.press('Control+End');}
+ else if(kind==='xlsx'){const box=page.locator('.rekenblad-naamvak');await box.click();await page.keyboard.press('Control+a');await page.keyboard.type('B2');await page.keyboard.press('Enter');const input=page.getByTestId('xlsx-formula-input');await input.click();assert(await input.evaluate(e=>e===document.activeElement));await page.keyboard.press('End');}
+ else{const canvas=page.getByTestId('pptx-slide-canvas'),r=await canvas.boundingBox();assert(r);await canvas.dblclick({position:{x:r.width*.29,y:r.height*.42}});await page.keyboard.press('End');assert(await page.evaluate(()=>!!document.activeElement?.closest('[role=application]')));}}
+ try{return await budget.run(async()=>{
+  // Frozen BEFORE any app input. The first complete Writer save/reopen is the platform preflight.
+  for(const f of fixtures)assert.equal(hash(await readFile(f.path)),f.sha256);
+  for(const kind of['docx','xlsx','pptx']){
+   budget.check();const a=fixtures.find(f=>f.kind===kind&&f.variant==='A'),b=fixtures.find(f=>f.kind===kind&&f.variant==='B'),ab=await readFile(a.path),bb=await readFile(b.path),baseline=inspect(ab,kind);assertExpected(ab,kind,a.marker,baseline);
+   const source=join(c.out,'Template source '+kind+'.'+kind),target=join(c.out,'Qualified New '+kind+'.'+kind);await writeFile(source,ab,{flag:'wx'});try{await access(target);throw Error('Own target already exists');}catch(error){if(error.code!=='ENOENT')throw error;}
+   const r={kind,status:'running',sourceA:a,sourceB:b,targetPath:target,pids:[],saveChecks:[]};e.modules.push(r);r.pids.push(await open(source,kind));const original=await page.evaluate(readSaveUi,{});assertUiReady(original);assert.equal(original.kind,kind);assert.equal(original.name,basename(source));
+   c.assertFeedbackGuard();await page.locator('.office-starttab').click();await page.locator('.office-start:visible').waitFor();const module={docx:'Text',xlsx:'Spreadsheet',pptx:'Presentation'}[kind],chooser=page.waitForEvent('filechooser');await page.getByRole('button',{name:'Choose file for '+module,exact:true}).click();await(await chooser).setFiles(source);await page.getByRole('status').filter({hasText:basename(source)}).waitFor();
+   const stored=await snapshotDefault(kind,ab,r,'storedBeforeNew');assert.equal(stored.meta.naam,basename(source));
+   await writeFile(source,bb);assert.equal(hash(await readFile(source)),b.sha256);r.sourceReplacedAfterSnapshot=true;
+   await page.locator('.office-start:visible .start-sjabloon.module-'+kind).click();await page.locator('.office-tab[aria-selected=true][data-soort='+kind+']').waitFor();await page.locator(kind==='docx'?'.canvas-page canvas:visible':kind==='pptx'?'[data-testid=pptx-slide-canvas]:visible':'[data-testid=xlsx-formula-input]:visible').waitFor();
+   const before=await(await page.waitForFunction(readSaveUi,{until:'dirty'},{timeout:budget.timeout(15000)})).jsonValue();assertUiReady(before);assert.notEqual(before.id,original.id);assert.equal(before.kind,kind);
+   const observer=c.getSaveObserver();observer.beginUnsaved({mode:'NEW_UNSAVED_INITIAL_SAVEAS',expectedName:basename(target),expectedPathSha256:hash(Buffer.from(target))});const marker=observer.mark(),initial={label:kind+'-initial',mode:'NEW_UNSAVED_INITIAL_SAVEAS',beforeUi:before,terminalUiStates:[]};r.saveChecks.push(initial);
+   await page.keyboard.press('Control+s');const html=page.getByRole('dialog',{name:'Save as',exact:true});await html.waitFor();assert.equal(await html.locator('input[type=radio]:checked').inputValue(),kind);const name=html.locator('input[type=text]').first();await name.click();assert(await name.evaluate(n=>n===document.activeElement));await page.keyboard.press('Control+a');await page.keyboard.type(basename(target,'.'+kind));await html.getByRole('button',{name:'Save',exact:true}).click({noWaitAfter:true});
+   const nativeReport=join(c.out,kind+'-native-saveas.json');
+   try{execFileSync('powershell.exe',['-NoProfile','-NonInteractive','-File','qa/windows-saveas496-20261204/native-saveas.ps1','-OwnedPid',String(c.getOwnedPid()),'-ExpectedExe',c.exe,'-Target',target,'-OutputRoot',c.out,'-ExpectedName',basename(target),'-Nonce',c.identity.nonce,'-DeadlineMs',String(Math.min(budget.expiresAt,Date.now()+20000)),'-ReportPath',nativeReport],{env:{...process.env,OOS_SAVEAS496_NONCE:c.identity.nonce},windowsHide:true,timeout:budget.timeout(22000),maxBuffer:1024*1024});}finally{try{initial.native=JSON.parse((await readFile(nativeReport,'utf8')).replace(/^\uFEFF/,''));}catch(error){initial.nativeReportError=String(error);}}
+   assert.equal(initial.native?.passed,true);assert.equal(initial.native?.physicalPathTyped,true);assert.equal(initial.native?.saveInvoked,true);
+   const after=await clean(before.id),proof=recordUiTerminal(initial,before,after,basename(target));initial.supplemental=supplementalSaveEvidence(observer.supplemental(marker,kind));const first=await disk(target,kind,a.marker,baseline,proof,initial);if(initial.supplemental.state==='OBSERVED')observer.commitNewFile(initial.supplemental.record);else observer.commitNewFileUi({...proof,nativeInitialSave:initial.native,expectedOutputPathSha256:hash(Buffer.from(target)),diskOutputSha256:hash(first.bytes)});
+   const unchanged=await snapshotDefault(kind,ab,r,'storedAfterInitialSave');assert.deepEqual(unchanged,stored);
+   await focus(kind);await page.keyboard.type('!');if(kind==='xlsx')await page.keyboard.press('Enter');const dirty=await(await page.waitForFunction(readSaveUi,{until:'dirty',id:before.id},{timeout:budget.timeout(10000)})).jsonValue();assertUiReady(dirty);assert.equal(dirty.name,basename(target));const edit={label:kind+'-edited',beforeUi:dirty,terminalUiStates:[]};r.saveChecks.push(edit);const mark=observer.mark();await page.keyboard.press('Control+s');const terminal=await clean(before.id);edit.supplemental=supplementalSaveEvidence(observer.supplemental(mark,kind));const edited=await disk(target,kind,a.marker+'!',baseline,recordUiTerminal(edit,dirty,terminal),edit);
+   await page.screenshot({path:join(c.out,kind+'-saved.png'),timeout:budget.timeout(3000)});await c.closeApplication();const closed=await readFile(target);assertExpected(closed,kind,a.marker+'!',baseline);r.closedSha256=hash(closed);
+   r.pids.push(await open(target,kind));const reopened=await clean();assertUiReady(reopened);assert.equal(reopened.name,basename(target));assert.equal(reopened.kind,kind);assert.notEqual(r.pids[0],r.pids[1]);await focus(kind);if(kind==='xlsx')assert.equal(await page.getByTestId('xlsx-formula-input').inputValue(),a.marker+'!');
+   const noWrite=qualifyNoWrite(reopened,await page.evaluate(readSaveUi,{})),reopenRecord={label:kind+'-reopened'};const rr=await disk(target,kind,a.marker+'!',baseline,noWrite,reopenRecord);assert.equal(hash(rr.bytes),r.closedSha256);r.reopened=reopenRecord;assert.deepEqual(await snapshotDefault(kind,ab,r,'storedAfterReopen'),stored);assert.equal(hash(await readFile(source)),b.sha256);assert.equal(hash(await readFile(a.path)),a.sha256);assert.equal(hash(await readFile(b.path)),b.sha256);
+   await page.screenshot({path:join(c.out,kind+'-reopened.png'),timeout:budget.timeout(3000)});await c.closeApplication();assert.equal(hash(await readFile(target)),r.closedSha256);r.status='PASS';r.initialOutputSha256=hash(first.bytes);r.editedOutputSha256=hash(edited.bytes);
+  }
+  e.status='PASS_RELEASE496_TEMPLATE_SAVEAS_ONLY';return{status:e.status};
+ });}finally{budget.dispose();}
+}
