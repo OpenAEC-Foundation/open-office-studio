@@ -276,7 +276,12 @@ interface Koppeling {
  * bestaande _Toc-bladwijzer.
  */
 function koppelKoppen(doc: WordDocument, koppen: Kop[], buiten: { start: number; eind: number } | null, markering: string | null = null): Koppeling[] {
-  const alineas = zoekAlle(doc.body, "p").filter((p) => !buiten || p.eind <= buiten.start || p.start >= buiten.eind);
+  const indexen = new Set(zoekAlle(doc.body, "sdt").filter(isInhoudSdt));
+  const alineas = zoekAlle(doc.body, "p").filter((p) => {
+    if (buiten && p.eind > buiten.start && p.start < buiten.eind) return false;
+    for (let ouder = p.ouder; ouder; ouder = ouder.ouder) if (indexen.has(ouder)) return false;
+    return true;
+  });
   // De tijdelijke cursor op een kop is geen deel van de gezochte koptekst.
   const perTekst = new Map<string, number[]>();
   alineas.forEach((p, index) => {
@@ -388,10 +393,10 @@ function voorbereiden(doc: WordDocument, o: InhoudOpties) {
  * Voegt een inhoudsopgave in op de plek van de markering (of, zonder
  * markering, bovenaan het document).
  */
-export function voegInhoudsopgaveIn(bytes: Uint8Array, markering: string | null, koppen: Kop[], opties: InhoudOpties): Uint8Array {
+export function voegInhoudsopgaveIn(bytes: Uint8Array, markering: string | null, koppen: Kop[], opties: InhoudOpties, extraIndex = false): Uint8Array {
   return metPakket(bytes, (pakket) => {
     let doc = openDocument(pakket);
-    if (vindInhoudsopgave(doc)) throw new PaginaFout(paginaTekst("errors.tocExists"));
+    if (!extraIndex && vindInhoudsopgave(doc)) throw new PaginaFout(paginaTekst("errors.tocExists"));
     voorbereiden(doc, opties);
     doc = openDocument(pakket);
     // Eerst bladwijzers op de koppen (de markering blijft daarbij staan).
