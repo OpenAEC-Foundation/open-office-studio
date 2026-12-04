@@ -7,6 +7,7 @@ from package import obtain,qualify,same_identity
 from oracles import exact,read
 from darwin_xattr import DarwinXattrReader
 from planner_role import bind_role,role_env
+from acquisition import acquire
 
 
 class Session:
@@ -15,7 +16,7 @@ class Session:
         self.commands=commands;self.helper=helper;self.ocr=ocr;self.pid=0;self.birth=0.;self.kind='writer';self.document=None;self.number=0;self.quit_attempted=set()
         self.target=runpy.run_path(str(HERE/'vendor/body-target.py'))['visible_body_target']
         self.env=safe_env(a['nonce']);self.policy=HERE/'input/policy.py'
-        self.planner=planner
+        self.planner=planner;self.acquisition_number=0
         if planner:self.env=role_env(self.env,planner)
         require(digest(HERE/'files.json')==a['filesManifestSha256'],'Authenticated consumer manifest changed')
         self.policy_sha=json.loads((HERE/'files.json').read_bytes())['qa/mac-release496-native/input/policy.py']
@@ -45,30 +46,43 @@ class Session:
         write_json(self.proof/'responses'/f'{n:03d}.json',value)
         if check:require(record['exitCode']==0,'Native helper blocked; see response '+str(n))
         return value
-    def inspect(self):
-        o=self.invoke('inspect')
+    def inspect(self,timeout=30):
+        o=self.invoke('inspect',timeout=timeout)
         require(o.get('treeComplete') is True and o.get('active') is True and o.get('frontmostPid')==self.pid,'Actual native tree/focus not ready')
         name=self.document.name
         require(o.get('windowTitle','').startswith(name+' ') and 'Open Office Studio' in o['windowTitle'],'Actual native window is not own opened file')
         self.window_title=o['windowTitle'];return o
-    def body(self,expected):
-        o=self.inspect();self.number+=1;stem=self.proof/'images'/f'{self.number:03d}'
-        stem.parent.mkdir(parents=True,exist_ok=True);png=stem.with_suffix('.png');ocr=stem.with_suffix('.ocr.json')
-        self.commands.run(['/usr/sbin/screencapture','-x','-o','-l',str(o['windowId']),png],env=self.env,timeout=20)
-        image_sha=digest(png);self.commands.run([self.ocr,png,ocr],env=self.env,timeout=30)
-        raw=json.loads(ocr.read_bytes());w=o['window'];s=o['screen']
-        legacy={'applicationActive':o['active'],'frontmostPid':o['frontmostPid'],'screenCaptureAuthorized':o['capture'],
-            'ownedScreenWindows':[{'pid':self.pid,'id':o['windowId'],'bounds':{'X':w['x'],'Y':w['y'],'Width':w['width'],'Height':w['height']}}],
-            'mainDisplay':{'bounds':{'X':s['x'],'Y':s['y'],'Width':s['width'],'Height':s['height']}}}
-        target=self.target(raw,legacy,self.pid,image_sha,expected.strip())
+    def body(self,expected,input_focus=False):
+        self.acquisition_number+=1
+        def capture(budget,row):
+            self.number+=1;stem=self.proof/'images'/f'{self.number:03d}'
+            stem.parent.mkdir(parents=True,exist_ok=True);png=stem.with_suffix('.png');ocr=stem.with_suffix('.ocr.json')
+            # Timestamp precedes the actual screenshot command, never OCR end.
+            # Each original frame and rejection survives the separate cleanup.
+            row.update(imagePath=str(png),ocrPath=str(ocr),capturedUTCSeconds=time.time())
+            self.commands.run(['/usr/sbin/screencapture','-x','-o','-l',str(self.window_id),png],env=self.env,timeout=budget.remaining())
+            row['captureCompletedUTCSeconds']=time.time();image_sha=digest(png);row['imageSha256']=image_sha
+            budget.remaining();row['ocrStartedUTCSeconds']=time.time()
+            self.commands.run([self.ocr,png,ocr],env=self.env,timeout=budget.remaining())
+            row['ocrCompletedUTCSeconds']=time.time();row['ocrElapsedSeconds']=row['ocrCompletedUTCSeconds']-row['ocrStartedUTCSeconds']
+            return {'ocr':json.loads(ocr.read_bytes()),'imageSha256':image_sha,'imagePath':str(png),
+                    'ocrPath':str(ocr),'stem':str(stem),'capturedUTCSeconds':row['capturedUTCSeconds']}
+        def inspect(timeout):
+            o=self.inspect(timeout=timeout);self.window_id=o['windowId'];return o
+        identity={'pid':self.pid,'birth':self.birth,'executable':str(self.exe),'executableSha256':self.identity['executableSha256'],
+                  'bundleIdentifier':'org.openaec.office-studio','version':VERSION,'documentName':self.document.name}
+        target,frame,o=acquire(inspect=inspect,capture=capture,identity=identity,context=self.kind,input_focus=input_focus,
+            text=expected.strip(),target=self.target,save=lambda row:write_json(self.proof/'acquisitions'/f'{self.acquisition_number:03d}.json',row),
+            work_until=float(os.environ['OOS_WORK_UNTIL']))
+        w=o['window'];image_sha=frame['imageSha256'];stem=Path(frame['stem'])
         proof={'pid':self.pid,'windowId':o['windowId'],'kind':'writer-body' if self.kind=='writer' else 'slide-body',
-            'source':target['source'],'confidence':target['confidence'],'text':expected.strip(),'at':time.time(),
-            'imagePath':str(png),'imageSha256':image_sha,'window':w,'x':target['point']['x'],'y':target['point']['y'],
+            'source':target['source'],'confidence':target['confidence'],'text':expected.strip(),'at':frame['capturedUTCSeconds'],
+            'imagePath':frame['imagePath'],'imageSha256':image_sha,'window':w,'x':target['point']['x'],'y':target['point']['y'],
             'body':{'x':w['x'],'y':w['y']+235,'width':w['width'],'height':w['height']-270}}
-        write_json(stem.with_suffix('.target.json'),{'originalOCR':str(ocr),'target':target,'proof':proof,'imageModified':False})
+        write_json(stem.with_suffix('.target.json'),{'originalOCR':frame['ocrPath'],'target':target,'proof':proof,'imageModified':False})
         return proof
     def act(self,action,expected=None,feedback=False):
-        visual=None if feedback else self.body(expected)
+        visual=None if feedback else self.body(expected,input_focus=action!='focus-body')
         value=self.invoke('perform',self.request(action,visual,feedback),timeout=90)
         require(value.get('status')=='input-sent-not-functional-proof','Native action aborted; never a functional pass')
         if action in ('focus-body','focus-feedback'):require(value.get('focusMatchedAfterClick') is True,'Real focus did not match after native click')
