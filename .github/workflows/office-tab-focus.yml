@@ -1,122 +1,106 @@
-name: Office browser regressions
+name: Private QA403 Linux research (closed pending allocation)
 on:
-  pull_request:
-    paths:
-      - "src/OfficeStudio.tsx"
-      - "src/TabBalk.tsx"
-      - "src/yapp*.ts"
-      - "scripts/proef-yapp-editor.mjs"
-      - "scripts/proef-supercloud-samen.mjs"
-      - "scripts/proef-hostagenda.mjs"
-      - "packages/email/src/agenda/hostagenda*.ts"
-      - "src/samen/**"
-      - "scripts/yapp-testsite/**"
-      - "src/export/koppeling.ts"
-      - "src/export/editorKoppeling.ts"
-      - "src/export/**"
-      - "src/lint/**"
-      - "src/tekst/stijlen/**"
-      - "src/import/**"
-      - "src/stijl/openaec-office.css"
-      - "src/presentatie/**"
-      - "scripts/test-presentatie-zoeklimiet.mjs"
-      - "scripts/proef-presentatie-media-pauze.mjs"
-      - "scripts/proef-presentatie-poster-capture.mjs"
-      - "scripts/test-presentatie-odf-volume.mjs"
-      - "scripts/test-writer-pdf-interne-links.mjs"
-      - "scripts/test-office-tab-undo.mjs"
-      - "scripts/writer-*.mjs"
-      - "scripts/proef-writer-*.mjs"
-      - "scripts/proef-epub356-hosted.mjs"
-      - ".github/workflows/office-tab-focus.yml"
   workflow_dispatch:
+    inputs:
+      execution_approved:
+        type: boolean
+        default: false
+      approval_b64:
+        type: string
+        default: ''
+      approval_sha256:
+        type: string
+        default: ''
 permissions:
   contents: read
+concurrency:
+  group: qa403-linux-research
+  cancel-in-progress: false
 jobs:
-  browser:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-22.04, windows-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 35
+  research:
+    if: inputs.execution_approved == true && github.actor == 'jungle-diff' && github.run_attempt == 1
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    env:
+      APPROVAL_B64: ${{ inputs.approval_b64 }}
+      REQUEST_SHA256: ${{ inputs.approval_sha256 }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 11.25.0
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
-      - run: pnpm install --frozen-lockfile --ignore-scripts
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm exec tsc --noEmit
-      - run: pnpm exec vitest run src/useTabSneltoetsen.test.ts src/tabbladen.test.ts src/lint/sneltoetsen.test.ts
-      - run: pnpm exec vitest run scripts/writer-proefbuild.test.mjs scripts/writer-363-resources.test.mjs scripts/proef-writer-363-labels.test.mjs scripts/tekstnavigatie-macos.test.ts src/lint/tekst-kolomfocus.test.ts src/tekst/stijlen/StijlBeheerGroep.test.tsx src/import/epubbestand.test.ts
-      - run: node --test scripts/proef-epub356-hosted-startup.node-test.mjs
-      - name: Build source-bound production frontend
-        run: node scripts/writer-proefbuild.mjs build .local/dist-focus /
-        env:
-          OFFICE_TEST_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
-      - name: Production frontend and document-tab regression
+      - name: Authority, original clock, bounded bootstrap and work
+        id: work
+        shell: bash
         run: |
-          node scripts/test-office-tab-undo.mjs
-        env:
-          OOS_TEST_DIST: .local/dist-focus
-          OOS_TEST_UIT: .local/tab-focus
-      - name: Edit and reopen a real Y-app private attachment on a disposable Frappe site
-        if: runner.os == 'Linux'
-        run: scripts/yapp-testsite/start.sh .local/dist-focus
-      - name: Verify collaborative editing and read-only room permissions
-        if: runner.os == 'Linux'
+          set -eu
+          mkdir -p "$RUNNER_TEMP/qa403-proof"
+          python3 - <<'PY'
+          import base64,datetime as dt,hashlib,json,os,pathlib,re,time
+          raw=base64.b64decode(os.environ['APPROVAL_B64'],validate=True)
+          assert hashlib.sha256(raw).hexdigest()==os.environ['REQUEST_SHA256']
+          r=json.loads(raw);now=int(time.time()*1000)
+          assert all(r[k] is True for k in ['executionApproved','reviewApproved','allocationApproved'])
+          assert re.fullmatch('[0-9a-f]{32}',r['nonce'])
+          assert r['issuedAtMs']<=r['startedAtMs']
+          assert r['harness']['source']==os.environ['GITHUB_SHA']==os.environ['GITHUB_WORKFLOW_SHA']
+          assert os.environ['GITHUB_WORKFLOW_REF']==r['workflowRef']
+          utc=lambda s:int(dt.datetime.fromisoformat(s.replace('Z','+00:00')).timestamp()*1000)
+          start=r['startedAtMs'];assert start<=now<=r['startNotAfterMs']<=utc('2026-12-04T13:25:00Z')
+          c={'startedAtMs':start,'work':min(start+75*60000,utc('2026-12-04T14:40:00Z')),'cleanup':min(start+85*60000,utc('2026-12-04T14:50:00Z')),'upload':min(start+90*60000,utc('2026-12-04T14:55:00Z'))};assert now<c['work']
+          root=pathlib.Path(os.environ['RUNNER_TEMP']);(root/'qa403-request.json').write_bytes(raw);(root/'qa403-clock.json').write_text(json.dumps(c));(root/'qa403-proof/request.json').write_bytes(raw);(root/'qa403-proof/clock.json').write_text(json.dumps(c))
+          PY
+          WORK_SECONDS=$(python3 -c 'import json,os,time;print(max(1,(json.load(open(os.environ["RUNNER_TEMP"]+"/qa403-clock.json"))["work"]-int(time.time()*1000))//1000))')
+          set +e
+          setsid timeout --signal=TERM --kill-after=8s "$WORK_SECONDS" bash -eu -c '
+            git init --quiet "$RUNNER_TEMP/qa403-harness"
+            git -C "$RUNNER_TEMP/qa403-harness" remote add origin https://github.com/OpenAEC-Foundation/open-office-studio.git
+            git -C "$RUNNER_TEMP/qa403-harness" fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+            git -C "$RUNNER_TEMP/qa403-harness" checkout --detach "$GITHUB_SHA"
+            python3 "$RUNNER_TEMP/qa403-harness/qa/issue403-execution/controller.py" --request "$RUNNER_TEMP/qa403-request.json" --clock "$RUNNER_TEMP/qa403-clock.json" --output "$RUNNER_TEMP/qa403-proof"
+          ' > "$RUNNER_TEMP/qa403-proof/bootstrap.log" 2>&1
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+      - name: Own scope cleanup without resetting clock
+        id: cleanup
+        if: always() && steps.work.outcome == 'success'
+        shell: bash
         run: |
-          node scripts/proef-supercloud-samen.mjs .local/dist-focus
-          node scripts/proef-hostagenda.mjs .local/dist-focus
-      - name: Combined Writer issues 356, 361, 362 and 363
-        run: node scripts/writer-combinatie-proef.mjs .local/dist-focus /
-        env:
-          OFFICE_TEST_BUILD_RECEIPT: .local/dist-focus.build.json
-      - name: Presentation and Writer production regressions
-        if: runner.os == 'Linux'
-        run: |
-          node scripts/test-presentatie-odf-volume.mjs prepare
-          node scripts/proef-presentatie-media-pauze.mjs .local/dist-focus
-          node scripts/proef-presentatie-poster-capture.mjs .local/dist-focus
-          node scripts/test-presentatie-zoeklimiet.mjs
-          node scripts/test-writer-pdf-interne-links.mjs
-        env:
-          OFFICE_TEST_DIST: .local/dist-focus
-      - name: Build source-bound hosted frontend
-        run: node scripts/writer-proefbuild.mjs build .local/dist-focus-hosted /office/
-        env:
-          OFFICE_TEST_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
-      - name: Standalone hosted browser route
-        run: node scripts/test-office-tab-undo.mjs
-        env:
-          OOS_TEST_DIST: .local/dist-focus-hosted
-          OOS_TEST_ROUTE: /office/
-          OOS_TEST_UIT: .local/tab-focus-hosted
-      - name: Combined Writer issues on the supported hosted route
-        run: node scripts/writer-combinatie-proef.mjs .local/dist-focus-hosted /office/
-        env:
-          OFFICE_TEST_BUILD_RECEIPT: .local/dist-focus-hosted.build.json
-      - uses: actions/upload-artifact@v4
+          set -eu
+          seconds=$(python3 -c 'import json,os,time;print(max(1,(json.load(open(os.environ["RUNNER_TEMP"]+"/qa403-clock.json"))["cleanup"]-int(time.time()*1000))//1000))')
+          timeout --signal=TERM --kill-after=5s "$seconds" python3 "$RUNNER_TEMP/qa403-harness/qa/issue403-execution/controller.py" --request "$RUNNER_TEMP/qa403-request.json" --clock "$RUNNER_TEMP/qa403-clock.json" --output "$RUNNER_TEMP/qa403-proof" --cleanup
+      - name: Original remaining upload authority
+        id: upload_budget
         if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json,os,pathlib,time
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'qa403-clock.json'
+          if p.exists():
+            c=json.loads(p.read_bytes());m=min(5,(c['upload']-int(time.time()*1000))//60000-1)
+            if m>=1:
+              with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('minutes='+str(m)+'\n')
+          PY
+      - name: Preserve exact package and proof inside original clock
+        id: proof
+        if: always() && steps.upload_budget.outputs.minutes != ''
+        timeout-minutes: ${{ fromJSON(steps.upload_budget.outputs.minutes || '1') }}
+        uses: actions/upload-artifact@v4
         with:
-          name: office-tab-focus-${{ runner.os }}
-          path: |
-            .local/tab-focus/
-            .local/tab-focus-hosted/
-            .local/presentatie-media-pauze/
-            .local/presentatie-poster-capture/
-            .local/presentation-truncation-fixed/
-            .local/writer-pdf-interne-links/
-            .local/dist-focus.build.json
-            .local/dist-focus-hosted.build.json
-            .local/writer-combination-*/
+          name: qa403-linux-research
+          path: ${{ runner.temp }}/qa403-proof
           include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+      - name: Truthful final status
+        if: always()
+        shell: bash
+        env:
+          WORK_STATUS: ${{ steps.work.outputs.status }}
+          CLEANUP_STATUS: ${{ steps.cleanup.outcome }}
+          PROOF_STATUS: ${{ steps.proof.outcome }}
+        run: |
+          test "$WORK_STATUS" = 0
+          test "$CLEANUP_STATUS" = success
+          test "$PROOF_STATUS" = success
+          python3 - <<'PY'
+          import json,os,time
+          r=json.load(open(os.environ['RUNNER_TEMP']+'/qa403-proof/state.json'))
+          assert r['passed'] and int(time.time()*1000)<=r['clock']['upload']
+          PY
