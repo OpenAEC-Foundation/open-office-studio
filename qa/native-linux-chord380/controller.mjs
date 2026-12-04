@@ -7,6 +7,7 @@ import {createServer} from 'node:net';
 import {join,basename} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import {pointerActions} from './pointer.mjs';
+import {UI_SOURCE,readinessProbe,awaitCompleteUI} from './readiness.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 export async function createController({config,contract,out,here,report}){
  assert(config.ready&&config.allocation?.approved,'BLOCKED: unallocated native controller');
@@ -80,7 +81,21 @@ async function closeNormally(){
  async function launch(file){
   assert.deepEqual(await pids(),[],'No previous Suite process');currentFile=file;
   const created=await request('POST','/session',{capabilities:{alwaysMatch:{'tauri:options':{application:join(here,'launcher.py'),args:[file]}}}});session=created.sessionId;assert(session);
-  await wait(()=>evaluate(`return [...document.querySelectorAll('[data-testid="xlsx-formula-input"]')].some(e=>e.getClientRects().length)`),'Actual native spreadsheet must render',90000);
+  // One original, clipped launch window. Requests share this absolute deadline;
+  // restoration retains the original work ceiling and never renews its budget.
+  const priorDeadline=deadline,readyDeadline=Math.min(deadline,Date.now()+90000);
+  deadline=readyDeadline;
+  try{
+   assert.deepEqual({commit:config.application.commit,tree:config.application.tree,version:config.application.version},{commit:UI_SOURCE.commit,tree:UI_SOURCE.tree,version:UI_SOURCE.version});
+   for(const pin of UI_SOURCE.inputs){const bytes=await readFile(join(process.env.OOS_CANDIDATE_SOURCE,pin.path));assert.equal(bytes.length,pin.bytes);assert.equal(sha(bytes),pin.sha256);}
+   const initialIds=await pids();assert.equal(initialIds.length,1);const readyPid=initialIds[0];assert.notEqual(readyPid,lastClosedPid);
+   assert.equal(sha(await readFile(`/proc/${readyPid}/exe`)),contract.payloadSha256);
+   const binding={session,pid:readyPid,source:{commit:UI_SOURCE.commit,tree:UI_SOURCE.tree,version:UI_SOURCE.version,payloadSha256:contract.payloadSha256}};
+   await awaitCompleteUI({expected:binding,deadline:readyDeadline,signal:shutdown.signal,record,pause:(ms,signal)=>delay(ms,undefined,{signal}),read:async()=>{
+    assert.deepEqual(await pids(),[readyPid],'Actual owned PID must remain the same throughout readiness');
+    return {...await evaluate(readinessProbe,[basename(file)]),binding:{...binding,session}};
+   }});
+  }finally{deadline=shutdown.signal.aborted?Math.min(priorDeadline,Date.now()):priorDeadline;}
   const tab=await evaluate(`const e=document.querySelector('.office-tab[aria-selected="true"]');return e?{text:e.textContent,kind:e.getAttribute('data-soort')}:null`);
   assert(tab?.kind==='xlsx'&&tab.text.includes(basename(file)),'Intended XLSX selected');record({actualTab:tab,file});
   assert.equal(await evaluate('return typeof window.__TAURI_INTERNALS__?.invoke'),'function');

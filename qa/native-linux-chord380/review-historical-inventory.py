@@ -23,15 +23,15 @@ def execute(overrides=None):
   if parts[0]=='show'and parts[1].startswith(candidate+':'):
    path=parts[1].split(':',1)[1];return overrides[path]if path in overrides else data(path)
   return git(*parts)
- context={'git':actual_git,'CORE':guard.CORE,'BASE':guard.BASE,'code':candidate,'sha':guard.sha,'CORRECTED_POINTER_SHA256':guard.CORRECTED_POINTER_SHA256}
+ context={'git':actual_git,'CORE':guard.CORE,'BASE':guard.BASE,'code':candidate,'sha':guard.sha,'CORRECTED_POINTER_SHA256':guard.CORRECTED_POINTER_SHA256,'CORRECTED_CONTROLLER_SHA256':guard.CORRECTED_CONTROLLER_SHA256}
  exec(compile(actual_loop,guard_path+':actual825loop','exec'),context)
 execute()
-assert sum(not p['unchanged']for p in inventory)==1
-assert next(p for p in inventory if not p['unchanged'])['path']==guard.BASE+'pointer.mjs'
+assert sum(p['unchanged']for p in inventory)==20
+assert {p['path']for p in inventory if not p['unchanged']}=={guard.BASE+'pointer.mjs',guard.BASE+'controller.mjs'}
 rejected=[]
 for entry in inventory:
  path=entry['path']
  try:execute({path:data(path)+b'\nIN_MEMORY_MUTATION_CONTROL'})
  except AssertionError:rejected.append(path)
  else:raise AssertionError('Actual historical guard accepted mutation: '+path)
-print(json.dumps({'status':'PASS_REAL825_VS_ACTUAL_CANDIDATE','candidate':candidate,'historicalCommit':guard.CORE,'actualOldFiles':len(inventory),'unchangedOldFiles':sum(p['unchanged']for p in inventory),'onlyExactCorrectedPointerAllowed':True,'everyOldFileMutationRejected':len(rejected),'historicalReviewPointerUnchanged':next(p for p in inventory if p['path'].endswith('/review-pointer.mjs'))['unchanged'],'nativeExecuted':False,'inventory':inventory}))
+print(json.dumps({'status':'PASS_REAL825_VS_ACTUAL_CANDIDATE','candidate':candidate,'historicalCommit':guard.CORE,'actualOldFiles':len(inventory),'unchangedOldFiles':sum(p['unchanged']for p in inventory),'onlyTwoExactCorrectedBytePinsAllowed':True,'everyOldFileMutationRejected':len(rejected),'historicalReviewPointerUnchanged':next(p for p in inventory if p['path'].endswith('/review-pointer.mjs'))['unchanged'],'nativeExecuted':False,'inventory':inventory}))

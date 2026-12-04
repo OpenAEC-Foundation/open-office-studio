@@ -39,7 +39,7 @@ shallow=[future_id]+text('rev-list','--first-parent','--max-count=3',code).split
 source=guard.decode();begin=source.index(" for line in git('ls-tree','-r',CORE,'--',BASE).decode().splitlines():");end=source.index('\n p=parse(',begin);actual_loop=textwrap.dedent(source[begin:end])
 def run_loop(repo):
  def actual_git(*parts):return git(*parts,cwd=repo).stdout
- exec(compile(actual_loop,'actual-candidate-825-loop','exec'),{'git':actual_git,'CORE':g.CORE,'BASE':g.BASE,'code':code,'sha':g.sha,'CORRECTED_POINTER_SHA256':g.CORRECTED_POINTER_SHA256})
+ exec(compile(actual_loop,'actual-candidate-825-loop','exec'),{'git':actual_git,'CORE':g.CORE,'BASE':g.BASE,'code':code,'sha':g.sha,'CORRECTED_POINTER_SHA256':g.CORRECTED_POINTER_SHA256,'CORRECTED_CONTROLLER_SHA256':g.CORRECTED_CONTROLLER_SHA256})
 with tempfile.TemporaryDirectory(prefix='oos380-real-history-')as tmp:
  outcomes={}
  for label in ['depth4','depth0']:
