@@ -1,0 +1,152 @@
+{
+  "kind": "Disabled read-only proposal: fixed Writer passive focus leaf ordinal comparison",
+  "status": "SOURCE_QUALIFIED_BOUNDED_CANDIDATE_FOR_COORDINATOR_ASSESSMENT_ONLY",
+  "runtimeBase": "83e5b0e8d3615b96e02bf2ba4716a9d2c96d323c",
+  "sourceQualification": {
+    "file": "focus-ordinal-source-qualification.json",
+    "sha256": "bd79ede83e50d936d6b32982f026fadd3ab003d5a9356b65dd880fec98fe7fa2"
+  },
+  "scope": "Only passive Writer focused-body acquisitions requiring actual Document input focus, on existing fixed APP460c/released49.6/asset3ebf and14-character one-paragraph fixture; no product patch, different functions or Presentation.",
+  "assessment": {
+    "indexIsOnlyIdentity": false,
+    "reason": "Exact source establishes ordinal from current queue position, independently obtains native AXFocusedUIElement and uses CFEqual to locate that object in the complete one-window traversal. Python then requires that numeric focus record to be the unique own Writer AXTextArea/Document input. The index is not the only source-qualified current-focus link.",
+    "conditionalAcceptability": "Candidate may distinguish current qualified focus properties from the incidental leaf traversal position. It cannot certify persistent AX object identity or continuous focus across separate helper processes. If those stronger invariants are required, REJECT this proposal rather than pretend existing source proves them.",
+    "noEndOfSnapshotAck": "Focus is obtained before the bounded traversal; at is stamped after it. Inspect does not make a final CFEqual focus re-read. Existing observation/freshness model is retained with that explicit non-atomic limit. Actual input performs later fresh native observe and repeated CFEqual checks, not ordinal-only focus."
+  },
+  "proposedContract": {
+    "old": "83e5 ALL focusChain indices hard equal; remains immutable and historically authoritative for old run",
+    "newVersion": "WRITER_PASSIVE_FOCUSED_LEAF_ENUMERATION_V2",
+    "activation": "Future explicit allocation/request enum, default disabled, exact consumer/source/manifest/workflow freeze plus independent delta review and separate root assessment/allocation; unknown/missing version cannot silently selectV2.",
+    "eligibility": "Writer AND focused-body phase input_focus=true, full authenticated current observer output, all old validation succeeds including unique native-focused Document input. Failure is STOP, never a fallback to role/label-only matching. Initial focus-only/click acquisition input_focus=false keeps old strict comparison; this is predetermined by phase, never chosen after a failed observation. Require actual finite positive frame dictionaries for leaf and compared ancestors; missing/null/invalid frames cannot qualify merely because two unknowns compare equal.",
+    "singleDifference": "Only leaf focusChain[0].index is retained in a separate raw ordinal diagnostic rather than compared across snapshots. Never alter nodes, focus, parent or any raw observation; no map from old index to new element.",
+    "hardPerSnapshot": [
+      "Every nodes[i].index must still equal current i; focus is an in-range integer pointing into this complete current array",
+      "Complete native focus mapping from source-qualified helper CFEqual(e, nativeFocus) in own single focused window",
+      "Exactly one current AXTextArea with Document input title/description, matches==[current focus]",
+      "All ancestors valid/noncyclic/limited and terminate at own AXWindow; all nodes modal discriminator complete and no modal",
+      "PID/birth/exe+hash/bundle/version/frontmost/capabilities/own root/document/nonce/time/onscreen/fresh AX and image unchanged constraints",
+      "Current focus enabled true, hidden false, secure false, not secure subrole"
+    ],
+    "hardAcrossSnapshots": [
+      "All pre-existing outer identity/window/screen fields exactly equal",
+      "Leaf parent, role, subrole, title, description, identifier and caret/frame exactly equal; empty identifier remains empty, never unique by itself",
+      "All ancestor rows including their indices and parent references exactly equal; chain length/order equal",
+      "No generic removal/relabeling of parent or other compared indices; every snapshot still validates ALL current node indices",
+      "Complete unrelated AX tree is still retained and modal-checked. Existing comparison did not compare all unrelated rows/counts across snapshots; do not claim it did or add a notification whitelist."
+    ],
+    "diagnostic": [
+      "Version and exact source/observer SHA",
+      "Before/after current focus ordinal plus original raw snapshot hashes/times and indices",
+      "All other compared fields and explicit ONLY_LEAF_ORDINAL_DIFF classification, not a native identity/functional PASS",
+      "No action target, no routable point, no old-record alias, no persistent CFEqual claim"
+    ],
+    "unchangedStopCriteria": "Any other compared field change, parent/ancestor index change, missing/duplicate/not-focused Writer input, stale/truncated/unknown/malformed AX, modal, source/hash/PID/window/capability mismatch, caret movement, bad frame/provenance or any other existing error remains STOP.",
+    "timeAndContent": "No timer reset or extension: passive10s total/max3 includinginitial, launch45s, planner5s, AX2s/body10s and per-down fences, host20min/cleanup5min. Literal OCR uniqueness/confidence/geometry/source states, ordinary delete/history/exact savedXML/normalCmdQ/newPID all remain."
+  },
+  "downstreamNoStaleOrdinal": {
+    "captureProof": "native.py74-84 returns current pid/window/image/time/point/body geometry; no passive focus ordinal is passed as action target. Keep it that way; diagnostic rows must not become action inputs.",
+    "freshAction": "Each perform constructs new Live via observe(request), whose native focus and complete current array are paired. guardedPlan sends THAT same live.value and request to hash-bound Python; plan targetIndex is current observation focus, never prior acquisition ordinal.",
+    "nativeRouting": "HID keyboard path uses native Live.focus and current active app, not old ordinal array routing. stillOwned re-reads focused window and native focused element via CFEqual with same Live object after planner and before each down, again after fresh modal scan. Existing modifier/file/window/source guards remain.",
+    "withinActionVsBetweenInspects": "Within one perform process, native AX references are retained and CFEqual checks are real. No such CFEqual is performed between separate inspect invocations. Do not copy the within-action guarantee to passive cross-snapshot comparison.",
+    "stalePlanRule": "No cached plan/targetIndex/Live.elements across observations, no legacy index inserted into fresh array, no stable-index map or role-only replacement. Fresh focus-only click uses current original body point and then checks actual newly focused Writer input; no old ordinal target."
+  },
+  "historicalPair": {
+    "run": 47336285111,
+    "before": "responses/041.json",
+    "after": "responses/043.json",
+    "oldContract": "FAIL_UNCHANGED",
+    "onlyPossibleNewComparisonClassification": "Qualified field equality with leaf ordinal difference15to14; no implementedV2 evaluator or native pass exists.",
+    "content": "Original039/042 OCR literal Een mooi woorl is not expected Een mooi woor; zero exact remains no target. Even if a future comparison can classify ordinals separately, these images do not become targetPASS, Undo/save/history/lifecycle proof or a green old run.",
+    "oldPositives": "Previously verified ordinary-delete+oneCmdS/XML remains bounded positive, not full preflight."
+  },
+  "negativeCasesRequiredBeforeAnyFutureFreeze": [
+    {
+      "case": "actual041/043 underold83e5",
+      "required": "stillFAIL, exact original source/hash/verdict retained"
+    },
+    {
+      "case": "same pair underproposed classification",
+      "required": "only ordinal-difference diagnostic; OCRwoorl still zeroexact and NO target/action/oldrunPASS"
+    },
+    {
+      "case": "native focus index missing,outofrange,wrong type,or nodes[index].index inconsistent",
+      "required": "STOP, never search by label to replace it"
+    },
+    {
+      "case": "zero/two Document input matches, focus on another control, impostor same label wrongrole/window/PID",
+      "required": "STOP"
+    },
+    {
+      "case": "leaf parent or ANY ancestor index/parent/length/order differs with all labels identical",
+      "required": "STOP"
+    },
+    {
+      "case": "leaf role/subrole/title/description/identifier/frame/caret or secure/hidden/enabled state differs",
+      "required": "STOP"
+    },
+    {
+      "case": "Missing/null/nonfinite/nonpositive focus-chain frame on either side",
+      "required": "V2 ineligible/STOP, never treat two missing rectangles as known equal geometry"
+    },
+    {
+      "case": "same numeric index now points elsewhere, native actual focus not matched to own unique record",
+      "required": "STOP; index equality is not identity"
+    },
+    {
+      "case": "unreadable/truncated tree, broken ancestry, unknown modal anywhere including behind own input, stale/frame/hash/source/window/process mismatch",
+      "required": "STOP without retry/normalization"
+    },
+    {
+      "case": "input_focus=false or Presentation/Spreadsheet/other source/context",
+      "required": "V2 ineligible; no fallback or scope inheritance"
+    },
+    {
+      "case": "foreign/manual JSON cannot prove native CFEqual linkage or correct compiled helper/source provenance",
+      "required": "no native-qualified comparison; synthetic tests explicitly not native evidence"
+    },
+    {
+      "case": "old ordinal injected into action request/cached plan or reused Live.elements from earlier snapshot",
+      "required": "never route through old index; actual planner derives fresh current focus, native per-down CFEqual rejects a changed Live focus"
+    },
+    {
+      "case": "focus object changes after fresh planner/before down but all exposed attributes match",
+      "required": "within-action CFEqual fails, no input fallback"
+    },
+    {
+      "case": "replacement object between inspect calls with identical surfaced fields and no retained native identity",
+      "required": "NOT DETECTABLE as persistent identity with existing schema; explicitly no continuity guarantee, not a fake negativePASS"
+    },
+    {
+      "case": "wrong expected literal/lowconfidence/duplicate/OOBbody/OCRknownstate/conflictingframe",
+      "required": "unchanged strict OCR STOP; ordinal diagnostic gives no exemption"
+    },
+    {
+      "case": "10s/max3/originalworkclock exhausted or late acquisition result",
+      "required": "STOP without clock reset/extra capture/input"
+    }
+  ],
+  "risks": [
+    "New contract explicitly changes ordinal invariance; do not reinterpret old83e5 contract or call equivalence to persistent identity.",
+    "Current AX attributes/window/label/frame may match across recreated controls; existing snapshots cannot prove same CF object.",
+    "Read-only AX observations are bounded but non-atomic; fresh perform/per-down checks reduce action risk without proving uninterrupted focus during OCR.",
+    "Ancestor ordinal changes remain conservative stops. This proposal does not promise to solve future failures.",
+    "Save toast disappearance is observed with the list change, not a demonstrated cause or a general notification exemption.",
+    "Ordinary observer summarizes some optional attributes; not every empty string/hidden=false is an explicit successful native read. No stronger visibility/attribute-read guarantee is claimed. If coordinator requires strict new native read receipts, that is an additional separate decision, not supplied by ordinal comparison."
+  ],
+  "authority": {
+    "implementation": false,
+    "guardEdit": false,
+    "testRun": false,
+    "build": false,
+    "host": false,
+    "download": false,
+    "api": false,
+    "nonce": false,
+    "dispatch": false,
+    "retry": false,
+    "input": false,
+    "main": false,
+    "publish": false
+  },
+  "nextDecision": "Coordinator assesses this source-qualified proposal only. Any implementation needs an exact separate authorization, then independent source/negative-case review/freeze before any fresh native allocation. No execution GO in this record."
+}

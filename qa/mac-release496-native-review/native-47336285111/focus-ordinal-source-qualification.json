@@ -1,0 +1,279 @@
+{
+  "kind": "Read-only exact observer and downstream source qualification; no runtime edit",
+  "consumerCommit": "83e5b0e8d3615b96e02bf2ba4716a9d2c96d323c",
+  "sourceTree": "cf870679027d39896617e5fb09567c40dc53e0b4",
+  "canonicalSources": [
+    {
+      "path": "qa/mac-release496-native/input/NativeInput.swift",
+      "sha256": "f7d0c0c9a0dcf2c2bfd8bb2d179849de4215030964c4e17bbb7f59cb618624ad",
+      "gitBlob": "ed4a89f1219382c553fe8366d7d3829183885e5f",
+      "ranges": [
+        {
+          "start": 174,
+          "end": 181,
+          "sha256OfExactLfLines": "331e5fb2a72b50e5f26a195a85bdc82c1ecf1ff5b3b525b652429ee62a693eb5"
+        },
+        {
+          "start": 208,
+          "end": 218,
+          "sha256OfExactLfLines": "53dffa39ca2c935744880fb6e51b6400eac0de8fca4fb8d1621ce5e9b6c5143a"
+        },
+        {
+          "start": 236,
+          "end": 242,
+          "sha256OfExactLfLines": "88c6345062a2375408fe23ca50b7da214eeb46b86a9be46f35b5f82f84a18fc1"
+        },
+        {
+          "start": 248,
+          "end": 256,
+          "sha256OfExactLfLines": "59a826928acdab35c9f4bbb0fcbf1177c662d84365b6aa6d04cfb59f96113ff2"
+        },
+        {
+          "start": 268,
+          "end": 276,
+          "sha256OfExactLfLines": "cca68a151514dc2cdc96364233635cf4a9eb588e2fb797cf8b313d11493a2d89"
+        },
+        {
+          "start": 286,
+          "end": 298,
+          "sha256OfExactLfLines": "153c512bffada192ac810ea12fd437c741c586ec710f219393eba248d06003b4"
+        },
+        {
+          "start": 320,
+          "end": 325,
+          "sha256OfExactLfLines": "cb4f22e8b4ad0ccf3122c3e7859f3e2ddde77aa2045060dae23e05e5c74eb74e"
+        },
+        {
+          "start": 374,
+          "end": 390,
+          "sha256OfExactLfLines": "cf103bcbe05f268fd505f180c64a00f61178031de1950e7bbc59fd313ef57143"
+        },
+        {
+          "start": 88,
+          "end": 103,
+          "sha256OfExactLfLines": "1e7c07474dc043b19f3bd26b5a538d2ac520859d8cc63161769dac0308458319"
+        },
+        {
+          "start": 130,
+          "end": 138,
+          "sha256OfExactLfLines": "4bc1571e7a7b87f97ac7e1e5fbaec765b9d3159ffcbc72eeb0afbe9d90dd6170"
+        },
+        {
+          "start": 224,
+          "end": 243,
+          "sha256OfExactLfLines": "e0fd73afec133410532b1ba7f35ff4b80725207516ec4970dbe7151e7aab1904"
+        }
+      ],
+      "keySourceLines": [
+        {
+          "line": 180,
+          "text": "              let focus = element(attribute(app, kAXFocusedUIElementAttribute)), let bounds = frame(window),"
+        },
+        {
+          "line": 214,
+          "text": "            let index = nodes.count, (e, parent, depth,path) = queue[index]"
+        },
+        {
+          "line": 216,
+          "text": "            if depth > 48 || elements.contains(where: { CFEqual($0, e) }) { complete = false; break }"
+        },
+        {
+          "line": 218,
+          "text": "            if CFEqual(e, focus) { focusIndex = index }"
+        },
+        {
+          "line": 236,
+          "text": "            var n: [String: Any] = [\"index\": index, \"parent\": parent.map { $0 as Any } ?? NSNull(),"
+        },
+        {
+          "line": 253,
+          "text": "                queue.append(contentsOf: children.enumerated().map { ($0.element, Optional(index), depth+1,path+[$0.offset]) })"
+        },
+        {
+          "line": 268,
+          "text": "            \"nodes\": nodes, \"focus\": focusIndex.map { $0 as Any } ?? NSNull(),"
+        },
+        {
+          "line": 275,
+          "text": "        value[\"at\"] = Date().timeIntervalSince1970"
+        },
+        {
+          "line": 295,
+          "text": "            guard let focus = element(attribute(live.app, kAXFocusedUIElementAttribute)), CFEqual(focus, live.focus) else { throw C1InputError.blocked(\"Actual text focus changed\") }"
+        },
+        {
+          "line": 388,
+          "text": "        let request = try json(data), live = try observe(request)"
+        }
+      ]
+    },
+    {
+      "path": "qa/mac-release496-native/acquisition.py",
+      "sha256": "c08158b22d3e4fdc28be61dcaf01f9f5431257ff429c660414d39edc56c6db45",
+      "gitBlob": "3be9b0d86e0cedd98fbd2406e9169d966a4d3028",
+      "ranges": [
+        {
+          "start": 37,
+          "end": 60,
+          "sha256OfExactLfLines": "ef54e1cfff587413f0279404fdf2acea80c9693b47125df5eb813834047c92a4"
+        },
+        {
+          "start": 124,
+          "end": 135,
+          "sha256OfExactLfLines": "4aa026c6373958ea726d45a74bdff5599a3bce21a45b7e4e02ce2a8d9bec4396"
+        }
+      ],
+      "keySourceLines": [
+        {
+          "line": 55,
+          "text": "        matches=[i for i,n in enumerate(nodes) if n['role']=='AXTextArea' and LABELS[context] in (n.get('title'),n.get('description'))]"
+        },
+        {
+          "line": 56,
+          "text": "        need(matches==[focus], 'Acquisition intended document input is not focused')"
+        },
+        {
+          "line": 59,
+          "text": "    focus_chain=[{k:nodes[i].get(k) for k in ('index','parent','role','subrole','title','description','identifier','frame')} for i in chain]"
+        },
+        {
+          "line": 132,
+          "text": "            need(current==baseline, 'Acquisition identity/focus/window geometry changed during capture')"
+        }
+      ]
+    },
+    {
+      "path": "qa/mac-release496-native/input/policy.py",
+      "sha256": "feea9e40e9cd98aa06473b662476b78c829ba3774a5725a0322869440671a8f5",
+      "gitBlob": "a2614671edfc12bdaf3bbbf1e5c31de82afb4915",
+      "ranges": [
+        {
+          "start": 39,
+          "end": 57,
+          "sha256OfExactLfLines": "74f1098fa0abef218c73738e6be05bc12dba584b8a4b2a5a924b57b4f3cbb5c7"
+        },
+        {
+          "start": 90,
+          "end": 100,
+          "sha256OfExactLfLines": "3d85af2d965d75c0f461b75b7e0f96e5fa8fca5eb2baae910d55d375a609a2f1"
+        },
+        {
+          "start": 135,
+          "end": 142,
+          "sha256OfExactLfLines": "ccb590386ca6d2ffb06f3536a4819773c38f327d954ce57e2866a4abafd2cebe"
+        }
+      ],
+      "keySourceLines": [
+        {
+          "line": 96,
+          "text": "    focus = observation.get(\"focus\")"
+        },
+        {
+          "line": 98,
+          "text": "    chain = ancestors(nodes, focus)"
+        },
+        {
+          "line": 137,
+          "text": "        target = focus"
+        },
+        {
+          "line": 139,
+          "text": "            matches = [i for i, n in enumerate(nodes) if n[\"role\"] == \"AXTextArea\" and label(n, LABELS[context])]"
+        },
+        {
+          "line": 140,
+          "text": "            need(matches == [focus] and nodes[focus].get(\"enabled\") is True and nodes[focus].get(\"secure\") is False and nodes[focus].get(\"subrole\") != \"AXSecureTextField\", \"Exact document/slide input not focused (Outline is not body)\")"
+        }
+      ]
+    },
+    {
+      "path": "qa/mac-release496-native/native.py",
+      "sha256": "138d080cea04074cccaaa8e57c722fc01ec3a061f6c5a8a7e0b056d9b179641e",
+      "gitBlob": "b37b12be4cb88fe36e2b8b2c97c0cee28dbf9c09",
+      "ranges": [
+        {
+          "start": 50,
+          "end": 55,
+          "sha256OfExactLfLines": "acc848414c65b0d3d220922c8e9fbc1c7139cb5c4968f3adbe355f6c84d94ef2"
+        },
+        {
+          "start": 74,
+          "end": 84,
+          "sha256OfExactLfLines": "56d8efd925bc657ec980ed990bee55f34b3486d65e7b7a579971c5e9bb1281dc"
+        },
+        {
+          "start": 86,
+          "end": 98,
+          "sha256OfExactLfLines": "c1aff20432f1256825592bea326a8a36eef3c3a70d4840874d96e07540bb9bf2"
+        },
+        {
+          "start": 109,
+          "end": 128,
+          "sha256OfExactLfLines": "a10037c9ec4b9e48998de07f9673d0370b86a16b949d4042422931c5a7810e22"
+        }
+      ],
+      "keySourceLines": [
+        {
+          "line": 76,
+          "text": "        target,frame,o=acquire(inspect=inspect,capture=capture,identity=identity,context=self.kind,input_focus=input_focus,"
+        },
+        {
+          "line": 80,
+          "text": "        proof={'pid':self.pid,'windowId':o['windowId'],'kind':'writer-body' if self.kind=='writer' else 'slide-body',"
+        },
+        {
+          "line": 82,
+          "text": "            'imagePath':frame['imagePath'],'imageSha256':image_sha,'window':w,'x':target['point']['x'],'y':target['point']['y'],"
+        },
+        {
+          "line": 91,
+          "text": "        visual=None if feedback else self.body(expected,input_focus=action!='focus-body')"
+        },
+        {
+          "line": 96,
+          "text": "        value=self.invoke('perform',request,timeout=90)"
+        }
+      ]
+    },
+    {
+      "path": "qa/mac-release496-native/input/PlannerTransport.swift",
+      "sha256": "9ef6645948f1b669b05d63def0204dc7c3b52f73e1ce6b67a800d668022cabf6",
+      "gitBlob": "07ec91787e7fc368a4fe6340324be34e57420cb5",
+      "ranges": [
+        {
+          "start": 35,
+          "end": 38,
+          "sha256OfExactLfLines": "9edc6a8196bb3f24405f9c30b9ad25f99ec780e54098853aa28f1ce863af7a4b"
+        },
+        {
+          "start": 77,
+          "end": 85,
+          "sha256OfExactLfLines": "a419325b595c72896509eb088de94fc098f5998a4d919d38d6f7c24177b8dd4d"
+        }
+      ],
+      "keySourceLines": []
+    }
+  ],
+  "conclusions": {
+    "ordinalOrigin": "index = nodes.count at each fresh breadth-first queue traversal, not AXIdentifier, native handle, UUID or persistent key. children appended with parent=current ordinal; nodes[i].index=i remains mandatory in every individual snapshot.",
+    "nativeFocusLink": "observe reads kAXFocusedUIElement from AX application of owned PID; while walking the one native focused window, CFEqual(e,focus) sets focusIndex. Duplicate CFEqual elements make tree incomplete. A complete valid snapshot must contain a numeric focus, and Python focused-body binding requires unique AXTextArea/Document input matches==[focus]. Label alone does not choose focus.",
+    "onlyCurrentObservation": "CFEqual links the native focus read for this observation to its array record. It is not exported persistent CF identity; each inspect helper is a separate process and no cross-inspect CFEqual is performed.",
+    "temporalLimit": "AX traversal is bounded but not atomic; native focus is read before traversal, at is recorded after it, and inspect has no final focus-CFEqual re-read before output. Do not invent an end-of-snapshot or continuous-focus guarantee. Keyboard perform later holds its own Live object and DOES re-read CFEqual focus/window before every down.",
+    "documentLimit": "Owned canonical file/executable paths, exact launch/source bytes, normal LaunchServices route, app recent own file path and exact own window name qualify document route. No AXDocument URL or editor model/selection-offset readback is provided.",
+    "identifierLimit": "Actual Document input AXIdentifier is empty. Empty remains an exact compared field, not a unique identifier; uniqueness comes from complete snapshot+actual native focus association+owned context.",
+    "downstream": "Each perform constructs fresh Live by observe(request), then passes that same live.value to hash-pinned Python. For keys targetIndex is current observation focus; actual HID key path uses live.focus and fresh CFEqual through stillOwned, not a passive acquisition ordinal. Capture proof contains pid/window/image/time/geometry, no focus ordinal. No action may route using an old passive index.",
+    "attributeReadLimits": "Role/subrole/identifier/modal discriminators are strict reads (legitimate optional unsupported/noValue is distinct from cannotComplete). Ordinary non-Maximize title/description/enabled/hidden use summarized attribute helpers: hidden=false is not a recorded successful AXHidden-read acknowledgment. frame(e) returns only finite positive rectangles when available, otherwise omitted; old binding can compare missing frame as None. Do not invent stronger attribute availability guarantees. The new proposal can be restricted to actual complete finite positive focus-chain frame records, as041/043 provide; this adds no native read-success proof for other summarized attributes."
+  },
+  "oldRun": {
+    "run": 47336285111,
+    "zipSha256": "d2617f1c5d515681c3eb255e0ad9b0295c96918f63d9addca872fea923c53b24",
+    "auditSha256": "5e34106500eada4960c936db6e1fc325e7251da27da252f56c96cc916c388fcd",
+    "independentReceiptSha256": "17cec5d582d531068903e22e5158a94b2fd3970656547a5141336b7b90ab95a9",
+    "beforeResponse": "041.json",
+    "afterResponse": "043.json",
+    "oldContractVerdict": "FAIL_UNCHANGED",
+    "onlyOldComparedFieldDifferent": "focusChain[0].index 15 -> 14",
+    "nativeObjectContinuity": "NOT_PROVEN"
+  },
+  "scope": "Qualification of existing source only, not implementation, tests of a new policy, receiver evidence or execution approval"
+}
