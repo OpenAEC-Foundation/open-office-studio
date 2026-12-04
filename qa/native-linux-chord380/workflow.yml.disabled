@@ -1,0 +1,56 @@
+# REVIEW ONLY, outside .github; no registration/dispatch/native GO from this file.
+name: Linux released496 native380 allocated QA
+on:
+  workflow_dispatch:
+    inputs:
+      allocation_token:
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native380:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUTF8: '1'
+      OOS_ALLOCATION_TOKEN: ${{ inputs.allocation_token }}
+      OOS_CANDIDATE_SOURCE: ${{ github.workspace }}/.local/application-source
+      OOS_DRIVER_INSTALL_ROOT: ${{ github.workspace }}/.local/chord380-tauri-driver
+    steps:
+      - name: First absolute host clock before checkout/dependencies
+        run: echo "OOS_JOB_START_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 460c5dd9fb22db337cbfcb00f49d68a88cb253d1
+          path: .local/application-source
+      # Actual activation still needs reviewed immutable-QA/admin-only/nonce/expiry gates.
+      - name: Prepared consumer guard remains disabled until root allocation
+        run: node -e "const p=require('./qa/native-linux-chord380/plan.json');if(!p.ready||!p.allocation?.approved)throw Error('BLOCKED disabled380')"
+      - name: Prepare within original7min; no application build
+        run: python3 qa/native-linux-chord380/budget.py prepare bash qa/native-linux-chord380/prepare-host.sh
+      - name: Only real native380 case, maximum15min
+        run: python3 qa/native-linux-chord380/budget.py work dbus-run-session -- xvfb-run -a timeout --signal=TERM --kill-after=20s 15m node qa/native-linux-chord380/native.mjs
+      - name: Own package removal within original23min
+        if: always()
+        run: |
+          if test -f .local/linux-chord380-input/verified.json; then
+            python3 qa/native-linux-chord380/budget.py cleanup sudo apt-get remove -y open-office-studio
+          fi
+      - name: Preserve original upload reserve
+        id: reserve
+        if: always()
+        run: python3 qa/native-linux-chord380/budget.py upload
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.reserve.outcome == 'success'
+        timeout-minutes: 2
+        with:
+          name: linux496-native380-proof
+          include-hidden-files: true
+          path: |
+            .local/linux-chord380-native
+            !.local/linux-chord380-native/profile/**
+            .local/linux-chord380-input/*.json

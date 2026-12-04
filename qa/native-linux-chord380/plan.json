@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "ready": false,
+  "scope": "Only missing Linux-native380 geometry/edit/UndoRedo/save/normalwait0/newPID/XLSXXML; closed issue not reopened",
+  "application": {
+    "commit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+    "tree": "81857cb3072bd83259e61a71314b2f33e4ea312a",
+    "version": "2026.49.6",
+    "id": "org.openaec.office-studio",
+    "name": "Open Office Studio",
+    "executable": "/usr/bin/open-office-studio"
+  },
+  "release": {
+    "tag": "v2026.49.6",
+    "assetId": 830795057,
+    "assetName": "Open.Office.Studio_2026.49.6_amd64.deb",
+    "bytes": 74280926,
+    "sha256": "30a830a8943e464dccf34c0afe3df717936e95c51304c456b2e961ff7630f298",
+    "createdAt": "2026-12-04T06:21:31Z",
+    "updatedAt": "2026-12-04T06:21:33Z",
+    "producerRun": 47271903268,
+    "attempt": 1,
+    "linuxJob": 144837109193,
+    "publishJob": 144864427895
+  },
+  "fixture": {
+    "path": "qa/sxc-chord-render/fixtures/calcshapes-converted.xlsx",
+    "bytes": 18891,
+    "sha256": "7b3410fa3b5cb0897bf6a4caf61390e65199aa5e9f5c1f95f3025c49932c1196",
+    "gitBlob": "3dcc2d7dfae9df7e5d620682b4ccf9fbda7f3ee5"
+  },
+  "sourceInputs": [
+    {
+      "path": "qa/sxc-chord-render/fixtures/calcshapes-converted.xlsx",
+      "bytes": 18891,
+      "sha256": "7b3410fa3b5cb0897bf6a4caf61390e65199aa5e9f5c1f95f3025c49932c1196",
+      "gitBlob": "3dcc2d7dfae9df7e5d620682b4ccf9fbda7f3ee5"
+    },
+    {
+      "path": "qa/sxc-chord-render/fixtures/calcshapes.sxc",
+      "bytes": 13030,
+      "sha256": "9a367d8e849001453b7d5684401f769abd63a621165ea3878da9d64b6fe2de2d",
+      "gitBlob": "7f98b1a501e004eafe85e4947dbbe88a292e9c19"
+    },
+    {
+      "path": "src/rekenblad/chordGeometrie.ts",
+      "bytes": 2642,
+      "sha256": "4fc7836da7dd68054b8ab251ede051f13f5c69ead75565501e51d8dbdd718c12",
+      "gitBlob": "50de7dff65fe73da02a53f9b71249a70878b6fd1"
+    },
+    {
+      "path": "src/rekenblad/TekenobjectLaag.tsx",
+      "bytes": 16675,
+      "sha256": "26f42a37fe8f50486e5910a0ec83557f12e53dc0ebfe6f162dfe2637caa7a714",
+      "gitBlob": "2a7aca49c8bf4aa7c3e04b1c2b43a9bf0acecc34"
+    },
+    {
+      "path": "src/rekenblad/tekenobjectCanvas.ts",
+      "bytes": 8139,
+      "sha256": "44a3d4d506d464dc5cd017be41e694b0d793f38f19efb70ad987361e7cc9f08f",
+      "gitBlob": "b2a4f2510547b25bd325fbc75655543693bff0f2"
+    },
+    {
+      "path": "src/rekenblad/tekenobjecten.ts",
+      "bytes": 21704,
+      "sha256": "dd4c882e60761341d1267b6bb191a5a38a035a3bd5d3e62722a4dd0de2f2d65f",
+      "gitBlob": "d54d5eacd5f2ed37676f67e621bebaf9a58df0d6"
+    },
+    {
+      "path": "src/lint/rekenblad-formulebalk.tsx",
+      "bytes": 38615,
+      "sha256": "8f7fb0b317ed22ab43e6d9d875835f0421a84be54576f5d4824f6af04f3bb21f",
+      "gitBlob": "55cec09107743b418d304ff8ad4645e5441c2d8c"
+    },
+    {
+      "path": "src/rekenblad/toegankelijkheid.ts",
+      "bytes": 5038,
+      "sha256": "fd9fe2db8c60cc9fab0d5f3835dc8009760749847a1ee30916966a3358bc5181",
+      "gitBlob": "59a86fb1ae0353e237458582e2e414ed95a12914"
+    },
+    {
+      "path": "src-tauri/tauri.conf.json",
+      "bytes": 2087,
+      "sha256": "8a21171fe2f2a84f95b760ab2ec4566205b0e42418996a357d378e1e3b1e1cf8",
+      "gitBlob": "acba9dcdf950df6334f5828855c8656d6dfa4850"
+    },
+    {
+      "path": "src-tauri/linux/open-office-studio.desktop.hbs",
+      "bytes": 1753,
+      "sha256": "6c562712db3fb838d46a55e57025c3e4bf20b820befe43c2ed3b8a67e8926bf0",
+      "gitBlob": "fb6b042044c8c1fe38da9aac99a04d35a105a1f1"
+    },
+    {
+      "path": "src-tauri/capabilities/default.json",
+      "bytes": 890,
+      "sha256": "1693ef0e10a933fe409d47983185a0835638513001e40aecfcbab20a66e79129",
+      "gitBlob": "dcbbbff89b00e11320b0d44cabaf915c09e34985"
+    }
+  ],
+  "allocation": null,
+  "timing": {
+    "jobMaxMinutes": 25,
+    "prepareMinutes": 7,
+    "nativeMinutes": 15,
+    "workStopUtc": "2026-12-04T14:40:00Z",
+    "cleanupStopUtc": "2026-12-04T14:50:00Z",
+    "hardStopUtc": "2026-12-04T15:00:00Z"
+  },
+  "currentTreeOnlyReference": {
+    "tree": "5b5cdd84e1b9dce5e52aabbe340ed8aa42c004e0",
+    "producerRun": 47273667615,
+    "scope": "Generic Writer/PPTX/rasterH20 smoke; NOT380shape. Current tree is not released460 baseline."
+  },
+  "limits": [
+    "Converted XLSX only; no new native SXC conversion",
+    "No native print/PDF or all-form-control/GIF/font/full-layout acceptance",
+    "Source radio/TextBox conversion loss and converted width delta remain separate",
+    "One fresh Ubuntu22.04 host only after exact QA review/root allocation",
+    "No403/398/399/27/366 work, no product changes/build/main/tag/publication"
+  ]
+}
