@@ -1,0 +1,570 @@
+{
+  "schema": "issue403-no-build-controller-v1",
+  "clock": {
+    "startedAtMs": 1796391079411,
+    "prep": 1796391499411,
+    "work": 1796392399411,
+    "cleanup": 1796392699411,
+    "upload": 1796392879411
+  },
+  "requestSha256": "7df6b468435d63f235790225cd57ce08e5a13981665be47e596352c5c6efeec6",
+  "stages": [
+    {
+      "name": "pinned-keyring-package",
+      "argv": [
+        "dpkg-query",
+        "-W",
+        "-f",
+        "${Package} ${db:Status-Status} ${Version} ${Architecture}\n",
+        "ubuntu-keyring"
+      ],
+      "startedAtMs": 1796391107737,
+      "deadline": 1796391499411,
+      "pid": 1979,
+      "endedAtMs": 1796391107753,
+      "exit": 0
+    },
+    {
+      "name": "pinned-keyring-verification",
+      "argv": [
+        "dpkg",
+        "--verify",
+        "ubuntu-keyring"
+      ],
+      "startedAtMs": 1796391107754,
+      "deadline": 1796391499411,
+      "pid": 1980,
+      "endedAtMs": 1796391107869,
+      "exit": 0
+    },
+    {
+      "name": "pinned-keyring-owner",
+      "argv": [
+        "dpkg-query",
+        "--search",
+        "/usr/share/keyrings/ubuntu-archive-keyring.gpg"
+      ],
+      "startedAtMs": 1796391107869,
+      "deadline": 1796391499411,
+      "pid": 1981,
+      "endedAtMs": 1796391109538,
+      "exit": 0
+    },
+    {
+      "name": "api-run",
+      "argv": [
+        "gh",
+        "api",
+        "repos/OpenAEC-Foundation/open-office-studio/actions/runs/47318665402/attempts/1"
+      ],
+      "startedAtMs": 1796391109544,
+      "deadline": 1796391499411,
+      "pid": 1982,
+      "endedAtMs": 1796391109960,
+      "exit": 0
+    },
+    {
+      "name": "api-jobs",
+      "argv": [
+        "gh",
+        "api",
+        "repos/OpenAEC-Foundation/open-office-studio/actions/runs/47318665402/attempts/1/jobs"
+      ],
+      "startedAtMs": 1796391109961,
+      "deadline": 1796391499411,
+      "pid": 1988,
+      "endedAtMs": 1796391110477,
+      "exit": 0
+    },
+    {
+      "name": "api-artifact",
+      "argv": [
+        "gh",
+        "api",
+        "repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15833121505"
+      ],
+      "startedAtMs": 1796391110478,
+      "deadline": 1796391499411,
+      "pid": 1994,
+      "endedAtMs": 1796391110743,
+      "exit": 0
+    },
+    {
+      "name": "artifact-zip",
+      "argv": [
+        "gh",
+        "api",
+        "repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15833121505/zip"
+      ],
+      "startedAtMs": 1796391110744,
+      "deadline": 1796391499411,
+      "pid": 2000,
+      "endedAtMs": 1796391111912,
+      "exit": 0
+    },
+    {
+      "name": "init",
+      "argv": [
+        "git",
+        "init",
+        "--quiet",
+        "/home/runner/work/_temp/qa403-consumer-work/app"
+      ],
+      "startedAtMs": 1796391113284,
+      "deadline": 1796391499411,
+      "pid": 2006,
+      "endedAtMs": 1796391113291,
+      "exit": 0
+    },
+    {
+      "name": "remote",
+      "argv": [
+        "git",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/OpenAEC-Foundation/open-office-studio.git"
+      ],
+      "startedAtMs": 1796391113291,
+      "deadline": 1796391499411,
+      "pid": 2007,
+      "endedAtMs": 1796391113296,
+      "exit": 0
+    },
+    {
+      "name": "source",
+      "argv": [
+        "git",
+        "fetch",
+        "--no-tags",
+        "--depth=1",
+        "origin",
+        "b1b1d85c6f428fdbdf25763aea6f4bfe56ac174e"
+      ],
+      "startedAtMs": 1796391113297,
+      "deadline": 1796391499411,
+      "pid": 2008,
+      "endedAtMs": 1796391117472,
+      "exit": 0
+    },
+    {
+      "name": "checkout",
+      "argv": [
+        "git",
+        "checkout",
+        "--detach",
+        "b1b1d85c6f428fdbdf25763aea6f4bfe56ac174e"
+      ],
+      "startedAtMs": 1796391117473,
+      "deadline": 1796391499411,
+      "pid": 2021,
+      "endedAtMs": 1796391118791,
+      "exit": 0
+    },
+    {
+      "name": "python-version",
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "--version"
+      ],
+      "startedAtMs": 1796391118812,
+      "deadline": 1796391499411,
+      "pid": 2024,
+      "endedAtMs": 1796391118829,
+      "exit": 0
+    },
+    {
+      "name": "owned-apt-effective-config",
+      "argv": [
+        "env",
+        "APT_CONFIG=/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/bootstrap.conf",
+        "DEBIAN_FRONTEND=noninteractive",
+        "apt-config",
+        "-c",
+        "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/bootstrap.conf",
+        "-o",
+        "Dir::Etc=/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97",
+        "-o",
+        "Dir::Etc::parts=/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/configparts",
+        "-o",
+        "Dir::Etc::main=/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/empty-main.conf",
+        "-o",
+        "Dir::Etc::sourcelist=/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/sources.list",
+        "-o",
+        "Dir::Etc::sourceparts=/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/sourceparts",
+        "-o",
+        "Dir::Etc::preferences=/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/preferences",
+        "-o",
+        "Dir::Etc::preferencesparts=/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/preferencesparts",
+        "-o",
+        "Dir::Etc::trusted=/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/ubuntu-archive-keyring.gpg",
+        "-o",
+        "Dir::Etc::trustedparts=/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/trustedparts",
+        "-o",
+        "Dir::Etc::netrc=/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/auth.conf",
+        "-o",
+        "Dir::Etc::netrcparts=/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/authparts",
+        "-o",
+        "Dir::State=/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/state",
+        "-o",
+        "Dir::State::status=/var/lib/dpkg/status",
+        "-o",
+        "Dir::State::extended_states=/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/state/extended_states",
+        "-o",
+        "Dir::State::lists=/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/state/lists",
+        "-o",
+        "Dir::Cache=/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/cache",
+        "-o",
+        "Dir::Cache::archives=/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/cache/archives",
+        "-o",
+        "Dir::Cache::pkgcache=/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/cache/pkgcache.bin",
+        "-o",
+        "Dir::Cache::srcpkgcache=/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/cache/srcpkgcache.bin",
+        "-o",
+        "Dir::Log=/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/log",
+        "-o",
+        "Dir::Log::Terminal=/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/log/term.log",
+        "-o",
+        "Dir::Log::History=/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/log/history.log",
+        "-o",
+        "APT::Architecture=amd64",
+        "-o",
+        "APT::Get::AllowUnauthenticated=false",
+        "-o",
+        "APT::Get::Fix-Broken=false",
+        "-o",
+        "APT::Get::Fix-Missing=false",
+        "-o",
+        "Acquire::AllowInsecureRepositories=false",
+        "-o",
+        "Acquire::AllowWeakRepositories=false",
+        "-o",
+        "Acquire::AllowDowngradeToInsecureRepositories=false",
+        "-o",
+        "Acquire::Check-Date=true",
+        "-o",
+        "Acquire::Check-Valid-Until=true",
+        "-o",
+        "Acquire::https::Verify-Peer=true",
+        "-o",
+        "Acquire::https::Verify-Host=true",
+        "-o",
+        "Acquire::Languages=none",
+        "-o",
+        "APT::Update::Error-Mode=any",
+        "dump"
+      ],
+      "startedAtMs": 1796391118832,
+      "deadline": 1796391499411,
+      "pid": 2025,
+      "endedAtMs": 1796391118849,
+      "exit": 0
+    }
+  ],
+  "package": null,
+  "workPassed": false,
+  "passed": false,
+  "pinnedKeyringCandidate": {
+    "source": {
+      "path": "/usr/share/keyrings/ubuntu-archive-keyring.gpg",
+      "lstatBefore": {
+        "device": 2049,
+        "inode": 36074,
+        "mode": 33279,
+        "uid": 0,
+        "gid": 0,
+        "size": 7399,
+        "mtimeNs": 1537225777000000000,
+        "ctimeNs": 1795990079501914673
+      },
+      "fdBefore": {
+        "device": 2049,
+        "inode": 36074,
+        "mode": 33279,
+        "uid": 0,
+        "gid": 0,
+        "size": 7399,
+        "mtimeNs": 1537225777000000000,
+        "ctimeNs": 1795990079501914673
+      },
+      "fdAfter": {
+        "device": 2049,
+        "inode": 36074,
+        "mode": 33279,
+        "uid": 0,
+        "gid": 0,
+        "size": 7399,
+        "mtimeNs": 1537225777000000000,
+        "ctimeNs": 1795990079501914673
+      },
+      "lstatAfter": {
+        "device": 2049,
+        "inode": 36074,
+        "mode": 33279,
+        "uid": 0,
+        "gid": 0,
+        "size": 7399,
+        "mtimeNs": 1537225777000000000,
+        "ctimeNs": 1795990079501914673
+      },
+      "realpathBefore": "/usr/share/keyrings/ubuntu-archive-keyring.gpg",
+      "realpathAfter": "/usr/share/keyrings/ubuntu-archive-keyring.gpg"
+    },
+    "payloadBytes": 7399,
+    "payloadSha256": "1a4dd63e5c76728960a2edddae22e2e0fc53df8e8b87806deb971030ac704eb0",
+    "package": {
+      "status": "ubuntu-keyring installed 2021.03.26 all\n",
+      "verifyExit": 0,
+      "verifyStdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verifyStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "search": "ubuntu-keyring: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n"
+    }
+  },
+  "pinnedKeyringQualification": {
+    "policySha256": "6e653801d3df599af2d25155d878e0847c4ac58ba533e68510a9841641a8f0a8",
+    "source": {
+      "path": "/usr/share/keyrings/ubuntu-archive-keyring.gpg",
+      "lstatBefore": {
+        "device": 2049,
+        "inode": 36074,
+        "mode": 33279,
+        "uid": 0,
+        "gid": 0,
+        "size": 7399,
+        "mtimeNs": 1537225777000000000,
+        "ctimeNs": 1795990079501914673
+      },
+      "fdBefore": {
+        "device": 2049,
+        "inode": 36074,
+        "mode": 33279,
+        "uid": 0,
+        "gid": 0,
+        "size": 7399,
+        "mtimeNs": 1537225777000000000,
+        "ctimeNs": 1795990079501914673
+      },
+      "fdAfter": {
+        "device": 2049,
+        "inode": 36074,
+        "mode": 33279,
+        "uid": 0,
+        "gid": 0,
+        "size": 7399,
+        "mtimeNs": 1537225777000000000,
+        "ctimeNs": 1795990079501914673
+      },
+      "lstatAfter": {
+        "device": 2049,
+        "inode": 36074,
+        "mode": 33279,
+        "uid": 0,
+        "gid": 0,
+        "size": 7399,
+        "mtimeNs": 1537225777000000000,
+        "ctimeNs": 1795990079501914673
+      },
+      "realpathBefore": "/usr/share/keyrings/ubuntu-archive-keyring.gpg",
+      "realpathAfter": "/usr/share/keyrings/ubuntu-archive-keyring.gpg"
+    },
+    "payloadBytes": 7399,
+    "payloadSha256": "1a4dd63e5c76728960a2edddae22e2e0fc53df8e8b87806deb971030ac704eb0",
+    "sourceWasNotModified": true,
+    "consumerAuthorization": false
+  },
+  "pinnedKeyringPrivateCopy": {
+    "copy": {
+      "path": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/ubuntu-archive-keyring.gpg",
+      "lstatBefore": {
+        "device": 2049,
+        "inode": 9040052,
+        "mode": 33188,
+        "uid": 1001,
+        "gid": 1001,
+        "size": 7399,
+        "mtimeNs": 1796391109540537825,
+        "ctimeNs": 1796391109540537825
+      },
+      "fdBefore": {
+        "device": 2049,
+        "inode": 9040052,
+        "mode": 33188,
+        "uid": 1001,
+        "gid": 1001,
+        "size": 7399,
+        "mtimeNs": 1796391109540537825,
+        "ctimeNs": 1796391109540537825
+      },
+      "fdAfter": {
+        "device": 2049,
+        "inode": 9040052,
+        "mode": 33188,
+        "uid": 1001,
+        "gid": 1001,
+        "size": 7399,
+        "mtimeNs": 1796391109540537825,
+        "ctimeNs": 1796391109540537825
+      },
+      "lstatAfter": {
+        "device": 2049,
+        "inode": 9040052,
+        "mode": 33188,
+        "uid": 1001,
+        "gid": 1001,
+        "size": 7399,
+        "mtimeNs": 1796391109540537825,
+        "ctimeNs": 1796391109540537825
+      },
+      "realpathBefore": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/ubuntu-archive-keyring.gpg",
+      "realpathAfter": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/ubuntu-archive-keyring.gpg"
+    },
+    "directory": {
+      "path": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97",
+      "device": 2049,
+      "inode": 9040037,
+      "mode": 16877,
+      "uid": 1001,
+      "gid": 1001,
+      "size": 4096,
+      "mtimeNs": 1796391109540537825,
+      "ctimeNs": 1796391109540537825
+    },
+    "payloadSha256": "1a4dd63e5c76728960a2edddae22e2e0fc53df8e8b87806deb971030ac704eb0",
+    "copyModeOctal": "0o644",
+    "newDirectoryCreationRequired": true,
+    "consumerAuthorization": false
+  },
+  "aptBinding": {
+    "schema": "issue403-owned-apt-v1",
+    "work": "/home/runner/work/_temp/qa403-consumer-work",
+    "nonce": "c950bb4f58d3be162fa1d5b654c76e97",
+    "base": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97",
+    "config": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/bootstrap.conf",
+    "values": {
+      "Dir::Etc": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97",
+      "Dir::Etc::parts": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/configparts",
+      "Dir::Etc::main": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/empty-main.conf",
+      "Dir::Etc::sourcelist": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/sources.list",
+      "Dir::Etc::sourceparts": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/sourceparts",
+      "Dir::Etc::preferences": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/preferences",
+      "Dir::Etc::preferencesparts": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/preferencesparts",
+      "Dir::Etc::trusted": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/ubuntu-archive-keyring.gpg",
+      "Dir::Etc::trustedparts": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/trustedparts",
+      "Dir::Etc::netrc": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/auth.conf",
+      "Dir::Etc::netrcparts": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/authparts",
+      "Dir::State": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/state",
+      "Dir::State::status": "/var/lib/dpkg/status",
+      "Dir::State::extended_states": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/state/extended_states",
+      "Dir::State::lists": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/state/lists",
+      "Dir::Cache": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/cache",
+      "Dir::Cache::archives": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/cache/archives",
+      "Dir::Cache::pkgcache": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/cache/pkgcache.bin",
+      "Dir::Cache::srcpkgcache": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/cache/srcpkgcache.bin",
+      "Dir::Log": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/log",
+      "Dir::Log::Terminal": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/log/term.log",
+      "Dir::Log::History": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/log/history.log",
+      "APT::Architecture": "amd64",
+      "APT::Get::AllowUnauthenticated": "false",
+      "APT::Get::Fix-Broken": "false",
+      "APT::Get::Fix-Missing": "false",
+      "Acquire::AllowInsecureRepositories": "false",
+      "Acquire::AllowWeakRepositories": "false",
+      "Acquire::AllowDowngradeToInsecureRepositories": "false",
+      "Acquire::Check-Date": "true",
+      "Acquire::Check-Valid-Until": "true",
+      "Acquire::https::Verify-Peer": "true",
+      "Acquire::https::Verify-Host": "true",
+      "Acquire::Languages": "none",
+      "APT::Update::Error-Mode": "any"
+    },
+    "static": {
+      "empty-main.conf": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "preferences": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "auth.conf": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ubuntu-archive-keyring.gpg": "1a4dd63e5c76728960a2edddae22e2e0fc53df8e8b87806deb971030ac704eb0",
+      "sources.list": "447637def41dbc60c5276c0ff1ac8fe8e4a24bd736c8be12c9515b4b54f71a46",
+      "bootstrap.conf": "8526a57ce176f3d7ce6dbaf5178c49b4f0b336c8cb4b929a2416a86a185bcb4c"
+    },
+    "emptyDirectories": [
+      "sourceparts",
+      "configparts",
+      "preferencesparts",
+      "trustedparts",
+      "authparts"
+    ],
+    "initialListsAndArchivesEmpty": true,
+    "globalStatusOnly": "/var/lib/dpkg/status",
+    "globalSourceMutation": false
+  },
+  "python": {
+    "path": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+    "sha256": "5fdebc75f95ada5e32869d605b61f6499f0e362969626ecbaa654bf7c9d103d7"
+  },
+  "privateKeyringAPTChecks": [
+    {
+      "copy": {
+        "path": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/ubuntu-archive-keyring.gpg",
+        "lstatBefore": {
+          "device": 2049,
+          "inode": 9040052,
+          "mode": 33188,
+          "uid": 1001,
+          "gid": 1001,
+          "size": 7399,
+          "mtimeNs": 1796391109540537825,
+          "ctimeNs": 1796391109540537825
+        },
+        "fdBefore": {
+          "device": 2049,
+          "inode": 9040052,
+          "mode": 33188,
+          "uid": 1001,
+          "gid": 1001,
+          "size": 7399,
+          "mtimeNs": 1796391109540537825,
+          "ctimeNs": 1796391109540537825
+        },
+        "fdAfter": {
+          "device": 2049,
+          "inode": 9040052,
+          "mode": 33188,
+          "uid": 1001,
+          "gid": 1001,
+          "size": 7399,
+          "mtimeNs": 1796391109540537825,
+          "ctimeNs": 1796391109540537825
+        },
+        "lstatAfter": {
+          "device": 2049,
+          "inode": 9040052,
+          "mode": 33188,
+          "uid": 1001,
+          "gid": 1001,
+          "size": 7399,
+          "mtimeNs": 1796391109540537825,
+          "ctimeNs": 1796391109540537825
+        },
+        "realpathBefore": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/ubuntu-archive-keyring.gpg",
+        "realpathAfter": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97/ubuntu-archive-keyring.gpg"
+      },
+      "directory": {
+        "path": "/home/runner/work/_temp/qa403-consumer-work/apt-c950bb4f58d3be162fa1d5b654c76e97",
+        "device": 2049,
+        "inode": 9040037,
+        "mode": 16877,
+        "uid": 1001,
+        "gid": 1001,
+        "size": 4096,
+        "mtimeNs": 1796391109540537825,
+        "ctimeNs": 1796391109540537825
+      },
+      "payloadSha256": "1a4dd63e5c76728960a2edddae22e2e0fc53df8e8b87806deb971030ac704eb0",
+      "copyModeOctal": "0o644",
+      "newDirectoryCreationRequired": true,
+      "consumerAuthorization": false
+    }
+  ],
+  "error": "Acquire::Languages",
+  "scopeClosed": true,
+  "cleanupCompletedAtMs": 1796391119030
+}
