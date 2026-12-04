@@ -1,0 +1,171 @@
+{
+  "status": "DISABLED_PREPARATION_ONLY_REQUIRES_ROOT_REVIEW_AND_CURRENT_AUTHORITY",
+  "implementationReady": false,
+  "authority": {
+    "approved": false,
+    "allowHost": false,
+    "allowDownload": false,
+    "allowNative": false,
+    "allowBuild": false,
+    "allowRetry": false,
+    "allowMain": false,
+    "allowTag": false,
+    "allowPublish": false,
+    "allowResign": false,
+    "allowQuarantineWrite": false,
+    "allowPrivacyGrant": false,
+    "allowDebuggerAttach": false,
+    "allowDirectAppExecutable": false
+  },
+  "nonce": null,
+  "issuedUTC": null,
+  "expiresUTC": null,
+  "source": {
+    "commit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+    "tree": "81857cb3072bd83259e61a71314b2f33e4ea312a",
+    "version": "2026.49.6",
+    "tag": "v2026.49.6",
+    "annotatedTagObject": "90eb99baa5a25eea341eb739e3daa940404b0651"
+  },
+  "package": {
+    "lane": "RELEASED_OFFICIAL_ASSET_DEVELOPER_ID_NOTARIZED_AS_IS",
+    "releaseId": 468767133,
+    "assetId": 830794952,
+    "name": "Open.Office.Studio_2026.49.6_aarch64.dmg",
+    "bytes": 74639643,
+    "sha256": "3ebfb6b03ef449654ba3f813ffceacb29597cf7e9483b789cf1c9878fc2a88e9",
+    "url": "https://github.com/OpenAEC-Foundation/open-office-studio/releases/download/v2026.49.6/Open.Office.Studio_2026.49.6_aarch64.dmg",
+    "wholeBytesVerifiedLocally": false,
+    "expectedIdentifier": "org.openaec.office-studio",
+    "expectedExecutable": "open-office-studio",
+    "actualInfoSha256": null,
+    "actualMachOSha256": null,
+    "actualFullInventorySha256": null,
+    "actualTeamIdentifier": null,
+    "actualEntitlements": null,
+    "actualCodeSignature": null
+  },
+  "producer": {
+    "run": 47271903268,
+    "attempt": 1,
+    "job": 144837109283,
+    "workflow": ".github/workflows/release.yml",
+    "signedStepSuccess": true,
+    "strictDmgVerificationStepSuccess": true,
+    "nativeEditPass": false
+  },
+  "allocationProposal": {
+    "hosts": 1,
+    "platform": "fresh own ARM64 macOS CI host",
+    "totalMinutes": 20,
+    "workMinutes": 15,
+    "cleanupUploadReserveMinutes": 5,
+    "date": "2026-12-04",
+    "latestActualRunnerStartCET": "15:20",
+    "latestJobEndCET": "15:40",
+    "evidenceCleanupHandoffCET": "15:50",
+    "hardStopCET": "16:00",
+    "dispatcher": "integration chat only",
+    "automaticContinuationOrRetry": false
+  },
+  "fixtures": [
+    {
+      "role": "writer",
+      "source": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+      "path": "docs/tests/ctrl-backspace-20261130/preflight.docx",
+      "bytes": 36620,
+      "sha256": "0ade183fe9fae3e871b0590996afba8338f02e7fa59d2cf1699a0857d688c6dd",
+      "baselineText": "Een mooi woord",
+      "sourceMustRemainUnchanged": true
+    },
+    {
+      "role": "presentation",
+      "source": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+      "path": "docs/tests/issue399-20261130/retained/browser3/word-before.pptx",
+      "bytes": 28803,
+      "sha256": "50d06b122d263c8e1d745a3fb72a58781fcb66c688df1455eb8962441066f0bd",
+      "baselineText": "Een mooi woord",
+      "sourceMustRemainUnchanged": true
+    }
+  ],
+  "phases": [
+    {
+      "phase": "0. Source, authority, actual allocation and pure transport preflight",
+      "require": [
+        "New independent source/workflow/request freeze after narrow consumer adaptation; fresh root approval/nonce/expiry and exact current Git refs.",
+        "One actual ARM64 host; reject late allocation; reserve cleanup time.",
+        "Compile frozen Swift/OCR helpers and bind actual setup-python3.12 absolute path/hash/version; exact5-second denied synthetic transport before native input. No grants or security changes."
+      ]
+    },
+    {
+      "phase": "1. Single direct released DMG intake and actual bundle/signature qualification",
+      "require": [
+        "Revalidate exact tag/commit/release/asset metadata and publisher producer job/signing/upload. Fetch only the74,639,643-byte Office DMG once after allocation; whole size+SHA before mount. No seven-app parent download.",
+        "Read-only mount; exactly own Office.app; derive and retain actual Info/MachO and complete app-root/mode/link/file inventory. CF identifier/executable/version must match source. Copy only own app and preserve immutable bundle/attribute observations.",
+        "Actual codesign --verify --deep --strict must exit0; retain raw display/Authorities/Team/hardened flags, spctl accepted Notarized Developer ID, stapler validate exit0. No old unsealed/unsigned fallback.",
+        "Actual current Team/signing identity must be read from this fully hash-bound asset and verified coherently across codesign/assessment/mounted/copied/post states. Root review must settle this exact trust binding before execution; no guessed old Team or assumed certificate subject from bundle.publisher.",
+        "Retain full raw entitlement commands and parsed state; explicit debug grant blocks. Empty stdout alone is not proof of get-task-allow=false or universal grant absence.",
+        "No resign, xattr remove/write, Gatekeeper/privacy toggle, debugger/attach, JS/model injection or direct executable launch."
+      ]
+    },
+    {
+      "phase": "2. Normal OS launch and bounded real-input/lifecycle preflight",
+      "require": [
+        "Fresh own profiles/CWD and no shared/preexisting Suite process; ordinary LaunchServices open of immutable copied DOCX.",
+        "Actual current AX/HID/screen capability checks without grant prompts. Own PID/birth/executable/window/source; visible OCR target>=0.8/body bounds; fresh focus and complete bounded AX tree.",
+        "Short real focused edit -> existing-file CommandS -> independent DOCX bytes -> normal CommandQ exit -> new PID visible reopen before wider history checks. No functional pass from build/AX posting alone."
+      ]
+    },
+    {
+      "phase": "3. Existing strict Writer and Presentation baseline",
+      "require": [
+        "Writer: ordinary Backspace and Option-Backspace with exact expected body, Undo/Redo, CommandS, independent DOCX text oracle, normal fullquit/new PID/visible reopen.",
+        "Presentation: real slide body focus, ordinary and Option-Backspace, Undo/Redo, independent exact PPTX title+unchanged subtitle, CommandS, normal fullquit/new PID/visible reopen.",
+        "Existing-file SaveAs is FAIL. Preserve original source hashes and every failure. No Sheet/format/helper extension or #403 causal retry loop."
+      ]
+    },
+    {
+      "phase": "4. Final identity and own cleanup/evidence",
+      "require": [
+        "Mounted/copied/final full Info/MachO/mode/link/file/signature/Team/quarantine comparisons; retain all raw commands and hash/index provenance.",
+        "Normal application exits and process-group/own profile/mount cleanup with explicit forced-stop flags; forced cleanup is not normal lifecycle acceptance.",
+        "No automated retry, new build, extra host, main/tag/release/asset change or automatic tomorrow continuation."
+      ]
+    }
+  ],
+  "narrowPortStillRequired": [
+    {
+      "component": "Old196ad713 C3 contract/policy/gate/workflow",
+      "change": "Separate new current source/version/date/public-asset/valid-signature lane with fixtures and immutable manifests; old expired Nov30 request is unusable."
+    },
+    {
+      "component": "Swift HID + OCR/ownership mechanisms",
+      "change": "Reuse actual reviewed code where byte-valid; source identity constant must be deliberately rebound to460c and actual Swift compile/capabilities must pass. Preserve focus/source/freshness/time/down-ledger guards; no rewrite."
+    },
+    {
+      "component": "Package intake",
+      "change": "Replace old seven-member ZIP/unsealed-CI exception with the exact publicly released single DMG asset; derive current bundle identities on that asset, never reuse old C3 MachO/Team/inventory."
+    },
+    {
+      "component": "Current signer policy",
+      "change": "Explicit root-reviewed rule for actual current signer/Team derived from fixed official asset plus real valid Apple/notary gates, or a separately supplied preknown current Team. No trust claim from absent metadata."
+    }
+  ],
+  "openCoverage": [
+    "Spreadsheet native and #380 remain NOTRUN in this scope",
+    "Feedback not included in this Writer/Presentation baseline",
+    "No all-format, performance-under-CPU-throttle, intermittent-save-cause, standalone-six-app or stable-release approval from this bounded proposal"
+  ],
+  "historicalEvidence": {
+    "C3_196ad713": "historical; never dispatch",
+    "oldP5Save45355259350": "original FAIL preserved; original cause not established here",
+    "C2Planner46419683198": "historical FAIL/forced cleanup preserved",
+    "oldResearch008c513": "derived research only; not current product/causal acceptance"
+  },
+  "requiredBeforeAnyStart": [
+    "Root reviews this concrete plan and missing decisions.",
+    "Narrow consumer source/workflow/manifest implementation and independent review with a new exact freeze.",
+    "Root binds current explicit scope authority in a fresh exact request after source/workflow/consumer review. No automatic old C3 GO or unrelated current-main49.7 proof reuse."
+  ],
+  "authorityContext": "Latest user instruction relayed by integration on2026-12-04 authorizes current Mac gates after concrete root review/current allocation. Do not ask identical user GO again within that scope; old C3 GO remains invalid. No execution authority is active in this file."
+}

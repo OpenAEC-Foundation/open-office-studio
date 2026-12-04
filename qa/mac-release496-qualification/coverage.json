@@ -1,0 +1,54 @@
+{
+  "releaseSource": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+  "releaseTree": "81857cb3072bd83259e61a71314b2f33e4ea312a",
+  "version": "2026.49.6",
+  "rows": [
+    {
+      "scope": "Tag/source/release/Office asset metadata",
+      "status": "QUALIFIED_METADATA_ONLY",
+      "proof": "qualification.json; evidence/annotated-release-tag.json",
+      "limits": "No local DMG bytes read; API digest is expected future whole-file hash."
+    },
+    {
+      "scope": "Mac producer build and signed/notarized packaging",
+      "status": "PRODUCER_STEP_SUCCESS",
+      "run": 47271903268,
+      "job": 144837109283,
+      "limits": "Step conclusions plus exact source; actual signer/Team/entitlements/MachO not locally observed."
+    },
+    {
+      "scope": "Seven Mac DMG content + codesign/spctl/stapler producer checks",
+      "status": "PRODUCER_STEP_SUCCESS",
+      "source": ".github/workflows/release.yml: DMG-inhoud en ondertekening controleren (macOS)",
+      "limits": "set-e loop mounts/copies each dist-installer and verifies. No independent current downloaded-bundle receipt."
+    },
+    {
+      "scope": "Writer/Spreadsheet/Presentation engine edit-save-reopen",
+      "status": "ENGINE_ONLY_PASS",
+      "source": "package.json test:engines -> scripts/test-kantoor-engines.mjs",
+      "limits": "Node/WASM + some raw XML checks; does not drive native keyboard/focus/windows or prove normal CmdQ/new PID."
+    },
+    {
+      "scope": "Actual released 49.6 Mac native Writer+Presentation edit/history/save/fullquit/newPID",
+      "status": "NOT_RUN_IN_REVIEWED_EVIDENCE",
+      "limits": "No same-asset native receipt in this producer/reviewed evidence. Historical P5/C2/research passes are not current acceptance."
+    },
+    {
+      "scope": "Actual released 49.6 Mac native Spreadsheet",
+      "status": "NOT_RUN_OUTSIDE_CURRENT_IMPLEMENTATION_SCOPE",
+      "limits": "No new Spreadsheet helper rewrite. Old standalone case has different source/package/app identity; no Suite acceptance borrowed."
+    },
+    {
+      "scope": "Current Swift/helper compilation, actual HID/privacy/focus/capabilities",
+      "status": "NOT_RUN",
+      "limits": "Old source reviewed only. The new source/signing/asset consumer port must be separately reviewed and actual compile/preflight must occur on an allocated Mac."
+    },
+    {
+      "scope": "Cross-OS integration at current main 25ab/49.7",
+      "status": "SEPARATE_SOURCE_NOT_ACCEPTANCE_FOR_49_6",
+      "tree": "5b5cdd84e1b9dce5e52aabbe340ed8aa42c004e0",
+      "integration": "8affd5aae2a19bcb4e584bc20c97ed8f28e5c331",
+      "limits": "Root corrected historical integration11d to8aff; no reinterpretation of old10d968 tree. Current Linux proof is separate from release460c/tree81857."
+    }
+  ]
+}
