@@ -110,9 +110,9 @@ export function risiconaam(risico: Risico) {
 }
 
 /** Bekende naamruimten en relatietypen; al het andere telt als onbekend. */
-const BEKEND =
+export const BEKEND =
   /^(https?:\/\/schemas\.openxmlformats\.org\/|https?:\/\/schemas\.microsoft\.com\/|urn:schemas-microsoft-com:|https?:\/\/purl\.oclc\.org\/ooxml\/|https?:\/\/purl\.org\/dc\/|https?:\/\/www\.w3\.org\/)/;
-const BEKEND_INHOUDSTYPE =
+export const BEKEND_INHOUDSTYPE =
   /^(application\/vnd\.openxmlformats-|application\/vnd\.ms-|image\/|video\/|audio\/|application\/xml$|text\/xml$|application\/x-font|application\/x-fontdata$|application\/octet-stream$|application\/x-emf$|application\/x-wmf$|application\/pdf$)/;
 
 /**

@@ -44,6 +44,7 @@ import { laadFiltersUitBestand, maakRekenbladLaag } from "./lint/rekenblad-laag"
 import { werkboekBytes } from "./lint/rekenblad-filter";
 import { bereidRasterWeergave } from "./rekenblad/rasterWeergave";
 import { laadCelnotities, metCelnotitieAnkers } from "./rekenblad/celnotitieAnkers";
+import { controleerDocumentbehoud } from "./tekst/behoud/onderdelen";
 import { werkEigenschappenBij } from "./tekst/info/opslaan";
 import { registreerVeldNaam, werkDocumentVeldenBij } from "./tekst/veldenDocument/opdrachten";
 import type { Serialiseerder } from "./opslag";
@@ -150,6 +151,7 @@ export default function OfficeEditor(props: EditorProps) {
   useEffect(() => () => vergeetSplitsing(splitsSleutel), [splitsSleutel]);
   const rekenbladHost = useRef<HTMLDivElement>(null);
   const presentatieNotitieHost = useRef<HTMLDivElement>(null);
+  const [openFout, zetOpenFout] = useState<{ bytes: Uint8Array; bericht: string } | null>(null);
   const [rekenbladApi, setRekenbladApi] = useState<XlsxEditorApi | null>(null);
   const [diaBreedte, setDiaBreedte] = useState<number>();
   const [presentatieApi, setPresentatieApi] = useState<PptxEditorApi | null>(
@@ -199,7 +201,9 @@ export default function OfficeEditor(props: EditorProps) {
         const bytes = await docx.current.save();
         if (!bytes) throw new Error(i18next.t("shell:errors.documentSaveFailed"));
         // Wachtende eigenschappen uit Bestand › Info gaan mee door het herladen.
-        return werkEigenschappenBij(herladenRecent.current.api, docx.current, new Uint8Array(bytes), false);
+        const uitvoer = await werkEigenschappenBij(herladenRecent.current.api, docx.current, new Uint8Array(bytes), false);
+        controleerDocumentbehoud(herladenRecent.current.bytes, uitvoer);
+        return uitvoer;
       } finally {
         exporteren.current = false;
       }
@@ -359,7 +363,9 @@ export default function OfficeEditor(props: EditorProps) {
         const bytes = await docx.current.save();
         if (!bytes) throw new Error(i18next.t("shell:errors.documentSaveFailed"));
         // docProps (Bestand › Info, statistieken, bewerkingstijd) bijwerken.
-        return werkEigenschappenBij(herladen.api, docx.current, new Uint8Array(bytes), true);
+        const uitvoer = await werkEigenschappenBij(herladen.api, docx.current, new Uint8Array(bytes), true);
+        controleerDocumentbehoud(herladen.bytes, uitvoer);
+        return uitvoer;
       } finally {
         exporteren.current = false;
       }
@@ -607,13 +613,24 @@ export default function OfficeEditor(props: EditorProps) {
           <DocumentLettertypen.Provider value={documentLettertypen}>
           <EditorZichtbaar.Provider value={props.zichtbaar ?? true}>
             <div className="office-rekenblad-host" ref={rekenbladHost}>
-              <XlsxEditor
+              {openFout?.bytes === rekenbladBytes && !rekenbladApi ? (
+                <div role="alert" className="office-editorfout">
+                  <p>{t("errors.editorFailed", { error: openFout.bericht })}</p>
+                  <button type="button" onClick={() => zetOpenFout(null)}>
+                    {t("common:retry")}
+                  </button>
+                </div>
+              ) : <XlsxEditor
                 key={herladen.sleutel}
                 legacySyncApi
                 file={rekenbladBytes}
                 plugins={xlsxPlugins}
                 fileName={props.naam}
                 onReady={gereedXlsx}
+                onError={fout => {
+                  if (!rekenbladApi) zetOpenFout({ bytes: rekenbladBytes, bericht: fout.message });
+                  else props.fout(fout);
+                }}
                 onChange={props.gewijzigd}
                 onSave={props.opslaan}
                 i18n={engineTaal.rekenblad}
@@ -634,7 +651,7 @@ export default function OfficeEditor(props: EditorProps) {
                     splitsSleutel={splitsSleutel}
                   />
                 }
-              />
+              />}
               <RekenbladKoppen host={rekenbladHost} api={rekenbladApi} laag={rekenbladLaag} />
               <SplitsVenster host={rekenbladHost} api={rekenbladApi} laag={rekenbladLaag} sleutel={splitsSleutel} />
               {rekenbladSpelling.element}

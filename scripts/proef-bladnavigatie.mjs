@@ -72,7 +72,10 @@ try {
     await vorige.click();
     await actief.filter({ hasText: naam(1) }).waitFor();
     await page.getByRole("button", { name: "Alle bladen", exact: true }).click();
-    await page.getByRole("menuitem", { name: naam(25), exact: true }).click();
+    const zoek = page.getByRole("searchbox");
+    await zoek.fill(naam(25));
+    assert.equal(await page.getByRole("menuitem").count(), 1);
+    await zoek.press("Enter");
     await actief.filter({ hasText: naam(25) }).waitFor();
     await inBeeld();
     assert.ok(await volgende.isDisabled());
