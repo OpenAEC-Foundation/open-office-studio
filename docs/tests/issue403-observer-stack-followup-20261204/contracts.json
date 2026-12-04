@@ -1,0 +1,189 @@
+{
+  "schema": "issue403-observer-contracts-v1",
+  "passed": true,
+  "source": "25ab02b9cd386c62b81e61abd2f25c44d403aefe",
+  "patchSha256": "ae48ef9c2fae2b93fb0e1d4c4e7f0aa3bf87823decdff67b6c039d05a59beedf",
+  "checks": [
+    {
+      "name": "disabled recorder does not inspect throwing objects",
+      "passed": true
+    },
+    {
+      "name": "module flag remains off without QA global endpoint",
+      "passed": true
+    },
+    {
+      "name": "identities stable per object and distinct across fresh lifecycle",
+      "passed": true
+    },
+    {
+      "name": "primitive metadata and strict sequence",
+      "passed": true
+    },
+    {
+      "name": "full error stack, no truncation",
+      "passed": true
+    },
+    {
+      "name": "unavailable missing stack explicitly loses completeness",
+      "passed": true
+    },
+    {
+      "name": "unavailable deleted stack explicitly loses completeness",
+      "passed": true
+    },
+    {
+      "name": "unavailable empty stack explicitly loses completeness",
+      "passed": true
+    },
+    {
+      "name": "unavailable nonstring stack explicitly loses completeness",
+      "passed": true
+    },
+    {
+      "name": "unavailable whitespace stack explicitly loses completeness",
+      "passed": true
+    },
+    {
+      "name": "unavailable undefined stack explicitly loses completeness",
+      "passed": true
+    },
+    {
+      "name": "unavailable null stack explicitly loses completeness",
+      "passed": true
+    },
+    {
+      "name": "output snapshot cannot mutate internal evidence",
+      "passed": true
+    },
+    {
+      "name": "entry overflow reports incomplete, keeps earlier chronology",
+      "passed": true
+    },
+    {
+      "name": "oversize full stack fails closed rather than truncating",
+      "passed": true
+    },
+    {
+      "name": "throwing error accessor cannot replace product exception",
+      "passed": true
+    },
+    {
+      "name": "non-scalar field rejects without serializing document/model object",
+      "passed": true
+    },
+    {
+      "name": "SDK source identity and exact anchors qualify",
+      "passed": true
+    },
+    {
+      "name": "wrong source bytes cannot receive trace hooks",
+      "passed": true
+    },
+    {
+      "name": "SDK gate default-off has no transform plugin",
+      "passed": true
+    },
+    {
+      "name": "SDK gate requires exact explicit 1",
+      "passed": true
+    },
+    {
+      "name": "transformed save returns exact bytes once, synchronous",
+      "passed": true
+    },
+    {
+      "name": "transformed save rethrows identical exception, full stack, no retry",
+      "passed": true
+    },
+    {
+      "name": "missing stack never replaces product exception or retries",
+      "passed": true
+    },
+    {
+      "name": "disabled observer leaves save success/error semantics intact",
+      "passed": true
+    },
+    {
+      "name": "transformed dispose frees renderer/document once and records actual completion",
+      "passed": true
+    },
+    {
+      "name": "transformed dispose keeps original first error normalization and frees both",
+      "passed": true
+    },
+    {
+      "name": "proposed syntax and unchanged await-count src/editors.tsx",
+      "passed": true
+    },
+    {
+      "name": "proposed syntax and unchanged await-count src/opslag.ts",
+      "passed": true
+    },
+    {
+      "name": "proposed syntax and unchanged await-count src/OfficeStudio.tsx",
+      "passed": true
+    },
+    {
+      "name": "proposed syntax and unchanged await-count src/werkbestand.ts",
+      "passed": true
+    },
+    {
+      "name": "proposed syntax and unchanged await-count vite.config.ts",
+      "passed": true
+    },
+    {
+      "name": "proposed syntax and unchanged await-count src/presentatie/saveTrace.ts",
+      "passed": true
+    },
+    {
+      "name": "proposed syntax and unchanged await-count scripts/issue403-save-trace.ts",
+      "passed": true
+    }
+  ],
+  "proposedSources": [
+    {
+      "path": "src/editors.tsx",
+      "proposedSha256": "0cd43079655b4da18863d5f5bb3a503d98fb64b4d29ebef675627c12e9c50328"
+    },
+    {
+      "path": "src/opslag.ts",
+      "proposedSha256": "417f9b3e64f5895a3f9519102b5253624769d89ec3cb25b0dd58e7e4d4c1811c"
+    },
+    {
+      "path": "src/OfficeStudio.tsx",
+      "proposedSha256": "7bebda04707fc26a786f021e48ecc4c16338df58d25c278a4cca425aaffaeaea"
+    },
+    {
+      "path": "src/werkbestand.ts",
+      "proposedSha256": "f44dd95f4bf88b368037f138ece46f8f5f1fe174950b64d6b5cb04075fbe093a"
+    },
+    {
+      "path": "vite.config.ts",
+      "proposedSha256": "ee9edc3b86262b455b915381809a5ccd1cf5c34b8ba6dedd959176dae1b38e84"
+    },
+    {
+      "path": "src/presentatie/saveTrace.ts",
+      "proposedSha256": "ad305d04046d72b77a4e74a181e7527d1e376206ee137de4e3ef77b60c4d760e"
+    },
+    {
+      "path": "scripts/issue403-save-trace.ts",
+      "proposedSha256": "6ac302fbfc211727b09f53ec9fc3213f6f2c33c7c2ee308ad5534f00c05a70fd"
+    }
+  ],
+  "tools": {
+    "node": "v24.22.3",
+    "typescript": "5.9.3",
+    "typescriptEntrySha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675"
+  },
+  "SDK": {
+    "sha256": "bc579100b9fc5daa7e05ad348c29ef83026f80bc1caef0400088f400a4902b37",
+    "initialized": false,
+    "wasmExecuted": false
+  },
+  "limits": [
+    "Synthetic contracts and TypeScript transpile syntax only; not full typechecking, frontend build, signed package or native proof.",
+    "SDK save-method contract uses an adapted renderer boundary to check exact return/error behavior; it does not replay the real intermittent trap.",
+    "Proposed patch remains unapplied; all execution/build/native authorizations false."
+  ]
+}

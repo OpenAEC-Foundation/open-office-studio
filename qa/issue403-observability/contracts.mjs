@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 const root=resolve(fileURLToPath(new URL('../..',import.meta.url)));
-const qa=join(root,'qa/issue403-observability'),out=join(root,'docs/tests/issue403-observability-20261204');mkdirSync(out,{recursive:true});
+const qa=join(root,'qa/issue403-observability'),out=join(root,'docs/tests/issue403-observer-stack-followup-20261204');mkdirSync(out,{recursive:true});
 const tsPath=resolve(root,'../open-office-studio/node_modules/.pnpm/typescript@5.9.3/node_modules/typescript/lib/typescript.js');
 const ts=(await import('file:///'+tsPath.replaceAll('\\','/'))).default;
 const sha=b=>createHash('sha256').update(b).digest('hex');
@@ -22,6 +22,9 @@ check('module flag remains off without QA global endpoint',()=>{qaSaveTrace('off
 check('identities stable per object and distinct across fresh lifecycle',()=>{const r=createSaveTrace(true),a={},b={};assert.equal(r.id(a),r.id(a));assert.notEqual(r.id(a),r.id(b));});
 check('primitive metadata and strict sequence',()=>{const r=createSaveTrace(true),o={};r.record('enter',o,{busy:false});r.record('exit',o,{bytes:4});assert.deepEqual(r.read().rows.map(e=>e.seq),[1,2]);assert.equal(r.read().complete,true);});
 check('full error stack, no truncation',()=>{const r=createSaveTrace(true),e=new Error('synthetic trap');e.stack+='\n'+'FRAME'.repeat(2000);r.record('error',{}, {},e);assert.equal(r.read().rows[0].error.stack,e.stack);assert.equal(r.read().rows[0].error.message,e.message);});
+for(const [kind,error] of [['missing',{name:'Error',message:'no stack'}],['deleted',(()=>{const e=new Error('deleted stack');delete e.stack;return e;})()],['empty',{name:'Error',message:'empty',stack:''}],['nonstring',{name:'Error',message:'number',stack:42}],['whitespace',{name:'Error',message:'whitespace',stack:' \n\t'}],['undefined',undefined],['null',null]]){
+  check('unavailable '+kind+' stack explicitly loses completeness',()=>{const r=createSaveTrace(true);r.record('before',{});r.record('save.error',{}, {},error);assert.equal(r.read().complete,false);assert.equal(r.read().lost,1);assert.equal(r.read().lossReason,'TRACE_STACK_UNAVAILABLE');assert.deepEqual(r.read().rows.map(e=>e.stage),['before']);});
+}
 check('output snapshot cannot mutate internal evidence',()=>{const r=createSaveTrace(true);r.record('enter',{}, {flag:true});r.read().rows[0].fields.flag=false;assert.equal(r.read().rows[0].fields.flag,true);});
 check('entry overflow reports incomplete, keeps earlier chronology',()=>{const r=createSaveTrace(true,1);r.record('first',{});r.record('second',{});assert.equal(r.read().complete,false);assert.equal(r.read().lost,1);assert.equal(r.read().rows[0].stage,'first');});
 check('oversize full stack fails closed rather than truncating',()=>{const r=createSaveTrace(true,8,64);r.record('error',{}, {},new Error('large'));assert.equal(r.read().complete,false);assert.equal(r.read().rows.length,0);});
@@ -35,6 +38,7 @@ const traced=transform.injectSdkSaveTrace(sdk);
 const method=traced.slice(traced.indexOf('save(){qaSaveTrace('),traced.indexOf('},insertText(',traced.indexOf('save(){qaSaveTrace('))+1);
 check('transformed save returns exact bytes once, synchronous',()=>{const r=createSaveTrace(true),bytes=new Uint8Array([9]),owner={},doc={},renderer={};let n=0;const api=new Function('qaSaveTrace','qaSaveTraceId','O','a','l','E','x',`return ({${method}});`)(r.record,r.id,owner,doc,{saveBytes(){n++;return bytes;}},false,f=>f());assert.equal(api.save(),bytes);assert.equal(n,1);assert.deepEqual(r.read().rows.map(e=>e.stage),['sdk.save.enter','sdk.save.exit']);});
 check('transformed save rethrows identical exception, full stack, no retry',()=>{const r=createSaveTrace(true),error=new Error('synthetic renderer trap');let n=0;const api=new Function('qaSaveTrace','qaSaveTraceId','O','a','l','E','x',`return ({${method}});`)(r.record,r.id,{}, {},{saveBytes(){n++;throw error;}},false,f=>f());assert.throws(()=>api.save(),e=>e===error);assert.equal(n,1);assert.equal(r.read().rows.at(-1).error.stack,error.stack);});
+check('missing stack never replaces product exception or retries',()=>{const r=createSaveTrace(true),error=new Error('stack unavailable');delete error.stack;let n=0;const api=new Function('qaSaveTrace','qaSaveTraceId','O','a','l','E','x',`return ({${method}});`)(r.record,r.id,{}, {},{saveBytes(){n++;throw error;}},false,f=>f());assert.throws(()=>api.save(),e=>e===error);assert.equal(n,1);assert.equal(r.read().complete,false);assert.equal(r.read().lossReason,'TRACE_STACK_UNAVAILABLE');});
 check('disabled observer leaves save success/error semantics intact',()=>{const r=createSaveTrace(false),bytes=new Uint8Array([4]);const api=new Function('qaSaveTrace','qaSaveTraceId','O','a','l','E','x',`return ({${method}});`)(r.record,r.id,{}, {},{saveBytes(){return bytes;}},false,f=>f());assert.equal(api.save(),bytes);assert.equal(r.read().rows.length,0);});
 const disposeStart=traced.indexOf('dispose(){qaSaveTrace('),disposeEnd=traced.indexOf('};if(ke.set',disposeStart);
 const disposeMethod=traced.slice(disposeStart,disposeEnd);

@@ -3,7 +3,7 @@ type Scalar = string | number | boolean | null;
 type Entry = { seq: number; at: number; stage: string; owner: string | null; fields: Record<string, Scalar>; error?: { name: string; message: string; stack: string } };
 export function createSaveTrace(enabled: boolean, maximumEntries = 512, maximumBytes = 1024 * 1024) {
   const rows: Entry[] = [], ids = new WeakMap<object, string>();
-  let serial = 0, bytes = 0, lost = 0, stopped = false;
+  let serial = 0, bytes = 0, lost = 0, stopped = false, lossReason: string | null = null;
   function id(value: unknown): string | null {
     if (!enabled || value === null || (typeof value !== "object" && typeof value !== "function")) return null;
     const object = value as object;
@@ -21,21 +21,25 @@ export function createSaveTrace(enabled: boolean, maximumEntries = 512, maximumB
         clean[key] = value;
       }
       const row: Entry = { seq: rows.length + 1, at: performance.now(), stage, owner: id(owner), fields: clean };
-      if (error !== undefined) {
+      if (error !== undefined || stage === "error" || stage.endsWith(".error")) {
         // Full stack, never a sliced 'successful' stack. Fixture-only research scope.
         const e = error as { name?: unknown; message?: unknown; stack?: unknown } | null;
+        const stack = e?.stack;
+        if (typeof stack !== "string" || !stack.trim()) {
+          lost++; stopped = true; lossReason = "TRACE_STACK_UNAVAILABLE"; return;
+        }
         row.error = { name: typeof e?.name === "string" ? e.name : typeof error,
           message: typeof e?.message === "string" ? e.message : String(error),
-          stack: typeof e?.stack === "string" ? e.stack : "" };
+          stack };
       }
       const size = new TextEncoder().encode(JSON.stringify(row)).byteLength;
-      if (rows.length >= maximumEntries || bytes + size > maximumBytes) { lost++; stopped = true; return; }
+      if (rows.length >= maximumEntries || bytes + size > maximumBytes) { lost++; stopped = true; lossReason = "TRACE_CAPACITY_EXCEEDED"; return; }
       rows.push(row); bytes += size;
-    } catch { lost++; stopped = true; } // Observer failure cannot replace a product result/error.
+    } catch { lost++; stopped = true; lossReason = "TRACE_OBSERVER_READ_FAILED"; } // Observer failure cannot replace a product result/error.
   }
   function read() {
     return { schema: "issue403-save-trace-v1", enabled, complete: enabled && !stopped && lost === 0,
-      lost, stopped, bytes, rows: rows.map(row => ({ ...row, fields: { ...row.fields }, ...(row.error ? { error: { ...row.error } } : {}) })) };
+      lost, stopped, lossReason, bytes, rows: rows.map(row => ({ ...row, fields: { ...row.fields }, ...(row.error ? { error: { ...row.error } } : {}) })) };
   }
   return Object.freeze({ id, record, read });
 }

@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-04T08:43:22.503099+00:00",
+  "status": "CHANGES_REQUIRED_STATIC_PURE_PREPARATION_ONLY",
+  "reviewedCommit": "43dd96fd49db3ba4b0923786930820c762839b3a",
+  "reviewedTree": "0609ed1f8e493b0f64485652ff5c707d70614b0f",
+  "applicationSource": "25ab02b9cd386c62b81e61abd2f25c44d403aefe",
+  "canonicalIntegration": "8affd5aae2a19bcb4e584bc20c97ed8f28e5c331",
+  "applicationTree": "5b5cdd84e1b9dce5e52aabbe340ed8aa42c004e0",
+  "patch": {
+    "path": "qa/issue403-observability/instrumentation.proposed.patch",
+    "bytes": 12833,
+    "sha256": "abe0e8613f7b5a2fed37f759020e913c10131de3e06f7c0dce8d2209e1ac0b2b",
+    "files": [
+      "src/editors.tsx",
+      "src/opslag.ts",
+      "src/OfficeStudio.tsx",
+      "src/werkbestand.ts",
+      "vite.config.ts",
+      "src/presentatie/saveTrace.ts",
+      "scripts/issue403-save-trace.ts"
+    ],
+    "applied": false
+  },
+  "sourceInputs": {
+    "src/editors.tsx": {
+      "gitBlob": "cc90f41c7c9b507c2214c8614a0b11f3338a164f",
+      "bytes": 32737,
+      "sha256": "020dfd34fe72ebe0cc1ce8330c3686437de6372c32d438e413959dfb016a710a"
+    },
+    "src/opslag.ts": {
+      "gitBlob": "b429e87683b6f1170ca8aee2fd9cd490881449c6",
+      "bytes": 3273,
+      "sha256": "50c488255062ae06382f0dd28c0d34d13b0871b15fa6804f308d53e223d51535"
+    },
+    "src/OfficeStudio.tsx": {
+      "gitBlob": "57440383d97c0a31f5a30717455a08f7297eb00c",
+      "bytes": 59252,
+      "sha256": "88ad4a537436834e92a24b49b501b647b572e695e409a170102d72d6f55242b5"
+    },
+    "src/werkbestand.ts": {
+      "gitBlob": "9a5d080c8b01e9d61edfefcce9b47b634648f828",
+      "bytes": 6930,
+      "sha256": "292882613921d4a34a6877528973199f98a172b2157aee31882c1bf2b66cb4eb"
+    },
+    "vite.config.ts": {
+      "gitBlob": "1f94da42c560f974230e9b534695df3de80c123d",
+      "bytes": 4255,
+      "sha256": "bb610fb8bd547c8e76690ec5c6c8d6efe39c6a701d66211a88f7fbb1463663b3"
+    }
+  },
+  "reviewedGitFileBindings": {
+    "docs/tests/issue403-observability-20261204/.gitattributes": {
+      "gitBlob": "10bf2af6ad21a16878e534479f65309c2260eff8",
+      "canonicalBytes": 92,
+      "canonicalSha256": "a2407a2780678dea00af24b4d3ea9d62e016eb2a8a2123f376abec06e6c0b1d4",
+      "workingSha256": "9829db9fcc2592ec4f531d6e7ca7c25ffa5ec3c32b5022685708fc2e4ad21a3b",
+      "workingRelation": "CRLF_TO_LF_ONLY"
+    },
+    "docs/tests/issue403-observability-20261204/README.md": {
+      "gitBlob": "e9bd86ce93c9e7648c5555ef5dfa037404fb005e",
+      "canonicalBytes": 7563,
+      "canonicalSha256": "e5634c29d6cc91a98cbda15520828a1a7d0ec602be093e386500d2d9a81e0d2a",
+      "workingSha256": "e5634c29d6cc91a98cbda15520828a1a7d0ec602be093e386500d2d9a81e0d2a",
+      "workingRelation": "EXACT"
+    },
+    "docs/tests/issue403-observability-20261204/contracts.json": {
+      "gitBlob": "0a9682bf0e1a77cc42a887ce58151dbfddf7d2c1",
+      "canonicalBytes": 4758,
+      "canonicalSha256": "e9eae70e7031ab5d59de578ad918f57e52da02b26b0f0ebb99e99a63fe144eb5",
+      "workingSha256": "e9eae70e7031ab5d59de578ad918f57e52da02b26b0f0ebb99e99a63fe144eb5",
+      "workingRelation": "EXACT"
+    },
+    "docs/tests/issue403-observability-20261204/file-inventory.json": {
+      "gitBlob": "7094c155ff830fc2e921586034053ae4916fed5d",
+      "canonicalBytes": 2340,
+      "canonicalSha256": "bd541a449dc07188335f55a6aefce35461b050cefa13be76b76d6a1b7649866a",
+      "workingSha256": "bd541a449dc07188335f55a6aefce35461b050cefa13be76b76d6a1b7649866a",
+      "workingRelation": "EXACT"
+    },
+    "docs/tests/issue403-observability-20261204/intake.json": {
+      "gitBlob": "15bd95bf22566d0fae9a4189e845fef7600a2bda",
+      "canonicalBytes": 3952,
+      "canonicalSha256": "25ed3314c58f7107edc884aa7edf52b8b033dad7d831347f5482becd17e15210",
+      "workingSha256": "25ed3314c58f7107edc884aa7edf52b8b033dad7d831347f5482becd17e15210",
+      "workingRelation": "EXACT"
+    },
+    "docs/tests/issue403-observability-20261204/issue-snapshot.json": {
+      "gitBlob": "f93f5ec6255fb7b12ee01ca15a8afa0bfea800ea",
+      "canonicalBytes": 10719,
+      "canonicalSha256": "943939e8068d52216aad1140b6dab7149a2fae8139dfc1a33414c5229c9ad8f1",
+      "workingSha256": "943939e8068d52216aad1140b6dab7149a2fae8139dfc1a33414c5229c9ad8f1",
+      "workingRelation": "EXACT"
+    },
+    "docs/tests/issue403-observability-20261204/retained-current-tree/resultaat.json": {
+      "gitBlob": "557af8aceb318347088a2b108faa98292b0d30b2",
+      "canonicalBytes": 904,
+      "canonicalSha256": "8b6aebe7ce22df146de1f3a89fb410a379afa20ed010cb93193fda500b2a380b",
+      "workingSha256": "8b6aebe7ce22df146de1f3a89fb410a379afa20ed010cb93193fda500b2a380b",
+      "workingRelation": "EXACT"
+    },
+    "docs/tests/issue403-observability-20261204/retained-current-tree/root-read-only-audit.json": {
+      "gitBlob": "3721304c93bd446f7f99e16e397e4c66ca82014e",
+      "canonicalBytes": 553,
+      "canonicalSha256": "4232be5e9811b93684730c120bab24aca3cf9d79c54ea7e566ec376f4e40bd5f",
+      "workingSha256": "4232be5e9811b93684730c120bab24aca3cf9d79c54ea7e566ec376f4e40bd5f",
+      "workingRelation": "EXACT"
+    },
+    "qa/issue403-observability/contracts.mjs": {
+      "gitBlob": "cdc212cddc19d65d6ac5ddca8daf561a60e159a7",
+      "canonicalBytes": 10365,
+      "canonicalSha256": "c278402f12f7472d37057f653fef220f3e01072786b336721cc39e4dc438d18f",
+      "workingSha256": "fa471bf3adf3b3c2488734626dfc576f1fbef2cf1f237a7cb763d20a2f19d5dd",
+      "workingRelation": "CRLF_TO_LF_ONLY"
+    },
+    "qa/issue403-observability/instrumentation.proposed.patch": {
+      "gitBlob": "4476999d3c29cc74d700b7f5f2888d20ff4e6381",
+      "canonicalBytes": 12833,
+      "canonicalSha256": "abe0e8613f7b5a2fed37f759020e913c10131de3e06f7c0dce8d2209e1ac0b2b",
+      "workingSha256": "abe0e8613f7b5a2fed37f759020e913c10131de3e06f7c0dce8d2209e1ac0b2b",
+      "workingRelation": "EXACT"
+    },
+    "qa/issue403-observability/prepare.py": {
+      "gitBlob": "4e2706915fc9bce1edc9f2d2e21f99ba10cdbf5d",
+      "canonicalBytes": 6906,
+      "canonicalSha256": "f71a7f0ab518efa4928ad9206c55c02b490db9ce5286b2eaca4cff3728093596",
+      "workingSha256": "c606c3f94232ec484cd58b62cdfb2417c90779d7d26fc037f68b458fdb689eff",
+      "workingRelation": "CRLF_TO_LF_ONLY"
+    },
+    "qa/issue403-observability/proposal.json": {
+      "gitBlob": "d6e6c398ef38764ffa4d4a415a85a9f33caa8e9a",
+      "canonicalBytes": 1918,
+      "canonicalSha256": "61f5b1a20722414a7cb6c31bc561c0da3466b9e331c34bc3b483b031cbe590c6",
+      "workingSha256": "61f5b1a20722414a7cb6c31bc561c0da3466b9e331c34bc3b483b031cbe590c6",
+      "workingRelation": "EXACT"
+    },
+    "qa/issue403-observability/saveTrace.ts": {
+      "gitBlob": "c884f62bc5d0af6223bbd26bcc57428a5b331429",
+      "canonicalBytes": 2972,
+      "canonicalSha256": "4e69c3277845eb31d76dd000fbf62898fc287e35806e9d76d2445da9cf3bbcc6",
+      "workingSha256": "9e3eaf657809ec26af3b8d32b951e9b40acdb41264804da84db8b7ff8c39df2f",
+      "workingRelation": "CRLF_TO_LF_ONLY"
+    },
+    "qa/issue403-observability/sdkTraceTransform.ts": {
+      "gitBlob": "4d6a1c4305115c5c66ce307809a9e0604e73bc22",
+      "canonicalBytes": 1940,
+      "canonicalSha256": "6ac302fbfc211727b09f53ec9fc3213f6f2c33c7c2ee308ad5534f00c05a70fd",
+      "workingSha256": "65886ef5464e60e61174898376a10beae9e6da2a80b4fe4c4287f852b71688bf",
+      "workingRelation": "CRLF_TO_LF_ONLY"
+    }
+  },
+  "SDK": {
+    "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-integratie-2026-11-16-9635\\node_modules\\.pnpm\\@betteroffice+pptx@0.5.1\\node_modules\\@betteroffice\\pptx\\dist\\chunk-DDNX2Z7E.js",
+    "bytes": 53697,
+    "sha256": "bc579100b9fc5daa7e05ad348c29ef83026f80bc1caef0400088f400a4902b37",
+    "sourceReadOnly": true,
+    "initialized": false,
+    "WASMExecuted": false
+  },
+  "findings": [
+    {
+      "severity": "BLOCKING_QA_CONTRACT",
+      "file": "qa/issue403-observability/saveTrace.ts",
+      "lines": [
+        24,
+        30
+      ],
+      "proposedTarget": "src/presentatie/saveTrace.ts",
+      "finding": "Absent/non-string error.stack is silently replaced by empty string while read().complete remains true. This conflicts with explicit full-stack-or-incomplete criterion.",
+      "negative": "const e=new Error(\"x\"); delete e.stack; const t=createSaveTrace(true); t.record(\"sdk.save.error\",{}, {},e); assert.equal(t.read().complete,false);",
+      "actual": {
+        "kind": "FULL_STACK_UNAVAILABLE_BUT_TRACE_COMPLETE",
+        "expectedComplete": false,
+        "actualComplete": true,
+        "recordedStack": "",
+        "errorName": "Error",
+        "stage": "sdk.save.error",
+        "source": "qa/issue403-observability/saveTrace.ts:27-30",
+        "proposalCriterion": "Full error stack retained or complete=false",
+        "negativeAssertionCurrentlyFails": true
+      },
+      "minimumCorrection": "Explicit unavailable-stack state/loss and complete=false for error records whose full stack cannot be obtained; add missing,undefined/non-string,empty-stack negatives and preserve same original thrown object. No product fix or source/build/native authorization implied."
+    }
+  ],
+  "controls": [
+    {
+      "command": "bundled Python -B qa/issue403-observability/prepare.py; git apply --check --cached proposed.patch; node qa/issue403-observability/contracts.mjs",
+      "exit": 0,
+      "authorContracts": 26,
+      "pass": 26,
+      "reportSha256": "e9eae70e7031ab5d59de578ad918f57e52da02b26b0f0ebb99e99a63fe144eb5",
+      "toolChunk": "615929"
+    },
+    {
+      "command": "node .local/pure-review.mjs",
+      "exit": 0,
+      "positiveControls": 9,
+      "expectedFailingNegative": 1,
+      "reportSha256": "b03d0cdc2dc5edba6787520592393a9c9879550b9ba63b18627b4ba98f45437e",
+      "toolChunk": "b94f25"
+    }
+  ],
+  "separateReviewerInvocationCorrection": {
+    "firstApplyCheck": "Before running documented prepare step, own fresh checkout had CRLF patch working bytes; index-only apply check rejected LF source context. No index/application mutation occurred.",
+    "resolution": "Ran documented preparation first; canonical SHAabe patch regenerated, apply-check and all26 contracts then PASS. This is kept separate from substantive missing-stack finding."
+  },
+  "staticConclusions": [
+    "Five original app/config source blobs pinned to main25; proposed patch only, current app source unchanged. Two proposed new helper files remain QA artifacts, not applied source",
+    "Existing Proxy get/bound-method/save path remains untouched; SDK hook is injected inside raw synchronous core save/dispose, no descriptor replacement or recursive saved-getter wrapper",
+    "CoreDDNX target differs from existing reactMCMF compatibility plugin; both pre hooks have disjoint target predicates. Nine extra pure controls include exact target/query/Windows-path matching, wrong-code reject and alias resolution without loading target",
+    "Existing await counts, flush/serialization/write order preserved; no new await/retry/delay/reload. Synchronous save returns same byte object once, catches/rethrows same product error; disposal free order and first-error normalization unchanged in adapted pure tests",
+    "Object IDs use WeakMap and primitive fields; no model objects/Error objects retained strongly in rows, no snapshot/version/WASM getters added. SDK disposed/document/renderer identities read as lexical values",
+    "Entry/byte overflow and throwing-accessor failures preserve prior chronology and mark loss; row snapshots are detached; default flag0 has no endpoint/SDK plugin; active read-only endpoint exposes only immutable read method in pure stub",
+    "Raw SDK handle and rich-notes facade/proxy IDs are distinct and must not be equated by a later consumer. Ready raw-handle edge plus actual nested save/lifetime stage coverage must support the diagnostic joins",
+    "Observer metadata evaluation/JSON/encoding/full-stack copies and additional calls can perturb timing, including instrumented feature-off app probes. No original timing equivalence or causal fix inferred"
+  ],
+  "executionContractsStillPending": [
+    "Explicitly frozen research source/identity and full typecheck/feature-off/on build/signature gates",
+    "Positive proof exact SDK target was transformed and loaded, real sdk.save/dispose stages and raw/facade ownership/lifetime joins, not merely endpoint.enabled",
+    "Loss-free full-error trace plus actual required stage coverage/fixture/package/source binding and independent native/disk save/normalexit/newPID/readback",
+    "No PASS from non-recurrence; original failure/context retained; root remains sole integrator/dispatcher"
+  ],
+  "limits": [
+    "No SDK/WASM/app/native initialization, frontend build, network/download/CI, GUI or capture",
+    "Pure TypeScript transpilation is syntax only; SDK methods tested as extracted fragments with adapted fake renderer/free boundaries, never real SDK initialization",
+    "No source patch applied, no product/main/tag/release/issue writes, no381 work",
+    "Current incomplete-stack negative blocks static proposal approval; exact corrected new freeze requires bounded delta-review"
+  ],
+  "executionApproved": false,
+  "buildApproved": false,
+  "nativeApproved": false,
+  "reviewCleanup": {
+    "trackedWorktreeClean": true,
+    "ownTemporaryQaPrepareOutputsRestoredToCheckoutEol": true,
+    "onlyPaths": [
+      "qa/issue403-observability/instrumentation.proposed.patch",
+      "qa/issue403-observability/proposal.json"
+    ],
+    "reason": "Documented prepare regenerated canonical LF QA artifacts for tests. Own worktree checkout EOL restored afterward; canonical evidence and recorded qualification hashes remain unchanged. No application or index patch applied.",
+    "ownHelpersOrServersRunning": false,
+    "CUAOrCaptureStarted": false
+  },
+  "reviewHelpers": {
+    "pure-review.mjs": "0caf0ab0bd36d05795bd461e44658c7d3634ba2a0327ab2a01dffc833760f098",
+    "pure-review.json": "b03d0cdc2dc5edba6787520592393a9c9879550b9ba63b18627b4ba98f45437e",
+    "seal-review.py": "180bc9db7d80315c606c66ddf4090ba9d582d854303484c02c78d887cc34ff92"
+  }
+}
