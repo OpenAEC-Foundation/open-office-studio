@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto';
 import {createServer} from 'node:net';
 import {join,basename} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
+import {pointerActions} from './pointer.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 export async function createController({config,contract,out,here,report}){
  assert(config.ready&&config.allocation?.approved,'BLOCKED: unallocated native controller');
@@ -98,6 +99,10 @@ async function closeNormally(){
   try{const value=await request('GET',`/session/${session}/screenshot`);const bytes=Buffer.from(value,'base64');assert(bytes.length>8&&bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));await writeFile(join(out,name+'.png'),bytes);record({nativeScreenshot:{name,sha256:sha(bytes),bytes:bytes.length,pixelReview:'pending artifact visual audit'}});}
   finally{deadline=previous;}
  }
+ async function clickPoint(point){
+  await request('POST',`/session/${session}/actions`,pointerActions(point));
+  await request('DELETE',`/session/${session}/actions`);
+ }
  async function failure(error){primaryError=error;report.status='failed';report.error=String(error.stack||error);cleanupMode=true;failureObservationDeadline=Math.min(cleanupDeadline,Date.now()+3000);if(session&&Date.now()<failureObservationDeadline)report.failureFocus=await probe('failure-before-cleanup').catch(e=>({unavailable:String(e)}));failureObservationDeadline=undefined;}
  async function cleanup(){
  cleanupMode=true;
@@ -114,5 +119,5 @@ async function closeNormally(){
  await writeFile(join(out,'driver.log'),driverLog);await writeFile(join(out,'report.json'),JSON.stringify(report,null,2)+'\n');
  return primaryError;
  }
- return {start,launch,closeNormally,capture,failure,cleanup,evaluate,probe,wait,press,type,click,K,record};
+ return {start,launch,closeNormally,capture,clickPoint,failure,cleanup,evaluate,probe,wait,press,type,click,K,record};
 }

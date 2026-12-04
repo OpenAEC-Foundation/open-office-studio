@@ -19,9 +19,10 @@ attempt1, Linux job144837109193 and publishing job144864427895, both successful.
 The asset was created06:21:31Z and updated06:21:33Z on2026-12-04. These metadata
 observations **do not claim a downloaded or independently hashed DEB**.
 
-The eleven source-input pins include the real SXC, its previously converted XLSX,
+The twelve source-input pins include the real SXC, its previously converted XLSX,
 four rendering sources, the cell-navigation/accessibility sources and the Suite
-configuration/capability/desktop template. The XLSX SHA256 is
+configuration/capability/desktop template and source-pinned accessibility adapter.
+The XLSX SHA256 is
 `7b3410fa3b5cb0897bf6a4caf61390e65199aa5e9f5c1f95f3025c49932c1196`.
 Its source chord has objectID3, preset`chord`, adjustments7798761/347606.
 The file is **already converted XLSX**; this test does not exercise SXC conversion.
@@ -58,6 +59,12 @@ code changes require another review. No automatic retry is authorized.
 2. Own Xvfb/DBus/tauri-driver2.1.0, profile and launcher. Actual Suite metadata,
    Linux UA, selected XLSX tab, focused namebox/formula/grid and real W3C keys.
    Preflight H1 edit/save/full normal exit/reopen with new PID on a separate copy.
+   The invisible cell mirror supplies **only geometry**: source
+   `rasterCelStijl()` sets opacity0/pointerEventsnone. A real viewport W3C pointer
+   clicks the topmost visible direct grid canvas, after `elementFromPoint()`
+   confirms the hit. Actual trusted down/up/click coordinates/target and intended
+   selected cell/activeElement are checked before any shortcut. No DOM focus or
+   model setter. This follows the earlier successful Windows380 coordinate route.
 3. Fresh original core copy: visible actual chord SVG + independent ellipse-ray
    geometry + native PNG; I1=`=40+2`, H1=`QA_CHORD_380`, actual grid Undo/Redo.
    Save through Ctrl+S, verify clean terminal and actual disk bytes/OOXML; close
@@ -96,11 +103,25 @@ node qa/native-linux-chord380/inspect.mjs
 python3 -B qa/native-linux-chord380/review-oracle.py
 node qa/native-linux-chord380/review-geometry.mjs
 node qa/native-linux-chord380/review-controller.mjs
+node qa/native-linux-chord380/review-pointer.mjs
 ```
 
 These verify exact historical request/close/cleanup reuse and launcher/budget
-bytes; eleven source blobs; disabled entry rejection; XLSX mutation rejection;
+bytes; twelve source blobs; disabled entry rejection; XLSX mutation rejection;
 asset/payload-path negatives; actual historical source geometry; and real loopback
 request cleanup-reserve semantics with normal-exit negatives. They are **offline
 QA-controller checks**, not Linux product acceptance. No broad application tests
 are needed for this isolated dormant QA preparation.
+
+## Review correction after70409c03
+
+`review-70409c03.json` preserves the independent review finding: the initial
+W3C element click targeted the hidden accessibility mirror. Its offline passes
+never proved that pointer route, and no native run/allocation occurred. The small
+replacement above uses the mirror's source-derived cell rectangle only to aim a
+real pointer at the underlying visible canvas; interception/hidden/foreign canvas,
+wrong selection/focus/coordinates/untrusted or missing delivery all stop input.
+The actual `gridFocus()` function is exercised offline with16 pre-input and8
+post-input negatives. Native delivery itself still requires the allocated host.
+The original `offline-review.json` remains historical; the delta record preserves
+the new file hashes/results without rewriting the earlier finding.

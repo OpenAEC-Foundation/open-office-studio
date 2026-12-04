@@ -7,6 +7,7 @@ import {resolve,join,dirname,basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createController} from './controller.mjs';
 import {geometryProbe,qualifyGeometry} from './geometry.mjs';
+import {recordPointer,pointerProbe,qualifyPointer} from './pointer.mjs';
 const here=dirname(fileURLToPath(import.meta.url)),config=JSON.parse(await readFile(join(here,'plan.json')));
 assert(config.ready&&config.allocation?.approved,'BLOCKED: disabled380 native adapter');
 assert.equal(process.platform,'linux');assert.equal(process.env.GITHUB_ACTIONS,'true');assert.equal(process.env.RUNNER_ENVIRONMENT,'github-hosted');
@@ -35,10 +36,12 @@ async function edit(address,value){
  await ui.wait(async()=>{await cell(address);return await fieldValue()===value;},'Actual committed formula UI '+address,10000);
 }
 async function gridFocus(address='A1'){
- await cell(address);const match=/^([A-Z]+)([1-9]\d*)$/.exec(address);assert(match);
- await ui.click(`[data-oos-rastercel][aria-colindextext="${match[1]}"][aria-rowindextext="${match[2]}"]`);
- const focus=await ui.probe('grid-'+address+'-before-control');assert(focus.documentHasFocus);
- assert(await ui.evaluate(`const g=document.querySelector('[data-testid="xlsx-scroll"]'),e=document.activeElement;return !!g&&(e===g||g.contains(e))`),'Actual grid shortcut focus');
+ await cell(address);await ui.evaluate(recordPointer);
+ const before=await ui.evaluate(pointerProbe,[address]);ui.record({gridPointerBefore:before});
+ const point=qualifyPointer(before,address),traceStart=before.events.length;await ui.clickPoint(point);
+ const after=await ui.wait(async()=>{const p=await ui.evaluate(pointerProbe,[address]);ui.record({gridPointerAfter:p});qualifyPointer(p,address,{afterClick:true,traceStart});return p;},'Real visible canvas click must retain intended active cell and establish grid focus',3000);
+ assert.deepEqual(after.point,point,'No layout/target shift during real pointer delivery');
+ await ui.probe('grid-'+address+'-before-control');
 }
 async function visibleValues(stage){
  assert.equal(await cell('C13'),'Note attached');
