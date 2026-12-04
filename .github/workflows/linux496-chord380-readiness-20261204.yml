@@ -1,0 +1,92 @@
+{
+  "name": "Linux released496 native380 one root allocation",
+  "on": {
+    "push": {
+      "branches": [
+        "codex/linux-chord380-readiness-native-20261204"
+      ],
+      "paths": [
+        "qa/native-linux-chord380/plan.json"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read",
+    "actions": "read"
+  },
+  "concurrency": {
+    "group": "linux496-native380-${{ github.ref }}",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "native380": {
+      "if": "${{ true && github.repository == 'OpenAEC-Foundation/open-office-studio' && github.event_name == 'push' && github.actor == 'jungle-diff' && github.ref == 'refs/heads/codex/linux-chord380-readiness-native-20261204' }}",
+      "runs-on": "ubuntu-22.04",
+      "timeout-minutes": 25,
+      "env": {
+        "GH_TOKEN": "${{ github.token }}",
+        "PYTHONUTF8": "1",
+        "OOS_REVIEWED_QA_COMMIT": "eec235a278496c585594b8d2aeb9ebca4d4f8d8c",
+        "OOS_ALLOCATION_TOKEN": "8f1e9a364a734b429dd148d0486658b9",
+        "OOS_REQUEST_SHA256": "237d6dd86560d7eb3457d0e150844a5fb5b0f999ddc9fe9a0b7a56199bea8203",
+        "OOS_REQUEST_GIT_BLOB": "1a3a86893dff3642a002051d91361292d0be47b3",
+        "OOS_CANDIDATE_SOURCE": "${{ github.workspace }}/.local/application-source",
+        "OOS_DRIVER_INSTALL_ROOT": "${{ github.workspace }}/.local/chord380-tauri-driver"
+      },
+      "steps": [
+        {
+          "name": "First absolute clock before checkout and dependencies",
+          "run": "echo \"OOS_JOB_START_EPOCH=$(date +%s)\" >> \"$GITHUB_ENV\""
+        },
+        {
+          "uses": "actions/checkout@v4",
+          "timeout-minutes": 2,
+          "with": {
+            "fetch-depth": 0
+          }
+        },
+        {
+          "uses": "actions/checkout@v4",
+          "timeout-minutes": 2,
+          "with": {
+            "ref": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+            "path": ".local/application-source"
+          }
+        },
+        {
+          "name": "One root allocation: immutable code, admin-only push, actor, nonce and expiry before download",
+          "run": "python3 -B qa/native-linux-chord380/activation.py"
+        },
+        {
+          "name": "Prepare within original7min; no application build",
+          "run": "python3 qa/native-linux-chord380/budget.py prepare bash qa/native-linux-chord380/prepare-host.sh"
+        },
+        {
+          "name": "Native380 only;15min native and original22min work ceiling",
+          "run": "python3 qa/native-linux-chord380/budget.py work dbus-run-session -- xvfb-run -a timeout --signal=TERM --kill-after=20s 15m node qa/native-linux-chord380/native.mjs"
+        },
+        {
+          "name": "Own package removal within original23min cleanup reserve",
+          "if": "always()",
+          "run": "if test -f .local/linux-chord380-input/verified.json; then\n  python3 qa/native-linux-chord380/budget.py cleanup sudo apt-get remove -y open-office-studio\nfi"
+        },
+        {
+          "name": "Preserve original upload reserve",
+          "id": "reserve",
+          "if": "always()",
+          "run": "python3 qa/native-linux-chord380/budget.py upload"
+        },
+        {
+          "uses": "actions/upload-artifact@v4",
+          "if": "always() && steps.reserve.outcome == 'success'",
+          "timeout-minutes": 2,
+          "with": {
+            "name": "linux496-native380-proof",
+            "include-hidden-files": true,
+            "path": ".local/linux-chord380-native\n!.local/linux-chord380-native/profile/**\n.local/linux-chord380-input/*.json\n.local/linux-chord380-activation/*.json"
+          }
+        }
+      ]
+    }
+  }
+}
