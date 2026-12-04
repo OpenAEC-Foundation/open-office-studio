@@ -66,6 +66,21 @@ describe("knippen bewaart de bronwerkmap en het bronblad (#20)", () => {
     } finally { terug.dispose(); }
   });
 
+  it("preserves each paragraph’s formatting when pasting a presentation text box into spreadsheet rows", async () => {
+    const { h, api } = boek();
+    try {
+      await plak(api, { tekst: "North 🧱\nSouth", html: "<p><b>North 🧱</b></p><p><i>South</i></p>" });
+      expect(h.cell(0, 0, 0).input).toBe("North 🧱");
+      expect(h.selectionFormatting(0, "A1").bold).toBe(true);
+      expect(h.selectionFormatting(0, "A2").italic).toBe(true);
+      expect(h.selectionFormatting(0, "A2").bold).not.toBe(true);
+      h.undo();
+      await plak(api, { tekst: "Different", html: "<b>North</b>" });
+      expect(h.cell(0, 0, 0).input).toBe("Different");
+      expect(h.selectionFormatting(0, "A1").bold).not.toBe(true);
+    } finally { h.dispose(); }
+  });
+
   it("wist bij plakken in een ander blad uitsluitend de bron en groepeert de inhoud in één Undo", async () => {
     const { h, api } = boek();
     h.applyOps([{ type: "addSheet", index: 1, name: "Doel" }]);

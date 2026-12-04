@@ -251,33 +251,29 @@ export function registreerCss(
 ): Promise<boolean> {
   if (typeof FontFace === "undefined" || typeof document === "undefined")
     return Promise.resolve(false);
-  const sleutel = `${cssNaam.toLowerCase()}|${familie.toLowerCase()}|${stijlen.map(([v, c]) => `${+v}${+c}`).join("")}`;
+  return Promise.all(stijlen.map(([vet, cursief]) => registreerStijl(familie, cssNaam, vet, cursief)))
+    .then(resultaten => resultaten.some(Boolean));
+}
+
+/** Voorbeeld en document kunnen tegelijk om dezelfde stijl vragen. */
+function registreerStijl(familie: string, cssNaam: string, vet: boolean, cursief: boolean): Promise<boolean> {
+  const sleutel = JSON.stringify([cssNaam.toLowerCase(), familie.toLowerCase(), vet, cursief]);
   let bestaand = cssGeregistreerd.get(sleutel);
   if (bestaand) return bestaand;
   const werk = (async () => {
-    const resultaten = await Promise.all(
-      stijlen.map(async ([vet, cursief]) => {
-        const extra = extraFace(familie, vet, cursief);
-        if (extra) {
-          const face = new FontFace(cssNaam, await laadExtraBytes(extra), {
-            weight: String(extra.weight),
-            style: extra.style,
-          });
-          await face.load();
-          document.fonts.add(face);
-          return true;
-        }
-        const bundel = fonts.resolveBundledFamilyFace(familie, vet, cursief);
-        if (bundel && bundel.family.toLowerCase() === familie.toLowerCase()) {
-          await fonts.registerBundledFontFace(bundel, cssNaam, {
-            baseUrl: lettertypeBasis(),
-          });
-          return true;
-        }
-        return false;
-      }),
-    );
-    return resultaten.some(Boolean);
+    const extra = extraFace(familie, vet, cursief);
+    if (extra) {
+      const face = new FontFace(cssNaam, await laadExtraBytes(extra), {
+        weight: String(extra.weight), style: extra.style,
+      });
+      await face.load();
+      document.fonts.add(face);
+      return true;
+    }
+    const bundel = fonts.resolveBundledFamilyFace(familie, vet, cursief);
+    if (!bundel || bundel.family.toLowerCase() !== familie.toLowerCase()) return false;
+    await fonts.registerBundledFontFace(bundel, cssNaam, { baseUrl: lettertypeBasis() });
+    return true;
   })();
   // Een lettertype dat niet laadt (FontFace.load zonder uitkomst) mag het
   // openen niet eindeloos laten wachten; een latere poging begint opnieuw.

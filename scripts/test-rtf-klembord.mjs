@@ -147,6 +147,102 @@ async function plakWerkbladInEditors(browser) {
   } finally { await context.close(); }
 }
 
+async function plakDiaTekstInWerkblad(browser) {
+  const pptx = await import("@betteroffice/pptx");
+  const xlsx = await import("@betteroffice/xlsx");
+  await pptx.initWasm(
+    await readFile(
+      "node_modules/@betteroffice/pptx/dist/generated/pptx_wasm_bg.wasm",
+    ),
+  );
+  await xlsx.initWasm(
+    await readFile("vendor/rekenbladengine/xlsx_wasm_bg.wasm"),
+  );
+  const deck = pptx.openPresentation(
+    await readFile("public/templates/nieuw.pptx"),
+  );
+  const snap = deck.snapshot(),
+    width = snap.widthEmu,
+    height = snap.heightEmu;
+  deck.addTextBox(snap.slides[0].id, {
+    name: "Clipboard source",
+    rect: {
+      x: Math.round(width * 0.15),
+      y: Math.round(height * 0.7),
+      width: Math.round(width * 0.42),
+      height: Math.round(height * 0.2),
+    },
+    text: "North example",
+    style: { bold: true, fontSizePt: 22 },
+  });
+  const parts = unzipSync(deck.save());
+  deck.dispose();
+  const part = "ppt/slides/slide1.xml";
+  const xml = strFromU8(parts[part]);
+  const at = xml.indexOf("North example");
+  assert.ok(at > 0);
+  const pEnd = xml.indexOf("</a:p>", at) + 6;
+  parts[part] = strToU8(
+    xml.slice(0, pEnd) +
+      '<a:p><a:r><a:rPr i="1"/><a:t>South example</a:t></a:r></a:p>' +
+      xml.slice(pEnd),
+  );
+  const ctx = await browser.newContext({
+    permissions: ["clipboard-read", "clipboard-write"],
+  });
+  try {
+    const source = await openBestand(ctx, "pptx", {
+      name: "Source.pptx",
+      mimeType: "application/octet-stream",
+      buffer: Buffer.from(zipSync(parts)),
+    });
+    const canvas = source
+      .locator("[data-testid=pptx-slide-canvas]:visible")
+      .first();
+    await canvas.waitFor();
+    await source.waitForLoadState("networkidle");
+    const r = await canvas.boundingBox();
+    await source.mouse.click(r.x + r.width * 0.152, r.y + r.height * 0.8);
+    await source
+      .locator("[data-testid=pptx-resize-nw]:visible")
+      .first()
+      .waitFor();
+    await source.keyboard.press("Control+c");
+    const contents = await source.evaluate(async () => {
+      const items = await navigator.clipboard.read();
+      return {
+        plain: await (await items[0].getType("text/plain")).text(),
+        html: await (await items[0].getType("text/html")).text(),
+      };
+    });
+    assert.match(contents.plain, /North example\s+South example/);
+    assert.match(contents.html, /bold/);
+    assert.match(contents.html, /italic/);
+    const sheet = await openBestand(ctx, "xlsx");
+    await sheet.bringToFront();
+    const cell = sheet.locator(".rekenblad-naamvak:visible");
+    await cell.fill("C3");
+    await cell.press("Enter");
+    await sheet.keyboard.press("Control+v");
+    await sheet.locator(".office-tab.is-gewijzigd").waitFor();
+    const bytes = await opslaanAls(sheet);
+    const wb = xlsx.openWorkbook(bytes);
+    try {
+      assert.equal(wb.cell(0, 2, 2).input, "North example");
+      assert.equal(wb.selectionFormatting(0, "C3").bold, true);
+      assert.equal(wb.cell(0, 3, 2).input, "South example");
+      assert.equal(wb.selectionFormatting(0, "C4").italic, true);
+    } finally {
+      wb.dispose();
+    }
+    console.log(
+      "OK: actual Presentation clipboard copied two paragraphs into independently formatted Spreadsheet rows",
+    );
+  } finally {
+    await ctx.close();
+  }
+}
+
 async function plakExterneAfbeelding(browser) {
   const context = await browser.newContext({
     viewport: { width: 1440, height: 1000 }, permissions: ["clipboard-read", "clipboard-write"],
@@ -264,6 +360,7 @@ let browser;
 try {
   browser = await chromium.launch();
   await plakWerkbladInEditors(browser);
+  await plakDiaTekstInWerkblad(browser);
   await plakExterneAfbeelding(browser);
   await plakPlatteTekst(browser);
   {

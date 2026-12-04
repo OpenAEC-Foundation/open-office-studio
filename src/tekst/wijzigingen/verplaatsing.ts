@@ -4,6 +4,7 @@ import {
   attrTekst,
   elementen,
   namespaceVan,
+  tekstVan,
   vervang,
 } from "../../grafieken/xml";
 import { NS_W, openDocument, Pakket, zoekAlle } from "../pagina/ooxml";
@@ -13,18 +14,21 @@ export function koppelVerplaatsing(
   bytes: Uint8Array,
   changes: DocxComparedChange[],
 ) {
-  if (changes.length !== 2) return null;
-  const weg = changes.find((c) => c.kind === "deletion");
-  const bij = changes.find((c) => c.kind === "insertion");
-  const woorden = weg?.original.text.trim();
-  if (!weg || !bij || !woorden || woorden !== bij.revised.text.trim())
-    return null;
-
-  const z = new Pakket(bytes),
-    d = openDocument(z);
-  const stukken = [zoekAlle(d.body, "del"), zoekAlle(d.body, "ins")];
-  if (stukken.some((lijst) => lijst.length !== 1)) return null;
-  const paar = stukken.map((lijst) => lijst[0]);
+  const telling = (teksten: string[]) => {
+    const aantallen = new Map<string, number>();
+    for (const tekst of teksten) aantallen.set(tekst, (aantallen.get(tekst) ?? 0) + 1);
+    return aantallen;
+  };
+  const weg = telling(changes.filter(c => c.kind === "deletion").map(c => c.original.text.trim()));
+  const bij = telling(changes.filter(c => c.kind === "insertion").map(c => c.revised.text.trim()));
+  const kandidaten = [...weg].filter(([tekst, n]) => tekst && n === 1 && bij.get(tekst) === 1);
+  if (kandidaten.length !== 1) return null;
+  const [woorden] = kandidaten[0];
+  const z = new Pakket(bytes), d = openDocument(z);
+  const stukken = ["del", "ins"].map(soort => zoekAlle(d.body, soort)
+    .filter(el => tekstVan(el).trim() === woorden));
+  if (stukken.some(lijst => lijst.length !== 1)) return null;
+  const paar = stukken.map(lijst => lijst[0]);
   if (
     paar.some(
       (el) =>

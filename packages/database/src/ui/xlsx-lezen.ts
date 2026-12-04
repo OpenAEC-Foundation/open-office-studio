@@ -58,26 +58,32 @@ function datumstijlen(xml: string): boolean[] {
 }
 
 export function leesXlsx(bytes: Uint8Array): Rekenblad {
-  const zip = unzipSync(bytes, { filter: (f) => /^xl\/.*\.(xml|rels)$/i.test(f.name) });
-  const deel = (pad: string) => (zip[pad] ? strFromU8(zip[pad]) : "");
-  const werkboek = deel("xl/workbook.xml");
+  const delen = unzipSync(bytes, {
+    filter: f => f.name === "xl/workbook.xml" || f.name === "xl/_rels/workbook.xml.rels",
+  });
+  const leesDeel = (pad: string): string => {
+    const data = delen[pad];
+    return data ? strFromU8(data) : "";
+  };
+  const werkboek = leesDeel("xl/workbook.xml");
   if (!werkboek) throw new Error("xl/workbook.xml");
   const doelen = new Map<string, string>();
-  for (const m of deel("xl/_rels/workbook.xml.rels").matchAll(/<Relationship\b[^>]*>/g)) {
+  for (const m of leesDeel("xl/_rels/workbook.xml.rels").matchAll(/<Relationship\b[^>]*>/g)) {
     const doel = attr(m[0], "Target") ?? "";
     doelen.set(attr(m[0], "Id") ?? "", doel.startsWith("/") ? doel.slice(1) : `xl/${doel}`);
   }
   const bladen = [...werkboek.matchAll(/<sheet\b[^>]*>/g)].map((m) => ({ naam: attr(m[0], "name") ?? "", pad: doelen.get(attr(m[0], "r:id") ?? "") ?? "" }));
   const vanaf1904 = /<workbookPr\b[^>]*\sdate1904="(1|true)"/.test(werkboek);
-  const gedeeld = [...deel("xl/sharedStrings.xml").matchAll(/<si\b[^>]*>([\s\S]*?)<\/si>/g)].map((m) => tekstdelen(m[1]));
-  const isDatum = datumstijlen(deel("xl/styles.xml"));
+  let gedeeld: string[] | undefined;
+  let isDatum: boolean[] = [];
+
 
   function waarde(kenmerken: string, inhoud: string): XlsxCel {
     const soort = attr(kenmerken, "t");
     if (soort === "inlineStr") return tekstdelen(inhoud);
     const v = /<v\b[^>]*>([\s\S]*?)<\/v>/.exec(inhoud)?.[1];
     if (v === undefined || v === "" || soort === "e") return null;
-    if (soort === "s") return gedeeld[Number(v)] ?? "";
+    if (soort === "s") return gedeeld?.[Number(v)] ?? "";
     if (soort === "str") return tekst(v);
     if (soort === "b") return v === "1";
     const n = Number(v);
@@ -90,8 +96,19 @@ export function leesXlsx(bytes: Uint8Array): Rekenblad {
     rijen(naam) {
       const blad = naam ? bladen.find((b) => b.naam === naam) : bladen[0];
       if (naam && !blad) throw new Error(i18next.t("ribbon:spreadsheet.messages.sheetNotFound", { name: naam }));
+      if (!blad?.pad) return [];
+      const leesGedeeld = !gedeeld;
+      const nodig = unzipSync(bytes, { filter: f => f.name === blad.pad ||
+        (leesGedeeld && (f.name === "xl/sharedStrings.xml" || f.name === "xl/styles.xml")) });
+      if (leesGedeeld) {
+        const strings = nodig["xl/sharedStrings.xml"];
+        gedeeld = strings ? [...strFromU8(strings).matchAll(/<si\b[^>]*>([\s\S]*?)<\/si>/g)].map(m => tekstdelen(m[1])) : [];
+        const stijl = nodig["xl/styles.xml"];
+        isDatum = stijl ? datumstijlen(strFromU8(stijl)) : [];
+      }
+      const xml = nodig[blad.pad] ? strFromU8(nodig[blad.pad]) : "";
       const rijen: XlsxCel[][] = [];
-      for (const r of deel(blad?.pad ?? "").matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)) {
+      for (const r of xml.matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)) {
         const rij: XlsxCel[] = [];
         let volgende = 0;
         for (const c of r[1].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {

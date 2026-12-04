@@ -13,6 +13,8 @@ interface Greep {
 }
 export type BestandBron = File | Greep;
 
+export const odsKoppelingBeschikbaar = () => typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
+
 const sessie = new Map<string, BestandBron>();
 const isGreep = (b: BestandBron): b is Greep => !(b instanceof File);
 
@@ -42,7 +44,7 @@ export async function kiesBestand(viaInvoer: () => Promise<File | null>): Promis
   if (!kies) return viaInvoer();
   try {
     const [greep] = await kies({
-      types: [{ accept: { "text/csv": [".csv", ".tsv", ".txt"], "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx", ".xlsm"] } }],
+      types: [{ accept: { "text/csv": [".csv", ".tsv", ".txt"], "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx", ".xlsm"], ...(odsKoppelingBeschikbaar() ? { "application/vnd.oasis.opendocument.spreadsheet": [".ods"] } : {}) } }],
     });
     return greep ?? null;
   } catch (e) {

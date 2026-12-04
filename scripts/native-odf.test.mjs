@@ -7,6 +7,7 @@ import * as pptx from "@betteroffice/pptx";
 import { parseDocx, repackDocx } from "@betteroffice/docx/docx";
 import { bereidOpenen } from "../src/import/openen";
 import { bewaarInFormaat, standaardKeuze } from "../src/export/bewaar";
+import { koppelingSoort, leesGekoppeld, leesKoppelbytes } from "../packages/database/src/ui/koppeling-logica";
 import { converteer } from "../src/formaten";
 
 import { leesInhoudsopgave, werkInhoudsopgaveBij } from "../src/tekst/pagina/inhoudsopgave";
@@ -87,13 +88,13 @@ describe.skipIf(!bin)("Desktop OpenDocument zonder conversieprogramma", () => {
   beforeAll(() => {
     vi.stubGlobal("window", {
       __TAURI_INTERNALS__: {
-        invoke: async (cmd, bytes, { headers }) => {
+        invoke: async (cmd, bytes, { headers } = {}) => {
           if (cmd === "bewaar_als") {
             opgeslagen = bytes;
             return { status: "opgeslagen", pad: headers["x-office-naam"] };
           }
-          expect(cmd).toBe("converteer_document");
-          const args = ["bron", "doel", "module"].map(
+          expect(["database_lees_ods", "converteer_document"]).toContain(cmd);
+          const args = cmd === "database_lees_ods" ? ["ods", "xlsx", "xlsx"] : ["bron", "doel", "module"].map(
             (k) => headers["x-office-" + k],
           );
           return Uint8Array.from(
@@ -137,6 +138,19 @@ describe.skipIf(!bin)("Desktop OpenDocument zonder conversieprogramma", () => {
     expect(opnieuw.cell(0, 0, 0).input).toBe("20");
     expect(opnieuw.cell(0, 0, 2).input).toBe("=SUM(A1:B1)");
     opnieuw.dispose();
+  });
+
+  it("refreshes a Database ODS link from the current sheet, preserving typed numeric values", async () => {
+    const naam = "Ledger.ODS";
+    const instellingen = { soort: koppelingSoort(naam), blad: "Ledger", scheiding: "", kop: true };
+    expect(instellingen.soort).toBe("xlsx");
+    for (const waarde of [12, 27.5]) {
+      const origineel = fixture("ods", `<table:table table:name="Other"/><table:table table:name="Ledger"><table:table-row><table:table-cell office:value-type="string"><text:p>Amount</text:p></table:table-cell></table:table-row><table:table-row><table:table-cell office:value-type="float" office:value="${waarde}"/></table:table-row></table:table>`);
+      const bytes = await leesKoppelbytes(naam, origineel);
+      const tabel = leesGekoppeld(bytes, instellingen);
+      expect(tabel.velden[0].naam).toBe("Amount");
+      expect(tabel.rijen).toEqual([[waarde]]);
+    }
   });
 
   it("ODT bewaart de gewijzigde alinea in Writer", async () => {

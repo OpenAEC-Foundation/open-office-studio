@@ -8,6 +8,7 @@ edition = "2021"
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
+openaec-odf = { path = "../../../packages/odf", default-features = false }
 tauri = { version = "2", features = [] }
 rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "tokio"] }
 tempfile = "3"

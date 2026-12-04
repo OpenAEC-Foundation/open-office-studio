@@ -3,6 +3,7 @@ use std::{io::Write, path::Path};
 mod agenda;
 mod conversie;
 mod database_export;
+mod database_ods;
 mod documentkoppeling;
 mod email;
 mod herstel;
@@ -244,6 +245,7 @@ fn main() {
             lettertypen::systeemlettertypen,
             lettertypen::systeemlettertype,
             database_export::bewaar_database_export,
+            database_ods::database_lees_ods,
             vensters::wijzigingsstatus,
             vensters::bevestig_verlaten,
             vensters::bied_overdracht,

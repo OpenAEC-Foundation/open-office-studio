@@ -11,7 +11,14 @@ export type KoppelInstellingen = Pick<BestandKoppeling, "soort" | "scheiding" | 
 
 /** Rekenblad of CSV, afgeleid uit de bestandsnaam. */
 export function koppelingSoort(bestandsnaam: string): BestandKoppeling["soort"] {
-  return /\.xls[xm]$/i.test(bestandsnaam) ? "xlsx" : "csv";
+  return /\.(?:xls[xm]|ods)$/i.test(bestandsnaam) ? "xlsx" : "csv";
+}
+
+/** Convert an ODS link each time it is read, keeping its original file as the refresh source. */
+export async function leesKoppelbytes(naam: string, bytes: Uint8Array) {
+  if (!/\.ods$/i.test(naam)) return bytes;
+  const { invoke } = await import("@tauri-apps/api/core");
+  return new Uint8Array(await invoke<ArrayBuffer>("database_lees_ods", bytes));
 }
 
 const alsTekst = (c: XlsxCel) => (c === null ? "" : typeof c === "object" ? c.datum : String(c));

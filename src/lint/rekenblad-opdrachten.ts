@@ -694,6 +694,38 @@ function tabelRegio(api: XlsxEditorApi, tekst: string) {
   return null;
 }
 
+/** Resolve header/footer offsets from the current extent of one table on the active sheet. */
+function tabelGrens(api: XlsxEditorApi, tekst: string) {
+  const patroon = /^([a-z]{1,3})\((header|footer)([+-]\d+)?\)$/i;
+  const delen = tekst.trim().split(":");
+  if (delen.length > 2) return null;
+  const [eerste, laatste = eerste] = delen.map(deel => patroon.exec(deel.trim()));
+  if (!eerste || !laatste) return null;
+  const { activeSheet, sheetNames } = api.handle.sheetInfo();
+  const uitvoer = api.handle.exportStructured({
+    scope: [{ sheet: activeSheet }], maxCells: 1, includeDefinedNames: false,
+  });
+  if (!uitvoer.ok) throw new Error(uitvoer.failure.message);
+  const links = kolomNummer(eerste[1].toUpperCase());
+  const rechts = kolomNummer(laatste[1].toUpperCase());
+  const doelen = [];
+  for (const tabel of uitvoer.content.sheets[0]?.tables ?? []) {
+    const vak = tabel.anchor.kind === "range" && ontleedVerwijzing(tabel.anchor.a1)?.bereik;
+    if (!vak || Math.min(links, rechts) < vak.left || Math.max(links, rechts) > vak.right) continue;
+    const rijVan = (deel: RegExpExecArray) => {
+      const kop = deel[2].toLowerCase() === "header";
+      if (!(kop ? tabel.headerRows : tabel.totalsRows)) return null;
+      const rij = (kop ? vak.top : vak.bottom) + Number(deel[3] ?? 0);
+      return rij >= vak.top && rij <= vak.bottom ? rij : null;
+    };
+    const begin = rijVan(eerste), eind = rijVan(laatste);
+    if (begin === null || eind === null) continue;
+    doelen.push({ top: Math.min(begin, eind), bottom: Math.max(begin, eind),
+      left: Math.min(links, rechts), right: Math.max(links, rechts) });
+  }
+  return doelen.length === 1 ? { blad: sheetNames[activeSheet], bereik: doelen[0] } : null;
+}
+
 export async function gaNaar(api: XlsxEditorApi, tekst: string) {
   const info = api.handle.sheetInfo();
   const naam = benoemdeBereiken(api).find(
@@ -713,7 +745,7 @@ export async function gaNaar(api: XlsxEditorApi, tekst: string) {
     });
     invoer = voorvoegsel + delen.join(":");
   }
-  const verwijzing = ontleedVerwijzing(invoer) ?? (!naam && tabelRegio(api, invoer));
+  const verwijzing = ontleedVerwijzing(invoer) ?? (!naam && (tabelRegio(api, invoer) ?? tabelGrens(api, invoer)));
   if (!verwijzing)
     throw new Melding(melding("invalidReference", { text: tekst.trim() }));
   const blad =

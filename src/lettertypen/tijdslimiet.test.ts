@@ -58,6 +58,24 @@ describe("tijdslimieten bij lettertypen (#370)", () => {
     });
   });
 
+  it("registreert de stijl van een voorbeeld één keer als het blad tegelijk alle stijlen opvraagt", async () => {
+    const gewichten: string[] = [];
+    vi.stubGlobal("FontFace", class {
+      constructor(_naam: string, _bytes: ArrayBuffer, opties: { weight: string }) {
+        gewichten.push(opties.weight);
+      }
+      async load() { return this; }
+    });
+    vi.stubGlobal("document", { fonts: { add: vi.fn() } });
+    vi.stubGlobal("fetch", async () => new Response(new Uint8Array([0, 1, 0, 0])));
+    const resultaten = await Promise.all([
+      registreerCss("Selawik", "Preview Sheet", [[false, false]]),
+      registreerCss("Selawik", "Preview Sheet", [[true, false], [false, false]]),
+    ]);
+    expect(resultaten).toEqual([true, true]);
+    expect(gewichten.sort()).toEqual(["400", "700"]);
+  });
+
   it("laat een lettertype dat niet laadt het registreren niet eindeloos ophouden", async () => {
     let pogingen = 0;
     const toegevoegd: unknown[] = [];
