@@ -96,4 +96,17 @@ class ContractTests(unittest.TestCase):
     def test_foreign_candidate_not_excused_by_old_ubuntu_version(self):
         text='zenity:\n  Installed: (none)\n  Candidate: 9.0\n  Version table:\n     9.0 500\n        500 https://example.invalid jammy/universe amd64 Packages\n     3.42.1 500\n        500 http://archive.ubuntu.com/ubuntu jammy/universe amd64 Packages\n'
         with self.assertRaises(AssertionError):c.official_candidates(text,['zenity'])
+    def test_exact_review_mixed_file_origin_rejected(self):
+        raw=ROOT/'docs/tests/issue403-research-47318665402/review-8fc/apt-origin-negative-8fc91852.json';finding=json.loads(raw.read_bytes());self.assertTrue(finding['mixedForeignCandidateAccepted'])
+        with self.assertRaises(AssertionError):c.official_candidates(finding['policy'],['zenity'])
+    def test_every_selected_origin_is_checked(self):
+        base='zenity:\n  Installed: (none)\n  Candidate: 3.42.1\n  Version table:\n     3.42.1 500\n        500 http://archive.ubuntu.com/ubuntu jammy/universe amd64 Packages\n'
+        for origin in ['500 file:/tmp/foreign jammy/universe amd64 Packages','500 ssh://example.invalid jammy/universe amd64 Packages','500 ftp://example.invalid jammy/universe amd64 Packages','500 unknown-origin','500 500','malformed origin','500 http://archive.ubuntu.com/ubuntu jammy/universe amd64 Packages']:
+            with self.subTest(origin=origin),self.assertRaises(AssertionError):c.official_candidates(base+'        '+origin+'\n',['zenity'])
+    def test_exact_dpkg_status_for_same_installed_candidate_allowed(self):
+        c.official_candidates('zenity:\n  Installed: 3.42.1\n  Candidate: 3.42.1\n  Version table:\n *** 3.42.1 500\n        500 http://archive.ubuntu.com/ubuntu jammy/universe amd64 Packages\n        100 /var/lib/dpkg/status\n',['zenity'])
+    def test_dpkg_status_is_not_a_general_origin_escape(self):
+        base='zenity:\n  Installed: (none)\n  Candidate: 3.42.1\n  Version table:\n     3.42.1 500\n        500 http://archive.ubuntu.com/ubuntu jammy/universe amd64 Packages\n'
+        for origin in ['100 /var/lib/dpkg/status','500 /var/lib/dpkg/status','100 /tmp/dpkg/status','100 /var/lib/dpkg/status extra']:
+            with self.subTest(origin=origin),self.assertRaises(AssertionError):c.official_candidates(base+'        '+origin+'\n',['zenity'])
 if __name__=='__main__':unittest.main()

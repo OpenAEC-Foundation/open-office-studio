@@ -25,11 +25,18 @@ def official_candidates(text,packages):
         block=next((b for b in blocks if b.startswith(package+':\n')),None);assert block,package
         candidate=re.search(r'^\s*Candidate: (\S+)$',block,re.M);assert candidate and candidate[1]!='(none)',package
         lines=block.splitlines();start=next((i for i,line in enumerate(lines) if re.fullmatch(r'\s*(?:\*\*\*\s*)?'+re.escape(candidate[1])+r'\s+\d+',line)),None);assert start is not None,package
-        urls=[]
+        urls=[];seen=set();installed=re.search(r'^\s*Installed: (\S+)$',block,re.M);assert installed,package
         for line in lines[start+1:]:
-            if re.fullmatch(r'\s*(?:\*\*\*\s*)?\S+\s+\d+',line):break
-            if 'http' in line:urls.append(line)
-        assert urls and all(re.fullmatch(r'\s*\d+\s+https?://(?:archive|security)\.ubuntu\.com/ubuntu\s+jammy(?:-updates|-security|-backports)?/\S+\s+(?:amd64|all)\s+Packages',line) for line in urls),package
+            if not line.strip():continue
+            assert '\t' not in line,package
+            indentation=len(line)-len(line.lstrip(' '))
+            if indentation<8 and re.fullmatch(r' *(?:\*\*\* +)?\S+ +\d+',line):break
+            assert indentation>=8 and line.strip() not in seen,'malformed/duplicate candidate origin';seen.add(line.strip())
+            if re.fullmatch(r' {8,}100 /var/lib/dpkg/status',line):
+                assert installed[1]==candidate[1] and installed[1]!='(none)','status does not belong to selected installed version';continue
+            assert re.fullmatch(r' {8,}\d+ https?://(?:archive|security)\.ubuntu\.com/ubuntu jammy(?:-updates|-security|-backports)?/\S+ (?:amd64|all) Packages',line),'foreign/unknown candidate origin'
+            urls.append(line)
+        assert urls,package
 
 def main(a):
     host_context(sys.platform,os.environ)
