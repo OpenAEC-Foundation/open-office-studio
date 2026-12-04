@@ -4,12 +4,12 @@ from datetime import datetime
 from pathlib import Path
 BASE='qa/native-linux-chord380/'
 PLAN=BASE+'plan.json';REQUEST=BASE+'activation-request.json'
-WORKFLOW='.github/workflows/linux496-chord380-chain-20261204.yml'
+WORKFLOW='.github/workflows/linux496-chord380-portal-20261204.yml'
 DRAFT=BASE+'activation-workflow.yml.disabled';QUEUE=BASE+'activation/queue-before.json'
-REPO='OpenAEC-Foundation/open-office-studio';BRANCH='codex/linux-chord380-chain-native-20261204'
+REPO='OpenAEC-Foundation/open-office-studio';BRANCH='codex/linux-chord380-portal-native-20261204'
 ROOT='01a1bf9c-9635-7733-aa46-eb3bd68262aa';CORE='825275f0e7fd9a595228812d2ceed1aade51a63f'
 ADMIN={PLAN,REQUEST,WORKFLOW,QUEUE};DAY='2026-12-04'
-CORRECTED_POINTER_SHA256='f760a81d32c2a1da74ad3c3737fd99ebb44bfbb18bfb460d6f44e2635f21c6f7'
+CORRECTED_POINTER_SHA256='46597a34005414a41f37ac10f12e508114602c14835e7a7542303d0e1524f6dd'
 def sha(b):return hashlib.sha256(b).hexdigest()
 def blob(b):return hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()
 def unique(pairs):

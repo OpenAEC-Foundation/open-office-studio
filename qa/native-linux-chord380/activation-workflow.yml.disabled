@@ -3,7 +3,7 @@
   "on": {
     "push": {
       "branches": [
-        "codex/linux-chord380-chain-native-20261204"
+        "codex/linux-chord380-portal-native-20261204"
       ],
       "paths": [
         "qa/native-linux-chord380/plan.json"
@@ -20,7 +20,7 @@
   },
   "jobs": {
     "native380": {
-      "if": "${{ false && github.repository == 'OpenAEC-Foundation/open-office-studio' && github.event_name == 'push' && github.actor == 'jungle-diff' && github.ref == 'refs/heads/codex/linux-chord380-chain-native-20261204' }}",
+      "if": "${{ false && github.repository == 'OpenAEC-Foundation/open-office-studio' && github.event_name == 'push' && github.actor == 'jungle-diff' && github.ref == 'refs/heads/codex/linux-chord380-portal-native-20261204' }}",
       "runs-on": "ubuntu-22.04",
       "timeout-minutes": 25,
       "env": {

@@ -1,5 +1,5 @@
 {
-  "status": "SOURCE_ONLY_NOT_NATIVE_OBSERVED",
+  "status": "INTEGRATED_SOURCE_ONLY_NOT_NATIVE_OBSERVED",
   "source": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
   "vendor": {
     "package": "@betteroffice/xlsx-react",
@@ -514,5 +514,36 @@
       ]
     }
   ],
-  "actualRuntimeAncestry": "NOT_OBSERVED in47310964331; source topology is not runtime proof"
+  "appPortal": {
+    "sourcePath": "src/rekenblad/TekenobjectLaag.tsx",
+    "sourceSha256": "26f42a37fe8f50486e5910a0ec83557f12e53dc0ebfe6f162dfe2637caa7a714",
+    "nearestGridSelector": "[data-testid=\"xlsx-scroll\"]",
+    "owner": "TekenobjectLaag",
+    "tag": "div",
+    "attrs": {
+      "aria-hidden": "true",
+      "data-testid": "xlsx-object-extent"
+    },
+    "target": "scroll",
+    "condition": "aanwezig&&scroll",
+    "style": {
+      "position": "absolute",
+      "left": 0,
+      "top": 0,
+      "width": "omvang.rechts * geometry.layout.zoom + 80",
+      "height": "omvang.onder * geometry.layout.zoom + 32",
+      "pointerEvents": "none"
+    },
+    "childCount": 0
+  },
+  "fixtureContract": {
+    "sourceSha256": "7b3410fa3b5cb0897bf6a4caf61390e65199aa5e9f5c1f95f3025c49932c1196",
+    "hasDrawing": true,
+    "drawingParts": {
+      "xl/drawings/drawing1.xml": "a995a630dec35e29f3d2792c0b734061bd06f96926bba99be47f4468bd9d6b37"
+    },
+    "drawingAnchors": 8,
+    "chordCount": 1
+  },
+  "actualRuntimeDirectChildren": "NOT_OBSERVED in47319795685; count3 alone does not qualify portal identity; old FAIL retained"
 }

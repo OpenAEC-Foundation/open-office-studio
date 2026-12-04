@@ -1,10 +1,10 @@
 {
-  "status": "PASS_OFFLINE_DISABLED_CONTINUATION",
-  "recordedUTC": "2026-12-04T10:34:28.122210+00:00",
-  "base": "cc99c9a5b990b08950bfcb063d3ac72fb72abf9e",
+  "status": "PASS_OFFLINE_DISABLED_INTEGRATED_PORTAL_CONTINUATION",
+  "recordedUTC": "2026-12-04T11:11:36.846335+00:00",
+  "base": "13f314f04cfbbecbe1f2457149dee776764b4cd0",
   "proposal": "7dcb6a25ee6227c20e1421ac26a5f1e661ab2d10",
   "oldRunStillFail": 47310964331,
-  "actualRuntimeChain": "NOTRUN on corrected code; old ancestry NOT_OBSERVED",
+  "actualRuntimeChain": "Corrected integrated third identity NOTRUN; original47319795685 lacks direct-child identity and remains FAIL",
   "sourceModelMutants": 15,
   "syntheticReceiptMutants": 21,
   "actualProbeSourceDomMutants": 16,
@@ -38,20 +38,20 @@
     {
       "path": "qa/native-linux-chord380/pointer.mjs",
       "bytes": 1538,
-      "sha256": "f760a81d32c2a1da74ad3c3737fd99ebb44bfbb18bfb460d6f44e2635f21c6f7",
-      "gitBlob": "354f68833eece17c3cb63a25f4d8f4a2dd50b5a3"
+      "sha256": "46597a34005414a41f37ac10f12e508114602c14835e7a7542303d0e1524f6dd",
+      "gitBlob": "c8f8f67ac8e8932a8c4c7abdb115c692317e04e1"
     },
     {
       "path": "qa/native-linux-chord380/chain.mjs",
-      "bytes": 7079,
-      "sha256": "ecbd2ed76ec3054a086644bda38cd2c3467de08d6d2e1cac08501c49dfd7b9ea",
-      "gitBlob": "542baf42682e7949fb7704776448259025b1b34b"
+      "bytes": 11092,
+      "sha256": "bad68c1ea81d10abaca0797e207fefcd1067e77342c93bc836c3a97c53b25216",
+      "gitBlob": "581aa7bd1f58a56edeee7dd27e8c1037a36daebf"
     },
     {
       "path": "qa/native-linux-chord380/source-chain-model.json",
-      "bytes": 16873,
-      "sha256": "a09566fa6a1beb6ea1756324e2c5a300963d063075d78d0346a9a6a39de06749",
-      "gitBlob": "e1c99a8677b68d4f674aa4f5a31e83406d34fa86"
+      "bytes": 17917,
+      "sha256": "82b77e1d7aad82106f81c5dd99e1e6400e6d7e02747fca9d461384937f891b54",
+      "gitBlob": "424a17f628da2f55bd3484d0d2d154fb6fa00331"
     },
     {
       "path": "qa/native-linux-chord380/oracle.py",
@@ -91,21 +91,21 @@
     },
     {
       "path": "qa/native-linux-chord380/activation.py",
-      "bytes": 8329,
-      "sha256": "0e4b2d9ded2351620bb401dadddf6e0ae034388d6bfe1d72e734c2f6af7a969e",
-      "gitBlob": "d3137ad40209be314644d11ae04e2885f4c87006"
+      "bytes": 8331,
+      "sha256": "b35eaf47cbf8b49f759d9a75cff7a7b7609998953305ac9ef500d330234c6451",
+      "gitBlob": "1cb45acfb3ef6e05db81b140c086222cd43565a6"
     },
     {
       "path": "qa/native-linux-chord380/activation-workflow.yml.disabled",
-      "bytes": 3435,
-      "sha256": "0582d730e83bc3941cd32f23b544992054838e87dd40a3152a912348cbcbd917",
-      "gitBlob": "640938790c5b40c67366e71696bdb66361c0d11c"
+      "bytes": 3437,
+      "sha256": "60bfe2b07167accbaef6826a60153146fb8850861e773df27646c9d0d81f8b74",
+      "gitBlob": "b54660e7aa7c06ed37bf79131bb9ecb4a5487ff6"
     },
     {
       "path": "qa/native-linux-chord380/activation-request.json",
-      "bytes": 651,
-      "sha256": "97b73f3b24249bce9bc23582093cbfde4dfe5e8e2062f75277ab3893e9b63ba5",
-      "gitBlob": "56dda1eac90bf6ed2b3c1aeb009df70104894f42"
+      "bytes": 653,
+      "sha256": "7c6bf95c95fa1c83fbe0505afcf42c13406344653b9583d9a7049a74545f036f",
+      "gitBlob": "e2eb47eab1ddcb8606d705bcc481fb2f02c4e8b0"
     },
     {
       "path": "qa/native-linux-chord380/plan.json",
@@ -151,5 +151,16 @@
     "primaryCheckoutMinutes": 2,
     "prepareMinutes": 7,
     "totalMinutes": 25
-  }
+  },
+  "integratedPortalControl": {
+    "sourcePath": "src/rekenblad/TekenobjectLaag.tsx",
+    "sourceSha256": "26f42a37fe8f50486e5910a0ec83557f12e53dc0ebfe6f162dfe2637caa7a714",
+    "fixtureHasDrawing": true,
+    "exactVendor2PlusPortal1": true,
+    "sourceNegatives": 17,
+    "actualProbePortalNegatives": 24,
+    "oldActualCount3StillInsufficient": true
+  },
+  "newModelSha256": "82b77e1d7aad82106f81c5dd99e1e6400e6d7e02747fca9d461384937f891b54",
+  "newPointerSha256": "46597a34005414a41f37ac10f12e508114602c14835e7a7542303d0e1524f6dd"
 }

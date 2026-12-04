@@ -8,12 +8,19 @@ function matches(e,selector){
  return attrs.length>0&&attrs.every(([,k,v])=>k in e.attributes&&(v===undefined||e.attributes[k]===v));
 }
 class Node {
- constructor(tag,style={},attributes={}){this.tagName=tag.toUpperCase();this.attributes=attributes;this.style={position:'static',top:'auto',left:'auto',width:'auto',height:'auto',display:'block',opacity:'1',visibility:'visible',pointerEvents:'auto',...style};this.children=[];this.parentElement=null;this.box=bounds();}
+ constructor(tag,style={},attributes={}){
+  this.tagName=tag.toUpperCase();this.attributes=attributes;this.inline={};const css=k=>k.replace(/[A-Z]/g,c=>'-'+c.toLowerCase());
+  for(const [k,v]of Object.entries(style))this.inline[css(k)]=v;
+  this.style=new Proxy({position:'static',top:'auto',left:'auto',width:'auto',height:'auto',display:'block',opacity:'1',visibility:'visible',pointerEvents:'auto',...style},{get:(target,k)=>k==='length'?Object.keys(this.inline).length:k==='getPropertyValue'?key=>this.inline[key]??'':/^\d+$/.test(String(k))?Object.keys(this.inline)[Number(k)]:target[k],set:(target,k,v)=>{target[k]=v;this.inline[css(k)]=v;return true;}});
+  this.children=[];this.parentElement=null;this.box=bounds();this.scrollLeft=0;this.scrollTop=0;this.clientLeft=0;this.clientTop=0;
+ }
  append(n){n.parentElement=this;this.children.push(n);return n;}
  get id(){return this.attributes.id??'';}
  get firstElementChild(){return this.children[0]??null;}
  get isConnected(){let n=this;while(n.parentElement)n=n.parentElement;return n.tagName==='HTML';}
- getAttribute(k){return this.attributes[k]??null;}
+ getAttribute(k){return k==='style'&&Object.keys(this.inline).length?Object.entries(this.inline).map(([k,v])=>k+': '+v+';').join(' '):this.attributes[k]??null;}
+ getAttributeNames(){return [...Object.keys(this.attributes),...(Object.keys(this.inline).length&&!('style'in this.attributes)?['style']:[])];}
+ get offsetParent(){for(let p=this.parentElement;p;p=p.parentElement)if(p.style.position!=='static')return p;return null;}
  getClientRects(){return this.isConnected&&this.style.display!=='none'?[this.box]:[];}
  getBoundingClientRect(){return this.box;}
  querySelectorAll(selector){return this.children.flatMap(n=>[...(matches(n,selector)?[n]:[]),...n.querySelectorAll(selector)]);}
@@ -28,11 +35,13 @@ export function sourceDom(address='A1'){
  }
  const root=new Node('html'),body=root.append(new Node('body')),host=body.append(new Node('div',{}, {class:'office-rekenblad-host'})),g=host.append(create(sourceChain.grid));
  const w=g.children[1],canvas=w.children[0],group=w.children.find(n=>n.getAttribute('role')==='rowgroup');w.box=bounds(38,244,0,0);
+ g.children[0].style.width='1402px';g.children[0].style.height='652px';
+ const ps=sourceChain.appPortal,portal=g.append(new Node(ps.tag,{position:ps.style.position,left:'0px',top:'0px',width:'512px',height:'400px',pointerEvents:ps.style.pointerEvents},{...ps.attrs}));portal.box=bounds(38,244,512,400);
  const [,col,row]=/^([A-Z]+)([1-9]\d*)$/.exec(address),column=[...col].reduce((n,c)=>n*26+c.charCodeAt(0)-64,0)-1;
  const mirror=group.append(new Node('span',{position:'absolute',opacity:'0',pointerEvents:'none'},{id:`model-b0-r${Number(row)-1}-k${column}`,role:'gridcell','data-oos-rastercel':'true','aria-colindextext':col,'aria-rowindextext':row,'aria-selected':'true'}));mirror.box=bounds(38+column*64,244+(Number(row)-1)*17.0625,64,17.0625);
  const name=body.append(new Node('input',{}, {class:'rekenblad-naamvak'}));name.value=address;
  const document={querySelectorAll:s=>root.querySelectorAll(s),querySelector:s=>root.querySelectorAll(s)[0]??null,hasFocus:()=>true,activeElement:mirror,elementFromPoint:()=>canvas};
- return {root,body,host,g,w,canvas,group,mirror,name,document,Node,events:[]};
+ return {root,body,host,g,w,canvas,group,mirror,portal,name,document,Node,events:[]};
 }
 export function observe(dom){
  const context=vm.createContext({document:dom.document,getComputedStyle:e=>e.style,innerWidth:1440,innerHeight:950,window:{__chord380PointerTrace:dom.events},Object,Math});
