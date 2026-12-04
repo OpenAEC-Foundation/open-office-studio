@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join,resolve,dirname,basename} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {unzipSync,zipSync,strFromU8,strToU8} from 'fflate';
-import {fixed,validateIdentity,validateRequest,validateRelease,validateProducer,validateSignature,assertCanonicalWorkflow,sha,dir} from './policy.mjs';
+import {fixed,validateIdentity,validateRequest,validateRelease,validateProducer,validateSignature,validateNativeLane,assertCanonicalWorkflow,sha,dir} from './policy.mjs';
 import {inspect,assertExpected,assertStoredCopy} from './template-oracle.mjs';
 import {readDefault} from './case.mjs';
 import {installSaveObserver} from './save-observer.mjs';
@@ -13,6 +13,7 @@ import {parseWorkflow} from './yaml-check.mjs';
 const fixtures=JSON.parse(readFileSync(dir+'/fixtures.json'));
 const bytes=(kind,v='A')=>readFileSync(fixtures.find(f=>f.kind===kind&&f.variant===v).path);
 const r={...fixed,scope:'RELEASE496_TEMPLATE_SAVEAS_ONLY',interactionMs:600000,cleanupMs:60000,maxProcessLifetimes:6,allowBuild:false,allowMain:false,allowPublish:false,allowRetry:false,allowFeedbackSend:false,executionApproved:false};
+test('native lane must be explicitly named; no missing, Pane, ID or automatic fallback mode',()=>{validateNativeLane('UIA_VALUE_INVOKE_V1');validateNativeLane('WIN32_COMMON_FILE_DIALOG_V1');for(const mode of[undefined,null,'','automatic','Pane','1001'])assert.throws(()=>validateNativeLane(mode));});
 test('real bundled YAML parser accepts quoted gate and rejects original colon-space and duplicate keys',()=>{const source=readFileSync(dir+'/workflow.yml.disabled','utf8');parseWorkflow(source);const original=readFileSync(dir+'/retained/fd1b-workflow.yml.disabled','utf8');assert.throws(()=>parseWorkflow(original));assert.throws(()=>parseWorkflow(source.replace('    timeout-minutes: 25','    timeout-minutes: 25\n    timeout-minutes: 26')));});
 test('real Git autocrlf checkout differs but canonical HEAD workflow is exact; changed Git blob rejected',()=>{
  const temp=mkdtempSync(join(tmpdir(),'oos-saveas496-git-')),active='.github/workflows/own.yml',reviewed='qa/reviewed.yml.disabled',bytes=readFileSync(dir+'/workflow.yml.disabled');

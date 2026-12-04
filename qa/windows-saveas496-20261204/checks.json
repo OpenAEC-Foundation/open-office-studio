@@ -6,10 +6,9 @@
     "raw": "default-template-unit-results.json"
   },
   "nodeGuards": {
-    "passed": 18,
+    "passed": 19,
     "failed": 0,
-    "raw": "der-fix-checks.txt",
-    "priorSigner18": "signer-fix-checks.txt"
+    "raw": "win32-node-checks.txt"
   },
   "purePowerShellAuditPolicy": {
     "passed": 21,
@@ -21,7 +20,8 @@
     "PowerShell": true,
     "CSharpInteropDeclarationCompileOnly": true,
     "CSharpPInvokeCalled": false,
-    "YAML": "PASS real bundled playwright-core utilsBundle.yaml.parseDocument uniqueKeys:true; original invalid gate and duplicate key rejected"
+    "YAML": "PASS real bundled playwright-core utilsBundle.yaml.parseDocument uniqueKeys:true; original invalid gate and duplicate key rejected",
+    "win32": "Two interop declarations compiled; managed INPUTsize40; allPSparsed; no PInvoke called"
   },
   "execution": {
     "installerDownload": false,
@@ -31,9 +31,16 @@
     "mainChanged": false
   },
   "remaining": [
-    "Independent strong-DER parser/capture delta review",
-    "A separate actual-signature/native allocation if approved; original473036 remains FAIL",
-    "Actual template/native save/normalexit/newPID still NOT RUN"
+    "Independent exact Win32-lane source/interop/input/cleanup review",
+    "New explicit nativeDialogLane and a separate allocation if parent approves",
+    "All actual Win32-lane text/style/selection/DPI/physicalhit/save/fullquit/newPID capabilities remain NOT RUN"
   ],
-  "cleanup": "No local GUI/CUA/capture/app or long-running testhelper started"
+  "cleanup": "No local GUI/CUA/capture/app or long-running testhelper started",
+  "win32Policy": {
+    "actual28ReadinessMissing": 28,
+    "oldUiaStillRefuses": 28,
+    "syntheticPositives": 4,
+    "rejectedNegatives": 38,
+    "raw": "win32-lane-unit-results.json"
+  }
 }

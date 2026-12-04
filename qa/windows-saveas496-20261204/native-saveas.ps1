@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][int]$OwnedPid,[Parameter(Mandatory)][string]$ExpectedExe,[Parameter(Mandatory)][string]$Target,[Parameter(Mandatory)][string]$OutputRoot,[Parameter(Mandatory)][string]$ExpectedName,[Parameter(Mandatory)][string]$Nonce,[Parameter(Mandatory)][long]$DeadlineMs,[Parameter(Mandatory)][string]$ReportPath)
+param([Parameter(Mandatory)][int]$OwnedPid,[Parameter(Mandatory)][string]$ExpectedExe,[Parameter(Mandatory)][string]$Target,[Parameter(Mandatory)][string]$OutputRoot,[Parameter(Mandatory)][string]$ExpectedName,[Parameter(Mandatory)][string]$Nonce,[Parameter(Mandatory)][long]$DeadlineMs,[Parameter(Mandatory)][string]$ReportPath,[Parameter(Mandatory)][ValidateSet('UIA_VALUE_INVOKE_V1','WIN32_COMMON_FILE_DIALOG_V1')][string]$NativeDialogLane,[Parameter(Mandatory)][string]$ExpectedCreationTimeUtc)
 $ErrorActionPreference='Stop';Set-StrictMode -Version Latest
 if ($env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:OOS_SAVEAS496_NONCE -cne $Nonce -or $Nonce -notmatch '^[a-f0-9]{32}$') { throw 'Disabled outside the explicitly allocated own CI host' }
 $Target=[IO.Path]::GetFullPath($Target);$OutputRoot=[IO.Path]::GetFullPath($OutputRoot)
@@ -33,7 +33,7 @@ public static class SaveAs496Native {
  public static long[] Children(long root){var l=new List<long>();EnumChildWindows(new IntPtr(root),(h,p)=>{if(l.Count>=4096)throw new Exception("Win32 child cap exceeded");l.Add(h.ToInt64());return true;},IntPtr.Zero);return l.ToArray();}
 }
 '@
-$r=@{mode='NEW_TEMPLATE_SAVEAS_ONLY';status='running';passed=$false;audits=@();steps=@();usedAltN=$false;physicalPathTyped=$false;saveInvoked=$false;nativeSaveInvoked=$false;pathReadbackMatches=$false;limits='Own modal subtree only; no desktop UIA traversal, SetValue, Enter fallback or fixed control ID.'}
+$r=@{mode='NEW_TEMPLATE_SAVEAS_ONLY';lane=$NativeDialogLane;status='running';passed=$false;audits=@();steps=@();usedAltN=$false;physicalPathTyped=$false;saveInvoked=$false;nativeSaveInvoked=$false;pathReadbackMatches=$false;limits='Own modal subtree only; no desktop UIA traversal, SetValue, Enter fallback or fixed control ID.'}
 function Persist { $r|ConvertTo-Json -Depth 50|Set-Content -LiteralPath $ReportPath -Encoding utf8 }
 function Check {
  if ([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() -ge $DeadlineMs) { throw 'Absolute native-helper deadline' }
@@ -52,7 +52,7 @@ function Read-Element($e,[long]$root) {
  if($anc.Count -gt 64){throw 'UIA ancestor cap'}
  $labeled=$c.LabeledBy;$labelId=if($labeled){$labeled.GetRuntimeId()-join ','}else{''}
  $vp=$null;$ip=$null;$hasValue=$e.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern,[ref]$vp);$hasInvoke=$e.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern,[ref]$ip)
- return @{runtimeId=$rid;ancestors=$anc;providerPid=$c.ProcessId;nativeHwnd=$hw;nativePid=if($hw){[SaveAs496Native]::Pid($hw)}else{0};nativeInModal=if($hw){InModal $hw $root}else{$false};type=$c.ControlType.ProgrammaticName.Replace('ControlType.','');class=$c.ClassName;name=$c.Name;automationId=$c.AutomationId;enabled=$c.IsEnabled;offscreen=$c.IsOffscreen;hasFocus=$c.HasKeyboardFocus;password=$c.IsPassword;accessKey=$c.AccessKey;framework=$c.FrameworkId;labeledBy=$labelId;valuePattern=$hasValue;readonly=if($hasValue){$vp.Current.IsReadOnly}else{$true};value=if($hasValue -and !$c.IsPassword){$vp.Current.Value}else{$null};invokePattern=$hasInvoke}
+ return @{runtimeId=$rid;ancestors=$anc;providerPid=$c.ProcessId;nativeHwnd=$hw;nativePid=if($hw){[SaveAs496Native]::Pid($hw)}else{0};nativeInModal=if($hw){InModal $hw $root}else{$false};type=$c.ControlType.ProgrammaticName.Replace('ControlType.','');class=$c.ClassName;name=$c.Name;automationId=$c.AutomationId;enabled=$c.IsEnabled;offscreen=$c.IsOffscreen;hasFocus=$c.HasKeyboardFocus;password=$c.IsPassword;accessKey=$c.AccessKey;framework=$c.FrameworkId;labeledBy=$labelId;valuePattern=$hasValue;readonly=if($hasValue){$vp.Current.IsReadOnly}else{$null};readOnlyObservation=if($hasValue){'UIA_VALUE_PATTERN'}else{'UNAVAILABLE_NO_VALUE_PATTERN'};value=if($hasValue -and !$c.IsPassword){$vp.Current.Value}else{$null};invokePattern=$hasInvoke}
 }
 function Snapshot {
  Check
@@ -88,6 +88,7 @@ function Snapshot {
 function Ready([string]$path='', [bool]$initialFocusPending=$false) { $a=Snapshot;if(!$a){return $null};if($initialFocusPending -and ($a.foreground -ne $a.modal.hwnd -or $a.focus.pid -ne $OwnedPid -or !$a.focus.inModal)){return @{audit=$a;ready=$null}};$v=Get-ReadySave496 $a $OwnedPid $ExpectedName $path;return @{audit=$a;ready=$v} }
 function Same($v,$initial){if(!$v -or !$v.ready -or $v.ready.state -cne 'READY' -or $v.ready.fieldId -cne $initial.fieldId -or $v.ready.saveId -cne $initial.saveId){throw 'Owned filename focus/control identity changed before physical input'}}
 try {
+ if($NativeDialogLane -ceq 'WIN32_COMMON_FILE_DIALOG_V1'){. "$PSScriptRoot/win32-lane.ps1";Invoke-Win32Lane496}else{
  $discoveryEnd=[Math]::Min($DeadlineMs,[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()+15000);$v=$null
  while([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() -lt $discoveryEnd){$v=Ready '' $true;if($v -and $v.ready){if($v.ready.state -ceq 'READY'){break};if(!$r.usedAltN){$r.usedAltN=$true;$r.steps+=@{action='Alt+N once after semantic filename and own modal qualification'};Persist;[Windows.Forms.SendKeys]::SendWait('%n')}};Start-Sleep -Milliseconds 100}
  if(!$v -or !$v.ready -or $v.ready.state -cne 'READY'){throw 'Filename field not semantically and physically focus-qualified'}
@@ -104,4 +105,5 @@ try {
  Same (Ready $Target) $initial;Check;$r.pathReadbackMatches=$true;$pattern=$null
  if(!$button.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern,[ref]$pattern)){throw 'Save InvokePattern disappeared'}
  $pattern.Invoke();$r.saveInvoked=$true;$r.nativeSaveInvoked=$true;$r.passed=$true;$r.status='passed'
-}catch{$r.error=$_.Exception.ToString();throw}finally{Persist}
+ }
+}catch{$r.passed=$false;$r.status='failed';$r.error=$_.Exception.ToString();throw}finally{Persist}

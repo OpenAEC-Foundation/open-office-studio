@@ -1,0 +1,44 @@
+{
+  "status": "IMPLEMENTED_FOR_INDEPENDENT_REVIEW_ONLY",
+  "authorization": "Parent integration chat explicitly authorized narrow QA implementation, not a host or live request",
+  "lane": "WIN32_COMMON_FILE_DIALOG_V1",
+  "explicitFutureRequestField": "nativeDialogLane",
+  "allowedOtherLane": "UIA_VALUE_INVOKE_V1 remains strict; no automatic default/fallback",
+  "expectedProcessLifetime": "helper ExpectedCreationTimeUtc must match same actual CIM CreationTimeUtc captured by own app wrapper",
+  "sourceHashes": {
+    "win32-policy.ps1": "92c868f2807e6af2681677d5749e95598edebab0fcf5fa5d8edca75b7bab076c",
+    "win32-lane.ps1": "ba1e1ff3414b65827caed2cd1e8cae41d53072a32c000a6b3f99e52f03e72db5",
+    "win32-policy.test.ps1": "a7905d490c76a48795b3678106a4dbcb5b67be4ff51f19b9eb6e71442bacd01d",
+    "native-saveas.ps1": "1e3f4da21df7cdc755f2cb959c6dfabd8f3324cd07d51c021bc56f72193fc6f8",
+    "policy.mjs": "78019be88c4407204cde553f6b51c7fd24c23490bfeb222b7d697bfeeb3179a1",
+    "run.mjs": "85e2c17ba756c1fb9c7ff924f691aee9a9173eb81f1335fe0954873e3c28598e",
+    "case.mjs": "92ce8ccd9e011eebdba14e589f29af29ef98b13f0c7633344877a7f252e2ad6a",
+    "workflow.yml.disabled": "f863602e6e54040ac6e6f15dc4ccea9a923fe54b746c253e6589caf15528f79c"
+  },
+  "tests": {
+    "node": 19,
+    "oldPureUia": 21,
+    "actualAuditsReadinessMissing": 28,
+    "actualAuditOldUiaRefusals": 28,
+    "syntheticCompleteModels": 4,
+    "syntheticNegativeControls": 38,
+    "cSharpDeclarationsCompiledOnly": 2,
+    "inputAbiBytes": 40,
+    "nativeAPIsCalledLocally": false
+  },
+  "readonlyContracts": {
+    "text": "WM_GETTEXT with SendMessageTimeoutW flags0x23/250ms clipped to existing helper deadline,1024UTF16capacity; exact initial/full-path readback; reject timeout/truncation/invalid counts",
+    "selection": "EM_GETSEL null pointers, packed result <0xffffffff and boundedUTF16selection; fullCtrlA proof before path input",
+    "identity": "owned PID/exe/CIM lifetime + labelled own host/direct nativeEdit/root/style/foreground/focus and nativeSavecaption; no control-ID selection",
+    "dpi": "temporarily set only own helper thread to PER_MONITOR_AWARE_V2 and verify; physical ClientToScreen/clientrect/virtualscreen; restore old thread context in finally",
+    "pointer": "one SendInput absolute physical move; bounded readonly settle; actual physical cursor + exactSaveHWNDhit; fresh full native fence before exactly one leftdown/up batch",
+    "noRescue": "actual focused Edit required; no AltN/SetFocus/AttachThreadInput in Win32 lane",
+    "partialInputCleanup": "Only if API reports exactly one click event inserted, attempt one own LEFTUP, record actual pressed-state afterward and keepFAIL/unknown if unconfirmed; never a second click or functional retry"
+  },
+  "retainedRaw": "Current19-file473079 proof and12-file473036 proof unchanged; current actual observations never receive synthetic readiness data",
+  "functionalGates": "same packet96b/source460/DER signatures/independentPE/version/real-save-UI/exactXML/source-snapshot/fullnormalexit/newPID,25minjob/10mininteraction/60scleanup/6PIDs unchanged",
+  "executionApproved": false,
+  "hostStarted": false,
+  "installerDownloaded": false,
+  "productChanged": false
+}
