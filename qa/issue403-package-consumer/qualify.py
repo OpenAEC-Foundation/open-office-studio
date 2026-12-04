@@ -1,5 +1,5 @@
 """Read-only qualification of exactly one failed install, never a failed build."""
-import hashlib,io,json,pathlib,re,tarfile,zipfile
+import hashlib,io,json,pathlib,re,tarfile,zipfile,stat
 RUN=47318665402;JOB=144992181168;ARTIFACT=15833121505
 H='9f78f61be2fcbf9a10efb2aca5945052b05a277a';S='b1b1d85c6f428fdbdf25763aea6f4bfe56ac174e';TREE='154ec0309b53f7c032788bf7d34ab6bf6b0440c5'
 ZIP_SHA='c7151332e38fb254d1190c25607255d92e8d4dc97b953abf15c8c41cfaf15c09';ZIP_BYTES=74558986
@@ -18,6 +18,7 @@ def qualify_records(run,jobs,artifact,state,request,parts):
     assert len(jobs['jobs'])==1;j=jobs['jobs'][0]
     assert (j['id'],j['run_id'],j['run_attempt'],j['head_sha'],j['status'],j['conclusion'],j['labels'])==(JOB,RUN,1,H,'completed','failure',['ubuntu-22.04'])
     assert artifact['id']==ARTIFACT and artifact['digest']=='sha256:'+ZIP_SHA and artifact['size_in_bytes']==ZIP_BYTES and artifact['workflow_run']['id']==RUN and artifact['workflow_run']['head_sha']==H
+    assert artifact['expired'] is False
     assert request['harness']['source']==H and request['research']=={'source':S,'tree':TREE} and request['typecheck']['receiptSha256']==TC_SHA
     assert state['requestSha256']==sha(parts['request.json']) and state['clock']==json.loads(parts['clock.json'])
     assert state['workPassed'] is False and state['passed'] is False and state['scopeClosed'] is True and state['error']=="('install', 1)"
@@ -70,7 +71,7 @@ def qualify(zip_path,metadata,expected_inventory):
         assert set(names)==set(expected_inventory)
         parts={}
         for name in names:
-            info=z.getinfo(name);assert not info.is_dir() and info.file_size==expected_inventory[name]['bytes'];b=z.read(name);assert sha(b)==expected_inventory[name]['sha256'];parts[name]=b
+            info=z.getinfo(name);assert not info.is_dir() and stat.S_IFMT(info.external_attr>>16) in (0,stat.S_IFREG) and not info.flag_bits&1 and info.file_size==expected_inventory[name]['bytes'];b=z.read(name);assert sha(b)==expected_inventory[name]['sha256'];parts[name]=b
     state=json.loads(parts['state.json']);request=json.loads(parts['request.json'])
     package=qualify_records(metadata['run'],metadata['jobs'],metadata['artifact'],state,request,parts)
     deb=deb_payload(parts['research.deb'])

@@ -1,0 +1,109 @@
+name: Private QA403 existing DEB consumer (closed pending allocation)
+on:
+  workflow_dispatch:
+    inputs:
+      execution_approved:
+        type: boolean
+        default: false
+      approval_b64:
+        type: string
+        default: ''
+      approval_sha256:
+        type: string
+        default: ''
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: qa403-existing-deb-consumer
+  cancel-in-progress: false
+jobs:
+  research:
+    if: inputs.execution_approved == true && github.actor == 'jungle-diff' && github.run_attempt == 1
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    env:
+      APPROVAL_B64: ${{ inputs.approval_b64 }}
+      REQUEST_SHA256: ${{ inputs.approval_sha256 }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Authority, original clock, bounded bootstrap and work
+        id: work
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/qa403-consumer-proof"
+          python3 - <<'PY'
+          import base64,datetime as dt,hashlib,json,os,pathlib,re,time
+          raw=base64.b64decode(os.environ['APPROVAL_B64'],validate=True)
+          assert hashlib.sha256(raw).hexdigest()==os.environ['REQUEST_SHA256']
+          r=json.loads(raw);now=int(time.time()*1000)
+          assert all(r[k] is True for k in ['executionApproved','reviewApproved','allocationApproved'])
+          assert re.fullmatch('[0-9a-f]{32}',r['nonce']) and r['nonce']!='d5f50ed4dd406c36b969d5d7ec04fa33'
+          assert r['schema']=='issue403-no-build-consumer-request-v1' and r['priorAuthorityConsumed'] is True
+          assert r['issuedAtMs']<=r['startedAtMs']
+          assert r['harness']['source']==os.environ['GITHUB_SHA']==os.environ['GITHUB_WORKFLOW_SHA']
+          assert os.environ['GITHUB_WORKFLOW_REF']==r['workflowRef']
+          utc=lambda s:int(dt.datetime.fromisoformat(s.replace('Z','+00:00')).timestamp()*1000)
+          start=r['startedAtMs'];assert start<=now<=r['startNotAfterMs']<=utc('2026-12-04T14:18:00Z')
+          c={'startedAtMs':start,'prep':min(start+7*60000,utc('2026-12-04T14:40:00Z')),'work':min(start+22*60000,utc('2026-12-04T14:40:00Z')),'cleanup':min(start+27*60000,utc('2026-12-04T14:50:00Z')),'upload':min(start+30*60000,utc('2026-12-04T14:55:00Z'))};assert now<c['work']
+          root=pathlib.Path(os.environ['RUNNER_TEMP']);(root/'qa403-request.json').write_bytes(raw);(root/'qa403-clock.json').write_text(json.dumps(c));(root/'qa403-consumer-proof/request.json').write_bytes(raw);(root/'qa403-consumer-proof/clock.json').write_text(json.dumps(c))
+          PY
+          WORK_SECONDS=$(python3 -c 'import json,os,time;print(max(1,(json.load(open(os.environ["RUNNER_TEMP"]+"/qa403-clock.json"))["work"]-int(time.time()*1000))//1000))')
+          set +e
+          setsid timeout --signal=TERM --kill-after=8s "$WORK_SECONDS" bash -eu -c '
+            git init --quiet "$RUNNER_TEMP/qa403-harness"
+            git -C "$RUNNER_TEMP/qa403-harness" remote add origin https://github.com/OpenAEC-Foundation/open-office-studio.git
+            git -C "$RUNNER_TEMP/qa403-harness" fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+            git -C "$RUNNER_TEMP/qa403-harness" checkout --detach "$GITHUB_SHA"
+            python3 "$RUNNER_TEMP/qa403-harness/qa/issue403-package-consumer/controller.py" --request "$RUNNER_TEMP/qa403-request.json" --clock "$RUNNER_TEMP/qa403-clock.json" --output "$RUNNER_TEMP/qa403-consumer-proof"
+          ' > "$RUNNER_TEMP/qa403-consumer-proof/bootstrap.log" 2>&1
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+      - name: Own scope cleanup without resetting clock
+        id: cleanup
+        if: always() && steps.work.outcome == 'success'
+        shell: bash
+        run: |
+          set -eu
+          seconds=$(python3 -c 'import json,os,time;print(max(1,(json.load(open(os.environ["RUNNER_TEMP"]+"/qa403-clock.json"))["cleanup"]-int(time.time()*1000))//1000))')
+          timeout --signal=TERM --kill-after=5s "$seconds" python3 "$RUNNER_TEMP/qa403-harness/qa/issue403-package-consumer/controller.py" --request "$RUNNER_TEMP/qa403-request.json" --clock "$RUNNER_TEMP/qa403-clock.json" --output "$RUNNER_TEMP/qa403-consumer-proof" --cleanup
+      - name: Original remaining upload authority
+        id: upload_budget
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json,os,pathlib,time
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'qa403-clock.json'
+          if p.exists():
+            c=json.loads(p.read_bytes());m=min(5,(c['upload']-int(time.time()*1000))//60000-1)
+            if m>=1:
+              with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('minutes='+str(m)+'\n')
+          PY
+      - name: Preserve exact package and proof inside original clock
+        id: proof
+        if: always() && steps.upload_budget.outputs.minutes != ''
+        timeout-minutes: ${{ fromJSON(steps.upload_budget.outputs.minutes || '1') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa403-existing-deb-consumer
+          path: ${{ runner.temp }}/qa403-consumer-proof
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+      - name: Truthful final status
+        if: always()
+        shell: bash
+        env:
+          WORK_STATUS: ${{ steps.work.outputs.status }}
+          CLEANUP_STATUS: ${{ steps.cleanup.outcome }}
+          PROOF_STATUS: ${{ steps.proof.outcome }}
+        run: |
+          test "$WORK_STATUS" = 0
+          test "$CLEANUP_STATUS" = success
+          test "$PROOF_STATUS" = success
+          python3 - <<'PY'
+          import json,os,time
+          r=json.load(open(os.environ['RUNNER_TEMP']+'/qa403-consumer-proof/state.json'))
+          assert r['passed'] and int(time.time()*1000)<=r['clock']['upload']
+          PY
