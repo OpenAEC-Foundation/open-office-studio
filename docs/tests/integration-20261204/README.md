@@ -2,7 +2,17 @@
 
 The latest explicit user direction sets a HARD STOP at **15:25 Europe/Amsterdam (14:25 UTC)**, superseding the earlier 16:00 limit. Wind down at 15:10 and preserve evidence/clean up at 15:20. Earlier times in the historical checkpoints below are obsolete. No tag, release, publication or automatic resumption is authorized; the other computer remains release owner.
 
-## Current checkpoint: 4 December, 13:33 UTC
+## Final audited test results: 4 December, 14:00 UTC
+
+Both final Linux runs passed their bounded independent evidence audits. Native380 run47346728260 on released49.6 completed the chord render/selection/edit/UndoRedo/save/full owned exit/fresh-process reopen case: five saved XLSX states preserve the source objects/styles and the original chord is visible in both retained PNGs. Four transport close replies remain lost/commandPassfalse; normal exit is established independently by four real owned wait0/exit0/noSignal receipts. This is not currentmain49.7, SXC, general image/control, native print or PDF acceptance.
+
+Research403 run47346864815 completed both ordinary and history arms. The independent audit confirms six complete zero-loss save chains, eight saved/reopened PPTX checkpoints with exact title/Undo/Redo content and unchanged other package parts, four actual native frontend/resource bindings, and four normal exit/newPID lifetimes. Verdict remains **NOT_REPRODUCED**: it is instrumented B1 source, not a causal product repair or proof that ordinary main cannot intermittently fail. The original issue remains open; no actual failing exception-stack route was exercised today.
+
+Windows release49.6 default-template qualification remains blocked by the mandatory five-second pre-input baseline timeout before installation. Mac release49.6 independently completed ordinary Backspace and one exact saved DOCX, then stopped at bounded OCR acquisition before Undo; the complete word/history/lifecycle case remains unaccepted. Both failures and all older originals are preserved. Ordinary49.7 local Windows three-module practice and the current-source browser checks remain separately valid within their documented scope.
+
+`current-checkpoint/final-handoff.json` contains exact pins, PASS/FAIL/NOTRUN boundaries, remaining work and cleanup limits. Full evidence stays on this dedicated proof branch. Only a small documentation handoff is eligible for the canonical integration branch; private observer/driver/workflow code is not being merged into product main. No additional test host or automatic retry is authorized for this round.
+
+## Earlier checkpoint: 4 December, 13:33 UTC
 
 Integration remains `codex/integratie-2026-11-16` at `43d5ed059a37ee813d514f3a16bd9b4a37d3342e`, with the exact tree of main `c680282f1eed89f796806953427564d833cd0942`. No new reviewed product correction has been established by the research attempts, so these QA consumers and observer experiments are not product merge candidates.
 

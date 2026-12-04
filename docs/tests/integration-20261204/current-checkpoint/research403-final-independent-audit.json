@@ -1,0 +1,465 @@
+{
+  "schema": "independent-issue403-actual-private-linux-proof-audit-v1",
+  "recordedAtUtc": "2026-12-04T13:53:45.120437+00:00",
+  "status": "PASS_BOUNDED_ACTUAL_INSTRUMENTED_LINUX_TWO_ARMS_NOT_REPRODUCED",
+  "run": 47346864815,
+  "job": 145088766086,
+  "attempt": 1,
+  "jobIdentityProvenance": "Root authenticated status handoff; no reviewer freshAPI. Artifact original producerAPIrecords refer to47318665402, not newconsumer.",
+  "wholeProof": {
+    "bytes": 15685121,
+    "sha256": "459a7ac3487f4a2e1d21584b7865ed65e8e6e461972f14ee8ef52d0116b2d8e1",
+    "CRCFiles": 86,
+    "allUnpackedBytesMatch": true
+  },
+  "requestSha256": "1a0ab57f6bbcb75068dc9b63d476081a79bd85ec28d3ec8d38e0b6e7a1586603",
+  "harness": {
+    "commit": "ea2bca92f0e700a4a6306c99e941a7004dc38729",
+    "tree": "5a509aac31e3ef4d51c7c0e8a9fb98926d1bdaf6",
+    "manifestSha256": "e8101d418db76ebecf1782eefca7d9f1cb8bcf36cfa7d9866a13bcd7215d7900",
+    "sourcePureReviewSHA256": "4bc65caa1456e5723e21b15cbd136cf2bbf1262fa336929f95e5984e6a1d064c"
+  },
+  "research": {
+    "source": "b1b1d85c6f428fdbdf25763aea6f4bfe56ac174e",
+    "tree": "154ec0309b53f7c032788bf7d34ab6bf6b0440c5",
+    "base": "c7af5fa2f819170377308043476acc8090b76884",
+    "instrumented": true,
+    "privateIdentity": true,
+    "plainMainAcceptance": false
+  },
+  "package": {
+    "name": "open-office-studio-qa403-save-research",
+    "sha256": "d1b95823ccecf02e54cef46a2ed14cccd50a906a45c58d2a36c286008a8638c3",
+    "ELFSha256": "5678d06ccbab32ae5b7baaba753cf26630f381d36e69d57a69d68c549a678bae",
+    "source": {
+      "source": "b1b1d85c6f428fdbdf25763aea6f4bfe56ac174e",
+      "tree": "154ec0309b53f7c032788bf7d34ab6bf6b0440c5"
+    }
+  },
+  "findings": [],
+  "actualChecks": {
+    "authorityClock": {
+      "startedAtMs": 1796391917115,
+      "prep": 1796392337115,
+      "work": 1796393237115,
+      "cleanup": 1796393537115,
+      "upload": 1796393717115
+    },
+    "all29StageExits0": true,
+    "stockPayloadAnd4ProtectedCopies": true,
+    "APTListsIdenticalAfterUpdatePolicyInstall": true,
+    "driverQualification": {
+      "version": "2.1.0",
+      "ownRootCargoListExact": true,
+      "successfulLockedInstallRequired": true,
+      "binary": {
+        "path": "/home/runner/work/_temp/qa403-consumer-work/driver/bin/tauri-driver",
+        "resolved": "/home/runner/work/_temp/qa403-consumer-work/driver/bin/tauri-driver",
+        "which": "/home/runner/work/_temp/qa403-consumer-work/driver/bin/tauri-driver",
+        "expected": "/home/runner/work/_temp/qa403-consumer-work/driver/bin/tauri-driver",
+        "binEntries": [
+          "tauri-driver"
+        ],
+        "regular": true,
+        "symlink": false,
+        "uid": 1001,
+        "runnerUID": 1001,
+        "mode": 493,
+        "stable": true,
+        "statBracket": {
+          "before": {
+            "st_dev": 2049,
+            "st_ino": 9298494,
+            "st_mode": 33261,
+            "st_uid": 1001,
+            "st_gid": 1001,
+            "st_size": 2395872,
+            "st_mtime_ns": 1796392011532314605,
+            "st_ctime_ns": 1796392011565314840
+          },
+          "openedFD": {
+            "st_dev": 2049,
+            "st_ino": 9298494,
+            "st_mode": 33261,
+            "st_uid": 1001,
+            "st_gid": 1001,
+            "st_size": 2395872,
+            "st_mtime_ns": 1796392011532314605,
+            "st_ctime_ns": 1796392011565314840
+          },
+          "afterFD": {
+            "st_dev": 2049,
+            "st_ino": 9298494,
+            "st_mode": 33261,
+            "st_uid": 1001,
+            "st_gid": 1001,
+            "st_size": 2395872,
+            "st_mtime_ns": 1796392011532314605,
+            "st_ctime_ns": 1796392011565314840
+          },
+          "afterPath": {
+            "st_dev": 2049,
+            "st_ino": 9298494,
+            "st_mode": 33261,
+            "st_uid": 1001,
+            "st_gid": 1001,
+            "st_size": 2395872,
+            "st_mtime_ns": 1796392011532314605,
+            "st_ctime_ns": 1796392011565314840
+          }
+        },
+        "bytes": 2395872,
+        "sha256": "2162ac4bcd92e79a55d85240bbe9c3836f0e1f73b87c23874564f9be788db56b",
+        "elfAMD64": true
+      }
+    },
+    "frontends": 4,
+    "runtimeIndexSHA256": "217021abf9dcebbd90e84031fa95c67fe2dcb668bf1f35cf8305d8cf83dc8230",
+    "moduleSHA256": "fabcf6fa3a3ff604a1176caba97a9c82809c8b26f9d8dd44f370da6a88f92651",
+    "arms": [
+      {
+        "name": "ordinary",
+        "saveCalls": 2,
+        "traceRows": 42,
+        "traceBytes": 3955,
+        "zeroLoss": true,
+        "lifetimes": [
+          {
+            "nativeApi": "o2",
+            "nativeHandle": "o1",
+            "facadeApi": "o6",
+            "facadeHandle": "o5",
+            "document": "o7",
+            "renderer": "o8",
+            "sdkSave": 10,
+            "mapping": "invocation-derived, not object-identity equality",
+            "serialize": 6,
+            "nativeWrite": 17,
+            "storageOwner": "o3"
+          },
+          {
+            "nativeApi": "o2",
+            "nativeHandle": "o1",
+            "facadeApi": "o6",
+            "facadeHandle": "o5",
+            "document": "o7",
+            "renderer": "o8",
+            "sdkSave": 31,
+            "mapping": "invocation-derived, not object-identity equality",
+            "serialize": 27,
+            "nativeWrite": 38,
+            "storageOwner": "o3"
+          }
+        ],
+        "checkpoints": [
+          {
+            "label": "before",
+            "sha256": "3767aafa060420897ee6d2395e7e469ed382699dd4a84ac653f14144c4f971f4",
+            "title": "Een mooi woord",
+            "changedParts": []
+          },
+          {
+            "label": "deleted",
+            "sha256": "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae",
+            "title": "Een mooi ",
+            "changedParts": [
+              "ppt/slides/slide1.xml"
+            ]
+          },
+          {
+            "label": "fresh-reopen",
+            "sha256": "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae",
+            "title": "Een mooi ",
+            "changedParts": [
+              "ppt/slides/slide1.xml"
+            ]
+          }
+        ],
+        "frontend": [
+          {
+            "label": "edited",
+            "process": {
+              "pid": 4586,
+              "start": "96904",
+              "exe": "/usr/bin/open-office-studio"
+            },
+            "indexSHA256": "217021abf9dcebbd90e84031fa95c67fe2dcb668bf1f35cf8305d8cf83dc8230",
+            "moduleSHA256": "fabcf6fa3a3ff604a1176caba97a9c82809c8b26f9d8dd44f370da6a88f92651"
+          },
+          {
+            "label": "reopened",
+            "process": {
+              "pid": 4659,
+              "start": "97421",
+              "exe": "/usr/bin/open-office-studio"
+            },
+            "indexSHA256": "217021abf9dcebbd90e84031fa95c67fe2dcb668bf1f35cf8305d8cf83dc8230",
+            "moduleSHA256": "fabcf6fa3a3ff604a1176caba97a9c82809c8b26f9d8dd44f370da6a88f92651"
+          }
+        ],
+        "newPID": 4659,
+        "negativeRendererMutationRejected": true
+      },
+      {
+        "name": "history",
+        "saveCalls": 4,
+        "traceRows": 84,
+        "traceBytes": 7797,
+        "zeroLoss": true,
+        "lifetimes": [
+          {
+            "nativeApi": "o2",
+            "nativeHandle": "o1",
+            "facadeApi": "o6",
+            "facadeHandle": "o5",
+            "document": "o7",
+            "renderer": "o8",
+            "sdkSave": 10,
+            "mapping": "invocation-derived, not object-identity equality",
+            "serialize": 6,
+            "nativeWrite": 17,
+            "storageOwner": "o3"
+          },
+          {
+            "nativeApi": "o2",
+            "nativeHandle": "o1",
+            "facadeApi": "o6",
+            "facadeHandle": "o5",
+            "document": "o7",
+            "renderer": "o8",
+            "sdkSave": 31,
+            "mapping": "invocation-derived, not object-identity equality",
+            "serialize": 27,
+            "nativeWrite": 38,
+            "storageOwner": "o3"
+          },
+          {
+            "nativeApi": "o2",
+            "nativeHandle": "o1",
+            "facadeApi": "o6",
+            "facadeHandle": "o5",
+            "document": "o7",
+            "renderer": "o8",
+            "sdkSave": 52,
+            "mapping": "invocation-derived, not object-identity equality",
+            "serialize": 48,
+            "nativeWrite": 59,
+            "storageOwner": "o3"
+          },
+          {
+            "nativeApi": "o2",
+            "nativeHandle": "o1",
+            "facadeApi": "o6",
+            "facadeHandle": "o5",
+            "document": "o7",
+            "renderer": "o8",
+            "sdkSave": 73,
+            "mapping": "invocation-derived, not object-identity equality",
+            "serialize": 69,
+            "nativeWrite": 80,
+            "storageOwner": "o3"
+          }
+        ],
+        "checkpoints": [
+          {
+            "label": "before",
+            "sha256": "3767aafa060420897ee6d2395e7e469ed382699dd4a84ac653f14144c4f971f4",
+            "title": "Een mooi woord",
+            "changedParts": []
+          },
+          {
+            "label": "deleted",
+            "sha256": "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae",
+            "title": "Een mooi ",
+            "changedParts": [
+              "ppt/slides/slide1.xml"
+            ]
+          },
+          {
+            "label": "fresh-reopen",
+            "sha256": "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae",
+            "title": "Een mooi ",
+            "changedParts": [
+              "ppt/slides/slide1.xml"
+            ]
+          },
+          {
+            "label": "undo",
+            "sha256": "3767aafa060420897ee6d2395e7e469ed382699dd4a84ac653f14144c4f971f4",
+            "title": "Een mooi woord",
+            "changedParts": []
+          },
+          {
+            "label": "redo",
+            "sha256": "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae",
+            "title": "Een mooi ",
+            "changedParts": [
+              "ppt/slides/slide1.xml"
+            ]
+          }
+        ],
+        "frontend": [
+          {
+            "label": "edited",
+            "process": {
+              "pid": 4739,
+              "start": "97796",
+              "exe": "/usr/bin/open-office-studio"
+            },
+            "indexSHA256": "217021abf9dcebbd90e84031fa95c67fe2dcb668bf1f35cf8305d8cf83dc8230",
+            "moduleSHA256": "fabcf6fa3a3ff604a1176caba97a9c82809c8b26f9d8dd44f370da6a88f92651"
+          },
+          {
+            "label": "reopened",
+            "process": {
+              "pid": 4812,
+              "start": "98179",
+              "exe": "/usr/bin/open-office-studio"
+            },
+            "indexSHA256": "217021abf9dcebbd90e84031fa95c67fe2dcb668bf1f35cf8305d8cf83dc8230",
+            "moduleSHA256": "fabcf6fa3a3ff604a1176caba97a9c82809c8b26f9d8dd44f370da6a88f92651"
+          }
+        ],
+        "newPID": 4812,
+        "negativeRendererMutationRejected": true
+      }
+    ],
+    "protocol": {
+      "ordinary": {
+        "actionRequests": 8,
+        "focusResult": "application",
+        "keyDowns": [
+          [],
+          [
+            "\ue011"
+          ],
+          [
+            "\ue010"
+          ],
+          [
+            "\ue009",
+            "s"
+          ],
+          [
+            "\ue009",
+            "\ue003"
+          ],
+          [
+            "\ue009",
+            "s"
+          ],
+          [],
+          []
+        ]
+      },
+      "history": {
+        "actionRequests": 12,
+        "focusResult": "application",
+        "keyDowns": [
+          [],
+          [
+            "\ue011"
+          ],
+          [
+            "\ue010"
+          ],
+          [
+            "\ue009",
+            "s"
+          ],
+          [
+            "\ue009",
+            "\ue003"
+          ],
+          [
+            "\ue009",
+            "s"
+          ],
+          [
+            "\ue009",
+            "z"
+          ],
+          [
+            "\ue009",
+            "s"
+          ],
+          [
+            "\ue009",
+            "y"
+          ],
+          [
+            "\ue009",
+            "s"
+          ],
+          [],
+          []
+        ]
+      }
+    },
+    "saveInvocations": 6,
+    "allFullTracesCompleteZeroLoss": true,
+    "errors": [],
+    "normalExit": [
+      {
+        "pid": 4586,
+        "launcherPID": 4581,
+        "exitCode": 0,
+        "started": 1796392015.199791,
+        "ended": 1796392020.2207768
+      },
+      {
+        "pid": 4659,
+        "launcherPID": 4656,
+        "exitCode": 0,
+        "started": 1796392020.3713222,
+        "ended": 1796392023.7146308
+      },
+      {
+        "pid": 4739,
+        "launcherPID": 4734,
+        "exitCode": 0,
+        "started": 1796392024.119487,
+        "ended": 1796392027.797232
+      },
+      {
+        "pid": 4812,
+        "launcherPID": 4809,
+        "exitCode": 0,
+        "started": 1796392027.952485,
+        "ended": 1796392031.207099
+      }
+    ],
+    "priorExitBeforeFreshPID": true,
+    "sourceFixtureUnchanged": true,
+    "scopeCleanupClosedNoRemaining": true,
+    "cleanupCompletedAtMs": 1796392032719
+  },
+  "visualReview": {
+    "ordinary": {
+      "sha256": "2957be60a5bdb11e270d8958794bd0f1bbf49608e0e1298b0592c9f12e6202ea",
+      "observed": "Een mooi visible; woord absent; subtitle visible. Font-substitution info Calibri to Carlito present; no general font/layout acceptance."
+    },
+    "history": {
+      "sha256": "696da18a02139f8d0f07e02e50f138f18dbc71b2ed02cb143a9d206ec69b3564",
+      "observed": "Een mooi visible; woord absent; subtitle visible. Font-substitution info Calibri to Carlito present; no general font/layout acceptance."
+    }
+  },
+  "conclusions": [
+    "Both ordinary delete/save and history delete/Undo/Redo/save arms completed with sourcefixture d317/before3767/after6995 and freshPIDreopen. HistoryUndo byte-identical3767. Only slide1.xml title text changes; every other uncompressed packagepart stays byte-identicalbaseline.",
+    "Raw traces independently replayed through exact reviewed pure verify_trace/sdk_invocation: ordinary42rows/2saves/history84rows/4saves; contiguousseqs,complete/enabled,notstopped,lost0,noerror. Native-ready handle mapped to facade via strict nestedinvocation; same doc/renderer lifetime,no prior disposal and exact storage/native statuses. PositiveSDKenter/exit proves realhookcoverage. Corruptedactualrenderer negative rejected ineacharm.",
+    "All4contexts capture passiveGET200/no redirects on same tauriorigin, actual439Bindex and3416075Bmodule matching pinnedproducer. FrontendPID joins launcher/procidentity; prebundle981d separate from actualindex2170.",
+    "InstalledELF hash/privatepackage verified by frozencontroller/native/launcher source and successful exits. Report retains actualprocess exe/start/PID plus actualcommand/waitreceipt. No second fullinstalledELFcopy or perPIDexe bytes retained, so no independent rehash of a retained liveprocessbinary claimed.",
+    "Four actuallauncherwaits exit0/no forwarded signals; each arm priorprocess ends before newPIDstarts. Native ownProcessesClosed/sourceUnchanged; globalscopeclosed/remainingempty and ownpackageuninstall0. No broad residualfilesysteminventory claimed."
+  ],
+  "limits": [
+    "One instrumentedB1 Linuxhost/two fixedarms, not plain currentmain, oldC3 or crossplatform acceptance. B1 upstreamchanges and observer/privateoverlay/timing may mask intermittence.",
+    "No unreachable/saveBytes error reproduced, so actualfullerrorstack/trapqualification route not exercised. InternalWASMinvariant/priorcause/intermittence OPEN. HealthyIDs rule out only observed disposal/identitybreak on these successful invocations.",
+    "Original473186failedinstall and laterinfra/driver/parserFAILs remainFAIL. No productfix/issue403closure or permission to broaden/retry trials.",
+    "Reviewer reusedrootonceZIP, priorqualifiedsource/package; noAPI/network/download/SDK/app/ELF/native/build/host/CUA/CI executed. Onlyown.localfiles."
+  ],
+  "auditDriverNote": "Final report wrapper initially hit None data in a protocol metadata row; fixed own pure summarization with data-or-empty. No app/proof changed; core actual-replay already completed successfully.",
+  "ownEvidence": {
+    "actual-replay.json": "6c8b82a81137289e033a40abb359c97dbbb2a75592db16c2b125963fbfdcd38b",
+    "inventory.json": "c9371de2f0ee1e182c4c61ebb82369ffe50e353fa34d6a0e8f08e0165c84d361"
+  }
+}

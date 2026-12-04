@@ -1,0 +1,324 @@
+{
+  "status": "PASS_BOUNDED_RELEASED496_NATIVE380_AFTER_ARTIFACT_AUDIT",
+  "binding": {
+    "run": 47346728260,
+    "job": 145088267269,
+    "attempt": 1,
+    "activation": "84f51c34f3bf0f03590522e74255d50735be2af2",
+    "qaCode": "1616e7f12fbe2f14a5c84f4e09cfa86b9accffbe",
+    "artifactId": 15848610648,
+    "artifactBytes": 713950,
+    "artifactZipSha256": "65abffdfd2f33f10b157e3fcb61612163dcb216446586d7a9985347475dc9674",
+    "artifactExpiry": "2027-03-04T13:44:29Z",
+    "officialRunConclusion": "success",
+    "officialJobConclusion": "success",
+    "nativeStatus": "passed-native-case-awaiting-artifact-audit",
+    "reportPath": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-linux-chord380-fields-native-20261204\\.local\\linux380-allocation7-proof\\unpacked\\linux-chord380-native\\report.json",
+    "reportSha256": "976cb8dcf3b28ee4d217101a98d63d341a29f341285f06a1ab623b381753420b",
+    "collectedUTC": "2026-12-04T13:48:54.376056+00:00"
+  },
+  "application": {
+    "commit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+    "tree": "81857cb3072bd83259e61a71314b2f33e4ea312a",
+    "version": "2026.49.6",
+    "id": "org.openaec.office-studio",
+    "name": "Open Office Studio",
+    "executable": "/usr/bin/open-office-studio"
+  },
+  "release": {
+    "tag": "v2026.49.6",
+    "assetId": 830795057,
+    "assetName": "Open.Office.Studio_2026.49.6_amd64.deb",
+    "bytes": 74280926,
+    "sha256": "30a830a8943e464dccf34c0afe3df717936e95c51304c456b2e961ff7630f298",
+    "createdAt": "2026-12-04T06:21:31Z",
+    "updatedAt": "2026-12-04T06:21:33Z",
+    "producerRun": 47271903268,
+    "attempt": 1,
+    "linuxJob": 144837109193,
+    "publishJob": 144864427895
+  },
+  "sourceFixtureSha256": "7b3410fa3b5cb0897bf6a4caf61390e65199aa5e9f5c1f95f3025c49932c1196",
+  "frozenQaFiles": 60,
+  "xmlCheckpoints": [
+    {
+      "name": "preflight-saved",
+      "stage": "preflight",
+      "actualSHA256": "4ff7106852d4876e3f3ef64db9028824f9e52a45c61430e5c0b6c855c60aacdc",
+      "H1": {
+        "value": "QA380_PREFLIGHT",
+        "formula": null,
+        "kind": "inlineStr",
+        "style": "0"
+      },
+      "I1": null,
+      "objectsStylesCellsAndLinksUnchanged": true
+    },
+    {
+      "name": "preflight-reopened",
+      "stage": "preflight",
+      "actualSHA256": "4ff7106852d4876e3f3ef64db9028824f9e52a45c61430e5c0b6c855c60aacdc",
+      "H1": {
+        "value": "QA380_PREFLIGHT",
+        "formula": null,
+        "kind": "inlineStr",
+        "style": "0"
+      },
+      "I1": null,
+      "objectsStylesCellsAndLinksUnchanged": true
+    },
+    {
+      "name": "core-before",
+      "stage": "source",
+      "actualSHA256": "abdc70afc33115e8eaed0e07f95c8937368ff47bf1c6db4b70fc3f149b4f93a1",
+      "H1": null,
+      "I1": null,
+      "objectsStylesCellsAndLinksUnchanged": true
+    },
+    {
+      "name": "chord-edited",
+      "stage": "edited",
+      "actualSHA256": "e01e5a93cd75677d2b5e78e3d8c18727ff40348bb5c450bea02ad9f2eaf63e84",
+      "H1": {
+        "value": "QA_CHORD_380",
+        "formula": null,
+        "kind": "inlineStr",
+        "style": "0"
+      },
+      "I1": {
+        "value": "42",
+        "formula": "40+2",
+        "kind": "n",
+        "style": "0"
+      },
+      "objectsStylesCellsAndLinksUnchanged": true
+    },
+    {
+      "name": "chord-reopened",
+      "stage": "reopened",
+      "actualSHA256": "e01e5a93cd75677d2b5e78e3d8c18727ff40348bb5c450bea02ad9f2eaf63e84",
+      "H1": {
+        "value": "QA_CHORD_380",
+        "formula": null,
+        "kind": "inlineStr",
+        "style": "0"
+      },
+      "I1": {
+        "value": "42",
+        "formula": "40+2",
+        "kind": "n",
+        "style": "0"
+      },
+      "objectsStylesCellsAndLinksUnchanged": true
+    }
+  ],
+  "lifetimes": [
+    {
+      "pid": 4598,
+      "exitCode": 0,
+      "normalExit": true,
+      "forwardedSignals": [],
+      "closeDriverCommandPass": false,
+      "originalCloseReply": {
+        "status": "REPLY_LOST_AFTER_VERIFIED_CLOSE_REQUEST",
+        "commandPass": false,
+        "webdriverError": "unknown error",
+        "originalError": "Error: {\"value\":{\"error\":\"unknown error\",\"message\":\"\",\"stacktrace\":\"\"}}",
+        "originalStack": "Error: {\"value\":{\"error\":\"unknown error\",\"message\":\"\",\"stacktrace\":\"\"}}\n    at request (file:///home/runner/work/open-office-studio/open-office-studio/qa/native-linux-chord380/controller.mjs:30:87)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async Object.closeNormally (file:///home/runner/work/open-office-studio/open-office-studio/qa/native-linux-chord380/controller.mjs:58:6)\n    at async file:///home/runner/work/open-office-studio/open-office-studio/qa/native-linux-chord380/native.mjs:72:120"
+      }
+    },
+    {
+      "pid": 4678,
+      "exitCode": 0,
+      "normalExit": true,
+      "forwardedSignals": [],
+      "closeDriverCommandPass": false,
+      "originalCloseReply": {
+        "status": "REPLY_LOST_AFTER_VERIFIED_CLOSE_REQUEST",
+        "commandPass": false,
+        "webdriverError": "unknown error",
+        "originalError": "Error: {\"value\":{\"error\":\"unknown error\",\"message\":\"\",\"stacktrace\":\"\"}}",
+        "originalStack": "Error: {\"value\":{\"error\":\"unknown error\",\"message\":\"\",\"stacktrace\":\"\"}}\n    at request (file:///home/runner/work/open-office-studio/open-office-studio/qa/native-linux-chord380/controller.mjs:30:87)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async Object.closeNormally (file:///home/runner/work/open-office-studio/open-office-studio/qa/native-linux-chord380/controller.mjs:58:6)\n    at async file:///home/runner/work/open-office-studio/open-office-studio/qa/native-linux-chord380/native.mjs:73:198"
+      }
+    },
+    {
+      "pid": 4752,
+      "exitCode": 0,
+      "normalExit": true,
+      "forwardedSignals": [],
+      "closeDriverCommandPass": false,
+      "originalCloseReply": {
+        "status": "REPLY_LOST_AFTER_VERIFIED_CLOSE_REQUEST",
+        "commandPass": false,
+        "webdriverError": "unknown error",
+        "originalError": "Error: {\"value\":{\"error\":\"unknown error\",\"message\":\"\",\"stacktrace\":\"\"}}",
+        "originalStack": "Error: {\"value\":{\"error\":\"unknown error\",\"message\":\"\",\"stacktrace\":\"\"}}\n    at request (file:///home/runner/work/open-office-studio/open-office-studio/qa/native-linux-chord380/controller.mjs:30:87)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async Object.closeNormally (file:///home/runner/work/open-office-studio/open-office-studio/qa/native-linux-chord380/controller.mjs:58:6)\n    at async file:///home/runner/work/open-office-studio/open-office-studio/qa/native-linux-chord380/native.mjs:81:77"
+      }
+    },
+    {
+      "pid": 4832,
+      "exitCode": 0,
+      "normalExit": true,
+      "forwardedSignals": [],
+      "closeDriverCommandPass": false,
+      "originalCloseReply": {
+        "status": "REPLY_LOST_AFTER_VERIFIED_CLOSE_REQUEST",
+        "commandPass": false,
+        "webdriverError": "unknown error",
+        "originalError": "Error: {\"value\":{\"error\":\"unknown error\",\"message\":\"\",\"stacktrace\":\"\"}}",
+        "originalStack": "Error: {\"value\":{\"error\":\"unknown error\",\"message\":\"\",\"stacktrace\":\"\"}}\n    at request (file:///home/runner/work/open-office-studio/open-office-studio/qa/native-linux-chord380/controller.mjs:30:87)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async Object.closeNormally (file:///home/runner/work/open-office-studio/open-office-studio/qa/native-linux-chord380/controller.mjs:58:6)\n    at async file:///home/runner/work/open-office-studio/open-office-studio/qa/native-linux-chord380/native.mjs:82:193"
+      }
+    }
+  ],
+  "actualPreflight": {
+    "status": "passed-real-focus-type-save-normalwait0-newPID-reopen",
+    "pids": [
+      4598,
+      4678
+    ]
+  },
+  "actualCore": {
+    "status": "passed-source-geometry-edit-UndoRedo-save-normalwait0-newPID-reopen-XML",
+    "pids": [
+      4752,
+      4832
+    ]
+  },
+  "sourceUnchanged": true,
+  "visualAudit": [
+    {
+      "name": "chord-before.png",
+      "sha256": "a6e3dc1bf4acfbdf37baa75022d76d06702c984295c0fda39057f6d959c73c91",
+      "bytes": 116383,
+      "actuallyViewed": true,
+      "observation": "Real native Suite window and same visible light-blue curved chord with straight diagonal closing edge at upper grid before/fresh reopen. No square/grey placeholder. Object not occluded. H1 marker clipped by cell width in screenshot; full text proven by UI readback+XML, I1 result42 visible. Expected unsupported controls toast visible; no all-controls/general-image acceptance."
+    },
+    {
+      "name": "chord-reopened.png",
+      "sha256": "70838c220fc0f272254efe9d329d9af7e9662288aa8368d60e4cac23089ecde2",
+      "bytes": 117985,
+      "actuallyViewed": true,
+      "observation": "Real native Suite window and same visible light-blue curved chord with straight diagonal closing edge at upper grid before/fresh reopen. No square/grey placeholder. Object not occluded. H1 marker clipped by cell width in screenshot; full text proven by UI readback+XML, I1 result42 visible. Expected unsupported controls toast visible; no all-controls/general-image acceptance."
+    }
+  ],
+  "cleanup": {
+    "ownedApplicationExited": true,
+    "driverExited": true,
+    "residualProfileProcesses": [],
+    "finishedAt": 1796392082070,
+    "insideReserve": true,
+    "ownedProfileDisposed": true
+  },
+  "budget": {
+    "jobStart": 1796391879000,
+    "workDeadline": 1796392925255,
+    "cleanupDeadline": 1796393259000,
+    "uploadDeadline": 1796393379000
+  },
+  "authority": "Allocation7 CONSUMED; no retry/newhost/code/auto-resume",
+  "previousFailures": "All old runs and77field counterexample retained; no retroPASS",
+  "limits": [
+    "Released49.6/460 only; not current main49.7",
+    "Already converted XLSX only; not SXC import/converter acceptance",
+    "One original chord render plus bounded edit/UndoRedo/save/newPID/source XML; not PDF/print/all-controls/fonts/general-image/full-layout acceptance"
+  ],
+  "localCleanup": "Own watch22778 completedexit0; no local GUI/CUA/capture session initialized",
+  "recordedUTC": "2026-12-04T13:51:49.280988+00:00",
+  "actualVisibleValues": [
+    {
+      "stage": "source",
+      "C13": "Note attached",
+      "H1": "",
+      "I1": ""
+    },
+    {
+      "stage": "preflight",
+      "C13": "Note attached",
+      "H1": "QA380_PREFLIGHT",
+      "I1": ""
+    },
+    {
+      "stage": "preflight",
+      "C13": "Note attached",
+      "H1": "QA380_PREFLIGHT",
+      "I1": ""
+    },
+    {
+      "stage": "source",
+      "C13": "Note attached",
+      "H1": "",
+      "I1": ""
+    },
+    {
+      "stage": "edited",
+      "C13": "Note attached",
+      "H1": "QA_CHORD_380",
+      "I1": "=40+2"
+    },
+    {
+      "stage": "undo",
+      "C13": "Note attached",
+      "H1": "",
+      "I1": "=40+2"
+    },
+    {
+      "stage": "edited",
+      "C13": "Note attached",
+      "H1": "QA_CHORD_380",
+      "I1": "=40+2"
+    },
+    {
+      "stage": "reopened",
+      "C13": "Note attached",
+      "H1": "QA_CHORD_380",
+      "I1": "=40+2"
+    }
+  ],
+  "actualUndoRedo": {
+    "ctrlZKeydown": [
+      {
+        "inputType": null,
+        "data": null,
+        "ctrl": true,
+        "shift": false,
+        "testid": null,
+        "target": "SPAN",
+        "type": "keydown",
+        "key": "z"
+      }
+    ],
+    "ctrlYKeydown": [
+      {
+        "inputType": null,
+        "data": null,
+        "ctrl": true,
+        "shift": false,
+        "testid": null,
+        "target": "SPAN",
+        "type": "keydown",
+        "key": "y"
+      }
+    ],
+    "undoUI": {
+      "stage": "undo",
+      "C13": "Note attached",
+      "H1": "",
+      "I1": "=40+2"
+    },
+    "redoUI": {
+      "stage": "edited",
+      "C13": "Note attached",
+      "H1": "QA_CHORD_380",
+      "I1": "=40+2"
+    }
+  },
+  "independentFieldGeometryAudit": {
+    "sha256": "0d7109a63a7fb43ba2397f71739e6d83a55c7fbc564bac5570ee179fc32e1c9c",
+    "fieldPointerGroups": 43,
+    "qualifiedBoundFieldObservations": 258,
+    "committedReadbacks": 43,
+    "readbacksThatObservedPendingBeforeCommit": 0,
+    "gridPointerPairs": 10,
+    "geometryObservations": 5
+  }
+}

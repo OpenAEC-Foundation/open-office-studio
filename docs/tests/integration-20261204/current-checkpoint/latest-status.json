@@ -1,182 +1,181 @@
 {
-  "startedUTC": "2026-12-04T08:16:52.7105608Z",
-  "authorization": "User resumed 4 Dec, hard stop16:00CET; conditional useful tested main merge only, no publication",
-  "integrationSource": "43d5ed059a37ee813d514f3a16bd9b4a37d3342e",
-  "equivalentMain": "c680282f1eed89f796806953427564d833cd0942",
-  "tree": "ec051d6b92063289597271cf6b48b88c3b97ebcf",
-  "releaseBaseline": "v2026.49.6",
-  "releaseSource": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
-  "sourceBoundary": "Released49.6 native acceptance is not full current-main49.7 acceptance",
-  "owners": {
-    "issue403": "/root/counter366_followup_20261130",
-    "windowsSaveAs": "/root/ctrl_backspace_20261130",
-    "macPackage": "01a1bf84-6f92-7452-93a5-c0aed5bd5173"
-  },
-  "newHostAllocated": true,
-  "windDownLocal": "15:40",
-  "evidenceCleanupLocal": "15:50",
-  "hardStopLocal": "16:00",
-  "mainWriteAllowed": false,
+  "schema": "office-integration-bounded-handoff-20261204-v1",
+  "recordedUTC": "2026-12-04T14:01:13.567Z",
+  "userHardStop": "2026-12-04T15:25:00+01:00",
+  "windDown": "15:10 Europe/Amsterdam",
+  "evidenceAndCleanupBy": "15:20 Europe/Amsterdam",
+  "automaticResume": false,
+  "newAllocationsClosed": true,
   "publicationAllowed": false,
-  "plannedUserTestBuild": {
-    "status": "LOCAL_BYTES_CRC_SHA_VERIFIED actualNotSigned/noinstall",
-    "path": ".local/testbuild-2026.49.7-c680282f-20261204",
+  "releaseOwner": "Other computer",
+  "integration": {
+    "branch": "codex/integratie-2026-11-16",
+    "commit": "43d5ed059a37ee813d514f3a16bd9b4a37d3342e",
+    "tree": "ec051d6b92063289597271cf6b48b88c3b97ebcf",
+    "equivalentMain": "c680282f1eed89f796806953427564d833cd0942",
+    "productChangeToday": "No new causal product fix established by these QA/research attempts. PR422 documentation was already merged by the other contributor; integration was synchronized without rewriting frozen candidates."
+  },
+  "userTestBuild": {
+    "version": "2026.49.7",
+    "os": "Windows x64",
     "source": "4b96000b522774b41fc2f1c936ee9beac8a7fc71",
     "sourceTree": "7a838b59bfc6228f972d18cb637b30c3d525ae08",
     "runtimeEquivalentMain": "c680282f1eed89f796806953427564d833cd0942",
     "runtimeEquivalentIntegration": "43d5ed059a37ee813d514f3a16bd9b4a37d3342e",
-    "equivalence": "ONLYAGENTSdiff",
-    "version": "2026.49.7",
-    "producer": 47308980710,
+    "sourceDifference": "AGENTS.md only",
+    "producerRun": 47308980710,
+    "producerJob": 144959155094,
     "attempt": 1,
     "artifact": 15828911771,
-    "wholeZIP": "05a4fa89e6ae77f08857bf6c7cd47d6401bad017655f1e23e2813cfb6056e167",
-    "installerBytes": 74002867,
-    "installerSHA256": "4ee56793eeae4ded98c1e5febca6e2a407f81ddc40fb8c6872398a2c71c4a4fa",
-    "fullNativeAcceptance": false
-  },
-  "windowsAttempt": {
-    "run": 47330595881,
-    "job": 145032934800,
-    "source": "aa1aa6284104a7afdac8cbf54da434f31cd743b8",
-    "requestCommit": "d0d95fc141a948f762e54d40f44f76b8b7671490",
-    "status": "IN_PROGRESS: actual runner12:02:45Z; passive ownprocessDPI/DLL diagnostic, no corrected restore or new native result claimed",
-    "review": "04e4b7a97bb05227d5afaa92c72fb64d3a967f3cd6867c62769b5f1e2b7472d4",
-    "requestSHA256": "c49f8908ad226670238fac42f65b51498f00c4249cb4e076796ed8a1b979d04b",
-    "latestActualHostStart": "2026-12-04T12:10:00.753Z",
-    "priorRun": 47324282828,
-    "priorStatus": "FAIL strict same-thread DPIrestore; realSavedDOCXexactA/no-inputbaselinePASSsubsets, lifecycle/othermodulesNOTRUN",
-    "priorProofCommit": "31391a56350f6c41ef675ffa134bed10dc044263",
-    "priorProofSHA256": "b33a8749cff58b4a0219058cd5c70ced530152315975b67868e14350a2715a2b"
-  },
-  "macAttempt": {
-    "run": 47327040805,
-    "job": 145020910103,
-    "source": "e80f82fcdb45269d3769c70cbdb00054e77b5cdc",
-    "review": "67f8b19df89458d7ebec746c4c55e9886b3a7430e148e60ceee8ba5fed5fd2a1",
-    "status": "FAIL: actualMaximize once PASS and passive OCRrecapture exercised; real CmdRight/Backspace posted, visible Een moi woord differs from expected. Separate auxiliary OCRbox negativey hardSTOP; no save/history/OptionDelete/normalQ/newPID/Presentation.",
-    "requestSHA256": "67f1e2d804ad7dbc8e7e7765435b85cb340dc90151170d4b64a390669ed8f048",
-    "priorRun": 47316537343,
-    "priorStatus": "FAIL pre-Maximize AXSubrole/no input, forcedowncleanup; retained",
-    "resourceBoundary": "Root no local CUA/recording; one ephemeral Mac host",
-    "proofSHA256": "4f0eca60f74b4df1631d1e7df239df6c931a827a06f7c6fbaebde19eaf763c82",
-    "cleanup": "CLEANUP_PASS errors[], ownforcedapp2006 stop/detach; normalLifecyclefalse"
-  },
-  "linux380": {
-    "code": "a7b3f530e74bd9ad009dd13810cb35b0781bcf5f",
-    "review": "14bbc0decc26b509e7f02dde527e2f2528f6eaf27a882d41c1510bb0c068341b",
-    "status": "FAIL47326456292: exactportal+trustedpointer+sourcegeometry+actualH1saveXML/normalwait0/newPID PASSsubsets; reopenednameboxW3Cmissing before reopenedcell/UndoRedo/corecase; causeOPEN",
-    "latestStart": "2026-12-04T11:41:50Z",
-    "expiry": "2026-12-04T12:06:50Z",
-    "priorRun": 47319795685,
-    "priorStatus": "FAIL before pointer on source-incomplete childcount2 guard; actual count3 retained, no functionalacceptance",
-    "priorProofSHA256": "934bdcd4ccb80d42a44e876666219633a5c0a9441ed5fcb35f441110186e73bc",
-    "run": 47326456292,
-    "job": 145018737964,
-    "requestCommit": "f183946167c4da5c772423000fcc4e9b28bedf50",
-    "proofSHA256": "78472297fb3b4130871f9bab177ebc139457b7a6bbaf829373d09a3bc29ddd49"
-  },
-  "issue403": {
-    "source": "b1b1d85c6f428fdbdf25763aea6f4bfe56ac174e",
-    "tree": "154ec0309b53f7c032788bf7d34ab6bf6b0440c5",
-    "harness": "9f78f61be2fcbf9a10efb2aca5945052b05a277a",
-    "review": "20369484c82ab97fba10a07c196be5a281b5ac44d765d5f91ad464530219a0d3",
-    "run": 47318665402,
-    "job": 144992181168,
-    "actualRunnerStart": "2026-12-04T10:44:03Z",
-    "status": "FAIL after successful source/TSC/Suitebuild: dpkg missing declared zenity; native arms0. NO-BUILD exact compiled-package consumer under preparation; no new run.",
-    "requestSHA256": "5eb308674c3eca4d34ae2de230160c466db8cf3d2c57ae576da610152259f902",
-    "productFix": false,
-    "mainOrPublication": false,
-    "compiledDEBSHA256": "d1b95823ccecf02e54cef46a2ed14cccd50a906a45c58d2a36c286008a8638c3",
-    "proofSHA256": "c7151332e38fb254d1190c25607255d92e8d4dc97b953abf15c8c41cfaf15c09",
-    "consumerPreparation": "8fc918527a535d00883b7d690b97a754c17ca76c; independent full input/no-build/clock review in progress, no host allocated",
-    "consumerRun": 47328320923,
-    "consumerStatus": "FAIL before runtimeinstall/native: selected apt candidate mirror+file origin not qualified; scopeClosedtrue. One bounded ownedAPTsource/list configuration correction under preparation, no blindwhitelist."
-  },
-  "observedCurrentMain": "c680282f1eed89f796806953427564d833cd0942",
-  "nextIntegrationIntake": "Main423+422 synced by ordinarymerge43d; remoteverified/clean; no appsource delta relativecurrentmain, frozen8aff/priorCI/testinstaller retained",
-  "previousUserTestBuild": {
-    "status": "LOCAL_BYTES_CRC_SHA_VERIFIED; current native follow-ups remain incomplete",
-    "source": "36fc502dd61045626b98f22cfc6bb30a0da55dec",
-    "equivalentIntegration": "8affd5aae2a19bcb4e584bc20c97ed8f28e5c331",
-    "version": "2026.49.7",
-    "producer": 47273667615,
-    "attempt": 1,
-    "artifact": 15813565872,
-    "wholeZipSHA256": "baa6d8756e0906bbebbe20aad74497068120d4992ce779f9e636cefb0bdea0fe",
-    "member": "nsis/Open Office Studio_2026.49.7_x64-setup.exe",
-    "installerBytes": 73994211,
-    "installerSHA256": "cf10fcd1c80b3786c86940487117a3176885692e9c3205e53fa6e43722b23aad",
-    "authenticode": "NotSigned observed on actual installer",
-    "installedLocally": false,
-    "researchInstrumentation": false
-  },
-  "statusUpdatedUTC": "2026-12-04T12:04:13.2396914Z",
-  "localWindows497Practice": {
-    "recordedUTC": "2026-12-04T12:49:18.065081+01:00",
-    "version": "2026.49.7",
-    "source": "4b96000b522774b41fc2f1c936ee9beac8a7fc71",
-    "runtimeEquivalentMain": "c680282f1eed89f796806953427564d833cd0942",
-    "installerSHA256": "4ee56793eeae4ded98c1e5febca6e2a407f81ddc40fb8c6872398a2c71c4a4fa",
-    "installedEXESHA256": "56369302b0d770c021eefd0862e5ceb073e88c3dc336e847bafe726988158ab9",
-    "installation": "C:/Users/alper/AppData/Local/OpenAEC Office Dev/2026-12-04-test-49.7-c680",
+    "installer": "Open Office Studio_2026.49.7_x64-setup.exe",
+    "bytes": 74002867,
+    "sha256": "4ee56793eeae4ded98c1e5febca6e2a407f81ddc40fb8c6872398a2c71c4a4fa",
     "authenticode": "NotSigned",
-    "processSequence": [
-      24188,
-      12244,
-      22228,
-      14244
-    ],
-    "results": {
-      "writerBasic": "PASS: actual typing; Ctrl+Backspace beta removed; Undo restored beta; Redo removed beta; DOCX XML exact; normal quit/new PID/visible reopen",
-      "writerCopy": "COMPLETED WITH OBSERVED DELAY: seed 7579 characters/1083 words, three full-select/copy/end/paste rounds =>60632 characters/8664 words/15 total pages. Third paste temporarily blank and old8-page total; after further20s idle latest observation15 pages/complete text. No precise latency benchmark. Saved XML byte-extracted text exact eightfold seed; normal quit/newPID visible reopen15 pages/60632 characters.",
-      "spreadsheet": "PASS bounded A1 =6*7 =>42, actual XLSX formula and cached value verified; normal quit/newPID visible reopen",
-      "presentation": "PASS bounded Outline title typing/CtrlBackspace/Undo/Redo; actual PPTX XML exact final title without beta; normal quit/newPID visible slide title reopen"
+    "localFolder": ".local/testbuild-2026.49.7-c680282f-20261204",
+    "sameIdentifierCanUpdateExistingInstall": true,
+    "threeOSBuilds": "SUCCESS recorded on exact4b960 source",
+    "fullAllPlatformAcceptance": false
+  },
+  "current497": {
+    "windowsPractice": "Bounded Writer deletion/UndoRedo/save/normalquit/newPID; exact8fold60632character copy and reopen; XLSXA1formula/cache42; PPTXOutline title/UndoRedo/save/reopen PASS. Copy had temporary blank/stale8pagecount, then15pages after another20s idle; total latency unmeasured, original366 fixture absent.",
+    "browser": {
+      "source": "4b96000b522774b41fc2f1c936ee9beac8a7fc71",
+      "run": 47308980485,
+      "status": "REUSED_ORIGINAL_PROOF_PASS",
+      "tabHistoryChecks": 54,
+      "writerIssueExecutions": 24,
+      "routes": [
+        "/",
+        "/office/"
+      ],
+      "hosts": [
+        "Windows",
+        "Linux",
+        "macOS"
+      ],
+      "scope": "Chromium browser only, not native Mac/Linux acceptance or all-product certification",
+      "proofBranch": "codex/integration-proof-c1-20261130-9635"
     },
-    "limitations": [
-      "Windows full Suite only; three bounded module checks, not all seven apps/all platforms/standalone acceptance",
-      "Writer original #366 fixture absent; synthetic delay is not proof original issue fixed or reproduced",
-      "Writer current-page indicator remained1 during tail views; page position not independently qualified, no bug attribution",
-      "Native SaveAs mouse input and UIA focus report unreliable in helper; actual keyboard typed full path plus Enter succeeded for XLSX/PPTX. Writer initial set_value path did not become saved path; file saved at prior folder, exact file independently audited then moved to evidence folder after normal close.",
-      "Presentation Outline route only, no direct canvas or #403 trigger diagnosis",
-      "No live feedback POST, account setup, main write, tag or publication",
-      "No error in bounded Windows saves does not resolve intermittent Linux #403"
-    ],
-    "cleanup": {
-      "ownAppNormalQuit": true,
-      "ownAppAbsentAtFinalProcessCheck": true,
-      "nodeReplResetConfirmed": true,
-      "yellowBorderDisappearanceIndependentlyVerified": false,
-      "originalWriterTestFileMovedAfterQuitToEvidenceFolder": true
+    "existingLinux": "Independent retained DOCX-marker check PASS; older harness uses DOM focus and session closure, not present strict input/wait0 contract. PPTX batch hashes are recorded checks only; raw PPTX absent."
+  },
+  "released496": {
+    "source": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+    "windows": {
+      "run": 47343939514,
+      "job": 145078604084,
+      "source": "3aaa407e273f236324ac63a8d7404da78c5de194",
+      "requestCommit": "8bf53da11828889f9db786194071e85bc2d88053",
+      "status": "FAIL mandatory5s no-inputbaseline ETIMEDOUT before installer download; no app/input/SaveAs/modules; precise coldload/compile cause UNKNOWN",
+      "proofCommit": "614af47f9e9c6a843037a1dc2e742b45c673383a",
+      "proofSHA256": "8b4296fcb1e2f0f4ba4714365030a0c759953f9cae40b6321babb4714c64b35e",
+      "authorityConsumed": true,
+      "active": false
     },
-    "files": {
-      "praktijk-presentatie-49.7.pptx": {
-        "bytes": 28256,
-        "sha256": "015ab4c69e5ad12765dd6f3a457b52446b0f200835c6a41f22fd47e1815fefdc"
-      },
-      "praktijk-sheet-49.7.xlsx": {
-        "bytes": 5013,
-        "sha256": "02e65bee806a1137106c1c38011321f28fb8e9a0e77d416ba5281ab7d1b99a76"
-      },
-      "praktijk-writer-49.7.docx": {
-        "bytes": 37266,
-        "sha256": "c087fd1da0b5fc391de2e2b2ce199b8ee6079b41107db180896e2dcefc65c997"
-      },
-      "writer-baseline.docx": {
-        "bytes": 36642,
-        "sha256": "508ab8d1d173c3c9bb5b396aa01ffd20d1142b55b0ee9058b0b8cd502358b83c"
-      },
-      "writer-copy-final.docx": {
-        "bytes": 37266,
-        "sha256": "c087fd1da0b5fc391de2e2b2ce199b8ee6079b41107db180896e2dcefc65c997"
-      }
+    "mac": {
+      "run": 47343498691,
+      "job": 145077289723,
+      "source": "bdeee5b290129a60ba34c9971152ebc4746132a6",
+      "review": "75ee12ca16162aba125b547153308d88a32d498fcb3841dd5e396bdfd5238e03",
+      "status": "FAIL preserved at third OCR command after real V2 final-focus checks and ordinary Backspace+oneSave exactDOCX PASS; Undo/Redo/Option/normalQ/newPID/postidentity/PPT/SHEET NOTRUN; OCR timeout/cleanup origin not proved",
+      "proofSHA256": "0baeeafa3a331e09ea3c4e98371783e04879a22f351b22f39a953873b4eb4a5b",
+      "cleanup": "CLEANUP_PASS/errors[]/forcedOwnAppStoptrue/normalLifecyclefalse",
+      "authorityConsumed": true,
+      "active": false,
+      "priorRun": 47336285111,
+      "priorBoundedPass": "ordinaryBackspace+oneCmdS actualDOCX Een mooi woor; noUndo/history/normalQ/newPID",
+      "proofCommit": "62be610da96a8e0108004049e575e55367b42361",
+      "savedDOCXSHA256": "54eb0417c8fe8a8ee05efcbaa425ad9c8346c28877e54b69be6aff5d74a01764",
+      "savedDocumentXMLSHA256": "5fa0e9d061590498657f8795c1d3670f807b559859d1d9bd9121907f23553270",
+      "independentActualAuditSHA256": "7e2635b86dd44d841de2f5f860948d771ccb581314e557aa239c939a33acce6e"
+    },
+    "linux380": {
+      "run": 47346728260,
+      "job": 145088267269,
+      "source": "1616e7f12fbe2f14a5c84f4e09cfa86b9accffbe",
+      "status": "PASS_BOUNDED_RELEASED496_NATIVE_CHORD_CASE",
+      "proofCommit": "7326e0bcc7d9ab572d7c60e2dbf1dadae24579f2",
+      "proofSHA256": "65abffdfd2f33f10b157e3fcb61612163dcb216446586d7a9985347475dc9674",
+      "authorityConsumed": true,
+      "active": false,
+      "pendingSource": "77e70b4b0e57c65584f5f1ea478ddd55fd92b3aa",
+      "pendingReview": "CLOSED; actual canonical and independent audits PASS. Original failed runs preserved.",
+      "priorRun": 47335657260,
+      "priorStatus": "FAIL verification namebox click intercepted after typedpreflight; completeUIreadiness/trustedpointer/sourcegeometry PASSsubsets, noSave/normalQ/newPID/core",
+      "requestCommit": "84f51c34f3bf0f03590522e74255d50735be2af2",
+      "review": "407429fcc6752185c0ce4a3650c80484f4c248753800351531299e7cd09f1e23",
+      "requestSHA256": "0f876a10e28673ee16b1037f6724a77c3b7fe23ecd78d26cf4ee194987ef4e95",
+      "latestActualStartUTC": "2026-12-04T13:45:00Z",
+      "expiryUTC": "2026-12-04T14:10:00Z",
+      "priorProofCommit": "a9b543b01711cc8ffac128df232c56c556bf5845",
+      "artifact": 15848610648,
+      "proofBytes": 713950,
+      "independentActualAuditSHA256": "d5bad7a73a900e22fa36051ec05ef47d7af810210d04375c73ebfdd4858ed399",
+      "closeTransportReplies": "4replylost/commandPassfalse remain; normal exit established separately by4actualownedwait0/noSignal receipts"
     }
   },
-  "localFeedback497": {
+  "research403": {
+    "applicationSource": "b1b1d85c6f428fdbdf25763aea6f4bfe56ac174e",
+    "applicationTree": "154ec0309b53f7c032788bf7d34ab6bf6b0440c5",
+    "instrumentedResearchOnly": true,
+    "compiledDEBSHA256": "d1b95823ccecf02e54cef46a2ed14cccd50a906a45c58d2a36c286008a8638c3",
+    "consumerSource": "ea2bca92f0e700a4a6306c99e941a7004dc38729",
+    "run": 47346864815,
+    "job": 145088766086,
+    "requestSHA256": "1a0ab57f6bbcb75068dc9b63d476081a79bd85ec28d3ec8d38e0b6e7a1586603",
+    "status": "PASS_BOUNDED_TWO_NATIVE_ARMS_NOT_REPRODUCED",
+    "verdict": "NOT_REPRODUCED",
+    "causeEstablished": false,
+    "productFix": false,
+    "issueClosure": false
+  },
+  "feedback": {
+    "marker": "FBCHECK-20261204-01",
     "maximumSubmissions": 1,
-    "authority": "Explicit user test het after receipt-gap explanation",
-    "privateIngestAccepted": false,
-    "status": "Separate explicit user authorization for advice-chat sole local operator: one synthetic private Feedback submission; outcome pending, no root duplicate operator"
-  }
+    "status": "App-confirmed private-receipt acknowledgement only",
+    "rawBackendCaptured": false,
+    "independentInboxRead": false,
+    "duplicateSubmission": false,
+    "publicEvidence": "docs/tests/feedback497-private-receipt-20261204/sanitized-receipt.json"
+  },
+  "cleanup": {
+    "rootLocalGUIOrRecordingStarted": false,
+    "windowsPractice": "Own test app normally closed and own input runtime reset confirmed. Subsequent authorized Feedback used the existing user app, intentionally preserved.",
+    "feedbackDialogueClosureIndependentlyVerified": false,
+    "recordingIndicatorDisappearanceIndependentlyVerified": false,
+    "sharedProcessesKilled": false,
+    "mac": "Own forced-stop cleanup passed; normal lifecycle NOT accepted",
+    "windowsSaveAs": "Latest run stopped before download/app; job complete, no residual-file inventory claim",
+    "linux380": "Canonical and independent evidence audit completed; four normal owned wait0/noSignal lifetimes and app/driver/profile/package closure.",
+    "research403": "Canonical and independent actual proof audit completed; four normal owned wait0/noSignal exits, no own residual processes, app package removed; no additional app build."
+  },
+  "remaining": [
+    {
+      "scope": "403",
+      "next": "Find a repeatable failing trigger/full original serializer exception before proposing a causal product patch; today two instrumented arms do not prove a fix."
+    },
+    {
+      "scope": "Windows default templates",
+      "next": "Qualify the cold no-input baseline without weakening the restore, focus, exact XML or normal quit/newPID criteria; all three template module cases remain incomplete."
+    },
+    {
+      "scope": "Mac Writer",
+      "next": "Exact OCR qualification after ordinary saved text still blocks history; UndoRedo/OptionBackspace/normalCmdQ/newPID are not accepted. Presentation/Spreadsheet were outside the final Writer-only case."
+    },
+    {
+      "scope": "366 original report",
+      "next": "Original user fixture remains unavailable; synthetic copy completed with observed layout delay, not original-case closure."
+    }
+  ],
+  "allOriginalFailuresPreserved": true,
+  "independentActualAudits": {
+    "linux380": {
+      "sha256": "d5bad7a73a900e22fa36051ec05ef47d7af810210d04375c73ebfdd4858ed399",
+      "receipt": "linux380-final-independent-audit.json"
+    },
+    "research403": {
+      "sha256": "0cc362568947699a9eaff4edd0f635dae0234cd3855e29efbbf0c074d8b8277b",
+      "receipt": "research403-final-independent-audit.json"
+    }
+  },
+  "executionStatus": "All assigned bounded test executions finished; remaining product/QA limitations explicitly open"
 }

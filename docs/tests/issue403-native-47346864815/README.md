@@ -1,0 +1,23 @@
+# Issue403: bounded Linux research result NOT_REPRODUCED
+
+Actual consumer [47346864815/attempt1](https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/47346864815), job145088766086, completed SUCCESS13:45:38–13:47:18UTC on4December2026. Runtime harness is ea2bca92, manifest e8101d41; the reused private research package is exact B1 b1b1d85c/tree154ec030, DEB d1b95823 and ELF5678d06c. This is the already built instrumented QA403 Linux package, not an ordinary user installer or current-main acceptance. No app rebuild occurred in this consumer.
+
+The original15685121-byte official proof ZIP (artifact15847223520, SHA459a7ac3487f4a2e1d21584b7865ed65e8e6e461972f14ee8ef52d0116b2d8e1) and all86 original members are retained byte-exact here. Root downloaded it once; this audit reused those bytes. The75MB original producer archive/DEB was not copied into Git. Current job status/identity is root-reported; embedded API-run/jobs files describe original producer47318665402 and are not misrepresented as this consumer's API metadata.
+
+## Checked actual outcomes
+
+Two predetermined real W3C UI arms, ordinary and history, opened the unchanged d3177101 fixture. Before-save normalization changed the ZIP container hash to3767aafa but all38 uncompressed member bytes remained identical. The deletion save changed only ppt/slides/slide1.xml. Independent recursive OOXML comparison proves only the title text Een mooi woord became Een mooi with its trailing space; every attribute, other text run and all37 other package parts stayed unchanged. Subtitle, shape IDs, relationships and controls remain intact. History Undo returned exactly3767aafa and Redo exactly6995def2. Both fresh-process copies remain byte-exact6995def2. All10 retained PPTX containers passed CRC and independent checks.
+
+Positive read-only trace replay qualifies all six actual saves: two ordinary, four history. Ready/native handle precedes each flush; wrapped facade/native SDK IDs have explicit invocation-derived joins, stable document/renderer lifetimes, chronological serialize/native/storage joins, and successful write statuses. Saved byte counts match each retained PPTX checkpoint. No error, dropped row, loss reason or stopped observer is present. Fresh processes each expose their own positive ready trace. Traces were exported before quit; no post-disposal full coverage or real trap/error-stack branch is claimed.
+
+All four actual native index GETs match the pinned439-byte ELF observation217021ab. All four module GETs match the producer716 ledger's fabcf6fa module; DOM literals and same-native-origin URLs match, responses are200 without redirects. This establishes that exact resource identity on this packet; the Vite prebundle index remains a separate fact, not a normalization rule.
+
+Four owned app processes4586→4659 and4739→4812 have real launcher wait receipts with exit0, no forwarded signal, and distinct fresh PIDs. Package/source/installed/running gates, source-unchanged stage, own package removal exit0 and nonce scope closure are retained. Every stage stayed within the original7/22/27/30 clock; the native stage took about18seconds and cleanup completed well before its deadline. No independent residual whole-filesystem inventory is claimed.
+
+Four original edited/fresh-visible PNGs were actually viewed. They show Een mooi after edit and new-process reopen, consistent with the bytes; this is not a general rendering/font acceptance. Replay: python -B docs/tests/issue403-native-47346864815/audit.py. author-audit.json is the author's offline content/byte replay; a separate root-assigned independent reviewer assesses the same proof.
+
+## Limits and stop
+
+Verdict is NOT_REPRODUCED. No causal403 explanation or productfix was established, and the issue remains OPEN. Instrumentation and resource observations can alter timing. The original source/build failure473186 and all consumer/setup failures473283/473330/473445/473455 remain exact FAILs;501/30c4 review corrections also remain historical. This proof accepts only the instrumented B1 Linux package, its fixed input and two fixed arms. It adds no Windows/macOS/browser, ordinary-release or current-main acceptance. No retries, new host, new nonce, SDK/app/browser build or execution was started by this offline evidence audit. No main/tag/release/publication changed.
+
+All own local audit/CLI commands finish before handoff. No local GUI, recording, Computer Use session or test server was created, so no such own session remains to stop. Only inert raw/source/publication caches remain. Further work needs a new coordinated user/root task; nothing resumes automatically. The user's15:25CET stop,15:10winddown and15:20evidence deadline remain unchanged.

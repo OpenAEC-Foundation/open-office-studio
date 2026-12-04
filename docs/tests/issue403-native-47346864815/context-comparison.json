@@ -1,0 +1,58 @@
+{
+  "schema": "issue403-original-versus-research-context-v1",
+  "analysisOnly": true,
+  "originalRun": 46425762519,
+  "todayRun": 47346864815,
+  "originalTriageCommit": "9235dd784473922b9d598aa65b8de7d0b1783868",
+  "originalHarness": "7aa39279f344affbac5f49feb068b17abecc8bd8",
+  "originalHarnessSha256": "c62a883fd83cecdf726d2e42e964d6dd34127cbd8af7bbdd2a97af76dbc2b939",
+  "currentHarness": "ea2bca92f0e700a4a6306c99e941a7004dc38729",
+  "currentNativeHarnessSha256": "0f8f82e47b47d57dc9c6ba211a408cacaeb421901de899ddc0b61ca69392f19a",
+  "oldRawReportSha256": "d81e82194ce9c461939c06e7804b9cf0eecfbe00197d8cdde29487d9dae32bd9",
+  "oldTriageSha256": "7a81ffd91c3e66061c98f32366957b834072e943d3f6d19d404b3c8f6241e1cb",
+  "originalLaunches": 28,
+  "precedingLaunchesBeforeFailure": 27,
+  "originalPassedCases": 22,
+  "facts": [
+    {
+      "topic": "Same document boundary, not a byte mismatch",
+      "C3": "Matched passing word and failing history controls shared source d317, normalized-before3767,11 exact pre-save key-event/focus objects; first deletion save failed before Undo.",
+      "today": "Both new arms use the same source d317/before3767 and produce the same6995 deletion result as the old passing control. Exact today-versus-C3 serialized11-event equality was NOT established; logical Home/End/CtrlS/CtrlBackspace/CtrlS route is source-covered.",
+      "limit": "Input/normalization alone does not distinguish failure from success."
+    },
+    {
+      "topic": "Different package/source/instrumentation",
+      "C3": "Ordinary Suite2026.48.2, C3 9a9bdbab/tree10d9689f, ELF a6121b55; no direct SDK/lifetime/native-write trace or full failure stack.",
+      "today": "Private research2026.49.7, B1 b1b1d85c/tree154ec030, ELF5678d06c, exact observer overlay and changed QA identity; per-save SDK/flush/write/ready/lifetime observations.",
+      "limit": "Not a same-product-byte A/B test. Version/upstream/identity/observation differences cannot be assigned a causal role."
+    },
+    {
+      "topic": "Different configured profile and driver scope",
+      "C3": "Pinned7aa source creates one XDG profile before the entire matrix and one tauri-driver process outside phase/case loops; launch checks actual process XDG env against that shared profile.",
+      "today": "Pinned ea2b source configures a distinct temporary config/data/cache directory and driver per arm. Edited and fresh-reopen sessions within an arm share that arm configuration; a new PID does not mean a new profile within that arm.",
+      "limit": "Actual profile contents/cache snapshots were not retained, so no warm-state/cache/memory cause is inferred."
+    },
+    {
+      "topic": "Different preceding process/case history",
+      "C3": "Raw report contains22 passed cases (13Writer+9Presentation) and27 preceding launched app lifetimes before failing28th history PID7463. The preceding matched word control was PID6728. Exact prior SDK-save invocation count was not captured.",
+      "today": "Only two fixed arms/four app lifetimes; ordinary2 saves then newPID reopen, history4 saves/UndoRedo then newPID reopen. No27-lifetime/Writer/matrix prefix is exercised.",
+      "limit": "Today does not rule out a context/history-dependent trigger; no accumulation or reuse cause is proved."
+    },
+    {
+      "topic": "Different readiness and observation timing",
+      "C3": "Existing render/focus and successful native preflights were checked; raw failure pixels and key/focus descriptors exist, but no positiveSDK-ready/join trace was available.",
+      "today": "Positive SDK-ready is required before input, with native same-origin index/module GET qualification and passive instrumentation; six saves have complete joined zero-loss traces.",
+      "limit": "These are stronger observation gates and additional timing work, not evidence that waiting or instrumentation fixes the bug."
+    },
+    {
+      "topic": "Failure boundary remains unresolved",
+      "C3": "saveBytes/unreachable screenshot plus dirty state and unchanged3767 disk supported a pre-native-write source inference; no full stack/runtime object state survived.",
+      "today": "No error occurred; all native/storage writes succeeded and four app children exited normally.",
+      "limit": "The runtime error/fullstack branch and original triggering state remain unobserved, so403 remains OPEN/NOT_REPRODUCED."
+    }
+  ],
+  "nextNarrowIntakeIfLaterAuthorized": "First correlate the retained last successful-to-failing C3 lifecycle/profile/driver transition and identify one observable context variable to hold/change on one frozen source. Require qualified pre-input profile/session provenance and full ready/flush/serializer/lifetime/error-stack joins for that single comparison. Missing original profile state must be reported; no broad matrix replay, delay/retry/reload fix or new request is authorized by this note.",
+  "cause": "OPEN",
+  "newRuntimeOrCodeChanges": false,
+  "originalAndCurrentRawAuditsUnchanged": true
+}
