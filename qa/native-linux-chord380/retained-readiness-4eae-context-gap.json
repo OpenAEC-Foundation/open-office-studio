@@ -1,0 +1,369 @@
+{
+  "status": "REPRODUCED_MISSING_CONTEXT_CHANGE_STOP",
+  "candidate": "4eae94101e879d77121d782acbc5604b866431d9",
+  "pureOnly": true,
+  "actualWaitFunction": true,
+  "sequence": "Valid intended XLSX -> changed URL with no selectedtab/pane -> original XLSX -> original XLSX",
+  "reads": 4,
+  "accepted": "complete-two-stable-observations",
+  "receipt": {
+    "uiReadiness": {
+      "status": "complete-two-stable-observations",
+      "start": 1000,
+      "deadline": 2000,
+      "binding": {
+        "session": "owned-session",
+        "pid": 123,
+        "source": {
+          "commit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+          "tree": "81857cb3072bd83259e61a71314b2f33e4ea312a",
+          "version": "2026.49.6",
+          "payloadSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        }
+      },
+      "first": {
+        "at": 1000,
+        "snapshot": {
+          "binding": {
+            "session": "owned-session",
+            "pid": 123,
+            "source": {
+              "commit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+              "tree": "81857cb3072bd83259e61a71314b2f33e4ea312a",
+              "version": "2026.49.6",
+              "payloadSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            }
+          },
+          "url": "tauri://localhost/index.html",
+          "readyState": "complete",
+          "native": true,
+          "documentHasFocus": true,
+          "tabCount": 1,
+          "tab": {
+            "id": "tab-1",
+            "kind": "xlsx",
+            "controls": "pane-1",
+            "fileMatches": true,
+            "connected": true,
+            "visible": true,
+            "role": "tab"
+          },
+          "pane": {
+            "id": "pane-1",
+            "role": "tabpanel",
+            "labelMatches": true,
+            "visible": true,
+            "inert": false
+          },
+          "namebox": {
+            "count": 1,
+            "visibleCount": 1,
+            "firstIsOnly": true,
+            "tag": "INPUT",
+            "connected": true,
+            "visible": true,
+            "disabled": false,
+            "readOnly": false,
+            "tabIndex": 0,
+            "inert": false,
+            "ownPane": true,
+            "topmost": true,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "width": 100,
+              "height": 20
+            }
+          },
+          "formula": {
+            "count": 1,
+            "visibleCount": 1,
+            "firstIsOnly": true,
+            "tag": "INPUT",
+            "connected": true,
+            "visible": true,
+            "disabled": false,
+            "readOnly": false,
+            "tabIndex": 0,
+            "inert": false,
+            "ownPane": true,
+            "topmost": true,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "width": 100,
+              "height": 20
+            }
+          },
+          "fatalOwnEditorCount": 0
+        }
+      },
+      "changes": [
+        {
+          "at": 1000,
+          "snapshot": {
+            "binding": {
+              "session": "owned-session",
+              "pid": 123,
+              "source": {
+                "commit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+                "tree": "81857cb3072bd83259e61a71314b2f33e4ea312a",
+                "version": "2026.49.6",
+                "payloadSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              }
+            },
+            "url": "tauri://localhost/index.html",
+            "readyState": "complete",
+            "native": true,
+            "documentHasFocus": true,
+            "tabCount": 1,
+            "tab": {
+              "id": "tab-1",
+              "kind": "xlsx",
+              "controls": "pane-1",
+              "fileMatches": true,
+              "connected": true,
+              "visible": true,
+              "role": "tab"
+            },
+            "pane": {
+              "id": "pane-1",
+              "role": "tabpanel",
+              "labelMatches": true,
+              "visible": true,
+              "inert": false
+            },
+            "namebox": {
+              "count": 1,
+              "visibleCount": 1,
+              "firstIsOnly": true,
+              "tag": "INPUT",
+              "connected": true,
+              "visible": true,
+              "disabled": false,
+              "readOnly": false,
+              "tabIndex": 0,
+              "inert": false,
+              "ownPane": true,
+              "topmost": true,
+              "rect": {
+                "x": 1,
+                "y": 1,
+                "width": 100,
+                "height": 20
+              }
+            },
+            "formula": {
+              "count": 1,
+              "visibleCount": 1,
+              "firstIsOnly": true,
+              "tag": "INPUT",
+              "connected": true,
+              "visible": true,
+              "disabled": false,
+              "readOnly": false,
+              "tabIndex": 0,
+              "inert": false,
+              "ownPane": true,
+              "topmost": true,
+              "rect": {
+                "x": 1,
+                "y": 1,
+                "width": 100,
+                "height": 20
+              }
+            },
+            "fatalOwnEditorCount": 0
+          }
+        },
+        {
+          "at": 1150,
+          "snapshot": {
+            "binding": {
+              "session": "owned-session",
+              "pid": 123,
+              "source": {
+                "commit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+                "tree": "81857cb3072bd83259e61a71314b2f33e4ea312a",
+                "version": "2026.49.6",
+                "payloadSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              }
+            },
+            "url": "tauri://changed-context/other.html",
+            "readyState": "complete",
+            "native": true,
+            "documentHasFocus": true,
+            "tabCount": 0,
+            "tab": null,
+            "pane": null,
+            "namebox": {
+              "count": 0
+            },
+            "formula": {
+              "count": 0
+            },
+            "fatalOwnEditorCount": 0
+          }
+        },
+        {
+          "at": 1300,
+          "snapshot": {
+            "binding": {
+              "session": "owned-session",
+              "pid": 123,
+              "source": {
+                "commit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+                "tree": "81857cb3072bd83259e61a71314b2f33e4ea312a",
+                "version": "2026.49.6",
+                "payloadSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              }
+            },
+            "url": "tauri://localhost/index.html",
+            "readyState": "complete",
+            "native": true,
+            "documentHasFocus": true,
+            "tabCount": 1,
+            "tab": {
+              "id": "tab-1",
+              "kind": "xlsx",
+              "controls": "pane-1",
+              "fileMatches": true,
+              "connected": true,
+              "visible": true,
+              "role": "tab"
+            },
+            "pane": {
+              "id": "pane-1",
+              "role": "tabpanel",
+              "labelMatches": true,
+              "visible": true,
+              "inert": false
+            },
+            "namebox": {
+              "count": 1,
+              "visibleCount": 1,
+              "firstIsOnly": true,
+              "tag": "INPUT",
+              "connected": true,
+              "visible": true,
+              "disabled": false,
+              "readOnly": false,
+              "tabIndex": 0,
+              "inert": false,
+              "ownPane": true,
+              "topmost": true,
+              "rect": {
+                "x": 1,
+                "y": 1,
+                "width": 100,
+                "height": 20
+              }
+            },
+            "formula": {
+              "count": 1,
+              "visibleCount": 1,
+              "firstIsOnly": true,
+              "tag": "INPUT",
+              "connected": true,
+              "visible": true,
+              "disabled": false,
+              "readOnly": false,
+              "tabIndex": 0,
+              "inert": false,
+              "ownPane": true,
+              "topmost": true,
+              "rect": {
+                "x": 1,
+                "y": 1,
+                "width": 100,
+                "height": 20
+              }
+            },
+            "fatalOwnEditorCount": 0
+          }
+        }
+      ],
+      "last": {
+        "at": 1450,
+        "snapshot": {
+          "binding": {
+            "session": "owned-session",
+            "pid": 123,
+            "source": {
+              "commit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+              "tree": "81857cb3072bd83259e61a71314b2f33e4ea312a",
+              "version": "2026.49.6",
+              "payloadSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            }
+          },
+          "url": "tauri://localhost/index.html",
+          "readyState": "complete",
+          "native": true,
+          "documentHasFocus": true,
+          "tabCount": 1,
+          "tab": {
+            "id": "tab-1",
+            "kind": "xlsx",
+            "controls": "pane-1",
+            "fileMatches": true,
+            "connected": true,
+            "visible": true,
+            "role": "tab"
+          },
+          "pane": {
+            "id": "pane-1",
+            "role": "tabpanel",
+            "labelMatches": true,
+            "visible": true,
+            "inert": false
+          },
+          "namebox": {
+            "count": 1,
+            "visibleCount": 1,
+            "firstIsOnly": true,
+            "tag": "INPUT",
+            "connected": true,
+            "visible": true,
+            "disabled": false,
+            "readOnly": false,
+            "tabIndex": 0,
+            "inert": false,
+            "ownPane": true,
+            "topmost": true,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "width": 100,
+              "height": 20
+            }
+          },
+          "formula": {
+            "count": 1,
+            "visibleCount": 1,
+            "firstIsOnly": true,
+            "tag": "INPUT",
+            "connected": true,
+            "visible": true,
+            "disabled": false,
+            "readOnly": false,
+            "tabIndex": 0,
+            "inert": false,
+            "ownPane": true,
+            "topmost": true,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "width": 100,
+              "height": 20
+            }
+          },
+          "fatalOwnEditorCount": 0
+        }
+      },
+      "suppressedChanges": 0,
+      "finished": 1450
+    }
+  },
+  "resultUrl": "tauri://localhost/index.html",
+  "expectedBoundary": "Once intended document/context is locked, observed changed URL must STOP even while tab/pane are temporarily absent; it must not be erased by returning to the former UI."
+}

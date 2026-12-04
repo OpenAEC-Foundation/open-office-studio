@@ -78,3 +78,33 @@ retained, not reclassified from their earlier proof. One exact freeze review and
 a separate fresh root allocation are required before any registration/activation,
 download/install or hosted app input. No other issue, app build, main, tag or
 publication. The hard16:00CET stop and earlier wind-down/cleanup remain applicable.
+
+## Review correction after4eae9410 (no execution)
+
+The independent actual-function counterexample is retained byte-for-byte in
+`retained-readiness-4eae-context-gap.json` and `.mjs.txt`. The old helper accepted
+valid intended XLSX -> changed URL with no tab/pane -> original UI twice. Its
+4-read result remains a reproduced QA defect/CHANGES_REQUIRED, not native proof.
+
+The first qualified complete native/document context now locks URL, native
+bridge, readyState and passive document identity (performance.timeOrigin plus
+connected document root), alongside the already fixed session/PID/source binding.
+Every subsequent observation checks that lock before any selected-tab/pane or
+missing-control branch. A visible navigation/reload/context loss is terminal even
+when all controls disappear. A same-URL new document has a different timeOrigin;
+missing document identity cannot qualify. Actual focus remains a readiness gate,
+not an operation. No state is injected into the app/document to establish identity.
+
+The actual helper test runs the real historical4eae function and still reproduces
+its counterexample, then requires current helper rejection at read2 for twelve
+missing-pane variants: changed URL/session/PID/source/payload/native/timeOrigin/
+root/absent document identity/readyState/another present tab/pane. Returning to the original UI is never
+read after a changed context. Same context with temporarily missing fields remains
+a valid wait inside the same old deadline, requiring two new stable observations.
+
+`review-context-gap.mjs` is the new targeted regression entry. Controller/source
+metadata/clock/request/normal lifecycle/pointer/geometry/native case and both
+historical exact hash exceptions stay byte-identical4eae. Only helper/targeted
+models/retained finding/documentation/manifest change. The new exact freeze must
+again pass the real82520+2 inventory/all22mutants and full-history0 actual loop.
+No host, nonce, authority, workflow registration or run is created by this fix.

@@ -37,8 +37,8 @@ function fixture(){
  const pane=body.append(new Node('div',{id:'pane-1',class:'office-tabpaneel',role:'tabpanel','aria-labelledby':'tab-1'}));
  const name=pane.append(new Node('input',{class:'rekenblad-naamvak'}));name.box={x:10,y:50,width:100,height:20};
  const formula=pane.append(new Node('input',{'data-testid':'xlsx-formula-input'}));formula.box={x:120,y:50,width:400,height:20};
- const document={querySelectorAll:s=>root.querySelectorAll(s),querySelector:s=>root.querySelectorAll(s)[0]??null,getElementById:id=>{const walk=n=>n.id===id?n:n.children.map(walk).find(Boolean);return walk(root)??null;},readyState:'complete',hasFocus:()=>true,activeElement:body,elementFromPoint:(x,y)=>[name,formula].find(e=>{const r=e.box;return x>=r.x&&y>=r.y&&x<r.x+r.width&&y<r.y+r.height;})??body};
- const context={document,getComputedStyle:e=>e.style,innerWidth:1000,innerHeight:800,location:{protocol:'tauri:',host:'localhost',pathname:'/index.html',search:'?PRIVATE',hash:'#PRIVATE'},window:{__TAURI_INTERNALS__:{invoke(){throw Error('Forbidden IPC');}}}};
+ const document={querySelectorAll:s=>root.querySelectorAll(s),querySelector:s=>root.querySelectorAll(s)[0]??null,getElementById:id=>{const walk=n=>n.id===id?n:n.children.map(walk).find(Boolean);return walk(root)??null;},readyState:'complete',documentElement:root,hasFocus:()=>true,activeElement:body,elementFromPoint:(x,y)=>[name,formula].find(e=>{const r=e.box;return x>=r.x&&y>=r.y&&x<r.x+r.width&&y<r.y+r.height;})??body};
+ const context={document,getComputedStyle:e=>e.style,innerWidth:1000,innerHeight:800,location:{protocol:'tauri:',host:'localhost',pathname:'/index.html',search:'?PRIVATE',hash:'#PRIVATE'},performance:{timeOrigin:1000000},window:{__TAURI_INTERNALS__:{invoke(){throw Error('Forbidden IPC');}}}};
  const d={root,body,tab,pane,name,formula,document,context};
  d.read=()=>({...JSON.parse(JSON.stringify(vm.runInNewContext('(function(){'+readinessProbe+'}).call(null,'+JSON.stringify(filename)+')',context))),binding:structuredClone(expected)});
  return d;

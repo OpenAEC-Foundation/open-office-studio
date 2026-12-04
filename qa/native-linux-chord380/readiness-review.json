@@ -1,6 +1,6 @@
 {
   "status": "PASS_OFFLINE_DISABLED_COMPLETE_UI_READINESS_PREPARATION",
-  "recordedUTC": "2026-12-04T12:13:27.286972+00:00",
+  "recordedUTC": "2026-12-04T12:22:36.406433+00:00",
   "baseCommit": "a7b3f530e74bd9ad009dd13810cb35b0781bcf5f",
   "branch": "codex/linux-chord380-readiness-native-20261204",
   "applicationSourceChanged": false,
@@ -36,7 +36,8 @@
     "criticalControllerReuse": "PASS3blocks+2helpers+12sourcepins;16close negatives and actual loopback abort/cleanup",
     "activation": "PASS39authority negatives; actual temporary Git guard positive+8negatives; strict parser",
     "historicalInventory": "PASS staged actual825 loop20/22 exact, every22mutant refused",
-    "historyAfterCommit": "REQUIRED: exact future child/depth0/full825 vs depth4 rejection, no network/host"
+    "historyAfterCommit": "REQUIRED AGAIN on new exact freeze: full actual825/depth0 vs missingCORE/depth4; no network/host",
+    "contextGap": "PASS actual historical4eae counterexample; current helper12 missing-control context/identity variants STOP atread2; same-context missingUI may wait, no renewal"
   },
   "clock": {
     "launchMaxSeconds": 90,
@@ -77,9 +78,9 @@
     },
     {
       "path": "qa/native-linux-chord380/READINESS-CONTINUATION.md",
-      "bytes": 4930,
-      "sha256": "a58e9efa610f974aaa4e4480f77c9cf2559e759d9d023dd005e56f9dc9ead0ba",
-      "gitBlob": "2bcf5fae53d2f170283a162a82b43aa6e5b42481"
+      "bytes": 6936,
+      "sha256": "dc1700b6b3c9bd112a086827e2e0f81c0718e5a42ab576bfb3497d22a6d432b0",
+      "gitBlob": "6472214198952a70870492076badd3be4b247684"
     },
     {
       "path": "qa/native-linux-chord380/README.md",
@@ -221,15 +222,27 @@
     },
     {
       "path": "qa/native-linux-chord380/readiness.mjs",
-      "bytes": 5840,
-      "sha256": "af27b33c54f2e73566cbfb0b917df0ba06210d7ddf145b3081177f59f7752123",
-      "gitBlob": "43b8ec276126c1998fddef725449444e4af243f1"
+      "bytes": 6952,
+      "sha256": "0f1c8aad3fa8b3195bae1538b8e15445e60acae9e2a7f1b22fa286275e63cadc",
+      "gitBlob": "484525946ecd752cb9fec07774297d46be55a289"
     },
     {
       "path": "qa/native-linux-chord380/retained-allocation4-before.json",
       "bytes": 8491,
       "sha256": "a110dae7ce55680e62c9ca9975aab9a6c41173c433338213fcacb034ee7b6775",
       "gitBlob": "2524eeb06b3079d06b367baf98f3d90a7632b319"
+    },
+    {
+      "path": "qa/native-linux-chord380/retained-readiness-4eae-context-gap.json",
+      "bytes": 11017,
+      "sha256": "8e822526f155170f291f7070c537e7a1ea1dca1e56c6eab08b928b0342709e56",
+      "gitBlob": "2cac5b371c7a719fac1e2e6baebc63db46978041"
+    },
+    {
+      "path": "qa/native-linux-chord380/retained-readiness-4eae-context-gap.mjs.txt",
+      "bytes": 2295,
+      "sha256": "f50604fb534703150c2965aa61562247ac143db84f1ebc9f01a988ea755fcb5f",
+      "gitBlob": "5bae887455063c2638c55a9a16184e616ad9b90d"
     },
     {
       "path": "qa/native-linux-chord380/reuse.json",
@@ -262,6 +275,12 @@
       "gitBlob": "07e8133f390f15d81c213e644193e5dbd724af7b"
     },
     {
+      "path": "qa/native-linux-chord380/review-context-gap.mjs",
+      "bytes": 3676,
+      "sha256": "2a92b63555fce6169b2c8a1671b52a828e2e5ed3de0783974aa696f5984b04dd",
+      "gitBlob": "b7be7181c2b562298a53f2135362a9339124d882"
+    },
+    {
       "path": "qa/native-linux-chord380/review-controller.mjs",
       "bytes": 5659,
       "sha256": "36d8cfdbc049408e168907fa541013482f419156f866f0b41eecf6aba72a2d9b",
@@ -287,9 +306,9 @@
     },
     {
       "path": "qa/native-linux-chord380/review-launch-readiness.mjs",
-      "bytes": 6688,
-      "sha256": "e2a4c973a705d07fc722bd52d8efff8675ab6f85ff58bb67fa402dd443c6d1cc",
-      "gitBlob": "46752608bb68bdd0987dbcd16036041c7c3ae7e4"
+      "bytes": 6744,
+      "sha256": "50f26271a8ea209dc5713502cbed2ff815ab51f793040e2631ed72a74001eb11",
+      "gitBlob": "8ca0ca3d10988f7e6c2f083c4e1260b3d5b1ad88"
     },
     {
       "path": "qa/native-linux-chord380/review-oracle.py",
@@ -317,9 +336,9 @@
     },
     {
       "path": "qa/native-linux-chord380/review-readiness.mjs",
-      "bytes": 11174,
-      "sha256": "e567a8cf06b2f3ca97b3f7e62b290ac3ed9df4e6718f8aefde0566189d71643d",
-      "gitBlob": "66a7f693fd818fac5f8015129b79b636c4635afc"
+      "bytes": 11228,
+      "sha256": "a27e780254b2aae63eb2978bd01e261e5d37d19b6b154cb70930a5bddcc14021",
+      "gitBlob": "3a1862149bc795d5ca1749467731ac9d07e6f816"
     },
     {
       "path": "qa/native-linux-chord380/source-chain-model.json",
@@ -333,5 +352,33 @@
       "sha256": "9bb4880fded9e515a32e0f43f3a858d904af98109cc9a219731d38328e623cd5",
       "gitBlob": "459bc0a1cb48e5deb5041e85076bbd1e3f9d6491"
     }
-  ]
+  ],
+  "previousFreeze": {
+    "commit": "4eae94101e879d77121d782acbc5604b866431d9",
+    "status": "CHANGES_REQUIRED",
+    "finding": "Context change was masked while pane/tab absent; retained actual counterexample still reproduced"
+  },
+  "readinessContext": {
+    "passiveDocumentIdentity": [
+      "performance.timeOrigin",
+      "document.documentElement.isConnected"
+    ],
+    "alwaysCheckedAfterFirstQualifiedLock": [
+      "URL",
+      "session",
+      "PID",
+      "source",
+      "payload",
+      "native",
+      "readyState",
+      "documentContext"
+    ],
+    "presentTabOrPaneIdentityChangeTerminal": true,
+    "missingControlsNeverSkipContextGuard": true,
+    "controllerGuardClockSourceBytesUnchanged4eae": true
+  },
+  "retainedReviewerCounterexample": {
+    "retained-readiness-4eae-context-gap.json": "8e822526f155170f291f7070c537e7a1ea1dca1e56c6eab08b928b0342709e56",
+    "retained-readiness-4eae-context-gap.mjs.txt": "f50604fb534703150c2965aa61562247ac143db84f1ebc9f01a988ea755fcb5f"
+  }
 }

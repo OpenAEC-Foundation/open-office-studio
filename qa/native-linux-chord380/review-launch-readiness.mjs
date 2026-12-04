@@ -15,7 +15,7 @@ for(const name of ['native.mjs','plan.json','pointer.mjs','geometry.mjs','oracle
 const launch=actual.slice(actual.indexOf(' async function launch(file){'),actual.indexOf('\n async function capture('));
 const sourceBytes=Object.fromEntries(UI_SOURCE.inputs.map(p=>[p.path,execFileSync('git',['show',UI_SOURCE.commit+':'+p.path])])),payload=Buffer.from('synthetic correct ELF');
 const usable={count:1,visibleCount:1,firstIsOnly:true,tag:'INPUT',connected:true,visible:true,disabled:false,readOnly:false,tabIndex:0,inert:false,ownPane:true,topmost:true,rect:{x:1,y:1,width:100,height:20}};
-const good={url:'tauri://localhost/index.html',readyState:'complete',native:true,documentHasFocus:true,tabCount:1,tab:{id:'tab-1',kind:'xlsx',controls:'pane-1',fileMatches:true,connected:true,visible:true,role:'tab'},pane:{id:'pane-1',role:'tabpanel',labelMatches:true,visible:true,inert:false},namebox:usable,formula:usable,fatalOwnEditorCount:0};
+const good={url:'tauri://localhost/index.html',readyState:'complete',documentContext:{timeOrigin:1000000,rootConnected:true},native:true,documentHasFocus:true,tabCount:1,tab:{id:'tab-1',kind:'xlsx',controls:'pane-1',fileMatches:true,connected:true,visible:true,role:'tab'},pane:{id:'pane-1',role:'tabpanel',labelMatches:true,visible:true,inert:false},namebox:usable,formula:usable,fatalOwnEditorCount:0};
 function fixture(options={}){
  let clock=1000,pidReads=0,probes=0;const globalDeadline=options.globalDeadline??100000,records=[],requests=[],shutdown=new AbortController();let context;
  const owned={pid:123,state:'running',command:['/owned/app','/fixture/own.xlsx']};
