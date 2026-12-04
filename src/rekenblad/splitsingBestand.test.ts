@@ -76,3 +76,20 @@ describe("gesplitste weergave in het bestand (#60)", () => {
     expect(bewaarSplitsing({ sheetInfo: () => ({ activeSheet: 0 }) }, bytes)).toBe(bytes);
   });
 });
+
+it("preserves both axes, the scroll origin and subpixel coordinates when saving a split", async () => {
+  const p = new Pakket(schrijfSplitsing(leeg(), 0, { richting: "onder", eerste: 200 }));
+  const { pad } = werkbladDeel(p, 0);
+  p.schrijf(pad, p.lees(pad).replace('ySplit="3000" topLeftCell="A1"', 'xSplit="1600" ySplit="3002" topLeftCell="D5"'));
+  const bytes = p.inpakken();
+  expect(schrijfSplitsing(bytes, 0, { richting: "onder", eerste: 200 })).toBe(bytes);
+  const xlsx = await import("@betteroffice/xlsx");
+  await xlsx.initWasm(readFileSync("vendor/rekenbladengine/xlsx_wasm_bg.wasm"));
+  const handle = xlsx.openWorkbook(bytes);
+  laadSplitsing(handle, "dual-pane.xlsx", bytes);
+  handle.editCell(0, 0, 0, "edited");
+  const saved = bewaarSplitsing(handle, handle.save());
+  for (const waarde of ['ySplit="3002"', 'xSplit="1600"', 'topLeftCell="D5"']) expect(blad(saved)).toContain(waarde);
+  const uit = blad(schrijfSplitsing(saved, 0, { richting: "onder", eerste: 260 }));
+  for (const waarde of ['ySplit="3900"', 'xSplit="1600"', 'topLeftCell="D5"']) expect(uit).toContain(waarde);
+});

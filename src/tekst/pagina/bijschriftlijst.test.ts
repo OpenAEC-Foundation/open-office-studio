@@ -74,3 +74,16 @@ describe("lijst met figuren en tabellen (#50)", () => {
     expect(heeftBijschriftLijst(metInhoud, "Vergelijking")).toBe(true);
   });
 });
+
+
+it("refuses an unclosed caption list before it can consume later paragraphs", () => {
+  const uit = zetBijschriftLijst(document(), "MERK", "Figuur", alineas(["2","3","5"]));
+  const p = new Pakket(uit.bytes);
+  const xml = p.lees("word/document.xml");
+  const index = xml.indexOf('w:fldCharType="end"', xml.indexOf('TOC '));
+  expect(index).toBeGreaterThan(0);
+  p.schrijf("word/document.xml", xml.slice(0, index) + xml.slice(index).replace('w:fldCharType="end"', 'w:fldCharType="separate"'));
+  const beschadigd = p.inpakken();
+  expect(() => zetBijschriftLijst(beschadigd, null, "Figuur", [])).toThrow();
+  expect(p.lees("word/document.xml")).toContain("Doorsnede");
+});

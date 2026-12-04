@@ -28,7 +28,7 @@ export function toetsDrempels(gemeten) {
   const meldingen = [];
   for (const [veld, grens] of Object.entries(DREMPELS[gemeten.naam] ?? {})) {
     const waarde = gemeten[veld];
-    if (typeof waarde !== "number")
+    if (!Number.isFinite(waarde) || waarde < 0)
       meldingen.push(
         `${gemeten.naam}: ${OMSCHRIJVING[veld]} was not measured, guard is ${grens} ${EENHEID[veld]}`,
       );
@@ -52,9 +52,10 @@ export function maakSamenvatting(rapport) {
   for (const gemeten of rapport) {
     for (const [veld, grens] of Object.entries(DREMPELS[gemeten.naam] ?? {})) {
       const waarde = gemeten[veld];
-      const past = typeof waarde === "number" && waarde <= grens;
+      const gemetenWaarde = Number.isFinite(waarde) && waarde >= 0;
+      const past = gemetenWaarde && waarde <= grens;
       regels.push(
-        `| ${gemeten.naam} | ${OMSCHRIJVING[veld]} | ${typeof waarde === "number" ? `${waarde} ${EENHEID[veld]}` : "not measured"} | ${grens} ${EENHEID[veld]} | ${past ? "ok" : "exceeded"} |`,
+        `| ${gemeten.naam} | ${OMSCHRIJVING[veld]} | ${gemetenWaarde ? `${waarde} ${EENHEID[veld]}` : "not measured"} | ${grens} ${EENHEID[veld]} | ${past ? "ok" : "exceeded"} |`,
       );
     }
     if (gemeten.fout) fouten.push(`- ${gemeten.naam}: ${gemeten.fout}`);

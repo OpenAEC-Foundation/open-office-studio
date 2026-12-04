@@ -25,6 +25,7 @@ import { RecenteBestanden } from "./RecenteBestanden";
 import "../packages/email/src/start.css";
 import { StudioBeeldmerk } from "./studios/StudioBeeldmerk";
 import { studio } from "./studios/gekozen";
+import { kiesStudio } from "./studios/model";
 
 /**
  * De drie documentmodules. De Nederlandse teksten zijn de brontekst voor wie
@@ -35,7 +36,7 @@ export const modules = [
   {
     soort: "docx",
     module: "tekst",
-    naam: "Open Tekst Studio",
+    naam: kiesStudio("writer").naam,
     kort: "Tekst",
     nieuw: "Leeg document",
     omschrijving: "Documenten",
@@ -46,7 +47,7 @@ export const modules = [
   {
     soort: "xlsx",
     module: "rekenblad",
-    naam: "Open Rekenblad Studio",
+    naam: kiesStudio("spreadsheet").naam,
     kort: "Rekenblad",
     nieuw: "Leeg rekenblad",
     omschrijving: "Rekenbladen",
@@ -57,7 +58,7 @@ export const modules = [
   {
     soort: "pptx",
     module: "presentatie",
-    naam: "Open Presentatie Studio",
+    naam: kiesStudio("presentation").naam,
     kort: "Presentatie",
     nieuw: "Lege presentatie",
     omschrijving: "Presentaties",
@@ -218,7 +219,7 @@ export function StartScherm({
             className={`start-email-ingang ${emailActief ? "geselecteerd" : ""}`}
             disabled={bezig}
             onClick={openEmail}
-            title="OpenAEC Email Studio"
+            title={kiesStudio("email").naam}
             aria-label={
               emailOngelezen
                 ? t("start.emailUnread", { count: emailOngelezen })
@@ -252,7 +253,7 @@ export function StartScherm({
           <button
             disabled={bezig}
             onClick={openNotities}
-            title="Open Notities Studio"
+            title={kiesStudio("notition").naam}
           >
             <StudioBeeldmerk module="notities" grootte={24} />
             <span>{t("common:modules.notities")}</span>
@@ -366,7 +367,7 @@ export function StartScherm({
             <StudioBeeldmerk module="email" grootte={48} />
           </span>
           <span>
-            <strong>OpenAEC Email Studio</strong>
+            <strong>{kiesStudio("email").naam}</strong>
             <small>{t("start.emailText")}</small>
           </span>
           <span className="start-notities-open">

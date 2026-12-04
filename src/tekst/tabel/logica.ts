@@ -132,17 +132,21 @@ export interface Sorteersleutel {
 
 /** Getal in Nederlandse of Engelse schrijfwijze, ook met valutateken of procent. */
 export function leesGetal(tekst: string): number | null {
-  const schoon = tekst.replace(/[\s€$£% ]/g, "");
-  if (!/\d/.test(schoon)) return null;
-  let t = schoon;
-  const komma = t.lastIndexOf(","),
-    punt = t.lastIndexOf(".");
-  if (komma > punt) t = t.replace(/\./g, "").replace(",", ".");
-  else if (punt > komma && komma >= 0) t = t.replace(/,/g, "");
-  else if (komma < 0 && (t.match(/\./g)?.length ?? 0) > 1) t = t.replace(/\./g, "");
-  const m = /^[-+]?\d*\.?\d+(e[-+]?\d+)?$/i.exec(t);
-  if (!m) return null;
-  const n = Number(m[0]);
+  const delen = /^([€$£]?)\s*([+-]?(?:[\d.,]|[ \u00a0\u202f](?=\d))+)(e[+-]?\d+)?\s*([€$£%]?)$/i.exec(tekst.trim());
+  if (!delen || (delen[1] && delen[4])) return null;
+  let getal = delen[2];
+  // Spaces between digits are meaningful only in complete groups of three.
+  if (/[ \u00a0\u202f]/.test(getal)) {
+    if (!/^[+-]?\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d+)?$/.test(getal)) return null;
+    getal = getal.replace(/[ \u00a0\u202f]/g, "");
+  }
+  if (/^[+-]?\d{1,3}(?:,\d{3})+(?:\.\d+)$/.test(getal) ||
+      /^[+-]?\d{1,3}(?:,\d{3}){2,}$/.test(getal)) getal = getal.replace(/,/g, "");
+  else if (/^[+-]?\d{1,3}(?:\.\d{3})+(?:,\d+)$/.test(getal) ||
+      /^[+-]?\d{1,3}(?:\.\d{3}){2,}$/.test(getal)) getal = getal.replace(/\./g, "").replace(",", ".");
+  else if (/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(getal)) getal = getal.replace(",", ".");
+  else return null;
+  const n = Number(getal + (delen[3] ?? ""));
   return Number.isFinite(n) ? n : null;
 }
 

@@ -7,7 +7,7 @@
  */
 import { Pakket } from "../grafieken/pakket";
 import { attr, attrTekst, kind, kinderen, leesWerkbladXml, leesXml, vervang, type XmlElement } from "../grafieken/xml";
-import { metInhoud, voorvoegsel, werkbladDeel } from "./pakket";
+import { metInhoud, voorvoegsel, werkbladDeel, xmlAttribuut } from "./pakket";
 import { eersteGrootte, splitsStand, zetSplitsing, type SplitsRichting } from "./splitsing";
 
 /** Twintigsten van een punt per schermpixel (96 dpi: 1 px = 0,75 pt). */
@@ -73,7 +73,7 @@ export function schrijfSplitsing(
   const pane = kind(view, "pane");
   if (pane && !isSplitsing(pane)) return bytes;
   const prefix = voorvoegsel(views ?? root);
-  const nieuw = splitsing
+  let nieuw = splitsing
     ? `<${prefix}pane${attrTekst(
         splitsing.richting === "onder"
           ? { ySplit: Math.round(splitsing.eerste * TWIPS_PER_PX), topLeftCell: "A1", activePane: "bottomLeft", state: "split" }
@@ -81,7 +81,17 @@ export function schrijfSplitsing(
       )}/>`
     : "";
   if (pane) {
-    if (xml.slice(pane.start, pane.eind) === nieuw) return bytes;
+    const oud = xml.slice(pane.start, pane.eind);
+    if (splitsing) {
+      // A file can remember both axes and the scroll origin even though the UI displays one divider.
+      const as = splitsing.richting === "rechts" ? "xSplit" : "ySplit";
+      const twips = Number(attr(pane, as));
+      if (twips > 0) {
+        if (Math.round(twips / TWIPS_PER_PX) === splitsing.eerste) return bytes;
+        nieuw = xmlAttribuut(oud, as, Math.round(splitsing.eerste * TWIPS_PER_PX));
+      }
+    }
+    if (oud === nieuw) return bytes;
     p.schrijf(pad, vervang(xml, [{ start: pane.start, eind: pane.eind, tekst: nieuw }]));
     return p.inpakken();
   }

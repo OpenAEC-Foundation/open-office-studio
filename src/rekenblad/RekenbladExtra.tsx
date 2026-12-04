@@ -469,6 +469,7 @@ export function RekenbladExtra() {
           x={venster.x}
           y={venster.y}
           label={t(`menu.labels.${venster.menu}`)}
+          zoekLabel={venster.menu === "lijst" ? t("common:search") : undefined}
           secties={menuSecties(venster.menu)}
           sluit={sluitMenu}
         />

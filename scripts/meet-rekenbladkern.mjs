@@ -112,9 +112,11 @@ if (!isMainThread) {
   const wasmSha256 = createHash("sha256")
     .update(await readFile(wasmPad))
     .digest("hex");
-  for (const fixture of JSON.parse(
-    await readFile(`${map}/manifest.json`, "utf8"),
-  )) {
+  const fixtures = JSON.parse(await readFile(`${map}/manifest.json`, "utf8"));
+  const vereist = process.env.OOS_PRESTATIE_GEVAL ? [process.env.OOS_PRESTATIE_GEVAL] : Object.keys(DREMPELS);
+  for (const naam of vereist)
+    assert.equal(fixtures.filter(f => f.naam === naam).length, 1, "Missing or duplicate benchmark reference: " + naam);
+  for (const fixture of fixtures) {
     if (
       process.env.OOS_PRESTATIE_GEVAL &&
       fixture.naam !== process.env.OOS_PRESTATIE_GEVAL
