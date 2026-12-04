@@ -1,6 +1,6 @@
 {
   "status": "PASS_OFFLINE_DISABLED_CONTINUATION",
-  "recordedUTC": "2026-12-04T10:27:02.547020+00:00",
+  "recordedUTC": "2026-12-04T10:34:28.122210+00:00",
   "base": "cc99c9a5b990b08950bfcb063d3ac72fb72abf9e",
   "proposal": "7dcb6a25ee6227c20e1421ac26a5f1e661ab2d10",
   "oldRunStillFail": 47310964331,
@@ -98,8 +98,8 @@
     {
       "path": "qa/native-linux-chord380/activation-workflow.yml.disabled",
       "bytes": 3435,
-      "sha256": "3726fa09082bfc675976bf5756f100680d3730c18e4ebda75dff4aef9c34cc4e",
-      "gitBlob": "16670792a4bc4487433906162ac17d70b22ccf92"
+      "sha256": "0582d730e83bc3941cd32f23b544992054838e87dd40a3152a912348cbcbd917",
+      "gitBlob": "640938790c5b40c67366e71696bdb66361c0d11c"
     },
     {
       "path": "qa/native-linux-chord380/activation-request.json",
@@ -130,5 +130,26 @@
     "everyOldFileMutationRejected": 22,
     "executesActualProductionGuardLoop": true,
     "testSha256": "66e3b9a3366eeda69b49b1ef8ec433b1aea5619c4183fe02659704530d6459f0"
+  },
+  "historyPriorFreeze": {
+    "commit": "f39594d14423b5412cc23ad6dc350537e9a12cc0",
+    "status": "CHANGES_REQUIRED",
+    "reason": "Future activation at depth4 omits actual825CORE"
+  },
+  "primaryQaFetchDepth": 0,
+  "historyControlEntry": "qa/native-linux-chord380/review-history.py --candidate HEAD",
+  "historyControlBoundary": {
+    "actualCommitObjectsAnd825Loop": true,
+    "syntheticFutureActivationChildOnly": true,
+    "depth4MustRejectMissingCore": true,
+    "depth0MustPassFullLoop": true,
+    "noNetworkOrHost": true,
+    "downloadSpeedNotQualified": true,
+    "postCommitResultRequired": true
+  },
+  "budgetsUnchanged": {
+    "primaryCheckoutMinutes": 2,
+    "prepareMinutes": 7,
+    "totalMinutes": 25
   }
 }

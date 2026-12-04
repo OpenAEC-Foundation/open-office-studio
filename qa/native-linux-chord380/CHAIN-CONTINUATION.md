@@ -53,3 +53,19 @@ Historical README/ACTIVATION/review records describe the predecessor freeze;
 this document describes the continuation. A code/docs push of this disabled branch
 is authorized. Root must separately review the final freeze and issue a new single
 25min allocation before any activation, download or native operation.
+
+## Complete history requirement
+
+The primary QA checkout now uses `fetch-depth: 0`. Its original2min checkout cap,
+the first host clock, absolute7min preparation and total25min remain unchanged.
+The source checkout and all native/input criteria are unchanged. If full history
+cannot arrive inside those budgets, execution fails; no unqualified CORE fallback.
+
+`review-history.py --candidate HEAD` uses the real candidate and all actual ancestor
+commit objects plus the real825 trees/files in two disposable local Git object DBs.
+It adds only a synthetic future activation child (no request, push or host): depth4
+must lack actualCORE825 and reject the FULL actual production825 loop; depth0 must
+have complete commit ancestry and pass that same loop. It has90s/16MiB-object
+bounds and no clone/network, so it does not qualify future download performance.
+The real post-commit result must be inspected before any new allocation. This
+supersedes the shallow-history limitation of f39594d1; no magic depth5 is introduced.
