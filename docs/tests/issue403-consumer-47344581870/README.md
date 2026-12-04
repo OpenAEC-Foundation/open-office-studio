@@ -1,0 +1,5 @@
+# Consumer47344581870: exact APT language-list serialization boundary
+
+Original154205-byte ZIP/all members/CRC/hashes are retained unchanged. The pinned source and private0644 copy in own0755 directory qualified before the app artifact transfer; original producer artifact/source then qualified. The owned apt-config dump command exited0, but its parser stopped on Acquire::Languages. Actual raw lines are an empty Languages parent and exactly one anonymous child none; the old parser requires a flat scalar for every key. This is a QA output-contract mismatch at this source location, not an APT-policy relaxation or product403 diagnosis.
+
+No apt update, dependency/private-package installation, app build, SDK or native arm ran. State.package is null, work/passed false, recorded own-scope cleanup is closed. Earlier failures and the qualified infra proof remain exact. The smallest proposed correction qualifies only the documented Languages list subtree, leaving every scalar/security/source/copy/origin/clock/native criterion unchanged. Unknown/additional/duplicate languages must fail. No new host or authority follows from preserving this FAIL.

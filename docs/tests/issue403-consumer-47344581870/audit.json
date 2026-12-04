@@ -1,0 +1,38 @@
+{
+  "schema": "issue403-owned-apt-dump-failure-audit-v1",
+  "run": 47344581870,
+  "attempt": 1,
+  "job": 145080836671,
+  "jobIdentity": "root-provided; embedded request establishes exact harness, producer API files describe original47318665402",
+  "artifact": 15847049398,
+  "zipBytes": 154205,
+  "zipSha256": "cac1d5960bf0c5b9086c5677eb8bb41c4c07d998450c0a8ffa57cd698624aac1",
+  "members": 26,
+  "CRC": "PASS",
+  "allMemberBytesHashes": "PASS",
+  "harness": {
+    "source": "769efd37df1b916c202abee0355baa5af90e8adc",
+    "manifestSha256": "5070179cd8b833e76a153c6ab5d604bdbb78027d18b3324b174858d1cd97ecdf"
+  },
+  "pinnedSourceQualified": true,
+  "privateCopyQualified": true,
+  "privateCopyMode": "0644",
+  "privateDirectoryMode": "0755",
+  "originalProducerArtifactSourceQualified": true,
+  "inputQualificationSha256": "dd7d3b51216cbeb86cd8da6ebddb002a4355bc25fcc563dabe114b39d9d391ac",
+  "dumpSha256": "012212ac3efe49210e4e9901977b9b7a4daa696121c69ddcb1926f4e67d6ad1b",
+  "actualLanguagesSubtree": [
+    "Acquire::Languages \"\";",
+    "Acquire::Languages:: \"none\";"
+  ],
+  "failureBoundary": "verify_dump requires every value to be a flat scalar; actual APT canonicalized Languages as an empty parent plus exactly one list item none. Other policy values reached their exact checks before this field.",
+  "error": "Acquire::Languages",
+  "aptUpdateOrDependencyInstall": false,
+  "privatePackageInstall": false,
+  "nativeArms": 0,
+  "SDKInitialized": false,
+  "appBuilt": false,
+  "scopeClosed": true,
+  "originalRunConclusion": "FAIL",
+  "underlying403Cause": "OPEN"
+}
