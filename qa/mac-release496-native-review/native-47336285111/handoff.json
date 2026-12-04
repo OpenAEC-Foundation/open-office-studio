@@ -1,0 +1,100 @@
+{
+  "kind": "Closed factual Mac Writer trial audit; no remediation or execution authority",
+  "run": 47336285111,
+  "job": 145052549489,
+  "attempt": 1,
+  "runtimeSourceUnchanged": "83e5b0e8d3615b96e02bf2ba4716a9d2c96d323c",
+  "appSource": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+  "verdict": "FAIL_PRESERVED_AFTER_BOUNDED_ORDINARY_DELETE_AND_SAVE_PASS; FOCUS_BINDING_INDEX_CHANGED_BEFORE_UNDO",
+  "review": "Independent review agrees with bounded facts only; whole run remains FAIL",
+  "auditFile": "audit.json",
+  "auditSha256": "5e34106500eada4960c936db6e1fc325e7251da27da252f56c96cc916c388fcd",
+  "auditScriptSha256": "5d02c1960b21042867e27acaffcf1763f43f41fb1d2b9fbe24b6f5377fc10f5c",
+  "independentReviewFile": "review-native-47336285111.json",
+  "independentReviewSha256": "17cec5d582d531068903e22e5158a94b2fd3970656547a5141336b7b90ab95a9",
+  "originalProofSha256": "d2617f1c5d515681c3eb255e0ad9b0295c96918f63d9addca872fea923c53b24",
+  "originalApprovalSha256": "88e663e9b3f9207279e0c25ec9a60fe5f96560da962714771517fd43e3268a00",
+  "actualInput": [
+    "focus-body pointer",
+    "MetaDown125+55",
+    "plainBackspace51",
+    "CmdS1+55"
+  ],
+  "boundedPass": {
+    "scope": "This fixed Writer fixture/session only: qualified MetaDown125+55, ordinary Backspace and one CmdS",
+    "status": "BOUNDED_PASS_FOR_ORDINARY_DELETE_AND_SAVE_ONLY",
+    "originalText": "Een mooi woord",
+    "savedText": "Een mooi woor",
+    "savedFileBytes": 36618,
+    "savedFileSha256": "0ddfa0a01bd042a94531cb988f3cadc767ae1b1b8565cf252459454d44917336",
+    "savedXmlSha256": "5fa0e9d061590498657f8795c1d3670f807b559859d1d9bd9121907f23553270",
+    "oneFinalCharacterRemoved": true,
+    "saveAsOpened": false,
+    "normalQuitNewPid": "NOTRUN",
+    "fullOrdinaryPreflight": "NOT_COMPLETE"
+  },
+  "formalStop": {
+    "acquisition": 5,
+    "attempt": 2,
+    "beforeResponse": "041.json",
+    "afterResponse": "043.json",
+    "exactOnlyFrozenBindingDifference": {
+      "path": "focusChain[0].index",
+      "before": 15,
+      "after": 14
+    },
+    "nativeNodeCounts": [
+      409,
+      402
+    ],
+    "notificationRegionPresentBeforeAbsentAfter": true,
+    "otherSurfacedFocusNodePropertiesEqual": true,
+    "notProofOfPersistentAXObjectOrCause": true,
+    "frozenGuardRemainsHardStop": true
+  },
+  "liveNewGuardBranchesExercised": [
+    "Typed pre-marker AX cannotComplete -> fresh preparation -> one AXPress",
+    "Passive exact-candidate miss -> fresh exact frame",
+    "Narrow raw out-of-image non-action status observation while strict body target remains accepted",
+    "Critical whole-body exact target Een mooi woor before actual CmdS",
+    "Current fixed-doc XML/file endpoint plus per-down ownership fences",
+    "Snapshot binding index difference -> hard stop before any Undo event"
+  ],
+  "notEstablishedByThisRun": [
+    "General MetaDown reliability",
+    "persistent AX object continuity",
+    "cause of index change",
+    "cause of OCR woorl",
+    "3-preparation/3-capture exhaustion branches or other synthetic-only negative branches",
+    "entire ordinary preflight",
+    "full Writer case",
+    "original P5 save cause",
+    "general platform/release acceptance"
+  ],
+  "notRun": [
+    "Undo/Redo",
+    "preflight restored-baseline save",
+    "normalCmdQ/newPIDreopen",
+    "OptionBackspace",
+    "complete Writer case",
+    "Presentation",
+    "Spreadsheet",
+    "post-trial signing/identity",
+    "Original save cause"
+  ],
+  "cleanup": {
+    "status": "CLEANUP_PASS",
+    "forcedOwnAppStop": true,
+    "normalLifecycle": false,
+    "errors": [],
+    "ownRoot": "/Users/runner/work/_temp/mac496-946f9aab608895299f01ace254659787"
+  },
+  "localOwnerCleanup": {
+    "noGuiCaptureOrAppStarted": true,
+    "noWatchersOrServersStarted": true,
+    "allOwnShellCommandsFinite": true,
+    "noNewHostDownloadApiOrRetry": true,
+    "noRuntimeSourceMainOrReleaseEdits": true
+  },
+  "pendingActions": "None authorized by this audit. Root must assess any next proposal separately."
+}
