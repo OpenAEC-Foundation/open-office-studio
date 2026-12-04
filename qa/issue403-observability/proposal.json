@@ -1,0 +1,50 @@
+{
+  "schema": "issue403-static-observer-proposal-v1",
+  "source": "25ab02b9cd386c62b81e61abd2f25c44d403aefe",
+  "executionApproved": false,
+  "applied": false,
+  "buildApproved": false,
+  "nativeApproved": false,
+  "buildFlag": "VITE_PPTX_SAVE_TRACE=1",
+  "default": "off",
+  "inputs": [
+    {
+      "path": "src/editors.tsx",
+      "sha256": "020dfd34fe72ebe0cc1ce8330c3686437de6372c32d438e413959dfb016a710a"
+    },
+    {
+      "path": "src/opslag.ts",
+      "sha256": "50c488255062ae06382f0dd28c0d34d13b0871b15fa6804f308d53e223d51535"
+    },
+    {
+      "path": "src/OfficeStudio.tsx",
+      "sha256": "88ad4a537436834e92a24b49b501b647b572e695e409a170102d72d6f55242b5"
+    },
+    {
+      "path": "src/werkbestand.ts",
+      "sha256": "292882613921d4a34a6877528973199f98a172b2157aee31882c1bf2b66cb4eb"
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "bb610fb8bd547c8e76690ec5c6c8d6efe39c6a701d66211a88f7fbb1463663b3"
+    }
+  ],
+  "patchSha256": "abe0e8613f7b5a2fed37f759020e913c10131de3e06f7c0dce8d2209e1ac0b2b",
+  "changedFiles": [
+    "src/editors.tsx",
+    "src/opslag.ts",
+    "src/OfficeStudio.tsx",
+    "src/werkbestand.ts",
+    "vite.config.ts",
+    "src/presentatie/saveTrace.ts",
+    "scripts/issue403-save-trace.ts"
+  ],
+  "sameExistingPackageRoute": false,
+  "reason": "Existing package does not contain these passively inserted source/SDK boundaries. No na\u00efve descriptor replacement through rich-notes proxy. A separately frozen research source/build with QA identity and explicit allocation is required.",
+  "limits": [
+    "Instrumentation overhead can change timing; a passing run is non-recurrence, never root-cause/fix proof.",
+    "Compile/typecheck/signing/native behavior remains NOT RUN.",
+    "No retry/delay/reload, new awaits or document/model mutation added.",
+    "Observer loss makes the diagnostic result inconclusive; full error stack retained or complete=false."
+  ]
+}

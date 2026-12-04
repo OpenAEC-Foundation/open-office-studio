@@ -1,0 +1,246 @@
+diff --git a/src/editors.tsx b/src/editors.tsx
+--- a/src/editors.tsx
++++ b/src/editors.tsx
+@@ -1,3 +1,4 @@
++import { qaSaveTrace, qaSaveTraceId } from "./presentatie/saveTrace";
+ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+ import { DocxEditor, type DocxEditorRef } from "@betteroffice/docx-react";
+ import { configureDefaultFonts } from "@betteroffice/docx/layout";
+@@ -501,6 +502,7 @@
+   );
+   const gereedPptx = useCallback(
+     (nativeApi: PptxEditorApi) => {
++      qaSaveTrace("editor.ready", nativeApi, {handle:qaSaveTraceId(nativeApi.handle)});
+       const api = metRijkeNotities(
+         nativeApi,
+         herladenRecent.current.bytes,
+@@ -514,12 +516,20 @@
+       // Directe engine-bewerkingen uit het lint lopen buiten onChange om.
+       stopDiaWijzigingen.current?.();
+       stopDiaWijzigingen.current = api.handle.onUpdate((_, herkomst) => {
++        qaSaveTrace("editor.update", api, {handle:qaSaveTraceId(api.handle),origin:herkomst});
+         if (herkomst === "local") recent.current.gewijzigd();
+       });
+       props.registreer(Object.assign(
+         async () => {
++          qaSaveTrace("editor.flush.enter", api, {handle:qaSaveTraceId(api.handle)});
+           await api.flushPendingInput();
+-          return werkDianummersBij(api.save());
++          qaSaveTrace("editor.flush.exit", api);
++          qaSaveTrace("editor.save.enter", api);
++          const qaBytes = api.save();
++          qaSaveTrace("editor.save.exit", api, {bytes:qaBytes.byteLength});
++          const qaResult = werkDianummersBij(qaBytes);
++          qaSaveTrace("editor.postprocess.exit", api, {bytes:qaResult.byteLength});
++          return qaResult;
+         },
+         { bereidVoor: () => api.flushPendingInput() },
+       ));
+diff --git a/src/opslag.ts b/src/opslag.ts
+--- a/src/opslag.ts
++++ b/src/opslag.ts
+@@ -1,3 +1,4 @@
++import { qaSaveTrace, qaSaveTraceId } from "./presentatie/saveTrace";
+ import type { DocsBestand } from "./docsHost";
+ import i18next from "./i18n/config";
+ import type { Werkbestand } from "./werkbestand";
+@@ -73,19 +74,28 @@
+     serialiseer: Serialiseerder,
+     bewaar: (bytes: Uint8Array) => Promise<BewaarUitkomst>,
+   ): Promise<OpslagResultaat> {
++    qaSaveTrace("storage.request", this, {busy:this.actief,documentId:this.documentId,serializer:qaSaveTraceId(serialiseer)});
+     if (this.actief) return { status: "bezig" };
+     this.actief = true;
+     const documentId = this.documentId;
+     try {
+-      if (serialiseer.bereidVoor) await serialiseer.bereidVoor();
++      if (serialiseer.bereidVoor) {
++        qaSaveTrace("storage.prepare.enter", this);
++        await serialiseer.bereidVoor();
++        qaSaveTrace("storage.prepare.exit", this);
++      }
+       if (documentId !== this.documentId) return { status: "verouderd" };
+       const revisie = this.revisie;
++      qaSaveTrace("storage.serialize.enter", this, {documentId,revisie});
+       const bytes = await serialiseer();
++      qaSaveTrace("storage.serialize.exit", this, {bytes:bytes.byteLength});
+       // Een oude editor mag na een documentwissel geen opslagdialoog openen.
+       if (documentId !== this.documentId) return { status: "verouderd" };
+       if (!bytes.byteLength || bytes.byteLength > 100 * 1024 * 1024)
+         throw new Error(i18next.t("backstage:saveResult.tooLarge"));
++      qaSaveTrace("storage.write.enter", this);
+       const uitkomst = await bewaar(bytes);
++      qaSaveTrace("storage.write.exit", this, {status:uitkomst.status});
+       const actueel = documentId === this.documentId;
+       const schoon =
+         uitkomst.status === "opgeslagen" && actueel && revisie === this.revisie;
+@@ -97,12 +107,14 @@
+         schoon,
+       };
+     } catch (error) {
++      qaSaveTrace("storage.error", this, {documentId,currentDocumentId:this.documentId}, error);
+       return {
+         status: "mislukt",
+         fout: error instanceof Error ? error.message : String(error),
+         actueel: documentId === this.documentId,
+       };
+     } finally {
++      qaSaveTrace("storage.finish", this, {documentId,currentDocumentId:this.documentId});
+       this.actief = false;
+     }
+   }
+diff --git a/src/OfficeStudio.tsx b/src/OfficeStudio.tsx
+--- a/src/OfficeStudio.tsx
++++ b/src/OfficeStudio.tsx
+@@ -1,3 +1,4 @@
++import { qaSaveTrace } from "./presentatie/saveTrace";
+ import { DocsKiezer } from "./DocsKiezer";
+ import { docsHost, openDocsBestand, type DocsBestand } from "./docsHost";
+ import {
+@@ -444,7 +445,9 @@
+               return bron.bytes;
+             }, { bereidVoor: serialiseer.bereidVoor })
+           : serialiseer;
++      qaSaveTrace("shell.save.enter", opslag, {tabId:tabblad.id,route:plan.route});
+       const resultaat = await opslag.opslaan(bronSerialiseer, (bytes) => {
++        qaSaveTrace("shell.write.callback", opslag, {tabId:tabblad.id,bytes:bytes.byteLength});
+         if (
+           doelExt === "ifcx" &&
+           tabblad.bron?.versleuteling &&
+@@ -467,6 +470,7 @@
+               { ongewijzigd: !als && ongewijzigd, docs: als ? undefined : tabblad.docs },
+             );
+       });
++      qaSaveTrace("shell.save.exit", opslag, {tabId:tabblad.id,status:resultaat.status});
+       if (resultaat.status === "mislukt") {
+         meld(
+           t("errors.saveFailed", { error: resultaat.fout }),
+diff --git a/src/werkbestand.ts b/src/werkbestand.ts
+--- a/src/werkbestand.ts
++++ b/src/werkbestand.ts
+@@ -1,3 +1,4 @@
++import { qaSaveTrace } from "./presentatie/saveTrace";
+ import type { Soort } from "./editors";
+ import type { BewaarUitkomst } from "./opslag";
+ import { blokkeerBijVerlies } from "./export/bewaar";
+@@ -142,6 +143,7 @@
+     }
+   }
+   const { invoke } = await core();
++  qaSaveTrace("native.write.enter", werkbestand, {bytes:uitvoer.byteLength,ext});
+   const uitkomst = await invoke<Terugschrijfuitkomst>(
+     "bewaar_document",
+     uitvoer,
+@@ -152,6 +154,7 @@
+       },
+     },
+   );
++  qaSaveTrace("native.write.exit", werkbestand, {status:uitkomst.status});
+   const vertaald = vertaal(uitkomst, werkbestand.naam);
+   return vertaald.status === "opgeslagen"
+     ? { ...vertaald, toelichting, ifcx }
+diff --git a/vite.config.ts b/vite.config.ts
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -5,6 +5,7 @@
+ import { tekstnavigatieCompatibiliteit } from "./scripts/tekstnavigatie-compatibiliteit";
+ import { rekenbladengineCompatibiliteit } from "./scripts/rekenbladengine-compatibiliteit";
+ import { presentatieengineCompatibiliteit } from "./scripts/presentatieengine-compatibiliteit";
++import { pptxSaveTrace } from "./scripts/issue403-save-trace";
+ import studios from "./assets/studios.json";
+ import { interfacefonts } from "./scripts/interfacefonts";
+ import { databaseWorkerDelen, databaseWorkerIngangBewaken } from "./scripts/worker-ingang.mjs";
+@@ -48,7 +49,7 @@
+   define: {
+     "import.meta.env.VITE_STUDIO_VARIANT": JSON.stringify(process.env.VITE_STUDIO_VARIANT || "office"),
+   },
+-  plugins: [interfacefonts(), studioBeeldmerk(), fontsUitPublic(), tekstengineCompatibiliteit(), tekstnavigatieCompatibiliteit(), rekenbladengineCompatibiliteit(), presentatieengineCompatibiliteit()],
++  plugins: [interfacefonts(), studioBeeldmerk(), fontsUitPublic(), tekstengineCompatibiliteit(), tekstnavigatieCompatibiliteit(), rekenbladengineCompatibiliteit(), presentatieengineCompatibiliteit(), pptxSaveTrace()],
+   // Worktrees van agents en lokale proefuitvoer niet dubbel meetellen.
+   test: {
+     // Zware WASM-suites delen twee workers voor voorspelbare CPU- en geheugendruk.
+diff --git a/src/presentatie/saveTrace.ts b/src/presentatie/saveTrace.ts
+new file mode 100644
+--- /dev/null
++++ b/src/presentatie/saveTrace.ts
+@@ -0,0 +1,51 @@
++/** QA-only source for a NOT-APPLIED, explicitly enabled research build. */
++type Scalar = string | number | boolean | null;
++type Entry = { seq: number; at: number; stage: string; owner: string | null; fields: Record<string, Scalar>; error?: { name: string; message: string; stack: string } };
++export function createSaveTrace(enabled: boolean, maximumEntries = 512, maximumBytes = 1024 * 1024) {
++  const rows: Entry[] = [], ids = new WeakMap<object, string>();
++  let serial = 0, bytes = 0, lost = 0, stopped = false;
++  function id(value: unknown): string | null {
++    if (!enabled || value === null || (typeof value !== "object" && typeof value !== "function")) return null;
++    const object = value as object;
++    let result = ids.get(object);
++    if (!result) { result = `o${++serial}`; ids.set(object, result); }
++    return result;
++  }
++  function record(stage: string, owner: unknown, fields: Record<string, Scalar> = {}, error?: unknown) {
++    if (!enabled) return;
++    if (stopped) { lost++; return; }
++    try {
++      const clean: Record<string, Scalar> = {};
++      for (const [key, value] of Object.entries(fields)) {
++        if (!(value === null || ["string", "number", "boolean"].includes(typeof value))) throw new Error("non-scalar trace field");
++        clean[key] = value;
++      }
++      const row: Entry = { seq: rows.length + 1, at: performance.now(), stage, owner: id(owner), fields: clean };
++      if (error !== undefined) {
++        // Full stack, never a sliced 'successful' stack. Fixture-only research scope.
++        const e = error as { name?: unknown; message?: unknown; stack?: unknown } | null;
++        row.error = { name: typeof e?.name === "string" ? e.name : typeof error,
++          message: typeof e?.message === "string" ? e.message : String(error),
++          stack: typeof e?.stack === "string" ? e.stack : "" };
++      }
++      const size = new TextEncoder().encode(JSON.stringify(row)).byteLength;
++      if (rows.length >= maximumEntries || bytes + size > maximumBytes) { lost++; stopped = true; return; }
++      rows.push(row); bytes += size;
++    } catch { lost++; stopped = true; } // Observer failure cannot replace a product result/error.
++  }
++  function read() {
++    return { schema: "issue403-save-trace-v1", enabled, complete: enabled && !stopped && lost === 0,
++      lost, stopped, bytes, rows: rows.map(row => ({ ...row, fields: { ...row.fields }, ...(row.error ? { error: { ...row.error } } : {}) })) };
++  }
++  return Object.freeze({ id, record, read });
++}
++
++const active = import.meta.env.VITE_PPTX_SAVE_TRACE === "1";
++const trace = createSaveTrace(active);
++export const qaSaveTrace = trace.record;
++export const qaSaveTraceId = trace.id;
++if (active && typeof window !== "undefined") {
++  // Read-only QA retrieval, no write/reset/injection endpoint or network transport.
++  Object.defineProperty(window, "__OOS_QA_SAVE_TRACE__", { configurable: false, enumerable: false,
++    writable: false, value: Object.freeze({ read: trace.read }) });
++}
+diff --git a/scripts/issue403-save-trace.ts b/scripts/issue403-save-trace.ts
+new file mode 100644
+--- /dev/null
++++ b/scripts/issue403-save-trace.ts
+@@ -0,0 +1,24 @@
++import { createHash } from "node:crypto";
++import { fileURLToPath } from "node:url";
++import type { Plugin } from "vite";
++
++export const SDK_SHA256 = "bc579100b9fc5daa7e05ad348c29ef83026f80bc1caef0400088f400a4902b37";
++export function injectSdkSaveTrace(source: string) {
++  if (createHash("sha256").update(source).digest("hex") !== SDK_SHA256) throw new Error("Unreviewed PPTX core source");
++  const edits = [
++    ["save(){return x(()=>l.saveBytes(a))}", "save(){qaSaveTrace(\"sdk.save.enter\",O,{document:qaSaveTraceId(a),renderer:qaSaveTraceId(l),disposed:E});try{const __qaBytes=x(()=>l.saveBytes(a));qaSaveTrace(\"sdk.save.exit\",O,{bytes:__qaBytes.byteLength});return __qaBytes}catch(__qaError){qaSaveTrace(\"sdk.save.error\",O,{},__qaError);throw __qaError}}"],
++    ["dispose(){if(E)return;E=true,i.length=0,s.clear(),h.length=0;", "dispose(){qaSaveTrace(\"sdk.dispose.enter\",O,{document:qaSaveTraceId(a),renderer:qaSaveTraceId(l),alreadyDisposed:E});if(E)return;E=true,i.length=0,s.clear(),h.length=0;"],
++    ["if(p!==void 0)throw D(p)}};if(ke.set", "qaSaveTrace(\"sdk.dispose.exit\",O,{failed:p!==void 0},p);if(p!==void 0)throw D(p)}};if(ke.set"],
++  ];
++  for (const [before, after] of edits) {
++    if (source.split(before).length !== 2) throw new Error("Ambiguous PPTX trace anchor");
++    source = source.replace(before, () => after);
++  }
++  return 'import { qaSaveTrace, qaSaveTraceId } from "openaec-pptx-save-trace";\n' + source;
++}
++export function pptxSaveTrace(): Plugin | undefined {
++  if (process.env.VITE_PPTX_SAVE_TRACE !== "1") return;
++  return { name: "qa-only-issue403-save-trace", enforce: "pre",
++    resolveId(id) { if (id === "openaec-pptx-save-trace") return fileURLToPath(new URL("../src/presentatie/saveTrace.ts", import.meta.url)); },
++    transform(code, id) { if (/\/@betteroffice\/pptx\/dist\/chunk-DDNX2Z7E\.js(?:\?.*)?$/.test(id.replaceAll("\\", "/"))) return { code: injectSdkSaveTrace(code), map: null }; } };
++}
