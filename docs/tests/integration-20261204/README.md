@@ -2,7 +2,17 @@
 
 The user resumed work today with a hard stop at 16:00 Europe/Amsterdam. Wind down at 15:40 and preserve evidence/clean up at 15:50. At initial resumption no main merge was authorized; the later bounded conditional main instruction is recorded below. No tag, release, publication or automatic resumption is authorized.
 
-## Latest checkpoint: upstream main and controlled test copy
+## Latest functional checkpoint: 4 December, 11:34 UTC
+
+This checkpoint supersedes the pending run statuses below. Windows run47324282828 failed after a successful no-input DPI baseline and a real SaveAs producing independently verified exact WriterA DOCX. The helper restored the original opaque context on the same native thread, but the observed awareness changed from0 to1 and AreDpiAwarenessContextsEqual returned false. The underlying helper cause remains open. Caller terminal, subsequent edit/save, normal quit/newPID and the other modules were not reached. Original proof and independent audit are retained under docs/tests/windows-saveas496-20261204/attempt-47324282828; own app was forcibly stopped and policy/uninstaller cleanup passed, without a residual-file inventory claim.
+
+Linux run47319795685 failed before pointer input: the actual visible canvas and qualified sticky ancestry matched, but the grid had three children against the former two-child model. The unidentified third child was not retroactively accepted. Original proof is retained under docs/tests/linux380-released496-20261204/attempt-47319795685. A source-qualified application-portal continuation a7b3f530 passed independent source/pure review; allocation5 and exact administrative child f1839461 were root-reviewed for one later attempt. No new native result is claimed here.
+
+Research run47318665402 successfully built and typechecked the frozen instrumented source, then failed installation because the runner lacked the package's declared zenity dependency. No native arm or serializer trace ran. The compiled package is retained locally for a separately reviewed no-build consumer; this is not a product save failure or a causal fix. Mac47316537343 remains the pre-Maximize AXSubrole failure described below; a narrowly typed read-only readiness correction is under review, without a new native result.
+
+The ordinary current-main Windows test copy remains available with the exact source/hash disclosed below. Root did not install or operate it locally. A separately authorized advice-chat operator now owns the local test; its results must be recorded separately from these remote49.6 runs. No new product change was merged or published by root.
+
+## Upstream main and controlled test copy
 
 The later checkpoint in current-checkpoint/status.json supersedes the resumption source below. The other computer merged PR423 to c7af5fa2 (29 product paths), then PR422 to main c680282f on4December10:23:56UTC. All3 checks on policyhead4e53 passed; root reviewed the full policy, but its duplicate-action guard found the PR already merged by JanAdriaan891 before root submitted an approval/merge command. The actual merge parents are c7af and4e53; only AGENTS.md changes relative to the first parent. Root published nothing.
 

@@ -1,0 +1,445 @@
+{
+  "status": "FAIL_REAL_DPI_RESTORE_MISMATCH_AFTER_NATIVE_SAVE",
+  "run": 47324282828,
+  "job": 145011329644,
+  "attempt": 1,
+  "executionCommit": "97b3fc0e171d3510d02af8072df601c2ea87c495",
+  "frozenHarnessCommit": "444afff81f7f724c03310d1c94edd1b9cb62f919",
+  "requestSha256": "12bb7b315fc4936c19f2367cbfe56fdfaa12cc83f1b2d34a23491a60eea6258d",
+  "applicationCommit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+  "version": "2026.49.6",
+  "assetId": 830795120,
+  "artifact": {
+    "artifactId": 15835272491,
+    "bytes": 234447,
+    "sha256": "b33a8749cff58b4a0219058cd5c70ced530152315975b67868e14350a2715a2b",
+    "memberCount": 9,
+    "unpackedBytes": 2576482,
+    "members": [
+      {
+        "name": "docx-native-saveas.json",
+        "bytes": 1383158,
+        "sha256": "573ec3423d9b02b8bbe198353d684f84ee7445d829413aa80a19f167124d849b"
+      },
+      {
+        "name": "dpi-baseline-preflight.json",
+        "bytes": 6019,
+        "sha256": "fae93624d01cb701f40abc674ba08871d2695e83e88a0eaeecdd25bb4e0707f7"
+      },
+      {
+        "name": "failure.png",
+        "bytes": 65657,
+        "sha256": "0c1a0b885d01e90ba13bfb834d965541e17832dfd7e4d795f5acf892bd617acc"
+      },
+      {
+        "name": "installer-download.json",
+        "bytes": 314,
+        "sha256": "3b6324ca35ba2315b69ed3c8bab4f13a00482b1f38872df3ae7b057df0c9080a"
+      },
+      {
+        "name": "payload-extraction.log",
+        "bytes": 1732,
+        "sha256": "5e6d9df2bde20e3f4e3725a8cbbeaab757f37905288f41469a6d7c4055ab1c8d"
+      },
+      {
+        "name": "policy-state.json",
+        "bytes": 65,
+        "sha256": "f10f38d899918effd4fc4b81d7db0d446e8669012ec1bc19e5b218c1e4dba769"
+      },
+      {
+        "name": "Qualified New docx.docx",
+        "bytes": 36869,
+        "sha256": "5524541b93fc0398048020e3cc773e3bf6f54885d1db65831d457c1a31e9524a"
+      },
+      {
+        "name": "report.json",
+        "bytes": 1045800,
+        "sha256": "53fea268fe89d65fbe66b24a41ba380b3c7052e003a63f05a30b6b12e659d67e"
+      },
+      {
+        "name": "Template source docx.docx",
+        "bytes": 36868,
+        "sha256": "2066157ef2ab994799d0dd724bb34087a7595d3225834b51608f312f0c4971bc"
+      }
+    ],
+    "crc": "All9 member CRCs independently PASS via Python zipfile.testzip; see crc-check.json",
+    "downloadCount": 1
+  },
+  "rawReportSha256": "53fea268fe89d65fbe66b24a41ba380b3c7052e003a63f05a30b6b12e659d67e",
+  "rawNativeAuditSha256": "573ec3423d9b02b8bbe198353d684f84ee7445d829413aa80a19f167124d849b",
+  "baselinePreflight": {
+    "status": "PASS_DPI_BASELINE_ONLY",
+    "noInput": true,
+    "started": 1796383315401,
+    "finished": 1796383318030,
+    "durationMs": 2629,
+    "deadline": 1796383320174,
+    "host": {
+      "powerShell": "5.1.26100.33822",
+      "runspaceThreadOptions": "ReuseThread",
+      "clr": "4.0.30319.42000",
+      "x64": true,
+      "frameworkAssembly": "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+      "managedThread": 9,
+      "processExe": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "apartment": "STA"
+    },
+    "initial": {
+      "phase": "no-input-initial",
+      "nativeThreadEntry": 3208,
+      "nativeThreadBefore": 3208,
+      "nativeThreadAfter": 3208,
+      "nativeThreadExit": 3208,
+      "expectedThread": 0,
+      "before": {
+        "rawSigned": 24592,
+        "rawHex": "0000000000006010",
+        "valid": true,
+        "awareness": 0
+      },
+      "requested": {
+        "rawSigned": -4,
+        "rawHex": "FFFFFFFFFFFFFFFC",
+        "valid": true,
+        "awareness": 2
+      },
+      "previousReturn": {
+        "rawSigned": 2147508240,
+        "rawHex": "0000000080006010",
+        "valid": true,
+        "awareness": 0
+      },
+      "after": {
+        "rawSigned": 34,
+        "rawHex": "0000000000000022",
+        "valid": true,
+        "awareness": 2
+      },
+      "callAttempted": true,
+      "callSucceeded": true,
+      "sameNativeThread": true,
+      "lastErrorCleared": true,
+      "beforeEqualsPrevious": true,
+      "afterEqualsRequested": true,
+      "lastErrorCached": 0,
+      "lastErrorBefore": 0,
+      "lastErrorNative": 0,
+      "skippedReason": null
+    },
+    "restore": {
+      "phase": "no-input-restore",
+      "nativeThreadEntry": 3208,
+      "nativeThreadBefore": 3208,
+      "nativeThreadAfter": 3208,
+      "nativeThreadExit": 3208,
+      "expectedThread": 3208,
+      "before": {
+        "rawSigned": 34,
+        "rawHex": "0000000000000022",
+        "valid": true,
+        "awareness": 2
+      },
+      "requested": {
+        "rawSigned": 2147508240,
+        "rawHex": "0000000080006010",
+        "valid": true,
+        "awareness": 0
+      },
+      "previousReturn": {
+        "rawSigned": 34,
+        "rawHex": "0000000000000022",
+        "valid": true,
+        "awareness": 2
+      },
+      "after": {
+        "rawSigned": 24592,
+        "rawHex": "0000000000006010",
+        "valid": true,
+        "awareness": 0
+      },
+      "callAttempted": true,
+      "callSucceeded": true,
+      "sameNativeThread": true,
+      "lastErrorCleared": true,
+      "beforeEqualsPrevious": true,
+      "afterEqualsRequested": true,
+      "lastErrorCached": 0,
+      "lastErrorBefore": 0,
+      "lastErrorNative": 0,
+      "skippedReason": null
+    },
+    "afterRestoreRead": {
+      "nativeThread": 3208,
+      "current": {
+        "rawSigned": 24592,
+        "rawHex": "0000000000006010",
+        "valid": true,
+        "awareness": 0
+      }
+    },
+    "originalGuardEquivalent": true,
+    "limit": "Only no-input baseline before package download; not full post-Save restoration"
+  },
+  "actualHelper": {
+    "dpi": {
+      "originalGuardEquivalent": false,
+      "host": {
+        "powerShell": "5.1.26100.33822",
+        "runspaceThreadOptions": "ReuseThread",
+        "clr": "4.0.30319.42000",
+        "x64": true,
+        "frameworkAssembly": "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+        "managedThread": 9,
+        "processExe": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "apartment": "STA"
+      },
+      "initial": {
+        "phase": "initial",
+        "nativeThreadEntry": 8204,
+        "nativeThreadBefore": 8204,
+        "nativeThreadAfter": 8204,
+        "nativeThreadExit": 8204,
+        "expectedThread": 0,
+        "before": {
+          "rawSigned": 24592,
+          "rawHex": "0000000000006010",
+          "valid": true,
+          "awareness": 0
+        },
+        "requested": {
+          "rawSigned": -4,
+          "rawHex": "FFFFFFFFFFFFFFFC",
+          "valid": true,
+          "awareness": 2
+        },
+        "previousReturn": {
+          "rawSigned": 2147508240,
+          "rawHex": "0000000080006010",
+          "valid": true,
+          "awareness": 0
+        },
+        "after": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "callAttempted": true,
+        "callSucceeded": true,
+        "sameNativeThread": true,
+        "lastErrorCleared": true,
+        "beforeEqualsPrevious": true,
+        "afterEqualsRequested": true,
+        "lastErrorCached": 0,
+        "lastErrorBefore": 0,
+        "lastErrorNative": 0,
+        "skippedReason": null
+      },
+      "afterRestoreRead": {
+        "nativeThread": 8204,
+        "current": {
+          "rawSigned": 24593,
+          "rawHex": "0000000000006011",
+          "valid": true,
+          "awareness": 1
+        }
+      },
+      "restore": {
+        "phase": "restore",
+        "nativeThreadEntry": 8204,
+        "nativeThreadBefore": 8204,
+        "nativeThreadAfter": 8204,
+        "nativeThreadExit": 8204,
+        "expectedThread": 8204,
+        "before": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "requested": {
+          "rawSigned": 2147508240,
+          "rawHex": "0000000080006010",
+          "valid": true,
+          "awareness": 0
+        },
+        "previousReturn": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "after": {
+          "rawSigned": 24593,
+          "rawHex": "0000000000006011",
+          "valid": true,
+          "awareness": 1
+        },
+        "callAttempted": true,
+        "callSucceeded": true,
+        "sameNativeThread": true,
+        "lastErrorCleared": true,
+        "beforeEqualsPrevious": true,
+        "afterEqualsRequested": false,
+        "lastErrorCached": 0,
+        "lastErrorBefore": 0,
+        "lastErrorNative": 0,
+        "skippedReason": null
+      }
+    },
+    "bodyFailure": null,
+    "errorOrder": {
+      "primaryKind": "cleanup",
+      "cleanup": [
+        "System.Management.Automation.RuntimeException: DPI API equivalence must confirm previous and requested states"
+      ],
+      "primary": "System.Management.Automation.RuntimeException: DPI API equivalence must confirm previous and requested states",
+      "passed": false
+    },
+    "cleanupErrors": [
+      {
+        "message": "System.Management.Automation.RuntimeException: DPI API equivalence must confirm previous and requested states",
+        "phase": "dpi-restore"
+      }
+    ],
+    "observations": 5,
+    "actualAudits": 7,
+    "pathReadbackMatches": true,
+    "saveInvoked": true,
+    "clickEvents": 2,
+    "partialMouseDown": false
+  },
+  "savedBoundedOracle": {
+    "sha256": "5524541b93fc0398048020e3cc773e3bf6f54885d1db65831d457c1a31e9524a",
+    "text": "C2 DOCX SNAPSHOT A",
+    "paragraphs": [
+      "C2 DOCX SNAPSHOT A"
+    ],
+    "controls": []
+  },
+  "sourceABinding": {
+    "fixture": {
+      "kind": "docx",
+      "variant": "A",
+      "path": "qa/windows-saveas496-20261204/fixtures/template-docx-A.docx",
+      "marker": "C2 DOCX SNAPSHOT A",
+      "sha256": "a4f5cf7c2b5c6e53d81dd3023317e53e26f65c0bf0a7d68ba07051a2c364305a",
+      "targetControls": [],
+      "origin": "38a77e52:qa/windows-c2-combination-20261130/fixtures/template-docx-A.docx"
+    },
+    "unchangedExactGit": true
+  },
+  "externalSourceB": {
+    "fixture": {
+      "kind": "docx",
+      "variant": "B",
+      "path": "qa/windows-saveas496-20261204/fixtures/template-docx-B.docx",
+      "marker": "C2 DOCX SNAPSHOT B",
+      "sha256": "2066157ef2ab994799d0dd724bb34087a7595d3225834b51608f312f0c4971bc",
+      "targetControls": [],
+      "origin": "38a77e52:qa/windows-c2-combination-20261130/fixtures/template-docx-B.docx"
+    },
+    "retainedBytesEqualB": true
+  },
+  "snapshot": {
+    "meta": {
+      "soort": "docx",
+      "naam": "Template source docx.docx",
+      "id": "docx:9a6e4e87-b7a7-463c-b6cc-74e3b6eec26a",
+      "datum": 1796383343723
+    },
+    "snapshotId": "docx:9a6e4e87-b7a7-463c-b6cc-74e3b6eec26a",
+    "kind": "docx",
+    "sha256": "4129aa4897e84fa8216702705a833d60927bba8c26c2424869fede3076870988"
+  },
+  "snapshotLimits": "Pre-New retained metadata/hash only. Raw snapshot and post-Save invariant recheck absent; no independent post-Save snapshot proof.",
+  "installerDownload": {
+    "assetId": 830795120,
+    "actualBytes": 74065216,
+    "streamBytes": 74065216,
+    "actualSha256": "96b2a9422a4b5e9d2a321cbbb5cfd6e2c80812f969c9b54e5e10e923a13499d6",
+    "expectedBytes": 74065216,
+    "expectedSha256": "96b2a9422a4b5e9d2a321cbbb5cfd6e2c80812f969c9b54e5e10e923a13499d6",
+    "measuredAt": 1796383319971
+  },
+  "payloadInstalled": {
+    "independentSha256": "797cdccf89f00b89c7d88bb80ec779063aee67daf5b1e8a3add6999c9b69141e",
+    "installedSha256": "797cdccf89f00b89c7d88bb80ec779063aee67daf5b1e8a3add6999c9b69141e"
+  },
+  "signatures": [
+    {
+      "label": "published signed installer",
+      "status": "Valid",
+      "publisher": "Impertio Studio B.V.",
+      "signerCertificateSha256": "add821fb050fd12cca62cf240ddd46f9abe90de08f9fb77450bd03102d7f40bc",
+      "timestampSubject": "CN=Microsoft Public RSA Time Stamping Authority, OU=nShield TSS ESN:A500-05E0-D947, OU=Microsoft America Operations, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "independentDerRecheck": "PASS metadata/DER only; actual WindowsTrust is runner evidence"
+    },
+    {
+      "label": "signed independent NSIS payload",
+      "status": "Valid",
+      "publisher": "Impertio Studio B.V.",
+      "signerCertificateSha256": "add821fb050fd12cca62cf240ddd46f9abe90de08f9fb77450bd03102d7f40bc",
+      "timestampSubject": "CN=Microsoft Public RSA Time Stamping Authority, OU=nShield TSS ESN:7800-05E0-D947, OU=Microsoft America Operations, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "independentDerRecheck": "PASS metadata/DER only; actual WindowsTrust is runner evidence"
+    },
+    {
+      "label": "signed installed application",
+      "status": "Valid",
+      "publisher": "Impertio Studio B.V.",
+      "signerCertificateSha256": "add821fb050fd12cca62cf240ddd46f9abe90de08f9fb77450bd03102d7f40bc",
+      "timestampSubject": "CN=Microsoft Public RSA Time Stamping Authority, OU=nShield TSS ESN:7800-05E0-D947, OU=Microsoft America Operations, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "independentDerRecheck": "PASS metadata/DER only; actual WindowsTrust is runner evidence"
+    },
+    {
+      "label": "signed installed uninstaller",
+      "status": "Valid",
+      "publisher": "Impertio Studio B.V.",
+      "signerCertificateSha256": "add821fb050fd12cca62cf240ddd46f9abe90de08f9fb77450bd03102d7f40bc",
+      "timestampSubject": "CN=Microsoft Public RSA Time Stamping Authority, OU=nShield TSS ESN:7A00-05E0-D947, OU=Microsoft America Operations, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "independentDerRecheck": "PASS metadata/DER only; actual WindowsTrust is runner evidence"
+    }
+  ],
+  "cleanup": {
+    "startedAt": 1796383354506,
+    "ownedAppsClosed": true,
+    "policyRestored": true,
+    "uninstallerExited": true,
+    "finishedAt": 1796383355947,
+    "maxBudgetMs": 60000,
+    "localComputerUseOrRecordingStarted": false,
+    "limit": "Uninstaller exit is recorded; no separate remaining-file inventory is claimed."
+  },
+  "processes": [
+    {
+      "pid": 8476,
+      "processIdentity": {
+        "ProcessId": 8476,
+        "ParentProcessId": 7076,
+        "ExecutablePath": "D:\\a\\open-office-studio\\open-office-studio\\proof\\installed\\open-office-studio.exe",
+        "CommandLine": "D:\\a\\open-office-studio\\open-office-studio\\proof\\installed\\open-office-studio.exe \"D:\\a\\open-office-studio\\open-office-studio\\proof\\Template source docx.docx\"",
+        "CreationTimeUtc": "2026-12-04T11:22:15.5198440Z"
+      },
+      "exit": {
+        "code": null,
+        "signal": "SIGTERM",
+        "at": 1796383355405
+      },
+      "forcedCleanup": true
+    }
+  ],
+  "notRun": [
+    "Caller formal save-terminal/stat-bracketed exact read after native helper",
+    "Type!/direct CtrlS/full normalquit/newPID reopen",
+    "Post-save sourceB and storedsnapshot rechecks",
+    "XLSX/PPTX independent sequences"
+  ],
+  "cause": "OPEN. Same native thread and real successful setter/valid tokens captured. Restore requests original0x80006010(awareness0), returns previous0x22, reports after0x6011(awareness1), APIeqfalse/errors0. No claim which UIA/Forms/message component caused this; old473158 missing records remain UNKNOWN.",
+  "executionClosed": true,
+  "noRetry": true,
+  "limits": [
+    "Same signed49.6/source460c only; no main/49.7/native-other-platform acceptance",
+    "Saved A and readonly phases are bounded PASS, not completed lifecycle",
+    "No local GUI/CUA/capture; hosted own app forced cleanup, no independent residual inventory"
+  ]
+}
