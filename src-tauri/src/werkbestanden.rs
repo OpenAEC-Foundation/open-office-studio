@@ -393,7 +393,14 @@ pub async fn bewaar_als(
     let bytes = crate::lees_binaire_inhoud(request.body(), ext == "md")?;
     let oud = kop(&request, "x-office-token");
     let label = venster.label().to_owned();
-    let Some(pad) = crate::kies_opslagpad(&crate::taal::t("dialogs.saveAs"), &bestandsnaam, &ext).await? else {
+    // Een document zonder eigen pad begint in de standaardmap uit de voorkeuren.
+    let heeft_pad = oud
+        .as_deref()
+        .is_some_and(|token| app.state::<Werkbestanden>().pad(token, &label).is_some());
+    let beginmap = if heeft_pad { None } else { crate::voorkeuren::standaard_opslagmap(&app) };
+    let Some(pad) =
+        crate::kies_opslagpad(&crate::taal::t("dialogs.saveAs"), &bestandsnaam, &ext, beginmap.as_deref()).await?
+    else {
         return Ok(serde_json::json!({ "status": "geannuleerd" }));
     };
     let werkbestanden = app.state::<Werkbestanden>();
@@ -455,10 +462,14 @@ pub fn bij_venstergebeurtenis<R: tauri::Runtime>(
 pub async fn bevestig_formaat(naam: String, melding: Option<String>) -> Result<String, String> {
     let naam: String = naam.chars().take(200).collect();
     let ext = extensie(Path::new(&naam)).to_uppercase();
-    let mut tekst = crate::taal::t_met(
-        "dialogs.foreignFormat.message",
-        &[("name", &naam), ("format", &ext)],
-    );
+    let mut tekst = if matches!(ext.as_str(), "ODS" | "ODT" | "ODP") {
+        naam.clone()
+    } else {
+        crate::taal::t_met(
+            "dialogs.foreignFormat.message",
+            &[("name", &naam), ("format", &ext)],
+        )
+    };
     if let Some(melding) = melding.filter(|m| !m.trim().is_empty()) {
         tekst.push_str("\n\n");
         tekst.extend(melding.chars().take(1000));

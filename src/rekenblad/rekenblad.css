@@ -313,6 +313,18 @@
 .rekenblad-formulefout p { margin: 6px 0 0; }
 
 .office-rekenblad-host [data-testid="xlsx-sheet-tabs"] [data-oos-tabkleur] { box-shadow: inset 0 -3px 0 var(--oos-tabkleur); }
+/* Gegroepeerde bladen (#61): elke tab van de groep ziet er gekozen uit; de actieve draagt de aanduiding. */
+.office-rekenblad-host [data-testid="xlsx-sheet-tabs"] [data-oos-groep] {
+  background: #fff !important;
+  font-weight: 600 !important;
+  outline: 1px solid #b9c2cb;
+  outline-offset: -1px;
+}
+.office-rekenblad-host [data-testid="xlsx-sheet-tabs"] [data-oos-groep]:not([data-oos-groep=""])::after {
+  content: " " attr(data-oos-groep);
+  font-weight: 400;
+  opacity: 0.75;
+}
 
 /* Begrensd raster (#371): buiten het gebruikte gebied geen cellen maar een
    rustig vlak, met groeistroken langs de rechter- en onderrand. */

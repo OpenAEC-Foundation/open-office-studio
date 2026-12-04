@@ -2,9 +2,10 @@
  * Gegevensweergave van een tabel in de werkkopie: gevirtualiseerd raster
  * waarvan blokken rijen op verzoek uit de werkkopie worden geladen,
  * sorteren, zoeken, cellen bewerken, plakken, rijen toevoegen en verwijderen.
+ * Elke bewerking is ongedaan te maken en opnieuw uit te voeren.
  */
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import { Plus, Search, Trash2, Download, RefreshCw } from "lucide-react";
+import { Plus, Search, Trash2, Download, RefreshCw, Undo2, Redo2 } from "lucide-react";
 import i18next from "i18next";
 import { useTranslation } from "react-i18next";
 import { formatGetal } from "../../../../src/i18n/opmaak.ts";
@@ -12,6 +13,7 @@ import type { Rij, TabelSchema, Waarde, Werkkopie } from "../werkkopie/contract.
 import { bewerkbaar, leesbareFout, leesInvoer, SOORTNAMEN } from "./invoer.ts";
 import { Raster, useVulHoogte, type RasterBron, type RasterKolom } from "./Raster.tsx";
 import type { PlakPlan } from "./raster-logica.ts";
+import { LEGE_STAPEL, laatVallen, legVast, ontwerpSleutel, rondAf, volgende, voerUit, type Richting, type Stap, type Stapel } from "./ongedaan-logica.ts";
 import { useDialogen } from "./Dialoog.tsx";
 
 /** Rijen per blok dat uit de werkkopie wordt geladen. */
@@ -128,9 +130,12 @@ export function TabelWeergave({
   schema,
   onGewijzigd,
   onExporteer,
+  alleenLezen = false,
 }: {
   werkkopie: Werkkopie;
   schema: TabelSchema;
+  /** Alleen bekijken, zoeken, sorteren en exporteren (gekoppeld bestand). */
+  alleenLezen?: boolean;
   onGewijzigd: () => void;
   onExporteer: () => void;
 }) {
@@ -147,6 +152,21 @@ export function TabelWeergave({
   const vlak = useVulHoogte<HTMLDivElement>(360);
   const { bron, totaal, fout: laadFout, herlaad, rijVan, rowids, vervang } = useTabelBron(werkkopie, schema, zoekterm, sorteer);
   const fout = actieFout || laadFout;
+  const [stapel, setStapel] = useState<Stapel>(LEGE_STAPEL);
+  const stapelNu = useRef(stapel);
+  const stapBezig = useRef(false);
+  function zetStapel(s: Stapel) {
+    stapelNu.current = s;
+    setStapel(s);
+  }
+  const legStapVast = (stap: Stap) => zetStapel(legVast(stapelNu.current, stap));
+
+  // Een andere tabel of een gewijzigd ontwerp: de vastgelegde stappen kloppen niet meer.
+  const ontwerp = ontwerpSleutel(schema);
+  useEffect(() => {
+    stapelNu.current = LEGE_STAPEL;
+    setStapel(LEGE_STAPEL);
+  }, [werkkopie, ontwerp]);
 
   useEffect(() => {
     const t = setTimeout(() => setZoekterm(zoek.trim()), 300);
@@ -156,7 +176,7 @@ export function TabelWeergave({
   const kolommen: RasterKolom[] = schema.velden.map((v) => ({
     naam: v.naam,
     soort: v.soort,
-    veld: bewerkbaar(v.soort) ? v : undefined,
+    veld: !alleenLezen && bewerkbaar(v.soort) ? v : undefined,
     sleutel: v.primair,
   }));
 
@@ -165,9 +185,47 @@ export function TabelWeergave({
     if (!r) return;
     const veld = schema.velden[kolom].naam;
     await werkkopie.wijzig(schema.naam, r.rowid, { [veld]: waarde });
+    legStapVast([{ soort: "wijzig", rowid: r.rowid, voor: { [veld]: r.waarden[veld] ?? null }, na: { [veld]: waarde } }]);
     const nieuw = await werkkopie.rij(schema.naam, r.rowid);
     if (nieuw) vervang(rij, nieuw);
     onGewijzigd();
+  }
+
+  /** De toegevoegde rij zoals ze nu is (met autonummer en standaardwaarden), zodat opnieuw toevoegen dezelfde rij geeft. */
+  async function toegevoegd(rowid: number, waarden: Record<string, Waarde>): Promise<Stap[number]> {
+    const rij = await werkkopie.rij(schema.naam, rowid);
+    return { soort: "voegToe", rowid, waarden: rij?.waarden ?? waarden };
+  }
+
+  /** Maakt de laatste bewerking ongedaan of voert haar opnieuw uit, als één transactie. */
+  async function stapTerug(richting: Richting) {
+    const stap = volgende(stapelNu.current, richting);
+    if (!stap || stapBezig.current) return;
+    stapBezig.current = true;
+    try {
+      await werkkopie.begin();
+      try {
+        const nummers = await voerUit(stap, {
+          wijzig: (rowid, waarden) => werkkopie.wijzig(schema.naam, rowid, waarden),
+          voegToe: (waarden) => werkkopie.voegToe(schema.naam, waarden),
+          verwijder: (rowid) => werkkopie.verwijder(schema.naam, rowid),
+        });
+        await werkkopie.bevestig();
+        zetStapel(rondAf(stapelNu.current, richting, nummers));
+        setActieFout("");
+      } catch (e) {
+        await werkkopie.terugdraaien().catch(() => undefined);
+        // De stap past niet meer op de gegevens (bijvoorbeeld elders gewijzigd): laten vallen.
+        zetStapel(laatVallen(stapelNu.current, richting));
+        throw e;
+      }
+    } catch (e) {
+      setActieFout(t(richting === "ongedaan" ? "tableView.undoFailed" : "tableView.redoFailed", { error: leesbareFout(e) }));
+    } finally {
+      stapBezig.current = false;
+      herlaad();
+      onGewijzigd();
+    }
   }
 
   /** Plakken als één bewerking: alles in een transactie, bij een fout niets. */
@@ -181,16 +239,22 @@ export function TabelWeergave({
       const veld = kolommen[w.kolom].veld!.naam;
       perRij.set(rowid, { ...(perRij.get(rowid) ?? {}), [veld]: w.waarde });
     }
+    const stap: Stap = [];
     await werkkopie.begin();
     try {
-      for (const [rowid, waarden] of perRij) await werkkopie.wijzig(schema.naam, rowid, waarden);
+      for (const [rowid, waarden] of perRij) {
+        const oud = (await werkkopie.rij(schema.naam, rowid))?.waarden ?? {};
+        await werkkopie.wijzig(schema.naam, rowid, waarden);
+        stap.push({ soort: "wijzig", rowid, voor: Object.fromEntries(Object.keys(waarden).map((v) => [v, oud[v] ?? null])), na: waarden });
+      }
       for (const [i, waarden] of plan.nieuweRijen.entries())
         try {
-          await werkkopie.voegToe(schema.naam, waarden);
+          stap.push(await toegevoegd(await werkkopie.voegToe(schema.naam, waarden), waarden));
         } catch (e) {
           throw new Error(i18next.t("database:tableView.newRowError", { row: i + 1, error: leesbareFout(e) }));
         }
       await werkkopie.bevestig();
+      legStapVast(stap);
     } catch (e) {
       await werkkopie.terugdraaien().catch(() => undefined);
       throw e;
@@ -222,6 +286,7 @@ export function TabelWeergave({
     if (!ja) return;
     try {
       await werkkopie.verwijder(schema.naam, r.rowid);
+      legStapVast([{ soort: "verwijder", rowid: r.rowid, waarden: r.waarden }]);
       setActieFout("");
       onGewijzigd();
       if (cel.rij > 0 && cel.rij >= (totaal ?? 1) - 1) setCel({ rij: cel.rij - 1, kolom: cel.kolom });
@@ -243,7 +308,7 @@ export function TabelWeergave({
       waarden[v.naam] = r.waarde;
     }
     try {
-      await werkkopie.voegToe(schema.naam, waarden);
+      legStapVast([await toegevoegd(await werkkopie.voegToe(schema.naam, waarden), waarden)]);
       setNieuw(null);
       setNieuwFout("");
       onGewijzigd();
@@ -260,7 +325,20 @@ export function TabelWeergave({
   }
 
   return (
-    <div ref={vlak} className="database-tabelweergave">
+    <div
+      ref={vlak}
+      className="database-tabelweergave"
+      onKeyDown={(e) => {
+        // In een invoerveld blijft Ctrl+Z de tekst van dat veld herstellen.
+        if (alleenLezen || !(e.ctrlKey || e.metaKey) || e.altKey || (e.target as HTMLElement).closest("input, textarea, select")) return;
+        const toets = e.key.toLowerCase();
+        const richting: Richting | null = toets === "y" || (toets === "z" && e.shiftKey) ? "opnieuw" : toets === "z" ? "ongedaan" : null;
+        if (!richting) return;
+        e.preventDefault();
+        e.stopPropagation();
+        void stapTerug(richting);
+      }}
+    >
       <div className="database-werkbalk" role="toolbar" aria-label={t("tableView.toolbar", { table: schema.naam })}>
         <label className="zoek">
           <Search size={16} aria-hidden />
@@ -271,12 +349,22 @@ export function TabelWeergave({
             onChange={(e) => setZoek(e.target.value)}
           />
         </label>
-        <button onClick={() => setNieuw(nieuw ? null : {})} aria-expanded={!!nieuw}>
-          <Plus size={16} /> {t("tableView.addRow")}
-        </button>
-        <button onClick={() => void verwijderActief()} disabled={!rijVan(cel.rij)}>
-          <Trash2 size={16} /> {t("tableView.deleteRow.title")}
-        </button>
+        {!alleenLezen && (
+          <>
+            <button onClick={() => setNieuw(nieuw ? null : {})} aria-expanded={!!nieuw}>
+              <Plus size={16} /> {t("tableView.addRow")}
+            </button>
+            <button onClick={() => void verwijderActief()} disabled={!rijVan(cel.rij)}>
+              <Trash2 size={16} /> {t("tableView.deleteRow.title")}
+            </button>
+            <button onClick={() => void stapTerug("ongedaan")} disabled={!stapel.ongedaan.length} aria-keyshortcuts="Control+Z">
+              <Undo2 size={16} /> {t("tableView.undo")}
+            </button>
+            <button onClick={() => void stapTerug("opnieuw")} disabled={!stapel.opnieuw.length} aria-keyshortcuts="Control+Y Control+Shift+Z">
+              <Redo2 size={16} /> {t("tableView.redo")}
+            </button>
+          </>
+        )}
         <button onClick={() => herlaad()}>
           <RefreshCw size={16} /> {t("tableView.refresh")}
         </button>
@@ -354,9 +442,9 @@ export function TabelWeergave({
               aflopend !== undefined ? { kolom, aflopend } : s?.kolom === kolom ? (s.aflopend ? null : { kolom, aflopend: true }) : { kolom, aflopend: false },
             )
           }
-          onWijzig={wijzig}
-          onPlak={plak}
-          kanToevoegen={!zoekterm}
+          onWijzig={alleenLezen ? undefined : wijzig}
+          onPlak={alleenLezen ? undefined : plak}
+          kanToevoegen={!alleenLezen && !zoekterm}
           actief={cel}
           onActief={setCel}
           leeg={zoekterm ? t("tableView.noMatches", { term: zoekterm }) : t("tableView.empty")}

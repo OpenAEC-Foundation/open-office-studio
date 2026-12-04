@@ -14,8 +14,11 @@ import { TALEN, taalNaam } from "../spelling/talen";
 import { toonSneltoetsen } from "./gebeurtenissen";
 import {
   bewaarInstellingen,
+  EENHEDEN,
   leesBewaardeInstellingen,
   pasToe,
+  RECENT_MAX,
+  RECENT_MIN,
   standaardInstellingen,
   toonVoorbeeld,
   type Instellingen,
@@ -27,6 +30,7 @@ import { UpdatesSectie } from "./UpdatesSectie";
 import {
   conversieStatus,
   kiesConversieprogramma,
+  kiesOpslagmap,
   wisConversieprogramma,
   type ConversieStatus,
 } from "../formaten";
@@ -267,6 +271,28 @@ function Vink({
   );
 }
 
+/** Getalveld dat pas een geldige waarde doorgeeft, zodat typen niet halverwege wordt bijgesteld. */
+function RecentLimiet({ id, waarde, wijzig }: { id: string; waarde: number; wijzig: (limiet: number) => void }) {
+  const [tekst, setTekst] = useState(String(waarde));
+  return (
+    <input
+      id={id}
+      className="instellingen-invoer"
+      type="number"
+      min={RECENT_MIN}
+      max={RECENT_MAX}
+      step={1}
+      value={tekst}
+      onChange={(e) => {
+        setTekst(e.target.value);
+        const getal = Number(e.target.value);
+        if (Number.isInteger(getal) && getal >= RECENT_MIN && getal <= RECENT_MAX) wijzig(getal);
+      }}
+      onBlur={() => setTekst(String(waarde))}
+    />
+  );
+}
+
 function Algemeen({
   concept,
   setConcept,
@@ -328,6 +354,68 @@ function Algemeen({
             />
           </Rij>
         ))}
+        {"__TAURI_INTERNALS__" in window && (
+          <>
+            <Rij label={t("general.defaultFolder")} id={`${id}-map`}>
+              <span className="instellingen-eenheid">
+                <input
+                  id={`${id}-map`}
+                  className="instellingen-invoer is-breed"
+                  type="text"
+                  value={instellingen.opslaan.standaardMap}
+                  aria-describedby={`${id}-map-uitleg`}
+                  onChange={(e) => wijzig({ opslaan: { standaardMap: e.target.value } })}
+                />
+                <button
+                  type="button"
+                  className="oa-knop"
+                  onClick={() =>
+                    kiesOpslagmap()
+                      .then((map) => map && wijzig({ opslaan: { standaardMap: map } }))
+                      .catch((e) => console.warn("Map niet gekozen:", e))
+                  }
+                >
+                  {t("general.defaultFolderBrowse")}
+                </button>
+              </span>
+            </Rij>
+            <p id={`${id}-map-uitleg`} className="instellingen-uitleg">
+              {t("general.defaultFolderHelp")}
+            </p>
+            {(["eigenMap", "organisatieMap"] as const).map((sleutel) => (
+              <Rij
+                key={sleutel}
+                label={t(sleutel === "eigenMap" ? "general.templatesFolder" : "general.organisationTemplatesFolder")}
+                id={`${id}-${sleutel}`}
+              >
+                <span className="instellingen-eenheid">
+                  <input
+                    id={`${id}-${sleutel}`}
+                    className="instellingen-invoer is-breed"
+                    type="text"
+                    value={instellingen.sjablonen[sleutel]}
+                    aria-describedby={`${id}-sjabloonmap-uitleg`}
+                    onChange={(e) => wijzig({ sjablonen: { [sleutel]: e.target.value } })}
+                  />
+                  <button
+                    type="button"
+                    className="oa-knop"
+                    onClick={() =>
+                      kiesOpslagmap()
+                        .then((map) => map && wijzig({ sjablonen: { [sleutel]: map } }))
+                        .catch((e) => console.warn("Map niet gekozen:", e))
+                    }
+                  >
+                    {t("general.defaultFolderBrowse")}
+                  </button>
+                </span>
+              </Rij>
+            ))}
+            <p id={`${id}-sjabloonmap-uitleg`} className="instellingen-uitleg">
+              {t("general.templatesFolderHelp")}
+            </p>
+          </>
+        )}
         <Rij label={t("general.recoveryInterval")} id={`${id}-herstel`}>
           <span className="instellingen-eenheid">
             <input
@@ -347,6 +435,13 @@ function Algemeen({
         <p id={`${id}-herstel-uitleg`} className="instellingen-uitleg">
           {t("general.recoveryHelp")}
         </p>
+        <Rij label={t("general.recentLimit")} id={`${id}-recent`}>
+          <RecentLimiet
+            id={`${id}-recent`}
+            waarde={instellingen.recent.limiet}
+            wijzig={(limiet) => wijzig({ recent: { limiet } })}
+          />
+        </Rij>
         <Rij label={t("general.authorName")} id={`${id}-auteur`}>
           <input
             id={`${id}-auteur`}
@@ -504,6 +599,15 @@ function Bewerken({ instellingen, wijzig }: { instellingen: Instellingen; wijzig
           />
         </Rij>
         <p className="instellingen-uitleg">{t(`editing.profilesHelp.${instellingen.tekst.sneltoetsprofiel}`)}</p>
+        <Rij label={t("editing.unit")}>
+          <ThemedSelect
+            label={t("editing.unit")}
+            waarde={instellingen.eenheid}
+            keuzes={EENHEDEN.map((waarde) => ({ waarde, label: t(`editing.units.${waarde}`) }))}
+            onChange={(eenheid) => wijzig({ eenheid })}
+            stijl={{ width: 220 }}
+          />
+        </Rij>
         <Vink
           checked={instellingen.tekst.miniWerkbalk}
           onChange={(miniWerkbalk) => wijzig({ tekst: { miniWerkbalk } })}

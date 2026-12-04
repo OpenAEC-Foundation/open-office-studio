@@ -25,6 +25,7 @@ import { leesAlleAlineas } from "../tekst/gedeeld/engine";
 import { ontbrekendeStijl } from "../tekst/stijlen/model";
 import { metHeleAlinea } from "../tekst/stijlen/toepassen";
 import { tabelInvoegen } from "../tekst/tabel/opdrachten";
+import { leesPlakTekst } from "../tekst/bewerken/plakopties";
 import { leesKlembordTekst } from "../klembord";
 import { hoofdletterVervangingen } from "../tekst/bewerken/hoofdletters";
 import { bouwsteenViaNaam } from "../tekst/bouwstenen/Bouwstenen";
@@ -186,11 +187,14 @@ export function useTekstOpdrachten({
         const data = new DataTransfer();
         for (const item of items)
           for (const soort of item.types) {
-            const blob = await item.getType(soort);
-            if (soort === "text/plain" || soort === "text/html") data.setData(soort, await blob.text());
+            if (["text/plain", "text/html", "text/rtf", "application/rtf"].includes(soort))
+              data.setData(soort, await (await item.getType(soort)).text());
             else if (soort.startsWith("image/"))
-              data.items.add(new File([blob], `afbeelding.${soort.slice(6)}`, { type: soort }));
+              data.items.add(new File([await item.getType(soort)], `afbeelding.${soort.slice(6)}`, { type: soort }));
           }
+        const { tekst, html } = leesPlakTekst((soort) => data.getData(soort));
+        if (tekst) data.setData("text/plain", tekst);
+        if (html) data.setData("text/html", html);
         if (!data.types.length) return plakken();
         editor().focus();
         const invoer = tekstVlak();
@@ -841,9 +845,14 @@ export function TekstStatus({
     let frame = 0;
     let selectieFrame = 0;
     let gekoppeld: HTMLElement | null = null;
+    // Het totaal dat de engine na een volledige indeling meldt. De gewone
+    // teller kan na een grote plakactie op het oude aantal blijven staan
+    // zolang alleen de zichtbare pagina's zijn opgebouwd (#366).
+    let bevestigd: number | undefined;
+    let ronde = 0;
     const paginas = (ref: DocxEditorRef) => {
       const huidig = ref.getCurrentPage(),
-        totaal = ref.getTotalPages();
+        totaal = bevestigd ?? ref.getTotalPages();
       setPagina((oud) =>
         oud.huidig === huidig && oud.totaal === totaal
           ? oud
@@ -852,6 +861,16 @@ export function TekstStatus({
     };
     const tel = (ref: DocxEditorRef) => {
       clearTimeout(wachten);
+      const dezeRonde = ++ronde;
+      bevestigd = undefined;
+      ref
+        .whenLayoutComplete({ timeoutMs: 120_000 })
+        .then((totaal) => {
+          if (!actief || dezeRonde !== ronde || !(totaal > 0)) return;
+          bevestigd = totaal;
+          paginas(ref);
+        })
+        .catch(() => {});
       wachten = setTimeout(() => {
         leesAlleAlineas(ref)
           .then((alineas) => {

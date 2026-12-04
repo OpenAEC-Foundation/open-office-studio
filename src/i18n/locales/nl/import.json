@@ -67,6 +67,7 @@
     "rc4Binary": "Dit .{{format}}-bestand is met een wachtwoord beveiligd (RC4, oud binair formaat). De app kan dit soort versleuteling herkennen maar niet openen. Open het in het oorspronkelijke programma en bewaar het zonder wachtwoord of als .{{format}}x met wachtwoord.",
     "unknownEncryption": "Dit bestand gebruikt een onbekende versleuteling (versie {{version}}) en kan niet worden geopend.",
     "encryptedGeneric": "Dit bestand is versleuteld.",
+    "odfEncryptionNotSupported": "Dit document is met een wachtwoord beveiligd met een versleuteling die de app niet kan openen ({{method}}). Open het in het oorspronkelijke programma en bewaar het zonder wachtwoord.",
     "choosePassword": "Kies een wachtwoord.",
     "passwordTooLong": "Het wachtwoord mag hooguit 255 tekens lang zijn.",
     "conversionVariant": "Dit {{ext}}-bestand kon niet worden geopend. {{reason}} {{alternative}}",
@@ -83,6 +84,14 @@
     "explanation": "<b>{{name}}</b> is met een wachtwoord versleuteld. Het wachtwoord wordt alleen gebruikt om het bestand op dit apparaat te openen en wordt niet bewaard.",
     "password": "Wachtwoord",
     "wrong": "Onjuist wachtwoord. Probeer het opnieuw."
+  },
+  "largeWorkbook": {
+    "title": "Grote werkmap",
+    "explanation": "<b>{{name}}</b> is erg groot ({{size}} MB). Openen kan lang duren of mislukken.",
+    "explanationCells": "<b>{{name}}</b> is erg groot ({{size}} MB, ongeveer {{cells}} cellen). Openen kan lang duren of mislukken.",
+    "openAnyway": "Toch openen",
+    "tooLarge": "Deze werkmap is te groot om te openen ({{size}} MB; het maximum is {{max}} MB).",
+    "tooLargeCells": "Deze werkmap is te groot om te openen (ongeveer {{cells}} cellen; het maximum is ongeveer {{max}})."
   },
   "pdfExport": {
     "viaRuntime": "Via de kantoorruntime (PDF/A, koppen als bladwijzers)",
@@ -102,6 +111,7 @@
     "bookmarksHeadings": "Bladwijzers uit koppen",
     "bookmarksSlides": "Bladwijzers uit dia-titels",
     "bookmarksSheets": "Bladwijzers uit bladnamen",
+    "includeComments": "Opmerkingen opnemen (achteraan)",
     "pdfa": "PDF/A-2b (archief)",
     "pdfaInfo": "PDF/A-2b sluit lettertypen en het sRGB-kleurprofiel in en is bedoeld voor langdurige archivering. Een wachtwoord is daarbij niet toegestaan.",
     "protect": "Beveiligen met wachtwoord en rechten",
@@ -211,6 +221,7 @@
       "macrosNeverRun": "Worden nooit uitgevoerd.",
       "macrosNotCopied": "Worden nooit uitgevoerd en niet overgenomen in deze kopie. Bewaar het origineel."
     },
+    "nativeOdf": "Bij het omzetten van OpenDocument-bestanden kunnen opmaak en ingesloten objecten verloren gaan. Bewaar het origineel en controleer de opgeslagen kopie.",
     "save": {
       "macrosLost": ".{{ext}} kan geen macro’s bevatten; het VBA-project wordt niet bewaard. Kies een macro-ingeschakeld formaat om het te behouden.",
       "unencrypted": "Het origineel was met een wachtwoord versleuteld; deze kopie wordt zonder wachtwoord bewaard en is voor iedereen leesbaar.",

@@ -4,13 +4,20 @@ import { ChartColumnBig, Info, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useOpmaak } from "../../i18n/opmaak";
 import {
+  asInstelling,
   controleerModel,
   gegevensUitRaster,
   heeftGetallen,
+  heeftTweedeAs,
   herkenKoppen,
+  kanTweedeAs,
   kiesReeksen,
+  kleurVan,
+  leesGetal,
+  toonGetal,
   SOORTEN,
   TRENDLIJNEN,
+  type AsInstelling,
   type Trendlijn,
   type Reeks,
   type Bereik,
@@ -21,6 +28,7 @@ import {
 } from "../model.ts";
 import { Voorvertoning, SoortIcoon } from "./Voorvertoning.tsx";
 import { Gegevensblad } from "./Gegevensblad.tsx";
+import { ReeksKleuren, gekozenKleur } from "./ReeksKleuren.tsx";
 import "./grafieken.css";
 
 export interface GeladenBereik {
@@ -70,11 +78,68 @@ const LEGENDA: { waarde: LegendaPositie; sleutel: string }[] = [
 const tekstVan = (e: unknown) => (e instanceof Error ? e.message : String(e));
 const reeksSleutel = (r: Reeks, i: number) => r.waardenRef ?? r.naamRef ?? String(i);
 
+/** Een getal als invoertekst, zonder afgekapte decimalen. */
+const getalTekst = (w?: number) =>
+  w === undefined ? "" : toonGetal(w, Number.isInteger(w) ? 0 : Math.min(6, String(w).split(".")[1]?.length ?? 0));
+
+/** Minimum, maximum, hoofdeenheid en getalnotatie van één waardeas; leeg is automatisch. */
+function AsVelden({
+  titel,
+  waarde,
+  wijzig,
+}: {
+  titel: string;
+  waarde: AsInstelling | undefined;
+  wijzig: (as: AsInstelling | undefined) => void;
+}) {
+  const { t } = useTranslation("charts");
+  const [tekst, setTekst] = useState(() => ({
+    min: getalTekst(waarde?.min),
+    max: getalTekst(waarde?.max),
+    stap: getalTekst(waarde?.stap),
+  }));
+  const getal = (k: "min" | "max" | "stap", label: string) => (
+    <label className="grafiek-veld-rij">
+      <span>{label}</span>
+      <input
+        inputMode="decimal"
+        size={8}
+        placeholder={t("dialog.axisAutomatic")}
+        value={tekst[k]}
+        onChange={(e) => {
+          setTekst({ ...tekst, [k]: e.target.value });
+          wijzig(asInstelling({ ...waarde, [k]: leesGetal(e.target.value) ?? undefined }));
+        }}
+      />
+    </label>
+  );
+  return (
+    <div className="grafiek-reeksen" role="group" aria-label={titel}>
+      <span className="grafiek-reeksen-kop">{titel}</span>
+      {getal("min", t("dialog.axisMin"))}
+      {getal("max", t("dialog.axisMax"))}
+      {getal("stap", t("dialog.axisMajorUnit"))}
+      <label className="grafiek-veld-rij">
+        <span>{t("dialog.axisNumberFormat")}</span>
+        <input
+          size={10}
+          maxLength={255}
+          spellCheck={false}
+          placeholder={t("dialog.axisAutomatic")}
+          value={waarde?.notatie ?? ""}
+          onChange={(e) => wijzig(asInstelling({ ...waarde, notatie: e.target.value }))}
+        />
+      </label>
+    </div>
+  );
+}
+
 export function GrafiekVenster({
   modus,
   begin,
   gegevens,
   waarschuwingen = [],
+  themakleuren,
   bevestig,
   sluit,
 }: {
@@ -83,6 +148,8 @@ export function GrafiekVenster({
   begin: GrafiekModel;
   gegevens: Gegevensinvoer;
   waarschuwingen?: string[];
+  /** Accentkleuren uit het documentthema, als stalen voor de reekskleuren. */
+  themakleuren?: readonly string[];
   bevestig: (b: Bevestiging) => Promise<void>;
   sluit: () => void;
 }) {
@@ -93,7 +160,13 @@ export function GrafiekVenster({
   const id = useId();
   const vak = useRef<HTMLDivElement>(null);
   const [opmaak, setOpmaak] = useState<GrafiekModel>(begin);
+  // Gekozen kleuren per reeks; een sleutel met undefined is ‘automatisch’.
+  const [kleuren, setKleuren] = useState<ReadonlyMap<string, string | undefined>>(new Map());
   const [trends, setTrends] = useState(() => new Map(begin.reeksen.map((r, i) => [reeksSleutel(r, i), r.trendlijnen ?? []])));
+  // Reeksen die de gebruiker op de tweede waardeas zet.
+  const [opTweede, setOpTweede] = useState<ReadonlySet<string>>(
+    () => new Set(begin.reeksen.flatMap((r, i) => (r.tweedeAs ? [reeksSleutel(r, i)] : []))),
+  );
   const [melding, setMelding] = useState("");
   const [bezig, setBezig] = useState(false);
   // Gegevensblad.
@@ -163,7 +236,7 @@ export function GrafiekVenster({
         data = begin;
       } else return { fout: t("dialog.enterRange") };
       // Kleuren per reeks bewaren als het aantal gelijk blijft.
-      const reeksen = data.reeksen.map((r, i) => ({ ...r, kleur: begin.reeksen.length === data.reeksen.length ? begin.reeksen[i]?.kleur : undefined,
+      const reeksen = data.reeksen.map((r, i) => ({ ...r, tweedeAs: opTweede.has(reeksSleutel(r, i)) || undefined, kleur: gekozenKleur(kleuren, reeksSleutel(r, i), begin.reeksen.length === data.reeksen.length ? begin.reeksen[i]?.kleur : undefined),
         trendlijnen: trends.get(reeksSleutel(r, i)) ?? (begin.reeksen.length === data.reeksen.length ? begin.reeksen[i]?.trendlijnen : undefined) }));
       const model = { ...opmaak, categorieen: data.categorieen, categorieenRef: data.categorieenRef, reeksen };
       controleerModel(model);
@@ -171,7 +244,7 @@ export function GrafiekVenster({
     } catch (e) {
       return { fout: tekstVan(e) };
     }
-  }, [gegevens.soort, raster, richting, bereikData, opties, overslaan, bereikTekst, begin, opmaak, trends, t, taal]);
+  }, [gegevens.soort, raster, richting, bereikData, opties, overslaan, bereikTekst, begin, opmaak, trends, opTweede, kleuren, t, taal]);
 
 
   async function doorgaan() {
@@ -193,6 +266,8 @@ export function GrafiekVenster({
   const zet = <K extends keyof GrafiekModel>(k: K, w: GrafiekModel[K]) => setOpmaak((m) => ({ ...m, [k]: w }));
   const metAssen = opmaak.soort !== "taart" && opmaak.soort !== "ring";
   const fout = "fout" in resultaat ? resultaat.fout : "";
+  const getoond = "model" in resultaat ? resultaat.model.reeksen : begin.reeksen;
+  const tweedeAs = heeftTweedeAs({ soort: opmaak.soort, reeksen: getoond });
   /** "2 reeksen · 3 categorieën · Blad 1" */
   const samenvatting = (model: GrafiekModel) => {
     const series = t("dialog.summary.series", { count: model.reeksen.length, n: opmaakGetal.getal(model.reeksen.length) });
@@ -348,12 +423,44 @@ export function GrafiekVenster({
                 <>
                   <label className="grafiek-veld"><span>{opmaak.soort === "staaf" ? t("dialog.categoryAxis") : t("dialog.horizontalAxis")}</span><input value={opmaak.asTitelX} maxLength={255} onChange={(e) => zet("asTitelX", e.target.value)} /></label>
                   <label className="grafiek-veld"><span>{opmaak.soort === "staaf" ? t("dialog.valueAxis") : t("dialog.verticalAxis")}</span><input value={opmaak.asTitelY} maxLength={255} onChange={(e) => zet("asTitelY", e.target.value)} /></label>
-                  {opmaak.soort === "combinatie" && (
+                  {tweedeAs && (
                     <label className="grafiek-veld"><span>{t("dialog.secondaryAxis")}</span><input value={opmaak.asTitelY2} maxLength={255} onChange={(e) => zet("asTitelY2", e.target.value)} /></label>
                   )}
                 </>
               )}
             </fieldset>
+            {metAssen && (
+              <fieldset>
+                <legend>{t("dialog.axes")}</legend>
+                {kanTweedeAs(opmaak.soort) && getoond.length > 1 && (
+                  <div className="grafiek-reeksen" role="group" aria-label={t("dialog.secondaryAxisSeries")}>
+                    <span className="grafiek-reeksen-kop">{t("dialog.secondaryAxisSeries")}</span>
+                    {getoond.map((r, i) => {
+                      const key = reeksSleutel(r, i);
+                      return (
+                        <label key={key}>
+                          <input
+                            type="checkbox"
+                            checked={opTweede.has(key)}
+                            onChange={(e) => {
+                              const n = new Set(opTweede);
+                              if (e.target.checked) n.add(key);
+                              else n.delete(key);
+                              setOpTweede(n);
+                            }}
+                          />{" "}
+                          {r.naam}
+                        </label>
+                      );
+                    })}
+                  </div>
+                )}
+                <AsVelden titel={t("dialog.valueAxis")} waarde={opmaak.asY} wijzig={(as) => zet("asY", as)} />
+                {tweedeAs && (
+                  <AsVelden titel={t("dialog.secondaryAxis")} waarde={opmaak.asY2} wijzig={(as) => zet("asY2", as)} />
+                )}
+              </fieldset>
+            )}
             <fieldset>
               <legend>{t("dialog.format")}</legend>
               <label className="grafiek-veld-rij">
@@ -371,9 +478,21 @@ export function GrafiekVenster({
                 </label>
               </div>
             </fieldset>
+            {metAssen && "model" in resultaat && (
+              <fieldset>
+                <legend>{t("dialog.colors")}</legend>
+                <ReeksKleuren
+                  reeksen={resultaat.model.reeksen}
+                  sleutel={reeksSleutel}
+                  kleurVan={(i) => kleurVan(resultaat.model, i)}
+                  thema={themakleuren}
+                  wijzig={(key, kleur) => setKleuren((oud) => new Map(oud).set(key, kleur))}
+                />
+              </fieldset>
+            )}
             <fieldset>
               <legend>{t("trend.title")}</legend>
-              {("model" in resultaat ? resultaat.model.reeksen : begin.reeksen).map((r, i) => {
+              {getoond.map((r, i) => {
                 const key = reeksSleutel(r, i), lijst = trends.get(key) ?? r.trendlijnen ?? [], eerste = lijst[0];
                 const zetTrend = (trend: Trendlijn | undefined) => setTrends(oud => new Map(oud).set(key, trend ? [trend, ...lijst.slice(1)] : []));
                 return <div key={key}>

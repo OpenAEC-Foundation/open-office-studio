@@ -1449,3 +1449,89 @@ diff --git a/crates/ooxml-text/src/measure/prepare.rs b/crates/ooxml-text/src/me
      let width = measure_plain_text(
          store,
          &chain,
+--- a/crates/docx-parse/src/xml.rs
++++ b/crates/docx-parse/src/xml.rs
+@@ -1231,6 +1231,11 @@
+ }
+ 
+ /// Parse emitted XML without repairing malformed entity references.
++// Count structured containers while reading XML, before recursive story conversion.
++fn story_container(element: &XmlElement) -> bool {
++    matches!(element.local_name(), "sdt" | "tbl" | "txbxContent")
++}
++
+ pub(crate) fn parse_xml_strict(
+     xml: &[u8],
+     part: &str,
+@@ -1244,6 +1249,8 @@
+     let mut roots = Vec::new();
+     let mut stack: Vec<XmlElement> = Vec::new();
+     let mut starts = Vec::new();
++    let mut containers = 0usize;
++    let container_limit = budget.limits.max_nesting_depth.min(32);
+     let mut paragraphs = 0u32;
+     let mut number = |mut element: XmlElement, ancestors: &[XmlElement]| {
+         if element.name == "w:p" {
+@@ -1278,6 +1285,13 @@
+                     });
+                 }
+                 let element = decode_element(&reader, start, part, budget)?;
++                if story_container(&element) && containers >= container_limit {
++                    return Err(ParseError::ResourceLimit {
++                        kind: "nestingDepth",
++                        part: part.to_owned(),
++                    });
++                }
++                containers += usize::from(story_container(&element));
+                 let element = number(element, &stack);
+                 stack.push(element);
+                 starts.push(offset);
+@@ -1290,6 +1304,12 @@
+                     });
+                 }
+                 let element = decode_element(&reader, start, part, budget)?;
++                if story_container(&element) && containers >= container_limit {
++                    return Err(ParseError::ResourceLimit {
++                        kind: "nestingDepth",
++                        part: part.to_owned(),
++                    });
++                }
+                 let mut element = number(element, &stack);
+                 retain_bookmark_xml(&mut element, xml, offset, reader.buffer_position() as usize);
+                 retain_replayed_namespace_aliases(&mut element, &stack, part, budget)?;
+@@ -1301,6 +1321,7 @@
+                     offset: reader.buffer_position(),
+                     message: "unexpected closing element".to_owned(),
+                 })?;
++                containers -= usize::from(story_container(&element));
+                 let start = starts.pop().unwrap();
+                 retain_bookmark_xml(&mut element, xml, start, reader.buffer_position() as usize);
+                 retain_replayed_namespace_aliases(&mut element, &stack, part, budget)?;
+--- /dev/null
++++ b/crates/docx-edit/build.rs
+@@ -0,0 +1,5 @@
++fn main() {
++    if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("wasm32") {
++        println!("cargo::rustc-link-arg-cdylib=-zstack-size=8388608");
++    }
++}
+--- /dev/null
++++ b/crates/docx-parse/tests/office_story_budget.rs
+@@ -0,0 +1,17 @@
++use docx_parse::xml::{parse_xml, ParseBudget, ParseError, ParseLimits};
++
++#[test]
++fn ordinary_paragraphs_and_sibling_containers_respect_the_callers_budget() {
++    let limits = ParseLimits { max_nesting_depth: 0, ..Default::default() };
++    let part = "word/document.xml";
++    let mut budget = ParseBudget::new(&limits);
++    assert!(matches!(
++        parse_xml(b"<w:tbl/>", part, &mut budget),
++        Err(ParseError::ResourceLimit { kind: "nestingDepth", .. })
++    ));
++    assert!(parse_xml(b"<w:p><w:r><w:t>Office</w:t></w:r></w:p>", part, &mut budget).is_ok());
++
++    let limits = ParseLimits { max_nesting_depth: 1, ..Default::default() };
++    let mut budget = ParseBudget::new(&limits);
++    assert!(parse_xml(b"<w:body><w:sdt></w:sdt><w:tbl/><w:txbxContent/></w:body>", part, &mut budget).is_ok());
++}

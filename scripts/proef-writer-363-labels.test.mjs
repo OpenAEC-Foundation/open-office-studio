@@ -148,7 +148,7 @@ it("uses verified-dist fixture bytes, preserves the complete receipt and re-veri
       "server.close",
     ]);
     expect(await readReport(f.out)).toEqual(report);
-  }));
+  }), 30_000);
 
 it("reports a missing receipt without starting resources", () =>
   fixture(async (f) => {

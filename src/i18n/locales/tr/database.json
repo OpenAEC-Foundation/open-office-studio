@@ -84,6 +84,10 @@
       "buildFailed": "The working copy could not be built: {{error}} You are now viewing the database read-only.",
       "createFailed": "The database could not be created: {{error}}",
       "exportFailed": "Export failed: {{error}}",
+      "importFailed": "İçe aktarma başarısız: {{error}}",
+      "csvEmpty": "CSV dosyası veri içermiyor.",
+      "linkFailed": "Bağlı dosya okunamadı: {{error}}",
+      "linkEmpty": "Dosya veri içermiyor.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -117,7 +121,11 @@
       "moduleSaved": "Module ‘{{name}}’ saved in the working copy.",
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
-      "tableCreated": "Table ‘{{name}}’ created."
+      "tableCreated": "Table ‘{{name}}’ created.",
+      "csvImported": "‘{{file}}’, ‘{{name}}’ tablosu olarak içe aktarıldı: {{rows}} satır, {{fields}} alan.",
+      "linked": "‘{{file}}’, ‘{{name}}’ tablosu olarak bağlandı: {{rows}} satır.",
+      "linkRefreshed": "‘{{name}}’, ‘{{file}}’ dosyasından yenilendi: {{rows}} satır.",
+      "unlinked": "‘{{name}}’ artık bağımsız bir tablo; ‘{{file}}’ ile bağlantı kaldırıldı."
     },
     "exportKind": {
       "export": "Export",
@@ -155,6 +163,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "Bağlı dosyalar",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -194,9 +203,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "Bağlı dosya · salt okunur · {{file}}",
+      "unlink": "Bağlantıyı kaldır",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "‘{{file}}’ dosyasını bağla",
+      "name": "Tablo adı",
+      "sheet": "Sayfa",
+      "delimiter": "Ayırıcı",
+      "delimiterAuto": "Otomatik",
+      "delimiterTab": "Sekme",
+      "header": "İlk satır alan adlarını içerir",
+      "nameTaken": "Bu ad zaten kullanılıyor veya izin verilmeyen bir karakter içeriyor ([ ] ` \")."
     },
     "newTable": "New table",
     "query": {
@@ -234,6 +255,7 @@
       "noUploads": "No uploads · VBA only on request"
     },
     "fileInput": "Choose a database or working copy",
+    "csvInput": "CSV dosyası seç",
     "closeMessage": "Close message",
     "less": "Less",
     "more": "More",
@@ -299,6 +321,12 @@
     "export": "Export",
     "csv": "CSV",
     "csvTitle": "Current table or query result as CSV",
+    "import": "İçe aktar",
+    "importCsvTitle": "CSV dosyasını yeni tablo olarak içe aktar",
+    "link": "Bağla",
+    "linkFile": "Dosya",
+    "linkFileTitle": "CSV veya hesap tablosu dosyası bağla…",
+    "refreshLinksTitle": "Tüm bağlı dosyaları yeniden oku",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",
@@ -643,6 +671,17 @@
       "chooseTables": "Choose both tables.",
       "chooseFields": "Choose a field on both sides.",
       "selfReference": "A field cannot refer to itself."
+    },
+    "diagram": {
+      "view": "Görünüm",
+      "list": "Liste",
+      "diagram": "Diyagram",
+      "label": "İlişki diyagramı",
+      "zoomIn": "Yakınlaştır",
+      "zoomOut": "Uzaklaştır",
+      "fit": "Sığdır",
+      "export": "Görüntü olarak dışa aktar",
+      "hint": "Taşımak için bir tabloyu sürükleyin, görünümü kaydırmak için arka planı sürükleyin. Ctrl ve fare tekerleğiyle yakınlaştırın."
     }
   },
   "tableView": {
@@ -660,6 +699,10 @@
     "searchPlaceholder": "Search text fields…",
     "addRow": "Add row",
     "refresh": "Refresh",
+    "undo": "Geri al",
+    "redo": "Yinele",
+    "undoFailed": "Geri alma başarısız: {{error}}",
+    "redoFailed": "Yineleme başarısız: {{error}}",
     "newRow": "New row",
     "automatic": "(automatic)",
     "datePlaceholder": "dd-mm-yyyy",
@@ -692,7 +735,9 @@
       "deleted": "Field ‘{{field}}’ deleted",
       "added": "Field ‘{{field}}’ added",
       "keySet": "Primary key set to ({{fields}})",
-      "keyRemoved": "Primary key removed"
+      "keyRemoved": "Primary key removed",
+      "indexSet": "‘{{field}}’ için dizin ayarlandı",
+      "indexRemoved": "‘{{field}}’ için dizin kaldırıldı"
     },
     "changeType": {
       "title": "Change data type",
@@ -722,6 +767,7 @@
       "length": "Length of {{field}}",
       "required": "{{field}} is required",
       "default": "Default value of {{field}}",
+      "index": "{{field}} dizini",
       "apply": "Apply change to {{field}}",
       "revert": "Revert change to {{field}}",
       "delete": "Delete {{field}}",
@@ -739,7 +785,13 @@
       "length": "Length",
       "required": "Required",
       "default": "Default Value",
+      "index": "Dizinli",
       "actions": "Actions"
+    },
+    "indexed": {
+      "none": "Hayır",
+      "duplicates": "Evet (yinelenenlere izin verilir)",
+      "unique": "Evet (benzersiz)"
     },
     "originAccess": "Taken from the Access original",
     "originWorkingCopy": "Created in the working copy",
@@ -779,6 +831,10 @@
       "controlMethodUnsupported": "Method ‘{{method}}’ of control ‘{{control}}’ is not supported (yet)."
     },
     "loadFailed": "The form could not load its data: {{error}}",
+    "listLoadFailed": "{{field}} için seçenekler yüklenemedi: {{error}}",
+    "subformSaveFirst": "Önce bu kaydı kaydedin; ardından buraya ilişkili satırlar ekleyebilirsiniz.",
+    "subformCell": "{{field}}, satır {{row}}",
+    "subformDeleteRow": "Satır {{row}} öğesini sil",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -805,7 +861,9 @@
       "invalidControlName": "‘{{name}}’ is not a valid control name (no ! . [ or ]).",
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
-      "empty": "Choose at least one field or button."
+      "empty": "Choose at least one field or button.",
+      "listIncomplete": "{{field}} için açılır liste eksik: seçenekleri girin veya bir tablo ve bir değer alanı seçin.",
+      "subformIncomplete": "‘{{name}}’ alt formu eksik: bir tablo, bağlantı alanlarını ve gösterilecek en az bir alan seçin."
     }
   },
   "formDesigner": {
@@ -841,7 +899,27 @@
     "buttonHint": "When clicked, a button runs the VBA procedure {{button}}_Click from the form module.",
     "saveForm": "Save form",
     "saveAndOpen": "Save and open",
-    "buttonNamePlaceholder": "[ButtonName]"
+    "buttonNamePlaceholder": "[ButtonName]",
+    "control": "Denetim",
+    "controlOf": "{{field}} için denetim",
+    "controlTextBox": "Metin kutusu",
+    "controlListFixed": "Açılır liste (sabit liste)",
+    "controlListTable": "Açılır liste (tablodan)",
+    "listOptions": "{{field}} için seçenekler, her satıra bir tane",
+    "listTable": "{{field}} seçeneklerini içeren tablo",
+    "listValueField": "{{field}} için değer alanı",
+    "listDisplayField": "{{field}} için görüntülenen alan",
+    "chooseTable": "Bir tablo seçin…",
+    "chooseValueField": "Değer alanı…",
+    "chooseDisplayField": "Görüntülenen alan…",
+    "subforms": "Alt formlar",
+    "addSubform": "Alt form ekle",
+    "subformTable": "Alt form {{number}} tablosu",
+    "subformLabel": "Alt form {{number}} etiketi",
+    "deleteSubform": "Alt form {{number}} öğesini sil",
+    "subformChildField": "Alt form {{number}} tablosundaki bağlantı alanı",
+    "subformParentField": "Alt form {{number}} için formun bağlantı alanı",
+    "subformFields": "Alt form {{number}} içinde gösterilen alanlar"
   },
   "report": {
     "nameRequired": "Give the report a name.",

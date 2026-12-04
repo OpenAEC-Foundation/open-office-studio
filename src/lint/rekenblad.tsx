@@ -81,6 +81,7 @@ import {
   RibbonFout,
 } from "../Ribbon";
 import { useDocumentZoom, type ZoomKoppeling } from "../useDocumentZoom";
+import { SplitsKnop } from "../rekenblad/SplitsVenster";
 import { gebruikteBreedte } from "../rekenblad/passend";
 import { C, CK, CL, Geschiedenis, Zoom } from "./gedeeld";
 import { useEditorApi, zichtbaarElement } from "./editorApi";
@@ -96,6 +97,7 @@ import {
   datumTijdInvoegen,
   fixeren,
   gaNaarBlad,
+  cellenVerschuiven,
   kolommenInvoegen,
   kolommenVerwijderen,
   kolommenZichtbaarheid,
@@ -136,7 +138,7 @@ import {
 } from "../grafieken/ui/rekenblad";
 import "./rekenblad.css";
 import { openRekenbladVenster, RekenbladExtra } from "../rekenblad/RekenbladExtra";
-import { kopieer, leesKlembord, plak } from "../rekenblad/klembord";
+import { kopieer, leesKlembord, plakKlembord } from "../rekenblad/klembord";
 import { optimaleBreedte, optimaleHoogte } from "../rekenblad/structuur";
 import { valutaNotatie } from "../rekenblad/notatieOpdrachten";
 import { NamenBeheer } from "../rekenblad/NamenBeheer";
@@ -387,6 +389,7 @@ function RekenbladGetal({ uitgebreid }: { uitgebreid?: boolean }) {
 }
 function Klembord() {
   const { t } = useTranslation("ribbon");
+  const { herlaad } = useEditorApi();
   return (
     <Groep naam={t("spreadsheet.groups.clipboard")}>
       <A
@@ -396,7 +399,7 @@ function Klembord() {
         groot
         doe={async (api) => {
           const inhoud = await leesKlembord();
-          if (inhoud) await plak(api, inhoud);
+          if (inhoud) await plakKlembord(api, herlaad, inhoud);
         }}
       />
       <div className="ribbon-stapel">
@@ -459,6 +462,22 @@ function Cellen({ uit }: { uit: boolean }) {
           />
         </div>
       </Groep>
+      <Groep naam={t("spreadsheet.groups.cells")}>
+        <div className="ribbon-stapel">
+          <A
+            naam={t("spreadsheet.commands.insertCellsShiftRight")}
+            icoon={ArrowRightToLine}
+            uit={uit}
+            doe={(api) => cellenVerschuiven(api, "rechts")}
+          />
+          <A
+            naam={t("spreadsheet.commands.insertCellsShiftDown")}
+            icoon={ArrowDownToLine}
+            uit={uit}
+            doe={(api) => cellenVerschuiven(api, "omlaag")}
+          />
+        </div>
+      </Groep>
     </>
   );
 }
@@ -466,9 +485,12 @@ function Cellen({ uit }: { uit: boolean }) {
 export function RekenbladRibbon({
   bestand,
   zoomKoppeling,
+  splitsSleutel,
 }: {
   bestand: () => void;
   zoomKoppeling?: ZoomKoppeling;
+  /** Het document waarvoor de gesplitste weergave wordt onthouden (#60). */
+  splitsSleutel?: string;
 }) {
   const { t } = useTranslation("ribbon");
   const zoom = useXlsxCommand("zoom"),
@@ -891,6 +913,20 @@ export function RekenbladRibbon({
                       doe={kolommenVerwijderen}
                     />
                   </div>
+                  <div className="ribbon-stapel">
+                    <A
+                      naam={t("spreadsheet.commands.deleteCellsShiftLeft")}
+                      icoon={Trash2}
+                      uit={uit}
+                      doe={(a) => cellenVerschuiven(a, "links")}
+                    />
+                    <A
+                      naam={t("spreadsheet.commands.deleteCellsShiftUp")}
+                      icoon={Trash2}
+                      uit={uit}
+                      doe={(a) => cellenVerschuiven(a, "omhoog")}
+                    />
+                  </div>
                 </Groep>
                 <Groep naam={t("spreadsheet.groups.hide")}>
                   <div className="ribbon-stapel">
@@ -1067,6 +1103,7 @@ export function RekenbladRibbon({
                       doe={(a) => fixeren(a, "kolom")}
                     />
                   </div>
+                  {splitsSleutel !== undefined && <SplitsKnop sleutel={splitsSleutel} uit={!api} />}
                 </Groep>
                 <RasterGroep />
                 {navigator}

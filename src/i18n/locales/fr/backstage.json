@@ -128,7 +128,7 @@
     "sourceAutomatic": "détecté automatiquement",
     "profileSafe": "profil sécurisé : macros désactivées",
     "profileOwn": "profil personnel",
-    "runtimeMissing": "Le moteur bureautique inclus est absent ou inutilisable. Réinstallez l’application de bureau complète ou choisissez votre propre programme LibreOffice.",
+    "runtimeMissing": "Aucun moteur bureautique (LibreOffice) trouvé. Les formats qui en dépendent ne sont pas disponibles.",
     "chooseConverter": "Choisir le programme de conversion",
     "format": "Format",
     "groups": {
@@ -176,6 +176,7 @@
     "pages": "Pages",
     "rangePlaceholder": "toutes, ou p. ex. 1-3,5",
     "bookmarks": "Titres comme signets",
+    "compressImages": "Compresser les images (réduire les grandes images à {{max}} px au maximum)",
     "printRoute": "Sans moteur bureautique, le PDF passe par Imprimer : dans la boîte de dialogue d'impression, choisissez l'imprimante <strong>Enregistrer au format PDF</strong> (Windows : « Microsoft Print to PDF »). La mise en page suit l'affichage de l'éditeur.",
     "untitled": "Sans titre",
     "copyInfo": "Ceci est une copie dans un autre format. Le document reste marqué comme modifié jusqu'à ce que vous l'enregistriez au format .{{ext}}.",
@@ -383,8 +384,7 @@
           "keeps": "Source Office modifiable dans un fichier IFCX ; la protection par mot de passe chiffre la source intégrée."
         }
       }
-    },
-    "sourceBundled": "inclus avec l’application"
+    }
   },
   "saveResult": {
     "saved": "Enregistré : {{path}}",
@@ -496,7 +496,9 @@
     "hint": "Un modèle s’ouvre comme un nouveau document sans titre",
     "all": "Tous",
     "mine": "Mes modèles",
-    "mineEmpty": "Aucun modèle personnel pour l’instant. Enregistrez le document actuel comme modèle ou ajoutez un fichier DOTX, XLTX ou POTX.",
+    "mineEmpty": "Aucun modèle personnel pour l’instant. Enregistrez le document actuel comme modèle ou ajoutez un fichier DOTX, XLTX, POTX, OTT, OTS ou OTP.",
+    "mineFolder": "Mes modèles (dossier)",
+    "organisation": "Organisation",
     "saveCurrent": "Document actuel comme modèle",
     "saveCurrentTitle": "Enregistrer le document ouvert dans Mes modèles (en {{format}})",
     "add": "Ajouter un modèle…",
@@ -504,8 +506,10 @@
     "openTitle": "Nouveau document basé sur « {{name}} »",
     "delete": "Supprimer « {{name}} »",
     "saved": "Modèle « {{name}} » enregistré dans Mes modèles.",
+    "saveInFolder": "Enregistrer dans mon dossier de modèles",
+    "savedInFolder": "Modèle « {{name}} » enregistré dans le dossier de modèles.",
     "saveFailed": "Échec de l’enregistrement du modèle : {{error}}",
     "openFailed": "Échec de l’ouverture du modèle : {{error}}",
-    "unsupported": "{{name}} n’est pas un modèle pris en charge (DOTX, XLTX, POTX, DOCX, XLSX ou PPTX jusqu’à 50 Mo)."
+    "unsupported": "{{name}} n’est pas un modèle pris en charge (DOTX, XLTX, POTX, OTT, OTS, OTP, DOCX, XLSX ou PPTX jusqu’à 50 Mo)."
   }
 }

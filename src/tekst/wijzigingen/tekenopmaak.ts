@@ -92,7 +92,7 @@ const bytesGelijk = (a: Uint8Array, b: Uint8Array) => {
   for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
   return true;
 };
-function andereDelenGelijk(a: Uint8Array, b: Uint8Array, hoofdpakket: string) {
+export function andereDelenGelijk(a: Uint8Array, b: Uint8Array, hoofdpakket: string) {
   const za = zipDelen(a),
     zb = zipDelen(b);
   if (!za || !zb) return false;
@@ -224,7 +224,8 @@ function deelRun(
     })
     .join("");
 }
-function deelPad(p: Pakket) {
+/** Pad van het hoofddocument, of null als dat niet eenduidig is. */
+export function deelPad(p: Pakket) {
   const rels = p
     .relaties("")
     .filter((r) => r.type === REL.officeDocument && !r.extern);
@@ -292,14 +293,27 @@ export async function vergelijkTekenopmaak(
       bodyB = bodiesB[0],
       alineaA = new Map<XmlElement, Alinea>(),
       alineaB = new Map<XmlElement, Alinea>();
-    for (const [body, doel] of [
-      [bodyA, alineaA],
-      [bodyB, alineaB],
-    ] as const)
-      for (const el of elementen(body).filter((k) => isW(k, "p"))) {
-        const p = leesAlinea(el);
-        if (p) doel.set(el, p);
+    function verzamel(el: XmlElement, pad: number[], lijst: Map<XmlElement, Alinea>) {
+      const alineas: { alinea: Alinea; pad: number[] }[] = [];
+      function bezoek(ouder: XmlElement, route: number[]) {
+        elementen(ouder).forEach((kind, index) => {
+          const plek = [...route, index];
+          if (isW(kind, "p")) {
+            const alinea = leesAlinea(kind);
+            if (alinea) {
+              lijst.set(kind, alinea);
+              alineas.push({ alinea, pad: plek });
+            }
+          } else if (isW(kind, "tbl") || isW(kind, "tr") || isW(kind, "tc")) {
+            bezoek(kind, plek);
+          }
+        });
       }
+      bezoek(el, pad);
+      return alineas;
+    }
+    const origineelBlokken = verzamel(bodyA, [elementen(rootA).indexOf(bodyA)], alineaA);
+    const gewijzigdBlokken = verzamel(bodyB, [elementen(rootB).indexOf(bodyB)], alineaB);
     function structuur(
       el: XmlElement,
       lijst: Map<XmlElement, Alinea>,
@@ -351,12 +365,11 @@ export async function vergelijkTekenopmaak(
     const hashB = await sha(
       unzipSync(gewijzigd, { filter: (f) => f.name === padB })[padB],
     );
-    const elsA = elementen(bodyA),
-      elsB = elementen(bodyB);
-    for (let i = 0; i < elsA.length; i++) {
-      const pa = alineaA.get(elsA[i]),
-        pb = alineaB.get(elsB[i]);
-      if (!pa || !pb || !pa.runs.length || !pb.runs.length) continue;
+    if (origineelBlokken.length !== gewijzigdBlokken.length) return null;
+    for (const [i, oudBlok] of origineelBlokken.entries()) {
+      const nieuwBlok = gewijzigdBlokken[i];
+      const pa = oudBlok.alinea, pb = nieuwBlok.alinea;
+      if (!pa.runs.length || !pb.runs.length) continue;
       const grenzen = [
         ...new Set([
           0,
@@ -401,7 +414,7 @@ export async function vergelijkTekenopmaak(
           original: {
             part: padA,
             partSha256: hashA,
-            path: [elementen(rootA).indexOf(bodyA), i],
+            path: oudBlok.pad,
             start: g.start,
             end: g.eind,
             text: tekst,
@@ -409,7 +422,7 @@ export async function vergelijkTekenopmaak(
           revised: {
             part: padB,
             partSha256: hashB,
-            path: [elementen(rootB).indexOf(bodyB), i],
+            path: nieuwBlok.pad,
             start: g.start,
             end: g.eind,
             text: tekst,

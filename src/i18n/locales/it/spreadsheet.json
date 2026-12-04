@@ -168,7 +168,14 @@
     "copyMacros": "Copying worksheets in a workbook with macros is not supported yet. The workbook has not changed.",
     "copyPivotChart": "Copying worksheets with PivotCharts is not supported yet. The workbook has not changed.",
     "copyUnavailable": "Copying worksheets is unavailable in this editor.",
-    "copyUnsupported": "This sheet uses an unsupported sheet type, linked controls, slicers or timelines. Copying is not available yet; the workbook has not changed."
+    "copyUnsupported": "This sheet uses an unsupported sheet type, linked controls, slicers or timelines. Copying is not available yet; the workbook has not changed.",
+    "targetWorkbook": "Nella cartella di lavoro",
+    "thisWorkbook": "(questa cartella di lavoro)",
+    "copyOtherScope": "Nell’altra cartella di lavoro la copia viene aggiunta alla fine, con il contenuto delle celle, le formule, la formattazione delle celle, le celle unite e le larghezze delle colonne. Grafici, immagini, note e altri elementi del foglio non vengono copiati. I riferimenti ad altri fogli puntano lì ai fogli con lo stesso nome.",
+    "copyTooLarge": "Questo foglio è troppo grande per essere copiato in un’altra cartella di lavoro.",
+    "ungroup": "Separa fogli",
+    "groupHint": "[Gruppo]",
+    "deleteQuestionGroup": "Eliminare i {{number}} fogli selezionati e tutto il loro contenuto?"
   },
   "numberFormat": {
     "title": "Formato celle › Numero",
@@ -780,6 +787,7 @@
   },
   "sheetProperties": {
     "hideQuestion": "Hide sheet ‘{{name}}’?",
+    "hideQuestionGroup": "Nascondere i {{number}} fogli selezionati?",
     "chooseSheet": "Sheet to unhide",
     "noColor": "No tab colour",
     "reloadHint": "This change reloads the workbook and clears its current undo history. Worksheet contents and objects are retained.",
@@ -1212,6 +1220,19 @@
     "right": "A destra della selezione",
     "insert": "Inserisci"
   },
+  "shiftCells": {
+    "menuInsert": "Inserisci celle…",
+    "menuDelete": "Elimina celle…",
+    "titleInsert": "Inserisci celle",
+    "titleDelete": "Elimina celle",
+    "shift": "Sposta le altre celle",
+    "right": "Sposta le celle a destra",
+    "down": "Sposta le celle in basso",
+    "left": "Sposta le celle a sinistra",
+    "up": "Sposta le celle in alto",
+    "insert": "Inserisci",
+    "delete": "Elimina"
+  },
   "fillTo": {
     "menu": "Riempi fino alla cella…",
     "title": "Riempi fino alla cella",
@@ -1238,5 +1259,14 @@
     "hint": "{{lines}} righe · {{characters}} caratteri · Invio: nuova riga · Ctrl+Invio: conferma",
     "format": "Disponi su più righe",
     "singleLine": "Su una riga"
+  },
+  "splitView": {
+    "toggle": "Vista divisa",
+    "hint": "Mostra una seconda vista di questo foglio sotto la griglia, con una propria posizione di scorrimento. Fai clic su una cella per selezionarla nella griglia.",
+    "pane": "Seconda vista del foglio",
+    "divider": "Divisore tra le due viste. Trascina per ridimensionare; doppio clic per chiudere.",
+    "toggleRight": "Dividi affiancato",
+    "hintRight": "Mostra un secondo riquadro di questo foglio a destra della griglia, con una propria posizione di scorrimento. Fai clic su una cella per selezionarla nella griglia.",
+    "dividerRight": "Divisore tra i due riquadri. Trascina per cambiare la larghezza; doppio clic per chiudere."
   }
 }

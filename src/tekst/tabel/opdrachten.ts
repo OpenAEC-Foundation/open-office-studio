@@ -14,6 +14,7 @@
 import type { DocxEditorRef } from "@betteroffice/docx-react";
 import i18next from "../../i18n/config";
 import { formatGetal } from "../../i18n/opmaak";
+import { deltaUitHtml, koppelOpmaak, stukken, zelfdeDelta, type PlakTabelCel } from "../bewerken/plakopties";
 import { actueleCel } from "./navigatie";
 import { begin, engine, klaar, ruw, voorstel, type Engine, type Sessie } from "../gedeeld/engine.ts";
 import {
@@ -22,15 +23,18 @@ import {
   cellenNaarTekst,
   gelijkeKolommen,
   gemiddeldeRijhoogte,
+  leesOmloop,
   passendBijInhoud,
   passendInVenster,
   rijMet,
   somVan,
   sorteerVolgorde,
+  tabelMetOmloop,
   tekstNaarCellen,
   tekstbreedteOpPagina,
   verdeelKolommen,
   type IndelingPagina,
+  type Omloop,
   type Scheiding,
   type SomRichting,
   type Sorteersleutel,
@@ -175,8 +179,28 @@ function breedteLaatsteSectie(e: Engine) {
   return 9026;
 }
 
+function breedteInCel(e: Engine, verhaal: string): number | null {
+  const cel = actueleCel(e.sessie, verhaal);
+  if (cel) {
+    const { payload } = tabelEmbed(e.sessie, cel);
+    const eigenschappen = payload.rows[cel.row].cells.find((c) => c.story === verhaal)?.tcPr;
+    const span = Math.max(1, Number(eigenschappen?.colspan ?? 1));
+    const breedtes = huidigeBreedtes(payload).slice(cel.column, cel.column + span);
+    if (breedtes.length === span) {
+      const marges = eigenschappen?.margins as Partial<Marges> | undefined;
+      const standaard = payload.tblPr?.cellMargins as Partial<Marges> | undefined;
+      const inhoud = breedtes.reduce((som, breedte) => som + breedte, 0)
+        - (marges?.left ?? standaard?.left ?? 108) - (marges?.right ?? standaard?.right ?? 108);
+      return Math.max(0, inhoud);
+    }
+  }
+  return null;
+}
+
 /** Beschikbare tekstbreedte (twips) op de pagina waar de tabel staat. */
 export function beschikbareBreedte(e: Engine, loc: TabelLoc) {
+  const celbreedte = breedteInCel(e, loc.story);
+  if (celbreedte !== null) return celbreedte;
   const eersteCel = tabelEmbed(e.sessie, loc).payload.rows[0]?.cells[0]?.story;
   for (const p of paginasVan(e)) {
     if (eersteCel && p.fragments.some((f) => f.kind === "table" && f.blockId?.endsWith(`:${eersteCel}`)) && p.size && p.margins)
@@ -195,16 +219,8 @@ export function breedteBijCursor(e: Engine) {
   const head = e.sessie.selection()?.head;
   // Alleen het verhaal van de cursor telt: de sessie onthoudt een celselectie
   // ook nadat de cursor de tabel heeft verlaten.
-  const cel = /^(.*):t(\d+):r(\d+)c(\d+)$/.exec(head?.story ?? "");
-  if (cel) {
-    try {
-      const breedtes = huidigeBreedtes(tabelEmbed(e.sessie, { story: cel[1], tableIndex: +cel[2] }).payload);
-      // Standaard celmarge links en rechts (108 twips).
-      if (breedtes[+cel[4]]) return Math.max(MIN_KOLOM, breedtes[+cel[4]] - 216);
-    } catch {
-      // Valt terug op de pagina.
-    }
-  }
+  const celbreedte = head && breedteInCel(e, head.story);
+  if (celbreedte != null) return celbreedte;
   const positie = head ? e.weergave.yrsLocToDisplayPosition(head) : null;
   return tekstbreedteOpPagina(paginasVan(e), positie) ?? breedteLaatsteSectie(e);
 }
@@ -244,14 +260,15 @@ export async function tabelInvoegen(ref: DocxEditorRef | null, rijen: number, ko
 }
 
 /** Of een geplakte tabel hier als echte tabel kan komen (anders plakt de engine tekst). */
-export function kanTabelPlakken(ref: DocxEditorRef | null) {
+export function kanTabelPlakken(ref: DocxEditorRef | null, kolommen: number) {
   try {
     const e = engine(ref);
     if (!e.ref.commands.getState("insertTable").enabled) return false;
     if (e.ref.commands.getState("editingMode").value === "suggesting") return false;
     const sel = e.sessie.selection();
-    // In een cel zou het een geneste tabel worden; die tekent de engine nog niet goed.
-    return !!sel && sel.anchor.story === sel.head.story && !/:t\d+:r\d+c\d+$/.test(sel.head.story);
+    if (!sel || sel.anchor.story !== sel.head.story) return false;
+    const breedte = breedteInCel(e, sel.head.story);
+    return breedte === null || breedte >= MIN_KOLOM * kolommen;
   } catch {
     return false;
   }
@@ -262,7 +279,7 @@ export function kanTabelPlakken(ref: DocxEditorRef | null) {
  * tabel bij de cursor; een selectie wordt eerst vervangen. Kolommen gelijk
  * verdeeld over de tekstbreedte, de cursor na de tabel. Eén ongedaan-maakstap.
  */
-export async function plakTabel(ref: DocxEditorRef | null, cellen: readonly (readonly string[])[]) {
+export async function plakTabel(ref: DocxEditorRef | null, cellen: readonly (readonly string[])[], opmaak: PlakTabelCel[][] = []) {
   const e = engine(ref);
   await e.ref.flushPendingInput();
   const s = e.sessie;
@@ -289,15 +306,31 @@ export async function plakTabel(ref: DocxEditorRef | null, cellen: readonly (rea
     const ontvangst = s.insertTable(plek, cellen.length, kolommen);
     verhalen.push(...ontvangst.createdStoryIds);
     ontvangst.createdStoryIds.forEach((verhaal, n) => {
-      const tekst = cellen[Math.floor(n / kolommen)]?.[n % kolommen] ?? "";
+      const rij = Math.floor(n / kolommen), kolom = n % kolommen;
+      const tekst = cellen[rij]?.[kolom] ?? "";
+      const bron = opmaak[rij]?.[kolom]?.bron;
+      const stijlen = bron ? koppelOpmaak(tekst, bron) : [];
+      let start = 0;
       let alinea = s.paragraphs(verhaal)[0]?.paraId;
       tekst.split("\n").forEach((regel, i) => {
         if (!alinea) return;
         if (i > 0) alinea = s.splitParagraph({ story: verhaal, paraId: alinea, offset: s.paragraphs(verhaal).find((p) => p.paraId === alinea)?.text.length ?? 0 }).secondParaId;
         if (regel) s.insertText({ story: verhaal, paraId: alinea, offset: 0 }, regel);
+        const deltas = stijlen.slice(start, start + regel.length).map(stijl => stijl ? deltaUitHtml(stijl) : null);
+        for (const deel of stukken(deltas, zelfdeDelta)) {
+          if (deel.waarde) s.formatRange({ story: verhaal, start: { paraId: alinea, offset: deel.begin },
+            end: { paraId: alinea, offset: deel.eind } }, deel.waarde);
+        }
+        start += regel.length + 1;
       });
     });
     zetBreedtes(s, ontvangst.table, gelijkeKolommen(breedte, kolommen), "autofit", { w: breedte, type: "dxa" });
+    opmaak.forEach((cellen, row) => cellen.forEach((cel, column) => {
+      const anchor = { ...ontvangst.table, row, column };
+      if (cel.rijSpan > 1 || cel.kolomSpan > 1)
+        s.mergeCells({ anchor, head: { ...anchor, row: row + cel.rijSpan - 1, column: column + cel.kolomSpan - 1 } });
+      if (cel.vulling) s.setCellShading({ anchor, head: anchor }, "#" + cel.vulling);
+    }));
     // De alinea na de tabel draagt het tabel-embed vooraan: de cursor komt erna.
     const offset = tekstBegin(s, plek.story, plek.paraId) - s.locateParagraph(plek.story, plek.paraId).start;
     doel = { story: plek.story, paraId: plek.paraId, offset: Math.max(0, offset) };
@@ -582,6 +615,17 @@ export function geenTerugloop(ref: DocxEditorRef | null, aan: boolean) {
   metPlek(ref, (e, plek) => e.sessie.setCellTextFormat(plek.bereik, { noWrap: aan }));
 }
 
+/**
+ * Tekstterugloop rond de tabel met de cursor: geen, of rondom met de plek ten
+ * opzichte van de marge en de afstand tot de tekst (`w:tblpPr`).
+ */
+export function zetOmloop(ref: DocxEditorRef | null, omloop: Omloop) {
+  metPlek(ref, (e, plek) => {
+    const { payload } = tabelEmbed(e.sessie, plek.tabel);
+    zetEmbed(e.sessie, plek.tabel, "tblPr", tabelMetOmloop(payload.tblPr, omloop));
+  });
+}
+
 /** Huidige waarden voor het lint en de vensters. */
 export function tabelStaat(ref: DocxEditorRef | null) {
   try {
@@ -606,6 +650,7 @@ export function tabelStaat(ref: DocxEditorRef | null) {
       marges,
       tabelMarges: (payload.tblPr?.cellMargins as Marges | undefined) ?? marges,
       indeling: (payload.tblPr?.tableLayout as string | undefined) ?? "autofit",
+      omloop: leesOmloop(payload.tblPr),
     };
   } catch {
     return null;

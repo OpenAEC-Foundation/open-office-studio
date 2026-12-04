@@ -40,6 +40,32 @@ function boek() {
 const invoer = (h: xlsx.WorkbookHandle, blad: number, a1: string) => h.rangeCells(blad, a1)[0][0].input;
 
 describe("knippen bewaart de bronwerkmap en het bronblad (#20)", () => {
+  it("applies shared text formatting from external editors in the same undo step as cell input", async () => {
+    const { h, api } = boek();
+    await plak(api, { tekst: "Ledger", html: "<b><i>Led</i>ger</b>" });
+    expect(invoer(h, 0, "A1")).toBe("Ledger");
+    expect(h.selectionFormatting(0, "A1").bold).toBe(true);
+    expect(h.selectionFormatting(0, "A1").italic).not.toBe(true);
+    h.undo();
+    expect(invoer(h, 0, "A1")).toBe("");
+    expect(h.selectionFormatting(0, "A1").bold).not.toBe(true);
+    h.editCell(0, 0, 0, "Original");
+    const html = '<table><tr><td><i>Caption</i></td><td x:num="0.5"><b>50%</b></td></tr></table>';
+    await plak(api, { tekst: "Caption\t50%", html }, { ...STANDAARD_PLAKKEN, wat: "opmaak", transponeren: true });
+    expect(invoer(h, 0, "A1")).toBe("Original");
+    expect(h.selectionFormatting(0, "A1").italic).toBe(true);
+    expect(invoer(h, 0, "A2")).toBe("");
+    expect(h.selectionFormatting(0, "A2").bold).toBe(true);
+    selectie = "C3";
+    await plak(api, { tekst: "Caption\t50%", html });
+    const terug = xlsx.openWorkbook(h.save());
+    try {
+      expect(invoer(terug, 0, "D3")).toBe("0.5");
+      expect(terug.selectionFormatting(0, "D3").bold).toBe(true);
+      expect(terug.selectionFormatting(0, "C3").italic).toBe(true);
+    } finally { terug.dispose(); }
+  });
+
   it("wist bij plakken in een ander blad uitsluitend de bron en groepeert de inhoud in één Undo", async () => {
     const { h, api } = boek();
     h.applyOps([{ type: "addSheet", index: 1, name: "Doel" }]);

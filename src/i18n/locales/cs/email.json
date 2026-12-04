@@ -210,7 +210,8 @@
     "tabs": {
       "start": "Domů",
       "view": "Zobrazení",
-      "tools": "Nástroje"
+      "tools": "Nástroje",
+      "folder": "Složka"
     },
     "groups": {
       "new": "Nová",
@@ -222,7 +223,8 @@
       "sort": "Seřadit",
       "message": "Zpráva",
       "accounts": "Účty",
-      "folders": "Složky"
+      "folders": "Složky",
+      "move": "Přesunout"
     },
     "withShortcut": "{{action}} · {{shortcut}}",
     "fetch": "Stáhnout zprávy",
@@ -245,7 +247,14 @@
     "ascending": "Vzestupně",
     "descending": "Sestupně",
     "viewSource": "Zobrazit zdroj",
-    "accountSettings": "Nastavení účtu"
+    "accountSettings": "Nastavení účtu",
+    "junk": "Nevyžádaná",
+    "junkTitle": "Přesunout do nevyžádané pošty · {{shortcut}}",
+    "markAllRead": "Označit vše jako přečtené",
+    "markAllReadTitle": "Označit všechny načtené zprávy v této složce jako přečtené",
+    "newSubfolder": "Nová podsložka",
+    "expandAll": "Rozbalit vše",
+    "collapseAll": "Sbalit vše"
   },
   "studio": {
     "errors": {
@@ -330,7 +339,8 @@
     "source": {
       "title": "Zdroj zprávy",
       "saveAs": "Uložit jako {{extension}}"
-    }
+    },
+    "noJunkFolder": "Tento účet nemá složku pro nevyžádanou poštu."
   },
   "address": {
     "invalid": "Neplatná adresa: {{address}}",
@@ -354,7 +364,9 @@
     "unread_few": "{{count}} nepřečtené",
     "unread_many": "{{count}} nepřečtené",
     "unread_other": "{{count}} nepřečtených",
-    "inbox": "Doručená pošta"
+    "inbox": "Doručená pošta",
+    "expand": "Rozbalit {{folder}}",
+    "collapse": "Sbalit {{folder}}"
   },
   "reader": {
     "loadingMessage": "Načítání zprávy…",
@@ -1022,5 +1034,276 @@
         "wrongName": "certifikát nepatří k názvu {{host}}; použijte název serveru uvedený v certifikátu"
       }
     }
+  },
+  "nav": {
+    "label": "Navigace",
+    "mail": "E-mail",
+    "calendar": "Kalendář"
+  },
+  "agenda": {
+    "colleagues": "Kolegové",
+    "participantCalendars": "Přidat také do kalendářů účastníků",
+    "partialCalendars": "Uložení do {{aantal}} kalendářů se nezdařilo.",
+    "new": "Nová událost",
+    "today": "Dnes",
+    "previous": "Předchozí",
+    "next": "Další",
+    "groups": {
+      "goTo": "Přejít na",
+      "arrange": "Uspořádat",
+      "item": "Událost",
+      "share": "Sdílet"
+    },
+    "views": {
+      "day": "Den",
+      "workWeek": "Pracovní týden",
+      "week": "Týden",
+      "month": "Měsíc"
+    },
+    "open": "Otevřít",
+    "duplicate": "Duplikovat",
+    "undo": "Zpět",
+    "invite": "Pozvat",
+    "inviteSubject": "Pozvánka: {{title}} — {{date}}",
+    "inviteTitle": "Odeslat událost jako pozvánku (.ics) e-mailem",
+    "print": "Tisk",
+    "printTitle": "Vytisknout zobrazený kalendář",
+    "import": {
+      "action": "Importovat",
+      "title": "Importovat soubor .ics do kalendáře",
+      "failed": "{{name}} nelze přečíst jako kalendář.",
+      "done": "Kalendář aktualizován: nové {{added}}, aktualizované {{updated}}, odstraněné {{removed}}, přeskočené {{skipped}}.",
+      "previewText": "Nové: {{added}}, aktualizované: {{updated}}, odebrané: {{removed}}."
+    },
+    "export": {
+      "action": "Exportovat",
+      "title": "Uložit celý kalendář jako .ics",
+      "empty": "Kalendář je prázdný; není co exportovat.",
+      "fileName": "kalendar",
+      "all": "Celý kalendář",
+      "selected": "Jen vybraná událost",
+      "everything": "Všechny kalendáře",
+      "oneCalendar": "Pouze tento kalendář",
+      "privateDetails": "Přiložit podrobnosti soukromých schůzek (jinak se zobrazí „{{busy}}“)"
+    },
+    "sidePane": "Boční panel",
+    "calendars": "Kalendáře",
+    "localCalendar": "V tomto počítači",
+    "timeZone": {
+      "label": "Časové pásmo",
+      "system": "Systém ({{zone}})",
+      "hint": "Časy se zobrazují a zadávají v pásmu {{zone}}; tento počítač používá {{system}}."
+    },
+    "weekNumber": "Týden {{week}}",
+    "empty": "V tomto období nejsou žádné události. Dvakrát klikněte nebo táhněte v mřížce a vytvořte ji.",
+    "allDay": "Celý den",
+    "noTitle": "(Bez názvu)",
+    "more": "+{{count}} další",
+    "saveFailed": "Kalendář nelze uložit: úložiště je plné nebo blokované.",
+    "delete": {
+      "title": "Odstranit událost",
+      "text": "Odstranit „{{title}}“?",
+      "seriesText": "„{{title}}“ je opakovaná událost. Co chcete odstranit?",
+      "series": "Celou řadu",
+      "occurrence": "Jen tento výskyt",
+      "confirm": "Odstranit",
+      "following": "Tento a následující"
+    },
+    "addToCalendar": "Přidat do kalendáře",
+    "addToCalendarTitle": "Vložit tuto pozvánku do kalendáře",
+    "invitation": {
+      "accept": "Přijmout",
+      "decline": "Odmítnout",
+      "status": {
+        "ACCEPTED": "Přijato",
+        "TENTATIVE": "Nezávazně",
+        "DECLINED": "Odmítnuto",
+        "NONE": "Zatím bez odpovědi"
+      },
+      "cancelText": "Účastníci byli na tuto událost pozváni. Chcete jim poslat zrušení?",
+      "cancelSkip": "Neposílat",
+      "cancelSend": "Poslat zrušení",
+      "cancelSubject": "Zrušeno: {{title}}",
+      "updateText": "Čas nebo místo této události se změnily. Chcete účastníkům poslat aktualizovanou pozvánku?",
+      "updateSend": "Poslat aktualizaci",
+      "updateSubject": "Aktualizováno: {{title}}",
+      "free": "Máte volno",
+      "conflicts": "Kolize s událostmi ve vašem kalendáři: {{count}}",
+      "notInvited": "Nejste na seznamu účastníků",
+      "privateBusy": "Tato schůzka je soukromá. Ostatní uvidí jen „{{busy}}“, bez popisu a místa, pokud podrobnosti záměrně nepřiložíte.",
+      "privateInclude": "Zahrnout",
+      "privateOmit": "Vynechat",
+      "cancelSendDetails": "Zrušit s podrobnostmi",
+      "removedText": "Odebráni ze seznamu účastníků: {{names}}. Chcete jim poslat zrušení?"
+    },
+    "dialog": {
+      "newTitle": "Nová událost",
+      "editTitle": "Událost",
+      "scope": "Změnit",
+      "scopeSeries": "Celou řadu",
+      "scopeOccurrence": "Jen tento výskyt ({{date}})",
+      "title": "Název",
+      "titleRequired": "Zadejte název události.",
+      "location": "Místo",
+      "start": "Začátek",
+      "end": "Konec",
+      "endBeforeStart": "Konec je před začátkem.",
+      "timeZone": "Časy byly přepočteny z časového pásma {{zone}}.",
+      "attendees": "Účastníci (e-mailové adresy)",
+      "organizer": "Organizátor: {{email}}",
+      "description": "Popis",
+      "private": "Soukromé",
+      "showAs": "Zobrazit jako",
+      "color": "Barva",
+      "colors": {
+        "none": "Žádná",
+        "red": "Červená",
+        "orange": "Oranžová",
+        "yellow": "Žlutá",
+        "green": "Zelená",
+        "teal": "Tyrkysová",
+        "blue": "Modrá",
+        "purple": "Fialová",
+        "gray": "Šedá"
+      },
+      "busy": "Zaneprázdněn",
+      "free": "Volno",
+      "reminder": "Připomenutí",
+      "reminderNone": "Žádné",
+      "reminderAtStart": "Při začátku",
+      "reminderMinutes": "{{n}} min předem",
+      "reminderHours": "{{n}} h předem",
+      "reminderDay": "1 den předem",
+      "scopeFollowing": "Tento a následující",
+      "tentative": "Předběžně",
+      "away": "Nepřítomen",
+      "saveAndInvite": "Uložit a pozvat"
+    },
+    "repeat": {
+      "label": "Opakovat",
+      "none": "Neopakuje se",
+      "daily": "Každý den",
+      "weekdays": "Každý pracovní den (po–pá)",
+      "weekly": "Každý týden: {{day}}",
+      "biweekly": "Každý druhý týden: {{day}}",
+      "monthly": "Každý měsíc dne {{date}}.",
+      "monthlyNth": "Každý měsíc: {{nth}} {{day}}",
+      "yearly": "Každý rok",
+      "custom": "Vlastní pravidlo",
+      "until": "Opakovat do",
+      "untilHint": "Ponechte prázdné bez data konce",
+      "fromFile": "Tato řada se řídí pravidlem ze souboru. Kalendář zobrazuje jen první výskyt a pravidlo zapíše zpět beze změny.",
+      "fromFileCalculated": "Tato řada se řídí pravidlem ze souboru. Kalendář zobrazuje všechny výskyty, ale pravidlo zde nelze změnit.",
+      "every": "Každých",
+      "units": {
+        "dag": "dní",
+        "week": "týdnů",
+        "maand": "měsíců",
+        "jaar": "let"
+      },
+      "onDays": "Ve dnech",
+      "monthDay": "Den v měsíci",
+      "onDate": "Den {{date}}.",
+      "count": "Počet opakování",
+      "nth": {
+        "1": "první",
+        "2": "druhý",
+        "3": "třetí",
+        "4": "čtvrtý",
+        "5": "pátý",
+        "last": "poslední"
+      }
+    },
+    "meeting": {
+      "add": "Přidat videoschůzku",
+      "server": "Server",
+      "room": "Název místnosti",
+      "insert": "Přidat odkaz",
+      "join": "Připojit se",
+      "joinVia": "Připojit se přes {{service}}",
+      "none": "Tato událost nemá odkaz na schůzku",
+      "invalid": "Zadejte platný server https a název místnosti."
+    },
+    "reminderDue": "Připomenutí: {{title}} v {{time}}",
+    "calendar": {
+      "field": "Kalendář",
+      "new": "Nový kalendář",
+      "edit": "Upravit kalendář",
+      "name": "Název",
+      "deleteTitle": "Odstranit kalendář",
+      "deleteText": "Odstranit kalendář „{{name}}“? Jeho události ({{n}}) se přesunou do „{{target}}“.",
+      "importInto": "Importovat do",
+      "noneShown": "Není zobrazen žádný kalendář. Zaškrtněte některý v bočním panelu.",
+      "kindLocal": "Místní",
+      "kindSubscriptions": "Odběry",
+      "kindServer": "Server",
+      "showAll": "Zobrazit vše",
+      "hideAll": "Skrýt vše",
+      "legend": "Zobrazené kalendáře"
+    },
+    "subscription": {
+      "action": "Odebírat…",
+      "title": "Odebírat kalendář",
+      "address": "Adresa",
+      "addressHint": "Adresa https:// nebo webcal:// veřejného kalendáře. Prosté http a adresy s přihlašovacími údaji jsou odmítnuty.",
+      "invalidAddress": "Zadejte adresu https:// nebo webcal:// bez přihlašovacích údajů.",
+      "confirm": "Odebírat",
+      "refresh": "Obnovit",
+      "unsubscribe": "Zrušit odběr",
+      "unsubscribeText": "Zrušit odběr kalendáře „{{name}}“? Uložené události budou z tohoto zařízení odstraněny.",
+      "readOnly": "Jen pro čtení",
+      "refreshed": "Obnoveno: {{time}}",
+      "notYet": "Zatím nenačteno",
+      "errorNetwork": "Kalendář se nepodařilo načíst. Není připojení, nebo server nepovoluje požadavky z této aplikace (cross-origin).",
+      "errorStatus": "Server odpověděl stavem HTTP {{status}}.",
+      "errorContent": "Tato adresa nevrací data kalendáře.",
+      "test": "Otestovat",
+      "testResult": "Nalezené položky: {{count}}",
+      "interval": "Interval obnovení",
+      "intervals": {
+        "m15": "Každých 15 minut",
+        "m30": "Každých 30 minut",
+        "h1": "Každou hodinu",
+        "h6": "Každých 6 hodin",
+        "d1": "Denně"
+      },
+      "auth": "Přihlášení",
+      "authNone": "Žádné – veřejný kalendář",
+      "authBasic": "Uživatelské jméno a heslo"
+    },
+    "caldav": {
+      "action": "Připojit kalendář CalDAV…",
+      "title": "Připojit kalendář CalDAV",
+      "server": "Adresa serveru",
+      "user": "Uživatelské jméno",
+      "password": "Heslo",
+      "passwordHint": "Heslo se ukládá do klíčenky operačního systému a nikam jinam.",
+      "find": "Najít kalendáře",
+      "choose": "Které kalendáře chcete zobrazit?",
+      "connect": "Připojit",
+      "none": "Na této adrese nebyly nalezeny žádné kalendáře.",
+      "invalidAddress": "Zadejte adresu https://, uživatelské jméno a heslo.",
+      "errorAuth": "Přihlášení bylo odmítnuto. Zkontrolujte uživatelské jméno a heslo.",
+      "errorNetwork": "Server není dostupný nebo přesměrovává na jinou adresu.",
+      "errorKeychain": "Klíčenka operačního systému není k dispozici; heslo nelze bezpečně uložit.",
+      "conflict": "Položku „{{title}}“ na serveru změnil někdo jiný. Byla obnovena verze ze serveru; vaše změna nebyla uložena.",
+      "writeFailed": "Položku „{{title}}“ se nepodařilo zapsat na server: {{detail}}",
+      "removeText": "Přestat zobrazovat „{{name}}“? Události zůstanou na serveru.",
+      "pending": "Čeká na server: {{n}}"
+    },
+    "task": {
+      "new": "Nový úkol",
+      "edit": "Úkol",
+      "list": "Úkoly",
+      "due": "Termín",
+      "done": "Dokončeno",
+      "none": "Žádné otevřené úkoly"
+    },
+    "sidePaneWidth": "Šířka postranního panelu",
+    "search": {
+      "label": "Hledat události",
+      "none": "Žádné události nenalezeny"
+    },
+    "busy": "Obsazeno"
   }
 }

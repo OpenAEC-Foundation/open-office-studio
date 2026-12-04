@@ -10,14 +10,16 @@ import { useDialogen } from "./Dialoog.tsx";
 import {
   conceptNaarVeld,
   conceptUitVeld,
+  indexPlan,
   ONTWERPSOORTEN,
   sleutelPlan,
   structuurTekst,
   veldPlan,
   type ConceptVeld,
+  type IndexKeuze,
 } from "./ontwerp-logica.ts";
 
-const LEEG_VELD = (sleutel: number): ConceptVeld => ({ sleutel, naam: "", soort: "tekst", lengte: "255", verplicht: false, primair: false, standaard: "" });
+const LEEG_VELD = (sleutel: number): ConceptVeld => ({ sleutel, naam: "", soort: "tekst", lengte: "255", verplicht: false, primair: false, standaard: "", index: "nee" });
 
 export function TabelOntwerp({
   werkkopie,
@@ -62,11 +64,26 @@ export function TabelOntwerp({
     }
   }
 
+  /** Voert de indexwijziging uit als één geheel: mislukt het maken, dan blijft de oude index staan. */
+  async function zetIndex(sql: string[], veld: string): Promise<string[]> {
+    if (!sql.length) return [];
+    await werkkopie.begin();
+    try {
+      for (const s of sql) await werkkopie.query(s);
+      await werkkopie.bevestig();
+    } catch (e) {
+      await werkkopie.terugdraaien();
+      throw e;
+    }
+    return [`${sql[sql.length - 1].startsWith("DROP") ? t("tableDesign.result.indexRemoved", { field: veld }) : t("tableDesign.result.indexSet", { field: veld })}.`];
+  }
+
   async function pasToe(i: number) {
     const oud = schema.velden[i];
     const plan = veldPlan(oud, concepten[i]);
     if ("fout" in plan) return setFout(plan.fout);
-    if (!plan.hernoem && !plan.wijziging) return;
+    const index = indexPlan(schema.naam, oud, concepten[i].index, plan.hernoem ?? oud.naam);
+    if (!plan.hernoem && !plan.wijziging && !index.length) return;
     if (plan.wijziging?.soort) {
       const ja = await dialogen.bevestig({
         titel: t("tableDesign.changeType.title"),
@@ -94,6 +111,7 @@ export function TabelOntwerp({
         const r = await werkkopie.wijzigVeld(schema.naam, naam, plan.wijziging);
         delen.push(structuurTekst(t("tableDesign.result.changed", { field: naam }), r));
       }
+      delen.push(...(await zetIndex(index, naam)));
       return delen.join(" ");
     });
   }
@@ -132,7 +150,8 @@ export function TabelOntwerp({
     const r = conceptNaarVeld({ ...nieuw, primair: false });
     if ("fout" in r) return setFout(r.fout);
     await voer(async () => {
-      const uit = structuurTekst(t("tableDesign.result.added", { field: r.veld.naam }), await werkkopie.voegVeldToe(schema.naam, r.veld));
+      const toegevoegd = structuurTekst(t("tableDesign.result.added", { field: r.veld.naam }), await werkkopie.voegVeldToe(schema.naam, r.veld));
+      const uit = [toegevoegd, ...(await zetIndex(indexPlan(schema.naam, null, nieuw.index, r.veld.naam), r.veld.naam))].join(" ");
       setNieuw(LEEG_VELD(-1));
       return uit;
     });
@@ -142,7 +161,7 @@ export function TabelOntwerp({
     const label = v.naam || (i === null ? t("tableDesign.newField") : t("tableDesign.fieldN", { n: i + 1 }));
     const wijzig = (deel: Partial<ConceptVeld>) => (i === null ? setNieuw((n) => ({ ...n, ...deel })) : zet(i, deel));
     const plan = i === null ? null : veldPlan(schema.velden[i], v);
-    const gewijzigd = !!plan && ("fout" in plan || !!plan.hernoem || !!plan.wijziging);
+    const gewijzigd = !!plan && i !== null && ("fout" in plan || !!plan.hernoem || !!plan.wijziging || v.index !== conceptUitVeld(schema.velden[i], 0).index);
     return (
       <tr key={v.sleutel} className={gewijzigd ? "is-gewijzigd" : undefined}>
         <td>
@@ -178,6 +197,13 @@ export function TabelOntwerp({
             value={v.standaard}
             onChange={(e) => wijzig({ standaard: e.target.value })}
           />
+        </td>
+        <td>
+          <select aria-label={t("tableDesign.aria.index", { field: label })} value={v.index} disabled={bezig} onChange={(e) => wijzig({ index: e.target.value as IndexKeuze })}>
+            <option value="nee">{t("tableDesign.indexed.none")}</option>
+            <option value="ja">{t("tableDesign.indexed.duplicates")}</option>
+            <option value="uniek">{t("tableDesign.indexed.unique")}</option>
+          </select>
         </td>
         <td className="database-rij-acties">
           {i === null ? (
@@ -220,6 +246,7 @@ export function TabelOntwerp({
               <th scope="col">{t("tableDesign.column.length")}</th>
               <th scope="col">{t("tableDesign.column.required")}</th>
               <th scope="col">{t("tableDesign.column.default")}</th>
+              <th scope="col">{t("tableDesign.column.index")}</th>
               <th scope="col">
                 <span className="sr-only">{t("tableDesign.column.actions")}</span>
               </th>
@@ -304,8 +331,8 @@ export function NieuweTabel({ werkkopie, onGemaakt }: { werkkopie: Werkkopie; on
   const [naam, setNaam] = useState(() => t("tableDesign.defaultTableName", { n: 1 }));
   const [teller, setTeller] = useState(2);
   const [velden, setVelden] = useState<ConceptVeld[]>(() => [
-    { sleutel: 0, naam: "Id", soort: "autonummer", lengte: "", verplicht: false, primair: true, standaard: "" },
-    { sleutel: 1, naam: t("tableDesign.defaultNameField"), soort: "tekst", lengte: "255", verplicht: false, primair: false, standaard: "" },
+    { sleutel: 0, naam: "Id", soort: "autonummer", lengte: "", verplicht: false, primair: true, standaard: "", index: "nee" },
+    { sleutel: 1, naam: t("tableDesign.defaultNameField"), soort: "tekst", lengte: "255", verplicht: false, primair: false, standaard: "", index: "nee" },
   ]);
   const [fout, setFout] = useState("");
   const [bezig, setBezig] = useState(false);
@@ -422,7 +449,7 @@ export function NieuweTabel({ werkkopie, onGemaakt }: { werkkopie: Werkkopie; on
         <button
           type="button"
           onClick={() => {
-            setVelden((l) => [...l, { sleutel: teller, naam: t("tableDesign.defaultFieldName", { n: l.length + 1 }), soort: "tekst", lengte: "255", verplicht: false, primair: false, standaard: "" }]);
+            setVelden((l) => [...l, { sleutel: teller, naam: t("tableDesign.defaultFieldName", { n: l.length + 1 }), soort: "tekst", lengte: "255", verplicht: false, primair: false, standaard: "", index: "nee" }]);
             setTeller(teller + 1);
           }}
         >

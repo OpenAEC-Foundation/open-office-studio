@@ -128,7 +128,7 @@
     "sourceAutomatic": "detetado automaticamente",
     "profileSafe": "perfil seguro: macros desativadas",
     "profileOwn": "perfil próprio",
-    "runtimeMissing": "The included office runtime is missing or unusable. Reinstall the complete desktop app, or choose your own LibreOffice program.",
+    "runtimeMissing": "Não foi encontrado nenhum runtime de escritório (LibreOffice). Os formatos que precisam do runtime não estão disponíveis.",
     "chooseConverter": "Escolher programa de conversão",
     "format": "Formato",
     "groups": {
@@ -176,6 +176,7 @@
     "pages": "Páginas",
     "rangePlaceholder": "todas, ou p. ex. 1-3,5",
     "bookmarks": "Títulos como marcadores",
+    "compressImages": "Comprimir imagens (reduzir as imagens grandes para um máximo de {{max}} px)",
     "printRoute": "Sem runtime de escritório, o PDF é criado via Imprimir: na caixa de diálogo de impressão, escolha a impressora <strong>Guardar como PDF</strong> (Windows: “Microsoft Print to PDF”). A formatação segue a apresentação no editor.",
     "untitled": "Sem título",
     "copyInfo": "Esta é uma cópia noutro formato. O documento continua marcado como alterado até o guardar como .{{ext}}.",
@@ -383,8 +384,7 @@
           "keeps": "Editable Office source stored in an IFCX file; password protection encrypts the embedded source."
         }
       }
-    },
-    "sourceBundled": "included with the app"
+    }
   },
   "saveResult": {
     "saved": "Guardado: {{path}}",
@@ -490,5 +490,11 @@
     "commentsNone": "Do not print",
     "commentsAtEnd": "At the end of the sheet",
     "commentsDisplayed": "Visible notes as displayed on the sheet"
+  },
+  "templates": {
+    "mineFolder": "Os meus modelos (pasta)",
+    "organisation": "Organização",
+    "saveInFolder": "Guardar na minha pasta de modelos",
+    "savedInFolder": "Modelo “{{name}}” guardado na pasta de modelos."
   }
 }

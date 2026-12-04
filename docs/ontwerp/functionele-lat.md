@@ -8,6 +8,10 @@ De toepassingen moeten in dagelijkse bewerkingen aanvoelen als gangbare kantoorp
 | Open Rekenblad Studio | Meerdere bladen, celtypen en opmaak, formules met correcte herberekening en fouten, verwijzingen, kopiëren/plakken, doorvoeren, sorteren/filteren, kolombreedtes, XLSX/CSV openen en opslaan | Grafieken, draaitabellen, validatie, voorwaardelijke opmaak, benoemde bereiken, ODS |
 | Open Presentatie Studio | Dia’s toevoegen/verwijderen/herschikken, thema’s, tekst, afbeeldingen, vormen, uitlijnen, dupliceren, notities, diavoorstelling, PPTX openen/bewerken/opslaan | Tabellen, grafieken, diamodellen, overgangen, animaties, ODP |
 | Open Database Studio | MDB/ACCDB lezen, objectbrowser, tabellen en typen, zoeken/filteren, export, querydefinities en beschikbare VBA-bron tonen | Relaties, query-uitvoering, formulieren, rapporten, bewerken van kopieën; VBA-uitvoering apart onderzoeken |
+| Calendar in Open Email Studio | Lokale agenda met iCalendar-import en -export, dag-, week- en maandweergave, herhaling, uitnodigingen en beschikbaarheid | Gedeelde agenda’s via de werkplek en zelfstandige CalDAV- en JMAP-verbindingen |
+
+Writer, Spreadsheet en Presentation krijgen bij regressies voor openen, bewerken en opslaan voorrang. De lokale agenda moet zonder werkplekaccount bruikbaar zijn. Voor uitwisseling telt ook heropenen in een onafhankelijke agenda, inclusief UID, tijden, deelnemers en SEQUENCE.
+
 
 Iedere module heeft openen, opslaan als, recente bestanden, sneltoetsen, duidelijke foutmeldingen en bescherming tegen verlies van wijzigingen nodig. Offlinewerking en behoud van inhoud bij opnieuw openen zijn releasevoorwaarden. Ontbrekende ondersteuning wordt expliciet aangegeven; conversie mag niet stilzwijgend objecten of formules verwijderen.
 

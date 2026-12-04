@@ -19,10 +19,12 @@ import { Verliesrapport } from "./import/RapportMelding";
 import { VERSLEUTELBAAR } from "./import/bron";
 import type { Codering, Scheidingsteken } from "./export/csv";
 import { PdfOpties, pdfKeuzeFout, standaardAppPdf } from "./export/PdfOpties";
+import { MAX_ZIJDE } from "./tekst/afbeelding/comprimeren";
 import "./OpslaanAlsDialoog.css";
 
 /** Sleutel onder `backstage:saveAs.routes` per route. */
 const ROUTENAMEN: Record<Route, string> = {
+  "native-odf": "inApp",
   engine: "inApp",
   runtime: "runtime",
   afdrukken: "print",
@@ -93,6 +95,7 @@ export function OpslaanAlsDialoog(props: OpslaanAlsProps) {
   const [bereik, setBereik] = useState("");
   const [pdfViaRuntime, setPdfViaRuntime] = useState(false);
   const [appPdf, setAppPdf] = useState(standaardAppPdf);
+  const [comprimeren, setComprimeren] = useState(false);
 
   useEffect(() => {
     if (!desktop) return;
@@ -135,7 +138,7 @@ export function OpslaanAlsDialoog(props: OpslaanAlsProps) {
   const gekozen = formaten.find((f) => f.ext === ext) ?? formaten[0];
   // Zolang de status laadt, rekenen we in de desktopapp op de runtime.
   const routeVan = (f: Uitvoerformaat) =>
-    kiesRoute(f, desktop && (status === null || runtime));
+    kiesRoute(f, desktop && (status === null || runtime), desktop);
   // PDF maakt de app zelf; met runtime kan de gebruiker ervoor kiezen (PDF/A).
   const route =
     gekozen.ext === "pdf" && pdfViaRuntime && runtime
@@ -143,6 +146,11 @@ export function OpslaanAlsDialoog(props: OpslaanAlsProps) {
       : routeVan(gekozen);
   const kanBeveiligen = VERSLEUTELBAAR.has(gekozen.ext) && route === "engine";
   const metWachtwoord = kanBeveiligen && beveiligen;
+  // Afbeeldingen comprimeren kan alleen in het eigen formaat van een tekstdocument.
+  const kanComprimeren =
+    props.soort === "docx" &&
+    route === "engine" &&
+    (gekozen.ext === "docx" || gekozen.groep === "macro");
   const wachtwoordFout = !metWachtwoord
     ? ""
     : !wachtwoord
@@ -184,6 +192,7 @@ export function OpslaanAlsDialoog(props: OpslaanAlsProps) {
           }
         : {}),
       ...(metWachtwoord ? { wachtwoord } : {}),
+      ...(kanComprimeren && comprimeren ? { comprimeerAfbeeldingen: true } : {}),
       ...(gekozen.ext === "txt" && route === "tekst"
         ? { codering: tekstcodering }
         : {}),
@@ -296,9 +305,7 @@ export function OpslaanAlsDialoog(props: OpslaanAlsProps) {
                       ? t("saveAs.sourceEnvironment")
                       : status.bron === "instelling"
                         ? t("saveAs.sourceSetting")
-                        : status.bron === "meegeleverd"
-                          ? t("saveAs.sourceBundled")
-                          : t("saveAs.sourceAutomatic"),
+                        : t("saveAs.sourceAutomatic"),
                   profile:
                     status.profiel === "veilig"
                       ? t("saveAs.profileSafe")
@@ -444,6 +451,18 @@ export function OpslaanAlsDialoog(props: OpslaanAlsProps) {
                 <span className="opslaanals-fout"> {wachtwoordFout}</span>
               ) : null}
             </p>
+          </div>
+        )}
+        {kanComprimeren && (
+          <div className="opslaanals-opties">
+            <label className="opslaanals-vink">
+              <input
+                type="checkbox"
+                checked={comprimeren}
+                onChange={(e) => setComprimeren(e.target.checked)}
+              />
+              {t("saveAs.compressImages", { max: MAX_ZIJDE })}
+            </label>
           </div>
         )}
         {gekozen.ext === "txt" && route === "tekst" && (

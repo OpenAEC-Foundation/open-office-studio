@@ -36,6 +36,10 @@ export interface Kop {
   tekst: string;
   /** 1 = Kop 1. */
   niveau: number;
+  /** Alineastijl uit de engine, om dubbele koptekst te onderscheiden. */
+  stijlId?: string;
+  /** Expliciet bladwijzerdoel bij import van een bestaande index. */
+  anker?: string;
   /** Getoond paginanummer (volgens de paginanummering), of null als onbekend. */
   pagina: string | null;
 }
@@ -144,7 +148,27 @@ export function koppenUitExport(inhoud: PaginaExport): Kop[] {
       const tekst = inlineTekst(b.paragraph.inlines).replace(/\s+/g, " ").trim();
       if (!tekst) continue;
       const p = pagina.get(b.id);
-      uit.push({ tekst, niveau, pagina: p === undefined ? null : (label.get(p) ?? String(p + 1)) });
+      uit.push({ tekst, niveau, ...(b.paragraph.styleId && { stijlId: b.paragraph.styleId }), pagina: p === undefined ? null : (label.get(p) ?? String(p + 1)) });
+    }
+  };
+  for (const s of inhoud.structured.stories) if (s.kind === "body") loop(s.blocks);
+  return uit;
+}
+
+/** Alle alinea's van de hoofdtekst met hun paginanummer (voor de lijst met figuren of tabellen). */
+export function alineasUitExport(inhoud: PaginaExport): Kop[] {
+  const pagina = new Map<string, number>();
+  for (const f of inhoud.layout.fragments) if (!pagina.has(f.blockId)) pagina.set(f.blockId, f.pageIndex);
+  const label = new Map(inhoud.layout.pages.map((p) => [p.pageIndex, p.displayedLabel]));
+  const uit: Kop[] = [];
+  const loop = (blokken: ExportBlock[]) => {
+    for (const b of blokken) {
+      for (const r of b.table?.rows ?? []) for (const c of r.cells) loop(c.blocks);
+      loop(b.blocks ?? []);
+      const tekst = inlineTekst(b.paragraph?.inlines).replace(/\s+/g, " ").trim();
+      if (!tekst) continue;
+      const p = pagina.get(b.id);
+      uit.push({ tekst, niveau: 1, pagina: p === undefined ? null : (label.get(p) ?? String(p + 1)) });
     }
   };
   for (const s of inhoud.structured.stories) if (s.kind === "body") loop(s.blocks);
@@ -169,6 +193,28 @@ const isInhoudSdt = (sdt: XmlElement) =>
   zoekAlle(kind(sdt, "sdtPr") ?? sdt, "docPartGallery").some((g) => /table of contents/i.test(attr(g, "val") ?? ""));
 
 const instructieVan = (p: XmlElement) => zoekAlle(p, "instrText").map(tekstVan).join("");
+
+/** De alinea's van het veld dat in `alle[begin]` start, tot en met de alinea met het einde. */
+function veldAlineas(alle: XmlElement[], begin: number) {
+  let diepte = 0;
+  let begonnen = false;
+  for (let i = begin; i < alle.length; i++) {
+    for (const f of zoekAlle(alle[i], "fldChar")) {
+      const t = attr(f, "fldCharType");
+      if (t === "begin") {
+        begonnen = true;
+        diepte++;
+      } else if (t === "end") {
+        if (!diepte) throw new PaginaFout(paginaTekst("errors.unusualXml"));
+        diepte--;
+      }
+    }
+    if (begonnen && diepte === 0) return alle.slice(begin, i + 1);
+    if (!begonnen) break;
+  }
+  // An incomplete field has no safe replacement range in the document.
+  throw new PaginaFout(paginaTekst("errors.unusualXml"));
+}
 
 function optiesUit(alineas: XmlElement[], titel: string | null): InhoudOpties {
   const instr = alineas.map(instructieVan).join(" ");
@@ -205,20 +251,10 @@ export function vindInhoudsopgave(doc: WordDocument): GevondenInhoud | null {
   }
   // Een TOC-veld zonder inhoudsopgave-blok: van de alinea met het begin tot die met het einde.
   const alle = zoekAlle(doc.body, "p");
-  const begin = alle.findIndex((p) => /^\s*TOC\b/i.test(instructieVan(p)));
+  // Een TOC-veld met \c is een lijst met figuren of tabellen, geen inhoudsopgave.
+  const begin = alle.findIndex((p) => /^\s*TOC\b/i.test(instructieVan(p)) && !/\\c\b/.test(instructieVan(p)));
   if (begin < 0) return null;
-  let diepte = 0;
-  let eind = begin;
-  for (let i = begin; i < alle.length; i++) {
-    for (const f of zoekAlle(alle[i], "fldChar")) {
-      const t = attr(f, "fldCharType");
-      if (t === "begin") diepte++;
-      else if (t === "end") diepte--;
-    }
-    eind = i;
-    if (diepte <= 0) break;
-  }
-  const alineas = alle.slice(begin, eind + 1);
+  const alineas = veldAlineas(alle, begin);
   return { start: alineas[0].start, eind: alineas[alineas.length - 1].eind, sdt: null, alineas, opties: optiesUit(alineas, null), titelXml: null };
 }
 
@@ -242,21 +278,47 @@ interface Koppeling {
  * bestaande _Toc-bladwijzer.
  */
 function koppelKoppen(doc: WordDocument, koppen: Kop[], buiten: { start: number; eind: number } | null, markering: string | null = null): Koppeling[] {
-  const alineas = zoekAlle(doc.body, "p").filter((p) => !buiten || p.eind <= buiten.start || p.start >= buiten.eind);
-  // De tijdelijke cursor op een kop is geen deel van de gezochte koptekst.
-  const teksten = alineas.map((p) => {
-    const tekst = alineaTekst(p);
-    return vergelijkTekst(markering ? tekst.replace(markering, "") : tekst);
+  const indexen = new Set(zoekAlle(doc.body, "sdt").filter(isInhoudSdt));
+  const alineas = zoekAlle(doc.body, "p").filter((p) => {
+    if (buiten && p.eind > buiten.start && p.start < buiten.eind) return false;
+    for (let ouder = p.ouder; ouder; ouder = ouder.ouder) if (indexen.has(ouder)) return false;
+    return true;
   });
+  // De tijdelijke cursor op een kop is geen deel van de gezochte koptekst.
+  const perTekst = new Map<string, number[]>();
+  alineas.forEach((p, index) => {
+    const tekst = alineaTekst(p);
+    const sleutel = vergelijkTekst(markering ? tekst.replace(markering, "") : tekst);
+    const indices = perTekst.get(sleutel);
+    if (indices) indices.push(index);
+    else perTekst.set(sleutel, [index]);
+  });
+  const expliciet = new Map<string, XmlElement>();
+  if (koppen.some(kop => kop.anker)) {
+    for (const p of alineas) {
+      for (const b of zoekAlle(p, "bookmarkStart")) {
+        const naam = attr(b, "name");
+        if (naam) expliciet.set(naam, p);
+      }
+    }
+  }
   let vanaf = 0;
   return koppen.map((kop) => {
+    const doelAlinea = kop.anker && expliciet.get(kop.anker);
+    if (doelAlinea) return { kop, alinea: doelAlinea, bladwijzer: kop.anker! };
     const doel = vergelijkTekst(kop.tekst);
     let gevonden = -1;
-    for (let i = vanaf; i < alineas.length; i++)
-      if (teksten[i] === doel) {
+    for (const i of perTekst.get(doel) ?? []) {
+      if (i < vanaf) continue;
+      const eigenschappen = kind(alineas[i], "pPr");
+      if (kop.stijlId && attr(kind(eigenschappen, "pStyle"), "val") !== kop.stijlId) continue;
+      if (gevonden < 0) gevonden = i;
+      const direct = attr(kind(eigenschappen, "outlineLvl"), "val");
+      if (kop.stijlId || direct === String(kop.niveau - 1)) {
         gevonden = i;
         break;
       }
+    }
     if (gevonden < 0) return { kop, alinea: null, bladwijzer: null };
     vanaf = gevonden + 1;
     const p = alineas[gevonden];
@@ -311,27 +373,28 @@ export function tocInstructie(o: InhoudOpties) {
 const tekstRun = (t: string) => `<w:r><w:t xml:space="preserve">${ontsnap(t)}</w:t></w:r>`;
 
 /** De alinea's van de inhoudsopgave (veldresultaat met het veld eromheen). */
-export function inhoudRegels(koppelingen: Koppeling[], o: InhoudOpties, breedte: number): string {
+export function inhoudRegels(koppelingen: Koppeling[], o: InhoudOpties, breedte: number, lijst?: { instructie: string; stijl: string; leeg: string }): string {
   const regels = koppelingen.filter((k) => k.kop.niveau <= o.niveaus);
   const leader = LEADER[o.opvulteken];
   const tabs = o.paginanummers && o.rechtsUitlijnen ? `<w:tabs><w:tab w:val="right"${leader ? ` w:leader="${leader}"` : ""} w:pos="${Math.round(breedte)}"/></w:tabs>` : "";
-  const begin = `<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> ${tocInstructie(o)} </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r>`;
+  const begin = `<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> ${lijst ? ontsnap(lijst.instructie) : tocInstructie(o)} </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r>`;
   const eind = `<w:r><w:fldChar w:fldCharType="end"/></w:r>`;
   if (!regels.length)
-    return `<w:p><w:pPr><w:pStyle w:val="TOC1"/></w:pPr>${begin}${tekstRun(paginaTekst("toc.noHeadings"))}${eind}</w:p>`;
+    return `<w:p><w:pPr><w:pStyle w:val="${lijst?.stijl ?? "TOC1"}"/></w:pPr>${begin}${tekstRun(lijst?.leeg ?? paginaTekst("toc.noHeadings"))}${eind}</w:p>`;
   return regels
     .map((k, i) => {
       const nummer = !o.paginanummers ? "" : o.rechtsUitlijnen ? `<w:r><w:tab/></w:r>${tekstRun(k.kop.pagina ?? "?")}` : tekstRun(` ${k.kop.pagina ?? "?"}`);
       const inhoud = tekstRun(k.kop.tekst) + nummer;
       const link = o.hyperlinks && k.bladwijzer ? `<w:hyperlink w:anchor="${k.bladwijzer}" w:history="1">${inhoud}</w:hyperlink>` : inhoud;
-      return `<w:p><w:pPr><w:pStyle w:val="TOC${Math.min(9, k.kop.niveau)}"/>${tabs}</w:pPr>${i === 0 ? begin : ""}${link}${i === regels.length - 1 ? eind : ""}</w:p>`;
+      return `<w:p><w:pPr><w:pStyle w:val="${lijst?.stijl ?? `TOC${Math.min(9, k.kop.niveau)}`}"/>${tabs}</w:pPr>${i === 0 ? begin : ""}${link}${i === regels.length - 1 ? eind : ""}</w:p>`;
     })
     .join("");
 }
 
-function inhoudBlok(regels: string, o: InhoudOpties, titelXml: string | null, sdtPr: string | null) {
+function inhoudBlok(regels: string, o: InhoudOpties, titelXml: string | null, sdtPr: string | null, naam?: string) {
   const titel = titelXml ?? (o.titel.trim() ? `<w:p><w:pPr><w:pStyle w:val="TOCHeading"/></w:pPr>${tekstRun(o.titel.trim())}</w:p>` : "");
-  const pr = sdtPr ?? `<w:sdtPr><w:docPartObj><w:docPartGallery w:val="Table of Contents"/><w:docPartUnique/></w:docPartObj></w:sdtPr>`;
+  const alias = naam ? `<w:alias w:val="${ontsnap(naam)}"/>` : "";
+  const pr = sdtPr ?? `<w:sdtPr>${alias}<w:docPartObj><w:docPartGallery w:val="Table of Contents"/><w:docPartUnique/></w:docPartObj></w:sdtPr>`;
   return `<w:sdt>${pr}<w:sdtContent>${titel}${regels}</w:sdtContent></w:sdt>`;
 }
 
@@ -344,10 +407,10 @@ function voorbereiden(doc: WordDocument, o: InhoudOpties) {
  * Voegt een inhoudsopgave in op de plek van de markering (of, zonder
  * markering, bovenaan het document).
  */
-export function voegInhoudsopgaveIn(bytes: Uint8Array, markering: string | null, koppen: Kop[], opties: InhoudOpties): Uint8Array {
+export function voegInhoudsopgaveIn(bytes: Uint8Array, markering: string | null, koppen: Kop[], opties: InhoudOpties, bronIndex?: { naam?: string }): Uint8Array {
   return metPakket(bytes, (pakket) => {
     let doc = openDocument(pakket);
-    if (vindInhoudsopgave(doc)) throw new PaginaFout(paginaTekst("errors.tocExists"));
+    if (!bronIndex && vindInhoudsopgave(doc)) throw new PaginaFout(paginaTekst("errors.tocExists"));
     voorbereiden(doc, opties);
     doc = openDocument(pakket);
     // Eerst bladwijzers op de koppen (de markering blijft daarbij staan).
@@ -361,7 +424,7 @@ export function voegInhoudsopgaveIn(bytes: Uint8Array, markering: string | null,
     if (markering && (!plek || plek.pad !== doc.pad)) throw new PaginaFout(paginaTekst("errors.tocBodyOnly"));
     const lijst = secties(doc);
     const sectie = plek ? lijst.find((s) => s.alinea && plek.alinea.start <= s.alinea.start) ?? lijst[lijst.length - 1] : lijst[0];
-    const blok = inhoudBlok(inhoudRegels(koppelingen, opties, tekstbreedte(sectie.el)), opties, null, null);
+    const blok = inhoudBlok(inhoudRegels(koppelingen, opties, tekstbreedte(sectie.el)), opties, null, null, bronIndex?.naam);
     if (plek && markering) pakket.schrijf(doc.pad, vervangMarkeringBlok(plek, markering, blok));
     else {
       const eerste = doc.body.kinderen.find((k): k is XmlElement => k.soort === "element");
@@ -484,3 +547,74 @@ export function verwijderInhoudsopgave(bytes: Uint8Array): Uint8Array {
   });
 }
 
+
+// ---------------------------------------------------------------------------
+// Lijst met figuren of tabellen: een TOC-veld met \c "label"
+
+const LIJST_STIJL =
+  '<w:style w:type="paragraph" w:styleId="TableofFigures"><w:name w:val="table of figures"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:uiPriority w:val="99"/><w:unhideWhenUsed/></w:style>';
+const letterlijk = (tekst: string) => tekst.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** De alinea's van de lijst voor dit bijschriftlabel, of null als die er niet is. */
+function vindBijschriftLijst(doc: WordDocument, label: string): XmlElement[] | null {
+  const alle = zoekAlle(doc.body, "p");
+  const zoek = new RegExp(`\\\\c\\s+"?${letterlijk(label)}"?(?=\\s|$)`, "i");
+  const begin = alle.findIndex((p) => /^\s*TOC\b/i.test(instructieVan(p)) && zoek.test(instructieVan(p)));
+  return begin < 0 ? null : veldAlineas(alle, begin);
+}
+
+/** Staat er al een lijst voor dit bijschriftlabel in het document? */
+export function heeftBijschriftLijst(bytes: Uint8Array, label: string): boolean {
+  return metPakket(bytes, (pakket) => !!vindBijschriftLijst(openDocument(pakket), label));
+}
+
+/**
+ * Zet de lijst met figuren of tabellen: één regel per bijschrift (alinea met
+ * een SEQ-veld van dit label) met paginanummer, opvulpuntjes en koppeling.
+ * Een bestaande lijst wordt op zijn plek vervangen; anders komt de lijst op de
+ * markering (of, zonder markering, bovenaan). `alineas` komt uit
+ * `alineasUitExport` en levert de paginanummers.
+ */
+export function zetBijschriftLijst(bytes: Uint8Array, markering: string | null, label: string, alineas: Kop[]) {
+  return metPakket(bytes, (pakket) => {
+    let doc = openDocument(pakket);
+    zorgVoorStijlen(pakket, doc.pad, { TableofFigures: LIJST_STIJL });
+    let lijst = vindBijschriftLijst(doc, label);
+    const seq = new RegExp(`\\bSEQ\\s+"?${letterlijk(label)}"?(?=\\s|$)`, "i");
+    const velden = (p: XmlElement) =>
+      [instructieVan(p), ...zoekAlle(p, "fldSimple").map((f) => attr(f, "instr") ?? "")].map((i) => i.replace(/&quot;/g, '"'));
+    const buiten = lijst && { start: lijst[0].start, eind: lijst[lijst.length - 1].eind };
+    let vanaf = 0;
+    const koppelingen: Koppeling[] = zoekAlle(doc.body, "p")
+      .filter((p) => (!buiten || p.eind <= buiten.start || p.start >= buiten.eind) && velden(p).some((i) => seq.test(i)))
+      .map((p) => {
+        const tekst = (markering ? alineaTekst(p).replace(markering, "") : alineaTekst(p)).replace(/\s+/g, " ").trim();
+        const i = alineas.findIndex((a, j) => j >= vanaf && vergelijkTekst(a.tekst) === vergelijkTekst(tekst));
+        if (i >= 0) vanaf = i + 1;
+        const bladwijzer = zoekAlle(p, "bookmarkStart").map((b) => attr(b, "name") ?? "").find((n) => /^_Toc/.test(n)) ?? null;
+        return { kop: { tekst, niveau: 1, pagina: i >= 0 ? alineas[i].pagina : null }, alinea: p, bladwijzer };
+      });
+    const bw = bladwijzersToevoegen(doc, koppelingen);
+    if (bw.length) pakket.schrijf(doc.pad, vervang(doc.xml, bw));
+    doc = openDocument(pakket);
+    lijst = vindBijschriftLijst(doc, label);
+    const plek = !lijst && markering ? vindMarkering(pakket, markering) : null;
+    if (!lijst && markering && (!plek || plek.pad !== doc.pad)) throw new PaginaFout(paginaTekst("errors.captionListBodyOnly"));
+    const eerste = doc.body.kinderen.find((k): k is XmlElement => k.soort === "element");
+    const start = lijst ? lijst[0].start : plek ? plek.alinea.start : eerste ? eerste.start : doc.body.inhoudStart;
+    const alle = secties(doc);
+    const sectie = alle.find((s) => s.alinea && start <= s.alinea.start) ?? alle[alle.length - 1];
+    const blok = inhoudRegels(koppelingen, { ...STANDAARD_INHOUD, niveaus: 9 }, tekstbreedte(sectie.el), {
+      instructie: `TOC \\h \\z \\c "${label}"`,
+      stijl: "TableofFigures",
+      leeg: paginaTekst("toc.noCaptions"),
+    });
+    if (lijst) {
+      const eind = lijst[lijst.length - 1].eind;
+      if (!bw.length && doc.xml.slice(start, eind) === blok) return { bytes, gewijzigd: false };
+      pakket.schrijf(doc.pad, vervang(doc.xml, [{ start, eind, tekst: blok }]));
+    } else if (plek && markering) pakket.schrijf(doc.pad, vervangMarkeringBlok(plek, markering, blok));
+    else pakket.schrijf(doc.pad, vervang(doc.xml, [{ start, eind: start, tekst: blok }]));
+    return { bytes: pakket.inpakken(), gewijzigd: true };
+  });
+}

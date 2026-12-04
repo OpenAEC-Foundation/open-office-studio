@@ -1,4 +1,5 @@
 import { strFromU8, unzipSync } from "fflate";
+import { xmlTags } from "./pakket/xmlTags.ts";
 import type { Soort } from "./editors";
 import {
   alleenLegeAppBibliografie,
@@ -109,9 +110,9 @@ export function risiconaam(risico: Risico) {
 }
 
 /** Bekende naamruimten en relatietypen; al het andere telt als onbekend. */
-const BEKEND =
+export const BEKEND =
   /^(https?:\/\/schemas\.openxmlformats\.org\/|https?:\/\/schemas\.microsoft\.com\/|urn:schemas-microsoft-com:|https?:\/\/purl\.oclc\.org\/ooxml\/|https?:\/\/purl\.org\/dc\/|https?:\/\/www\.w3\.org\/)/;
-const BEKEND_INHOUDSTYPE =
+export const BEKEND_INHOUDSTYPE =
   /^(application\/vnd\.openxmlformats-|application\/vnd\.ms-|image\/|video\/|audio\/|application\/xml$|text\/xml$|application\/x-font|application\/x-fontdata$|application\/octet-stream$|application\/x-emf$|application\/x-wmf$|application\/pdf$)/;
 
 /**
@@ -259,6 +260,35 @@ function risicosVan(
 }
 
 /** Snelle pakketcontrole vóór een engine geheugen voor documentinhoud reserveert. */
+/** Zo diep mogen inhoudsbesturingselementen (`w:sdt`) in elkaar zitten. */
+export const MAX_SDT_DIEPTE = 27;
+
+/**
+ * De grootste nestdiepte van `w:sdt` in een XML-onderdeel. De tekstkern loopt
+ * bij zeer diepe nesting vast en is daarna ook voor volgende documenten
+ * onbruikbaar (#400); zo'n bestand weigeren we daarom vóór het openen.
+ */
+export function sdtDiepte(xml: Uint8Array, stopBoven = Infinity): number {
+  // OOXML kan ook UTF-16 gebruiken. Vermijd het ontleden van gewone onderdelen.
+  const utf16 = xml[0] === 0xff || xml[0] === 0xfe || xml[0] === 0 || xml[1] === 0;
+  if (!utf16 && xml.indexOf(0x73) === -1) return 0;
+  const tekst = utf16
+    ? new TextDecoder(xml[0] === 0xfe || xml[0] === 0 ? "utf-16be" : "utf-16le").decode(xml)
+    : strFromU8(xml);
+  if (!tekst.includes("sdt")) return 0;
+  let diepte = 0, diepst = 0;
+  for (const tag of xmlTags(tekst)) {
+    if (tag.lokaal !== "sdt") continue;
+    if (tag.sluit) diepte = Math.max(0, diepte - 1);
+    else {
+      diepst = Math.max(diepst, diepte + 1);
+      if (diepst > stopBoven) return diepst;
+      if (!tag.leeg) diepte++;
+    }
+  }
+  return diepst;
+}
+
 export function controleerPakket(bytes: Uint8Array, soort: Soort) {
   if (bytes[0] !== 0x50 || bytes[1] !== 0x4b)
     throw new Error(
@@ -300,6 +330,12 @@ export function controleerPakket(bytes: Uint8Array, soort: Soort) {
       );
     },
   });
+  if (soort === "docx")
+    for (const [naam, inhoud] of Object.entries(bestanden))
+      if (naam.startsWith("word/") && naam.endsWith(".xml") && sdtDiepte(inhoud, MAX_SDT_DIEPTE) > MAX_SDT_DIEPTE)
+        throw new Error(
+          `Dit document bevat inhoudsbesturingselementen die meer dan ${MAX_SDT_DIEPTE} niveaus diep in elkaar zitten en kan daardoor niet veilig worden geopend.`,
+        );
   const hoofd = {
     docx: "word/document.xml",
     xlsx: "xl/workbook.xml",

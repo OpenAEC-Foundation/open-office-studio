@@ -8,6 +8,8 @@ export function ontleedVerwijzing(ref: string | undefined): { blad: string; bere
   const m = /^(?:'((?:[^']|'')+)'|([^!'\s()]+))!(\$?[A-Za-z]{1,3}\$?\d{1,7}(?::\$?[A-Za-z]{1,3}\$?\d{1,7})?)$/.exec(ref.trim());
   if (!m) return null;
   const blad = m[1] !== undefined ? m[1].replace(/''/g, "'") : m[2];
+  // Een externe of 3D-verwijzing kan niet als lokaal werkblad worden bewerkt.
+  if (/[\[\]:]/.test(blad)) return null;
   const bereik = ontleedBereik(m[3]);
   return bereik ? { blad, bereik } : null;
 }
@@ -31,8 +33,11 @@ export function bronUitModel(model: GrafiekModel): Gegevensbron | null {
   const alle = [...waarden, ...namen, cat].filter((x): x is NonNullable<typeof x> => !!x);
   if (alle.some((x) => x.blad.toLowerCase() !== blad.toLowerCase())) return null;
   const eerste = waarden[0]!.bereik;
-  const inKolommen =
-    eerste.left === eerste.right && (eerste.top !== eerste.bottom || waarden.length === 1 || waarden[1]!.bereik.left !== eerste.left);
+  // For a single data point the name and category cells determine orientation.
+  const eersteNaam = namen[0]?.bereik;
+  const enkelInRij = waarden.length === 1 && (eersteNaam?.left === eerste.left - 1 || cat?.bereik.bottom === eerste.top - 1);
+  const inKolommen = eerste.left === eerste.right && (eerste.top !== eerste.bottom ||
+    (waarden.length === 1 ? !enkelInRij : waarden[1]!.bereik.left !== eerste.left));
   const koprijOfKolom = namen.every(Boolean);
   if (!koprijOfKolom && namen.some(Boolean)) return null;
   // Reeksen moeten oplopen, even lang zijn en op dezelfde hoogte (of breedte) staan.

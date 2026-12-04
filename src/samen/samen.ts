@@ -11,11 +11,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { CollaborationProvider as DocxProvider } from "@betteroffice/docx/collaboration";
 import { CollaborationProvider as XlsxProvider } from "@betteroffice/xlsx/collaboration";
 import { CollaborationProvider as PptxProvider } from "@betteroffice/pptx/collaboration";
-import { officeHost, type HostSamenKamer } from "../host";
+import { dependencies } from "../../package.json";
+import { docsHost } from "../docsHost";
+import { officeHost, type HostSamen, type HostSamenKamer } from "../host";
 
 export type SamenSoort = "docx" | "xlsx" | "pptx";
 
-/** Zo lang mag binnenkomen duren; daarna opent het document gewoon alleen. */
+/** Zo lang mag binnenkomen duren; daarna krijgt de gebruiker een melding en blijft het gedeelde document beschermd. */
 export const KOM_WACHTTIJD_MS = 15_000;
 
 export type SamenProvider = DocxProvider | XlsxProvider | PptxProvider;
@@ -23,6 +25,7 @@ export type SamenProvider = DocxProvider | XlsxProvider | PptxProvider;
 export type SamenStand =
   | { status: "wachten" }
   | { status: "alleen" }
+  | { status: "geweigerd"; reden: "version" | "unavailable" }
   | { status: "samen"; kamer: HostSamenKamer; clientId: number };
 
 /** Een willekeurige Yrs-client-id per tab (32 bits, niet 0). */
@@ -33,29 +36,48 @@ export function nieuweClientId(): number {
   return getal[0];
 }
 
-/** Vraagt de host of dit document samen bewerkt wordt. Zonder host, of als het niet lukt: alleen. */
-export function useSamen(naam: string, soort: SamenSoort): SamenStand {
-  const [stand, setStand] = useState<SamenStand>(() => (officeHost()?.samen ? { status: "wachten" } : { status: "alleen" }));
-  useEffect(() => {
-    const samen = officeHost()?.samen;
-    if (!samen) return;
-    let actief = true;
-    let kamer: HostSamenKamer | null = null;
-    const opgegeven = new Promise<null>((klaar) => setTimeout(() => klaar(null), KOM_WACHTTIJD_MS));
-    Promise.race([samen.kom(naam).catch(() => null), opgegeven]).then((gevonden) => {
-      if (!actief) {
-        gevonden?.stop();
+/** Meld late kamers altijd af. Alleen een expliciet antwoord 'geen kamer' opent lokaal. */
+export function verbindKamer(
+  samen: HostSamen,
+  naam: string, soort: SamenSoort, id: string | undefined, meld: (stand: SamenStand) => void,
+) {
+  let actief = true;
+  let kamer: HostSamenKamer | null = null;
+  const engineVersion = dependencies[`@betteroffice/${soort}`];
+  const timer = setTimeout(() => {
+    actief = false;
+    meld({ status: "geweigerd", reden: "unavailable" });
+  }, KOM_WACHTTIJD_MS);
+  void Promise.resolve().then(() => actief ? samen.kom(naam, { id, soort, engineVersion }) : null)
+    .then(gevonden => {
+      clearTimeout(timer);
+      if (!actief) { gevonden?.stop(); return; }
+      // Docs-kamers moeten de overeengekomen versie bevestigen voordat hun stand wordt geladen.
+      if (gevonden && (id || gevonden.engineVersion) && gevonden.engineVersion !== engineVersion) {
+        gevonden.stop();
+        meld({ status: "geweigerd", reden: "version" });
         return;
       }
       kamer = gevonden;
-      setStand(gevonden ? { status: "samen", kamer: gevonden, clientId: nieuweClientId() } : { status: "alleen" });
+      meld(kamer ? { status: "samen", kamer, clientId: nieuweClientId() } : { status: "alleen" });
+    }).catch(() => {
+      clearTimeout(timer);
+      if (actief) meld({ status: "geweigerd", reden: "unavailable" });
     });
-    return () => {
-      actief = false;
-      kamer?.stop();
-    };
-  }, [naam, soort]);
-  return stand;
+  return () => { actief = false; clearTimeout(timer); kamer?.stop(); };
+}
+
+export function useSamen(naam: string, soort: SamenSoort, id?: string): SamenStand {
+  const host = docsHost();
+  const samen = host ? (id ? host.samen : undefined) : officeHost()?.samen;
+  const sleutel = id ?? naam;
+  const [antwoord, zet] = useState<{ sleutel: string; stand: SamenStand } | null>(null);
+  useEffect(() => {
+    if (!samen) return;
+    return verbindKamer(samen, naam, soort, id, stand => zet({ sleutel, stand }));
+  }, [samen, sleutel, naam, id, soort]);
+  if (!samen) return { status: "alleen" };
+  return antwoord?.sleutel === sleutel ? antwoord.stand : { status: "wachten" };
 }
 
 export interface SamenVerbinding {
@@ -104,6 +126,7 @@ export function useSamenVerbinding(stand: SamenStand, soort: SamenSoort): SamenV
 
   useEffect(() => {
     if (!kamer) return;
+    setVerbonden(true);
     setLeden(kamer.leden);
     const stopLeden = kamer.opLeden(setLeden);
     const stopVerbinding = kamer.opVerbinding((terug) => {

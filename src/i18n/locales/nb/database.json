@@ -84,6 +84,10 @@
       "buildFailed": "Arbeidskopien kunne ikke bygges: {{error}} Du ser nå databasen skrivebeskyttet.",
       "createFailed": "Databasen kunne ikke opprettes: {{error}}",
       "exportFailed": "Eksporten mislyktes: {{error}}",
+      "importFailed": "Importen mislyktes: {{error}}",
+      "csvEmpty": "CSV-filen inneholder ingen data.",
+      "linkFailed": "Kunne ikke lese den koblede filen: {{error}}",
+      "linkEmpty": "Filen inneholder ingen data.",
       "saveFailed": "Arbeidskopien kunne ikke lagres: {{error}}",
       "formNotReadable": "Skjemaet ‘{{name}}’ finnes i Access-originalen, men Access-skjemautforminger kan ikke leses. Opprett et skjema med samme navn via Opprett › Skjemautforming; VBA-modulen Form_{{name}} kobles da til det.",
       "formMissing": "Skjemaet ‘{{name}}’ finnes ikke i arbeidskopien.",
@@ -117,7 +121,11 @@
       "moduleSaved": "Modulen ‘{{name}}’ er lagret i arbeidskopien.",
       "moduleDeleted": "Modulen ‘{{name}}’ er slettet fra arbeidskopien.",
       "tableDeleted": "Tabellen ‘{{name}}’ er slettet fra arbeidskopien.",
-      "tableCreated": "Tabellen ‘{{name}}’ er opprettet."
+      "tableCreated": "Tabellen ‘{{name}}’ er opprettet.",
+      "csvImported": "‘{{file}}’ importert som tabellen ‘{{name}}’: {{rows}} rader, {{fields}} felt.",
+      "linked": "‘{{file}}’ koblet som tabellen ‘{{name}}’: {{rows}} rader.",
+      "linkRefreshed": "‘{{name}}’ oppdatert fra ‘{{file}}’: {{rows}} rader.",
+      "unlinked": "‘{{name}}’ er nå en egen tabell; koblingen til ‘{{file}}’ er fjernet."
     },
     "exportKind": {
       "export": "Eksport",
@@ -155,6 +163,7 @@
       "label": "Databaseobjekter",
       "noDatabase": "Ingen database er åpen",
       "noTables": "Ingen tabeller ennå",
+      "linkedFiles": "Koblede filer",
       "noQueries": "Ingen lagrede spørringer",
       "noForms": "Ingen skjemaer ennå",
       "noReports": "Ingen rapporter ennå",
@@ -194,9 +203,21 @@
     "table": {
       "fromAccess": "Tabell · fra Access",
       "inCopy": "Tabell · i arbeidskopien",
+      "linked": "Koblet fil · skrivebeskyttet · {{file}}",
+      "unlink": "Fjern kobling",
       "view": "Visning",
       "data": "Data",
       "design": "Utforming"
+    },
+    "link": {
+      "title": "Koble ‘{{file}}’",
+      "name": "Tabellnavn",
+      "sheet": "Ark",
+      "delimiter": "Skilletegn",
+      "delimiterAuto": "Automatisk",
+      "delimiterTab": "Tabulator",
+      "header": "Første rad inneholder feltnavn",
+      "nameTaken": "Navnet er allerede i bruk eller inneholder et tegn som ikke er tillatt ([ ] ` \")."
     },
     "newTable": "Ny tabell",
     "query": {
@@ -234,6 +255,7 @@
       "noUploads": "Ingen opplasting · VBA bare på forespørsel"
     },
     "fileInput": "Velg en database eller arbeidskopi",
+    "csvInput": "Velg en CSV-fil",
     "closeMessage": "Lukk meldingen",
     "less": "Mindre",
     "more": "Mer",
@@ -299,6 +321,12 @@
     "export": "Eksporter",
     "csv": "CSV",
     "csvTitle": "Gjeldende tabell eller spørringsresultat som CSV",
+    "import": "Importer",
+    "importCsvTitle": "Importer en CSV-fil som ny tabell",
+    "link": "Koble",
+    "linkFile": "Fil",
+    "linkFileTitle": "Koble til CSV- eller regnearkfil…",
+    "refreshLinksTitle": "Les inn alle koblede filer på nytt",
     "sqlite": "SQLite",
     "sqliteTitle": "Arbeidskopien som SQLite-fil",
     "source": "Kildekode (.sql/.bas)",
@@ -643,6 +671,17 @@
       "chooseTables": "Velg begge tabellene.",
       "chooseFields": "Velg et felt på begge sider.",
       "selfReference": "Et felt kan ikke referere til seg selv."
+    },
+    "diagram": {
+      "view": "Visning",
+      "list": "Liste",
+      "diagram": "Diagram",
+      "label": "Relasjonsdiagram",
+      "zoomIn": "Zoom inn",
+      "zoomOut": "Zoom ut",
+      "fit": "Tilpass",
+      "export": "Eksporter som bilde",
+      "hint": "Dra en tabell for å flytte den, og dra i bakgrunnen for å panorere. Zoom med Ctrl og musehjulet."
     }
   },
   "tableView": {
@@ -660,6 +699,10 @@
     "searchPlaceholder": "Søk i tekstfelt…",
     "addRow": "Legg til rad",
     "refresh": "Oppdater",
+    "undo": "Angre",
+    "redo": "Gjør om",
+    "undoFailed": "Angringen mislyktes: {{error}}",
+    "redoFailed": "Kunne ikke gjøre om: {{error}}",
     "newRow": "Ny rad",
     "automatic": "(automatisk)",
     "datePlaceholder": "dd-mm-åååå",
@@ -692,7 +735,9 @@
       "deleted": "Feltet ‘{{field}}’ er slettet",
       "added": "Feltet ‘{{field}}’ er lagt til",
       "keySet": "Primærnøkkel satt til ({{fields}})",
-      "keyRemoved": "Primærnøkkel fjernet"
+      "keyRemoved": "Primærnøkkel fjernet",
+      "indexSet": "Indeks på ‘{{field}}’ er angitt",
+      "indexRemoved": "Indeks på ‘{{field}}’ er fjernet"
     },
     "changeType": {
       "title": "Endre datatype",
@@ -722,6 +767,7 @@
       "length": "Lengde på {{field}}",
       "required": "{{field}} er obligatorisk",
       "default": "Standardverdi for {{field}}",
+      "index": "Indeksering av {{field}}",
       "apply": "Bruk endringen på {{field}}",
       "revert": "Tilbakestill endringen av {{field}}",
       "delete": "Slett {{field}}",
@@ -739,7 +785,13 @@
       "length": "Lengde",
       "required": "Obligatorisk",
       "default": "Standardverdi",
+      "index": "Indeksert",
       "actions": "Handlinger"
+    },
+    "indexed": {
+      "none": "Nei",
+      "duplicates": "Ja (duplikater tillatt)",
+      "unique": "Ja (unik)"
     },
     "originAccess": "Hentet fra Access-originalen",
     "originWorkingCopy": "Opprettet i arbeidskopien",
@@ -779,6 +831,10 @@
       "controlMethodUnsupported": "Metoden ‘{{method}}’ for kontrollen ‘{{control}}’ støttes ikke (ennå)."
     },
     "loadFailed": "Skjemaet kunne ikke laste inn dataene sine: {{error}}",
+    "listLoadFailed": "Alternativene for {{field}} kunne ikke lastes inn: {{error}}",
+    "subformSaveFirst": "Lagre denne posten først; deretter kan du legge til relaterte rader her.",
+    "subformCell": "{{field}}, rad {{row}}",
+    "subformDeleteRow": "Slett rad {{row}}",
     "toolbar": "Skjema",
     "datasheet": "Dataark",
     "design": "Utforming",
@@ -805,7 +861,9 @@
       "invalidControlName": "‘{{name}}’ er ikke et gyldig kontrollnavn (ingen ! . [ eller ]).",
       "duplicateName": "Navnet ‘{{name}}’ brukes mer enn én gang.",
       "invalidButtonName": "Knappenavnet ‘{{name}}’ må begynne med en bokstav og kan bare inneholde bokstaver, sifre og _.",
-      "empty": "Velg minst ett felt eller én knapp."
+      "empty": "Velg minst ett felt eller én knapp.",
+      "listIncomplete": "Rullegardinlisten for {{field}} er ufullstendig: skriv inn alternativer, eller velg en tabell og et verdifelt.",
+      "subformIncomplete": "Underskjemaet ‘{{name}}’ er ufullstendig: velg en tabell, koblingsfeltene og minst ett felt som skal vises."
     }
   },
   "formDesigner": {
@@ -841,7 +899,27 @@
     "buttonHint": "Når du klikker på en knapp, kjøres VBA-prosedyren {{button}}_Click fra skjemamodulen.",
     "saveForm": "Lagre skjema",
     "saveAndOpen": "Lagre og åpne",
-    "buttonNamePlaceholder": "[Knappenavn]"
+    "buttonNamePlaceholder": "[Knappenavn]",
+    "control": "Kontroll",
+    "controlOf": "Kontroll for {{field}}",
+    "controlTextBox": "Tekstboks",
+    "controlListFixed": "Rullegardinliste (fast liste)",
+    "controlListTable": "Rullegardinliste (fra tabell)",
+    "listOptions": "Alternativer for {{field}}, ett per linje",
+    "listTable": "Tabell med alternativene for {{field}}",
+    "listValueField": "Verdifelt for {{field}}",
+    "listDisplayField": "Visningsfelt for {{field}}",
+    "chooseTable": "Velg en tabell…",
+    "chooseValueField": "Verdifelt…",
+    "chooseDisplayField": "Visningsfelt…",
+    "subforms": "Underskjemaer",
+    "addSubform": "Legg til underskjema",
+    "subformTable": "Tabell for underskjema {{number}}",
+    "subformLabel": "Etikett for underskjema {{number}}",
+    "deleteSubform": "Slett underskjema {{number}}",
+    "subformChildField": "Koblingsfelt i tabellen for underskjema {{number}}",
+    "subformParentField": "Skjemaets koblingsfelt for underskjema {{number}}",
+    "subformFields": "Viste felt i underskjema {{number}}"
   },
   "report": {
     "nameRequired": "Gi rapporten et navn.",

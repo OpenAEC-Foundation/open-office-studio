@@ -232,6 +232,23 @@
         "serializationFailed": "The result could not be saved.",
         "roundtripMismatch": "The result did not match the revised version."
       }
+    },
+    "combine": {
+      "open": "Объединить…",
+      "title": "Объединение документов",
+      "intro": "Выберите оригинал и не менее двух проверенных копий. Изменения каждого рецензента станут исправлениями под его именем в одном новом документе.",
+      "copies": "Проверенные копии",
+      "addFiles": "Добавить файлы…",
+      "reviewer": "Рецензент файла {{name}}",
+      "remove": "Удалить {{name}}",
+      "combine": "Объединить",
+      "resultName": "Объединённые изменения",
+      "nothing": "Нет изменений для объединения.",
+      "openResult": "Открыть результат",
+      "report": "Результат по файлам:",
+      "skipped": "Пропущено.",
+      "differences": "Отличия от оригинала: {{number}}.",
+      "conflicts": "Абзацы, в которых изменения не удалось разместить рядом с изменениями другого рецензента и они пропущены: {{number}}."
     }
   },
   "editing": {
@@ -695,6 +712,8 @@
     "title": "List Options",
     "bulletTemplate": "Bullet {{symbol}}",
     "bullets": "Bullets",
+    "customBullet": "Свой символ",
+    "pictureBullet": "Рисунок как маркер…",
     "numberFormat": "Number format",
     "multilevel": "Multilevel list",
     "numbering": "Numbering",
@@ -706,13 +725,23 @@
     "startAt": "Start at",
     "restartAt": "Restart at",
     "startValue": "Start value",
+    "indentPerLevel": "Отступ на уровень",
+    "levelPositions": "Положение по уровням",
+    "textIndent": "Отступ текста",
+    "numberPosition": "Положение номера",
     "reloadNotice": "A new number format or restart is written to the file. The document is then reloaded; earlier steps can no longer be undone.",
     "notAvailable": "New number formats are not available here.",
+    "headings": "Заголовки",
+    "numberHeadings": "Нумеровать заголовки",
+    "removeHeadingNumbering": "Удалить нумерацию заголовков",
+    "headingsHint": "Связывает нумерацию 1 / 1.1 / 1.1.1 со стилями заголовков, чтобы каждый заголовок был пронумерован. Затем документ загружается заново; предыдущие шаги больше нельзя отменить.",
     "errors": {
       "noPreviousList": "There is no previous list to continue.",
       "unknownFormat": "Unknown list format.",
       "notInList": "Place the cursor in a list first to restart numbering.",
-      "numberingMissing": "The numbering of this list is not in the document."
+      "numberingMissing": "The numbering of this list is not in the document.",
+      "noHeadingStyles": "В этом документе нет стилей заголовков для нумерации.",
+      "pictureUnsupported": "Выберите рисунок в формате PNG, JPEG или GIF."
     }
   },
   "menu": {
@@ -947,6 +976,10 @@
       "updateHint": "Update the table of contents: page numbers only or the entire table",
       "defaultTitle": "Table of Contents",
       "shortTitle": "Contents",
+      "listOfFigures": "Список иллюстраций",
+      "listOfTables": "Список таблиц",
+      "captionListHint": "Одна строка на подпись с номером страницы; существующий список обновляется",
+      "noCaptions": "Подписи не найдены. Вставьте подписи и обновите список.",
       "noHeadings": "No headings found. Give titles a heading style (Heading 1, Heading 2 …) and update the table of contents.",
       "dialog": {
         "title": "Table of Contents",
@@ -1070,6 +1103,8 @@
       "tocUpToDate": "The table of contents is already up to date.",
       "tocPageNumbersUpdated": "Table of contents page numbers updated",
       "tocUpdated": "Table of contents updated",
+      "captionListInserted": "Список вставлен",
+      "captionListUpdated": "Список обновлён",
       "tocRemoved": "Table of contents removed",
       "footnoteInserted": "Footnote inserted",
       "endnoteInserted": "Endnote inserted",
@@ -1097,6 +1132,7 @@
       "columnBreakBodyOnly": "A column break can only be inserted in the main text.",
       "tocExists": "This document already has a table of contents. Use ‘Update Table’ or remove it first.",
       "tocBodyOnly": "A table of contents can only be inserted in the main text. Place the cursor in the text.",
+      "captionListBodyOnly": "Список можно вставить только в основной текст. Поместите курсор в текст.",
       "noToc": "This document has no table of contents.",
       "pageNumberUseCursor": "For the current position, use inserting at the cursor.",
       "noSectionForPageNumber": "There is no section to put the page number in.",
@@ -1635,6 +1671,8 @@
       "alignBottom": "Bottom",
       "alignBottomTip": "Align cell contents to the bottom",
       "cellMargins": "Cell Margins",
+      "wrap": "Обтекание текстом",
+      "wrapTip": "Настроить обтекание таблицы текстом и выбрать положение таблицы",
       "sort": "Sort",
       "sortTip": "Sort rows by one or more columns",
       "repeatHeader": "Repeat Header Rows",
@@ -1669,6 +1707,16 @@
       "bottom": "Bottom",
       "left": "Left",
       "right": "Right"
+    },
+    "wrap": {
+      "title": "Обтекание таблицы текстом",
+      "none": "Нет",
+      "around": "Вокруг",
+      "position": "Положение по горизонтали (относительно поля)",
+      "left": "Слева",
+      "center": "По центру",
+      "right": "Справа",
+      "distance": "Расстояние до окружающего текста"
     },
     "sort": {
       "title": "Sort",

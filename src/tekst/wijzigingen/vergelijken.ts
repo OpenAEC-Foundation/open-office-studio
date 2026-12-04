@@ -12,6 +12,9 @@ import { elementen, leesXml, namespaceVan, type XmlElement } from "../../grafiek
 import { voorbeeld } from "./opdrachten.ts";
 import { vergelijkTekenopmaak, zonderLegeSlotSectie, type OpmaakWijziging } from "./tekenopmaak";
 
+import { koppelVerplaatsing } from "./verplaatsing";
+import { vergelijkTabelrijen, zonderLegeRijEigenschappen, type RijWijziging } from "./tabelrijen";
+
 export interface VergelijkOpties {
   auteur: string;
   korrel: "word" | "char";
@@ -21,7 +24,7 @@ export interface VergelijkOpties {
 }
 
 export type Vergelijking =
-  | { ok: true; bytes: Uint8Array; wijzigingen: (DocxComparedChange | OpmaakWijziging)[]; meldingen: DocxCompareDiagnostic[]; verschillen: number }
+  | { ok: true; bytes: Uint8Array; wijzigingen: (DocxComparedChange | OpmaakWijziging | RijWijziging)[]; meldingen: DocxCompareDiagnostic[]; verschillen: number }
   | { ok: false; meldingen: DocxCompareDiagnostic[] };
 
 const WORD_NAMESPACES = new Set([
@@ -37,11 +40,11 @@ const REVISIEMARKERINGEN = new Set([
   "customXmlMoveFromRangeStart", "customXmlMoveToRangeStart",
 ]);
 
-function bevatRevisie(el: XmlElement): boolean {
-  return (
-    (REVISIEMARKERINGEN.has(el.lokaal) && WORD_NAMESPACES.has(namespaceVan(el, el.voorvoegsel) ?? "")) ||
-    elementen(el).some(bevatRevisie)
-  );
+/** Of dit element zelf een revisiemarkering is. */
+export const isRevisie = (el: XmlElement) =>
+  REVISIEMARKERINGEN.has(el.lokaal) && WORD_NAMESPACES.has(namespaceVan(el, el.voorvoegsel) ?? "");
+export function bevatRevisie(el: XmlElement): boolean {
+  return isRevisie(el) || elementen(el).some(bevatRevisie);
 }
 
 /** Of het hoofddocument van een DOCX bijgehouden wijzigingen bevat, ongeacht XML-prefix. */
@@ -83,19 +86,34 @@ export async function vergelijk(origineel: Uint8Array, gewijzigd: Uint8Array, op
     unsupported: "report" as const,
   };
   const uit = await compareDocx(a, b, instellingen);
-  if (!uit.ok && uit.diagnostics.some(d => d.code === "formatting-change") &&
-    uit.diagnostics.every(d => d.code === "formatting-change" || d.code === "metadata-difference")) {
-    const kandidaat = await vergelijkTekenopmaak(a,b,auteur,instellingen.date);
+  if (!uit.ok && uit.diagnostics.some(d => d.code === "formatting-change" || d.code === "table-change") &&
+    uit.diagnostics.every(d => d.code === "formatting-change" || d.code === "table-change" || d.code === "metadata-difference")) {
+    const kandidaat = await vergelijkTekenopmaak(a,b,auteur,instellingen.date)
+      ?? (uit.diagnostics.some(d => d.code === "table-change") ? vergelijkTabelrijen(a,b,auteur,instellingen.date) : null);
     if (kandidaat) {
       // Beide review-uitkomsten moeten de onafhankelijke native vergelijking
       // doorstaan voordat de gebruiker een resultaat krijgt.
       const geaccepteerd = await voorbeeld(kandidaat.bytes,"accepteren");
       const geweigerd = await voorbeeld(kandidaat.bytes,"weigeren");
-      const nieuw = await compareDocx(zonderLegeSlotSectie(geaccepteerd.bytes),zonderLegeSlotSectie(b),instellingen);
-      const oud = await compareDocx(zonderLegeSlotSectie(geweigerd.bytes),zonderLegeSlotSectie(a),instellingen);
+      const rij = "tabelrijen" in kandidaat;
+      const verificatie = (bytes: Uint8Array) => zonderLegeSlotSectie(rij ? zonderLegeRijEigenschappen(bytes) : bytes);
+      const nieuw = await compareDocx(verificatie(geaccepteerd.bytes),verificatie(b),instellingen);
+      const oud = await compareDocx(verificatie(geweigerd.bytes),verificatie(a),instellingen);
       if (nieuw.ok && !nieuw.changes.length && oud.ok && !oud.changes.length)
         return {ok:true,bytes:kandidaat.bytes,wijzigingen:kandidaat.wijzigingen,verschillen:kandidaat.wijzigingen.length,
-          meldingen:uit.diagnostics.filter(d=>d.code!=="formatting-change")};
+          meldingen:uit.diagnostics.filter(d=>d.code==="metadata-difference")};
+    }
+  }
+  if (uit.ok && uit.docx) {
+    const verplaatst = koppelVerplaatsing(uit.docx, uit.changes);
+    if (verplaatst) {
+      const beide = await Promise.all(([["accepteren", b], ["weigeren", a]] as const).map(async ([besluit, doel]) => {
+        const gekozen = await voorbeeld(verplaatst, besluit);
+        const controle = await compareDocx(zonderLegeSlotSectie(gekozen.bytes), zonderLegeSlotSectie(doel), instellingen);
+        return controle.ok && controle.changes.length === 0;
+      }));
+      if (beide.every(Boolean))
+        return {ok:true, bytes:verplaatst, wijzigingen:uit.changes, meldingen:uit.diagnostics, verschillen:1};
     }
   }
   if (!uit.ok) return { ok: false, meldingen: uit.diagnostics };
@@ -144,7 +162,7 @@ export function meldingen(lijst: readonly DocxCompareDiagnostic[]) {
 }
 
 /** Korte omschrijving van één verschil: ‘oud’ → ‘nieuw’. */
-export function verschilTekst(w: DocxComparedChange | OpmaakWijziging) {
+export function verschilTekst(w: DocxComparedChange | OpmaakWijziging | RijWijziging) {
   if ("opmaak" in w && w.opmaak) return {soort:i18next.t("writer:changes.compare.kinds.formatted"),oud:w.original.text,nieuw:w.revised.text};
   const soort = (s: "inserted" | "deleted" | "replaced") => i18next.t(`writer:changes.compare.kinds.${s}`);
   if (w.kind === "insertion") return { soort: soort("inserted"), oud: "", nieuw: w.revised.text };

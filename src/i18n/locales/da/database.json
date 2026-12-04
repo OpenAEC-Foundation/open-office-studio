@@ -84,6 +84,10 @@
       "buildFailed": "Arbejdskopien kunne ikke opbygges: {{error}} Du ser nu databasen skrivebeskyttet.",
       "createFailed": "Databasen kunne ikke oprettes: {{error}}",
       "exportFailed": "Eksporten mislykkedes: {{error}}",
+      "importFailed": "Import mislykkedes: {{error}}",
+      "csvEmpty": "CSV-filen indeholder ingen data.",
+      "linkFailed": "Den sammenkædede fil kunne ikke læses: {{error}}",
+      "linkEmpty": "Filen indeholder ingen data.",
       "saveFailed": "Arbejdskopien kunne ikke gemmes: {{error}}",
       "formNotReadable": "Formularen ‘{{name}}’ findes i Access-originalen, men Access-formulardesign kan ikke læses. Opret en formular med samme navn via Opret › Formulardesign; VBA-modulet Form_{{name}} knyttes så til den.",
       "formMissing": "Formularen ‘{{name}}’ findes ikke i arbejdskopien.",
@@ -117,7 +121,11 @@
       "moduleSaved": "Modulet ‘{{name}}’ er gemt i arbejdskopien.",
       "moduleDeleted": "Modulet ‘{{name}}’ er slettet fra arbejdskopien.",
       "tableDeleted": "Tabellen ‘{{name}}’ er slettet fra arbejdskopien.",
-      "tableCreated": "Tabellen ‘{{name}}’ er oprettet."
+      "tableCreated": "Tabellen ‘{{name}}’ er oprettet.",
+      "csvImported": "‘{{file}}’ importeret som tabellen ‘{{name}}’: {{rows}} rækker, {{fields}} felter.",
+      "linked": "‘{{file}}’ sammenkædet som tabellen ‘{{name}}’: {{rows}} rækker.",
+      "linkRefreshed": "‘{{name}}’ opdateret fra ‘{{file}}’: {{rows}} rækker.",
+      "unlinked": "‘{{name}}’ er nu en selvstændig tabel; sammenkædningen med ‘{{file}}’ er fjernet."
     },
     "exportKind": {
       "export": "Eksport",
@@ -155,6 +163,7 @@
       "label": "Databaseobjekter",
       "noDatabase": "Ingen database er åben",
       "noTables": "Ingen tabeller endnu",
+      "linkedFiles": "Sammenkædede filer",
       "noQueries": "Ingen gemte forespørgsler",
       "noForms": "Ingen formularer endnu",
       "noReports": "Ingen rapporter endnu",
@@ -194,9 +203,21 @@
     "table": {
       "fromAccess": "Tabel · fra Access",
       "inCopy": "Tabel · i arbejdskopien",
+      "linked": "Sammenkædet fil · skrivebeskyttet · {{file}}",
+      "unlink": "Fjern sammenkædning",
       "view": "Vis",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "Sammenkæd ‘{{file}}’",
+      "name": "Tabelnavn",
+      "sheet": "Ark",
+      "delimiter": "Skilletegn",
+      "delimiterAuto": "Automatisk",
+      "delimiterTab": "Tabulator",
+      "header": "Første række indeholder feltnavne",
+      "nameTaken": "Navnet er allerede i brug eller indeholder et tegn, der ikke er tilladt ([ ] ` \")."
     },
     "newTable": "Ny tabel",
     "query": {
@@ -234,6 +255,7 @@
       "noUploads": "Ingen upload · VBA kun efter anmodning"
     },
     "fileInput": "Vælg en database eller arbejdskopi",
+    "csvInput": "Vælg en CSV-fil",
     "closeMessage": "Luk meddelelsen",
     "less": "Mindre",
     "more": "Mere",
@@ -299,6 +321,12 @@
     "export": "Eksportér",
     "csv": "CSV",
     "csvTitle": "Aktuel tabel eller forespørgselsresultat som CSV",
+    "import": "Importér",
+    "importCsvTitle": "Importér en CSV-fil som ny tabel",
+    "link": "Sammenkæd",
+    "linkFile": "Fil",
+    "linkFileTitle": "Sammenkæd CSV- eller regnearksfil…",
+    "refreshLinksTitle": "Indlæs alle sammenkædede filer igen",
     "sqlite": "SQLite",
     "sqliteTitle": "Arbejdskopien som SQLite-fil",
     "source": "Kildekode (.sql/.bas)",
@@ -643,6 +671,17 @@
       "chooseTables": "Vælg begge tabeller.",
       "chooseFields": "Vælg et felt på begge sider.",
       "selfReference": "Et felt kan ikke henvise til sig selv."
+    },
+    "diagram": {
+      "view": "Visning",
+      "list": "Liste",
+      "diagram": "Diagram",
+      "label": "Relationsdiagram",
+      "zoomIn": "Zoom ind",
+      "zoomOut": "Zoom ud",
+      "fit": "Tilpas",
+      "export": "Eksportér som billede",
+      "hint": "Træk en tabel for at flytte den, og træk i baggrunden for at panorere. Zoom med Ctrl og musehjulet."
     }
   },
   "tableView": {
@@ -660,6 +699,10 @@
     "searchPlaceholder": "Søg i tekstfelter…",
     "addRow": "Tilføj række",
     "refresh": "Opdater",
+    "undo": "Fortryd",
+    "redo": "Annuller fortryd",
+    "undoFailed": "Fortrydelsen mislykkedes: {{error}}",
+    "redoFailed": "Gentagelsen mislykkedes: {{error}}",
     "newRow": "Ny række",
     "automatic": "(automatisk)",
     "datePlaceholder": "dd-mm-åååå",
@@ -692,7 +735,9 @@
       "deleted": "Feltet ‘{{field}}’ er slettet",
       "added": "Feltet ‘{{field}}’ er tilføjet",
       "keySet": "Primær nøgle sat til ({{fields}})",
-      "keyRemoved": "Primær nøgle fjernet"
+      "keyRemoved": "Primær nøgle fjernet",
+      "indexSet": "Indeks på ‘{{field}}’ angivet",
+      "indexRemoved": "Indeks på ‘{{field}}’ fjernet"
     },
     "changeType": {
       "title": "Skift datatype",
@@ -722,6 +767,7 @@
       "length": "Længde af {{field}}",
       "required": "{{field}} er obligatorisk",
       "default": "Standardværdi for {{field}}",
+      "index": "Indeksering af {{field}}",
       "apply": "Anvend ændringen på {{field}}",
       "revert": "Fortryd ændringen af {{field}}",
       "delete": "Slet {{field}}",
@@ -739,7 +785,13 @@
       "length": "Længde",
       "required": "Obligatorisk",
       "default": "Standardværdi",
+      "index": "Indekseret",
       "actions": "Handlinger"
+    },
+    "indexed": {
+      "none": "Nej",
+      "duplicates": "Ja (dubletter tilladt)",
+      "unique": "Ja (entydig)"
     },
     "originAccess": "Hentet fra Access-originalen",
     "originWorkingCopy": "Oprettet i arbejdskopien",
@@ -779,6 +831,10 @@
       "controlMethodUnsupported": "Metoden ‘{{method}}’ for kontrolelementet ‘{{control}}’ understøttes ikke (endnu)."
     },
     "loadFailed": "Formularen kunne ikke indlæse sine data: {{error}}",
+    "listLoadFailed": "Valgmulighederne for {{field}} kunne ikke indlæses: {{error}}",
+    "subformSaveFirst": "Gem først denne post; derefter kan du tilføje relaterede rækker her.",
+    "subformCell": "{{field}}, række {{row}}",
+    "subformDeleteRow": "Slet række {{row}}",
     "toolbar": "Formular",
     "datasheet": "Dataark",
     "design": "Design",
@@ -805,7 +861,9 @@
       "invalidControlName": "‘{{name}}’ er ikke et gyldigt navn på et kontrolelement (ingen ! . [ eller ]).",
       "duplicateName": "Navnet ‘{{name}}’ bruges mere end én gang.",
       "invalidButtonName": "Knapnavnet ‘{{name}}’ skal starte med et bogstav og må kun indeholde bogstaver, cifre og _.",
-      "empty": "Vælg mindst ét felt eller én knap."
+      "empty": "Vælg mindst ét felt eller én knap.",
+      "listIncomplete": "Rullelisten for {{field}} er ufuldstændig: angiv valgmuligheder, eller vælg en tabel og et værdifelt.",
+      "subformIncomplete": "Underformularen ‘{{name}}’ er ufuldstændig: vælg en tabel, koblingsfelterne og mindst ét felt, der skal vises."
     }
   },
   "formDesigner": {
@@ -841,7 +899,27 @@
     "buttonHint": "Når der klikkes på en knap, kører den VBA-proceduren {{button}}_Click fra formularmodulet.",
     "saveForm": "Gem formular",
     "saveAndOpen": "Gem og åbn",
-    "buttonNamePlaceholder": "[Knapnavn]"
+    "buttonNamePlaceholder": "[Knapnavn]",
+    "control": "Kontrolelement",
+    "controlOf": "Kontrolelement til {{field}}",
+    "controlTextBox": "Tekstfelt",
+    "controlListFixed": "Rulleliste (fast liste)",
+    "controlListTable": "Rulleliste (fra tabel)",
+    "listOptions": "Valgmuligheder for {{field}}, én pr. linje",
+    "listTable": "Tabel med valgmulighederne for {{field}}",
+    "listValueField": "Værdifelt for {{field}}",
+    "listDisplayField": "Visningsfelt for {{field}}",
+    "chooseTable": "Vælg en tabel…",
+    "chooseValueField": "Værdifelt…",
+    "chooseDisplayField": "Visningsfelt…",
+    "subforms": "Underformularer",
+    "addSubform": "Tilføj underformular",
+    "subformTable": "Tabel for underformular {{number}}",
+    "subformLabel": "Etiket for underformular {{number}}",
+    "deleteSubform": "Slet underformular {{number}}",
+    "subformChildField": "Koblingsfelt i tabellen for underformular {{number}}",
+    "subformParentField": "Formularens koblingsfelt for underformular {{number}}",
+    "subformFields": "Viste felter i underformular {{number}}"
   },
   "report": {
     "nameRequired": "Giv rapporten et navn.",

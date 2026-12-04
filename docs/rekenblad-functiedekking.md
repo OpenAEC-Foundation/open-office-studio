@@ -51,12 +51,20 @@ Foutcodes blijven canoniek in het bestand; de uitleg volgt de interfacetaal.
 
 Zie de [onafhankelijke formulematrix](tests/2026-11-06-rekenbladmatrix.md) voor
 het geteste synthetische corpus, matrix-/uitvloeiende formules en bronbehoud.
-Dat historische rapport hoort bij de daar genoemde kernhash; het is geen
-nieuwe onafhankelijke beoordeling van de uitgebreide kern in deze werkstand.
-De nieuwe kern krijgt afzonderlijke regressie- en opslagcontroles.
+De huidige Linux-matrix opent na de Office-bewerking exact dezelfde opgeslagen
+XLSX in IronCalc 0.9.1. Na herberekening komen de 6.034 formulewaarden van
+de acht synthetische bestanden overeen met de onafhankelijke evaluator. De
+Office-kern meldt afzonderlijk drie onbekende of daarvan afhankelijke uitkomsten.
+[Uitvoering en grenzen](vervolgissues/rekenbladen.md).
 
 Optioneel iteratief rekenen en een volledig praktijkcorpus zijn nog open
 acceptatiepunten van [#59](https://github.com/OpenAEC-Foundation/open-office-studio/issues/59).
 
 Herstel dit document na een wijziging van de functiecatalogus met
 `node scripts/documenteer-functiedekking.mjs`.
+
+## External workbook checks
+
+The reference run uses three published Apache POI workbooks pinned by revision and SHA-256. It checks 13 formula cells against IronCalc 0.9.1 before an edit, after changing an input and after reopening the exact Spreadsheet output in both engines. The cases cover a numeric sum, working-day dates, multiline formulas and a chain of shared formulas. [Apache POI test files](https://github.com/apache/poi/tree/d91a76448f0963a93b6cd95fb97fbe1d8bad82c6/test-data/spreadsheet)
+
+Run `node scripts/test-external-formulas.mjs` with `ironcalc==0.9.1` installed in the Python interpreter selected by `OOS_PYTHON`. The working-day case caught a weekend-start error in the production Rust core. Five working days after Sunday 6 February 2011 must be Friday 11 February (Excel serial 40585). The regression also checks negative offsets, holidays and a custom weekend.

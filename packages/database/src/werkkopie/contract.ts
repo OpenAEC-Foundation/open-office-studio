@@ -28,6 +28,8 @@ export interface VeldSchema {
   verplicht?: boolean;
   primair?: boolean;
   standaard?: Waarde;
+  /** Losse index op alleen dit veld (naam zonder tabelvoorvoegsel); alleen bij het lezen gevuld. */
+  index?: { naam: string; uniek: boolean };
 }
 
 export interface TabelSchema {
@@ -162,6 +164,29 @@ export interface Ontwerp {
   definitie: unknown;
 }
 
+/**
+ * Gekoppeld bestand (CSV of rekenblad): de rijen staan als tabel `naam` in de
+ * werkkopie en worden bij vernieuwen opnieuw uit het bestand gelezen. Naar het
+ * bestand wordt nooit geschreven.
+ */
+export interface BestandKoppeling {
+  /** Sleutel waaronder de interface de bestandstoegang onthoudt. */
+  id: string;
+  /** Naam van de tabel in de werkkopie. */
+  naam: string;
+  /** Bestandsnaam zoals gekozen. */
+  bestand: string;
+  soort: "csv" | "xlsx";
+  /** Scheidingsteken voor CSV; leeg = automatisch herkennen. */
+  scheiding: string;
+  /** De eerste rij bevat de veldnamen. */
+  kop: boolean;
+  /** Bladnaam voor een rekenblad; ontbreekt = het eerste blad. */
+  blad?: string;
+  /** ISO-tijdstip waarop de rijen voor het laatst zijn ingelezen. */
+  ververst: string | null;
+}
+
 export interface Werkkopie {
   /** Bestandsnaam van het origineel en SHA-256 van de bronbytes. */
   readonly bron: { naam: string; sha256: string };
@@ -228,6 +253,10 @@ export interface Werkkopie {
   ontwerpen(): Promise<Ontwerp[]>;
   bewaarOntwerp(ontwerp: Ontwerp): Promise<void>;
   verwijderOntwerp(soort: Ontwerp["soort"], naam: string): Promise<void>;
+  /** Koppelingen met CSV- en rekenbladbestanden, bewaard in `_openaec_meta`. */
+  koppelingen(): Promise<BestandKoppeling[]>;
+  /** Vervangt de hele lijst koppelingen. */
+  bewaarKoppelingen(koppelingen: BestandKoppeling[]): Promise<void>;
   /** VBA-modules in de werkkopie (`_openaec_modules`). */
   modules(): Promise<VbaModuleRecord[]>;
   /** Bewaart een module (nieuw of vervangen); herkomst blijft bij vervangen behouden. */

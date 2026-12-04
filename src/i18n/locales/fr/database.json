@@ -91,6 +91,10 @@
       "buildFailed": "La copie de travail n'a pas pu être créée : {{error}} Vous consultez maintenant la base de données en lecture seule.",
       "createFailed": "La base de données n'a pas pu être créée : {{error}}",
       "exportFailed": "Échec de l'export : {{error}}",
+      "importFailed": "Échec de l’importation : {{error}}",
+      "csvEmpty": "Le fichier CSV ne contient aucune donnée.",
+      "linkFailed": "Échec de la lecture du fichier lié : {{error}}",
+      "linkEmpty": "Le fichier ne contient aucune donnée.",
       "saveFailed": "La copie de travail n'a pas pu être enregistrée : {{error}}",
       "formNotReadable": "Le formulaire « {{name}} » existe dans l'original Access, mais les structures de formulaires Access ne peuvent pas être lues. Créez un formulaire du même nom via Créer › Création de formulaire ; le module VBA Form_{{name}} y est alors lié.",
       "formMissing": "Le formulaire « {{name}} » n'existe pas dans la copie de travail.",
@@ -124,7 +128,11 @@
       "moduleSaved": "Module « {{name}} » enregistré dans la copie de travail.",
       "moduleDeleted": "Module « {{name}} » supprimé de la copie de travail.",
       "tableDeleted": "Table « {{name}} » supprimée de la copie de travail.",
-      "tableCreated": "Table « {{name}} » créée."
+      "tableCreated": "Table « {{name}} » créée.",
+      "csvImported": "‘{{file}}’ importé comme table ‘{{name}}’ : {{rows}} lignes, {{fields}} champs.",
+      "linked": "‘{{file}}’ lié comme table ‘{{name}}’ : {{rows}} lignes.",
+      "linkRefreshed": "‘{{name}}’ actualisée depuis ‘{{file}}’ : {{rows}} lignes.",
+      "unlinked": "‘{{name}}’ est désormais une table propre ; le lien avec ‘{{file}}’ a été supprimé."
     },
     "exportKind": {
       "export": "Export",
@@ -162,6 +170,7 @@
       "label": "Objets de la base de données",
       "noDatabase": "Aucune base de données ouverte",
       "noTables": "Aucune table pour l'instant",
+      "linkedFiles": "Fichiers liés",
       "noQueries": "Aucune requête enregistrée",
       "noForms": "Aucun formulaire pour l'instant",
       "noReports": "Aucun état pour l'instant",
@@ -201,9 +210,21 @@
     "table": {
       "fromAccess": "Table · d'Access",
       "inCopy": "Table · dans la copie de travail",
+      "linked": "Fichier lié · lecture seule · {{file}}",
+      "unlink": "Supprimer le lien",
       "view": "Affichage",
       "data": "Données",
       "design": "Création"
+    },
+    "link": {
+      "title": "Lier ‘{{file}}’",
+      "name": "Nom de la table",
+      "sheet": "Feuille",
+      "delimiter": "Séparateur",
+      "delimiterAuto": "Automatique",
+      "delimiterTab": "Tabulation",
+      "header": "La première ligne contient les noms de champs",
+      "nameTaken": "Ce nom est déjà utilisé ou contient un caractère non autorisé ([ ] ` \")."
     },
     "newTable": "Nouvelle table",
     "query": {
@@ -241,6 +262,7 @@
       "noUploads": "Aucun envoi · VBA uniquement sur demande"
     },
     "fileInput": "Choisir une base de données ou une copie de travail",
+    "csvInput": "Choisir un fichier CSV",
     "closeMessage": "Fermer le message",
     "less": "Moins",
     "more": "Plus",
@@ -306,6 +328,12 @@
     "export": "Exporter",
     "csv": "CSV",
     "csvTitle": "Table active ou résultat de requête au format CSV",
+    "import": "Importer",
+    "importCsvTitle": "Importer un fichier CSV comme nouvelle table",
+    "link": "Lier",
+    "linkFile": "Fichier",
+    "linkFileTitle": "Lier un fichier CSV ou une feuille de calcul…",
+    "refreshLinksTitle": "Relire tous les fichiers liés",
     "sqlite": "SQLite",
     "sqliteTitle": "Copie de travail en fichier SQLite",
     "source": "Source (.sql/.bas)",
@@ -665,6 +693,17 @@
       "chooseTables": "Choisissez les deux tables.",
       "chooseFields": "Choisissez un champ des deux côtés.",
       "selfReference": "Un champ ne peut pas faire référence à lui-même."
+    },
+    "diagram": {
+      "view": "Affichage",
+      "list": "Liste",
+      "diagram": "Diagramme",
+      "label": "Diagramme des relations",
+      "zoomIn": "Zoom avant",
+      "zoomOut": "Zoom arrière",
+      "fit": "Ajuster",
+      "export": "Exporter comme image",
+      "hint": "Faites glisser une table pour la déplacer et faites glisser l’arrière-plan pour déplacer la vue. Zoomez avec Ctrl et la molette de la souris."
     }
   },
   "tableView": {
@@ -682,6 +721,10 @@
     "searchPlaceholder": "Rechercher dans les champs texte…",
     "addRow": "Ajouter une ligne",
     "refresh": "Actualiser",
+    "undo": "Annuler",
+    "redo": "Rétablir",
+    "undoFailed": "Échec de l’annulation : {{error}}",
+    "redoFailed": "Échec du rétablissement : {{error}}",
     "newRow": "Nouvelle ligne",
     "automatic": "(automatique)",
     "datePlaceholder": "jj-mm-aaaa",
@@ -717,7 +760,9 @@
       "deleted": "Champ « {{field}} » supprimé",
       "added": "Champ « {{field}} » ajouté",
       "keySet": "Clé primaire définie sur ({{fields}})",
-      "keyRemoved": "Clé primaire supprimée"
+      "keyRemoved": "Clé primaire supprimée",
+      "indexSet": "Index sur {{field}} défini",
+      "indexRemoved": "Index sur {{field}} supprimé"
     },
     "changeType": {
       "title": "Modifier le type de données",
@@ -747,6 +792,7 @@
       "length": "Taille de {{field}}",
       "required": "{{field}} est obligatoire",
       "default": "Valeur par défaut de {{field}}",
+      "index": "Indexation de {{field}}",
       "apply": "Appliquer la modification de {{field}}",
       "revert": "Annuler la modification de {{field}}",
       "delete": "Supprimer {{field}}",
@@ -764,7 +810,13 @@
       "length": "Taille",
       "required": "Obligatoire",
       "default": "Valeur par défaut",
+      "index": "Indexé",
       "actions": "Actions"
+    },
+    "indexed": {
+      "none": "Non",
+      "duplicates": "Oui (doublons autorisés)",
+      "unique": "Oui (unique)"
     },
     "originAccess": "Repris de l'original Access",
     "originWorkingCopy": "Créé dans la copie de travail",
@@ -805,6 +857,10 @@
       "controlMethodUnsupported": "La méthode « {{method}} » du contrôle « {{control}} » n'est pas (encore) prise en charge."
     },
     "loadFailed": "Le formulaire n'a pas pu charger ses données : {{error}}",
+    "listLoadFailed": "Impossible de charger les options pour {{field}} : {{error}}",
+    "subformSaveFirst": "Enregistrez d’abord cet enregistrement ; vous pourrez ensuite ajouter ici des lignes liées.",
+    "subformCell": "{{field}}, ligne {{row}}",
+    "subformDeleteRow": "Supprimer la ligne {{row}}",
     "toolbar": "Formulaire",
     "datasheet": "Feuille de données",
     "design": "Création",
@@ -832,7 +888,9 @@
       "invalidControlName": "« {{name}} » n'est pas un nom de contrôle valide (pas de ! . [ ou ]).",
       "duplicateName": "Le nom « {{name}} » est utilisé plusieurs fois.",
       "invalidButtonName": "Le nom de bouton « {{name}} » doit commencer par une lettre et ne contenir que des lettres, des chiffres et _.",
-      "empty": "Choisissez au moins un champ ou un bouton."
+      "empty": "Choisissez au moins un champ ou un bouton.",
+      "listIncomplete": "La liste déroulante pour {{field}} est incomplète : saisissez des options ou choisissez une table et un champ de valeur.",
+      "subformIncomplete": "Le sous-formulaire « {{name}} » est incomplet : choisissez une table, les champs de liaison et au moins un champ à afficher."
     }
   },
   "formDesigner": {
@@ -868,7 +926,27 @@
     "buttonHint": "Lors d'un clic, un bouton exécute la procédure VBA {{button}}_Click du module de formulaire.",
     "saveForm": "Enregistrer le formulaire",
     "saveAndOpen": "Enregistrer et ouvrir",
-    "buttonNamePlaceholder": "[NomBouton]"
+    "buttonNamePlaceholder": "[NomBouton]",
+    "control": "Contrôle",
+    "controlOf": "Contrôle pour {{field}}",
+    "controlTextBox": "Zone de texte",
+    "controlListFixed": "Liste déroulante (liste fixe)",
+    "controlListTable": "Liste déroulante (depuis une table)",
+    "listOptions": "Options pour {{field}}, une par ligne",
+    "listTable": "Table contenant les options pour {{field}}",
+    "listValueField": "Champ de valeur pour {{field}}",
+    "listDisplayField": "Champ d’affichage pour {{field}}",
+    "chooseTable": "Choisir une table…",
+    "chooseValueField": "Champ de valeur…",
+    "chooseDisplayField": "Champ d’affichage…",
+    "subforms": "Sous-formulaires",
+    "addSubform": "Ajouter un sous-formulaire",
+    "subformTable": "Table du sous-formulaire {{number}}",
+    "subformLabel": "Étiquette du sous-formulaire {{number}}",
+    "deleteSubform": "Supprimer le sous-formulaire {{number}}",
+    "subformChildField": "Champ de liaison dans la table du sous-formulaire {{number}}",
+    "subformParentField": "Champ de liaison du formulaire pour le sous-formulaire {{number}}",
+    "subformFields": "Champs affichés dans le sous-formulaire {{number}}"
   },
   "report": {
     "nameRequired": "Donnez un nom à l'état.",

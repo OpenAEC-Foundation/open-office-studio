@@ -1,6 +1,6 @@
 [package]
 name = "open-office-studio"
-version = "2026.48.2"
+version = "2026.49.7"
 description = "Lokale OpenAEC-kantooromgeving"
 license = "Apache-2.0"
 edition = "2021"
@@ -9,8 +9,9 @@ edition = "2021"
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
+openaec-odf = { path = "../packages/odf" }
 tauri = { version = "2", features = [] }
-rfd = "0.15"
+rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "tokio"] }
 # Een tweede start (dubbelklik op een gekoppeld bestand) gaat naar de draaiende app.
 tauri-plugin-single-instance = "2"
 # Automatische updates (#26, src/updates.rs): ondertekende pakketten uit GitHub Releases.
@@ -53,3 +54,16 @@ tokio = { version = "1", features = ["net", "time", "io-util", "sync", "rt", "rt
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+# Recente documenten van Windows bijwerken (#13, src/recent.rs).
+windows-sys = { version = "0.61", features = ["Win32_UI_Shell"] }
+
+# Kleinere uitgave: op omvang optimaliseren, over alle crates heen inlinen en
+# symbolen weglaten. Geen panic = "abort": een fout in één opdracht mag de app
+# niet sluiten.
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

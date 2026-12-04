@@ -67,6 +67,7 @@
     "rc4Binary": "Diese .{{format}}-Datei ist kennwortgeschützt (RC4, altes Binärformat). Die App erkennt diese Art der Verschlüsselung, kann sie aber nicht öffnen. Öffnen Sie sie im ursprünglichen Programm und speichern Sie sie ohne Kennwort oder als .{{format}}x mit Kennwort.",
     "unknownEncryption": "Diese Datei verwendet eine unbekannte Verschlüsselung (Version {{version}}) und kann nicht geöffnet werden.",
     "encryptedGeneric": "Diese Datei ist verschlüsselt.",
+    "odfEncryptionNotSupported": "Dieses Dokument ist mit einer Verschlüsselung kennwortgeschützt, die die App nicht öffnen kann ({{method}}). Öffnen Sie es im ursprünglichen Programm und speichern Sie es ohne Kennwort.",
     "choosePassword": "Wählen Sie ein Kennwort.",
     "passwordTooLong": "Das Kennwort darf höchstens 255 Zeichen lang sein.",
     "conversionVariant": "Diese {{ext}}-Datei konnte nicht geöffnet werden. {{reason}} {{alternative}}",
@@ -83,6 +84,14 @@
     "explanation": "<b>{{name}}</b> ist mit einem Kennwort verschlüsselt. Das Kennwort wird nur zum Öffnen der Datei auf diesem Gerät verwendet und nicht gespeichert.",
     "password": "Kennwort",
     "wrong": "Falsches Kennwort. Bitte versuchen Sie es erneut."
+  },
+  "largeWorkbook": {
+    "title": "Große Arbeitsmappe",
+    "explanation": "<b>{{name}}</b> ist sehr groß ({{size}} MB). Das Öffnen kann lange dauern oder fehlschlagen.",
+    "explanationCells": "<b>{{name}}</b> ist sehr groß ({{size}} MB, etwa {{cells}} Zellen). Das Öffnen kann lange dauern oder fehlschlagen.",
+    "openAnyway": "Trotzdem öffnen",
+    "tooLarge": "Diese Arbeitsmappe ist zu groß zum Öffnen ({{size}} MB; das Maximum beträgt {{max}} MB).",
+    "tooLargeCells": "Diese Arbeitsmappe ist zu groß zum Öffnen (etwa {{cells}} Zellen; das Maximum liegt bei etwa {{max}})."
   },
   "pdfExport": {
     "viaRuntime": "Office-Laufzeitumgebung verwenden (PDF/A, Überschriften als Lesezeichen)",
@@ -102,6 +111,7 @@
     "bookmarksHeadings": "Lesezeichen aus Überschriften",
     "bookmarksSlides": "Lesezeichen aus Folientiteln",
     "bookmarksSheets": "Lesezeichen aus Blattnamen",
+    "includeComments": "Kommentare einschließen (am Ende)",
     "pdfa": "PDF/A-2b (Archiv)",
     "pdfaInfo": "PDF/A-2b bettet Schriftarten und das sRGB-Farbprofil ein und ist für die Langzeitarchivierung gedacht. Ein Kennwort ist dabei nicht zulässig.",
     "protect": "Mit Kennwort und Berechtigungen schützen",
@@ -211,6 +221,7 @@
       "macrosNeverRun": "Nie ausgeführt.",
       "macrosNotCopied": "Nie ausgeführt und nicht in diese Kopie übernommen. Bewahren Sie das Original auf."
     },
+    "nativeOdf": "Beim Konvertieren von OpenDocument-Dateien können Formatierungen und eingebettete Objekte verloren gehen. Behalten Sie das Original und prüfen Sie die gespeicherte Kopie.",
     "save": {
       "macrosLost": ".{{ext}} kann keine Makros enthalten; das VBA-Projekt wird nicht gespeichert. Wählen Sie ein Format mit Makros, um es zu behalten.",
       "unencrypted": "Das Original war mit einem Kennwort verschlüsselt; diese Kopie wird ohne Kennwort gespeichert und ist für jeden lesbar.",

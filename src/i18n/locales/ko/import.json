@@ -66,6 +66,7 @@
     "rc4Binary": "이 .{{format}} 파일은 암호로 보호되어 있습니다(RC4, 이전 이진 형식). 앱에서 이 암호화 방식을 인식할 수는 있지만 열 수는 없습니다. 원래 프로그램에서 파일을 열어 암호 없이 저장하거나 암호를 설정한 .{{format}}x 파일로 저장하세요.",
     "unknownEncryption": "이 파일은 알 수 없는 암호화(버전 {{version}})를 사용하므로 열 수 없습니다.",
     "encryptedGeneric": "이 파일은 암호화되어 있습니다.",
+    "odfEncryptionNotSupported": "이 문서는 앱에서 열 수 없는 암호화 방식({{method}})으로 암호가 걸려 있습니다. 원래 프로그램에서 열어 암호 없이 저장하세요.",
     "choosePassword": "암호를 지정하세요.",
     "passwordTooLong": "암호는 최대 255자까지 입력할 수 있습니다.",
     "conversionVariant": "This {{ext}} file could not be opened. {{reason}} {{alternative}}",
@@ -83,6 +84,14 @@
     "password": "암호",
     "wrong": "암호가 올바르지 않습니다. 다시 시도하세요."
   },
+  "largeWorkbook": {
+    "title": "큰 통합 문서",
+    "explanation": "<b>{{name}}</b>은(는) 매우 큽니다({{size}}MB). 여는 데 시간이 오래 걸리거나 실패할 수 있습니다.",
+    "explanationCells": "<b>{{name}}</b>은(는) 매우 큽니다({{size}}MB, 약 {{cells}}개 셀). 여는 데 시간이 오래 걸리거나 실패할 수 있습니다.",
+    "openAnyway": "그래도 열기",
+    "tooLarge": "이 통합 문서는 너무 커서 열 수 없습니다({{size}}MB, 최대 {{max}}MB).",
+    "tooLargeCells": "이 통합 문서는 너무 커서 열 수 없습니다(약 {{cells}}개 셀, 최대 약 {{max}}개)."
+  },
   "pdfExport": {
     "viaRuntime": "Office 런타임 사용(PDF/A, 제목을 책갈피로)",
     "pages": "페이지",
@@ -97,7 +106,8 @@
     "activeSheet": "활성 시트",
     "slides": "슬라이드",
     "notesPages": "슬라이드 노트",
-    "handouts": "유인물(페이지당 6개)"
+    "handouts": "유인물(페이지당 6개)",
+    "includeComments": "메모 포함 (끝에)"
   },
   "report": {
     "ui": {
@@ -193,6 +203,7 @@
       "macrosNeverRun": "실행되지 않습니다.",
       "macrosNotCopied": "실행되지 않으며 이 사본으로 옮겨지지 않습니다. 원본을 보관하세요."
     },
+    "nativeOdf": "OpenDocument 파일을 변환하면 서식과 포함된 개체가 손실될 수 있습니다. 원본을 보관하고 저장한 사본을 확인하세요.",
     "save": {
       "macrosLost": ".{{ext}}에는 매크로를 포함할 수 없으므로 VBA 프로젝트가 저장되지 않습니다. 유지하려면 매크로 사용 형식을 선택하세요.",
       "unencrypted": "원본은 암호로 암호화되어 있었지만 이 사본은 암호 없이 저장되므로 누구나 읽을 수 있습니다.",

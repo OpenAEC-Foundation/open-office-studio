@@ -7,10 +7,10 @@
 **Een opensource kantoorsuite van de OpenAEC Foundation: documenten, rekenbladen, presentaties, notities, Access-databases en e-mail in één desktopapp.**
 
 [![Licentie: Apache-2.0](https://img.shields.io/github/license/OpenAEC-Foundation/open-office-studio)](LICENSE)
-[![Laatste uitgave](https://img.shields.io/github/v/release/OpenAEC-Foundation/open-office-studio?include_prereleases&label=release)](https://github.com/OpenAEC-Foundation/open-office-studio/releases)
+[![Laatste uitgave](https://img.shields.io/github/v/release/OpenAEC-Foundation/open-office-studio?label=release)](https://github.com/OpenAEC-Foundation/open-office-studio/releases/latest)
 [![CI](https://github.com/OpenAEC-Foundation/open-office-studio/actions/workflows/desktop.yml/badge.svg)](https://github.com/OpenAEC-Foundation/open-office-studio/actions/workflows/desktop.yml)
 
-### [Downloaden](https://github.com/OpenAEC-Foundation/open-office-studio/releases) &nbsp;·&nbsp; [Bouwen vanuit de broncode](#bouwen-vanuit-de-broncode) &nbsp;·&nbsp; [Documentatie](#documentatie)
+### [Downloaden](https://github.com/OpenAEC-Foundation/open-office-studio/releases/latest) &nbsp;·&nbsp; [Bouwen vanuit de broncode](#bouwen-vanuit-de-broncode) &nbsp;·&nbsp; [Documentatie](#documentatie)
 
 ![Open Office Studio: een Word-document met lint, linialen en spellingcontrole tijdens het typen](docs/screenshots/readme-writer-2026-W44.5.jpg)
 
@@ -18,11 +18,11 @@
 
 Open Office Studio is een lokale kantooromgeving voor Windows, macOS en Linux. De app opent en bewaart Word-, Excel- en PowerPoint-bestanden rechtstreeks, opent oude Microsoft Access-databases als bewerkbare kopie en heeft een notitiemodule en een e-mailprogramma. Alles draait op je eigen computer; er is geen account en geen clouddienst.
 
-> **Status:** Open Office Studio wordt actief ontwikkeld. Uitgaven verschijnen als *pre-release* (ontwikkelversie). Probeer de app eerst met kopieën van je bestanden. Acht interfacetalen zijn beschikbaar. Lees de [vrijgavecontrole en bekende beperkingen](docs/tests/2026-10-30-vrijgavecontrole.md), waaronder een bevestigde crash van de rekenkern bij `=ISOWEEKNUM()` zonder argument.
+> **Status:** Open Office Studio wordt actief ontwikkeld. De nieuwste stabiele uitgave bevat ondertekende installatiebestanden. Probeer de app eerst met kopieën van je bestanden. Acht interfacetalen zijn beschikbaar. Lees de [vrijgavecontrole en bekende beperkingen](docs/tests/2026-10-30-vrijgavecontrole.md), waaronder een bevestigde crash van de rekenkern bij `=ISOWEEKNUM()` zonder argument.
 
 ## De suite of een aparte app
 
-Versie **2026-W44.8** biedt zeven installatiekeuzes: **Open Office Studio**, **Open Writer Studio**, **Open Spreadsheet Studio**, **Open Presentation Studio**, **Open Email Studio**, **Open Notition Studio** en **Open Database Studio**. Elke app heeft een eigen installer, applicatie-id en lokaal profiel. De suite behoudt alle modules; de gerichte apps openen hun eigen werkruimte. Zie [het appoverzicht, bouwen, gegevens overzetten en screenshots](docs/studios.md).
+Er zijn zeven installatiekeuzes: **Open Office Studio**, **Open Writer Studio**, **Open Spreadsheet Studio**, **Open Presentation Studio**, **Open Email Studio**, **Open Notition Studio** en **Open Database Studio**. Elke app heeft een eigen installer, applicatie-id en lokaal profiel. De suite behoudt alle modules; de gerichte apps openen hun eigen werkruimte. Zie [het appoverzicht, bouwen, gegevens overzetten en screenshots](docs/studios.md).
 
 Office en Notition bewaren notities in afzonderlijke profielen: gebruik een `.openaec-notities`-back-up om je notitieboeken over te zetten. De gerichte apps worden voorlopig met hun eigen nieuwe installer bijgewerkt, zodat ze niet per ongeluk een suite-update installeren.
 
@@ -40,14 +40,14 @@ Alle beelden tonen versie 2026-W44.5 in een lokale productiebuild, met de eigen 
 
 ## Wat zit erin
 
-### Tekst (Open Tekst Studio)
+### Open Writer Studio
 - Bewerkt DOCX rechtstreeks, met paginaweergave, linialen, een lint en sneltoetsen zoals in gangbare kantoorsuites.
 - Alinea- en tekenopmaak, stijlen met een stijleditor, lijsten, randen en arcering, tabellen en afbeeldingen.
 - Kop- en voetteksten, paginanummers, secties en kolommen, een inhoudsopgave, voet- en eindnoten, watermerken.
 - Opmerkingen, wijzigingen bijhouden en twee versies van een document vergelijken.
 - Zoeken en vervangen, Ga naar, woorden tellen, documenteigenschappen en een leesmodus.
 
-### Rekenblad (Open Rekenblad Studio)
+### Open Spreadsheet Studio
 
 <img src="docs/branding/open-spreadsheet-studio.png" width="64" height="64" alt="Open Spreadsheet Studio">
 
@@ -56,21 +56,21 @@ Alle beelden tonen versie 2026-W44.5 in een lokale productiebuild, met de eigen 
 - CSV/TSV importeren en exporteren.
 - Naar keuze een **begrensd raster** dat met de inhoud meegroeit in plaats van eindeloze lege rijen en kolommen; het XLSX-bestand blijft gelijk. Zie [het ontwerp](docs/ontwerp/begrensd-raster.md).
 
-### Presentatie (Open Presentatie Studio)
+### Open Presentation Studio
 - Bewerkt PPTX rechtstreeks: dia's, vormen, tekst, uitlijnen, sprekersnotities en een diavoorstelling vanaf de eerste of huidige dia.
 
-### Notities (Open Notities Studio)
+### Open Notition Studio
 - Notitieboeken, secties en pagina's, automatisch lokaal opgeslagen, met back-ups.
 - Elke sectie is een vrij canvas met zelf geplaatste tekstvakken, of een Markdownpagina met broneditor, direct voorbeeld, tabellen en takenlijsten. Markdown importeren en exporteren. Zie [docs/notities.md](docs/notities.md).
 
-### Database Studio (Open Database Studio)
+### Open Database Studio
 - Opent Microsoft Access-bestanden (**MDB en ACCDB**) zonder Access. Na een alleen-lezen-analyse bouwt de app een bewerkbare **SQLite-werkkopie**; het originele bestand wordt nooit gewijzigd.
 - Tabellen (gegevensblad en ontwerpweergave), opgeslagen query's en een Access-SQL-editor, eenvoudige formulieren en rapporten, en een compatibiliteitsrapport per bestand.
 - **VBA** draait in een eigen, afgeschermde interpreter met een DAO-subset, alleen na jouw uitdrukkelijke toestemming. Er wordt niets automatisch uitgevoerd (geen AutoExec). Access-formulierontwerpen en macro's worden geïnventariseerd, niet uitgevoerd.
 - Bewaar de werkkopie als `.sqlite`; exporteer tabellen en queryresultaten als CSV, bron als SQL of BAS, rapporten als JSON of tekst.
 - Beschikbaar binnen de suite en als afzonderlijke desktopapp. Zie [apps/database-studio](apps/database-studio/README.md) en [packages/vba](packages/vba/README.md).
 
-### Email Studio
+### Open Email Studio
 - Een zelfstandig IMAP/SMTP-e-mailprogramma: mappen, zoeken, beantwoorden, allen beantwoorden, doorsturen, concepten en bijlagen.
 - Bij een nieuw account stelt de app serverinstellingen voor uit een ingebouwde providerlijst, de autoconfig van je domein, DNS (SRV/MX) en een verbindingsproef. De Thunderbird-database van Mozilla raadplegen is optioneel en staat standaard uit.
 - **Aanmelden bij Microsoft of Google via OAuth2** (PKCE, in de systeembrowser). Daarvoor stel je zelf een OAuth-client-ID in; zie [docs/email-oauth.md](docs/email-oauth.md).
@@ -79,18 +79,18 @@ Alle beelden tonen versie 2026-W44.5 in een lokale productiebuild, met de eigen 
 
 ### In de hele suite
 - **Documenttabbladen** in één venster; op de desktop sleep je een tabblad naar een eigen venster.
-- **Opslaan als** in ongeveer vijftien formaten per module. De app schrijft zelf DOCX/XLSX/PPTX, de macrovarianten (voor bestanden die als macrobestand zijn geopend), Markdown, CSV/TSV, HTML, PNG en **PDF**. OpenDocument (ODT/ODS/ODP), oudere Office-formaten (DOC/XLS/PPT), sjablonen, RTF en EPUB gaan via een geïnstalleerde **LibreOffice**, die de desktopapp zelf vindt en met uitgeschakelde macro's gebruikt. LibreOffice wordt niet meegeleverd. Zie [docs/formaten.md](docs/formaten.md).
+- **Opslaan als** in ongeveer vijftien formaten per module. De app schrijft zelf DOCX/XLSX/PPTX, de macrovarianten (voor bestanden die als macrobestand zijn geopend), Markdown, CSV/TSV, HTML, PNG en **PDF**. De desktopapp leest en schrijft ODS, ODT en ODP met ingebouwde Rust-bibliotheken. Complexe opmaak en ingesloten objecten kunnen veranderen bij de omzetting. Oudere Office-formaten (DOC/XLS/PPT), sjablonen, RTF en EPUB gaan via een geïnstalleerde **LibreOffice**, die de desktopapp zelf vindt en met uitgeschakelde macro's gebruikt. LibreOffice wordt niet meegeleverd. Zie [docs/formaten.md](docs/formaten.md).
 - **Grafieken** (elf soorten) invoegen en bewerken in documenten, rekenbladen en presentaties.
 - **Spellingcontrole** voor Nederlands, Engels (VK) en Engels (VS) met Hunspell-woordenboeken: golflijnen, suggesties, een F7-venster en autocorrectie.
 - Afdrukvoorbeeld, documentzoom, een inklapbaar lint, een lichte en donkere appweergave, recente bestanden en automatisch herstel na een crash.
 - De installers koppelen Office-, OpenDocument-, RTF- en MDB/ACCDB-bestanden (30 extensies) aan Open Office Studio: op Windows onder *Openen met* en *Standaard-apps*, op macOS als documenttypen (Finder › *Open met*, ook als de app al draait) en op Linux via MIME-typen in het startmenu-item van het DEB/RPM-pakket (meerdere bestanden tegelijk). Een dubbelklik terwijl de app al draait, opent het bestand in het laatst gebruikte venster.
-- Automatische updates (desktop): bij het starten of via Instellingen › Over controleert de app GitHub Releases op een nieuwe, ondertekende versie en installeert die pas na bevestiging. Geen telemetrie; uit te zetten in de instellingen of door de beheerder. Zie [docs/updates.md](docs/updates.md).
+- Desktopupdates: via Instellingen › Over vind je de nieuwste installers. Automatische installatie vereist een uitgave met de aparte ondertekeningssleutel voor updates. Zie [docs/updates.md](docs/updates.md).
 
 Wat per bestandsformaat wel en niet werkt, staat in [docs/formaten.md](docs/formaten.md) en de testverslagen in [docs/tests](docs/tests).
 
 ## Downloaden en installeren
 
-Download de bestanden van de [uitgavenpagina](https://github.com/OpenAEC-Foundation/open-office-studio/releases). `VERSIE` hieronder is het versienummer, bijvoorbeeld `2026.44.0`.
+Download de bestanden van de [uitgavenpagina](https://github.com/OpenAEC-Foundation/open-office-studio/releases/latest). `VERSIE` hieronder is het versienummer, zoals vermeld op de downloadpagina.
 
 | Systeem | Bestand | Toelichting |
 |---|---|---|
@@ -100,7 +100,7 @@ Download de bestanden van de [uitgavenpagina](https://github.com/OpenAEC-Foundat
 | Linux x64 (elke distributie) | `Open.Office.Studio_VERSIE_amd64.AppImage` | Maak het bestand uitvoerbaar (`chmod +x`) en start het. |
 | Alle | `SHA256SUMS`, `pakketcontrole-*.json` | Controlegetallen en de pakketrapporten van de build. |
 
-De uitgavestraat kan ook de zelfstandige Open Database Studio bouwen; staat die in een uitgave, dan vind je de installers naast die van Office Studio. Er wordt geen RPM-pakket gepubliceerd. Je kunt er zelf een bouwen, zie [Bouwen vanuit de broncode](#bouwen-vanuit-de-broncode).
+De uitgave bevat voor elk van de zeven apps een EXE, DMG, AppImage en DEB. Naast de 28 installatiebestanden staan de pakketrapporten, de OpenPGP-handtekeningen voor de Linux-pakketten en de ondertekende lijst met SHA256-controlegetallen.
 
 ### Download controleren
 
@@ -125,7 +125,7 @@ sudo apt install gstreamer1.0-plugins-base gstreamer1.0-plugins-good
 
 ### Optioneel: LibreOffice voor meer formaten
 
-Voor DOCX, XLSX en PPTX is niets extra nodig. Voor OpenDocument en oudere Office-formaten installeer je [LibreOffice](https://www.libreoffice.org/). De desktopapp zoekt op de standaardinstallatieplekken, of je kiest het programma bij *Opslaan als*. Zie [docs/formaten.md](docs/formaten.md#kantoorruntime-conversieprogramma).
+Voor DOCX, XLSX, PPTX, ODS, ODT en ODP is in de desktopapp niets extra nodig. Voor oudere Office-formaten installeer je [LibreOffice](https://www.libreoffice.org/). De desktopapp zoekt op de standaardinstallatieplekken, of je kiest het programma bij *Opslaan als*. Zie [docs/formaten.md](docs/formaten.md#kantoorruntime-conversieprogramma).
 
 ## Bouwen vanuit de broncode
 
@@ -201,7 +201,7 @@ De engines voor documenten, rekenbladen en presentaties komen uit de [`@betterof
 
 ## Privacy en veiligheid
 
-- **Geen telemetrie.** De app bevat geen analyse- of volgcode en zoekt niet zelf naar updates.
+- **Geen telemetrie.** De app bevat geen analyse- of volgcode.
 - Je bestanden blijven op je computer. Er wordt alleen verbinding gemaakt voor wat je zelf instelt: je mailservers, OAuth-aanmelding, het zoeken naar mailservers (en de Thunderbird-database alleen als je die aanzet), en externe afbeeldingen in een e-mail nadat je ze toestaat.
 - **Wachtwoorden en OAuth-vernieuwingstokens** staan in de sleutelhanger van het besturingssysteem (Windows Referentiebeheer, macOS-sleutelhanger, Secret Service op Linux), niet in gewone bestanden.
 - **VBA** uit Access-databases draait alleen na uitdrukkelijke toestemming, in een afgeschermde interpreter zonder COM, Windows-API of bestandstoegang; er wordt niets automatisch uitgevoerd.

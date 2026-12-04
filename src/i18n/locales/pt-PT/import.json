@@ -68,6 +68,7 @@
     "rc4Binary": "Este ficheiro .{{format}} está protegido por senha (RC4, formato binário antigo). O aplicativo reconhece esse tipo de criptografia, mas não consegue abri-lo. Abra-o no programa original e guarde-o sem senha, ou como .{{format}}x com senha.",
     "unknownEncryption": "Este ficheiro usa uma criptografia desconhecida (versão {{version}}) e não pode ser aberto.",
     "encryptedGeneric": "Este ficheiro está criptografado.",
+    "odfEncryptionNotSupported": "Este documento está protegido por palavra-passe com uma encriptação que a aplicação não consegue abrir ({{method}}). Abra-o no programa original e guarde-o sem palavra-passe.",
     "choosePassword": "Escolha uma senha.",
     "passwordTooLong": "A senha pode ter no máximo 255 caracteres.",
     "conversionVariant": "This {{ext}} file could not be opened. {{reason}} {{alternative}}",
@@ -85,6 +86,14 @@
     "password": "Senha",
     "wrong": "Senha incorreta. Tente novamente."
   },
+  "largeWorkbook": {
+    "title": "Livro grande",
+    "explanation": "<b>{{name}}</b> é muito grande ({{size}} MB). A abertura pode demorar muito ou falhar.",
+    "explanationCells": "<b>{{name}}</b> é muito grande ({{size}} MB, cerca de {{cells}} células). A abertura pode demorar muito ou falhar.",
+    "openAnyway": "Abrir mesmo assim",
+    "tooLarge": "Este livro é demasiado grande para ser aberto ({{size}} MB; o máximo é {{max}} MB).",
+    "tooLargeCells": "Este livro é demasiado grande para ser aberto (cerca de {{cells}} células; o máximo é de cerca de {{max}})."
+  },
   "pdfExport": {
     "viaRuntime": "Usar o runtime do Office (PDF/A, títulos como marcadores)",
     "pages": "Páginas",
@@ -99,7 +108,8 @@
     "activeSheet": "Folha de cálculo ativa",
     "slides": "Slides",
     "notesPages": "Páginas de anotações",
-    "handouts": "Folhetos (6 por página)"
+    "handouts": "Folhetos (6 por página)",
+    "includeComments": "Incluir comentários (no fim)"
   },
   "report": {
     "ui": {
@@ -195,6 +205,7 @@
       "macrosNeverRun": "Nunca executadas.",
       "macrosNotCopied": "Nunca executadas e não transferidas para esta cópia. Mantenha o original."
     },
+    "nativeOdf": "A conversão de ficheiros OpenDocument pode causar a perda de formatação e de objetos incorporados. Guarde o original e verifique a cópia guardada.",
     "save": {
       "macrosLost": ".{{ext}} não pode conter macros; o projeto VBA não é guardado. Escolha um formato habilitado para macro para mantê-lo.",
       "unencrypted": "O original estava criptografado com senha; esta cópia é guardada sem senha e pode ser lida por qualquer pessoa.",

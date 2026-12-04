@@ -1,3 +1,5 @@
+import { YappDocs } from "../yappDocs";
+import { bewaarDocsBestand, docsHost, type DocsBestand } from "../docsHost";
 import type { Soort } from "../editors";
 import type { BewaarUitkomst } from "../opslag";
 import i18next from "../i18n/config";
@@ -18,6 +20,7 @@ import type { AppPdfKeuze } from "./PdfOpties";
 import { bereidIfcxOpslag } from "../ifcx/opslag";
 import { MIME, type IfcxBron } from "../ifcx/dossier";
 import { presentatieVariant, PPSX_MIME } from "../presentatie/bestandsvariant";
+import { comprimeerAfbeeldingen } from "../tekst/afbeelding/comprimeren";
 
 /** Wat de gebruiker in Opslaan als heeft gekozen. */
 export interface OpslaanKeuze {
@@ -42,6 +45,8 @@ export interface OpslaanKeuze {
   wachtwoord?: string;
   /** PDF uit de app zelf: kwaliteit en inhoud. */
   pdf?: AppPdfKeuze;
+  /** Tekstdocument in het eigen formaat: grote afbeeldingen verkleinen. */
+  comprimeerAfbeeldingen?: boolean;
 }
 
 /** Kenmerken van het geopende document die bij opslaan meetellen. */
@@ -131,7 +136,7 @@ export async function bewaarInFormaat(
   token?: string,
   /** Versleuteling en macro’s van het origineel. */
   bron?: Bronkenmerken | null,
-  extra: { ongewijzigd?: boolean } = {},
+  extra: { ongewijzigd?: boolean; docs?: DocsBestand } = {},
 ): Promise<BewaarUitkomst> {
   const formaat = uitvoerformaat(soort, keuze.ext);
   if (!formaat) throw new Error("Dit formaat wordt niet ondersteund.");
@@ -167,7 +172,7 @@ export async function bewaarInFormaat(
     // Een PPSX is hetzelfde OOXML-pakket met het diavoorstelling-inhoudstype.
     uitvoer = presentatieVariant(bytes, "ppsx");
     mime = PPSX_MIME;
-  } else if (keuze.route === "runtime") {
+  } else if (keuze.route === "runtime" || keuze.route === "native-odf") {
     uitvoer = await converteer(
       bytes,
       soort,
@@ -181,7 +186,10 @@ export async function bewaarInFormaat(
     // Het eigen formaat heeft geen exportmodule nodig: zo kan opslaan nooit
     // stranden op een onderdeel dat nog van de server moet komen.
     const klaar = await bereidOpslag({
-      bytes,
+      bytes:
+        soort === "docx" && keuze.comprimeerAfbeeldingen
+          ? (await comprimeerAfbeeldingen(bytes)).bytes
+          : bytes,
       soort,
       ext: keuze.ext,
       bron,
@@ -238,7 +246,13 @@ export async function bewaarInFormaat(
     };
   }
   // Gehoste bouw: de host bewaart het document zelf (src/host.ts, #109).
-  const host = officeHost();
+  const docs = docsHost();
+  if (docs && (!(docs instanceof YappDocs) || extra.docs) && ["docx", "xlsx", "pptx", "md"].includes(keuze.ext)) {
+    const bestand = await bewaarDocsBestand(docs, extra.docs, bestandsnaam, uitvoer);
+    return bestand.id ? { status: "opgeslagen", pad: bestand.name, docs: bestand, toelichting, ifcx }
+      : { status: "download", toelichting };
+  }
+  const host = docs ? undefined : officeHost();
   if (host && HOST_SOORTEN.includes(keuze.ext)) {
     const uit = await bewaarBijHost(host, bestandsnaam, uitvoer);
     const conflict = uit.conflict
@@ -339,6 +353,6 @@ export function standaardKeuze(
   return {
     naam: naam.replace(/\.[^.]+$/, ""),
     ext: formaat.ext,
-    route: kiesRoute(formaat, desktop) ?? "engine",
+    route: kiesRoute(formaat, desktop, desktop) ?? "engine",
   };
 }

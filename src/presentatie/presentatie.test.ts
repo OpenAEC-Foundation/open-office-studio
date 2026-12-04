@@ -8,6 +8,7 @@ import {
   nieuweVolgorde,
   schuifStand,
   stapInRaster,
+  verticaleBuur,
   verplaatsStappen,
 } from "./sorteerder-logica";
 import {
@@ -256,4 +257,12 @@ describe("diabewerkingen via het pakket", () => {
       ["Tweede", 2, 2],
     ]);
   });
+});
+
+it("navigeert door korte sectierijen op basis van de zichtbare tegelposities", () => {
+  const tegels = [[0, 0], [100, 0], [0, 90], [0, 160], [100, 160]].map(([x, top], index) => ({ index, top, x }));
+  expect(verticaleBuur(tegels, 1, 1)).toBe(2);
+  expect(verticaleBuur(tegels, 4, -1)).toBe(2);
+  expect(verticaleBuur(tegels, 2, -1)).toBe(0);
+  expect(verticaleBuur(tegels, 1, -1)).toBe(1);
 });

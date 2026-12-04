@@ -75,6 +75,11 @@
   height: 12px;
   border: 1px solid #8888;
 }
+.ontwerp-thema-weg {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 2px;
+}
 .ontwerp-voorbeeld {
   height: 90px;
   border: 1px solid var(--w-rand);
@@ -87,4 +92,44 @@
   .ontwerp-kleuren {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+.office .thema-kleuren-knop {
+  padding: 4px 3px;
+  font: inherit;
+}
+/* Naast een kleurveld in een venster of paneel: niet uitrekken in een raster. */
+.thema-kleuren-knop {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+}
+.thema-kleuren {
+  position: fixed;
+  z-index: 1000;
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--oa-shell-ribbon-btn-active-border, #c9ccd2);
+  border-radius: 6px;
+  background: var(--oa-shell-surface, #fff);
+  color: var(--oa-shell-text, #36363e);
+  box-shadow: 0 6px 18px #0003;
+  font-size: 12px;
+}
+.thema-kleuren > div {
+  display: flex;
+  gap: 4px;
+}
+.thema-kleuren button {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid #8888;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.thema-kleuren button:hover,
+.thema-kleuren button:focus-visible {
+  outline: 2px solid var(--oa-shell-accent, #bc6a15);
+  outline-offset: 1px;
 }

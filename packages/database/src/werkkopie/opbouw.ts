@@ -21,7 +21,7 @@ import {
 } from "./contract.ts";
 import { citeer, indexNaam, typeVoorSoort } from "./access-sql.ts";
 import { isoUitMs, registreerAccessFuncties } from "./functies.ts";
-import { levendeRecords, scanDatapaginas, type Datascan } from "./rijfilter.ts";
+import { levendeRecords, onleesbareSamengesteldeVelden, scanDatapaginas, type Datascan } from "./rijfilter.ts";
 
 /** Vertaling binnen `database:build` (in de taal van het moment van opbouwen). */
 function t(sleutel: string, opties?: Record<string, unknown>): string {
@@ -428,21 +428,14 @@ export async function bouwWerkkopie(
         return tabel.getData({ rowOffset: start, rowLimit: aantal, columns: kolommen }) as Rij[];
       };
       const laatSamengesteldVallen = (start: number, aantal: number) => {
-        let gevonden = false;
-        for (const k of plan.kolommen.filter((x) => x.type === "complex" && !weggelaten.has(x.naam))) {
-          try {
-            tabel.getData({ rowOffset: start, rowLimit: aantal, columns: [k.naam] });
-          } catch (kolomFout) {
-            weggelaten.add(k.naam);
-            gevonden = true;
-            meld(
-              t("part.table", { name: plan.naam }),
-              "fout",
-              t("fieldUnreadable", { field: k.naam, error: melding(kolomFout), row: start + 1 }),
-            );
-          }
+        const namen = plan.kolommen.filter(k => k.type === "complex" && !weggelaten.has(k.naam)).map(k => k.naam);
+        const fouten = onleesbareSamengesteldeVelden(tabel, namen, start, aantal);
+        for (const { naam, fout } of fouten) {
+          weggelaten.add(naam);
+          meld(t("part.table", { name: plan.naam }), "fout",
+            t("fieldUnreadable", { field: naam, error: melding(fout), row: start + 1 }));
         }
-        return gevonden;
+        return fouten.length > 0;
       };
       /** Geeft de gelezen rijen en hoeveel posities zijn verwerkt (gelezen of overgeslagen). */
       const leesMetHerstel = (start: number, aantal: number): Rij[] => {

@@ -33,7 +33,9 @@ export interface Uitvoerformaat {
 }
 
 /** Hoe dit formaat nu daadwerkelijk wordt gemaakt. */
-export type Route = "engine" | "runtime" | "afdrukken" | "tekst" | "html";
+export const isNativeOdf = (ext: string) => ["ods", "odt", "odp"].includes(ext);
+
+export type Route = "native-odf" | "engine" | "runtime" | "afdrukken" | "tekst" | "html";
 
 export function uitvoerlijst(soort: Soort): Uitvoerformaat[] {
   return Object.entries(catalogus[soort].uitvoer).map(([ext, formaat]) => ({
@@ -52,7 +54,9 @@ export function uitvoerformaat(soort: Soort, ext: string) {
 export function kiesRoute(
   formaat: Uitvoerformaat,
   runtimeBeschikbaar: boolean,
+  desktop = false,
 ): Route | null {
+  if (desktop && isNativeOdf(formaat.ext)) return "native-odf";
   if (formaat.route === "engine") return "engine";
   if (runtimeBeschikbaar && formaat.filter) return "runtime";
   return formaat.zonderRuntime ?? null;
@@ -152,7 +156,7 @@ export interface ConversieStatus {
   gevonden: boolean;
   pad?: string;
   versie?: string | null;
-  bron?: "omgeving" | "instelling" | "meegeleverd" | "automatisch";
+  bron?: "omgeving" | "instelling" | "automatisch";
   profiel: "eigen" | "veilig";
   gekozen?: string | null;
 }
@@ -167,6 +171,11 @@ export async function conversieStatus(): Promise<ConversieStatus> {
 export async function kiesConversieprogramma() {
   const { invoke } = await import("@tauri-apps/api/core");
   return invoke<ConversieStatus | null>("kies_conversieprogramma");
+}
+/** Native mapkeuze (standaardmap van Opslaan als, sjabloonmappen); null als de gebruiker annuleert. */
+export async function kiesOpslagmap() {
+  const { invoke } = await import("@tauri-apps/api/core");
+  return invoke<string | null>("kies_opslagmap");
 }
 export async function wisConversieprogramma() {
   const { invoke } = await import("@tauri-apps/api/core");

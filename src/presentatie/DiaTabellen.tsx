@@ -1,3 +1,4 @@
+import { leesPlakTekst } from "../tekst/bewerken/plakopties";
 import {
   useContext,
   useEffect,
@@ -32,6 +33,7 @@ import {
   type TabelRooster,
 } from "./tabelrooster";
 import { leesTabelKlembord, plakRooster } from "./tabellen-klembord";
+import { ThemaKleurKeuze } from "./ThemaKleurKnop";
 import "./tabellen.css";
 
 interface Begin {
@@ -180,8 +182,7 @@ function TabelVenster({
     );
   }
   function onPaste(e: ClipboardEvent) {
-    const tekst = e.clipboardData.getData("text/plain"),
-      html = e.clipboardData.getData("text/html");
+    const { tekst, html } = leesPlakTekst((soort) => e.clipboardData.getData(soort));
     if (!html.includes("<table") && !/[\t\n]/.test(tekst)) return;
     e.preventDefault();
     e.stopPropagation();
@@ -487,6 +488,10 @@ function TabelVenster({
               onChange={(e) => setStijl({ ...stijl, vulling: e.target.value })}
             />
           </label>
+          <ThemaKleurKeuze
+            naam={t("tables.fill")}
+            kies={(vulling) => setStijl({ ...stijl, vulling })}
+          />
           <label>
             {t("tables.border")}
             <input
@@ -495,6 +500,10 @@ function TabelVenster({
               onChange={(e) => setStijl({ ...stijl, rand: e.target.value })}
             />
           </label>
+          <ThemaKleurKeuze
+            naam={t("tables.border")}
+            kies={(rand) => setStijl({ ...stijl, rand })}
+          />
           <label>
             {t("tables.borderWidth")}
             <input

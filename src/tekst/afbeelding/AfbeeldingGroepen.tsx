@@ -28,6 +28,7 @@ import {
   zetPositie,
   type BeeldPlek,
 } from "./opdrachten";
+import { tekstbreedte } from "./neerzetten";
 import {
   EMU_PER_CM,
   ONDERSTEUNDE_BEELDEN,
@@ -56,7 +57,7 @@ function leesVergrendeld() {
 }
 
 /** Leest een gekozen beeldbestand als data-URL met zijn pixelmaat. */
-async function leesBeeld(file: File) {
+export async function leesBeeld(file: File) {
   if (!ONDERSTEUNDE_BEELDEN.includes(file.type)) throw new Error(i18next.t("writer:picture.errors.unsupported"));
   if (file.size > 25 * 1024 * 1024) throw new Error(i18next.t("writer:picture.errors.tooLarge", { size: "25 MB" }));
   const bytes = new Uint8Array(await file.arrayBuffer());
@@ -124,11 +125,7 @@ export function AfbeeldingGroepen() {
       const e = engine(r);
       const huidig = afbeeldingStaat(r);
       const natuurlijk = metGrootte ? await natuurlijkeMaat(huidig?.attrs.src) : null;
-      const sectie = e.ref.getDocument()?.package.document.finalSectionProperties as
-        | { pageWidth?: number; marginLeft?: number; marginRight?: number }
-        | undefined;
-      const tekstbreedte = sectie?.pageWidth ? (sectie.pageWidth - (sectie.marginLeft ?? 1440) - (sectie.marginRight ?? 1440)) / 15 : 600;
-      opnieuwInstellen(r, metGrootte, natuurlijk, tekstbreedte);
+      opnieuwInstellen(r, metGrootte, natuurlijk, tekstbreedte(e.ref));
     });
   }
 

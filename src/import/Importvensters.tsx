@@ -429,6 +429,67 @@ export function WachtwoordVenster({
   );
 }
 
+/** Vraagt of een zeer grote werkmap toch geopend moet worden. */
+export function GroteWerkmapVenster({
+  naam,
+  mb,
+  cellen,
+  bevestig,
+  annuleer,
+}: {
+  naam: string;
+  mb: number;
+  /** Geschat aantal cellen; 0 = onbekend. */
+  cellen: number;
+  bevestig: () => void;
+  annuleer: () => void;
+}) {
+  const { t } = useTranslation(["import", "common"]);
+  return (
+    <Venster
+      titel={t("largeWorkbook.title")}
+      smal
+      annuleer={annuleer}
+      acties={
+        <>
+          <button
+            type="button"
+            className="werkruimte-knop"
+            data-autofocus
+            onClick={annuleer}
+          >
+            {t("common:cancel")}
+          </button>
+          <button
+            type="button"
+            className="werkruimte-knop is-primair"
+            onClick={bevestig}
+          >
+            {t("largeWorkbook.openAnyway")}
+          </button>
+        </>
+      }
+    >
+      <p className="importvenster-uitleg">
+        <Trans
+          t={t}
+          i18nKey={
+            cellen
+              ? "largeWorkbook.explanationCells"
+              : "largeWorkbook.explanation"
+          }
+          values={{
+            name: naam,
+            size: formatGetal(mb),
+            cells: formatGetal(cellen),
+          }}
+          components={{ b: <b /> }}
+        />
+      </p>
+    </Venster>
+  );
+}
+
 type Vraag =
   | {
       soort: "csv";
@@ -442,6 +503,13 @@ type Vraag =
       naam: string;
       fout?: string;
       antwoord: (wachtwoord: string | null) => void;
+    }
+  | {
+      soort: "groot";
+      naam: string;
+      mb: number;
+      cellen: number;
+      antwoord: (openen: boolean) => void;
     };
 
 /**
@@ -461,6 +529,13 @@ export function useImportvragen() {
     (naam: string, fout?: string) =>
       new Promise<string | null>((antwoord) =>
         setVraag({ soort: "wachtwoord", naam, fout, antwoord }),
+      ),
+    [],
+  );
+  const vraagGroot = useCallback(
+    (naam: string, mb: number, cellen: number) =>
+      new Promise<boolean>((antwoord) =>
+        setVraag({ soort: "groot", naam, mb, cellen, antwoord }),
       ),
     [],
   );
@@ -485,6 +560,14 @@ export function useImportvragen() {
         bevestig={(w) => beantwoord(vraag.antwoord, w)}
         annuleer={() => beantwoord(vraag.antwoord, null)}
       />
+    ) : vraag?.soort === "groot" ? (
+      <GroteWerkmapVenster
+        naam={vraag.naam}
+        mb={vraag.mb}
+        cellen={vraag.cellen}
+        bevestig={() => beantwoord(vraag.antwoord, true)}
+        annuleer={() => beantwoord(vraag.antwoord, false)}
+      />
     ) : null;
-  return { vraagCsv, vraagWachtwoord, venster, open: vraag !== null };
+  return { vraagCsv, vraagWachtwoord, vraagGroot, venster, open: vraag !== null };
 }

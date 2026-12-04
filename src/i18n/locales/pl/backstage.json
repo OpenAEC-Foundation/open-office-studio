@@ -131,7 +131,7 @@
     "sourceAutomatic": "wykryte automatycznie",
     "profileSafe": "bezpieczny profil: makra wyłączone",
     "profileOwn": "własny profil",
-    "runtimeMissing": "The included office runtime is missing or unusable. Reinstall the complete desktop app, or choose your own LibreOffice program.",
+    "runtimeMissing": "Nie znaleziono środowiska biurowego (LibreOffice). Formaty wymagające tego środowiska są niedostępne.",
     "chooseConverter": "Wybierz program do konwersji",
     "format": "Format",
     "groups": {
@@ -179,6 +179,7 @@
     "pages": "Strony",
     "rangePlaceholder": "wszystkie lub np. 1-3,5",
     "bookmarks": "Nagłówki jako zakładki",
+    "compressImages": "Kompresuj obrazy (zmniejsz duże obrazy do najwyżej {{max}} px)",
     "printRoute": "Bez środowiska biurowego PDF powstaje przez Drukuj: w oknie drukowania wybierz drukarkę <strong>Zapisz jako PDF</strong> (Windows: „Microsoft Print to PDF”). Układ odpowiada widokowi w edytorze.",
     "untitled": "Bez tytułu",
     "copyInfo": "To jest kopia w innym formacie. Dokument pozostaje oznaczony jako zmieniony, dopóki nie zapiszesz go jako .{{ext}}.",
@@ -386,8 +387,7 @@
           "keeps": "Editable Office source stored in an IFCX file; password protection encrypts the embedded source."
         }
       }
-    },
-    "sourceBundled": "included with the app"
+    }
   },
   "saveResult": {
     "saved": "Zapisano: {{path}}",
@@ -493,5 +493,11 @@
     "commentsNone": "Do not print",
     "commentsAtEnd": "At the end of the sheet",
     "commentsDisplayed": "Visible notes as displayed on the sheet"
+  },
+  "templates": {
+    "mineFolder": "Moje szablony (folder)",
+    "organisation": "Organizacja",
+    "saveInFolder": "Zapisz w moim folderze szablonów",
+    "savedInFolder": "Szablon „{{name}}” zapisano w folderze szablonów."
   }
 }

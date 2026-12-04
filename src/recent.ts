@@ -1,9 +1,12 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { leesInstellingen, useInstellingen } from "./instellingen";
 
 /**
  * Recente bestanden.
  *
- * - **Desktop:** Rust bewaart hooguit 20 paden in de app-gegevensmap
+ * Hoeveel er blijven staan is een voorkeur (`recent.limiet`, 5 tot 50).
+ *
+ * - **Desktop:** Rust bewaart hooguit 50 paden in de app-gegevensmap
  *   (`src-tauri/src/recent.rs`). De webview krijgt per bestand een id, naam,
  *   map, extensie, datum, vastgezet en of het nog bestaat. Openen gaat met het
  *   id via de route van de systeembestanden (dus ook met een pad-token voor
@@ -25,7 +28,6 @@ export interface RecentBestand {
   bestaat: boolean;
 }
 
-export const MAX_RECENT = 20;
 const SLEUTEL = "openaec-office-recent";
 const desktop =
   typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
@@ -41,21 +43,29 @@ export function sorteer<T extends { vast?: boolean; datum: number }>(
   );
 }
 
-/** Zelfde regels als in Rust: geen dubbelen, vastgezette blijven, samen hooguit 20. */
+/** Vastgezette blijven altijd staan; de rest vult aan tot samen hooguit `limiet`. Verwacht een gesorteerde lijst. */
+export function beperk<T extends { vast?: boolean }>(lijst: T[], limiet: number): T[] {
+  const ruimte = Math.max(0, limiet - lijst.filter((i) => i.vast).length);
+  let los = 0;
+  return lijst.filter((i) => i.vast || ++los <= ruimte);
+}
+
+/** Zelfde regels als in Rust: geen dubbelen, vastgezette blijven, samen hooguit de ingestelde limiet. */
 export function voegToe(
   lijst: Opgeslagen[],
   naam: string,
   datum: number,
+  limiet = leesInstellingen().recent.limiet,
 ): Opgeslagen[] {
   const sleutel = naam.toLowerCase();
   const vast = lijst.some((i) => i.naam.toLowerCase() === sleutel && i.vast);
-  const nieuw = sorteer([
-    ...lijst.filter((i) => i.naam.toLowerCase() !== sleutel),
-    { naam, datum, vast },
-  ]);
-  const ruimte = Math.max(0, MAX_RECENT - nieuw.filter((i) => i.vast).length);
-  let los = 0;
-  return nieuw.filter((i) => i.vast || ++los <= ruimte);
+  return beperk(
+    sorteer([
+      ...lijst.filter((i) => i.naam.toLowerCase() !== sleutel),
+      { naam, datum, vast },
+    ]),
+    limiet,
+  );
 }
 
 let browserLijst: Opgeslagen[] | undefined;
@@ -120,7 +130,10 @@ async function invoke<T>(opdracht: string, args?: Record<string, unknown>) {
 }
 
 export function useRecent() {
-  const [lijst, setLijst] = useState<RecentBestand[]>([]);
+  const [alles, setLijst] = useState<RecentBestand[]>([]);
+  const { limiet } = useInstellingen().recent;
+  // Een lagere limiet verbergt de oudste; de opslag krimpt bij het volgende bestand.
+  const lijst = useMemo(() => beperk(alles, limiet), [alles, limiet]);
   const ververs = useCallback(() => {
     if (!desktop) {
       setLijst(sorteer(leesBrowser()).map(alsBestand));

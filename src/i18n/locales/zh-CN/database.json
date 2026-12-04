@@ -77,6 +77,10 @@
       "buildFailed": "无法生成工作副本：{{error}} 您现在以只读方式查看数据库。",
       "createFailed": "无法创建数据库：{{error}}",
       "exportFailed": "导出失败：{{error}}",
+      "importFailed": "导入失败：{{error}}",
+      "csvEmpty": "CSV 文件不包含数据。",
+      "linkFailed": "读取链接的文件失败：{{error}}",
+      "linkEmpty": "文件不包含数据。",
       "saveFailed": "无法保存工作副本：{{error}}",
       "formNotReadable": "窗体“{{name}}”存在于 Access 原始文件中，但无法读取 Access 窗体设计。请通过“创建 › 窗体设计”创建同名窗体，VBA 模块 Form_{{name}} 随后将与其关联。",
       "formMissing": "工作副本中不存在窗体“{{name}}”。",
@@ -110,7 +114,11 @@
       "moduleSaved": "已在工作副本中保存模块“{{name}}”。",
       "moduleDeleted": "已从工作副本中删除模块“{{name}}”。",
       "tableDeleted": "已从工作副本中删除表“{{name}}”。",
-      "tableCreated": "已创建表“{{name}}”。"
+      "tableCreated": "已创建表“{{name}}”。",
+      "csvImported": "已将‘{{file}}’导入为表‘{{name}}’：{{rows}} 行，{{fields}} 个字段。",
+      "linked": "已将‘{{file}}’链接为表‘{{name}}’：{{rows}} 行。",
+      "linkRefreshed": "已从‘{{file}}’刷新‘{{name}}’：{{rows}} 行。",
+      "unlinked": "‘{{name}}’现在是独立的表；与‘{{file}}’的链接已移除。"
     },
     "exportKind": {
       "export": "导出",
@@ -148,6 +156,7 @@
       "label": "数据库对象",
       "noDatabase": "未打开数据库",
       "noTables": "尚无表",
+      "linkedFiles": "链接的文件",
       "noQueries": "没有已保存的查询",
       "noForms": "尚无窗体",
       "noReports": "尚无报表",
@@ -187,9 +196,21 @@
     "table": {
       "fromAccess": "表 · 来自 Access",
       "inCopy": "表 · 位于工作副本中",
+      "linked": "链接的文件 · 只读 · {{file}}",
+      "unlink": "取消链接",
       "view": "视图",
       "data": "数据",
       "design": "设计"
+    },
+    "link": {
+      "title": "链接‘{{file}}’",
+      "name": "表名",
+      "sheet": "工作表",
+      "delimiter": "分隔符",
+      "delimiterAuto": "自动",
+      "delimiterTab": "制表符",
+      "header": "第一行包含字段名",
+      "nameTaken": "此名称已被使用或包含不允许的字符（[ ] ` \"）。"
     },
     "newTable": "新建表",
     "query": {
@@ -227,6 +248,7 @@
       "noUploads": "不上传 · 仅在请求时运行 VBA"
     },
     "fileInput": "选择数据库或工作副本",
+    "csvInput": "选择 CSV 文件",
     "closeMessage": "关闭消息",
     "less": "收起",
     "more": "更多",
@@ -292,6 +314,12 @@
     "export": "导出",
     "csv": "CSV",
     "csvTitle": "将当前表或查询结果导出为 CSV",
+    "import": "导入",
+    "importCsvTitle": "将 CSV 文件导入为新表",
+    "link": "链接",
+    "linkFile": "文件",
+    "linkFileTitle": "链接 CSV 或电子表格文件…",
+    "refreshLinksTitle": "重新读取所有链接的文件",
     "sqlite": "SQLite",
     "sqliteTitle": "将工作副本导出为 SQLite 文件",
     "source": "源代码 (.sql/.bas)",
@@ -621,6 +649,17 @@
       "chooseTables": "请选择两个表。",
       "chooseFields": "请在两侧各选择一个字段。",
       "selfReference": "字段不能引用自身。"
+    },
+    "diagram": {
+      "view": "视图",
+      "list": "列表",
+      "diagram": "图表",
+      "label": "关系图",
+      "zoomIn": "放大",
+      "zoomOut": "缩小",
+      "fit": "适应",
+      "export": "导出为图像",
+      "hint": "拖动表可移动它，拖动背景可平移视图。按住 Ctrl 并滚动鼠标滚轮可缩放。"
     }
   },
   "tableView": {
@@ -638,6 +677,10 @@
     "searchPlaceholder": "搜索文本字段…",
     "addRow": "添加行",
     "refresh": "刷新",
+    "undo": "撤消",
+    "redo": "重做",
+    "undoFailed": "撤消失败：{{error}}",
+    "redoFailed": "重做失败：{{error}}",
     "newRow": "新行",
     "automatic": "（自动）",
     "datePlaceholder": "日-月-年",
@@ -667,7 +710,9 @@
       "deleted": "字段“{{field}}”已删除",
       "added": "字段“{{field}}”已添加",
       "keySet": "主键已设置为（{{fields}}）",
-      "keyRemoved": "主键已删除"
+      "keyRemoved": "主键已删除",
+      "indexSet": "已设置 “{{field}}” 的索引",
+      "indexRemoved": "已删除 “{{field}}” 的索引"
     },
     "changeType": {
       "title": "更改数据类型",
@@ -697,6 +742,7 @@
       "length": "{{field}} 的长度",
       "required": "{{field}} 为必填项",
       "default": "{{field}} 的默认值",
+      "index": "{{field}} 的索引",
       "apply": "应用对 {{field}} 的更改",
       "revert": "撤消对 {{field}} 的更改",
       "delete": "删除 {{field}}",
@@ -714,7 +760,13 @@
       "length": "长度",
       "required": "必需",
       "default": "默认值",
+      "index": "索引",
       "actions": "操作"
+    },
+    "indexed": {
+      "none": "无",
+      "duplicates": "有（有重复）",
+      "unique": "有（无重复）"
     },
     "originAccess": "取自 Access 原始文件",
     "originWorkingCopy": "在工作副本中创建",
@@ -753,6 +805,10 @@
       "controlMethodUnsupported": "（暂）不支持控件“{{control}}”的方法“{{method}}”。"
     },
     "loadFailed": "窗体无法加载其数据：{{error}}",
+    "listLoadFailed": "无法加载 {{field}} 的选项：{{error}}",
+    "subformSaveFirst": "请先保存此记录；之后即可在此处添加相关行。",
+    "subformCell": "{{field}}，第 {{row}} 行",
+    "subformDeleteRow": "删除第 {{row}} 行",
     "toolbar": "窗体",
     "datasheet": "数据表",
     "design": "设计",
@@ -778,7 +834,9 @@
       "invalidControlName": "“{{name}}”不是有效的控件名称（不能包含 ! . [ 或 ]）。",
       "duplicateName": "名称“{{name}}”被使用了多次。",
       "invalidButtonName": "按钮名称“{{name}}”必须以字母开头，且只能包含字母、数字和 _。",
-      "empty": "请至少选择一个字段或按钮。"
+      "empty": "请至少选择一个字段或按钮。",
+      "listIncomplete": "{{field}} 的下拉列表不完整：请输入选项，或选择一个表和一个值字段。",
+      "subformIncomplete": "子窗体“{{name}}”不完整：请选择表、链接字段以及至少一个要显示的字段。"
     }
   },
   "formDesigner": {
@@ -814,7 +872,27 @@
     "buttonHint": "单击按钮时，会运行窗体模块中的 VBA 过程 {{button}}_Click。",
     "saveForm": "保存窗体",
     "saveAndOpen": "保存并打开",
-    "buttonNamePlaceholder": "[按钮名称]"
+    "buttonNamePlaceholder": "[按钮名称]",
+    "control": "控件",
+    "controlOf": "{{field}} 的控件",
+    "controlTextBox": "文本框",
+    "controlListFixed": "下拉列表（固定列表）",
+    "controlListTable": "下拉列表（来自表）",
+    "listOptions": "{{field}} 的选项，每行一个",
+    "listTable": "包含 {{field}} 选项的表",
+    "listValueField": "{{field}} 的值字段",
+    "listDisplayField": "{{field}} 的显示字段",
+    "chooseTable": "选择表…",
+    "chooseValueField": "值字段…",
+    "chooseDisplayField": "显示字段…",
+    "subforms": "子窗体",
+    "addSubform": "添加子窗体",
+    "subformTable": "子窗体 {{number}} 的表",
+    "subformLabel": "子窗体 {{number}} 的标签",
+    "deleteSubform": "删除子窗体 {{number}}",
+    "subformChildField": "子窗体 {{number}} 的表中的链接字段",
+    "subformParentField": "窗体中用于子窗体 {{number}} 的链接字段",
+    "subformFields": "子窗体 {{number}} 中显示的字段"
   },
   "report": {
     "nameRequired": "请为报表命名。",

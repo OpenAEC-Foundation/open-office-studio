@@ -220,6 +220,23 @@
         "serializationFailed": "The result could not be saved.",
         "roundtripMismatch": "The result did not match the revised version."
       }
+    },
+    "combine": {
+      "open": "Gabungkan…",
+      "title": "Gabungkan dokumen",
+      "intro": "Pilih dokumen asli dan dua atau lebih salinan yang telah ditinjau. Perubahan setiap peninjau menjadi perubahan terlacak atas namanya sendiri dalam satu dokumen baru.",
+      "copies": "Salinan yang ditinjau",
+      "addFiles": "Tambahkan berkas…",
+      "reviewer": "Peninjau {{name}}",
+      "remove": "Hapus {{name}}",
+      "combine": "Gabungkan",
+      "resultName": "Perubahan gabungan",
+      "nothing": "Tidak ada perubahan untuk digabungkan.",
+      "openResult": "Buka hasil",
+      "report": "Hasil per berkas:",
+      "skipped": "Dilewati.",
+      "differences": "Perbedaan dengan dokumen asli: {{number}}.",
+      "conflicts": "Paragraf yang perubahannya tidak dapat disandingkan dengan perubahan peninjau lain dan ditinggalkan: {{number}}."
     }
   },
   "editing": {
@@ -665,6 +682,8 @@
     "title": "List Options",
     "bulletTemplate": "Bullet {{symbol}}",
     "bullets": "Bullets",
+    "customBullet": "Simbol sendiri",
+    "pictureBullet": "Gambar sebagai butir…",
     "numberFormat": "Number format",
     "multilevel": "Multilevel list",
     "numbering": "Numbering",
@@ -676,13 +695,23 @@
     "startAt": "Start at",
     "restartAt": "Restart at",
     "startValue": "Start value",
+    "indentPerLevel": "Inden per tingkat",
+    "levelPositions": "Posisi per tingkat",
+    "textIndent": "Inden teks",
+    "numberPosition": "Posisi nomor",
     "reloadNotice": "A new number format or restart is written to the file. The document is then reloaded; earlier steps can no longer be undone.",
     "notAvailable": "New number formats are not available here.",
+    "headings": "Judul",
+    "numberHeadings": "Nomori judul",
+    "removeHeadingNumbering": "Hapus penomoran judul",
+    "headingsHint": "Menautkan penomoran 1 / 1.1 / 1.1.1 ke gaya judul, sehingga setiap judul diberi nomor. Dokumen kemudian dimuat ulang; langkah sebelumnya tidak dapat lagi dibatalkan.",
     "errors": {
       "noPreviousList": "There is no previous list to continue.",
       "unknownFormat": "Unknown list format.",
       "notInList": "Place the cursor in a list first to restart numbering.",
-      "numberingMissing": "The numbering of this list is not in the document."
+      "numberingMissing": "The numbering of this list is not in the document.",
+      "noHeadingStyles": "Dokumen ini tidak memiliki gaya judul untuk dinomori.",
+      "pictureUnsupported": "Pilih gambar PNG, JPEG, atau GIF."
     }
   },
   "menu": {
@@ -917,6 +946,10 @@
       "updateHint": "Update the table of contents: page numbers only or the entire table",
       "defaultTitle": "Table of Contents",
       "shortTitle": "Contents",
+      "listOfFigures": "Daftar gambar",
+      "listOfTables": "Daftar tabel",
+      "captionListHint": "Satu baris per keterangan dengan nomor halaman; daftar yang sudah ada diperbarui",
+      "noCaptions": "Tidak ada keterangan yang ditemukan. Sisipkan keterangan lalu perbarui daftar.",
       "noHeadings": "No headings found. Give titles a heading style (Heading 1, Heading 2 …) and update the table of contents.",
       "dialog": {
         "title": "Table of Contents",
@@ -1040,6 +1073,8 @@
       "tocUpToDate": "The table of contents is already up to date.",
       "tocPageNumbersUpdated": "Table of contents page numbers updated",
       "tocUpdated": "Table of contents updated",
+      "captionListInserted": "Daftar disisipkan",
+      "captionListUpdated": "Daftar diperbarui",
       "tocRemoved": "Table of contents removed",
       "footnoteInserted": "Footnote inserted",
       "endnoteInserted": "Endnote inserted",
@@ -1067,6 +1102,7 @@
       "columnBreakBodyOnly": "A column break can only be inserted in the main text.",
       "tocExists": "This document already has a table of contents. Use ‘Update Table’ or remove it first.",
       "tocBodyOnly": "A table of contents can only be inserted in the main text. Place the cursor in the text.",
+      "captionListBodyOnly": "Daftar hanya dapat ditempatkan di teks utama. Letakkan kursor di dalam teks.",
       "noToc": "This document has no table of contents.",
       "pageNumberUseCursor": "For the current position, use inserting at the cursor.",
       "noSectionForPageNumber": "There is no section to put the page number in.",
@@ -1602,6 +1638,8 @@
       "alignBottom": "Bottom",
       "alignBottomTip": "Align cell contents to the bottom",
       "cellMargins": "Cell Margins",
+      "wrap": "Pembungkusan teks",
+      "wrapTip": "Alirkan teks di sekeliling tabel dan pilih posisi tabel",
       "sort": "Sort",
       "sortTip": "Sort rows by one or more columns",
       "repeatHeader": "Repeat Header Rows",
@@ -1636,6 +1674,16 @@
       "bottom": "Bottom",
       "left": "Left",
       "right": "Right"
+    },
+    "wrap": {
+      "title": "Pembungkusan teks di sekeliling tabel",
+      "none": "Tidak ada",
+      "around": "Sekeliling",
+      "position": "Posisi horizontal (relatif terhadap margin)",
+      "left": "Kiri",
+      "center": "Tengah",
+      "right": "Kanan",
+      "distance": "Jarak dari teks di sekitarnya"
     },
     "sort": {
       "title": "Sort",

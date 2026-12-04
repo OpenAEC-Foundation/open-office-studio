@@ -98,3 +98,26 @@ export function schuifStand(breedte: number) {
   const b = Math.max(MINIATUUR.min, Math.min(MINIATUUR.max, breedte));
   return Math.round((Math.log(b / MINIATUUR.min) / Math.log(MINIATUUR.max / MINIATUUR.min)) * 100);
 }
+
+/** De tegels van aangrenzende rijen kunnen in verschillende secties staan. */
+export function verticaleBuur(
+  tegels: { index: number; top: number; x: number }[],
+  index: number,
+  richting: number,
+) {
+  const hier = tegels.find((tegel) => tegel.index === index);
+  if (!hier) return index;
+  let rijAfstand = Infinity;
+  let kolomAfstand = Infinity;
+  let doel = index;
+  for (const tegel of tegels) {
+    const dy = richting * (tegel.top - hier.top);
+    const dx = Math.abs(tegel.x - hier.x);
+    if (dy > 1 && (dy < rijAfstand - 1 || (Math.abs(dy - rijAfstand) <= 1 && dx < kolomAfstand))) {
+      rijAfstand = dy;
+      kolomAfstand = dx;
+      doel = tegel.index;
+    }
+  }
+  return doel;
+}

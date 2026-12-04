@@ -68,6 +68,8 @@
     "selectData": "Velg data",
     "layout": "Oppsett",
     "titleAndLegend": "Tittel og forklaring",
+    "location": "Plassering",
+    "moveToOwnSheet": "Flytt til eget ark",
     "delete": "Slett",
     "deleteChart": "Slett diagram",
     "withShortcut": "{{name}} · {{shortcut}}"
@@ -109,6 +111,13 @@
     "horizontalAxis": "Vannrett akse",
     "verticalAxis": "Loddrett akse",
     "secondaryAxis": "Sekundærakse",
+    "axes": "Akser",
+    "secondaryAxisSeries": "Serier på sekundæraksen",
+    "axisMin": "Minimum",
+    "axisMax": "Maksimum",
+    "axisMajorUnit": "Hovedenhet",
+    "axisNumberFormat": "Tallformat",
+    "axisAutomatic": "Automatisk",
     "format": "Format",
     "legend": "Forklaring",
     "gridlines": "Rutenett",
@@ -125,7 +134,13 @@
       "categories_other": "{{n}} kategorier",
       "text": "{{series}} · {{categories}}",
       "withSheet": "{{series}} · {{categories}} · {{sheet}}"
-    }
+    },
+    "colors": "Farger",
+    "colorFor": "Farge for {{name}}",
+    "themeColor": "Temafarge {{color}}",
+    "paletteColor": "Palettfarge {{color}}",
+    "customColor": "Annen farge for {{name}}",
+    "colorAutomatic": "Automatisk"
   },
   "legend": {
     "bottom": "Nederst",
@@ -183,6 +198,7 @@
     "scatterNeedsNumbers": "Et punktdiagram trenger tall som X-verdier i første kolonne eller rad.",
     "titleTooLong": "Titler kan være maksimalt {{max}} tegn lange.",
     "invalidColor": "Fargen ‘{{color}}’ er ikke en gyldig farge.",
+    "invalidAxis": "Akseinnstillingene er ikke gyldige: minimum må være mindre enn maksimum, og hovedenheten må være større enn null.",
     "noNumericColumn": "Ingen av kolonnene i området inneholder tall, så det er ingenting å tegne. Velg et område med minst én kolonne med tall, eller sett ‘Serier i’ til rader.",
     "noNumericRow": "Ingen av radene i området inneholder tall, så det er ingenting å tegne. Velg et område med minst én rad med tall, eller sett ‘Serier i’ til kolonner.",
     "chooseSeries": "Velg minst én serie for diagrammet.",
@@ -238,8 +254,12 @@
       "noShapeTree": "Lysbildet har ikke noe figurtre.",
       "chartRemoved": "Diagrammet finnes ikke lenger i dokumentet.",
       "chartNotFound": "Fant ikke diagrammet.",
+      "alreadyChartSheet": "Dette diagrammet ligger allerede på et eget ark.",
       "cannotRemove": "Diagramobjektet kan ikke fjernes."
     }
+  },
+  "chartSheet": {
+    "noPreview": "Dette diagrammet kan ikke vises her."
   },
   "read": {
     "reasons": {

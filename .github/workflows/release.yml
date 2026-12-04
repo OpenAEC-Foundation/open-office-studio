@@ -121,12 +121,6 @@ jobs:
           sudo python3 scripts/gebruik-ubuntu-hoofdarchief.py /etc/apt
           sudo apt-get update && sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf squashfs-tools poppler-utils webkit2gtk-driver xvfb
       - run: pnpm install --frozen-lockfile
-      - name: Cache van de vastgepinde kantoorruntime
-        uses: actions/cache@v4
-        with:
-          path: .local/kantoorruntime-cache
-          key: kantoorruntime-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('assets/kantoorruntime.json') }}
-          restore-keys: kantoorruntime-${{ runner.os }}-${{ runner.arch }}-
       # Extra open lettertypen (assets/lettertypen.json): bewaard per manifestversie,
       # zodat een build zonder netwerk naar GitHub ook werkt.
       - name: Lettertypencache
@@ -143,12 +137,19 @@ jobs:
           key: woordenboeken-${{ hashFiles('assets/woordenboeken.json') }}
       - run: node scripts/haal-woordenboeken.mjs
       - run: pnpm versie:check
-      - name: Vastgelegde versleutelde proefbestanden ophalen
-        run: node scripts/corpus-download.mjs docs/tests/versleuteling-manifest.json
-      - run: pnpm test
-      - run: python -m unittest discover -s tests -v
-      - run: node scripts/test-kantoor-engines.mjs
-      - run: pnpm test:opdrachten
+      - name: Fetch encryption and database test fixtures
+        if: runner.os == 'Linux'
+        run: |
+          node scripts/corpus-download.mjs docs/tests/versleuteling-manifest.json
+          node scripts/corpus-download.mjs docs/tests/smoke-manifest.json
+      - if: runner.os == 'Linux'
+        run: pnpm test
+      - if: runner.os == 'Linux'
+        run: python -m unittest discover -s tests -v
+      - if: runner.os == 'Linux'
+        run: node scripts/test-kantoor-engines.mjs
+      - if: runner.os == 'Linux'
+        run: pnpm test:opdrachten
       - name: Windows-loader voorbereiden
         if: runner.os == 'Windows'
         shell: pwsh
@@ -305,8 +306,8 @@ jobs:
             ControleerApp "dist-installers/$($studio.sleutel)" $studio.naam $studio.programma
           }
       # De .app uit de DMG: handtekening, Gatekeeper en het geniete notarisatieticket.
-      - name: Handtekening en notarisatie controleren (macOS)
-        if: runner.os == 'macOS' && env.MAC_SIGN == 'true'
+      - name: DMG-inhoud en ondertekening controleren (macOS)
+        if: runner.os == 'macOS'
         run: |
           set -euo pipefail
           for bundel in dist-installers/*; do
@@ -320,10 +321,15 @@ jobs:
             cp -R "$app" "$RUNNER_TEMP/controle/"
             hdiutil detach "$koppel"
             app="$RUNNER_TEMP/controle/$(basename "$app")"
-            codesign --verify --deep --strict --verbose=2 "$app"
-            spctl --assess --type execute --verbose=4 "$app"
-            xcrun stapler validate "$app"
+            python scripts/controleer_pakketinhoud.py "$app"
+            if [[ "$MAC_SIGN" == true ]]; then
+              codesign --verify --deep --strict --verbose=2 "$app"
+              spctl --assess --type execute --verbose=4 "$app"
+              xcrun stapler validate "$app"
+            fi
           done
+      - name: Writer, Spreadsheet en Presentation bewerken, opslaan en heropenen
+        run: pnpm test:engines
       - name: Linux-installers werkelijk uitpakken en controleren
         if: runner.os == 'Linux'
         run: |
@@ -344,24 +350,6 @@ jobs:
             python scripts/controleer-installers.py --platform windows --programma $studio.programma --bundels "dist-installers/$($studio.sleutel)" --rapport ".local/pakketcontrole-$($studio.sleutel)-Windows.json"
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
-      - name: Meet- en inhoudscontrole voor de meegeleverde runtime
-        run: python -m pip install -r scripts/requirements-runtime-probe.txt
-      - name: Standaardinstaller controleren met uitsluitend de private runtime
-        if: runner.os != 'Linux'
-        run: node scripts/proef-gebundelde-runtime.mjs dist-installers/office
-      - name: Linux native WebKit-interface en private installer controleren
-        if: runner.os == 'Linux'
-        run: |
-          cargo install tauri-driver --version 2.1.0 --locked
-          xvfb-run -a node scripts/proef-gebundelde-runtime.mjs dist-installers/office
-      - name: Runtimebewijs bewaren
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: gebundelde-runtime-uitgave-${{ matrix.label }}
-          path: .local/gebundelde-runtime-proef
-          include-hidden-files: true
-          if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         with:
           name: uitgave-${{ matrix.label }}
@@ -385,12 +373,13 @@ jobs:
     permissions:
       contents: write
     steps:
-      # Alleen het script voor het updatemanifest.
+      # Release notes and scripts used to assemble and verify the downloads.
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
             scripts
             assets
+            docs/release-notes
       - uses: actions/download-artifact@v4
         with:
           path: artefacten
@@ -444,6 +433,11 @@ jobs:
           TAG: v${{ needs.versie.outputs.versie }}
           VERSIE: ${{ needs.versie.outputs.versie }}
         run: |
+          notes="docs/release-notes/$TAG.md"
+          if [[ -f "$notes" ]]; then
+            description=(--notes-file "$notes")
+          else
+            description=(--notes "Open Office Studio $VERSIE. Download the signed Windows x64 installer, the signed and notarized macOS Apple Silicon DMG, or a Linux x64 AppImage or DEB. Package verification reports and SHA256SUMS are attached.")
+          fi
           gh release create "$TAG" uitgave/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease \
-            --title "Open Office Studio $VERSIE" \
-            --notes "Development release $VERSIE: Open Office Studio, Open Writer Studio, Open Spreadsheet Studio, Open Presentation Studio, Open Email Studio, Open Notition Studio and Open Database Studio. Each app has its own installer and profile. Windows x64 (signed), macOS Apple Silicon (signed and notarized), Linux x64 (DEB and AppImage). Package verification reports and SHA256SUMS are attached. See the verification records for limitations and remaining coverage."
+            --title "Open Office Studio $VERSIE" "${description[@]}"

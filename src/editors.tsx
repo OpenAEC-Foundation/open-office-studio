@@ -1,10 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { DocxEditor, type DocxEditorRef } from "@betteroffice/docx-react";
 import { configureDefaultFonts } from "@betteroffice/docx/layout";
 import { XlsxEditor, type XlsxEditorApi } from "@betteroffice/xlsx-react";
 import { PptxEditor, type PptxEditorApi } from "@betteroffice/pptx-react";
 import { PresentatieOpenwijze } from "./presentatie/PresentatieOpenwijze";
 import { werkDianummersBij } from "./presentatie/dianummers";
+import { useAfbeeldingNeerzetten } from "./presentatie/useAfbeeldingNeerzetten";
+import { usePresentatieKlembord } from "./presentatie/useKlembord";
 import { metRijkeNotities } from "./presentatie/notitiesSessie";
 import { RijkeNotitiesPaneel } from "./presentatie/RijkeNotitiesPaneel";
 import type { PptxFontFace } from "@betteroffice/pptx";
@@ -25,6 +27,7 @@ import {
   registreerWijziging,
 } from "./lint/editorApi";
 import { bereidStructuurBeveiliging } from "./rekenblad/structuurbeveiliging";
+import { registreerWerkmap } from "./rekenblad/bladNaarWerkmap";
 import { installeerValidatie } from "./rekenblad/gegevensvalidatie";
 import { laadTabellen } from "./rekenblad/tabellen";
 import { bereidTabelweergave } from "./rekenblad/tabelweergave";
@@ -33,6 +36,7 @@ import { installeerBladBeveiliging, installeerBeveiligdeSelectie } from "./reken
 import { bereidVoorwaardelijkeWeergave } from "./rekenblad/voorwaardelijke-weergave";
 import { bereidBladEigenschappen } from "./rekenblad/bladEigenschappen";
 import { bereidGroepen } from "./rekenblad/groepsbediening";
+import { installeerBladgroep } from "./rekenblad/bladgroep";
 import { metBeginregio } from "./rekenblad/werkmapregio";
 import { intlLocale } from "./i18n/config";
 import { useHerladen } from "./grafieken/ui/herladen";
@@ -40,17 +44,21 @@ import { laadFiltersUitBestand, maakRekenbladLaag } from "./lint/rekenblad-laag"
 import { werkboekBytes } from "./lint/rekenblad-filter";
 import { bereidRasterWeergave } from "./rekenblad/rasterWeergave";
 import { laadCelnotities, metCelnotitieAnkers } from "./rekenblad/celnotitieAnkers";
+import { controleerDocumentbehoud } from "./tekst/behoud/onderdelen";
 import { werkEigenschappenBij } from "./tekst/info/opslaan";
 import { registreerVeldNaam, werkDocumentVeldenBij } from "./tekst/veldenDocument/opdrachten";
 import type { Serialiseerder } from "./opslag";
 import { koppelEditor } from "./export/editorKoppeling";
+import { registreerActieveEditor } from "./assistent/actieveEditor";
 import { lettertypeModule } from "./lettertypen/provider";
-import { laadSysteemLettertypen } from "./lettertypen/systeem";
 import { lettertypeBasis } from "./lettertypen/catalogus";
 import { DocumentLettertypen } from "./lettertypen/context";
 import { tekstSelectiePlugin } from "./lettertypen/koppeling";
 import { installeerFontCitering } from "./lettertypen/canvasFont";
 import { useTekstSpelling } from "./spelling/tekst/useTekstSpelling";
+import { vergeetSplitsing } from "./rekenblad/splitsing";
+import { SplitsVenster } from "./rekenblad/SplitsVenster";
+import { laadSplitsing } from "./rekenblad/splitsingBestand";
 import { useRekenbladSpelling } from "./spelling/rekenblad/useRekenbladSpelling";
 import { usePresentatieSpelling } from "./spelling/presentatie/usePresentatieSpelling";
 import { TEKST_PLUGINS } from "./tekst/gedeeld/markering";
@@ -61,7 +69,9 @@ import { leesBewaardeInstellingen } from "./instellingen";
 import { noteerNieuweOpmerkingInitialen } from "./tekst/opmerkingen/initialen";
 import { herstelLijstvervolg } from "./tekst/lijst/vervolg";
 import { laadTekenobjecten, metTekenAnkers } from "./rekenblad/tekenAnkers";
+import { laadGrafiekbladen } from "./grafieken/ui/Grafiekblad";
 import { maakMarkeringenPlugin } from "./tekst/pagina/Markeringen";
+import { maakOpsommingsplaatjesPlugin } from "./tekst/lijst/Opsommingsplaatjes";
 import { bereidTekstOpslagVoor } from "./tekst/gedeeld/opslagvoorbereiding";
 import { useSamen, useSamenVerbinding } from "./samen/samen";
 import { SamenStatus } from "./samen/SamenStatus";
@@ -78,20 +88,21 @@ configureDefaultFonts({
   fonts: lettertypeModule,
   baseUrl: lettertypeBasis(),
 });
-void laadSysteemLettertypen();
 // "Source Serif 4" e.d. alleen geldig tussen aanhalingstekens op het canvas.
 installeerFontCitering();
 export type Soort = "docx" | "xlsx" | "pptx";
 export interface EditorProps {
+  docs?: import("./docsHost").DocsBestand;
   soort: Soort;
   bytes: Uint8Array;
   naam: string;
   gewijzigd: () => void;
+  kamerRecht?: (alleenLezen: boolean) => void;
   fout: (f: Error) => void;
   /** Melding rechtsonder met een eigen toon; zonder valt het terug op `fout`. */
   melding?: (tekst: string, toon: "info" | "waarschuwing") => void;
   registreer: (opslaan: Serialiseerder | null) => void;
-  opslaan: () => void;
+  opslaan: () => void | Promise<void>;
   bestandsmenu: () => void;
   inactief: boolean;
   /** Onwaar als dit document in een verborgen tabblad staat. */
@@ -114,10 +125,10 @@ export default function OfficeEditor(props: EditorProps) {
   const { t } = useTranslation("shell");
   const docx = useRef<DocxEditorRef>(null);
   // Samen bewerken als de host (de SuperCloud-werkplek) het aanbiedt; anders opent het document gewoon (src/samen).
-  const samen = useSamen(props.naam, props.soort);
+  const samen = useSamen(props.naam, props.soort, props.docs?.id);
   const samenVerbinding = useSamenVerbinding(samen, props.soort);
   const samenKamer = samen.status === "samen" ? samen : null;
-  const meekijken = samenKamer?.kamer.recht === "lezen";
+  const meekijken = !!props.docs?.readOnly || samenKamer?.kamer.recht === "lezen";
   const samenOpties = samenKamer
     ? {
         clientId: samenKamer.clientId,
@@ -136,8 +147,11 @@ export default function OfficeEditor(props: EditorProps) {
   const [liniaal, setLiniaal] = useState(true);
   const [navigatie, setNavigatie] = useState(false);
   const [documentGereed, setDocumentGereed] = useState(false);
+  const splitsSleutel = useId();
+  useEffect(() => () => vergeetSplitsing(splitsSleutel), [splitsSleutel]);
   const rekenbladHost = useRef<HTMLDivElement>(null);
   const presentatieNotitieHost = useRef<HTMLDivElement>(null);
+  const [openFout, zetOpenFout] = useState<{ bytes: Uint8Array; bericht: string } | null>(null);
   const [rekenbladApi, setRekenbladApi] = useState<XlsxEditorApi | null>(null);
   const [diaBreedte, setDiaBreedte] = useState<number>();
   const [presentatieApi, setPresentatieApi] = useState<PptxEditorApi | null>(
@@ -147,6 +161,10 @@ export default function OfficeEditor(props: EditorProps) {
   useEffect(() => () => stopDiaWijzigingen.current?.(), []);
   const recent = useRef(props);
   recent.current = props;
+  const kamerAlleenLezen = samenKamer?.kamer.recht === "lezen";
+  useEffect(() => {
+    recent.current.kamerRecht?.(kamerAlleenLezen);
+  }, [kamerAlleenLezen]);
   const meldEditor = (tekst: string, toon: "info" | "waarschuwing") =>
     recent.current.melding
       ? recent.current.melding(tekst, toon)
@@ -183,7 +201,9 @@ export default function OfficeEditor(props: EditorProps) {
         const bytes = await docx.current.save();
         if (!bytes) throw new Error(i18next.t("shell:errors.documentSaveFailed"));
         // Wachtende eigenschappen uit Bestand › Info gaan mee door het herladen.
-        return werkEigenschappenBij(herladenRecent.current.api, docx.current, new Uint8Array(bytes), false);
+        const uitvoer = await werkEigenschappenBij(herladenRecent.current.api, docx.current, new Uint8Array(bytes), false);
+        controleerDocumentbehoud(herladenRecent.current.bytes, uitvoer);
+        return uitvoer;
       } finally {
         exporteren.current = false;
       }
@@ -248,7 +268,9 @@ export default function OfficeEditor(props: EditorProps) {
     }
   }, [props.soort, props.naam, documentGereed, herladen.sleutel]);
   const markeringenPlugin = useMemo(() => maakMarkeringenPlugin(() => docx.current), []);
-  const tekstPlugins = useMemo(() => [...TEKST_PLUGINS, markeringenPlugin, ...spelling.plugins], [spelling.plugins, markeringenPlugin]);
+  // Afbeelding als opsommingsteken: de engine tekent alleen het terugvalteken (#46).
+  const plaatjesPlugin = useMemo(() => maakOpsommingsplaatjesPlugin(() => docx.current), []);
+  const tekstPlugins = useMemo(() => [...TEKST_PLUGINS, plaatjesPlugin, markeringenPlugin, ...spelling.plugins], [spelling.plugins, markeringenPlugin, plaatjesPlugin]);
   // Tekst: wijzigingen buiten de engine (zoals Bestand › Info) als gewijzigd melden.
   useEffect(
     () => registreerWijziging(herladen.api, () => recent.current.gewijzigd()),
@@ -256,7 +278,17 @@ export default function OfficeEditor(props: EditorProps) {
   );
   // Selectie en huidige dia voor de statusbalk.
   useRekenbladStatus(rekenbladApi, props.zichtbaar !== false);
+  // Andere werkmappen kunnen een blad naar deze werkmap kopiëren (#61); niet bij meekijken.
+  useEffect(
+    () =>
+      rekenbladApi && !meekijken
+        ? registreerWerkmap(rekenbladApi, () => recent.current.naam)
+        : undefined,
+    [rekenbladApi, meekijken],
+  );
   usePresentatieStatus(presentatieApi, props.zichtbaar !== false);
+  useAfbeeldingNeerzetten(presentatieApi, props.zichtbaar !== false, (f) => recent.current.fout(f));
+  usePresentatieKlembord(presentatieApi, herladen.api, props.zichtbaar !== false, (f) => recent.current.fout(f));
   // Opslaan als gebruikt het actieve blad, de huidige dia en het afdrukvenster.
   useEffect(() => {
     if (props.zichtbaar === false) return;
@@ -279,6 +311,18 @@ export default function OfficeEditor(props: EditorProps) {
     presentatieApi,
     herladen.api,
   ]);
+  // De assistent van de SuperCloud-werkplek leest en bewerkt het zichtbare document (src/assistent/appTools.ts).
+  useEffect(() => {
+    if (props.zichtbaar === false) return;
+    return registreerActieveEditor({
+      soort: props.soort,
+      naam: props.naam,
+      alleenLezen: props.inactief || meekijken,
+      tekst: documentGereed ? docx.current : null,
+      rekenblad: rekenbladApi,
+      presentatie: presentatieApi,
+    });
+  }, [props.soort, props.zichtbaar, props.naam, props.inactief, meekijken, documentGereed, rekenbladApi, presentatieApi]);
   const zoomKoppeling = useMemo(
     () => ({
       sleutel: `${props.soort}:${props.naam}:${props.bytes.byteLength}`,
@@ -287,7 +331,7 @@ export default function OfficeEditor(props: EditorProps) {
     [props.soort, props.naam, props.bytes],
   );
   useEffect(() => {
-    if (props.soort !== "docx" || !documentGereed) return;
+    if (props.soort !== "docx" || !documentGereed || meekijken) return;
     let actief = true;
     const ref = docx.current;
     // De eerste pagina kan al getekend zijn vóór de synchrone sessie gereed
@@ -303,9 +347,14 @@ export default function OfficeEditor(props: EditorProps) {
       stopLijstvervolg.current?.();
       stopLijstvervolg.current = null;
     };
-  }, [documentGereed, herladen.sleutel, props.soort]);
+  }, [documentGereed, herladen.sleutel, props.soort, meekijken]);
   useEffect(() => {
     if (props.soort !== "docx" || !documentGereed) return;
+    if (props.docs?.readOnly && !samenKamer) {
+      // Een historische Docs-versie is onveranderlijk. Opslaan als behoudt de oorspronkelijke bytes.
+      props.registreer(async () => props.bytes.slice());
+      return () => props.registreer(null);
+    }
     props.registreer(Object.assign(async () => {
       if (!docx.current?.getDocument())
         throw new Error(i18next.t("shell:errors.documentNotReady"));
@@ -314,7 +363,9 @@ export default function OfficeEditor(props: EditorProps) {
         const bytes = await docx.current.save();
         if (!bytes) throw new Error(i18next.t("shell:errors.documentSaveFailed"));
         // docProps (Bestand › Info, statistieken, bewerkingstijd) bijwerken.
-        return werkEigenschappenBij(herladen.api, docx.current, new Uint8Array(bytes), true);
+        const uitvoer = await werkEigenschappenBij(herladen.api, docx.current, new Uint8Array(bytes), true);
+        controleerDocumentbehoud(herladen.bytes, uitvoer);
+        return uitvoer;
       } finally {
         exporteren.current = false;
       }
@@ -340,7 +391,7 @@ export default function OfficeEditor(props: EditorProps) {
       window.clearTimeout(proef);
       props.registreer(null);
     };
-  }, [documentGereed]);
+  }, [documentGereed, props.docs?.readOnly, props.bytes, samenKamer?.kamer]);
   // Lettertypen van het document: vervangers voor wat hier ontbreekt, met een
   // melding; de presentatie-engine krijgt de lettertypebestanden zelf.
   useEffect(() => {
@@ -354,7 +405,8 @@ export default function OfficeEditor(props: EditorProps) {
       } catch {
         // Zonder inventaris: alleen de standaardvervanging (Calibri → Carlito).
       }
-      if (actief) setDocumentLettertypen(info.namen);
+      if (!actief) return;
+      setDocumentLettertypen(info.namen);
       if (props.soort === "pptx") {
         const faces = await lt.presentatieLettertypen(info);
         if (actief) setFontFaces(faces);
@@ -390,14 +442,18 @@ export default function OfficeEditor(props: EditorProps) {
         // Source XML remains in the package if table metadata cannot be read.
       }
       try {
-        laadCelnotities(api.handle, api.save());
+        laadCelnotities(api.handle, rekenbladBytes);
       } catch {
         // Een onleesbare notitie blokkeert het raster niet.
       }
       bereidBladEigenschappen(api.handle, herladenRecent.current.bytes);
       bereidVoorwaardelijkeWeergave(api.handle);
       bereidGroepen(api.handle, herladenRecent.current.bytes);
+      // Na validatie en beveiliging, zodat die ook de groepsbewerking toetsen.
+      installeerBladgroep(api.handle);
       bereidRasterWeergave(api, herladenRecent.current.bytes, recent.current.naam);
+      // De gesplitste weergave uit het bestand (#60).
+      laadSplitsing(api.handle, splitsSleutel, herladenRecent.current.bytes);
       setRekenbladApi(api);
       const stopWijziging = registreerWijziging(api.handle, () =>
         recent.current.gewijzigd(),
@@ -433,6 +489,7 @@ export default function OfficeEditor(props: EditorProps) {
       });
       laadFiltersUitBestand(api, herladenRecent.current.bytes);
       laadTekenobjecten(api.handle, herladenRecent.current.bytes);
+      laadGrafiekbladen(api.handle, herladenRecent.current.bytes);
       herladenRecent.current.naXlsx(api);
       return () => {
         stopWijziging();
@@ -440,7 +497,7 @@ export default function OfficeEditor(props: EditorProps) {
         props.registreer(null);
       };
     },
-    [props.registreer],
+    [rekenbladBytes, splitsSleutel, props.registreer],
   );
   const gereedPptx = useCallback(
     (nativeApi: PptxEditorApi) => {
@@ -459,14 +516,18 @@ export default function OfficeEditor(props: EditorProps) {
       stopDiaWijzigingen.current = api.handle.onUpdate((_, herkomst) => {
         if (herkomst === "local") recent.current.gewijzigd();
       });
-      props.registreer(async () => {
-        await api.flushPendingInput();
-        return werkDianummersBij(await api.save());
-      });
+      props.registreer(Object.assign(
+        async () => {
+          await api.flushPendingInput();
+          return werkDianummersBij(api.save());
+        },
+        { bereidVoor: () => api.flushPendingInput() },
+      ));
     },
     [props.registreer],
   );
   // Eerst weten of er al een gedeelde stand is: daaruit openen, of uit de bytes.
+  if (samen.status === "geweigerd") return <p role="alert">{t(`collaboration.${samen.reden}`)}</p>;
   if (samen.status === "wachten") return <p className="office-loading">{t("loading.document")}</p>;
   if (props.soort === "docx")
     return (
@@ -476,7 +537,7 @@ export default function OfficeEditor(props: EditorProps) {
           <EditorZichtbaar.Provider value={props.zichtbaar ?? true}>
             <DocxEditor
               legacySyncApi
-              key={herladen.sleutel}
+              key={String(herladen.sleutel) + (meekijken ? "-viewer" : "-editor")}
               ref={docx}
               documentBuffer={herladen.bytes}
               collaboration={
@@ -511,7 +572,7 @@ export default function OfficeEditor(props: EditorProps) {
               rulerUnit="cm"
               onFirstPagePainted={() => {
                 setDocumentGereed(true);
-                herladenRecent.current.naDocx(docx.current);
+                if (!meekijken) herladenRecent.current.naDocx(docx.current);
               }}
               loadingIndicator={
                 <p className="office-loading">{t("loading.document")}</p>
@@ -527,7 +588,7 @@ export default function OfficeEditor(props: EditorProps) {
               // Het tabpaneel blokkeert invoer met inert. Een verborgen editor
               // moet zijn bewerksessie houden: readOnly kiest een viewer zonder
               // de synchrone document-API die het eigen lint gebruikt.
-              toolbar={
+              toolbar={meekijken ? <></> :
                 <TekstRibbon
                   bestand={props.bestandsmenu}
                   liniaal={liniaal}
@@ -538,7 +599,7 @@ export default function OfficeEditor(props: EditorProps) {
                 />
               }
             />
-            {spelling.element}
+            {!meekijken && spelling.element}
             {samenLabel}
           </EditorZichtbaar.Provider>
           </DocumentLettertypen.Provider>
@@ -552,13 +613,24 @@ export default function OfficeEditor(props: EditorProps) {
           <DocumentLettertypen.Provider value={documentLettertypen}>
           <EditorZichtbaar.Provider value={props.zichtbaar ?? true}>
             <div className="office-rekenblad-host" ref={rekenbladHost}>
-              <XlsxEditor
+              {openFout?.bytes === rekenbladBytes && !rekenbladApi ? (
+                <div role="alert" className="office-editorfout">
+                  <p>{t("errors.editorFailed", { error: openFout.bericht })}</p>
+                  <button type="button" onClick={() => zetOpenFout(null)}>
+                    {t("common:retry")}
+                  </button>
+                </div>
+              ) : <XlsxEditor
                 key={herladen.sleutel}
                 legacySyncApi
                 file={rekenbladBytes}
                 plugins={xlsxPlugins}
                 fileName={props.naam}
                 onReady={gereedXlsx}
+                onError={fout => {
+                  if (!rekenbladApi) zetOpenFout({ bytes: rekenbladBytes, bericht: fout.message });
+                  else props.fout(fout);
+                }}
                 onChange={props.gewijzigd}
                 onSave={props.opslaan}
                 i18n={engineTaal.rekenblad}
@@ -576,10 +648,12 @@ export default function OfficeEditor(props: EditorProps) {
                   <RekenbladRibbon
                     bestand={props.bestandsmenu}
                     zoomKoppeling={zoomKoppeling}
+                    splitsSleutel={splitsSleutel}
                   />
                 }
-              />
+              />}
               <RekenbladKoppen host={rekenbladHost} api={rekenbladApi} laag={rekenbladLaag} />
+              <SplitsVenster host={rekenbladHost} api={rekenbladApi} laag={rekenbladLaag} sleutel={splitsSleutel} />
               {rekenbladSpelling.element}
               {samenLabel}
             </div>
@@ -609,7 +683,7 @@ export default function OfficeEditor(props: EditorProps) {
               props.gewijzigd();
             }}
             onError={props.fout}
-            onSave={props.opslaan}
+            onSaveRequest={props.opslaan}
             i18n={engineTaal.dia}
             className="office-presentatie"
             readOnly={props.inactief || meekijken}

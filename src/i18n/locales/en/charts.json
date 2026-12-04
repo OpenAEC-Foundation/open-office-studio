@@ -68,6 +68,8 @@
     "selectData": "Select data",
     "layout": "Layout",
     "titleAndLegend": "Title and legend",
+    "location": "Location",
+    "moveToOwnSheet": "Move to own sheet",
     "delete": "Delete",
     "deleteChart": "Delete chart",
     "withShortcut": "{{name}} · {{shortcut}}"
@@ -109,6 +111,13 @@
     "horizontalAxis": "Horizontal axis",
     "verticalAxis": "Vertical axis",
     "secondaryAxis": "Secondary axis",
+    "axes": "Axes",
+    "secondaryAxisSeries": "Series on the secondary axis",
+    "axisMin": "Minimum",
+    "axisMax": "Maximum",
+    "axisMajorUnit": "Major unit",
+    "axisNumberFormat": "Number format",
+    "axisAutomatic": "Automatic",
     "format": "Format",
     "legend": "Legend",
     "gridlines": "Gridlines",
@@ -125,7 +134,13 @@
       "categories_other": "{{n}} categories",
       "text": "{{series}} · {{categories}}",
       "withSheet": "{{series}} · {{categories}} · {{sheet}}"
-    }
+    },
+    "colors": "Colours",
+    "colorFor": "Colour of {{name}}",
+    "themeColor": "Theme colour {{color}}",
+    "paletteColor": "Palette colour {{color}}",
+    "customColor": "More colours for {{name}}",
+    "colorAutomatic": "Automatic"
   },
   "legend": {
     "bottom": "Bottom",
@@ -183,6 +198,7 @@
     "scatterNeedsNumbers": "A scatter chart needs numbers as X values in the first column or row.",
     "titleTooLong": "Titles can be at most {{max}} characters long.",
     "invalidColor": "Colour ‘{{color}}’ is not a valid colour.",
+    "invalidAxis": "The axis settings are not valid: the minimum must be less than the maximum and the major unit greater than zero.",
     "noNumericColumn": "None of the columns in the range contain numbers, so there is nothing to plot. Choose a range with at least one column of numbers, or set ‘Series in’ to rows.",
     "noNumericRow": "None of the rows in the range contain numbers, so there is nothing to plot. Choose a range with at least one row of numbers, or set ‘Series in’ to columns.",
     "chooseSeries": "Choose at least one series for the chart.",
@@ -238,8 +254,12 @@
       "noShapeTree": "The slide has no shape tree.",
       "chartRemoved": "The chart no longer exists in the document.",
       "chartNotFound": "The chart was not found.",
+      "alreadyChartSheet": "This chart is already on its own sheet.",
       "cannotRemove": "The chart object cannot be removed."
     }
+  },
+  "chartSheet": {
+    "noPreview": "This chart cannot be shown here."
   },
   "read": {
     "reasons": {
@@ -285,7 +305,7 @@
     "copy": "Copy chart",
     "paste": "Paste chart",
     "choose": "Choose a chart",
-    "help": "Copy the chart and its data. In Presentation, use Paste chart or Ctrl+V.",
+    "help": "Copy the chart and its data. In Text or Presentation, use Paste chart or Ctrl+V.",
     "empty": "This document has no charts.",
     "invalid": "The clipboard does not contain a supported chart copy.",
     "changed": "The document has changed. Copy or paste the chart again.",

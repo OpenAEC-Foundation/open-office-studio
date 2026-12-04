@@ -119,6 +119,11 @@ if (!alleenVoorbeeld) {
     `${uitvoermap}/OpenAEC-style-bron.json`,
   );
 }
+if (!alleenDatabase && !alleenVoorbeeld)
+  await copyFile(
+    "docs/licenties/opendocument-rust.txt",
+    `${uitvoermap}/opendocument-rust.txt`,
+  );
 // E-mailbackend (Rust) bevat code uit Y-app-ERPNext onder de MIT-licentie.
 if (!alleenDatabase && !alleenVoorbeeld)
   await copyFile(
@@ -136,15 +141,6 @@ if (!alleenDatabase) {
       `vendor/rekenbladengine/${bestand}`,
       `${uitvoermap}/rekenbladengine-${bestand}.txt`,
     );
-}
-if (!alleenDatabase && !alleenVoorbeeld && process.env.VITE_STUDIO_VARIANT !== "notition") {
-  // Desktopbundels bevatten ook de oorspronkelijke volledige runtime-licenties.
-  // Deze verwijzing maakt hun herkomst en de bijbehorende broncode vindbaar
-  // via het bestaande licentieoverzicht in de app.
-  try {
-    const bron = await readFile("src-tauri/resources/kantoorruntime/meta/SOURCE-NOTICE.txt", "utf8");
-    onderdelen.push(`LibreOffice (desktop conversion runtime)\n\n${bron}`);
-  } catch (e) { if (e.code !== "ENOENT") throw e; }
 }
 await writeFile(
   `${uitvoermap}/npm.txt`,

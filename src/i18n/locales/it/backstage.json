@@ -128,7 +128,7 @@
     "sourceAutomatic": "rilevato automaticamente",
     "profileSafe": "profilo sicuro: macro disattivate",
     "profileOwn": "profilo personale",
-    "runtimeMissing": "Il motore per ufficio incluso è assente o inutilizzabile. Reinstalla l’app desktop completa oppure scegli il tuo programma LibreOffice.",
+    "runtimeMissing": "Nessun motore per ufficio (LibreOffice) trovato. I formati che lo richiedono non sono disponibili.",
     "chooseConverter": "Scegli programma di conversione",
     "format": "Formato",
     "groups": {
@@ -176,6 +176,7 @@
     "pages": "Pagine",
     "rangePlaceholder": "tutte, o ad es. 1-3,5",
     "bookmarks": "Titoli come segnalibri",
+    "compressImages": "Comprimi le immagini (riduci le immagini grandi a un massimo di {{max}} px)",
     "printRoute": "Senza motore per ufficio, il PDF passa da Stampa: nella finestra di stampa scegli la stampante <strong>Salva come PDF</strong> (Windows: «Microsoft Print to PDF»). Il layout segue la visualizzazione nell'editor.",
     "untitled": "Senza titolo",
     "copyInfo": "Questa è una copia in un altro formato. Il documento resta contrassegnato come modificato finché non lo salvi come .{{ext}}.",
@@ -383,8 +384,7 @@
           "keeps": "Sorgente Office modificabile in un file IFCX; la protezione con password crittografa la sorgente incorporata."
         }
       }
-    },
-    "sourceBundled": "incluso con l’app"
+    }
   },
   "saveResult": {
     "saved": "Salvato: {{path}}",
@@ -496,7 +496,9 @@
     "hint": "Un modello si apre come nuovo documento senza titolo",
     "all": "Tutti",
     "mine": "I miei modelli",
-    "mineEmpty": "Ancora nessun modello personale. Salva il documento corrente come modello o aggiungi un file DOTX, XLTX o POTX.",
+    "mineEmpty": "Ancora nessun modello personale. Salva il documento corrente come modello o aggiungi un file DOTX, XLTX, POTX, OTT, OTS o OTP.",
+    "mineFolder": "I miei modelli (cartella)",
+    "organisation": "Organizzazione",
     "saveCurrent": "Documento corrente come modello",
     "saveCurrentTitle": "Salva il documento aperto in I miei modelli (come {{format}})",
     "add": "Aggiungi modello…",
@@ -504,8 +506,10 @@
     "openTitle": "Nuovo documento basato su “{{name}}”",
     "delete": "Elimina “{{name}}”",
     "saved": "Modello “{{name}}” salvato in I miei modelli.",
+    "saveInFolder": "Salva nella mia cartella dei modelli",
+    "savedInFolder": "Modello “{{name}}” salvato nella cartella dei modelli.",
     "saveFailed": "Salvataggio del modello non riuscito: {{error}}",
     "openFailed": "Apertura del modello non riuscita: {{error}}",
-    "unsupported": "{{name}} non è un modello supportato (DOTX, XLTX, POTX, DOCX, XLSX o PPTX fino a 50 MB)."
+    "unsupported": "{{name}} non è un modello supportato (DOTX, XLTX, POTX, OTT, OTS, OTP, DOCX, XLSX o PPTX fino a 50 MB)."
   }
 }

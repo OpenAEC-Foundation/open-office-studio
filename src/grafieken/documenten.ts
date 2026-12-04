@@ -87,6 +87,33 @@ function hoofdDeel(pakket: Pakket) {
   return Pakket.doelPad("", rel.target);
 }
 
+/**
+ * De zes accentkleuren uit het thema van het document (hex zonder #), voor
+ * kleurstalen in het grafiekvenster. Leeg als er geen (leesbaar) thema is.
+ */
+export function leesThemakleuren(bytes: Uint8Array): string[] {
+  try {
+    const pakket = new Pakket(bytes);
+    const nummer = (n: string) => Number(/(\d+)\.xml$/.exec(n)?.[1] ?? 0);
+    const thema = pakket
+      .namen()
+      .filter((n) => /^(xl|word|ppt)\/theme\/theme\d*\.xml$/.test(n))
+      .sort((a, b) => nummer(a) - nummer(b))[0];
+    if (!thema) return [];
+    const schema = zoekAlle(leesXml(pakket.lees(thema)), "clrScheme")[0];
+    if (!schema) return [];
+    const uit: string[] = [];
+    for (let i = 1; i <= 6; i++) {
+      const accent = kind(schema, `accent${i}`);
+      const kleur = attr(kind(accent, "srgbClr"), "val") ?? attr(kind(accent, "sysClr"), "lastClr");
+      if (kleur && /^[0-9A-Fa-f]{6}$/.test(kleur)) uit.push(kleur.toUpperCase());
+    }
+    return uit;
+  } catch {
+    return [];
+  }
+}
+
 const grafiekFragment = (rid: string) =>
   `<a:graphicData uri="${GRAFIEK_URI}"><c:chart xmlns:c="${NS_C}" xmlns:r="${NS_R}" r:id="${ontsnap(rid)}"/></a:graphicData>`;
 
@@ -145,20 +172,19 @@ export function bladnamen(bytes: Uint8Array) {
   return bladen(new Pakket(bytes)).bladen.map((b) => b.naam);
 }
 
-function voegBladToe(pakket: Pakket, naam: string): Blad {
-  const { werkboek, bladen: lijst } = bladen(pakket);
+/** Controleert een nieuwe bladnaam en geeft hem zonder witruimte eromheen terug. */
+function nieuweBladnaam(lijst: Blad[], naam: string) {
   const schoon = naam.trim();
   if (!schoon || schoon.length > 31 || /[\\/?*[\]:]/.test(schoon) || /^'|'$/.test(schoon))
     throw new GrafiekFout(i18next.t("charts:errors.document.invalidSheetName"));
   if (lijst.some((b) => b.naam.toLowerCase() === schoon.toLowerCase()))
     throw new GrafiekFout(i18next.t("charts:errors.document.sheetExists", { name: schoon }));
-  const pad = pakket.vrijPad("xl/worksheets/sheet#.xml");
-  pakket.schrijf(
-    pad,
-    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="${NS.ssml}" xmlns:r="${NS_R}"><sheetViews><sheetView workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/><sheetData/><pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3"/></worksheet>`,
-  );
-  pakket.voegOverrideToe(pad, TYPE.worksheet);
-  const rid = pakket.voegRelatieToe(werkboek, REL.worksheet, pad);
+  return schoon;
+}
+
+/** Zet een nieuw bladonderdeel achteraan in de bladenlijst van het werkboek. */
+function registreerBlad(pakket: Pakket, werkboek: string, naam: string, pad: string, relatie: string) {
+  const rid = pakket.voegRelatieToe(werkboek, relatie, pad);
   const xml = pakket.lees(werkboek);
   const wortel = leesXml(xml);
   const sheets = kind(wortel, "sheets");
@@ -176,9 +202,21 @@ function voegBladToe(pakket: Pakket, naam: string): Blad {
   w.push({
     start: sheets.inhoudEind,
     eind: sheets.inhoudEind,
-    tekst: `<${tag}${attrTekst({ name: schoon, sheetId: max + 1, [`${rNaam}:id`]: rid })}/>`,
+    tekst: `<${tag}${attrTekst({ name: naam, sheetId: max + 1, [`${rNaam}:id`]: rid })}/>`,
   });
   pakket.schrijf(werkboek, vervang(xml, w));
+}
+
+function voegBladToe(pakket: Pakket, naam: string): Blad {
+  const { werkboek, bladen: lijst } = bladen(pakket);
+  const schoon = nieuweBladnaam(lijst, naam);
+  const pad = pakket.vrijPad("xl/worksheets/sheet#.xml");
+  pakket.schrijf(
+    pad,
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="${NS.ssml}" xmlns:r="${NS_R}"><sheetViews><sheetView workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/><sheetData/><pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3"/></worksheet>`,
+  );
+  pakket.voegOverrideToe(pad, TYPE.worksheet);
+  registreerBlad(pakket, werkboek, schoon, pad, REL.worksheet);
   return { naam: schoon, pad, index: lijst.length };
 }
 
@@ -339,6 +377,89 @@ export function voegGrafiekToeXlsx(bytes: Uint8Array, model: GrafiekModel, plaat
   pakket.schrijf(tekening, vervang(xml, w));
   reikwijdteCel(pakket, werkboek, blad.pad, tot.row, tot.col);
   return { bytes: pakket.inpakken(), blad: blad.index, chartPad, naam, cel: { row, col } };
+}
+
+/** Is dit bladonderdeel een grafiekblad (een blad met alleen een grafiek)? */
+const isGrafiekblad = (xml: string) => /^\s*(<\?xml[^>]*\?>\s*)?<(\w+:)?chartsheet\b/.test(xml);
+
+export interface GrafiekbladVerwijzing {
+  /** Bladindex (0-gebaseerd) en naam zoals in het bestand. */
+  blad: number;
+  naam: string;
+  /** De grafiek op het blad, of null als die ontbreekt. */
+  chartPad: string | null;
+}
+
+/** De grafiekbladen van het werkboek, in bladvolgorde. */
+export function grafiekbladen(bytes: Uint8Array): GrafiekbladVerwijzing[] {
+  const pakket = new Pakket(bytes);
+  const lijst = grafiekenXlsx(pakket);
+  return bladen(pakket)
+    .bladen.filter((b) => b.pad && pakket.heeft(b.pad) && isGrafiekblad(pakket.lees(b.pad)))
+    .map((b) => ({ blad: b.index, naam: b.naam, chartPad: lijst.find((g) => g.blad === b.index)?.chartPad ?? null }));
+}
+
+/** Grootte van de grafiek op een grafiekblad (EMU): een liggende pagina. */
+const GRAFIEKBLAD_MAAT = { cx: 9300000, cy: 6080000 };
+
+/**
+ * Verplaatst een grafiek van een werkblad naar een eigen grafiekblad achteraan
+ * in het werkboek. Het grafiekonderdeel zelf blijft ongewijzigd: alleen het
+ * anker verhuist naar de tekening van het nieuwe blad (absoluut anker).
+ */
+export function verplaatsGrafiekNaarEigenBlad(
+  bytes: Uint8Array,
+  verwijzing: Pick<GrafiekVerwijzing, "houderPad" | "rid" | "chartPad">,
+  naam: string,
+) {
+  const pakket = new Pakket(bytes);
+  const { werkboek, bladen: lijst } = bladen(pakket);
+  const schoon = nieuweBladnaam(lijst, naam);
+  const houder = lijst.find(
+    (b) =>
+      b.pad &&
+      pakket.heeft(b.pad) &&
+      pakket.relaties(b.pad).some((r) => !r.extern && Pakket.doelPad(b.pad, r.target) === verwijzing.houderPad),
+  );
+  if (houder && isGrafiekblad(pakket.lees(houder.pad)))
+    throw new GrafiekFout(i18next.t("charts:errors.document.alreadyChartSheet"));
+  const xml = pakket.lees(verwijzing.houderPad);
+  const wortel = leesXml(xml);
+  let anker: XmlElement | null = zoekAlle(wortel, "chart").find((e) => ridVan(e) === verwijzing.rid) ?? null;
+  while (anker && anker.ouder !== wortel) anker = anker.ouder;
+  if (!anker || pakket.doel(verwijzing.houderPad, verwijzing.rid) !== verwijzing.chartPad)
+    throw new GrafiekFout(i18next.t("charts:errors.document.chartNotFound"));
+  const objectNaam = attr(zoekAlle(anker, "cNvPr")[0], "name") ?? schoon;
+  // Het anker van het werkblad af; de relatie alleen als geen ander anker haar gebruikt.
+  pakket.schrijf(verwijzing.houderPad, vervang(xml, [{ start: anker.start, eind: anker.eind, tekst: "" }]));
+  if (!zoekAlle(leesXml(pakket.lees(verwijzing.houderPad)), "chart").some((e) => ridVan(e) === verwijzing.rid))
+    pakket.verwijderRelatie(verwijzing.houderPad, verwijzing.rid);
+
+  // De relaties moeten bestaan voordat we de id's kennen; schrijf de onderdelen erna.
+  const tekening = pakket.vrijPad("xl/drawings/drawing#.xml");
+  pakket.schrijf(tekening, "");
+  const chartRid = pakket.voegRelatieToe(tekening, REL.chart, verwijzing.chartPad);
+  pakket.schrijf(
+    tekening,
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<xdr:wsDr xmlns:xdr="${NS.xdr}" xmlns:a="${NS_A}">` +
+      `<xdr:absoluteAnchor><xdr:pos x="0" y="0"/><xdr:ext${attrTekst(GRAFIEKBLAD_MAAT)}/>` +
+      `<xdr:graphicFrame macro=""><xdr:nvGraphicFramePr><xdr:cNvPr${attrTekst({ id: 2, name: objectNaam })}/><xdr:cNvGraphicFramePr><a:graphicFrameLocks noGrp="1"/></xdr:cNvGraphicFramePr></xdr:nvGraphicFramePr>` +
+      `<xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm>` +
+      `<a:graphic>${grafiekFragment(chartRid)}</a:graphic></xdr:graphicFrame><xdr:clientData/></xdr:absoluteAnchor></xdr:wsDr>`,
+  );
+  pakket.voegOverrideToe(tekening, TYPE.drawing);
+
+  const pad = pakket.vrijPad("xl/chartsheets/sheet#.xml");
+  pakket.schrijf(pad, "");
+  const tekeningRid = pakket.voegRelatieToe(pad, REL.drawing, tekening);
+  pakket.schrijf(
+    pad,
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<chartsheet xmlns="${NS.ssml}" xmlns:r="${NS_R}"><sheetPr/><sheetViews><sheetView zoomToFit="1" workbookViewId="0"/></sheetViews>` +
+      `<pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3"/><drawing r:id="${tekeningRid}"/></chartsheet>`,
+  );
+  pakket.voegOverrideToe(pad, TYPE.chartsheet);
+  registreerBlad(pakket, werkboek, schoon, pad, REL.chartsheet);
+  return { bytes: pakket.inpakken(), blad: lijst.length, naam: schoon, bladPad: pad, tekening };
 }
 
 /**

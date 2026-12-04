@@ -307,19 +307,52 @@ export function bladnaamFout(naam: string, namen: string[], huidige?: number) {
   return null;
 }
 
-/** Vervangt alle voorkomens; geeft null als er niets te vervangen valt. */
+/**
+ * Het zoekpatroon voor een cel. Zonder `regex` wordt de zoektekst letterlijk
+ * genomen; een ongeldige reguliere expressie geeft een SyntaxError.
+ */
+export function zoekPatroon(
+  zoek: string,
+  hoofdlettergevoelig: boolean,
+  opties: { regex?: boolean; heleCel?: boolean; heleWoorden?: boolean } = {},
+  vlaggen = "",
+) {
+  let bron = opties.regex
+    ? zoek
+    : zoek.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  if (opties.heleWoorden) {
+    // Valideer de bron vóór het toevoegen van grenzen: hun haakjes kunnen
+    // anders een onvolledige groep uit de zoekopdracht geldig maken.
+    new RegExp(bron, "u");
+    // Een woord grenst aan iets anders dan een letter, cijfer of onderstreping,
+    // ook bij letters met accenten (daarom de unicode-vlag).
+    bron = `(?<![\\p{L}\\p{N}_])(?:${bron})(?![\\p{L}\\p{N}_])`;
+    vlaggen += "u";
+  }
+  return new RegExp(
+    opties.heleCel ? `^(?:${bron})$` : bron,
+    vlaggen + (hoofdlettergevoelig ? "" : "i"),
+  );
+}
+
+/**
+ * Vervangt alle voorkomens; geeft null als er niets te vervangen valt. Met
+ * `regex` is de zoektekst een reguliere expressie en mag de vervanging naar
+ * groepen verwijzen ($1, $2, $&).
+ */
 export function vervangTekst(
   tekst: string,
   zoek: string,
   door: string,
   hoofdlettergevoelig: boolean,
+  regex = false,
+  heleWoorden = false,
 ) {
   if (!zoek) return null;
-  const patroon = new RegExp(
-    zoek.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
-    hoofdlettergevoelig ? "g" : "gi",
-  );
-  const nieuw = tekst.replace(patroon, () => door);
+  const patroon = zoekPatroon(zoek, hoofdlettergevoelig, { regex, heleWoorden }, "g");
+  const nieuw = regex
+    ? tekst.replace(patroon, door)
+    : tekst.replace(patroon, () => door);
   return nieuw === tekst ? null : nieuw;
 }
 
@@ -333,4 +366,105 @@ export function verborgenIndices(spans: string[], kolommen: boolean) {
     for (let i = van; i <= tot; i++) uit.push(i);
   }
   return uit;
+}
+
+/** Extra zoekopties bovenop hoofdlettergevoelig. */
+export interface ZoekOpties {
+  /** Alleen het actieve blad doorzoeken. */
+  ditBlad?: boolean;
+  /** Alleen cellen waarvan de hele inhoud gelijk is aan de zoektekst. */
+  heleCel?: boolean;
+  /** Zoeken in de invoer van de cel (formuletekst) in plaats van de weergave. */
+  inFormules?: boolean;
+  /** De zoektekst is een reguliere expressie. */
+  regex?: boolean;
+  /** Alleen treffers die op woordgrenzen beginnen en eindigen. */
+  heleWoorden?: boolean;
+}
+
+/** Beperkt zoekresultaten tot één blad en/of tot cellen met precies de zoektekst. */
+export function filterTreffers<T extends { sheet: number; text: string }>(
+  lijst: readonly T[],
+  zoek: string,
+  hoofdlettergevoelig: boolean,
+  opties: ZoekOpties | undefined,
+  actiefBlad: number,
+): T[] {
+  if (!opties?.ditBlad && !opties?.heleCel) return [...lijst];
+  const gelijk = (tekst: string) =>
+    hoofdlettergevoelig
+      ? tekst === zoek
+      : tekst.localeCompare(zoek, undefined, { sensitivity: "accent" }) === 0;
+  return lijst.filter(
+    (t) =>
+      (!opties.ditBlad || t.sheet === actiefBlad) &&
+      (!opties.heleCel || gelijk(t.text.trim())),
+  );
+}
+
+/** Cellen invoegen schuift naar rechts of omlaag, verwijderen naar links of omhoog. */
+export type CelVerschuiving = "rechts" | "omlaag" | "links" | "omhoog";
+
+export interface VerschuifPlan {
+  /** De cellen die schuiven: vanaf de selectie tot de rand van het gebruikte bereik. */
+  bron: Bereik;
+  /** Het blok dat in één keer wordt teruggeschreven. */
+  doel: Bereik;
+  /** Aantal plaatsen; positief is van de oorsprong af (invoegen). */
+  stap: number;
+  kolommen: boolean;
+}
+
+/**
+ * Welke cellen schuiven bij cellen invoegen of verwijderen (#60). `null` als
+ * er niets te schuiven valt, `"buiten"` als inhoud van het blad zou vallen.
+ */
+export function verschuifPlan(
+  selectie: Bereik,
+  gebruikt: Bereik | null | undefined,
+  richting: CelVerschuiving,
+): VerschuifPlan | "buiten" | null {
+  if (!gebruikt) return null;
+  const kolommen = richting === "rechts" || richting === "links";
+  const invoegen = richting === "rechts" || richting === "omlaag";
+  const bron: Bereik = kolommen
+    ? {
+        top: Math.max(selectie.top, gebruikt.top),
+        bottom: Math.min(selectie.bottom, gebruikt.bottom),
+        left: selectie.left,
+        right: gebruikt.right,
+      }
+    : {
+        top: selectie.top,
+        bottom: gebruikt.bottom,
+        left: Math.max(selectie.left, gebruikt.left),
+        right: Math.min(selectie.right, gebruikt.right),
+      };
+  if (bron.top > bron.bottom || bron.left > bron.right) return null;
+  const aantal = kolommen
+    ? selectie.right - selectie.left + 1
+    : selectie.bottom - selectie.top + 1;
+  if (!invoegen) return { bron, doel: bron, stap: -aantal, kolommen };
+  const doel = kolommen
+    ? { ...bron, right: bron.right + aantal }
+    : { ...bron, bottom: bron.bottom + aantal };
+  if (doel.right >= MAX_KOLOMMEN || doel.bottom >= MAX_RIJEN) return "buiten";
+  return { bron, doel, stap: aantal, kolommen };
+}
+
+/** De invoer van `plan.bron` (rijen van cellen) verschoven tot de invoer van `plan.doel`. */
+export function verschuifInvoer(invoer: string[][], plan: VerschuifPlan): string[][] {
+  const { stap, kolommen } = plan;
+  const leeg = (n: number) => Array<string>(n).fill("");
+  if (kolommen)
+    return invoer.map((rij) =>
+      stap > 0
+        ? [...leeg(stap), ...rij]
+        : [...rij.slice(-stap), ...leeg(Math.min(-stap, rij.length))],
+    );
+  const breedte = invoer[0]?.length ?? 0;
+  const lege = (n: number) => Array.from({ length: n }, () => leeg(breedte));
+  return stap > 0
+    ? [...lege(stap), ...invoer]
+    : [...invoer.slice(-stap), ...lege(Math.min(-stap, invoer.length))];
 }

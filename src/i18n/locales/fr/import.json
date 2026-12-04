@@ -68,6 +68,7 @@
     "rc4Binary": "Ce fichier .{{format}} est protégé par mot de passe (RC4, ancien format binaire). L'application reconnaît ce type de chiffrement mais ne peut pas l'ouvrir. Ouvrez-le dans le programme d'origine et enregistrez-le sans mot de passe, ou au format .{{format}}x avec un mot de passe.",
     "unknownEncryption": "Ce fichier utilise un chiffrement inconnu (version {{version}}) et ne peut pas être ouvert.",
     "encryptedGeneric": "Ce fichier est chiffré.",
+    "odfEncryptionNotSupported": "Ce document est protégé par mot de passe avec un chiffrement que l'application ne peut pas ouvrir ({{method}}). Ouvrez-le dans le programme d'origine et enregistrez-le sans mot de passe.",
     "choosePassword": "Choisissez un mot de passe.",
     "passwordTooLong": "Le mot de passe ne peut pas dépasser 255 caractères.",
     "conversionVariant": "Ce fichier {{ext}} n’a pas pu être ouvert. {{reason}} {{alternative}}",
@@ -84,6 +85,14 @@
     "explanation": "<b>{{name}}</b> est chiffré avec un mot de passe. Le mot de passe sert uniquement à ouvrir le fichier sur cet appareil et n'est pas enregistré.",
     "password": "Mot de passe",
     "wrong": "Mot de passe incorrect. Veuillez réessayer."
+  },
+  "largeWorkbook": {
+    "title": "Classeur volumineux",
+    "explanation": "<b>{{name}}</b> est très volumineux ({{size}} Mo). L’ouverture peut prendre beaucoup de temps ou échouer.",
+    "explanationCells": "<b>{{name}}</b> est très volumineux ({{size}} Mo, environ {{cells}} cellules). L’ouverture peut prendre beaucoup de temps ou échouer.",
+    "openAnyway": "Ouvrir quand même",
+    "tooLarge": "Ce classeur est trop volumineux pour être ouvert ({{size}} Mo ; le maximum est de {{max}} Mo).",
+    "tooLargeCells": "Ce classeur est trop volumineux pour être ouvert (environ {{cells}} cellules ; le maximum est d’environ {{max}})."
   },
   "pdfExport": {
     "viaRuntime": "Utiliser le moteur bureautique (PDF/A, titres comme signets)",
@@ -103,6 +112,7 @@
     "bookmarksHeadings": "Signets à partir des titres",
     "bookmarksSlides": "Signets à partir des titres des diapositives",
     "bookmarksSheets": "Signets à partir des noms de feuilles",
+    "includeComments": "Inclure les commentaires (à la fin)",
     "pdfa": "PDF/A-2b (archivage)",
     "pdfaInfo": "PDF/A-2b incorpore les polices et le profil de couleur sRGB et sert à l’archivage à long terme. Un mot de passe n’est pas autorisé dans ce cas.",
     "protect": "Protéger par mot de passe et autorisations",
@@ -212,6 +222,7 @@
       "macrosNeverRun": "Jamais exécutées.",
       "macrosNotCopied": "Jamais exécutées et non reprises dans cette copie. Conservez l'original."
     },
+    "nativeOdf": "La conversion de fichiers OpenDocument peut entraîner la perte de mise en forme et d’objets incorporés. Conservez l’original et vérifiez la copie enregistrée.",
     "save": {
       "macrosLost": "Le format .{{ext}} ne peut pas contenir de macros ; le projet VBA n'est pas enregistré. Choisissez un format prenant en charge les macros pour le conserver.",
       "unencrypted": "L'original était chiffré avec un mot de passe ; cette copie est enregistrée sans mot de passe et peut être lue par tout le monde.",

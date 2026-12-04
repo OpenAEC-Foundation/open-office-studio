@@ -68,6 +68,8 @@
     "selectData": "Seleziona dati",
     "layout": "Layout",
     "titleAndLegend": "Titolo e legenda",
+    "location": "Posizione",
+    "moveToOwnSheet": "Sposta su un foglio proprio",
     "delete": "Elimina",
     "deleteChart": "Elimina grafico",
     "withShortcut": "{{name}} · {{shortcut}}"
@@ -109,6 +111,13 @@
     "horizontalAxis": "Asse orizzontale",
     "verticalAxis": "Asse verticale",
     "secondaryAxis": "Asse secondario",
+    "axes": "Assi",
+    "secondaryAxisSeries": "Serie sull’asse secondario",
+    "axisMin": "Minimo",
+    "axisMax": "Massimo",
+    "axisMajorUnit": "Unità principale",
+    "axisNumberFormat": "Formato numerico",
+    "axisAutomatic": "Automatico",
     "format": "Formato",
     "legend": "Legenda",
     "gridlines": "Griglia",
@@ -127,7 +136,13 @@
       "categories_many": "{{n}} categorie",
       "text": "{{series}} · {{categories}}",
       "withSheet": "{{series}} · {{categories}} · {{sheet}}"
-    }
+    },
+    "colors": "Colori",
+    "colorFor": "Colore di {{name}}",
+    "themeColor": "Colore del tema {{color}}",
+    "paletteColor": "Colore della tavolozza {{color}}",
+    "customColor": "Altro colore per {{name}}",
+    "colorAutomatic": "Automatico"
   },
   "legend": {
     "bottom": "In basso",
@@ -185,6 +200,7 @@
     "scatterNeedsNumbers": "Un grafico a dispersione richiede numeri come valori X nella prima colonna o riga.",
     "titleTooLong": "I titoli possono contenere al massimo {{max}} caratteri.",
     "invalidColor": "Il colore ‘{{color}}’ non è un colore valido.",
+    "invalidAxis": "Le impostazioni dell’asse non sono valide: il minimo deve essere inferiore al massimo e l’unità principale maggiore di zero.",
     "noNumericColumn": "Nessuna colonna dell'intervallo contiene numeri, quindi non c'è nulla da tracciare. Scegli un intervallo con almeno una colonna di numeri oppure imposta ‘Serie in’ su righe.",
     "noNumericRow": "Nessuna riga dell'intervallo contiene numeri, quindi non c'è nulla da tracciare. Scegli un intervallo con almeno una riga di numeri oppure imposta ‘Serie in’ su colonne.",
     "chooseSeries": "Scegli almeno una serie per il grafico.",
@@ -240,8 +256,12 @@
       "noShapeTree": "La diapositiva non ha un albero delle forme.",
       "chartRemoved": "Il grafico non esiste più nel documento.",
       "chartNotFound": "Il grafico non è stato trovato.",
+      "alreadyChartSheet": "Questo grafico si trova già su un foglio proprio.",
       "cannotRemove": "Impossibile rimuovere l'oggetto grafico."
     }
+  },
+  "chartSheet": {
+    "noPreview": "Questo grafico non può essere mostrato qui."
   },
   "read": {
     "reasons": {
@@ -287,7 +307,7 @@
     "copy": "Copia grafico",
     "paste": "Incolla grafico",
     "choose": "Scegli un grafico",
-    "help": "Copia il grafico e i dati. In Presentazione usa Incolla grafico o Ctrl+V.",
+    "help": "Copia il grafico e i dati. In Testo o Presentazione usa Incolla grafico o Ctrl+V.",
     "empty": "Questo documento non contiene grafici.",
     "invalid": "Gli appunti non contengono una copia di grafico supportata.",
     "changed": "Il documento è cambiato. Copia o incolla di nuovo il grafico.",

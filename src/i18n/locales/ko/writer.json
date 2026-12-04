@@ -220,6 +220,23 @@
         "serializationFailed": "결과를 저장할 수 없습니다.",
         "roundtripMismatch": "결과가 수정된 버전과 일치하지 않습니다."
       }
+    },
+    "combine": {
+      "open": "결합…",
+      "title": "문서 결합",
+      "intro": "원본과 검토된 사본을 두 개 이상 선택하세요. 각 검토자의 변경 내용은 해당 검토자의 이름으로 추적된 변경 내용이 되어 하나의 새 문서에 담깁니다.",
+      "copies": "검토된 사본",
+      "addFiles": "파일 추가…",
+      "reviewer": "{{name}}의 검토자",
+      "remove": "{{name}} 제거",
+      "combine": "결합",
+      "resultName": "결합된 변경 내용",
+      "nothing": "결합할 변경 내용이 없습니다.",
+      "openResult": "결과 열기",
+      "report": "파일별 결과:",
+      "skipped": "건너뜀.",
+      "differences": "원본과의 차이: {{number}}.",
+      "conflicts": "다른 검토자의 변경 내용과 나란히 둘 수 없어 변경 내용을 생략한 단락: {{number}}."
     }
   },
   "editing": {
@@ -665,6 +682,8 @@
     "title": "목록 옵션",
     "bulletTemplate": "글머리 기호 {{symbol}}",
     "bullets": "글머리 기호",
+    "customBullet": "사용자 지정 기호",
+    "pictureBullet": "그림을 글머리 기호로…",
     "numberFormat": "번호 서식",
     "multilevel": "다단계 목록",
     "numbering": "번호 매기기",
@@ -676,13 +695,23 @@
     "startAt": "시작 번호",
     "restartAt": "다시 시작 번호",
     "startValue": "시작 값",
+    "indentPerLevel": "수준별 들여쓰기",
+    "levelPositions": "수준별 위치",
+    "textIndent": "텍스트 들여쓰기",
+    "numberPosition": "번호 위치",
     "reloadNotice": "새 번호 서식 또는 다시 매기기는 파일에 기록됩니다. 그런 다음 문서가 다시 로드되며 이전 단계는 더 이상 실행 취소할 수 없습니다.",
     "notAvailable": "여기서는 새 번호 서식을 사용할 수 없습니다.",
+    "headings": "제목",
+    "numberHeadings": "제목에 번호 매기기",
+    "removeHeadingNumbering": "제목 번호 제거",
+    "headingsHint": "1 / 1.1 / 1.1.1 번호 매기기를 제목 스타일에 연결하여 모든 제목에 번호를 매깁니다. 그런 다음 문서를 다시 불러오며, 이전 단계는 더 이상 실행 취소할 수 없습니다.",
     "errors": {
       "noPreviousList": "이어서 매길 이전 목록이 없습니다.",
       "unknownFormat": "알 수 없는 목록 형식입니다.",
       "notInList": "번호를 다시 매기려면 먼저 목록에 커서를 놓으세요.",
-      "numberingMissing": "이 목록의 번호 매기기가 문서에 없습니다."
+      "numberingMissing": "이 목록의 번호 매기기가 문서에 없습니다.",
+      "noHeadingStyles": "이 문서에는 번호를 매길 제목 스타일이 없습니다.",
+      "pictureUnsupported": "PNG, JPEG 또는 GIF 그림을 선택하세요."
     }
   },
   "menu": {
@@ -917,6 +946,10 @@
       "updateHint": "목차 업데이트: 페이지 번호만 또는 목차 전체",
       "defaultTitle": "목차",
       "shortTitle": "목차",
+      "listOfFigures": "그림 목차",
+      "listOfTables": "표 목차",
+      "captionListHint": "캡션마다 쪽 번호가 있는 한 줄. 기존 목차는 업데이트됩니다",
+      "noCaptions": "캡션을 찾을 수 없습니다. 캡션을 삽입한 다음 목차를 업데이트하세요.",
       "noHeadings": "제목을 찾을 수 없습니다. 제목에 제목 스타일(제목 1, 제목 2 …)을 지정하고 목차를 업데이트하세요.",
       "dialog": {
         "title": "목차",
@@ -1040,6 +1073,8 @@
       "tocUpToDate": "목차가 이미 최신 상태입니다.",
       "tocPageNumbersUpdated": "목차 페이지 번호를 업데이트했습니다",
       "tocUpdated": "목차를 업데이트했습니다",
+      "captionListInserted": "목차를 삽입했습니다",
+      "captionListUpdated": "목차를 업데이트했습니다",
       "tocRemoved": "목차를 제거했습니다",
       "footnoteInserted": "각주를 삽입했습니다",
       "endnoteInserted": "미주를 삽입했습니다",
@@ -1067,6 +1102,7 @@
       "columnBreakBodyOnly": "단 나누기는 본문에만 삽입할 수 있습니다.",
       "tocExists": "이 문서에는 이미 목차가 있습니다. ‘목차 업데이트’를 사용하거나 먼저 목차를 제거하세요.",
       "tocBodyOnly": "목차는 본문에만 삽입할 수 있습니다. 텍스트에 커서를 놓으세요.",
+      "captionListBodyOnly": "목차는 본문에만 넣을 수 있습니다. 커서를 본문에 두세요.",
       "noToc": "이 문서에는 목차가 없습니다.",
       "pageNumberUseCursor": "현재 위치에는 커서 위치에 삽입을 사용하세요.",
       "noSectionForPageNumber": "페이지 번호를 넣을 구역이 없습니다.",
@@ -1602,6 +1638,8 @@
       "alignBottom": "아래쪽",
       "alignBottomTip": "셀 내용을 아래쪽에 맞춤",
       "cellMargins": "셀 여백",
+      "wrap": "텍스트 배치",
+      "wrapTip": "표 주위로 텍스트를 흐르게 하고 표의 위치를 선택합니다",
       "sort": "정렬",
       "sortTip": "하나 이상의 열을 기준으로 행 정렬",
       "repeatHeader": "머리글 행 반복",
@@ -1636,6 +1674,16 @@
       "bottom": "아래쪽",
       "left": "왼쪽",
       "right": "오른쪽"
+    },
+    "wrap": {
+      "title": "표 주위 텍스트 배치",
+      "none": "없음",
+      "around": "둘러싸기",
+      "position": "가로 위치(여백 기준)",
+      "left": "왼쪽",
+      "center": "가운데",
+      "right": "오른쪽",
+      "distance": "주변 텍스트와의 간격"
     },
     "sort": {
       "title": "정렬",

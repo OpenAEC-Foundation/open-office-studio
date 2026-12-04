@@ -68,6 +68,7 @@
     "rc4Binary": "Questo file .{{format}} è protetto da password (RC4, vecchio formato binario). L'app riconosce questo tipo di crittografia ma non può aprirlo. Aprilo nel programma originale e salvalo senza password, oppure come .{{format}}x con una password.",
     "unknownEncryption": "Questo file usa una crittografia sconosciuta (versione {{version}}) e non può essere aperto.",
     "encryptedGeneric": "Questo file è crittografato.",
+    "odfEncryptionNotSupported": "Questo documento è protetto da password con una crittografia che l'app non può aprire ({{method}}). Aprilo nel programma originale e salvalo senza password.",
     "choosePassword": "Scegli una password.",
     "passwordTooLong": "La password può contenere al massimo 255 caratteri.",
     "conversionVariant": "Impossibile aprire questo file {{ext}}. {{reason}} {{alternative}}",
@@ -84,6 +85,14 @@
     "explanation": "<b>{{name}}</b> è crittografato con una password. La password viene usata solo per aprire il file su questo dispositivo e non viene memorizzata.",
     "password": "Password",
     "wrong": "Password errata. Riprova."
+  },
+  "largeWorkbook": {
+    "title": "Cartella di lavoro grande",
+    "explanation": "<b>{{name}}</b> è molto grande ({{size}} MB). L’apertura può richiedere molto tempo o non riuscire.",
+    "explanationCells": "<b>{{name}}</b> è molto grande ({{size}} MB, circa {{cells}} celle). L’apertura può richiedere molto tempo o non riuscire.",
+    "openAnyway": "Apri comunque",
+    "tooLarge": "Questa cartella di lavoro è troppo grande per essere aperta ({{size}} MB; il massimo è {{max}} MB).",
+    "tooLargeCells": "Questa cartella di lavoro è troppo grande per essere aperta (circa {{cells}} celle; il massimo è circa {{max}})."
   },
   "pdfExport": {
     "viaRuntime": "Usa il motore per ufficio (PDF/A, titoli come segnalibri)",
@@ -103,6 +112,7 @@
     "bookmarksHeadings": "Segnalibri dai titoli",
     "bookmarksSlides": "Segnalibri dai titoli delle diapositive",
     "bookmarksSheets": "Segnalibri dai nomi dei fogli",
+    "includeComments": "Includi i commenti (alla fine)",
     "pdfa": "PDF/A-2b (archiviazione)",
     "pdfaInfo": "PDF/A-2b incorpora i caratteri e il profilo colore sRGB ed è pensato per l’archiviazione a lungo termine. Non è consentita una password.",
     "protect": "Proteggi con password e autorizzazioni",
@@ -212,6 +222,7 @@
       "macrosNeverRun": "Mai eseguite.",
       "macrosNotCopied": "Mai eseguite e non trasferite in questa copia. Conserva l'originale."
     },
+    "nativeOdf": "La conversione dei file OpenDocument può causare la perdita di formattazione e oggetti incorporati. Conservare l’originale e verificare la copia salvata.",
     "save": {
       "macrosLost": ".{{ext}} non può contenere macro; il progetto VBA non viene salvato. Scegli un formato con attivazione macro per conservarlo.",
       "unencrypted": "L'originale era crittografato con una password; questa copia viene salvata senza password e può essere letta da chiunque.",

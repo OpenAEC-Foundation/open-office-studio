@@ -33,6 +33,7 @@ import { TabelLaag } from "../rekenblad/TabelUi";
 import { bewaakBeveiligdeSelectie } from "../rekenblad/bladbeveiliging";
 import "./rekenblad-gereedschap.css";
 import { TekenobjectLaag } from "../rekenblad/TekenobjectLaag";
+import { GrafiekbladLaag } from "../grafieken/ui/Grafiekblad";
 
 /** Een verwijzing om in het raster te kleuren. */
 export interface Markering {
@@ -97,6 +98,7 @@ export function maakRekenbladLaag(): RekenbladLaag {
     return (
       <>
         {blad >= 0 && <TekenobjectLaag api={api} blad={blad} geometry={geometry} />}
+        {blad >= 0 && <GrafiekbladLaag api={api} blad={blad} />}
         {blad >= 0 && <CelnotitieLaag api={api} blad={blad} geometry={geometry} />}
         {blad >= 0 && <DiscussieLaag api={api} blad={blad} geometry={geometry} />}
         {blad >= 0 && <ValidatieLaag api={api} blad={blad} geometry={geometry} focus={sel?.cells?.focus ?? null} />}

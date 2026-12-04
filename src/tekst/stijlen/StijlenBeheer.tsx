@@ -92,6 +92,11 @@ export interface StijlenStaat {
 
 const Context = createContext<StijlenStaat | null>(null);
 
+/** De stijlenstaat, of null buiten StijlenBeheer (bijvoorbeeld een los lint). */
+export function useStijlenOptioneel() {
+  return useContext(Context);
+}
+
 export function useStijlen() {
   const staat = useContext(Context);
   if (!staat) throw new Error("useStijlen buiten StijlenBeheer");

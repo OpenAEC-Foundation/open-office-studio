@@ -86,7 +86,8 @@ async function controleer(a: Uint8Array, b: Uint8Array) {
   expect(uit.ok, JSON.stringify(uit.meldingen)).toBe(true);
   if (!uit.ok) throw new Error("Comparison refused");
   expect(uit.verschillen).toBeGreaterThan(0);
-  expect(uit.wijzigingen.every((w) => "opmaak" in w && w.opmaak)).toBe(true);
+  const wijzigingen = uit.wijzigingen.filter(w => "opmaak" in w);
+  expect(wijzigingen).toHaveLength(uit.verschillen);
   expect(heeftWijzigingen(uit.bytes)).toBe(true);
   const s = await createYrsSession();
   let heropend: Uint8Array;
@@ -120,7 +121,7 @@ async function controleer(a: Uint8Array, b: Uint8Array) {
     expect(hash(resultaat.bytes(naam)!)).toBe(hash(bron.bytes(naam)!));
   expect(hash(a)).toBe(ha);
   expect(hash(b)).toBe(hb);
-  return uit;
+  return { ...uit, wijzigingen };
 }
 
 describe("directe tekenopmaak vergelijken (#297, onderdeel van #57)", () => {
@@ -149,6 +150,12 @@ describe("directe tekenopmaak vergelijken (#297, onderdeel van #57)", () => {
       }
     },
   );
+  it("behoudt de tabel bij accepteren en weigeren van opmaak in een cel", async () => {
+    const tabel = (opmaak: string) => doc(p(r("Kop")) +
+      `<w:tbl><w:tblPr/><w:tblGrid><w:gridCol w:w="2000"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="2000" w:type="dxa"/></w:tcPr>${p(r("In de cel", opmaak))}</w:tc></w:tr></w:tbl>`);
+    const uit = await controleer(tabel(""), tabel("<w:b/>"));
+    expect(uit.wijzigingen[0].original.path).toEqual([0, 1, 2, 0, 1]);
+  });
   it("markeert alleen de gewijzigde tekst bij verschillende runverdelingen en behoudt Unicode/spaties", async () => {
     const rood = '<w:color w:val="FF0000"/>',
       blauw = '<w:color w:val="0000FF"/>';

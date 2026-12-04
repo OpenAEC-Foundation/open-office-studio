@@ -95,6 +95,8 @@ jobs:
         env:
           OOS_PRESTATIE_GEVAL: 100k-rijen-30-kolommen
           OOS_PRESTATIE_WASM: .local/open-kandidaat/xlsx_wasm_bg.wasm
+          OOS_OPEN_MAX_MS: "60000"
+          OOS_OPEN_MAX_MIB: "1800"
         run: |
           set +e
           node scripts/meet-rekenbladkern.mjs

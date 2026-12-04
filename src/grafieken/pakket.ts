@@ -13,6 +13,7 @@ export const REL = {
   drawing: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing",
   package: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/package",
   worksheet: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet",
+  chartsheet: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/chartsheet",
   officeDocument: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument",
   slide: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide",
 };
@@ -21,6 +22,7 @@ export const TYPE = {
   drawing: "application/vnd.openxmlformats-officedocument.drawing+xml",
   xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   worksheet: "application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml",
+  chartsheet: "application/vnd.openxmlformats-officedocument.spreadsheetml.chartsheet+xml",
   rels: "application/vnd.openxmlformats-package.relationships+xml",
 };
 
@@ -38,6 +40,7 @@ export class Pakket {
   private volgorde: string[];
   private tekst = new Map<string, string>();
   private gewijzigd = new Set<string>();
+  private relatiesPerId = new Map<string, Map<string, Relatie>>();
 
   constructor(bytes: Uint8Array) {
     if (bytes.byteLength > LIMIETEN.pakketBytes)
@@ -173,19 +176,34 @@ export class Pakket {
     return [...Array(a.length - i).fill(".."), ...b.slice(i)].join("/");
   }
   doel(deel: string, rid: string) {
-    const r = this.relaties(deel).find((x) => x.id === rid);
+    const relsPad = Pakket.relsPad(deel);
+    if (!this.heeft(relsPad)) return null;
+    let r: Relatie | undefined;
+    if (this.gewijzigd.has(relsPad)) {
+      // Uitgeleende bytes kunnen ook na een eerdere zoekactie wijzigen.
+      r = this.relaties(deel).find(x => x.id === rid);
+    } else {
+      let ids = this.relatiesPerId.get(deel);
+      if (!ids) {
+        ids = new Map();
+        for (const relatie of this.relaties(deel))
+          if (!ids.has(relatie.id)) ids.set(relatie.id, relatie);
+        this.relatiesPerId.set(deel, ids);
+      }
+      r = ids.get(rid);
+    }
     if (!r || r.extern) return null;
     return Pakket.doelPad(deel, r.target);
   }
-  /** Voegt een relatie toe met een id die in dit rels-onderdeel nog niet bestaat. */
-  voegRelatieToe(deel: string, type: string, doelPad: string) {
+  /** Voegt een relatie toe met een id die in dit rels-onderdeel nog niet bestaat; bij extern is het doel een adres buiten het pakket. */
+  voegRelatieToe(deel: string, type: string, doelPad: string, extern = false) {
     const pad = Pakket.relsPad(deel);
     const bestaand = this.relaties(deel);
     const ids = new Set(bestaand.map((r) => r.id));
     let n = bestaand.reduce((m, r) => Math.max(m, Number(/^rId(\d+)$/.exec(r.id)?.[1] ?? 0)), 0) + 1;
     while (ids.has(`rId${n}`)) n++;
     const id = `rId${n}`;
-    const regel = `<Relationship${attrTekst({ Id: id, Type: type, Target: Pakket.relatief(deel, doelPad) })}/>`;
+    const regel = `<Relationship${attrTekst(extern ? { Id: id, Type: type, Target: doelPad, TargetMode: "External" } : { Id: id, Type: type, Target: Pakket.relatief(deel, doelPad) })}/>`;
     if (!this.heeft(pad)) {
       this.schrijf(
         pad,

@@ -9,7 +9,7 @@ import type { WorkbookHandle } from "@betteroffice/xlsx";
 import type { XlsxEditorApi, XlsxPluginSelection } from "@betteroffice/xlsx-react";
 import { leesInstellingen, volgInstellingen } from "../instellingen";
 import { leesAfdrukInstellingen, ontleedBereikA1 } from "../afdrukken/rekenbladInstellingen";
-import { MAX_KOLOMMEN, MAX_RIJEN, ontleedBereik, type Bereik } from "../lint/rekenblad-logica";
+import { MAX_KOLOMMEN, MAX_RIJEN, ontleedBereik, type Cel, type Bereik } from "../lint/rekenblad-logica";
 import { tabellen } from "./tabellen";
 import { tekenobjecten } from "./tekenAnkers";
 import {
@@ -315,6 +315,21 @@ export function toonSelectie(h: WorkbookHandle, blad: number, sel: Selectie) {
   bewaar(h, stand);
   meldRaster(h, { soort: "uitgebreid", omvang });
   return true;
+}
+
+/** Een sprong met Ctrl+pijl stopt op de zichtbare rand en laat de rasteromvang intact. */
+export function begrensToetssprong(h: WorkbookHandle, blad: number, cel: Cel): Cel {
+  const raster = rasterBlad(h, blad);
+  if (!raster?.begrensd) return cel;
+  const binnen = begrensSelectie({ anchor: cel, focus: cel }, raster.omvang);
+  if (!binnen) return cel;
+  meldRaster(h, {
+    soort: "grens",
+    rij: cel.row !== binnen.focus.row,
+    kolom: cel.col !== binnen.focus.col,
+    omvang: raster.omvang,
+  });
+  return binnen.focus;
 }
 
 /** Zet een selectie die via toetsen of de muis buiten het raster kwam terug op de rand. */

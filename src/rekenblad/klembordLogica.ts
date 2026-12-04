@@ -127,7 +127,11 @@ const attribuut = (tag: string, naam: string) =>
  * cellen uitgevouwen (de tekst in de linkerbovencel). Een ruwe getalwaarde
  * (Excel `x:num`, LibreOffice `sdval`) gaat voor de getoonde tekst.
  */
-export function leesHtmlTabel(bron: string, leesGetal?: (rij: number, kolom: number, waarde: number) => void): string[][] | null {
+export function leesHtmlTabel(
+  bron: string,
+  leesGetal?: (rij: number, kolom: number, waarde: number) => void,
+  opties?: { weergavetekst?: boolean; cel?: (rij: number, kolom: number, tekst: string, html: string, rs: number, cs: number) => void },
+): string[][] | null {
   // De HTML op het klembord kan meerdere tabellen bevatten. De plakroute
   // leest alleen de eerste; volgende tabellen mogen geen extra cellen maken.
   // Hele tags lezen voorkomt dat een voorbeeld in een attribuut of commentaar
@@ -167,7 +171,7 @@ export function leesHtmlTabel(bron: string, leesGetal?: (rij: number, kolom: num
       const ruw = attribuut(tag, "x:num") ?? attribuut(tag, "sdval");
       if (ruw !== undefined && ruw !== "" && Number.isFinite(Number(ruw))) leesGetal?.(r, c, Number(ruw));
       const tekst =
-        ruw !== undefined && ruw !== "" && Number.isFinite(Number(ruw))
+        !opties?.weergavetekst && ruw !== undefined && ruw !== "" && Number.isFinite(Number(ruw))
           ? ruw
           : ontsnap(
               inhoud
@@ -183,6 +187,7 @@ export function leesHtmlTabel(bron: string, leesGetal?: (rij: number, kolom: num
               .trim();
       const rs = Math.max(1, Math.min(Number(attribuut(tag, "rowspan")) || 1, 1000));
       const cs = Math.max(1, Math.min(Number(attribuut(tag, "colspan")) || 1, 1000));
+      opties?.cel?.(r, c, tekst, tag + inhoud + `</t${m[1]}>`, rs, cs);
       for (let i = 0; i < rs; i++)
         for (let j = 0; j < cs; j++) {
           (bezet[r + i] ??= [])[c + j] = true;

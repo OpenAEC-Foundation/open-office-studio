@@ -132,17 +132,21 @@ export interface Sorteersleutel {
 
 /** Getal in Nederlandse of Engelse schrijfwijze, ook met valutateken of procent. */
 export function leesGetal(tekst: string): number | null {
-  const schoon = tekst.replace(/[\s€$£% ]/g, "");
-  if (!/\d/.test(schoon)) return null;
-  let t = schoon;
-  const komma = t.lastIndexOf(","),
-    punt = t.lastIndexOf(".");
-  if (komma > punt) t = t.replace(/\./g, "").replace(",", ".");
-  else if (punt > komma && komma >= 0) t = t.replace(/,/g, "");
-  else if (komma < 0 && (t.match(/\./g)?.length ?? 0) > 1) t = t.replace(/\./g, "");
-  const m = /^[-+]?\d*\.?\d+(e[-+]?\d+)?$/i.exec(t);
-  if (!m) return null;
-  const n = Number(m[0]);
+  const delen = /^([€$£]?)\s*([+-]?(?:[\d.,]|[ \u00a0\u202f](?=\d))+)(e[+-]?\d+)?\s*([€$£%]?)$/i.exec(tekst.trim());
+  if (!delen || (delen[1] && delen[4])) return null;
+  let getal = delen[2];
+  // Spaces between digits are meaningful only in complete groups of three.
+  if (/[ \u00a0\u202f]/.test(getal)) {
+    if (!/^[+-]?\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d+)?$/.test(getal)) return null;
+    getal = getal.replace(/[ \u00a0\u202f]/g, "");
+  }
+  if (/^[+-]?\d{1,3}(?:,\d{3})+(?:\.\d+)$/.test(getal) ||
+      /^[+-]?\d{1,3}(?:,\d{3}){2,}$/.test(getal)) getal = getal.replace(/,/g, "");
+  else if (/^[+-]?\d{1,3}(?:\.\d{3})+(?:,\d+)$/.test(getal) ||
+      /^[+-]?\d{1,3}(?:\.\d{3}){2,}$/.test(getal)) getal = getal.replace(/\./g, "").replace(",", ".");
+  else if (/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(getal)) getal = getal.replace(",", ".");
+  else return null;
+  const n = Number(getal + (delen[3] ?? ""));
   return Number.isFinite(n) ? n : null;
 }
 
@@ -158,17 +162,18 @@ function kalenderdatum(jaar: number, maand: number, dag: number): number | null 
 /** Datum als dd-mm-jjjj, d/m/jj of jjjj-mm-dd; als tijdstip (ms) of null. */
 export function leesDatum(tekst: string): number | null {
   const t = tekst.trim();
-  let m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(t);
+  let m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(t);
   if (m) return kalenderdatum(+m[1], +m[2], +m[3]);
-  m = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})/.exec(t);
+  m = /^(\d{1,2})([-/.])(\d{1,2})\2(\d{2}|\d{4})$/.exec(t);
   if (m) {
-    const jaar = m[3].length === 2 ? 2000 + +m[3] : +m[3];
-    return kalenderdatum(jaar, +m[2], +m[1]);
+    const jaar = m[4].length === 2 ? 2000 + +m[4] : +m[4];
+    return kalenderdatum(jaar, +m[3], +m[1]);
   }
-  const maanden = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
-  m = /^(\d{1,2})\s+([a-z]{3})[a-z]*\.?\s+(\d{4})/i.exec(t);
+  const maanden = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
+  m = /^(\d{1,2})\s+([a-z]{3,})\.?\s+(\d{4})$/i.exec(t);
   if (m) {
-    const maand = maanden.indexOf(m[2].toLowerCase().replace("maa", "mrt"));
+    const naam = m[2].toLowerCase();
+    const maand = maanden.findIndex((voluit) => naam === voluit || naam === voluit.slice(0, 3) || (naam === "mrt" && voluit === "maart"));
     if (maand >= 0) return kalenderdatum(+m[3], maand + 1, +m[1]);
   }
   return null;
@@ -354,4 +359,58 @@ export function somVan(teksten: readonly (readonly string[])[], rij: number, kol
     aantal++;
   }
   return aantal ? { som: Math.round(som * 1e9) / 1e9, aantal } : null;
+}
+
+// ---------------------------------------------------------------------------
+// Tekstterugloop rond de tabel (`w:tblpPr`, in de payload `tblPr.floating`)
+
+export type OmloopPositie = "left" | "center" | "right";
+export type Omloop = { soort: "geen" } | { soort: "rondom"; positie: OmloopPositie; afstand: number };
+
+/** Grootste afstand tot de omringende tekst die het bestandsformaat toelaat (twips). */
+export const MAX_OMLOOP_AFSTAND = 31680;
+
+/**
+ * Terugloop uit de tabeleigenschappen. Een tabel met een vaste horizontale
+ * plek (geen links/midden/rechts) leest als ‘links’. De afstand is die aan de
+ * linkerkant, anders die aan de rechterkant (twips).
+ */
+export function leesOmloop(tblPr: Record<string, unknown> | undefined): Omloop {
+  const zwevend = tblPr?.floating;
+  if (!zwevend || typeof zwevend !== "object") return { soort: "geen" };
+  const { tblpXSpec, leftFromText, rightFromText } = zwevend as Record<string, unknown>;
+  const afstand = Number(leftFromText ?? rightFromText ?? 0);
+  return {
+    soort: "rondom",
+    positie: tblpXSpec === "center" || tblpXSpec === "right" ? tblpXSpec : "left",
+    afstand: Number.isFinite(afstand) ? afstand : 0,
+  };
+}
+
+/**
+ * Tabeleigenschappen met de terugloop bijgewerkt. ‘Rondom’ zet de tabel links,
+ * midden of rechts ten opzichte van de marge, met links en rechts dezelfde
+ * afstand tot de tekst; de verticale plek en de afstand boven en onder
+ * blijven. ‘Geen’ haalt de zwevende plaatsing weg. De kopie in
+ * `_originalFormatting` (van een geopend bestand) gaat mee, zodat opslaan
+ * niet de oude stand terugzet.
+ */
+export function tabelMetOmloop(tblPr: Record<string, unknown> | undefined, omloop: Omloop) {
+  const uit: Record<string, unknown> = { ...(tblPr ?? {}) };
+  const origineel = uit._originalFormatting ? { ...(uit._originalFormatting as Record<string, unknown>) } : null;
+  if (omloop.soort === "geen") {
+    delete uit.floating;
+    delete origineel?.floating;
+    delete origineel?.overlap;
+  } else {
+    const afstand = Math.max(0, Math.min(MAX_OMLOOP_AFSTAND, Math.round(omloop.afstand)));
+    // Nieuw: 1 twip onder de ankeralinea, zodat de tabel op zijn plaats in de tekst blijft.
+    const zwevend: Record<string, unknown> = { ...((uit.floating as Record<string, unknown> | undefined) ?? { vertAnchor: "text", tblpY: 1 }) };
+    delete zwevend.tblpX;
+    Object.assign(zwevend, { horzAnchor: "margin", tblpXSpec: omloop.positie, leftFromText: afstand, rightFromText: afstand });
+    uit.floating = zwevend;
+    if (origineel) origineel.floating = { ...zwevend };
+  }
+  if (origineel) uit._originalFormatting = origineel;
+  return uit;
 }

@@ -21,6 +21,8 @@ import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { formatProcent } from "../i18n/opmaak";
 import { LettertypeKeuze } from "../lettertypen/LettertypeKeuze";
+import { useStijlenOptioneel } from "../tekst/stijlen/StijlenBeheer";
+import { lettertypeVoorLint } from "../tekst/stijlen/model";
 import {
   presentatieVoorbeeld,
   rekenbladVoorbeeld,
@@ -70,6 +72,11 @@ export function W<K extends DocxCommandId>({
           }),
       }
     : opdracht;
+  // Tijdens lopende tekstinvoer meldt de engine de opdracht alvast als beschikbaar.
+  if (id === "redo" && opdracht.state.enabled && !editor()?.getEditorRef()?.canRedo()) {
+    const state = { ...opdracht.state, enabled: false, disabledReason: { message: "There is nothing to redo." } };
+    return <OpdrachtKnop {...props} opdracht={{ ...opdracht, state }} />;
+  }
   return <OpdrachtKnop {...props} opdracht={metFocus} />;
 }
 export function C<K extends XlsxCommandId>({
@@ -188,9 +195,15 @@ export function scrollvlakVan(element: Element | null) {
 /** Lettertypekeuze met voorbeeld en recente lettertypen, per module. */
 export function WL() {
   const api = useEditorApi();
+  const opdracht = useDocxCommand("fontFamily");
+  const stijlen = useStijlenOptioneel();
+  // Ook in een lege alinea het lettertype tonen dat typen daar oplevert.
+  const waarde = stijlen
+    ? lettertypeVoorLint(opdracht.state.value, { selectie: stijlen.selectie, stijlen: stijlen.stijlen, thema: stijlen.thema })
+    : opdracht.state.value;
   return (
     <LettertypeKeuze
-      opdracht={useDocxCommand("fontFamily")}
+      opdracht={waarde === opdracht.state.value ? opdracht : { ...opdracht, state: { ...opdracht.state, value: waarde } }}
       voorbeeld={() => tekstVoorbeeld(api.tekst())}
       naKeuze={() => api.tekst()?.focus()}
     />

@@ -1,0 +1,17 @@
+--- a/crates/xlsx-calc/src/functions/datetime.rs
++++ b/crates/xlsx-calc/src/functions/datetime.rs
+@@ -1112,7 +1112,13 @@
+     let mut current = start;
+     // whole weeks land on the same weekday, so only the remainder needs walking
+     let per_week = 7 - weekend.days() as i64;
+-    let weeks = remaining / per_week;
++    // If the start is a non-working day, an exact whole-week jump would
++    // finish on that same non-working weekday. Walk the last week instead.
++    let weeks = if remaining > 0 && weekend.covers(current) {
++        (remaining - 1) / per_week
++    } else {
++        remaining / per_week
++    };
+     if weeks > 0 && holidays.is_empty() {
+         current += step * weeks * 7;
+         remaining -= weeks * per_week;

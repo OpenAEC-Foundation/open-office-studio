@@ -95,7 +95,8 @@
   "dropZone": {
     "release": "Release to open",
     "explanation": "Documents, spreadsheets and presentations each open in their own tab; MDB and ACCDB open in Database Studio.",
-    "image": "{{name}} is an image. Dragging does not insert images into a document yet; use Insert › Image.",
+    "image": "{{name}} is an image. Drop it on an open, editable document, spreadsheet or presentation to insert it there, or use Insert › Image.",
+    "imageFormat": "{{name}} cannot be inserted: TIFF images are not supported. Save it as PNG or JPEG first.",
     "unsupported": "{{name}} cannot be opened: .{{ext}} is not supported. Open Office Studio opens documents, spreadsheets, presentations and Access databases."
   },
   "ribbon": {
@@ -144,6 +145,8 @@
     "less": "Less"
   },
   "collaboration": {
+    "unavailable": "Cannot join this shared document. Reopen it to try again.",
+    "version": "The participants use different editor versions. Update Office before joining.",
     "active": "Co-editing · {{aantal}} in this document",
     "reconnecting": "Co-editing · reconnecting…",
     "viewing": "You are viewing (read-only)"

@@ -377,6 +377,8 @@ export const vasteSneltoetsen: readonly SneltoetsInfo[] = [
   presentatie("Ctrl+F", "find"),
   presentatie("Ctrl+H", "findReplace"),
   presentatie("Ctrl+Y", "redo"),
+  // Presentatie: klembordtekst zonder opmaak in de tekst van een dia (src/presentatie/plakkenTekst.ts).
+  presentatie("Ctrl+Shift+V", "pasteTextOnly"),
   // Presentatie: afdrukvoorbeeld van de app (src/afdrukken/AfdrukvoorbeeldHost.tsx).
   maak("Ctrl+P", "printSlides", "presentatie", "app"),
   maak("Ctrl+Shift+O", "printPreview", "presentatie", "app"),

@@ -1,18 +1,24 @@
 name: Kantooromgeving controleren en bouwen
 on:
-  push:
-    branches: [main, "feat/**"]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
+concurrency:
+  group: desktop-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   desktop:
+    if: github.event_name == 'workflow_dispatch' || !github.event.pull_request.draft
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-22.04, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
+    env:
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,7 +41,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo python3 scripts/gebruik-ubuntu-hoofdarchief.py /etc/apt
-          sudo apt-get update && sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf squashfs-tools poppler-utils webkit2gtk-driver xvfb dbus-x11
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf squashfs-tools poppler-utils webkit2gtk-driver xvfb dbus-x11 tesseract-ocr tesseract-ocr-eng
       # De conversieruntime staat niet in deze repository: zet de Actions-variabelen
       # CONVERSIE_APT_PAKKETTEN en CONVERSIE_PROGRAMMA om de echte conversieproeven te draaien.
       - name: Conversieruntime installeren
@@ -44,17 +50,6 @@ jobs:
           PAKKETTEN: ${{ vars.CONVERSIE_APT_PAKKETTEN }}
         run: sudo apt-get install -y --no-install-recommends $PAKKETTEN
       - run: pnpm install --frozen-lockfile
-      - name: Cache van de vastgepinde kantoorruntime
-        uses: actions/cache@v4
-        with:
-          path: .local/kantoorruntime-cache
-          key: kantoorruntime-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('assets/kantoorruntime.json') }}
-          restore-keys: |
-            kantoorruntime-${{ runner.os }}-${{ runner.arch }}-
-            runtime317-assets-${{ runner.os }}-${{ runner.arch }}-
-      # Native resource mappings must exist before Rust checks and packaging.
-      # The preparer validates the pinned archive/receipt hashes on every host.
-      - run: node scripts/voorbereiden-kantoorruntime.mjs
       # Extra open lettertypen (assets/lettertypen.json): bewaard per manifestversie,
       # zodat een build zonder netwerk naar GitHub ook werkt.
       - name: Lettertypencache
@@ -74,33 +69,85 @@ jobs:
       # De spelling-WASM vóór de tests, zodat ook de echte spellingtest draait.
       - run: node scripts/bouw-spelling-wasm.mjs
       - run: pnpm versie:check
-      - name: Vastgelegde versleutelde proefbestanden ophalen
+      - name: Fetch encryption test fixtures
+        if: runner.os == 'Linux'
         run: node scripts/corpus-download.mjs docs/tests/versleuteling-manifest.json
-      - run: pnpm test
-      - run: python -m unittest discover -s tests -v
-      - run: node scripts/test-kantoor-engines.mjs
-      - run: pnpm test:opdrachten
+      - name: Fetch pinned database test fixtures
+        run: node scripts/corpus-download.mjs docs/tests/smoke-manifest.json
+      - name: Build the native OpenDocument test adapter
+        if: runner.os == 'Linux'
+        env:
+          CARGO_TARGET_DIR: ${{ github.workspace }}/src-tauri/target
+        run: |
+          cargo test --manifest-path packages/odf/Cargo.toml --locked --lib
+          cargo build --manifest-path packages/odf/Cargo.toml --locked --example omzetten
+      - name: Run editor tests including native OpenDocument round trips
+        if: runner.os == 'Linux'
+        env:
+          OPENAEC_ODF_TEST_OUTPUT: .local/native-odf-proof
+          OPENAEC_ODF_TEST_BIN: ${{ github.workspace }}/src-tauri/target/debug/examples/omzetten
+        run: pnpm test
+      - name: Verify the two external import regressions on this platform
+        if: runner.os != 'Linux'
+        run: pnpm exec vitest run src/import/wq2.test.ts src/presentatie/uop.test.ts
+      - name: Independently recalculate published spreadsheet fixtures
+        if: runner.os == 'Linux'
+        run: |
+          python -m pip install --only-binary=:all: ironcalc==0.9.1
+          node scripts/test-external-formulas.mjs
+      - name: Validate the edited ODF files against the OASIS schemas
+        if: runner.os == 'Linux'
+        run: |
+          python -m pip install lxml==6.1.1 Pillow==12.0.0
+          python scripts/test-odf-13.py --native .local/native-odf-proof
+      - name: Check Database Studio parser and native core
+        if: runner.os == 'Linux'
+        env:
+          DATABASE_DIST: apps/database-studio/dist
+          CARGO_TARGET_DIR: ${{ github.workspace }}/src-tauri/target
+        run: |
+          pnpm database:build
+          node scripts/test-database-worker.mjs .local/corpus/bestanden/jackcess-b9d004aa5f8287ae413074a933e2c54235f1de29.mdb .local/corpus/bestanden/jackcess-e16c664c03d368bc37fb55265544ba23c201f174.accdb .local/corpus/bestanden/jackcess-6121fc34bed66f15e836e8130cd9489184e7a384.mdb .local/corpus/bestanden/jackcess-3f9ff364cae15aa4e9ded880e456635f3728ac45.accdb .local/corpus/bestanden/jackcess-6946b32798ad039300b80ad12aad1e9edd9656d1.accdb
+          node scripts/database-corpusproef.mjs
+          cargo test --manifest-path apps/database-studio/src-tauri/Cargo.toml --locked
+      - if: runner.os == 'Linux'
+        run: python -m unittest discover -s tests -v
+      - if: runner.os == 'Linux'
+        run: node scripts/test-kantoor-engines.mjs
+      - if: runner.os == 'Linux'
+        run: pnpm test:opdrachten
       - name: Experimenteel IFCX-bewaarvoorstel controleren
+        if: runner.os == 'Linux'
         run: node experiments/ifcx-office/proef.mjs
       - name: Windows-loader voorbereiden
         if: runner.os == 'Windows'
         shell: pwsh
         run: ./scripts/voorbereiden-windows.ps1
-      - run: pnpm build
+      - name: Linux-pakket bouwen
+        if: runner.os == 'Linux'
+        run: pnpm desktop:build --bundles deb,appimage
+      - name: Windows-pakket bouwen
+        if: runner.os == 'Windows'
+        run: pnpm desktop:build --bundles nsis
+      - name: macOS-pakket bouwen
+        if: runner.os == 'macOS'
+        run: pnpm desktop:build --bundles app,dmg
       - name: Chromium voor offline Writer-opslag
         if: runner.os == 'Linux'
         run: pnpm exec playwright install --with-deps chromium
       - name: Writer werkelijk offline bewerken, opslaan en heropenen
         if: runner.os == 'Linux'
-        run: node scripts/proef-writer-offline.mjs dist
+        run: |
+          node scripts/proef-writer-offline.mjs dist
+          node scripts/test-writer-picture-bullet.mjs
+          node scripts/test-writer-review-bestandskeuze.mjs
+          node scripts/test-writer-redo.mjs
+          node scripts/test-writer-content-controls.mjs
+          node scripts/test-rtf-klembord.mjs
       - name: Native document-link path regressions
         run: cargo test --manifest-path src-tauri/Cargo.toml --locked documentkoppeling --no-default-features
-      - name: Vastgelegde MDB-, ACCDB- en Strict-proefbestanden ophalen
-        if: runner.os == 'Linux'
-        run: node scripts/corpus-download.mjs docs/tests/smoke-manifest.json
-      - name: Gebouwde databaseparser controleren
-        if: runner.os == 'Linux'
-        run: node scripts/test-database-worker.mjs .local/corpus/bestanden/jackcess-b9d004aa5f8287ae413074a933e2c54235f1de29.mdb .local/corpus/bestanden/jackcess-e16c664c03d368bc37fb55265544ba23c201f174.accdb .local/corpus/bestanden/jackcess-6121fc34bed66f15e836e8130cd9489184e7a384.mdb
+      - name: Verify the packaged database parser on this platform
+        run: node scripts/test-database-worker.mjs .local/corpus/bestanden/jackcess-b9d004aa5f8287ae413074a933e2c54235f1de29.mdb .local/corpus/bestanden/jackcess-e16c664c03d368bc37fb55265544ba23c201f174.accdb .local/corpus/bestanden/jackcess-6121fc34bed66f15e836e8130cd9489184e7a384.mdb .local/corpus/bestanden/jackcess-3f9ff364cae15aa4e9ded880e456635f3728ac45.accdb .local/corpus/bestanden/jackcess-6946b32798ad039300b80ad12aad1e9edd9656d1.accdb
       - run: cargo test --manifest-path src-tauri/Cargo.toml --locked
       - name: ODF, oudere formaten en PDF werkelijk converteren
         if: runner.os == 'Linux' && vars.CONVERSIE_PROGRAMMA != ''
@@ -115,25 +162,20 @@ jobs:
           python -m pip install python-docx==1.2.0 openpyxl==3.1.5 python-pptx==1.0.2
           python scripts/test-formaatuitvoer.py "${{ runner.temp }}/formaatcontrole"
           node scripts/corpus-bestand.mjs "${{ runner.temp }}/formaatcontrole/Strict-omgezet.xlsx" xlsx
-      - name: Linux-pakket bouwen
-        if: runner.os == 'Linux'
-        run: pnpm desktop:build --bundles deb,appimage
-      - name: Windows-pakket bouwen
-        if: runner.os == 'Windows'
-        run: pnpm desktop:build --bundles nsis
-      - name: macOS-pakket bouwen
-        if: runner.os == 'macOS'
-        run: pnpm desktop:build --bundles app,dmg
       - name: Werkelijke macOS-bundelidentiteit en handtekening vastleggen
         if: runner.os == 'macOS'
         timeout-minutes: 6
         run: python scripts/registreer-macos-pakketidentiteit.py --app "src-tauri/target/release/bundle/macos/Open Office Studio.app" --rapport .local/pakketcontrole-macOS-signature.json
       - name: Bestandskoppelingen in de gebouwde macOS-app controleren
         if: runner.os == 'macOS'
-        run: python scripts/controleer-macos-koppelingen.py --rapport .local/pakketcontrole-macOS.json
+        run: |
+          python scripts/controleer_pakketinhoud.py "src-tauri/target/release/bundle/macos/Open Office Studio.app"
+          python scripts/controleer-macos-koppelingen.py --rapport .local/pakketcontrole-macOS.json
       - name: Bestanden native via macOS openen bij starten en in de draaiende app
         if: runner.os == 'macOS'
-        run: python scripts/proef-macos-openen.py --rapport .local/pakketcontrole-macOS-openen.json
+        run: |
+          command -v tesseract || HOMEBREW_NO_AUTO_UPDATE=1 brew install tesseract
+          python scripts/proef-macos-openen.py --rapport .local/pakketcontrole-macOS-openen.json
       - name: Linux-installers werkelijk uitpakken en controleren
         if: runner.os == 'Linux'
         run: python scripts/controleer-installers.py --platform linux --rapport .local/pakketcontrole-Linux.json
@@ -154,7 +196,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: pakketcontrole-${{ runner.os }}
-          path: .local/pakketcontrole-*.json
+          path: |
+            .local/pakketcontrole-*.json
+            .local/writer-*.png
           include-hidden-files: true
           if-no-files-found: error
       # Keep the exact checked packages even when the subsequent native UI gate
@@ -169,11 +213,19 @@ jobs:
           package=$(find src-tauri/target/release/bundle/deb -maxdepth 1 -name '*.deb' -print -quit)
           test -n "$package"
           dbus-run-session -- xvfb-run -a node scripts/proef-native-linux-basis.mjs "$package"
+      - name: Check native Presentation title saves and Writer first paint
+        if: runner.os == 'Linux'
+        run: dbus-run-session -- xvfb-run -a -s '-screen 0 1280x900x24' python3 scripts/proef-native-editorbatch.py /usr/bin/open-office-studio --dist dist
+      - name: Verify the installed Office MCP server
+        if: runner.os == 'Linux'
+        run: dbus-run-session -- xvfb-run -a -s '-screen 0 1280x900x24' python3 scripts/proef-office-mcp.py /usr/bin/open-office-studio
       - name: Preserve actual native Linux roundtrip proof
         if: always() && runner.os == 'Linux'
         uses: actions/upload-artifact@v4
         with:
           name: native-linux-writer-roundtrip
-          path: .local/native-linux-basis
+          path: |
+            .local/native-linux-basis
+            .local/native-editorbatch
           include-hidden-files: true
           if-no-files-found: warn

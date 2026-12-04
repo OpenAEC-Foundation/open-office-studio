@@ -1,3 +1,6 @@
+import { attrTekst, ontsnap } from "../grafieken/xml";
+import { cssKleur } from "../tekst/bewerken/plakopties";
+import { tekstvakAlineas } from "./plakTekstvak";
 import { ontleedCsv } from "../import/csvimport";
 import {
   eigenaars,
@@ -6,10 +9,34 @@ import {
   TabelFout,
   voegCellenSamen,
   wijzigRooster,
+  type CelStijl,
   type TabelRooster,
 } from "./tabelrooster";
 
-/** Lees alleen tabelwaarden en samenvoegingen. Bron-HTML wordt nooit in de app ingevoegd. */
+/** Bouw alleen gevalideerde DrawingML uit de gelezen tekstopmaak. */
+function rijkeCel(tekst: string, bron: HTMLTableCellElement) {
+  const alineas = tekstvakAlineas(tekst, bron.outerHTML);
+  if (!alineas) return undefined;
+  const inhoud = alineas.map(p => {
+    const runs = p.runs.map(run => {
+      const o = run.style;
+      const attrs: Record<string, string> = {};
+      if (o?.bold) attrs.b = "1";
+      if (o?.italic) attrs.i = "1";
+      if (o?.underline) attrs.u = "sng";
+      if (o?.fontSizePt && o.fontSizePt >= 1 && o.fontSizePt <= 4000) attrs.sz = String(Math.round(o.fontSizePt * 100));
+      if (o?.baselinePct) attrs.baseline = String(Math.round(o.baselinePct * 1000));
+      const rgb = o?.color && cssKleur(o.color);
+      const kleur = rgb ? `<a:solidFill><a:srgbClr val="${rgb}"/></a:solidFill>` : "";
+      const font = o?.fontFamily ? `<a:latin typeface="${ontsnap(o.fontFamily)}"/>` : "";
+      return `<a:r><a:rPr${attrTekst(attrs)}>${kleur}${font}</a:rPr><a:t xml:space="preserve">${ontsnap(run.text)}</a:t></a:r>`;
+    }).join("");
+    return `<a:p>${p.alignment ? `<a:pPr algn="${p.alignment}"/>` : ""}${runs}</a:p>`;
+  }).join("");
+  return `<a:tc xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:txBody><a:bodyPr/><a:lstStyle/>${inhoud}</a:txBody><a:tcPr/></a:tc>`;
+}
+
+/** Importeer waarden, opmaak en samenvoegingen zonder bron-HTML aan de pagina toe te voegen. */
 export function leesTabelKlembord(tekst: string, html = ""): TabelRooster {
   if (tekst.length + html.length > 2 * 1024 * 1024)
     throw new TabelFout("tooLarge");
@@ -22,7 +49,7 @@ export function leesTabelKlembord(tekst: string, html = ""): TabelRooster {
       );
       if (rows.length > 200) throw new TabelFout("tooLarge");
       const grid: (
-        | { text: string; rs: number; cs: number; bedekt: boolean }
+        | { text: string; rs: number; cs: number; bedekt: boolean; xml?: string; stijl?: CelStijl }
         | undefined
       )[][] = [];
       rows.forEach((row, r) => {
@@ -53,6 +80,9 @@ export function leesTabelKlembord(tekst: string, html = ""): TabelRooster {
             blocks.length ? /\n$/ : /$^/,
             "",
           );
+          const xml = rijkeCel(text, cel);
+          const kleur = cssKleur(cel.style.backgroundColor || cel.getAttribute("bgcolor") || "");
+          const stijl = kleur ? { vulling: "#" + kleur } : undefined;
           for (let y = r; y < r + rs; y++)
             for (let x = c; x < c + cs; x++) {
               grid[y] ??= [];
@@ -62,6 +92,7 @@ export function leesTabelKlembord(tekst: string, html = ""): TabelRooster {
                 rs: y === r && x === c ? rs : 1,
                 cs: y === r && x === c ? cs : 1,
                 bedekt: y !== r || x !== c,
+                ...(y === r && x === c ? { xml, stijl } : {}),
               };
             }
           c += cs;
@@ -77,7 +108,9 @@ export function leesTabelKlembord(tekst: string, html = ""): TabelRooster {
               rijSpan: c.rs,
               kolomSpan: c.cs,
               bedekt: c.bedekt,
-              tekstGewijzigd: true,
+              tekstGewijzigd: !c.xml,
+              xml: c.xml,
+              stijl: c.stijl,
             };
         }),
       );

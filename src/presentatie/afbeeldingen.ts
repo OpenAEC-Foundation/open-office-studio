@@ -1,4 +1,4 @@
-import { Pakket } from "../grafieken/pakket";
+import { Pakket, REL } from "../grafieken/pakket";
 import {
   attr,
   attrTekst,
@@ -95,15 +95,18 @@ export function controleerBeeld(bytes: Uint8Array) {
   if (w * h > 50_000_000) throw new AfbeeldingFout("tooLarge");
   return { mime, ext, width: w, height: h };
 }
-function document(p: Pakket, dia: number) {
-  const pad = leesOntwerpPakket(p).dias[dia]?.pad;
+function document(p: Pakket, dia: number | string) {
+  const { dias, masters, layouts } = leesOntwerpPakket(p);
+  const pad = typeof dia === "number"
+    ? dias[dia]?.pad
+    : [...masters, ...layouts].find((deel) => deel.pad === dia)?.pad;
   if (!pad) throw new AfbeeldingFout("missing");
   const xml = p.lees(pad);
   return { pad, xml, root: leesXml(xml) };
 }
 export function leesAfbeeldingen(
   bytes: Uint8Array,
-  dia: number,
+  dia: number | string,
 ): DiaAfbeelding[] {
   const p = new Pakket(bytes),
     { pad, root } = document(p, dia),
@@ -189,9 +192,51 @@ function attrs(
     },
   ]);
 }
+function voegMediaToe(p: Pakket, pad: string, bytes: Uint8Array, info: ReturnType<typeof controleerBeeld>) {
+  const media = p.vrijPad(`ppt/media/oosPicture#.${info.ext}`);
+  p.schrijf(media, bytes);
+  p.voegOverrideToe(media, info.mime);
+  return p.voegRelatieToe(pad, `${R}/image`, media);
+}
+
+export function voegOntwerpAfbeeldingToe(bytes: Uint8Array, deel: string, beeld: Uint8Array, naam: string) {
+  const info = controleerBeeld(beeld);
+  const p = new Pakket(bytes);
+  const { pad, xml, root } = document(p, deel);
+  const tree = kind(kind(root, "cSld"), "spTree");
+  const presentatie = p.relaties("").find((r) => !r.extern && r.type === REL.officeDocument);
+  if (!tree || tree.leeg || !presentatie) throw new AfbeeldingFout("missing");
+  const maat = kind(leesXml(p.lees(Pakket.doelPad("", presentatie.target))), "sldSz");
+  const breedte = Number(attr(maat, "cx")), hoogte = Number(attr(maat, "cy"));
+  if (!(breedte > 0 && hoogte > 0 && Number.isSafeInteger(breedte) && Number.isSafeInteger(hoogte)))
+    throw new AfbeeldingFout("invalid");
+  const schaal = Math.min(breedte / (5 * info.width), hoogte / (5 * info.height));
+  const ids = new Set(zoekAlle(root, "cNvPr").map((el) => Number(attr(el, "id"))));
+  let id = 1;
+  while (ids.has(id)) id++;
+  const relatie = voegMediaToe(p, pad, beeld, info);
+  const fragment = [
+    `<p:pic xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:a="${A}" xmlns:r="${R}">`,
+    `<p:nvPicPr><p:cNvPr${attrTekst({id: String(id), name: naam})}/><p:cNvPicPr/><p:nvPr/></p:nvPicPr>`,
+    `<p:blipFill><a:blip r:embed="${relatie}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>`,
+    `<p:spPr><a:xfrm><a:off x="${Math.round(breedte * 0.03)}" y="${Math.round(hoogte * 0.03)}"/>`,
+    `<a:ext cx="${Math.max(1, Math.round(info.width * schaal))}" cy="${Math.max(1, Math.round(info.height * schaal))}"/></a:xfrm>`,
+    '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>',
+  ].join("");
+  const pos = kind(tree, "extLst")?.start ?? tree.inhoudEind;
+  p.schrijf(pad, vervang(xml, [{ start: pos, eind: pos, tekst: fragment }]));
+  return resultaat(p);
+}
+
+function resultaat(p: Pakket) {
+  const bytes = p.inpakken();
+  if (bytes.length > 100 * 1024 * 1024) throw new AfbeeldingFout("tooLarge");
+  return bytes;
+}
+
 export function schrijfAfbeelding(
   bytes: Uint8Array,
-  dia: number,
+  dia: number | string,
   id: string,
   edit: {
     bijsnijden?: Bijsnijden;
@@ -267,10 +312,7 @@ export function schrijfAfbeelding(
   if (bestand && edit.vervanging) {
     const { blip } = zoek();
     if (!blip) throw new AfbeeldingFout("missing");
-    const media = p.vrijPad(`ppt/media/oosPicture#.${bestand.ext}`);
-    p.schrijf(media, edit.vervanging);
-    p.voegOverrideToe(media, bestand.mime);
-    const rid = p.voegRelatieToe(d.pad, `${R}/image`, media);
+    const rid = voegMediaToe(p, d.pad, edit.vervanging, bestand);
     let prefix = voorvoegselVoor(blip, R);
     if (!prefix) {
       prefix = "oosRel";
@@ -328,7 +370,5 @@ export function schrijfAfbeelding(
         }
       }
   }
-  const result = p.inpakken();
-  if (result.length > 100 * 1024 * 1024) throw new AfbeeldingFout("tooLarge");
-  return result;
+  return resultaat(p);
 }

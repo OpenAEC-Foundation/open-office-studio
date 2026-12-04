@@ -1,6 +1,10 @@
 import type { XlsxEditorApi } from "@betteroffice/xlsx-react";
 import i18next from "../i18n/config";
 import { leesBladZichtbaarheid, verborgenBladMelding } from "../rekenblad/bladzichtbaarheid";
+import { laatsteRasterCel } from "../rekenblad/begrensdRaster";
+import { rasterBlad } from "../rekenblad/rasterWeergave";
+import { groepsStappen } from "../rekenblad/bladgroep";
+import { schuifVerwijzingen, type CelSchuif } from "../rekenblad/formuleVerwijzing";
 import { meldWijziging, zichtbaarElement } from "./editorApi";
 import { filtersNaOps } from "./rekenblad-filter";
 import type {
@@ -13,12 +17,16 @@ import type {
   XlsxTextMatch,
 } from "@betteroffice/xlsx";
 import {
+  adres,
   autoSom,
   bereikA1,
   bladnaamFout,
   DATUMNOTATIE,
   datumTekst,
   kolomLetters,
+  kolomNummer,
+  MAX_KOLOMMEN,
+  MAX_RIJEN,
   nieuweBladnaam,
   ontleedAdres,
   ontleedVerwijzing,
@@ -27,8 +35,13 @@ import {
   TIJDNOTATIE,
   tijdTekst,
   verborgenIndices,
+  verschuifPlan,
   vervangTekst,
+  zoekPatroon,
+  filterTreffers,
+  type ZoekOpties,
   type Bereik,
+  type CelVerschuiving,
   type Cel,
 } from "./rekenblad-logica";
 
@@ -49,6 +62,7 @@ export interface Selectie {
 type Pane = { rows: number; cols: number; top_left: Cel } | null;
 /** Ruwe structurele engine-opdrachten die `applyOps` aantoonbaar accepteert. */
 export type RuweOp =
+  | { type: "setCell"; sheet: number; at: Cel; cell: { value: XlsxCellValue; formula: string | null; style: number | null } }
   | import("@betteroffice/xlsx").XlsxDefinedNameOp
   | import("../rekenblad/voorwaardelijke-opmaak").VoorwaardelijkeOp
   | {
@@ -227,6 +241,137 @@ export async function kolommenVerwijderen(api: XlsxEditorApi) {
   ]);
 }
 
+/**
+ * Cellen invoegen of verwijderen met schuiven (#60). De engine kent dit niet;
+ * de rest van de rij of kolom wordt tot het gebruikte bereik gelezen en
+ * verschoven teruggeschreven. Inhoud, opmaak, bereiknamen en verwijzingen in
+ * de hele werkmap veranderen als één bewerking; verwijzingen naar verwijderde cellen worden #REF!.
+ */
+export async function verschuifBereik(
+  api: XlsxEditorApi,
+  blad: number,
+  sheetId: string,
+  bereik: Bereik,
+  richting: CelVerschuiving,
+) {
+  const h = api.handle;
+  const plan = verschuifPlan(bereik, h.selectionData(blad, 0, 0, "usedRange").usedRange, richting);
+  if (plan === "buiten") throw new Melding(melding("outOfRange"));
+  const info = h.sheetInfo();
+  const kolommen = richting === "rechts" || richting === "links";
+  const invoegen = richting === "rechts" || richting === "omlaag";
+  const aantal = kolommen ? bereik.right - bereik.left + 1 : bereik.bottom - bereik.top + 1;
+  const schuif: CelSchuif = {
+    blad: info.sheetNames[blad], kolommen, invoegen, aantal,
+    band: kolommen ? { van: bereik.top, tot: bereik.bottom } : { van: bereik.left, tot: bereik.right },
+    start: kolommen ? bereik.left : bereik.top,
+  };
+  const versie = h.version();
+  if (alleenLezen(api)) throw new Melding(melding("readOnly"));
+  const ops: RuweOp[] = [];
+  const controles: XlsxEditStep[] = [];
+  const wijzigFormule = (tekst: string, eigenBlad: string) =>
+    schuifVerwijzingen("=" + tekst, eigenBlad, schuif).slice(1);
+  if (plan) {
+    const gelezen = h.readCells({ ranges: [doel(sheetId, plan.bron)] });
+    if (!gelezen.ok) throw new Melding(fouttekst(gelezen.failure));
+    const invoer = gelezen.ranges[0].cells;
+
+    // Capture the engine's exact style IDs, including imported XF extensions.
+    const veld = invoegen ? plan.doel : plan.kolommen
+      ? { ...plan.bron, right: Math.min(MAX_KOLOMMEN - 1, plan.bron.right + aantal) }
+      : { ...plan.bron, bottom: Math.min(MAX_RIJEN - 1, plan.bron.bottom + aantal) };
+    const stijl = h.captureFormat(blad, bereikA1(veld));
+    if (stijl.sourceStyles?.length !== stijl.rows * stijl.columns) throw new Melding(melding("limitExceeded"));
+    const waarden: XlsxCellValue[][] = [];
+    for (let r = plan.doel.top; r <= plan.doel.bottom; r++) {
+      const rij: XlsxCellValue[] = [];
+      for (let c = plan.doel.left; c <= plan.doel.right; c++) {
+        const bronR = r - veld.top - (plan.kolommen ? 0 : plan.stap);
+        const bronC = c - veld.left - (plan.kolommen ? plan.stap : 0);
+        const cel = invoer[bronR]?.[bronC];
+        const leegIngevoegd = bronR < 0 || bronC < 0;
+        const stijlR = leegIngevoegd ? r - veld.top : Math.min(bronR, stijl.rows - 1);
+        const stijlC = leegIngevoegd ? c - veld.left : Math.min(bronC, stijl.columns - 1);
+        const value = cel?.value ?? { kind: "empty" };
+        const formula = cel?.formula == null ? null : wijzigFormule(cel.formula, schuif.blad);
+        const style = stijl.sourceStyles[stijlR * stijl.columns + stijlC];
+        const oudeStijl = stijl.sourceStyles[(r - veld.top) * stijl.columns + c - veld.left];
+        if (style !== oudeStijl && !gelezen.sheets[blad]?.editable) throw new Melding(melding("lockedTarget"));
+        ops.push({ type: "setCell", sheet: blad, at: { row: r, col: c }, cell: { value, formula, style } });
+        rij.push(value);
+      }
+      waarden.push(rij);
+    }
+    controles.push({ op: "setCellValues", target: doel(sheetId, plan.doel), values: waarden });
+  }
+
+  // Search stored cells, including hidden sheets, without materialising all
+  // the empty coordinates between a formula and a distant populated cell.
+  const exporteer = (i: number, gebied: Bereik): void => {
+    const uit = h.exportStructured({ scope: [{ sheet: i, range: bereikA1(gebied) }], includeHiddenSheets: true,
+      includeHiddenRows: true, includeHiddenColumns: true, includeDefinedNames: false });
+    if (!uit.ok) throw new Melding(uit.failure.message);
+    if (uit.content.truncated) {
+      if (gebied.top < gebied.bottom) {
+        const midden = Math.floor((gebied.top + gebied.bottom) / 2);
+        exporteer(i, { ...gebied, bottom: midden });
+        exporteer(i, { ...gebied, top: midden + 1 });
+      } else if (gebied.left < gebied.right) {
+        const midden = Math.floor((gebied.left + gebied.right) / 2);
+        exporteer(i, { ...gebied, right: midden });
+        exporteer(i, { ...gebied, left: midden + 1 });
+      } else throw new Melding(melding("limitExceeded"));
+      return;
+    }
+    for (const cel of uit.content.sheets[0]?.cells ?? []) {
+      if (cel.formula === null || cel.anchor.kind !== "cell") continue;
+      const plek = ontleedAdres(cel.anchor.a1);
+      if (!plek || (plan && i === blad && binnen(plan.doel, plek))) continue;
+      const formula = wijzigFormule(cel.formula, info.sheetNames[i]);
+      if (formula === cel.formula) continue;
+      if (cel.value.kind === "unavailable") throw new Melding(melding("limitExceeded"));
+      const target = { sheetId: info.sheetIds[i], range: { kind: "a1" as const, a1: cel.anchor.a1 } };
+      controles.push({ op: "setFormulas", target, formulas: [[formula]] });
+      const stijl = h.captureFormat(i, cel.anchor.a1).sourceStyles;
+      if (!stijl || stijl.length !== 1) throw new Melding(melding("limitExceeded"));
+      ops.push({ type: "setCell", sheet: i, at: plek, cell: { value: cel.value, formula, style: stijl[0] } });
+    }
+  };
+  info.sheetIds.forEach((_, i) => {
+    const gebruikt = h.selectionData(i, 0, 0, "usedRange").usedRange;
+    if (gebruikt) exporteer(i, gebruikt);
+  });
+  let offset: number | null = 0;
+  do {
+    const pagina = h.listDefinedNames({ offset, limit: 100 });
+    for (const n of pagina.items) {
+      const heeftGelijk = n.refersTo.startsWith("=");
+      const origineel = heeftGelijk ? n.refersTo.slice(1) : n.refersTo;
+      const nieuw = wijzigFormule(origineel, n.scope === null ? "" : info.sheetNames[n.scope]);
+      if (nieuw !== origineel) ops.push({ type: "setDefinedName", name: n.name, scope: n.scope,
+        hidden: n.hidden, refers_to: (heeftGelijk ? "=" : "") + nieuw });
+    }
+    offset = pagina.nextOffset;
+  } while (offset !== null);
+
+  // The host's edit validation enforces merged/array and locked cell rules.
+  // Submit the prepared cell states, formats and names in a single undo step.
+  if (!ops.length) return;
+  if (controles.length) {
+    const controle = h.validateEdits({ expectVersion: versie, steps: controles });
+    if (!controle.ok) throw new Melding(fouttekst(controle.failure));
+  }
+  await voerOpsUit(api, ops, versie);
+}
+
+const binnen = (b: Bereik, c: Cel) => c.row >= b.top && c.row <= b.bottom && c.col >= b.left && c.col <= b.right;
+
+export async function cellenVerschuiven(api: XlsxEditorApi, richting: CelVerschuiving) {
+  const { blad, sheetId, bereik } = leesSelectie(api);
+  await verschuifBereik(api, blad, sheetId, bereik, richting);
+}
+
 function verborgen(api: XlsxEditorApi, blad: number, bereik: Bereik) {
   const uitvoer = api.handle.exportStructured({
     scope: [{ sheet: blad, range: bereikA1(bereik) }],
@@ -322,15 +467,18 @@ export async function bladInvoegen(api: XlsxEditorApi) {
   await gaNaarBlad(api, index);
 }
 
-export async function bladVerwijderen(api: XlsxEditorApi) {
-  const info = api.handle.sheetInfo();
-  const zichtbaar = leesBladZichtbaarheid(api.handle).filter(b => !b.verborgen);
-  if (zichtbaar.length < 2)
-    throw new Melding(melding("keepOneSheet"));
-  const index = info.activeSheet;
-  const doel = zichtbaar.find(b => b.index !== index)!.index;
-  await voerOpsUit(api, [{ type: "removeSheet", index }]);
-  await gaNaarBlad(api, doel > index ? doel - 1 : doel);
+/** Verwijdert het actieve blad, of alle opgegeven bladen in één stap. */
+export async function bladVerwijderen(api: XlsxEditorApi, bladen?: number[]) {
+  const weg = bladen?.length ? bladen : [api.handle.sheetInfo().activeSheet];
+  const doel = leesBladZichtbaarheid(api.handle).find(
+    (b) => !b.verborgen && !weg.includes(b.index),
+  )?.index;
+  if (doel === undefined) throw new Melding(melding("keepOneSheet"));
+  await voerOpsUit(
+    api,
+    [...weg].sort((a, b) => b - a).map((index) => ({ type: "removeSheet", index })),
+  );
+  await gaNaarBlad(api, doel - weg.filter((i) => i < doel).length);
 }
 
 export async function bladHernoemen(api: XlsxEditorApi, naam: string) {
@@ -382,7 +530,7 @@ export async function autoSomInvoegen(api: XlsxEditorApi) {
   if (!plan)
     throw new Melding(melding("autoSumNoNumbers"));
   if (plan.soort === "cel") {
-    await bewerk(api, [
+    await bewerk(api, groepsStappen(api.handle, [
       {
         op: "setFormulas",
         target: doel(sheetId, {
@@ -393,7 +541,7 @@ export async function autoSomInvoegen(api: XlsxEditorApi) {
         }),
         formulas: [[`SUM(${bereikA1(plan.bron)})`]],
       },
-    ]);
+    ]));
     api.selectCells(blad, { anchor: plan.doel, focus: plan.doel });
     return;
   }
@@ -402,7 +550,7 @@ export async function autoSomInvoegen(api: XlsxEditorApi) {
     formules.push(
       `SUM(${kolomLetters(c)}${plan.vanaf + 1}:${kolomLetters(c)}${plan.tot + 1})`,
     );
-  await bewerk(api, [
+  await bewerk(api, groepsStappen(api.handle, [
     {
       op: "setFormulas",
       target: doel(sheetId, {
@@ -413,7 +561,7 @@ export async function autoSomInvoegen(api: XlsxEditorApi) {
       }),
       formulas: [formules],
     },
-  ]);
+  ]));
 }
 
 const tekstveld = (element: Element | null): element is HTMLElement =>
@@ -443,7 +591,7 @@ export async function datumTijdInvoegen(api: XlsxEditorApi, tijd: boolean) {
     left: focus.col,
     right: focus.col,
   });
-  await bewerk(api, [
+  await bewerk(api, groepsStappen(api.handle, [
     {
       op: "setCellInputs",
       target,
@@ -454,18 +602,18 @@ export async function datumTijdInvoegen(api: XlsxEditorApi, tijd: boolean) {
       target,
       format: { type: "custom", pattern: tijd ? TIJDNOTATIE : DATUMNOTATIE },
     },
-  ]);
+  ]));
 }
 
 export async function datumnotatie(api: XlsxEditorApi) {
   const { sheetId, bereik } = leesSelectie(api);
-  await bewerk(api, [
+  await bewerk(api, groepsStappen(api.handle, [
     {
       op: "setNumberFormat",
       target: doel(sheetId, bereik),
       format: { type: "custom", pattern: DATUMNOTATIE },
     },
-  ]);
+  ]));
 }
 
 /** Klembord via de eigen toetsafhandeling van de engine. */
@@ -514,12 +662,58 @@ export function benoemdeBereiken(api: XlsxEditorApi) {
   }
 }
 
+/** Table data-region shorthand from the name box. A whole region includes its
+ * header, while a numbered or lettered data column excludes header and totals. */
+function tabelRegio(api: XlsxEditorApi, tekst: string) {
+  const match = /^(.+)\.dr(?:\.([a-z]{1,3}|[1-9]\d{0,4}))?$/i.exec(tekst.trim());
+  if (!match) return null;
+  const { sheetNames } = api.handle.sheetInfo();
+  for (const [blad, naam] of sheetNames.entries()) {
+    const resultaat = api.handle.exportStructured({
+      scope: [{ sheet: blad }], maxCells: 1,
+      includeHiddenSheets: true, includeDefinedNames: false,
+    });
+    if (!resultaat.ok) throw new Error(resultaat.failure.message);
+    for (const sheet of resultaat.content.sheets) {
+      const t = sheet.tables.find(t => t.name.toLowerCase() === match[1].toLowerCase());
+      if (!t || t.anchor.kind !== "range") continue;
+      const bereik = ontleedVerwijzing(t.anchor.a1)?.bereik;
+      if (!bereik) return null;
+      bereik.bottom -= t.totalsRows;
+      if (match[2]) {
+        const col = /^\d+$/.test(match[2]) ? Number(match[2]) - 1 : kolomNummer(match[2].toUpperCase());
+        if (bereik.left + col > bereik.right) return null;
+        bereik.left += col;
+        bereik.right = bereik.left;
+        bereik.top += t.headerRows;
+      }
+      if (bereik.top > bereik.bottom) return null;
+      return { blad: naam, bereik };
+    }
+  }
+  return null;
+}
+
 export async function gaNaar(api: XlsxEditorApi, tekst: string) {
   const info = api.handle.sheetInfo();
   const naam = benoemdeBereiken(api).find(
     (n) => n.naam.toLowerCase() === tekst.trim().toLowerCase(),
   );
-  const verwijzing = ontleedVerwijzing(naam ? naam.verwijzing : tekst);
+  let invoer = naam?.verwijzing ?? tekst;
+  if (!naam && /\(last\)/i.test(invoer)) {
+    const scheiding = invoer.lastIndexOf("!") + 1;
+    const voorvoegsel = invoer.slice(0, scheiding);
+    const doel = ontleedVerwijzing(voorvoegsel + "A1")?.blad;
+    const index = doel ? info.sheetNames.findIndex(n => n.toLowerCase() === doel.toLowerCase()) : info.activeSheet;
+    if (index < 0) throw new Melding(melding("sheetNotFound", { name: doel }));
+    const raster = rasterBlad(api.handle, index);
+    const delen = invoer.slice(scheiding).split(":").map(deel => {
+      const cel = laatsteRasterCel(deel, raster?.begrensd ? raster.omvang : undefined);
+      return cel ? adres(cel) : deel;
+    });
+    invoer = voorvoegsel + delen.join(":");
+  }
+  const verwijzing = ontleedVerwijzing(invoer) ?? (!naam && tabelRegio(api, invoer));
   if (!verwijzing)
     throw new Melding(melding("invalidReference", { text: tekst.trim() }));
   const blad =
@@ -539,10 +733,91 @@ export async function gaNaar(api: XlsxEditorApi, tekst: string) {
   api.focus();
 }
 
-function treffers(api: XlsxEditorApi, zoek: string, hoofdletters: boolean) {
-  return zoek
-    ? api.handle.searchText(zoek, { caseSensitive: hoofdletters, limit: 10000 })
-    : [];
+/** Meer cellen doorzoeken we niet cel voor cel. */
+export const ZOEK_CELGRENS = 200_000;
+
+const zoekMelding = (sleutel: string) =>
+  new Melding(i18next.t(`ribbon:spreadsheet.dialogs.find.${sleutel}`) as string);
+
+/**
+ * Doorzoekt het gebruikte bereik van elk blad cel voor cel: de invoer
+ * (formuletekst) bij `inFormules`, anders de weergegeven tekst. Nodig voor
+ * zoeken in formules, reguliere expressies en hele woorden.
+ */
+export function zoekInCellen(
+  api: XlsxEditorApi,
+  zoek: string,
+  hoofdletters: boolean,
+  opties: ZoekOpties,
+): XlsxTextMatch[] {
+  let patroon: RegExp;
+  try {
+    patroon = zoekPatroon(zoek, hoofdletters, opties);
+  } catch {
+    throw zoekMelding("invalidPattern");
+  }
+  const h = api.handle;
+  const info = h.sheetInfo();
+  const uit: XlsxTextMatch[] = [];
+  let cellen = 0;
+  for (let sheet = 0; sheet < info.sheetNames.length; sheet++) {
+    if (opties.ditBlad && sheet !== info.activeSheet) continue;
+    let b: Bereik | null | undefined;
+    try {
+      b = h.selectionData(sheet, 0, 0, "usedRange").usedRange;
+    } catch {
+      b = null;
+    }
+    if (!b) continue;
+    const { top, left } = b;
+    cellen += (b.bottom - top + 1) * (b.right - left + 1);
+    if (cellen > ZOEK_CELGRENS) throw zoekMelding("tooManyCells");
+    const sheetId = info.sheetIds[sheet];
+    let teksten: string[][];
+    if (opties.inFormules) {
+      teksten = h.rangeCells(sheet, bereikA1(b)).map((rij) => rij.map((c) => c.input));
+    } else {
+      const lezing = h.readCells({ ranges: [doel(sheetId, b)] });
+      teksten = lezing.ok
+        ? (lezing.ranges[0]?.cells ?? []).map((rij) => rij.map((c) => c.displayText))
+        : [];
+    }
+    teksten.forEach((rij, r) =>
+      rij.forEach((tekst, c) => {
+        if (!tekst || !patroon.test(opties.heleCel ? tekst.trim() : tekst)) return;
+        const row = top + r;
+        const col = left + c;
+        uit.push({
+          sheet,
+          sheetId,
+          sheetName: info.sheetNames[sheet],
+          row,
+          col,
+          a1: `${kolomLetters(col)}${row + 1}`,
+          text: tekst,
+        });
+      }),
+    );
+  }
+  return uit;
+}
+
+function treffers(
+  api: XlsxEditorApi,
+  zoek: string,
+  hoofdletters: boolean,
+  opties?: ZoekOpties,
+) {
+  if (!zoek) return [];
+  if (opties?.inFormules || opties?.regex || opties?.heleWoorden)
+    return zoekInCellen(api, zoek, hoofdletters, opties);
+  return filterTreffers(
+    api.handle.searchText(zoek, { caseSensitive: hoofdletters, limit: 10000 }),
+    zoek,
+    hoofdletters,
+    opties,
+    api.handle.sheetInfo().activeSheet,
+  );
 }
 
 function huidige(api: XlsxEditorApi) {
@@ -577,8 +852,9 @@ export async function zoekVolgende(
   zoek: string,
   hoofdletters: boolean,
   terug = false,
+  opties?: ZoekOpties,
 ) {
-  const lijst = treffers(api, zoek, hoofdletters);
+  const lijst = treffers(api, zoek, hoofdletters, opties);
   if (!lijst.length) return null;
   const hier = huidige(api);
   const treffer = terug
@@ -594,10 +870,18 @@ function vervangStap(
   zoek: string,
   door: string,
   hoofdletters: boolean,
+  opties?: ZoekOpties,
 ): XlsxEditStep | null {
   const cel = api.handle.cell(treffer.sheet, treffer.row, treffer.col);
-  if (cel.isFormula) return null;
-  const nieuw = vervangTekst(cel.input, zoek, door, hoofdletters);
+  if (cel.isFormula && !opties?.inFormules) return null;
+  const nieuw = vervangTekst(
+    cel.input,
+    zoek,
+    door,
+    hoofdletters,
+    opties?.regex,
+    opties?.heleWoorden,
+  );
   if (nieuw === null) return null;
   return {
     op: "setCellInputs",
@@ -617,16 +901,17 @@ export async function vervangHuidige(
   zoek: string,
   door: string,
   hoofdletters: boolean,
+  opties?: ZoekOpties,
 ) {
   const hier = huidige(api);
-  const treffer = treffers(api, zoek, hoofdletters).find(
+  const treffer = treffers(api, zoek, hoofdletters, opties).find(
     (t) => t.sheet === hier.sheet && t.row === hier.row && t.col === hier.col,
   );
-  const stap = treffer && vervangStap(api, treffer, zoek, door, hoofdletters);
+  const stap = treffer && vervangStap(api, treffer, zoek, door, hoofdletters, opties);
   if (stap) await bewerk(api, [stap]);
   return {
     vervangen: Boolean(stap),
-    volgende: await zoekVolgende(api, zoek, hoofdletters),
+    volgende: await zoekVolgende(api, zoek, hoofdletters, false, opties),
   };
 }
 
@@ -635,10 +920,11 @@ export async function allesVervangen(
   zoek: string,
   door: string,
   hoofdletters: boolean,
+  opties?: ZoekOpties,
 ) {
-  const lijst = treffers(api, zoek, hoofdletters);
+  const lijst = treffers(api, zoek, hoofdletters, opties);
   const stappen = lijst
-    .map((t) => vervangStap(api, t, zoek, door, hoofdletters))
+    .map((t) => vervangStap(api, t, zoek, door, hoofdletters, opties))
     .filter((stap): stap is XlsxEditStep => stap !== null);
   await bewerk(api, stappen);
   return {

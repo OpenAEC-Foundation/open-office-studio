@@ -21,6 +21,7 @@
  * `node scripts/yapp-opslagproef.mjs --zelftest` draait dezelfde stappen tegen
  * een ingebouwde nep-server zonder netwerk.
  */
+import { pathToFileURL } from "node:url";
 import { createHash, randomUUID } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 
@@ -134,7 +135,11 @@ export async function voerProefUit({
       geslaagd:
         r.ok &&
         kopie?.sha256 === sha(nieuw) &&
-        kopie?.operation_id === operatieA,
+        kopie?.operation_id === operatieA &&
+        kopie?.source_file === bron.name && kopie?.name !== bron.name &&
+        String(kopie?.file_url ?? "").startsWith("/private/files/") &&
+        kopie?.attached_to_doctype === bron.attached_to_doctype &&
+        kopie?.attached_to_name === bron.attached_to_name,
     };
   });
   if (!kopie?.name) return rapport(stappen);
@@ -274,7 +279,7 @@ function liveTransport(env) {
 
 /* ------------------------------- zelftest ------------------------------ */
 
-function nepTransport() {
+export function nepTransport(bronBytes = new TextEncoder().encode("PK\u0003\u0004bron")) {
   const bestanden = new Map();
   const bonnen = new Map();
   const zet = (name, file_name, bytes, kanOpslaan = true) =>
@@ -285,7 +290,7 @@ function nepTransport() {
       kanOpslaan,
       ouder: ["Project", "P-1"],
     });
-  zet("bron", "test.docx", new TextEncoder().encode("PK\u0003\u0004bron"));
+  zet("bron", "test.docx", bronBytes);
   zet(
     "lezen",
     "lezen.docx",
@@ -383,7 +388,7 @@ async function hoofd() {
   if (!uitkomst.geslaagd) process.exitCode = 1;
 }
 
-hoofd().catch((fout) => {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) hoofd().catch((fout) => {
   // Nooit de melding tonen: die kan URL of sessiegegevens bevatten.
   // Behalve eigen configuratiemeldingen, die geen gegevens bevatten.
   console.error(

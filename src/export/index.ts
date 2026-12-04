@@ -50,6 +50,7 @@ const MIME: Record<string, string> = {
   tsv: "text/tab-separated-values;charset=utf-8",
   txt: "text/plain;charset=utf-8",
   html: "text/html;charset=utf-8",
+  rtf: "application/rtf",
   png: "image/png",
   pdf: "application/pdf",
 };
@@ -354,6 +355,24 @@ export async function maakExport(
       toelichting,
     };
   }
+  if (ext === "rtf" && soort === "docx") {
+    // Dezelfde inhoud als de HTML-export, als tekstmodel naar RTF geschreven.
+    const { markdown, waarschuwing } = await documentMarkdown(bytes, true);
+    const { htmlNaarModel } = await import("../import/htmlbestand");
+    const { modelNaarRtf } = await import("./rtf");
+    const model = htmlNaarModel(markdownNaarHtml(markdown));
+    const rtf = modelNaarRtf({ ...model.document, titel });
+    const gemist = model.nietIngesloten + rtf.afbeeldingenOvergeslagen;
+    return {
+      bytes: rtf.bytes,
+      mime,
+      toelichting:
+        gemist || waarschuwing
+          ? i18next.t("import:sources.rtfParts.unsupportedImages") +
+            (gemist ? `: ${gemist}` : "")
+          : undefined,
+    };
+  }
   if (ext === "png" && soort === "xlsx")
     return { bytes: await rekenbladPng(bytes, actiefBlad(opties)), mime };
   if (ext === "png" && soort === "pptx") {
@@ -442,10 +461,10 @@ async function pdfExport(
     indeling: "dias",
   };
   let doc;
-  if (bron.soort === "docx") doc = await bron.maak();
+  if (bron.soort === "docx") doc = await bron.maak({ opmerkingen: !!keuze.opmerkingen });
   else if (bron.soort === "pptx") {
     const { standaardPresentatie } = await import("../afdrukken/indeling");
-    doc = await bron.maak(standaardPresentatie(keuze.indeling));
+    doc = await bron.maak(standaardPresentatie(keuze.indeling), { opmerkingen: !!keuze.opmerkingen });
   } else if (bron.soort === "xlsx") {
     doc = await bron.maak({
       omvang: keuze.omvang,

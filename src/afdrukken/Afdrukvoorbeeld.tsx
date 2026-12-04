@@ -55,7 +55,7 @@ const VELDEN = "&[Pagina], &[Pagina's], &[Datum], &[Tijd], &[Bestand], &[Blad]";
 
 export default function Afdrukvoorbeeld(props: AfdrukvoorbeeldProps) {
   const { bron } = props;
-  const { t } = useTranslation(["backstage", "common"]);
+  const { t } = useTranslation(["backstage", "common", "import"]);
   const { procent } = useOpmaak();
   const id = useId();
   const weergave = useRef<HTMLDivElement>(null);
@@ -84,6 +84,8 @@ export default function Afdrukvoorbeeld(props: AfdrukvoorbeeldProps) {
   const [rapportStand, setRapportStand] = useState<Stand>(
     bron.soort === "rapport" ? bron.stand : "staand",
   );
+  // Tekst en presentatie: opmerkingen als extra pagina's achteraan, net als bij PDF-export.
+  const [opmerkingen, setOpmerkingen] = useState(false);
   const [omvang, setOmvang] = useState<RekenbladOmvang>("blad");
   const [negeerBereik, setNegeerBereik] = useState(false);
   const [bladInstellingen, setBladInstellingen] = useState<BladAfdrukInstellingen[] | null>(null);
@@ -109,6 +111,7 @@ export default function Afdrukvoorbeeld(props: AfdrukvoorbeeldProps) {
 
   const keuzeSleutel = JSON.stringify({
     presentatie,
+    opmerkingen,
     rapportStand,
     omvang,
     negeerBereik,
@@ -123,8 +126,8 @@ export default function Afdrukvoorbeeld(props: AfdrukvoorbeeldProps) {
     const wacht = setTimeout(async () => {
       try {
         let nieuw: AfdrukDocument;
-        if (bron.soort === "docx") nieuw = await bron.maak();
-        else if (bron.soort === "pptx") nieuw = await bron.maak(presentatie);
+        if (bron.soort === "docx") nieuw = await bron.maak({ opmerkingen });
+        else if (bron.soort === "pptx") nieuw = await bron.maak(presentatie, { opmerkingen });
         else if (bron.soort === "rapport") nieuw = await bron.maak(rapportStand);
         else
           nieuw = await bron.maak({
@@ -387,6 +390,16 @@ export default function Afdrukvoorbeeld(props: AfdrukvoorbeeldProps) {
               <p className="afdruk-uitleg">{t("printPreview.systemDialogHint")}</p>
             </fieldset>
 
+            {bron.soort === "docx" && (
+              <fieldset>
+                <legend>{t("common:modules.tekst")}</legend>
+                <label className="afdruk-vink">
+                  <input type="checkbox" checked={opmerkingen} onChange={(e) => setOpmerkingen(e.target.checked)} />
+                  {t("import:pdfExport.includeComments")}
+                </label>
+              </fieldset>
+            )}
+
             {bron.soort === "pptx" && (
               <fieldset>
                 <legend>{t("common:modules.presentatie")}</legend>
@@ -448,6 +461,10 @@ export default function Afdrukvoorbeeld(props: AfdrukvoorbeeldProps) {
                     {t("printPreview.frameSlides")}
                   </label>
                 )}
+                <label className="afdruk-vink">
+                  <input type="checkbox" checked={opmerkingen} onChange={(e) => setOpmerkingen(e.target.checked)} />
+                  {t("import:pdfExport.includeComments")}
+                </label>
               </fieldset>
             )}
 

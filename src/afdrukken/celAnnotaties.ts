@@ -94,6 +94,8 @@ export function annotatiePaginas(
   naam: string,
   inst: BladAfdrukInstellingen,
   notities: CelAnnotatie[],
+  /** Eigen paginalabel en titel; standaard die van celopmerkingen. */
+  teksten?: { label: (pagina: number, totaal: number) => string; titel: string },
 ): AfdrukPagina[] {
   if (!notities.length) return [];
   const papier = papierMaat(inst.papier, inst.stand),
@@ -124,17 +126,19 @@ export function annotatiePaginas(
   if (regels.length) bladen.push(regels);
   return bladen.map((regels, i) => ({
     ...papier,
-    label: i18next.t("print:pages.cellComments", {
-      sheet: naam,
-      page: i + 1,
-      total: bladen.length,
-    }),
+    label:
+      teksten?.label(i + 1, bladen.length) ??
+      i18next.t("print:pages.cellComments", {
+        sheet: naam,
+        page: i + 1,
+        total: bladen.length,
+      }),
     async teken(dpi: number) {
       const { canvas, ctx } = paginaCanvas(papier.breedte, papier.hoogte, dpi),
         tekst: TekstStuk[] = [];
       const titel = schrijf(
         ctx,
-        i18next.t("print:pages.cellCommentsTitle", { sheet: naam }),
+        teksten?.titel ?? i18next.t("print:pages.cellCommentsTitle", { sheet: naam }),
         x,
         boven + 14,
         13,

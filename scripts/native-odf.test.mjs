@@ -1,0 +1,280 @@
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { zipSync, unzipSync, strToU8, strFromU8 } from "fflate";
+import * as xlsx from "@betteroffice/xlsx";
+import * as pptx from "@betteroffice/pptx";
+import { parseDocx, repackDocx } from "@betteroffice/docx/docx";
+import { bereidOpenen } from "../src/import/openen";
+import { bewaarInFormaat, standaardKeuze } from "../src/export/bewaar";
+import { converteer } from "../src/formaten";
+
+import { leesInhoudsopgave, werkInhoudsopgaveBij } from "../src/tekst/pagina/inhoudsopgave";
+import { attr, leesXml, zoekAlle, tekstVan } from "../src/grafieken/xml";
+
+const bin = process.env.OPENAEC_ODF_TEST_BIN;
+const ns = "urn:oasis:names:tc:opendocument:xmlns:";
+const families = { ods: "spreadsheet", odt: "text", odp: "presentation" };
+function fixture(ext, inhoud, extra = {}) {
+  const soort = families[ext];
+  const mime = "application/vnd.oasis.opendocument." + soort;
+  const namespaces = [
+    "office",
+    "table",
+    "text",
+    "draw",
+    "presentation",
+    "svg",
+    "of",
+  ]
+    .map(
+      (p) =>
+        `xmlns:${p}="${ns}${{ svg: "svg-compatible", draw: "drawing" }[p] ?? p}:1.0"`,
+    )
+    .join(" ");
+  return zipSync({
+    mimetype: [strToU8(mime), { level: 0 }],
+    ...extra,
+    "content.xml": strToU8(
+      `<office:document-content ${namespaces} xmlns:xlink="http://www.w3.org/1999/xlink" office:version="1.3"><office:body><office:${soort}>${inhoud}</office:${soort}></office:body></office:document-content>`,
+    ),
+    "META-INF/manifest.xml": strToU8(
+      `<manifest:manifest xmlns:manifest="${ns}manifest:1.0" manifest:version="1.3"><manifest:file-entry manifest:full-path="/" manifest:media-type="${mime}"/><manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/>${Object.keys(
+        extra,
+      )
+        .map(
+          (p) =>
+            '<manifest:file-entry manifest:full-path="' +
+            p +
+            '" manifest:media-type="image/png"/>',
+        )
+        .join("")}</manifest:manifest>`,
+    ),
+  });
+}
+
+let opgeslagen;
+const runtimeBeschikbaar = vi.fn(() => {
+  throw new Error("External converter lookup");
+});
+async function open(ext, data) {
+  const bestand = await bereidOpenen("Document." + ext, data, {
+    converteer,
+    runtimeBeschikbaar,
+  });
+  expect(bestand.exportFormaat).toBe(ext);
+  return bestand.bytes;
+}
+async function bewaar(ext, editor, data, bestandsnaam = "saved") {
+  const keuze = standaardKeuze(editor, "Document." + ext, ext);
+  expect(keuze.route).toBe("native-odf");
+  opgeslagen = undefined;
+  await bewaarInFormaat(editor, data, keuze);
+  expect(strFromU8(unzipSync(opgeslagen).mimetype)).toBe(
+    "application/vnd.oasis.opendocument." + families[ext],
+  );
+  if (process.env.OPENAEC_ODF_TEST_OUTPUT) {
+    await mkdir(process.env.OPENAEC_ODF_TEST_OUTPUT, { recursive: true });
+    await writeFile(
+      process.env.OPENAEC_ODF_TEST_OUTPUT + "/" + bestandsnaam + "." + ext,
+      opgeslagen,
+    );
+  }
+  return opgeslagen;
+}
+
+describe.skipIf(!bin)("Desktop OpenDocument zonder conversieprogramma", () => {
+  beforeAll(() => {
+    vi.stubGlobal("window", {
+      __TAURI_INTERNALS__: {
+        invoke: async (cmd, bytes, { headers }) => {
+          if (cmd === "bewaar_als") {
+            opgeslagen = bytes;
+            return { status: "opgeslagen", pad: headers["x-office-naam"] };
+          }
+          expect(cmd).toBe("converteer_document");
+          const args = ["bron", "doel", "module"].map(
+            (k) => headers["x-office-" + k],
+          );
+          return Uint8Array.from(
+            execFileSync(bin, args, {
+              input: bytes,
+              maxBuffer: 32 * 1024 * 1024,
+              env: {
+                ...process.env,
+                PATH: "",
+                OPENAEC_CONVERSIE_PROGRAMMA: "/absent/soffice",
+              },
+            }),
+          ).buffer;
+        },
+      },
+    });
+  });
+  afterAll(() => {
+    vi.unstubAllGlobals();
+    expect(runtimeBeschikbaar).not.toHaveBeenCalled();
+  });
+
+  it("ODS bewaart de bewerkte cel, de formule en haar herberekende waarde", async () => {
+    await xlsx.initWasm(
+      await readFile(
+        "node_modules/@betteroffice/xlsx/dist/generated/xlsx_wasm_bg.wasm",
+      ),
+    );
+    const bron = fixture(
+      "ods",
+      `<table:table table:name="Data"><table:table-row><table:table-cell office:value-type="float" office:value="12"/><table:table-cell office:value-type="float" office:value="30"/><table:table-cell table:formula="of:=SUM([.A1:.B1])" office:value-type="float" office:value="42"/></table:table-row></table:table>`,
+    );
+    const boek = xlsx.openWorkbook(await open("ods", bron));
+    expect(boek.cell(0, 0, 2).input).toBe("=SUM(A1:B1)");
+    boek.editCell(0, 0, 0, "20");
+    const bewaard = await bewaar("ods", "xlsx", boek.save());
+    boek.dispose();
+    const xml = strFromU8(unzipSync(bewaard)["content.xml"]);
+    expect(xml).toContain('office:value="50"');
+    const opnieuw = xlsx.openWorkbook(await open("ods", bewaard));
+    expect(opnieuw.cell(0, 0, 0).input).toBe("20");
+    expect(opnieuw.cell(0, 0, 2).input).toBe("=SUM(A1:B1)");
+    opnieuw.dispose();
+  });
+
+  it("ODT bewaart de gewijzigde alinea in Writer", async () => {
+    const bron = fixture("odt", "<text:p>Original paragraph</text:p>");
+    const doc = await parseDocx(await open("odt", bron), {
+      preloadFonts: false,
+    });
+    const tekst = doc.package.document.content[0].content[0].content[0];
+    expect(tekst.text).toBe("Original paragraph");
+    tekst.text = "Edited paragraph";
+    const bewaard = await bewaar(
+      "odt",
+      "docx",
+      new Uint8Array(await repackDocx(doc)),
+    );
+    const opnieuw = await parseDocx(await open("odt", bewaard), {
+      preloadFonts: false,
+    });
+    expect(opnieuw.package.document.content[0].content[0].content[0].text).toBe(
+      "Edited paragraph",
+    );
+  });
+
+  it("ODT reopens an editable outline index with its title, position, levels and updated page labels", async () => {
+    const source = fixture("odt", `<text:p>Before the index</text:p>
+      <text:table-of-content text:name="Contents"><text:table-of-content-source text:outline-level="2">
+      <text:index-title-template>Contents</text:index-title-template>
+      <text:table-of-content-entry-template text:outline-level="2" text:style-name="Level2"><text:index-entry-link-start/><text:index-entry-text/><text:index-entry-tab-stop xmlns:style="${ns}style:1.0" style:type="right" style:leader-char="."/><text:index-entry-page-number/><text:index-entry-link-end/></text:table-of-content-entry-template>
+      </text:table-of-content-source><text:index-body><text:index-title text:name="Title"><text:p>Contents</text:p></text:index-title>
+      <text:p text:style-name="Level2">Transport<text:tab/>iv</text:p></text:index-body></text:table-of-content>
+      <text:h text:outline-level="2">Transport</text:h><text:p>After the index</text:p>`);
+    const opened = await open("odt", source);
+    expect(leesInhoudsopgave(opened)).toMatchObject({ titel: "Contents", niveaus: 2, hyperlinks: true, opvulteken: "punt" });
+    const updated = werkInhoudsopgaveBij(opened, [{ tekst: "Transport", niveau: 2, pagina: "vii" }], "paginas");
+    expect(updated.gewijzigd).toBe(true);
+    const saved = await bewaar("odt", "docx", updated.bytes, "outline-index");
+    const content = strFromU8(unzipSync(saved)["content.xml"]);
+    const root = leesXml(content);
+    const index = zoekAlle(root, "table-of-content");
+    expect(index).toHaveLength(1);
+    expect(content.indexOf("Before the index")).toBeLessThan(index[0].start);
+    expect(content.indexOf("After the index")).toBeGreaterThan(index[0].eind);
+    expect(tekstVan(zoekAlle(index[0], "index-body")[0])).toContain("Transportvii");
+    const link = attr(zoekAlle(index[0],"a")[0], "href");
+    expect(link).toMatch(/^#_Toc/);
+    const targets = zoekAlle(root,"bookmark").concat(zoekAlle(root,"bookmark-start")).map(e => attr(e,"name"));
+    expect(targets).toContain(link.slice(1));
+    expect(content).not.toContain("OOSTOC");
+    const reopened = await open("odt",saved);
+    expect(leesInhoudsopgave(reopened)).toEqual(leesInhoudsopgave(opened));
+    expect(strFromU8(unzipSync(reopened)["word/document.xml"])).toContain("vii");
+  });
+
+  it("keeps out-of-order internal links to identically named headings when a cached label differs", async () => {
+    const source = fixture("odt", `<text:table-of-content text:name="Routes"><text:table-of-content-source text:outline-level="1">
+      <text:index-title-template>Routes</text:index-title-template></text:table-of-content-source><text:index-body>
+      <text:p><text:a xlink:href="#south">Second route<text:tab/>7</text:a></text:p>
+      <text:p><text:a xlink:href="#north">First route<text:tab/>2</text:a></text:p>
+      </text:index-body></text:table-of-content>
+      <text:h text:outline-level="1"><text:bookmark text:name="north"/>Overview</text:h><text:p>North details</text:p>
+      <text:h text:outline-level="1"><text:bookmark text:name="south"/>Overview</text:h><text:p>South details</text:p>`);
+    const first = await open("odt", source);
+    const saved = await bewaar("odt", "docx", first, "explicit-index-destinations");
+    const content = leesXml(strFromU8(unzipSync(saved)["content.xml"]));
+    const links = zoekAlle(zoekAlle(content, "index-body")[0], "a");
+    expect(links.map(tekstVan)).toEqual(["Second route7", "First route2"]);
+    const destinations = [...zoekAlle(content, "bookmark"), ...zoekAlle(content, "bookmark-start")];
+    expect(links.map(link => {
+      const target = destinations.find(b => attr(b, "name") === attr(link, "href").slice(1));
+      let heading = target?.ouder;
+      while (heading && heading.lokaal !== "h") heading = heading.ouder;
+      expect(tekstVan(heading)).toBe("Overview");
+      const siblings = heading?.ouder?.kinderen.filter(k => k.soort === "element") ?? [];
+      return tekstVan(siblings[siblings.indexOf(heading) + 1]);
+    })).toEqual(["South details", "North details"]);
+    const reopened = leesXml(strFromU8(unzipSync(await open("odt", saved))["word/document.xml"]));
+    const again = zoekAlle(reopened, "hyperlink");
+    expect(again).toHaveLength(2);
+    expect(attr(again[0], "anchor")).not.toBe(attr(again[1], "anchor"));
+    expect(tekstVan(reopened)).not.toContain("OOSTOC");
+  });
+
+  it("keeps both outline indexes in place when an external ODT has two", async () => {
+    const index = (name,label) => `<text:table-of-content text:name="${name}"><text:table-of-content-source text:outline-level="1">
+      <text:index-title-template>${name}</text:index-title-template></text:table-of-content-source><text:index-body><text:p>${label}<text:tab/>1</text:p></text:index-body></text:table-of-content>`;
+    const src = fixture("odt", index("First index","Alpha") + '<text:h text:outline-level="1">Alpha</text:h>' + index("Second index","Beta") + '<text:h text:outline-level="1">Beta</text:h>');
+    const opened = await open("odt",src);
+    const saved = await bewaar("odt","docx",opened,"two-indexes");
+    const indexes = zoekAlle(leesXml(strFromU8(unzipSync(saved)["content.xml"])),"table-of-content");
+    expect(indexes).toHaveLength(2);
+    expect(indexes.map(i => attr(i,"name"))).toEqual(["First index","Second index"]);
+    expect(indexes.map(i => tekstVan(zoekAlle(i,"index-title-template")[0]))).toEqual(["First index","Second index"]);
+    const reopened = await open("odt",saved);
+    expect(zoekAlle(leesXml(strFromU8(unzipSync(reopened)["word/document.xml"])),"docPartGallery").filter(g => attr(g,"val")==="Table of Contents")).toHaveLength(2);
+  });
+
+  it("ODP bewaart de gewijzigde diatekst in Presentation", async () => {
+    await pptx.initWasm(
+      await readFile(
+        "node_modules/@betteroffice/pptx/dist/generated/pptx_wasm_bg.wasm",
+      ),
+    );
+    const pixel = Uint8Array.from(
+      Buffer.from(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=",
+        "base64",
+      ),
+    );
+    const bron = fixture(
+      "odp",
+      '<draw:page draw:name="Overview"><draw:frame svg:x="2cm" svg:y="1cm" svg:width="8cm" svg:height="2cm"><draw:text-box><text:p>Slide title</text:p></draw:text-box></draw:frame><draw:frame svg:x="1cm" svg:y="3cm" svg:width="2cm" svg:height="2cm"><draw:image xlink:href="Pictures/pixel.png" xlink:type="simple"/></draw:frame><presentation:notes><draw:frame><draw:text-box><text:p>Speaker note</text:p></draw:text-box></draw:frame></presentation:notes></draw:page><draw:page draw:name="End"><draw:frame><draw:text-box><text:p>Second slide</text:p></draw:text-box></draw:frame></draw:page>',
+      { "Pictures/pixel.png": pixel },
+    );
+    const deck = pptx.openPresentation(await open("odp", bron));
+    const vorm = deck.snapshot().slides[0].shapes[0];
+    const story = vorm.textStories[0];
+    expect(vorm.x).toBeGreaterThan(0);
+    expect(vorm.y).toBeGreaterThan(0);
+    expect(story.paragraphs[0].runs.map((r) => r.text).join("")).toBe(
+      "Slide title",
+    );
+    deck.insertText(story.id, 0, "Edited ");
+    const bewaard = await bewaar("odp", "pptx", deck.save());
+    const opnieuw = pptx.openPresentation(await open("odp", bewaard));
+    const slides = opnieuw.snapshot().slides;
+    expect(slides).toHaveLength(2);
+    expect(slides[1].shapes[0].textStories[0].paragraphs[0].runs[0].text).toBe(
+      "Second slide",
+    );
+    const delen = unzipSync(bewaard);
+    expect(delen["Pictures/image1.png"]).toEqual(pixel);
+    expect(strFromU8(delen["content.xml"])).toContain("Speaker note");
+    for (const k of ["x", "y", "width", "height"])
+      expect(slides[0].shapes[0][k]).toBeCloseTo(vorm[k], 2);
+    expect(
+      slides[0].shapes[0].textStories[0].paragraphs[0].runs
+        .map((r) => r.text)
+        .join(""),
+    ).toBe("Edited Slide title");
+  });
+});

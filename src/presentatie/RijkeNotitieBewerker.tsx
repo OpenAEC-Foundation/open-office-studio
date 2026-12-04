@@ -12,6 +12,7 @@ import {
   AlignCenter,
   AlignRight,
 } from "lucide-react";
+import { ThemaKleurKeuze } from "./ThemaKleurKnop";
 import {
   notitieTekst,
   stijlOp,
@@ -358,6 +359,11 @@ export function RijkeNotitieBewerker(props: Props) {
             onChange={(e) => format({ color: e.target.value })}
           />
         </label>
+        <ThemaKleurKeuze
+          naam={t("richNotes.color")}
+          uit={!props.editable}
+          kies={(color) => format({ color })}
+        />
         {button(t("richNotes.bullets"), List, () =>
           paragraph({ list: "bullet" }),
         )}

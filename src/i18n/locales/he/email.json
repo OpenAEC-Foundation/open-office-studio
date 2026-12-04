@@ -209,7 +209,8 @@
     "tabs": {
       "start": "בית",
       "view": "תצוגה",
-      "tools": "כלים"
+      "tools": "כלים",
+      "folder": "תיקייה"
     },
     "groups": {
       "new": "חדש",
@@ -221,7 +222,8 @@
       "sort": "מיון",
       "message": "הודעה",
       "accounts": "חשבונות",
-      "folders": "תיקיות"
+      "folders": "תיקיות",
+      "move": "העברה"
     },
     "withShortcut": "{{action}} · {{shortcut}}",
     "fetch": "קבלת הודעות",
@@ -244,7 +246,14 @@
     "ascending": "סדר עולה",
     "descending": "סדר יורד",
     "viewSource": "הצגת מקור",
-    "accountSettings": "הגדרות חשבון"
+    "accountSettings": "הגדרות חשבון",
+    "junk": "זבל",
+    "junkTitle": "העברה לדואר זבל · {{shortcut}}",
+    "markAllRead": "סימון הכול כנקרא",
+    "markAllReadTitle": "סימון כל ההודעות שנטענו בתיקייה זו כנקראו",
+    "newSubfolder": "תיקיית משנה חדשה",
+    "expandAll": "הרחבת הכול",
+    "collapseAll": "כיווץ הכול"
   },
   "studio": {
     "errors": {
@@ -325,7 +334,8 @@
     "source": {
       "title": "מקור ההודעה",
       "saveAs": "שמירה כ-{{extension}}"
-    }
+    },
+    "noJunkFolder": "לחשבון זה אין תיקיית דואר זבל."
   },
   "address": {
     "invalid": "כתובת לא חוקית: {{address}}",
@@ -348,7 +358,9 @@
     "unread_one": "{{count}} לא נקראה",
     "unread_two": "{{count}} לא נקראו",
     "unread_other": "{{count}} לא נקראו",
-    "inbox": "דואר נכנס"
+    "inbox": "דואר נכנס",
+    "expand": "הרחבת {{folder}}",
+    "collapse": "כיווץ {{folder}}"
   },
   "reader": {
     "loadingMessage": "טוען הודעה…",
@@ -1013,5 +1025,276 @@
         "wrongName": "האישור אינו שייך לשם {{host}}; השתמשו בשם השרת המופיע באישור"
       }
     }
+  },
+  "nav": {
+    "label": "ניווט",
+    "mail": "דואר",
+    "calendar": "לוח שנה"
+  },
+  "agenda": {
+    "colleagues": "עמיתים",
+    "participantCalendars": "הוספה גם ליומנים של המשתתפים",
+    "partialCalendars": "השמירה נכשלה ב־{{aantal}} יומנים.",
+    "new": "אירוע חדש",
+    "today": "היום",
+    "previous": "הקודם",
+    "next": "הבא",
+    "groups": {
+      "goTo": "מעבר אל",
+      "arrange": "סידור",
+      "item": "אירוע",
+      "share": "שיתוף"
+    },
+    "views": {
+      "day": "יום",
+      "workWeek": "שבוע עבודה",
+      "week": "שבוע",
+      "month": "חודש"
+    },
+    "open": "פתיחה",
+    "duplicate": "שכפול",
+    "undo": "ביטול פעולה",
+    "invite": "הזמנה",
+    "inviteSubject": "הזמנה: {{title}} — {{date}}",
+    "inviteTitle": "שליחת האירוע כהזמנה (.ics) בדואר",
+    "print": "הדפסה",
+    "printTitle": "הדפסת תצוגת לוח השנה המוצגת",
+    "import": {
+      "action": "ייבוא",
+      "title": "ייבוא קובץ .ics ללוח השנה",
+      "failed": "לא ניתן לקרוא את {{name}} כלוח שנה.",
+      "done": "לוח השנה עודכן: {{added}} חדשים, {{updated}} עודכנו, {{removed}} הוסרו, {{skipped}} דולגו.",
+      "previewText": "{{added}} חדשים, {{updated}} עודכנו, {{removed}} הוסרו."
+    },
+    "export": {
+      "action": "ייצוא",
+      "title": "שמירת כל לוח השנה כ־.ics",
+      "empty": "לוח השנה ריק; אין מה לייצא.",
+      "fileName": "luach",
+      "all": "כל היומן",
+      "selected": "רק הפגישה שנבחרה",
+      "everything": "כל לוחות השנה",
+      "oneCalendar": "לוח שנה זה בלבד",
+      "privateDetails": "לכלול פרטים של פגישות פרטיות (אחרת יופיע ‚{{busy}}’)"
+    },
+    "sidePane": "חלונית צד",
+    "calendars": "לוחות שנה",
+    "localCalendar": "במחשב זה",
+    "timeZone": {
+      "label": "אזור זמן",
+      "system": "מערכת ({{zone}})",
+      "hint": "השעות מוצגות ומוזנות לפי {{zone}}; מחשב זה משתמש ב־{{system}}."
+    },
+    "weekNumber": "שבוע {{week}}",
+    "empty": "אין אירועים בתקופה זו. לחצו פעמיים או גררו ברשת כדי ליצור אירוע.",
+    "allDay": "כל היום",
+    "noTitle": "(ללא כותרת)",
+    "more": "+{{count}} נוספים",
+    "saveFailed": "לא ניתן לשמור את לוח השנה: האחסון מלא או חסום.",
+    "delete": {
+      "title": "מחיקת אירוע",
+      "text": "למחוק את ”{{title}}”?",
+      "seriesText": "”{{title}}” הוא אירוע חוזר. מה למחוק?",
+      "series": "את כל הסדרה",
+      "occurrence": "רק את המופע הזה",
+      "confirm": "מחיקה",
+      "following": "זה והבאים"
+    },
+    "addToCalendar": "הוספה ללוח השנה",
+    "addToCalendarTitle": "הכנסת ההזמנה הזו ללוח השנה שלך",
+    "invitation": {
+      "accept": "אישור",
+      "decline": "דחייה",
+      "status": {
+        "ACCEPTED": "אושר",
+        "TENTATIVE": "טנטטיבי",
+        "DECLINED": "נדחה",
+        "NONE": "עדיין אין תשובה"
+      },
+      "cancelText": "המשתתפים הוזמנו לאירוע הזה. לשלוח להם הודעת ביטול?",
+      "cancelSkip": "לא לשלוח",
+      "cancelSend": "שליחת ביטול",
+      "cancelSubject": "בוטל: {{title}}",
+      "updateText": "השעה או המקום של האירוע הזה השתנו. לשלוח למשתתפים הזמנה מעודכנת?",
+      "updateSend": "שליחת עדכון",
+      "updateSubject": "עודכן: {{title}}",
+      "free": "הזמן שלך פנוי",
+      "conflicts": "התנגשויות עם אירועים בלוח השנה שלך: {{count}}",
+      "notInvited": "אינך ברשימת המשתתפים",
+      "privateBusy": "הפגישה הזו פרטית. אחרים רואים רק ‚{{busy}}’, ללא תיאור ומיקום, אלא אם תשלח את הפרטים במכוון.",
+      "privateInclude": "לכלול",
+      "privateOmit": "להשמיט",
+      "cancelSendDetails": "ביטול עם פרטים",
+      "removedText": "הוסרו מרשימת המשתתפים: {{names}}. לשלוח להם הודעת ביטול?"
+    },
+    "dialog": {
+      "newTitle": "אירוע חדש",
+      "editTitle": "אירוע",
+      "scope": "שינוי",
+      "scopeSeries": "כל הסדרה",
+      "scopeOccurrence": "רק המופע הזה ({{date}})",
+      "title": "כותרת",
+      "titleRequired": "יש לתת לאירוע כותרת.",
+      "location": "מיקום",
+      "start": "התחלה",
+      "end": "סיום",
+      "endBeforeStart": "הסיום לפני ההתחלה.",
+      "timeZone": "השעות הומרו מאזור הזמן {{zone}}.",
+      "attendees": "משתתפים (כתובות דואר)",
+      "organizer": "מארגן: {{email}}",
+      "description": "תיאור",
+      "private": "פרטי",
+      "showAs": "הצג כ",
+      "color": "צבע",
+      "colors": {
+        "none": "ללא",
+        "red": "אדום",
+        "orange": "כתום",
+        "yellow": "צהוב",
+        "green": "ירוק",
+        "teal": "טורקיז",
+        "blue": "כחול",
+        "purple": "סגול",
+        "gray": "אפור"
+      },
+      "busy": "עסוק",
+      "free": "פנוי",
+      "reminder": "תזכורת",
+      "reminderNone": "ללא",
+      "reminderAtStart": "בתחילת הפגישה",
+      "reminderMinutes": "{{n}} דק׳ לפני",
+      "reminderHours": "{{n}} שע׳ לפני",
+      "reminderDay": "יום אחד לפני",
+      "scopeFollowing": "זה והבאים",
+      "tentative": "טנטטיבי",
+      "away": "לא נמצא",
+      "saveAndInvite": "שמירה והזמנה"
+    },
+    "repeat": {
+      "label": "חזרה",
+      "none": "ללא חזרה",
+      "daily": "כל יום",
+      "weekdays": "כל יום עבודה (ב׳–ו׳)",
+      "weekly": "כל שבוע ביום {{day}}",
+      "biweekly": "כל שבועיים ביום {{day}}",
+      "monthly": "כל חודש ביום {{date}}",
+      "monthlyNth": "כל חודש ב{{nth}} {{day}}",
+      "yearly": "כל שנה",
+      "custom": "כלל מותאם",
+      "until": "חזרה עד",
+      "untilHint": "השאירו ריק ללא תאריך סיום",
+      "fromFile": "סדרה זו פועלת לפי כלל מהקובץ. לוח השנה מציג רק את המופע הראשון וכותב את הכלל חזרה ללא שינוי.",
+      "fromFileCalculated": "הסדרה הזו פועלת לפי כלל מהקובץ. לוח השנה מציג את כל המופעים, אך אי אפשר לשנות את הכלל כאן.",
+      "every": "כל",
+      "units": {
+        "dag": "ימים",
+        "week": "שבועות",
+        "maand": "חודשים",
+        "jaar": "שנים"
+      },
+      "onDays": "בימים",
+      "monthDay": "יום בחודש",
+      "onDate": "יום {{date}}",
+      "count": "מספר פעמים",
+      "nth": {
+        "1": "הראשון",
+        "2": "השני",
+        "3": "השלישי",
+        "4": "הרביעי",
+        "5": "החמישי",
+        "last": "האחרון"
+      }
+    },
+    "meeting": {
+      "add": "הוספת פגישת וידאו",
+      "server": "שרת",
+      "room": "שם החדר",
+      "insert": "הוספת קישור",
+      "join": "הצטרפות",
+      "joinVia": "הצטרפות דרך {{service}}",
+      "none": "לפגישה זו אין קישור",
+      "invalid": "יש להזין שרת https תקין ושם חדר."
+    },
+    "reminderDue": "תזכורת: {{title}} בשעה {{time}}",
+    "calendar": {
+      "field": "לוח שנה",
+      "new": "לוח שנה חדש",
+      "edit": "עריכת לוח שנה",
+      "name": "שם",
+      "deleteTitle": "מחיקת לוח שנה",
+      "deleteText": "למחוק את לוח השנה \"{{name}}\"? האירועים שבו ({{n}}) יועברו אל \"{{target}}\".",
+      "importInto": "ייבוא אל",
+      "noneShown": "לא מוצג אף לוח שנה. סמנו אחד בחלונית הצד.",
+      "kindLocal": "מקומי",
+      "kindSubscriptions": "מינויים",
+      "kindServer": "שרת",
+      "showAll": "הצג הכול",
+      "hideAll": "הסתר הכול",
+      "legend": "לוחות שנה מוצגים"
+    },
+    "subscription": {
+      "action": "הרשמה…",
+      "title": "הרשמה ליומן",
+      "address": "כתובת",
+      "addressHint": "כתובת https:// או webcal:// של יומן ציבורי. http רגיל וכתובות עם פרטי התחברות נדחים.",
+      "invalidAddress": "יש להזין כתובת https:// או webcal:// ללא פרטי התחברות.",
+      "confirm": "הרשמה",
+      "refresh": "רענון",
+      "unsubscribe": "ביטול הרשמה",
+      "unsubscribeText": "לבטל את ההרשמה אל ״{{name}}״? הפגישות השמורות יוסרו ממכשיר זה.",
+      "readOnly": "לקריאה בלבד",
+      "refreshed": "רוענן: {{time}}",
+      "notYet": "טרם נטען",
+      "errorNetwork": "לא ניתן היה לטעון את היומן. אין חיבור, או שהשרת אינו מתיר בקשות מיישום זה (cross-origin).",
+      "errorStatus": "השרת השיב עם HTTP {{status}}.",
+      "errorContent": "כתובת זו אינה מחזירה נתוני יומן.",
+      "test": "בדיקה",
+      "testResult": "פריטים שנמצאו: {{count}}",
+      "interval": "תדירות רענון",
+      "intervals": {
+        "m15": "כל 15 דקות",
+        "m30": "כל 30 דקות",
+        "h1": "כל שעה",
+        "h6": "כל 6 שעות",
+        "d1": "מדי יום"
+      },
+      "auth": "כניסה",
+      "authNone": "ללא – לוח שנה ציבורי",
+      "authBasic": "שם משתמש וסיסמה"
+    },
+    "caldav": {
+      "action": "חיבור לוח שנה CalDAV…",
+      "title": "חיבור לוח שנה CalDAV",
+      "server": "כתובת השרת",
+      "user": "שם משתמש",
+      "password": "סיסמה",
+      "passwordHint": "הסיסמה נשמרת במחזיק המפתחות של מערכת ההפעלה ולא בשום מקום אחר.",
+      "find": "חיפוש לוחות שנה",
+      "choose": "אילו לוחות שנה להציג?",
+      "connect": "חיבור",
+      "none": "לא נמצאו לוחות שנה בכתובת זו.",
+      "invalidAddress": "יש להזין כתובת https://, שם משתמש וסיסמה.",
+      "errorAuth": "הכניסה נדחתה. יש לבדוק את שם המשתמש והסיסמה.",
+      "errorNetwork": "לא ניתן להגיע לשרת, או שהוא מפנה לכתובת אחרת.",
+      "errorKeychain": "מחזיק המפתחות של מערכת ההפעלה אינו זמין; לא ניתן לשמור את הסיסמה בבטחה.",
+      "conflict": "„{{title}}” שונה בשרת על ידי מישהו אחר. גרסת השרת שוחזרה; השינוי שלך לא נשמר.",
+      "writeFailed": "לא ניתן היה לכתוב את „{{title}}” לשרת: {{detail}}",
+      "removeText": "להפסיק להציג את „{{name}}”? הפגישות נשארות בשרת.",
+      "pending": "ממתין לשרת: {{n}}"
+    },
+    "task": {
+      "new": "משימה חדשה",
+      "edit": "משימה",
+      "list": "משימות",
+      "due": "תאריך יעד",
+      "done": "הושלמה",
+      "none": "אין משימות פתוחות"
+    },
+    "sidePaneWidth": "רוחב החלונית הצדדית",
+    "search": {
+      "label": "חיפוש פגישות",
+      "none": "לא נמצאו פגישות"
+    },
+    "busy": "תפוס"
   }
 }

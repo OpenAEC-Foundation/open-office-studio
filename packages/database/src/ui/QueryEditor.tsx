@@ -98,7 +98,7 @@ export function QueryEditor({
   beginModus?: QueryModus;
   onBewaard: (naam: string) => void;
   onGewijzigd: () => void;
-  onExporteer: (uitvoer: QueryUitvoer) => void;
+  onExporteer: (uitvoer: QueryUitvoer, formaat?: "csv" | "xlsx") => void;
   /** Geeft de lint/sneltoets de actie “Uitvoeren”. */
   registreerUitvoeren?: (actie: (() => void) | null, vorige: (() => void) | null) => void;
   /** Meldt het laatste resultaat (voor CSV-export via het lint). */
@@ -297,6 +297,9 @@ export function QueryEditor({
         )}
         <button disabled={!heeftRijen} onClick={() => resultaat && onExporteer({ titel: opgeslagen?.naam ?? t("queryEditor.resultTitle"), resultaat })}>
           <Download size={16} /> CSV
+        </button>
+        <button disabled={!heeftRijen} onClick={() => resultaat && onExporteer({ titel: opgeslagen?.naam ?? t("queryEditor.resultTitle"), resultaat }, "xlsx")}>
+          <Download size={16} /> XLSX
         </button>
         {modus === "sql" && resultaat && (
           <button

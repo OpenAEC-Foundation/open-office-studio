@@ -224,6 +224,23 @@
         "serializationFailed": "The result could not be saved.",
         "roundtripMismatch": "The result did not match the revised version."
       }
+    },
+    "combine": {
+      "open": "Kombinera…",
+      "title": "Kombinera dokument",
+      "intro": "Välj originalet och två eller flera granskade exemplar. Varje granskares ändringar blir spårade ändringar i eget namn i ett nytt dokument.",
+      "copies": "Granskade exemplar",
+      "addFiles": "Lägg till filer…",
+      "reviewer": "Granskare av {{name}}",
+      "remove": "Ta bort {{name}}",
+      "combine": "Kombinera",
+      "resultName": "Kombinerade ändringar",
+      "nothing": "Det finns inga ändringar att kombinera.",
+      "openResult": "Öppna resultat",
+      "report": "Resultat per fil:",
+      "skipped": "Hoppades över.",
+      "differences": "Skillnader mot originalet: {{number}}.",
+      "conflicts": "Stycken där ändringarna inte fick plats bredvid en annan granskares och har utelämnats: {{number}}."
     }
   },
   "editing": {
@@ -675,6 +692,8 @@
     "title": "List Options",
     "bulletTemplate": "Bullet {{symbol}}",
     "bullets": "Bullets",
+    "customBullet": "Egen symbol",
+    "pictureBullet": "Bild som punkttecken…",
     "numberFormat": "Number format",
     "multilevel": "Multilevel list",
     "numbering": "Numbering",
@@ -686,13 +705,23 @@
     "startAt": "Start at",
     "restartAt": "Restart at",
     "startValue": "Start value",
+    "indentPerLevel": "Indrag per nivå",
+    "levelPositions": "Placering per nivå",
+    "textIndent": "Textindrag",
+    "numberPosition": "Nummerplacering",
     "reloadNotice": "A new number format or restart is written to the file. The document is then reloaded; earlier steps can no longer be undone.",
     "notAvailable": "New number formats are not available here.",
+    "headings": "Rubriker",
+    "numberHeadings": "Numrera rubriker",
+    "removeHeadingNumbering": "Ta bort rubriknumrering",
+    "headingsHint": "Kopplar en numrering 1 / 1.1 / 1.1.1 till rubrikformaten så att varje rubrik numreras. Dokumentet läses sedan in igen; tidigare steg kan inte längre ångras.",
     "errors": {
       "noPreviousList": "There is no previous list to continue.",
       "unknownFormat": "Unknown list format.",
       "notInList": "Place the cursor in a list first to restart numbering.",
-      "numberingMissing": "The numbering of this list is not in the document."
+      "numberingMissing": "The numbering of this list is not in the document.",
+      "noHeadingStyles": "Det här dokumentet har inga rubrikformat att numrera.",
+      "pictureUnsupported": "Välj en PNG-, JPEG- eller GIF-bild."
     }
   },
   "menu": {
@@ -927,6 +956,10 @@
       "updateHint": "Update the table of contents: page numbers only or the entire table",
       "defaultTitle": "Table of Contents",
       "shortTitle": "Contents",
+      "listOfFigures": "Figurförteckning",
+      "listOfTables": "Tabellförteckning",
+      "captionListHint": "En rad per beskrivning med sidnummer; en befintlig förteckning uppdateras",
+      "noCaptions": "Inga beskrivningar hittades. Infoga beskrivningar och uppdatera förteckningen.",
       "noHeadings": "No headings found. Give titles a heading style (Heading 1, Heading 2 …) and update the table of contents.",
       "dialog": {
         "title": "Table of Contents",
@@ -1050,6 +1083,8 @@
       "tocUpToDate": "The table of contents is already up to date.",
       "tocPageNumbersUpdated": "Table of contents page numbers updated",
       "tocUpdated": "Table of contents updated",
+      "captionListInserted": "Förteckning infogad",
+      "captionListUpdated": "Förteckning uppdaterad",
       "tocRemoved": "Table of contents removed",
       "footnoteInserted": "Footnote inserted",
       "endnoteInserted": "Endnote inserted",
@@ -1077,6 +1112,7 @@
       "columnBreakBodyOnly": "A column break can only be inserted in the main text.",
       "tocExists": "This document already has a table of contents. Use ‘Update Table’ or remove it first.",
       "tocBodyOnly": "A table of contents can only be inserted in the main text. Place the cursor in the text.",
+      "captionListBodyOnly": "En förteckning kan bara stå i brödtexten. Placera markören i texten.",
       "noToc": "This document has no table of contents.",
       "pageNumberUseCursor": "For the current position, use inserting at the cursor.",
       "noSectionForPageNumber": "There is no section to put the page number in.",
@@ -1613,6 +1649,8 @@
       "alignBottom": "Bottom",
       "alignBottomTip": "Align cell contents to the bottom",
       "cellMargins": "Cell Margins",
+      "wrap": "Textbrytning",
+      "wrapTip": "Låt texten flöda runt tabellen och välj tabellens placering",
       "sort": "Sort",
       "sortTip": "Sort rows by one or more columns",
       "repeatHeader": "Repeat Header Rows",
@@ -1647,6 +1685,16 @@
       "bottom": "Bottom",
       "left": "Left",
       "right": "Right"
+    },
+    "wrap": {
+      "title": "Textbrytning runt tabellen",
+      "none": "Ingen",
+      "around": "Runt",
+      "position": "Vågrät placering (i förhållande till marginalen)",
+      "left": "Vänster",
+      "center": "Centrerad",
+      "right": "Höger",
+      "distance": "Avstånd till omgivande text"
     },
     "sort": {
       "title": "Sort",

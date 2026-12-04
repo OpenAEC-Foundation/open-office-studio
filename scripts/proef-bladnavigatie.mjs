@@ -34,6 +34,23 @@ const server = http.createServer((req, res) => {
 await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
 const browser = await chromium.launch({ headless: true });
 try {
+  if (process.env.OOS_PROEF_BASELINE !== "1") {
+    const retry = await browser.newPage({ locale: "en-GB" });
+    try {
+      let attempts = 0;
+      await retry.route(/xlsx_wasm_bg.*\.wasm$/, route => {
+        attempts++;
+        return attempts === 1 ? route.abort("failed") : route.continue();
+      });
+      await retry.goto(`http://127.0.0.1:${server.address().port}`);
+      await retry.locator('input[type="file"]').first().setInputFiles({
+        name: "retry-original.xlsx", mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buffer: bestand,
+      });
+      await retry.getByRole("alert").getByRole("button", { name: "Try again" }).click();
+      await retry.getByRole("tab", { name: naam(1), exact: true }).waitFor();
+      assert.equal(attempts, 2);
+    } finally { await retry.close(); }
+  }
   const page = await browser.newPage({ locale: "nl-NL", viewport: { width: 1000, height: 750 } });
   const errors = [];
   page.on("pageerror", e => errors.push(e.message));
@@ -72,7 +89,10 @@ try {
     await vorige.click();
     await actief.filter({ hasText: naam(1) }).waitFor();
     await page.getByRole("button", { name: "Alle bladen", exact: true }).click();
-    await page.getByRole("menuitem", { name: naam(25), exact: true }).click();
+    const zoek = page.getByRole("searchbox");
+    await zoek.fill(naam(25));
+    assert.equal(await page.getByRole("menuitem").count(), 1);
+    await zoek.press("Enter");
     await actief.filter({ hasText: naam(25) }).waitFor();
     await inBeeld();
     assert.ok(await volgende.isDisabled());

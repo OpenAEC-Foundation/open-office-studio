@@ -137,11 +137,33 @@ function normaliseerPad(basis: string, doel: string) {
 
 /** Functienamen in een formule, zonder tekstconstanten en bladnamen tussen enkele aanhalingstekens. */
 export function functiesInFormule(formule: string): string[] {
-  const zonderTekst = formule
-    .replace(/"(?:[^"]|"")*"/g, '""')
-    .replace(/'(?:[^']|'')*'!/g, "X!");
+  let buitenKolommen: string;
+  if (!formule.includes("[")) {
+    buitenKolommen = formule.replace(/"(?:[^"]|"")*"/g, '""').replace(/'(?:[^']|'')*'!/g, "X!");
+  } else {
+    let diepte = 0;
+    let citaat = "";
+    buitenKolommen = "";
+    for (let i = 0; i < formule.length; i++) {
+      const teken = formule[i];
+      if (diepte) {
+        if (teken === "'" && /[\[\]'#@]/.test(formule[i + 1] ?? "")) i++;
+        else if (teken === "[") diepte++;
+        else if (teken === "]") diepte--;
+      } else if (citaat) {
+        if (teken === citaat && formule[i + 1] === citaat) i++;
+        else if (teken === citaat) citaat = "";
+      } else if (teken === "[" || teken === "'" || teken === '"') {
+        buitenKolommen += teken === "[" ? "]" : teken;
+        if (teken === "[") diepte = 1;
+        else citaat = teken;
+      } else {
+        buitenKolommen += teken;
+      }
+    }
+  }
   const namen = new Set<string>();
-  for (const m of zonderTekst.matchAll(
+  for (const m of buitenKolommen.matchAll(
     /(?<![A-Za-z0-9_.!\]])((?:_xl[a-z]+\.)*[A-Za-z_][A-Za-z0-9_.]*)\s*\(/g,
   )) {
     namen.add(m[1].toUpperCase());
@@ -175,6 +197,8 @@ function voegToe(
  */
 export function inventariseerRekenblad(bytes: Uint8Array): RekenbladControle {
   let totaal = 0;
+  let rekenketen = false;
+  let externeKoppelingen = 0;
   const delen = unzipSync(bytes, {
     filter: (bestand) => {
       const nodig =
@@ -187,7 +211,12 @@ export function inventariseerRekenblad(bytes: Uint8Array): RekenbladControle {
       totaal += bestand.originalSize;
       if (bestand.originalSize > MAX_ONDERDEEL || totaal > MAX_TOTAAL)
         throw new Error(t("tooLarge"));
-      return true;
+      // Alleen de aanwezigheid van de rekenketen en koppelbestanden telt.
+      // Een grote calcChain hoeft daarvoor niet in het geheugen te worden uitgepakt.
+      if (bestand.name === "xl/calcChain.xml") rekenketen = true;
+      if (/^xl\/externalLinks\/[^/]+\.xml$/.test(bestand.name)) externeKoppelingen++;
+      return bestand.name === "xl/workbook.xml" || bestand.name === "xl/_rels/workbook.xml.rels"
+        || (bestand.name.startsWith("xl/worksheets/") && bestand.name.endsWith(".xml"));
     },
   });
   const werkboek = delen["xl/workbook.xml"];
@@ -214,10 +243,8 @@ export function inventariseerRekenblad(bytes: Uint8Array): RekenbladControle {
     volledigHerberekenen: ["1", "true"].includes(calcAttr.fullCalcOnLoad ?? ""),
     handmatigRekenen: calcAttr.calcMode === "manual",
     iteratiefRekenen: ["1", "true"].includes(calcAttr.iterate ?? ""),
-    rekenketen: "xl/calcChain.xml" in delen,
-    externeKoppelingen: Object.keys(delen).filter((d) =>
-      /^xl\/externalLinks\/[^/]+\.xml$/.test(d),
-    ).length,
+    rekenketen,
+    externeKoppelingen,
     cellen: [],
   };
   for (const m of wbXml.matchAll(/<(?:\w+:)?sheet\b([^>]*?)\/?>/g)) {

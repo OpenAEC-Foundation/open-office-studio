@@ -202,3 +202,19 @@ describe("grenzen van grafiekverwijzingen", () => {
     });
   });
 });
+
+it.each(["'[Source.xlsx]Data'!A1:B3", "Data:Summary!A1:B3", "[Book]Data!A1"])(
+  "behandelt %s als een niet-lokaal grafiekbereik", (ref) => {
+    expect(ontleedVerwijzing(ref)).toBeNull();
+    const model = kolommen();
+    model.reeksen[0].waardenRef = ref;
+    expect(bronUitModel(model)).toBeNull();
+  },
+);
+
+it("recovers a one-point row series from its header and category", () => {
+  const model = standaardModel({ categorieen: ["Q1"], categorieenRef: "Data!B1",
+    reeksen: [{ naam: "Sales", naamRef: "Data!A2", waarden: [42], waardenRef: "Data!B2" }] });
+  expect(bronUitModel(model)).toEqual({ blad: "Data", bereik: { top: 0, left: 0, bottom: 1, right: 1 },
+    reeksenIn: "rijen", koprij: true, kopkolom: true });
+});

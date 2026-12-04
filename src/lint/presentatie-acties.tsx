@@ -25,6 +25,9 @@ import {
   type Uitlijning,
   type Verplaatsing,
 } from "./presentatie-opdrachten";
+import { plakTekstvak, platteAlineas } from "../presentatie/plakTekstvak";
+import { leesKlembordTekst } from "../klembord";
+import { diaTekstInvoer, plakTekst } from "../presentatie/plakkenTekst";
 
 const Voorstelling = lazy(() =>
   import("../presentatie/Voorstelling").then((m) => ({ default: m.Voorstelling })),
@@ -57,6 +60,8 @@ function bewerktTekst() {
       kind instanceof HTMLElement && kind.style.borderStyle === "dashed",
   );
 }
+/** Of er nu tekst op een dia wordt bewerkt (voor het klembord, #20). */
+export const bewerktDiaTekst = () => bewerktTekst();
 function inInvoer() {
   const actief = document.activeElement;
   return (
@@ -265,6 +270,27 @@ export function useDiaActies() {
     });
 
   const geenTekst = () => focusOpDia() && !bewerktTekst();
+  /** Ctrl+Shift+V: de tekst van het klembord zonder opmaak bij de cursor in de dia. */
+  const plakkenAlsTekst = () => {
+    if (!api) return;
+    const actief = document.activeElement;
+    const invoer = diaTekstInvoer(actief as HTMLElement | null);
+    const dia = huidigeIndex();
+    const versie = api.handle.version();
+    void leesKlembordTekst().then(async tekst => {
+      if (!tekst || document.activeElement !== actief || !api.commands.getState("insertImage").enabled) return;
+      if (invoer && bewerktTekst()) {
+        plakTekst(invoer, tekst);
+        return;
+      }
+      await api.flushPendingInput();
+      if (document.activeElement !== actief || huidigeIndex() !== dia || api.handle.version() !== versie) return;
+      if (plakTekstvak(api.handle, dia, i18next.t("ribbon:presentation.commands.textBox"), platteAlineas(tekst))) {
+        api.refresh();
+        api.focus();
+      }
+    }).catch(error => fout(error instanceof Error ? error.message : melding("cannotEdit")));
+  };
   const sneltoetsen: Sneltoets[] = [
     {
       toets: "F5",
@@ -290,6 +316,14 @@ export function useDiaActies() {
       toets: "Ctrl+H",
       uitvoeren: () => setZoeken("vervangen"),
       beschikbaar: () => !inVoorstelling() && Boolean(api) && bewerkbaar,
+    },
+    {
+      toets: "Ctrl+Shift+V",
+      uitvoeren: plakkenAlsTekst,
+      beschikbaar: () =>
+        !inVoorstelling() &&
+        bewerkbaar &&
+        (Boolean(diaTekstInvoer(document.activeElement as HTMLElement | null)) || (geenTekst() && !geselecteerdeVorm(api!))),
     },
     // De engine kent alleen Ctrl+Shift+Z; Ctrl+Y zoals in PowerPoint.
     {

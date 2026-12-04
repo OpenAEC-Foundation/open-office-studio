@@ -5,7 +5,11 @@ import type { XlsxEditorApi } from "@betteroffice/xlsx-react";
 import { Pakket } from "../grafieken/pakket";
 import { wijzigInstellingen, zetTerug } from "../instellingen";
 import { werkboekBytes } from "../lint/rekenblad-filter";
+import { springNaarRand } from "../lint/rekenblad-toetsen";
+import type { RekenbladLaag } from "../lint/rekenblad-laag";
+import { gaNaar } from "../lint/rekenblad-opdrachten";
 import { MAX_RIJEN } from "../lint/rekenblad-logica";
+import { nieuweTabelkeuze, schrijfTabel } from "./tabellen";
 import { BEGINRASTER, leesRasterKeuze } from "./begrensdRaster";
 import {
   abonneerRasterMeldingen,
@@ -140,6 +144,59 @@ describe("begrensd raster per blad", () => {
     h.editCell(0, 29, 9, "x");
     expect(rasterBlad(h, 0)?.omvang).toEqual({ rijen: 32, kolommen: 11 });
     h.dispose();
+  });
+
+  it("navigates to a table data region and individual columns after extending and reopening it", async () => {
+    const h = openWorkbook(bron);
+    h.editCell(0, 3, 2, "Item");
+    h.editCell(0, 3, 3, "Cost");
+    h.editCell(0, 4, 2, "One");
+    h.editCell(0, 4, 3, "4");
+    const config = { ...nieuweTabelkeuze("C4:D5", "Budget"), totaal: true };
+    const source = schrijfTabel(h.save(), 0, null, config);
+    h.dispose();
+    const resized = schrijfTabel(source, 0, 1, { ...config, ref: "C4:D7", stijl: "existing" });
+    for (const [bytes, bottom] of [[source, 4], [resized, 6]] as const) {
+      const { h, api, gekozen } = editor(bytes);
+      try {
+        api.focus = vi.fn();
+        await gaNaar(api, "Budget.dr");
+        expect(gekozen.at(-1)).toEqual([0, { anchor: { row: bottom, col: 3 }, focus: { row: 3, col: 2 } }]);
+        for (const col of ["b", "2"]) {
+          await gaNaar(api, "budget.DR." + col);
+          expect(gekozen.at(-1)).toEqual([0, { anchor: { row: bottom, col: 3 }, focus: { row: 4, col: 3 } }]);
+        }
+        await expect(gaNaar(api, "Budget.dr.3")).rejects.toThrow();
+      } finally { h.dispose(); }
+    }
+  });
+
+  it("laat het naamvak de laatste rij van de actieve kolom vinden na rastergroei", async () => {
+    const { h, api, gekozen } = editor();
+    try {
+      api.focus = vi.fn();
+      await expect(gaNaar(api, "B(last)")).rejects.toThrow();
+      zetBegrensd(h, 0, true);
+      groeiRaster(h, 0, { rijen: 10 });
+      await gaNaar(api, "B(last)");
+      expect(gekozen.at(-1)).toEqual([0, { anchor: { row: 29, col: 1 }, focus: { row: 29, col: 1 } }]);
+    } finally {
+      h.dispose();
+    }
+  });
+
+  it("laat Ctrl+Shift+pijl de selectie tot de rasterrand uitbreiden zonder het blad te vergroten", async () => {
+    const { h, api, gekozen, meldingen } = editor();
+    try {
+      zetBegrensd(h, 0, true);
+      const laag = { selectie: () => selectie(h, [0, 0], [1, 0]) } as RekenbladLaag;
+      await springNaarRand(api, laag, "omlaag", true);
+      expect(gekozen.at(-1)).toEqual([0, { anchor: { row: 0, col: 0 }, focus: { row: 19, col: 0 } }]);
+      expect(rasterBlad(h, 0)?.omvang).toEqual(BEGINRASTER);
+      expect(meldingen.at(-1)).toMatchObject({ soort: "grens", rij: true, kolom: false });
+    } finally {
+      h.dispose();
+    }
   });
 
   it("breidt uit voor Ga naar en het naamvak, en houdt toetsen binnen het raster", async () => {

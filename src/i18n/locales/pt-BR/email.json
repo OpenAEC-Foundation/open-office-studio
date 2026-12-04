@@ -209,7 +209,8 @@
     "tabs": {
       "start": "Página inicial",
       "view": "Exibir",
-      "tools": "Ferramentas"
+      "tools": "Ferramentas",
+      "folder": "Pasta"
     },
     "groups": {
       "new": "Novo",
@@ -221,7 +222,8 @@
       "sort": "Classificar",
       "message": "Mensagem",
       "accounts": "Contas",
-      "folders": "Pastas"
+      "folders": "Pastas",
+      "move": "Mover"
     },
     "withShortcut": "{{action}} · {{shortcut}}",
     "fetch": "Obter mensagens",
@@ -244,7 +246,14 @@
     "ascending": "Crescente",
     "descending": "Decrescente",
     "viewSource": "Exibir código-fonte",
-    "accountSettings": "Configurações da conta"
+    "accountSettings": "Configurações da conta",
+    "junk": "Lixo eletrônico",
+    "junkTitle": "Mover para Lixo eletrônico · {{shortcut}}",
+    "markAllRead": "Marcar tudo como lido",
+    "markAllReadTitle": "Marcar como lidas todas as mensagens carregadas nesta pasta",
+    "newSubfolder": "Nova subpasta",
+    "expandAll": "Expandir tudo",
+    "collapseAll": "Recolher tudo"
   },
   "studio": {
     "errors": {
@@ -325,7 +334,8 @@
     "source": {
       "title": "Código-fonte da mensagem",
       "saveAs": "Salvar como {{extension}}"
-    }
+    },
+    "noJunkFolder": "Esta conta não tem pasta de lixo eletrônico."
   },
   "address": {
     "invalid": "Endereço inválido: {{address}}",
@@ -348,7 +358,9 @@
     "unread_one": "{{count}} não lida",
     "unread_other": "{{count}} não lidas",
     "unread_many": "{{count}} não lidas",
-    "inbox": "Caixa de entrada"
+    "inbox": "Caixa de entrada",
+    "expand": "Expandir {{folder}}",
+    "collapse": "Recolher {{folder}}"
   },
   "reader": {
     "loadingMessage": "Carregando mensagem…",
@@ -1013,5 +1025,276 @@
         "wrongName": "o certificado não pertence ao nome {{host}}; use o nome do servidor mostrado no certificado"
       }
     }
+  },
+  "nav": {
+    "label": "Navegação",
+    "mail": "E-mail",
+    "calendar": "Agenda"
+  },
+  "agenda": {
+    "colleagues": "Colegas",
+    "participantCalendars": "Adicionar também aos calendários dos participantes",
+    "partialCalendars": "Não foi possível salvar em {{aantal}} calendários.",
+    "new": "Novo evento",
+    "today": "Hoje",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "groups": {
+      "goTo": "Ir para",
+      "arrange": "Organizar",
+      "item": "Evento",
+      "share": "Compartilhar"
+    },
+    "views": {
+      "day": "Dia",
+      "workWeek": "Semana de trabalho",
+      "week": "Semana",
+      "month": "Mês"
+    },
+    "open": "Abrir",
+    "duplicate": "Duplicar",
+    "undo": "Desfazer",
+    "invite": "Convidar",
+    "inviteSubject": "Convite: {{title}} — {{date}}",
+    "inviteTitle": "Enviar o evento como convite (.ics) por e-mail",
+    "print": "Imprimir",
+    "printTitle": "Imprimir a visualização do calendário exibida",
+    "import": {
+      "action": "Importar",
+      "title": "Importar um arquivo .ics para a agenda",
+      "failed": "Não foi possível ler {{name}} como agenda.",
+      "done": "Agenda atualizada: {{added}} novos, {{updated}} atualizados, {{removed}} removidos, {{skipped}} ignorados.",
+      "previewText": "{{added}} novos, {{updated}} atualizados, {{removed}} removidos."
+    },
+    "export": {
+      "action": "Exportar",
+      "title": "Salvar a agenda inteira como .ics",
+      "empty": "A agenda está vazia; não há nada para exportar.",
+      "fileName": "agenda",
+      "all": "Todo o calendário",
+      "selected": "Somente o compromisso selecionado",
+      "everything": "Todos os calendários",
+      "oneCalendar": "Somente este calendário",
+      "privateDetails": "Incluir detalhes de compromissos privados (caso contrário, aparece “{{busy}}”)"
+    },
+    "sidePane": "Painel lateral",
+    "calendars": "Agendas",
+    "localCalendar": "Neste computador",
+    "timeZone": {
+      "label": "Fuso horário",
+      "system": "Sistema ({{zone}})",
+      "hint": "Os horários são exibidos e inseridos em {{zone}}; este computador usa {{system}}."
+    },
+    "weekNumber": "Semana {{week}}",
+    "empty": "Nenhum evento neste período. Clique duas vezes ou arraste na grade para criar um.",
+    "allDay": "Dia inteiro",
+    "noTitle": "(Sem título)",
+    "more": "+{{count}} mais",
+    "saveFailed": "Não foi possível salvar a agenda: o armazenamento está cheio ou bloqueado.",
+    "delete": {
+      "title": "Excluir evento",
+      "text": "Excluir “{{title}}”?",
+      "seriesText": "“{{title}}” é um evento recorrente. O que você deseja excluir?",
+      "series": "Série inteira",
+      "occurrence": "Somente esta ocorrência",
+      "confirm": "Excluir",
+      "following": "Esta e as seguintes"
+    },
+    "addToCalendar": "Adicionar à agenda",
+    "addToCalendarTitle": "Colocar este convite na sua agenda",
+    "invitation": {
+      "accept": "Aceitar",
+      "decline": "Recusar",
+      "status": {
+        "ACCEPTED": "Aceito",
+        "TENTATIVE": "Provisório",
+        "DECLINED": "Recusado",
+        "NONE": "Ainda sem resposta"
+      },
+      "cancelText": "Os participantes foram convidados para este compromisso. Deseja enviar um cancelamento a eles?",
+      "cancelSkip": "Não enviar",
+      "cancelSend": "Enviar cancelamento",
+      "cancelSubject": "Cancelado: {{title}}",
+      "updateText": "O horário ou o local deste compromisso foi alterado. Deseja enviar um convite atualizado aos participantes?",
+      "updateSend": "Enviar atualização",
+      "updateSubject": "Atualizado: {{title}}",
+      "free": "Você está livre",
+      "conflicts": "Conflitos com compromissos na sua agenda: {{count}}",
+      "notInvited": "Você não está na lista de participantes",
+      "privateBusy": "Este compromisso é privado. Os outros veem apenas “{{busy}}”, sem descrição nem local, a menos que você inclua os detalhes de propósito.",
+      "privateInclude": "Incluir",
+      "privateOmit": "Omitir",
+      "cancelSendDetails": "Cancelar com detalhes",
+      "removedText": "Removidos da lista de participantes: {{names}}. Deseja enviar a eles um cancelamento?"
+    },
+    "dialog": {
+      "newTitle": "Novo evento",
+      "editTitle": "Evento",
+      "scope": "Alterar",
+      "scopeSeries": "A série inteira",
+      "scopeOccurrence": "Somente esta ocorrência ({{date}})",
+      "title": "Título",
+      "titleRequired": "Dê um título ao evento.",
+      "location": "Local",
+      "start": "Início",
+      "end": "Fim",
+      "endBeforeStart": "O fim é anterior ao início.",
+      "timeZone": "Os horários foram convertidos do fuso horário {{zone}}.",
+      "attendees": "Participantes (endereços de e-mail)",
+      "organizer": "Organizador: {{email}}",
+      "description": "Descrição",
+      "private": "Particular",
+      "showAs": "Mostrar como",
+      "color": "Cor",
+      "colors": {
+        "none": "Nenhuma",
+        "red": "Vermelho",
+        "orange": "Laranja",
+        "yellow": "Amarelo",
+        "green": "Verde",
+        "teal": "Turquesa",
+        "blue": "Azul",
+        "purple": "Roxo",
+        "gray": "Cinza"
+      },
+      "busy": "Ocupado",
+      "free": "Livre",
+      "reminder": "Lembrete",
+      "reminderNone": "Nenhum",
+      "reminderAtStart": "No início",
+      "reminderMinutes": "{{n}} min antes",
+      "reminderHours": "{{n}} h antes",
+      "reminderDay": "1 dia antes",
+      "scopeFollowing": "Esta e as seguintes",
+      "tentative": "Provisório",
+      "away": "Ausente",
+      "saveAndInvite": "Salvar e convidar"
+    },
+    "repeat": {
+      "label": "Repetir",
+      "none": "Não se repete",
+      "daily": "Todos os dias",
+      "weekdays": "Todos os dias úteis (seg–sex)",
+      "weekly": "Toda semana na {{day}}",
+      "biweekly": "A cada duas semanas na {{day}}",
+      "monthly": "Todo mês no dia {{date}}",
+      "monthlyNth": "Todo mês na {{nth}} {{day}}",
+      "yearly": "Todo ano",
+      "custom": "Regra personalizada",
+      "until": "Repetir até",
+      "untilHint": "Deixe vazio para não ter data final",
+      "fromFile": "Esta série segue uma regra do arquivo. A agenda mostra apenas a primeira ocorrência e grava a regra de volta sem alterações.",
+      "fromFileCalculated": "Esta série segue uma regra do arquivo. A agenda mostra todas as ocorrências, mas a regra não pode ser alterada aqui.",
+      "every": "A cada",
+      "units": {
+        "dag": "dia(s)",
+        "week": "semana(s)",
+        "maand": "mês(es)",
+        "jaar": "ano(s)"
+      },
+      "onDays": "Nos dias",
+      "monthDay": "Dia do mês",
+      "onDate": "Dia {{date}}",
+      "count": "Número de vezes",
+      "nth": {
+        "1": "primeira",
+        "2": "segunda",
+        "3": "terceira",
+        "4": "quarta",
+        "5": "quinta",
+        "last": "última"
+      }
+    },
+    "meeting": {
+      "add": "Adicionar videoconferência",
+      "server": "Servidor",
+      "room": "Nome da sala",
+      "insert": "Adicionar link",
+      "join": "Participar",
+      "joinVia": "Participar via {{service}}",
+      "none": "Este compromisso não tem link de reunião",
+      "invalid": "Informe um servidor https válido e um nome de sala."
+    },
+    "reminderDue": "Lembrete: {{title}} às {{time}}",
+    "calendar": {
+      "field": "Agenda",
+      "new": "Nova agenda",
+      "edit": "Editar agenda",
+      "name": "Nome",
+      "deleteTitle": "Excluir agenda",
+      "deleteText": "Excluir a agenda “{{name}}”? Os eventos dela ({{n}}) vão para “{{target}}”.",
+      "importInto": "Importar para",
+      "noneShown": "Nenhuma agenda está sendo exibida. Marque uma no painel lateral.",
+      "kindLocal": "Local",
+      "kindSubscriptions": "Assinaturas",
+      "kindServer": "Servidor",
+      "showAll": "Mostrar tudo",
+      "hideAll": "Ocultar tudo",
+      "legend": "Calendários exibidos"
+    },
+    "subscription": {
+      "action": "Assinar…",
+      "title": "Assinar um calendário",
+      "address": "Endereço",
+      "addressHint": "Um endereço https:// ou webcal:// de um calendário público. O http simples e endereços com dados de login são recusados.",
+      "invalidAddress": "Informe um endereço https:// ou webcal:// sem dados de login.",
+      "confirm": "Assinar",
+      "refresh": "Atualizar",
+      "unsubscribe": "Cancelar assinatura",
+      "unsubscribeText": "Cancelar a assinatura de “{{name}}”? Os compromissos armazenados são removidos deste dispositivo.",
+      "readOnly": "Somente leitura",
+      "refreshed": "Atualizado: {{time}}",
+      "notYet": "Ainda não obtido",
+      "errorNetwork": "Não foi possível obter o calendário. Não há conexão ou o servidor não permite solicitações deste aplicativo (cross-origin).",
+      "errorStatus": "O servidor respondeu com HTTP {{status}}.",
+      "errorContent": "Este endereço não retorna dados de calendário.",
+      "test": "Testar",
+      "testResult": "Itens encontrados: {{count}}",
+      "interval": "Frequência de atualização",
+      "intervals": {
+        "m15": "A cada 15 minutos",
+        "m30": "A cada 30 minutos",
+        "h1": "A cada hora",
+        "h6": "A cada 6 horas",
+        "d1": "Diariamente"
+      },
+      "auth": "Autenticação",
+      "authNone": "Nenhuma – agenda pública",
+      "authBasic": "Nome de usuário e senha"
+    },
+    "caldav": {
+      "action": "Conectar calendário CalDAV…",
+      "title": "Conectar calendário CalDAV",
+      "server": "Endereço do servidor",
+      "user": "Nome de usuário",
+      "password": "Senha",
+      "passwordHint": "A senha é guardada no chaveiro do sistema operacional e em nenhum outro lugar.",
+      "find": "Procurar calendários",
+      "choose": "Quais calendários você quer mostrar?",
+      "connect": "Conectar",
+      "none": "Nenhum calendário foi encontrado neste endereço.",
+      "invalidAddress": "Informe um endereço https://, um nome de usuário e uma senha.",
+      "errorAuth": "O acesso foi recusado. Verifique o nome de usuário e a senha.",
+      "errorNetwork": "O servidor não está acessível ou redireciona para outro endereço.",
+      "errorKeychain": "O chaveiro do sistema operacional não está disponível; a senha não pode ser guardada com segurança.",
+      "conflict": "“{{title}}” foi alterado no servidor por outra pessoa. A versão do servidor foi restaurada; a sua alteração não foi salva.",
+      "writeFailed": "Não foi possível gravar “{{title}}” no servidor: {{detail}}",
+      "removeText": "Deixar de mostrar “{{name}}”? Os compromissos permanecem no servidor.",
+      "pending": "Aguardando o servidor: {{n}}"
+    },
+    "task": {
+      "new": "Nova tarefa",
+      "edit": "Tarefa",
+      "list": "Tarefas",
+      "due": "Data de conclusão",
+      "done": "Concluída",
+      "none": "Nenhuma tarefa em aberto"
+    },
+    "sidePaneWidth": "Largura do painel lateral",
+    "search": {
+      "label": "Pesquisar compromissos",
+      "none": "Nenhum compromisso encontrado"
+    },
+    "busy": "Ocupado"
   }
 }

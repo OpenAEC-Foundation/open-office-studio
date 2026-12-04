@@ -1,4 +1,4 @@
-import { HardDrive, Maximize2, Minus, Plus } from "lucide-react";
+import { Cloud, HardDrive, Maximize2, Minus, Plus } from "lucide-react";
 import type { KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { useInstellingen } from "../instellingen";
@@ -18,7 +18,7 @@ export interface StatusbalkProps {
   soort: string | null;
   moduleNaam: string;
   /** Het actieve document, of null in een module of op Start. */
-  document: { gereed: boolean; gewijzigd: boolean; zoom: number | null } | null;
+  document: { gereed: boolean; gewijzigd: boolean; zoom: number | null; docs?: { name: string; version: string | number } } | null;
   /** Of de werkkopie van Database Studio gewijzigd is; null zonder database. */
   databaseGewijzigd: boolean | null;
   emailOngelezen: number | null;
@@ -246,9 +246,9 @@ export function Statusbalk({
     <footer className="office-statusbalk" aria-label={t("label")} onContextMenu={menu.onContextMenu}>
       {menu.element}
       <span>
-        <HardDrive size={12} aria-hidden="true" />
+        {document?.docs ? <Cloud size={12} aria-hidden="true" /> : <HardDrive size={12} aria-hidden="true" />}
         <i aria-hidden="true" />
-        {t("storage.local")}
+        {document?.docs ? `Docs · ${document.docs.name} · v${document.docs.version}` : t("storage.local")}
       </span>
       <span className="statusbalk-naam">{moduleNaam}</span>
       {document?.gereed && <ModuleInfo soort={soort} />}

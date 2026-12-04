@@ -1,6 +1,6 @@
 [package]
 name = "open-database-studio"
-version = "2026.48.2"
+version = "2026.49.7"
 description = "Lokale browser voor oude MDB- en ACCDB-databases"
 edition = "2021"
 
@@ -9,7 +9,7 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 tauri = { version = "2", features = [] }
-rfd = "0.15"
+rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "tokio"] }
 tempfile = "3"
 percent-encoding = "2"
 # Native teksten uit src/i18n/locales/<taal>/desktop.json (gedeelde module taal.rs)

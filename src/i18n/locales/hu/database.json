@@ -84,6 +84,10 @@
       "buildFailed": "The working copy could not be built: {{error}} You are now viewing the database read-only.",
       "createFailed": "The database could not be created: {{error}}",
       "exportFailed": "Export failed: {{error}}",
+      "importFailed": "Az importálás sikertelen: {{error}}",
+      "csvEmpty": "A CSV-fájl nem tartalmaz adatot.",
+      "linkFailed": "A csatolt fájl olvasása nem sikerült: {{error}}",
+      "linkEmpty": "A fájl nem tartalmaz adatot.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -117,7 +121,11 @@
       "moduleSaved": "Module ‘{{name}}’ saved in the working copy.",
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
-      "tableCreated": "Table ‘{{name}}’ created."
+      "tableCreated": "Table ‘{{name}}’ created.",
+      "csvImported": "‘{{file}}’ importálva ‘{{name}}’ táblaként: {{rows}} sor, {{fields}} mező.",
+      "linked": "‘{{file}}’ csatolva ‘{{name}}’ táblaként: {{rows}} sor.",
+      "linkRefreshed": "‘{{name}}’ frissítve a(z) ‘{{file}}’ fájlból: {{rows}} sor.",
+      "unlinked": "‘{{name}}’ mostantól önálló tábla; a(z) ‘{{file}}’ fájllal való csatolás megszűnt."
     },
     "exportKind": {
       "export": "Export",
@@ -155,6 +163,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "Csatolt fájlok",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -194,9 +203,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "Csatolt fájl · csak olvasható · {{file}}",
+      "unlink": "Csatolás megszüntetése",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "‘{{file}}’ csatolása",
+      "name": "Tábla neve",
+      "sheet": "Munkalap",
+      "delimiter": "Elválasztó",
+      "delimiterAuto": "Automatikus",
+      "delimiterTab": "Tabulátor",
+      "header": "Az első sor tartalmazza a mezőneveket",
+      "nameTaken": "Ez a név már használatban van, vagy nem engedélyezett karaktert tartalmaz ([ ] ` \")."
     },
     "newTable": "New table",
     "query": {
@@ -234,6 +255,7 @@
       "noUploads": "No uploads · VBA only on request"
     },
     "fileInput": "Choose a database or working copy",
+    "csvInput": "CSV-fájl kiválasztása",
     "closeMessage": "Close message",
     "less": "Less",
     "more": "More",
@@ -299,6 +321,12 @@
     "export": "Export",
     "csv": "CSV",
     "csvTitle": "Current table or query result as CSV",
+    "import": "Importálás",
+    "importCsvTitle": "CSV-fájl importálása új táblaként",
+    "link": "Csatolás",
+    "linkFile": "Fájl",
+    "linkFileTitle": "CSV- vagy táblázatfájl csatolása…",
+    "refreshLinksTitle": "Az összes csatolt fájl újraolvasása",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",
@@ -643,6 +671,17 @@
       "chooseTables": "Choose both tables.",
       "chooseFields": "Choose a field on both sides.",
       "selfReference": "A field cannot refer to itself."
+    },
+    "diagram": {
+      "view": "Nézet",
+      "list": "Lista",
+      "diagram": "Diagram",
+      "label": "Kapcsolatdiagram",
+      "zoomIn": "Nagyítás",
+      "zoomOut": "Kicsinyítés",
+      "fit": "Illesztés",
+      "export": "Exportálás képként",
+      "hint": "Húzzon egy táblát az áthelyezéséhez, a nézet mozgatásához pedig húzza a hátteret. Nagyítani a Ctrl billentyűvel és az egérgörgővel lehet."
     }
   },
   "tableView": {
@@ -660,6 +699,10 @@
     "searchPlaceholder": "Search text fields…",
     "addRow": "Add row",
     "refresh": "Refresh",
+    "undo": "Visszavonás",
+    "redo": "Mégis",
+    "undoFailed": "A visszavonás sikertelen: {{error}}",
+    "redoFailed": "Az ismétlés sikertelen: {{error}}",
     "newRow": "New row",
     "automatic": "(automatic)",
     "datePlaceholder": "dd-mm-yyyy",
@@ -692,7 +735,9 @@
       "deleted": "Field ‘{{field}}’ deleted",
       "added": "Field ‘{{field}}’ added",
       "keySet": "Primary key set to ({{fields}})",
-      "keyRemoved": "Primary key removed"
+      "keyRemoved": "Primary key removed",
+      "indexSet": "‘{{field}}’ indexe beállítva",
+      "indexRemoved": "‘{{field}}’ indexe eltávolítva"
     },
     "changeType": {
       "title": "Change data type",
@@ -722,6 +767,7 @@
       "length": "Length of {{field}}",
       "required": "{{field}} is required",
       "default": "Default value of {{field}}",
+      "index": "{{field}} indexelése",
       "apply": "Apply change to {{field}}",
       "revert": "Revert change to {{field}}",
       "delete": "Delete {{field}}",
@@ -739,7 +785,13 @@
       "length": "Length",
       "required": "Required",
       "default": "Default Value",
+      "index": "Indexelt",
       "actions": "Actions"
+    },
+    "indexed": {
+      "none": "Nem",
+      "duplicates": "Igen (ismétlődés lehetséges)",
+      "unique": "Igen (egyedi)"
     },
     "originAccess": "Taken from the Access original",
     "originWorkingCopy": "Created in the working copy",
@@ -779,6 +831,10 @@
       "controlMethodUnsupported": "Method ‘{{method}}’ of control ‘{{control}}’ is not supported (yet)."
     },
     "loadFailed": "The form could not load its data: {{error}}",
+    "listLoadFailed": "A(z) {{field}} mező lehetőségeit nem sikerült betölteni: {{error}}",
+    "subformSaveFirst": "Először mentse ezt a rekordot; utána itt adhat hozzá kapcsolódó sorokat.",
+    "subformCell": "{{field}}, {{row}}. sor",
+    "subformDeleteRow": "A(z) {{row}}. sor törlése",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -805,7 +861,9 @@
       "invalidControlName": "‘{{name}}’ is not a valid control name (no ! . [ or ]).",
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
-      "empty": "Choose at least one field or button."
+      "empty": "Choose at least one field or button.",
+      "listIncomplete": "A(z) {{field}} mező legördülő listája hiányos: adjon meg lehetőségeket, vagy válasszon táblát és értékmezőt.",
+      "subformIncomplete": "A(z) ‘{{name}}’ segédűrlap hiányos: válasszon táblát, kapcsolómezőket és legalább egy megjelenítendő mezőt."
     }
   },
   "formDesigner": {
@@ -841,7 +899,27 @@
     "buttonHint": "When clicked, a button runs the VBA procedure {{button}}_Click from the form module.",
     "saveForm": "Save form",
     "saveAndOpen": "Save and open",
-    "buttonNamePlaceholder": "[ButtonName]"
+    "buttonNamePlaceholder": "[ButtonName]",
+    "control": "Vezérlőelem",
+    "controlOf": "Vezérlőelem a(z) {{field}} mezőhöz",
+    "controlTextBox": "Szövegmező",
+    "controlListFixed": "Legördülő lista (rögzített lista)",
+    "controlListTable": "Legördülő lista (táblából)",
+    "listOptions": "A(z) {{field}} mező lehetőségei, soronként egy",
+    "listTable": "A(z) {{field}} mező lehetőségeit tartalmazó tábla",
+    "listValueField": "Értékmező a(z) {{field}} mezőhöz",
+    "listDisplayField": "Megjelenített mező a(z) {{field}} mezőhöz",
+    "chooseTable": "Válasszon táblát…",
+    "chooseValueField": "Értékmező…",
+    "chooseDisplayField": "Megjelenített mező…",
+    "subforms": "Segédűrlapok",
+    "addSubform": "Segédűrlap hozzáadása",
+    "subformTable": "A(z) {{number}}. segédűrlap táblája",
+    "subformLabel": "A(z) {{number}}. segédűrlap címkéje",
+    "deleteSubform": "A(z) {{number}}. segédűrlap törlése",
+    "subformChildField": "Kapcsolómező a(z) {{number}}. segédűrlap táblájában",
+    "subformParentField": "Az űrlap kapcsolómezője a(z) {{number}}. segédűrlaphoz",
+    "subformFields": "A(z) {{number}}. segédűrlapon megjelenő mezők"
   },
   "report": {
     "nameRequired": "Give the report a name.",

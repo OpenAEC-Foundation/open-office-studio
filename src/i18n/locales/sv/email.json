@@ -208,7 +208,8 @@
     "tabs": {
       "start": "Start",
       "view": "Visa",
-      "tools": "Verktyg"
+      "tools": "Verktyg",
+      "folder": "Mapp"
     },
     "groups": {
       "new": "Nytt",
@@ -220,7 +221,8 @@
       "sort": "Sortera",
       "message": "Meddelande",
       "accounts": "Konton",
-      "folders": "Mappar"
+      "folders": "Mappar",
+      "move": "Flytta"
     },
     "withShortcut": "{{action}} · {{shortcut}}",
     "fetch": "Hämta meddelanden",
@@ -243,7 +245,14 @@
     "ascending": "Stigande",
     "descending": "Fallande",
     "viewSource": "Visa källa",
-    "accountSettings": "Kontoinställningar"
+    "accountSettings": "Kontoinställningar",
+    "junk": "Skräp",
+    "junkTitle": "Flytta till Skräppost · {{shortcut}}",
+    "markAllRead": "Markera alla som lästa",
+    "markAllReadTitle": "Markera alla inlästa meddelanden i den här mappen som lästa",
+    "newSubfolder": "Ny undermapp",
+    "expandAll": "Expandera alla",
+    "collapseAll": "Komprimera alla"
   },
   "studio": {
     "errors": {
@@ -320,7 +329,8 @@
     "source": {
       "title": "Meddelandekälla",
       "saveAs": "Spara som {{extension}}"
-    }
+    },
+    "noJunkFolder": "Det här kontot har ingen mapp för skräppost."
   },
   "address": {
     "invalid": "Ogiltig adress: {{address}}",
@@ -342,7 +352,9 @@
     "loading": "Läser in mappar…",
     "unread_one": "{{count}} oläst",
     "unread_other": "{{count}} olästa",
-    "inbox": "Inkorg"
+    "inbox": "Inkorg",
+    "expand": "Expandera {{folder}}",
+    "collapse": "Komprimera {{folder}}"
   },
   "reader": {
     "loadingMessage": "Läser in meddelande…",
@@ -1004,5 +1016,276 @@
         "wrongName": "certifikatet hör inte till namnet {{host}}; använd servernamnet som anges i certifikatet"
       }
     }
+  },
+  "nav": {
+    "label": "Navigering",
+    "mail": "E-post",
+    "calendar": "Kalender"
+  },
+  "agenda": {
+    "colleagues": "Kollegor",
+    "participantCalendars": "Lägg även till i deltagarnas kalendrar",
+    "partialCalendars": "Det gick inte att spara i {{aantal}} kalendrar.",
+    "new": "Ny händelse",
+    "today": "Idag",
+    "previous": "Föregående",
+    "next": "Nästa",
+    "groups": {
+      "goTo": "Gå till",
+      "arrange": "Ordna",
+      "item": "Händelse",
+      "share": "Dela"
+    },
+    "views": {
+      "day": "Dag",
+      "workWeek": "Arbetsvecka",
+      "week": "Vecka",
+      "month": "Månad"
+    },
+    "open": "Öppna",
+    "duplicate": "Duplicera",
+    "undo": "Ångra",
+    "invite": "Bjud in",
+    "inviteSubject": "Inbjudan: {{title}} — {{date}}",
+    "inviteTitle": "Skicka händelsen som inbjudan (.ics) via e-post",
+    "print": "Skriv ut",
+    "printTitle": "Skriv ut den synliga kalendervyn",
+    "import": {
+      "action": "Importera",
+      "title": "Importera en .ics-fil till kalendern",
+      "failed": "{{name}} kunde inte läsas som kalender.",
+      "done": "Kalendern uppdaterad: {{added}} nya, {{updated}} uppdaterade, {{removed}} borttagna, {{skipped}} överhoppade.",
+      "previewText": "{{added}} nya, {{updated}} uppdaterade, {{removed}} borttagna."
+    },
+    "export": {
+      "action": "Exportera",
+      "title": "Spara hela kalendern som .ics",
+      "empty": "Kalendern är tom; det finns inget att exportera.",
+      "fileName": "kalender",
+      "all": "Hela kalendern",
+      "selected": "Endast den valda händelsen",
+      "everything": "Alla kalendrar",
+      "oneCalendar": "Endast den här kalendern",
+      "privateDetails": "Skicka med detaljer om privata möten (annars står det ”{{busy}}”)"
+    },
+    "sidePane": "Sidopanel",
+    "calendars": "Kalendrar",
+    "localCalendar": "På den här datorn",
+    "timeZone": {
+      "label": "Tidszon",
+      "system": "System ({{zone}})",
+      "hint": "Tider visas och anges i {{zone}}; den här datorn använder {{system}}."
+    },
+    "weekNumber": "Vecka {{week}}",
+    "empty": "Inga händelser under den här perioden. Dubbelklicka eller dra i rutnätet för att skapa en.",
+    "allDay": "Heldag",
+    "noTitle": "(Ingen titel)",
+    "more": "+{{count}} till",
+    "saveFailed": "Kalendern kunde inte sparas: lagringen är full eller blockerad.",
+    "delete": {
+      "title": "Ta bort händelse",
+      "text": "Ta bort ”{{title}}”?",
+      "seriesText": "”{{title}}” är en återkommande händelse. Vad vill du ta bort?",
+      "series": "Hela serien",
+      "occurrence": "Endast denna förekomst",
+      "confirm": "Ta bort",
+      "following": "Denna och följande"
+    },
+    "addToCalendar": "Lägg till i kalendern",
+    "addToCalendarTitle": "Lägg in den här inbjudan i din kalender",
+    "invitation": {
+      "accept": "Acceptera",
+      "decline": "Avböj",
+      "status": {
+        "ACCEPTED": "Accepterad",
+        "TENTATIVE": "Preliminär",
+        "DECLINED": "Avböjd",
+        "NONE": "Inget svar ännu"
+      },
+      "cancelText": "Deltagarna har bjudits in till den här händelsen. Vill du skicka en avbokning till dem?",
+      "cancelSkip": "Skicka inte",
+      "cancelSend": "Skicka avbokning",
+      "cancelSubject": "Inställd: {{title}}",
+      "updateText": "Tid eller plats för den här händelsen har ändrats. Vill du skicka en uppdaterad inbjudan till deltagarna?",
+      "updateSend": "Skicka uppdatering",
+      "updateSubject": "Uppdaterad: {{title}}",
+      "free": "Du är ledig",
+      "conflicts": "Krockar med händelser i din kalender: {{count}}",
+      "notInvited": "Du står inte på deltagarlistan",
+      "privateBusy": "Det här mötet är privat. Andra ser bara ”{{busy}}”, utan beskrivning och plats, om du inte medvetet skickar med detaljerna.",
+      "privateInclude": "Ta med",
+      "privateOmit": "Utelämna",
+      "cancelSendDetails": "Ställ in med detaljer",
+      "removedText": "Borttagna från deltagarlistan: {{names}}. Vill du skicka en avbokning till dem?"
+    },
+    "dialog": {
+      "newTitle": "Ny händelse",
+      "editTitle": "Händelse",
+      "scope": "Ändra",
+      "scopeSeries": "Hela serien",
+      "scopeOccurrence": "Endast denna förekomst ({{date}})",
+      "title": "Titel",
+      "titleRequired": "Ge händelsen en titel.",
+      "location": "Plats",
+      "start": "Start",
+      "end": "Slut",
+      "endBeforeStart": "Slutet ligger före starten.",
+      "timeZone": "Tiderna har räknats om från tidszonen {{zone}}.",
+      "attendees": "Deltagare (e-postadresser)",
+      "organizer": "Arrangör: {{email}}",
+      "description": "Beskrivning",
+      "private": "Privat",
+      "showAs": "Visa som",
+      "color": "Färg",
+      "colors": {
+        "none": "Ingen",
+        "red": "Röd",
+        "orange": "Orange",
+        "yellow": "Gul",
+        "green": "Grön",
+        "teal": "Turkos",
+        "blue": "Blå",
+        "purple": "Lila",
+        "gray": "Grå"
+      },
+      "busy": "Upptagen",
+      "free": "Ledig",
+      "reminder": "Påminnelse",
+      "reminderNone": "Ingen",
+      "reminderAtStart": "Vid start",
+      "reminderMinutes": "{{n}} min före",
+      "reminderHours": "{{n}} tim före",
+      "reminderDay": "1 dag före",
+      "scopeFollowing": "Denna och följande",
+      "tentative": "Preliminär",
+      "away": "Frånvarande",
+      "saveAndInvite": "Spara och bjud in"
+    },
+    "repeat": {
+      "label": "Upprepa",
+      "none": "Upprepas inte",
+      "daily": "Varje dag",
+      "weekdays": "Varje vardag (mån–fre)",
+      "weekly": "Varje vecka på {{day}}",
+      "biweekly": "Varannan vecka på {{day}}",
+      "monthly": "Varje månad den {{date}}",
+      "monthlyNth": "Varje månad den {{nth}} {{day}}",
+      "yearly": "Varje år",
+      "custom": "Egen regel",
+      "until": "Upprepa till",
+      "untilHint": "Lämna tomt för inget slutdatum",
+      "fromFile": "Den här serien följer en regel från filen. Kalendern visar bara den första förekomsten och skriver tillbaka regeln oförändrad.",
+      "fromFileCalculated": "Den här serien följer en regel från filen. Kalendern visar alla förekomster, men regeln kan inte ändras här.",
+      "every": "Var",
+      "units": {
+        "dag": "dag(ar)",
+        "week": "vecka/veckor",
+        "maand": "månad(er)",
+        "jaar": "år"
+      },
+      "onDays": "På dagarna",
+      "monthDay": "Dag i månaden",
+      "onDate": "Den {{date}}",
+      "count": "Antal gånger",
+      "nth": {
+        "1": "första",
+        "2": "andra",
+        "3": "tredje",
+        "4": "fjärde",
+        "5": "femte",
+        "last": "sista"
+      }
+    },
+    "meeting": {
+      "add": "Lägg till videomöte",
+      "server": "Server",
+      "room": "Rumsnamn",
+      "insert": "Lägg till länk",
+      "join": "Anslut",
+      "joinVia": "Anslut via {{service}}",
+      "none": "Mötet har ingen möteslänk",
+      "invalid": "Ange en giltig https-server och ett rumsnamn."
+    },
+    "reminderDue": "Påminnelse: {{title}} kl. {{time}}",
+    "calendar": {
+      "field": "Kalender",
+      "new": "Ny kalender",
+      "edit": "Redigera kalender",
+      "name": "Namn",
+      "deleteTitle": "Ta bort kalender",
+      "deleteText": "Ta bort kalendern ”{{name}}”? Dess händelser ({{n}}) flyttas till ”{{target}}”.",
+      "importInto": "Importera till",
+      "noneShown": "Inga kalendrar visas. Bocka för en i sidopanelen.",
+      "kindLocal": "Lokal",
+      "kindSubscriptions": "Prenumerationer",
+      "kindServer": "Server",
+      "showAll": "Visa alla",
+      "hideAll": "Dölj alla",
+      "legend": "Visade kalendrar"
+    },
+    "subscription": {
+      "action": "Prenumerera…",
+      "title": "Prenumerera på en kalender",
+      "address": "Adress",
+      "addressHint": "En https://- eller webcal://-adress till en offentlig kalender. Vanlig http och adresser med inloggningsuppgifter avvisas.",
+      "invalidAddress": "Ange en https://- eller webcal://-adress utan inloggningsuppgifter.",
+      "confirm": "Prenumerera",
+      "refresh": "Uppdatera",
+      "unsubscribe": "Avsluta prenumeration",
+      "unsubscribeText": "Avsluta prenumerationen på ”{{name}}”? De sparade bokningarna tas bort från den här enheten.",
+      "readOnly": "Skrivskyddad",
+      "refreshed": "Uppdaterad: {{time}}",
+      "notYet": "Inte hämtad ännu",
+      "errorNetwork": "Kalendern kunde inte hämtas. Det finns ingen anslutning, eller så tillåter servern inte förfrågningar från den här appen (cross-origin).",
+      "errorStatus": "Servern svarade med HTTP {{status}}.",
+      "errorContent": "Den här adressen returnerar inga kalenderdata.",
+      "test": "Testa",
+      "testResult": "Hittade objekt: {{count}}",
+      "interval": "Uppdateringsintervall",
+      "intervals": {
+        "m15": "Var 15:e minut",
+        "m30": "Var 30:e minut",
+        "h1": "Varje timme",
+        "h6": "Var 6:e timme",
+        "d1": "Dagligen"
+      },
+      "auth": "Inloggning",
+      "authNone": "Ingen – offentlig kalender",
+      "authBasic": "Användarnamn och lösenord"
+    },
+    "caldav": {
+      "action": "Anslut CalDAV-kalender…",
+      "title": "Anslut CalDAV-kalender",
+      "server": "Serveradress",
+      "user": "Användarnamn",
+      "password": "Lösenord",
+      "passwordHint": "Lösenordet sparas i operativsystemets nyckelring och ingen annanstans.",
+      "find": "Sök kalendrar",
+      "choose": "Vilka kalendrar vill du visa?",
+      "connect": "Anslut",
+      "none": "Inga kalendrar hittades på den här adressen.",
+      "invalidAddress": "Ange en https://-adress, ett användarnamn och ett lösenord.",
+      "errorAuth": "Inloggningen nekades. Kontrollera användarnamn och lösenord.",
+      "errorNetwork": "Servern kan inte nås eller hänvisar till en annan adress.",
+      "errorKeychain": "Operativsystemets nyckelring är inte tillgänglig; lösenordet kan inte sparas säkert.",
+      "conflict": "”{{title}}” har ändrats på servern av någon annan. Serverns version har återställts; din egen ändring sparades inte.",
+      "writeFailed": "”{{title}}” kunde inte skrivas till servern: {{detail}}",
+      "removeText": "Sluta visa ”{{name}}”? Bokningarna finns kvar på servern.",
+      "pending": "Väntar på servern: {{n}}"
+    },
+    "task": {
+      "new": "Ny uppgift",
+      "edit": "Uppgift",
+      "list": "Uppgifter",
+      "due": "Förfallodatum",
+      "done": "Slutförd",
+      "none": "Inga öppna uppgifter"
+    },
+    "sidePaneWidth": "Sidopanelens bredd",
+    "search": {
+      "label": "Sök bland bokningar",
+      "none": "Inga bokningar hittades"
+    },
+    "busy": "Upptagen"
   }
 }

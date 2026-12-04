@@ -9,8 +9,11 @@ import type { Soort } from "../editors";
 
 export const SJABLOONFORMAAT: Record<Soort, string> = { docx: "dotx", xlsx: "xltx", pptx: "potx" };
 
-/** Sjabloonextensies die de app zelf opent (zonder kantoorruntime). */
-export const SJABLOON_INVOER = new Set(["dotx", "xltx", "potx"]);
+/**
+ * Sjabloonextensies die de galerij aanneemt. De OOXML-sjablonen opent de app
+ * zelf; de ODF-sjablonen (zie `odf.ts`) gaan via de openroute van ODF.
+ */
+export const SJABLOON_INVOER = new Set(["dotx", "xltx", "potx", "ott", "ots", "otp"]);
 
 const HOOFD: Record<Soort, string> = {
   docx: "word/document.xml",

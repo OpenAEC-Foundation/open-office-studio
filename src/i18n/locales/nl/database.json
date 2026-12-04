@@ -84,6 +84,10 @@
       "buildFailed": "De werkkopie kon niet worden opgebouwd: {{error}} Je bekijkt de database nu alleen-lezen.",
       "createFailed": "De database kon niet worden gemaakt: {{error}}",
       "exportFailed": "Exporteren mislukt: {{error}}",
+      "importFailed": "Importeren mislukt: {{error}}",
+      "csvEmpty": "Het CSV-bestand bevat geen gegevens.",
+      "linkFailed": "Gekoppeld bestand lezen mislukt: {{error}}",
+      "linkEmpty": "Het bestand bevat geen gegevens.",
       "saveFailed": "De werkkopie kon niet worden bewaard: {{error}}",
       "formNotReadable": "Formulier ‘{{name}}’ bestaat in het Access-origineel, maar Access-formulierontwerpen zijn niet leesbaar. Maak een formulier met dezelfde naam via Maken › Formulierontwerp; dan wordt de VBA-module Form_{{name}} eraan gekoppeld.",
       "formMissing": "Formulier ‘{{name}}’ bestaat niet in de werkkopie.",
@@ -117,7 +121,11 @@
       "moduleSaved": "Module ‘{{name}}’ opgeslagen in de werkkopie.",
       "moduleDeleted": "Module ‘{{name}}’ verwijderd uit de werkkopie.",
       "tableDeleted": "Tabel ‘{{name}}’ verwijderd uit de werkkopie.",
-      "tableCreated": "Tabel ‘{{name}}’ gemaakt."
+      "tableCreated": "Tabel ‘{{name}}’ gemaakt.",
+      "csvImported": "‘{{file}}’ geïmporteerd als tabel ‘{{name}}’: {{rows}} rijen, {{fields}} velden.",
+      "linked": "‘{{file}}’ gekoppeld als tabel ‘{{name}}’: {{rows}} rijen.",
+      "linkRefreshed": "‘{{name}}’ vernieuwd uit ‘{{file}}’: {{rows}} rijen.",
+      "unlinked": "‘{{name}}’ is nu een eigen tabel; de koppeling met ‘{{file}}’ is vervallen."
     },
     "exportKind": {
       "export": "Export",
@@ -155,6 +163,7 @@
       "label": "Databaseobjecten",
       "noDatabase": "Geen database geopend",
       "noTables": "Nog geen tabellen",
+      "linkedFiles": "Gekoppelde bestanden",
       "noQueries": "Geen opgeslagen query’s",
       "noForms": "Nog geen formulieren",
       "noReports": "Nog geen rapporten",
@@ -194,9 +203,21 @@
     "table": {
       "fromAccess": "Tabel · uit Access",
       "inCopy": "Tabel · in de werkkopie",
+      "linked": "Gekoppeld bestand · alleen-lezen · {{file}}",
+      "unlink": "Ontkoppelen",
       "view": "Weergave",
       "data": "Gegevens",
       "design": "Ontwerp"
+    },
+    "link": {
+      "title": "‘{{file}}’ koppelen",
+      "name": "Tabelnaam",
+      "sheet": "Blad",
+      "delimiter": "Scheidingsteken",
+      "delimiterAuto": "Automatisch",
+      "delimiterTab": "Tab",
+      "header": "Eerste rij bevat veldnamen",
+      "nameTaken": "Deze naam is al in gebruik of bevat een teken dat niet mag ([ ] ` \")."
     },
     "newTable": "Nieuwe tabel",
     "query": {
@@ -234,6 +255,7 @@
       "noUploads": "Geen uploads · VBA alleen op verzoek"
     },
     "fileInput": "Database of werkkopie kiezen",
+    "csvInput": "CSV-bestand kiezen",
     "closeMessage": "Melding sluiten",
     "less": "Minder",
     "more": "Meer",
@@ -299,6 +321,12 @@
     "export": "Exporteren",
     "csv": "CSV",
     "csvTitle": "Huidige tabel of queryresultaat als CSV",
+    "import": "Importeren",
+    "importCsvTitle": "CSV-bestand importeren als nieuwe tabel",
+    "link": "Koppelen",
+    "linkFile": "Bestand",
+    "linkFileTitle": "CSV- of rekenbladbestand koppelen…",
+    "refreshLinksTitle": "Alle gekoppelde bestanden opnieuw inlezen",
     "sqlite": "SQLite",
     "sqliteTitle": "Werkkopie als SQLite-bestand",
     "source": "Bron (.sql/.bas)",
@@ -643,6 +671,17 @@
       "chooseTables": "Kies beide tabellen.",
       "chooseFields": "Kies aan beide kanten een veld.",
       "selfReference": "Een veld kan niet naar zichzelf verwijzen."
+    },
+    "diagram": {
+      "view": "Weergave",
+      "list": "Lijst",
+      "diagram": "Diagram",
+      "label": "Relatiediagram",
+      "zoomIn": "Inzoomen",
+      "zoomOut": "Uitzoomen",
+      "fit": "Passend",
+      "export": "Exporteren als afbeelding",
+      "hint": "Sleep een tabel om die te verplaatsen en sleep de achtergrond om het beeld te schuiven. Zoom met Ctrl en het muiswiel."
     }
   },
   "tableView": {
@@ -660,6 +699,10 @@
     "searchPlaceholder": "Zoeken in tekstvelden…",
     "addRow": "Rij toevoegen",
     "refresh": "Vernieuwen",
+    "undo": "Ongedaan maken",
+    "redo": "Opnieuw uitvoeren",
+    "undoFailed": "Ongedaan maken mislukt: {{error}}",
+    "redoFailed": "Opnieuw uitvoeren mislukt: {{error}}",
     "newRow": "Nieuwe rij",
     "automatic": "(automatisch)",
     "datePlaceholder": "dd-mm-jjjj",
@@ -692,7 +735,9 @@
       "deleted": "Veld ‘{{field}}’ verwijderd",
       "added": "Veld ‘{{field}}’ toegevoegd",
       "keySet": "Primaire sleutel ingesteld op ({{fields}})",
-      "keyRemoved": "Primaire sleutel verwijderd"
+      "keyRemoved": "Primaire sleutel verwijderd",
+      "indexSet": "Index op ‘{{field}}’ ingesteld",
+      "indexRemoved": "Index op ‘{{field}}’ verwijderd"
     },
     "changeType": {
       "title": "Gegevenstype wijzigen",
@@ -722,6 +767,7 @@
       "length": "Lengte van {{field}}",
       "required": "{{field}} is verplicht",
       "default": "Standaardwaarde van {{field}}",
+      "index": "Indexering van {{field}}",
       "apply": "Wijziging van {{field}} toepassen",
       "revert": "Wijziging van {{field}} herstellen",
       "delete": "{{field}} verwijderen",
@@ -739,7 +785,13 @@
       "length": "Lengte",
       "required": "Verplicht",
       "default": "Standaardwaarde",
+      "index": "Geïndexeerd",
       "actions": "Acties"
+    },
+    "indexed": {
+      "none": "Nee",
+      "duplicates": "Ja (duplicaten toegestaan)",
+      "unique": "Ja (uniek)"
     },
     "originAccess": "Overgenomen uit het Access-origineel",
     "originWorkingCopy": "Gemaakt in de werkkopie",
@@ -779,6 +831,10 @@
       "controlMethodUnsupported": "Methode ‘{{method}}’ van besturingselement ‘{{control}}’ wordt (nog) niet ondersteund."
     },
     "loadFailed": "Het formulier kon zijn gegevens niet laden: {{error}}",
+    "listLoadFailed": "De opties voor {{field}} konden niet worden geladen: {{error}}",
+    "subformSaveFirst": "Sla dit record eerst op; daarna kun je hier gerelateerde rijen toevoegen.",
+    "subformCell": "{{field}}, rij {{row}}",
+    "subformDeleteRow": "Rij {{row}} verwijderen",
     "toolbar": "Formulier",
     "datasheet": "Gegevensblad",
     "design": "Ontwerp",
@@ -805,7 +861,9 @@
       "invalidControlName": "‘{{name}}’ is geen geldige naam voor een besturingselement (geen ! . [ of ]).",
       "duplicateName": "De naam ‘{{name}}’ komt meer dan één keer voor.",
       "invalidButtonName": "Knopnaam ‘{{name}}’ moet met een letter beginnen en alleen letters, cijfers en _ bevatten.",
-      "empty": "Kies minstens één veld of knop."
+      "empty": "Kies minstens één veld of knop.",
+      "listIncomplete": "De keuzelijst voor {{field}} is onvolledig: vul opties in of kies een tabel en een waardeveld.",
+      "subformIncomplete": "Subformulier ‘{{name}}’ is onvolledig: kies een tabel, de koppelvelden en minstens één veld om te tonen."
     }
   },
   "formDesigner": {
@@ -841,7 +899,27 @@
     "buttonHint": "Een knop voert bij klikken de VBA-procedure {{button}}_Click uit de formuliermodule uit.",
     "saveForm": "Formulier opslaan",
     "saveAndOpen": "Opslaan en openen",
-    "buttonNamePlaceholder": "[knopnaam]"
+    "buttonNamePlaceholder": "[knopnaam]",
+    "control": "Besturingselement",
+    "controlOf": "Besturingselement voor {{field}}",
+    "controlTextBox": "Tekstvak",
+    "controlListFixed": "Keuzelijst (vaste lijst)",
+    "controlListTable": "Keuzelijst (uit tabel)",
+    "listOptions": "Opties voor {{field}}, één per regel",
+    "listTable": "Tabel met de opties voor {{field}}",
+    "listValueField": "Waardeveld voor {{field}}",
+    "listDisplayField": "Weergaveveld voor {{field}}",
+    "chooseTable": "Kies een tabel…",
+    "chooseValueField": "Waardeveld…",
+    "chooseDisplayField": "Weergaveveld…",
+    "subforms": "Subformulieren",
+    "addSubform": "Subformulier toevoegen",
+    "subformTable": "Tabel van subformulier {{number}}",
+    "subformLabel": "Label van subformulier {{number}}",
+    "deleteSubform": "Subformulier {{number}} verwijderen",
+    "subformChildField": "Koppelveld in de tabel van subformulier {{number}}",
+    "subformParentField": "Koppelveld van het formulier voor subformulier {{number}}",
+    "subformFields": "Getoonde velden van subformulier {{number}}"
   },
   "report": {
     "nameRequired": "Geef het rapport een naam.",

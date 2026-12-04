@@ -68,6 +68,8 @@
     "selectData": "בחירת נתונים",
     "layout": "פריסה",
     "titleAndLegend": "כותרת ומקרא",
+    "location": "מיקום",
+    "moveToOwnSheet": "העברה לגיליון משלו",
     "delete": "מחיקה",
     "deleteChart": "מחיקת תרשים",
     "withShortcut": "{{name}} · {{shortcut}}"
@@ -109,6 +111,13 @@
     "horizontalAxis": "ציר אופקי",
     "verticalAxis": "ציר אנכי",
     "secondaryAxis": "ציר משני",
+    "axes": "צירים",
+    "secondaryAxisSeries": "סדרות על הציר המשני",
+    "axisMin": "מינימום",
+    "axisMax": "מקסימום",
+    "axisMajorUnit": "יחידה ראשית",
+    "axisNumberFormat": "תבנית מספר",
+    "axisAutomatic": "אוטומטי",
     "format": "עיצוב",
     "legend": "מקרא",
     "gridlines": "קווי רשת",
@@ -127,7 +136,13 @@
       "categories_other": "{{n}} קטגוריות",
       "text": "{{series}} · {{categories}}",
       "withSheet": "{{series}} · {{categories}} · {{sheet}}"
-    }
+    },
+    "colors": "צבעים",
+    "colorFor": "הצבע של {{name}}",
+    "themeColor": "צבע ערכת נושא {{color}}",
+    "paletteColor": "צבע מהלוח {{color}}",
+    "customColor": "צבע אחר עבור {{name}}",
+    "colorAutomatic": "אוטומטי"
   },
   "legend": {
     "bottom": "למטה",
@@ -185,6 +200,7 @@
     "scatterNeedsNumbers": "תרשים פיזור צריך מספרים כערכי X בעמודה או בשורה הראשונה.",
     "titleTooLong": "כותרות יכולות להכיל {{max}} תווים לכל היותר.",
     "invalidColor": "הצבע ‘{{color}}’ אינו צבע חוקי.",
+    "invalidAxis": "הגדרות הציר אינן תקינות: המינימום חייב להיות קטן מהמקסימום והיחידה הראשית גדולה מאפס.",
     "noNumericColumn": "אף אחת מהעמודות בטווח אינה מכילה מספרים, ולכן אין מה לשרטט. בחרו טווח עם לפחות עמודת מספרים אחת, או הגדירו את ‘סדרות ב’ לשורות.",
     "noNumericRow": "אף אחת מהשורות בטווח אינה מכילה מספרים, ולכן אין מה לשרטט. בחרו טווח עם לפחות שורת מספרים אחת, או הגדירו את ‘סדרות ב’ לעמודות.",
     "chooseSeries": "בחרו לפחות סדרה אחת לתרשים.",
@@ -240,8 +256,12 @@
       "noShapeTree": "לשקופית אין עץ צורות.",
       "chartRemoved": "התרשים כבר אינו קיים במסמך.",
       "chartNotFound": "התרשים לא נמצא.",
+      "alreadyChartSheet": "התרשים הזה כבר נמצא בגיליון משלו.",
       "cannotRemove": "לא ניתן להסיר את אובייקט התרשים."
     }
+  },
+  "chartSheet": {
+    "noPreview": "לא ניתן להציג את התרשים הזה כאן."
   },
   "read": {
     "reasons": {

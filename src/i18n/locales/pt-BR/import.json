@@ -68,6 +68,7 @@
     "rc4Binary": "Este arquivo .{{format}} está protegido por senha (RC4, formato binário antigo). O aplicativo reconhece esse tipo de criptografia, mas não consegue abri-lo. Abra-o no programa original e salve-o sem senha, ou como .{{format}}x com senha.",
     "unknownEncryption": "Este arquivo usa uma criptografia desconhecida (versão {{version}}) e não pode ser aberto.",
     "encryptedGeneric": "Este arquivo está criptografado.",
+    "odfEncryptionNotSupported": "Este documento está protegido por senha com uma criptografia que o aplicativo não consegue abrir ({{method}}). Abra-o no programa original e salve-o sem senha.",
     "choosePassword": "Escolha uma senha.",
     "passwordTooLong": "A senha pode ter no máximo 255 caracteres.",
     "conversionVariant": "Não foi possível abrir este arquivo {{ext}}. {{reason}} {{alternative}}",
@@ -84,6 +85,14 @@
     "explanation": "<b>{{name}}</b> está criptografado com uma senha. A senha é usada apenas para abrir o arquivo neste dispositivo e não é armazenada.",
     "password": "Senha",
     "wrong": "Senha incorreta. Tente novamente."
+  },
+  "largeWorkbook": {
+    "title": "Pasta de trabalho grande",
+    "explanation": "<b>{{name}}</b> é muito grande ({{size}} MB). A abertura pode demorar muito ou falhar.",
+    "explanationCells": "<b>{{name}}</b> é muito grande ({{size}} MB, cerca de {{cells}} células). A abertura pode demorar muito ou falhar.",
+    "openAnyway": "Abrir mesmo assim",
+    "tooLarge": "Esta pasta de trabalho é grande demais para ser aberta ({{size}} MB; o máximo é {{max}} MB).",
+    "tooLargeCells": "Esta pasta de trabalho é grande demais para ser aberta (cerca de {{cells}} células; o máximo é de cerca de {{max}})."
   },
   "pdfExport": {
     "viaRuntime": "Usar o runtime do Office (PDF/A, títulos como marcadores)",
@@ -103,6 +112,7 @@
     "bookmarksHeadings": "Marcadores a partir dos títulos",
     "bookmarksSlides": "Marcadores a partir dos títulos dos slides",
     "bookmarksSheets": "Marcadores a partir dos nomes das planilhas",
+    "includeComments": "Incluir comentários (no final)",
     "pdfa": "PDF/A-2b (arquivamento)",
     "pdfaInfo": "O PDF/A-2b incorpora as fontes e o perfil de cores sRGB e se destina ao arquivamento de longo prazo. Senha não é permitida nesse caso.",
     "protect": "Proteger com senha e permissões",
@@ -212,6 +222,7 @@
       "macrosNeverRun": "Nunca executadas.",
       "macrosNotCopied": "Nunca executadas e não transferidas para esta cópia. Mantenha o original."
     },
+    "nativeOdf": "A conversão de arquivos OpenDocument pode causar perda de formatação e de objetos incorporados. Guarde o original e confira a cópia salva.",
     "save": {
       "macrosLost": ".{{ext}} não pode conter macros; o projeto VBA não é salvo. Escolha um formato habilitado para macro para mantê-lo.",
       "unencrypted": "O original estava criptografado com senha; esta cópia é salva sem senha e pode ser lida por qualquer pessoa.",

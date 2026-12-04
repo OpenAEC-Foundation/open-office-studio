@@ -25,6 +25,12 @@ function normaliseer(v: unknown): Thema {
       tekst: v.tekst as string,
       kleuren: v.kleuren as string[],
       achtergrond: v.achtergrond,
+      ...(v.verloop !== undefined
+        ? { verloop: v.verloop as Thema["verloop"] }
+        : {}),
+      ...(v.patroon !== undefined
+        ? { patroon: v.patroon as Thema["patroon"] }
+        : {}),
     });
     return {
       naam: t.naam.trim(),
@@ -32,12 +38,28 @@ function normaliseer(v: unknown): Thema {
       tekst: t.tekst.trim(),
       kleuren: t.kleuren.map((c) => c.toUpperCase()),
       achtergrond: t.achtergrond.toUpperCase(),
+      ...(t.verloop
+        ? {
+            verloop: {
+              kleur: t.verloop.kleur.toUpperCase(),
+              hoek: t.verloop.hoek,
+            },
+          }
+        : {}),
+      ...(t.patroon
+        ? {
+            patroon: {
+              soort: t.patroon.soort,
+              kleur: t.patroon.kleur.toUpperCase(),
+            },
+          }
+        : {}),
     };
   } catch {
     throw new ThemaBestandFout("invalid");
   }
 }
-/** Alleen de vijf ontwerpvelden worden opgenomen; geen documentinhoud of fonts. */
+/** Alleen de ontwerpvelden (en een eventueel verloop of patroon) worden opgenomen; geen documentinhoud of fonts. */
 export function schrijfThemaBestand(thema: Thema) {
   return new TextEncoder().encode(
     JSON.stringify(

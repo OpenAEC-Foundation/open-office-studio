@@ -6,6 +6,7 @@ import { tekstnavigatieCompatibiliteit } from "./scripts/tekstnavigatie-compatib
 import { rekenbladengineCompatibiliteit } from "./scripts/rekenbladengine-compatibiliteit";
 import { presentatieengineCompatibiliteit } from "./scripts/presentatieengine-compatibiliteit";
 import studios from "./assets/studios.json";
+import { interfacefonts } from "./scripts/interfacefonts";
 import { databaseWorkerDelen, databaseWorkerIngangBewaken } from "./scripts/worker-ingang.mjs";
 
 /** Het eerste browserbeeld gebruikt al de identiteit van de gebouwde variant. */
@@ -47,7 +48,7 @@ export default defineConfig({
   define: {
     "import.meta.env.VITE_STUDIO_VARIANT": JSON.stringify(process.env.VITE_STUDIO_VARIANT || "office"),
   },
-  plugins: [studioBeeldmerk(), fontsUitPublic(), tekstengineCompatibiliteit(), tekstnavigatieCompatibiliteit(), rekenbladengineCompatibiliteit(), presentatieengineCompatibiliteit()],
+  plugins: [interfacefonts(), studioBeeldmerk(), fontsUitPublic(), tekstengineCompatibiliteit(), tekstnavigatieCompatibiliteit(), rekenbladengineCompatibiliteit(), presentatieengineCompatibiliteit()],
   // Worktrees van agents en lokale proefuitvoer niet dubbel meetellen.
   test: {
     // Zware WASM-suites delen twee workers voor voorspelbare CPU- en geheugendruk.
@@ -58,7 +59,7 @@ export default defineConfig({
   },
   worker: {
     format: "es",
-    plugins: () => [tekstengineCompatibiliteit(), tekstnavigatieCompatibiliteit(), rekenbladengineCompatibiliteit(), databaseWorkerIngangBewaken()],
+    plugins: () => [fontsUitPublic(), tekstengineCompatibiliteit(), tekstnavigatieCompatibiliteit(), rekenbladengineCompatibiliteit(), databaseWorkerIngangBewaken()],
     rollupOptions: { output: { manualChunks: databaseWorkerDelen } },
   },
   build: {

@@ -62,6 +62,7 @@ jobs:
         run: |
           pnpm exec vite build --outDir .local/dist --logLevel error
           node scripts/test-rekenblad-objecten-gui.mjs
+          OFFICE_TEST_DIST=.local/dist node scripts/test-rekenblad-celverschuiving.mjs
       - name: Verify nested HYPERLINK expressions in the production UI with the pinned query engine
         env:
           OOS_TEST_REKENBLAD_WASM: .local/formula-query-compat/query-engine.wasm

@@ -160,7 +160,14 @@
     "copyMacros": "Copying worksheets in a workbook with macros is not supported yet. The workbook has not changed.",
     "copyPivotChart": "Copying worksheets with PivotCharts is not supported yet. The workbook has not changed.",
     "copyUnavailable": "Copying worksheets is unavailable in this editor.",
-    "copyUnsupported": "This sheet uses an unsupported sheet type, linked controls, slicers or timelines. Copying is not available yet; the workbook has not changed."
+    "copyUnsupported": "This sheet uses an unsupported sheet type, linked controls, slicers or timelines. Copying is not available yet; the workbook has not changed.",
+    "targetWorkbook": "To workbook",
+    "thisWorkbook": "(this workbook)",
+    "copyOtherScope": "In the other workbook the copy is added at the end, with cell input, formulas, cell formatting, merged cells and column widths. Charts, images, notes and other sheet parts are not copied. References to other sheets point to sheets with the same name there.",
+    "copyTooLarge": "This sheet is too large to copy to another workbook.",
+    "ungroup": "Ungroup Sheets",
+    "groupHint": "[Group]",
+    "deleteQuestionGroup": "Delete the {{number}} selected sheets and all their content?"
   },
   "numberFormat": {
     "title": "Format Cells › Number",
@@ -772,6 +779,7 @@
   },
   "sheetProperties": {
     "hideQuestion": "Hide sheet ‘{{name}}’?",
+    "hideQuestionGroup": "Hide the {{number}} selected sheets?",
     "chooseSheet": "Sheet to unhide",
     "noColor": "No tab colour",
     "reloadHint": "This change reloads the workbook and clears its current undo history. Worksheet contents and objects are retained.",
@@ -1198,6 +1206,19 @@
     "right": "Right of the selection",
     "insert": "Insert"
   },
+  "shiftCells": {
+    "menuInsert": "Insert cells…",
+    "menuDelete": "Delete cells…",
+    "titleInsert": "Insert cells",
+    "titleDelete": "Delete cells",
+    "shift": "Shift other cells",
+    "right": "Shift cells right",
+    "down": "Shift cells down",
+    "left": "Shift cells left",
+    "up": "Shift cells up",
+    "insert": "Insert",
+    "delete": "Delete"
+  },
   "fillTo": {
     "menu": "Fill to cell…",
     "title": "Fill to cell",
@@ -1224,5 +1245,14 @@
     "hint": "{{lines}} lines · {{characters}} characters · Enter: new line · Ctrl+Enter: commit",
     "format": "Format on lines",
     "singleLine": "Single line"
+  },
+  "splitView": {
+    "toggle": "Split View",
+    "hint": "Shows a second view of this sheet below the grid, with its own scroll position. Click a cell there to select it in the grid.",
+    "pane": "Second view of the sheet",
+    "divider": "Divider between the two views. Drag to resize; double-click to close.",
+    "toggleRight": "Split side by side",
+    "hintRight": "Shows a second pane on this sheet to the right of the grid, with its own scroll position. Click a cell there to select it in the grid.",
+    "dividerRight": "Divider between the two panes. Drag to change the width; double-click to close."
   }
 }

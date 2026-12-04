@@ -1,10 +1,19 @@
 /** Eenvoudige formulierontwerper: bron, velden (volgorde, labels, besturingsnamen) en knoppen. */
-import { useEffect, useId, useState } from "react";
+import { Fragment, useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowDown, ArrowUp, Eye, Plus, Save, Trash2 } from "lucide-react";
-import type { Veldsoort, Werkkopie } from "../werkkopie/contract.ts";
+import type { RelatieSchema, TabelSchema, Veldsoort, Werkkopie } from "../werkkopie/contract.ts";
 import { leesbareFout } from "./invoer.ts";
-import { automatischFormulier, controleerDefinitie, type FormulierDefinitie } from "./formulier-logica.ts";
+import {
+  automatischFormulier,
+  controleerDefinitie,
+  nieuwSubformulier,
+  optiesUitTekst,
+  subformulierVoorstellen,
+  type FormulierDefinitie,
+  type Keuzelijst,
+  type Subformulier,
+} from "./formulier-logica.ts";
 import { kolommenVan } from "./bron.ts";
 import { useDialogen } from "./Dialoog.tsx";
 
@@ -40,6 +49,19 @@ export function FormulierOntwerper({
   const [fout, setFout] = useState("");
   const [melding, setMelding] = useState("");
   const [bewaardAls, setBewaardAls] = useState(beginDefinitie ? beginNaam : "");
+  const [tabellen, setTabellen] = useState<TabelSchema[]>([]);
+  const [relaties, setRelaties] = useState<RelatieSchema[]>([]);
+  /** Tekst van een vaste keuzelijst zoals getypt (met lege regels), per veld. */
+  const [optieTekst, setOptieTekst] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    let actief = true;
+    werkkopie.tabellen().then((l) => actief && setTabellen(l), () => undefined);
+    werkkopie.relaties().then((l) => actief && setRelaties(l), () => undefined);
+    return () => {
+      actief = false;
+    };
+  }, [werkkopie]);
 
   useEffect(() => {
     let actief = true;
@@ -60,6 +82,16 @@ export function FormulierOntwerper({
   }, [werkkopie, bron]);
 
   const zet = (deel: Partial<FormulierDefinitie>) => setDef((d) => (d ? { ...d, ...deel } : d));
+  const zetKeuzelijst = (i: number, keuzelijst: Keuzelijst | undefined) =>
+    setDef((d) => (d ? { ...d, velden: d.velden.map((x, j) => (j === i ? { veld: x.veld, label: x.label, besturing: x.besturing, ...(keuzelijst ? { keuzelijst } : {}) } : x)) } : d));
+  const subs = def?.subformulieren ?? [];
+  const zetSub = (i: number, deel: Partial<Subformulier>) => zet({ subformulieren: subs.map((x, j) => (j === i ? { ...x, ...deel } : x)) });
+  /** Subformulieren die uit de relaties van de bron volgen. */
+  const subVoorstellen = subformulierVoorstellen(bron, relaties, tabellen);
+  /** Subformulier voor een gekozen tabel: de koppeling uit de relaties als die er is. */
+  const subVoor = (tabel: string): Subformulier =>
+    subVoorstellen.find((x) => x.tabel === tabel) ??
+    nieuwSubformulier(tabellen.find((tb) => tb.naam === tabel) ?? { naam: tabel, velden: [] }, [{ kind: "", ouder: "" }]);
   const voorgesteld = moduleKnoppen(naam).filter((k) => !def?.knoppen.some((x) => x.naam.toLowerCase() === k.toLowerCase()));
 
   async function bewaar(openen: boolean) {
@@ -149,6 +181,7 @@ export function FormulierOntwerper({
                     <th scope="col">{t("formDesigner.field")}</th>
                     <th scope="col">{t("formDesigner.label")}</th>
                     <th scope="col">{t("formDesigner.controlName")}</th>
+                    <th scope="col">{t("formDesigner.control")}</th>
                     <th scope="col">
                       <span className="sr-only">{t("formDesigner.actions")}</span>
                     </th>
@@ -156,7 +189,8 @@ export function FormulierOntwerper({
                 </thead>
                 <tbody>
                   {def.velden.map((v, i) => (
-                    <tr key={v.veld}>
+                    <Fragment key={v.veld}>
+                    <tr>
                       <td>{v.veld}</td>
                       <td>
                         <input
@@ -171,6 +205,19 @@ export function FormulierOntwerper({
                           value={v.besturing}
                           onChange={(e) => zet({ velden: def.velden.map((x, j) => (j === i ? { ...x, besturing: e.target.value } : x)) })}
                         />
+                      </td>
+                      <td>
+                        <select
+                          aria-label={t("formDesigner.controlOf", { field: v.veld })}
+                          value={!v.keuzelijst ? "tekstvak" : v.keuzelijst.tabel !== undefined ? "tabel" : "vast"}
+                          onChange={(e) =>
+                            zetKeuzelijst(i, e.target.value === "vast" ? { opties: [] } : e.target.value === "tabel" ? { tabel: "", waardeVeld: "", weergaveVeld: "" } : undefined)
+                          }
+                        >
+                          <option value="tekstvak">{t("formDesigner.controlTextBox")}</option>
+                          <option value="vast">{t("formDesigner.controlListFixed")}</option>
+                          <option value="tabel">{t("formDesigner.controlListTable")}</option>
+                        </select>
                       </td>
                       <td className="database-rij-acties">
                         <button
@@ -202,6 +249,58 @@ export function FormulierOntwerper({
                         </button>
                       </td>
                     </tr>
+                    {v.keuzelijst && (
+                      <tr>
+                        <td />
+                        <td colSpan={4}>
+                          {v.keuzelijst.tabel === undefined ? (
+                            <textarea
+                              rows={4}
+                              aria-label={t("formDesigner.listOptions", { field: v.veld })}
+                              placeholder={t("formDesigner.listOptions", { field: v.veld })}
+                              value={optieTekst[v.veld] ?? (v.keuzelijst.opties ?? []).join("\n")}
+                              onChange={(e) => {
+                                setOptieTekst({ ...optieTekst, [v.veld]: e.target.value });
+                                zetKeuzelijst(i, { opties: optiesUitTekst(e.target.value) });
+                              }}
+                            />
+                          ) : (
+                            <div className="database-ontwerper-regel">
+                              <select
+                                aria-label={t("formDesigner.listTable", { field: v.veld })}
+                                value={v.keuzelijst.tabel}
+                                onChange={(e) => zetKeuzelijst(i, { tabel: e.target.value, waardeVeld: "", weergaveVeld: "" })}
+                              >
+                                <option value="">{t("formDesigner.chooseTable")}</option>
+                                {tabellen.map((tb) => (
+                                  <option key={tb.naam} value={tb.naam}>
+                                    {tb.naam}
+                                  </option>
+                                ))}
+                              </select>
+                              {(["waardeVeld", "weergaveVeld"] as const).map((deel) => (
+                                <select
+                                  key={deel}
+                                  aria-label={t(deel === "waardeVeld" ? "formDesigner.listValueField" : "formDesigner.listDisplayField", { field: v.veld })}
+                                  value={v.keuzelijst![deel] ?? ""}
+                                  onChange={(e) => zetKeuzelijst(i, { ...v.keuzelijst, [deel]: e.target.value })}
+                                >
+                                  <option value="">{t(deel === "waardeVeld" ? "formDesigner.chooseValueField" : "formDesigner.chooseDisplayField")}</option>
+                                  {(tabellen.find((tb) => tb.naam === v.keuzelijst!.tabel)?.velden ?? [])
+                                    .filter((f) => f.soort !== "binair")
+                                    .map((f) => (
+                                      <option key={f.naam} value={f.naam}>
+                                        {f.naam}
+                                      </option>
+                                    ))}
+                                </select>
+                              ))}
+                            </div>
+                          )}
+                        </td>
+                      </tr>
+                    )}
+                    </Fragment>
                   ))}
                 </tbody>
               </table>
@@ -250,6 +349,75 @@ export function FormulierOntwerper({
               ))}
             </div>
             <p className="muted">{t("formDesigner.buttonHint", { button: t("formDesigner.buttonNamePlaceholder") })}</p>
+          </fieldset>
+          <fieldset className="is-breed">
+            <legend>{t("formDesigner.subforms")}</legend>
+            {subs.map((sub, i) => {
+              const kindVelden = (tabellen.find((tb) => tb.naam === sub.tabel)?.velden ?? []).filter((f) => f.soort !== "binair");
+              return (
+                <div key={i}>
+                  <div className="database-ontwerper-regel">
+                    <select aria-label={t("formDesigner.subformTable", { number: i + 1 })} value={sub.tabel} onChange={(e) => zetSub(i, subVoor(e.target.value))}>
+                      <option value="">{t("formDesigner.chooseTable")}</option>
+                      {tabellen.map((tb) => (
+                        <option key={tb.naam} value={tb.naam}>
+                          {tb.naam}
+                        </option>
+                      ))}
+                    </select>
+                    <input aria-label={t("formDesigner.subformLabel", { number: i + 1 })} value={sub.label} onChange={(e) => zetSub(i, { label: e.target.value })} />
+                    <button type="button" aria-label={t("formDesigner.deleteSubform", { number: i + 1 })} onClick={() => zet({ subformulieren: subs.filter((_, j) => j !== i) })}>
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
+                  {sub.koppeling.map((k, j) => (
+                    <div key={j} className="database-ontwerper-regel">
+                      {(["kind", "ouder"] as const).map((deel) => (
+                        <Fragment key={deel}>
+                          {deel === "ouder" && <span aria-hidden="true">=</span>}
+                          <select
+                            aria-label={t(deel === "kind" ? "formDesigner.subformChildField" : "formDesigner.subformParentField", { number: i + 1 })}
+                            value={k[deel]}
+                            onChange={(e) => zetSub(i, { koppeling: sub.koppeling.map((x, n) => (n === j ? { ...x, [deel]: e.target.value } : x)) })}
+                          >
+                            <option value="">{t(deel === "kind" ? "formDesigner.subformChildField" : "formDesigner.subformParentField", { number: i + 1 })}</option>
+                            {(deel === "kind" ? kindVelden : kolommen).map((f) => (
+                              <option key={f.naam} value={f.naam}>
+                                {f.naam}
+                              </option>
+                            ))}
+                          </select>
+                        </Fragment>
+                      ))}
+                    </div>
+                  ))}
+                  <div className="database-knoppen" role="group" aria-label={t("formDesigner.subformFields", { number: i + 1 })}>
+                    {kindVelden.map((f) => (
+                      <label key={f.naam} className="database-veld database-veld-rij">
+                        <input
+                          type="checkbox"
+                          checked={sub.velden.includes(f.naam)}
+                          onChange={(e) => zetSub(i, { velden: kindVelden.map((x) => x.naam).filter((n) => (n === f.naam ? e.target.checked : sub.velden.includes(n))) })}
+                        />
+                        <span>{f.naam}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+            <div className="database-knoppen">
+              <button type="button" onClick={() => zet({ subformulieren: [...subs, subVoor("")] })}>
+                <Plus size={14} /> {t("formDesigner.addSubform")}
+              </button>
+              {subVoorstellen
+                .filter((v) => !subs.some((x) => x.tabel === v.tabel))
+                .map((v) => (
+                  <button type="button" key={`${v.tabel}:${v.koppeling.map((k) => k.kind).join()}`} onClick={() => zet({ subformulieren: [...subs, v] })}>
+                    <Plus size={14} /> {v.tabel}
+                  </button>
+                ))}
+            </div>
           </fieldset>
         </div>
       )}

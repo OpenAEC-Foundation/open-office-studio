@@ -1,0 +1,82 @@
+/**
+ * Gekoppelde bestanden: een CSV- of rekenbladbestand inlezen volgens de
+ * instellingen van de koppeling en de rijen in de tabel van de werkkopie
+ * zetten. Naar het bestand wordt nooit geschreven.
+ */
+import type { BestandKoppeling, VeldSchema, Veldsoort, Waarde, Werkkopie } from "../werkkopie/contract.ts";
+import { kiesScheiding, ontleedCsv, rijenNaarTabel, veldnamen, type CsvTabel } from "./csv-import.ts";
+import { leesXlsx, type XlsxCel } from "./xlsx-lezen.ts";
+
+export type KoppelInstellingen = Pick<BestandKoppeling, "soort" | "scheiding" | "kop" | "blad">;
+
+/** Rekenblad of CSV, afgeleid uit de bestandsnaam. */
+export function koppelingSoort(bestandsnaam: string): BestandKoppeling["soort"] {
+  return /\.xls[xm]$/i.test(bestandsnaam) ? "xlsx" : "csv";
+}
+
+const alsTekst = (c: XlsxCel) => (c === null ? "" : typeof c === "object" ? c.datum : String(c));
+
+function soortVan(cellen: XlsxCel[]): Veldsoort {
+  const gevuld = cellen.filter((c) => c !== null);
+  if (!gevuld.length) return "tekst";
+  if (gevuld.every((c) => typeof c === "number")) return gevuld.every((c) => Number.isSafeInteger(c)) ? "geheel" : "getal";
+  if (gevuld.every((c) => typeof c === "boolean")) return "jaNee";
+  if (gevuld.every((c) => typeof c === "object")) return "datum";
+  return gevuld.some((c) => alsTekst(c).length > 255) ? "memo" : "tekst";
+}
+
+/** Zet de cellen van een blad om naar velden en rijen; de celsoort bepaalt de veldsoort. Null als het blad leeg is. */
+export function xlsxNaarTabel(rijen: XlsxCel[][], kop = true, leeg: (n: number) => string = (n) => `Veld${n}`): CsvTabel | null {
+  if (!rijen.length) return null;
+  const koprij = kop ? rijen[0] : [];
+  const gegevens = kop ? rijen.slice(1) : rijen;
+  const breedte = gegevens.reduce((b, r) => Math.max(b, r.length), koprij.length);
+  const namen = veldnamen(Array.from({ length: breedte }, (_, i) => alsTekst(koprij[i] ?? null)), leeg);
+  const velden = namen.map((naam, i): VeldSchema => {
+    const soort = soortVan(gegevens.map((r) => r[i] ?? null));
+    return soort === "tekst" ? { naam, soort, lengte: 255 } : { naam, soort };
+  });
+  const zetOm = (c: XlsxCel, soort: Veldsoort): Waarde =>
+    c === null ? null : soort === "tekst" || soort === "memo" || typeof c === "object" ? alsTekst(c) : c;
+  return { velden, rijen: gegevens.map((r) => velden.map((v, i) => zetOm(r[i] ?? null, v.soort))) };
+}
+
+/** Leest de bytes van een gekoppeld bestand volgens de instellingen; null als er geen gegevens in staan. */
+export function leesGekoppeld(bytes: Uint8Array, instellingen: KoppelInstellingen, leeg?: (n: number) => string): CsvTabel | null {
+  if (instellingen.soort === "xlsx") return xlsxNaarTabel(leesXlsx(bytes).rijen(instellingen.blad), instellingen.kop, leeg);
+  const tekst = new TextDecoder().decode(bytes);
+  return rijenNaarTabel(ontleedCsv(tekst, instellingen.scheiding || kiesScheiding(tekst)), instellingen.kop, leeg);
+}
+
+/**
+ * Zet de ingelezen rijen in de tabel van de werkkopie, in één transactie. Bij
+ * gelijke velden worden alleen de rijen vervangen (relaties en indexen blijven);
+ * anders wordt de tabel opnieuw gemaakt.
+ */
+export async function laadInWerkkopie(werkkopie: Werkkopie, naam: string, tabel: CsvTabel, koppeling?: BestandKoppeling): Promise<void> {
+  const bestaand = (await werkkopie.tabellen()).find((t) => t.naam.toLowerCase() === naam.toLowerCase());
+  const gelijk =
+    !!bestaand &&
+    bestaand.velden.length === tabel.velden.length &&
+    bestaand.velden.every((v, i) => v.naam === tabel.velden[i].naam && v.soort === tabel.velden[i].soort);
+  await werkkopie.begin();
+  try {
+    if (bestaand && gelijk) await werkkopie.query(`DELETE FROM [${bestaand.naam}]`);
+    else {
+      if (bestaand) await werkkopie.verwijderTabel(bestaand.naam);
+      await werkkopie.maakTabel({ naam, velden: tabel.velden });
+    }
+    for (const rij of tabel.rijen) await werkkopie.voegToe(naam, Object.fromEntries(tabel.velden.map((v, i) => [v.naam, rij[i]])));
+    if (koppeling) {
+      const lijst = await werkkopie.koppelingen();
+      const index = lijst.findIndex((k) => k.id === koppeling.id);
+      if (index < 0) lijst.push(koppeling);
+      else lijst[index] = koppeling;
+      await werkkopie.bewaarKoppelingen(lijst);
+    }
+    await werkkopie.bevestig();
+  } catch (e) {
+    await werkkopie.terugdraaien();
+    throw e;
+  }
+}

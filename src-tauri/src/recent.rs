@@ -1,4 +1,5 @@
-//! Recente bestanden: hooguit 20 paden in `recent.json` in de app-gegevensmap.
+//! Recente bestanden: hooguit 50 paden in `recent.json` in de app-gegevensmap.
+//! De webview toont er zoveel als de voorkeur `recent.limiet` (5 tot 50) toelaat.
 //!
 //! Alleen paden en tijdstippen, nooit inhoud. De webview krijgt per bestand
 //! een id (afgeleid van het pad), de naam, de map, de extensie, de datum,
@@ -11,7 +12,7 @@ use std::{
 };
 use tauri::{Emitter, Manager};
 
-pub const MAX: usize = 20;
+pub const MAX: usize = 50;
 const BESTAND: &str = "recent.json";
 /// Gebeurtenis voor alle vensters: de lijst is veranderd.
 const GEBEURTENIS: &str = "office-recent";
@@ -159,9 +160,40 @@ pub fn noteer<R: tauri::Runtime>(app: &tauri::AppHandle<R>, pad: &Path) {
     } else {
         pad.canonicalize().unwrap_or_else(|_| pad.to_path_buf())
     };
+    meld_aan_systeem(&pad);
     app.state::<Recent>()
         .met(app, true, |lijst| voeg_toe(lijst, pad, nu()));
 }
+
+/// Het pad als UTF-16 met een afsluitende nul; None bij een nul midden in het pad.
+#[cfg(any(windows, test))]
+fn breed_pad(pad: &Path) -> Option<Vec<u16>> {
+    #[cfg(windows)]
+    let mut breed: Vec<u16> = std::os::windows::ffi::OsStrExt::encode_wide(pad.as_os_str()).collect();
+    #[cfg(not(windows))]
+    let mut breed: Vec<u16> = pad.to_string_lossy().encode_utf16().collect();
+    if breed.is_empty() || breed.contains(&0) {
+        return None;
+    }
+    breed.push(0);
+    Some(breed)
+}
+
+/// Zet het bestand ook in de recente documenten van Windows (startmenu en
+/// springlijst van de taakbalk). De aanroep geeft niets terug; mislukken
+/// raakt het openen dus niet.
+#[cfg(windows)]
+fn meld_aan_systeem(pad: &Path) {
+    use windows_sys::Win32::UI::Shell::{SHAddToRecentDocs, SHARD_PATHW};
+    if let Some(breed) = breed_pad(pad) {
+        // SAFETY: `breed` is een geldige, met nul afgesloten UTF-16-reeks die
+        // tot na de aanroep blijft bestaan; de shell kopieert het pad.
+        unsafe { SHAddToRecentDocs(SHARD_PATHW as u32, breed.as_ptr().cast()) };
+    }
+}
+
+#[cfg(not(windows))]
+fn meld_aan_systeem(_pad: &Path) {}
 
 #[tauri::command]
 pub fn recente_bestanden(app: tauri::AppHandle, staat: tauri::State<Recent>) -> Vec<Weergave> {
@@ -226,17 +258,18 @@ mod tests {
     }
 
     #[test]
-    fn hooguit_twintig_en_vastgezette_blijven() {
+    fn hooguit_het_maximum_en_vastgezette_blijven() {
         let mut l = Vec::new();
         voeg_toe(&mut l, "/vast.docx".into(), 0);
         l[0].vast = true;
-        for n in 1..=30 {
+        for n in 1..=60 {
             voeg_toe(&mut l, format!("/{n}.docx").into(), n);
         }
         assert_eq!(l.len(), MAX);
         assert_eq!(l[0].pad, PathBuf::from("/vast.docx"));
-        assert_eq!(l[1].pad, PathBuf::from("/30.docx"));
+        assert_eq!(l[1].pad, PathBuf::from("/60.docx"));
         assert!(!l.iter().any(|i| i.pad == PathBuf::from("/11.docx")));
+        assert!(l.iter().any(|i| i.pad == PathBuf::from("/12.docx")));
         // Opnieuw openen houdt het vastzetten vast.
         voeg_toe(&mut l, "/vast.docx".into(), 99);
         assert!(l[0].vast);
@@ -260,6 +293,20 @@ mod tests {
         assert_eq!(w[0].id, id(&pad));
         assert_eq!(w[0].id.len(), 16);
         assert_ne!(w[0].id, w[1].id);
+    }
+
+    #[test]
+    fn breed_pad_is_utf16_met_afsluitende_nul() {
+        let breed = breed_pad(Path::new(r"C:\Werk\Café plan.docx")).unwrap();
+        assert_eq!(breed.last(), Some(&0));
+        assert_eq!(breed.iter().filter(|c| **c == 0).count(), 1);
+        assert_eq!(
+            String::from_utf16(&breed[..breed.len() - 1]).unwrap(),
+            r"C:\Werk\Café plan.docx"
+        );
+        assert_eq!(breed.len(), r"C:\Werk\Café plan.docx".chars().count() + 1);
+        assert!(breed_pad(Path::new("")).is_none());
+        assert!(breed_pad(Path::new("a\0b.docx")).is_none());
     }
 
     #[test]

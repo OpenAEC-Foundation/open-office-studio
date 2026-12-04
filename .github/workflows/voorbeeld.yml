@@ -1,8 +1,12 @@
 name: Zelfstandig kantoorvoorbeeld controleren
 on:
   pull_request:
-  push:
-    branches: [main]
+    paths:
+      - ".github/workflows/voorbeeld.yml"
+      - "packages/voorbeeld/**"
+      - "scripts/*voorbeeld*"
+      - "src/host*"
+      - "pnpm-lock.yaml"
   workflow_dispatch:
 permissions:
   contents: read

@@ -37,14 +37,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: ubuntu-22.04
-            platform: Linux
-          - os: windows-latest
-            platform: Windows
-          - os: macos-latest
-            platform: macOS
-    runs-on: ${{ matrix.os }}
+        platform: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["Linux","Windows","macOS"]' || '["Linux"]') }}
+    runs-on: ${{ matrix.platform == 'Windows' && 'windows-latest' || matrix.platform == 'macOS' && 'macos-latest' || 'ubuntu-22.04' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -83,8 +77,9 @@ jobs:
       - name: Install macOS converter
         if: runner.os == 'macOS'
         run: |
-          brew install --cask libreoffice
-          echo "OPENAEC_CONVERSIE_PROGRAMMA=/Applications/LibreOffice.app/Contents/MacOS/soffice" >> "$GITHUB_ENV"
+          # Alleen het vergelijkingsprogramma voor deze proef; gebruik het archief met vastgelegde SHA-256.
+          node scripts/voorbereiden-kantoorruntime.mjs
+          echo "OPENAEC_CONVERSIE_PROGRAMMA=$GITHUB_WORKSPACE/src-tauri/resources/kantoorruntime/LibreOffice.app/Contents/MacOS/soffice" >> "$GITHUB_ENV"
       - name: Install pinned schema validator
         run: python -m pip install lxml==6.1.1
       - name: Targeted media and ODF tests

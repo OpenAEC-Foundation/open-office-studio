@@ -125,7 +125,7 @@
     "sourceAutomatic": "automatisch erkannt",
     "profileSafe": "sicheres Profil: Makros aus",
     "profileOwn": "eigenes Profil",
-    "runtimeMissing": "Die mitgelieferte Office-Laufzeit fehlt oder ist nicht verwendbar. Installieren Sie die vollständige Desktop-App erneut oder wählen Sie Ihr eigenes LibreOffice-Programm.",
+    "runtimeMissing": "Keine Office-Laufzeitumgebung (LibreOffice) gefunden. Formate, die die Laufzeitumgebung benötigen, sind nicht verfügbar.",
     "chooseConverter": "Konvertierungsprogramm auswählen",
     "format": "Format",
     "groups": {
@@ -173,6 +173,7 @@
     "pages": "Seiten",
     "rangePlaceholder": "alle, oder z. B. 1-3,5",
     "bookmarks": "Überschriften als Lesezeichen",
+    "compressImages": "Bilder komprimieren (große Bilder auf höchstens {{max}} px verkleinern)",
     "printRoute": "PDF ohne Office-Laufzeitumgebung läuft über Drucken: Wählen Sie im Druckdialog den Drucker <strong>Als PDF speichern</strong> (Windows: „Microsoft Print to PDF“). Das Layout folgt der Darstellung im Editor.",
     "untitled": "Unbenannt",
     "copyInfo": "Dies ist eine Kopie in einem anderen Format. Das Dokument bleibt als geändert markiert, bis Sie es als .{{ext}} speichern.",
@@ -380,8 +381,7 @@
           "keeps": "Bearbeitbare Office-Quelldatei in einer IFCX-Datei; der Kennwortschutz verschlüsselt die eingebettete Quelle."
         }
       }
-    },
-    "sourceBundled": "mit der App geliefert"
+    }
   },
   "saveResult": {
     "saved": "Gespeichert: {{path}}",
@@ -493,7 +493,9 @@
     "hint": "Eine Vorlage öffnet sich als neues, unbenanntes Dokument",
     "all": "Alle",
     "mine": "Meine Vorlagen",
-    "mineEmpty": "Noch keine eigenen Vorlagen. Speichern Sie das aktuelle Dokument als Vorlage oder fügen Sie eine DOTX-, XLTX- oder POTX-Datei hinzu.",
+    "mineEmpty": "Noch keine eigenen Vorlagen. Speichern Sie das aktuelle Dokument als Vorlage oder fügen Sie eine DOTX-, XLTX-, POTX-, OTT-, OTS- oder OTP-Datei hinzu.",
+    "mineFolder": "Meine Vorlagen (Ordner)",
+    "organisation": "Organisation",
     "saveCurrent": "Aktuelles Dokument als Vorlage",
     "saveCurrentTitle": "Das geöffnete Dokument unter Meine Vorlagen speichern (als {{format}})",
     "add": "Vorlage hinzufügen…",
@@ -501,8 +503,10 @@
     "openTitle": "Neues Dokument auf Basis von „{{name}}“",
     "delete": "„{{name}}“ löschen",
     "saved": "Vorlage „{{name}}“ unter Meine Vorlagen gespeichert.",
+    "saveInFolder": "In meinem Vorlagenordner speichern",
+    "savedInFolder": "Vorlage „{{name}}“ im Vorlagenordner gespeichert.",
     "saveFailed": "Speichern der Vorlage fehlgeschlagen: {{error}}",
     "openFailed": "Öffnen der Vorlage fehlgeschlagen: {{error}}",
-    "unsupported": "{{name}} ist keine unterstützte Vorlage (DOTX, XLTX, POTX, DOCX, XLSX oder PPTX bis 50 MB)."
+    "unsupported": "{{name}} ist keine unterstützte Vorlage (DOTX, XLTX, POTX, OTT, OTS, OTP, DOCX, XLSX oder PPTX bis 50 MB)."
   }
 }

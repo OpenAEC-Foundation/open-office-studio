@@ -10,7 +10,7 @@ import { vraagAfdrukvoorbeeld } from "../afdrukken/openen";
 import { werkboekBytes } from "../lint/rekenblad-filter";
 
 /** 0-gebaseerde index van de dia die het diapaneel als huidige toont. */
-function huidigeDia() {
+export function huidigeDia() {
   const knoppen = [
     ...(zichtbaarElement<HTMLElement>(
       ".office-presentatie",
@@ -146,9 +146,9 @@ export function koppelEditor(
     koppeling.afdrukbron = () => ({
       soort: "docx",
       titel,
-      maak: async () => {
+      maak: async (opties) => {
         const { tekstPaginas } = await import("../afdrukken/bronTekst");
-        return tekstPaginas(ref, titel);
+        return tekstPaginas(ref, titel, opties);
       },
     });
   }
@@ -172,11 +172,11 @@ export function koppelEditor(
     koppeling.afdrukbron = () => ({
       soort: "pptx",
       titel,
-      maak: async (instellingen) => {
+      maak: async (instellingen, opties) => {
         const { presentatiePaginas } = await import(
           "../afdrukken/bronPresentatie"
         );
-        return presentatiePaginas(api, titel, instellingen);
+        return presentatiePaginas(api, titel, instellingen, opties);
       },
     });
   }

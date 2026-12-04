@@ -82,6 +82,7 @@ import {
 import { vraagAfdrukvoorbeeld } from "../afdrukken/openen";
 import { DiaObjecten } from "../presentatie/DiaObjecten";
 import { DiaOntwerp } from "../presentatie/DiaOntwerp";
+import { ThemaKleuren } from "../presentatie/ThemaKleurKnop";
 import { DiaTabellen } from "../presentatie/DiaTabellen";
 import { DiaHergebruik } from "../presentatie/DiaHergebruik";
 import { DiaAfbeeldingen } from "../presentatie/DiaAfbeeldingen";
@@ -135,6 +136,11 @@ function DiaLettertype() {
           opdracht={kleur}
           naam={t("presentation.commands.textColor")}
           icoon={Type}
+          args={(color) => ({ color })}
+        />
+        <ThemaKleuren
+          opdracht={kleur}
+          naam={t("presentation.commands.textColor")}
           args={(color) => ({ color })}
         />
       </div>
@@ -714,18 +720,32 @@ export function PresentatieRibbon({
               <Groep naam={t("presentation:pictures.title")}><DiaAfbeeldingen /></Groep>
               <Groep naam={t("presentation.groups.shapeStyle")}>
                 <div className="ribbon-stapel">
-                  <OpdrachtKleur
-                    opdracht={vulling}
-                    naam={t("presentation.commands.shapeFill")}
-                    icoon={PaintBucket}
-                    args={(color) => ({ color })}
-                  />
-                  <OpdrachtKleur
-                    opdracht={rand}
-                    naam={t("presentation.commands.shapeOutline")}
-                    icoon={Square}
-                    args={(color) => ({ color })}
-                  />
+                  <div className="ribbon-rij">
+                    <OpdrachtKleur
+                      opdracht={vulling}
+                      naam={t("presentation.commands.shapeFill")}
+                      icoon={PaintBucket}
+                      args={(color) => ({ color })}
+                    />
+                    <ThemaKleuren
+                      opdracht={vulling}
+                      naam={t("presentation.commands.shapeFill")}
+                      args={(color) => ({ color })}
+                    />
+                  </div>
+                  <div className="ribbon-rij">
+                    <OpdrachtKleur
+                      opdracht={rand}
+                      naam={t("presentation.commands.shapeOutline")}
+                      icoon={Square}
+                      args={(color) => ({ color })}
+                    />
+                    <ThemaKleuren
+                      opdracht={rand}
+                      naam={t("presentation.commands.shapeOutline")}
+                      args={(color) => ({ color })}
+                    />
+                  </div>
                 </div>
                 <div className="ribbon-stapel">
                   <P

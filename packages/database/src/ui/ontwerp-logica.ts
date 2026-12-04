@@ -9,6 +9,9 @@ import { bewerkTekst, leesInvoer } from "./invoer.ts";
 
 const t = (sleutel: string, opties?: Record<string, unknown>) => i18next.t(`database:tableDesign.${sleutel}`, opties);
 
+/** Geïndexeerd: nee, ja (duplicaten toegestaan) of ja (uniek). */
+export type IndexKeuze = "nee" | "ja" | "uniek";
+
 export interface ConceptVeld {
   sleutel: number;
   naam: string;
@@ -17,6 +20,7 @@ export interface ConceptVeld {
   verplicht: boolean;
   primair: boolean;
   standaard: string;
+  index: IndexKeuze;
 }
 
 export const ONTWERPSOORTEN: Veldsoort[] = ["autonummer", "tekst", "memo", "geheel", "getal", "valuta", "datum", "jaNee", "guid", "binair"];
@@ -30,6 +34,7 @@ export function conceptUitVeld(v: VeldSchema, sleutel: number): ConceptVeld {
     verplicht: !!v.verplicht,
     primair: !!v.primair,
     standaard: v.standaard === undefined || v.standaard === null ? "" : bewerkTekst(v.standaard, v.soort),
+    index: indexKeuze(v),
   };
 }
 
@@ -75,6 +80,21 @@ export function veldPlan(oud: VeldSchema, concept: ConceptVeld): VeldPlan | { fo
   if (!!nieuw.verplicht !== !!oud.verplicht) wijziging.verplicht = !!nieuw.verplicht;
   if (vergelijkbaar(nieuw.standaard) !== vergelijkbaar(oud.standaard)) wijziging.standaard = nieuw.standaard ?? null;
   return { hernoem: nieuw.naam !== oud.naam ? nieuw.naam : null, wijziging: Object.keys(wijziging).length ? wijziging : null };
+}
+
+const indexKeuze = (v: VeldSchema | null): IndexKeuze => (v?.index ? (v.index.uniek ? "uniek" : "ja") : "nee");
+
+/**
+ * Access-SQL die de index van één veld naar de keuze brengt; leeg als er niets
+ * verandert. `naam` is de veldnaam zoals die na een eventuele hernoeming heet.
+ */
+export function indexPlan(tabel: string, oud: VeldSchema | null, keuze: IndexKeuze, naam: string): string[] {
+  if (indexKeuze(oud) === keuze) return [];
+  const haak = (s: string) => `[${s.replace(/]/g, "")}]`;
+  const uit: string[] = [];
+  if (oud?.index) uit.push(`DROP INDEX ${haak(oud.index.naam)} ON ${haak(tabel)}`);
+  if (keuze !== "nee") uit.push(`CREATE ${keuze === "uniek" ? "UNIQUE " : ""}INDEX ${haak(naam)} ON ${haak(tabel)} (${haak(naam)})`);
+  return uit;
 }
 
 /** Nieuwe sleutelvelden (in tabelvolgorde), of null als de sleutel gelijk blijft. */

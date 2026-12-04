@@ -7,6 +7,8 @@ import {
   sha256Hex,
   type HostTransport,
 } from "./opslagadapter";
+import { bewaarDocsBestand, openDocsBestand } from "./docsHost";
+import { yappDocs } from "./yappDocs";
 import { YappOpslag } from "./yapp-opslag";
 
 /* ------------------------------------------------------------------ */
@@ -594,4 +596,43 @@ describe("Koppeling met DocumentOpslag", () => {
     expect(opslag.gewijzigd).toBe(true);
     expect(editie.laatsteFout?.code).toBe("onbekende-uitkomst");
   });
+});
+
+it.each(["te-groot", "netwerk"])("breekt een onvolledige download af met %s", async code => {
+  const server = new NepServer();
+  const id = server.voegToe("test.docx", new Uint8Array([1]));
+  server.maxSize = 1;
+  const cancel = vi.fn();
+  const transport: HostTransport = (pad, init) => {
+    if (!pad.includes("file_content")) return server.transport(pad, init);
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) { if (code === "te-groot") controller.enqueue(new Uint8Array([1, 2])); },
+      cancel,
+    });
+    return Promise.resolve(new Response(body));
+  };
+  const adapter = new YappOpslag({ transport, tijdslimietMs: 100 });
+  await expect(adapter.open(id)).rejects.toMatchObject({ code });
+  expect(cancel).toHaveBeenCalledOnce();
+});
+
+
+it("volgt in het geopende tabblad uitsluitend de bevestigde private Y-app-kopie", async () => {
+  const { server, bronId } = opzet();
+  const host = { initialFileId: bronId, transport: server.transport, csrfToken: () => server.csrf, list: async () => [] };
+  const docs = yappDocs(host)!;
+  expect(yappDocs(host)).toBe(docs);
+  const a = await openDocsBestand(docs, bronId);
+  server.antwoordKwijt = 1;
+  const eerste = await bewaarDocsBestand(docs, a.docs, a.file.name, docx("eerste wijziging"));
+  expect(eerste.id).not.toBe(bronId);
+  expect(server.bonnen.size).toBe(1);
+  const b = await openDocsBestand(docs, eerste.id);
+  expect(new Uint8Array(await b.file.arrayBuffer())).toEqual(docx("eerste wijziging"));
+  const tweede = await bewaarDocsBestand(docs, b.docs, b.file.name, docx("tweede wijziging"));
+  expect(tweede.id).not.toBe(eerste.id);
+  await verwachtFout(bewaarDocsBestand(docs, b.docs, b.file.name, docx("verouderd")), "bronconflict");
+  expect(server.bestanden.get(bronId)?.bytes).toEqual(docx("origineel"));
+  expect(server.bestanden.get(tweede.id)?.bytes).toEqual(docx("tweede wijziging"));
+  expect(server.bonnen.size).toBe(2);
 });

@@ -68,6 +68,8 @@
     "selectData": "Selectați datele",
     "layout": "Aspect",
     "titleAndLegend": "Titlu și legendă",
+    "location": "Amplasare",
+    "moveToOwnSheet": "Mută pe o foaie proprie",
     "delete": "Ștergere",
     "deleteChart": "Ștergeți diagrama",
     "withShortcut": "{{name}} · {{shortcut}}"
@@ -109,6 +111,13 @@
     "horizontalAxis": "Axa orizontală",
     "verticalAxis": "Axa verticală",
     "secondaryAxis": "Axa secundară",
+    "axes": "Axe",
+    "secondaryAxisSeries": "Serii pe axa secundară",
+    "axisMin": "Minim",
+    "axisMax": "Maxim",
+    "axisMajorUnit": "Unitate principală",
+    "axisNumberFormat": "Format de număr",
+    "axisAutomatic": "Automat",
     "format": "Format",
     "legend": "Legendă",
     "gridlines": "Linii de grilă",
@@ -127,7 +136,13 @@
       "categories_other": "{{n}} de categorii",
       "text": "{{series}} · {{categories}}",
       "withSheet": "{{series}} · {{categories}} · {{sheet}}"
-    }
+    },
+    "colors": "Culori",
+    "colorFor": "Culoarea pentru {{name}}",
+    "themeColor": "Culoare temă {{color}}",
+    "paletteColor": "Culoare paletă {{color}}",
+    "customColor": "Altă culoare pentru {{name}}",
+    "colorAutomatic": "Automat"
   },
   "legend": {
     "bottom": "Jos",
@@ -185,6 +200,7 @@
     "scatterNeedsNumbers": "O diagramă prin puncte are nevoie de numere ca valori X în prima coloană sau primul rând.",
     "titleTooLong": "Titlurile pot avea cel mult {{max}} caractere.",
     "invalidColor": "Culoarea ‘{{color}}’ nu este o culoare validă.",
+    "invalidAxis": "Setările axei nu sunt valide: minimul trebuie să fie mai mic decât maximul, iar unitatea principală mai mare decât zero.",
     "noNumericColumn": "Niciuna dintre coloanele zonei nu conține numere, deci nu există nimic de reprezentat. Alegeți o zonă cu cel puțin o coloană de numere sau setați ‘Serii în’ la rânduri.",
     "noNumericRow": "Niciunul dintre rândurile zonei nu conține numere, deci nu există nimic de reprezentat. Alegeți o zonă cu cel puțin un rând de numere sau setați ‘Serii în’ la coloane.",
     "chooseSeries": "Alegeți cel puțin o serie pentru diagramă.",
@@ -240,8 +256,12 @@
       "noShapeTree": "Diapozitivul nu are arbore de forme.",
       "chartRemoved": "Diagrama nu mai există în document.",
       "chartNotFound": "Diagrama nu a fost găsită.",
+      "alreadyChartSheet": "Această diagramă se află deja pe o foaie proprie.",
       "cannotRemove": "Obiectul diagramă nu poate fi eliminat."
     }
+  },
+  "chartSheet": {
+    "noPreview": "Această diagramă nu poate fi afișată aici."
   },
   "read": {
     "reasons": {

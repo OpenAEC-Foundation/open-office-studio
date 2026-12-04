@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { Pakket } from "../grafieken/pakket";
 import { openWorkbook, type WorkbookHandle } from "@betteroffice/xlsx";
 import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
 import {
@@ -123,6 +124,31 @@ describe("bladzichtbaarheid en tabkleuren (#61)", () => {
     expect(bladEigenschappen(h)[0].kleur).toBe("#ff6600");
     h.redo();
     expect(bladEigenschappen(h)[2].kleur).toBe("#ff6600");
+  });
+  it("reads workbook and theme metadata once for a hundred individually colored tabs", () => {
+    const h = open(readFileSync("public/templates/nieuw.xlsx"));
+    h.applyOps(Array.from({ length: 99 }, (_, i) => ({
+      type: "addSheet" as const, index: i + 1, name: "Budget " + (i + 2),
+    })));
+    const parts = unzipSync(h.save());
+    for (const [name, bytes] of Object.entries(parts)) {
+      if (!/^xl\/worksheets\/sheet\d+\.xml$/.test(name)) continue;
+      const xml = strFromU8(bytes);
+      const properties = '<sheetPr><tabColor theme="4" tint="0.4"/></sheetPr>';
+      parts[name] = strToU8(xml.replace(/(<worksheet\b[^>]*>)(?:<sheetPr\s*\/>)?/, "$1" + properties));
+    }
+    const saved = zipSync(parts);
+    const read = vi.spyOn(Pakket.prototype, "lees");
+    try {
+      const tabs = leesBladEigenschappen(saved);
+      expect(tabs).toHaveLength(100);
+      expect(tabs[99].naam).toBe("Budget 100");
+      expect(tabs[0].kleur).toMatch(/^#[a-f0-9]{6}$/i);
+      expect(tabs.every(t => t.kleur === tabs[0].kleur && !t.verborgen)).toBe(true);
+      for (const part of ["xl/workbook.xml", "xl/theme/theme1.xml"]) {
+        expect(read.mock.calls.filter(([name]) => name === part)).toHaveLength(1);
+      }
+    } finally { read.mockRestore(); }
   });
   it("leest themakleuren met HSL-tint en de bestaande geïndexeerde kleuren", () => {
     let b = bladTabKleur(bron(), 0, "#4472c4"),

@@ -84,6 +84,10 @@
       "buildFailed": "The working copy could not be built: {{error}} You are now viewing the database read-only.",
       "createFailed": "The database could not be created: {{error}}",
       "exportFailed": "Export failed: {{error}}",
+      "importFailed": "Η εισαγωγή απέτυχε: {{error}}",
+      "csvEmpty": "Το αρχείο CSV δεν περιέχει δεδομένα.",
+      "linkFailed": "Η ανάγνωση του συνδεδεμένου αρχείου απέτυχε: {{error}}",
+      "linkEmpty": "Το αρχείο δεν περιέχει δεδομένα.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -117,7 +121,11 @@
       "moduleSaved": "Module ‘{{name}}’ saved in the working copy.",
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
-      "tableCreated": "Table ‘{{name}}’ created."
+      "tableCreated": "Table ‘{{name}}’ created.",
+      "csvImported": "Το ‘{{file}}’ εισήχθη ως πίνακας ‘{{name}}’: γραμμές: {{rows}}, πεδία: {{fields}}.",
+      "linked": "Το ‘{{file}}’ συνδέθηκε ως πίνακας ‘{{name}}’: γραμμές: {{rows}}.",
+      "linkRefreshed": "Ο πίνακας ‘{{name}}’ ανανεώθηκε από το ‘{{file}}’: γραμμές: {{rows}}.",
+      "unlinked": "Ο ‘{{name}}’ είναι πλέον αυτόνομος πίνακας· η σύνδεση με το ‘{{file}}’ καταργήθηκε."
     },
     "exportKind": {
       "export": "Export",
@@ -155,6 +163,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "Συνδεδεμένα αρχεία",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -194,9 +203,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "Συνδεδεμένο αρχείο · μόνο για ανάγνωση · {{file}}",
+      "unlink": "Αποσύνδεση",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "Σύνδεση του ‘{{file}}’",
+      "name": "Όνομα πίνακα",
+      "sheet": "Φύλλο",
+      "delimiter": "Οριοθέτης",
+      "delimiterAuto": "Αυτόματα",
+      "delimiterTab": "Στηλοθέτης",
+      "header": "Η πρώτη γραμμή περιέχει τα ονόματα των πεδίων",
+      "nameTaken": "Αυτό το όνομα χρησιμοποιείται ήδη ή περιέχει μη επιτρεπόμενο χαρακτήρα ([ ] ` \")."
     },
     "newTable": "New table",
     "query": {
@@ -234,6 +255,7 @@
       "noUploads": "No uploads · VBA only on request"
     },
     "fileInput": "Choose a database or working copy",
+    "csvInput": "Επιλογή αρχείου CSV",
     "closeMessage": "Close message",
     "less": "Less",
     "more": "More",
@@ -299,6 +321,12 @@
     "export": "Export",
     "csv": "CSV",
     "csvTitle": "Current table or query result as CSV",
+    "import": "Εισαγωγή",
+    "importCsvTitle": "Εισαγωγή αρχείου CSV ως νέου πίνακα",
+    "link": "Σύνδεση",
+    "linkFile": "Αρχείο",
+    "linkFileTitle": "Σύνδεση αρχείου CSV ή υπολογιστικού φύλλου…",
+    "refreshLinksTitle": "Νέα ανάγνωση όλων των συνδεδεμένων αρχείων",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",
@@ -643,6 +671,17 @@
       "chooseTables": "Choose both tables.",
       "chooseFields": "Choose a field on both sides.",
       "selfReference": "A field cannot refer to itself."
+    },
+    "diagram": {
+      "view": "Προβολή",
+      "list": "Λίστα",
+      "diagram": "Διάγραμμα",
+      "label": "Διάγραμμα σχέσεων",
+      "zoomIn": "Μεγέθυνση",
+      "zoomOut": "Σμίκρυνση",
+      "fit": "Προσαρμογή",
+      "export": "Εξαγωγή ως εικόνα",
+      "hint": "Σύρετε έναν πίνακα για να τον μετακινήσετε και σύρετε το φόντο για να μετακινήσετε την προβολή. Κάντε ζουμ με το Ctrl και τον τροχό του ποντικιού."
     }
   },
   "tableView": {
@@ -660,6 +699,10 @@
     "searchPlaceholder": "Search text fields…",
     "addRow": "Add row",
     "refresh": "Refresh",
+    "undo": "Αναίρεση",
+    "redo": "Επανάληψη",
+    "undoFailed": "Η αναίρεση απέτυχε: {{error}}",
+    "redoFailed": "Η επανάληψη απέτυχε: {{error}}",
     "newRow": "New row",
     "automatic": "(automatic)",
     "datePlaceholder": "dd-mm-yyyy",
@@ -692,7 +735,9 @@
       "deleted": "Field ‘{{field}}’ deleted",
       "added": "Field ‘{{field}}’ added",
       "keySet": "Primary key set to ({{fields}})",
-      "keyRemoved": "Primary key removed"
+      "keyRemoved": "Primary key removed",
+      "indexSet": "Ορίστηκε ευρετήριο στο ‘{{field}}’",
+      "indexRemoved": "Καταργήθηκε το ευρετήριο στο ‘{{field}}’"
     },
     "changeType": {
       "title": "Change data type",
@@ -722,6 +767,7 @@
       "length": "Length of {{field}}",
       "required": "{{field}} is required",
       "default": "Default value of {{field}}",
+      "index": "Ευρετήριο του {{field}}",
       "apply": "Apply change to {{field}}",
       "revert": "Revert change to {{field}}",
       "delete": "Delete {{field}}",
@@ -739,7 +785,13 @@
       "length": "Length",
       "required": "Required",
       "default": "Default Value",
+      "index": "Με ευρετήριο",
       "actions": "Actions"
+    },
+    "indexed": {
+      "none": "Όχι",
+      "duplicates": "Ναι (επιτρέπονται διπλότυπα)",
+      "unique": "Ναι (μοναδικό)"
     },
     "originAccess": "Taken from the Access original",
     "originWorkingCopy": "Created in the working copy",
@@ -779,6 +831,10 @@
       "controlMethodUnsupported": "Method ‘{{method}}’ of control ‘{{control}}’ is not supported (yet)."
     },
     "loadFailed": "The form could not load its data: {{error}}",
+    "listLoadFailed": "Δεν ήταν δυνατή η φόρτωση των επιλογών για το {{field}}: {{error}}",
+    "subformSaveFirst": "Αποθηκεύστε πρώτα αυτή την εγγραφή· έπειτα μπορείτε να προσθέσετε εδώ σχετικές γραμμές.",
+    "subformCell": "{{field}}, γραμμή {{row}}",
+    "subformDeleteRow": "Διαγραφή της γραμμής {{row}}",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -805,7 +861,9 @@
       "invalidControlName": "‘{{name}}’ is not a valid control name (no ! . [ or ]).",
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
-      "empty": "Choose at least one field or button."
+      "empty": "Choose at least one field or button.",
+      "listIncomplete": "Η αναπτυσσόμενη λίστα για το {{field}} είναι ελλιπής: εισαγάγετε επιλογές ή επιλέξτε πίνακα και πεδίο τιμής.",
+      "subformIncomplete": "Η δευτερεύουσα φόρμα ‘{{name}}’ είναι ελλιπής: επιλέξτε πίνακα, τα πεδία σύνδεσης και τουλάχιστον ένα πεδίο προς εμφάνιση."
     }
   },
   "formDesigner": {
@@ -841,7 +899,27 @@
     "buttonHint": "When clicked, a button runs the VBA procedure {{button}}_Click from the form module.",
     "saveForm": "Save form",
     "saveAndOpen": "Save and open",
-    "buttonNamePlaceholder": "[ButtonName]"
+    "buttonNamePlaceholder": "[ButtonName]",
+    "control": "Στοιχείο ελέγχου",
+    "controlOf": "Στοιχείο ελέγχου για το {{field}}",
+    "controlTextBox": "Πλαίσιο κειμένου",
+    "controlListFixed": "Αναπτυσσόμενη λίστα (σταθερή λίστα)",
+    "controlListTable": "Αναπτυσσόμενη λίστα (από πίνακα)",
+    "listOptions": "Επιλογές για το {{field}}, μία ανά γραμμή",
+    "listTable": "Πίνακας με τις επιλογές για το {{field}}",
+    "listValueField": "Πεδίο τιμής για το {{field}}",
+    "listDisplayField": "Πεδίο εμφάνισης για το {{field}}",
+    "chooseTable": "Επιλέξτε πίνακα…",
+    "chooseValueField": "Πεδίο τιμής…",
+    "chooseDisplayField": "Πεδίο εμφάνισης…",
+    "subforms": "Δευτερεύουσες φόρμες",
+    "addSubform": "Προσθήκη δευτερεύουσας φόρμας",
+    "subformTable": "Πίνακας της δευτερεύουσας φόρμας {{number}}",
+    "subformLabel": "Ετικέτα της δευτερεύουσας φόρμας {{number}}",
+    "deleteSubform": "Διαγραφή της δευτερεύουσας φόρμας {{number}}",
+    "subformChildField": "Πεδίο σύνδεσης στον πίνακα της δευτερεύουσας φόρμας {{number}}",
+    "subformParentField": "Πεδίο σύνδεσης της φόρμας για τη δευτερεύουσα φόρμα {{number}}",
+    "subformFields": "Πεδία που εμφανίζονται στη δευτερεύουσα φόρμα {{number}}"
   },
   "report": {
     "nameRequired": "Give the report a name.",

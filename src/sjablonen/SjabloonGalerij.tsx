@@ -1,8 +1,9 @@
 /**
  * Sjablonengalerij op het startscherm en in Bestand (#27): meegeleverde
  * sjablonen per module met miniatuur, en Mijn sjablonen (bewaren vanuit het
- * huidige document, toevoegen uit een bestand, verwijderen). Een sjabloon
- * opent altijd als naamloos nieuw document.
+ * huidige document, toevoegen uit een bestand, verwijderen). In de desktopapp
+ * komen daar de sjabloonbestanden uit de eigen map en de organisatiemap bij
+ * (Instellingen). Een sjabloon opent altijd als naamloos nieuw document.
  */
 import { useEffect, useId, useState } from "react";
 import { FilePlus2, FileText, Presentation, Save, Sheet, Trash2 } from "lucide-react";
@@ -21,6 +22,10 @@ import {
   type Catalogus,
   type EigenSjabloon,
 } from "./catalogus";
+import { converteer } from "../formaten";
+import { useInstellingen } from "../instellingen";
+import { bewaarInSjabloonmap, desktop, leesMapSjabloon, mapSjablonen, type Mapbron, type MapSjabloon } from "./mappen";
+import { ODF_SJABLONEN, odfSjabloon } from "./odf";
 import { SJABLOON_INVOER, SJABLOONFORMAAT, alsSjabloon } from "./pakket";
 import { StandaardSjablonen } from "./StandaardSjablonen";
 import "./sjablonen.css";
@@ -30,6 +35,7 @@ const ICOON = { docx: FileText, xlsx: Sheet, pptx: Presentation } as const;
 const MODULE = { docx: "tekst", xlsx: "rekenblad", pptx: "presentatie" } as const;
 const SOORT_VAN_EXT: Record<string, Soort> = {
   dotx: "docx", docx: "docx", xltx: "xlsx", xlsx: "xlsx", potx: "pptx", pptx: "pptx",
+  ...ODF_SJABLONEN,
 };
 
 export function SjabloonGalerij(props: {
@@ -47,6 +53,12 @@ export function SjabloonGalerij(props: {
   const [eigen, setEigen] = useState<EigenSjabloon[]>([]);
   const [filter, setFilter] = useState<Filter>("alle");
   const [naamVoorBewaren, setNaamVoorBewaren] = useState<string | null>(null);
+  // Sjabloonmappen (alleen de desktopapp): de eigen map en de map van de organisatie.
+  const { eigenMap, organisatieMap } = useInstellingen().sjablonen;
+  const [uitMap, setUitMap] = useState<Record<Mapbron, MapSjabloon[]>>({ eigen: [], organisatie: [] });
+  const [mapVersie, setMapVersie] = useState(0);
+  const heeftEigenMap = desktop() && !!eigenMap;
+  const [inMap, setInMap] = useState(true);
 
   useEffect(() => {
     laadCatalogus().then(setCatalogus, () => setCatalogus({ versie: 1, talen: ["en"], sjablonen: [] }));
@@ -55,10 +67,32 @@ export function SjabloonGalerij(props: {
     return bijWijziging(ververs);
   }, []);
 
+  useEffect(() => {
+    let actueel = true;
+    void Promise.all([eigenMap ? mapSjablonen("eigen") : [], organisatieMap ? mapSjablonen("organisatie") : []]).then(
+      ([eigen, organisatie]) => actueel && setUitMap({ eigen, organisatie }),
+    );
+    return () => {
+      actueel = false;
+    };
+  }, [eigenMap, organisatieMap, mapVersie]);
+
   const taal = sjabloonTaal(i18n.language, catalogus?.talen ?? ["en"]);
   const tekst = (r: Record<string, string>) => r[taal] ?? r.en ?? Object.values(r)[0] ?? "";
   const galerij = (catalogus?.sjablonen ?? []).filter((s) => filter === "alle" || filter === s.soort);
   const eigenZichtbaar = eigen.filter((s) => filter === "alle" || filter === "eigen" || filter === s.soort);
+  const mapZichtbaar = (bron: Mapbron) =>
+    uitMap[bron].filter((s) => filter === "alle" || filter === s.soort || (filter === "eigen" && bron === "eigen"));
+  const mapSecties: [Mapbron, string][] = [
+    ["eigen", t("templates.mineFolder")],
+    ["organisatie", t("templates.organisation")],
+  ];
+
+  /** Een sjabloon uit een map; een ODF-sjabloon loopt eerst door de openroute van ODF. */
+  async function mapBytes(s: MapSjabloon) {
+    const bron = await leesMapSjabloon(s);
+    return s.ext in ODF_SJABLONEN ? (await odfSjabloon(s.bestand, bron, { converteer })).bytes : bron;
+  }
 
   async function kies(soort: Soort, naam: string, bytes: () => Promise<Uint8Array>) {
     try {
@@ -72,10 +106,14 @@ export function SjabloonGalerij(props: {
     if (!props.huidig) return;
     try {
       const bytes = alsSjabloon(await props.huidig.bytes(), props.huidig.soort);
-      await bewaarEigenSjabloon(naam, props.huidig.soort, bytes);
+      const naarMap = heeftEigenMap && inMap;
+      if (naarMap) {
+        await bewaarInSjabloonmap(naam, props.huidig.soort, bytes);
+        setMapVersie((v) => v + 1);
+      } else await bewaarEigenSjabloon(naam, props.huidig.soort, bytes);
       setNaamVoorBewaren(null);
       setFilter("eigen");
-      props.meld(t("templates.saved", { name: naam }));
+      props.meld(t(naarMap ? "templates.savedInFolder" : "templates.saved", { name: naam }));
     } catch (e) {
       props.meld(t("templates.saveFailed", { error: String(e) }), "fout");
     }
@@ -103,7 +141,10 @@ export function SjabloonGalerij(props: {
         continue;
       }
       try {
-        const bytes = alsSjabloon(new Uint8Array(await f.arrayBuffer()), soort);
+        const bron = new Uint8Array(await f.arrayBuffer());
+        const bytes = ext in ODF_SJABLONEN
+          ? (await odfSjabloon(f.name, bron, { converteer })).bytes
+          : alsSjabloon(bron, soort);
         await bewaarEigenSjabloon(f.name.replace(/\.[^.]+$/, ""), soort, bytes);
         setFilter("eigen");
       } catch (e) {
@@ -138,7 +179,9 @@ export function SjabloonGalerij(props: {
               onClick={() => setFilter(waarde)}
             >
               {label}
-              {waarde === "eigen" && eigen.length > 0 && <small>{eigen.length}</small>}
+              {waarde === "eigen" && eigen.length + uitMap.eigen.length > 0 && (
+                <small>{eigen.length + uitMap.eigen.length}</small>
+              )}
             </button>
           ))}
         </div>
@@ -174,6 +217,12 @@ export function SjabloonGalerij(props: {
               onKeyDown={(e) => e.key === "Escape" && setNaamVoorBewaren(null)}
             />
           </label>
+          {heeftEigenMap && (
+            <label className="galerij-inmap" title={eigenMap}>
+              <input type="checkbox" checked={inMap} onChange={(e) => setInMap(e.target.checked)} />
+              {t("templates.saveInFolder")}
+            </label>
+          )}
           <button type="submit" className="office-knop office-primair" disabled={!naamVoorBewaren.trim()}>
             {t("common:save")}
           </button>
@@ -182,6 +231,38 @@ export function SjabloonGalerij(props: {
           </button>
         </form>
       )}
+      {mapSecties.map(([bron, kop]) => {
+        const lijst = mapZichtbaar(bron);
+        if (!lijst.length) return null;
+        return (
+          <section key={bron} className="galerij-map" aria-labelledby={`${id}-${bron}`}>
+            <h3 id={`${id}-${bron}`}>{kop}</h3>
+            <div className="galerij-raster" role="list">
+              {lijst.map((s) => {
+                const Icoon = ICOON[s.soort];
+                return (
+                  <div key={s.bestand} role="listitem" className={`galerij-kaart module-${s.soort}`}>
+                    <button
+                      className="galerij-open"
+                      disabled={props.bezig}
+                      onClick={() => void kies(s.soort, s.naam, () => mapBytes(s))}
+                      title={t("templates.openTitle", { name: s.naam })}
+                    >
+                      <span className={`galerij-beeld beeld-${s.soort}`}>
+                        <Icoon size={34} strokeWidth={1.3} />
+                      </span>
+                      <strong>{s.naam}</strong>
+                      <small>
+                        {t(`common:modules.${MODULE[s.soort]}`)} · {opmaak.datum(s.datum)}
+                      </small>
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
       <div className="galerij-raster" role="list">
         {eigenZichtbaar.map((s) => {
           const Icoon = ICOON[s.soort];
@@ -234,7 +315,7 @@ export function SjabloonGalerij(props: {
               </div>
             );
           })}
-        {filter === "eigen" && !eigen.length && <p className="galerij-leeg">{t("templates.mineEmpty")}</p>}
+        {filter === "eigen" && !eigen.length && !uitMap.eigen.length && <p className="galerij-leeg">{t("templates.mineEmpty")}</p>}
       </div>
     </section>
   );

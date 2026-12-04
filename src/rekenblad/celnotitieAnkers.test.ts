@@ -25,8 +25,9 @@ function bytes() {
   });
 }
 function boek() {
-  const h = openWorkbook(metCelnotitieAnkers(bytes()));
-  laadCelnotities(h, h.save());
+  const voorbereid = metCelnotitieAnkers(bytes());
+  const h = openWorkbook(voorbereid);
+  laadCelnotities(h, voorbereid);
   return h;
 }
 const bewaard = (h: WorkbookHandle) =>

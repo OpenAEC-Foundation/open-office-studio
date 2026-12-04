@@ -91,6 +91,10 @@
       "buildFailed": "Impossibile creare la copia di lavoro: {{error}} Ora stai visualizzando il database in sola lettura.",
       "createFailed": "Impossibile creare il database: {{error}}",
       "exportFailed": "Esportazione non riuscita: {{error}}",
+      "importFailed": "Importazione non riuscita: {{error}}",
+      "csvEmpty": "Il file CSV non contiene dati.",
+      "linkFailed": "Lettura del file collegato non riuscita: {{error}}",
+      "linkEmpty": "Il file non contiene dati.",
       "saveFailed": "Impossibile salvare la copia di lavoro: {{error}}",
       "formNotReadable": "La maschera ‘{{name}}’ esiste nell'originale di Access, ma le strutture delle maschere di Access non possono essere lette. Crea una maschera con lo stesso nome tramite Crea › Struttura maschera; il modulo VBA Form_{{name}} viene quindi collegato a essa.",
       "formMissing": "La maschera ‘{{name}}’ non esiste nella copia di lavoro.",
@@ -124,7 +128,11 @@
       "moduleSaved": "Modulo ‘{{name}}’ salvato nella copia di lavoro.",
       "moduleDeleted": "Modulo ‘{{name}}’ eliminato dalla copia di lavoro.",
       "tableDeleted": "Tabella ‘{{name}}’ eliminata dalla copia di lavoro.",
-      "tableCreated": "Tabella ‘{{name}}’ creata."
+      "tableCreated": "Tabella ‘{{name}}’ creata.",
+      "csvImported": "‘{{file}}’ importato come tabella ‘{{name}}’: {{rows}} righe, {{fields}} campi.",
+      "linked": "‘{{file}}’ collegato come tabella ‘{{name}}’: {{rows}} righe.",
+      "linkRefreshed": "‘{{name}}’ aggiornata da ‘{{file}}’: {{rows}} righe.",
+      "unlinked": "‘{{name}}’ è ora una tabella propria; il collegamento con ‘{{file}}’ è stato rimosso."
     },
     "exportKind": {
       "export": "Esportazione",
@@ -162,6 +170,7 @@
       "label": "Oggetti del database",
       "noDatabase": "Nessun database aperto",
       "noTables": "Ancora nessuna tabella",
+      "linkedFiles": "File collegati",
       "noQueries": "Nessuna query salvata",
       "noForms": "Ancora nessuna maschera",
       "noReports": "Ancora nessun report",
@@ -201,9 +210,21 @@
     "table": {
       "fromAccess": "Tabella · da Access",
       "inCopy": "Tabella · nella copia di lavoro",
+      "linked": "File collegato · sola lettura · {{file}}",
+      "unlink": "Scollega",
       "view": "Visualizza",
       "data": "Dati",
       "design": "Struttura"
+    },
+    "link": {
+      "title": "Collega ‘{{file}}’",
+      "name": "Nome della tabella",
+      "sheet": "Foglio",
+      "delimiter": "Delimitatore",
+      "delimiterAuto": "Automatico",
+      "delimiterTab": "Tabulazione",
+      "header": "La prima riga contiene i nomi dei campi",
+      "nameTaken": "Questo nome è già in uso o contiene un carattere non consentito ([ ] ` \")."
     },
     "newTable": "Nuova tabella",
     "query": {
@@ -241,6 +262,7 @@
       "noUploads": "Nessun caricamento · VBA solo su richiesta"
     },
     "fileInput": "Scegli un database o una copia di lavoro",
+    "csvInput": "Scegli un file CSV",
     "closeMessage": "Chiudi messaggio",
     "less": "Meno",
     "more": "Altro",
@@ -306,6 +328,12 @@
     "export": "Esporta",
     "csv": "CSV",
     "csvTitle": "Tabella corrente o risultato della query come CSV",
+    "import": "Importa",
+    "importCsvTitle": "Importa un file CSV come nuova tabella",
+    "link": "Collega",
+    "linkFile": "File",
+    "linkFileTitle": "Collega file CSV o foglio di calcolo…",
+    "refreshLinksTitle": "Rileggi tutti i file collegati",
     "sqlite": "SQLite",
     "sqliteTitle": "Copia di lavoro come file SQLite",
     "source": "Codice sorgente (.sql/.bas)",
@@ -665,6 +693,17 @@
       "chooseTables": "Scegli entrambe le tabelle.",
       "chooseFields": "Scegli un campo su entrambi i lati.",
       "selfReference": "Un campo non può fare riferimento a se stesso."
+    },
+    "diagram": {
+      "view": "Vista",
+      "list": "Elenco",
+      "diagram": "Diagramma",
+      "label": "Diagramma delle relazioni",
+      "zoomIn": "Ingrandisci",
+      "zoomOut": "Riduci",
+      "fit": "Adatta",
+      "export": "Esporta come immagine",
+      "hint": "Trascina una tabella per spostarla e trascina lo sfondo per scorrere la vista. Usa Ctrl e la rotellina del mouse per lo zoom."
     }
   },
   "tableView": {
@@ -682,6 +721,10 @@
     "searchPlaceholder": "Cerca nei campi di testo…",
     "addRow": "Aggiungi riga",
     "refresh": "Aggiorna",
+    "undo": "Annulla",
+    "redo": "Ripristina",
+    "undoFailed": "Annullamento non riuscito: {{error}}",
+    "redoFailed": "Ripristino non riuscito: {{error}}",
     "newRow": "Nuova riga",
     "automatic": "(automatico)",
     "datePlaceholder": "gg-mm-aaaa",
@@ -717,7 +760,9 @@
       "deleted": "Campo ‘{{field}}’ eliminato",
       "added": "Campo ‘{{field}}’ aggiunto",
       "keySet": "Chiave primaria impostata su ({{fields}})",
-      "keyRemoved": "Chiave primaria rimossa"
+      "keyRemoved": "Chiave primaria rimossa",
+      "indexSet": "Indice su ‘{{field}}’ impostato",
+      "indexRemoved": "Indice su ‘{{field}}’ rimosso"
     },
     "changeType": {
       "title": "Cambia tipo di dati",
@@ -747,6 +792,7 @@
       "length": "Lunghezza di {{field}}",
       "required": "{{field}} è obbligatorio",
       "default": "Valore predefinito di {{field}}",
+      "index": "Indicizzazione di {{field}}",
       "apply": "Applica la modifica a {{field}}",
       "revert": "Annulla la modifica a {{field}}",
       "delete": "Elimina {{field}}",
@@ -764,7 +810,13 @@
       "length": "Lunghezza",
       "required": "Obbligatorio",
       "default": "Valore predefinito",
+      "index": "Indicizzato",
       "actions": "Azioni"
+    },
+    "indexed": {
+      "none": "No",
+      "duplicates": "Sì (duplicati ammessi)",
+      "unique": "Sì (univoco)"
     },
     "originAccess": "Ripreso dall'originale di Access",
     "originWorkingCopy": "Creato nella copia di lavoro",
@@ -805,6 +857,10 @@
       "controlMethodUnsupported": "Il metodo ‘{{method}}’ del controllo ‘{{control}}’ non è (ancora) supportato."
     },
     "loadFailed": "La maschera non ha potuto caricare i dati: {{error}}",
+    "listLoadFailed": "Impossibile caricare le opzioni per {{field}}: {{error}}",
+    "subformSaveFirst": "Salva prima questo record; poi potrai aggiungere qui le righe correlate.",
+    "subformCell": "{{field}}, riga {{row}}",
+    "subformDeleteRow": "Elimina la riga {{row}}",
     "toolbar": "Maschera",
     "datasheet": "Foglio dati",
     "design": "Struttura",
@@ -832,7 +888,9 @@
       "invalidControlName": "‘{{name}}’ non è un nome di controllo valido (senza ! . [ o ]).",
       "duplicateName": "Il nome ‘{{name}}’ è usato più di una volta.",
       "invalidButtonName": "Il nome del pulsante ‘{{name}}’ deve iniziare con una lettera e contenere solo lettere, cifre e _.",
-      "empty": "Scegli almeno un campo o un pulsante."
+      "empty": "Scegli almeno un campo o un pulsante.",
+      "listIncomplete": "L’elenco a discesa per {{field}} è incompleto: inserisci le opzioni oppure scegli una tabella e un campo valore.",
+      "subformIncomplete": "La sottomaschera ‘{{name}}’ è incompleta: scegli una tabella, i campi di collegamento e almeno un campo da mostrare."
     }
   },
   "formDesigner": {
@@ -868,7 +926,27 @@
     "buttonHint": "Quando viene fatto clic, un pulsante esegue la routine VBA {{button}}_Click del modulo di maschera.",
     "saveForm": "Salva maschera",
     "saveAndOpen": "Salva e apri",
-    "buttonNamePlaceholder": "[NomePulsante]"
+    "buttonNamePlaceholder": "[NomePulsante]",
+    "control": "Controllo",
+    "controlOf": "Controllo per {{field}}",
+    "controlTextBox": "Casella di testo",
+    "controlListFixed": "Elenco a discesa (elenco fisso)",
+    "controlListTable": "Elenco a discesa (da tabella)",
+    "listOptions": "Opzioni per {{field}}, una per riga",
+    "listTable": "Tabella con le opzioni per {{field}}",
+    "listValueField": "Campo valore per {{field}}",
+    "listDisplayField": "Campo visualizzato per {{field}}",
+    "chooseTable": "Scegli una tabella…",
+    "chooseValueField": "Campo valore…",
+    "chooseDisplayField": "Campo visualizzato…",
+    "subforms": "Sottomaschere",
+    "addSubform": "Aggiungi sottomaschera",
+    "subformTable": "Tabella della sottomaschera {{number}}",
+    "subformLabel": "Etichetta della sottomaschera {{number}}",
+    "deleteSubform": "Elimina la sottomaschera {{number}}",
+    "subformChildField": "Campo di collegamento nella tabella della sottomaschera {{number}}",
+    "subformParentField": "Campo di collegamento della maschera per la sottomaschera {{number}}",
+    "subformFields": "Campi mostrati nella sottomaschera {{number}}"
   },
   "report": {
     "nameRequired": "Assegna un nome al report.",

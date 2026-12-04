@@ -232,6 +232,23 @@
         "serializationFailed": "The result could not be saved.",
         "roundtripMismatch": "The result did not match the revised version."
       }
+    },
+    "combine": {
+      "open": "Połącz…",
+      "title": "Łączenie dokumentów",
+      "intro": "Wybierz oryginał i co najmniej dwie zrecenzowane kopie. Zmiany każdego recenzenta trafią jako śledzone zmiany pod jego nazwiskiem do jednego nowego dokumentu.",
+      "copies": "Zrecenzowane kopie",
+      "addFiles": "Dodaj pliki…",
+      "reviewer": "Recenzent pliku {{name}}",
+      "remove": "Usuń {{name}}",
+      "combine": "Połącz",
+      "resultName": "Połączone zmiany",
+      "nothing": "Nie ma zmian do połączenia.",
+      "openResult": "Otwórz wynik",
+      "report": "Wynik dla każdego pliku:",
+      "skipped": "Pominięto.",
+      "differences": "Różnice względem oryginału: {{number}}.",
+      "conflicts": "Akapity, w których zmiany nie mieściły się obok zmian innego recenzenta i zostały pominięte: {{number}}."
     }
   },
   "editing": {
@@ -695,6 +712,8 @@
     "title": "List Options",
     "bulletTemplate": "Bullet {{symbol}}",
     "bullets": "Bullets",
+    "customBullet": "Własny symbol",
+    "pictureBullet": "Obraz jako punktor…",
     "numberFormat": "Number format",
     "multilevel": "Multilevel list",
     "numbering": "Numbering",
@@ -706,13 +725,23 @@
     "startAt": "Start at",
     "restartAt": "Restart at",
     "startValue": "Start value",
+    "indentPerLevel": "Wcięcie na poziom",
+    "levelPositions": "Położenie na poziom",
+    "textIndent": "Wcięcie tekstu",
+    "numberPosition": "Położenie numeru",
     "reloadNotice": "A new number format or restart is written to the file. The document is then reloaded; earlier steps can no longer be undone.",
     "notAvailable": "New number formats are not available here.",
+    "headings": "Nagłówki",
+    "numberHeadings": "Numeruj nagłówki",
+    "removeHeadingNumbering": "Usuń numerację nagłówków",
+    "headingsHint": "Łączy numerację 1 / 1.1 / 1.1.1 ze stylami nagłówków, dzięki czemu każdy nagłówek jest numerowany. Następnie dokument jest wczytywany ponownie; wcześniejszych kroków nie można już cofnąć.",
     "errors": {
       "noPreviousList": "There is no previous list to continue.",
       "unknownFormat": "Unknown list format.",
       "notInList": "Place the cursor in a list first to restart numbering.",
-      "numberingMissing": "The numbering of this list is not in the document."
+      "numberingMissing": "The numbering of this list is not in the document.",
+      "noHeadingStyles": "Ten dokument nie zawiera stylów nagłówków do numerowania.",
+      "pictureUnsupported": "Wybierz obraz PNG, JPEG lub GIF."
     }
   },
   "menu": {
@@ -947,6 +976,10 @@
       "updateHint": "Update the table of contents: page numbers only or the entire table",
       "defaultTitle": "Table of Contents",
       "shortTitle": "Contents",
+      "listOfFigures": "Spis ilustracji",
+      "listOfTables": "Spis tabel",
+      "captionListHint": "Jeden wiersz na podpis z numerem strony; istniejący spis zostanie zaktualizowany",
+      "noCaptions": "Nie znaleziono podpisów. Wstaw podpisy i zaktualizuj spis.",
       "noHeadings": "No headings found. Give titles a heading style (Heading 1, Heading 2 …) and update the table of contents.",
       "dialog": {
         "title": "Table of Contents",
@@ -1070,6 +1103,8 @@
       "tocUpToDate": "The table of contents is already up to date.",
       "tocPageNumbersUpdated": "Table of contents page numbers updated",
       "tocUpdated": "Table of contents updated",
+      "captionListInserted": "Wstawiono spis",
+      "captionListUpdated": "Zaktualizowano spis",
       "tocRemoved": "Table of contents removed",
       "footnoteInserted": "Footnote inserted",
       "endnoteInserted": "Endnote inserted",
@@ -1097,6 +1132,7 @@
       "columnBreakBodyOnly": "A column break can only be inserted in the main text.",
       "tocExists": "This document already has a table of contents. Use ‘Update Table’ or remove it first.",
       "tocBodyOnly": "A table of contents can only be inserted in the main text. Place the cursor in the text.",
+      "captionListBodyOnly": "Spis można umieścić tylko w tekście głównym. Ustaw kursor w tekście.",
       "noToc": "This document has no table of contents.",
       "pageNumberUseCursor": "For the current position, use inserting at the cursor.",
       "noSectionForPageNumber": "There is no section to put the page number in.",
@@ -1635,6 +1671,8 @@
       "alignBottom": "Bottom",
       "alignBottomTip": "Align cell contents to the bottom",
       "cellMargins": "Cell Margins",
+      "wrap": "Zawijanie tekstu",
+      "wrapTip": "Ustaw opływanie tabeli tekstem i wybierz położenie tabeli",
       "sort": "Sort",
       "sortTip": "Sort rows by one or more columns",
       "repeatHeader": "Repeat Header Rows",
@@ -1669,6 +1707,16 @@
       "bottom": "Bottom",
       "left": "Left",
       "right": "Right"
+    },
+    "wrap": {
+      "title": "Zawijanie tekstu wokół tabeli",
+      "none": "Brak",
+      "around": "Dookoła",
+      "position": "Położenie w poziomie (względem marginesu)",
+      "left": "Do lewej",
+      "center": "Do środka",
+      "right": "Do prawej",
+      "distance": "Odległość od otaczającego tekstu"
     },
     "sort": {
       "title": "Sort",

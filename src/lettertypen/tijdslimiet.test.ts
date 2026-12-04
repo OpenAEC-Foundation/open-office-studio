@@ -3,8 +3,9 @@ import { strToU8, zipSync } from "fflate";
 
 // De lijst met systeemlettertypen komt in deze tests nooit binnen, zoals bij
 // een schijfscan die blijft hangen (#370).
+const scan = vi.hoisted(() => vi.fn(() => new Promise<string[]>(() => {})));
 vi.mock("./systeem", () => ({
-  laadSysteemLettertypen: () => new Promise<string[]>(() => {}),
+  laadSysteemLettertypen: scan,
   opSysteem: () => false,
   systeemLettertypeBytes: async () => null,
 }));
@@ -37,6 +38,11 @@ describe("tijdslimieten bij lettertypen (#370)", () => {
     await vi.advanceTimersByTimeAsync(1000);
     await expect(traag).resolves.toBe("te laat");
     expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("behandelt een geweigerde of mislukte scan als onbekend", async () => {
+    scan.mockResolvedValueOnce([]);
+    expect((await documentLettertypen(rekenblad())).systeemBekend).toBe(false);
   });
 
   it("wacht bij het openen begrensd op de systeemlijst en kiest dan de meegeleverde vervanger", async () => {
@@ -88,4 +94,19 @@ describe("tijdslimieten bij lettertypen (#370)", () => {
     await expect(opnieuw).resolves.toBe(false);
     expect(pogingen).toBeGreaterThan(eerder);
   });
+});
+
+it.each([256, 1024 * 1024])("breekt een vastgelopen inventaris van %i bytes af en behoudt de werkmap", async grootte => {
+  vi.useRealTimers();
+  const stop = vi.fn();
+  const stuur = vi.fn();
+  vi.stubGlobal("Worker", class { postMessage = stuur; terminate = stop; });
+  scan.mockResolvedValueOnce(["Carlito"]);
+  const bytes = new Uint8Array(grootte);
+  const uit = await documentLettertypen(bytes, 100);
+  expect(uit).toEqual({ namen: [], vervangingen: [], systeemBekend: true });
+  expect(stuur.mock.calls.length).toBe(1);
+  expect(stuur.mock.calls[0][0] === bytes).toBe(true);
+  expect(stop).toHaveBeenCalledOnce();
+  expect(bytes.byteLength).toBe(grootte);
 });

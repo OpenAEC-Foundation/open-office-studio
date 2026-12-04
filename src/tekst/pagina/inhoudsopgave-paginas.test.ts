@@ -138,3 +138,19 @@ it("werkt een over meerdere tekstfragmenten verdeeld paginalabel bij zonder de k
   expect(regels(uit.bytes)).toEqual(["Fase 12\tB-14"]);
   expect(werkInhoudsopgaveBij(uit.bytes, [{ ...koppen[0], pagina: "B-14" }], "paginas").gewijzigd).toBe(false);
 });
+
+it.each([
+  { stijlId: "Heading1", element: "pStyle", waarde: "Heading1" },
+  { stijlId: undefined, element: "outlineLvl", waarde: "0" },
+])("verbindt de link met de kop via $element bij een eerdere alinea met dezelfde tekst", ({ stijlId, element, waarde }) => {
+  const pakket = new Pakket(readFileSync("public/templates/nieuw.docx"));
+  const xml = pakket.lees("word/document.xml");
+  const tekst = "<w:r><w:t>Hoofdtekst</w:t></w:r>";
+  pakket.schrijf("word/document.xml", xml.replace("<w:body>", "<w:body>" +
+    `<w:p>${tekst}</w:p><w:p><w:pPr><w:${element} w:val="${waarde}"/></w:pPr>${tekst}</w:p>`));
+  const uit = voegInhoudsopgaveIn(pakket.inpakken(), null,
+    [{ tekst: "Hoofdtekst", niveau: 1, stijlId, pagina: "1" }], STANDAARD_INHOUD);
+  const wortel = leesXml(new Pakket(uit).lees("word/document.xml"));
+  const anker = zoekAlle(wortel, "bookmarkStart").find(b => attr(b, "name")?.startsWith("_Toc"));
+  expect(attr(kind(kind(anker?.ouder, "pPr"), element), "val")).toBe(waarde);
+});

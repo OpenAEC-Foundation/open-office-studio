@@ -160,7 +160,14 @@
     "copyMacros": "Copying worksheets in a workbook with macros is not supported yet. The workbook has not changed.",
     "copyPivotChart": "Copying worksheets with PivotCharts is not supported yet. The workbook has not changed.",
     "copyUnavailable": "Copying worksheets is unavailable in this editor.",
-    "copyUnsupported": "This sheet uses an unsupported sheet type, linked controls, slicers or timelines. Copying is not available yet; the workbook has not changed."
+    "copyUnsupported": "This sheet uses an unsupported sheet type, linked controls, slicers or timelines. Copying is not available yet; the workbook has not changed.",
+    "targetWorkbook": "In Arbeitsmappe",
+    "thisWorkbook": "(diese Arbeitsmappe)",
+    "copyOtherScope": "In der anderen Arbeitsmappe wird die Kopie am Ende eingefügt, mit Zelleingaben, Formeln, Zellformatierung, verbundenen Zellen und Spaltenbreiten. Diagramme, Bilder, Notizen und andere Blattbestandteile werden nicht kopiert. Bezüge auf andere Blätter verweisen dort auf Blätter mit demselben Namen.",
+    "copyTooLarge": "Dieses Blatt ist zu groß, um es in eine andere Arbeitsmappe zu kopieren.",
+    "ungroup": "Gruppierung der Blätter aufheben",
+    "groupHint": "[Gruppe]",
+    "deleteQuestionGroup": "Die {{number}} ausgewählten Blätter und ihren gesamten Inhalt löschen?"
   },
   "numberFormat": {
     "title": "Zellen formatieren › Zahl",
@@ -772,6 +779,7 @@
   },
   "sheetProperties": {
     "hideQuestion": "Hide sheet ‘{{name}}’?",
+    "hideQuestionGroup": "Die {{number}} ausgewählten Blätter ausblenden?",
     "chooseSheet": "Sheet to unhide",
     "noColor": "No tab colour",
     "reloadHint": "This change reloads the workbook and clears its current undo history. Worksheet contents and objects are retained.",
@@ -1198,6 +1206,19 @@
     "right": "Rechts von der Auswahl",
     "insert": "Einfügen"
   },
+  "shiftCells": {
+    "menuInsert": "Zellen einfügen…",
+    "menuDelete": "Zellen löschen…",
+    "titleInsert": "Zellen einfügen",
+    "titleDelete": "Zellen löschen",
+    "shift": "Übrige Zellen verschieben",
+    "right": "Zellen nach rechts verschieben",
+    "down": "Zellen nach unten verschieben",
+    "left": "Zellen nach links verschieben",
+    "up": "Zellen nach oben verschieben",
+    "insert": "Einfügen",
+    "delete": "Löschen"
+  },
   "fillTo": {
     "menu": "Ausfüllen bis Zelle…",
     "title": "Ausfüllen bis Zelle",
@@ -1224,5 +1245,14 @@
     "hint": "{{lines}} Zeilen · {{characters}} Zeichen · Eingabe: neue Zeile · Strg+Eingabe: übernehmen",
     "format": "Auf Zeilen verteilen",
     "singleLine": "Einzeilig"
+  },
+  "splitView": {
+    "toggle": "Geteilte Ansicht",
+    "hint": "Zeigt unter dem Raster eine zweite Ansicht dieses Blatts mit eigener Bildlaufposition. Klicken Sie dort auf eine Zelle, um sie im Raster auszuwählen.",
+    "pane": "Zweite Ansicht des Blatts",
+    "divider": "Trennlinie zwischen den beiden Ansichten. Ziehen ändert die Höhe; Doppelklick schließt.",
+    "toggleRight": "Nebeneinander teilen",
+    "hintRight": "Zeigt rechts neben dem Raster ein zweites Fenster auf diesem Blatt mit eigener Bildlaufposition. Klicken Sie dort auf eine Zelle, um sie im Raster auszuwählen.",
+    "dividerRight": "Trennlinie zwischen den beiden Fenstern. Ziehen, um die Breite zu ändern; Doppelklick zum Schließen."
   }
 }

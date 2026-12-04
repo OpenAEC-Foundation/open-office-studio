@@ -33,7 +33,10 @@ import {
   type Tekenobject,
 } from "./tekenobjecten";
 import type { Herladen } from "../lint/editorApi";
-import { beeldAfmetingen, beeldVoorbeeldToegestaan } from "./beeldAfmetingen";
+import { beeldVoorbeeldToegestaan } from "./beeldAfmetingen";
+import { leesRekenbladBeeld, zetBeeldenOpRekenblad } from "./beeldNeerzetten";
+import { beeldNeerzetten } from "../neerzetBeelden";
+import { neergezetteBeelden } from "../tekst/afbeelding/neerzetten";
 
 interface ObjectDoel {
   versie: string;
@@ -99,6 +102,43 @@ export function useObjectenGroep(uit: boolean) {
     host.addEventListener("click", klik, true);
     return () => host.removeEventListener("click", klik, true);
   }, [api, bestandKoppeling, zichtbaar, t]);
+  // Een afbeelding op het rekenblad slepen voegt haar als zwevend object in
+  // op de cel onder de muis (#17); andere bestanden opent de werkruimte.
+  useEffect(() => {
+    if (!api || !herlaad || !zichtbaar) return;
+    const neemtAan = (doel: Element | null, punt: { x: number; y: number }) =>
+      !!doel &&
+      !!rekenbladHost()?.contains(doel) &&
+      !doel.closest("[hidden], [inert]") &&
+      !alleenLezen(api) &&
+      !!api.getPositionAtPoint(punt.x, punt.y);
+    const zet = (punt: { x: number; y: number }, bestanden: File[]) =>
+      void zetBeeldenOpRekenblad(api, herlaad, punt, bestanden)
+        .then(() => api.focus())
+        .catch((error) => setFout(tekstVan(error)));
+    const los = (e: DragEvent) => {
+      const punt = { x: e.clientX, y: e.clientY };
+      const bestanden =
+        e.target instanceof Element && neemtAan(e.target, punt)
+          ? neergezetteBeelden([...(e.dataTransfer?.files ?? [])])
+          : null;
+      if (!bestanden) return;
+      // De werkruimte slaat een drop over die hier al is afgehandeld.
+      e.preventDefault();
+      zet(punt, bestanden);
+    };
+    document.addEventListener("drop", los, true);
+    // Desktopapp: de schil meldt het punt, de beelden komen via de werkruimte.
+    const meldAf = beeldNeerzetten.meldAan((punt) =>
+      neemtAan(document.elementFromPoint(punt.x, punt.y), punt)
+        ? (bestanden) => zet(punt, bestanden)
+        : null,
+    );
+    return () => {
+      document.removeEventListener("drop", los, true);
+      meldAf();
+    };
+  }, [api, herlaad, zichtbaar]);
   useEffect(() => {
     setDoel(null);
     setObjectDoel(null);
@@ -198,58 +238,23 @@ export function useObjectenGroep(uit: boolean) {
               target = beeldDoel.current;
             e.target.value = "";
             if (!file || !target || !api) return;
-            let bitmap: ImageBitmap | undefined;
             try {
-              if (file.size > 20 * 1024 * 1024)
-                throw new Error(t("objects.invalidImage"));
-              let bytes = new Uint8Array(await file.arrayBuffer());
-              if (!beeldAfmetingen(bytes))
-                throw new Error(t("objects.invalidImage"));
-              bitmap = await createImageBitmap(file);
-              if (
-                !bitmap.width ||
-                !bitmap.height ||
-                bitmap.width * bitmap.height > 64 * 1024 * 1024
-              )
-                throw new Error(t("objects.invalidImage"));
-              if (!/image\/(png|jpeg|gif|bmp)/.test(file.type)) {
-                const canvas = document.createElement("canvas");
-                canvas.width = bitmap.width;
-                canvas.height = bitmap.height;
-                canvas.getContext("2d")!.drawImage(bitmap, 0, 0);
-                const blob = await new Promise<Blob>((resolve, reject) =>
-                  canvas.toBlob(
-                    (b) =>
-                      b
-                        ? resolve(b)
-                        : reject(new Error(t("objects.invalidImage"))),
-                    "image/png",
-                  ),
-                );
-                bytes = new Uint8Array(await blob.arrayBuffer());
-              }
-              const schaal = Math.min(
-                1,
-                480 / bitmap.width,
-                320 / bitmap.height,
-              );
+              const beeld = await leesRekenbladBeeld(file);
               setObjectDoel({
                 ...target,
                 nieuw: {
                   ...target.nieuw!,
-                  naam: file.name,
-                  afbeelding: bytes,
+                  naam: beeld.naam,
+                  afbeelding: beeld.bytes,
                   plek: {
                     ...target.nieuw!.plek,
-                    breedte: bitmap.width * schaal,
-                    hoogte: bitmap.height * schaal,
+                    breedte: beeld.breedte,
+                    hoogte: beeld.hoogte,
                   },
                 },
               });
             } catch (e) {
               setFout(tekstVan(e));
-            } finally {
-              bitmap?.close();
             }
           }}
         />

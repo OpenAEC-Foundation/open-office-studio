@@ -68,6 +68,8 @@
     "selectData": "Vybrať údaje",
     "layout": "Rozloženie",
     "titleAndLegend": "Názov a legenda",
+    "location": "Umiestnenie",
+    "moveToOwnSheet": "Presunúť na vlastný hárok",
     "delete": "Odstrániť",
     "deleteChart": "Odstrániť graf",
     "withShortcut": "{{name}} · {{shortcut}}"
@@ -109,6 +111,13 @@
     "horizontalAxis": "Vodorovná os",
     "verticalAxis": "Zvislá os",
     "secondaryAxis": "Vedľajšia os",
+    "axes": "Osi",
+    "secondaryAxisSeries": "Rady na vedľajšej osi",
+    "axisMin": "Minimum",
+    "axisMax": "Maximum",
+    "axisMajorUnit": "Hlavná jednotka",
+    "axisNumberFormat": "Formát čísla",
+    "axisAutomatic": "Automaticky",
     "format": "Formát",
     "legend": "Legenda",
     "gridlines": "Mriežka",
@@ -129,7 +138,13 @@
       "categories_other": "{{n}} kategórií",
       "text": "{{series}} · {{categories}}",
       "withSheet": "{{series}} · {{categories}} · {{sheet}}"
-    }
+    },
+    "colors": "Farby",
+    "colorFor": "Farba radu {{name}}",
+    "themeColor": "Farba motívu {{color}}",
+    "paletteColor": "Farba palety {{color}}",
+    "customColor": "Iná farba pre {{name}}",
+    "colorAutomatic": "Automaticky"
   },
   "legend": {
     "bottom": "Dole",
@@ -187,6 +202,7 @@
     "scatterNeedsNumbers": "Bodový graf potrebuje čísla ako hodnoty X v prvom stĺpci alebo riadku.",
     "titleTooLong": "Názvy môžu mať najviac {{max}} znakov.",
     "invalidColor": "Farba ‘{{color}}’ nie je platná farba.",
+    "invalidAxis": "Nastavenia osi nie sú platné: minimum musí byť menšie ako maximum a hlavná jednotka väčšia ako nula.",
     "noNumericColumn": "Žiadny zo stĺpcov rozsahu neobsahuje čísla, takže nie je čo vykresliť. Zvoľte rozsah s aspoň jedným stĺpcom čísel alebo nastavte ‘Rady v’ na riadky.",
     "noNumericRow": "Žiadny z riadkov rozsahu neobsahuje čísla, takže nie je čo vykresliť. Zvoľte rozsah s aspoň jedným riadkom čísel alebo nastavte ‘Rady v’ na stĺpce.",
     "chooseSeries": "Zvoľte pre graf aspoň jeden rad.",
@@ -242,8 +258,12 @@
       "noShapeTree": "Snímka nemá strom tvarov.",
       "chartRemoved": "Graf už v dokumente neexistuje.",
       "chartNotFound": "Graf sa nenašiel.",
+      "alreadyChartSheet": "Tento graf je už na vlastnom hárku.",
       "cannotRemove": "Objekt grafu nemožno odstrániť."
     }
+  },
+  "chartSheet": {
+    "noPreview": "Tento graf tu nemožno zobraziť."
   },
   "read": {
     "reasons": {

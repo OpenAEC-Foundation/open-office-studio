@@ -8,9 +8,10 @@ import type { XlsxEditorApi } from "@betteroffice/xlsx-react";
 import { useOpmaak } from "../i18n/opmaak";
 import { Paneel, tekstVan } from "../lint/rekenblad-dialogen";
 import { vul } from "../lint/rekenblad-gegevens";
-import { adres, bereikA1 } from "../lint/rekenblad-logica";
-import { alleenLezen, leesSelectie, Melding, type Selectie } from "../lint/rekenblad-opdrachten";
+import { adres, bereikA1, type CelVerschuiving } from "../lint/rekenblad-logica";
+import { alleenLezen, cellenVerschuiven, leesSelectie, Melding, type Selectie } from "../lint/rekenblad-opdrachten";
 import { leesAantal, maxInvoegen, voegAantalIn, type InvoegAs, type InvoegPlek } from "./aantalInvoegen";
+import { rasterBlad } from "./rasterWeergave";
 import { doelCellen, doortrekDoel, leesDoel, MAX_DOORTREKKEN } from "./doortrekken";
 import { formuleOpEenRegel, formuleOpRegels } from "./formuleOpmaak";
 import { regionaleInvoer } from "./regionaleInvoer";
@@ -86,11 +87,62 @@ export function InvoegenVenster({ api, as, sluiten }: { api: XlsxEditorApi; as: 
   );
 }
 
+/** Cellen invoegen of verwijderen en kiezen welke kant de rest op schuift (#60). */
+export function CellenVenster({ api, verwijderen, sluiten }: { api: XlsxEditorApi; verwijderen: boolean; sluiten: () => void }) {
+  const { t } = useTranslation("spreadsheet");
+  const keuzes: CelVerschuiving[] = verwijderen ? ["links", "omhoog"] : ["rechts", "omlaag"];
+  const [richting, setRichting] = useState<CelVerschuiving>(keuzes[0]);
+  const [status, setStatus] = useState("");
+  const label: Record<CelVerschuiving, string> = { rechts: "right", omlaag: "down", links: "left", omhoog: "up" };
+  return (
+    <Paneel titel={t(verwijderen ? "shiftCells.titleDelete" : "shiftCells.titleInsert")} sluiten={sluiten}>
+      <form
+        className="rekenblad-formulier"
+        onSubmit={async (e) => {
+          e.preventDefault();
+          try {
+            await cellenVerschuiven(api, richting);
+            sluiten();
+          } catch (fout) {
+            setStatus(tekstVan(fout));
+          }
+        }}
+      >
+        <fieldset className="rekenblad-keuzes">
+          <legend>{t("shiftCells.shift")}</legend>
+          {keuzes.map((r) => (
+            <label key={r} className="rekenblad-vinkje">
+              <input type="radio" name="celverschuiving" checked={richting === r} onChange={() => setRichting(r)} />
+              {t(`shiftCells.${label[r]}`)}
+            </label>
+          ))}
+        </fieldset>
+        <div className="rekenblad-knoppen">
+          <button type="button" onClick={sluiten}>
+            {t("common:cancel")}
+          </button>
+          <button type="submit" className="rekenblad-primair" disabled={alleenLezen(api)}>
+            {t(verwijderen ? "shiftCells.delete" : "shiftCells.insert")}
+          </button>
+        </div>
+        <p role="status" className="rekenblad-status">
+          {status}
+        </p>
+      </form>
+    </Paneel>
+  );
+}
+
 /** De selectie doorvoeren tot een opgegeven cel, rij of kolom (zoals slepen met de vulgreep). */
 export function DoortrekkenVenster({ api, sluiten }: { api: XlsxEditorApi; sluiten: () => void }) {
   const { t } = useTranslation("spreadsheet");
   const opmaak = useOpmaak();
   const [selectie] = useState(() => selectieOfFout(api));
+  const [omvang] = useState(() => {
+    if (selectie instanceof Error || !api.handle) return;
+    const raster = rasterBlad(api.handle, selectie.blad);
+    return raster?.begrensd ? raster.omvang : undefined;
+  });
   const [tekst, setTekst] = useState("");
   const [status, setStatus] = useState("");
   const [bezig, setBezig] = useState(false);
@@ -101,7 +153,7 @@ export function DoortrekkenVenster({ api, sluiten }: { api: XlsxEditorApi; sluit
       </Paneel>
     );
   const bron = selectie.bereik;
-  const cel = tekst.trim() ? leesDoel(tekst, bron) : null;
+  const cel = tekst.trim() ? leesDoel(tekst, bron, omvang) : null;
   const doel = cel ? doortrekDoel(bron, cel) : null;
   const teGroot = !!doel && doelCellen(doel) > MAX_DOORTREKKEN;
   const uitleg = !tekst.trim()
@@ -141,6 +193,7 @@ export function DoortrekkenVenster({ api, sluiten }: { api: XlsxEditorApi; sluit
           <input
             value={tekst}
             spellCheck={false}
+            placeholder={omvang ? "B500, B(last)" : "B500"}
             autoCapitalize="characters"
             aria-invalid={tekst.trim() !== "" && (!doel || teGroot)}
             onChange={(e) => setTekst(e.target.value)}

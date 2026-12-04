@@ -3,8 +3,13 @@ import {
   tabelUitKlembord,
   cssGrootte,
   cssKleur,
+  cssUitlijning,
+  koppelAlineas,
+  kopStijl,
   deltaUitHtml,
   heeftHtmlOpmaak,
+  htmlUitKlembord,
+  leesPlakTekst,
   koppelOpmaak,
   leesHtml,
   platteTekst,
@@ -91,6 +96,13 @@ describe("tabel uit het klembord", () => {
       ["Peer & appel", "3,5"],
     ]);
   });
+  it("keeps the displayed date and percentage with independent cell formatting", () => {
+    const cells: {r:number; c:number; text:string; style:unknown}[] = [];
+    const result = tabelUitKlembord('<table><tr><td x:num="45000" style="font-weight:bold">15 Mar</td><td sdval="0.125"><i>12.5%</i></td></tr></table>',
+      (r, c, cel) => cells.push({r, c, text: cel.bron!.tekst, style: cel.bron!.opmaak[0]}));
+    expect(result).toEqual([["15 Mar", "12.5%"]]);
+    expect(cells).toMatchObject([{r:0,c:0,style:{bold:true}}, {r:0,c:1,style:{italic:true}}]);
+  });
   it("één cel blijft tekst", () => {
     expect(tabelUitKlembord("<table><tr><td>42</td></tr></table>")).toBeNull();
   });
@@ -99,5 +111,103 @@ describe("tabel uit het klembord", () => {
   });
   it("geen tabel", () => {
     expect(tabelUitKlembord("<p>a</p>")).toBeNull();
+  });
+});
+
+describe("plakopties: RTF van het klembord", () => {
+  const klembord = (inhoud: Record<string, string>) => (soort: string) => inhoud[soort];
+  const rtf =
+    String.raw`{\rtf1\ansi\ansicpg1252{\colortbl;\red192\green0\blue0;}` +
+    String.raw`\pard Een {\b vet} {\i cursief} {\ul onder}\ulnone  {\cf1\fs32 rood} caf\'e9 a<b\par ` +
+    String.raw`\pard {\listtext\'95\tab}punt\par }` +
+    "\0";
+
+  it("zet RTF om als er geen HTML is; de opmaak blijft per teken behouden", () => {
+    const html = htmlUitKlembord(klembord({ "text/rtf": rtf, "text/plain": "x" }));
+    const gelezen = leesHtml(html);
+    expect(gelezen.tekst.split("\n")[0]).toBe("Een vet cursief onder rood café a<b");
+    expect(gelezen.opmaak[4]).toEqual({ bold: true });
+    expect(gelezen.opmaak[8]).toEqual({ italic: true });
+    expect(gelezen.opmaak[16]).toEqual({ underline: true });
+    expect(gelezen.opmaak[22]).toEqual({ color: "C00000", fontSize: 16 });
+    expect(gelezen.tekst).toContain("punt");
+    expect(heeftHtmlOpmaak(gelezen)).toBe(true);
+  });
+
+  it("levert de engine bij uitsluitend RTF ook de invoertekst", () => {
+    const { html, tekst } = leesPlakTekst(klembord({ "application/rtf": String.raw`{\rtf1\ansi {\b Hallo} wereld}` }));
+    expect(tekst).toBe("Hallo wereld");
+    expect(heeftHtmlOpmaak(leesHtml(html))).toBe(true);
+    expect(leesPlakTekst(klembord({ "text/plain": "andere tekst", "text/html": "<b>rijk</b>" })).tekst).toBe("andere tekst");
+  });
+
+  it("verkiest de HTML van het klembord boven RTF", () => {
+    expect(htmlUitKlembord(klembord({ "text/html": "<p>a</p>", "text/rtf": rtf }))).toBe("<p>a</p>");
+  });
+
+  it("geeft niets zonder HTML en RTF, of bij onleesbare RTF", () => {
+    expect(htmlUitKlembord(klembord({ "text/plain": "a" }))).toBe("");
+    expect(htmlUitKlembord(klembord({ "text/rtf": "geen rtf" }))).toBe("");
+  });
+
+  it("maakt van een RTF-tabel een tabel om te plakken", () => {
+    const tabel =
+      String.raw`{\rtf1\ansi\trowd\cellx1000\cellx2000\pard\intbl A1\cell {\b B1}\cell\row ` +
+      String.raw`\trowd\cellx1000\cellx2000\pard\intbl A2\cell B2\cell\row}`;
+    expect(tabelUitKlembord(htmlUitKlembord(klembord({ "text/rtf": tabel })))).toEqual([
+      ["A1", "B1"],
+      ["A2", "B2"],
+    ]);
+  });
+});
+
+describe("plakopties: alineaopmaak uit HTML", () => {
+  it("leest koppen, opsommingen, nummering en uitlijning per regel", () => {
+    const bron = leesHtml(
+      '<h1>Titel</h1><p style="text-align:center">Midden</p><ul><li>Een</li><li>Twee<ol><li>Sub</li></ol></li></ul><p align="right">Rechts</p><h3 style="text-align: justify">Kop drie</h3>',
+    );
+    expect(bron.tekst).toBe("Titel\nMidden\nEen\nTwee\nSub\nRechts\nKop drie");
+    expect(bron.alineas).toEqual([
+      { kop: 1 },
+      { uitlijning: "center" },
+      { lijst: "bullet", lijstNiveau: 0 },
+      { lijst: "bullet", lijstNiveau: 0 },
+      { lijst: "decimal", lijstNiveau: 1 },
+      { uitlijning: "right" },
+      { kop: 3, uitlijning: "both" },
+    ]);
+  });
+
+  it("geeft uitlijning door aan blokken in een uitgelijnd blok en een lijst aan alinea's in een lijstpunt", () => {
+    const bron = leesHtml('<div style="text-align:center"><p>A</p><p>B</p></div><ol><li><p>C</p></li></ol>');
+    expect(bron.alineas).toEqual([
+      { uitlijning: "center" },
+      { uitlijning: "center" },
+      { lijst: "decimal", lijstNiveau: 0 },
+    ]);
+  });
+
+  it("alleen alineaopmaak telt ook als opmaak", () => {
+    expect(heeftHtmlOpmaak(leesHtml("<ul><li>punt</li></ul>"))).toBe(true);
+    expect(heeftHtmlOpmaak(leesHtml("<p>gewoon</p>"))).toBe(false);
+    expect(heeftHtmlOpmaak(leesHtml('<p style="text-align:left">links</p>'))).toBe(false);
+  });
+
+  it("koppelt geplakte alinea's op tekst aan de HTML-regels", () => {
+    const bron = leesHtml("<h2>Kop</h2><p></p><ul><li>Een  punt</li></ul>");
+    expect(koppelAlineas(["Kop", "", "Een punt", "onbekend"], bron)).toEqual([
+      { kop: 2 },
+      undefined,
+      { lijst: "bullet", lijstNiveau: 0 },
+      undefined,
+    ]);
+  });
+
+  it("zet CSS-uitlijning en kopniveaus om", () => {
+    expect(cssUitlijning("justify")).toBe("both");
+    expect(cssUitlijning("END")).toBe("right");
+    expect(cssUitlijning("inherit")).toBeUndefined();
+    expect(kopStijl(2)).toBe("Heading2");
+    expect(kopStijl(9)).toBe("Heading6");
   });
 });

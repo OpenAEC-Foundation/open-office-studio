@@ -9,6 +9,7 @@ import stat
 import struct
 import subprocess
 import tempfile
+from controleer_pakketinhoud import controleer_pakketinhoud
 from controleer_windows_iconen import controleer_iconen
 
 
@@ -175,6 +176,8 @@ def main():
                 controles = deb(pakket, map, opties.versie, opties.programma)
             else:
                 controles = appimage(pakket, map, opties.programma)
+            controleer_pakketinhoud(map)
+            controles.append("zonder geneste LibreOffice-installatie")
             with pakket.open("rb") as bestand:
                 checksum = hashlib.file_digest(bestand, "sha256").hexdigest()
             uitkomsten.append({"naam": pakket.name, "bytes": pakket.stat().st_size,

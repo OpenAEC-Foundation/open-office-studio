@@ -7,7 +7,7 @@ export interface Bronkenmerken {
   /** Het volledige IFCX-dossier, inclusief onbekende uitbreidingen. */
   ifcx?: import("../ifcx/dossier").IfcxBron;
   /** Het origineel was met een wachtwoord versleuteld (het wachtwoord zelf wordt niet bewaard). */
-  versleuteling?: "agile" | "standard";
+  versleuteling?: "agile" | "standard" | "odf";
   /** Het VBA-project (byte-identiek) van een DOCM/XLSM/PPTM. */
   macro?: MacroOnderdelen;
 }

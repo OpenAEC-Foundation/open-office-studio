@@ -12,6 +12,7 @@ import "../../werkruimte/werkruimte.css";
 import { openNieuwDocument } from "../../werkruimte/gebeurtenissen";
 import { useEditorApi } from "../../lint/editorApi";
 import { eigenAuteur, fout } from "../gedeeld/engine";
+import { CombineerVenster } from "./CombineerVenster";
 import { heeftWijzigingen, meldingen, resultaatNaam, verschilTekst, vergelijk, type Vergelijking } from "./vergelijken";
 
 /** Het volgende tekst-tabblad dat opent (het resultaat) krijgt het deelvenster. */
@@ -41,8 +42,11 @@ export function VergelijkVenster({ sluit }: { sluit: () => void }) {
   const [bezig, setBezig] = useState(false);
   const [uitkomst, setUitkomst] = useState<Vergelijking | null>(null);
   const [fouttekst, setFouttekst] = useState("");
+  const [combineren, setCombineren] = useState(false);
   const invoer = useRef<HTMLInputElement>(null);
   const kiesVoor = useRef<"origineel" | "gewijzigd">("origineel");
+
+  const leesnummer = useRef({ origineel: 0, gewijzigd: 0 });
 
   // Een andere keuze maakt de vorige uitkomst (of foutmelding) ongeldig.
   useEffect(() => {
@@ -81,11 +85,11 @@ export function VergelijkVenster({ sluit }: { sluit: () => void }) {
     }
   }
   const keuze = (titel: string, k: Keuze, zet: (k: Keuze) => void, soort: "origineel" | "gewijzigd") => (
-    <fieldset>
+    <fieldset disabled={bezig}>
       <legend>{titel}</legend>
       <div className="werkruimte-keuzes" role="radiogroup" aria-label={titel}>
         <label>
-          <input type="radio" checked={k.bron === "dit"} onChange={() => zet({ ...k, bron: "dit" })} /> {t("changes.compare.thisDocument")}
+          <input type="radio" checked={k.bron === "dit"} onChange={() => { leesnummer.current[soort]++; zet({ ...k, bron: "dit" }); }} /> {t("changes.compare.thisDocument")}
         </label>
         <label>
           <input type="radio" checked={k.bron === "bestand"} onChange={() => zet({ ...k, bron: "bestand" })} /> {t("changes.compare.otherFile")}
@@ -110,6 +114,8 @@ export function VergelijkVenster({ sluit }: { sluit: () => void }) {
       )}
     </fieldset>
   );
+  // Meerdere nagekeken exemplaren samenvoegen heeft een eigen venster.
+  if (combineren) return <CombineerVenster sluit={sluit} />;
   const fout1 = uitkomst && !uitkomst.ok ? meldingen(uitkomst.meldingen) : [];
   return (
     <Dialoog
@@ -125,6 +131,9 @@ export function VergelijkVenster({ sluit }: { sluit: () => void }) {
                 ? t("changes.compare.noDifferences")
                 : ""}
           </span>
+          <button type="button" className="werkruimte-knop" disabled={bezig} onClick={() => setCombineren(true)}>
+            {t("changes.combine.open")}
+          </button>
           <button type="button" className="werkruimte-knop" onClick={sluit}>
             {t("common:close")}
           </button>
@@ -190,10 +199,16 @@ export function VergelijkVenster({ sluit }: { sluit: () => void }) {
           const file = e.target.files?.[0];
           e.target.value = "";
           if (!file) return;
+          const soort = kiesVoor.current;
+          const nummer = ++leesnummer.current[soort];
+          const zet = soort === "origineel" ? setOrigineel : setGewijzigd;
+          zet({ bron: "bestand", bestand: null });
           void file.arrayBuffer().then((buffer) => {
+            if (nummer !== leesnummer.current[soort]) return;
             const bestand = { naam: file.name, bytes: new Uint8Array(buffer) };
-            if (kiesVoor.current === "origineel") setOrigineel({ bron: "bestand", bestand });
-            else setGewijzigd({ bron: "bestand", bestand });
+            zet({ bron: "bestand", bestand });
+          }).catch((e) => {
+            if (nummer === leesnummer.current[soort]) setFouttekst(fout(e));
           });
         }}
       />

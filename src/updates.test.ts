@@ -44,8 +44,9 @@ describe("updatemanifest (latest.json)", () => {
 });
 
 describe("updates in de instellingen en de app", () => {
-  it("staat standaard aan, met pre-releases, en herstelt onzin", () => {
-    expect(standaardInstellingen.updates).toEqual({ automatisch: true, kanaal: "ontwikkel" });
+  it("kiest standaard stabiel en behoudt een gekozen ontwikkelkanaal", () => {
+    expect(standaardInstellingen.updates).toEqual({ automatisch: true, kanaal: "stabiel" });
+    expect(normaliseerInstellingen({ updates: { kanaal: "ontwikkel" } }).updates.kanaal).toBe("ontwikkel");
     expect(normaliseerInstellingen({ updates: { automatisch: false, kanaal: "stabiel" } }).updates).toEqual({
       automatisch: false,
       kanaal: "stabiel",

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Archive,
   ArrowDownWideNarrow,
@@ -29,6 +29,12 @@ import {
   X,
   Columns3,
   Mail,
+  CalendarDays,
+  CalendarPlus,
+  ChevronsDownUp,
+  ChevronsUpDown,
+  MailOpen,
+  ShieldAlert,
 } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 import { Actie, Groep, Ribbon } from "../../../../src/Ribbon";
@@ -41,14 +47,21 @@ import { foutTekst } from "../fouten";
 import { parseAdressen } from "../adressen";
 import { veiligeLink } from "../sanitizer";
 import { Dialoog, useVraag } from "./Dialoog";
-import { Mappenboom, mapNaam, type MapKeuze } from "./Mappenboom";
+import { Mappenboom, boom, mapNaam, mapSleutel, type MapKeuze } from "./Mappenboom";
 import { Berichtenlijst } from "./Berichtenlijst";
 import { Leesvenster } from "./Leesvenster";
 import { Opstelvenster, type OpstelActies } from "./Opstelvenster";
 import { AccountWizard } from "./AccountWizard";
 import { AccountInstellingen } from "./AccountInstellingen";
-import { bewaarIndeling, leesIndeling, STANDAARD_INDELING, type Indeling } from "./voorkeuren";
+import { bewaarIndeling, bewaarIngeklapt, leesIndeling, leesIngeklapt, STANDAARD_INDELING, type Indeling } from "./voorkeuren";
+import { Navigatie, type Werkgebied } from "./Navigatie";
+import { leesIcs, lokaleZone } from "../agenda/ics";
+import { antwoordBijlage, eigenDeelnemer, metAntwoord } from "../agenda/uitnodiging";
+import type { Deelname } from "../agenda/model";
+import { bewaarAfspraken, leesAfspraken, voegSamen } from "../agenda/opslag";
 import "../email.css";
+
+const Agenda = lazy(() => import("../agenda/Agenda"));
 
 const PAGINA = 100;
 type Sorteerveld = "datum" | "van" | "onderwerp" | "grootte";
@@ -70,6 +83,9 @@ export interface EmailStudioProps {
   /** Ongelezen in de inboxen (null = geen account), voor startscherm en statusbalk. */
   ongelezen?: (aantal: number | null) => void;
   registreer?: (acties: EmailActies | null) => void;
+  /** .ics-bestanden die de agenda moet importeren (slepen, Openen, bestandskoppeling). */
+  agendabestanden?: File[] | null;
+  agendabestandenGelezen?: () => void;
   backend?: MailBackend;
 }
 
@@ -80,7 +96,7 @@ export default function EmailStudio(props: EmailStudioProps) {
   const [accountFout, setAccountFout] = useState("");
   const [mappen, setMappen] = useState<Record<string, Map[]>>({});
   const [mapFout, setMapFout] = useState<Record<string, string>>({});
-  const [ingeklapt, setIngeklapt] = useState<Set<string>>(new Set());
+  const [ingeklapt, setIngeklaptState] = useState<Set<string>>(leesIngeklapt);
   const [actief, setActief] = useState<MapKeuze | null>(null);
   const [lijst, setLijst] = useState<BerichtKop[]>([]);
   const [totaal, setTotaal] = useState(0);
@@ -104,6 +120,9 @@ export default function EmailStudio(props: EmailStudioProps) {
   const [mapDialoog, setMapDialoog] = useState<{ soort: "nieuw" | "hernoem"; naam: string; binnen: boolean } | null>(null);
   const [voorbeeldOpen, setVoorbeeldOpen] = useState(false);
   const [indeling, setIndelingState] = useState<Indeling>(leesIndeling);
+  const [werkgebied, setWerkgebied] = useState<Werkgebied>("mail");
+  const [agendaStart, setAgendaStart] = useState<{ nieuw?: boolean; datum?: string; sleutel: number }>({ sleutel: 0 });
+  const [agendaModaal, setAgendaModaal] = useState(false);
   const [vraagElement, vraag, vraagOpen] = useVraag();
   const zoekveld = useRef<HTMLInputElement>(null);
   const lijstRef = useRef<HTMLDivElement>(null);
@@ -121,12 +140,41 @@ export default function EmailStudio(props: EmailStudioProps) {
       return nieuw;
     });
 
+  const setIngeklapt = (maak: (huidig: Set<string>) => Set<string>) =>
+    setIngeklaptState((huidig) => {
+      const nieuw = maak(huidig);
+      bewaarIngeklapt(nieuw);
+      return nieuw;
+    });
+  const wisselInklap = (sleutel: string) =>
+    setIngeklapt((h) => {
+      const n = new Set(h);
+      if (n.has(sleutel)) n.delete(sleutel);
+      else n.add(sleutel);
+      return n;
+    });
+  /** Alle mappen met submappen in- of uitklappen (accounts blijven open). */
+  const allesInklappen = (dicht: boolean) =>
+    setIngeklapt((h) => {
+      const n = new Set(h);
+      for (const a of accounts ?? []) {
+        n.delete(a.id);
+        for (const r of boom(mappen[a.id] ?? [])) {
+          if (!r.kinderen) continue;
+          if (dicht) n.add(mapSleutel(a.id, r.map.pad));
+          else n.delete(mapSleutel(a.id, r.map.pad));
+        }
+      }
+      return n;
+    });
+  const heeftSubmappen = (accounts ?? []).some((a) => boom(mappen[a.id] ?? []).some((r) => r.kinderen > 0));
+
   const account = accounts?.find((a) => a.id === actief?.accountId) ?? null;
   const huidigeMap = actief ? mappen[actief.accountId]?.find((m) => m.pad === actief.map) : undefined;
   const specialeMap = useCallback(
-    (accountId: string, soort: "verzonden" | "concepten" | "prullenbak" | "archief") => {
+    (accountId: string, soort: "verzonden" | "concepten" | "prullenbak" | "archief" | "ongewenst") => {
       const acc = accounts?.find((a) => a.id === accountId);
-      return acc?.mappen?.[soort] || mappen[accountId]?.find((m) => m.speciaal === soort)?.pad;
+      return (soort !== "ongewenst" ? acc?.mappen?.[soort] : undefined) || mappen[accountId]?.find((m) => m.speciaal === soort)?.pad;
     },
     [accounts, mappen],
   );
@@ -378,6 +426,93 @@ export default function EmailStudio(props: EmailStudioProps) {
     await verplaats(doel);
   }
 
+  async function naarOngewenst() {
+    if (!actief || !selectie.length) return;
+    const doel = specialeMap(actief.accountId, "ongewenst");
+    if (!doel) {
+      props.melding(t("studio.noJunkFolder"));
+      return;
+    }
+    if (doel === actief.map) return;
+    await verplaats(doel);
+  }
+
+  /** Alle geladen ongelezen berichten in deze map als gelezen markeren. */
+  async function allesGelezen() {
+    if (!actief) return;
+    const uids = lijst.filter((b) => !b.gelezen).map((b) => b.uid);
+    if (!uids.length) return;
+    try {
+      await backend.markeer(actief.accountId, actief.map, uids, "gelezen", true);
+      setLijst((l) => l.map((b) => ({ ...b, gelezen: true })));
+      setBericht((b) => (b ? { ...b, gelezen: true } : b));
+      void laadMappen(actief.accountId);
+    } catch (e) {
+      props.melding(foutTekst(e, t("studio.errors.mark")));
+    }
+  }
+
+  // ---- Agenda ----
+  function naarAgenda(start: { nieuw?: boolean; datum?: string } = {}) {
+    setAgendaStart({ ...start, sleutel: Date.now() });
+    setWerkgebied("agenda");
+  }
+  useEffect(() => {
+    // Een .ics van buiten opent de agenda; die importeert zelf (met bevestiging).
+    if (props.agendabestanden?.length && werkgebied !== "agenda") naarAgenda();
+  }, [props.agendabestanden]);
+
+  async function bijlageNaarAgenda(b: BijlageInfo) {
+    if (!actief || !bericht) return;
+    try {
+      const bytes = await backend.bijlage(actief.accountId, bericht.map, bericht.uid, b.index);
+      const uitkomst = leesIcs(new TextDecoder("utf-8").decode(bytes));
+      if (!uitkomst.afspraken.length && !uitkomst.afgezegd.length && !uitkomst.antwoorden.length) {
+        props.melding(t("agenda.import.failed", { name: b.bestandsnaam }));
+        return;
+      }
+      const s = voegSamen(leesAfspraken(), uitkomst.afspraken, uitkomst.afgezegd, uitkomst.antwoorden, uitkomst);
+      if (!bewaarAfspraken(s.lijst)) {
+        props.melding(t("agenda.saveFailed"));
+        return;
+      }
+      props.melding(t("agenda.import.done", { added: s.nieuw, updated: s.bijgewerkt, removed: s.verwijderd, skipped: uitkomst.overgeslagen }));
+      naarAgenda({ datum: uitkomst.afspraken[0]?.begin.slice(0, 10) });
+    } catch (e) {
+      props.melding(foutTekst(e, t("studio.errors.openFile", { name: b.bestandsnaam })));
+    }
+  }
+
+  /** Uitnodiging beantwoorden (#104): de afspraak met het eigen antwoord in de agenda en een antwoord voor de organisator klaarzetten. */
+  async function beantwoordUitnodiging(b: BijlageInfo, status: Deelname) {
+    if (!actief || !bericht || !accounts || opstellen) return;
+    try {
+      const bytes = await backend.bijlage(actief.accountId, bericht.map, bericht.uid, b.index);
+      const uitkomst = leesIcs(new TextDecoder("utf-8").decode(bytes));
+      const eerste = uitkomst.afspraken[0];
+      const eigen = accounts.find((a) => a.id === actief.accountId)?.email ?? accounts[0].email;
+      const adres = eerste && eigenDeelnemer(eerste, [eigen, ...accounts.map((a) => a.email)]);
+      if (!eerste || !adres) {
+        props.melding(t("agenda.import.failed", { name: b.bestandsnaam }));
+        return;
+      }
+      const s = voegSamen(leesAfspraken(), uitkomst.afspraken.map((a) => metAntwoord(a, adres, status)), [], [], uitkomst);
+      // De agenda en het antwoord staan los van elkaar: een mislukte opslag houdt het antwoord niet tegen.
+      props.melding(bewaarAfspraken(s.lijst) ? t("agenda.import.done", { added: s.nieuw, updated: s.bijgewerkt, removed: 0, skipped: uitkomst.overgeslagen }) : t("agenda.saveFailed"));
+      const titel = eerste.titel || t("agenda.noTitle");
+      const kop = `${t(`agenda.invitation.status.${status}`)}: ${titel}`;
+      nieuw({
+        aan: eerste.organisator ? parseAdressen(eerste.organisator) : bericht.van,
+        onderwerp: kop,
+        tekst: kop,
+        inReplyTo: bericht.berichtId,
+        bijlagen: [antwoordBijlage(eerste, adres, status, { zone: lokaleZone() })],
+      });
+    } catch (e) {
+      props.melding(foutTekst(e, t("studio.errors.openFile", { name: b.bestandsnaam })));
+    }
+  }
+
   async function markeer(vlag: "gelezen" | "gemarkeerd", uids = selectie) {
     if (!actief || !uids.length) return;
     const items = lijst.filter((b) => uids.includes(b.uid));
@@ -540,8 +675,16 @@ export default function EmailStudio(props: EmailStudioProps) {
   const modaal = voorbeeldOpen || !!opstellen || wizard || instellingen !== null || verplaatsen || !!bron || !!link || vraagOpen || !!mapDialoog;
   const toetsen = useRef<(e: KeyboardEvent) => void>(() => {});
   toetsen.current = (e: KeyboardEvent) => {
-    if (props.inactief || modaal || e.defaultPrevented) return;
+    if (props.inactief || modaal || agendaModaal || e.defaultPrevented) return;
     const doel = e.target as HTMLElement | null;
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key === "1" || e.key === "2")) {
+      e.preventDefault();
+      if (e.key === "1") setWerkgebied("mail");
+      else naarAgenda();
+      return;
+    }
+    // In de agenda gelden de sneltoetsen van de agenda.
+    if (werkgebied !== "mail") return;
     const invoer = !!doel && (doel instanceof HTMLInputElement || doel instanceof HTMLTextAreaElement || doel instanceof HTMLSelectElement || doel.isContentEditable);
     const ctrl = e.ctrlKey || e.metaKey;
     const k = e.key.toLowerCase();
@@ -559,6 +702,7 @@ export default function EmailStudio(props: EmailStudioProps) {
     if (k === "m") return doe(() => void markeer("gelezen"));
     if (k === "s") return doe(() => void markeer("gemarkeerd"));
     if (k === "a") return doe(() => void archiveer());
+    if (k === "j") return doe(() => void naarOngewenst());
     if (k === "f" || e.key === "ArrowDown") return doe(() => stap(1));
     if (k === "b" || e.key === "ArrowUp") return doe(() => stap(-1));
     if (k === "n") return doe(() => stap(1, true));
@@ -618,31 +762,61 @@ export default function EmailStudio(props: EmailStudioProps) {
   const isVerzonden = !!actief && (actief.map === specialeMap(actief.accountId, "verzonden") || actief.map === specialeMap(actief.accountId, "concepten"));
   const geenAccount = accounts !== null && accounts.length === 0;
 
+  const ongewensteMap = actief ? specialeMap(actief.accountId, "ongewenst") : undefined;
+  const heeftOngelezen = lijst.some((b) => !b.gelezen);
   const tabs = [
     {
       id: "start",
       naam: t("ribbon.tabs.start"),
       inhoud: (
         <>
-          <Groep naam={t("ribbon.groups.new")}>
+          <Groep naam={t("ribbon.groups.new")} prioriteit={9}>
             <Actie icoon={MailPlus} naam={t("compose.newMessage")} groot title={t("ribbon.withShortcut", { action: t("compose.newMessage"), shortcut: "Ctrl+N" })} onClick={() => nieuw()} disabled={!accounts} />
+            <Actie icoon={CalendarPlus} naam={t("agenda.new")} title={t("agenda.new")} onClick={() => naarAgenda({ nieuw: true })} />
             <Actie icoon={RefreshCw} naam={t("ribbon.fetch")} title={t("ribbon.fetchTitle", { key: "F5", shortcut: "Ctrl+T" })} onClick={() => void ophalen()} disabled={!accounts?.length} />
           </Groep>
-          <Groep naam={t("ribbon.groups.respond")}>
-            <Actie icoon={Reply} naam={t("reader.reply")} groot title={t("reader.replyTitle", { shortcut: "Ctrl+R" })} disabled={!heeftBericht} onClick={() => void beantwoord("antwoord")} />
-            <Actie icoon={ReplyAll} naam={t("reader.replyAll")} title={t("reader.replyAllTitle", { shortcut: "Ctrl+Shift+R" })} disabled={!heeftBericht} onClick={() => void beantwoord("allen")} />
-            <Actie icoon={Forward} naam={t("reader.forward")} title={t("reader.forwardTitle", { shortcut: "Ctrl+L" })} disabled={!heeftBericht} onClick={() => void beantwoord("doorsturen")} />
-          </Groep>
-          <Groep naam={t("ribbon.groups.delete")}>
+          <Groep naam={t("ribbon.groups.delete")} prioriteit={7}>
             <Actie icoon={Trash2} naam={t("reader.delete")} groot title={t("reader.deleteTitle", { shortcut: "Del" })} disabled={!heeftSelectie} onClick={() => void verwijder()} />
             <Actie icoon={Archive} naam={t("reader.archive")} title={t("reader.archiveTitle", { shortcut: "A" })} disabled={!heeftSelectie} onClick={() => void archiveer()} />
+            <Actie icoon={ShieldAlert} naam={t("ribbon.junk")} title={ongewensteMap ? t("ribbon.junkTitle", { shortcut: "J" }) : t("studio.noJunkFolder")} disabled={!heeftSelectie || !ongewensteMap || ongewensteMap === actief?.map} onClick={() => void naarOngewenst()} />
           </Groep>
-          <Groep naam={t("ribbon.groups.mark")}>
+          <Groep naam={t("ribbon.groups.respond")} prioriteit={8}>
+            <Actie icoon={Reply} naam={t("reader.reply")} groot title={t("reader.replyTitle", { shortcut: "Ctrl+R" })} disabled={!heeftBericht} onClick={() => void beantwoord("antwoord")} />
+            <Actie icoon={ReplyAll} naam={t("reader.replyAll")} groot title={t("reader.replyAllTitle", { shortcut: "Ctrl+Shift+R" })} disabled={!heeftBericht} onClick={() => void beantwoord("allen")} />
+            <Actie icoon={Forward} naam={t("reader.forward")} groot title={t("reader.forwardTitle", { shortcut: "Ctrl+L" })} disabled={!heeftBericht} onClick={() => void beantwoord("doorsturen")} />
+          </Groep>
+          <Groep naam={t("ribbon.groups.move")} prioriteit={5}>
+            <Actie icoon={FolderInput} naam={t("ribbon.move")} groot title={t("ribbon.moveTitle")} disabled={!heeftSelectie} onClick={() => setVerplaatsen(true)} />
+          </Groep>
+          <Groep naam={t("ribbon.groups.mark")} prioriteit={6}>
             <Actie icoon={MailCheck} naam={t("ribbon.readUnread")} title={t("ribbon.readUnreadTitle", { shortcut: "M" })} disabled={!heeftSelectie} onClick={() => void markeer("gelezen")} />
+            <Actie icoon={MailOpen} naam={t("ribbon.markAllRead")} title={t("ribbon.markAllReadTitle")} disabled={!heeftOngelezen} onClick={() => void allesGelezen()} />
             <Actie icoon={Star} naam={t("ribbon.star")} title={t("reader.starTitle", { shortcut: "S" })} disabled={!heeftSelectie} actief={!!bericht?.gemarkeerd} onClick={() => void markeer("gemarkeerd")} />
           </Groep>
-          <Groep naam={t("ribbon.groups.organize")}>
-            <Actie icoon={FolderInput} naam={t("ribbon.move")} groot title={t("ribbon.moveTitle")} disabled={!heeftSelectie} onClick={() => setVerplaatsen(true)} />
+          <Groep naam={t("common:search")} prioriteit={4}>
+            <Actie icoon={Search} naam={t("common:search")} groot title={t("ribbon.withShortcut", { action: t("common:search"), shortcut: "Ctrl+F" })} onClick={() => zoekveld.current?.focus()} />
+            <Actie icoon={Eye} naam={t("studio.filter.unread")} actief={filter.ongelezen} title={t("studio.filter.unreadTitle")} onClick={() => setFilter({ ...filter, ongelezen: !filter.ongelezen })} />
+            <Actie icoon={Star} naam={t("studio.filter.starred")} actief={filter.ster} title={t("studio.filter.starredTitle")} onClick={() => setFilter({ ...filter, ster: !filter.ster })} />
+            <Actie icoon={Paperclip} naam={t("studio.filter.attachment")} actief={filter.bijlage} title={t("studio.filter.attachmentTitle")} onClick={() => setFilter({ ...filter, bijlage: !filter.bijlage })} />
+          </Groep>
+        </>
+      ),
+    },
+    {
+      id: "map",
+      naam: t("ribbon.tabs.folder"),
+      inhoud: (
+        <>
+          <Groep naam={t("ribbon.groups.new")}>
+            <Actie icoon={FolderPlus} naam={t("studio.folderDialog.newTitle")} groot disabled={!actief} onClick={() => setMapDialoog({ soort: "nieuw", naam: "", binnen: false })} />
+            <Actie icoon={FolderPlus} naam={t("ribbon.newSubfolder")} disabled={!huidigeMap} onClick={() => setMapDialoog({ soort: "nieuw", naam: "", binnen: true })} />
+          </Groep>
+          <Groep naam={t("ribbon.groups.folders")}>
+            <Actie icoon={FolderPen} naam={t("studio.folderDialog.rename")} disabled={!huidigeMap || !!huidigeMap.speciaal} onClick={() => setMapDialoog({ soort: "hernoem", naam: huidigeMap?.naam ?? "", binnen: false })} />
+            <Actie icoon={FolderX} naam={t("studio.deleteFolder.title")} disabled={!huidigeMap || !!huidigeMap.speciaal} onClick={() => void verwijderMap()} />
+            <Actie icoon={MailOpen} naam={t("ribbon.markAllRead")} title={t("ribbon.markAllReadTitle")} disabled={!heeftOngelezen} onClick={() => void allesGelezen()} />
+            <Actie icoon={ChevronsUpDown} naam={t("ribbon.expandAll")} disabled={!heeftSubmappen} onClick={() => allesInklappen(false)} />
+            <Actie icoon={ChevronsDownUp} naam={t("ribbon.collapseAll")} disabled={!heeftSubmappen} onClick={() => allesInklappen(true)} />
           </Groep>
         </>
       ),
@@ -652,6 +826,10 @@ export default function EmailStudio(props: EmailStudioProps) {
       naam: t("ribbon.tabs.view"),
       inhoud: (
         <>
+          <Groep naam={t("nav.label")}>
+            <Actie icoon={Mail} naam={t("nav.mail")} groot actief={werkgebied === "mail"} title={t("ribbon.withShortcut", { action: t("nav.mail"), shortcut: "Ctrl+1" })} onClick={() => setWerkgebied("mail")} />
+            <Actie icoon={CalendarDays} naam={t("nav.calendar")} groot actief={false} title={t("ribbon.withShortcut", { action: t("nav.calendar"), shortcut: "Ctrl+2" })} onClick={() => naarAgenda()} />
+          </Groep>
           <Groep naam={t("ribbon.groups.layout")}>
             <Actie icoon={PanelLeft} naam={t("ribbon.folderPane")} actief={indeling.toonMappen} onClick={() => setIndeling({ toonMappen: !indeling.toonMappen })} />
             <Actie icoon={PanelRight} naam={t("ribbon.readingPane")} actief={indeling.toonLeesvenster} onClick={() => setIndeling({ toonLeesvenster: !indeling.toonLeesvenster })} />
@@ -686,12 +864,7 @@ export default function EmailStudio(props: EmailStudioProps) {
         <>
           <Groep naam={t("ribbon.groups.accounts")}>
             <Actie icoon={Settings} naam={t("ribbon.accountSettings")} groot onClick={() => setInstellingen(actief?.accountId)} disabled={!accounts} />
-            <Actie icoon={UserPlus} naam={t("studio.addAccount")} onClick={() => setWizard(true)} />
-          </Groep>
-          <Groep naam={t("ribbon.groups.folders")}>
-            <Actie icoon={FolderPlus} naam={t("studio.folderDialog.newTitle")} disabled={!actief} onClick={() => setMapDialoog({ soort: "nieuw", naam: "", binnen: false })} />
-            <Actie icoon={FolderPen} naam={t("studio.folderDialog.rename")} disabled={!huidigeMap || !!huidigeMap.speciaal} onClick={() => setMapDialoog({ soort: "hernoem", naam: huidigeMap?.naam ?? "", binnen: false })} />
-            <Actie icoon={FolderX} naam={t("studio.deleteFolder.title")} disabled={!huidigeMap || !!huidigeMap.speciaal} onClick={() => void verwijderMap()} />
+            <Actie icoon={UserPlus} naam={t("studio.addAccount")} groot onClick={() => setWizard(true)} />
           </Groep>
         </>
       ),
@@ -707,6 +880,27 @@ export default function EmailStudio(props: EmailStudioProps) {
 
   return (
     <div className="email-studio" inert={props.inactief}>
+      {werkgebied === "agenda" ? (
+        <Suspense fallback={<div className="email-leeg">{t("common:loading")}</div>}>
+          <Agenda
+            key={agendaStart.sleutel}
+            bestandsmenu={props.bestandsmenu}
+            inactief={props.inactief || modaal}
+            melding={props.melding}
+            navigatie={<Navigatie actief="agenda" kies={(w) => (w === "mail" ? setWerkgebied("mail") : undefined)} />}
+            toonZijpaneel={indeling.toonMappen}
+            wisselZijpaneel={() => setIndeling({ toonMappen: !indeling.toonMappen })}
+            verstuur={accounts?.length ? (begin) => nieuw(begin) : undefined}
+            eigenAdres={account?.email ?? accounts?.[0]?.email}
+            nieuwBijStart={agendaStart.nieuw}
+            naarDatum={agendaStart.datum}
+            onModaal={setAgendaModaal}
+            importBestanden={props.agendabestanden}
+            importGelezen={props.agendabestandenGelezen}
+          />
+        </Suspense>
+      ) : (
+      <>
       <Ribbon tabs={tabs} bestand={props.bestandsmenu} />
       {backend.soort === "demo" && (
         <div className="email-demobalk" role="note">
@@ -731,22 +925,18 @@ export default function EmailStudio(props: EmailStudioProps) {
         <div className="email-werkruimte" style={{ gridTemplateColumns: kolommen }} inert={modaal && !voorbeeldOpen}>
           {indeling.toonMappen && (
             <>
+              <aside className="email-zijkolom" aria-label={t("folders.label")}>
               <Mappenboom
                 accounts={accounts ?? []}
                 mappen={mappen}
                 actief={actief}
                 kies={(keuze) => setActief(keuze)}
                 ingeklapt={ingeklapt}
-                wisselInklap={(id) =>
-                  setIngeklapt((h) => {
-                    const n = new Set(h);
-                    if (n.has(id)) n.delete(id);
-                    else n.add(id);
-                    return n;
-                  })
-                }
+                wisselInklap={wisselInklap}
                 ladenFout={mapFout}
               />
+              <Navigatie actief="mail" kies={(w) => (w === "agenda" ? naarAgenda() : undefined)} />
+              </aside>
               {splitter("mappen", t("studio.folderPaneWidth"))}
             </>
           )}
@@ -848,6 +1038,9 @@ export default function EmailStudio(props: EmailStudioProps) {
                     ster={() => void markeer("gemarkeerd")}
                     openBijlage={(b) => void openBijlage(b)}
                     bewaarBijlage={(b) => void bewaarBijlage(b)}
+                    naarAgenda={(b) => void bijlageNaarAgenda(b)}
+                    beantwoordUitnodiging={(b, status) => void beantwoordUitnodiging(b, status)}
+                    eigenAdressen={accounts?.map((a) => a.email)}
                     link={volgLink}
                     openBytes={props.openInKantoor}
                     bewaarBytes={(naam, bytes, type) => void bewaarBestand(naam, bytes, type).then(props.melding, (e) => props.melding(foutTekst(e, t("studio.errors.saveFile", { name: naam }))))}
@@ -864,6 +1057,8 @@ export default function EmailStudio(props: EmailStudioProps) {
             </>
           )}
         </div>
+      )}
+      </>
       )}
       {opstellen && accounts && (
         <Opstelvenster

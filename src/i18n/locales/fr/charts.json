@@ -68,6 +68,8 @@
     "selectData": "Sélectionner les données",
     "layout": "Disposition",
     "titleAndLegend": "Titre et légende",
+    "location": "Emplacement",
+    "moveToOwnSheet": "Déplacer vers sa propre feuille",
     "delete": "Supprimer",
     "deleteChart": "Supprimer le graphique",
     "withShortcut": "{{name}} · {{shortcut}}"
@@ -109,6 +111,13 @@
     "horizontalAxis": "Axe horizontal",
     "verticalAxis": "Axe vertical",
     "secondaryAxis": "Axe secondaire",
+    "axes": "Axes",
+    "secondaryAxisSeries": "Séries sur l’axe secondaire",
+    "axisMin": "Minimum",
+    "axisMax": "Maximum",
+    "axisMajorUnit": "Unité principale",
+    "axisNumberFormat": "Format des nombres",
+    "axisAutomatic": "Automatique",
     "format": "Format",
     "legend": "Légende",
     "gridlines": "Quadrillage",
@@ -127,7 +136,13 @@
       "categories_many": "{{n}} catégories",
       "text": "{{series}} · {{categories}}",
       "withSheet": "{{series}} · {{categories}} · {{sheet}}"
-    }
+    },
+    "colors": "Couleurs",
+    "colorFor": "Couleur de {{name}}",
+    "themeColor": "Couleur du thème {{color}}",
+    "paletteColor": "Couleur de la palette {{color}}",
+    "customColor": "Autre couleur pour {{name}}",
+    "colorAutomatic": "Automatique"
   },
   "legend": {
     "bottom": "En bas",
@@ -185,6 +200,7 @@
     "scatterNeedsNumbers": "Un nuage de points nécessite des nombres comme valeurs X dans la première colonne ou ligne.",
     "titleTooLong": "Les titres peuvent comporter au maximum {{max}} caractères.",
     "invalidColor": "La couleur « {{color}} » n’est pas une couleur valide.",
+    "invalidAxis": "Les paramètres de l’axe ne sont pas valides : le minimum doit être inférieur au maximum et l’unité principale supérieure à zéro.",
     "noNumericColumn": "Aucune des colonnes de la plage ne contient de nombres ; il n’y a donc rien à représenter. Choisissez une plage avec au moins une colonne de nombres, ou réglez « Séries en » sur lignes.",
     "noNumericRow": "Aucune des lignes de la plage ne contient de nombres ; il n’y a donc rien à représenter. Choisissez une plage avec au moins une ligne de nombres, ou réglez « Séries en » sur colonnes.",
     "chooseSeries": "Choisissez au moins une série pour le graphique.",
@@ -240,8 +256,12 @@
       "noShapeTree": "La diapositive n’a pas d’arborescence de formes.",
       "chartRemoved": "Le graphique n’existe plus dans le document.",
       "chartNotFound": "Le graphique est introuvable.",
+      "alreadyChartSheet": "Ce graphique se trouve déjà sur sa propre feuille.",
       "cannotRemove": "L’objet graphique ne peut pas être supprimé."
     }
+  },
+  "chartSheet": {
+    "noPreview": "Ce graphique ne peut pas être affiché ici."
   },
   "read": {
     "reasons": {
@@ -287,7 +307,7 @@
     "copy": "Copier le graphique",
     "paste": "Coller le graphique",
     "choose": "Choisir un graphique",
-    "help": "Copiez le graphique et ses données. Dans Présentation, utilisez Coller le graphique ou Ctrl+V.",
+    "help": "Copiez le graphique et ses données. Dans Texte ou Présentation, utilisez Coller le graphique ou Ctrl+V.",
     "empty": "Ce document ne contient aucun graphique.",
     "invalid": "Le presse-papiers ne contient pas de copie de graphique prise en charge.",
     "changed": "Le document a changé. Copiez ou collez à nouveau le graphique.",

@@ -1,14 +1,41 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { getalTekst, leesGetal, rond } from "./eenheden";
+import { useInstellingen } from "../instellingen";
+import { LENGTE_DECIMALEN, cmNaarLengte, getalTekst, leesGetal, leesLengte, lengteNaarCm, lengteStap, rond } from "./eenheden";
 import "./opmaak.css";
 
 /**
  * Getalveld met eenheid, de getalnotatie van de interfacetaal (nl: komma; een
  * punt wordt ook gelezen) en pijltjestoetsen om
  * met `stap` op of af te gaan. Geeft alleen geldige getallen door.
+ *
+ * Een veld in "cm" is een lengte: de waarde blijft in centimeters, maar de
+ * gebruiker ziet en typt de maateenheid uit de instellingen.
  */
-export function GetalVeld({
+export function GetalVeld(p: Parameters<typeof Getalveld>[0]) {
+  const e = useInstellingen().eenheid;
+  if (p.eenheid !== "cm" || e === "cm") return <Getalveld {...p} />;
+  const naar = (cm: number | undefined) => (cm === undefined ? undefined : cmNaarLengte(cm, e));
+  return (
+    <Getalveld
+      {...p}
+      key={e}
+      eenheid={e}
+      waarde={p.waarde === null ? null : cmNaarLengte(p.waarde, e)}
+      wijzig={(n) => p.wijzig(n === null ? null : lengteNaarCm(n, e))}
+      stap={lengteStap(p.stap ?? 0.1, e)}
+      min={naar(p.min)}
+      max={naar(p.max)}
+      decimalen={LENGTE_DECIMALEN[e]}
+      lees={(tekst) => {
+        const cm = leesLengte(tekst, e);
+        return cm === null ? null : cmNaarLengte(cm, e);
+      }}
+    />
+  );
+}
+
+function Getalveld({
   label,
   waarde,
   wijzig,
@@ -19,6 +46,7 @@ export function GetalVeld({
   decimalen = 2,
   uit,
   leegToegestaan,
+  lees = leesGetal,
 }: {
   label: string;
   waarde: number | null;
@@ -30,12 +58,14 @@ export function GetalVeld({
   decimalen?: number;
   uit?: boolean;
   leegToegestaan?: boolean;
+  /** Leest de getypte tekst; standaard een kaal getal. */
+  lees?: (tekst: string) => number | null;
 }) {
   const id = useId();
   const [tekst, setTekst] = useState(waarde === null ? "" : getalTekst(waarde, decimalen));
   const [fout, setFout] = useState(false);
   useEffect(() => {
-    const huidig = leesGetal(tekst);
+    const huidig = lees(tekst);
     if (waarde === null ? tekst.trim() !== "" : huidig === null || rond(huidig, decimalen) !== rond(waarde, decimalen))
       setTekst(waarde === null ? "" : getalTekst(waarde, decimalen));
     // Alleen bijwerken als de waarde van buiten verandert.
@@ -49,7 +79,7 @@ export function GetalVeld({
       wijzig(null);
       return;
     }
-    const n = leesGetal(nieuw);
+    const n = lees(nieuw);
     const geldig = n !== null && n === begrens(n);
     setFout(!geldig);
     if (geldig) wijzig(rond(n, decimalen));

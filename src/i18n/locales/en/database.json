@@ -84,6 +84,10 @@
       "buildFailed": "The working copy could not be built: {{error}} You are now viewing the database read-only.",
       "createFailed": "The database could not be created: {{error}}",
       "exportFailed": "Export failed: {{error}}",
+      "importFailed": "Import failed: {{error}}",
+      "csvEmpty": "The CSV file contains no data.",
+      "linkFailed": "Reading the linked file failed: {{error}}",
+      "linkEmpty": "The file contains no data.",
       "saveFailed": "The working copy could not be saved: {{error}}",
       "formNotReadable": "Form ‘{{name}}’ exists in the Access original, but Access form designs cannot be read. Create a form with the same name via Create › Form Design; the VBA module Form_{{name}} is then linked to it.",
       "formMissing": "Form ‘{{name}}’ does not exist in the working copy.",
@@ -117,7 +121,11 @@
       "moduleSaved": "Module ‘{{name}}’ saved in the working copy.",
       "moduleDeleted": "Module ‘{{name}}’ deleted from the working copy.",
       "tableDeleted": "Table ‘{{name}}’ deleted from the working copy.",
-      "tableCreated": "Table ‘{{name}}’ created."
+      "tableCreated": "Table ‘{{name}}’ created.",
+      "csvImported": "‘{{file}}’ imported as table ‘{{name}}’: {{rows}} rows, {{fields}} fields.",
+      "linked": "‘{{file}}’ linked as table ‘{{name}}’: {{rows}} rows.",
+      "linkRefreshed": "‘{{name}}’ refreshed from ‘{{file}}’: {{rows}} rows.",
+      "unlinked": "‘{{name}}’ is now a table of its own; the link to ‘{{file}}’ has been removed."
     },
     "exportKind": {
       "export": "Export",
@@ -155,6 +163,7 @@
       "label": "Database objects",
       "noDatabase": "No database open",
       "noTables": "No tables yet",
+      "linkedFiles": "Linked files",
       "noQueries": "No saved queries",
       "noForms": "No forms yet",
       "noReports": "No reports yet",
@@ -194,9 +203,21 @@
     "table": {
       "fromAccess": "Table · from Access",
       "inCopy": "Table · in the working copy",
+      "linked": "Linked file · read-only · {{file}}",
+      "unlink": "Unlink",
       "view": "View",
       "data": "Data",
       "design": "Design"
+    },
+    "link": {
+      "title": "Link ‘{{file}}’",
+      "name": "Table name",
+      "sheet": "Sheet",
+      "delimiter": "Delimiter",
+      "delimiterAuto": "Automatic",
+      "delimiterTab": "Tab",
+      "header": "First row contains field names",
+      "nameTaken": "This name is already in use or contains a character that is not allowed ([ ] ` \")."
     },
     "newTable": "New table",
     "query": {
@@ -234,6 +255,7 @@
       "noUploads": "No uploads · VBA only on request"
     },
     "fileInput": "Choose a database or working copy",
+    "csvInput": "Choose a CSV file",
     "closeMessage": "Close message",
     "less": "Less",
     "more": "More",
@@ -299,6 +321,12 @@
     "export": "Export",
     "csv": "CSV",
     "csvTitle": "Current table or query result as CSV",
+    "import": "Import",
+    "importCsvTitle": "Import a CSV file as a new table",
+    "link": "Link",
+    "linkFile": "File",
+    "linkFileTitle": "Link CSV or spreadsheet file…",
+    "refreshLinksTitle": "Read all linked files again",
     "sqlite": "SQLite",
     "sqliteTitle": "Working copy as SQLite file",
     "source": "Source (.sql/.bas)",
@@ -643,6 +671,17 @@
       "chooseTables": "Choose both tables.",
       "chooseFields": "Choose a field on both sides.",
       "selfReference": "A field cannot refer to itself."
+    },
+    "diagram": {
+      "view": "View",
+      "list": "List",
+      "diagram": "Diagram",
+      "label": "Relationship diagram",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fit": "Fit",
+      "export": "Export as image",
+      "hint": "Drag a table to move it and drag the background to pan. Zoom with Ctrl and the mouse wheel."
     }
   },
   "tableView": {
@@ -660,6 +699,10 @@
     "searchPlaceholder": "Search text fields…",
     "addRow": "Add row",
     "refresh": "Refresh",
+    "undo": "Undo",
+    "redo": "Redo",
+    "undoFailed": "Undo failed: {{error}}",
+    "redoFailed": "Redo failed: {{error}}",
     "newRow": "New row",
     "automatic": "(automatic)",
     "datePlaceholder": "dd-mm-yyyy",
@@ -692,7 +735,9 @@
       "deleted": "Field ‘{{field}}’ deleted",
       "added": "Field ‘{{field}}’ added",
       "keySet": "Primary key set to ({{fields}})",
-      "keyRemoved": "Primary key removed"
+      "keyRemoved": "Primary key removed",
+      "indexSet": "Index on ‘{{field}}’ set",
+      "indexRemoved": "Index on ‘{{field}}’ removed"
     },
     "changeType": {
       "title": "Change data type",
@@ -722,6 +767,7 @@
       "length": "Length of {{field}}",
       "required": "{{field}} is required",
       "default": "Default value of {{field}}",
+      "index": "Indexing of {{field}}",
       "apply": "Apply change to {{field}}",
       "revert": "Revert change to {{field}}",
       "delete": "Delete {{field}}",
@@ -739,7 +785,13 @@
       "length": "Length",
       "required": "Required",
       "default": "Default Value",
+      "index": "Indexed",
       "actions": "Actions"
+    },
+    "indexed": {
+      "none": "No",
+      "duplicates": "Yes (duplicates allowed)",
+      "unique": "Yes (unique)"
     },
     "originAccess": "Taken from the Access original",
     "originWorkingCopy": "Created in the working copy",
@@ -779,6 +831,10 @@
       "controlMethodUnsupported": "Method ‘{{method}}’ of control ‘{{control}}’ is not supported (yet)."
     },
     "loadFailed": "The form could not load its data: {{error}}",
+    "listLoadFailed": "The options for {{field}} could not be loaded: {{error}}",
+    "subformSaveFirst": "Save this record first; then you can add related rows here.",
+    "subformCell": "{{field}}, row {{row}}",
+    "subformDeleteRow": "Delete row {{row}}",
     "toolbar": "Form",
     "datasheet": "Datasheet",
     "design": "Design",
@@ -805,7 +861,9 @@
       "invalidControlName": "‘{{name}}’ is not a valid control name (no ! . [ or ]).",
       "duplicateName": "The name ‘{{name}}’ is used more than once.",
       "invalidButtonName": "Button name ‘{{name}}’ must start with a letter and contain only letters, digits and _.",
-      "empty": "Choose at least one field or button."
+      "empty": "Choose at least one field or button.",
+      "listIncomplete": "The drop-down list for {{field}} is incomplete: enter options, or choose a table and a value field.",
+      "subformIncomplete": "Subform ‘{{name}}’ is incomplete: choose a table, the linking fields and at least one field to show."
     }
   },
   "formDesigner": {
@@ -841,7 +899,27 @@
     "buttonHint": "When clicked, a button runs the VBA procedure {{button}}_Click from the form module.",
     "saveForm": "Save form",
     "saveAndOpen": "Save and open",
-    "buttonNamePlaceholder": "[ButtonName]"
+    "buttonNamePlaceholder": "[ButtonName]",
+    "control": "Control",
+    "controlOf": "Control for {{field}}",
+    "controlTextBox": "Text box",
+    "controlListFixed": "Drop-down list (fixed list)",
+    "controlListTable": "Drop-down list (from table)",
+    "listOptions": "Options for {{field}}, one per line",
+    "listTable": "Table with the options for {{field}}",
+    "listValueField": "Value field for {{field}}",
+    "listDisplayField": "Display field for {{field}}",
+    "chooseTable": "Choose a table…",
+    "chooseValueField": "Value field…",
+    "chooseDisplayField": "Display field…",
+    "subforms": "Subforms",
+    "addSubform": "Add subform",
+    "subformTable": "Table of subform {{number}}",
+    "subformLabel": "Label of subform {{number}}",
+    "deleteSubform": "Delete subform {{number}}",
+    "subformChildField": "Linking field in the table of subform {{number}}",
+    "subformParentField": "Linking field of the form for subform {{number}}",
+    "subformFields": "Fields shown in subform {{number}}"
   },
   "report": {
     "nameRequired": "Give the report a name.",

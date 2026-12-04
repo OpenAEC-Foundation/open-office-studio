@@ -29,6 +29,18 @@ interface Entry {
   last: number;
   kind: string;
   error?: NotitieFout;
+  /**
+   * Een notitiewijziging die samen met een diatransactie is vastgelegd (#29).
+   * De platte tekst ging met `setSlideNotes` in dezelfde transactie mee; zo
+   * maakt één keer ongedaan maken in de dia's ook de notitie ongedaan.
+   */
+  groep?: Groep;
+}
+interface Groep {
+  voorDoc: NotitieDocument;
+  voorPlain: string;
+  naDoc: NotitieDocument;
+  naPlain: string;
 }
 const key = (s: SlideSnapshot) => s.sourcePartPath || s.id;
 const plain = (d: NotitieDocument) =>
@@ -52,6 +64,76 @@ export class RijkeNotitieSessie {
       // Unsupported package structures must not prevent opening the slides.
       this.source = null;
     }
+    // Ongedaan maken of opnieuw in de dia's volgt een gekoppelde notitiewijziging.
+    try {
+      this.handle.onUpdate?.(() => this.synchroniseer());
+    } catch {
+      // Zonder meldingen volgt de stand bij het eerstvolgende lezen of opslaan.
+    }
+  }
+  /**
+   * Bereidt notitiewijzigingen voor die in één diatransactie meegaan (#29):
+   * de stappen zetten de platte notitietekst in de dia's, `vastleggen` neemt
+   * na een geslaagde transactie de rijke notities over. Ongedaan maken van die
+   * transactie maakt dan ook de notities ongedaan.
+   */
+  gekoppeld(wijzigingen: readonly { index: number; doc: NotitieDocument }[]) {
+    if (!this.writable()) throw new NotitieFout("changed");
+    const dias = this.handle.snapshot().slides;
+    const plan = wijzigingen.map(({ index, doc }) => {
+      const dia = dias[index];
+      const e = dia && this.entries.get(key(dia));
+      if (!dia || !e || e.error) throw new NotitieFout("changed");
+      try {
+        valideerNotities(doc);
+      } catch {
+        throw new NotitieFout("invalid");
+      }
+      return { id: key(dia), slideId: dia.id, doc, tekst: plain(doc) };
+    });
+    const stappen = plan.map((p) => ({
+      op: "setSlideNotes" as const,
+      target: { slideId: p.slideId },
+      text: p.tekst,
+    }));
+    const vastleggen = () => {
+      const na = new Map(this.handle.snapshot().slides.map((s) => [key(s), s.notes ?? ""]));
+      for (const p of plan) {
+        const e = this.entries.get(p.id);
+        if (!e) continue;
+        const naPlain = na.get(p.id) ?? p.tekst;
+        e.groep = { voorDoc: e.doc, voorPlain: e.plain, naDoc: p.doc, naPlain };
+        this.replace(e, p.doc);
+        e.plain = naPlain;
+        e.future = [];
+        e.kind = "";
+      }
+      this.changed();
+      this.notify();
+    };
+    return { stappen, vastleggen };
+  }
+  /** Volgt ongedaan maken en opnieuw van gekoppelde notitiewijzigingen in de dia's. */
+  private synchroniseer() {
+    const groepen = [...this.entries.values()].filter((e) => e.groep);
+    if (!groepen.length) return;
+    const notes = new Map(this.handle.snapshot().slides.map((s) => [key(s), s.notes ?? ""]));
+    let gewijzigd = false;
+    for (const [id, e] of this.entries) {
+      const g = e.groep;
+      if (!g || !notes.has(id)) continue;
+      const nu = notes.get(id)!;
+      if (e.plain === g.naPlain && nu === g.voorPlain && e.fingerprint === JSON.stringify(g.naDoc)) {
+        this.replace(e, g.voorDoc);
+        e.plain = g.voorPlain;
+        gewijzigd = true;
+      } else if (e.plain === g.voorPlain && nu === g.naPlain && e.fingerprint === JSON.stringify(g.voorDoc)) {
+        this.replace(e, g.naDoc);
+        e.plain = g.naPlain;
+        gewijzigd = true;
+      }
+    }
+    if (gewijzigd) this.notify();
   }
   subscribe = (l: () => void) => {
     this.listeners.add(l);
@@ -77,7 +159,9 @@ export class RijkeNotitieSessie {
     this.listeners.forEach((l) => l());
   }
   private modified(e: Entry) {
-    return e.changed;
+    // Na een gekoppelde wijziging staat in de dia alleen platte tekst; de rijke
+    // notitie gaat daarom altijd mee bij opslaan.
+    return e.changed || !!e.groep;
   }
   private replace(e: Entry, doc: NotitieDocument) {
     e.doc = doc;
@@ -118,6 +202,7 @@ export class RijkeNotitieSessie {
     };
   }
   lees(index: number) {
+    this.synchroniseer();
     const slide = this.handle.snapshot().slides[index];
     if (!slide) throw new NotitieFout("changed");
     const id = key(slide);
@@ -216,6 +301,7 @@ export class RijkeNotitieSessie {
     };
   }
   serialiseer(bytes: Uint8Array) {
+    this.synchroniseer();
     if (![...this.entries.values()].some((e) => this.modified(e))) return bytes;
     const updates = new Map<number, NotitieDocument>();
     this.handle.snapshot().slides.forEach((s, i) => {

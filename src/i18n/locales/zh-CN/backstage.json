@@ -122,7 +122,7 @@
     "sourceAutomatic": "自动检测",
     "profileSafe": "安全配置文件：宏已关闭",
     "profileOwn": "自己的配置文件",
-    "runtimeMissing": "应用自带的办公转换组件缺失或无法使用。请重新安装完整的桌面应用，或选择自己的 LibreOffice 程序。",
+    "runtimeMissing": "未找到办公运行时（LibreOffice）。需要运行时的格式不可用。",
     "chooseConverter": "选择转换程序",
     "format": "格式",
     "groups": {
@@ -170,6 +170,7 @@
     "pages": "页面",
     "rangePlaceholder": "全部，或例如 1-3,5",
     "bookmarks": "将标题作为书签",
+    "compressImages": "压缩图片（将大图片缩小到最多 {{max}} 像素）",
     "printRoute": "没有办公运行时时，PDF 通过打印生成：在打印对话框中选择打印机 <strong>另存为 PDF</strong>（Windows：“Microsoft Print to PDF”）。版式与编辑器中的显示一致。",
     "untitled": "无标题",
     "copyInfo": "这是另一种格式的副本。在您将文档保存为 .{{ext}} 之前，它会一直标记为已更改。",
@@ -377,8 +378,7 @@
           "keeps": "IFCX 文件中的可编辑 Office 源文件；密码保护会加密嵌入式源文件。"
         }
       }
-    },
-    "sourceBundled": "应用自带"
+    }
   },
   "saveResult": {
     "saved": "已保存：{{path}}",
@@ -490,7 +490,9 @@
     "hint": "模板会作为新的未命名文档打开",
     "all": "全部",
     "mine": "我的模板",
-    "mineEmpty": "还没有自己的模板。可将当前文档另存为模板，或添加 DOTX、XLTX 或 POTX 文件。",
+    "mineEmpty": "还没有自己的模板。可将当前文档另存为模板，或添加 DOTX、XLTX、POTX、OTT、OTS 或 OTP 文件。",
+    "mineFolder": "我的模板（文件夹）",
+    "organisation": "组织",
     "saveCurrent": "将当前文档存为模板",
     "saveCurrentTitle": "将打开的文档保存到“我的模板”（{{format}} 格式）",
     "add": "添加模板…",
@@ -498,8 +500,10 @@
     "openTitle": "基于“{{name}}”新建文档",
     "delete": "删除“{{name}}”",
     "saved": "模板“{{name}}”已保存到“我的模板”。",
+    "saveInFolder": "保存到我的模板文件夹",
+    "savedInFolder": "模板“{{name}}”已保存到模板文件夹。",
     "saveFailed": "保存模板失败：{{error}}",
     "openFailed": "打开模板失败：{{error}}",
-    "unsupported": "{{name}} 不是受支持的模板（DOTX、XLTX、POTX、DOCX、XLSX 或 PPTX，最大 50 MB）。"
+    "unsupported": "{{name}} 不是受支持的模板（DOTX、XLTX、POTX、OTT、OTS、OTP、DOCX、XLSX 或 PPTX，最大 50 MB）。"
   }
 }

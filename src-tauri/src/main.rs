@@ -1,5 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 use std::{io::Write, path::Path};
+mod agenda;
 mod conversie;
 mod database_export;
 mod documentkoppeling;
@@ -7,7 +8,9 @@ mod email;
 mod herstel;
 mod lettertypen;
 mod native_dialog;
+mod mcp;
 mod recent;
+mod sjabloonmappen;
 mod systeembestanden;
 mod taal;
 mod updates;
@@ -50,22 +53,29 @@ async fn converteer_document(
     let bron = kop("x-office-bron")?;
     let doel = kop("x-office-doel")?;
     let module = kop("x-office-module")?;
+    if openaec_odf::ondersteunt(&bron, &doel, &module) {
+        return tauri::async_runtime::spawn_blocking(move || {
+            openaec_odf::converteer(&bytes, &bron, &doel, &module)
+                .map(tauri::ipc::Response::new)
+                .map_err(|e| e.to_string())
+        })
+        .await
+        .map_err(|e| e.to_string())?;
+    }
     // Optionele filteropties (CSV, PDF); Rust controleert en bouwt het filterargument zelf.
     let opties = match kop("x-office-opties") {
         Ok(tekst) => conversie::Opties::uit_json(&tekst)?,
         Err(_) => conversie::Opties::default(),
     };
     let instelling = conversie::lees_instelling(&app);
-    let resources = conversie::appresources(&app);
     tauri::async_runtime::spawn_blocking(move || {
-        conversie::converteer_met_bundel(
+        conversie::converteer_met(
             &bytes,
             &bron,
             &doel,
             &module,
             &opties,
             instelling.as_deref(),
-            resources.as_deref(),
         )
         .map(tauri::ipc::Response::new)
     })
@@ -120,17 +130,21 @@ fn bewaarnaam(request: &tauri::ipc::Request<'_>) -> Result<(String, String), Str
 }
 
 /// Native opslagdialoog; het doel komt uitsluitend uit die dialoog, nooit uit een frontendpad.
+/// `beginmap` is alleen de map waarin de dialoog opent (de standaardmap uit de voorkeuren).
 async fn kies_opslagpad(
     titel: &str,
     bestandsnaam: &str,
     extensie: &str,
+    beginmap: Option<&Path>,
 ) -> Result<Option<std::path::PathBuf>, String> {
-    let bestand = rfd::AsyncFileDialog::new()
+    let mut dialoog = rfd::AsyncFileDialog::new()
         .set_title(titel)
         .set_file_name(bestandsnaam)
-        .add_filter(taal::t("dialogs.officeFile"), &[extensie])
-        .save_file()
-        .await;
+        .add_filter(taal::t("dialogs.officeFile"), &[extensie]);
+    if let Some(map) = beginmap {
+        dialoog = dialoog.set_directory(map);
+    }
+    let bestand = dialoog.save_file().await;
     let Some(bestand) = bestand else {
         return Ok(None);
     };
@@ -172,7 +186,7 @@ async fn bewaar_kopie(request: tauri::ipc::Request<'_>) -> Result<Option<String>
     let (bestandsnaam, extensie) = bewaarnaam(&request)?;
     // Een lege Markdownpagina is een geldig tekstbestand; conversie en andere formaten blijven streng.
     let bytes = lees_binaire_inhoud(request.body(), extensie == "md")?;
-    let Some(pad) = kies_opslagpad(&taal::t("dialogs.saveCopy"), &bestandsnaam, &extensie).await? else {
+    let Some(pad) = kies_opslagpad(&taal::t("dialogs.saveCopy"), &bestandsnaam, &extensie, None).await? else {
         return Ok(None);
     };
     tauri::async_runtime::spawn_blocking(move || {
@@ -188,6 +202,7 @@ mod klembord_proef;
 
 fn main() {
     tauri::Builder::default()
+        .manage(mcp::Brug::default())
         // Eerst registreren: een tweede instantie (dubbelklik terwijl de app al
         // draait) geeft haar bestanden door en stopt meteen.
         .plugin(tauri_plugin_single_instance::init(
@@ -223,6 +238,8 @@ fn main() {
             herstel::bij_venstergebeurtenis(venster, gebeurtenis);
         })
         .invoke_handler(tauri::generate_handler![
+            mcp::mcp_gereed,
+            mcp::mcp_antwoord,
             bewaar_kopie,
             lettertypen::systeemlettertypen,
             lettertypen::systeemlettertype,
@@ -265,7 +282,15 @@ fn main() {
             conversie::wis_conversieprogramma,
             voorkeuren::lees_voorkeuren,
             voorkeuren::bewaar_voorkeuren,
+            voorkeuren::kies_opslagmap,
+            sjabloonmappen::sjabloonmap_lijst,
+            sjabloonmappen::sjabloonmap_lees,
+            sjabloonmappen::sjabloonmap_bewaar,
             taal::zet_taal,
+            agenda::agenda_haal_ics,
+            agenda::agenda_caldav_bewaar_wachtwoord,
+            agenda::agenda_caldav_wis_wachtwoord,
+            agenda::agenda_caldav,
             updates::update_status,
             updates::controleer_update,
             updates::installeer_update,

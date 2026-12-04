@@ -4,6 +4,13 @@ on:
     paths:
       - "src/OfficeStudio.tsx"
       - "src/TabBalk.tsx"
+      - "src/yapp*.ts"
+      - "scripts/proef-yapp-editor.mjs"
+      - "scripts/proef-supercloud-samen.mjs"
+      - "scripts/proef-hostagenda.mjs"
+      - "packages/email/src/agenda/hostagenda*.ts"
+      - "src/samen/**"
+      - "scripts/yapp-testsite/**"
       - "src/export/koppeling.ts"
       - "src/export/editorKoppeling.ts"
       - "src/export/**"
@@ -62,6 +69,14 @@ jobs:
         env:
           OOS_TEST_DIST: .local/dist-focus
           OOS_TEST_UIT: .local/tab-focus
+      - name: Edit and reopen a real Y-app private attachment on a disposable Frappe site
+        if: runner.os == 'Linux'
+        run: scripts/yapp-testsite/start.sh .local/dist-focus
+      - name: Verify collaborative editing and read-only room permissions
+        if: runner.os == 'Linux'
+        run: |
+          node scripts/proef-supercloud-samen.mjs .local/dist-focus
+          node scripts/proef-hostagenda.mjs .local/dist-focus
       - name: Combined Writer issues 356, 361, 362 and 363
         run: node scripts/writer-combinatie-proef.mjs .local/dist-focus /
         env:

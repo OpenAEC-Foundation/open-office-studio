@@ -68,6 +68,8 @@
     "selectData": "Gegevens selecteren",
     "layout": "Indeling",
     "titleAndLegend": "Titel en legenda",
+    "location": "Locatie",
+    "moveToOwnSheet": "Naar eigen blad",
     "delete": "Verwijderen",
     "deleteChart": "Grafiek verwijderen",
     "withShortcut": "{{name}} · {{shortcut}}"
@@ -109,6 +111,13 @@
     "horizontalAxis": "Horizontale as",
     "verticalAxis": "Verticale as",
     "secondaryAxis": "Tweede as",
+    "axes": "Assen",
+    "secondaryAxisSeries": "Reeksen op de tweede as",
+    "axisMin": "Minimum",
+    "axisMax": "Maximum",
+    "axisMajorUnit": "Hoofdeenheid",
+    "axisNumberFormat": "Getalnotatie",
+    "axisAutomatic": "Automatisch",
     "format": "Opmaak",
     "legend": "Legenda",
     "gridlines": "Rasterlijnen",
@@ -125,7 +134,13 @@
       "categories_other": "{{n}} categorieën",
       "text": "{{series}} · {{categories}}",
       "withSheet": "{{series}} · {{categories}} · {{sheet}}"
-    }
+    },
+    "colors": "Kleuren",
+    "colorFor": "Kleur van {{name}}",
+    "themeColor": "Themakleur {{color}}",
+    "paletteColor": "Paletkleur {{color}}",
+    "customColor": "Andere kleur voor {{name}}",
+    "colorAutomatic": "Automatisch"
   },
   "legend": {
     "bottom": "Onder",
@@ -183,6 +198,7 @@
     "scatterNeedsNumbers": "Een spreidingsgrafiek heeft getallen als X-waarden nodig in de eerste kolom of rij.",
     "titleTooLong": "Titels mogen hoogstens {{max}} tekens lang zijn.",
     "invalidColor": "Kleur ‘{{color}}’ is geen geldige kleur.",
+    "invalidAxis": "De instellingen van een as kloppen niet: het minimum moet kleiner zijn dan het maximum en de hoofdeenheid groter dan nul.",
     "noNumericColumn": "Geen enkele kolom in het bereik bevat getallen, dus er is niets om te tekenen. Kies een bereik met minstens één kolom getallen, of zet ‘Reeksen in’ op rijen.",
     "noNumericRow": "Geen enkele rij in het bereik bevat getallen, dus er is niets om te tekenen. Kies een bereik met minstens één rij getallen, of zet ‘Reeksen in’ op kolommen.",
     "chooseSeries": "Kies minstens één reeks voor de grafiek.",
@@ -238,8 +254,12 @@
       "noShapeTree": "De dia heeft geen vormenlijst.",
       "chartRemoved": "De grafiek bestaat niet meer in het document.",
       "chartNotFound": "De grafiek is niet gevonden.",
+      "alreadyChartSheet": "Deze grafiek staat al op een eigen blad.",
       "cannotRemove": "Het grafiekobject kan niet worden verwijderd."
     }
+  },
+  "chartSheet": {
+    "noPreview": "Deze grafiek kan hier niet worden getoond."
   },
   "read": {
     "reasons": {
@@ -285,7 +305,7 @@
     "copy": "Grafiek kopiëren",
     "paste": "Grafiek plakken",
     "choose": "Kies een grafiek",
-    "help": "Kopieer de grafiek en de gegevens. Plak in Presentatie met Grafiek plakken of Ctrl+V.",
+    "help": "Kopieer de grafiek en de gegevens. Plak in Tekst of Presentatie met Grafiek plakken of Ctrl+V.",
     "empty": "Dit document bevat geen grafieken.",
     "invalid": "Het klembord bevat geen ondersteunde grafiekkopie.",
     "changed": "Het document is gewijzigd. Kopieer of plak de grafiek opnieuw.",

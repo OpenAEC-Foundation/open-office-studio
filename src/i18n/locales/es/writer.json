@@ -231,6 +231,23 @@
         "roundtripMismatch": "El resultado no coincidía con la versión revisada."
       },
       "formattingReplacements": "Supported character formatting differences appear as a replacement of the same text. Accept the changes for the new formatting or reject them for the old formatting."
+    },
+    "combine": {
+      "open": "Combinar…",
+      "title": "Combinar documentos",
+      "intro": "Elija el original y dos o más copias revisadas. Los cambios de cada revisor aparecen como cambios registrados con su propio nombre en un único documento nuevo.",
+      "copies": "Copias revisadas",
+      "addFiles": "Añadir archivos…",
+      "reviewer": "Revisor de {{name}}",
+      "remove": "Quitar {{name}}",
+      "combine": "Combinar",
+      "resultName": "Cambios combinados",
+      "nothing": "No hay cambios que combinar.",
+      "openResult": "Abrir resultado",
+      "report": "Resultado por archivo:",
+      "skipped": "Omitido.",
+      "differences": "Diferencias con el original: {{number}}.",
+      "conflicts": "Párrafos en los que los cambios no encajaban junto a los de otro revisor y se han omitido: {{number}}."
     }
   },
   "editing": {
@@ -695,6 +712,8 @@
     "title": "Opciones de lista",
     "bulletTemplate": "Viñeta {{symbol}}",
     "bullets": "Viñetas",
+    "customBullet": "Símbolo propio",
+    "pictureBullet": "Imagen como viñeta…",
     "numberFormat": "Formato de número",
     "multilevel": "Lista multinivel",
     "numbering": "Numeración",
@@ -706,13 +725,23 @@
     "startAt": "Iniciar en",
     "restartAt": "Reiniciar en",
     "startValue": "Valor inicial",
+    "indentPerLevel": "Sangría por nivel",
+    "levelPositions": "Posición por nivel",
+    "textIndent": "Sangría del texto",
+    "numberPosition": "Posición del número",
     "reloadNotice": "Un nuevo formato de número o un reinicio se escribe en el archivo. Después, el documento se vuelve a cargar y ya no se pueden deshacer los pasos anteriores.",
     "notAvailable": "Los nuevos formatos de número no están disponibles aquí.",
+    "headings": "Títulos",
+    "numberHeadings": "Numerar títulos",
+    "removeHeadingNumbering": "Quitar la numeración de títulos",
+    "headingsHint": "Vincula una numeración 1 / 1.1 / 1.1.1 a los estilos de título para que cada título quede numerado. Después se vuelve a cargar el documento; los pasos anteriores ya no se pueden deshacer.",
     "errors": {
       "noPreviousList": "No hay ninguna lista anterior que continuar.",
       "unknownFormat": "Formato de lista desconocido.",
       "notInList": "Coloque primero el cursor en una lista para reiniciar la numeración.",
-      "numberingMissing": "La numeración de esta lista no está en el documento."
+      "numberingMissing": "La numeración de esta lista no está en el documento.",
+      "noHeadingStyles": "Este documento no tiene estilos de título que numerar.",
+      "pictureUnsupported": "Elija una imagen PNG, JPEG o GIF."
     }
   },
   "menu": {
@@ -947,6 +976,10 @@
       "updateHint": "Actualizar la tabla de contenido: solo los números de página o toda la tabla",
       "defaultTitle": "Tabla de contenido",
       "shortTitle": "Contenido",
+      "listOfFigures": "Índice de figuras",
+      "listOfTables": "Índice de tablas",
+      "captionListHint": "Una línea por título con su número de página; un índice existente se actualiza",
+      "noCaptions": "No se encontraron títulos. Inserte títulos y actualice el índice.",
       "noHeadings": "No se encontraron títulos. Aplique un estilo de título (Título 1, Título 2 …) a los títulos y actualice la tabla de contenido.",
       "dialog": {
         "title": "Tabla de contenido",
@@ -1070,6 +1103,8 @@
       "tocUpToDate": "La tabla de contenido ya está actualizada.",
       "tocPageNumbersUpdated": "Números de página de la tabla de contenido actualizados",
       "tocUpdated": "Tabla de contenido actualizada",
+      "captionListInserted": "Índice insertado",
+      "captionListUpdated": "Índice actualizado",
       "tocRemoved": "Tabla de contenido quitada",
       "footnoteInserted": "Nota al pie insertada",
       "endnoteInserted": "Nota al final insertada",
@@ -1098,6 +1133,7 @@
       "columnBreakBodyOnly": "Un salto de columna solo se puede insertar en el texto principal.",
       "tocExists": "Este documento ya tiene una tabla de contenido. Use ‘Actualizar tabla’ o quítela primero.",
       "tocBodyOnly": "Una tabla de contenido solo se puede insertar en el texto principal. Coloque el cursor en el texto.",
+      "captionListBodyOnly": "Un índice solo puede colocarse en el texto principal. Coloque el cursor en el texto.",
       "noToc": "Este documento no tiene tabla de contenido.",
       "pageNumberUseCursor": "Para la posición actual, use la inserción en el cursor.",
       "noSectionForPageNumber": "No hay ninguna sección donde colocar el número de página.",
@@ -1635,6 +1671,8 @@
       "alignBottom": "Inferior",
       "alignBottomTip": "Alinear el contenido de la celda en la parte inferior",
       "cellMargins": "Márgenes de celda",
+      "wrap": "Ajuste del texto",
+      "wrapTip": "Hacer que el texto rodee la tabla y elegir la posición de la tabla",
       "sort": "Ordenar",
       "sortTip": "Ordenar filas por una o varias columnas",
       "repeatHeader": "Repetir filas de encabezado",
@@ -1680,6 +1718,16 @@
       "bottom": "Inferior",
       "left": "Izquierdo",
       "right": "Derecho"
+    },
+    "wrap": {
+      "title": "Ajuste del texto alrededor de la tabla",
+      "none": "Ninguno",
+      "around": "Alrededor",
+      "position": "Posición horizontal (respecto al margen)",
+      "left": "Izquierda",
+      "center": "Centrada",
+      "right": "Derecha",
+      "distance": "Distancia al texto adyacente"
     },
     "sort": {
       "title": "Ordenar",

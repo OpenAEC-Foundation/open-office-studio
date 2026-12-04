@@ -14,6 +14,7 @@ import { GrafiekFout } from "../fouten.ts";
 import {
   bewerkGrafiek,
   leesGrafiek,
+  leesThemakleuren,
   lijstGrafieken,
   tabelBijAlinea,
   verwijderGrafiek,
@@ -143,6 +144,7 @@ export function useIngeslotenGrafieken(formaat: "docx" | "pptx") {
         modus="edit"
         begin={gelezen.model}
         waarschuwingen={gelezen.waarschuwingen}
+        themakleuren={leesThemakleuren(bytes)}
         gegevens={{ soort: "blad", raster: rasterUitModel(gelezen.model) }}
         bevestig={async ({ model }) => {
           const editor = formaat === "docx" ? apis.tekst() : null;
@@ -244,7 +246,7 @@ export function GrafiekGroep({ g, uit }: { g: IngeslotenGrafieken; uit?: boolean
         <Knop naam={t("ribbon.editChart")} icoon={Pencil} uit={uit || !g.beschikbaar} doe={g.bewerken} />
         <Knop naam={t("ribbon.allCharts")} icoon={ListTree} uit={!g.beschikbaar} doe={g.alleGrafieken} />
       </div>
-      {g.formaat === "pptx" && <GrafiekOverdracht formaat="pptx" />}
+      <GrafiekOverdracht formaat={g.formaat} tekstBewerkbaar={!uit} />
     </Groep>
   );
 }

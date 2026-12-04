@@ -220,6 +220,23 @@
         "serializationFailed": "The result could not be saved.",
         "roundtripMismatch": "The result did not match the revised version."
       }
+    },
+    "combine": {
+      "open": "合併…",
+      "title": "合併文件",
+      "intro": "選擇原始文件和兩份或更多已審閱的副本。每位審閱者的變更會以其本人的名義作為追蹤修訂出現在一份新文件中。",
+      "copies": "已審閱的副本",
+      "addFiles": "新增檔案…",
+      "reviewer": "{{name}} 的審閱者",
+      "remove": "移除 {{name}}",
+      "combine": "合併",
+      "resultName": "合併的變更",
+      "nothing": "沒有可合併的變更。",
+      "openResult": "開啟結果",
+      "report": "各檔案的結果：",
+      "skipped": "已略過。",
+      "differences": "與原始文件的差異：{{number}}。",
+      "conflicts": "變更無法與其他審閱者的變更並存而被省略的段落：{{number}}。"
     }
   },
   "editing": {
@@ -665,6 +682,8 @@
     "title": "List Options",
     "bulletTemplate": "Bullet {{symbol}}",
     "bullets": "Bullets",
+    "customBullet": "自訂符號",
+    "pictureBullet": "圖片作為項目符號…",
     "numberFormat": "Number format",
     "multilevel": "Multilevel list",
     "numbering": "Numbering",
@@ -676,13 +695,23 @@
     "startAt": "Start at",
     "restartAt": "Restart at",
     "startValue": "Start value",
+    "indentPerLevel": "每層縮排",
+    "levelPositions": "每層位置",
+    "textIndent": "文字縮排",
+    "numberPosition": "編號位置",
     "reloadNotice": "A new number format or restart is written to the file. The document is then reloaded; earlier steps can no longer be undone.",
     "notAvailable": "New number formats are not available here.",
+    "headings": "標題",
+    "numberHeadings": "為標題編號",
+    "removeHeadingNumbering": "移除標題編號",
+    "headingsHint": "將 1 / 1.1 / 1.1.1 編號連結到標題樣式，讓每個標題都有編號。接著文件會重新載入；先前的步驟無法再復原。",
     "errors": {
       "noPreviousList": "There is no previous list to continue.",
       "unknownFormat": "Unknown list format.",
       "notInList": "Place the cursor in a list first to restart numbering.",
-      "numberingMissing": "The numbering of this list is not in the document."
+      "numberingMissing": "The numbering of this list is not in the document.",
+      "noHeadingStyles": "此文件沒有可編號的標題樣式。",
+      "pictureUnsupported": "請選擇 PNG、JPEG 或 GIF 圖片。"
     }
   },
   "menu": {
@@ -917,6 +946,10 @@
       "updateHint": "Update the table of contents: page numbers only or the entire table",
       "defaultTitle": "Table of Contents",
       "shortTitle": "Contents",
+      "listOfFigures": "圖目錄",
+      "listOfTables": "表目錄",
+      "captionListHint": "每個標號一行並附頁碼；現有目錄會更新",
+      "noCaptions": "找不到標號。請插入標號後更新目錄。",
       "noHeadings": "No headings found. Give titles a heading style (Heading 1, Heading 2 …) and update the table of contents.",
       "dialog": {
         "title": "Table of Contents",
@@ -1040,6 +1073,8 @@
       "tocUpToDate": "The table of contents is already up to date.",
       "tocPageNumbersUpdated": "Table of contents page numbers updated",
       "tocUpdated": "Table of contents updated",
+      "captionListInserted": "已插入目錄",
+      "captionListUpdated": "已更新目錄",
       "tocRemoved": "Table of contents removed",
       "footnoteInserted": "Footnote inserted",
       "endnoteInserted": "Endnote inserted",
@@ -1067,6 +1102,7 @@
       "columnBreakBodyOnly": "A column break can only be inserted in the main text.",
       "tocExists": "This document already has a table of contents. Use ‘Update Table’ or remove it first.",
       "tocBodyOnly": "A table of contents can only be inserted in the main text. Place the cursor in the text.",
+      "captionListBodyOnly": "目錄只能放在本文中。請將游標置於本文。",
       "noToc": "This document has no table of contents.",
       "pageNumberUseCursor": "For the current position, use inserting at the cursor.",
       "noSectionForPageNumber": "There is no section to put the page number in.",
@@ -1602,6 +1638,8 @@
       "alignBottom": "Bottom",
       "alignBottomTip": "Align cell contents to the bottom",
       "cellMargins": "Cell Margins",
+      "wrap": "文繞圖",
+      "wrapTip": "讓文字環繞表格並選擇表格的位置",
       "sort": "Sort",
       "sortTip": "Sort rows by one or more columns",
       "repeatHeader": "Repeat Header Rows",
@@ -1636,6 +1674,16 @@
       "bottom": "Bottom",
       "left": "Left",
       "right": "Right"
+    },
+    "wrap": {
+      "title": "表格的文字環繞",
+      "none": "無",
+      "around": "環繞",
+      "position": "水平位置(相對於邊界)",
+      "left": "左",
+      "center": "置中",
+      "right": "右",
+      "distance": "與周圍文字的距離"
     },
     "sort": {
       "title": "Sort",

@@ -322,6 +322,37 @@ function controleerPoster(bytes: Uint8Array) {
   )
     throw new MediaFout("invalidPoster");
 }
+/** Adres van een online video: alleen https, zonder aanmeldgegevens. Er wordt niets opgehaald. */
+export function videoKoppeling(tekst: string) {
+  const adres = tekst.trim();
+  let u: URL | undefined;
+  try {
+    u = new URL(adres);
+  } catch {
+    // Geen geldig adres; hieronder afgewezen.
+  }
+  if (
+    !u ||
+    adres.length > 2048 ||
+    u.protocol !== "https:" ||
+    !u.hostname.includes(".") ||
+    u.username ||
+    u.password
+  )
+    throw new MediaFout("invalidUrl");
+  return u.href;
+}
+/** Koppelt een online video als externe relatie; het pakket bevat alleen het adres en de poster. */
+export function voegVideokoppelingToe(
+  bytes: Uint8Array,
+  index: number,
+  adres: string,
+  poster: Uint8Array,
+  s: MediaInstellingen,
+) {
+  const url = videoKoppeling(adres);
+  return voegToe(bytes, index, url, url, poster, s);
+}
 export function voegMediaToe(
   bytes: Uint8Array,
   index: number,
@@ -330,9 +361,22 @@ export function voegMediaToe(
   poster: Uint8Array,
   s: MediaInstellingen,
 ) {
+  return voegToe(bytes, index, naam, inhoud, poster, s);
+}
+function voegToe(
+  bytes: Uint8Array,
+  index: number,
+  naam: string,
+  inhoud: Uint8Array | string,
+  poster: Uint8Array,
+  s: MediaInstellingen,
+) {
   instellingenGoed(s);
   controleerPoster(poster);
-  const f = mediaFormaat(naam, inhoud),
+  const f =
+      typeof inhoud === "string"
+        ? { soort: "video" as const, ext: "", mime: "" }
+        : mediaFormaat(naam, inhoud),
     p = new Pakket(bytes),
     d = deel(p, index),
     tree = kind(kind(d.root, "cSld"), "spTree");
@@ -347,15 +391,22 @@ export function voegMediaToe(
       1,
       ...zoekAlle(d.root, "cNvPr").map((n) => Number(attr(n, "id")) || 0),
     ) + 1;
-  const path = p.vrijPad(`ppt/media/oos-media#.${f.ext}`);
-  p.schrijf(path, inhoud);
-  p.voegOverrideToe(path, f.mime);
-  const rFile = p.voegRelatieToe(d.pad, `${R}/${f.soort}`, path),
-    rMedia = p.voegRelatieToe(
+  let rFile: string,
+    ingesloten = "";
+  if (typeof inhoud === "string")
+    rFile = p.voegRelatieToe(d.pad, `${R}/video`, inhoud, true);
+  else {
+    const path = p.vrijPad(`ppt/media/oos-media#.${f.ext}`);
+    p.schrijf(path, inhoud);
+    p.voegOverrideToe(path, f.mime);
+    rFile = p.voegRelatieToe(d.pad, `${R}/${f.soort}`, path);
+    const rMedia = p.voegRelatieToe(
       d.pad,
       "http://schemas.microsoft.com/office/2007/relationships/media",
       path,
     );
+    ingesloten = `<p:extLst><p:ext uri="{DAA4B4D4-6D71-4841-9C94-3DE7FCFB9230}"><p14:media xmlns:p14="${P14}" r:embed="${rMedia}">${trimXml(s)}</p14:media></p:ext></p:extLst>`;
+  }
   const image = p.vrijPad("ppt/media/oos-poster#.png");
   p.schrijf(image, poster);
   p.voegOverrideToe(image, "image/png");
@@ -375,7 +426,7 @@ export function voegMediaToe(
     pw = Math.round(iw * schaal),
     ph = Math.round(ih * schaal);
   if (!(w > 0 && h > 0)) throw new MediaFout("invalidSlide");
-  const pic = `<p:pic xmlns:p="${P}" xmlns:a="${A}" xmlns:r="${R}"><p:nvPicPr><p:cNvPr id="${id}" name="${ontsnap(naam)}"><a:hlinkClick r:id="" action="ppaction://media"/></p:cNvPr><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr><a:${f.soort}File r:link="${rFile}"/><p:extLst><p:ext uri="{DAA4B4D4-6D71-4841-9C94-3DE7FCFB9230}"><p14:media xmlns:p14="${P14}" r:embed="${rMedia}">${trimXml(s)}</p14:media></p:ext></p:extLst></p:nvPr></p:nvPicPr><p:blipFill><a:blip r:embed="${rImage}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="${Math.round((w - pw) / 2)}" y="${Math.round((h - ph) / 2)}"/><a:ext cx="${pw}" cy="${ph}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`;
+  const pic = `<p:pic xmlns:p="${P}" xmlns:a="${A}" xmlns:r="${R}"><p:nvPicPr><p:cNvPr id="${id}" name="${ontsnap(naam)}"><a:hlinkClick r:id="" action="ppaction://media"/></p:cNvPr><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr><a:${f.soort}File r:link="${rFile}"/>${ingesloten}</p:nvPr></p:nvPicPr><p:blipFill><a:blip r:embed="${rImage}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="${Math.round((w - pw) / 2)}" y="${Math.round((h - ph) / 2)}"/><a:ext cx="${pw}" cy="${ph}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`;
   const t = kind(d.root, "timing"),
     tn = kind(kind(kind(kind(t, "tnLst"), "par"), "cTn"), "childTnLst"),
     timeId =

@@ -74,6 +74,15 @@ if (process.argv[2] === "--geval") {
     uit.bewerkingNaHeropenen=model.getCellContent(index,p.row,p.column)===invoer;
     const heropendPad=join(MAP,`${naam}.referentie.heropend.xlsx`);await writeFile(heropendPad,model.toXlsx());
     uit.formulesNaHeropenen=vergelijk(verwachtNa,python("scripts/rekenblad_formules.py",[heropendPad,"--opgeslagen"]));
+    // Open ook precies de bytes die de Office-kern heeft geschreven.
+    model.free();
+    model = null;
+    const officeBytes = await readFile(join(MAP, geval.bestand.replace(/\.xlsx$/i, ".bewerkt.xlsx")));
+    model = Model.fromXlsx(officeBytes, naam, "en", "UTC", "en");
+    model.evaluate();
+    const officePad = join(MAP, `${naam}.referentie.office.xlsx`);
+    await writeFile(officePad, model.toXlsx());
+    uit.formulesNaOfficeOpslag = vergelijk(verwachtNa, python("scripts/rekenblad_formules.py", [officePad, "--opgeslagen"]));
     uit.geheugen={rssMiB:Math.round(process.memoryUsage().rss/1048576),toenameMiB:Math.round((process.memoryUsage().rss-geheugenVoor)/1048576)};
     for (const [veld,pad] of [["kenmerkenNoop",noopPad],["kenmerkenBewerkt",bewerktPad]])
       uit[veld]=python("scripts/rekenblad_kenmerken.py",[bron,pad],[0,1]);
@@ -119,7 +128,7 @@ with tarfile.open(sys.argv[1]) as t:
   for (const geval of rapport.gevallen) {
     assert.equal(geval.status,"gemeten",`${geval.naam}: de vergelijking is niet afgerond`);
     assert.equal(geval.bewerkingNaHeropenen,true,`${geval.naam}: de ingevoerde waarde is niet behouden`);
-    for (const fase of ["formulesNaOpenen","formulesNaBewerking","formulesNaHeropenen"])
+    for (const fase of ["formulesNaOpenen","formulesNaBewerking","formulesNaHeropenen","formulesNaOfficeOpslag"])
       assert.deepEqual(geval[fase].afwijkend,[],`${geval.naam} ${fase}: afwijkende referentieberekening`);
   }
   console.log("Vergelijking vastgelegd; afwijkingen zijn onderzoeksresultaten, geen geschiktheidsverklaring.");

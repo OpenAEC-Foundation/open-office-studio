@@ -5,6 +5,8 @@
  * `w:num`. Dat gaat via de pakketroute.
  */
 import { Pakket } from "../../grafieken/pakket.ts";
+import { beeldmaat } from "../afbeelding/logica.ts";
+import { vertaal } from "../stijlen/vertaling.ts";
 import { attr, attrTekst, elementen, kind, kinderen, leesXml, ontsnap, vervang, type XmlElement } from "../../grafieken/xml.ts";
 
 export type NummerNotatie = "decimal" | "lowerLetter" | "upperLetter" | "lowerRoman" | "upperRoman" | "bullet";
@@ -15,6 +17,8 @@ export interface Niveau {
   lvlText: string;
   /** Lettertype voor het teken (opsommingen). */
   font?: string;
+  /** `w:numPicBulletId` van een afbeelding als opsommingsteken; `lvlText` blijft het teken voor wie geen afbeelding toont. */
+  plaatje?: number;
 }
 
 export interface LijstSjabloon {
@@ -22,6 +26,31 @@ export interface LijstSjabloon {
   naam: string;
   soort: "opsomming" | "nummering" | "niveaus";
   niveaus: Niveau[];
+  /** Inspringing per niveau in twips; standaard `INSPRINGING`. */
+  inspringing?: number;
+  /** Eigen maten per niveau (index 0–8); een niveau zonder maat volgt `inspringing`. */
+  maten?: readonly NiveauMaat[];
+}
+
+/** Waar een niveau staat, in twips vanaf de linkermarge. */
+export interface NiveauMaat {
+  /** Waar de tekst begint (`w:left` en de tabstop na het nummer). */
+  tekst: number;
+  /** Waar het nummer of opsommingsteken begint (`w:left` min `w:hanging`). */
+  nummer: number;
+}
+
+/** Standaardinspringing per niveau in twips (1,27 cm). */
+export const INSPRINGING = 720;
+/** Ruimte voor het nummer of teken, links van de tekst (0,63 cm). */
+export const NUMMERRUIMTE = 360;
+
+/** De maten van de negen niveaus bij één inspringing per niveau. */
+export function standaardMaten(inspringing = INSPRINGING): NiveauMaat[] {
+  return Array.from({ length: 9 }, (_, i) => {
+    const tekst = inspringing * (i + 1);
+    return { tekst, nummer: tekst - NUMMERRUIMTE };
+  });
 }
 
 const ROTATIE: NummerNotatie[] = ["decimal", "lowerLetter", "lowerRoman"];
@@ -98,7 +127,14 @@ export const lijstSjablonen: LijstSjabloon[] = [
   { id: "niv:•○▪", naam: "• ○ ▪", soort: "niveaus", niveaus: opsomming("•") },
 ];
 
-export const sjabloon = (id: string) => lijstSjablonen.find((s) => s.id === id);
+/** Een sjabloon uit de lijst, of een opsomming met een eigen teken (`teken:` plus één teken). */
+export function sjabloon(id: string): LijstSjabloon | undefined {
+  const vast = lijstSjablonen.find((s) => s.id === id);
+  if (vast || !id.startsWith("teken:")) return vast;
+  const teken = id.slice(6);
+  if ([...teken].length !== 1 || !teken.trim()) return undefined;
+  return { id, naam: `Opsomming ${teken}`, soort: "opsomming", niveaus: opsomming(teken) };
+}
 
 // --- Voorbeeld en weergave -------------------------------------------------
 
@@ -200,7 +236,12 @@ export function vrijeIds(n: GelezenNummering) {
 
 // --- numbering.xml schrijven ------------------------------------------------
 
-function lvlXml(niveau: Niveau, ilvl: number, start: number) {
+function lvlXml(niveau: Niveau, ilvl: number, start: number, inspringing: number, maat?: NiveauMaat) {
+  // Een eigen maat krijgt ook een tabstop op de tekstpositie: de tekst begint
+  // daar dan ook als het nummer breder is dan de ruimte ervoor.
+  const tekst = maat ? Math.max(0, Math.round(maat.tekst)) : inspringing * (ilvl + 1);
+  const verkeerd = maat ? Math.max(0, tekst - Math.max(0, Math.round(maat.nummer))) : NUMMERRUIMTE;
+  const tabs = maat ? `<w:tabs><w:tab${attrTekst({ "w:val": "num", "w:pos": tekst })}/></w:tabs>` : "";
   const tekens = niveau.font
     ? `<w:rPr><w:rFonts${attrTekst({ "w:ascii": niveau.font, "w:hAnsi": niveau.font, "w:hint": "default" })}/></w:rPr>`
     : "";
@@ -209,8 +250,9 @@ function lvlXml(niveau: Niveau, ilvl: number, start: number) {
     `<w:start${attrTekst({ "w:val": start })}/>` +
     `<w:numFmt${attrTekst({ "w:val": niveau.numFmt })}/>` +
     `<w:lvlText w:val="${ontsnap(niveau.lvlText)}"/>` +
+    (niveau.plaatje === undefined ? "" : `<w:lvlPicBulletId${attrTekst({ "w:val": niveau.plaatje })}/>`) +
     `<w:lvlJc w:val="left"/>` +
-    `<w:pPr><w:ind${attrTekst({ "w:left": 720 * (ilvl + 1), "w:hanging": 360 })}/></w:pPr>` +
+    `<w:pPr>${tabs}<w:ind${attrTekst({ "w:left": tekst, "w:hanging": verkeerd })}/></w:pPr>` +
     tekens +
     `</w:lvl>`
   );
@@ -223,7 +265,7 @@ export function abstractNumXml(s: LijstSjabloon, abstractNumId: number, beginBij
     `<w:abstractNum${attrTekst({ "w:abstractNumId": abstractNumId })}>` +
     `<w:nsid${attrTekst({ "w:val": nsid })}/>` +
     `<w:multiLevelType w:val="${s.soort === "niveaus" ? "multilevel" : "hybridMultilevel"}"/>` +
-    s.niveaus.map((n, i) => lvlXml(n, i, i === 0 ? beginBij : 1)).join("") +
+    s.niveaus.map((n, i) => lvlXml(n, i, i === 0 ? beginBij : 1, s.inspringing ?? INSPRINGING, s.maten?.[i])).join("") +
     `</w:abstractNum>`
   );
 }
@@ -272,11 +314,49 @@ export function voegToe(xml: string, toevoeging: { abstractNum?: string; num: st
   return vervang(xml, vervangingen);
 }
 
+// --- Afbeelding als opsommingsteken -----------------------------------------
+
+const BEELD_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image";
+
+/** Bestandssoort van een afbeelding die als opsommingsteken mag: PNG, JPEG of GIF. */
+export function plaatjeSoort(b: Uint8Array): { extensie: string; type: string } | null {
+  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return { extensie: "png", type: "image/png" };
+  if (b[0] === 0xff && b[1] === 0xd8) return { extensie: "jpeg", type: "image/jpeg" };
+  if (b[0] === 0x47 && b[1] === 0x49 && b[2] === 0x46) return { extensie: "gif", type: "image/gif" };
+  return null;
+}
+
+/** Een `w:numPicBullet` van 9 punt hoog; de breedte volgt de verhouding van de afbeelding. */
+export function numPicBulletXml(id: number, rid: string, maat: { breedte: number; hoogte: number } | null) {
+  const breedte = maat && maat.hoogte > 0 ? Math.max(1, Math.round((90 * maat.breedte) / maat.hoogte) / 10) : 9;
+  return (
+    `<w:numPicBullet${attrTekst({ "w:numPicBulletId": id })}><w:pict>` +
+    `<v:shape xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office"` +
+    `${attrTekst({ id: `_x0000_i${1025 + id}`, style: `width:${breedte}pt;height:9pt`, "o:bullet": "t" })}>` +
+    `<v:imagedata xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"${attrTekst({ "r:id": rid, "o:title": "" })}/>` +
+    `</v:shape></w:pict></w:numPicBullet>`
+  );
+}
+
+/** Zet een `w:numPicBullet` op de plaats die het schema vraagt: vóór alle lijstdefinities. */
+export function voegPlaatjeToe(xml: string, numPicBullet: string) {
+  const wortel = leesXml(xml);
+  const kids = elementen(wortel);
+  const laatste = [...kids].reverse().find((k) => k.lokaal === "numPicBullet");
+  const plek = laatste ? laatste.eind : (kids[0]?.start ?? wortel.inhoudEind);
+  return vervang(xml, [{ start: plek, eind: plek, tekst: numPicBullet }]);
+}
+
+/** Het eerste vrije `w:numPicBulletId`. */
+export function vrijPlaatjeId(xml: string) {
+  return Math.max(-1, ...kinderen(leesXml(xml), "numPicBullet").map((p) => getal(attr(p, "numPicBulletId"), -1))) + 1;
+}
+
 const NUMMERING_TYPE = "application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml";
 const NUMMERING_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering";
 
 /** Pad van numbering.xml via de relatie van document.xml; maakt het onderdeel aan als het ontbreekt. */
-function nummeringPad(pakket: Pakket, aanmaken: boolean) {
+export function nummeringPad(pakket: Pakket, aanmaken: boolean) {
   const rel = pakket.relaties("word/document.xml").find((r) => r.type === NUMMERING_REL && !r.extern);
   if (rel) return Pakket.doelPad("word/document.xml", rel.target);
   if (!aanmaken) return null;
@@ -295,7 +375,15 @@ export function leesNummeringUitPakket(bytes: Uint8Array): GelezenNummering {
 
 export type NummeringWijziging =
   /** Nieuwe lijst volgens een sjabloon, met deze ids. */
-  | { soort: "sjabloon"; sjabloon: LijstSjabloon; numId: number; abstractNumId: number; beginBij?: number }
+  | {
+      soort: "sjabloon";
+      sjabloon: LijstSjabloon;
+      numId: number;
+      abstractNumId: number;
+      beginBij?: number;
+      /** Bytes van een PNG, JPEG of GIF als opsommingsteken van het eerste niveau. */
+      plaatje?: Uint8Array;
+    }
   /** Nieuwe nummering op een bestaande definitie, die opnieuw begint. */
   | { soort: "opnieuw"; numId: number; abstractNumId: number; ilvl: number; beginBij: number };
 
@@ -304,6 +392,23 @@ export function pasNummeringToe(bytes: Uint8Array, w: NummeringWijziging): Uint8
   const pakket = new Pakket(bytes);
   const pad = nummeringPad(pakket, true)!;
   const xml = pakket.heeft(pad) ? pakket.lees(pad) : LEGE_NUMMERING;
+  if (w.soort === "sjabloon" && w.plaatje) {
+    const soort = plaatjeSoort(w.plaatje);
+    if (!soort) throw new Error(vertaal("writer:lists.errors.pictureUnsupported", "Kies een PNG-, JPEG- of GIF-afbeelding."));
+    // De afbeelding komt in word/media; numbering.xml verwijst ernaar met een eigen relatie.
+    const media = pakket.vrijPad(`word/media/image#.${soort.extensie}`);
+    pakket.schrijf(media, w.plaatje);
+    pakket.voegDefaultToe(soort.extensie, soort.type);
+    const rid = pakket.voegRelatieToe(pad, BEELD_REL, media);
+    const id = vrijPlaatjeId(xml);
+    const niveaus = w.sjabloon.niveaus.map((n, i) => (i === 0 ? { ...n, plaatje: id } : n));
+    const metLijst = voegToe(xml, {
+      abstractNum: abstractNumXml({ ...w.sjabloon, niveaus }, w.abstractNumId, w.beginBij ?? 1),
+      num: numXml(w.numId, w.abstractNumId),
+    });
+    pakket.schrijf(pad, voegPlaatjeToe(metLijst, numPicBulletXml(id, rid, beeldmaat(w.plaatje))));
+    return pakket.inpakken();
+  }
   const nieuw =
     w.soort === "sjabloon"
       ? voegToe(xml, { abstractNum: abstractNumXml(w.sjabloon, w.abstractNumId, w.beginBij ?? 1), num: numXml(w.numId, w.abstractNumId) })

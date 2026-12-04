@@ -68,6 +68,8 @@
     "selectData": "เลือกข้อมูล",
     "layout": "เค้าโครง",
     "titleAndLegend": "ชื่อเรื่องและคำอธิบายแผนภูมิ",
+    "location": "ตำแหน่ง",
+    "moveToOwnSheet": "ย้ายไปยังแผ่นงานของตัวเอง",
     "delete": "ลบ",
     "deleteChart": "ลบแผนภูมิ",
     "withShortcut": "{{name}} · {{shortcut}}"
@@ -109,6 +111,13 @@
     "horizontalAxis": "แกนนอน",
     "verticalAxis": "แกนตั้ง",
     "secondaryAxis": "แกนรอง",
+    "axes": "แกน",
+    "secondaryAxisSeries": "ชุดข้อมูลบนแกนทุติยภูมิ",
+    "axisMin": "ค่าต่ำสุด",
+    "axisMax": "ค่าสูงสุด",
+    "axisMajorUnit": "หน่วยหลัก",
+    "axisNumberFormat": "รูปแบบตัวเลข",
+    "axisAutomatic": "อัตโนมัติ",
     "format": "รูปแบบ",
     "legend": "คำอธิบายแผนภูมิ",
     "gridlines": "เส้นตาราง",
@@ -123,7 +132,13 @@
       "categories_other": "{{n}} ประเภท",
       "text": "{{series}} · {{categories}}",
       "withSheet": "{{series}} · {{categories}} · {{sheet}}"
-    }
+    },
+    "colors": "สี",
+    "colorFor": "สีของ {{name}}",
+    "themeColor": "สีของธีม {{color}}",
+    "paletteColor": "สีจากจานสี {{color}}",
+    "customColor": "สีอื่นสำหรับ {{name}}",
+    "colorAutomatic": "อัตโนมัติ"
   },
   "legend": {
     "bottom": "ล่าง",
@@ -181,6 +196,7 @@
     "scatterNeedsNumbers": "แผนภูมิกระจายต้องมีตัวเลขเป็นค่า X ในคอลัมน์หรือแถวแรก",
     "titleTooLong": "ชื่อเรื่องยาวได้สูงสุด {{max}} อักขระ",
     "invalidColor": "สี ‘{{color}}’ ไม่ใช่สีที่ถูกต้อง",
+    "invalidAxis": "การตั้งค่าแกนไม่ถูกต้อง: ค่าต่ำสุดต้องน้อยกว่าค่าสูงสุด และหน่วยหลักต้องมากกว่าศูนย์",
     "noNumericColumn": "ไม่มีคอลัมน์ใดในช่วงที่มีตัวเลข จึงไม่มีอะไรให้พล็อต เลือกช่วงที่มีคอลัมน์ตัวเลขอย่างน้อยหนึ่งคอลัมน์ หรือตั้ง ‘ชุดข้อมูลอยู่ใน’ เป็นแถว",
     "noNumericRow": "ไม่มีแถวใดในช่วงที่มีตัวเลข จึงไม่มีอะไรให้พล็อต เลือกช่วงที่มีแถวตัวเลขอย่างน้อยหนึ่งแถว หรือตั้ง ‘ชุดข้อมูลอยู่ใน’ เป็นคอลัมน์",
     "chooseSeries": "เลือกชุดข้อมูลอย่างน้อยหนึ่งชุดสำหรับแผนภูมิ",
@@ -236,8 +252,12 @@
       "noShapeTree": "สไลด์ไม่มีแผนผังรูปร่าง",
       "chartRemoved": "แผนภูมิไม่มีอยู่ในเอกสารแล้ว",
       "chartNotFound": "ไม่พบแผนภูมิ",
+      "alreadyChartSheet": "แผนภูมินี้อยู่ในแผ่นงานของตัวเองอยู่แล้ว",
       "cannotRemove": "ไม่สามารถเอาวัตถุแผนภูมิออกได้"
     }
+  },
+  "chartSheet": {
+    "noPreview": "ไม่สามารถแสดงแผนภูมินี้ที่นี่ได้"
   },
   "read": {
     "reasons": {

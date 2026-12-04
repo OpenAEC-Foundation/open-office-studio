@@ -130,7 +130,7 @@ export interface OpenKenmerken {
    * `engine`: eigen formaat rechtstreeks in de editor; `conversie`: via de
    * kantoorruntime omgezet; `import`: door de app zelf omgezet (tekst, CSV).
    */
-  route: "engine" | "conversie" | "import";
+  route: "engine" | "conversie" | "native-odf" | "import";
   /** Extensie van het geopende bestand. */
   bronformaat: string;
   /** Aanvullende regels van een eigen omzetting of van de macro-afhandeling. */
@@ -141,7 +141,9 @@ export interface OpenKenmerken {
 export function openRapport(kenmerken: OpenKenmerken): Rapport | null {
   const { soort, route } = kenmerken;
   const regels: Rapportregel[] = [];
-  if (route === "conversie") {
+  if (route === "native-odf") {
+    regels.push({ id: OMZETTING_ID, onderdeel: t("report.parts.conversion"), gevolg: t("report.nativeOdf") });
+  } else if (route === "conversie") {
     regels.push({
       id: OMZETTING_ID,
       onderdeel: t("report.parts.conversion"),
@@ -185,7 +187,7 @@ export function openRapport(kenmerken: OpenKenmerken): Rapport | null {
       ? namen.length
         ? t("report.head.conversionWithItems", { items })
         : t("report.head.conversion")
-      : route === "import"
+      : route === "import" || route === "native-odf"
         ? namen.length
           ? t("report.head.importWithItems", { format: soort, items })
           : t("report.head.import", { format: soort })
@@ -230,7 +232,7 @@ export interface OpslaanKenmerken {
   soort: Soort;
   formaat: Uitvoerformaat;
   /** De route waarlangs het formaat gemaakt wordt; null: niet beschikbaar. */
-  route: "engine" | "runtime" | "afdrukken" | "tekst" | "html" | null;
+  route: "native-odf" | "engine" | "runtime" | "afdrukken" | "tekst" | "html" | null;
   risicos: readonly Risico[];
   macros?: boolean;
   /** Was het origineel versleuteld en wordt nu onversleuteld opgeslagen? */
@@ -272,7 +274,9 @@ export function opslagRapport(kenmerken: OpslaanKenmerken): Rapport | null {
       : route === "runtime" && BEWERKBAAR.has(formaat.groep)
         ? "conversie"
         : null;
-  if (opgeslagenRoute) {
+  if (route === "native-odf") {
+    regels.push({ onderdeel: t("report.parts.conversion"), gevolg: t("report.nativeOdf") });
+  } else if (opgeslagenRoute) {
     // In de vaste legacy-corpusproef verdwijnt bij DOC-export een bewerkbaar
     // PPTX-object (vier objecten worden drie); de voorbeeldafbeelding blijft.
     // Deze meting geldt voor DOC, niet voor alle runtime-uitvoerformaten.
