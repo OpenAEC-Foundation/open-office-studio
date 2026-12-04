@@ -1,0 +1,3 @@
+# Driver CLI precondition: original consumer47345595094 remainsFAIL
+
+Full253751-byte proof and every original member/CRC/hash retained. OwnedAPT config, update, exactcandidatepolicy, declared/baseline dependencies includingzenity, Pillow and cargo install tauri-driver2.1.0 all exited0. The installed tool rejected --version with exit1 and explicit usage. No privateDEB install, SDK, app or native arm ran; scope closed. This is a QA version-query mismatch, not a product403 result. The smallest correction must qualify the successful locked ownroot install plus exact cargo install --list/root/binary identity and supported help, never accept an arbitrary nonzero version call. No automatic retry or authority follows.
