@@ -198,7 +198,7 @@ describe.skipIf(!bin)("Desktop OpenDocument zonder conversieprogramma", () => {
     const saved = await bewaar("odt","docx",opened,"two-indexes");
     const indexes = zoekAlle(leesXml(strFromU8(unzipSync(saved)["content.xml"])),"table-of-content");
     expect(indexes).toHaveLength(2);
-    expect(new Set(indexes.map(i => attr(i,"name"))).size).toBe(2);
+    expect(indexes.map(i => attr(i,"name"))).toEqual(["First index","Second index"]);
     expect(indexes.map(i => tekstVan(zoekAlle(i,"index-title-template")[0]))).toEqual(["First index","Second index"]);
     const reopened = await open("odt",saved);
     expect(zoekAlle(leesXml(strFromU8(unzipSync(reopened)["word/document.xml"])),"docPartGallery").filter(g => attr(g,"val")==="Table of Contents")).toHaveLength(2);

@@ -30,6 +30,7 @@ const leiders = { punt: ".", streep: "-", lijn: "_", geen: "" };
 export interface InhoudOverdracht {
   marker: string;
   ankers?: string[];
+  naam?: string;
   opties: InhoudOpties;
   regels: (Kop & { anker?: string })[];
 }
@@ -105,7 +106,8 @@ export function bereidDocxInhoud(z: Pakket): InhoudOverdracht | undefined {
     ankers.push(naam);
   }
   z.schrijf(d.pad, vervang(d.xml, wijzigingen));
-  return { marker, opties: toc.opties, regels, ankers };
+  const naam = attr(kind(kind(toc.sdt, "sdtPr"), "alias"), "val");
+  return { marker, opties: toc.opties, regels, ankers, naam };
 }
 
 function odfTekst(xml: string) {
@@ -125,8 +127,10 @@ export function schrijfOdtInhoud(xml: string, bron: InhoudOverdracht): string {
   if (plekken.length !== 1)
     throw new Error("Could not locate the table of contents after conversion");
   const namen = new Set(kinderen(lichaam, "table-of-content").map(e => attrNs(e, T, "name")));
-  let naam = "Table of Contents";
-  for (let i = 2; namen.has(naam); i++) naam = "Table of Contents " + i;
+  const basisNaam = bron.naam || "Table of Contents";
+  let naam = basisNaam;
+  for (let i = 2; namen.has(naam); i++) naam = basisNaam + " " + i;
+  naam = ontsnap(naam);
   // A distinct automatic paragraph style for each outline level keeps the
   // cache readable by external applications and the level recoverable on import.
   const root = lichaam.ouder!.ouder!;
@@ -287,7 +291,7 @@ export function bereidOdtInhoud(xml: string) {
         tekst: `<text:p xmlns:text="${T}">${marker}</text:p>`,
       },
     ]),
-    inhoud: { marker, opties, regels },
+    inhoud: { marker, opties, regels, naam: attrNs(toc, T, "name") },
   };
 }
 
@@ -298,5 +302,5 @@ export function herstelDocxInhoud(bytes: Uint8Array, bron: InhoudOverdracht) {
       .length !== 1
   )
     throw new Error("Could not locate the table of contents after conversion");
-  return voegInhoudsopgaveIn(bytes, bron.marker, bron.regels, bron.opties, true);
+  return voegInhoudsopgaveIn(bytes, bron.marker, bron.regels, bron.opties, { naam: bron.naam });
 }
