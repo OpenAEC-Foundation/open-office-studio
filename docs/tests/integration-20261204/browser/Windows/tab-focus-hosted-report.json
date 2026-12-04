@@ -1,0 +1,52 @@
+{
+  "codepoint": "36fc502dd61045626b98f22cfc6bb30a0da55dec",
+  "dirty": false,
+  "sourceHashes": {
+    "src/OfficeStudio.tsx": "d4e09897ad78f7f91f1d0df98c15ed878b0198ebe9d451a716213d136b06e4cb",
+    "src/TabBalk.tsx": "ce01ac4e8ab22b0232696cdc6cdd483e56ed83796384f5b87c3f7f4df00ebeb8",
+    "src/export/koppeling.ts": "483524678891a212e616b40e5b7aae9d54a128cf83149292aae6e2ce853610ec",
+    "src/export/editorKoppeling.ts": "484cc7d52c80dcc784933c4581a7521830df937fb90c3ae428bdd1a48a18adc6"
+  },
+  "platform": "win32",
+  "browser": "151.0.7922.34",
+  "route": "/office/",
+  "cases": [
+    {
+      "name": "Writer: mouse tab → Undo/Redo, same active tab, independent histories",
+      "passed": true
+    },
+    {
+      "name": "Writer controls: keyboard activation, ribbon Undo and canvas focus",
+      "passed": true
+    },
+    {
+      "name": "Spreadsheet: mouse activation preserves cell history",
+      "passed": true
+    },
+    {
+      "name": "Writer: tab switches preserve the caret and do not create history",
+      "passed": true
+    },
+    {
+      "name": "Search input retains focus and local Undo after a mouse tab switch",
+      "passed": true
+    },
+    {
+      "name": "Formula input keeps its existing Undo behavior and committed cell",
+      "passed": true
+    },
+    {
+      "name": "Presentation: ribbon slide insertion then mouse activation and notes-local Undo",
+      "passed": true
+    },
+    {
+      "name": "Modal input keeps local Undo; document history remains untouched",
+      "passed": true
+    },
+    {
+      "name": "Ctrl+Tab, Shift+Tab and F6 retain document focus; arrows retain tab focus",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

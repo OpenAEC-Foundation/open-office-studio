@@ -26,3 +26,13 @@ Native follow-ups will, where appropriate, use the existing signed release **202
 - Linux: existing owner prepares the missing bounded native chord edit/save/reopen case, without repeating the old full word-delete matrix.
 
 No new native host, app installation, app build or live feedback submission had started at this intake checkpoint. Each concrete consumer needs exact review/input binding/allocation before execution. Finished reviewed fixes may be collected into one bounded integration round; separate independently testable issues retain their own scopes and owners. Existing branches/PRs/history and required checks remain intact.
+
+## Additional reused browser evidence
+
+Existing Office browser run **47273667509**, attempt1, uses the same tested source `36fc502d` and identical complete current tree `5b5cdd84`. All three host jobs succeeded. Original proof archives Linux15813566446, Windows15812814278 and macOS15812796324 were downloaded once and whole-SHA verified; exact original files remain locally retained. `browser-evidence-audit.json` joins the original source hashes (including explicit Windows CRLF checkout equivalence), production build receipts and all child report hashes.
+
+The reports record **54 passing tab/history cases** over `/` and supported `/office/`, Chromium151.0.7922.34 on the three host OSes, plus **24 assigned Writer issue runs** (#356/#361/#362/#363) with exit0/no signal. These are bounded browser results, not native Windows/macOS editing or WebKit/Safari/Firefox acceptance. Complete emitted frontend archives were not downloaded/rehashed by this audit; the retained receipt/API/report bindings are described precisely. No new browser test, frontend build or local server was started here.
+
+## Latest user direction
+
+After this bounded work, prepare a recognizable controlled test build. The user conditionally permits a main merge only when a necessary product correction is finished, tested and useful. The current synchronized integration already has exactly main's tree, so it needs no main merge. QA-only consumers and experimental observer changes are not product fixes and will not be merged blindly. This instruction does not authorize a tag, release, prerelease, publication or backend deployment. The 16:00 hard stop remains.
