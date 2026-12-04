@@ -3,6 +3,7 @@
 ## Samenwerken via pull requests
 
 - De ontwikkelaar en de agents leveren wijzigingen via een PR naar `main`. Controleer vóór de start wie het issue behandelt en welke PR's er al zijn. Wijs het issue toe of vermeld de eigenaar in het issue als meerdere mensen hetzelfde account gebruiken.
+- Haal bij iedere nieuwe taak eerst de actuele `origin/main` op en maak daarvan een eigen taakbranch, bijvoorbeeld `codex/issue-403-pptx-save`. Sla bestaand werk vooraf veilig op in de eigen branch; overschrijf of reset geen bestaand werk. Werk een lokale `main` alleen met een fast-forward bij. Houd lopende taakbranches intact en neem nieuwe `main`-wijzigingen daarin alleen gecontroleerd op, met de relevante hercontroles.
 - De Tauri-agent bundelt waar zinvol ongeveer tien samenhangende issues per PR. Een kleine zelfstandige fix kan een eigen PR krijgen. Het parallelle native Rust-traject volgt zijn eigen planning.
 - Test de wijzigingen eerst lokaal op Linux. Maak de PR reviewklaar als de bundel is getest. Beschrijf de wijzigingen, het testbewijs en wat nog openstaat. Gebruik `Closes #…` voor afgeronde issues en `Refs #…` voor deelwerk.
 - De agent beoordeelt PR's van de ontwikkelaar en verwerkt reviewfeedback op eigen PR's. Merge zodra de review is afgerond, de PR correct op de actuele `main` kan worden gemergd en de toepasselijke checks op de laatste PR-commit groen zijn.
