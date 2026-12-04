@@ -1,0 +1,770 @@
+{
+  "lossReason": null,
+  "enabled": true,
+  "complete": true,
+  "schema": "issue403-save-trace-v1",
+  "rows": [
+    {
+      "at": 1581,
+      "fields": {
+        "handle": "o1"
+      },
+      "seq": 1,
+      "stage": "editor.ready",
+      "owner": "o2"
+    },
+    {
+      "at": 2555,
+      "fields": {
+        "route": "terugschrijven",
+        "tabId": 1
+      },
+      "seq": 2,
+      "stage": "shell.save.enter",
+      "owner": "o3"
+    },
+    {
+      "at": 2556,
+      "fields": {
+        "serializer": "o4",
+        "documentId": 1,
+        "busy": false
+      },
+      "seq": 3,
+      "stage": "storage.request",
+      "owner": "o3"
+    },
+    {
+      "at": 2556,
+      "fields": {},
+      "seq": 4,
+      "stage": "storage.prepare.enter",
+      "owner": "o3"
+    },
+    {
+      "at": 2571,
+      "fields": {},
+      "seq": 5,
+      "stage": "storage.prepare.exit",
+      "owner": "o3"
+    },
+    {
+      "at": 2571,
+      "fields": {
+        "documentId": 1,
+        "revisie": 0
+      },
+      "seq": 6,
+      "stage": "storage.serialize.enter",
+      "owner": "o3"
+    },
+    {
+      "at": 2571,
+      "fields": {
+        "handle": "o5"
+      },
+      "seq": 7,
+      "stage": "editor.flush.enter",
+      "owner": "o6"
+    },
+    {
+      "at": 2571,
+      "fields": {},
+      "seq": 8,
+      "stage": "editor.flush.exit",
+      "owner": "o6"
+    },
+    {
+      "at": 2571,
+      "fields": {},
+      "seq": 9,
+      "stage": "editor.save.enter",
+      "owner": "o6"
+    },
+    {
+      "at": 2571,
+      "fields": {
+        "document": "o7",
+        "disposed": false,
+        "renderer": "o8"
+      },
+      "seq": 10,
+      "stage": "sdk.save.enter",
+      "owner": "o1"
+    },
+    {
+      "at": 2578,
+      "fields": {
+        "bytes": 28244
+      },
+      "seq": 11,
+      "stage": "sdk.save.exit",
+      "owner": "o1"
+    },
+    {
+      "at": 2578,
+      "fields": {
+        "bytes": 28244
+      },
+      "seq": 12,
+      "stage": "editor.save.exit",
+      "owner": "o6"
+    },
+    {
+      "at": 2581,
+      "fields": {
+        "bytes": 28244
+      },
+      "seq": 13,
+      "stage": "editor.postprocess.exit",
+      "owner": "o6"
+    },
+    {
+      "at": 2581,
+      "fields": {
+        "bytes": 28244
+      },
+      "seq": 14,
+      "stage": "storage.serialize.exit",
+      "owner": "o3"
+    },
+    {
+      "at": 2581,
+      "fields": {},
+      "seq": 15,
+      "stage": "storage.write.enter",
+      "owner": "o3"
+    },
+    {
+      "at": 2581,
+      "fields": {
+        "bytes": 28244,
+        "tabId": 1
+      },
+      "seq": 16,
+      "stage": "shell.write.callback",
+      "owner": "o3"
+    },
+    {
+      "at": 2599,
+      "fields": {
+        "bytes": 28244,
+        "ext": "pptx"
+      },
+      "seq": 17,
+      "stage": "native.write.enter",
+      "owner": "o9"
+    },
+    {
+      "at": 2610,
+      "fields": {
+        "status": "opgeslagen"
+      },
+      "seq": 18,
+      "stage": "native.write.exit",
+      "owner": "o9"
+    },
+    {
+      "at": 2610,
+      "fields": {
+        "status": "opgeslagen"
+      },
+      "seq": 19,
+      "stage": "storage.write.exit",
+      "owner": "o3"
+    },
+    {
+      "at": 2610,
+      "fields": {
+        "currentDocumentId": 1,
+        "documentId": 1
+      },
+      "seq": 20,
+      "stage": "storage.finish",
+      "owner": "o3"
+    },
+    {
+      "at": 2610,
+      "fields": {
+        "status": "afgerond",
+        "tabId": 1
+      },
+      "seq": 21,
+      "stage": "shell.save.exit",
+      "owner": "o3"
+    },
+    {
+      "at": 2664,
+      "fields": {
+        "handle": "o5",
+        "origin": "local"
+      },
+      "seq": 22,
+      "stage": "editor.update",
+      "owner": "o6"
+    },
+    {
+      "at": 2765,
+      "fields": {
+        "route": "terugschrijven",
+        "tabId": 1
+      },
+      "seq": 23,
+      "stage": "shell.save.enter",
+      "owner": "o3"
+    },
+    {
+      "at": 2765,
+      "fields": {
+        "serializer": "o4",
+        "documentId": 1,
+        "busy": false
+      },
+      "seq": 24,
+      "stage": "storage.request",
+      "owner": "o3"
+    },
+    {
+      "at": 2765,
+      "fields": {},
+      "seq": 25,
+      "stage": "storage.prepare.enter",
+      "owner": "o3"
+    },
+    {
+      "at": 2782,
+      "fields": {},
+      "seq": 26,
+      "stage": "storage.prepare.exit",
+      "owner": "o3"
+    },
+    {
+      "at": 2782,
+      "fields": {
+        "documentId": 1,
+        "revisie": 2
+      },
+      "seq": 27,
+      "stage": "storage.serialize.enter",
+      "owner": "o3"
+    },
+    {
+      "at": 2782,
+      "fields": {
+        "handle": "o5"
+      },
+      "seq": 28,
+      "stage": "editor.flush.enter",
+      "owner": "o6"
+    },
+    {
+      "at": 2782,
+      "fields": {},
+      "seq": 29,
+      "stage": "editor.flush.exit",
+      "owner": "o6"
+    },
+    {
+      "at": 2782,
+      "fields": {},
+      "seq": 30,
+      "stage": "editor.save.enter",
+      "owner": "o6"
+    },
+    {
+      "at": 2782,
+      "fields": {
+        "document": "o7",
+        "disposed": false,
+        "renderer": "o8"
+      },
+      "seq": 31,
+      "stage": "sdk.save.enter",
+      "owner": "o1"
+    },
+    {
+      "at": 2792.0000000000005,
+      "fields": {
+        "bytes": 28246
+      },
+      "seq": 32,
+      "stage": "sdk.save.exit",
+      "owner": "o1"
+    },
+    {
+      "at": 2792.0000000000005,
+      "fields": {
+        "bytes": 28246
+      },
+      "seq": 33,
+      "stage": "editor.save.exit",
+      "owner": "o6"
+    },
+    {
+      "at": 2794,
+      "fields": {
+        "bytes": 28246
+      },
+      "seq": 34,
+      "stage": "editor.postprocess.exit",
+      "owner": "o6"
+    },
+    {
+      "at": 2794,
+      "fields": {
+        "bytes": 28246
+      },
+      "seq": 35,
+      "stage": "storage.serialize.exit",
+      "owner": "o3"
+    },
+    {
+      "at": 2794,
+      "fields": {},
+      "seq": 36,
+      "stage": "storage.write.enter",
+      "owner": "o3"
+    },
+    {
+      "at": 2794,
+      "fields": {
+        "bytes": 28246,
+        "tabId": 1
+      },
+      "seq": 37,
+      "stage": "shell.write.callback",
+      "owner": "o3"
+    },
+    {
+      "at": 2810,
+      "fields": {
+        "bytes": 28246,
+        "ext": "pptx"
+      },
+      "seq": 38,
+      "stage": "native.write.enter",
+      "owner": "o9"
+    },
+    {
+      "at": 2824,
+      "fields": {
+        "status": "opgeslagen"
+      },
+      "seq": 39,
+      "stage": "native.write.exit",
+      "owner": "o9"
+    },
+    {
+      "at": 2824,
+      "fields": {
+        "status": "opgeslagen"
+      },
+      "seq": 40,
+      "stage": "storage.write.exit",
+      "owner": "o3"
+    },
+    {
+      "at": 2824,
+      "fields": {
+        "currentDocumentId": 1,
+        "documentId": 1
+      },
+      "seq": 41,
+      "stage": "storage.finish",
+      "owner": "o3"
+    },
+    {
+      "at": 2824,
+      "fields": {
+        "status": "afgerond",
+        "tabId": 1
+      },
+      "seq": 42,
+      "stage": "shell.save.exit",
+      "owner": "o3"
+    },
+    {
+      "at": 2890,
+      "fields": {
+        "handle": "o5",
+        "origin": "local"
+      },
+      "seq": 43,
+      "stage": "editor.update",
+      "owner": "o6"
+    },
+    {
+      "at": 2967,
+      "fields": {
+        "route": "terugschrijven",
+        "tabId": 1
+      },
+      "seq": 44,
+      "stage": "shell.save.enter",
+      "owner": "o3"
+    },
+    {
+      "at": 2967,
+      "fields": {
+        "serializer": "o4",
+        "documentId": 1,
+        "busy": false
+      },
+      "seq": 45,
+      "stage": "storage.request",
+      "owner": "o3"
+    },
+    {
+      "at": 2967,
+      "fields": {},
+      "seq": 46,
+      "stage": "storage.prepare.enter",
+      "owner": "o3"
+    },
+    {
+      "at": 2979,
+      "fields": {},
+      "seq": 47,
+      "stage": "storage.prepare.exit",
+      "owner": "o3"
+    },
+    {
+      "at": 2979,
+      "fields": {
+        "documentId": 1,
+        "revisie": 4
+      },
+      "seq": 48,
+      "stage": "storage.serialize.enter",
+      "owner": "o3"
+    },
+    {
+      "at": 2979,
+      "fields": {
+        "handle": "o5"
+      },
+      "seq": 49,
+      "stage": "editor.flush.enter",
+      "owner": "o6"
+    },
+    {
+      "at": 2979,
+      "fields": {},
+      "seq": 50,
+      "stage": "editor.flush.exit",
+      "owner": "o6"
+    },
+    {
+      "at": 2979,
+      "fields": {},
+      "seq": 51,
+      "stage": "editor.save.enter",
+      "owner": "o6"
+    },
+    {
+      "at": 2979,
+      "fields": {
+        "document": "o7",
+        "disposed": false,
+        "renderer": "o8"
+      },
+      "seq": 52,
+      "stage": "sdk.save.enter",
+      "owner": "o1"
+    },
+    {
+      "at": 2982,
+      "fields": {
+        "bytes": 28244
+      },
+      "seq": 53,
+      "stage": "sdk.save.exit",
+      "owner": "o1"
+    },
+    {
+      "at": 2982,
+      "fields": {
+        "bytes": 28244
+      },
+      "seq": 54,
+      "stage": "editor.save.exit",
+      "owner": "o6"
+    },
+    {
+      "at": 2983,
+      "fields": {
+        "bytes": 28244
+      },
+      "seq": 55,
+      "stage": "editor.postprocess.exit",
+      "owner": "o6"
+    },
+    {
+      "at": 2983,
+      "fields": {
+        "bytes": 28244
+      },
+      "seq": 56,
+      "stage": "storage.serialize.exit",
+      "owner": "o3"
+    },
+    {
+      "at": 2983,
+      "fields": {},
+      "seq": 57,
+      "stage": "storage.write.enter",
+      "owner": "o3"
+    },
+    {
+      "at": 2983,
+      "fields": {
+        "bytes": 28244,
+        "tabId": 1
+      },
+      "seq": 58,
+      "stage": "shell.write.callback",
+      "owner": "o3"
+    },
+    {
+      "at": 2995,
+      "fields": {
+        "bytes": 28244,
+        "ext": "pptx"
+      },
+      "seq": 59,
+      "stage": "native.write.enter",
+      "owner": "o9"
+    },
+    {
+      "at": 3009,
+      "fields": {
+        "status": "opgeslagen"
+      },
+      "seq": 60,
+      "stage": "native.write.exit",
+      "owner": "o9"
+    },
+    {
+      "at": 3009,
+      "fields": {
+        "status": "opgeslagen"
+      },
+      "seq": 61,
+      "stage": "storage.write.exit",
+      "owner": "o3"
+    },
+    {
+      "at": 3009,
+      "fields": {
+        "currentDocumentId": 1,
+        "documentId": 1
+      },
+      "seq": 62,
+      "stage": "storage.finish",
+      "owner": "o3"
+    },
+    {
+      "at": 3009,
+      "fields": {
+        "status": "afgerond",
+        "tabId": 1
+      },
+      "seq": 63,
+      "stage": "shell.save.exit",
+      "owner": "o3"
+    },
+    {
+      "at": 3102,
+      "fields": {
+        "handle": "o5",
+        "origin": "local"
+      },
+      "seq": 64,
+      "stage": "editor.update",
+      "owner": "o6"
+    },
+    {
+      "at": 3212,
+      "fields": {
+        "route": "terugschrijven",
+        "tabId": 1
+      },
+      "seq": 65,
+      "stage": "shell.save.enter",
+      "owner": "o3"
+    },
+    {
+      "at": 3212,
+      "fields": {
+        "serializer": "o4",
+        "documentId": 1,
+        "busy": false
+      },
+      "seq": 66,
+      "stage": "storage.request",
+      "owner": "o3"
+    },
+    {
+      "at": 3212,
+      "fields": {},
+      "seq": 67,
+      "stage": "storage.prepare.enter",
+      "owner": "o3"
+    },
+    {
+      "at": 3229,
+      "fields": {},
+      "seq": 68,
+      "stage": "storage.prepare.exit",
+      "owner": "o3"
+    },
+    {
+      "at": 3229,
+      "fields": {
+        "documentId": 1,
+        "revisie": 6
+      },
+      "seq": 69,
+      "stage": "storage.serialize.enter",
+      "owner": "o3"
+    },
+    {
+      "at": 3229,
+      "fields": {
+        "handle": "o5"
+      },
+      "seq": 70,
+      "stage": "editor.flush.enter",
+      "owner": "o6"
+    },
+    {
+      "at": 3229,
+      "fields": {},
+      "seq": 71,
+      "stage": "editor.flush.exit",
+      "owner": "o6"
+    },
+    {
+      "at": 3229,
+      "fields": {},
+      "seq": 72,
+      "stage": "editor.save.enter",
+      "owner": "o6"
+    },
+    {
+      "at": 3229,
+      "fields": {
+        "document": "o7",
+        "disposed": false,
+        "renderer": "o8"
+      },
+      "seq": 73,
+      "stage": "sdk.save.enter",
+      "owner": "o1"
+    },
+    {
+      "at": 3236,
+      "fields": {
+        "bytes": 28246
+      },
+      "seq": 74,
+      "stage": "sdk.save.exit",
+      "owner": "o1"
+    },
+    {
+      "at": 3236,
+      "fields": {
+        "bytes": 28246
+      },
+      "seq": 75,
+      "stage": "editor.save.exit",
+      "owner": "o6"
+    },
+    {
+      "at": 3237,
+      "fields": {
+        "bytes": 28246
+      },
+      "seq": 76,
+      "stage": "editor.postprocess.exit",
+      "owner": "o6"
+    },
+    {
+      "at": 3237,
+      "fields": {
+        "bytes": 28246
+      },
+      "seq": 77,
+      "stage": "storage.serialize.exit",
+      "owner": "o3"
+    },
+    {
+      "at": 3237,
+      "fields": {},
+      "seq": 78,
+      "stage": "storage.write.enter",
+      "owner": "o3"
+    },
+    {
+      "at": 3237,
+      "fields": {
+        "bytes": 28246,
+        "tabId": 1
+      },
+      "seq": 79,
+      "stage": "shell.write.callback",
+      "owner": "o3"
+    },
+    {
+      "at": 3253,
+      "fields": {
+        "bytes": 28246,
+        "ext": "pptx"
+      },
+      "seq": 80,
+      "stage": "native.write.enter",
+      "owner": "o9"
+    },
+    {
+      "at": 3265,
+      "fields": {
+        "status": "opgeslagen"
+      },
+      "seq": 81,
+      "stage": "native.write.exit",
+      "owner": "o9"
+    },
+    {
+      "at": 3265,
+      "fields": {
+        "status": "opgeslagen"
+      },
+      "seq": 82,
+      "stage": "storage.write.exit",
+      "owner": "o3"
+    },
+    {
+      "at": 3265,
+      "fields": {
+        "currentDocumentId": 1,
+        "documentId": 1
+      },
+      "seq": 83,
+      "stage": "storage.finish",
+      "owner": "o3"
+    },
+    {
+      "at": 3265,
+      "fields": {
+        "status": "afgerond",
+        "tabId": 1
+      },
+      "seq": 84,
+      "stage": "shell.save.exit",
+      "owner": "o3"
+    }
+  ],
+  "stopped": false,
+  "lost": 0,
+  "bytes": 7797
+}
