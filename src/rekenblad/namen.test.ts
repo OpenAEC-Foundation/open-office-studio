@@ -456,3 +456,33 @@ describe("naamregels en aanvulkandidaten", () => {
     expect(lijst).toHaveLength(6);
   });
 });
+
+it("slaat een kop-tot-voetdefinitie als groeiende tabelkolom op (#376)", async () => {
+  const { nieuweTabelkeuze, schrijfTabel } = await import("./tabellen");
+  const { h: basis } = boek();
+  basis.editCells(0, [
+    { row: 0, col: 0, input: "Cost" }, { row: 0, col: 1, input: "Count" },
+    { row: 1, col: 0, input: "4" }, { row: 2, col: 0, input: "8" },
+    { row: 1, col: 1, input: "2" }, { row: 2, col: 1, input: "3" },
+  ]);
+  const config = { ...nieuweTabelkeuze("A1:B3", "Budget"), totaal: true };
+  const h = xlsx.openWorkbook(schrijfTabel(basis.save(), 0, null, config));
+  boeken.push(h);
+  const api = {handle: h, version: async () => h.version(), commands: {getState: () => ({enabled:true})}} as unknown as XlsxEditorApi;
+  await bewaarNaam(api, naam("Costs", "A(header+1):A(footer-1)"));
+  await bewaarNaam(api, naam("BothColumns", "A(header+1):B(footer-1)"));
+  await expect(bewaarNaam(api, naam("Outside", "Z(header+1):Z(footer-1)"))).rejects.toThrow();
+  expect(namenLijst(api).find(n => n.naam === "Costs")?.verwijzing).toBe("Budget[Cost]");
+  h.editCell(0,0,4,"=SUM(Costs)");
+  h.editCell(0,1,4,"=SUM(BothColumns)");
+  expect(inhoud(h,"E1")).toEqual({kind:"number",value:12});
+  expect(inhoud(h,"E2")).toEqual({kind:"number",value:17});
+  const groter = xlsx.openWorkbook(schrijfTabel(h.save(),0,1,{...config,ref:"A1:B5",stijl:"existing"}));
+  boeken.push(groter);
+  groter.editCell(0,3,0,"5");
+  groter.editCell(0,3,1,"1");
+  const opnieuw = xlsx.openWorkbook(groter.save());
+  boeken.push(opnieuw);
+  expect(inhoud(opnieuw,"E1")).toEqual({kind:"number",value:17});
+  expect(inhoud(opnieuw,"E2")).toEqual({kind:"number",value:23});
+});

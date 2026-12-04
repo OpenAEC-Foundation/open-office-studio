@@ -695,15 +695,15 @@ function tabelRegio(api: XlsxEditorApi, tekst: string) {
 }
 
 /** Resolve header/footer offsets from the current extent of one table on the active sheet. */
-function tabelGrens(api: XlsxEditorApi, tekst: string) {
+function tabelGrens(api: XlsxEditorApi, tekst: string, blad = api.handle.sheetInfo().activeSheet) {
   const patroon = /^([a-z]{1,3})\((header|footer)([+-]\d+)?\)$/i;
   const delen = tekst.trim().split(":");
   if (delen.length > 2) return null;
   const [eerste, laatste = eerste] = delen.map(deel => patroon.exec(deel.trim()));
   if (!eerste || !laatste) return null;
-  const { activeSheet, sheetNames } = api.handle.sheetInfo();
+  const { sheetNames } = api.handle.sheetInfo();
   const uitvoer = api.handle.exportStructured({
-    scope: [{ sheet: activeSheet }], maxCells: 1, includeDefinedNames: false,
+    scope: [{ sheet: blad }], maxCells: 1, includeDefinedNames: false,
   });
   if (!uitvoer.ok) throw new Error(uitvoer.failure.message);
   const links = kolomNummer(eerste[1].toUpperCase());
@@ -720,10 +720,28 @@ function tabelGrens(api: XlsxEditorApi, tekst: string) {
     };
     const begin = rijVan(eerste), eind = rijVan(laatste);
     if (begin === null || eind === null) continue;
-    doelen.push({ top: Math.min(begin, eind), bottom: Math.max(begin, eind),
-      left: Math.min(links, rechts), right: Math.max(links, rechts) });
+    const bereik = { top: Math.min(begin, eind), bottom: Math.max(begin, eind),
+      left: Math.min(links, rechts), right: Math.max(links, rechts) };
+    doelen.push({ blad: sheetNames[blad], bereik, tabel, vak });
   }
-  return doelen.length === 1 ? { blad: sheetNames[activeSheet], bereik: doelen[0] } : null;
+  return doelen.length === 1 ? doelen[0] : null;
+}
+
+/** Bewaar het gehele datadeel van de benoemde kolommen als een dynamische XLSX-tabelverwijzing. */
+export function tabelDataDefinitie(api: XlsxEditorApi, tekst: string, blad: number): string {
+  if (!/^[a-z]{1,3}\(header\+1\)\s*:\s*[a-z]{1,3}\(footer-1\)$/i.test(tekst)) return tekst;
+  const doel = tabelGrens(api, tekst, blad);
+  if (!doel) throw new Melding(melding("invalidReference", { text: tekst }));
+  const { bereik, vak, tabel } = doel;
+  const kolom = (n: number) => {
+    const naam = tabel.columns[n - vak.left];
+    if (!naam) throw new Melding(melding("invalidReference", { text: tekst }));
+    return "[" + naam.replace(/['#@\[\]]/g, "'$&") + "]";
+  };
+  const eerste = kolom(bereik.left);
+  return bereik.left === bereik.right
+    ? tabel.name + eerste
+    : tabel.name + "[" + eerste + ":" + kolom(bereik.right) + "]";
 }
 
 export async function gaNaar(api: XlsxEditorApi, tekst: string) {
