@@ -1,0 +1,504 @@
+{
+  "kind": "Independent exact released49.6 fixed DER/reference and optional assessor-origin delta review",
+  "recordedUTC": "2026-12-04T09:40:39.391158+00:00",
+  "reviewer": "/root/independent_save_observer_review",
+  "candidateCommit": "5530d7ebc97949d76f2c24c0b3bcb446e11958a2",
+  "candidateTree": "eae3830b0a0484fe8f850a4c8572d52e39dbeba8",
+  "parent": "b536e6306b3d9feca123b4246cb12e5ca72a0d2a",
+  "branch": "codex/mac-release-496-qualification-20261204",
+  "verdict": "PASS_STATIC_DELTA_FIXED_DER_OFFLINE_X509_AND_67_PURE_TESTS; NEW_MAC_NATIVE_NOT_RUN",
+  "blockingFindings": [],
+  "canonicalGitFiles": [
+    {
+      "path": ".github/workflows/release.yml",
+      "gitBlob": "7509831acb3e7e9b39a7efe3a312e8da2de5226a",
+      "bytes": 3401,
+      "sha256": "42421653258c58627bc7aa3b026c6c5c6fc372785f99d89c69b398330781162f"
+    },
+    {
+      "path": "qa/mac-release496-native/.gitattributes",
+      "gitBlob": "5a9d7a21a920480878c8d324ff545311ebe84c0f",
+      "bytes": 26,
+      "sha256": "dc944aad5f548df93f57ae82a728eec0cda68e2128ae507b40dee0faa701656c"
+    },
+    {
+      "path": "qa/mac-release496-native/cleanup.py",
+      "gitBlob": "0261827ac4efca3eacba67a15fdea7c71b4675c8",
+      "bytes": 6405,
+      "sha256": "2b87920436d867c00c4d88bc927a0e7485989466d45fd88cbbc3eb37eba0e875"
+    },
+    {
+      "path": "qa/mac-release496-native/commands.py",
+      "gitBlob": "f67b90d609ed163e7dceb0c5a72ec0c4b7e91a3b",
+      "bytes": 5283,
+      "sha256": "58c817bf6fbae8f49b5e13f54990fabc8fcd0db1b218fc432bc297a466a660b7"
+    },
+    {
+      "path": "qa/mac-release496-native/contract.py",
+      "gitBlob": "fdfc79df279ea37ea6059799ba41309d5d5f1a6d",
+      "bytes": 10159,
+      "sha256": "5a26ed43ee54ae79c1013fe2bf8aa23ecf177f7cbeb20a23feb2e1368ed9d6fe"
+    },
+    {
+      "path": "qa/mac-release496-native/darwin_xattr.py",
+      "gitBlob": "390f8b42917d98e90f7ffbfa25c648ace23a8602",
+      "bytes": 4183,
+      "sha256": "0082b3d59b5bcc2c3c2f6405237a3940e8e9a264d5d38dd06fe0f0cc1960b56e"
+    },
+    {
+      "path": "qa/mac-release496-native/fixtures/observed-signature-47303924574.json",
+      "gitBlob": "984dc6335e10cd6a57fd435059f9df76f91a440e",
+      "bytes": 2613,
+      "sha256": "5392c9ff5d11dac41328cf1ceaeda1e8b3d4bec1cdc16843fb9f713ac5a3e894"
+    },
+    {
+      "path": "qa/mac-release496-native/fixtures/released496-leaf.der",
+      "gitBlob": "0872dab164bcd42f85e2394bf6ae360a41c8534b",
+      "bytes": 1498,
+      "sha256": "2c707e1de72e68120f52658dbf0d2e8075cc160e930e69ab061b4db2b0218d75"
+    },
+    {
+      "path": "qa/mac-release496-native/fixtures/released496-signer.json",
+      "gitBlob": "0fb3b3f65f7b8cac0301a22721fe6e8f808d3443",
+      "bytes": 1097,
+      "sha256": "b7b72daa7a2fc535220c0936b83728619fd0710d338d9c993bd4fc9a0a41bb73"
+    },
+    {
+      "path": "qa/mac-release496-native/gate.py",
+      "gitBlob": "286623ae97e8afeac7b419d7f5c0a72a81166753",
+      "bytes": 2065,
+      "sha256": "4167d6f400e31b5ab496efaeab96a1dc73f5de91023abce83a01215315a2592d"
+    },
+    {
+      "path": "qa/mac-release496-native/input/NativeInput.swift",
+      "gitBlob": "d2439dcff92580b0e84c49ea1f27dd067da4cfed",
+      "bytes": 31366,
+      "sha256": "591762f3e8c28d8d091f6868e296d38c42f13ec21bd247e1a31645e77590ec32"
+    },
+    {
+      "path": "qa/mac-release496-native/input/PlannerTransport.swift",
+      "gitBlob": "07ec91787e7fc368a4fe6340324be34e57420cb5",
+      "bytes": 7477,
+      "sha256": "9ef6645948f1b669b05d63def0204dc7c3b52f73e1ce6b67a800d668022cabf6"
+    },
+    {
+      "path": "qa/mac-release496-native/input/policy.py",
+      "gitBlob": "22fe42d7edc325bc1a59035f0242eadce7f1b9a4",
+      "bytes": 11727,
+      "sha256": "e6ee1c79509db67324397e48bab31329427f2deb61dd2144683e6b13949371c2"
+    },
+    {
+      "path": "qa/mac-release496-native/input/test_policy.py",
+      "gitBlob": "a4f678c0486522654b92bf0035f38ab724b57492",
+      "bytes": 10345,
+      "sha256": "cbd258693fe1f7dba9bd02e4dd3bdc44373eec0b5019995d1175d87dfbecf8c2"
+    },
+    {
+      "path": "qa/mac-release496-native/main.swift",
+      "gitBlob": "fb9360f33d0ae58fa745a7d41d507763881fba93",
+      "bytes": 9874,
+      "sha256": "f4c1418468e475474f3c9e5542ae1016dce35e25008917cf7a642f3c8323088e"
+    },
+    {
+      "path": "qa/mac-release496-native/native.py",
+      "gitBlob": "3a410b08e6266bdb72ab6719d7984e22806a7489",
+      "bytes": 19538,
+      "sha256": "d03367f6b0ba32ed0dbe1bb7ed98cf1618d06667e806d8ab46d7f163e97e9a85"
+    },
+    {
+      "path": "qa/mac-release496-native/oracles.py",
+      "gitBlob": "e831007dd738200c4637d7fab6ef69e75b6433ac",
+      "bytes": 1657,
+      "sha256": "0abf1ed7d88d800563deb5e92e2870f14a649287dba4e92fc5ad2a7deab49b9e"
+    },
+    {
+      "path": "qa/mac-release496-native/package.py",
+      "gitBlob": "a128d93187616ce68b14a4fe00db8cbdb6238d0d",
+      "bytes": 9195,
+      "sha256": "812474bbb140aad8d199b88bb9a76d8ab193fb7b39be56992169902567648c92"
+    },
+    {
+      "path": "qa/mac-release496-native/pins.json",
+      "gitBlob": "fdb8c2bd76f6ea9a63ec2a3eb0915cc0233892d7",
+      "bytes": 2299,
+      "sha256": "0c75ba39f427ad603b4b4a41a273c348fcbd1eeb973f848e9416de2223189651"
+    },
+    {
+      "path": "qa/mac-release496-native/planner_role.py",
+      "gitBlob": "a2b744f7a229cf50dc4b5a4194797610be8e9d12",
+      "bytes": 1300,
+      "sha256": "6ac6070e39567713aab5b065ee98b61962dbe061242929f96b9a5aec626e378d"
+    },
+    {
+      "path": "qa/mac-release496-native/request.disabled.json",
+      "gitBlob": "a625ac66e36641d2b61a367558bb6b807a391900",
+      "bytes": 1729,
+      "sha256": "b84fa6b88e1f12a2b56367adc14497fd90e8e90fd426b5da9458038205d1ed66"
+    },
+    {
+      "path": "qa/mac-release496-native/signature.py",
+      "gitBlob": "08b7e54ba7488abd110fb41d7efe70e7c24d2400",
+      "bytes": 8069,
+      "sha256": "cd27284198152f339ac21daa668dfc48bebadd4faaf81a01be8f579126adce70"
+    },
+    {
+      "path": "qa/mac-release496-native/test_contract.py",
+      "gitBlob": "34f78255bc35be74dec7c588a7920ca1fde5cf93",
+      "bytes": 6925,
+      "sha256": "f6c56802ccedce023ed276efab10592ff73cec036824e823ddfe408cf8fa4228"
+    },
+    {
+      "path": "qa/mac-release496-native/test_darwin_xattr.py",
+      "gitBlob": "25cfcd1d3baf47c2e96da5a7a9e367dbbbe635f6",
+      "bytes": 5575,
+      "sha256": "8db86af44bd462263700bf210dca63377f8af9b45c2dab3d80ecc16d2e6f6442"
+    },
+    {
+      "path": "qa/mac-release496-native/test_planner_role.py",
+      "gitBlob": "4b85d2588cc1a40022a690515eafc508500c2cd9",
+      "bytes": 3458,
+      "sha256": "eb44d9a2ec0bb9a9167fceb412e44bdbe6cd6b470c70de3a612f41d825066541"
+    },
+    {
+      "path": "qa/mac-release496-native/test_signature.py",
+      "gitBlob": "3fb1096db9032852b03eb33952db036724ed9426",
+      "bytes": 6422,
+      "sha256": "5a2dd2c9ad4c7a63a10225721ac764bb7d654f66b9303382c405dd98c54d5f57"
+    },
+    {
+      "path": "qa/mac-release496-native/vendor/body-ocr.swift",
+      "gitBlob": "35029b00381ddd456e0f8e45aa192b769af8e0ca",
+      "bytes": 2514,
+      "sha256": "97fff21fd71fc40db46c6560681ce2fed814e22ac5dbbade1df3b98429372a7c"
+    },
+    {
+      "path": "qa/mac-release496-native/vendor/body-target.py",
+      "gitBlob": "844fe7dd4053b8d830074bfd8ffdafbf61b96ccd",
+      "bytes": 3020,
+      "sha256": "6599c101e8cfa6895ace2728748265b0af24142a13b58a09cff8acf57e7b8f02"
+    },
+    {
+      "path": "qa/mac-release496-qualification/evidence/annotated-release-tag.json",
+      "gitBlob": "08ec4c2369576d94c1c944f18fd6cce9c593ed4a",
+      "bytes": 728,
+      "sha256": "837a14e8ed46e516eaff3c25d548d88686f70b92c2edef3ace9a091d908271f6"
+    },
+    {
+      "path": "qa/mac-release496-qualification/evidence/office-dmg-asset.json",
+      "gitBlob": "c68617bb8d571b90c01767ce27b0558b3490de57",
+      "bytes": 1732,
+      "sha256": "ef2c1c8cdddf1611b4fab5d8f6cd6f5c748a587b931e16d4807bab9b270a96d9"
+    },
+    {
+      "path": "qa/mac-release496-qualification/evidence/producer-artifacts.json",
+      "gitBlob": "d094789cde0044a7fc0a1073da32522a1cf8cac2",
+      "bytes": 2209,
+      "sha256": "9e80223e475e531f9cbc220196d6f41a48525740253bb365724e2110300296c6"
+    },
+    {
+      "path": "qa/mac-release496-qualification/evidence/producer-jobs.json",
+      "gitBlob": "066d991995dc49abcc6a8050503acf6ecb844d69",
+      "bytes": 29485,
+      "sha256": "2be7cbd6aa0682c96d981bfa3ed896e9451aa0e43b96d115ce1b730399f92513"
+    },
+    {
+      "path": "qa/mac-release496-qualification/evidence/producer-run.json",
+      "gitBlob": "dcce90d240dd7418b3d9817ae8629a6b26d60b6d",
+      "bytes": 14123,
+      "sha256": "5b023f4b5cffa9779b9dfafdc4640f1d4e6c0e88dc5856248146f566df188b7a"
+    },
+    {
+      "path": "qa/mac-release496-qualification/evidence/release-49.6.json",
+      "gitBlob": "2dd54104d35d2e6834236462ebbc9475e538dddf",
+      "bytes": 111258,
+      "sha256": "d70e18c41783ed3d6050fff26436d15824779d84aaac912a238d11f34666b2cb"
+    },
+    {
+      "path": "qa/mac-release496-qualification/evidence/release-tag-ref.json",
+      "gitBlob": "f17e4b81381f487a4655d29634d61b23ace0407d",
+      "bytes": 383,
+      "sha256": "74ab68c6aed077b03e12f9782896fb5a049bac1c40186f4bdfdebae9dcf30c05"
+    }
+  ],
+  "filesManifestSha256": "b7eb2399db92b4a7523ea5618d59582dcac3307a29168c9c193515f99e6ddb01",
+  "workflowSha256": "42421653258c58627bc7aa3b026c6c5c6fc372785f99d89c69b398330781162f",
+  "originalProof": {
+    "path": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\.local\\integration-resume-20261204\\mac496-run47303924574\\original-proof.zip",
+    "bytes": 52379,
+    "sha256": "5b9cab8323eaa365e148937bb298b68ad75f084ab238f84f4bb9337a478b63d2",
+    "members": 57,
+    "indexRowsVerified": 55,
+    "report": {
+      "status": "FAIL_OR_DRIVER_BLOCKED",
+      "appCommit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+      "appTree": "81857cb3072bd83259e61a71314b2f33e4ea312a",
+      "requestSha256": "c57aefbcc520489f1cdc78559847c506cc8fc0766081bdd3a04a5332029889c0",
+      "signatureQualificationMode": "DEVELOPER_ID_NOTARIZED_RELEASE_AS_IS",
+      "signatureVerificationPassed": null,
+      "signedReleaseAcceptance": false,
+      "fullProductAcceptance": false,
+      "openCoverage": [
+        "Spreadsheet native NOTRUN",
+        "Feedback outside scope",
+        "No format/performance/release/cause acceptance"
+      ],
+      "requestedCases": [
+        "writer-word-delete",
+        "presentation-word-delete"
+      ],
+      "cases": [],
+      "cleanup": {
+        "status": "PENDING_SEPARATE_ALWAYS_STEP",
+        "localComputerUseSession": false
+      },
+      "phase": "AUTHENTICATED_PACKAGE_AND_NATIVE_GATES",
+      "errorType": "ValueError",
+      "error": "Missing/ambiguous signature field: origin="
+    },
+    "cleanup": {
+      "status": "CLEANUP_PASS",
+      "forcedOwnAppStop": false,
+      "normalLifecycle": true,
+      "errors": [],
+      "ownRoot": "/Users/runner/work/_temp/mac496-c98a038ae4e849657361e971e36daab5"
+    },
+    "allocation": {
+      "id": 144942185274,
+      "run_id": 47303924574,
+      "run_attempt": 1,
+      "head_sha": "b536e6306b3d9feca123b4246cb12e5ca72a0d2a",
+      "status": "in_progress"
+    },
+    "selectedCommands": [
+      {
+        "member": "mac496-native-proof/commands/command-001.json",
+        "argv": [
+          "/usr/bin/xcrun",
+          "swiftc",
+          "/Users/runner/work/open-office-studio/open-office-studio/producer/qa/mac-release496-native/input/NativeInput.swift",
+          "/Users/runner/work/open-office-studio/open-office-studio/producer/qa/mac-release496-native/input/PlannerTransport.swift",
+          "/Users/runner/work/open-office-studio/open-office-studio/producer/qa/mac-release496-native/main.swift",
+          "-o",
+          "/Users/runner/work/_temp/mac496-c98a038ae4e849657361e971e36daab5/mac496-helper"
+        ],
+        "exitCode": 0
+      },
+      {
+        "member": "mac496-native-proof/commands/command-002.json",
+        "argv": [
+          "/usr/bin/xcrun",
+          "swiftc",
+          "/Users/runner/work/open-office-studio/open-office-studio/producer/qa/mac-release496-native/vendor/body-ocr.swift",
+          "-o",
+          "/Users/runner/work/_temp/mac496-c98a038ae4e849657361e971e36daab5/mac496-ocr"
+        ],
+        "exitCode": 0
+      },
+      {
+        "member": "mac496-native-proof/commands/command-007.json",
+        "argv": [
+          "/usr/bin/codesign",
+          "--verify",
+          "--deep",
+          "--strict",
+          "--verbose=2",
+          "/Users/runner/work/_temp/mac496-c98a038ae4e849657361e971e36daab5/mount/Open Office Studio.app"
+        ],
+        "exitCode": 0
+      },
+      {
+        "member": "mac496-native-proof/commands/command-008.json",
+        "argv": [
+          "/usr/bin/codesign",
+          "--display",
+          "--verbose=4",
+          "/Users/runner/work/_temp/mac496-c98a038ae4e849657361e971e36daab5/mount/Open Office Studio.app"
+        ],
+        "exitCode": 0
+      },
+      {
+        "member": "mac496-native-proof/commands/command-009.json",
+        "argv": [
+          "/usr/sbin/spctl",
+          "--assess",
+          "--type",
+          "execute",
+          "--verbose=4",
+          "/Users/runner/work/_temp/mac496-c98a038ae4e849657361e971e36daab5/mount/Open Office Studio.app"
+        ],
+        "exitCode": 0
+      },
+      {
+        "member": "mac496-native-proof/commands/command-010.json",
+        "argv": [
+          "/usr/bin/xcrun",
+          "stapler",
+          "validate",
+          "/Users/runner/work/_temp/mac496-c98a038ae4e849657361e971e36daab5/mount/Open Office Studio.app"
+        ],
+        "exitCode": 0
+      },
+      {
+        "member": "mac496-native-proof/commands/command-011.json",
+        "argv": [
+          "/usr/bin/codesign",
+          "--display",
+          "--entitlements",
+          "-",
+          "/Users/runner/work/_temp/mac496-c98a038ae4e849657361e971e36daab5/mount/Open Office Studio.app"
+        ],
+        "exitCode": 0
+      },
+      {
+        "member": "mac496-native-proof/commands/command-012.json",
+        "argv": [
+          "/usr/bin/codesign",
+          "--display",
+          "--extract-certificates=/Users/runner/work/_temp/mac496-c98a038ae4e849657361e971e36daab5/proof/certificates/mounted-before/certificate",
+          "/Users/runner/work/_temp/mac496-c98a038ae4e849657361e971e36daab5/mount/Open Office Studio.app"
+        ],
+        "exitCode": 0
+      }
+    ]
+  },
+  "independentCertificateParse": {
+    "result": {
+      "reader": "System.Security.Cryptography.X509Certificates.X509Certificate2 plus X500 RDN decoder",
+      "framework": ".NET 10.0.14",
+      "powershell": "7.6.9",
+      "assembly": "System.Security.Cryptography, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "derBytes": 1498,
+      "derSha256": "2c707e1de72e68120f52658dbf0d2e8075cc160e930e69ab061b4db2b0218d75",
+      "rawDerRoundTripEqual": true,
+      "subjectFields": {
+        "CN": "Developer ID Application: Maarten Vroegindeweij (7KFV4QY98M)",
+        "OU": "7KFV4QY98M",
+        "UID": "7KFV4QY98M"
+      },
+      "allSubjectRelativeNames": [
+        {
+          "oid": "2.5.4.6",
+          "value": "US"
+        },
+        {
+          "oid": "2.5.4.10",
+          "value": "Maarten Vroegindeweij"
+        },
+        {
+          "oid": "2.5.4.11",
+          "value": "7KFV4QY98M"
+        },
+        {
+          "oid": "2.5.4.3",
+          "value": "Developer ID Application: Maarten Vroegindeweij (7KFV4QY98M)"
+        },
+        {
+          "oid": "0.9.2342.19200300.100.1.1",
+          "value": "7KFV4QY98M"
+        }
+      ],
+      "subjectDisplay": "C=US, O=Maarten Vroegindeweij, OU=7KFV4QY98M, CN=Developer ID Application: Maarten Vroegindeweij (7KFV4QY98M), OID.0.9.2342.19200300.100.1.1=7KFV4QY98M",
+      "issuerDisplay": "C=US, O=Apple Inc., OU=G2, CN=Developer ID Certification Authority",
+      "hasPrivateKey": false,
+      "chainBuildRequested": false,
+      "verifyRequested": false,
+      "networkRequested": false,
+      "certificateStoreWritesRequested": false,
+      "limit": "Offline ASN.1 subject parse only. No CA trust, chain, revocation, Apple signature or notarization result."
+    },
+    "receiptPath": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-mac-release496-qualification-20261204-6f92\\.local\\independent-release496-review\\independent-net-x509.json",
+    "receiptSha256": "49894fe9416d2936889d9bbdc6dc7f8ceb3ab5c25dbccd8922f079fb0f682a6c",
+    "scriptPath": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-mac-release496-qualification-20261204-6f92\\.local\\independent-release496-review\\decode-public-leaf.ps1",
+    "scriptSha256": "751cad3aca432f8ec23a7ce496fcad947892f1ef8e3fe29c4cbfcbc54ab84c58",
+    "independence": "Uses installed .NET X509Certificate2 and X500 RDN decoder, not author ssl decoder. Public certificate constructor/subject parse only; no X509Chain.Build/Verify/store/policy/install/network request.",
+    "uniqueOids": {
+      "CN": "2.5.4.3",
+      "OU": "2.5.4.11",
+      "UID": "0.9.2342.19200300.100.1.1"
+    },
+    "subjectJoins": "All three independently decoded fields equal pinned reference exactly; each OID occurs once and no subject RDN is multivalued.",
+    "limit": "Subject parsing and byte identity do not establish CA trust/chain validity/revocation/notarization. Actual Apple zero-exit checks remain mandatory."
+  },
+  "reference": {
+    "schemaVersion": 1,
+    "appCommit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+    "version": "2026.49.6",
+    "assetId": 830794952,
+    "assetBytes": 74639643,
+    "assetSha256": "3ebfb6b03ef449654ba3f813ffceacb29597cf7e9483b789cf1c9878fc2a88e9",
+    "leafFile": "fixtures/released496-leaf.der",
+    "leafBytes": 1498,
+    "leafSha256": "2c707e1de72e68120f52658dbf0d2e8075cc160e930e69ab061b4db2b0218d75",
+    "subjectCommonName": "Developer ID Application: Maarten Vroegindeweij (7KFV4QY98M)",
+    "subjectOrganizationalUnit": "7KFV4QY98M",
+    "subjectUserId": "7KFV4QY98M",
+    "sourceProof": {
+      "run": 47303924574,
+      "job": 144942185274,
+      "attempt": 1,
+      "artifact": 15825529119,
+      "originalZipSha256": "5b9cab8323eaa365e148937bb298b68ad75f084ab238f84f4bb9337a478b63d2",
+      "member": "mac496-native-proof/certificates/mounted-before/certificate0"
+    },
+    "subjectProvenance": "Offline subject field decode of exact indexed public DER; independent certificate field verification is a required source-review gate. No runtime X509 decoder and no independent CA/revocation claim from this reference."
+  },
+  "referenceSha256": "b7b72daa7a2fc535220c0936b83728619fd0710d338d9c993bd4fc9a0a41bb73",
+  "deltaReview": [
+    "All35 canonical manifest files checked against Git blobs; DER fixture1498B/2c707e... equals original indexed ZIP certificate0 exactly. Signer JSON is independently hash-pinned by pins and bound to APP460/version49.6/publicasset830794952/74639643B/3ebfb6... . No arbitrary signer/asset accepted.",
+    "known_leaf requires real runtime-exported bytes typebytes, fixed1498 length, exact byte equality and SHA agreement with fixture/reference/certificates[0]. No runtime private ssl/X509 API, new OS decoder dependency or speculative certificate extraction.",
+    "Offline reference fields CN/OU/UID independently verified with a different parser. Runtime codesign first Authority must equal exact DER CN and TeamIdentifier must equal both exact OU and UID. Original strict unique Authority/Team checks retained.",
+    "Every verify/display/spctl/stapler/entitlement command must still complete with integer exit0. Hardened runtime bit/CMS/Info/resource seals/complete CodeDirectory hashes and explicit debug-grant rejection unchanged. No unsigned/ad-hoc/CI fallback introduced.",
+    "If origin is present, it must be single/nonempty/exact DER/codesign leaf and entire output must be exact accepted/source/origin lines with final LF. If absent, only the exact retained two-line accepted+NotarizedDeveloperID shape with final LF qualifies. Extra/duplicate/unknown/rejected/other-source output blocks.",
+    "Absent origin is represented assessorOriginDisplayPresent=false, assessorOrigin=None and assessorTeamDirectlyDisplayed=false, with explicit absence explanation. DER Team evidence is not fabricated as an assessor display.",
+    "Six new immutable DER/reference identity fields are compared mounted/copied/post in addition to prior full identity. Display availability is diagnostic and excluded from payload identity; every actually present origin must still match before that phase passes.",
+    "Swift/helper/5second transport/gate/nativeflow/PIDbirth/focus/modals/visibility/input/save/newPID/source/date/asset/20minute cleanup criteria and default authority bytes are unchanged from b536. No host/operator/app/main/publication mutation.",
+    "Old47303924574 was blocked before app start/save with casesempty and no complete identity anchor; its true FAIL is preserved. New classifier replay does not relabel that run or imply a fresh native PASS."
+  ],
+  "checks": {
+    "canonicalFiles": 35,
+    "PythonASTAndJSON": "PASS",
+    "originalZipWholeHashAndCRC": "PASS52379B/57uniqueMembers",
+    "originalIndexRowsVerified": 55,
+    "originalLeafByteEqualityToGitFixture": "PASS",
+    "originalRawDisplayAssessmentJoin": "PASS",
+    "independentX509Fields": "PASS .NET offline subject parse, exact CN/OU/UID",
+    "tests": {
+      "consumerPurePassed": 36,
+      "skipped": 0,
+      "exitCode": 0,
+      "stderrSha256": "68a62bfe5564ac2804030f1fa4b62a0e7586d3ed7b2b358bec26a9bc2ee82036",
+      "unchangedInputPureReused": 31,
+      "effectivePureCoverage": 67
+    },
+    "negativeCoverage": [
+      "Every Apple code0 requirement inclNone/bool/nonzero/crash",
+      "Unsealed/CI/ad-hoc/unhardened/wrongInfo/Identifier",
+      "ActualTeam/Authority/CN/OU/UID incoherence",
+      "Wrong/missing/truncated/bitflipped DER even when declared certificate hash updated",
+      "Wrong asset/referencehash",
+      "Present origin empty/duplicate/wrong/unknownextras",
+      "Absent origin extraLF/noLF/leadingwhitespace/unknownline/duplicates/wrongsource/rejection/otherapp",
+      "Explicit or ambiguous debug grant/entitlement stderr XML",
+      "Missing/invalid complete CodeDirectory and actual certificate list"
+    ],
+    "reuse": "36 current consumer/pure tests independently rerun.31 input pure tests reused only because policy/test/Swift source unaffected.67 effective pure tests,0 skips."
+  },
+  "historicalReview": {
+    "b536ReceiptPath": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-mac-release496-qualification-20261204-6f92\\.local\\independent-release496-review\\review-b536e630.json",
+    "b536ReceiptSha256": "a7a11fe19b4609aa2796065cc96c1e2a876012afe5d9548b288bc3d9ac14544f",
+    "preserved": true,
+    "meaning": "Base source/pure review remains source-only; original laterMacFAIL is retained as new runtime evidence, not overwritten."
+  },
+  "limits": [
+    "No new asset download/host/POST/build/Swiftcompile/native trial/appstart/save/main/tag/publication occurred in this review. Root original proof was read only from existing local ZIP.",
+    "Actual retained commands and public DER belong to old47303924574/a1; their replay and offline parser prove data joins only. No fresh current instance/mounted-copy/post/preflight/lifecycle acceptance for5530 is claimed.",
+    "Original run proved fullDMG/Apple command records but failed before a complete package identity anchor. Full signed payload/mode/link/file/quarantine/certificate reference pre-copy-post equality remains required on a future explicitly allocated host.",
+    "This is exactly one same-asset signer DER mapping, not a generic trust store, independent chain/revocation assessment or any-DeveloperID allowance. New differing asset/certificate requires new frozen review.",
+    "Spreadsheet remains NOT_RUN, Feedback excluded, no format/performance/release/cause acceptance. All request flags remain false; no automatic retry of473039 or execution authority from this receipt."
+  ],
+  "allRuntimeAuthoritiesFalse": true,
+  "executionAuthority": false,
+  "authorFilesChanged": false,
+  "newNativePass": false,
+  "writes": "Own .local/independent-release496-review only"
+}

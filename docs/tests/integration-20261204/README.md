@@ -1,6 +1,6 @@
 # Office integration resumption — 4 December 2026
 
-The user resumed work today with a hard stop at 16:00 Europe/Amsterdam. Wind down at 15:40 and preserve evidence/clean up at 15:50. No main merge, direct main push, tag, release, publication or automatic resumption is authorized.
+The user resumed work today with a hard stop at 16:00 Europe/Amsterdam. Wind down at 15:40 and preserve evidence/clean up at 15:50. At initial resumption no main merge was authorized; the later bounded conditional main instruction is recorded below. No tag, release, publication or automatic resumption is authorized.
 
 ## Current source, not the historical C3 baseline
 
@@ -36,3 +36,13 @@ The reports record **54 passing tab/history cases** over `/` and supported `/off
 ## Latest user direction
 
 After this bounded work, prepare a recognizable controlled test build. The user conditionally permits a main merge only when a necessary product correction is finished, tested and useful. The current synchronized integration already has exactly main's tree, so it needs no main merge. QA-only consumers and experimental observer changes are not product fixes and will not be merged blindly. This instruction does not authorize a tag, release, prerelease, publication or backend deployment. The 16:00 hard stop remains.
+
+## Native checkpoint and controlled test installer
+
+`checkpoint-native/status.json` records actual follow-up boundaries and retained small original proof. Windows47303697506 failed before install on a wrong QA signer expectation; the actual published signer is Impertio Studio B.V. A reviewed exact-DER correction led to Windows47307900560, which verified the package and installed executable and reached its own native Save As modal. Its native Edit/Button were exposed as UIA Pane without Value/Invoke; no filename was typed, no Save invoked. That attempt remains FAIL, with forced own-app cleanup and policy/uninstaller success. Read-only Win32-lane proposal7c444a09 is separate from product code and requires implementation/review before a new attempt.
+
+Mac47303924574 compiled the helpers and passed the synthetic denied transport, full DMG hash and all recorded Apple signature/notary commands, then failed before app start because the parser required an absent origin display line. Its small original ZIP is retained unchanged. Reviewed5530d7eb binds the exact exported public DER and its independently decoded CN/OU/UID to the same asset and keeps all Apple checks; a second explicitly allocated run47310611915 was accepted and queued. This is not yet a native edit/save/lifecycle PASS. Spreadsheet remains outside this Mac scope.
+
+Linux allocation2 was never pushed and used zero hosts because a full25-minute runner window could no longer fit. Allocation3 uses the same reviewed cc99c9a5 code and a fresh bounded administrative request; it is not a native result. The executable #403 research harness455cd0c1 and derivedsource d267419d are under independent review; actual trace-acceptance counterexamples are being repaired before any research build. No causal product fix is established.
+
+The ordinary current-tree Windows2026.49.7 installer is locally ready, byte/CRC/SHA verified and actually NotSigned. Its manifest is retained here; installer bytes stay outside Git at `.local/testbuild-2026.49.7-8affd5aa-20261204/`. It was not installed or launched locally. Installation can replace the existing same-identifier app; native followups above remain incomplete and use the distinct signed49.6 baseline.

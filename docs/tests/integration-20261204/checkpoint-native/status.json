@@ -1,0 +1,68 @@
+{
+  "recordedUTC": "2026-12-04T09:54:04.083Z",
+  "integration": "8affd5aae2a19bcb4e584bc20c97ed8f28e5c331",
+  "equivalentMain": "25ab02b9cd386c62b81e61abd2f25c44d403aefe",
+  "tree": "5b5cdd84e1b9dce5e52aabbe340ed8aa42c004e0",
+  "mainMergeDecision": {
+    "userInstruction": "After bounded #403/SaveAs/Mac completion, prepare a controlled test build and merge to main only if tested and useful",
+    "allowedScope": "Reviewed necessary product corrections in the current bounded work only",
+    "conditionSatisfied": false,
+    "decision": "No main merge needed for current integration: full tree already equals main",
+    "experimentOrQAMergeAllowed": false,
+    "releaseTagPublicationAllowed": false
+  },
+  "windows": {
+    "run": 47307900560,
+    "status": "FAIL after install and own native SaveAs modal: native Edit/Button exposed as UIA Pane, no value/invoke; no path typed",
+    "proof": "c4279f9fe14bfa2b90702137b59a15a9e4524b41",
+    "cleanup": "forced own app stop; policy restored/uninstalled",
+    "next": "Read-only Win32 proposal7c444a09 assessed; narrow QA code preparation, no new host yet"
+  },
+  "mac": {
+    "run": 47310611915,
+    "source": "5530d7ebc97949d76f2c24c0b3bcb446e11958a2",
+    "status": "POST204 accepted, queued; native not yet observed",
+    "priorRun": 47303924574,
+    "priorStatus": "FAIL missing optional origin; before app input, proof retained",
+    "requestSHA256": "a915f377e2e4dc7f176d9b2f2bed70a2ffe745007e7dd4e30c8aab77a1b71f7f",
+    "retry": "No automatic retry; deliberately new reviewed-source allocation"
+  },
+  "linux": {
+    "source": "cc99c9a5",
+    "status": "Allocation2 never pushed/no host; new allocation3 prepared waiting exact adminchild",
+    "expiry": "2026-12-04T10:26:40Z",
+    "latestStart": "2026-12-04T10:01:40Z"
+  },
+  "issue403": {
+    "status": "Executable harness455cd0c1 and derivedsource d267419d independently under review; no build/native",
+    "productFix": false
+  },
+  "limits": [
+    "This is a checkpoint, not final acceptance. Pending native runs must be updated after actual outcome.",
+    "Released49.6 native followups do not by themselves prove current-main49.7 acceptance.",
+    "No product fix/main change/tag/publication/local app install performed.",
+    "No local CUA/recording session started."
+  ],
+  "inventory": [
+    {
+      "file": "mac-first-original-proof.zip",
+      "bytes": 52379,
+      "sha256": "5b9cab8323eaa365e148937bb298b68ad75f084ab238f84f4bb9337a478b63d2"
+    },
+    {
+      "file": "mac-der-origin-source-review.json",
+      "bytes": 24127,
+      "sha256": "ead8fc531f1a0dd210ac29a54d2a02177b54c9bde9c3a88f98b195139c3a1f73"
+    },
+    {
+      "file": "mac-second-root-source-qualification.json",
+      "bytes": 1017,
+      "sha256": "d70f1581e06e55f40d00368877051e5153a29cb1aef838ff9954a24d0cd0139b"
+    },
+    {
+      "file": "testbuild-manifest.json",
+      "bytes": 2048,
+      "sha256": "aa5d1e9b693c9590804c5511496533f75d06de8b2004136b8cf6bcbf2d612ea4"
+    }
+  ]
+}
