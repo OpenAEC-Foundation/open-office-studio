@@ -40,19 +40,17 @@ try {
     const file = Array.from(await readFile("public/templates/nieuw." + ext)),
       peers = new Map(),
       listeners = new Map();
-    let snapshot,
-      capture = false,
-      stored;
-    const replica = {
-      clientId: 0x7ffffff0,
-      encodeStateVector: () => Uint8Array.of(0),
-      encodeStateAsUpdate: () => Uint8Array.of(0, 0),
-      applyUpdate: (update) => {
-        if (capture && update.length > 2) snapshot = Array.from(update);
-      },
-      onUpdate: () => () => {},
-    };
-    function observer(id) {
+    let stored;
+    function observer(id, receiveSnapshot = () => {}) {
+      const replica = {
+        clientId: 0x7ffffff0,
+        encodeStateVector: () => Uint8Array.of(0),
+        encodeStateAsUpdate: () => Uint8Array.of(0, 0),
+        applyUpdate: update => {
+          if (update.length > 2 && !provider.synced) receiveSnapshot(Array.from(update));
+        },
+        onUpdate: () => () => {},
+      };
       const transport = {
         onEvent: (fn) => {
           listeners.set(id, fn);
@@ -74,7 +72,7 @@ try {
       provider.connect();
       return provider;
     }
-    async function client(id, stand) {
+    async function client(id, stand, readOnly = false) {
       const page = await browser.newPage();
       peers.set(id, page);
       await page.exposeFunction("relay", (data) => {
@@ -96,7 +94,7 @@ try {
         mirror = observer(id);
       });
       await page.addInitScript(
-        ({ ext, id, stand, file }) => {
+        ({ ext, id, stand, file, readOnly }) => {
           const events = new Set(),
             transport = {
               connect() {
@@ -132,19 +130,19 @@ try {
               kom: async (_naam, doc) => ({
                 engineVersion: doc.engineVersion,
                 kamer: "room",
-                recht: "schrijven",
+                recht: readOnly ? "lezen" : "schrijven",
                 gebruiker: { naam: id },
                 stand: stand ? Uint8Array.from(stand) : null,
                 leden: 2,
                 transport,
-                opLeden: () => () => {},
-                opVerbinding: () => () => {},
+                opLeden: fn => { globalThis.setMembers = fn; return () => { delete globalThis.setMembers; }; },
+                opVerbinding: fn => { globalThis.setConnection = fn; return () => { delete globalThis.setConnection; }; },
                 stop() {},
               }),
             },
           };
         },
-        { ext, id, stand, file },
+        { ext, id, stand, file, readOnly },
       );
       await page.goto(url);
       const run = (tool, args) =>
@@ -155,18 +153,27 @@ try {
       await wait(async () => {
         const s = await run("office_stand");
         return s.document === "Shared." + ext && s.gereed !== false;
+      }).catch(async error => {
+        const diagnostics = await page.evaluate(async () => ({
+          status: await window.__OPDS_APP__.run("office_stand", {}).catch(e => String(e)),
+          alerts: [...document.querySelectorAll('[role=alert]')].map(e => e.textContent),
+          room: document.querySelector(".office-samen")?.textContent,
+          visible: document.body.innerText.slice(-1200),
+        }));
+        throw new Error(id + " " + ext + ": " + JSON.stringify(diagnostics), { cause: error });
       });
       return {
         page,
         run,
         snapshot: async () => {
           await wait(() => !!mirror);
-          capture = true;
+          let snapshot;
           mirror.destroy();
-          mirror = observer(id);
-          const full = await wait(() => snapshot, 10000);
-          capture = false;
-          return full;
+          const source = observer(id, bytes => { snapshot = bytes; });
+          mirror = source;
+          // Only the chosen writer may answer this empty state vector. A frame
+          // from a different peer or a reconnected observer is not a snapshot.
+          return wait(() => source.synced && snapshot, 10000);
         },
         close: async () => {
           mirror?.destroy();
@@ -211,6 +218,22 @@ try {
       "ms; merged version saved by",
       stored.author,
     );
+    const reader = await client("observer", await a.snapshot(), true);
+    assert.equal(await wait(() => find(reader, "Second"), 5000), 1);
+    await b.page.evaluate(() => window.setConnection(false));
+    await b.page.locator(".office-samen-weg").waitFor();
+    await b.page.evaluate(() => window.setConnection(true));
+    await b.page.locator(".office-samen:not(.office-samen-weg)").waitFor();
+    await reader.page.evaluate(() => window.setMembers(3));
+    await reader.page.locator(".office-samen").filter({ hasText: "3" }).waitFor();
+    await assert.rejects(() => write(reader, "Blocked"), /alleen_lezen/);
+    assert.equal(await find(a, "Blocked"), 0);
+    const previousSave = stored;
+    await reader.page.keyboard.press("Control+s");
+    await reader.page.locator(".opslaanals-dialoog, dialog[open], [role=dialog]").last().waitFor();
+    assert.equal(stored, previousSave, "a read-only relay participant must save into a separate file");
+    await reader.page.keyboard.press("Escape");
+    await reader.close();
     await b.close();
     await a.close();
   }

@@ -1,3 +1,4 @@
+import { YappDocs } from "../yappDocs";
 import { bewaarDocsBestand, docsHost, type DocsBestand } from "../docsHost";
 import type { Soort } from "../editors";
 import type { BewaarUitkomst } from "../opslag";
@@ -246,7 +247,7 @@ export async function bewaarInFormaat(
   }
   // Gehoste bouw: de host bewaart het document zelf (src/host.ts, #109).
   const docs = docsHost();
-  if (docs && ["docx", "xlsx", "pptx", "md"].includes(keuze.ext)) {
+  if (docs && (!(docs instanceof YappDocs) || extra.docs) && ["docx", "xlsx", "pptx", "md"].includes(keuze.ext)) {
     const bestand = await bewaarDocsBestand(docs, extra.docs, bestandsnaam, uitvoer);
     return bestand.id ? { status: "opgeslagen", pad: bestand.name, docs: bestand, toelichting, ifcx }
       : { status: "download", toelichting };

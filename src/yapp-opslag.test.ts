@@ -7,6 +7,8 @@ import {
   sha256Hex,
   type HostTransport,
 } from "./opslagadapter";
+import { bewaarDocsBestand, openDocsBestand } from "./docsHost";
+import { yappDocs } from "./yappDocs";
 import { YappOpslag } from "./yapp-opslag";
 
 /* ------------------------------------------------------------------ */
@@ -612,4 +614,25 @@ it.each(["te-groot", "netwerk"])("breekt een onvolledige download af met %s", as
   const adapter = new YappOpslag({ transport, tijdslimietMs: 100 });
   await expect(adapter.open(id)).rejects.toMatchObject({ code });
   expect(cancel).toHaveBeenCalledOnce();
+});
+
+
+it("volgt in het geopende tabblad uitsluitend de bevestigde private Y-app-kopie", async () => {
+  const { server, bronId } = opzet();
+  const host = { initialFileId: bronId, transport: server.transport, csrfToken: () => server.csrf, list: async () => [] };
+  const docs = yappDocs(host)!;
+  expect(yappDocs(host)).toBe(docs);
+  const a = await openDocsBestand(docs, bronId);
+  server.antwoordKwijt = 1;
+  const eerste = await bewaarDocsBestand(docs, a.docs, a.file.name, docx("eerste wijziging"));
+  expect(eerste.id).not.toBe(bronId);
+  expect(server.bonnen.size).toBe(1);
+  const b = await openDocsBestand(docs, eerste.id);
+  expect(new Uint8Array(await b.file.arrayBuffer())).toEqual(docx("eerste wijziging"));
+  const tweede = await bewaarDocsBestand(docs, b.docs, b.file.name, docx("tweede wijziging"));
+  expect(tweede.id).not.toBe(eerste.id);
+  await verwachtFout(bewaarDocsBestand(docs, b.docs, b.file.name, docx("verouderd")), "bronconflict");
+  expect(server.bestanden.get(bronId)?.bytes).toEqual(docx("origineel"));
+  expect(server.bestanden.get(tweede.id)?.bytes).toEqual(docx("tweede wijziging"));
+  expect(server.bonnen.size).toBe(2);
 });

@@ -1,3 +1,4 @@
+import { useHostAgenda } from "./useHostAgenda";
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   CalendarDays,
@@ -595,18 +596,20 @@ export default function Agenda(props: AgendaProps) {
     }
   }
 
-  const alleKalenders = useMemo(() => [...kalenders, ...abonnementen], [kalenders, abonnementen]);
+  const { van, tot, dagen } = periode(weergave, datum);
+  const hostAgenda = useHostAgenda(datumTekst(van), datumTekst(tot), t("agenda.busy"));
+  const alleKalenders = useMemo(() => [...kalenders, ...abonnementen, ...hostAgenda.kalenders], [kalenders, abonnementen, hostAgenda.kalenders]);
   // Een privé-afspraak van iemand anders is hier alleen bezet, zonder details (#103).
   const bezet = t("agenda.busy");
-  const alleAfspraken = useMemo(
+  const lokaleAfspraken = useMemo(
     () => (abonnementen.length ? [...afspraken, ...abonnementen.flatMap((a) => (vanAbonnement[a.id] ?? []).map((x) => bezetVanAnderen(x, bezet)))] : afspraken),
     [afspraken, abonnementen, vanAbonnement, bezet],
   );
+  const alleAfspraken = useMemo(() => [...lokaleAfspraken, ...hostAgenda.afspraken], [lokaleAfspraken, hostAgenda.afspraken]);
   const kleurVanKalender = useCallback((a: Afspraak) => kalenderVan(a, alleKalenders).kleur, [alleKalenders]);
   const zichtbaar = useMemo(() => zichtbareAfspraken(alleAfspraken, alleKalenders), [alleAfspraken, alleKalenders]);
   const nietsGetoond = alleKalenders.every((k) => k.verborgen);
 
-  const { van, tot, dagen } = periode(weergave, datum);
   // Met een zoektekst blijven in het raster alleen de afspraken over die erbij passen (#99).
   const zoekt = !!zoek.trim();
   const gevonden = useMemo(() => zoekAfspraken(zichtbaar, zoek), [zichtbaar, zoek]);
@@ -667,6 +670,11 @@ export default function Agenda(props: AgendaProps) {
 
   function open(v: Voorkomen) {
     setKaart(null);
+    const record = v.afspraak.hostRecord;
+    if (record && hostAgenda.host?.openRecord) {
+      hostAgenda.host.openRecord(record.doctype, record.id);
+      return;
+    }
     setGekozen({ id: v.afspraak.id, sleutel: v.sleutel });
     setBewerking({ afspraak: v.afspraak, nieuw: false, voorkomen: origineleKeer(v) });
   }
@@ -1419,6 +1427,31 @@ export default function Agenda(props: AgendaProps) {
                 )}
                 {kalenders.some((k) => k.caldav) && groepskop("server")}
                 <ul className="agenda-kalenders">{kalenders.filter((k) => k.caldav).map(kalenderRij)}</ul>
+                {hostAgenda.host && <section aria-label="Y-app">
+                  <div className="agenda-groepskop"><h4>Y-app</h4>
+                    {[true, false].map(toon => <button key={String(toon)} type="button" className="agenda-tekstknop"
+                      onClick={() => hostAgenda.wijzig(hostAgenda.bronnen.map(b => b.id), { verborgen: !toon })}>
+                      {t(toon ? "agenda.calendar.showAll" : "agenda.calendar.hideAll")}</button>)}
+                  </div>
+                  {hostAgenda.ontdekFout && <p role="status">{t("agenda.subscription.errorNetwork")}</p>}
+                  {hostAgenda.bronnen.some(b => b.id.startsWith("mail:")) && <div className="agenda-groepskop">
+                    <h4>{t("agenda.colleagues")}</h4>
+                    {[true, false].map(toon => <button key={String(toon)} type="button" className="agenda-tekstknop"
+                      onClick={() => hostAgenda.wijzig(hostAgenda.bronnen.filter(b => b.id.startsWith("mail:")).map(b => b.id), { verborgen: !toon })}>
+                      {t(toon ? "agenda.calendar.showAll" : "agenda.calendar.hideAll")}</button>)}
+                  </div>}
+                  <ul className="agenda-kalenders">{hostAgenda.bronnen.map((bron, index) => {
+                    const k = hostAgenda.kalenders[index];
+                    return <li key={bron.id}><div className="agenda-bron"><label>
+                      <input type="checkbox" checked={!k.verborgen}
+                        onChange={e => hostAgenda.wijzig([bron.id], { verborgen: !e.target.checked })} />
+                      <span className="agenda-bronnaam">{bron.naam}</span></label>
+                      <input type="color" value={k.kleur} aria-label={t("agenda.dialog.color") + " · " + bron.naam}
+                        onChange={e => hostAgenda.wijzig([bron.id], { kleur: e.target.value })} /></div>
+                      {hostAgenda.inhoud[bron.id]?.fout && <small className="agenda-fout" role="status">{t("agenda.subscription.errorNetwork")}</small>}
+                    </li>;
+                  })}</ul>
+                </section>}
                 <div className="agenda-nieuwe-kalender">
                   <button type="button" className="email-knop" onClick={() => setKalenderBewerking({})}>
                     <Plus size={14} /> {t("agenda.calendar.new")}
@@ -1546,6 +1579,10 @@ export default function Agenda(props: AgendaProps) {
           nieuw={bewerking.nieuw}
           sluit={() => setBewerking(null)}
           bewaar={(taak) => bewaar(taak, "reeks")}
+          bewaarHostTaak={bewerking.nieuw && hostAgenda.host?.createTask ? async taak => {
+            await hostAgenda.host!.createTask!(taak);
+            hostAgenda.ververs();
+          } : undefined}
           verwijder={bewerking.nieuw ? undefined : () => void verwijder({ afspraak: bewerking.afspraak, begin: leesTijd(bewerking.afspraak.begin), eind: leesTijd(bewerking.afspraak.eind), sleutel: bewerking.afspraak.begin })}
         />
       )}
@@ -1564,7 +1601,16 @@ export default function Agenda(props: AgendaProps) {
                 }
               : undefined
           }
-          kalenders={bewerking.afspraak.alleenLezen ? [] : kalenderKeuzes}
+          hostOpslaan={bewerking.nieuw && hostAgenda.host?.create ? async (doel, afspraak, iedereen) => {
+            const resultaat = await hostAgenda.host!.create!.save(doel, afspraakUitWeergave(afspraak, actieveZone), iedereen);
+            setBewerking(null);
+            hostAgenda.ververs();
+            if (resultaat.partial) props.melding(t("agenda.partialCalendars", { aantal: resultaat.partial }));
+          } : undefined}
+          kalenders={bewerking.afspraak.alleenLezen ? [] : [...kalenderKeuzes,
+            ...(bewerking.nieuw ? hostAgenda.host?.create?.targets.map(doel => ({
+              id: "host:create:" + doel, naam: doel === "erpnext" ? "ERPNext" : "Y-app · " + t("nav.mail"),
+            })) ?? [] : [])]}
           agendazone={actieveZone}
           alleenLezen={bewerking.afspraak.alleenLezen}
           verwijder={bewerking.nieuw || bewerking.afspraak.alleenLezen ? undefined : () => void verwijder(bewerking.voorkomen ?? { afspraak: bewerking.afspraak, begin: leesTijd(bewerking.afspraak.begin), eind: leesTijd(bewerking.afspraak.eind), sleutel: bewerking.afspraak.begin })}

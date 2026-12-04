@@ -1,3 +1,4 @@
+import { YappDocs, yappDocs, type YappBijlagen } from "./yappDocs";
 import type { HostSamen } from "./host";
 
 /** Identiteit van één tabblad in SuperCloud Docs. Gelijke bestandsnamen mogen naast elkaar bestaan. */
@@ -18,9 +19,9 @@ export interface DocsHost {
 
 export function docsHost(): DocsHost | undefined {
   if (typeof window === "undefined") return undefined;
-  const host = (window as Window & { openaecHost?: Partial<DocsHost> }).openaecHost;
+  const host = (window as Window & { openaecHost?: Partial<DocsHost> & { yapp?: YappBijlagen } }).openaecHost;
   return host && typeof host.open === "function" && typeof host.list === "function" && typeof host.save === "function"
-    ? host as DocsHost : undefined;
+    ? host as DocsHost : yappDocs(host?.yapp);
 }
 
 export async function openDocsBestand(host: DocsHost, id: string) {
@@ -41,7 +42,7 @@ export async function bewaarDocsBestand(host: DocsHost, bestand: DocsBestand | u
   if (bestand && bestand.name.split(".").pop()?.toLowerCase() !== naam.split(".").pop()?.toLowerCase())
     throw new Error("Choose Save As to change the file format");
   const antwoord = await host.save(bytes.slice(), bestand ? { id: bestand.id, expectedVersion: bestand.version } : { name: naam });
-  if (!antwoord?.id || !antwoord.name || !geldigeVersie(antwoord.version) || (bestand && antwoord.id !== bestand.id))
+  if (!antwoord?.id || !antwoord.name || !geldigeVersie(antwoord.version) || (bestand && antwoord.id !== bestand.id && !(host instanceof YappDocs)))
     throw new Error("Invalid Docs save confirmation");
   return antwoord;
 }

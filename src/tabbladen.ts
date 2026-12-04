@@ -18,6 +18,7 @@ export interface DocumentTabblad {
   /** Bestand op schijf waar Ctrl+S naar terugschrijft (desktop); null = nog nooit opgeslagen. */
   werkbestand: Werkbestand | null;
   docs?: DocsBestand;
+  kamerAlleenLezen?: boolean;
   gereed: boolean;
   gewijzigd: boolean;
   exportFormaat: string;
@@ -90,6 +91,7 @@ export type TabbladActie =
           | "naam"
           | "vingerafdruk"
           | "docs"
+          | "kamerAlleenLezen"
           | "werkbestand"
           | "bron"
         >
