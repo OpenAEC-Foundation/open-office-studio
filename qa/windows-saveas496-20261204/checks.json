@@ -6,9 +6,10 @@
     "raw": "default-template-unit-results.json"
   },
   "nodeGuards": {
-    "passed": 15,
+    "passed": 16,
     "failed": 0,
-    "raw": "node-checks.txt"
+    "raw": "yaml-fix-checks.txt",
+    "original15": "node-checks.txt"
   },
   "purePowerShellAuditPolicy": {
     "passed": 21,
@@ -20,7 +21,7 @@
     "PowerShell": true,
     "CSharpInteropDeclarationCompileOnly": true,
     "CSharpPInvokeCalled": false,
-    "YAML": "manually reviewed; no YAML parser available, no dependency installed"
+    "YAML": "PASS real bundled playwright-core utilsBundle.yaml.parseDocument uniqueKeys:true; original invalid gate and duplicate key rejected"
   },
   "execution": {
     "installerDownload": false,

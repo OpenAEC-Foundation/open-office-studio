@@ -1,0 +1,19 @@
+{
+  "scope": "R496-1 only: quoted whole if scalar + real bundled parser and rejecting regressions",
+  "supersedes": "fd1b2290e145bee5073541deb7d76f2b8002615d YAML validity only",
+  "originalWorkflowSha256": "790fc9539e089ad87d2e088fc15bf3ef6c1696abbb63b1a86bce941d5526fb5e",
+  "originalErrors": [
+    {
+      "code": "BLOCK_AS_IMPLICIT_KEY",
+      "message": "Nested mappings are not allowed in compact mappings at line 14, column 9:\n\n    if: startsWith(github.event.head_commit.message, 'qa: execute SaveAs496 ')\n        ^\n"
+    }
+  ],
+  "fixedWorkflowSha256": "2fb3b37491ec8d327b393a8955d208c931908e7535f07978a60a81de36217d3d",
+  "reviewReceiptSha256": "0fd8e4a8f1a93de046b80635ce2c8fc517fbc6c45872d91b0f93581e83cb5bcf",
+  "newNodeChecks": 16,
+  "reusedPowerShellChecks": 21,
+  "reusedReleaseUnitChecks": 28,
+  "nativeRun": false,
+  "workflowRegistered": false,
+  "requestApproved": false
+}

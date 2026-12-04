@@ -1,0 +1,131 @@
+{
+  "schema": "independent-saveas496-source-pure-review-v1",
+  "reviewedAtUtc": "2026-12-04T08:52:14.436959+00:00",
+  "status": "CHANGES_REQUIRED",
+  "scope": "Independent SOURCE/PURE preparation review only. No native acceptance or execution allocation.",
+  "reviewedCommit": "fd1b2290e145bee5073541deb7d76f2b8002615d",
+  "reviewedTree": "b9eeedee82c9406bf03bb3ae33f52e464a5f4d83",
+  "releasedApplication": {
+    "commit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+    "tree": "81857cb3072bd83259e61a71314b2f33e4ea312a",
+    "version": "2026.49.6",
+    "releaseId": 468767133,
+    "producerRun": 47271903268,
+    "producerAttempt": 1,
+    "windowsJob": 144837109171,
+    "asset": 830795120,
+    "bytes": 74065216,
+    "sha256": "96b2a9422a4b5e9d2a321cbbb5cfd6e2c80812f969c9b54e5e10e923a13499d6"
+  },
+  "findings": [
+    {
+      "id": "R496-1",
+      "severity": "blocking-preparation",
+      "file": "qa/windows-saveas496-20261204/workflow.yml.disabled",
+      "line": 14,
+      "actual": "if: startsWith(github.event.head_commit.message, 'qa: execute SaveAs496 ')",
+      "problem": "Unquoted YAML plain scalar contains colon followed by space. Exact registered workflow cannot be parsed; bundled YAML parser reports BLOCK_AS_IMPLICIT_KEY at line14.",
+      "negative": "Actual unmodified workflow parse produces errors.",
+      "positive": "Quoting only the complete expression as a YAML scalar parses, retaining exact branch, 25-minute timeout and startsWith predicate. This correction was tested in memory only.",
+      "requestedChange": "Quote complete if expression; add a real YAML parser contract before freezing/registering workflow."
+    }
+  ],
+  "checks": {
+    "all31FilesExactGitBytes": true,
+    "qaOnlyCommitDelta": true,
+    "releaseMainSourceComparisons": 10,
+    "reusedSourceComparisons": 7,
+    "nodeContracts": {
+      "passed": 15,
+      "failed": 0
+    },
+    "syntheticPowerShellAuditContracts": {
+      "passed": 21,
+      "failed": 0
+    },
+    "defaultTemplateUnits": {
+      "passed": 28,
+      "failed": 0,
+      "config": "Own minimal node-only Vitest config; no app build/SDK initialization"
+    },
+    "powershellSyntax": {
+      "files": 4,
+      "errors": 0,
+      "nativeInteropCalled": false
+    },
+    "yaml": {
+      "original": "FAIL",
+      "inMemoryOneLineCorrection": "PASS",
+      "errors": [
+        {
+          "code": "BLOCK_AS_IMPLICIT_KEY",
+          "message": "Nested mappings are not allowed in compact mappings at line 14, column 9:\n\n    if: startsWith(github.event.head_commit.message, 'qa: execute SaveAs496 ')\n        ^\n",
+          "linePos": [
+            {
+              "line": 14,
+              "col": 9
+            },
+            {
+              "line": 14,
+              "col": 10
+            }
+          ]
+        }
+      ]
+    },
+    "ownTrackedWorktreeClean": true
+  },
+  "sourceReviewConclusions": [
+    "Only exact owned process roots are retained; unexpected/multiple native SaveAs dialogs fail before input.",
+    "Full native-child and raw UIA traversal are capped and rooted at own modal. Semantic label/value capability plus own-modal ancestry qualifies filename; providerPID remains observation, native HWND PID and focus are independently fenced.",
+    "One Alt+N after qualification; subsequent fresh snapshots require same unique field/button runtime IDs, own foreground/native focus, exact typed full path and absent own target before Invoke. No SetValue, fixed1001 or Enter fallback.",
+    "Writer runs first and must complete A snapshot/external B/new unsaved A/initial SaveAs/direct ! save/normal exit0/new PID/reopen before XLSX/PPTX. Source/snapshot invariants and exact OOXML are checked.",
+    "Release/source/tree/tag/successful producer steps, public full package digest, independent x64 payload==installed PE/version and four actual Valid publisher/timestamp checks are mandatory in future execution. These are source-reviewed gates, not newly fetched API/package/signature evidence.",
+    "IPC absence remains UNKNOWN; clean UI and exact disk do not establish atomic native write internals. Original C3 native-control failure remains a failure.",
+    "Activation request remains false/null and workflow remains outside active workflow directory. Root must separately seal registration/request/queue/nonce/expiry and today stop deadline; no authorization inferred from pure tests."
+  ],
+  "limitations": [
+    "Actual Windows UIA/provider semantics, Alt+N, path typing/Invoke, signed installer/signatures, native save and normal exit/new PID not executed.",
+    "No browser/native/CUA/recording/app/helper host started; no network/download/CI/build/registry changes.",
+    "No Linux/macOS/browser platform acceptance; no main25/version49.7 acceptance.",
+    "No independent residual-file cleanup inventory claim; future successful uninstaller exit remains recorded with its stated limitation."
+  ],
+  "evidence": {
+    ".local/provenance.json": {
+      "bytes": 13137,
+      "sha256": "232cbabc874bc7c5b0cbfc9eb3f6d81616ff62f437df0a67de6baf694d8af86d"
+    },
+    ".local/node-contracts.txt": {
+      "bytes": 1284,
+      "sha256": "7fcae0af952821b275874175c187f8f981e6499c37f96ec800884f647d66f99d"
+    },
+    ".local/powershell-contracts.json": {
+      "bytes": 95,
+      "sha256": "f3dabc80fecd0b3884d6651e7de76ac310e2344ba6d24bbfbd0338d6218aec1c"
+    },
+    ".local/powershell-parser.json": {
+      "bytes": 259,
+      "sha256": "998218601064a6e34c32e7ab843d36079d1b8ff8097b0c3b7a8136aa779513a5"
+    },
+    ".local/default-template-units.json": {
+      "bytes": 9975,
+      "sha256": "d98b5b9f791c306dd1d4fff7b4ca1d485d118406fd655a552e24861e20133177"
+    },
+    ".local/vitest-stream.txt": {
+      "bytes": 157,
+      "sha256": "b02b7b93f77be5df19b868a33d510e322deda87be55e8e0b63a6cf3c5b0a0de7"
+    },
+    ".local/check-yaml.mjs": {
+      "bytes": 1446,
+      "sha256": "69635aacef5eaf5e9d5743cfb5644742d8a46b6b81978aa890ca441f356b15a2"
+    },
+    ".local/yaml-negative-positive.json": {
+      "bytes": 776,
+      "sha256": "0ce40f764e10694ad2a76940fdf19d41a443de510a35b6a891ecda0e20a6e86f"
+    },
+    ".local/check-provenance.py": {
+      "bytes": 2222,
+      "sha256": "4b81bbf9a0027d4341245b793f88171fe5029afdb62888aa1b15be0de40f3ca5"
+    }
+  }
+}

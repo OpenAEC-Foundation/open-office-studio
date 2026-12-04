@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: real bundled YAML parser accepts quoted gate and rejects original colon-space and duplicate keys
+ok 1 - real bundled YAML parser accepts quoted gate and rejects original colon-space and duplicate keys
+  ---
+  duration_ms: 105.1996
+  type: 'test'
+  ...
+# Subtest: immutable released49.6 identity; disabled without a new allocation
+ok 2 - immutable released49.6 identity; disabled without a new allocation
+  ---
+  duration_ms: 0.7084
+  type: 'test'
+  ...
+# Subtest: budgets/permissions cannot be expanded
+ok 3 - budgets/permissions cannot be expanded
+  ---
+  duration_ms: 0.3271
+  type: 'test'
+  ...
+# Subtest: actual signed certificate+timestamp identity, no stale P5 thumbprint
+ok 4 - actual signed certificate+timestamp identity, no stale P5 thumbprint
+  ---
+  duration_ms: 0.3442
+  type: 'test'
+  ...
+# Subtest: official asset id/hash/size/url required
+ok 5 - official asset id/hash/size/url required
+  ---
+  duration_ms: 0.2434
+  type: 'test'
+  ...
+# Subtest: exact selected signed Windows producer and extraction/signature steps
+ok 6 - exact selected signed Windows producer and extraction/signature steps
+  ---
+  duration_ms: 0.2358
+  type: 'test'
+  ...
+# Subtest: docx exact A/B fixture, snapshot contenttype conversion and A-not-B oracle
+ok 7 - docx exact A/B fixture, snapshot contenttype conversion and A-not-B oracle
+  ---
+  duration_ms: 57.6176
+  type: 'test'
+  ...
+# Subtest: xlsx exact A/B fixture, snapshot contenttype conversion and A-not-B oracle
+ok 8 - xlsx exact A/B fixture, snapshot contenttype conversion and A-not-B oracle
+  ---
+  duration_ms: 6.9216
+  type: 'test'
+  ...
+# Subtest: pptx exact A/B fixture, snapshot contenttype conversion and A-not-B oracle
+ok 9 - pptx exact A/B fixture, snapshot contenttype conversion and A-not-B oracle
+  ---
+  duration_ms: 15.2575
+  type: 'test'
+  ...
+# Subtest: Word extra control rejected despite identical text
+ok 10 - Word extra control rejected despite identical text
+  ---
+  duration_ms: 13.5624
+  type: 'test'
+  ...
+# Subtest: PPTX title all runs; extra break, spoof and changed controlshape rejected
+ok 11 - PPTX title all runs; extra break, spoof and changed controlshape rejected
+  ---
+  duration_ms: 31.0859
+  type: 'test'
+  ...
+# Subtest: malformed main XML rejected
+ok 12 - malformed main XML rejected
+  ---
+  duration_ms: 10.9606
+  type: 'test'
+  ...
+# Subtest: XLSX extra non-empty cell rejected
+ok 13 - XLSX extra non-empty cell rejected
+  ---
+  duration_ms: 2.5196
+  type: 'test'
+  ...
+# Subtest: UIA source scoped/one AltN/no1001/noSetValue/noEnterfallback
+ok 14 - UIA source scoped/one AltN/no1001/noSetValue/noEnterfallback
+  ---
+  duration_ms: 0.2992
+  type: 'test'
+  ...
+# Subtest: snapshot audit is read-only and refuses implicit creation
+ok 15 - snapshot audit is read-only and refuses implicit creation
+  ---
+  duration_ms: 0.0918
+  type: 'test'
+  ...
+# Subtest: native success report matches the reused save observer contract; missing/readback failure rejected
+ok 16 - native success report matches the reused save observer contract; missing/readback failure rejected
+  ---
+  duration_ms: 0.462
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 349.3204

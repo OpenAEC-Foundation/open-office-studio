@@ -6,9 +6,11 @@ import {fixed,validateIdentity,validateRequest,validateRelease,validateProducer,
 import {inspect,assertExpected,assertStoredCopy} from './template-oracle.mjs';
 import {readDefault} from './case.mjs';
 import {installSaveObserver} from './save-observer.mjs';
+import {parseWorkflow} from './yaml-check.mjs';
 const fixtures=JSON.parse(readFileSync(dir+'/fixtures.json'));
 const bytes=(kind,v='A')=>readFileSync(fixtures.find(f=>f.kind===kind&&f.variant===v).path);
 const r={...fixed,scope:'RELEASE496_TEMPLATE_SAVEAS_ONLY',interactionMs:600000,cleanupMs:60000,maxProcessLifetimes:6,allowBuild:false,allowMain:false,allowPublish:false,allowRetry:false,allowFeedbackSend:false,executionApproved:false};
+test('real bundled YAML parser accepts quoted gate and rejects original colon-space and duplicate keys',()=>{const source=readFileSync(dir+'/workflow.yml.disabled','utf8');parseWorkflow(source);const original=readFileSync(dir+'/retained/fd1b-workflow.yml.disabled','utf8');assert.throws(()=>parseWorkflow(original));assert.throws(()=>parseWorkflow(source.replace('    timeout-minutes: 25','    timeout-minutes: 25\n    timeout-minutes: 26')));});
 test('immutable released49.6 identity; disabled without a new allocation',()=>{validateIdentity(r);assert.throws(()=>validateRequest(r,{runtime:true}));for(const k of['applicationCommit','applicationTree','assetId','packageSha256','version','publisher','scope'])assert.throws(()=>validateIdentity({...r,[k]:'wrong'}));});
 test('budgets/permissions cannot be expanded',()=>{for(const k of['allowBuild','allowMain','allowPublish','allowRetry','allowFeedbackSend'])assert.throws(()=>validateIdentity({...r,[k]:true}));assert.throws(()=>validateIdentity({...r,maxProcessLifetimes:7}));assert.throws(()=>validateIdentity({...r,interactionMs:600001}));});
 test('actual signed certificate+timestamp identity, no stale P5 thumbprint',()=>{const s={status:'Valid',publisher:fixed.publisher,signerSubject:'CN=OpenAEC Foundation',signerIssuer:'Azure issuer',signerThumbprint:'new-leaf',signerCertificateSha256:'a'.repeat(64),timestampSubject:'Timestamp',timestampThumbprint:'time'};validateSignature(s);for(const k of['status','publisher','timestampThumbprint','signerIssuer'])assert.throws(()=>validateSignature({...s,[k]:''}));});

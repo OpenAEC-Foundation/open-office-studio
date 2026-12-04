@@ -1,0 +1,57 @@
+name: Windows released49.6 template SaveAs qualification
+on:
+  push:
+    branches: [codex/windows-saveas-release496-20261204]
+    paths: [qa/windows-saveas496-20261204/request.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: windows-saveas496-20261204
+  cancel-in-progress: false
+jobs:
+  native:
+    if: startsWith(github.event.head_commit.message, 'qa: execute SaveAs496 ')
+    runs-on: windows-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Record absolute job basis
+        shell: pwsh
+        run: '"COMBINATION_JOB_START_MS=$([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())" >> $env:GITHUB_ENV'
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Frozen admin-only activation before package access
+        shell: pwsh
+        run: node --input-type=module -e "import{readFileSync}from'node:fs';import{validateRequest}from'./qa/windows-saveas496-20261204/policy.mjs';const p='qa/windows-saveas496-20261204/request.json';validateRequest(JSON.parse(readFileSync(p)),{runtime:true,manifestFile:p})"
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Pure audit and oracle contracts
+        shell: pwsh
+        run: |
+          node --test qa/windows-saveas496-20261204/tests.mjs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          pwsh -NoProfile -File qa/windows-saveas496-20261204/control-policy.test.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: One own installed signed-release native attempt
+        run: node qa/windows-saveas496-20261204/run.mjs qa/windows-saveas496-20261204/request.json proof
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-saveas496-${{ github.run_id }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            proof/*.json
+            proof/*.png
+            proof/*.docx
+            proof/*.xlsx
+            proof/*.pptx
+            proof/*.log
