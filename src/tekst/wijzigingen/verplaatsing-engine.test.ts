@@ -55,6 +55,22 @@ it("links the two ends of an authored word move and preserves either review resu
     expect(zoekAlle(opgeslagen.body, "moveTo")).toHaveLength(0);
   }
 });
+it("tracks a move alongside a separate replacement and reviews the complete document either way", async () => {
+  const origineel = "Blue North ridge end with old fruit";
+  const nieuw = "North ridge Blue end with fresh fruit";
+  const result = await vergelijk(metTekst(origineel), metTekst(nieuw), opties);
+  if (!result.ok) throw new Error(JSON.stringify(result.meldingen));
+  const d = openDocument(new Pakket(result.bytes));
+  expect(zoekAlle(d.body, "moveFrom")).toHaveLength(1);
+  expect(zoekAlle(d.body, "ins")).toHaveLength(1);
+  expect(result.verschillen).toBe(result.wijzigingen.length - 1);
+  for (const [besluit, tekst] of [["accepteren", nieuw], ["weigeren", origineel]] as const) {
+    const gekozen = await voorbeeld(result.bytes, besluit);
+    const opgeslagen = openDocument(new Pakket(gekozen.bytes));
+    expect(zoekAlle(opgeslagen.body, "t").map(tekstVan).join("")).toBe(tekst);
+  }
+});
+
 it("keeps an unrelated deletion and insertion as ordinary review changes", async () => {
   const result = await vergelijk(
     metTekst("Blue North ridge end"),

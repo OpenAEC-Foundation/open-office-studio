@@ -6,6 +6,8 @@ use std::{io::Write, path::Path};
 mod taal;
 #[path = "../../../../src-tauri/src/native_dialog.rs"]
 mod native_dialog;
+#[path = "../../../../src-tauri/src/database_ods.rs"]
+mod database_ods;
 
 const SQLITE_KOP: &[u8] = b"SQLite format 3\0";
 
@@ -126,7 +128,7 @@ fn main() {
             taal::zet_keuze(None);
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![bewaar_database_export, taal::zet_taal])
+        .invoke_handler(tauri::generate_handler![bewaar_database_export, database_ods::database_lees_ods, taal::zet_taal])
         .run(tauri::generate_context!())
         .expect("Open Database Studio kon niet starten");
 }

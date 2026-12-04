@@ -1,24 +1,29 @@
 //! Lokale omzetting tussen OpenDocument en de OOXML-pakketten van de drie editors.
 mod formule;
+#[cfg(feature = "documenten")]
 mod odp;
+#[cfg(feature = "documenten")]
 mod presentatie;
 mod rekenblad;
 
 use quick_xml::{events::Event, Reader};
+#[cfg(feature = "documenten")]
 use rust_odf::{Limits, OdfDocument, OdfFamily};
-use std::io::{Cursor, Read, Write};
+#[cfg(feature = "documenten")]
+use std::io::Write;
+use std::io::{Cursor, Read};
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
 pub fn ondersteunt(bron: &str, doel: &str, module: &str) -> bool {
-    matches!(
-        (bron, doel, module),
-        ("ods", "xlsx", "xlsx")
-            | ("xlsx", "ods", "xlsx")
-            | ("odt", "docx", "docx")
-            | ("docx", "odt", "docx")
-            | ("odp", "pptx", "pptx")
-            | ("pptx", "odp", "pptx")
-    )
+    match (bron, doel, module) {
+        ("ods", "xlsx", "xlsx") | ("xlsx", "ods", "xlsx") => true,
+        #[cfg(feature = "documenten")]
+        ("odt", "docx", "docx")
+        | ("docx", "odt", "docx")
+        | ("odp", "pptx", "pptx")
+        | ("pptx", "odp", "pptx") => true,
+        _ => false,
+    }
 }
 
 // Grenzen gelden ook voor directe IPC-aanroepen buiten de frontend.
@@ -113,6 +118,7 @@ fn controleer_pakket(bytes: &[u8], bron: &str) -> Result<()> {
     Ok(())
 }
 
+#[cfg(feature = "documenten")]
 fn schrijf_odt(bytes: &[u8]) -> Result<Vec<u8>> {
     let map = tempfile::tempdir()?;
     let pad = map.path().join("document.odt");
@@ -149,10 +155,12 @@ pub fn converteer(bytes: &[u8], bron: &str, doel: &str, module: &str) -> Result<
     match bron {
         "ods" => rekenblad::naar_xlsx(bytes),
         "xlsx" => rekenblad::naar_ods(bytes),
+        #[cfg(feature = "documenten")]
         "odt" => {
             let doc = lo_writer::from_odt_bytes("", bytes)?;
             Ok(lo_writer::to_docx(&doc)?)
         }
+        #[cfg(feature = "documenten")]
         "odp" => {
             let doc =
                 OdfDocument::parse(bytes, &Limits::default()).map_err(|e| format!("{e:?}"))?;
@@ -161,7 +169,10 @@ pub fn converteer(bytes: &[u8], bron: &str, doel: &str, module: &str) -> Result<
             }
             presentatie::naar_pptx(&doc)
         }
+        #[cfg(feature = "documenten")]
         "pptx" => odp::schrijf(bytes),
-        _ => schrijf_odt(bytes),
+        #[cfg(feature = "documenten")]
+        "docx" => schrijf_odt(bytes),
+        _ => Err("Unsupported OpenDocument conversion".into()),
     }
 }

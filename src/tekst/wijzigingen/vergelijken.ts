@@ -113,7 +113,7 @@ export async function vergelijk(origineel: Uint8Array, gewijzigd: Uint8Array, op
         return controle.ok && controle.changes.length === 0;
       }));
       if (beide.every(Boolean))
-        return {ok:true, bytes:verplaatst, wijzigingen:uit.changes, meldingen:uit.diagnostics, verschillen:1};
+        return {ok:true, bytes:verplaatst, wijzigingen:uit.changes, meldingen:uit.diagnostics, verschillen:uit.changes.length - 1};
     }
   }
   if (!uit.ok) return { ok: false, meldingen: uit.diagnostics };

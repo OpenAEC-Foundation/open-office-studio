@@ -56,6 +56,29 @@ describe("documenten van meerdere reviewers combineren (#57)", { timeout: 60000 
     await verwachtOrigineelNaWeigeren(uit.bytes!);
   });
 
+  it("keeps both ends of each move paired when two reviewers move different words", async () => {
+    const origineel = ["Blue North ridge end", "Gold South coast end"];
+    const gewijzigd = ["North ridge Blue end", "South coast Gold end"];
+    const result = await combineer(pakket(origineel), [
+      exemplaar("A", [gewijzigd[0], origineel[1]]), exemplaar("B", [origineel[0], gewijzigd[1]]),
+    ], opties);
+    const xml = xmlVan(result.bytes!);
+    const starts = (tag: string) => [...xml.matchAll(new RegExp("<w:" + tag + "RangeStart\\b[^>]*>", "g"))]
+      .map(m => ({ id: /w:id="([^"]+)"/.exec(m[0])![1], name: /w:name="([^"]+)"/.exec(m[0])![1] }));
+    const van = starts("moveFrom"), naar = starts("moveTo");
+    expect(van).toHaveLength(2);
+    expect(new Set(van.map(k => k.name)).size).toBe(2);
+    expect(naar.map(k => k.name)).toEqual(van.map(k => k.name));
+    for (const [tag, lijst] of [["moveFrom", van], ["moveTo", naar]] as const) {
+      const eind = [...xml.matchAll(new RegExp("<w:" + tag + 'RangeEnd\\b[^>]*w:id="([^"]+)"', "g"))].map(m => m[1]);
+      expect(eind).toEqual(lijst.map(k => k.id));
+    }
+    for (const [besluit, tekst] of [["accepteren", gewijzigd], ["weigeren", origineel]] as const) {
+      const doc = xmlVan((await voorbeeld(result.bytes!, besluit)).bytes).replace(/<[^>]+>/g, "");
+      for (const alinea of tekst) expect(doc).toContain(alinea);
+    }
+  });
+
   it("houdt overlappende wijzigingen van twee reviewers allebei, los van elkaar", async () => {
     const uit = await combineer(
       pakket(BASIS),

@@ -502,6 +502,7 @@ export async function vraagServer(stuur: Stuur, account: CaldavAccount, verzoek:
     try {
       antwoord = await stuur({ ...verzoek, url, account: account.id, gebruiker: account.gebruiker });
     } catch (fout) {
+      if (fout === "voorwaarde") return { status: 412, tekst: "", url };
       throw foutcode(fout);
     }
     if (antwoord.status === 401 || antwoord.status === 403) throw "aanmelden" satisfies CaldavFout;

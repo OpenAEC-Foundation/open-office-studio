@@ -73,22 +73,42 @@ type Stuk =
 const metId = (open: string, id: () => string) =>
   open.replace(/(\s(?:[\w.-]+:)?id\s*=\s*)(["'])[^"']*\2/, (_, a: string, q: string) => a + q + id() + q);
 
-/** De XML van een element met nieuwe nummers voor alle revisiemarkeringen erin. */
-function hernummerd(xml: string, el: XmlElement, id: () => string) {
-  const v: Vervanging[] = [];
-  (function loop(e: XmlElement) {
-    if (isRevisie(e))
-      v.push({ start: e.start - el.start, eind: e.inhoudStart - el.start, tekst: metId(xml.slice(e.start, e.inhoudStart), id) });
-    elementen(e).forEach(loop);
-  })(el);
-  return vervang(xml.slice(el.start, el.eind), v);
+/** Een reviewer behoudt dezelfde bereiknummers en verplaatsingsnamen in alle alinea's. */
+function hernummering(xml: string, id: () => string, nieuweNaam: () => string) {
+  const bereiken = new Map<string, string>();
+  const namen = new Map<string, string>();
+  const gedeeld = (map: Map<string, string>, sleutel: string, maak: () => string) => {
+    let waarde = map.get(sleutel);
+    if (!waarde) { waarde = maak(); map.set(sleutel, waarde); }
+    return waarde;
+  };
+  return (el: XmlElement) => {
+    const v: Vervanging[] = [];
+    function bezoek(e: XmlElement) {
+      const bereik = /^(moveFrom|moveTo|customXml(?:Ins|Del|MoveFrom|MoveTo))Range(Start|End)$/.exec(e.lokaal);
+      if (namespaceVan(e, e.voorvoegsel) === W && (bereik || isRevisie(e))) {
+        const oud = attrNs(e, W, "id");
+        let open = metId(xml.slice(e.start, e.inhoudStart), bereik && oud !== undefined
+          ? () => gedeeld(bereiken, bereik[1] + ":" + oud, id) : id);
+        const naam = attrNs(e, W, "name");
+        if (bereik && naam && (bereik[1] === "moveFrom" || bereik[1] === "moveTo")) {
+          open = open.replace(/(\s(?:[\w.-]+:)?name\s*=\s*)(["'])[^"']*\2/,
+            (_, begin, q) => begin + q + gedeeld(namen, naam, nieuweNaam) + q);
+        }
+        v.push({ start: e.start - el.start, eind: e.inhoudStart - el.start, tekst: open });
+      }
+      elementen(e).forEach(bezoek);
+    }
+    bezoek(el);
+    return vervang(xml.slice(el.start, el.eind), v);
+  };
 }
 
 /**
  * Een alinea van één reviewer als rij stukken langs de oorspronkelijke tekst:
  * behouden of verwijderde tekst, invoegingen en al het overige (ongewijzigd).
  */
-function stukken(xml: string, p: XmlElement, id: () => string): Stuk[] | null {
+function stukken(xml: string, p: XmlElement, hernummer: (e: XmlElement) => string): Stuk[] | null {
   const uit: Stuk[] = [];
   const run = (r: XmlElement, del: XmlElement | null) => {
     const k = elementen(r),
@@ -111,7 +131,7 @@ function stukken(xml: string, p: XmlElement, id: () => string): Stuk[] | null {
     return true;
   };
   for (const k of elementen(p)) {
-    if (isW(k, "ins")) uit.push({ soort: "ins", xml: hernummerd(xml, k, id) });
+    if (isW(k, "ins")) uit.push({ soort: "ins", xml: hernummer(k) });
     else if (isW(k, "del")) {
       const runs = elementen(k);
       if (!runs.length || !runs.every((r) => isW(r, "r") && run(r, k))) return null;
@@ -191,6 +211,7 @@ export async function combineer(origineel: Uint8Array, exemplaren: readonly Exem
     basisXml = "",
     basisAlineas: XmlElement[] = [];
   const bezet = new Set<string>();
+  const bezetteNamen = new Set<string>();
   try {
     pakket = new Pakket(basis);
     pad = deelPad(pakket);
@@ -201,6 +222,8 @@ export async function combineer(origineel: Uint8Array, exemplaren: readonly Exem
       (function ids(el: XmlElement) {
         const id = attrNs(el, W, "id");
         if (id) bezet.add(id);
+        const naam = attrNs(el, W, "name");
+        if (naam) bezetteNamen.add(naam);
         elementen(el).forEach(ids);
       })(wortel);
     }
@@ -213,8 +236,13 @@ export async function combineer(origineel: Uint8Array, exemplaren: readonly Exem
     return String(volgend++);
   };
 
+  let volgendeNaam = 1;
+  const nieuweNaam = () => {
+    while (bezetteNamen.has("OfficeReviewMove" + volgendeNaam)) volgendeNaam++;
+    return "OfficeReviewMove" + volgendeNaam++;
+  };
   const uitkomsten: ExemplaarUitkomst[] = [];
-  const bronnen: { xml: string; alineas: XmlElement[]; uitkomst: ExemplaarUitkomst }[] = [];
+  const bronnen: { xml: string; alineas: XmlElement[]; uitkomst: ExemplaarUitkomst; hernummer: (e: XmlElement) => string }[] = [];
   for (const e of exemplaren) {
     let uit: Awaited<ReturnType<typeof vergelijk>>;
     try {
@@ -247,7 +275,7 @@ export async function combineer(origineel: Uint8Array, exemplaren: readonly Exem
     if (!pad || eigen.length !== basisAlineas.length) {
       uitkomst.overgeslagen = true;
       uitkomst.meldingen.push({ code: "structure-change", severity: "error", message: "", locations: [] });
-    } else bronnen.push({ xml, alineas: eigen, uitkomst });
+    } else bronnen.push({ xml, alineas: eigen, uitkomst, hernummer: hernummering(xml, id, nieuweNaam) });
   }
 
   const vervangingen: Vervanging[] = [];
@@ -257,13 +285,13 @@ export async function combineer(origineel: Uint8Array, exemplaren: readonly Exem
     const [eerste, ...rest] = betrokken;
     let tekst: string | null = null;
     if (rest.length) {
-      const delen = betrokken.map((b) => stukken(b.xml, b.alineas[k], id));
+      const delen = betrokken.map((b) => stukken(b.xml, b.alineas[k], b.hernummer));
       const inhoud = delen.every((d) => d !== null) ? voegSamen(delen as Stuk[][], id) : null;
       const eigen = eerste.alineas[k];
       if (inhoud !== null) tekst = eerste.xml.slice(eigen.start, eigen.inhoudStart) + inhoud + `</${eigen.naam}>`;
       else for (const b of rest) b.uitkomst.botsingen++;
     }
-    vervangingen.push({ start: p.start, eind: p.eind, tekst: tekst ?? hernummerd(eerste.xml, eerste.alineas[k], id) });
+    vervangingen.push({ start: p.start, eind: p.eind, tekst: tekst ?? eerste.hernummer(eerste.alineas[k]) });
   });
   if (!pakket || !pad || !vervangingen.length) return { bytes: null, exemplaren: uitkomsten };
   pakket.schrijf(pad, vervang(basisXml, vervangingen));
