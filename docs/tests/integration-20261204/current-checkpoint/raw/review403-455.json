@@ -1,0 +1,289 @@
+{
+  "schema": "independent-issue403-executable-preparation-review-v1",
+  "reviewedAtUtc": "2026-12-04T09:57:39.435513+00:00",
+  "status": "CHANGES_REQUIRED",
+  "harness": {
+    "commit": "455cd0c19a2fa2e5b45891975532bbed1fd2449a",
+    "tree": "64dbdb2c0279f7746c783485dd9ee56c74e1ac3a",
+    "manifestSHA256": "00fe314651a202341cb8561ad67de26869a1ac01d3571153d64b48c3b696ff55",
+    "runtimeInputCount": 20
+  },
+  "derivedSource": {
+    "commit": "d267419dbe29a4ac0b045833beac22c86977fa18",
+    "tree": "098b9e57c396fd80809cb5f69de697757c3a58c9",
+    "base": "25ab02b9cd386c62b81e61abd2f25c44d403aefe",
+    "changedSourceCount": 10,
+    "reportedCanonicalFileCount": 6843,
+    "actualGitFileCount": 6885,
+    "allFilesClaimReconciled": false,
+    "typecheckReceiptSHA256": "5c6a72eb688a9cf5fe5295409525d76fcb1860ee5d3cc7d4597943f0d0393522"
+  },
+  "finding": {
+    "id": "R403-EXEC-TRACE",
+    "path": "qa/issue403-execution/native.py",
+    "lines": "verify_trace27-49; analogous chronology/lifetime requirements in qualified_error",
+    "problem": "Trace completeness accepts out-of-order future ready handle, unrelated flush API, explicit non-success write status and pre-save same-handle disposal. This does not meet claimed chronological owner/lifetime/successful-write joining.",
+    "independentNegativeResults": [
+      {
+        "name": "editor.ready only after all saves",
+        "accepted": true,
+        "error": null
+      },
+      {
+        "name": "flush exits from an unrelated editor",
+        "accepted": true,
+        "error": null
+      },
+      {
+        "name": "native and storage writes report non-success",
+        "accepted": true,
+        "error": null
+      },
+      {
+        "name": "same SDK handle disposal begins before saving",
+        "accepted": true,
+        "error": null
+      }
+    ],
+    "requestedChange": "Require earlier unambiguous ready(nativeAPI,SDKhandle); source-qualified unique nested wrappedAPI flush.enter/exit and editor.save.enter/exit around SDKsave; stable doc/renderer and no handle disposal; exact native/storage success statuses from source. Keep wrapped/native identities distinct and report invocation-derived mapping; ambiguous/foreign overlaps fail. Apply the same ready/lifetime constraints before classifying a qualified error.",
+    "scopeNote": "No new observer event inherently required for one-document scope if unique nested invocation+exact hashed facade source qualify wrapper/native relation. Author confirmed source shell.save.exit success is afgerond; native/storage write success is opgeslagen."
+  },
+  "checks": {
+    "AuthorPureGuards": {
+      "passed": 19,
+      "failed": 0
+    },
+    "IndependentExpectedRefusalCases": {
+      "cases": 4,
+      "wronglyAccepted": 4
+    },
+    "YAML": "Valid actual parser, uniqueKeys true, manual-only workflow_dispatch, actor jungle-diff/a1, Ubuntu22,90min,closeddefault,read-onlypermissions; duplicate-key negative fails",
+    "SourceSeparation": "H has no source/scripts/tauri/package/lock/Vite app changes from base; S contains only10 declared observer/privateidentity changes. No main/publication write route.",
+    "Manifest": "All20 canonical Git hashes verified; workflow registered path exactly matches reviewed QA copy;launcher Gitmode100755",
+    "ObserverReview": "Exact root cdeb receipt reused; ae48 observer patch reverse-apply --check succeeds against S via own temporary index only, no source apply",
+    "TypecheckBinding": "Final freshLF6843-file receipt5c6a exact; all10 actual Ssource hashes+package/lock match. Earlier32/e922 receipt remains history. No TSC repeated.",
+    "AuthorityBudget": "Closed request defaults; root external requesthash/H/workflowSHA/ref/actor/a1 gates before bootstrap; single original request clock75work85cleanup90upload with4Dec daycaps. All stages bounded under original outer process group plus child deadlines; no auto successor.",
+    "CleanupReview": "Work children inherit exact nonce; root commands carry same scope; cleanup root helper rechecks PIDstart+nonce and removes only own nonce tempdirs. Actual Linux permission/process/sudo cleanup remains NOTRUN.",
+    "NativeLifecycleReview": "Fixed2 UIarms, strict before/deleted hashes and ZIPCRC/XML, export before quit, wrapper actual child wait0/no forwarded signal then distinct freshPID. Trace qualifier blocker must close before these become a complete-observation verdict.",
+    "OwnTrackedTreeClean": true
+  },
+  "canonicalInputMismatchFinding": {
+    "id": "R403-EXEC-INPUTS",
+    "file": "qa/issue403-execution/typecheck.json",
+    "packageAndLock": {
+      "package.json": {
+        "canonicalGitSHA256": "4c6a39b2abe9192daae0c2838942cc950872b9c85cc97c0dadc85de124e5dad4",
+        "reportedSHA256": "f8513b02f2594b6f9329295084692a30f719d2b242451c7eeeca448a951f1397",
+        "matches": false
+      },
+      "pnpm-lock.yaml": {
+        "canonicalGitSHA256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+        "reportedSHA256": "84195767a8fa56f9244cb6015882149067d7a6ff74ca8c0bb6cf087225a8865e",
+        "matches": false
+      }
+    },
+    "effect": "controller.py checks against fetched canonical S, so current receipt necessarily fails before provisioning/build. Needs a newly source-bound canonical-input TSC receipt, preserving old5c6 history.",
+    "reportedCanonicalFiles": 6843,
+    "actualGitBlobs": 6885,
+    "countQualification": "Author reports42 long historical docs/evidence paths not copied; exact42 inventory pending. Does not itself prove a TSC error."
+  },
+  "reviewerCorrection": "Earlier interim message prematurely said package/lock matched; actual independent assertions later found the mismatch recorded here.10 sourceFiles did match.",
+  "actualOSBuildNative": "NOT_RUN",
+  "limitations": [
+    "No SDK/WASM/frontend/package/native/host/CI/network/download/GUI initialization or process-scope execution. Only pure code imports/metadata/XML fixtures used.",
+    "Actual tool provisioning, package/ELF installed equality, transformedSDKhook, GTKinput/windowclose, processgroup/sudo cleanup, expected serialization bytes, trace loss/runtime completeness still pending root allocation.",
+    "A genuine joined unreachable serializer failure stops immediately; complete two arms mean NOT_REPRODUCED only, never fix or old-cause explanation.",
+    "No main/tag/release/issue mutation and no #381 work."
+  ],
+  "runtimeInputs": [
+    {
+      "path": "qa/issue403-execution/.gitattributes",
+      "blob": "740ae2271d216d5e692e05e19ac39e875cc4f9d4",
+      "sha256": "d6546d5b3f247f6ac8cc24a4e57ec9c95e427da5b1652699fad13b60fe5236f1",
+      "bytes": 95
+    },
+    {
+      "path": "qa/issue403-execution/cleanup_scope.py",
+      "blob": "6ce16a20a35dc604381a78c5c5bef28d0bdfdca7",
+      "sha256": "7108bcfc02b70d220df3e5538fb2057b97de6da304f45e22cb63afc381ac160d",
+      "bytes": 1940
+    },
+    {
+      "path": "qa/issue403-execution/controller.py",
+      "blob": "00370793b054119fc1c778c5872930d072c60146",
+      "sha256": "31195d6df5494404c4ddcc3a75ebaa3a2479462812e89f138a199b98ed254616",
+      "bytes": 12598
+    },
+    {
+      "path": "qa/issue403-execution/dependency-install.txt",
+      "blob": "685d7712f2ea679eff3d45ee7187f1c12414669c",
+      "sha256": "cb12b9ab4b223c738ee02871673f0cb0326e4ee4214b14ef0ee1b4844daf48ca",
+      "bytes": 3333
+    },
+    {
+      "path": "qa/issue403-execution/guard-output.txt",
+      "blob": "708bf4acc006a19757adb188f9f45d0b3842bf02",
+      "sha256": "b7c795b67a0f590587fb8ff8fb3a5761cba65838420984e397324bc370abc542",
+      "bytes": 1966
+    },
+    {
+      "path": "qa/issue403-execution/launcher.py",
+      "blob": "f67e36e82e581dc6a9db4eb41892e11db1f65a62",
+      "sha256": "be43c5bca601cd5d99b0824888727a914dd6980bdc02a2ef85e1c4d5c2c81f8f",
+      "bytes": 1555
+    },
+    {
+      "path": "qa/issue403-execution/native.py",
+      "blob": "2169fc71f776db0829f100418480eab0cf419d97",
+      "sha256": "6527ad34085d6d0e402f0a7672490ac94ed84a10c4311b0c5e69c06c2c41f745",
+      "bytes": 17298
+    },
+    {
+      "path": "qa/issue403-execution/observer-review.json",
+      "blob": "c1d4b85757193f122e4e630abb410375ff4c3f89",
+      "sha256": "cdebfc0999c3287a5e911a2d19c385a9be817ab2d8dcfc6ef36820db2bdf26ba",
+      "bytes": 1386
+    },
+    {
+      "path": "qa/issue403-execution/preparation.json",
+      "blob": "ada2913e8c514fb50289a0cfe06bc281c42394d7",
+      "sha256": "6a0e0ea8c1b7d462eeb2b1c2979d0bc64d649645898e24d6fe1d939a448ef2eb",
+      "bytes": 849
+    },
+    {
+      "path": "qa/issue403-execution/README.md",
+      "blob": "e98d4c601a31904037bad3b41786db016dff5769",
+      "sha256": "de436eaa400f7f8491ea7bf01cc2dae0d1dd145022fe15e43690c9587c20ec1d",
+      "bytes": 7047
+    },
+    {
+      "path": "qa/issue403-execution/request.disabled.json",
+      "blob": "4e8a02dc3cd6edf4b4ac77a54fd39e1bac5d381c",
+      "sha256": "17976071ce214e53a47af9ef5e052e8411e1efbf0dcd52c2a316591403ffcd2f",
+      "bytes": 965
+    },
+    {
+      "path": "qa/issue403-execution/sdk-syntax.json",
+      "blob": "1cf7d0af858de39644663688100f0732c278f76a",
+      "sha256": "c7c472689cd7a1c8612b63a6728a3bdd4af0e16df2520300fed0abc28420df0e",
+      "bytes": 348
+    },
+    {
+      "path": "qa/issue403-execution/seal.py",
+      "blob": "fc2fa76e2bc84a3804ba5b0e35f2a06b4c0e7c00",
+      "sha256": "1a96ed7fd7e12d06110cf0d0b3468bcc66dea88f7960d417c8dc018df39434eb",
+      "bytes": 1652
+    },
+    {
+      "path": "qa/issue403-execution/test_guards.py",
+      "blob": "e23ad6bd060c8d2d38df544faf40e5937d83ab39",
+      "sha256": "60897de1193bf99190e0a310113a7785a9ee90cd9aed57905b7cad9d802610f7",
+      "bytes": 7933
+    },
+    {
+      "path": "qa/issue403-execution/typecheck-historical-32.json",
+      "blob": "71178a529b864efb1e22d3a4e5140e96c27b3e87",
+      "sha256": "e922a05bd3fe4ecd7071edc0c665447f15355114b7291088d83ae4d0e2bec5ad",
+      "bytes": 1793
+    },
+    {
+      "path": "qa/issue403-execution/typecheck-raw.txt",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "qa/issue403-execution/typecheck.json",
+      "blob": "83cba4858b89d7dedca5e33d3d0870a55ae75583",
+      "sha256": "5c6a72eb688a9cf5fe5295409525d76fcb1860ee5d3cc7d4597943f0d0393522",
+      "bytes": 1950
+    },
+    {
+      "path": "qa/issue403-execution/workflow.yml",
+      "blob": "e8d90369a2ed83844c0e87ccac85c02794291b78",
+      "sha256": "cc609f8bd3f1b901f0f95ee5033c758dd2662e9a72e6a5b1a6d2ca9ddfc08320",
+      "bytes": 5429
+    },
+    {
+      "path": "qa/issue403-execution/yaml-parse.json",
+      "blob": "337da496d9884d2434c93886f7a063011bfa2d63",
+      "sha256": "8d61f3be023a1b6794827beb0d9b983c3fe3eb403c8e2d1934295ea4546d53e2",
+      "bytes": 108
+    },
+    {
+      "path": ".github/workflows/office-tab-focus.yml",
+      "blob": "e8d90369a2ed83844c0e87ccac85c02794291b78",
+      "sha256": "cc609f8bd3f1b901f0f95ee5033c758dd2662e9a72e6a5b1a6d2ca9ddfc08320",
+      "bytes": 5429
+    }
+  ],
+  "derivedSourceInputs": [
+    {
+      "path": "qa403/derivation.json",
+      "blob": "38f8c414350f8513cfa7ae0527c718b45ef16fe7",
+      "sha256": "1953ba451b2ed1f5c5c758923149417c8e82fbe2c86ba29958d639b8dd481116"
+    },
+    {
+      "path": "qa403/identity-overlay.json",
+      "blob": "d7354f8782757f283a8c04e31b88618732bbd9ce",
+      "sha256": "0379f9d27eff6198c41ec6db119468f3c00807dd8392f94d503a3a8f8ee46573"
+    },
+    {
+      "path": "scripts/issue403-save-trace.ts",
+      "blob": "4d6a1c4305115c5c66ce307809a9e0604e73bc22",
+      "sha256": "6ac302fbfc211727b09f53ec9fc3213f6f2c33c7c2ee308ad5534f00c05a70fd"
+    },
+    {
+      "path": "src-tauri/tauri.conf.json",
+      "blob": "a452b54063effc69cc5c558d509c41112fb408ce",
+      "sha256": "51e9b9d1688bf0e24fbdff43284794393f1535f2e61c0bf0592f0584b6b7039f"
+    },
+    {
+      "path": "src/OfficeStudio.tsx",
+      "blob": "99f17d3b971c81c6c8b810536a635e18a5de1bd2",
+      "sha256": "7bebda04707fc26a786f021e48ecc4c16338df58d25c278a4cca425aaffaeaea"
+    },
+    {
+      "path": "src/editors.tsx",
+      "blob": "2d2535ad9e6b62eaee3609a55662e1375a252f27",
+      "sha256": "0cd43079655b4da18863d5f5bb3a503d98fb64b4d29ebef675627c12e9c50328"
+    },
+    {
+      "path": "src/opslag.ts",
+      "blob": "bffdb6a3da4f50a5489c3d836d3ad0082b75c0da",
+      "sha256": "417f9b3e64f5895a3f9519102b5253624769d89ec3cb25b0dd58e7e4d4c1811c"
+    },
+    {
+      "path": "src/presentatie/saveTrace.ts",
+      "blob": "2050a0396f4aaea1bf60465f4503e03ab4c7f4fb",
+      "sha256": "ad305d04046d72b77a4e74a181e7527d1e376206ee137de4e3ef77b60c4d760e"
+    },
+    {
+      "path": "src/werkbestand.ts",
+      "blob": "ce0af6040da813107651af99630859f0b4b72a76",
+      "sha256": "f44dd95f4bf88b368037f138ece46f8f5f1fe174950b64d6b5cb04075fbe093a"
+    },
+    {
+      "path": "vite.config.ts",
+      "blob": "73b26b0bd9484e34fa1d5115fe69ca2d16bc5c1a",
+      "sha256": "ee9edc3b86262b455b915381809a5ccd1cf5c34b8ba6dedd959176dae1b38e84"
+    }
+  ],
+  "results": {
+    ".local/guards-455cd0c1.txt": {
+      "sha256": "d2e5de656d4a94d01b21f5f22d6eb2eb02f954dfb236d3a5ff86abfe8096eee3"
+    },
+    ".local/trace-negatives-455cd0c1.json": {
+      "sha256": "74c4c0af90be5e2d16eddf5c7f2ba3d34d57ed9bab14eeb24e5868dd339f6d6a"
+    },
+    ".local/check-trace-negatives-455cd0c1.py": {
+      "sha256": "7cbf791794e585bb6bfe5fadaed7a393547c9ad6fcbc5e8004d91cf940833011"
+    },
+    ".local/yaml-review-455cd0c1.json": {
+      "sha256": "9ca17a1da995b2ded224b26f7e7bc7757bc55b88a92f6fac7db710edd9bd6061"
+    },
+    ".local/check-yaml-455cd0c1.mjs": {
+      "sha256": "a7c0dcdfcc5bb4e2d6aa899ba906e98d8c8d960f6cffb2bcb7ea49de86662153"
+    }
+  }
+}

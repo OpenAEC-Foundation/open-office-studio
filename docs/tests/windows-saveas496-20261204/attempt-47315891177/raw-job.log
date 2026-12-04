@@ -1,0 +1,512 @@
+native	Set up job	﻿2026-12-04T10:26:14.5338905Z Current runner version: '2.338.2'
+native	Set up job	2026-12-04T10:26:14.5381627Z ##[group]Runner Image Provisioner
+native	Set up job	2026-12-04T10:26:14.5382368Z Hosted Compute Agent
+native	Set up job	2026-12-04T10:26:14.5382804Z Version: 20261111.635
+native	Set up job	2026-12-04T10:26:14.5383263Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+native	Set up job	2026-12-04T10:26:14.5383822Z Build Date: 2026-11-11T01:49:01Z
+native	Set up job	2026-12-04T10:26:14.5384333Z Worker ID: {7c8e865e-d5c5-4532-bdb0-1f8968edbb3b}
+native	Set up job	2026-12-04T10:26:14.5384904Z Region: eastus2
+native	Set up job	2026-12-04T10:26:14.5385304Z Cloud: Azure
+native	Set up job	2026-12-04T10:26:14.5385685Z ##[endgroup]
+native	Set up job	2026-12-04T10:26:14.5386711Z ##[group]Operating System
+native	Set up job	2026-12-04T10:26:14.5387192Z Microsoft Windows Server 2025
+native	Set up job	2026-12-04T10:26:14.5387658Z 10.0.26100
+native	Set up job	2026-12-04T10:26:14.5388036Z Datacenter
+native	Set up job	2026-12-04T10:26:14.5388402Z ##[endgroup]
+native	Set up job	2026-12-04T10:26:14.5388818Z ##[group]Runner Image
+native	Set up job	2026-12-04T10:26:14.5389281Z Image: windows-2025-vs2026
+native	Set up job	2026-12-04T10:26:14.5389731Z Version: 20261123.321.1
+native	Set up job	2026-12-04T10:26:14.5390646Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261123.321/images/windows/Windows2025-VS2026-Readme.md
+native	Set up job	2026-12-04T10:26:14.5392153Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261123.321
+native	Set up job	2026-12-04T10:26:14.5393213Z ##[endgroup]
+native	Set up job	2026-12-04T10:26:14.5394087Z ##[group]GITHUB_TOKEN Permissions
+native	Set up job	2026-12-04T10:26:14.5395547Z Actions: read
+native	Set up job	2026-12-04T10:26:14.5396029Z Contents: read
+native	Set up job	2026-12-04T10:26:14.5396444Z Metadata: read
+native	Set up job	2026-12-04T10:26:14.5396829Z ##[endgroup]
+native	Set up job	2026-12-04T10:26:14.5398673Z Secret source: Actions
+native	Set up job	2026-12-04T10:26:14.5399385Z Cache mode: write
+native	Set up job	2026-12-04T10:26:14.5399942Z Prepare workflow directory
+native	Set up job	2026-12-04T10:26:14.5854368Z Prepare all required actions
+native	Set up job	2026-12-04T10:26:14.5897778Z Getting action download info
+native	Set up job	2026-12-04T10:26:14.7769344Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+native	Set up job	2026-12-04T10:26:14.8979798Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+native	Set up job	2026-12-04T10:26:15.1735859Z Download action repository 'pnpm/action-setup@v4' (SHA:b906affcce14559ad1aafd4ab0e942779e9f58b1)
+native	Set up job	2026-12-04T10:26:15.3763474Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+native	Set up job	2026-12-04T10:26:15.6864023Z Complete job name: native
+native	Record absolute job basis	﻿2026-12-04T10:26:15.8548033Z ##[group]Run "COMBINATION_JOB_START_MS=$([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())" >> $env:GITHUB_ENV
+native	Record absolute job basis	2026-12-04T10:26:15.8549292Z ^[[36;1m"COMBINATION_JOB_START_MS=$([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())" >> $env:GITHUB_ENV^[[0m
+native	Record absolute job basis	2026-12-04T10:26:16.1036956Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+native	Record absolute job basis	2026-12-04T10:26:16.1037810Z env:
+native	Record absolute job basis	2026-12-04T10:26:16.1041057Z   GH_TOKEN: ***
+native	Record absolute job basis	2026-12-04T10:26:16.1041418Z ##[endgroup]
+native	Run actions/checkout@v4	﻿2026-12-04T10:26:16.6196118Z ##[group]Run actions/checkout@v4
+native	Run actions/checkout@v4	2026-12-04T10:26:16.6197002Z with:
+native	Run actions/checkout@v4	2026-12-04T10:26:16.6197560Z   fetch-depth: 2
+native	Run actions/checkout@v4	2026-12-04T10:26:16.6198278Z   repository: OpenAEC-Foundation/open-office-studio
+native	Run actions/checkout@v4	2026-12-04T10:26:16.6204713Z   token: ***
+native	Run actions/checkout@v4	2026-12-04T10:26:16.6205284Z   ssh-strict: true
+native	Run actions/checkout@v4	2026-12-04T10:26:16.6205859Z   ssh-user: git
+native	Run actions/checkout@v4	2026-12-04T10:26:16.6206741Z   persist-credentials: true
+native	Run actions/checkout@v4	2026-12-04T10:26:16.6207416Z   clean: true
+native	Run actions/checkout@v4	2026-12-04T10:26:16.6208050Z   sparse-checkout-cone-mode: true
+native	Run actions/checkout@v4	2026-12-04T10:26:16.6209082Z   fetch-tags: false
+native	Run actions/checkout@v4	2026-12-04T10:26:16.6209699Z   show-progress: true
+native	Run actions/checkout@v4	2026-12-04T10:26:16.6210298Z   lfs: false
+native	Run actions/checkout@v4	2026-12-04T10:26:16.6210847Z   submodules: false
+native	Run actions/checkout@v4	2026-12-04T10:26:16.6211456Z   set-safe-directory: true
+native	Run actions/checkout@v4	2026-12-04T10:26:16.6212148Z   allow-unsafe-pr-checkout: false
+native	Run actions/checkout@v4	2026-12-04T10:26:16.6212892Z env:
+native	Run actions/checkout@v4	2026-12-04T10:26:16.6218767Z   GH_TOKEN: ***
+native	Run actions/checkout@v4	2026-12-04T10:26:16.6219398Z   COMBINATION_JOB_START_MS: 1796379976512
+native	Run actions/checkout@v4	2026-12-04T10:26:16.6220154Z ##[endgroup]
+native	Run actions/checkout@v4	2026-12-04T10:26:16.7446100Z Syncing repository: OpenAEC-Foundation/open-office-studio
+native	Run actions/checkout@v4	2026-12-04T10:26:16.7448261Z ##[group]Getting Git version info
+native	Run actions/checkout@v4	2026-12-04T10:26:16.7451506Z Working directory is 'D:\a\open-office-studio\open-office-studio'
+native	Run actions/checkout@v4	2026-12-04T10:26:16.8039677Z [command]"C:\Program Files\Git\bin\git.exe" version
+native	Run actions/checkout@v4	2026-12-04T10:26:17.3850808Z git version 2.56.1.windows.1
+native	Run actions/checkout@v4	2026-12-04T10:26:17.3895900Z ##[endgroup]
+native	Run actions/checkout@v4	2026-12-04T10:26:17.3912573Z Temporarily overriding HOME='D:\a\_temp\f1bdd9fd-a8d3-4f60-8e3d-933afd77b7d5' before making global git config changes
+native	Run actions/checkout@v4	2026-12-04T10:26:17.3913256Z Adding repository directory to the temporary git global config as a safe directory
+native	Run actions/checkout@v4	2026-12-04T10:26:17.3921132Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\open-office-studio\open-office-studio
+native	Run actions/checkout@v4	2026-12-04T10:26:17.4539271Z Deleting the contents of 'D:\a\open-office-studio\open-office-studio'
+native	Run actions/checkout@v4	2026-12-04T10:26:17.4543862Z ##[group]Initializing the repository
+native	Run actions/checkout@v4	2026-12-04T10:26:17.4551003Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\open-office-studio\open-office-studio
+native	Run actions/checkout@v4	2026-12-04T10:26:17.6301382Z Initialized empty Git repository in D:/a/open-office-studio/open-office-studio/.git/
+native	Run actions/checkout@v4	2026-12-04T10:26:17.6350810Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/OpenAEC-Foundation/open-office-studio
+native	Run actions/checkout@v4	2026-12-04T10:26:17.7302898Z ##[endgroup]
+native	Run actions/checkout@v4	2026-12-04T10:26:17.7303337Z ##[group]Disabling automatic garbage collection
+native	Run actions/checkout@v4	2026-12-04T10:26:17.7303756Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+native	Run actions/checkout@v4	2026-12-04T10:26:17.7607530Z ##[endgroup]
+native	Run actions/checkout@v4	2026-12-04T10:26:17.7607958Z ##[group]Setting up auth
+native	Run actions/checkout@v4	2026-12-04T10:26:17.7617834Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+native	Run actions/checkout@v4	2026-12-04T10:26:17.7922152Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+native	Run actions/checkout@v4	2026-12-04T10:26:19.1919475Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+native	Run actions/checkout@v4	2026-12-04T10:26:19.2335749Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+native	Run actions/checkout@v4	2026-12-04T10:26:19.7386235Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+native	Run actions/checkout@v4	2026-12-04T10:26:19.7697425Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+native	Run actions/checkout@v4	2026-12-04T10:26:20.2941192Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+native	Run actions/checkout@v4	2026-12-04T10:26:20.3264369Z ##[endgroup]
+native	Run actions/checkout@v4	2026-12-04T10:26:20.3264730Z ##[group]Fetching the repository
+native	Run actions/checkout@v4	2026-12-04T10:26:20.3278970Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=2 origin +1c321017ca03281982d0307de8aa00d1431e67fa:refs/remotes/origin/codex/windows-saveas-release496-20261204
+native	Run actions/checkout@v4	2026-12-04T10:26:27.2356652Z From https://github.com/OpenAEC-Foundation/open-office-studio
+native	Run actions/checkout@v4	2026-12-04T10:26:27.2357567Z  * [new ref]         1c321017ca03281982d0307de8aa00d1431e67fa -> origin/codex/windows-saveas-release496-20261204
+native	Run actions/checkout@v4	2026-12-04T10:26:27.2399533Z ##[endgroup]
+native	Run actions/checkout@v4	2026-12-04T10:26:27.2399949Z ##[group]Determining the checkout info
+native	Run actions/checkout@v4	2026-12-04T10:26:27.2401347Z ##[endgroup]
+native	Run actions/checkout@v4	2026-12-04T10:26:27.2410710Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+native	Run actions/checkout@v4	2026-12-04T10:26:27.2871591Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+native	Run actions/checkout@v4	2026-12-04T10:26:27.3179708Z ##[group]Checking out the ref
+native	Run actions/checkout@v4	2026-12-04T10:26:27.3188113Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B codex/windows-saveas-release496-20261204 refs/remotes/origin/codex/windows-saveas-release496-20261204
+native	Run actions/checkout@v4	2026-12-04T10:26:28.5981885Z Updating files:  31% (2216/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:28.6767465Z Updating files:  32% (2227/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:28.6952482Z Updating files:  33% (2297/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:28.7111240Z Updating files:  34% (2367/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:28.7297738Z Updating files:  35% (2436/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:28.7492956Z Updating files:  36% (2506/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:28.7785157Z Updating files:  37% (2575/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:28.8085233Z Updating files:  38% (2645/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:28.8288511Z Updating files:  39% (2715/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:28.8559688Z Updating files:  40% (2784/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:28.9394127Z Updating files:  41% (2854/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:28.9718446Z Updating files:  42% (2923/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:28.9864707Z Updating files:  43% (2993/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.0047413Z Updating files:  44% (3062/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.0180656Z Updating files:  45% (3132/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.0420631Z Updating files:  46% (3202/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.0577359Z Updating files:  47% (3271/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.0840679Z Updating files:  48% (3341/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.1026339Z Updating files:  49% (3410/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.1342105Z Updating files:  50% (3480/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.1534023Z Updating files:  51% (3550/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.1695995Z Updating files:  52% (3619/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.1866799Z Updating files:  53% (3689/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.2045678Z Updating files:  54% (3758/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.2207744Z Updating files:  55% (3828/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.2363934Z Updating files:  56% (3898/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.2531660Z Updating files:  57% (3967/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.2669563Z Updating files:  58% (4037/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.2820267Z Updating files:  59% (4106/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.2970705Z Updating files:  60% (4176/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.3224044Z Updating files:  61% (4245/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.3364250Z Updating files:  62% (4315/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.3488642Z Updating files:  63% (4385/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.3638573Z Updating files:  64% (4454/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.3709385Z Updating files:  65% (4524/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.3770688Z Updating files:  65% (4560/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.3909887Z Updating files:  66% (4593/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.4046689Z Updating files:  67% (4663/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.4170789Z Updating files:  68% (4733/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.4311203Z Updating files:  69% (4802/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.4447643Z Updating files:  70% (4872/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.4732319Z Updating files:  71% (4941/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.5051218Z Updating files:  72% (5011/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.5260077Z Updating files:  73% (5081/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.5401732Z Updating files:  74% (5150/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:29.5569930Z Updating files:  75% (5220/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.0921064Z Updating files:  76% (5289/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.1894474Z Updating files:  77% (5359/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.2062321Z Updating files:  78% (5429/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.2230079Z Updating files:  79% (5498/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.2446872Z Updating files:  80% (5568/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.2644752Z Updating files:  81% (5637/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.2838919Z Updating files:  82% (5707/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.3013813Z Updating files:  83% (5776/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.3202112Z Updating files:  84% (5846/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.3380120Z Updating files:  85% (5916/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.3519595Z Updating files:  86% (5985/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.3662915Z Updating files:  87% (6055/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.3752677Z Updating files:  88% (6124/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.3879519Z Updating files:  88% (6145/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.4023641Z Updating files:  89% (6194/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.4167983Z Updating files:  90% (6264/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.4302544Z Updating files:  91% (6333/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.4475333Z Updating files:  92% (6403/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.4617502Z Updating files:  93% (6472/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.4761166Z Updating files:  94% (6542/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.4892746Z Updating files:  95% (6612/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.5031777Z Updating files:  96% (6681/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.5172178Z Updating files:  97% (6751/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.5319001Z Updating files:  98% (6820/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.6868153Z Updating files:  99% (6890/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.6868602Z Updating files: 100% (6959/6959)
+native	Run actions/checkout@v4	2026-12-04T10:26:30.6868874Z Updating files: 100% (6959/6959), done.
+native	Run actions/checkout@v4	2026-12-04T10:26:30.7099482Z Switched to a new branch 'codex/windows-saveas-release496-20261204'
+native	Run actions/checkout@v4	2026-12-04T10:26:31.0817511Z branch 'codex/windows-saveas-release496-20261204' set up to track 'origin/codex/windows-saveas-release496-20261204'.
+native	Run actions/checkout@v4	2026-12-04T10:26:31.1136599Z ##[endgroup]
+native	Run actions/checkout@v4	2026-12-04T10:26:31.2071651Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+native	Run actions/checkout@v4	2026-12-04T10:26:31.2428844Z 1c321017ca03281982d0307de8aa00d1431e67fa
+native	Run actions/setup-node@v4	﻿2026-12-04T10:26:31.2870719Z ##[group]Run actions/setup-node@v4
+native	Run actions/setup-node@v4	2026-12-04T10:26:31.2871157Z with:
+native	Run actions/setup-node@v4	2026-12-04T10:26:31.2871392Z   node-version: 22
+native	Run actions/setup-node@v4	2026-12-04T10:26:31.2871643Z   always-auth: false
+native	Run actions/setup-node@v4	2026-12-04T10:26:31.2871914Z   check-latest: false
+native	Run actions/setup-node@v4	2026-12-04T10:26:31.2875096Z   token: ***
+native	Run actions/setup-node@v4	2026-12-04T10:26:31.2875278Z env:
+native	Run actions/setup-node@v4	2026-12-04T10:26:31.2877142Z   GH_TOKEN: ***
+native	Run actions/setup-node@v4	2026-12-04T10:26:31.2877309Z   COMBINATION_JOB_START_MS: 1796379976512
+native	Run actions/setup-node@v4	2026-12-04T10:26:31.2877510Z ##[endgroup]
+native	Run actions/setup-node@v4	2026-12-04T10:26:31.4749992Z Found in cache @ C:\hostedtoolcache\windows\node\22.23.5\x64
+native	Run actions/setup-node@v4	2026-12-04T10:26:31.4757020Z (node:6908) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+native	Run actions/setup-node@v4	2026-12-04T10:26:31.4759717Z (Use `node --trace-deprecation ...` to show where the warning was created)
+native	Run actions/setup-node@v4	2026-12-04T10:26:31.4760521Z ##[group]Environment details
+native	Run actions/setup-node@v4	2026-12-04T10:26:40.9567598Z node: v22.23.5
+native	Run actions/setup-node@v4	2026-12-04T10:26:40.9567871Z npm: 10.9.9
+native	Run actions/setup-node@v4	2026-12-04T10:26:40.9568012Z yarn: 1.22.22
+native	Run actions/setup-node@v4	2026-12-04T10:26:40.9569365Z ##[endgroup]
+native	Frozen admin-only activation before package access	﻿2026-12-04T10:26:40.9793557Z ##[group]Run node --input-type=module -e "import{readFileSync}from'node:fs';import{validateRequest}from'./qa/windows-saveas496-20261204/policy.mjs';const p='qa/windows-saveas496-20261204/request.json';validateRequest(JSON.parse(readFileSync(p)),{runtime:true,manifestFile:p})"
+native	Frozen admin-only activation before package access	2026-12-04T10:26:40.9795149Z ^[[36;1mnode --input-type=module -e "import{readFileSync}from'node:fs';import{validateRequest}from'./qa/windows-saveas496-20261204/policy.mjs';const p='qa/windows-saveas496-20261204/request.json';validateRequest(JSON.parse(readFileSync(p)),{runtime:true,manifestFile:p})"^[[0m
+native	Frozen admin-only activation before package access	2026-12-04T10:26:40.9853579Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+native	Frozen admin-only activation before package access	2026-12-04T10:26:40.9853854Z env:
+native	Frozen admin-only activation before package access	2026-12-04T10:26:40.9855805Z   GH_TOKEN: ***
+native	Frozen admin-only activation before package access	2026-12-04T10:26:40.9855986Z   COMBINATION_JOB_START_MS: 1796379976512
+native	Frozen admin-only activation before package access	2026-12-04T10:26:40.9856198Z ##[endgroup]
+native	Run pnpm/action-setup@v4	﻿2026-12-04T10:26:44.6855787Z ##[group]Run pnpm/action-setup@v4
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:44.6856648Z with:
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:44.6856876Z   version: 11.25.0
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:44.6857160Z   dest: ~/setup-pnpm
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:44.6857397Z   run_install: null
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:44.6857613Z   cache: false
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:44.6857850Z   cache_dependency_path: pnpm-lock.yaml
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:44.6858184Z   package_json_file: package.json
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:44.6858474Z   standalone: false
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:44.6858709Z env:
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:44.6862491Z   GH_TOKEN: ***
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:44.6863036Z   COMBINATION_JOB_START_MS: 1796379976512
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:44.6863370Z ##[endgroup]
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:44.8454840Z ##[group]Running self-installer...
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:45.2788294Z (node:4196) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:45.2789840Z (Use `node --trace-deprecation ...` to show where the warning was created)
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:45.4080994Z Progress: resolved 1, reused 0, downloaded 0, added 0
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:45.4231980Z Packages: +1
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:47.6593511Z +
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:47.6594090Z Progress: resolved 1, reused 0, downloaded 1, added 0
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:47.8360623Z Progress: resolved 1, reused 0, downloaded 1, added 1, done
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:47.8918149Z 
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:47.8918701Z dependencies:
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:47.8919175Z + pnpm 11.25.0 (12.26.0 is available)
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:47.8919388Z 
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:47.9031540Z Done in 2.8s
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:47.9216001Z ##[endgroup]
+native	Run pnpm/action-setup@v4	2026-12-04T10:26:47.9216896Z Installation Completed!
+native	Run pnpm install --frozen-lockfile --ignore-scripts	﻿2026-12-04T10:26:47.9457770Z ##[group]Run pnpm install --frozen-lockfile --ignore-scripts
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:47.9458197Z ^[[36;1mpnpm install --frozen-lockfile --ignore-scripts^[[0m
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:47.9512785Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:47.9513071Z env:
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:47.9515124Z   GH_TOKEN: ***
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:47.9515310Z   COMBINATION_JOB_START_MS: 1796379976512
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:47.9515620Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:47.9515879Z ##[endgroup]
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:49.4898189Z Scope: all 2 workspace projects
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:49.6927180Z ? Verifying lockfile against supply-chain policies (359 entries)...
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:49.7047551Z Lockfile is up to date, resolution step is skipped
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:49.9285219Z Progress: resolved 1, reused 0, downloaded 0, added 0
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:49.9753354Z Packages: +298
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:49.9756177Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:50.9429885Z Progress: resolved 298, reused 0, downloaded 8, added 0
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:51.7948207Z Packages are hard linked from the content-addressable store to the virtual store.
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:51.7968431Z   Content-addressable store is at: D:\.pnpm-store\v11
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:51.7984576Z   Virtual store is at:             node_modules/.pnpm
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:51.9635497Z Progress: resolved 298, reused 0, downloaded 32, added 2
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:53.0345925Z Progress: resolved 298, reused 0, downloaded 102, added 8
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:53.4159941Z ✓ Lockfile passes supply-chain policies (359 entries in 3.7s)
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:54.0364948Z Progress: resolved 298, reused 0, downloaded 298, added 66
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:54.9418382Z Progress: resolved 298, reused 0, downloaded 298, added 298, done
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1602713Z 
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1603508Z dependencies:
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1603872Z + @betteroffice/docx 0.5.1
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1604229Z + @betteroffice/docx-i18n 0.5.1
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1604627Z + @betteroffice/docx-react 0.5.1
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1604929Z + @betteroffice/fonts 0.4.0
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1605229Z + @betteroffice/fonts-cjk 0.4.0
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1605519Z + @betteroffice/pptx 0.5.1
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1605881Z + @betteroffice/pptx-i18n 0.5.1
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1606209Z + @betteroffice/pptx-react 0.5.1
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1606510Z + @betteroffice/xlsx 0.5.1
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1606834Z + @betteroffice/xlsx-i18n 0.5.1
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1607168Z + @betteroffice/xlsx-react 0.5.1
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1607471Z + @fontsource/inter 5.3.0
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1607788Z + @fontsource/space-grotesk 5.3.0
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1608139Z + @tauri-apps/api 2.12.4
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1608505Z + @tauri-apps/plugin-clipboard-manager 2.3.2
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1608866Z + @xmldom/xmldom 0.9.12
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1609129Z + buffer 6.0.3
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1609350Z + events 3.3.0
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1609553Z + fflate 0.8.3
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1609768Z + i18next 26.5.3
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1610019Z + lucide-react 0.468.0
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1610286Z + mathjax-full 3.2.2
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1610587Z + mdast-util-from-markdown 2.1.0
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1610940Z + mdast-util-gfm 3.1.0
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1611182Z + mdb-reader 3.2.0
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1611452Z + micromark-extension-gfm 3.0.0
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1611745Z + process 0.11.10
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1611972Z + react 19.3.1
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1613325Z + react-dom 19.3.1
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1613584Z + react-i18next 17.1.0
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1613889Z + react-markdown 10.1.0
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1614154Z + remark-gfm 4.0.1
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1614483Z + sql.js 1.14.2
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1614765Z + stream-browserify 3.0.0
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1614955Z 
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1615063Z devDependencies:
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1615324Z + @tauri-apps/cli 2.12.3
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1615597Z + @types/node 22.20.5
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1615860Z + @types/react 19.3.0
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1616118Z + @types/react-dom 19.3.0
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1618933Z + @types/sql.js 1.4.11
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1619213Z + playwright 1.62.1
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1619484Z + prettier 3.6.2
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1619736Z + typescript 5.9.3
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1619946Z + vite 7.3.7
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1620141Z + vitest 3.2.7
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1620273Z 
+native	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-04T10:26:55.1803538Z Done in 6.9s using pnpm v11.25.0
+native	Pure audit and oracle contracts	﻿2026-12-04T10:26:55.3807436Z ##[group]Run node --test qa/windows-saveas496-20261204/tests.mjs
+native	Pure audit and oracle contracts	2026-12-04T10:26:55.3807922Z ^[[36;1mnode --test qa/windows-saveas496-20261204/tests.mjs^[[0m
+native	Pure audit and oracle contracts	2026-12-04T10:26:55.3808211Z ^[[36;1mif ($LASTEXITCODE) { exit $LASTEXITCODE }^[[0m
+native	Pure audit and oracle contracts	2026-12-04T10:26:55.3808556Z ^[[36;1mpwsh -NoProfile -File qa/windows-saveas496-20261204/control-policy.test.ps1^[[0m
+native	Pure audit and oracle contracts	2026-12-04T10:26:55.3808895Z ^[[36;1mif ($LASTEXITCODE) { exit $LASTEXITCODE }^[[0m
+native	Pure audit and oracle contracts	2026-12-04T10:26:55.3809201Z ^[[36;1mpwsh -NoProfile -File qa/windows-saveas496-20261204/win32-policy.test.ps1^[[0m
+native	Pure audit and oracle contracts	2026-12-04T10:26:55.3809521Z ^[[36;1mif ($LASTEXITCODE) { exit $LASTEXITCODE }^[[0m
+native	Pure audit and oracle contracts	2026-12-04T10:26:55.3869702Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+native	Pure audit and oracle contracts	2026-12-04T10:26:55.3869972Z env:
+native	Pure audit and oracle contracts	2026-12-04T10:26:55.3872471Z   GH_TOKEN: ***
+native	Pure audit and oracle contracts	2026-12-04T10:26:55.3872658Z   COMBINATION_JOB_START_MS: 1796379976512
+native	Pure audit and oracle contracts	2026-12-04T10:26:55.3872931Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+native	Pure audit and oracle contracts	2026-12-04T10:26:55.3873183Z ##[endgroup]
+native	Pure audit and oracle contracts	2026-12-04T10:26:55.9070612Z TAP version 13
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5950992Z # Subtest: native lane must be explicitly named; no missing, Pane, ID or automatic fallback mode
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5960529Z ok 1 - native lane must be explicitly named; no missing, Pane, ID or automatic fallback mode
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5961058Z   ---
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5961318Z   duration_ms: 1.6323
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5961568Z   type: 'test'
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5961785Z   ...
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5963991Z # Subtest: real bundled YAML parser accepts quoted gate and rejects original colon-space and duplicate keys
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5966195Z ok 2 - real bundled YAML parser accepts quoted gate and rejects original colon-space and duplicate keys
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5966736Z   ---
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5966947Z   duration_ms: 179.7856
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5967205Z   type: 'test'
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5967418Z   ...
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5969028Z # Subtest: real Git autocrlf checkout differs but canonical HEAD workflow is exact; changed Git blob rejected
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5975749Z ok 3 - real Git autocrlf checkout differs but canonical HEAD workflow is exact; changed Git blob rejected
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5976537Z   ---
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5976888Z   duration_ms: 1172.1471
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5977132Z   type: 'test'
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5977343Z   ...
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5978400Z # Subtest: immutable released49.6 identity; disabled without a new allocation
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5980236Z ok 4 - immutable released49.6 identity; disabled without a new allocation
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5980730Z   ---
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5980951Z   duration_ms: 1.379
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5981197Z   type: 'test'
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5981414Z   ...
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5981781Z # Subtest: budgets/permissions cannot be expanded
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5983221Z ok 5 - budgets/permissions cannot be expanded
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5983601Z   ---
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5983826Z   duration_ms: 0.5639
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5984336Z   type: 'test'
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5984575Z   ...
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5985540Z # Subtest: real DER structured holder; quoted OU and duplicate CN/O rejected without a comma regex
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5987143Z ok 6 - real DER structured holder; quoted OU and duplicate CN/O rejected without a comma regex
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5987926Z   ---
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5988332Z   duration_ms: 3.5569
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5988712Z   type: 'test'
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5989039Z   ...
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5989981Z # Subtest: old exact asset receipt preserves missing-DER limit; independent historical holder and product metadata remain distinct
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5998931Z ok 7 - old exact asset receipt preserves missing-DER limit; independent historical holder and product metadata remain distinct
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.5999839Z   ---
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6000196Z   duration_ms: 0.4141
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6000620Z   type: 'test'
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6001292Z   ...
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6001788Z # Subtest: official asset id/hash/size/url required
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6006253Z ok 8 - official asset id/hash/size/url required
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6006624Z   ---
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6006853Z   duration_ms: 0.383
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6007104Z   type: 'test'
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6007314Z   ...
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6009654Z # Subtest: exact selected signed Windows producer and extraction/signature steps
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6011365Z ok 9 - exact selected signed Windows producer and extraction/signature steps
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6011848Z   ---
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6012054Z   duration_ms: 0.6093
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6012292Z   type: 'test'
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6012501Z   ...
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6013515Z # Subtest: docx exact A/B fixture, snapshot contenttype conversion and A-not-B oracle
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6014571Z ok 10 - docx exact A/B fixture, snapshot contenttype conversion and A-not-B oracle
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6015025Z   ---
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6015229Z   duration_ms: 117.4621
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6015664Z   type: 'test'
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6015868Z   ...
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6016432Z # Subtest: xlsx exact A/B fixture, snapshot contenttype conversion and A-not-B oracle
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6017490Z ok 11 - xlsx exact A/B fixture, snapshot contenttype conversion and A-not-B oracle
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6017916Z   ---
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6018115Z   duration_ms: 12.4582
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6018360Z   type: 'test'
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6018604Z   ...
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6023206Z # Subtest: pptx exact A/B fixture, snapshot contenttype conversion and A-not-B oracle
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6024159Z ok 12 - pptx exact A/B fixture, snapshot contenttype conversion and A-not-B oracle
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6024781Z   ---
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6025128Z   duration_ms: 29.4985
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6025495Z   type: 'test'
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6025820Z   ...
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6026313Z # Subtest: Word extra control rejected despite identical text
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6033011Z ok 13 - Word extra control rejected despite identical text
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6033417Z   ---
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6033643Z   duration_ms: 20.5985
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6034173Z   type: 'test'
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6034382Z   ...
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6034834Z # Subtest: PPTX title all runs; extra break, spoof and changed controlshape rejected
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6035545Z ok 14 - PPTX title all runs; extra break, spoof and changed controlshape rejected
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6036201Z   ---
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6036408Z   duration_ms: 37.3122
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6036650Z   type: 'test'
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6036857Z   ...
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6037104Z # Subtest: malformed main XML rejected
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6037464Z ok 15 - malformed main XML rejected
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6037732Z   ---
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6037923Z   duration_ms: 17.828
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6038166Z   type: 'test'
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6038367Z   ...
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6038646Z # Subtest: XLSX extra non-empty cell rejected
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6039037Z ok 16 - XLSX extra non-empty cell rejected
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6039343Z   ---
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6039558Z   duration_ms: 3.2053
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6040051Z   type: 'test'
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6040269Z   ...
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6040703Z # Subtest: UIA source scoped/one AltN/no1001/noSetValue/noEnterfallback
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6041352Z ok 17 - UIA source scoped/one AltN/no1001/noSetValue/noEnterfallback
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6041773Z   ---
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6041992Z   duration_ms: 0.386
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6042252Z   type: 'test'
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6042471Z   ...
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6042863Z # Subtest: snapshot audit is read-only and refuses implicit creation
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6043456Z ok 18 - snapshot audit is read-only and refuses implicit creation
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6043836Z   ---
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6044029Z   duration_ms: 0.1538
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6044267Z   type: 'test'
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6044463Z   ...
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6045064Z # Subtest: native success report matches the reused save observer contract; missing/readback failure rejected
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6046050Z ok 19 - native success report matches the reused save observer contract; missing/readback failure rejected
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6047447Z   ---
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6047673Z   duration_ms: 0.6439
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6047928Z   type: 'test'
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6048131Z   ...
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6235256Z 1..19
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6235561Z # tests 19
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6235827Z # suites 0
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6236178Z # pass 19
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6236683Z # fail 0
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6237009Z # cancelled 0
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6237608Z # skipped 0
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6238262Z # todo 0
+native	Pure audit and oracle contracts	2026-12-04T10:26:57.6238648Z # duration_ms 1797.5363
+native	Pure audit and oracle contracts	2026-12-04T10:26:58.1420941Z {"runtime":"pure synthetic audit policy; no nativeAPI/input/app","status":"PASS","passed":21}
+native	Pure audit and oracle contracts	2026-12-04T10:27:00.5851537Z {"status":"PASS","negativeCount":38,"scope":"Pure policy and immutable retained audit replay; no PInvoke/UI/input or Windows capability/trust claim","refused":["duplicate semantic host","wrong label relationship","wrong native filename parent","native focused wrong field","late native focus loss","late foreground loss","native PID mismatch","native root mismatch","native class mismatch","process lifetime mismatch","hidden native control","disabled native control","unknown style read","readonly Edit","password Edit","multiline Edit","forced case Edit","unreviewed split button","fresh Save caption mismatch","native text timeout","native text uplifted timeout","native text truncation","native initial text mismatch","selection read failed","selection overflow","CtrlA incomplete selection","existing target","unknown DPI mapping","missing window DPI","unknown virtual screen","Save rectangle off physical screen","pressed modifier or button","Save rect outside modal","full target readback mismatch","physical pointer hits other HWND","physical cursor outside button","stale physical cursor inside wrong position","changed semantic label graph"],"actualAuditsReadinessMissing":28,"oldStrictUiaRefusals":28,"syntheticCompleteModelsPassed":4}
+native	One own installed signed-release native attempt	﻿2026-12-04T10:27:00.7267058Z ##[group]Run node qa/windows-saveas496-20261204/run.mjs qa/windows-saveas496-20261204/request.json proof
+native	One own installed signed-release native attempt	2026-12-04T10:27:00.7267734Z ^[[36;1mnode qa/windows-saveas496-20261204/run.mjs qa/windows-saveas496-20261204/request.json proof^[[0m
+native	One own installed signed-release native attempt	2026-12-04T10:27:00.7323201Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+native	One own installed signed-release native attempt	2026-12-04T10:27:00.7323480Z env:
+native	One own installed signed-release native attempt	2026-12-04T10:27:00.7325420Z   GH_TOKEN: ***
+native	One own installed signed-release native attempt	2026-12-04T10:27:00.7325602Z   COMBINATION_JOB_START_MS: 1796379976512
+native	One own installed signed-release native attempt	2026-12-04T10:27:00.7325880Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+native	One own installed signed-release native attempt	2026-12-04T10:27:00.7326143Z ##[endgroup]
+native	One own installed signed-release native attempt	2026-12-04T10:27:55.7521804Z Own thread DPI context was not restored
+native	One own installed signed-release native attempt	2026-12-04T10:27:55.7522677Z At D:\a\open-office-studio\open-office-studio\qa\windows-saveas496-20261204\win32-lane.ps1:111 char:29
+native	One own installed signed-release native attempt	2026-12-04T10:27:55.7524459Z + ... r.win32.dpiRestored){throw 'Own thread DPI context was not restored'}
+native	One own installed signed-release native attempt	2026-12-04T10:27:55.7525102Z +                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	One own installed signed-release native attempt	2026-12-04T10:27:55.7527771Z     + CategoryInfo          : OperationStopped: (Own thread DPI context was not restored:String) [], RuntimeException
+native	One own installed signed-release native attempt	2026-12-04T10:27:55.7528498Z     + FullyQualifiedErrorId : Own thread DPI context was not restored
+native	One own installed signed-release native attempt	2026-12-04T10:27:55.7528890Z  
+native	One own installed signed-release native attempt	2026-12-04T10:27:57.0171090Z {"status":"failed","error":"Error: Command failed: powershell.exe -NoProfile -NonInteractive -File qa/windows-saveas496-20261204/native-saveas.ps1 -OwnedPid 9932 -NativeDialogLane WIN32_COMMON_FILE_DIALOG_V1 -ExpectedCreationTimeUtc 2026-12-04T10:27:32.8655780Z -ExpectedExe D:\\a\\open-office-studio\\open-office-studio\\proof\\installed\\open-office-studio.exe -Target D:\\a\\open-office-studio\\open-office-studio\\proof\\Qualified New docx.docx -OutputRoot D:\\a\\open-office-studio\\open-office-studio\\proof -ExpectedName Qualified New docx.docx -Nonce c7f7aceebfae413fa0202662376ff705 -DeadlineMs 1796380087372 -ReportPath D:\\a\\open-office-studio\\open-office-studio\\proof\\docx-native-saveas.json\nOwn thread DPI context was not restored\r\nAt D:\\a\\open-office-studio\\open-office-studio\\qa\\windows-saveas496-20261204\\win32-lane.ps1:111 char:29\r\n+ ... r.win32.dpiRestored){throw 'Own thread DPI context was not restored'}\r\n+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : OperationStopped: (Own thread DPI context was not restored:String) [], RuntimeException\r\n    + FullyQualifiedErrorId : Own thread DPI context was not restored\r\n \r\n\n    at genericNodeError (node:internal/errors:983:15)\n    at wrappedFn (node:internal/errors:537:14)\n    at checkExecSyncError (node:child_process:916:11)\n    at execFileSync (node:child_process:952:15)\n    at file:///D:/a/open-office-studio/open-office-studio/qa/windows-saveas496-20261204/case.mjs:41:8\n    at async testCombination (file:///D:/a/open-office-studio/open-office-studio/qa/windows-saveas496-20261204/case.mjs:26:13)\n    at async file:///D:/a/open-office-studio/open-office-studio/qa/windows-saveas496-20261204/run.mjs:211:16","cleanup":{"startedAt":1796380075759,"ownedAppsClosed":true,"policyRestored":true,"uninstallerExited":true,"finishedAt":1796380077008,"maxBudgetMs":60000,"localComputerUseOrRecordingStarted":false,"limit":"Uninstaller exit is recorded; no separate remaining-file inventory is claimed."}}
+native	One own installed signed-release native attempt	2026-12-04T10:27:57.9449014Z ##[error]Process completed with exit code 1.
+native	Run actions/upload-artifact@v4	﻿2026-12-04T10:27:57.9630185Z ##[group]Run actions/upload-artifact@v4
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:57.9630494Z with:
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:57.9630668Z   name: windows-saveas496-47315891177
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:57.9630890Z   retention-days: 30
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:57.9631058Z   if-no-files-found: warn
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:57.9631366Z   path: proof/*.json
+native	Run actions/upload-artifact@v4	proof/*.png
+native	Run actions/upload-artifact@v4	proof/*.docx
+native	Run actions/upload-artifact@v4	proof/*.xlsx
+native	Run actions/upload-artifact@v4	proof/*.pptx
+native	Run actions/upload-artifact@v4	proof/*.log
+native	Run actions/upload-artifact@v4	
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:57.9631678Z   compression-level: 6
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:57.9631841Z   overwrite: false
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:57.9632001Z   include-hidden-files: false
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:57.9632172Z env:
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:57.9634590Z   GH_TOKEN: ***
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:57.9634903Z   COMBINATION_JOB_START_MS: 1796379976512
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:57.9635168Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:57.9635410Z ##[endgroup]
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:58.1154218Z (node:1848) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:58.1154887Z (Use `node --trace-deprecation ...` to show where the warning was created)
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:58.1237776Z With the provided path, there will be 8 files uploaded
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:58.1241812Z Artifact name is valid!
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:58.1243413Z Root directory input is valid!
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:58.3582269Z Beginning upload of artifact content to blob storage
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:58.4055863Z (node:1848) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:58.4343744Z Uploaded bytes 230959
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:58.4464511Z Finished uploading artifact content to blob storage!
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:58.4465292Z SHA256 digest of uploaded artifact zip is aeac52c375d052d9b8734ca1fde03563a18a3a3e77dd2c2f0672805253320701
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:58.4467271Z Finalizing artifact upload
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:58.7725219Z Artifact windows-saveas496-47315891177.zip successfully finalized. Artifact ID 15831343076
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:58.7726384Z Artifact windows-saveas496-47315891177 has been successfully uploaded! Final size is 230959 bytes. Artifact ID is 15831343076
+native	Run actions/upload-artifact@v4	2026-12-04T10:27:58.7736258Z Artifact download URL: https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/47315891177/artifacts/15831343076
+native	Post Run pnpm/action-setup@v4	﻿2026-12-04T10:27:58.8021632Z Post job cleanup.
+native	Post Run pnpm/action-setup@v4	2026-12-04T10:27:58.9611966Z Pruning is unnecessary.
+native	Post Run actions/checkout@v4	﻿2026-12-04T10:27:58.9902522Z Post job cleanup.
+native	Post Run actions/checkout@v4	2026-12-04T10:27:59.1313923Z [command]"C:\Program Files\Git\bin\git.exe" version
+native	Post Run actions/checkout@v4	2026-12-04T10:27:59.1625005Z git version 2.56.1.windows.1
+native	Post Run actions/checkout@v4	2026-12-04T10:27:59.1689321Z Temporarily overriding HOME='D:\a\_temp\efadeac1-d49b-4e76-b164-7334a43c2665' before making global git config changes
+native	Post Run actions/checkout@v4	2026-12-04T10:27:59.1690446Z Adding repository directory to the temporary git global config as a safe directory
+native	Post Run actions/checkout@v4	2026-12-04T10:27:59.1699693Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\open-office-studio\open-office-studio
+native	Post Run actions/checkout@v4	2026-12-04T10:27:59.2038875Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+native	Post Run actions/checkout@v4	2026-12-04T10:27:59.2356517Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+native	Post Run actions/checkout@v4	2026-12-04T10:27:59.7311966Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+native	Post Run actions/checkout@v4	2026-12-04T10:27:59.7578940Z http.https://github.com/.extraheader
+native	Post Run actions/checkout@v4	2026-12-04T10:27:59.7614775Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+native	Post Run actions/checkout@v4	2026-12-04T10:27:59.7919516Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+native	Post Run actions/checkout@v4	2026-12-04T10:28:00.2531134Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+native	Post Run actions/checkout@v4	2026-12-04T10:28:00.2855903Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+native	Complete job	﻿2026-12-04T10:28:00.7600717Z Cleaning up orphan processes
+native	Complete job	2026-12-04T10:28:00.8005462Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4, pnpm/action-setup@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

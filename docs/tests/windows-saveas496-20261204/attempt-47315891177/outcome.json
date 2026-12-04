@@ -1,0 +1,211 @@
+{
+  "status": "FAIL_DPI_RESTORE_ASSERTION_AFTER_REAL_NATIVE_SAVE_CLICK",
+  "run": 47315891177,
+  "attempt": 1,
+  "job": 144982708250,
+  "executionCommit": "1c321017ca03281982d0307de8aa00d1431e67fa",
+  "frozenHarnessCommit": "6a151bdd2bdaf2a44056d7bc69b1ba78422bc059",
+  "applicationCommit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+  "version": "2026.49.6",
+  "assetId": 830795120,
+  "artifact": {
+    "id": 15831343076,
+    "bytes": 230959,
+    "sha256": "aeac52c375d052d9b8734ca1fde03563a18a3a3e77dd2c2f0672805253320701"
+  },
+  "reportSha256": "ed6fccbeeecc3a13d0b59b49402814aea545e548b0feb32120b8a7ce05b9f94d",
+  "nativeAuditSha256": "7046c6b8159578f9f3dcdea3917e55464a84a8ec71197e2a6cd4c908017e5aaa",
+  "requestSha256": "c8b0d9a4d466cde777501fbce20eaec8270f913c9c052877851902b9ce92c093",
+  "installerDownload": {
+    "assetId": 830795120,
+    "actualBytes": 74065216,
+    "streamBytes": 74065216,
+    "actualSha256": "96b2a9422a4b5e9d2a321cbbb5cfd6e2c80812f969c9b54e5e10e923a13499d6",
+    "expectedBytes": 74065216,
+    "expectedSha256": "96b2a9422a4b5e9d2a321cbbb5cfd6e2c80812f969c9b54e5e10e923a13499d6",
+    "measuredAt": 1796380039139
+  },
+  "signatures": [
+    {
+      "label": "published signed installer",
+      "status": "Valid",
+      "publisher": "Impertio Studio B.V.",
+      "signerCertificateSha256": "add821fb050fd12cca62cf240ddd46f9abe90de08f9fb77450bd03102d7f40bc",
+      "timestampSubject": "CN=Microsoft Public RSA Time Stamping Authority, OU=nShield TSS ESN:A500-05E0-D947, OU=Microsoft America Operations, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "independentDERHashSubjectRecheck": "PASS metadata/DER only, WindowsTrust retained from actual host"
+    },
+    {
+      "label": "signed independent NSIS payload",
+      "status": "Valid",
+      "publisher": "Impertio Studio B.V.",
+      "signerCertificateSha256": "add821fb050fd12cca62cf240ddd46f9abe90de08f9fb77450bd03102d7f40bc",
+      "timestampSubject": "CN=Microsoft Public RSA Time Stamping Authority, OU=nShield TSS ESN:7800-05E0-D947, OU=Microsoft America Operations, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "independentDERHashSubjectRecheck": "PASS metadata/DER only, WindowsTrust retained from actual host"
+    },
+    {
+      "label": "signed installed application",
+      "status": "Valid",
+      "publisher": "Impertio Studio B.V.",
+      "signerCertificateSha256": "add821fb050fd12cca62cf240ddd46f9abe90de08f9fb77450bd03102d7f40bc",
+      "timestampSubject": "CN=Microsoft Public RSA Time Stamping Authority, OU=nShield TSS ESN:7800-05E0-D947, OU=Microsoft America Operations, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "independentDERHashSubjectRecheck": "PASS metadata/DER only, WindowsTrust retained from actual host"
+    },
+    {
+      "label": "signed installed uninstaller",
+      "status": "Valid",
+      "publisher": "Impertio Studio B.V.",
+      "signerCertificateSha256": "add821fb050fd12cca62cf240ddd46f9abe90de08f9fb77450bd03102d7f40bc",
+      "timestampSubject": "CN=Microsoft Public RSA Time Stamping Authority, OU=nShield TSS ESN:7A00-05E0-D947, OU=Microsoft America Operations, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "independentDERHashSubjectRecheck": "PASS metadata/DER only, WindowsTrust retained from actual host"
+    }
+  ],
+  "nativeBounded": {
+    "lane": "WIN32_COMMON_FILE_DIALOG_V1",
+    "modalAuditCount": 7,
+    "readonlyObservations": 5,
+    "physicalPathTyped": true,
+    "pathReadbackMatches": true,
+    "saveInvoked": true,
+    "moveEvents": 1,
+    "clickEvents": 2,
+    "partialMouseDown": false,
+    "actualReadinessPhases": "five original native observations replayed independently with frozen policy, allREADY; no live input replay",
+    "allObservedDpiPhysical": true,
+    "observedThreadContexts": [
+      34
+    ]
+  },
+  "dpiRestoreBoundary": {
+    "assertionPassed": false,
+    "tryBodyFailure": null,
+    "error": "System.Management.Automation.RuntimeException: Own thread DPI context was not restored",
+    "rawOldContextCaptured": false,
+    "restoreSetterReturnCaptured": false,
+    "afterContextCaptured": false,
+    "nativeThreadIDsCaptured": false,
+    "cause": "OPEN. Existing code already uses AreDpiAwarenessContextsEqual; no direct-bitwise comparison explanation established."
+  },
+  "independentSavedDocx": {
+    "sha256": "cde3832e12eb4b9c2e612b997415a6bd9bf039a82dade543b86213cefa1979ea",
+    "text": "C2 DOCX SNAPSHOT A",
+    "paragraphs": [
+      "C2 DOCX SNAPSHOT A"
+    ],
+    "controls": []
+  },
+  "sourceIntegrity": {
+    "frozenASha256": "a4f5cf7c2b5c6e53d81dd3023317e53e26f65c0bf0a7d68ba07051a2c364305a",
+    "frozenBSha256": "2066157ef2ab994799d0dd724bb34087a7595d3225834b51608f312f0c4971bc",
+    "retainedExternalSourceMatchesB": true,
+    "localOriginalAMatchesFrozenA": true,
+    "snapshotBeforeNew": {
+      "meta": {
+        "soort": "docx",
+        "naam": "Template source docx.docx",
+        "id": "docx:ed1cf181-d03c-4b2c-9b0d-1c4ceed33819",
+        "datum": 1796380065431
+      },
+      "snapshotId": "docx:ed1cf181-d03c-4b2c-9b0d-1c4ceed33819",
+      "kind": "docx",
+      "sha256": "e23a907d2dfb2d0dedf599673a90f452c5f394c2522c9fb88beb6af050432dd8"
+    },
+    "snapshotLimits": "Pre-New raw ZIP-part copy assertions were reached; stored bytes not retained. No post-save snapshot read/invariance or raw-snapshot replay available."
+  },
+  "partialUI": {
+    "failureState": {
+      "title": "Qualified New docx.docx — Open Office Studio (Text)",
+      "active": "<textarea class=\"paged-editor__yrs-input paged-editor__hidden-pm ProseMirror ProseMirror-focused\" data-testid=\"yrs-input\" data-yrs-story=\"body\" aria-label=\"Document input\" autocapitalize=\"sentences\" autocorrect=\"on\" spellcheck=\"true\" rows=\"1\" style=\"position: fixed; width: 1px; min-width: 1px; padding: 0px; margin: 0px; border: 0px; outline: 0px; opacity: 0; overflow: hidden; resize: none; z-index: -1; background: transparent; color: transparent; caret-color: transparent; left: 235px; top: 346.533px; height: 18.3337px;\"></textarea>",
+      "dialogs": []
+    },
+    "visual": "Original image independently viewed: A-marker, saved filename and Done/Saved toast. WebView-only image; not the planned complete same-tab/revision/save-ready terminal receipt."
+  },
+  "lifecycleNotRun": [
+    "Planned caller UI-terminal/stat-bracketed XML save qualification",
+    "Bang edit/direct save",
+    "Normal full quit and fresh-PID reopen",
+    "Independent XLSX and PPTX families"
+  ],
+  "processes": [
+    {
+      "pid": 9932,
+      "processIdentity": {
+        "ProcessId": 9932,
+        "ParentProcessId": 9784,
+        "ExecutablePath": "D:\\a\\open-office-studio\\open-office-studio\\proof\\installed\\open-office-studio.exe",
+        "CommandLine": "D:\\a\\open-office-studio\\open-office-studio\\proof\\installed\\open-office-studio.exe \"D:\\a\\open-office-studio\\open-office-studio\\proof\\Template source docx.docx\"",
+        "CreationTimeUtc": "2026-12-04T10:27:32.8655780Z"
+      },
+      "cdpProcessChain": [
+        {
+          "parent": 9932,
+          "pid": 9436,
+          "exe": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\157.0.4341.60\\msedgewebview2.exe"
+        },
+        {
+          "parent": 9784,
+          "pid": 9932,
+          "exe": "D:\\a\\open-office-studio\\open-office-studio\\proof\\installed\\open-office-studio.exe"
+        },
+        {
+          "parent": 9980,
+          "pid": 9784,
+          "exe": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node.exe"
+        },
+        {
+          "parent": 6684,
+          "pid": 9980,
+          "exe": "C:\\Program Files\\PowerShell\\7\\pwsh.EXE"
+        },
+        {
+          "parent": 9456,
+          "pid": 6684,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Worker.exe"
+        },
+        {
+          "parent": 10192,
+          "pid": 9456,
+          "exe": "C:\\actions-runner\\cached\\2.338.2\\bin\\Runner.Listener.exe"
+        },
+        {
+          "parent": 2544,
+          "pid": 10192,
+          "exe": "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
+        },
+        {
+          "parent": 936,
+          "pid": 2544,
+          "exe": "C:\\Windows\\system32\\svchost.exe"
+        },
+        {
+          "parent": 844,
+          "pid": 936,
+          "exe": null
+        },
+        {
+          "parent": 708,
+          "pid": 844,
+          "exe": null
+        }
+      ],
+      "exit": {
+        "code": null,
+        "signal": "SIGTERM",
+        "at": 1796380076565
+      },
+      "forcedCleanup": true
+    }
+  ],
+  "cleanup": {
+    "startedAt": 1796380075759,
+    "ownedAppsClosed": true,
+    "policyRestored": true,
+    "uninstallerExited": true,
+    "finishedAt": 1796380077008,
+    "maxBudgetMs": 60000,
+    "localComputerUseOrRecordingStarted": false,
+    "limit": "Uninstaller exit is recorded; no separate remaining-file inventory is claimed."
+  },
+  "cleanupLimits": "DPI restored flag false is retained. Helper process ended; no global DPI operation was made by this source. Own app9932 required forcedSIGTERM after helper error; restore-policy/uninstaller helpers exited. No residual-file/registry audit claim. No local GUI/CUA/capture started.",
+  "nativeAcceptance": false,
+  "newRetry": false
+}

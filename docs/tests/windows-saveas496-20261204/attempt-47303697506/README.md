@@ -1,0 +1,7 @@
+# Windows released49.6 SaveAs attempt47303697506
+
+One allocated attempt completed FAILURE on4December2026, before installation or app input. Checkout/frozen admin-only activation,17 Node guards and21 pure PowerShell audit tests passed. The official installer reached the Authenticode check after full release/tag/source/job and size/SHA assertions; the frozen source has no separate emitted actual-download-hash field. Its actual Authenticode status was Valid with a Microsoft timestamp and signer Impertio Studio B.V.; the QA guard expected OpenAEC Foundation from product publisher metadata and stopped. That expectation is not evidence of a bad official package.
+
+No DOCX/XLSX/PPTX template, SaveAs, source/snapshot, full-exit or new-PID case ran. No product bug or native acceptance is claimed. No guard was changed and no retry started. The complete original15320-byte artifact ZIP, exact181668-byte raw report, original request/allocation, official metadata, complete job log and member hashes are retained. The official artifact expires2027-01-03T09:09:16Z; these Git bytes remain available.
+
+The report has no owned app processes because installation was never reached. Its generic cleanup limit text does not prove an uninstaller exit: none was invoked. No local app, helper, CUA or recording session was started. The hosted job ended normally after evidence upload; no independent hosted residual-file audit is claimed. The live request is now closed. Original FAIL and bytes remain unchanged.

@@ -1,0 +1,154 @@
+{
+  "verdict": "FAIL_PRESERVED_AX_SUBROLE_READ_BEFORE_MAXIMIZE_ACTION_OR_BODY_ACQUISITION",
+  "recordedUTC": "2026-12-04T10:42:44.474781+00:00",
+  "run": 47316537343,
+  "job": 144985116246,
+  "attempt": 1,
+  "consumerCommit": "5b2685b30ddd439a8772ea45e92602fec31374fe",
+  "appCommit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+  "approvalSha256": "0e1eb8b22f04da8dd02b9c9532f523018c4da2960ff0b2e67c18d412c4c9f8e7",
+  "artifactId": 15831142473,
+  "originalZipSha256": "a3bb9e63d84d352b151b9de6697b88838e6df7a9a5e8bd0680fba9e977da4fd7",
+  "zipBytes": 134631,
+  "members": 203,
+  "verifiedIndexRows": 201,
+  "canonicalRuntimeFilesVerified": 40,
+  "prelaunchSignatureAndIdentity": {
+    "phases": [
+      {
+        "phase": "mounted-before",
+        "inventory": "d48e0dc86ecf0a655e4b90ccda3bde0f1db89189e906c876c8754453b77a7ae4",
+        "inventoryEntries": 10,
+        "appleCommands0": true,
+        "exactReferenceLeaf": true
+      },
+      {
+        "phase": "installed-before",
+        "inventory": "d48e0dc86ecf0a655e4b90ccda3bde0f1db89189e906c876c8754453b77a7ae4",
+        "inventoryEntries": 10,
+        "appleCommands0": true,
+        "exactReferenceLeaf": true
+      }
+    ],
+    "mountedCopiedAnchorEqual": true,
+    "executableSha256": "d183918d6476a418627198dd5a1ee90d907d08904355504651ce369dce8fe29e",
+    "infoSha256": "d7496d128012c69b8a20df92491f0c205b0767f87d931d9e9daf1b7be1e3d3d2",
+    "inventorySha256": "d48e0dc86ecf0a655e4b90ccda3bde0f1db89189e906c876c8754453b77a7ae4",
+    "postTrialIdentityChecks": "NOTRUN",
+    "limit": "Proof digest joins independently replayed; main MachO bytes are not retained for independent payload rehash."
+  },
+  "compileAndCapabilities": {
+    "actualSwiftCompile": true,
+    "helperSha256": "7cb1d764342fd43a4e99f601561734df2ce6e82e24010273ddcf038c46722f37",
+    "ocrSha256": "667ae9c6bcf84a8d9505fed9fc09512d9dcc15d63e476399dc39c38c9b91dc6b",
+    "capabilities": {
+      "accessibility": true,
+      "eventPosting": true,
+      "noInputSent": true,
+      "screenCapture": true,
+      "source": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+      "status": "observed"
+    },
+    "appNotStartedYet": true
+  },
+  "actualLaunch": {
+    "pid": 1965,
+    "birth": 1796380296.72524,
+    "nativeRoute": "LaunchServices open -n -a app document (no direct binary/IPC stub)",
+    "actualRecentPath": "/Users/runner/work/_temp/mac496-870c9dfecae005494785b82ea5dd42c7/documents/Mac496 Writer.docx",
+    "documentSha256": "0ade183fe9fae3e871b0590996afba8338f02e7fa59d2cf1699a0857d688c6dd",
+    "windowTitle": "Mac496 Writer.docx — Open Office Studio (Text)",
+    "executableSha256": "d183918d6476a418627198dd5a1ee90d907d08904355504651ce369dce8fe29e"
+  },
+  "lastCompleteAX": {
+    "response": 15,
+    "at": 1796380303.918791,
+    "nodes": 35,
+    "focus": {
+      "description": "Mac496 Writer.docx — Open Office Studio (Text)",
+      "discriminatorsComplete": true,
+      "enabled": true,
+      "frame": {
+        "height": 950,
+        "width": 1440,
+        "x": -208,
+        "y": 31
+      },
+      "hidden": false,
+      "identifier": "",
+      "index": 4,
+      "modal": false,
+      "parent": 3,
+      "role": "AXWebArea",
+      "secure": false,
+      "subrole": "",
+      "title": ""
+    },
+    "window": {
+      "height": 950,
+      "width": 1440,
+      "x": -208,
+      "y": 31
+    },
+    "screen": {
+      "height": 768,
+      "width": 1024,
+      "x": 0,
+      "y": 0
+    },
+    "noRecordedModal": true,
+    "noDocumentInputNode": true
+  },
+  "failure": {
+    "operation": "maximize-once",
+    "command": 37,
+    "requestResponse": 16,
+    "exitCode": 3,
+    "stdout": {
+      "error": "blocked(\"Unreadable AX attribute: AXSubrole\")",
+      "functionalPass": false,
+      "status": "blocked"
+    },
+    "stderrBytes": 0,
+    "underlyingAXErrorCode": "NOT_RECORDED",
+    "failingNode": "NOT_RECORDED",
+    "exactPhase": "Initial full observe OR first freshModals; short error cannot distinguish. Both precede marker and AXPress."
+  },
+  "inputLedger": {
+    "performRequests": 0,
+    "bodyKeySaveQuitRequests": 0,
+    "screenshots": 0,
+    "acquisitions": 0,
+    "maximizeActionReached": false,
+    "basis": "Complete copied guard subtree has no marker which canonical source writes before AXPress. No successful Maximize receipt or post-action evidence.",
+    "limit": "No universal observation of external/OS events is claimed."
+  },
+  "actualAppStateLimits": [
+    "Owned Writer path/CF/MachO and active unique window are recorded. The window exceeds the main display; Python therefore calls the existing Maximize-once wrapper.",
+    "Last complete AX focus is WebArea rather than Document input. This is a readiness observation, not proof of missing rendered text. No original screenshot exists in this run.",
+    "Earlier launch reads also failed Unique focused window/AXRole/AXSubrole before one complete35-node snapshot. No exact errno or node is available.",
+    "All three prelaunch capability booleans were true; this does not establish a privacy denial or a permanent OS limitation."
+  ],
+  "cleanup": {
+    "status": "CLEANUP_PASS",
+    "forcedOwnAppStop": true,
+    "normalLifecycle": false,
+    "errors": [],
+    "ownRoot": "/Users/runner/work/_temp/mac496-870c9dfecae005494785b82ea5dd42c7"
+  },
+  "cleanupInterpretation": "Owned PID1965 not-running, apps[], detach0. Step1 intentionally rejects forced termination as normal lifecycle. No recorded cleanup error/resource leak; no normal CmdQ acceptance.",
+  "open": [
+    "Passive OCR delta NOT_EXERCISED",
+    "Writer/Presentation edit/save/normalCmdQ/newPID NOTRUN",
+    "Spreadsheet NOTRUN",
+    "Original save cause OPEN"
+  ],
+  "authority": {
+    "newRuntimeEdit": false,
+    "newHost": false,
+    "newDownload": false,
+    "newNative": false,
+    "retry": false,
+    "mainChanged": false
+  }
+}

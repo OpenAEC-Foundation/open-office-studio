@@ -1,0 +1,85 @@
+{
+  "schema": "independent-issue403-executable-delta-review-v1",
+  "reviewedAtUtc": "2026-12-04T10:08:31.535337+00:00",
+  "status": "CHANGES_REQUIRED",
+  "reviewedCommit": "bed34ceada6f35fff4307546cc64d01258c00cc0",
+  "reviewedTree": "59c1071e26810b9660db160e1163ca4251f388fb",
+  "harnessManifestSHA256": "ee6eff430fd0ab71da7cf01a7e3743adb8ccd892c5b34834f4a56bd427f7f224",
+  "source": "d267419dbe29a4ac0b045833beac22c86977fa18",
+  "sourceTree": "098b9e57c396fd80809cb5f69de697757c3a58c9",
+  "closedPriorFindings": [
+    "All4 originalR403-EXEC-TRACE negatives now rejected on valid newpositive baseline",
+    "R403-EXEC-INPUTS canonicalpackage/lock/config corrected and actualTSCinputinventory independently hashed"
+  ],
+  "remainingFinding": {
+    "id": "R403-EXEC-ERROR-LIFETIME",
+    "file": "qa/issue403-execution/native.py",
+    "function": "qualified_error",
+    "problem": "Failed SDK invocation only checks nonempty document/renderer fields, not consistency with prior successful invocations of same native handle. A changed document or renderer on the failed call is wrongly called a qualified serializer failure instead of inconclusive.",
+    "positiveBaseline": "Author test shape:2 fully qualified saves and one correctly nested SDKerror with full unreachable/saveBytes stack. qualified_error=True.",
+    "negatives": [
+      {
+        "name": "error branch changes prior stable document",
+        "qualifiedAsFailure": true
+      },
+      {
+        "name": "error branch changes prior stable renderer",
+        "qualifiedAsFailure": true
+      }
+    ],
+    "requestedChange": "Before qualified_error=True, require stable nativeAPI/document/renderer/facade relation against earlier matching-handle invocations; inconsistent lifetime makes False/INCONCLUSIVE. Add both document/renderer mutations as negatives. No source/observer change required."
+  },
+  "checks": {
+    "PureGuards": {
+      "passed": 26,
+      "failed": 0
+    },
+    "IndependentOldRedCasesRejected": 4,
+    "PositiveTraceIncludesExplicitSeparateNativeAndFacadeIDs": true,
+    "StructuredSourceMapping": "5canonicalSblobs bind facade,editor,storage,nativewrite,shell statuses; unique nested invocation checks do not assert proxy==native IDs. Success trace rejects orphan/overlapping spans and non-success source statuses.",
+    "ManifestCanonicalBindings": 25,
+    "CorrectedTSCInventory": {
+      "allActualInputs": 1817,
+      "trackedCanonicalGitHashed": 1296,
+      "existingDependencyDeclarationsRehashed": 521,
+      "allGitBlobs": 6885,
+      "explicitHistoricalDocsExcluded": 42,
+      "packageLockTsconfigMatch": true,
+      "receiptSHA256": "e1c25f684de1a66935c863c561a5903aa8b66c882fd9581f4bfd031dc393e1bc"
+    },
+    "ActualInputListMapOrderHashAndCounts": true,
+    "WorkflowCleanupLauncherClock": "Byte-identical prior reviewed versions; YAML/manualactor/a1/dayclock conclusions reused",
+    "NativeUIArmsLifecycle": "Entire native.py suffix fromvalidate_document through main byte-identical; exact2arms/sourceXML/save/freshPID/exportbeforeclose/actualwait0/cleanup unchanged",
+    "OldReceiptAnd5c6": "Preserved byte-original; obsolete package/lockworkinghashes historical only",
+    "OwnTrackedTreeClean": true
+  },
+  "actualOSBuildNative": "NOT_RUN",
+  "limitations": [
+    "No SDK/WASM/frontend/package/native/host/CI/network/download/GUI/processgroup/sudo runtime initialization.",
+    "FullTSC not rerun by reviewer; new successful authorresult/sourceinput/declarationhashes verified exactly.",
+    "Only root may allocate fresh request/clock; no main merge/publication authorization implied. Research H/S remain separate.",
+    "Completed2arms could mean NOT_REPRODUCED only, never fix or old-cause explanation."
+  ],
+  "evidence": {
+    ".local/guards-bed34cea.txt": {
+      "bytes": 2814,
+      "sha256": "be1925f765b0709395e63c1f0d4e21bf68b3fa166a2213650c8f79eadf6907b8"
+    },
+    ".local/trace-delta-bed34cea.json": {
+      "bytes": 451,
+      "sha256": "e4c4f772a90f3bf3cfa9aa36654963d032173243b5dd0fbe1cd0d880ebe3d2f6"
+    },
+    ".local/check-trace-delta-bed34cea.py": {
+      "bytes": 1934,
+      "sha256": "033cadf9baf2ef030933645b0b052ed813e7fb1e2f2f7ff1aef2ceb1918a1b9c"
+    },
+    ".local/provenance-bed34cea.json": {
+      "bytes": 6313,
+      "sha256": "a6aa31c8abe40a55bc56d27aa646e2a3746a8921225c63d8ce266c888fcb613e"
+    },
+    ".local/check-provenance-bed34cea.py": {
+      "bytes": 3729,
+      "sha256": "730cf1c7ca300c2cefdce83faf50827ed5d0fa9edd5a83332f56210564637e3b"
+    }
+  }
+}

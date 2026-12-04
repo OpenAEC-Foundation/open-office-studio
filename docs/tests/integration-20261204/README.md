@@ -2,7 +2,21 @@
 
 The user resumed work today with a hard stop at 16:00 Europe/Amsterdam. Wind down at 15:40 and preserve evidence/clean up at 15:50. At initial resumption no main merge was authorized; the later bounded conditional main instruction is recorded below. No tag, release, publication or automatic resumption is authorized.
 
-## Current source, not the historical C3 baseline
+## Latest checkpoint: upstream main and controlled test copy
+
+The later checkpoint in current-checkpoint/status.json supersedes the resumption source below. The other computer merged PR423 to c7af5fa2 (29 product paths), then PR422 to main c680282f on4December10:23:56UTC. All3 checks on policyhead4e53 passed; root reviewed the full policy, but its duplicate-action guard found the PR already merged by JanAdriaan891 before root submitted an approval/merge command. The actual merge parents are c7af and4e53; only AGENTS.md changes relative to the first parent. Root published nothing.
+
+Canonical integration was normally synchronized and remotely verified at43d5ed059a37ee813d514f3a16bd9b4a37d3342e, treeec051d6b92063289597271cf6b48b88c3b97ebcf, exactly current main. Frozen8aff/C2/C3 and their original tests remain unchanged. Current-tree application evidence uses source4b96000b/run47308980710: all3producerjobs succeeded; source4b has tree7a838b59 and differs from current main/integration ONLY in AGENTS.md. Browserworkflow47308980485 also succeeded, but its new detailed reports have not been independently counted here; the older54/24counts below are not silently borrowed.
+
+The new ordinary Windows2026.49.7 CI test installer is locally ready at .local/testbuild-2026.49.7-c680282f-20261204/,74002867bytes/SHA2564ee56793eeae4ded98c1e5febca6e2a407f81ddc40fb8c6872398a2c71c4a4fa. Whole ZIP/uniqueNSIS/CRC/SHA passed; actual Authenticode is NotSigned. No local installation or launch occurred. It contains PR423, no private observer code. The old36fc/8aff test copy is retained separately. The manifests here record exact source and incomplete native coverage; same app identifier/version can affect an existing installation/preferences if the user later installs it.
+
+Windows signed49.6 run47315891177 qualified native field/path/physicalSave and saved exact WriterA DOCX independently audited, then failed the strict own-thread DPI-restoration guard. Snapshotpostsave/callerterminal/edit/normalquit/newPID and the remaining modules are NOTRUN. Mac47316537343 authenticated the package and launched Writer but stopped on unreadable AXSubrole in Maximize before body/keys/save; passiveOCRdelta was not exercised. Its own resources were removed using forced app stop, not accepted as normal lifecycle. The originalFAILs remain in their separate proof folders. Linux47319795685 actually started the corrected released49.6 chainqualified case on10:51:21UTC; its outcome is pending. These released49.6 results do not prove full native acceptance of current49.7.
+
+The first source/pure-reviewed403researchH2c950/Sd267 was NOTallocated because main changed before any intent/POST. The explicitly rebound sourceSb1b1d85c/tree154ec030 and H9f78f61b/tree679c4170 preserve all29upstream changes and the exact reviewed observer/identity overlay. Fulltypecheck/29pureguards and independent canonical-source/input review pass. One private research run47318665402 actually started10:44:03UTC; exact build/native/trace outcome is still pending. It is not a causal fix, a main change or the ordinary user installer. The request/raw traces remain outside this checkpoint while active.
+
+## Source at resumption (historical checkpoint)
+
+
 
 Canonical `codex/integratie-2026-11-16` was safely advanced from the remotely existing `11d1319e` to `8affd5aae2a19bcb4e584bc20c97ed8f28e5c331` by merging current upstream main into integration. No main ref was changed and no history was rewritten. Its complete tree `5b5cdd84e1b9dce5e52aabbe340ed8aa42c004e0` is exactly equal to main `25ab02b9cd386c62b81e61abd2f25c44d403aefe` and the already tested source `36fc502dd61045626b98f22cfc6bb30a0da55dec`. This synchronization introduces no additional source change relative to main and requires no duplicate build merely to move the integration branch.
 
