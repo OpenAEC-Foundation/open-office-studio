@@ -2,6 +2,7 @@
 import argparse,hashlib,json,os,pathlib,re,signal,subprocess,sys,time,stat
 from datetime import datetime
 from qualify import qualify,RUN,JOB,ARTIFACT,H,S,TREE,ZIP_SHA,ZIP_BYTES,DEB_SHA,ELF_SHA,PACKAGE
+from apt_scope import create_scope,apt_argv,verify_dump,verify_scope,retain_static
 HERE=pathlib.Path(__file__).resolve().parent
 sha=lambda b:hashlib.sha256(b).hexdigest()
 now=lambda:int(time.time()*1000)
@@ -92,9 +93,17 @@ def main(a):
         check=subprocess.run(['dpkg-query','-W',PACKAGE],capture_output=True);assert check.returncode!=0,'Pre-existing private package'
         python=sorted(pathlib.Path('/opt/hostedtoolcache/Python').glob('3.12.*/x64/bin/python'),key=lambda p:tuple(map(int,p.parents[2].name.split('.'))))[-1];env['PATH']=str(python.parent)+os.pathsep+env['PATH'];state['python']={'path':str(python),'sha256':sha(python.read_bytes())};save()
         assert command('python-version',[str(python),'--version'],limit=prep,capture=True).decode().startswith('Python 3.12.')
-        command('apt-source',['python3',str(app/'scripts/gebruik-ubuntu-hoofdarchief.py'),'/etc/apt'],rootcmd=True,limit=prep);command('apt-update',['apt-get','update'],rootcmd=True,limit=prep)
-        dependencies=json.loads((HERE/'dependencies.json').read_bytes());policy=command('official-apt-candidates',['apt-cache','policy',*dependencies['install']],limit=prep,capture=True).decode();official_candidates(policy,dependencies['install'])
-        command('declared-and-baseline-dependencies',['apt-get','install','-y','--no-install-recommends',*dependencies['install']],rootcmd=True,limit=prep)
+        keyring=pathlib.Path('/usr/share/keyrings/ubuntu-archive-keyring.gpg');assert keyring.is_file() and not keyring.is_symlink() and keyring.stat().st_uid==0 and not stat.S_IMODE(keyring.stat().st_mode)&0o022
+        keyring_status=command('archive-keyring-package',['dpkg-query','-W','-f','${Package} ${db:Status-Status} ${Version}\n','ubuntu-keyring'],limit=prep,capture=True);assert keyring_status.decode().startswith('ubuntu-keyring installed ')
+        assert command('archive-keyring-verification',['dpkg','--verify','ubuntu-keyring'],limit=prep,capture=True)==b''
+        apt=create_scope(work,r['nonce'],keyring.read_bytes());state['aptBinding']=apt;state['archiveKeyringSource']={'path':str(keyring),'sha256':sha(keyring.read_bytes()),'packageStatus':keyring_status.decode()};save();retain_static(apt,out/'owned-apt');binding=work/'apt-binding.json';binding.write_text(json.dumps(apt))
+        dumped=command('owned-apt-effective-config',apt_argv(apt,'apt-config',['dump']),limit=prep,capture=True);verify_dump(apt,dumped)
+        command('apt-update',apt_argv(apt,'apt-get',['update']),rootcmd=True,limit=prep);verify_scope(apt)
+        list_argv=['python3',str(HERE/'apt_scope.py'),'--scope',str(binding)];updated_lists=command('owned-lists-after-update',list_argv,rootcmd=True,limit=prep,capture=True);assert any(name.endswith('_InRelease') for name in json.loads(updated_lists))
+        dependencies=json.loads((HERE/'dependencies.json').read_bytes());policy=command('official-apt-candidates',apt_argv(apt,'apt-cache',['policy',*dependencies['install']]),limit=prep,capture=True).decode();official_candidates(policy,dependencies['install'])
+        assert command('owned-lists-after-policy',list_argv,rootcmd=True,limit=prep,capture=True)==updated_lists
+        command('declared-and-baseline-dependencies',apt_argv(apt,'apt-get',['install','-y','--no-install-recommends',*dependencies['install']]),rootcmd=True,limit=prep);verify_scope(apt)
+        assert command('owned-lists-after-install',list_argv,rootcmd=True,limit=prep,capture=True)==updated_lists
         statuses=command('installed-dependency-status',['dpkg-query','-W','-f','${Package} ${db:Status-Status} ${Version}\n',*dependencies['install']],limit=prep,capture=True).decode().splitlines();assert len(statuses)==len(dependencies['install']) and all(line.split()[1]=='installed' for line in statuses)
         command('pillow',[str(python),'-m','pip','install','Pillow==12.0.0'],limit=prep);command('tauri-driver-tool',['cargo','install','tauri-driver','--version','2.1.0','--locked','--root',str(work/'driver')],limit=prep);env['PATH']=str(work/'driver/bin')+os.pathsep+env['PATH'];command('driver-version',['tauri-driver','--version'],limit=prep)
         assert not pathlib.Path('/usr/bin/open-office-studio').exists() and not pathlib.Path('/usr/bin/open-office-studio').is_symlink()
