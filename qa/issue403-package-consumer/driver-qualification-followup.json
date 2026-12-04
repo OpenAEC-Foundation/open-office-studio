@@ -1,0 +1,29 @@
+{
+  "schema": "issue403-driver-version-qualification-followup-v1",
+  "originalFailedRun": 47345595094,
+  "originalRunRemains": "FAIL",
+  "sourcePrecedent": "scripts/proef-native-linux-basis.mjs:226 cargo install --list",
+  "actualInstallLogSha256": "6f0eb016a203240208b67aef1a7aa2a75d6eff3ce4a16131e80c155a6dd1708b",
+  "replacement": "same successful pinned locked ownroot install + exact ownroot cargo install --list + unique executable path/regular/owner/stable ELFAMD64/SHA; no acceptance of nonzero --version",
+  "tests": {
+    "test_contracts.py": {
+      "passed": 29,
+      "rawSha256": "5890d613279ef236a1c07430986f50f21f9eff0e02364636a52997d6e3f28db0"
+    },
+    "test_apt_scope.py": {
+      "passed": 11,
+      "rawSha256": "33de489599457881db16134147e0b7e40db92328421f616e25a3e8eddae3ca8d"
+    },
+    "test_actual_dump.py": {
+      "passed": 5,
+      "rawSha256": "14222a3c432fdafa80b2a1d1aeb3af4b5a354bbf11ab1cfed64c51a7319b7c8b"
+    },
+    "test_driver_tool.py": {
+      "passed": 3,
+      "rawSha256": "aca7426da3b80378076547e1d048f31e89ab5729c5e4de45008c35dfe24f0ada"
+    }
+  },
+  "sameClockPackageSourceNativeIndex": true,
+  "newHostOrBuild": false,
+  "executionApproved": false
+}

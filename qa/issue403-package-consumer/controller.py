@@ -2,6 +2,7 @@
 import argparse,hashlib,json,os,pathlib,re,signal,subprocess,sys,time,stat
 from datetime import datetime
 from qualify import qualify,RUN,JOB,ARTIFACT,H,S,TREE,ZIP_SHA,ZIP_BYTES,DEB_SHA,ELF_SHA,PACKAGE
+from driver_tool import verify_driver
 from apt_scope import create_scope,apt_argv,verify_dump,verify_scope,retain_static
 HERE=pathlib.Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/'issue403-keyring-trust'))
@@ -121,7 +122,7 @@ def main(a):
         command('declared-and-baseline-dependencies',bound_apt('apt-get',['install','-y','--no-install-recommends',*dependencies['install']]),rootcmd=True,limit=prep);verify_scope(apt)
         assert command('owned-lists-after-install',list_argv,rootcmd=True,limit=prep,capture=True)==updated_lists
         statuses=command('installed-dependency-status',['dpkg-query','-W','-f','${Package} ${db:Status-Status} ${Version}\n',*dependencies['install']],limit=prep,capture=True).decode().splitlines();assert len(statuses)==len(dependencies['install']) and all(line.split()[1]=='installed' for line in statuses)
-        command('pillow',[str(python),'-m','pip','install','Pillow==12.0.0'],limit=prep);command('tauri-driver-tool',['cargo','install','tauri-driver','--version','2.1.0','--locked','--root',str(work/'driver')],limit=prep);env['PATH']=str(work/'driver/bin')+os.pathsep+env['PATH'];command('driver-version',['tauri-driver','--version'],limit=prep)
+        command('pillow',[str(python),'-m','pip','install','Pillow==12.0.0'],limit=prep);driver_install=command('tauri-driver-tool',['cargo','install','tauri-driver','--version','2.1.0','--locked','--root',str(work/'driver')],limit=prep,capture=True);env['PATH']=str(work/'driver/bin')+os.pathsep+env['PATH'];driver_list=command('driver-package-list',['cargo','install','--list','--root',str(work/'driver')],limit=prep,capture=True);state['driverQualification']=verify_driver(driver_install,driver_list,work/'driver',env['PATH']);save()
         assert not pathlib.Path('/usr/bin/open-office-studio').exists() and not pathlib.Path('/usr/bin/open-office-studio').is_symlink()
         state['package']={'name':PACKAGE,'sha256':DEB_SHA,'ELFSha256':ELF_SHA,'source':r['research']};save();command('install-exact-existing-deb',['dpkg','--install',str(package)],rootcmd=True,limit=prep);installed=pathlib.Path('/usr/bin/open-office-studio');assert sha(installed.read_bytes())==ELF_SHA
         installed_status=command('installed-package-status',['dpkg-query','-W','-f','${Package} ${Version} ${Architecture} ${db:Status-Status}\n',PACKAGE],limit=prep,capture=True).decode();assert installed_status==PACKAGE+' 2026.49.7 amd64 installed\n'
