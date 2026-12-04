@@ -3,6 +3,8 @@ import ast,hashlib,json,pathlib,subprocess
 ROOT=pathlib.Path(__file__).resolve().parents[2];HERE=pathlib.Path(__file__).resolve().parent
 sha=lambda b:hashlib.sha256(b).hexdigest()
 files={p.relative_to(ROOT).as_posix():sha(p.read_bytes()) for p in sorted(HERE.iterdir()) if p.is_file() and p.name!='manifest.json'}
+for p in sorted((ROOT/'qa/issue403-keyring-trust').rglob('*')):
+    if p.is_file():files[p.relative_to(ROOT).as_posix()]=sha(p.read_bytes())
 for path in ['.gitattributes','.github/workflows/office-tab-focus.yml','qa/issue403-execution/cleanup_scope.py','qa/issue403-execution/typecheck.json']:files[path]=sha((ROOT/path).read_bytes())
 assert files['.github/workflows/office-tab-focus.yml']==files['qa/issue403-package-consumer/workflow.yml']
 assert (HERE/'launcher.py').read_bytes()==subprocess.check_output(['git','show','9f78f61be2fcbf9a10efb2aca5945052b05a277a:qa/issue403-execution/launcher.py'])

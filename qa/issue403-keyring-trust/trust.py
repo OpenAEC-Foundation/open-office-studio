@@ -7,6 +7,7 @@ EMPTY=sha(b'')
 def opt_in(request):
     value=request.get('keyringTrust')
     if value is None:return False  # Existing strict-stock policy, never automatically changed.
+    assert isinstance(value,dict) and value.get('approved') is True
     assert value=={'approved':True,'mode':POLICY['name'],'policySha256':sha(POLICY_BYTES)}
     return True
 def facts(s):return {'device':s.st_dev,'inode':s.st_ino,'mode':s.st_mode,'uid':s.st_uid,'gid':s.st_gid,'size':s.st_size,'mtimeNs':s.st_mtime_ns,'ctimeNs':s.st_ctime_ns}
@@ -47,3 +48,6 @@ def read_fd(path):
     finally:os.close(fd)
     record={'path':str(p),'lstatBefore':before,'fdBefore':fd_before,'fdAfter':fd_after,'lstatAfter':facts(p.lstat()),'realpathBefore':real_before,'realpathAfter':os.path.realpath(p,strict=True)}
     stable_regular(record);assert len(raw)==POLICY['payloadBytes'];return raw,record
+def check_private(scope):
+    base=pathlib.Path(scope['base']);assert not base.is_symlink();directory={'path':str(base),**facts(base.lstat())}
+    raw,record=read_fd(base/'ubuntu-archive-keyring.gpg');return qualify_private_copy(record,raw,directory,os.geteuid())

@@ -14,7 +14,7 @@ class Contracts(unittest.TestCase):
             with self.assertRaises(AssertionError):qualify(page,deb)
     def test_optin_never_implicit_or_generic(self):
         self.assertFalse(opt_in({}));self.assertFalse(opt_in({'keyringTrust':None}))
-        for field,value in [('approved',False),('mode','allow-world-writable'),('policySha256','other')]:
+        for field,value in [('approved',False),('approved',1),('approved',0),('approved','true'),('approved',None),('mode','allow-world-writable'),('policySha256','other')]:
             r=copy.deepcopy(self.r);r['keyringTrust'][field]=value
             with self.assertRaises(AssertionError):opt_in(r)
     def test_exact_authenticated_0777_or_0644_source_only(self):

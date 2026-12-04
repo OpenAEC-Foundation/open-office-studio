@@ -1,0 +1,112 @@
+{
+  "schema": "independent-issue403-keyring-trust-assessment-v1",
+  "recordedAtUtc": "2026-12-04T13:17:11.308833+00:00",
+  "status": "CHANGES_REQUIRED_EXPLICIT_OPTIN_BOOLEAN",
+  "reviewedCommit": "30c4f462d958bca7b855366395eb61ed985f25e4",
+  "reviewedTree": "f40ad65311de4ec0e7614a8334f78a2c85fc387c",
+  "manifestSHA256": "7360a8d47d1f1bac57ccf4c3e0c04eeb2ef62eedd4aa3fd810482588f4602499",
+  "policySHA256": "6e653801d3df599af2d25155d878e0847c4ac58ba533e68510a9841641a8f0a8",
+  "findings": [
+    {
+      "id": "K403-OPTIN-1",
+      "file": "qa/issue403-keyring-trust/trust.py",
+      "line": 10,
+      "severity": "bounded preparation contract blocker before consumer wiring",
+      "problem": "opt_in compares a dictionary with approved:True using Python equality, which also accepts approved:1. Numeric1 is not the exact explicit boolean opt-in declared by policy/proposal. Root execution authority remains separate/closed, so this is not a current unauthorized runtime event.",
+      "actualPureReproduction": {
+        "name": "numeric1 optin",
+        "input": {
+          "keyringTrust": {
+            "approved": 1,
+            "mode": "ubuntu-keyring-2021.03.26-exact-payload-private-copy",
+            "policySha256": "6e653801d3df599af2d25155d878e0847c4ac58ba533e68510a9841641a8f0a8"
+          }
+        },
+        "expected": "Reject non-boolean approved field",
+        "actual": true,
+        "source": "trust.py:8",
+        "nativeCalls": false
+      },
+      "minimumCorrection": "Require approved is True in addition to exact keys/name/policySHA before returnTrue. Add numeric1/0, string true, null and omitted approved negatives; preserve absent/null keyringTrust legacy behavior. No need to weaken any content/hash/package/copy gate.",
+      "fixtureSHA256": "82766c29fffe62ceeae75a5841646d5457eb8dc9dcff8b66a3a6fcec54f7ec04"
+    }
+  ],
+  "otherSourceAssessment": [
+    "Content-addressed qualification is narrow, not blind writable-file trust: exact root/root regular nonsymlink source path/version/architecture/package ownership and empty successful verification, fixed7399B publishedSHA, full lstat/FD/path/mtime/ctime equality, only0644 or exactly observed0777 allowed. Linux reader O_NOFOLLOW/O_CLOEXEC,7399+1 upper bound; no chmod/source write. Source parent writable modes are not integrity proof; exact independently pinned bytes authenticate the captured buffer.",
+    "Private copy validator requires same hash/size, stable regular/no-symlink identity/path, runner uid,0644 and direct protected runner-owned0755 parent. It does NOT create a copy or APT scope yet. Future wiring must use the captured qualified bytes, exclusive absent owned scope/copy, bind nonce/root/path, preserve originalsource, and reverify private copy before each APT action. These remaining obligations cannot be declared executed by current validators.",
+    "Whole small DEB is SHA-pinned before in-memory AR/XZ/tar parse; bounded retained page carries exact package checksum/size. No maintainer scripts or extraction-to-filesystem execution. Independent reparse confirms one regular root/root0644 keyring payload. Parser is scoped to this exact package, not approval of a general untrusted archive extractor.",
+    "Primary trust rests on retained HTTPS acquisition of packages.ubuntu.com publication plus archive.ubuntu.com package and matching publishedSHA. No independent local InRelease/GPG verification was performed; future normal APT HTTPS/GPG/date/strong-policy checks remain required.",
+    "Actual473393 observations establish this new host file mode0777,7399B/exactSHA/root0/group0/stability and three closed exit0 dpkg groups. This does not identify which predicate failed on historical473330 and does not permit retroactive acceptance.",
+    "29 files in baseline qa/issue403-package-consumer remain byte-identical15691, including native/source/index/controller/clock/request/workflow. Existing registered office-tab-focus workflow is the separate infra observer, not silently this consumer. Proposal manifest controllerWired/executionApproved false and live fields null; no consumer authority follows from pure qualification."
+  ],
+  "checks": {
+    "existingPureContracts": 12,
+    "PythonAST": 3,
+    "extraCounterexampleAcceptedIncorrectly": 1,
+    "canonicalGitAndWorkingManifestInputs": 18,
+    "baselineConsumerFilesByteIdentical": 29,
+    "independentOfflineDEBReparse": {
+      "bytes": 20856,
+      "sha256": "0d0e7ed6b112f5d03eabf3c7eb01ebdacf9c57714b279e90495cfc58c8c4520f",
+      "arNames": [
+        "debian-binary",
+        "control.tar.xz",
+        "data.tar.xz"
+      ],
+      "controlSha256": "6ecf4d04381bfd938177eff558d05b8180c7145797ef5f875eedf220df69c9d6",
+      "payloadSha256": "1a4dd63e5c76728960a2edddae22e2e0fc53df8e8b87806deb971030ac704eb0",
+      "payloadBytes": 7399,
+      "payloadMode": "0o644",
+      "uid": 0,
+      "gid": 0
+    },
+    "retainedPublication": {
+      "bytes": 12167,
+      "sha256": "a2a40f620af8db3558748253c7f7a21c41da7860ac8d2a31e99425924c86eb03",
+      "publishedDebSHA": "0d0e7ed6b112f5d03eabf3c7eb01ebdacf9c57714b279e90495cfc58c8c4520f"
+    },
+    "actualInfraZIP": {
+      "zipBytes": 43741,
+      "zipSHA256": "4c5ea3ff5ccde20585bfc7befc1f77d6970bcc726d85ae32998bc151fa84022b",
+      "crcMembers": 17,
+      "observationsSHA256": "95bb8d0c44240f390939ae9e2c98df3ccce1e2644562fe23a017bd69f2bac7b2",
+      "sourceFileMode": "0o777",
+      "actualPayloadSha256": "1a4dd63e5c76728960a2edddae22e2e0fc53df8e8b87806deb971030ac704eb0",
+      "commandsExit": [
+        0,
+        0,
+        0
+      ],
+      "noConsumerAuthority": true
+    }
+  },
+  "unchangedResearch": {
+    "source": "b1b1d85c6f428fdbdf25763aea6f4bfe56ac174e",
+    "DEBSHA256": "d1b95823ccecf02e54cef46a2ed14cccd50a906a45c58d2a36c286008a8638c3",
+    "ELFSHA256": "5678d06ccbab32ae5b7baaba753cf26630f381d36e69d57a69d68c549a678bae",
+    "actualIndexSHA256": "217021abf9dcebbd90e84031fa95c67fe2dcb668bf1f35cf8305d8cf83dc8230",
+    "budgetsMinutes": [
+      7,
+      22,
+      27,
+      30
+    ],
+    "nativeTwoArmsUnchanged": true
+  },
+  "notRun": [
+    "Linux source-FD/open flags",
+    "exclusive private copy/APT wiring and actual secure directory lifecycle",
+    "APT update/policy/install/signatures",
+    "consumer artifact transfer/installed/running binding",
+    "SDK/app/native/two arms/save/normalquit/newPID",
+    "network/API/CI/build"
+  ],
+  "futureBoundary": "After opt-in boolean correction and narrow delta review, this can be proposal/source/pure PASS only. Concrete minimal consumer wiring needs separate review and a fresh root allocation; no current consumer GO.",
+  "evidenceFiles": {
+    "bindings-and-offline-reparse.json": "39fd3075342d70d198709f570b594fd8b86d9595c6d2ba8e9bf709df760b50de",
+    "optin-numeric-counterexample.json": "82766c29fffe62ceeae75a5841646d5457eb8dc9dcff8b66a3a6fcec54f7ec04",
+    "tests.stderr.txt": "1799431f0117cbc7770cb3ee146a584683c2a7a6e1faf5cb438fa3b44a547564",
+    "tests.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "changedFiles": "Own .local review only; no source/QA/workflow/Git/main/release/issue mutation."
+}
