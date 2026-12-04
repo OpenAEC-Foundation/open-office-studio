@@ -1,0 +1,28 @@
+# Office integration resumption — 4 December 2026
+
+The user resumed work today with a hard stop at 16:00 Europe/Amsterdam. Wind down at 15:40 and preserve evidence/clean up at 15:50. No main merge, direct main push, tag, release, publication or automatic resumption is authorized.
+
+## Current source, not the historical C3 baseline
+
+Canonical `codex/integratie-2026-11-16` was safely advanced from the remotely existing `11d1319e` to `8affd5aae2a19bcb4e584bc20c97ed8f28e5c331` by merging current upstream main into integration. No main ref was changed and no history was rewritten. Its complete tree `5b5cdd84e1b9dce5e52aabbe340ed8aa42c004e0` is exactly equal to main `25ab02b9cd386c62b81e61abd2f25c44d403aefe` and the already tested source `36fc502dd61045626b98f22cfc6bb30a0da55dec`. This synchronization introduces no additional source change relative to main and requires no duplicate build merely to move the integration branch.
+
+The original C3 `9a9bdbab`, its failures and 30 November handoff remain historical evidence. Other authors have since merged and released changes, and closed #27, #366, #380, #397, #398, #399 and #401. These issues are not reopened or reimplemented for this task. A closed issue does not itself prove a missing native acceptance case.
+
+## Reused current-tree checks
+
+Official Desktop run **47273667615**, attempt 1, source `36fc502d`, completed successfully on Windows, Linux and macOS. Whole-tree identity is independently checked in `current-tree-qualification.json`; exact script SHA and actual Linux executable identity are joined to the original report. This source identity allows reuse of the recorded tests, not invention of additional platform coverage.
+
+The original small native artifact **15815790006** is retained byte-for-byte, SHA256 `77796637cbd86e9cda248fced5b8bd95f56fa60d81749d4f5a6ece2edf43a0cb`. All 30 members pass CRC and inventory hashes. The retained saved DOCX independently contains exactly `NATIVE_LINUX_SAVED_MARKER Synthetic native Linux document.` and its SHA matches the native report. The report records real input, filesystem save, application exit, new native process, reopen and Find.
+
+The newer editor batch records three passing Presentation title save/reopen cases with SHA `6995def2...`, including a history case, and recovery after an explicitly injected save error. Its original reopened Presentation image and saved Writer image were inspected. The PPTX output files themselves are **absent** from the artifact; the script assertions and reported hashes are therefore not presented as a separate independent output-XML audit. This does not reproduce or explain intermittent issue #403. Windows/macOS build success is not relabelled as full native editing acceptance.
+
+## Released-package baseline and bounded work
+
+Native follow-ups will, where appropriate, use the existing signed release **2026.49.6**, source `460c5dd9fb22db337cbfcb00f49d68a88cb253d1`, release producer **47271903268**. This is separate from current main/integration version 2026.49.7. Every actual package must be independently bound before app input; release descriptions alone are not package verification.
+
+- #403: existing owner investigates current save/flush/lifetime observability. A newer issue comment reports 24 passing Linux repetitions on release49.3; its raw 24 receipts have not been independently inspected here. No triggering state or causal product fix is established.
+- Windows: existing owner prepares a bounded native template SaveAs qualification. The prior fixed AutomationId1001 assumption is not reused blindly; source/snapshot invariance, save and normal quit/new PID remain required.
+- macOS: existing owner qualifies the current signed package/launch gates and prepares the smallest reused native input plan. No historical unsealed-CI signature exception, old native approval or old package is reused.
+- Linux: existing owner prepares the missing bounded native chord edit/save/reopen case, without repeating the old full word-delete matrix.
+
+No new native host, app installation, app build or live feedback submission had started at this intake checkpoint. Each concrete consumer needs exact review/input binding/allocation before execution. Finished reviewed fixes may be collected into one bounded integration round; separate independently testable issues retain their own scopes and owners. Existing branches/PRs/history and required checks remain intact.

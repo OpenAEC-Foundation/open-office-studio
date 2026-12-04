@@ -1,0 +1,110 @@
+{
+  "sourceCommit": "36fc502dd61045626b98f22cfc6bb30a0da55dec",
+  "harnessCommit": "36fc502dd61045626b98f22cfc6bb30a0da55dec",
+  "harnessSha256": "10be1e73a26e0bbaffabacdb272ca7563c1b9d892df39b203f6e6647dcb50868",
+  "sourceTree": "5b5cdd84e1b9dce5e52aabbe340ed8aa42c004e0",
+  "platform": "Linux x64 / Xvfb / installed Tauri WebKitGTK",
+  "scope": "One synthetic Writer keyboard/save/full-process-reopen round trip",
+  "status": "passed",
+  "checks": [
+    "Real installed DEB opens a native Writer document",
+    "Actual keyboard edit and Ctrl+S persist exactly one marker",
+    "Application process fully exits after saving",
+    "Fresh native process reopens unchanged saved DOCX and Find returns the marker"
+  ],
+  "limits": [
+    "Writer only; no general Spreadsheet/Presentation or complete native issue acceptance",
+    "Virtual X11 display and software graphics, not physical hardware",
+    "DEB only; AppImage native operation is not certified"
+  ],
+  "package": {
+    "path": "/home/runner/work/open-office-studio/open-office-studio/src-tauri/target/release/bundle/deb/Open Office Studio_2026.49.7_amd64.deb",
+    "sha256": "cbff2e31c1d07f664f0fd21d7925c880da56f804acf2739a971007bea6368207"
+  },
+  "packagedExecutableSha256": "72271d22b6ef8ba7698532612938b1c73357ec2e37515e3dabf3b8925287825a",
+  "rawBuildExecutableSha256": "3d35445bf8c42917c2b6894691d5998521d3304f07c1ff563496b8b9101b43ae",
+  "executableSha256": "72271d22b6ef8ba7698532612938b1c73357ec2e37515e3dabf3b8925287825a",
+  "runtime": {
+    "node": "v22.23.5",
+    "graphics": {
+      "GDK_BACKEND": "x11",
+      "LIBGL_ALWAYS_SOFTWARE": "1",
+      "WEBKIT_DISABLE_DMABUF_RENDERER": "1",
+      "WEBKIT_DISABLE_COMPOSITING_MODE": null
+    },
+    "driver": "tauri-driver v2.1.0:",
+    "driverPath": "/home/runner/.cargo/bin/tauri-driver",
+    "driverSha256": "2162ac4bcd92e79a55d85240bbe9c3836f0e1f73b87c23874564f9be788db56b",
+    "webkitPackages": "libwebkit2gtk-4.1-0:amd64\t2.50.4-0ubuntu0.22.04.1\nwebkit2gtk-driver\t2.50.4-0ubuntu0.22.04.1"
+  },
+  "originalTemplateSha256": "d9086d4aa437d814620135a6dffb06ff940a9dbf5c34a6589d537d9112c41f74",
+  "inputSha256": "d665f68a631e795e5c5ce3c712454027fb427202a084abc04bbe43f5fea60861",
+  "beforeSave": {
+    "saveDisabled": false,
+    "keyboard": [
+      {
+        "code": "ControlLeft",
+        "prevented": false,
+        "ctrl": true,
+        "shift": false,
+        "target": "TEXTAREA",
+        "type": "keydown",
+        "key": "Control",
+        "meta": false
+      },
+      {
+        "code": "Home",
+        "prevented": false,
+        "ctrl": true,
+        "shift": false,
+        "target": "TEXTAREA",
+        "type": "keydown",
+        "key": "Home",
+        "meta": false
+      },
+      {
+        "code": "Home",
+        "prevented": false,
+        "ctrl": true,
+        "shift": false,
+        "target": "TEXTAREA",
+        "type": "keyup",
+        "key": "Home",
+        "meta": false
+      },
+      {
+        "code": "ControlLeft",
+        "prevented": false,
+        "ctrl": false,
+        "shift": false,
+        "target": "TEXTAREA",
+        "type": "keyup",
+        "key": "Control",
+        "meta": false
+      },
+      {
+        "code": "KeyS",
+        "prevented": false,
+        "ctrl": false,
+        "shift": false,
+        "target": "TEXTAREA",
+        "type": "keydown",
+        "key": "S",
+        "meta": false
+      },
+      {
+        "code": "KeyS",
+        "prevented": false,
+        "ctrl": false,
+        "shift": false,
+        "target": "TEXTAREA",
+        "type": "keyup",
+        "key": "S",
+        "meta": false
+      }
+    ],
+    "focused": "TEXTAREA"
+  },
+  "savedSha256": "480911995eff99d3780bf80537a5180ec267c52a99cd2520a5960fb8f7b4c912",
+  "ownedApplicationClosed": true
+}

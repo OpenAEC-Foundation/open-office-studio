@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-04T08:18:57.029Z",
+  "refs": {
+    "integration": "8affd5aae2a19bcb4e584bc20c97ed8f28e5c331",
+    "main": "25ab02b9cd386c62b81e61abd2f25c44d403aefe",
+    "tested": "36fc502dd61045626b98f22cfc6bb30a0da55dec",
+    "released": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1"
+  },
+  "trees": {
+    "integration": "5b5cdd84e1b9dce5e52aabbe340ed8aa42c004e0",
+    "main": "5b5cdd84e1b9dce5e52aabbe340ed8aa42c004e0",
+    "tested": "5b5cdd84e1b9dce5e52aabbe340ed8aa42c004e0",
+    "released": "81857cb3072bd83259e61a71314b2f33e4ea312a"
+  },
+  "equivalentCurrentTrees": true,
+  "sourceFiles": [
+    {
+      "path": "src/OfficeStudio.tsx",
+      "currentSha256": "88ad4a537436834e92a24b49b501b647b572e695e409a170102d72d6f55242b5",
+      "releaseSha256": "88ad4a537436834e92a24b49b501b647b572e695e409a170102d72d6f55242b5"
+    },
+    {
+      "path": "src/opslag.ts",
+      "currentSha256": "50c488255062ae06382f0dd28c0d34d13b0871b15fa6804f308d53e223d51535",
+      "releaseSha256": "50c488255062ae06382f0dd28c0d34d13b0871b15fa6804f308d53e223d51535"
+    },
+    {
+      "path": "src/editors.tsx",
+      "currentSha256": "020dfd34fe72ebe0cc1ce8330c3686437de6372c32d438e413959dfb016a710a",
+      "releaseSha256": "020dfd34fe72ebe0cc1ce8330c3686437de6372c32d438e413959dfb016a710a"
+    },
+    {
+      "path": "src/werkbestand.ts",
+      "currentSha256": "292882613921d4a34a6877528973199f98a172b2157aee31882c1bf2b66cb4eb",
+      "releaseSha256": "292882613921d4a34a6877528973199f98a172b2157aee31882c1bf2b66cb4eb"
+    },
+    {
+      "path": "scripts/proef-native-linux-basis.mjs",
+      "currentSha256": "10be1e73a26e0bbaffabacdb272ca7563c1b9d892df39b203f6e6647dcb50868",
+      "releaseSha256": "10be1e73a26e0bbaffabacdb272ca7563c1b9d892df39b203f6e6647dcb50868"
+    },
+    {
+      "path": "scripts/proef-native-editorbatch.py",
+      "currentSha256": "49575de9b931ffa6764e6a0e822072fbee6d61a0aa4ddf28a60c9f07c80d8a5e",
+      "releaseSha256": "9a720e1e804df4cebcf22ea46427474e59ee9b029bd889462d78f66cb9717dbb"
+    },
+    {
+      "path": ".github/workflows/desktop.yml",
+      "currentSha256": "fb8067e7c7cb750a2a8f8da26cdefe9cc17f73d06ce17453c42767d5591c4a3c",
+      "releaseSha256": "d6de04d3548e69c0af0288cf59d2198282601ab60d974f26d1d3adf5bd5d94dc"
+    },
+    {
+      "path": "src-tauri/tauri.conf.json",
+      "currentSha256": "626f3069dac01b9537c531eda770b76e22a1b82164381983543aebf0ec7ef570",
+      "releaseSha256": "8a21171fe2f2a84f95b760ab2ec4566205b0e42418996a357d378e1e3b1e1cf8"
+    }
+  ],
+  "currentCI": {
+    "run": 47273667615,
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 144842111723,
+        "name": "desktop (ubuntu-22.04)",
+        "conclusion": "success"
+      },
+      {
+        "id": 144842111984,
+        "name": "desktop (windows-latest)",
+        "conclusion": "success"
+      },
+      {
+        "id": 144842112098,
+        "name": "desktop (macos-latest)",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "linuxEvidence": {
+    "artifact": 15815790006,
+    "zipSha256": "77796637cbd86e9cda248fced5b8bd95f56fa60d81749d4f5a6ece2edf43a0cb",
+    "writerSourceAndHarnessMatch": true,
+    "installedExecutable": "72271d22b6ef8ba7698532612938b1c73357ec2e37515e3dabf3b8925287825a",
+    "basicWriter": [
+      "Real installed DEB opens a native Writer document",
+      "Actual keyboard edit and Ctrl+S persist exactly one marker",
+      "Application process fully exits after saving",
+      "Fresh native process reopens unchanged saved DOCX and Find returns the marker"
+    ],
+    "batchReported": {
+      "frontend": "/assets/index-DS53mckH.js",
+      "programmaSha256": "72271d22b6ef8ba7698532612938b1c73357ec2e37515e3dabf3b8925287825a",
+      "pptx": [
+        "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae",
+        "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae",
+        "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae"
+      ],
+      "geslaagd": true,
+      "pptxOpslagNaFout": "a32009325abe6807852d010ce7a39cb9cbc84e10b032ef90100e4d90d5ffeabf",
+      "sorteerderEnThema": {
+        "sectie": "Technical review",
+        "thema": "Ocean",
+        "heropend": true
+      },
+      "docx": {
+        "open-eerste": true,
+        "open-seconden": 0.79,
+        "heropen-eerste": true,
+        "heropen-seconden": 0.68
+      },
+      "odt": {
+        "open-eerste": true,
+        "open-seconden": 0.68,
+        "heropen-eerste": true,
+        "heropen-seconden": 0.49
+      },
+      "xlsx": {
+        "laatsteCel": "H20",
+        "rasterHeropend": true
+      }
+    }
+  },
+  "limits": [
+    "No new native test was run by this audit.",
+    "Current CI used an unsigned CI package; release49.6 is a separate source/package baseline.",
+    "PPTX output bytes are not retained in the artifact; script assertions and reported hashes do not constitute a separate output-XML audit.",
+    "Three observed passing title cases and injected error recovery do not establish the intermittent #403 trigger or a fix.",
+    "Whole-tree identity permits source-test reuse; it does not turn build-only Windows/macOS results into native functional acceptance."
+  ]
+}
