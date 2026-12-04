@@ -35,6 +35,11 @@ function inventaris(bytes: Uint8Array) {
       verwijzingen.push({ pad, id, type, doel, extern });
     }
   }
+  // A generic XML or binary orphan under word/ can belong to another application.
+  const doelen = new Set(verwijzingen.filter(r => !r.extern).map(r => r.doel));
+  for (const naam of namen) {
+    if (naam !== "[Content_Types].xml" && !naam.endsWith(".rels") && !doelen.has(naam)) delen.add(naam);
+  }
   const relaties = new Map<string, Set<string>>();
   for (const { pad, id, type, doel, extern } of verwijzingen) {
     if (BEKEND.test(type) && !delen.has(doel)) continue;
