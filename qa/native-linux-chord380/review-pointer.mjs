@@ -3,16 +3,16 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFile} from 'node:fs/promises';
 import {qualifyPointer,pointerActions,pointerProbe,recordPointer} from './pointer.mjs';
-import {syntheticObservation} from './probe-model.mjs';
-const before=syntheticObservation('H1'),after=()=>syntheticObservation('H1',{afterClick:true});
+const before={address:'H1',nameBox:'H1',documentHasFocus:true,gridConnected:true,gridRole:'grid',mirror:{id:'real-grid-b0-r0-k7',connected:true,selected:'true',bounds:{x:500,y:200,width:80,height:20},opacity:'0',pointerEvents:'none'},point:{x:540,y:210},viewport:{width:1440,height:950},hit:{tag:'CANVAS',isMirror:false,directGridCanvas:true,visible:true,bounds:{x:35,y:200,width:1380,height:700}},focus:{gridOrIntendedCell:false,tag:'INPUT',id:''},events:[]};
+const after=()=>({...structuredClone(before),focus:{gridOrIntendedCell:true,tag:'SPAN',id:before.mirror.id},events:['mousedown','mouseup','click'].map(type=>({type,trusted:true,button:0,x:540,y:210,target:'CANVAS',inGrid:true}))});
 assert.deepEqual(qualifyPointer(before,'H1'),before.point,'Hidden mirror supplies coordinates only; topmost actual canvas receives pointer');
 assert.deepEqual(qualifyPointer(after(),'H1',{afterClick:true}),before.point);
 const mutate=(base,change)=>{const copy=structuredClone(base);change(copy);return copy;};
 const invalidBefore={
- wrongAddress:p=>p.address='A1',wrongSelectedCell:p=>p.nameBox='I1',unselected:p=>p.mirror.selected='false',disconnected:p=>p.grid.connected=false,
- noDocumentFocus:p=>p.documentHasFocus=false,nonGrid:p=>p.grid.role='group',missingIdentity:p=>p.mirror.id='',emptyCellRect:p=>p.mirror.bounds.width=0,
- intercepted:p=>p.hit.tag='BUTTON',hiddenMirrorTarget:p=>{p.hit.tag='SPAN';p.hit.isExactPrimaryCanvas=false;},foreignCanvas:p=>p.relations.canvasNearestGrid=false,
- hiddenCanvas:p=>p.hit.visible=false,outsideViewport:p=>p.point.x=1500,outsideCell:p=>p.point.x=400,outsideCanvas:p=>p.canvas.bounds.x=1000,nonInteger:p=>p.point.x=540.5,
+ wrongAddress:p=>p.address='A1',wrongSelectedCell:p=>p.nameBox='I1',unselected:p=>p.mirror.selected='false',disconnected:p=>p.gridConnected=false,
+ noDocumentFocus:p=>p.documentHasFocus=false,nonGrid:p=>p.gridRole='group',missingIdentity:p=>p.mirror.id='',emptyCellRect:p=>p.mirror.bounds.width=0,
+ intercepted:p=>p.hit.tag='BUTTON',hiddenMirrorTarget:p=>{p.hit.tag='SPAN';p.hit.isMirror=true;},foreignCanvas:p=>p.hit.directGridCanvas=false,
+ hiddenCanvas:p=>p.hit.visible=false,outsideViewport:p=>p.point.x=1500,outsideCell:p=>p.point.x=400,outsideCanvas:p=>p.hit.bounds.x=600,nonInteger:p=>p.point.x=540.5,
 };
 for(const [name,change]of Object.entries(invalidBefore))assert.throws(()=>qualifyPointer(mutate(before,change),'H1'),undefined,name);
 const invalidAfter={
@@ -21,7 +21,7 @@ const invalidAfter={
  wrongButton:p=>p.events[0].button=2,reordered:p=>p.events.reverse(),
 };
 for(const [name,change]of Object.entries(invalidAfter))assert.throws(()=>qualifyPointer(mutate(after(),change),'H1',{afterClick:true}),undefined,name);
-const a=pointerActions(before.point).actions[0];assert.equal(a.type,'pointer');assert.equal(a.parameters.pointerType,'mouse');assert.deepEqual(a.actions,[{type:'pointerMove',duration:0,origin:'viewport',x:before.point.x,y:before.point.y},{type:'pointerDown',button:0},{type:'pointerUp',button:0}]);
+const a=pointerActions(before.point).actions[0];assert.equal(a.type,'pointer');assert.equal(a.parameters.pointerType,'mouse');assert.deepEqual(a.actions,[{type:'pointerMove',duration:0,origin:'viewport',x:540,y:210},{type:'pointerDown',button:0},{type:'pointerUp',button:0}]);
 for(const point of [{x:-1,y:0},{x:0.1,y:0},{x:Infinity,y:0}])assert.throws(()=>pointerActions(point));
 
 // Execute the actual gridFocus function: rejected pre-hit evidence cannot send input.

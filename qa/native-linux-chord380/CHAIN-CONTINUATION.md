@@ -39,6 +39,13 @@ mutants; actual read-only probe executed on a source-derived pure DOM model with
 16 topology/visibility/interception controls; old partial receipt rejection; actual
 gridFocus16pre/8post negatives; lifecycle/abort cleanup controls; authority39 plus
 actual Git positive/7negative controls. These are QA controls, **not native evidence**.
+The current gridFocus entry is `review-chain-pointer.mjs`; historical825
+`review-pointer.mjs` is kept byte-identical and is **not** a current-chain PASS.
+`review-historical-inventory.py` executes the actual production825 loop against
+the real22 historical files and actual candidate Git bytes, then rejects an
+in-memory mutation of every old file (including the exact-pointer SHA exception).
+Run with `--staged` before freezing or `--candidate HEAD` after commit. This closes
+the synthetic-CORE control gap found in fce334f5; that freeze is CHANGES_REQUIRED.
 `analyze-chain.mjs` replays only the pinned pure text transforms and AST extraction;
 it never runs the application/vendor renderer. No parser dependency is installed.
 

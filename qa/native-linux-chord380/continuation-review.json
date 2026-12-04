@@ -1,6 +1,6 @@
 {
   "status": "PASS_OFFLINE_DISABLED_CONTINUATION",
-  "recordedUTC": "2026-12-04T10:18:53.436887+00:00",
+  "recordedUTC": "2026-12-04T10:27:02.547020+00:00",
   "base": "cc99c9a5b990b08950bfcb063d3ac72fb72abf9e",
   "proposal": "7dcb6a25ee6227c20e1421ac26a5f1e661ab2d10",
   "oldRunStillFail": 47310964331,
@@ -113,5 +113,22 @@
       "sha256": "0b5d38710a6698496c98fd8c5edf8d0a4a1b60a2fb51d87f1f6bd552e371e56b",
       "gitBlob": "399f99e96989a7b6d4a361c6c4a15215a0f99910"
     }
-  ]
+  ],
+  "priorFreeze": {
+    "commit": "fce334f5f6e10b4e13974fccca4c20f611193713",
+    "status": "CHANGES_REQUIRED",
+    "reason": "Historical review-pointer.mjs changed outside sole pointer exception"
+  },
+  "currentGridFocusEntry": "qa/native-linux-chord380/review-chain-pointer.mjs",
+  "historicalReviewPointer": "Byte-identical825; not executed/claimed as current-chain PASS",
+  "historical825InventoryControl": {
+    "candidate": "Actual staged Git bytes, then committed HEAD",
+    "core": "825275f0e7fd9a595228812d2ceed1aade51a63f",
+    "actualOldFiles": 22,
+    "unchangedOldFiles": 21,
+    "onlyExactPointerDiffers": true,
+    "everyOldFileMutationRejected": 22,
+    "executesActualProductionGuardLoop": true,
+    "testSha256": "66e3b9a3366eeda69b49b1ef8ec433b1aea5619c4183fe02659704530d6459f0"
+  }
 }
