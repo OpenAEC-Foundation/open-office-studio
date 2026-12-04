@@ -89,9 +89,12 @@ function Require-Win32Phase496([string]$phase,$previous=$null) {
 function Invoke-Win32Lane496 {
  if([IntPtr]::Size -ne 8 -or [SaveAs496Win32]::InputSize() -ne 40 -or !$ExpectedCreationTimeUtc){throw 'Explicit x64 Win32 lane requires correct INPUT ABI and owned CIM creation time'}
  $r.win32=@{lane='WIN32_COMMON_FILE_DIALOG_V1';observations=@();processDpi=@();dpiRestored=$false;partialMouseDown=$false;dpiDiagnostics=@{host=(Dpi-Host496)}};$scope=$null;$bodyError=$null;$cleanupErrors=@()
+ $canonicalMode=$DpiRestorationContract -ceq 'CANONICAL_AND_ORIGINAL_OPAQUE_HARD_V2';$anchor=$null;$canonicalSetupReady=$false
  try{
   Check;Record-ProcessDpi496 'entry';$r.win32.frameworkIdentity=Read-FrameworkIdentity496 $DeadlineMs;Persist;Assert-FrameworkIdentity496 $r.win32.frameworkIdentity
-  Check;$scope=[SaveAs496Dpi]::CaptureSet([IntPtr](-4),'initial',0);$r.win32.dpiDiagnostics.initial=$scope.Record;Persist;Assert-DpiTransition496 $scope.Record;Assert-ProcessDpi496 $scope.Record.processBefore $scope.Record.nativeThreadBefore ([uint32]$PID);Assert-ProcessDpi496 $scope.Record.processAfter $scope.Record.nativeThreadBefore ([uint32]$PID)
+  if($canonicalMode){. "$PSScriptRoot/canonical-dpi.ps1";$r.dpiRestorationContract=$DpiRestorationContract;$r.helperOwnership=Read-CanonicalChild496 $ExpectedParentPid;$r.win32.canonical=@{setupReady=$false;scopeVerified=$false};$anchor=New-CanonicalAnchor496 'pre-initial';$r.win32.canonical.selection=$anchor.Record;Persist;Assert-CanonicalSelection496 $anchor.Record;Check;$initialResult=Invoke-CanonicalInitial496 $anchor 'initial' ([ref]$scope);$scope=$initialResult.scope;$r.win32.canonical.initial=$initialResult.binding}else{Check;$scope=[SaveAs496Dpi]::CaptureSet([IntPtr](-4),'initial',0)}
+  $r.win32.dpiDiagnostics.initial=$scope.Record;Persist;Assert-DpiTransition496 $scope.Record;Assert-ProcessDpi496 $scope.Record.processBefore $scope.Record.nativeThreadBefore ([uint32]$PID);Assert-ProcessDpi496 $scope.Record.processAfter $scope.Record.nativeThreadBefore ([uint32]$PID)
+  if($canonicalMode){Assert-CanonicalInitial496 $initialResult.binding $scope.Record $anchor.Record;$canonicalSetupReady=$true;$r.win32.canonical.setupReady=$true}
   $end=[Math]::Min($DeadlineMs,[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()+15000);$first=$null
   while([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() -lt $end){Check;$a=Snapshot;if($a){$first=Require-Win32Phase496 'initial';break};Start-Sleep -Milliseconds 100}
   if(!$first){throw 'Own Win32 SaveAs modal never appeared'};$initial=$first.ready
@@ -116,13 +119,16 @@ function Invoke-Win32Lane496 {
   try{
    if($scope -and $scope.PreviousRaw -ne [IntPtr]::Zero){
     # Keep the actual IntPtr returned by the existing initial setter; no serialization/masking/retry.
-    $restore=[SaveAs496Dpi]::CaptureSet($scope.PreviousRaw,'restore',$scope.Record.nativeThreadBefore);$r.win32.dpiDiagnostics.restore=$restore.Record
+    if($canonicalMode -and $canonicalSetupReady){$restoreResult=Invoke-CanonicalRestore496 $anchor $scope.PreviousRaw 'restore';$restore=$restoreResult.scope;$r.win32.canonical.restore=$restoreResult.binding}else{$restore=[SaveAs496Dpi]::CaptureSet($scope.PreviousRaw,'restore',$scope.Record.nativeThreadBefore);if($canonicalMode){$r.win32.canonical.failedSetupRawCleanupOnly=$true}};$r.win32.dpiDiagnostics.restore=$restore.Record
     $r.win32.dpiDiagnostics.afterRestoreRead=[SaveAs496Dpi]::Read()
     # Original strict API-equivalence guard remains, alongside managed-wrapper diagnostics.
     $r.win32.dpiRestored=[SaveAs496Win32]::AreDpiAwarenessContextsEqual([SaveAs496Win32]::GetThreadDpiAwarenessContext(),$scope.PreviousRaw)
-    $r.win32.dpiDiagnostics.originalGuardEquivalent=$r.win32.dpiRestored;Assert-DpiTransition496 $restore.Record $scope.Record.nativeThreadBefore;Assert-ProcessDpi496 $restore.Record.processBefore $scope.Record.nativeThreadBefore ([uint32]$PID);Assert-ProcessDpi496 $restore.Record.processAfter $scope.Record.nativeThreadBefore ([uint32]$PID)
+    $r.win32.dpiDiagnostics.originalGuardEquivalent=$r.win32.dpiRestored
+    if($canonicalMode -and $canonicalSetupReady){$r.win32.canonical.outsideCanonicalEquality=[SaveAs496CanonicalDpi]::CurrentEqualsAnchor($anchor);$r.win32.canonical.finalRead=[SaveAs496Dpi]::Read()}
+    Assert-DpiTransition496 $restore.Record $scope.Record.nativeThreadBefore;Assert-ProcessDpi496 $restore.Record.processBefore $scope.Record.nativeThreadBefore ([uint32]$PID);Assert-ProcessDpi496 $restore.Record.processAfter $scope.Record.nativeThreadBefore ([uint32]$PID)
     if($r.win32.dpiDiagnostics.afterRestoreRead.nativeThread -ne $scope.Record.nativeThreadBefore){throw 'DPI caller thread changed after restore wrapper'}
     if(!$r.win32.dpiRestored){throw 'Own thread DPI context was not restored'}
+    if($canonicalMode -and $canonicalSetupReady){$f=$r.win32.canonical.finalRead;if(!$f.current.valid){throw 'Canonical final read invalid'};Assert-CanonicalRestore496 $restoreResult.binding $restore.Record $anchor.Record $canonicalSetupReady $r.win32.dpiRestored $r.win32.canonical.outsideCanonicalEquality $f.current.awareness $f.nativeThread;$r.win32.canonical.scopeVerified=$true}
    }else{$r.win32.dpiDiagnostics.restoreSkipped='No valid prior context from initial setter; initial failure remains FAIL'}
   }catch{$cleanupErrors+=,@{phase='dpi-restore';message=$_.Exception.ToString()};$r.win32.dpiRestored=$false}
   $r.win32.cleanupErrors=$cleanupErrors
@@ -130,5 +136,6 @@ function Invoke-Win32Lane496 {
   try{Persist}catch{$cleanupErrors+=,@{phase='proof-write';message=$_.Exception.ToString()};$r.win32.cleanupErrors=$cleanupErrors;$r.win32.errorOrder=Resolve-DpiErrors496 $primary @($cleanupErrors|ForEach-Object{$_.message})}
  }
  if($bodyError){$r.passed=$false;throw $bodyError}
+ if($canonicalMode -and !$canonicalSetupReady){$r.passed=$false;throw 'Failed canonical setup cannot pass through raw cleanup'}
  if($cleanupErrors.Count){$r.passed=$false;throw $cleanupErrors[0].message}
 }

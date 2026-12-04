@@ -14,7 +14,7 @@ import {DOMParser} from '@xmldom/xmldom';
 import {installSaveObserver} from './save-observer.mjs';
 import {testCombination} from './case.mjs';
 import {installNoFeedbackSendGuard,assertFeedbackGuardReady} from './feedback-guard.mjs';
-import {validateRequest,validateRelease,validateProducer,validateSignature} from './policy.mjs';
+import {validateRequest,validateRelease,validateProducer,validateSignature,dpiRestorationContract,canonicalDpiContract,dpiContractArgs,assertCanonicalChild} from './policy.mjs';
 import {assertFreshProcess,createInteractionBudget} from './budget.mjs';
 assert.equal(process.platform,'win32');
 assert.equal(process.env.GITHUB_ACTIONS,'true');
@@ -171,11 +171,13 @@ try {
   const release=api(`releases/${identity.releaseId}`),asset=release.assets.find(a=>a.id===identity.assetId);validateRelease(release,asset);
   report.producerBinding={run,job,release,asset};
   if(identity.runDpiBaselinePreflight===true){
-    const path=join(out,'dpi-baseline-preflight.json'),deadline=Date.now()+prepTimeout(5000);
+    const path=join(out,'dpi-baseline-preflight.json'),deadline=Date.now()+prepTimeout(5000),helperStartedAt=Date.now();const canonical=dpiRestorationContract(identity)===canonicalDpiContract;
     report.dpiBaselinePreflight={requested:true,deadline,scope:'No input before installer download; baseline only, not post-Save restoration'};
     try{
-      execFileSync('powershell.exe',['-NoProfile','-NonInteractive','-File','qa/windows-saveas496-20261204/dpi-preflight.ps1','-Nonce',identity.nonce,'-OutputRoot',out,'-ReportPath',path,'-DeadlineMs',String(deadline)],{env:{...env,OOS_SAVEAS496_NONCE:identity.nonce},windowsHide:true,stdio:'pipe',timeout:Math.max(1,deadline-Date.now())});
+      execFileSync('powershell.exe',['-NoProfile','-NonInteractive','-File','qa/windows-saveas496-20261204/dpi-preflight.ps1',...dpiContractArgs(identity),'-Nonce',identity.nonce,'-OutputRoot',out,'-ReportPath',path,'-DeadlineMs',String(deadline)],{env:{...env,OOS_SAVEAS496_NONCE:identity.nonce},windowsHide:true,stdio:'pipe',timeout:Math.max(1,deadline-Date.now())});
+      if(canonical)report.dpiBaselinePreflight.helperExitCode=0;
       const actual=JSON.parse(await readFile(path,'utf8').then(s=>s.replace(/^\uFEFF/,'')));report.dpiBaselinePreflight.actual=actual;
+      if(canonical)assertCanonicalChild(actual,process.pid,helperStartedAt);
       assert.equal(actual.passed,true);assert.equal(actual.status,'PASS_DPI_BASELINE_ONLY');assert.equal(actual.noInput,true);
       assert(actual.finished<=deadline,'Shared absolute five-second preflight budget');
     }finally{

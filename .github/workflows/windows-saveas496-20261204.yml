@@ -40,6 +40,8 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           pwsh -NoProfile -File qa/windows-saveas496-20261204/control-policy.test.ps1
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          pwsh -NoProfile -File qa/windows-saveas496-20261204/canonical-policy.test.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           pwsh -NoProfile -File qa/windows-saveas496-20261204/process-dpi-policy.test.ps1
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           pwsh -NoProfile -File qa/windows-saveas496-20261204/dpi-policy.test.ps1
