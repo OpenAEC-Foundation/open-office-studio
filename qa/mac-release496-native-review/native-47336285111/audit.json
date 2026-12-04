@@ -1,0 +1,972 @@
+{
+  "verdict": "FAIL_PRESERVED_AFTER_BOUNDED_ORDINARY_DELETE_AND_SAVE_PASS; FOCUS_BINDING_INDEX_CHANGED_BEFORE_UNDO",
+  "recordedUTC": "2026-12-04T12:49:02.722233+00:00",
+  "run": 47336285111,
+  "job": 145052549489,
+  "attempt": 1,
+  "consumerCommit": "83e5b0e8d3615b96e02bf2ba4716a9d2c96d323c",
+  "appCommit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+  "approvalSha256": "88e663e9b3f9207279e0c25ec9a60fe5f96560da962714771517fd43e3268a00",
+  "independentSourceReviewSha256": "c064e334ef82095cb3e7c9890c6b575516b30ea854dd69bb349aa7bdf00c289f",
+  "artifactId": 15840638668,
+  "originalZipSha256": "d2617f1c5d515681c3eb255e0ad9b0295c96918f63d9addca872fea923c53b24",
+  "zipBytes": 1221333,
+  "members": 407,
+  "verifiedIndexRows": 405,
+  "canonicalRuntimeFilesVerified": 47,
+  "prelaunchSignatureAndIdentity": {
+    "phases": [
+      {
+        "phase": "mounted-before",
+        "inventory": "d48e0dc86ecf0a655e4b90ccda3bde0f1db89189e906c876c8754453b77a7ae4",
+        "inventoryEntries": 10,
+        "appleCommands0": true,
+        "exactReferenceLeaf": true
+      },
+      {
+        "phase": "installed-before",
+        "inventory": "d48e0dc86ecf0a655e4b90ccda3bde0f1db89189e906c876c8754453b77a7ae4",
+        "inventoryEntries": 10,
+        "appleCommands0": true,
+        "exactReferenceLeaf": true
+      }
+    ],
+    "mountedCopiedAnchorEqual": true,
+    "executableSha256": "d183918d6476a418627198dd5a1ee90d907d08904355504651ce369dce8fe29e",
+    "infoSha256": "d7496d128012c69b8a20df92491f0c205b0767f87d931d9e9daf1b7be1e3d3d2",
+    "inventorySha256": "d48e0dc86ecf0a655e4b90ccda3bde0f1db89189e906c876c8754453b77a7ae4",
+    "postTrialIdentityChecks": "NOTRUN",
+    "limit": "Proof joins, not independently rehashing unavailable main executable bytes"
+  },
+  "actualSwiftCompileAndCapabilities": {
+    "actualSwiftCompile": true,
+    "helperSha256": "2b0256ba897f7f9f1117433515ed0b6a326d07711b4b3d43c5214b970ce29471",
+    "ocrSha256": "667ae9c6bcf84a8d9505fed9fc09512d9dcc15d63e476399dc39c38c9b91dc6b",
+    "capabilities": {
+      "accessibility": true,
+      "eventPosting": true,
+      "noInputSent": true,
+      "screenCapture": true,
+      "source": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+      "status": "observed"
+    },
+    "appNotStartedYet": true
+  },
+  "actualLaunch": {
+    "pid": 2031,
+    "birth": 1796388056.206677,
+    "nativeRoute": "LaunchServices open -n -a app document (no direct binary/IPC stub)",
+    "actualRecentPath": "/Users/runner/work/_temp/mac496-946f9aab608895299f01ace254659787/documents/Mac496 Writer.docx",
+    "documentSha256": "0ade183fe9fae3e871b0590996afba8338f02e7fa59d2cf1699a0857d688c6dd",
+    "windowTitle": "Mac496 Writer.docx — Open Office Studio (Text)",
+    "executableSha256": "d183918d6476a418627198dd5a1ee90d907d08904355504651ce369dce8fe29e"
+  },
+  "maxReadiness": {
+    "preparations": 2,
+    "firstPreMarkerFailure": {
+      "actionNotReached": true,
+      "at": 1796388064.997555,
+      "attempt": 1,
+      "axPressCalled": false,
+      "axPressResult": null,
+      "axReadFailure": {
+        "attribute": "AXRole",
+        "name": "cannotComplete",
+        "nodeIndex": 2,
+        "path": [
+          0,
+          0
+        ],
+        "phase": "maximize.pre.observe",
+        "rawValue": -25204,
+        "readUnavailable": true,
+        "role": null,
+        "successWithoutValue": false
+      },
+      "error": "Unreadable AX attribute: AXRole, rawValue=-25204, phase=maximize.pre.observe",
+      "event": "failure",
+      "identity": {
+        "birth": 1796388056.206677,
+        "document": "/Users/runner/work/_temp/mac496-946f9aab608895299f01ace254659787/documents/Mac496 Writer.docx",
+        "executable": "/Users/runner/work/_temp/mac496-946f9aab608895299f01ace254659787/installed/Open Office Studio.app/Contents/MacOS/open-office-studio",
+        "executableSha256": "d183918d6476a418627198dd5a1ee90d907d08904355504651ce369dce8fe29e",
+        "pid": 2031,
+        "screen": {
+          "height": 768,
+          "width": 1024,
+          "x": 0,
+          "y": 0
+        },
+        "window": {
+          "height": 950,
+          "width": 1440,
+          "x": -208,
+          "y": 31
+        },
+        "windowId": 33,
+        "windowTitle": "Mac496 Writer.docx — Open Office Studio (Text)"
+      },
+      "inputNotReached": true,
+      "launchDeadlineUTCSeconds": 1796388101.147876,
+      "launchStartedUTCSeconds": 1796388056.147876,
+      "ledgerDurable": true,
+      "markerCreated": false,
+      "markerExistsBefore": false,
+      "markerPresent": false,
+      "phase": "maximize.pre.observe"
+    },
+    "axPressCalls": 1,
+    "axPressResult": 0,
+    "stages": 15,
+    "typedPreMarkerReacquisitionBranch": "EXERCISED_SUCCESS_ON_FRESH_PREPARATION",
+    "sameOriginal45sDeadline": true,
+    "completedSecondsAfterLaunch": 12.818881750106812,
+    "noPostMarkerRetry": true,
+    "ledgerWriteLimit": "API write success, not fsync guarantee"
+  },
+  "nativeInputLedger": [
+    {
+      "request": 22,
+      "action": "focus-body",
+      "eventsPosted": 3,
+      "plan": {
+        "count": 1,
+        "kind": "click",
+        "targetIndex": null,
+        "x": 281.0000007285714,
+        "y": 388.47197631559203
+      },
+      "caretBefore": {
+        "height": 19,
+        "width": 2,
+        "x": 441,
+        "y": 377
+      },
+      "caretAfter": {
+        "height": 19,
+        "width": 2,
+        "x": 277,
+        "y": 377
+      },
+      "postingAloneIsNotReceiverProof": true
+    },
+    {
+      "request": 29,
+      "action": "document-end",
+      "eventsPosted": 4,
+      "plan": {
+        "code": 125,
+        "kind": "key",
+        "modifiers": [
+          55
+        ],
+        "targetIndex": 14
+      },
+      "caretBefore": {
+        "height": 19,
+        "width": 2,
+        "x": 277,
+        "y": 377
+      },
+      "caretAfter": {
+        "height": 19,
+        "width": 2,
+        "x": 330,
+        "y": 377
+      },
+      "postingAloneIsNotReceiverProof": true
+    },
+    {
+      "request": 33,
+      "action": "backspace",
+      "eventsPosted": 2,
+      "plan": {
+        "code": 51,
+        "kind": "key",
+        "modifiers": [],
+        "targetIndex": 14
+      },
+      "caretBefore": {
+        "height": 19,
+        "width": 2,
+        "x": 330,
+        "y": 377
+      },
+      "caretAfter": {
+        "height": 19,
+        "width": 2,
+        "x": 322,
+        "y": 377
+      },
+      "postingAloneIsNotReceiverProof": true
+    },
+    {
+      "request": 37,
+      "action": "save",
+      "eventsPosted": 4,
+      "plan": {
+        "code": 1,
+        "kind": "key",
+        "modifiers": [
+          55
+        ],
+        "targetIndex": 14
+      },
+      "caretBefore": {
+        "height": 19,
+        "width": 2,
+        "x": 322,
+        "y": 377
+      },
+      "caretAfter": {
+        "height": 19,
+        "width": 2,
+        "x": 322,
+        "y": 377
+      },
+      "postingAloneIsNotReceiverProof": true
+    }
+  ],
+  "acquisitions": [
+    {
+      "startedUTCSeconds": 1796388069.613871,
+      "startedMonotonic": 130.200961375,
+      "absoluteMonotonicDeadline": 140.200961375,
+      "originalWorkUntilUTCSeconds": 1796388899.0,
+      "maximumSeconds": 10.0,
+      "maximumCaptures": 3,
+      "noInputSent": true,
+      "context": "writer",
+      "expectedExactText": "Een mooi woord",
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedUTCSeconds": 1796388069.613916,
+          "beforeAXAtUTCSeconds": 1796388070.073204,
+          "windowId": 33,
+          "actualFocus": 14,
+          "imagePath": "/Users/runner/work/_temp/mac496-946f9aab608895299f01ace254659787/proof/images/020.png",
+          "ocrPath": "/Users/runner/work/_temp/mac496-946f9aab608895299f01ace254659787/proof/images/020.ocr.json",
+          "capturedUTCSeconds": 1796388070.169272,
+          "captureCompletedUTCSeconds": 1796388070.66257,
+          "imageSha256": "52701d16b52884e7098a8e312fc015607d6168d366bcdf97a1bfbe173b8ad3d1",
+          "ocrStartedUTCSeconds": 1796388070.6627898,
+          "ocrCompletedUTCSeconds": 1796388072.505418,
+          "ocrElapsedSeconds": 1.8426282405853271,
+          "ocrSha256": "8471fa3c7fe6ea490de329cf3808faf0128a3f359d75f1ed7fa7dba987d30cdf",
+          "afterAXAtUTCSeconds": 1796388072.972581,
+          "mode": "WRITER_FULL_PHRASE_BODY_ONLY",
+          "interactionChannels": [
+            "observations"
+          ],
+          "nonActionDiagnostics": [],
+          "status": "EXACT_ORIGINAL_BODY_TARGET",
+          "completedUTCSeconds": 1796388073.041492
+        }
+      ],
+      "status": "EXACT_ORIGINAL_BODY_TARGET",
+      "elapsedSeconds": 3.427624707999996,
+      "completedUTCSeconds": 1796388073.0414941
+    },
+    {
+      "startedUTCSeconds": 1796388074.537442,
+      "startedMonotonic": 135.124533416,
+      "absoluteMonotonicDeadline": 145.124533416,
+      "originalWorkUntilUTCSeconds": 1796388899.0,
+      "maximumSeconds": 10.0,
+      "maximumCaptures": 3,
+      "noInputSent": true,
+      "context": "writer",
+      "expectedExactText": "Een mooi woord",
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedUTCSeconds": 1796388074.537447,
+          "beforeAXAtUTCSeconds": 1796388074.974506,
+          "windowId": 33,
+          "actualFocus": 14,
+          "imagePath": "/Users/runner/work/_temp/mac496-946f9aab608895299f01ace254659787/proof/images/024.png",
+          "ocrPath": "/Users/runner/work/_temp/mac496-946f9aab608895299f01ace254659787/proof/images/024.ocr.json",
+          "capturedUTCSeconds": 1796388075.10983,
+          "captureCompletedUTCSeconds": 1796388075.298475,
+          "imageSha256": "866a1cf83728bd26e3c001f41107e164c2ef35d61d1ffac424ad5cdf0033fde4",
+          "ocrStartedUTCSeconds": 1796388075.298644,
+          "ocrCompletedUTCSeconds": 1796388076.720911,
+          "ocrElapsedSeconds": 1.422266960144043,
+          "ocrSha256": "ac66e0f831349db3ee28349c956a319b500308a1c8c69229e04adf1cf8e363fa",
+          "afterAXAtUTCSeconds": 1796388077.187591,
+          "mode": "WRITER_FULL_PHRASE_BODY_ONLY",
+          "interactionChannels": [
+            "observations"
+          ],
+          "nonActionDiagnostics": [],
+          "status": "ZERO_EXACT_CANDIDATE_REJECTED",
+          "reason": "Zero exact original body candidate",
+          "completedUTCSeconds": 1796388077.269784
+        },
+        {
+          "attempt": 2,
+          "startedUTCSeconds": 1796388077.26979,
+          "beforeAXAtUTCSeconds": 1796388077.71005,
+          "windowId": 33,
+          "actualFocus": 14,
+          "imagePath": "/Users/runner/work/_temp/mac496-946f9aab608895299f01ace254659787/proof/images/027.png",
+          "ocrPath": "/Users/runner/work/_temp/mac496-946f9aab608895299f01ace254659787/proof/images/027.ocr.json",
+          "capturedUTCSeconds": 1796388077.830019,
+          "captureCompletedUTCSeconds": 1796388077.953131,
+          "imageSha256": "3577e62af4e2d8582ff85212f1e29c75869b804b0860db9bc045125623d8f5c8",
+          "ocrStartedUTCSeconds": 1796388077.953299,
+          "ocrCompletedUTCSeconds": 1796388079.235431,
+          "ocrElapsedSeconds": 1.2821319103240967,
+          "ocrSha256": "a2be8ae95c01ca1e065511a837624ae043a19fbc6b0eedab968a6b362b1d230a",
+          "afterAXAtUTCSeconds": 1796388079.65618,
+          "mode": "WRITER_FULL_PHRASE_BODY_ONLY",
+          "interactionChannels": [
+            "observations"
+          ],
+          "nonActionDiagnostics": [],
+          "status": "EXACT_ORIGINAL_BODY_TARGET",
+          "completedUTCSeconds": 1796388079.813139
+        }
+      ],
+      "status": "EXACT_ORIGINAL_BODY_TARGET",
+      "elapsedSeconds": 5.2756995839999945,
+      "completedUTCSeconds": 1796388079.813141
+    },
+    {
+      "startedUTCSeconds": 1796388081.030498,
+      "startedMonotonic": 141.617590041,
+      "absoluteMonotonicDeadline": 151.617590041,
+      "originalWorkUntilUTCSeconds": 1796388899.0,
+      "maximumSeconds": 10.0,
+      "maximumCaptures": 3,
+      "noInputSent": true,
+      "context": "writer",
+      "expectedExactText": "Een mooi woord",
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedUTCSeconds": 1796388081.030507,
+          "beforeAXAtUTCSeconds": 1796388081.4210439,
+          "windowId": 33,
+          "actualFocus": 14,
+          "imagePath": "/Users/runner/work/_temp/mac496-946f9aab608895299f01ace254659787/proof/images/031.png",
+          "ocrPath": "/Users/runner/work/_temp/mac496-946f9aab608895299f01ace254659787/proof/images/031.ocr.json",
+          "capturedUTCSeconds": 1796388081.491154,
+          "captureCompletedUTCSeconds": 1796388081.873803,
+          "imageSha256": "3577e62af4e2d8582ff85212f1e29c75869b804b0860db9bc045125623d8f5c8",
+          "ocrStartedUTCSeconds": 1796388081.874006,
+          "ocrCompletedUTCSeconds": 1796388083.3705988,
+          "ocrElapsedSeconds": 1.4965927600860596,
+          "ocrSha256": "a2be8ae95c01ca1e065511a837624ae043a19fbc6b0eedab968a6b362b1d230a",
+          "afterAXAtUTCSeconds": 1796388083.8165898,
+          "mode": "WRITER_FULL_PHRASE_BODY_ONLY",
+          "interactionChannels": [
+            "observations"
+          ],
+          "nonActionDiagnostics": [],
+          "status": "EXACT_ORIGINAL_BODY_TARGET",
+          "completedUTCSeconds": 1796388083.906997
+        }
+      ],
+      "status": "EXACT_ORIGINAL_BODY_TARGET",
+      "elapsedSeconds": 2.8765007089999983,
+      "completedUTCSeconds": 1796388083.906998
+    },
+    {
+      "startedUTCSeconds": 1796388085.398546,
+      "startedMonotonic": 145.985637375,
+      "absoluteMonotonicDeadline": 155.985637375,
+      "originalWorkUntilUTCSeconds": 1796388899.0,
+      "maximumSeconds": 10.0,
+      "maximumCaptures": 3,
+      "noInputSent": true,
+      "context": "writer",
+      "expectedExactText": "Een mooi woor",
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedUTCSeconds": 1796388085.398572,
+          "beforeAXAtUTCSeconds": 1796388085.9688768,
+          "windowId": 33,
+          "actualFocus": 14,
+          "imagePath": "/Users/runner/work/_temp/mac496-946f9aab608895299f01ace254659787/proof/images/035.png",
+          "ocrPath": "/Users/runner/work/_temp/mac496-946f9aab608895299f01ace254659787/proof/images/035.ocr.json",
+          "capturedUTCSeconds": 1796388086.1052501,
+          "captureCompletedUTCSeconds": 1796388086.507238,
+          "imageSha256": "140356c247c0f7cbbafe9516cf51b08d39f79acb2d213639e44f9d1d580c12a7",
+          "ocrStartedUTCSeconds": 1796388086.507529,
+          "ocrCompletedUTCSeconds": 1796388088.320051,
+          "ocrElapsedSeconds": 1.8125219345092773,
+          "ocrSha256": "7e78bc26d23e45ca11aee1c89c75bc598a8c5af2448396150dbdb68d77f92cc4",
+          "afterAXAtUTCSeconds": 1796388088.792306,
+          "mode": "WRITER_FULL_PHRASE_BODY_ONLY",
+          "interactionChannels": [
+            "observations"
+          ],
+          "nonActionDiagnostics": [
+            {
+              "classification": "NON_ACTIONABLE_IN_FIXED_WRITER_MODE_DIAGNOSTIC",
+              "mode": "WRITER_FULL_PHRASE_BODY_ONLY",
+              "channel": "observations",
+              "rowIndex": 40,
+              "rawObservation": {
+                "confidence": 1,
+                "normalizedBottomLeft": {
+                  "height": 0.02843932767884927,
+                  "width": 0.09689803421497345,
+                  "x": 0.44276191693958544,
+                  "y": -0.0009453264954735197
+                },
+                "text": "Q-Track Changes: ..."
+              },
+              "originalImageSha256": "140356c247c0f7cbbafe9516cf51b08d39f79acb2d213639e44f9d1d580c12a7",
+              "originalOcrSha256": "7e78bc26d23e45ca11aee1c89c75bc598a8c5af2448396150dbdb68d77f92cc4",
+              "capturedUTCSeconds": 1796388086.1052501,
+              "bodyROIFromCurrentNativeWindow": {
+                "x": 0,
+                "y": 266,
+                "width": 1024,
+                "height": 407
+              },
+              "coordinatesModified": false,
+              "actionAuthority": false,
+              "inputPointAuthority": false
+            }
+          ],
+          "status": "EXACT_ORIGINAL_BODY_TARGET",
+          "completedUTCSeconds": 1796388088.848266
+        }
+      ],
+      "status": "EXACT_ORIGINAL_BODY_TARGET",
+      "elapsedSeconds": 3.44972333299998,
+      "completedUTCSeconds": 1796388088.848268
+    },
+    {
+      "startedUTCSeconds": 1796388090.633735,
+      "startedMonotonic": 151.220826375,
+      "absoluteMonotonicDeadline": 161.220826375,
+      "originalWorkUntilUTCSeconds": 1796388899.0,
+      "maximumSeconds": 10.0,
+      "maximumCaptures": 3,
+      "noInputSent": true,
+      "context": "writer",
+      "expectedExactText": "Een mooi woor",
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedUTCSeconds": 1796388090.6337438,
+          "beforeAXAtUTCSeconds": 1796388091.164098,
+          "windowId": 33,
+          "actualFocus": 15,
+          "imagePath": "/Users/runner/work/_temp/mac496-946f9aab608895299f01ace254659787/proof/images/039.png",
+          "ocrPath": "/Users/runner/work/_temp/mac496-946f9aab608895299f01ace254659787/proof/images/039.ocr.json",
+          "capturedUTCSeconds": 1796388091.2440052,
+          "captureCompletedUTCSeconds": 1796388091.413087,
+          "imageSha256": "da25f3a0bc6c6723b4076e2bca341fb104d2288ecf56e48c9d4e40f0a076eeae",
+          "ocrStartedUTCSeconds": 1796388091.413271,
+          "ocrCompletedUTCSeconds": 1796388093.473832,
+          "ocrElapsedSeconds": 2.060560941696167,
+          "ocrSha256": "87d1a9c620b9fa82ed3a1d9c8ab49c4260898baa5aca2f6becaf5c27a2552608",
+          "afterAXAtUTCSeconds": 1796388093.92208,
+          "mode": "WRITER_FULL_PHRASE_BODY_ONLY",
+          "interactionChannels": [
+            "observations"
+          ],
+          "nonActionDiagnostics": [
+            {
+              "classification": "NON_ACTIONABLE_IN_FIXED_WRITER_MODE_DIAGNOSTIC",
+              "mode": "WRITER_FULL_PHRASE_BODY_ONLY",
+              "channel": "observations",
+              "rowIndex": 40,
+              "rawObservation": {
+                "confidence": 1,
+                "normalizedBottomLeft": {
+                  "height": 0.027149929057883715,
+                  "width": 0.1549319475889206,
+                  "x": 0.2808808306176255,
+                  "y": -0.000197470022471391
+                },
+                "text": "*AEnglish (US) • 2 spelling errors"
+              },
+              "originalImageSha256": "da25f3a0bc6c6723b4076e2bca341fb104d2288ecf56e48c9d4e40f0a076eeae",
+              "originalOcrSha256": "87d1a9c620b9fa82ed3a1d9c8ab49c4260898baa5aca2f6becaf5c27a2552608",
+              "capturedUTCSeconds": 1796388091.2440052,
+              "bodyROIFromCurrentNativeWindow": {
+                "x": 0,
+                "y": 266,
+                "width": 1024,
+                "height": 407
+              },
+              "coordinatesModified": false,
+              "actionAuthority": false,
+              "inputPointAuthority": false
+            }
+          ],
+          "status": "ZERO_EXACT_CANDIDATE_REJECTED",
+          "reason": "Zero exact original body candidate",
+          "completedUTCSeconds": 1796388094.029865
+        },
+        {
+          "attempt": 2,
+          "startedUTCSeconds": 1796388094.0298681,
+          "beforeAXAtUTCSeconds": 1796388094.4914489,
+          "windowId": 33,
+          "actualFocus": 15,
+          "imagePath": "/Users/runner/work/_temp/mac496-946f9aab608895299f01ace254659787/proof/images/042.png",
+          "ocrPath": "/Users/runner/work/_temp/mac496-946f9aab608895299f01ace254659787/proof/images/042.ocr.json",
+          "capturedUTCSeconds": 1796388094.622166,
+          "captureCompletedUTCSeconds": 1796388094.821821,
+          "imageSha256": "da25f3a0bc6c6723b4076e2bca341fb104d2288ecf56e48c9d4e40f0a076eeae",
+          "ocrStartedUTCSeconds": 1796388094.822005,
+          "ocrCompletedUTCSeconds": 1796388097.13456,
+          "ocrElapsedSeconds": 2.3125550746917725,
+          "ocrSha256": "87d1a9c620b9fa82ed3a1d9c8ab49c4260898baa5aca2f6becaf5c27a2552608",
+          "status": "HARD_FAILURE",
+          "error": "Acquisition identity/focus/window geometry changed during capture"
+        }
+      ],
+      "status": "BLOCKED",
+      "errorType": "PermissionError",
+      "error": "Acquisition identity/focus/window geometry changed during capture",
+      "elapsedSeconds": 7.469223833000001,
+      "completedUTCSeconds": 1796388098.102963
+    }
+  ],
+  "originalFrames": [
+    {
+      "file": "020.png",
+      "sha256": "52701d16b52884e7098a8e312fc015607d6168d366bcdf97a1bfbe173b8ad3d1",
+      "bodyOCR": {
+        "confidence": 1,
+        "normalizedBottomLeft": {
+          "height": 0.029498525073746285,
+          "width": 0.099609375,
+          "x": 0.22460937571149553,
+          "y": 0.45722713876949017
+        },
+        "text": "Een mooi woord"
+      }
+    },
+    {
+      "file": "024.png",
+      "sha256": "866a1cf83728bd26e3c001f41107e164c2ef35d61d1ffac424ad5cdf0033fde4",
+      "bodyOCR": {
+        "confidence": 1,
+        "normalizedBottomLeft": {
+          "height": 0.03221067355445706,
+          "width": 0.09994585812091827,
+          "x": 0.22444113244572594,
+          "y": 0.4558710641985806
+        },
+        "text": "Een mopi woord"
+      }
+    },
+    {
+      "file": "027.png",
+      "sha256": "3577e62af4e2d8582ff85212f1e29c75869b804b0860db9bc045125623d8f5c8",
+      "bodyOCR": {
+        "confidence": 1,
+        "normalizedBottomLeft": {
+          "height": 0.026548672566371723,
+          "width": 0.099609375,
+          "x": 0.22460937404296877,
+          "y": 0.4572271389085546
+        },
+        "text": "Een mooi woord"
+      }
+    },
+    {
+      "file": "031.png",
+      "sha256": "3577e62af4e2d8582ff85212f1e29c75869b804b0860db9bc045125623d8f5c8",
+      "bodyOCR": {
+        "confidence": 1,
+        "normalizedBottomLeft": {
+          "height": 0.026548672566371723,
+          "width": 0.099609375,
+          "x": 0.22460937404296877,
+          "y": 0.4572271389085546
+        },
+        "text": "Een mooi woord"
+      }
+    },
+    {
+      "file": "035.png",
+      "sha256": "140356c247c0f7cbbafe9516cf51b08d39f79acb2d213639e44f9d1d580c12a7",
+      "bodyOCR": {
+        "confidence": 1,
+        "normalizedBottomLeft": {
+          "height": 0.020648967551622377,
+          "width": 0.091796875,
+          "x": 0.2265624989013672,
+          "y": 0.4631268439159293
+        },
+        "text": "Een mooi woor"
+      }
+    },
+    {
+      "file": "039.png",
+      "sha256": "da25f3a0bc6c6723b4076e2bca341fb104d2288ecf56e48c9d4e40f0a076eeae",
+      "bodyOCR": {
+        "confidence": 1,
+        "normalizedBottomLeft": {
+          "height": 0.030159103483577088,
+          "width": 0.09579142928123474,
+          "x": 0.2245652235829243,
+          "y": 0.45689684972814426
+        },
+        "text": "Een mooi woorl"
+      }
+    },
+    {
+      "file": "042.png",
+      "sha256": "da25f3a0bc6c6723b4076e2bca341fb104d2288ecf56e48c9d4e40f0a076eeae",
+      "bodyOCR": {
+        "confidence": 1,
+        "normalizedBottomLeft": {
+          "height": 0.030159103483577088,
+          "width": 0.09579142928123474,
+          "x": 0.2245652235829243,
+          "y": 0.45689684972814426
+        },
+        "text": "Een mooi woorl"
+      }
+    }
+  ],
+  "boundedFunctionalObservation": {
+    "scope": "This fixed Writer fixture/session only: qualified MetaDown125+55, ordinary Backspace and one CmdS",
+    "status": "BOUNDED_PASS_FOR_ORDINARY_DELETE_AND_SAVE_ONLY",
+    "originalText": "Een mooi woord",
+    "savedText": "Een mooi woor",
+    "savedFileBytes": 36618,
+    "savedFileSha256": "0ddfa0a01bd042a94531cb988f3cadc767ae1b1b8565cf252459454d44917336",
+    "savedXmlSha256": "5fa0e9d061590498657f8795c1d3670f807b559859d1d9bd9121907f23553270",
+    "oneFinalCharacterRemoved": true,
+    "saveAsOpened": false,
+    "normalQuitNewPid": "NOTRUN",
+    "fullOrdinaryPreflight": "NOT_COMPLETE"
+  },
+  "formalStop": {
+    "error": "Acquisition identity/focus/window geometry changed during capture",
+    "acquisition": 5,
+    "attempt": 2,
+    "beforeResponse": "041.json",
+    "afterResponse": "043.json",
+    "exactOnlyFrozenBindingDifference": {
+      "path": "focusChain[0].index",
+      "before": 15,
+      "after": 14
+    },
+    "completeBindingBefore": {
+      "pid": 2031,
+      "birth": 1796388056.206677,
+      "executable": "/Users/runner/work/_temp/mac496-946f9aab608895299f01ace254659787/installed/Open Office Studio.app/Contents/MacOS/open-office-studio",
+      "executableSha256": "d183918d6476a418627198dd5a1ee90d907d08904355504651ce369dce8fe29e",
+      "windowId": 33,
+      "windowTitle": "Mac496 Writer.docx — Open Office Studio (Text)",
+      "window": {
+        "height": 677,
+        "width": 1024,
+        "x": 0,
+        "y": 31
+      },
+      "screen": {
+        "height": 768,
+        "width": 1024,
+        "x": 0,
+        "y": 0
+      },
+      "focusChain": [
+        {
+          "index": 15,
+          "parent": 4,
+          "role": "AXTextArea",
+          "subrole": "",
+          "title": "Document input",
+          "description": "Document input",
+          "identifier": "",
+          "frame": {
+            "height": 19,
+            "width": 2,
+            "x": 322,
+            "y": 377
+          }
+        },
+        {
+          "index": 4,
+          "parent": 3,
+          "role": "AXWebArea",
+          "subrole": "",
+          "title": "",
+          "description": "Mac496 Writer.docx — Open Office Studio (Text)",
+          "identifier": "",
+          "frame": {
+            "height": 677,
+            "width": 1024,
+            "x": 0,
+            "y": 31
+          }
+        },
+        {
+          "index": 3,
+          "parent": 2,
+          "role": "AXScrollArea",
+          "subrole": "",
+          "title": "",
+          "description": "",
+          "identifier": "",
+          "frame": {
+            "height": 677,
+            "width": 1024,
+            "x": 0,
+            "y": 31
+          }
+        },
+        {
+          "index": 2,
+          "parent": 1,
+          "role": "AXGroup",
+          "subrole": "",
+          "title": "",
+          "description": "",
+          "identifier": "",
+          "frame": {
+            "height": 677,
+            "width": 1024,
+            "x": 0,
+            "y": 31
+          }
+        },
+        {
+          "index": 1,
+          "parent": 0,
+          "role": "AXGroup",
+          "subrole": "",
+          "title": "",
+          "description": "",
+          "identifier": "",
+          "frame": {
+            "height": 677,
+            "width": 1024,
+            "x": 0,
+            "y": 31
+          }
+        },
+        {
+          "index": 0,
+          "parent": null,
+          "role": "AXWindow",
+          "subrole": "AXStandardWindow",
+          "title": "Mac496 Writer.docx — Open Office Studio (Text)",
+          "description": "",
+          "identifier": "",
+          "frame": {
+            "height": 677,
+            "width": 1024,
+            "x": 0,
+            "y": 31
+          }
+        }
+      ]
+    },
+    "completeBindingAfter": {
+      "pid": 2031,
+      "birth": 1796388056.206677,
+      "executable": "/Users/runner/work/_temp/mac496-946f9aab608895299f01ace254659787/installed/Open Office Studio.app/Contents/MacOS/open-office-studio",
+      "executableSha256": "d183918d6476a418627198dd5a1ee90d907d08904355504651ce369dce8fe29e",
+      "windowId": 33,
+      "windowTitle": "Mac496 Writer.docx — Open Office Studio (Text)",
+      "window": {
+        "height": 677,
+        "width": 1024,
+        "x": 0,
+        "y": 31
+      },
+      "screen": {
+        "height": 768,
+        "width": 1024,
+        "x": 0,
+        "y": 0
+      },
+      "focusChain": [
+        {
+          "index": 14,
+          "parent": 4,
+          "role": "AXTextArea",
+          "subrole": "",
+          "title": "Document input",
+          "description": "Document input",
+          "identifier": "",
+          "frame": {
+            "height": 19,
+            "width": 2,
+            "x": 322,
+            "y": 377
+          }
+        },
+        {
+          "index": 4,
+          "parent": 3,
+          "role": "AXWebArea",
+          "subrole": "",
+          "title": "",
+          "description": "Mac496 Writer.docx — Open Office Studio (Text)",
+          "identifier": "",
+          "frame": {
+            "height": 677,
+            "width": 1024,
+            "x": 0,
+            "y": 31
+          }
+        },
+        {
+          "index": 3,
+          "parent": 2,
+          "role": "AXScrollArea",
+          "subrole": "",
+          "title": "",
+          "description": "",
+          "identifier": "",
+          "frame": {
+            "height": 677,
+            "width": 1024,
+            "x": 0,
+            "y": 31
+          }
+        },
+        {
+          "index": 2,
+          "parent": 1,
+          "role": "AXGroup",
+          "subrole": "",
+          "title": "",
+          "description": "",
+          "identifier": "",
+          "frame": {
+            "height": 677,
+            "width": 1024,
+            "x": 0,
+            "y": 31
+          }
+        },
+        {
+          "index": 1,
+          "parent": 0,
+          "role": "AXGroup",
+          "subrole": "",
+          "title": "",
+          "description": "",
+          "identifier": "",
+          "frame": {
+            "height": 677,
+            "width": 1024,
+            "x": 0,
+            "y": 31
+          }
+        },
+        {
+          "index": 0,
+          "parent": null,
+          "role": "AXWindow",
+          "subrole": "AXStandardWindow",
+          "title": "Mac496 Writer.docx — Open Office Studio (Text)",
+          "description": "",
+          "identifier": "",
+          "frame": {
+            "height": 677,
+            "width": 1024,
+            "x": 0,
+            "y": 31
+          }
+        }
+      ]
+    },
+    "focusNodeBefore": {
+      "description": "Document input",
+      "discriminatorsComplete": true,
+      "enabled": true,
+      "frame": {
+        "height": 19,
+        "width": 2,
+        "x": 322,
+        "y": 377
+      },
+      "hidden": false,
+      "identifier": "",
+      "index": 15,
+      "modal": false,
+      "parent": 4,
+      "role": "AXTextArea",
+      "secure": false,
+      "subrole": "",
+      "title": "Document input"
+    },
+    "focusNodeAfter": {
+      "description": "Document input",
+      "discriminatorsComplete": true,
+      "enabled": true,
+      "frame": {
+        "height": 19,
+        "width": 2,
+        "x": 322,
+        "y": 377
+      },
+      "hidden": false,
+      "identifier": "",
+      "index": 14,
+      "modal": false,
+      "parent": 4,
+      "role": "AXTextArea",
+      "secure": false,
+      "subrole": "",
+      "title": "Document input"
+    },
+    "nativeNodeCounts": [
+      409,
+      402
+    ],
+    "observedNotificationRegion": "Present before index14, absent after; other surfaced focus-node fields identical",
+    "guardStillHardFailed": true,
+    "objectIdentityLimitation": "Snapshots expose enumerated indices and attributes; no persistent AX element ID or receiver ack proves object continuity, cause or safe input after the mismatch. No normalization is used for a verdict or action."
+  },
+  "visualReview": {
+    "original035": "Visible Een mooi woor, unsaved marker before CmdS",
+    "original039And042": "Visible Een mooi woor followed by white caret; saved toast present. OCR literal is Een mooi woorl in both. This is not proof of an inserted l. Original frame bytes are identical.",
+    "savedXmlDistinctEvidence": "Saved before failed Undo acquisition; does not by itself prove current in-memory body after the capture."
+  },
+  "guardBranchesActuallyExercised": [
+    "Typed pre-marker AX cannotComplete -> fresh preparation -> one AXPress",
+    "Passive exact-candidate miss -> fresh exact frame",
+    "Narrow raw out-of-image non-action status observation while strict body target remains accepted",
+    "Critical whole-body exact target Een mooi woor before actual CmdS",
+    "Current fixed-doc XML/file endpoint plus per-down ownership fences",
+    "Snapshot binding index difference -> hard stop before any Undo event"
+  ],
+  "cleanup": {
+    "status": "CLEANUP_PASS",
+    "forcedOwnAppStop": true,
+    "normalLifecycle": false,
+    "errors": [],
+    "ownRoot": "/Users/runner/work/_temp/mac496-946f9aab608895299f01ace254659787"
+  },
+  "cleanupInterpretation": "Owned PID2031 not-running/apps[]/detach0. Forced own stop is cleanup only, never normal CmdQ acceptance.",
+  "notRun": [
+    "Undo/Redo",
+    "preflight restored-baseline save",
+    "normalCmdQ/newPIDreopen",
+    "OptionBackspace",
+    "complete Writer case",
+    "Presentation",
+    "Spreadsheet",
+    "post-trial signing/identity",
+    "Original save cause"
+  ],
+  "authority": {
+    "newRuntimeEdit": false,
+    "newHost": false,
+    "newDownload": false,
+    "newNative": false,
+    "retry": false,
+    "mainChanged": false
+  }
+}

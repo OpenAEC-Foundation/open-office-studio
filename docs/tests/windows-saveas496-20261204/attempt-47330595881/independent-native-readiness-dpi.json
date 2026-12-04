@@ -1,0 +1,88 @@
+{
+  "nativeApisInvoked": false,
+  "baselineProcessRecords": 5,
+  "baselineDpi": "RESTORE_CONFIRMED_SCOPE_ONLY",
+  "actualProcessRecords": 15,
+  "noInputGetterAwarenessSequence": [
+    0,
+    2,
+    2,
+    0
+  ],
+  "actualDpi": "RESTORE_FAILED_OR_INCOMPLETE",
+  "firstSendWaitGetterBeforeAfter": [
+    2,
+    2
+  ],
+  "actualPhases": [
+    {
+      "nativeThread": 7708,
+      "phase": "initial",
+      "physicalHit": 66228,
+      "state": "READY",
+      "nativeFocus": 66270,
+      "auditAt": 1796385870467,
+      "textCharacters": 18,
+      "selection": [
+        0,
+        18
+      ]
+    },
+    {
+      "nativeThread": 7708,
+      "phase": "initial",
+      "physicalHit": 66228,
+      "state": "READY",
+      "nativeFocus": 66270,
+      "auditAt": 1796385871344,
+      "textCharacters": 18,
+      "selection": [
+        0,
+        18
+      ]
+    },
+    {
+      "nativeThread": 7708,
+      "phase": "selected",
+      "physicalHit": 66228,
+      "state": "READY",
+      "nativeFocus": 66270,
+      "auditAt": 1796385872105,
+      "textCharacters": 18,
+      "selection": [
+        0,
+        18
+      ]
+    },
+    {
+      "nativeThread": 7708,
+      "phase": "typed",
+      "physicalHit": 66228,
+      "state": "READY",
+      "nativeFocus": 66270,
+      "auditAt": 1796385873541,
+      "textCharacters": 72,
+      "selection": [
+        72,
+        72
+      ]
+    },
+    {
+      "nativeThread": 7708,
+      "phase": "click",
+      "physicalHit": 66180,
+      "state": "READY",
+      "nativeFocus": 66270,
+      "auditAt": 1796385874680,
+      "textCharacters": 72,
+      "selection": [
+        72,
+        72
+      ]
+    }
+  ],
+  "actualRestoreGuard": false,
+  "loadedDllMetadataIdentical": true,
+  "readOnlyReplayPassed": true,
+  "limits": "Valid API observations only; chosen getter follows explicit thread override even in no-input baseline, not independent process-default evidence. Cause OPEN. Full original FAIL; caller/directsave/normalquit/newPID NOT RUN."
+}

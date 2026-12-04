@@ -1,0 +1,1670 @@
+{
+  "status": "FAIL_DPI_RESTORE_MISMATCH_PROCESS_GETTER_NOT_INDEPENDENT_DEFAULT_WITNESS",
+  "run": 47330595881,
+  "attempt": 1,
+  "job": 145032934800,
+  "executionCommit": "d0d95fc141a948f762e54d40f44f76b8b7671490",
+  "frozenHarnessCommit": "aa1aa6284104a7afdac8cbf54da434f31cd743b8",
+  "requestSha256": "c49f8908ad226670238fac42f65b51498f00c4249cb4e076796ed8a1b979d04b",
+  "applicationCommit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+  "version": "2026.49.6",
+  "assetId": 830795120,
+  "artifact": {
+    "artifactId": 15839547910,
+    "bytes": 245554,
+    "sha256": "1f1af061252ecc53eed6edcca8e1bfe2767f2282ce24c441e1a0e9a890bc5cdc",
+    "memberCount": 9,
+    "unpackedBytes": 2684812,
+    "members": [
+      {
+        "name": "dpi-baseline-preflight.json",
+        "bytes": 20568,
+        "sha256": "d331ea68d4b3985f7111f5ff3b6bd7eaa813db3ea19b0805af26579a64eeef68"
+      },
+      {
+        "name": "failure.png",
+        "bytes": 67286,
+        "sha256": "429b65c8c1778de46c5cbdbf0dc32dc6be1b44179fdeccce9c5f3e5e2e163f80"
+      },
+      {
+        "name": "docx-native-saveas.json",
+        "bytes": 1429395,
+        "sha256": "56554e3953970a776b11b49f3a22f8035bb58b43af24901c6543668d2f9ec98a"
+      },
+      {
+        "name": "installer-download.json",
+        "bytes": 314,
+        "sha256": "8855bc228403483bb7bbb336650f158fe68e1e9e6df4b1e3d0a0ee642a4644f3"
+      },
+      {
+        "name": "payload-extraction.log",
+        "bytes": 1732,
+        "sha256": "5e6d9df2bde20e3f4e3725a8cbbeaab757f37905288f41469a6d7c4055ab1c8d"
+      },
+      {
+        "name": "policy-state.json",
+        "bytes": 65,
+        "sha256": "f10f38d899918effd4fc4b81d7db0d446e8669012ec1bc19e5b218c1e4dba769"
+      },
+      {
+        "name": "Qualified New docx.docx",
+        "bytes": 36869,
+        "sha256": "3010e4161a57429bddfde1bd77d7b01e3f247513904653d3e8379c119aa72082"
+      },
+      {
+        "name": "report.json",
+        "bytes": 1091715,
+        "sha256": "c61437074419bec4cc88a781084d54e594fe6fcf1b6e028c834d9eda6418c851"
+      },
+      {
+        "name": "Template source docx.docx",
+        "bytes": 36868,
+        "sha256": "2066157ef2ab994799d0dd724bb34087a7595d3225834b51608f312f0c4971bc"
+      }
+    ],
+    "downloadCount": 1,
+    "crc": "All9 member CRCs independently PASS via Python zipfile.testzip; see crc-check.json"
+  },
+  "rawReportSha256": "c61437074419bec4cc88a781084d54e594fe6fcf1b6e028c834d9eda6418c851",
+  "rawNativeAuditSha256": "56554e3953970a776b11b49f3a22f8035bb58b43af24901c6543668d2f9ec98a",
+  "baselinePreflight": {
+    "status": "PASS_DPI_BASELINE_ONLY",
+    "durationMs": 3533,
+    "deadline": 1796385841137,
+    "finished": 1796385839879,
+    "frameworkIdentity": {
+      "assemblies": [
+        {
+          "productVersion": "4.8.9363.0",
+          "fullName": "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+          "mvid": "c943cd62-6889-48f1-a104-b57e30434347",
+          "afterLength": 5445432,
+          "fileVersion": "4.8.9363.0 built by: NET481REL1LAST_25H2_B",
+          "beforeWriteUtc": "2026-11-12T12:04:07.6163598Z",
+          "beforeLength": 5445432,
+          "name": "mscorlib",
+          "location": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\mscorlib.dll",
+          "fileStable": true,
+          "bytes": 5445432,
+          "assemblyVersion": "4.0.0.0",
+          "afterWriteUtc": "2026-11-12T12:04:07.6163598Z",
+          "sha256": "11ac114c43ecf6996bef58ba3c99fba3693a4560a84eeadde54d193060dc626c"
+        },
+        {
+          "productVersion": "4.8.9325.0",
+          "fullName": "System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+          "mvid": "4530c791-bf81-4e4c-9e2c-e09d8a598648",
+          "afterLength": 6002072,
+          "fileVersion": "4.8.9325.0 built by: NET481REL1LAST_25H2_C",
+          "beforeWriteUtc": "2026-11-12T12:04:07.6007349Z",
+          "beforeLength": 6002072,
+          "name": "System.Windows.Forms",
+          "location": "C:\\Windows\\Microsoft.Net\\assembly\\GAC_MSIL\\System.Windows.Forms\\v4.0_4.0.0.0__b77a5c561934e089\\System.Windows.Forms.dll",
+          "fileStable": true,
+          "bytes": 6002072,
+          "assemblyVersion": "4.0.0.0",
+          "afterWriteUtc": "2026-11-12T12:04:07.6007349Z",
+          "sha256": "8c0f533e089647aeffb3ce0868f01d696a3fd2893ced5c3570e8438c96613a98"
+        }
+      ],
+      "started": 1796385839395,
+      "timingPerturbation": "Bounded readonly DLL hashing before input; no priming",
+      "deadline": 1796385840895,
+      "status": "KNOWN",
+      "finished": 1796385839828
+    },
+    "entry": {
+      "phase": "entry",
+      "status": "KNOWN",
+      "errorType": null,
+      "processId": 6936,
+      "nativeThreadEntry": 4280,
+      "nativeThreadExit": 4280,
+      "startedUtcMs": 1796385839325,
+      "finishedUtcMs": 1796385839327,
+      "threadBefore": {
+        "rawSigned": 24592,
+        "rawHex": "0000000000006010",
+        "valid": true,
+        "awareness": 0
+      },
+      "processContext": {
+        "rawSigned": 24592,
+        "rawHex": "0000000000006010",
+        "valid": true,
+        "awareness": 0
+      },
+      "threadAfter": {
+        "rawSigned": 24592,
+        "rawHex": "0000000000006010",
+        "valid": true,
+        "awareness": 0
+      },
+      "readAttempted": true,
+      "apiAvailable": true,
+      "sameNativeThread": true,
+      "threadContextsEqual": true
+    },
+    "initial": {
+      "phase": "no-input-initial",
+      "nativeThreadEntry": 4280,
+      "nativeThreadBefore": 4280,
+      "nativeThreadAfter": 4280,
+      "nativeThreadExit": 4280,
+      "expectedThread": 0,
+      "before": {
+        "rawSigned": 24592,
+        "rawHex": "0000000000006010",
+        "valid": true,
+        "awareness": 0
+      },
+      "requested": {
+        "rawSigned": -4,
+        "rawHex": "FFFFFFFFFFFFFFFC",
+        "valid": true,
+        "awareness": 2
+      },
+      "previousReturn": {
+        "rawSigned": 2147508240,
+        "rawHex": "0000000080006010",
+        "valid": true,
+        "awareness": 0
+      },
+      "after": {
+        "rawSigned": 34,
+        "rawHex": "0000000000000022",
+        "valid": true,
+        "awareness": 2
+      },
+      "callAttempted": true,
+      "callSucceeded": true,
+      "sameNativeThread": true,
+      "lastErrorCleared": true,
+      "beforeEqualsPrevious": true,
+      "afterEqualsRequested": true,
+      "lastErrorCached": 0,
+      "lastErrorBefore": 0,
+      "lastErrorNative": 0,
+      "skippedReason": null,
+      "processBefore": {
+        "phase": "no-input-initial-before-set",
+        "status": "KNOWN",
+        "errorType": null,
+        "processId": 6936,
+        "nativeThreadEntry": 4280,
+        "nativeThreadExit": 4280,
+        "startedUtcMs": 1796385839836,
+        "finishedUtcMs": 1796385839836,
+        "threadBefore": {
+          "rawSigned": 24592,
+          "rawHex": "0000000000006010",
+          "valid": true,
+          "awareness": 0
+        },
+        "processContext": {
+          "rawSigned": 24592,
+          "rawHex": "0000000000006010",
+          "valid": true,
+          "awareness": 0
+        },
+        "threadAfter": {
+          "rawSigned": 24592,
+          "rawHex": "0000000000006010",
+          "valid": true,
+          "awareness": 0
+        },
+        "readAttempted": true,
+        "apiAvailable": true,
+        "sameNativeThread": true,
+        "threadContextsEqual": true
+      },
+      "processAfter": {
+        "phase": "no-input-initial-after-set",
+        "status": "KNOWN",
+        "errorType": null,
+        "processId": 6936,
+        "nativeThreadEntry": 4280,
+        "nativeThreadExit": 4280,
+        "startedUtcMs": 1796385839838,
+        "finishedUtcMs": 1796385839838,
+        "threadBefore": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "processContext": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadAfter": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "readAttempted": true,
+        "apiAvailable": true,
+        "sameNativeThread": true,
+        "threadContextsEqual": true
+      }
+    },
+    "restore": {
+      "phase": "no-input-restore",
+      "nativeThreadEntry": 4280,
+      "nativeThreadBefore": 4280,
+      "nativeThreadAfter": 4280,
+      "nativeThreadExit": 4280,
+      "expectedThread": 4280,
+      "before": {
+        "rawSigned": 34,
+        "rawHex": "0000000000000022",
+        "valid": true,
+        "awareness": 2
+      },
+      "requested": {
+        "rawSigned": 2147508240,
+        "rawHex": "0000000080006010",
+        "valid": true,
+        "awareness": 0
+      },
+      "previousReturn": {
+        "rawSigned": 34,
+        "rawHex": "0000000000000022",
+        "valid": true,
+        "awareness": 2
+      },
+      "after": {
+        "rawSigned": 24592,
+        "rawHex": "0000000000006010",
+        "valid": true,
+        "awareness": 0
+      },
+      "callAttempted": true,
+      "callSucceeded": true,
+      "sameNativeThread": true,
+      "lastErrorCleared": true,
+      "beforeEqualsPrevious": true,
+      "afterEqualsRequested": true,
+      "lastErrorCached": 0,
+      "lastErrorBefore": 0,
+      "lastErrorNative": 0,
+      "skippedReason": null,
+      "processBefore": {
+        "phase": "no-input-restore-before-set",
+        "status": "KNOWN",
+        "errorType": null,
+        "processId": 6936,
+        "nativeThreadEntry": 4280,
+        "nativeThreadExit": 4280,
+        "startedUtcMs": 1796385839864,
+        "finishedUtcMs": 1796385839864,
+        "threadBefore": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "processContext": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadAfter": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "readAttempted": true,
+        "apiAvailable": true,
+        "sameNativeThread": true,
+        "threadContextsEqual": true
+      },
+      "processAfter": {
+        "phase": "no-input-restore-after-set",
+        "status": "KNOWN",
+        "errorType": null,
+        "processId": 6936,
+        "nativeThreadEntry": 4280,
+        "nativeThreadExit": 4280,
+        "startedUtcMs": 1796385839864,
+        "finishedUtcMs": 1796385839864,
+        "threadBefore": {
+          "rawSigned": 24592,
+          "rawHex": "0000000000006010",
+          "valid": true,
+          "awareness": 0
+        },
+        "processContext": {
+          "rawSigned": 24592,
+          "rawHex": "0000000000006010",
+          "valid": true,
+          "awareness": 0
+        },
+        "threadAfter": {
+          "rawSigned": 24592,
+          "rawHex": "0000000000006010",
+          "valid": true,
+          "awareness": 0
+        },
+        "readAttempted": true,
+        "apiAvailable": true,
+        "sameNativeThread": true,
+        "threadContextsEqual": true
+      }
+    },
+    "originalGuardEquivalent": true
+  },
+  "actualHelper": {
+    "frameworkIdentity": {
+      "assemblies": [
+        {
+          "productVersion": "4.8.9363.0",
+          "fullName": "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+          "mvid": "c943cd62-6889-48f1-a104-b57e30434347",
+          "afterLength": 5445432,
+          "fileVersion": "4.8.9363.0 built by: NET481REL1LAST_25H2_B",
+          "beforeWriteUtc": "2026-11-12T12:04:07.6163598Z",
+          "beforeLength": 5445432,
+          "name": "mscorlib",
+          "location": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\mscorlib.dll",
+          "fileStable": true,
+          "bytes": 5445432,
+          "assemblyVersion": "4.0.0.0",
+          "afterWriteUtc": "2026-11-12T12:04:07.6163598Z",
+          "sha256": "11ac114c43ecf6996bef58ba3c99fba3693a4560a84eeadde54d193060dc626c"
+        },
+        {
+          "productVersion": "4.8.9325.0",
+          "fullName": "System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+          "mvid": "4530c791-bf81-4e4c-9e2c-e09d8a598648",
+          "afterLength": 6002072,
+          "fileVersion": "4.8.9325.0 built by: NET481REL1LAST_25H2_C",
+          "beforeWriteUtc": "2026-11-12T12:04:07.6007349Z",
+          "beforeLength": 6002072,
+          "name": "System.Windows.Forms",
+          "location": "C:\\Windows\\Microsoft.Net\\assembly\\GAC_MSIL\\System.Windows.Forms\\v4.0_4.0.0.0__b77a5c561934e089\\System.Windows.Forms.dll",
+          "fileStable": true,
+          "bytes": 6002072,
+          "assemblyVersion": "4.0.0.0",
+          "afterWriteUtc": "2026-11-12T12:04:07.6007349Z",
+          "sha256": "8c0f533e089647aeffb3ce0868f01d696a3fd2893ced5c3570e8438c96613a98"
+        }
+      ],
+      "started": 1796385868749,
+      "timingPerturbation": "Bounded readonly DLL hashing before input; no priming",
+      "deadline": 1796385870249,
+      "status": "KNOWN",
+      "finished": 1796385868917
+    },
+    "dpi": {
+      "originalGuardEquivalent": false,
+      "host": {
+        "powerShell": "5.1.26100.33822",
+        "runspaceThreadOptions": "ReuseThread",
+        "clr": "4.0.30319.42000",
+        "x64": true,
+        "frameworkAssembly": "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+        "managedThread": 9,
+        "processExe": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "apartment": "STA"
+      },
+      "initial": {
+        "phase": "initial",
+        "nativeThreadEntry": 7708,
+        "nativeThreadBefore": 7708,
+        "nativeThreadAfter": 7708,
+        "nativeThreadExit": 7708,
+        "expectedThread": 0,
+        "before": {
+          "rawSigned": 24592,
+          "rawHex": "0000000000006010",
+          "valid": true,
+          "awareness": 0
+        },
+        "requested": {
+          "rawSigned": -4,
+          "rawHex": "FFFFFFFFFFFFFFFC",
+          "valid": true,
+          "awareness": 2
+        },
+        "previousReturn": {
+          "rawSigned": 2147508240,
+          "rawHex": "0000000080006010",
+          "valid": true,
+          "awareness": 0
+        },
+        "after": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "callAttempted": true,
+        "callSucceeded": true,
+        "sameNativeThread": true,
+        "lastErrorCleared": true,
+        "beforeEqualsPrevious": true,
+        "afterEqualsRequested": true,
+        "lastErrorCached": 0,
+        "lastErrorBefore": 0,
+        "lastErrorNative": 0,
+        "skippedReason": null,
+        "processBefore": {
+          "phase": "initial-before-set",
+          "status": "KNOWN",
+          "errorType": null,
+          "processId": 868,
+          "nativeThreadEntry": 7708,
+          "nativeThreadExit": 7708,
+          "startedUtcMs": 1796385868935,
+          "finishedUtcMs": 1796385868935,
+          "threadBefore": {
+            "rawSigned": 24592,
+            "rawHex": "0000000000006010",
+            "valid": true,
+            "awareness": 0
+          },
+          "processContext": {
+            "rawSigned": 24592,
+            "rawHex": "0000000000006010",
+            "valid": true,
+            "awareness": 0
+          },
+          "threadAfter": {
+            "rawSigned": 24592,
+            "rawHex": "0000000000006010",
+            "valid": true,
+            "awareness": 0
+          },
+          "readAttempted": true,
+          "apiAvailable": true,
+          "sameNativeThread": true,
+          "threadContextsEqual": true
+        },
+        "processAfter": {
+          "phase": "initial-after-set",
+          "status": "KNOWN",
+          "errorType": null,
+          "processId": 868,
+          "nativeThreadEntry": 7708,
+          "nativeThreadExit": 7708,
+          "startedUtcMs": 1796385868936,
+          "finishedUtcMs": 1796385868936,
+          "threadBefore": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "processContext": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "threadAfter": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "readAttempted": true,
+          "apiAvailable": true,
+          "sameNativeThread": true,
+          "threadContextsEqual": true
+        }
+      },
+      "afterRestoreRead": {
+        "nativeThread": 7708,
+        "current": {
+          "rawSigned": 24593,
+          "rawHex": "0000000000006011",
+          "valid": true,
+          "awareness": 1
+        }
+      },
+      "restore": {
+        "phase": "restore",
+        "nativeThreadEntry": 7708,
+        "nativeThreadBefore": 7708,
+        "nativeThreadAfter": 7708,
+        "nativeThreadExit": 7708,
+        "expectedThread": 7708,
+        "before": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "requested": {
+          "rawSigned": 2147508240,
+          "rawHex": "0000000080006010",
+          "valid": true,
+          "awareness": 0
+        },
+        "previousReturn": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "after": {
+          "rawSigned": 24593,
+          "rawHex": "0000000000006011",
+          "valid": true,
+          "awareness": 1
+        },
+        "callAttempted": true,
+        "callSucceeded": true,
+        "sameNativeThread": true,
+        "lastErrorCleared": true,
+        "beforeEqualsPrevious": true,
+        "afterEqualsRequested": false,
+        "lastErrorCached": 0,
+        "lastErrorBefore": 0,
+        "lastErrorNative": 0,
+        "skippedReason": null,
+        "processBefore": {
+          "phase": "restore-before-set",
+          "status": "KNOWN",
+          "errorType": null,
+          "processId": 868,
+          "nativeThreadEntry": 7708,
+          "nativeThreadExit": 7708,
+          "startedUtcMs": 1796385875372,
+          "finishedUtcMs": 1796385875372,
+          "threadBefore": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "processContext": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "threadAfter": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "readAttempted": true,
+          "apiAvailable": true,
+          "sameNativeThread": true,
+          "threadContextsEqual": true
+        },
+        "processAfter": {
+          "phase": "restore-after-set",
+          "status": "KNOWN",
+          "errorType": null,
+          "processId": 868,
+          "nativeThreadEntry": 7708,
+          "nativeThreadExit": 7708,
+          "startedUtcMs": 1796385875372,
+          "finishedUtcMs": 1796385875372,
+          "threadBefore": {
+            "rawSigned": 24593,
+            "rawHex": "0000000000006011",
+            "valid": true,
+            "awareness": 1
+          },
+          "processContext": {
+            "rawSigned": 24593,
+            "rawHex": "0000000000006011",
+            "valid": true,
+            "awareness": 1
+          },
+          "threadAfter": {
+            "rawSigned": 24593,
+            "rawHex": "0000000000006011",
+            "valid": true,
+            "awareness": 1
+          },
+          "readAttempted": true,
+          "apiAvailable": true,
+          "sameNativeThread": true,
+          "threadContextsEqual": true
+        }
+      }
+    },
+    "entryAndSendWait": [
+      {
+        "phase": "entry",
+        "status": "KNOWN",
+        "errorType": null,
+        "processId": 868,
+        "nativeThreadEntry": 7708,
+        "nativeThreadExit": 7708,
+        "startedUtcMs": 1796385868673,
+        "finishedUtcMs": 1796385868675,
+        "threadBefore": {
+          "rawSigned": 24592,
+          "rawHex": "0000000000006010",
+          "valid": true,
+          "awareness": 0
+        },
+        "processContext": {
+          "rawSigned": 24592,
+          "rawHex": "0000000000006010",
+          "valid": true,
+          "awareness": 0
+        },
+        "threadAfter": {
+          "rawSigned": 24592,
+          "rawHex": "0000000000006010",
+          "valid": true,
+          "awareness": 0
+        },
+        "readAttempted": true,
+        "apiAvailable": true,
+        "sameNativeThread": true,
+        "threadContextsEqual": true
+      },
+      {
+        "phase": "before-first-sendwait",
+        "status": "KNOWN",
+        "errorType": null,
+        "processId": 868,
+        "nativeThreadEntry": 7708,
+        "nativeThreadExit": 7708,
+        "startedUtcMs": 1796385871945,
+        "finishedUtcMs": 1796385871945,
+        "threadBefore": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "processContext": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadAfter": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "readAttempted": true,
+        "apiAvailable": true,
+        "sameNativeThread": true,
+        "threadContextsEqual": true
+      },
+      {
+        "phase": "after-first-sendwait",
+        "status": "KNOWN",
+        "errorType": null,
+        "processId": 868,
+        "nativeThreadEntry": 7708,
+        "nativeThreadExit": 7708,
+        "startedUtcMs": 1796385872087,
+        "finishedUtcMs": 1796385872087,
+        "threadBefore": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "processContext": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadAfter": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "readAttempted": true,
+        "apiAvailable": true,
+        "sameNativeThread": true,
+        "threadContextsEqual": true
+      },
+      {
+        "phase": "after-path-sendwait",
+        "status": "KNOWN",
+        "errorType": null,
+        "processId": 868,
+        "nativeThreadEntry": 7708,
+        "nativeThreadExit": 7708,
+        "startedUtcMs": 1796385873505,
+        "finishedUtcMs": 1796385873505,
+        "threadBefore": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "processContext": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadAfter": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "readAttempted": true,
+        "apiAvailable": true,
+        "sameNativeThread": true,
+        "threadContextsEqual": true
+      }
+    ],
+    "uiaRecords": [
+      {
+        "auditAt": 1796385869680,
+        "processDpiDiagnostic": {
+          "phase": "after-uia-reads",
+          "status": "KNOWN",
+          "errorType": null,
+          "processId": 868,
+          "nativeThreadEntry": 7708,
+          "nativeThreadExit": 7708,
+          "startedUtcMs": 1796385870411,
+          "finishedUtcMs": 1796385870411,
+          "threadBefore": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "processContext": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "threadAfter": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "readAttempted": true,
+          "apiAvailable": true,
+          "sameNativeThread": true,
+          "threadContextsEqual": true
+        }
+      },
+      {
+        "auditAt": 1796385870467,
+        "processDpiDiagnostic": {
+          "phase": "after-uia-reads",
+          "status": "KNOWN",
+          "errorType": null,
+          "processId": 868,
+          "nativeThreadEntry": 7708,
+          "nativeThreadExit": 7708,
+          "startedUtcMs": 1796385871028,
+          "finishedUtcMs": 1796385871028,
+          "threadBefore": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "processContext": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "threadAfter": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "readAttempted": true,
+          "apiAvailable": true,
+          "sameNativeThread": true,
+          "threadContextsEqual": true
+        }
+      },
+      {
+        "auditAt": 1796385871344,
+        "processDpiDiagnostic": {
+          "phase": "after-uia-reads",
+          "status": "KNOWN",
+          "errorType": null,
+          "processId": 868,
+          "nativeThreadEntry": 7708,
+          "nativeThreadExit": 7708,
+          "startedUtcMs": 1796385871854,
+          "finishedUtcMs": 1796385871854,
+          "threadBefore": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "processContext": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "threadAfter": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "readAttempted": true,
+          "apiAvailable": true,
+          "sameNativeThread": true,
+          "threadContextsEqual": true
+        }
+      },
+      {
+        "auditAt": 1796385872105,
+        "processDpiDiagnostic": {
+          "phase": "after-uia-reads",
+          "status": "KNOWN",
+          "errorType": null,
+          "processId": 868,
+          "nativeThreadEntry": 7708,
+          "nativeThreadExit": 7708,
+          "startedUtcMs": 1796385872640,
+          "finishedUtcMs": 1796385872640,
+          "threadBefore": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "processContext": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "threadAfter": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "readAttempted": true,
+          "apiAvailable": true,
+          "sameNativeThread": true,
+          "threadContextsEqual": true
+        }
+      },
+      {
+        "auditAt": 1796385873541,
+        "processDpiDiagnostic": {
+          "phase": "after-uia-reads",
+          "status": "KNOWN",
+          "errorType": null,
+          "processId": 868,
+          "nativeThreadEntry": 7708,
+          "nativeThreadExit": 7708,
+          "startedUtcMs": 1796385874036,
+          "finishedUtcMs": 1796385874036,
+          "threadBefore": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "processContext": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "threadAfter": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "readAttempted": true,
+          "apiAvailable": true,
+          "sameNativeThread": true,
+          "threadContextsEqual": true
+        }
+      },
+      {
+        "auditAt": 1796385874165,
+        "processDpiDiagnostic": {
+          "phase": "after-uia-reads",
+          "status": "KNOWN",
+          "errorType": null,
+          "processId": 868,
+          "nativeThreadEntry": 7708,
+          "nativeThreadExit": 7708,
+          "startedUtcMs": 1796385874654,
+          "finishedUtcMs": 1796385874654,
+          "threadBefore": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "processContext": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "threadAfter": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "readAttempted": true,
+          "apiAvailable": true,
+          "sameNativeThread": true,
+          "threadContextsEqual": true
+        }
+      },
+      {
+        "auditAt": 1796385874680,
+        "processDpiDiagnostic": {
+          "phase": "after-uia-reads",
+          "status": "KNOWN",
+          "errorType": null,
+          "processId": 868,
+          "nativeThreadEntry": 7708,
+          "nativeThreadExit": 7708,
+          "startedUtcMs": 1796385875218,
+          "finishedUtcMs": 1796385875218,
+          "threadBefore": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "processContext": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "threadAfter": {
+            "rawSigned": 34,
+            "rawHex": "0000000000000022",
+            "valid": true,
+            "awareness": 2
+          },
+          "readAttempted": true,
+          "apiAvailable": true,
+          "sameNativeThread": true,
+          "threadContextsEqual": true
+        }
+      }
+    ],
+    "bodyFailure": null,
+    "errorOrder": {
+      "primaryKind": "cleanup",
+      "cleanup": [
+        "System.Management.Automation.RuntimeException: DPI API equivalence must confirm previous and requested states"
+      ],
+      "primary": "System.Management.Automation.RuntimeException: DPI API equivalence must confirm previous and requested states",
+      "passed": false
+    },
+    "cleanupErrors": [
+      {
+        "message": "System.Management.Automation.RuntimeException: DPI API equivalence must confirm previous and requested states",
+        "phase": "dpi-restore"
+      }
+    ],
+    "observations": 5,
+    "actualAudits": 7,
+    "pathReadbackMatches": true,
+    "saveInvoked": true,
+    "clickEvents": 2
+  },
+  "processGetterQualification": {
+    "baseline": [
+      {
+        "phase": "entry",
+        "at": 1796385839325,
+        "status": "KNOWN",
+        "helperPid": 6936,
+        "nativeThreadEntry": 4280,
+        "nativeThreadExit": 4280,
+        "apiProcessContext": {
+          "rawSigned": 24592,
+          "rawHex": "0000000000006010",
+          "valid": true,
+          "awareness": 0
+        },
+        "threadBefore": {
+          "rawSigned": 24592,
+          "rawHex": "0000000000006010",
+          "valid": true,
+          "awareness": 0
+        },
+        "threadAfter": {
+          "rawSigned": 24592,
+          "rawHex": "0000000000006010",
+          "valid": true,
+          "awareness": 0
+        }
+      },
+      {
+        "phase": "no-input-initial-before-set",
+        "at": 1796385839836,
+        "status": "KNOWN",
+        "helperPid": 6936,
+        "nativeThreadEntry": 4280,
+        "nativeThreadExit": 4280,
+        "apiProcessContext": {
+          "rawSigned": 24592,
+          "rawHex": "0000000000006010",
+          "valid": true,
+          "awareness": 0
+        },
+        "threadBefore": {
+          "rawSigned": 24592,
+          "rawHex": "0000000000006010",
+          "valid": true,
+          "awareness": 0
+        },
+        "threadAfter": {
+          "rawSigned": 24592,
+          "rawHex": "0000000000006010",
+          "valid": true,
+          "awareness": 0
+        }
+      },
+      {
+        "phase": "no-input-initial-after-set",
+        "at": 1796385839838,
+        "status": "KNOWN",
+        "helperPid": 6936,
+        "nativeThreadEntry": 4280,
+        "nativeThreadExit": 4280,
+        "apiProcessContext": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadBefore": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadAfter": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        }
+      },
+      {
+        "phase": "no-input-restore-before-set",
+        "at": 1796385839864,
+        "status": "KNOWN",
+        "helperPid": 6936,
+        "nativeThreadEntry": 4280,
+        "nativeThreadExit": 4280,
+        "apiProcessContext": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadBefore": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadAfter": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        }
+      },
+      {
+        "phase": "no-input-restore-after-set",
+        "at": 1796385839864,
+        "status": "KNOWN",
+        "helperPid": 6936,
+        "nativeThreadEntry": 4280,
+        "nativeThreadExit": 4280,
+        "apiProcessContext": {
+          "rawSigned": 24592,
+          "rawHex": "0000000000006010",
+          "valid": true,
+          "awareness": 0
+        },
+        "threadBefore": {
+          "rawSigned": 24592,
+          "rawHex": "0000000000006010",
+          "valid": true,
+          "awareness": 0
+        },
+        "threadAfter": {
+          "rawSigned": 24592,
+          "rawHex": "0000000000006010",
+          "valid": true,
+          "awareness": 0
+        }
+      }
+    ],
+    "actual": [
+      {
+        "phase": "entry",
+        "at": 1796385868673,
+        "status": "KNOWN",
+        "helperPid": 868,
+        "nativeThreadEntry": 7708,
+        "nativeThreadExit": 7708,
+        "apiProcessContext": {
+          "rawSigned": 24592,
+          "rawHex": "0000000000006010",
+          "valid": true,
+          "awareness": 0
+        },
+        "threadBefore": {
+          "rawSigned": 24592,
+          "rawHex": "0000000000006010",
+          "valid": true,
+          "awareness": 0
+        },
+        "threadAfter": {
+          "rawSigned": 24592,
+          "rawHex": "0000000000006010",
+          "valid": true,
+          "awareness": 0
+        }
+      },
+      {
+        "phase": "initial-before-set",
+        "at": 1796385868935,
+        "status": "KNOWN",
+        "helperPid": 868,
+        "nativeThreadEntry": 7708,
+        "nativeThreadExit": 7708,
+        "apiProcessContext": {
+          "rawSigned": 24592,
+          "rawHex": "0000000000006010",
+          "valid": true,
+          "awareness": 0
+        },
+        "threadBefore": {
+          "rawSigned": 24592,
+          "rawHex": "0000000000006010",
+          "valid": true,
+          "awareness": 0
+        },
+        "threadAfter": {
+          "rawSigned": 24592,
+          "rawHex": "0000000000006010",
+          "valid": true,
+          "awareness": 0
+        }
+      },
+      {
+        "phase": "initial-after-set",
+        "at": 1796385868936,
+        "status": "KNOWN",
+        "helperPid": 868,
+        "nativeThreadEntry": 7708,
+        "nativeThreadExit": 7708,
+        "apiProcessContext": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadBefore": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadAfter": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        }
+      },
+      {
+        "phase": "after-uia-reads",
+        "at": 1796385870411,
+        "status": "KNOWN",
+        "helperPid": 868,
+        "nativeThreadEntry": 7708,
+        "nativeThreadExit": 7708,
+        "apiProcessContext": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadBefore": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadAfter": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        }
+      },
+      {
+        "phase": "after-uia-reads",
+        "at": 1796385871028,
+        "status": "KNOWN",
+        "helperPid": 868,
+        "nativeThreadEntry": 7708,
+        "nativeThreadExit": 7708,
+        "apiProcessContext": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadBefore": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadAfter": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        }
+      },
+      {
+        "phase": "after-uia-reads",
+        "at": 1796385871854,
+        "status": "KNOWN",
+        "helperPid": 868,
+        "nativeThreadEntry": 7708,
+        "nativeThreadExit": 7708,
+        "apiProcessContext": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadBefore": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadAfter": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        }
+      },
+      {
+        "phase": "before-first-sendwait",
+        "at": 1796385871945,
+        "status": "KNOWN",
+        "helperPid": 868,
+        "nativeThreadEntry": 7708,
+        "nativeThreadExit": 7708,
+        "apiProcessContext": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadBefore": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadAfter": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        }
+      },
+      {
+        "phase": "after-first-sendwait",
+        "at": 1796385872087,
+        "status": "KNOWN",
+        "helperPid": 868,
+        "nativeThreadEntry": 7708,
+        "nativeThreadExit": 7708,
+        "apiProcessContext": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadBefore": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadAfter": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        }
+      },
+      {
+        "phase": "after-uia-reads",
+        "at": 1796385872640,
+        "status": "KNOWN",
+        "helperPid": 868,
+        "nativeThreadEntry": 7708,
+        "nativeThreadExit": 7708,
+        "apiProcessContext": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadBefore": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadAfter": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        }
+      },
+      {
+        "phase": "after-path-sendwait",
+        "at": 1796385873505,
+        "status": "KNOWN",
+        "helperPid": 868,
+        "nativeThreadEntry": 7708,
+        "nativeThreadExit": 7708,
+        "apiProcessContext": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadBefore": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadAfter": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        }
+      },
+      {
+        "phase": "after-uia-reads",
+        "at": 1796385874036,
+        "status": "KNOWN",
+        "helperPid": 868,
+        "nativeThreadEntry": 7708,
+        "nativeThreadExit": 7708,
+        "apiProcessContext": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadBefore": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadAfter": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        }
+      },
+      {
+        "phase": "after-uia-reads",
+        "at": 1796385874654,
+        "status": "KNOWN",
+        "helperPid": 868,
+        "nativeThreadEntry": 7708,
+        "nativeThreadExit": 7708,
+        "apiProcessContext": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadBefore": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadAfter": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        }
+      },
+      {
+        "phase": "after-uia-reads",
+        "at": 1796385875218,
+        "status": "KNOWN",
+        "helperPid": 868,
+        "nativeThreadEntry": 7708,
+        "nativeThreadExit": 7708,
+        "apiProcessContext": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadBefore": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadAfter": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        }
+      },
+      {
+        "phase": "restore-before-set",
+        "at": 1796385875372,
+        "status": "KNOWN",
+        "helperPid": 868,
+        "nativeThreadEntry": 7708,
+        "nativeThreadExit": 7708,
+        "apiProcessContext": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadBefore": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        },
+        "threadAfter": {
+          "rawSigned": 34,
+          "rawHex": "0000000000000022",
+          "valid": true,
+          "awareness": 2
+        }
+      },
+      {
+        "phase": "restore-after-set",
+        "at": 1796385875372,
+        "status": "KNOWN",
+        "helperPid": 868,
+        "nativeThreadEntry": 7708,
+        "nativeThreadExit": 7708,
+        "apiProcessContext": {
+          "rawSigned": 24593,
+          "rawHex": "0000000000006011",
+          "valid": true,
+          "awareness": 1
+        },
+        "threadBefore": {
+          "rawSigned": 24593,
+          "rawHex": "0000000000006011",
+          "valid": true,
+          "awareness": 1
+        },
+        "threadAfter": {
+          "rawSigned": 24593,
+          "rawHex": "0000000000006011",
+          "valid": true,
+          "awareness": 1
+        }
+      }
+    ],
+    "limit": "Chosen GetDpiAwarenessContextForProcess(GetCurrentProcess()) API returns track current thread overrides already in no-input baseline0->2->0; valid API observations are not an independent process-default witness. No return transition across first SendWait2->2. No confirmation/refutation of a hidden lazy process-default change from this getter alone; no undocumented token-bit inference."
+  },
+  "savedBoundedOracle": {
+    "sha256": "3010e4161a57429bddfde1bd77d7b01e3f247513904653d3e8379c119aa72082",
+    "text": "C2 DOCX SNAPSHOT A",
+    "paragraphs": [
+      "C2 DOCX SNAPSHOT A"
+    ],
+    "controls": []
+  },
+  "sourceAExactFrozenGit": true,
+  "externalSourceBExactFrozenFixture": true,
+  "snapshot": {
+    "meta": {
+      "soort": "docx",
+      "naam": "Template source docx.docx",
+      "id": "docx:6c20fe10-0138-4524-969f-fb86e4ef7233",
+      "datum": 1796385865978
+    },
+    "snapshotId": "docx:6c20fe10-0138-4524-969f-fb86e4ef7233",
+    "kind": "docx",
+    "sha256": "1104977018bd693867c229b347b949b68f1f278957c7764b98c77cc71f28c2c5"
+  },
+  "snapshotLimits": "Pre-New retained metadata/hash only. Raw snapshot and post-Save invariant recheck absent.",
+  "installerDownload": {
+    "assetId": 830795120,
+    "actualBytes": 74065216,
+    "streamBytes": 74065216,
+    "actualSha256": "96b2a9422a4b5e9d2a321cbbb5cfd6e2c80812f969c9b54e5e10e923a13499d6",
+    "expectedBytes": 74065216,
+    "expectedSha256": "96b2a9422a4b5e9d2a321cbbb5cfd6e2c80812f969c9b54e5e10e923a13499d6",
+    "measuredAt": 1796385842054
+  },
+  "payloadInstalled": {
+    "independentSha256": "797cdccf89f00b89c7d88bb80ec779063aee67daf5b1e8a3add6999c9b69141e",
+    "installedSha256": "797cdccf89f00b89c7d88bb80ec779063aee67daf5b1e8a3add6999c9b69141e"
+  },
+  "signatures": [
+    {
+      "label": "published signed installer",
+      "status": "Valid",
+      "publisher": "Impertio Studio B.V.",
+      "signerCertificateSha256": "add821fb050fd12cca62cf240ddd46f9abe90de08f9fb77450bd03102d7f40bc",
+      "independentDerRecheck": "PASS metadata/DER only; WindowsTrust is actual runner evidence"
+    },
+    {
+      "label": "signed independent NSIS payload",
+      "status": "Valid",
+      "publisher": "Impertio Studio B.V.",
+      "signerCertificateSha256": "add821fb050fd12cca62cf240ddd46f9abe90de08f9fb77450bd03102d7f40bc",
+      "independentDerRecheck": "PASS metadata/DER only; WindowsTrust is actual runner evidence"
+    },
+    {
+      "label": "signed installed application",
+      "status": "Valid",
+      "publisher": "Impertio Studio B.V.",
+      "signerCertificateSha256": "add821fb050fd12cca62cf240ddd46f9abe90de08f9fb77450bd03102d7f40bc",
+      "independentDerRecheck": "PASS metadata/DER only; WindowsTrust is actual runner evidence"
+    },
+    {
+      "label": "signed installed uninstaller",
+      "status": "Valid",
+      "publisher": "Impertio Studio B.V.",
+      "signerCertificateSha256": "add821fb050fd12cca62cf240ddd46f9abe90de08f9fb77450bd03102d7f40bc",
+      "independentDerRecheck": "PASS metadata/DER only; WindowsTrust is actual runner evidence"
+    }
+  ],
+  "cleanup": {
+    "startedAt": 1796385875600,
+    "ownedAppsClosed": true,
+    "policyRestored": true,
+    "uninstallerExited": true,
+    "finishedAt": 1796385876904,
+    "maxBudgetMs": 60000,
+    "localComputerUseOrRecordingStarted": false,
+    "limit": "Uninstaller exit is recorded; no separate remaining-file inventory is claimed."
+  },
+  "processes": [
+    {
+      "pid": 6912,
+      "processIdentity": {
+        "ProcessId": 6912,
+        "ParentProcessId": 7140,
+        "ExecutablePath": "D:\\a\\open-office-studio\\open-office-studio\\proof\\installed\\open-office-studio.exe",
+        "CommandLine": "D:\\a\\open-office-studio\\open-office-studio\\proof\\installed\\open-office-studio.exe \"D:\\a\\open-office-studio\\open-office-studio\\proof\\Template source docx.docx\"",
+        "CreationTimeUtc": "2026-12-04T12:04:15.0361170Z"
+      },
+      "exit": {
+        "code": null,
+        "signal": "SIGTERM",
+        "at": 1796385876429
+      },
+      "forcedCleanup": true
+    }
+  ],
+  "notRun": [
+    "Caller formal save-terminal/stat-bracketed exact read after native helper",
+    "Type!/direct CtrlS/full normalquit/newPID reopen",
+    "Post-save sourceB and storedsnapshot rechecks",
+    "XLSX/PPTX independent sequences"
+  ],
+  "cause": "OPEN. Actual same-thread successful setter restores to awareness1/APIeqfalse instead of original0. Exact actual DLLs are now known, but process-default transition is not independently measured by the chosen own-pseudo-handle API context observations. No priming/token substitution/restore correction or guard relaxation.",
+  "executionClosed": true,
+  "noRetry": true,
+  "limits": [
+    "Same signed49.6/source460c only; no main/49.7/native-other-platform acceptance",
+    "Saved A/readiness are bounded PASS, not completed lifecycle",
+    "Own hosted app forced cleanup, no independent residual inventory; no local GUI/CUA/capture"
+  ]
+}

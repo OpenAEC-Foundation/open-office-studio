@@ -1,0 +1,43 @@
+{
+  "schema": "issue403-keyring-stop-audit-v1",
+  "run": 47333031624,
+  "attempt": 1,
+  "job": 145041275296,
+  "runJobBinding": "root reported actual consumer identity; embedded api-run/jobs belong only to original producer47318665402",
+  "artifact": 15840616135,
+  "zipBytes": 105978,
+  "zipSha256": "b98e1706705e1be1b9ad9d4e6e11284d7d09ff3833fab95204708c315cc0dd20",
+  "members": 15,
+  "CRC": "PASS",
+  "allMemberBytesHashesAndRetainedCopy": "PASS",
+  "harness": {
+    "source": "15691df508a98f0bc3d7ff087d175f288f2e9473",
+    "manifestSha256": "bc438ca8ca44ac7f6dbaf7eff9d6778756163de5e03c32320990ad0df4602ff0"
+  },
+  "requestSha256": "c230ecbac5d541198616b288f9fea207f0fcb40f9e9b5e4af228a3a232a0caea",
+  "controllerSha256": "a6b99815655d3cad39f887d06685b3c756dd15ca26e9dd137e04bda185901ff4",
+  "firstUnobservedGateSource": "        keyring=pathlib.Path('/usr/share/keyrings/ubuntu-archive-keyring.gpg');assert keyring.is_file() and not keyring.is_symlink() and keyring.stat().st_uid==0 and not stat.S_IMODE(keyring.stat().st_mode)&0o022",
+  "lastRecordedCommand": {
+    "name": "python-version",
+    "argv": [
+      "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+      "--version"
+    ],
+    "startedAtMs": 1796386738278,
+    "deadline": 1796387130640,
+    "pid": 1822,
+    "endedAtMs": 1796386738296,
+    "exit": 0
+  },
+  "errorText": "",
+  "inference": "Source control flow places stop at compound keyring predicate before archive-keyring-package; no individual predicate outcome, lstat/stat/realpath/mode or target bytes were retained. No cause or trust judgment follows.",
+  "keyringObservedFacts": null,
+  "nativeArms": 0,
+  "SDKInitialized": false,
+  "packageInstalled": false,
+  "appBuilt": false,
+  "scopeClosed": true,
+  "originalRunConclusion": "FAIL",
+  "consumerInputQualificationSha256": "dd7d3b51216cbeb86cd8da6ebddb002a4355bc25fcc563dabe114b39d9d391ac",
+  "mirrorFileContentsRemainUnknown": true
+}

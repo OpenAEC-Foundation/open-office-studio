@@ -1,0 +1,146 @@
+{
+  "schema": "issue403-no-build-controller-v1",
+  "clock": {
+    "startedAtMs": 1796386710640,
+    "prep": 1796387130640,
+    "work": 1796388030640,
+    "cleanup": 1796388330640,
+    "upload": 1796388510640
+  },
+  "requestSha256": "c230ecbac5d541198616b288f9fea207f0fcb40f9e9b5e4af228a3a232a0caea",
+  "stages": [
+    {
+      "name": "api-run",
+      "argv": [
+        "gh",
+        "api",
+        "repos/OpenAEC-Foundation/open-office-studio/actions/runs/47318665402/attempts/1"
+      ],
+      "startedAtMs": 1796386726217,
+      "deadline": 1796387130640,
+      "pid": 1775,
+      "endedAtMs": 1796386726532,
+      "exit": 0
+    },
+    {
+      "name": "api-jobs",
+      "argv": [
+        "gh",
+        "api",
+        "repos/OpenAEC-Foundation/open-office-studio/actions/runs/47318665402/attempts/1/jobs"
+      ],
+      "startedAtMs": 1796386726532,
+      "deadline": 1796387130640,
+      "pid": 1782,
+      "endedAtMs": 1796386726947,
+      "exit": 0
+    },
+    {
+      "name": "api-artifact",
+      "argv": [
+        "gh",
+        "api",
+        "repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15833121505"
+      ],
+      "startedAtMs": 1796386726948,
+      "deadline": 1796387130640,
+      "pid": 1789,
+      "endedAtMs": 1796386727214,
+      "exit": 0
+    },
+    {
+      "name": "artifact-zip",
+      "argv": [
+        "gh",
+        "api",
+        "repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/15833121505/zip"
+      ],
+      "startedAtMs": 1796386727215,
+      "deadline": 1796387130640,
+      "pid": 1795,
+      "endedAtMs": 1796386730988,
+      "exit": 0
+    },
+    {
+      "name": "init",
+      "argv": [
+        "git",
+        "init",
+        "--quiet",
+        "/home/runner/work/_temp/qa403-consumer-work/app"
+      ],
+      "startedAtMs": 1796386731846,
+      "deadline": 1796387130640,
+      "pid": 1803,
+      "endedAtMs": 1796386731851,
+      "exit": 0
+    },
+    {
+      "name": "remote",
+      "argv": [
+        "git",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/OpenAEC-Foundation/open-office-studio.git"
+      ],
+      "startedAtMs": 1796386731851,
+      "deadline": 1796387130640,
+      "pid": 1804,
+      "endedAtMs": 1796386731866,
+      "exit": 0
+    },
+    {
+      "name": "source",
+      "argv": [
+        "git",
+        "fetch",
+        "--no-tags",
+        "--depth=1",
+        "origin",
+        "b1b1d85c6f428fdbdf25763aea6f4bfe56ac174e"
+      ],
+      "startedAtMs": 1796386731866,
+      "deadline": 1796387130640,
+      "pid": 1805,
+      "endedAtMs": 1796386737597,
+      "exit": 0
+    },
+    {
+      "name": "checkout",
+      "argv": [
+        "git",
+        "checkout",
+        "--detach",
+        "b1b1d85c6f428fdbdf25763aea6f4bfe56ac174e"
+      ],
+      "startedAtMs": 1796386737598,
+      "deadline": 1796387130640,
+      "pid": 1819,
+      "endedAtMs": 1796386738264,
+      "exit": 0
+    },
+    {
+      "name": "python-version",
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "--version"
+      ],
+      "startedAtMs": 1796386738278,
+      "deadline": 1796387130640,
+      "pid": 1822,
+      "endedAtMs": 1796386738296,
+      "exit": 0
+    }
+  ],
+  "package": null,
+  "workPassed": false,
+  "passed": false,
+  "python": {
+    "path": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+    "sha256": "5fdebc75f95ada5e32869d605b61f6499f0e362969626ecbaa654bf7c9d103d7"
+  },
+  "error": "",
+  "scopeClosed": true,
+  "cleanupCompletedAtMs": 1796386738393
+}
