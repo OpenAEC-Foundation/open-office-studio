@@ -1,0 +1,21 @@
+{
+  "kind": "Independent initial Writer-only endpoint/OCR delta source finding",
+  "reviewer": "/root/independent_save_observer_review",
+  "candidateCommit": "2515cca6f5343ec3637f9d556eb9fa17fdeb7ca9",
+  "candidateTree": "5128daef68949bbb7171451441064b1f7594ce5e",
+  "verdict": "BLOCKED_SOURCE_JOB_NAME_JOIN",
+  "manifestSha256": "d295f875c3546bcb154b4c7e21510ba6254798285eb96eb4b521c4370061c82e",
+  "finding": {
+    "priority": 1,
+    "path": "qa/mac-release496-native/gate.py",
+    "line": 18,
+    "workflowJobName": "Mac released49.6 native Writer",
+    "gateExpectedName": "Mac released49.6 native Writer Presentation",
+    "result": "Exact own-job name join yields zero matches; the real Mac allocation gate cannot pass.",
+    "requiredDelta": "Use one shared exact native job name and cross-file workflow-name contract regression."
+  },
+  "historicalStatusPreserved": true,
+  "nativeOrDispatchPerformed": false,
+  "authorFilesChanged": false,
+  "executionAuthority": false
+}

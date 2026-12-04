@@ -1,0 +1,133 @@
+{
+  "candidate": "83e5b0e8d3615b96e02bf2ba4716a9d2c96d323c",
+  "tree": "cf870679027d39896617e5fb09567c40dc53e0b4",
+  "parentBase": "e80f82fcdb45269d3769c70cbdb00054e77b5cdc",
+  "manifestSha256": "100a4a9646f1ca6eb14c361ae8d4cdbd5b5e1a4f1d039f3d5e25f27ddcc72ffe",
+  "canonicalFiles": 47,
+  "workflowSha256": "3d8b5b779330c633641f7e1540af9fd213204ed783c93ddb5c2aae9b42a5b72e",
+  "disabledRequestSha256": "79b811345c2de10991d1d6f948f130339917d4cf502fd47b92e1dd6783e01772",
+  "tests": {
+    "consumerPure": 97,
+    "inputPure": 33,
+    "total": 130,
+    "swiftCompile": "NOT_RUN",
+    "nativeTrial": "NOT_RUN"
+  },
+  "review": {
+    "verdict": "PASS_STATIC_SOURCE_AND_130_PURE_TESTS_ONLY; SWIFT_AND_NATIVE_NOT_RUN",
+    "reviewer": "/root/independent_save_observer_review",
+    "file": "review-83e5b0e8.json",
+    "sha256": "c064e334ef82095cb3e7c9890c6b575516b30ea854dd69bb349aa7bdf00c289f",
+    "blockingFindings": [],
+    "initialBlockedCandidateReceipt": "review-2515cca6.json",
+    "initialReceiptSha256": "6b30de9495a75021a74263fa8fe7c490ec20f4da5f7dd1e7e6d5e83b8d93257c"
+  },
+  "cases": [
+    "writer-word-delete"
+  ],
+  "explicitNotRun": [
+    "Presentation",
+    "Spreadsheet"
+  ],
+  "source": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+  "packageSha256": "3ebfb6b03ef449654ba3f813ffceacb29597cf7e9483b789cf1c9878fc2a88e9",
+  "allRequestsClosed": true,
+  "newHostOrNonceOrDispatch": false,
+  "kind": "Disabled fixed-Writer endpoint and non-action OCR qualification handoff",
+  "status": "PASS_STATIC_SOURCE_AND_130_PURE_TESTS_ONLY",
+  "executionAuthorizedByThisRecord": false,
+  "originalFailure": {
+    "run": 47327040805,
+    "job": 145020910103,
+    "attempt": 1,
+    "originalZipSha256": "4f0eca60f74b4df1631d1e7df239df6c931a827a06f7c6fbaebde19eaf763c82",
+    "auditSha256": "646af4e0bc6b5ddad8a2db0c14193fc8dec15aa3dcdbff4ae69c64b37739e925",
+    "status": "FAIL_UNCHANGED",
+    "visibleBodyAfterOldCmdRightAndBackspace": "Een moi woord",
+    "expectedBody": "Een mooi woor",
+    "saveNormalQuitNewPid": "NOT_RUN",
+    "cleanup": "CLEANUP_PASS_FORCED_STOP_NOT_NORMAL_LIFECYCLE"
+  },
+  "approvedDesign": {
+    "proposalSha256": "39643bc17bcd8cf3330a27fa1a391def1f7d0786da05ecc18cbced5159b5c3c3",
+    "sourceContractSha256": "83b73c741f6bdab580da1bdb3b132083568857d4427e3e764adbf5a0018c1065"
+  },
+  "runtimeCriteria": {
+    "endpoint": {
+      "context": "writer",
+      "keyCode": 125,
+      "modifierCodes": [
+        55
+      ],
+      "meaning": "explicit source-qualified documentEnd, not horizontal lineEnd",
+      "fixtureSha256": "0ade183fe9fae3e871b0590996afba8338f02e7fa59d2cf1699a0857d688c6dd",
+      "oneParagraph": true,
+      "characters": 14,
+      "noTablesOrExtraBodyContent": true,
+      "currentDiskShapeAndHashBeforeEachDown": true,
+      "functionalReceiverAckStillNeeded": true
+    },
+    "beforeOption": [
+      "ordinary Backspace",
+      "save exact Een mooi woor",
+      "Undo and save baseline",
+      "Redo and save exact Een mooi woor",
+      "Undo and save baseline",
+      "normal CommandQ",
+      "new PID native reopen exact baseline"
+    ],
+    "main": [
+      "OptionBackspace",
+      "save independent exact XML",
+      "Undo/save",
+      "Redo/save",
+      "normal CommandQ",
+      "new PID native reopen",
+      "normal final CommandQ"
+    ],
+    "ocr": {
+      "mode": "WRITER_FULL_PHRASE_BODY_ONLY",
+      "interactionChannels": [
+        "observations"
+      ],
+      "allCriticalLiteralsBeforeGeometry": true,
+      "allPhraseTargetsUniqueHighConfidenceFullyInImageAndNativeBody": true,
+      "nonCandidateOutOfImage": "only finite positive image-bounded extents; actual bottom-status-window intersection strictly disjoint from current live-AX-derived body; raw hash/time record with NO action/point authority",
+      "noClipFuzzyNormalization": true,
+      "original038RemainsNonPassForWrongBody": true
+    },
+    "limits": {
+      "launchSeconds": 45,
+      "passiveAcquisitionSeconds": 10,
+      "totalCapturesIncludingInitial": 3,
+      "plannerSeconds": 5,
+      "axSeconds": 2,
+      "bodyProofSeconds": 10,
+      "hostMinutes": 20,
+      "cleanupReserveMinutes": 5,
+      "perDownFencesUnchanged": true
+    }
+  },
+  "scopeLimits": [
+    "No product patch/cause/race fix claim",
+    "Presentation endpoint semantics unqualified: NOTRUN",
+    "Spreadsheet NOTRUN",
+    "No original Mac save-cause conclusion",
+    "No new build, native trial, nonce, dispatch, download or main/release change by author"
+  ],
+  "resolvedStaticFinding": {
+    "candidate": "2515cca6f5343ec3637f9d556eb9fa17fdeb7ca9",
+    "finding": "Writer-only workflow display name did not match old gate selector",
+    "closedBy": "83e5b0e8d3615b96e02bf2ba4716a9d2c96d323c",
+    "crossFileRegression": true,
+    "notANativeOrProductFailure": true
+  },
+  "cleanup": {
+    "localGuiOrCaptureStarted": false,
+    "ownWatchersOrServersStarted": false,
+    "allOwnShellCallsFinite": true,
+    "runtimeRequestClosed": true
+  },
+  "nativeJobDisplayName": "Mac released49.6 native Writer",
+  "soleDispatcher": "integration chat 01a1bf9c-9635-7733-aa46-eb3bd68262aa; only after fresh root final assessment/allocation"
+}
