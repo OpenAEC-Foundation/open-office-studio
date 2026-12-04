@@ -2,10 +2,12 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it, beforeAll } from "vitest";
 import { strFromU8, unzipSync, zipSync } from "fflate";
 import * as xlsx from "@betteroffice/xlsx";
+import { bladIndeling, type RekenbladContext } from "./bronRekenblad";
 import { exemplaren, ontleedBereik, papierMaat, papierUitXlsx } from "./model";
 import { handoutIndeling, notitieIndeling, verdeelRegels } from "./indeling";
-import { indeling, paginaVolgorde, verdeel } from "./rekenbladIndeling";
+import { indeling, maten, paginaVolgorde, verdeel } from "./rekenbladIndeling";
 import {
+  standaardBladInstellingen,
   kopVoetCode,
   leesAfdrukInstellingen,
   ontleedKopVoet,
@@ -284,4 +286,36 @@ describe("tekstlaag: losse tekens samenvoegen", () => {
     const stuk = (tekst: string, x: number) => ({ tekst, x, y: 50, grootte: 12, breedte: 60 });
     expect(voegTekensSamen([stuk("Eerste stuk", 0), stuk("tweede stuk", 64)]).length).toBe(2);
   });
+});
+
+
+it("meet afdrukafmetingen op twee assen zonder de volle celrechthoek te tekenen (#74)", async () => {
+  const basis = readFileSync("public/templates/nieuw.xlsx");
+  const h = xlsx.openWorkbook(basis);
+  try {
+    h.applyOps([
+      { type: "mergeCells", sheet: 0, range: { start: { row: 1, col: 1 }, end: { row: 2, col: 2 } } },
+      { type: "setRowHeight", sheet: 0, row: 2, height: 41 },
+      { type: "setColWidth", sheet: 0, col: 2, width: 27 },
+      { type: "setRowVisibility", sheet: 0, row: 3, hidden: true },
+      { type: "setColVisibility", sheet: 0, col: 3, hidden: true },
+    ]);
+    const gevraagd: string[] = [];
+    let referentie: ReturnType<typeof h.printDisplayList> | undefined;
+    const handle = {
+      printDisplayList(blad: number, ref: string, maat: xlsx.PrintMetrics, kleuren: boolean) {
+        gevraagd.push(ref);
+        referentie ??= h.printDisplayList(blad, "B2:F7", maat, kleuren);
+        return h.printDisplayList(blad, ref, maat, kleuren);
+      },
+    };
+    const ctx = { api: { handle }, bytes: h.save(), selectie: null } as unknown as RekenbladContext;
+    const indeling = await bladIndeling(ctx, {
+      omvang: "blad", negeerAfdrukbereik: false,
+      instellingen: [{ ...standaardBladInstellingen(), afdrukbereik: "B2:F7" }],
+    }, 0);
+    expect(gevraagd).toEqual(["B2:B7", "B2:F2"]);
+    expect(indeling?.rijHoogtes).toEqual(maten(referentie!.grid!.rowOffsets, 6));
+    expect(indeling?.kolomBreedtes).toEqual(maten(referentie!.grid!.colOffsets, 5));
+  } finally { h.dispose(); }
 });

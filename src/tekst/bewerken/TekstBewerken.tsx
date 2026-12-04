@@ -54,6 +54,7 @@ import {
 } from "./kwast";
 import { puntStap, volgendeGrootte } from "./groottereeks";
 import { tabKeuze } from "./tabtoets";
+import { kopieerTekstHtml } from "./kopieerTekst";
 import { voegTabIn } from "./tabInvoegen";
 import { leesSelectie } from "../editor";
 import { lijstVan } from "../lijst/model";
@@ -457,6 +458,26 @@ export function TekstBewerken({
     };
     window.addEventListener("keydown", toets);
     return () => window.removeEventListener("keydown", toets);
+  }, [zichtbaar]);
+
+  // De engine schrijft zelf tekst en rijke tabellen of afbeeldingen. Vul na
+  // die handler de HTML aan voor een selectie van gewone, opgemaakte tekst.
+  useEffect(() => {
+    if (!zichtbaar) return;
+    const kopieren = (e: ClipboardEvent) => {
+      if (!(e.target instanceof HTMLElement) || !e.target.classList.contains("paged-editor__yrs-input")) return;
+      const data = e.clipboardData;
+      const tekst = data?.getData("text/plain");
+      if (!data || !tekst || data.types.includes("text/html")) return;
+      const ref = api();
+      const bereik = huidigBereik(ref);
+      const sessie = ref?.getEditorRef()?.getYrsSession();
+      if (!sessie || !bereik || bereik.leeg) return;
+      const html = kopieerTekstHtml(sessie, bereik.range, tekst);
+      if (html) data.setData("text/html", html);
+    };
+    window.addEventListener("copy", kopieren);
+    return () => window.removeEventListener("copy", kopieren);
   }, [zichtbaar]);
 
   // --- Plakken en plakopties ----------------------------------------------

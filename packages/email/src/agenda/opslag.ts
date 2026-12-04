@@ -12,6 +12,8 @@ const WEERGAVE = "openaec-agenda-weergave";
 const KALENDERS = "openaec-agenda-kalenders";
 
 /** Een lokale agenda in het zijpaneel (#99): naam, kleur en of ze getoond wordt. */
+export type CaldavOnderdeel = "VEVENT" | "VTODO";
+
 export interface Kalender {
   id: string;
   /** Leeg = de standaardnaam in de taal van de gebruiker. */
@@ -20,7 +22,7 @@ export interface Kalender {
   kleur?: string;
   verborgen?: boolean;
   /** Een agenda op een CalDAV-server (#103): het account en het adres van de verzameling. */
-  caldav?: { account: string; href: string };
+  caldav?: { account: string; href: string; onderdelen?: CaldavOnderdeel[] };
 }
 
 /** De agenda's, altijd minstens één; afspraken zonder (bekende) agenda horen bij de eerste. */
@@ -37,7 +39,11 @@ export function leesKalenders(): Kalender[] {
           // Alleen een kleurnaam; iets anders komt niet in een stijlregel terecht.
           ...(typeof k.kleur === "string" && /^[a-z]+$/.test(k.kleur) ? { kleur: k.kleur } : {}),
           ...(k.verborgen === true ? { verborgen: true } : {}),
-          ...(typeof k.caldav?.account === "string" && typeof k.caldav?.href === "string" && /^https:\/\//.test(k.caldav.href) ? { caldav: { account: k.caldav.account, href: k.caldav.href } } : {}),
+          ...(typeof k.caldav?.account === "string" && typeof k.caldav?.href === "string" && /^https:\/\//.test(k.caldav.href) ? { caldav: { account: k.caldav.account, href: k.caldav.href,
+            ...(Array.isArray(k.caldav.onderdelen) && k.caldav.onderdelen.some((c: unknown) => c === "VEVENT" || c === "VTODO")
+              ? { onderdelen: k.caldav.onderdelen.filter((c: unknown) => c === "VEVENT" || c === "VTODO") }
+              : {}),
+          } } : {}),
         }));
   } catch {
     // Onleesbaar: verder met de standaardagenda.

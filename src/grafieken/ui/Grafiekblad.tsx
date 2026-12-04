@@ -69,14 +69,28 @@ export function GrafiekbladLaag({ api, blad }: { api: XlsxEditorApi; blad: numbe
     zetActueel(model);
     if (!model) return;
     let actief = true;
-    // De waarden in het grafiekonderdeel zijn een momentopname; toon de cellen van nu.
-    actueleGrafiek(api, model)
-      .then((m) => actief && zetActueel(m))
-      .catch(() => {
-        // Zonder leesbare broncellen blijft de opgeslagen momentopname staan.
-      });
+    let versie: string | undefined;
+    let volgnummer = 0;
+    const ververs = () => {
+      const nieuw = api.handle.version();
+      if (nieuw === versie) return;
+      versie = nieuw;
+      const verzoek = ++volgnummer;
+      // De waarden in het onderdeel zijn een momentopname. Een latere
+      // celbewerking kan binnenkomen terwijl deze aanvraag nog loopt.
+      void actueleGrafiek(api, model)
+        .then(m => {
+          if (actief && verzoek === volgnummer) zetActueel(m);
+        })
+        .catch(() => {
+          // Bij een onleesbare bron blijft de laatste geldige weergave staan.
+        });
+    };
+    ververs();
+    const stop = api.handle.onUpdate(ververs);
     return () => {
       actief = false;
+      stop();
     };
   }, [api, model]);
   return (

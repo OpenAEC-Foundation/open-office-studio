@@ -127,6 +127,7 @@ function ObjectenDialoog({
           deck.widthEmu,
           deck.heightEmu,
         ),
+        new Map(actueel.map(o => [o.id, o.bron ?? o.rect])),
       );
       if (actueel.length === 1) {
         const nieuw = objectKaders(

@@ -5,7 +5,7 @@ import { isValidatieAnker } from "./validatieAnkers";
 import { isTekenAnker } from "./tekenAnkers";
 import type { XlsxEditorApi } from "@betteroffice/xlsx-react";
 import type { XlsxDefinedNameOp } from "@betteroffice/xlsx";
-import { voerOpsUit } from "../lint/rekenblad-opdrachten";
+import { tabelDataDefinitie, voerOpsUit } from "../lint/rekenblad-opdrachten";
 import {
   adres,
   kolomLetters,
@@ -143,6 +143,7 @@ export async function bewaarNaam(
     verwijzing: invoer.verwijzing.trim().replace(/^=/, ""),
   };
   controleer(api, nieuw, oorspronkelijk);
+  nieuw.verwijzing = tabelDataDefinitie(api, nieuw.verwijzing, nieuw.blad ?? api.handle.sheetInfo().activeSheet);
   const namen = namenLijst(api);
   const oud =
     oorspronkelijk && namen.find((n) => sleutel(n) === sleutel(oorspronkelijk));

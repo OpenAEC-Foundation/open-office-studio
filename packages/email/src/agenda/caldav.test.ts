@@ -35,7 +35,7 @@ import {
 } from "./caldav";
 import { haalViaSchil } from "./abonnement";
 import type { Afspraak } from "./model";
-import { leesKalenders, type Kalender } from "./opslag";
+import { bewaarKalenders, leesKalenders, type Kalender } from "./opslag";
 
 const ics = (uid: string, titel: string, extra: string[] = []) =>
   ["BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT", `UID:${uid}`, "DTSTAMP:20261201T080000Z", "DTSTART:20261203T090000Z", "DTEND:20261203T100000Z", `SUMMARY:${titel}`, ...extra, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
@@ -124,7 +124,7 @@ describe("CalDAV: antwoorden lezen (#103)", () => {
 
   it("vindt de agenda's met naam en kleur; geen gewone map, geen dagboek en niets van een andere server", () => {
     expect(kalendersUit(leesMultistatus(KALENDERS), "https://dav.test/dav/calendars/anna/")).toEqual([
-      { href: "https://dav.test/dav/calendars/anna/werk/", naam: "Werk & overleg", kleur: "royalblue" },
+      { href: "https://dav.test/dav/calendars/anna/werk/", naam: "Werk & overleg", kleur: "royalblue", onderdelen: ["VEVENT", "VTODO"] },
       { href: "https://dav.test/dav/calendars/anna/priv%C3%A9/", naam: "privé" },
     ]);
   });
@@ -262,11 +262,17 @@ describe("CalDAV: met de server praten (#103)", () => {
 
   it("haalt de afspraken van een periode en de taken; een server zonder taken houdt niets op", async () => {
     const url = werk.caldav!.href;
-    const { stuur, gevraagd } = server({ [`REPORT ${url}`]: [antwoord(207, report([{ href: `${url}a.ics`, etag: '"v1"', ics: ics("a@test", "Overleg") }])), antwoord(403)] });
+    const { stuur, gevraagd } = server({ [`REPORT ${url}`]: [antwoord(207, report([{ href: `${url}a.ics`, etag: '"v1"', ics: ics("a@test", "Overleg") }])), antwoord(501)] });
     const afspraken = await haalAfspraken(stuur, account, werk, { van: new Date(Date.UTC(2026, 10, 1)), tot: new Date(Date.UTC(2027, 0, 1)) });
     expect(afspraken.map((a) => [a.id, a.bron?.etag])).toEqual([["a@test", '"v1"']]);
     expect(gevraagd[0].inhoud).toContain('start="20261101T000000Z"');
     expect(gevraagd[1].inhoud).toContain('name="VTODO"');
+  });
+
+  it("meldt een tijdelijke taakfout zodat de agenda de cache niet door gedeeltelijke resultaten vervangt", async () => {
+    const url = werk.caldav!.href;
+    const { stuur } = server({ [`REPORT ${url}`]: [antwoord(207, report([])), antwoord(503)] });
+    await expect(haalAfspraken(stuur, account, werk, { van: new Date(0), tot: new Date(86400000) })).rejects.toBe("status:503");
   });
 
   it("schrijft met If-Match op de bekende versie en geeft de nieuwe versie terug", async () => {
@@ -430,6 +436,17 @@ describe("CalDAV: wat bewaard wordt (#103)", () => {
     bewaarCaldavAccounts([{ ...account, wachtwoord: "geheim" } as CaldavAccount]);
     expect(localStorage.getItem("openaec-agenda-caldav")).not.toContain("geheim");
     expect(leesCaldavAccounts()).toEqual([account]);
+  });
+
+  it("vraagt een takenagenda uitsluitend om VTODO, ook na opnieuw laden", async () => {
+    const taken: Kalender = { ...werk, caldav: { ...werk.caldav!, onderdelen: ["VTODO"] } };
+    expect(bewaarKalenders([taken])).toBe(true);
+    const [heropend] = leesKalenders();
+    const url = heropend.caldav!.href;
+    const { stuur, gevraagd } = server({ [`REPORT ${url}`]: antwoord(207, report([])) });
+    await expect(haalAfspraken(stuur, account, heropend, { van: new Date(0), tot: new Date(86400000) })).resolves.toEqual([]);
+    expect(gevraagd).toHaveLength(1);
+    expect(gevraagd[0].inhoud).toContain('name="VTODO"');
   });
 
   it("onthoudt bij een agenda het account en de verzameling op de server", () => {
