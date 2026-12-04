@@ -1,5 +1,20 @@
 # Werken aan Open Office Studio
 
+## Samenwerken via pull requests
+
+- De ontwikkelaar en de agents leveren wijzigingen via een PR naar `main`. Controleer vóór de start wie het issue behandelt en welke PR's er al zijn. Wijs het issue toe of vermeld de eigenaar in het issue als meerdere mensen hetzelfde account gebruiken.
+- De Tauri-agent bundelt waar zinvol ongeveer tien samenhangende issues per PR. Een kleine zelfstandige fix kan een eigen PR krijgen. Het parallelle native Rust-traject volgt zijn eigen planning.
+- Test de wijzigingen eerst lokaal op Linux. Maak de PR reviewklaar als de bundel is getest. Beschrijf de wijzigingen, het testbewijs en wat nog openstaat. Gebruik `Closes #…` voor afgeronde issues en `Refs #…` voor deelwerk.
+- De agent beoordeelt PR's van de ontwikkelaar en verwerkt reviewfeedback op eigen PR's. Merge zodra de review is afgerond, de PR correct op de actuele `main` kan worden gemergd en de toepasselijke checks op de laatste PR-commit groen zijn.
+- GitHub verwijdert de bronbranch van een gemergde PR in deze repository. Controleer bij achtergebleven branches de actuele tip, nieuw werk sinds de merge, open PR's die de branch gebruiken en actieve worktrees. Breng benodigde vervolgwijzigingen via een eigen, geteste PR naar `main`. Ruim een branch op wanneer het werk aantoonbaar is opgenomen of met de eigenaar is vastgesteld dat het kan vervallen. Gebruik bij handmatig opruimen de gecontroleerde commit als lease.
+
+## Vaste releases van de Tauri-apps
+
+- De releaseagent verzorgt op dinsdag en vrijdag om 12.00 uur in `Europe/Amsterdam` één gezamenlijke release van de suite en de afzonderlijke apps. Sla een ronde zonder nieuwe productwijzigingen over. Een PR-merge start op zichzelf geen release.
+- Kies een geteste groene commit op `main` en leg deze vast voor de release. Neem alle gemergde productwijzigingen sinds de vorige stabiele release mee. Wijzigingen die daarna op `main` komen, gaan mee in de volgende ronde. Controleer vooraf of dezelfde uitgave al loopt.
+- Gebruik de bestaande weekversie en releaseworkflow. Schrijf releasenotities en downloadnamen in het Engels. Controleer de Windows x64-installers, de ondertekende en genotariseerde DMG's voor Apple Silicon, en de Linux x64-AppImages en DEB-pakketten met hun handtekeningen.
+- Publiceer de stabiele release zodra alle platformen, bestanden en ondertekende checksums zijn gecontroleerd. Verifieer vervolgens dat de downloadlinks voor elke app publiek werken.
+
 ## Issues aanmaken en bijwerken
 
 Kies één issue per zelfstandig te reproduceren, op te lossen en te testen
