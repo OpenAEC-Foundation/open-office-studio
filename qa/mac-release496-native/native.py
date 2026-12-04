@@ -4,7 +4,7 @@ import argparse,json,os,platform,shutil,signal,sys,time,runpy,zipfile,xml.etree.
 from contract import *
 from commands import Commands
 from package import obtain,qualify,same_identity
-from oracles import exact,read
+from oracles import exact,read,writer_endpoint
 from darwin_xattr import DarwinXattrReader
 from planner_role import bind_role,role_env
 from acquisition import acquire
@@ -66,7 +66,8 @@ class Session:
             budget.remaining();row['ocrStartedUTCSeconds']=time.time()
             self.commands.run([self.ocr,png,ocr],env=self.env,timeout=budget.remaining())
             row['ocrCompletedUTCSeconds']=time.time();row['ocrElapsedSeconds']=row['ocrCompletedUTCSeconds']-row['ocrStartedUTCSeconds']
-            return {'ocr':json.loads(ocr.read_bytes()),'imageSha256':image_sha,'imagePath':str(png),
+            raw=ocr.read_bytes();row['ocrSha256']=sha(raw)
+            return {'ocr':json.loads(raw),'ocrSha256':row['ocrSha256'],'imageSha256':image_sha,'imagePath':str(png),
                     'ocrPath':str(ocr),'stem':str(stem),'capturedUTCSeconds':row['capturedUTCSeconds']}
         def inspect(timeout):
             o=self.inspect(timeout=timeout);self.window_id=o['windowId'];return o
@@ -83,8 +84,16 @@ class Session:
         write_json(stem.with_suffix('.target.json'),{'originalOCR':frame['ocrPath'],'target':target,'proof':proof,'imageModified':False})
         return proof
     def act(self,action,expected=None,feedback=False):
+        endpoint=None
+        if action=='document-end':
+            require(self.kind=='writer' and expected=='Een mooi woord','Document-end only for the fixed Writer baseline')
+            endpoint=writer_endpoint(self.document.read_bytes())
         visual=None if feedback else self.body(expected,input_focus=action!='focus-body')
-        value=self.invoke('perform',self.request(action,visual,feedback),timeout=90)
+        request=self.request(action,visual,feedback)
+        if endpoint:
+            require(digest(self.document)==endpoint['fileSha256'],'Document-end file changed during visual acquisition')
+            request['writerEndpoint']=endpoint
+        value=self.invoke('perform',request,timeout=90)
         require(value.get('status')=='input-sent-not-functional-proof','Native action aborted; never a functional pass')
         if action in ('focus-body','focus-feedback'):require(value.get('focusMatchedAfterClick') is True,'Real focus did not match after native click')
         return value
@@ -159,13 +168,17 @@ class Session:
             time.sleep(.2)
         raise ValueError('Own PID did not terminate after one normal CmdQ')
     def document_case(self,document,kind):
-        source=digest(document);preflight_pid=self.launch(document,kind);self.act('focus-body','Een mooi woord');self.act('line-end','Een mooi woord')
+        require(kind=='writer','This frozen case is Writer-only')
+        source=digest(document);writer_endpoint(document.read_bytes())
+        preflight_pid=self.launch(document,kind);self.act('focus-body','Een mooi woord');self.act('document-end','Een mooi woord')
         self.act('backspace','Een mooi woord');self.save('Een mooi woor','ordinary-delete')
         self.act('undo','Een mooi woor');self.save('Een mooi woord','preflight-undo')
+        self.act('redo','Een mooi woord');self.save('Een mooi woor','preflight-redo')
+        self.act('undo','Een mooi woor');self.save('Een mooi woord','preflight-final-undo')
         self.quit('Een mooi woord');first=self.launch(document,kind)
         require(first!=preflight_pid,'Ordinary-delete preflight cold reopen requires a new PID')
         self.body('Een mooi woord')
-        self.act('focus-body','Een mooi woord');self.act('line-end','Een mooi woord')
+        self.act('focus-body','Een mooi woord');self.act('document-end','Een mooi woord')
         self.act('option-backspace','Een mooi woord');self.save('Een mooi ','word-delete')
         self.act('undo','Een mooi ');self.save('Een mooi woord','undo')
         self.act('redo','Een mooi woord');final=self.save('Een mooi ','redo')
@@ -232,7 +245,7 @@ def main():
         write_json(own/'profiles.json',profile_record);write_json(activeproof/'own-profiles.json',profile_record)
         prefs=profiles[0];prefs.mkdir();write_json(prefs/'.mac496-owner.json',owner)
         write_json(prefs/'voorkeuren.json',{'taal':'en','updates':{'automatisch':False}})
-        for kind in ['writer','presentation']:
+        for kind in ['writer']:
             filename=p['caseBasenames'][kind]
             row=next(r for r in p['fixtures'] if r['role']==kind);source=application/row['path'];document=own/'documents'/filename;shutil.copyfile(source,document)
             require(digest(document)==row['sha256'],'Own source copy differs');session.document_case(document,kind)
@@ -242,7 +255,7 @@ def main():
         same_identity(mounted,mounted_after);same_identity(identity,installed_after);same_identity(mounted_after,installed_after)
         write_json(activeproof/'post-test-identity.json',{'mounted':mounted_after,'installed':installed_after,'allPrePostIdentityFieldsEqual':True,'signatureVerificationPassed':True,'sameCurrentSignerAndPayload':True})
         require(digest(dmg)==p['package']['sha256'],'Immutable released DMG changed')
-        report.update(status='BOUNDED_SIGNED_RELEASE_NATIVE_WRITER_PRESENTATION_PASS',baselineFunctionalPass=True,packageIdentityUnchangedAfterTrial=True)
+        report.update(status='BOUNDED_SIGNED_RELEASE_NATIVE_WRITER_PASS',baselineFunctionalPass=True,packageIdentityUnchangedAfterTrial=True)
     except (Exception,KeyboardInterrupt) as error:
         report.update(status='FAIL_OR_DRIVER_BLOCKED',errorType=type(error).__name__,error=str(error)[:600])
     finally:

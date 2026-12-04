@@ -14,10 +14,10 @@ TREE = "81857cb3072bd83259e61a71314b2f33e4ea312a"
 PACKAGE_SHA = "3ebfb6b03ef449654ba3f813ffceacb29597cf7e9483b789cf1c9878fc2a88e9"  # Actual immutable C3 parent; all execution requests remain disabled
 SIGNATURE_MODE = "DEVELOPER_ID_NOTARIZED_RELEASE_AS_IS"
 MARKER = "C1 feedback marker"
-LABELS = {"writer": "Document input", "presentation": "Slide text"}
+LABELS = {"writer": "Document input"}
 KEYS = {
     "backspace": (51, []), "option-backspace": (51, [58]),
-    "line-end": (124, [55]), "undo": (6, [55]), "redo": (6, [55, 56]),
+    "document-end": (125, [55]), "undo": (6, [55]), "redo": (6, [55, 56]),
     "save": (1, [55]), "quit": (12, [55]),
 }
 
@@ -65,8 +65,8 @@ def label(node, value):
 
 def plan(request, observation, now=None):
     now = time.time() if now is None else now
-    need(request.get("context") in LABELS,"Only current Writer/Presentation context allowed")
-    need(request.get("action") in set(KEYS)|{"focus-body"},"Only frozen Writer/Presentation actions allowed")
+    need(request.get("context") in LABELS,"Only current Writer context allowed")
+    need(request.get("action") in set(KEYS)|{"focus-body"},"Only frozen Writer actions allowed")
     need(request.get("approved") is True and request.get("allowInput") is True, "Input request disabled")
     need(isinstance(PACKAGE_SHA,str) and re.fullmatch(r"[a-f0-9]{64}", PACKAGE_SHA) is not None, "Actual C2 package binding pending")
     need(request.get("source") == SOURCE and request.get("tree") == TREE, "Wrong C1 source")
@@ -143,6 +143,11 @@ def plan(request, observation, now=None):
         need(proof.get("kind") == ("writer-body" if context == "writer" else "slide-body"), "Wrong visible body route")
         need(proof.get("source") == "Vision OCR on untouched no-shadow native capture" and finite(proof.get("confidence")) and .8 <= proof["confidence"] <= 1, "No original OCR target")
         need(proof.get("text") in ("Een mooi woord", "Een mooi woor", "Een mooi"), "Unexpected synthetic body text")
+        if action == 'document-end':
+            endpoint=request.get('writerEndpoint',{})
+            need(context=='writer' and proof['text']=='Een mooi woord' and endpoint.get('sourceFixtureSha256')=='0ade183fe9fae3e871b0590996afba8338f02e7fa59d2cf1699a0857d688c6dd', 'Unqualified Writer document endpoint')
+            need(all(type(endpoint.get(k)) is int and endpoint[k]==v for k,v in [('paragraphs',1),('tables',0),('characters',14)]) and endpoint.get('text')=='Een mooi woord', 'Wrong one-paragraph endpoint fixture')
+            need(all(isinstance(endpoint.get(k),str) and re.fullmatch('[a-f0-9]{64}',endpoint[k]) for k in ['fileSha256','xmlSha256']), 'Missing exact endpoint file/XML binding')
         need(finite(proof.get("at")) and 0 <= now-proof["at"] <= 10, "Stale visual proof")
         need(proof.get("imageSha256") == observation.get("proofImageSha256") and observation.get("proofPathOwned") is True and re.fullmatch(r"[a-f0-9]{64}", proof.get("imageSha256", "")), "Unverified original capture")
         need(proof.get("window") == observation["window"], "Window geometry changed")

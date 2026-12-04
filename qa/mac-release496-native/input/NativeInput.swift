@@ -156,11 +156,20 @@ enum C1NativeInput {
         let root = canonical(own), expected = canonical(temp).appendingPathComponent("mac496-" + nonce)
         let exe = canonical(path), doc = canonical(document)
         try require(root.path == expected.path && inside(exe, root.appendingPathComponent("installed")) && inside(doc, root.appendingPathComponent("documents")), "Own canonical root differs")
-        let expectedName = request["context"] as? String == "presentation" ? "Mac496 Presentation.pptx" : "Mac496 Writer.docx"
+        try require(request["context"] as? String == "writer","Only the frozen Writer context is executable")
+        let expectedName = "Mac496 Writer.docx"
         try require(doc.lastPathComponent == expectedName && FileManager.default.fileExists(atPath: doc.path), "Wrong synthetic document")
         try require(running.executableURL.map { canonical($0.path) } == exe && running.bundleIdentifier == "org.openaec.office-studio", "Wrong process executable/bundle")
         try require(try sha(exe) == request["executableSha256"] as? String, "Actual MachO hash differs")
+        try writerEndpointUnchanged(request,document:doc)
         return (running, root, exe)
+    }
+    static func writerEndpointUnchanged(_ request:[String:Any],document:URL? = nil) throws {
+        if request["action"] as? String != "document-end" {return}
+        guard let value=request["writerEndpoint"] as? [String:Any],let expected=value["fileSha256"] as? String,
+              let path=request["document"] as? String else {throw C1InputError.blocked("Missing Writer endpoint file binding")}
+        try require(request["context"] as? String == "writer" && value["sourceFixtureSha256"] as? String == "0ade183fe9fae3e871b0590996afba8338f02e7fa59d2cf1699a0857d688c6dd","Wrong Writer endpoint fixture")
+        try require(try sha(document ?? canonical(path))==expected,"Writer endpoint document changed before input")
     }
     static func observe(_ request: [String: Any], phase:String = "observe", until:Double? = nil, expectedWindow:[String:Any]? = nil) throws -> Live {
         let (running, root, exe) = try initial(request)
@@ -275,6 +284,7 @@ enum C1NativeInput {
         return plan
     }
     static func stillOwned(_ request: [String: Any], _ live: Live, preserveFocus: Bool) throws {
+        try writerEndpointUnchanged(request)
         guard let pid = request["pid"] as? Int32, let running = NSRunningApplication(processIdentifier: pid),
               running.isActive, NSWorkspace.shared.frontmostApplication?.processIdentifier == pid,
               running.launchDate?.timeIntervalSince1970 == request["birth"] as? Double,
@@ -411,7 +421,7 @@ enum C1NativeInput {
                 C2DownLedger.shared.up("mouse-left"); posted += 1; Thread.sleep(forTimeInterval: 0.04)
             }
         } else {
-            let targetKeys: [CGKeyCode] = [0, 1, 12, 51, 124, 6, 55, 56, 58, 63]
+            let targetKeys: [CGKeyCode] = [0, 1, 12, 51, 124, 125, 6, 55, 56, 58, 63]
             try require(targetKeys.allSatisfy { !CGEventSource.keyState(.combinedSessionState, key: $0) }, "Preexisting held key")
             func stroke(_ code: CGKeyCode, modifiers: [CGKeyCode], unicode: String? = nil) throws {
                 let allowed: [CGKeyCode: CGEventFlags] = [55: .maskCommand, 56: .maskShift, 58: .maskAlternate]
@@ -441,7 +451,7 @@ enum C1NativeInput {
             if plan["kind"] as? String == "unicode", plan["text"] as? String == "C1 feedback marker" {
                 for character in "C1 feedback marker" { try stroke(0, modifiers: [], unicode: String(character)); Thread.sleep(forTimeInterval: 0.01) }
             } else if plan["kind"] as? String == "key", let code = plan["code"] as? UInt16, let mods = plan["modifiers"] as? [UInt16] {
-                let exact: [(UInt16, [UInt16])] = [(51, []), (51, [58]), (124, [55]), (6, [55]), (6, [55, 56]), (1, [55]), (12, [55])]
+                let exact: [(UInt16, [UInt16])] = [(51, []), (51, [58]), (125, [55]), (6, [55]), (6, [55, 56]), (1, [55]), (12, [55])]
                 try require(exact.contains(where: { $0.0 == code && $0.1 == mods }), "Nonbounded key plan")
                 try stroke(code, modifiers: mods)
             } else { throw C1InputError.blocked("Unsupported native plan") }
@@ -455,7 +465,7 @@ enum C1NativeInput {
         receipt["after"] = after.value
         if request["action"] as? String == "focus-body" || request["action"] as? String == "focus-feedback" {
             var check = request
-            check["action"] = request["context"] as? String == "feedback" ? "type-feedback" : "line-end"
+            check["action"] = request["context"] as? String == "feedback" ? "type-feedback" : "backspace"
             // Plan-only check of the *actual* new focus. Never posts an extra key.
             _ = try guardedPlan(check, after, policy: policy, policySHA: policySHA)
             receipt["focusMatchedAfterClick"] = true

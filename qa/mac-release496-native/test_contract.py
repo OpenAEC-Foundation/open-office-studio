@@ -26,9 +26,12 @@ class Contract(unittest.TestCase):
     def test_strict_swift_basename_guard_matches_driver_fixture_roles(self):
         import re
         swift=(HERE/'input/NativeInput.swift').read_text(encoding='utf-8')
-        match=re.search(r'let expectedName = .*?\? "([^"]+)" : "([^"]+)"',swift)
+        match=re.search(r'let expectedName = "([^"]+)"',swift)
         self.assertIsNotNone(match)
-        self.assertEqual({'presentation':match[1],'writer':match[2]},pins()['caseBasenames'])
+        self.assertEqual({'writer':match[1]},pins()['caseBasenames'])
+        self.assertEqual(CASES,['writer-word-delete']);self.assertEqual(pins()['implementedCases'],CASES)
+        self.assertEqual([r['role'] for r in pins()['fixtures']],['writer'])
+        self.assertIn('request["context"] as? String == "writer"',swift)
         self.assertNotIn('"C1 Writer.docx"',swift);self.assertNotIn('"C1 Presentation.pptx"',swift)
     def test_certificate_export_uses_unambiguous_single_option_value(self):
         prefix=Path('/own path/certificates/mounted-before/certificate');app=Path('/own app/Open Office Studio.app')

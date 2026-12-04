@@ -44,7 +44,7 @@ class Harness:
         self.captures+=1;stamp=self.clock.wall();self.stage(budget.remaining(),.2);self.stage(budget.remaining(),self.ocr_seconds)
         raw=copy.deepcopy(self.frames[min(self.captures-1,len(self.frames)-1)])
         row.update(capturedUTCSeconds=stamp,imageSha256=raw['imageSha256'])
-        return dict(ocr=raw,imageSha256=raw['imageSha256'],capturedUTCSeconds=stamp,imagePath='synthetic-replay-only')
+        return dict(ocr=raw,ocrSha256=hashlib.sha256(json.dumps(raw).encode()).hexdigest(),imageSha256=raw['imageSha256'],capturedUTCSeconds=stamp,imagePath='synthetic-replay-only')
     def run(self,**kwargs):
         return acquire(inspect=self.inspect,capture=self.capture,identity=identity(),context='writer',input_focus=kwargs.pop('input_focus',True),
                        text='Een mooi woord',target=TARGET,save=self.receipts.append,work_until=self.work_until,

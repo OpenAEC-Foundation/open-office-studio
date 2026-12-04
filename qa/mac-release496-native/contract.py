@@ -11,7 +11,7 @@ VERSION='2026.49.6'
 BRANCH='codex/mac-release-496-qualification-20261204'
 WORKFLOW='.github/workflows/release.yml'
 SIGNATURE_MODE='DEVELOPER_ID_NOTARIZED_RELEASE_AS_IS'
-CASES=['writer-word-delete','presentation-word-delete']
+CASES=['writer-word-delete']
 HARD_END=datetime(2026,12,4,14,40,tzinfo=timezone.utc).timestamp()
 FORBIDDEN=['allowBuild','allowMain','allowTag','allowPublish','allowRetry','allowFeedbackSubmit','allowCIUnsealedFunctional','allowResign','allowQuarantineChange','allowPrivacyGrant','allowDirectAppExecutable','allowDebuggerAttach']
 
@@ -44,6 +44,7 @@ def safe_env(nonce=None):
 
 def validate_request(a,env,root,now=None,verify_git=True):
     now=time.time() if now is None else now;p=pins()
+    require(p['implementedCases']==CASES and [r['role'] for r in p['fixtures']]==['writer'] and set(p['caseBasenames'])=={'writer'},'Writer-only frozen scope differs')
     require(a.get('approved') is True and a.get('stage')=='native','Disabled request')
     require(all(a.get(k) is True for k in ['allowNative','allowHost','allowDownload']),'Explicit current native allocation required')
     require(all(a.get(k) is False for k in FORBIDDEN),'Forbidden authority or missing explicit denial')

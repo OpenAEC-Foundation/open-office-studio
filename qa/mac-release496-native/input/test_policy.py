@@ -36,6 +36,9 @@ def fixture(context="writer", action="option-backspace"):
                             source="Vision OCR on untouched no-shadow native capture", confidence=1,
                             text="Een mooi woord", at=998, imageSha256="b"*64, window=window.copy(),
                             body=dict(x=200, y=300, width=700, height=300), x=400, y=400)
+    if action=='document-end':
+        request['writerEndpoint']=dict(sourceFixtureSha256='0ade183fe9fae3e871b0590996afba8338f02e7fa59d2cf1699a0857d688c6dd',
+            fileSha256='c'*64,xmlSha256='d'*64,paragraphs=1,tables=0,characters=14,text='Een mooi woord')
     if context == "feedback":
         dialog = node(1, "AXDialog", 0)
         dialog.update(title="Send feedback", frame=dict(x=200, y=200, width=560, height=450))
@@ -62,16 +65,29 @@ class Guards(unittest.TestCase):
             r,o=fixture();r.update(context=context,action=action);self.rejects(r,o)
 
     def test_exact_key_plans(self):
-        expected = {"backspace": (51, []), "option-backspace": (51, [58]), "line-end": (124, [55]),
+        expected = {"backspace": (51, []), "option-backspace": (51, [58]), "document-end": (125, [55]),
                     "undo": (6, [55]), "redo": (6, [55,56]), "save":(1,[55]), "quit":(12,[55])}
-        for context in ["writer","presentation"]:
+        for context in ["writer"]:
             for action,(code,mods) in expected.items():
                 with self.subTest(context=context,action=action):
                     r,o=fixture(context,action);self.assertEqual(plan(r,o,1000),dict(kind="key",targetIndex=1,code=code,modifiers=mods))
 
     def test_body_focus_real_click_count(self):
-        for context,count in [("writer",1),("presentation",2)]:
+        for context,count in [("writer",1)]:
             r,o=fixture(context,"focus-body");self.assertEqual(plan(r,o,1000)["count"],count)
+
+    def test_writer_endpoint_requires_exact_source_shape_and_current_file_binding(self):
+        for field,value in [('sourceFixtureSha256','0'*64),('fileSha256','bad'),('xmlSha256',None),
+                            ('paragraphs',2),('paragraphs',True),('tables',1),('characters',13),('text','Een moi woord')]:
+            r,o=fixture(action='document-end');r['writerEndpoint'][field]=value
+            with self.subTest(field=field,value=value):self.rejects(r,o)
+        r,o=fixture(action='document-end');del r['writerEndpoint'];self.rejects(r,o)
+        r,o=fixture(action='document-end');r['proof']['text']='Een mooi woor';self.rejects(r,o)
+
+    def test_presentation_and_old_horizontal_endpoint_never_inherit_authority(self):
+        for action in ['focus-body','document-end','option-backspace','save','quit']:
+            r,o=fixture('presentation',action);self.rejects(r,o)
+        r,o=fixture(action='line-end');self.rejects(r,o)
 
     def test_focused_input_proxy_not_visual_body_proof(self):
         r,o=fixture();del r["proof"];self.rejects(r,o)

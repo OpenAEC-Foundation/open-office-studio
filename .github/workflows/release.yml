@@ -1,4 +1,4 @@
-name: Disabled released49.6 signed Mac Writer Presentation native acceptance
+name: Disabled released49.6 signed Mac Writer native acceptance
 on:
   workflow_dispatch:
     inputs:
@@ -33,7 +33,7 @@ jobs:
           OOS_MAC496_APPROVAL_JSON: ${{ inputs.approval_json }}
         run: python producer/qa/mac-release496-native/gate.py
   native:
-    name: Mac released49.6 native Writer Presentation
+    name: Mac released49.6 native Writer
     needs: gate
     runs-on: macos-latest
     timeout-minutes: 20
