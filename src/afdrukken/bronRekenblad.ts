@@ -8,7 +8,7 @@
  */
 import i18next from "../i18n/config";
 import type { XlsxEditorApi } from "@betteroffice/xlsx-react";
-import type { DisplayList, PrintMetrics } from "@betteroffice/xlsx";
+import type { PrintMetrics } from "@betteroffice/xlsx";
 import { papierMaat, type AfdrukDocument, type AfdrukPagina, type TekstStuk } from "./model";
 import {
   bereikA1,
@@ -97,26 +97,19 @@ function voorbereidBlad(
   gebied: Bereik,
   metriek: PrintMetrics,
 ) {
-  const volledig: DisplayList = handle.printDisplayList(
-    blad,
-    bereikA1(gebied),
-    metriek,
-    false,
-  );
-  const aantalK = gebied.kol2 - gebied.kol1 + 1;
-  const aantalR = gebied.rij2 - gebied.rij1 + 1;
-  const kolomBreedtes = maten(volledig.grid?.colOffsets ?? [], aantalK);
-  const rijHoogtes = maten(volledig.grid?.rowOffsets ?? [], aantalR);
-
-  // Herhaalrijen en -kolommen (absoluut) en hun maat.
-  const titelR = ontleedRijen(inst.herhaalRijen);
-  const titelK = ontleedKolommen(inst.herhaalKolommen);
+  // Meet de twee assen afzonderlijk. Een displaylijst van het hele bereik
+  // zou voor het bepalen van pagina-einden ook alle celinhoud tekenen.
   const maatVan = (bereik: Bereik, as: "rij" | "kolom") => {
     const lijst = handle.printDisplayList(blad, bereikA1(bereik), metriek, false);
     const offsets = as === "rij" ? lijst.grid?.rowOffsets : lijst.grid?.colOffsets;
     const n = as === "rij" ? bereik.rij2 - bereik.rij1 + 1 : bereik.kol2 - bereik.kol1 + 1;
     return maten(offsets ?? [], n);
   };
+  const rijHoogtes = maatVan({ ...gebied, kol2: gebied.kol1 }, "rij");
+  const kolomBreedtes = maatVan({ ...gebied, rij2: gebied.rij1 }, "kolom");
+
+  const titelR = ontleedRijen(inst.herhaalRijen);
+  const titelK = ontleedKolommen(inst.herhaalKolommen);
   const som = (lijst: readonly number[]) => lijst.reduce((a, b) => a + b, 0);
   const titelRijMaten = titelR
     ? maatVan({ rij1: titelR[0], rij2: titelR[1], kol1: gebied.kol1, kol2: gebied.kol1 }, "rij")

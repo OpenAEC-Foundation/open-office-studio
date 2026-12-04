@@ -19,23 +19,30 @@ const sessie = new Map<string, BestandBron>();
 const isGreep = (b: BestandBron): b is Greep => !(b instanceof File);
 
 function opslag<T>(modus: IDBTransactionMode, actie: (s: IDBObjectStore) => IDBRequest<T>): Promise<T | undefined> {
-  return new Promise((klaar) => {
-    try {
-      const open = indexedDB.open("openaec-database-koppelingen", 1);
-      open.onupgradeneeded = () => open.result.createObjectStore("bestanden");
-      open.onerror = () => klaar(undefined);
-      open.onsuccess = () => {
-        const db = open.result;
+  return new Promise<T | undefined>((klaar) => {
+    const open = indexedDB.open("openaec-database-koppelingen", 1);
+    open.onupgradeneeded = () => open.result.createObjectStore("bestanden");
+    open.onerror = () => klaar(undefined);
+    open.onblocked = () => klaar(undefined);
+    open.onsuccess = () => {
+      const db = open.result;
+      try {
         const tx = db.transaction("bestanden", modus);
         const verzoek = actie(tx.objectStore("bestanden"));
-        verzoek.onsuccess = () => klaar(verzoek.result);
-        verzoek.onerror = () => klaar(undefined);
-        tx.oncomplete = () => db.close();
-      };
-    } catch {
-      klaar(undefined);
-    }
-  });
+        tx.oncomplete = () => {
+          db.close();
+          klaar(verzoek.result);
+        };
+        tx.onabort = () => {
+          db.close();
+          klaar(undefined);
+        };
+      } catch {
+        db.close();
+        klaar(undefined);
+      }
+    };
+  }).catch(() => undefined);
 }
 
 /** Laat de gebruiker een CSV- of rekenbladbestand kiezen; `viaInvoer` is de terugval zonder bestandsgrepen. */

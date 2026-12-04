@@ -138,6 +138,19 @@ describe("objecten uitlijnen en verdelen (#80)", () => {
         .map((s) => s.x),
     ).toEqual([100000, 100000, 100000]);
   });
+  it("weigert de hele uitlijning als het referentieobject intussen is verplaatst", async () => {
+    const b = boek();
+    const voor = b.objecten();
+    const doelen = schikObjecten(voor, "links", "selectie", 10000000, 8000000);
+    const ref = voor[0];
+    await pasObjectKadersToe(b.api, b.slideId, new Map([[ref.id, { ...ref.rect, x: ref.rect.x + 340000 }]]));
+    const actueel = b.objecten();
+    await expect(pasObjectKadersToe(
+      b.api, b.slideId, doelen, new Map(voor.map(o => [o.id, o.bron ?? o.rect])),
+    )).rejects.toThrow();
+    expect(b.objecten()).toEqual(actueel);
+  });
+
   it("past exacte maten toe en weigert verouderde geometrie", async () => {
     const b = boek(),
       o = b.objecten()[0];

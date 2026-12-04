@@ -8,7 +8,7 @@
 import { roep } from "./desktop";
 import { leesIcs, schrijfIcs } from "./ics";
 import type { Afspraak } from "./model";
-import type { Kalender } from "./opslag";
+import type { CaldavOnderdeel, Kalender } from "./opslag";
 
 const ACCOUNTS = "openaec-agenda-caldav";
 
@@ -231,6 +231,7 @@ export function paletkleur(kleur: string | undefined): string | undefined {
 }
 
 export interface GevondenKalender {
+  onderdelen?: CaldavOnderdeel[];
   href: string;
   naam: string;
   kleur?: string;
@@ -241,7 +242,8 @@ export function kalendersUit(antwoorden: DavAntwoord[], basis: string): Gevonden
   const uit: GevondenKalender[] = [];
   for (const a of antwoorden) {
     if (!a.soorten.includes("calendar")) continue;
-    if (a.componenten.length && !a.componenten.some((c) => c === "VEVENT" || c === "VTODO")) continue;
+    const onderdelen = a.componenten.filter((c): c is CaldavOnderdeel => c === "VEVENT" || c === "VTODO");
+    if (a.componenten.length && !onderdelen.length) continue;
     const adres = volledigAdres(basis, a.href);
     if (!adres || uit.some((k) => k.href === adres)) continue;
     const href = adres.endsWith("/") ? adres : `${adres}/`;
@@ -255,7 +257,7 @@ export function kalendersUit(antwoorden: DavAntwoord[], basis: string): Gevonden
       }
     }
     const kleur = paletkleur(a.eigenschappen["calendar-color"]);
-    uit.push({ href, naam, ...(kleur ? { kleur } : {}) });
+    uit.push({ href, naam, ...(kleur ? { kleur } : {}), ...(onderdelen.length ? { onderdelen } : {}) });
   }
   return uit;
 }
@@ -549,16 +551,17 @@ export async function ontdek(stuur: Stuur, account: CaldavAccount): Promise<Gevo
 
 /** De afspraken van een periode en alle taken van één agenda. Een server zonder taken houdt de afspraken niet op. */
 export async function haalAfspraken(stuur: Stuur, account: CaldavAccount, kalender: Kalender, periode: { van: Date; tot: Date }): Promise<Afspraak[]> {
-  const url = kalender.caldav!.href;
+  const { href: url, onderdelen } = kalender.caldav!;
   const vraag = (inhoud: string) => vraagServer(stuur, account, { url, methode: "REPORT", diepte: "1", inhoud, inhoudstype: "application/xml" });
-  const afspraken = status(await vraag(reportVraag("VEVENT", periode)), 207);
-  const items = itemsUit(leesMultistatus(afspraken.tekst), afspraken.url);
-  try {
-    const taken = await vraag(reportVraag("VTODO"));
-    if (taken.status === 207) items.push(...itemsUit(leesMultistatus(taken.tekst), taken.url));
-  } catch {
-    // Geen taken op deze server.
-  }
+  const ophalen = async (soort: CaldavOnderdeel) => {
+    const antwoord = await vraag(reportVraag(soort, soort === "VEVENT" ? periode : undefined));
+    // Oudere koppelingen kennen de ondersteunde onderdelen nog niet.
+    if (!onderdelen && soort === "VTODO" && [405, 501].includes(antwoord.status)) return [];
+    status(antwoord, 207);
+    return itemsUit(leesMultistatus(antwoord.tekst), antwoord.url);
+  };
+  const gevraagde: CaldavOnderdeel[] = onderdelen?.length ? onderdelen : ["VEVENT", "VTODO"];
+  const items = (await Promise.all(gevraagde.map(ophalen))).flat();
   return afsprakenUit(kalender.id, items);
 }
 

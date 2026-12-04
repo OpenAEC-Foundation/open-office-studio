@@ -564,7 +564,7 @@ export default function Agenda(props: AgendaProps) {
     setCaldavOpen(false);
     accounts.current = [...accounts.current, account];
     if (!bewaarCaldavAccounts(accounts.current)) recent.current.melding(t("agenda.saveFailed"));
-    const erbij = gekozen.map((g) => ({ id: nieuwId(), naam: g.naam, ...(g.kleur ? { kleur: g.kleur } : {}), caldav: { account: account.id, href: g.href } }));
+    const erbij = gekozen.map((g) => ({ id: nieuwId(), naam: g.naam, ...(g.kleur ? { kleur: g.kleur } : {}), caldav: { account: account.id, href: g.href, ...(g.onderdelen ? { onderdelen: g.onderdelen } : {}) } }));
     zetKalenders([...kalendersRef.current, ...erbij]);
     for (const k of erbij) void inRij(() => haalRef.current(k.id, true));
   }

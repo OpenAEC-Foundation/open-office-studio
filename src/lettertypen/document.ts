@@ -45,7 +45,8 @@ async function documentNamen(bytes: Uint8Array, tijdslimiet: number): Promise<st
       worker.onmessage = (bericht: MessageEvent<string[]>) => klaar(bericht.data);
       worker.onerror = () => klaar([]);
       worker.onmessageerror = () => klaar([]);
-      worker.postMessage(bytes);
+      try { worker.postMessage(bytes); }
+      catch { klaar([]); }
     });
     return await binnenTijd(resultaat, tijdslimiet, []);
   } finally {
@@ -64,7 +65,7 @@ export async function documentLettertypen(
 ): Promise<DocumentLettertypen> {
   const [namen, systeemBekend] = await Promise.all([
     documentNamen(bytes, tijdslimiet),
-    binnenTijd(laadSysteemLettertypen().then((families) => families.length > 0), tijdslimiet, false),
+    binnenTijd(laadSysteemLettertypen().then((families) => families.length > 0, () => false), tijdslimiet, false),
   ]);
   const vervangingen = namen
     .map((naam) =>

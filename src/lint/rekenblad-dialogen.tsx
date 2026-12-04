@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { focusbare } from "../openaec-lint";
 import { formatGetal } from "../i18n/opmaak";
 import type { XlsxEditorApi } from "@betteroffice/xlsx-react";
 import {
@@ -30,7 +31,19 @@ export function Paneel({
   const id = useId();
   const paneel = useRef<HTMLElement>(null);
   useEffect(() => {
-    paneel.current?.querySelector<HTMLInputElement>("input")?.select();
+    const element = paneel.current;
+    if (!element) return;
+    const terug = document.activeElement;
+    const opties = focusbare(element);
+    const invoer = opties.find((e): e is HTMLInputElement => e instanceof HTMLInputElement &&
+      e.matches('input:not([type="checkbox"]):not([type="radio"])'));
+    const doel = invoer ?? opties[0];
+    doel?.focus();
+    invoer?.select();
+    return () => {
+      if (terug instanceof HTMLElement && terug.isConnected &&
+        (document.activeElement === document.body || element.contains(document.activeElement))) terug.focus();
+    };
   }, []);
   return createPortal(
     <section

@@ -110,6 +110,10 @@ export function schikObjecten(
   return uit;
 }
 
+function zelfdeKader(a: ShapeRect, b: ShapeRect) {
+  return a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
+}
+
 export async function pasObjectKadersToe(
   api: Pick<PptxEditorApi, "version" | "handle" | "applyEdits">,
   slideId: string,
@@ -129,14 +133,11 @@ export async function pasObjectKadersToe(
       rect.height <= 0
     )
       throw new Error(i18next.t("presentation:objects.invalid"));
-    const oud = verwacht?.get(id) ?? o.bron ?? o.rect;
-    if (
-      rect.x === o.rect.x &&
-      rect.y === o.rect.y &&
-      rect.width === o.rect.width &&
-      rect.height === o.rect.height
-    )
-      return [];
+    const huidig = o.bron ?? o.rect;
+    const oud = verwacht?.get(id) ?? huidig;
+    if (!zelfdeKader(oud, huidig)) throw new Error(i18next.t("presentation:objects.changed"));
+    if (zelfdeKader(rect, o.rect)) return [];
+    return [];
     return [
       {
         op: "setShapeRect" as const,

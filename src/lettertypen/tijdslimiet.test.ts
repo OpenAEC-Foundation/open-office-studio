@@ -128,3 +128,16 @@ it.each([256, 1024 * 1024])("breekt een vastgelopen inventaris van %i bytes af e
   expect(stop).toHaveBeenCalledOnce();
   expect(bytes.byteLength).toBe(grootte);
 });
+
+it("opent het blad ook als de systeemscan of de overdracht naar de inventarisworker faalt", async () => {
+  const stop = vi.fn();
+  vi.stubGlobal("Worker", class {
+    postMessage() { throw new DOMException("Transfer failed", "DataCloneError"); }
+    terminate = stop;
+  });
+  scan.mockRejectedValueOnce(new Error("System font registry unavailable"));
+  await expect(documentLettertypen(rekenblad())).resolves.toEqual({
+    namen: [], vervangingen: [], systeemBekend: false,
+  });
+  expect(stop).toHaveBeenCalledOnce();
+});
