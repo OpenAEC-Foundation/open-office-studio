@@ -210,7 +210,7 @@ def writer(driver, rapport, programma, bestand, doel):
         assert hashlib.sha256(bestand.read_bytes()).digest() == bronhash
 
 
-def presentatie(driver, programma, bestand, beeld, *, toets_opslaan_na_fout=False):
+def presentatie(driver, programma, bestand, beeld, *, toets_opslaan_na_fout=False, toets_geschiedenis=False):
     verwacht = lees_dia(bestand)
     assert verwacht[0] == ["2", "Title 1", "Een mooi woord"]
     canvas = '[data-testid="pptx-slide-canvas"]'
@@ -289,6 +289,16 @@ def presentatie(driver, programma, bestand, beeld, *, toets_opslaan_na_fout=Fals
             driver.screenshot(beeld.with_stem(beeld.stem + "-opslagfout"))
             raise RuntimeError(f"{lees_dia(bestand)!r}; verwacht {verwacht!r}. "
                                f"Appmelding: {driver.js('return document.body.innerText.slice(-650)')}") from fout
+        if toets_geschiedenis:
+            # Elke stap gaat door het werkelijke sneltoets- en schijfpad.
+            for toets, titel in [("z", "Een mooi woord"), ("y", "Een mooi ")]:
+                driver.toetsen(toets, ctrl=True)
+                wacht(lambda: driver.js("return !!document.querySelector('.office-tab.is-gewijzigd[aria-selected=true]')"),
+                      "De geschiedenisbewerking heeft de presentatie niet gewijzigd.")
+                driver.toetsen("s", ctrl=True)
+                verwacht[0][2] = titel
+                wacht(lambda: lees_dia(bestand) == verwacht and driver.js(gereed),
+                      f"De presentatie op schijf komt na Ctrl+{toets} niet overeen.")
         bewaarde_hash = hashlib.sha256(bestand.read_bytes()).hexdigest()
     with driver.open(programma, bestand, canvas):
         assert lees_dia(bestand) == verwacht
@@ -448,7 +458,8 @@ def main():
                 for i in range(3):
                     bestand = map_ / f"Dia {i}.pptx"
                     shutil.copyfile(bron, bestand)
-                    rapport["pptx"].append(presentatie(driver, programma, bestand, args.uit / f"dia-{i}-heropen.png"))
+                    rapport["pptx"].append(presentatie(driver, programma, bestand, args.uit / f"dia-{i}-heropen.png",
+                                                      toets_geschiedenis=(i == 2)))
                 bestand = map_ / "Opslagcontrole.pptx"
                 shutil.copyfile(bron, bestand)
                 rapport["pptxOpslagNaFout"] = presentatie(driver, programma, bestand,

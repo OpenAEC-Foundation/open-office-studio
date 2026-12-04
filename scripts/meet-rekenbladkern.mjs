@@ -56,24 +56,35 @@ if (!isMainThread) {
         value: 50004,
       });
     }
+    const viewportMs = [];
+    if (!workerData.formules) {
+      parentPort.postMessage({ stap: "scroll" });
+      const col = workerData.kolommen - 1;
+      for (let index = 0; index <= 10; index++) {
+        const row = Math.floor(((workerData.rijen - 1) * index) / 10);
+        const rect = h.cellRect(0, row, col);
+        const startFrame = performance.now();
+        const frame = h.displayList({
+          x: Math.max(0, rect.x - 800), y: Math.max(0, rect.y - 400),
+          width: 1200, height: 800,
+        });
+        viewportMs.push(Math.round(performance.now() - startFrame));
+        const grid = frame.grid;
+        assert.ok(grid && !frame.truncated, "Missing or incomplete viewport");
+        const visible = (target, indices, first, offsets) =>
+          indices ? indices.includes(target) : target >= first && target < first + offsets.length - 1;
+        assert.ok(visible(row, grid.rowIndices, grid.startRow, grid.rowOffsets), `Missing row ${row + 1}`);
+        assert.ok(visible(col, grid.colIndices, grid.startCol, grid.colOffsets), `Missing column ${col + 1}`);
+        const expected = h.cell(0, row, col).input;
+        assert.ok(frame.commands.some(c => c.op === "text" && c.text === expected), `Missing cell text ${expected}`);
+      }
+    }
     let bewerken = null;
     if (!workerData.formules && process.env.OOS_PRESTATIE_BEWERKEN === "1") {
       parentPort.postMessage({ stap: "edit-save-reopen" });
       const row = workerData.rijen - 1,
         col = workerData.kolommen - 1;
       const original = h.cell(0, row, col).input;
-      const frames = [];
-      for (let index = 0; index <= 10; index++) {
-        const rect = h.cellRect(0, Math.floor((row * index) / 10), col);
-        const began = performance.now();
-        h.displayList({
-          x: Math.max(0, rect.x - 800),
-          y: Math.max(0, rect.y - 400),
-          width: 1200,
-          height: 800,
-        });
-        frames.push(Math.round(performance.now() - began));
-      }
       const began = performance.now();
       h.editCell(0, row, col, "314159");
       assert.equal(h.cell(0, row, col).input, "314159");
@@ -92,13 +103,14 @@ if (!isMainThread) {
       const reopenMs = Math.round(performance.now() - reopening);
       assert.equal(h.cell(0, row, col).input, "314159");
       assert.equal(h.cell(0, 0, 0).input, "1");
-      bewerken = { editHistoryMs, saveMs, reopenMs, viewportMs: frames };
+      bewerken = { editHistoryMs, saveMs, reopenMs, viewportMs };
     }
     parentPort.postMessage({
       resultaat: {
         naam: workerData.naam,
         openMs: Math.round(openMs),
         tekenMs: Math.round(tekenMs),
+        viewportMs,
         herberekenMs: editMs === null ? null : Math.round(editMs),
         bewerken,
         rssBytes: process.memoryUsage().rss,

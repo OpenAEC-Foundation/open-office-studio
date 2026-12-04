@@ -276,7 +276,12 @@ interface Koppeling {
  * bestaande _Toc-bladwijzer.
  */
 function koppelKoppen(doc: WordDocument, koppen: Kop[], buiten: { start: number; eind: number } | null, markering: string | null = null): Koppeling[] {
-  const alineas = zoekAlle(doc.body, "p").filter((p) => !buiten || p.eind <= buiten.start || p.start >= buiten.eind);
+  const indexen = new Set(zoekAlle(doc.body, "sdt").filter(isInhoudSdt));
+  const alineas = zoekAlle(doc.body, "p").filter((p) => {
+    if (buiten && p.eind > buiten.start && p.start < buiten.eind) return false;
+    for (let ouder = p.ouder; ouder; ouder = ouder.ouder) if (indexen.has(ouder)) return false;
+    return true;
+  });
   // De tijdelijke cursor op een kop is geen deel van de gezochte koptekst.
   const perTekst = new Map<string, number[]>();
   alineas.forEach((p, index) => {
@@ -373,9 +378,10 @@ export function inhoudRegels(koppelingen: Koppeling[], o: InhoudOpties, breedte:
     .join("");
 }
 
-function inhoudBlok(regels: string, o: InhoudOpties, titelXml: string | null, sdtPr: string | null) {
+function inhoudBlok(regels: string, o: InhoudOpties, titelXml: string | null, sdtPr: string | null, naam?: string) {
   const titel = titelXml ?? (o.titel.trim() ? `<w:p><w:pPr><w:pStyle w:val="TOCHeading"/></w:pPr>${tekstRun(o.titel.trim())}</w:p>` : "");
-  const pr = sdtPr ?? `<w:sdtPr><w:docPartObj><w:docPartGallery w:val="Table of Contents"/><w:docPartUnique/></w:docPartObj></w:sdtPr>`;
+  const alias = naam ? `<w:alias w:val="${ontsnap(naam)}"/>` : "";
+  const pr = sdtPr ?? `<w:sdtPr>${alias}<w:docPartObj><w:docPartGallery w:val="Table of Contents"/><w:docPartUnique/></w:docPartObj></w:sdtPr>`;
   return `<w:sdt>${pr}<w:sdtContent>${titel}${regels}</w:sdtContent></w:sdt>`;
 }
 
@@ -388,10 +394,10 @@ function voorbereiden(doc: WordDocument, o: InhoudOpties) {
  * Voegt een inhoudsopgave in op de plek van de markering (of, zonder
  * markering, bovenaan het document).
  */
-export function voegInhoudsopgaveIn(bytes: Uint8Array, markering: string | null, koppen: Kop[], opties: InhoudOpties): Uint8Array {
+export function voegInhoudsopgaveIn(bytes: Uint8Array, markering: string | null, koppen: Kop[], opties: InhoudOpties, bronIndex?: { naam?: string }): Uint8Array {
   return metPakket(bytes, (pakket) => {
     let doc = openDocument(pakket);
-    if (vindInhoudsopgave(doc)) throw new PaginaFout(paginaTekst("errors.tocExists"));
+    if (!bronIndex && vindInhoudsopgave(doc)) throw new PaginaFout(paginaTekst("errors.tocExists"));
     voorbereiden(doc, opties);
     doc = openDocument(pakket);
     // Eerst bladwijzers op de koppen (de markering blijft daarbij staan).
@@ -405,7 +411,7 @@ export function voegInhoudsopgaveIn(bytes: Uint8Array, markering: string | null,
     if (markering && (!plek || plek.pad !== doc.pad)) throw new PaginaFout(paginaTekst("errors.tocBodyOnly"));
     const lijst = secties(doc);
     const sectie = plek ? lijst.find((s) => s.alinea && plek.alinea.start <= s.alinea.start) ?? lijst[lijst.length - 1] : lijst[0];
-    const blok = inhoudBlok(inhoudRegels(koppelingen, opties, tekstbreedte(sectie.el)), opties, null, null);
+    const blok = inhoudBlok(inhoudRegels(koppelingen, opties, tekstbreedte(sectie.el)), opties, null, null, bronIndex?.naam);
     if (plek && markering) pakket.schrijf(doc.pad, vervangMarkeringBlok(plek, markering, blok));
     else {
       const eerste = doc.body.kinderen.find((k): k is XmlElement => k.soort === "element");

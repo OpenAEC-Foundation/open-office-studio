@@ -15,8 +15,8 @@
   "patch": "rekenbladengine-lange-ketens.patch",
   "patchSha256": "c19d5e65df78b2bb831cd02536843eb71ff9d2079c6998da2bdc90f78b81e41b",
   "oorspronkelijkWasmSha256": "21bed8aaac3fe3832455b686084f69548ffed3859feffadc271d138962be9933",
-  "wasmSha256": "fd5548d904875eb331bfa6aa4c546f2c04cc588e0225168369b6f5eefee179c1",
-  "wasmBytes": 7794883,
+  "wasmSha256": "5ec2ba8b546a73d1f0bc72c5659608e8496dbbdc707b6358b234f889919bfeec",
+  "wasmBytes": 7797977,
   "stand": "Gerichte startup-optimalisaties voor #74 met gedeelde celopslag en bijgewerkte snapshot-tabeltest. De 100k×30-acceptatie en asynchrone hoofdeditor blijven openstaand.",
   "extraPatches": [
     {
@@ -218,6 +218,16 @@
     {
       "patch": "rekenbladengine-workday-weekend.patch",
       "patchSha256": "f1dd57179fc7f63d0e886c36d200ea3c9353080426bc47fc6403b690f8ac1c20"
+    },
+    {
+      "patch": "rekenbladengine-relative-row-input.patch",
+      "patchSha256": "bec484f09248c29ca639003b12925f24da488202bcd1c7fd38fde24d26814c7e",
+      "tests": [
+        {
+          "pakket": "betteroffice-xlsx",
+          "lib": "current_row_shorthand_respects_excel_tokens_and_the_sheet_boundary"
+        }
+      ]
     }
   ],
   "bouwRun": "https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/42810493600",

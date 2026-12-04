@@ -86,7 +86,8 @@ async function controleer(a: Uint8Array, b: Uint8Array) {
   expect(uit.ok, JSON.stringify(uit.meldingen)).toBe(true);
   if (!uit.ok) throw new Error("Comparison refused");
   expect(uit.verschillen).toBeGreaterThan(0);
-  expect(uit.wijzigingen.every((w) => "opmaak" in w && w.opmaak)).toBe(true);
+  const wijzigingen = uit.wijzigingen.filter(w => "opmaak" in w);
+  expect(wijzigingen).toHaveLength(uit.verschillen);
   expect(heeftWijzigingen(uit.bytes)).toBe(true);
   const s = await createYrsSession();
   let heropend: Uint8Array;
@@ -120,7 +121,7 @@ async function controleer(a: Uint8Array, b: Uint8Array) {
     expect(hash(resultaat.bytes(naam)!)).toBe(hash(bron.bytes(naam)!));
   expect(hash(a)).toBe(ha);
   expect(hash(b)).toBe(hb);
-  return uit;
+  return { ...uit, wijzigingen };
 }
 
 describe("directe tekenopmaak vergelijken (#297, onderdeel van #57)", () => {

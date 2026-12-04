@@ -1,0 +1,195 @@
+--- a/crates/betteroffice-xlsx/src/workbook.rs
++++ b/crates/betteroffice-xlsx/src/workbook.rs
+@@ -11,6 +11,7 @@
+ #[cfg(test)]
+ mod selection_format_performance_tests;
+ mod geometry;
++mod row_input;
+ mod recovery;
+ mod rich_text;
+ #[cfg(test)]
+@@ -4646,8 +4647,11 @@
+         .styles
+         .resolved_format(Some(style.unwrap_or(0)))
+         .number_format;
+-    let (parsed, inferred) =
++    let (mut parsed, inferred) =
+         xlsx_ops::parse_input_with_context(input, number_format, workbook.date_system, now_serial);
++    if let xlsx_ops::ParsedInput::Formula(ref mut formula) = parsed {
++        row_input::expand(formula, cell.row);
++    }
+     let mut state = xlsx_ops::cell_state_from_parsed(input, parsed);
+     state.style = written_cell_style(workbook, sheet, cell, input.is_empty());
+     let format = inferred.map(|id| {
+@@ -4695,13 +4699,16 @@
+         .styles
+         .resolved_format(Some(style.unwrap_or(0)))
+         .number_format;
+-    let (parsed, inferred) = xlsx_ops::parse_input_in_locale(
++    let (mut parsed, inferred) = xlsx_ops::parse_input_in_locale(
+         input,
+         number_format,
+         workbook.date_system,
+         now_serial,
+         locale,
+     );
++    if let xlsx_ops::ParsedInput::Formula(ref mut formula) = parsed {
++        row_input::expand(formula, cell.row);
++    }
+     let mut state = xlsx_ops::cell_state_from_parsed(input, parsed);
+     state.style = written_cell_style(workbook, sheet, cell, input.is_empty());
+     let format = inferred.map(|pattern| Op::SetRangeNumberFormat {
+--- /dev/null
++++ b/crates/betteroffice-xlsx/src/workbook/row_input.rs
+@@ -0,0 +1,151 @@
++//! Expand current-row references only when a user enters a formula. Files
++//! and the calculation engine always see ordinary relative A1 references.
++use xlsx_model::{CellRef, MAX_ROWS};
++
++fn identifier(c: char) -> bool {
++    c.is_alphanumeric() || matches!(c, '_' | '.' | '\\' | '$')
++}
++
++fn row_offset(s: &str) -> Option<(usize, i64)> {
++    let b = s.as_bytes();
++    if b.get(..3).is_some_and(|p| p.eq_ignore_ascii_case(b"row")) {
++        return Some((3, 0));
++    }
++    let rest = s.strip_prefix('(')?;
++    let end = rest.bytes().take(64).position(|c| c == b')')?;
++    let expression = rest[..end].trim();
++    if !expression.as_bytes().get(..3)?.eq_ignore_ascii_case(b"row") {
++        return None;
++    }
++    let operand = expression[3..].trim();
++    if operand.is_empty() {
++        return Some((end + 2, 0));
++    }
++    let sign = match operand.as_bytes()[0] {
++        b'+' => 1,
++        b'-' => -1,
++        _ => return None,
++    };
++    let digits = operand[1..].trim();
++    if digits.is_empty() || !digits.bytes().all(|c| c.is_ascii_digit()) {
++        return None;
++    }
++    let offset = digits.parse::<u32>().ok()?;
++    Some((end + 2, sign * i64::from(offset)))
++}
++
++pub(super) fn expand(formula: &mut String, row: u32) {
++    if !formula.contains('@') {
++        return;
++    }
++    let bytes = formula.as_bytes();
++    let mut quote = None;
++    let mut brackets = 0usize;
++    let mut output = String::new();
++    let mut copied = 0;
++    let mut i = 0;
++    while i < bytes.len() {
++        let c = bytes[i];
++        i += 1;
++        if let Some(q) = quote {
++            if c == q {
++                if bytes.get(i) == Some(&q) {
++                    i += 1;
++                } else {
++                    quote = None;
++                }
++            }
++            continue;
++        }
++        if brackets > 0 {
++            if c == b'[' {
++                brackets += 1;
++            }
++            if c == b']' {
++                brackets -= 1;
++            }
++            continue;
++        }
++        match c {
++            b'"' | b'\'' => {
++                quote = Some(c);
++                continue;
++            }
++            b'[' => {
++                brackets = 1;
++                continue;
++            }
++            b'@' => {}
++            _ => continue,
++        }
++        let end_col = i - 1;
++        let mut start = end_col;
++        while start > 0 && bytes[start - 1].is_ascii_alphabetic() {
++            start -= 1;
++        }
++        let col = &formula[start..end_col];
++        if col.is_empty() || col.len() > 3 || CellRef::parse_a1(&format!("{}1", col.to_ascii_uppercase())).is_err() {
++            continue;
++        }
++        let reference = if start > 0 && bytes[start - 1] == b'$' {
++            start - 1
++        } else {
++            start
++        };
++        if formula[..reference]
++            .chars()
++            .next_back()
++            .is_some_and(identifier)
++        {
++            continue;
++        }
++        let Some((length, offset)) = row_offset(&formula[i..]) else {
++            continue;
++        };
++        let end = i + length;
++        if formula[end..].chars().next().is_some_and(identifier) {
++            continue;
++        }
++        output.push_str(&formula[copied..reference]);
++        let target = i64::from(row) + 1 + offset;
++        if (1..=i64::from(MAX_ROWS)).contains(&target) {
++            output.push_str(&formula[reference..end_col].to_ascii_uppercase());
++            output.push_str(&target.to_string());
++        } else {
++            output.push_str("#REF!");
++        }
++        copied = end;
++        i = end;
++    }
++    if copied > 0 {
++        output.push_str(&formula[copied..]);
++        *formula = output;
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    #[test]
++    fn current_row_shorthand_respects_excel_tokens_and_the_sheet_boundary() {
++        for (src, row, expected) in [
++            ("A@row+$B@(row - 1)+c@(ROW+2)", 4, "A5+$B4+C7"),
++            ("'A@row'!B@row&\"A@row\"", 1, "'A@row'!B2&\"A@row\""),
++            (
++                "T[[#Data],[A@row]]+A@(row - 2)",
++                0,
++                "T[[#Data],[A@row]]+#REF!",
++            ),
++            ("XFD@(row+1)+XFE@row", MAX_ROWS - 1, "#REF!+XFE@row"),
++            (
++                "Project_A@row+ÅA@row+A@rowing+A@(row*2)",
++                0,
++                "Project_A@row+ÅA@row+A@rowing+A@(row*2)",
++            ),
++        ] {
++            let mut formula = src.to_owned();
++            expand(&mut formula, row);
++            assert_eq!(formula, expected);
++        }
++    }
++}

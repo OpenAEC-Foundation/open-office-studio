@@ -500,7 +500,7 @@ export function TekstBewerken({
       // Een tabel (zoals een kopie uit Rekenblad) wordt een echte tabel, niet
       // tabgescheiden tekst; de engine plakt dan niet zelf.
       const cellen = !alsTekst && html ? tabelUitKlembord(html) : null;
-      if (cellen && kanTabelPlakken(ref)) {
+      if (cellen && kanTabelPlakken(ref, Math.max(...cellen.map(rij => rij.length)))) {
         e.preventDefault();
         e.stopImmediatePropagation();
         void plakTabel(ref, cellen).catch(fout);

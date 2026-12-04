@@ -9,6 +9,9 @@ import { bereidOpenen } from "../src/import/openen";
 import { bewaarInFormaat, standaardKeuze } from "../src/export/bewaar";
 import { converteer } from "../src/formaten";
 
+import { leesInhoudsopgave, werkInhoudsopgaveBij } from "../src/tekst/pagina/inhoudsopgave";
+import { attr, leesXml, zoekAlle, tekstVan } from "../src/grafieken/xml";
+
 const bin = process.env.OPENAEC_ODF_TEST_BIN;
 const ns = "urn:oasis:names:tc:opendocument:xmlns:";
 const families = { ods: "spreadsheet", odt: "text", odp: "presentation" };
@@ -62,7 +65,7 @@ async function open(ext, data) {
   expect(bestand.exportFormaat).toBe(ext);
   return bestand.bytes;
 }
-async function bewaar(ext, editor, data) {
+async function bewaar(ext, editor, data, bestandsnaam = "saved") {
   const keuze = standaardKeuze(editor, "Document." + ext, ext);
   expect(keuze.route).toBe("native-odf");
   opgeslagen = undefined;
@@ -73,7 +76,7 @@ async function bewaar(ext, editor, data) {
   if (process.env.OPENAEC_ODF_TEST_OUTPUT) {
     await mkdir(process.env.OPENAEC_ODF_TEST_OUTPUT, { recursive: true });
     await writeFile(
-      process.env.OPENAEC_ODF_TEST_OUTPUT + "/saved." + ext,
+      process.env.OPENAEC_ODF_TEST_OUTPUT + "/" + bestandsnaam + "." + ext,
       opgeslagen,
     );
   }
@@ -155,6 +158,50 @@ describe.skipIf(!bin)("Desktop OpenDocument zonder conversieprogramma", () => {
     expect(opnieuw.package.document.content[0].content[0].content[0].text).toBe(
       "Edited paragraph",
     );
+  });
+
+  it("ODT reopens an editable outline index with its title, position, levels and updated page labels", async () => {
+    const source = fixture("odt", `<text:p>Before the index</text:p>
+      <text:table-of-content text:name="Contents"><text:table-of-content-source text:outline-level="2">
+      <text:index-title-template>Contents</text:index-title-template>
+      <text:table-of-content-entry-template text:outline-level="2" text:style-name="Level2"><text:index-entry-link-start/><text:index-entry-text/><text:index-entry-tab-stop xmlns:style="${ns}style:1.0" style:type="right" style:leader-char="."/><text:index-entry-page-number/><text:index-entry-link-end/></text:table-of-content-entry-template>
+      </text:table-of-content-source><text:index-body><text:index-title text:name="Title"><text:p>Contents</text:p></text:index-title>
+      <text:p text:style-name="Level2">Transport<text:tab/>iv</text:p></text:index-body></text:table-of-content>
+      <text:h text:outline-level="2">Transport</text:h><text:p>After the index</text:p>`);
+    const opened = await open("odt", source);
+    expect(leesInhoudsopgave(opened)).toMatchObject({ titel: "Contents", niveaus: 2, hyperlinks: true, opvulteken: "punt" });
+    const updated = werkInhoudsopgaveBij(opened, [{ tekst: "Transport", niveau: 2, pagina: "vii" }], "paginas");
+    expect(updated.gewijzigd).toBe(true);
+    const saved = await bewaar("odt", "docx", updated.bytes, "outline-index");
+    const content = strFromU8(unzipSync(saved)["content.xml"]);
+    const root = leesXml(content);
+    const index = zoekAlle(root, "table-of-content");
+    expect(index).toHaveLength(1);
+    expect(content.indexOf("Before the index")).toBeLessThan(index[0].start);
+    expect(content.indexOf("After the index")).toBeGreaterThan(index[0].eind);
+    expect(tekstVan(zoekAlle(index[0], "index-body")[0])).toContain("Transportvii");
+    const link = attr(zoekAlle(index[0],"a")[0], "href");
+    expect(link).toMatch(/^#_Toc/);
+    const targets = zoekAlle(root,"bookmark").concat(zoekAlle(root,"bookmark-start")).map(e => attr(e,"name"));
+    expect(targets).toContain(link.slice(1));
+    expect(content).not.toContain("OOSTOC");
+    const reopened = await open("odt",saved);
+    expect(leesInhoudsopgave(reopened)).toEqual(leesInhoudsopgave(opened));
+    expect(strFromU8(unzipSync(reopened)["word/document.xml"])).toContain("vii");
+  });
+
+  it("keeps both outline indexes in place when an external ODT has two", async () => {
+    const index = (name,label) => `<text:table-of-content text:name="${name}"><text:table-of-content-source text:outline-level="1">
+      <text:index-title-template>${name}</text:index-title-template></text:table-of-content-source><text:index-body><text:p>${label}<text:tab/>1</text:p></text:index-body></text:table-of-content>`;
+    const src = fixture("odt", index("First index","Alpha") + '<text:h text:outline-level="1">Alpha</text:h>' + index("Second index","Beta") + '<text:h text:outline-level="1">Beta</text:h>');
+    const opened = await open("odt",src);
+    const saved = await bewaar("odt","docx",opened,"two-indexes");
+    const indexes = zoekAlle(leesXml(strFromU8(unzipSync(saved)["content.xml"])),"table-of-content");
+    expect(indexes).toHaveLength(2);
+    expect(indexes.map(i => attr(i,"name"))).toEqual(["First index","Second index"]);
+    expect(indexes.map(i => tekstVan(zoekAlle(i,"index-title-template")[0]))).toEqual(["First index","Second index"]);
+    const reopened = await open("odt",saved);
+    expect(zoekAlle(leesXml(strFromU8(unzipSync(reopened)["word/document.xml"])),"docPartGallery").filter(g => attr(g,"val")==="Table of Contents")).toHaveLength(2);
   });
 
   it("ODP bewaart de gewijzigde diatekst in Presentation", async () => {

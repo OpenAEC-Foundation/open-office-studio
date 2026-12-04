@@ -41,6 +41,8 @@ import {
 import { leesStijlen } from "../stijlen/stijlenxml";
 import { importeerDocumentStijlen } from "../stijlen/beheer";
 
+import { bereidDocxInhoud, bereidOdtInhoud, herstelDocxInhoud, schrijfOdtInhoud, type InhoudOverdracht } from "./odt-inhoud";
+
 const W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
 const O = "urn:oasis:names:tc:opendocument:xmlns:text:1.0";
 const META = "OpenOfficeStudio/Writer.json",
@@ -86,6 +88,7 @@ export interface WriterConversie {
   van: string;
   naar: string;
   bewaar?: Bewaar;
+  inhoud?: InhoudOverdracht[];
   bibliotheek?: Uint8Array;
   odf?: Record<string, Uint8Array>;
 }
@@ -290,6 +293,19 @@ export async function voorWriterConversie(
   const uit: WriterConversie = { bytes, van, naar };
   if (["odt", "ott"].includes(van) && naar === "docx") {
     const z = zipOpen(bytes);
+    if (z["content.xml"]) {
+      let xml = strFromU8(z["content.xml"]);
+      const inhoud: InhoudOverdracht[] = [];
+      let toc;
+      while ((toc = bereidOdtInhoud(xml))) {
+        inhoud.push(toc.inhoud);
+        xml = toc.xml;
+      }
+      if (inhoud.length) {
+        uit.bytes = zipBewaar({ ...z, "content.xml": strToU8(xml) });
+        uit.inhoud = inhoud;
+      }
+    }
     if (!z[META] || !z[LIB]) return uit;
     if (z[META].length > 8 * 1024 * 1024 || z[LIB].length > 32 * 1024 * 1024)
       throw new Error("Writer preservation data exceeds its limit");
@@ -459,8 +475,12 @@ export async function voorWriterConversie(
       tekst: `<${el.naam}${attrTekst(el.attrs)}>${tekst}</${el.naam}>`,
     });
   z.schrijf(doc.pad, vervang(doc.xml, wijzigingen));
+  const inhoud: InhoudOverdracht[] = [];
+  let toc;
+  while ((toc = bereidDocxInhoud(z))) inhoud.push(toc);
   return {
     ...uit,
+    inhoud,
     bytes: z.inpakken(),
     bewaar,
     bibliotheek: stijlBibliotheek(bytes),
@@ -625,6 +645,17 @@ export async function naWriterConversie(
   vooraf: WriterConversie,
   bytes: Uint8Array,
 ): Promise<Uint8Array> {
+  if (vooraf.inhoud?.length) {
+    if (vooraf.naar === "docx") {
+      for (const inhoud of vooraf.inhoud) bytes = herstelDocxInhoud(bytes, inhoud);
+    } else {
+      const odt = zipOpen(bytes);
+      let xml = strFromU8(odt["content.xml"]);
+      for (const inhoud of vooraf.inhoud) xml = schrijfOdtInhoud(xml, inhoud);
+      odt["content.xml"] = strToU8(xml);
+      bytes = zipBewaar(odt);
+    }
+  }
   const b = vooraf.bewaar;
   if (!b || !vooraf.bibliotheek) return bytes;
   if (vooraf.van === "docx") {
