@@ -1,0 +1,75 @@
+{
+  "status": "BOUNDED_C_LOOP_1_5_SECOND_BUDGET_BLOCKED_BY_ACTUAL_ACQUISITION_TIMINGS",
+  "sourceZipSha256": "4072ec3939cca755f761d720076ea61b59e76fd3c9662aaef03c8e4255cac74f",
+  "commands": [
+    {
+      "command": 41,
+      "member": "mac496-native-proof/commands/command-041.json",
+      "bytes": 880,
+      "sha256": "dadd0cddce72c56b0e197255f070068df40f7b3df6e606254cb79aff86173425",
+      "startedUTCSeconds": 1796378109.141333,
+      "completedUTCSeconds": 1796378109.7349539,
+      "elapsedSeconds": 0.593620777130127
+    },
+    {
+      "command": 42,
+      "member": "mac496-native-proof/commands/command-042.json",
+      "bytes": 846,
+      "sha256": "edf8b5f07986b523a0e832494e534d8121115af33b055c93f97103959a6ee111",
+      "startedUTCSeconds": 1796378109.745415,
+      "completedUTCSeconds": 1796378110.115551,
+      "elapsedSeconds": 0.370136022567749
+    },
+    {
+      "command": 43,
+      "member": "mac496-native-proof/commands/command-043.json",
+      "bytes": 956,
+      "sha256": "bf53d9295d753c923968caa49002e6432f21415ffa1c4c41d36ef8a88a6c8c6b",
+      "startedUTCSeconds": 1796378110.122338,
+      "completedUTCSeconds": 1796378112.345887,
+      "elapsedSeconds": 2.2235488891601562
+    },
+    {
+      "command": 45,
+      "member": "mac496-native-proof/commands/command-045.json",
+      "bytes": 880,
+      "sha256": "6b94535a4c0e81921849943174bc8131bd79dcfee7bd567c34c7bd3360ea128c",
+      "startedUTCSeconds": 1796378114.176374,
+      "completedUTCSeconds": 1796378114.7496161,
+      "elapsedSeconds": 0.5732421875
+    },
+    {
+      "command": 46,
+      "member": "mac496-native-proof/commands/command-046.json",
+      "bytes": 846,
+      "sha256": "38bbef406b2933164144d997874506b9ca6c9a1e8f652e1191b8c5c47e4770a5",
+      "startedUTCSeconds": 1796378114.758265,
+      "completedUTCSeconds": 1796378114.926753,
+      "elapsedSeconds": 0.1684880256652832
+    },
+    {
+      "command": 47,
+      "member": "mac496-native-proof/commands/command-047.json",
+      "bytes": 956,
+      "sha256": "a77a54230014bb350854d9aa29340bbe37094de6564381ebade573e5a072c17b",
+      "startedUTCSeconds": 1796378114.927531,
+      "completedUTCSeconds": 1796378117.136859,
+      "elapsedSeconds": 2.2093279361724854
+    }
+  ],
+  "acquisitions": [
+    {
+      "original": "021.png",
+      "exactOCR": true,
+      "elapsedSeconds": 3.2045538425445557
+    },
+    {
+      "original": "024.png",
+      "exactOCR": false,
+      "elapsedSeconds": 2.9604849815368652
+    }
+  ],
+  "proposedBudgetSeconds": 1.5,
+  "finding": "Both completed original OCR commands alone exceed1.5s, before considering fresh AX and capture. Enforcing1.5s total from first acquisition start would reject even the first correct021 frame. No evidence that this runtime can complete a qualifying acquisition under1.5s.",
+  "decision": "Coordinator assessment required; no silent budget extension, runtime edit, host or retry."
+}
