@@ -9,7 +9,7 @@ from frappe.core.doctype.user.user import generate_keys
 from frappe.utils.file_manager import save_file
 
 site = "office.test"
-frappe.init(site=site, sites_path=str(Path("sites").resolve()))
+frappe.init(site=site, sites_path=str(Path.cwd()))
 try:
     frappe.connect()
     frappe.set_user("Administrator")

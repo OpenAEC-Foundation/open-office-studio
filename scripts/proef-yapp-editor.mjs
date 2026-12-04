@@ -53,6 +53,7 @@ async function open(id) {
     }
     const result = await transport(path, init);
     const bytes = Buffer.from(await result.arrayBuffer());
+    if (!result.ok) console.error("Y-app", r.method(), path.split("?")[0], result.status);
     if (path === prefix + "save_file" && result.ok) copyId = JSON.parse(bytes).message.name;
     await route.fulfill({ status: result.status, body: bytes });
   });
@@ -66,7 +67,7 @@ async function open(id) {
     if (ready) return page;
     await new Promise(resolve => setTimeout(resolve, 100));
   }
-  throw new Error("Writer did not open the attachment");
+  throw new Error("Writer did not open the attachment: " + (await page.getByRole("alert").allTextContents()).join(" ").slice(0, 300));
 }
 try {
   const a = await open(client.id);

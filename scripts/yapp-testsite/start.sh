@@ -39,7 +39,7 @@ inside bench new-site office.test --mariadb-user-host-login-scope='%' --db-root-
 inside bench use office.test
 docker cp public/templates/nieuw.docx "$app:/tmp/office-source.docx"
 docker cp scripts/yapp-testsite/fixture.py "$app:/tmp/office-fixture.py"
-inside env/bin/python /tmp/office-fixture.py
+docker exec -w /home/frappe/frappe-bench/sites "$app" ../env/bin/python /tmp/office-fixture.py
 docker exec -d -w /home/frappe/frappe-bench "$app" bench serve --port 8000 --noreload
 docker exec "$app" cat /tmp/office-client.json > "$base/client.json"
 port=$(docker port "$app" 8000/tcp | cut -d: -f2)
