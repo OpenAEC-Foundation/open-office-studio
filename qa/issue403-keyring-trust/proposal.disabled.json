@@ -1,0 +1,78 @@
+{
+  "schema": "issue403-keyring-opt-in-proposal-v1",
+  "executionApproved": false,
+  "reviewApproved": false,
+  "allocationApproved": false,
+  "controllerWired": false,
+  "liveRequest": {
+    "keyringTrust": null,
+    "nonce": null,
+    "issuedAtMs": null,
+    "startedAtMs": null,
+    "startNotAfterMs": null,
+    "harnessSource": null
+  },
+  "futureRequiredOptInLiteral": {
+    "approved": true,
+    "mode": "ubuntu-keyring-2021.03.26-exact-payload-private-copy",
+    "policySha256": "6e653801d3df599af2d25155d878e0847c4ac58ba533e68510a9841641a8f0a8"
+  },
+  "baselineConsumer": {
+    "source": "15691df508a98f0bc3d7ff087d175f288f2e9473",
+    "manifestSha256": "bc438ca8ca44ac7f6dbaf7eff9d6778756163de5e03c32320990ad0df4602ff0",
+    "legacyControllerSha256": "a6b99815655d3cad39f887d06685b3c756dd15ca26e9dd137e04bda185901ff4"
+  },
+  "sameResearchSource": "b1b1d85c6f428fdbdf25763aea6f4bfe56ac174e",
+  "sameCompiledDEBSha256": "d1b95823ccecf02e54cef46a2ed14cccd50a906a45c58d2a36c286008a8638c3",
+  "sameCompiledELFSha256": "5678d06ccbab32ae5b7baaba753cf26630f381d36e69d57a69d68c549a678bae",
+  "sameOriginalProducer": {
+    "run": 47318665402,
+    "job": 144992181168,
+    "attempt": 1,
+    "artifact": 15833121505,
+    "wholeZipSha256": "c7151332e38fb254d1190c25607255d92e8d4dc97b953abf15c8c41cfaf15c09"
+  },
+  "proposedBefore75MBTransfer": [
+    "Validate root fresh authority, policy literal, Ubuntu22 host and all frozen inputs. No absent/unknown mode falls into the opt-in lane.",
+    "Within unchanged7-minute prep collect bounded raw package/status/version/architecture, dpkg verification exit/stdout/stderr, and exact package-owner search. No apt/install command yet.",
+    "Read only the exact root-owned nonsymlink stock file via O_NOFOLLOW, bounded7399+1 bytes, matching before/openFD/after metadata and exact realpath; require the independently published SHA and exact2021.03.26/all package facts. Only source modes0644 or observed0777 are listed; other modes fail.",
+    "Use existing exclusive create_scope in a previously absent own apt-<freshnonce> directory, no reuse; create public Signed-By copy0644. Require the exact new755 directory/current runner owner, regular nonsymlink copy, stable opened FD, exact source/published SHA. The source and global directories are never chmodded or rewritten. Retain all facts.",
+    "Only then perform the existing producer API/wholeZIP/DEB/source/installed/running binding. No app rebuild. Before each effective-config/update/policy/install operation requalify the private key copy and existing complete own APT source/list/cache/security binding. Normal HTTPS/GPG/date checks remain strict.",
+    "Continue exactly the two existing native arms, GET2170/module716, unchanged fullstack/zeroLoss/lifetime/independentOOXML, normalquit/newPID. First qualified failure stops; no retry or automatic alternative trust lane."
+  ],
+  "futureReadOnlyPackageArgv": [
+    [
+      "dpkg-query",
+      "-W",
+      "-f",
+      "${Package} ${db:Status-Status} ${Version} ${Architecture}\n",
+      "ubuntu-keyring"
+    ],
+    [
+      "dpkg",
+      "--verify",
+      "ubuntu-keyring"
+    ],
+    [
+      "dpkg-query",
+      "--search",
+      "/usr/share/keyrings/ubuntu-archive-keyring.gpg"
+    ]
+  ],
+  "budgetMinutesUnchanged": {
+    "prep": 7,
+    "work": 22,
+    "cleanup": 27,
+    "upload": 30
+  },
+  "actual403Cause": "OPEN",
+  "original473330Predicate": "UNKNOWN; no retroactive mode claim",
+  "legacyStrictModeUnchanged": true,
+  "existingConsumerFilesUnchanged": true,
+  "pending": [
+    "Same independent reviewer must qualify publication/package/policy/helper negatives.",
+    "After policy review, a separate exact consumer wiring/freeze and negative checks must be reviewed before root allocation. This proposal is not an executable consumer.",
+    "Linux O_NOFOLLOW/FD/copy modes and actual effective APT/GPG checks remain NOT_RUN for this opt-in proposal.",
+    "No automatic full consumer or authority follows from infra SUCCESS or exact published bytes."
+  ]
+}
