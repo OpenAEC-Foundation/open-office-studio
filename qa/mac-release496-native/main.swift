@@ -94,7 +94,10 @@ final class MaxReadinessLedger {
         let markerAlreadyPresent=try maxMarkerPresent(marker)
         try C1NativeInput.require(!markerAlreadyPresent,"Existing exclusive Maximize marker")
         // Duplicate preparation numbers are not a way to reset the three-call quota.
+        let preparationAlreadyPresent=try maxMarkerPresent(directory)
+        try C1NativeInput.require(!preparationAlreadyPresent,"Existing Maximize preparation number")
         try FileManager.default.createDirectory(at:directory,withIntermediateDirectories:false)
+        try C1NativeInput.require(C1NativeInput.canonical(directory.path).path==directory.path,"Unknown Maximize ledger directory")
         self.marker=marker;self.directory=directory;self.deadline=end;self.expected=expected;self.request=request
         self.state=["identity":expected,"attempt":attempt,"launchStartedUTCSeconds":start,"launchDeadlineUTCSeconds":end,
             "phase":"maximize.pre.anchor","markerExistsBefore":false,"markerCreated":false,"markerPresent":false,

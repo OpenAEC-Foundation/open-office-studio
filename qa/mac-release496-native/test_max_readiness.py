@@ -129,6 +129,8 @@ class Readiness(unittest.TestCase):
         self.assertEqual(main.count('AXUIElementPerformAction(target,'),1)
         self.assertLess(main.index('write(to:ledger.marker,options:.withoutOverwriting)'),main.index('AXUIElementPerformAction(target,'))
         self.assertIn('case "maximize-prepared-step"',main);self.assertNotIn('case "maximize-once"',main)
+        self.assertIn('!preparationAlreadyPresent,"Existing Maximize preparation number"',main)
+        self.assertIn('canonical(directory.path).path==directory.path',main)
         self.assertIn('if !required && (error == .attributeUnsupported || error == .noValue) { return nil }',swift)
         self.assertIn('throw C1AXReadFailure(error:error,attribute:name,context:context)',swift)
         self.assertIn('AXUIElementSetMessagingTimeout(e, 0.05)',swift)
