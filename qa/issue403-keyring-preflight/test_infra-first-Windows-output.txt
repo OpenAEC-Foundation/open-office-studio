@@ -1,0 +1,56 @@
+test_actual_capture_refuses_old_three_MiB_per_stream_model (__main__.InfraTests.test_actual_capture_refuses_old_three_MiB_per_stream_model) ... ok
+test_changed_identity_at_signal_is_refused (__main__.InfraTests.test_changed_identity_at_signal_is_refused) ... ok
+test_exact_complete_output_incremental_prefix_and_full_hash (__main__.InfraTests.test_exact_complete_output_incremental_prefix_and_full_hash) ... ok
+test_expired_closure_never_signals_or_claims_closed (__main__.InfraTests.test_expired_closure_never_signals_or_claims_closed) ... ok
+test_foreign_uid_is_never_signalled (__main__.InfraTests.test_foreign_uid_is_never_signalled) ... ok
+test_leader_PID_reuse_and_wrong_session_are_not_owned (__main__.InfraTests.test_leader_PID_reuse_and_wrong_session_are_not_owned) ... ok
+test_leader_exit_child_still_alive_is_not_vacuous_closed (__main__.InfraTests.test_leader_exit_child_still_alive_is_not_vacuous_closed) ... ERROR
+test_leader_exit_zero_child_alive_requires_TERM_then_KILL_and_recheck (__main__.InfraTests.test_leader_exit_zero_child_alive_requires_TERM_then_KILL_and_recheck) ... ERROR
+test_timeout_without_eof_never_claims_full_hash_or_complete (__main__.InfraTests.test_timeout_without_eof_never_claims_full_hash_or_complete) ... ok
+test_total_across_all_commands_is_bounded (__main__.InfraTests.test_total_across_all_commands_is_bounded) ... ok
+test_unknown_scan_is_not_empty_group_evidence (__main__.InfraTests.test_unknown_scan_is_not_empty_group_evidence) ... ok
+
+======================================================================
+ERROR: test_leader_exit_child_still_alive_is_not_vacuous_closed (__main__.InfraTests.test_leader_exit_child_still_alive_is_not_vacuous_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\alper\Desktop\Documents\ChatGPT\code slaafjes\work\oos-consumer403-existing-deb-20261204\qa\issue403-keyring-preflight\test_infra.py", line 44, in test_leader_exit_child_still_alive_is_not_vacuous_closed
+    ops=FakeOps('residual');row,groups,_=self.run_row(ops,closure=1400);self.assertFalse(groups[0]['closed']);self.assertFalse(row['complete']);self.assertEqual(groups[0]['refusal'],'closure deadline');self.assertEqual(ops.signals,[int(signal.SIGTERM),int(signal.SIGKILL)])
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alper\Desktop\Documents\ChatGPT\code slaafjes\work\oos-consumer403-existing-deb-20261204\qa\issue403-keyring-preflight\test_infra.py", line 28, in run_row
+    out=pathlib.Path(t);groups=[];row=run_command(['pure-fake-dpkg'],out,0,work,closure,groups,budget or {'retained':0},ops);files={p.name:p.read_bytes() for p in out.iterdir()};return row,groups,files
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alper\Desktop\Documents\ChatGPT\code slaafjes\work\oos-consumer403-existing-deb-20261204\qa\issue403-keyring-preflight\infra.py", line 120, in run_command
+    close_group(group,ops,closure)
+  File "C:\Users\alper\Desktop\Documents\ChatGPT\code slaafjes\work\oos-consumer403-existing-deb-20261204\qa\issue403-keyring-preflight\infra.py", line 39, in close_group
+    accepted=ops.signal_owned(group,row,sig,deadline);group['signals'].append({'identity':row,'signal':int(sig),'accepted':accepted})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alper\Desktop\Documents\ChatGPT\code slaafjes\work\oos-consumer403-existing-deb-20261204\qa\issue403-keyring-preflight\test_infra.py", line 22, in signal_owned
+    if sig==signal.SIGKILL and self.mode=='child':self.killed=True
+            ^^^^^^^^^^^^^^
+AttributeError: module 'signal' has no attribute 'SIGKILL'. Did you mean: 'SIGILL'?
+
+======================================================================
+ERROR: test_leader_exit_zero_child_alive_requires_TERM_then_KILL_and_recheck (__main__.InfraTests.test_leader_exit_zero_child_alive_requires_TERM_then_KILL_and_recheck)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\alper\Desktop\Documents\ChatGPT\code slaafjes\work\oos-consumer403-existing-deb-20261204\qa\issue403-keyring-preflight\test_infra.py", line 42, in test_leader_exit_zero_child_alive_requires_TERM_then_KILL_and_recheck
+    ops=FakeOps('child');row,groups,_=self.run_row(ops);self.assertEqual(row['exit'],0);self.assertEqual(ops.signals,[int(signal.SIGTERM),int(signal.SIGKILL)]);self.assertTrue(groups[0]['closed']);self.assertFalse(row['complete']);self.assertEqual([r['pid'] for r in groups[0]['everMembers']],[100,101])
+                                      ^^^^^^^^^^^^^^^^^
+  File "C:\Users\alper\Desktop\Documents\ChatGPT\code slaafjes\work\oos-consumer403-existing-deb-20261204\qa\issue403-keyring-preflight\test_infra.py", line 28, in run_row
+    out=pathlib.Path(t);groups=[];row=run_command(['pure-fake-dpkg'],out,0,work,closure,groups,budget or {'retained':0},ops);files={p.name:p.read_bytes() for p in out.iterdir()};return row,groups,files
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alper\Desktop\Documents\ChatGPT\code slaafjes\work\oos-consumer403-existing-deb-20261204\qa\issue403-keyring-preflight\infra.py", line 120, in run_command
+    close_group(group,ops,closure)
+  File "C:\Users\alper\Desktop\Documents\ChatGPT\code slaafjes\work\oos-consumer403-existing-deb-20261204\qa\issue403-keyring-preflight\infra.py", line 39, in close_group
+    accepted=ops.signal_owned(group,row,sig,deadline);group['signals'].append({'identity':row,'signal':int(sig),'accepted':accepted})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alper\Desktop\Documents\ChatGPT\code slaafjes\work\oos-consumer403-existing-deb-20261204\qa\issue403-keyring-preflight\test_infra.py", line 22, in signal_owned
+    if sig==signal.SIGKILL and self.mode=='child':self.killed=True
+            ^^^^^^^^^^^^^^
+AttributeError: module 'signal' has no attribute 'SIGKILL'. Did you mean: 'SIGILL'?
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.089s
+
+FAILED (errors=2)

@@ -1,0 +1,115 @@
+{
+  "status": "CHANGES_REQUIRED_INFRA_OUTPUT_AND_GROUP_CLOSURE",
+  "reviewedUtc": "2026-12-04T12:37:53.751956+00:00",
+  "qaCommit": "501c4ff7596af0bee75e703b48b29042394dd0c1",
+  "qaTree": "d52d66ce2293cde0b062604ecbafe067d544857a",
+  "branch": "codex/research403-keyring-preflight-20261204",
+  "authorWorktree": "C:/Users/alper/Desktop/Documents/ChatGPT/code slaafjes/work/oos-consumer403-existing-deb-20261204",
+  "scope": "INFRA-only observer; no product403 acceptance",
+  "manifestSha256": "e65f751d4aacd5d1e36fecce2648aff2a3833f6c299f3cc64f693a504c943f6d",
+  "canonicalFiles": 13,
+  "manifestInputs": 12,
+  "findings": [
+    {
+      "id": "403-INFRA-1",
+      "scope": "Bounded command-output capture",
+      "file": "qa/issue403-keyring-preflight/observe.py",
+      "sinkLine": 34,
+      "readAllLine": 46,
+      "actualCode": "stdout/stderr are unrestricted writable regular-file sinks. After each process, read_bytes loads each whole stream without a length cap, overflow record or bounded-prefix refusal.",
+      "pureReproduction": "Actual run_command with fake Popen writes3MiB perstream; real capture function returns exit0 and hashes all6MiB. No Linux command/process executes.",
+      "evidence": {
+        "path": "fake-output-control.json",
+        "sha256": "c659ee7434e378f6aaa9144e45c0d37086b742b2b23a18082ea3c67ca204c36e",
+        "stdoutBytes": 3145728,
+        "stderrBytes": 3145728
+      },
+      "requiredBoundary": "Apply an explicit bounded stream/proof-output policy; overflow must be a recorded refusal, not unbounded disk/RAM retention or silently truncated success. Preserve raw bounded failure data and existing deadlines.",
+      "actualHostOverflowClaim": false
+    },
+    {
+      "id": "403-INFRA-2",
+      "scope": "Own command group closure evidence",
+      "file": "qa/issue403-keyring-preflight/observe.py",
+      "parentWaitLine": 36,
+      "removeParentLine": 43,
+      "closureAssertionLine": 68,
+      "actualCode": "After a timeout, TERM may make the parent exit while a descendant remains in its private processgroup. The code only waits for parent, skips KILL once parent exits, removes it from active, then main reports all(emptyactive)=true. It never observes group disappearance.",
+      "pureReproduction": "Fake Popen timeout and fake killpg: TERM sets parentexit0 but leaves modeled descendant alive; actualrun_command removes active parent and identical mainclosure expression returnsTRUE. Only fake signal15 is recorded.",
+      "evidence": {
+        "path": "fake-group-closure-control.json",
+        "sha256": "75a4a5d638e6901ce28868403974f618c167a0448f561043afd8366c0c5b810e",
+        "activeAfter": 0,
+        "closureExpression": true,
+        "modeledDescendantAlive": true,
+        "fakeSignals": [
+          15
+        ]
+      },
+      "requiredBoundary": "Do not qualify own group closure from parentexit alone. Preserve exact owned-group identity and use bounded cleanup/observation to prove closure or explicitly fail, without signalling shared/unrelated processes.",
+      "overallTimeoutStillFails": true,
+      "actualStockDpkgForkOrLeakClaim": false
+    }
+  ],
+  "boundedPositiveSourceReview": {
+    "registeredWorkflowEqualsDisabledCopy": true,
+    "embeddedObserverAndAuthorityExactGitBytesAndDeclaredHashes": true,
+    "authorityExactActorRefSourceWorkflowShaAttempt1NonceAndClosedDefaults": true,
+    "manualOnlyNoCheckoutApiAppArtifactToolInstallAptSudoAppSdk": true,
+    "fixedThreeDpkgReadArgv": true,
+    "selectedHostContextOnlyNoSecretEnvironmentDump": true,
+    "keyringRead": "Exactstockpath; lstat/stat/realpath+threeparentfacts, regularopenedFD bounded2MiB+hash/statbracket; symlinkfacts neverauthorizeconsumer",
+    "originalCompoundPredicatesOnlyAfterFacts": true,
+    "consumerEligibleAlwaysFalse": true,
+    "osFactsNotActuallyCollectedByReviewer": true,
+    "clocks": "Rootstart includesqueue; startNotAfter<=+15s; work+40; ownclosure+50; upload/final+120; one-minuteuploadaction;15:38lateststart/15:40workcap/daycaps, no reset.",
+    "authorityFreshnessExternalBoundary": "Root must bind one exact source/request/nonce and not replay; no host approval follows from this source review."
+  },
+  "checks": {
+    "pureSyntheticTempContracts": 11,
+    "pureContractsExit": 0,
+    "contractsStdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "contractsStderrSha256": "24853c9174936695bb41d2cec250b84797abab18bb780f91ae78c815eb3a9d20",
+    "pythonSourceAstFiles": 4,
+    "bundledYamlParser": {
+      "status": "PASS_EXISTING_BUNDLED_YAML_PARSE_ONLY",
+      "parserSha256": "580f571bf063e2256b51b3946a035bc452fc0e22808d5547b198baea39923a32",
+      "workflowSha256": "7d20ea4a554fdea5d52da5436634438418c8e32ba418171d12a0d34bab67c948",
+      "closedManualOnly": true,
+      "inlinePythonBlocks": 3,
+      "uploadGate": "always() && steps.budget.outputs.ready == 'true'",
+      "cleanupGateCode": "import json,os,pathlib,time\nroot=pathlib.Path(os.environ['RUNNER_TEMP'])/'qa403-keyring-only'\nc=json.loads((root/'clock.json').read_bytes());r=json.loads((root/'observations.json').read_bytes())\nassert r['ownCommandsClosed'] and int(time.time()*1000)<=c['cleanup']\nwith open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('ready=true\\n')",
+      "commandsExecuted": false
+    },
+    "manifest12InputsPlusManifestSelf13CanonicalByteRecordsVerified": true,
+    "twoNewFakeControlsBothReproduceSourceBoundaries": true,
+    "newActualOsCommandsProcessesSignalsOrFacts": false
+  },
+  "workflowEvidenceLimits": [
+    "Written observerfailure observations can upload when ownCommandsClosed and closurebudget qualify, and finalstatus remainsFAIL. Authority/preclock or unqualifiedclosure failures skip the artifact gate; do not claim universal gatefailureartifact retention.",
+    "Budget step checks elapsedtime<=+50 and finalstep<=+120; actualuploadactionstart/performance has no runtime proof in this source-onlyreview.",
+    "Actual POSIX processgroup cleanup remains unproven; the modeled parent-exit counterexample must be closed before sourceapproval."
+  ],
+  "originalConsumer": {
+    "commit": "15691df508a98f0bc3d7ff087d175f288f2e9473",
+    "run": 47333031624,
+    "status": "FAIL",
+    "individualKeyringPredicate": "UNKNOWN",
+    "proofRetention": "Existingrootlocal105978B/15memberZIPb98e1706705e1be1b9ad9d4e6e11284d7d09ff3833fab95204708c315cc0dd20 referenced, no new download or runtime/oldproof reaudit performed.",
+    "consumerOrProductAcceptance": false
+  },
+  "decision": "CHANGES_REQUIRED. No allocation/execution authority for this exactfreeze. Both independent pure finding/repro bytes are retained for the existing author; root alone coordinates closure and any laterbounded allocation.",
+  "nativeHostAppSdkWasmApiNetworkDownloadInstallBuildCiGuiInputCaptureExecuted": false,
+  "authorFilesOrGitMainTagPublicationIssueMutated": false,
+  "cleanup": {
+    "allOwnPureProcessesExited": true,
+    "syntheticTemporaryDirectoriesDisposed": true,
+    "osProcessesOrSignalsCreatedByFakeControls": false,
+    "nativeOrCaptureSessionCreated": false
+  },
+  "limits": [
+    "Both findings demonstrate actual observercontrol-flow under synthetic safe models. Neither claims a realstockhost overflow/fork/leak or productbug.",
+    "11passingcontract tests and AST/YAML checks do not override the two additional boundarycounterexamples.",
+    "At rootstoprequest no further audit/probe/oldproofreplay or execution was started."
+  ]
+}

@@ -43,6 +43,6 @@ class Contracts(unittest.TestCase):
             p=pathlib.Path(t)/'key';p.write_bytes(b'X'*(2*1024*1024+1));facts=read_keyring(p);self.assertIn('readError',facts);self.assertNotIn('sha256',facts)
     def test_single_workflow_embeds_exact_reviewed_scripts(self):
         raw=(HERE/'workflow.disabled.yml').read_bytes();self.assertEqual(raw,(HERE.parents[1]/'.github/workflows/office-tab-focus.yml').read_bytes())
-        for label,name in [('OBSERVER','observe.py'),('AUTHORITY','authority.py')]:self.assertEqual(base64.b64decode(re.search(label.encode()+b"_B64='([^']+)'",raw)[1],validate=True),(HERE/name).read_bytes())
+        for label,name in [('OBSERVER','observe.py'),('AUTHORITY','authority.py'),('INFRA','infra.py')]:self.assertEqual(base64.b64decode(re.search(label.encode()+b"_B64='([^']+)'",raw)[1],validate=True),(HERE/name).read_bytes())
         text=raw.decode();self.assertIn('timeout-minutes: 2',text);self.assertNotIn('actions/checkout',text);self.assertNotIn('GH_TOKEN',text);self.assertNotIn('on: push',text)
 if __name__=='__main__':unittest.main()

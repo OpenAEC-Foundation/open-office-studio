@@ -1,0 +1,28 @@
+{
+  "status": "REPRODUCED_NO_COMMAND_OUTPUT_CAP",
+  "nativeOrOsCommandExecuted": false,
+  "fakePopenOnly": true,
+  "command": {
+    "argv": [
+      "dpkg-query",
+      "-W",
+      "-f",
+      "${Package} ${db:Status-Status} ${Version}\n",
+      "ubuntu-keyring"
+    ],
+    "startedAtMs": 1000,
+    "timeoutSeconds": 5,
+    "exit": 0,
+    "endedAtMs": 1000,
+    "stdout": {
+      "bytes": 3145728,
+      "sha256": "34930d98d69749106eb14683fd1ede6129c2381aa61c6e409827f9ed9a8d797e"
+    },
+    "stderr": {
+      "bytes": 3145728,
+      "sha256": "275858851f29056f414688759734ebc2269129574fb2c7a788663c01c17ae020"
+    }
+  },
+  "acceptedAllOutputBytes": true,
+  "finding": "Both streams are unrestricted regular-file sinks and later read_bytes loads their entire content; no size check, bounded prefix, truncation/error or resource cap is applied."
+}

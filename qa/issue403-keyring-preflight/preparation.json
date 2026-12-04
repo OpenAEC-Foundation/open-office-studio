@@ -1,9 +1,9 @@
 {
   "schema": "issue403-keyring-preflight-preparation-v1",
-  "pureContracts": 11,
+  "pureContracts": 25,
   "exit": 0,
-  "outputSha256": "57072121b77f7326ac1880918e27a710b6f7ac84df0fc456ab98dd2231bd2378",
-  "PythonASTFiles": 4,
+  "outputSha256": "2274d062edf340ab7c41ba735d90023f54f99099963964c3848cfcf0ea2433c5",
+  "PythonASTFiles": 6,
   "syntheticMetadataAndTempFileOnly": true,
   "LinuxDpkgCommandsRun": false,
   "APTOrInstallRun": false,
@@ -15,5 +15,27 @@
   "actualKeyringPredicateUnknown": true,
   "actualPOSIXCommandClosurePending": true,
   "realYAMLParse": "PASS; yaml-qualification.json",
-  "existingConsumerAllFilesUnchangedFrom15691": true
+  "existingConsumerAllFilesUnchangedFrom15691": true,
+  "review501Closure": {
+    "originalReviewSha256": "8d525ee2e070c0fce9feda00546c2d4b9a26d37ac6e36e4ffa8f3548339d9874",
+    "results": {
+      "test_contracts.py": {
+        "passed": 11,
+        "rawSha256": "2274d062edf340ab7c41ba735d90023f54f99099963964c3848cfcf0ea2433c5"
+      },
+      "test_infra.py": {
+        "passed": 14,
+        "rawSha256": "1d474eb6e6c80deb5c789216480c7e7fb3a9d92c7a0b4152c7fd88302ac24c14"
+      }
+    },
+    "outputCapBytes": {
+      "perStream": 32768,
+      "perCommand": 49152,
+      "allCommands": 131072
+    },
+    "groupClosure": "all-ever-created verified private sessions; Linux pidfd/proc behavior NOT_RUN",
+    "unsafeOldModelsRejected": true,
+    "firstWindowsModelFailureRetained": true,
+    "partialUploadIsNotResourcePass": true
+  }
 }

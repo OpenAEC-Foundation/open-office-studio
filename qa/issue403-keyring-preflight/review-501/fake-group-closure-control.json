@@ -1,0 +1,33 @@
+{
+  "status": "REPRODUCED_PARENT_EXIT_DOES_NOT_PROVE_OWN_GROUP_CLOSED",
+  "fakeOnly": true,
+  "osProcessOrSignalExecuted": false,
+  "row": {
+    "argv": [
+      "dpkg-query",
+      "-W",
+      "-f",
+      "${Package} ${db:Status-Status} ${Version}\n",
+      "ubuntu-keyring"
+    ],
+    "startedAtMs": 1000,
+    "timeoutSeconds": 5,
+    "timeout": true,
+    "endedAtMs": 1000,
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "activeAfter": 0,
+  "sameMainClosureExpression": true,
+  "descendantStillAliveInModel": true,
+  "signals": [
+    15
+  ],
+  "limits": "Demonstrates actual cleanup control-flow with fake parent/group semantics, not that any real stock dpkg command forks or leaked."
+}
