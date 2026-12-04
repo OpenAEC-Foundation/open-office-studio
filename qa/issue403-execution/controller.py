@@ -82,6 +82,8 @@ def main(a):
       run('checkout',['git','checkout','--detach',r['research']['source']],app,limit=setup_end)
       assert subprocess.check_output(['git','rev-parse','HEAD^{tree}'],cwd=app,text=True).strip()==r['research']['tree']
       for path,digest in tc['sourceFiles'].items():assert sha((app/path).read_bytes())==digest,path
+      trace_source=json.loads((HERE/'trace-source-contract.json').read_bytes());assert trace_source['source']==r['research']['source']
+      for path,digest in trace_source['files'].items():assert sha((app/path).read_bytes())==digest,path
       assert sha((app/'pnpm-lock.yaml').read_bytes())==tc['lockSha256'] and sha((app/'package.json').read_bytes())==tc['packageSha256']
       config=json.loads((app/'src-tauri/tauri.conf.json').read_bytes());assert config['identifier']=='org.openaec.office-studio.qa403' and 'QA403' in config['productName']
       versions=[]

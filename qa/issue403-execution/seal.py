@@ -5,7 +5,7 @@ sha=lambda b:hashlib.sha256(b).hexdigest()
 files={str(p.relative_to(ROOT)).replace('\\','/'):sha(p.read_bytes()) for p in sorted(HERE.iterdir()) if p.is_file() and p.name!='manifest.json'}
 files['.github/workflows/office-tab-focus.yml']=sha((ROOT/'.github/workflows/office-tab-focus.yml').read_bytes())
 assert files['.github/workflows/office-tab-focus.yml']==files['qa/issue403-execution/workflow.yml']
-assert sha((HERE/'typecheck.json').read_bytes())=='5c6a72eb688a9cf5fe5295409525d76fcb1860ee5d3cc7d4597943f0d0393522'
+assert sha((HERE/'typecheck.json').read_bytes())=='e1c25f684de1a66935c863c561a5903aa8b66c882fd9581f4bfd031dc393e1bc'
 assert sha((HERE/'observer-review.json').read_bytes())=='cdebfc0999c3287a5e911a2d19c385a9be817ab2d8dcfc6ef36820db2bdf26ba'
 for p in HERE.glob('*.py'):ast.parse(p.read_text(),filename=str(p))
 request=json.loads((HERE/'request.disabled.json').read_bytes());assert not any(request[k] for k in ['executionApproved','reviewApproved','allocationApproved']);assert request['nonce'] is None and request['harness']['source'] is None

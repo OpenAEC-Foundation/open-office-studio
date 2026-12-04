@@ -20,47 +20,69 @@ def inspect(p):
         shapes=[(s.find("./{*}nvSpPr/{*}cNvPr").attrib,"".join(t.text or "" for t in s.findall(".//{*}t"))) for s in root.findall(".//{*}sp")]
         rels={n:sorted(tuple(sorted(e.attrib.items())) for e in ET.fromstring(z.read(n))) for n in z.namelist() if n.endswith(".rels")}
         return {"shapes":shapes,"rels":rels,"members":sorted(z.namelist())}
+def trace_rows(t):
+    assert t and t['enabled'] and t['complete'] and t['lost']==0
+    rows=t['rows'];assert [r['seq'] for r in rows]==list(range(1,len(rows)+1));return rows
+
+def one(rows,stage):
+    found=[r for r in rows if r['stage']==stage];assert len(found)==1,'missing/ambiguous '+stage;return found[0]
+
+def sdk_invocation(rows,start,end,failed=False):
+    inner=[r for r in rows if start['seq']<r['seq']<end['seq']]
+    flushin=one(inner,'editor.flush.enter');flushout=one(inner,'editor.flush.exit');editorin=one(inner,'editor.save.enter');call=one(inner,'sdk.save.enter')
+    facade=flushin['owner'];assert isinstance(facade,str) and facade
+    assert flushout['owner']==editorin['owner']==facade,'foreign wrapped API span'
+    assert flushin['seq']<flushout['seq']<editorin['seq']<call['seq']
+    proxy=flushin['fields'].get('handle');assert isinstance(proxy,str) and proxy
+    handle=call['owner'];ready=one([r for r in rows if r['stage']=='editor.ready' and r['fields'].get('handle')==handle],'editor.ready')
+    assert ready['seq']<flushin['seq'],'ready must precede invocation'
+    assert isinstance(ready['owner'],str) and ready['owner']
+    assert call['fields'].get('disposed') is False
+    assert all(isinstance(call['fields'].get(k),str) and call['fields'][k] for k in ('document','renderer'))
+    assert not any(r['owner']==handle and r['stage'].startswith('sdk.dispose.') and r['seq']<end['seq'] for r in rows),'save after/between disposal'
+    if failed:
+        assert end['stage']=='sdk.save.error' and end['owner']==handle
+        assert not any(r['stage'] in ('sdk.save.exit','editor.save.exit','storage.serialize.exit') for r in inner)
+    else:
+        leave=one(inner,'sdk.save.exit');editorout=one(inner,'editor.save.exit');post=one(inner,'editor.postprocess.exit')
+        assert leave['owner']==handle and editorout['owner']==post['owner']==facade
+        assert call['seq']<leave['seq']<editorout['seq']<post['seq']<end['seq']
+        assert leave['fields']['bytes']>0 and editorout['fields']['bytes']==leave['fields']['bytes']
+        assert post['fields']['bytes']==end['fields']['bytes']>0
+    return {'nativeApi':ready['owner'],'nativeHandle':handle,'facadeApi':facade,'facadeHandle':proxy,'document':call['fields']['document'],'renderer':call['fields']['renderer'],'sdkSave':call['seq'],'mapping':'invocation-derived, not object-identity equality'}
+
 def verify_trace(t,minimum=2):
-    assert t and t["enabled"] and t["complete"] and t["lost"]==0
-    rows=t["rows"]; assert [r["seq"] for r in rows]==list(range(1,len(rows)+1))
-    ready={r["fields"]["handle"] for r in rows if r["stage"]=="editor.ready"}
-    saves=[r for r in rows if r["stage"]=="sdk.save.enter"]
-    assert len(saves)>=minimum and all(r["owner"] in ready and not r["fields"]["disposed"] for r in saves)
-    assert all(isinstance(r['fields'].get(k),str) and r['fields'][k] for r in saves for k in ('document','renderer'))
-    assert not any(r["stage"].endswith(".error") for r in rows)
-    for stage in ["sdk.save.exit","storage.prepare.exit","storage.serialize.exit","editor.flush.exit","shell.write.callback","native.write.enter","native.write.exit"]:
-        assert sum(r["stage"]==stage for r in rows)>=minimum,stage
-    joins=[]
-    for start in [r for r in rows if r['stage']=='storage.serialize.enter']:
-        end=next((r for r in rows if r['seq']>start['seq'] and r['stage']=='storage.serialize.exit' and r['owner']==start['owner']),None);assert end,'serialize exit missing'
-        inner=[r for r in rows if start['seq']<r['seq']<end['seq']]
-        enter=[r for r in inner if r['stage']=='sdk.save.enter'];leave=[r for r in inner if r['stage']=='sdk.save.exit'];assert len(enter)==len(leave)==1,'ambiguous SDK save calls'
-        assert enter[0]['owner']==leave[0]['owner'] in ready and enter[0]['seq']<leave[0]['seq'] and leave[0]['fields']['bytes']>0
-        flush=next(r for r in inner if r['stage']=='editor.flush.exit');assert flush['seq']<enter[0]['seq']
-        write=next((r for r in rows if r['seq']>end['seq'] and r['stage']=='storage.write.exit' and r['owner']==start['owner']),None);assert write
-        region=[r for r in rows if end['seq']<r['seq']<write['seq']]
-        native_start=[r for r in region if r['stage']=='native.write.enter'];native_end=[r for r in region if r['stage']=='native.write.exit'];assert len(native_start)==len(native_end)==1
-        assert native_start[0]['owner']==native_end[0]['owner'] and native_start[0]['seq']<native_end[0]['seq']
-        assert any(r['stage']=='shell.write.callback' and r['owner']==start['owner'] and r['seq']<native_start[0]['seq'] for r in region)
-        joins.append({'serialize':start['seq'],'sdkSave':enter[0]['seq'],'nativeWrite':native_start[0]['seq'],'storageOwner':start['owner'],'handle':enter[0]['owner']})
-    assert len(joins)>=minimum
-    return {"complete":True,"saveEntries":len(saves),"readyHandles":sorted(ready),'joins':joins}
+    rows=trace_rows(t);assert not any(r['stage'].endswith('.error') for r in rows)
+    begins=[r for r in rows if r['stage']=='shell.save.enter'];ends=[r for r in rows if r['stage']=='shell.save.exit'];assert len(begins)==len(ends)>=minimum
+    joins=[];identities={};facades={}
+    for begin,finish in zip(begins,ends):
+        assert begin['seq']<finish['seq'] and begin['owner']==finish['owner'] and finish['fields']['status']=='afgerond'
+        assert not any(r['stage'] in ('shell.save.enter','shell.save.exit') for r in rows if begin['seq']<r['seq']<finish['seq']),'overlapping shell spans'
+        region=[r for r in rows if begin['seq']<r['seq']<finish['seq']];owner=begin['owner']
+        request=one(region,'storage.request');prep=one(region,'storage.prepare.enter');prepared=one(region,'storage.prepare.exit');start=one(region,'storage.serialize.enter');end=one(region,'storage.serialize.exit');writein=one(region,'storage.write.enter');callback=one(region,'shell.write.callback');nativein=one(region,'native.write.enter');nativeout=one(region,'native.write.exit');writeout=one(region,'storage.write.exit');done=one(region,'storage.finish')
+        assert all(r['owner']==owner for r in [request,prep,prepared,start,end,writein,callback,writeout,done]),'foreign storage span'
+        assert request['seq']<prep['seq']<prepared['seq']<start['seq']<end['seq']<writein['seq']<callback['seq']<nativein['seq']<nativeout['seq']<writeout['seq']<done['seq']
+        assert nativein['owner']==nativeout['owner'] and isinstance(nativein['owner'],str) and nativein['owner']
+        assert nativeout['fields']['status']==writeout['fields']['status']=='opgeslagen'
+        assert nativein['fields']['bytes']==callback['fields']['bytes']==end['fields']['bytes']>0
+        join=sdk_invocation(rows,start,end);handle=join['nativeHandle'];identity=(join['nativeApi'],join['document'],join['renderer']);assert identities.setdefault(handle,identity)==identity,'unstable SDK lifetime identity'
+        facade=(join['nativeHandle'],join['facadeHandle']);assert facades.setdefault(join['facadeApi'],facade)==facade,'ambiguous facade mapping'
+        join.update(serialize=start['seq'],nativeWrite=nativein['seq'],storageOwner=owner);joins.append(join)
+    assert len([r for r in rows if r['stage']=='sdk.save.enter'])==len(joins),'save outside qualified shell spans'
+    for stage in ['storage.request','storage.prepare.enter','storage.prepare.exit','storage.serialize.enter','storage.serialize.exit','editor.flush.enter','editor.flush.exit','editor.save.enter','editor.save.exit','editor.postprocess.exit','sdk.save.exit','storage.write.enter','shell.write.callback','native.write.enter','native.write.exit','storage.write.exit','storage.finish']:
+        assert sum(r['stage']==stage for r in rows)==len(joins),'orphan/foreign '+stage
+    return {'complete':True,'saveEntries':len(joins),'readyHandles':sorted(identities),'joins':joins}
 def qualified_error(t):
     if not t or not t.get('enabled') or not t.get('complete') or t.get('lost')!=0:return False
-    rows=t.get('rows',[]);ready={r.get('fields',{}).get('handle') for r in rows if r.get('stage')=='editor.ready'}
-    if [r.get('seq') for r in rows]!=list(range(1,len(rows)+1)):return False
+    try:rows=trace_rows(t)
+    except (AssertionError,KeyError,TypeError):return False
     for r in rows:
         error=r.get('error',{});stack=error.get('stack');message=(error.get('message','')+'\n'+stack).lower() if isinstance(stack,str) else ''
-        if r.get('stage')!='sdk.save.error' or r.get('owner') not in ready or not isinstance(stack,str) or not stack.strip() or 'unreachable' not in message or 'savebytes' not in message:continue
+        if r.get('stage')!='sdk.save.error' or not isinstance(stack,str) or not stack.strip() or 'unreachable' not in message or 'savebytes' not in message:continue
         starts=[p for p in rows if p.get('stage')=='storage.serialize.enter' and p['seq']<r['seq']]
         if not starts:continue
-        start=starts[-1];inner=[p for p in rows if start['seq']<p['seq']<r['seq']]
-        calls=[p for p in inner if p.get('stage')=='sdk.save.enter']
-        if len(calls)!=1 or calls[0].get('owner')!=r['owner'] or calls[0].get('fields',{}).get('disposed') is not False:continue
-        if not all(isinstance(calls[0]['fields'].get(k),str) and calls[0]['fields'][k] for k in ('document','renderer')):continue
-        if any(p.get('stage') in ('sdk.save.exit','storage.serialize.exit') for p in inner):continue
-        if not any(p.get('stage')=='editor.flush.exit' and p['seq']<calls[0]['seq'] for p in inner):continue
-        return True
+        try:sdk_invocation(rows,starts[-1],r,True);return True
+        except (AssertionError,KeyError,TypeError):continue
     return False
 def validate_document(path,source,digest,text):
     assert sha(path.read_bytes())==digest

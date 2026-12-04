@@ -10,9 +10,9 @@ def context_and_request():
     env={'GITHUB_SHA':'b'*40,'GITHUB_WORKFLOW_SHA':'b'*40,'GITHUB_ACTOR':'jungle-diff','GITHUB_RUN_ATTEMPT':'1','GITHUB_WORKFLOW_REF':'synthetic-test-only'}
     clock={'startedAtMs':start,'work':start+75*60000,'cleanup':start+85*60000,'upload':start+90*60000};return r,clock,env,start
 def positive_trace():
-    rows=[{'stage':'editor.ready','owner':'api','fields':{'handle':'h'}}]
+    rows=[{'stage':'editor.ready','owner':'native-api','fields':{'handle':'h'}}]
     for _ in range(2):
-        rows += [{'stage':s,'owner':'h' if s.startswith('sdk.') else 'file' if s.startswith('native.') else 'api' if s.startswith('editor.') else 'store','fields':{'disposed':False,'bytes':1,'document':'doc','renderer':'render'}} for s in ['storage.prepare.exit','storage.serialize.enter','editor.flush.exit','sdk.save.enter','sdk.save.exit','storage.serialize.exit','storage.write.enter','shell.write.callback','native.write.enter','native.write.exit','storage.write.exit']]
+        rows += [{'stage':s,'owner':'h' if s.startswith('sdk.') else 'file' if s.startswith('native.') else 'proxy-api' if s.startswith('editor.') else 'store','fields':{'disposed':False,'bytes':1,'document':'doc','renderer':'render','handle':'proxy-h','status':'afgerond' if s=='shell.save.exit' else 'opgeslagen'}} for s in ['shell.save.enter','storage.request','storage.prepare.enter','storage.prepare.exit','storage.serialize.enter','editor.flush.enter','editor.flush.exit','editor.save.enter','sdk.save.enter','sdk.save.exit','editor.save.exit','editor.postprocess.exit','storage.serialize.exit','storage.write.enter','shell.write.callback','native.write.enter','native.write.exit','storage.write.exit','storage.finish','shell.save.exit']]
     for n,r in enumerate(rows,1):r['seq']=n
     return {'enabled':True,'complete':True,'lost':0,'rows':rows}
 class Guards(unittest.TestCase):
@@ -61,7 +61,7 @@ class Guards(unittest.TestCase):
             with self.subTest(variant=variant),self.assertRaises(AssertionError):verify_trace(t)
     def test_qualified_renderer_trap_requires_full_join(self):
         t=positive_trace()
-        t['rows'] += [{'stage':'storage.serialize.enter','owner':'store','fields':{}},{'stage':'editor.flush.exit','owner':'api','fields':{}},{'stage':'sdk.save.enter','owner':'h','fields':{'disposed':False,'document':'doc','renderer':'render'}},{'stage':'sdk.save.error','owner':'h','fields':{},'error':{'message':'Unreachable code','stack':'at pptxrenderer_saveBytes'}}]
+        t['rows'] += [{'stage':'storage.serialize.enter','owner':'store','fields':{}},{'stage':'editor.flush.enter','owner':'proxy-api','fields':{'handle':'proxy-h'}},{'stage':'editor.flush.exit','owner':'proxy-api','fields':{}},{'stage':'editor.save.enter','owner':'proxy-api','fields':{}},{'stage':'sdk.save.enter','owner':'h','fields':{'disposed':False,'document':'doc','renderer':'render'}},{'stage':'sdk.save.error','owner':'h','fields':{},'error':{'message':'Unreachable code','stack':'at pptxrenderer_saveBytes'}}]
         for n,r in enumerate(t['rows'],1):r['seq']=n
         self.assertTrue(qualified_error(t))
         for field,value in [('stack',''),('message','different')]:
@@ -72,6 +72,34 @@ class Guards(unittest.TestCase):
     def test_completed_save_cannot_qualify_later_unrelated_error(self):
         t=positive_trace();t['rows'].append({'seq':len(t['rows'])+1,'stage':'sdk.save.error','owner':'h','fields':{},'error':{'message':'unreachable','stack':'at saveBytes'}})
         self.assertFalse(qualified_error(t))
+    def test_review_455_ready_must_precede_saves(self):
+        t=positive_trace();t['rows'].append(t['rows'].pop(0))
+        for n,r in enumerate(t['rows'],1):r['seq']=n
+        with self.assertRaises(AssertionError):verify_trace(t)
+    def test_review_455_unrelated_flush_owner(self):
+        t=positive_trace()
+        for r in t['rows']:
+            if r['stage']=='editor.flush.exit':r['owner']='foreign-api'
+        with self.assertRaises(AssertionError):verify_trace(t)
+    def test_review_455_non_success_writes(self):
+        for stage,status in [('native.write.exit','readonly'),('storage.write.exit','mislukt'),('shell.save.exit','mislukt')]:
+            t=positive_trace();next(r for r in t['rows'] if r['stage']==stage)['fields']['status']=status
+            with self.subTest(stage=stage),self.assertRaises(AssertionError):verify_trace(t)
+    def test_review_455_disposed_sdk_handle(self):
+        for place in [1,9,10]:
+            t=positive_trace();t['rows'].insert(place,{'stage':'sdk.dispose.enter','owner':'h','fields':{'alreadyDisposed':False}})
+            for n,r in enumerate(t['rows'],1):r['seq']=n
+            with self.subTest(place=place),self.assertRaises(AssertionError):verify_trace(t)
+    def test_facade_mapping_is_explicit_not_identity_equality(self):
+        j=verify_trace(positive_trace())['joins'][0];self.assertEqual(j['nativeApi'],'native-api');self.assertEqual(j['facadeApi'],'proxy-api');self.assertEqual(j['nativeHandle'],'h');self.assertEqual(j['facadeHandle'],'proxy-h')
+    def test_overlapping_or_mismatched_editor_spans(self):
+        for stage in ['editor.flush.enter','editor.save.enter','editor.save.exit','editor.postprocess.exit']:
+            t=positive_trace();r=next(r for r in t['rows'] if r['stage']==stage);r['owner']='foreign'
+            with self.subTest(stage=stage),self.assertRaises(AssertionError):verify_trace(t)
+    def test_sdk_document_renderer_must_remain_stable(self):
+        for field in ['document','renderer']:
+            t=positive_trace();[r for r in t['rows'] if r['stage']=='sdk.save.enter'][1]['fields'][field]='foreign'
+            with self.subTest(field=field),self.assertRaises(AssertionError):verify_trace(t)
     def test_scope_is_exact_nonce_not_partial(self):
         self.assertTrue(match(b'X=1\0OOS_SCOPE='+b'a'*32+b'\0','a'*32));self.assertFalse(match(b'OOS_SCOPE='+b'a'*33,'a'*32));self.assertFalse(match(b'OTHER=OOS_SCOPE='+b'a'*32,'a'*32))
     def test_normal_exit_requires_actual_wait_zero_without_forwarding(self):
