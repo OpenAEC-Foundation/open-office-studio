@@ -1,0 +1,61 @@
+{
+  "status": "FAIL_QA_SIGNER_IDENTITY_BEFORE_INSTALL_OR_APP",
+  "run": 47303697506,
+  "attempt": 1,
+  "job": 144941274126,
+  "executionCommit": "e3ed2b9f053ed4c10977dad7d2cf81271fb3e950",
+  "frozenHarnessCommit": "6045c5c53c92365e62dd3192bebace6554640786",
+  "applicationCommit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+  "version": "2026.49.6",
+  "artifact": {
+    "id": 15825835895,
+    "bytes": 15320,
+    "sha256": "5796f1e266af0d4bd1cc684979a7d9b0b8c17375712fa94d337ae3c37c4dadde"
+  },
+  "reportSha256": "0c0485da33ec0b5e8d787bd05b0e0e04b78ea450a64b9eaccc14ebaf09627e5d",
+  "originalRequestSHA256": "28ade27059d9351a29a9c5767204028893c155ec27dc5059f80fb30a0bdb547f",
+  "sourceQualifiedReachedBoundary": "Installer Authenticode validation was reached after exact release/tag/source/job and complete installer size/SHA assertions in frozen run.mjs; no separate actual download hash field was emitted",
+  "actualSignature": {
+    "label": "published signed installer",
+    "signerCertificateSha256": "add821fb050fd12cca62cf240ddd46f9abe90de08f9fb77450bd03102d7f40bc",
+    "signerSubject": "CN=Impertio Studio B.V., O=Impertio Studio B.V., STREET=Burg de Raadtsingel 31, L=Dordrecht, S=Zuid-Holland, C=NL, PostalCode=3311 JG",
+    "signerIssuer": "CN=Microsoft ID Verified CS AOC CA 03, O=Microsoft Corporation, C=US",
+    "timestampThumbprint": "97BF33C8C2BD4964F3E22D63AD095162A3754237",
+    "timestampSubject": "CN=Microsoft Public RSA Time Stamping Authority, OU=nShield TSS ESN:A500-05E0-D947, OU=Microsoft America Operations, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+    "publisher": "Impertio Studio B.V.",
+    "status": "Valid",
+    "signerThumbprint": "CD3B5FBDC1A0488DDEAB71FFBB9267DB6EF3CB3B"
+  },
+  "expectedPublisher": "OpenAEC Foundation",
+  "actualPublisher": "Impertio Studio B.V.",
+  "rootCause": "QA expectation had equated tauri product publisher metadata to Authenticode signer; no product cause established",
+  "installationStarted": false,
+  "applicationStarted": false,
+  "nativeInput": false,
+  "moduleCases": {
+    "docx": "NOT RUN",
+    "xlsx": "NOT RUN",
+    "pptx": "NOT RUN"
+  },
+  "guards": {
+    "adminFrozen": "PASS",
+    "node": 17,
+    "purePowerShell": 21
+  },
+  "cleanup": {
+    "startedAt": 1796375353841,
+    "ownedAppsClosed": true,
+    "finishedAt": 1796375353842,
+    "maxBudgetMs": 60000,
+    "localComputerUseOrRecordingStarted": false,
+    "limit": "Uninstaller exit is recorded; no separate remaining-file inventory is claimed.",
+    "qualification": "No processes recorded; no install/uninstaller or GUI started; no local CUA/recording started. Hosted job completed. Installer download remained in disposable runner workspace; no independent post-job disk-inventory claim."
+  },
+  "retry": false,
+  "fullNativeAcceptance": false,
+  "remaining": [
+    "Qualify actual signed identity against official fixed asset and current signing contract without silently relaxing guards",
+    "Independent reviewed QA identity delta and separate allocation if authorized",
+    "All template/native save/normalquit/newPID cases still NOT RUN"
+  ]
+}
