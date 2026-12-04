@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {readFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join,resolve,dirname,basename} from 'node:path';
+import {execFileSync} from 'node:child_process';
 import {unzipSync,zipSync,strFromU8,strToU8} from 'fflate';
-import {fixed,validateIdentity,validateRequest,validateRelease,validateProducer,validateSignature,sha,dir} from './policy.mjs';
+import {fixed,validateIdentity,validateRequest,validateRelease,validateProducer,validateSignature,assertCanonicalWorkflow,sha,dir} from './policy.mjs';
 import {inspect,assertExpected,assertStoredCopy} from './template-oracle.mjs';
 import {readDefault} from './case.mjs';
 import {installSaveObserver} from './save-observer.mjs';
@@ -11,6 +14,14 @@ const fixtures=JSON.parse(readFileSync(dir+'/fixtures.json'));
 const bytes=(kind,v='A')=>readFileSync(fixtures.find(f=>f.kind===kind&&f.variant===v).path);
 const r={...fixed,scope:'RELEASE496_TEMPLATE_SAVEAS_ONLY',interactionMs:600000,cleanupMs:60000,maxProcessLifetimes:6,allowBuild:false,allowMain:false,allowPublish:false,allowRetry:false,allowFeedbackSend:false,executionApproved:false};
 test('real bundled YAML parser accepts quoted gate and rejects original colon-space and duplicate keys',()=>{const source=readFileSync(dir+'/workflow.yml.disabled','utf8');parseWorkflow(source);const original=readFileSync(dir+'/retained/fd1b-workflow.yml.disabled','utf8');assert.throws(()=>parseWorkflow(original));assert.throws(()=>parseWorkflow(source.replace('    timeout-minutes: 25','    timeout-minutes: 25\n    timeout-minutes: 26')));});
+test('real Git autocrlf checkout differs but canonical HEAD workflow is exact; changed Git blob rejected',()=>{
+ const temp=mkdtempSync(join(tmpdir(),'oos-saveas496-git-')),active='.github/workflows/own.yml',reviewed='qa/reviewed.yml.disabled',bytes=readFileSync(dir+'/workflow.yml.disabled');
+ const git=(...args)=>execFileSync('git',args,{cwd:temp,windowsHide:true,stdio:['ignore','pipe','pipe']});
+ try{git('init');git('config','core.autocrlf','true');git('config','user.name','Local QA fixture');git('config','user.email','qa@example.invalid');mkdirSync(join(temp,'.github/workflows'),{recursive:true});mkdirSync(join(temp,'qa'));writeFileSync(join(temp,'.gitattributes'),'qa/** -text\n');writeFileSync(join(temp,active),bytes);writeFileSync(join(temp,reviewed),bytes);git('add','.');git('commit','-m','own fixture');
+  const canonical=git('show','HEAD:'+active),checkout=git('cat-file','--filters','HEAD:'+active),expected=git('show','HEAD:'+reviewed);assert(expected.equals(bytes));assert(!checkout.equals(expected));assert(checkout.includes(Buffer.from([13,10])));assertCanonicalWorkflow(canonical,expected);
+  writeFileSync(join(temp,active),Buffer.concat([bytes,Buffer.from('# actual Git workflow mutation\n')]));git('add',active);git('commit','-m','mutant own fixture');assert.throws(()=>assertCanonicalWorkflow(git('show','HEAD:'+active),expected));
+ }finally{const target=resolve(temp);assert.equal(dirname(target),resolve(tmpdir()));assert(basename(target).startsWith('oos-saveas496-git-'));rmSync(target,{recursive:true});}
+});
 test('immutable released49.6 identity; disabled without a new allocation',()=>{validateIdentity(r);assert.throws(()=>validateRequest(r,{runtime:true}));for(const k of['applicationCommit','applicationTree','assetId','packageSha256','version','publisher','scope'])assert.throws(()=>validateIdentity({...r,[k]:'wrong'}));});
 test('budgets/permissions cannot be expanded',()=>{for(const k of['allowBuild','allowMain','allowPublish','allowRetry','allowFeedbackSend'])assert.throws(()=>validateIdentity({...r,[k]:true}));assert.throws(()=>validateIdentity({...r,maxProcessLifetimes:7}));assert.throws(()=>validateIdentity({...r,interactionMs:600001}));});
 test('actual signed certificate+timestamp identity, no stale P5 thumbprint',()=>{const s={status:'Valid',publisher:fixed.publisher,signerSubject:'CN=OpenAEC Foundation',signerIssuer:'Azure issuer',signerThumbprint:'new-leaf',signerCertificateSha256:'a'.repeat(64),timestampSubject:'Timestamp',timestampThumbprint:'time'};validateSignature(s);for(const k of['status','publisher','timestampThumbprint','signerIssuer'])assert.throws(()=>validateSignature({...s,[k]:''}));});
