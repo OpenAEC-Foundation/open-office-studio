@@ -1,0 +1,122 @@
+{
+  "status": "SOURCE_ONLY_DISABLED_PENDING_INDEPENDENT_REVIEW",
+  "preparedAt": "2026-12-04T11:50:56.409Z",
+  "baseCommit": "31391a56350f6c41ef675ffa134bed10dc044263",
+  "branch": "codex/windows-saveas496-process-dpi-20261204",
+  "application": {
+    "version": "2026.49.6",
+    "commit": "460c5dd9fb22db337cbfcb00f49d68a88cb253d1",
+    "assetSha256": "96b2a9422a4b5e9d2a321cbbb5cfd6e2c80812f969c9b54e5e10e923a13499d6"
+  },
+  "authorizations": {
+    "requestOpen": false,
+    "nativeApisInvoked": false,
+    "dllIdentityRead": false,
+    "hostStarted": false,
+    "installerDownloaded": false,
+    "productChanged": false,
+    "mainChanged": false
+  },
+  "sourceHashes": {
+    "qa/windows-saveas496-20261204/PROCESS-DPI-OBSERVATION.md": "8ff2724ca22e12a19fc3a403b84c6d73ff0ad8dc93a395bdbb55ce6cce4c21aa",
+    "qa/windows-saveas496-20261204/dpi-declarations.check.ps1": "b1fdd0d925a7d647bd69da2714af93fa36cbc5e5476f56c9b64ba09befa4016f",
+    "qa/windows-saveas496-20261204/dpi-preflight.ps1": "cc83d1fe1e54226fec862f6110d9de1aff8e26cc0ae5f06fb052901d9c04af59",
+    "qa/windows-saveas496-20261204/dpi-scope.ps1": "15fedd3048367025fdfa5c6fb787d97385a3ebd628efc1529e42c282736713fb",
+    "qa/windows-saveas496-20261204/framework-identity.ps1": "b7dd489f845e2626aaed84acf71565f01905ec4ad769da65767c48fbcb6c7fba",
+    "qa/windows-saveas496-20261204/native-saveas.ps1": "36ed6d191656c60e7a57423a95610011ced82928ae785e13207687ebfa41f7ca",
+    "qa/windows-saveas496-20261204/process-dpi-policy.ps1": "90b22de63490384420d4c4c230fd32587bdb6d3724fd782655808127a35a1d71",
+    "qa/windows-saveas496-20261204/process-dpi-policy.test.ps1": "8034b6aabe51326d51f4560cba6d7087268d202d327224a455d20e77f973ae6d",
+    "qa/windows-saveas496-20261204/retained-action-sequence.json": "45d6c043f7713dbe12617d75c73dd5c3ba57c20222f6776500c5d3e348aced95",
+    "qa/windows-saveas496-20261204/tests.mjs": "b65d68d31f1071cd8ce96b536a447ea53d90d602e653ca101a0695c08360e7e2",
+    "qa/windows-saveas496-20261204/win32-lane.ps1": "773549d54039a8fdcc45c139d00c92b1ac21d9ff894d9e623518920d0bb92be4",
+    "qa/windows-saveas496-20261204/workflow.yml.disabled": "e5d84a5c6e0e3f2a454f03c578a5462a63472c73d0122a903b79b995aef83922"
+  },
+  "receiptHashes": {
+    "docs/tests/windows-saveas496-20261204/process-dpi-observation-prep/.gitattributes": "730a35ae3d558080083c3103d9ac8100c3f6561678092abe341701dfa331eb1d",
+    "docs/tests/windows-saveas496-20261204/process-dpi-observation-prep/declarations-windows-powershell.json": "040703f99a94e3a4cf87b407713ef14dc98df4a38e165fa3ef08a1d58f9c5ed4",
+    "docs/tests/windows-saveas496-20261204/process-dpi-observation-prep/node-tests.txt": "1f3c9e2c16329e68931cdfb50eceb2a35f8295899fb61e634ec70b9acde18e46",
+    "docs/tests/windows-saveas496-20261204/process-dpi-observation-prep/original-dpi-policy.json": "5e3ae5d42ab4eb2912fbc864fd0524c77c1a5c069fc2cc6e865d2c21feaaae0e",
+    "docs/tests/windows-saveas496-20261204/process-dpi-observation-prep/original-native-replay.json": "5d68c59e8cd9e5b9b44b0190310dc3b7a63a15988dd4b300d659915f681ddeed",
+    "docs/tests/windows-saveas496-20261204/process-dpi-observation-prep/original-readonly-hypothesis.json": "0e3c7d58b69cb510cfe6a57d6bc413a2b6d5c6a0b20c34ace97219de11fe9d72",
+    "docs/tests/windows-saveas496-20261204/process-dpi-observation-prep/process-dpi-policy.json": "e6bf79376d0d158e4464d06269caddc672786f18d60bd063c3d12055187abf76"
+  },
+  "apiAbi": [
+    {
+      "dll": "user32.dll",
+      "name": "GetDpiAwarenessContextForProcess",
+      "return": "DPI_AWARENESS_CONTEXT/IntPtr",
+      "parameter": "HANDLE/IntPtr from GetCurrentProcess()",
+      "minimum": "Windows10 1803",
+      "source": "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getdpiawarenesscontextforprocess"
+    },
+    {
+      "dll": "kernel32.dll",
+      "name": "GetCurrentProcess",
+      "return": "own pseudo-HANDLE/IntPtr",
+      "closeHandle": false,
+      "source": "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getcurrentprocess"
+    }
+  ],
+  "observations": [
+    "Entry before identity hashing",
+    "Initial setter before/after inside existing wrapper",
+    "After each existing UIA snapshot",
+    "Immediately before/after existing first SendWait CtrlA",
+    "After existing path SendWait",
+    "Restore setter before/after inside existing wrapper"
+  ],
+  "identity": {
+    "assemblies": [
+      "mscorlib",
+      "System.Windows.Forms"
+    ],
+    "loadedOnly": true,
+    "sharedMs": 1500,
+    "maxBytesPerDll": 33554432,
+    "chunkBytes": 65536,
+    "fields": [
+      "FullName",
+      "assemblyVersion",
+      "MVID",
+      "Assembly.Location",
+      "fileVersion",
+      "productVersion",
+      "bytes",
+      "SHA256",
+      "statBracket"
+    ],
+    "limits": "Associated DLL at Assembly.Location only, not NGEN/native-image or trust validation. Read-deadline checked between bounded chunks; existing absolute helper timeout is outer I/O bound. Timing perturbation acknowledged."
+  },
+  "checks": {
+    "nodeContracts": 22,
+    "processDpiPositiveModels": 3,
+    "processDpiNegativeModels": 27,
+    "unchangedDpiModels": "6positive/29negative replayed",
+    "psFilesParsed": 10,
+    "csharpDeclarationsCompiled": 3,
+    "nativeApisInvoked": false,
+    "historicalReadinessDpiReplay": "5actualphasesREADY, baselineonlyRESTORE_CONFIRMED_SCOPE_ONLY, actualRESTORE_FAILED_OR_INCOMPLETE"
+  },
+  "existingActionSequence": {
+    "commit": "31391a56350f6c41ef675ffa134bed10dc044263",
+    "path": "qa/windows-saveas496-20261204/win32-lane.ps1",
+    "originalSourceSha256": "5f456c3f54e525b8e98832cff31f7ec64fb80bc91ffbef1bc7a3ca41f9925e37",
+    "actions": [
+      "[SaveAs496Dpi]::CaptureSet([IntPtr](-4),'initial',0)",
+      "[Windows.Forms.SendKeys]::SendWait('^a')",
+      "[Windows.Forms.SendKeys]::SendWait($literal)",
+      "[SaveAs496Win32]::Move($point.x,$point.y)",
+      "[SaveAs496Win32]::Click()",
+      "[SaveAs496Win32]::ReleaseOwnPartialDown()",
+      "[SaveAs496Dpi]::CaptureSet($scope.PreviousRaw,'restore',$scope.Record.nativeThreadBefore)"
+    ],
+    "scope": "Exact existing functional setter/input calls and arguments; ignores new passive getter calls"
+  },
+  "limits": [
+    "No process-DPI or DLL identity observation executed locally",
+    "No new context setter/global setter/priming/new thread/input/restore relaxation",
+    "Original request closed; new branch has no activation route because legacy branch/ref guards intentionally unchanged. Future admin route and fresh allocation require root choice/review.",
+    "Original473242FAIL and0e3c readonly triage exact unchanged; cause OPEN",
+    "No main, user testbuild49.7 or other-platform acceptance"
+  ]
+}

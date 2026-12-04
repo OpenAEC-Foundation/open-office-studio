@@ -52,6 +52,11 @@ public static class SaveAs496Win32 {
 }
 '@
 . "$PSScriptRoot/dpi-scope.ps1"
+function Record-ProcessDpi496([string]$phase) {
+ $observation=[SaveAs496Dpi]::ReadProcess($phase);$r.win32.processDpi+=,$observation;Persist
+ $thread=if($r.win32.dpiDiagnostics.ContainsKey('initial')){$r.win32.dpiDiagnostics.initial.nativeThreadBefore}else{0}
+ Assert-ProcessDpi496 $observation $thread ([uint32]$PID)
+}
 function Message-Timeout496 {Check;return [int][Math]::Max(1,[Math]::Min(250,$DeadlineMs-[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()))}
 function Read-Win32Node496([long]$hwnd) {
  Check;$styles=[SaveAs496Win32]::Styles($hwnd);$rect=[SaveAs496Win32]::Rect($hwnd)
@@ -83,17 +88,18 @@ function Require-Win32Phase496([string]$phase,$previous=$null) {
 }
 function Invoke-Win32Lane496 {
  if([IntPtr]::Size -ne 8 -or [SaveAs496Win32]::InputSize() -ne 40 -or !$ExpectedCreationTimeUtc){throw 'Explicit x64 Win32 lane requires correct INPUT ABI and owned CIM creation time'}
- $r.win32=@{lane='WIN32_COMMON_FILE_DIALOG_V1';observations=@();dpiRestored=$false;partialMouseDown=$false;dpiDiagnostics=@{host=(Dpi-Host496)}};$scope=$null;$bodyError=$null;$cleanupErrors=@()
+ $r.win32=@{lane='WIN32_COMMON_FILE_DIALOG_V1';observations=@();processDpi=@();dpiRestored=$false;partialMouseDown=$false;dpiDiagnostics=@{host=(Dpi-Host496)}};$scope=$null;$bodyError=$null;$cleanupErrors=@()
  try{
-  Check;$scope=[SaveAs496Dpi]::CaptureSet([IntPtr](-4),'initial',0);$r.win32.dpiDiagnostics.initial=$scope.Record;Persist;Assert-DpiTransition496 $scope.Record
+  Check;Record-ProcessDpi496 'entry';$r.win32.frameworkIdentity=Read-FrameworkIdentity496 $DeadlineMs;Persist;Assert-FrameworkIdentity496 $r.win32.frameworkIdentity
+  Check;$scope=[SaveAs496Dpi]::CaptureSet([IntPtr](-4),'initial',0);$r.win32.dpiDiagnostics.initial=$scope.Record;Persist;Assert-DpiTransition496 $scope.Record;Assert-ProcessDpi496 $scope.Record.processBefore $scope.Record.nativeThreadBefore ([uint32]$PID);Assert-ProcessDpi496 $scope.Record.processAfter $scope.Record.nativeThreadBefore ([uint32]$PID)
   $end=[Math]::Min($DeadlineMs,[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()+15000);$first=$null
   while([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() -lt $end){Check;$a=Snapshot;if($a){$first=Require-Win32Phase496 'initial';break};Start-Sleep -Milliseconds 100}
   if(!$first){throw 'Own Win32 SaveAs modal never appeared'};$initial=$first.ready
   # No focus rescue. Every physical key action starts from a fresh lifetime/graph/text/focus fence.
-  $v=Require-Win32Phase496 'initial' $initial;Check;[Windows.Forms.SendKeys]::SendWait('^a')
+  $v=Require-Win32Phase496 'initial' $initial;Check;Record-ProcessDpi496 'before-first-sendwait';[Windows.Forms.SendKeys]::SendWait('^a');Record-ProcessDpi496 'after-first-sendwait'
   $v=Require-Win32Phase496 'selected' $initial;Check
   $literal=($Target.ToCharArray()|ForEach-Object{if('+^%~(){}[]'.Contains([string]$_)){'{'+$_+'}'}else{[string]$_}})-join ''
-  $r.physicalPathTyped=$true;Persist;[Windows.Forms.SendKeys]::SendWait($literal)
+  $r.physicalPathTyped=$true;Persist;[Windows.Forms.SendKeys]::SendWait($literal);Record-ProcessDpi496 'after-path-sendwait'
   $v=Require-Win32Phase496 'typed' $initial;Check;$r.pathReadbackMatches=$true;$point=$v.observation.native.plannedPoint
   $r.win32.moveEvents=[SaveAs496Win32]::Move($point.x,$point.y);Persist;if($r.win32.moveEvents -ne 1){throw 'Incomplete own physical pointer move'}
   # Read-only condition wait for the already-injected move; no input retry or arbitrary settling delay.
@@ -114,7 +120,7 @@ function Invoke-Win32Lane496 {
     $r.win32.dpiDiagnostics.afterRestoreRead=[SaveAs496Dpi]::Read()
     # Original strict API-equivalence guard remains, alongside managed-wrapper diagnostics.
     $r.win32.dpiRestored=[SaveAs496Win32]::AreDpiAwarenessContextsEqual([SaveAs496Win32]::GetThreadDpiAwarenessContext(),$scope.PreviousRaw)
-    $r.win32.dpiDiagnostics.originalGuardEquivalent=$r.win32.dpiRestored;Assert-DpiTransition496 $restore.Record $scope.Record.nativeThreadBefore
+    $r.win32.dpiDiagnostics.originalGuardEquivalent=$r.win32.dpiRestored;Assert-DpiTransition496 $restore.Record $scope.Record.nativeThreadBefore;Assert-ProcessDpi496 $restore.Record.processBefore $scope.Record.nativeThreadBefore ([uint32]$PID);Assert-ProcessDpi496 $restore.Record.processAfter $scope.Record.nativeThreadBefore ([uint32]$PID)
     if($r.win32.dpiDiagnostics.afterRestoreRead.nativeThread -ne $scope.Record.nativeThreadBefore){throw 'DPI caller thread changed after restore wrapper'}
     if(!$r.win32.dpiRestored){throw 'Own thread DPI context was not restored'}
    }else{$r.win32.dpiDiagnostics.restoreSkipped='No valid prior context from initial setter; initial failure remains FAIL'}

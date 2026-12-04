@@ -1,0 +1,15 @@
+{
+  "commit": "31391a56350f6c41ef675ffa134bed10dc044263",
+  "path": "qa/windows-saveas496-20261204/win32-lane.ps1",
+  "originalSourceSha256": "5f456c3f54e525b8e98832cff31f7ec64fb80bc91ffbef1bc7a3ca41f9925e37",
+  "actions": [
+    "[SaveAs496Dpi]::CaptureSet([IntPtr](-4),'initial',0)",
+    "[Windows.Forms.SendKeys]::SendWait('^a')",
+    "[Windows.Forms.SendKeys]::SendWait($literal)",
+    "[SaveAs496Win32]::Move($point.x,$point.y)",
+    "[SaveAs496Win32]::Click()",
+    "[SaveAs496Win32]::ReleaseOwnPartialDown()",
+    "[SaveAs496Dpi]::CaptureSet($scope.PreviousRaw,'restore',$scope.Record.nativeThreadBefore)"
+  ],
+  "scope": "Exact existing functional setter/input calls and arguments; ignores new passive getter calls"
+}

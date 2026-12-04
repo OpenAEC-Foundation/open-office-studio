@@ -83,7 +83,10 @@ function Snapshot {
  }
  if($a.focus.pid -eq $OwnedPid -and $a.focus.inModal){$focused=[System.Windows.Automation.AutomationElement]::FocusedElement;if($focused){$fid=$focused.GetRuntimeId()-join ',';if(@($a.nodes|Where-Object{$_.runtimeId -ceq $fid}).Count -eq 1){$a.focused=Read-Element $focused $root}}}
  if(!$a.ContainsKey('focused')){$a.focused=$null}
- $a.complete=$true;Persist;return $a
+ if($NativeDialogLane -ceq 'WIN32_COMMON_FILE_DIALOG_V1'){$a.processDpiDiagnostic=[SaveAs496Dpi]::ReadProcess('after-uia-reads')}
+ $a.complete=$true;Persist
+ if($NativeDialogLane -ceq 'WIN32_COMMON_FILE_DIALOG_V1'){Assert-ProcessDpi496 $a.processDpiDiagnostic $r.win32.dpiDiagnostics.initial.nativeThreadBefore ([uint32]$PID)}
+ return $a
 }
 function Ready([string]$path='', [bool]$initialFocusPending=$false) { $a=Snapshot;if(!$a){return $null};if($initialFocusPending -and ($a.foreground -ne $a.modal.hwnd -or $a.focus.pid -ne $OwnedPid -or !$a.focus.inModal)){return @{audit=$a;ready=$null}};$v=Get-ReadySave496 $a $OwnedPid $ExpectedName $path;return @{audit=$a;ready=$v} }
 function Same($v,$initial){if(!$v -or !$v.ready -or $v.ready.state -cne 'READY' -or $v.ready.fieldId -cne $initial.fieldId -or $v.ready.saveId -cne $initial.saveId){throw 'Owned filename focus/control identity changed before physical input'}}

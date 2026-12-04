@@ -30,6 +30,20 @@ test('DPI diagnostics keep two existing functional setters, actual IntPtr and or
  assert.match(run,/deadline=Date\.now\(\)\+prepTimeout\(5000\)/);assert.match(run,/timeout:Math\.max\(1,deadline-Date\.now\(\)\)/);
  assert.match(entry,/\$DeadlineMs -gt \$start\+5000/);assert.match(entry,/PSEdition -cne 'Desktop'/);
 });
+test('own-process DPI getter ABI and passive boundaries; actual DLL hashing cannot initialize SendKeys',()=>{
+ const scope=readFileSync(dir+'/dpi-scope.ps1','utf8'),lane=readFileSync(dir+'/win32-lane.ps1','utf8'),helper=readFileSync(dir+'/native-saveas.ps1','utf8'),identity=readFileSync(dir+'/framework-identity.ps1','utf8');
+ assert.match(scope,/\[DllImport\("kernel32.dll"\)\]static extern IntPtr GetCurrentProcess\(\)/);
+ assert.match(scope,/\[DllImport\("user32.dll"\)\]static extern IntPtr GetDpiAwarenessContextForProcess\(IntPtr process\)/);
+ assert.match(scope,/GetDpiAwarenessContextForProcess\(GetCurrentProcess\(\)\)/);assert.doesNotMatch(scope,/\bOpenProcess\s*\(/);
+ assert.match(scope,/r\.processBefore=ReadProcess\(phase\+"-before-set"\)/);assert.match(scope,/r\.processAfter=ReadProcess\(phase\+"-after-set"\)/);
+ for(const phase of['entry','before-first-sendwait','after-first-sendwait','after-path-sendwait'])assert(lane.includes("Record-ProcessDpi496 '"+phase+"'"));
+ assert.match(helper,/ReadProcess\('after-uia-reads'\)/);
+ assert.match(identity,/\[AppDomain\]::CurrentDomain\.GetAssemblies\(\)/);assert.match(identity,/\$started\+1500/);assert.match(identity,/33554432/);assert.match(identity,/SHA256\]::Create\(\)/);
+ for(const forbidden of[/SendKeys/,/CreateControl\(/,/Activator\./,/LoadFrom\(/,/SetProcessDpi/,/SetThreadDpi/,/GetCurrentProcess\(/])assert.doesNotMatch(identity,forbidden);
+ const original=JSON.parse(readFileSync(dir+'/retained-action-sequence.json','utf8'));assert.equal(original.commit,'31391a56350f6c41ef675ffa134bed10dc044263');
+ const actions=s=>s.match(/\[Windows\.Forms\.SendKeys\]::SendWait\([^\r\n;]+\)|\[SaveAs496Win32\]::(?:Move|Click|ReleaseOwnPartialDown)\([^\r\n;]*\)|\[SaveAs496Dpi\]::CaptureSet\([^\r\n;]+\)/g);
+ assert.deepEqual(actions(lane),original.actions,'Same setter/input action sequence and arguments; only passive observations added');
+});
 test('real bundled YAML parser accepts quoted gate and rejects original colon-space and duplicate keys',()=>{const source=readFileSync(dir+'/workflow.yml.disabled','utf8');parseWorkflow(source);const original=readFileSync(dir+'/retained/fd1b-workflow.yml.disabled','utf8');assert.throws(()=>parseWorkflow(original));assert.throws(()=>parseWorkflow(source.replace('    timeout-minutes: 25','    timeout-minutes: 25\n    timeout-minutes: 26')));});
 test('real Git autocrlf checkout differs but canonical HEAD workflow is exact; changed Git blob rejected',()=>{
  const temp=mkdtempSync(join(tmpdir(),'oos-saveas496-git-')),active='.github/workflows/own.yml',reviewed='qa/reviewed.yml.disabled',bytes=readFileSync(dir+'/workflow.yml.disabled');

@@ -1,0 +1,27 @@
+# Own-process DPI observations — disabled source preparation
+
+This source-only delta starts at31391a56 on `codex/windows-saveas496-process-dpi-20261204`. It follows the retained read-only SendKeys hypothesis assessment, SHA256`0e3c7d58b69cb510cfe6a57d6bc413a2b6d5c6a0b20c34ace97219de11fe9d72`. Canonical native attempt47324282828 remains FAIL. The earlier baseline-only PASS and saved-A/readiness subsets are unchanged. No process-DPI or DLL identity observation has been executed by this preparation; no new allocation is implied.
+
+## Read-only API contract
+
+The managed wrapper declares `IntPtr GetDpiAwarenessContextForProcess(IntPtr)` from user32 and `IntPtr GetCurrentProcess()` from kernel32. It queries only its own process pseudo-handle, never opens another process or closes that pseudo-handle. The getter is available from Windows10 version1803. [Microsoft getter ABI](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getdpiawarenesscontextforprocess), [own-process pseudo-handle](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getcurrentprocess).
+
+Each observation records its phase/timestamps, own process ID, calling native thread entry/exit, thread context before/after, process context, validity and coarse awareness. Raw context values remain opaque diagnostics; equality uses the Windows API. Unsupported/failed/invalid reads are explicitly UNKNOWN, with no inferred flags or numeric fallback. UNKNOWN is not diagnostic acceptance. A process default that differs from an explicitly overridden thread context is permitted as observed data; it neither proves cause nor relaxes the original restoration requirement. [Context information](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getawarenessfromdpiawarenesscontext), [API equality](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-aredpiawarenesscontextsequal).
+
+## Observation locations and unchanged actions
+
+The actual helper records entry before identity hashing, immediately before/after the two existing setter calls inside their existing managed wrapper, after every existing successful UIA snapshot, directly before/after the first existing `SendWait('^a')`, and after existing `SendWait($literal)`. The optional no-input baseline gets entry/identity and setter-boundary observations but performs no SendWait. The actual original `IntPtr` remains the restore argument. No additional context setter, global setter, new thread, canonical replacement context, priming, input call or retry is introduced. Existing physical input/readiness action order and arguments are tested against31391. The original strict API restoration check still runs; its earlier failure is not ignored.
+
+Unknown process observations before input stop the case. During restoration the read-only getter catches its own unsupported/read failures and returns UNKNOWN, so these observations cannot skip the existing restore attempt. Original first-body/cleanup error handling is retained. The original guard is assigned before observation/transition assertions; a real mismatch remains FAIL.
+
+## Exact loaded Framework and Forms file identity
+
+The reader inspects only the two already-loaded assemblies named `mscorlib` and `System.Windows.Forms` through `AppDomain.GetAssemblies()`. It records FullName, assembly version, module MVID, actual Assembly.Location, file/product version, length, SHA256 and before/after file statistics. No type instance, static Forms method or additional assembly load is used. Reading metadata does not deliberately initialize SendKeys/Control. The read has a single1500ms shared deadline, maximum32MiB per DLL and checks each64KiB hash chunk; the existing absolute helper/caller timeout remains the outer I/O bound. Unsupported/unstable/incomplete/timed-out identity is UNKNOWN and stops before input.
+
+This measures the loaded assembly's associated DLL at Assembly.Location; it does not collect native-image files or prove Windows trust/decompile correspondence. No private assembly/dll is copied into artifacts. The caller budgets remain25min job/10min interaction/60s cleanup, and the optional baseline remains an absolute5sec including startup/compilation/identity. Hashing and passive reads perturb timing. Future nonrecurrence cannot alone prove the old cause.
+
+## Closed execution and review gates
+
+The request is unchanged and closed, with null nonce/times. Existing legacy branch/event guards remain strict and unchanged; this new source branch is not an executable activation route. A future route/admin binding requires the integrator's separate review/allocation. No installer download, host, app, native API call, local GUI or capture was started. Release49.6/source460c/package96b2 remains the only target; no main/49.7 or platform acceptance is added.
+
+Directed pure models reject unknown APIs/records, wrong process/thread, incomplete tokens, unstable/missing/bad/oversize DLL identities and timing uplift. Three native declaration blocks compile under actual WindowsPowerShell5.1/.NET Framework x64 without calling any declared native function; ten PS files parse. The original pure DPI policy and historical replay source are unchanged. Raw results, source hashes and the exact previous hypothesis receipt are retained under `docs/tests/windows-saveas496-20261204/process-dpi-observation-prep/`.

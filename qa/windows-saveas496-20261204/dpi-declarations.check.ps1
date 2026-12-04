@@ -1,6 +1,6 @@
 $ErrorActionPreference='Stop';Set-StrictMode -Version Latest
 # Compile declarations only. Do not invoke ANY declared user32/kernel32/native method here.
-$parsed=@();foreach($name in @('native-saveas.ps1','win32-lane.ps1','dpi-policy.ps1','dpi-policy.test.ps1','dpi-scope.ps1','dpi-preflight.ps1','dpi-declarations.check.ps1')){
+$parsed=@();foreach($name in @('native-saveas.ps1','win32-lane.ps1','dpi-policy.ps1','dpi-policy.test.ps1','dpi-scope.ps1','dpi-preflight.ps1','dpi-declarations.check.ps1','process-dpi-policy.ps1','framework-identity.ps1','process-dpi-policy.test.ps1')){
  $path=Join-Path $PSScriptRoot $name;$tokens=$null;$errors=$null
  [Management.Automation.Language.Parser]::ParseFile($path,[ref]$tokens,[ref]$errors)|Out-Null
  if($errors.Count){throw ($errors|ForEach-Object Message|Out-String)};$parsed+=,$name

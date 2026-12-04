@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "limits": "Pure synthetic record policy only. No actual process-context getter, assembly hashing, SendKeys initialization or runtime acceptance.",
+  "positiveModels": [
+    "Process default0 and explicit thread2 may legitimately differ",
+    "Observed changed process default retained as data, not accepted as a causal fix",
+    "Two complete synthetic loaded-assembly identities"
+  ],
+  "nativeApisInvoked": false,
+  "negativeModels": [
+    "unsupported API UNKNOWN",
+    "failed native context read UNKNOWN",
+    "no read attempted",
+    "wrong helper process",
+    "missing helper process",
+    "wrong caller thread",
+    "thread changes during read",
+    "same coarse enum is not API equivalence",
+    "string flag is not native bool",
+    "missing context",
+    "invalid context",
+    "unknown awareness enum",
+    "missing opaque value",
+    "inverted timestamps",
+    "identity UNKNOWN",
+    "identity timed out",
+    "identity deadline uplift",
+    "identity clock inverted",
+    "missing Forms assembly",
+    "duplicate loaded assembly",
+    "missing DLL hash",
+    "unstable DLL file",
+    "string file stability is not observed bool",
+    "DLL exceeds bounded size",
+    "missing actual file version",
+    "missing actual location",
+    "Historical missing process record remains UNKNOWN"
+  ],
+  "dllsRead": false
+}

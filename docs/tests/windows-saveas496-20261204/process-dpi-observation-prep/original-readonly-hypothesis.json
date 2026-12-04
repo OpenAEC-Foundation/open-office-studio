@@ -1,0 +1,297 @@
+{
+  "status": "READ_ONLY_HYPOTHESIS_NOT_ESTABLISHED",
+  "at": "2026-12-04T11:37:08.466Z",
+  "canonicalProofCommit": "31391a56350f6c41ef675ffa134bed10dc044263",
+  "canonicalProofStatus": "FAIL unchanged",
+  "hypothesis": "First System.Windows.Forms.SendKeys.SendWait initializes a Control and changes helper process-default DPI; original old token may carry inherited state.",
+  "support": [
+    {
+      "finding": "Retained baseline loaded the same assemblies/declarations but never called SendKeys/Control/UIA query/input; baseline restore passed. Real helper calls SendWait first only after initial PMA override and recorded UIA reads, and fails actual restore on same native thread8204.",
+      "limit": "Many body operations differ and helpers are separate fresh processes. No A/B SendWait-only causal isolation."
+    },
+    {
+      "finding": "Microsoft primary early WinForms Core port shows SendKeys static constructor creates SKWindow:Control and CreateControl; Control constructor initializes DpiHelper.",
+      "source": "early-port SendKeys.cs132-136/984-992; Control.cs490; DpiHelper.cs45-95",
+      "limit": "This is official .NET Core port source, not a byte-qualified .NET Framework implementation of actual test-host DLL."
+    },
+    {
+      "finding": "Microsoft docs say SetProcessDPIAware sets process default to SystemAware and contexts contain current/inherited information.",
+      "limit": "No recorded invocation or process-default values; docs do not identify 0x80006010 numeric flags."
+    }
+  ],
+  "againstOrLimits": [
+    {
+      "finding": "The inspected initial-2018 and v3.0 primary Core DpiHelper.Initialize chains only read DC/device DPI and GetProcessDpiAwareness; no process-default setter in those initialization methods. v3.0 separate SetWinformsApplicationDpiAwareness setter is not invoked by inspected Initialize chain.",
+      "meaning": "Cannot use this port to claim a confirmed lazy SetProcessDPIAware path in the actual Framework runtime; it also cannot falsify a different serviced Framework implementation."
+    },
+    {
+      "finding": "Official referencesource.microsoft.com WinForms source URL redirects to microsoft/referencesource. A read-only recursive tree API search found no SendKeys.cs/DpiHelper.cs/WinForms Control.cs; repo README explicitly describes a subset.",
+      "meaning": "Exact Framework reference body was unavailable through its official current endpoint. No third-party decompile/mirror was used as primary evidence."
+    },
+    {
+      "finding": "Actual records prove thread equality, setter success/errors0, before/after API mismatch, but do not record actual System.Windows.Forms.dll file version/hash/config nor process-default DPI before and after SendWait.",
+      "meaning": "Underlying component cause remains OPEN; raw bit or inherited-token interpretation is unqualified."
+    }
+  ],
+  "observed": {
+    "baselineDurationMs": 2629,
+    "baselineInitial": {
+      "phase": "no-input-initial",
+      "nativeThreadEntry": 3208,
+      "nativeThreadBefore": 3208,
+      "nativeThreadAfter": 3208,
+      "nativeThreadExit": 3208,
+      "expectedThread": 0,
+      "before": {
+        "rawSigned": 24592,
+        "rawHex": "0000000000006010",
+        "valid": true,
+        "awareness": 0
+      },
+      "requested": {
+        "rawSigned": -4,
+        "rawHex": "FFFFFFFFFFFFFFFC",
+        "valid": true,
+        "awareness": 2
+      },
+      "previousReturn": {
+        "rawSigned": 2147508240,
+        "rawHex": "0000000080006010",
+        "valid": true,
+        "awareness": 0
+      },
+      "after": {
+        "rawSigned": 34,
+        "rawHex": "0000000000000022",
+        "valid": true,
+        "awareness": 2
+      },
+      "callAttempted": true,
+      "callSucceeded": true,
+      "sameNativeThread": true,
+      "lastErrorCleared": true,
+      "beforeEqualsPrevious": true,
+      "afterEqualsRequested": true,
+      "lastErrorCached": 0,
+      "lastErrorBefore": 0,
+      "lastErrorNative": 0,
+      "skippedReason": null
+    },
+    "baselineRestore": {
+      "phase": "no-input-restore",
+      "nativeThreadEntry": 3208,
+      "nativeThreadBefore": 3208,
+      "nativeThreadAfter": 3208,
+      "nativeThreadExit": 3208,
+      "expectedThread": 3208,
+      "before": {
+        "rawSigned": 34,
+        "rawHex": "0000000000000022",
+        "valid": true,
+        "awareness": 2
+      },
+      "requested": {
+        "rawSigned": 2147508240,
+        "rawHex": "0000000080006010",
+        "valid": true,
+        "awareness": 0
+      },
+      "previousReturn": {
+        "rawSigned": 34,
+        "rawHex": "0000000000000022",
+        "valid": true,
+        "awareness": 2
+      },
+      "after": {
+        "rawSigned": 24592,
+        "rawHex": "0000000000006010",
+        "valid": true,
+        "awareness": 0
+      },
+      "callAttempted": true,
+      "callSucceeded": true,
+      "sameNativeThread": true,
+      "lastErrorCleared": true,
+      "beforeEqualsPrevious": true,
+      "afterEqualsRequested": true,
+      "lastErrorCached": 0,
+      "lastErrorBefore": 0,
+      "lastErrorNative": 0,
+      "skippedReason": null
+    },
+    "actualInitial": {
+      "phase": "initial",
+      "nativeThreadEntry": 8204,
+      "nativeThreadBefore": 8204,
+      "nativeThreadAfter": 8204,
+      "nativeThreadExit": 8204,
+      "expectedThread": 0,
+      "before": {
+        "rawSigned": 24592,
+        "rawHex": "0000000000006010",
+        "valid": true,
+        "awareness": 0
+      },
+      "requested": {
+        "rawSigned": -4,
+        "rawHex": "FFFFFFFFFFFFFFFC",
+        "valid": true,
+        "awareness": 2
+      },
+      "previousReturn": {
+        "rawSigned": 2147508240,
+        "rawHex": "0000000080006010",
+        "valid": true,
+        "awareness": 0
+      },
+      "after": {
+        "rawSigned": 34,
+        "rawHex": "0000000000000022",
+        "valid": true,
+        "awareness": 2
+      },
+      "callAttempted": true,
+      "callSucceeded": true,
+      "sameNativeThread": true,
+      "lastErrorCleared": true,
+      "beforeEqualsPrevious": true,
+      "afterEqualsRequested": true,
+      "lastErrorCached": 0,
+      "lastErrorBefore": 0,
+      "lastErrorNative": 0,
+      "skippedReason": null
+    },
+    "actualRestore": {
+      "phase": "restore",
+      "nativeThreadEntry": 8204,
+      "nativeThreadBefore": 8204,
+      "nativeThreadAfter": 8204,
+      "nativeThreadExit": 8204,
+      "expectedThread": 8204,
+      "before": {
+        "rawSigned": 34,
+        "rawHex": "0000000000000022",
+        "valid": true,
+        "awareness": 2
+      },
+      "requested": {
+        "rawSigned": 2147508240,
+        "rawHex": "0000000080006010",
+        "valid": true,
+        "awareness": 0
+      },
+      "previousReturn": {
+        "rawSigned": 34,
+        "rawHex": "0000000000000022",
+        "valid": true,
+        "awareness": 2
+      },
+      "after": {
+        "rawSigned": 24593,
+        "rawHex": "0000000000006011",
+        "valid": true,
+        "awareness": 1
+      },
+      "callAttempted": true,
+      "callSucceeded": true,
+      "sameNativeThread": true,
+      "lastErrorCleared": true,
+      "beforeEqualsPrevious": true,
+      "afterEqualsRequested": false,
+      "lastErrorCached": 0,
+      "lastErrorBefore": 0,
+      "lastErrorNative": 0,
+      "skippedReason": null
+    },
+    "actualOutsideGuard": false
+  },
+  "missingDecisiveObservations": [
+    "Actual System.Windows.Forms assembly identity/location/FileVersion/SHA and relevant own powershell.exe app.config/manifest binding",
+    "Read-only own-process GetDpiAwarenessContextForProcess/GetProcessDpiAwareness before initial override, after UIA reads, immediately before/after the first SendWait, after path SendWait and before/after restore",
+    "Native thread/current context, setter records and strict restore as already retained; no substitute process/enum equality acceptance",
+    "Source binding of the actual serviced Framework call chain. A process change brackets a component only if adjacent observations and initializations are uniquely identified."
+  ],
+  "futureDiagnosticBoundaryOnly": "A source-reviewed passive process-default/assembly observation delta around existing calls could test the hypothesis; this report implements none. No canonical context substitution, priming, additional setter, input, probe, host or acceptance relaxation.",
+  "sources": [
+    {
+      "commit": "f5542dc19afc8cebe7cb324f9d9d1979074d83fa",
+      "path": "src/System.Windows.Forms/src/System/Windows/Forms/SendKeys.cs",
+      "gitBlob": "06b60574ecd65d1bc727bf1d4e4a95a6517d3c3a",
+      "sha256": "ea9b58ba07ed073520a42b4f28181ed3a96bc59127274125e20ea6002e3d7949",
+      "bytes": 47557,
+      "url": "https://github.com/dotnet/winforms/blob/f5542dc19afc8cebe7cb324f9d9d1979074d83fa/src/System.Windows.Forms/src/System/Windows/Forms/SendKeys.cs"
+    },
+    {
+      "commit": "f5542dc19afc8cebe7cb324f9d9d1979074d83fa",
+      "path": "src/System.Windows.Forms/src/misc/DpiHelper.cs",
+      "gitBlob": "49f72191a90fa69b7f0046f0536fb94d78215e75",
+      "sha256": "e5ba6ecca43f3076203a007b155e469337fe4943ff95ff1dd32dadf2058ba012",
+      "bytes": 14634,
+      "url": "https://github.com/dotnet/winforms/blob/f5542dc19afc8cebe7cb324f9d9d1979074d83fa/src/System.Windows.Forms/src/misc/DpiHelper.cs"
+    },
+    {
+      "commit": "f5542dc19afc8cebe7cb324f9d9d1979074d83fa",
+      "path": "src/System.Windows.Forms/src/System/Windows/Forms/Control.cs",
+      "gitBlob": "df000feed70bb5b1070e97989e3f4bd562f23b51",
+      "sha256": "26bf76d4c281548995abe9568d8efea1e91dd7a059e02bb991776d9ed39e5b26",
+      "bytes": 900270,
+      "url": "https://github.com/dotnet/winforms/blob/f5542dc19afc8cebe7cb324f9d9d1979074d83fa/src/System.Windows.Forms/src/System/Windows/Forms/Control.cs"
+    },
+    {
+      "commit": "f5542dc19afc8cebe7cb324f9d9d1979074d83fa",
+      "path": "src/System.Windows.Forms/src/System/Windows/Forms/Application.cs",
+      "gitBlob": "6d25c99bee8676e512ba388f74661114e5ad197c",
+      "sha256": "c59f62f76c1a9e2e711adc32eb0041086a62454da3cef1c2eca28311ff96ec40",
+      "bytes": 211552,
+      "url": "https://github.com/dotnet/winforms/blob/f5542dc19afc8cebe7cb324f9d9d1979074d83fa/src/System.Windows.Forms/src/System/Windows/Forms/Application.cs"
+    },
+    {
+      "commit": "f5542dc19afc8cebe7cb324f9d9d1979074d83fa",
+      "path": "src/System.Windows.Forms/src/System/Windows/Forms/NativeWindow.cs",
+      "gitBlob": "f33b18f0f7e91f120e977e273415dad9b1efdfb4",
+      "sha256": "b5a26f8e23f5e6ba477171670b1ee2138e4371b4ab91d4a1027f327e3d324d5b",
+      "bytes": 79324,
+      "url": "https://github.com/dotnet/winforms/blob/f5542dc19afc8cebe7cb324f9d9d1979074d83fa/src/System.Windows.Forms/src/System/Windows/Forms/NativeWindow.cs"
+    },
+    {
+      "repo": "dotnet/winforms",
+      "tag": "v3.0.0",
+      "commit": "1a89b41114eb292f835ed7038fd3cba3a02896f7",
+      "path": "src/System.Windows.Forms/src/System/Windows/Forms/SendKeys.cs",
+      "gitBlob": "25c3900019f710983fdb1fb84decf5b00688c2b8",
+      "sha256": "d245ab3989239a9adb8ed32b83854596792509b2333aba174decfbda95e00e63",
+      "bytes": 46637,
+      "url": "https://github.com/dotnet/winforms/blob/1a89b41114eb292f835ed7038fd3cba3a02896f7/src/System.Windows.Forms/src/System/Windows/Forms/SendKeys.cs"
+    },
+    {
+      "repo": "dotnet/winforms",
+      "tag": "v3.0.0",
+      "commit": "1a89b41114eb292f835ed7038fd3cba3a02896f7",
+      "path": "src/Common/src/DpiHelper.cs",
+      "gitBlob": "d445e7baaf01564f78586c55d17d358cbe26fe80",
+      "sha256": "962a3e85d8982cf77a6ca69fa177605aac0af97429691519b8b0ccf7a9b4b16d",
+      "bytes": 20736,
+      "url": "https://github.com/dotnet/winforms/blob/1a89b41114eb292f835ed7038fd3cba3a02896f7/src/Common/src/DpiHelper.cs"
+    },
+    {
+      "repo": "dotnet/winforms",
+      "tag": "v3.0.0",
+      "commit": "1a89b41114eb292f835ed7038fd3cba3a02896f7",
+      "path": "src/System.Windows.Forms/src/System/Windows/Forms/Control.cs",
+      "gitBlob": "336efab217e1f21b2e516e8606d46f444c3f22be",
+      "sha256": "62106fba0f061b87c973caf64e826672376bd329cd87791c423a3c0468531d4a",
+      "bytes": 577647,
+      "url": "https://github.com/dotnet/winforms/blob/1a89b41114eb292f835ed7038fd3cba3a02896f7/src/System.Windows.Forms/src/System/Windows/Forms/Control.cs"
+    }
+  ],
+  "officialDocs": [
+    "https://github.com/microsoft/referencesource/blob/main/README.md",
+    "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setprocessdpiaware",
+    "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getawarenessfromdpiawarenesscontext",
+    "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-aredpiawarenesscontextsequal",
+    "https://learn.microsoft.com/en-us/dotnet/desktop/winforms/high-dpi-support-in-windows-forms"
+  ],
+  "runtimeChanges": false,
+  "nativeCalls": false,
+  "newHosts": false
+}
