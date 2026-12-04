@@ -1,0 +1,1998 @@
+{
+  "artifact": {
+    "run": "43875473969",
+    "artifactId": 14229571828,
+    "name": "writer358-native-macOS",
+    "sha256": "6834f4340bcbb9f8aa41f41afd95ec96f53f7e3024f03d3e33c607907419abdd",
+    "bytes": 3563907,
+    "githubDigestMatched": true
+  },
+  "report": {
+    "applicationCommit": "7632c090651515ab3e0aad44dfe293aa340badcf",
+    "harnessCommit": "c2963992b39c37452235c88690e1809456bd3985",
+    "harnessSha256": "01d7030a9c85138c64f0502f5aa3b34ce01283cd8e38b005c213217de3327251",
+    "axSourceSha256": "24133c4444c919059cde6a9b35649ffe350547a5a4bcbeeccaa2214a2848911b",
+    "origin": {
+      "applicationCommit": "7632c090651515ab3e0aad44dfe293aa340badcf",
+      "run": "43871354511",
+      "artifacts": [
+        {
+          "name": "open-office-studio-macOS",
+          "id": 14230066332,
+          "zipSha256": "017ee757cf692a1836605371a1d9fcee0ebbf04544ffa36faebefa343665a2f5",
+          "bytes": 373691469
+        },
+        {
+          "name": "pakketcontrole-macOS",
+          "id": 14230610016,
+          "zipSha256": "4c25edfcefb9f984d8c3ad9e9f5e8cb0d5f1743bde15f9e0b11c73467a00dcc4",
+          "bytes": 820
+        }
+      ],
+      "dmg": {
+        "name": "Open Office Studio_2026.46.2_aarch64.dmg",
+        "sha256": "8105e2306b629b9c1a3720b5e0104085a8fe1bac0438e5c13a6fee56d32f8901",
+        "bytes": 373703735
+      }
+    },
+    "status": "passed",
+    "checks": [
+      {
+        "name": "initial A",
+        "expected": "Dutch",
+        "actual": [
+          "Language: Dutch (Netherlands), 1 spelling error. Choose language",
+          "Language: Dutch (Netherlands), 1 spelling error. Choose language"
+        ]
+      },
+      {
+        "name": "original boundary left",
+        "expected": "Dutch",
+        "actual": [
+          "Language: Dutch (Netherlands), 1 spelling error. Choose language",
+          "Language: Dutch (Netherlands), 1 spelling error. Choose language"
+        ]
+      },
+      {
+        "name": "original boundary right",
+        "expected": "English",
+        "actual": [
+          "Language: English (UK), 1 spelling error. Choose language",
+          "Language: English (UK), 1 spelling error. Choose language"
+        ]
+      },
+      {
+        "name": "next paragraph A",
+        "expected": "French",
+        "actual": [
+          "Language: French (France), 1 spelling error. Choose language",
+          "Language: French (France), 1 spelling error. Choose language"
+        ]
+      },
+      {
+        "name": "after typing",
+        "expected": "Dutch",
+        "actual": [
+          "Language: Dutch (Netherlands), 1 spelling error. Choose language",
+          "Language: Dutch (Netherlands), 1 spelling error. Choose language"
+        ]
+      },
+      {
+        "name": "inserted boundary left",
+        "expected": "Dutch",
+        "actual": [
+          "Language: Dutch (Netherlands), 2 spelling errors. Choose language",
+          "Language: Dutch (Netherlands), 2 spelling errors. Choose language"
+        ]
+      },
+      {
+        "name": "inserted boundary right",
+        "expected": "English",
+        "actual": [
+          "Language: English (UK), 2 spelling errors. Choose language",
+          "Language: English (UK), 2 spelling errors. Choose language"
+        ]
+      },
+      {
+        "name": "Undo boundary left",
+        "expected": "Dutch",
+        "actual": [
+          "Language: Dutch (Netherlands), 1 spelling error. Choose language",
+          "Language: Dutch (Netherlands), 1 spelling error. Choose language"
+        ]
+      },
+      {
+        "name": "Undo boundary right",
+        "expected": "English",
+        "actual": [
+          "Language: English (UK), 1 spelling error. Choose language",
+          "Language: English (UK), 1 spelling error. Choose language"
+        ]
+      },
+      {
+        "name": "Redo boundary left",
+        "expected": "Dutch",
+        "actual": [
+          "Language: Dutch (Netherlands), 2 spelling errors. Choose language",
+          "Language: Dutch (Netherlands), 2 spelling errors. Choose language"
+        ]
+      },
+      {
+        "name": "Redo boundary right",
+        "expected": "English",
+        "actual": [
+          "Language: English (UK), 2 spelling errors. Choose language",
+          "Language: English (UK), 2 spelling errors. Choose language"
+        ]
+      },
+      {
+        "name": "restored after Undo left",
+        "expected": "Dutch",
+        "actual": [
+          "Language: Dutch (Netherlands), 1 spelling error. Choose language",
+          "Language: Dutch (Netherlands), 1 spelling error. Choose language"
+        ]
+      },
+      {
+        "name": "restored after Undo right",
+        "expected": "English",
+        "actual": [
+          "Language: English (UK), 1 spelling error. Choose language",
+          "Language: English (UK), 1 spelling error. Choose language"
+        ]
+      },
+      "Native Save As modal and correct filename inspected, then cancelled",
+      {
+        "name": "independent B",
+        "expected": "German",
+        "actual": [
+          "Language: German (Germany), 2 spelling errors. Choose language",
+          "Language: German (Germany), 2 spelling errors. Choose language"
+        ]
+      },
+      {
+        "name": "B second paragraph",
+        "expected": "Italian",
+        "actual": [
+          "Language: Italian (Italy), 2 spelling errors. Choose language",
+          "Language: Italian (Italy), 2 spelling errors. Choose language"
+        ]
+      },
+      {
+        "name": "A tab retained 0",
+        "expected": "English",
+        "actual": [
+          "Language: English (UK), 1 spelling error. Choose language",
+          "Language: English (UK), 1 spelling error. Choose language"
+        ]
+      },
+      {
+        "name": "A tab 0 left",
+        "expected": "Dutch",
+        "actual": [
+          "Language: Dutch (Netherlands), 1 spelling error. Choose language",
+          "Language: Dutch (Netherlands), 1 spelling error. Choose language"
+        ]
+      },
+      {
+        "name": "A tab 0 right",
+        "expected": "English",
+        "actual": [
+          "Language: English (UK), 1 spelling error. Choose language",
+          "Language: English (UK), 1 spelling error. Choose language"
+        ]
+      },
+      {
+        "name": "B tab retained 0",
+        "expected": "Italian",
+        "actual": [
+          "Language: Italian (Italy), 2 spelling errors. Choose language",
+          "Language: Italian (Italy), 2 spelling errors. Choose language"
+        ]
+      },
+      {
+        "name": "B tab reset 0",
+        "expected": "German",
+        "actual": [
+          "Language: German (Germany), 2 spelling errors. Choose language",
+          "Language: German (Germany), 2 spelling errors. Choose language"
+        ]
+      },
+      {
+        "name": "B tab second 0",
+        "expected": "Italian",
+        "actual": [
+          "Language: Italian (Italy), 2 spelling errors. Choose language",
+          "Language: Italian (Italy), 2 spelling errors. Choose language"
+        ]
+      },
+      {
+        "name": "A tab retained 1",
+        "expected": "English",
+        "actual": [
+          "Language: English (UK), 1 spelling error. Choose language",
+          "Language: English (UK), 1 spelling error. Choose language"
+        ]
+      },
+      {
+        "name": "A tab 1 left",
+        "expected": "Dutch",
+        "actual": [
+          "Language: Dutch (Netherlands), 1 spelling error. Choose language",
+          "Language: Dutch (Netherlands), 1 spelling error. Choose language"
+        ]
+      },
+      {
+        "name": "A tab 1 right",
+        "expected": "English",
+        "actual": [
+          "Language: English (UK), 1 spelling error. Choose language",
+          "Language: English (UK), 1 spelling error. Choose language"
+        ]
+      },
+      {
+        "name": "B tab retained 1",
+        "expected": "Italian",
+        "actual": [
+          "Language: Italian (Italy), 2 spelling errors. Choose language",
+          "Language: Italian (Italy), 2 spelling errors. Choose language"
+        ]
+      },
+      {
+        "name": "B tab reset 1",
+        "expected": "German",
+        "actual": [
+          "Language: German (Germany), 2 spelling errors. Choose language",
+          "Language: German (Germany), 2 spelling errors. Choose language"
+        ]
+      },
+      {
+        "name": "B tab second 1",
+        "expected": "Italian",
+        "actual": [
+          "Language: Italian (Italy), 2 spelling errors. Choose language",
+          "Language: Italian (Italy), 2 spelling errors. Choose language"
+        ]
+      },
+      {
+        "name": "reopened A",
+        "expected": "Dutch",
+        "actual": [
+          "Language: Dutch (Netherlands), 1 spelling error. Choose language",
+          "Language: Dutch (Netherlands), 1 spelling error. Choose language"
+        ]
+      },
+      {
+        "name": "reopened boundary left",
+        "expected": "Dutch",
+        "actual": [
+          "Language: Dutch (Netherlands), 1 spelling error. Choose language",
+          "Language: Dutch (Netherlands), 1 spelling error. Choose language"
+        ]
+      },
+      {
+        "name": "reopened boundary right",
+        "expected": "English",
+        "actual": [
+          "Language: English (UK), 1 spelling error. Choose language",
+          "Language: English (UK), 1 spelling error. Choose language"
+        ]
+      },
+      {
+        "name": "reopened second paragraph",
+        "expected": "French",
+        "actual": [
+          "Language: French (France), 1 spelling error. Choose language",
+          "Language: French (France), 1 spelling error. Choose language"
+        ]
+      },
+      {
+        "name": "reopened independent B",
+        "expected": "German",
+        "actual": [
+          "Language: German (Germany), 2 spelling errors. Choose language",
+          "Language: German (Germany), 2 spelling errors. Choose language"
+        ]
+      }
+    ],
+    "limits": [
+      "Writer only, bounded synthetic fixture",
+      "Disposable macOS CI host; no physical low-end performance claim",
+      "No TCC, entitlements, signing or security changes"
+    ],
+    "host": {
+      "macOS": "15.8.2",
+      "machine": "arm64",
+      "platform": "macOS-15.8.2-arm64-arm-64bit-Mach-O",
+      "runnerOS": "macOS"
+    },
+    "keyboardProtocol": {
+      "documentStart": "Cmd+Up",
+      "documentEnd": "Cmd+Down",
+      "nextSingleLineParagraph": "Down",
+      "undo": "Cmd+Z",
+      "redo": "Cmd+Shift+Z",
+      "arrowIntervalMs": 50,
+      "caretProof": "single Q edit + native CmdS, independent XML offset11, native Undo + CmdS restores"
+    },
+    "dmg": {
+      "name": "Open Office Studio_2026.46.2_aarch64.dmg",
+      "sha256": "8105e2306b629b9c1a3720b5e0104085a8fe1bac0438e5c13a6fee56d32f8901",
+      "bytes": 373703735
+    },
+    "packageControl": {
+      "identifier": "org.openaec.office-studio",
+      "extensies": [
+        "accdb",
+        "doc",
+        "docm",
+        "docx",
+        "dot",
+        "dotm",
+        "dotx",
+        "ifcx",
+        "mdb",
+        "odp",
+        "ods",
+        "odt",
+        "otp",
+        "ots",
+        "ott",
+        "pot",
+        "potm",
+        "potx",
+        "pps",
+        "ppsx",
+        "ppt",
+        "pptm",
+        "pptx",
+        "rtf",
+        "xls",
+        "xlsb",
+        "xlsm",
+        "xlsx",
+        "xlt",
+        "xltm",
+        "xltx"
+      ],
+      "aantal": 31,
+      "plistSha256": "5644059abdb0769f40320a31437149d047082e4584b1bcd5e944eecdd9283bda"
+    },
+    "app": {
+      "version": "2026.46.2",
+      "executableSha256": "ffafaf2043c97fadd0bd5cacceda5b3e75ea058da1888806f080ff8b0e291847",
+      "plistSha256": "5644059abdb0769f40320a31437149d047082e4584b1bcd5e944eecdd9283bda",
+      "treeSha256": "c1e5460bfadfdb8fed8d81f89ae2c0392b77924c5bdb860b452078179b01f60f",
+      "treeAlgorithm": "Unicode sorted POSIX path TAB sha256 TAB size NEWLINE; symlinks path TAB link TAB target NEWLINE"
+    },
+    "wrappedInputParagraphs": [
+      "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+      "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+      "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+    ],
+    "inputSha256": {
+      "A": "9c4137c3a105d12b66d28636dc2b49ccec6235ecf804bf3151f1309b9e949700",
+      "B": "dfbf095ab01d6ffa2e2d8d16cc9ae15acdc973e5cf4b7f7273a53627288dce1e",
+      "C": "1cae64e2e863e6f164d6fdc18bb2da5fbebb7bdfdc45876c4f5d8866b4368f67"
+    },
+    "axBinarySha256": "8dbb062e40060bab8c2da8fc35d54eebebf5affb14cadbda096b296bb11e9337",
+    "nativeWindowViewports": [
+      "0, 25, 1024, 650",
+      "0, 25, 1024, 650"
+    ],
+    "firstPid": 2008,
+    "focusOperations": [
+      {
+        "method": "native body click in active AX Page 1 bounds",
+        "point": {
+          "x": 238,
+          "y": 361
+        },
+        "pageFrame": {
+          "height": 1056,
+          "width": 816,
+          "x": 113,
+          "y": 257
+        },
+        "windowFrame": null,
+        "textareas": [
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 1,
+              "x": 233,
+              "y": 351
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          },
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 1,
+              "x": 233,
+              "y": 327
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          },
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 1,
+              "x": 233,
+              "y": 327
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          }
+        ]
+      },
+      {
+        "method": "native body click in active AX Page 1 bounds",
+        "point": {
+          "x": 238,
+          "y": 361
+        },
+        "pageFrame": {
+          "height": 1056,
+          "width": 816,
+          "x": 113,
+          "y": 257
+        },
+        "windowFrame": null,
+        "textareas": [
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 1,
+              "x": 233,
+              "y": 351
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          },
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 1,
+              "x": 233,
+              "y": 327
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          },
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 2,
+              "x": 305,
+              "y": 351
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          }
+        ]
+      },
+      {
+        "method": "native body click in active AX Page 1 bounds",
+        "point": {
+          "x": 238,
+          "y": 361
+        },
+        "pageFrame": {
+          "height": 1056,
+          "width": 816,
+          "x": 113,
+          "y": 257
+        },
+        "windowFrame": null,
+        "textareas": [
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 1,
+              "x": 233,
+              "y": 351
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          },
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 1,
+              "x": 233,
+              "y": 384
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          },
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 2,
+              "x": 305,
+              "y": 351
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          }
+        ]
+      },
+      {
+        "method": "native body click in active AX Page 1 bounds",
+        "point": {
+          "x": 238,
+          "y": 361
+        },
+        "pageFrame": {
+          "height": 1056,
+          "width": 816,
+          "x": 113,
+          "y": 257
+        },
+        "windowFrame": null,
+        "textareas": [
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 1,
+              "x": 233,
+              "y": 351
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          },
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 1,
+              "x": 233,
+              "y": 384
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          },
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 2,
+              "x": 305,
+              "y": 351
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          }
+        ]
+      },
+      {
+        "method": "native body click in active AX Page 1 bounds",
+        "point": {
+          "x": 238,
+          "y": 361
+        },
+        "pageFrame": {
+          "height": 1056,
+          "width": 816,
+          "x": 113,
+          "y": 257
+        },
+        "windowFrame": null,
+        "textareas": [
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 1,
+              "x": 233,
+              "y": 351
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          },
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 1,
+              "x": 233,
+              "y": 384
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          },
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 2,
+              "x": 305,
+              "y": 351
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          }
+        ]
+      },
+      {
+        "method": "native body click in active AX Page 1 bounds",
+        "point": {
+          "x": 238,
+          "y": 361
+        },
+        "pageFrame": {
+          "height": 1056,
+          "width": 816,
+          "x": 113,
+          "y": 257
+        },
+        "windowFrame": null,
+        "textareas": [
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 1,
+              "x": 233,
+              "y": 351
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          },
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 1,
+              "x": 233,
+              "y": 384
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          },
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 2,
+              "x": 305,
+              "y": 351
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          }
+        ]
+      },
+      {
+        "method": "native body click in active AX Page 1 bounds",
+        "point": {
+          "x": 238,
+          "y": 361
+        },
+        "pageFrame": {
+          "height": 1056,
+          "width": 816,
+          "x": 113,
+          "y": 257
+        },
+        "windowFrame": null,
+        "textareas": [
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 1,
+              "x": 233,
+              "y": 205
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          },
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 1,
+              "x": 233,
+              "y": 205
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          },
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 1,
+              "x": 233,
+              "y": 351
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          }
+        ]
+      },
+      {
+        "method": "native body click in active AX Page 1 bounds",
+        "point": {
+          "x": 238,
+          "y": 361
+        },
+        "pageFrame": {
+          "height": 1056,
+          "width": 816,
+          "x": 113,
+          "y": 257
+        },
+        "windowFrame": null,
+        "textareas": [
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 1,
+              "x": 233,
+              "y": 205
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          },
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 2,
+              "x": 281,
+              "y": 384
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          },
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 1,
+              "x": 233,
+              "y": 351
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          }
+        ]
+      },
+      {
+        "method": "native body click in active AX Page 1 bounds",
+        "point": {
+          "x": 238,
+          "y": 361
+        },
+        "pageFrame": {
+          "height": 1056,
+          "width": 816,
+          "x": 113,
+          "y": 257
+        },
+        "windowFrame": null,
+        "textareas": [
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 1,
+              "x": 233,
+              "y": 351
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          },
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 2,
+              "x": 281,
+              "y": 384
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          },
+          {
+            "description": "Document input",
+            "frame": {
+              "height": 19,
+              "width": 1,
+              "x": 233,
+              "y": 351
+            },
+            "selectedRange": {
+              "length": 0,
+              "location": 0
+            },
+            "title": "Document input"
+          }
+        ]
+      }
+    ],
+    "navigationEvents": [
+      {
+        "action": "document-start",
+        "method": "native CG Command down / optional Shift / arrow down-up / modifiers up",
+        "virtualKey": 126
+      },
+      {
+        "action": "document-start",
+        "method": "native CG Command down / optional Shift / arrow down-up / modifiers up",
+        "virtualKey": 126
+      },
+      {
+        "action": "document-end",
+        "method": "native CG Command down / optional Shift / arrow down-up / modifiers up",
+        "virtualKey": 125
+      },
+      {
+        "action": "document-start",
+        "method": "native CG Command down / optional Shift / arrow down-up / modifiers up",
+        "virtualKey": 126
+      },
+      {
+        "action": "document-start",
+        "method": "native CG Command down / optional Shift / arrow down-up / modifiers up",
+        "virtualKey": 126
+      },
+      {
+        "action": "document-start",
+        "method": "native CG Command down / optional Shift / arrow down-up / modifiers up",
+        "virtualKey": 126
+      },
+      {
+        "action": "document-start",
+        "method": "native CG Command down / optional Shift / arrow down-up / modifiers up",
+        "virtualKey": 126
+      },
+      {
+        "action": "document-start",
+        "method": "native CG Command down / optional Shift / arrow down-up / modifiers up",
+        "virtualKey": 126
+      },
+      {
+        "action": "document-start",
+        "method": "native CG Command down / optional Shift / arrow down-up / modifiers up",
+        "virtualKey": 126
+      },
+      {
+        "action": "document-start",
+        "method": "native CG Command down / optional Shift / arrow down-up / modifiers up",
+        "virtualKey": 126
+      },
+      {
+        "action": "document-start",
+        "method": "native CG Command down / optional Shift / arrow down-up / modifiers up",
+        "virtualKey": 126
+      },
+      {
+        "action": "document-start",
+        "method": "native CG Command down / optional Shift / arrow down-up / modifiers up",
+        "virtualKey": 126
+      },
+      {
+        "action": "document-start",
+        "method": "native CG Command down / optional Shift / arrow down-up / modifiers up",
+        "virtualKey": 126
+      },
+      {
+        "action": "document-start",
+        "method": "native CG Command down / optional Shift / arrow down-up / modifiers up",
+        "virtualKey": 126
+      },
+      {
+        "action": "document-start",
+        "method": "native CG Command down / optional Shift / arrow down-up / modifiers up",
+        "virtualKey": 126
+      },
+      {
+        "action": "document-start",
+        "method": "native CG Command down / optional Shift / arrow down-up / modifiers up",
+        "virtualKey": 126
+      },
+      {
+        "action": "document-start",
+        "method": "native CG Command down / optional Shift / arrow down-up / modifiers up",
+        "virtualKey": 126
+      },
+      {
+        "action": "document-end",
+        "method": "native CG Command down / optional Shift / arrow down-up / modifiers up",
+        "virtualKey": 125
+      },
+      {
+        "action": "document-start",
+        "method": "native CG Command down / optional Shift / arrow down-up / modifiers up",
+        "virtualKey": 126
+      },
+      {
+        "action": "document-end-select",
+        "method": "native CG Command down / optional Shift / arrow down-up / modifiers up",
+        "virtualKey": 125
+      },
+      {
+        "action": "document-end",
+        "method": "native CG Command down / optional Shift / arrow down-up / modifiers up",
+        "virtualKey": 125
+      },
+      {
+        "action": "document-start-select",
+        "method": "native CG Command down / optional Shift / arrow down-up / modifiers up",
+        "virtualKey": 126
+      },
+      {
+        "action": "document-start",
+        "method": "native CG Command down / optional Shift / arrow down-up / modifiers up",
+        "virtualKey": 126
+      },
+      {
+        "action": "document-start",
+        "method": "native CG Command down / optional Shift / arrow down-up / modifiers up",
+        "virtualKey": 126
+      }
+    ],
+    "caretEvidence": [
+      {
+        "step": "original boundary right verified",
+        "method": "native Q edit and CmdS; independent DOCX position",
+        "expectedOffset": 11,
+        "actualParagraphs": [
+          "Nederlands QEnglish",
+          "Bonjour",
+          "Nogmaals Nederlands"
+        ],
+        "savedProbeSha256": "d2896e5c41f710a6d4f76d67c45a51c0560c50e8a577e85553bc3c8e4f97b7cc",
+        "savedProbeFile": "caret-offset11-saved.docx",
+        "restoredParagraphs": [
+          "Nederlands English",
+          "Bonjour",
+          "Nogmaals Nederlands"
+        ],
+        "restoredSha256": "c97186057530399369ac79bdb0e845ca7157995fbed9096f54d22772af92f2e2",
+        "restoredFile": "caret-offset11-restored.docx"
+      }
+    ],
+    "savedCheckpoints": [
+      {
+        "name": "document end after slot",
+        "file": "358 native language A.docx",
+        "snapshot": "checkpoint-01.docx",
+        "expected": [
+          "Nederlands English",
+          "Bonjour",
+          "Nogmaals Nederlands slot"
+        ],
+        "actual": [
+          "Nederlands English",
+          "Bonjour",
+          "Nogmaals Nederlands slot"
+        ],
+        "sha256": "b27c475a6f0b0bcd2507da44ebfc6e99af710380e641b75233317de3f46ed2ff"
+      },
+      {
+        "name": "document start after x",
+        "file": "358 native language A.docx",
+        "snapshot": "checkpoint-02.docx",
+        "expected": [
+          "xNederlands English",
+          "Bonjour",
+          "Nogmaals Nederlands slot"
+        ],
+        "actual": [
+          "xNederlands English",
+          "Bonjour",
+          "Nogmaals Nederlands slot"
+        ],
+        "sha256": "f7bd42dd4ec8dbd29d89ddd35c17cb69d85768b7fcf806c5e8bcadc6ebfd6f34"
+      },
+      {
+        "name": "wrapped document start",
+        "file": "358 wrapped C.docx",
+        "snapshot": "checkpoint-03.docx",
+        "expected": [
+          "BEGIN Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "actual": [
+          "BEGIN Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "sha256": "dcd2ea9c2f01c802816859de589c7cd45191b090c4670dc239835d27dae56d8a"
+      },
+      {
+        "name": "wrapped start Undo restores",
+        "file": "358 wrapped C.docx",
+        "snapshot": "checkpoint-04.docx",
+        "expected": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "actual": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "sha256": "b8804a5016cb7c060b37f0b56b05e1a8a2be97b37316395f863fb81abc1fdf39"
+      },
+      {
+        "name": "wrapped document end",
+        "file": "358 wrapped C.docx",
+        "snapshot": "checkpoint-05.docx",
+        "expected": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END END"
+        ],
+        "actual": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END END"
+        ],
+        "sha256": "7f1af6c1c52a1d322b2c4c7afa747b06a597108a934463c23a1970c5c684ac63"
+      },
+      {
+        "name": "wrapped end Undo restores",
+        "file": "358 wrapped C.docx",
+        "snapshot": "checkpoint-06.docx",
+        "expected": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "actual": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "sha256": "5213514fed4ab6866a4dc3ea37600d2689b736a23dec2d97fb447d9fc055d930"
+      },
+      {
+        "name": "Shift CmdDown selection preserves content",
+        "file": "358 wrapped C.docx",
+        "snapshot": "checkpoint-07.docx",
+        "expected": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "actual": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "sha256": "5213514fed4ab6866a4dc3ea37600d2689b736a23dec2d97fb447d9fc055d930"
+      },
+      {
+        "name": "Shift CmdDown selects to document end",
+        "file": "358 wrapped C.docx",
+        "snapshot": "checkpoint-08.docx",
+        "expected": [
+          "Wrapped firTO-END"
+        ],
+        "actual": [
+          "Wrapped firTO-END"
+        ],
+        "sha256": "ba867e6ee05c8024eb00daf85497f3e33cafa1bffaed2a976076e1b6190e8ae9"
+      },
+      {
+        "name": "Shift CmdDown Undo restores",
+        "file": "358 wrapped C.docx",
+        "snapshot": "checkpoint-09.docx",
+        "expected": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "actual": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "sha256": "8631f7424592440800695ae8a70e5f9686e85137496d1feb03d2918d44aaab87"
+      },
+      {
+        "name": "Shift CmdUp selection preserves content",
+        "file": "358 wrapped C.docx",
+        "snapshot": "checkpoint-10.docx",
+        "expected": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "actual": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "sha256": "8631f7424592440800695ae8a70e5f9686e85137496d1feb03d2918d44aaab87"
+      },
+      {
+        "name": "Shift CmdUp selects to document start",
+        "file": "358 wrapped C.docx",
+        "snapshot": "checkpoint-11.docx",
+        "expected": [
+          "TO-STARTh FINAL END"
+        ],
+        "actual": [
+          "TO-STARTh FINAL END"
+        ],
+        "sha256": "d71bf0e05487d8735236ee3a03d2cb73c1f92615669f9a0cf0a3bbac1c4c8d01"
+      },
+      {
+        "name": "Shift CmdUp Undo restores",
+        "file": "358 wrapped C.docx",
+        "snapshot": "checkpoint-12.docx",
+        "expected": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "actual": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "sha256": "17a2dbe87199b617677e131bfe545b500aa26a2b64d3c8c557081c17a74dafbd"
+      },
+      {
+        "name": "plain Down Undo restores",
+        "file": "358 wrapped C.docx",
+        "snapshot": "checkpoint-13.docx",
+        "expected": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "actual": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "sha256": "dcc6ce04029f45aa8c3075d59fd3a499b0690ad2779884133e137e5db06a1565"
+      },
+      {
+        "name": "plain Down Up returns to wrapped first line",
+        "file": "358 wrapped C.docx",
+        "snapshot": "checkpoint-14.docx",
+        "expected": [
+          "Wrapped ~U~first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "actual": [
+          "Wrapped ~U~first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "sha256": "dd6ea3ece9a438ba8d18f209e344e86fd1e159710d3cc39423e80f1102381e62"
+      },
+      {
+        "name": "wrapped final restored",
+        "file": "358 wrapped C.docx",
+        "snapshot": "checkpoint-15.docx",
+        "expected": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "actual": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "sha256": "113756363429df0e8306e544c41829c288c4415915de6921fe0b2a8a65c0baad"
+      }
+    ],
+    "savedSha256": "f72d03ff55e012589d2cd0803166d9694ca1603152cf8eff0c77fbb3376f7f47",
+    "exactSavedParagraphs": [
+      "Nederlands English",
+      "Bonjour",
+      "Nogmaals Nederlands slot"
+    ],
+    "firstProcessClosed": true,
+    "firstCloseMethod": "native CmdQ",
+    "secondPid": 3140,
+    "wrappedPlainDown": {
+      "offsetBefore": 8,
+      "offsetAfter": 100,
+      "actual": [
+        "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a ~D~word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+        "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+        "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+      ],
+      "sha256": "3f57b52ed65f0e2820db9e1eecc253cfc16b5855415fb9aa5ebf3cd5d2cce977"
+    },
+    "wrappedFinalSha256": "113756363429df0e8306e544c41829c288c4415915de6921fe0b2a8a65c0baad",
+    "wrappedChecksPassed": true,
+    "cleanupMethod": "native CmdQ",
+    "ownedAppClosed": true,
+    "ownMountDetached": true
+  },
+  "independentAudit": {
+    "A": {
+      "sha256": "f72d03ff55e012589d2cd0803166d9694ca1603152cf8eff0c77fbb3376f7f47",
+      "paragraphs": [
+        "Nederlands English",
+        "Bonjour",
+        "Nogmaals Nederlands slot"
+      ],
+      "runs": [
+        [
+          {
+            "text": "Nederlands ",
+            "language": "nl-NL"
+          },
+          {
+            "text": "English",
+            "language": "en-GB"
+          }
+        ],
+        [
+          {
+            "text": "Bonjour",
+            "language": "fr-FR"
+          }
+        ],
+        [
+          {
+            "text": "Nogmaals Nederlands slot",
+            "language": "nl-NL"
+          }
+        ]
+      ]
+    },
+    "B": {
+      "sha256": "dfbf095ab01d6ffa2e2d8d16cc9ae15acdc973e5cf4b7f7273a53627288dce1e",
+      "paragraphs": [
+        "Nederlands English",
+        "Bonjour",
+        "Nogmaals Nederlands"
+      ],
+      "runs": [
+        [
+          {
+            "text": "Nederlands ",
+            "language": "de-DE"
+          },
+          {
+            "text": "English",
+            "language": "en-GB"
+          }
+        ],
+        [
+          {
+            "text": "Bonjour",
+            "language": "it-IT"
+          }
+        ],
+        [
+          {
+            "text": "Nogmaals Nederlands",
+            "language": "en-US"
+          }
+        ]
+      ]
+    },
+    "BByteUnchanged": true,
+    "C": {
+      "sha256": "113756363429df0e8306e544c41829c288c4415915de6921fe0b2a8a65c0baad",
+      "paragraphs": [
+        "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+        "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+        "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+      ],
+      "runs": [
+        [
+          {
+            "text": "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+            "language": "en-GB"
+          }
+        ],
+        [
+          {
+            "text": "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+            "language": "en-GB"
+          }
+        ],
+        [
+          {
+            "text": "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END",
+            "language": "en-GB"
+          }
+        ]
+      ]
+    },
+    "wrappedInput": {
+      "sha256": "1cae64e2e863e6f164d6fdc18bb2da5fbebb7bdfdc45876c4f5d8866b4368f67",
+      "paragraphs": [
+        "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+        "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+        "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+      ],
+      "runs": [
+        [
+          {
+            "text": "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+            "language": "en-GB"
+          }
+        ],
+        [
+          {
+            "text": "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+            "language": "en-GB"
+          }
+        ],
+        [
+          {
+            "text": "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END",
+            "language": "en-GB"
+          }
+        ]
+      ]
+    },
+    "caretProbe": {
+      "sha256": "d2896e5c41f710a6d4f76d67c45a51c0560c50e8a577e85553bc3c8e4f97b7cc",
+      "paragraphs": [
+        "Nederlands QEnglish",
+        "Bonjour",
+        "Nogmaals Nederlands"
+      ],
+      "runs": [
+        [
+          {
+            "text": "Nederlands Q",
+            "language": "nl-NL"
+          },
+          {
+            "text": "English",
+            "language": "en-GB"
+          }
+        ],
+        [
+          {
+            "text": "Bonjour",
+            "language": "fr-FR"
+          }
+        ],
+        [
+          {
+            "text": "Nogmaals Nederlands",
+            "language": "nl-NL"
+          }
+        ]
+      ]
+    },
+    "caretRestored": {
+      "sha256": "c97186057530399369ac79bdb0e845ca7157995fbed9096f54d22772af92f2e2",
+      "paragraphs": [
+        "Nederlands English",
+        "Bonjour",
+        "Nogmaals Nederlands"
+      ],
+      "runs": [
+        [
+          {
+            "text": "Nederlands ",
+            "language": "nl-NL"
+          },
+          {
+            "text": "English",
+            "language": "en-GB"
+          }
+        ],
+        [
+          {
+            "text": "Bonjour",
+            "language": "fr-FR"
+          }
+        ],
+        [
+          {
+            "text": "Nogmaals Nederlands",
+            "language": "nl-NL"
+          }
+        ]
+      ]
+    },
+    "savedCheckpoints": [
+      {
+        "name": "document end after slot",
+        "snapshot": "checkpoint-01.docx",
+        "sha256": "b27c475a6f0b0bcd2507da44ebfc6e99af710380e641b75233317de3f46ed2ff",
+        "paragraphs": [
+          "Nederlands English",
+          "Bonjour",
+          "Nogmaals Nederlands slot"
+        ],
+        "runs": [
+          [
+            {
+              "text": "Nederlands ",
+              "language": "nl-NL"
+            },
+            {
+              "text": "English",
+              "language": "en-GB"
+            }
+          ],
+          [
+            {
+              "text": "Bonjour",
+              "language": "fr-FR"
+            }
+          ],
+          [
+            {
+              "text": "Nogmaals Nederlands slot",
+              "language": "nl-NL"
+            }
+          ]
+        ]
+      },
+      {
+        "name": "document start after x",
+        "snapshot": "checkpoint-02.docx",
+        "sha256": "f7bd42dd4ec8dbd29d89ddd35c17cb69d85768b7fcf806c5e8bcadc6ebfd6f34",
+        "paragraphs": [
+          "xNederlands English",
+          "Bonjour",
+          "Nogmaals Nederlands slot"
+        ],
+        "runs": [
+          [
+            {
+              "text": "xNederlands ",
+              "language": "nl-NL"
+            },
+            {
+              "text": "English",
+              "language": "en-GB"
+            }
+          ],
+          [
+            {
+              "text": "Bonjour",
+              "language": "fr-FR"
+            }
+          ],
+          [
+            {
+              "text": "Nogmaals Nederlands slot",
+              "language": "nl-NL"
+            }
+          ]
+        ]
+      },
+      {
+        "name": "wrapped document start",
+        "snapshot": "checkpoint-03.docx",
+        "sha256": "dcd2ea9c2f01c802816859de589c7cd45191b090c4670dc239835d27dae56d8a",
+        "paragraphs": [
+          "BEGIN Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "runs": [
+          [
+            {
+              "text": "BEGIN Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+              "language": "en-GB"
+            }
+          ],
+          [
+            {
+              "text": "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+              "language": "en-GB"
+            }
+          ],
+          [
+            {
+              "text": "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END",
+              "language": "en-GB"
+            }
+          ]
+        ]
+      },
+      {
+        "name": "wrapped start Undo restores",
+        "snapshot": "checkpoint-04.docx",
+        "sha256": "b8804a5016cb7c060b37f0b56b05e1a8a2be97b37316395f863fb81abc1fdf39",
+        "paragraphs": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "runs": [
+          [
+            {
+              "text": "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+              "language": "en-GB"
+            }
+          ],
+          [
+            {
+              "text": "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+              "language": "en-GB"
+            }
+          ],
+          [
+            {
+              "text": "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END",
+              "language": "en-GB"
+            }
+          ]
+        ]
+      },
+      {
+        "name": "wrapped document end",
+        "snapshot": "checkpoint-05.docx",
+        "sha256": "7f1af6c1c52a1d322b2c4c7afa747b06a597108a934463c23a1970c5c684ac63",
+        "paragraphs": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END END"
+        ],
+        "runs": [
+          [
+            {
+              "text": "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+              "language": "en-GB"
+            }
+          ],
+          [
+            {
+              "text": "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+              "language": "en-GB"
+            }
+          ],
+          [
+            {
+              "text": "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END END",
+              "language": "en-GB"
+            }
+          ]
+        ]
+      },
+      {
+        "name": "wrapped end Undo restores",
+        "snapshot": "checkpoint-06.docx",
+        "sha256": "5213514fed4ab6866a4dc3ea37600d2689b736a23dec2d97fb447d9fc055d930",
+        "paragraphs": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "runs": [
+          [
+            {
+              "text": "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+              "language": "en-GB"
+            }
+          ],
+          [
+            {
+              "text": "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+              "language": "en-GB"
+            }
+          ],
+          [
+            {
+              "text": "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END",
+              "language": "en-GB"
+            }
+          ]
+        ]
+      },
+      {
+        "name": "Shift CmdDown selection preserves content",
+        "snapshot": "checkpoint-07.docx",
+        "sha256": "5213514fed4ab6866a4dc3ea37600d2689b736a23dec2d97fb447d9fc055d930",
+        "paragraphs": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "runs": [
+          [
+            {
+              "text": "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+              "language": "en-GB"
+            }
+          ],
+          [
+            {
+              "text": "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+              "language": "en-GB"
+            }
+          ],
+          [
+            {
+              "text": "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END",
+              "language": "en-GB"
+            }
+          ]
+        ]
+      },
+      {
+        "name": "Shift CmdDown selects to document end",
+        "snapshot": "checkpoint-08.docx",
+        "sha256": "ba867e6ee05c8024eb00daf85497f3e33cafa1bffaed2a976076e1b6190e8ae9",
+        "paragraphs": [
+          "Wrapped firTO-END"
+        ],
+        "runs": [
+          [
+            {
+              "text": "Wrapped firTO-END",
+              "language": "en-GB"
+            }
+          ]
+        ]
+      },
+      {
+        "name": "Shift CmdDown Undo restores",
+        "snapshot": "checkpoint-09.docx",
+        "sha256": "8631f7424592440800695ae8a70e5f9686e85137496d1feb03d2918d44aaab87",
+        "paragraphs": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "runs": [
+          [
+            {
+              "text": "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+              "language": "en-GB"
+            }
+          ],
+          [
+            {
+              "text": "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+              "language": "en-GB"
+            }
+          ],
+          [
+            {
+              "text": "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END",
+              "language": "en-GB"
+            }
+          ]
+        ]
+      },
+      {
+        "name": "Shift CmdUp selection preserves content",
+        "snapshot": "checkpoint-10.docx",
+        "sha256": "8631f7424592440800695ae8a70e5f9686e85137496d1feb03d2918d44aaab87",
+        "paragraphs": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "runs": [
+          [
+            {
+              "text": "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+              "language": "en-GB"
+            }
+          ],
+          [
+            {
+              "text": "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+              "language": "en-GB"
+            }
+          ],
+          [
+            {
+              "text": "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END",
+              "language": "en-GB"
+            }
+          ]
+        ]
+      },
+      {
+        "name": "Shift CmdUp selects to document start",
+        "snapshot": "checkpoint-11.docx",
+        "sha256": "d71bf0e05487d8735236ee3a03d2cb73c1f92615669f9a0cf0a3bbac1c4c8d01",
+        "paragraphs": [
+          "TO-STARTh FINAL END"
+        ],
+        "runs": [
+          [
+            {
+              "text": "TO-STARTh FINAL END",
+              "language": "en-GB"
+            }
+          ]
+        ]
+      },
+      {
+        "name": "Shift CmdUp Undo restores",
+        "snapshot": "checkpoint-12.docx",
+        "sha256": "17a2dbe87199b617677e131bfe545b500aa26a2b64d3c8c557081c17a74dafbd",
+        "paragraphs": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "runs": [
+          [
+            {
+              "text": "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+              "language": "en-GB"
+            }
+          ],
+          [
+            {
+              "text": "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+              "language": "en-GB"
+            }
+          ],
+          [
+            {
+              "text": "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END",
+              "language": "en-GB"
+            }
+          ]
+        ]
+      },
+      {
+        "name": "plain Down Undo restores",
+        "snapshot": "checkpoint-13.docx",
+        "sha256": "dcc6ce04029f45aa8c3075d59fd3a499b0690ad2779884133e137e5db06a1565",
+        "paragraphs": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "runs": [
+          [
+            {
+              "text": "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+              "language": "en-GB"
+            }
+          ],
+          [
+            {
+              "text": "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+              "language": "en-GB"
+            }
+          ],
+          [
+            {
+              "text": "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END",
+              "language": "en-GB"
+            }
+          ]
+        ]
+      },
+      {
+        "name": "plain Down Up returns to wrapped first line",
+        "snapshot": "checkpoint-14.docx",
+        "sha256": "dd6ea3ece9a438ba8d18f209e344e86fd1e159710d3cc39423e80f1102381e62",
+        "paragraphs": [
+          "Wrapped ~U~first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "runs": [
+          [
+            {
+              "text": "Wrapped ~U~first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+              "language": "en-GB"
+            }
+          ],
+          [
+            {
+              "text": "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+              "language": "en-GB"
+            }
+          ],
+          [
+            {
+              "text": "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END",
+              "language": "en-GB"
+            }
+          ]
+        ]
+      },
+      {
+        "name": "wrapped final restored",
+        "snapshot": "checkpoint-15.docx",
+        "sha256": "113756363429df0e8306e544c41829c288c4415915de6921fe0b2a8a65c0baad",
+        "paragraphs": [
+          "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+          "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+          "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+        ],
+        "runs": [
+          [
+            {
+              "text": "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+              "language": "en-GB"
+            }
+          ],
+          [
+            {
+              "text": "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+              "language": "en-GB"
+            }
+          ],
+          [
+            {
+              "text": "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END",
+              "language": "en-GB"
+            }
+          ]
+        ]
+      }
+    ],
+    "wrappedPlainDown": {
+      "sha256": "3f57b52ed65f0e2820db9e1eecc253cfc16b5855415fb9aa5ebf3cd5d2cce977",
+      "paragraphs": [
+        "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a ~D~word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+        "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+        "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END"
+      ],
+      "runs": [
+        [
+          {
+            "text": "Wrapped first a word a word a word a word a word a word a word a word a word a word a word a word a ~D~word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word a word FIRST END",
+            "language": "en-GB"
+          }
+        ],
+        [
+          {
+            "text": "Wrapped middle wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text wrapping text MIDDLE END",
+            "language": "en-GB"
+          }
+        ],
+        [
+          {
+            "text": "Wrapped final last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph last paragraph FINAL END",
+            "language": "en-GB"
+          }
+        ]
+      ]
+    },
+    "images": [
+      {
+        "name": "after-body-focus.png",
+        "sha256": "b87aae4212cf9310fcf71e18512681ffbf1e2d146d50636ce6d1c6751f9dcb5e"
+      },
+      {
+        "name": "boundary-right-verified.png",
+        "sha256": "dcf30c79524dd9f47e6c81cbffdbe0b77efba380a57f762bd2cf49ab2b85c93c"
+      },
+      {
+        "name": "final-state.png",
+        "sha256": "a8082dc717bec4fafc50609cbfffe0274f02abd80c3bcecb4567a389cb17af07"
+      },
+      {
+        "name": "reopened.png",
+        "sha256": "7f13eca37208125eac86b7edeaa49e6cc16cf32a112fbf696d07e1d0f5e685c5"
+      },
+      {
+        "name": "save-as-modal.png",
+        "sha256": "11055f0bbe099509ee59e634023145369792fd7d5f599f05d012838b70c48772"
+      },
+      {
+        "name": "saved.png",
+        "sha256": "35a73ef667be991767364f6238ae33bb2d8a07824c43f5c5e6312a9506ff174f"
+      },
+      {
+        "name": "tabs.png",
+        "sha256": "7bb681b10a92f1c56562bc67efd7672bcd5f0ab01cc613b5e9db1b4d3c318e3b"
+      },
+      {
+        "name": "wrapped-before-edit.png",
+        "sha256": "668237563fb7e7af21dfcf2e53c8a9c2574cfa08c6078165b696915e7a42bc98"
+      },
+      {
+        "name": "wrapped-final-restored.png",
+        "sha256": "0efba3a19c2c8cb50821393728cb8142fe7d313ea0230606e6603bdc806a7670"
+      }
+    ],
+    "languageAssertions": 32,
+    "manifestDigestMatches": true,
+    "harnessGitBlobsMatch": true
+  }
+}
