@@ -38,16 +38,24 @@ export function CaldavDialoog({ sluit, koppel }: { sluit: () => void; koppel: (a
   // Het account waarvan het wachtwoord al bewaard is; zonder koppeling gaat het weer weg.
   const bewaard = useRef<CaldavAccount | null>(null);
   const gekoppeld = useRef(false);
-  useEffect(
-    () => () => {
+  const actief = useRef(false);
+  const zoekt = useRef(false);
+  const eersteKalender = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    actief.current = true;
+    return () => {
+      actief.current = false;
       if (bewaard.current && !gekoppeld.current) void wisCaldavWachtwoord(bewaard.current.id);
-    },
-    [],
-  );
+      bewaard.current = null;
+    };
+  }, []);
+  useEffect(() => { if (gevonden) eersteKalender.current?.focus(); }, [gevonden]);
 
   async function zoek() {
+    if (zoekt.current) return;
     const url = caldavAdres(adres);
     if (!url || !gebruiker.trim() || !wachtwoord) return setFout(t("agenda.caldav.invalidAddress"));
+    zoekt.current = true;
     setFout("");
     setBezig(true);
     const account: CaldavAccount = { id: nieuwId().split("@")[0], url, gebruiker: gebruiker.trim() };
@@ -55,18 +63,25 @@ export function CaldavDialoog({ sluit, koppel }: { sluit: () => void; koppel: (a
       await roep("agenda_caldav_bewaar_wachtwoord", { account: account.id, url, wachtwoord }).catch((f) => {
         throw f === "sleutelhanger" ? f : "netwerk";
       });
+      if (!actief.current) {
+        await wisCaldavWachtwoord(account.id);
+        return;
+      }
       bewaard.current = account;
       setWachtwoord("");
       const lijst = await ontdek(stuurViaSchil, account);
+      if (!actief.current) return;
       if (!lijst.length) throw "geen";
       setGevonden(lijst);
       setGekozen(lijst.map((k) => k.href));
     } catch (f) {
+      if (!actief.current) return;
       if (bewaard.current) void wisCaldavWachtwoord(bewaard.current.id);
       bewaard.current = null;
       setFout(f === "geen" ? t("agenda.caldav.none") : caldavFoutTekst(t, f));
     } finally {
-      setBezig(false);
+      zoekt.current = false;
+      if (actief.current) setBezig(false);
     }
   }
 
@@ -121,9 +136,9 @@ export function CaldavDialoog({ sluit, koppel }: { sluit: () => void; koppel: (a
         ) : (
           <fieldset className="agenda-caldavkeuze">
             <legend>{t("agenda.caldav.choose")}</legend>
-            {gevonden.map((k) => (
+            {gevonden.map((k, index) => (
               <label key={k.href} className="agenda-bron">
-                <input type="checkbox" checked={gekozen.includes(k.href)} onChange={(e) => setGekozen((g) => (e.target.checked ? [...g, k.href] : g.filter((x) => x !== k.href)))} />
+                <input ref={index === 0 ? eersteKalender : undefined} type="checkbox" checked={gekozen.includes(k.href)} onChange={(e) => setGekozen((g) => (e.target.checked ? [...g, k.href] : g.filter((x) => x !== k.href)))} />
                 <span className="agenda-bronkleur" style={k.kleur ? { background: k.kleur } : undefined} aria-hidden="true" />
                 <span className="agenda-bronnaam" title={k.href}>
                   {k.naam}

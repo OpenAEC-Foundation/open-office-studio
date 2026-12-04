@@ -189,8 +189,10 @@ export function usePresentatieKlembord(
       }
     };
     const kopieer = (e: ClipboardEvent) => {
-      if (e.defaultPrevented || !binnen(e.target) || eigenInvoer(e.target)) return;
-      if (diaTekstInvoer(e.target as HTMLElement | null) && bewerktDiaTekst()) {
+      // Bij een vormselectie richt Chromium het copy-event op body, terwijl het diavlak de focus houdt.
+      const doel = e.target === document.body ? document.activeElement : e.target;
+      if (e.defaultPrevented || !binnen(doel) || eigenInvoer(doel)) return;
+      if (diaTekstInvoer(doel as HTMLElement | null) && bewerktDiaTekst()) {
         vangTekst();
         return;
       }

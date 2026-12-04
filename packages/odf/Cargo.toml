@@ -7,16 +7,20 @@ publish = false
 
 [workspace]
 
+[features]
+default = ["documenten"]
+documenten = ["dep:lo_writer", "dep:roxmltree", "dep:lo_odf", "dep:rust-odf", "dep:tempfile", "dep:pptx-rs2"]
+
 [dependencies]
 calamine = { version = "=0.39.0", features = ["dates"] }
 rust_xlsxwriter = { version = "=0.105.0", features = ["chrono"] }
 spreadsheet-ods = { version = "=1.0.4", default-features = false }
-lo_writer = "=0.5.6"
-roxmltree = "0.20"
-lo_odf = "=0.5.3"
-rust-odf = "=0.2.0"
+lo_writer = { version = "=0.5.6", optional = true }
+roxmltree = { version = "0.20", optional = true }
+lo_odf = { version = "=0.5.3", optional = true }
+rust-odf = { version = "=0.2.0", optional = true }
 regex = "1"
-tempfile = "3"
+tempfile = { version = "3", optional = true }
 zip = { version = "6", default-features = false, features = ["deflate"] }
 quick-xml = "0.41"
-pptx-rs2 = "=0.5.0"
+pptx-rs2 = { version = "=0.5.0", optional = true }

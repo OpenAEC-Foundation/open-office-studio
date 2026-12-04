@@ -166,6 +166,10 @@ describe("begrensd raster per blad", () => {
           await gaNaar(api, "budget.DR." + col);
           expect(gekozen.at(-1)).toEqual([0, { anchor: { row: bottom, col: 3 }, focus: { row: 4, col: 3 } }]);
         }
+        await gaNaar(api, "C(header+1):D(footer-1)");
+        expect(gekozen.at(-1)).toEqual([0, { anchor: { row: bottom, col: 3 }, focus: { row: 4, col: 2 } }]);
+        await expect(gaNaar(api, "D(footer+1)")).rejects.toThrow();
+        await expect(gaNaar(api, "A(header)")).rejects.toThrow();
         await expect(gaNaar(api, "Budget.dr.3")).rejects.toThrow();
       } finally { h.dispose(); }
     }

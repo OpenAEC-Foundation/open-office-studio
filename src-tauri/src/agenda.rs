@@ -11,6 +11,8 @@
 //!   besturingssysteem, samen met de server waarvoor het geldt. Het gaat nooit
 //!   terug naar de frontend en nooit naar een andere server.
 
+mod voorwaarde;
+
 use crate::email::accounts::{Kluis, OsKluis};
 use reqwest::Url;
 use serde::{Deserialize, Serialize};
@@ -204,6 +206,7 @@ pub async fn agenda_caldav(verzoek: CaldavVerzoek) -> Result<Antwoord, String> {
     if !METHODEN.contains(&methode.as_str()) {
         return Err("methode".into());
     }
+    let voorwaarde = voorwaarde::schrijfvoorwaarde(&methode, verzoek.als_gelijk.as_deref(), verzoek.als_nieuw)?;
     let wachtwoord = wachtwoord_voor(&OsKluis, &verzoek.account, &adres)?;
     let methode = reqwest::Method::from_bytes(methode.as_bytes()).map_err(|_| "methode".to_string())?;
     let mut bouw = client(false)?
@@ -212,10 +215,8 @@ pub async fn agenda_caldav(verzoek: CaldavVerzoek) -> Result<Antwoord, String> {
     if let Some(diepte) = verzoek.diepte.as_deref().filter(|d| matches!(*d, "0" | "1")) {
         bouw = bouw.header("Depth", diepte);
     }
-    if let Some(etag) = verzoek.als_gelijk.as_deref().filter(|e| !e.contains(['\r', '\n'])) {
-        bouw = bouw.header("If-Match", etag);
-    } else if verzoek.als_nieuw {
-        bouw = bouw.header("If-None-Match", "*");
+    if let Some((naam, waarde)) = voorwaarde {
+        bouw = bouw.header(naam, waarde);
     }
     if let Some(inhoud) = verzoek.inhoud {
         let soort = match verzoek.inhoudstype.as_deref() {

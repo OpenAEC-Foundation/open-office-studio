@@ -7,7 +7,7 @@
  * opmaak). Staat die tekst nog op het klembord, dan plakken we met formules
  * die meeschuiven en met opmaak, net als in Excel.
  */
-import { leesHtml, leesPlakTekst } from "../tekst/bewerken/plakopties";
+import { koppelOpmaak, leesHtml, leesPlakTekst, type HtmlOpmaak } from "../tekst/bewerken/plakopties";
 import type { XlsxEditorApi } from "@betteroffice/xlsx-react";
 import type { CapturedFormat, XlsxEditStep } from "@betteroffice/xlsx";
 import i18next from "../i18n/config";
@@ -290,19 +290,19 @@ interface Bron {
 type Celstijl = Extract<XlsxEditStep, { op: "patchStyle" }>["patch"];
 
 /** A native cell style can represent properties shared by every non-space character. */
-function gedeeldeCelstijl(html: string): Celstijl | null {
-  if (!/(?:\sstyle\s*=|<(?:b|strong|i|em|s|strike|del|font)\b)/i.test(html)) return null;
-  const bron = leesHtml(html);
-  const runs = bron.opmaak.filter((_, i) => !/\s/.test(bron.tekst[i]));
-  if (!runs.length) return null;
+const rijkeTekst = /(?:\sstyle\s*=|<(?:b|strong|i|em|s|strike|del|font)\b)/i;
+
+function gedeeldeCelstijl(tekst: string, opmaak: (HtmlOpmaak | undefined)[]): Celstijl | null {
+  const runs = opmaak.filter((_, i) => !/\s/.test(tekst[i]));
+  if (!runs.length || !runs[0]) return null;
   const [basis] = runs;
   const patch: Celstijl = {};
-  if (basis.bold && runs.every(r => r.bold)) patch.bold = true;
-  if (basis.italic && runs.every(r => r.italic)) patch.italic = true;
-  if (basis.strike && runs.every(r => r.strike)) patch.strikethrough = true;
-  if (basis.fontFamily && runs.every(r => r.fontFamily === basis.fontFamily)) patch.fontFamily = basis.fontFamily;
-  if (basis.fontSize && runs.every(r => r.fontSize === basis.fontSize)) patch.fontSize = basis.fontSize;
-  if (basis.color && runs.every(r => r.color === basis.color)) patch.textColor = "#" + basis.color;
+  if (basis.bold && runs.every(r => r?.bold)) patch.bold = true;
+  if (basis.italic && runs.every(r => r?.italic)) patch.italic = true;
+  if (basis.strike && runs.every(r => r?.strike)) patch.strikethrough = true;
+  if (basis.fontFamily && runs.every(r => r?.fontFamily === basis.fontFamily)) patch.fontFamily = basis.fontFamily;
+  if (basis.fontSize && runs.every(r => r?.fontSize === basis.fontSize)) patch.fontSize = basis.fontSize;
+  if (basis.color && runs.every(r => r?.color === basis.color)) patch.textColor = "#" + basis.color;
   return Object.keys(patch).length ? patch : null;
 }
 
@@ -311,16 +311,32 @@ function bronVan(inhoud: KlembordInhoud): Bron {
     return { cellen: laatste!.cellen, intern: laatste };
   const getallen = new Map<string, number>();
   const stijlen: NonNullable<Bron["stijlen"]> = [];
-  const bewaarStijl = (rij: number, kolom: number, html: string) => {
-    const patch = gedeeldeCelstijl(html);
+  const bewaarStijl = (rij: number, kolom: number, tekst: string, opmaak: (HtmlOpmaak | undefined)[]) => {
+    const patch = gedeeldeCelstijl(tekst, opmaak);
     if (patch) stijlen.push({ rij, kolom, patch });
   };
   const tabel = inhoud.html && leesHtmlTabel(inhoud.html,
     (r, k, waarde) => getallen.set(`${r}:${k}`, waarde),
-    { cel: (rij, kolom, _tekst, html) => bewaarStijl(rij, kolom, html) });
+    { cel: (rij, kolom, _tekst, html) => {
+      if (!rijkeTekst.test(html)) return;
+      const bron = leesHtml(html);
+      bewaarStijl(rij, kolom, bron.tekst, bron.opmaak);
+    } });
   const rijen = tabel || leesTsv(inhoud.tekst);
-  if (!tabel && inhoud.html && rijen.length === 1 && rijen[0].length === 1)
-    bewaarStijl(0, 0, inhoud.html);
+  if (!tabel && inhoud.html && rijkeTekst.test(inhoud.html)) {
+    const bron = leesHtml(inhoud.html);
+    const tekst = rijen.map(rij => rij.join("\t")).join("\n");
+    if (tekst.replace(/\s/g, "") === bron.tekst.replace(/\s/g, "")) {
+      const opmaak = koppelOpmaak(tekst, bron);
+      let offset = 0;
+      for (const [rij, cellen] of rijen.entries()) {
+        for (const [kolom, cel] of cellen.entries()) {
+          bewaarStijl(rij, kolom, cel, opmaak.slice(offset, offset + cel.length));
+          offset += cel.length + 1;
+        }
+      }
+    }
+  }
   const cellen = rijen.map((rij, r) => rij.map((invoer, k): BronCel => ({
     invoer, formule: invoer.startsWith("="),
     waarde: getallen.has(`${r}:${k}`) ? { kind: "number", value: getallen.get(`${r}:${k}`)! } : invoer === "" ? { kind: "empty" } : { kind: "text", value: invoer },

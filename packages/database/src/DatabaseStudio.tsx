@@ -71,8 +71,8 @@ import { leesbareFout } from "./ui/invoer";
 import { actieNaam, veiligeNaam } from "./ui/sql";
 import { csvNaarTabel, vrijeTabelnaam } from "./ui/csv-import";
 import { KoppelDialoog } from "./ui/KoppelDialoog";
-import { kiesBestand, leesBestand, leesBron, onthoudBestand, vergeetBestand, type BestandBron } from "./ui/koppeling-bestanden";
-import { koppelingSoort, laadInWerkkopie, leesGekoppeld, type KoppelInstellingen } from "./ui/koppeling-logica";
+import { kiesBestand, odsKoppelingBeschikbaar, leesBestand, leesBron, onthoudBestand, vergeetBestand, type BestandBron } from "./ui/koppeling-bestanden";
+import { koppelingSoort, leesKoppelbytes, laadInWerkkopie, leesGekoppeld, type KoppelInstellingen } from "./ui/koppeling-logica";
 import { leesXlsx } from "./ui/xlsx-lezen";
 import { csvUitWaarden, downloadBinair, type DatabaseBinaireUitvoer } from "./ui/export";
 import { xlsxUitWaarden } from "./ui/xlsx";
@@ -544,7 +544,8 @@ function Werkruimte({
     try {
       const bron = await kiesBestand(viaInvoer);
       if (!bron) return;
-      const { naam, bytes } = await leesBron(bron);
+      const { naam, bytes: origineel } = await leesBron(bron);
+      const bytes = await leesKoppelbytes(naam, origineel);
       const bladen = koppelingSoort(naam) === "xlsx" ? leesXlsx(bytes).bladen : [];
       if (actief.current) setKoppelVraag({ bron, bestand: naam, bytes, bladen });
     } catch (e) {
@@ -591,7 +592,7 @@ function Werkruimte({
     if (!gelezen) return null;
     if (koppelingSoort(gelezen.naam) !== koppeling.soort)
       throw new Error(t("shell:errors.unsupportedFormat", { name: gelezen.naam }));
-    const tabel = leesGekoppeld(gelezen.bytes, koppeling, veldnaam);
+    const tabel = leesGekoppeld(await leesKoppelbytes(gelezen.naam, gelezen.bytes), koppeling, veldnaam);
     if (!tabel) throw new Error(t("studio.errors.linkEmpty"));
     await laadInWerkkopie(wk, koppeling.naam, tabel, { ...koppeling, bestand: gelezen.naam, ververst: new Date().toISOString() });
     if (gekozen) onthoudBestand(koppeling.id, gekozen);
@@ -1435,7 +1436,7 @@ function Werkruimte({
         ref={koppelInvoer}
         hidden
         type="file"
-        accept=".csv,.tsv,.txt,.xlsx,.xlsm,text/csv"
+        accept={".csv,.tsv,.txt,.xlsx,.xlsm,text/csv" + (odsKoppelingBeschikbaar() ? ",.ods" : "")}
         aria-label={t("ribbon.linkFileTitle")}
         onChange={(event) => {
           koppelKeuze.current?.(event.target.files?.[0] ?? null);
