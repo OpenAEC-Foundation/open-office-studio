@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto';
 import {resolve,join,dirname,basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createController} from './controller.mjs';
+import {createFields} from './fields.mjs';
 import {geometryProbe,qualifyGeometry} from './geometry.mjs';
 import {recordPointer,pointerProbe,qualifyPointer} from './pointer.mjs';
 const here=dirname(fileURLToPath(import.meta.url)),config=JSON.parse(await readFile(join(here,'plan.json')));
@@ -21,20 +22,9 @@ const source=join(sourceDir,config.fixture.path);assert.equal(sha(await readFile
 await mkdir(out,{recursive:true});
 const report={status:'running',issue:380,application:config.application,harness:process.env.GITHUB_SHA,contract,steps:[],lifecycle:[],cleanup:{},scope:config.scope,limits:config.limits,visualAudit:'Actual native PNG must be read after run; no visual/render acceptance from placeholders or source-only tests'};
 const ui=await createController({config,contract,out,here,report});let currentFile,primaryError;
-const field='[data-testid="xlsx-formula-input"]',nameBox='.rekenblad-naamvak';
-async function fieldValue(){return ui.evaluate(`const e=document.querySelector(arguments[0]);return e?.value??null`,[field]);}
-async function cell(address){
- await ui.click(nameBox);assert(await ui.evaluate(`return document.activeElement===document.querySelector(arguments[0])`,[nameBox]));
- await ui.press('a',ui.K.CTRL);await ui.type(address);await ui.press('\uE007');
- await ui.wait(()=>ui.evaluate(`const n=document.querySelector(arguments[0]),f=document.querySelector(arguments[1]);return !!n&&n.value.toUpperCase()===arguments[2]&&!!f&&f.getClientRects().length>0`,[nameBox,field,address]),'Actual selected cell '+address);
- return fieldValue();
-}
-async function edit(address,value){
- await cell(address);await ui.click(field);const focus=await ui.probe('edit-'+address+'-before-type');
- assert(focus.documentHasFocus&&focus.active?.testid==='xlsx-formula-input'&&focus.active.connected&&!focus.active.readOnly);
- await ui.press('a',ui.K.CTRL);await ui.type(value);await ui.press('\uE007');
- await ui.wait(async()=>{await cell(address);return await fieldValue()===value;},'Actual committed formula UI '+address,10000);
-}
+const fields=createFields({ui,report});
+async function cell(address){return fields.navigate(address);}
+async function edit(address,value){return fields.edit(address,value);}
 async function gridFocus(address='A1'){
  await cell(address);await ui.evaluate(recordPointer);
  const before=await ui.evaluate(pointerProbe,[address]);ui.record({gridPointerBefore:before});

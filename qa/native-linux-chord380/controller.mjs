@@ -15,30 +15,31 @@ export async function createController({config,contract,out,here,report}){
  assert.equal(process.env.OOS_ALLOCATION_TOKEN,config.allocation.token);assert.equal(process.env.GITHUB_WORKFLOW_REF,config.allocation.workflowRef);
  const app='/usr/bin/open-office-studio',profile=join(out,'profile'),receipts=join(out,'launch-receipts');await mkdir(receipts,{recursive:true});
  const env={...process.env,OOS_LAUNCH_RECEIPTS:receipts,XDG_CONFIG_HOME:join(profile,'config'),XDG_DATA_HOME:join(profile,'data'),GDK_BACKEND:'x11',LIBGL_ALWAYS_SOFTWARE:'1',WEBKIT_DISABLE_DMABUF_RENDERER:'1'};
- let session,driver,port,driverLog='',currentFile,currentReceipt,lastClosedPid,primaryError;
+ let session,driver,port,driverLog='',currentFile,currentReceipt,lastClosedPid,primaryError,fieldProcessBinding;
  const jobStart=Number(process.env.OOS_JOB_START_EPOCH)*1000;assert(Number.isFinite(jobStart));
  const workDeadline=Math.min(jobStart+22*60*1000,Date.now()+15*60*1000,Date.parse(config.timing.workStopUtc)),cleanupDeadline=Math.min(jobStart+23*60*1000,Date.parse(config.timing.cleanupStopUtc));
  report.budget={jobStart,workDeadline,cleanupDeadline,uploadDeadline:jobStart+25*60*1000};
  let deadline=workDeadline,cleanupMode=false,failureObservationDeadline;
  const shutdown=new AbortController();for(const signal of ['SIGTERM','SIGINT'])process.once(signal,()=>{deadline=Date.now();shutdown.abort(Error('Allocated host deadline/stop'));});
  const record=v=>report.steps.push(v);
-async function request(method,route,body){
- const phaseDeadline=cleanupMode?Math.min(cleanupDeadline,failureObservationDeadline??Infinity):deadline;
+async function request(method,route,body,optionalDeadline){
+ assert(optionalDeadline===undefined||Number.isFinite(optionalDeadline),'Finite optional deadline only');
+ const phaseDeadline=Math.min(cleanupMode?Math.min(cleanupDeadline,failureObservationDeadline??Infinity):deadline,optionalDeadline??Infinity);
  assert(Date.now()<phaseDeadline,'Absolute allocated phase deadline exceeded');
  const response=await fetch(`http://127.0.0.1:${port}${route}`,{method,headers:{'content-type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal:cleanupMode?AbortSignal.timeout(Math.max(1,Math.min(10000,phaseDeadline-Date.now()))):AbortSignal.any([shutdown.signal,AbortSignal.timeout(Math.max(1,Math.min(30000,phaseDeadline-Date.now())))])});
  const result=await response.json();if(!response.ok||result.value?.error){const error=Error(JSON.stringify(result));error.webdriverError=result.value?.error;throw error;}return result.value;
 }
-const evaluate=(script,args=[])=>request('POST',`/session/${session}/execute/sync`,{script,args});
+const evaluate=(script,args=[],optionalDeadline)=>request('POST',`/session/${session}/execute/sync`,{script,args},optionalDeadline);
 const evaluateAsync=(script,args=[])=>request('POST',`/session/${session}/execute/async`,{script,args});
 async function wait(check,message,ms=45000){const end=Math.min(cleanupMode?cleanupDeadline:deadline,Date.now()+ms);let last;while(Date.now()<Math.min(end,cleanupMode?cleanupDeadline:deadline)){try{const value=await check();if(value)return value;}catch(e){last=String(e);}await delay(150);}throw Error(`${message}; ${last||''}`);}
 async function pids(){const ids=[];for(const pid of await readdir('/proc'))if(/^\d+$/.test(pid)){try{if(await realpath(`/proc/${pid}/exe`)===await realpath(app))ids.push(Number(pid));}catch{}}return ids;}
 async function profileProcesses(){const rows=[];for(const pid of await readdir('/proc'))if(/^\d+$/.test(pid)){try{const e=(await readFile(`/proc/${pid}/environ`)).toString().split('\0');if(e.includes('XDG_CONFIG_HOME='+env.XDG_CONFIG_HOME))rows.push({pid:Number(pid),executable:await realpath(`/proc/${pid}/exe`)});}catch{}}return rows;}
-async function element(css){const value=await request('POST',`/session/${session}/element`,{using:'css selector',value:css});return value['element-6066-11e4-a52e-4f735466cecf'];}
+async function element(css,optionalDeadline){const value=await request('POST',`/session/${session}/element`,{using:'css selector',value:css},optionalDeadline);return value['element-6066-11e4-a52e-4f735466cecf'];}
 async function click(css){const id=await element(css);await request('POST',`/session/${session}/element/${id}/click`,{});}
 const down=value=>({type:'keyDown',value}),up=value=>({type:'keyUp',value});
-async function keys(actions){await request('POST',`/session/${session}/actions`,{actions:[{type:'key',id:'native-keyboard',actions}]});await request('DELETE',`/session/${session}/actions`);}
-async function press(key,modifier){await keys([...(modifier?[down(modifier)]:[]),down(key),up(key),...(modifier?[up(modifier)]:[])]);}
-async function type(text){await keys([...text].flatMap(k=>[down(k),up(k)]));}
+async function keys(actions,optionalDeadline){await request('POST',`/session/${session}/actions`,{actions:[{type:'key',id:'native-keyboard',actions}]},optionalDeadline);await request('DELETE',`/session/${session}/actions`,undefined,optionalDeadline);}
+async function press(key,modifier,optionalDeadline){await keys([...(modifier?[down(modifier)]:[]),down(key),up(key),...(modifier?[up(modifier)]:[])],optionalDeadline);}
+async function type(text,optionalDeadline){await keys([...text].flatMap(k=>[down(k),up(k)]),optionalDeadline);}
 const K={CTRL:'\uE009',SHIFT:'\uE008',HOME:'\uE011',END:'\uE010',LEFT:'\uE012',BACK:'\uE003',ESC:'\uE00C'};
 async function probe(label){const value=await evaluate(`const e=document.activeElement;return {documentHasFocus:document.hasFocus(),active:e?{tag:e.tagName,role:e.getAttribute('role'),testid:e.getAttribute('data-testid'),connected:e.isConnected,readOnly:!!e.readOnly,contentEditable:e.isContentEditable}:null,start:e?.selectionStart??null,end:e?.selectionEnd??null,selection:String(getSelection()),keys:window.__candidateKeyTrace||[]}`);record({label,focus:value});await writeFile(join(out,'progress.json'),JSON.stringify(report,null,2));return value;}
 async function closeNormally(){
@@ -109,14 +110,36 @@ async function closeNormally(){
   await evaluate(`window.__candidateKeyTrace=[];for(const type of ['keydown','keyup','beforeinput','input'])window.addEventListener(type,e=>window.__candidateKeyTrace.push({type:e.type,key:e.key??null,ctrl:e.ctrlKey??null,shift:e.shiftKey??null,inputType:e.inputType??null,data:e.data??null,target:e.target?.tagName,testid:e.target?.getAttribute?.('data-testid')??null}),true)`);
   return pid;
  }
+ function fieldClock(ms){
+  assert(ms===undefined||ms===10000||ms===45000,'Only existing field windows');
+  return {deadline:Math.min(deadline,ms===undefined?Infinity:Date.now()+ms),signal:shutdown.signal};
+ }
+ async function fieldBinding(end){
+  assert(!cleanupMode&&Number.isFinite(end)&&Date.now()<Math.min(deadline,end));
+  if(shutdown.signal.aborted)throw shutdown.signal.reason;
+  const ids=await pids();assert.equal(ids.length,1);const owned=JSON.parse(await readFile(currentReceipt));
+  assert(owned.state==='running'&&owned.pid===ids[0]);assert.deepEqual(owned.command,[app,currentFile]);assert.deepEqual(owned.forwardedSignals,[]);
+  const ready=report.steps.findLast(v=>v.uiReadiness)?.uiReadiness;assert.equal(ready?.status,'complete-two-stable-observations');
+  assert.equal(ready.binding.session,session);assert.equal(ready.binding.pid,ids[0]);
+  const stat=(await readFile(`/proc/${ids[0]}/stat`,'utf8'));const startTicks=stat.slice(stat.lastIndexOf(')')+2).trim().split(/\s+/)[19];assert(/^\d+$/.test(startTicks));
+  const processKey={session,pid:ids[0],startTicks,launcherStarted:owned.started};
+  if(fieldProcessBinding?.session===session)assert.deepEqual(processKey,fieldProcessBinding,'Same owned process instance');
+  else{assert.equal(sha(await readFile(`/proc/${ids[0]}/exe`)),contract.payloadSha256);fieldProcessBinding=processKey;}
+  assert(Date.now()<Math.min(deadline,end));if(shutdown.signal.aborted)throw shutdown.signal.reason;
+  return {...ready.binding,process:processKey,fileName:basename(currentFile)};
+ }
+ async function fieldElement(selector,end){
+  assert(['.rekenblad-naamvak','[data-testid="xlsx-formula-input"]'].includes(selector));
+  return {'element-6066-11e4-a52e-4f735466cecf':await element(selector,end)};
+ }
  async function capture(name){
   const previous=deadline;deadline=Math.min(deadline,Date.now()+3000);
   try{const value=await request('GET',`/session/${session}/screenshot`);const bytes=Buffer.from(value,'base64');assert(bytes.length>8&&bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));await writeFile(join(out,name+'.png'),bytes);record({nativeScreenshot:{name,sha256:sha(bytes),bytes:bytes.length,pixelReview:'pending artifact visual audit'}});}
   finally{deadline=previous;}
  }
- async function clickPoint(point){
-  await request('POST',`/session/${session}/actions`,pointerActions(point));
-  await request('DELETE',`/session/${session}/actions`);
+ async function clickPoint(point,optionalDeadline){
+  await request('POST',`/session/${session}/actions`,pointerActions(point),optionalDeadline);
+  await request('DELETE',`/session/${session}/actions`,undefined,optionalDeadline);
  }
  async function failure(error){primaryError=error;report.status='failed';report.error=String(error.stack||error);cleanupMode=true;failureObservationDeadline=Math.min(cleanupDeadline,Date.now()+3000);if(session&&Date.now()<failureObservationDeadline)report.failureFocus=await probe('failure-before-cleanup').catch(e=>({unavailable:String(e)}));failureObservationDeadline=undefined;}
  async function cleanup(){
@@ -134,5 +157,5 @@ async function closeNormally(){
  await writeFile(join(out,'driver.log'),driverLog);await writeFile(join(out,'report.json'),JSON.stringify(report,null,2)+'\n');
  return primaryError;
  }
- return {start,launch,closeNormally,capture,clickPoint,failure,cleanup,evaluate,probe,wait,press,type,click,K,record};
+ return {start,launch,closeNormally,capture,clickPoint,failure,cleanup,evaluate,probe,wait,press,type,click,K,record,fieldClock,fieldBinding,fieldElement};
 }

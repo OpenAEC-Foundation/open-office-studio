@@ -4,13 +4,15 @@ from datetime import datetime
 from pathlib import Path
 BASE='qa/native-linux-chord380/'
 PLAN=BASE+'plan.json';REQUEST=BASE+'activation-request.json'
-WORKFLOW='.github/workflows/linux496-chord380-readiness-20261204.yml'
+WORKFLOW='.github/workflows/linux496-chord380-fields-20261204.yml'
 DRAFT=BASE+'activation-workflow.yml.disabled';QUEUE=BASE+'activation/queue-before.json'
-REPO='OpenAEC-Foundation/open-office-studio';BRANCH='codex/linux-chord380-readiness-native-20261204'
+REPO='OpenAEC-Foundation/open-office-studio';BRANCH='codex/linux-chord380-fields-native-20261204'
 ROOT='01a1bf9c-9635-7733-aa46-eb3bd68262aa';CORE='825275f0e7fd9a595228812d2ceed1aade51a63f'
 ADMIN={PLAN,REQUEST,WORKFLOW,QUEUE};DAY='2026-12-04'
 CORRECTED_POINTER_SHA256='46597a34005414a41f37ac10f12e508114602c14835e7a7542303d0e1524f6dd'
-CORRECTED_CONTROLLER_SHA256='156d02a4d4e70774e4cef3cd9da8bda520ec9db4623de8ca533955488a999296'
+CORRECTED_CONTROLLER_SHA256='0d184b39bd04471cdf8c7d0bcee2f3f75a5375b388f5a81584381759fd8f7989'
+
+CORRECTED_NATIVE_SHA256='6e40733ac551d01331f0a797b34a832b93a5a27e9b69565c63490c87a9c46f8c'
 
 def sha(b):return hashlib.sha256(b).hexdigest()
 def blob(b):return hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()
@@ -68,14 +70,17 @@ def main():
   b=git('show',code+':'+path);entries.append({'path':path,'bytes':len(b),'sha256':sha(b),'gitBlob':oid})
   assert Path(path).read_bytes()==b and blob(b)==oid,'Immutable Git bytes including guard/template; LF must match'
  assert entries==r['immutableCodeFiles'],'Complete immutable code inventory, no omitted helper/guard'
- # Preserve all22 historical825 files; only these two exact reviewed byte pins may differ.
+ # Preserve all22 historical825 files; only these three exact reviewed byte pins may differ.
  for line in git('ls-tree','-r',CORE,'--',BASE).decode().splitlines():
   path=line.split('\t')[1]
   if path==BASE+'pointer.mjs':
    assert sha(git('show',code+':'+path))==CORRECTED_POINTER_SHA256,'Only exact root-reviewed corrected pointer bytes may differ from825'
    continue
   if path==BASE+'controller.mjs':
-   assert sha(git('show',code+':'+path))==CORRECTED_CONTROLLER_SHA256,'Only exact reviewed launch-readiness controller bytes may differ from825'
+   assert sha(git('show',code+':'+path))==CORRECTED_CONTROLLER_SHA256,'Only exact reviewed launch and field controller bytes may differ from825'
+   continue
+  if path==BASE+'native.mjs':
+   assert sha(git('show',code+':'+path))==CORRECTED_NATIVE_SHA256,'Only exact reviewed single-input/read-only-verification native bytes may differ from825'
    continue
   assert git('show',code+':'+path)==git('show',CORE+':'+path),path
  p=parse(Path(PLAN).read_bytes());baseline=parse(git('show',code+':'+PLAN));event=parse(Path(env['GITHUB_EVENT_PATH']).read_bytes())

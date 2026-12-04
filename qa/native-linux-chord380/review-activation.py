@@ -54,7 +54,7 @@ with tempfile.TemporaryDirectory(prefix='oos380-guard-review-')as tmp:
   p=Path(tmp)/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b);return p
  git('init','-q');git('config','user.name','offline-control');git('config','user.email','qa@example.invalid')
  git('config','core.autocrlf','false');put(a.PLAN,json.dumps(baseline).encode());corefile=put(a.BASE+'native.mjs',b'// synthetic immutable test file\n');put(a.BASE+'pointer.mjs',b'// historical pointer\n');put(a.BASE+'controller.mjs',b'// historical controller\n');git('add','.');git('commit','-qm','synthetic core');core=git('rev-parse','HEAD').decode().strip()
- put(a.BASE+'pointer.mjs',b'// reviewed chain pointer\n');put(a.BASE+'controller.mjs',b'// exact reviewed readiness controller\n');put(a.DRAFT,draft);put(a.REQUEST,json.dumps(disabled).encode());put(a.BASE+'activation.py',(HERE/'activation.py').read_bytes());git('add','.');git('commit','-qm','synthetic review freeze');code=git('rev-parse','HEAD').decode().strip()
+ put(a.BASE+'native.mjs',b'// exact reviewed field native\n');put(a.BASE+'pointer.mjs',b'// reviewed chain pointer\n');put(a.BASE+'controller.mjs',b'// exact reviewed readiness controller\n');put(a.DRAFT,draft);put(a.REQUEST,json.dumps(disabled).encode());put(a.BASE+'activation.py',(HERE/'activation.py').read_bytes());git('add','.');git('commit','-qm','synthetic review freeze');code=git('rev-parse','HEAD').decode().strip()
  rr=copy.deepcopy(r);rr.update(coreCommit=core,qaCodeCommit=code,qaCodeTree=git('rev-parse',code+'^{tree}').decode().strip())
  inventory=[]
  for line in git('ls-tree','-r',code,'--',a.BASE).decode().splitlines():
@@ -69,9 +69,9 @@ with tempfile.TemporaryDirectory(prefix='oos380-guard-review-')as tmp:
   if args[0]=='gh':return json.dumps(api).encode()
   if args[:3]==['git','-C','/synthetic-source-read-only']:return (baseline['application']['tree'if args[-1]=='HEAD^{tree}'else'commit']+'\n').encode()
   return real_output(args,*rest,**kw)
- previous_dir=Path.cwd();previous_env=dict(os.environ);previous_core=a.CORE;previous_pointer_pin=a.CORRECTED_POINTER_SHA256;previous_controller_pin=a.CORRECTED_CONTROLLER_SHA256;previous_time=a.time.time
+ previous_dir=Path.cwd();previous_env=dict(os.environ);previous_core=a.CORE;previous_pointer_pin=a.CORRECTED_POINTER_SHA256;previous_controller_pin=a.CORRECTED_CONTROLLER_SHA256;previous_native_pin=a.CORRECTED_NATIVE_SHA256;previous_time=a.time.time
  try:
-  os.chdir(tmp);os.environ.update(ee);a.CORE=core;a.CORRECTED_POINTER_SHA256=a.sha(b'// reviewed chain pointer\n');a.CORRECTED_CONTROLLER_SHA256=a.sha(b'// exact reviewed readiness controller\n');a.time.time=lambda:now;subprocess.check_output=output
+  os.chdir(tmp);os.environ.update(ee);a.CORE=core;a.CORRECTED_POINTER_SHA256=a.sha(b'// reviewed chain pointer\n');a.CORRECTED_CONTROLLER_SHA256=a.sha(b'// exact reviewed readiness controller\n');a.CORRECTED_NATIVE_SHA256=a.sha(b'// exact reviewed field native\n');a.time.time=lambda:now;subprocess.check_output=output
   def denied(name,mutate,restore):
    mutate()
    try:
@@ -102,7 +102,7 @@ with tempfile.TemporaryDirectory(prefix='oos380-guard-review-')as tmp:
   with contextlib.redirect_stdout(io.StringIO()):a.main()
   receipt=a.parse(Path('.local/linux-chord380-activation/receipt.json').read_bytes());assert receipt['codeCommit']==code and receipt['changedAdminPaths']==sorted(a.ADMIN)
  finally:
-  subprocess.check_output=real_output;a.CORE=previous_core;a.CORRECTED_POINTER_SHA256=previous_pointer_pin;a.CORRECTED_CONTROLLER_SHA256=previous_controller_pin;a.time.time=previous_time
+  subprocess.check_output=real_output;a.CORE=previous_core;a.CORRECTED_POINTER_SHA256=previous_pointer_pin;a.CORRECTED_CONTROLLER_SHA256=previous_controller_pin;a.CORRECTED_NATIVE_SHA256=previous_native_pin;a.time.time=previous_time
   for k in ee:
    if k in previous_env:os.environ[k]=previous_env[k]
    else:os.environ.pop(k,None)
