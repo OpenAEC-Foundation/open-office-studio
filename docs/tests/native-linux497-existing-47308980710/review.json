@@ -1,0 +1,105 @@
+{
+  "status": "PASS_BOUNDED_RETAINED_WRITER_CONTENT_AND_STATIC_BINDING_AUDIT",
+  "reviewedUtc": "2026-12-04T13:31:26.462341+00:00",
+  "sourceCommit": "4b96000b522774b41fc2f1c936ee9beac8a7fc71",
+  "sourceTree": "7a838b59bfc6228f972d18cb637b30c3d525ae08",
+  "version": "2026.49.7",
+  "rootReportedProducer": {
+    "run": 47308980710,
+    "job": 144959155697,
+    "attempt": 1,
+    "conclusion": "SUCCESS",
+    "metadataRequeried": false
+  },
+  "officialProof": {
+    "artifactId": 15830325027,
+    "bytes": 1128606,
+    "sha256": "0e9342825f697b91d2e47596c450c00db04d4cf219c1810124c1797925ec53da",
+    "wholeCrc": "PASS",
+    "allEntries": 33,
+    "allEntriesMatchRetainedInventory": true,
+    "longProfilePaths": "Read directly from wholeZIP; no extraction required; original/existing omitted extraction unchanged."
+  },
+  "sourceScripts": [
+    {
+      "path": "scripts/proef-native-linux-basis.mjs",
+      "sha256": "10be1e73a26e0bbaffabacdb272ca7563c1b9d892df39b203f6e6647dcb50868",
+      "reportHarnessHashMatches": true
+    },
+    {
+      "path": "scripts/proef-native-editorbatch.py",
+      "sha256": "49575de9b931ffa6764e6a0e822072fbee6d61a0aa4ddf28a60c9f07c80d8a5e",
+      "sourceOnlyReinspection": true
+    }
+  ],
+  "retainedWriter": {
+    "reportSha256": "6e7b019b2ae69e180cb6a6c6673e9fa7f5ba22c20cfdfc8603429f6120f63dcf",
+    "savedDocxSha256": "07e51131568bbd4f03038ce4c61cfbd1272c50329c9e254867d6d794e7796bb3",
+    "documentXmlSha256": "dcda4c6960b3bfb165b13d9c342c6e8ac408c5b8ae4ed5b242a549c0c2d11923",
+    "savedDocxCrcAndXmlParse": "PASS",
+    "syntheticOriginalTextExactlyOnce": true,
+    "savedMarkerExactlyOnce": true,
+    "savedBytesIndependentlyAudited": true
+  },
+  "packageExecutableJoins": {
+    "reportedDebSha256": "2f7fd83940b649aec6260bf5426022d3c49d5e9a5edc6eafa42d80503909dd41",
+    "reportedPackagedAndInstalledElfSha256": "972a164f8aeea1724363e204dd749c21d11fe88000a4d3cfba74db49ea8d1aeb",
+    "batchReportedElfSame": true,
+    "rawBuildElfReportedDifferent": "86f8c094294a2e3b4c4132588161d700cf8723c6feb31ce0e60b46cfec7db59a",
+    "sourceChecks": "Harness hashesDEB/controlreport, independently extractsDEBpayload, comparesinstalledELF to extractedpayload; source asserts job-local input/output hashes and distinct singleowned applicationPIDs.",
+    "independentRetainedPackageRehash": "NOT_AVAILABLE: package/payload/controlreport bytes are not retained in this proofZIP; no download performed.",
+    "runningElfJoin": "No separate retained /proc/exe+process-start receipt; do not upgrade this to strict runningELF identity proof."
+  },
+  "nativeInputAndLifecycleLimits": {
+    "actualRouteReported": "InstalledDEB/TauriWebKitGTK on virtualX11/softwaregraphics",
+    "domFocusSetterPresent": true,
+    "strictCurrentInputGate": "NOT_APPLIED; Writer uses DOM e.focus(), batch alsouses DOMfocus/select and WebDriver element/value/control routes. No strict current identity/trustedpointer/focusgate acceptance.",
+    "savedNativeCtrlS": "Source/recordedkeyboard+savedDOCX independentlysupports boundedmarker persistence; not a new execution.",
+    "processClose": "Source DELETEWebDriversession then pgrep absence wait. Source asserts newPID differs onreopen, but numericPID/start/exitcode receipts are not retained.",
+    "normalWait0OrCmdQ": "NOT_PROVEN by this harness; do not label strict normalwait0/nativequit pass.",
+    "cleanup": "Report ownedApplicationClosed=true; source finaldriverprocessgroupSIGTERM and best-effort appabsence poll, not full descendant/profile/capture cleanup proof.",
+    "domFindOnReopen": "Source/recordedcheck says exactlyone markerFind result in freshprocess; savedDOCX unchangedhash asserted. No separate new independent UI/reopen audit."
+  },
+  "batchClassification": {
+    "resultaatJsonSha256": "3498f406120c1e7232d79c05e138524a78180305e7773a0eb21e8ad61625d4f9",
+    "pptx3ReportedHashes": [
+      "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae",
+      "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae",
+      "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae"
+    ],
+    "actualPptxFilesInProof": false,
+    "pptxAfterErrorReportedHash": "a32009325abe6807852d010ce7a39cb9cbc84e10b032ef90100e4d90d5ffeabf",
+    "pptxClaims": "RECORDED_CHECKS_ONLY; no retainedPPTXbytes/ZIP/OOXML roundtrip audit possible.",
+    "screenshots": "OriginalPNGbytes are hashed by wholeinventory; no direct visualreview in this bounded task. Screenshots/result hashes do not substitute for retainedPPTX output bytes.",
+    "recordedOtherChecks": {
+      "sorterTheme": {
+        "sectie": "Technical review",
+        "thema": "Ocean",
+        "heropend": true
+      },
+      "docx": {
+        "open-eerste": true,
+        "open-seconden": 1.01,
+        "heropen-eerste": true,
+        "heropen-seconden": 1.11
+      },
+      "odt": {
+        "open-eerste": true,
+        "open-seconden": 0.74,
+        "heropen-eerste": true,
+        "heropen-seconden": 0.48
+      },
+      "xlsx": {
+        "laatsteCel": "H20",
+        "rasterHeropend": true
+      }
+    },
+    "issue403FixOrCause": "NO_CLAIM; no inference from this successful recorded batch to #403cause/fix or failure-injection acceptance."
+  },
+  "scopeVerdict": "RetainedWriterDOCXmarker/body+ZIP/source/report joins pass within this bounded historicalharness scope. PPTX/nativebatch outcomes remain source-reported checks; strict moderninput/lifecycle/package/witness/native403/fullrelease acceptance is NOT established.",
+  "reviewerActions": {
+    "onlyExistingLocalZipAndGitReads": true,
+    "sourceChanged": false,
+    "apiOrNetworkDownloadNativeAppSdkGuiInputCiHost": false
+  }
+}
