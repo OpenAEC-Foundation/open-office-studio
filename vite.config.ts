@@ -5,6 +5,7 @@ import { tekstengineCompatibiliteit } from "./scripts/tekstengine-compatibilitei
 import { tekstnavigatieCompatibiliteit } from "./scripts/tekstnavigatie-compatibiliteit";
 import { rekenbladengineCompatibiliteit } from "./scripts/rekenbladengine-compatibiliteit";
 import { presentatieengineCompatibiliteit } from "./scripts/presentatieengine-compatibiliteit";
+import { pptxSaveTrace } from "./scripts/issue403-save-trace";
 import studios from "./assets/studios.json";
 import { interfacefonts } from "./scripts/interfacefonts";
 import { databaseWorkerDelen, databaseWorkerIngangBewaken } from "./scripts/worker-ingang.mjs";
@@ -48,7 +49,7 @@ export default defineConfig({
   define: {
     "import.meta.env.VITE_STUDIO_VARIANT": JSON.stringify(process.env.VITE_STUDIO_VARIANT || "office"),
   },
-  plugins: [interfacefonts(), studioBeeldmerk(), fontsUitPublic(), tekstengineCompatibiliteit(), tekstnavigatieCompatibiliteit(), rekenbladengineCompatibiliteit(), presentatieengineCompatibiliteit()],
+  plugins: [interfacefonts(), studioBeeldmerk(), fontsUitPublic(), tekstengineCompatibiliteit(), tekstnavigatieCompatibiliteit(), rekenbladengineCompatibiliteit(), presentatieengineCompatibiliteit(), pptxSaveTrace()],
   // Worktrees van agents en lokale proefuitvoer niet dubbel meetellen.
   test: {
     // Zware WASM-suites delen twee workers voor voorspelbare CPU- en geheugendruk.

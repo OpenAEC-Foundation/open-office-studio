@@ -1,3 +1,4 @@
+import { qaSaveTrace, qaSaveTraceId } from "./presentatie/saveTrace";
 import type { DocsBestand } from "./docsHost";
 import i18next from "./i18n/config";
 import type { Werkbestand } from "./werkbestand";
@@ -73,19 +74,28 @@ export class DocumentOpslag {
     serialiseer: Serialiseerder,
     bewaar: (bytes: Uint8Array) => Promise<BewaarUitkomst>,
   ): Promise<OpslagResultaat> {
+    qaSaveTrace("storage.request", this, {busy:this.actief,documentId:this.documentId,serializer:qaSaveTraceId(serialiseer)});
     if (this.actief) return { status: "bezig" };
     this.actief = true;
     const documentId = this.documentId;
     try {
-      if (serialiseer.bereidVoor) await serialiseer.bereidVoor();
+      if (serialiseer.bereidVoor) {
+        qaSaveTrace("storage.prepare.enter", this);
+        await serialiseer.bereidVoor();
+        qaSaveTrace("storage.prepare.exit", this);
+      }
       if (documentId !== this.documentId) return { status: "verouderd" };
       const revisie = this.revisie;
+      qaSaveTrace("storage.serialize.enter", this, {documentId,revisie});
       const bytes = await serialiseer();
+      qaSaveTrace("storage.serialize.exit", this, {bytes:bytes.byteLength});
       // Een oude editor mag na een documentwissel geen opslagdialoog openen.
       if (documentId !== this.documentId) return { status: "verouderd" };
       if (!bytes.byteLength || bytes.byteLength > 100 * 1024 * 1024)
         throw new Error(i18next.t("backstage:saveResult.tooLarge"));
+      qaSaveTrace("storage.write.enter", this);
       const uitkomst = await bewaar(bytes);
+      qaSaveTrace("storage.write.exit", this, {status:uitkomst.status});
       const actueel = documentId === this.documentId;
       const schoon =
         uitkomst.status === "opgeslagen" && actueel && revisie === this.revisie;
@@ -97,12 +107,14 @@ export class DocumentOpslag {
         schoon,
       };
     } catch (error) {
+      qaSaveTrace("storage.error", this, {documentId,currentDocumentId:this.documentId}, error);
       return {
         status: "mislukt",
         fout: error instanceof Error ? error.message : String(error),
         actueel: documentId === this.documentId,
       };
     } finally {
+      qaSaveTrace("storage.finish", this, {documentId,currentDocumentId:this.documentId});
       this.actief = false;
     }
   }
