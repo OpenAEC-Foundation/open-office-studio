@@ -1,14 +1,14 @@
 {
   "schema": "issue403-harness-preparation-v1",
-  "pureGuardTests": 28,
+  "pureGuardTests": 29,
   "guardExitCode": 0,
-  "guardOutputSha256": "1380aa4c86f983d307962f45d66233557bde10283a8e8c8c30b55a206292743f",
+  "guardOutputSha256": "b0cc41e72c8eadf7f17b68da1e7b8a04553e07190b4a21f5adb4aa66b80aed99",
   "yamlExitCode": 0,
   "yamlOutputSha256": "8d61f3be023a1b6794827beb0d9b983c3fe3eb403c8e2d1934295ea4546d53e2",
-  "fullProjectTypecheckReceiptSha256": "e1c25f684de1a66935c863c561a5903aa8b66c882fd9581f4bfd031dc393e1bc",
+  "fullProjectTypecheckReceiptSha256": "2e03be0b95fc9c86862fa5c502ad68e3dbdae40e3281257bd2d1b1f397913222",
   "source": {
-    "source": "d267419dbe29a4ac0b045833beac22c86977fa18",
-    "tree": "098b9e57c396fd80809cb5f69de697757c3a58c9"
+    "source": "b1b1d85c6f428fdbdf25763aea6f4bfe56ac174e",
+    "tree": "154ec0309b53f7c032788bf7d34ab6bf6b0440c5"
   },
   "SDKInitialized": false,
   "frontendBuilt": false,
@@ -18,10 +18,18 @@
   "allocationApproved": false,
   "notes": "Pure tests use explicit synthetic context dictionaries, never environment spoof or native/SDK entrypoints.",
   "traceReview455NegativesRejected": 4,
-  "unchangedApplicationSource": true,
-  "pending": "Independent final error-lifetime delta review and actual Linux allocation; unchanged source/controller/clock prior reviews retained",
+  "unchangedApplicationSource": false,
+  "pending": "Independent c7af baseline/source/typecheck/literal-rebind review, then root-only one-host allocation",
   "historicalChangesRequiredReceiptSha256": "751288e8bc13ad3a1c6cb1f51ee974e82273bb069c18d7c9ac65de6893ffe5c1",
   "traceReviewBed34ErrorLifetimeNegativesRejected": 2,
   "qualifiedStableLifetimePositiveRetained": true,
-  "historicalBed34ChangesRequiredReceiptSha256": "e851be0b60131cea59ddf2cf0e2ae8a48b71552de736dc0e52118620b2296f24"
+  "historicalBed34ChangesRequiredReceiptSha256": "e851be0b60131cea59ddf2cf0e2ae8a48b71552de736dc0e52118620b2296f24",
+  "base": "c7af5fa2f819170377308043476acc8090b76884",
+  "unchangedObserverAndHarnessLogic": true,
+  "freshWindowsWorkflowCanonical": true,
+  "fullCanonicalSourceBlobCount": 6887,
+  "noMissingCanonicalSourceEntries": true,
+  "actualTypecheckInputs": 1817,
+  "actualTrackedTypecheckInputs": 1296,
+  "previousMain25ExecutionOccurred": false
 }

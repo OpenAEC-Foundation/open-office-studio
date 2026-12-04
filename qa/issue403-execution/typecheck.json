@@ -1,26 +1,33 @@
 {
   "schema": "issue403-full-project-typecheck-v1",
-  "source": "d267419dbe29a4ac0b045833beac22c86977fa18",
-  "tree": "098b9e57c396fd80809cb5f69de697757c3a58c9",
+  "source": "b1b1d85c6f428fdbdf25763aea6f4bfe56ac174e",
+  "tree": "154ec0309b53f7c032788bf7d34ab6bf6b0440c5",
   "exitCode": 0,
   "fullProject": true,
   "command": [
     "pnpm",
     "exec",
     "tsc",
-    "--noEmit"
+    "--noEmit",
+    "--listFiles",
+    "--pretty",
+    "false"
   ],
-  "rawOutputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "rawOutputBytes": 0,
+  "rawOutputSha256": "0372d2785f2d465c6f6ba94d71f0041ca33b7365e1f67de81deb729a71b7926a",
+  "rawOutputBytes": 272008,
   "canonicalCheckoutBeforeCheck": true,
-  "lockSha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+  "canonicalMethod": "fresh empty canonical-LF checkout-index; Windows extended-length paths; every tracked blob SHA1+SHA256 verified before full typecheck",
+  "canonicalGitTreeBlobCount": 6887,
+  "canonicalFileCount": 6887,
   "packageSha256": "4c6a39b2abe9192daae0c2838942cc950872b9c85cc97c0dadc85de124e5dad4",
+  "lockSha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+  "tsconfigSha256": "1e49a69b8ba8bb080eb9457075854b49a0b534bb6f094fc15e501a2b4c805e9b",
   "node": "v24.22.3",
   "pnpm": "11.25.0",
   "typescript": "Version 5.9.3",
-  "dependencyInstall": "pnpm install --frozen-lockfile --ignore-scripts; own node_modules; no SDK/WASM/editor initialization",
+  "dependencyInstall": "own node_modules; pnpm install --frozen-lockfile --ignore-scripts --offline;298 reused/0 downloaded; no SDK/WASM/editor initialization",
   "sourceFiles": {
-    "qa403/derivation.json": "1953ba451b2ed1f5c5c758923149417c8e82fbe2c86ba29958d639b8dd481116",
+    "qa403/derivation.json": "317639382c350711918e3337b8b2ff4ebd970f741c0e5937322c862551cd47fc",
     "qa403/identity-overlay.json": "0379f9d27eff6198c41ec6db119468f3c00807dd8392f94d503a3a8f8ee46573",
     "scripts/issue403-save-trace.ts": "6ac302fbfc211727b09f53ec9fc3213f6f2c33c7c2ee308ad5534f00c05a70fd",
     "src-tauri/tauri.conf.json": "51e9b9d1688bf0e24fbdff43284794393f1535f2e61c0bf0592f0584b6b7039f",
@@ -31,18 +38,11 @@
     "src/werkbestand.ts": "f44dd95f4bf88b368037f138ece46f8f5f1fe174950b64d6b5cb04075fbe093a",
     "vite.config.ts": "ee9edc3b86262b455b915381809a5ccd1cf5c34b8ba6dedd959176dae1b38e84"
   },
-  "canonicalMethod": "Fresh canonical copy covered6843 counted regular files;42 historical documentation entries were not counted. Every actual tracked TSC input independently restored from Git and SHA-verified before successful full TSC --listFiles.",
-  "canonicalFileCount": 6843,
-  "canonicalGitTreeBlobCount": 6885,
-  "actualInputInventorySha256": "1feec7a5986ffc7c4f24368f16391673e7c66987881d5ba8d33c96afebb75f6f",
-  "actualInputRawSha256": "b3bd559eb4edd8d875029ad0e0bdd7560f0e15e57cf0b206d6b922cffafa971f",
+  "actualInputInventorySha256": "c6bf8d1d7b34c980e841030aa2ed2c30cabcc74206795e638965b93667bf6bc6",
+  "actualInputRawSha256": "0372d2785f2d465c6f6ba94d71f0041ca33b7365e1f67de81deb729a71b7926a",
   "actualInputCount": 1817,
   "actualTrackedInputCount": 1296,
   "actualInputFullTypecheckExitCode": 0,
-  "tsconfigSha256": "1e49a69b8ba8bb080eb9457075854b49a0b534bb6f094fc15e501a2b4c805e9b",
-  "dependencyInstallWorkingInputHashes": {
-    "packageSha256": "f8513b02f2594b6f9329295084692a30f719d2b242451c7eeeca448a951f1397",
-    "lockSha256": "84195767a8fa56f9244cb6015882149067d7a6ff74ca8c0bb6cf087225a8865e",
-    "meaning": "historical Windows frozen-install working bytes; LF canonical source hashes above are required on hosted checkout, no runtime normalization"
-  }
+  "canonicalSourceInventorySha256": "20c85d2349dfcfc9be307e84f21a748b6171f6e65a73a604c123ac3d927ae4e8",
+  "durationSeconds": 55.586
 }

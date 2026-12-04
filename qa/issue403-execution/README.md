@@ -4,10 +4,10 @@ This executable preparation supersedes the pending design-only recipe at ec47b24
 
 ## Frozen application
 
-- Base: main `25ab02b9cd386c62b81e61abd2f25c44d403aefe`, tree `5b5cdd84e1b9dce5e52aabbe340ed8aa42c004e0`.
-- Derived source: `d267419dbe29a4ac0b045833beac22c86977fa18`, tree `098b9e57c396fd80809cb5f69de697757c3a58c9`.
+- Base: main `c7af5fa2f819170377308043476acc8090b76884` (PR423; all upstream changes retained).
+- Derived source: `b1b1d85c6f428fdbdf25763aea6f4bfe56ac174e`, tree `154ec0309b53f7c032788bf7d34ab6bf6b0440c5`.
 - This applies only observer 325b9fb0 / patch SHA256 ae48ef9c2fae2b93fb0e1d4c4e7f0aa3bf87823decdff67b6c039d05a59beedf and the private QA403 identity overlay. Ten canonical files differ from the base; application behavior changes are confined to the reviewed observer.
-- Full-project `pnpm exec tsc --noEmit` succeeded on the canonical derived checkout with frozen lockfile and own dependencies. Exact receipt: `typecheck.json`, SHA256 e1c25f684de1a66935c863c561a5903aa8b66c882fd9581f4bfd031dc393e1bc; raw output is the retained zero-byte `typecheck-raw.txt`.
+- Full-project `pnpm exec tsc --noEmit` succeeded on the canonical derived checkout with frozen lockfile and own dependencies. Exact receipt: `typecheck.json`, SHA256 2e03be0b95fc9c86862fa5c502ad68e3dbdae40e3281257bd2d1b1f397913222; raw full-typecheck input list is retained in `typecheck-raw.txt`.
 - `observer-review.json` is the byte-original independent/root PASS_SOURCE_PURE_PROPOSAL_ONLY receipt (SHA256 cdebfc0999c3287a5e911a2d19c385a9be817ab2d8dcfc6ef36820db2bdf26ba). Historical 43dd and EDF findings remain in the preceding commits.
 - The entire transformed pinned SDK module was syntax-checked only (`sdk-syntax.json`); the module and WASM were not executed. This is separate from the full application typecheck.
 
@@ -47,3 +47,13 @@ Typecheck receipt e1c25f additionally binds the canonical package/lock/config ha
 ## Final error-lifetime closure
 
 The original bed34 CHANGES_REQUIRED receipt and accepted document/renderer mutations remain byte-original in docs/tests/issue403-execution-20261204/review-bed34. qualified_error now reconstructs each earlier completed invocation of the same SDK handle and requires the native API/handle, facade API/handle and document/renderer relation to match the failed invocation. An incomplete earlier call or inconsistent identity is INCONCLUSIVE. The original qualified stable-lifetime trap stays positive; either last-call document-only or renderer-only mutation is now negative. Application source, observer, controller and clock are unchanged.
+
+## Explicit c7af continuation, not a retry
+
+Before any research dispatch, root stopped the former25/d267/2c950 plan because upstream PR423 changed main. No intent, build or native host ran on the old research pin. Its final PASS_SOURCE_PURE_EXECUTABLE_PREPARATION_ONLY review55a7 is retained byte-original in docs/tests/issue403-execution-20261204/review-2c950 and applies only historically. This continuation starts at exactc7af and reapplies the same ae48observer and0379private identity without new instrumentation or functional fix. baseline-continuation.json records all29 upstream files and the ten research-only files; the five trace-contract sources are byte-equal to the prior derived source. This does not claim the entire application/package is identical.
+
+A new empty canonical-LF checkout with extended-length Windows paths covers every Git blob, including the42 formerly uncounted long documentation paths. New source/typecheck/input/manifest pins replace only this continuation branch literals; previous H/S/reviews are never moved. Any initial working-EOL byte-gate stop happened before TSC or SDK initialization. The corrected frozen source is typechecked with an independently owned offline-frozen dependency installation. Build/native execution remains disabled pending independent continuation review and root allocation.
+
+Continuation full-project TSC passed on b1b1/154ec with exactly6887 canonical Git blobs checked, no missing entries,1817 actual inputs/1296 tracked canonical inputs/521 existing dependency declarations. typecheck-input-inventory.json binds every actual input; canonical-source-inventory.json binds the full Git tree including long paths. The actual input list is retained as raw typecheck-raw.txt, not described as empty output. Frozen-offline dependency reuse downloaded zero packages. No old package/native result is borrowed.
+
+The continuation QA branch also pins only its own root attributes and registered workflow to LF. A real fresh Windows core.autocrlf=true checkout of office-tab-focus.yml retained canonical cc609f8b bytes; no workflow body or application behavior changed. The previous mixed-working-EOL manifest stop is retained as a preparation gate, not a Linux/runtime result.

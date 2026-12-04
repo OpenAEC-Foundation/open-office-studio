@@ -17,7 +17,7 @@ def validate(r,clock,cleanup=False,context=None,at=None):
     assert r['startedAtMs']==clock['startedAtMs'] and r['startedAtMs']<=at
     assert r['startNotAfterMs']<=utc('2026-12-04T13:25:00Z')
     assert at<=(clock['cleanup'] if cleanup else r['startNotAfterMs'])
-    assert r['research']['source']!='25ab02b9cd386c62b81e61abd2f25c44d403aefe'
+    assert r['research']['source']!='c7af5fa2f819170377308043476acc8090b76884'
     for key in ('source','tree'):assert re.fullmatch('[0-9a-f]{40}',r['research'][key])
     assert r['typecheck']['source']==r['research']['source'] and r['typecheck']['tree']==r['research']['tree'] and r['typecheck']['status']=='PASS' and r['typecheck']['fullProject'] is True
     assert clock['work']==min(r['startedAtMs']+75*60000,utc('2026-12-04T14:40:00Z'))

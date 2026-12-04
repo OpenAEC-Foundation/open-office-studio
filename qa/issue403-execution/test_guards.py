@@ -43,6 +43,9 @@ class Guards(unittest.TestCase):
     def test_wrong_typecheck(self):
         r,k,e,n=context_and_request();r['typecheck']['source']='f'*40
         with self.assertRaises(AssertionError):c.validate(r,k,context=e,at=n)
+    def test_uninstrumented_c7af_baseline_is_not_research_source(self):
+        r,k,e,n=context_and_request();r['research']['source']=r['typecheck']['source']='c7af5fa2f819170377308043476acc8090b76884'
+        with self.assertRaises(AssertionError):c.validate(r,k,context=e,at=n)
     def test_trace_positive(self):self.assertTrue(verify_trace(positive_trace())['complete'])
     def test_missing_lifetime_identity_is_inconclusive(self):
         for field in ('document','renderer'):
