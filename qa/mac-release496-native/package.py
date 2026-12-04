@@ -77,6 +77,11 @@ IDENTITY_FIELDS=['identifier','version','bundleVersion','infoSha256','executable
 def same_identity(before,after):
     require(all(before[k]==after[k] for k in IDENTITY_FIELDS),'Actual signed mounted/copied/post identity changed')
 
+def certificate_command(prefix,app):
+    # Optional codesign option values must be attached with '='. An argv entry
+    # containing spaces is kept whole; no shell or default-CWD export is used.
+    return ['/usr/bin/codesign','--display','--extract-certificates='+str(prefix),app]
+
 def qualify(app,commands,phase):
     require(phase in ['mounted-before','installed-before','mounted-after','installed-after'],'Explicit identity phase required')
     app=Path(app);require(not app.is_symlink(),'Own app root must not be a symlink');app=app.resolve(strict=True)
@@ -95,7 +100,7 @@ def qualify(app,commands,phase):
     ent,eo,ee=commands.run(['/usr/bin/codesign','--display','--entitlements','-',app],check=False,timeout=30)
     folder=commands.out.parent/'certificates'/phase;folder.mkdir(parents=True,exist_ok=False)
     prefix=folder/'certificate'
-    cert,co,ce=commands.run(['/usr/bin/codesign','--display','--extract-certificates',prefix,app],check=False,timeout=30)
+    cert,co,ce=commands.run(certificate_command(prefix,app),check=False,timeout=30)
     require(type(cert['exitCode']) is int and cert['exitCode']==0,'Actual public certificate extraction failed')
     files=list(folder.iterdir());require(1<=len(files)<=8 and {f.name for f in files}=={'certificate'+str(i) for i in range(len(files))},'Ambiguous actual certificate chain')
     certificates=[]

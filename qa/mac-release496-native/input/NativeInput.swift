@@ -124,7 +124,7 @@ enum C1NativeInput {
         let root = canonical(own), expected = canonical(temp).appendingPathComponent("mac496-" + nonce)
         let exe = canonical(path), doc = canonical(document)
         try require(root.path == expected.path && inside(exe, root.appendingPathComponent("installed")) && inside(doc, root.appendingPathComponent("documents")), "Own canonical root differs")
-        let expectedName = request["context"] as? String == "presentation" ? "C1 Presentation.pptx" : "C1 Writer.docx"
+        let expectedName = request["context"] as? String == "presentation" ? "Mac496 Presentation.pptx" : "Mac496 Writer.docx"
         try require(doc.lastPathComponent == expectedName && FileManager.default.fileExists(atPath: doc.path), "Wrong synthetic document")
         try require(running.executableURL.map { canonical($0.path) } == exe && running.bundleIdentifier == "org.openaec.office-studio", "Wrong process executable/bundle")
         try require(try sha(exe) == request["executableSha256"] as? String, "Actual MachO hash differs")

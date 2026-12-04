@@ -203,7 +203,8 @@ def main():
         write_json(own/'profiles.json',profile_record);write_json(activeproof/'own-profiles.json',profile_record)
         prefs=profiles[0];prefs.mkdir();write_json(prefs/'.mac496-owner.json',owner)
         write_json(prefs/'voorkeuren.json',{'taal':'en','updates':{'automatisch':False}})
-        for kind,filename in [('writer','Mac496 Writer.docx'),('presentation','Mac496 Presentation.pptx')]:
+        for kind in ['writer','presentation']:
+            filename=p['caseBasenames'][kind]
             row=next(r for r in p['fixtures'] if r['role']==kind);source=application/row['path'];document=own/'documents'/filename;shutil.copyfile(source,document)
             require(digest(document)==row['sha256'],'Own source copy differs');session.document_case(document,kind)
             require(digest(source)==row['sha256'],'Immutable C2 source fixture changed');report['cases'].append(kind)

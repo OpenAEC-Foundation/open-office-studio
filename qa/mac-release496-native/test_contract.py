@@ -5,7 +5,7 @@ import copy,json,tempfile,unittest
 import contract
 from contract import *
 from cleanup import removable
-from package import full_inventory,same_identity,IDENTITY_FIELDS
+from package import full_inventory,same_identity,IDENTITY_FIELDS,certificate_command
 
 def values():
     base=HERE.parent/'mac-release496-qualification/evidence'
@@ -23,6 +23,18 @@ def authority():
     return a,env,root,now
 
 class Contract(unittest.TestCase):
+    def test_strict_swift_basename_guard_matches_driver_fixture_roles(self):
+        import re
+        swift=(HERE/'input/NativeInput.swift').read_text(encoding='utf-8')
+        match=re.search(r'let expectedName = .*?\? "([^"]+)" : "([^"]+)"',swift)
+        self.assertIsNotNone(match)
+        self.assertEqual({'presentation':match[1],'writer':match[2]},pins()['caseBasenames'])
+        self.assertNotIn('"C1 Writer.docx"',swift);self.assertNotIn('"C1 Presentation.pptx"',swift)
+    def test_certificate_export_uses_unambiguous_single_option_value(self):
+        prefix=Path('/own path/certificates/mounted-before/certificate');app=Path('/own app/Open Office Studio.app')
+        args=certificate_command(prefix,app)
+        self.assertEqual(args,['/usr/bin/codesign','--display','--extract-certificates='+str(prefix),app])
+        self.assertNotIn('--extract-certificates',args);self.assertNotIn(prefix,args)
     def test_original_current_metadata_qualifies_without_network_or_package_read(self):
         result=release_metadata(values());self.assertFalse(result['nativeUIAcceptance']);self.assertFalse(result['wholePackageRead'])
     def test_source_public_asset_tag_and_unsigned_producer_negatives(self):
