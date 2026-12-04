@@ -243,9 +243,8 @@ export async function kolommenVerwijderen(api: XlsxEditorApi) {
 /**
  * Cellen invoegen of verwijderen met schuiven (#60). De engine kent dit niet;
  * de rest van de rij of kolom wordt tot het gebruikte bereik gelezen en
- * verschoven teruggeschreven. De opmaak schuift mee (vooraf, eigen stap als
- * ze verandert) en verwijzingen naar het verschoven gebied worden in de hele
- * werkmap aangepast; verwijzingen naar verwijderde cellen worden #REF!.
+ * verschoven teruggeschreven. Inhoud, opmaak, bereiknamen en verwijzingen in
+ * de hele werkmap veranderen als één bewerking; verwijzingen naar verwijderde cellen worden #REF!.
  */
 export async function verschuifBereik(
   api: XlsxEditorApi,

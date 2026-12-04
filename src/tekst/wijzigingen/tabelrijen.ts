@@ -105,7 +105,7 @@ export function vergelijkTabelrijen(
     };
   });
   basis.schrijf(doc.pad, vervang(doc.xml, bewerkingen));
-  return { bytes: basis.inpakken(), wijzigingen };
+  return { bytes: basis.inpakken(), wijzigingen, tabelrijen: true };
 }
 
 /** On deciding a row revision the native saver removes an empty row-property

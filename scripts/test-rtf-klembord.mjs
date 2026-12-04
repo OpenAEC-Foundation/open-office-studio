@@ -58,8 +58,9 @@ try {
     try {
       const canvas = page.locator(".canvas-page").first();
       await canvas.waitFor();
+      await page.waitForLoadState("networkidle");
       const bounds = await canvas.boundingBox();
-      await page.mouse.click(bounds.x+135,bounds.y+137);
+      await page.mouse.click(bounds.x+135,bounds.y+105);
       const input = page.locator("[data-testid=yrs-input]:visible");
       await input.evaluate(el => {
         const data = new DataTransfer();
@@ -85,6 +86,7 @@ try {
       assert.equal(result.outside,"Outside");
       await page.locator(".office > input[type=file]").setInputFiles({name:"Reopened.docx",mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",buffer:saved});
       await page.locator("[data-testid=yrs-input]:visible").waitFor();
+      await page.getByRole("tab", {name:/Reopened.docx/}).waitFor();
       console.log("OK: a rich table pasted into a Writer cell retains its own grid, cells and parent width on save and reopen");
     } finally { await page.close(); }
   }

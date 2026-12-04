@@ -94,7 +94,7 @@ export async function vergelijk(origineel: Uint8Array, gewijzigd: Uint8Array, op
       // doorstaan voordat de gebruiker een resultaat krijgt.
       const geaccepteerd = await voorbeeld(kandidaat.bytes,"accepteren");
       const geweigerd = await voorbeeld(kandidaat.bytes,"weigeren");
-      const rij = kandidaat.wijzigingen[0]?.id.startsWith("row-");
+      const rij = "tabelrijen" in kandidaat;
       const verificatie = (bytes: Uint8Array) => zonderLegeSlotSectie(rij ? zonderLegeRijEigenschappen(bytes) : bytes);
       const nieuw = await compareDocx(verificatie(geaccepteerd.bytes),verificatie(b),instellingen);
       const oud = await compareDocx(verificatie(geweigerd.bytes),verificatie(a),instellingen);
