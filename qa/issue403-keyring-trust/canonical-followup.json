@@ -1,0 +1,9 @@
+{
+  "schema": "issue403-keyring-trust-canonical-followup-v1",
+  "firstCommit": "58dc46864699a60b0b2a9638cbf795f50cfa426a",
+  "finding": "First add used text normalization; after changing scoped attributes, ordinary git add reused index/stat without replacing the former LF test-log blob. The staged-byte assertion failed; PowerShell continued to commit. This followup explicitly renormalizes under -text and gates commit/push from one checked Python process.",
+  "firstGitLogSha256": "4fcc2315ac25c3cb7ad0746317568722a95ee604422a48e17014160d0cd10ff4",
+  "actualRawLogSha256": "8fb83fd4292e47601a82627c4b503c5364e54faf67d18ec0cf61d910d8432167",
+  "testsUnchanged": 12,
+  "applicationOrRuntimeEffect": false
+}
