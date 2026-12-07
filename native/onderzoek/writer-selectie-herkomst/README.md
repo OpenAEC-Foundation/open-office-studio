@@ -1,0 +1,10 @@
+# Herkomst van paginaopbouw rond een selectie
+
+Op de gewone Linux-desktop en de private kandidaat met het 32 ms-invoervenster vergelijkt deze diagnose drie beginsituaties. De eerste opent de oorspronkelijke fixture, typt de eerdere 1.110 tekens, voert Undo/Redo uit en selecteert met acht Shift+Left na Ctrl+End. De tweede wacht na Ctrl+End 2,5 seconden. De derde opent de eerder geëxporteerde DOCX met de eindtekst rechtstreeks, voert Ctrl+End uit en selecteert na dezelfde rustperiode. Elk proces gebruikt een eigen kopie, Xvfb-scherm en profiel. De workerwaarnemer blijft bij fasewissels aangesloten.
+
+- `/usr/bin/python3 meten_selectie.py` voert de zes combinaties uit.
+- `/usr/bin/python3 meten_selectie.py --rust-na-redo` laat na Redo eerst 2,5 seconden verstrijken vóór de volgende navigatietoets en leest tevens de bestaande layoutmeetpunten uit. De heropeningscontroles gebruiken dezelfde binaries. Ná het stabiele selectiebeeld vraagt de proef de bestaande editor-API om de selectiekop in beeld te brengen en legt de nieuwe schuifpositie en het beeld vast.
+- `/usr/bin/python3 controleren_selectie.py <rondenmap> [<rondenmap> ...]` controleert de DOCX, bronposities, worker-ID's, revisies en beelden. De uitlezing toont de hostversie bij verzending en de eigen documentversie in het workerantwoord. Een verzoek en antwoord horen alleen bij elkaar als worker en bericht-ID overeenkomen. Asynchrone meldingen met ID nul blijven afzonderlijk in de telling.
+- `node bronbinding.mjs <rondenmap> <basisdist> <kandidaatdist>` koppelt WebKit-stacks aan de UTF-16-kolommen in de gehashte runtimebundels.
+
+De native proeven gebruiken de lokale referenties van de batchvensterproef. Het bewijsarchief bevat de uitgevoerde harnassen, ruwe rapporten, doorlopende sporen, DOCX-bestanden, screenshots en de gemeten bronfragmenten. Voor de onafhankelijke controle na uitpakken volstaan de twee rondenmappen, deze repository en Python met Pillow. Stackregistratie en extra controles beïnvloeden de planning. De tijd tot de juiste bronselectie en twee animatieframes bevat ook het verzenden en afhandelen van de toetsen.
