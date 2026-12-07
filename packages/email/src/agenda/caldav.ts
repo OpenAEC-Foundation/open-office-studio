@@ -581,7 +581,7 @@ export async function haalAfspraken(stuur: Stuur, account: CaldavAccount, kalend
   };
 }
 
-export function verversKalender(lijst: Afspraak[], kalender: string, inhoud: AgendaInhoud, rij: Serverbewerking[]) {
+export function verversKalender(lijst: Afspraak[], kalender: string, inhoud: AgendaInhoud, rij: Bewerking[]) {
   const vorigeTaken = inhoud.takenUitgelezen ? [] : lijst.filter(a => a.kalender === kalender && a.taak);
   return metKalender(lijst, kalender, metWachtrij([...inhoud.afspraken, ...vorigeTaken], rij));
 }
