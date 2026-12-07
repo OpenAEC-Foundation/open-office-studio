@@ -11,6 +11,7 @@
 import i18next from "../i18n/config";
 import type { Soort } from "../editors";
 import type { Uitvoerformaat } from "../formaten";
+import type { OdfVerlies } from "./odfverlies";
 import {
   MATRIXVERLIES,
   type Opslagroute,
@@ -65,6 +66,16 @@ const RISICOSLEUTEL: Record<Risico, string> = {
 /** Leesbare naam van een risico in de interfacetaal (kleine letter, voor in een zin). */
 function risiconaam(risico: Risico) {
   return t(`report.risks.${RISICOSLEUTEL[risico]}`);
+}
+
+function odfVerliesregels(verlies: readonly OdfVerlies[], moment: "open" | "save"): Rapportregel[] {
+  return verlies.map((item) => ({
+    id: `native-odf-${item}`,
+    onderdeel: item === "diamodellen"
+      ? i18next.t("presentation:design.layouts")
+      : hoofdletter(risiconaam(item)),
+    gevolg: t(`report.${moment}.conversionLoss`),
+  }));
 }
 
 /** Alleen de eerste letter klein, en niet bij een afkorting (VBA, XML). */
@@ -133,6 +144,7 @@ export interface OpenKenmerken {
   route: "engine" | "conversie" | "native-odf" | "import";
   /** Extensie van het geopende bestand. */
   bronformaat: string;
+  odfVerlies?: readonly OdfVerlies[];
   /** Aanvullende regels van een eigen omzetting of van de macro-afhandeling. */
   extra?: readonly Rapportregel[];
 }
@@ -143,6 +155,7 @@ export function openRapport(kenmerken: OpenKenmerken): Rapport | null {
   const regels: Rapportregel[] = [];
   if (route === "native-odf") {
     regels.push({ id: OMZETTING_ID, onderdeel: t("report.parts.conversion"), gevolg: t("report.nativeOdf") });
+    regels.push(...odfVerliesregels(kenmerken.odfVerlies ?? [], "open"));
   } else if (route === "conversie") {
     regels.push({
       id: OMZETTING_ID,
@@ -238,6 +251,7 @@ export interface OpslaanKenmerken {
   /** Was het origineel versleuteld en wordt nu onversleuteld opgeslagen? */
   wordtOnversleuteld?: boolean;
   matrix?: typeof MATRIXVERLIES;
+  diamodellen?: boolean;
 }
 
 /**
@@ -276,6 +290,12 @@ export function opslagRapport(kenmerken: OpslaanKenmerken): Rapport | null {
         : null;
   if (route === "native-odf") {
     regels.push({ onderdeel: t("report.parts.conversion"), gevolg: t("report.nativeOdf") });
+    const verlies: OdfVerlies[] = [];
+    if (formaat.ext === "ods")
+      for (const risico of risicos)
+        if (risico === "grafieken" || risico === "draaitabellen") verlies.push(risico);
+    if (formaat.ext === "odp" && kenmerken.diamodellen) verlies.push("diamodellen");
+    regels.push(...odfVerliesregels(verlies, "save"));
   } else if (opgeslagenRoute) {
     // In de vaste legacy-corpusproef verdwijnt bij DOC-export een bewerkbaar
     // PPTX-object (vier objecten worden drie); de voorbeeldafbeelding blijft.

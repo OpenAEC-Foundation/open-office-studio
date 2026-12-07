@@ -5,7 +5,7 @@ import {
   openPresentation,
   type DeckSnapshot,
 } from "@betteroffice/pptx";
-import { DiaTelling, noteerDiaAantal } from "./diatelling";
+import { DiaTelling, noteerDias } from "./diatelling";
 
 beforeAll(async () => {
   await initWasm(
@@ -21,14 +21,16 @@ describe("het aantal dia's voor de statusbalk", () => {
     const snapshot = vi.fn(() => ({ slides: [{}, {}, {}] }) as DeckSnapshot);
     const bron = { version: () => versie, snapshot },
       telling = new DiaTelling(bron);
-    noteerDiaAantal(bron, 2);
+    noteerDias(bron, [{ title: "Eerste dia" }, {}] as DeckSnapshot["slides"]);
     expect(telling.lees()).toBe(2);
+    expect(telling.titel(0)).toBe("Eerste dia");
+    expect(telling.titel(1)).toBe("");
     expect(snapshot).not.toHaveBeenCalled();
     versie = "2";
     expect(telling.lees()).toBe(3);
     expect(snapshot).toHaveBeenCalledTimes(1);
     versie = "3";
-    noteerDiaAantal(bron, 4);
+    noteerDias(bron, [{}, {}, {}, {}] as DeckSnapshot["slides"]);
     expect(telling.lees()).toBe(4);
     expect(snapshot).toHaveBeenCalledTimes(1);
   });
@@ -71,6 +73,7 @@ describe("het aantal dia's voor de statusbalk", () => {
       h.setUndoCaptureMode("manual");
       const telling = new DiaTelling(h);
       expect(telling.lees()).toBe(1);
+      expect(telling.titel(0)).toBe("Titel van de presentatie");
       const slide = h.insertSlide(1);
       h.addUndoBoundary();
       expect(telling.lees()).toBe(2);

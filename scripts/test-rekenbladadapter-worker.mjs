@@ -1,7 +1,7 @@
 /** Real browser worker: independent 50k results, responsive heartbeat and clean cancellation. */
 import assert from "node:assert/strict";
-import { readFile, writeFile } from "node:fs/promises";
-import { createServer } from "vite";
+import { readFile, realpath, writeFile } from "node:fs/promises";
+import { createServer, searchForWorkspaceRoot } from "vite";
 import { strFromU8, unzipSync } from "fflate";
 import { createHash } from "node:crypto";
 const { chromium } = await import(
@@ -55,6 +55,7 @@ const server = await createServer({
     open: false,
     watch: null,
     hmr: false,
+    fs: { allow: [searchForWorkspaceRoot(process.cwd()), await realpath("node_modules")] },
   },
 });
 await server.listen();
