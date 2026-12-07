@@ -5,6 +5,9 @@ REPO=Path(__file__).resolve().parents[3]
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 def controleer(uit):
  uit=Path(uit).resolve();b=json.loads((uit/'bronnen.json').read_text())
+ for rel,v in b.get('testfixtures',{}).items():
+  assert sha(Path(v['bron']))==v['sha256'],rel
+  for variant in ['basis','kandidaat']:assert sha(uit/variant/rel)==v['sha256'],(variant,rel)
  for n,h in json.loads((uit/'afhankelijkheden.json').read_text()).items():assert sha(REPO/n)==h,n
  for n,h in (b['basis_bestanden']|b['historische_pinnen']).items():assert sha(REPO/n)==h,n
  for variant,files in b['varianten'].items():

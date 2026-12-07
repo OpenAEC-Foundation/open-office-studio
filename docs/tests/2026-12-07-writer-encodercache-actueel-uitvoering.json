@@ -1,0 +1,349 @@
+{
+  "datum": "2026-12-07",
+  "basis_commit": "344b953fb5134f6d34a1a405d03886ea32f1fd7f",
+  "Rust_uitgevoerd": true,
+  "Rust_regressies_en_byteketen_groen": true,
+  "metingen": {
+    "basis": {
+      "librarytests_ongefilterd": 30,
+      "encoderselectie": {
+        "geslaagd": 11,
+        "genegeerd": 0,
+        "gemeten": 0,
+        "uitgefilterd": 973
+      },
+      "aanvragen_exact": 57,
+      "protocolbinary_sha256": "ac36f518c1ae3c2defea944aa96423ab025e730bcde6ab6d7624e51ead9cfaf5"
+    },
+    "kandidaat": {
+      "librarytests_ongefilterd": 31,
+      "encoderselectie": {
+        "geslaagd": 11,
+        "genegeerd": 0,
+        "gemeten": 0,
+        "uitgefilterd": 973
+      },
+      "aanvragen_exact": 57,
+      "protocolbinary_sha256": "bbaffda6921658c1b60171828e7d2d38a9e402f43433c65b69464c78397244e2"
+    }
+  },
+  "uitvoering": {
+    "Rust_uitgevoerd": true,
+    "geslaagd": true,
+    "vrije_bytes": 6836113408,
+    "minimum_bytes": 4294967296,
+    "logs": [
+      {
+        "naam": "basis-lijst",
+        "code": 0
+      },
+      {
+        "naam": "basis-regressies",
+        "code": 0
+      },
+      {
+        "naam": "basis-encoder",
+        "code": 0
+      },
+      {
+        "naam": "basis-protocolbouw",
+        "code": 0
+      },
+      {
+        "naam": "basis-byteketen",
+        "code": 0
+      },
+      {
+        "naam": "kandidaat-lijst",
+        "code": 0
+      },
+      {
+        "naam": "kandidaat-regressies",
+        "code": 0
+      },
+      {
+        "naam": "kandidaat-encoder",
+        "code": 0
+      },
+      {
+        "naam": "kandidaat-protocolbouw",
+        "code": 0
+      },
+      {
+        "naam": "kandidaat-byteketen",
+        "code": 0
+      }
+    ],
+    "status": "Rust_regressies_en_byteketen_groen",
+    "verzoeken": 57,
+    "testnamen": {
+      "basis": [
+        "bronspiegel::tests::bericht_rondgang_is_streng_en_een_lege_spiegel_vraagt_hersynchronisatie",
+        "bronspiegel::tests::bevestigde_invoer_en_verwijdering_komen_met_een_kleine_delta_mee",
+        "bronspiegel::tests::bewaart_de_bron_en_niet_het_voorstel",
+        "bronspiegel::tests::bijgehouden_invoer_blijft_gelijk_aan_de_bestaande_volledige_route",
+        "bronspiegel::tests::dezelfde_klokken_met_andere_tekst_bevestigen_geen_voorstel",
+        "bronspiegel::tests::een_delta_met_ontbrekende_voorganger_wordt_niet_bevestigd",
+        "bronspiegel::tests::een_verkeerde_vector_promoveert_ook_een_exact_voorstel_niet",
+        "bronspiegel::tests::exact_bevestigde_voorstellen_zijn_gelijk_aan_steeds_volledig_reconstrueren",
+        "bronspiegel::tests::geweigerde_bewerking_of_verkeerde_hash_verandert_de_spiegel_niet",
+        "bronspiegel::tests::onbekende_basis_of_een_andere_eigenaar_vraagt_een_volledige_bron",
+        "bronspiegel::tests::synchronisatie_behoudt_meerdere_clientidentiteiten",
+        "bronspiegel::tests::verkeerde_of_misvormde_bronvector_wordt_niet_bevestigd",
+        "bronspiegel::tests::volgende_delta_bevat_alleen_werkelijk_overgenomen_invoer",
+        "bronspiegel::tests::volledige_hersynchronisatie_vervangt_de_bron_zonder_oude_voorstellen",
+        "bronvoorraad::tests::afzonderlijke_documentwerkers_blijven_overdraagbaar_en_fouten_geisoleerd",
+        "bronvoorraad::tests::bronnen_zijn_aan_het_werkelijke_venster_gebonden",
+        "bronvoorraad::tests::een_bron_boven_het_geheugenbudget_blijft_niet_bewaard",
+        "bronvoorraad::tests::minst_gebruikte_bron_wordt_verdrongen_en_vraagt_een_volledige_bron",
+        "bronvoorraad::tests::ook_een_groot_nog_niet_overgenomen_voorstel_verdringt_de_replica",
+        "bronvoorraad::tests::sluiten_vergeet_alleen_de_eigen_documenten",
+        "hostjournaal::proef::standaard_blijft_uit_en_opening_is_expliciet",
+        "hostjournaal::proef::standaardbouw_weigert_ook_een_expliciete_aanvraag",
+        "tekst::tests::lege_tekst_en_alineagrenzen_worden_zonder_bronmutatie_geweigerd",
+        "tekst::tests::ongeldige_bron_of_cursor_levert_geen_invoerantwoord_op",
+        "tekst::tests::unicode_invoer_is_brongebonden_en_wijzigt_de_levende_bron_niet",
+        "tests::late_tekstfout_levert_geen_gedeeltelijk_antwoord_of_bronmutatie",
+        "tests::ongeldige_base64_of_onuitwisselbare_replicacode_wordt_geweigerd",
+        "tests::opdracht_zonder_bronbinding_of_met_andere_schema_wordt_geweigerd",
+        "tests::verkeerde_snapshot_hash_wordt_voor_de_bewerking_geweigerd",
+        "tests::volledige_voorbereiding_behoudt_bron_en_bindt_het_antwoord"
+      ],
+      "kandidaat": [
+        "bronspiegel::encodercachecontroles::cachegewicht_wordt_geteld_en_na_afgekeurde_vector_vrijgegeven",
+        "bronspiegel::tests::bericht_rondgang_is_streng_en_een_lege_spiegel_vraagt_hersynchronisatie",
+        "bronspiegel::tests::bevestigde_invoer_en_verwijdering_komen_met_een_kleine_delta_mee",
+        "bronspiegel::tests::bewaart_de_bron_en_niet_het_voorstel",
+        "bronspiegel::tests::bijgehouden_invoer_blijft_gelijk_aan_de_bestaande_volledige_route",
+        "bronspiegel::tests::dezelfde_klokken_met_andere_tekst_bevestigen_geen_voorstel",
+        "bronspiegel::tests::een_delta_met_ontbrekende_voorganger_wordt_niet_bevestigd",
+        "bronspiegel::tests::een_verkeerde_vector_promoveert_ook_een_exact_voorstel_niet",
+        "bronspiegel::tests::exact_bevestigde_voorstellen_zijn_gelijk_aan_steeds_volledig_reconstrueren",
+        "bronspiegel::tests::geweigerde_bewerking_of_verkeerde_hash_verandert_de_spiegel_niet",
+        "bronspiegel::tests::onbekende_basis_of_een_andere_eigenaar_vraagt_een_volledige_bron",
+        "bronspiegel::tests::synchronisatie_behoudt_meerdere_clientidentiteiten",
+        "bronspiegel::tests::verkeerde_of_misvormde_bronvector_wordt_niet_bevestigd",
+        "bronspiegel::tests::volgende_delta_bevat_alleen_werkelijk_overgenomen_invoer",
+        "bronspiegel::tests::volledige_hersynchronisatie_vervangt_de_bron_zonder_oude_voorstellen",
+        "bronvoorraad::tests::afzonderlijke_documentwerkers_blijven_overdraagbaar_en_fouten_geisoleerd",
+        "bronvoorraad::tests::bronnen_zijn_aan_het_werkelijke_venster_gebonden",
+        "bronvoorraad::tests::een_bron_boven_het_geheugenbudget_blijft_niet_bewaard",
+        "bronvoorraad::tests::minst_gebruikte_bron_wordt_verdrongen_en_vraagt_een_volledige_bron",
+        "bronvoorraad::tests::ook_een_groot_nog_niet_overgenomen_voorstel_verdringt_de_replica",
+        "bronvoorraad::tests::sluiten_vergeet_alleen_de_eigen_documenten",
+        "hostjournaal::proef::standaard_blijft_uit_en_opening_is_expliciet",
+        "hostjournaal::proef::standaardbouw_weigert_ook_een_expliciete_aanvraag",
+        "tekst::tests::lege_tekst_en_alineagrenzen_worden_zonder_bronmutatie_geweigerd",
+        "tekst::tests::ongeldige_bron_of_cursor_levert_geen_invoerantwoord_op",
+        "tekst::tests::unicode_invoer_is_brongebonden_en_wijzigt_de_levende_bron_niet",
+        "tests::late_tekstfout_levert_geen_gedeeltelijk_antwoord_of_bronmutatie",
+        "tests::ongeldige_base64_of_onuitwisselbare_replicacode_wordt_geweigerd",
+        "tests::opdracht_zonder_bronbinding_of_met_andere_schema_wordt_geweigerd",
+        "tests::verkeerde_snapshot_hash_wordt_voor_de_bewerking_geweigerd",
+        "tests::volledige_voorbereiding_behoudt_bron_en_bindt_het_antwoord"
+      ]
+    }
+  },
+  "broncontrole": {
+    "broncontroles_groen": true,
+    "varianten": 2,
+    "gewijzigde_bestanden": 4,
+    "Rust_uitgevoerd": false,
+    "byte_vector_pending_geheugen_gedrag_bewezen": false
+  },
+  "behoud": {
+    "geslaagd": true,
+    "referenties_exact": 132,
+    "standaarddist_byte_mode_mtime": 529,
+    "SDK_exact_aan_U": true,
+    "productbron_exact_aan_geteste_U": true,
+    "vendor_kern_exact": true,
+    "geen_productcode_of_build_gewijzigd": true
+  },
+  "eerdere_pogingen": [
+    {
+      "pad": ".local/integratiecontrole/encodercache-actueel/toetspogingen/1796436088447327743/rapport.json",
+      "rapport": {
+        "Rust_uitgevoerd": false,
+        "geslaagd": false,
+        "vrije_bytes": 351940608,
+        "minimum_bytes": 4294967296,
+        "logs": [],
+        "status": "niet_gestart_onvoldoende_vrije_ruimte"
+      }
+    },
+    {
+      "pad": ".local/integratiecontrole/encodercache-actueel/toetspogingen/1796436196578790683/rapport.json",
+      "rapport": {
+        "Rust_uitgevoerd": false,
+        "geslaagd": false,
+        "vrije_bytes": 351035392,
+        "minimum_bytes": 4294967296,
+        "logs": [],
+        "status": "niet_gestart_onvoldoende_vrije_ruimte"
+      }
+    },
+    {
+      "pad": ".local/integratiecontrole/encodercache-actueel/toetspogingen/1796627454251305852/rapport.json",
+      "rapport": {
+        "Rust_uitgevoerd": true,
+        "geslaagd": false,
+        "vrije_bytes": 7756914688,
+        "minimum_bytes": 4294967296,
+        "logs": [
+          {
+            "naam": "basis-lijst",
+            "code": 101
+          }
+        ],
+        "status": "afgekeurd",
+        "fout": "RuntimeError('Afgekeurd: basis-lijst')"
+      }
+    },
+    {
+      "pad": ".local/integratiecontrole/encodercache-actueel/toetspogingen/1796631086560776267/rapport.json",
+      "rapport": {
+        "Rust_uitgevoerd": true,
+        "geslaagd": false,
+        "vrije_bytes": 7258935296,
+        "minimum_bytes": 4294967296,
+        "logs": [
+          {
+            "naam": "basis-lijst",
+            "code": 0
+          },
+          {
+            "naam": "basis-regressies",
+            "code": 0
+          },
+          {
+            "naam": "basis-encoder",
+            "code": 101
+          }
+        ],
+        "status": "afgekeurd",
+        "fout": "RuntimeError('Afgekeurd: basis-encoder')"
+      }
+    },
+    {
+      "pad": ".local/integratiecontrole/encodercache-actueel-werkruimte/toetspogingen/1796631524755794167/rapport.json",
+      "rapport": {
+        "Rust_uitgevoerd": true,
+        "geslaagd": false,
+        "vrije_bytes": 7036272640,
+        "minimum_bytes": 4294967296,
+        "logs": [
+          {
+            "naam": "basis-lijst",
+            "code": 101
+          }
+        ],
+        "status": "afgekeurd",
+        "fout": "RuntimeError('Afgekeurd: basis-lijst')"
+      }
+    },
+    {
+      "pad": ".local/integratiecontrole/encodercache-actueel-werkruimte-v2/toetspogingen/1796631572266536732/rapport.json",
+      "rapport": {
+        "Rust_uitgevoerd": true,
+        "geslaagd": false,
+        "vrije_bytes": 7000252416,
+        "minimum_bytes": 4294967296,
+        "logs": [
+          {
+            "naam": "basis-lijst",
+            "code": 0
+          },
+          {
+            "naam": "basis-regressies",
+            "code": 0
+          },
+          {
+            "naam": "basis-encoder",
+            "code": 101
+          }
+        ],
+        "status": "afgekeurd",
+        "fout": "RuntimeError('Afgekeurd: basis-encoder')"
+      }
+    }
+  ],
+  "opstelling": {
+    "kandidaatpatch_exact_aan_voorbereiding": true,
+    "locks_varianten_bytegelijk": true,
+    "oude_pakketten": 106,
+    "nieuwe_pakketten": 115,
+    "oude_versies_checksums_behouden": true,
+    "fixtures_pakketarchief_exact": 4,
+    "targets": "Bestaande afzonderlijke basis/kandidaat-targetmappen via één lokale symlink hergebruikt; opdrachten uitsluitend na elkaar, geen cachekopie of verwijdering."
+  },
+  "fixture_herkomst": {
+    "native_lock_sha256": "337fc0f92e77f3e94a33b5ef5b6d9b79b9c8b28f07c3fdaac772dddadc4b97e7",
+    "fixtures": [
+      {
+        "fixture": "vendor/ooxml-text/tests/fonts/LiberationSans-Regular.ttf",
+        "bron_sha256": "76d04c18ea243f426b7de1f3ad208e927008f961dc5945e5aad352d0dfde8ee8",
+        "pakket": "betteroffice-ooxml-text",
+        "versie": "0.5.1",
+        "crate_sha256": "58e2643a78ac71b4f430000c8c8d9be9596349f40cf33fdb8804fbbd730380d4",
+        "exact_aan_gecontroleerd_pakketarchief": true
+      },
+      {
+        "fixture": "vendor/docx-raster/tests/assets/Carlito-Regular.ttf",
+        "bron_sha256": "f6418f708baede9789daef5d458c0f53d2a888af9820e8062934e504fedc6595",
+        "pakket": "betteroffice-docx-raster",
+        "versie": "0.5.1",
+        "crate_sha256": "4b1b32e9d7051b3809b86cd806f55d345c790ce490fb61b380b19a6564996ace",
+        "exact_aan_gecontroleerd_pakketarchief": true
+      },
+      {
+        "fixture": "vendor/betteroffice-docx/tests/corpus/fixtures/wordprocessingml-comprehensive.docx",
+        "bron_sha256": "4182b66416dbfadc561f049423dc3c1eeda7e7a9abc27a02120e9a3878977890",
+        "pakket": "betteroffice-docx",
+        "versie": "0.5.1",
+        "crate_sha256": "1e746278125455602f8b79080fff9aa37340ec480cdb86f723bea2eeb1975cec",
+        "exact_aan_gecontroleerd_pakketarchief": true
+      },
+      {
+        "fixture": "apps/demo/public/betteroffice-demo.docx",
+        "bron_sha256": "5b272a248fe899d3b90259297dc20158b1bdfc7c0e1d653c7e29985869e17c51",
+        "pakket": "betteroffice-docx",
+        "versie": "0.5.1",
+        "crate_sha256": "1e746278125455602f8b79080fff9aa37340ec480cdb86f723bea2eeb1975cec",
+        "exact_aan_gecontroleerd_pakketarchief": true
+      }
+    ]
+  },
+  "omgeving": {
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)\nbinary: rustc\ncommit-hash: 48a229ceaefd4985c50990b14116b6d856af0985\ncommit-date: 2026-09-01\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.1\nLLVM version: 22.1.8\n",
+    "cargo": "cargo 1.98.1 (797e8a9bc 2026-08-05)\n",
+    "profiel": "release",
+    "features": "standaard, geen writer-bronjournaal aangevraagd",
+    "netwerk_testopdrachten": "offline",
+    "parallelle_bouwtaken": 2
+  },
+  "setup": "Eerste poging miste encoding_rs 0.8.43 offline; afzonderlijke locked fetch, herhaling offline. Volgende poging onderbroken tijdens compilatie. Daarna 30 basis-librarytests groen, maar kern geen workspace-lid. Nieuwe kopie met workspace-lid eiste eigen lockresolutie vóór hashing; alle 106 oude versies/checksums behouden, negen pakketten toegevoegd voor testafhankelijkheden. Vervolgens 30 basis-librarytests groen; kern-testbuild miste vier include_bytes-fixtures. Derde nieuwe kopie heeft die vier bytegelijk aan pakketarchieven met native-lockchecksums. Alle negatieve logs bewaard; kandidaatpatch bytegelijk aan 5 december.",
+  "gedragsscope": "Alle office-writer-plakken-librarytests, bestaande deterministic::tests-selectie, één extra cachegewicht/vrijgaveproef en 57 exacte opgenomen native aanvragen per variant. Byteketen vergelijkt delta, basis, vector en caret met opname en tussen varianten; Interne resultaatenvelop schema1 genormaliseerd naar native schema2 en basis/bronvector uitgepakt; preparationMs verwijderd. Geen claim over bytegelijke volledige JSON-enveloppen of transport.",
+  "niet_gecontroleerd": [
+    "rechtstreekse brede cached-encodergevallen met pending updates/deletions, cachecollisies en herhaalde mutaties",
+    "harde proces-RSS-grens of geheugenlek/duurproef",
+    "actuele Tauri-desktop, frontend, visuele vergelijking en fysieke invoervertraging",
+    "volledige kernsuite, frontendtests, TypeScript en productbuild",
+    "Windows, macOS, andere edities en journaalfeature"
+  ],
+  "nieuwe_private_Rust_CLI_bouw": true,
+  "nieuwe_desktopbouw": false,
+  "productwijziging": false,
+  "snelheidsacceptatie": false,
+  "issue_of_migratiegebied_voltooid": false,
+  "bewijsarchief": {
+    "pad": "docs/tests/2026-12-07-writer-encodercache-actueel-uitvoering-bronnen.tar.gz",
+    "sha256": "199fba5d514b52cdb38c75e15b523ee9073c2e6901a8cc9b4ec12cc2a0917444",
+    "bytes": 1597470,
+    "bestanden": 81,
+    "niet_ingesloten": "Cargo-targets en binaries; volledige variantbronnen en gedeelde gehashte lokale dependencies blijven vereist voor herbouwen."
+  },
+  "vervolg": "Rechtstreekse cache-encoderregressies voor bytes/vector/pending/collisies/gewicht uitbreiden in een nieuwe afzonderlijke kandidaat; daarna pas geïsoleerde desktopvergelijking. Ernstige Writer-lag/selectieteller blijven open; Database laatst."
+}

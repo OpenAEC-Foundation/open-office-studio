@@ -1,6 +1,6 @@
 """Maak twee geïsoleerde actuele proefkopieën; historische pinnen blijven behouden."""
 from pathlib import Path
-import hashlib,importlib.util,json,shutil,tomllib,sys,difflib
+import hashlib,importlib.util,json,shutil,tomllib,sys,difflib,subprocess
 ROOT=Path(__file__).resolve().parent;REPO=ROOT.parents[2]
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 def afhankelijkheden():
@@ -15,13 +15,26 @@ def bereid(uit):
  pins={str(f.relative_to(REPO)):sha(f)for f in [hist/'voorbereiden.py',hist/'cachecontroles.rs',hist.parent/'writer-encodercache/cache.rs',hist.parent/'writer-invoerfasen/src/main.rs',hist.parent/'writer-invoerfasen/Cargo.lock']}
  # Gebruik alleen de zuivere transformaties, nooit de historische bereid()/bouwen().
  wp=tomllib.loads((REPO/'native/Cargo.toml').read_text())['workspace'];uit.mkdir(parents=True)
- bewijs={'basis_bestanden':{},'historische_pinnen':pins,'varianten':{},'productwijziging':False}
+ bewijs={'basis_bestanden':{},'historische_pinnen':pins,'varianten':{},'testfixtures':{},'productwijziging':False}
+ # De kern-testbuild compileert ook niet-geselecteerde tests met include_bytes!.
+ # Gebruik hun gelijknamige fixtures uit de lokale pakketbron, geen vervangers.
+ fixtures=[
+  ('betteroffice-ooxml-text','tests/fonts/LiberationSans-Regular.ttf','vendor/ooxml-text/tests/fonts/LiberationSans-Regular.ttf'),
+  ('betteroffice-docx-raster','tests/assets/Carlito-Regular.ttf','vendor/docx-raster/tests/assets/Carlito-Regular.ttf'),
+  ('betteroffice-docx','tests/corpus/fixtures/wordprocessingml-comprehensive.docx','vendor/betteroffice-docx/tests/corpus/fixtures/wordprocessingml-comprehensive.docx'),
+  ('betteroffice-docx','tests/corpus/fixtures/betteroffice-demo.docx','apps/demo/public/betteroffice-demo.docx')]
+ for pakket,rel,doelpad in fixtures:
+  gevonden=list((Path.home()/'.cargo/registry/src').glob('*/'+pakket+'-0.5.1/'+rel))
+  if len(gevonden)!=1:raise RuntimeError('Testfixture ontbreekt of is niet eenduidig: '+pakket+'/'+rel)
+  bewijs['testfixtures'][doelpad]={'bron':str(gevonden[0]),'sha256':sha(gevonden[0])}
  for naam in ['basis','kandidaat']:
   doel=uit/naam;doel.mkdir()
   for bron,rel in [(REPO/'native/vendor/docx-edit','vendor/docx-edit'),(REPO/'native/crates/office-writer-plakken','vendor/office-writer-plakken')]:
    shutil.copytree(bron,doel/rel)
    for f in bron.rglob('*'):
     if f.is_file():bewijs['basis_bestanden'][str(f.relative_to(REPO))]=sha(f)
+  for rel,v in bewijs['testfixtures'].items():
+   f=doel/rel;f.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(v['bron'],f)
   manifest=doel/'vendor/office-writer-plakken/Cargo.toml';tekst=manifest.read_text()
   for groep in ['package','dependencies']:
    for k,v in wp[groep].items():
@@ -42,6 +55,7 @@ version = "0.1.0"
 edition = "2024"
 publish = false
 [workspace]
+members = ["vendor/docx-edit"]
 [[bin]]
 name = "office-writer-invoerprofiel"
 path = "src/main.rs"
@@ -56,6 +70,15 @@ codegen-units = 8
 betteroffice-docx-edit = { path = "vendor/docx-edit" }
 '''+f'betteroffice-docx-parse = {{ path = {json.dumps(str(REPO/"native/vendor/docx-parse"))} }}\nyrs = {{ path = {json.dumps(str(REPO/"native/vendor/yrs"))} }}\n'
   (doel/'Cargo.toml').write_text(cargo);(doel/'src').mkdir();shutil.copy2(hist.parent/'writer-invoerfasen/src/main.rs',doel/'src/main.rs');shutil.copy2(hist.parent/'writer-invoerfasen/Cargo.lock',doel/'Cargo.lock')
+  # Workspace-testafhankelijkheden horen vóór het vastzetten van bronhashes
+  # in het eigen lockbestand. Bestaande pakketversies blijven vastgezet.
+  vast=tomllib.loads((doel/'Cargo.lock').read_text())['package']
+  opdracht=[str(Path.home()/'.cargo/bin/cargo'),'metadata','--offline','--format-version','1','--manifest-path',str(doel/'Cargo.toml')]
+  with (uit/('resolutie-'+naam+'.log')).open('w') as log:
+   subprocess.run(opdracht,stdout=log,stderr=subprocess.STDOUT,check=True)
+  actueel=tomllib.loads((doel/'Cargo.lock').read_text())['package']
+  sleutels=lambda pakketten:{(x['name'],x['version'],x.get('source')):x.get('checksum')for x in pakketten}
+  assert sleutels(vast).items()<=sleutels(actueel).items(),'Bestaande lockversies gewijzigd'
   bewijs['varianten'][naam]={str(f.relative_to(doel)):sha(f)for f in doel.rglob('*')if f.is_file()}
  veranderingen=[];patch=[]
  for n,h in bewijs['varianten']['basis'].items():

@@ -1,4 +1,64 @@
-# Encodercache tegen actuele bron: voorbereiding
+# Encodercache tegen actuele bron
+
+## Uitvoering op 7 december
+
+De opstelling is hersteld zonder de kandidaatpatch te veranderen. De kern is nu
+workspace-lid zodat Cargo de librarytests ervan kan uitvoeren. De eigen locks
+worden offline opgelost vóór het vastzetten van bronhashes: alle 106 bestaande
+pakketversies/checksums behouden, negen pakketten toegevoegd voor de uitgebreide
+workspace-resolutie. Beide variantlocks zijn bytegelijk. Dit verandert geen
+productlock of historische pin.
+
+De kern-testbuild compileert ook niet-geselecteerde tests met include_bytes!.
+Vier ontbrekende fixtures worden op de verwachte paden gekopieerd uit lokale
+pakketbronnen van versie 0.5.1. Hun bytes zijn apart vergeleken met pakketarchieven
+waarvan de checksums exact aan native/Cargo.lock zijn. De fixtures en hun bronnen
+zijn gehasht; beide varianten bevatten dezelfde bestanden. Voorbereiden vereist
+die lokale pakketbronnen. Een ontbrekende of dubbelzinnige bron stopt de proef.
+
+Echte Linux x86_64-releaseproeven met --locked --offline zijn groen:
+30 ongefilterde office-writer-plakken-librarytests in basis en 31 in kandidaat.
+De kandidaat behoudt alle 30 testnamen en voegt precies de proef voor
+cachegewicht/vrijgave na afgewezen vector toe. In beide varianten zijn alle
+11 deterministic::tests groen; 973 andere kern-librarytests zijn uitgefilterd.
+Geen volledige kernsuite uitgevoerd.
+
+Beide protocolbinaries verwerken dezelfde 57 opgenomen native aanvragen met
+samen 1052 ASCII-tekens. Delta, basis, vector en caret zijn exact aan de opname
+en tussen varianten. De interne resultaatenvelop schema1 wordt uitgepakt en
+naar native schema2 genormaliseerd; preparationMs wordt verwijderd. Dit is geen
+bytegelijkheid van de volledige JSON-envelop of transportacceptatie. De
+bewijsverzamelaar herhaalt de veldvergelijking zelfstandig.
+
+De eerste offline poging miste encoding_rs 0.8.43; één locked fetch haalde die
+versie op. De volgende beurt werd tijdens compilatie onderbroken. Daarna zijn
+achtereenvolgens de ontbrekende workspace-inschrijving, lockresolutie en vier
+fixtures vastgesteld. Alle negatieve logs en eerdere bronkopieën zijn behouden;
+elke herstelstap gebruikte een nieuwe map. De uiteindelijke map is
+.local/integratiecontrole/encodercache-actueel-werkruimte-v3. Afzonderlijke
+basis/kandidaat-targets zijn via een lokale symlink hergebruikt, uitsluitend na
+elkaar. Geen caches, referenties of gebruikersdocumenten verwijderd.
+
+Drie Python-syntaxcontroles opnieuw groen; bestaande uitvoermap geweigerd met
+ongewijzigd bronmanifest. De negen eerdere Python-tests zijn niet herhaald.
+Bron-/fixturehashes en oorspronkelijke guards blijven exact gecontroleerd.
+Alle 132 oude desktopbinaries, standaarddist 529 byte/mode/mtime, SDK/productbron
+en vendorkern behouden. Nieuwe private CLI-binaries zijn geen desktopbuild.
+
+Nog open: rechtstreekse cached-encodergevallen met pending updates/deletions,
+collisies, herhaalde mutaties en cachetreffers; een harde RSS-grens of duurproef
+is niet bewezen. De bestaande encoderselectie bewijst dit niet voor de cache.
+Geen actuele Tauri-/frontend-/visuele-/snelheidsacceptatie, volledige Rust-suite,
+frontendtests, TypeScript, Windows/macOS, andere edities of journaalfeature.
+Geen productwijziging/promotie of issue/migratiegebied voltooid.
+
+Zie het [uitvoeringsverslag](../../../docs/tests/2026-12-07-writer-encodercache-actueel-uitvoering.json).
+Volgende stap: die directe cachegevallen in een nieuwe afzonderlijke kandidaat
+toetsen; daarna pas een geïsoleerde desktopvergelijking. Ernstige Writer-lag en
+selectieteller blijven open; Database laatst.
+
+## Eerdere voorbereiding op 5 december (historisch)
+
 
 Twee afzonderlijke kopieën van actuele docx-edit en office-writer-plakken,
 zonder productwijziging. De historische zuivere transformatiefuncties worden
