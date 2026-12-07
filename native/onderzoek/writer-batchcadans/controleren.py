@@ -56,6 +56,11 @@ def controleer(root, nummer):
         assert beeld.size == (1440, 1000)
         assert hashlib.sha256(beeld.convert("RGB").crop(vak).tobytes()).hexdigest() == DOCUMENTCROP_SHA
 
+    return {**meet_wachtrij(mapje, verslag), "documentcrop_rgb_exact": True, "undo_groepen": verslag["undo_groepen"]}
+
+
+def meet_wachtrij(mapje, verslag):
+    tekst = verslag["invoer"]
     opname = lees(mapje / "wachtrij-invoer.json")
     batches = opname["batches"]
     rust = verslag["rust_invoermeting"]
@@ -109,7 +114,6 @@ def controleer(root, nummer):
         "fontvragen_per_mutatievenster_histogram": dict(fonts_per_mutatie),
         "piek_onbeantwoorde_fontvragen": piek, "fontvraag_tot_ontvangen_antwoord_ms": bereik(wachttijden),
         "frameantwoorden_tov_laatste_mutatie_ms": frames,
-        "documentcrop_rgb_exact": True, "undo_groepen": verslag["undo_groepen"],
     }
 
 

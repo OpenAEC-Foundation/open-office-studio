@@ -21,6 +21,22 @@ def sha(pad):
     return hashlib.sha256(pad.read_bytes()).hexdigest()
 
 
+def omgeving(meta):
+    hulp = LOKAAL / "font-rij-native/gereedschap/uitgepakt/usr"
+    env = {**os.environ, "PATH": f"{hulp}/bin:/usr/bin:/bin",
+           "LD_LIBRARY_PATH": str(hulp / "lib/x86_64-linux-gnu"),
+           "GDK_SCALE": "1", "GDK_DPI_SCALE": "1", "OFFICE_FRAMEBASIS_RESET": "0",
+           "OFFICE_MUTATIE": "0", "OFFICE_NAV_VARIANT": "E", "OFFICE_E_PROFIEL": "0",
+           "OFFICE_RENDER_TELLERS": "0", "OFFICE_WACHTRIJ_PROBE": "1", "OFFICE_PRIVATE_OPT_IN": "0"}
+    for naam in ("OFFICE_TEST_JOURNAAL", "OFFICE_DOM_KLIK"):
+        env.pop(naam, None)
+    for rol in ("main", "editors", "kern", "worker"):
+        env["OFFICE_VERWACHT_" + rol.upper()] = meta[rol]["sha256"]
+    for rol in ("main", "editors"):
+        env["OFFICE_" + rol.upper() + "_PAD"] = meta[rol]["pad"]
+    return env
+
+
 def meten():
     programma = BOUW / "open-office-studio-basis"
     assert sha(programma) == BASIS_SHA
@@ -36,18 +52,7 @@ def meten():
         "(() => {const ijking = " + origineel + ";\n" + uitbreiding + ";\nreturn ijking;})()"
     )
     meta = json.loads((LOKAAL / "native-workerbinding/bronbundel.json").read_text())
-    hulp = LOKAAL / "font-rij-native/gereedschap/uitgepakt/usr"
-    env = {**os.environ, "PATH": f"{hulp}/bin:/usr/bin:/bin",
-           "LD_LIBRARY_PATH": str(hulp / "lib/x86_64-linux-gnu"),
-           "GDK_SCALE": "1", "GDK_DPI_SCALE": "1", "OFFICE_FRAMEBASIS_RESET": "0",
-           "OFFICE_MUTATIE": "0", "OFFICE_NAV_VARIANT": "E", "OFFICE_E_PROFIEL": "0",
-           "OFFICE_RENDER_TELLERS": "0", "OFFICE_WACHTRIJ_PROBE": "1", "OFFICE_PRIVATE_OPT_IN": "0"}
-    for naam in ("OFFICE_TEST_JOURNAAL", "OFFICE_DOM_KLIK"):
-        env.pop(naam, None)
-    for rol in ("main", "editors", "kern", "worker"):
-        env["OFFICE_VERWACHT_" + rol.upper()] = meta[rol]["sha256"]
-    for rol in ("main", "editors"):
-        env["OFFICE_" + rol.upper() + "_PAD"] = meta[rol]["pad"]
+    env = omgeving(meta)
     for nummer in ("1", "2"):
         with (poging / (nummer + ".log")).open("w") as log:
             subprocess.run([sys.executable, str(poging / "proef.py"), "--programma", str(programma),
