@@ -84,14 +84,13 @@ import {
   bewaarCaldavAccounts,
   bewaarWachtrij,
   haalAfspraken,
+  verversKalender,
   haalItem,
   inWachtrij,
   leesCaldavAccounts,
   leesWachtrij,
   metBron,
   metItem,
-  metKalender,
-  metWachtrij,
   schrijf,
   stuurViaSchil,
   syncBewerkingen,
@@ -433,7 +432,7 @@ export default function Agenda(props: AgendaProps) {
     const bereik = { van: plusDagen(getoond.current.van, -183), tot: plusDagen(getoond.current.tot, 366) };
     setBezig((b) => [...b, id]);
     try {
-      const vanServer = await haalAfspraken(stuurViaSchil, account, k, bereik);
+      const inhoud = await haalAfspraken(stuurViaSchil, account, k, bereik);
       // Tijdens het ophalen ontkoppeld: niets terugzetten.
       if (!kalendersRef.current.some((x) => x.id === id)) return;
       // Intussen is er iets gewijzigd: eerst dat schrijven, dan opnieuw ophalen.
@@ -442,9 +441,9 @@ export default function Agenda(props: AgendaProps) {
       // Wat nog in de wachtrij staat, gaat voor: ophalen overschrijft het niet.
       const rij = rijVan(id);
       const wacht = new Set(rij.map((b) => b.uid));
-      for (const a of vanServer) if (a.bron && !wacht.has(a.id.split("#")[0])) versies.current.set(a.bron.href, a.bron.etag ?? "");
+      for (const a of inhoud.afspraken) if (a.bron && !wacht.has(a.id.split("#")[0])) versies.current.set(a.bron.href, a.bron.etag ?? "");
       opgehaald.current[id] = { van: bereik.van.getTime(), tot: bereik.tot.getTime() };
-      zetStil((l) => metKalender(l, id, metWachtrij(vanServer, rij)));
+      zetStil(l => verversKalender(l, id, inhoud, rij));
       // De server is er weer: wat nog wachtte, gaat er nu heen.
       if (rij.length) await leegWachtrij(id);
     } catch (fout) {

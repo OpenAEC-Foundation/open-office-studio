@@ -25,6 +25,7 @@ import { leesAlleAlineas } from "../tekst/gedeeld/engine";
 import { ontbrekendeStijl } from "../tekst/stijlen/model";
 import { metHeleAlinea } from "../tekst/stijlen/toepassen";
 import { tabelInvoegen } from "../tekst/tabel/opdrachten";
+import { knipTekst } from "../tekst/bewerken/knippen";
 import { leesPlakTekst } from "../tekst/bewerken/plakopties";
 import { leesKlembordTekst } from "../klembord";
 import { hoofdletterVervangingen } from "../tekst/bewerken/hoofdletters";
@@ -158,17 +159,12 @@ export function useTekstOpdrachten({
       const ref = editor();
       ref.focus();
       const selectie = ref.getSelectionInfo()?.selectedText ?? "";
-      // De engine vult het klembord bij 'copy' (met opmaak); knippen = kopiëren + wissen.
-      if (document.execCommand("copy")) {
-        if (soort === "cut" && selectie) ref.getEditorRef()?.deleteSelection();
+      if (soort === "cut") {
+        if (selectie && !knipTekst(ref)) meld(t("writer.errors.clipboardUnavailable", { shortcut: "Ctrl+X" }));
         return;
       }
-      if (!selectie) return;
-      void navigator.clipboard
-        .writeText(selectie)
-        .then(() => {
-          if (soort === "cut") ref.getEditorRef()?.deleteSelection();
-        })
+      if (document.execCommand("copy") || !selectie) return;
+      void navigator.clipboard.writeText(selectie)
         .catch(() => meld(t("writer.errors.clipboardUnavailable", { shortcut: "Ctrl+C" })));
     } catch (error) {
       fout(error);

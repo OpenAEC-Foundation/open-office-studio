@@ -58,6 +58,11 @@ export function verbindKamer(
         meld({ status: "geweigerd", reden: "version" });
         return;
       }
+      if (gevonden && gevonden.recht !== "lezen" && gevonden.recht !== "schrijven") {
+        gevonden.stop();
+        meld({ status: "geweigerd", reden: "unavailable" });
+        return;
+      }
       kamer = gevonden;
       meld(kamer ? { status: "samen", kamer, clientId: nieuweClientId() } : { status: "alleen" });
     }).catch(() => {
@@ -70,14 +75,16 @@ export function verbindKamer(
 export function useSamen(naam: string, soort: SamenSoort, id?: string): SamenStand {
   const host = docsHost();
   const samen = host ? (id ? host.samen : undefined) : officeHost()?.samen;
-  const sleutel = id ?? naam;
-  const [antwoord, zet] = useState<{ sleutel: string; stand: SamenStand } | null>(null);
+  const [antwoord, zet] = useState<{
+    samen: HostSamen; naam: string; soort: SamenSoort; id?: string; stand: SamenStand;
+  } | null>(null);
   useEffect(() => {
     if (!samen) return;
-    return verbindKamer(samen, naam, soort, id, stand => zet({ sleutel, stand }));
-  }, [samen, sleutel, naam, id, soort]);
+    return verbindKamer(samen, naam, soort, id, stand => zet({ samen, naam, soort, id, stand }));
+  }, [samen, naam, id, soort]);
   if (!samen) return { status: "alleen" };
-  return antwoord?.sleutel === sleutel ? antwoord.stand : { status: "wachten" };
+  return antwoord?.samen === samen && antwoord.naam === naam && antwoord.soort === soort && antwoord.id === id
+    ? antwoord.stand : { status: "wachten" };
 }
 
 export interface SamenVerbinding {

@@ -54,6 +54,7 @@ import {
 } from "./kwast";
 import { puntStap, volgendeGrootte } from "./groottereeks";
 import { tabKeuze } from "./tabtoets";
+import { knipTekst } from "./knippen";
 import { kopieerTekstHtml } from "./kopieerTekst";
 import { voegTabIn } from "./tabInvoegen";
 import { leesSelectie } from "../editor";
@@ -476,8 +477,22 @@ export function TekstBewerken({
       const html = kopieerTekstHtml(sessie, bereik.range, tekst);
       if (html) data.setData("text/html", html);
     };
+    const knippen = (e: KeyboardEvent) => {
+      if (!past("Ctrl+X", e) || !recent.current.bewerkbaar) return;
+      if (!(e.target instanceof HTMLElement) || !e.target.classList.contains("paged-editor__yrs-input")) return;
+      const ref = api();
+      if (!ref || huidigBereik(ref)?.leeg !== false) return;
+      if (knipTekst(ref)) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    };
     window.addEventListener("copy", kopieren);
-    return () => window.removeEventListener("copy", kopieren);
+    window.addEventListener("keydown", knippen, true);
+    return () => {
+      window.removeEventListener("copy", kopieren);
+      window.removeEventListener("keydown", knippen, true);
+    };
   }, [zichtbaar]);
 
   // --- Plakken en plakopties ----------------------------------------------
