@@ -1,0 +1,124 @@
+{
+  "datum": "2026-12-07",
+  "basis_commit": "42ebd5522b5a317c603ba0b8f3ba0bbed8b87dd5",
+  "Rust_tests_groen": true,
+  "omgeving": {
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)\nbinary: rustc\ncommit-hash: 48a229ceaefd4985c50990b14116b6d856af0985\ncommit-date: 2026-09-01\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.1\nLLVM version: 22.1.8\n",
+    "profiel": "release",
+    "features": "Workspace-standaard en testafhankelijkheden; geen writer-bronjournaal aangevraagd. Geen Wasm-runtimeproef.",
+    "opdrachten": "locked/offline, twee bouwtaken; uitsluitend na elkaar"
+  },
+  "uitvoering": {
+    "geslaagd": true,
+    "Rust_tests_groen": true,
+    "vrije_bytes": 5914324992,
+    "minimum_bytes": 4294967296,
+    "opdrachten": [
+      {
+        "naam": "lijst",
+        "code": 0
+      },
+      {
+        "naam": "regressies",
+        "code": 0
+      }
+    ],
+    "status": "directe_cache_en_encoderselectie_groen",
+    "testnamen": [
+      "deterministic::cacheproeven_direct::begrensde_collisies_vallen_terug",
+      "deterministic::cacheproeven_direct::nul_kleine_volle_en_te_grote_waarden",
+      "deterministic::cacheproeven_direct::pending_deletions_behouden_bytes_en_vector",
+      "deterministic::cacheproeven_direct::pending_updates_behouden_bytes_en_vector",
+      "deterministic::cacheproeven_direct::sterke_eigenaar_wordt_vrijgegeven",
+      "deterministic::cacheproeven_direct::twee_replicas_mutaties_en_externe_updates",
+      "deterministic::cacheproeven_direct::waarden_en_json_modus_blijven_exact",
+      "deterministic::sorteringproeven::sleutelvolgorde_behoudt_de_vastgelegde_any_en_json_bytes",
+      "deterministic::tests::counting_encoder_matches_every_v1_field",
+      "deterministic::tests::declared_root_sequences_have_no_fork_length_even_after_deletion",
+      "deterministic::tests::deeply_nested_json_takes_the_exact_proof",
+      "deterministic::tests::empty_update_preserves_integrated_state",
+      "deterministic::tests::json_stability_matches_deterministic_any_bytes",
+      "deterministic::tests::non_json_map_values_preserve_exact_fork_lengths",
+      "deterministic::tests::pending_updates_and_deletions_have_no_proven_length",
+      "deterministic::tests::retained_deleted_content_has_no_fork_length",
+      "deterministic::tests::state_lengths_cover_text_attributes_comments_and_embeds",
+      "deterministic::tests::unstable_embeds_have_no_fork_length",
+      "deterministic::tests::unstable_format_values_have_no_fork_length_in_any_story_or_paragraph"
+    ],
+    "directe_tests": 7,
+    "bestaande_encoderselectie": 12,
+    "uitgefilterd": 972
+  },
+  "testbinary": {
+    "pad": "/home/aia01/Documenten/GitHub/Open-Office-Studio-integratie-2026-11-06/.local/integratiecontrole/encodercache-actueel/targets/kandidaat/release/deps/docx_edit-817285e308ee3e1e",
+    "sha256": "81446e1c5ad0b2d43efa5ce319ef43e0f38db1ce3b4294fff9d5d1b56ed07ec2"
+  },
+  "bronbinding": {
+    "vorig_manifest_sha256": "c98973f36756388cb75f62b1b0c362ce88242e0832ffb57bc6716fa56e5d05ae",
+    "vorige_kandidaat_prefix_sha256": "ed2cd956727aab9bda023be24f11662eaf26fff561212acb4a58146635f07623",
+    "testbron": "native/onderzoek/writer-encodercache-direct/regressies.rs",
+    "testbron_sha256": "4a21184ddf8661c05488c2df0974d0ee26bd81e5d11ddc3d6099194537f5ff2c",
+    "tests": 7,
+    "productcode_gewijzigd": false
+  },
+  "basis_en_impl_prefix_exact_aan_vorige_kandidaat": true,
+  "enige_wijziging_kandidaat": "Eén toegevoegde cfg(test)-module, implementatie en oude tests bytegelijk behouden.",
+  "gedrag": [
+    "Any/JSON-modus en COW-mutatie exact aan normale DeterministicEncoderV1 zonder cache, met echte treffers",
+    "nul/kleine/volle limiet en te grote waarde: bytes exact en geteld gewicht begrensd",
+    "17 echte botsers op dezelfde startplek in 32 plaatsen: begrensde terugval na 16, overige plekken nog leeg; bestaande treffers behouden",
+    "sterke Arc-eigenaar blijft tijdens cacheleven bestaan en is na cache-drop vrijgegeven",
+    "20 mutatiecycli, verwijderingen, externe update, twee gescheiden replica-eigenaren en koude cache: snapshots/vector/epoch onveranderd door encoder",
+    "echte pending update en pending delete-set afzonderlijk: volledige bytes/vector behouden, warme cachecijfers onveranderd bij terugval; na causale import geen pending en exact aan peer"
+  ],
+  "afgekeurde_telling_voor_testuitvoering": {
+    "geslaagd": false,
+    "Rust_tests_groen": false,
+    "vrije_bytes": 5942996992,
+    "minimum_bytes": 4294967296,
+    "opdrachten": [
+      {
+        "naam": "lijst",
+        "code": 0
+      }
+    ],
+    "status": "afgekeurd",
+    "fout": "AssertionError()"
+  },
+  "bewust_gestopte_eerste_opzet": {
+    "status": "eigen_proef_voor_testuitvoering_gestopt",
+    "tests_groen": false,
+    "reden": "Waardenvergelijking aanscherpen tot rechtstreekse normale encoder als orakel; eerdere hulp gebruikte de ongewijzigd-schrijver van de kandidaat. Alleen eigen procesgroep gestopt; nieuwe bronkopie volgt.",
+    "procesgroep": 559187
+  },
+  "vorige_57_aanvragen_en_30_31_librarytests": "Niet herhaald; vorige protocolbinaries bytegelijk behouden. Geen nieuwe protocol- of desktopbuild.",
+  "behoud": {
+    "geslaagd": true,
+    "referenties_exact": 132,
+    "standaarddist_byte_mode_mtime": 529,
+    "SDK_exact_aan_U": true,
+    "productbron_exact_aan_geteste_U": true,
+    "vendor_kern_exact": true,
+    "geen_productcode_of_build_gewijzigd": true
+  },
+  "niet_gecontroleerd": [
+    "volledige kernsuite: 972 tests uitgefilterd",
+    "harde proces-RSS-grens, allocatoroverhead, lek- of duuracceptatie",
+    "alle documenten, updatesoorten, Unicode-/IME-invoer en contextassen",
+    "actuele Tauri-frontend, visuele vergelijking, fysieke invoer- of selectielatency",
+    "frontendtests, TypeScript, Windows/macOS, andere edities of journaalfeature"
+  ],
+  "productwijziging": false,
+  "snelheidsacceptatie": false,
+  "issue_of_migratiegebied_voltooid": false,
+  "bewijsarchief": {
+    "pad": "docs/tests/2026-12-07-writer-encodercache-direct-bronnen.tar.gz",
+    "sha256": "ba6a70f1b041b6a2b676738aef7dab3feb7a02a9df738603d0019d1ff9dee87e",
+    "bytes": 1478477,
+    "leden": 60,
+    "niet_ingesloten": "Binaries, Cargo-targets en volledige bronkopieën/gedeelde dependencies; geen zelfstandige bouwomgeving."
+  },
+  "vervolg": "Geïsoleerde native desktopkandidaat met dezelfde cache-implementatie vergelijken met bestaande actuele basis; functioneel/visueel en invoer/selectie apart. Geen productpromotie op componentproeven. Writer-lag/selectieteller blijven eerst, Database laatst."
+}
