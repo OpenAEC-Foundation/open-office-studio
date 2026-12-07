@@ -30,6 +30,7 @@ import { isSjabloon, OOXML_SJABLONEN, sjabloonNaarDocument } from "./sjabloon";
 import { openIfcx } from "../ifcx/dossier";
 import { bronMacros } from "./bronmacros";
 import { conversieZonderInhoud } from "./conversieinhoud";
+import { odfBronverlies } from "./odfverlies";
 import { presentatieVariant } from "../presentatie/bestandsvariant";
 import {
   VerkeerdWachtwoord,
@@ -73,7 +74,7 @@ export interface Openhulp {
 }
 
 export interface Openresultaat {
-  /** Sjabloon: nieuwe naam en geen koppeling naar het oorspronkelijke bestand. */
+  /** Sjabloon of conversie met bekend verlies: open als losstaande kopie. */
   alsNieuw?: boolean;
   soort: Soort;
   /** Naam van het tabblad, met de extensie van het formaat in de editor. */
@@ -499,8 +500,10 @@ async function bereidOnversleuteld(
           }),
         },
       ];
+    const odfVerlies = odfBronverlies(bytes, ext);
     return {
       soort,
+      ...(odfVerlies.length > 0 && { alsNieuw: true }),
       naam: metExtensie(naam, soort),
       bytes: omgezet,
       gewijzigd: true,
@@ -510,14 +513,17 @@ async function bereidOnversleuteld(
         macros,
         route: isNativeOdf(ext) ? "native-odf" : "conversie",
         bronformaat: ext,
+        odfVerlies,
         extra: bronregels,
       }),
       // Oude binaire formaten (DOC, XLS, PPT, …): standaardvoorstel is het
       // eigen formaat; opslaan als het oude formaat kan, met een waarschuwing.
       exportFormaat:
-        Object.hasOwn(bestandstypen[soort].uitvoer, ext) && !OUD_BINAIR.has(ext)
-          ? ext
-          : undefined,
+        odfVerlies.length > 0
+          ? soort
+          : Object.hasOwn(bestandstypen[soort].uitvoer, ext) && !OUD_BINAIR.has(ext)
+            ? ext
+            : undefined,
       ...(soort === "pptx" && ext === "pps" && { voorstelling: true }),
     };
   }

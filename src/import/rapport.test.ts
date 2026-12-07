@@ -4,6 +4,9 @@ import { uitvoerformaat } from "../formaten";
 import { controleerPakket } from "../pakketcontrole";
 import { openRapport, opslagRapport, rapportTekst } from "./rapport";
 import { bereidOpenen } from "./openen";
+import { verliesrapport } from "../export/bewaar";
+import { beginToestand, tabbladReducer } from "../tabbladen";
+import { opslagplan } from "../werkbestand";
 
 const formaat = (soort: "docx" | "xlsx" | "pptx", ext: string) =>
   uitvoerformaat(soort, ext)!;
@@ -288,5 +291,64 @@ describe("Oude binaire formaten en datumsysteem 1904 (#34–#36)", () => {
     expect(controleerPakket(omgezet("xl/workbook.xml"), "xlsx").datum1904).toBe(
       true,
     );
+  });
+});
+
+
+describe("Bekend verlies bij OpenDocument", () => {
+  const manifest = "urn:oasis:names:tc:opendocument:xmlns:manifest:1.0";
+  const grafiek = `<m:manifest xmlns:m="${manifest}"><m:file-entry m:full-path="Object 1/" m:media-type="application/vnd.oasis.opendocument.chart"/></m:manifest>`;
+  const style = "urn:oasis:names:tc:opendocument:xmlns:style:1.0";
+  const draw = "urn:oasis:names:tc:opendocument:xmlns:drawing:1.0";
+  const modellen = (inhoud: string) => `<styles xmlns:s="${style}" xmlns:d="${draw}">${inhoud}</styles>`;
+
+  it.each([
+    ["ods", "xlsx", "META-INF/manifest.xml", grafiek, "xl/workbook.xml", "grafieken"],
+    ["odp", "pptx", "styles.xml", modellen('<s:master-page s:name="Studio"/><s:master-page s:name="Research"/>'), "ppt/presentation.xml", "diamodellen"],
+    ["odp", "pptx", "styles.xml", modellen('<s:master-page s:name="Studio"><d:frame/></s:master-page>'), "ppt/presentation.xml", "diamodellen"],
+    ["odp", "pptx", "styles.xml", modellen('<s:presentation-page-layout s:name="Title"><s:placeholder/></s:presentation-page-layout>'), "ppt/presentation.xml", "diamodellen"],
+  ] as const)("opent %s bij bekend verlies als losstaande %s-kopie", async (ext, soort, pad, invoer, hoofd, verlies) => {
+    const resultaat = (await bereidOpenen(`Bron.${ext}`, zipSync({ [pad]: strToU8(invoer) }), {
+      converteer: async () => zipSync({ [hoofd]: strToU8("<root/>") }),
+    }))!;
+    expect(resultaat.exportFormaat).toBe(soort);
+    expect(resultaat.rapport?.regels).toContainEqual(expect.objectContaining({ id: `native-odf-${verlies}` }));
+    const toestand = tabbladReducer(beginToestand, {
+      ...resultaat,
+      type: "openDocument",
+      werkbestand: { token: "bron", naam: `Bron.${ext}` },
+    });
+    const tab = toestand.tabbladen[0];
+    expect(tab.type).toBe("document");
+    if (tab.type !== "document") throw new Error("Documenttabblad verwacht");
+    expect(opslagplan({ ...tab, heeftKeuze: false })).toEqual({ route: "opslaanAls" });
+  });
+
+  it("behoudt de gewone ODP-opslagroute voor een enkel leeg diamodel", async () => {
+    const resultaat = await bereidOpenen("Bron.odp", zipSync({
+      "styles.xml": strToU8(modellen('<s:master-page s:name="Default"/>')),
+    }), {
+      converteer: async () => zipSync({ "ppt/presentation.xml": strToU8("<root/>") }),
+    });
+    expect(resultaat?.alsNieuw).toBeUndefined();
+    expect(resultaat?.exportFormaat).toBe("odp");
+    expect(resultaat?.rapport?.regels.some((r) => r.id === "native-odf-diamodellen")).toBe(false);
+  });
+
+  it("benoemt de niet-geëxporteerde onderdelen in Opslaan als", () => {
+    const xlsx = zipSync({
+      "xl/workbook.xml": strToU8("<workbook/>"),
+      "xl/charts/chart1.xml": strToU8("<chart/>"),
+      "xl/pivotTables/pivotTable1.xml": strToU8("<pivotTableDefinition/>"),
+    });
+    const pptx = zipSync({
+      "ppt/presentation.xml": strToU8("<presentation/>"),
+      "ppt/slideMasters/slideMaster1.xml": strToU8("<master/>"),
+    });
+    expect(verliesrapport(xlsx, "xlsx", formaat("xlsx", "ods"), "native-odf")?.regels.map((r) => r.id))
+      .toEqual([undefined, "native-odf-draaitabellen", "native-odf-grafieken"]);
+    expect(verliesrapport(pptx, "pptx", formaat("pptx", "odp"), "native-odf")?.regels.map((r) => r.id))
+      .toEqual([undefined, "native-odf-diamodellen"]);
+    expect(verliesrapport(pptx, "pptx", formaat("pptx", "pptx"), "engine")).toBeNull();
   });
 });

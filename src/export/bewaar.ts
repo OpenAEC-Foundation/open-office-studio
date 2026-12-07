@@ -64,16 +64,18 @@ export function verliesrapport(
   kenmerken: Documentkenmerken & { wachtwoord?: boolean } = {},
 ): Rapport | null {
   let risicos: Risico[] = [];
+  let diamodellen = false;
   try {
-    risicos = controleerPakket(bytes, soort).risicos;
+    ({ risicos, diamodellen } = controleerPakket(bytes, soort));
   } catch {
-    risicos = [];
+    // Bij ongeldige invoer blijft de algemene waarschuwing van de route gelden.
   }
   return opslagRapport({
     soort,
     formaat,
     route,
     risicos,
+    diamodellen,
     macros: kenmerken.macros,
     wordtOnversleuteld: kenmerken.versleuteld && !kenmerken.wachtwoord,
   });

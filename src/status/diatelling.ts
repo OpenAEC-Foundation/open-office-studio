@@ -1,25 +1,26 @@
-import type { PresentationHandle } from "@betteroffice/pptx";
+import type { PresentationHandle, SlideSnapshot } from "@betteroffice/pptx";
+import { diaTitel } from "../presentatie/diatitel";
 
 type Lezer = Pick<PresentationHandle, "version" | "snapshot">;
-const gemeld = new WeakMap<Lezer, { versie: string; aantal: number }>();
+const gemeld = new WeakMap<Lezer, { versie: string; titels: string[] }>();
 
 /** De editor heeft deze snapshot al gelezen; de statusbalk hoeft dat niet te herhalen. */
-export function noteerDiaAantal(
+export function noteerDias(
   bron: Lezer | null | undefined,
-  aantal: number,
+  dias: readonly SlideSnapshot[],
 ) {
   if (!bron) return;
   try {
-    gemeld.set(bron, { versie: bron.version(), aantal });
+    gemeld.set(bron, { versie: bron.version(), titels: dias.map(diaTitel) });
   } catch {
     /* Een vervangen editor kan intussen zijn opgeruimd. */
   }
 }
 
-/** Alleen het aantal bewaren, nooit de vormen en teksten van het hele deck. */
+/** Bewaar alleen korte titels, zonder de werkelijke diasnapshots vast te houden. */
 export class DiaTelling {
   private versie: string | null = null;
-  private aantal = 0;
+  private titels: string[] = [];
 
   constructor(private readonly bron: Lezer) {}
 
@@ -28,12 +29,16 @@ export class DiaTelling {
     const bekend = gemeld.get(this.bron);
     if (bekend?.versie === versie) {
       this.versie = versie;
-      this.aantal = bekend.aantal;
+      this.titels = bekend.titels;
     }
     if (versie !== this.versie) {
-      this.aantal = this.bron.snapshot().slides.length;
+      this.titels = this.bron.snapshot().slides.map(diaTitel);
       this.versie = versie;
     }
-    return this.aantal;
+    return this.titels.length;
+  }
+
+  titel(index: number) {
+    return this.titels[index] ?? "";
   }
 }

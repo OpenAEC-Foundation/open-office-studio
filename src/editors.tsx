@@ -81,7 +81,7 @@ import type { PptxPresence } from "@betteroffice/pptx/collaboration";
 
 const PRESENTATIE_PLUGINS = [tekstSelectiePlugin];
 import { usePresentatieStatus, useRekenbladStatus } from "./status/useEditorStatus";
-import { noteerDiaAantal } from "./status/diatelling";
+import { noteerDias } from "./status/diatelling";
 // Meegeleverde en extra lettertypen, aangevuld met die van deze computer (#22).
 // Relatief aan de app, zodat een build onder een submap ze ook vindt (#109).
 configureDefaultFonts({
@@ -508,7 +508,7 @@ export default function OfficeEditor(props: EditorProps) {
       );
       // EMU naar CSS-pixels bij 96 dpi.
       const snapshot = api.handle.snapshot();
-      noteerDiaAantal(api.handle, snapshot.slides.length);
+      noteerDias(api.handle, snapshot.slides);
       setDiaBreedte(snapshot.widthEmu / 9525);
       setPresentatieApi(api);
       // Directe engine-bewerkingen uit het lint lopen buiten onChange om.
@@ -679,7 +679,7 @@ export default function OfficeEditor(props: EditorProps) {
             plugins={pptxPlugins}
             onReady={gereedPptx}
             onChange={(snapshot) => {
-              noteerDiaAantal(presentatieApi?.handle, snapshot.slides.length);
+              noteerDias(presentatieApi?.handle, snapshot.slides);
               props.gewijzigd();
             }}
             onError={props.fout}

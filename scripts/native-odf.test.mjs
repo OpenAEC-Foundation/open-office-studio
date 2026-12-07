@@ -140,6 +140,39 @@ describe.skipIf(!bin)("Desktop OpenDocument zonder conversieprogramma", () => {
     opnieuw.dispose();
   });
 
+  it("opent cellen uit ODS met een ingesloten grafiek als aparte XLSX-kopie", async () => {
+    const delen = unzipSync(fixture("ods", `<table:table table:name="Data"><table:table-row><table:table-cell office:value-type="float" office:value="42"/></table:table-row><table:shapes><draw:frame><draw:object xlink:href="./Object 1" xlink:type="simple"/></draw:frame></table:shapes></table:table>`));
+    const manifest = "META-INF/manifest.xml";
+    delen[manifest] = strToU8(strFromU8(delen[manifest]).replace("</manifest:manifest>",
+      '<manifest:file-entry manifest:full-path="Object 1/" manifest:media-type="application/vnd.oasis.opendocument.chart"/><manifest:file-entry manifest:full-path="Object 1/content.xml" manifest:media-type="text/xml"/></manifest:manifest>',
+    ));
+    delen["Object 1/content.xml"] = strToU8(`<office:document-content xmlns:office="${ns}office:1.0" xmlns:chart="${ns}chart:1.0"><office:body><office:chart><chart:chart chart:class="chart:bar"/></office:chart></office:body></office:document-content>`);
+    const bron = zipSync(delen);
+    const origineel = bron.slice();
+    const resultaat = await bereidOpenen("Grafiek.ods", bron, { converteer, runtimeBeschikbaar });
+    expect(resultaat).toMatchObject({ alsNieuw: true, exportFormaat: "xlsx" });
+    expect(resultaat.rapport.regels).toContainEqual(expect.objectContaining({ id: "native-odf-grafieken" }));
+    const boek = xlsx.openWorkbook(resultaat.bytes);
+    expect(boek.cell(0, 0, 0).input).toBe("42");
+    boek.dispose();
+    expect(Object.keys(unzipSync(resultaat.bytes)).some((pad) => pad.startsWith("xl/charts/"))).toBe(false);
+    expect(bron).toEqual(origineel);
+  });
+
+  it("opent ODP met twee diamodellen als aparte PPTX-kopie", async () => {
+    const bron = fixture("odp", '<draw:page draw:name="Overview" draw:master-page-name="Studio"><draw:frame><draw:text-box><text:p>Slide title</text:p></draw:text-box></draw:frame></draw:page>', {
+      "styles.xml": strToU8(`<office:document-styles xmlns:office="${ns}office:1.0" xmlns:style="${ns}style:1.0" xmlns:draw="${ns}drawing:1.0" xmlns:text="${ns}text:1.0"><office:master-styles><style:master-page style:name="Studio"><draw:frame><draw:text-box><text:p>Master artwork</text:p></draw:text-box></draw:frame></style:master-page><style:master-page style:name="Research"/></office:master-styles></office:document-styles>`),
+    });
+    const origineel = bron.slice();
+    const resultaat = await bereidOpenen("Modellen.odp", bron, { converteer, runtimeBeschikbaar });
+    expect(resultaat).toMatchObject({ alsNieuw: true, exportFormaat: "pptx" });
+    expect(resultaat.rapport.regels).toContainEqual(expect.objectContaining({ id: "native-odf-diamodellen" }));
+    const delen = unzipSync(resultaat.bytes);
+    expect(strFromU8(delen["ppt/slides/slide1.xml"])).toContain("Slide title");
+    expect(Object.values(delen).some((deel) => strFromU8(deel).includes("Master artwork"))).toBe(false);
+    expect(bron).toEqual(origineel);
+  });
+
   it("refreshes a Database ODS link from the current sheet, preserving typed numeric values", async () => {
     const naam = "Ledger.ODS";
     const instellingen = { soort: koppelingSoort(naam), blad: "Ledger", scheiding: "", kop: true };

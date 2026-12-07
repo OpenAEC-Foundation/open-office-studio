@@ -131,6 +131,20 @@ function ModuleGegevens({ soort }: { soort: string | null }) {
   return null;
 }
 
+function DiaAankondiging({ actief }: { actief: boolean }) {
+  const info = useModuleStatus();
+  const { t } = useTranslation(["statusbar", "presentation"]);
+  const { taal } = useOpmaak();
+  const dia = actief && info?.soort === "presentatie" && info.dias > 0 ? info : null;
+  return (
+    <span className="visueel-verborgen" role="status" aria-atomic="true" data-testid="pptx-slide-status">
+      {dia && (dia.titel
+        ? t("presentation:print.slideWithTitle", { number: getal(dia.dia, taal), title: dia.titel })
+        : t("statusbar:presentation.slideOf", { slide: getal(dia.dia, taal), slides: getal(dia.dias, taal) }))}
+    </span>
+  );
+}
+
 /** Knoppen ondersteunen de werkbalkpijlen; de schuif houdt zijn eigen toetsen. */
 function zoomWerkbalkToets(event: KeyboardEvent<HTMLSpanElement>) {
   const doel = event.target;
@@ -245,6 +259,7 @@ export function Statusbalk({
   return (
     <footer className="office-statusbalk" aria-label={t("label")} onContextMenu={menu.onContextMenu}>
       {menu.element}
+      <DiaAankondiging actief={soort === "pptx" && !!document?.gereed} />
       <span>
         {document?.docs ? <Cloud size={12} aria-hidden="true" /> : <HardDrive size={12} aria-hidden="true" />}
         <i aria-hidden="true" />

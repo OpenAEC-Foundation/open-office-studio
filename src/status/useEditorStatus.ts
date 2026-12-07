@@ -107,7 +107,7 @@ export function usePresentatieStatus(api: PptxEditorApi | null, zichtbaar: boole
         vorigAantal = dias;
         publiceerStatus(eigenaar, {
           soort: "presentatie",
-          dia, dias,
+          dia, dias, titel: telling.titel(dia - 1),
         });
       });
     };

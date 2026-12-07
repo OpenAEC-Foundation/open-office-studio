@@ -4,6 +4,7 @@
  * de editor (`paintSlide`), op de resolutie die het doel vraagt.
  */
 import i18next from "../i18n/config";
+import { diaTitel } from "../presentatie/diatitel";
 import type { PptxEditorApi } from "@betteroffice/pptx-react";
 import type { SlideDisplayList } from "@betteroffice/pptx";
 import {
@@ -175,29 +176,16 @@ export async function presentatiePaginas(
   const { breedte, hoogte } = maat(instellingen, dias[0].lijst);
   const paginas: AfdrukPagina[] = [];
   const bladwijzers: AfdrukDocument["bladwijzers"] = [];
-  const diaTitel = (index: number) => {
-    // Voorkeur: de titelplaatshouder (title/ctrTitle), anders de eerste tekst op de dia.
-    const vormen = snapshot.slides[index]?.shapes ?? [];
-    const isTitel = (v: (typeof vormen)[number]) =>
-      /^(title|ctrTitle)$/.test(String((v.placeholder as { placeholderType?: unknown } | null)?.placeholderType ?? ""));
-    const tekstVan = (lijst: typeof vormen) =>
-      lijst
-        .flatMap((s) => s.textStories)
-        .flatMap((v) => v.paragraphs)
-        .map((p) => p.runs.map((r) => r.text).join(""))
-        .find((t) => t.trim());
-    const eerste = tekstVan(vormen.filter(isTitel)) ?? tekstVan(vormen);
-    return eerste
-      ? i18next.t("presentation:print.slideWithTitle", {
-          number: index + 1,
-          title: eerste.trim().slice(0, 80),
-        })
+  const bladwijzerTitel = (index: number) => {
+    const title = diaTitel(snapshot.slides[index]);
+    return title
+      ? i18next.t("presentation:print.slideWithTitle", { number: index + 1, title })
       : i18next.t("presentation:print.slide", { number: index + 1 });
   };
 
   if (instellingen.indeling === "dias") {
     dias.forEach((dia, index) => {
-      bladwijzers.push({ titel: diaTitel(index), pagina: paginas.length });
+      bladwijzers.push({ titel: bladwijzerTitel(index), pagina: paginas.length });
       paginas.push({
         breedte,
         hoogte,
@@ -233,7 +221,7 @@ export async function presentatiePaginas(
       const groep = dias.slice(eerste, eerste + vakken.length);
       groep.forEach((_, i) =>
         bladwijzers.push({
-          titel: diaTitel(eerste + i),
+          titel: bladwijzerTitel(eerste + i),
           pagina: paginas.length,
           y: vakken[i].dia.y,
         }),
@@ -299,7 +287,7 @@ export async function presentatiePaginas(
       delen.forEach((regels, deel) => {
         const paginaNummer = ++nummer;
         if (deel === 0)
-          bladwijzers.push({ titel: diaTitel(index), pagina: paginas.length });
+          bladwijzers.push({ titel: bladwijzerTitel(index), pagina: paginas.length });
         paginas.push({
           breedte,
           hoogte,

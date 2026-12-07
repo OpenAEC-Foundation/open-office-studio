@@ -356,6 +356,9 @@ export function controleerPakket(bytes: Uint8Array, soort: Soort) {
       /<(?:\w+:)?workbookPr\b[^>]*\bdate1904="(?:1|true)"/.test(
         strFromU8(bestanden["xl/workbook.xml"]),
       ),
+    diamodellen: soort === "pptx" && [...namen].some(
+      (naam) => /^ppt\/(slideMasters|slideLayouts)\/[^/]+\.xml$/.test(naam),
+    ),
     onderdelen: namen.size,
     uitgepakt: totaal,
     risicos: risicosVan(soort, namen, bestanden),

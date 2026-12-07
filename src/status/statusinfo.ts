@@ -39,6 +39,7 @@ export interface PresentatieStatusInfo {
   soort: "presentatie";
   dia: number;
   dias: number;
+  titel: string;
 }
 
 export type ModuleStatus = TekstStatusInfo | RekenbladStatusInfo | PresentatieStatusInfo;
