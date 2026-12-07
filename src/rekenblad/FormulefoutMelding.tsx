@@ -16,21 +16,22 @@ export function FormulefoutMelding({
   col: number;
 }) {
   const { t, i18n } = useTranslation("spreadsheet");
-  const [fout, setFout] = useState<Formulefout | null>(null);
+  const cel = `${sheetId}:${row}:${col}`;
+  const [status, zetStatus] = useState<{ api: XlsxEditorApi; cel: string; fout: Formulefout | null } | null>(null);
   useEffect(() => {
     const ververs = () => {
-      const nieuw = leesFormulefout(api.handle, sheetId, row, col);
-      setFout((oud) =>
-        oud?.soort === nieuw?.soort &&
-        oud?.waarde === nieuw?.waarde &&
-        oud?.cel === nieuw?.cel
-          ? oud
-          : nieuw,
+      const fout = leesFormulefout(api.handle, sheetId, row, col);
+      zetStatus(oud =>
+        oud?.api === api && oud.cel === cel &&
+        oud.fout?.soort === fout?.soort && oud.fout?.waarde === fout?.waarde
+          ? oud : { api, cel, fout },
       );
     };
     ververs();
     return api.handle.onUpdate(ververs);
-  }, [api, sheetId, row, col]);
+  }, [api, cel, sheetId, row, col]);
+  // Een live-regio mag op het nieuwe blad geen melding van de vorige cel aankondigen.
+  const fout = status?.api === api && status.cel === cel ? status.fout : null;
   const titel = fout ? t(`formulaErrors.${fout.soort}.title`) : "";
   const uitleg = fout ? t(`formulaErrors.${fout.soort}.help`) : "";
   return (
@@ -39,7 +40,17 @@ export function FormulefoutMelding({
         {fout ? `${fout.cel}: ${titel}. ${uitleg}` : ""}
       </span>
       {fout && (
-        <details className="rekenblad-formulefout" key={`${sheetId}:${row}:${col}:${fout.soort}`}>
+        <details
+          className="rekenblad-formulefout"
+          key={`${cel}:${fout.soort}`}
+          onKeyDown={e => {
+            if (e.key !== "Escape" || !e.currentTarget.open) return;
+            e.preventDefault();
+            e.stopPropagation();
+            e.currentTarget.open = false;
+            e.currentTarget.querySelector("summary")?.focus();
+          }}
+        >
           <summary
             aria-label={t("formulaErrors.explain", { cell: fout.cel, error: titel })}
             title={`${fout.cel}: ${titel} — ${uitleg}`}

@@ -634,6 +634,53 @@ export function klembord(api: XlsxEditorApi, toets: "c" | "x" | "v") {
   );
 }
 
+// Een apostrof ontsnapt bijzondere tekens in een XLSX-kolomkop.
+const tabelKolom = String.raw`\[((?:'['#@\[\]]|[^'\[\]#@])+)\]`;
+const tabelKolomVerwijzing = new RegExp(
+  String.raw`^([\p{L}_\\][\p{L}\p{M}\p{N}_.\\]*)(?:${tabelKolom}|\[${tabelKolom}\s*:\s*${tabelKolom}\])$`,
+  "u",
+);
+
+function tabelKolomResolver(api: XlsxEditorApi, sheetNames: string[]) {
+  type Tabel = { blad: string; kolommen: string[]; bereik: Bereik };
+  let tabellen: Map<string, Tabel> | undefined;
+  return (formule: string): string | null => {
+    const ref = tabelKolomVerwijzing.exec(formule);
+    if (!ref) return null;
+    const [, naam, kolom, begin, eind] = ref;
+    if (!tabellen) {
+      tabellen = new Map();
+      for (const [index, blad] of sheetNames.entries()) {
+        const export_ = api.handle.exportStructured({
+          scope: [{ sheet: index }],
+          maxCells: 1, includeHiddenSheets: true, includeDefinedNames: false,
+        });
+        if (!export_.ok) continue;
+        for (const tabel of export_.content.sheets[0]?.tables ?? []) {
+          const bereik = tabel.anchor.kind === "range" ? ontleedVerwijzing(tabel.anchor.a1)?.bereik : null;
+          if (!bereik) continue;
+          bereik.top += tabel.headerRows;
+          bereik.bottom -= tabel.totalsRows;
+          if (bereik.bottom < bereik.top) continue;
+          tabellen.set(tabel.name.toLowerCase(), {
+            blad, bereik, kolommen: tabel.columns.map(naam => naam.toLowerCase()),
+          });
+        }
+      }
+    }
+    const tabel = tabellen.get(naam.toLowerCase());
+    if (!tabel) return null;
+    const indexVan = (naam: string) => tabel.kolommen.indexOf(naam.replace(/'(['#@\[\]])/g, "$1").toLowerCase());
+    const links = indexVan(kolom ?? begin);
+    const rechts = indexVan(kolom ?? eind);
+    if (links < 0 || rechts < links) return null;
+    const adres = bereikA1({
+      ...tabel.bereik, left: tabel.bereik.left + links, right: tabel.bereik.left + rechts,
+    });
+    return `'${tabel.blad.replace(/'/g, "''")}'!${adres}`;
+  };
+}
+
 export function benoemdeBereiken(api: XlsxEditorApi) {
   const info = api.handle.sheetInfo();
   try {
@@ -647,14 +694,16 @@ export function benoemdeBereiken(api: XlsxEditorApi) {
       .filter((naam) => naam.localSheet === null || naam.localSheet.index === info.activeSheet)
       .sort((a, b) => Number(!!b.localSheet) - Number(!!a.localSheet));
     const gezien = new Set<string>();
+    const tabelVerwijzing = tabelKolomResolver(api, info.sheetNames);
     const namen: { naam: string; verwijzing: string }[] = [];
     for (const naam of kandidaten) {
       const sleutel = naam.name.toLowerCase();
       if (gezien.has(sleutel)) continue;
       gezien.add(sleutel);
       // Ook een lokale constante of verborgen naam schermt de werkmapnaam af.
-      if (!naam.hidden && ontleedVerwijzing(naam.formula))
-        namen.push({ naam: naam.name, verwijzing: naam.formula });
+      if (naam.hidden) continue;
+      const verwijzing = ontleedVerwijzing(naam.formula) ? naam.formula : tabelVerwijzing(naam.formula);
+      if (verwijzing) namen.push({ naam: naam.name, verwijzing });
     }
     return namen;
   } catch {

@@ -3,7 +3,8 @@
  * instellingen van de koppeling en de rijen in de tabel van de werkkopie
  * zetten. Naar het bestand wordt nooit geschreven.
  */
-import type { BestandKoppeling, VeldSchema, Veldsoort, Waarde, Werkkopie } from "../werkkopie/contract.ts";
+import i18next from "i18next";
+import { WerkkopieFout, type BestandKoppeling, type VeldSchema, type Veldsoort, type Waarde, type Werkkopie } from "../werkkopie/contract.ts";
 import { kiesScheiding, ontleedCsv, rijenNaarTabel, veldnamen, type CsvTabel } from "./csv-import.ts";
 import { leesXlsx, type XlsxCel } from "./xlsx-lezen.ts";
 
@@ -68,7 +69,16 @@ export async function laadInWerkkopie(werkkopie: Werkkopie, naam: string, tabel:
     bestaand.velden.every((v, i) => v.naam === tabel.velden[i].naam && v.soort === tabel.velden[i].soort);
   await werkkopie.begin();
   try {
-    if (bestaand && gelijk) await werkkopie.query(`DELETE FROM [${bestaand.naam}]`);
+    if (bestaand && gelijk) {
+      // Vernieuwen verwijdert de oude bronrijen. Een cascade zou daarmee ook
+      // gegevens uit een andere tabel kunnen wissen.
+      const relatie = (await werkkopie.relaties()).find(r =>
+        r.integriteit && r.trapsVerwijderen && r.naarTabel.toLowerCase() === bestaand.naam.toLowerCase());
+      if (relatie) throw new WerkkopieFout("beperking", i18next.t("database:workingCopy.errors.tableReferenced", {
+        table: bestaand.naam, relationship: relatie.naam, from: relatie.tabel,
+      }));
+      await werkkopie.query(`DELETE FROM [${bestaand.naam}]`);
+    }
     else {
       if (bestaand) await werkkopie.verwijderTabel(bestaand.naam);
       await werkkopie.maakTabel({ naam, velden: tabel.velden });

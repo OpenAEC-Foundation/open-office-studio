@@ -148,3 +148,30 @@ describe("bereiknamen met werkmap- en bladbereik", () => {
     expect(lees(1)).toEqual({ kind: "number", value: 10 });
   });
 });
+
+it("navigeert vanaf een ander blad naar de actuele tabelrijen van een dynamische naam", async () => {
+  const { nieuweTabelkeuze, schrijfTabel } = await import("../rekenblad/tabellen");
+  const { h, api } = boek();
+  h.editCells(0, [{ row: 1, col: 1, input: "Item" }, { row: 1, col: 2, input: "Cost" }]);
+  const config = { ...nieuweTabelkeuze("B2:C4", "Budget"), totaal: true };
+  const eerste = schrijfTabel(h.save(), 0, null, config);
+  const metTabel = xlsx.openWorkbook(eerste);
+  boeken.push(metTabel);
+  metTabel.applyOps([
+    { type: "setDefinedName", name: "CostRange", refers_to: "Budget[Cost]", scope: null },
+    { type: "setDefinedName", name: "DataRange", refers_to: "Budget[[Item]:[Cost]]", scope: null },
+  ]);
+  const bytes = schrijfTabel(metTabel.save(), 0, 1, { ...config, ref: "B2:C7", stijl: "existing" });
+  const heropend = xlsx.openWorkbook(bytes);
+  boeken.push(heropend);
+  heropend.setActiveSheet(1);
+  const nieuw = { ...api, handle: heropend, selectCells: vi.fn((index: number) => {
+    heropend.setActiveSheet(index);
+    return true;
+  }) } as XlsxEditorApi;
+  expect(benoemdeBereiken(nieuw)).toContainEqual({ naam: "CostRange", verwijzing: "'Eerste'!C3:C7" });
+  await gaNaar(nieuw, "datarange");
+  expect(nieuw.selectCells).toHaveBeenLastCalledWith(0, {
+    anchor: { row: 6, col: 2 }, focus: { row: 2, col: 1 },
+  });
+});

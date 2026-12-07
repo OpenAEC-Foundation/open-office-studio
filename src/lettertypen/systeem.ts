@@ -4,6 +4,7 @@
  * gebruiker). Zonder toegang blijft alleen de meegeleverde set over.
  */
 import * as fonts from "@betteroffice/fonts";
+import { binnenTijd, CSS_TIJDSLIMIET } from "./catalogus";
 
 const desktop = () => typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
@@ -102,12 +103,13 @@ export function systeemLettertypeBytes(
   const sleutel = `${familie.toLowerCase()}|${vet ? 1 : 0}|${cursief ? 1 : 0}`;
   let bestaand = bytesCache.get(sleutel);
   if (bestaand) return bestaand;
-  bestaand = (async () => {
+  const lezen = (async () => {
     try {
       if (desktop()) {
         const { invoke } = await import("@tauri-apps/api/core");
         const r = await invoke<ArrayBuffer>("systeemlettertype", { familie, vet, cursief });
-        return r instanceof ArrayBuffer ? r : new Uint8Array(r as unknown as number[]).buffer;
+        const bytes = r instanceof ArrayBuffer ? r : new Uint8Array(r as unknown as number[]).buffer;
+        return bytes.byteLength ? bytes : null;
       }
       const kandidaten = (lokaal ?? []).filter(
         (f) => f.family.toLowerCase() === familie.toLowerCase(),
@@ -131,6 +133,10 @@ export function systeemLettertypeBytes(
       return null;
     }
   })();
+  bestaand = binnenTijd(lezen, CSS_TIJDSLIMIET, null).then(bytes => {
+    if (!bytes) bytesCache.delete(sleutel);
+    return bytes;
+  });
   bytesCache.set(sleutel, bestaand);
   return bestaand;
 }

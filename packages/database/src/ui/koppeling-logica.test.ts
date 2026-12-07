@@ -120,6 +120,22 @@ describe("gekoppeld bestand in de werkkopie", () => {
     expect((await w.rijen("Prijslijst")).totaal).toBe(1);
   });
 
+  it("laat vernieuwen geen afhankelijke records verwijderen", async () => {
+    const w = nieuweWerkkopie(SQL, "Koppeltest");
+    await w.maakTabel({naam: "Artikelen", velden: [{naam: "ID", soort: "geheel", primair: true}]});
+    await w.maakTabel({naam: "Voorraad", velden: [{naam: "Artikel", soort: "geheel"}]});
+    await w.voegToe("Artikelen", {ID: 1});
+    await w.voegToe("Voorraad", {Artikel: 1});
+    const relatie = await w.maakRelatie({
+      tabel: "Voorraad", velden: ["Artikel"], naarTabel: "Artikelen", naarVelden: ["ID"],
+      integriteit: true, trapsVerwijderen: true,
+    });
+    expect(relatie).toBeTruthy();
+    await expect(laadInWerkkopie(w, "Artikelen", csv("ID\n1"))).rejects.toMatchObject({code: "beperking"});
+    expect((await w.query("SELECT Artikel FROM Voorraad")).rijen).toEqual([[1]]);
+    expect((await w.query("SELECT ID FROM Artikelen")).rijen).toEqual([[1]]);
+  });
+
   it("draait een mislukte vernieuwing terug", async () => {
     const w = nieuweWerkkopie(SQL, "Koppeltest");
     await laadInWerkkopie(w, "Prijslijst", csv("Artikel;Prijs\nBout;0,25"));

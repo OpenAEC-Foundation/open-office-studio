@@ -35,3 +35,14 @@ it("meldt een vertraagde kamer na de deadline af", async () => {
   expect(kamer.stop).toHaveBeenCalledOnce();
   expect(meld.mock.calls).toEqual([[{ status: "geweigerd", reden: "unavailable" }]]);
 });
+
+
+it("weigert een werkplekkamer met een onbekend toegangsrecht", async () => {
+  const meld = vi.fn();
+  const kamer = {
+    engineVersion: dependencies["@betteroffice/docx"], recht: "onbekend", stop: vi.fn(),
+  } as unknown as HostSamenKamer;
+  verbindKamer({ kom: async () => kamer }, "bestand.docx", "docx", "doc-3", meld);
+  await vi.waitFor(() => expect(meld).toHaveBeenCalledWith({ status: "geweigerd", reden: "unavailable" }));
+  expect(kamer.stop).toHaveBeenCalledOnce();
+});

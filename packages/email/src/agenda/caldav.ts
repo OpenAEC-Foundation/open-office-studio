@@ -497,7 +497,10 @@ function foutcode(fout: unknown): CaldavFout {
  * https op dezelfde server. Gooit een CaldavFout bij geen verbinding of een
  * geweigerde aanmelding; andere statussen beoordeelt de aanroeper.
  */
-export async function vraagServer(stuur: Stuur, account: CaldavAccount, verzoek: Omit<CaldavVerzoek, "account" | "gebruiker">): Promise<CaldavAntwoord> {
+export async function vraagServer(
+  stuur: Stuur, account: CaldavAccount, verzoek: Omit<CaldavVerzoek, "account" | "gebruiker">,
+  opties: { laatVerbodenDoor?: boolean } = {},
+): Promise<CaldavAntwoord> {
   let url = verzoek.url;
   for (let keer = 0; ; keer++) {
     let antwoord: CaldavAntwoord;
@@ -507,7 +510,7 @@ export async function vraagServer(stuur: Stuur, account: CaldavAccount, verzoek:
       if (fout === "voorwaarde") return { status: 412, tekst: "", url };
       throw foutcode(fout);
     }
-    if (antwoord.status === 401 || antwoord.status === 403) throw "aanmelden" satisfies CaldavFout;
+    if (antwoord.status === 401 || (antwoord.status === 403 && !opties.laatVerbodenDoor)) throw "aanmelden" satisfies CaldavFout;
     const verder = antwoord.status >= 300 && antwoord.status < 400 && antwoord.locatie ? volledigAdres(url, antwoord.locatie) : null;
     if (!verder || keer >= 3) return { ...antwoord, url };
     url = verder;
@@ -549,20 +552,38 @@ export async function ontdek(stuur: Stuur, account: CaldavAccount): Promise<Gevo
   return kalendersUit(leesMultistatus(lijst.tekst), lijst.url);
 }
 
-/** De afspraken van een periode en alle taken van één agenda. Een server zonder taken houdt de afspraken niet op. */
-export async function haalAfspraken(stuur: Stuur, account: CaldavAccount, kalender: Kalender, periode: { van: Date; tot: Date }): Promise<Afspraak[]> {
+export interface AgendaInhoud {
+  afspraken: Afspraak[];
+  takenUitgelezen: boolean;
+}
+
+/** De afspraken van een periode en de taken die de server beschikbaar stelt. */
+export async function haalAfspraken(stuur: Stuur, account: CaldavAccount, kalender: Kalender, periode: { van: Date; tot: Date }): Promise<AgendaInhoud> {
   const { href: url, onderdelen } = kalender.caldav!;
-  const vraag = (inhoud: string) => vraagServer(stuur, account, { url, methode: "REPORT", diepte: "1", inhoud, inhoudstype: "application/xml" });
   const ophalen = async (soort: CaldavOnderdeel) => {
-    const antwoord = await vraag(reportVraag(soort, soort === "VEVENT" ? periode : undefined));
-    // Oudere koppelingen kennen de ondersteunde onderdelen nog niet.
-    if (!onderdelen && soort === "VTODO" && [405, 501].includes(antwoord.status)) return [];
+    const proef = !onderdelen && soort === "VTODO";
+    const inhoud = reportVraag(soort, soort === "VEVENT" ? periode : undefined);
+    const antwoord = await vraagServer(stuur, account, {
+      url, methode: "REPORT", diepte: "1", inhoud, inhoudstype: "application/xml",
+    }, { laatVerbodenDoor: proef });
+    // Een oude koppeling weet soms niet of de server VTODO accepteert.
+    // Een weigering van die proef zegt niets over eerder opgehaalde taken.
+    if (proef && [403, 405, 501].includes(antwoord.status)) return null;
     status(antwoord, 207);
     return itemsUit(leesMultistatus(antwoord.tekst), antwoord.url);
   };
   const gevraagde: CaldavOnderdeel[] = onderdelen?.length ? onderdelen : ["VEVENT", "VTODO"];
-  const items = (await Promise.all(gevraagde.map(ophalen))).flat();
-  return afsprakenUit(kalender.id, items);
+  const antwoorden = await Promise.all(gevraagde.map(ophalen));
+  const items = antwoorden.flatMap(items => items ?? []);
+  return {
+    afspraken: afsprakenUit(kalender.id, items),
+    takenUitgelezen: !antwoorden.includes(null),
+  };
+}
+
+export function verversKalender(lijst: Afspraak[], kalender: string, inhoud: AgendaInhoud, rij: Bewerking[]) {
+  const vorigeTaken = inhoud.takenUitgelezen ? [] : lijst.filter(a => a.kalender === kalender && a.taak);
+  return metKalender(lijst, kalender, metWachtrij([...inhoud.afspraken, ...vorigeTaken], rij));
 }
 
 /** Eén item zoals het nu op de server staat; null als het daar weg is. */

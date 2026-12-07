@@ -337,6 +337,29 @@ async function plakWriterTekstInEditors(browser) {
     console.log(
       "OK: actual Writer clipboard preserves distinct paragraph formatting in saved Spreadsheet and Presentation files",
     );
+    await page.bringToFront();
+    await page.locator("[data-testid=yrs-input]:visible").first().focus();
+    await page.keyboard.press("Control+a");
+    await page.keyboard.press("Control+x");
+    await page.locator(".office-tab.is-gewijzigd").waitFor();
+    const geknipt = await page.evaluate(async () => {
+      const [item] = await navigator.clipboard.read();
+      return {
+        html: await (await item.getType("text/html")).text(),
+        text: await (await item.getType("text/plain")).text(),
+      };
+    });
+    assert.equal(geknipt.text, clipboard.text);
+    assert.match(geknipt.html, /font-weight:bold/);
+    assert.match(geknipt.html, /font-style:italic/);
+    const naKnip = strFromU8(unzipSync(await opslaanAls(page))[file]);
+    assert.doesNotMatch(naKnip, /North example|South example/);
+    await page.locator("[data-testid=yrs-input]:visible").first().focus();
+    await page.keyboard.press("Control+z");
+    const ongedaan = strFromU8(unzipSync(await opslaanAls(page))[file]);
+    assert.match(ongedaan, /North example/);
+    assert.match(ongedaan, /South example/);
+    console.log("OK: actual Writer cut writes rich clipboard data, removes the selection and can be undone.");
   } finally {
     await context.close();
   }

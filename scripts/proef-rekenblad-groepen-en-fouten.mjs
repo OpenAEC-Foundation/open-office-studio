@@ -66,6 +66,9 @@ try {
   await error.getByText("#DIV/0!", { exact: true }).waitFor();
   await error.locator("summary").click();
   assert.ok((await error.textContent()).includes("divisor"));
+  await page.keyboard.press("Escape");
+  assert.equal(await error.getAttribute("open"), null);
+  assert.equal(await error.locator("summary:focus").count(), 1);
   rapport.push("Division by zero has accessible, actionable explanation.");
   await gaNaar("C1");
   await error
@@ -77,6 +80,7 @@ try {
   );
   await gaNaar("D1");
   await error.waitFor({ state: "hidden" });
+  assert.equal(await page.getByTestId("xlsx-formula-error-status").textContent(), "");
   rapport.push("Error explanation disappears on a valid empty cell.");
   await gaNaar("A2:A6");
   await page.getByRole("tab", { name: "Sheet", exact: true }).click();
