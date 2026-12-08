@@ -47,3 +47,10 @@ it("negeert tabelvoorbeelden in commentaar en attribuutwaarden bij het bepalen v
     ),
   ).toEqual([["Echte waarde"]]);
 });
+
+it("houdt geneste tabellen en attribuuttekst in de oorspronkelijke cel", () => {
+  expect(leesHtmlTabel(
+    '<table><tr title="<tr>"><td title="x > y">Voor <table><tr><td>binnen</td></tr></table> na</td>' +
+    '<td title="<td>">Tweede</td></tr><tr><th>Volgende</th><td>Laatste</td></tr></table>',
+  )).toEqual([["Voor binnen na", "Tweede"], ["Volgende", "Laatste"]]);
+});

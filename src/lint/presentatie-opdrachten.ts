@@ -71,23 +71,42 @@ export function uitgelijnd(
   breedte: number,
   hoogte: number,
   wijze: Uitlijning,
+  draaiing = 0,
 ): ShapeRect {
+  const zichtbaar = zichtbaarKader(kader, draaiing);
+  const x = (rand: number) => Math.round(kader.x + rand - zichtbaar.x);
+  const y = (rand: number) => Math.round(kader.y + rand - zichtbaar.y);
   const midden = (ruimte: number, maat: number) =>
-    Math.round((ruimte - maat) / 2);
+    (ruimte - maat) / 2;
   switch (wijze) {
     case "links":
-      return { ...kader, x: 0 };
+      return { ...kader, x: x(0) };
     case "centreren":
-      return { ...kader, x: midden(breedte, kader.width) };
+      return { ...kader, x: x(midden(breedte, zichtbaar.width)) };
     case "rechts":
-      return { ...kader, x: breedte - kader.width };
+      return { ...kader, x: x(breedte - zichtbaar.width) };
     case "boven":
-      return { ...kader, y: 0 };
+      return { ...kader, y: y(0) };
     case "midden":
-      return { ...kader, y: midden(hoogte, kader.height) };
+      return { ...kader, y: y(midden(hoogte, zichtbaar.height)) };
     case "onder":
-      return { ...kader, y: hoogte - kader.height };
+      return { ...kader, y: y(hoogte - zichtbaar.height) };
   }
+}
+
+/** Rechthoek van de zichtbare randen, na draaien rond het middelpunt. */
+export function zichtbaarKader(rect: ShapeRect, draaiing: number): ShapeRect {
+  const hoek = ((draaiing || 0) * Math.PI) / 180;
+  const c = Math.abs(Math.cos(hoek));
+  const s = Math.abs(Math.sin(hoek));
+  const width = rect.width * c + rect.height * s;
+  const height = rect.width * s + rect.height * c;
+  return {
+    x: rect.x + (rect.width - width) / 2,
+    y: rect.y + (rect.height - height) / 2,
+    width,
+    height,
+  };
 }
 
 /** De vorm op het hoogste niveau van de dia waarvan het kader het best past. */
@@ -245,7 +264,7 @@ export async function lijnVormUit(
   const deck = handle.snapshot(),
     kader = kaderVan(vorm);
   if (!kader) return false;
-  const rect = uitgelijnd(kader, deck.widthEmu, deck.heightEmu, wijze);
+  const rect = uitgelijnd(kader, deck.widthEmu, deck.heightEmu, wijze, vorm.rotationDeg);
   if (rect.x === kader.x && rect.y === kader.y) return false;
   const resultaat = await toepassen({
     expectVersion: handle.version(),

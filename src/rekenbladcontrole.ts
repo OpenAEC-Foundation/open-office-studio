@@ -105,7 +105,7 @@ function ontsnap(tekst: string) {
         code[1] === "x" || code[1] === "X"
           ? parseInt(code.slice(2), 16)
           : parseInt(code.slice(1), 10);
-      return Number.isFinite(getal) ? String.fromCodePoint(getal) : geheel;
+      return getal > 0 && getal <= 0x10ffff ? String.fromCodePoint(getal) : geheel;
     }
     return ENTITEITEN[code] ?? geheel;
   });
@@ -264,15 +264,24 @@ function inventariseerBlad(
   xml: string,
 ) {
   const gedeeld = new Map<string, string>();
+  const volgers: { groep: string; cel: Formulecel }[] = [];
+  function controleerFormule(formule: string, plek: string) {
+    for (const naam of functiesInFormule(formule)) {
+      if (!isOndersteund(naam))
+        voegToe(controle.onbekendeFuncties, kaleNaam(naam), plek);
+    }
+  }
   for (const m of xml.matchAll(
-    /<(?:\w+:)?c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/(?:\w+:)?c>)/g,
+    /<!--[\s\S]*?-->|<(?:\w+:)?c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/(?:\w+:)?c>)/g,
   )) {
-    const a = attributen(m[1]);
-    const binnen = m[2] ?? "";
-    const plek = `${blad}!${a.r ?? "?"}`;
+    const binnen = m[2];
+    if (!binnen) continue;
     const f = /<(?:\w+:)?f\b([^>]*?)(?:\/>|>([\s\S]*?)<\/(?:\w+:)?f>)/.exec(
       binnen,
     );
+    if (!f && !/\st\s*=\s*(?:"e"|'e')/.test(m[1])) continue;
+    const a = attributen(m[1]);
+    const plek = `${blad}!${a.r ?? "?"}`;
     const v = /<(?:\w+:)?v>([\s\S]*?)<\/(?:\w+:)?v>/.exec(binnen);
     const soort = a.t ?? "n";
     if (soort === "e" && v) voegToe(controle.foutcellen, ontsnap(v[1]), plek);
@@ -284,24 +293,29 @@ function inventariseerBlad(
       else formule = gedeeld.get(fAttr.si) ?? null;
     }
     controle.formules += 1;
-    for (const naam of formule ? functiesInFormule(formule) : []) {
-      if (!isOndersteund(naam))
-        voegToe(controle.onbekendeFuncties, kaleNaam(naam), plek);
-    }
+    if (formule) controleerFormule(formule, plek);
     let opgeslagen: Opgeslagen | null = null;
     if (v) {
       const waarde = ontsnap(v[1]);
       if (soort === "e") opgeslagen = { kind: "error", value: waarde };
       else if (soort === "b")
-        opgeslagen = { kind: "bool", value: waarde === "1" };
+        opgeslagen = { kind: "bool", value: waarde === "1" || waarde === "true" };
       else if (soort === "str" || soort === "s" || soort === "inlineStr")
         opgeslagen = { kind: "text", value: waarde };
       else opgeslagen = { kind: "number", value: Number(waarde) };
     } else {
       controle.zonderUitkomst.push(plek);
     }
-    const r = a.r ?? "?";
-    controle.cellen.push({ blad, cel: r, formule, opgeslagen });
+    const cel = { blad, cel: a.r ?? "?", formule, opgeslagen };
+    controle.cellen.push(cel);
+    if (!formule && fAttr.t === "shared" && fAttr.si !== undefined)
+      volgers.push({ groep: fAttr.si, cel });
+  }
+  for (const { groep, cel } of volgers) {
+    const formule = gedeeld.get(groep);
+    if (!formule) continue;
+    cel.formule = formule;
+    controleerFormule(formule, `${blad}!${cel.cel}`);
   }
 }
 
@@ -341,7 +355,7 @@ export function vergelijkCache(
 /** Leest alle formulecellen in één readCells-aanvraag per 5.000 cellen. */
 export function leesUitWerkboek(
   handle: Pick<WorkbookHandle, "readCells">,
-  controle: RekenbladControle,
+  controle: Pick<RekenbladControle, "cellen">,
 ): (blad: string, cel: string) => XlsxCellValue | undefined {
   const catalogus = handle.readCells({ ranges: [] });
   const waarden = new Map<string, XlsxCellValue>();

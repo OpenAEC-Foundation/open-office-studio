@@ -45,7 +45,11 @@ it("laat na een geweigerd bestand een normaal Writer-document bewerken, opslaan 
   for (const n of [0, 26, 27]) {
     const geopend = await bereidOpenen("Document.docx", doc(n), hulp);
     const schrijver = await parseDocx(geopend!.bytes, {preloadFonts:false});
-    expect(strFromU8(unzipSync(new Uint8Array(await repackDocx(schrijver)))[hoofdbestand])).toContain("Input");
+    const bewaard = strFromU8(unzipSync(new Uint8Array(await repackDocx(schrijver)))[hoofdbestand]);
+    expect(bewaard).toContain("Input");
+    expect([...bewaard.matchAll(/<w:id w:val="(\d+)"/g)].map(m => Number(m[1]))).toEqual(
+      Array.from({ length: n }, (_, i) => i + 1),
+    );
   }
   const gewoon = await bereidOpenen("New.docx", doc(0), hulp);
   const bewerkt = await parseDocx(gewoon!.bytes, {preloadFonts:false});

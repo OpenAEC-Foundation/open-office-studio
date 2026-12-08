@@ -152,6 +152,8 @@ export default function OfficeEditor(props: EditorProps) {
   const rekenbladHost = useRef<HTMLDivElement>(null);
   const presentatieNotitieHost = useRef<HTMLDivElement>(null);
   const [openFout, zetOpenFout] = useState<{ bytes: Uint8Array; bericht: string } | null>(null);
+  const [trageStart, zetTrageStart] = useState<Uint8Array | null>(null);
+  const [startpoging, zetStartpoging] = useState(0);
   const [rekenbladApi, setRekenbladApi] = useState<XlsxEditorApi | null>(null);
   const [diaBreedte, setDiaBreedte] = useState<number>();
   const [presentatieApi, setPresentatieApi] = useState<PptxEditorApi | null>(
@@ -177,6 +179,7 @@ export default function OfficeEditor(props: EditorProps) {
     voorVervangen: () => {
       stopLijstvervolg.current?.();
       stopLijstvervolg.current = null;
+      recent.current.registreer(null);
       setDocumentGereed(false);
       setRekenbladApi(null);
       setPresentatieApi(null);
@@ -191,7 +194,7 @@ export default function OfficeEditor(props: EditorProps) {
         if (!presentatieApi)
           throw new Error(i18next.t("shell:errors.presentationNotReady"));
         await presentatieApi.flushPendingInput();
-        return werkDianummersBij(await presentatieApi.save());
+        return werkDianummersBij(await presentatieApi.save(), true);
       }
       if (!docx.current?.getDocument())
         throw new Error(i18next.t("shell:errors.documentNotReady"));
@@ -253,6 +256,20 @@ export default function OfficeEditor(props: EditorProps) {
       : herladen.bytes,
     [herladen.bytes, props.soort],
   );
+  const rekenbladOpenMislukt = openFout?.bytes === rekenbladBytes;
+  useEffect(() => {
+    if (props.soort !== "xlsx" || rekenbladApi || rekenbladOpenMislukt ||
+        samen.status === "wachten" || samen.status === "geweigerd") return;
+    const timer = window.setTimeout(() => {
+      zetTrageStart(rekenbladBytes);
+    }, 30_000);
+    return () => window.clearTimeout(timer);
+  }, [props.soort, rekenbladBytes, rekenbladApi, rekenbladOpenMislukt, samen.status, startpoging]);
+  const herstartRekenblad = () => {
+    zetOpenFout(null);
+    zetTrageStart(null);
+    zetStartpoging(poging => poging + 1);
+  };
   // Spellingcontrole en autocorrectie (#21): golflijnen, menu, F7, statusbalk.
   const spelling = useTekstSpelling(
     () => docx.current,
@@ -454,6 +471,7 @@ export default function OfficeEditor(props: EditorProps) {
       bereidRasterWeergave(api, herladenRecent.current.bytes, recent.current.naam);
       // De gesplitste weergave uit het bestand (#60).
       laadSplitsing(api.handle, splitsSleutel, herladenRecent.current.bytes);
+      zetTrageStart(null);
       setRekenbladApi(api);
       const stopWijziging = registreerWijziging(api.handle, () =>
         recent.current.gewijzigd(),
@@ -469,9 +487,12 @@ export default function OfficeEditor(props: EditorProps) {
             rekenbladMelding,
           }) => {
             const controle = inventariseerRekenblad(recent.current.bytes);
+            const lees = leesUitWerkboek(api.handle, {
+              cellen: controle.cellen.filter(cel => cel.opgeslagen !== null),
+            });
             const melding = rekenbladMelding(
               controle,
-              vergelijkCache(controle, leesUitWerkboek(api.handle, controle)),
+              vergelijkCache(controle, lees),
             );
             if (melding?.ernst === "waarschuwing")
               meldEditor(
@@ -519,7 +540,7 @@ export default function OfficeEditor(props: EditorProps) {
       props.registreer(Object.assign(
         async () => {
           await api.flushPendingInput();
-          return werkDianummersBij(api.save());
+          return werkDianummersBij(api.save(), true);
         },
         { bereidVoor: () => api.flushPendingInput() },
       ));
@@ -613,15 +634,21 @@ export default function OfficeEditor(props: EditorProps) {
           <DocumentLettertypen.Provider value={documentLettertypen}>
           <EditorZichtbaar.Provider value={props.zichtbaar ?? true}>
             <div className="office-rekenblad-host" ref={rekenbladHost}>
-              {openFout?.bytes === rekenbladBytes && !rekenbladApi ? (
+              {trageStart === rekenbladBytes && !rekenbladApi && !rekenbladOpenMislukt && (
+                <div className="office-editorfout">
+                  <p role="status">{t("errors.spreadsheetNotReady")}</p>
+                  <button type="button" onClick={herstartRekenblad}>{t("common:retry")}</button>
+                </div>
+              )}
+              {openFout && rekenbladOpenMislukt && !rekenbladApi ? (
                 <div role="alert" className="office-editorfout">
                   <p>{t("errors.editorFailed", { error: openFout.bericht })}</p>
-                  <button type="button" onClick={() => zetOpenFout(null)}>
+                  <button type="button" onClick={herstartRekenblad}>
                     {t("common:retry")}
                   </button>
                 </div>
               ) : <XlsxEditor
-                key={herladen.sleutel}
+                key={`${herladen.sleutel}:${startpoging}`}
                 legacySyncApi
                 file={rekenbladBytes}
                 plugins={xlsxPlugins}

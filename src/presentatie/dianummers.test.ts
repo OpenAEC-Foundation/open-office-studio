@@ -246,4 +246,14 @@ describe("verliesvrije OOXML-veldcorrectie", () => {
     ])
       expect(werkDianummersBij(b)).toBe(b);
   });
+  it("weigert onvolledige PPTX-uitvoer voordat de editor het origineel overschrijft", () => {
+    const bytes = new Uint8Array(readFileSync("public/templates/nieuw.pptx"));
+    expect(werkDianummersBij(bytes, true)).toBe(bytes);
+    for (const pad of ["[Content_Types].xml", "_rels/.rels", "ppt/slides/slide1.xml"]) {
+      const delen = unzipSync(bytes);
+      expect(delen[pad]).toBeDefined();
+      delete delen[pad];
+      expect(() => werkDianummersBij(zipSync(delen), true)).toThrow();
+    }
+  });
 });

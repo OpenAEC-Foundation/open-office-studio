@@ -247,6 +247,8 @@ describe("doorzoekbare keuzelijst met meegroeiende bron (#376)", () => {
         { row: 1, col: 4, input: "b" },
       ]);
       expect(bronGroei(h, 0, `'${naam}'!$E$1`)?.formule).toBe(`'${naam}'!$E$1:$E$2`);
+      expect(bronGroei(h, 0, `  = '${naam}'!$E$1  `)?.formule).toBe(`'${naam}'!$E$1:$E$2`);
+      expect(lijstWaarden(h, 0, `  = '${naam}'!$E$2:$E$1  `)).toEqual(["a", "b"]);
     } finally {
       h.dispose();
     }

@@ -198,8 +198,6 @@ export function useDiaActies() {
     bewerken(async (api) => {
       const keuze = geselecteerdeVorm(api);
       if (!keuze) throw new Error(melding("selectObject"));
-      if (keuze.vorm.rotationDeg)
-        throw new Error(melding("rotatedAlign"));
       await lijnVormUit(
         api.handle,
         toepassen(api),

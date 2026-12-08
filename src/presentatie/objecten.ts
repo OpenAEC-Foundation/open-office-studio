@@ -1,7 +1,7 @@
 import type { PptxEditorApi } from "@betteroffice/pptx-react";
 import type { ShapeRect, ShapeSnapshot } from "@betteroffice/pptx";
 import i18next from "../i18n/config";
-import { kaderVan, type Uitlijning } from "../lint/presentatie-opdrachten";
+import { kaderVan, zichtbaarKader, type Uitlijning } from "../lint/presentatie-opdrachten";
 
 export type ObjectOpdracht = Uitlijning | "horizontaal" | "verticaal";
 export interface ObjectKader {
@@ -31,17 +31,7 @@ export function objectKaders(vormen: readonly ShapeSnapshot[]): ObjectKader[] {
 
 /** De zichtbare randen van een gedraaid object, rond zijn middelpunt. */
 export function zichtKader(o: ObjectKader): ShapeRect {
-  const hoek = ((o.draaiing || 0) * Math.PI) / 180;
-  const c = Math.abs(Math.cos(hoek)),
-    s = Math.abs(Math.sin(hoek));
-  const width = o.rect.width * c + o.rect.height * s;
-  const height = o.rect.width * s + o.rect.height * c;
-  return {
-    x: o.rect.x + (o.rect.width - width) / 2,
-    y: o.rect.y + (o.rect.height - height) / 2,
-    width,
-    height,
-  };
+  return zichtbaarKader(o.rect, o.draaiing);
 }
 
 /** Lijn zichtbare randen uit; verdelen houdt de buitenste randen op hun plek. */
