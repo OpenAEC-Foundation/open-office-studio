@@ -334,7 +334,7 @@ export function controleerPakket(bytes: Uint8Array, soort: Soort) {
     for (const [naam, inhoud] of Object.entries(bestanden))
       if (naam.startsWith("word/") && naam.endsWith(".xml") && sdtDiepte(inhoud, MAX_SDT_DIEPTE) > MAX_SDT_DIEPTE)
         throw new Error(
-          `Dit document bevat inhoudsbesturingselementen die meer dan ${MAX_SDT_DIEPTE} niveaus diep in elkaar zitten en kan daardoor niet veilig worden geopend.`,
+          `Dit document bevat inhoudsbesturingselementen die meer dan ${MAX_SDT_DIEPTE} niveaus diep in elkaar zitten. Maak in het bronprogramma een kopie met minder geneste inhoudsbesturingselementen en open die kopie.`,
         );
   const hoofd = {
     docx: "word/document.xml",

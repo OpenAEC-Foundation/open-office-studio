@@ -159,22 +159,27 @@ describe.skipIf(!bin)("Desktop OpenDocument zonder conversieprogramma", () => {
     expect(bron).toEqual(origineel);
   });
 
-  it("neemt een ODS-lijngrafiek met levende celverwijzingen mee naar XLSX", async () => {
+  it.each(["line", "scatter"])("neemt een ODS-%s-grafiek met levende celverwijzingen mee naar XLSX", async (soort) => {
+    const spreiding = soort === "scatter";
     const cellen = '<table:table-row><table:table-cell office:value-type="string"><text:p>Maand</text:p></table:table-cell><table:table-cell office:value-type="string"><text:p>Omzet</text:p></table:table-cell></table:table-row>' +
-      ['Jan', 'Feb'].map((maand, i) => `<table:table-row><table:table-cell office:value-type="string"><text:p>${maand}</text:p></table:table-cell><table:table-cell office:value-type="float" office:value="${12 + i * 7}"/></table:table-row>`).join("");
+      ['Jan', 'Feb'].map((maand, i) => `<table:table-row>${spreiding ? `<table:table-cell office:value-type="float" office:value="${i * 3 + 1}"/>` : `<table:table-cell office:value-type="string"><text:p>${maand}</text:p></table:table-cell>`}<table:table-cell office:value-type="float" office:value="${12 + i * 7}"/></table:table-row>`).join("");
     const delen = unzipSync(fixture("ods", `<table:table table:name="Test Data">${cellen}<table:shapes><draw:frame svg:x="5cm" svg:y="2cm" svg:width="8cm" svg:height="6cm"><draw:object xlink:href="./Chart 1" xlink:type="simple"/></draw:frame></table:shapes></table:table>`));
     const manifest = "META-INF/manifest.xml";
     delen[manifest] = strToU8(strFromU8(delen[manifest]).replace("</manifest:manifest>",
       '<manifest:file-entry manifest:full-path="Chart 1/" manifest:media-type="application/vnd.oasis.opendocument.chart"/><manifest:file-entry manifest:full-path="Chart 1/content.xml" manifest:media-type="text/xml"/></manifest:manifest>',
     ));
-    delen["Chart 1/content.xml"] = strToU8(`<office:document-content xmlns:office="${ns}office:1.0" xmlns:chart="${ns}chart:1.0" xmlns:text="${ns}text:1.0" xmlns:table="${ns}table:1.0"><office:body><office:chart><chart:chart chart:class="chart:line"><chart:title><text:p>Omzet per maand</text:p></chart:title><chart:plot-area><chart:axis chart:dimension="x"><chart:categories table:cell-range-address="$'Test Data'.$A$2:.$A$3"/></chart:axis><chart:axis chart:dimension="y" chart:name="primary-y"/><chart:series chart:attached-axis="primary-y" chart:label-cell-address="$'Test Data'.$B$1" chart:values-cell-range-address="$'Test Data'.$B$2:.$B$3"/></chart:plot-area></chart:chart></office:chart></office:body></office:document-content>`);
+    const categories = 'table:cell-range-address="$\'Test Data\'.$A$2:.$A$3"';
+    const xAxis = spreiding ? "" : `<chart:categories ${categories}/>`;
+    const domain = spreiding ? `<chart:domain ${categories}/>` : "";
+    delen["Chart 1/content.xml"] = strToU8(`<office:document-content xmlns:office="${ns}office:1.0" xmlns:chart="${ns}chart:1.0" xmlns:text="${ns}text:1.0" xmlns:table="${ns}table:1.0"><office:body><office:chart><chart:chart chart:class="chart:${soort}"><chart:title><text:p>Omzet per maand</text:p></chart:title><chart:plot-area><chart:axis chart:dimension="x">${xAxis}</chart:axis><chart:axis chart:dimension="y" chart:name="primary-y"/><chart:series chart:attached-axis="primary-y" chart:label-cell-address="$'Test Data'.$B$1" chart:values-cell-range-address="$'Test Data'.$B$2:.$B$3">${domain}</chart:series></chart:plot-area></chart:chart></office:chart></office:body></office:document-content>`);
     const bron = zipSync(delen);
     const resultaat = await bereidOpenen("Verkoop.ods", bron, { converteer, runtimeBeschikbaar });
     expect(resultaat).toMatchObject({ alsNieuw: true, exportFormaat: "xlsx" });
     expect(resultaat.rapport.regels.find((r) => r.id === "native-odf-grafieken")?.gevolg).toContain("bewerkbare kopie");
     const pakket = unzipSync(resultaat.bytes);
     const grafiek = strFromU8(pakket["xl/charts/chart1.xml"]);
-    expect(grafiek).toContain("<c:lineChart>");
+    expect(grafiek).toContain(`<c:${soort}Chart>`);
+    if (spreiding) expect(grafiek).toMatch(/<c:xVal><c:numRef>[\s\S]*?<c:v>4<\/c:v>/);
     expect(grafiek).toContain("Omzet per maand");
     expect(grafiek).toContain("$A$2:$A$3");
     expect(grafiek).toContain("$B$2:$B$3");

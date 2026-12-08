@@ -125,6 +125,7 @@ fn maak_grafiek(
         "area" => ChartType::Area,
         "circle" => ChartType::Pie,
         "ring" => ChartType::Doughnut,
+        "scatter" => ChartType::Scatter,
         _ => return None,
     };
     let mut uit = Chart::new(soort);
@@ -184,7 +185,18 @@ fn maak_grafiek(
             serie.attribute((CHART, "values-cell-range-address"))?,
             bladen,
         )?;
-        punten += lengte(waarden);
+        let domeinen = serie.children().filter(|n| n.has_tag_name((CHART, "domain")));
+        let categorie = if type_ == "scatter" {
+            let mut domeinen = domeinen;
+            let x = domeinen.next()?;
+            if domeinen.next().is_some() {
+                return None;
+            }
+            Some(reeks(x.attribute((TABLE, "cell-range-address"))?, bladen)?)
+        } else {
+            categorie
+        };
+        punten += lengte(waarden) + categorie.map_or(0, lengte);
         let doel = uit.add_series().set_values(waarden);
         if let Some(categorie) = categorie {
             if lengte(categorie) != lengte(waarden) {

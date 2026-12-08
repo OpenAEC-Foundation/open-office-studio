@@ -72,6 +72,17 @@ describe("functienamen in formules", () => {
 });
 
 describe("inventarisatie bij openen", () => {
+  it("herkent gedeelde formules als een volger voor de broncel staat", () => {
+    const controle = inventariseerRekenblad(werkboek({
+      Blad: '<!-- <c r="A9"><f>NEGEER()</f></c> -->' +
+        '<c r="A2"><f t="shared" si="7"/><v>4</v></c>' +
+        '<c r="A1" t="b"><f t="shared" si="7" ref="A1:A2">IRR(B1)</f><v>true</v></c>',
+    }));
+    expect(controle.formules).toBe(2);
+    expect(controle.onbekendeFuncties).toEqual({ IRR: ["Blad!A1", "Blad!A2"] });
+    expect(controle.cellen[0].formule).toBe("IRR(B1)");
+    expect(controle.cellen[1].opgeslagen).toEqual({ kind: "bool", value: true });
+  });
   const bytes = werkboek(
     {
       Rekenen: [

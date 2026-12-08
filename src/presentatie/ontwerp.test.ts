@@ -6,7 +6,7 @@ import {
   type PresentationHandle,
 } from "@betteroffice/pptx";
 import { Pakket } from "../grafieken/pakket";
-import { attr, kind, leesXml, zoekAlle } from "../grafieken/xml";
+import { attr, kind, leesXml, vervang, zoekAlle } from "../grafieken/xml";
 import {
   ontwerpIds,
   dupliceerLayout,
@@ -265,6 +265,19 @@ describe("PPTX diamodellen, indelingen en thema's", () => {
       .slides[0].shapes.find((s) => s.name === "Eigen vorm")!;
     expect([own.x, own.y, own.width, own.height]).toEqual([500, 600, 700, 800]);
     expect(zoekAlle(root, "t").length).toBe(zoekAlle(leesXml(old), "t").length);
+
+    // Als het nieuwe ontwerp nergens dezelfde placeholderindex biedt,
+    // moet de bestaande geometrie behouden blijven.
+    const layout = i.dias[0].layout;
+    const layoutXml = p.lees(layout);
+    const plaatshouders = zoekAlle(leesXml(layoutXml), "ph");
+    p.schrijf(layout, vervang(layoutXml, plaatshouders.map((ph, nr) => ({
+      start: ph.start,
+      eind: ph.eind,
+      tekst: `<${ph.naam} idx="${nr + 100}"/>`,
+    }))));
+    const zonderMatch = new Pakket(pasLayoutToe(p.inpakken(), [0], layout, true));
+    expect(zonderMatch.lees(i.dias[0].pad)).toBe(old);
   });
   it.each([THEMAS[0], THEMAS[1], THEMAS[2]])(
     "isoleert thema $naam voor één dia en behoudt de andere masters/dia's",

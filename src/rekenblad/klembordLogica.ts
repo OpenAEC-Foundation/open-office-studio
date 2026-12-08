@@ -65,7 +65,7 @@ export function naarHtml(rijen: HtmlCel[][], breedten: number[] = []) {
             const span =
               (c.rijen && c.rijen > 1 ? ` rowspan="${c.rijen}"` : "") +
               (c.kolommen && c.kolommen > 1 ? ` colspan="${c.kolommen}"` : "");
-            const inhoud = html(c.tekst).replace(/\r?\n/g, "<br>");
+            const inhoud = html(c.tekst).replace(/\r\n?|\n/g, "<br>");
             const ruw =
               c.ruw !== undefined && Number.isFinite(c.ruw) ? ` x:num="${c.ruw}" sdval="${c.ruw}"` : "";
             return `<td${span}${ruw}${stijl.length ? ` style="${stijl.join(";")}"` : ""}>${inhoud}</td>`;
@@ -159,15 +159,42 @@ export function leesHtmlTabel(
   const rijen: string[][] = [];
   const bezet: boolean[][] = [];
   let r = 0;
-  const rijRe = /<tr[\s>][\s\S]*?(?=<tr[\s>]|<\/table>|$)/gi;
-  for (const [rijHtml] of tabel.matchAll(rijRe)) {
-    const rij = (rijen[r] ??= []);
+  const tabelRijen: { tag: string; inhoud: string }[][] = [];
+  let huidigeRij: (typeof tabelRijen)[number] | undefined;
+  let huidigeCel: { tag: string; begin: number } | undefined;
+  function sluitCel(einde: number) {
+    if (!huidigeRij || !huidigeCel) return;
+    huidigeRij.push({
+      tag: huidigeCel.tag,
+      inhoud: tabel.slice(huidigeCel.begin, einde),
+    });
+    huidigeCel = undefined;
+  }
+  diepte = 0;
+  for (const token of tabel.matchAll(tags)) {
+    const [tag, sluit, naam] = token;
+    const positie = token.index;
+    // De tokenizer loopt ook door inhoud van geneste tabellen. Die inhoud
+    // hoort bij de omringende cel en levert zelf geen spreadsheetrijen op.
+    const lokaal = naam?.toLowerCase();
+    if (lokaal === "table") {
+      if (diepte === 1 && sluit) sluitCel(positie);
+      diepte += sluit ? -1 : 1;
+    } else if (diepte === 1 && lokaal === "tr") {
+      sluitCel(positie);
+      huidigeRij = sluit ? undefined : [];
+      if (huidigeRij) tabelRijen.push(huidigeRij);
+    } else if (diepte === 1 && huidigeRij && (lokaal === "td" || lokaal === "th")) {
+      sluitCel(positie);
+      if (!sluit) huidigeCel = { tag, begin: positie + tag.length };
+    }
+  }
+  sluitCel(tabel.length);
+  for (const tabelRij of tabelRijen) {
+    rijen[r] ??= [];
     let c = 0;
-    const celRe = /<t([dh])(\s[^>]*)?>([\s\S]*?)(?=<t[dh][\s>]|<\/tr>|$)/gi;
-    for (const m of rijHtml.matchAll(celRe)) {
+    for (const { tag, inhoud } of tabelRij) {
       while (bezet[r]?.[c]) c++;
-      const tag = `<t${m[1]}${m[2] ?? ""}>`;
-      const inhoud = m[3].replace(/<\/t[dh]>\s*$/i, "");
       const ruw = attribuut(tag, "x:num") ?? attribuut(tag, "sdval");
       if (ruw !== undefined && ruw !== "" && Number.isFinite(Number(ruw))) leesGetal?.(r, c, Number(ruw));
       const tekst =
@@ -179,15 +206,16 @@ export function leesHtmlTabel(
                 .replace(/\s+/g, " ")
                 .replace(/<br\s*\/?>/gi, "\n")
                 .replace(/<\/(p|div|li)>\s*(?=<(p|div|li)[\s>])/gi, "\n")
-                .replace(/<[^>]+>/g, ""),
+                .replace(tags, ""),
             )
               .split("\n")
               .map((regel) => regel.replace(/\u00a0/g, " ").trim())
               .join("\n")
               .trim();
-      const rs = Math.max(1, Math.min(Number(attribuut(tag, "rowspan")) || 1, 1000));
-      const cs = Math.max(1, Math.min(Number(attribuut(tag, "colspan")) || 1, 1000));
-      opties?.cel?.(r, c, tekst, tag + inhoud + `</t${m[1]}>`, rs, cs);
+      const rs = Math.max(1, Math.min(Math.trunc(Number(attribuut(tag, "rowspan"))) || 1, 1000));
+      const cs = Math.max(1, Math.min(Math.trunc(Number(attribuut(tag, "colspan"))) || 1, 1000));
+      const tagNaam = /^<th/i.test(tag) ? "th" : "td";
+      opties?.cel?.(r, c, tekst, tag + inhoud + `</${tagNaam}>`, rs, cs);
       for (let i = 0; i < rs; i++)
         for (let j = 0; j < cs; j++) {
           (bezet[r + i] ??= [])[c + j] = true;
@@ -195,9 +223,9 @@ export function leesHtmlTabel(
         }
       c += cs;
     }
-    if (rij.length || rijHtml.trim()) r++;
+    r++;
   }
-  const breedte = Math.max(0, ...rijen.map((rij) => rij.length));
+  const breedte = rijen.reduce((max, rij) => Math.max(max, rij.length), 0);
   if (!breedte) return null;
   return rijen.map((rij) => Array.from({ length: breedte }, (_, i) => rij[i] ?? ""));
 }

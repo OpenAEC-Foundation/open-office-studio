@@ -2,6 +2,7 @@
 import { strFromU8, strToU8, unzipSync, zipSync, type Unzipped } from "fflate";
 import { Pakket } from "../grafieken/pakket";
 import { voegZipDelenSamen, zipDelen } from "../grafieken/zipdelen";
+import i18next from "../i18n/config";
 import {
   attr,
   attrNs,
@@ -19,6 +20,8 @@ import {
 const P = "http://schemas.openxmlformats.org/presentationml/2006/main";
 const A = "http://schemas.openxmlformats.org/drawingml/2006/main";
 const R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+const STRICT_R = "http://purl.oclc.org/ooxml/officeDocument/relationships";
+const STRICT_P = "http://purl.oclc.org/ooxml/presentationml/main";
 const MC = "http://schemas.openxmlformats.org/markup-compatibility/2006";
 function inDiaVorm(f: XmlElement) {
   const p = f.ouder,
@@ -51,8 +54,9 @@ function inDiaVorm(f: XmlElement) {
  * De SDK bewaart tekstvelden met hun laatst berekende tekst. Werk de echte
  * slidenum-velden bij volgens sldIdLst; vaste tekst, datum, master en notities
  * blijven ongewijzigd. Ongewijzigde ZIP-onderdelen blijven gecomprimeerd.
+ * Bij opslaan moet de serializer een compleet presentatiepakket afleveren.
  */
-export function werkDianummersBij(bytes: Uint8Array): Uint8Array {
+export function werkDianummersBij(bytes: Uint8Array, controleerOpslag = false): Uint8Array {
   const delen = zipDelen(bytes),
     index = delen && new Map(delen.map((d) => [d.naam, d]));
   let fallback: Unzipped | undefined;
@@ -77,17 +81,23 @@ export function werkDianummersBij(bytes: Uint8Array): Uint8Array {
     const xml = lees(Pakket.relsPad(pad));
     return xml ? kinderen(leesXml(xml), "Relationship") : [];
   }
+  const fout = () => new Error(i18next.t("shell:errors.documentSaveFailed"));
+  if (controleerOpslag && !(index?.has("[Content_Types].xml") ?? lees("[Content_Types].xml")))
+    throw fout();
   const hoofd = relaties("").find(
     (r) =>
-      attr(r, "Type") === `${R}/officeDocument` &&
+      [`${R}/officeDocument`, `${STRICT_R}/officeDocument`].includes(attr(r, "Type") ?? "") &&
       attr(r, "TargetMode") !== "External",
   );
-  if (!hoofd) return bytes;
-  const presPad = Pakket.doelPad("", attr(hoofd, "Target") ?? ""),
-    presXml = lees(presPad);
-  if (!presXml) return bytes;
-  const pres = leesXml(presXml);
-  if (namespaceVan(pres, pres.voorvoegsel) !== P) return bytes;
+  const presPad = hoofd && Pakket.doelPad("", attr(hoofd, "Target") ?? "");
+  const presXml = presPad ? lees(presPad) : null;
+  const pres = presXml ? leesXml(presXml) : undefined;
+  const naamruimte = pres && namespaceVan(pres, pres.voorvoegsel);
+  if (!presPad || pres?.lokaal !== "presentation" || (naamruimte !== P && naamruimte !== STRICT_P)) {
+    if (controleerOpslag) throw fout();
+    return bytes;
+  }
+  if (naamruimte !== P) return bytes;
   const begin = Number(attr(pres, "firstSlideNum") ?? 1),
     eerste = Number.isSafeInteger(begin) && begin >= 0 ? begin : 1;
   const rels = relaties(presPad),
@@ -100,10 +110,16 @@ export function werkDianummersBij(bytes: Uint8Array): Uint8Array {
           attr(r, "Type") === `${R}/slide` &&
           attr(r, "TargetMode") !== "External",
       );
-    if (!rel) return;
+    if (!rel) {
+      if (controleerOpslag) throw fout();
+      return;
+    }
     const pad = Pakket.doelPad(presPad, attr(rel, "Target") ?? ""),
       xml = lees(pad);
-    if (!xml) return;
+    if (!xml) {
+      if (controleerOpslag) throw fout();
+      return;
+    }
     const root = leesXml(xml),
       nummer = String(eerste + i);
     const edits = zoekAlle(root, "fld")

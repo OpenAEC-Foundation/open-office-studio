@@ -18,6 +18,7 @@ import {
 } from "../grafieken/xml";
 import {
   adres,
+  bereikA1,
   ontleedVerwijzing,
   verschuifFormule,
 } from "../lint/rekenblad-logica";
@@ -210,7 +211,7 @@ export function lijstOpties(
               : "FALSE"
             : "'" + v.value,
   });
-  const f = formule.replace(/^=/, "").trim();
+  const f = formule.trim().replace(/^=/, "").trim();
   if (f.startsWith('"') && f.endsWith('"'))
     return f
       .slice(1, -1)
@@ -252,7 +253,7 @@ export function lijstOpties(
     10000
   )
     throw new Error(i18next.t("spreadsheet:validation.errors.listTooLarge"));
-  return celWaarde(h, index, verwijzing.replace(/^.*!/, "").replace(/\$/g, ""))
+  return celWaarde(h, index, bereikA1(ref.bereik))
     .flat()
     .map((c) => optie(c.value));
 }

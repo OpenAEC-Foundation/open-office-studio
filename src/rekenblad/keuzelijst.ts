@@ -79,7 +79,7 @@ export function groeiAantal(bereik: Bereik, gevuld: (row: number, col: number) =
  * een vaste lijst ("a,b"), een naam, een formule of als er niets bijkomt.
  */
 export function bronGroei(h: WorkbookHandle, blad: number, formule: string): Brongroei | null {
-  const f = formule.replace(/^=/, "").trim();
+  const f = formule.trim().replace(/^=/, "").trim();
   if (!f || f.startsWith('"')) return null;
   const ref = ontleedVerwijzing(f);
   if (!ref) return null;

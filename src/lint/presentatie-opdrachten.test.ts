@@ -44,6 +44,7 @@ describe("uitgelijnd", () => {
     expect(uitgelijnd(kader, 1000, 500, "boven").y).toBe(0);
     expect(uitgelijnd(kader, 1000, 500, "midden").y).toBe(225);
     expect(uitgelijnd(kader, 1000, 500, "onder")).toEqual({ ...kader, y: 450 });
+    expect(uitgelijnd(kader, 1000, 500, "rechts", 90)).toEqual({ ...kader, x: 925 });
   });
 });
 

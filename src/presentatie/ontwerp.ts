@@ -290,8 +290,25 @@ export function pasLayoutToe(
   reset = false,
 ) {
   const p = new Pakket(bytes);
-  if (!info(p).layouts.some((l) => l.pad === layout))
-    throw new OntwerpFout("missing");
+  const doelLayout = info(p).layouts.find((l) => l.pad === layout);
+  if (!doelLayout) throw new OntwerpFout("missing");
+  const placeholder = (sp: XmlElement) => kind(kind(kind(sp, "nvSpPr"), "nvPr"), "ph");
+  const geometrie = (sp: XmlElement) => kind(kind(sp, "spPr"), "xfrm");
+  const index = (ph: XmlElement) => Number(attr(ph, "idx") ?? 0);
+  const type = (ph: XmlElement) => attr(ph, "type") ?? "obj";
+  const placeholders = (deel: string) =>
+    kinderen(kind(kind(leesXml(p.lees(deel)), "cSld"), "spTree"), "sp").flatMap(sp => {
+      const ph = placeholder(sp);
+      return ph ? [{ ph, geometrie: geometrie(sp) }] : [];
+    });
+  const erftGeometrie = new Set<number>();
+  if (reset) {
+    const model = placeholders(doelLayout.master);
+    for (const { ph, geometrie } of placeholders(layout)) {
+      if (geometrie || model.some(m => type(m.ph) === type(ph) && m.geometrie))
+        erftGeometrie.add(index(ph));
+    }
+  }
   for (const pad of selectieGeldig(p, selectie)) {
     koppel(p, pad, LAYOUT, layout);
     if (reset) {
@@ -301,8 +318,9 @@ export function pasLayoutToe(
       const tree = kind(kind(root, "cSld"), "spTree");
       if (!tree) throw new OntwerpFout("invalid");
       for (const sp of elementen(tree)) {
-        if (!kind(kind(kind(sp, "nvSpPr"), "nvPr"), "ph")) continue;
-        const xf = kind(kind(sp, "spPr"), "xfrm");
+        const ph = placeholder(sp);
+        if (!ph || !erftGeometrie.has(index(ph))) continue;
+        const xf = geometrie(sp);
         if (xf) wijzigingen.push({ start: xf.start, eind: xf.eind, tekst: "" });
       }
       if (wijzigingen.length) p.schrijf(pad, vervang(xml, wijzigingen));
