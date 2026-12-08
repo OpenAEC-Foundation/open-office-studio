@@ -149,6 +149,10 @@ fn maak_grafiek(
     if let Some(hoogte) = pixellengte(frame.attribute((SVG, "height"))).filter(|n| *n > 0) {
         uit.set_height(hoogte);
     }
+    let primaire_as = plot
+        .children()
+        .find(|n| n.has_tag_name((CHART, "axis")) && n.attribute((CHART, "dimension")) == Some("y"))
+        .and_then(|n| n.attribute((CHART, "name")));
     let categorie = plot
         .descendants()
         .find(|n| n.has_tag_name((CHART, "categories")));
@@ -170,7 +174,9 @@ fn maak_grafiek(
         if aantal > 32
             || (aantal > 1 && matches!(type_, "circle" | "ring"))
             || (serie.attribute((CHART, "class")).is_some() && klasse(serie) != Some(type_))
-            || serie.attribute((CHART, "attached-axis")).is_some()
+            || serie
+                .attribute((CHART, "attached-axis"))
+                .is_some_and(|as_| Some(as_) != primaire_as)
         {
             return None;
         }
