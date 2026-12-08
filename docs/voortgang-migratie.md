@@ -1,5 +1,21 @@
 # Voortgang migratie en open issues
 
+- 8 december, **de weergave van de twee zichtbare paginacanvassen draagt sterk bij aan de vertraging van Writer-selecties op Linux.** In de gewone x86_64-release van `029f88ea` was de volledige markering van acht tekens zonder WebKit-inspectie na 1.176 ms uitleesbaar uit het X11-venster. De toetszender was na uiterlijk 226 ms klaar. De markering groeide op het virtuele scherm in acht zichtbare stappen.
+
+  **Waar de tijd zit.** Drie verse processen met dezelfde DOCX van 65 pagina’s bereikten de juiste bronselectie en twee animatieframes in 959–971 ms. Tussen een selectietoets en de eerste animatiecallback verstreek mediaan 12–13 ms. Daarna verstreek tot de volgende toets nog mediaan 102–105 ms, waarvan de WebKit-hoofdthread naar schatting 96–98 ms draaide. De afzonderlijke WebKit-tijdlijn toont herhaalde layoutlezingen door de tabelgrepen en paint van het editorvenster. De geordende stackmonsters tonen React-renderwerk vooral vóór de callback. De nulwaarden van de WebKit-profielklok laten geen duur per functie of afzonderlijke paint toe.
+
+  | Tijdelijke weergave tijdens acht keer Shift+Left | Tot bronselectie en twee animatieframes |
+  | --- | ---: |
+  | Gewone weergave, drie processen | 959 / 968 / 971 ms |
+  | Alleen de 63 canvassen buiten beeld verborgen | 1.043 ms |
+  | Twee zichtbare canvassen met `will-change: transform` | 971 ms |
+  | Alle canvassen verborgen, paginageometrie behouden | 348 / 348 ms |
+  | Twee zichtbare canvassen tijdelijk als stilstaande PNG weergegeven | 365 / 393 ms |
+
+  **Grenzen van de beeldproef.** De tweede PNG-proef vergde vooraf 240 ms voor aanmaak en uitlezen. Bij dezelfde selectie verschilden na herstel 41.615 pixels in het documentvak. In alle veertien inspectieproeven zijn de selectie van acht en zeven tekens, de woordtelling, 27 tabelgrepen en de bewaarde tekst van 897 hoofdalinea’s gecontroleerd. De 128 tabellen bleven XML-gelijk en de stijlen en instellingen bytegelijk. De afzonderlijke schermproef controleerde de zichtbare markering en de hash van de geopende kopie. Het productieprogramma is ongewijzigd. Doorlooptests voor overige functies, IME, andere platforms en releasevarianten zijn deze stap niet uitgevoerd. [Harnassen, ruwe metingen, beeldbewijs en onafhankelijke controle](tests/2026-12-08-writer-selectie-hoofdthread.tar.gz)
+
+  **Volgende stap.** Test of Writer bij een verschuivende tekstselectie alleen de oude en nieuwe selectierechthoeken kan laten hertekenen terwijl de originele paginacanvassen zichtbaar blijven. Controleer in hetzelfde venster de pixels, responstijd en correcte verversing na typen, scrollen en zoomen, inclusief de laatste pagina. De algemene invoervertraging en stabiliteit blijven open.
+
 - 8 december, **de Writer-statusbalk telt door wanneer een toetsenbordselectie binnen dezelfde opmaak groeit of krimpt.** In de gewone Linux x86_64-desktop selecteerde acht keer Shift+Left na heropenen van de proef-DOCX van 65 pagina’s de tekst `DEPROEF.`. De oude statusbalk bleef in twee native proeven op één of twee tekens staan en in lokaal Chromium op drie. De openbare selectiemelding gaf de statusbalk geen bericht voor de eindpositie. De bestaande leesplug-in meldt ook veranderingen in het weergegeven bereik. De statusbalk voegt die meldingen samen en leest na 150 ms rust de geselecteerde brontekst uit de nog actieve sessie. Een bewegende, ingeklapte cursor vraagt via de extra aansluiting geen telling aan.
 
   **Functioneel en visueel.** In de nieuwe Linux-release en de afzonderlijk gebouwde hosted-variant in lokaal Chromium gaf dezelfde selectie acht tekens en één woord. Na Shift+Right waren dat zeven tekens en één woord. Na opheffen van de selectie verscheen het documenttotaal van 13.987 woorden en 91.478 tekens. In de native exports zijn de tekst van 897 hoofdalinea’s, de XML van alle 128 tabellen en de bytes van stijlen en instellingen vergeleken met de geopende kopieën.
