@@ -32,9 +32,16 @@ it("kan na een vastgelopen desktopinventarisatie de families alsnog ophalen", as
   vi.useFakeTimers();
   vi.stubGlobal("window", { __TAURI_INTERNALS__: {} });
   let laat!: (namen: string[]) => void;
-  invoke.mockImplementationOnce(() => new Promise(resolve => { laat = resolve; }));
+  let markeerAanroep!: () => void;
+  const aangeroepen = new Promise<void>(resolve => { markeerAanroep = resolve; });
+  invoke.mockImplementationOnce(() => new Promise(resolve => {
+    laat = resolve;
+    markeerAanroep();
+  }));
   const eerste = laadSysteemLettertypen();
   expect(laadSysteemLettertypen()).toBe(eerste);
+  // De dynamische import van Tauri kan op een bezette runner langer duren.
+  await aangeroepen;
   await vi.advanceTimersByTimeAsync(CSS_TIJDSLIMIET);
   await expect(eerste).resolves.toEqual([]);
   invoke.mockResolvedValueOnce(["Fresh Family"]);
