@@ -281,7 +281,17 @@ def presentatie(driver, programma, bestand, beeld, *, toets_opslaan_na_fout=Fals
             # Het document moet na de fout ook echt verder bewerkbaar zijn.
             for teken in "boek":
                 driver.toetsen(teken)
-        driver.toetsen("s", ctrl=True)
+            assert driver.js("""
+                const fout = [...document.querySelectorAll('.office-melding[data-toon=fout]')]
+                    .find(el => el.textContent.includes('PPTX retry control'));
+                const knop = [...(fout?.querySelectorAll('button') ?? [])]
+                    .find(el => el.textContent.trim() === 'Try again');
+                if (!knop || knop.disabled) return false;
+                knop.click();
+                return true;
+            """), "De opslagmelding biedt geen werkende nieuwe poging."
+        else:
+            driver.toetsen("s", ctrl=True)
         verwacht[0][2] = "Een mooi boek" if toets_opslaan_na_fout else "Een mooi "
         try:
             wacht(lambda: lees_dia(bestand) == verwacht and driver.js(gereed), "De titelopslag is niet afgerond.")

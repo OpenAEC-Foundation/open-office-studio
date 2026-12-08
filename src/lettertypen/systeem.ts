@@ -63,28 +63,28 @@ function zet(nieuw: string[]) {
 export function laadSysteemLettertypen(vraagToestemming = false): Promise<string[]> {
   if (lijst) return Promise.resolve(lijst);
   if (laden) return laden;
-  laden = (async () => {
-    try {
-      if (desktop()) {
-        const { invoke } = await import("@tauri-apps/api/core");
-        return zet(await invoke<string[]>("systeemlettertypen"));
-      }
-      const w = window as MetLokaleLettertypen;
-      if (!w.queryLocalFonts) return zet([]);
-      if (!vraagToestemming) {
-        const status = await navigator.permissions
-          ?.query({ name: "local-fonts" as PermissionName })
-          .catch(() => null);
-        if (status?.state !== "granted") return [];
-      }
-      lokaal = await w.queryLocalFonts();
-      return zet([...new Set(lokaal.map((f) => f.family))].sort((a, b) => a.localeCompare(b)));
-    } catch {
-      return [];
-    } finally {
-      laden = null;
+  const zoek = async (): Promise<{ families: string[]; bestanden?: LokaalLettertype[] } | null> => {
+    if (desktop()) {
+      const { invoke } = await import("@tauri-apps/api/core");
+      return { families: await invoke<string[]>("systeemlettertypen") };
     }
-  })();
+    const w = window as MetLokaleLettertypen;
+    if (!w.queryLocalFonts) return { families: [] };
+    if (!vraagToestemming) {
+      const status = await navigator.permissions
+        ?.query({ name: "local-fonts" as PermissionName })
+        .catch(() => null);
+      if (status?.state !== "granted") return null;
+    }
+    const bestanden = await w.queryLocalFonts();
+    const families = [...new Set(bestanden.map((f) => f.family))].sort((a, b) => a.localeCompare(b));
+    return { families, bestanden };
+  };
+  laden = binnenTijd(zoek(), CSS_TIJDSLIMIET, null).then(resultaat => {
+    if (!resultaat) return [];
+    lokaal = resultaat.bestanden ?? null;
+    return zet(resultaat.families);
+  }).catch(() => []).finally(() => { laden = null; });
   return laden;
 }
 

@@ -97,18 +97,17 @@ export function usePresentatieStatus(api: PptxEditorApi | null, zichtbaar: boole
     if (!api || !zichtbaar) return;
     let frame = 0;
     const telling = new DiaTelling(api.handle);
-    let vorigeDia = -1, vorigAantal = -1;
+    let vorigeDia = -1, vorigAantal = -1, vorigeTitel = "";
     const meet = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const dia = huidigeIndex() + 1, dias = telling.lees();
-        if (dia === vorigeDia && dias === vorigAantal) return;
+        const titel = telling.titel(dia - 1);
+        if (dia === vorigeDia && dias === vorigAantal && titel === vorigeTitel) return;
         vorigeDia = dia;
         vorigAantal = dias;
-        publiceerStatus(eigenaar, {
-          soort: "presentatie",
-          dia, dias, titel: telling.titel(dia - 1),
-        });
+        vorigeTitel = titel;
+        publiceerStatus(eigenaar, { soort: "presentatie", dia, dias, titel });
       });
     };
     meet();

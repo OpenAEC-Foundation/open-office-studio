@@ -90,6 +90,11 @@ pub fn naar_xlsx(bytes: &[u8]) -> Result<Vec<u8>> {
             }
         }
     }
+    #[cfg(feature = "documenten")]
+    {
+        let bladen: Vec<_> = (0..bron.num_sheets()).map(|i| bron.sheet(i).name().as_str()).collect();
+        crate::ods_grafieken::voeg_toe(bytes, &bladen, &mut boek);
+    }
     Ok(boek.save_to_buffer()?)
 }
 

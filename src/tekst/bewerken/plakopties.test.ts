@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import type { YrsSession, YrsStoryRange } from "@betteroffice/docx/yrs";
+import { kopieerTekstHtml } from "./kopieerTekst";
 import {
   tabelUitKlembord,
   cssGrootte,
@@ -16,6 +18,29 @@ import {
   stukken,
   zelfdeDelta,
 } from "./plakopties";
+it("behoudt klembordopmaak bij CRLF, zonder tekstverschillen te negeren", () => {
+  const ruweAlinea = (paraId: string, text: string, attributes = {}) => [
+    { kind: "text", text, attributes },
+    { kind: "pilcrow", paraId, properties: {} },
+  ];
+  const sessie = {
+    paragraphSpans: () => [{ paraId: "p1" }, { paraId: "p2" }],
+    storySegmentUnits: () => [ruweAlinea("p1", "Bold", { bold: true }), ruweAlinea("p2", "Italic", { italic: true })],
+  } as unknown as YrsSession;
+  const bereik = {
+    story: "body",
+    start: { paraId: "p1", offset: 0 },
+    end: { paraId: "p2", offset: 6 },
+  } as unknown as YrsStoryRange;
+  const html = kopieerTekstHtml(sessie, bereik, "Bold\r\nItalic");
+  expect(html).toBeTruthy();
+  const inhoud = leesHtml(html!);
+  expect(inhoud.tekst).toBe("Bold\nItalic");
+  expect(inhoud.opmaak[0]).toMatchObject({ bold: true });
+  expect(inhoud.opmaak[5]).toMatchObject({ italic: true });
+  expect(kopieerTekstHtml(sessie, bereik, "Bold\r\nAnother")).toBeNull();
+});
+
 describe("plakopties: HTML lezen", () => {
   it("leest nadruk, kleur en grootte per teken", () => {
     const html =

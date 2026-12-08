@@ -1,6 +1,9 @@
 use crate::Result;
+use pptx_rs::oxml::color::Color;
 use pptx_rs::oxml::simpletypes::PresetGeometry;
-use pptx_rs::{Emu, Presentation};
+use pptx_rs::{Emu, Presentation, RGBColor};
+use rust_odf::style::{Family, Fill, Scope};
+use rust_odf::Page;
 use rust_odf::{draw::ShapeKind, text::plain_text, Body, OdfDocument};
 
 pub fn naar_pptx(doc: &OdfDocument) -> Result<Vec<u8>> {
@@ -24,6 +27,9 @@ pub fn naar_pptx(doc: &OdfDocument) -> Result<Vec<u8>> {
         let teller = deck.id_counter();
         let dia = deck.slides_mut().add_slide(teller)?;
         dia.set_name(pagina.name.as_deref());
+        if let Some(kleur) = achtergrond(doc, pagina) {
+            dia.set_background_solid(Color::RGB(kleur));
+        }
         for vorm in &pagina.shapes {
             if vorm.placeholder && vorm.text.is_empty() {
                 continue;
@@ -83,4 +89,43 @@ pub fn naar_pptx(doc: &OdfDocument) -> Result<Vec<u8>> {
         }
     }
     Ok(deck.to_bytes()?)
+}
+
+fn achtergrond(doc: &OdfDocument, pagina: &Page) -> Option<RGBColor> {
+    let mut opmaak = pagina
+        .style
+        .as_deref()
+        .map(|naam| {
+            doc.styles
+                .inherited(Scope::Content, Family::DrawingPage, naam)
+                .graphic
+        })
+        .unwrap_or_default();
+    if opmaak.background_visible != Some(false) && opmaak.fill.is_none() {
+        if let Some(naam) = pagina
+            .master_page
+            .as_deref()
+            .and_then(|naam| doc.styles.master_page(naam))
+            .and_then(|model| model.style.as_deref())
+        {
+            opmaak.inherit(
+                &doc.styles
+                    .inherited(Scope::Styles, Family::DrawingPage, naam)
+                    .graphic,
+            );
+        }
+    }
+    if opmaak.fill != Some(Fill::Solid) || opmaak.opacity.is_some_and(|alpha| alpha < 1.0) {
+        return None;
+    }
+    let hex = opmaak.fill_color.as_deref()?.trim_start_matches('#');
+    if hex.len() != 6 || !hex.bytes().all(|c| c.is_ascii_hexdigit()) {
+        return None;
+    }
+    let kleur = u32::from_str_radix(hex, 16).ok()?;
+    Some(RGBColor(
+        (kleur >> 16) as u8,
+        (kleur >> 8) as u8,
+        kleur as u8,
+    ))
 }

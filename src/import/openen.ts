@@ -514,6 +514,7 @@ async function bereidOnversleuteld(
         route: isNativeOdf(ext) ? "native-odf" : "conversie",
         bronformaat: ext,
         odfVerlies,
+        odfGrafiekenOmgezet: ext === "ods" && controle.risicos.includes("grafieken"),
         extra: bronregels,
       }),
       // Oude binaire formaten (DOC, XLS, PPT, …): standaardvoorstel is het

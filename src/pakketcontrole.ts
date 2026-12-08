@@ -120,11 +120,11 @@ export const BEKEND_INHOUDSTYPE =
  * Quotes begrenzen attribuutwaarden; commentaar, CDATA en instructies zijn
  * geen metadata. De pakketcontrole wijzigt of voert XML nooit uit.
  */
-function* begintags(xml: string) {
+function* begintags(xml: string, alleenNaamruimten = false) {
   const tags =
     /<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<\?[\s\S]*?\?>|<([^\s/!?<>"']+)(?=[\s/>])((?:[^<>"']|"[^"]*"|'[^']*')*)>/g;
   for (const tag of xml.matchAll(tags)) {
-    if (!tag[1]) continue;
+    if (!tag[1] || (alleenNaamruimten && !tag[2].includes("xmlns"))) continue;
     const attrs: Record<string, string> = {};
     for (const [, naam, , waarde] of tag[2].matchAll(
       /(?:^|\s)([^\s=/<>"']+)\s*=\s*(["'])([\s\S]*?)\2/g,
@@ -174,7 +174,7 @@ function risicosVan(
   );
   for (const naam of documentdelen) {
     const xml = tekst(naam);
-    for (const { attrs } of begintags(xml))
+    for (const { attrs } of begintags(xml, true))
       for (const [naam, ns] of Object.entries(attrs))
         if (
           (naam === "xmlns" || naam.startsWith("xmlns:")) &&

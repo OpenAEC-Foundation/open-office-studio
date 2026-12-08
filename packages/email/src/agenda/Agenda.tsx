@@ -424,17 +424,25 @@ export default function Agenda(props: AgendaProps) {
     if (!bewaarWachtrij(id, rij)) recent.current.melding(t("agenda.saveFailed"));
     setWachtrijAantal((w) => ({ ...w, [id]: rij.length }));
   }
+  const lopendeOphaling = useRef(new Map<string, symbol>());
   /** Haalt één agenda op: een ruime periode rond wat getoond wordt, plus de taken. */
   async function haalKalender(id: string, luid: boolean) {
     const k = kalendersRef.current.find((x) => x.id === id);
     const account = accountVan(k);
     if (!k || !account) return;
     const bereik = { van: plusDagen(getoond.current.van, -183), tot: plusDagen(getoond.current.tot, 366) };
-    setBezig((b) => [...b, id]);
+    const verzoek = Symbol();
+    lopendeOphaling.current.set(id, verzoek);
+    const actueel = () => {
+      const huidig = kalendersRef.current.find((x) => x.id === id);
+      return lopendeOphaling.current.get(id) === verzoek &&
+        huidig?.caldav?.href === k.caldav?.href && accountVan(huidig) === account;
+    };
+    setBezig((b) => b.includes(id) ? b : [...b, id]);
     try {
       const inhoud = await haalAfspraken(stuurViaSchil, account, k, bereik);
-      // Tijdens het ophalen ontkoppeld: niets terugzetten.
-      if (!kalendersRef.current.some((x) => x.id === id)) return;
+      // Een oud antwoord mag een nieuwere periode of herstelde verbinding niet overschrijven.
+      if (!actueel()) return;
       // Intussen is er iets gewijzigd: eerst dat schrijven, dan opnieuw ophalen.
       if (wachtend.current) return void inRij(() => haalRef.current(id, luid));
       setServerFout(({ [id]: _weg, ...rest }) => rest);
@@ -447,10 +455,14 @@ export default function Agenda(props: AgendaProps) {
       // De server is er weer: wat nog wachtte, gaat er nu heen.
       if (rij.length) await leegWachtrij(id);
     } catch (fout) {
+      if (!actueel()) return;
       setServerFout((f) => ({ ...f, [id]: fout as CaldavFout }));
       if (luid) recent.current.melding(`${kalenderNaam(k)}: ${caldavFoutTekst(t, fout)}`);
     } finally {
-      setBezig((b) => b.filter((x) => x !== id));
+      if (lopendeOphaling.current.get(id) === verzoek) {
+        lopendeOphaling.current.delete(id);
+        setBezig((b) => b.filter((x) => x !== id));
+      }
     }
   }
   /**

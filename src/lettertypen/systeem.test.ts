@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { CSS_TIJDSLIMIET } from "./catalogus";
-import { systeemLettertypeBytes } from "./systeem";
+import { bekendeSysteemLettertypen, laadSysteemLettertypen, systeemLettertypeBytes } from "./systeem";
 
 const invoke = vi.hoisted(() => vi.fn());
 vi.mock("@tauri-apps/api/core", () => ({ invoke }));
@@ -24,5 +24,23 @@ it("laat de editor verdergaan na een verlate lettertypebron en kan opnieuw probe
   invoke.mockResolvedValueOnce(bytes);
   await expect(systeemLettertypeBytes("Delayed file", false, false)).resolves.toBe(bytes);
   await expect(systeemLettertypeBytes("Delayed file", false, false)).resolves.toBe(bytes);
+  expect(invoke).toHaveBeenCalledTimes(2);
+});
+
+
+it("kan na een vastgelopen desktopinventarisatie de families alsnog ophalen", async () => {
+  vi.useFakeTimers();
+  vi.stubGlobal("window", { __TAURI_INTERNALS__: {} });
+  let laat!: (namen: string[]) => void;
+  invoke.mockImplementationOnce(() => new Promise(resolve => { laat = resolve; }));
+  const eerste = laadSysteemLettertypen();
+  expect(laadSysteemLettertypen()).toBe(eerste);
+  await vi.advanceTimersByTimeAsync(CSS_TIJDSLIMIET);
+  await expect(eerste).resolves.toEqual([]);
+  invoke.mockResolvedValueOnce(["Fresh Family"]);
+  await expect(laadSysteemLettertypen()).resolves.toEqual(["Fresh Family"]);
+  laat(["Stale Family"]);
+  await Promise.resolve();
+  expect(bekendeSysteemLettertypen()).toEqual(["Fresh Family"]);
   expect(invoke).toHaveBeenCalledTimes(2);
 });
