@@ -234,6 +234,37 @@ export function herstelBodySyncProjectie(bron: string): string {
     + '\nconst oosVolledigeProjectie = zr; zr = function(...args) { try { const uit = oosVolledigeProjectie(...args); oosBodyProjectie.uitgevoerd(S,args[0]); return uit; } catch(fout) { if(S) oosBodyProjectie.mislukt(S); throw fout; } };\n';
 }
 
+/** Volg de actieve kop bij selecteren met navigatietoetsen in de hoofdtekst. */
+export function herstelToetsselectie(bron: string): string {
+  const navigatie = 'Ct=useCallback((h,H,z,X=false,se=false)=>{';
+  const plaats = 'Tt=useCallback((h,H=h,z=true)=>{';
+  const vastleggen = 'z&&(n||dt(),le?.(),Ne(false))';
+  const volgen = 'if(At.current=null,H.anchor===H.head&&Wp(sn,Fn,n))';
+  const geheugen = 'At=useRef(null),Ue=useRef(new Js)';
+  const levensduur = 'useEffect(()=>{Ue.current.reset(),gt.current=null,At.current=null;},[u,d])';
+  const begin = bron.indexOf(navigatie);
+  const eind = bron.indexOf('},[p,W,ke,Ee,g,$,m,n,S,u,Tt])', begin);
+  for (const anker of [navigatie, plaats, vastleggen, volgen, geheugen, levensduur]) {
+    if (bron.split(anker).length !== 2)
+      throw new Error("Controleer de aansluiting voor toetsenbordselectie na de engine-update.");
+  }
+  if (eind < begin || !bron.slice(begin, eind).includes('Tt(H?Xe.anchor:kn,kn)'))
+    throw new Error("De navigatieroute voor toetsenbordselectie is gewijzigd.");
+
+  // Alleen Ct kent de oorsprong. Muis, zoeken en herstellen delen dezelfde Tt.
+  const route = bron.slice(begin, eind).replaceAll('Tt(', 'kies(').replace(navigatie, navigatie +
+    'const kies=(anker,kop=anker)=>Tt(anker,kop,true,(H||z)&&kop.story==="body");');
+  return 'import { Toetskop } from "openaec-tekst-toetskop";\n'
+    + (bron.slice(0, begin) + route + bron.slice(eind))
+      .replace(geheugen, 'toetskop=useMemo(()=>new Toetskop(),[]),' + geheugen)
+      .replace(levensduur, levensduur.replace('At.current=null;', 'At.current=null;return ()=>toetskop.stop();'))
+      .replace(plaats, 'Tt=useCallback((h,H=h,z=true,toets=false)=>{')
+      .replace(vastleggen, 'z&&(n||dt(),toets&&At.current&&(At.current.toetskop=H),le?.(),Ne(false))')
+      .replace(volgen, 'if(At.current=null,!toetskop.toon(kn,u,Zt?.head,_n,j.current,Mn,'
+        + 'x.displayList?.pages[X.pageIndex]?.unbuilt===true,mt,mt+Xe,Ma$1)&&H.anchor===H.head&&Wp(sn,Fn,n))');
+
+}
+
 /** Aansluiting voor de synchrone editorroute van de vastgezette engine. */
 export function tekstengineCompatibiliteit(): Plugin {
   return {
@@ -241,6 +272,8 @@ export function tekstengineCompatibiliteit(): Plugin {
     enforce: "pre",
     buildStart() { controleerNootKern(); },
     resolveId(id) {
+      if (id === "openaec-tekst-toetskop")
+        return fileURLToPath(new URL("../src/tekst/gedeeld/toetskop.ts", import.meta.url));
       if (id === "openaec-tekst-bodyprojectie")
         return fileURLToPath(new URL("../src/tekst/gedeeld/bodyProjectie.ts", import.meta.url));
       if (id === "openaec-tekst-bewaarprojectie")
@@ -278,7 +311,7 @@ export function tekstengineCompatibiliteit(): Plugin {
       if (/\/@betteroffice\/docx-react\/dist\/chunk-LZ2DPBZ6\.mjs(?:\?.*)?$/.test(id))
         return { code: herstelTabelContext(bron), map: null };
       if (!/\/@betteroffice\/docx-react\/dist\/index\.mjs(?:\?.*)?$/.test(id)) return;
-      return { code: herstelTabelKlik(herstelHyperlinkTekst(herstelTabelInvoer(herstelBewaarProjectie(herstelDirecteVersiemelding(bron))))), map: null };
+      return { code: herstelTabelKlik(herstelHyperlinkTekst(herstelTabelInvoer(herstelBewaarProjectie(herstelDirecteVersiemelding(herstelToetsselectie(bron)))))), map: null };
     },
   };
 }
