@@ -487,9 +487,12 @@ export default function OfficeEditor(props: EditorProps) {
             rekenbladMelding,
           }) => {
             const controle = inventariseerRekenblad(recent.current.bytes);
+            const lees = leesUitWerkboek(api.handle, {
+              cellen: controle.cellen.filter(cel => cel.opgeslagen !== null),
+            });
             const melding = rekenbladMelding(
               controle,
-              vergelijkCache(controle, leesUitWerkboek(api.handle, controle)),
+              vergelijkCache(controle, lees),
             );
             if (melding?.ernst === "waarschuwing")
               meldEditor(

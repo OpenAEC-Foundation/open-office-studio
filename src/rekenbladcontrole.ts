@@ -355,13 +355,13 @@ export function vergelijkCache(
 /** Leest alle formulecellen in één readCells-aanvraag per 5.000 cellen. */
 export function leesUitWerkboek(
   handle: Pick<WorkbookHandle, "readCells">,
-  controle: RekenbladControle,
+  controle: Pick<RekenbladControle, "cellen">,
 ): (blad: string, cel: string) => XlsxCellValue | undefined {
   const catalogus = handle.readCells({ ranges: [] });
   const waarden = new Map<string, XlsxCellValue>();
   if (!catalogus.ok) return () => undefined;
   const ids = new Map(catalogus.sheets.map((s) => [s.name, s.sheetId]));
-  const doelen = controle.cellen.filter((c) => c.opgeslagen && ids.has(c.blad));
+  const doelen = controle.cellen.filter((c) => ids.has(c.blad));
   for (let i = 0; i < doelen.length; i += 5000) {
     const reeks = doelen.slice(i, i + 5000);
     const resultaat = handle.readCells({
