@@ -7,6 +7,7 @@ use std::collections::HashMap;
 use std::io::{Cursor, Read, Write};
 use zip::{write::SimpleFileOptions, CompressionMethod, ZipArchive, ZipWriter};
 
+const A: &str = "http://schemas.openxmlformats.org/drawingml/2006/main";
 const R: &str = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
 const MIME: &str = "application/vnd.oasis.opendocument.presentation";
 const NS: &str = r#"xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:presentation="urn:oasis:names:tc:opendocument:xmlns:presentation:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" office:version="1.3""#;
@@ -106,6 +107,7 @@ fn dia(
     pad: &str,
     nummer: usize,
     beelden: &mut HashMap<String, Beeld>,
+    paginastijlen: &mut String,
 ) -> Result<String> {
     let bron = xml(p, pad)?;
     let doc = Document::parse(&bron)?;
@@ -117,8 +119,19 @@ fn dia(
         .filter(|s| !s.is_empty())
         .map(str::to_owned)
         .unwrap_or_else(|| format!("Slide {nummer}"));
+    let kleur = kind(inhoud, "bg")
+        .and_then(|bg| kind(bg, "bgPr"))
+        .and_then(|pr| pr.children().find(|n| n.has_tag_name((A, "solidFill"))))
+        .and_then(|vulling| vulling.children().find(|n| n.has_tag_name((A, "srgbClr"))))
+        .filter(|kleur| !kleur.children().any(|n| n.is_element()))
+        .and_then(|kleur| kleur.attribute("val"))
+        .filter(|hex| hex.len() == 6 && hex.bytes().all(|c| c.is_ascii_hexdigit()));
+    let stijl = kleur.map(|hex| {
+        paginastijlen.push_str(&format!(r##"<style:style style:name="Dia{nummer}" style:family="drawing-page"><style:drawing-page-properties draw:fill="solid" draw:fill-color="#{hex}"/></style:style>"##));
+        format!(r#" draw:style-name="Dia{nummer}""#)
+    }).unwrap_or_default();
     let mut uit = format!(
-        r#"<draw:page draw:name="{}" xml:id="slide{nummer}" draw:master-page-name="Default">"#,
+        r#"<draw:page draw:name="{}" xml:id="slide{nummer}" draw:master-page-name="Default"{stijl}>"#,
         escape(&naam)
     );
     for vorm in boom.children().filter(Node::is_element) {
@@ -222,6 +235,7 @@ pub fn schrijf(bytes: &[u8]) -> Result<Vec<u8>> {
     let rel = relaties(&mut p, "ppt/presentation.xml")?;
     let mut beelden = HashMap::new();
     let mut body = String::new();
+    let mut paginastijlen = String::new();
     if let Some(lijst) = kind(r, "sldIdLst") {
         for (i, s) in lijst.children().filter(Node::is_element).enumerate() {
             let id = s.attribute((R, "id")).ok_or("Missing slide id")?;
@@ -229,14 +243,19 @@ pub fn schrijf(bytes: &[u8]) -> Result<Vec<u8>> {
             if !ty.ends_with("/slide") {
                 return Err("Invalid slide relationship".into());
             }
-            body.push_str(&dia(&mut p, pad, i + 1, &mut beelden)?);
+            body.push_str(&dia(&mut p, pad, i + 1, &mut beelden, &mut paginastijlen)?);
         }
     }
     if body.is_empty() {
         return Err("Presentation contains no slides".into());
     }
+    let automatisch = if paginastijlen.is_empty() {
+        String::new()
+    } else {
+        format!("<office:automatic-styles>{paginastijlen}</office:automatic-styles>")
+    };
     let content = format!(
-        r#"<office:document-content {NS}><office:body><office:presentation>{body}</office:presentation></office:body></office:document-content>"#
+        r#"<office:document-content {NS}>{automatisch}<office:body><office:presentation>{body}</office:presentation></office:body></office:document-content>"#
     );
     let styles = format!(
         r#"<office:document-styles {NS}><office:automatic-styles><style:page-layout style:name="Layout"><style:page-layout-properties fo:page-width="{w}mm" fo:page-height="{h}mm"/></style:page-layout></office:automatic-styles><office:master-styles><style:master-page style:name="Default" style:page-layout-name="Layout"/></office:master-styles></office:document-styles>"#

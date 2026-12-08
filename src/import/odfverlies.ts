@@ -34,7 +34,15 @@ export function odfBronverlies(bytes: Uint8Array, ext: string): OdfVerlies[] {
     const layouts = zoekAlle(xml, "presentation-page-layout").some(
       (el) => isElement(el, STYLE) && elementen(el).length > 0,
     );
+    const achtergrondstijlen = new Set(zoekAlle(xml, "style").filter((el) =>
+      isElement(el, STYLE) && elementen(el).some((eigenschap) => {
+        if (eigenschap.lokaal !== "drawing-page-properties" || !isElement(eigenschap, STYLE)) return false;
+        const vulling = attrNs(eigenschap, DRAW, "fill");
+        return !!vulling && vulling !== "none";
+      }),
+    ).map((el) => attrNs(el, STYLE, "name")).filter(Boolean));
     return modellen.length > 1 || layouts || modellen.some((model) =>
+      achtergrondstijlen.has(attrNs(model, DRAW, "style-name")) ||
       elementen(model).some((el) => isElement(el, DRAW)),
     ) ? ["diamodellen"] : [];
   } catch {

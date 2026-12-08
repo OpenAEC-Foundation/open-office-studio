@@ -59,5 +59,5 @@ export function kopieerTekstHtml(
     });
   }
   const kopie = tekstvakNaarKlembord(alineas);
-  return kopie.tekst === tekst ? kopie.html : null;
+  return kopie.tekst === tekst.replace(/\r\n/g, "\n") ? kopie.html : null;
 }

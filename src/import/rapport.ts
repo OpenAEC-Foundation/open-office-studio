@@ -145,6 +145,7 @@ export interface OpenKenmerken {
   /** Extensie van het geopende bestand. */
   bronformaat: string;
   odfVerlies?: readonly OdfVerlies[];
+  odfGrafiekenOmgezet?: boolean;
   /** Aanvullende regels van een eigen omzetting of van de macro-afhandeling. */
   extra?: readonly Rapportregel[];
 }
@@ -155,7 +156,11 @@ export function openRapport(kenmerken: OpenKenmerken): Rapport | null {
   const regels: Rapportregel[] = [];
   if (route === "native-odf") {
     regels.push({ id: OMZETTING_ID, onderdeel: t("report.parts.conversion"), gevolg: t("report.nativeOdf") });
-    regels.push(...odfVerliesregels(kenmerken.odfVerlies ?? [], "open"));
+    const verlies = odfVerliesregels(kenmerken.odfVerlies ?? [], "open");
+    const grafieken = verlies.find((regel) => regel.id === "native-odf-grafieken");
+    if (grafieken && kenmerken.odfGrafiekenOmgezet)
+      grafieken.gevolg = t("report.open.odfChartsCopied");
+    regels.push(...verlies);
   } else if (route === "conversie") {
     regels.push({
       id: OMZETTING_ID,

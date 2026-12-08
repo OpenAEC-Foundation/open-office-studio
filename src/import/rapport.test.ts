@@ -306,6 +306,7 @@ describe("Bekend verlies bij OpenDocument", () => {
     ["ods", "xlsx", "META-INF/manifest.xml", grafiek, "xl/workbook.xml", "grafieken"],
     ["odp", "pptx", "styles.xml", modellen('<s:master-page s:name="Studio"/><s:master-page s:name="Research"/>'), "ppt/presentation.xml", "diamodellen"],
     ["odp", "pptx", "styles.xml", modellen('<s:master-page s:name="Studio"><d:frame/></s:master-page>'), "ppt/presentation.xml", "diamodellen"],
+    ["odp", "pptx", "styles.xml", modellen('<s:style s:name="Achtergrond" s:family="drawing-page"><s:drawing-page-properties d:fill="solid" d:fill-color="#245a9a"/></s:style><s:master-page s:name="Studio" d:style-name="Achtergrond"/>'), "ppt/presentation.xml", "diamodellen"],
     ["odp", "pptx", "styles.xml", modellen('<s:presentation-page-layout s:name="Title"><s:placeholder/></s:presentation-page-layout>'), "ppt/presentation.xml", "diamodellen"],
   ] as const)("opent %s bij bekend verlies als losstaande %s-kopie", async (ext, soort, pad, invoer, hoofd, verlies) => {
     const resultaat = (await bereidOpenen(`Bron.${ext}`, zipSync({ [pad]: strToU8(invoer) }), {

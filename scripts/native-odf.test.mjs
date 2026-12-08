@@ -159,6 +159,38 @@ describe.skipIf(!bin)("Desktop OpenDocument zonder conversieprogramma", () => {
     expect(bron).toEqual(origineel);
   });
 
+  it("neemt een ODS-lijngrafiek met levende celverwijzingen mee naar XLSX", async () => {
+    const cellen = '<table:table-row><table:table-cell office:value-type="string"><text:p>Maand</text:p></table:table-cell><table:table-cell office:value-type="string"><text:p>Omzet</text:p></table:table-cell></table:table-row>' +
+      ['Jan', 'Feb'].map((maand, i) => `<table:table-row><table:table-cell office:value-type="string"><text:p>${maand}</text:p></table:table-cell><table:table-cell office:value-type="float" office:value="${12 + i * 7}"/></table:table-row>`).join("");
+    const delen = unzipSync(fixture("ods", `<table:table table:name="Test Data">${cellen}<table:shapes><draw:frame svg:x="5cm" svg:y="2cm" svg:width="8cm" svg:height="6cm"><draw:object xlink:href="./Chart 1" xlink:type="simple"/></draw:frame></table:shapes></table:table>`));
+    const manifest = "META-INF/manifest.xml";
+    delen[manifest] = strToU8(strFromU8(delen[manifest]).replace("</manifest:manifest>",
+      '<manifest:file-entry manifest:full-path="Chart 1/" manifest:media-type="application/vnd.oasis.opendocument.chart"/><manifest:file-entry manifest:full-path="Chart 1/content.xml" manifest:media-type="text/xml"/></manifest:manifest>',
+    ));
+    delen["Chart 1/content.xml"] = strToU8(`<office:document-content xmlns:office="${ns}office:1.0" xmlns:chart="${ns}chart:1.0" xmlns:text="${ns}text:1.0" xmlns:table="${ns}table:1.0"><office:body><office:chart><chart:chart chart:class="chart:line"><chart:title><text:p>Omzet per maand</text:p></chart:title><chart:plot-area><chart:axis chart:dimension="x"><chart:categories table:cell-range-address="$'Test Data'.$A$2:.$A$3"/></chart:axis><chart:series chart:label-cell-address="$'Test Data'.$B$1" chart:values-cell-range-address="$'Test Data'.$B$2:.$B$3"/></chart:plot-area></chart:chart></office:chart></office:body></office:document-content>`);
+    const bron = zipSync(delen);
+    const resultaat = await bereidOpenen("Verkoop.ods", bron, { converteer, runtimeBeschikbaar });
+    expect(resultaat).toMatchObject({ alsNieuw: true, exportFormaat: "xlsx" });
+    expect(resultaat.rapport.regels.find((r) => r.id === "native-odf-grafieken")?.gevolg).toContain("bewerkbare kopie");
+    const pakket = unzipSync(resultaat.bytes);
+    const grafiek = strFromU8(pakket["xl/charts/chart1.xml"]);
+    expect(grafiek).toContain("<c:lineChart>");
+    expect(grafiek).toContain("Omzet per maand");
+    expect(grafiek).toContain("$A$2:$A$3");
+    expect(grafiek).toContain("$B$2:$B$3");
+    expect(grafiek).toContain("<c:v>19</c:v>");
+    expect(strFromU8(pakket["xl/drawings/drawing1.xml"])).toContain("<xdr:col>2</xdr:col>");
+    const boek = xlsx.openWorkbook(resultaat.bytes);
+    expect(boek.cell(0, 2, 1).input).toBe("19");
+    boek.editCell(0, 2, 1, "23");
+    const gewijzigd = boek.save();
+    boek.dispose();
+    const opnieuw = xlsx.openWorkbook(gewijzigd);
+    expect(opnieuw.cell(0, 2, 1).input).toBe("23");
+    expect(strFromU8(unzipSync(gewijzigd)["xl/charts/chart1.xml"])).toContain("$B$2:$B$3");
+    opnieuw.dispose();
+  });
+
   it("opent ODP met twee diamodellen als aparte PPTX-kopie", async () => {
     const bron = fixture("odp", '<draw:page draw:name="Overview" draw:master-page-name="Studio"><draw:frame><draw:text-box><text:p>Slide title</text:p></draw:text-box></draw:frame></draw:page>', {
       "styles.xml": strToU8(`<office:document-styles xmlns:office="${ns}office:1.0" xmlns:style="${ns}style:1.0" xmlns:draw="${ns}drawing:1.0" xmlns:text="${ns}text:1.0"><office:master-styles><style:master-page style:name="Studio"><draw:frame><draw:text-box><text:p>Master artwork</text:p></draw:text-box></draw:frame></style:master-page><style:master-page style:name="Research"/></office:master-styles></office:document-styles>`),
@@ -171,6 +203,29 @@ describe.skipIf(!bin)("Desktop OpenDocument zonder conversieprogramma", () => {
     expect(strFromU8(delen["ppt/slides/slide1.xml"])).toContain("Slide title");
     expect(Object.values(delen).some((deel) => strFromU8(deel).includes("Master artwork"))).toBe(false);
     expect(bron).toEqual(origineel);
+  });
+
+  it("behoudt een effen masterachtergrond en een dia-overschrijving bij ODP–PPTX–ODP", async () => {
+    const dia = (naam, extra = "") => `<draw:page draw:name="${naam}" draw:master-page-name="Studio" ${extra}><draw:frame><draw:text-box><text:p>${naam}</text:p></draw:text-box></draw:frame></draw:page>`;
+    const stijl = (naam, kleur) => `<style:style style:name="${naam}" style:family="drawing-page"><style:drawing-page-properties draw:fill="solid" draw:fill-color="#${kleur}"/></style:style>`;
+    const namespaces = `xmlns:style="${ns}style:1.0" xmlns:draw="${ns}drawing:1.0"`;
+    const delen = unzipSync(fixture("odp", dia("Master colour") + dia("Slide colour", 'draw:style-name="Own"'), {
+      "styles.xml": strToU8(`<office:document-styles xmlns:office="${ns}office:1.0" ${namespaces}><office:automatic-styles>${stijl("Master", "245a9a")}</office:automatic-styles><office:master-styles><style:master-page style:name="Studio" draw:style-name="Master"/></office:master-styles></office:document-styles>`),
+    }));
+    delen["content.xml"] = strToU8(strFromU8(delen["content.xml"])
+      .replace("<office:body>", `<office:automatic-styles xmlns:style="${ns}style:1.0">${stijl("Own", "da6633")}</office:automatic-styles><office:body>`));
+    const resultaat = await bereidOpenen("Kleuren.odp", zipSync(delen), { converteer, runtimeBeschikbaar });
+    expect(resultaat.exportFormaat).toBe("pptx");
+    const pptxDelen = unzipSync(resultaat.bytes);
+    expect(strFromU8(pptxDelen["ppt/slides/slide1.xml"])).toMatch(/<p:bg>[\s\S]*?val="245A9A"/i);
+    expect(strFromU8(pptxDelen["ppt/slides/slide2.xml"])).toMatch(/<p:bg>[\s\S]*?val="DA6633"/i);
+    const opgeslagen = await bewaar("odp", "pptx", resultaat.bytes);
+    const xml = strFromU8(unzipSync(opgeslagen)["content.xml"]);
+    expect(xml).toMatch(/style:name="Dia1"[^<]*><style:drawing-page-properties[^>]*draw:fill-color="#245A9A"/i);
+    expect(xml).toMatch(/style:name="Dia2"[^<]*><style:drawing-page-properties[^>]*draw:fill-color="#DA6633"/i);
+    const terug = unzipSync(await open("odp", opgeslagen));
+    expect(strFromU8(terug["ppt/slides/slide1.xml"])).toMatch(/<p:bg>[\s\S]*?val="245A9A"/i);
+    expect(strFromU8(terug["ppt/slides/slide2.xml"])).toMatch(/<p:bg>[\s\S]*?val="DA6633"/i);
   });
 
   it("refreshes a Database ODS link from the current sheet, preserving typed numeric values", async () => {

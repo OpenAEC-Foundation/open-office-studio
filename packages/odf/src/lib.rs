@@ -3,6 +3,8 @@ mod formule;
 #[cfg(feature = "documenten")]
 mod odp;
 #[cfg(feature = "documenten")]
+mod ods_grafieken;
+#[cfg(feature = "documenten")]
 mod presentatie;
 mod rekenblad;
 

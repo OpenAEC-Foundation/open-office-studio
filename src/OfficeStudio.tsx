@@ -444,6 +444,7 @@ export function OfficeStudio() {
               return bron.bytes;
             }, { bereidVoor: serialiseer.bereidVoor })
           : serialiseer;
+      const documentId = opslag.documentId;
       const resultaat = await opslag.opslaan(bronSerialiseer, (bytes) => {
         if (
           doelExt === "ifcx" &&
@@ -468,10 +469,20 @@ export function OfficeStudio() {
             );
       });
       if (resultaat.status === "mislukt") {
-        meld(
+        if (resultaat.actueel) meld(
           t("errors.saveFailed", { error: resultaat.fout }),
           tabblad.id,
-          "fout",
+          {
+            toon: "fout",
+            acties: [{
+              label: t("common:retry"),
+              actie: () => {
+                const huidig = tabs.opslag(tabblad.id);
+                if (huidig === opslag && huidig.documentId === documentId)
+                  void opslaan(tabblad.id, als);
+              },
+            }],
+          },
         );
         return false;
       }

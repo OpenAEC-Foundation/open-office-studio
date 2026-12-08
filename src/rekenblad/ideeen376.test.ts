@@ -231,6 +231,13 @@ describe("doorzoekbare keuzelijst met meegroeiende bron (#376)", () => {
       h.dispose();
     }
   });
+  it("verwart verschillende bladnamen met dezelfde spelling zonder spaties niet", () => {
+    const namen = [{ name: "_OpenAEC_Validation_0_0_formula1", refersTo: "='Budget2026'!$A$1:$A$3", scope: 0 }];
+    const groei = { blad: 1, bereik: { top: 0, bottom: 3, left: 0, right: 0 }, aantal: 1, formule: "'Budget 2026'!$A$1:$A$4" };
+    expect(groeiOp(namen, 0, 0, "'Budget 2026'!$A$1:$A$3", groei)).toBeNull();
+    namen[0].refersTo = "='Budget 2026'!$A$1:$A$3";
+    expect(groeiOp(namen, 0, 0, "'budget 2026'!A1:A3", groei)).toMatchObject({ refers_to: groei.formule });
+  });
   it("behoudt de bladnaam in de uitgebreide bron", () => {
     const h = openWorkbook(sjabloon);
     try {

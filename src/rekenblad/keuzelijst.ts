@@ -113,10 +113,15 @@ export function groeiOp(
   formule: string,
   groei: Brongroei,
 ) {
-  const gelijk = (a: string, b: string) =>
-    a.replace(/^=/, "").replace(/\s/g, "").toLowerCase() === b.replace(/^=/, "").replace(/\s/g, "").toLowerCase();
+  const sleutel = (waarde: string) => {
+    const ref = ontleedVerwijzing(waarde.trim().replace(/^=/, ""));
+    if (!ref) return null;
+    const { top, bottom, left, right } = ref.bereik;
+    return JSON.stringify([ref.blad?.toLowerCase() ?? null, top, bottom, left, right]);
+  };
   const anker = namen.find((n) => n.scope === blad && Number(ANKER.exec(n.name)?.[1] ?? -1) === index);
-  if (!anker || !gelijk(anker.refersTo, formule)) return null;
+  const bron = sleutel(formule);
+  if (!anker || !bron || sleutel(anker.refersTo) !== bron) return null;
   return {
     type: "setDefinedName" as const,
     name: anker.name,
