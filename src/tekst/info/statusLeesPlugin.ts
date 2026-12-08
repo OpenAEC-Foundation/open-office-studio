@@ -6,9 +6,20 @@ import { leesStatusGroepen, type StatusLeesKoppeling } from "./statusLeesgroepen
 type Context = DocxPluginContext<Record<string, never>>;
 type Koppeling = StatusLeesKoppeling & { huidige: () => DocxEditorRef | null };
 const koppelingen = new WeakMap<object, Koppeling>();
+const selectiemelders = new WeakMap<object, Set<() => void>>();
+
+/** De plug-in meldt ook een verschoven bereik met dezelfde opmaak. */
+export function volgStatusSelectie(sessie: object, meld: () => void) {
+  const melders = selectiemelders.get(sessie) ?? new Set<() => void>();
+  selectiemelders.set(sessie, melders);
+  melders.add(meld);
+  return () => { melders.delete(meld); };
+}
+
 export const STATUS_LEES_PLUGIN = "openaec-statuslezing";
 
 export function maakStatusLeesPlugin(huidige: () => DocxEditorRef | null) {
+  let hadBereik = false;
   let eigen: Koppeling | null = null;
   const verwijder = (k: Koppeling) => {
     if (koppelingen.get(k.sessie) === k) koppelingen.delete(k.sessie);
@@ -23,6 +34,7 @@ export function maakStatusLeesPlugin(huidige: () => DocxEditorRef | null) {
       return;
     }
     if (eigen) verwijder(eigen);
+    hadBereik = false;
     const k: Koppeling = { context, sessie, generatie: context.snapshot.generation, huidige };
     eigen = k;
     koppelingen.set(sessie, k);
@@ -32,7 +44,14 @@ export function maakStatusLeesPlugin(huidige: () => DocxEditorRef | null) {
     id: STATUS_LEES_PLUGIN,
     createState: () => ({}),
     initialize: koppel,
-    onEvent: koppel,
+    onEvent(context, event) {
+      koppel(context);
+      if (event.type !== "selection-change" || !eigen || eigen.context !== context || context.lifetimeSignal.aborted) return;
+      const bereik = event.selection.displayRange;
+      const heeftBereik = !!bereik && bereik.from !== bereik.to;
+      if (heeftBereik || hadBereik) selectiemelders.get(eigen.sessie)?.forEach(meld => meld());
+      hadBereik = heeftBereik;
+    },
   });
 }
 

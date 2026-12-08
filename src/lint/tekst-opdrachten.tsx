@@ -20,7 +20,7 @@ import { useInstellingen } from "../instellingen";
 import { useProfielToets } from "../tekst/bewerken/profielToets";
 import { useHerhaalbaar } from "../tekst/bewerken/herhaalmelding";
 import { leesAlleAlineas } from "../tekst/gedeeld/engine";
-import { leesStatusAlineas } from "../tekst/info/statusLeesPlugin";
+import { leesStatusAlineas, volgStatusSelectie } from "../tekst/info/statusLeesPlugin";
 import { planStatusTelling } from "../tekst/info/statusTelling";
 import { ontbrekendeStijl } from "../tekst/stijlen/model";
 import { metHeleAlinea } from "../tekst/stijlen/toepassen";
@@ -836,6 +836,7 @@ export function TekstStatus({
     let frame = 0;
     let selectieWachten: ReturnType<typeof setTimeout> | undefined;
     let gekoppeld: HTMLElement | null = null;
+    let gekoppeldeSessie: object | null = null;
     const paginas = (ref: DocxEditorRef) => {
       const huidig = ref.getCurrentPage(),
         totaal = ref.getTotalPages();
@@ -862,35 +863,40 @@ export function TekstStatus({
       const scroll = vlak?.querySelector(".docx-editor__scroll-container");
       // Een herstelvenster kan de editor tijdelijk in viewersessie houden.
       // Koppel pas aan de bewerksessie; getDocument gooit in die tussentijd.
-      if (!ref || !vlak || !scroll || !ref.getEditorRef()?.getYrsSession()) return;
+      const sessie = ref?.getEditorRef()?.getYrsSession();
+      if (!ref || !vlak || !scroll || !sessie) return;
       gekoppeld = vlak;
+      gekoppeldeSessie = sessie;
       setDoel(vlak);
       tel();
       const opScroll = () => {
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(() => paginas(ref));
       };
+      // Lees de tekst pas na de laatste beweging, ook bij slepen of toetsherhaling.
+      const planSelectie = () => {
+        clearTimeout(selectieWachten);
+        selectieWachten = setTimeout(() => {
+          const huidig = api();
+          if (huidig?.getEditorRef()?.getYrsSession() !== sessie) return;
+          const tekst = huidig?.getSelectionInfo()?.selectedText ?? "";
+          setSelectie(tekst ? telTekst(tekst.split(/\r?\n/)) : null);
+        }, 150);
+      };
+      planSelectie();
       scroll.addEventListener("scroll", opScroll, { passive: true });
       opruimen = [
         () => scroll.removeEventListener("scroll", opScroll),
         ref.onDocumentChange(tel),
-        ref.onSelectionChange(() => {
-          opScroll();
-          // Tijdens slepen niet elke frame een grote selectie uitlezen en
-          // opnieuw tellen. Na de laatste beweging is ook de tekst bijgewerkt.
-          clearTimeout(selectieWachten);
-          selectieWachten = setTimeout(() => {
-            const tekst = ref.getSelectionInfo()?.selectedText ?? "";
-            setSelectie(tekst ? telTekst(tekst.split(/\r?\n/)) : null);
-          }, 150);
-        }),
+        volgStatusSelectie(sessie, planSelectie),
+        ref.onSelectionChange(() => { opScroll(); planSelectie(); }),
         () => clearTimeout(selectieWachten),
       ];
     };
     // Het weergavevlak wordt opnieuw opgebouwd, bijvoorbeeld bij de navigator.
     const poging = setInterval(() => {
       const ref = api();
-      if (gekoppeld?.isConnected) {
+      if (gekoppeld?.isConnected && gekoppeldeSessie === ref?.getEditorRef()?.getYrsSession()) {
         if (ref) paginas(ref);
         return;
       }
