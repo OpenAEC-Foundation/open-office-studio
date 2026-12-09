@@ -136,14 +136,18 @@ export function yappAgenda(host: YappAgendaOpties, bezet: string): HostAgenda {
         const grens = (dag: string) => leesTijd(tekstUitWeergave(dag + "T00:00", false, host.siteTimeZone)).toISOString();
         const result = await vraag("y_next.api.mailserver.agenda.agenda_ophalen", { van: grens(van), tot: grens(tot), gebruikers: email }, signal);
         if (!Array.isArray(result?.afspraken) || result.mislukt?.length) throw new Error("Calendar unavailable");
-        return result.afspraken.filter((r: Velden) => r.gebruiker === email && r.id && r.start).map((r: Velden) => {
+        const adres = email.toLowerCase();
+        const eigen = host.ownEmail?.toLowerCase() === adres;
+        return result.afspraken.filter((r: Velden) =>
+          typeof r.gebruiker === "string" && r.gebruiker.toLowerCase() === adres && r.id && r.start,
+        ).map((r: Velden) => {
           const heleDag = Boolean(r.hele_dag);
           const tijdzone = typeof r.tijdzone === "string" ? r.tijdzone : host.siteTimeZone;
           const begin = tekstUitWeergave(String(r.start).slice(0, heleDag ? 10 : 16), heleDag, tijdzone);
           const duur = duurInMs(r.duur);
           const eind = heleDag ? datumTekst(plusDagen(leesTijd(begin), Math.max(1, Math.round(duur / 86400000))))
             : begintijdTekst(new Date(leesTijd(begin).getTime() + duur), false);
-          const privaat = r.privacy !== "public" && r.privacy != null;
+          const privaat = !eigen && r.privacy !== "public";
           return { id: kalender + ":" + String(r.id), kalender, titel: privaat ? bezet : String(r.titel || bezet),
             locatie: privaat ? undefined : String(r.locatie || ""), notitie: privaat ? undefined : String(r.omschrijving || ""),
             begin, eind, heleDag, tijdzone, herhaling: mailReeks(r.herhaling),

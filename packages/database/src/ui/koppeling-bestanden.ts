@@ -15,7 +15,7 @@ export type BestandBron = File | Greep;
 
 export const odsKoppelingBeschikbaar = () => typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
-const sessie = new Map<string, BestandBron>();
+const sessie = new Map<string, BestandBron | null>();
 const isGreep = (b: BestandBron): b is Greep => !(b instanceof File);
 
 function opslag<T>(modus: IDBTransactionMode, actie: (s: IDBObjectStore) => IDBRequest<T>): Promise<T | undefined> {
@@ -62,10 +62,11 @@ export async function kiesBestand(viaInvoer: () => Promise<File | null>): Promis
 export function onthoudBestand(id: string, bron: BestandBron) {
   sessie.set(id, bron);
   if (isGreep(bron)) void opslag("readwrite", (s) => s.put(bron, id));
+  else void opslag("readwrite", (s) => s.delete(id));
 }
 
 export function vergeetBestand(id: string) {
-  sessie.delete(id);
+  sessie.set(id, null);
   void opslag("readwrite", (s) => s.delete(id));
 }
 
@@ -80,8 +81,10 @@ export async function leesBron(bron: BestandBron): Promise<{ naam: string; bytes
  * (`magVragen` uit) alleen als de leestoestemming er al is. Null: niet bereikbaar.
  */
 export async function leesBestand(id: string, magVragen: boolean): Promise<{ naam: string; bytes: Uint8Array } | null> {
-  const bron = sessie.get(id) ?? (await opslag("readonly", (s) => s.get(id) as IDBRequest<Greep | undefined>));
-  if (!bron) return null;
+  const eerder = sessie.get(id);
+  if (eerder === null) return null;
+  const bron = eerder ?? (await opslag("readonly", (s) => s.get(id) as IDBRequest<Greep | undefined>));
+  if (!bron || sessie.get(id) !== eerder) return null;
   try {
     if (isGreep(bron)) {
       let staat = (await bron.queryPermission?.({ mode: "read" })) ?? "granted";
@@ -89,7 +92,7 @@ export async function leesBestand(id: string, magVragen: boolean): Promise<{ naa
       if (staat !== "granted") return null;
     }
     const gelezen = await leesBron(bron);
-    sessie.set(id, bron);
+    if (sessie.get(id) !== eerder) return null;
     return gelezen;
   } catch {
     // Verplaatst, verwijderd of sinds de keuze gewijzigd: opnieuw laten kiezen.

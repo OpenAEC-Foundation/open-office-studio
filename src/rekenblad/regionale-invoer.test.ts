@@ -85,6 +85,14 @@ describe("plakken met de bestandsregio", () => {
     expect(h.selectionFormatting(0, "B1").numberFormatPattern).toBe('"Letterlijk: "@');
     expect(h.historyState().undoDepth).toBe(voor + 1);
   });
+  it.each([["alles", false], ["waarden", true]] as const)("plakt onregelmatige TSV met %s zonder naburige cellen te wissen", async (wat, transponeren) => {
+    const { h, api } = boek();
+    h.editCell(0, transponeren ? 1 : 0, transponeren ? 0 : 1, "blijft");
+    await plak(api, { tekst: "1\n2\t3" }, { ...STANDAARD_PLAKKEN, wat, transponeren });
+    expect(waarden(h, "A1:B2")).toEqual(transponeren
+      ? [[getal(1), getal(2)], [{ kind: "text", value: "blijft" }, getal(3)]]
+      : [[getal(1), { kind: "text", value: "blijft" }], [getal(2), getal(3)]]);
+  });
   it("kopieert een interne getalwaarde over regiogrenzen", async () => {
     const bron = boek(); bron.h.editCell(0, 0, 0, "1234,5");
     const kopie = kopieerSelectie(bron.api); const doel = boek("en-US");

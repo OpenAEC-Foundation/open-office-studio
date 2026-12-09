@@ -280,8 +280,7 @@ export function leesTsv(tekst: string): string[][] {
   }
   rij.push(veld);
   rijen.push(rij);
-  const breedte = Math.max(...rijen.map((r) => r.length));
-  return rijen.map((r) => Array.from({ length: breedte }, (_, j) => r[j] ?? ""));
+  return rijen;
 }
 
 // ── Plakken speciaal ──────────────────────────────────────────────────────
@@ -319,9 +318,9 @@ export interface DoelCel {
   waarde: XlsxCellValue;
 }
 
-export function transponeer<T>(rijen: T[][]): T[][] {
-  if (!rijen.length) return [];
-  return rijen[0].map((_, c) => rijen.map((rij) => rij[c]));
+export function transponeer<T>(rijen: T[][]): (T | undefined)[][] {
+  const breedte = rijen.reduce((max, rij) => Math.max(max, rij.length), 0);
+  return Array.from({ length: breedte }, (_, c) => rijen.map(rij => rij[c]));
 }
 
 /** Tekst die als getal, datum, formule of waarheidswaarde gelezen zou worden, met ' ervoor. */
@@ -384,13 +383,14 @@ const OPERATOR: Record<Exclude<Bewerking, "geen">, string> = {
  * `null` voor een cel die blijft zoals hij is.
  */
 export function plakInvoer(
-  bron: BronCel[][],
+  bron: (BronCel | undefined)[][],
   doel: DoelCel[][],
   opties: PlakOpties,
   verschuiving: (r: number, c: number) => { rijen: number; kolommen: number } | null,
 ): (string | null)[][] {
   return bron.map((rij, r) =>
     rij.map((cel, c) => {
+      if (!cel) return null;
       const huidig = doel[r]?.[c] ?? { invoer: "", formule: false, waarde: { kind: "empty" } };
       const leeg = cel.waarde.kind === "empty" && !cel.formule && !cel.invoer;
       if (opties.legeOverslaan && leeg) return null;

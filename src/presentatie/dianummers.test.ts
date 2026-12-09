@@ -256,4 +256,20 @@ describe("verliesvrije OOXML-veldcorrectie", () => {
       expect(() => werkDianummersBij(zipSync(delen), true)).toThrow();
     }
   });
+  it.each([false, true])("weigert een verkeerd XML-deel op de plaats van een dia (strict %s)", strict => {
+    const bytes = new Uint8Array(readFileSync("public/templates/nieuw.pptx"));
+    const delen = unzipSync(bytes);
+    if (strict) {
+      for (const [pad, data] of Object.entries(delen)) {
+        if (!pad.endsWith(".xml") && !pad.endsWith(".rels")) continue;
+        delen[pad] = strToU8(strFromU8(data)
+          .replaceAll(P, "http://purl.oclc.org/ooxml/presentationml/main")
+          .replaceAll(R, "http://purl.oclc.org/ooxml/officeDocument/relationships"));
+      }
+    }
+    const geldig = zipSync(delen);
+    expect(werkDianummersBij(geldig, true)).toBe(geldig);
+    delen["ppt/slides/slide1.xml"] = delen["ppt/presentation.xml"];
+    expect(() => werkDianummersBij(zipSync(delen), true)).toThrow();
+  });
 });

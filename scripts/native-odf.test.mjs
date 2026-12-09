@@ -159,8 +159,12 @@ describe.skipIf(!bin)("Desktop OpenDocument zonder conversieprogramma", () => {
     expect(bron).toEqual(origineel);
   });
 
-  it.each(["line", "scatter"])("neemt een ODS-%s-grafiek met levende celverwijzingen mee naar XLSX", async (soort) => {
+  it.each(["line", "scatter", "stacked"])("neemt een ODS-%s-grafiek met levende celverwijzingen mee naar XLSX", async (soort) => {
     const spreiding = soort === "scatter";
+    const gestapeld = soort === "stacked";
+    const type = gestapeld ? "bar" : soort;
+    const plotStijl = gestapeld ? 'chart:style-name="chart1"' : "";
+    const stijl = gestapeld ? '<office:automatic-styles><style:style style:name="chart1" style:family="chart"><style:chart-properties chart:stacked="true"/></style:style></office:automatic-styles>' : "";
     const cellen = '<table:table-row><table:table-cell office:value-type="string"><text:p>Maand</text:p></table:table-cell><table:table-cell office:value-type="string"><text:p>Omzet</text:p></table:table-cell></table:table-row>' +
       ['Jan', 'Feb'].map((maand, i) => `<table:table-row>${spreiding ? `<table:table-cell office:value-type="float" office:value="${i * 3 + 1}"/>` : `<table:table-cell office:value-type="string"><text:p>${maand}</text:p></table:table-cell>`}<table:table-cell office:value-type="float" office:value="${12 + i * 7}"/></table:table-row>`).join("");
     const delen = unzipSync(fixture("ods", `<table:table table:name="Test Data">${cellen}<table:shapes><draw:frame svg:x="5cm" svg:y="2cm" svg:width="8cm" svg:height="6cm"><draw:object xlink:href="./Chart 1" xlink:type="simple"/></draw:frame></table:shapes></table:table>`));
@@ -171,14 +175,15 @@ describe.skipIf(!bin)("Desktop OpenDocument zonder conversieprogramma", () => {
     const categories = 'table:cell-range-address="$\'Test Data\'.$A$2:.$A$3"';
     const xAxis = spreiding ? "" : `<chart:categories ${categories}/>`;
     const domain = spreiding ? `<chart:domain ${categories}/>` : "";
-    delen["Chart 1/content.xml"] = strToU8(`<office:document-content xmlns:office="${ns}office:1.0" xmlns:chart="${ns}chart:1.0" xmlns:text="${ns}text:1.0" xmlns:table="${ns}table:1.0"><office:body><office:chart><chart:chart chart:class="chart:${soort}"><chart:title><text:p>Omzet per maand</text:p></chart:title><chart:plot-area><chart:axis chart:dimension="x">${xAxis}</chart:axis><chart:axis chart:dimension="y" chart:name="primary-y"/><chart:series chart:attached-axis="primary-y" chart:label-cell-address="$'Test Data'.$B$1" chart:values-cell-range-address="$'Test Data'.$B$2:.$B$3">${domain}</chart:series></chart:plot-area></chart:chart></office:chart></office:body></office:document-content>`);
+    delen["Chart 1/content.xml"] = strToU8(`<office:document-content xmlns:office="${ns}office:1.0" xmlns:chart="${ns}chart:1.0" xmlns:text="${ns}text:1.0" xmlns:table="${ns}table:1.0" xmlns:style="${ns}style:1.0">${stijl}<office:body><office:chart><chart:chart chart:class="chart:${type}"><chart:title><text:p>Omzet per maand</text:p></chart:title><chart:plot-area ${plotStijl}><chart:axis chart:dimension="x">${xAxis}</chart:axis><chart:axis chart:dimension="y" chart:name="primary-y"/><chart:series chart:attached-axis="primary-y" chart:label-cell-address="$'Test Data'.$B$1" chart:values-cell-range-address="$'Test Data'.$B$2:.$B$3">${domain}</chart:series></chart:plot-area></chart:chart></office:chart></office:body></office:document-content>`);
     const bron = zipSync(delen);
     const resultaat = await bereidOpenen("Verkoop.ods", bron, { converteer, runtimeBeschikbaar });
     expect(resultaat).toMatchObject({ alsNieuw: true, exportFormaat: "xlsx" });
     expect(resultaat.rapport.regels.find((r) => r.id === "native-odf-grafieken")?.gevolg).toContain("bewerkbare kopie");
     const pakket = unzipSync(resultaat.bytes);
     const grafiek = strFromU8(pakket["xl/charts/chart1.xml"]);
-    expect(grafiek).toContain(`<c:${soort}Chart>`);
+    expect(grafiek).toContain(`<c:${type}Chart>`);
+    if (gestapeld) expect(grafiek).toContain('<c:grouping val="stacked"/>');
     if (spreiding) expect(grafiek).toMatch(/<c:xVal><c:numRef>[\s\S]*?<c:v>4<\/c:v>/);
     expect(grafiek).toContain("Omzet per maand");
     expect(grafiek).toContain("$A$2:$A$3");
@@ -192,7 +197,9 @@ describe.skipIf(!bin)("Desktop OpenDocument zonder conversieprogramma", () => {
     boek.dispose();
     const opnieuw = xlsx.openWorkbook(gewijzigd);
     expect(opnieuw.cell(0, 2, 1).input).toBe("23");
-    expect(strFromU8(unzipSync(gewijzigd)["xl/charts/chart1.xml"])).toContain("$B$2:$B$3");
+    const bewaardeGrafiek = strFromU8(unzipSync(gewijzigd)["xl/charts/chart1.xml"]);
+    expect(bewaardeGrafiek).toContain("$B$2:$B$3");
+    if (gestapeld) expect(bewaardeGrafiek).toContain('<c:grouping val="stacked"/>');
     opnieuw.dispose();
   });
 

@@ -26,6 +26,8 @@ import { NS, werkmap, gebied, bevat, sectie } from "./werkboekXml";
 import { bewaarValidatieAnkers, namenAlle } from "./validatieAnkers";
 import i18next from "../i18n/config";
 
+export const MAX_LIJST_CELLEN = 10_000;
+
 export type ValidatieType =
   | "none"
   | "whole"
@@ -233,7 +235,7 @@ export function lijstOpties(
     )
     .sort((a, b) => Number(b.scope !== null) - Number(a.scope !== null))[0];
   if (naam) verwijzing = naam.refersTo;
-  const ref = ontleedVerwijzing(verwijzing.replace(/^=/, ""));
+  const ref = ontleedVerwijzing(verwijzing.trim().replace(/^=/, ""));
   if (!ref)
     throw new Error(i18next.t("spreadsheet:validation.errors.listReference"));
   const index = ref.blad
@@ -250,7 +252,7 @@ export function lijstOpties(
   if (
     (ref.bereik.bottom - ref.bereik.top + 1) *
       (ref.bereik.right - ref.bereik.left + 1) >
-    10000
+    MAX_LIJST_CELLEN
   )
     throw new Error(i18next.t("spreadsheet:validation.errors.listTooLarge"));
   return celWaarde(h, index, bereikA1(ref.bereik))

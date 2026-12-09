@@ -72,6 +72,15 @@ describe("functienamen in formules", () => {
 });
 
 describe("inventarisatie bij openen", () => {
+  it("vergelijkt geen gedeelde tekstindex of ongeldige cache met een bewerkte waarde", () => {
+    const controle = inventariseerRekenblad(werkboek({
+      Blad: '<c r="A1" t="s"><f>"Prijs"</f><v>0</v></c>' +
+        '<c r="A2"><f>SUM(1,2)</f><v>unknown</v></c>',
+    }));
+    expect(controle.formules).toBe(2);
+    expect(controle.cellen.map(cel => cel.opgeslagen)).toEqual([null, null]);
+    expect(vergelijkCache(controle, () => ({ kind: "text", value: "Prijs" }))).toEqual([]);
+  });
   it("herkent gedeelde formules als een volger voor de broncel staat", () => {
     const controle = inventariseerRekenblad(werkboek({
       Blad: '<!-- <c r="A9"><f>NEGEER()</f></c> -->' +

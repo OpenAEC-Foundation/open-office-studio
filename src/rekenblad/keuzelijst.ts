@@ -9,6 +9,7 @@
  * eronder (of rechts ervan) nieuwe waarden, dan kan de bron tot en met de
  * laatste aaneengesloten waarde worden uitgebreid.
  */
+import { MAX_LIJST_CELLEN } from "./gegevensvalidatie";
 import type { WorkbookHandle } from "@betteroffice/xlsx";
 import {
   adres,
@@ -88,7 +89,9 @@ export function bronGroei(h: WorkbookHandle, blad: number, formule: string): Bro
     ? info.sheetNames.findIndex((n) => n.toLowerCase() === ref.blad!.toLowerCase())
     : blad;
   if (index < 0) return null;
-  const aantal = groeiAantal(ref.bereik, (row, col) => h.cell(index, row, col).input !== "");
+  const { top, bottom, left, right } = ref.bereik;
+  const ruimte = MAX_LIJST_CELLEN - (bottom - top + 1) * (right - left + 1);
+  const aantal = groeiAantal(ref.bereik, (row, col) => h.cell(index, row, col).input !== "", Math.min(ruimte, MAX_GROEI));
   if (!aantal) return null;
   const kolom = ref.bereik.left === ref.bereik.right;
   const bereik: Bereik = kolom
