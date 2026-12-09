@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { leesHtmlTabel } from "./klembordLogica";
+import { KlembordTabelTeGroot, leesHtmlTabel } from "./klembordLogica";
 
 it("negeert onzichtbare rijen en ruwe getallen in tabelcommentaar", () => {
   const getallen: unknown[] = [];
@@ -53,4 +53,13 @@ it("houdt geneste tabellen en attribuuttekst in de oorspronkelijke cel", () => {
     '<table><tr title="<tr>"><td title="x > y">Voor <table><tr><td>binnen</td></tr></table> na</td>' +
     '<td title="<td>">Tweede</td></tr><tr><th>Volgende</th><td>Laatste</td></tr></table>',
   )).toEqual([["Voor binnen na", "Tweede"], ["Volgende", "Laatste"]]);
+});
+
+it("begrensde plakroutes weigeren het uitgevouwen bereik vóór het vullen van cellen", () => {
+  const bron = '<table><tr><td rowspan="10" colspan="10" x:num="7">7</td></tr></table>';
+  const getallen: number[] = [];
+  expect(() => leesHtmlTabel(bron, (_, __, n) => getallen.push(n), { maxCellen: 90 }))
+    .toThrow(KlembordTabelTeGroot);
+  expect(getallen).toEqual([]);
+  expect(leesHtmlTabel(bron, undefined, { maxCellen: 100 })?.at(-1)).toHaveLength(10);
 });

@@ -14,9 +14,15 @@ afterEach(() => {
 it("laat de editor verdergaan na een verlate lettertypebron en kan opnieuw proberen", async () => {
   vi.useFakeTimers();
   vi.stubGlobal("window", { __TAURI_INTERNALS__: {} });
-  invoke.mockImplementationOnce(() => new Promise(() => {}));
+  let markeerAanroep!: () => void;
+  const aangeroepen = new Promise<void>(resolve => { markeerAanroep = resolve; });
+  invoke.mockImplementationOnce(() => {
+    markeerAanroep();
+    return new Promise(() => {});
+  });
   const traag = systeemLettertypeBytes("Delayed file", false, false);
   expect(systeemLettertypeBytes("Delayed file", false, false)).toBe(traag);
+  await aangeroepen;
   await vi.advanceTimersByTimeAsync(CSS_TIJDSLIMIET);
   await expect(traag).resolves.toBeNull();
 

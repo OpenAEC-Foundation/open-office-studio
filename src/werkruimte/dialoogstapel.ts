@@ -1,3 +1,5 @@
+import { focusbare } from "../openaec-lint/focus";
+
 /** Modal en Dialoog delen dezelfde volgorde, ook als de focus wegvalt. */
 const openVensters: { sluit: () => void }[] = [];
 
@@ -19,4 +21,10 @@ export function registreerDialoog(sluit: () => void) {
     const index = openVensters.indexOf(venster);
     if (index >= 0) openVensters.splice(index, 1);
   };
+}
+
+/** Een verborgen of uitgeschakeld voorkeursveld krijgt geen startfocus. */
+export function geefDialoogFocus(venster: HTMLElement) {
+  const opties = focusbare(venster);
+  (opties.find(element => element.hasAttribute("data-autofocus")) ?? opties[0] ?? venster).focus();
 }

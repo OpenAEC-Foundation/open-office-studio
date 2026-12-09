@@ -20,6 +20,8 @@ export interface Melding {
   tabblad: number | null;
   toon: Toon;
   tekst: string;
+  /** Updates van dezelfde handeling vervangen elkaar binnen het tabblad. */
+  groep?: "opslag";
   /** Knoppen vóór de sluitknop, zoals "Opslaan als". */
   acties?: MeldingActie[];
   /** Rapport over onvolledige ondersteuning; de melding krijgt "Details". */
@@ -62,8 +64,9 @@ export function voegToe(
     (m) =>
       !(
         m.tabblad === melding.tabblad &&
-        m.tekst === melding.tekst &&
-        !!m.rapport === !!melding.rapport
+        (melding.groep
+          ? m.groep === melding.groep
+          : !m.groep && m.tekst === melding.tekst && !!m.rapport === !!melding.rapport)
       ),
   );
   const volgende = [...zonder, melding];

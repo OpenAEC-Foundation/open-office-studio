@@ -2,9 +2,9 @@ import { useEffect, useId, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { focusbare } from "../openaec-lint";
+import { focusbare, focusViaToets } from "../openaec-lint/focus";
 import { useOfficeThema } from "../stijl/ThemaKnop";
-import { registreerDialoog } from "./dialoogstapel";
+import { geefDialoogFocus, registreerDialoog } from "./dialoogstapel";
 
 /** Volgende focus bij Tab binnen een dialoog: rond, zonder te ontsnappen. */
 export function volgendeInDialoog(aantal: number, huidig: number, terug: boolean) {
@@ -50,10 +50,7 @@ export function Dialoog({
         kind.setAttribute("inert", "");
         inert.push(kind);
       }
-    const doel =
-      venster.current?.querySelector<HTMLElement>("[data-autofocus]") ??
-      (venster.current ? focusbare(venster.current)[0] : null);
-    doel?.focus();
+    if (venster.current) geefDialoogFocus(venster.current);
     // Valt de focus weg (bijvoorbeeld doordat de knop tijdens het werk
     // uitgeschakeld werd), dan sluit Esc nog steeds het bovenste venster.
     const verwijder = registreerDialoog(() => sluitRef.current());
@@ -76,6 +73,7 @@ export function Dialoog({
         ref={venster}
         className={`werkruimte-dialoog ${className}`}
         role="dialog"
+        tabIndex={-1}
         aria-modal="true"
         aria-labelledby={`${id}-titel`}
         onKeyDown={(event) => {
@@ -93,7 +91,7 @@ export function Dialoog({
             event.shiftKey,
           );
           event.preventDefault();
-          lijst[volgende]?.focus();
+          focusViaToets(lijst[volgende] ?? venster.current);
         }}
       >
         <header className="werkruimte-dialoogkop">

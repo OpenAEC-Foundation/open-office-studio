@@ -210,7 +210,8 @@ def writer(driver, rapport, programma, bestand, doel):
         assert hashlib.sha256(bestand.read_bytes()).digest() == bronhash
 
 
-def presentatie(driver, programma, bestand, beeld, *, toets_opslaan_na_fout=False, toets_geschiedenis=False):
+def presentatie(driver, programma, bestand, beeld, *, toets_opslaan_na_fout=False,
+                toets_geschiedenis=False, herstel_met_sneltoets=False):
     verwacht = lees_dia(bestand)
     assert verwacht[0] == ["2", "Title 1", "Een mooi woord"]
     canvas = '[data-testid="pptx-slide-canvas"]'
@@ -281,20 +282,26 @@ def presentatie(driver, programma, bestand, beeld, *, toets_opslaan_na_fout=Fals
             # Het document moet na de fout ook echt verder bewerkbaar zijn.
             for teken in "boek":
                 driver.toetsen(teken)
-            assert driver.js("""
-                const fout = [...document.querySelectorAll('.office-melding[data-toon=fout]')]
-                    .find(el => el.textContent.includes('PPTX retry control'));
-                const knop = [...(fout?.querySelectorAll('button') ?? [])]
-                    .find(el => el.textContent.trim() === 'Try again');
-                if (!knop || knop.disabled) return false;
-                knop.click();
-                return true;
-            """), "De opslagmelding biedt geen werkende nieuwe poging."
+            if herstel_met_sneltoets:
+                driver.toetsen("s", ctrl=True)
+            else:
+                assert driver.js("""
+                    const fout = [...document.querySelectorAll('.office-melding[data-toon=fout]')]
+                        .find(el => el.textContent.includes('PPTX retry control'));
+                    const knop = [...(fout?.querySelectorAll('button') ?? [])]
+                        .find(el => el.textContent.trim() === 'Try again');
+                    if (!knop || knop.disabled) return false;
+                    knop.click();
+                    return true;
+                """), "De opslagmelding biedt geen werkende nieuwe poging."
         else:
             driver.toetsen("s", ctrl=True)
         verwacht[0][2] = "Een mooi boek" if toets_opslaan_na_fout else "Een mooi "
         try:
             wacht(lambda: lees_dia(bestand) == verwacht and driver.js(gereed), "De titelopslag is niet afgerond.")
+            if toets_opslaan_na_fout:
+                wacht(lambda: driver.js("return !document.body.innerText.includes('PPTX retry control')"),
+                      "Een verouderde opslagfout bleef zichtbaar na geslaagd opslaan.")
         except RuntimeError as fout:
             driver.screenshot(beeld.with_stem(beeld.stem + "-opslagfout"))
             raise RuntimeError(f"{lees_dia(bestand)!r}; verwacht {verwacht!r}. "
@@ -474,6 +481,11 @@ def main():
                 shutil.copyfile(bron, bestand)
                 rapport["pptxOpslagNaFout"] = presentatie(driver, programma, bestand,
                     args.uit / "dia-herstel-heropen.png", toets_opslaan_na_fout=True)
+                bestand = map_ / "Opslagcontrole sneltoets.pptx"
+                shutil.copyfile(bron, bestand)
+                rapport["pptxOpslagNaFoutSneltoets"] = presentatie(
+                    driver, programma, bestand, args.uit / "dia-herstel-sneltoets-heropen.png",
+                    toets_opslaan_na_fout=True, herstel_met_sneltoets=True)
                 bestand = map_ / "Presentation.pptx"
                 shutil.copyfile("docs/voorbeelden/Ontwerpvisie.pptx", bestand)
                 rapport["sorteerderEnThema"] = sorter_en_thema(driver, programma, bestand)

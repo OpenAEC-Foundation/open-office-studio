@@ -474,6 +474,7 @@ export function OfficeStudio() {
           tabblad.id,
           {
             toon: "fout",
+            groep: "opslag",
             acties: [{
               label: t("common:retry"),
               actie: () => {
@@ -486,9 +487,9 @@ export function OfficeStudio() {
         );
         return false;
       }
-      if (resultaat.status !== "afgerond") return false;
+      if (resultaat.status !== "afgerond" || !resultaat.actueel) return false;
       const { uitkomst } = resultaat;
-      if (uitkomst.ifcx && resultaat.actueel) {
+      if (uitkomst.ifcx) {
         const sleutel =
           plan.route === "terugschrijven"
             ? wachtwoorden.current.get(tabblad.id)
@@ -510,11 +511,15 @@ export function OfficeStudio() {
       meld(
         opslagMelding(uitkomst),
         tabblad.id,
-        uitkomst.toelichting
-          ? "waarschuwing"
-          : uitkomst.status === "opgeslagen"
-            ? "succes"
-            : "info",
+        {
+          toon: uitkomst.toelichting
+            ? "waarschuwing"
+            : uitkomst.status === "opgeslagen"
+              ? "succes"
+              : "info",
+          groep: uitkomst.status === "opgeslagen" || uitkomst.status === "geëxporteerd" ||
+            uitkomst.status === "download" ? "opslag" : undefined,
+        },
       );
       if (uitkomst.status === "opslaan-als") {
         alsNodig = true;
@@ -522,8 +527,7 @@ export function OfficeStudio() {
       }
       if (
         uitkomst.status === "opgeslagen" &&
-        uitkomst.werkbestand &&
-        resultaat.actueel
+        uitkomst.werkbestand
       )
         tabs.werkBij(tabblad.id, {
           werkbestand: uitkomst.werkbestand,

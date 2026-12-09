@@ -263,6 +263,13 @@ function risicosVan(
 /** Zo diep mogen inhoudsbesturingselementen (`w:sdt`) in elkaar zitten. */
 export const MAX_SDT_DIEPTE = 27;
 
+export class InhoudsbesturingTeDiep extends Error {
+  constructor() {
+    super(`Dit document bevat inhoudsbesturingselementen die meer dan ${MAX_SDT_DIEPTE} niveaus diep in elkaar zitten. Maak in het bronprogramma een kopie met minder geneste inhoudsbesturingselementen en open die kopie.`);
+  }
+}
+
+
 /**
  * De grootste nestdiepte van `w:sdt` in een XML-onderdeel. De tekstkern loopt
  * bij zeer diepe nesting vast en is daarna ook voor volgende documenten
@@ -333,9 +340,7 @@ export function controleerPakket(bytes: Uint8Array, soort: Soort) {
   if (soort === "docx")
     for (const [naam, inhoud] of Object.entries(bestanden))
       if (naam.startsWith("word/") && naam.endsWith(".xml") && sdtDiepte(inhoud, MAX_SDT_DIEPTE) > MAX_SDT_DIEPTE)
-        throw new Error(
-          `Dit document bevat inhoudsbesturingselementen die meer dan ${MAX_SDT_DIEPTE} niveaus diep in elkaar zitten. Maak in het bronprogramma een kopie met minder geneste inhoudsbesturingselementen en open die kopie.`,
-        );
+        throw new InhoudsbesturingTeDiep();
   const hoofd = {
     docx: "word/document.xml",
     xlsx: "xl/workbook.xml",

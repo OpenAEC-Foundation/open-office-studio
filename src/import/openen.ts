@@ -22,7 +22,7 @@ import {
   type CsvInstellingen,
 } from "./csvimport";
 import type { Rapportregel } from "./rapport";
-import { controleerPakket } from "../pakketcontrole";
+import { controleerPakket, InhoudsbesturingTeDiep, MAX_SDT_DIEPTE } from "../pakketcontrole";
 import { MACRO_ID, macronaam, openRapport, type Rapport } from "./rapport";
 import { MACRO_INVOER, MACROFORMAAT, scheidMacros } from "./macros";
 import type { Bronkenmerken } from "./bron";
@@ -105,7 +105,14 @@ export async function bereidOpenen(
   bytes: Uint8Array,
   hulp: Openhulp,
 ): Promise<Openresultaat | null> {
-  const resultaat = await bereidBestandOpenen(naam, bytes, hulp);
+  let resultaat: Openresultaat | null;
+  try {
+    resultaat = await bereidBestandOpenen(naam, bytes, hulp);
+  } catch (fout) {
+    if (fout instanceof InhoudsbesturingTeDiep)
+      throw new Error(i18next.t("import:errors.nestedContentControls", { limit: MAX_SDT_DIEPTE }), { cause: fout });
+    throw fout;
+  }
   if (!resultaat || !isSjabloon(naam)) return resultaat;
   return {
     ...resultaat,

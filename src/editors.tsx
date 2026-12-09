@@ -476,8 +476,18 @@ export default function OfficeEditor(props: EditorProps) {
       const stopWijziging = registreerWijziging(api.handle, () =>
         recent.current.gewijzigd(),
       );
-      // De engine rekent stil opnieuw en laat onbekende functies op hun oude
-      // uitkomst staan; meld dat vóór de eerste bewerking.
+      props.registreer(async () => {
+        await api.version();
+        return werkboekBytes(api);
+      });
+      laadFiltersUitBestand(api, herladenRecent.current.bytes);
+      laadTekenobjecten(api.handle, herladenRecent.current.bytes);
+      laadGrafiekbladen(api.handle, herladenRecent.current.bytes);
+      herladenRecent.current.naXlsx(api);
+      // Vergelijk oorspronkelijke caches alleen met de nog onbewerkte werkmap.
+      const bronbytes = herladenRecent.current.bytes;
+      const beginversie = api.handle.version();
+      let gekoppeld = true;
       void import("./rekenbladcontrole")
         .then(
           ({
@@ -486,14 +496,13 @@ export default function OfficeEditor(props: EditorProps) {
             leesUitWerkboek,
             rekenbladMelding,
           }) => {
-            const controle = inventariseerRekenblad(recent.current.bytes);
-            const lees = leesUitWerkboek(api.handle, {
-              cellen: controle.cellen.filter(cel => cel.opgeslagen !== null),
-            });
-            const melding = rekenbladMelding(
-              controle,
-              vergelijkCache(controle, lees),
-            );
+            if (!gekoppeld) return;
+            const controle = inventariseerRekenblad(bronbytes);
+            const metCache = controle.cellen.filter(cel => cel.opgeslagen !== null);
+            const afwijkend = metCache.length && api.handle.version() === beginversie
+              ? vergelijkCache(controle, leesUitWerkboek(api.handle, { cellen: metCache }))
+              : [];
+            const melding = rekenbladMelding(controle, afwijkend);
             if (melding?.ernst === "waarschuwing")
               meldEditor(
                 `${melding.titel}. ${melding.regels.join(" ")}`,
@@ -504,15 +513,8 @@ export default function OfficeEditor(props: EditorProps) {
         .catch(() => {
           // Een mislukte controle mag het openen niet blokkeren.
         });
-      props.registreer(async () => {
-        await api.version();
-        return werkboekBytes(api);
-      });
-      laadFiltersUitBestand(api, herladenRecent.current.bytes);
-      laadTekenobjecten(api.handle, herladenRecent.current.bytes);
-      laadGrafiekbladen(api.handle, herladenRecent.current.bytes);
-      herladenRecent.current.naXlsx(api);
       return () => {
+        gekoppeld = false;
         stopWijziging();
         setRekenbladApi(null);
         props.registreer(null);
