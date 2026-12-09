@@ -21,14 +21,24 @@ const invoer = (h: ReturnType<typeof openWorkbook>, rij: number, kolom: number) 
 describe("aantal rijen of kolommen invoegen (#376)", () => {
   const bereik = { top: 2, bottom: 3, left: 1, right: 4 };
   it("leest alleen hele aantallen binnen het blad", () => {
-    expect(leesAantal(" 25 ", "rij")).toBe(25);
-    expect(leesAantal("0", "rij")).toBeNull();
-    expect(leesAantal("2,5", "rij")).toBeNull();
-    expect(leesAantal("-3", "kolom")).toBeNull();
-    expect(leesAantal("", "kolom")).toBeNull();
-    expect(leesAantal(String(maxInvoegen("kolom")), "kolom")).toBe(16383);
-    expect(leesAantal("16384", "kolom")).toBeNull();
-    expect(leesAantal("16384", "rij")).toBe(16384);
+    const rijen = maxInvoegen("rij"), kolommen = maxInvoegen("kolom");
+    expect(leesAantal(" 25 ", rijen)).toBe(25);
+    expect(leesAantal("0", rijen)).toBeNull();
+    expect(leesAantal("2,5", rijen)).toBeNull();
+    expect(leesAantal("-3", kolommen)).toBeNull();
+    expect(leesAantal("", kolommen)).toBeNull();
+    expect(leesAantal("16383", kolommen)).toBe(16383);
+    expect(leesAantal("16384", kolommen)).toBeNull();
+    expect(leesAantal("16384", rijen)).toBe(16384);
+  });
+  it("biedt bij de laatste rij en kolom geen invoer voorbij het blad aan", () => {
+    const rand = { top: 1048574, bottom: 1048575, left: 16382, right: 16383 };
+    for (const as of ["rij", "kolom"] as const) {
+      expect(maxInvoegen(as, rand, "voor")).toBe(2);
+      expect(leesAantal("3", maxInvoegen(as, rand, "voor"))).toBeNull();
+      expect(maxInvoegen(as, rand, "na")).toBe(0);
+      expect(leesAantal("1", maxInvoegen(as, rand, "na"))).toBeNull();
+    }
   });
   it("plaatst voor of na de selectie, los van de grootte van de selectie", () => {
     expect(invoegOp(0, bereik, "rij", "voor", 7)).toEqual({ type: "insertRows", sheet: 0, at: 2, count: 7 });
