@@ -36,7 +36,9 @@ export function InvoegenVenster({ api, as, sluiten }: { api: XlsxEditorApi; as: 
   });
   const [plek, setPlek] = useState<InvoegPlek>("voor");
   const [status, setStatus] = useState("");
-  const n = leesAantal(aantal, as);
+  const selectie = selectieOfFout(api);
+  const maximum = selectie instanceof Error ? 0 : maxInvoegen(as, selectie.bereik, plek);
+  const n = leesAantal(aantal, maximum);
   return (
     <Paneel titel={t(rij ? "insertCount.titleRows" : "insertCount.titleColumns")} sluiten={sluiten}>
       <form
@@ -61,7 +63,9 @@ export function InvoegenVenster({ api, as, sluiten }: { api: XlsxEditorApi; as: 
             onChange={(e) => setAantal(e.target.value)}
           />
         </label>
-        <p className="rekenblad-hint">{t("insertCount.hint", { max: opmaak.getal(maxInvoegen(as)) })}</p>
+        <p className="rekenblad-hint">
+          {maximum ? t("insertCount.hint", { max: opmaak.getal(maximum) }) : t("ribbon:spreadsheet.messages.outOfRange")}
+        </p>
         <fieldset className="rekenblad-keuzes">
           <legend>{t("insertCount.position")}</legend>
           {(["voor", "na"] as const).map((p) => (
