@@ -351,6 +351,12 @@ try {
       await page.keyboard.press(undoKey);
       assert.equal(await formula.inputValue(), localUndo);
       assert.equal(await sheet(page), before);
+      await formula.press(process.platform === "darwin" ? "Meta+a" : "Control+a");
+      await formula.pressSequentially("=");
+      assert.equal(await formula.inputValue(), "=");
+      await tabs(page).filter({ hasText: "Sheet.xlsx" }).click();
+      assert.equal(await formula.inputValue(), "=", "An active-tab click keeps the unfinished formula");
+      assert.equal(await sheet(page), before, "An active-tab click must not commit the edit");
     },
   );
   await run(
