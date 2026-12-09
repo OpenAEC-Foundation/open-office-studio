@@ -87,6 +87,22 @@ export function useSamen(naam: string, soort: SamenSoort, id?: string): SamenSta
     ? antwoord.stand : { status: "wachten" };
 }
 
+/** De host kan nog een eerder ingeplande melding afleveren na afmelden. */
+export function volgKamer(
+  kamer: Pick<HostSamenKamer, "opLeden" | "opVerbinding">,
+  deelnemers: (aantal: number) => void,
+  verbinding: (verbonden: boolean) => void,
+): () => void {
+  let actief = true;
+  const stopLeden = kamer.opLeden(aantal => { if (actief) deelnemers(aantal); });
+  const stopVerbinding = kamer.opVerbinding(stand => { if (actief) verbinding(stand); });
+  return () => {
+    actief = false;
+    stopLeden();
+    stopVerbinding();
+  };
+}
+
 export interface SamenVerbinding {
   /** Voor `collaboration.onReplica` van de editor. */
   bijReplica: (replica: unknown) => void;
@@ -105,6 +121,8 @@ export function useSamenVerbinding(stand: SamenStand, soort: SamenSoort): SamenV
   const [leden, setLeden] = useState(kamer?.leden ?? 1);
   const [verbonden, setVerbonden] = useState(true);
   const huidig = useRef<SamenProvider | null>(null);
+  const huidigeKamer = useRef(kamer);
+  huidigeKamer.current = kamer;
 
   const ruimOp = useCallback(() => {
     huidig.current?.destroy();
@@ -114,6 +132,7 @@ export function useSamenVerbinding(stand: SamenStand, soort: SamenSoort): SamenV
 
   const bijReplica = useCallback(
     (replica: unknown) => {
+      if (huidigeKamer.current !== kamer) return;
       ruimOp();
       if (!replica || !kamer) return;
       const opties = { user: { name: kamer.gebruiker.naam || "?" } };
@@ -135,15 +154,13 @@ export function useSamenVerbinding(stand: SamenStand, soort: SamenSoort): SamenV
     if (!kamer) return;
     setVerbonden(true);
     setLeden(kamer.leden);
-    const stopLeden = kamer.opLeden(setLeden);
-    const stopVerbinding = kamer.opVerbinding((terug) => {
+    const stop = volgKamer(kamer, setLeden, (terug) => {
       setVerbonden(terug);
       // De host is de kamer al opnieuw binnen (na een onderbreking was de relay de deelnemer kwijt): synchroniseren.
       if (terug) huidig.current?.connect();
     });
     return () => {
-      stopLeden();
-      stopVerbinding();
+      stop();
       ruimOp();
     };
   }, [kamer, ruimOp]);

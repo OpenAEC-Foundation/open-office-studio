@@ -9,10 +9,10 @@
 import { useEffect, useId, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { focusbare } from "../openaec-lint";
+import { focusbare, focusViaToets } from "../openaec-lint/focus";
 import { useOfficeThema } from "../stijl/ThemaKnop";
 import { volgendeInDialoog } from "./Dialoog";
-import { registreerDialoog } from "./dialoogstapel";
+import { geefDialoogFocus, registreerDialoog } from "./dialoogstapel";
 import "./Modal.css";
 
 /** Nieuwe linkerbovenhoek bij slepen, binnen de grenzen van de overlay. */
@@ -75,10 +75,7 @@ export function Modal({
         kind.setAttribute("inert", "");
         inert.push(kind);
       }
-    const doel =
-      venster.current?.querySelector<HTMLElement>("[data-autofocus]") ??
-      (venster.current ? focusbare(venster.current)[0] : null);
-    doel?.focus();
+    if (venster.current) geefDialoogFocus(venster.current);
     const verwijder = registreerDialoog(() => sluitRef.current());
     const beweeg = (event: PointerEvent) => {
       const v = venster.current;
@@ -121,6 +118,7 @@ export function Modal({
         className={`oa-modal ${className}`}
         style={stijl}
         role={rol}
+        tabIndex={-1}
         aria-modal="true"
         aria-labelledby={`${id}-titel`}
         onKeyDown={(event) => {
@@ -138,7 +136,7 @@ export function Modal({
             event.shiftKey,
           );
           event.preventDefault();
-          lijst[volgende]?.focus();
+          focusViaToets(lijst[volgende] ?? venster.current);
         }}
       >
         <header

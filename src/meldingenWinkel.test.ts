@@ -59,6 +59,15 @@ describe("meldingen rechtsonder", () => {
     expect(lijst).toHaveLength(3);
   });
 
+  it("vervangt een opslagfout en de herstelknop zodra hetzelfde tabblad is opgeslagen", () => {
+    const fout = { toon: "fout", tekst: "PPTX kon niet worden opgeslagen", groep: "opslag" } as const;
+    let lijst = voegToe([], { ...fout, tabblad: 1 }, 1);
+    lijst = voegToe(lijst, { ...fout, tabblad: 2 }, 2);
+    lijst = voegToe(lijst, { ...info(1, "Importwaarschuwing") }, 3);
+    lijst = voegToe(lijst, { ...info(1, "Opgeslagen"), groep: "opslag" }, 4);
+    expect(lijst.map(m => m.id)).toEqual([2, 3, 4]);
+  });
+
   it("houdt per tabblad hooguit een handvol meldingen", () => {
     let lijst: Melding[] = [];
     for (let i = 1; i <= MAX_PER_TABBLAD + 2; i++) lijst = voegToe(lijst, info(1, `m${i}`), i);

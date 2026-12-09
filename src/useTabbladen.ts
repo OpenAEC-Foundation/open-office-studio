@@ -53,7 +53,7 @@ export interface EditorKoppeling {
 export type MeldOpties =
   | Toon
   /** `duur`: null laat de melding staan tot de gebruiker kiest (zoals bij een update). */
-  | { toon: Toon; acties?: MeldingActie[]; duur?: number | null };
+  | { toon: Toon; acties?: MeldingActie[]; duur?: number | null; groep?: Melding["groep"] };
 
 interface Opties {
   /** Slaat het tabblad op; waar als het daarna gesloten mag worden. */
@@ -112,13 +112,13 @@ export function useTabbladen(opties: Opties) {
   const meld = useCallback(
     (tekst: string, id?: number | null, opties: MeldOpties = "info") => {
       if (!tekst) return;
-      const { toon, acties, duur } =
-        typeof opties === "string" ? { toon: opties, acties: undefined, duur: undefined } : opties;
+      const { toon, acties, duur, groep } =
+        typeof opties === "string" ? { toon: opties } : opties;
       const tabblad =
         id != null && toestandRef.current.tabbladen.some((t) => t.id === id)
           ? id
           : null;
-      voegMeldingToe({ tabblad, toon, tekst, acties, ...(duur !== undefined ? { duur } : {}) });
+      voegMeldingToe({ tabblad, toon, tekst, acties, groep, ...(duur !== undefined ? { duur } : {}) });
     },
     [voegMeldingToe],
   );

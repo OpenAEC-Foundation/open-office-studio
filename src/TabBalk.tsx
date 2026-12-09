@@ -346,8 +346,14 @@ export function TabBalk(props: Props) {
                 props.activeer(tabblad.id, true);
               }}
               onMouseDown={(event) => {
-                // Voorkom automatisch scrollen bij een middenklik.
-                if (event.button === 1) event.preventDefault();
+                // Een klik op het actieve tabblad laat onafgemaakte invoer staan.
+                // Blur zou die al vastleggen voordat de klik de focus terugzet.
+                if (
+                  event.button === 1 ||
+                  (event.button === 0 && geselecteerd &&
+                    !(event.target as Element).closest(".office-tabsluiten") &&
+                    document.activeElement?.matches('input, textarea, [contenteditable="true"]'))
+                ) event.preventDefault();
               }}
               onAuxClick={(event) => {
                 if (event.button !== 1) return;

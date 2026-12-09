@@ -29,6 +29,7 @@ import { leesSelectie, Melding, voerOpsUit, type RuweOp } from "../lint/rekenbla
 import { controleerValidatieBewerking } from "./gegevensvalidatie";
 import { kolomPx } from "./structuur";
 import {
+  KlembordTabelTeGroot,
   leesHtmlTabel,
   leesTsv,
   naarHtml,
@@ -317,11 +318,16 @@ function bronVan(inhoud: KlembordInhoud): Bron {
   };
   const tabel = inhoud.html && leesHtmlTabel(inhoud.html,
     (r, k, waarde) => getallen.set(`${r}:${k}`, waarde),
-    { cel: (rij, kolom, _tekst, html) => {
-      if (!rijkeTekst.test(html)) return;
-      const bron = leesHtml(html);
-      bewaarStijl(rij, kolom, bron.tekst, bron.opmaak);
-    } });
+    {
+      maxRijen: MAX_RIJEN,
+      maxKolommen: MAX_KOLOMMEN,
+      maxCellen: MAX_CELLEN,
+      cel: (rij, kolom, _tekst, html) => {
+        if (!rijkeTekst.test(html)) return;
+        const bron = leesHtml(html);
+        bewaarStijl(rij, kolom, bron.tekst, bron.opmaak);
+      },
+    });
   const rijen = tabel || leesTsv(inhoud.tekst);
   if (!tabel && inhoud.html && rijkeTekst.test(inhoud.html)) {
     const bron = leesHtml(inhoud.html);
@@ -364,7 +370,13 @@ export async function plak(
 ) {
   let versie = await api.version();
   const { blad, sheetId, bereik } = leesSelectie(api);
-  const bron = bronVan(inhoud);
+  let bron: Bron;
+  try {
+    bron = bronVan(inhoud);
+  } catch (fout) {
+    if (fout instanceof KlembordTabelTeGroot) throw new Melding(melding("tooLarge"));
+    throw fout;
+  }
   if (!bron.cellen.length || !bron.cellen[0].length) throw new Melding(melding("empty"));
   const cellen = opties.transponeren ? transponeer(bron.cellen) : bron.cellen;
   const hoog = cellen.length;

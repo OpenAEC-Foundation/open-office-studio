@@ -10,7 +10,7 @@
  * en nummering (ul/ol) en uitlijning.
  */
 import type { YrsInlineFormatDelta } from "@betteroffice/docx/yrs";
-import { leesHtmlTabel } from "../../rekenblad/klembordLogica";
+import { KlembordTabelTeGroot, leesHtmlTabel } from "../../rekenblad/klembordLogica";
 import { rtfNaarHtml } from "../../import/rtfbestand";
 
 export type PlakKeuze = "behouden" | "samenvoegen" | "tekst";
@@ -466,19 +466,24 @@ export function tabelUitKlembord(
     .replace(/<[^>]+>/g, "");
   if (ontcijfer(buiten).replace(/[\s\u00a0]+/g, "")) return null;
   if ((html.match(/<table[\s>]/gi) ?? []).length > 1) return null;
-  const rijen = leesHtmlTabel(html, undefined, { weergavetekst: true, cel: bewaarOpmaak && ((rij, kolom, _tekst, cel, rijSpan, kolomSpan) => {
-    const tag = cel.slice(0, cel.indexOf(">") + 1);
-    const stijl = attribuut(tag, "style") || "";
-    const achtergrond = /(?:^|;)\s*background(?:-color)?\s*:\s*([^;]+)/i.exec(stijl)?.[1];
-    const vulling = cssKleur(achtergrond || attribuut(tag, "bgcolor") || "");
-    const bron = leesHtml(cel);
-    const heeftOpmaak = heeftHtmlOpmaak(bron);
-    if (heeftOpmaak || vulling || rijSpan > 1 || kolomSpan > 1)
-      bewaarOpmaak(rij, kolom, { bron: heeftOpmaak ? bron : undefined, rijSpan, kolomSpan, vulling });
-  }) });
+  let rijen: string[][] | null;
+  try {
+    rijen = leesHtmlTabel(html, undefined, { maxRijen: MAX_RIJEN, maxKolommen: MAX_KOLOMMEN, weergavetekst: true, cel: bewaarOpmaak && ((rij, kolom, _tekst, cel, rijSpan, kolomSpan) => {
+      const tag = cel.slice(0, cel.indexOf(">") + 1);
+      const stijl = attribuut(tag, "style") || "";
+      const achtergrond = /(?:^|;)\s*background(?:-color)?\s*:\s*([^;]+)/i.exec(stijl)?.[1];
+      const vulling = cssKleur(achtergrond || attribuut(tag, "bgcolor") || "");
+      const bron = leesHtml(cel);
+      const heeftOpmaak = heeftHtmlOpmaak(bron);
+      if (heeftOpmaak || vulling || rijSpan > 1 || kolomSpan > 1)
+        bewaarOpmaak(rij, kolom, { bron: heeftOpmaak ? bron : undefined, rijSpan, kolomSpan, vulling });
+    }) });
+  } catch (fout) {
+    if (fout instanceof KlembordTabelTeGroot) return null;
+    throw fout;
+  }
   if (!rijen?.length || !rijen[0].length) return null;
   if (rijen.length === 1 && rijen[0].length === 1) return null;
-  if (rijen.length > MAX_RIJEN || rijen[0].length > MAX_KOLOMMEN) return null;
   return rijen;
 }
 

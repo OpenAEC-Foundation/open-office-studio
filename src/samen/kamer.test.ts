@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { verbindKamer, KOM_WACHTTIJD_MS } from "./samen";
+import { verbindKamer, KOM_WACHTTIJD_MS, volgKamer } from "./samen";
 import type { HostSamenKamer } from "../host";
 import { dependencies } from "../../package.json";
 
@@ -45,4 +45,25 @@ it("weigert een werkplekkamer met een onbekend toegangsrecht", async () => {
   verbindKamer({ kom: async () => kamer }, "bestand.docx", "docx", "doc-3", meld);
   await vi.waitFor(() => expect(meld).toHaveBeenCalledWith({ status: "geweigerd", reden: "unavailable" }));
   expect(kamer.stop).toHaveBeenCalledOnce();
+});
+
+it("negeert late meldingen van een verlaten werkplekkamer", () => {
+  let leden!: (aantal: number) => void;
+  let verbinding!: (verbonden: boolean) => void;
+  const afgemeld = vi.fn();
+  const kamer = {
+    opLeden: (volg: typeof leden) => { leden = volg; return afgemeld; },
+    opVerbinding: (volg: typeof verbinding) => { verbinding = volg; return afgemeld; },
+  };
+  const aantal = vi.fn();
+  const reconnect = vi.fn();
+  const stop = volgKamer(kamer, aantal, reconnect);
+  leden(4);
+  verbinding(false);
+  stop();
+  leden(6);
+  verbinding(true);
+  expect(aantal.mock.calls).toEqual([[4]]);
+  expect(reconnect.mock.calls).toEqual([[false]]);
+  expect(afgemeld).toHaveBeenCalledTimes(2);
 });

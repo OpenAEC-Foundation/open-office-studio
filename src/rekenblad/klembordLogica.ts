@@ -122,6 +122,8 @@ const attribuut = (tag: string, naam: string) =>
     (w) => w !== undefined,
   );
 
+export class KlembordTabelTeGroot extends RangeError {}
+
 /**
  * De eerste tabel uit klembord-HTML als rijen met tekst, met samengevoegde
  * cellen uitgevouwen (de tekst in de linkerbovencel). Een ruwe getalwaarde
@@ -130,8 +132,15 @@ const attribuut = (tag: string, naam: string) =>
 export function leesHtmlTabel(
   bron: string,
   leesGetal?: (rij: number, kolom: number, waarde: number) => void,
-  opties?: { weergavetekst?: boolean; cel?: (rij: number, kolom: number, tekst: string, html: string, rs: number, cs: number) => void },
+  opties?: {
+    weergavetekst?: boolean;
+    maxRijen?: number;
+    maxKolommen?: number;
+    maxCellen?: number;
+    cel?: (rij: number, kolom: number, tekst: string, html: string, rs: number, cs: number) => void;
+  },
 ): string[][] | null {
+  const { maxRijen = Infinity, maxKolommen = Infinity, maxCellen = Infinity } = opties ?? {};
   // De HTML op het klembord kan meerdere tabellen bevatten. De plakroute
   // leest alleen de eerste; volgende tabellen mogen geen extra cellen maken.
   // Hele tags lezen voorkomt dat een voorbeeld in een attribuut of commentaar
@@ -183,18 +192,29 @@ export function leesHtmlTabel(
     } else if (diepte === 1 && lokaal === "tr") {
       sluitCel(positie);
       huidigeRij = sluit ? undefined : [];
-      if (huidigeRij) tabelRijen.push(huidigeRij);
+      if (huidigeRij) {
+        if (tabelRijen.length === maxRijen) throw new KlembordTabelTeGroot();
+        tabelRijen.push(huidigeRij);
+      }
     } else if (diepte === 1 && huidigeRij && (lokaal === "td" || lokaal === "th")) {
       sluitCel(positie);
       if (!sluit) huidigeCel = { tag, begin: positie + tag.length };
     }
   }
   sluitCel(tabel.length);
+  let hoogte = tabelRijen.length;
+  let breedte = 0;
   for (const tabelRij of tabelRijen) {
     rijen[r] ??= [];
     let c = 0;
     for (const { tag, inhoud } of tabelRij) {
       while (bezet[r]?.[c]) c++;
+      const rs = Math.max(1, Math.min(Math.trunc(Number(attribuut(tag, "rowspan"))) || 1, 1000));
+      const cs = Math.max(1, Math.min(Math.trunc(Number(attribuut(tag, "colspan"))) || 1, 1000));
+      hoogte = Math.max(hoogte, r + rs);
+      breedte = Math.max(breedte, c + cs);
+      if (hoogte > maxRijen || breedte > maxKolommen || hoogte * breedte > maxCellen)
+        throw new KlembordTabelTeGroot();
       const ruw = attribuut(tag, "x:num") ?? attribuut(tag, "sdval");
       if (ruw !== undefined && ruw !== "" && Number.isFinite(Number(ruw))) leesGetal?.(r, c, Number(ruw));
       const tekst =
@@ -202,7 +222,7 @@ export function leesHtmlTabel(
           ? ruw
           : ontsnap(
               inhoud
-                .replace(/<style[\s\S]*?<\/style>/gi, "")
+                .replace(/<(style|script)\b[\s\S]*?<\/\1>/gi, "")
                 .replace(/\s+/g, " ")
                 .replace(/<br\s*\/?>/gi, "\n")
                 .replace(/<\/(p|div|li)>\s*(?=<(p|div|li)[\s>])/gi, "\n")
@@ -212,8 +232,6 @@ export function leesHtmlTabel(
               .map((regel) => regel.replace(/\u00a0/g, " ").trim())
               .join("\n")
               .trim();
-      const rs = Math.max(1, Math.min(Math.trunc(Number(attribuut(tag, "rowspan"))) || 1, 1000));
-      const cs = Math.max(1, Math.min(Math.trunc(Number(attribuut(tag, "colspan"))) || 1, 1000));
       const tagNaam = /^<th/i.test(tag) ? "th" : "td";
       opties?.cel?.(r, c, tekst, tag + inhoud + `</${tagNaam}>`, rs, cs);
       for (let i = 0; i < rs; i++)
@@ -225,7 +243,6 @@ export function leesHtmlTabel(
     }
     r++;
   }
-  const breedte = rijen.reduce((max, rij) => Math.max(max, rij.length), 0);
   if (!breedte) return null;
   return rijen.map((rij) => Array.from({ length: breedte }, (_, i) => rij[i] ?? ""));
 }
