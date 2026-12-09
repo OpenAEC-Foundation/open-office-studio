@@ -298,11 +298,14 @@ function inventariseerBlad(
     if (v) {
       const waarde = ontsnap(v[1]);
       if (soort === "e") opgeslagen = { kind: "error", value: waarde };
-      else if (soort === "b")
+      else if (soort === "b" && /^(?:0|1|false|true)$/.test(waarde))
         opgeslagen = { kind: "bool", value: waarde === "1" || waarde === "true" };
-      else if (soort === "str" || soort === "s" || soort === "inlineStr")
+      else if (soort === "str")
         opgeslagen = { kind: "text", value: waarde };
-      else opgeslagen = { kind: "number", value: Number(waarde) };
+      // Een gedeelde tekst is een index in een ander pakketonderdeel. Zonder
+      // die tabel kunnen we haar niet als een verouderde berekening melden.
+      else if (soort === "n" && waarde.trim() && Number.isFinite(Number(waarde)))
+        opgeslagen = { kind: "number", value: Number(waarde) };
     } else {
       controle.zonderUitkomst.push(plek);
     }

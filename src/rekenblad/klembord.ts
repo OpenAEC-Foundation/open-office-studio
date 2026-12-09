@@ -377,11 +377,12 @@ export async function plak(
     if (fout instanceof KlembordTabelTeGroot) throw new Melding(melding("tooLarge"));
     throw fout;
   }
-  if (!bron.cellen.length || !bron.cellen[0].length) throw new Melding(melding("empty"));
-  const cellen = opties.transponeren ? transponeer(bron.cellen) : bron.cellen;
-  const hoog = cellen.length;
-  const breed = cellen[0].length;
-  if (hoog * breed > MAX_CELLEN) throw new Melding(melding("tooLarge"));
+  const breedte = bron.cellen.reduce((max, rij) => Math.max(max, rij.length), 0);
+  if (!breedte) throw new Melding(melding("empty"));
+  const hoogte = bron.cellen.length;
+  if (hoogte * breedte > MAX_CELLEN) throw new Melding(melding("tooLarge"));
+  const hoog = opties.transponeren ? breedte : hoogte;
+  const breed = opties.transponeren ? hoogte : breedte;
   const start: Cel = { row: bereik.top, col: bereik.left };
   const gebied: Bereik = {
     top: start.row,
@@ -391,6 +392,7 @@ export async function plak(
   };
   if (gebied.bottom >= MAX_RIJEN || gebied.right >= MAX_KOLOMMEN)
     throw new Melding(melding("outOfSheet"));
+  const cellen = opties.transponeren ? transponeer(bron.cellen) : bron.cellen;
   const intern = bron.intern;
   if (opties.wat === "opmaak" && !intern?.opmaak && !bron.stijlen?.length) throw new Melding(melding("noFormats"));
   const bronOngewijzigd = intern?.versie === versie;
@@ -421,8 +423,10 @@ export async function plak(
     const instelling = leesWerkmapinstelling(api);
     const lezer = await laadInvoerlezer(instelling.bekendeRegio, instelling.datumstelsel);
     try {
-      const waarden = lezer.lees(cellen.map((rij) => rij.map((c) => c.invoer)));
-      cellen.forEach((rij, r) => rij.forEach((c, k) => { if (!c.canoniek) c.waarde = waarden[r][k]; }));
+      const waarden = lezer.lees(cellen.map(rij =>
+        Array.from({ length: breed }, (_, kolom) => rij[kolom]?.invoer ?? ""),
+      ));
+      cellen.forEach((rij, r) => rij.forEach((c, k) => { if (c && !c.canoniek) c.waarde = waarden[r][k]; }));
     } finally { lezer.dispose(); }
   }
   if (await api.version() !== versie || api.handle.version() !== versie)
@@ -452,11 +456,11 @@ export async function plak(
     };
   };
   const nieuw = regionaal
-    ? cellen.map((rij) => rij.map((c) => opties.legeOverslaan && c.invoer === "" ? null : c.invoer))
+    ? cellen.map((rij) => rij.map((c) => !c || (opties.legeOverslaan && c.invoer === "") ? null : c.invoer))
     : plakInvoer(cellen, huidig, opties, verschuiving);
 
   const stappen: XlsxEditStep[] = opties.wat === "opmaak" ? [] :
-    invoerStappen(sheetId, gebied, nieuw, regionaal, cellen.map((rij) => rij.map((c) => !!c.canoniek)));
+    invoerStappen(sheetId, gebied, nieuw, regionaal, cellen.map((rij) => rij.map((c) => !!c?.canoniek)));
   if (opties.wat === "alles" || opties.wat === "opmaak") {
     for (const { rij, kolom, patch } of bron.stijlen ?? []) {
       const row = gebied.top + (opties.transponeren ? kolom : rij);
@@ -507,7 +511,9 @@ function invoerStappen(sheetId: string, gebied: Bereik, invoer: (string | null)[
     ? regionaleInvoer(doel(sheetId, b), inputs)
     : { op: "setCellInputs", target: doel(sheetId, b), inputs };
   const eerste = lokaal(0, 0);
-  if (invoer.every((rij, r) => rij.every((w, k) => w !== null && lokaal(r, k) === eerste))) return [stap(gebied, invoer as string[][], eerste)];
+  const breedte = gebied.right - gebied.left + 1;
+  if (invoer.every((rij, r) => rij.length === breedte && rij.every((w, k) => w !== null && lokaal(r, k) === eerste)))
+    return [stap(gebied, invoer as string[][], eerste)];
   const stappen: XlsxEditStep[] = [];
   invoer.forEach((rij, r) => {
     for (let k = 0; k < rij.length;) {

@@ -114,18 +114,19 @@ fn maak_grafiek(
     });
     let instelling = |sleutel| eigenschappen.and_then(|n| n.attribute((CHART, sleutel)));
     let aan = |sleutel| matches!(instelling(sleutel), Some("1" | "true"));
-    if aan("three-dimensional") || aan("stacked") || aan("percentage") {
+    if aan("three-dimensional") || aan("percentage") {
         return None;
     }
     let type_ = klasse(grafiek)?;
-    let soort = match type_ {
-        "bar" if aan("vertical") => ChartType::Bar,
-        "bar" => ChartType::Column,
-        "line" => ChartType::Line,
-        "area" => ChartType::Area,
-        "circle" => ChartType::Pie,
-        "ring" => ChartType::Doughnut,
-        "scatter" => ChartType::Scatter,
+    let soort = match (type_, aan("stacked")) {
+        ("bar", true) if !aan("vertical") => ChartType::ColumnStacked,
+        ("bar", false) if aan("vertical") => ChartType::Bar,
+        ("bar", false) => ChartType::Column,
+        ("line", false) => ChartType::Line,
+        ("area", false) => ChartType::Area,
+        ("circle", false) => ChartType::Pie,
+        ("ring", false) => ChartType::Doughnut,
+        ("scatter", false) => ChartType::Scatter,
         _ => return None,
     };
     let mut uit = Chart::new(soort);

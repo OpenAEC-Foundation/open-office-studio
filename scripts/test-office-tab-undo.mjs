@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 import { preview } from "vite";
 import { chromium } from "playwright";
-import { unzipSync, strFromU8 } from "fflate";
+import { unzipSync, strFromU8, strToU8, zipSync } from "fflate";
 import { createHash } from "node:crypto";
 
 const out = resolve(process.env.OOS_TEST_UIT ?? ".local/proef-office-tab-undo");
@@ -55,14 +55,14 @@ const report = {
 const undoKey = process.platform === "darwin" ? "Meta+z" : "Control+z";
 const redoKey = process.platform === "darwin" ? "Meta+Shift+z" : "Control+y";
 const tabs = (page) => page.locator(".office-tabbalk [role=tab]");
-async function upload(page, kind, name) {
+async function upload(page, kind, name, buffer) {
   await page
     .locator(".office input[type=file]")
     .first()
     .setInputFiles({
       name,
       mimeType: "application/octet-stream",
-      buffer: await readFile(`public/templates/nieuw.${kind}`),
+      buffer: buffer ?? await readFile(`public/templates/nieuw.${kind}`),
     });
   await page.waitForFunction(
     (name) =>
@@ -190,6 +190,34 @@ async function writerCheck(page, expected) {
   );
 }
 try {
+  await run("Writer safely refuses nested controls and can still save the next document", async page => {
+    const file = page.locator(".office input[type=file]").first();
+    const parts = unzipSync(await readFile("public/templates/nieuw.docx"));
+    const main = "word/document.xml";
+    const contents = "<w:sdt><w:sdtPr/><w:sdtContent>".repeat(28) +
+      "<w:p><w:r><w:t>Document entry</w:t></w:r></w:p>" + "</w:sdtContent></w:sdt>".repeat(28);
+    parts[main] = strToU8(strFromU8(parts[main]).replace(
+      /<w:body>[\s\S]*?<\/w:body>/, "<w:body>" + contents + "</w:body>",
+    ));
+    const mimeType = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+    await file.setInputFiles({ name: "Nested.docx", mimeType, buffer: Buffer.from(zipSync(parts)) });
+    const refusal = page.locator(".office-melding[data-toon=fout]").filter({ hasText: "nested more than 27 levels deep" });
+    await refusal.waitFor();
+    assert.match(await refusal.innerText(), /save a copy with fewer levels/);
+    assert.equal(await tabs(page).filter({ hasText: "Nested.docx" }).count(), 0);
+
+    const written = await writer(page);
+    await page.keyboard.press(process.platform === "darwin" ? "Meta+s" : "Control+s");
+    const dialog = page.getByRole("dialog", { name: "Save as", exact: true });
+    await dialog.getByLabel(/File name/i).fill("Control recovery");
+    const downloadable = page.waitForEvent("download");
+    await dialog.getByRole("button", { name: "Save", exact: true }).click();
+    const saved = await downloadable;
+    const buffer = await readFile(await saved.path());
+    assert.match(strFromU8(unzipSync(buffer)[main]), /TABPROEF WRITER ALFA 135/);
+    await upload(page, "docx", "Control recovery.docx", buffer);
+    await writerCheck(page, written);
+  });
   await run(
     "Writer: mouse tab → Undo/Redo, same active tab, independent histories",
     async (page) => {

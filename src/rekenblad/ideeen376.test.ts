@@ -238,6 +238,17 @@ describe("doorzoekbare keuzelijst met meegroeiende bron (#376)", () => {
     namen[0].refersTo = "='Budget 2026'!$A$1:$A$3";
     expect(groeiOp(namen, 0, 0, "'budget 2026'!A1:A3", groei)).toMatchObject({ refers_to: groei.formule });
   });
+  it("breidt een bron uit tot de grens die de keuzelijst kan lezen", () => {
+    const h = openWorkbook(sjabloon);
+    try {
+      h.editCell(0, 9999, 0, "laatste");
+      h.editCell(0, 10000, 0, "extra");
+      expect(bronGroei(h, 0, "$A$1:$A$9999")?.formule).toBe("$A$1:$A$10000");
+      expect(bronGroei(h, 0, "$A$1:$A$10000")).toBeNull();
+    } finally {
+      h.dispose();
+    }
+  });
   it("behoudt de bladnaam in de uitgebreide bron", () => {
     const h = openWorkbook(sjabloon);
     try {

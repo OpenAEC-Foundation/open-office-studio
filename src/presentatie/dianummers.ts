@@ -97,17 +97,18 @@ export function werkDianummersBij(bytes: Uint8Array, controleerOpslag = false): 
     if (controleerOpslag) throw fout();
     return bytes;
   }
-  if (naamruimte !== P) return bytes;
+  if (naamruimte !== P && !controleerOpslag) return bytes;
+  const relatiesRuimte = naamruimte === P ? R : STRICT_R;
   const begin = Number(attr(pres, "firstSlideNum") ?? 1),
     eerste = Number.isSafeInteger(begin) && begin >= 0 ? begin : 1;
   const rels = relaties(presPad),
     wijzigingen = new Map<string, Uint8Array>();
   kinderen(kind(pres, "sldIdLst"), "sldId").forEach((dia, i) => {
-    const rid = attrNs(dia, R, "id"),
+    const rid = attrNs(dia, relatiesRuimte, "id"),
       rel = rels.find(
         (r) =>
           attr(r, "Id") === rid &&
-          attr(r, "Type") === `${R}/slide` &&
+          attr(r, "Type") === `${relatiesRuimte}/slide` &&
           attr(r, "TargetMode") !== "External",
       );
     if (!rel) {
@@ -120,8 +121,11 @@ export function werkDianummersBij(bytes: Uint8Array, controleerOpslag = false): 
       if (controleerOpslag) throw fout();
       return;
     }
-    const root = leesXml(xml),
-      nummer = String(eerste + i);
+    const root = leesXml(xml);
+    if (controleerOpslag && (root.lokaal !== "sld" || namespaceVan(root, root.voorvoegsel) !== naamruimte))
+      throw fout();
+    if (naamruimte !== P) return;
+    const nummer = String(eerste + i);
     const edits = zoekAlle(root, "fld")
       .filter(
         (f) =>

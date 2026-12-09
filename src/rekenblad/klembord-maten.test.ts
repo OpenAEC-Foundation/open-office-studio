@@ -119,3 +119,10 @@ describe("klembord zonder engine (#20)", () => {
     expect(transponeer([[1, 2, 3]])).toEqual([[1], [2], [3]]);
   });
 });
+
+it("transponeert langere vervolgrijen zonder ontbrekende velden te wissen", () => {
+  const tekst = (invoer: string) => ({ invoer, formule: false, waarde: { kind: "text" as const, value: invoer } });
+  const matrix = [[tekst("A")], [tekst("B"), tekst("C"), tekst("")]];
+  expect(plakInvoer(transponeer(matrix), [], STANDAARD_PLAKKEN, () => null))
+    .toEqual([["A", "B"], [null, "C"], [null, ""]]);
+});

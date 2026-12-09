@@ -46,6 +46,17 @@ describe("Y-app calendar sources and writes", () => {
     await expect(api.events(bron, "2026-12-01", "2026-12-08", signal)).rejects.toThrow();
   });
 
+  it("houdt details van agenda-items zonder zichtbaarheid verborgen voor collega's", async () => {
+    const rij = { gebruiker: "Reader@example.invalid", id: "remote", titel: "Private", locatie: "Hidden",
+      start: "2026-12-03T08:30:00", duur: "PT45M", tijdzone: "UTC" };
+    const transport = vi.fn(async () => json({ afspraken: [rij], mislukt: [] }));
+    const bron = { id: "mail:reader@example.invalid", naam: "Reader", kleur: "#123456" };
+    const [collega] = await yappAgenda({ transport }, "Busy").events(bron, "2026-12-01", "2026-12-08", signal);
+    const [eigen] = await yappAgenda({ transport, ownEmail: rij.gebruiker }, "Busy").events(bron, "2026-12-01", "2026-12-08", signal);
+    expect(collega).toMatchObject({ titel: "Busy", locatie: undefined });
+    expect(eigen).toMatchObject({ titel: "Private", locatie: "Hidden" });
+  });
+
   it("creates private ERPNext events and requires a receipt from the requested destination", async () => {
     const transport = vi.fn().mockResolvedValueOnce(json({ doctype: "Event", name: "EV-1" })).mockResolvedValueOnce(json({}));
     const api = yappAgenda({ transport, csrfToken: () => "fixture" }, "Busy");
