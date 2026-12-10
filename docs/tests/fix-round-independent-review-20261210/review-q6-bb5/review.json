@@ -1,0 +1,146 @@
+{
+  "schema": "q6-reference-selector-independent-review-v1",
+  "timestampUtc": "2026-12-10T12:12:10.418Z",
+  "status": "PASS_SOURCE_PURE_PRESENTATION_ONLY_PREPARATION",
+  "qaCommit": "bb5bc39e147feed7361edf435879c3adfdf4d30d",
+  "qaTree": "d14bd48a268e6fe32bf9d16db87c3f05f6d88517",
+  "applicationCommit": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+  "applicationTree": "90c6b16b8f63476bc761d431478e44e867229948",
+  "changedInputs": [
+    {
+      "path": ".github/workflows/office-tab-focus.yml",
+      "gitBlob": "2471521474325d0d9fdfbcc0074b13787c33ac40",
+      "sha256": "ee6719c11240ba2a9d2c9504d768a8565780c097eda4dad355d577ce0c72e29f"
+    },
+    {
+      "path": "qa/fix-round-20261210/run-browser-round.mjs",
+      "gitBlob": "44bad45f54e507ffbcc8a5c7d8efafe7b0121786",
+      "sha256": "8336d166883428b8017e4eccb19049dd1f53ecf11021713d653e1f98d52698f6"
+    },
+    {
+      "path": "qa/fix-round-20261210/suite-selection.node-test.mjs",
+      "gitBlob": "1fde09b8012e15f9604b8a1e447fd9cc9ec6ae28",
+      "sha256": "582e5bc2afbfff0523224f8d901dd16de9b3e06d9535d0f00af999f0206f7c65"
+    },
+    {
+      "path": "qa/presentation-objects-20261210/README.md",
+      "gitBlob": "4b4d6ae8052d959db05836dc1a8994d186dc987e",
+      "sha256": "6613c5ef66412dbab64b9db9eb36b14726a1f269050b42671fb201731a3f97ce"
+    },
+    {
+      "path": "qa/presentation-objects-20261210/cases.mjs",
+      "gitBlob": "1ffb2b3da0a0429f45cc84c8faa8110c823bf1a8",
+      "sha256": "a415ca4775737f5c23e7d4c0a8069f31c81e3122b373f560eabdb500360f1198"
+    },
+    {
+      "path": "qa/presentation-objects-20261210/contracts.checks.mjs",
+      "gitBlob": "1b1c9f6b7e57fccd1e63f0674258ef1438e3f978",
+      "sha256": "b0e2f00392cef493eeeff275a0eaa7401f0a4f38d9dabe6e5d9007a9286292af"
+    },
+    {
+      "path": "qa/presentation-objects-20261210/files.json",
+      "gitBlob": "79c949258727bcb465354cd3b01180b503854223",
+      "sha256": "24d0ff6e97a794762183f7dc548870b12bb3cd263d2b033a54a678f77d439c4e"
+    },
+    {
+      "path": "qa/presentation-objects-20261210/reference-select.mjs",
+      "gitBlob": "2095d422008df0e104a265f08d5c673b494184f6",
+      "sha256": "b9037e5a08b52a23562cd1fc7c65dd6f90d8ccb2e44409addc1b57c92d5e2f08"
+    }
+  ],
+  "treeQualification": {
+    "unchangedInputs": 6943,
+    "qaOnlyChanges": 105,
+    "productChanged": false
+  },
+  "presentationManifest": {
+    "sha256": "24d0ff6e97a794762183f7dc548870b12bb3cd263d2b033a54a678f77d439c4e",
+    "entries": 15,
+    "canonicalGitMatch": true,
+    "productPinsMatched": 25
+  },
+  "criticalReuse": {
+    "comparedTo": "c03d4c008304906f4724fe1d7f3db09f8d2b2b78",
+    "byteIdenticalFiles": [
+      "qa/fix-round-20261210/execution-guard.mjs",
+      "qa/fix-round-20261210/own-command.mjs",
+      "qa/fix-round-20261210/qualify-dual-source.mjs",
+      "qa/fix-round-20261210/round-directories.node-test.mjs",
+      "qa/dialog-keyboard-20261210/entry.mjs",
+      "qa/dialog-keyboard-20261210/browser-cases.mjs",
+      "qa/dialog-keyboard-20261210/prelude.mjs",
+      "qa/writer-433-production/case.mjs",
+      "qa/paste-special-20261210/browser.mjs",
+      "qa/presentation-objects-20261210/run.mjs",
+      "qa/presentation-objects-20261210/authority.mjs",
+      "qa/presentation-objects-20261210/oracle.mjs",
+      "qa/presentation-objects-20261210/legacy-focus.mjs",
+      "qa/presentation-objects-20261210/source-intake.json",
+      "scripts/writer-proefbuild.mjs",
+      "package.json",
+      "pnpm-lock.yaml"
+    ]
+  },
+  "checks": [
+    {
+      "scope": "reference selector",
+      "result": "PASS_SOURCE_PURE",
+      "detail": "Actual C1 fieldset/legend and native select options plus English strings match exact dialog→Align and distribute group→unique combobox. Exactly two ordered options/value/text and initial selectie are hard before exactly one selectOption dia; result and inputValue must both be dia. No retry/fuzzy selector, alternate field, timer or oracle change. Missing/foreign/duplicate controls/options, wrong baseline and bad result/readback reject with no extra selection."
+    },
+    {
+      "scope": "case/oracles",
+      "result": "PASS_SOURCE_ONLY",
+      "detail": "Only the invalid exact-label locator in slide-relative case is replaced. Selected ImageRed, center coordinate5196000, savedXML/media, oneUndo/Redo/fresh-context, all later grouping/image/clipboard cases and full preflight remain required. Whole Q5 FAIL and its84 root-audited positive checkpoints remain historical; no new run pass or cause claim."
+    },
+    {
+      "scope": "scope/reporting",
+      "result": "PASS_SOURCE_PURE",
+      "detail": "Explicit presentation-only selects Presentation on both supported routes. Default all, remaining-ui and dialogs-presentation remain. Writer references Q3, Paste Q4 and Dialog Q5, all marked NOT_A_PASS_IN_THIS_RUN. Exactly two selected results must pass; selected-round status cannot certify Writer/Dialogs/Paste or the full combination."
+    },
+    {
+      "scope": "workflow/source/dependencies",
+      "result": "PASS_SOURCE",
+      "detail": "Workflow change is only the one new permitted choice. Original source-authority/dual checkout/offline install/owned output/global and per-family clocks/cleanup/egress/strict Git-clean controls remain exact. App C1 source and dependency inputs are unchanged."
+    }
+  ],
+  "tests": {
+    "presentationPure": 70,
+    "pass": true,
+    "browserStarted": false,
+    "engineInitialized": false,
+    "rootScopeFilesystem": 4,
+    "syntaxFiles": 8,
+    "raw": [
+      {
+        "path": "presentation-pure.json",
+        "sha256": "972363669cf4b41f9d13be58649d9f3d7f7f3a5d3134173a3929c697db8cb2c8"
+      },
+      {
+        "path": "root-controls.tap",
+        "sha256": "db063423fbceb5ecbcfda30fce382fbf854dee5cfe121c7540c86c35988acd73"
+      },
+      {
+        "path": "syntax.json",
+        "sha256": "e7219d96eb6298ccb5b053fd51cb878a50967be6e6c8aa41f73f9fcd62600b74"
+      }
+    ],
+    "yaml": {
+      "errors": 0,
+      "uniqueKeys": true,
+      "parserSha256": "580f571bf063e2256b51b3946a035bc452fc0e22808d5547b198baea39923a32"
+    },
+    "qualification": "Pure tests include real Node modules, XML/ZIP fixture oracles and a disabled request child that exits before authority/dependency/app initialization. No live SDK or browser."
+  },
+  "findings": [],
+  "limits": [
+    "No app/browser/server/clipboard/SDK/native/build/host/CI execution. Actual accessible names/actionability/select events/save/history/persistence remain runtime gates.",
+    "Root-reported84 sealed Q5 PPTX positive checkpoints were not re-downloaded or independently re-audited in this source-only delta review; whole original Q5 failures stay failed.",
+    "The selected Presentation run is not new acceptance of other families, whole application or native platforms. No main/issue/product modifications by reviewer.",
+    "Snapshot dependency junction is confined to own ignored pure-test workspace and reuses qualified existing dependencies; it is not the CI control dependency materialization claim."
+  ],
+  "cleanup": {
+    "pureCommandsFinished": true,
+    "ownedTemporaryFilesystemTestsRemoved": true,
+    "appBrowserCaptureHostResourcesStarted": false
+  }
+}
