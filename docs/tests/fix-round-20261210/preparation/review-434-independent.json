@@ -1,0 +1,29 @@
+{
+  "reviewer": "root",
+  "author": "browser_evidence_audit",
+  "authorProductCommit": "e3b6c753c1a8bbc9a1aa7bd3e3338914856d9936",
+  "reviewCheckoutCommit": "e23e46fe",
+  "result": "SOURCE_AND_LOCAL_ROUTING_PASS_NATIVE_ADAPTER_PENDING",
+  "reviewed": [
+    "discriminated unknown/complete/not-applicable result",
+    "unchanged4MiBbound and post-decode length guard",
+    "missing/duplicate/malformed/invalidUTF8/wrong-root and namespace fail closed",
+    "separate copy drops original token and fingerprint via actual reducer/saveplan",
+    "existing known-loss/quiet/converted chart/template paths preserved",
+    "nine localized explanatory strings",
+    "actual native adapter cases are separate and do not claim a disk overwrite",
+    "ODF schema validator only validates saved.ext, not the retained source fixtures"
+  ],
+  "validation": {
+    "command": "node node_modules/vitest/vitest.mjs run src/import/odfverlies.test.ts src/import/rapport.test.ts scripts/native-odf.test.mjs",
+    "passed": 53,
+    "failed": 0,
+    "skippedNativeAdapter": 15,
+    "typecheckExit": 0
+  },
+  "limitations": [
+    "No local Rust binary or localLinux subsystem",
+    "True Rust acceptance is required from candidateLinuxCI",
+    "No nativeUI or realdiskoverwrite was performed during this review"
+  ]
+}

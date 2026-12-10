@@ -1,0 +1,150 @@
+{
+  "schema": "integration-fix-round-independent-budget-closure-v1",
+  "timestampUtc": "2026-12-10T09:59:07.033Z",
+  "commit": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+  "tree": "90c6b16b8f63476bc761d431478e44e867229948",
+  "status": "PASS_SOURCE_PURE_BUDGET_DELTA_ONLY",
+  "closes": "ROUND-BUDGET-1",
+  "originalReview": {
+    "path": "../review-round-864b/review.json",
+    "sha256": "0c0112bfd9a28f27c0515eed763c700704799525c3450f1e99c572e5d89aec65",
+    "preserved": true
+  },
+  "inputs": [
+    {
+      "path": "qa/fix-round-20261210/execution-guard.mjs",
+      "sha256": "0b72464db250a2ebad38014f2741d5bb9e05a8ca3f4098a3fb1c08296ee0aaac",
+      "gitBlob": "0e2d9efe7fd6c8238e8df673d623c4d036499268"
+    },
+    {
+      "path": "qa/fix-round-20261210/execution-guard.node-test.mjs",
+      "sha256": "417a700117ac3b84df02625c86e7fc473af5803c095b5f6fbd2909c7626c6957",
+      "gitBlob": "933e91235fa191044719eff438e08673af4672e1"
+    },
+    {
+      "path": ".github/workflows/desktop.yml",
+      "sha256": "6e689b967cb9e9f5c34ef4466d963b924fd09b4e3becb8d7fd1b34878df051cf",
+      "gitBlob": "9e384726ff4245fcfa2809744b1ede4903f1cd6d"
+    },
+    {
+      "path": ".github/workflows/office-tab-focus.yml",
+      "sha256": "e36eff96539b1781a1d5c7652f3e7cf48ee052c4a8dc112e8a55da7da9c620ac",
+      "gitBlob": "851a1f6bb27015b460ac7c279f042b9112206009"
+    }
+  ],
+  "reused": [
+    {
+      "path": "qa/fix-round-20261210/own-command.mjs",
+      "canonicalSha256": "ead46e273d621879060c780fbcba80c0f45c84d4d498c85e6cf147330f7e7613",
+      "byteIdentical": true
+    },
+    {
+      "path": "qa/fix-round-20261210/own-command-provenance.json",
+      "canonicalSha256": "653779079067918c85c1b3227f0258ac9279a00708b6b00a2343775b279e89a0",
+      "byteIdentical": true
+    },
+    {
+      "path": "qa/fix-round-20261210/run-browser-round.mjs",
+      "canonicalSha256": "adbd0dd2d179d957c2e5491df7558543ce5eb9d4a6770ae7573898e11f965c97",
+      "byteIdentical": true
+    },
+    {
+      "path": "qa/writer-433-production/case.mjs",
+      "canonicalSha256": "679afb2072ba91abcf8aead74119097d6062a9390367bcc55fb239b4ec96ce77",
+      "byteIdentical": true
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/entry.mjs",
+      "canonicalSha256": "6abfaaa94d61a364ed4b40dfa876d8b72bc34932e5604998add962a8f8950074",
+      "byteIdentical": true
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/browser-cases.mjs",
+      "canonicalSha256": "acc98279b90243fcd93d056f4978f653b42086781edb5b44146bb74b691605b7",
+      "byteIdentical": true
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/contract.mjs",
+      "canonicalSha256": "41d152d464fe53ad79b4e399d5ae0b04e90b61bbec9a748188d149a9d4e4ec40",
+      "byteIdentical": true
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/source-contract.json",
+      "canonicalSha256": "9600441b9d0efa76c271ec573ba3a1ca59c75fa4b027e3512b09fefa9e797dd3",
+      "byteIdentical": true
+    },
+    {
+      "path": "qa/paste-special-20261210/browser.mjs",
+      "canonicalSha256": "5f56ec4d8e668a49f27a70e9503059a82970ed6bd1a2ea449d6050864aa5f421",
+      "byteIdentical": true
+    },
+    {
+      "path": "qa/paste-special-20261210/source-pins.json",
+      "canonicalSha256": "e49b7c8ac69f84c7b238304e6d6c7fd5e3df01947dbf6c0f3b5ce01de36dc752",
+      "byteIdentical": true
+    },
+    {
+      "path": "qa/presentation-objects-20261210/run.mjs",
+      "canonicalSha256": "86c3cf3122f54e622c90a5fce4a21ab82ed0b51e2d3beb7a4c7d55a52e96e7d1",
+      "byteIdentical": true
+    },
+    {
+      "path": "qa/presentation-objects-20261210/authority.mjs",
+      "canonicalSha256": "2685f0045f48bb965ce05b7d2fa8bc6f55b83bd4d49c92246ee415001db9a16e",
+      "byteIdentical": true
+    },
+    {
+      "path": "qa/presentation-objects-20261210/files.json",
+      "canonicalSha256": "932097ad395b39505b821f7e9ff0178657d38f0f0d4283584c1f707c112251b1",
+      "byteIdentical": true
+    },
+    {
+      "path": "qa/presentation-objects-20261210/source-intake.json",
+      "canonicalSha256": "1ab86ce91d1af91d3f86fa6f30f1789d5e4d82dea58222b02898b732e2bdf2f9",
+      "byteIdentical": true
+    },
+    {
+      "path": "scripts/writer-proefbuild.mjs",
+      "canonicalSha256": "473a26b8d77df82ad547cbe52fae355abb6ef2f5fb6e0498922b0af40914afe4",
+      "byteIdentical": true
+    }
+  ],
+  "contracts": [
+    {
+      "file": "qa/dialog-keyboard-20261210/source-contract.json",
+      "entries": 18,
+      "passed": true
+    },
+    {
+      "file": "qa/paste-special-20261210/source-pins.json",
+      "entries": 10,
+      "passed": true
+    },
+    {
+      "file": "qa/presentation-objects-20261210/source-intake.json",
+      "entries": 25,
+      "passed": true
+    },
+    {
+      "file": "qa/presentation-objects-20261210/files.json",
+      "entries": 13,
+      "passed": true
+    }
+  ],
+  "tests": {
+    "guardCasesPassed": 14,
+    "failed": 0,
+    "raw": "guard-tests.tap",
+    "sha256": "a2d2d9c014f7fc49902884a19153da36a72353cf786afc45f75ed482fde50484",
+    "priorSixImportedInterfaceValidations": "Reused only after byte-identical actual CLI/contracts/parent orchestration verified; no repeated browser or child launch."
+  },
+  "budget": "Both manual job caps remain60; guard receives50work+10cleanup. Work end is min(absolute user stop minus10, first successful check plus50); browser orchestrator inherits the work end. Defaults35 browser/360 native unchanged. No per-family clocks reset or functional acceptance relaxed.",
+  "scope": "Delta source/pure closure only. Checkout/setup and real job scheduling, native build and actual cleanup/upload remain runtime observations; this review is not an execution or platform PASS.",
+  "limits": {
+    "browser": "NOT RUN",
+    "native": "NOT RUN",
+    "CI": "NOT STARTED",
+    "build": "NOT RUN",
+    "cleanup": "No app/browser/capture/host resources started by reviewer; all own pure commands complete."
+  }
+}

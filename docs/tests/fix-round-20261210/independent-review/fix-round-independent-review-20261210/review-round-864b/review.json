@@ -1,0 +1,99 @@
+{
+  "schema": "integration-fix-round-independent-source-review-v1",
+  "timestampUtc": "2026-12-10T09:57:03.382Z",
+  "commit": "864b271664236fe19ac50beac8e7b1e1adbc2ea4",
+  "tree": "d7e1f21b33ea9eeafb95c94629bc57a2349860da",
+  "status": "CHANGES_REQUIRED",
+  "inputs": [
+    {
+      "path": "qa/fix-round-20261210/execution-guard.mjs",
+      "gitBlob": "fc466b03ba1ec7a8e44a06fa8e98ab471f4b3a29",
+      "bytes": 2546,
+      "sha256": "643de92c6e52e65985c0c27e75de833ae06da859409f062ee9e8a46244cb7c08"
+    },
+    {
+      "path": "qa/fix-round-20261210/own-command.mjs",
+      "gitBlob": "8801413734e2a82f64bd02cae9a550aaccd3a443",
+      "bytes": 3324,
+      "sha256": "ead46e273d621879060c780fbcba80c0f45c84d4d498c85e6cf147330f7e7613"
+    },
+    {
+      "path": "qa/fix-round-20261210/run-browser-round.mjs",
+      "gitBlob": "a175ce0a34bd2fe03ee9c969fce1da5f20d9a401",
+      "bytes": 13067,
+      "sha256": "adbd0dd2d179d957c2e5491df7558543ce5eb9d4a6770ae7573898e11f965c97"
+    },
+    {
+      "path": ".github/workflows/desktop.yml",
+      "gitBlob": "7daa2b40cc464082459ad08a8f8d36576c6dbce5",
+      "bytes": 13162,
+      "sha256": "aecf21840506ebf2306f477b3d6590c63bda03f965af4a62ee423e407b8c58c6"
+    },
+    {
+      "path": ".github/workflows/office-tab-focus.yml",
+      "gitBlob": "1c1da03d7d6e981a36878aef8a709b63137108f6",
+      "bytes": 6394,
+      "sha256": "7b0ca822442fa3e8a7162892326df61c94af109d0739403b9f3a466e5f928b1a"
+    }
+  ],
+  "findings": [
+    {
+      "id": "ROUND-BUDGET-1",
+      "scope": "Both workflow manual allocations",
+      "severity": "source-contract",
+      "actual": "Manual timeout-minutes=60; execution-guard receives work60 cleanup10. The full requested work allowance consumes the entire job cap before cleanup/upload reserve.",
+      "expected": "Use work50+cleanup10 within job60, or an explicitly approved total70 cap for work60+cleanup10; retain original defaults and same absolute stop.",
+      "counterexample": {
+        "guardAtUTC": "2026-12-10T13:35:00Z",
+        "stopAtUTC": "2026-12-10T14:45:00Z",
+        "guardWorkEndUTC": "2026-12-10T14:35:00Z",
+        "job60ExpiryUTC": "2026-12-10T14:35:00Z",
+        "cleanupMinutesInsideJobAfterFullWork": 0
+      }
+    }
+  ],
+  "tests": {
+    "executionPlanPure": 13,
+    "passed": 13,
+    "actualImportedCLIRequestPairs": 6,
+    "interfaceResultsFile": "interfaces.json",
+    "noActualExecution": true
+  },
+  "contractResults": [
+    {
+      "path": "qa/dialog-keyboard-20261210/source-contract.json",
+      "sha256": "9600441b9d0efa76c271ec573ba3a1ca59c75fa4b027e3512b09fefa9e797dd3",
+      "entries": 18,
+      "failures": []
+    },
+    {
+      "path": "qa/paste-special-20261210/source-pins.json",
+      "sha256": "e49b7c8ac69f84c7b238304e6d6c7fd5e3df01947dbf6c0f3b5ce01de36dc752",
+      "entries": 10,
+      "failures": []
+    },
+    {
+      "path": "qa/presentation-objects-20261210/source-intake.json",
+      "sha256": "1ab86ce91d1af91d3f86fa6f30f1789d5e4d82dea58222b02898b732e2bdf2f9",
+      "entries": 25,
+      "failures": []
+    },
+    {
+      "path": "qa/presentation-objects-20261210/files.json",
+      "sha256": "932097ad395b39505b821f7e9ff0178657d38f0f0d4283584c1f707c112251b1",
+      "entries": 13,
+      "failures": []
+    }
+  ],
+  "checkedBoundaries": [
+    "Actual Dialog parseCLI/validateRunRequest, Paste cli/gate and Presentation authorize accept both constructed supported-route request shapes with current-day budgets. Exact Writer-child internal dispatch/ROUND_QA_PARENT_PID and Presentation actual parent PID/env expiry are consistent.",
+    "Child success requires own browser/server cleanup, natural owned root exit, no timeout/signal, original per-suite completion deadline; unsafe cleanup prevents further families. NOTRUN is retained and cannot make overall PASS.",
+    "Source/tree/receipt hashes are checked by actual consumers; 18+10+25 product pins and13 Presentation QA manifest pins match exact C.",
+    "Each family receives a fresh process/output; Writer contexts block external transport, Dialog case contexts block external before load, Paste aborts OS clipboard and blocks external, Presentation routes against qualified inventory. No live private POST authorized."
+  ],
+  "limits": [
+    "No browser/app/SDK/clipboard/host/native/CI/build/download execution. Egress/cleanup runtime behavior NOT RUN.",
+    "Existing root own-child2 tests reused as reported; same immutable module inspected, not independently rerun.",
+    "Execution guard currently needs the workflow budget correction; no allocation approval from this review."
+  ]
+}

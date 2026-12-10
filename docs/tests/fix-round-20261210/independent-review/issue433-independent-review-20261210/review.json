@@ -1,0 +1,189 @@
+{
+  "schema": "writer433-independent-source-pure-review-v1",
+  "timestampUtc": "2026-12-10T09:35:34.558Z",
+  "status": "PASS_SOURCE_AND_PURE_ONLY",
+  "reviewedCommit": "068b8595ad291364f285eaeb7f7c975a728374c0",
+  "reviewedTree": "db1e672a1ee6e9af9029ed57224e2a15c7915da2",
+  "base": "ba7df995831e25f3cce9d7881062e13718dbddc3",
+  "changed": [
+    "src/tekst/bewerken/TekstBewerken.tsx",
+    "src/tekst/bewerken/plakintentie.test.ts"
+  ],
+  "inputs": [
+    {
+      "path": "src/tekst/bewerken/TekstBewerken.tsx",
+      "gitBlob": "fbcca7be935082c4b2623cd1b57c3f1122b2325c",
+      "canonicalSha256": "9a31d904b3dc3109ed9ad01b5ad1dd795162ab1f9ab97f9c12eacf8bdad7d2f7",
+      "workingSha256": "ad05fddd665dc3e4098a756ed88c0a93ac160e0ae170a537ad8b22d205d032d8",
+      "canonicalBytes": 40112,
+      "workingBytes": 41157,
+      "workingDiff": "CRLF checkout only when hashes differ"
+    },
+    {
+      "path": "src/tekst/bewerken/plakintentie.test.ts",
+      "gitBlob": "e5a5f74f74e30537c9d6fc3fab7b6eb268cedd98",
+      "canonicalSha256": "d1fe6731695b7d0725f4ac1dc715b15bddcf93d320083a68e5a153dfa8f1d8d0",
+      "workingSha256": "338d176edaa18dceaa006a1c3d53b68bc4d112b4eb1c1773ebf62650fd01d930",
+      "canonicalBytes": 7713,
+      "workingBytes": 7831,
+      "workingDiff": "CRLF checkout only when hashes differ"
+    },
+    {
+      "path": "src/tekst/bewerken/plakopties.ts",
+      "gitBlob": "421641a22e3093d003cb16dd2aba1469e51ef5f0",
+      "canonicalSha256": "cf34cf262d0a94f5fa382cd2c80f03fdb56a520d5eb2d687143873f66663b985",
+      "workingSha256": "35aaf50f97d3455e257388ab2abfcc3dbb136b63e75c252e838e22a28ae109f8",
+      "canonicalBytes": 19064,
+      "workingBytes": 19579,
+      "workingDiff": "CRLF checkout only when hashes differ"
+    },
+    {
+      "path": "src/lint/sneltoetsen.ts",
+      "gitBlob": "68d6adbd3d11bc49d442a60555113cd59f275227",
+      "canonicalSha256": "abc2676d00787c1af4ae47a5c4defd5aa9317609e8ca309939d05902c209a7a6",
+      "workingSha256": "f11a706716ef86894aead2a642d134af3cb9e0d5166a64db621f2e2a45d9c943",
+      "canonicalBytes": 4938,
+      "workingBytes": 5079,
+      "workingDiff": "CRLF checkout only when hashes differ"
+    },
+    {
+      "path": "src/lint/sneltoetsen.test.ts",
+      "gitBlob": "816a1f436a873bcb1c69ddcfbe47066eab22eb7f",
+      "canonicalSha256": "fbaf268f91845516c9227cb848c2a4f504cdc17898b5a2533f745dcdaeffd216",
+      "workingSha256": "35c7bd4b989f8d029105aad36fde049f78e20436883176d5b7dc5c35aec14a66",
+      "canonicalBytes": 2815,
+      "workingBytes": 2896,
+      "workingDiff": "CRLF checkout only when hashes differ"
+    },
+    {
+      "path": "src/lint/editorApi.ts",
+      "gitBlob": "d2ef89cc142d458a67f8e2874780503b701e7b26",
+      "canonicalSha256": "a3b43831017b3a6aa01797de048d8f83c454a73d8b5ec6d92eff8507595db429",
+      "workingSha256": "73b44bb3034e3b44dd5f9fd84dffaed9e2ba537c2fc1fd1d4693d57ca7366654",
+      "canonicalBytes": 3032,
+      "workingBytes": 3114,
+      "workingDiff": "CRLF checkout only when hashes differ"
+    },
+    {
+      "path": "package.json",
+      "gitBlob": "adee2326279457b770212bdcc62b0407a8b03810",
+      "canonicalSha256": "6be8c47c78c4a169013f4df6c2f6629188411a2695211daf0b8ca5bed799466f",
+      "workingSha256": "5671e012dd80a26ca97b29804750556707655269e20bb6bb496dd397b096c7b8",
+      "canonicalBytes": 3108,
+      "workingBytes": 3189,
+      "workingDiff": "CRLF checkout only when hashes differ"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "gitBlob": "020d691135bbf71ce4fa9e380c2f667bee408f6d",
+      "canonicalSha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+      "workingSha256": "84195767a8fa56f9244cb6015882149067d7a6ff74ca8c0bb6cf087225a8865e",
+      "canonicalBytes": 123574,
+      "workingBytes": 127213,
+      "workingDiff": "CRLF checkout only when hashes differ"
+    }
+  ],
+  "tests": {
+    "authorProductionEffectCases": 16,
+    "actualKeyParserCases": 6,
+    "reviewerAdditionalCases": 6,
+    "totalUniquePassed": 28,
+    "failedFinal": 0,
+    "commands": [
+      "node node_modules/vitest/vitest.mjs run --config .local/review-433/vitest.config.mjs --reporter=json --outputFile=.local/review-433/tests.json",
+      "node node_modules/vitest/vitest.mjs run --config .local/review-433/extra.config.mjs .local/review-433/additional.test.ts --reporter=json --outputFile=.local/review-433/additional.json"
+    ],
+    "qualification": "TS-AST extracts exact production effect; actual key parser and HTML/RTF parsers. Event/editor boundaries and naPlakken are mocked. No real React mount, SDK, browser clipboard, engine formatting or native app execution.",
+    "dependencyReuse": "Read-only qualified #400 dependency junctions, exact package/lock application bytes; own node_modules container and caches; no install or shared cache writes."
+  },
+  "checks": [
+    {
+      "topic": "one-shot",
+      "result": "PASS",
+      "evidence": "Nullable initial ref; consume immediately after MIME normalization, before image/table/empty branches. Next event without a key is rich. 314ms regression, repeated explicit plain, expiry and null no-intent controls pass."
+    },
+    {
+      "topic": "normal-shortcut",
+      "result": "PASS",
+      "evidence": "Ctrl+V and Shift+Insert clear pending intent; actual parser preserves Ctrl/Meta matching. Command plain then normal passes. No modifier parser change."
+    },
+    {
+      "topic": "ownership",
+      "result": "PASS_SOURCE_PURE",
+      "evidence": "Key and paste require engine-input target class, current visible and editable state. Invalid key/paste/API/range clears. Effect cleanup clears across hide/show. Existing visibility context determines active Writer; browser focus identity remains runtime acceptance."
+    },
+    {
+      "topic": "rich-only",
+      "result": "PASS",
+      "evidence": "HTML-only and RTF-only outer normalization retains pending intent until inner event. Plain one-shot and subsequent rich, ordinary no-intent and ordinary shortcut cancellation each pass with exactly one redispatch."
+    },
+    {
+      "topic": "unchanged-behaviour",
+      "result": "PASS_SOURCE_ONLY",
+      "evidence": "Production delta limited to ref/eligibility/reset/consume/cleanup. No parser, image/table, naPlakken, async formatting, SDK or undo grouping implementation change. No new preventDefault/propagation calls."
+    }
+  ],
+  "findings": [],
+  "retained": [
+    {
+      "path": "retained/tests.json",
+      "bytes": 6493,
+      "sha256": "49c0e8cca4ee13b3e22e412887f6a2f3bd030fc6418e304c28d99b94bb641aaf"
+    },
+    {
+      "path": "retained/additional.json",
+      "bytes": 2676,
+      "sha256": "dc7039e3435d61afbed78a4a427b1dbe9f210fd052b755a92d3f8de384bfbf1e"
+    },
+    {
+      "path": "retained/additional-initial.json",
+      "bytes": 3586,
+      "sha256": "160aaf003397250a7cf4422f631d352d35be4cf993065a3f932682cb353bf9ef"
+    },
+    {
+      "path": "retained/additional-initial.txt",
+      "bytes": 5740,
+      "sha256": "9abd06904a2d5fd9994f367361b15593da19279f15c54769201164c8d35f06ca"
+    },
+    {
+      "path": "retained/additional.test.ts",
+      "bytes": 5746,
+      "sha256": "438d15b2eceb7b087414d6f4e6b0d57fc253033366ff029f6ba91a19bd41623f"
+    },
+    {
+      "path": "retained/vitest.config.mjs",
+      "bytes": 290,
+      "sha256": "9c38d0df0d44ca805665ccdffbb441eb816a091ea1bbaaea0d7ca475a81a4012"
+    },
+    {
+      "path": "retained/extra.config.mjs",
+      "bytes": 329,
+      "sha256": "740692666f96b80ca7f8eb784634675c6643dc649646a5ab4ad1abcca8bb26ad"
+    }
+  ],
+  "reviewerSetupFailures": [
+    {
+      "type": "DEPENDENCY_PREPARATION",
+      "fact": "Initial Windows file symlink for .modules.yaml returned EPERM before tests; corrected by exclusive file copy plus directory junctions. No dependency source mutation."
+    },
+    {
+      "type": "QA_FIXTURE_CONSTRUCTION",
+      "fact": "Initial reviewer RTF literal incorrectly became newline+tf1ansi, so 2/6 additional cases failed dispatch-count. Raw test/report retained; fixed only reviewer fixture by taking exact author valid RTF literal. Final 6/6 PASS; no product correction."
+    }
+  ],
+  "limits": {
+    "productionBrowser": "NOT RUN",
+    "windowsNativeFixedPin": "NOT RUN",
+    "linuxNative": "NOT RUN",
+    "macOSNative": "NOT RUN",
+    "engineFormattingAndSavedDocx": "NOT RUN",
+    "oldNativeEvidence": "QA0a6ca589 old314ms reproduction retained as historical failure; not a fixed-pass witness",
+    "scope": "Independent source/pure review only. No app build/GUI/host/CI/download/main/issue mutation."
+  },
+  "cleanup": {
+    "commandsComplete": true,
+    "noLongRunningProcessesStarted": true,
+    "guiOrCaptureSessionStarted": false,
+    "sharedProcessesTouched": false
+  }
+}
