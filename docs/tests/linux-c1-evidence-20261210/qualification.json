@@ -1,0 +1,90 @@
+{
+  "status": "ORIGINAL_LINUX_JOB_FAIL_WITH_QUALIFIED_PASS_SUBSETS",
+  "source": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+  "tree": "90c6b16b8f63476bc761d431478e44e867229948",
+  "version": "2026.50.1",
+  "run": 48520507938,
+  "attempt": 1,
+  "linuxJob": 149061756918,
+  "downloads": [
+    {
+      "name": "native",
+      "artifact": 16393997505,
+      "bytes": 1217141,
+      "sha256": "81f0af38612dd1350d285870dc353d52d186576c6897d2a348fb2e0564956ef3",
+      "files": 34
+    },
+    {
+      "name": "package-report",
+      "artifact": 16393618067,
+      "bytes": 692,
+      "sha256": "3320977cb7b6695d9172db8faa14fe0812d1660131edecbcf41bfbc5f4a76fbc",
+      "files": 1
+    },
+    {
+      "name": "joblog",
+      "bytes": 729797,
+      "sha256": "c1343783fd98e1808a2675e61f66360983ce30e36798bc811feb9402ec407194"
+    }
+  ],
+  "newExecution": false,
+  "installerDownloaded": false,
+  "failure": {
+    "step": "Check native Presentation title saves and Writer first paint",
+    "file": "scripts/proef-native-editorbatch.py",
+    "line": 423,
+    "observed": "Timeout waiting for name-box .value == A2 after Rasterproef and Enter",
+    "beforeSpreadsheetSave": true,
+    "missing": [
+      "post-Enter active element/committed selection/event receipt",
+      "failure DOM/screenshot",
+      "Raster.xlsx bytes"
+    ],
+    "cause": "UNDETERMINED_PRODUCT_VS_DRIVER_OR_EXPECTATION",
+    "relevantSourcesByteEqualToPriorMain": true
+  },
+  "writer": {
+    "status": "PASS_BOUNDED_ORIGINAL_HARNESS",
+    "savedSha256": "6c2d74c6f9b3a2d3623f6c9c3346f9d6ed9fee96f49bf7326762050c40e366e9",
+    "actualDocumentXmlSha256": "dcda4c6960b3bfb165b13d9c342c6e8ac408c5b8ae4ed5b242a549c0c2d11923",
+    "independentParagraphs": [
+      "NATIVE_LINUX_SAVED_MARKER Synthetic native Linux document."
+    ],
+    "xmlParts": 16,
+    "installedAndPackagedElfSha256": "f7d6bd1bbe34a7bca8b4cfc195b6db9bbe01f20d4f812ab67ccc9e99fd886a20",
+    "normalUiWaitZero": "NOT_PROVEN"
+  },
+  "batch": {
+    "overall": false,
+    "threeOrdinaryTitleRounds": "RECORDED_PASS",
+    "twoInjectedRetryControls": "RECORDED_PASS_SYNTHETIC_FAULT",
+    "sectionTheme": "RECORDED_PASS",
+    "docxReadability": "RECORDED_PASS",
+    "odtReadability": "RECORDED_PASS",
+    "spreadsheetSaveReopen": "NOT_REACHED",
+    "mcp": "SKIPPED"
+  },
+  "odf434": {
+    "nativeRustAdapterTests": "RECORDED_PASS_WITH_REAL_RUST_CONVERSION_AND_STUBBED_IPC_TRANSPORT",
+    "groupTests": 15,
+    "cases": [
+      "ods-large",
+      "ods-small",
+      "odp-large",
+      "odp-small"
+    ],
+    "nativeAppUi": "NOT_TESTED_BY_THIS_GROUP",
+    "sourceOutputAndJsonBytesRetained": false,
+    "schemaValidationPackageChecks": {
+      "ods": 6,
+      "odt": 6,
+      "odp": 4
+    },
+    "schemaValidationScope": "Other saved ODS/ODT/ODP cases, not inspection434 outputs"
+  },
+  "retainedOfficeFiles": [
+    "native-linux-basis/Native Linux roundtrip.docx"
+  ],
+  "sourceFilesQualified": 13,
+  "localCleanup": "No local browser/app/capture/helper launched; original CI job complete"
+}
