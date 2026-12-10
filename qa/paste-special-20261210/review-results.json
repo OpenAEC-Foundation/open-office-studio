@@ -1,0 +1,43 @@
+{
+  "status": "PASS_PREPARATION_CONTROLS_ONLY",
+  "productBrowserStatus": "NOTRUN",
+  "source": "ba7df995831e25f3cce9d7881062e13718dbddc3",
+  "tree": "a7c901fc4462c70667e40012f157b606eccea3c0",
+  "atUTC": "2026-12-10T09:36:46.277007+00:00",
+  "defaultEntryRefused": true,
+  "checks": [
+    {
+      "command": [
+        "node",
+        "--test",
+        "qa\\paste-special-20261210\\review.test.mjs"
+      ],
+      "exitCode": 0,
+      "output": "\u2714 default CLI is disabled and explicit complete interface required (1.7192ms)\n\u2714 normal and hosted gates pass only pinned source/route/output and bounded clock (3.4627ms)\n\u2714 actual abort-only guard never invokes original clipboard or supplies content (0.996ms)\n\u2714 actual point qualifier rejects every missing focus/pointer precondition (0.9662ms)\n\u2714 actual passive DOM probe rejects hidden, disabled, wrong-pane and occluded elements (2.3008ms)\n\u2714 committed mirror selection cannot be replaced by a correct name-box draft (1.0466ms)\n\u2714 occlusion or unstable bounds stops before physical input (0.4542ms)\n\u2714 lost/untrusted/wrong-target pointer receipt stops navigation without keys or retry (0.2273ms)\n\u2714 one explicit navigation followed by passive polling never repeats keys/clicks (91.2565ms)\n\u2714 aborted work is refused before input (0.296ms)\n\u2714 cleanup uses its original absolute reserve, never a reset work timeout (15.0327ms)\n\u2139 tests 11\n\u2139 suites 0\n\u2139 pass 11\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 189.333\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\alper\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "qa\\paste-special-20261210",
+        "-p",
+        "test_oracle.py",
+        "-v"
+      ],
+      "exitCode": 0,
+      "output": "test_absolute_reference_must_not_shift (test_oracle.OracleControls.test_absolute_reference_must_not_shift) ... ok\r\ntest_all_enumerated_checkpoint_controls (test_oracle.OracleControls.test_all_enumerated_checkpoint_controls) ... ok\r\ntest_cached_formula_result (test_oracle.OracleControls.test_cached_formula_result) ... ok\r\ntest_committed_fixture (test_oracle.OracleControls.test_committed_fixture) ... ok\r\ntest_duplicate_zip_member (test_oracle.OracleControls.test_duplicate_zip_member) ... ok\r\ntest_format_only_applies_distinct_source_styles (test_oracle.OracleControls.test_format_only_applies_distinct_source_styles) ... ok\r\ntest_format_only_preserves_existing_formula (test_oracle.OracleControls.test_format_only_preserves_existing_formula) ... ok\r\ntest_format_only_preserves_values (test_oracle.OracleControls.test_format_only_preserves_values) ... ok\r\ntest_formula_shift_exact (test_oracle.OracleControls.test_formula_shift_exact) ... ok\r\ntest_source_and_outside_sentinels (test_oracle.OracleControls.test_source_and_outside_sentinels) ... ok\r\ntest_transpose_is_rectangular_not_square (test_oracle.OracleControls.test_transpose_is_rectangular_not_square) ... ok\r\ntest_transpose_references_and_recalculation (test_oracle.OracleControls.test_transpose_references_and_recalculation) ... ok\r\ntest_unexpected_populated_cell (test_oracle.OracleControls.test_unexpected_populated_cell) ... ok\r\ntest_values_must_preserve_target_format (test_oracle.OracleControls.test_values_must_preserve_target_format) ... ok\r\ntest_values_must_remove_formula (test_oracle.OracleControls.test_values_must_remove_formula) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 15 tests in 0.051s\r\n\r\nOK\r\n"
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "qa\\paste-special-20261210\\browser.mjs"
+      ],
+      "exitCode": 0,
+      "output": ""
+    }
+  ]
+}
