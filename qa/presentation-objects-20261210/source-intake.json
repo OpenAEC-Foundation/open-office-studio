@@ -41,12 +41,39 @@
     "src/presentatie/notitiesSessie.ts": "11efffdb091903e04e175ab1f712727863234a4497789b527faea3ce89a8c516",
     "scripts/writer-proefbuild.mjs": "473a26b8d77df82ad547cbe52fae355abb6ef2f5fb6e0498922b0af40914afe4",
     "package.json": "6be8c47c78c4a169013f4df6c2f6629188411a2695211daf0b8ca5bed799466f",
-    "pnpm-lock.yaml": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53"
+    "pnpm-lock.yaml": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+    "src/lint/sneltoetsen.ts": "abc2676d00787c1af4ae47a5c4defd5aa9317609e8ca309939d05902c209a7a6",
+    "scripts/presentatieengine-compatibiliteit.ts": "c5dbfa481e9bb6ba21a0ba63c432f82597b3c4e7de9569976670285d27a976de"
   },
   "olderScriptLimits": [
     "scripts/test-presentatie-objecten.mjs uses React-fiber discovery and API Undo/save/readback",
     "scripts/test-presentatie-groepen.mjs uses handle snapshot/layout plus API save",
     "scripts/test-presentatie-afbeeldingen.mjs uses handle serialization/layout"
   ],
-  "newClaim": "Prepared only; production-browser/native functional acceptance remains open"
+  "newClaim": "Prepared only; production-browser/native functional acceptance remains open",
+  "keyboardQualification": {
+    "sdkPackage": "@betteroffice/pptx-react",
+    "version": "0.5.1",
+    "relativeToEntry": "chunk-ET3Q4APZ.js",
+    "moduleSha256": "542bca6d5581d166fc77f67a6d0f2c1f27b978ad3f247e48764eef3e23a09280",
+    "functionName": "xn",
+    "fragment": "function xn(e,t){let i=typeof navigator<\"u\"&&/Mac|iPhone|iPad|iPod/.test(navigator.platform)?t?.altKey:t?.ctrlKey;switch(e){case \"ArrowLeft\":return t?.metaKey?\"lineStart\":i?\"wordLeft\":\"left\";case \"ArrowRight\":return t?.metaKey?\"lineEnd\":i?\"wordRight\":\"right\";case \"Home\":return t?.metaKey||t?.ctrlKey?\"storyStart\":\"lineStart\";case \"End\":return t?.metaKey||t?.ctrlKey?\"storyEnd\":\"lineEnd\";case \"ArrowUp\":return \"up\";case \"ArrowDown\":return \"down\";case \"Tab\":return t?.altKey||t?.ctrlKey||t?.metaKey?null:t?.shiftKey?\"previousCell\":\"nextCell\";default:return null}}",
+    "fragmentSha256": "8704e6c70a8e7adceca23a43ab7704f291c6378f2caf1ba18ecc61b5ab4eab6d",
+    "appModifierContract": "src/lint/sneltoetsen.ts past(): ctrl === (event.ctrlKey || event.metaKey)",
+    "mapping": {
+      "win32": {
+        "storyStart": "Control+Home",
+        "storySelectionEnd": "Control+Shift+End"
+      },
+      "linux": {
+        "storyStart": "Control+Home",
+        "storySelectionEnd": "Control+Shift+End"
+      },
+      "darwin": {
+        "storyStart": "Meta+Home",
+        "storySelectionEnd": "Meta+Shift+End"
+      }
+    },
+    "limit": "Browser source-derived mapping only; no physical Mac keyboard or native platform acceptance."
+  }
 }

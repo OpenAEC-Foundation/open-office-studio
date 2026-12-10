@@ -33,6 +33,7 @@ async function main(){
     // Dependencies come only from the qualified app checkout, never the QA root.
     const require=createRequire(path.join(appRoot,'package.json')),external={};
     for(const name of ['playwright','fflate','@xmldom/xmldom']){const resolved=await fs.realpath(require.resolve(name));assert(resolved.startsWith(appRoot+path.sep+'node_modules'+path.sep),'External dependency escaped app checkout');external[name]={resolved,sha256:sha(await fs.readFile(resolved))};}report.dependencies=external;
+    const sdkPath=await fs.realpath(path.join(appRoot,'node_modules/@betteroffice/pptx-react/dist',intake.keyboardQualification.relativeToEntry));assert(sdkPath.startsWith(appRoot+path.sep+'node_modules'+path.sep));assert.equal(JSON.parse(await fs.readFile(path.join(appRoot,'node_modules/@betteroffice/pptx-react/package.json'),'utf8')).version,intake.keyboardQualification.version);assert.equal(sha(await fs.readFile(sdkPath)),intake.keyboardQualification.moduleSha256,'SDK keyboard policy source changed');report.sdkKeyboardSource={path:sdkPath,sha256:intake.keyboardQualification.moduleSha256};
     const{chromium}=require('playwright'),zip=require('fflate'),{DOMParser}=require('@xmldom/xmldom'),oracle=oracleFactory({...zip,DOMParser});
     const fixture=await fs.readFile(new URL('./fixture.pptx',import.meta.url)),replacement=await fs.readFile(new URL('./replacement.png',import.meta.url));report.fixture={size:fixture.length,sha256:sha(fixture),oracle:oracle.inspect(fixture)};
     await fs.writeFile(path.join(out,'source.pptx'),fixture);
@@ -44,7 +45,7 @@ async function main(){
     // Apply routing before any new context page can navigate, including workers.
     const newContext=browser.newContext.bind(browser);browser.newContext=async opts=>{const c=await newContext(opts);await install(c);return c;};
     workTimer=setTimeout(()=>{report.deadlineExceeded=true;void browser?.close();},Math.max(1,r.workDeadline-Date.now()));
-    await runCases({browser,origin,route:r.route,fixture,replacement,out,oracle,report,deadline:r.workDeadline});
+    await runCases({browser,origin,route:r.route,fixture,replacement,out,oracle,report,deadline:r.workDeadline,hostPlatform:r.hostPlatform});
     assert(Date.now()<r.workDeadline);assert.equal(report.closedContexts,report.createdContexts,'Every own context closed');assert.deepEqual(report.networkDenied,[]);assert.equal(sha(await fs.readFile(new URL('./fixture.pptx',import.meta.url))),sha(fixture));
     await verifyBuildReceipt({outDir,route:r.route,receiptPath,cwd:appRoot});await verifyQa(r);assert(Date.now()<r.workDeadline&&!report.deadlineExceeded,'Final work deadline exceeded');report.passed=true;
   }catch(error){report.failure={message:String(error),stack:error.stack};}

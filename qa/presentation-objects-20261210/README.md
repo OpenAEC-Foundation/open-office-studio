@@ -41,6 +41,10 @@ The local static server serves only exact hashed output files, GET/HEAD, at the 
 
 ## Preparation checks and remaining gates
 
-`node qa/presentation-objects-20261210/contracts.test.mjs` runs pure fixture/oracle/authority/egress/isolated mock checks only. Own offline frozen-lock installation reused 298 packages, zero downloads, scripts disabled. No SDK/WASM, browser, frontend or app package was initialized/built. Full project typecheck is not changed by these standalone MJS QA files.
+`node qa/presentation-objects-20261210/contracts.checks.mjs` runs pure fixture/oracle/authority/egress/isolated mock checks only. Own offline frozen-lock installation reused 298 packages, zero downloads, scripts disabled. No SDK/WASM, browser, frontend or app package was initialized/built. Full project typecheck is not changed by these standalone MJS QA files. The explicit `contracts.checks.mjs` name does not match Vitest's normal `*.test.*` / `*.spec.*` discovery.
 
 Functional browser behavior, actual output identity, screenshots, cleanup and Windows/Linux/macOS native behavior are all pending. Root owns the one production build, allocation, combined review and platform ledger. Existing original #403 failures and research outcomes are untouched; this task makes no #403 claim.
+
+## Browser platform mapping (source-qualified, runtime pending)
+
+Ordinary actions use Playwright `ControlOrMeta`. The exact pinned SDK navigation function `xn` maps either Meta or Control plus Home/End to storyStart/storyEnd. Meta+ArrowLeft is only lineStart, so it is not substituted. Windows/Linux text selection therefore uses Control+Home / Control+Shift+End; macOS browser uses explicitly qualified Meta+Home / Meta+Shift+End. `source-intake.json` retains the exact module/fragment hashes and pure function checks. The actual browser navigator.platform and UA are retained and checked against the allocated host before input; a mismatch or Tauri presence stops. This source qualification grants no browser-Mac or native runtime PASS. Each applicable platform still needs its own actual execution on the same product pin.

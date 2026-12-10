@@ -1,16 +1,23 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import path from 'node:path';
+import {configDefaults} from 'vitest/config';
 import {execFileSync} from 'node:child_process';
 import {unzipSync,zipSync} from 'fflate';
 import {DOMParser} from '@xmldom/xmldom';
-import {authorize,allowedRequest} from './authority.mjs';
+import {authorize,allowedRequest,keyboardPolicy,validateBrowserPlatform} from './authority.mjs';
 import {oracleFactory,sha} from './oracle.mjs';
 import {makeFixture} from './fixture.mjs';
 import {clipboardSandbox} from './cases.mjs';
 
 const results=[];function check(name,work){work();results.push({name,passed:true});}
+check('Actual Vitest default include matches former filename and excludes standalone checks filename',()=>{assert(configDefaults.include.some(g=>path.matchesGlob('qa/presentation-objects-20261210/contracts.test.mjs',g)));assert(configDefaults.include.every(g=>!path.matchesGlob('qa/presentation-objects-20261210/contracts.checks.mjs',g)));});
 const tools=oracleFactory({unzipSync,DOMParser}),fixture=makeFixture(fs.readFileSync('public/templates/nieuw.pptx'),{unzipSync,zipSync});
+const intake=JSON.parse(fs.readFileSync(new URL('./source-intake.json',import.meta.url))),qualification=intake.keyboardQualification,sdkRaw=fs.readFileSync('node_modules/@betteroffice/pptx-react/dist/'+qualification.relativeToEntry);
+check('Actual pinned SDK navigation source and exact function fragment qualify browser endpoint keys',()=>{assert.equal(sha(sdkRaw),qualification.moduleSha256);assert(sdkRaw.toString('utf8').includes(qualification.fragment));assert.equal(sha(Buffer.from(qualification.fragment)),qualification.fragmentSha256);});
+for(const platform of ['win32','linux','darwin'])check(platform+' endpoint selection follows actual SDK story rather than line boundary',()=>{const p=keyboardPolicy(platform),mac=platform==='darwin',context={navigator:{platform:mac?'MacIntel':platform==='win32'?'Win32':'Linux x86_64'}};vm.createContext(context);const navigate=vm.runInContext('('+qualification.fragment+')',context);const event={metaKey:mac,ctrlKey:!mac,shiftKey:false};assert.equal(navigate('Home',event),'storyStart');assert.equal(navigate('End',{...event,shiftKey:true}),'storyEnd');assert.equal(p.storyStart,mac?'Meta+Home':'Control+Home');assert.equal(p.storySelectionEnd,mac?'Meta+Shift+End':'Control+Shift+End');assert.equal(p.command,'ControlOrMeta');assert.equal(navigate('ArrowLeft',{metaKey:true}),'lineStart');validateBrowserPlatform(platform,{platform:context.navigator.platform,userAgent:'Qualified synthetic platform control',tauri:false});});
+check('Mac host cannot accept Windows browser identity or Tauri presence',()=>{assert.throws(()=>validateBrowserPlatform('darwin',{platform:'Win32',userAgent:'test',tauri:false}));assert.throws(()=>validateBrowserPlatform('darwin',{platform:'MacIntel',userAgent:'test',tauri:true}));assert.throws(()=>keyboardPolicy('unknown'));});
 const s=tools.inspect(fixture.bytes),objects=s.slides[0].objects;
 check('Synthetic fixture has exactly three named shapes and two distinct media payloads',()=>{assert.equal(s.slides.length,1);assert.deepEqual(objects.map(o=>o.name),['Shape A','Shape B','Shape C','Image Red','Image Blue']);assert.equal(objects[0].text,'ALPHA BRAVO');assert.notEqual(objects[3].mediaSha256,objects[4].mediaSha256);assert.equal(objects[3].mediaSha256,sha(fixture.images.red));assert.equal(objects[4].mediaSha256,sha(fixture.images.blue));});
 check('Fixture generation deterministic and complete original geometry independently expected',()=>{assert.equal(sha(makeFixture(fs.readFileSync('public/templates/nieuw.pptx'),{unzipSync,zipSync}).bytes),sha(fixture.bytes));assert.deepEqual(objects.slice(0,3).map(o=>[o.rect.x,o.rect.y,o.rect.width,o.rect.height]),[[600000,500000,2000000,900000],[3200000,1700000,2200000,900000],[6700000,2600000,2400000,900000]]);});
