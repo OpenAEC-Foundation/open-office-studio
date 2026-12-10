@@ -1,0 +1,294 @@
+{
+  "status": "ISOLATED_SUBSET_PREPARED_NOT_MAIN_READY",
+  "issue": 434,
+  "recordedUtc": "2026-12-10T10:58:19.394655+00:00",
+  "branch": "codex/odf434-integration-20261210",
+  "fetchedOriginMain": "ba7df995831e25f3cce9d7881062e13718dbddc3",
+  "baseTree": "a7c901fc4462c70667e40012f157b606eccea3c0",
+  "sourcePin": "2ffdec9dbe948f3a76414483cf5a86e6e66f2846",
+  "sourceTree": "552704caf80f33c9fa3c158d80c8c639a28a96a7",
+  "versionUnchanged": "2026.50.1",
+  "reviewedC1": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+  "originalProduct": "e3b6c753c1a8bbc9a1aa7bd3e3338914856d9936",
+  "authorWithQuietFixtures": "f1d8b31a16d699ce62c49eee501f4be8fdd1f671",
+  "IN": {
+    "files": [
+      "scripts/native-odf.test.mjs",
+      "src/i18n/locales/de/import.json",
+      "src/i18n/locales/en/import.json",
+      "src/i18n/locales/es/import.json",
+      "src/i18n/locales/fr/import.json",
+      "src/i18n/locales/it/import.json",
+      "src/i18n/locales/lo/import.json",
+      "src/i18n/locales/nl/import.json",
+      "src/i18n/locales/pt-BR/import.json",
+      "src/i18n/locales/zh-CN/import.json",
+      "src/import/fixtures/odf-inspection-434/large.odp",
+      "src/import/fixtures/odf-inspection-434/large.ods",
+      "src/import/odfverlies.test.ts",
+      "src/import/odfverlies.ts",
+      "src/import/openen.ts",
+      "src/import/rapport.test.ts",
+      "src/import/rekenbladformaten.test.ts"
+    ],
+    "productFiles": [
+      "src/import/odfverlies.ts",
+      "src/import/openen.ts",
+      "src/i18n/locales/de/import.json",
+      "src/i18n/locales/en/import.json",
+      "src/i18n/locales/es/import.json",
+      "src/i18n/locales/fr/import.json",
+      "src/i18n/locales/it/import.json",
+      "src/i18n/locales/lo/import.json",
+      "src/i18n/locales/nl/import.json",
+      "src/i18n/locales/pt-BR/import.json",
+      "src/i18n/locales/zh-CN/import.json"
+    ],
+    "productCount": 11,
+    "testAndFixtureCount": 6,
+    "meaning": "Only explicit unknown ODS/ODP metadata inspection/copy-destination protection,9importmessages,29focusedchecks,two historicalfixtures and relevant existing ODF/sourceformat/nativeRust regressions."
+  },
+  "OUT": {
+    "excludedC1Paths": [
+      ".github/workflows/desktop.yml",
+      ".github/workflows/office-tab-focus.yml",
+      "docs/tests/2026-12-10-odf-inspection-434/README.md",
+      "docs/tests/2026-12-10-odf-inspection-434/before-regressions.json",
+      "docs/tests/2026-12-10-odf-inspection-434/final-targeted-tests.json",
+      "docs/tests/2026-12-10-odf-inspection-434/i18n.json",
+      "docs/tests/2026-12-10-odf-inspection-434/i18n.stderr.txt",
+      "docs/tests/2026-12-10-odf-inspection-434/i18n.stdout.txt",
+      "docs/tests/2026-12-10-odf-inspection-434/index.json",
+      "docs/tests/2026-12-10-odf-inspection-434/native-fixture-followup-tests.json",
+      "docs/tests/2026-12-10-odf-inspection-434/native-fixture-followup.json",
+      "docs/tests/2026-12-10-odf-inspection-434/native-fixture-qualification.json",
+      "docs/tests/2026-12-10-odf-inspection-434/native-fixture-qualifier.cjs.txt",
+      "docs/tests/2026-12-10-odf-inspection-434/result.json",
+      "docs/tests/2026-12-10-odf-inspection-434/source-inventory.json",
+      "docs/tests/2026-12-10-odf-inspection-434/spreadsheet-fixture-followup-tests.json",
+      "docs/tests/2026-12-10-odf-inspection-434/spreadsheet-fixture-followup.json",
+      "docs/tests/2026-12-10-odf-inspection-434/typecheck.json",
+      "qa/dialog-keyboard-20261210/.gitattributes",
+      "qa/dialog-keyboard-20261210/README.md",
+      "qa/dialog-keyboard-20261210/browser-cases.mjs",
+      "qa/dialog-keyboard-20261210/contract.checks.mjs",
+      "qa/dialog-keyboard-20261210/contract.mjs",
+      "qa/dialog-keyboard-20261210/entry.mjs",
+      "qa/dialog-keyboard-20261210/preparation.json",
+      "qa/dialog-keyboard-20261210/request.disabled.json",
+      "qa/dialog-keyboard-20261210/source-contract.json",
+      "qa/fix-round-20261210/.gitattributes",
+      "qa/fix-round-20261210/execution-guard.mjs",
+      "qa/fix-round-20261210/execution-guard.node-test.mjs",
+      "qa/fix-round-20261210/own-command-provenance.json",
+      "qa/fix-round-20261210/own-command.mjs",
+      "qa/fix-round-20261210/own-command.node-test.mjs",
+      "qa/fix-round-20261210/run-browser-round.mjs",
+      "qa/paste-special-20261210/.gitattributes",
+      "qa/paste-special-20261210/README.md",
+      "qa/paste-special-20261210/browser.mjs",
+      "qa/paste-special-20261210/fixture.json",
+      "qa/paste-special-20261210/oracle.py",
+      "qa/paste-special-20261210/request.disabled.json",
+      "qa/paste-special-20261210/review-results.json",
+      "qa/paste-special-20261210/review.checks.mjs",
+      "qa/paste-special-20261210/source-pins.json",
+      "qa/paste-special-20261210/source.xlsx",
+      "qa/paste-special-20261210/test_oracle.py",
+      "qa/presentation-objects-20261210/.gitattributes",
+      "qa/presentation-objects-20261210/README.md",
+      "qa/presentation-objects-20261210/authority.mjs",
+      "qa/presentation-objects-20261210/cases.mjs",
+      "qa/presentation-objects-20261210/contracts.checks.mjs",
+      "qa/presentation-objects-20261210/files.json",
+      "qa/presentation-objects-20261210/fixture-oracle.json",
+      "qa/presentation-objects-20261210/fixture.mjs",
+      "qa/presentation-objects-20261210/fixture.pptx",
+      "qa/presentation-objects-20261210/oracle.mjs",
+      "qa/presentation-objects-20261210/preparation-history.json",
+      "qa/presentation-objects-20261210/pure-proof.json",
+      "qa/presentation-objects-20261210/replacement.png",
+      "qa/presentation-objects-20261210/request.disabled.json",
+      "qa/presentation-objects-20261210/run.mjs",
+      "qa/presentation-objects-20261210/source-intake.json",
+      "qa/writer-433-production/.gitattributes",
+      "qa/writer-433-production/README.md",
+      "qa/writer-433-production/case.mjs",
+      "qa/writer-433-production/evidence-hashes.json",
+      "qa/writer-433-production/evidence/after.json",
+      "qa/writer-433-production/evidence/baseline-test-source-before-type-annotation.ts",
+      "qa/writer-433-production/evidence/before.json",
+      "qa/writer-433-production/evidence/fixed-pin.json",
+      "qa/writer-433-production/evidence/targeted.json",
+      "qa/writer-433-production/oracle.check.mjs",
+      "qa/writer-433-production/request.pending.json",
+      "qa/writer-433-production/review.json",
+      "src/tekst/bewerken/TekstBewerken.tsx",
+      "src/tekst/bewerken/plakintentie.test.ts"
+    ],
+    "Writer433": true,
+    "issue435": true,
+    "serializerFix": true,
+    "generalQAFrameworks": true,
+    "desktopManualQAGuard": true,
+    "meaning": "All excluded C1 paths remain exact base bytes or remain absent. Stock main desktop.yml normalPR workflow retained; manual stop/source-guard additions and qa/fix-round plus general browser/clipboard/presentation framework paths not imported."
+  },
+  "dependencyAndOverlap": {
+    "originMainUnchangedAtInitialFetch": true,
+    "selected17FilesExactC1AndAuthor": true,
+    "all11ProductBytesExactE3b6": true,
+    "importAndI18nTreesExactAuthorF1d8": true,
+    "criticalPathsSameBaseC1AndCandidate": [
+      {
+        "path": "packages/odf",
+        "GitBlobOrTree": "5d178d977ce177e09add25093aed9ca4c6c3b9d1",
+        "baseEqualsC1": true,
+        "candidateUntouched": true
+      },
+      {
+        "path": "src-tauri",
+        "GitBlobOrTree": "4a9b12c38c298855589784fc97272085122ea5d1",
+        "baseEqualsC1": true,
+        "candidateUntouched": true
+      },
+      {
+        "path": "package.json",
+        "GitBlobOrTree": "adee2326279457b770212bdcc62b0407a8b03810",
+        "baseEqualsC1": true,
+        "candidateUntouched": true
+      },
+      {
+        "path": "pnpm-lock.yaml",
+        "GitBlobOrTree": "020d691135bbf71ce4fa9e380c2f667bee408f6d",
+        "baseEqualsC1": true,
+        "candidateUntouched": true
+      },
+      {
+        "path": "assets/studios.json",
+        "GitBlobOrTree": "5c0d1876bce9aedd84c1676be087f31cc789041f",
+        "baseEqualsC1": true,
+        "candidateUntouched": true
+      },
+      {
+        "path": "src/formaten.ts",
+        "GitBlobOrTree": "76530a5c9dbd78f4af83f8adb06998173f125167",
+        "baseEqualsC1": true,
+        "candidateUntouched": true
+      },
+      {
+        "path": "src/formaten.json",
+        "GitBlobOrTree": "1cb16880a7820ad01f05d5fdf7660950a32e477b",
+        "baseEqualsC1": true,
+        "candidateUntouched": true
+      },
+      {
+        "path": "src/import/odfVersleuteling.ts",
+        "GitBlobOrTree": "b03bd1129b0c8192dd63fa25220cf06e6335e95e",
+        "baseEqualsC1": true,
+        "candidateUntouched": true
+      },
+      {
+        "path": "src/import/bronmacros.ts",
+        "GitBlobOrTree": "5adf1c27a9246163d0ae82e947b62faccd146727",
+        "baseEqualsC1": true,
+        "candidateUntouched": true
+      },
+      {
+        "path": "src/import/conversieinhoud.ts",
+        "GitBlobOrTree": "e491971bdf6308108f614a676e8639281831c52a",
+        "baseEqualsC1": true,
+        "candidateUntouched": true
+      },
+      {
+        "path": "src/pakketcontrole.ts",
+        "GitBlobOrTree": "1b240268a40f0f6722c568e7e758b1de539d6825",
+        "baseEqualsC1": true,
+        "candidateUntouched": true
+      },
+      {
+        "path": "src/export/bewaar.ts",
+        "GitBlobOrTree": "7b23a3811224a628a67657588a08119c2e22a707",
+        "baseEqualsC1": true,
+        "candidateUntouched": true
+      },
+      {
+        "path": "src/werkbestand.ts",
+        "GitBlobOrTree": "9a5d080c8b01e9d61edfefcce9b47b634648f828",
+        "baseEqualsC1": true,
+        "candidateUntouched": true
+      },
+      {
+        "path": "src/tabbladen.ts",
+        "GitBlobOrTree": "b7a7a821e7a908fd8706e3972a230157df231e53",
+        "baseEqualsC1": true,
+        "candidateUntouched": true
+      },
+      {
+        "path": "src/OfficeStudio.tsx",
+        "GitBlobOrTree": "048e990e945a20cb2d0ec527ccccad62c905a006",
+        "baseEqualsC1": true,
+        "candidateUntouched": true
+      },
+      {
+        "path": "src/export/index.ts",
+        "GitBlobOrTree": "a3808a3dcf4aff7e9df24f2afda5f21463dc2515",
+        "baseEqualsC1": true,
+        "candidateUntouched": true
+      },
+      {
+        "path": "vite.config.ts",
+        "GitBlobOrTree": "1f94da42c560f974230e9b534695df3de80c123d",
+        "baseEqualsC1": true,
+        "candidateUntouched": true
+      }
+    ],
+    "lockQualification": {
+      "installedLockCanonicalLFIdentical": true,
+      "sourceLockSha256": "84195767a8fa56f9244cb6015882149067d7a6ff74ca8c0bb6cf087225a8865e",
+      "installedLockSha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+      "newInstallOrSDKRetarget": false,
+      "node": "v24.22.3"
+    },
+    "actualC1DesktopWorkflowDelta": "Manualworkflow_dispatch stop/source inputs+jobclock+guard only. Explicitly excluded rather than retargeting CI on this subset."
+  },
+  "checksOnSubset": {
+    "targeted": {
+      "passed": 93,
+      "failed": 0,
+      "skipped": 15,
+      "total": 108,
+      "files": [
+        "src/import/odfverlies.test.ts",
+        "src/import/rapport.test.ts",
+        "src/import/rekenbladformaten.test.ts",
+        "src/import/odfVersleuteling.test.ts",
+        "src/tabbladen.test.ts",
+        "src/werkbestand.test.ts",
+        "scripts/native-odf.test.mjs"
+      ]
+    },
+    "typescript": {
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "exitCode": 0
+    },
+    "diffCheck": "PASS",
+    "i18n": "Valid author9×23check reused because entire src/i18n tree is exact f1d8/e3b6, not just string claims",
+    "nativeActual": "NOT_RUN:15adaptercases explicitly skipped with no localRustbin; includes2new#434acceptancecases; no actual newpin package/nativePASS"
+  },
+  "evidenceReuse": {
+    "WindowsC1": "c204787d6a46a520371f1b94d595c78c4c3ac86c docs/tests/2026-12-10-434-windows-native-independent/review.json SHA21b99e5f7499eb4c3292aadadd0328cbcbca494538793fc5c901df22bd31102e. BoundedC1 content/sourcecopy proof with tester-attested lifecycle, not new subset package execution.",
+    "oldRed": "Original two routing failures and exact fixtures preserved in a9fceb9b and authorprovenance; not rewritten as native proof.",
+    "criticalC1Applicability": "Same11ODFproductfiles,converter/Rust/tauri/storage/package/locks. This supports reviewing the bounded functionality; different overall appsource still requires normal checks on new PR head."
+  },
+  "gatesOpen": [
+    "Independent root subset review and normalPR applicable checks on the final PR head.",
+    "Full combination on the new subset pin, including actual LinuxRustadapter cases through existing standard desktopCI.",
+    "Per-platform native/build/package checks judged applicable by root; C1package/native outputs are not relabeled as this newhead.",
+    "Root is sole PR/finalmergeoperator. No automatic merge or release authorization inferred."
+  ],
+  "notClaimed": [
+    "No #433 richclipboard/Undo/Redo/fix acceptance, no #435 or serializer fix.",
+    "No appbuild, CI dispatch, browserUI, nativehost, GUI/CUA, download, PRcreation, mainmerge, tag or publication by this author.",
+    "No hardstop extension or automatic resumption; all local helpers finished."
+  ]
+}

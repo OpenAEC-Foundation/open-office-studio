@@ -300,7 +300,7 @@ describe("Bekend verlies bij OpenDocument", () => {
   const grafiek = `<m:manifest xmlns:m="${manifest}"><m:file-entry m:full-path="Object 1/" m:media-type="application/vnd.oasis.opendocument.chart"/></m:manifest>`;
   const style = "urn:oasis:names:tc:opendocument:xmlns:style:1.0";
   const draw = "urn:oasis:names:tc:opendocument:xmlns:drawing:1.0";
-  const modellen = (inhoud: string) => `<styles xmlns:s="${style}" xmlns:d="${draw}">${inhoud}</styles>`;
+  const modellen = (inhoud: string) => `<office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:s="${style}" xmlns:d="${draw}">${inhoud}</office:document-styles>`;
 
   it.each([
     ["ods", "xlsx", "META-INF/manifest.xml", grafiek, "xl/workbook.xml", "grafieken"],
