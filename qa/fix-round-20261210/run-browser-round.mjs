@@ -20,8 +20,9 @@ const detail = e => ({ name: e?.name, message: e?.message ?? String(e), stack: e
 const hardStop = Date.parse("2026-12-10T14:45:00Z");
 
 export function selectedSuites(scope = 'all') {
-  assert(['all', 'remaining-ui', 'dialogs-presentation'].includes(scope), 'Unknown manual suite scope');
+  assert(['all', 'remaining-ui', 'dialogs-presentation', 'presentation-only'].includes(scope), 'Unknown manual suite scope');
   if (scope === 'all') return ['writer433', 'dialogs', 'paste', 'presentation'];
+  if (scope === 'presentation-only') return ['presentation'];
   return scope === 'remaining-ui' ? ['dialogs', 'paste', 'presentation'] : ['dialogs', 'presentation'];
 }
 
@@ -113,7 +114,7 @@ async function main() {
   assert(path.isAbsolute(python)); const pythonSha256 = sha(await fs.readFile(python));
   const report = { source, tree, qaSource, qaTree, scope, selectedSuites: suites,
     notRetested: ['writer433', 'dialogs', 'paste', 'presentation'].filter(suite => !suites.includes(suite)).map(suite => ({ suite,
-      referenceRun: suite === 'writer433' ? 48527828777 : 48531230984,
+      referenceRun: suite === 'writer433' ? 48527828777 : suite === 'dialogs' ? 48538802942 : 48531230984,
       applicationSource: source, status: 'REFER_TO_ORIGINAL_PER_PLATFORM_RESULTS; NOT_A_PASS_IN_THIS_RUN' })),
     startedAtUTC: new Date(start).toISOString(), globalEndUTC: new Date(globalEnd).toISOString(), python, pythonSha256, results: [], status: "RUNNING" };
   let safe = true;
