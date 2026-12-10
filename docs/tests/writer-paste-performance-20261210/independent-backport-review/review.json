@@ -1,0 +1,41 @@
+{
+  "status": "PASS_SOURCE_ONLY",
+  "candidate": "ff0c63c3a1171a3a9b396e63ca99397d92507fed",
+  "tree": "14b3a6eb6f27184ba2946719c4d88d8324280b90",
+  "findings": [],
+  "materialBlockers": 0,
+  "reviewScope": ["full appended five Rust files", "Unicode and surrogate boundary equivalence", "shaping/run ownership/lifetimes", "whole-label note preservation", "complexity limits", "original patch preservation", "additive producer tests", "unchanged vendor/locks/workflows"],
+  "sourceChecks": {
+    "originalPatchExactBytePrefix": true,
+    "combinedPatchSha256": "b40985c3ad03a53bb88d4f00147ec9a2f329f3e70d4aec0b6e48d15990a90cc0",
+    "wholeArchiveBytes": 53049820,
+    "wholeArchiveSha256": "a773c08b10e0a09e1f4f349cae7889b9f79f2e560ac3f16a0e5b94e25316ade7",
+    "fullPatchCheckAndActualApply": true,
+    "wholePatchedPaths": 21,
+    "appendedRustFiles": 5,
+    "resultingSourceHashesQualified": 5,
+    "upstreamIndexGitBlob": "54e73754b4157e760cc66ec28ac7065b3e9dbb97",
+    "upstreamResolverGitBlob": "95f423e2690449f2929f583bb26cafda4efa3d63",
+    "oldProducerCommandsPreserved": true,
+    "newTestFilters": ["utf16_index::tests", "shared_offsets_"],
+    "matchingNewTestFunctionsInSource": 4,
+    "criticalTreesUnchanged": ["vendor", "src", "src-tauri", "package.json", "pnpm-lock.yaml", ".github/workflows"]
+  },
+  "limits": [
+    "Static source equivalence and offline patch application only; complete Rustcrate tests and discovery NOT_RUN.",
+    "Rust1.98.1 compile, both WASM binaries, newbinary ABI and application performance NOT_RUN/NOT_VERIFIED.",
+    "Author16784 standalone comparisons and Rustfmt1.99 parsing do not prove pinnedproducer/native acceptance.",
+    "Cache is perfragment; whole-pipeline linear complexity and observed glyph-delay resolution are not proved.",
+    "Upstream TypeScript renderPNG regression is not backported; canonical app before/after checks still required.",
+    "No vendor replacement/main readiness or Windows/Linux/macOS/browser acceptance follows from this source review."
+  ],
+  "recommendation": "Source review does not block one bounded pinned-producer attempt after root time/allocation checks. Require actual old/new test execution, binary contracts and subsequent application acceptance before any vendor replacement.",
+  "candidateEdited": false,
+  "newNetworkGET": false,
+  "kernelOrApplicationBuild": false,
+  "hostOrDispatch": false,
+  "vendorChange": false,
+  "mainOrPublicationAction": false,
+  "cleanup": "No GUI/capture/servers/watchers started. All own commands ended; only retained local source scratch exists.",
+  "stopAtUtc": "2026-12-10T14:45:00Z"
+}

@@ -1,0 +1,81 @@
+{
+  "status": "PASS_SOURCE_ONLY",
+  "head": "ff0c63c3a1171a3a9b396e63ca99397d92507fed",
+  "tree": "14b3a6eb6f27184ba2946719c4d88d8324280b90",
+  "parent": "10c468a4edcf33d1fe1b080d38b3d93b47bc7a37",
+  "originalPatchBytePrefix": true,
+  "combinedPatchSha256": "b40985c3ad03a53bb88d4f00147ec9a2f329f3e70d4aec0b6e48d15990a90cc0",
+  "appendedRustFiles": 5,
+  "archiveBytes": 53049820,
+  "archiveSha256": "a773c08b10e0a09e1f4f349cae7889b9f79f2e560ac3f16a0e5b94e25316ade7",
+  "wholePatchGitCheckAndApply": true,
+  "wholePatchUniquePaths": 21,
+  "outputs": [
+    {
+      "path": "crates/docx-layout/src/display_list.rs",
+      "bytes": 644527,
+      "sha256": "da8620a6f7b7fa5e3ee732ad295f38790397a9cccc4f3e28491fe9083f7d505a",
+      "gitBlob": "2f1195f0822a7bb6eff6ab5afbbf569fa86d8929"
+    },
+    {
+      "path": "crates/docx-layout/src/lib.rs",
+      "bytes": 46481,
+      "sha256": "5365f2d88c00830f67674a3891b74f52697afe7a885cbdf6bcbd2faead52a90f",
+      "gitBlob": "e11d8cc181c41fc816145c6138e264564aec6d43"
+    },
+    {
+      "path": "crates/docx-layout/src/place.rs",
+      "bytes": 205479,
+      "sha256": "3dbc64cbf758c6c29a33f6eeb7b21e402b95f2af6475fb8c014c5bc0443da33c",
+      "gitBlob": "04e70b2b7dbcf320a599db339482663ea15e7536"
+    },
+    {
+      "path": "crates/docx-layout/src/resolve_lines.rs",
+      "bytes": 6572,
+      "sha256": "d09d2c153547998a776d58dfc3a86185bc1c46df3d3eb965fda113853f0902dd",
+      "gitBlob": "95f423e2690449f2929f583bb26cafda4efa3d63"
+    },
+    {
+      "path": "crates/docx-layout/src/utf16_index.rs",
+      "bytes": 8162,
+      "sha256": "c1057eed3f7fc524cb304886053e2519fef989085c90291c521f9dc400c6e409",
+      "gitBlob": "54e73754b4157e760cc66ec28ac7065b3e9dbb97"
+    }
+  ],
+  "upstreamCommit": "065ebbaab4416988f37e501505cbb2f648773e40",
+  "upstreamIndexBlob": "54e73754b4157e760cc66ec28ac7065b3e9dbb97",
+  "upstreamResolveBlob": "95f423e2690449f2929f583bb26cafda4efa3d63",
+  "frozenResolverEqualsRetainedUpstreamParent": true,
+  "oldProducerCommandsBytePreserved": true,
+  "requiredNewTestFunctions": [
+    [
+      "utf16_index.rs",
+      "slices_match_a_scan_from_the_start_at_every_offset"
+    ],
+    [
+      "resolve_lines.rs",
+      "shared_offsets_resolve_every_line_exactly_as_a_fresh_scan"
+    ],
+    [
+      "display_list.rs",
+      "shared_offsets_resolve_every_line_exactly_as_a_fresh_scan"
+    ],
+    [
+      "display_list.rs",
+      "shared_offsets_preserve_atomic_note_labels"
+    ]
+  ],
+  "criticalUntouched": [
+    "vendor",
+    "pnpm-lock.yaml",
+    "package.json",
+    ".github/workflows",
+    "src",
+    "src-tauri"
+  ],
+  "cargoTests": "NOT_RUN",
+  "wasmBuild": "NOT_RUN",
+  "abi": "NOT_VERIFIED_NEW_BUILD",
+  "applicationPerformance": "NOT_RUN",
+  "networkGET": false
+}
