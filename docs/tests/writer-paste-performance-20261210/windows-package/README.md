@@ -1,3 +1,9 @@
+# Windows candidate package — #437
+
+UPDATE after explicit user PC-free confirmation: installed in an independent development folder and the canonical old/new Writer functional comparison completed. Exact text, Undo/Redo, save, normal exits and fresh-process reopen passed. Both apps are closed and the own capture kernel reset. No precise native speed ratio was established. See ../native-windows-comparison/TESTVERSLAG.md. Other computer retains release ownership.
+
+The previous availability-gap record below is historical; it is retained as recorded before the user freed the PC.
+
 # Windows candidate package â€” #437
 
 Ordinary CI Windows package06463900/tree1a641900/version2026.50.1 is fully downloaded and byte-qualified against the original whole ZIP, CRC, unique NSIS member and package report. Actual installer signature: NotSigned. The exact application tree was subsequently merged by the coordinator in PR438/main588978d5; no rebuild is needed for that branch transition. This computer does not publish releases.
