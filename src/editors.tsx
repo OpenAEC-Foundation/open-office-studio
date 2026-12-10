@@ -74,6 +74,7 @@ import { maakMarkeringenPlugin } from "./tekst/pagina/Markeringen";
 import { maakOpsommingsplaatjesPlugin } from "./tekst/lijst/Opsommingsplaatjes";
 import { bereidTekstOpslagVoor } from "./tekst/gedeeld/opslagvoorbereiding";
 import { useSamen, useSamenVerbinding } from "./samen/samen";
+import { metEigenKleuren } from "./samen/kleuren";
 import { SamenStatus } from "./samen/SamenStatus";
 import type { CollaborationPresence } from "@betteroffice/docx/collaboration";
 import type { CollaborationAwareness } from "@betteroffice/xlsx/collaboration";
@@ -127,6 +128,15 @@ export default function OfficeEditor(props: EditorProps) {
   // Samen bewerken als de host (de SuperCloud-werkplek) het aanbiedt; anders opent het document gewoon (src/samen).
   const samen = useSamen(props.naam, props.soort, props.docs?.id);
   const samenVerbinding = useSamenVerbinding(samen, props.soort);
+  // Vast per provider: een nieuwe aanwezigheid bij elke weergave zou de editor steeds opnieuw laten aanmelden.
+  const aanwezigheid = useMemo(() => {
+    const provider = samenVerbinding.provider;
+    return {
+      docx: provider && props.soort === "docx" ? metEigenKleuren(provider as CollaborationPresence, "onPeers") : undefined,
+      xlsx: provider && props.soort === "xlsx" ? metEigenKleuren(provider as CollaborationAwareness, "onAwareness") : null,
+      pptx: provider && props.soort === "pptx" ? metEigenKleuren(provider as PptxPresence, "onPresence") : undefined,
+    };
+  }, [samenVerbinding.provider, props.soort]);
   const samenKamer = samen.status === "samen" ? samen : null;
   const meekijken = !!props.docs?.readOnly || samenKamer?.kamer.recht === "lezen";
   const samenOpties = samenKamer
@@ -568,7 +578,7 @@ export default function OfficeEditor(props: EditorProps) {
                   ? {
                       ...samenOpties,
                       user: { name: samenKamer!.kamer.gebruiker.naam || "?" },
-                      presence: (samenVerbinding.provider as CollaborationPresence | null) ?? undefined,
+                      presence: aanwezigheid.docx,
                     }
                   : undefined
               }
@@ -669,7 +679,7 @@ export default function OfficeEditor(props: EditorProps) {
                   samenOpties
                     ? {
                         ...samenOpties,
-                        provider: (samenVerbinding.provider as CollaborationAwareness | null) ?? null,
+                        provider: aanwezigheid.xlsx,
                       }
                     : undefined
                 }
@@ -718,7 +728,7 @@ export default function OfficeEditor(props: EditorProps) {
             readOnly={props.inactief || meekijken}
             collaboration={
               samenOpties
-                ? { ...samenOpties, presence: (samenVerbinding.provider as PptxPresence | null) ?? undefined }
+                ? { ...samenOpties, presence: aanwezigheid.pptx }
                 : undefined
             }
             toolbar={
