@@ -23,6 +23,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 5
       - name: Qualify bounded manual source and cleanup reserve
         if: github.event_name == 'workflow_dispatch' && inputs.qa_stop_at_utc != ''
         env:

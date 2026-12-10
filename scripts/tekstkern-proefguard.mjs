@@ -11,9 +11,9 @@ export function kernelAllocation({now,source,actualSource,stop,event,attempt,act
   assert.equal(ref,'refs/heads/codex/writer-perf-kernel-20261210');
   assert.equal(stop,'2026-12-10T14:35:00Z');
   assert.equal(new Date(now).toISOString().slice(0,10),'2026-12-10');
-  assert(now+60*60000<=Date.parse(stop),'Full 50-minute work and 10-minute cleanup reserve must fit');
-  return {source,checkedAtUTC:new Date(now).toISOString(),workEndUTC:new Date(now+50*60000).toISOString(),stopAtUTC:stop,
-    workMinutes:50,cleanupMinutes:10,publication:false,vendorReplacement:false};
+  assert(now+55*60000<=Date.parse(stop),'Full 45-minute work and 10-minute cleanup reserve must fit after bounded checkout');
+  return {source,checkedAtUTC:new Date(now).toISOString(),workEndUTC:new Date(now+45*60000).toISOString(),stopAtUTC:stop,
+    checkoutCapMinutes:5,workMinutes:45,cleanupMinutes:10,publication:false,vendorReplacement:false};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
   const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
