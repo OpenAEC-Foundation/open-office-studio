@@ -7,3 +7,5 @@ Original864b review identified ROUND-BUDGET-1: the60-minute job cap conflicted w
 No app, browser, SDK, CI, host, build or native execution occurred. Actual scheduling, platform behavior and cleanup require their own runtime evidence.
 
 The later QA-only dual-checkout follow-up6094 is reviewed separately in review-followup-6094. APP remains d4ae;31 targeted source/pure checks and inert tooling imports pass. The original Windows qualifier shell mismatch was corrected with one explicit Bash step. No functional browser or native PASS is inferred.
+
+QA successor41522529 closes two Q2 pre-browser infrastructure failures with strict offline dependencies in a real directory and explicit fresh output-parent creation. Two actual filesystem controls pass; the local installed dependency tree is clean and its tooling imports resolve. Review-followup-415 retains exact source/pure limits; no browser/native result is borrowed.
