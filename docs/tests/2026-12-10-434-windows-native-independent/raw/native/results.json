@@ -1,0 +1,52 @@
+{
+  "application": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+  "tree": "90c6b16b8f63476bc761d431478e44e867229948",
+  "completedUTC": "2026-12-10T10:28:50.216173+00:00",
+  "installerManifest": "../testbuild-d4ae9aeb-20261210/manifest.json",
+  "windows": {
+    "issue433": {
+      "status": "BLOCKED_ON_ORDINARY_RICH_CONTROL",
+      "beforePrefix": "CONTROL: ; saved prefix-checkpoint has no direct run properties",
+      "nativeInput": "Writer source actual canvas CtrlA/C selected28chars, newblank typedCONTROL thenactualSaveAs, ordinaryCtrlV andCtrlS",
+      "actualSavedText": "CONTROL: RICHCLIP10 bold italic plain",
+      "actualSavedRuns": "Single run, boldfalse italicfalse",
+      "expected": "Prefixplain; source first16charsbold, next7italic, final5plain; original source text28chars including spaces.",
+      "limits": "No independent native Clipboard HTML/MIME readback. Source input/timing or productcause unqualified. No causal regression or433fix failure classification claimed.",
+      "fastKeys": "NOTRUN",
+      "undoRedo": "NOTRUN"
+    },
+    "issue434": {
+      "status": "PASS_BOUNDED_NATIVE_SOURCE_COPY_SAFETY",
+      "ods": "4MiB+1 manifest -> untitledXLSX with copywarning, CtrlS SaveAs, actual XLSX A1=42, visible newprocessreopen.",
+      "odp": "4MiB+1 styles -> untitledPPTX with copywarning, CtrlS SaveAs, actual PPTX textPreserve masters, visible newprocessreopen.",
+      "originals": [
+        {
+          "name": "rich-clipboard-source.docx",
+          "hashUnchanged": true,
+          "mtimeUnchanged": true
+        },
+        {
+          "name": "large.ods",
+          "hashUnchanged": true,
+          "mtimeUnchanged": true
+        },
+        {
+          "name": "large.odp",
+          "hashUnchanged": true,
+          "mtimeUnchanged": true
+        }
+      ],
+      "limits": "No chart/master formatpreservation claim; source-copy safety only."
+    }
+  },
+  "lifecycle": {
+    "firstPID": 26168,
+    "normalFirstExitVerified": true,
+    "reopenPID": 21460,
+    "normalFinalExitVerified": true,
+    "appWindowAbsent": true,
+    "kernelResetConfirmed": true,
+    "borderDisappearanceIndependentlyConfirmed": false
+  },
+  "noMainMergeOrPublication": true
+}

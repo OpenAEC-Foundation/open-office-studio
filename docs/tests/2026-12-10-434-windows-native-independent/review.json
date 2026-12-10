@@ -1,0 +1,133 @@
+{
+  "status": "PASS_BOUNDED_SOURCE_COPY_CONTENT_AUDIT_WITH_ATTESTED_LIFECYCLE",
+  "issue": 434,
+  "reviewedUtc": "2026-12-10T10:33:09.976256+00:00",
+  "source": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+  "tree": "90c6b16b8f63476bc761d431478e44e867229948",
+  "version": "2026.50.1",
+  "platform": "NativeWindows Suite",
+  "sourceBindings": "All11 productioninputs byte-identical to reviewed e3b6; historical fixtures exact C1Gitbytes.",
+  "content": [
+    {
+      "format": "ods",
+      "sourceBytes": 5395,
+      "sourceSha256": "2d91aafcea5318e5d7e71012df4e0064f88a9a0d686dfcf87fabc9df8d506497",
+      "fixtureGitBytesExactC1": true,
+      "metadataPart": "META-INF/manifest.xml",
+      "metadataBytes": 4194305,
+      "sourceCRCAndXMLWellFormed": true,
+      "initialAndCurrentSourceMtimeNs": 1796897899869087600,
+      "sourceHashAndMtimeStillUnchanged": true,
+      "outputBytes": 5059,
+      "outputSha256": "a9f28abcb13aaa0ea59aa908ed015099bc7e15255980cfa00cbffd8ab302aecb",
+      "outputCRCAndIndependentXML": "PASS",
+      "cell": "A1",
+      "numericValue": "42",
+      "formula": null
+    },
+    {
+      "format": "odp",
+      "sourceBytes": 5302,
+      "sourceSha256": "31e5ae56ebe8092de3e9d8551b8fdcbac0441447be8b4a9b9acc8fdfd20ed1ed",
+      "fixtureGitBytesExactC1": true,
+      "metadataPart": "styles.xml",
+      "metadataBytes": 4194305,
+      "sourceCRCAndXMLWellFormed": true,
+      "initialAndCurrentSourceMtimeNs": 1796897899876601300,
+      "sourceHashAndMtimeStillUnchanged": true,
+      "outputBytes": 7913,
+      "outputSha256": "ba8be5939dfc0d199aae6a7db40bc670b9407d88325bd6145690fb7760caef01",
+      "outputCRCAndIndependentXML": "PASS",
+      "slideCount": 1,
+      "slideText": "Preserve masters"
+    }
+  ],
+  "uiReadback": [
+    {
+      "format": "ods",
+      "untitledAndCopyNotice": true,
+      "SaveAsDialogAndSuggestedExtension": "xlsx",
+      "savedOwnNameAndNativeReopenUIReadback": "ods-safe-copy.xlsx",
+      "UIHasNoPID": true,
+      "nativeInputActionTraceRetained": false
+    },
+    {
+      "format": "odp",
+      "untitledAndCopyNotice": true,
+      "SaveAsDialogAndSuggestedExtension": "pptx",
+      "savedOwnNameAndNativeReopenUIReadback": "odp-safe-copy.pptx",
+      "UIHasNoPID": true,
+      "nativeInputActionTraceRetained": false
+    }
+  ],
+  "packageBoundary": {
+    "run": 48520507938,
+    "runOverallConclusion": "failure",
+    "windowsJob": 149061756748,
+    "windowsJobConclusion": "success",
+    "artifact": {
+      "id": 16393766102,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM5Mzc2NjEwMg==",
+      "name": "open-office-studio-Windows",
+      "size_in_bytes": 74188811,
+      "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/16393766102",
+      "archive_download_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/16393766102/zip",
+      "expired": false,
+      "digest": "sha256:5033332bed914496d61932ae5d7856ad2b1c74c2b2391b99bad9af6c7d9e5f3b",
+      "created_at": "2026-12-10T10:12:59Z",
+      "updated_at": "2026-12-10T10:12:59Z",
+      "expires_at": "2027-03-10T10:00:54Z",
+      "workflow_run": {
+        "id": 48520507938,
+        "repository_id": 1427673882,
+        "head_repository_id": 1427673882,
+        "head_branch": "codex/integration-fixes-20261210",
+        "head_sha": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c"
+      }
+    },
+    "installer": {
+      "naam": "Open Office Studio_2026.50.1_x64-setup.exe",
+      "bytes": 74182537,
+      "sha256": "08881e9259a8a84a5b9028fe1dd9845760ee0f0e2c0a84b74c717d7b0b9f0e3c",
+      "controles": [
+        "NSIS-archief leesbaar",
+        "programma en WebView2-loader x64",
+        "WebView2-bootstrapper aanwezig",
+        "installer- en programma-iconen bytegelijk aan goedgekeurde bron",
+        "zonder geneste LibreOffice-installatie"
+      ]
+    },
+    "installedOwnerReceipt": {
+      "path": "C:\\Users\\alper\\AppData\\Local\\OpenAEC Office Dev\\2026-12-10-d4ae9aeb\\open-office-studio.exe",
+      "bytes": 85120512,
+      "sha256": "c17c0c4fdbe77505832d0e91a11859b19d7157bb7acf8ba062edd0fc1833a8bd",
+      "Authenticode": "NotSigned"
+    },
+    "qualification": "Reuse owner-qualified complete archive/NSIS/install receipt and retained official APIs. No largeZIP/NSIS/installedEXE was downloaded, rehashed, extracted or executed by this reviewer. No independently retained NSISpayload==installedPE join is supplied in these allowed manifests. Not a signed release acceptance."
+  },
+  "lifecycle": {
+    "reported": {
+      "firstPID": 26168,
+      "normalFirstExitVerified": true,
+      "reopenPID": 21460,
+      "normalFinalExitVerified": true,
+      "appWindowAbsent": true,
+      "kernelResetConfirmed": true,
+      "borderDisappearanceIndependentlyConfirmed": false
+    },
+    "qualification": "PID26168 to21460/normalexit/reset are tester attestations in results.json and TESTVERSLAG.md. Retained UI dumps have no PID/birth/exit0/launcher receipts. This audit confirms consistency and distinct stated PIDs, not independently verified OSprocess lifecycle or own-process cleanup. No current process query/capture made."
+  },
+  "sourceSafety": "Both actual retained sourcefiles still match initial bytes/SHA/mtime; independently parsed saved copies contain42 andPreserve masters. UIstates show detached untitledcopies, SaveAsproposal, separate named outputs and reopened content. Native input ordering and CtrlS delivery rely on tester report; individual input-event traces are not retained.",
+  "excluded433": {
+    "status": "BLOCKED_ON_ORDINARY_RICH_CONTROL",
+    "qualification": "Only existing results/TESTVERSLAG summary retained. No clipboard outputs/source files audited. Fastkeys/Undo/Redo remain NOTRUN; no causal433fix failure inferred."
+  },
+  "limits": [
+    "Scope is source/copy safety for two4MiB+1 fixtures, not chart/master preservation, allODFvariants or fullfidelity.",
+    "No independent original PNG review: only retained native accessibility-text states are supplied in allowed evidence.",
+    "The installed app source/package identity is owner-attested by manifest/API linkage; no independent executable payload extraction repeated.",
+    "Overall producer run is failure despite successful Windowsjob; no wholecandidate/platform matrix acceptance.",
+    "No GUI/browser/nativehost/SDK/CI/download/API mutation/product change/mainmerge/tag/publication."
+  ],
+  "cleanup": "Reviewer used only local source/JSON/XML/hash/file operations; all own CLIhelpers ended, no GUI/capture/runtime/watch started."
+}
