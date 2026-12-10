@@ -1,0 +1,108 @@
+{
+  "status": "SOURCE_FIX_AND_TARGETED_LOCAL_CHECKS_PASS_NATIVE_ACCEPTANCE_OPEN",
+  "issue": 434,
+  "branch": "codex/fix-odf-inspection-20261210",
+  "createdUtc": "2026-12-10T09:30:21.570978+00:00",
+  "baseCommit": "ba7df995831e25f3cce9d7881062e13718dbddc3",
+  "baseTree": "a7c901fc4462c70667e40012f157b606eccea3c0",
+  "productCommit": "e3b6c753c1a8bbc9a1aa7bd3e3338914856d9936",
+  "productTree": "12b4a5dec578c06c02c1cf3f34021cf33470530a",
+  "versionUnchanged": "2026.50.1",
+  "change": "An uninspected ODF metadata part is now explicitly unknown. Successful conversion of an ODS/ODP with missing,oversized,unreadable,ambiguous or wrong-root metadata opens a detached OOXMLcopy. It does not retain the original workfile token or source fingerprint. The general ODFwarning remains, with one additional explanation of incomplete inspection.",
+  "scope": {
+    "product": [
+      "src/import/odfverlies.ts",
+      "src/import/openen.ts",
+      "nine import-locale keys"
+    ],
+    "exportOrStorageProductDelta": false,
+    "xmlLimitBytes": 4194304,
+    "unknownIsNoLoss": false,
+    "unknownReportId": "native-odf-inspection-incomplete",
+    "nonODFPolicyChanged": false,
+    "templates": "OTS/OTP remain protected by the existing always-new templatewrapper; lowercase/uppercase actual function controls confirm no globalextensionnormalization or templatepolicy change.",
+    "quietSources": "Fully inspected chart-freeODS/single-empty-masterODP retain originalformat behavior. Recognized lostcontent and accepted editablechartcopy/report behavior retained."
+  },
+  "localValidation": {
+    "host": "Windows",
+    "node": "v24.22.3",
+    "targeted": {
+      "passed": 82,
+      "failed": 0,
+      "skipped": 15,
+      "files": [
+        "src/import/odfverlies.test.ts",
+        "src/import/rapport.test.ts",
+        "src/import/odfVersleuteling.test.ts",
+        "src/tabbladen.test.ts",
+        "src/werkbestand.test.ts",
+        "scripts/native-odf.test.mjs"
+      ]
+    },
+    "addedUnitAndRoutingTests": 29,
+    "typescript": {
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "startedUtc": "2026-12-10T09:27:15.301367+00:00",
+      "finishedUtc": "2026-12-10T09:28:03.035844+00:00",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "i18n": "9supportedlanguages×23namespaces valid;23 pre-existing unsupported-language-directory warnings recorded",
+    "nativeScriptSyntax": "node --check scripts/native-odf.test.mjs exit0",
+    "whitespace": "git diff --check PASS"
+  },
+  "regressions": {
+    "historicalCommit": "a9fceb9bb35ac86d6d1ed8be5f8dfcf27f8147cd",
+    "historicalRawReportSha256": "fe15dd7d5138c65bbea797356f33e6b8dcdaa231f43686d06c7622c5e3ff410e",
+    "historicalPass": 2,
+    "historicalFail": 2,
+    "preservedFixtures": [
+      {
+        "path": "src/import/fixtures/odf-inspection-434/large.odp",
+        "sha256": "31e5ae56ebe8092de3e9d8551b8fdcbac0441447be8b4a9b9acc8fdfd20ed1ed"
+      },
+      {
+        "path": "src/import/fixtures/odf-inspection-434/large.ods",
+        "sha256": "2d91aafcea5318e5d7e71012df4e0064f88a9a0d686dfcf87fabc9df8d506497"
+      }
+    ],
+    "newActualFunctions": "inspecteerOdfBron + bereidOpenen + tabbladReducer + opslagplan; original fingerprint/workfile detached and firstSaveAs required.",
+    "coverage": [
+      "exact4MiB inspected;4MiB+1 notdecompressed/parsed by this inspector",
+      "missing/malformed/empty/wrongnamespace/wrongroot/invalidUTF8/duplicateZIPmetadata => unknown",
+      "unsupportedextensions notapplicable",
+      "irrelevant largeparts notread by inspector",
+      "knownloss and quietsourcecontrols",
+      "failedconversion does notcreate result",
+      "OTS/OTP filenamepolicy preserves explicit extension and independently clears sourcebinding"
+    ]
+  },
+  "adapterAcceptance": {
+    "localActualRustExecuted": false,
+    "localReason": "No qualified prebuilt Rust omzetten example in existing checked worktrees, and Linux/WSL is unavailable as coordinator reported. No build/download/CI was started by this author.",
+    "newActualCases": "Two cases in existing scripts/native-odf.test.mjs, each runs large and whitespace-equivalent small sources through actual Rust binary/productionconversion once supplied by standard Linux desktop CI. They verify output42/slidetext,copy/report/destination/sourceimmutability and emit source/outputbytes+SHAreceipts.",
+    "localSkip": "All15 adaptercases explicitly skipped without OPENAEC_ODF_TEST_BIN;2 of these are new #434 cases.",
+    "expectedCI": "Existing desktop.yml builds packages/odf --locked --example omzetten onLinux and sets OPENAEC_ODF_TEST_BIN. Root owns the first actual Linux run and candidate pin.",
+    "claim": "Converter boundary stubs prove destination-policy behavior only; neither actual large-source Rust acceptance nor on-disk overwriting/nativeUI is claimed."
+  },
+  "dependencies": {
+    "frozenLockSha256": "84195767a8fa56f9244cb6015882149067d7a6ff74ca8c0bb6cf087225a8865e",
+    "installedLockSha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+    "canonicalLFBytesIdentical": true,
+    "sharedDependencyPath": "C:/Users/alper/Desktop/Documents/ChatGPT/code slaafjes/work/oos-integratie-2026-11-16-9635/node_modules",
+    "sdkPin": "@betteroffice/xlsx0.5.1 from unchanged lock",
+    "arbitrarySDKRetarget": false,
+    "newInstall": false
+  },
+  "boundaries": [
+    "Independent source review and actual Linux adapter acceptance remain for coordinator; no release/new-package/nativePASS inferred.",
+    "ODT and otherformat behavior deliberately unchanged.",
+    "No clipboard/productfeature expansion, appbuild, GUI, hostallocation, CI, PR, issueclose, mainmerge, tag or publication.",
+    "Hard stop10Dec15:45CET: source/checkwork completed well before cutoff; no automatic continuation required."
+  ],
+  "cleanup": "All own test/CLIchildren completed; no app,GUI,capture,watcher or background service started."
+}
