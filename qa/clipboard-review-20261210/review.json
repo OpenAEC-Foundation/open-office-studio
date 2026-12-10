@@ -1,0 +1,172 @@
+{
+  "state": "SOURCE_REVIEW_COMPLETE_WITH_ONE_OPEN_FINDING",
+  "application": {
+    "source": "ba7df995831e25f3cce9d7881062e13718dbddc3",
+    "tree": "a7c901fc4462c70667e40012f157b606eccea3c0",
+    "version": "2026.50.1",
+    "equivalentPr432Head": "7fa6bc1b634994b7d73bc1e05f9b7ce86f2d6c9d"
+  },
+  "targetedTestHead": "21964a4e100827b2e3a3683ee8a398fbd43c38e1",
+  "host": {
+    "platform": "win32",
+    "node": "v24.22.3",
+    "packages": {
+      "vitest": "3.2.7",
+      "typescript": "5.9.3",
+      "@betteroffice/docx": "0.5.1",
+      "@betteroffice/docx-react": "0.5.1",
+      "@betteroffice/xlsx": "0.5.1",
+      "@betteroffice/pptx": "0.5.1",
+      "@tauri-apps/plugin-clipboard-manager": "2.3.2"
+    }
+  },
+  "dependencies": {
+    "command": "pnpm install --offline --frozen-lockfile --ignore-scripts",
+    "reused": 298,
+    "downloaded": 0,
+    "trackedLockAndPackageUnchanged": true
+  },
+  "reviewedPrs": [
+    424,
+    425,
+    431
+  ],
+  "sources": {
+    "package.json": {
+      "gitBlob": "adee2326279457b770212bdcc62b0407a8b03810",
+      "canonicalGitSha256": "6be8c47c78c4a169013f4df6c2f6629188411a2695211daf0b8ca5bed799466f",
+      "workingBytesSha256": "5671e012dd80a26ca97b29804750556707655269e20bb6bb496dd397b096c7b8",
+      "onlyCheckoutCrLfAllowed": true
+    },
+    "pnpm-lock.yaml": {
+      "gitBlob": "020d691135bbf71ce4fa9e380c2f667bee408f6d",
+      "canonicalGitSha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+      "workingBytesSha256": "84195767a8fa56f9244cb6015882149067d7a6ff74ca8c0bb6cf087225a8865e",
+      "onlyCheckoutCrLfAllowed": true
+    },
+    "src/tekst/bewerken/kopieerTekst.ts": {
+      "gitBlob": "06f506bc73cedc11731655e9c72e0d5cd6e5e9e4",
+      "canonicalGitSha256": "d625ff2f4d150971b62f67545ba72ab1495bb6a5e8a23337dfee71e3c365c09c",
+      "workingBytesSha256": "f23d2b020f1617b3fd07c67afe61014302531e18a223020804161ba8baaaa672",
+      "onlyCheckoutCrLfAllowed": true
+    },
+    "src/tekst/bewerken/knippen.ts": {
+      "gitBlob": "dae92a9a6b8c29d73c0b72b092ba42b4605e59a5",
+      "canonicalGitSha256": "bbc70714779bd9f64e14cd9b598318c9decb93cd137c2a9abd4805682b8d5c51",
+      "workingBytesSha256": "186a7454455ba5fa8c92457b3aa8acf67aac793d1e5ca61766fc1becbe22eafc",
+      "onlyCheckoutCrLfAllowed": true
+    },
+    "src/tekst/bewerken/TekstBewerken.tsx": {
+      "gitBlob": "f871fce3789a1224489bdf0a6794a43efd5f29b3",
+      "canonicalGitSha256": "f0191003cf7994e9d3a57ba4cf96f439a6af8504031b2a3a361d6559f0249664",
+      "workingBytesSha256": "9af59238289dc605ea6dcab9001fb6edbb86b2df2b6ee512cf1f71f0d1005d2b",
+      "onlyCheckoutCrLfAllowed": true
+    },
+    "src/lint/tekst-opdrachten.tsx": {
+      "gitBlob": "08750c632673c58a307b811de1b61f009228b86d",
+      "canonicalGitSha256": "7888ea362fc3d81bff0a7fcf52be0a2715755026759c4340400ce0be75ab0425",
+      "workingBytesSha256": "83ad314416cc0d821521443e5f134c5f1d86cf1f95ddd5ce0c5a69087c14742c",
+      "onlyCheckoutCrLfAllowed": true
+    },
+    "src/klembord.ts": {
+      "gitBlob": "c1ccd2baf2263a269f45d4fce2f63cb3e45c737b",
+      "canonicalGitSha256": "7900be9db8a92bb0f4fc92b5abc0fc0eaaf59f7bad2947728ed2f3a75067f147",
+      "workingBytesSha256": "fb0b23a0dd7483533b2013911ffe3fbd959d1aa6cfadba08fbf5d7e6a7d70c98",
+      "onlyCheckoutCrLfAllowed": true
+    },
+    "src/presentatie/klembord.ts": {
+      "gitBlob": "724f95c38d228a7488228bdec44550741a9ed641",
+      "canonicalGitSha256": "7aa475c0337d155996e4808b6d045fcebdbf8b2ce8f8838bc467c103238fee11",
+      "workingBytesSha256": "10e9b887960af5e2c9b59ab22b34ba2b93b859615c80c619fbe68f17c92c4d14",
+      "onlyCheckoutCrLfAllowed": true
+    },
+    "src/presentatie/useKlembord.ts": {
+      "gitBlob": "835f6134b45103fa228101ff0f476a176fa64d15",
+      "canonicalGitSha256": "a6320ef4f38e45c0e4dfeffd8349aa0ae00237cf58145d1d918fe0215c084e85",
+      "workingBytesSha256": "584318aaec276696858ebdf7e815232692980a117699a80b5251ec799f1ce403",
+      "onlyCheckoutCrLfAllowed": true
+    },
+    "src/rekenblad/klembord.ts": {
+      "gitBlob": "b764b7c6ea4c6e984504f3bf03e60e79838cf4ba",
+      "canonicalGitSha256": "0c37f08aacc93cd73a2adb306b0cd82dd720834acf120b4139879d0e2ab8dc49",
+      "workingBytesSha256": "67feeb482d7a86fff33e1071ffbcbdbab3bda079e34dedf7d0672c90199f589b",
+      "onlyCheckoutCrLfAllowed": true
+    },
+    "src/rekenblad/klembordLogica.ts": {
+      "gitBlob": "52efba3e08a3a180992719be293ec177f6f74b62",
+      "canonicalGitSha256": "b149f0822ed58a18ba57e267c3db48ada984717b83a443c658a884234f131c83",
+      "workingBytesSha256": "8ef4a8500eabe345ef8008b198cae653b915e8f0c6f35a72fcd0329d53c0c07d",
+      "onlyCheckoutCrLfAllowed": true
+    },
+    "scripts/test-rtf-klembord.mjs": {
+      "gitBlob": "d4bce169a8312774220c7cc9dd893ec6aa87f69f",
+      "canonicalGitSha256": "a5651d684988da062bee79c92836f5e95c7ded3f67565e529c86ffe451b0d6c4",
+      "workingBytesSha256": "5ea7b0bacccbc4cc1b14077007a2a8a39b73015d7e10ccc7525cfcc47a8cdccf",
+      "onlyCheckoutCrLfAllowed": true
+    }
+  },
+  "tests": {
+    "targeted": {
+      "files": 12,
+      "total": 108,
+      "passed": 108,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "rawSha256": "d47f00901cb42d70d5b3e63578f295ed928b10bf507e6d3a378721960ea1e356",
+      "start": "2026-12-10T08:43:28.421Z"
+    },
+    "isolatedProductionCallback": {
+      "total": 2,
+      "passed": 1,
+      "failed": 1,
+      "exitCode": 1,
+      "rawSha256": "88b01ae552a932cb42cf78f82a1afd1adc8c2fb7bb9ea21a0ddcffd0fe8a1652",
+      "start": "2026-12-10T08:45:16.333Z",
+      "expectation": "Plain paste followed at200ms by normal rich paste must yield [true,false]",
+      "actual": "[true,true]",
+      "control": "At1601ms yields [true,false] as expected",
+      "sourceFrozenByGitComparison": true,
+      "notDefaultSuite": true
+    }
+  },
+  "finding": {
+    "priority": "P2",
+    "file": "src/tekst/bewerken/TekstBewerken.tsx",
+    "lines": [
+      503,
+      526,
+      528,
+      543,
+      600
+    ],
+    "title": "Plain-paste intent leaks into a subsequent normal paste for 1.5 seconds",
+    "introducedBy": "5c80ccaa (2026-10-28), predates PR424/425",
+    "scope": "Actual unchanged production effect callback reproduced with simulated event boundaries; not a native GUI or saved-file acceptance",
+    "nativeWindows": "NOT_RUN_BY_THIS_OWNER"
+  },
+  "limits": [
+    "No product fix or production source edit. New positive tests only plus isolated intentionally RED review reproducer.",
+    "No browser/native GUI/system clipboard/capture/performance/app build/package download/CI/full suite/issue or PR comment.",
+    "Native Windows and cross-application file consequences remain with sole designated adviser. Linux/macOS unit or native runs were not performed here.",
+    "Author-reported Linux/browser evidence in PR bodies was read, not relabelled as independently rerun.",
+    "Earlier draft of new rich-copy test used wrong cleanup method; corrected to actual YrsSession.destroy and rerun. It was not a product failure."
+  ],
+  "newPositiveTestBlobs": {
+    "src/tekst/bewerken/knippen.test.ts": {
+      "gitBlob": "4d67ce569711e1f57f2ad0819c145a52caa049f7",
+      "gitSha256": "c9d325984f0a4a0a11d2bab0f29dee28e8cfd99d6f6e767e4e3edd790f9229c4",
+      "workingSha256": "c9d325984f0a4a0a11d2bab0f29dee28e8cfd99d6f6e767e4e3edd790f9229c4"
+    },
+    "src/tekst/bewerken/kopieerTekst-engine.test.ts": {
+      "gitBlob": "63c859c22728be92508575059594cabbc550f1eb",
+      "gitSha256": "be71bb9e1e90d5ed749bc39d383dba9abf569aaa8507118d812814fae3e8e3bf",
+      "workingSha256": "be71bb9e1e90d5ed749bc39d383dba9abf569aaa8507118d812814fae3e8e3bf"
+    }
+  },
+  "reviewOnlyReproducer": {
+    "file": "qa/clipboard-review-20261210/plain-paste-followup.repro.ts",
+    "sha256": "a643f751181ea2d28f5c3a433f337ce74fdd434f8e1b20444e825d4cade7506d",
+    "configurationSha256": "2baf7d8e1a9b25c5619454522227e8272532faa9295242844d8fd627a198c1b0"
+  }
+}
