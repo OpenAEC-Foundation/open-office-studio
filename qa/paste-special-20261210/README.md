@@ -59,7 +59,7 @@ Before the four modes, a separate fixture copy receives `PASTE_PREFLIGHT` in N1
 via a physically clicked formula input and real keyboard keys, then Save as,
 context close, fresh reimport and visible formula-bar verification.
 
-Name-box navigation uses actual pointer/Ctrl+A/type/Enter exactly once, then
+Name-box navigation uses actual pointer/Mod+A/type/Enter exactly once, then
 read-only polling. The committed accessible grid selection is checked against
 the requested cell/range; the name-box **draft value is never selection proof**.
 Hidden mirror cells are observed only, not clicked/focused. Point qualification
@@ -69,10 +69,19 @@ Input failure is terminal; no fallback selectors, DOM focus or editor/model
 setters are used. Diagnostic event capture and preferences are the only injected
 state besides the explicit transport guard below.
 
+Every command goes through one platform command table: Meta on darwin, Control
+on Linux/Windows, including field Select All, copy, save, Undo, Redo and Alt+V.
+Alt+V keeps its Alt modifier and Redo keeps Mod+Y. Source qualification:
+`RekenbladExtra.tsx` accepts ctrlKey/metaKey and Alt+V; `useTabSneltoetsen.ts`
+does the same for save. The pinned xlsx-react 0.5.1 command registry accepts
+Mod+Z, Mod+Y and Mod+Shift+Z; its Mod matcher uses Meta on Mac. Before input,
+actual navigator.platform must agree with the selected modifier; the observed
+platform and actual command strings are retained. This is not a macOS UI PASS.
+
 System clipboard access is prohibited in this allocation. The browser init guard
 **aborts**, never succeeds or supplies fake clipboard contents: `execCommand`
 copy/cut/paste, Clipboard API reads/writes and default clipboard events are denied.
-Real Ctrl+C still invokes the actual app copy path, which captures source cells,
+Real Mod+C still invokes the actual app copy path, which captures source cells,
 formulas and formats *before* attempting the denied OS write. A copy-denied UI
 message is expected. The actual `leesKlembord` fallback then uses that app-owned
 capture; the Paste Special dialog must say “From this program”. Guard integrity,
@@ -96,7 +105,10 @@ Run the same suite separately for **both `/` and `/office/`** against each alrea
 built, source-bound output. Hosted resources are served at the actual `/office/`
 base, not silently redirected to `/`. An own ephemeral loopback server and fresh
 headless browser contexts are used; service workers and external requests are
-blocked. Existing Playwright/browser installations are resolved from appRoot;
+blocked. Before page creation/load, routeWebSocket intercepts **all** sockets
+(including loopback), closes without connectToServer and records every attempt.
+Missing interception API/registration failure stops before load; any WS attempt
+fails the work guard, and close errors remain in the ledger. Existing Playwright/browser installations are resolved from appRoot;
 no browser or dependency download is performed. Browser version/executable hash
 are recorded at execution.
 
@@ -122,7 +134,7 @@ and server and records failures. No retry, CI registration or automatic resume.
 ## Performed controls / remaining gaps
 
 ```sh
-node --test qa/paste-special-20261210/review.test.mjs
+node --test qa/paste-special-20261210/review.checks.mjs
 python -m unittest discover -s qa/paste-special-20261210 -p test_oracle.py -v
 node --check qa/paste-special-20261210/browser.mjs
 ```

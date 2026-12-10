@@ -22,6 +22,25 @@ export async function within(promise, deadline) {
 }
 const modes = ['values', 'formulas', 'formats', 'transpose'];
 const labels = { values: 'Values', formulas: 'Formulas', formats: 'Formats', transpose: 'All' };
+export function platformCommands(platform = process.platform) {
+  assert.ok(['darwin', 'linux', 'win32'].includes(platform), 'Unqualified keyboard platform');
+  const mod = platform === 'darwin' ? 'Meta' : 'Control';
+  return Object.freeze({ selectAll: `${mod}+a`, copy: `${mod}+c`, save: `${mod}+s`,
+    undo: `${mod}+z`, redo: `${mod}+y`, pasteSpecial: `${mod}+Alt+v` });
+}
+export async function pressCommand(page, command, keys) {
+  assert.ok(Object.hasOwn(keys, command), 'Unknown keyboard command');
+  await page.keyboard.press(keys[command]);
+}
+export async function blockWebSockets(context, attempts) {
+  assert.equal(typeof context.routeWebSocket, 'function', 'WebSocket interception required before page creation');
+  await context.routeWebSocket(/.*/, async socket => {
+    const row = { url: socket.url(), closed: false }; attempts.push(row);
+    // Deliberately never call connectToServer, including for loopback sockets.
+    try { await socket.close({ code: 1008, reason: 'QA: WebSocket transport denied' }); row.closed = true; }
+    catch (error) { row.error = String(error); }
+  });
+}
 export function gate(options, request, now = Date.now()) {
   assert.equal(options.run, true, 'DISABLED: explicit --run and integration request required');
   assert.equal(request.authorized, true);
@@ -69,7 +88,7 @@ export function abortClipboard() {
     document.addEventListener(type, e => { if (type === 'pointerdown') record.pointer = {
       target: e.target, x: e.clientX, y: e.clientY, trusted: e.isTrusted };
       record.events.push({ type, trusted: e.isTrusted, x: e.clientX, y: e.clientY,
-      tag: e.target?.tagName, key: e.key, ctrl: e.ctrlKey, alt: e.altKey,
+      tag: e.target?.tagName, key: e.key, ctrl: e.ctrlKey, meta: e.metaKey, shift: e.shiftKey, alt: e.altKey,
       field: e.target?.matches?.('.rekenblad-naamvak') ? 'name' :
         e.target?.matches?.('[data-testid=xlsx-formula-input]') ? 'formula' : null }); }, true);
   localStorage.setItem('openaec-office-instellingen', JSON.stringify({ taal: 'en', thema: 'light',
@@ -136,10 +155,10 @@ async function poll(check, read, accept) {
     await new Promise(r => setTimeout(r, 80));
   }
 }
-export async function navigate(page, address, selected, check) {
+export async function navigate(page, address, selected, check, keys = platformCommands()) {
   check(); const name = page.locator('.rekenblad-naamvak');
   await clickOnce(page, name);
-  await page.keyboard.press('Control+a'); await page.keyboard.type(address);
+  await pressCommand(page, 'selectAll', keys); await page.keyboard.type(address);
   await page.keyboard.press('Enter');
   await poll(check, () => selection(page), s => {
     if (!s.ownGrid || !s.guardIntact) throw Error('Context/guard changed');
@@ -150,6 +169,7 @@ export async function navigate(page, address, selected, check) {
 
 export async function run(options, request) {
   const started = Date.now(); gate(options, request, started);
+  const keys = platformCommands();
   const buildOptions = { cwd: options.appRoot, outDir: options.dist, receiptPath: options.receipt, route: options.route };
   const build = await verifyBuildReceipt(buildOptions);
   assert.equal(build.source, request.source); assert.equal(build.tree, request.tree);
@@ -170,10 +190,14 @@ export async function run(options, request) {
   assert.equal(sha(original), fixturePin.sha256);
   const report = { status: 'FAIL_OR_NOT_COMPLETED', source: build.source, tree: build.tree, route: options.route,
     buildReceiptSha256: request.buildReceiptSha256, fixtureSha256: sha(original), preflight: null,
-    cases: [], contexts: [], egress: [], limits: ['Browser only', 'Abort-only OS clipboard; internal fallback', 'Not all #20 AC'] };
+    keyboardPlatform: process.platform, commands: keys,
+    cases: [], contexts: [], egress: [], webSockets: [], limits: ['Browser only', 'Abort-only OS clipboard; internal fallback', 'Not all #20 AC'] };
   let browser, server, stop;
   const workEnd = Math.min(started + request.maxDurationMs, Date.parse(options.stopAtUTC)) - 60000;
-  function check() { assert.ok(Date.now() < workEnd, 'Original global work deadline'); }
+  function check() {
+    assert.ok(Date.now() < workEnd, 'Original global work deadline');
+    assert.deepEqual(report.webSockets, [], 'Unexpected WebSocket attempt');
+  }
   try {
     check();
     const mime = { '.js': 'text/javascript', '.css': 'text/css', '.wasm': 'application/wasm', '.json': 'application/json' };
@@ -196,6 +220,7 @@ export async function run(options, request) {
     stop = setTimeout(() => browser.close().catch(() => {}), Math.max(1, workEnd - Date.now()));
     async function open(bytes, name) {
       check(); const ctx = await browser.newContext({ locale: 'en-US', serviceWorkers: 'block', acceptDownloads: true, viewport: { width: 1440, height: 1000 } });
+      await blockWebSockets(ctx, report.webSockets);
       await ctx.addInitScript(abortClipboard);
       await ctx.route('**/*', route => {
         const u = route.request().url();
@@ -205,6 +230,8 @@ export async function run(options, request) {
       const page = await ctx.newPage(); page.setDefaultTimeout(8000);
       page.on('pageerror', e => { report.error = String(e); });
       await page.goto(origin + options.route);
+      const actualPlatform = await page.evaluate(() => navigator.platform);
+      assert.equal(/Mac|iPod|iPhone|iPad/.test(actualPlatform), process.platform === 'darwin', 'Browser Mod policy must match chosen keyboard modifier');
       const opener = page.locator('.office-snelknop[aria-label="Open"]');
       await opener.waitFor({ state: 'visible' });
       await poll(check, () => opener.isEnabled(), Boolean);
@@ -213,12 +240,12 @@ export async function run(options, request) {
       await (await chooser).setFiles({ name, mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', buffer: bytes });
       await page.locator('.rekenblad-naamvak').waitFor({ state: 'visible' });
       assert.equal(await page.locator('.office-tab[aria-selected=true]').textContent().then(t => t.includes(name)), true);
-      report.contexts.push({ name, fresh: true });
+      report.contexts.push({ name, fresh: true, actualPlatform });
       return { ctx, page };
     }
     let saveIndex = 0;
     async function save(page, mode, stage) {
-      check(); await page.keyboard.press('Control+s');
+      check(); await pressCommand(page, 'save', keys);
       const dialog = page.getByRole('dialog', { name: 'Save as', exact: true });
       await dialog.waitFor(); const pending = page.waitForEvent('download');
       await clickOnce(page, dialog.getByRole('button', { name: 'Save', exact: true }));
@@ -233,24 +260,24 @@ export async function run(options, request) {
       await ctx.close(); report.contexts.at(-1).closed = true;
     }
     let active = await open(original, 'Preflight.xlsx');
-    await navigate(active.page, 'N1', ['N1'], check);
+    await navigate(active.page, 'N1', ['N1'], check, keys);
     await clickOnce(active.page, active.page.locator('[data-testid=xlsx-formula-input]'));
-    await active.page.keyboard.press('Control+a'); await active.page.keyboard.type('PASTE_PREFLIGHT');
+    await pressCommand(active.page, 'selectAll', keys); await active.page.keyboard.type('PASTE_PREFLIGHT');
     await active.page.keyboard.press('Enter');
-    await navigate(active.page, 'N1', ['N1'], check);
+    await navigate(active.page, 'N1', ['N1'], check, keys);
     assert.equal(await active.page.locator('[data-testid=xlsx-formula-input]').inputValue(), 'PASTE_PREFLIGHT');
     const pre = await save(active.page, 'preflight', 'final'); await close(active.ctx, active.page);
     active = await open(await readFile(pre.file), 'Preflight.xlsx');
-    await navigate(active.page, 'N1', ['N1'], check);
+    await navigate(active.page, 'N1', ['N1'], check, keys);
     assert.equal(await active.page.locator('[data-testid=xlsx-formula-input]').inputValue(), 'PASTE_PREFLIGHT');
     await close(active.ctx, active.page); report.preflight = pre;
     for (const mode of modes) {
       check(); active = await open(original, `Paste-${mode}.xlsx`);
       const { page, ctx } = active, r = { mode, outputs: [] }; report.cases.push(r);
-      await navigate(page, 'A1:C2', ['A1', 'B1', 'C1', 'A2', 'B2', 'C2'], check);
-      await page.keyboard.press('Control+c');
+      await navigate(page, 'A1:C2', ['A1', 'B1', 'C1', 'A2', 'B2', 'C2'], check, keys);
+      await pressCommand(page, 'copy', keys);
       await poll(check, () => page.evaluate(() => window.__pasteQA.calls.includes('execCommand.copy')), Boolean);
-      await navigate(page, 'E5', ['E5'], check); await page.keyboard.press('Control+Alt+v');
+      await navigate(page, 'E5', ['E5'], check, keys); await pressCommand(page, 'pasteSpecial', keys);
       const dialog = page.getByRole('dialog', { name: 'Paste Special', exact: true });
       await dialog.waitFor();
       assert.ok(await dialog.getByText('From this program: with formulas and formatting.', { exact: true }).isVisible());
@@ -260,23 +287,23 @@ export async function run(options, request) {
       await clickOnce(page, dialog.getByRole('button', { name: 'OK', exact: true }));
       await dialog.waitFor({ state: 'hidden' });
       r.outputs.push(await save(page, mode, 'final'));
-      const history = mode === 'transpose' ? [ ['Control+z', 'styles-only'], ['Control+z', 'baseline'],
-        ['Control+y', 'styles-only'], ['Control+y', 'final'] ] : [['Control+z', 'baseline'], ['Control+y', 'final']];
+      const history = mode === 'transpose' ? [ ['undo', 'styles-only'], ['undo', 'baseline'],
+        ['redo', 'styles-only'], ['redo', 'final'] ] : [['undo', 'baseline'], ['redo', 'final']];
       for (let i = 0; i < history.length; i++) {
-        const [key, stage] = history[i]; await navigate(page, 'E5', ['E5'], check);
-        await page.keyboard.press(key); const saved = await save(page, mode, stage);
+        const [command, stage] = history[i]; await navigate(page, 'E5', ['E5'], check, keys);
+        await pressCommand(page, command, keys); const saved = await save(page, mode, stage);
         await writeFile(join(out, `${mode}-history-${i}.xlsx`), await readFile(saved.file));
-        r.outputs.push({ key, ...saved });
+        r.outputs.push({ command, key: keys[command], ...saved });
       }
       const final = r.outputs.at(-1).file, bytes = await readFile(final); await close(ctx, page);
       active = await open(bytes, `Paste-${mode}.xlsx`);
       const address = mode === 'transpose' ? 'E7' : 'G5';
-      await navigate(active.page, address, [address], check);
+      await navigate(active.page, address, [address], check, keys);
       const expectedInput = mode === 'values' ? '5' : mode === 'formulas' ? '=$A$1+F5' : mode === 'formats' ? '=E5+F5' : '=$A$1+D7';
       assert.equal(await active.page.locator('[data-testid=xlsx-formula-input]').inputValue(), expectedInput);
       r.outputs.push(await save(active.page, mode, 'reimport')); await close(active.ctx, active.page); r.pass = true;
     }
-    assert.deepEqual(report.egress, []); assert.equal(report.error, undefined);
+    assert.deepEqual(report.egress, []); assert.deepEqual(report.webSockets, []); assert.equal(report.error, undefined);
     assert.equal(sha(await readFile(fixture)), sha(original));
     assert.deepEqual(await verifyBuildReceipt(buildOptions), build);
     report.status = 'PASS_BOUNDED_BROWSER_INTERNAL_FALLBACK';

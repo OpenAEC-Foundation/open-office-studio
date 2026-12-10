@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import vm from 'node:vm';
-import { cli, gate, within, abortClipboard, point as actualProbe, requirePoint, requireSelection, clickOnce, navigate } from './browser.mjs';
+import { cli, gate, within, platformCommands, pressCommand, blockWebSockets, abortClipboard, point as actualProbe, requirePoint, requireSelection, clickOnce, navigate } from './browser.mjs';
 
 const at = Date.parse('2026-12-10T10:00:00Z');
 const options = { run: true, appRoot: '/repo', request: '/repo/.local/request.json', output: '/repo/.local/output',
@@ -102,8 +102,10 @@ test('lost/untrusted/wrong-target pointer receipt stops navigation without keys 
   assert.deepEqual(x.events, ['pointer']);
 });
 test('one explicit navigation followed by passive polling never repeats keys/clicks', async () => {
-  const x = transport(); await navigate(x.page, 'E5', ['E5'], () => {});
-  assert.deepEqual(x.events, ['pointer', 'Control+a', 'E5', 'Enter']);
+  for (const [platform, expected] of [['linux', 'Control+a'], ['win32', 'Control+a'], ['darwin', 'Meta+a']]) {
+    const x = transport(); await navigate(x.page, 'E5', ['E5'], () => {}, platformCommands(platform));
+    assert.deepEqual(x.events, ['pointer', expected, 'E5', 'Enter']);
+  }
 });
 test('aborted work is refused before input', async () => {
   const x = transport();
@@ -114,4 +116,40 @@ test('cleanup uses its original absolute reserve, never a reset work timeout', a
   assert.equal(await within(Promise.resolve('closed'), Date.now() + 1000), 'closed');
   await assert.rejects(within(Promise.resolve('too late'), Date.now() - 1), /Original cleanup/);
   await assert.rejects(within(new Promise(() => {}), Date.now() + 10), /Original cleanup/);
+});
+test('actual command dispatch sends the source-qualified modifier with unchanged AltV and Redo keys', async () => {
+  for (const [platform, mod] of [['linux', 'Control'], ['win32', 'Control'], ['darwin', 'Meta']]) {
+    const sent = [], keys = platformCommands(platform);
+    const page = { keyboard: { press: async s => sent.push(s) } };
+    for (const command of ['selectAll', 'copy', 'save', 'undo', 'redo', 'pasteSpecial'])
+      await pressCommand(page, command, keys);
+    assert.deepEqual(sent, ['a', 'c', 's', 'z', 'y', 'Alt+v'].map(k => mod + '+' + k));
+    await assert.rejects(pressCommand(page, 'unqualified', keys)); assert.equal(sent.length, 6);
+    assert.equal(Object.isFrozen(keys), true);
+  }
+  assert.throws(() => platformCommands('unknown'));
+});
+test('actual WS guard closes every socket without connecting, before any page load', async () => {
+  const attempts = [], order = []; let handler, connected = 0;
+  const context = { routeWebSocket: async (pattern, h) => {
+    assert.ok(pattern.test('ws://127.0.0.1/socket') && pattern.test('wss://remote.invalid/socket'));
+    order.push('installed'); handler = h;
+  } };
+  await blockWebSockets(context, attempts); order.push('ready-for-page');
+  for (const url of ['ws://127.0.0.1/socket', 'wss://remote.invalid/socket']) {
+    await handler({ url: () => url, connectToServer: () => { connected++; },
+      close: async options => { assert.equal(options.code, 1008); order.push('closed'); } });
+  }
+  assert.deepEqual(order, ['installed', 'ready-for-page', 'closed', 'closed']);
+  assert.equal(connected, 0); assert.deepEqual(attempts.map(x => x.closed), [true, true]);
+});
+test('missing WS API or registration failure stops, while close failure stays in the attempt ledger', async () => {
+  await assert.rejects(blockWebSockets({}, []), /interception required/);
+  await assert.rejects(blockWebSockets({ routeWebSocket: async () => { throw Error('registration failed'); } }, []), /registration failed/);
+  const attempts = []; let handler;
+  await blockWebSockets({ routeWebSocket: async (_, h) => { handler = h; } }, attempts);
+  await handler({ url: () => 'wss://blocked.invalid', close: async () => { throw Error('close failed'); },
+    connectToServer: () => assert.fail('Must never connect') });
+  assert.equal(attempts.length, 1); assert.equal(attempts[0].closed, false);
+  assert.match(attempts[0].error, /close failed/);
 });
