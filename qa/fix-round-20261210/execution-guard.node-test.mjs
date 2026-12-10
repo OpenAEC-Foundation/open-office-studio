@@ -4,8 +4,13 @@ import { executionPlan } from "./execution-guard.mjs";
 const source = "a".repeat(40), nowMs = Date.parse("2026-12-10T12:00:00Z");
 const base = { source, actualSource: source, nowMs, stopAtUTC: "2026-12-10T14:45:00Z", workMinutes: 60, cleanupMinutes: 10 };
 test("keeps the original absolute stop and ten-minute cleanup reserve", () => {
-  assert.equal(executionPlan(base).workEndUTC, "2026-12-10T14:35:00.000Z");
+  assert.equal(executionPlan(base).workEndUTC, "2026-12-10T13:00:00.000Z");
   assert.equal(executionPlan({ ...base, nowMs: Date.parse("2026-12-10T13:35:00Z") }).stopAtUTC, base.stopAtUTC);
+});
+test("the manual 60-minute job contains 50 minutes work plus ten cleanup", () => {
+  const plan = executionPlan({ ...base, workMinutes: 50 });
+  assert.equal(plan.workEndUTC, "2026-12-10T12:50:00.000Z");
+  assert.equal(plan.workMinutes + plan.cleanupMinutes, 60);
 });
 for (const [name, delta] of [
   ["late queue", { nowMs: Date.parse("2026-12-10T13:35:00.001Z") }],

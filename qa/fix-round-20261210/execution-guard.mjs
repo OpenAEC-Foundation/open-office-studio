@@ -15,8 +15,9 @@ export function executionPlan({ nowMs, stopAtUTC, source, actualSource, workMinu
   assert(Number.isInteger(workMinutes) && workMinutes >= 1 && workMinutes <= 120);
   assert(Number.isInteger(cleanupMinutes) && cleanupMinutes >= 1 && cleanupMinutes <= 20);
   assert(stop > nowMs && stop - nowMs <= 24 * 60 * 60 * 1000, "Allocation is expired or too far in the future");
-  const workEnd = stop - cleanupMinutes * 60_000;
-  assert(nowMs + workMinutes * 60_000 <= workEnd, "Insufficient full work and cleanup reserve; do not start");
+  const latestWorkEnd = stop - cleanupMinutes * 60_000;
+  assert(nowMs + workMinutes * 60_000 <= latestWorkEnd, "Insufficient full work and cleanup reserve; do not start");
+  const workEnd = Math.min(latestWorkEnd, nowMs + workMinutes * 60_000);
   return { source, checkedAtUTC: new Date(nowMs).toISOString(), stopAtUTC,
     workEndUTC: new Date(workEnd).toISOString(), workMinutes, cleanupMinutes };
 }

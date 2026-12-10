@@ -55,7 +55,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Check manual QA source and full cleanup reserve
         if: github.event_name == 'workflow_dispatch' && inputs.qa_stop_at_utc != ''
-        run: node qa/fix-round-20261210/execution-guard.mjs 60 10
+        run: node qa/fix-round-20261210/execution-guard.mjs 50 10
         env:
           QA_STOP_AT_UTC: ${{ inputs.qa_stop_at_utc }}
           QA_EXPECTED_SOURCE: ${{ inputs.qa_expected_source }}
