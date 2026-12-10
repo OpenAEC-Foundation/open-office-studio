@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 import xml.etree.ElementTree as ET
 import zipfile
+from urllib.parse import urljoin
 from PIL import Image
 
 root = Path(sys.argv[1]).resolve()
@@ -16,9 +17,39 @@ audit = {'complete': result.get('complete') is True, 'cleanup': result.get('clea
          'limits': ['Pixel counts support manual image review; they are not OCR, content validation or a functional pass by themselves.',
                     'Timing is bounded by screenshot started/completed timestamps; old visible pages are excluded from new-final-page observations.']}
 assert audit['complete'], 'Do not accept an incomplete run'
+assert not result.get('deadlineExceeded') and not result.get('failure') and not result.get('cleanupError')
 assert audit['cleanup'] == {'browserClosed': True, 'serverClosed': True}
+profile = result.get('comparisonProfile')
+materialization = None
+if profile:
+    assert profile['role'] in ('A', 'B') and profile['modes'] == ['default']
+    assert profile['engineProfile'] is False and profile['historyChecks'] is True
+    assert profile['rootReceiptSHA256'] == '4b1fcf2264e19cb5f2e3a01eea557b93568383838f8f1e5c2ab8ab2beee21ff5'
+    supervisor = json.loads(Path(f".local/writer-ab-{profile['label']}.supervisor.json").read_text(encoding='utf-8'))
+    assert supervisor['status'] == 'PASS' and supervisor['ownedRootExitObserved'] is True
+    assert not supervisor['timedOut'] and not supervisor['cancelled'] and not supervisor['outputLimit']
+    assert supervisor['ownedChildPid'] == profile['childPid'] and supervisor['supervisorPid'] == profile['supervisorPid']
+    assert supervisor['startedEpochMs'] == result['allocation']['startedEpochMs']
+    assert supervisor['finishedEpochMs'] <= supervisor['deadlineEpochMs']
+    assert supervisor['deadlineEpochMs'] - supervisor['startedEpochMs'] <= 150000
+    receipt_bytes = Path(profile['materializationReceiptPath']).read_bytes()
+    assert hashlib.sha256(receipt_bytes).hexdigest() == profile['materializationReceiptSHA256']
+    materialization = json.loads(receipt_bytes)
+    assert materialization['complete'] is True
+    assert materialization['qualification']['receiptSHA256'] == profile['rootReceiptSHA256']
+    audit['comparisonSupervisor'] = supervisor
 for variant in result['variants']:
     assert variant['errors'] == [], variant['errors']
+    if materialization:
+        assert [(h['key'], h['copies']) for h in variant['history']] == [('Control+z', 4), ('Control+y', 8)]
+        for field in ('loadedKernels', 'reopenedKernels'):
+            proof = variant[field]
+            assert not proof['errors'] and len(proof['loaded']) == 2
+            for role in ('edit', 'layout'):
+                pin = materialization['baseline']['kernels'][role] if profile['role'] == 'A' else materialization['qualification']['receipt']['kernels'][role]
+                loaded = next(r for r in proof['loaded'] if r['role'] == role)
+                assert loaded['sha256'] == pin['sha256'] and loaded['bytes'] == pin['bytes'] and loaded['status'] == 200
+                assert loaded['url'] == urljoin(result['origin'], materialization['baseline']['kernels'][role]['name'])
     outputs = [(variant['output'], 8)] + [(h, h['copies']) for h in variant.get('history', [])]
     for output, copies in outputs:
         assert copies in (4, 8)

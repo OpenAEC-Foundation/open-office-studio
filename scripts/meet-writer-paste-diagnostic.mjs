@@ -7,24 +7,26 @@ import { preview } from "vite";
 import { chromium } from "playwright";
 import { unzipSync, strFromU8 } from "fflate";
 import { inventoryBuild } from "./writer-kernel-ab.mjs";
+import { readABProfile, watchABKernelResponses, writeABPartial } from "./writer-ab-profile.mjs";
 
-const label = process.argv[2] ?? "baseline";
+const ab = process.argv[2] === "--ab" ? readABProfile(process.argv[3]) : null;
+const label = ab?.label ?? process.argv[2] ?? "baseline";
 assert.match(label, /^[a-zA-Z0-9_-]+$/);
 const dir = `.local/paste-diagnostic-${label}`;
 assert(!fs.existsSync(dir), "Retain existing run evidence; use a new label for a new allocation");
 fs.mkdirSync(dir, { recursive: true });
 const fixtures = "docs/tests/writer-paste-performance-20261210/fixtures";
 const seed = JSON.parse(fs.readFileSync(`${fixtures}/manifest.json`)).seed;
-const fixture = process.env.OOS_PASTE_FIXTURE ?? `${fixtures}/single-paragraph-canonical.docx`;
-const modes = (process.env.OOS_PASTE_MODES ?? "default,offscreenReplay0").split(",");
-const engineProfile = process.env.OOS_PASTE_ENGINE_PROFILE === "1";
-const historyChecks = process.env.OOS_PASTE_HISTORY === "1";
-const buildDir = process.env.OOS_PASTE_BUILD_DIR ?? ".local/writer-paste-diagnostic";
-const buildIdentity = inventoryBuild(buildDir);
-const maxRuntimeMs = Number(process.env.OOS_PASTE_MAX_MS ?? 420000);
+const fixture = ab?.fixture ?? process.env.OOS_PASTE_FIXTURE ?? `${fixtures}/single-paragraph-canonical.docx`;
+const modes = ab?.modes ?? (process.env.OOS_PASTE_MODES ?? "default,offscreenReplay0").split(",");
+const engineProfile = ab ? false : process.env.OOS_PASTE_ENGINE_PROFILE === "1";
+const historyChecks = ab ? true : process.env.OOS_PASTE_HISTORY === "1";
+const buildDir = ab?.build.root ?? process.env.OOS_PASTE_BUILD_DIR ?? ".local/writer-paste-diagnostic";
+const buildIdentity = ab?.build ?? inventoryBuild(buildDir);
+const maxRuntimeMs = ab?.maxRuntimeMs ?? Number(process.env.OOS_PASTE_MAX_MS ?? 420000);
 assert(Number.isFinite(maxRuntimeMs) && maxRuntimeMs >= 30000 && maxRuntimeMs <= 420000);
-const absoluteEnd = process.env.OOS_PASTE_AB_DEADLINE_UTC ? Date.parse(process.env.OOS_PASTE_AB_DEADLINE_UTC) : Infinity;
-assert(absoluteEnd > Date.now() + maxRuntimeMs, "Whole run and cleanup must fit before the allocation deadline");
+const absoluteEnd = ab?.deadlineEpochMs ?? (process.env.OOS_PASTE_AB_DEADLINE_UTC ? Date.parse(process.env.OOS_PASTE_AB_DEADLINE_UTC) : Infinity);
+if (!ab) assert(absoluteEnd > Date.now() + maxRuntimeMs, "Whole run and cleanup must fit before the allocation deadline");
 assert(modes.every(x => ["default", "offscreenReplay0"].includes(x)));
 const source = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
 const fixtureSHA256 = createHash("sha256").update(fs.readFileSync(fixture)).digest("hex");
@@ -34,9 +36,30 @@ const base = `http://127.0.0.1:${server.httpServer.address().port}/`;
 let browser;
 const result = { source, fixture, fixtureSHA256, harnessSHA256,
   engineProfile, historyChecks, buildIdentity,
-  allocation: { maxRuntimeMs, absoluteEndUTC: Number.isFinite(absoluteEnd) ? new Date(absoluteEnd).toISOString() : null },
+  allocation: { maxRuntimeMs, startedEpochMs: ab?.startedEpochMs ?? null, absoluteEndUTC: Number.isFinite(absoluteEnd) ? new Date(absoluteEnd).toISOString() : null },
+  origin: base,
+  comparisonProfile: ab ? { role: ab.role, label: ab.label, fixture: ab.fixture, modes, engineProfile, historyChecks,
+    requestSHA256: ab.requestSHA256, supervisorPid: ab.supervisorPid, childPid: process.pid,
+    materializationReceiptSHA256: ab.materialization.receiptSHA256,
+    materializationReceiptPath: ab.materialization.receiptPath,
+    rootReceiptSHA256: ab.materialization.qualification.receiptSHA256 } : null,
   synthetic: true, bridge: "existing read-only app API bridge", variants: [] };
-const deadline = setTimeout(() => { console.error("Absolute research deadline"); process.exitCode = 1; browser?.close(); server.httpServer.close(); }, maxRuntimeMs);
+let closePromise;
+const cleanup = { browserClosed: false, serverClosed: false };
+async function closeResources() {
+  if (!closePromise) closePromise = (async () => {
+    if (browser) await browser.close(); cleanup.browserClosed = true;
+    await new Promise((resolve, reject) => server.httpServer.close(error => error && error.code !== "ERR_SERVER_NOT_RUNNING" ? reject(error) : resolve()));
+    cleanup.serverClosed = true;
+  })();
+  return closePromise;
+}
+const deadline = setTimeout(async () => {
+  result.deadlineExceeded = true; process.exitCode = 1;
+  writeABPartial(ab, "ABSOLUTE_WORK_DEADLINE_CLEANUP");
+  try { await closeResources(); } catch (error) { result.cleanupError = String(error); }
+  fs.writeFileSync(`${dir}/results.json`, JSON.stringify({ ...result, cleanup }, null, 2));
+}, ab ? Math.max(0, ab.workDeadlineEpochMs - Date.now()) : maxRuntimeMs);
 
 function text(bytes) {
   const xml = strFromU8(unzipSync(bytes)["word/document.xml"]);
@@ -105,7 +128,9 @@ async function snapshot(page) {
   });
 }
 try {
+  writeABPartial(ab, "LAUNCHING_BROWSER");
   browser = await chromium.launch({ headless: true });
+  if (result.deadlineExceeded) { await browser.close(); throw new Error("Browser launch exceeded the absolute clock"); }
   result.browser = browser.version();
   for (const mode of modes) {
     const context = await browser.newContext({ viewport: { width: 1366, height: 900 }, permissions: ["clipboard-read", "clipboard-write"] });
@@ -114,15 +139,20 @@ try {
       page.setDefaultTimeout(45000);
       const record = { mode, errors: [], snapshots: [], rounds: [] };
       result.variants.push(record);
+      const kernelResponses = ab ? watchABKernelResponses(context, base, ab) : null;
+      if (kernelResponses) record.loadedKernels = kernelResponses.snapshot();
       page.on("pageerror", e => record.errors.push(e.message));
       await instrumentation(page);
       await page.goto(base + (mode === "offscreenReplay0" ? "?offscreenReplay=0" : ""));
       await ready(page, fixture);
+      if (kernelResponses) await kernelResponses.ready();
+      writeABPartial(ab, "READY_FOR_PASTE", { loadedKernels: kernelResponses?.snapshot() });
       assert.equal(await page.evaluate(() => window.__appApis.tekst().getEditorRef().getYrsSession().paragraphs("body").map(p => p.text).join("")), seed);
       await page.locator(".canvas-page canvas:visible").first().click({ position: { x: 200, y: 120 } });
       await page.keyboard.press("Control+End");
       await page.evaluate(() => { window.__pasteDiagnostic.recording = true; });
       for (let round = 1; round <= 3; round++) {
+        writeABPartial(ab, "PASTE_ROUND", { round });
         await page.keyboard.press("Control+a");
         await page.keyboard.press("Control+c");
         await page.keyboard.press("Control+End");
@@ -146,6 +176,7 @@ try {
         console.log(mode, "round", round, "chars", actual.length, "pages", r.samples.at(-1).pages);
       }
       record.diagnostics = await page.evaluate(() => { window.__pasteDiagnostic.recording = false; return window.__pasteDiagnostic; });
+      writeABPartial(ab, "POST_TIMING_DATA_AND_HISTORY_CHECKS");
       if (historyChecks) {
         // Strict functional checks after the timed idle window; no history operation forces the timing result.
         const history = record.history = [];
@@ -179,7 +210,10 @@ try {
       record.output = { path, sha256: createHash("sha256").update(bytes).digest("hex"), characters: text(bytes).length, exact: true };
       const reopen = await browser.newContext({ viewport: { width: 1366, height: 900 } });
       try {
+        const reopenedKernels = ab ? watchABKernelResponses(reopen, base, ab) : null;
+        if (reopenedKernels) record.reopenedKernels = reopenedKernels.snapshot();
         const next = await reopen.newPage(); await instrumentation(next); await next.goto(base); await ready(next, path);
+        if (reopenedKernels) await reopenedKernels.ready({ reserveMs: 0 });
         assert.equal(await next.evaluate(() => window.__appApis.tekst().getEditorRef().getYrsSession().paragraphs("body").map(p => p.text).join("")), seed.repeat(8));
         record.freshContextReopen = await snapshot(next);
       } finally { await reopen.close(); }
@@ -188,10 +222,11 @@ try {
   result.complete = true;
 } catch (error) {
   result.failure = { message: error.message, stack: error.stack }; process.exitCode = 1; console.error(error);
+  writeABPartial(ab, "FAILURE", { error: String(error).slice(0, 4000) });
 } finally {
   clearTimeout(deadline);
-  await browser?.close();
-  await new Promise(resolve => server.httpServer.close(resolve));
-  result.cleanup = { browserClosed: true, serverClosed: true };
+  try { await closeResources(); } catch (error) { result.cleanupError = String(error); process.exitCode = 1; }
+  result.cleanup = cleanup;
   fs.writeFileSync(`${dir}/results.json`, JSON.stringify(result, null, 2));
+  writeABPartial(ab, "COMPLETED", { complete: result.complete === true, cleanup, failure: result.failure?.message ?? result.cleanupError ?? null });
 }
