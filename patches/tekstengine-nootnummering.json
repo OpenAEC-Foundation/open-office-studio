@@ -5,7 +5,7 @@
   "versie": "0.5.1",
   "bronarchiefSha256": "a773c08b10e0a09e1f4f349cae7889b9f79f2e560ac3f16a0e5b94e25316ade7",
   "patch": "tekstengine-nootnummering.patch",
-  "patchSha256": "2c69ecf9a6e8d177e3a85108c0a3779a3883e16c99a69636587fcb17acae1d15",
+  "patchSha256": "b40985c3ad03a53bb88d4f00147ec9a2f329f3e70d4aec0b6e48d15990a90cc0",
   "rustc": "1.98.1",
   "wasmBindgen": "0.2.129",
   "stand": "Pinned-source Linux build of both Writer kernels, including the story container limit and edit stack configuration. Both JS/WASM contracts match the pinned npm release.",
@@ -72,5 +72,17 @@
     "stackSource": "https://github.com/openooxml/betteroffice/pull/2903",
     "maxContainers": 32,
     "wasmStackBytes": 8388608
+  },
+  "longParagraphBackportCandidate": {
+    "upstreamCommit": "065ebbaab4416988f37e501505cbb2f648773e40",
+    "upstreamPR": "https://github.com/openooxml/betteroffice/pull/2351",
+    "baseCommit": "4e982c3aea0065578604c3fe7727938533888f66",
+    "basePatchSha256": "2c69ecf9a6e8d177e3a85108c0a3779a3883e16c99a69636587fcb17acae1d15",
+    "backportOnlySha256": "87d73591b0de5d4bdb735591acd43935b1690bcb683b99d4ca28c77725e8fbad",
+    "status": "Source-only proposal awaiting independent review and pinned build; bundled WASM unchanged and no application fix acceptance yet",
+    "requiredTestFilters": [
+      "utf16_index::tests",
+      "shared_offsets_"
+    ]
   }
 }
