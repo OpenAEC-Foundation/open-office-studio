@@ -1,0 +1,19 @@
+{
+  "schema": "presentation-objects-preparation-history-v1",
+  "functionalTestsRun": false,
+  "observations": [
+    {
+      "result": "QA_SETUP_FAILURE_NOT_PRODUCT",
+      "context": "Adding a positive equivalent-group-coordinate oracle control",
+      "cause": "The synthetic test helper inserted a group and then removed the first matching Shape B string, which was now the child inside that group.",
+      "oldHelper": "x.replace(shapes[0],group).replace(shapes[1],'')",
+      "correction": "x.replace(shapes[1],'').replace(shapes[0],group)",
+      "closure": "Positive checks now independently require both original group members and equivalent world coordinates; all 38 pure controls PASS."
+    },
+    {
+      "result": "REVIEW_PREPARATION_SUPERSEDED",
+      "context": "Old bookmarks supervisor reference copy was initially explored; parent supplies one outer supervisor instead.",
+      "fact": "No imported reference or second process manager remains in this scope; no supervisor or browser was started."
+    }
+  ]
+}

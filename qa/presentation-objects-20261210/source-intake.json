@@ -1,0 +1,79 @@
+{
+  "schema": "presentation-objects-source-intake-v1",
+  "source": "ba7df995831e25f3cce9d7881062e13718dbddc3",
+  "tree": "a7c901fc4462c70667e40012f157b606eccea3c0",
+  "version": "2026.50.1",
+  "readAt": "2026-12-10T09:37:06.310Z",
+  "issues": [
+    {
+      "body": "## Goal\n\nFormat slides quickly and precisely.\n\n## Current behavior\n\nStacking order (bring forward/send backward) is available in the Arrange group.\n\n## Expected behavior\n\n- [ ] Align objects relative to each other or the slide; distribute evenly horizontally/vertically.\n- [ ] Group/ungroup (Ctrl+G / Ctrl+Shift+G).\n- [ ] Smart guides and snapping grid while dragging; custom guides.\n- [ ] Exact position/size through a properties pane.\n- [ ] Crop, replace, and adjust transparency of images.\n- [ ] Copy formatting between objects.\n\n## Related\n\n- Part of roadmap #12.\n",
+      "number": 80,
+      "state": "OPEN",
+      "title": "Presentation: align, distribute, group, and crop objects"
+    },
+    {
+      "body": "## Goal\n\nCopy and paste works as expected within the app and with other applications.\n\n## Expected behavior\n\n- [ ] Copy/paste within and between modules preserving formatting (Writer, Spreadsheet, Presentation).\n- [ ] Paste HTML, RTF, plain text, and images from other applications and the browser.\n- [ ] Paste as plain text (Ctrl+Shift+V).\n- [ ] Spreadsheet Paste Special: values, formulas, formatting, transpose, and arithmetic operations.\n- [ ] Pasting a cell range into a document or slide produces a table.\n- [ ] Copying to other applications puts usable HTML and plain text on the clipboard.\n\n## Related\n\n- Part of roadmap #12.\n",
+      "number": 20,
+      "state": "OPEN",
+      "title": "General: clipboard with and without formatting, including between applications"
+    }
+  ],
+  "reviewedProductFiles": {
+    "src/presentatie/DiaObjecten.tsx": "336c817ab21e26a771007a531125d6089f9c14115da319e675d73a2f15bf8630",
+    "src/presentatie/objecten.ts": "1d1c9ea4ecee65a5141121ea17cea0f6e851650dde75804ade24b809761ef0f6",
+    "src/presentatie/DiaGroepen.tsx": "be87e933622e465be842e55d967afc2c895f4ec8d18ed1851ab5cea00a16707b",
+    "src/presentatie/groepen.ts": "f385fe0efb7316cf58d56c0cedfb27eac01d5ddd1abe7b952e820ae84304ac7f",
+    "src/presentatie/DiaAfbeeldingen.tsx": "c26f49ecb97d016b41bc19dc61583c59455e92821788fa0bb6290fc2c87acbb9",
+    "src/presentatie/afbeeldingen.ts": "c09fd00950b71e1e0bd6ca5d14d3cab98e579ce2b8eea360502b55dbaea81a67",
+    "src/presentatie/useKlembord.ts": "a6320ef4f38e45c0e4dfeffd8349aa0ae00237cf58145d1d918fe0215c084e85",
+    "src/presentatie/klembord.ts": "7aa475c0337d155996e4808b6d045fcebdbf8b2ce8f8838bc467c103238fee11",
+    "src/presentatie/plakkenTekst.ts": "1b187b8076d5c6bf6174b919c73d2c1a6a30dd47514064d169bcf931d6dda01f",
+    "src/presentatie/DiaHergebruik.tsx": "7cf1c930be70eecace85602603961d6c245620cb29ff6f62ccbe66a5bb8eb9da",
+    "src/presentatie/hergebruik.ts": "8a9fc14fa161fd4caf7ba078a58f6be2dd55d254d504c63358fff6f2850bdc1a",
+    "src/lint/presentatie-acties.tsx": "485d47cdd59bbc17484baa7528d9d758ab4d1ac65aca040988b17c920e0e2916",
+    "src/lint/presentatie.tsx": "999d03e2035c551a3bf1070d403fb7984e69249e3b6f7f6099c22ee471f1f54c",
+    "src/i18n/locales/en/presentation.json": "0c708df9d8335e758fc98a4642198c3b0bcd9005b8e054f4e9ba896a6f61bb39",
+    "src/i18n/locales/en/ribbon.json": "08080634bea464281fc5dc4aab903c363dfb78ffd776be47000d9ceabb836c35",
+    "src/OfficeStudio.tsx": "db51ffefdd413cdb29535a4f21d9575102a80ae0ca510988e0c6dd9425896db0",
+    "src/editors.tsx": "39006889aa99bc42a1b8b23d00905c91a414053def19b0b272f80fec721e7687",
+    "src/opslag.ts": "50c488255062ae06382f0dd28c0d34d13b0871b15fa6804f308d53e223d51535",
+    "src/werkbestand.ts": "292882613921d4a34a6877528973199f98a172b2157aee31882c1bf2b66cb4eb",
+    "src/presentatie/notitiesSessie.ts": "11efffdb091903e04e175ab1f712727863234a4497789b527faea3ce89a8c516",
+    "scripts/writer-proefbuild.mjs": "473a26b8d77df82ad547cbe52fae355abb6ef2f5fb6e0498922b0af40914afe4",
+    "package.json": "6be8c47c78c4a169013f4df6c2f6629188411a2695211daf0b8ca5bed799466f",
+    "pnpm-lock.yaml": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+    "src/lint/sneltoetsen.ts": "abc2676d00787c1af4ae47a5c4defd5aa9317609e8ca309939d05902c209a7a6",
+    "scripts/presentatieengine-compatibiliteit.ts": "c5dbfa481e9bb6ba21a0ba63c432f82597b3c4e7de9569976670285d27a976de"
+  },
+  "olderScriptLimits": [
+    "scripts/test-presentatie-objecten.mjs uses React-fiber discovery and API Undo/save/readback",
+    "scripts/test-presentatie-groepen.mjs uses handle snapshot/layout plus API save",
+    "scripts/test-presentatie-afbeeldingen.mjs uses handle serialization/layout"
+  ],
+  "newClaim": "Prepared only; production-browser/native functional acceptance remains open",
+  "keyboardQualification": {
+    "sdkPackage": "@betteroffice/pptx-react",
+    "version": "0.5.1",
+    "relativeToEntry": "chunk-ET3Q4APZ.js",
+    "moduleSha256": "542bca6d5581d166fc77f67a6d0f2c1f27b978ad3f247e48764eef3e23a09280",
+    "functionName": "xn",
+    "fragment": "function xn(e,t){let i=typeof navigator<\"u\"&&/Mac|iPhone|iPad|iPod/.test(navigator.platform)?t?.altKey:t?.ctrlKey;switch(e){case \"ArrowLeft\":return t?.metaKey?\"lineStart\":i?\"wordLeft\":\"left\";case \"ArrowRight\":return t?.metaKey?\"lineEnd\":i?\"wordRight\":\"right\";case \"Home\":return t?.metaKey||t?.ctrlKey?\"storyStart\":\"lineStart\";case \"End\":return t?.metaKey||t?.ctrlKey?\"storyEnd\":\"lineEnd\";case \"ArrowUp\":return \"up\";case \"ArrowDown\":return \"down\";case \"Tab\":return t?.altKey||t?.ctrlKey||t?.metaKey?null:t?.shiftKey?\"previousCell\":\"nextCell\";default:return null}}",
+    "fragmentSha256": "8704e6c70a8e7adceca23a43ab7704f291c6378f2caf1ba18ecc61b5ab4eab6d",
+    "appModifierContract": "src/lint/sneltoetsen.ts past(): ctrl === (event.ctrlKey || event.metaKey)",
+    "mapping": {
+      "win32": {
+        "storyStart": "Control+Home",
+        "storySelectionEnd": "Control+Shift+End"
+      },
+      "linux": {
+        "storyStart": "Control+Home",
+        "storySelectionEnd": "Control+Shift+End"
+      },
+      "darwin": {
+        "storyStart": "Meta+Home",
+        "storySelectionEnd": "Meta+Shift+End"
+      }
+    },
+    "limit": "Browser source-derived mapping only; no physical Mac keyboard or native platform acceptance."
+  }
+}
