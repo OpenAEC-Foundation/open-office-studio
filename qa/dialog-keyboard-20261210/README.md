@@ -15,8 +15,9 @@ browser launch, download, native host or main write is part of preparation.
 | Each of those three modules | F1 | Keyboard shortcuts / Search keyboard shortcuts | Empty search on reopen |
 
 Each case uses a fresh module context, the real production file input, active
-document tab and ribbon readiness, then a real click and Tab to establish the
-opener. The production dialog must assign initial field focus itself. Type a
+document tab and ribbon readiness, then a real active-tab click to restore the
+document opener through the product. No pre-dialog Tab is sent. The production
+dialog must assign initial field focus itself. Type a
 synthetic unfinished draft using real keyboard events, traverse the entire
 qualified sequential Tab ring in both directions, and require the same draft,
 stable controls, focus inside, and `:focus-visible`. Escape must close and restore
@@ -59,6 +60,7 @@ Safe now (no browser dependency or server):
 node --test qa/dialog-keyboard-20261210/contract.checks.mjs
 node --test qa/dialog-keyboard-20261210/module.checks.mjs
 node --test qa/dialog-keyboard-20261210/radio.checks.mjs
+node --test qa/dialog-keyboard-20261210/prelude.checks.mjs
 node qa/dialog-keyboard-20261210/entry.mjs
 ```
 
@@ -115,7 +117,7 @@ the outer `finally`. There is no local CUA/recording session to dispose.
 
 ## Verified now / still pending
 
-Twenty-three Node tests passed on Windows: canonical bindings, disabled entry, source
+Thirty Node tests passed on Windows: canonical bindings, disabled entry, source
 tampering/duplicates, explicit CLI, supported routes, absolute deadline clipping,
 rights/path/hash/expired-budget negatives, direct hard-stop enforcement, bounded
 ring arithmetic, fake HTTP/WS policy/availability and exact error-stack retention.
@@ -161,3 +163,44 @@ source/build/hash/time/cleanup and opener restoration criteria stay unchanged.
 Four pure radio-policy checks cover the source-modeled Q3 shape (not a replay
 with newly invented DOM facts), raw immutability and refusal cases. Historical
 Q3 remains FAIL and cannot become fresh action proof; no rerun is performed.
+
+## Q4 prelude correction (separate QA ref, same frozen C1 app)
+
+Exact predecessor QA `f311b7e5daefca656895304732749cd45d55a25e` remains historical.
+The original Q4 Linux dirty result and separate Mac pre-dialog timeout remain
+FAIL. Source proves the previous prelude contained a potentially editing Tab:
+the actual tab click restores editor focus and ordinary Writer Tab inserts a
+tab character. Original key-target/time/content evidence is insufficient to
+declare that exact consumption or a Cancel product cause proven.
+
+The replacement waits for the actual visible header Save-as button to be enabled,
+matching the product's `bezig/gereed` opening gate. The original clean baseline
+stays at its existing point after tab/ribbon observation. It is never moved to
+accept dirtiness. The original 15-second module-readiness clock is shared with
+this predicate and is not reset; global eight-minute/absolute-stop/cleanup clocks
+remain unchanged. Real tab click is retained, no pre-dialog key is sent, and a
+fresh read-only ownership check qualifies the connected current-document opener.
+Body/HTML/wrong-document/outside-panel/unknown/modal/unready focus stops. A unique
+actual Writer yrs-input portal is supported explicitly; there is no generic
+role/label/unknown-portal fallback. F12/F1 and all six cases remain mandatory.
+
+The original 18-file source contract remains byte-identical. Additional
+`prelude-source.json` pins five needed tab-focus/Tab-routing/public-label sources
+to **C1 d4ae9aeb / tree90c6b16b**. Runtime verifies that exact app commit/tree and
+every extra source hash before starting tools. This QA lane is not an implicit
+rebind to newer main; a changed app requires review.
+
+An additive bounded observer records workspace, public readiness, actual focus,
+key targets/modifiers/trust and monotonic/UTC times. It samples state changes,
+milestones, and before/after modal keys. It never focuses, changes app state,
+prevents events or calls an editor. Every sample since the original baseline
+must match it, including a transient dirty state followed by a clean state.
+Unknown/missing/overflowed evidence fails. The entire trace and rejected snapshots
+are preserved before context cleanup. DOM reads and observer callbacks add
+measurement overhead; no zero-overhead or historical causal-fix claim is made.
+
+Seven new checks execute the actual prelude/mark/source-validation functions with
+synthetic page observations: zero keys, public-ready gating, dirty/unknown focus,
+expired/non-reset clocks, transient dirtiness and per-source/ref tampering.
+They prove QA contracts only. No browser, native host, appbuild or retry is
+started by this preparation; default authority remains closed.

@@ -6,12 +6,12 @@
   "baseTree": "a7c901fc4462c70667e40012f157b606eccea3c0",
   "version": "2026.50.1",
   "checks": {
-    "command": "node --test qa/dialog-keyboard-20261210/contract.checks.mjs qa/dialog-keyboard-20261210/module.checks.mjs qa/dialog-keyboard-20261210/radio.checks.mjs",
+    "command": "node --test qa/dialog-keyboard-20261210/contract.checks.mjs qa/dialog-keyboard-20261210/module.checks.mjs qa/dialog-keyboard-20261210/radio.checks.mjs qa/dialog-keyboard-20261210/prelude.checks.mjs",
     "platform": "win32",
-    "passed": 23,
+    "passed": 30,
     "failed": 0,
     "skipped": 0,
-    "kind": "Node canonical/negative/Git-history/module and source-modeled radio Tab-order checks; no new UI"
+    "kind": "Node canonical/negative/Git-history/module/radio and actual prelude/mark/source-function checks with synthetic observations; no new UI"
   },
   "productionBrowser": "NOTRUN",
   "native": "NOTRUN",
@@ -31,8 +31,8 @@
     },
     {
       "path": "qa/dialog-keyboard-20261210/browser-cases.mjs",
-      "bytes": 13313,
-      "sha256": "91997498b2ffd2411fd9540e71212521349614dfbbe252dda07d9bf70b39793d"
+      "bytes": 15154,
+      "sha256": "d6b8625db68ac16a89ae9ac665cf818ebcaf62ba7bcc8b42ebc641d3f6fddf3b"
     },
     {
       "path": "qa/dialog-keyboard-20261210/contract.checks.mjs",
@@ -46,8 +46,8 @@
     },
     {
       "path": "qa/dialog-keyboard-20261210/entry.mjs",
-      "bytes": 8320,
-      "sha256": "8348e5d50aca559634e58894166e2144bb41ed301ac8a7e15ec992231b451e21"
+      "bytes": 8617,
+      "sha256": "3a7c01f1d857c95773cea5aaa85d98deb8b7e6be81bf11a23dfc2e0f48002359"
     },
     {
       "path": "qa/dialog-keyboard-20261210/fixtures/module-cjs.cjs",
@@ -80,6 +80,26 @@
       "sha256": "22f5fd43fcabd919570c0ad8bb0612c247e3464656a1a6d1b6cd083fb2403e31"
     },
     {
+      "path": "qa/dialog-keyboard-20261210/prelude-assessment-reference.json",
+      "bytes": 951,
+      "sha256": "8aad78a61738d9d057195dbb968f10f13c568ea3f92b96e0ae4fd81ca20485db"
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/prelude-source.json",
+      "bytes": 957,
+      "sha256": "b7be9d2d5a5334d3c08f27b8cb98594328c6ffb4677b45a82e282a2dbfc530fc"
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/prelude.checks.mjs",
+      "bytes": 5837,
+      "sha256": "98afdf2ea49b92aacc0df7ad656fddb27ff859804396b48c71c2326e7d3ec09e"
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/prelude.mjs",
+      "bytes": 7201,
+      "sha256": "1deed345cebb67bbf3673c7c224d5b65da3d11f6d67c647d15bc18ce79d2e24c"
+    },
+    {
       "path": "qa/dialog-keyboard-20261210/radio-boundary-audit.json",
       "bytes": 2444,
       "sha256": "8d0851ff6296c905b5301eab94d4a75006faed7e9572db46e7cdaebb14fe607a"
@@ -91,8 +111,8 @@
     },
     {
       "path": "qa/dialog-keyboard-20261210/README.md",
-      "bytes": 10251,
-      "sha256": "04cc861b8b0e1543ea9895c0ecfb770c1ee6f537597ad88d6c484678d08a03c7"
+      "bytes": 13063,
+      "sha256": "9d15ca41a2d03e0cc9bc1944efb333df46d53f278b2acdec432c5a541f862b06"
     },
     {
       "path": "qa/dialog-keyboard-20261210/request.disabled.json",
@@ -145,7 +165,8 @@
     "Original error string/name/message/stack retained in runner/case/page/cleanup evidence",
     "Default DISABLED inspection qualifies current HEAD exact18 relevant blobs and records compatibleHead/tree; real history rejects all18 unstaged/staged/committed mutations",
     "Separate follow-up QA branch resolves and asserts actual named/default tooling functions before any start; resource attempted/created/closeAttempted/closed and NOT_STARTED case/native NOTRUN evidence",
-    "Only native Save-as radio-group sequential order uses current checked member; all raw controls retained, exact fresh group/selection/owner/tree checks and explicit-controls policy unchanged"
+    "Only native Save-as radio-group sequential order uses current checked member; all raw controls retained, exact fresh group/selection/owner/tree checks and explicit-controls policy unchanged",
+    "Remove only pre-dialog editing Tab; keep genuine product tab-click/opener/F12/F1, immutable original clean baseline and all six modal cases; source-bound public readiness under same clock and bounded passive milestones/keytargets; exact C1 plus five additional source pins before tools"
   ],
   "previousClosure": {
     "commit": "0cf9d4ef02771d258effebc52b9ae2f7e2bc7d16",
@@ -158,5 +179,7 @@
   },
   "coordinatorActualFailureReference": "module-failure-reference.json",
   "previousFocusQa": "415225292520b34cb2f8d89dd442d8bbfca11f1f",
-  "radioFailureReference": "radio-boundary-audit.json"
+  "radioFailureReference": "radio-boundary-audit.json",
+  "previousPreludeQa": "f311b7e5daefca656895304732749cd45d55a25e",
+  "preludeAssessmentReference": "prelude-assessment-reference.json"
 }

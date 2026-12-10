@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ROOT, sha256, errorEvidence } from './contract.mjs';
+import { passiveInit, mark, assertCleanBaseline, prepareOpener } from './prelude.mjs';
 
 export async function installNetworkBoundary(context, origin, ledger) {
   assert.equal(typeof context.routeWebSocket, 'function', 'WebSocket routing support required before load');
@@ -76,7 +77,7 @@ function observeDialog(dialog) {
     values: [...dialog.querySelectorAll('input[type="text"],input[type="search"]')].map(e => e.value) };
 }
 
-async function tabRing(page, dialog, ledger, policy) {
+async function tabRing(page, dialog, ledger, policy, observeKey) {
   const initial = await dialog.evaluate(observeDialog);
   assert(initial.inside && initial.active >= 0, 'Production initial focus is a visible enabled control');
   assert(initial.nodes.length >= 2 && initial.nodes.length <= 120, 'Bounded real production ring');
@@ -85,7 +86,7 @@ async function tabRing(page, dialog, ledger, policy) {
   ledger.push({ observation: 'initial', policy, expectedRawIndices: order, state: initial });
   for (const backwards of [false, true]) {
     for (let step = 1; step <= order.length; step++) {
-      await page.keyboard.press(backwards ? 'Shift+Tab' : 'Tab');
+      await observeKey(backwards ? 'Shift+Tab' : 'Tab');
       const state = await dialog.evaluate(observeDialog);
       ledger.push({ key: backwards ? 'Shift+Tab' : 'Tab', state });
       assert.deepEqual(state.nodes, initial.nodes, 'No controls replaced during the ring');
@@ -117,17 +118,20 @@ export async function runDialogCases({ browser, baseURL, outputDir, binding, app
   assert(['/', '/office/'].includes(origin.pathname));
   assert(!origin.username && !origin.password && !origin.search && !origin.hash);
   await mkdir(outputDir, { recursive: true });
-  const report = { binding, status: 'NOTRUN', cases: [], network: [], native: 'NOTRUN', persistedDocumentContent: 'NOT_TESTED' };
+  const report = { binding, status: 'NOTRUN', cases: [], network: [], passive: [], native: 'NOTRUN', persistedDocumentContent: 'NOT_TESTED' };
   try {
     for (const ext of ['docx', 'xlsx', 'pptx']) {
       const context = await browser.newContext({ locale: 'en-US', viewport: { width: 1440, height: 1000 }, serviceWorkers: 'block' });
       const errors = [], effects = { filechoosers: 0, downloads: 0, popups: 0 };
       const network = { module: ext, http: [], websocket: [] };
       report.network.push(network);
+      const passive = { module: ext, timeline: [], trace: null };
+      report.passive.push(passive);
       let page;
       try {
         // Settings only, same documented production preflight as existing script.
         await context.addInitScript(() => localStorage.setItem('openaec-office-instellingen', JSON.stringify({ taal: 'en', spelling: { controleren: false } })));
+        await context.addInitScript(passiveInit);
         await installNetworkBoundary(context, origin.origin, network);
         page = await context.newPage();
         page.setDefaultTimeout(15000);
@@ -136,25 +140,35 @@ export async function runDialogCases({ browser, baseURL, outputDir, binding, app
         page.on('download', () => effects.downloads++);
         page.on('popup', () => effects.popups++);
         await page.goto(`${baseURL}?offscreenReplay=0`);
+        await mark(page, passive.timeline, 'page-loaded');
         const bytes = await readFile(join(appRoot, `public/templates/nieuw.${ext}`));
         const source = binding.fixtures?.[ext];
         assert(source && source.sha256 === sha256(bytes), 'Pinned canonical template bytes');
         const name = `Dialog-keyboard.${ext}`;
         await page.locator('.office input[type=file]').first().setInputFiles({ name, mimeType: 'application/octet-stream', buffer: bytes });
-        await page.waitForFunction(name => document.querySelector('.office-tabbalk [role=tab][aria-selected=true]')?.textContent?.includes(name), name);
-        await page.locator('.office-lintplek:not([hidden]) .ribbon').waitFor();
+        await mark(page, passive.timeline, 'file-uploaded');
+        const readinessEnd = Date.now() + 15000;
+        const remaining = () => { const ms = readinessEnd - Date.now(); assert(ms > 0, 'Existing readiness clock exhausted'); return ms; };
+        await page.waitForFunction(name => document.querySelector('.office-tabbalk [role=tab][aria-selected=true]')?.textContent?.includes(name), name, { timeout: remaining() });
+        await page.locator('.office-lintplek:not([hidden]) .ribbon').waitFor({ timeout: remaining() });
         const baseline = await page.evaluate(workspaceState);
+        assertCleanBaseline(baseline, name);
+        await mark(page, passive.timeline, 'original-clean-baseline', baseline);
+        const modalKey = async key => {
+          const before = await mark(page, passive.timeline, `before-key:${key}`, baseline);
+          assert.equal(before.modalCount, ['F12', 'F1'].includes(key) ? 0 : 1, 'Expected live modal boundary before key');
+          await page.keyboard.press(key);
+          await mark(page, passive.timeline, `after-key:${key}`, baseline);
+        };
         for (const kind of ['save-as', 'help']) {
           const row = { id: `${ext}-${kind}`, status: 'NOTRUN', ledger: [] };
           report.cases.push(row);
-          // Use real keyboard navigation to establish a live, connected opener.
-          await page.locator('.office-tabbalk [role=tab][aria-selected=true]').click();
-          await page.keyboard.press('Tab');
-          const opener = await page.evaluateHandle(() => document.activeElement);
+          const opener = await prepareOpener({ page, baseline, name, ext, timeline: passive.timeline, remaining });
           assert(await opener.evaluate(e => e instanceof HTMLElement && e !== document.body && e.isConnected && e.getClientRects().length > 0), 'Visible live opener preflight');
-          await page.keyboard.press(kind === 'save-as' ? 'F12' : 'F1');
+          await modalKey(kind === 'save-as' ? 'F12' : 'F1');
           const dialog = page.getByRole('dialog');
           await dialog.waitFor();
+          await mark(page, passive.timeline, 'dialog-visible', baseline);
           assert.equal(await dialog.count(), 1, 'One production dialog');
           assert.equal(await dialog.getAttribute('aria-modal'), 'true');
           // The filename label also contains the separate extension text.
@@ -163,23 +177,27 @@ export async function runDialogCases({ browser, baseURL, outputDir, binding, app
           assert(await field.evaluate(e => e === document.activeElement), 'Product gives the intended real field initial focus');
           row.initialValue = await field.inputValue();
           // Initial field selection is provided by product. Typing does not use fill/focus/model APIs.
-          await page.keyboard.press('ControlOrMeta+a');
+          await modalKey('ControlOrMeta+a');
           const draft = kind === 'save-as' ? 'Unfinished-dialog-name' : 'Unfinished search';
+          const beforeDraft = await mark(page, passive.timeline, 'before-draft-typing', baseline);
+          assert.equal(beforeDraft.modalCount, 1);
+          assert(await field.evaluate(e => e === document.activeElement), 'Draft field still owns focus before typing');
           await page.keyboard.type(draft);
+          await mark(page, passive.timeline, 'draft-typed', baseline);
           assert.equal(await field.inputValue(), draft);
-          await tabRing(page, dialog, row.ledger, kind === 'save-as' ? 'native-save-as-radios' : 'explicit-controls');
+          await tabRing(page, dialog, row.ledger, kind === 'save-as' ? 'native-save-as-radios' : 'explicit-controls', modalKey);
           await page.screenshot({ path: join(outputDir, `${ext}-${kind}-unfinished.png`) });
-          await page.keyboard.press('Escape');
+          await modalKey('Escape');
           await dialog.waitFor({ state: 'detached' });
           assert(await opener.evaluate(e => e.isConnected && document.activeElement === e), 'Escape restores the same actual opener element');
           assert.deepEqual(await page.evaluate(workspaceState), baseline, 'No tab/name/dirty UI change');
           assert.deepEqual(effects, { filechoosers: 0, downloads: 0, popups: 0 }, 'No chooser/save/download/popup action');
           assert.deepEqual(errors, []);
           // Reopen proves cancellation did not commit the local form draft.
-          await page.keyboard.press(kind === 'save-as' ? 'F12' : 'F1');
+          await modalKey(kind === 'save-as' ? 'F12' : 'F1');
           await dialog.waitFor();
           assert.equal(await field.inputValue(), row.initialValue, 'Canceled draft is not applied on reopening');
-          await page.keyboard.press('Escape');
+          await modalKey('Escape');
           await dialog.waitFor({ state: 'detached' });
           assert(await opener.evaluate(e => e.isConnected && document.activeElement === e), 'Second cancellation also restores opener focus');
           await opener.dispose();
@@ -198,7 +216,19 @@ export async function runDialogCases({ browser, baseURL, outputDir, binding, app
         if (last?.status === 'NOTRUN') { last.status = 'FAIL'; last.error = String(error); last.errorDetail = errorEvidence(error); }
         if (page) await page.screenshot({ path: join(outputDir, `${ext}-failure.png`) }).catch(() => {});
         throw error;
-      } finally { await context.close(); }
+      } finally {
+        try {
+          if (page) {
+            try {
+              passive.trace = await page.evaluate(() => globalThis.__oosDialogPassive?.export());
+              assert(passive.trace && !passive.trace.overflow, 'Complete bounded passive trace required');
+            } catch (error) {
+              passive.archiveError = errorEvidence(error);
+              if (!report.error) { report.error = String(error); report.errorDetail = errorEvidence(error); throw error; }
+            }
+          }
+        } finally { await context.close(); }
+      }
     }
     report.status = 'PASS';
   } finally { await writeFile(join(outputDir, 'dialog-report.json'), JSON.stringify(report, null, 2) + '\n', { flag: 'wx' }); }

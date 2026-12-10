@@ -8,6 +8,7 @@ import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import { inspectPreparation, validateSource, sha256, git, errorEvidence } from './contract.mjs';
 import { resolveRuntimeTools, resourceLedger } from './module-contract.mjs';
+import { validatePreludeSource } from './prelude.mjs';
 
 export function parseCLI(args) {
   const allowed = ['--appRoot', '--dist', '--receipt', '--route', '--output', '--stopAtUTC', '--request'];
@@ -65,6 +66,8 @@ async function main() {
     assert.equal(build.tree, request.appTree);
     const contract = JSON.parse(await readFile(new URL('./source-contract.json', import.meta.url)));
     validateSource(contract, path => execFileSync('git', ['show', `${build.source}:${path}`], { cwd: cli.appRoot }));
+    const preludeSource = JSON.parse(await readFile(new URL('./prelude-source.json', import.meta.url)));
+    validatePreludeSource(preludeSource, build, path => execFileSync('git', ['show', `${build.source}:${path}`], { cwd: cli.appRoot }));
     const require = createRequire(join(cli.appRoot, 'package.json'));
     const viteNamespace = await import(pathToFileURL(require.resolve('vite')));
     const playwrightNamespace = await import(process.env.OOS_PLAYWRIGHT_MODULE ? pathToFileURL(resolve(process.env.OOS_PLAYWRIGHT_MODULE)) : pathToFileURL(require.resolve('playwright')));
