@@ -1,0 +1,96 @@
+{
+  "schema": "private-kernel-ab-independent-review-v1",
+  "timestampUtc": "2026-12-10T12:45:35.215Z",
+  "status": "CHANGES_REQUIRED",
+  "commit": "e7f4c37d0fc82c30f4a46f399914e1343d5925c5",
+  "tree": "b99247b30d742ddacef0cd9eb507ab14ea0da670",
+  "comparisonBase": "ff0c63c3a1171a3a9b396e63ca99397d92507fed",
+  "inputs": [
+    {
+      "path": "docs/tests/writer-paste-performance-20261210/AB-PLAN.md",
+      "gitBlob": "f662a48327e7e99c55aacc3388f7de7574f8f568",
+      "sha256": "7358643d57c9025111fef7de908723d3fd6384b4f0e4045785efad9f9c33b5b8"
+    },
+    {
+      "path": "docs/tests/writer-paste-performance-20261210/ab-preparation/baseline-plan-summary.json",
+      "gitBlob": "019754ea16af6de37598cd5b541ffd6bb21f86da",
+      "sha256": "c0b12eb9825285b70bccd366c2db3406c9bfccc3867a2caf58b4f0ec9b1f95e9"
+    },
+    {
+      "path": "docs/tests/writer-paste-performance-20261210/ab-preparation/source-hashes.json",
+      "gitBlob": "224a8337d7e5ee05030fe671ca0ad2c00076cbff",
+      "sha256": "8c0c19814a240dd5e22d24fa0513aa4d5a4b66395191f848a5f75be2e7a619df"
+    },
+    {
+      "path": "scripts/audit-writer-paste-diagnostic.py",
+      "gitBlob": "b508c0495beda0e0d42745d270debb4965bab842",
+      "sha256": "9949f089e251475693a99785ddc3e78682c24ddefaad1b01fa681028cf6df454"
+    },
+    {
+      "path": "scripts/meet-writer-paste-diagnostic.mjs",
+      "gitBlob": "997011b8bcd98302480e07825a5c9fe79a6c6e43",
+      "sha256": "744b9a6c54329e8f67d55a2203734d9003fd87489032664bd0b0205e46f7038d"
+    },
+    {
+      "path": "scripts/writer-kernel-ab.mjs",
+      "gitBlob": "93f681ff0afcfa412581025935e7332b4c9b594f",
+      "sha256": "4bcf9299943dfdc29f7f874c4ae3f0646a96bc070a499761ac887fb373d9f0d8"
+    }
+  ],
+  "rootQualification": {
+    "path": "C:/Users/alper/Desktop/Documents/ChatGPT/code slaafjes/.local/fix-round-20261210/kernel-qualified.json",
+    "sha256": "4b1fcf2264e19cb5f2e3a01eea557b93568383838f8f1e5c2ab8ab2beee21ff5",
+    "checked": "Read-only exact byte/hash join only. Root independently owns actual producer/tests/ABI qualification; reviewer did not repeat artifact acquisition or execute kernels."
+  },
+  "findings": [
+    {
+      "id": "AB-QUAL-1",
+      "path": "scripts/writer-kernel-ab.mjs",
+      "line": 49,
+      "actual": "Materializer accepts a caller-created qualified object with run/attempt/source/testsAndABIQualified:true and arbitrary self-consistent WASM-header bytes/hash/size. Baseline closure is another caller-supplied value. No immutable root receipt/artifact/report/role/ABI join, fixed1081+7b1a/e069 closure, or edit/layout distinctness is enforced.",
+      "required": "Consume exact hash-pinned root qualification and join producer run/source/attempt/artifact/fullZIP hash, tests/build/role hashes/sizes/ABI; pin original baseline1081/full+frontend closures and unique expected roles. Wrong receipt/role/payload/baseline/link/path/existing target must refuse before copy."
+    },
+    {
+      "id": "AB-CLOCK-2",
+      "path": "scripts/meet-writer-paste-diagnostic.mjs",
+      "line": 19,
+      "actual": "No closed A/B execution profile: default2 modes, profile option, missing history flag, fixture override, max420000 and optional UTC expiry Infinity all remain usable. Actual extracted source accepted3 configurations outside the proposed A/B contract. Timer starts only after inventory+preview; callback requests non-awaited closes and finally awaits may hang.",
+      "required": "A separate closed A/B allocation must require canonical/default-only/profilefalse/historytrue, <=150000ms and explicit bounded UTC expiry; one initial clock/supervisor must cover preflight/server/browser/data/history/audit/cleanup, retain partial failure and stop own child tree. Legacy diagnostics may remain separate; no automatic extra B/A pair under current root scope."
+    },
+    {
+      "id": "AB-RUNTIME-IDENTITY-3",
+      "path": "scripts/meet-writer-paste-diagnostic.mjs",
+      "line": 23,
+      "actual": "Measurement records pre-run filesystem inventory only. It does not require the successful materialization receipt/candidateMetadata/root qualification SHA, recheck closure after run, or prove actual browser/worker2WASM responses equal the intended qualified A/B roles. A partial/private wrong directory with index.html is not fail-closed as an A/B candidate.",
+      "required": "Bind successful complete private-variant receipt and exact root qualification/whole closure to run; prove actual2WASM loaded bytes/roles before input, preserve strict post-run identity and no external substitution. No incomplete copy/different .local output may become a measured B."
+    }
+  ],
+  "boundedPureCountercases": [
+    {
+      "path": "configuration-countercases.json",
+      "sha256": "8e401782cf4472876e1c5a174ec9a0c8f55f08c92920a942bc21cda1876e26db",
+      "actualRejected": 0,
+      "actualAcceptedOutsideAB": 3,
+      "scope": "Exact actual config source projection with mocked inventory, no app code execution."
+    },
+    {
+      "path": "timer-countercase.json",
+      "sha256": "07ef6cb61b9a94f5f1687140b621c291aebd34f281b4aab632382ac026349d8b",
+      "scope": "Mock callbacks only; no real browser/server/timer/process shutdown."
+    }
+  ],
+  "sourcePositives": [
+    "localDirectory and recursive inventory reject output/baseline links; new target refuses overwrite; filenames/non-WASM payload equality is checked after copy; no tracked vendor/install/source edit command exists.",
+    "One root-controlled artifact acquisition/ABI qualification is already available separately; no second GET or producer is needed.",
+    "Existing fixture/data/history/SaveAs/fresh-context code and pixel audit remain preparatory; pixel counts are explicitly not OCR/functional/visual readiness proof."
+  ],
+  "limits": [
+    "No variant/candidate copy, materializeKernelAB invocation, app/browser/server/clipboard/SDK/WASM/native/build/producer/GET/network execution.",
+    "Root actual speedup remains NOT RUN. The helper cannot turn ABI/test proof or boolean fields into application performance acceptance.",
+    "Source-only findings apply to e7. Await one author correction freeze under existing ownership; no competing implementation."
+  ],
+  "cleanup": {
+    "pureCommandsComplete": true,
+    "appBrowserCaptureHostResourcesStarted": false
+  }
+}
