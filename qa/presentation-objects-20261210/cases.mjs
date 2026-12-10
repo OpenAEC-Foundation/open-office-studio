@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { sha } from './oracle.mjs';
 import { keyboardPolicy, validateBrowserPlatform } from './authority.mjs';
+import { legacyTextFocus } from './legacy-focus.mjs';
 
 /** Host-only boundary mock. No document/model/API mutation and no OS clipboard. */
 export function clipboardSandbox(){
@@ -43,7 +44,9 @@ export async function runCases({browser,origin,route,fixture,replacement,out,ora
   const reimport=async(label,state)=>{await fresh(state.bytes,label+'.pptx');const again=await checkpoint(label+'-fresh-reimport',state.inspection);record(label+' fresh browser context and downloaded PPTX preserve drawing/media');return again;};
   async function selectTextA(){
     const b=await canvas().boundingBox();assert(b&&b.width>300);const x=b.width*1600000/12191999,y=b.height*950000/6858000;await canvas().dblclick({position:{x,y}});
-    assert(await page.evaluate(()=>{const e=document.activeElement;return e?.tagName==='TEXTAREA'&&!e.dataset.testid&&e.style.pointerEvents==='none'&&!!e.closest('.office-presentatie');}),'Actual hidden slide textarea must receive focus through pointer');
+    report.focusObservations??=[];
+    try{await page.waitForFunction(legacyTextFocus,{readyOnly:true},{timeout:2000});}
+    finally{report.focusObservations.push(await page.evaluate(legacyTextFocus,{}));}
     await page.keyboard.press(keys.storyStart);await page.keyboard.press(keys.storySelectionEnd);
   }
   const dialog=async(title)=>{await tab('Arrange');await page.getByRole('button',{name:title,exact:true}).click();const d=page.getByRole('dialog',{name:title,exact:true});await d.waitFor();return d;};
@@ -53,7 +56,7 @@ export async function runCases({browser,origin,route,fixture,replacement,out,ora
   async function history(label,key,expected){await focusBlank();await page.keyboard.press(key);return checkpoint(label,expected);}
   try{
     const source=oracle.inspect(fixture);await fresh(fixture,'Object-fixture.pptx');const baseline=await checkpoint('preflight-import-save',source);await reimport('preflight',baseline);
-    await selectTextA();await page.keyboard.insertText('ALPHA BRAVO Q');const edited=structuredClone(source);oracle.byName(edited.slides[0],'Shape A').text='ALPHA BRAVO Q';oracle.byName(edited.slides[0],'Shape A').bold=Array.from('ALPHA BRAVO Q',()=>true);
+    await selectTextA();await page.keyboard.press('Q');const edited=structuredClone(source);oracle.byName(edited.slides[0],'Shape A').text='Q';oracle.byName(edited.slides[0],'Shape A').bold=[true];
     // The full target XML text and the four unedited drawing/media controls are mandatory.
     const e=await checkpoint('preflight-real-pointer-keyboard-edit',edited);await selectTextA();await page.keyboard.press('ControlOrMeta+z');await checkpoint('preflight-undo',source);await selectTextA();await page.keyboard.press('ControlOrMeta+y');await checkpoint('preflight-redo',edited);await reimport('preflight-edited',e);
     // A separate fresh fixture keeps text history independent of structural reload actions.

@@ -75,5 +75,21 @@
       }
     },
     "limit": "Browser source-derived mapping only; no physical Mac keyboard or native platform acceptance."
+  },
+  "legacyInputQualification": {
+    "module": "chunk-MCMFIO5A.js",
+    "sha256": "e3c0950a4c3b1f03dcf8b67fa0cff523c24ce8722812251c97788e842fcbb85d",
+    "actualProductSelection": "src/editors.tsx PptxEditor legacySyncApi",
+    "fragments": [
+      "ref:Oe,style:_.stage,tabIndex:0,role:\"application\"",
+      "onKeyDown:Vs,onFocus:()=>_r(true)",
+      "Oe.current?.focus(),t.preventDefault();",
+      "if(t.key===\"Home\"){if(C||t.ctrlKey)return {position:0,lineIndex:0}",
+      "if(t.key===\"End\"){if(C||t.ctrlKey)return {position:c,lineIndex:Math.max(0,y.length-1)}",
+      "if(fs(t)){m!==y&&l.deleteText(o.storyId,m,y),l.insertText(o.storyId,m,t.key,Bn.current);"
+    ],
+    "preflight": "One actual Q keydown replaces full story; one genuine input step before Undo/Redo. No insertText/beforeinput expectation for a noneditable DIV.",
+    "focus": "Exact canvas-owned DIV role=application plus Shape A dashed text-edit bounds; passive bounded wait/receipt only.",
+    "historicalWorkerQualifier": "keyboardQualification/xn remains historical worker source evidence; actual legacy Home/End fragments above are additionally required."
   }
 }
