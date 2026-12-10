@@ -1,0 +1,1481 @@
+{
+  "total_count": 3,
+  "jobs": [
+    {
+      "id": 149061756120,
+      "run_id": 48520507938,
+      "workflow_name": "Kantooromgeving controleren en bouwen",
+      "head_branch": "codex/integration-fixes-20261210",
+      "run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/runs/48520507938",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVRiTGs8AAAAitMXk2A",
+      "head_sha": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+      "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/jobs/149061756120",
+      "html_url": "https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/48520507938/job/149061756120",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-10T10:00:54Z",
+      "started_at": "2026-12-10T10:00:57Z",
+      "completed_at": "2026-12-10T10:23:37Z",
+      "name": "desktop (macos-latest)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T10:00:58Z",
+          "completed_at": "2026-12-10T10:01:00Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T10:01:00Z",
+          "completed_at": "2026-12-10T10:01:09Z"
+        },
+        {
+          "name": "Check manual QA source and full cleanup reserve",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T10:01:09Z",
+          "completed_at": "2026-12-10T10:01:10Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T10:01:10Z",
+          "completed_at": "2026-12-10T10:01:11Z"
+        },
+        {
+          "name": "Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T10:01:11Z",
+          "completed_at": "2026-12-10T10:01:13Z"
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@stable",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-10T10:01:13Z",
+          "completed_at": "2026-12-10T10:01:19Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-10T10:01:19Z",
+          "completed_at": "2026-12-10T10:01:19Z"
+        },
+        {
+          "name": "Linux-bouwafhankelijkheden",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-12-10T10:01:19Z",
+          "completed_at": "2026-12-10T10:01:19Z"
+        },
+        {
+          "name": "Conversieruntime installeren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-10T10:01:19Z",
+          "completed_at": "2026-12-10T10:01:19Z"
+        },
+        {
+          "name": "Run pnpm install --frozen-lockfile",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-10T10:01:19Z",
+          "completed_at": "2026-12-10T10:01:30Z"
+        },
+        {
+          "name": "Lettertypencache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-10T10:01:30Z",
+          "completed_at": "2026-12-10T10:01:32Z"
+        },
+        {
+          "name": "Run node scripts/haal-lettertypen.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-10T10:01:32Z",
+          "completed_at": "2026-12-10T10:01:32Z"
+        },
+        {
+          "name": "Woordenboekencache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-10T10:01:32Z",
+          "completed_at": "2026-12-10T10:01:33Z"
+        },
+        {
+          "name": "Run node scripts/haal-woordenboeken.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-10T10:01:33Z",
+          "completed_at": "2026-12-10T10:01:34Z"
+        },
+        {
+          "name": "Run cargo test --manifest-path src/spelling/rust/Cargo.toml --locked --lib",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-10T10:01:34Z",
+          "completed_at": "2026-12-10T10:01:40Z"
+        },
+        {
+          "name": "Run node scripts/bouw-spelling-wasm.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-10T10:01:40Z",
+          "completed_at": "2026-12-10T10:01:46Z"
+        },
+        {
+          "name": "Run pnpm versie:check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-10T10:01:46Z",
+          "completed_at": "2026-12-10T10:01:47Z"
+        },
+        {
+          "name": "Fetch encryption test fixtures",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 18,
+          "started_at": "2026-12-10T10:01:47Z",
+          "completed_at": "2026-12-10T10:01:47Z"
+        },
+        {
+          "name": "Fetch pinned database test fixtures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-10T10:01:47Z",
+          "completed_at": "2026-12-10T10:01:47Z"
+        },
+        {
+          "name": "Build the native OpenDocument test adapter",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 20,
+          "started_at": "2026-12-10T10:01:47Z",
+          "completed_at": "2026-12-10T10:01:47Z"
+        },
+        {
+          "name": "Run editor tests including native OpenDocument round trips",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 21,
+          "started_at": "2026-12-10T10:01:47Z",
+          "completed_at": "2026-12-10T10:01:47Z"
+        },
+        {
+          "name": "Verify the two external import regressions on this platform",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-10T10:01:47Z",
+          "completed_at": "2026-12-10T10:01:51Z"
+        },
+        {
+          "name": "Independently recalculate published spreadsheet fixtures",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 23,
+          "started_at": "2026-12-10T10:01:51Z",
+          "completed_at": "2026-12-10T10:01:51Z"
+        },
+        {
+          "name": "Validate the edited ODF files against the OASIS schemas",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 24,
+          "started_at": "2026-12-10T10:01:51Z",
+          "completed_at": "2026-12-10T10:01:51Z"
+        },
+        {
+          "name": "Check Database Studio parser and native core",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 25,
+          "started_at": "2026-12-10T10:01:51Z",
+          "completed_at": "2026-12-10T10:01:51Z"
+        },
+        {
+          "name": "Run python -m unittest discover -s tests -v",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 26,
+          "started_at": "2026-12-10T10:01:51Z",
+          "completed_at": "2026-12-10T10:01:51Z"
+        },
+        {
+          "name": "Run node scripts/test-kantoor-engines.mjs",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 27,
+          "started_at": "2026-12-10T10:01:51Z",
+          "completed_at": "2026-12-10T10:01:51Z"
+        },
+        {
+          "name": "Run pnpm test:opdrachten",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 28,
+          "started_at": "2026-12-10T10:01:51Z",
+          "completed_at": "2026-12-10T10:01:51Z"
+        },
+        {
+          "name": "Experimenteel IFCX-bewaarvoorstel controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 29,
+          "started_at": "2026-12-10T10:01:51Z",
+          "completed_at": "2026-12-10T10:01:51Z"
+        },
+        {
+          "name": "Windows-loader voorbereiden",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 30,
+          "started_at": "2026-12-10T10:01:51Z",
+          "completed_at": "2026-12-10T10:01:51Z"
+        },
+        {
+          "name": "Linux-pakket bouwen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 31,
+          "started_at": "2026-12-10T10:01:51Z",
+          "completed_at": "2026-12-10T10:01:51Z"
+        },
+        {
+          "name": "Windows-pakket bouwen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 32,
+          "started_at": "2026-12-10T10:01:51Z",
+          "completed_at": "2026-12-10T10:01:51Z"
+        },
+        {
+          "name": "macOS-pakket bouwen",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33,
+          "started_at": "2026-12-10T10:01:51Z",
+          "completed_at": "2026-12-10T10:16:23Z"
+        },
+        {
+          "name": "Chromium voor offline Writer-opslag",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 34,
+          "started_at": "2026-12-10T10:16:23Z",
+          "completed_at": "2026-12-10T10:16:23Z"
+        },
+        {
+          "name": "Writer werkelijk offline bewerken, opslaan en heropenen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 35,
+          "started_at": "2026-12-10T10:16:23Z",
+          "completed_at": "2026-12-10T10:16:23Z"
+        },
+        {
+          "name": "Native document-link path regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 36,
+          "started_at": "2026-12-10T10:16:23Z",
+          "completed_at": "2026-12-10T10:20:18Z"
+        },
+        {
+          "name": "Verify the packaged database parser on this platform",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 37,
+          "started_at": "2026-12-10T10:20:18Z",
+          "completed_at": "2026-12-10T10:20:20Z"
+        },
+        {
+          "name": "Run cargo test --manifest-path src-tauri/Cargo.toml --locked",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 38,
+          "started_at": "2026-12-10T10:20:20Z",
+          "completed_at": "2026-12-10T10:20:43Z"
+        },
+        {
+          "name": "ODF, oudere formaten en PDF werkelijk converteren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 39,
+          "started_at": "2026-12-10T10:20:43Z",
+          "completed_at": "2026-12-10T10:20:43Z"
+        },
+        {
+          "name": "Geconverteerde inhoud onafhankelijk controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 40,
+          "started_at": "2026-12-10T10:20:43Z",
+          "completed_at": "2026-12-10T10:20:43Z"
+        },
+        {
+          "name": "Werkelijke macOS-bundelidentiteit en handtekening vastleggen",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 41,
+          "started_at": "2026-12-10T10:20:43Z",
+          "completed_at": "2026-12-10T10:20:48Z"
+        },
+        {
+          "name": "Bestandskoppelingen in de gebouwde macOS-app controleren",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 42,
+          "started_at": "2026-12-10T10:20:48Z",
+          "completed_at": "2026-12-10T10:20:49Z"
+        },
+        {
+          "name": "Bestanden native via macOS openen bij starten en in de draaiende app",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 43,
+          "started_at": "2026-12-10T10:20:49Z",
+          "completed_at": "2026-12-10T10:23:21Z"
+        },
+        {
+          "name": "Linux-installers werkelijk uitpakken en controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 44,
+          "started_at": "2026-12-10T10:23:21Z",
+          "completed_at": "2026-12-10T10:23:21Z"
+        },
+        {
+          "name": "Windows-installer werkelijk uitpakken en controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 45,
+          "started_at": "2026-12-10T10:23:21Z",
+          "completed_at": "2026-12-10T10:23:21Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 46,
+          "started_at": "2026-12-10T10:23:21Z",
+          "completed_at": "2026-12-10T10:23:27Z"
+        },
+        {
+          "name": "Pakketrapport bewaren",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 47,
+          "started_at": "2026-12-10T10:23:27Z",
+          "completed_at": "2026-12-10T10:23:29Z"
+        },
+        {
+          "name": "Native Linux Writer edit, save and full application reopen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 48,
+          "started_at": "2026-12-10T10:23:29Z",
+          "completed_at": "2026-12-10T10:23:29Z"
+        },
+        {
+          "name": "Check native Presentation title saves and Writer first paint",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 49,
+          "started_at": "2026-12-10T10:23:29Z",
+          "completed_at": "2026-12-10T10:23:29Z"
+        },
+        {
+          "name": "Verify the installed Office MCP server",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 50,
+          "started_at": "2026-12-10T10:23:29Z",
+          "completed_at": "2026-12-10T10:23:29Z"
+        },
+        {
+          "name": "Preserve actual native Linux roundtrip proof",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 51,
+          "started_at": "2026-12-10T10:23:29Z",
+          "completed_at": "2026-12-10T10:23:29Z"
+        },
+        {
+          "name": "Post Woordenboekencache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 97,
+          "started_at": "2026-12-10T10:23:29Z",
+          "completed_at": "2026-12-10T10:23:29Z"
+        },
+        {
+          "name": "Post Lettertypencache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 98,
+          "started_at": "2026-12-10T10:23:29Z",
+          "completed_at": "2026-12-10T10:23:30Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 99,
+          "started_at": "2026-12-10T10:23:30Z",
+          "completed_at": "2026-12-10T10:23:30Z"
+        },
+        {
+          "name": "Post Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 100,
+          "started_at": "2026-12-10T10:23:30Z",
+          "completed_at": "2026-12-10T10:23:30Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 101,
+          "started_at": "2026-12-10T10:23:30Z",
+          "completed_at": "2026-12-10T10:23:31Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 102,
+          "started_at": "2026-12-10T10:23:31Z",
+          "completed_at": "2026-12-10T10:23:31Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 103,
+          "started_at": "2026-12-10T10:23:31Z",
+          "completed_at": "2026-12-10T10:23:35Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/check-runs/149061756120",
+      "labels": [
+        "macos-latest"
+      ],
+      "runner_id": 1000217519,
+      "runner_name": "GitHub Actions 1000217519",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149061756748,
+      "run_id": 48520507938,
+      "workflow_name": "Kantooromgeving controleren en bouwen",
+      "head_branch": "codex/integration-fixes-20261210",
+      "run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/runs/48520507938",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVRiTGs8AAAAitMXnTA",
+      "head_sha": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+      "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/jobs/149061756748",
+      "html_url": "https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/48520507938/job/149061756748",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-10T10:00:54Z",
+      "started_at": "2026-12-10T10:00:56Z",
+      "completed_at": "2026-12-10T10:13:04Z",
+      "name": "desktop (windows-latest)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T10:00:57Z",
+          "completed_at": "2026-12-10T10:00:59Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T10:00:59Z",
+          "completed_at": "2026-12-10T10:01:09Z"
+        },
+        {
+          "name": "Check manual QA source and full cleanup reserve",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T10:01:09Z",
+          "completed_at": "2026-12-10T10:01:12Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T10:01:12Z",
+          "completed_at": "2026-12-10T10:01:17Z"
+        },
+        {
+          "name": "Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T10:01:17Z",
+          "completed_at": "2026-12-10T10:01:19Z"
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@stable",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-10T10:01:19Z",
+          "completed_at": "2026-12-10T10:01:28Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-10T10:01:28Z",
+          "completed_at": "2026-12-10T10:01:28Z"
+        },
+        {
+          "name": "Linux-bouwafhankelijkheden",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-12-10T10:01:28Z",
+          "completed_at": "2026-12-10T10:01:28Z"
+        },
+        {
+          "name": "Conversieruntime installeren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-10T10:01:28Z",
+          "completed_at": "2026-12-10T10:01:28Z"
+        },
+        {
+          "name": "Run pnpm install --frozen-lockfile",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-10T10:01:28Z",
+          "completed_at": "2026-12-10T10:01:35Z"
+        },
+        {
+          "name": "Lettertypencache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-10T10:01:35Z",
+          "completed_at": "2026-12-10T10:01:36Z"
+        },
+        {
+          "name": "Run node scripts/haal-lettertypen.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-10T10:01:36Z",
+          "completed_at": "2026-12-10T10:01:36Z"
+        },
+        {
+          "name": "Woordenboekencache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-10T10:01:36Z",
+          "completed_at": "2026-12-10T10:01:37Z"
+        },
+        {
+          "name": "Run node scripts/haal-woordenboeken.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-10T10:01:37Z",
+          "completed_at": "2026-12-10T10:01:38Z"
+        },
+        {
+          "name": "Run cargo test --manifest-path src/spelling/rust/Cargo.toml --locked --lib",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-10T10:01:38Z",
+          "completed_at": "2026-12-10T10:01:54Z"
+        },
+        {
+          "name": "Run node scripts/bouw-spelling-wasm.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-10T10:01:54Z",
+          "completed_at": "2026-12-10T10:02:04Z"
+        },
+        {
+          "name": "Run pnpm versie:check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-10T10:02:04Z",
+          "completed_at": "2026-12-10T10:02:04Z"
+        },
+        {
+          "name": "Fetch encryption test fixtures",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 18,
+          "started_at": "2026-12-10T10:02:04Z",
+          "completed_at": "2026-12-10T10:02:04Z"
+        },
+        {
+          "name": "Fetch pinned database test fixtures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-10T10:02:04Z",
+          "completed_at": "2026-12-10T10:02:05Z"
+        },
+        {
+          "name": "Build the native OpenDocument test adapter",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 20,
+          "started_at": "2026-12-10T10:02:05Z",
+          "completed_at": "2026-12-10T10:02:05Z"
+        },
+        {
+          "name": "Run editor tests including native OpenDocument round trips",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 21,
+          "started_at": "2026-12-10T10:02:05Z",
+          "completed_at": "2026-12-10T10:02:05Z"
+        },
+        {
+          "name": "Verify the two external import regressions on this platform",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-10T10:02:05Z",
+          "completed_at": "2026-12-10T10:02:09Z"
+        },
+        {
+          "name": "Independently recalculate published spreadsheet fixtures",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 23,
+          "started_at": "2026-12-10T10:02:09Z",
+          "completed_at": "2026-12-10T10:02:09Z"
+        },
+        {
+          "name": "Validate the edited ODF files against the OASIS schemas",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 24,
+          "started_at": "2026-12-10T10:02:09Z",
+          "completed_at": "2026-12-10T10:02:09Z"
+        },
+        {
+          "name": "Check Database Studio parser and native core",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 25,
+          "started_at": "2026-12-10T10:02:09Z",
+          "completed_at": "2026-12-10T10:02:09Z"
+        },
+        {
+          "name": "Run python -m unittest discover -s tests -v",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 26,
+          "started_at": "2026-12-10T10:02:09Z",
+          "completed_at": "2026-12-10T10:02:09Z"
+        },
+        {
+          "name": "Run node scripts/test-kantoor-engines.mjs",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 27,
+          "started_at": "2026-12-10T10:02:09Z",
+          "completed_at": "2026-12-10T10:02:09Z"
+        },
+        {
+          "name": "Run pnpm test:opdrachten",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 28,
+          "started_at": "2026-12-10T10:02:09Z",
+          "completed_at": "2026-12-10T10:02:09Z"
+        },
+        {
+          "name": "Experimenteel IFCX-bewaarvoorstel controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 29,
+          "started_at": "2026-12-10T10:02:09Z",
+          "completed_at": "2026-12-10T10:02:09Z"
+        },
+        {
+          "name": "Windows-loader voorbereiden",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30,
+          "started_at": "2026-12-10T10:02:09Z",
+          "completed_at": "2026-12-10T10:02:32Z"
+        },
+        {
+          "name": "Linux-pakket bouwen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 31,
+          "started_at": "2026-12-10T10:02:32Z",
+          "completed_at": "2026-12-10T10:02:32Z"
+        },
+        {
+          "name": "Windows-pakket bouwen",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-12-10T10:02:32Z",
+          "completed_at": "2026-12-10T10:10:57Z"
+        },
+        {
+          "name": "macOS-pakket bouwen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 33,
+          "started_at": "2026-12-10T10:10:57Z",
+          "completed_at": "2026-12-10T10:10:57Z"
+        },
+        {
+          "name": "Chromium voor offline Writer-opslag",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 34,
+          "started_at": "2026-12-10T10:10:57Z",
+          "completed_at": "2026-12-10T10:10:57Z"
+        },
+        {
+          "name": "Writer werkelijk offline bewerken, opslaan en heropenen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 35,
+          "started_at": "2026-12-10T10:10:57Z",
+          "completed_at": "2026-12-10T10:10:57Z"
+        },
+        {
+          "name": "Native document-link path regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 36,
+          "started_at": "2026-12-10T10:10:57Z",
+          "completed_at": "2026-12-10T10:12:48Z"
+        },
+        {
+          "name": "Verify the packaged database parser on this platform",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 37,
+          "started_at": "2026-12-10T10:12:48Z",
+          "completed_at": "2026-12-10T10:12:48Z"
+        },
+        {
+          "name": "Run cargo test --manifest-path src-tauri/Cargo.toml --locked",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 38,
+          "started_at": "2026-12-10T10:12:48Z",
+          "completed_at": "2026-12-10T10:12:52Z"
+        },
+        {
+          "name": "ODF, oudere formaten en PDF werkelijk converteren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 39,
+          "started_at": "2026-12-10T10:12:52Z",
+          "completed_at": "2026-12-10T10:12:52Z"
+        },
+        {
+          "name": "Geconverteerde inhoud onafhankelijk controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 40,
+          "started_at": "2026-12-10T10:12:52Z",
+          "completed_at": "2026-12-10T10:12:52Z"
+        },
+        {
+          "name": "Werkelijke macOS-bundelidentiteit en handtekening vastleggen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 41,
+          "started_at": "2026-12-10T10:12:52Z",
+          "completed_at": "2026-12-10T10:12:52Z"
+        },
+        {
+          "name": "Bestandskoppelingen in de gebouwde macOS-app controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 42,
+          "started_at": "2026-12-10T10:12:52Z",
+          "completed_at": "2026-12-10T10:12:52Z"
+        },
+        {
+          "name": "Bestanden native via macOS openen bij starten en in de draaiende app",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 43,
+          "started_at": "2026-12-10T10:12:52Z",
+          "completed_at": "2026-12-10T10:12:52Z"
+        },
+        {
+          "name": "Linux-installers werkelijk uitpakken en controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 44,
+          "started_at": "2026-12-10T10:12:52Z",
+          "completed_at": "2026-12-10T10:12:52Z"
+        },
+        {
+          "name": "Windows-installer werkelijk uitpakken en controleren",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 45,
+          "started_at": "2026-12-10T10:12:52Z",
+          "completed_at": "2026-12-10T10:12:57Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 46,
+          "started_at": "2026-12-10T10:12:57Z",
+          "completed_at": "2026-12-10T10:12:59Z"
+        },
+        {
+          "name": "Pakketrapport bewaren",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 47,
+          "started_at": "2026-12-10T10:12:59Z",
+          "completed_at": "2026-12-10T10:13:00Z"
+        },
+        {
+          "name": "Native Linux Writer edit, save and full application reopen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 48,
+          "started_at": "2026-12-10T10:13:00Z",
+          "completed_at": "2026-12-10T10:13:00Z"
+        },
+        {
+          "name": "Check native Presentation title saves and Writer first paint",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 49,
+          "started_at": "2026-12-10T10:13:00Z",
+          "completed_at": "2026-12-10T10:13:00Z"
+        },
+        {
+          "name": "Verify the installed Office MCP server",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 50,
+          "started_at": "2026-12-10T10:13:00Z",
+          "completed_at": "2026-12-10T10:13:00Z"
+        },
+        {
+          "name": "Preserve actual native Linux roundtrip proof",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 51,
+          "started_at": "2026-12-10T10:13:00Z",
+          "completed_at": "2026-12-10T10:13:00Z"
+        },
+        {
+          "name": "Post Woordenboekencache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 97,
+          "started_at": "2026-12-10T10:13:00Z",
+          "completed_at": "2026-12-10T10:13:01Z"
+        },
+        {
+          "name": "Post Lettertypencache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 98,
+          "started_at": "2026-12-10T10:13:01Z",
+          "completed_at": "2026-12-10T10:13:01Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 99,
+          "started_at": "2026-12-10T10:13:01Z",
+          "completed_at": "2026-12-10T10:13:01Z"
+        },
+        {
+          "name": "Post Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 100,
+          "started_at": "2026-12-10T10:13:01Z",
+          "completed_at": "2026-12-10T10:13:01Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 101,
+          "started_at": "2026-12-10T10:13:01Z",
+          "completed_at": "2026-12-10T10:13:01Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 102,
+          "started_at": "2026-12-10T10:13:01Z",
+          "completed_at": "2026-12-10T10:13:03Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 103,
+          "started_at": "2026-12-10T10:13:03Z",
+          "completed_at": "2026-12-10T10:13:03Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/check-runs/149061756748",
+      "labels": [
+        "windows-latest"
+      ],
+      "runner_id": 1000217521,
+      "runner_name": "GitHub Actions 1000217521",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149061756918,
+      "run_id": 48520507938,
+      "workflow_name": "Kantooromgeving controleren en bouwen",
+      "head_branch": "codex/integration-fixes-20261210",
+      "run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/runs/48520507938",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVRiTGs8AAAAitMXn9g",
+      "head_sha": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+      "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/jobs/149061756918",
+      "html_url": "https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/48520507938/job/149061756918",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-10T10:00:54Z",
+      "started_at": "2026-12-10T10:00:57Z",
+      "completed_at": "2026-12-10T10:25:35Z",
+      "name": "desktop (ubuntu-22.04)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T10:00:58Z",
+          "completed_at": "2026-12-10T10:01:00Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T10:01:00Z",
+          "completed_at": "2026-12-10T10:01:06Z"
+        },
+        {
+          "name": "Check manual QA source and full cleanup reserve",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T10:01:06Z",
+          "completed_at": "2026-12-10T10:01:07Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T10:01:07Z",
+          "completed_at": "2026-12-10T10:01:08Z"
+        },
+        {
+          "name": "Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T10:01:08Z",
+          "completed_at": "2026-12-10T10:01:09Z"
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@stable",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-10T10:01:09Z",
+          "completed_at": "2026-12-10T10:01:12Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-10T10:01:12Z",
+          "completed_at": "2026-12-10T10:01:12Z"
+        },
+        {
+          "name": "Linux-bouwafhankelijkheden",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-10T10:01:12Z",
+          "completed_at": "2026-12-10T10:01:33Z"
+        },
+        {
+          "name": "Conversieruntime installeren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-10T10:01:33Z",
+          "completed_at": "2026-12-10T10:01:33Z"
+        },
+        {
+          "name": "Run pnpm install --frozen-lockfile",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-10T10:01:33Z",
+          "completed_at": "2026-12-10T10:01:37Z"
+        },
+        {
+          "name": "Lettertypencache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-10T10:01:37Z",
+          "completed_at": "2026-12-10T10:01:44Z"
+        },
+        {
+          "name": "Run node scripts/haal-lettertypen.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-10T10:01:44Z",
+          "completed_at": "2026-12-10T10:01:44Z"
+        },
+        {
+          "name": "Woordenboekencache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-10T10:01:44Z",
+          "completed_at": "2026-12-10T10:01:45Z"
+        },
+        {
+          "name": "Run node scripts/haal-woordenboeken.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-10T10:01:45Z",
+          "completed_at": "2026-12-10T10:01:45Z"
+        },
+        {
+          "name": "Run cargo test --manifest-path src/spelling/rust/Cargo.toml --locked --lib",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-10T10:01:45Z",
+          "completed_at": "2026-12-10T10:01:47Z"
+        },
+        {
+          "name": "Run node scripts/bouw-spelling-wasm.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-10T10:01:47Z",
+          "completed_at": "2026-12-10T10:01:53Z"
+        },
+        {
+          "name": "Run pnpm versie:check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-10T10:01:53Z",
+          "completed_at": "2026-12-10T10:01:53Z"
+        },
+        {
+          "name": "Fetch encryption test fixtures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-10T10:01:53Z",
+          "completed_at": "2026-12-10T10:01:54Z"
+        },
+        {
+          "name": "Fetch pinned database test fixtures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-10T10:01:54Z",
+          "completed_at": "2026-12-10T10:01:54Z"
+        },
+        {
+          "name": "Build the native OpenDocument test adapter",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-10T10:01:54Z",
+          "completed_at": "2026-12-10T10:02:28Z"
+        },
+        {
+          "name": "Run editor tests including native OpenDocument round trips",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-10T10:02:28Z",
+          "completed_at": "2026-12-10T10:07:08Z"
+        },
+        {
+          "name": "Verify the two external import regressions on this platform",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 22,
+          "started_at": "2026-12-10T10:07:08Z",
+          "completed_at": "2026-12-10T10:07:08Z"
+        },
+        {
+          "name": "Independently recalculate published spreadsheet fixtures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-10T10:07:08Z",
+          "completed_at": "2026-12-10T10:07:11Z"
+        },
+        {
+          "name": "Validate the edited ODF files against the OASIS schemas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-10T10:07:11Z",
+          "completed_at": "2026-12-10T10:07:13Z"
+        },
+        {
+          "name": "Check Database Studio parser and native core",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-10T10:07:13Z",
+          "completed_at": "2026-12-10T10:09:28Z"
+        },
+        {
+          "name": "Run python -m unittest discover -s tests -v",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-12-10T10:09:28Z",
+          "completed_at": "2026-12-10T10:09:29Z"
+        },
+        {
+          "name": "Run node scripts/test-kantoor-engines.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-10T10:09:29Z",
+          "completed_at": "2026-12-10T10:09:29Z"
+        },
+        {
+          "name": "Run pnpm test:opdrachten",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-12-10T10:09:29Z",
+          "completed_at": "2026-12-10T10:09:37Z"
+        },
+        {
+          "name": "Experimenteel IFCX-bewaarvoorstel controleren",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-12-10T10:09:37Z",
+          "completed_at": "2026-12-10T10:09:37Z"
+        },
+        {
+          "name": "Windows-loader voorbereiden",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 30,
+          "started_at": "2026-12-10T10:09:37Z",
+          "completed_at": "2026-12-10T10:09:37Z"
+        },
+        {
+          "name": "Linux-pakket bouwen",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-10T10:09:37Z",
+          "completed_at": "2026-12-10T10:19:49Z"
+        },
+        {
+          "name": "Windows-pakket bouwen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 32,
+          "started_at": "2026-12-10T10:19:49Z",
+          "completed_at": "2026-12-10T10:19:49Z"
+        },
+        {
+          "name": "macOS-pakket bouwen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 33,
+          "started_at": "2026-12-10T10:19:49Z",
+          "completed_at": "2026-12-10T10:19:49Z"
+        },
+        {
+          "name": "Chromium voor offline Writer-opslag",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 34,
+          "started_at": "2026-12-10T10:19:49Z",
+          "completed_at": "2026-12-10T10:20:06Z"
+        },
+        {
+          "name": "Writer werkelijk offline bewerken, opslaan en heropenen",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 35,
+          "started_at": "2026-12-10T10:20:06Z",
+          "completed_at": "2026-12-10T10:21:25Z"
+        },
+        {
+          "name": "Native document-link path regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 36,
+          "started_at": "2026-12-10T10:21:25Z",
+          "completed_at": "2026-12-10T10:22:40Z"
+        },
+        {
+          "name": "Verify the packaged database parser on this platform",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 37,
+          "started_at": "2026-12-10T10:22:40Z",
+          "completed_at": "2026-12-10T10:22:41Z"
+        },
+        {
+          "name": "Run cargo test --manifest-path src-tauri/Cargo.toml --locked",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 38,
+          "started_at": "2026-12-10T10:22:41Z",
+          "completed_at": "2026-12-10T10:22:49Z"
+        },
+        {
+          "name": "ODF, oudere formaten en PDF werkelijk converteren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 39,
+          "started_at": "2026-12-10T10:22:49Z",
+          "completed_at": "2026-12-10T10:22:49Z"
+        },
+        {
+          "name": "Geconverteerde inhoud onafhankelijk controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 40,
+          "started_at": "2026-12-10T10:22:49Z",
+          "completed_at": "2026-12-10T10:22:49Z"
+        },
+        {
+          "name": "Werkelijke macOS-bundelidentiteit en handtekening vastleggen",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 41,
+          "started_at": "2026-12-10T10:22:49Z",
+          "completed_at": "2026-12-10T10:22:49Z"
+        },
+        {
+          "name": "Bestandskoppelingen in de gebouwde macOS-app controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 42,
+          "started_at": "2026-12-10T10:22:49Z",
+          "completed_at": "2026-12-10T10:22:49Z"
+        },
+        {
+          "name": "Bestanden native via macOS openen bij starten en in de draaiende app",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 43,
+          "started_at": "2026-12-10T10:22:49Z",
+          "completed_at": "2026-12-10T10:22:49Z"
+        },
+        {
+          "name": "Linux-installers werkelijk uitpakken en controleren",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 44,
+          "started_at": "2026-12-10T10:22:49Z",
+          "completed_at": "2026-12-10T10:22:50Z"
+        },
+        {
+          "name": "Windows-installer werkelijk uitpakken en controleren",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 45,
+          "started_at": "2026-12-10T10:22:50Z",
+          "completed_at": "2026-12-10T10:22:50Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 46,
+          "started_at": "2026-12-10T10:22:50Z",
+          "completed_at": "2026-12-10T10:22:58Z"
+        },
+        {
+          "name": "Pakketrapport bewaren",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 47,
+          "started_at": "2026-12-10T10:22:58Z",
+          "completed_at": "2026-12-10T10:23:00Z"
+        },
+        {
+          "name": "Native Linux Writer edit, save and full application reopen",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 48,
+          "started_at": "2026-12-10T10:23:00Z",
+          "completed_at": "2026-12-10T10:23:42Z"
+        },
+        {
+          "name": "Check native Presentation title saves and Writer first paint",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 49,
+          "started_at": "2026-12-10T10:23:42Z",
+          "completed_at": "2026-12-10T10:25:30Z"
+        },
+        {
+          "name": "Verify the installed Office MCP server",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 50,
+          "started_at": "2026-12-10T10:25:30Z",
+          "completed_at": "2026-12-10T10:25:30Z"
+        },
+        {
+          "name": "Preserve actual native Linux roundtrip proof",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 51,
+          "started_at": "2026-12-10T10:25:30Z",
+          "completed_at": "2026-12-10T10:25:32Z"
+        },
+        {
+          "name": "Post Woordenboekencache",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 97,
+          "started_at": "2026-12-10T10:25:32Z",
+          "completed_at": "2026-12-10T10:25:32Z"
+        },
+        {
+          "name": "Post Lettertypencache",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 98,
+          "started_at": "2026-12-10T10:25:32Z",
+          "completed_at": "2026-12-10T10:25:32Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 99,
+          "started_at": "2026-12-10T10:25:32Z",
+          "completed_at": "2026-12-10T10:25:32Z"
+        },
+        {
+          "name": "Post Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 100,
+          "started_at": "2026-12-10T10:25:32Z",
+          "completed_at": "2026-12-10T10:25:32Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 101,
+          "started_at": "2026-12-10T10:25:32Z",
+          "completed_at": "2026-12-10T10:25:32Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 102,
+          "started_at": "2026-12-10T10:25:32Z",
+          "completed_at": "2026-12-10T10:25:32Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 103,
+          "started_at": "2026-12-10T10:25:32Z",
+          "completed_at": "2026-12-10T10:25:32Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/check-runs/149061756918",
+      "labels": [
+        "ubuntu-22.04"
+      ],
+      "runner_id": 1000217520,
+      "runner_name": "GitHub Actions 1000217520",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}
