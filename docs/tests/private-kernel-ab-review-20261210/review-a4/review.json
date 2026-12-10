@@ -1,0 +1,182 @@
+{
+  "schema": "private-kernel-ab-a4-independent-closure-review-v1",
+  "timestampUtc": "2026-12-10T13:09:37.873Z",
+  "status": "CHANGES_REQUIRED_NARROW_CLOSURE",
+  "commit": "a4b74fd8bca44977f15b21005c86e0a01f8692a5",
+  "tree": "eae8ed88bce6c8e0793bc0bd8e1ab4c2f2da77b6",
+  "originalReview": {
+    "commit": "e7f4c37d0fc82c30f4a46f399914e1343d5925c5",
+    "sha256": "8c75f80b8a2f785cfbe04cae1c18cb264cde541570d28936af629a5ce9372fb8",
+    "preserved": true
+  },
+  "checkedCodeHashes": [
+    {
+      "path": "scripts/writer-kernel-ab.mjs",
+      "sha256": "a4aae717e4468cb7b30aaffc73dd80bb08bed4fd5f5e126e594977d6c3eb0a76"
+    },
+    {
+      "path": "scripts/meet-writer-paste-diagnostic.mjs",
+      "sha256": "075720945843f47004b05301ac499c359d44d6b1ff1ba5d7a71e53d97fe335c4"
+    },
+    {
+      "path": "scripts/audit-writer-paste-diagnostic.py",
+      "sha256": "286dc380f99fb328dfb5f5171156651821467c38a3a11a683d0598d7dce89844"
+    },
+    {
+      "path": "scripts/writer-ab-own-command.mjs",
+      "sha256": "dd55b5000d4e5dcfd04d999e503c73f08ad3e582d0220012078a81364f8ff131"
+    },
+    {
+      "path": "scripts/writer-ab-profile.mjs",
+      "sha256": "9f25ea460665900f9e0881ddfabe1be3d658d2c6330f546070326a06a1c64619"
+    },
+    {
+      "path": "scripts/run-writer-ab.mjs",
+      "sha256": "8be4b0ecd92a4991c014223403358b491c925e8d06c60bdf77f62e84d06a608e"
+    },
+    {
+      "path": "scripts/writer-ab-guards.test.mjs",
+      "sha256": "d4393e860bf64a425d8e4cacfc663a6383c6eacdd52187e75e555ac055814663"
+    },
+    {
+      "path": "docs/tests/writer-paste-performance-20261210/AB-PLAN.md",
+      "sha256": "09ae23482d376279fe382668ff0cf5f8529c8f93cc8cb6976fc93e87fe73b66b"
+    },
+    {
+      "path": "docs/tests/writer-paste-performance-20261210/ab-preparation/RECEIPT-CLOSURE.md",
+      "sha256": "f4d3444ba5a2a6c671600dee34ece8c8d7ff86ca5f332b6c27d71387eaacf5f1"
+    }
+  ],
+  "closed": [
+    {
+      "id": "AB-QUAL-1",
+      "result": "Root exact receiptSHA4b1f, actual ZIP839915/build488782/2roles+sizes+ABIreceipt+127tests/13groups are joined by read-only hashes; fixed1081+full/frontend baseline closures and caller-object rejection are explicit. No repeat ABI execution/download."
+    },
+    {
+      "id": "AB-CLOCK-2",
+      "result": "AB child schema canonical/default-only/profilefalse/historytrue/explicit UTCexpiry,150000ms parentclock before all childwork, output caps/partial records/owned stop and bounded awaited cleanup are present. Actual16 guard/controller and4response-mock checks pass; no app resources started."
+    }
+  ],
+  "findings": [
+    {
+      "id": "AB-PATH-CLOSURE-1",
+      "path": "scripts/writer-kernel-ab.mjs",
+      "actual": "String startsWith(..) treats an inside filename beginning .. as a parent component. A custom outputReceiptPath candidate/..receipt.json passes outside-candidate check, then is written inside served output after inventory; complete receipt can be returned with a graph that no longer equals that inventory. Child recheck later refuses, but before-copy wrong-target contract is not met.",
+      "pureCounterexample": {
+        "candidate": "C:\\Users\\alper\\.codex\\worktrees\\review-433-20261210\\open-office-studio\\.local\\review-ab-a4\\private-target",
+        "receipt": "C:\\Users\\alper\\.codex\\worktrees\\review-433-20261210\\open-office-studio\\.local\\review-ab-a4\\private-target\\..receipt.json",
+        "relative": "..receipt.json",
+        "currentOutsideCheckAccepted": true,
+        "actuallyInside": true
+      },
+      "required": "Use actual parent-component boundary for receipt outsidecandidate/outsidebaseline and candidate-not-insidebaseline. Refuse before any copy."
+    },
+    {
+      "id": "AB-POST-IDENTITY-CLOSURE-2",
+      "path": "scripts/meet-writer-paste-diagnostic.mjs",
+      "actual": "readMaterializedAB is called only via preflight readABProfile. No post-run full graph/qualification identity check occurs before result.complete=true; Python output audit rereads receipt bytes and load proofs only.",
+      "required": "Recheck successful materialization/whole graph against original source receipt immediately before declaring complete; remain under the same150s clock and preserve failure data."
+    }
+  ],
+  "tests": {
+    "guardsPassed": 16,
+    "copyCallsIntercepted": 0,
+    "materialized": false,
+    "appRunStarted": false,
+    "actualOwnedChildCases": 4,
+    "responseMocksPassed": 4,
+    "responseMockRaw": {
+      "path": "response-tests.json",
+      "sha256": "89a49480a85322ffc118a1325260f15396f6649d05ea64531eabf86647a049cd"
+    },
+    "sourceHashEntries": 9,
+    "retained": [
+      {
+        "path": "retained/ab-guard-expired-25532.request.json",
+        "bytes": 469,
+        "sha256": "0eafd8ff484f192067aa82dfed8205f3e26ed2e6065335d948c165d64a5447f6"
+      },
+      {
+        "path": "retained/ab-guard-incomplete-25532.json",
+        "bytes": 18,
+        "sha256": "484d6acf1a08b7b0f196ad73f7f2bddfb98d5ab86e9318d63c6bb717dc8b85a4"
+      },
+      {
+        "path": "retained/ab-guard-tests-25532.json",
+        "bytes": 1841,
+        "sha256": "865fe275b0e1d3761617d17572d2a4503a28dfa5ff9af09af0c588e4d33d4f7a"
+      },
+      {
+        "path": "retained/ab-own-child-normal-25532.json",
+        "bytes": 545,
+        "sha256": "1b28f6c7f352579404c6a202dacf9f340556c20551f61816193081d8b1c56ba9"
+      },
+      {
+        "path": "retained/ab-own-child-normal-25532.json.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "retained/ab-own-child-normal-25532.json.stdout",
+        "bytes": 2,
+        "sha256": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df"
+      },
+      {
+        "path": "retained/ab-own-child-output-cap-25532.json",
+        "bytes": 856,
+        "sha256": "0f5c054c16a83eba97cdbbfad37f49fa3fc25cc11e5d4e6268f7f404b61cfbbd"
+      },
+      {
+        "path": "retained/ab-own-child-output-cap-25532.json.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "retained/ab-own-child-output-cap-25532.json.stdout",
+        "bytes": 1024,
+        "sha256": "49abd65bbf7f7e40c7055093ed2e3fd75f2f602f2c5fcf955c213e3135eb03f7"
+      },
+      {
+        "path": "retained/ab-own-child-stderr-cap-25532.json",
+        "bytes": 854,
+        "sha256": "ff379f9e9fc8b933c2e31edeca583de2930b2a84935ece05b0fa3d933ae6edcf"
+      },
+      {
+        "path": "retained/ab-own-child-stderr-cap-25532.json.stderr",
+        "bytes": 1024,
+        "sha256": "49abd65bbf7f7e40c7055093ed2e3fd75f2f602f2c5fcf955c213e3135eb03f7"
+      },
+      {
+        "path": "retained/ab-own-child-stderr-cap-25532.json.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "retained/ab-own-child-timeout-25532.json",
+        "bytes": 881,
+        "sha256": "2350024624921abd731a067b4a52df5f9cf83c652fed2c968b0bcae8aeaea8a4"
+      },
+      {
+        "path": "retained/ab-own-child-timeout-25532.json.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "retained/ab-own-child-timeout-25532.json.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "limits": [
+    "No materializeKernelAB successful call/candidate creation. fs.cpSync/copyFileSync were intercepted and count0 enforced by own runner.",
+    "No app/preview/browser/SDK/WASM/native/build/producer/GET/network execution. Existing binaries and qualified archive were read as bytes only.",
+    "Owned Node fixtures test controller timeout/outputcaps; they are not app-resource cleanup or performance evidence.",
+    "Await one tiny author successor; no competing implementation."
+  ],
+  "cleanup": {
+    "pureCommandsComplete": true,
+    "ownedNodeFixturesExited": true,
+    "appBrowserCaptureHostResourcesStarted": false
+  }
+}
