@@ -1,0 +1,33 @@
+{
+  "status": "PASS_BOUNDED_TEST_SETUP_CORRECTION_NATIVE_EXECUTION_STILL_OPEN",
+  "issue": 434,
+  "recordedUtc": "2026-12-10T09:45:48.140862+00:00",
+  "baselineProductCommit": "e3b6c753c1a8bbc9a1aa7bd3e3338914856d9936",
+  "productionInputsUnchanged": [
+    "src/import/odfverlies.ts",
+    "src/import/openen.ts",
+    "src/i18n/locales/de/import.json",
+    "src/i18n/locales/en/import.json",
+    "src/i18n/locales/es/import.json",
+    "src/i18n/locales/fr/import.json",
+    "src/i18n/locales/it/import.json",
+    "src/i18n/locales/lo/import.json",
+    "src/i18n/locales/nl/import.json",
+    "src/i18n/locales/pt-BR/import.json",
+    "src/i18n/locales/zh-CN/import.json"
+  ],
+  "changedTest": "scripts/native-odf.test.mjs:ODP bewaart de gewijzigde diatekst in Presentation",
+  "correction": "Give the ordinary ODP roundtrip fixture a bounded empty office:document-styles root, one manifest styles.xml/text/xml entry, and stored mimetype. Do not loosen unknown-metadata policy or ordinary open() exportFormat assertion.",
+  "proof": "Actual source-extracted ZIP fixture construction independently evaluated without imports/SDK; complete helper and all edit/save/reopen/assertion body bytes after const deck remain equal. Stdlib validates CRC/XML/stylesroot/manifestentry/two slides.",
+  "checks": {
+    "unitDestinationChecksPassed": 29,
+    "nativeAdapterCasesSkippedNoBinary": 15,
+    "failed": 0,
+    "syntax": "node --check scripts/native-odf.test.mjs exit0",
+    "whitespace": "git diff --check PASS"
+  },
+  "missingMetadataProtection": "Original new missing/unreadable ODP copy-protection controls remain unchanged and pass. Quiet ODP control remains ordinary; no policy relaxation.",
+  "actualNativeConversion": "NOT_RUN; root-owned Linux bin/CI acceptance remains necessary.",
+  "changedTestRawCanonicalSHA256": "42d76e2cc74b5b1bc49d311307481d59097d4814b5361ac9c44b82ef5a8797ea",
+  "scope": "Test setup/provenance only; no build/CI/GUI/main/issue/PR/publication action."
+}

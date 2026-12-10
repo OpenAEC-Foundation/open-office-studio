@@ -412,11 +412,19 @@ describe.skipIf(!bin)("Desktop OpenDocument zonder conversieprogramma", () => {
         "base64",
       ),
     );
-    const bron = fixture(
+    const bronDelen = unzipSync(fixture(
       "odp",
       '<draw:page draw:name="Overview"><draw:frame svg:x="2cm" svg:y="1cm" svg:width="8cm" svg:height="2cm"><draw:text-box><text:p>Slide title</text:p></draw:text-box></draw:frame><draw:frame svg:x="1cm" svg:y="3cm" svg:width="2cm" svg:height="2cm"><draw:image xlink:href="Pictures/pixel.png" xlink:type="simple"/></draw:frame><presentation:notes><draw:frame><draw:text-box><text:p>Speaker note</text:p></draw:text-box></draw:frame></presentation:notes></draw:page><draw:page draw:name="End"><draw:frame><draw:text-box><text:p>Second slide</text:p></draw:text-box></draw:frame></draw:page>',
       { "Pictures/pixel.png": pixel },
-    );
+    ));
+    // This case exercises the ordinary ODP round trip. Missing metadata has a
+    // separate copy-protection control; it must not be hidden by this fixture.
+    bronDelen["styles.xml"] = strToU8(`<office:document-styles xmlns:office="${ns}office:1.0" office:version="1.3"/>`);
+    bronDelen["META-INF/manifest.xml"] = strToU8(strFromU8(bronDelen["META-INF/manifest.xml"]).replace(
+      "</manifest:manifest>",
+      '<manifest:file-entry manifest:full-path="styles.xml" manifest:media-type="text/xml"/></manifest:manifest>',
+    ));
+    const bron = zipSync({ ...bronDelen, mimetype: [bronDelen.mimetype, { level: 0 }] });
     const deck = pptx.openPresentation(await open("odp", bron));
     const vorm = deck.snapshot().slides[0].shapes[0];
     const story = vorm.textStories[0];
