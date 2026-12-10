@@ -265,7 +265,7 @@ export function TekstBewerken({
   );
   const recent = useRef({ kwast, plak, opdrachten, bewerkbaar, mini, menu, zichtbaar });
   recent.current = { kwast, plak, opdrachten, bewerkbaar, mini, menu, zichtbaar };
-  const plakAlsTekst = useRef(0);
+  const plakAlsTekst = useRef<number | null>(null);
 
   function melding(error: unknown) {
     fout(error);
@@ -511,17 +511,27 @@ export function TekstBewerken({
     });
     const toets = (e: KeyboardEvent) => {
       bewaking.toets(e);
+      if (!(e.target instanceof HTMLElement) || !e.target.classList.contains("paged-editor__yrs-input") || !recent.current.zichtbaar || !recent.current.bewerkbaar) {
+        plakAlsTekst.current = null;
+        return;
+      }
       // Ctrl+Shift+V: de browser plakt zelf als platte tekst; geen plakopties toepassen.
       if (past("Ctrl+Shift+V", e)) plakAlsTekst.current = Date.now();
+      else if (past("Ctrl+V", e) || past("Shift+Insert", e)) plakAlsTekst.current = null;
     };
     const plakken = (e: ClipboardEvent) => {
       bewaking.verander();
       const doel = e.target;
-      if (!(doel instanceof HTMLTextAreaElement) || !doel.classList.contains("paged-editor__yrs-input")) return;
-      if (!recent.current.zichtbaar || !recent.current.bewerkbaar) return;
+      if (!(doel instanceof HTMLTextAreaElement) || !doel.classList.contains("paged-editor__yrs-input") || !recent.current.zichtbaar || !recent.current.bewerkbaar) {
+        plakAlsTekst.current = null;
+        return;
+      }
       const ref = api();
       const begin = huidigBereik(ref);
-      if (!ref || !begin) return;
+      if (!ref || !begin) {
+        plakAlsTekst.current = null;
+        return;
+      }
       // Zonder HTML op het klembord levert de RTF de opmaak.
       const inhoud = leesPlakTekst((soort) => e.clipboardData?.getData(soort));
       const { html } = inhoud;
@@ -536,7 +546,10 @@ export function TekstBewerken({
         doel.dispatchEvent(new ClipboardEvent("paste", { clipboardData: data, bubbles: true, cancelable: true }));
         return;
       }
-      const alsTekst = Date.now() - plakAlsTekst.current < 1500;
+      // De terugval hierboven stuurt inhoud zonder text/plain opnieuw door.
+      // Verbruik de intentie pas hier, één keer voor de daadwerkelijke invoer.
+      const alsTekst = plakAlsTekst.current !== null && Date.now() - plakAlsTekst.current < 1500;
+      plakAlsTekst.current = null;
       // Een afbeelding uit een ander programma (#20) komt als beeld bij de cursor.
       const beelden = alsTekst ? null : plakbareBeelden(klembordBestanden(e.clipboardData), tekst, html);
       if (beelden) {
@@ -602,6 +615,7 @@ export function TekstBewerken({
       stopModus();
       for (const timer of timers) clearTimeout(timer);
       for (const stop of volgers) stop();
+      plakAlsTekst.current = null;
       window.removeEventListener("keydown", toets, true);
       document.removeEventListener("paste", plakken, true);
       window.removeEventListener("paste", geleverd);
