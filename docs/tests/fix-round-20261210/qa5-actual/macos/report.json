@@ -1,0 +1,153 @@
+{
+  "source": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+  "tree": "90c6b16b8f63476bc761d431478e44e867229948",
+  "qaSource": "c03d4c008304906f4724fe1d7f3db09f8d2b2b78",
+  "qaTree": "109fed94585ee96ba80a308958ab17b4f5bfcd1b",
+  "scope": "dialogs-presentation",
+  "selectedSuites": [
+    "dialogs",
+    "presentation"
+  ],
+  "notRetested": [
+    {
+      "suite": "writer433",
+      "referenceRun": 48527828777,
+      "applicationSource": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+      "status": "REFER_TO_ORIGINAL_PER_PLATFORM_RESULTS; NOT_A_PASS_IN_THIS_RUN"
+    },
+    {
+      "suite": "paste",
+      "referenceRun": 48531230984,
+      "applicationSource": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+      "status": "REFER_TO_ORIGINAL_PER_PLATFORM_RESULTS; NOT_A_PASS_IN_THIS_RUN"
+    }
+  ],
+  "startedAtUTC": "2026-12-10T11:49:22.477Z",
+  "globalEndUTC": "2026-12-10T12:29:22.477Z",
+  "python": "/Library/Frameworks/Python.framework/Versions/3.12/bin/python",
+  "pythonSha256": "d4f152f2a753c94e0e7935c8ebbe6b2609979e1df7898422b577d0076383d08b",
+  "results": [
+    {
+      "suite": "dialogs",
+      "route": "/",
+      "status": "PASS",
+      "cleanupConfirmed": true,
+      "finishedOnTime": true,
+      "originalSuiteDeadline": 1796903844069,
+      "reportFile": ".local/fix-round-browser/root-dialogs/runner-report.json",
+      "supervisor": {
+        "source": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+        "tree": "90c6b16b8f63476bc761d431478e44e867229948",
+        "qaSource": "c03d4c008304906f4724fe1d7f3db09f8d2b2b78",
+        "suite": "dialogs",
+        "route": "/",
+        "requestSha256": "ba20d7605afc3df4a2bc0acb80f0e80b23c75dad37ea8ea752971aa1c2d108ab",
+        "status": "PASS",
+        "supervisorPid": 3244,
+        "deadlineEpochMs": 1796903849069,
+        "startedEpochMs": 1796903364070,
+        "ownedChildPid": 3330,
+        "timedOut": false,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "ownedRootExitObserved": true,
+        "finishedEpochMs": 1796903385101,
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "suite": "presentation",
+      "route": "/",
+      "status": "FAIL",
+      "cleanupConfirmed": true,
+      "finishedOnTime": true,
+      "originalSuiteDeadline": 1796904285275,
+      "reportFile": "../control/.local/fix-round-browser/root-presentation/report.json",
+      "supervisor": {
+        "source": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+        "tree": "90c6b16b8f63476bc761d431478e44e867229948",
+        "qaSource": "c03d4c008304906f4724fe1d7f3db09f8d2b2b78",
+        "suite": "presentation",
+        "route": "/",
+        "requestSha256": "9e2e1429f00b14896ac741dd4c851d45f851a22d62771427e14826456e90819a",
+        "status": "FAIL",
+        "supervisorPid": 3244,
+        "deadlineEpochMs": 1796904290275,
+        "startedEpochMs": 1796903385279,
+        "ownedChildPid": 3801,
+        "timedOut": false,
+        "exitCode": 1,
+        "signal": null,
+        "error": null,
+        "ownedRootExitObserved": true,
+        "finishedEpochMs": 1796903419974,
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "suite": "dialogs",
+      "route": "/office/",
+      "status": "PASS",
+      "cleanupConfirmed": true,
+      "finishedOnTime": true,
+      "originalSuiteDeadline": 1796903900728,
+      "reportFile": ".local/fix-round-browser/hosted-dialogs/runner-report.json",
+      "supervisor": {
+        "source": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+        "tree": "90c6b16b8f63476bc761d431478e44e867229948",
+        "qaSource": "c03d4c008304906f4724fe1d7f3db09f8d2b2b78",
+        "suite": "dialogs",
+        "route": "/office/",
+        "requestSha256": "6d17910f007067e94bcb9930a6651a87ac33f44e3abfa10560d75bf0aba2568c",
+        "status": "PASS",
+        "supervisorPid": 3244,
+        "deadlineEpochMs": 1796903905728,
+        "startedEpochMs": 1796903420729,
+        "ownedChildPid": 4792,
+        "timedOut": false,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "ownedRootExitObserved": true,
+        "finishedEpochMs": 1796903441920,
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "suite": "presentation",
+      "route": "/office/",
+      "status": "FAIL",
+      "cleanupConfirmed": true,
+      "finishedOnTime": true,
+      "originalSuiteDeadline": 1796904342084,
+      "reportFile": "../control/.local/fix-round-browser/hosted-presentation/report.json",
+      "supervisor": {
+        "source": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+        "tree": "90c6b16b8f63476bc761d431478e44e867229948",
+        "qaSource": "c03d4c008304906f4724fe1d7f3db09f8d2b2b78",
+        "suite": "presentation",
+        "route": "/office/",
+        "requestSha256": "07e0be84502481bab879a073fd638ae2a9629b41aa8758efd40d84effed6edc8",
+        "status": "FAIL",
+        "supervisorPid": 3244,
+        "deadlineEpochMs": 1796904347084,
+        "startedEpochMs": 1796903442087,
+        "ownedChildPid": 5485,
+        "timedOut": false,
+        "exitCode": 1,
+        "signal": null,
+        "error": null,
+        "ownedRootExitObserved": true,
+        "finishedEpochMs": 1796903477625,
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "status": "FAIL_OR_INCOMPLETE",
+  "finishedAtUTC": "2026-12-10T11:51:17.636Z"
+}

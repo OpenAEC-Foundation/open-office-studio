@@ -115,8 +115,33 @@ en bewijsdocs. Geen Writer- of algemene QA-wijziging wordt daarin meegenomen.
 [onafhankelijke bronreview](../2026-12-10-odf434-independent-review/README.md)
 zijn centraal bewaard. De PR heeft eigen platform-/combinatiecontroles op dit
 nieuwe bronpunt; C1-pakketten worden niet als nieuwe subsetpakketten voorgesteld.
-Bij deze voortgangsregistratie is main nog ongewijzigd en de verse Windows-434-proef
-nog niet als afgerond geregistreerd.
+PR #436 is op 10 december om 11:45:04 UTC normaal gemerged naar **main
+`9d58401a8ea582a8c2dfdbc80e4e46a966bb2d23`**. De twee ouders zijn `ba7df995` en
+het geteste `0be1dd25`; de volledige tree is exact `388f49ab`. De negen toepasselijke
+checks slagen. De verse Windows-proef op dat bronpunt bevestigt beide kopieroutes,
+bron-SHA/tijdstempels, onafhankelijke uitvoer-XML en twee normale procesexits met
+code 0. De echte processhandle-records zijn apart behouden; er is geen aanvullende
+UI-PID/eventtrace verzonnen. Linux heeft begrensde native en adapter-PASS-subsets;
+macOS heeft pakket/open/renderbewijs maar geen native grote-ODF-opslagacceptatie.
+De bekende ontwikkelpakketsignatuur faalt strictcodesign en is geen release-PASS.
+Alle grenzen staan in de afzonderlijke platformdossiers. #434 is automatisch
+gesloten; #433/#435 en de C1-preview zijn niet mee gemerged.
+De originele mergebeslissing en readback staan onder `main-merge436`.
+
+## Laatste afgebakende browserproef
+
+Q5 [48538802942](https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/48538802942)
+heeft exact APP `d4ae9aeb` en afzonderlijke QA `c03d4c00` gebruikt. De zes
+dialooggevallen geven op alle drie hosts en beide routes PASS; onafhankelijke
+kwalificatie van de focus-/dirtytijdlijnen loopt nog. Presentation heeft op alle
+zes routes edit/Undo/Redo/fresh-reimport, uitlijnen en verdelen bereikt. De proef
+stopt vervolgens op `getByLabel("Relative to", {exact:true})` in Objects and
+position. De oorzaak wordt nog bronmatig afgebakend; groeperen/latere object- en
+clipboardgevallen zijn niet uit die eerdere subsets afgetekend. Alle ouderjobs
+blijven FAIL en de drie originele wholeZIPs met officiële metadata zijn behouden
+in `qa5-actual`. Alle zes suites melden eigen browser/server/contextcleanup; dit
+is geen native lifecycle- of algemene toegankelijkheidsacceptatie. Writer en
+Paste Special zijn niet opnieuw uitgevoerd.
 
 ## Grenzen en afsluiting
 

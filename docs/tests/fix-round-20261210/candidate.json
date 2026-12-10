@@ -7,7 +7,7 @@
     433,
     434
   ],
-  "state": "FROZEN_C1_PARTIAL_RESULTS; ODF_SUBSET_IN_PR",
+  "state": "FROZEN_C1_UNMERGED_WRITER; ODF434_MERGED_SEPARATELY",
   "productFiles": [
     {
       "path": "src/i18n/locales/de/import.json",
@@ -64,7 +64,7 @@
   },
   "attempt": 1,
   "stopAtUTC": "2026-12-10T14:45:00Z",
-  "mainMergeApproved": false,
+  "mainMergeApproved": true,
   "publicationApproved": false,
   "releaseOwner": "Other computer",
   "qaFollowup": {
@@ -100,13 +100,20 @@
       "run": 48531230984,
       "source": "f311b7e5daefca656895304732749cd45d55a25e",
       "status": "FAIL_WITH_INDEPENDENT_6_ROUTE_PASTE_SPECIAL_PASS"
+    },
+    {
+      "run": 48538802942,
+      "source": "c03d4c008304906f4724fe1d7f3db09f8d2b2b78",
+      "applicationSource": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+      "status": "FAIL_WITH_6_ROUTE_DIALOG_RECORDED_PASS_AND_PRESENTATION_SUBSETS",
+      "independentContentAudit": "PENDING"
     }
   ],
   "mainSubset": {
     "pr": 436,
     "source": "0be1dd258d75c10cc030fa4bc3d7ecc304bc0300",
     "tree": "388f49ab8f8e81bbc7f34a009fbb5ee928d79ff1",
-    "state": "PR_CHECKS_AND_FRESH_WINDOWS_COPY_TEST_PENDING",
+    "state": "MERGED_AFTER_REVIEW_AND_APPLICABLE_CHECKS",
     "productIssues": [
       434
     ],
@@ -115,6 +122,15 @@
       435
     ],
     "mergeAuthority": "CONDITIONAL_USER_GO; NORMAL_PR_ONLY; REVIEW_AND_APPLICABLE_CHECKS_REQUIRED",
-    "publicationApproved": false
-  }
+    "publicationApproved": false,
+    "main": "9d58401a8ea582a8c2dfdbc80e4e46a966bb2d23",
+    "parents": [
+      "ba7df995831e25f3cce9d7881062e13718dbddc3",
+      "0be1dd258d75c10cc030fa4bc3d7ecc304bc0300"
+    ],
+    "mergedAtUTC": "2026-12-10T11:45:04Z",
+    "exactTestedTree": true,
+    "closedIssue": 434
+  },
+  "mainMergeApprovalScope": "Working reviewed fixes through normal PR; not blanket C1 approval"
 }

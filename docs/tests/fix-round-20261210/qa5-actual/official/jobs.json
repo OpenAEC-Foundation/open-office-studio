@@ -1,0 +1,642 @@
+{
+  "total_count": 4,
+  "jobs": [
+    {
+      "id": 149125169558,
+      "run_id": 48538802942,
+      "workflow_name": "Office browser regressions",
+      "head_branch": "codex/fix-round-qa5-20261210",
+      "run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/runs/48538802942",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVRiTGs8AAAAiuI2Blg",
+      "head_sha": "c03d4c008304906f4724fe1d7f3db09f8d2b2b78",
+      "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/jobs/149125169558",
+      "html_url": "https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/48538802942/job/149125169558",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-10T11:46:43Z",
+      "started_at": "2026-12-10T11:46:45Z",
+      "completed_at": "2026-12-10T11:53:40Z",
+      "name": "qa-followup (windows-latest)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T11:46:46Z",
+          "completed_at": "2026-12-10T11:46:48Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T11:46:48Z",
+          "completed_at": "2026-12-10T11:46:59Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T11:46:59Z",
+          "completed_at": "2026-12-10T11:47:08Z"
+        },
+        {
+          "name": "Qualify separate QA source and original deadline",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T11:47:08Z",
+          "completed_at": "2026-12-10T11:47:12Z"
+        },
+        {
+          "name": "Prove every original app input is unchanged by the QA correction",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T11:47:12Z",
+          "completed_at": "2026-12-10T11:47:16Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-10T11:47:16Z",
+          "completed_at": "2026-12-10T11:47:22Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-10T11:47:22Z",
+          "completed_at": "2026-12-10T11:47:22Z"
+        },
+        {
+          "name": "Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-10T11:47:22Z",
+          "completed_at": "2026-12-10T11:47:24Z"
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@stable",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-10T11:47:24Z",
+          "completed_at": "2026-12-10T11:47:33Z"
+        },
+        {
+          "name": "Run pnpm install --frozen-lockfile --ignore-scripts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-10T11:47:33Z",
+          "completed_at": "2026-12-10T11:47:40Z"
+        },
+        {
+          "name": "Run pnpm exec playwright install --with-deps chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-10T11:47:40Z",
+          "completed_at": "2026-12-10T11:50:24Z"
+        },
+        {
+          "name": "Qualify the dependency inputs of the separate QA checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-10T11:50:24Z",
+          "completed_at": "2026-12-10T11:50:25Z"
+        },
+        {
+          "name": "Materialize QA dependencies from the already populated offline store",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-10T11:50:25Z",
+          "completed_at": "2026-12-10T11:50:27Z"
+        },
+        {
+          "name": "Build only the original app production routes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-10T11:50:27Z",
+          "completed_at": "2026-12-10T11:51:59Z"
+        },
+        {
+          "name": "Execute the separately reviewed QA consumers",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 15,
+          "started_at": "2026-12-10T11:51:59Z",
+          "completed_at": "2026-12-10T11:53:33Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-10T11:53:33Z",
+          "completed_at": "2026-12-10T11:53:35Z"
+        },
+        {
+          "name": "Post Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-12-10T11:53:35Z",
+          "completed_at": "2026-12-10T11:53:35Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 29,
+          "started_at": "2026-12-10T11:53:35Z",
+          "completed_at": "2026-12-10T11:53:35Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 30,
+          "started_at": "2026-12-10T11:53:35Z",
+          "completed_at": "2026-12-10T11:53:35Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-10T11:53:35Z",
+          "completed_at": "2026-12-10T11:53:37Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-12-10T11:53:37Z",
+          "completed_at": "2026-12-10T11:53:39Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33,
+          "started_at": "2026-12-10T11:53:39Z",
+          "completed_at": "2026-12-10T11:53:39Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/check-runs/149125169558",
+      "labels": [
+        "windows-latest"
+      ],
+      "runner_id": 1000217770,
+      "runner_name": "GitHub Actions 1000217770",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149125169866,
+      "run_id": 48538802942,
+      "workflow_name": "Office browser regressions",
+      "head_branch": "codex/fix-round-qa5-20261210",
+      "run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/runs/48538802942",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVRiTGs8AAAAiuI2Cyg",
+      "head_sha": "c03d4c008304906f4724fe1d7f3db09f8d2b2b78",
+      "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/jobs/149125169866",
+      "html_url": "https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/48538802942/job/149125169866",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-10T11:46:43Z",
+      "started_at": "2026-12-10T11:46:45Z",
+      "completed_at": "2026-12-10T11:50:45Z",
+      "name": "qa-followup (ubuntu-22.04)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T11:46:46Z",
+          "completed_at": "2026-12-10T11:46:48Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T11:46:48Z",
+          "completed_at": "2026-12-10T11:46:54Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T11:46:54Z",
+          "completed_at": "2026-12-10T11:47:03Z"
+        },
+        {
+          "name": "Qualify separate QA source and original deadline",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T11:47:03Z",
+          "completed_at": "2026-12-10T11:47:04Z"
+        },
+        {
+          "name": "Prove every original app input is unchanged by the QA correction",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T11:47:04Z",
+          "completed_at": "2026-12-10T11:47:04Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-10T11:47:04Z",
+          "completed_at": "2026-12-10T11:47:05Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-10T11:47:05Z",
+          "completed_at": "2026-12-10T11:47:05Z"
+        },
+        {
+          "name": "Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-10T11:47:05Z",
+          "completed_at": "2026-12-10T11:47:06Z"
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@stable",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-10T11:47:06Z",
+          "completed_at": "2026-12-10T11:47:08Z"
+        },
+        {
+          "name": "Run pnpm install --frozen-lockfile --ignore-scripts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-10T11:47:08Z",
+          "completed_at": "2026-12-10T11:47:13Z"
+        },
+        {
+          "name": "Run pnpm exec playwright install --with-deps chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-10T11:47:13Z",
+          "completed_at": "2026-12-10T11:47:43Z"
+        },
+        {
+          "name": "Qualify the dependency inputs of the separate QA checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-10T11:47:43Z",
+          "completed_at": "2026-12-10T11:47:43Z"
+        },
+        {
+          "name": "Materialize QA dependencies from the already populated offline store",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-10T11:47:43Z",
+          "completed_at": "2026-12-10T11:47:45Z"
+        },
+        {
+          "name": "Build only the original app production routes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-10T11:47:45Z",
+          "completed_at": "2026-12-10T11:49:05Z"
+        },
+        {
+          "name": "Execute the separately reviewed QA consumers",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 15,
+          "started_at": "2026-12-10T11:49:05Z",
+          "completed_at": "2026-12-10T11:50:41Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-10T11:50:41Z",
+          "completed_at": "2026-12-10T11:50:43Z"
+        },
+        {
+          "name": "Post Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-12-10T11:50:43Z",
+          "completed_at": "2026-12-10T11:50:43Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 29,
+          "started_at": "2026-12-10T11:50:43Z",
+          "completed_at": "2026-12-10T11:50:43Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 30,
+          "started_at": "2026-12-10T11:50:43Z",
+          "completed_at": "2026-12-10T11:50:43Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-10T11:50:43Z",
+          "completed_at": "2026-12-10T11:50:43Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-12-10T11:50:43Z",
+          "completed_at": "2026-12-10T11:50:43Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33,
+          "started_at": "2026-12-10T11:50:43Z",
+          "completed_at": "2026-12-10T11:50:43Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/check-runs/149125169866",
+      "labels": [
+        "ubuntu-22.04"
+      ],
+      "runner_id": 1000217772,
+      "runner_name": "GitHub Actions 1000217772",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149125169985,
+      "run_id": 48538802942,
+      "workflow_name": "Office browser regressions",
+      "head_branch": "codex/fix-round-qa5-20261210",
+      "run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/runs/48538802942",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVRiTGs8AAAAiuI2DQQ",
+      "head_sha": "c03d4c008304906f4724fe1d7f3db09f8d2b2b78",
+      "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/jobs/149125169985",
+      "html_url": "https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/48538802942/job/149125169985",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-10T11:46:43Z",
+      "started_at": "2026-12-10T11:46:46Z",
+      "completed_at": "2026-12-10T11:51:27Z",
+      "name": "qa-followup (macos-latest)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T11:46:46Z",
+          "completed_at": "2026-12-10T11:46:49Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T11:46:49Z",
+          "completed_at": "2026-12-10T11:46:58Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T11:46:58Z",
+          "completed_at": "2026-12-10T11:47:06Z"
+        },
+        {
+          "name": "Qualify separate QA source and original deadline",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T11:47:06Z",
+          "completed_at": "2026-12-10T11:47:07Z"
+        },
+        {
+          "name": "Prove every original app input is unchanged by the QA correction",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T11:47:07Z",
+          "completed_at": "2026-12-10T11:47:08Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-10T11:47:08Z",
+          "completed_at": "2026-12-10T11:47:09Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-10T11:47:09Z",
+          "completed_at": "2026-12-10T11:47:09Z"
+        },
+        {
+          "name": "Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-10T11:47:09Z",
+          "completed_at": "2026-12-10T11:47:10Z"
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@stable",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-10T11:47:10Z",
+          "completed_at": "2026-12-10T11:47:13Z"
+        },
+        {
+          "name": "Run pnpm install --frozen-lockfile --ignore-scripts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-10T11:47:13Z",
+          "completed_at": "2026-12-10T11:47:21Z"
+        },
+        {
+          "name": "Run pnpm exec playwright install --with-deps chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-10T11:47:21Z",
+          "completed_at": "2026-12-10T11:47:35Z"
+        },
+        {
+          "name": "Qualify the dependency inputs of the separate QA checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-10T11:47:35Z",
+          "completed_at": "2026-12-10T11:47:35Z"
+        },
+        {
+          "name": "Materialize QA dependencies from the already populated offline store",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-10T11:47:35Z",
+          "completed_at": "2026-12-10T11:47:37Z"
+        },
+        {
+          "name": "Build only the original app production routes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-10T11:47:37Z",
+          "completed_at": "2026-12-10T11:49:21Z"
+        },
+        {
+          "name": "Execute the separately reviewed QA consumers",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 15,
+          "started_at": "2026-12-10T11:49:21Z",
+          "completed_at": "2026-12-10T11:51:17Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-10T11:51:17Z",
+          "completed_at": "2026-12-10T11:51:21Z"
+        },
+        {
+          "name": "Post Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-12-10T11:51:21Z",
+          "completed_at": "2026-12-10T11:51:21Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 29,
+          "started_at": "2026-12-10T11:51:21Z",
+          "completed_at": "2026-12-10T11:51:21Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 30,
+          "started_at": "2026-12-10T11:51:21Z",
+          "completed_at": "2026-12-10T11:51:21Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-10T11:51:21Z",
+          "completed_at": "2026-12-10T11:51:22Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-12-10T11:51:22Z",
+          "completed_at": "2026-12-10T11:51:23Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33,
+          "started_at": "2026-12-10T11:51:23Z",
+          "completed_at": "2026-12-10T11:51:26Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/check-runs/149125169985",
+      "labels": [
+        "macos-latest"
+      ],
+      "runner_id": 1000217771,
+      "runner_name": "GitHub Actions 1000217771",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149125171996,
+      "run_id": 48538802942,
+      "workflow_name": "Office browser regressions",
+      "head_branch": "codex/fix-round-qa5-20261210",
+      "run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/runs/48538802942",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVRiTGs8AAAAiuI2LHA",
+      "head_sha": "c03d4c008304906f4724fe1d7f3db09f8d2b2b78",
+      "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/jobs/149125171996",
+      "html_url": "https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/48538802942/job/149125171996",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-10T11:46:44Z",
+      "started_at": "2026-12-10T11:46:44Z",
+      "completed_at": "2026-12-10T11:46:43Z",
+      "name": "browser",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/check-runs/149125171996",
+      "labels": [],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    }
+  ]
+}
