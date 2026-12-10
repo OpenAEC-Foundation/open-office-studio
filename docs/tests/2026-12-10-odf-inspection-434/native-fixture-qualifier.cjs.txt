@@ -1,0 +1,24 @@
+const ts=require('typescript'),fs=require('node:fs'),vm=require('node:vm'),cp=require('node:child_process'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+const {zipSync,unzipSync,strToU8,strFromU8}=require('fflate');
+const path='scripts/native-odf.test.mjs',before=cp.execFileSync('git',['show','e3b6c753:'+path],{encoding:'utf8'}),after=fs.readFileSync(path,'utf8').replaceAll('\r\n','\n');
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+function parse(source){
+ const ast=ts.createSourceFile(path,source,ts.ScriptTarget.Latest,true,ts.ScriptKind.JS);let test;
+ function visit(n){if(ts.isCallExpression(n)&&n.expression.getText(ast)==='it'&&ts.isStringLiteral(n.arguments[0])&&n.arguments[0].text.startsWith('ODP bewaart')&&n.arguments[0].text.includes('diatekst'))test=n.arguments[1];ts.forEachChild(n,visit)}visit(ast);assert(test);
+ const varNamed=(node,name)=>ts.isVariableStatement(node)&&node.declarationList.declarations.some(d=>d.name.getText(ast)===name);
+ const helper=ast.statements.find(n=>ts.isFunctionDeclaration(n)&&n.name?.text==='fixture').getText(ast);
+ const top=ast.statements.filter(n=>varNamed(n,'ns')||varNamed(n,'families')).map(n=>n.getText(ast));
+ const body=test.body.statements;const chosen=body.filter(n=>varNamed(n,'pixel')||varNamed(n,'bron')||varNamed(n,'bronDelen')||(ts.isExpressionStatement(n)&&/^bronDelen\[/.test(n.getText(ast))));
+ assert.equal(chosen.length,source===before?2:5);
+ const ctx={zipSync,unzipSync,strToU8,strFromU8,Buffer};vm.createContext(ctx);
+ vm.runInContext([...top,helper,...chosen.map(n=>n.getText(ast)),'result=bron;'].join('\n'),ctx,{timeout:1000});
+ const start=source.indexOf('const deck = pptx.openPresentation',test.body.pos);return{helper,tail:source.slice(start,test.body.end),bytes:Buffer.from(ctx.result)};
+}
+const old=parse(before),current=parse(after);assert.equal(old.helper,current.helper);assert.equal(old.tail,current.tail);
+const a=unzipSync(old.bytes),b=unzipSync(current.bytes);assert(!a['styles.xml']);assert(b['styles.xml']);
+for(const n of Object.keys(a))if(n!=='META-INF/manifest.xml')assert.deepEqual(a[n],b[n]);
+assert.equal(strFromU8(b['META-INF/manifest.xml']).split('manifest:full-path="styles.xml"').length-1,1);
+assert(strFromU8(b['META-INF/manifest.xml']).includes('manifest:full-path="styles.xml" manifest:media-type="text/xml"'));
+fs.writeFileSync('.local/odf-inspection-434/corrected-native-fixture.odp',current.bytes);
+fs.writeFileSync('.local/odf-inspection-434/fixture-correction.json',JSON.stringify({status:'PASS_SOURCE_EXTRACTED_FIXTURE_ONLY',baselineProduct:'e3b6c753c1a8bbc9a1aa7bd3e3338914856d9936',scriptSha256:sha(Buffer.from(after)),fixtureHelperUnchanged:true,allRoundTripEditSaveReopenAssertionsByteEqual:true,existingPartBytesUnchangedExceptManifest:true,stylesBytes:b['styles.xml'].length,stylesSha256:sha(b['styles.xml']),contentSha256:sha(b['content.xml']),pictureSha256:sha(b['Pictures/pixel.png']),correctManifestEntryCount:1,fixtureSha256:sha(current.bytes),nativeRustExecuted:false,SDKInitialized:false},null,2)+'\n');
+console.log('PASS source-extracted fixture; functional body unchanged; no SDK/native execution');

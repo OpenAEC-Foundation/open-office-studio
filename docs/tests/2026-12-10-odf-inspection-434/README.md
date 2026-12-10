@@ -7,3 +7,7 @@ The local validation passed 82 targeted checks and TypeScript. The translation c
 **Actual Rust acceptance remains open locally.** All15 adapter tests are explicitly skipped without OPENAEC_ODF_TEST_BIN. Two added adapter cases exercise both large and whitespace-equivalent small fixtures using the real existing Rust example when standard Linux CI supplies it. They retain actual source/output bytes and hashes. No actual overwrite or native UI acceptance is inferred from boundary stubs.
 
 Product commit: e3b6c753c1a8bbc9a1aa7bd3e3338914856d9936, based on frozen ba7df995 / 2026.50.1. See result.json and source-inventory.json for exact bindings. Refs #434; no closure, release or main merge is authorized by this result.
+
+## Native roundtrip fixture follow-up
+
+The ordinary Presentation roundtrip fixture now includes an empty bounded ODF styles root and a text/xml manifest entry. Its original content, image, helper, edit/save/reopen actions and assertions remain unchanged. Missing-styles safety remains a separate passing unit control. The local adapter tests remain explicitly skipped without a binary; see native-fixture-followup.json.
