@@ -6,12 +6,14 @@ import http from "node:http";
 import { execFileSync } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
 import { createRequire } from "node:module";
-import { pathToFileURL } from "node:url";
+import { pathToFileURL, fileURLToPath } from "node:url";
 import { verifyBuildReceipt } from "../../scripts/writer-proefbuild.mjs";
 import { superviseOwnCommand } from "./own-command.mjs";
 
-const root = process.cwd(), sha = b => createHash("sha256").update(b).digest("hex");
-const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
+const root = process.cwd(), qaRoot = path.resolve(fileURLToPath(new URL("../..", import.meta.url))), sha = b => createHash("sha256").update(b).digest("hex");
+const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
+const qaGit = (...args) => execFileSync("git", args, { cwd: qaRoot, encoding: "utf8" }).trim();
+const qaFile = name => path.join(qaRoot, name);
 const readJSON = async f => JSON.parse(await fs.readFile(f));
 const writeJSON = (f, value) => fs.writeFile(f, JSON.stringify(value, null, 2) + "\n", { flag: "wx" });
 const detail = e => ({ name: e?.name, message: e?.message ?? String(e), stack: e?.stack ?? null });
@@ -42,7 +44,7 @@ async function staticServer(dist, receipt, route) {
 async function writerChild(file) {
   assert.equal(process.env.CI, "true"); assert.equal(process.env.GITHUB_ACTIONS, "true", "No shared-PC clipboard execution");
   assert.equal(process.env.ROUND_QA_PARENT_PID, String(process.ppid));
-  const r = await readJSON(file); assert.equal(git("rev-parse", "HEAD"), r.source);
+  const r = await readJSON(file); assert.equal(git("rev-parse", "HEAD"), r.source); assert.equal(qaGit("rev-parse", "HEAD"), r.qaSource);
   const output = path.resolve(r.output); await fs.mkdir(output, { recursive: false });
   const report = { passed: false, source: r.source, tree: r.tree, cleanup: { browser: false, server: false } };
   let browser, service, timer;
@@ -81,13 +83,17 @@ async function main() {
   assert.equal(process.env.GITHUB_RUN_ATTEMPT, "1", "A consumed allocation cannot be rerun");
   const source = git("rev-parse", "HEAD"), tree = git("rev-parse", "HEAD^{tree}");
   assert.equal(source, process.env.QA_EXPECTED_SOURCE); assert.equal(git("status", "--porcelain"), "");
+  const qaSource = qaGit("rev-parse", "HEAD"), qaTree = qaGit("rev-parse", "HEAD^{tree}");
+  assert.equal(qaSource, process.env.QA_EXPECTED_QA_SOURCE ?? source); assert.equal(qaGit("status", "--porcelain"), "");
   const start = Date.now(), globalEnd = Math.min(start + 40 * 60000, Date.parse(process.env.QA_WORK_END_UTC ?? ""), hardStop - 10 * 60000);
   assert(Number.isFinite(globalEnd) && globalEnd > start + 60000);
   const base = path.resolve(".local/fix-round-browser"); await fs.mkdir(base, { recursive: false });
   await fs.mkdir(path.join(base, "requests"));
+  const presentationBase = path.join(qaRoot, ".local/fix-round-browser");
+  if (presentationBase !== base) await fs.mkdir(presentationBase, { recursive: false });
   const python = execFileSync("python", ["-c", "import sys;print(sys.executable)"], { encoding: "utf8", timeout: 10000 }).trim();
   assert(path.isAbsolute(python)); const pythonSha256 = sha(await fs.readFile(python));
-  const report = { source, tree, startedAtUTC: new Date(start).toISOString(), globalEndUTC: new Date(globalEnd).toISOString(), python, pythonSha256, results: [], status: "RUNNING" };
+  const report = { source, tree, qaSource, qaTree, startedAtUTC: new Date(start).toISOString(), globalEndUTC: new Date(globalEnd).toISOString(), python, pythonSha256, results: [], status: "RUNNING" };
   let safe = true;
   try {
     for (const route of ["/", "/office/"]) {
@@ -98,31 +104,31 @@ async function main() {
       for (const suite of ["writer433", "dialogs", "paste", "presentation"]) {
         const totalMs = { writer433: 5, dialogs: 8, paste: 10, presentation: 15 }[suite] * 60000;
         if (!safe || Date.now() + totalMs + 5000 > globalEnd) { report.results.push({ suite, route, status: "NOTRUN", reason: safe ? "Full original suite budget no longer fits" : "Prior own-resource cleanup was not confirmed" }); continue; }
-        const issued = Date.now(), deadline = issued + totalMs, output = path.join(base, tag + "-" + suite), requestPath = path.join(base, "requests", tag + "-" + suite + ".json");
+        const issued = Date.now(), deadline = issued + totalMs, output = path.join(suite === "presentation" ? presentationBase : base, tag + "-" + suite), requestPath = path.join(base, "requests", tag + "-" + suite + ".json");
         let r, args, extra = {}, reportFile = path.join(output, "report.json");
         if (suite === "writer433") {
-          r = { source, tree, route, dist, receipt: receiptPath, output, receiptSha256: receiptHash, deadlineMs: deadline, reference: `${process.env.GITHUB_RUN_ID}/${process.env.GITHUB_RUN_ATTEMPT}/${tag}` };
-          args = ["qa/fix-round-20261210/run-browser-round.mjs", "--writer-child", requestPath];
+          r = { source, tree, qaSource, route, dist, receipt: receiptPath, output, receiptSha256: receiptHash, deadlineMs: deadline, reference: `${process.env.GITHUB_RUN_ID}/${process.env.GITHUB_RUN_ATTEMPT}/${tag}` };
+          args = [qaFile("qa/fix-round-20261210/run-browser-round.mjs"), "--writer-child", requestPath];
         } else if (suite === "dialogs") {
-          r = { enabled: true, allowBrowser: true, allowBuild: false, allowNative: false, allowMain: false, allowPublish: false, appCommit: source, appTree: tree, qaCommit: source,
+          r = { enabled: true, allowBrowser: true, allowBuild: false, allowNative: false, allowMain: false, allowPublish: false, appCommit: source, appTree: tree, qaCommit: qaSource,
             appRoot: root, dist, receipt: receiptPath, route, output, receiptSha256: receiptHash, stopAtUTC: new Date(globalEnd).toISOString(), maxDurationMs: totalMs };
-          args = ["qa/dialog-keyboard-20261210/entry.mjs", "--run", ...["appRoot", "dist", "receipt", "route", "output", "stopAtUTC"].flatMap(k => ["--" + k, r[k]]), "--request", requestPath];
+          args = [qaFile("qa/dialog-keyboard-20261210/entry.mjs"), "--run", ...["appRoot", "dist", "receipt", "route", "output", "stopAtUTC"].flatMap(k => ["--" + k, r[k]]), "--request", requestPath];
           reportFile = path.join(output, "runner-report.json");
         } else if (suite === "paste") {
           r = { authorized: true, scope: "browser-internal-copy-paste-special-only", source, tree, buildReceiptSha256: receiptHash, output, route, stopAtUTC: new Date(globalEnd).toISOString(), maxDurationMs: totalMs };
-          args = ["qa/paste-special-20261210/browser.mjs", "--run", "--appRoot", root, "--dist", dist, "--receipt", receiptPath, "--route", route, "--output", output, "--request", requestPath, "--python", python, "--stopAtUTC", r.stopAtUTC];
+          args = [qaFile("qa/paste-special-20261210/browser.mjs"), "--run", "--appRoot", root, "--dist", dist, "--receipt", receiptPath, "--route", route, "--output", output, "--request", requestPath, "--python", python, "--stopAtUTC", r.stopAtUTC];
         } else {
           r = { schema: "presentation-objects-browser-v1", executionApproved: true, mode: "production-headless-browser", native: false, build: false, systemClipboard: false, hostPlatform: process.platform,
-            appSource: source, appTree: tree, qaSource: source, lockSha256: sha(await fs.readFile("pnpm-lock.yaml")), receiptSha256: receiptHash,
-            verifierSha256: sha(await fs.readFile("scripts/writer-proefbuild.mjs")), qaManifestSha256: sha(await fs.readFile("qa/presentation-objects-20261210/files.json")), route,
+            appSource: source, appTree: tree, qaSource, lockSha256: sha(await fs.readFile("pnpm-lock.yaml")), receiptSha256: receiptHash,
+            verifierSha256: sha(await fs.readFile("scripts/writer-proefbuild.mjs")), qaManifestSha256: sha(await fs.readFile(qaFile("qa/presentation-objects-20261210/files.json"))), route,
             nonce: randomBytes(16).toString("hex"), issuedAt: issued, startNotAfter: issued + 30000,
             workDeadline: issued + 12 * 60000, cleanupDeadline: issued + 14 * 60000, expiresAt: deadline };
           extra = { PRESENTATION_OBJECTS_SUPERVISED: "1", PRESENTATION_OBJECTS_PARENT_PID: String(process.pid), PRESENTATION_OBJECTS_EXPIRES: String(deadline) };
-          args = ["qa/presentation-objects-20261210/run.mjs", requestPath, sha(Buffer.from(JSON.stringify(r, null, 2) + "\n")), root, dist, receiptPath, output];
+          args = [qaFile("qa/presentation-objects-20261210/run.mjs"), requestPath, sha(Buffer.from(JSON.stringify(r, null, 2) + "\n")), root, dist, receiptPath, output];
         }
         await writeJSON(requestPath, r);
         const supervisor = await superviseOwnCommand({ command: process.execPath, args, cwd: root, env: { ...process.env, ...extra, ROUND_QA_PARENT_PID: String(process.pid) }, deadlineEpochMs: deadline + 5000,
-          receiptPath: path.join(base, tag + "-" + suite + "-supervisor.json"), metadata: { source, tree, suite, route, requestSha256: sha(await fs.readFile(requestPath)) } });
+          receiptPath: path.join(base, tag + "-" + suite + "-supervisor.json"), metadata: { source, tree, qaSource, suite, route, requestSha256: sha(await fs.readFile(requestPath)) } });
         let result; try { result = await readJSON(reportFile); } catch (e) { result = { missingReport: detail(e) }; }
         const cleanup = suite === "paste" ? result.resourcesClosed === true : result.cleanup?.browser === true && result.cleanup?.server === true;
         safe = cleanup && supervisor.ownedRootExitObserved === true && supervisor.timedOut === false && supervisor.signal === null;
