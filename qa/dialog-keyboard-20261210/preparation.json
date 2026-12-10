@@ -8,10 +8,10 @@
   "checks": {
     "command": "node --test qa/dialog-keyboard-20261210/contract.checks.mjs",
     "platform": "win32",
-    "passed": 13,
+    "passed": 14,
     "failed": 0,
     "skipped": 0,
-    "kind": "Node source/contract/negative/pure/fake-transport checks; no UI"
+    "kind": "Node source/contract/negative/pure/fake-transport and real temporary Git-history checks; no UI"
   },
   "productionBrowser": "NOTRUN",
   "native": "NOTRUN",
@@ -36,13 +36,13 @@
     },
     {
       "path": "qa/dialog-keyboard-20261210/contract.checks.mjs",
-      "bytes": 7562,
-      "sha256": "b23c1e5e8f595f0c545731f7df77006afd64da3912b514ba57f37868366c2617"
+      "bytes": 10342,
+      "sha256": "7e3cfe412f65345b6e2434159f79185f02e67367471a76d2f181986054dcc3d1"
     },
     {
       "path": "qa/dialog-keyboard-20261210/contract.mjs",
-      "bytes": 3000,
-      "sha256": "b11846df16e81691c2390af70b72c2a01cdd11c6001c1b3798f4083096efb0de"
+      "bytes": 3575,
+      "sha256": "41d152d464fe53ad79b4e399d5ae0b04e90b61bbec9a748188d149a9d4e4ec40"
     },
     {
       "path": "qa/dialog-keyboard-20261210/entry.mjs",
@@ -51,8 +51,8 @@
     },
     {
       "path": "qa/dialog-keyboard-20261210/README.md",
-      "bytes": 6718,
-      "sha256": "061ab1f78b94754dbacb6d0ef48c6569eb5c68e5672c6c0cc58e7ec1efad2206"
+      "bytes": 7284,
+      "sha256": "8829315cfa83079262765b1ea1a425459a288668fa98c0e2020da9c3d3e3ce34"
     },
     {
       "path": "qa/dialog-keyboard-20261210/request.disabled.json",
@@ -72,6 +72,12 @@
   "reviewDelta": [
     "HTTP/WS attempts retained; all WS closed before page load without upstream connect",
     "validateRunRequest enforces 2026-12-10T14:45:00Z upper stop bound",
-    "Original error string/name/message/stack retained in runner/case/page/cleanup evidence"
-  ]
+    "Original error string/name/message/stack retained in runner/case/page/cleanup evidence",
+    "Default DISABLED inspection qualifies current HEAD exact18 relevant blobs and records compatibleHead/tree; real history rejects all18 unstaged/staged/committed mutations"
+  ],
+  "previousClosure": {
+    "commit": "0cf9d4ef02771d258effebc52b9ae2f7e2bc7d16",
+    "preparationSha256": "b3747104f0d71538f348d838eee4f4da17245be41e80e8f813ca3ecdfca1e0fd"
+  },
+  "sourceCompatibility": "Baseline provenance retained; actual HEAD exact18 blob hashes and relevant staged/unstaged changes qualified separately; unrelated combined deltas do not authorize execution"
 }
