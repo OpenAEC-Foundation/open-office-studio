@@ -1,0 +1,69 @@
+{
+  "status": "PASS_BOUNDED_QUIET_ODS_FIXTURE_CORRECTION",
+  "issue": 434,
+  "recordedUtc": "2026-12-10T09:54:41.886334+00:00",
+  "parent": "3d43bbac2abbcfa3eaf7f2f041f3197172932384",
+  "changedTest": "src/import/rekenbladformaten.test.ts",
+  "change": "Only add one small real manifest-root/namespace with root and content.xml file entries, no chart, to the existing synthetic ZIP fixture. Existing filename/export/template/converter assertions remain byte-identical.",
+  "testCanonicalSHA256": "9da6f56a71a8aaf74a626bf2a61d99dde78290aa1667cfb91d7128d1cebe7cf4",
+  "productionInputsExactE3b6": [
+    "src/import/odfverlies.ts",
+    "src/import/openen.ts",
+    "src/i18n/locales/de/import.json",
+    "src/i18n/locales/en/import.json",
+    "src/i18n/locales/es/import.json",
+    "src/i18n/locales/fr/import.json",
+    "src/i18n/locales/it/import.json",
+    "src/i18n/locales/lo/import.json",
+    "src/i18n/locales/nl/import.json",
+    "src/i18n/locales/pt-BR/import.json",
+    "src/i18n/locales/zh-CN/import.json"
+  ],
+  "tests": {
+    "passed": 40,
+    "failed": 0,
+    "skipped": 0,
+    "files": [
+      "src/import/rekenbladformaten.test.ts",
+      "src/import/odfverlies.test.ts"
+    ],
+    "odfChecks": 29,
+    "missingMetadataCopyControl": "Unchanged and passed separately from the quiet fixture",
+    "fullCombinationRerunByAuthor": false
+  },
+  "historicalFullFailure": {
+    "rawPath": "C:\\Users\\alper\\.codex\\worktrees\\round-20261210-fixes\\open-office-studio\\.local\\full-combination.json",
+    "wholeRawSHA256": "2c32840d1c1bed18fdadff13030d462bb962275ae9d3ac1b617d64fddb7203e0",
+    "bytes": 1564122,
+    "counts": {
+      "numTotalTests": 4708,
+      "numPassedTests": 4682,
+      "numFailedTests": 1,
+      "numPendingTests": 25,
+      "success": false
+    },
+    "failedRecord": {
+      "file": "C:/Users/alper/.codex/worktrees/round-20261210-fixes/open-office-studio/src/import/rekenbladformaten.test.ts",
+      "assertion": {
+        "ancestorTitles": [
+          "rekenbladconversie en standaard bewaren (#32/#35)"
+        ],
+        "fullName": "rekenbladconversie en standaard bewaren (#32/#35) opent .ods via conversie en maakt van een sjabloon een nieuw XLSX-document",
+        "status": "failed",
+        "title": "opent .ods via conversie en maakt van een sjabloon een nieuw XLSX-document",
+        "duration": 24.02229999999986,
+        "failureMessages": [
+          "AssertionError: expected { soort: 'xlsx', alsNieuw: true, …(5) } to match object { soort: 'xlsx', …(2) }\n(4773 matching properties omitted from actual)\n    at Proxy.<anonymous> (file:///C:/Users/alper/.codex/worktrees/round-20261210-fixes/open-office-studio/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1155:10)\n    at Proxy.<anonymous> (file:///C:/Users/alper/.codex/worktrees/round-20261210-fixes/open-office-studio/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1029:14)\n    at Proxy.methodWrapper (file:///C:/Users/alper/.codex/worktrees/round-20261210-fixes/open-office-studio/node_modules/.pnpm/chai@5.3.3/node_modules/chai/index.js:1686:25)\n    at C:\\Users\\alper\\.codex\\worktrees\\round-20261210-fixes\\open-office-studio\\src\\import\\rekenbladformaten.test.ts:26:17\n    at file:///C:/Users/alper/.codex/worktrees/round-20261210-fixes/open-office-studio/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+        ],
+        "meta": {}
+      }
+    },
+    "sourceHead": "No source head embedded in raw report; current checkout head is not substituted as a test-run binding",
+    "preserved": true
+  },
+  "limits": [
+    "No productpolicy relaxation or change to e3b6 production files.",
+    "Fixture tests use successful conversion boundary stub; no new native Rust execution or full-format acceptance.",
+    "Root owns native/fullLinux candidate checks. No build/CI/GUI/main/PR/issue/publication action."
+  ]
+}

@@ -11,3 +11,7 @@ Product commit: e3b6c753c1a8bbc9a1aa7bd3e3338914856d9936, based on frozen ba7df9
 ## Native roundtrip fixture follow-up
 
 The ordinary Presentation roundtrip fixture now includes an empty bounded ODF styles root and a text/xml manifest entry. Its original content, image, helper, edit/save/reopen actions and assertions remain unchanged. Missing-styles safety remains a separate passing unit control. The local adapter tests remain explicitly skipped without a binary; see native-fixture-followup.json.
+
+## Quiet ODS format-fixture follow-up
+
+The synthetic ordinary ODS/OTS ZIP in rekenbladformaten.test.ts now includes a small chart-free ODF manifest. All existing format/template/converter assertions are byte-identical. The original full combination failure remains preserved by raw path and whole SHA in spreadsheet-fixture-followup.json; only the affected file plus the29 ODF checks were rerun locally. Missing-metadata copy protection remains a separate passing control.
