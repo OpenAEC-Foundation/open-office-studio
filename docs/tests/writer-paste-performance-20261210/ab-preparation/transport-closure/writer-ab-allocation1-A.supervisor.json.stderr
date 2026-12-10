@@ -1,0 +1,16 @@
+AssertionError [ERR_ASSERTION]: Error: response.body: Protocol error (Network.getResponseBody): Request content was evicted from inspector cache
+Response body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.
+
+1 !== 0
+
+    at Object.ready (file:///C:/Users/alper/.codex/worktrees/writer-perf-20261210/open-office-studio/scripts/writer-ab-profile.mjs:72:16)
+    at file:///C:/Users/alper/.codex/worktrees/writer-perf-20261210/open-office-studio/scripts/meet-writer-paste-diagnostic.mjs:148:50
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:541:9) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

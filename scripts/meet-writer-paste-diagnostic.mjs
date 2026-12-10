@@ -139,13 +139,13 @@ try {
       page.setDefaultTimeout(45000);
       const record = { mode, errors: [], snapshots: [], rounds: [] };
       result.variants.push(record);
-      const kernelResponses = ab ? watchABKernelResponses(context, base, ab) : null;
+      const kernelResponses = ab ? await watchABKernelResponses(context, page, base, ab) : null;
       if (kernelResponses) record.loadedKernels = kernelResponses.snapshot();
       page.on("pageerror", e => record.errors.push(e.message));
       await instrumentation(page);
       await page.goto(base + (mode === "offscreenReplay0" ? "?offscreenReplay=0" : ""));
       await ready(page, fixture);
-      if (kernelResponses) await kernelResponses.ready();
+      if (kernelResponses) { await kernelResponses.ready(); await kernelResponses.stop(); }
       writeABPartial(ab, "READY_FOR_PASTE", { loadedKernels: kernelResponses?.snapshot() });
       assert.equal(await page.evaluate(() => window.__appApis.tekst().getEditorRef().getYrsSession().paragraphs("body").map(p => p.text).join("")), seed);
       await page.locator(".canvas-page canvas:visible").first().click({ position: { x: 200, y: 120 } });
@@ -210,10 +210,11 @@ try {
       record.output = { path, sha256: createHash("sha256").update(bytes).digest("hex"), characters: text(bytes).length, exact: true };
       const reopen = await browser.newContext({ viewport: { width: 1366, height: 900 } });
       try {
-        const reopenedKernels = ab ? watchABKernelResponses(reopen, base, ab) : null;
+        const next = await reopen.newPage();
+        const reopenedKernels = ab ? await watchABKernelResponses(reopen, next, base, ab) : null;
         if (reopenedKernels) record.reopenedKernels = reopenedKernels.snapshot();
-        const next = await reopen.newPage(); await instrumentation(next); await next.goto(base); await ready(next, path);
-        if (reopenedKernels) await reopenedKernels.ready({ reserveMs: 0 });
+        await instrumentation(next); await next.goto(base); await ready(next, path);
+        if (reopenedKernels) { await reopenedKernels.ready({ reserveMs: 0 }); await reopenedKernels.stop(); }
         assert.equal(await next.evaluate(() => window.__appApis.tekst().getEditorRef().getYrsSession().paragraphs("body").map(p => p.text).join("")), seed.repeat(8));
         record.freshContextReopen = await snapshot(next);
       } finally { await reopen.close(); }

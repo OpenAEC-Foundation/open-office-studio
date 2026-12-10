@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { readMaterializedAB } from "./writer-kernel-ab.mjs";
+import { observeKernelBodies } from "./writer-ab-network.mjs";
 const sum = bytes => createHash("sha256").update(bytes).digest("hex");
 export const abStopEpochMs = Date.parse("2026-12-10T14:35:00Z");
 export const canonicalFixture = "docs/tests/writer-paste-performance-20261210/fixtures/single-paragraph-canonical.docx";
@@ -44,42 +45,21 @@ export function readABProfile(requestPath) {
 }
 
 /** Observes real browser/worker network responses. Never fetches, routes, or supplies kernel bytes. */
-export function watchABKernelResponses(context, origin, profile) {
-  const expected = new Map(), checked = new Set(), loaded = [], errors = [], pending = new Set();
+export async function watchABKernelResponses(context, page, origin, profile) {
+  const expected = new Map();
   for (const role of ["edit", "layout"]) {
     const name = profile.materialization.receipt.baseline.kernels[role].name;
     const asset = profile.build.files.find(f => f.name === name); assert(asset);
     expected.set(new URL(name, origin).href, { role, sha256: asset.sha256, bytes: asset.bytes });
   }
-  const listener = response => {
-    const url = response.url(), pin = expected.get(url);
-    if (!pin || checked.has(url)) return;
-    checked.add(url);
-    const task = (async () => {
-      assert.equal(response.status(), 200, "Kernel response must be an actual successful response");
-      const bytes = await response.body();
-      assert.equal(bytes.length, pin.bytes); assert.equal(sum(bytes), pin.sha256, "Loaded kernel bytes differ");
-      loaded.push({ ...pin, url, status: response.status(), checkedAtEpochMs: Date.now() });
-    })().catch(error => { errors.push(String(error).slice(0, 4000)); }).finally(() => pending.delete(task));
-    pending.add(task);
-  };
-  context.on("response", listener);
+  const observer = await observeKernelBodies(context, page, expected, Math.min(Date.now()+20000, profile.workDeadlineEpochMs));
   return {
-    snapshot: () => ({ expected: [...expected].map(([url, pin]) => ({ url, ...pin })), loaded, errors }),
+    snapshot: () => ({ expected: [...expected].map(([url, pin]) => ({ url, ...pin })), loaded: observer.loaded, errors: observer.errors, startup: observer.startup }),
     async ready({ reserveMs = 65000 } = {}) {
-      const until = Math.min(Date.now() + 20000, profile.workDeadlineEpochMs - reserveMs);
-      while (Date.now() < until) {
-        assert.equal(errors.length, 0, errors.join("\n"));
-        if (loaded.length === 2) {
-          await Promise.all(pending);
-          assert(profile.workDeadlineEpochMs > Date.now() + reserveMs, "Remaining clock cannot cover the required phase");
-          return;
-        }
-        await new Promise(resolve => setTimeout(resolve, 50));
-      }
-      assert.equal(loaded.length, 2, `Actual loaded WASM preflight missing roles: ${["edit", "layout"].filter(r => !loaded.some(l => l.role === r)).join(",")}`);
+      await observer.ready();
+      assert.equal(observer.loaded.length, 2, "Both actual loaded WASM roles required");
       assert(profile.workDeadlineEpochMs > Date.now() + reserveMs, "Required phase does not fit remaining clock");
     },
-    stop: () => context.off("response", listener),
+    stop: () => observer.stop(),
   };
 }
