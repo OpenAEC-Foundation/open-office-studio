@@ -13,8 +13,10 @@ const oldKernels = {
 function localDirectory(dir) {
   const resolved = path.resolve(dir), rel = path.relative(path.resolve(".local"), resolved);
   assert(rel && !rel.startsWith("..") && !path.isAbsolute(rel), "Private output must be a child of this checkout's .local");
-  for (let ancestor = resolved; ancestor !== path.dirname(path.resolve(".local")); ancestor = path.dirname(ancestor)) {
+  for (let ancestor = resolved; ; ancestor = path.dirname(ancestor)) {
     if (fs.existsSync(ancestor)) assert(!fs.lstatSync(ancestor).isSymbolicLink(), "Private output cannot traverse a link");
+    if (path.relative(path.resolve(".local"), ancestor) === "") break;
+    assert(ancestor !== path.dirname(ancestor), "Private output ancestor escaped the local root");
   }
   return resolved;
 }
