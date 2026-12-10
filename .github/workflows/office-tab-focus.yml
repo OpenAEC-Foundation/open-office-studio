@@ -44,11 +44,11 @@ on:
         required: false
         type: string
       qa_followup_scope:
-        description: Reuse the unchanged Writer result when testing the remaining UI families
+        description: Reuse unchanged suites when testing corrected remaining UI families
         required: false
         type: choice
         default: all
-        options: [all, remaining-ui]
+        options: [all, remaining-ui, dialogs-presentation]
 permissions:
   contents: read
 jobs:
