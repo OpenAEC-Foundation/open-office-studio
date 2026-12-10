@@ -1,0 +1,128 @@
+{
+  "source": "ba7df995831e25f3cce9d7881062e13718dbddc3",
+  "tree": "a7c901fc4462c70667e40012f157b606eccea3c0",
+  "run": 48506255013,
+  "attempt": 1,
+  "browserOnly": true,
+  "tabCases": 60,
+  "writerIssueRouteRuns": 24,
+  "artifacts": [
+    {
+      "os": "windows",
+      "artifact": 16385261677,
+      "bytes": 3000255,
+      "sha256": "ccf8efa7c32c478b69c76c0fbfcbf9971106d06aaf4e9b7f36b9c01ed7a45649",
+      "CRC": "PASS",
+      "reports": [
+        {
+          "route": "/",
+          "tabCases": 10,
+          "tabReportSha256": "ea44553626e4573808c8a81d210e96700d12b094356d072829371ba4944ee66c",
+          "writerIssues": [
+            361,
+            362,
+            363,
+            356
+          ],
+          "writerSummarySha256": "3fabd7ac2a7e166024747c22166e62fd9d7601f135b4921786cdfb829fcfd1c6",
+          "buildReceiptSha256": "b4f39387903d72a5435e7e12b6d583a38e1c9776a4a1c1f696a2d5701fe00fc4",
+          "assetCount": 717
+        },
+        {
+          "route": "/office/",
+          "tabCases": 10,
+          "tabReportSha256": "d40da23b6b0ccecd5492219d8137d0e8c373901b9b51f1107f2ffe5f67a327b1",
+          "writerIssues": [
+            361,
+            362,
+            363,
+            356
+          ],
+          "writerSummarySha256": "0f4e00aeffed5c9744dd3cd7dc186f329a18d2370d7140e6f029dc3cb3fb3683",
+          "buildReceiptSha256": "3c5d3b6d83f2c252485c1fea128b6f72b3c231bbd241edd978cdffee65a773ba",
+          "assetCount": 625
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "artifact": 16384442328,
+      "bytes": 3454013,
+      "sha256": "b36593744d7b4d8459191da12b1c72628f2636b13930c2112834fe0bac532323",
+      "CRC": "PASS",
+      "reports": [
+        {
+          "route": "/",
+          "tabCases": 10,
+          "tabReportSha256": "efd39b9cea94da81205af7a54c0003986f96c2351fa9ad306b0aa0d3bd02349e",
+          "writerIssues": [
+            361,
+            362,
+            363,
+            356
+          ],
+          "writerSummarySha256": "8a730b758d0e928c31d5d1a9abffa7b6699f035244f9738913a382d888837d52",
+          "buildReceiptSha256": "0efa9cab0efdddcdc1b6adf3da0d85bcea158fec00357931a8e39a55fa4f6df5",
+          "assetCount": 717
+        },
+        {
+          "route": "/office/",
+          "tabCases": 10,
+          "tabReportSha256": "76a45d95b3c879832e4e6340d44f37d603661a14d7a7aef7a10341aed0f766d0",
+          "writerIssues": [
+            361,
+            362,
+            363,
+            356
+          ],
+          "writerSummarySha256": "5d2811a49cf71f0b1265cfa7bdf382a2fc5c8e57db8c08615df05b163ea10c28",
+          "buildReceiptSha256": "2202910817ee33b8a97c231af290022fe37e92658ee35c0e051fa7cc2f1e7de1",
+          "assetCount": 625
+        }
+      ]
+    },
+    {
+      "os": "macos",
+      "artifact": 16384322979,
+      "bytes": 3165052,
+      "sha256": "8c9d0bc24e056fdfd0646dc972fafd8774859de7dfbcf55766896aa34b4e0fbf",
+      "CRC": "PASS",
+      "reports": [
+        {
+          "route": "/",
+          "tabCases": 10,
+          "tabReportSha256": "5709926e19a8ece1a26656bbbcd06d1c0d15570faf0a40031440875d06921444",
+          "writerIssues": [
+            361,
+            362,
+            363,
+            356
+          ],
+          "writerSummarySha256": "ef7ac0535ca64f85453c0a0e464a44aefe4537604e196a7644ee6c8203cd0e64",
+          "buildReceiptSha256": "b62833838db5c0ff46011e6b398c1f65d4b3f57d355c70495eba1acc69263eb5",
+          "assetCount": 717
+        },
+        {
+          "route": "/office/",
+          "tabCases": 10,
+          "tabReportSha256": "e12aa7eff9c3bc336a768f211c696483c19f066c687b012c4e3f417059fe8518",
+          "writerIssues": [
+            361,
+            362,
+            363,
+            356
+          ],
+          "writerSummarySha256": "30f65481b0df471f89b3dc1e8e0e77d28aa6d3aa5930bbcc596b6674cb96d979",
+          "buildReceiptSha256": "bff32caa9a3f48c643935f1f3c849762db80c6b4f04ddfda19c9e6e191f0c906",
+          "assetCount": 625
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Chromium production frontend on three host operating systems; not three native desktop edit/save acceptances.",
+    "Both root and /office/ routes were exercised.",
+    "Full built frontend assets were not downloaded for a second local rehash; source-bound producer receipts and retained report joins were verified.",
+    "No issue closure follows from these bounded tests."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "source": "ba7df995831e25f3cce9d7881062e13718dbddc3",
+  "tree": "a7c901fc4462c70667e40012f157b606eccea3c0",
+  "productChangesMade": false,
+  "githubWritesMade": false,
+  "findings": [
+    {
+      "id": "CLIPBOARD_PLAIN_INTENT_LEAK",
+      "severity": "P2 review finding",
+      "state": "SOURCE_AND_NATIVE_SAVED_DOCX_REPRODUCED",
+      "source": "src/tekst/bewerken/TekstBewerken.tsx:503,526",
+      "provenance": "Pre-existing 5c80ccaa (28 October); not caused by PR424/425.",
+      "observed": "CtrlShiftV followed by ordinary CtrlV after 314ms leaves both pastes plain. Ordinary rich-paste control preserved bold and italic.",
+      "expected": "The next ordinary paste again honors source formatting.",
+      "evidence": "windows-observations/clipboard-rich-fast-xml-audit.json",
+      "scope": "One independently fixable paste-intent problem; relevant to existing issue20. No issue created/closed or product fix applied."
+    },
+    {
+      "id": "ODF_OVERSIZED_METADATA_INSPECTION",
+      "severity": "P2 source/routing review finding",
+      "state": "ROUTING_REPRODUCED_WITH_CONTROLLED_CONVERTER_BOUNDARY",
+      "source": "src/import/odfverlies.ts:20-23",
+      "observed": "Metadata above4MiB is skipped and treated as no detected loss; original ODF write-back route is retained where equivalent small chart/master source opens as a separate copy.",
+      "limits": "Actual Rust conversion/acceptance and disk overwrite not executed. Ordinary format warning remains. No silent-overwrite or real-world data-loss claim.",
+      "evidence": "../../reviews/2026-12-10-odf-preservation/review.json"
+    },
+    {
+      "id": "WRITER_TRANSIENT_GLYPH_PAINT",
+      "state": "NATIVE_OBSERVATION_WITH_RECOVERY",
+      "observed": "Third whole-document paste temporarily showed spelling underlines without text at8.896s; next observation36.418s showed complete text without intervening input. Saved XML exact8xseed and normal process reopen passed.",
+      "limits": "Observation interval, not exact paint latency; original issue366 fixture absent; not a two-minute permanent freeze or proof of its original cause.",
+      "registration": "No matching exact issue established; no automatic reopen/new issue."
+    }
+  ]
+}

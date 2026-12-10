@@ -1,0 +1,250 @@
+[
+  {
+    "path": "presentatie-media-pauze/report.json",
+    "sha256": "cbb21fc05c0576de5d9a6e685fb37ba7de314be83f4523e13b14cdb708ac7a01",
+    "recordedReport": {
+      "codepoint": "ba7df995831e25f3cce9d7881062e13718dbddc3",
+      "worktreeDirty": false,
+      "platform": "linux",
+      "manualPause": [
+        {
+          "kind": "audio",
+          "key": "b",
+          "pass": true,
+          "before": 0.163893,
+          "after": {
+            "time": 0.163893,
+            "paused": true
+          }
+        },
+        {
+          "kind": "audio",
+          "key": "w",
+          "pass": true,
+          "before": 0.163893,
+          "after": {
+            "time": 0.163893,
+            "paused": true
+          }
+        },
+        {
+          "kind": "video",
+          "key": "b",
+          "pass": true,
+          "before": 0.936791,
+          "after": {
+            "time": 0.936791,
+            "paused": true
+          }
+        },
+        {
+          "kind": "video",
+          "key": "w",
+          "pass": true,
+          "before": 0.936791,
+          "after": {
+            "time": 0.936791,
+            "paused": true
+          }
+        }
+      ],
+      "resume": [
+        {
+          "kind": "audio",
+          "key": "b",
+          "pass": true
+        },
+        {
+          "kind": "audio",
+          "key": "w",
+          "pass": true
+        },
+        {
+          "kind": "video",
+          "key": "b",
+          "pass": true
+        },
+        {
+          "kind": "video",
+          "key": "w",
+          "pass": true
+        }
+      ],
+      "initialStarts": 2,
+      "reentryStarts": 2,
+      "completed": [
+        {
+          "kind": "audio",
+          "pass": true
+        },
+        {
+          "kind": "video",
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "pass": true
+    },
+    "qualification": "Recorded bounded checks/source-workflow attribution only. No independent media playback, PPTX poster/source preservation or PDF object/layout audit in this task."
+  },
+  {
+    "path": "presentatie-poster-capture/report.json",
+    "sha256": "57410c5434b46ec89b9358d71f6ea9bc8da3a8fbedf59baa0fd9d2f31c10dec2",
+    "recordedReport": {
+      "codepoint": "ba7df995831e25f3cce9d7881062e13718dbddc3",
+      "worktreeDirty": false,
+      "platform": "linux",
+      "cases": [
+        {
+          "name": "stale success after selection change",
+          "posterReady": 0,
+          "alerts": 0,
+          "pass": true
+        },
+        {
+          "name": "stale failure after selection change",
+          "posterReady": 0,
+          "alerts": 0,
+          "pass": true
+        },
+        {
+          "name": "current capture failure remains visible",
+          "pass": true
+        },
+        {
+          "name": "latest requested capture wins and survives real save/reopen",
+          "pass": true,
+          "posterSha256": "a36519899a632ab76c5fd0bac800ea3e091eb5761906fb36f721a3b6b89e18ac"
+        }
+      ],
+      "saveReopen": true,
+      "errors": [],
+      "pass": true
+    },
+    "qualification": "Recorded bounded checks/source-workflow attribution only. No independent media playback, PPTX poster/source preservation or PDF object/layout audit in this task."
+  },
+  {
+    "path": "presentation-truncation-fixed/report.json",
+    "sha256": "e44f40d9f22156af0c03a2c801a932d1b61577ed5aeaa5d34c092c8e2537bdbd",
+    "recordedReport": {
+      "baseline": false,
+      "native": {
+        "returned": 10000,
+        "truncated": true
+      },
+      "cases": [
+        "Find reports incomplete search instead of a false no-match or count",
+        "Replace current/all on incomplete results leave every story unchanged in actual download",
+        "Refining the query restores normal search/replace and one Undo",
+        "Actual Dutch UI displays the localized limit warning"
+      ],
+      "errors": [],
+      "status": "Te veel zoekresultaten. Verfijn de zoekopdracht; er is niets vervangen.",
+      "passed": true
+    },
+    "qualification": "Recorded bounded checks/source-workflow attribution only. No independent media playback, PPTX poster/source preservation or PDF object/layout audit in this task."
+  },
+  {
+    "path": "writer-pdf-interne-links/report.json",
+    "sha256": "4310f95c069a83f5df4f6417935a6fa6d3cef1d0900a6a1a566a7bf87033a28a",
+    "recordedReport": {
+      "browser": "151.0.7922.34",
+      "url": "http://127.0.0.1:37385/",
+      "cases": [
+        {
+          "name": "all",
+          "range": "",
+          "pageIds": [
+            6,
+            7,
+            8
+          ],
+          "internal": 4,
+          "targets": [
+            {
+              "id": 7,
+              "xy": "90 706.67 0"
+            },
+            {
+              "id": 8,
+              "xy": "90 706.67 0"
+            },
+            {
+              "id": 8,
+              "xy": "90 706.67 0"
+            },
+            {
+              "id": 7,
+              "xy": "90 687.447 0"
+            },
+            {
+              "id": 7,
+              "xy": "0 706 0"
+            },
+            {
+              "id": 8,
+              "xy": "0 706 0"
+            }
+          ]
+        },
+        {
+          "name": "first-only",
+          "range": "1",
+          "pageIds": [
+            6
+          ],
+          "internal": 0,
+          "targets": []
+        },
+        {
+          "name": "subset",
+          "range": "1,3",
+          "pageIds": [
+            6,
+            7
+          ],
+          "internal": 2,
+          "targets": [
+            {
+              "id": 7,
+              "xy": "90 706.67 0"
+            },
+            {
+              "id": 7,
+              "xy": "90 706.67 0"
+            },
+            {
+              "id": 7,
+              "xy": "0 706 0"
+            }
+          ]
+        },
+        {
+          "name": "reordered",
+          "range": "3,1",
+          "pageIds": [
+            6,
+            7
+          ],
+          "internal": 2,
+          "targets": [
+            {
+              "id": 6,
+              "xy": "90 706.67 0"
+            },
+            {
+              "id": 6,
+              "xy": "90 706.67 0"
+            },
+            {
+              "id": 6,
+              "xy": "0 706 0"
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    "qualification": "Recorded bounded checks/source-workflow attribution only. No independent media playback, PPTX poster/source preservation or PDF object/layout audit in this task."
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "recordedUTC": "2026-12-10T08:59:15.790932+00:00",
+  "sourceMain": "ba7df995831e25f3cce9d7881062e13718dbddc3",
+  "producerHead": "7fa6bc1b634994b7d73bc1e05f9b7ce86f2d6c9d",
+  "tree": "a7c901fc4462c70667e40012f157b606eccea3c0",
+  "version": "2026.50.1",
+  "installedEXE": "4f942aed5ebd90d78bd3711b59739eb53a484e0079b219cc9e4b45402363300e",
+  "windowsResults": {
+    "writerCopy": "COMPLETE_WITH_DELAY:7579chars/1083words ->15158/2166/4p->30316/4332/8p->60632/8664/15p; round3at8.896s underlineswithoutglyphs and staleAXcount; at36.418s complete. Observation bounds, not exact latency. DOCXXMLexact8xseed PASS; normalexit13280->newPID23848/reopen15p visible.",
+    "largeWorkbook": "PASS bounded native: 10000 rows/40001 cells/10001 formulas; edit/recalculate/nav/save/XML, normal process exit and new-process visible reopen retained A1=10/C1=12/E1=150015009.",
+    "writerToNotepad": "PASS:actualCtrlC/CtrlV exact RICHCLIP10 bold italic plain in new plain-text Notepad tab; unrelated restored usertab untouched.",
+    "formattedReturnPaste": "PASS control: ordinary Writer-to-Writer paste retained bold and italic runs in visible document and DOCX XML.",
+    "plainReturnPaste": "PASS: actual Notepad-to-Writer paste retained exact plain text; saved UTF-8 Notepad file independently matched.",
+    "crossOfficeClipboard": "PASS bounded Spreadsheet A1:C3 to Writer table: all nine values exact in DOCX XML and visible new-process reopen.",
+    "fastPlainThenRichPaste": "REPRODUCED DEFECT: CtrlShiftV then ordinary CtrlV 314ms apart made both pasted copies plain. Ordinary rich control retained formatting. Final saved XML and new-process visible reopen preserve result."
+  },
+  "performanceLimitations": [
+    "Single-machine bounded observations; no exact timing benchmark or broad speedup claim.",
+    "SyntheticDOCX, not original366fixture. Temporary9–36s symptom differs from minutes-long permanent-counter report.",
+    "MainprocessworkingSet95703040B is a single point; not totalWebViewmemory or baselinecomparison."
+  ],
+  "blocker": null,
+  "cleanup": {
+    "officeNormalExitVerified": true,
+    "ownOfficeWindowAbsent": true,
+    "ownNotepadWindowAbsent": true,
+    "captureKernelResetConfirmed": true,
+    "yellowBorderDisappearanceIndependentlyConfirmed": false,
+    "userNotepadRestoredTab": "Unmodified; content not read. Own saved tab and launched window closed."
+  },
+  "nativeScopeLimits": [
+    "Only Windows practice tests here; browser/platform reviews supplied separately by integration chat.",
+    "Clipboard paths tested: Writer to/from Notepad, Writer to Writer, Spreadsheet to Writer. No all-format/all-module coverage claim.",
+    "Synthetic Writer delay is not proof of original issue366 reproduction or its cause.",
+    "Installer is unsigned development build; current app tree matches pinned main, not older public same-version release."
+  ]
+}

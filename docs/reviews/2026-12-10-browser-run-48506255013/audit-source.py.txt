@@ -1,0 +1,95 @@
+import pathlib,json,hashlib,zipfile,stat,subprocess,re,datetime,xml.etree.ElementTree as ET
+ROOT=pathlib.Path('../..').resolve(); BASE=ROOT/'.local/integration-20261210'
+OUT=pathlib.Path('docs/reviews/2026-12-10-browser-run-48506255013');OUT.mkdir(parents=True,exist_ok=True)
+C='ba7df995831e25f3cce9d7881062e13718dbddc3';TREE='a7c901fc4462c70667e40012f157b606eccea3c0'
+sha=lambda b:hashlib.sha256(b).hexdigest()
+load=lambda p:json.loads(pathlib.Path(p).read_bytes())
+cache={}
+def git(p):
+ if p not in cache:cache[p]=subprocess.check_output(['git','show',C+':'+p])
+ return cache[p]
+source_checks=[]
+def source_hash(p,h,os):
+ b=git(p);lf=b.replace(b'\r\n',b'\n');crlf=lf.replace(b'\n',b'\r\n')
+ mode='Git-LF' if h==sha(lf) else 'Git-CRLF' if h==sha(crlf) else None
+ assert mode,(os,p,h,sha(lf),sha(crlf))
+ assert mode==('Git-CRLF' if os=='windows' and lf!=crlf else 'Git-LF'),(os,p,mode)
+ source_checks.append({'platform':os,'path':p,'observedSha256':h,'byteForm':mode,'canonicalGitSha256':sha(b)})
+platforms=[];manifest=[]; case_names=None;xml=[]
+for os,platform in [('windows','win32'),('linux','linux'),('macos','darwin')]:
+ d=BASE/('browser-'+os);inv=load(d/'inventory.json');payload=d/'unpacked';raw=(d/'original-proof.zip').read_bytes()
+ assert len(raw)==inv['zipBytes'] and sha(raw)==inv['zipSha256']
+ files={x['path']:x for x in inv['files']};assert len(files)==len(inv['files'])
+ with zipfile.ZipFile(d/'original-proof.zip') as z:
+  assert z.testzip() is None
+  assert len(z.infolist())==len({i.filename for i in z.infolist()})
+  assert {i.filename for i in z.infolist() if not i.is_dir()}==set(files)
+  for i in z.infolist():
+   n=pathlib.PurePosixPath(i.filename);assert not n.is_absolute() and '..' not in n.parts and ':' not in i.filename and '\\' not in i.filename and not stat.S_ISLNK(i.external_attr>>16)
+   if i.is_dir():continue
+   b=z.read(i);assert len(b)==files[i.filename]['bytes'] and sha(b)==files[i.filename]['sha256']
+   assert (payload/i.filename).read_bytes()==b
+   manifest.append({'platform':os,**files[i.filename]})
+ row={'platform':os,'rootArtifactInventory':str(d/'inventory.json'),'artifact':inv['artifact'],'zipBytes':len(raw),'wholeZipSha256':sha(raw),'members':len(files),'CRC':'PASS','routes':[]}
+ for route,label,tabdir,buildname in [('/','normal','tab-focus','dist-focus.build.json'),('/office/','hosted','tab-focus-hosted','dist-focus-hosted.build.json')]:
+  build=load(payload/buildname);assert (build['source'],build['tree'],build['route'],build['base'])==(C,TREE,route,'/' if route=='/' else './')
+  source_hash('pnpm-lock.yaml',build['lockSha256'],os);source_hash('scripts/writer-proefbuild.mjs',build['builder'],os)
+  assert 'index.html' in build['files'] and all(re.fullmatch('[a-f0-9]{64}',v) for v in build['files'].values())
+  tab=load(payload/tabdir/'report.json');assert tab['codepoint']==C and tab['dirty']==False and tab['platform']==platform and tab['route']==route
+  assert len(tab['cases'])==10 and all(c['passed'] is True for c in tab['cases']) and not tab['errors']
+  names=[c['name'] for c in tab['cases']]
+  if case_names is None:case_names=names
+  assert names==case_names
+  for p,h in tab['sourceHashes'].items():source_hash(p,h,os)
+  summary=load(payload/f'writer-combination-{label}/summary.json')
+  assert (summary['source'],summary['tree'],summary['route'],summary['platform'],summary['browserOnly'],summary['passed'])==(C,TREE,route,platform,True,True)
+  assert summary['buildReceiptSha256']==sha((payload/buildname).read_bytes()) and summary['buildReceipt']=='.local/'+buildname
+  assert [i['issue'] for i in summary['issues']]==[361,362,363,356]
+  issue_rows=[]
+  for i in summary['issues']:
+   assert i['passed'] and i['exitCode']==0 and i['signal'] is None
+   name=f"writer-combination-{label}-{i['issue']}/report.json";r=load(payload/name)
+   assert sha((payload/name).read_bytes())==i['reportSha256'] and r['status']=='passed' and not r.get('errors',[])
+   assert r['route']==route
+   if i['issue']==356:
+    assert r['applicationCommit']==C and r['applicationTree']==TREE and r['nativeBridge']==False
+    assert all(r[k] is True for k in ['offlineEditAndSave','readingOrder','tableContent','reopenedDocx','originalUnchanged','cleanupPassed','invalidInputPreservesTabs']) and not r['externalRequests']
+    path=payload/f'writer-combination-{label}-356/saved.docx'
+    with zipfile.ZipFile(path) as z:
+     assert z.testzip() is None;body=z.read('word/document.xml');doc=ET.fromstring(body)
+     for text in ['EPUB356 EDIT','EPUB EERSTE HOOFDSTUK','EPUB TWEEDE HOOFDSTUK','Hout','42']:assert text.encode() in body
+     assert body.index(b'EPUB EERSTE')<body.index(b'EPUB TWEEDE')
+     assert any(sha(z.read(n))==r['embeddedImageSha256'] for n in z.namelist() if n.startswith('word/media/'))
+     assert len(doc.findall('.//{http://schemas.openxmlformats.org/wordprocessingml/2006/main}tbl'))>=1
+    xml.append({'platform':os,'route':route,'path':str(path),'sha256':sha(path.read_bytes()),'CRC_XML_Markers_ReadingOrder_Table_EmbeddedImage':'PASS'})
+   else:
+    assert r['source']==C and r.get('dirty','') in [False,''] and r['buildReceipt']==build
+    assert r['acceptance'] is True if i['issue'] in [361,362] else True
+    for p,h in r.get('sourceHashes',r.get('sourceFiles',{})).items():source_hash(p,h,os)
+    if i['issue'] in [361,362]:
+     assert r['harness']['commit']==C
+     source_hash('scripts/proef-writer-kolom-undo.mjs' if i['issue']==361 else 'scripts/proef-writer-linthoogte.mjs',r['harness']['sha256'],os)
+    if i['issue']==361:
+     assert r['cleanupErrors']==[] and len(r['checks'])==27
+     # The 361 helper independently serializes the same parsed receipt with
+     # different JSON whitespace. Bind both original raw hashes via inventory;
+     # compare their complete parsed data rather than inventing raw equality.
+     assert load(payload/f'writer-combination-{label}-361/build-receipt.json')==build
+    if i['issue']==362:assert all(c['status']=='fulfilled' for c in r['cleanup'])
+    if i['issue']==363:
+     assert r['tree']==TREE and r['harnessCommit']==C and all(r['cleanup'].values())
+     assert r['buildReceiptFile']['sha256']==sha((payload/buildname).read_bytes())
+     assert r['fixtureSha256']==sha(git('public/templates/nieuw.docx'))
+     assert [x['language'] for x in r['results']]==['en','nl','lo']
+     for lang in r['results']:
+      assert not lang['errors']
+      capture=payload/f"writer-combination-{label}-363/{lang['screenshot']['name']}"
+      assert sha(capture.read_bytes())==lang['screenshot']['sha256']
+   issue_rows.append({'issue':i['issue'],'report':name,'sha256':i['reportSha256'],'status':'PASS_BOUNDED_REPORT_AND_SOURCE_BINDING'})
+  row['routes'].append({'route':route,'tabCases':10,'tabReportSha256':sha((payload/tabdir/'report.json').read_bytes()),'buildReceiptSha256':sha((payload/buildname).read_bytes()),'buildManifestAssets':len(build['files']),'summarySha256':sha((payload/f'writer-combination-{label}/summary.json').read_bytes()),'issues':issue_rows})
+ platforms.append(row)
+(OUT/'platform-audit.json').write_bytes((json.dumps(platforms,indent=2)+'\n').encode())
+(OUT/'source-hash-audit.json').write_bytes((json.dumps(source_checks,indent=2)+'\n').encode())
+(OUT/'xml-audit.json').write_bytes((json.dumps(xml,indent=2)+'\n').encode())
+(OUT/'raw-manifest.json').write_bytes((json.dumps(manifest,indent=2)+'\n').encode())
+print(json.dumps({'platforms':len(platforms),'tabCases':sum(x['tabCases'] for p in platforms for x in p['routes']),'sourceHashJoins':len(source_checks),'summarySubreports':24,'savedDOCXXMLAudits':len(xml),'manifestEntries':len(manifest)}))

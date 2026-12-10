@@ -1,0 +1,236 @@
+{
+  "status": "CHANGES_REQUIRED_BOUNDED_SOURCE_ROUTING_REGRESSION",
+  "reviewedUtc": "2026-12-10T08:47:09.802755+00:00",
+  "branch": "codex/review-odf-preservation-20261210",
+  "appCommit": "ba7df995831e25f3cce9d7881062e13718dbddc3",
+  "appTree": "a7c901fc4462c70667e40012f157b606eccea3c0",
+  "version": "2026.50.1",
+  "PRs": [
+    426,
+    427
+  ],
+  "findings": [
+    {
+      "severity": "P2",
+      "title": "Treat an uninspected ODF metadata part as unknown, not as no loss",
+      "file": "src/import/odfverlies.ts",
+      "line": 20,
+      "endLine": 23,
+      "trigger": "Successful ODS/ODP conversion with respectively manifest.xml/styles.xml originalSize >4194304. Same chart/master feature is detected below cap; XML-equivalent larger input silently yields[].",
+      "actual": "Actual bereidOpenen returns no alsNieuw and exports original ods/odp; actual tabbladReducer retains original source token; actual opslagplan returns terugschrijven with first-save confirmation. Actual blokkeerBijVerlies accepts qualified converted templates.",
+      "expected": "If metadata inspection is skipped/incomplete, preserve original by opening a detached OOXML copy, or explicitly refuse this source; do not make an uninspected result equivalent to verified absence. Keep the bounded scanner; no requirement to parse unbounded XML.",
+      "impact": "Copy-on-loss original protection can be bypassed on successful conversion. Saving may be offered against the original ODF after its normal format confirmation. ODP warning still states the original remains unchanged, although this route keeps its writeback token. Not a claim that saving is silent/unprompted.",
+      "reproduction": "Two committed failing regressions use production prepareOpen/reducer/storage-plan and a clearly declared successful-converter boundary stub returning genuine package-qualified repository templates. Two small counterparts pass.",
+      "qualification": "Application routing failure is independently reproduced. Actual native Rust acceptance/conversion of these large XML examples, an actual disk overwrite, and full ODF schema validation were NOT performed."
+    }
+  ],
+  "guardReview": {
+    "frontendSizeGate": "XLSX-source workbook gate allows these compressed~5KiB ODS packages; it does not impose4MiB ODFmetadata threshold. ODP has no such preflight gate.",
+    "nativePreflightSource": "packages/odf/src/lib.rs controleer_pakket allows100MiB archive,64MiB/part,256MiB aggregate,20000entries,XMLdepth256;4MiB+1 not rejected by those explicit checks. Downstream ODF parser limits/actual acceptance not dynamically exercised.",
+    "open": "Only odfVerlies.length>0 sets alsNieuw/exportOOXML; detector[] selects sourceextension.",
+    "reducer": "alsNieuw false/absent retains werkbestand supplied by native open; true clears it.",
+    "save": "Foreignformat prompt remains. No generic block for these converted safe templates; export warning is advisory, not a detachment guard. ODS lost sourcechart cannot be inferred from resulting chart-free template.",
+    "intendedBestEffort": "Detector comment says signal only, but the result is also the only copy/destination switch. No separate frontend unknown-inspection safety state found."
+  },
+  "criteriaRead": {
+    "PR426": "Detect ODS chart directories and ODP multiple/populated/laid-out masters; open independent OOXML copy when recognized content discarded so CtrlS cannot write original.",
+    "PR427": "Supported ODS charts imported editable while ODS remains independent of XLSX; editableODPmasters and complexfills remain open.",
+    "relatedIssues": [
+      32,
+      33,
+      66,
+      77
+    ],
+    "duplicates": "Read open/closed relevant ODS/ODP/chart/master roadmap descriptions; exact manifest.xml search no matches; no registration or APIwrite performed."
+  },
+  "sourceQualification": [
+    {
+      "ext": "ods",
+      "part": "META-INF/manifest.xml",
+      "largeUncompressedBytes": 4194305,
+      "smallBytes": 1244,
+      "largeBytes": 5395,
+      "wholeZipCRC": "PASS",
+      "allXMLWellFormed": true,
+      "smallLargeMetadataElementTreesEquivalentIgnoringWhitespace": true,
+      "allOtherPartsByteExact": true,
+      "largeSHA256": "2d91aafcea5318e5d7e71012df4e0064f88a9a0d686dfcf87fabc9df8d506497",
+      "ODFSchemaValidation": "NOT_RUN",
+      "actualNativeConversion": "NOT_RUN"
+    },
+    {
+      "ext": "odp",
+      "part": "styles.xml",
+      "largeUncompressedBytes": 4194305,
+      "smallBytes": 1148,
+      "largeBytes": 5302,
+      "wholeZipCRC": "PASS",
+      "allXMLWellFormed": true,
+      "smallLargeMetadataElementTreesEquivalentIgnoringWhitespace": true,
+      "allOtherPartsByteExact": true,
+      "largeSHA256": "31e5ae56ebe8092de3e9d8551b8fdcbac0441447be8b4a9b9acc8fdfd20ed1ed",
+      "ODFSchemaValidation": "NOT_RUN",
+      "actualNativeConversion": "NOT_RUN"
+    }
+  ],
+  "observations": {
+    "ods": {
+      "observed": {
+        "detected": [],
+        "exportFormaat": "ods",
+        "lossWarning": false,
+        "workFile": {
+          "token": "original-source",
+          "naam": "Source.ods"
+        },
+        "plan": {
+          "route": "terugschrijven",
+          "ext": "ods",
+          "bevestigen": true
+        }
+      },
+      "compressedSourceBytes": 5395,
+      "metadataBytes": 4194305,
+      "sourceSha256": "2d91aafcea5318e5d7e71012df4e0064f88a9a0d686dfcf87fabc9df8d506497",
+      "convertedSha256": "0f3ba70a70215b2814959b2b70e651a63f4b497c66b7eedbf9fb2ead2f2ee544",
+      "converter": "Explicit successful-conversion boundary stub returning qualified repository OOXML template; no actual native conversion",
+      "exportHardGuard": "No exception from actual blokkeerBijVerlies",
+      "exportWarning": {
+        "moment": "opslaan",
+        "kop": "Bij opslaan als .ods: omzetting.",
+        "regels": [
+          {
+            "onderdeel": "Omzetting",
+            "gevolg": "Bij het omzetten van OpenDocument-bestanden kunnen opmaak en ingesloten objecten verloren gaan. Bewaar het origineel en controleer de opgeslagen kopie."
+          }
+        ]
+      }
+    },
+    "odp": {
+      "observed": {
+        "detected": [],
+        "exportFormaat": "odp",
+        "lossWarning": false,
+        "workFile": {
+          "token": "original-source",
+          "naam": "Source.odp"
+        },
+        "plan": {
+          "route": "terugschrijven",
+          "ext": "odp",
+          "bevestigen": true
+        }
+      },
+      "compressedSourceBytes": 5302,
+      "metadataBytes": 4194305,
+      "sourceSha256": "31e5ae56ebe8092de3e9d8551b8fdcbac0441447be8b4a9b9acc8fdfd20ed1ed",
+      "convertedSha256": "ef220706f4ac866df87eb848f24a1250732fdecefe4bd34b579f83e1836c7ce9",
+      "converter": "Explicit successful-conversion boundary stub returning qualified repository OOXML template; no actual native conversion",
+      "exportHardGuard": "No exception from actual blokkeerBijVerlies",
+      "exportWarning": {
+        "moment": "opslaan",
+        "kop": "Bij opslaan als .odp: omzetting, diamodellen en indelingen.",
+        "regels": [
+          {
+            "onderdeel": "Omzetting",
+            "gevolg": "Bij het omzetten van OpenDocument-bestanden kunnen opmaak en ingesloten objecten verloren gaan. Bewaar het origineel en controleer de opgeslagen kopie."
+          },
+          {
+            "id": "native-odf-diamodellen",
+            "onderdeel": "Diamodellen en indelingen",
+            "gevolg": "Gaan bij omzetten verloren (aangetoond in de testmatrix). Het origineel blijft ongewijzigd."
+          }
+        ]
+      }
+    }
+  },
+  "tests": {
+    "existing": "33 existing rapport/workbestand tests PASS",
+    "new": "2small controlsPASS,2large regression assertionsFAIL as expected on frozen source",
+    "combinedFirstRun": {
+      "passed": 35,
+      "failed": 2
+    },
+    "finalRegressionOnly": {
+      "passed": 2,
+      "failed": 2
+    },
+    "typescript": "tsc --noEmit exit0",
+    "runPlatform": "Local Windows Node24.22.3; shared exactlock dependencies, LF-only lockcontent equal; same vendorWASM setup; no dependency reinstall or retarget."
+  },
+  "canonicalSources": [
+    {
+      "path": "src/import/odfverlies.ts",
+      "gitBlob": "9bb48ad769cee0cc75aa7011ef720b23f7f26e31",
+      "canonicalGitSHA256": "92f47646e978773f2dc161e84ae26cb9e07dc7b523dc0d0178597376bdad4e57"
+    },
+    {
+      "path": "src/import/openen.ts",
+      "gitBlob": "4bab619a0c26006ad373f5412603990eb598d9fd",
+      "canonicalGitSHA256": "b22447b6d5ad8930553bb59042ec5a42bd71ab6cf2b90c5191bfb7ef0044ba92"
+    },
+    {
+      "path": "src/import/rapport.ts",
+      "gitBlob": "5d6ba08d2d9d805b8d16e68a2ff1ae21536a9ac1",
+      "canonicalGitSHA256": "5bb7c39a8609c177740ac34e49017757f2d0ec7ea773a4407112e5e9b26efdd7"
+    },
+    {
+      "path": "src/export/bewaar.ts",
+      "gitBlob": "7b23a3811224a628a67657588a08119c2e22a707",
+      "canonicalGitSHA256": "e40a2adf9ec561acb714668a477f316c1c5f4c09d842c4ba8ffaff52b3ba5caf"
+    },
+    {
+      "path": "src/werkbestand.ts",
+      "gitBlob": "9a5d080c8b01e9d61edfefcce9b47b634648f828",
+      "canonicalGitSHA256": "292882613921d4a34a6877528973199f98a172b2157aee31882c1bf2b66cb4eb"
+    },
+    {
+      "path": "src/tabbladen.ts",
+      "gitBlob": "b7a7a821e7a908fd8706e3972a230157df231e53",
+      "canonicalGitSHA256": "235cbc2c735bcc3ce33bda9db463039bec5dceb8c3ac7ede31040d95ba226f49"
+    },
+    {
+      "path": "src/OfficeStudio.tsx",
+      "gitBlob": "048e990e945a20cb2d0ec527ccccad62c905a006",
+      "canonicalGitSHA256": "db51ffefdd413cdb29535a4f21d9575102a80ae0ca510988e0c6dd9425896db0"
+    },
+    {
+      "path": "packages/odf/src/lib.rs",
+      "gitBlob": "89727510a6768fed0f96d9e597c4045142b299a9",
+      "canonicalGitSHA256": "8510a8f50f643539297e3f95cf31abd6b0a36a274adb164c713953d96c328c5d"
+    },
+    {
+      "path": "packages/odf/src/rekenblad.rs",
+      "gitBlob": "15733b22bcec6a286017d91bdea73de79f663a92",
+      "canonicalGitSHA256": "0e47db0209e7dd59a8a4b5613a1a565736ae2c2b72ed654f758ee5b9a80c578c"
+    },
+    {
+      "path": "scripts/native-odf.test.mjs",
+      "gitBlob": "ee4fc5c0ac6a259e18d2478b71cc9406e41f3c7d",
+      "canonicalGitSHA256": "a9ec7eb3be510c156e62667f2a2967119d32eff11e5998199512c291490ebaf3"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "gitBlob": "020d691135bbf71ce4fa9e380c2f667bee408f6d",
+      "canonicalGitSHA256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53"
+    },
+    {
+      "path": "public/templates/nieuw.xlsx",
+      "gitBlob": "16ea46727776d6df8baa0f8dbd8c50dfed197145",
+      "canonicalGitSHA256": "0f3ba70a70215b2814959b2b70e651a63f4b497c66b7eedbf9fb2ead2f2ee544"
+    },
+    {
+      "path": "public/templates/nieuw.pptx",
+      "gitBlob": "6b7bdfd5bdec6f61631bc4e04845873a5111743b",
+      "canonicalGitSHA256": "ef220706f4ac866df87eb848f24a1250732fdecefe4bd34b579f83e1836c7ce9"
+    }
+  ],
+  "limitations": [
+    "Explicit successful-converter boundary stub; not an actual native ODF conversion or on-disk write.",
+    "XML syntax and small/large equivalence independently validated with stdlib; full ODF schema validation NOT_RUN.",
+    "Whitespace-expanded parts deliberately minimal bounded synthetic examples, not user corpus or statistical frequency evidence.",
+    "No product patch, nativehost, appbuild, browserUI, largeartifact download, mainmerge, issue/APIwrite or publication.",
+    "Tests intentionally remain red on this review-only branch to preserve the missing safeguard; do not integrate as a green product fix."
+  ],
+  "cleanup": "All source-review/test CLI helpers finished; no GUI/capture session created."
+}
