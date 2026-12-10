@@ -52,7 +52,7 @@ The earlier private ASCII-only probe is superseded as a product proposal. Reuse/
 
 ## Standalone upstream algorithm check
 
-`upstream-probe/` contains the exact production prefix of the upstream index module, the literal pinned reference helper, a standalone test/benchmark, license and execution receipts. Its 16,784 slice comparisons cover ASCII, accents, combining marks, astral emoji, ZWJ, RTL, CJK, NUL, empty/reversed/out-of-range bounds and repeated text. The cache's repeated lookup returns the same index instance.
+`upstream-probe/` contains the unchanged production implementation of the upstream index module (with local LF/CRLF normalization), the literal pinned reference helper, a standalone test/benchmark, license and execution receipts. Its 16,784 slice comparisons cover ASCII, accents, combining marks, astral emoji, ZWJ, RTL, CJK, NUL, empty/reversed/out-of-range bounds and repeated text. The cache's repeated lookup returns the same index instance.
 
 The retained benchmark shows substantially less helper work for ASCII and Unicode, with exactly equal emitted bytes. It is an optimized Windows Rust 1.99.1 standalone executable, **not the repository-pinned Rust 1.98.1 build, a full-crate test, a WASM comparison or an application speedup measurement**. Initial wrapper compilation errors are not application failures. Rebuild commands:
 
