@@ -1,0 +1,1335 @@
+kern	Set up job	﻿2026-12-10T12:23:15.6048277Z Current runner version: '2.338.2'
+kern	Set up job	2026-12-10T12:23:15.6075106Z ##[group]Runner Image Provisioner
+kern	Set up job	2026-12-10T12:23:15.6076146Z Hosted Compute Agent
+kern	Set up job	2026-12-10T12:23:15.6076842Z Version: 20261207.648
+kern	Set up job	2026-12-10T12:23:15.6077894Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+kern	Set up job	2026-12-10T12:23:15.6078645Z Build Date: 2026-12-07T12:11:09Z
+kern	Set up job	2026-12-10T12:23:15.6079492Z Worker ID: {491cc074-e1e3-4c4c-8ebc-57a71ed0da6a}
+kern	Set up job	2026-12-10T12:23:15.6080224Z Region: westus
+kern	Set up job	2026-12-10T12:23:15.6081135Z Cloud: Azure
+kern	Set up job	2026-12-10T12:23:15.6081743Z ##[endgroup]
+kern	Set up job	2026-12-10T12:23:15.6083286Z ##[group]Operating System
+kern	Set up job	2026-12-10T12:23:15.6084035Z Ubuntu
+kern	Set up job	2026-12-10T12:23:15.6084574Z 22.04.5
+kern	Set up job	2026-12-10T12:23:15.6085096Z LTS
+kern	Set up job	2026-12-10T12:23:15.6085694Z ##[endgroup]
+kern	Set up job	2026-12-10T12:23:15.6086278Z ##[group]Runner Image
+kern	Set up job	2026-12-10T12:23:15.6087067Z Image: ubuntu-22.04
+kern	Set up job	2026-12-10T12:23:15.6087834Z Version: 20261207.385.1
+kern	Set up job	2026-12-10T12:23:15.6088904Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20261207.385/images/ubuntu/Ubuntu2204-Readme.md
+kern	Set up job	2026-12-10T12:23:15.6090819Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20261207.385
+kern	Set up job	2026-12-10T12:23:15.6091900Z ##[endgroup]
+kern	Set up job	2026-12-10T12:23:15.6093016Z ##[group]GITHUB_TOKEN Permissions
+kern	Set up job	2026-12-10T12:23:15.6095176Z Contents: read
+kern	Set up job	2026-12-10T12:23:15.6095820Z Metadata: read
+kern	Set up job	2026-12-10T12:23:15.6096404Z ##[endgroup]
+kern	Set up job	2026-12-10T12:23:15.6099048Z Secret source: Actions
+kern	Set up job	2026-12-10T12:23:15.6100062Z Cache mode: write
+kern	Set up job	2026-12-10T12:23:15.6100902Z Prepare workflow directory
+kern	Set up job	2026-12-10T12:23:15.6451549Z Prepare all required actions
+kern	Set up job	2026-12-10T12:23:15.6501431Z Getting action download info
+kern	Set up job	2026-12-10T12:23:16.1605544Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+kern	Set up job	2026-12-10T12:23:16.2535310Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+kern	Set up job	2026-12-10T12:23:16.3477985Z Download action repository 'pnpm/action-setup@v4' (SHA:b906affcce14559ad1aafd4ab0e942779e9f58b1)
+kern	Set up job	2026-12-10T12:23:16.7418679Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+kern	Set up job	2026-12-10T12:23:16.8316938Z Download action repository 'dtolnay/rust-toolchain@1.98.1' (SHA:7b25afce168f9439cf99dd4cfba0408820bf4d63)
+kern	Set up job	2026-12-10T12:23:17.0146634Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+kern	Set up job	2026-12-10T12:23:17.1155685Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+kern	Set up job	2026-12-10T12:23:17.4400916Z Complete job name: kern
+kern	Run actions/checkout@v4	﻿2026-12-10T12:23:17.5521268Z ##[group]Run actions/checkout@v4
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.5522587Z with:
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.5523486Z   repository: OpenAEC-Foundation/open-office-studio
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.5531869Z   token: ***
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.5532636Z   ssh-strict: true
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.5533402Z   ssh-user: git
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.5534194Z   persist-credentials: true
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.5535081Z   clean: true
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.5535876Z   sparse-checkout-cone-mode: true
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.5536850Z   fetch-depth: 1
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.5537724Z   fetch-tags: false
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.5538534Z   show-progress: true
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.5539343Z   lfs: false
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.5540071Z   submodules: false
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.5540879Z   set-safe-directory: true
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.5541790Z   allow-unsafe-pr-checkout: false
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.5542990Z ##[endgroup]
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8218310Z Syncing repository: OpenAEC-Foundation/open-office-studio
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8223114Z ##[group]Getting Git version info
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8225832Z Working directory is '/home/runner/work/open-office-studio/open-office-studio'
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8229150Z [command]/usr/bin/git version
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8303774Z git version 2.56.1
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8328541Z ##[endgroup]
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8343802Z Temporarily overriding HOME='/home/runner/work/_temp/15cb4f11-08b2-47f4-bb6d-08bdc1a49321' before making global git config changes
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8347897Z Adding repository directory to the temporary git global config as a safe directory
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8351110Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-office-studio/open-office-studio
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8398632Z Deleting the contents of '/home/runner/work/open-office-studio/open-office-studio'
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8402655Z ##[group]Initializing the repository
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8406385Z [command]/usr/bin/git init /home/runner/work/open-office-studio/open-office-studio
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8547202Z hint: Using 'master' as the name for the initial branch. This default branch name
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8549589Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8552343Z hint: to use in all of your new repositories, which will suppress this warning,
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8554698Z hint: call:
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8556094Z hint:
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8558032Z hint: 	git config --global init.defaultBranch <name>
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8560224Z hint:
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8562323Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8565950Z hint: 'development'. The just-created branch can be renamed via this command:
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8569274Z hint:
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8570528Z hint: 	git branch -m <name>
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8571956Z hint:
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8573895Z hint: Disable this message with "git config set advice.defaultBranchName false"
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8576517Z Initialized empty Git repository in /home/runner/work/open-office-studio/open-office-studio/.git/
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8581124Z [command]/usr/bin/git remote add origin https://github.com/OpenAEC-Foundation/open-office-studio
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8612861Z ##[endgroup]
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8614480Z ##[group]Disabling automatic garbage collection
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8616087Z [command]/usr/bin/git config --local gc.auto 0
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8654020Z ##[endgroup]
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8661703Z ##[group]Setting up auth
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8663131Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.8697785Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.9106412Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.9145176Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.9409438Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.9454052Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.9716262Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.9758996Z ##[endgroup]
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.9761566Z ##[group]Fetching the repository
+kern	Run actions/checkout@v4	2026-12-10T12:23:17.9772386Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1f5091b5ea4a83474818f915567e2ae2526b325c:refs/remotes/origin/codex/writer-perf-kernel-20261210
+kern	Run actions/checkout@v4	2026-12-10T12:23:23.7105910Z From https://github.com/OpenAEC-Foundation/open-office-studio
+kern	Run actions/checkout@v4	2026-12-10T12:23:23.7108228Z  * [new ref]         1f5091b5ea4a83474818f915567e2ae2526b325c -> origin/codex/writer-perf-kernel-20261210
+kern	Run actions/checkout@v4	2026-12-10T12:23:23.7116010Z ##[endgroup]
+kern	Run actions/checkout@v4	2026-12-10T12:23:23.7116583Z ##[group]Determining the checkout info
+kern	Run actions/checkout@v4	2026-12-10T12:23:23.7117810Z ##[endgroup]
+kern	Run actions/checkout@v4	2026-12-10T12:23:23.7123131Z [command]/usr/bin/git sparse-checkout disable
+kern	Run actions/checkout@v4	2026-12-10T12:23:23.7171578Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+kern	Run actions/checkout@v4	2026-12-10T12:23:23.7203883Z ##[group]Checking out the ref
+kern	Run actions/checkout@v4	2026-12-10T12:23:23.7209233Z [command]/usr/bin/git checkout --progress --force -B codex/writer-perf-kernel-20261210 refs/remotes/origin/codex/writer-perf-kernel-20261210
+kern	Run actions/checkout@v4	2026-12-10T12:23:24.7371816Z Updating files:  81% (5646/6946)
+kern	Run actions/checkout@v4	2026-12-10T12:23:24.7429267Z Updating files:  82% (5696/6946)
+kern	Run actions/checkout@v4	2026-12-10T12:23:24.7493135Z Updating files:  83% (5766/6946)
+kern	Run actions/checkout@v4	2026-12-10T12:23:24.7557890Z Updating files:  84% (5835/6946)
+kern	Run actions/checkout@v4	2026-12-10T12:23:24.7605766Z Updating files:  85% (5905/6946)
+kern	Run actions/checkout@v4	2026-12-10T12:23:24.7660717Z Updating files:  86% (5974/6946)
+kern	Run actions/checkout@v4	2026-12-10T12:23:24.7710817Z Updating files:  87% (6044/6946)
+kern	Run actions/checkout@v4	2026-12-10T12:23:24.7762042Z Updating files:  88% (6113/6946)
+kern	Run actions/checkout@v4	2026-12-10T12:23:24.7809807Z Updating files:  89% (6182/6946)
+kern	Run actions/checkout@v4	2026-12-10T12:23:24.7857018Z Updating files:  90% (6252/6946)
+kern	Run actions/checkout@v4	2026-12-10T12:23:24.7908582Z Updating files:  91% (6321/6946)
+kern	Run actions/checkout@v4	2026-12-10T12:23:24.7955495Z Updating files:  92% (6391/6946)
+kern	Run actions/checkout@v4	2026-12-10T12:23:24.7999367Z Updating files:  93% (6460/6946)
+kern	Run actions/checkout@v4	2026-12-10T12:23:24.8044113Z Updating files:  94% (6530/6946)
+kern	Run actions/checkout@v4	2026-12-10T12:23:24.8095824Z Updating files:  95% (6599/6946)
+kern	Run actions/checkout@v4	2026-12-10T12:23:24.8146373Z Updating files:  96% (6669/6946)
+kern	Run actions/checkout@v4	2026-12-10T12:23:24.8192370Z Updating files:  97% (6738/6946)
+kern	Run actions/checkout@v4	2026-12-10T12:23:24.8238688Z Updating files:  98% (6808/6946)
+kern	Run actions/checkout@v4	2026-12-10T12:23:24.9988717Z Updating files:  99% (6877/6946)
+kern	Run actions/checkout@v4	2026-12-10T12:23:24.9989902Z Updating files: 100% (6946/6946)
+kern	Run actions/checkout@v4	2026-12-10T12:23:24.9990714Z Updating files: 100% (6946/6946), done.
+kern	Run actions/checkout@v4	2026-12-10T12:23:25.0077184Z Switched to a new branch 'codex/writer-perf-kernel-20261210'
+kern	Run actions/checkout@v4	2026-12-10T12:23:25.0081318Z branch 'codex/writer-perf-kernel-20261210' set up to track 'origin/codex/writer-perf-kernel-20261210'.
+kern	Run actions/checkout@v4	2026-12-10T12:23:25.0216348Z ##[endgroup]
+kern	Run actions/checkout@v4	2026-12-10T12:23:25.0263844Z [command]/usr/bin/git log -1 --format=%H
+kern	Run actions/checkout@v4	2026-12-10T12:23:25.0291922Z 1f5091b5ea4a83474818f915567e2ae2526b325c
+kern	Qualify bounded manual source and cleanup reserve	﻿2026-12-10T12:23:25.0557695Z ##[group]Run node scripts/tekstkern-proefguard.mjs
+kern	Qualify bounded manual source and cleanup reserve	2026-12-10T12:23:25.0558174Z ^[[36;1mnode scripts/tekstkern-proefguard.mjs^[[0m
+kern	Qualify bounded manual source and cleanup reserve	2026-12-10T12:23:25.0815312Z shell: /usr/bin/bash -e {0}
+kern	Qualify bounded manual source and cleanup reserve	2026-12-10T12:23:25.0815648Z env:
+kern	Qualify bounded manual source and cleanup reserve	2026-12-10T12:23:25.0815980Z   KERNEL_EXPECTED_SOURCE: 1f5091b5ea4a83474818f915567e2ae2526b325c
+kern	Qualify bounded manual source and cleanup reserve	2026-12-10T12:23:25.0816425Z   KERNEL_STOP_AT_UTC: 2026-12-10T14:35:00Z
+kern	Qualify bounded manual source and cleanup reserve	2026-12-10T12:23:25.0816754Z ##[endgroup]
+kern	Qualify bounded manual source and cleanup reserve	2026-12-10T12:23:25.3112243Z {"source":"1f5091b5ea4a83474818f915567e2ae2526b325c","checkedAtUTC":"2026-12-10T12:23:25.301Z","workEndUTC":"2026-12-10T13:08:25.301Z","stopAtUTC":"2026-12-10T14:35:00Z","checkoutCapMinutes":5,"workMinutes":45,"cleanupMinutes":10,"publication":false,"vendorReplacement":false}
+kern	Run actions/setup-node@v4	﻿2026-12-10T12:23:25.3270383Z ##[group]Run actions/setup-node@v4
+kern	Run actions/setup-node@v4	2026-12-10T12:23:25.3270679Z with:
+kern	Run actions/setup-node@v4	2026-12-10T12:23:25.3270883Z   node-version: 22
+kern	Run actions/setup-node@v4	2026-12-10T12:23:25.3271094Z   always-auth: false
+kern	Run actions/setup-node@v4	2026-12-10T12:23:25.3271307Z   check-latest: false
+kern	Run actions/setup-node@v4	2026-12-10T12:23:25.3273526Z   token: ***
+kern	Run actions/setup-node@v4	2026-12-10T12:23:25.3273728Z env:
+kern	Run actions/setup-node@v4	2026-12-10T12:23:25.3273945Z   KERNEL_WORK_END_UTC: 2026-12-10T13:08:25.301Z
+kern	Run actions/setup-node@v4	2026-12-10T12:23:25.3274239Z ##[endgroup]
+kern	Run actions/setup-node@v4	2026-12-10T12:23:25.4801904Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+kern	Run actions/setup-node@v4	2026-12-10T12:23:25.4806037Z (node:2252) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+kern	Run actions/setup-node@v4	2026-12-10T12:23:25.4806803Z (Use `node --trace-deprecation ...` to show where the warning was created)
+kern	Run actions/setup-node@v4	2026-12-10T12:23:25.4809616Z ##[group]Environment details
+kern	Run actions/setup-node@v4	2026-12-10T12:23:25.8723843Z node: v22.23.5
+kern	Run actions/setup-node@v4	2026-12-10T12:23:25.8724546Z npm: 10.9.9
+kern	Run actions/setup-node@v4	2026-12-10T12:23:25.8724927Z yarn: 1.22.22
+kern	Run actions/setup-node@v4	2026-12-10T12:23:25.8725892Z ##[endgroup]
+kern	Run pnpm/action-setup@v4	﻿2026-12-10T12:23:25.8881432Z ##[group]Run pnpm/action-setup@v4
+kern	Run pnpm/action-setup@v4	2026-12-10T12:23:25.8881732Z with:
+kern	Run pnpm/action-setup@v4	2026-12-10T12:23:25.8881926Z   version: 11.25.0
+kern	Run pnpm/action-setup@v4	2026-12-10T12:23:25.8882151Z   dest: ~/setup-pnpm
+kern	Run pnpm/action-setup@v4	2026-12-10T12:23:25.8882369Z   run_install: null
+kern	Run pnpm/action-setup@v4	2026-12-10T12:23:25.8882573Z   cache: false
+kern	Run pnpm/action-setup@v4	2026-12-10T12:23:25.8882786Z   cache_dependency_path: pnpm-lock.yaml
+kern	Run pnpm/action-setup@v4	2026-12-10T12:23:25.8883072Z   package_json_file: package.json
+kern	Run pnpm/action-setup@v4	2026-12-10T12:23:25.8883548Z   standalone: false
+kern	Run pnpm/action-setup@v4	2026-12-10T12:23:25.8883756Z env:
+kern	Run pnpm/action-setup@v4	2026-12-10T12:23:25.8883972Z   KERNEL_WORK_END_UTC: 2026-12-10T13:08:25.301Z
+kern	Run pnpm/action-setup@v4	2026-12-10T12:23:25.8884261Z ##[endgroup]
+kern	Run pnpm/action-setup@v4	2026-12-10T12:23:26.0429153Z ##[group]Running self-installer...
+kern	Run pnpm/action-setup@v4	2026-12-10T12:23:26.4871146Z (node:2295) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+kern	Run pnpm/action-setup@v4	2026-12-10T12:23:26.4873265Z (Use `node --trace-deprecation ...` to show where the warning was created)
+kern	Run pnpm/action-setup@v4	2026-12-10T12:23:26.6101503Z Progress: resolved 1, reused 0, downloaded 0, added 0
+kern	Run pnpm/action-setup@v4	2026-12-10T12:23:26.6204604Z Packages: +1
+kern	Run pnpm/action-setup@v4	2026-12-10T12:23:26.6205086Z +
+kern	Run pnpm/action-setup@v4	2026-12-10T12:23:26.9633091Z Progress: resolved 1, reused 0, downloaded 1, added 1, done
+kern	Run pnpm/action-setup@v4	2026-12-10T12:23:27.0131130Z 
+kern	Run pnpm/action-setup@v4	2026-12-10T12:23:27.0131900Z dependencies:
+kern	Run pnpm/action-setup@v4	2026-12-10T12:23:27.0138296Z + pnpm 11.25.0 (12.28.0 is available)
+kern	Run pnpm/action-setup@v4	2026-12-10T12:23:27.0138773Z 
+kern	Run pnpm/action-setup@v4	2026-12-10T12:23:27.0158815Z Done in 775ms
+kern	Run pnpm/action-setup@v4	2026-12-10T12:23:27.0374465Z ##[endgroup]
+kern	Run pnpm/action-setup@v4	2026-12-10T12:23:27.0375484Z Installation Completed!
+kern	Run actions/setup-python@v5	﻿2026-12-10T12:23:27.0536386Z ##[group]Run actions/setup-python@v5
+kern	Run actions/setup-python@v5	2026-12-10T12:23:27.0536698Z with:
+kern	Run actions/setup-python@v5	2026-12-10T12:23:27.0536903Z   python-version: 3.12
+kern	Run actions/setup-python@v5	2026-12-10T12:23:27.0537198Z   check-latest: false
+kern	Run actions/setup-python@v5	2026-12-10T12:23:27.0539690Z   token: ***
+kern	Run actions/setup-python@v5	2026-12-10T12:23:27.0539922Z   update-environment: true
+kern	Run actions/setup-python@v5	2026-12-10T12:23:27.0540174Z   allow-prereleases: false
+kern	Run actions/setup-python@v5	2026-12-10T12:23:27.0540412Z   freethreaded: false
+kern	Run actions/setup-python@v5	2026-12-10T12:23:27.0540623Z env:
+kern	Run actions/setup-python@v5	2026-12-10T12:23:27.0540840Z   KERNEL_WORK_END_UTC: 2026-12-10T13:08:25.301Z
+kern	Run actions/setup-python@v5	2026-12-10T12:23:27.0541192Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+kern	Run actions/setup-python@v5	2026-12-10T12:23:27.0541510Z ##[endgroup]
+kern	Run actions/setup-python@v5	2026-12-10T12:23:27.1965479Z ##[group]Installed versions
+kern	Run actions/setup-python@v5	2026-12-10T12:23:27.2064196Z (node:2309) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+kern	Run actions/setup-python@v5	2026-12-10T12:23:27.2065585Z (Use `node --trace-deprecation ...` to show where the warning was created)
+kern	Run actions/setup-python@v5	2026-12-10T12:23:27.2066635Z Successfully set up CPython (3.12.16)
+kern	Run actions/setup-python@v5	2026-12-10T12:23:27.2080318Z ##[endgroup]
+kern	Run dtolnay/rust-toolchain@1.98.1	﻿2026-12-10T12:23:27.2334389Z ##[group]Run dtolnay/rust-toolchain@1.98.1
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2334712Z with:
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2334931Z   targets: wasm32-unknown-unknown
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2335197Z   components: rustfmt
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2335410Z env:
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2335621Z   KERNEL_WORK_END_UTC: 2026-12-10T13:08:25.301Z
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2335963Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2336347Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2336783Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2337408Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2337805Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2338195Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2338607Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2338930Z ##[endgroup]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2399856Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2442259Z ##[group]Run if [[ -z $toolchain ]]; then
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2442605Z ^[[36;1mif [[ -z $toolchain ]]; then^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2443132Z ^[[36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2443705Z ^[[36;1m  echo "'toolchain' is a required input" >&2^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2444006Z ^[[36;1m  exit 1^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2444339Z ^[[36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2444757Z ^[[36;1m  if [[ Linux == macOS ]]; then^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2445291Z ^[[36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2446000Z ^[[36;1m  else^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2446405Z ^[[36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2446871Z ^[[36;1m  fi^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2447170Z ^[[36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2447873Z ^[[36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2448340Z ^[[36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2448877Z ^[[36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2449375Z ^[[36;1melse^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2449576Z ^[[36;1m  delimiter=EOF^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2449886Z ^[[36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2450417Z ^[[36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2450851Z ^[[36;1mfi^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2531987Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2532342Z env:
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2532569Z   KERNEL_WORK_END_UTC: 2026-12-10T13:08:25.301Z
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2532924Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2533300Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2533723Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2534145Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2534522Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2534909Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2535299Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2535629Z   toolchain: 1.98.1
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2535841Z ##[endgroup]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2649986Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=24]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2654717Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2673201Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2673681Z ^[[36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2728459Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2728806Z env:
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2729031Z   KERNEL_WORK_END_UTC: 2026-12-10T13:08:25.301Z
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2729387Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2729769Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2730198Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2730625Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2731017Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2731403Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2731803Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2732126Z ##[endgroup]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2818078Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=16]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2820193Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2839245Z ##[group]Run if ! command -v rustup &>/dev/null; then
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2839696Z ^[[36;1mif ! command -v rustup &>/dev/null; then^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2840481Z ^[[36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2841235Z ^[[36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2841698Z ^[[36;1mfi^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2894811Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2895157Z env:
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2895385Z   KERNEL_WORK_END_UTC: 2026-12-10T13:08:25.301Z
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2895744Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2896128Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2896550Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2896973Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2897570Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2897967Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2898352Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2898696Z   CARGO_HOME: /home/runner/.cargo
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2898955Z ##[endgroup]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2982767Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=16]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2984883Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.2990222Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3003384Z ##[start-action display=rustup toolchain install 1.98.1;id=__dtolnay_rust-toolchain.__run_4]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3020167Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3020849Z ^[[36;1mset -f  # split targets and components on commas and whitespace, without glob expansion^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3021295Z ^[[36;1mflags=()^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3021581Z ^[[36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3021994Z ^[[36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3022498Z ^[[36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3022944Z ^[[36;1mlog=$(mktemp)^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3023187Z ^[[36;1mtrap 'rm -f "$log"' EXIT^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3023626Z ^[[36;1mfor attempt in 1 2 3 4 5; do^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3024203Z ^[[36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3024774Z ^[[36;1m    break^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3024978Z ^[[36;1m  else^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3025179Z ^[[36;1m    status=$?^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3025395Z ^[[36;1m  fi^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3025693Z ^[[36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3026259Z ^[[36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3026726Z ^[[36;1m    exit "$status"^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3026955Z ^[[36;1m  fi^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3027535Z ^[[36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3027978Z ^[[36;1m  sleep 30^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3028188Z ^[[36;1mdone^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3080904Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3081260Z env:
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3081490Z   KERNEL_WORK_END_UTC: 2026-12-10T13:08:25.301Z
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3081847Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3082230Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3082652Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3083069Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3083447Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3083843Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3084228Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3084567Z   CARGO_HOME: /home/runner/.cargo
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3084978Z   toolchain: 1.98.1
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3085199Z   targets: wasm32-unknown-unknown
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3085447Z   components: rustfmt
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3085677Z   RUSTUP_PERMIT_COPY_RENAME: 1
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3085911Z ##[endgroup]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.3582090Z info: syncing channel updates for 1.98.1-x86_64-unknown-linux-gnu
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.4477615Z info: latest update on 2026-09-03 for version 1.98.1 (48a229cea 2026-09-01)
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:27.4478614Z info: downloading 5 components
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:36.9834238Z 
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:36.9939654Z   1.98.1-x86_64-unknown-linux-gnu installed - rustc 1.98.1 (48a229cea 2026-09-01)
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:36.9940146Z 
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0082056Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=9707]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0088851Z ##[start-action display=rustup default 1.98.1;id=__dtolnay_rust-toolchain.__run_5]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0107092Z ##[group]Run rustup default "$toolchain" --force-non-host
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0107804Z ^[[36;1mrustup default "$toolchain" --force-non-host^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0167096Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0167695Z env:
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0167920Z   KERNEL_WORK_END_UTC: 2026-12-10T13:08:25.301Z
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0168270Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0168642Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0169058Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0169483Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0169856Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0170233Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0170615Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0170953Z   CARGO_HOME: /home/runner/.cargo
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0171211Z   toolchain: 1.98.1
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0171417Z ##[endgroup]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0304141Z info: using existing install for 1.98.1-x86_64-unknown-linux-gnu
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0311706Z info: default toolchain set to 1.98.1-x86_64-unknown-linux-gnu
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0312110Z 
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0407568Z   1.98.1-x86_64-unknown-linux-gnu unchanged - rustc 1.98.1 (48a229cea 2026-09-01)
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0408018Z 
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0425807Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=33]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0429894Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0446869Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0448059Z ^[[36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0448804Z ^[[36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0449339Z ^[[36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0507148Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0507810Z env:
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0508042Z   KERNEL_WORK_END_UTC: 2026-12-10T13:08:25.301Z
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0508403Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0508783Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0509223Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0509668Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0510059Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0510464Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0510851Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0511393Z   CARGO_HOME: /home/runner/.cargo
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0511659Z   toolchain: 1.98.1
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0511868Z ##[endgroup]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0922583Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=49]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0925579Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0944308Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0944694Z ^[[36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0945033Z ^[[36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.0945316Z ^[[36;1mfi^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1003583Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1003948Z env:
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1004181Z   KERNEL_WORK_END_UTC: 2026-12-10T13:08:25.301Z
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1004543Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1004943Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1005374Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1005834Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1006221Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1006604Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1006992Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1007523Z   CARGO_HOME: /home/runner/.cargo
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1007783Z ##[endgroup]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1094802Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=16]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1096928Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1113456Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1113835Z ^[[36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1114187Z ^[[36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1114484Z ^[[36;1mfi^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1169307Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1169657Z env:
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1169879Z   KERNEL_WORK_END_UTC: 2026-12-10T13:08:25.301Z
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1170230Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1170608Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1171030Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1171458Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1171837Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1172224Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1172608Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1172954Z   CARGO_HOME: /home/runner/.cargo
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1173210Z   CARGO_INCREMENTAL: 0
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1173424Z ##[endgroup]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1255981Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=15]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1259104Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1276324Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1276854Z ^[[36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1277830Z ^[[36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1278594Z ^[[36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1279211Z ^[[36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1279956Z ^[[36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1280512Z ^[[36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1281123Z ^[[36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1281677Z ^[[36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1282042Z ^[[36;1m  fi^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1282243Z ^[[36;1mfi^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1334100Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1334459Z env:
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1334690Z   KERNEL_WORK_END_UTC: 2026-12-10T13:08:25.301Z
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1335047Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1335428Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1335850Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1336291Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1336679Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1337079Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1337744Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1338114Z   CARGO_HOME: /home/runner/.cargo
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1338380Z   CARGO_INCREMENTAL: 0
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1338615Z   CARGO_TERM_COLOR: always
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1338855Z   toolchain: 1.98.1
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1339070Z ##[endgroup]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1720064Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=46]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1723401Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1740953Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1741734Z ^[[36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1742368Z ^[[36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1743033Z ^[[36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1743357Z ^[[36;1mfi^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1799816Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1800177Z env:
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1800412Z   KERNEL_WORK_END_UTC: 2026-12-10T13:08:25.301Z
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1800763Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1801145Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1801578Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1802003Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1802385Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1802784Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1803167Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1803507Z   CARGO_HOME: /home/runner/.cargo
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1803761Z   CARGO_INCREMENTAL: 0
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1803982Z   CARGO_TERM_COLOR: always
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1804208Z   toolchain: 1.98.1
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.1804411Z ##[endgroup]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2034946Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=31]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2039392Z ##[start-action display=rustc +1.98.1 --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2056512Z ##[group]Run rustc +"$toolchain" --version --verbose
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2056881Z ^[[36;1mrustc +"$toolchain" --version --verbose^[[0m
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2110402Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2110751Z env:
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2111160Z   KERNEL_WORK_END_UTC: 2026-12-10T13:08:25.301Z
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2111512Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2111893Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2112319Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2112742Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2113131Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2113513Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2113896Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2114236Z   CARGO_HOME: /home/runner/.cargo
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2114493Z   CARGO_INCREMENTAL: 0
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2114717Z   CARGO_TERM_COLOR: always
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2114942Z   toolchain: 1.98.1
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2115149Z ##[endgroup]
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2328136Z rustc 1.98.1 (48a229cea 2026-09-01)
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2328956Z binary: rustc
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2329647Z commit-hash: 48a229ceaefd4985c50990b14116b6d856af0985
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2330413Z commit-date: 2026-09-01
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2331008Z host: x86_64-unknown-linux-gnu
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2331579Z release: 1.98.1
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2331998Z LLVM version: 22.1.8
+kern	Run dtolnay/rust-toolchain@1.98.1	2026-12-10T12:23:37.2353943Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=31]
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	﻿2026-12-10T12:23:37.2423656Z ##[group]Run pnpm install --frozen-lockfile --ignore-scripts
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:37.2424138Z ^[[36;1mpnpm install --frozen-lockfile --ignore-scripts^[[0m
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:37.2484612Z shell: /usr/bin/bash -e {0}
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:37.2484878Z env:
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:37.2485109Z   KERNEL_WORK_END_UTC: 2026-12-10T13:08:25.301Z
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:37.2485484Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:37.2485878Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:37.2486367Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:37.2486849Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:37.2487498Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:37.2487940Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:37.2488349Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:37.2488700Z   CARGO_HOME: /home/runner/.cargo
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:37.2489008Z   CARGO_INCREMENTAL: 0
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:37.2489235Z   CARGO_TERM_COLOR: always
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:37.2489470Z ##[endgroup]
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:37.9658204Z Scope: all 2 workspace projects
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:38.0577478Z ? Verifying lockfile against supply-chain policies (359 entries)...
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:38.0695183Z Lockfile is up to date, resolution step is skipped
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:38.1861603Z Progress: resolved 1, reused 0, downloaded 0, added 0
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:38.2515070Z Packages: +298
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:38.2516469Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:39.1876363Z Progress: resolved 298, reused 0, downloaded 0, added 0
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:40.1908932Z Progress: resolved 298, reused 0, downloaded 55, added 0
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:40.8839084Z Packages are hard linked from the content-addressable store to the virtual store.
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:40.8868419Z   Content-addressable store is at: /home/runner/setup-pnpm/node_modules/.bin/store/v11
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:40.8876548Z   Virtual store is at:             node_modules/.pnpm
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.2359891Z Progress: resolved 298, reused 0, downloaded 112, added 4
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.6551213Z ✓ Lockfile passes supply-chain policies (359 entries in 3.5s)
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.7210399Z Progress: resolved 298, reused 0, downloaded 298, added 298, done
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8859126Z 
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8860464Z dependencies:
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8861006Z + @betteroffice/docx 0.5.1
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8861513Z + @betteroffice/docx-i18n 0.5.1
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8862618Z + @betteroffice/docx-react 0.5.1
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8863151Z + @betteroffice/fonts 0.4.0
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8863666Z + @betteroffice/fonts-cjk 0.4.0
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8864140Z + @betteroffice/pptx 0.5.1
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8864657Z + @betteroffice/pptx-i18n 0.5.1
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8865224Z + @betteroffice/pptx-react 0.5.1
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8865787Z + @betteroffice/xlsx 0.5.1
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8866359Z + @betteroffice/xlsx-i18n 0.5.1
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8867061Z + @betteroffice/xlsx-react 0.5.1
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8867996Z + @fontsource/inter 5.3.0
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8868736Z + @fontsource/space-grotesk 5.3.0
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8869328Z + @tauri-apps/api 2.12.4
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8869999Z + @tauri-apps/plugin-clipboard-manager 2.3.2
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8870671Z + @xmldom/xmldom 0.9.12
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8871132Z + buffer 6.0.3
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8871514Z + events 3.3.0
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8871937Z + fflate 0.8.3
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8872316Z + i18next 26.5.3
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8872755Z + lucide-react 0.468.0
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8873202Z + mathjax-full 3.2.2
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8873797Z + mdast-util-from-markdown 2.1.0
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8874317Z + mdast-util-gfm 3.1.0
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8874752Z + mdb-reader 3.2.0
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8875234Z + micromark-extension-gfm 3.0.0
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8875698Z + process 0.11.10
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8876077Z + react 19.3.1
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8876469Z + react-dom 19.3.1
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8876887Z + react-i18next 17.1.0
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8878198Z + react-markdown 10.1.0
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8878639Z + remark-gfm 4.0.1
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8879008Z + sql.js 1.14.2
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8879423Z + stream-browserify 3.0.0
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8879701Z 
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8879868Z devDependencies:
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8880280Z + @tauri-apps/cli 2.12.3
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8880719Z + @types/node 22.20.5
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8881131Z + @types/react 19.3.0
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8881571Z + @types/react-dom 19.3.0
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8882025Z + @types/sql.js 1.4.11
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8882469Z + playwright 1.62.1
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8882859Z + prettier 3.6.2
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8883241Z + typescript 5.9.3
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8883613Z + vite 7.3.7
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8883957Z + vitest 3.2.7
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.8884171Z 
+kern	Run pnpm install --frozen-lockfile --ignore-scripts	2026-12-10T12:23:41.9093527Z Done in 4.6s using pnpm v11.25.0
+kern	Run actions/cache@v4	﻿2026-12-10T12:23:42.0538044Z ##[group]Run actions/cache@v4
+kern	Run actions/cache@v4	2026-12-10T12:23:42.0538371Z with:
+kern	Run actions/cache@v4	2026-12-10T12:23:42.0538613Z   path: /home/runner/work/_temp/math-target
+kern	Run actions/cache@v4	2026-12-10T12:23:42.0539195Z   key: math-core-cache-v2-linux-1.98.1-737d52e09c25fad0aa9e7af77b9832d342b32b136e6898e1a65d24e5b67ba341
+kern	Run actions/cache@v4	2026-12-10T12:23:42.0539800Z   restore-keys: math-core-cache-v2-linux-1.98.1-
+kern	Run actions/cache@v4	2026-12-10T12:23:42.0540136Z   enableCrossOsArchive: false
+kern	Run actions/cache@v4	2026-12-10T12:23:42.0540402Z   fail-on-cache-miss: false
+kern	Run actions/cache@v4	2026-12-10T12:23:42.0540645Z   lookup-only: false
+kern	Run actions/cache@v4	2026-12-10T12:23:42.0540864Z   save-always: false
+kern	Run actions/cache@v4	2026-12-10T12:23:42.0541069Z env:
+kern	Run actions/cache@v4	2026-12-10T12:23:42.0541284Z   KERNEL_WORK_END_UTC: 2026-12-10T13:08:25.301Z
+kern	Run actions/cache@v4	2026-12-10T12:23:42.0541659Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+kern	Run actions/cache@v4	2026-12-10T12:23:42.0542068Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run actions/cache@v4	2026-12-10T12:23:42.0542518Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+kern	Run actions/cache@v4	2026-12-10T12:23:42.0542965Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run actions/cache@v4	2026-12-10T12:23:42.0543397Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run actions/cache@v4	2026-12-10T12:23:42.0543795Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Run actions/cache@v4	2026-12-10T12:23:42.0544199Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+kern	Run actions/cache@v4	2026-12-10T12:23:42.0544550Z   CARGO_HOME: /home/runner/.cargo
+kern	Run actions/cache@v4	2026-12-10T12:23:42.0544808Z   CARGO_INCREMENTAL: 0
+kern	Run actions/cache@v4	2026-12-10T12:23:42.0545035Z   CARGO_TERM_COLOR: always
+kern	Run actions/cache@v4	2026-12-10T12:23:42.0545268Z ##[endgroup]
+kern	Run actions/cache@v4	2026-12-10T12:23:42.1674864Z (node:2457) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+kern	Run actions/cache@v4	2026-12-10T12:23:42.1676280Z (Use `node --trace-deprecation ...` to show where the warning was created)
+kern	Run actions/cache@v4	2026-12-10T12:23:42.4080865Z Cache not found for input keys: math-core-cache-v2-linux-1.98.1-737d52e09c25fad0aa9e7af77b9832d342b32b136e6898e1a65d24e5b67ba341, math-core-cache-v2-linux-1.98.1-
+kern	Vastgezette bouwgereedschappen installeren	﻿2026-12-10T12:23:42.4197092Z ##[group]Run mkdir -p "$RUNNER_TEMP/math-tools"
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:42.4197989Z ^[[36;1mmkdir -p "$RUNNER_TEMP/math-tools"^[[0m
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:42.4198513Z ^[[36;1mcd "$RUNNER_TEMP/math-tools"^[[0m
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:42.4199648Z ^[[36;1mcurl -fsSLO https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.129/wasm-bindgen-0.2.129-x86_64-unknown-linux-musl.tar.gz^[[0m
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:42.4201494Z ^[[36;1mcurl -fsSLO https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.129/wasm-bindgen-0.2.129-x86_64-unknown-linux-musl.tar.gz.sha256sum^[[0m
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:42.4203110Z ^[[36;1msed 's|gh-release/||' wasm-bindgen-0.2.129-x86_64-unknown-linux-musl.tar.gz.sha256sum | sha256sum -c -^[[0m
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:42.4204368Z ^[[36;1mtar -xzf wasm-bindgen-0.2.129-x86_64-unknown-linux-musl.tar.gz^[[0m
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:42.4205604Z ^[[36;1mcurl -fsSLO https://github.com/WebAssembly/binaryen/releases/download/version_132/binaryen-version_132-x86_64-linux.tar.gz^[[0m
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:42.4207577Z ^[[36;1mecho '195ddc94f9bc89f45abdabb0b9eea86023d727ba90eac8b35b80f2544fc30572  binaryen-version_132-x86_64-linux.tar.gz' | sha256sum -c -^[[0m
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:42.4208876Z ^[[36;1mtar -xzf binaryen-version_132-x86_64-linux.tar.gz^[[0m
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:42.4209879Z ^[[36;1mecho "$RUNNER_TEMP/math-tools/wasm-bindgen-0.2.129-x86_64-unknown-linux-musl" >> "$GITHUB_PATH"^[[0m
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:42.4211012Z ^[[36;1mecho "$RUNNER_TEMP/math-tools/binaryen-version_132/bin" >> "$GITHUB_PATH"^[[0m
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:42.4295527Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:42.4296137Z env:
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:42.4296509Z   KERNEL_WORK_END_UTC: 2026-12-10T13:08:25.301Z
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:42.4297140Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:42.4298144Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:42.4298941Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:42.4299746Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:42.4300503Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:42.4301213Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:42.4301912Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:42.4302560Z   CARGO_HOME: /home/runner/.cargo
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:42.4303036Z   CARGO_INCREMENTAL: 0
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:42.4303431Z   CARGO_TERM_COLOR: always
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:42.4303832Z ##[endgroup]
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:43.1035375Z wasm-bindgen-0.2.129-x86_64-unknown-linux-musl.tar.gz: OK
+kern	Vastgezette bouwgereedschappen installeren	2026-12-10T12:23:44.2748552Z binaryen-version_132-x86_64-linux.tar.gz: OK
+kern	Kernproeven draaien en beide WASM-modules bouwen	﻿2026-12-10T12:23:46.5770894Z ##[group]Run if [[ -n "${KERNEL_WORK_END_UTC:-}" ]]; then
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:46.5771530Z ^[[36;1mif [[ -n "${KERNEL_WORK_END_UTC:-}" ]]; then^[[0m
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:46.5773286Z ^[[36;1m  remaining=$(python3 -c 'import os,time,datetime; print(int(datetime.datetime.fromisoformat(os.environ["KERNEL_WORK_END_UTC"].replace("Z","+00:00")).timestamp()-time.time()))')^[[0m
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:46.5775281Z ^[[36;1m  test "$remaining" -gt 5^[[0m
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:46.5776210Z ^[[36;1m  timeout --signal=TERM --kill-after=5s "${remaining}s" python3 scripts/bouw-tekstkern.py --bronmap "$RUNNER_TEMP/math-source" --uitvoer "$RUNNER_TEMP/math-core" --controle^[[0m
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:46.5777107Z ^[[36;1melse^[[0m
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:46.5777944Z ^[[36;1m  python3 scripts/bouw-tekstkern.py --bronmap "$RUNNER_TEMP/math-source" --uitvoer "$RUNNER_TEMP/math-core" --controle^[[0m
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:46.5778629Z ^[[36;1mfi^[[0m
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:46.5855039Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:46.5855607Z env:
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:46.5856016Z   KERNEL_WORK_END_UTC: 2026-12-10T13:08:25.301Z
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:46.5856844Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:46.5857463Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:46.5857922Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:46.5858361Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:46.5858748Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:46.5859138Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:46.5859531Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:46.5859873Z   CARGO_HOME: /home/runner/.cargo
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:46.5860131Z   CARGO_INCREMENTAL: 0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:46.5860357Z   CARGO_TERM_COLOR: always
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:46.5860651Z   CARGO_TARGET_DIR: /home/runner/work/_temp/math-target/native
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:46.5861045Z   OOS_WASM_TARGET_DIR: /home/runner/work/_temp/math-target/wasm
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:46.5861819Z ##[endgroup]
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.2601746Z patching file crates/docx-edit/src/bridge/math_tests.rs
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.2606671Z patching file crates/docx-edit/src/bridge/mod.rs
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.2632660Z patching file crates/docx-edit/src/engine.rs
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.2654829Z patching file crates/docx-edit/src/ops/table.rs
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.2663356Z patching file crates/docx-edit/src/seed.rs
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.2676318Z patching file crates/docx-layout/src/display_list.rs
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.2688097Z patching file crates/docx-layout/src/hit.rs
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.2693127Z patching file crates/docx-layout/src/measure_blocks.rs
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.2698918Z patching file crates/docx-layout/src/regions.rs
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.2701300Z patching file crates/docx-layout/src/typed_measure.rs
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.2703553Z patching file crates/ooxml-text/src/measure/input.rs
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.2705172Z patching file crates/ooxml-text/src/measure/line_filler.rs
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.2707394Z patching file crates/ooxml-text/src/measure/mod.rs
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.2709758Z patching file crates/ooxml-text/src/measure/prepare.rs
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.2740160Z patching file crates/docx-parse/src/xml.rs
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.2743004Z patching file crates/docx-edit/build.rs
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.2744248Z patching file crates/docx-parse/tests/office_story_budget.rs
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.2749849Z patching file crates/docx-layout/src/display_list.rs
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.2761247Z patching file crates/docx-layout/src/lib.rs
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.2764260Z patching file crates/docx-layout/src/place.rs
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.2768519Z patching file crates/docx-layout/src/resolve_lines.rs
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.2769750Z patching file crates/docx-layout/src/utf16_index.rs
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.3401809Z ^[[1m^[[92m    Updating^[[0m crates.io index
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.6381369Z ^[[1m^[[92m Downloading^[[0m crates ...
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8251621Z ^[[1m^[[92m  Downloaded^[[0m bumpalo v3.20.3
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8285873Z ^[[1m^[[92m  Downloaded^[[0m cpufeatures v0.2.17
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8301384Z ^[[1m^[[92m  Downloaded^[[0m base64 v0.22.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8343850Z ^[[1m^[[92m  Downloaded^[[0m block-buffer v0.10.4
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8355156Z ^[[1m^[[92m  Downloaded^[[0m digest v0.10.7
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8376768Z ^[[1m^[[92m  Downloaded^[[0m thiserror-impl v2.0.21
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8394075Z ^[[1m^[[92m  Downloaded^[[0m serde_core v1.0.229
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8427064Z ^[[1m^[[92m  Downloaded^[[0m cfg-if v1.0.4
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8444136Z ^[[1m^[[92m  Downloaded^[[0m wasm-bindgen-macro v0.2.129
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8468408Z ^[[1m^[[92m  Downloaded^[[0m rustversion v1.0.23
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8516191Z ^[[1m^[[92m  Downloaded^[[0m version_check v0.9.5
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8530139Z ^[[1m^[[92m  Downloaded^[[0m equivalent v1.0.2
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8540609Z ^[[1m^[[92m  Downloaded^[[0m itoa v1.0.18
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8556048Z ^[[1m^[[92m  Downloaded^[[0m crypto-common v0.1.7
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8565923Z ^[[1m^[[92m  Downloaded^[[0m generic-array v0.14.7
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8580860Z ^[[1m^[[92m  Downloaded^[[0m wasm-bindgen-shared v0.2.129
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8592343Z ^[[1m^[[92m  Downloaded^[[0m thiserror v2.0.21
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8662815Z ^[[1m^[[92m  Downloaded^[[0m zmij v1.0.23
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8681678Z ^[[1m^[[92m  Downloaded^[[0m sha2 v0.10.9
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8709415Z ^[[1m^[[92m  Downloaded^[[0m crc32fast v1.5.2
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8731567Z ^[[1m^[[92m  Downloaded^[[0m once_cell v1.21.4
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8758665Z ^[[1m^[[92m  Downloaded^[[0m quote v1.0.46
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8788154Z ^[[1m^[[92m  Downloaded^[[0m unicode-ident v1.0.24
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8818315Z ^[[1m^[[92m  Downloaded^[[0m ryu-js v1.0.3
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8865595Z ^[[1m^[[92m  Downloaded^[[0m serde_derive v1.0.229
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8898625Z ^[[1m^[[92m  Downloaded^[[0m wasm-bindgen v0.2.129
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8928374Z ^[[1m^[[92m  Downloaded^[[0m flate2 v1.1.10
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.8981979Z ^[[1m^[[92m  Downloaded^[[0m proc-macro2 v1.0.106
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.9014449Z ^[[1m^[[92m  Downloaded^[[0m serde v1.0.229
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.9052872Z ^[[1m^[[92m  Downloaded^[[0m memchr v2.8.3
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.9113475Z ^[[1m^[[92m  Downloaded^[[0m serde_json v1.0.151
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.9192968Z ^[[1m^[[92m  Downloaded^[[0m typed-path v0.12.3
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.9268196Z ^[[1m^[[92m  Downloaded^[[0m typenum v1.20.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.9307126Z ^[[1m^[[92m  Downloaded^[[0m hashbrown v0.17.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.9364714Z ^[[1m^[[92m  Downloaded^[[0m wasm-bindgen-macro-support v0.2.129
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.9391260Z ^[[1m^[[92m  Downloaded^[[0m zip v8.6.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.9444268Z ^[[1m^[[92m  Downloaded^[[0m indexmap v2.14.2
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.9490800Z ^[[1m^[[92m  Downloaded^[[0m zlib-rs v0.6.6
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.9550017Z ^[[1m^[[92m  Downloaded^[[0m quick-xml v0.41.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.9613948Z ^[[1m^[[92m  Downloaded^[[0m syn v3.0.9
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:55.9732770Z ^[[1m^[[92m  Downloaded^[[0m encoding_rs v0.8.35
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:56.0325579Z ^[[1m^[[92m   Compiling^[[0m unicode-ident v1.0.24
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:56.0326133Z ^[[1m^[[92m   Compiling^[[0m proc-macro2 v1.0.106
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:56.0330358Z ^[[1m^[[92m   Compiling^[[0m quote v1.0.46
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:56.0331088Z ^[[1m^[[92m   Compiling^[[0m serde_core v1.0.229
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:56.1075507Z ^[[1m^[[92m   Compiling^[[0m version_check v0.9.5
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:56.2470851Z ^[[1m^[[92m   Compiling^[[0m cfg-if v1.0.4
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:56.2792935Z ^[[1m^[[92m   Compiling^[[0m wasm-bindgen-shared v0.2.129
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:56.3481537Z ^[[1m^[[92m   Compiling^[[0m generic-array v0.14.7
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:56.4658796Z ^[[1m^[[92m   Compiling^[[0m rustversion v1.0.23
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:56.4741214Z ^[[1m^[[92m   Compiling^[[0m typenum v1.20.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:56.7208849Z ^[[1m^[[92m   Compiling^[[0m crc32fast v1.5.2
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:56.9730535Z ^[[1m^[[92m   Compiling^[[0m equivalent v1.0.2
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:57.0148368Z ^[[1m^[[92m   Compiling^[[0m memchr v2.8.3
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:57.1255356Z ^[[1m^[[92m   Compiling^[[0m syn v3.0.9
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:57.8032987Z ^[[1m^[[92m   Compiling^[[0m hashbrown v0.17.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:58.4195582Z ^[[1m^[[92m   Compiling^[[0m serde v1.0.229
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:58.6212538Z ^[[1m^[[92m   Compiling^[[0m bumpalo v3.20.3
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:58.6683606Z ^[[1m^[[92m   Compiling^[[0m indexmap v2.14.2
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:58.7990422Z ^[[1m^[[92m   Compiling^[[0m zlib-rs v0.6.6
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:58.8268891Z ^[[1m^[[92m   Compiling^[[0m zmij v1.0.23
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:59.0498919Z ^[[1m^[[92m   Compiling^[[0m wasm-bindgen v0.2.129
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:59.3999384Z ^[[1m^[[92m   Compiling^[[0m crypto-common v0.1.7
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:59.4078626Z ^[[1m^[[92m   Compiling^[[0m block-buffer v0.10.4
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:59.4728793Z ^[[1m^[[92m   Compiling^[[0m encoding_rs v0.8.35
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:59.4895649Z ^[[1m^[[92m   Compiling^[[0m serde_json v1.0.151
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:59.6028997Z ^[[1m^[[92m   Compiling^[[0m thiserror v2.0.21
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:23:59.8401301Z ^[[1m^[[92m   Compiling^[[0m typed-path v0.12.3
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:01.3509047Z ^[[1m^[[92m   Compiling^[[0m wasm-bindgen-macro-support v0.2.129
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:01.3678924Z ^[[1m^[[92m   Compiling^[[0m quick-xml v0.41.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:02.5023351Z ^[[1m^[[92m   Compiling^[[0m serde_derive v1.0.229
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:02.6346763Z ^[[1m^[[92m   Compiling^[[0m thiserror-impl v2.0.21
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:03.5939041Z ^[[1m^[[92m   Compiling^[[0m flate2 v1.1.10
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:03.9376534Z ^[[1m^[[92m   Compiling^[[0m digest v0.10.7
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:04.0658899Z ^[[1m^[[92m   Compiling^[[0m zip v8.6.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:04.4252865Z ^[[1m^[[92m   Compiling^[[0m cpufeatures v0.2.17
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:04.4645858Z ^[[1m^[[92m   Compiling^[[0m itoa v1.0.18
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:04.6292644Z ^[[1m^[[92m   Compiling^[[0m once_cell v1.21.4
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:05.5289399Z ^[[1m^[[92m   Compiling^[[0m betteroffice-opc v0.5.1 (/home/runner/work/_temp/math-source/crates/ooxml-opc)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:06.0628888Z ^[[1m^[[92m   Compiling^[[0m sha2 v0.10.9
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:06.4486298Z ^[[1m^[[92m   Compiling^[[0m betteroffice-drawingml v0.5.1 (/home/runner/work/_temp/math-source/crates/ooxml-drawingml)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:06.5155341Z ^[[1m^[[92m   Compiling^[[0m base64 v0.22.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:06.8358951Z ^[[1m^[[92m   Compiling^[[0m ryu-js v1.0.3
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:07.2003791Z ^[[1m^[[92m   Compiling^[[0m wasm-bindgen-macro v0.2.129
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:09.9100503Z ^[[1m^[[92m   Compiling^[[0m betteroffice-docx-parse v0.5.1 (/home/runner/work/_temp/math-source/crates/docx-parse)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.6525829Z ^[[1m^[[92m    Finished^[[0m `test` profile [unoptimized + debuginfo] target(s) in 36.36s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.6940436Z ^[[1m^[[92m     Running^[[0m tests/office_story_budget.rs (/home/runner/work/_temp/math-target/native/debug/deps/office_story_budget-f0eba45f31306688)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.6960545Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.6961072Z running 1 test
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.6965595Z test ordinary_paragraphs_and_sibling_containers_respect_the_callers_budget ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.6966354Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.6967104Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.6967881Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.7746640Z ^[[1m^[[92m Downloading^[[0m crates ...
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.7972209Z ^[[1m^[[92m  Downloaded^[[0m core_maths v0.1.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.7984543Z ^[[1m^[[92m  Downloaded^[[0m foldhash v0.2.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.8020948Z ^[[1m^[[92m  Downloaded^[[0m bitflags v2.13.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.8095425Z ^[[1m^[[92m  Downloaded^[[0m bytemuck_derive v1.11.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.8116148Z ^[[1m^[[92m  Downloaded^[[0m unicode-bidi-mirroring v0.4.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.8130018Z ^[[1m^[[92m  Downloaded^[[0m unicode-linebreak v0.1.5
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.8140828Z ^[[1m^[[92m  Downloaded^[[0m unicode-ccc v0.4.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.8151798Z ^[[1m^[[92m  Downloaded^[[0m unicode-bidi v0.3.18
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.8178553Z ^[[1m^[[92m  Downloaded^[[0m font-types v0.12.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.8198380Z ^[[1m^[[92m  Downloaded^[[0m smallvec v1.15.2
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.8214548Z ^[[1m^[[92m  Downloaded^[[0m unicode-properties v0.1.4
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.8235742Z ^[[1m^[[92m  Downloaded^[[0m unicode-script v0.5.8
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.8254911Z ^[[1m^[[92m  Downloaded^[[0m bytemuck v1.25.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.8289741Z ^[[1m^[[92m  Downloaded^[[0m log v0.4.33
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.8316748Z ^[[1m^[[92m  Downloaded^[[0m unicode-segmentation v1.13.3
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.8348784Z ^[[1m^[[92m  Downloaded^[[0m skrifa v0.44.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.8455782Z ^[[1m^[[92m  Downloaded^[[0m libm v0.2.16
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.8578102Z ^[[1m^[[92m  Downloaded^[[0m ttf-parser v0.25.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.8685675Z ^[[1m^[[92m  Downloaded^[[0m rustybuzz v0.20.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.8793244Z ^[[1m^[[92m  Downloaded^[[0m syn v2.0.118
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.8911096Z ^[[1m^[[92m  Downloaded^[[0m read-fonts v0.41.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.9276287Z ^[[1m^[[92m   Compiling^[[0m serde_core v1.0.229
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.9277767Z ^[[1m^[[92m   Compiling^[[0m libm v0.2.16
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.9280068Z ^[[1m^[[92m   Compiling^[[0m syn v2.0.118
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:31.9298419Z ^[[1m^[[92m   Compiling^[[0m once_cell v1.21.4
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:32.0358981Z ^[[1m^[[92m   Compiling^[[0m serde v1.0.229
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:32.2714001Z ^[[1m^[[92m   Compiling^[[0m unicode-script v0.5.8
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:32.5958847Z ^[[1m^[[92m   Compiling^[[0m unicode-bidi-mirroring v0.4.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:32.6579006Z ^[[1m^[[92m   Compiling^[[0m log v0.4.33
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:32.8028914Z ^[[1m^[[92m   Compiling^[[0m unicode-properties v0.1.4
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:32.9728930Z ^[[1m^[[92m   Compiling^[[0m memchr v2.8.3
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:33.7069065Z ^[[1m^[[92m   Compiling^[[0m core_maths v0.1.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:33.7642987Z ^[[1m^[[92m   Compiling^[[0m ttf-parser v0.25.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:33.8634323Z ^[[1m^[[92m   Compiling^[[0m unicode-ccc v0.4.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:33.9358834Z ^[[1m^[[92m   Compiling^[[0m bitflags v2.13.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:34.1160440Z ^[[1m^[[92m   Compiling^[[0m smallvec v1.15.2
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:34.3129214Z ^[[1m^[[92m   Compiling^[[0m unicode-bidi v0.3.18
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:34.6578884Z ^[[1m^[[92m   Compiling^[[0m bytemuck_derive v1.11.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:35.0129079Z ^[[1m^[[92m   Compiling^[[0m indexmap v2.14.2
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:35.5778929Z ^[[1m^[[92m   Compiling^[[0m serde_json v1.0.151
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:35.7692779Z ^[[1m^[[92m   Compiling^[[0m betteroffice-drawingml v0.5.1 (/home/runner/work/_temp/math-source/crates/ooxml-drawingml)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:35.9108901Z ^[[1m^[[92m   Compiling^[[0m bytemuck v1.25.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:36.1588946Z ^[[1m^[[92m   Compiling^[[0m font-types v0.12.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:36.5758862Z ^[[1m^[[92m   Compiling^[[0m read-fonts v0.41.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:37.0028853Z ^[[1m^[[92m   Compiling^[[0m rustybuzz v0.20.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:37.0439748Z ^[[1m^[[92m   Compiling^[[0m unicode-linebreak v0.1.5
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:37.2692089Z ^[[1m^[[92m   Compiling^[[0m wasm-bindgen v0.2.129
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:38.8109186Z ^[[1m^[[92m   Compiling^[[0m unicode-segmentation v1.13.3
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:39.2448900Z ^[[1m^[[92m   Compiling^[[0m foldhash v0.2.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:42.5148648Z ^[[1m^[[92m   Compiling^[[0m skrifa v0.44.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:44.7909384Z ^[[1m^[[92m   Compiling^[[0m betteroffice-ooxml-text v0.5.1 (/home/runner/work/_temp/math-source/crates/ooxml-text)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:24:47.1248414Z ^[[1m^[[92m   Compiling^[[0m betteroffice-docx-layout v0.5.1 (/home/runner/work/_temp/math-source/crates/docx-layout)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:20.2584352Z ^[[1m^[[92m    Finished^[[0m `test` profile [unoptimized + debuginfo] target(s) in 48.54s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:20.2628319Z ^[[1m^[[92m     Running^[[0m unittests src/lib.rs (/home/runner/work/_temp/math-target/native/debug/deps/docx_layout-719a2cd372406345)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:20.2651740Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:20.2652021Z running 1 test
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:22.4059666Z test utf16_index::tests::slices_match_a_scan_from_the_start_at_every_offset ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:22.4060259Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:22.4060831Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 602 filtered out; finished in 2.14s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:22.4061380Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:22.4962397Z ^[[1m^[[92m    Finished^[[0m `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:22.4981812Z ^[[1m^[[92m     Running^[[0m unittests src/lib.rs (/home/runner/work/_temp/math-target/native/debug/deps/docx_layout-719a2cd372406345)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:22.5005343Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:22.5005644Z running 3 tests
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:22.5014886Z test display_list::tests::shared_offsets_preserve_atomic_note_labels ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:23.3258709Z test resolve_lines::tests::shared_offsets_resolve_every_line_exactly_as_a_fresh_scan ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:24.9032177Z test display_list::tests::shared_offsets_resolve_every_line_exactly_as_a_fresh_scan ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:24.9032616Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:24.9032997Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 600 filtered out; finished in 2.40s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:24.9033360Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:24.9959197Z ^[[1m^[[92m   Compiling^[[0m unicode-ident v1.0.24
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:25.0381523Z ^[[1m^[[92m   Compiling^[[0m proc-macro2 v1.0.106
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:25.2917856Z ^[[1m^[[92m   Compiling^[[0m quote v1.0.46
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:25.4448308Z ^[[1m^[[92m   Compiling^[[0m syn v2.0.118
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:25.4449353Z ^[[1m^[[92m   Compiling^[[0m syn v3.0.9
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:27.1369139Z ^[[1m^[[92m   Compiling^[[0m serde_derive v1.0.229
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:27.3678894Z ^[[1m^[[92m   Compiling^[[0m bytemuck_derive v1.11.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:28.1544381Z ^[[1m^[[92m   Compiling^[[0m bytemuck v1.25.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:28.3458507Z ^[[1m^[[92m   Compiling^[[0m font-types v0.12.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:28.3459910Z ^[[1m^[[92m   Compiling^[[0m rustybuzz v0.20.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:28.7118875Z ^[[1m^[[92m   Compiling^[[0m read-fonts v0.41.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:30.0783123Z ^[[1m^[[92m   Compiling^[[0m serde v1.0.229
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:30.5714391Z ^[[1m^[[92m   Compiling^[[0m betteroffice-drawingml v0.5.1 (/home/runner/work/_temp/math-source/crates/ooxml-drawingml)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:34.9135851Z ^[[1m^[[92m   Compiling^[[0m skrifa v0.44.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:38.3727787Z ^[[1m^[[92m   Compiling^[[0m betteroffice-ooxml-text v0.5.1 (/home/runner/work/_temp/math-source/crates/ooxml-text)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.2521022Z ^[[1m^[[92m    Finished^[[0m `test` profile [unoptimized + debuginfo] target(s) in 16.33s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.2557545Z ^[[1m^[[92m     Running^[[0m unittests src/lib.rs (/home/runner/work/_temp/math-target/native/debug/deps/ooxml_text-632793abb5ad5a02)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.2578532Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.2578913Z running 5 tests
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.2640030Z test measure::field_caps_tests::field_caps_keep_the_resolved_primary_font_policy ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.2642192Z test measure::field_caps_tests::field_caps_match_displayed_fallback_without_rewriting_source ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.2653683Z test measure::field_caps_tests::field_caps_visual_scale_includes_tracking_once ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.2665228Z test measure::field_caps_tests::field_caps_reserve_width_before_adjacent_text ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.2673492Z test measure::field_caps_tests::field_caps_unicode_language_and_non_caps_controls ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.2674161Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.2674820Z test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 66 filtered out; finished in 0.01s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.2675435Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.3556161Z ^[[1m^[[92m    Finished^[[0m `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.3576680Z ^[[1m^[[92m     Running^[[0m unittests src/lib.rs (/home/runner/work/_temp/math-target/native/debug/deps/ooxml_text-632793abb5ad5a02)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.3596478Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.3596903Z running 1 test
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.3621700Z test measure::authoritative_tests::math_image_preserves_ascent_and_descent_in_a_text_line ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.3622477Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.3623174Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 70 filtered out; finished in 0.00s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.3623842Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.4384893Z ^[[1m^[[92m Downloading^[[0m crates ...
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.4794646Z ^[[1m^[[92m  Downloaded^[[0m parking v2.2.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.4810756Z ^[[1m^[[92m  Downloaded^[[0m adler2 v2.0.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.4824484Z ^[[1m^[[92m  Downloaded^[[0m alloc-no-stdlib v2.0.4
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.4873886Z ^[[1m^[[92m  Downloaded^[[0m event-listener-strategy v0.5.4
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.4905865Z ^[[1m^[[92m  Downloaded^[[0m scopeguard v1.2.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.4925655Z ^[[1m^[[92m  Downloaded^[[0m smallstr v0.3.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.4940626Z ^[[1m^[[92m  Downloaded^[[0m async-trait v0.1.89
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.4982138Z ^[[1m^[[92m  Downloaded^[[0m dashmap v6.2.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.5008864Z ^[[1m^[[92m  Downloaded^[[0m fastrand v2.4.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.5024037Z ^[[1m^[[92m  Downloaded^[[0m async-lock v3.4.2
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.5048252Z ^[[1m^[[92m  Downloaded^[[0m concurrent-queue v2.5.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.5066557Z ^[[1m^[[92m  Downloaded^[[0m lock_api v0.4.14
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.5081808Z ^[[1m^[[92m  Downloaded^[[0m pin-project-lite v0.2.17
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.5147140Z ^[[1m^[[92m  Downloaded^[[0m simd-adler32 v0.3.9
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.5168274Z ^[[1m^[[92m  Downloaded^[[0m wuff v0.2.9
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.5185464Z ^[[1m^[[92m  Downloaded^[[0m arc-swap v1.9.2
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.5229397Z ^[[1m^[[92m  Downloaded^[[0m crossbeam-utils v0.8.22
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.5263659Z ^[[1m^[[92m  Downloaded^[[0m event-listener v5.4.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.5285861Z ^[[1m^[[92m  Downloaded^[[0m miniz_oxide v0.9.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.5313847Z ^[[1m^[[92m  Downloaded^[[0m parking_lot_core v0.9.12
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.5336761Z ^[[1m^[[92m  Downloaded^[[0m bytes v1.12.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.5376798Z ^[[1m^[[92m  Downloaded^[[0m hashbrown v0.14.5
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.5430667Z ^[[1m^[[92m  Downloaded^[[0m brotli-decompressor v5.0.3
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.5495928Z ^[[1m^[[92m  Downloaded^[[0m yrs v0.27.3
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.5584258Z ^[[1m^[[92m  Downloaded^[[0m libc v0.2.186
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.6278371Z ^[[1m^[[92m   Compiling^[[0m crossbeam-utils v0.8.22
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.6279342Z ^[[1m^[[92m   Compiling^[[0m syn v2.0.118
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.6280086Z ^[[1m^[[92m   Compiling^[[0m once_cell v1.21.4
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.6368955Z ^[[1m^[[92m   Compiling^[[0m smallvec v1.15.2
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.8079531Z ^[[1m^[[92m   Compiling^[[0m simd-adler32 v0.3.9
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.8178828Z ^[[1m^[[92m   Compiling^[[0m serde_json v1.0.151
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.9369003Z ^[[1m^[[92m   Compiling^[[0m adler2 v2.0.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:41.9982318Z ^[[1m^[[92m   Compiling^[[0m miniz_oxide v0.9.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:42.0214735Z ^[[1m^[[92m   Compiling^[[0m zlib-rs v0.6.6
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:42.3798898Z ^[[1m^[[92m   Compiling^[[0m libc v0.2.186
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:42.8218376Z ^[[1m^[[92m   Compiling^[[0m concurrent-queue v2.5.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:42.9979150Z ^[[1m^[[92m   Compiling^[[0m parking_lot_core v0.9.12
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:43.1555245Z ^[[1m^[[92m   Compiling^[[0m parking v2.2.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:43.2763466Z ^[[1m^[[92m   Compiling^[[0m pin-project-lite v0.2.17
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:43.3238909Z ^[[1m^[[92m   Compiling^[[0m event-listener v5.4.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:44.4098578Z ^[[1m^[[92m   Compiling^[[0m scopeguard v1.2.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:44.4625248Z ^[[1m^[[92m   Compiling^[[0m lock_api v0.4.14
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:44.6760078Z ^[[1m^[[92m   Compiling^[[0m wasm-bindgen v0.2.129
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:44.8808770Z ^[[1m^[[92m   Compiling^[[0m event-listener-strategy v0.5.4
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:44.9663491Z ^[[1m^[[92m   Compiling^[[0m alloc-no-stdlib v2.0.4
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:45.0348778Z ^[[1m^[[92m   Compiling^[[0m hashbrown v0.14.5
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:45.6838769Z ^[[1m^[[92m   Compiling^[[0m dashmap v6.2.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:45.9078870Z ^[[1m^[[92m   Compiling^[[0m bytemuck_derive v1.11.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:46.1148965Z ^[[1m^[[92m   Compiling^[[0m async-trait v0.1.89
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:46.1350732Z ^[[1m^[[92m   Compiling^[[0m brotli-decompressor v5.0.3
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:46.9589215Z ^[[1m^[[92m   Compiling^[[0m flate2 v1.1.10
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:46.9874612Z ^[[1m^[[92m   Compiling^[[0m async-lock v3.4.2
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:47.1169078Z ^[[1m^[[92m   Compiling^[[0m bytemuck v1.25.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:47.2118373Z ^[[1m^[[92m   Compiling^[[0m smallstr v0.3.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:47.3449645Z ^[[1m^[[92m   Compiling^[[0m font-types v0.12.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:47.3845536Z ^[[1m^[[92m   Compiling^[[0m zip v8.6.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:47.4979200Z ^[[1m^[[92m   Compiling^[[0m rustybuzz v0.20.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:47.6820548Z ^[[1m^[[92m   Compiling^[[0m arc-swap v1.9.2
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:47.7929243Z ^[[1m^[[92m   Compiling^[[0m read-fonts v0.41.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:47.9378908Z ^[[1m^[[92m   Compiling^[[0m bytes v1.12.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:48.6363501Z ^[[1m^[[92m   Compiling^[[0m fastrand v2.4.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:48.8457624Z ^[[1m^[[92m   Compiling^[[0m betteroffice-docx-edit v0.5.1 (/home/runner/work/_temp/math-source/crates/docx-edit)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:48.8729726Z ^[[1m^[[92m   Compiling^[[0m betteroffice-opc v0.5.1 (/home/runner/work/_temp/math-source/crates/ooxml-opc)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:48.9715221Z ^[[1m^[[92m   Compiling^[[0m yrs v0.27.3
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:51.3279430Z ^[[1m^[[92m   Compiling^[[0m betteroffice-docx-parse v0.5.1 (/home/runner/work/_temp/math-source/crates/docx-parse)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:51.4418236Z ^[[1m^[[92m   Compiling^[[0m wuff v0.2.9
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:52.5739700Z ^[[1m^[[92m   Compiling^[[0m betteroffice-ooxml-diff v0.5.1 (/home/runner/work/_temp/math-source/crates/ooxml-diff)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:54.6242821Z ^[[1m^[[92m   Compiling^[[0m skrifa v0.44.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:25:57.2550555Z ^[[1m^[[92m   Compiling^[[0m betteroffice-ooxml-text v0.5.1 (/home/runner/work/_temp/math-source/crates/ooxml-text)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:26:00.2087197Z ^[[1m^[[92m   Compiling^[[0m betteroffice-docx-layout v0.5.1 (/home/runner/work/_temp/math-source/crates/docx-layout)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.6712292Z ^[[1m^[[92m    Finished^[[0m `test` profile [unoptimized + debuginfo] target(s) in 1m 34s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.6778465Z ^[[1m^[[92m     Running^[[0m unittests src/lib.rs (/home/runner/work/_temp/math-target/native/debug/deps/docx_edit-fb47027fbaba5544)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.6815899Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.6816283Z running 1 test
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.6826283Z test bridge::math_tests::math_preview_requires_current_source_and_valid_metrics ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.6826895Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.6827517Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 990 filtered out; finished in 0.00s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.6827938Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.7734112Z ^[[1m^[[92m    Finished^[[0m `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.7754680Z ^[[1m^[[92m     Running^[[0m unittests src/lib.rs (/home/runner/work/_temp/math-target/native/debug/deps/docx_layout-719a2cd372406345)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.7778260Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.7778681Z running 1 test
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.7782635Z test regions::tests::chicago_symbolen_en_begrensde_herhaling ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.7783061Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.7783779Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 602 filtered out; finished in 0.00s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.7784618Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.8673051Z ^[[1m^[[92m    Finished^[[0m `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.8693085Z ^[[1m^[[92m     Running^[[0m unittests src/lib.rs (/home/runner/work/_temp/math-target/native/debug/deps/docx_layout-719a2cd372406345)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.8715565Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.8715912Z running 2 tests
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.8729819Z test hit::tests::nootlabel_heeft_alleen_cursorposities_aan_de_buitenranden ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.8772233Z test typed_measure::parity_tests::nootlabel_blijft_een_atoom_met_volledige_glyphbreedte ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.8772776Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.8773263Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 601 filtered out; finished in 0.01s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.8773744Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.9832369Z ^[[1m^[[92m    Finished^[[0m `test` profile [unoptimized + debuginfo] target(s) in 0.09s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.9863359Z ^[[1m^[[92m     Running^[[0m unittests src/lib.rs (/home/runner/work/_temp/math-target/native/debug/deps/docx_edit-fb47027fbaba5544)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.9901081Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:15.9901315Z running 1 test
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:16.0070423Z test engine::tests::nootverwijzingen_gebruiken_de_ingestelde_nummering ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:16.0070878Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:16.0071299Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 990 filtered out; finished in 0.02s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:16.0071669Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:16.1134693Z ^[[1m^[[92m    Finished^[[0m `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:16.1161444Z ^[[1m^[[92m     Running^[[0m unittests src/lib.rs (/home/runner/work/_temp/math-target/native/debug/deps/docx_edit-fb47027fbaba5544)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:16.1198590Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:16.1198822Z running 1 test
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:16.1893840Z test engine::tests::nootverwijzingen_chicago_worden_voor_meting_herhaald ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:16.1894504Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:16.1895110Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 990 filtered out; finished in 0.07s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:16.1896273Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:16.2966342Z ^[[1m^[[92m    Finished^[[0m `test` profile [unoptimized + debuginfo] target(s) in 0.09s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:16.2994814Z ^[[1m^[[92m     Running^[[0m unittests src/lib.rs (/home/runner/work/_temp/math-target/native/debug/deps/docx_edit-fb47027fbaba5544)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:16.3032308Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:16.3032493Z running 1 test
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.1539015Z test engine::tests::a_last_page_footnote_retains_constant_snapshot_entries_and_resumes_exactly ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.1539501Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.1539895Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 990 filtered out; finished in 16.85s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.1540259Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.2637736Z ^[[1m^[[92m    Finished^[[0m `test` profile [unoptimized + debuginfo] target(s) in 0.09s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.2675391Z ^[[1m^[[92m     Running^[[0m unittests src/lib.rs (/home/runner/work/_temp/math-target/native/debug/deps/docx_edit-fb47027fbaba5544)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.2711589Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.2711920Z running 46 tests
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.2752339Z test ops::table::tests::a_table_payload_is_the_one_its_story_segment_carries ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.2804197Z test ops::table::tests::border_all_authors_four_physical_edges_and_no_inside_keys ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.2809022Z test ops::table::tests::a_single_side_button_keeps_the_cell_s_other_three_sides ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.2869105Z test ops::table::tests::border_inside_paints_the_interior_rules_and_no_exterior_ones ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.2884077Z test ops::table::tests::border_none_clears_the_selection_and_the_edges_its_neighbours_own ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.2918205Z test ops::table::tests::cell_formatting_borders_and_width_are_authored_in_tcpr_and_grid ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.2935403Z test ops::table::tests::delete_column_removes_cell_stories_and_shrinks_grid ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.2946774Z test ops::table::tests::border_outside_leaves_the_selection_s_interior_alone ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.2948243Z test ops::table::tests::delete_table_removes_embed_and_cell_story_tree ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.2954525Z test ops::table::tests::fragment_empty_tbl_pr_gets_default_width ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.2955196Z test ops::table::tests::fragment_fully_covered_row_inserts_and_round_trips ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.2965744Z test ops::table::tests::fragment_huge_span_is_rejected_without_panic ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.2975054Z test ops::table::tests::fragment_insertion_mid_paragraph_splits ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.2977941Z test ops::table::tests::fragment_grid_mismatch_is_recomputed ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.2983152Z test ops::table::tests::fragment_nested_table_creates_stories_under_its_cell ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.2993021Z test ops::table::tests::fragment_round_trip_preserves_content_and_ids ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3001971Z test ops::table::tests::fragment_rowspan_occupancy_inserts ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3022852Z test ops::table::tests::fragment_sanitizes_revisions_and_identity_keys ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3024124Z test ops::table::tests::fragment_suggesting_stamps_and_reject_removes_table ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3031094Z test ops::table::tests::fragment_uncovered_empty_row_is_rejected ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3045412Z test ops::table::tests::fragment_undo_removes_the_whole_insertion ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3078770Z test ops::table::tests::insert_column_and_delete_row_keep_grid_and_stories_consistent ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3094634Z test ops::table::tests::insert_row_creates_stories_and_still_lowers_to_layout_table ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3194074Z test ops::table::tests::insert_table_closes_its_anchor_paragraph_and_undo_restores_it ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3221579Z test ops::table::tests::inserted_table_carries_word_default_grid_borders ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3252964Z test ops::table::tests::inserted_table_keeps_grid_borders_when_rows_and_columns_grow ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3280622Z test ops::table::tests::inserted_table_paints_a_rule_on_every_cell_edge ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3285134Z test ops::table::tests::fragment_refusals_leave_the_document_unchanged ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3311964Z test ops::table::tests::merge_moves_comment_anchors_with_cell_text ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3350539Z test ops::table::tests::merge_then_split_updates_spans_and_cell_story_lifecycle ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3420800Z test ops::table::tests::one_side_clears_by_style_none_or_by_null_without_touching_the_rest ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3429194Z test ops::table::tests::merge_uses_grid_before_and_preserves_unselected_cells ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3453820Z test ops::table::tests::rejecting_a_suggested_table_also_rejoins_its_split_paragraph ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3455211Z test ops::table::tests::opnieuw_splitsen_mag_minder_zichtbare_kolommen_dan_rasterstroken_geven ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3472421Z test ops::table::tests::revision_stamps_keep_distinct_dates_for_rows_sharing_a_revision ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3518750Z test ops::table::tests::set_table_properties_does_not_rewrite_rows_or_grid ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3523843Z test ops::table::tests::set_table_properties_patches_width_type_and_justification ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3554273Z test ops::table::tests::samenvoegen_telt_horizontale_voorkeuren_op_en_behoudt_verticale ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3584871Z test ops::table::tests::split_cell_grid_subdivides_an_ordinary_cell_and_adjusts_neighbors ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3658230Z test ops::table::tests::single_side_buttons_apply_to_the_selection_s_own_edge ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3676448Z test ops::table::tests::splitsen_bewaart_oude_grenzen_en_voorkeursbreedtes_bij_derden ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3692126Z test ops::table::tests::suggested_row_deletion_stamps_trdel_and_accept_reject_resolve_it ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3724374Z test ops::table::tests::suggested_row_insertion_stamps_trins_and_accept_reject_resolve_it ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3725707Z test ops::table::tests::suggested_table_insert_shares_trins_and_resolves_as_one_revision ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3756666Z test ops::table::tests::verticaal_splitsen_behoudt_de_horizontale_voorkeur ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3803037Z test ops::table::tests::synthesized_rows_do_not_repeat_source_row_attributes ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3803622Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3804004Z test result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 945 filtered out; finished in 0.11s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.3804382Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.4851843Z ^[[1m^[[92m    Finished^[[0m `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.4882895Z ^[[1m^[[92m     Running^[[0m unittests src/lib.rs (/home/runner/work/_temp/math-target/native/debug/deps/docx_edit-fb47027fbaba5544)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.4918268Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.4918513Z running 63 tests
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.4969838Z test seed::tests::a_numeric_field_the_preview_leaves_out_releases_its_cached_blocks ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5074422Z test seed::tests::a_seeded_image_names_its_part_and_resolves_in_any_replica_of_the_package ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5080952Z test seed::tests::comment_coverage_follows_overlapping_and_cross_paragraph_markers ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5088511Z test seed::tests::complex_field_results_keep_hyperlink_units_and_style ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5225718Z test seed::tests::a_passed_package_digest_parses_like_the_parser_hashing_it ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5230411Z test seed::tests::derived_first_line_without_flag_clears_base_hanging ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5284365Z test seed::tests::edited_cell_percentages_without_authored_widths_remain_preferences ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5312086Z test seed::tests::expliciete_voorkeur_gelijk_aan_een_oud_rasterpercentage_blijft_geldig ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5315873Z test seed::tests::first_line_value_and_kind_share_one_source ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5318209Z test seed::tests::flow_breaks_land_in_the_run_boundary_at_their_text_offset ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5553416Z test seed::tests::fresh_seeds_mark_sequence_strings_in_embed_values ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5617661Z test seed::tests::full_width_vertical_merge_keeps_the_base_continuation_story ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5619557Z test seed::tests::hyperlink_sequence_names_follow_inline_containers_in_order ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5622549Z test seed::tests::hyperlink_units_belong_to_the_comment_around_them ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5626159Z test seed::tests::hyperlinks_keep_embeds_and_comment_ids ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5628319Z test seed::tests::indent_kind_pairs_merge_atomically_including_zero ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5630321Z test seed::tests::json_writers_preserve_exact_text ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5632287Z test seed::tests::map_from_value_preserves_array_nulls ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5634073Z test seed::tests::multi_digit_note_references_seed_one_position ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5646199Z test seed::tests::nested_sequence_metadata_covers_all_field_views_in_inline_wrappers ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5647944Z test seed::tests::nested_sequence_names_keep_first_seen_order ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5649721Z test seed::tests::next_paragraph_style_follows_w_next_to_another_paragraph_style ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5651419Z test seed::tests::note_ref_marks_seed_no_story_unit_and_land_in_the_run_boundary ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5655495Z test seed::tests::numbering_indents_precede_styles_and_ignore_zero_first_line ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5657402Z test seed::tests::numbering_level_marker_format_preserves_explicit_off ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5658903Z test seed::tests::numeric_field_detection_preserves_formulas_and_named_fields ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5762314Z test seed::tests::numeric_fields_hide_cached_paragraphs_without_changing_the_story ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5830520Z test seed::tests::numeric_fields_hide_non_paragraph_cached_blocks ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5848470Z test seed::tests::opaque_drawings_seed_one_opaque_unit_and_lower_without_a_run ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5961234Z test seed::tests::opaque_preview_media_does_not_count_toward_the_xml_seed_budget ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.5966847Z test seed::tests::opaque_sequence_names_accumulate_in_document_state ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.6257054Z test seed::tests::owned_text_formatting_matches_reference_merging ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.6953530Z test seed::tests::comprehensive_native_layout_accepts_authored_page_number_start ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.6954876Z test seed::tests::paragraph_attrs_preserve_list_values_and_recursive_null_removal ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.6965520Z test seed::tests::paragraph_style_memo_tracks_table_context_values ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.6970178Z test seed::tests::parsed_indent_xml_seeds_matching_attrs ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.7678133Z test seed::tests::placeholder_delete_commit_preserves_single_transaction_seed_bytes ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.7681309Z test seed::tests::raw_blocks_seed_no_content_control_or_child_story ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.7683235Z test seed::tests::raw_inline_nodes_leave_run_boundaries_intact ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.8095885Z test seed::tests::resolved_images_and_fonts_survive_media_projection ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.8098548Z test seed::tests::reused_run_units_keep_comments_out_of_saved_boundaries ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.8110844Z test seed::tests::run_content_measurements_match_lowering ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.8121864Z test seed::tests::run_inheritance_is_what_seeding_gives_an_unformatted_run ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.8126182Z test seed::tests::save_inheritance_reads_table_seeding_without_leaking_cell_paragraph_defaults ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.8901428Z test seed::tests::seed_ranges_pin_every_story_unit_like_sticky_index ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.8932446Z test seed::tests::seeded_cell_percentages_preserve_authored_units ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.8987754Z test seed::tests::seeded_grid_percentages_do_not_become_cell_width_preferences ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.9006390Z test seed::tests::seeded_grid_percentages_follow_horizontal_and_vertical_spans ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.9116355Z test seed::tests::seeding_data_urls_fails_on_an_image_part_that_cannot_be_read ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.9196014Z test seed::tests::sequence_marker_keeps_existing_stories_in_the_walk ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.9256150Z test seed::tests::sequence_marker_reads_final_image_data_urls ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.9260324Z test seed::tests::snap_to_grid_is_seeded_from_the_style_and_direct_formatting ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.9263694Z test seed::tests::source_json_never_carries_source_ordinals ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.9265248Z test seed::tests::source_json_preserves_wire_order_with_js_number_formatting ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.9294101Z test seed::tests::splitting_a_cached_paragraph_shows_the_authored_half_only ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:33.9308466Z test seed::tests::stories_outside_the_seed_contract_pin_with_the_slow_path ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.1259234Z test seed::tests::style_memo_bounds_empty_styles_with_long_ids ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.1707515Z test seed::tests::paragraph_and_run_formatting_preserve_uncached_resolution ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.2106467Z test seed::tests::table_lowering_preserves_reference_payloads_and_synthetic_stories ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.2112432Z test seed::tests::tracked_embeds_keep_revision_marks_and_comment_ids ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.2117064Z test seed::tests::widow_control_is_seeded_from_doc_defaults_the_style_and_direct_formatting ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.2119337Z test seed::tests::widow_control_left_unauthored_anywhere_seeds_null ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.3676645Z test seed::tests::table_cell_paragraph_styles_preserve_body_and_nested_table_formatting ... ok
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.3677639Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.3678265Z test result: ok. 63 passed; 0 failed; 0 ignored; 0 measured; 928 filtered out; finished in 0.88s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.3678854Z 
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.5117736Z ^[[1m^[[92m Downloading^[[0m crates ...
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.5433862Z ^[[1m^[[92m  Downloaded^[[0m futures-core v0.3.32
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.5460032Z ^[[1m^[[92m  Downloaded^[[0m getrandom v0.3.4
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.5508741Z ^[[1m^[[92m  Downloaded^[[0m quick-error v2.0.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.5526590Z ^[[1m^[[92m  Downloaded^[[0m futures-task v0.3.32
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.5541633Z ^[[1m^[[92m  Downloaded^[[0m slab v0.4.12
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.5557180Z ^[[1m^[[92m  Downloaded^[[0m weezl v0.1.12
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.5591463Z ^[[1m^[[92m  Downloaded^[[0m half v2.7.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.5624176Z ^[[1m^[[92m  Downloaded^[[0m zerocopy-derive v0.8.52
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.5728610Z ^[[1m^[[92m  Downloaded^[[0m tiff v0.11.3
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.5777719Z ^[[1m^[[92m  Downloaded^[[0m js-sys v0.3.106
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.5812855Z ^[[1m^[[92m  Downloaded^[[0m futures-util v0.3.32
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.5965350Z ^[[1m^[[92m  Downloaded^[[0m zerocopy v0.8.52
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.6640365Z ^[[1m^[[92m   Compiling^[[0m unicode-ident v1.0.24
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.6641486Z ^[[1m^[[92m   Compiling^[[0m proc-macro2 v1.0.106
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.7169449Z ^[[1m^[[92m   Compiling^[[0m quote v1.0.46
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.8400732Z ^[[1m^[[92m   Compiling^[[0m cfg-if v1.0.4
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.8656227Z ^[[1m^[[92m   Compiling^[[0m wasm-bindgen-shared v0.2.129
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:34.9727048Z ^[[1m^[[92m   Compiling^[[0m serde_core v1.0.229
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:35.0915550Z ^[[1m^[[92m   Compiling^[[0m rustversion v1.0.23
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:35.3418785Z ^[[1m^[[92m   Compiling^[[0m once_cell v1.21.4
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:35.3977543Z ^[[1m^[[92m   Compiling^[[0m syn v3.0.9
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:35.4782954Z ^[[1m^[[92m   Compiling^[[0m syn v2.0.118
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:38.2074013Z ^[[1m^[[92m   Compiling^[[0m crc32fast v1.5.2
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:39.2766328Z ^[[1m^[[92m   Compiling^[[0m simd-adler32 v0.3.9
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:39.4844414Z ^[[1m^[[92m   Compiling^[[0m adler2 v2.0.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:39.5637874Z ^[[1m^[[92m   Compiling^[[0m miniz_oxide v0.9.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:40.2608287Z ^[[1m^[[92m   Compiling^[[0m zlib-rs v0.6.6
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:40.5562096Z ^[[1m^[[92m   Compiling^[[0m bumpalo v3.20.3
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:40.6983139Z ^[[1m^[[92m   Compiling^[[0m wasm-bindgen-macro-support v0.2.129
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:42.4707695Z ^[[1m^[[92m   Compiling^[[0m flate2 v1.1.10
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:42.8419130Z ^[[1m^[[92m   Compiling^[[0m wasm-bindgen v0.2.129
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:42.9406207Z ^[[1m^[[92m   Compiling^[[0m pin-project-lite v0.2.17
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:42.9750356Z ^[[1m^[[92m   Compiling^[[0m zerocopy v0.8.52
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:43.6211306Z ^[[1m^[[92m   Compiling^[[0m zerocopy-derive v0.8.52
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:44.4446791Z ^[[1m^[[92m   Compiling^[[0m wasm-bindgen-macro v0.2.129
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:44.6185898Z ^[[1m^[[92m   Compiling^[[0m version_check v0.9.5
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:44.6467471Z ^[[1m^[[92m   Compiling^[[0m serde v1.0.229
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:44.7714073Z ^[[1m^[[92m   Compiling^[[0m crossbeam-utils v0.8.22
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:44.7994759Z ^[[1m^[[92m   Compiling^[[0m hashbrown v0.17.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:44.8901043Z ^[[1m^[[92m   Compiling^[[0m memchr v2.8.3
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:45.2670131Z ^[[1m^[[92m   Compiling^[[0m equivalent v1.0.2
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:45.2964415Z ^[[1m^[[92m   Compiling^[[0m indexmap v2.14.2
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:45.3392771Z ^[[1m^[[92m   Compiling^[[0m generic-array v0.14.7
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:47.0948905Z ^[[1m^[[92m   Compiling^[[0m serde_derive v1.0.229
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:48.3144051Z ^[[1m^[[92m   Compiling^[[0m bytemuck_derive v1.11.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:49.0590560Z ^[[1m^[[92m   Compiling^[[0m zmij v1.0.23
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:49.1282953Z ^[[1m^[[92m   Compiling^[[0m libm v0.2.16
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:49.1655228Z ^[[1m^[[92m   Compiling^[[0m smallvec v1.15.2
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:49.3000323Z ^[[1m^[[92m   Compiling^[[0m bytemuck v1.25.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:49.4518482Z ^[[1m^[[92m   Compiling^[[0m half v2.7.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:49.7639546Z ^[[1m^[[92m   Compiling^[[0m weezl v0.1.12
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:50.0874958Z ^[[1m^[[92m   Compiling^[[0m quick-error v2.0.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:50.1238440Z ^[[1m^[[92m   Compiling^[[0m serde_json v1.0.151
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:50.1914642Z ^[[1m^[[92m   Compiling^[[0m typenum v1.20.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:50.3690494Z ^[[1m^[[92m   Compiling^[[0m tiff v0.11.3
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:52.4837680Z ^[[1m^[[92m   Compiling^[[0m futures-core v0.3.32
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:52.5548550Z ^[[1m^[[92m   Compiling^[[0m slab v0.4.12
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:52.6628555Z ^[[1m^[[92m   Compiling^[[0m futures-task v0.3.32
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:52.7531794Z ^[[1m^[[92m   Compiling^[[0m itoa v1.0.18
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:52.7709132Z ^[[1m^[[92m   Compiling^[[0m futures-util v0.3.32
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:54.2164767Z ^[[1m^[[92m   Compiling^[[0m core_maths v0.1.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:54.2602934Z ^[[1m^[[92m   Compiling^[[0m betteroffice-drawingml v0.5.1 (/home/runner/work/_temp/math-source/crates/ooxml-drawingml)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:55.2312259Z ^[[1m^[[92m   Compiling^[[0m concurrent-queue v2.5.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:55.3378998Z ^[[1m^[[92m   Compiling^[[0m font-types v0.12.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:55.6326255Z ^[[1m^[[92m   Compiling^[[0m getrandom v0.3.4
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:55.7583760Z ^[[1m^[[92m   Compiling^[[0m thiserror v2.0.21
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:55.8976687Z ^[[1m^[[92m   Compiling^[[0m parking_lot_core v0.9.12
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:27:56.0318558Z ^[[1m^[[92m   Compiling^[[0m read-fonts v0.41.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:03.0645825Z ^[[1m^[[92m   Compiling^[[0m event-listener v5.4.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:03.2057878Z ^[[1m^[[92m   Compiling^[[0m ttf-parser v0.25.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:07.8403496Z ^[[1m^[[92m   Compiling^[[0m js-sys v0.3.106
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:11.7826021Z ^[[1m^[[92m   Compiling^[[0m crypto-common v0.1.7
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:11.8503795Z ^[[1m^[[92m   Compiling^[[0m block-buffer v0.10.4
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:11.9234436Z ^[[1m^[[92m   Compiling^[[0m thiserror-impl v2.0.21
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:12.7226019Z ^[[1m^[[92m   Compiling^[[0m encoding_rs v0.8.35
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:15.6798402Z ^[[1m^[[92m   Compiling^[[0m bitflags v2.13.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:15.9091917Z ^[[1m^[[92m   Compiling^[[0m unicode-ccc v0.4.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:15.9927908Z ^[[1m^[[92m   Compiling^[[0m log v0.4.33
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:16.1144146Z ^[[1m^[[92m   Compiling^[[0m unicode-script v0.5.8
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:16.4775909Z ^[[1m^[[92m   Compiling^[[0m unicode-bidi-mirroring v0.4.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:16.5352410Z ^[[1m^[[92m   Compiling^[[0m scopeguard v1.2.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:16.5785088Z ^[[1m^[[92m   Compiling^[[0m typed-path v0.12.3
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:17.5399367Z ^[[1m^[[92m   Compiling^[[0m unicode-properties v0.1.4
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:17.6543323Z ^[[1m^[[92m   Compiling^[[0m rustybuzz v0.20.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:18.3513219Z ^[[1m^[[92m   Compiling^[[0m zip v8.6.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:19.6130599Z ^[[1m^[[92m   Compiling^[[0m lock_api v0.4.14
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:19.7577029Z ^[[1m^[[92m   Compiling^[[0m quick-xml v0.41.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:21.5486586Z ^[[1m^[[92m   Compiling^[[0m digest v0.10.7
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:21.6669215Z ^[[1m^[[92m   Compiling^[[0m event-listener-strategy v0.5.4
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:21.7209200Z ^[[1m^[[92m   Compiling^[[0m skrifa v0.44.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:24.5416867Z ^[[1m^[[92m   Compiling^[[0m hashbrown v0.14.5
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:24.9875327Z ^[[1m^[[92m   Compiling^[[0m alloc-no-stdlib v2.0.4
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:25.0380493Z ^[[1m^[[92m   Compiling^[[0m unicode-bidi v0.3.18
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:25.8301111Z ^[[1m^[[92m   Compiling^[[0m base64 v0.22.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:26.1484953Z ^[[1m^[[92m   Compiling^[[0m unicode-linebreak v0.1.5
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:26.3100738Z ^[[1m^[[92m   Compiling^[[0m betteroffice-ooxml-text v0.5.1 (/home/runner/work/_temp/math-source/crates/ooxml-text)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:32.3837911Z ^[[1m^[[92m   Compiling^[[0m betteroffice-metafile v0.5.1 (/home/runner/work/_temp/math-source/crates/ooxml-metafile)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:34.7262685Z ^[[1m^[[92m   Compiling^[[0m brotli-decompressor v5.0.3
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:36.3736056Z ^[[1m^[[92m   Compiling^[[0m dashmap v6.2.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:36.6922879Z ^[[1m^[[92m   Compiling^[[0m fastrand v2.4.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:36.8300570Z ^[[1m^[[92m   Compiling^[[0m async-lock v3.4.2
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:37.1645335Z ^[[1m^[[92m   Compiling^[[0m sha2 v0.10.9
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:37.1939632Z ^[[1m^[[92m   Compiling^[[0m betteroffice-opc v0.5.1 (/home/runner/work/_temp/math-source/crates/ooxml-opc)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:37.5562792Z ^[[1m^[[92m   Compiling^[[0m smallstr v0.3.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:37.6369132Z ^[[1m^[[92m   Compiling^[[0m arc-swap v1.9.2
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:37.8011609Z ^[[1m^[[92m   Compiling^[[0m async-trait v0.1.89
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:38.3094321Z ^[[1m^[[92m   Compiling^[[0m foldhash v0.2.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:38.4066306Z ^[[1m^[[92m   Compiling^[[0m betteroffice-docx-edit v0.5.1 (/home/runner/work/_temp/math-source/crates/docx-edit)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:38.4901572Z ^[[1m^[[92m   Compiling^[[0m bytes v1.12.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:39.0603799Z ^[[1m^[[92m   Compiling^[[0m unicode-segmentation v1.13.3
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:39.4621079Z ^[[1m^[[92m   Compiling^[[0m ryu-js v1.0.3
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:39.6836558Z ^[[1m^[[92m   Compiling^[[0m betteroffice-docx-layout v0.5.1 (/home/runner/work/_temp/math-source/crates/docx-layout)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:28:40.8428136Z ^[[1m^[[92m   Compiling^[[0m betteroffice-docx-parse v0.5.1 (/home/runner/work/_temp/math-source/crates/docx-parse)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:30:14.6576146Z ^[[1m^[[92m   Compiling^[[0m wuff v0.2.9
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:30:16.2196290Z ^[[1m^[[92m   Compiling^[[0m yrs v0.27.3
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:30:28.9819088Z ^[[1m^[[92m   Compiling^[[0m betteroffice-ooxml-diff v0.5.1 (/home/runner/work/_temp/math-source/crates/ooxml-diff)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:32:45.9324736Z ^[[1m^[[92m    Finished^[[0m `release` profile [optimized] target(s) in 5m 11s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:32:46.0301691Z ^[[1m^[[92m   Compiling^[[0m serde_core v1.0.229
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:32:46.0302713Z ^[[1m^[[92m   Compiling^[[0m syn v2.0.118
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:32:47.6057804Z ^[[1m^[[92m   Compiling^[[0m bytemuck_derive v1.11.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:32:47.7736432Z ^[[1m^[[92m   Compiling^[[0m once_cell v1.21.4
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:32:47.8501787Z ^[[1m^[[92m   Compiling^[[0m serde v1.0.229
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:32:47.9781657Z ^[[1m^[[92m   Compiling^[[0m serde_json v1.0.151
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:32:48.0497531Z ^[[1m^[[92m   Compiling^[[0m indexmap v2.14.2
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:32:48.3376782Z ^[[1m^[[92m   Compiling^[[0m bytemuck v1.25.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:32:48.4871291Z ^[[1m^[[92m   Compiling^[[0m font-types v0.12.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:32:48.7769296Z ^[[1m^[[92m   Compiling^[[0m read-fonts v0.41.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:32:48.9823187Z ^[[1m^[[92m   Compiling^[[0m smallvec v1.15.2
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:32:49.1118229Z ^[[1m^[[92m   Compiling^[[0m memchr v2.8.3
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:32:49.5170811Z ^[[1m^[[92m   Compiling^[[0m wasm-bindgen v0.2.129
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:32:50.6513046Z ^[[1m^[[92m   Compiling^[[0m rustybuzz v0.20.1
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:32:57.0979940Z ^[[1m^[[92m   Compiling^[[0m skrifa v0.44.0
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:33:05.7328569Z ^[[1m^[[92m   Compiling^[[0m betteroffice-drawingml v0.5.1 (/home/runner/work/_temp/math-source/crates/ooxml-drawingml)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:33:07.6146050Z ^[[1m^[[92m   Compiling^[[0m js-sys v0.3.106
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:33:13.1355908Z ^[[1m^[[92m   Compiling^[[0m betteroffice-ooxml-text v0.5.1 (/home/runner/work/_temp/math-source/crates/ooxml-text)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:33:19.6519823Z ^[[1m^[[92m   Compiling^[[0m betteroffice-docx-layout v0.5.1 (/home/runner/work/_temp/math-source/crates/docx-layout)
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:34:18.7043205Z ^[[1m^[[92m    Finished^[[0m `release` profile [optimized] target(s) in 1m 32s
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:36:19.2464434Z {
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:36:19.2465040Z   "bronCommit": "4e982c3aea0065578604c3fe7727938533888f66",
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:36:19.2465626Z   "patchSha256": "b40985c3ad03a53bb88d4f00147ec9a2f329f3e70d4aec0b6e48d15990a90cc0",
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:36:19.2466130Z   "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:36:19.2466482Z   "wasmBindgen": "wasm-bindgen 0.2.129",
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:36:19.2466827Z   "wasmOpt": "wasm-opt version 132 (version_132)",
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:36:19.2467150Z   "kernen": {
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:36:19.2467678Z     "docx_edit": {
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:36:19.2468110Z       "sha256": "1db32dd84eeae175faba0d3c8cf7b417548bcabb9eff658b4c12161a70336ae1",
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:36:19.2468588Z       "bytes": 24563803
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:36:19.2469107Z     },
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:36:19.2469307Z     "docx_layout": {
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:36:19.2469712Z       "sha256": "f561f484eae3b4a02f39fb3df7b389c7ca15ba30625a414ab1cd6572dbfdfc81",
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:36:19.2470118Z       "bytes": 4373500
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:36:19.2470325Z     }
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:36:19.2470512Z   }
+kern	Kernproeven draaien en beide WASM-modules bouwen	2026-12-10T12:36:19.2470688Z }
+kern	Bouwbestanden bewaren	﻿2026-12-10T12:36:19.2629583Z ##[group]Run actions/upload-artifact@v4
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.2629920Z with:
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.2630118Z   name: tekstkern
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.2630467Z   path: /home/runner/work/_temp/math-core/
+kern	Bouwbestanden bewaren	.local/tekstkern-proefguard.json
+kern	Bouwbestanden bewaren	
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.2630890Z   include-hidden-files: true
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.2631148Z   if-no-files-found: error
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.2631395Z   compression-level: 6
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.2631621Z   overwrite: false
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.2631823Z env:
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.2632041Z   KERNEL_WORK_END_UTC: 2026-12-10T13:08:25.301Z
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.2632389Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.2632793Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.2633228Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.2633653Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.2634036Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.2634453Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.2634845Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.2635198Z   CARGO_HOME: /home/runner/.cargo
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.2635461Z   CARGO_INCREMENTAL: 0
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.2635695Z   CARGO_TERM_COLOR: always
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.2635927Z ##[endgroup]
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.4519445Z (node:7689) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.4520873Z (Use `node --trace-deprecation ...` to show where the warning was created)
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.4600765Z Multiple search paths detected. Calculating the least common ancestor of all paths
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.4603482Z The least common ancestor is /home/runner/work. This will be the root directory of the artifact
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.4604516Z With the provided path, there will be 10 files uploaded
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.4610773Z Artifact name is valid!
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.4611542Z Root directory input is valid!
+kern	Bouwbestanden bewaren	2026-12-10T12:36:19.8413907Z Beginning upload of artifact content to blob storage
+kern	Bouwbestanden bewaren	2026-12-10T12:36:20.6033935Z (node:7689) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+kern	Bouwbestanden bewaren	2026-12-10T12:36:21.5988795Z Uploaded bytes 8388608
+kern	Bouwbestanden bewaren	2026-12-10T12:36:21.7020606Z Uploaded bytes 10103613
+kern	Bouwbestanden bewaren	2026-12-10T12:36:21.7824220Z Finished uploading artifact content to blob storage!
+kern	Bouwbestanden bewaren	2026-12-10T12:36:21.7825868Z SHA256 digest of uploaded artifact zip is 83991513704a21f342b4b58d6f7259d83c806a28b7fdd7ce080b01dcad9cb817
+kern	Bouwbestanden bewaren	2026-12-10T12:36:21.7827167Z Finalizing artifact upload
+kern	Bouwbestanden bewaren	2026-12-10T12:36:22.1945275Z Artifact tekstkern.zip successfully finalized. Artifact ID 16406500552
+kern	Bouwbestanden bewaren	2026-12-10T12:36:22.1946851Z Artifact tekstkern has been successfully uploaded! Final size is 10103613 bytes. Artifact ID is 16406500552
+kern	Bouwbestanden bewaren	2026-12-10T12:36:22.1952524Z Artifact download URL: https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/48545014158/artifacts/16406500552
+kern	Post Run actions/cache@v4	﻿2026-12-10T12:36:22.2838184Z Post job cleanup.
+kern	Post Run actions/cache@v4	2026-12-10T12:36:22.4096202Z (node:7714) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+kern	Post Run actions/cache@v4	2026-12-10T12:36:22.4097727Z (Use `node --trace-deprecation ...` to show where the warning was created)
+kern	Post Run actions/cache@v4	2026-12-10T12:36:22.4351471Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/open-office-studio/open-office-studio --files-from manifest.txt --use-compress-program zstdmt
+kern	Post Run actions/cache@v4	2026-12-10T12:36:29.3214453Z (node:7714) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+kern	Post Run actions/cache@v4	2026-12-10T12:36:30.3028459Z Sent 0 of 643110671 (0.0%), 0.0 MBs/sec
+kern	Post Run actions/cache@v4	2026-12-10T12:36:31.3031928Z Sent 0 of 643110671 (0.0%), 0.0 MBs/sec
+kern	Post Run actions/cache@v4	2026-12-10T12:36:32.3041868Z Sent 536870912 of 643110671 (83.5%), 170.6 MBs/sec
+kern	Post Run actions/cache@v4	2026-12-10T12:36:33.3042802Z Sent 643110671 of 643110671 (100.0%), 153.3 MBs/sec
+kern	Post Run actions/cache@v4	2026-12-10T12:36:33.6792756Z Cache saved with key: math-core-cache-v2-linux-1.98.1-737d52e09c25fad0aa9e7af77b9832d342b32b136e6898e1a65d24e5b67ba341
+kern	Post Run actions/setup-python@v5	﻿2026-12-10T12:36:33.6978909Z Post job cleanup.
+kern	Post Run actions/setup-python@v5	2026-12-10T12:36:33.8359593Z (node:7736) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+kern	Post Run actions/setup-python@v5	2026-12-10T12:36:33.8360698Z (Use `node --trace-deprecation ...` to show where the warning was created)
+kern	Post Run pnpm/action-setup@v4	﻿2026-12-10T12:36:33.8521041Z Post job cleanup.
+kern	Post Run pnpm/action-setup@v4	2026-12-10T12:36:34.0302188Z Pruning is unnecessary.
+kern	Post Run actions/setup-node@v4	﻿2026-12-10T12:36:34.0452338Z Post job cleanup.
+kern	Post Run actions/setup-node@v4	2026-12-10T12:36:34.1957699Z (node:7752) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+kern	Post Run actions/setup-node@v4	2026-12-10T12:36:34.1958809Z (Use `node --trace-deprecation ...` to show where the warning was created)
+kern	Post Run actions/checkout@v4	﻿2026-12-10T12:36:34.2139539Z Post job cleanup.
+kern	Post Run actions/checkout@v4	2026-12-10T12:36:34.3156704Z [command]/usr/bin/git version
+kern	Post Run actions/checkout@v4	2026-12-10T12:36:34.3205177Z git version 2.56.1
+kern	Post Run actions/checkout@v4	2026-12-10T12:36:34.3250771Z Temporarily overriding HOME='/home/runner/work/_temp/8e60e563-b225-4c70-844f-bf4cebd38775' before making global git config changes
+kern	Post Run actions/checkout@v4	2026-12-10T12:36:34.3252446Z Adding repository directory to the temporary git global config as a safe directory
+kern	Post Run actions/checkout@v4	2026-12-10T12:36:34.3258572Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-office-studio/open-office-studio
+kern	Post Run actions/checkout@v4	2026-12-10T12:36:34.3310462Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+kern	Post Run actions/checkout@v4	2026-12-10T12:36:34.3355500Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+kern	Post Run actions/checkout@v4	2026-12-10T12:36:34.3669859Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+kern	Post Run actions/checkout@v4	2026-12-10T12:36:34.3700709Z http.https://github.com/.extraheader
+kern	Post Run actions/checkout@v4	2026-12-10T12:36:34.3714306Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+kern	Post Run actions/checkout@v4	2026-12-10T12:36:34.3755982Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+kern	Post Run actions/checkout@v4	2026-12-10T12:36:34.4071471Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+kern	Post Run actions/checkout@v4	2026-12-10T12:36:34.4118411Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+kern	Complete job	﻿2026-12-10T12:36:34.4632137Z Cleaning up orphan processes
+kern	Complete job	2026-12-10T12:36:34.4998569Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, actions/upload-artifact@v4, pnpm/action-setup@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
