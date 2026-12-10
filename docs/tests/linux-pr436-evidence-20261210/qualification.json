@@ -1,0 +1,215 @@
+{
+  "status": "PASS_BOUNDED_PR436_LINUX_EVIDENCE_WITH_LIMITS",
+  "applicationSource": "0be1dd258d75c10cc030fa4bc3d7ecc304bc0300",
+  "applicationTree": "388f49ab8f8e81bbc7f34a009fbb5ee928d79ff1",
+  "version": "2026.50.1",
+  "run": 48531487600,
+  "attempt": 1,
+  "linuxJob": 149099757871,
+  "originalJobConclusion": "success",
+  "newExecution": false,
+  "installerDownloaded": false,
+  "downloads": [
+    {
+      "name": "native",
+      "artifact": 16400538862,
+      "bytes": 1241630,
+      "sha256": "aea6adcda28bd89af7515505f83095dd714e8b128d23829658c4ae3bbdd78afb",
+      "files": 34
+    },
+    {
+      "name": "package-report",
+      "artifact": 16400013743,
+      "bytes": 695,
+      "sha256": "2c0dfe9b5225769bb4e2c72b5e384baf8ed1d30617fef9933da1badca5dd91fa",
+      "files": 1
+    },
+    {
+      "name": "joblog",
+      "bytes": 726651,
+      "sha256": "1c9d1c88249036a15ba7c621936ddd3dae2824018a832bb322a2a3e86eda2328"
+    }
+  ],
+  "steps": [
+    {
+      "number": 19,
+      "name": "Build the native OpenDocument test adapter",
+      "conclusion": "success",
+      "started_at": "2026-12-10T11:04:54Z",
+      "completed_at": "2026-12-10T11:05:34Z"
+    },
+    {
+      "number": 20,
+      "name": "Run editor tests including native OpenDocument round trips",
+      "conclusion": "success",
+      "started_at": "2026-12-10T11:05:34Z",
+      "completed_at": "2026-12-10T11:10:35Z"
+    },
+    {
+      "number": 23,
+      "name": "Validate the edited ODF files against the OASIS schemas",
+      "conclusion": "success",
+      "started_at": "2026-12-10T11:10:40Z",
+      "completed_at": "2026-12-10T11:10:42Z"
+    },
+    {
+      "number": 24,
+      "name": "Check Database Studio parser and native core",
+      "conclusion": "success",
+      "started_at": "2026-12-10T11:10:42Z",
+      "completed_at": "2026-12-10T11:13:14Z"
+    },
+    {
+      "number": 35,
+      "name": "Native document-link path regressions",
+      "conclusion": "success",
+      "started_at": "2026-12-10T11:25:59Z",
+      "completed_at": "2026-12-10T11:27:24Z"
+    },
+    {
+      "number": 42,
+      "name": "Bestanden native via macOS openen bij starten en in de draaiende app",
+      "conclusion": "skipped",
+      "started_at": "2026-12-10T11:27:34Z",
+      "completed_at": "2026-12-10T11:27:34Z"
+    },
+    {
+      "number": 47,
+      "name": "Native Linux Writer edit, save and full application reopen",
+      "conclusion": "success",
+      "started_at": "2026-12-10T11:27:44Z",
+      "completed_at": "2026-12-10T11:28:37Z"
+    },
+    {
+      "number": 48,
+      "name": "Check native Presentation title saves and Writer first paint",
+      "conclusion": "success",
+      "started_at": "2026-12-10T11:28:37Z",
+      "completed_at": "2026-12-10T11:29:47Z"
+    },
+    {
+      "number": 49,
+      "name": "Verify the installed Office MCP server",
+      "conclusion": "success",
+      "started_at": "2026-12-10T11:29:47Z",
+      "completed_at": "2026-12-10T11:29:58Z"
+    },
+    {
+      "number": 50,
+      "name": "Preserve actual native Linux roundtrip proof",
+      "conclusion": "success",
+      "started_at": "2026-12-10T11:29:58Z",
+      "completed_at": "2026-12-10T11:29:59Z"
+    }
+  ],
+  "packageReport": {
+    "platform": "linux",
+    "programma": "open-office-studio",
+    "versie": "2026.50.1",
+    "pakketten": [
+      {
+        "naam": "Open Office Studio_2026.50.1_amd64.deb",
+        "bytes": 74325354,
+        "sha256": "6f3050ca7910dd3dfa71986405128fabf4299a76a37e29ec6e70e879efa5c361",
+        "controles": [
+          "DEB-versie en architectuur",
+          "runtime-afhankelijkheden opgegeven",
+          "ELF x64 en bibliotheken gevonden",
+          "snelkoppeling en pictogram aanwezig",
+          "bestandskoppelingen (MimeType, Exec %F, MIME-pakket)",
+          "zonder geneste LibreOffice-installatie"
+        ]
+      },
+      {
+        "naam": "Open Office Studio_2026.50.1_amd64.AppImage",
+        "bytes": 152316408,
+        "sha256": "c9ea13c49940d4d8ff10a80b7b5e593e088aec6321fc69cdb62162b151f21f78",
+        "controles": [
+          "AppImage type 2",
+          "SquashFS volledig uitgepakt",
+          "AppRun uitvoerbaar",
+          "ELF x64 en bibliotheken gevonden",
+          "snelkoppeling en pictogram aanwezig",
+          "zonder geneste LibreOffice-installatie"
+        ]
+      }
+    ],
+    "installatie_en_native_bediening": "niet_gecontroleerd"
+  },
+  "writer": {
+    "reported": "passed",
+    "savedBytes": 36899,
+    "savedSha256": "67118a55fdef3c87d5bd7fda4075f1850a2ec5ed893b919c4ee84a05f8a19fa5",
+    "independentXmlSha256": "dcda4c6960b3bfb165b13d9c342c6e8ac408c5b8ae4ed5b242a549c0c2d11923",
+    "xmlParts": 16,
+    "bodyParagraphs": [
+      "NATIVE_LINUX_SAVED_MARKER Synthetic native Linux document."
+    ],
+    "packagedAndInstalledElfSha256": "2deaed78569a9101b280a7d4b0750e3eb0a564151c3e296cae972dc3421314c5",
+    "normalUiWaitZero": "NOT_PROVEN"
+  },
+  "batch": {
+    "overall": true,
+    "pptxOrdinaryRounds": 3,
+    "injectedRetryControls": 2,
+    "sectionTheme": "recorded-pass",
+    "docxReadability": {
+      "open-eerste": true,
+      "open-seconden": 0.74,
+      "heropen-eerste": true,
+      "heropen-seconden": 1.0
+    },
+    "odtReadability": {
+      "open-eerste": false,
+      "open-seconden": 1.54,
+      "heropen-eerste": true,
+      "heropen-seconden": 0.71
+    },
+    "spreadsheet": {
+      "laatsteCel": "H20",
+      "rasterHeropend": true
+    },
+    "rawBatchOutputPackagesRetained": false
+  },
+  "mcp": {
+    "status": "recorded-pass",
+    "scope": "native stdio manifest/Writer insert/read/search/Undo",
+    "rawTranscriptOrSavedReopen": "NOT_RETAINED_OR_TESTED"
+  },
+  "odf434": {
+    "realRustAdapterGroupTests": 15,
+    "fourVariants": [
+      "ods-large",
+      "ods-small",
+      "odp-large",
+      "odp-small"
+    ],
+    "nativeAppUi": false,
+    "ipcAndSaveTransportStubbed": true,
+    "actualInspectionOutputBytesRetained": false,
+    "otherSavedOdfSchemaChecks": {
+      "ods": 6,
+      "odt": 6,
+      "odp": 4
+    }
+  },
+  "retainedOfficeFiles": [
+    "native-linux-basis/Native Linux roundtrip.docx"
+  ],
+  "oldC1Failure": {
+    "source": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+    "run": 48520507938,
+    "linuxJob": 149061756918,
+    "status": "FAIL_PRESERVED",
+    "cause": "UNKNOWN",
+    "notClaimedFixed": true
+  },
+  "sourceFilesQualified": 13,
+  "limits": [
+    "Single successful bounded execution at new source, not a proved fix of old A2 failure",
+    "Native Rust adapter is not actual Tauri UI acceptance for large ODF434 imports",
+    "Only Writer DOCX retained for independent output XML audit",
+    "No native AppImage/standalone/macOS/Windows/general release acceptance",
+    "No UI-normal-quit/actual wait0/noSignal receipts retained"
+  ]
+}
