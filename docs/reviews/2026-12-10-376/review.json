@@ -1,0 +1,180 @@
+{
+  "status": "PASS_BOUNDED_SOURCE_AND_TARGETED_TEST_REVIEW_WITH_BROWSER_EVIDENCE_GAP",
+  "reviewedUtc": "2026-12-10T08:39:07.921546+00:00",
+  "issue": 376,
+  "pr": 432,
+  "appCommit": "ba7df995831e25f3cce9d7881062e13718dbddc3",
+  "appTree": "a7c901fc4462c70667e40012f157b606eccea3c0",
+  "version": "2026.50.1",
+  "prHead": "7fa6bc1b634994b7d73bc1e05f9b7ce86f2d6c9d",
+  "prHeadAndMergeTreeIdentical": true,
+  "branch": "codex/review-376-20261210",
+  "findings": [],
+  "criteria": {
+    "basis": "Issue body explicitly requests consideration of all IronCalc discussion790 posts, not mandatory implementation of every suggestion. Read issue+comments and entire discussion with 9comments, no omitted pages/replies.",
+    "suggestionsDecisionReview": "All major proposal themes are addressed by the 11 decision rows: bounded grid/XLSX, relative syntax/named ranges/header-footer, freeze/sort/data rules, bulk insertion, multiline editor, directional merge, fill-to, searchable/growing/composite dropdowns, click/code, lazy sheet browser/history, linked columns/SQL. Adopted and declined variants distinguished. No claim that all ideas were implemented.",
+    "dynamicDialog": "HulpVensters.tsx:39-42 computes maximum from current selection and side; submit disabled for null amount; handler re-reads current selection in voegAantalIn.",
+    "boundary": "aantalInvoegen.ts:15-25 uses zero-based top/left or bottom/right+1, limit MAX - max(1, insertionPoint). Before the last existing row/column allows1, after-last allows0. Both axes confirmed through actual caller+engine; original test covers 2-slot selection edge.",
+    "engineGuard": "aantalInvoegen.ts:42-48 rejects non-integer/invalid/too-large counts before version await or applyOps; not merely disabled-button reliance.",
+    "race": "Captures document handle version before selection read; voerOpsUit compares both asynchronous API version and current handle version immediately before synchronous applyOps, with read-only checks before and after await.",
+    "selectionScope": "Uses inherited production leesSelectie semantics; test explicitly models DOM reads. No claim of independently exercised real browser focus, navigation or model-to-DOM selection equivalence.",
+    "atomicityPersistence": "One real bulk applyOps verified, shifted dependent formula/value retained after actual engine save/reopen; one undo restores original cells."
+  },
+  "tests": {
+    "existing": {
+      "files": [
+        "ideeen376.test.ts",
+        "begrensdRaster.test.ts",
+        "regionale-invoer.test.ts",
+        "herberekende-opslag.test.ts"
+      ],
+      "passed": 59
+    },
+    "added": {
+      "file": "src/rekenblad/aantalInvoegen.review376.test.ts",
+      "passed": 13,
+      "scope": "invalid counts7; exact edge row/column2; current selection; stale version; read-only changed during await; real atomic save/reopen/undo"
+    },
+    "combined": {
+      "passed": 72,
+      "failed": 0,
+      "skipped": 0,
+      "raw": "targeted-tests.json"
+    },
+    "beforeCounterproof": {
+      "failed": 4,
+      "skippedNotExecuted": 9,
+      "source": "Exact parent7bd107fc aantalInvoegen.ts substituted by Vite pre-transform only; no product file overwritten",
+      "failures": [
+        "row edge reaches engine",
+        "column edge reaches engine",
+        "changed selection beyond edge reaches engine",
+        "concurrent version change does not reject"
+      ],
+      "raw": "before-tests.json"
+    },
+    "typescript": {
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "exitCode": 0
+    },
+    "platform": "Local Windows Node24.22.3, source frozen50.1 and actual shipped vendorWASM, inherited setup files; no WASM override. No new Linux/macOS/native/UI run."
+  },
+  "dependencyQualification": {
+    "node": "v24.22.3",
+    "lockSHA": "84195767a8fa56f9244cb6015882149067d7a6ff74ca8c0bb6cf087225a8865e",
+    "installedLockSHA": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+    "canonicalLFEqual": true,
+    "packages": {
+      "vitest": {
+        "version": "3.2.7",
+        "packageJsonSHA": "3f3dc1ef7acc6ffac8d0a7f10c4460f98e36026837b57f774426d962d546d740"
+      },
+      "vite": {
+        "version": "7.3.7",
+        "packageJsonSHA": "aae1f593c0e6f320989b60af6e90f8ed4ea5137e5a0b9db663f9b0088333eb3c"
+      },
+      "typescript": {
+        "version": "5.9.3",
+        "packageJsonSHA": "822ef7ca6452205657b6288b066481ecf508bfbf43455d715cf7d3ec457561e6"
+      },
+      "@betteroffice/xlsx": {
+        "version": "0.5.1",
+        "packageJsonSHA": "a9bc9a76f860b68a0965c2e0b853888640009d10a445f5e7f62fe516299c7e1c"
+      },
+      "@betteroffice/xlsx-react": {
+        "version": "0.5.1",
+        "packageJsonSHA": "6f995ad1e8ee3ec6e6a3f69a8039a4b8a73fed4da19a9a6a4d6ca21d5abc3c05"
+      }
+    },
+    "files": {
+      "vendor/rekenbladengine/xlsx_wasm_bg.wasm": "5ec2ba8b546a73d1f0bc72c5659608e8496dbbdc707b6358b234f889919bfeec",
+      "src/rekenblad/kern-testopzet.ts": "3f7ef14be2e95cbcfb30a43b3fafd37322e4081b920e0a2222bb806fc5060d46",
+      "pnpm-lock.yaml": "84195767a8fa56f9244cb6015882149067d7a6ff74ca8c0bb6cf087225a8865e",
+      "src/rekenblad/aantalInvoegen.review376.test.ts": "c3ca3833f5026a1e443d7092b9f3a8236da79b6bffdc473f25fcb7d300a71cc0"
+    }
+  },
+  "browserEvidence": {
+    "run": 48366269531,
+    "attempt": 1,
+    "head": "7fa6bc1b634994b7d73bc1e05f9b7ce86f2d6c9d",
+    "officialResult": "success",
+    "artifact": 16312734533,
+    "bytes": 1076931,
+    "wholeZipSha256": "94d4ecbc126d0e3f14489d0e842a50d2312834e546d9b1e96db89395c4b4195e",
+    "safeUniqueMembers": 41,
+    "crc": "PASS",
+    "scope": "Archive contains matrix/object/printing/hyperlink/table-style proofs, not #376 bulk-insertion boundary dialog or saved/reopened bulk-insertion output. No unrelated PNGs reused as #376 evidence.",
+    "prSpecificProductionChromiumBoundarySaveReopenClaim": "NOT_INDEPENDENTLY_QUALIFIED_FROM_AVAILABLE_RAW_PROOF",
+    "nativeBuildCI": "PR three desktop checks are green, separately observed metadata only; not functional insertion proof."
+  },
+  "canonicalSources": [
+    {
+      "path": "AGENTS.md",
+      "gitBlob": "bffe4e5cd5cda6b9eedf40c8510347a5a2cbe576",
+      "gitCanonicalBytes": 6663,
+      "gitCanonicalSha256": "75e596ff75ee20aa0e461b28ba041ce37f7ed8f47d0d931f0899a4c4a83840f9"
+    },
+    {
+      "path": "docs/ontwerp/rekenblad-ideeen-376.md",
+      "gitBlob": "362422fa56f18edfa434ef46254ac5a0289eb19e",
+      "gitCanonicalBytes": 3217,
+      "gitCanonicalSha256": "cc6f013cd4de3dec354698d9057c4f0e826789d279cdd1f18eef45b3cbe8b1ee"
+    },
+    {
+      "path": "src/rekenblad/HulpVensters.tsx",
+      "gitBlob": "36726ef59a6fbe4a6984d47bf14f6882612b5cd0",
+      "gitCanonicalBytes": 12806,
+      "gitCanonicalSha256": "5f6e3db3c33fd84f4d99cfc02edcb3195bf3625056578e6c4e7d1cac70fb7fe9"
+    },
+    {
+      "path": "src/rekenblad/aantalInvoegen.ts",
+      "gitBlob": "91d653bb504321dba6a24769b0dde1301e9809df",
+      "gitCanonicalBytes": 2115,
+      "gitCanonicalSha256": "bc6eafabca7872759b9556feccad6b2fc329efc57cf0982f31cbdc998c1fb910"
+    },
+    {
+      "path": "src/rekenblad/ideeen376.test.ts",
+      "gitBlob": "c01414be84864cbe04debd181f2fc8ccaeadde90",
+      "gitCanonicalBytes": 13447,
+      "gitCanonicalSha256": "f5951bda8c1716e4098a82f3a4739fa144dc0cbcbe8465bc437172bdef7ad440"
+    },
+    {
+      "path": "src/lint/rekenblad-opdrachten.ts",
+      "gitBlob": "411e2c5611471701f3bd2b7737b6232a6fac0a42",
+      "gitCanonicalBytes": 37242,
+      "gitCanonicalSha256": "220df86b982a3d50b9cc7e3a5cc1b91922d12cfb6eedac19fefc671839427a98"
+    },
+    {
+      "path": "src/lint/rekenblad-logica.ts",
+      "gitBlob": "5d3e0224ae2976235e2af13b3f2fe41a82ce6e2b",
+      "gitCanonicalBytes": 15644,
+      "gitCanonicalSha256": "c9b2366afd4c3a2c48ad07e6c5a4ccf4da6e074d948817dc053143870c754af2"
+    },
+    {
+      "path": "src/rekenblad/kern-testopzet.ts",
+      "gitBlob": "860301b2feee6d9b1a9e64a58851a30e9c9cdded",
+      "gitCanonicalBytes": 596,
+      "gitCanonicalSha256": "f94278d59eb8de1264db7dc791c30226a5bed239267df2038ded2141f9410672"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "gitBlob": "020d691135bbf71ce4fa9e380c2f667bee408f6d",
+      "gitCanonicalBytes": 123574,
+      "gitCanonicalSha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53"
+    },
+    {
+      "path": "vendor/rekenbladengine/xlsx_wasm_bg.wasm",
+      "gitBlob": "721b5d587d6b2a318e320b003e194390aa69e883",
+      "gitCanonicalBytes": 7797977,
+      "gitCanonicalSha256": "5ec2ba8b546a73d1f0bc72c5659608e8496dbbdc707b6358b234f889919bfeec"
+    }
+  ],
+  "limitations": [
+    "No full4656-test repetition, new app build, browserUI, native host, arbitrary dependency pin, main merge, publication or issue/API write.",
+    "No product patch. Added tests are isolated on the independent review branch.",
+    "Installed lock differs only CRLF/LF; semantic whole canonicalLF byte equality recorded; no claim that .pnpm filesystem was freshly reinstalled/rehashed in full.",
+    "59 automated checks do not substitute for the missing specific production Chromium raw proof or actual native cross-platform insertion acceptance."
+  ],
+  "cleanup": "No GUI or capture session created. All own CLI helpers finished; source worktree and test-only branch retained.",
+  "evidenceEncoding": "Committed review files use canonical Git LF; original downloadedZIP and original CLI/API outputs remain unchanged under .local/review-376. Index hashes bind committed canonical bytes."
+}
