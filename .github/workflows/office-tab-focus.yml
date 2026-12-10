@@ -43,6 +43,12 @@ on:
         description: Optional fixed app commit for a separate QA-only follow-up
         required: false
         type: string
+      qa_followup_scope:
+        description: Reuse the unchanged Writer result when testing the remaining UI families
+        required: false
+        type: choice
+        default: all
+        options: [all, remaining-ui]
 permissions:
   contents: read
 jobs:
@@ -221,6 +227,7 @@ jobs:
           RUN_FIX_ROUND: "1"
           QA_EXPECTED_SOURCE: ${{ inputs.qa_application_source }}
           QA_EXPECTED_QA_SOURCE: ${{ inputs.qa_expected_source }}
+          QA_FOLLOWUP_SCOPE: ${{ inputs.qa_followup_scope || 'all' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

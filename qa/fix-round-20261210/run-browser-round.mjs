@@ -19,6 +19,11 @@ const writeJSON = (f, value) => fs.writeFile(f, JSON.stringify(value, null, 2) +
 const detail = e => ({ name: e?.name, message: e?.message ?? String(e), stack: e?.stack ?? null });
 const hardStop = Date.parse("2026-12-10T14:45:00Z");
 
+export function selectedSuites(scope = 'all') {
+  assert(['all', 'remaining-ui'].includes(scope), 'Unknown manual suite scope');
+  return scope === 'all' ? ['writer433', 'dialogs', 'paste', 'presentation'] : ['dialogs', 'paste', 'presentation'];
+}
+
 export async function createRoundDirectories(appRoot, controlRoot) {
   assert(path.isAbsolute(appRoot) && path.isAbsolute(controlRoot));
   const base = path.join(appRoot, ".local/fix-round-browser");
@@ -101,10 +106,13 @@ async function main() {
   assert.equal(qaSource, process.env.QA_EXPECTED_QA_SOURCE ?? source); assert.equal(qaGit("status", "--porcelain"), "");
   const start = Date.now(), globalEnd = Math.min(start + 40 * 60000, Date.parse(process.env.QA_WORK_END_UTC ?? ""), hardStop - 10 * 60000);
   assert(Number.isFinite(globalEnd) && globalEnd > start + 60000);
+  const scope = process.env.QA_FOLLOWUP_SCOPE ?? 'all', suites = selectedSuites(scope);
   const { base, presentationBase } = await createRoundDirectories(root, qaRoot);
   const python = execFileSync("python", ["-c", "import sys;print(sys.executable)"], { encoding: "utf8", timeout: 10000 }).trim();
   assert(path.isAbsolute(python)); const pythonSha256 = sha(await fs.readFile(python));
-  const report = { source, tree, qaSource, qaTree, startedAtUTC: new Date(start).toISOString(), globalEndUTC: new Date(globalEnd).toISOString(), python, pythonSha256, results: [], status: "RUNNING" };
+  const report = { source, tree, qaSource, qaTree, scope, selectedSuites: suites,
+    notRetested: scope === 'remaining-ui' ? [{ suite: 'writer433', referenceRun: 48527828777, applicationSource: source, status: 'REFER_TO_ORIGINAL_PER_PLATFORM_RESULTS; NOT_A_PASS_IN_THIS_RUN' }] : [],
+    startedAtUTC: new Date(start).toISOString(), globalEndUTC: new Date(globalEnd).toISOString(), python, pythonSha256, results: [], status: "RUNNING" };
   let safe = true;
   try {
     for (const route of ["/", "/office/"]) {
@@ -112,7 +120,7 @@ async function main() {
       const receipt = await verifyBuildReceipt({ cwd: root, outDir: dist, route, receiptPath });
       assert.equal(receipt.source, source); assert.equal(receipt.tree, tree);
       const receiptHash = sha(await fs.readFile(receiptPath)), tag = hosted ? "hosted" : "root";
-      for (const suite of ["writer433", "dialogs", "paste", "presentation"]) {
+      for (const suite of suites) {
         const totalMs = { writer433: 5, dialogs: 8, paste: 10, presentation: 15 }[suite] * 60000;
         if (!safe || Date.now() + totalMs + 5000 > globalEnd) { report.results.push({ suite, route, status: "NOTRUN", reason: safe ? "Full original suite budget no longer fits" : "Prior own-resource cleanup was not confirmed" }); continue; }
         const issued = Date.now(), deadline = issued + totalMs, output = path.join(suite === "presentation" ? presentationBase : base, tag + "-" + suite), requestPath = path.join(base, "requests", tag + "-" + suite + ".json");
@@ -149,10 +157,10 @@ async function main() {
         await fs.writeFile(path.join(base, "progress.json"), JSON.stringify(report, null, 2) + "\n");
       }
     }
-    report.status = report.results.every(r => r.status === "PASS") ? "PASS_BOUNDED_BROWSER_ROUND" : "FAIL_OR_INCOMPLETE";
+    report.status = report.results.length === suites.length * 2 && report.results.every(r => r.status === "PASS") ? (scope === 'all' ? "PASS_BOUNDED_BROWSER_ROUND" : "PASS_BOUNDED_SELECTED_UI_ROUND") : "FAIL_OR_INCOMPLETE";
   } catch (e) { report.error = detail(e); report.status = "FAIL_OR_BLOCKED"; }
   finally { report.finishedAtUTC = new Date().toISOString(); await writeJSON(path.join(base, "report.json"), report); }
-  if (report.status !== "PASS_BOUNDED_BROWSER_ROUND") process.exitCode = 1;
+  if (!["PASS_BOUNDED_BROWSER_ROUND", "PASS_BOUNDED_SELECTED_UI_ROUND"].includes(report.status)) process.exitCode = 1;
   console.log(JSON.stringify({ status: report.status, source, results: report.results.map(({ suite, route, status }) => ({ suite, route, status })) }));
 }
 

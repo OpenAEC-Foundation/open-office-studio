@@ -5,6 +5,7 @@ import { pathToFileURL } from "node:url";
 
 const allowed = p => p === ".github/workflows/office-tab-focus.yml" || [
   "qa/fix-round-20261210/", "qa/dialog-keyboard-20261210/", "qa/writer-433-production/",
+  "qa/paste-special-20261210/", "qa/presentation-objects-20261210/",
 ].some(prefix => p.startsWith(prefix));
 
 export function qualifyTrees(application, control) {
