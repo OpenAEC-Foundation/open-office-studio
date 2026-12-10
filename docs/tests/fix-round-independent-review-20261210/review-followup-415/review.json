@@ -1,0 +1,131 @@
+{
+  "schema": "integration-qa-offline-output-closure-review-v1",
+  "timestampUtc": "2026-12-10T10:42:09.941Z",
+  "status": "PASS_SOURCE_PURE_FOLLOWUP_CLOSURES_ONLY",
+  "commit": "415225292520b34cb2f8d89dd442d8bbfca11f1f",
+  "tree": "2bcf7d6f3d985ea87cdcbf3dee4d09953a192130",
+  "offlineWorkflowCommit": "6cd27638594e5a3df32cf4349e2f6a75e7f0ba85",
+  "applicationCommit": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+  "applicationTree": "90c6b16b8f63476bc761d431478e44e867229948",
+  "workflow": {
+    "sha256": "2a288074af0d0ba5ea0edd1d0ca637bd2bbd37b56ccabbef08df69432d85cc64",
+    "yamlErrors": 0,
+    "offlineStep": {
+      "name": "Materialize QA dependencies from the already populated offline store",
+      "working-directory": "control",
+      "run": "pnpm install --offline --frozen-lockfile --ignore-scripts"
+    },
+    "strictQualificationStep": {
+      "name": "Qualify the dependency inputs of the separate QA checkout",
+      "working-directory": ".",
+      "run": "node -e \"const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'); const a=path.resolve('app'),q=path.resolve('control'); for(const f of ['package.json','pnpm-lock.yaml','scripts/writer-proefbuild.mjs']) assert.equal(fs.readFileSync(path.join(a,f),'utf8').replace(/\\r\\n/g,'\\n'),fs.readFileSync(path.join(q,f),'utf8').replace(/\\r\\n/g,'\\n')); assert.deepEqual(fs.readFileSync(path.join(a,'scripts/writer-proefbuild.mjs')),fs.readFileSync(path.join(q,'scripts/writer-proefbuild.mjs'))); assert(!fs.existsSync(path.join(q,'node_modules')));\""
+    },
+    "jobTimeout": 60,
+    "parserSha256": "580f571bf063e2256b51b3946a035bc452fc0e22808d5547b198baea39923a32"
+  },
+  "directoryInputs": [
+    {
+      "path": "qa/fix-round-20261210/round-directories.node-test.mjs",
+      "sha256": "200599008cead12f0f30ae024c2ef52177829d441353ccbf235d0bcde9aad5fd",
+      "gitBlob": "bca820fe4cd5fa15c469bde2a8feea8fe32a43df"
+    },
+    {
+      "path": "qa/fix-round-20261210/run-browser-round.mjs",
+      "sha256": "c0c7a64269662b41d33ae83a30241f71f008184689aee52b14e548f63375bbf4",
+      "gitBlob": "e96dfe75ad427411fc43d003a0b16e23d5c94a71"
+    }
+  ],
+  "reusedReview": {
+    "commit": "6094affce16dddcbc63a1bd8f1977b2049420158",
+    "receiptSha256": "1198090d5f31d123bbba1808271ae006b1fdc012fced0025e277e7653ec52a19",
+    "exactUnchangedFiles": [
+      "qa/fix-round-20261210/execution-guard.mjs",
+      "qa/fix-round-20261210/own-command.mjs",
+      "qa/fix-round-20261210/qualify-dual-source.mjs",
+      "qa/writer-433-production/case.mjs",
+      "qa/dialog-keyboard-20261210/entry.mjs",
+      "qa/dialog-keyboard-20261210/module-contract.mjs",
+      "qa/paste-special-20261210/browser.mjs",
+      "qa/presentation-objects-20261210/run.mjs"
+    ],
+    "prior31PureChecks": "Reused without broad repetition; new filesystem tests run separately."
+  },
+  "closures": [
+    {
+      "id": "Q2-POSIX-NODE-MODULES",
+      "result": "PASS_SOURCE_LOCAL_FS_IMPORT",
+      "detail": "No symlink/junction step remains. Equal package/lock/builder guards and nonexistence assert precede strict offline/frozen/ignore-scripts install in control. Every consumer Git-clean guard is unchanged."
+    },
+    {
+      "id": "Q2-CONTROL-LOCAL-PARENT",
+      "result": "PASS_SOURCE_ACTUAL_FS",
+      "detail": "Creates only .local parents recursively, then original final run dirs fresh/nonrecursive. Two actual filesystem tests pass for missing dual parents, fresh requests, same-root lane, refusing reuse/relative paths and retaining old proof bytes. No recursive final-directory reuse."
+    }
+  ],
+  "actualLocalDependencyObservation": {
+    "realDirectory": true,
+    "symbolicLink": false,
+    "realpath": "C:\\Users\\alper\\.codex\\worktrees\\round-20261210-qa-followup\\open-office-studio\\node_modules",
+    "gitStatus": "clean",
+    "ignore": ".gitignore:1:node_modules/\tnode_modules",
+    "modules": {
+      "vite": {
+        "resolved": "C:\\Users\\alper\\.codex\\worktrees\\round-20261210-qa-followup\\open-office-studio\\node_modules\\.pnpm\\vite@7.3.7_@types+node@22.20.5\\node_modules\\vite\\dist\\node\\index.js",
+        "sha256": "8b142bd1231a46bf2cad4c05b3f76de5b183064ee771b9934fbaffb70b914652"
+      },
+      "playwright": {
+        "resolved": "C:\\Users\\alper\\.codex\\worktrees\\round-20261210-qa-followup\\open-office-studio\\node_modules\\.pnpm\\playwright@1.62.1\\node_modules\\playwright\\index.js",
+        "sha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44"
+      },
+      "fflate": {
+        "resolved": "C:\\Users\\alper\\.codex\\worktrees\\round-20261210-qa-followup\\open-office-studio\\node_modules\\.pnpm\\fflate@0.8.3\\node_modules\\fflate\\lib\\node.cjs",
+        "sha256": "befa44cd80a1da830179db9e57930050a2e460ca3df13f0b05f83f52b1491818"
+      },
+      "@xmldom/xmldom": {
+        "resolved": "C:\\Users\\alper\\.codex\\worktrees\\round-20261210-qa-followup\\open-office-studio\\node_modules\\.pnpm\\@xmldom+xmldom@0.9.12\\node_modules\\@xmldom\\xmldom\\lib\\index.js",
+        "sha256": "418c42598a45290498f4350b6b6f531ceeb25e8d4d9a107db2448a1c0b5b784e"
+      },
+      "typescript": {
+        "resolved": "C:\\Users\\alper\\.codex\\worktrees\\round-20261210-qa-followup\\open-office-studio\\node_modules\\.pnpm\\typescript@5.9.3\\node_modules\\typescript\\lib\\typescript.js",
+        "sha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675"
+      }
+    },
+    "toolingImports": {
+      "exportPaths": {
+        "vite": "preview",
+        "playwright": "default.chromium"
+      },
+      "previewType": "function",
+      "chromiumLaunchType": "function",
+      "started": false
+    }
+  },
+  "treeQualification": {
+    "unchanged": 6957,
+    "qaOnlyChanges": 22,
+    "productChanged": false
+  },
+  "tests": {
+    "actualFilesystemCases": 2,
+    "pass": 2,
+    "fail": 0,
+    "raw": "directories.tap",
+    "sha256": "b5258406e31496f0ef233699a5bd0e1cbd19ee9b42d5e39c472c802ccbe87b93",
+    "yaml": "parsed, zero errors/unique keys",
+    "additionalOfflineInstall": "Root reported298reused/0downloads/7.1sec. Reviewer observed resulting real directory/clean status/exact source heads/module resolution; did not rerun installer or independently measure network operations."
+  },
+  "findings": [],
+  "limits": [
+    "Q2 Linux/Mac strict-clean failures and Windows missing-control-parent failure remain original FAIL before browser. No product failure is inferred from those infrastructure outcomes.",
+    "No app/frontend build, browser/server, clipboard, host, CI, SDK or native operation by reviewer. Only existing Node tooling imports, own temporary filesystem tests and canonical Git reads.",
+    "Linux/macOS actual offline materialization and functional browser results remain NOT RUN here. App source remains frozen C1; QA closure is not #433 acceptance."
+  ],
+  "reviewerDriverNotes": [
+    "Initial inline review script had one syntax typo before execution, then a Windows slash-style comparison typo before package observation. Corrected only own review script; no reviewed code changed."
+  ],
+  "cleanup": {
+    "pureCommandsComplete": true,
+    "temporaryFilesystemTestsCleanedOwnedTrees": true,
+    "appBrowserCaptureHostResourcesStarted": false
+  }
+}
