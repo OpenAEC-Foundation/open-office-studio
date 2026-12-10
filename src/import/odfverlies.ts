@@ -1,4 +1,4 @@
-import { strFromU8, unzipSync } from "fflate";
+import { unzipSync } from "fflate";
 import { attrNs, elementen, leesXml, namespaceVan, zoekAlle, type XmlElement } from "../grafieken/xml";
 
 export type OdfVerlies = "grafieken" | "draaitabellen" | "diamodellen";
@@ -6,29 +6,49 @@ export type OdfVerlies = "grafieken" | "draaitabellen" | "diamodellen";
 const MANIFEST = "urn:oasis:names:tc:opendocument:xmlns:manifest:1.0";
 const STYLE = "urn:oasis:names:tc:opendocument:xmlns:style:1.0";
 const DRAW = "urn:oasis:names:tc:opendocument:xmlns:drawing:1.0";
+const OFFICE = "urn:oasis:names:tc:opendocument:xmlns:office:1.0";
 const XML_GRENS = 4 * 1024 * 1024;
+
+/** Een niet onderzocht onderdeel is geen bewijs dat conversie verliesvrij is. */
+export type OdfBroninspectie =
+  | { status: "niet-van-toepassing" }
+  | { status: "onbekend"; reden: "ontbreekt" | "te-groot" | "onleesbaar" }
+  | { status: "volledig"; verlies: OdfVerlies[] };
 
 function isElement(el: XmlElement, ns: string) {
   return namespaceVan(el, el.voorvoegsel) === ns;
 }
 
-/** Kenmerken uit kleine metadata-onderdelen die het eigen filter weglaat. */
-export function odfBronverlies(bytes: Uint8Array, ext: string): OdfVerlies[] {
-  if (ext !== "ods" && ext !== "odp") return [];
+/** Onderzoek uitsluitend begrensde metadata; onbekend vereist een losse kopie. */
+export function inspecteerOdfBron(bytes: Uint8Array, ext: string): OdfBroninspectie {
+  if (ext !== "ods" && ext !== "odp") return { status: "niet-van-toepassing" };
   const pad = ext === "ods" ? "META-INF/manifest.xml" : "styles.xml";
   try {
+    let aantal = 0;
+    let teGroot = false;
     const bestand = unzipSync(bytes, {
-      filter: (deel) => deel.name === pad && deel.originalSize <= XML_GRENS,
+      filter: (deel) => {
+        if (deel.name !== pad) return false;
+        aantal++;
+        teGroot ||= deel.originalSize > XML_GRENS;
+        return aantal === 1 && !teGroot;
+      },
     })[pad];
-    if (!bestand) return [];
-    const xml = leesXml(strFromU8(bestand));
+    if (!aantal) return { status: "onbekend", reden: "ontbreekt" };
+    if (aantal !== 1) return { status: "onbekend", reden: "onleesbaar" };
+    if (teGroot || (bestand && bestand.length > XML_GRENS)) return { status: "onbekend", reden: "te-groot" };
+    if (!bestand) return { status: "onbekend", reden: "onleesbaar" };
+    const xml = leesXml(new TextDecoder("utf-8", { fatal: true }).decode(bestand));
+    if (xml.lokaal !== (ext === "ods" ? "manifest" : "document-styles") ||
+      !isElement(xml, ext === "ods" ? MANIFEST : OFFICE))
+      return { status: "onbekend", reden: "onleesbaar" };
     if (ext === "ods") {
       const grafiek = zoekAlle(xml, "file-entry").some(
         (ingang) =>
           isElement(ingang, MANIFEST) &&
           attrNs(ingang, MANIFEST, "media-type") === "application/vnd.oasis.opendocument.chart",
       );
-      return grafiek ? ["grafieken"] : [];
+      return { status: "volledig", verlies: grafiek ? ["grafieken"] : [] };
     }
     const modellen = zoekAlle(xml, "master-page").filter((el) => isElement(el, STYLE));
     const layouts = zoekAlle(xml, "presentation-page-layout").some(
@@ -41,12 +61,14 @@ export function odfBronverlies(bytes: Uint8Array, ext: string): OdfVerlies[] {
         return !!vulling && vulling !== "none";
       }),
     ).map((el) => attrNs(el, STYLE, "name")).filter(Boolean));
-    return modellen.length > 1 || layouts || modellen.some((model) =>
+    const verlies = modellen.length > 1 || layouts || modellen.some((model) =>
       achtergrondstijlen.has(attrNs(model, DRAW, "style-name")) ||
       elementen(model).some((el) => isElement(el, DRAW)),
-    ) ? ["diamodellen"] : [];
+    );
+    return { status: "volledig", verlies: verlies ? ["diamodellen"] : [] };
   } catch {
-    // De conversieroute beoordeelt het bestand zelf. Dit is alleen signalering.
-    return [];
+    // De converter kan dit bestand alsnog lezen. Verbind die onvolledig
+    // onderzochte kopie nooit aan het pad van het origineel.
+    return { status: "onbekend", reden: "onleesbaar" };
   }
 }
