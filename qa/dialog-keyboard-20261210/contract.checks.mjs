@@ -3,9 +3,9 @@ import { test } from 'node:test';
 import { readFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { APP, TREE, CASE_IDS, validateSource, requireFutureBinding } from './contract.mjs';
+import { APP, TREE, CASE_IDS, validateSource, requireFutureBinding, errorEvidence } from './contract.mjs';
 import { parseCLI, validateRunRequest } from './entry.mjs';
-import { expectedNext } from './browser-cases.mjs';
+import { expectedNext, installNetworkBoundary } from './browser-cases.mjs';
 
 const contract = JSON.parse(await readFile(new URL('./source-contract.json', import.meta.url)));
 const disabled = JSON.parse(await readFile(new URL('./request.disabled.json', import.meta.url)));
@@ -64,4 +64,46 @@ test('full forward and reverse ring wrap at exact original control, invalid star
   assert.throws(() => expectedNext(3, -1, 1, false));
   assert.throws(() => expectedNext(0, 0, 1, false));
   assert.throws(() => expectedNext(121, 0, 1, false));
+});
+test('runtime validator enforces exact 15:45 CET hard stop, independently of CLI parsing', () => {
+  const atLimit = { ...sample, stopAtUTC: '2026-12-10T14:45:00Z' };
+  assert.equal(validateRunRequest({ ...approved, stopAtUTC: atLimit.stopAtUTC }, atLimit, now), 480000);
+  for (const stopAtUTC of ['2026-12-10T14:45:00.001Z', '2026-12-10T15:00:00Z', '2026-12-11T09:00:00Z', '2026-12-10T15:35:00+01:00', 'invalid']) {
+    assert.throws(() => validateRunRequest({ ...approved, stopAtUTC }, { ...sample, stopAtUTC }, now));
+  }
+});
+test('network boundary registers WS first and closes every WS attempt without server connection', async () => {
+  const ledger = { http: [], websocket: [] }, registered = [], handlers = {};
+  const context = {
+    async routeWebSocket(pattern, handler) { registered.push(['ws', pattern]); handlers.ws = handler; },
+    async route(pattern, handler) { registered.push(['http', pattern]); handlers.http = handler; },
+  };
+  await installNetworkBoundary(context, 'http://127.0.0.1:1234', ledger);
+  assert.deepEqual(registered, [['ws', '**/*'], ['http', '**/*']]);
+  for (const url of ['ws://127.0.0.1:1234/socket', 'wss://remote.invalid/socket']) {
+    let closed = 0;
+    await handlers.ws({ url: () => url, close: async () => closed++, connectToServer: () => assert.fail('No upstream WS connection allowed') });
+    assert.equal(closed, 1);
+  }
+  assert.equal(ledger.websocket.length, 2);
+  assert(ledger.websocket.every(r => r.action === 'close-without-connectToServer' && Number.isFinite(Date.parse(r.atUTC))));
+  for (const [url, expected] of [['http://127.0.0.1:1234/office/', 'continue'], ['https://remote.invalid/update', 'abort']]) {
+    let actual;
+    await handlers.http({ request: () => ({ url: () => url, method: () => 'GET' }), continue: () => { actual = 'continue'; }, abort: () => { actual = 'abort'; } });
+    assert.equal(actual, expected);
+    assert.equal(ledger.http.at(-1).action, expected);
+    assert.equal(ledger.http.at(-1).url, url);
+  }
+});
+test('missing WS routing support fails before registering HTTP or loading a page', async () => {
+  await assert.rejects(installNetworkBoundary({ route: () => assert.fail('Must stop first') }, 'http://127.0.0.1:1234', { http: [], websocket: [] }));
+});
+test('original error identity, message and exact stack survive serializable evidence', () => {
+  const original = new TypeError('Original driver boundary');
+  const detail = JSON.parse(JSON.stringify(errorEvidence(original)));
+  assert.equal(detail.string, String(original));
+  assert.equal(detail.name, original.name);
+  assert.equal(detail.message, original.message);
+  assert.equal(detail.stack, original.stack);
+  assert.deepEqual(errorEvidence('not-an-Error'), { string: 'not-an-Error', name: null, message: null, stack: null });
 });

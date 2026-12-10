@@ -76,13 +76,20 @@ the same CLI fields plus `enabled:true`, `allowBrowser:true`,
 `allowBuild/allowNative/allowMain/allowPublish:false`, exact `appCommit`, `appTree`,
 `receiptSha256`, exact reviewed `qaCommit` and integer `maxDurationMs` (30 seconds to 8 minutes inclusive).
 All authority stays in root's local file. No nonce/admin protocol is added.
-The hard user stop is **15:45 CET**; root must choose an earlier `stopAtUTC` with
+The hard user stop is **15:45 CET** (`14:45:00Z`), enforced independently in
+`validateRunRequest`; root must choose an earlier `stopAtUTC` with
 time for proof and cleanup. The runner reserves 15 seconds from its original
 absolute budget and does not reset it per case. Root CI retains its own outer
 timeout. Both Playwright and Vite are resolved from the actual app checkout;
 `OOS_PLAYWRIGHT_MODULE` may supply an installed test-tool module path.
 
-Only loopback production requests are permitted; external requests are blocked.
+Only loopback production HTTP requests are permitted; external HTTP requests
+are blocked. All WebSocket routes are closed without connecting upstream,
+including loopback WS. HTTP and WS attempts/actions/times remain in the report;
+blocking does not establish a general zero-egress claim. An installed Playwright
+without `context.routeWebSocket` fails before page creation/loading.
+Original error strings, names, messages and stacks are retained in runner/case
+and page-error evidence, including cleanup failures where applicable.
 Settings init-script selects English and disables spelling only. No injected
 controls, DOM `.focus()`, model setter, IndexedDB patch or clipboard operation.
 Each own browser context closes in `finally`; own browser and server close in
@@ -90,9 +97,10 @@ the outer `finally`. There is no local CUA/recording session to dispose.
 
 ## Verified now / still pending
 
-Nine Node tests passed on Windows: canonical bindings, disabled entry, source
+Thirteen Node tests passed on Windows: canonical bindings, disabled entry, source
 tampering/duplicates, explicit CLI, supported routes, absolute deadline clipping,
-rights/path/hash/expired-budget negatives and bounded ring arithmetic. These
+rights/path/hash/expired-budget negatives, direct hard-stop enforcement, bounded
+ring arithmetic, fake HTTP/WS policy/availability and exact error-stack retention. These
 are static/pure checks, **not UI acceptance**. Existing Vitest focus/stack suites
 have been read but not rerun in this dependency-free worktree. Linux local test
 environment and actual Chromium browser cases are not run here.

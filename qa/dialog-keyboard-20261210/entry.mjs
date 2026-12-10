@@ -6,7 +6,7 @@ import { resolve, join, isAbsolute } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
-import { inspectPreparation, validateSource, sha256, git } from './contract.mjs';
+import { inspectPreparation, validateSource, sha256, git, errorEvidence } from './contract.mjs';
 
 export function parseCLI(args) {
   const allowed = ['--appRoot', '--dist', '--receipt', '--route', '--output', '--stopAtUTC', '--request'];
@@ -35,7 +35,10 @@ export function validateRunRequest(request, cli, now = Date.now()) {
   for (const key of ['route', 'stopAtUTC', 'appRoot', 'dist', 'receipt', 'output']) assert.equal(request[key], cli[key]);
   assert.match(request.receiptSha256 ?? '', /^[a-f0-9]{64}$/);
   assert(Number.isInteger(request.maxDurationMs) && request.maxDurationMs >= 30000 && request.maxDurationMs <= 8 * 60000);
-  const remaining = Math.min(Date.parse(cli.stopAtUTC) - now, request.maxDurationMs);
+  assert(/^2026-12-10T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(request.stopAtUTC), 'Current-day UTC stop required at runtime');
+  const stop = Date.parse(request.stopAtUTC);
+  assert(Number.isFinite(stop) && stop <= Date.parse('2026-12-10T14:45:00Z'), 'Hard user stop is 15:45 CET');
+  const remaining = Math.min(stop - now, request.maxDurationMs);
   assert(Number.isFinite(remaining) && remaining >= 30000, 'Expired/insufficient absolute work budget');
   return remaining;
 }
@@ -66,7 +69,7 @@ async function main() {
     const { chromium } = await import(process.env.OOS_PLAYWRIGHT_MODULE ? pathToFileURL(resolve(process.env.OOS_PLAYWRIGHT_MODULE)) : pathToFileURL(require.resolve('playwright')));
     assert(remaining() > 0, 'Budget exhausted before launch');
     let expired = false;
-    deadline = setTimeout(() => { expired = true; if (browser) void browser.close().catch(e => { report.deadlineCloseError = String(e); }); }, remaining());
+    deadline = setTimeout(() => { expired = true; if (browser) void browser.close().catch(e => { report.deadlineCloseError = String(e); report.deadlineCloseErrorDetail = errorEvidence(e); }); }, remaining());
     server = await preview({ root: cli.appRoot, configFile: false, base: cli.route, build: { outDir: cli.dist }, preview: { host: '127.0.0.1', port: 0, open: false } });
     assert(!expired && remaining() > 0);
     browser = await chromium.launch({ headless: true, timeout: Math.min(15000, remaining()) });
@@ -80,11 +83,11 @@ async function main() {
     await verifyBuildReceipt(options);
     assert(!expired && remaining() > 0, 'Budget exhausted during final build verification');
     report.status = 'PASS';
-  } catch (error) { report.error = String(error); process.exitCode = 1; }
+  } catch (error) { report.error = String(error); report.errorDetail = errorEvidence(error); process.exitCode = 1; }
   finally {
     clearTimeout(deadline);
-    if (browser) { try { await browser.close(); report.cleanup.browser = true; } catch (e) { report.cleanup.browser = false; report.cleanup.browserError = String(e); process.exitCode = 1; } }
-    if (server) { try { await server.close(); report.cleanup.server = true; } catch (e) { report.cleanup.server = false; report.cleanup.serverError = String(e); process.exitCode = 1; } }
+    if (browser) { try { await browser.close(); report.cleanup.browser = true; } catch (e) { report.cleanup.browser = false; report.cleanup.browserError = String(e); report.cleanup.browserErrorDetail = errorEvidence(e); process.exitCode = 1; } }
+    if (server) { try { await server.close(); report.cleanup.server = true; } catch (e) { report.cleanup.server = false; report.cleanup.serverError = String(e); report.cleanup.serverErrorDetail = errorEvidence(e); process.exitCode = 1; } }
     if (Object.values(report.cleanup).includes(false)) report.status = 'FAIL';
     report.finishedAt = new Date().toISOString();
     await writeFile(join(cli.output, 'runner-report.json'), JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });

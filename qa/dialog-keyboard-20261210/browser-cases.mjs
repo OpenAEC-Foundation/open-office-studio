@@ -3,7 +3,21 @@
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { ROOT, sha256 } from './contract.mjs';
+import { ROOT, sha256, errorEvidence } from './contract.mjs';
+
+export async function installNetworkBoundary(context, origin, ledger) {
+  assert.equal(typeof context.routeWebSocket, 'function', 'WebSocket routing support required before load');
+  await context.routeWebSocket('**/*', socket => {
+    ledger.websocket.push({ url: socket.url(), atUTC: new Date().toISOString(), action: 'close-without-connectToServer' });
+    return socket.close();
+  });
+  await context.route('**/*', route => {
+    const request = route.request(), url = new URL(request.url());
+    const allowed = url.origin === origin || ['data:', 'blob:'].includes(url.protocol);
+    ledger.http.push({ url: request.url(), method: request.method(), atUTC: new Date().toISOString(), action: allowed ? 'continue' : 'abort' });
+    return allowed ? route.continue() : route.abort();
+  });
+}
 
 export function expectedNext(count, start, step, backwards) {
   assert(Number.isInteger(count) && count > 0 && count <= 120);
@@ -60,23 +74,21 @@ export async function runDialogCases({ browser, baseURL, outputDir, binding, app
   assert(['/', '/office/'].includes(origin.pathname));
   assert(!origin.username && !origin.password && !origin.search && !origin.hash);
   await mkdir(outputDir, { recursive: true });
-  const report = { binding, status: 'NOTRUN', cases: [], native: 'NOTRUN', persistedDocumentContent: 'NOT_TESTED' };
+  const report = { binding, status: 'NOTRUN', cases: [], network: [], native: 'NOTRUN', persistedDocumentContent: 'NOT_TESTED' };
   try {
     for (const ext of ['docx', 'xlsx', 'pptx']) {
       const context = await browser.newContext({ locale: 'en-US', viewport: { width: 1440, height: 1000 }, serviceWorkers: 'block' });
       const errors = [], effects = { filechoosers: 0, downloads: 0, popups: 0 };
+      const network = { module: ext, http: [], websocket: [] };
+      report.network.push(network);
       let page;
       try {
         // Settings only, same documented production preflight as existing script.
         await context.addInitScript(() => localStorage.setItem('openaec-office-instellingen', JSON.stringify({ taal: 'en', spelling: { controleren: false } })));
-        await context.route('**/*', route => {
-          const url = new URL(route.request().url());
-          return url.origin === origin.origin || ['data:', 'blob:'].includes(url.protocol)
-            ? route.continue() : route.abort();
-        });
+        await installNetworkBoundary(context, origin.origin, network);
         page = await context.newPage();
         page.setDefaultTimeout(15000);
-        page.on('pageerror', e => errors.push(String(e)));
+        page.on('pageerror', e => errors.push(errorEvidence(e)));
         page.on('filechooser', () => effects.filechoosers++);
         page.on('download', () => effects.downloads++);
         page.on('popup', () => effects.popups++);
@@ -138,8 +150,9 @@ export async function runDialogCases({ browser, baseURL, outputDir, binding, app
         }
       } catch (error) {
         report.error = String(error);
+        report.errorDetail = errorEvidence(error);
         const last = report.cases.at(-1);
-        if (last?.status === 'NOTRUN') last.status = 'FAIL';
+        if (last?.status === 'NOTRUN') { last.status = 'FAIL'; last.error = String(error); last.errorDetail = errorEvidence(error); }
         if (page) await page.screenshot({ path: join(outputDir, `${ext}-failure.png`) }).catch(() => {});
         throw error;
       } finally { await context.close(); }
