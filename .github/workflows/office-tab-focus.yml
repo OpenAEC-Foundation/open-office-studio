@@ -178,6 +178,7 @@ jobs:
           QA_EXPECTED_SOURCE: ${{ inputs.qa_expected_source }}
       - name: Prove every original app input is unchanged by the QA correction
         working-directory: control
+        shell: bash
         run: node qa/fix-round-20261210/qualify-dual-source.mjs ../app "$APP_SOURCE" "$QA_SOURCE"
         env:
           APP_SOURCE: ${{ inputs.qa_application_source }}
