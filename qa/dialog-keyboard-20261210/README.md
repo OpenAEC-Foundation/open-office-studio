@@ -57,6 +57,7 @@ Safe now (no browser dependency or server):
 
 ```text
 node --test qa/dialog-keyboard-20261210/contract.checks.mjs
+node --test qa/dialog-keyboard-20261210/module.checks.mjs
 node qa/dialog-keyboard-20261210/entry.mjs
 ```
 
@@ -88,6 +89,17 @@ absolute budget and does not reset it per case. Root CI retains its own outer
 timeout. Both Playwright and Vite are resolved from the actual app checkout;
 `OOS_PLAYWRIGHT_MODULE` may supply an installed test-tool module path.
 
+Before either preview-server or browser start, tooling imports are qualified as
+real functions: named `chromium`/`preview` or their CJS `default`-namespace forms.
+Missing or conflicting aliases and a nonfunction `chromium.launch` fail before
+any start attempt. The chosen export paths remain in the runner report.
+Per-resource `attempted`, `created`, `closeAttempted` and `closed` states distinguish
+an unstarted browser (`false/false/false/null`) from successful cleanup. The
+browser-only report always says native `NOTRUN`; cases start as `NOT_STARTED`.
+Synthetic CJS/ESM fixtures qualify Node module loading only, never Chromium or
+native app functionality. The original Mac run `48520513608` is not retried or
+relabelled by this QA correction; its retained report is hash-referenced separately.
+
 Only loopback production HTTP requests are permitted; external HTTP requests
 are blocked. All WebSocket routes are closed without connecting upstream,
 including loopback WS. HTTP and WS attempts/actions/times remain in the report;
@@ -102,18 +114,21 @@ the outer `finally`. There is no local CUA/recording session to dispose.
 
 ## Verified now / still pending
 
-Fourteen Node tests passed on Windows: canonical bindings, disabled entry, source
+Nineteen Node tests passed on Windows: canonical bindings, disabled entry, source
 tampering/duplicates, explicit CLI, supported routes, absolute deadline clipping,
 rights/path/hash/expired-budget negatives, direct hard-stop enforcement, bounded
 ring arithmetic, fake HTTP/WS policy/availability and exact error-stack retention.
 A temporary real Git history verifies an unrelated combined change is compatible
 while each of the 18 relevant files is refused when modified, staged or committed;
-its owned temporary directory is checked before cleanup. These
+its owned temporary directory is checked before cleanup. Five additional checks
+exercise actual synthetic CJS/ESM imports, missing/malformed/ambiguous exports
+and resource states before any start. These
 are static/pure checks, **not UI acceptance**. Existing Vitest focus/stack suites
 have been read but not rerun in this dependency-free worktree. Linux local test
 environment and actual Chromium browser cases are not run here.
 
-Pending: integration-owned combined source and frontend receipts for `/` and
-`/office/`, source review of this consumer, actual browser allocation and the six
+Pending: coordinator binding of this separate QA revision to the already frozen
+app/frontend receipts for `/` and `/office/`, review of the narrow module delta,
+any fresh explicitly allocated browser run and the six
 production cases. All native Windows/Linux/macOS editing/saving controls remain
 outside this browser-only task. No product defect is inferred from preparation.
