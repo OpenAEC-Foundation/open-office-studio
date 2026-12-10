@@ -1,6 +1,26 @@
 # Writer-plakintentie en ODF-bronbeveiliging — 10 december 2026
 
-De kandidaat is vastgezet op **d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c**, tree **90c6b16b8f63476bc761d431478e44e867229948**, vanaf main **ba7df995**. Versie 2026.50.1 is hier een ontwikkelbuild; dezelfde versie op een oudere publieke release bewijst geen gelijke bronbytes. Deze bewijsbranch voegt uitsluitend documentatie toe boven de vaste kandidaat. De runtimebranch blijft `codex/integration-fixes-20261210`.
+De historische C1-preview is vastgezet op **d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c**, tree **90c6b16b8f63476bc761d431478e44e867229948**, vanaf main **ba7df995**. Versie 2026.50.1 is hier een ontwikkelbuild; dezelfde versie op een oudere publieke release bewijst geen gelijke bronbytes. Deze bewijsbranch voegt uitsluitend documentatie toe boven de vaste kandidaat. De runtimebranch blijft `codex/integration-fixes-20261210`.
+
+## Stand na de afzonderlijke main-merge
+
+Alleen #434 is via normale PR #436 gemerged naar main `9d58401a`, exact de
+geteste subsettree `388f49ab`. De oude C1-preview `d4ae9aeb` blijft afzonderlijk;
+#433/#435 zijn niet gemerged en niet volledig geaccepteerd. Geen publicatie.
+
+De onafhankelijke dialoogaudit bevestigt nu alle 36 gevallen op zes browserroutes
+([bewijs](../dialog-keyboard-20261210/README.md)); Presentation Q5 heeft 84 echte
+PPTX-checkpoints als begrensde subsets. Q6 `48543223534` heeft de selectorgrens
+gepasseerd en ook center/group/ungroup/crop/replace uitgevoerd, maar stopt bij
+knippen: opgeslagen tekst blijft `ALPHA BRAVO`. Product versus testdriver is nog
+niet vastgesteld; de inhoudsaudit loopt. Alle oorspronkelijke whole-FAILs blijven.
+
+Voor het zelfstandige prestatieissue [#437](https://github.com/OpenAEC-Foundation/open-office-studio/issues/437)
+is de bestaande upstreambackport bronmatig onafhankelijk beoordeeld. De echte
+[tekstkernproducer 48545014158](https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/48545014158)
+is gestart op `1f5091b5`, boven immutable voorstel `ff0c63c3`. Op deze snapshot
+zijn crate/WASM/ABI-uitkomsten nog niet gekwalificeerd en appmeting voor en na NOTRUN.
+Dit wijzigt geen vendorbestanden, main of release.
 
 ## Twee afzonderlijke fixes
 
@@ -132,8 +152,8 @@ De originele mergebeslissing en readback staan onder `main-merge436`.
 
 Q5 [48538802942](https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/48538802942)
 heeft exact APP `d4ae9aeb` en afzonderlijke QA `c03d4c00` gebruikt. De zes
-dialooggevallen geven op alle drie hosts en beide routes PASS; onafhankelijke
-kwalificatie van de focus-/dirtytijdlijnen loopt nog. Presentation heeft op alle
+dialooggevallen zijn op alle drie hosts en beide routes onafhankelijk als bounded
+browser-PASS gekwalificeerd, met expliciete grenzen voor de openingskeydownreceipts. Presentation heeft op alle
 zes routes edit/Undo/Redo/fresh-reimport, uitlijnen en verdelen bereikt. De proef
 stopt vervolgens op `getByLabel("Relative to", {exact:true})` in Objects and
 position. De oorzaak wordt nog bronmatig afgebakend; groeperen/latere object- en

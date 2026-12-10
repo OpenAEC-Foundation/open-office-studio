@@ -1,0 +1,98 @@
+{
+  "source": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+  "tree": "90c6b16b8f63476bc761d431478e44e867229948",
+  "qaSource": "bb5bc39e147feed7361edf435879c3adfdf4d30d",
+  "qaTree": "d14bd48a268e6fe32bf9d16db87c3f05f6d88517",
+  "scope": "presentation-only",
+  "selectedSuites": [
+    "presentation"
+  ],
+  "notRetested": [
+    {
+      "suite": "writer433",
+      "referenceRun": 48527828777,
+      "applicationSource": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+      "status": "REFER_TO_ORIGINAL_PER_PLATFORM_RESULTS; NOT_A_PASS_IN_THIS_RUN"
+    },
+    {
+      "suite": "dialogs",
+      "referenceRun": 48538802942,
+      "applicationSource": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+      "status": "REFER_TO_ORIGINAL_PER_PLATFORM_RESULTS; NOT_A_PASS_IN_THIS_RUN"
+    },
+    {
+      "suite": "paste",
+      "referenceRun": 48531230984,
+      "applicationSource": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+      "status": "REFER_TO_ORIGINAL_PER_PLATFORM_RESULTS; NOT_A_PASS_IN_THIS_RUN"
+    }
+  ],
+  "startedAtUTC": "2026-12-10T12:15:49.504Z",
+  "globalEndUTC": "2026-12-10T12:55:49.504Z",
+  "python": "/Library/Frameworks/Python.framework/Versions/3.12/bin/python",
+  "pythonSha256": "d4f152f2a753c94e0e7935c8ebbe6b2609979e1df7898422b577d0076383d08b",
+  "results": [
+    {
+      "suite": "presentation",
+      "route": "/",
+      "status": "FAIL",
+      "cleanupConfirmed": true,
+      "finishedOnTime": true,
+      "originalSuiteDeadline": 1796905850315,
+      "reportFile": "../control/.local/fix-round-browser/root-presentation/report.json",
+      "supervisor": {
+        "source": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+        "tree": "90c6b16b8f63476bc761d431478e44e867229948",
+        "qaSource": "bb5bc39e147feed7361edf435879c3adfdf4d30d",
+        "suite": "presentation",
+        "route": "/",
+        "requestSha256": "2f553a2ee4e87a8913b196a843c500c24f8d8b5082faf321da75e96927f0d98c",
+        "status": "FAIL",
+        "supervisorPid": 3691,
+        "deadlineEpochMs": 1796905855315,
+        "startedEpochMs": 1796904950318,
+        "ownedChildPid": 3776,
+        "timedOut": false,
+        "exitCode": 1,
+        "signal": null,
+        "error": null,
+        "ownedRootExitObserved": true,
+        "finishedEpochMs": 1796904992741,
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "suite": "presentation",
+      "route": "/office/",
+      "status": "FAIL",
+      "cleanupConfirmed": true,
+      "finishedOnTime": true,
+      "originalSuiteDeadline": 1796905893244,
+      "reportFile": "../control/.local/fix-round-browser/hosted-presentation/report.json",
+      "supervisor": {
+        "source": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+        "tree": "90c6b16b8f63476bc761d431478e44e867229948",
+        "qaSource": "bb5bc39e147feed7361edf435879c3adfdf4d30d",
+        "suite": "presentation",
+        "route": "/office/",
+        "requestSha256": "458164be9d1b68fc3dea51ba93cc2248e6cae635c85b52dc39ba7b04832d93b4",
+        "status": "FAIL",
+        "supervisorPid": 3691,
+        "deadlineEpochMs": 1796905898244,
+        "startedEpochMs": 1796904993247,
+        "ownedChildPid": 4727,
+        "timedOut": false,
+        "exitCode": 1,
+        "signal": null,
+        "error": null,
+        "ownedRootExitObserved": true,
+        "finishedEpochMs": 1796905035130,
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "status": "FAIL_OR_INCOMPLETE",
+  "finishedAtUTC": "2026-12-10T12:17:15.136Z"
+}
