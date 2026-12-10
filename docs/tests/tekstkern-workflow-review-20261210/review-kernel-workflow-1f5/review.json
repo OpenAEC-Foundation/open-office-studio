@@ -1,0 +1,76 @@
+{
+  "schema": "tekstkern-bounded-workflow-time-closure-v1",
+  "timestampUtc": "2026-12-10T12:22:45.353Z",
+  "status": "PASS_SOURCE_PURE_PHASE_BUDGET_CLOSURE_ONLY",
+  "commit": "1f5091b5ea4a83474818f915567e2ae2526b325c",
+  "tree": "adc57f1c4d46c24ebadbfb024c26e9c234761855",
+  "parent": "d05b787063acc8b28cb8d3ba797eee236715f458",
+  "inputs": [
+    {
+      "path": ".github/workflows/tekstkern.yml",
+      "gitBlob": "d92c9d4a543f443330d8ddbd655336d33fe627dc",
+      "sha256": "cb94ab39c442d835f265ffae510478a67a3b5f5406554d1706ee9b48be3fbf08"
+    },
+    {
+      "path": "scripts/tekstkern-proefguard.mjs",
+      "gitBlob": "483b2fae3c069914f9fb511e3a32ff51122b8a38",
+      "sha256": "ab1bf3b2651e329881b97f9d0523f263694014dc056581be14da700a6a6864e1"
+    },
+    {
+      "path": "scripts/tekstkern-proefguard.node-test.mjs",
+      "gitBlob": "f74a81d0f23554b9da189e4a8c6d6bdb14ef68f0",
+      "sha256": "420002ec61170a287c2e81f0f990d8408a3e004dcf0afd998690dce7a0a1c305"
+    }
+  ],
+  "closes": {
+    "priorTimeAssessmentSha256": "5af69f3cbf4617d34be569c4f124ca955a6e3d93bcd45ef9c783d06ad39d560f",
+    "claim": "Conservative checkout5+work45+cleanup10 phase budget and fixed user stop only; no guarantee of10min from unobserved GitHub job-start/setup."
+  },
+  "checks": {
+    "checkoutStepCapMinutes": 5,
+    "jobCapMinutes": 60,
+    "workMinutes": 45,
+    "cleanupMinutes": 10,
+    "plan": {
+      "source": "1f5091b5ea4a83474818f915567e2ae2526b325c",
+      "checkedAtUTC": "2026-12-10T12:00:00.000Z",
+      "workEndUTC": "2026-12-10T12:45:00.000Z",
+      "stopAtUTC": "2026-12-10T14:35:00Z",
+      "checkoutCapMinutes": 5,
+      "workMinutes": 45,
+      "cleanupMinutes": 10,
+      "publication": false,
+      "vendorReplacement": false
+    },
+    "updatedNodeTests": 2,
+    "pass": 2,
+    "missingAuthorityNegatives": 21,
+    "raw": {
+      "path": "tests.tap",
+      "sha256": "593ddaf2df3b8664e7c880488f3dd111d043059ec740958cf7465922622e62bc"
+    },
+    "yaml": {
+      "errors": 0,
+      "uniqueKeys": true
+    },
+    "fourBashBodiesByteIdenticalToD05": true,
+    "priorBashSyntaxChecksSha256": "a6b2a2075f4cade7f20eef6f5f90131414d03358b88f869b9e884e8d0135b086",
+    "guardCliAuthorityBodyByteIdentical": true,
+    "builderByteIdentical": true
+  },
+  "findings": [],
+  "executionPrerequisites": [
+    "Root must monitor and cancel only the one actual run at min(created+50minutes,2026-12-10T14:35:00Z), not the earlier55-minute proposal. This is separate from the45-minute child work end after first guard.",
+    "Actual runner setup/checkout/start timestamps, remaining work interval, TERM/KILL drain and artifact upload must be recorded from the run; no source assertion proves those outcomes."
+  ],
+  "limits": [
+    "No backport-content review: separate assigned reviewer owns it. Backport crate/WASM/ABI execution remains NOT RUN here.",
+    "The checkout5 cap now applies to PR/unbounded-manual checkout as well; their existing builder command and overall60 job cap remain. No publication/vendor replacement command was added.",
+    "GNU timeout/setup/cleanup limitations from prior d05 review remain: only builder subtree timeout is introduced; root monitor and job cap cover earlier setup, and descendant drain/upload are unproven until actual run.",
+    "Only2 updated Node model tests,21 missing-value cases and YAML/source identity checks executed. Prior4 Bash syntax bodies reused because byte-identical. No app/SDK/native/build/host/CI/network operation."
+  ],
+  "cleanup": {
+    "pureCommandsComplete": true,
+    "appBrowserCaptureHostResourcesStarted": false
+  }
+}
