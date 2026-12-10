@@ -1,0 +1,516 @@
+{
+  "schema": "presentation-q4-replacement-undo-audit-v1",
+  "artifacts": {
+    "linux": {
+      "id": 16399965249,
+      "size": 1131198,
+      "sha256": "053481af8bcec5ee29a54679fa0868eb4945531c58a82d528fbeb3e84a07568e"
+    },
+    "macos": {
+      "id": 16399815845,
+      "size": 845568,
+      "sha256": "7dc88e4fbb30d3e9bf5982a0553dd6d0676d2a03f977a45eddebf5d4dc3b95fe"
+    }
+  },
+  "wholeHashesAndEveryRetainedOwnMemberIndependentlyMatched": true,
+  "rootCRC": "Both original CRC PASS reported by root; no redownload",
+  "results": {
+    "linux/root-presentation": {
+      "source": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+      "tree": "90c6b16b8f63476bc761d431478e44e867229948",
+      "qaSource": "f311b7e5daefca656895304732749cd45d55a25e",
+      "started": "2026-12-10T11:05:33.373Z",
+      "finished": "2026-12-10T11:05:37.389Z",
+      "functionalPassed": false,
+      "firstInputQualified": true,
+      "expectedFirstUndoText": "ALPHA BRAVO",
+      "actualFirstUndoText": "",
+      "firstUndoFunctionalPass": false,
+      "independentSavedXmlObservation": "Q saved; then empty after exactly one recorded Undo. Other four objects, geometry and media unchanged.",
+      "sourceToEditChangedParts": [
+        "ppt/slides/slide1.xml"
+      ],
+      "editToUndoChangedParts": [
+        "ppt/slides/slide1.xml"
+      ],
+      "focus": [
+        {
+          "qualified": true,
+          "active": {
+            "tag": "DIV",
+            "role": "application",
+            "label": "Presentation slide editor",
+            "testid": null,
+            "tabIndex": 0
+          },
+          "ownedStageFocused": true,
+          "expectedShapeA": {
+            "x": 394.01516764319166,
+            "y": 254.75532225138525,
+            "width": 163.01930881063885,
+            "height": 73.35958005249344
+          },
+          "textOutlines": [
+            {
+              "x": 394.015625,
+              "y": 254.75,
+              "width": 163.015625,
+              "height": 73.359375
+            }
+          ],
+          "targetOutline": true
+        },
+        {
+          "qualified": true,
+          "active": {
+            "tag": "DIV",
+            "role": "application",
+            "label": "Presentation slide editor",
+            "testid": null,
+            "tabIndex": 0
+          },
+          "ownedStageFocused": true,
+          "expectedShapeA": {
+            "x": 394.01516764319166,
+            "y": 254.75532225138525,
+            "width": 163.01930881063885,
+            "height": 73.35958005249344
+          },
+          "textOutlines": [
+            {
+              "x": 394.015625,
+              "y": 254.75,
+              "width": 163.015625,
+              "height": 73.359375
+            }
+          ],
+          "targetOutline": true
+        }
+      ],
+      "errors": [],
+      "networkDenied": [],
+      "cleanup": {
+        "browser": true,
+        "server": true,
+        "browserDisconnected": true
+      },
+      "viewedScreenshot": true,
+      "inventory": {
+        "01-preflight-import-save.pptx": {
+          "size": 29467,
+          "sha256": "d6ef99e0189b439d47773a93d6741b0a7e3a46b93c1011baa1e9e6eca3367bdf"
+        },
+        "02-preflight-fresh-reimport.pptx": {
+          "size": 29467,
+          "sha256": "d6ef99e0189b439d47773a93d6741b0a7e3a46b93c1011baa1e9e6eca3367bdf"
+        },
+        "03-preflight-real-pointer-keyboard-edit.pptx": {
+          "size": 29489,
+          "sha256": "138a97a87f095006157ea4153ea2738b3a0ca59cece3591587e4e2851c2d6931"
+        },
+        "04-preflight-undo.pptx": {
+          "size": 29444,
+          "sha256": "7f69c62899904c9ca815144ff4dcdd305a72bd813e45db7a2734df55adaba2a9"
+        },
+        "drawing-audit.json": {
+          "size": 31684,
+          "sha256": "f3ea246c9e5271b3e770efc63529ece1680dc6e7526620139c472cf85a7a847f"
+        },
+        "failure-dom.txt": {
+          "size": 658,
+          "sha256": "ab0415cd49269f099be6c91c42a914e74ec165f3670ff1c7f3c2d98e4e542bfd"
+        },
+        "failure.png": {
+          "size": 69222,
+          "sha256": "0297c59a273e127123393b9f7580e9a65f0f7cdd11199c0e706229af8abae73b"
+        },
+        "report.json": {
+          "size": 92500,
+          "sha256": "bde5b439afcd4c5efff3b505ce4affe0022ea32c1c56b01604853bbde1e1eb57"
+        },
+        "source.pptx": {
+          "size": 29467,
+          "sha256": "5bf589831f66abe2d80b43786c08892badd1c0aa691a9e1009b7d82696f90e8a"
+        }
+      }
+    },
+    "linux/hosted-presentation": {
+      "source": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+      "tree": "90c6b16b8f63476bc761d431478e44e867229948",
+      "qaSource": "f311b7e5daefca656895304732749cd45d55a25e",
+      "started": "2026-12-10T11:06:13.548Z",
+      "finished": "2026-12-10T11:06:17.801Z",
+      "functionalPassed": false,
+      "firstInputQualified": true,
+      "expectedFirstUndoText": "ALPHA BRAVO",
+      "actualFirstUndoText": "",
+      "firstUndoFunctionalPass": false,
+      "independentSavedXmlObservation": "Q saved; then empty after exactly one recorded Undo. Other four objects, geometry and media unchanged.",
+      "sourceToEditChangedParts": [
+        "ppt/slides/slide1.xml"
+      ],
+      "editToUndoChangedParts": [
+        "ppt/slides/slide1.xml"
+      ],
+      "focus": [
+        {
+          "qualified": true,
+          "active": {
+            "tag": "DIV",
+            "role": "application",
+            "label": "Presentation slide editor",
+            "testid": null,
+            "tabIndex": 0
+          },
+          "ownedStageFocused": true,
+          "expectedShapeA": {
+            "x": 394.01516764319166,
+            "y": 254.75532225138525,
+            "width": 163.01930881063885,
+            "height": 73.35958005249344
+          },
+          "textOutlines": [
+            {
+              "x": 394.015625,
+              "y": 254.75,
+              "width": 163.015625,
+              "height": 73.359375
+            }
+          ],
+          "targetOutline": true
+        },
+        {
+          "qualified": true,
+          "active": {
+            "tag": "DIV",
+            "role": "application",
+            "label": "Presentation slide editor",
+            "testid": null,
+            "tabIndex": 0
+          },
+          "ownedStageFocused": true,
+          "expectedShapeA": {
+            "x": 394.01516764319166,
+            "y": 254.75532225138525,
+            "width": 163.01930881063885,
+            "height": 73.35958005249344
+          },
+          "textOutlines": [
+            {
+              "x": 394.015625,
+              "y": 254.75,
+              "width": 163.015625,
+              "height": 73.359375
+            }
+          ],
+          "targetOutline": true
+        }
+      ],
+      "errors": [],
+      "networkDenied": [],
+      "cleanup": {
+        "browser": true,
+        "server": true,
+        "browserDisconnected": true
+      },
+      "viewedScreenshot": true,
+      "inventory": {
+        "01-preflight-import-save.pptx": {
+          "size": 29467,
+          "sha256": "d6ef99e0189b439d47773a93d6741b0a7e3a46b93c1011baa1e9e6eca3367bdf"
+        },
+        "02-preflight-fresh-reimport.pptx": {
+          "size": 29467,
+          "sha256": "d6ef99e0189b439d47773a93d6741b0a7e3a46b93c1011baa1e9e6eca3367bdf"
+        },
+        "03-preflight-real-pointer-keyboard-edit.pptx": {
+          "size": 29489,
+          "sha256": "138a97a87f095006157ea4153ea2738b3a0ca59cece3591587e4e2851c2d6931"
+        },
+        "04-preflight-undo.pptx": {
+          "size": 29444,
+          "sha256": "7f69c62899904c9ca815144ff4dcdd305a72bd813e45db7a2734df55adaba2a9"
+        },
+        "drawing-audit.json": {
+          "size": 31684,
+          "sha256": "f3ea246c9e5271b3e770efc63529ece1680dc6e7526620139c472cf85a7a847f"
+        },
+        "failure-dom.txt": {
+          "size": 658,
+          "sha256": "ab0415cd49269f099be6c91c42a914e74ec165f3670ff1c7f3c2d98e4e542bfd"
+        },
+        "failure.png": {
+          "size": 69222,
+          "sha256": "0297c59a273e127123393b9f7580e9a65f0f7cdd11199c0e706229af8abae73b"
+        },
+        "report.json": {
+          "size": 82958,
+          "sha256": "9962c0f834002063dc2f8ec980cebdf675a02a877faec75482fe4aa9db367ff9"
+        },
+        "source.pptx": {
+          "size": 29467,
+          "sha256": "5bf589831f66abe2d80b43786c08892badd1c0aa691a9e1009b7d82696f90e8a"
+        }
+      }
+    },
+    "macos/root-presentation": {
+      "source": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+      "tree": "90c6b16b8f63476bc761d431478e44e867229948",
+      "qaSource": "f311b7e5daefca656895304732749cd45d55a25e",
+      "started": "2026-12-10T11:06:14.058Z",
+      "finished": "2026-12-10T11:06:21.015Z",
+      "functionalPassed": false,
+      "firstInputQualified": true,
+      "expectedFirstUndoText": "ALPHA BRAVO",
+      "actualFirstUndoText": "",
+      "firstUndoFunctionalPass": false,
+      "independentSavedXmlObservation": "Q saved; then empty after exactly one recorded Undo. Other four objects, geometry and media unchanged.",
+      "sourceToEditChangedParts": [
+        "ppt/slides/slide1.xml"
+      ],
+      "editToUndoChangedParts": [
+        "ppt/slides/slide1.xml"
+      ],
+      "focus": [
+        {
+          "qualified": true,
+          "active": {
+            "tag": "DIV",
+            "role": "application",
+            "label": "Presentation slide editor",
+            "testid": null,
+            "tabIndex": 0
+          },
+          "ownedStageFocused": true,
+          "expectedShapeA": {
+            "x": 394.01516764319166,
+            "y": 254.75532225138525,
+            "width": 163.01930881063885,
+            "height": 73.35958005249344
+          },
+          "textOutlines": [
+            {
+              "x": 394.015625,
+              "y": 254.75,
+              "width": 163.015625,
+              "height": 73.359375
+            }
+          ],
+          "targetOutline": true
+        },
+        {
+          "qualified": true,
+          "active": {
+            "tag": "DIV",
+            "role": "application",
+            "label": "Presentation slide editor",
+            "testid": null,
+            "tabIndex": 0
+          },
+          "ownedStageFocused": true,
+          "expectedShapeA": {
+            "x": 394.01516764319166,
+            "y": 254.75532225138525,
+            "width": 163.01930881063885,
+            "height": 73.35958005249344
+          },
+          "textOutlines": [
+            {
+              "x": 394.015625,
+              "y": 254.75,
+              "width": 163.015625,
+              "height": 73.359375
+            }
+          ],
+          "targetOutline": true
+        }
+      ],
+      "errors": [],
+      "networkDenied": [],
+      "cleanup": {
+        "browser": true,
+        "server": true,
+        "browserDisconnected": true
+      },
+      "viewedScreenshot": true,
+      "inventory": {
+        "01-preflight-import-save.pptx": {
+          "size": 29467,
+          "sha256": "d6ef99e0189b439d47773a93d6741b0a7e3a46b93c1011baa1e9e6eca3367bdf"
+        },
+        "02-preflight-fresh-reimport.pptx": {
+          "size": 29467,
+          "sha256": "d6ef99e0189b439d47773a93d6741b0a7e3a46b93c1011baa1e9e6eca3367bdf"
+        },
+        "03-preflight-real-pointer-keyboard-edit.pptx": {
+          "size": 29489,
+          "sha256": "138a97a87f095006157ea4153ea2738b3a0ca59cece3591587e4e2851c2d6931"
+        },
+        "04-preflight-undo.pptx": {
+          "size": 29444,
+          "sha256": "7f69c62899904c9ca815144ff4dcdd305a72bd813e45db7a2734df55adaba2a9"
+        },
+        "drawing-audit.json": {
+          "size": 31684,
+          "sha256": "f3ea246c9e5271b3e770efc63529ece1680dc6e7526620139c472cf85a7a847f"
+        },
+        "failure-dom.txt": {
+          "size": 658,
+          "sha256": "ab0415cd49269f099be6c91c42a914e74ec165f3670ff1c7f3c2d98e4e542bfd"
+        },
+        "failure.png": {
+          "size": 80310,
+          "sha256": "d24cc15a23273cf740621ef905c4c2918c321f9f0fc829b8e0aca93fbc44b819"
+        },
+        "report.json": {
+          "size": 92534,
+          "sha256": "b994aa5bd548add7e6aab329edaf7fa0cae60be99785c894ca269d5180959ae9"
+        },
+        "source.pptx": {
+          "size": 29467,
+          "sha256": "5bf589831f66abe2d80b43786c08892badd1c0aa691a9e1009b7d82696f90e8a"
+        }
+      }
+    },
+    "macos/hosted-presentation": {
+      "source": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+      "tree": "90c6b16b8f63476bc761d431478e44e867229948",
+      "qaSource": "f311b7e5daefca656895304732749cd45d55a25e",
+      "started": "2026-12-10T11:07:23.736Z",
+      "finished": "2026-12-10T11:07:30.259Z",
+      "functionalPassed": false,
+      "firstInputQualified": true,
+      "expectedFirstUndoText": "ALPHA BRAVO",
+      "actualFirstUndoText": "",
+      "firstUndoFunctionalPass": false,
+      "independentSavedXmlObservation": "Q saved; then empty after exactly one recorded Undo. Other four objects, geometry and media unchanged.",
+      "sourceToEditChangedParts": [
+        "ppt/slides/slide1.xml"
+      ],
+      "editToUndoChangedParts": [
+        "ppt/slides/slide1.xml"
+      ],
+      "focus": [
+        {
+          "qualified": true,
+          "active": {
+            "tag": "DIV",
+            "role": "application",
+            "label": "Presentation slide editor",
+            "testid": null,
+            "tabIndex": 0
+          },
+          "ownedStageFocused": true,
+          "expectedShapeA": {
+            "x": 394.01516764319166,
+            "y": 254.75532225138525,
+            "width": 163.01930881063885,
+            "height": 73.35958005249344
+          },
+          "textOutlines": [
+            {
+              "x": 394.015625,
+              "y": 254.75,
+              "width": 163.015625,
+              "height": 73.359375
+            }
+          ],
+          "targetOutline": true
+        },
+        {
+          "qualified": true,
+          "active": {
+            "tag": "DIV",
+            "role": "application",
+            "label": "Presentation slide editor",
+            "testid": null,
+            "tabIndex": 0
+          },
+          "ownedStageFocused": true,
+          "expectedShapeA": {
+            "x": 394.01516764319166,
+            "y": 254.75532225138525,
+            "width": 163.01930881063885,
+            "height": 73.35958005249344
+          },
+          "textOutlines": [
+            {
+              "x": 394.015625,
+              "y": 254.75,
+              "width": 163.015625,
+              "height": 73.359375
+            }
+          ],
+          "targetOutline": true
+        }
+      ],
+      "errors": [],
+      "networkDenied": [],
+      "cleanup": {
+        "browser": true,
+        "server": true,
+        "browserDisconnected": true
+      },
+      "viewedScreenshot": true,
+      "inventory": {
+        "01-preflight-import-save.pptx": {
+          "size": 29467,
+          "sha256": "d6ef99e0189b439d47773a93d6741b0a7e3a46b93c1011baa1e9e6eca3367bdf"
+        },
+        "02-preflight-fresh-reimport.pptx": {
+          "size": 29467,
+          "sha256": "d6ef99e0189b439d47773a93d6741b0a7e3a46b93c1011baa1e9e6eca3367bdf"
+        },
+        "03-preflight-real-pointer-keyboard-edit.pptx": {
+          "size": 29489,
+          "sha256": "138a97a87f095006157ea4153ea2738b3a0ca59cece3591587e4e2851c2d6931"
+        },
+        "04-preflight-undo.pptx": {
+          "size": 29444,
+          "sha256": "7f69c62899904c9ca815144ff4dcdd305a72bd813e45db7a2734df55adaba2a9"
+        },
+        "drawing-audit.json": {
+          "size": 31684,
+          "sha256": "f3ea246c9e5271b3e770efc63529ece1680dc6e7526620139c472cf85a7a847f"
+        },
+        "failure-dom.txt": {
+          "size": 658,
+          "sha256": "ab0415cd49269f099be6c91c42a914e74ec165f3670ff1c7f3c2d98e4e542bfd"
+        },
+        "failure.png": {
+          "size": 80310,
+          "sha256": "d24cc15a23273cf740621ef905c4c2918c321f9f0fc829b8e0aca93fbc44b819"
+        },
+        "report.json": {
+          "size": 82992,
+          "sha256": "8509821bd4775a6f1939c345b2d5edab9a9bfdbe8cb047474df47892e5008fcc"
+        },
+        "source.pptx": {
+          "size": 29467,
+          "sha256": "5bf589831f66abe2d80b43786c08892badd1c0aa691a9e1009b7d82696f90e8a"
+        }
+      }
+    }
+  },
+  "sourceQualification": {
+    "production": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+    "sdkSha256": "e3c0950a4c3b1f03dcf8b67fa0cff523c24ce8722812251c97788e842fcbb85d",
+    "keySequence": "if(fs(t)){m!==y&&l.deleteText(o.storyId,m,y),l.insertText(o.storyId,m,t.key,Bn.current);",
+    "snapshotSha256": "017469e5c84ce3e4a4e3b6ada6044f78dd68931d9c8cb750c2098265af2cabab",
+    "snapshotExpectedMutations": "1 + (anchor !== focus ? 1 : 0)",
+    "compatibilityTransform": "Only snapshot refresh/word-deletion adaptation; does not add a replace-selection history transaction on this key path."
+  },
+  "conclusion": "Observed replacement + first Undo remains a genuine strict test difference. Two source mutations do NOT establish exact Undo group count or prove product correctness/cause. Atomic replacement history contract was not qualified for a generic driver preflight. No worker-echo or product-history cause verdict.",
+  "proposal": {
+    "executionApproved": false,
+    "change": "Only driver preflight: actual pointer focus then source-qualified storyEnd without selection, one real Q keydown, ALPHA BRAVOQ/bold12, one Undo-original/Redo-appended with real saves and unchanged independent XML/media oracles.",
+    "unchanged": "All remaining object, clipboard, history, group reload, focus, network, deadline and cleanup criteria.",
+    "forbidden": [
+      "extra Undo loop",
+      "sleep to force green",
+      "product patch",
+      "case skip",
+      "new browser/host/build from this receipt"
+    ]
+  }
+}
