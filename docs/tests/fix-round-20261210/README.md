@@ -26,8 +26,6 @@ Nieuwe browserfamilies: echte #433 Clipboard-API-controle op private CI-hosts; z
 
 De handmatige opdrachten zijn eenmalig, attempt 1, met bron- en deadlinecontrole vóór installatie. De eigen monitor bewaart officiële metadata en annuleert uitsluitend deze eigen runs als het werkbudget eindigt. Geen vervolgproef of retry wordt stil gestart.
 
-## Grenzen en afsluiting
-
 ## Eerste resultaten en aparte QA-opvolger
 
 De eerste desktoprun is afgerond: Windows en macOS SUCCESS, Linux FAILURE in
@@ -62,10 +60,68 @@ bleef geblokkeerd op een gewone controle die alleen platte tekst opleverde;
 native Clipboard-HTML is niet onafhankelijk gelezen. Fast keys en history zijn
 dus NOTRUN, geen oorzaak of regressie uit deze waarneming afgeleid.
 
+De QA-opvolger `6094affc` stopte ook vóór browserstart: de dependency-link werd
+op Linux/macOS als ongevolgd bestand gezien; Windows miste de `.local`-oudermap
+van de tweede checkout. Op `41522529` worden echte dependencies uitsluitend uit
+de reeds gevulde offline store geïnstalleerd en worden beide ouders aangemaakt;
+de uiteindelijke uitvoermappen moeten nog steeds nieuw zijn. De Git-cleancheck
+is ongewijzigd. Onafhankelijke review `54b9066c` kwalificeert alleen bron/pure
+controles. De verse browserrun is
+[48527828777](https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/48527828777),
+op dezelfde applicatie `d4ae9aeb`; de resultaten zijn nog niet als PASS vastgesteld.
+
+Volledige afbakeningen zijn centraal opgenomen:
+
+- [Windows #434 bron-/kopieveiligheid](../2026-12-10-434-windows-native-independent/README.md): onafhankelijk inhoud en bronidentiteit, lifecycle als testerattestatie.
+- [Linux C1](../linux-c1-evidence-20261210/README.md): algemene job FAIL, gekwalificeerde Writer/PPTX-subsets; de #434-Rustconversie is echt maar IPC/save-transport is gestubd en de #434-uitvoerbytes zijn niet geüpload.
+- [macOS C1](../../../qa/mac-c1-proof-20261210/README.md): strictcodesign FAIL op adhoc/linker-stub, beperkte native open/render-resultaten; bewerken/opslaan/gewone lifecycle NOTRUN.
+
+De apart geregistreerde [#435](https://github.com/OpenAEC-Foundation/open-office-studio/issues/435)
+betreft gewone rich paste na direct typen. De oorspronkelijke FAILs blijven
+behouden; deze intake bevat geen extra productfix of causale regressieclaim.
+
+## Afgeronde C1-deelcontroles en afzonderlijke main-kandidaat
+
+De complete Q3- en Q4-artifacts voor alle drie browserhosts staan onder
+`qa3-actual` en `qa4-actual`, met officiële bron-/run-/job-/artifactmetadata.
+Q3 heeft één begrensde Writer-PASS op Linux `/`; de andere twee Windows-routes
+en Linux `/office/` hebben het rijke bereik op de verkeerde bijdrage. macOS
+registreerde twee van de drie bedoelde paste-events: de platte paste werd daar
+niet daadwerkelijk gekwalificeerd. Dat is geen bewezen verlies van twee
+afgeleverde pastes. Alle oorspronkelijke case-FAILs blijven behouden.
+[De drie afzonderlijke Writer-audits](../../../qa/writer-433-production/audit/linux-q3/README.md)
+bewaren tekst, stijlindices, timing en de nog onbekende interne oorzaak.
+
+[Plakken speciaal](../paste-special-q4-evidence-20261210/README.md) is onafhankelijk
+gekwalificeerd op alle zes browserroutes: 114 daadwerkelijke XLSX-downloads,
+waarden/formules/opmaak/transpose, Undo/Redo en verse contexten. Dit betreft
+uitsluitend de app-eigen browserfallback met geweigerde OS-clipboardtransporten;
+geen native of cross-app clipboardacceptatie en geen beeld-/fontfidelityclaim.
+
+De Q4-dialoogfailure volgt op een bewerkende Tab vóór de modal: die prelude was
+niet neutraal. De Q4-Presentation-replacement bestaat bronmatig uit verwijderen
+plus invoegen; één Undo herstelde niet de aangenomen gehele vervanging. Het
+aantal mutaties bewijst niet hoeveel Undo-groepen bedoeld zijn. Beide oorspronkelijke
+FAILs blijven; alleen een expliciet andere append-preflight en een gecorrigeerde
+dialoogprelude worden voorbereid. Writer en geslaagde Paste Special worden daarbij
+niet opnieuw getest zonder relevante wijziging.
+
+Een latere expliciete gebruikersopdracht geeft voorwaardelijk toestemming voor
+een normale PR-merge van werkende, gereviewde en passend gecontroleerde wijzigingen.
+Daarvoor is [PR #436](https://github.com/OpenAEC-Foundation/open-office-studio/pull/436)
+afgesplitst: bron `0be1dd25`, tree `388f49ab`, alleen de zeventien ODF-bestanden
+en bewijsdocs. Geen Writer- of algemene QA-wijziging wordt daarin meegenomen.
+[Subset-/dependencybewijs](../2026-12-10-odf434-subset/README.md) en
+[onafhankelijke bronreview](../2026-12-10-odf434-independent-review/README.md)
+zijn centraal bewaard. De PR heeft eigen platform-/combinatiecontroles op dit
+nieuwe bronpunt; C1-pakketten worden niet als nieuwe subsetpakketten voorgesteld.
+Bij deze voortgangsregistratie is main nog ongewijzigd en de verse Windows-434-proef
+nog niet als afgerond geregistreerd.
+
 ## Grenzen en afsluiting
 
 Hard stop op 10 december: **15:45 CET / 14:45 UTC**; vanaf 15:25 geen werk dat niet past, afbouw uiterlijk 15:35. De lokale Windows-operator is exclusief toegewezen wanneer een gekwalificeerd nieuw pakket beschikbaar is. Root en andere auteurs bedienen de lokale pc niet gelijktijdig.
 
 De aanvullende Windows-proef met de fictieve, gelicenseerde projectvoorbeelden staat onder `supplemental-ba7-windows`. Die is expliciet oude ba7-baseline, geen bewijs voor de nieuwe fixes. De oorspronkelijke #366-fixture en een geautoriseerde set van negen echte documenten zijn niet aangetoond; er is geen willekeurige privéfolderzoektocht of upload gedaan.
 
-Geen mainmerge, rechtstreekse mainpush, tag, release of publicatie is toegestaan of uitgevoerd. De andere computer blijft releasebeheerder. Issues #20/#6/#77 en de oorspronkelijke #403-oorzaak blijven afzonderlijk; deze ronde sluit geen brede roadmap op basis van deelcontroles.
+De voorwaardelijke main-toestemming geldt alleen na de afzonderlijke mergebeslissing; een groene build is geen volledige native acceptatie. Rechtstreekse mainpush, tag, release en publicatie worden hier niet uitgevoerd. De andere computer blijft releasebeheerder. Issues #20/#6/#77 en de oorspronkelijke #403-oorzaak blijven afzonderlijk; deze ronde sluit geen brede roadmap op basis van deelcontroles.

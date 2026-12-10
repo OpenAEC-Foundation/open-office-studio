@@ -7,7 +7,7 @@
     433,
     434
   ],
-  "state": "FROZEN_CI_RUNNING",
+  "state": "FROZEN_C1_PARTIAL_RESULTS; ODF_SUBSET_IN_PR",
   "productFiles": [
     {
       "path": "src/i18n/locales/de/import.json",
@@ -66,5 +66,55 @@
   "stopAtUTC": "2026-12-10T14:45:00Z",
   "mainMergeApproved": false,
   "publicationApproved": false,
-  "releaseOwner": "Other computer"
+  "releaseOwner": "Other computer",
+  "qaFollowup": {
+    "source": "415225292520b34cb2f8d89dd442d8bbfca11f1f",
+    "applicationSource": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+    "run": 48527828777,
+    "attempt": 1,
+    "reviewSha256": "54b9066cdca634d7012ed6f8a0de0f15ef664527599793a4ed290c5218b6ac6e"
+  },
+  "initialRuns": {
+    "desktop": 48520507938,
+    "browser": 48520513608,
+    "infrastructureFollowup": 48526083304
+  },
+  "newIndependentFinding": 435,
+  "qaExecutions": [
+    {
+      "run": 48520513608,
+      "source": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+      "status": "FAIL_OR_INCOMPLETE"
+    },
+    {
+      "run": 48526083304,
+      "source": "6094affce16dddcbc63a1bd8f1977b2049420158",
+      "status": "INFRASTRUCTURE_FAIL_BEFORE_BROWSER"
+    },
+    {
+      "run": 48527828777,
+      "source": "415225292520b34cb2f8d89dd442d8bbfca11f1f",
+      "status": "FAIL_WITH_BOUNDED_WRITER_SUBSET_PASS"
+    },
+    {
+      "run": 48531230984,
+      "source": "f311b7e5daefca656895304732749cd45d55a25e",
+      "status": "FAIL_WITH_INDEPENDENT_6_ROUTE_PASTE_SPECIAL_PASS"
+    }
+  ],
+  "mainSubset": {
+    "pr": 436,
+    "source": "0be1dd258d75c10cc030fa4bc3d7ecc304bc0300",
+    "tree": "388f49ab8f8e81bbc7f34a009fbb5ee928d79ff1",
+    "state": "PR_CHECKS_AND_FRESH_WINDOWS_COPY_TEST_PENDING",
+    "productIssues": [
+      434
+    ],
+    "excludedIssues": [
+      433,
+      435
+    ],
+    "mergeAuthority": "CONDITIONAL_USER_GO; NORMAL_PR_ONLY; REVIEW_AND_APPLICABLE_CHECKS_REQUIRED",
+    "publicationApproved": false
+  }
 }
