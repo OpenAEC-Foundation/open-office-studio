@@ -19,7 +19,7 @@ permissions:
   contents: read
 jobs:
   desktop:
-    timeout-minutes: 60
+    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && inputs.qa_stop_at_utc != '' && 60 || 360 }}
     if: github.event_name == 'workflow_dispatch' || !github.event.pull_request.draft
     strategy:
       fail-fast: false

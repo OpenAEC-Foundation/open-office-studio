@@ -23,6 +23,10 @@ export function executionPlan({ nowMs, stopAtUTC, source, actualSource, workMinu
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   assert.equal(process.argv.length, 4, "Usage: execution-guard.mjs <work-minutes> <cleanup-minutes>; explicit QA env is required");
+  if (process.env.GITHUB_ACTIONS === "true") {
+    assert.equal(process.env.GITHUB_EVENT_NAME, "workflow_dispatch", "A bounded manual allocation is required");
+    assert.equal(process.env.GITHUB_RUN_ATTEMPT, "1", "Do not reuse an allocation for a rerun");
+  }
   const actualSource = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
   assert.equal(execFileSync("git", ["status", "--porcelain"], { encoding: "utf8" }).trim(), "", "CI source must be clean");
   const plan = executionPlan({ nowMs: Date.now(), stopAtUTC: process.env.QA_STOP_AT_UTC ?? "",
