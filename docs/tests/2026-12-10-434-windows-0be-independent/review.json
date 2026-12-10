@@ -1,0 +1,161 @@
+{
+  "status": "PASS_BOUNDED_FRESH_WINDOWS434_COPY_CONTENT_AND_RETAINED_EXIT0_RECORDS",
+  "issue": 434,
+  "reviewedUtc": "2026-12-10T11:42:31.978642+00:00",
+  "source": "0be1dd258d75c10cc030fa4bc3d7ecc304bc0300",
+  "tree": "388f49ab8f8e81bbc7f34a009fbb5ee928d79ff1",
+  "version": "2026.50.1",
+  "nativeEvidenceIsFreshExactPR436Point": true,
+  "C1NativePassBorrowed": false,
+  "contents": [
+    {
+      "format": "ods",
+      "fixtureBytes": 5395,
+      "fixtureSha256": "2d91aafcea5318e5d7e71012df4e0064f88a9a0d686dfcf87fabc9df8d506497",
+      "exactPR436GitFixture": true,
+      "metadataPart": "META-INF/manifest.xml",
+      "metadataBytes": 4194305,
+      "sourceCRCAndXMLWellFormed": true,
+      "initialAndCurrentMtimeNs": 1796902020963802800,
+      "sourceHashAndMtimeUnchanged": true,
+      "outputBytes": 5059,
+      "outputSha256": "9a2a1468987c4eb13b564e5d45b7358d69c6c4c6768aa5bb36b2438895003cb5",
+      "outputCRCAndIndependentXML": "PASS",
+      "cell": "A1",
+      "numericValue": "42",
+      "formula": null
+    },
+    {
+      "format": "odp",
+      "fixtureBytes": 5302,
+      "fixtureSha256": "31e5ae56ebe8092de3e9d8551b8fdcbac0441447be8b4a9b9acc8fdfd20ed1ed",
+      "exactPR436GitFixture": true,
+      "metadataPart": "styles.xml",
+      "metadataBytes": 4194305,
+      "sourceCRCAndXMLWellFormed": true,
+      "initialAndCurrentMtimeNs": 1796902020966801900,
+      "sourceHashAndMtimeUnchanged": true,
+      "outputBytes": 7913,
+      "outputSha256": "ba8be5939dfc0d199aae6a7db40bc670b9407d88325bd6145690fb7760caef01",
+      "outputCRCAndIndependentXML": "PASS",
+      "slideCount": 1,
+      "slideText": "Preserve masters"
+    }
+  ],
+  "UIStates": [
+    {
+      "format": "ods",
+      "openUntitledAndCopyNotice": true,
+      "SaveAsSuggestedExtension": "xlsx",
+      "savedAndReopenedOwnFilename": "ods-safe-copy.xlsx",
+      "visibleReopenedContent": {
+        "cell": "A1",
+        "numericValue": "42",
+        "formula": null
+      },
+      "reopenSnapshotKind": "plainNativeText",
+      "reopenWebAreaURLRetained": false,
+      "noPIDInSnapshot": true
+    },
+    {
+      "format": "odp",
+      "openUntitledAndCopyNotice": true,
+      "SaveAsSuggestedExtension": "pptx",
+      "savedAndReopenedOwnFilename": "odp-safe-copy.pptx",
+      "visibleReopenedContent": {
+        "slideCount": 1,
+        "slideText": "Preserve masters"
+      },
+      "reopenSnapshotKind": "structuredAX",
+      "reopenWebAreaURLRetained": true,
+      "noPIDInSnapshot": true
+    }
+  ],
+  "processObservations": {
+    "firstExit": {
+      "Id": 29276,
+      "Path": "C:\\Users\\alper\\AppData\\Local\\OpenAEC Office Dev\\2026-12-10-0be1dd25\\open-office-studio.exe",
+      "StartUTC": "2026-12-10T11:27:24.1580022Z",
+      "HandleOpened": true,
+      "WaitForExit": true,
+      "HasExited": true,
+      "ExitCode": 0
+    },
+    "earlierReopenWatchTimeout": {
+      "Id": 15292,
+      "Path": "C:\\Users\\alper\\AppData\\Local\\OpenAEC Office Dev\\2026-12-10-0be1dd25\\open-office-studio.exe",
+      "StartUTC": "2026-12-10T11:31:26.4503796Z",
+      "HandleOpened": true,
+      "WaitForExit": false,
+      "HasExited": false
+    },
+    "finalReopenExit": {
+      "Id": 15292,
+      "Path": "C:\\Users\\alper\\AppData\\Local\\OpenAEC Office Dev\\2026-12-10-0be1dd25\\open-office-studio.exe",
+      "StartUTC": "2026-12-10T11:31:26.4503796Z",
+      "HandleOpened": true,
+      "WaitForExit": true,
+      "HasExited": true,
+      "ExitCode": 0
+    },
+    "findings": "Two concrete exit0 records retain PID/path/birthtime/HandleOpened/WaitForExit/HasExited. The original pending observation remains false/noExitCode. Final observation is the same15292/path/birth, not another process instance. Both paths canonically match the new0be install receipt; repeated Windowsseparators are normalized only for comparison, never in retained raw bytes.",
+    "limits": "The records are retained tester-observer output, not a new OSquery. No own signal/input trace, exit-observation timestamp, handle numeric ID or UI-PID binding exists in these files. They support exact recorded instance exits; normal CmdQ/event causal order and absence of forced termination remain limited to tester narrative."
+  },
+  "packageBinding": {
+    "run": 48531487600,
+    "attempt": 1,
+    "overallConclusion": "success",
+    "windowsJob": 149099758238,
+    "windowsJobConclusion": "success",
+    "artifact": {
+      "id": 16400846199,
+      "node_id": "MDg6QXJ0aWZhY3QxNjQwMDg0NjE5OQ==",
+      "name": "open-office-studio-Windows",
+      "size_in_bytes": 74182472,
+      "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/16400846199",
+      "archive_download_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/16400846199/zip",
+      "expired": false,
+      "digest": "sha256:3a5a2f33fbc87922550e311b01504b9d4d7c38463d5053ea0a84733966674950",
+      "created_at": "2026-12-10T11:21:31Z",
+      "updated_at": "2026-12-10T11:21:31Z",
+      "expires_at": "2027-03-10T11:03:46Z",
+      "workflow_run": {
+        "id": 48531487600,
+        "repository_id": 1427673882,
+        "head_repository_id": 1427673882,
+        "head_branch": "codex/odf434-integration-20261210",
+        "head_sha": "0be1dd258d75c10cc030fa4bc3d7ecc304bc0300"
+      }
+    },
+    "installer": {
+      "name": "Open Office Studio_2026.50.1_x64-setup.exe",
+      "bytes": 74176186,
+      "sha256": "d6a3744cc538b91317d8bced7723e7bbaf74c58a65f4f829a6a067e1b2cda2dd",
+      "authenticode": "NotSigned"
+    },
+    "installedExe": {
+      "path": "C:/Users/alper/AppData/Local/OpenAEC Office Dev/2026-12-10-0be1dd25/open-office-studio.exe",
+      "bytes": 85120512,
+      "sha256": "d017cce8490d45cb385cbfa7f466f14f09b11d7bb7e9ce9a8bcb546bcc45a087"
+    },
+    "notSigned": true,
+    "qualification": "Reused owner-qualified original archive/installer/installedExe receipts and read-only retained official APIs. No large archive/installer/exe rehash or payload extraction by this auditor; no independent payload==installed equality supplied by these manifests. Not public or signed release acceptance."
+  },
+  "cleanup": {
+    "recorded": {
+      "ownAppWindowsAbsent": true,
+      "nodeReplResetConfirmed": true,
+      "yellowBorderDisappearanceIndependentlyConfirmed": false
+    },
+    "qualification": "Appwindowabsence and runtime reset are testerattestations; raw handle records additionally confirm both retained process instances exited0. No newGUI/capture/currentprocess query; yellow-border disappearance explicitly unconfirmed."
+  },
+  "boundaries": [
+    "Independent source/copy safety for two4MiB+1 fixtures only. No chart/master preservation, general ODF, clipboard433, issue435, serializer, PDF/layout, performance or other-platform acceptance.",
+    "No PNGreview was requested/supplied in allowed evidence; native accessibility snapshots and savedXML were audited.",
+    "ODS reopened observation is plain native text with exact document title and A1=42; it does not retain the structured AX/WebAreaURL present in ODP reopen. Neither reopen snapshot includes a PID.",
+    "No native input-event trace; CtrlS/ordinary nativeSaveAs ordering follows tester narration plus retained before/saveas/after UIstates.",
+    "C1andoldfailures are untouched. Matching deterministic PPTXbytes do not turn earlierC1nativepass into this result; all receipts/UI/inputmtimes here are from the fresh0be folder.",
+    "Root owns all finalPR436 head/check/merge gates; no merge/issueclose/publication performed by this auditor."
+  ],
+  "reviewerActions": "Only local file/JSON/ZIP/XML/Git/hash reads and docs writes; no GET/download/GUI/browser/SDK/CI/host/app/package-extract/newPR/main change. All own helpers finished."
+}
