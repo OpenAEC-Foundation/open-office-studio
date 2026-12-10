@@ -1,0 +1,173 @@
+{
+  "schema": "q4-remaining-ui-independent-source-review-v1",
+  "timestampUtc": "2026-12-10T11:01:23.057Z",
+  "status": "PASS_SOURCE_PURE_SELECTED_UI_PREPARATION_ONLY",
+  "qaCommit": "f311b7e5daefca656895304732749cd45d55a25e",
+  "qaTree": "43b6d2be41bd4fdbc24b763ff31613925e9a6be8",
+  "applicationCommit": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+  "applicationTree": "90c6b16b8f63476bc761d431478e44e867229948",
+  "inputs": [
+    {
+      "path": ".github/workflows/office-tab-focus.yml",
+      "gitBlob": "048c00b5e87f7cdc9229e4ef6af8fe9724dc496a",
+      "sha256": "254d4dee3b0be981ba83be712d410f6fe4ee960505bf941a692966a1fb4a7407"
+    },
+    {
+      "path": "qa/fix-round-20261210/qualify-dual-source.mjs",
+      "gitBlob": "386fbcd37f61975fa5a0768f852a1bd5ec53fa63",
+      "sha256": "ff942917b290a973a301d1fa701cc362021a17ff8eb85138440c1c799266c386"
+    },
+    {
+      "path": "qa/fix-round-20261210/run-browser-round.mjs",
+      "gitBlob": "3dae9693e2776e400f3814252ac2946f66f45388",
+      "sha256": "a33640514b0ad5500d0731b6a21c44648fd288724038233ab5d4ae7b9ee877d5"
+    },
+    {
+      "path": "qa/fix-round-20261210/suite-selection.node-test.mjs",
+      "gitBlob": "639909a81e3b9826a9f9b19167d016372e26daff",
+      "sha256": "e6a966ecafd01e8bd8ab508457da8d0fac8323bbd833163b89ff783bc347b7c9"
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/browser-cases.mjs",
+      "gitBlob": "554bd802f029f5e5e06cdf8f088701e73652f057",
+      "sha256": "91997498b2ffd2411fd9540e71212521349614dfbbe252dda07d9bf70b39793d"
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/radio.checks.mjs",
+      "gitBlob": "c5a47de3fe58689dc0f80324cfeba9c7c76e1f2e",
+      "sha256": "788edce53381c2c6778fd518893baec9f3a7676ce7bc9d1c5aa6f9cc3ef91bff"
+    },
+    {
+      "path": "qa/paste-special-20261210/browser.mjs",
+      "gitBlob": "cdedca71c007c6b23b99db7b53a62d4b3b55da74",
+      "sha256": "18fe7948cc8b1731df483a33855b20dd48f1fca151c0068e10e38e07f25f00bf"
+    },
+    {
+      "path": "qa/paste-special-20261210/review.checks.mjs",
+      "gitBlob": "3b26cc2c48d98ee101463c77ae3b96210ee9a7e0",
+      "sha256": "a4368061512cbcae502f46d60f4f75ffcb71a36ee5e6f22ebc7dc9cf46e83367"
+    },
+    {
+      "path": "qa/presentation-objects-20261210/cases.mjs",
+      "gitBlob": "370b64a9878f6ed621435b481e9fc08ce235f15c",
+      "sha256": "bc52e6caf8e8687d3c584ca5656f6f1e13bfbd668475e1d858156ec57df130f1"
+    },
+    {
+      "path": "qa/presentation-objects-20261210/legacy-focus.mjs",
+      "gitBlob": "4191e51523e50fdd51522690bdb492d770830bcf",
+      "sha256": "36c8b3c441d5a191fdf24900206b70d8afed6ccac6ad9237646c4cf9dd67aec2"
+    },
+    {
+      "path": "qa/presentation-objects-20261210/run.mjs",
+      "gitBlob": "bedf3493d03f2f66cadae75a18739040ce4dc39c",
+      "sha256": "407b4c990fe08c7721256d254e507ade9405954b3606c17b4ada0339c63b730b"
+    },
+    {
+      "path": "qa/presentation-objects-20261210/files.json",
+      "gitBlob": "3a72c14c2316b5b6e80b7cd86fedfdf5533d719e",
+      "sha256": "0b236dadf1a22b59669f9865a26687da42f25ad252960624b584207e443fa67c"
+    },
+    {
+      "path": "qa/presentation-objects-20261210/source-intake.json",
+      "gitBlob": "f9b9e9dd8c9cc21f66340eab486580f6c9b1f90d",
+      "sha256": "71a5ec8c2a405d7f7d26cc69e212863cc2533ecc7d621bcc75a586960577f47d"
+    }
+  ],
+  "treeQualification": {
+    "unchangedInputs": 6944,
+    "qaOnlyChanges": 62,
+    "productChanged": false
+  },
+  "contracts": [
+    {
+      "path": "qa/dialog-keyboard-20261210/source-contract.json",
+      "count": 18,
+      "passed": true
+    },
+    {
+      "path": "qa/paste-special-20261210/source-pins.json",
+      "count": 10,
+      "passed": true
+    },
+    {
+      "path": "qa/presentation-objects-20261210/source-intake.json",
+      "count": 25,
+      "passed": true
+    }
+  ],
+  "presentationManifest": {
+    "sha256": "0b236dadf1a22b59669f9865a26687da42f25ad252960624b584207e443fa67c",
+    "entries": 14,
+    "canonicalGitMatch": true
+  },
+  "unchangedCriticalFiles": [
+    "qa/fix-round-20261210/execution-guard.mjs",
+    "qa/fix-round-20261210/own-command.mjs",
+    "qa/dialog-keyboard-20261210/entry.mjs",
+    "qa/dialog-keyboard-20261210/module-contract.mjs",
+    "qa/writer-433-production/case.mjs",
+    "qa/presentation-objects-20261210/authority.mjs",
+    "scripts/writer-proefbuild.mjs",
+    "package.json",
+    "pnpm-lock.yaml"
+  ],
+  "checks": [
+    {
+      "scope": "selection/workflow",
+      "status": "PASS_SOURCE_PURE",
+      "detail": "Default all remains four families. Only exact remaining-ui selects Dialog/Paste/Presentation on both routes, reports notRetested Writer with original per-platform run48527828777 and NOT_A_PASS_IN_THIS_RUN, accepts PASS_BOUNDED_SELECTED_UI_ROUND only when all6 selected results pass. Unknown scopes reject. App/QA heads, inherited clocks, package/source/clean gates unchanged."
+    },
+    {
+      "scope": "Dialog",
+      "status": "PASS_SOURCE_PURE",
+      "detail": "Native-save-as radio policy requires zero tabindex, same document/form/name grouping, peers fully inside dialog, one eligible checked member and consistent peer count. Full raw node fingerprint remains; expected sequential stops include selected native group member. Custom dialog policy remains explicit controls. Draft/focus-visible/full forward/reverse/wrap/escape/opener/reopen controls preserved; four negative/positive controls pass."
+    },
+    {
+      "scope": "Paste",
+      "status": "PASS_SOURCE_PURE",
+      "detail": "Download and exact Save-as dialog observation armed before exactly one actual Mod+S. Only an observed dialog gets exactly one existing guarded button click. No new filename/Enter/second-save retry, no first-error substitution. Exact .xlsx download and unchanged XML/history/reimport remain. Paste18 pure checks (including4 new save-helper checks) pass including first-error identity and direct/dialog route controls."
+    },
+    {
+      "scope": "Presentation",
+      "status": "PASS_SOURCE_PURE",
+      "detail": "Pinned source selects legacySyncApi DIV stage/onKeyDown, not worker textarea. Passive focus observer requires actual canvas-owned application DIV and ShapeA dashed text bounds, refuses wrong/foreign/modal/worker or missing outline. One Q keydown replaces selected full story; strict original object/media and savedXML/Undo/Redo/fresh-context checks remain. Added SDK legacy module fullSHA is verified before input; eight new source/DOM model controls pass."
+    }
+  ],
+  "tests": {
+    "nodePassed": 33,
+    "failed": 0,
+    "radio": 4,
+    "paste": 18,
+    "scope": 2,
+    "dual": 9,
+    "presentationAddedPassed": 8,
+    "presentationPriorUnchangedCases": "Author-reported prior44 cases are unchanged; reviewer did not independently rerun them and independently ran only the8 added focus/source controls.",
+    "raw": [
+      {
+        "path": "targeted.tap",
+        "sha256": "44724dd201782c152ed6af5433828d50f91c3912e8bb3128b1293a290a441c5b"
+      },
+      {
+        "path": "presentation-new-checks.json",
+        "sha256": "5fe1446b4c0bfadc03a8d70c7e84fcdb1c69b86fefd42fcf2cf298ebf12a29d3"
+      }
+    ],
+    "yaml": {
+      "errors": 0,
+      "uniqueKeys": true,
+      "parserSha256": "580f571bf063e2256b51b3946a035bc452fc0e22808d5547b198baea39923a32"
+    }
+  },
+  "findings": [],
+  "limits": [
+    "No browser/app/server/clipboard/SDK/native/build/host/CI execution. Actual new DOM group facts, focus ownership, keyboard events/save routing and functional oracles remain runtime gates.",
+    "All Q3 failed driver outcomes stay failed and retained; later driver corrections cannot rewrite them. No claim that Q4 controls passed on a host.",
+    "Writer Q3 platform/route results stay per-platform mixed: Linux root bounded PASS, other known failures remain. No Q4 Writer retry, no fresh #433 acceptance or #435 cause claim.",
+    "Actual original package/module/receipt/dependency paths and guarded source hierarchy are reused unchanged from prior dual-checkout/offline/output reviews; no new install or artifact transfer."
+  ],
+  "reviewerDriverNote": "A preliminary local source-binding check compared Windows CRLF working bytes directly to canonical LF and failed before the eight focus checks; corrected only the own binding comparison to explicit checkout equivalence. Vendored SDK hashes remain exact raw-byte checks.",
+  "cleanup": {
+    "pureCommandsFinished": true,
+    "appBrowserCaptureHostStarted": false
+  }
+}
