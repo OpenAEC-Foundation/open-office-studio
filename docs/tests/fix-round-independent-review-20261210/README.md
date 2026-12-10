@@ -9,3 +9,5 @@ No app, browser, SDK, CI, host, build or native execution occurred. Actual sched
 The later QA-only dual-checkout follow-up6094 is reviewed separately in review-followup-6094. APP remains d4ae;31 targeted source/pure checks and inert tooling imports pass. The original Windows qualifier shell mismatch was corrected with one explicit Bash step. No functional browser or native PASS is inferred.
 
 QA successor41522529 closes two Q2 pre-browser infrastructure failures with strict offline dependencies in a real directory and explicit fresh output-parent creation. Two actual filesystem controls pass; the local installed dependency tree is clean and its tooling imports resolve. Review-followup-415 retains exact source/pure limits; no browser/native result is borrowed.
+
+Q4f311 review is source/pure preparation for Dialog/Paste/Presentation only, with Writer explicitly not retested. The reviewer independently ran33 Node cases plus8 added legacy focus/source controls. All old functional failures remain; no browser, native or issue-level acceptance is inferred. Exact reviewed QA and fixed C1 application hashes are in review-q4-f311/review.json.
