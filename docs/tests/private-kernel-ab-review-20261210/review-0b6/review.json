@@ -1,0 +1,205 @@
+{
+  "schema": "private-kernel-ab-final-narrow-closure-v1",
+  "timestampUtc": "2026-12-10T13:15:39.920Z",
+  "status": "PASS_SOURCE_PURE_AB_PREPARATION_ONLY",
+  "commit": "0b6d98e67f8cd301acc914065d6fa31f2b71a409",
+  "tree": "0ab2676d7479b59c19f579e23bbe627f8a88853e",
+  "parentReview": {
+    "commit": "a4b74fd8bca44977f15b21005c86e0a01f8692a5",
+    "sha256": "dc1817199640851060bbf4455086378528ed3860f22c4acf56bad50b3e7d7640",
+    "preserved": true
+  },
+  "closes": [
+    {
+      "id": "AB-PATH-CLOSURE-1",
+      "result": "PASS_SOURCE_ACTUAL_GUARD",
+      "detail": "All3 outside relationships now require exact parent component .. or .. plus path separator. Actual rejected before-copy cases cover ..receipt and ..target, with internal copyAttempted hardFalse and reviewer copy intercept count0. Additional pure insidecandidate/insidebaseline/same/sibling cases pass."
+    },
+    {
+      "id": "AB-POST-IDENTITY-CLOSURE-2",
+      "result": "PASS_SOURCE_ACTUAL_COMPLETION_TAIL",
+      "detail": "After all variant contexts close, full readMaterializedAB requalifies root receipt/actual metadata/both whole graphs before complete=true, inside the original150s parent clock. Actual production AST completion tail with a failed verifier cannot publish complete. Python audit requires the exact post receipt and baseline/candidate closure hashes."
+    }
+  ],
+  "sourceCodeHashes": [
+    {
+      "path": "scripts/writer-kernel-ab.mjs",
+      "sha256": "1284cefa1a02068f2facf35121e81c50dba398297702d667a82bb049e2473609"
+    },
+    {
+      "path": "scripts/meet-writer-paste-diagnostic.mjs",
+      "sha256": "5e55e42c1fff56a7905c97684d4671e3df28162a81234b6a766289ccf29c148f"
+    },
+    {
+      "path": "scripts/audit-writer-paste-diagnostic.py",
+      "sha256": "e31bba650751cf2d4237e1d531f4baaba84a8fc262843404d607912eb2a3ab96"
+    },
+    {
+      "path": "scripts/writer-ab-own-command.mjs",
+      "sha256": "dd55b5000d4e5dcfd04d999e503c73f08ad3e582d0220012078a81364f8ff131"
+    },
+    {
+      "path": "scripts/writer-ab-profile.mjs",
+      "sha256": "9f25ea460665900f9e0881ddfabe1be3d658d2c6330f546070326a06a1c64619"
+    },
+    {
+      "path": "scripts/run-writer-ab.mjs",
+      "sha256": "8be4b0ecd92a4991c014223403358b491c925e8d06c60bdf77f62e84d06a608e"
+    },
+    {
+      "path": "scripts/writer-ab-guards.test.mjs",
+      "sha256": "969d2e430189105233116ba2c9b1e9dfa2ee0812575566e96aa769505bb6fca0"
+    },
+    {
+      "path": "docs/tests/writer-paste-performance-20261210/AB-PLAN.md",
+      "sha256": "09ae23482d376279fe382668ff0cf5f8529c8f93cc8cb6976fc93e87fe73b66b"
+    },
+    {
+      "path": "docs/tests/writer-paste-performance-20261210/ab-preparation/RECEIPT-CLOSURE.md",
+      "sha256": "f4d3444ba5a2a6c671600dee34ece8c8d7ff86ca5f332b6c27d71387eaacf5f1"
+    },
+    {
+      "path": "docs/tests/writer-paste-performance-20261210/ab-preparation/A4-FOLLOWUP.md",
+      "sha256": "e7d5fc73904aadcc634fbc9f0897e1a82e235fcd8124baec22a5e30c6c91bb03"
+    }
+  ],
+  "unchangedPreviouslyReviewedRuntime": [
+    "scripts/writer-ab-profile.mjs",
+    "scripts/writer-ab-own-command.mjs",
+    "scripts/run-writer-ab.mjs"
+  ],
+  "reusedClosures": [
+    "E7root-authority/fixed1081baseline/2role and complete-receipt joins remain as A4, with final containment correction. Root receipt remains exact4b1f; qualified ZIP/build/kernel bytes are read only.",
+    "Closed canonical/default/unprofiled/history/UTC150s profile, output-cap/owned-child supervisor and actual2WASM-response observer remain byte-identical to A4. Prior4 observer mocks reused after exact module identity check."
+  ],
+  "tests": {
+    "actualGuardControllerCases": 19,
+    "passed": 19,
+    "copyCallsIntercepted": 0,
+    "variantMade": false,
+    "browserStarted": false,
+    "actualNodeChildCases": 4,
+    "ownedNodeChildrenExited": true,
+    "additionalPathCases": [
+      {
+        "name": "receipt inside candidate",
+        "relative": "..receipt.json",
+        "expected": false,
+        "passed": true
+      },
+      {
+        "name": "target inside baseline",
+        "relative": "..target",
+        "expected": false,
+        "passed": true
+      },
+      {
+        "name": "same directory",
+        "relative": "",
+        "expected": false,
+        "passed": true
+      },
+      {
+        "name": "outside sibling",
+        "relative": "..\\baseline",
+        "expected": true,
+        "passed": true
+      }
+    ],
+    "harnessNodeSyntax": 0,
+    "pythonAuditSyntax": {
+      "exitCode": 0,
+      "python": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1203-760-0_26.1203.760.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+      "scope": "ast.parse only; no Pillow/audit/application execution"
+    },
+    "retained": [
+      {
+        "path": "retained/ab-guard-expired-18740.request.json",
+        "bytes": 469,
+        "sha256": "0ad82982530d41313019d5bb900b87dfd8690afe1b515e1fa46710ae5b1c0c1f"
+      },
+      {
+        "path": "retained/ab-guard-incomplete-18740.json",
+        "bytes": 18,
+        "sha256": "484d6acf1a08b7b0f196ad73f7f2bddfb98d5ab86e9318d63c6bb717dc8b85a4"
+      },
+      {
+        "path": "retained/ab-guard-tests-18740.json",
+        "bytes": 2107,
+        "sha256": "f165bd18307eaeb4b8f9e0fc28c4c5287d21bd9e02968901d024509ba32ddc76"
+      },
+      {
+        "path": "retained/ab-own-child-normal-18740.json",
+        "bytes": 545,
+        "sha256": "0a9843fa9f3fca6a00e3a6577834e63a7caf3d811989eb41ac8b1a3598d7c1ff"
+      },
+      {
+        "path": "retained/ab-own-child-normal-18740.json.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "retained/ab-own-child-normal-18740.json.stdout",
+        "bytes": 2,
+        "sha256": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df"
+      },
+      {
+        "path": "retained/ab-own-child-output-cap-18740.json",
+        "bytes": 856,
+        "sha256": "cf927ab1228a02f9e6486bc90e0a762db0f7372dce47e78a3a0a3c84af9fedb6"
+      },
+      {
+        "path": "retained/ab-own-child-output-cap-18740.json.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "retained/ab-own-child-output-cap-18740.json.stdout",
+        "bytes": 1024,
+        "sha256": "49abd65bbf7f7e40c7055093ed2e3fd75f2f602f2c5fcf955c213e3135eb03f7"
+      },
+      {
+        "path": "retained/ab-own-child-stderr-cap-18740.json",
+        "bytes": 857,
+        "sha256": "91bd430e04dcf17c29c6ad6a1cea35d1cbf89c651bd4fbefd42635f07885f4b3"
+      },
+      {
+        "path": "retained/ab-own-child-stderr-cap-18740.json.stderr",
+        "bytes": 1024,
+        "sha256": "49abd65bbf7f7e40c7055093ed2e3fd75f2f602f2c5fcf955c213e3135eb03f7"
+      },
+      {
+        "path": "retained/ab-own-child-stderr-cap-18740.json.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "retained/ab-own-child-timeout-18740.json",
+        "bytes": 881,
+        "sha256": "fa0b6d8376ddca577a0ffe99aabd1624c6918ce93bb896c60f4f780b354beada"
+      },
+      {
+        "path": "retained/ab-own-child-timeout-18740.json.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "retained/ab-own-child-timeout-18740.json.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "findings": [],
+  "limits": [
+    "SOURCE/PURE preparation PASS only. No successful materialization, app/preview/browser/SDK/WASM/native/build/GET/network or actual A/B measurement executed by reviewer.",
+    "Real producer/tests/ABI qualification belongs to root and was reused via exact retained receipt; not re-executed. App speedup remains NOT MEASURED.",
+    "Actual first complete candidate copy, response availability, focus/clipboard/SaveAs/history/fresh-context, snapshots and cleanup must still pass under one root allocation of one A/B pair, at most150seconds per run and fixed explicit UTC expiry.",
+    "Node controller fixtures are synthetic owned processes, not proof of actual browser cleanup. Snapshot/output code hashes are exact canonical Git; review runner prevented copy."
+  ],
+  "cleanup": {
+    "pureCommandsComplete": true,
+    "ownedNodeFixturesExited": true,
+    "appBrowserCaptureHostResourcesStarted": false
+  }
+}
