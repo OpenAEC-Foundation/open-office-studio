@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readFile } from 'node:fs/promises';
-import { spawnSync } from 'node:child_process';
+import { readFile, writeFile, mkdir, mkdtemp, rm, realpath } from 'node:fs/promises';
+import { spawnSync, execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { APP, TREE, CASE_IDS, validateSource, requireFutureBinding, errorEvidence } from './contract.mjs';
+import { APP, TREE, CASE_IDS, validateSource, requireFutureBinding, errorEvidence, qualifyCurrentHead, git } from './contract.mjs';
 import { parseCLI, validateRunRequest } from './entry.mjs';
 import { expectedNext, installNetworkBoundary } from './browser-cases.mjs';
 
@@ -106,4 +108,41 @@ test('original error identity, message and exact stack survive serializable evid
   assert.equal(detail.message, original.message);
   assert.equal(detail.stack, original.stack);
   assert.deepEqual(errorEvidence('not-an-Error'), { string: 'not-an-Error', name: null, message: null, stack: null });
+});
+test('real Git history: unrelated combined delta stays DISABLED; all 18 relevant mutations fail', async () => {
+  const temporary = await mkdtemp(join(tmpdir(), 'dialog-keyboard-history-'));
+  const readGit = (...args) => execFileSync('git', ['-c', `safe.directory=${temporary}`, '-c', 'user.name=Dialog QA synthetic', '-c', 'user.email=synthetic@example.invalid', '-c', 'commit.gpgsign=false', '-c', 'core.autocrlf=false', ...args], { cwd: temporary, stdio: ['ignore', 'pipe', 'pipe'] });
+  try {
+    readGit('init');
+    for (const file of contract.files) {
+      const path = join(temporary, file.path);
+      await mkdir(dirname(path), { recursive: true });
+      await writeFile(path, git('show', `${APP}:${file.path}`));
+    }
+    readGit('add', '.'); readGit('commit', '-m', 'Synthetic canonical dialog fixture history');
+    const baseline = qualifyCurrentHead(contract, readGit);
+    await writeFile(join(temporary, 'src/unrelated-combined-qa-fixture.ts'), '// Synthetic unrelated product delta, not real product code.\n');
+    readGit('add', '.'); readGit('commit', '-m', 'Synthetic authorized unrelated combined change');
+    const combined = qualifyCurrentHead(contract, readGit);
+    assert.notEqual(combined.compatibleHead, baseline.compatibleHead);
+    assert.notEqual(combined.compatibleTree, baseline.compatibleTree);
+    assert.equal(requireFutureBinding(disabled).status, 'DISABLED');
+    for (const file of contract.files) {
+      const path = join(temporary, file.path), original = await readFile(path);
+      await writeFile(path, Buffer.concat([original, Buffer.from('\nRELEVANT_SYNTHETIC_MUTATION\n')]));
+      assert.throws(() => qualifyCurrentHead(contract, readGit), undefined, `Unstaged ${file.path}`);
+      readGit('add', file.path);
+      assert.throws(() => qualifyCurrentHead(contract, readGit), undefined, `Staged ${file.path}`);
+      readGit('commit', '-m', `Synthetic relevant mutation ${file.path}`);
+      assert.throws(() => qualifyCurrentHead(contract, readGit), undefined, `Committed ${file.path}`);
+      await writeFile(path, original); readGit('add', file.path); readGit('commit', '-m', `Restore synthetic canonical ${file.path}`);
+    }
+    assert(qualifyCurrentHead(contract, readGit).compatibleHead);
+  } finally {
+    // Verify the exact owned mkdtemp directory before recursive removal on Windows.
+    const resolved = await realpath(temporary), parent = await realpath(tmpdir());
+    assert.equal(dirname(resolved), parent);
+    assert(basename(resolved).startsWith('dialog-keyboard-history-'));
+    await rm(resolved, { recursive: true, force: true });
+  }
 });

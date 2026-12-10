@@ -60,7 +60,12 @@ node --test qa/dialog-keyboard-20261210/contract.checks.mjs
 node qa/dialog-keyboard-20261210/entry.mjs
 ```
 
-The default entry validates source and the committed **disabled** request. There
+The default entry validates the baseline provenance and all 18 relevant blobs
+at the actual current HEAD, and rejects staged/unstaged changes to those files.
+It reports `compatibleHead`/`compatibleTree` separately from baseline
+`appCommit`/`appTree`. Unrelated combined-candidate product changes do not
+invalidate this limited source compatibility result or enable execution.
+The committed request remains **disabled**. There
 is no automatic execution, CI workflow or generated live authority.
 
 After integration review, root supplies an absolute `.local` request path, one
@@ -97,10 +102,13 @@ the outer `finally`. There is no local CUA/recording session to dispose.
 
 ## Verified now / still pending
 
-Thirteen Node tests passed on Windows: canonical bindings, disabled entry, source
+Fourteen Node tests passed on Windows: canonical bindings, disabled entry, source
 tampering/duplicates, explicit CLI, supported routes, absolute deadline clipping,
 rights/path/hash/expired-budget negatives, direct hard-stop enforcement, bounded
-ring arithmetic, fake HTTP/WS policy/availability and exact error-stack retention. These
+ring arithmetic, fake HTTP/WS policy/availability and exact error-stack retention.
+A temporary real Git history verifies an unrelated combined change is compatible
+while each of the 18 relevant files is refused when modified, staged or committed;
+its owned temporary directory is checked before cleanup. These
 are static/pure checks, **not UI acceptance**. Existing Vitest focus/stack suites
 have been read but not rerun in this dependency-free worktree. Linux local test
 environment and actual Chromium browser cases are not run here.

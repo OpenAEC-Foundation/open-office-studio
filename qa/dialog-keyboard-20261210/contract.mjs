@@ -48,11 +48,22 @@ export function requireFutureBinding(request) {
   return { status: 'DISABLED', browser: 'NOTRUN', native: 'NOTRUN' };
 }
 
+export function qualifyCurrentHead(contract, readGit = git) {
+  const head = readGit('rev-parse', 'HEAD').toString().trim();
+  const tree = readGit('rev-parse', `${head}^{tree}`).toString().trim();
+  assert.match(head, /^[a-f0-9]{40}$/);
+  assert.match(tree, /^[a-f0-9]{40}$/);
+  validateSource(contract, path => readGit('show', `${head}:${path}`));
+  // HEAD compatibility alone cannot hide staged/unstaged edits to a relevant file.
+  assert.equal(readGit('diff', '--name-only', head, '--', ...contract.files.map(f => f.path)).toString().trim(), '', 'Relevant dialog/fixture working bytes changed');
+  return { compatibleHead: head, compatibleTree: tree };
+}
+
 export async function inspectPreparation() {
   const contract = JSON.parse(await readFile(new URL('./source-contract.json', import.meta.url)));
   const request = JSON.parse(await readFile(new URL('./request.disabled.json', import.meta.url)));
   assert.equal(git('rev-parse', `${APP}^{tree}`).toString().trim(), TREE);
   validateSource(contract);
-  assert.equal(git('diff', '--name-only', APP, '--', 'src', 'public/templates').toString().trim(), '', 'Product/fixture changes forbidden in this QA checkout');
-  return { ...requireFutureBinding(request), appCommit: APP, sourceFiles: contract.files.length };
+  const current = qualifyCurrentHead(contract);
+  return { ...requireFutureBinding(request), appCommit: APP, appTree: TREE, ...current, sourceFiles: contract.files.length };
 }
