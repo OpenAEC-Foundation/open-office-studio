@@ -1,0 +1,110 @@
+import pathlib,json,subprocess,hashlib,zipfile,xml.etree.ElementTree as ET,decimal,re,datetime
+ROOT=pathlib.Path('C:/Users/alper/Desktop/Documents/ChatGPT/code slaafjes')
+E=ROOT/'.local/native-fixes-d4ae9aeb-20261210';P=ROOT/'.local/testbuild-d4ae9aeb-20261210';M=ROOT/'.local/fix-round-20261210/monitor/48520507938'
+OUT=pathlib.Path('docs/tests/2026-12-10-434-windows-native-independent');RAW=OUT/'raw';RAW.mkdir(parents=True,exist_ok=True)
+C='d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c';TREE='90c6b16b8f63476bc761d431478e44e867229948'
+sha=lambda b:hashlib.sha256(b).hexdigest();load=lambda p:json.loads(pathlib.Path(p).read_bytes())
+manifest=[]
+def retain(source,name):
+ b=source.read_bytes();dest=RAW/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
+ assert dest.read_bytes()==b
+ manifest.append({'sourcePath':str(source),'retainedPath':'raw/'+name,'bytes':len(b),'sha256':sha(b)})
+ return b
+# Keep raw text exactly, including original line endings, when Git records it.
+(OUT/'.gitattributes').write_bytes(b'raw/** -text\n')
+index=load(E/'evidence-files.json');assert len(index)==len({r['name'] for r in index})
+for r in index:assert pathlib.PurePath(r['name']).name==r['name'] and ':'not in r['name']
+byname={r['name']:r for r in index}
+names=['TESTVERSLAG.md','results.json','input-manifest.json','large.ods','large.odp']
+names += [f'{ext}-{stage}-ui.txt' for ext in ['ods','odp'] for stage in ['open','saveas','saved','reopen']]
+names += ['ods-safe-copy.xlsx','odp-safe-copy.pptx','ods-save-audit.json','odp-save-audit.json']
+for name in names:
+ b=retain(E/name,'native/'+name);r=byname[name];assert len(b)==r['bytes'] and sha(b)==r['sha256'],name
+retain(E/'evidence-files.json','native/evidence-files.json')
+for name in ['manifest.json','package-report.json','LEESMIJ.txt']:retain(P/name,'package/'+name)
+for name in ['run.json','jobs.json','artifacts.json']:retain(M/name,'monitor/'+name)
+results=load(E/'results.json');inputs=load(E/'input-manifest.json');package=load(P/'manifest.json');report=load(P/'package-report.json')
+assert results['application']==inputs['application']==package['source']==C
+assert results['tree']==inputs['tree']==package['tree']==TREE
+assert subprocess.check_output(['git','rev-parse',C+'^{tree}'],text=True).strip()==TREE
+run=load(M/'run.json');jobs=load(M/'jobs.json')['jobs'];arts=load(M/'artifacts.json')['artifacts']
+assert run['id']==48520507938 and run['head_sha']==C and run['run_attempt']==1
+win=next(j for j in jobs if j['id']==149061756748)
+assert (win['head_sha'],win['run_attempt'],win['status'],win['conclusion'])==(C,1,'completed','success')
+artifact=next(a for a in arts if a['id']==package['artifact'])
+assert artifact['id']==16393766102 and artifact['name']=='open-office-studio-Windows'
+assert artifact['size_in_bytes']==74188811 and artifact['digest']=='sha256:5033332bed914496d61932ae5d7856ad2b1c74c2b2391b99bad9af6c7d9e5f3b'
+assert package['run']==run['id'] and package['attempt']==1 and package['windowsJob']==win['id']
+assert report['platform']=='windows' and report['versie']=='2026.50.1' and len(report['pakketten'])==1
+member=report['pakketten'][0]
+assert member['naam']=='Open Office Studio_2026.50.1_x64-setup.exe'
+assert member['bytes']==package['installerBytes']==74182537
+assert member['sha256']==package['installerSHA256']=='08881e9259a8a84a5b9028fe1dd9845760ee0f0e2c0a84b74c717d7b0b9f0e3c'
+assert package['actualAuthenticode']=='NotSigned'
+assert package['installedSHA256']=='c17c0c4fdbe77505832d0e91a11859b19d7157bb7acf8ba062edd0fc1833a8bd' and package['installedBytes']==85120512
+assert pathlib.PureWindowsPath(package['installedEXE']).parts[-2:] == ('2026-12-10-d4ae9aeb','open-office-studio.exe')
+sources=[]
+for path in ['src/import/odfverlies.ts','src/import/openen.ts']+['src/i18n/locales/'+x+'/import.json' for x in ['de','en','es','fr','it','lo','nl','pt-BR','zh-CN']]:
+ b=subprocess.check_output(['git','show',C+':'+path]);assert b==subprocess.check_output(['git','show','e3b6c753:'+path]);sources.append({'path':path,'canonicalGitSha256':sha(b),'equalReviewed434Product':True})
+data=[];ui=[]
+for ext,part,outname,kind in [('ods','META-INF/manifest.xml','ods-safe-copy.xlsx','xlsx'),('odp','styles.xml','odp-safe-copy.pptx','pptx')]:
+ path=E/('large.'+ext);b=path.read_bytes();initial=next(i for i in inputs['inputs'] if i['name']==path.name)
+ assert sha(b)==initial['sha256'] and len(b)==initial['bytes']
+ assert path.stat().st_mtime_ns==initial['mtimeNs']
+ source=subprocess.check_output(['git','show',C+':src/import/fixtures/odf-inspection-434/'+path.name]);assert source==b
+ with zipfile.ZipFile(path) as z:
+  assert z.testzip() is None and z.getinfo(part).file_size==4194305
+  for name in z.namelist():
+   if name.endswith('.xml'):ET.fromstring(z.read(name))
+ audit=load(E/(ext+'-save-audit.json'));assert audit['sourceSHAUnchanged'] and audit['sourceMtimeUnchanged']
+ out=E/outname;assert sha(out.read_bytes())==audit['outputSHA256']
+ with zipfile.ZipFile(out) as z:
+  assert z.testzip() is None
+  if ext=='ods':
+   root=ET.fromstring(z.read('xl/worksheets/sheet1.xml'));ns='{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
+   cell=root.find('.//'+ns+'c[@r="A1"]');assert cell is not None and cell.attrib.get('t','n')=='n'
+   value=cell.find(ns+'v');assert value is not None and decimal.Decimal(value.text)==42
+   assert cell.find(ns+'f') is None
+   content={'cell':'A1','numericValue':'42','formula':None}
+  else:
+   slides=[n for n in z.namelist() if re.fullmatch(r'ppt/slides/slide\d+\.xml',n)];assert len(slides)==1
+   root=ET.fromstring(z.read(slides[0]));text=''.join(e.text or '' for e in root.findall('.//{http://schemas.openxmlformats.org/drawingml/2006/main}t'))
+   assert text=='Preserve masters';content={'slideCount':1,'slideText':text}
+ texts={stage:(E/f'{ext}-{stage}-ui.txt').read_text(encoding='utf-8-sig') for stage in ['open','saveas','saved','reopen']}
+ assert f'Untitled 1.{kind}' in texts['open']
+ assert f'Converted to an editable .{kind} copy; the original is preserved.' in texts['open']
+ assert 'window (dialog) Save as' in texts['saveas'] and f'File name .{kind} Value: Untitled 1' in texts['saveas']
+ assert outname in texts['saved'] and 'Saved: ' in texts['saved']
+ assert outname in texts['reopen'] and 'http://tauri.localhost/'in texts['reopen']
+ assert ('A1, 42, selected' if ext=='ods' else '1. Preserve masters') in texts['reopen']
+ ui.append({'format':ext,'untitledAndCopyNotice':True,'SaveAsDialogAndSuggestedExtension':kind,'savedOwnNameAndNativeReopenUIReadback':outname,'UIHasNoPID':all(not re.search(r'\b(?:26168|21460)\b',x) for x in texts.values()),'nativeInputActionTraceRetained':False})
+ data.append({'format':ext,'sourceBytes':len(b),'sourceSha256':sha(b),'fixtureGitBytesExactC1':True,'metadataPart':part,'metadataBytes':4194305,'sourceCRCAndXMLWellFormed':True,'initialAndCurrentSourceMtimeNs':initial['mtimeNs'],'sourceHashAndMtimeStillUnchanged':True,'outputBytes':out.stat().st_size,'outputSha256':sha(out.read_bytes()),'outputCRCAndIndependentXML':'PASS',**content})
+life=results['lifecycle'];assert life['firstPID']==26168 and life['reopenPID']==21460 and life['firstPID']!=life['reopenPID']
+assert all(life[k] is True for k in ['normalFirstExitVerified','normalFinalExitVerified','appWindowAbsent','kernelResetConfirmed'])
+assert life['borderDisappearanceIndependentlyConfirmed'] is False
+assert results['windows']['issue433']['status']=='BLOCKED_ON_ORDINARY_RICH_CONTROL'
+(OUT/'source-bindings.json').write_bytes((json.dumps(sources,indent=2)+'\n').encode())
+(OUT/'content-audit.json').write_bytes((json.dumps(data,indent=2)+'\n').encode())
+(OUT/'ui-readback-audit.json').write_bytes((json.dumps(ui,indent=2)+'\n').encode())
+(OUT/'raw-manifest.json').write_bytes((json.dumps(manifest,indent=2)+'\n').encode())
+review={'status':'PASS_BOUNDED_SOURCE_COPY_CONTENT_AUDIT_WITH_ATTESTED_LIFECYCLE','issue':434,'reviewedUtc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source':C,'tree':TREE,'version':'2026.50.1','platform':'NativeWindows Suite','sourceBindings':'All11 productioninputs byte-identical to reviewed e3b6; historical fixtures exact C1Gitbytes.','content':data,'uiReadback':ui,
+'packageBoundary':{'run':run['id'],'runOverallConclusion':run['conclusion'],'windowsJob':win['id'],'windowsJobConclusion':win['conclusion'],'artifact':artifact,'installer':member,'installedOwnerReceipt':{'path':package['installedEXE'],'bytes':package['installedBytes'],'sha256':package['installedSHA256'],'Authenticode':'NotSigned'},'qualification':'Reuse owner-qualified complete archive/NSIS/install receipt and retained official APIs. No largeZIP/NSIS/installedEXE was downloaded, rehashed, extracted or executed by this reviewer. No independently retained NSISpayload==installedPE join is supplied in these allowed manifests. Not a signed release acceptance.'},
+'lifecycle':{'reported':life,'qualification':'PID26168 to21460/normalexit/reset are tester attestations in results.json and TESTVERSLAG.md. Retained UI dumps have no PID/birth/exit0/launcher receipts. This audit confirms consistency and distinct stated PIDs, not independently verified OSprocess lifecycle or own-process cleanup. No current process query/capture made.'},
+'sourceSafety':'Both actual retained sourcefiles still match initial bytes/SHA/mtime; independently parsed saved copies contain42 andPreserve masters. UIstates show detached untitledcopies, SaveAsproposal, separate named outputs and reopened content. Native input ordering and CtrlS delivery rely on tester report; individual input-event traces are not retained.',
+'excluded433':{'status':'BLOCKED_ON_ORDINARY_RICH_CONTROL','qualification':'Only existing results/TESTVERSLAG summary retained. No clipboard outputs/source files audited. Fastkeys/Undo/Redo remain NOTRUN; no causal433fix failure inferred.'},
+'limits':['Scope is source/copy safety for two4MiB+1 fixtures, not chart/master preservation, allODFvariants or fullfidelity.','No independent original PNG review: only retained native accessibility-text states are supplied in allowed evidence.','The installed app source/package identity is owner-attested by manifest/API linkage; no independent executable payload extraction repeated.','Overall producer run is failure despite successful Windowsjob; no wholecandidate/platform matrix acceptance.','No GUI/browser/nativehost/SDK/CI/download/API mutation/product change/mainmerge/tag/publication.'],
+'cleanup':'Reviewer used only local source/JSON/XML/hash/file operations; all own CLIhelpers ended, no GUI/capture/runtime/watch started.'}
+(OUT/'review.json').write_bytes((json.dumps(review,indent=2,ensure_ascii=False)+'\n').encode())
+(OUT/'README.md').write_bytes('''# Independent native Windows evidence intake — #434 / C1
+
+Bounded content/source-safety audit PASS on C1 d4ae9aeb / 2026.50.1. Both exact4MiB+1 input fixtures still have their original hashes and modification times. Independently parsed saved copies contain numeric XLSX A1=42 and the PPTX text Preserve masters. Retained native accessibility snapshots show Untitled copies, Save as with the OOXML extension, saved output names and reopened content.
+
+PID26168→21460, normal exits and capture reset are tester attestations, not independently reconstructable process receipts. The text snapshots do not contain PID/birth/exit0 evidence. Package provenance reuses the owner-qualified unsigned installer/install manifest and official local APIs; no installer/executable download or second extraction was performed. No independent payload-to-installed executable join is supplied here.
+
+The Windows producer job succeeded; the complete producer run is failure. The separate #433 ordinary rich-control failure stays blocked, with fastkeys/Undo/Redo not run. No wholecandidate release approval, chart/master fidelity, actual image review or new native execution is implied.
+
+Raw relevant bytes are preserved under raw/ with -text Git attributes. raw-manifest.json binds original paths, sizes and hashes. See review.json for exact qualifications.
+'''.encode())
+index=[{'path':str(p.relative_to(OUT)).replace('\\','/'),'bytes':p.stat().st_size,'sha256':sha(p.read_bytes())} for p in sorted(OUT.rglob('*')) if p.is_file() and p.name!='index.json']
+(OUT/'index.json').write_bytes((json.dumps(index,indent=2)+'\n').encode())
+print(json.dumps({'status':review['status'],'selectedRawFiles':len(manifest),'resultSha256':sha((OUT/'review.json').read_bytes()),'indexSha256':sha((OUT/'index.json').read_bytes())}))
