@@ -1,0 +1,200 @@
+{
+  "status": "PASS_BOUNDED_PR438_WRITER437_LINUX_EVIDENCE_WITH_LIMITS",
+  "applicationSource": "06463900c679f0c2780006999f639f19dbdde215",
+  "applicationTree": "1a641900267f261000bb933d31d55b801e47613c",
+  "version": "2026.50.1",
+  "run": 48549927321,
+  "attempt": 1,
+  "linuxJob": 149163891544,
+  "originalJobConclusion": "success",
+  "newExecution": false,
+  "newDownload": false,
+  "installerDownloaded": false,
+  "wholeArchives": [
+    {
+      "label": "native",
+      "artifact": 16410405891,
+      "bytes": 1242207,
+      "sha256": "64227ff020934135e6c67d752ee45feb63e186f5182e3fea65ff4d2cd64b59e6",
+      "createdAt": "2026-12-10T13:17:12Z",
+      "expiresAt": "2027-03-10T12:51:18Z"
+    },
+    {
+      "label": "package-report",
+      "artifact": 16409871302,
+      "bytes": 693,
+      "sha256": "5da36a567159f85bf74e4708203533c4ddab9779f217c9681f5a8c272d8a7dc4",
+      "createdAt": "2026-12-10T13:14:57Z",
+      "expiresAt": "2027-03-10T12:51:18Z"
+    }
+  ],
+  "steps": [
+    {
+      "number": 19,
+      "name": "Build the native OpenDocument test adapter",
+      "conclusion": "success",
+      "started_at": "2026-12-10T12:52:24Z",
+      "completed_at": "2026-12-10T12:53:02Z"
+    },
+    {
+      "number": 20,
+      "name": "Run editor tests including native OpenDocument round trips",
+      "conclusion": "success",
+      "started_at": "2026-12-10T12:53:02Z",
+      "completed_at": "2026-12-10T12:58:00Z"
+    },
+    {
+      "number": 24,
+      "name": "Check Database Studio parser and native core",
+      "conclusion": "success",
+      "started_at": "2026-12-10T12:58:07Z",
+      "completed_at": "2026-12-10T13:00:37Z"
+    },
+    {
+      "number": 35,
+      "name": "Native document-link path regressions",
+      "conclusion": "success",
+      "started_at": "2026-12-10T13:13:13Z",
+      "completed_at": "2026-12-10T13:14:37Z"
+    },
+    {
+      "number": 42,
+      "name": "Bestanden native via macOS openen bij starten en in de draaiende app",
+      "conclusion": "skipped",
+      "started_at": "2026-12-10T13:14:47Z",
+      "completed_at": "2026-12-10T13:14:47Z"
+    },
+    {
+      "number": 47,
+      "name": "Native Linux Writer edit, save and full application reopen",
+      "conclusion": "success",
+      "started_at": "2026-12-10T13:14:57Z",
+      "completed_at": "2026-12-10T13:15:48Z"
+    },
+    {
+      "number": 48,
+      "name": "Check native Presentation title saves and Writer first paint",
+      "conclusion": "success",
+      "started_at": "2026-12-10T13:15:48Z",
+      "completed_at": "2026-12-10T13:17:00Z"
+    },
+    {
+      "number": 49,
+      "name": "Verify the installed Office MCP server",
+      "conclusion": "success",
+      "started_at": "2026-12-10T13:17:00Z",
+      "completed_at": "2026-12-10T13:17:11Z"
+    },
+    {
+      "number": 50,
+      "name": "Preserve actual native Linux roundtrip proof",
+      "conclusion": "success",
+      "started_at": "2026-12-10T13:17:11Z",
+      "completed_at": "2026-12-10T13:17:12Z"
+    }
+  ],
+  "newWriterSourceCores": [
+    {
+      "path": "vendor/tekstengine/docx_edit_bg.wasm",
+      "bytes": 24563803,
+      "sha256": "1db32dd84eeae175faba0d3c8cf7b417548bcabb9eff658b4c12161a70336ae1",
+      "independentlyChecked": "local source bytes equal immutable Git blob and metadata",
+      "installedEmbeddedWasmHash": "NOT_INDEPENDENTLY_EXTRACTED"
+    },
+    {
+      "path": "vendor/tekstengine/docx_layout_bg.wasm",
+      "bytes": 4373500,
+      "sha256": "f561f484eae3b4a02f39fb3df7b389c7ca15ba30625a414ab1cd6572dbfdfc81",
+      "independentlyChecked": "local source bytes equal immutable Git blob and metadata",
+      "installedEmbeddedWasmHash": "NOT_INDEPENDENTLY_EXTRACTED"
+    }
+  ],
+  "otherCoreProof": "127 Rust/ABI checks separately qualified by the integrator; not rerun or borrowed as this native audit",
+  "packageReport": {
+    "platform": "linux",
+    "programma": "open-office-studio",
+    "versie": "2026.50.1",
+    "pakketten": [
+      {
+        "naam": "Open Office Studio_2026.50.1_amd64.deb",
+        "bytes": 74326568,
+        "sha256": "e7f1a48badc4df9ee736469f586220c0cc90743a66d7609b1c89e4cac1df77df",
+        "controles": [
+          "DEB-versie en architectuur",
+          "runtime-afhankelijkheden opgegeven",
+          "ELF x64 en bibliotheken gevonden",
+          "snelkoppeling en pictogram aanwezig",
+          "bestandskoppelingen (MimeType, Exec %F, MIME-pakket)",
+          "zonder geneste LibreOffice-installatie"
+        ]
+      },
+      {
+        "naam": "Open Office Studio_2026.50.1_amd64.AppImage",
+        "bytes": 152312312,
+        "sha256": "ab055daf07c555e89ee049c8b7da969fd981f8e2d215280c91517b054f9cfd21",
+        "controles": [
+          "AppImage type 2",
+          "SquashFS volledig uitgepakt",
+          "AppRun uitvoerbaar",
+          "ELF x64 en bibliotheken gevonden",
+          "snelkoppeling en pictogram aanwezig",
+          "zonder geneste LibreOffice-installatie"
+        ]
+      }
+    ],
+    "installatie_en_native_bediening": "niet_gecontroleerd"
+  },
+  "writer": {
+    "reported": "passed",
+    "savedBytes": 36898,
+    "savedSha256": "44f15846ed38d242b2873a32949156adef441ae7ec70d42c839581c156bfd24f",
+    "independentXmlSha256": "dcda4c6960b3bfb165b13d9c342c6e8ac408c5b8ae4ed5b242a549c0c2d11923",
+    "xmlParts": 16,
+    "bodyParagraphs": [
+      "NATIVE_LINUX_SAVED_MARKER Synthetic native Linux document."
+    ],
+    "packagedAndInstalledElfSha256": "b71661d7bbe7387a8e3e95da9c8c79a743a0269e87aae872cf0d43c8220d0f5a",
+    "normalUiWaitZero": "NOT_PROVEN"
+  },
+  "batch": {
+    "overall": true,
+    "pptxOrdinaryRounds": 3,
+    "injectedRetryControls": 2,
+    "sectionTheme": "recorded-pass",
+    "docxReadability": {
+      "open-eerste": true,
+      "open-seconden": 1.59,
+      "heropen-eerste": true,
+      "heropen-seconden": 0.86
+    },
+    "odtReadability": {
+      "open-eerste": true,
+      "open-seconden": 0.75,
+      "heropen-eerste": false,
+      "heropen-seconden": 1.53
+    },
+    "spreadsheet": {
+      "laatsteCel": "H20",
+      "rasterHeropend": true
+    },
+    "rawBatchOutputPackagesRetained": false
+  },
+  "mcp": {
+    "status": "RECORDED_CI_STEP_SUCCESS_AND_PINNED_SCRIPT",
+    "rawJobLogAvailable": false,
+    "rawProtocolTranscriptRetained": false,
+    "saveReopenTested": false
+  },
+  "retainedOfficeFiles": [
+    "native-linux-basis/Native Linux roundtrip.docx"
+  ],
+  "sourceFilesQualified": 12,
+  "limits": [
+    "Native installed-DEB smoke, not the #437 large-paste/performance A/B acceptance",
+    "Source WASMs independently hashed; embedded installed WASM bytes not independently extracted from the metadata-only Office package",
+    "Only Writer DOCX retained for independent output XML audit",
+    "No job log was supplied or fetched; MCP has selected step status/source evidence only",
+    "No normal UI quit/actual wait0/noSignal receipts retained",
+    "No C1/0be/PasteSpecial result borrowed for this new runtime; no broad release or other-platform acceptance"
+  ]
+}
