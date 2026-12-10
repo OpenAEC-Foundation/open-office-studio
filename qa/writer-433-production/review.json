@@ -1,0 +1,90 @@
+{
+  "issue": 433,
+  "applicationBase": "ba7df995831e25f3cce9d7881062e13718dbddc3",
+  "baseTree": "a7c901fc4462c70667e40012f157b606eccea3c0",
+  "productCommit": "068b8595ad291364f285eaeb7f7c975a728374c0",
+  "productTree": "db1e672a1ee6e9af9029ed57224e2a15c7915da2",
+  "version": "2026.50.1",
+  "files": {
+    "src/tekst/bewerken/TekstBewerken.tsx": {
+      "blob": "fbcca7be935082c4b2623cd1b57c3f1122b2325c",
+      "canonicalSha256": "9a31d904b3dc3109ed9ad01b5ad1dd795162ab1f9ab97f9c12eacf8bdad7d2f7",
+      "workingSha256": "ad05fddd665dc3e4098a756ed88c0a93ac160e0ae170a537ad8b22d205d032d8"
+    },
+    "src/tekst/bewerken/plakintentie.test.ts": {
+      "blob": "e5a5f74f74e30537c9d6fc3fab7b6eb268cedd98",
+      "canonicalSha256": "d1fe6731695b7d0725f4ac1dc715b15bddcf93d320083a68e5a153dfa8f1d8d0",
+      "workingSha256": "d1fe6731695b7d0725f4ac1dc715b15bddcf93d320083a68e5a153dfa8f1d8d0"
+    }
+  },
+  "runs": {
+    "before": {
+      "total": 16,
+      "passed": 3,
+      "failed": 13,
+      "skipped": 0,
+      "rawSha256": "ee0e9c0bf983c8454d446c224436c344845b7181a9813d634d6e6b4b0a2b4ad1"
+    },
+    "after": {
+      "total": 16,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "rawSha256": "b0adf508c6097f36a0ec8f2eeb9ddee7fdc6236d65d2fcd80d70890316a45279"
+    },
+    "targeted": {
+      "total": 79,
+      "passed": 79,
+      "failed": 0,
+      "skipped": 0,
+      "rawSha256": "92c4dc50e6b1c4cfb0b7f57bc146b1786fde09fec81ca15bae28ba2aad257bd7"
+    },
+    "fixed-pin": {
+      "total": 16,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "rawSha256": "9cfb83f19e0f48b50906c63c284b05712d139024a828a772cf3ef8ba926a7b0c"
+    }
+  },
+  "typescript": {
+    "result": "PASS",
+    "command": "pnpm exec tsc --noEmit --pretty false",
+    "observedExitCode": 0,
+    "priorTestOnlyTypeError": "MIME fixture union required Record<string,string>[] annotation; corrected without changing emitted test JavaScript",
+    "testJavaScriptUnchanged": true,
+    "emittedTestSha256": "97c333a5ddee1de84e795171e2ee0c131d50b704b94f5232d7e80837eecc11ab"
+  },
+  "browserConsumer": {
+    "executionApproved": false,
+    "functionalResult": "NOT_RUN",
+    "oracleChecks": 8,
+    "mode": "Real browser Clipboard API only on root-allocated isolated CI; caller supplies exact combined-production receipt/inventory/parent watchdog"
+  },
+  "host": {
+    "platform": "win32",
+    "node": "v24.22.3",
+    "linux": "NOT_RUN: WSL is not installed",
+    "macOS": "NOT_RUN",
+    "native": "NOT_RUN"
+  },
+  "dependencies": {
+    "command": "pnpm install --offline --frozen-lockfile --ignore-scripts",
+    "reused": 298,
+    "downloaded": 0,
+    "lockGitBlob": "020d691135bbf71ce4fa9e380c2f667bee408f6d"
+  },
+  "cleanup": {
+    "localBrowserStarted": false,
+    "systemClipboardTouched": false,
+    "screenRecordingStarted": false,
+    "appServerStarted": false,
+    "ownCommandSessionsExited": true,
+    "helperProcessInventory": "Not claimed; no application, browser, server or capture was started"
+  },
+  "limits": [
+    "Product fix/source regression is ready for independent review, not cross-platform/native/browser acceptance.",
+    "Root owns issue #433/intake/CI/platform allocation; no PR/main/tag/publication or other fix by this author.",
+    "Original ba7 source/native failure evidence retained separately."
+  ]
+}
