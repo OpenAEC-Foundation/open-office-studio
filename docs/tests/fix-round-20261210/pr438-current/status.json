@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 6,
+  "date": "2026-12-10",
+  "status": "ACTIVE: #434 merged; #437 PR438 all project checks green, actual app A/B allocation2 released",
+  "main": {
+    "branch": "main",
+    "commit": "9d58401a8ea582a8c2dfdbc80e4e46a966bb2d23",
+    "tree": "388f49ab8f8e81bbc7f34a009fbb5ee928d79ff1",
+    "mergedPR": 436,
+    "testedHead": "0be1dd258d75c10cc030fa4bc3d7ecc304bc0300",
+    "sourceTreeIdentity": "exact",
+    "mainReadbackVerified": true
+  },
+  "preview": {
+    "branch": "codex/integration-fixes-20261210",
+    "commit": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+    "tree": "90c6b16b8f63476bc761d431478e44e867229948",
+    "unmergedIssues": [
+      433,
+      435
+    ],
+    "qaSource": "c03d4c008304906f4724fe1d7f3db09f8d2b2b78",
+    "qaRun": 48538802942,
+    "scope": "dialogs-presentation; Writer and PasteSpecial not retested",
+    "qaStatus": "COMPLETED_FAIL_WITH_INDEPENDENT_BOUNDED_SUBSETS",
+    "recordedDialogCasesPassed": 36,
+    "nextQa": {
+      "branch": "codex/fix-round-qa6-20261210",
+      "scope": "presentation-only",
+      "status": "COMPLETED_FAIL; CUT_PRODUCT_VS_DRIVER_UNRESOLVED",
+      "source": "bb5bc39e147feed7361edf435879c3adfdf4d30d",
+      "run": 48543223534,
+      "reviewSha256": "2800566d98d1b4db1996c5f43bd6fd34767cd509ddcda9e2aa75df3037a067e0"
+    }
+  },
+  "evidence": {
+    "branch": "codex/integration-fixes-evidence-20261210",
+    "lastPushed": "77139f59e90dcc66854a50cfb42ec0825c9f6180",
+    "path": "C:/Users/alper/.codex/worktrees/round-20261210-evidence-v2/open-office-studio",
+    "checkoutObservation": "Previous checkout absent; committed branch safely rematerialized at new path, no cause inferred"
+  },
+  "authority": {
+    "conditionalMainPrMerge": true,
+    "directMainPush": false,
+    "publication": false,
+    "releaseOwner": "other computer"
+  },
+  "stopAtUTC": "2026-12-10T14:45:00Z",
+  "windDownUTC": "2026-12-10T14:35:00Z",
+  "noAutomaticResume": true,
+  "localGuiOwner": "advice/performance chat only; root has no GUI/capture",
+  "ownMonitor": null,
+  "historicalSnapshot": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\.local\\history\\integration-pointer-before-20261210-mainmerge.json",
+  "lastUpdatedUTC": "2026-12-10T13:43:56.781Z",
+  "performance": {
+    "owner": "advice chat",
+    "sourceProposal": "ff0c63c3a1171a3a9b396e63ca99397d92507fed",
+    "status": "CORE_AND_PLATFORM_CHECKS_PASS; ACTUAL_APP_AB_ALLOCATION2_RELEASED",
+    "issue": 437,
+    "kernelControl": "1f5091b5ea4a83474818f915567e2ae2526b325c",
+    "run": 48545014158,
+    "job": 149146743090,
+    "appSpeedup": "NOT_MEASURED; FIRST_A_ABORTED_BEFORE_INPUT_ON_INSPECTOR_CACHE_EVICTION",
+    "publication": false,
+    "coreTests": {
+      "passed": 127,
+      "groups": 13,
+      "failed": 0,
+      "ignored": 0
+    },
+    "qualificationReceiptSHA256": "4b1fcf2264e19cb5f2e3a01eea557b93568383838f8f1e5c2ab8ab2beee21ff5",
+    "productCandidate": {
+      "source": "06463900c679f0c2780006999f639f19dbdde215",
+      "tree": "1a641900267f261000bb933d31d55b801e47613c",
+      "base": "9d58401a8ea582a8c2dfdbc80e4e46a966bb2d23",
+      "branch": "codex/writer-perf-integration-20261210",
+      "pr": 438,
+      "sourceIntakeReview": "PASS_CONDITIONAL_APPLICATION_ACCEPTANCE",
+      "merged": false,
+      "prDraft": false
+    },
+    "platformRuns": {
+      "desktop": 48549927321,
+      "browser": 48549379459,
+      "writerFormats": 48549265768,
+      "documentMatrix": 48549265677,
+      "normalCoreCheck": 48549265953
+    },
+    "standardChecks": {
+      "browserThreeHosts": "PASS_BOTH_ROUTES_RECORDED",
+      "normalCore": "PASS_BYTE_IDENTICAL_TO_QUALIFIED_KERNELS",
+      "writerFormats": "PASS_BOUNDED_RETAINED_DATA_AUDIT",
+      "documentMatrix": "PASS_RECORDED_WITH_KNOWN_PACKAGE_DIFFERENCES",
+      "windowsDesktop": "SUCCESS",
+      "macDesktop": "SUCCESS",
+      "linuxDesktop": "SUCCESS",
+      "allApplicableProjectChecks": "SUCCESS_ON_06463900"
+    },
+    "localAllocation1": {
+      "source": "0b6d98e67f8cd301acc914065d6fa31f2b71a409",
+      "status": "CONSUMED_FAIL_BEFORE_PASTE",
+      "ownedChildPid": 7468,
+      "normalRootExitObserved": true,
+      "browserClosed": true,
+      "serverClosed": true,
+      "B": "NOT_RUN"
+    },
+    "transportFollowup": {
+      "source": "78cc5daa725e0dd54aebce22c1fe777c2e133263",
+      "status": "PASS_SOURCE_PURE_TRANSPORT_CLOSURE_ONLY",
+      "reviewSHA256": "b61b30379850840e2ac1595e2e2978b992df4ebe048a580b56984fa7dfd879a8",
+      "proofCommit": "d58fdf84dbcfa5e7434b8e9147957b56b7c0f291"
+    },
+    "localAllocation2": {
+      "schema": "writer-private-ab-allocation-v1",
+      "source": "78cc5daa725e0dd54aebce22c1fe777c2e133263",
+      "reviewSHA256": "b61b30379850840e2ac1595e2e2978b992df4ebe048a580b56984fa7dfd879a8",
+      "rootKernelReceiptSHA256": "4b1fcf2264e19cb5f2e3a01eea557b93568383838f8f1e5c2ab8ab2beee21ff5",
+      "issuedAtUTC": "2026-12-10T13:42:56.0542614Z",
+      "expiryUTC": "2026-12-10T13:58:00Z",
+      "latestPairStartUTC": "2026-12-10T13:50:00Z",
+      "maxRunMs": 150000,
+      "maxRuns": 4,
+      "firstSequence": [
+        "A",
+        "B"
+      ],
+      "optionalReverseSequence": [
+        "B",
+        "A"
+      ],
+      "reverseConditions": [
+        "first pair identity/data/history/cleanup PASS",
+        "comparison useful",
+        "two full 150s runs plus 120s evidence reserve fit"
+      ],
+      "materializationLimit": 0,
+      "baselineClosureSHA256": "7b1a8346971d5a28313c4ec2dee2d9aa86d8c7ee3c88c99f06a71e6d1f858839",
+      "candidateDirectory": ".local/writer-kernel-ab-allocation1-20261210",
+      "candidateReceipt": ".local/writer-kernel-ab-allocation1-20261210.receipt.json",
+      "nonce": "d5f5ce4e82304b738e65785e51b74a8f",
+      "stopOnFirstFailure": true,
+      "retry": false,
+      "frontendRebuild": false,
+      "vendorChange": false,
+      "nativeGUI": false,
+      "main": false,
+      "publication": false,
+      "operator": "advice/performance chat only",
+      "reusedMaterializationReceiptSHA256": "d8590ab8c8d853af5ea49fd0b5de76de7175ed9fc06f2f05744308b310a73ffc",
+      "hardStopUTC": "2026-12-10T14:45:00Z"
+    },
+    "platformLimits": {
+      "mac": "Build/open/render only; strict codesign FAIL for development linker stub; no native edit/save/history/normal CommandQ acceptance",
+      "linux": "Bounded native DEB smoke recorded PASS; retained Writer DOCX independent XML PASS; no large-paste performance or actual normal UI wait0 receipt",
+      "windows": "Qualified installer ready at sole advice operator; actual new native performance NOTRUN at snapshot",
+      "browser": "Three hosts and both supported routes recorded PASS; new large-paste A/B pending"
+    }
+  },
+  "ownMonitors": [],
+  "noNewLongWorkAfterUTC": "2026-12-10T14:25:00Z"
+}

@@ -1,3 +1,15 @@
+# Actuele integratiestand — 10 december 2026
+
+Alleen #434 is via PR436 naar main `9d58401a` gemerged. #437 staat afzonderlijk in PR438 op exact `06463900` / tree `1a641900`. Alle toepasselijke projectcontroles zijn groen: 13 gerichte Rust-groepen met 127 PASS, identieke reproduceerbare WASM/ABI-uitvoer, formaten-/documentmatrix, drie desktopplatformen en drie browserhosts op `/` en `/office/`. Dit bewijst nog geen snelheidswinst in de app.
+
+De eerste private A-meting stopte vóór plakken op een inspector-cachefout; B is niet uitgevoerd en alle eigen resources sloten. De smalle transportopvolger `78cc5daa` is onafhankelijk bronmatig/pure gekwalificeerd. Een verse A/B-toewijzing is uitgegeven; uitkomst nog niet beschikbaar in deze snapshot. Mac-signatuurcontrole blijft FAIL voor de ontwikkelstub, en native Mac edit/save/history/normal-quit blijft NOTRUN. Linux heeft begrensd smoke- en onafhankelijk bewaard Writer-XML-bewijs. Geen release/publicatie.
+
+#433/#435 blijven buiten main; #403-oorzaak is onbekend. Paste Special Q4 en dialogen Q5 hebben hun eigen begrensde browseracceptatie. Presentation Q6 heeft geldige opgeslagen subsets, maar de knipgrens blijft onopgelost. De oorspronkelijke FAILs zijn behouden. Deze bewijsbranch bevat de historische C1 als ouder en mag daarom niet integraal naar main worden gemerged.
+
+Zie [actuele bron-, run- en toewijzingsbewijzen](pr438-current/status.json). Onderstaande tekst is de bewaarde historische voortgang; oude woorden zoals “gestart” gelden alleen voor die vroegere snapshot.
+
+---
+
 # Writer-plakintentie en ODF-bronbeveiliging — 10 december 2026
 
 De historische C1-preview is vastgezet op **d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c**, tree **90c6b16b8f63476bc761d431478e44e867229948**, vanaf main **ba7df995**. Versie 2026.50.1 is hier een ontwikkelbuild; dezelfde versie op een oudere publieke release bewijst geen gelijke bronbytes. Deze bewijsbranch voegt uitsluitend documentatie toe boven de vaste kandidaat. De runtimebranch blijft `codex/integration-fixes-20261210`.

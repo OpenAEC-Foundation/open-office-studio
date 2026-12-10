@@ -1,0 +1,689 @@
+{
+  "total_count": 3,
+  "jobs": [
+    {
+      "id": 149161981064,
+      "run_id": 48549379459,
+      "workflow_name": "Office browser regressions",
+      "head_branch": "codex/writer-perf-integration-20261210",
+      "run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/runs/48549379459",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVRiTGs8AAAAiur80iA",
+      "head_sha": "06463900c679f0c2780006999f639f19dbdde215",
+      "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/jobs/149161981064",
+      "html_url": "https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/48549379459/job/149161981064",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-10T12:48:12Z",
+      "started_at": "2026-12-10T12:48:14Z",
+      "completed_at": "2026-12-10T12:52:53Z",
+      "name": "browser (macos-latest)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T12:48:14Z",
+          "completed_at": "2026-12-10T12:48:17Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T12:48:17Z",
+          "completed_at": "2026-12-10T12:48:28Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T12:48:28Z",
+          "completed_at": "2026-12-10T12:48:29Z"
+        },
+        {
+          "name": "Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T12:48:29Z",
+          "completed_at": "2026-12-10T12:48:29Z"
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@stable",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T12:48:29Z",
+          "completed_at": "2026-12-10T12:48:32Z"
+        },
+        {
+          "name": "Run pnpm install --frozen-lockfile --ignore-scripts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-10T12:48:32Z",
+          "completed_at": "2026-12-10T12:48:36Z"
+        },
+        {
+          "name": "Run pnpm exec playwright install --with-deps chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-10T12:48:36Z",
+          "completed_at": "2026-12-10T12:48:48Z"
+        },
+        {
+          "name": "Run pnpm exec tsc --noEmit",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-10T12:48:48Z",
+          "completed_at": "2026-12-10T12:49:13Z"
+        },
+        {
+          "name": "Run pnpm exec vitest run src/useTabSneltoetsen.test.ts src/tabbladen.test.ts src/lint/sneltoetsen.test.ts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-10T12:49:13Z",
+          "completed_at": "2026-12-10T12:49:14Z"
+        },
+        {
+          "name": "Run pnpm exec vitest run scripts/writer-proefbuild.test.mjs scripts/writer-363-resources.test.mjs scripts/proef-writer-363-labels.test.mjs scripts/tekstnavigatie-macos.test.ts src/lint/tekst-kolomfocus.test.ts src/tekst/stijlen/StijlBeheerGroep.test.tsx src/import/epubbestand.test.ts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-10T12:49:14Z",
+          "completed_at": "2026-12-10T12:49:20Z"
+        },
+        {
+          "name": "Run node --test scripts/proef-epub356-hosted-startup.node-test.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-10T12:49:20Z",
+          "completed_at": "2026-12-10T12:49:21Z"
+        },
+        {
+          "name": "Build source-bound production frontend",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-10T12:49:21Z",
+          "completed_at": "2026-12-10T12:49:57Z"
+        },
+        {
+          "name": "Production frontend and document-tab regression",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-10T12:49:57Z",
+          "completed_at": "2026-12-10T12:50:20Z"
+        },
+        {
+          "name": "Edit and reopen a real Y-app private attachment on a disposable Frappe site",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 14,
+          "started_at": "2026-12-10T12:50:20Z",
+          "completed_at": "2026-12-10T12:50:20Z"
+        },
+        {
+          "name": "Verify collaborative editing and read-only room permissions",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15,
+          "started_at": "2026-12-10T12:50:20Z",
+          "completed_at": "2026-12-10T12:50:20Z"
+        },
+        {
+          "name": "Combined Writer issues 356, 361, 362 and 363",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-10T12:50:20Z",
+          "completed_at": "2026-12-10T12:51:17Z"
+        },
+        {
+          "name": "Presentation and Writer production regressions",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 17,
+          "started_at": "2026-12-10T12:51:17Z",
+          "completed_at": "2026-12-10T12:51:17Z"
+        },
+        {
+          "name": "Build source-bound hosted frontend",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-10T12:51:17Z",
+          "completed_at": "2026-12-10T12:51:33Z"
+        },
+        {
+          "name": "Standalone hosted browser route",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-10T12:51:33Z",
+          "completed_at": "2026-12-10T12:51:53Z"
+        },
+        {
+          "name": "Combined Writer issues on the supported hosted route",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-10T12:51:53Z",
+          "completed_at": "2026-12-10T12:52:48Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-10T12:52:48Z",
+          "completed_at": "2026-12-10T12:52:49Z"
+        },
+        {
+          "name": "Post Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 40,
+          "started_at": "2026-12-10T12:52:49Z",
+          "completed_at": "2026-12-10T12:52:50Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 41,
+          "started_at": "2026-12-10T12:52:50Z",
+          "completed_at": "2026-12-10T12:52:50Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 42,
+          "started_at": "2026-12-10T12:52:50Z",
+          "completed_at": "2026-12-10T12:52:50Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 43,
+          "started_at": "2026-12-10T12:52:50Z",
+          "completed_at": "2026-12-10T12:52:51Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/check-runs/149161981064",
+      "labels": [
+        "macos-latest"
+      ],
+      "runner_id": 1000217805,
+      "runner_name": "GitHub Actions 1000217805",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149161981597,
+      "run_id": 48549379459,
+      "workflow_name": "Office browser regressions",
+      "head_branch": "codex/writer-perf-integration-20261210",
+      "run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/runs/48549379459",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVRiTGs8AAAAiur82nQ",
+      "head_sha": "06463900c679f0c2780006999f639f19dbdde215",
+      "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/jobs/149161981597",
+      "html_url": "https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/48549379459/job/149161981597",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-10T12:48:12Z",
+      "started_at": "2026-12-10T12:48:14Z",
+      "completed_at": "2026-12-10T12:56:03Z",
+      "name": "browser (ubuntu-22.04)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T12:48:14Z",
+          "completed_at": "2026-12-10T12:48:16Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T12:48:16Z",
+          "completed_at": "2026-12-10T12:48:21Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T12:48:21Z",
+          "completed_at": "2026-12-10T12:48:22Z"
+        },
+        {
+          "name": "Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T12:48:22Z",
+          "completed_at": "2026-12-10T12:48:22Z"
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@stable",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T12:48:22Z",
+          "completed_at": "2026-12-10T12:48:25Z"
+        },
+        {
+          "name": "Run pnpm install --frozen-lockfile --ignore-scripts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-10T12:48:25Z",
+          "completed_at": "2026-12-10T12:48:28Z"
+        },
+        {
+          "name": "Run pnpm exec playwright install --with-deps chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-10T12:48:28Z",
+          "completed_at": "2026-12-10T12:48:56Z"
+        },
+        {
+          "name": "Run pnpm exec tsc --noEmit",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-10T12:48:56Z",
+          "completed_at": "2026-12-10T12:49:19Z"
+        },
+        {
+          "name": "Run pnpm exec vitest run src/useTabSneltoetsen.test.ts src/tabbladen.test.ts src/lint/sneltoetsen.test.ts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-10T12:49:19Z",
+          "completed_at": "2026-12-10T12:49:20Z"
+        },
+        {
+          "name": "Run pnpm exec vitest run scripts/writer-proefbuild.test.mjs scripts/writer-363-resources.test.mjs scripts/proef-writer-363-labels.test.mjs scripts/tekstnavigatie-macos.test.ts src/lint/tekst-kolomfocus.test.ts src/tekst/stijlen/StijlBeheerGroep.test.tsx src/import/epubbestand.test.ts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-10T12:49:20Z",
+          "completed_at": "2026-12-10T12:49:24Z"
+        },
+        {
+          "name": "Run node --test scripts/proef-epub356-hosted-startup.node-test.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-10T12:49:24Z",
+          "completed_at": "2026-12-10T12:49:28Z"
+        },
+        {
+          "name": "Build source-bound production frontend",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-10T12:49:28Z",
+          "completed_at": "2026-12-10T12:50:05Z"
+        },
+        {
+          "name": "Production frontend and document-tab regression",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-10T12:50:05Z",
+          "completed_at": "2026-12-10T12:50:28Z"
+        },
+        {
+          "name": "Edit and reopen a real Y-app private attachment on a disposable Frappe site",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-10T12:50:28Z",
+          "completed_at": "2026-12-10T12:52:28Z"
+        },
+        {
+          "name": "Verify collaborative editing and read-only room permissions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-10T12:52:28Z",
+          "completed_at": "2026-12-10T12:52:48Z"
+        },
+        {
+          "name": "Combined Writer issues 356, 361, 362 and 363",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-10T12:52:48Z",
+          "completed_at": "2026-12-10T12:53:40Z"
+        },
+        {
+          "name": "Presentation and Writer production regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-10T12:53:40Z",
+          "completed_at": "2026-12-10T12:54:23Z"
+        },
+        {
+          "name": "Build source-bound hosted frontend",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-10T12:54:23Z",
+          "completed_at": "2026-12-10T12:54:43Z"
+        },
+        {
+          "name": "Standalone hosted browser route",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-10T12:54:43Z",
+          "completed_at": "2026-12-10T12:55:06Z"
+        },
+        {
+          "name": "Combined Writer issues on the supported hosted route",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-10T12:55:06Z",
+          "completed_at": "2026-12-10T12:55:59Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-10T12:55:59Z",
+          "completed_at": "2026-12-10T12:56:01Z"
+        },
+        {
+          "name": "Post Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 40,
+          "started_at": "2026-12-10T12:56:01Z",
+          "completed_at": "2026-12-10T12:56:01Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 41,
+          "started_at": "2026-12-10T12:56:01Z",
+          "completed_at": "2026-12-10T12:56:01Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 42,
+          "started_at": "2026-12-10T12:56:01Z",
+          "completed_at": "2026-12-10T12:56:01Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 43,
+          "started_at": "2026-12-10T12:56:01Z",
+          "completed_at": "2026-12-10T12:56:01Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/check-runs/149161981597",
+      "labels": [
+        "ubuntu-22.04"
+      ],
+      "runner_id": 1000217806,
+      "runner_name": "GitHub Actions 1000217806",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149161981846,
+      "run_id": 48549379459,
+      "workflow_name": "Office browser regressions",
+      "head_branch": "codex/writer-perf-integration-20261210",
+      "run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/runs/48549379459",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVRiTGs8AAAAiur83lg",
+      "head_sha": "06463900c679f0c2780006999f639f19dbdde215",
+      "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/jobs/149161981846",
+      "html_url": "https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/48549379459/job/149161981846",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-10T12:48:12Z",
+      "started_at": "2026-12-10T12:48:14Z",
+      "completed_at": "2026-12-10T12:59:24Z",
+      "name": "browser (windows-latest)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T12:48:16Z",
+          "completed_at": "2026-12-10T12:48:18Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T12:48:18Z",
+          "completed_at": "2026-12-10T12:48:32Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T12:48:32Z",
+          "completed_at": "2026-12-10T12:48:36Z"
+        },
+        {
+          "name": "Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T12:48:36Z",
+          "completed_at": "2026-12-10T12:48:39Z"
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@stable",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T12:48:39Z",
+          "completed_at": "2026-12-10T12:48:47Z"
+        },
+        {
+          "name": "Run pnpm install --frozen-lockfile --ignore-scripts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-10T12:48:47Z",
+          "completed_at": "2026-12-10T12:48:57Z"
+        },
+        {
+          "name": "Run pnpm exec playwright install --with-deps chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-10T12:48:57Z",
+          "completed_at": "2026-12-10T12:52:12Z"
+        },
+        {
+          "name": "Run pnpm exec tsc --noEmit",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-10T12:52:12Z",
+          "completed_at": "2026-12-10T12:52:52Z"
+        },
+        {
+          "name": "Run pnpm exec vitest run src/useTabSneltoetsen.test.ts src/tabbladen.test.ts src/lint/sneltoetsen.test.ts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-10T12:52:52Z",
+          "completed_at": "2026-12-10T12:52:57Z"
+        },
+        {
+          "name": "Run pnpm exec vitest run scripts/writer-proefbuild.test.mjs scripts/writer-363-resources.test.mjs scripts/proef-writer-363-labels.test.mjs scripts/tekstnavigatie-macos.test.ts src/lint/tekst-kolomfocus.test.ts src/tekst/stijlen/StijlBeheerGroep.test.tsx src/import/epubbestand.test.ts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-10T12:52:57Z",
+          "completed_at": "2026-12-10T12:53:14Z"
+        },
+        {
+          "name": "Run node --test scripts/proef-epub356-hosted-startup.node-test.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-10T12:53:14Z",
+          "completed_at": "2026-12-10T12:53:21Z"
+        },
+        {
+          "name": "Build source-bound production frontend",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-10T12:53:21Z",
+          "completed_at": "2026-12-10T12:54:36Z"
+        },
+        {
+          "name": "Production frontend and document-tab regression",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-10T12:54:36Z",
+          "completed_at": "2026-12-10T12:55:25Z"
+        },
+        {
+          "name": "Edit and reopen a real Y-app private attachment on a disposable Frappe site",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 14,
+          "started_at": "2026-12-10T12:55:25Z",
+          "completed_at": "2026-12-10T12:55:25Z"
+        },
+        {
+          "name": "Verify collaborative editing and read-only room permissions",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15,
+          "started_at": "2026-12-10T12:55:25Z",
+          "completed_at": "2026-12-10T12:55:25Z"
+        },
+        {
+          "name": "Combined Writer issues 356, 361, 362 and 363",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-10T12:55:25Z",
+          "completed_at": "2026-12-10T12:56:45Z"
+        },
+        {
+          "name": "Presentation and Writer production regressions",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 17,
+          "started_at": "2026-12-10T12:56:45Z",
+          "completed_at": "2026-12-10T12:56:45Z"
+        },
+        {
+          "name": "Build source-bound hosted frontend",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-10T12:56:45Z",
+          "completed_at": "2026-12-10T12:57:19Z"
+        },
+        {
+          "name": "Standalone hosted browser route",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-10T12:57:19Z",
+          "completed_at": "2026-12-10T12:57:57Z"
+        },
+        {
+          "name": "Combined Writer issues on the supported hosted route",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-10T12:57:57Z",
+          "completed_at": "2026-12-10T12:59:17Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-10T12:59:17Z",
+          "completed_at": "2026-12-10T12:59:19Z"
+        },
+        {
+          "name": "Post Run pnpm/action-setup@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 40,
+          "started_at": "2026-12-10T12:59:19Z",
+          "completed_at": "2026-12-10T12:59:20Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 41,
+          "started_at": "2026-12-10T12:59:20Z",
+          "completed_at": "2026-12-10T12:59:20Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 42,
+          "started_at": "2026-12-10T12:59:20Z",
+          "completed_at": "2026-12-10T12:59:22Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 43,
+          "started_at": "2026-12-10T12:59:22Z",
+          "completed_at": "2026-12-10T12:59:22Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/check-runs/149161981846",
+      "labels": [
+        "windows-latest"
+      ],
+      "runner_id": 1000217807,
+      "runner_name": "GitHub Actions 1000217807",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}
