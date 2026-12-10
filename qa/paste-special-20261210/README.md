@@ -48,6 +48,16 @@ the complete baseline, followed by both Redos. This records the source's bounded
 history contract, not a claim that two-step paste Undo satisfies every future UX
 requirement. Every raw checkpoint has a unique filename and hash.
 
+Save observation supports the production contract's two routes: one real Mod+S
+can either download directly (an earlier format choice exists) or open Save as.
+The download listener and dialog observer are both armed **before** that command,
+with the existing 8-second timeout. Only an observed dialog permits one guarded
+Save click. Observation/command/submit errors stay terminal; there is no timeout
+fallback, second Mod+S or blind retry. Actual downloaded bytes still go through
+the unchanged strict oracle. Each checkpoint records the observed save route.
+See `save-contract-q3.md` for the retained failure boundary that motivated this
+QA-only correction; it does not retroactively pass either original run.
+
 Finally the context is closed; the saved bytes are imported through the ordinary
 file chooser into a fresh context. The intended target's formula bar is checked,
 followed by another actual download/XML check. This is browser fresh reimport,

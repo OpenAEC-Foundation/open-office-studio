@@ -32,6 +32,27 @@ export async function pressCommand(page, command, keys) {
   assert.ok(Object.hasOwn(keys, command), 'Unknown keyboard command');
   await page.keyboard.press(keys[command]);
 }
+export async function downloadForSave(page, keys, check, submit = clickOnce) {
+  check();
+  // Both observations must be armed before the one actual save command.
+  const pending = page.waitForEvent('download', { timeout: 8000 });
+  pending.catch(() => {});
+  const dialog = page.getByRole('dialog', { name: 'Save as', exact: true });
+  const action = Promise.race([
+    pending.then(() => 'direct-download'),
+    dialog.waitFor({ timeout: 8000 }).then(() => 'save-as'),
+  ]);
+  action.catch(() => {});
+  await pressCommand(page, 'save', keys);
+  const saveRoute = await action;
+  check();
+  if (saveRoute === 'save-as')
+    await submit(page, dialog.getByRole('button', { name: 'Save', exact: true }));
+  const download = await pending;
+  check();
+  assert.match(download.suggestedFilename(), /\.xlsx$/i);
+  return { download, saveRoute };
+}
 export async function blockWebSockets(context, attempts) {
   assert.equal(typeof context.routeWebSocket, 'function', 'WebSocket interception required before page creation');
   await context.routeWebSocket(/.*/, async socket => {
@@ -245,14 +266,11 @@ export async function run(options, request) {
     }
     let saveIndex = 0;
     async function save(page, mode, stage) {
-      check(); await pressCommand(page, 'save', keys);
-      const dialog = page.getByRole('dialog', { name: 'Save as', exact: true });
-      await dialog.waitFor(); const pending = page.waitForEvent('download');
-      await clickOnce(page, dialog.getByRole('button', { name: 'Save', exact: true }));
-      const download = await pending, file = join(out, `${mode}-${++saveIndex}-${stage}.xlsx`);
+      const { download, saveRoute } = await downloadForSave(page, keys, check);
+      const file = join(out, `${mode}-${++saveIndex}-${stage}.xlsx`);
       await download.saveAs(file); check();
       const oracle = python('check', file, mode, stage === 'reimport' ? 'final' : stage);
-      return { file, ...oracle };
+      return { file, saveRoute, ...oracle };
     }
     async function close(ctx, page) {
       const r = await page.evaluate(() => ({ calls: window.__pasteQA.calls, guardIntact: window.__pasteQA.guardIntact(), events: window.__pasteQA.events }));
