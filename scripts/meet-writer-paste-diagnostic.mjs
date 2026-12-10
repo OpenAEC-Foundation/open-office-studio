@@ -6,25 +6,37 @@ import { createHash } from "node:crypto";
 import { preview } from "vite";
 import { chromium } from "playwright";
 import { unzipSync, strFromU8 } from "fflate";
+import { inventoryBuild } from "./writer-kernel-ab.mjs";
 
 const label = process.argv[2] ?? "baseline";
 assert.match(label, /^[a-zA-Z0-9_-]+$/);
 const dir = `.local/paste-diagnostic-${label}`;
+assert(!fs.existsSync(dir), "Retain existing run evidence; use a new label for a new allocation");
 fs.mkdirSync(dir, { recursive: true });
 const fixtures = "docs/tests/writer-paste-performance-20261210/fixtures";
 const seed = JSON.parse(fs.readFileSync(`${fixtures}/manifest.json`)).seed;
 const fixture = process.env.OOS_PASTE_FIXTURE ?? `${fixtures}/single-paragraph-canonical.docx`;
 const modes = (process.env.OOS_PASTE_MODES ?? "default,offscreenReplay0").split(",");
 const engineProfile = process.env.OOS_PASTE_ENGINE_PROFILE === "1";
+const historyChecks = process.env.OOS_PASTE_HISTORY === "1";
+const buildDir = process.env.OOS_PASTE_BUILD_DIR ?? ".local/writer-paste-diagnostic";
+const buildIdentity = inventoryBuild(buildDir);
+const maxRuntimeMs = Number(process.env.OOS_PASTE_MAX_MS ?? 420000);
+assert(Number.isFinite(maxRuntimeMs) && maxRuntimeMs >= 30000 && maxRuntimeMs <= 420000);
+const absoluteEnd = process.env.OOS_PASTE_AB_DEADLINE_UTC ? Date.parse(process.env.OOS_PASTE_AB_DEADLINE_UTC) : Infinity;
+assert(absoluteEnd > Date.now() + maxRuntimeMs, "Whole run and cleanup must fit before the allocation deadline");
 assert(modes.every(x => ["default", "offscreenReplay0"].includes(x)));
 const source = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
-const server = await preview({ configFile: false, build: { outDir: ".local/writer-paste-diagnostic" }, preview: { host: "127.0.0.1", port: 0 } });
+const fixtureSHA256 = createHash("sha256").update(fs.readFileSync(fixture)).digest("hex");
+const harnessSHA256 = createHash("sha256").update(fs.readFileSync(new URL(import.meta.url))).digest("hex");
+const server = await preview({ configFile: false, build: { outDir: buildDir }, preview: { host: "127.0.0.1", port: 0 } });
 const base = `http://127.0.0.1:${server.httpServer.address().port}/`;
 let browser;
-const result = { source, fixture, fixtureSHA256: createHash("sha256").update(fs.readFileSync(fixture)).digest("hex"),
-  harnessSHA256: createHash("sha256").update(fs.readFileSync(new URL(import.meta.url))).digest("hex"),
-  engineProfile, synthetic: true, bridge: "existing read-only app API bridge", variants: [] };
-const deadline = setTimeout(() => { console.error("Absolute research deadline"); process.exitCode = 1; browser?.close(); server.httpServer.close(); }, 420000);
+const result = { source, fixture, fixtureSHA256, harnessSHA256,
+  engineProfile, historyChecks, buildIdentity,
+  allocation: { maxRuntimeMs, absoluteEndUTC: Number.isFinite(absoluteEnd) ? new Date(absoluteEnd).toISOString() : null },
+  synthetic: true, bridge: "existing read-only app API bridge", variants: [] };
+const deadline = setTimeout(() => { console.error("Absolute research deadline"); process.exitCode = 1; browser?.close(); server.httpServer.close(); }, maxRuntimeMs);
 
 function text(bytes) {
   const xml = strFromU8(unzipSync(bytes)["word/document.xml"]);
@@ -118,11 +130,15 @@ try {
         await page.keyboard.press("Control+v");
         const r = { round, started, keyboardReturn: await page.evaluate(() => performance.now()), samples: [] };
         record.rounds.push(r);
-        for (const after of round === 3 ? [250, 1000, 5000, 6500, 8500, 11000, 15000, 35000] : [250, 1000, 3000]) {
+        for (const after of round === 3 ? [250, 1000, 2500, 5000, 6500, 8500, 11000, 15000, 35000] : [250, 1000, 3000]) {
           const remaining = started + after - await page.evaluate(() => performance.now());
           if (remaining > 0) await page.waitForTimeout(remaining);
           const snap = await snapshot(page); r.samples.push(snap);
-          if (round === 3 && [5000, 6500, 8500, 11000, 35000].includes(after)) await page.screenshot({ path: `${dir}/${mode}-round3-${after}.png` });
+          if (round === 3 && [250, 1000, 2500, 5000, 6500, 8500, 11000, 35000].includes(after)) {
+            const screenshotStart = await page.evaluate(() => performance.now());
+            await page.screenshot({ path: `${dir}/${mode}-round3-${after}.png` });
+            snap.screenshot = { scheduled: after, started: screenshotStart, completed: await page.evaluate(() => performance.now()) };
+          }
         }
         const actual = await page.evaluate(() => window.__appApis.tekst().getEditorRef().getYrsSession().paragraphs("body").map(p => p.text).join(""));
         assert.equal(actual, seed.repeat(2 ** round));
@@ -130,7 +146,29 @@ try {
         console.log(mode, "round", round, "chars", actual.length, "pages", r.samples.at(-1).pages);
       }
       record.diagnostics = await page.evaluate(() => { window.__pasteDiagnostic.recording = false; return window.__pasteDiagnostic; });
-      await page.keyboard.press("Control+s");
+      if (historyChecks) {
+        // Strict functional checks after the timed idle window; no history operation forces the timing result.
+        const history = record.history = [];
+        for (const [key, copies, suffix] of [["Control+z", 4, "undo"], ["Control+y", 8, "redo"]]) {
+          if (suffix === "redo") {
+            await page.locator(".canvas-page canvas:visible").last().click({ position: { x: 200, y: 120 } });
+          }
+          await page.keyboard.press(key);
+          await page.waitForFunction(expected => window.__appApis.tekst().getEditorRef().getYrsSession().paragraphs("body").map(p => p.text).join("") === expected, seed.repeat(copies));
+          await page.keyboard.press("Control+Shift+s");
+          const saveAs = page.getByRole("dialog", { name: "Save as", exact: true });
+          await saveAs.getByLabel(/File name/i).fill(`paste-${label}-${mode}-${suffix}`);
+          const pending = page.waitForEvent("download");
+          await saveAs.getByRole("button", { name: "Save", exact: true }).click();
+          const saved = await pending, file = `${dir}/${mode}-${suffix}.docx`;
+          await saved.saveAs(file);
+          const bytes = fs.readFileSync(file); assert.equal(text(bytes), seed.repeat(copies));
+          history.push({ key, copies, characters: seed.length * copies, path: file, sha256: createHash("sha256").update(bytes).digest("hex"), exact: true });
+        }
+        // Save As may move focus to the application chrome. Requalify body focus before the final Ctrl+S.
+        await page.locator(".canvas-page canvas:visible").last().click({ position: { x: 200, y: 120 } });
+      }
+      await page.keyboard.press(historyChecks ? "Control+Shift+s" : "Control+s");
       const dialog = page.getByRole("dialog", { name: "Save as", exact: true });
       await dialog.getByLabel(/File name/i).fill(`paste-${label}-${mode}`);
       const downloadPromise = page.waitForEvent("download");
