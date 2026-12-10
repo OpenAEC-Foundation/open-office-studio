@@ -1,0 +1,25 @@
+{
+  "observedAtUTC": "2026-12-10T14:32:35.894Z",
+  "ownTestedMerge": "588978d5feeaea806c02d41885d23772713409a8",
+  "ownTestedHead": "06463900c679f0c2780006999f639f19dbdde215",
+  "ownTestedTree": "1a641900267f261000bb933d31d55b801e47613c",
+  "currentRemoteMain": "6b3affdc39376ae0d99e43db52381f40e791bf4e",
+  "currentRemoteTree": "bc1d5a38051d6f0b07fc5ae8aa7f2a8a23cc416b",
+  "relation": "ahead",
+  "laterChanges": [
+    "src/editors.tsx",
+    "src/samen/kleuren.test.ts",
+    "src/samen/kleuren.ts"
+  ],
+  "laterCommits": [
+    {
+      "sha": "1a201d9512d17129c0f9b38f850108eb63d7ddbe",
+      "message": "Give every co-editing participant a distinct colour\n\nThe engines derive a participant's colour from the random client id and know\neight colours, so two people regularly share one. Keep the colour someone sends\nunless another participant already has it; then take the first free one.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "6b3affdc39376ae0d99e43db52381f40e791bf4e",
+      "message": "Merge pull request #440 from OpenAEC-Foundation/claude/samen-eigen-kleur\n\nCo-editing: give every participant a distinct colour"
+    }
+  ],
+  "laterFunctionalResults": "OUTSIDE_THIS_FROZEN_ROUND; NO_RETARGET_OR_REBUILD"
+}

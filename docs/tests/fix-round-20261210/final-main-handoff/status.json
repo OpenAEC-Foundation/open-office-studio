@@ -1,18 +1,20 @@
 {
   "schemaVersion": 6,
   "date": "2026-12-10",
-  "status": "ACTIVE_NATIVE_WINDOWS_COMPARISON_AFTER_NEW_HUMAN_PC_AVAILABILITY",
+  "status": "SAFELY_FINISHED; NATIVE_FUNCTIONAL_PASS; NO_AUTOMATIC_RESUME",
   "main": {
     "branch": "main",
-    "commit": "588978d5feeaea806c02d41885d23772713409a8",
-    "tree": "1a641900267f261000bb933d31d55b801e47613c",
-    "mergedPRs": [
+    "commit": "6b3affdc39376ae0d99e43db52381f40e791bf4e",
+    "tree": "bc1d5a38051d6f0b07fc5ae8aa7f2a8a23cc416b",
+    "ownMergedPRs": [
       436,
       438
     ],
+    "ownVerifiedMerge": "588978d5feeaea806c02d41885d23772713409a8",
     "testedHead": "06463900c679f0c2780006999f639f19dbdde215",
-    "sourceTreeIdentity": "exact",
-    "mainReadbackVerified": true
+    "testedTree": "1a641900267f261000bb933d31d55b801e47613c",
+    "sourceTreeIdentity": "EXACT_FOR_OWN_MERGE588_ONLY; LATER_PC_CHANGE_OUTSIDE_ROUND",
+    "includesOwnMerge": true
   },
   "preview": {
     "branch": "codex/integration-fixes-20261210",
@@ -38,7 +40,7 @@
   },
   "evidence": {
     "branch": "codex/integration-fixes-evidence-20261210",
-    "lastPushed": "ea3625592a9ae28539922903e00c24ca9b8b51e1",
+    "lastPushed": "47f9202da80fafdae116906814c9318b8050e907",
     "path": "C:/Users/alper/.codex/worktrees/round-20261210-evidence-v2/open-office-studio",
     "checkoutObservation": "Previous checkout absent; committed branch safely rematerialized at new path, no cause inferred"
   },
@@ -54,7 +56,7 @@
   "localGuiOwner": "advice/performance chat only; root has no GUI/capture",
   "ownMonitor": null,
   "historicalSnapshot": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\.local\\history\\integration-pointer-before-20261210-mainmerge.json",
-  "lastUpdatedUTC": "2026-12-10T14:02:35.580Z",
+  "lastUpdatedUTC": "2026-12-10T14:32:43.304Z",
   "performance": {
     "owner": "advice chat",
     "sourceProposal": "ff0c63c3a1171a3a9b396e63ca99397d92507fed",
@@ -177,8 +179,27 @@
       "windows": "Qualified installer ready at sole advice operator; actual new native performance NOTRUN at snapshot",
       "browser": "Three hosts and both supported routes recorded PASS; new large-paste A/B pending"
     },
-    "windowsNativeComparison": "NEW_EXPLICIT_PC_FREE_GO; SOLE_ADVICE_OPERATOR_OLD0BE_VS_NEW0646; DEADLINE14:25UTC_GUI",
-    "issue437": "OPEN_FOR_NATIVE_COMPARISON_AND_LIMITS"
+    "windowsNativeComparison": {
+      "status": "BOUNDED_FUNCTIONAL_PASS",
+      "source": "06463900c679f0c2780006999f639f19dbdde215",
+      "tree": "1a641900267f261000bb933d31d55b801e47613c",
+      "installedIdentity": {
+        "path": "C:\\Users\\alper\\AppData\\Local\\OpenAEC Office Dev\\2026-12-10-06463900\\open-office-studio.exe",
+        "bytes": 85120512,
+        "sha256": "6641DD39DE0AFAFAE3A0CFF6E55D541AD397E38F85092029AD0E4CEAA9764967",
+        "fileVersion": "2026.50.1",
+        "signature": "NotSigned",
+        "source": "06463900c679f0c2780006999f639f19dbdde215",
+        "tree": "1a641900267f261000bb933d31d55b801e47613c"
+      },
+      "evidence": "44e7e2a3bd68bea45a3afda7f7a5e364a12e3797",
+      "independentReview": "6e54e6c89c792798e2894f7ccef56f036aaec7c4",
+      "independentAuditSHA256": "bf359ca89df9f3c45975132d088bdaed68abf98ea7f7325ee5eb475fd10b2ff6",
+      "preciseLatency": "INCONCLUSIVE; actual sampling differs",
+      "normalExits": 6,
+      "sourceLimit": "Old22916 original separate path/birthJSON absent; actual operator observation retained as provenance"
+    },
+    "issue437": "OPEN_FOR_QUANTIFIED_NATIVE_LATENCY_AND_PLATFORM_FOLLOWUP"
   },
   "ownMonitors": [],
   "noNewLongWorkAfterUTC": "2026-12-10T14:25:00Z",
@@ -186,8 +207,33 @@
     "root": "No GUI/capture/native app was opened by root; all owned shell calls and monitors finished",
     "reviewers": "All three internal reviewers completed with clean pushed proofbranches and no active resources",
     "ab": "Four distinct owned browser runs exit0/noSignal/noTimeout/rootExitObserved; browser/server closed",
-    "adviceNative": "Previous unused own old0be cleaned; new authorized native session now starting, final cleanup pending",
-    "capture": "Advice Sky/node_repl kernel reset confirmed; no new capture; yellow border disappearance not independently confirmed",
+    "adviceNative": "All six real native lifetimes observed exit0/notforced; final19232 closed; no owned Office/installer/browser/download/job remains",
+    "capture": "Sky/node_repl reset confirmed14:22:24Z; no new capture; yellow border and every helper resource not independently verified",
     "sharedProcesses": "Not terminated"
+  },
+  "subsequentMain": {
+    "observedAtUTC": "2026-12-10T14:32:35.894Z",
+    "ownTestedMerge": "588978d5feeaea806c02d41885d23772713409a8",
+    "ownTestedHead": "06463900c679f0c2780006999f639f19dbdde215",
+    "ownTestedTree": "1a641900267f261000bb933d31d55b801e47613c",
+    "currentRemoteMain": "6b3affdc39376ae0d99e43db52381f40e791bf4e",
+    "currentRemoteTree": "bc1d5a38051d6f0b07fc5ae8aa7f2a8a23cc416b",
+    "relation": "ahead",
+    "laterChanges": [
+      "src/editors.tsx",
+      "src/samen/kleuren.test.ts",
+      "src/samen/kleuren.ts"
+    ],
+    "laterCommits": [
+      {
+        "sha": "1a201d9512d17129c0f9b38f850108eb63d7ddbe",
+        "message": "Give every co-editing participant a distinct colour\n\nThe engines derive a participant's colour from the random client id and know\neight colours, so two people regularly share one. Keep the colour someone sends\nunless another participant already has it; then take the first free one.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+      },
+      {
+        "sha": "6b3affdc39376ae0d99e43db52381f40e791bf4e",
+        "message": "Merge pull request #440 from OpenAEC-Foundation/claude/samen-eigen-kleur\n\nCo-editing: give every participant a distinct colour"
+      }
+    ],
+    "laterFunctionalResults": "OUTSIDE_THIS_FROZEN_ROUND; NO_RETARGET_OR_REBUILD"
   }
 }
