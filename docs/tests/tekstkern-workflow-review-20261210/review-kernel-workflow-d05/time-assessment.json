@@ -1,0 +1,9 @@
+{
+  "schema": "tekstkern-d05-time-assessment-v1",
+  "timestampUtc": "2026-12-10T12:22:45.353Z",
+  "commit": "d05b787063acc8b28cb8d3ba797eee236715f458",
+  "status": "CHANGES_REQUIRED_FOR_LITERAL_JOB_RESERVE",
+  "originalReviewSha256": "b143820294ec0811eb3b3ab0328a4ad707b2935ea57ee21ca93fd1b65524e078",
+  "finding": "50+10 after checkout does not leave literal10min inside a job60 clock that started earlier. Source PASS is not a guarantee of job-start reserve.",
+  "rootResolution": "Bound checkout5; change work45+reserve10; narrow claim to conservative phase arithmetic, not an unobserved GitHub setup/job-start guarantee. Root monitor strengthened to min(created+50min,14:35UTC)."
+}

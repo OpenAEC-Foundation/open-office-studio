@@ -1,0 +1,114 @@
+{
+  "schema": "tekstkern-bounded-workflow-independent-review-v1",
+  "timestampUtc": "2026-12-10T12:20:15.226Z",
+  "status": "PASS_SOURCE_PURE_BOUNDED_WORKFLOW_ONLY",
+  "commit": "d05b787063acc8b28cb8d3ba797eee236715f458",
+  "tree": "482016e09031fc5983d4c5958bf847643f5eacb6",
+  "parent": "ff0c63c3a1171a3a9b396e63ca99397d92507fed",
+  "inputs": [
+    {
+      "path": ".github/workflows/tekstkern.yml",
+      "gitBlob": "2a1b062becf4cbf0ae6f79af0559056eb5235c4b",
+      "sha256": "6aaa5d0e59d43b7b18d0994830cc42f152bd9d359f2317320b927ccf64f35d36"
+    },
+    {
+      "path": "scripts/tekstkern-proefguard.mjs",
+      "gitBlob": "640709dc684808bf6c938ee85d9245b45ea8584d",
+      "sha256": "ee273f250ed047baef19cac098fa445192882f9e064878e84f0ca02d2d0408e4"
+    },
+    {
+      "path": "scripts/tekstkern-proefguard.node-test.mjs",
+      "gitBlob": "a97b6d46cdd8afbe21b95f83573888e6301ff846",
+      "sha256": "32aba6d2b6ccf25500a7925620f5a5109076a667f85e07589ae9420769b7bed3"
+    }
+  ],
+  "unchangedBuilder": {
+    "path": "scripts/bouw-tekstkern.py",
+    "sha256": "e3f2e03272e1a0e6ff58e205d2d471a11ca8e90425add7cb259a0187338a4996",
+    "byteIdenticalToParent": true,
+    "backportContents": "NOT REVIEWED; separate assigned reviewer owns that scope."
+  },
+  "checks": [
+    {
+      "topic": "manual authority",
+      "result": "PASS_SOURCE_PURE",
+      "detail": "Opt-in only for workflow_dispatch with nonempty stop input. Guard requires exact actual clean source40hex, attempt1, actorjungle-diff, exact writer-perf branch, date10Dec and fixed14:35UTC stop; full50work+10reserve before start. GitHubActions=true/GITHUB_ENV are hard CLI gates before witness/work-end emission. Source/date values enter shell only through validated environment; no input interpolation/eval."
+    },
+    {
+      "topic": "clock/processgroup",
+      "result": "PASS_SOURCE_ONLY",
+      "detail": "WorkEnd is first successful guard plus50min, exported once before Node/Python/Rust/pnpm/tool setup. Builder recomputes integer remaining; <=5 seconds refuses; GNU timeout sends TERM to its own monitored process group and KILL after5seconds. Existing Python builder uses ordinary inherited subprocess calls, no start_new_session/setsid change. No extra/fallback builder command or request renewal."
+    },
+    {
+      "topic": "defaults and dependency inputs",
+      "result": "PASS_SOURCE_ONLY",
+      "detail": "Unbounded PR/manual path keeps existing builder command and existing60min job cap. Existing checkout/actions/toolchain/pnpm/cache/source/tools and compile/test commands remain; only explicit Bash shell wrapper introduces deadline branch. No app/vendor replacement, native app build or publication command added."
+    },
+    {
+      "topic": "failure artifact",
+      "result": "PASS_SOURCE_ONLY",
+      "detail": "Bounded manual failure/cancel path uses always upload for existing math-core plus guard witness; raw partial outputs are not success acceptance. Guard/report wx prevents overwrite. Upload failure still fails. Successful build artifacts must still undergo independent output/ABI/test qualification."
+    }
+  ],
+  "tests": {
+    "nodeTests": 2,
+    "pass": 2,
+    "extraMissingAuthorityNegatives": 21,
+    "yaml": {
+      "errors": 0,
+      "uniqueKeys": true,
+      "parserFile": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-integratie-2026-11-16-9635\\node_modules\\.pnpm\\playwright-core@1.62.1\\node_modules\\playwright-core\\lib\\utilsBundle.js",
+      "parserSha256": "580f571bf063e2256b51b3946a035bc452fc0e22808d5547b198baea39923a32"
+    },
+    "bash": {
+      "file": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1203-760-0_26.1203.760.0_x64__3k8sg7r9htsxt\\dependencies\\native\\git\\usr\\bin\\sh.exe",
+      "version": "GNU bash, version 5.3.15(2)-release (x86_64-pc-cygwin)",
+      "sha256": "a95a830fe9891b6d8a906c7cf60c7aaf432e4943aabd7ed3070f41cc294b63dc",
+      "mode": "GNU Bash invoked as sh -n; syntax only, no shell body executed",
+      "checks": [
+        {
+          "name": "Qualify bounded manual source and cleanup reserve",
+          "exitCode": 0
+        },
+        {
+          "name": "pnpm install --frozen-lockfile --ignore-scripts",
+          "exitCode": 0
+        },
+        {
+          "name": "Vastgezette bouwgereedschappen installeren",
+          "exitCode": 0
+        },
+        {
+          "name": "Kernproeven draaien en beide WASM-modules bouwen",
+          "exitCode": 0
+        }
+      ]
+    },
+    "raw": [
+      {
+        "path": "tests.tap",
+        "sha256": "573c2a6a595290a9b20a1b629ee57e771bb2a31d118eb09224447d5cf9a493ae"
+      },
+      {
+        "path": "checks.json",
+        "sha256": "a6b2a2075f4cade7f20eef6f5f90131414d03358b88f869b9e884e8d0135b086"
+      }
+    ]
+  },
+  "findings": [],
+  "executionPrerequisites": [
+    "Root must own exactly one fresh manual run and monitor/cancel only that run at min(created+55min,2026-12-10T14:35:00Z), retaining the final5-minute unwind/upload reserve under the job60 cap. No execution authority is issued by this reviewer.",
+    "Setup/package/tool download/cache actions are outside the builder GNU timeout. Their bound is the unchanged60min job cap plus the required earlier root monitor; do not describe them as supervised50min subprocesses."
+  ],
+  "limits": [
+    "No workflow/host/CI/app/native/SDK/WASM/Rust build or network operation executed. Only pure Node models, canonical source reads and local GNU Bash syntax mode.",
+    "TERM/KILL intent is not proof every descendant drained or artifact upload completed. If the Python root exits before a remaining descendant, timeout may finish before a later KILL; actual owned-host finalization must remain an explicit runtime observation.",
+    "Always-on artifact retention after cancellation is best effort; exact source/output hashes and terminal job outcomes still need actual evidence. No successful build, native acceptance, mainmerge or release claim.",
+    "The backport product/patch content is intentionally outside this review."
+  ],
+  "reviewerDriverNote": "The usual system Git Bash paths were absent; syntax checks use existing bundled Git usr/bin/sh.exe verified by --version as GNU Bash5.3.15, invoked only with -n and no ENV/BASH_ENV startup input.",
+  "cleanup": {
+    "pureCommandsComplete": true,
+    "appBrowserCaptureHostResourcesStarted": false
+  }
+}
