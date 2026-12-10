@@ -3,6 +3,15 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
+    inputs:
+      qa_stop_at_utc:
+        description: Optional absolute UTC stop for a bounded manual QA allocation
+        required: false
+        type: string
+      qa_expected_source:
+        description: Exact source commit for the bounded manual QA allocation
+        required: false
+        type: string
 concurrency:
   group: desktop-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -10,6 +19,7 @@ permissions:
   contents: read
 jobs:
   desktop:
+    timeout-minutes: 60
     if: github.event_name == 'workflow_dispatch' || !github.event.pull_request.draft
     strategy:
       fail-fast: false
@@ -24,6 +34,12 @@ jobs:
         with:
           # Each platform must package the same recorded candidate commit.
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Check manual QA source and full cleanup reserve
+        if: github.event_name == 'workflow_dispatch' && inputs.qa_stop_at_utc != ''
+        run: node qa/fix-round-20261210/execution-guard.mjs 60 10
+        env:
+          QA_STOP_AT_UTC: ${{ inputs.qa_stop_at_utc }}
+          QA_EXPECTED_SOURCE: ${{ inputs.qa_expected_source }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
