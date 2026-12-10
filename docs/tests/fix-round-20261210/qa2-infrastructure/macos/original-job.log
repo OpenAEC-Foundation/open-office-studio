@@ -1,0 +1,985 @@
+﻿2026-12-10T10:32:41.6149370Z Current runner version: '2.338.2'
+2026-12-10T10:32:41.6164560Z ##[group]Runner Image Provisioner
+2026-12-10T10:32:41.6165200Z Hosted Compute Agent
+2026-12-10T10:32:41.6165590Z Version: 20261111.635
+2026-12-10T10:32:41.6166010Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T10:32:41.6166600Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T10:32:41.6167130Z Worker ID: {80cc4b3f-4d5e-4733-8db3-130600b2f15d}
+2026-12-10T10:32:41.6167580Z Region: westus
+2026-12-10T10:32:41.6167920Z Cloud: MacCloud
+2026-12-10T10:32:41.6168260Z ##[endgroup]
+2026-12-10T10:32:41.6169120Z ##[group]Operating System
+2026-12-10T10:32:41.6169500Z macOS
+2026-12-10T10:32:41.6169830Z 26.7.2
+2026-12-10T10:32:41.6170150Z 25G332
+2026-12-10T10:32:41.6170490Z ##[endgroup]
+2026-12-10T10:32:41.6170860Z ##[group]Runner Image
+2026-12-10T10:32:41.6171220Z Image: macos-26-arm64
+2026-12-10T10:32:41.6171580Z Version: 20261130.0538.1
+2026-12-10T10:32:41.6172560Z Included Software: https://github.com/actions/runner-images/blob/macos-26-arm64/20261130.0538/images/macos/macos-26-arm64-Readme.md
+2026-12-10T10:32:41.6175300Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-26-arm64%2F20261130.0538
+2026-12-10T10:32:41.6177650Z ##[endgroup]
+2026-12-10T10:32:41.6179890Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T10:32:41.6184970Z Contents: read
+2026-12-10T10:32:41.6185940Z Metadata: read
+2026-12-10T10:32:41.6187360Z ##[endgroup]
+2026-12-10T10:32:41.6193580Z Secret source: Actions
+2026-12-10T10:32:41.6195580Z Cache mode: write
+2026-12-10T10:32:41.6201080Z Prepare workflow directory
+2026-12-10T10:32:41.6497030Z Prepare all required actions
+2026-12-10T10:32:41.6540610Z Getting action download info
+2026-12-10T10:32:42.2289240Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-10T10:32:42.6300350Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-10T10:32:42.7478980Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-10T10:32:42.8429620Z Download action repository 'pnpm/action-setup@v4' (SHA:b906affcce14559ad1aafd4ab0e942779e9f58b1)
+2026-12-10T10:32:43.2758840Z Download action repository 'dtolnay/rust-toolchain@stable' (SHA:e3de266d830a87de7ef0d2a8fd0427848d6e58f1)
+2026-12-10T10:32:43.5541200Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-10T10:32:43.8399050Z Complete job name: qa-followup (macos-latest)
+2026-12-10T10:32:43.9349090Z ##[group]Run actions/checkout@v4
+2026-12-10T10:32:43.9349800Z with:
+2026-12-10T10:32:43.9350160Z   ref: d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c
+2026-12-10T10:32:43.9350590Z   path: app
+2026-12-10T10:32:43.9351060Z   repository: OpenAEC-Foundation/open-office-studio
+2026-12-10T10:32:43.9353970Z   token: ***
+2026-12-10T10:32:43.9354280Z   ssh-strict: true
+2026-12-10T10:32:43.9354600Z   ssh-user: git
+2026-12-10T10:32:43.9354930Z   persist-credentials: true
+2026-12-10T10:32:43.9355310Z   clean: true
+2026-12-10T10:32:43.9355740Z   sparse-checkout-cone-mode: true
+2026-12-10T10:32:43.9356130Z   fetch-depth: 1
+2026-12-10T10:32:43.9356540Z   fetch-tags: false
+2026-12-10T10:32:43.9356940Z   show-progress: true
+2026-12-10T10:32:43.9357310Z   lfs: false
+2026-12-10T10:32:43.9357650Z   submodules: false
+2026-12-10T10:32:43.9358040Z   set-safe-directory: true
+2026-12-10T10:32:43.9358400Z   allow-unsafe-pr-checkout: false
+2026-12-10T10:32:43.9359010Z ##[endgroup]
+2026-12-10T10:32:44.4993640Z Syncing repository: OpenAEC-Foundation/open-office-studio
+2026-12-10T10:32:44.4995750Z ##[group]Getting Git version info
+2026-12-10T10:32:44.4996410Z Working directory is '/Users/runner/work/open-office-studio/open-office-studio/app'
+2026-12-10T10:32:44.4998220Z [command]/opt/homebrew/bin/git version
+2026-12-10T10:32:44.5377010Z git version 2.56.1
+2026-12-10T10:32:44.5390460Z ##[endgroup]
+2026-12-10T10:32:44.5402300Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/d61dc627-9b47-4826-9ffe-d2e6c269b483/.gitconfig'
+2026-12-10T10:32:44.5414720Z Temporarily overriding HOME='/Users/runner/work/_temp/d61dc627-9b47-4826-9ffe-d2e6c269b483' before making global git config changes
+2026-12-10T10:32:44.5418000Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T10:32:44.5420860Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/open-office-studio/open-office-studio/app
+2026-12-10T10:32:44.5547440Z ##[group]Initializing the repository
+2026-12-10T10:32:44.5550270Z [command]/opt/homebrew/bin/git init /Users/runner/work/open-office-studio/open-office-studio/app
+2026-12-10T10:32:44.5856380Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T10:32:44.5857380Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T10:32:44.5858420Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T10:32:44.5859080Z hint: call:
+2026-12-10T10:32:44.5881190Z hint:
+2026-12-10T10:32:44.5881990Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T10:32:44.5882490Z hint:
+2026-12-10T10:32:44.5883340Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T10:32:44.5884130Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T10:32:44.5884660Z hint:
+2026-12-10T10:32:44.5885050Z hint: 	git branch -m <name>
+2026-12-10T10:32:44.5885410Z hint:
+2026-12-10T10:32:44.5885910Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T10:32:44.5894160Z Initialized empty Git repository in /Users/runner/work/open-office-studio/open-office-studio/app/.git/
+2026-12-10T10:32:44.5904770Z [command]/opt/homebrew/bin/git remote add origin https://github.com/OpenAEC-Foundation/open-office-studio
+2026-12-10T10:32:44.6003730Z ##[endgroup]
+2026-12-10T10:32:44.6004740Z ##[group]Disabling automatic garbage collection
+2026-12-10T10:32:44.6005700Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-10T10:32:44.6110620Z ##[endgroup]
+2026-12-10T10:32:44.6112600Z ##[group]Setting up auth
+2026-12-10T10:32:44.6117040Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T10:32:44.6206860Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T10:32:44.7589820Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T10:32:44.7674890Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T10:32:44.8821870Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T10:32:44.8906420Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T10:32:44.9834730Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T10:32:44.9918250Z ##[endgroup]
+2026-12-10T10:32:44.9920980Z ##[group]Fetching the repository
+2026-12-10T10:32:44.9940130Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c
+2026-12-10T10:32:52.2097280Z From https://github.com/OpenAEC-Foundation/open-office-studio
+2026-12-10T10:32:52.2109370Z  * branch            d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c -> FETCH_HEAD
+2026-12-10T10:32:52.2197650Z ##[endgroup]
+2026-12-10T10:32:52.2221560Z ##[group]Determining the checkout info
+2026-12-10T10:32:52.2223210Z ##[endgroup]
+2026-12-10T10:32:52.2241780Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-10T10:32:52.2421600Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-10T10:32:52.2567560Z ##[group]Checking out the ref
+2026-12-10T10:32:52.2571060Z [command]/opt/homebrew/bin/git checkout --progress --force d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c
+2026-12-10T10:32:53.3748490Z Updating files:  40% (2818/6967)
+2026-12-10T10:32:53.5107420Z Updating files:  41% (2857/6967)
+2026-12-10T10:32:53.6175850Z Updating files:  42% (2927/6967)
+2026-12-10T10:32:53.6273160Z Updating files:  43% (2996/6967)
+2026-12-10T10:32:53.6602440Z Updating files:  44% (3066/6967)
+2026-12-10T10:32:53.6728680Z Updating files:  45% (3136/6967)
+2026-12-10T10:32:53.7099050Z Updating files:  46% (3205/6967)
+2026-12-10T10:32:53.7241820Z Updating files:  47% (3275/6967)
+2026-12-10T10:32:53.7501450Z Updating files:  48% (3345/6967)
+2026-12-10T10:32:53.7839850Z Updating files:  49% (3414/6967)
+2026-12-10T10:32:53.8222350Z Updating files:  50% (3484/6967)
+2026-12-10T10:32:53.8525650Z Updating files:  51% (3554/6967)
+2026-12-10T10:32:53.8750080Z Updating files:  52% (3623/6967)
+2026-12-10T10:32:53.8907230Z Updating files:  53% (3693/6967)
+2026-12-10T10:32:53.9049820Z Updating files:  54% (3763/6967)
+2026-12-10T10:32:53.9172590Z Updating files:  55% (3832/6967)
+2026-12-10T10:32:53.9300530Z Updating files:  56% (3902/6967)
+2026-12-10T10:32:53.9422160Z Updating files:  57% (3972/6967)
+2026-12-10T10:32:53.9534090Z Updating files:  58% (4041/6967)
+2026-12-10T10:32:53.9649490Z Updating files:  59% (4111/6967)
+2026-12-10T10:32:53.9817870Z Updating files:  60% (4181/6967)
+2026-12-10T10:32:53.9978010Z Updating files:  61% (4250/6967)
+2026-12-10T10:32:54.0112440Z Updating files:  62% (4320/6967)
+2026-12-10T10:32:54.0282290Z Updating files:  63% (4390/6967)
+2026-12-10T10:32:54.0376780Z Updating files:  64% (4459/6967)
+2026-12-10T10:32:54.0463070Z Updating files:  65% (4529/6967)
+2026-12-10T10:32:54.0560130Z Updating files:  66% (4599/6967)
+2026-12-10T10:32:54.0641320Z Updating files:  67% (4668/6967)
+2026-12-10T10:32:54.0728860Z Updating files:  68% (4738/6967)
+2026-12-10T10:32:54.0874620Z Updating files:  69% (4808/6967)
+2026-12-10T10:32:54.1026070Z Updating files:  70% (4877/6967)
+2026-12-10T10:32:54.1403680Z Updating files:  71% (4947/6967)
+2026-12-10T10:32:54.1632590Z Updating files:  72% (5017/6967)
+2026-12-10T10:32:54.1877360Z Updating files:  73% (5086/6967)
+2026-12-10T10:32:54.2012370Z Updating files:  74% (5156/6967)
+2026-12-10T10:32:54.2161330Z Updating files:  75% (5226/6967)
+2026-12-10T10:32:54.2343050Z Updating files:  76% (5295/6967)
+2026-12-10T10:32:54.2515350Z Updating files:  77% (5365/6967)
+2026-12-10T10:32:54.2750970Z Updating files:  78% (5435/6967)
+2026-12-10T10:32:54.2817480Z Updating files:  79% (5504/6967)
+2026-12-10T10:32:54.2902190Z Updating files:  79% (5535/6967)
+2026-12-10T10:32:54.3056430Z Updating files:  80% (5574/6967)
+2026-12-10T10:32:54.3256370Z Updating files:  81% (5644/6967)
+2026-12-10T10:32:54.3425680Z Updating files:  82% (5713/6967)
+2026-12-10T10:32:54.3578270Z Updating files:  83% (5783/6967)
+2026-12-10T10:32:54.3764720Z Updating files:  84% (5853/6967)
+2026-12-10T10:32:54.3919590Z Updating files:  85% (5922/6967)
+2026-12-10T10:32:54.4052970Z Updating files:  86% (5992/6967)
+2026-12-10T10:32:54.4255870Z Updating files:  87% (6062/6967)
+2026-12-10T10:32:54.4475340Z Updating files:  88% (6131/6967)
+2026-12-10T10:32:54.4593940Z Updating files:  89% (6201/6967)
+2026-12-10T10:32:54.4698760Z Updating files:  90% (6271/6967)
+2026-12-10T10:32:54.4894010Z Updating files:  91% (6340/6967)
+2026-12-10T10:32:54.5151720Z Updating files:  92% (6410/6967)
+2026-12-10T10:32:54.5379890Z Updating files:  93% (6480/6967)
+2026-12-10T10:32:54.5534110Z Updating files:  94% (6549/6967)
+2026-12-10T10:32:54.5645720Z Updating files:  95% (6619/6967)
+2026-12-10T10:32:54.5805440Z Updating files:  96% (6689/6967)
+2026-12-10T10:32:54.6004900Z Updating files:  97% (6758/6967)
+2026-12-10T10:32:54.6142450Z Updating files:  98% (6828/6967)
+2026-12-10T10:32:54.8458540Z Updating files:  99% (6898/6967)
+2026-12-10T10:32:54.8459030Z Updating files: 100% (6967/6967)
+2026-12-10T10:32:54.8461580Z Updating files: 100% (6967/6967), done.
+2026-12-10T10:32:54.8589990Z HEAD is now at d4ae9ae qa: keep work and cleanup within the manual job clock
+2026-12-10T10:32:54.8689150Z ##[endgroup]
+2026-12-10T10:32:54.9145170Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-10T10:32:54.9261100Z d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c
+2026-12-10T10:32:54.9837670Z ##[group]Run actions/checkout@v4
+2026-12-10T10:32:54.9837990Z with:
+2026-12-10T10:32:54.9838170Z   ref: 6094affce16dddcbc63a1bd8f1977b2049420158
+2026-12-10T10:32:54.9838390Z   path: control
+2026-12-10T10:32:54.9838580Z   repository: OpenAEC-Foundation/open-office-studio
+2026-12-10T10:32:54.9841260Z   token: ***
+2026-12-10T10:32:54.9841960Z   ssh-strict: true
+2026-12-10T10:32:54.9842370Z   ssh-user: git
+2026-12-10T10:32:54.9842920Z   persist-credentials: true
+2026-12-10T10:32:54.9843470Z   clean: true
+2026-12-10T10:32:54.9843990Z   sparse-checkout-cone-mode: true
+2026-12-10T10:32:54.9844680Z   fetch-depth: 1
+2026-12-10T10:32:54.9845320Z   fetch-tags: false
+2026-12-10T10:32:54.9850080Z   show-progress: true
+2026-12-10T10:32:54.9851190Z   lfs: false
+2026-12-10T10:32:54.9851520Z   submodules: false
+2026-12-10T10:32:54.9851710Z   set-safe-directory: true
+2026-12-10T10:32:54.9851970Z   allow-unsafe-pr-checkout: false
+2026-12-10T10:32:54.9853020Z ##[endgroup]
+2026-12-10T10:32:55.1486360Z Syncing repository: OpenAEC-Foundation/open-office-studio
+2026-12-10T10:32:55.1488750Z ##[group]Getting Git version info
+2026-12-10T10:32:55.1489960Z Working directory is '/Users/runner/work/open-office-studio/open-office-studio/control'
+2026-12-10T10:32:55.1529820Z [command]/opt/homebrew/bin/git version
+2026-12-10T10:32:55.1613320Z git version 2.56.1
+2026-12-10T10:32:55.1633470Z ##[endgroup]
+2026-12-10T10:32:55.1639740Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/5848ba57-1725-426a-b3c4-6e7e554d8551/.gitconfig'
+2026-12-10T10:32:55.1650330Z Temporarily overriding HOME='/Users/runner/work/_temp/5848ba57-1725-426a-b3c4-6e7e554d8551' before making global git config changes
+2026-12-10T10:32:55.1652310Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T10:32:55.1657590Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/open-office-studio/open-office-studio/control
+2026-12-10T10:32:55.1738970Z ##[group]Initializing the repository
+2026-12-10T10:32:55.1746260Z [command]/opt/homebrew/bin/git init /Users/runner/work/open-office-studio/open-office-studio/control
+2026-12-10T10:32:55.1922870Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T10:32:55.1923830Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T10:32:55.1924540Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T10:32:55.1925060Z hint: call:
+2026-12-10T10:32:55.1925300Z hint:
+2026-12-10T10:32:55.1925650Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T10:32:55.1926080Z hint:
+2026-12-10T10:32:55.1927530Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T10:32:55.1928840Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T10:32:55.1929670Z hint:
+2026-12-10T10:32:55.1930150Z hint: 	git branch -m <name>
+2026-12-10T10:32:55.1930630Z hint:
+2026-12-10T10:32:55.1931380Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T10:32:55.1932760Z Initialized empty Git repository in /Users/runner/work/open-office-studio/open-office-studio/control/.git/
+2026-12-10T10:32:55.1938800Z [command]/opt/homebrew/bin/git remote add origin https://github.com/OpenAEC-Foundation/open-office-studio
+2026-12-10T10:32:55.2055750Z ##[endgroup]
+2026-12-10T10:32:55.2056600Z ##[group]Disabling automatic garbage collection
+2026-12-10T10:32:55.2058910Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-10T10:32:55.2183060Z ##[endgroup]
+2026-12-10T10:32:55.2183860Z ##[group]Setting up auth
+2026-12-10T10:32:55.2187780Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T10:32:55.2297870Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T10:32:55.3296870Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T10:32:55.3368700Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T10:32:55.4833610Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T10:32:55.4936020Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T10:32:55.6613650Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T10:32:55.6637410Z ##[endgroup]
+2026-12-10T10:32:55.6698350Z ##[group]Fetching the repository
+2026-12-10T10:32:55.6699990Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 6094affce16dddcbc63a1bd8f1977b2049420158
+2026-12-10T10:33:02.2858480Z From https://github.com/OpenAEC-Foundation/open-office-studio
+2026-12-10T10:33:02.2859660Z  * branch            6094affce16dddcbc63a1bd8f1977b2049420158 -> FETCH_HEAD
+2026-12-10T10:33:02.2876800Z ##[endgroup]
+2026-12-10T10:33:02.2877630Z ##[group]Determining the checkout info
+2026-12-10T10:33:02.2881290Z ##[endgroup]
+2026-12-10T10:33:02.2942490Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-10T10:33:02.3072010Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-10T10:33:02.3437900Z ##[group]Checking out the ref
+2026-12-10T10:33:02.3492110Z [command]/opt/homebrew/bin/git checkout --progress --force 6094affce16dddcbc63a1bd8f1977b2049420158
+2026-12-10T10:33:03.4400040Z Updating files:  35% (2474/6978)
+2026-12-10T10:33:03.4735940Z Updating files:  36% (2513/6978)
+2026-12-10T10:33:03.5109480Z Updating files:  37% (2582/6978)
+2026-12-10T10:33:03.5924920Z Updating files:  38% (2652/6978)
+2026-12-10T10:33:03.6285640Z Updating files:  39% (2722/6978)
+2026-12-10T10:33:03.6708120Z Updating files:  40% (2792/6978)
+2026-12-10T10:33:03.8147530Z Updating files:  41% (2861/6978)
+2026-12-10T10:33:03.9456800Z Updating files:  42% (2931/6978)
+2026-12-10T10:33:03.9594100Z Updating files:  43% (3001/6978)
+2026-12-10T10:33:03.9936860Z Updating files:  44% (3071/6978)
+2026-12-10T10:33:04.0074860Z Updating files:  45% (3141/6978)
+2026-12-10T10:33:04.0436450Z Updating files:  46% (3210/6978)
+2026-12-10T10:33:04.0753030Z Updating files:  47% (3280/6978)
+2026-12-10T10:33:04.1266820Z Updating files:  48% (3350/6978)
+2026-12-10T10:33:04.1521350Z Updating files:  49% (3420/6978)
+2026-12-10T10:33:04.1968320Z Updating files:  50% (3489/6978)
+2026-12-10T10:33:04.2300040Z Updating files:  51% (3559/6978)
+2026-12-10T10:33:04.2515100Z Updating files:  52% (3629/6978)
+2026-12-10T10:33:04.2779090Z Updating files:  53% (3699/6978)
+2026-12-10T10:33:04.2954420Z Updating files:  54% (3769/6978)
+2026-12-10T10:33:04.3153220Z Updating files:  55% (3838/6978)
+2026-12-10T10:33:04.3335590Z Updating files:  56% (3908/6978)
+2026-12-10T10:33:04.3479150Z Updating files:  57% (3978/6978)
+2026-12-10T10:33:04.3556320Z Updating files:  58% (4048/6978)
+2026-12-10T10:33:04.3606500Z Updating files:  58% (4082/6978)
+2026-12-10T10:33:04.3769500Z Updating files:  59% (4118/6978)
+2026-12-10T10:33:04.3952790Z Updating files:  60% (4187/6978)
+2026-12-10T10:33:04.4196680Z Updating files:  61% (4257/6978)
+2026-12-10T10:33:04.4319530Z Updating files:  62% (4327/6978)
+2026-12-10T10:33:04.4706210Z Updating files:  63% (4397/6978)
+2026-12-10T10:33:04.4822810Z Updating files:  64% (4466/6978)
+2026-12-10T10:33:04.4984180Z Updating files:  65% (4536/6978)
+2026-12-10T10:33:04.5050400Z Updating files:  66% (4606/6978)
+2026-12-10T10:33:04.5200500Z Updating files:  67% (4676/6978)
+2026-12-10T10:33:04.5338140Z Updating files:  68% (4746/6978)
+2026-12-10T10:33:04.5485400Z Updating files:  69% (4815/6978)
+2026-12-10T10:33:04.5643320Z Updating files:  70% (4885/6978)
+2026-12-10T10:33:04.6065980Z Updating files:  71% (4955/6978)
+2026-12-10T10:33:04.6494760Z Updating files:  72% (5025/6978)
+2026-12-10T10:33:04.6744410Z Updating files:  73% (5094/6978)
+2026-12-10T10:33:04.6861740Z Updating files:  74% (5164/6978)
+2026-12-10T10:33:04.7066000Z Updating files:  75% (5234/6978)
+2026-12-10T10:33:04.7260870Z Updating files:  76% (5304/6978)
+2026-12-10T10:33:04.7380270Z Updating files:  77% (5374/6978)
+2026-12-10T10:33:04.7656580Z Updating files:  78% (5443/6978)
+2026-12-10T10:33:04.7857420Z Updating files:  79% (5513/6978)
+2026-12-10T10:33:04.8141300Z Updating files:  80% (5583/6978)
+2026-12-10T10:33:04.8367350Z Updating files:  81% (5653/6978)
+2026-12-10T10:33:04.8538980Z Updating files:  82% (5722/6978)
+2026-12-10T10:33:04.8715380Z Updating files:  83% (5792/6978)
+2026-12-10T10:33:04.8965830Z Updating files:  84% (5862/6978)
+2026-12-10T10:33:04.9143260Z Updating files:  85% (5932/6978)
+2026-12-10T10:33:04.9301540Z Updating files:  86% (6002/6978)
+2026-12-10T10:33:04.9426010Z Updating files:  87% (6071/6978)
+2026-12-10T10:33:04.9541860Z Updating files:  88% (6141/6978)
+2026-12-10T10:33:04.9653830Z Updating files:  89% (6211/6978)
+2026-12-10T10:33:04.9797970Z Updating files:  90% (6281/6978)
+2026-12-10T10:33:04.9872110Z Updating files:  91% (6350/6978)
+2026-12-10T10:33:04.9974700Z Updating files:  92% (6420/6978)
+2026-12-10T10:33:05.0110600Z Updating files:  93% (6490/6978)
+2026-12-10T10:33:05.0289360Z Updating files:  94% (6560/6978)
+2026-12-10T10:33:05.0383790Z Updating files:  95% (6630/6978)
+2026-12-10T10:33:05.0500450Z Updating files:  96% (6699/6978)
+2026-12-10T10:33:05.0652720Z Updating files:  97% (6769/6978)
+2026-12-10T10:33:05.0750700Z Updating files:  98% (6839/6978)
+2026-12-10T10:33:05.2805580Z Updating files:  99% (6909/6978)
+2026-12-10T10:33:05.2806340Z Updating files: 100% (6978/6978)
+2026-12-10T10:33:05.2806650Z Updating files: 100% (6978/6978), done.
+2026-12-10T10:33:05.2982420Z HEAD is now at 6094aff test: bind cross-platform qualifier arguments in bash
+2026-12-10T10:33:05.3087010Z ##[endgroup]
+2026-12-10T10:33:05.3353070Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-10T10:33:05.3476160Z 6094affce16dddcbc63a1bd8f1977b2049420158
+2026-12-10T10:33:05.3787010Z ##[group]Run node qa/fix-round-20261210/execution-guard.mjs 50 10
+2026-12-10T10:33:05.3788540Z [36;1mnode qa/fix-round-20261210/execution-guard.mjs 50 10[0m
+2026-12-10T10:33:05.3891110Z shell: /bin/bash -e {0}
+2026-12-10T10:33:05.3891760Z env:
+2026-12-10T10:33:05.3892500Z   QA_STOP_AT_UTC: 2026-12-10T14:45:00Z
+2026-12-10T10:33:05.3892810Z   QA_EXPECTED_SOURCE: 6094affce16dddcbc63a1bd8f1977b2049420158
+2026-12-10T10:33:05.3893160Z ##[endgroup]
+2026-12-10T10:33:06.3614620Z {"source":"6094affce16dddcbc63a1bd8f1977b2049420158","checkedAtUTC":"2026-12-10T10:33:06.346Z","stopAtUTC":"2026-12-10T14:45:00Z","workEndUTC":"2026-12-10T11:23:06.346Z","workMinutes":50,"cleanupMinutes":10}
+2026-12-10T10:33:06.3723610Z ##[group]Run node qa/fix-round-20261210/qualify-dual-source.mjs ../app "$APP_SOURCE" "$QA_SOURCE"
+2026-12-10T10:33:06.3724430Z [36;1mnode qa/fix-round-20261210/qualify-dual-source.mjs ../app "$APP_SOURCE" "$QA_SOURCE"[0m
+2026-12-10T10:33:06.3809960Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T10:33:06.3810410Z env:
+2026-12-10T10:33:06.3810660Z   QA_WORK_END_UTC: 2026-12-10T11:23:06.346Z
+2026-12-10T10:33:06.3811060Z   QA_FINAL_STOP_UTC: 2026-12-10T14:45:00Z
+2026-12-10T10:33:06.3811420Z   APP_SOURCE: d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c
+2026-12-10T10:33:06.3811760Z   QA_SOURCE: 6094affce16dddcbc63a1bd8f1977b2049420158
+2026-12-10T10:33:06.3812140Z ##[endgroup]
+2026-12-10T10:33:08.1690510Z {"appSource":"d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c","qaSource":"6094affce16dddcbc63a1bd8f1977b2049420158","unchanged":6957,"qaChanges":[".github/workflows/office-tab-focus.yml","qa/dialog-keyboard-20261210/README.md","qa/dialog-keyboard-20261210/entry.mjs","qa/dialog-keyboard-20261210/preparation.json","qa/fix-round-20261210/run-browser-round.mjs","qa/writer-433-production/README.md","qa/writer-433-production/case.mjs","qa/writer-433-production/evidence-hashes.json","qa/writer-433-production/oracle.check.mjs","qa/writer-433-production/review.json","qa/dialog-keyboard-20261210/fixtures/module-cjs.cjs","qa/dialog-keyboard-20261210/fixtures/module-esm.mjs","qa/dialog-keyboard-20261210/fixtures/module-invalid.mjs","qa/dialog-keyboard-20261210/module-contract.mjs","qa/dialog-keyboard-20261210/module-failure-reference.json","qa/dialog-keyboard-20261210/module.checks.mjs","qa/fix-round-20261210/qualify-dual-source.mjs","qa/fix-round-20261210/qualify-dual-source.node-test.mjs","qa/writer-433-production/audit/README.md","qa/writer-433-production/audit/macos-initial.json","qa/writer-433-production/navigation-source.json"],"productChanged":false}
+2026-12-10T10:33:08.1959930Z ##[group]Run actions/setup-node@v4
+2026-12-10T10:33:08.1960280Z with:
+2026-12-10T10:33:08.1960510Z   node-version: 22
+2026-12-10T10:33:08.1960770Z   always-auth: false
+2026-12-10T10:33:08.1960970Z   check-latest: false
+2026-12-10T10:33:08.1963600Z   token: ***
+2026-12-10T10:33:08.1964330Z env:
+2026-12-10T10:33:08.1964480Z   QA_WORK_END_UTC: 2026-12-10T11:23:06.346Z
+2026-12-10T10:33:08.1964730Z   QA_FINAL_STOP_UTC: 2026-12-10T14:45:00Z
+2026-12-10T10:33:08.1964930Z ##[endgroup]
+2026-12-10T10:33:08.5190880Z (node:1561) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T10:33:08.5192370Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T10:33:08.5193310Z Found in cache @ /Users/runner/hostedtoolcache/node/22.23.5/arm64
+2026-12-10T10:33:08.5194240Z ##[group]Environment details
+2026-12-10T10:33:09.3702140Z node: v22.23.5
+2026-12-10T10:33:09.3733100Z npm: 10.9.9
+2026-12-10T10:33:09.3733530Z yarn: 1.22.22
+2026-12-10T10:33:09.3734890Z ##[endgroup]
+2026-12-10T10:33:09.3973640Z ##[group]Run actions/setup-python@v5
+2026-12-10T10:33:09.3973950Z with:
+2026-12-10T10:33:09.3974100Z   python-version: 3.12
+2026-12-10T10:33:09.3974290Z   check-latest: false
+2026-12-10T10:33:09.3976280Z   token: ***
+2026-12-10T10:33:09.3976450Z   update-environment: true
+2026-12-10T10:33:09.3976660Z   allow-prereleases: false
+2026-12-10T10:33:09.3976840Z   freethreaded: false
+2026-12-10T10:33:09.3977010Z env:
+2026-12-10T10:33:09.3977170Z   QA_WORK_END_UTC: 2026-12-10T11:23:06.346Z
+2026-12-10T10:33:09.3977400Z   QA_FINAL_STOP_UTC: 2026-12-10T14:45:00Z
+2026-12-10T10:33:09.3982770Z ##[endgroup]
+2026-12-10T10:33:09.5813020Z ##[group]Installed versions
+2026-12-10T10:33:09.5969300Z (node:1607) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T10:33:09.5982500Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T10:33:09.5983110Z Successfully set up CPython (3.12.10)
+2026-12-10T10:33:09.5983910Z ##[endgroup]
+2026-12-10T10:33:09.6094370Z ##[group]Run pnpm/action-setup@v4
+2026-12-10T10:33:09.6094590Z with:
+2026-12-10T10:33:09.6094750Z   version: 11.25.0
+2026-12-10T10:33:09.6094900Z   dest: ~/setup-pnpm
+2026-12-10T10:33:09.6095040Z   run_install: null
+2026-12-10T10:33:09.6095190Z   cache: false
+2026-12-10T10:33:09.6095350Z   cache_dependency_path: pnpm-lock.yaml
+2026-12-10T10:33:09.6095800Z   package_json_file: package.json
+2026-12-10T10:33:09.6096020Z   standalone: false
+2026-12-10T10:33:09.6096180Z env:
+2026-12-10T10:33:09.6096370Z   QA_WORK_END_UTC: 2026-12-10T11:23:06.346Z
+2026-12-10T10:33:09.6096650Z   QA_FINAL_STOP_UTC: 2026-12-10T14:45:00Z
+2026-12-10T10:33:09.6096980Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:09.6097390Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-10T10:33:09.6098060Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:09.6098480Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:09.6098830Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:09.6099150Z ##[endgroup]
+2026-12-10T10:33:09.7973760Z ##[group]Running self-installer...
+2026-12-10T10:33:10.2159800Z (node:1609) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T10:33:10.2161060Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T10:33:10.5036190Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-10T10:33:10.5100140Z Packages: +1
+2026-12-10T10:33:10.5104850Z +
+2026-12-10T10:33:11.1514900Z Progress: resolved 1, reused 0, downloaded 1, added 1, done
+2026-12-10T10:33:11.2074480Z 
+2026-12-10T10:33:11.2074950Z dependencies:
+2026-12-10T10:33:11.2075340Z + pnpm 11.25.0 (12.28.0 is available)
+2026-12-10T10:33:11.2075530Z 
+2026-12-10T10:33:11.2131030Z Done in 1.2s
+2026-12-10T10:33:11.2272250Z ##[endgroup]
+2026-12-10T10:33:11.2273980Z Installation Completed!
+2026-12-10T10:33:11.2590130Z ##[group]Run dtolnay/rust-toolchain@stable
+2026-12-10T10:33:11.2590380Z with:
+2026-12-10T10:33:11.2590520Z   targets: wasm32-unknown-unknown
+2026-12-10T10:33:11.2590730Z   toolchain: stable
+2026-12-10T10:33:11.2590880Z env:
+2026-12-10T10:33:11.2591040Z   QA_WORK_END_UTC: 2026-12-10T11:23:06.346Z
+2026-12-10T10:33:11.2591280Z   QA_FINAL_STOP_UTC: 2026-12-10T14:45:00Z
+2026-12-10T10:33:11.2591580Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:11.2592000Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-10T10:33:11.2592420Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:11.2592800Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:11.2593150Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:11.2593500Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-10T10:33:11.2593770Z ##[endgroup]
+2026-12-10T10:33:11.2650230Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-12-10T10:33:11.2690270Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-10T10:33:11.2690560Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-12-10T10:33:11.2691120Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-12-10T10:33:11.2691690Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-12-10T10:33:11.2691980Z [36;1m  exit 1[0m
+2026-12-10T10:33:11.2692240Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-12-10T10:33:11.2692580Z [36;1m  if [[ macOS == macOS ]]; then[0m
+2026-12-10T10:33:11.2693010Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-10T10:33:11.2693480Z [36;1m  else[0m
+2026-12-10T10:33:11.2693800Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-10T10:33:11.2694160Z [36;1m  fi[0m
+2026-12-10T10:33:11.2694510Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-12-10T10:33:11.2695060Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-12-10T10:33:11.2695500Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-12-10T10:33:11.2696030Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-12-10T10:33:11.2696430Z [36;1melse[0m
+2026-12-10T10:33:11.2699320Z [36;1m  delimiter=EOF[0m
+2026-12-10T10:33:11.2699610Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-12-10T10:33:11.2700080Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-12-10T10:33:11.2700470Z [36;1mfi[0m
+2026-12-10T10:33:11.2756230Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T10:33:11.2756650Z env:
+2026-12-10T10:33:11.2756930Z   QA_WORK_END_UTC: 2026-12-10T11:23:06.346Z
+2026-12-10T10:33:11.2757200Z   QA_FINAL_STOP_UTC: 2026-12-10T14:45:00Z
+2026-12-10T10:33:11.2757540Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:11.2757950Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-10T10:33:11.2758350Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:11.2758720Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:11.2759110Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:11.2759480Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-10T10:33:11.2759720Z   toolchain: stable
+2026-12-10T10:33:11.2759860Z ##[endgroup]
+2026-12-10T10:33:11.3341200Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=68]
+2026-12-10T10:33:11.3344770Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-12-10T10:33:11.3366690Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-12-10T10:33:11.3367190Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV[0m
+2026-12-10T10:33:11.3411070Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T10:33:11.3411380Z env:
+2026-12-10T10:33:11.3411590Z   QA_WORK_END_UTC: 2026-12-10T11:23:06.346Z
+2026-12-10T10:33:11.3411920Z   QA_FINAL_STOP_UTC: 2026-12-10T14:45:00Z
+2026-12-10T10:33:11.3412280Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:11.3412780Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-10T10:33:11.3413250Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:11.3413650Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:11.3414060Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:11.3414650Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-10T10:33:11.3414970Z ##[endgroup]
+2026-12-10T10:33:11.3732050Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=38]
+2026-12-10T10:33:11.3734350Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-12-10T10:33:11.3783560Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-10T10:33:11.3783890Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-12-10T10:33:11.3784560Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y[0m
+2026-12-10T10:33:11.3785220Z [36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH[0m
+2026-12-10T10:33:11.3785430Z [36;1mfi[0m
+2026-12-10T10:33:11.3819340Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T10:33:11.3819600Z env:
+2026-12-10T10:33:11.3819770Z   QA_WORK_END_UTC: 2026-12-10T11:23:06.346Z
+2026-12-10T10:33:11.3820000Z   QA_FINAL_STOP_UTC: 2026-12-10T14:45:00Z
+2026-12-10T10:33:11.3820350Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:11.3820800Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-10T10:33:11.3821210Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:11.3821580Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:11.3821980Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:11.3822610Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-10T10:33:11.3822860Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-10T10:33:11.3823040Z ##[endgroup]
+2026-12-10T10:33:11.4157250Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=42]
+2026-12-10T10:33:11.4159440Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-12-10T10:33:11.4164920Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-10T10:33:11.4173760Z ##[start-action display=rustup toolchain install stable;id=__dtolnay_rust-toolchain.__run_4]
+2026-12-10T10:33:11.4200760Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-10T10:33:11.4202070Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-12-10T10:33:11.4202440Z [36;1mflags=()[0m
+2026-12-10T10:33:11.4202730Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-12-10T10:33:11.4203070Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-12-10T10:33:11.4203500Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-12-10T10:33:11.4204130Z [36;1mlog=$(mktemp)[0m
+2026-12-10T10:33:11.4204320Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-12-10T10:33:11.4204540Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-12-10T10:33:11.4205010Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-12-10T10:33:11.4205480Z [36;1m    break[0m
+2026-12-10T10:33:11.4205640Z [36;1m  else[0m
+2026-12-10T10:33:11.4205800Z [36;1m    status=$?[0m
+2026-12-10T10:33:11.4205960Z [36;1m  fi[0m
+2026-12-10T10:33:11.4206200Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-12-10T10:33:11.4206720Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-12-10T10:33:11.4207110Z [36;1m    exit "$status"[0m
+2026-12-10T10:33:11.4207290Z [36;1m  fi[0m
+2026-12-10T10:33:11.4207580Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-12-10T10:33:11.4207930Z [36;1m  sleep 30[0m
+2026-12-10T10:33:11.4208090Z [36;1mdone[0m
+2026-12-10T10:33:11.4238620Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T10:33:11.4238870Z env:
+2026-12-10T10:33:11.4239040Z   QA_WORK_END_UTC: 2026-12-10T11:23:06.346Z
+2026-12-10T10:33:11.4239290Z   QA_FINAL_STOP_UTC: 2026-12-10T14:45:00Z
+2026-12-10T10:33:11.4239590Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:11.4240020Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-10T10:33:11.4240530Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:11.4240970Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:11.4241430Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:11.4241810Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-10T10:33:11.4242140Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-10T10:33:11.4242380Z   toolchain: stable
+2026-12-10T10:33:11.4242570Z   targets: wasm32-unknown-unknown
+2026-12-10T10:33:11.4242770Z   components: 
+2026-12-10T10:33:11.4242940Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-10T10:33:11.4243140Z ##[endgroup]
+2026-12-10T10:33:11.8666160Z info: syncing channel updates for stable-aarch64-apple-darwin
+2026-12-10T10:33:12.0074970Z info: latest update on 2026-11-27 for version 1.100.1 (20ddd0171 2026-11-25)
+2026-12-10T10:33:12.0225670Z info: downloading component rust-std
+2026-12-10T10:33:13.7910820Z 
+2026-12-10T10:33:13.8233820Z   stable-aarch64-apple-darwin updated - rustc 1.100.1 (20ddd0171 2026-11-25) (from rustc 1.100.1 (20ddd0171 2026-11-25))
+2026-12-10T10:33:13.8234790Z 
+2026-12-10T10:33:13.8235210Z info: self-update is disabled for this build of rustup
+2026-12-10T10:33:13.8235790Z info: any updates to rustup will need to be fetched with your system package manager
+2026-12-10T10:33:13.8633910Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=2445]
+2026-12-10T10:33:13.8645960Z ##[start-action display=rustup default stable;id=__dtolnay_rust-toolchain.__run_5]
+2026-12-10T10:33:13.8704430Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-10T10:33:13.8704820Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-12-10T10:33:13.8740260Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T10:33:13.8740520Z env:
+2026-12-10T10:33:13.8740730Z   QA_WORK_END_UTC: 2026-12-10T11:23:06.346Z
+2026-12-10T10:33:13.8740960Z   QA_FINAL_STOP_UTC: 2026-12-10T14:45:00Z
+2026-12-10T10:33:13.8741270Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:13.8741700Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-10T10:33:13.8742130Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:13.8742500Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:13.8743100Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:13.8743470Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-10T10:33:13.8743790Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-10T10:33:13.8744050Z   toolchain: stable
+2026-12-10T10:33:13.8744220Z ##[endgroup]
+2026-12-10T10:33:13.9367180Z info: using existing install for stable-aarch64-apple-darwin
+2026-12-10T10:33:13.9415510Z info: default toolchain set to stable-aarch64-apple-darwin
+2026-12-10T10:33:13.9415890Z 
+2026-12-10T10:33:13.9630270Z   stable-aarch64-apple-darwin unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-10T10:33:13.9630670Z 
+2026-12-10T10:33:13.9656180Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=100]
+2026-12-10T10:33:13.9664990Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-12-10T10:33:13.9715700Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-10T10:33:13.9717720Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-12-10T10:33:13.9719260Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-12-10T10:33:13.9719890Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-12-10T10:33:13.9803230Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T10:33:13.9803940Z env:
+2026-12-10T10:33:13.9804410Z   QA_WORK_END_UTC: 2026-12-10T11:23:06.346Z
+2026-12-10T10:33:13.9805190Z   QA_FINAL_STOP_UTC: 2026-12-10T14:45:00Z
+2026-12-10T10:33:13.9806050Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:13.9807840Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-10T10:33:13.9808950Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:13.9810020Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:13.9811010Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:13.9811960Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-10T10:33:13.9812680Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-10T10:33:13.9813240Z   toolchain: stable
+2026-12-10T10:33:13.9813710Z ##[endgroup]
+2026-12-10T10:33:14.1406650Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=173]
+2026-12-10T10:33:14.1413380Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-12-10T10:33:14.1450430Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-10T10:33:14.1451310Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-12-10T10:33:14.1452040Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-12-10T10:33:14.1452650Z [36;1mfi[0m
+2026-12-10T10:33:14.1510370Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T10:33:14.1510800Z env:
+2026-12-10T10:33:14.1510990Z   QA_WORK_END_UTC: 2026-12-10T11:23:06.346Z
+2026-12-10T10:33:14.1511290Z   QA_FINAL_STOP_UTC: 2026-12-10T14:45:00Z
+2026-12-10T10:33:14.1511670Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:14.1512190Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-10T10:33:14.1512700Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:14.1513180Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:14.1513640Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:14.1514090Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-10T10:33:14.1514390Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-10T10:33:14.1514650Z ##[endgroup]
+2026-12-10T10:33:14.1880840Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=46]
+2026-12-10T10:33:14.1883330Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-12-10T10:33:14.1910780Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-10T10:33:14.1911160Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-10T10:33:14.1911450Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-10T10:33:14.1927490Z [36;1mfi[0m
+2026-12-10T10:33:14.1966040Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T10:33:14.1966330Z env:
+2026-12-10T10:33:14.1966510Z   QA_WORK_END_UTC: 2026-12-10T11:23:06.346Z
+2026-12-10T10:33:14.1966810Z   QA_FINAL_STOP_UTC: 2026-12-10T14:45:00Z
+2026-12-10T10:33:14.1967170Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:14.1967630Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-10T10:33:14.1968070Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:14.1968570Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:14.1968960Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:14.1969330Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-10T10:33:14.1969600Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-10T10:33:14.1969830Z   CARGO_INCREMENTAL: 0
+2026-12-10T10:33:14.1970000Z ##[endgroup]
+2026-12-10T10:33:14.2416080Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=53]
+2026-12-10T10:33:14.2423330Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-10T10:33:14.2461370Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-10T10:33:14.2461840Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-10T10:33:14.2462450Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/Users/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-10T10:33:14.2463080Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-10T10:33:14.2463590Z [36;1m    touch "/Users/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-10T10:33:14.2464060Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-10T10:33:14.2464500Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-10T10:33:14.2464990Z [36;1m    touch "/Users/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-10T10:33:14.2465650Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-10T10:33:14.2465940Z [36;1m  fi[0m
+2026-12-10T10:33:14.2466100Z [36;1mfi[0m
+2026-12-10T10:33:14.2532820Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T10:33:14.2533510Z env:
+2026-12-10T10:33:14.2534000Z   QA_WORK_END_UTC: 2026-12-10T11:23:06.346Z
+2026-12-10T10:33:14.2534620Z   QA_FINAL_STOP_UTC: 2026-12-10T14:45:00Z
+2026-12-10T10:33:14.2535440Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:14.2536560Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-10T10:33:14.2537670Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:14.2538710Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:14.2539700Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:14.2540650Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-10T10:33:14.2541390Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-10T10:33:14.2541940Z   CARGO_INCREMENTAL: 0
+2026-12-10T10:33:14.2542730Z   CARGO_TERM_COLOR: always
+2026-12-10T10:33:14.2543220Z   toolchain: stable
+2026-12-10T10:33:14.2543680Z ##[endgroup]
+2026-12-10T10:33:14.3653290Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=122]
+2026-12-10T10:33:14.3656530Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-10T10:33:14.3673580Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-10T10:33:14.3674320Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-10T10:33:14.3674960Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-10T10:33:14.3675480Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-10T10:33:14.3675830Z [36;1mfi[0m
+2026-12-10T10:33:14.3711810Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T10:33:14.3712120Z env:
+2026-12-10T10:33:14.3712330Z   QA_WORK_END_UTC: 2026-12-10T11:23:06.346Z
+2026-12-10T10:33:14.3712630Z   QA_FINAL_STOP_UTC: 2026-12-10T14:45:00Z
+2026-12-10T10:33:14.3712990Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:14.3713510Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-10T10:33:14.3714010Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:14.3714490Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:14.3714930Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:14.3715330Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-10T10:33:14.3715650Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-10T10:33:14.3716120Z   CARGO_INCREMENTAL: 0
+2026-12-10T10:33:14.3716320Z   CARGO_TERM_COLOR: always
+2026-12-10T10:33:14.3716530Z   toolchain: stable
+2026-12-10T10:33:14.3716730Z ##[endgroup]
+2026-12-10T10:33:14.4395350Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=73]
+2026-12-10T10:33:14.4404490Z ##[start-action display=rustc +stable --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-10T10:33:14.4440320Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-10T10:33:14.4441510Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-12-10T10:33:14.4488390Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T10:33:14.4488690Z env:
+2026-12-10T10:33:14.4488880Z   QA_WORK_END_UTC: 2026-12-10T11:23:06.346Z
+2026-12-10T10:33:14.4489140Z   QA_FINAL_STOP_UTC: 2026-12-10T14:45:00Z
+2026-12-10T10:33:14.4489450Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:14.4489950Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-10T10:33:14.4490690Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:14.4491070Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:14.4491430Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:14.4491760Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-10T10:33:14.4492010Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-10T10:33:14.4492200Z   CARGO_INCREMENTAL: 0
+2026-12-10T10:33:14.4492360Z   CARGO_TERM_COLOR: always
+2026-12-10T10:33:14.4492520Z   toolchain: stable
+2026-12-10T10:33:14.4492700Z ##[endgroup]
+2026-12-10T10:33:14.5097850Z rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-10T10:33:14.5098210Z binary: rustc
+2026-12-10T10:33:14.5098530Z commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+2026-12-10T10:33:14.5098830Z commit-date: 2026-11-25
+2026-12-10T10:33:14.5099050Z host: aarch64-apple-darwin
+2026-12-10T10:33:14.5099270Z release: 1.100.1
+2026-12-10T10:33:14.5099720Z LLVM version: 23.1.5
+2026-12-10T10:33:14.5118680Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=71]
+2026-12-10T10:33:14.5166860Z ##[group]Run pnpm install --frozen-lockfile --ignore-scripts
+2026-12-10T10:33:14.5167250Z [36;1mpnpm install --frozen-lockfile --ignore-scripts[0m
+2026-12-10T10:33:14.5201150Z shell: /bin/bash -e {0}
+2026-12-10T10:33:14.5201420Z env:
+2026-12-10T10:33:14.5201620Z   QA_WORK_END_UTC: 2026-12-10T11:23:06.346Z
+2026-12-10T10:33:14.5201860Z   QA_FINAL_STOP_UTC: 2026-12-10T14:45:00Z
+2026-12-10T10:33:14.5202160Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:14.5202600Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-10T10:33:14.5203110Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:14.5203490Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:14.5203860Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:14.5204210Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-10T10:33:14.5204550Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-10T10:33:14.5204750Z   CARGO_INCREMENTAL: 0
+2026-12-10T10:33:14.5204940Z   CARGO_TERM_COLOR: always
+2026-12-10T10:33:14.5205150Z ##[endgroup]
+2026-12-10T10:33:15.2463870Z Scope: all 2 workspace projects
+2026-12-10T10:33:15.3307640Z ? Verifying lockfile against supply-chain policies (359 entries)...
+2026-12-10T10:33:15.3366300Z Lockfile is up to date, resolution step is skipped
+2026-12-10T10:33:15.4624770Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-10T10:33:15.5087550Z Packages: +299
+2026-12-10T10:33:15.5088850Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-12-10T10:33:16.4695920Z Progress: resolved 299, reused 0, downloaded 0, added 0
+2026-12-10T10:33:17.4703820Z Progress: resolved 299, reused 0, downloaded 24, added 0
+2026-12-10T10:33:18.4731630Z Progress: resolved 299, reused 0, downloaded 41, added 0
+2026-12-10T10:33:18.6829620Z ✓ Lockfile passes supply-chain policies (359 entries in 3.3s)
+2026-12-10T10:33:19.4724750Z Progress: resolved 299, reused 0, downloaded 63, added 0
+2026-12-10T10:33:19.4919990Z Packages are cloned from the content-addressable store to the virtual store.
+2026-12-10T10:33:19.4993220Z   Content-addressable store is at: /Users/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-10T10:33:19.5128110Z   Virtual store is at:             node_modules/.pnpm
+2026-12-10T10:33:20.4755070Z Progress: resolved 299, reused 0, downloaded 286, added 16
+2026-12-10T10:33:21.4910210Z Progress: resolved 299, reused 0, downloaded 299, added 69
+2026-12-10T10:33:22.1552180Z Progress: resolved 299, reused 0, downloaded 299, added 299, done
+2026-12-10T10:33:22.3657140Z 
+2026-12-10T10:33:22.3673990Z dependencies:
+2026-12-10T10:33:22.3674470Z + @betteroffice/docx 0.5.1
+2026-12-10T10:33:22.3674940Z + @betteroffice/docx-i18n 0.5.1
+2026-12-10T10:33:22.3683950Z + @betteroffice/docx-react 0.5.1
+2026-12-10T10:33:22.3693240Z + @betteroffice/fonts 0.4.0
+2026-12-10T10:33:22.3694330Z + @betteroffice/fonts-cjk 0.4.0
+2026-12-10T10:33:22.3695450Z + @betteroffice/pptx 0.5.1
+2026-12-10T10:33:22.3696310Z + @betteroffice/pptx-i18n 0.5.1
+2026-12-10T10:33:22.3697320Z + @betteroffice/pptx-react 0.5.1
+2026-12-10T10:33:22.3698240Z + @betteroffice/xlsx 0.5.1
+2026-12-10T10:33:22.3699110Z + @betteroffice/xlsx-i18n 0.5.1
+2026-12-10T10:33:22.3700140Z + @betteroffice/xlsx-react 0.5.1
+2026-12-10T10:33:22.3701460Z + @fontsource/inter 5.3.0
+2026-12-10T10:33:22.3702160Z + @fontsource/space-grotesk 5.3.0
+2026-12-10T10:33:22.3702990Z + @tauri-apps/api 2.12.4
+2026-12-10T10:33:22.3703490Z + @tauri-apps/plugin-clipboard-manager 2.3.2
+2026-12-10T10:33:22.3703900Z + @xmldom/xmldom 0.9.12
+2026-12-10T10:33:22.3704250Z + buffer 6.0.3
+2026-12-10T10:33:22.3705300Z + events 3.3.0
+2026-12-10T10:33:22.3725150Z + fflate 0.8.3
+2026-12-10T10:33:22.3725570Z + i18next 26.5.3
+2026-12-10T10:33:22.3725930Z + lucide-react 0.468.0
+2026-12-10T10:33:22.3726310Z + mathjax-full 3.2.2
+2026-12-10T10:33:22.3726760Z + mdast-util-from-markdown 2.1.0
+2026-12-10T10:33:22.3728100Z + mdast-util-gfm 3.1.0
+2026-12-10T10:33:22.3728550Z + mdb-reader 3.2.0
+2026-12-10T10:33:22.3728920Z + micromark-extension-gfm 3.0.0
+2026-12-10T10:33:22.3729330Z + process 0.11.10
+2026-12-10T10:33:22.3729670Z + react 19.3.1
+2026-12-10T10:33:22.3729970Z + react-dom 19.3.1
+2026-12-10T10:33:22.3730420Z + react-i18next 17.1.0
+2026-12-10T10:33:22.3731930Z + react-markdown 10.1.0
+2026-12-10T10:33:22.3732990Z + remark-gfm 4.0.1
+2026-12-10T10:33:22.3733360Z + sql.js 1.14.2
+2026-12-10T10:33:22.3733730Z + stream-browserify 3.0.0
+2026-12-10T10:33:22.3733930Z 
+2026-12-10T10:33:22.3734120Z devDependencies:
+2026-12-10T10:33:22.3734490Z + @tauri-apps/cli 2.12.3
+2026-12-10T10:33:22.3734820Z + @types/node 22.20.5
+2026-12-10T10:33:22.3735190Z + @types/react 19.3.0
+2026-12-10T10:33:22.3735560Z + @types/react-dom 19.3.0
+2026-12-10T10:33:22.3735890Z + @types/sql.js 1.4.11
+2026-12-10T10:33:22.3736270Z + playwright 1.62.1
+2026-12-10T10:33:22.3736820Z + prettier 3.6.2
+2026-12-10T10:33:22.3737320Z + typescript 5.9.3
+2026-12-10T10:33:22.3737760Z + vite 7.3.7
+2026-12-10T10:33:22.3738270Z + vitest 3.2.7
+2026-12-10T10:33:22.3738590Z 
+2026-12-10T10:33:22.3819640Z Done in 7.7s using pnpm v11.25.0
+2026-12-10T10:33:22.4549480Z ##[group]Run pnpm exec playwright install --with-deps chromium
+2026-12-10T10:33:22.4550900Z [36;1mpnpm exec playwright install --with-deps chromium[0m
+2026-12-10T10:33:22.4591690Z shell: /bin/bash -e {0}
+2026-12-10T10:33:22.4591930Z env:
+2026-12-10T10:33:22.4592210Z   QA_WORK_END_UTC: 2026-12-10T11:23:06.346Z
+2026-12-10T10:33:22.4592500Z   QA_FINAL_STOP_UTC: 2026-12-10T14:45:00Z
+2026-12-10T10:33:22.4592910Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:22.4593350Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-10T10:33:22.4593850Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:22.4594340Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:22.4594760Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:22.4595200Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-10T10:33:22.4595590Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-10T10:33:22.4595850Z   CARGO_INCREMENTAL: 0
+2026-12-10T10:33:22.4596020Z   CARGO_TERM_COLOR: always
+2026-12-10T10:33:22.4596180Z ##[endgroup]
+2026-12-10T10:33:23.7063960Z Downloading Chrome for Testing 151.0.7922.34 (playwright chromium v1234) from https://cdn.playwright.dev/builds/cft/151.0.7922.34/mac-arm64/chrome-mac-arm64.zip
+2026-12-10T10:33:24.1691770Z |                                                                                |   0% of 178.7 MiB
+2026-12-10T10:33:24.3587930Z |■■■■■■■■                                                                        |  10% of 178.7 MiB
+2026-12-10T10:33:24.4893710Z |■■■■■■■■■■■■■■■■                                                                |  20% of 178.7 MiB
+2026-12-10T10:33:24.5883290Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 178.7 MiB
+2026-12-10T10:33:24.6952630Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 178.7 MiB
+2026-12-10T10:33:24.7945300Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 178.7 MiB
+2026-12-10T10:33:24.9082550Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 178.7 MiB
+2026-12-10T10:33:25.0086680Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 178.7 MiB
+2026-12-10T10:33:25.1168690Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 178.7 MiB
+2026-12-10T10:33:25.2103920Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 178.7 MiB
+2026-12-10T10:33:25.2937610Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 178.7 MiB
+2026-12-10T10:33:28.9453790Z Chrome for Testing 151.0.7922.34 (playwright chromium v1234) downloaded to /Users/runner/Library/Caches/ms-playwright/chromium-1234
+2026-12-10T10:33:28.9459630Z Downloading FFmpeg (playwright ffmpeg v1011) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-mac-arm64.zip
+2026-12-10T10:33:29.3268050Z |                                                                                |   1% of 1 MiB
+2026-12-10T10:33:29.3301090Z |■■■■■■■■                                                                        |  10% of 1 MiB
+2026-12-10T10:33:29.3347560Z |■■■■■■■■■■■■■■■■                                                                |  20% of 1 MiB
+2026-12-10T10:33:29.3366900Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  31% of 1 MiB
+2026-12-10T10:33:29.3381870Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 1 MiB
+2026-12-10T10:33:29.3425650Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 1 MiB
+2026-12-10T10:33:29.3436010Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 1 MiB
+2026-12-10T10:33:29.3442200Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  71% of 1 MiB
+2026-12-10T10:33:29.3462440Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  81% of 1 MiB
+2026-12-10T10:33:29.3483760Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 1 MiB
+2026-12-10T10:33:29.3488860Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 1 MiB
+2026-12-10T10:33:29.3920560Z FFmpeg (playwright ffmpeg v1011) downloaded to /Users/runner/Library/Caches/ms-playwright/ffmpeg-1011
+2026-12-10T10:33:29.3927470Z Downloading Chrome Headless Shell 151.0.7922.34 (playwright chromium-headless-shell v1234) from https://cdn.playwright.dev/builds/cft/151.0.7922.34/mac-arm64/chrome-headless-shell-mac-arm64.zip
+2026-12-10T10:33:29.8253250Z |                                                                                |   0% of 94.7 MiB
+2026-12-10T10:33:29.9078810Z |■■■■■■■■                                                                        |  10% of 94.7 MiB
+2026-12-10T10:33:29.9967050Z |■■■■■■■■■■■■■■■■                                                                |  20% of 94.7 MiB
+2026-12-10T10:33:30.0502570Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 94.7 MiB
+2026-12-10T10:33:30.1579660Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 94.7 MiB
+2026-12-10T10:33:30.2103420Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 94.7 MiB
+2026-12-10T10:33:30.2710470Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 94.7 MiB
+2026-12-10T10:33:30.3438320Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 94.7 MiB
+2026-12-10T10:33:30.3945520Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 94.7 MiB
+2026-12-10T10:33:30.4546360Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 94.7 MiB
+2026-12-10T10:33:30.5070750Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 94.7 MiB
+2026-12-10T10:33:32.3923410Z Chrome Headless Shell 151.0.7922.34 (playwright chromium-headless-shell v1234) downloaded to /Users/runner/Library/Caches/ms-playwright/chromium_headless_shell-1234
+2026-12-10T10:33:32.4631240Z ##[group]Run node -e "const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'); const a=path.resolve('app'),q=path.resolve('control'); for(const f of ['package.json','pnpm-lock.yaml','scripts/writer-proefbuild.mjs']) assert.equal(fs.readFileSync(path.join(a,f),'utf8').replace(/\r\n/g,'\n'),fs.readFileSync(path.join(q,f),'utf8').replace(/\r\n/g,'\n')); assert.deepEqual(fs.readFileSync(path.join(a,'scripts/writer-proefbuild.mjs')),fs.readFileSync(path.join(q,'scripts/writer-proefbuild.mjs'))); assert(!fs.existsSync(path.join(q,'node_modules'))); fs.symlinkSync(path.join(a,'node_modules'),path.join(q,'node_modules'),process.platform==='win32'?'junction':'dir');"
+2026-12-10T10:33:32.4637820Z [36;1mnode -e "const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'); const a=path.resolve('app'),q=path.resolve('control'); for(const f of ['package.json','pnpm-lock.yaml','scripts/writer-proefbuild.mjs']) assert.equal(fs.readFileSync(path.join(a,f),'utf8').replace(/\r\n/g,'\n'),fs.readFileSync(path.join(q,f),'utf8').replace(/\r\n/g,'\n')); assert.deepEqual(fs.readFileSync(path.join(a,'scripts/writer-proefbuild.mjs')),fs.readFileSync(path.join(q,'scripts/writer-proefbuild.mjs'))); assert(!fs.existsSync(path.join(q,'node_modules'))); fs.symlinkSync(path.join(a,'node_modules'),path.join(q,'node_modules'),process.platform==='win32'?'junction':'dir');"[0m
+2026-12-10T10:33:32.4707180Z shell: /bin/bash -e {0}
+2026-12-10T10:33:32.4707530Z env:
+2026-12-10T10:33:32.4707780Z   QA_WORK_END_UTC: 2026-12-10T11:23:06.346Z
+2026-12-10T10:33:32.4708260Z   QA_FINAL_STOP_UTC: 2026-12-10T14:45:00Z
+2026-12-10T10:33:32.4708620Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:32.4709140Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-10T10:33:32.4709660Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:32.4710110Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:32.4710620Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:32.4711010Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-10T10:33:32.4711390Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-10T10:33:32.4711660Z   CARGO_INCREMENTAL: 0
+2026-12-10T10:33:32.4711960Z   CARGO_TERM_COLOR: always
+2026-12-10T10:33:32.4712180Z ##[endgroup]
+2026-12-10T10:33:32.6080010Z ##[group]Run node scripts/writer-proefbuild.mjs build .local/dist-focus /
+2026-12-10T10:33:32.6080660Z [36;1mnode scripts/writer-proefbuild.mjs build .local/dist-focus /[0m
+2026-12-10T10:33:32.6081080Z [36;1mnode scripts/writer-proefbuild.mjs build .local/dist-focus-hosted /office/[0m
+2026-12-10T10:33:32.6123190Z shell: /bin/bash -e {0}
+2026-12-10T10:33:32.6123500Z env:
+2026-12-10T10:33:32.6124030Z   QA_WORK_END_UTC: 2026-12-10T11:23:06.346Z
+2026-12-10T10:33:32.6125510Z   QA_FINAL_STOP_UTC: 2026-12-10T14:45:00Z
+2026-12-10T10:33:32.6126070Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:32.6126590Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-10T10:33:32.6127250Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:32.6127730Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:32.6128280Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:33:32.6129290Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-10T10:33:32.6129580Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-10T10:33:32.6129870Z   CARGO_INCREMENTAL: 0
+2026-12-10T10:33:32.6130960Z   CARGO_TERM_COLOR: always
+2026-12-10T10:33:32.6131240Z   OFFICE_TEST_SOURCE: d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c
+2026-12-10T10:33:32.6131690Z ##[endgroup]
+2026-12-10T10:33:47.0196190Z Lettertypen: 20 extra families (18.3 MB), 95 gedownload.
+2026-12-10T10:33:48.3517000Z Woordenboeken: 3 talen (3.6 MB), 8 gedownload.
+2026-12-10T10:33:57.2977310Z Spellingmodule: gebouwd (f3518dadbbf2a045).
+2026-12-10T10:33:57.8316920Z Licentieteksten van 241 productieafhankelijkheden opgenomen.
+2026-12-10T10:34:56.5915850Z {"source":"d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c","route":"/","outDir":".local/dist-focus","receiptPath":".local/dist-focus.build.json","files":717}
+2026-12-10T10:34:57.6830220Z Lettertypen: 20 extra families (18.3 MB) uit de cache.
+2026-12-10T10:34:57.7115480Z Woordenboeken: 3 talen (3.6 MB) uit de cache.
+2026-12-10T10:34:57.7222840Z Spellingmodule: uit de cache (f3518dadbbf2a045).
+2026-12-10T10:34:58.4309210Z Licentieteksten van 241 productieafhankelijkheden opgenomen.
+2026-12-10T10:35:33.0289990Z Gehoste bouw in .local/dist-focus-hosted: geen externe bronnen of absolute paden.
+2026-12-10T10:35:34.0389340Z {"source":"d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c","route":"/office/","outDir":".local/dist-focus-hosted","receiptPath":".local/dist-focus-hosted.build.json","files":625}
+2026-12-10T10:35:34.0907790Z ##[group]Run node ../control/qa/fix-round-20261210/run-browser-round.mjs
+2026-12-10T10:35:34.0911760Z [36;1mnode ../control/qa/fix-round-20261210/run-browser-round.mjs[0m
+2026-12-10T10:35:34.1465070Z shell: /bin/bash -e {0}
+2026-12-10T10:35:34.1466010Z env:
+2026-12-10T10:35:34.1467520Z   QA_WORK_END_UTC: 2026-12-10T11:23:06.346Z
+2026-12-10T10:35:34.1479380Z   QA_FINAL_STOP_UTC: 2026-12-10T14:45:00Z
+2026-12-10T10:35:34.1480120Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:35:34.1480870Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-10T10:35:34.1481430Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:35:34.1482060Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:35:34.1482600Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:35:34.1483580Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-10T10:35:34.1484180Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-10T10:35:34.1484540Z   CARGO_INCREMENTAL: 0
+2026-12-10T10:35:34.1484980Z   CARGO_TERM_COLOR: always
+2026-12-10T10:35:34.1485290Z   RUN_FIX_ROUND: 1
+2026-12-10T10:35:34.1485810Z   QA_EXPECTED_SOURCE: d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c
+2026-12-10T10:35:34.1486480Z   QA_EXPECTED_QA_SOURCE: 6094affce16dddcbc63a1bd8f1977b2049420158
+2026-12-10T10:35:34.1487230Z ##[endgroup]
+2026-12-10T10:35:34.9144200Z node:internal/modules/run_main:123
+2026-12-10T10:35:34.9226530Z     triggerUncaughtException(
+2026-12-10T10:35:34.9237820Z     ^
+2026-12-10T10:35:34.9239540Z 
+2026-12-10T10:35:34.9241180Z AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+2026-12-10T10:35:34.9241890Z + actual - expected
+2026-12-10T10:35:34.9242130Z 
+2026-12-10T10:35:34.9242420Z + '?? node_modules'
+2026-12-10T10:35:34.9243070Z - ''
+2026-12-10T10:35:34.9244510Z 
+2026-12-10T10:35:34.9245750Z     at main (file:///Users/runner/work/open-office-studio/open-office-studio/control/qa/fix-round-20261210/run-browser-round.mjs:87:79)
+2026-12-10T10:35:34.9246710Z     at file:///Users/runner/work/open-office-studio/open-office-studio/control/qa/fix-round-20261210/run-browser-round.mjs:149:132 {
+2026-12-10T10:35:34.9247460Z   generatedMessage: true,
+2026-12-10T10:35:34.9247930Z   code: 'ERR_ASSERTION',
+2026-12-10T10:35:34.9250660Z   actual: '?? node_modules',
+2026-12-10T10:35:34.9250920Z   expected: '',
+2026-12-10T10:35:34.9251130Z   operator: 'strictEqual',
+2026-12-10T10:35:34.9251530Z   diff: 'simple'
+2026-12-10T10:35:34.9251690Z }
+2026-12-10T10:35:34.9251920Z 
+2026-12-10T10:35:34.9251980Z Node.js v22.23.5
+2026-12-10T10:35:34.9264290Z ##[error]Process completed with exit code 1.
+2026-12-10T10:35:34.9385290Z ##[group]Run actions/upload-artifact@v4
+2026-12-10T10:35:34.9385730Z with:
+2026-12-10T10:35:34.9385970Z   name: fix-round-followup-macOS
+2026-12-10T10:35:34.9386520Z   path: app/.local/fix-round-browser/
+app/.local/dist-focus.build.json
+app/.local/dist-focus-hosted.build.json
+control/.local/fix-round-browser/
+
+2026-12-10T10:35:34.9387070Z   include-hidden-files: true
+2026-12-10T10:35:34.9387330Z   if-no-files-found: warn
+2026-12-10T10:35:34.9387660Z   compression-level: 6
+2026-12-10T10:35:34.9388020Z   overwrite: false
+2026-12-10T10:35:34.9388240Z env:
+2026-12-10T10:35:34.9388540Z   QA_WORK_END_UTC: 2026-12-10T11:23:06.346Z
+2026-12-10T10:35:34.9388870Z   QA_FINAL_STOP_UTC: 2026-12-10T14:45:00Z
+2026-12-10T10:35:34.9389360Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:35:34.9389900Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-10T10:35:34.9390400Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:35:34.9390790Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:35:34.9391180Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-10T10:35:34.9391540Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-10T10:35:34.9391780Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-10T10:35:34.9391970Z   CARGO_INCREMENTAL: 0
+2026-12-10T10:35:34.9392170Z   CARGO_TERM_COLOR: always
+2026-12-10T10:35:34.9392350Z ##[endgroup]
+2026-12-10T10:35:35.5833460Z (node:3707) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T10:35:35.5923930Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T10:35:35.6001230Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-10T10:35:35.6004430Z The least common ancestor is /Users/runner/work/open-office-studio/open-office-studio. This will be the root directory of the artifact
+2026-12-10T10:35:35.6005210Z With the provided path, there will be 2 files uploaded
+2026-12-10T10:35:35.6015920Z Artifact name is valid!
+2026-12-10T10:35:35.6017070Z Root directory input is valid!
+2026-12-10T10:35:36.0261240Z Beginning upload of artifact content to blob storage
+2026-12-10T10:35:36.0664650Z (node:3707) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T10:35:36.4555150Z Uploaded bytes 65159
+2026-12-10T10:35:36.5251630Z Finished uploading artifact content to blob storage!
+2026-12-10T10:35:36.5253770Z SHA256 digest of uploaded artifact zip is 3df3eefe6e2d5ae7d267c113baf1ed7f823511236f372ee04a4e107ac006d1f4
+2026-12-10T10:35:36.5255230Z Finalizing artifact upload
+2026-12-10T10:35:36.9453810Z Artifact fix-round-followup-macOS.zip successfully finalized. Artifact ID 16395520431
+2026-12-10T10:35:36.9454850Z Artifact fix-round-followup-macOS has been successfully uploaded! Final size is 65159 bytes. Artifact ID is 16395520431
+2026-12-10T10:35:36.9463410Z Artifact download URL: https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/48526083304/artifacts/16395520431
+2026-12-10T10:35:36.9686650Z Post job cleanup.
+2026-12-10T10:35:37.2211170Z Pruning is unnecessary.
+2026-12-10T10:35:37.2387450Z Post job cleanup.
+2026-12-10T10:35:37.4285850Z [command]/opt/homebrew/bin/git version
+2026-12-10T10:35:37.4413720Z git version 2.56.1
+2026-12-10T10:35:37.4442350Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/cf2151dd-8c56-45e0-a322-7700eb29e082/.gitconfig'
+2026-12-10T10:35:37.4451710Z Temporarily overriding HOME='/Users/runner/work/_temp/cf2151dd-8c56-45e0-a322-7700eb29e082' before making global git config changes
+2026-12-10T10:35:37.4453020Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T10:35:37.4478660Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/open-office-studio/open-office-studio/control
+2026-12-10T10:35:37.4600860Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T10:35:37.4705270Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T10:35:37.6637910Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T10:35:37.6739140Z http.https://github.com/.extraheader
+2026-12-10T10:35:37.6749000Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-10T10:35:37.6904110Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T10:35:37.9300800Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T10:35:37.9411050Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T10:35:38.1375120Z Post job cleanup.
+2026-12-10T10:35:38.3352710Z [command]/opt/homebrew/bin/git version
+2026-12-10T10:35:38.3469530Z git version 2.56.1
+2026-12-10T10:35:38.3528420Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/a5e73b94-816a-45fc-94d0-1256c386b24b/.gitconfig'
+2026-12-10T10:35:38.3541340Z Temporarily overriding HOME='/Users/runner/work/_temp/a5e73b94-816a-45fc-94d0-1256c386b24b' before making global git config changes
+2026-12-10T10:35:38.3543430Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T10:35:38.3546930Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/open-office-studio/open-office-studio/app
+2026-12-10T10:35:38.3642370Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T10:35:38.3729100Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T10:35:38.5076200Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T10:35:38.5178930Z http.https://github.com/.extraheader
+2026-12-10T10:35:38.5304640Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-10T10:35:38.5306740Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T10:35:38.7387540Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T10:35:38.7712500Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T10:35:38.9763590Z Cleaning up orphan processes
+2026-12-10T10:35:41.8386850Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, actions/upload-artifact@v4, pnpm/action-setup@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
