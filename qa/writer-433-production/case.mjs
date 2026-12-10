@@ -48,7 +48,7 @@ export async function runWriter433({browser,url,fixture,output,budget,allocation
   const sourceParagraphs=readDocument(fixture);assert.equal(sourceParagraphs.length,1);assert.equal(sourceParagraphs[0].text,'','Qualified empty Writer template required');
   await fs.mkdir(output,{recursive:true});assert.equal((await fs.readdir(output)).length,0,'Fresh private case output');
   const report={status:'running',allocation,fixtureSha256:hash(fixture),clipboard:'Real Chromium Clipboard API on an isolated CI host; synthetic HTML/plain fixture, no clipboard shim or other native application',files:[],networkAttempts:[],pageErrors:[],cleanup:{},startedAtMs:Date.now(),nativeAcceptance:false};
-  const contexts=new Set(),savedPages=new WeakSet();let current,failure;
+  const contexts=new Set();let current,failure;
   const accelerator=process.platform==='darwin'?'Meta':'Control';
   async function focus(){
     const witness=await current.page.evaluate(()=>{const e=document.activeElement;return {tag:e?.tagName,editor:e?.classList.contains('paged-editor__yrs-input'),story:e?.getAttribute('data-yrs-story'),readOnly:e?.readOnly};});
@@ -70,9 +70,13 @@ export async function runWriter433({browser,url,fixture,output,budget,allocation
     await canvas.click({position:{x:200,y:100}});await focus();await page.keyboard.press(`${accelerator}+Home`);return current;
   }
   async function save(label){
-    const {page}=current;await focus();const pending=page.waitForEvent('download',{timeout:budget.timeout(20000)});pending.catch(()=>{});await page.keyboard.press(`${accelerator}+s`);
-    if(!savedPages.has(page)){const d=page.getByRole('dialog',{name:'Save as',exact:true});await d.getByLabel(/File name/i).fill(label);await d.getByRole('button',{name:'Save',exact:true}).click();}
-    const download=await pending;assert.match(download.suggestedFilename(),/\.docx$/);savedPages.add(page);await download.saveAs(path.join(output,label+'.docx'));
+    const {page}=current;await focus();const pending=page.waitForEvent('download',{timeout:budget.timeout(20000)});pending.catch(()=>{});
+    const dialog=page.getByRole('dialog',{name:'Save as',exact:true});
+    const action=Promise.race([pending.then(()=> 'download'),dialog.waitFor({timeout:budget.timeout(20000)}).then(()=> 'dialog')]);action.catch(()=>{});
+    await page.keyboard.press(`${accelerator}+s`);
+    const route=await action;if(route==='dialog'){await dialog.getByLabel(/File name/i).fill(label);await dialog.getByRole('button',{name:'Save',exact:true}).click();}
+    const download=await pending;assert.match(download.suggestedFilename(),/\.docx$/);await download.saveAs(path.join(output,label+'.docx'));
+    (report.saveRoutes??=[]).push({label,route});
     const bytes=await fs.readFile(path.join(output,label+'.docx'));report.files.push({name:label+'.docx',sha256:hash(bytes)});return bytes;
   }
   try{
