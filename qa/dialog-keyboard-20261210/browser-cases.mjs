@@ -25,31 +25,74 @@ export function expectedNext(count, start, step, backwards) {
   return (start + (backwards ? -step : step) % count + count) % count;
 }
 
+export function sequentialOrder(nodes, policy) {
+  assert(['explicit-controls', 'native-save-as-radios'].includes(policy));
+  if (policy === 'explicit-controls') return nodes.map((_, i) => i);
+  const groups = new Map();
+  for (const [i, node] of nodes.entries()) {
+    assert.equal(node.tabIndex, 0, 'Native Save-as order requires ordinary zero-tabindex controls');
+    if (node.type !== 'radio') continue;
+    const r = node.radio;
+    assert.equal(node.tag, 'INPUT');
+    assert(r && typeof r.name === 'string' && r.name.length && r.documentRoot && r.peersInsideDialog);
+    assert(Number.isInteger(r.formOwner) && r.formOwner >= -1);
+    assert(Number.isInteger(r.peerCount) && r.peerCount > 0);
+    assert.equal(r.peerCheckedCount, 1, 'Exactly one checked native group member required');
+    assert.equal(r.checkedEligible, true, 'Checked member must be a visible enabled candidate');
+    assert.equal(typeof r.checked, 'boolean');
+    const key = JSON.stringify([r.formOwner, r.name]);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push({ index: i, radio: r });
+  }
+  for (const members of groups.values()) {
+    assert(members[0].radio.peerCount >= members.length);
+    assert.equal(members.filter(m => m.radio.checked).length, 1);
+    assert(members.every(m => m.radio.peerCount === members[0].radio.peerCount));
+  }
+  // Keep the entire raw node list as the fingerprint; only expected sequential
+  // Tab stops use the checked member of each qualified native HTML radio group.
+  return nodes.flatMap((n, i) => n.type !== 'radio' || n.radio.checked ? [i] : []);
+}
+
 // Read-only DOM observation. It neither changes focus nor app/model state.
 function observeDialog(dialog) {
   const nodes = [...dialog.querySelectorAll('button,select,input,textarea,a[href],[tabindex],[contenteditable="true"]')]
     .filter(e => !e.matches(':disabled') && e.tabIndex >= 0 && e.getClientRects().length > 0 &&
       getComputedStyle(e).visibility === 'visible' && !e.closest('[inert],[aria-hidden="true"]'));
-  const describe = e => ({ tag: e.tagName, type: e.getAttribute('type'), id: e.id,
-    label: e.getAttribute('aria-label'), text: e.tagName === 'BUTTON' ? e.textContent.trim() : null });
+  const describe = e => {
+    let radio = null;
+    if (e instanceof HTMLInputElement && e.type === 'radio') {
+      const peers = [...document.querySelectorAll('input[type=radio]')].filter(p => p.name === e.name && p.form === e.form && p.getRootNode() === e.getRootNode());
+      radio = { name: e.name, checked: e.checked, formOwner: e.form ? [...document.forms].indexOf(e.form) : -1,
+        documentRoot: e.getRootNode() === document, peersInsideDialog: peers.every(p => dialog.contains(p)),
+        peerCount: peers.length, peerCheckedCount: peers.filter(p => p.checked).length,
+        checkedEligible: peers.some(p => p.checked && nodes.includes(p)) };
+    }
+    return { tag: e.tagName, type: e.getAttribute('type'), id: e.id, tabIndex: e.tabIndex, radio,
+      label: e.getAttribute('aria-label'), text: e.tagName === 'BUTTON' ? e.textContent.trim() : null };
+  };
   return { active: nodes.indexOf(document.activeElement), inside: dialog.contains(document.activeElement),
     nodes: nodes.map(describe), focusVisible: document.activeElement?.matches(':focus-visible') ?? false,
     values: [...dialog.querySelectorAll('input[type="text"],input[type="search"]')].map(e => e.value) };
 }
 
-async function tabRing(page, dialog, ledger) {
+async function tabRing(page, dialog, ledger, policy) {
   const initial = await dialog.evaluate(observeDialog);
   assert(initial.inside && initial.active >= 0, 'Production initial focus is a visible enabled control');
   assert(initial.nodes.length >= 2 && initial.nodes.length <= 120, 'Bounded real production ring');
+  const order = sequentialOrder(initial.nodes, policy), start = order.indexOf(initial.active);
+  assert(start >= 0 && order.length >= 2, 'Initial focus must be a qualified sequential Tab stop');
+  ledger.push({ observation: 'initial', policy, expectedRawIndices: order, state: initial });
   for (const backwards of [false, true]) {
-    for (let step = 1; step <= initial.nodes.length; step++) {
+    for (let step = 1; step <= order.length; step++) {
       await page.keyboard.press(backwards ? 'Shift+Tab' : 'Tab');
       const state = await dialog.evaluate(observeDialog);
       ledger.push({ key: backwards ? 'Shift+Tab' : 'Tab', state });
       assert.deepEqual(state.nodes, initial.nodes, 'No controls replaced during the ring');
+      assert.deepEqual(sequentialOrder(state.nodes, policy), order, 'Native radio membership/selection stays fixed');
       assert.deepEqual(state.values, initial.values, 'Unfinished field draft survives navigation');
       assert(state.inside && state.focusVisible, 'Visible keyboard focus remains within dialog');
-      assert.equal(state.active, expectedNext(initial.nodes.length, initial.active, step, backwards));
+      assert.equal(state.active, order[expectedNext(order.length, start, step, backwards)]);
     }
   }
 }
@@ -124,7 +167,7 @@ export async function runDialogCases({ browser, baseURL, outputDir, binding, app
           const draft = kind === 'save-as' ? 'Unfinished-dialog-name' : 'Unfinished search';
           await page.keyboard.type(draft);
           assert.equal(await field.inputValue(), draft);
-          await tabRing(page, dialog, row.ledger);
+          await tabRing(page, dialog, row.ledger, kind === 'save-as' ? 'native-save-as-radios' : 'explicit-controls');
           await page.screenshot({ path: join(outputDir, `${ext}-${kind}-unfinished.png`) });
           await page.keyboard.press('Escape');
           await dialog.waitFor({ state: 'detached' });
