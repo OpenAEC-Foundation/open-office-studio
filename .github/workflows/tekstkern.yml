@@ -6,6 +6,15 @@ on:
       - 'scripts/bouw-tekstkern.py'
       - 'patches/tekstengine-*'
   workflow_dispatch:
+    inputs:
+      qa_expected_source:
+        description: Exact source for a bounded manual core proof
+        required: false
+        type: string
+      qa_stop_at_utc:
+        description: Absolute UTC stop for the bounded manual core proof
+        required: false
+        type: string
 permissions:
   contents: read
 jobs:
@@ -14,6 +23,12 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: Qualify bounded manual source and cleanup reserve
+        if: github.event_name == 'workflow_dispatch' && inputs.qa_stop_at_utc != ''
+        env:
+          KERNEL_EXPECTED_SOURCE: ${{ inputs.qa_expected_source }}
+          KERNEL_STOP_AT_UTC: ${{ inputs.qa_stop_at_utc }}
+        run: node scripts/tekstkern-proefguard.mjs
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -51,10 +66,22 @@ jobs:
         env:
           CARGO_TARGET_DIR: ${{ runner.temp }}/math-target/native
           OOS_WASM_TARGET_DIR: ${{ runner.temp }}/math-target/wasm
-        run: python3 scripts/bouw-tekstkern.py --bronmap "$RUNNER_TEMP/math-source" --uitvoer "$RUNNER_TEMP/math-core" --controle
+        shell: bash
+        run: |
+          if [[ -n "${KERNEL_WORK_END_UTC:-}" ]]; then
+            remaining=$(python3 -c 'import os,time,datetime; print(int(datetime.datetime.fromisoformat(os.environ["KERNEL_WORK_END_UTC"].replace("Z","+00:00")).timestamp()-time.time()))')
+            test "$remaining" -gt 5
+            timeout --signal=TERM --kill-after=5s "${remaining}s" python3 scripts/bouw-tekstkern.py --bronmap "$RUNNER_TEMP/math-source" --uitvoer "$RUNNER_TEMP/math-core" --controle
+          else
+            python3 scripts/bouw-tekstkern.py --bronmap "$RUNNER_TEMP/math-source" --uitvoer "$RUNNER_TEMP/math-core" --controle
+          fi
       - name: Bouwbestanden bewaren
+        if: success() || (always() && github.event_name == 'workflow_dispatch' && inputs.qa_stop_at_utc != '')
         uses: actions/upload-artifact@v4
         with:
           name: tekstkern
-          path: ${{ runner.temp }}/math-core/
+          path: |
+            ${{ runner.temp }}/math-core/
+            .local/tekstkern-proefguard.json
+          include-hidden-files: true
           if-no-files-found: error
