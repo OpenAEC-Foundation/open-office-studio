@@ -2,11 +2,67 @@
   "schema": "presentation-objects-pure-contracts-v1",
   "source": "ba7df995831e25f3cce9d7881062e13718dbddc3",
   "fixtureSha256": "5bf589831f66abe2d80b43786c08892badd1c0aa691a9e1009b7d82696f90e8a",
-  "checks": 56,
+  "checks": 70,
   "passed": true,
   "browserStarted": false,
   "engineInitialized": false,
   "results": [
+    {
+      "name": "Actual reference-selector function qualifies exact group/control/options/current value and one dia selection/readback",
+      "passed": true
+    },
+    {
+      "name": "Reference selector rejects missing group before any UI change",
+      "passed": true
+    },
+    {
+      "name": "Reference selector rejects wrong group before any UI change",
+      "passed": true
+    },
+    {
+      "name": "Reference selector rejects duplicate group before any UI change",
+      "passed": true
+    },
+    {
+      "name": "Reference selector rejects missing control before any UI change",
+      "passed": true
+    },
+    {
+      "name": "Reference selector rejects wrong control role before any UI change",
+      "passed": true
+    },
+    {
+      "name": "Reference selector rejects duplicate control before any UI change",
+      "passed": true
+    },
+    {
+      "name": "Reference selector rejects missing option before any UI change",
+      "passed": true
+    },
+    {
+      "name": "Reference selector rejects wrong option value before any UI change",
+      "passed": true
+    },
+    {
+      "name": "Reference selector rejects wrong option text before any UI change",
+      "passed": true
+    },
+    {
+      "name": "Reference selector rejects duplicate/extra option before any UI change",
+      "passed": true
+    },
+    {
+      "name": "Reference selector rejects wrong initial value before any UI change",
+      "passed": true
+    },
+    {
+      "name": "Reference selector rejects unchanged readback after exactly one selection, no retry",
+      "passed": true
+    },
+    {
+      "name": "Reference selector rejects wrong selection result after exactly one selection, no retry",
+      "passed": true
+    },
     {
       "name": "Actual Vitest default include matches former filename and excludes standalone checks filename",
       "passed": true
@@ -232,5 +288,5 @@
       "passed": true
     }
   ],
-  "qaCodeCommit": "7fc38ec0fa26a0701ecb1b766aa5f404f8243fc5"
+  "qaCodeCommit": "20f3d98807b14c5c57bced3e4b9ca3ed02a42a48"
 }
