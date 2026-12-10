@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { zipSync, unzipSync, strToU8, strFromU8 } from "fflate";
 import * as xlsx from "@betteroffice/xlsx";
@@ -12,6 +13,8 @@ import { converteer } from "../src/formaten";
 
 import { leesInhoudsopgave, werkInhoudsopgaveBij } from "../src/tekst/pagina/inhoudsopgave";
 import { attr, leesXml, zoekAlle, tekstVan } from "../src/grafieken/xml";
+import { beginToestand, tabbladReducer } from "../src/tabbladen";
+import { opslagplan } from "../src/werkbestand";
 
 const bin = process.env.OPENAEC_ODF_TEST_BIN;
 const ns = "urn:oasis:names:tc:opendocument:xmlns:";
@@ -115,6 +118,56 @@ describe.skipIf(!bin)("Desktop OpenDocument zonder conversieprogramma", () => {
   afterAll(() => {
     vi.unstubAllGlobals();
     expect(runtimeBeschikbaar).not.toHaveBeenCalled();
+  });
+
+  it.each(["ods", "odp"])("keeps the original %s independent after actual conversion with large or small loss metadata (#434)", async (ext) => {
+    const pad = ext === "ods" ? "META-INF/manifest.xml" : "styles.xml";
+    const soort = ext === "ods" ? "xlsx" : "pptx";
+    const groot = new Uint8Array(await readFile(`src/import/fixtures/odf-inspection-434/large.${ext}`));
+    const delen = unzipSync(groot);
+    expect(delen[pad].length).toBe(4 * 1024 * 1024 + 1);
+    // The small control differs only in whitespace, not chart/master content.
+    delen[pad] = strToU8(strFromU8(delen[pad]).replace(/>\n+</, "><"));
+    const klein = zipSync(delen);
+    for (const [label, bron, rapportId] of [
+      ["large", groot, "native-odf-inspection-incomplete"],
+      ["small", klein, ext === "ods" ? "native-odf-grafieken" : "native-odf-diamodellen"],
+    ]) {
+      const origineel = bron.slice();
+      // Uses the existing exact Rust example binary through the production
+      // conversion route; external converter lookup is disabled by this suite.
+      const resultaat = await bereidOpenen(`Protected.${ext}`, bron, { converteer, runtimeBeschikbaar });
+      expect(resultaat).toMatchObject({ alsNieuw: true, exportFormaat: soort });
+      expect(resultaat.rapport.regels.some((r) => r.id === rapportId)).toBe(true);
+      expect(bron).toEqual(origineel);
+      const uitvoer = unzipSync(resultaat.bytes);
+      if (ext === "ods") expect(strFromU8(uitvoer["xl/worksheets/sheet1.xml"])).toContain("<v>42</v>");
+      else expect(strFromU8(uitvoer["ppt/slides/slide1.xml"])).toContain("Preserve masters");
+      const toestand = tabbladReducer(beginToestand, {
+        ...resultaat, type: "openDocument", vingerafdruk: "original-source",
+        werkbestand: { token: "original-source", naam: `Protected.${ext}` },
+      });
+      const tab = toestand.tabbladen[0];
+      expect(tab.type).toBe("document");
+      expect(tab.werkbestand).toBeNull();
+      expect(tab.vingerafdruk).toBeNull();
+      expect(opslagplan({ ...tab, heeftKeuze: false })).toEqual({ route: "opslaanAls" });
+      if (process.env.OPENAEC_ODF_TEST_OUTPUT) {
+        const uit = process.env.OPENAEC_ODF_TEST_OUTPUT;
+        await mkdir(uit, { recursive: true });
+        await writeFile(`${uit}/inspection434-${ext}-${label}.${ext}`, bron);
+        await writeFile(`${uit}/inspection434-${ext}-${label}.${soort}`, resultaat.bytes);
+        await writeFile(`${uit}/inspection434-${ext}-${label}.json`, JSON.stringify({
+          scope: "Actual Rust adapter acceptance and production destination policy; no native UI or disk overwrite",
+          sourceFormat: ext, metadataBytes: unzipSync(bron)[pad].length,
+          sourceSha256: createHash("sha256").update(bron).digest("hex"),
+          outputSha256: createHash("sha256").update(resultaat.bytes).digest("hex"),
+          alsNieuw: resultaat.alsNieuw, exportFormaat: resultaat.exportFormaat,
+          workFile: tab.werkbestand, plan: opslagplan({ ...tab, heeftKeuze: false }),
+          reportIds: resultaat.rapport.regels.map((r) => r.id), originalUnchanged: true,
+        }, null, 2));
+      }
+    }
   });
 
   it("ODS bewaart de bewerkte cel, de formule en haar herberekende waarde", async () => {
