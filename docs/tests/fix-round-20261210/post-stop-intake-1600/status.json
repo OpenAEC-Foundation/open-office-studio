@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 6,
+  "date": "2026-12-10",
+  "status": "SAFELY_FINISHED_ADDITIONAL_MAIN_PUSH_WINDOW; ALL_ROUND_WORK_REMOTE",
+  "main": {
+    "branch": "main",
+    "commit": "6b3affdc39376ae0d99e43db52381f40e791bf4e",
+    "tree": "bc1d5a38051d6f0b07fc5ae8aa7f2a8a23cc416b",
+    "ownMergedPRs": [
+      436,
+      438
+    ],
+    "ownVerifiedMerge": "588978d5feeaea806c02d41885d23772713409a8",
+    "testedHead": "06463900c679f0c2780006999f639f19dbdde215",
+    "testedTree": "1a641900267f261000bb933d31d55b801e47613c",
+    "sourceTreeIdentity": "EXACT_FOR_OWN_MERGE588_ONLY; LATER_PC_CHANGE_OUTSIDE_ROUND",
+    "includesOwnMerge": true
+  },
+  "preview": {
+    "branch": "codex/integration-fixes-20261210",
+    "commit": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+    "tree": "90c6b16b8f63476bc761d431478e44e867229948",
+    "unmergedIssues": [
+      433,
+      435
+    ],
+    "qaSource": "c03d4c008304906f4724fe1d7f3db09f8d2b2b78",
+    "qaRun": 48538802942,
+    "scope": "dialogs-presentation; Writer and PasteSpecial not retested",
+    "qaStatus": "COMPLETED_FAIL_WITH_INDEPENDENT_BOUNDED_SUBSETS",
+    "recordedDialogCasesPassed": 36,
+    "nextQa": {
+      "branch": "codex/fix-round-qa6-20261210",
+      "scope": "presentation-only",
+      "status": "COMPLETED_FAIL; CUT_PRODUCT_VS_DRIVER_UNRESOLVED",
+      "source": "bb5bc39e147feed7361edf435879c3adfdf4d30d",
+      "run": 48543223534,
+      "reviewSha256": "2800566d98d1b4db1996c5f43bd6fd34767cd509ddcda9e2aa75df3037a067e0"
+    }
+  },
+  "evidence": {
+    "branch": "codex/integration-fixes-evidence-20261210",
+    "lastPushed": "70aad83acb7815d37ab5ceb49ac10d0d1ffe1b5d",
+    "path": "C:/Users/alper/.codex/worktrees/round-20261210-evidence-v2/open-office-studio",
+    "checkoutObservation": "Previous checkout absent; committed branch safely rematerialized at new path, no cause inferred"
+  },
+  "authority": {
+    "conditionalMainPrMerge": true,
+    "directMainPush": false,
+    "publication": false,
+    "releaseOwner": "other computer"
+  },
+  "stopAtUTC": "2026-12-10T15:00:00Z",
+  "windDownUTC": "2026-12-10T14:35:00Z",
+  "noAutomaticResume": true,
+  "localGuiOwner": "advice/performance chat only; root has no GUI/capture",
+  "ownMonitor": null,
+  "historicalSnapshot": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\.local\\history\\integration-pointer-before-20261210-mainmerge.json",
+  "lastUpdatedUTC": "2026-12-10T14:52:29.111Z",
+  "performance": {
+    "owner": "advice chat",
+    "sourceProposal": "ff0c63c3a1171a3a9b396e63ca99397d92507fed",
+    "status": "BOUNDED_UTF16_IMPROVEMENT_MERGED_PR438; FOUR_CONTROLLED_APP_RUNS_PASS",
+    "issue": 437,
+    "kernelControl": "1f5091b5ea4a83474818f915567e2ae2526b325c",
+    "run": 48545014158,
+    "job": 149146743090,
+    "appSpeedup": {
+      "scope": "Private local Chromium, same frontend; third actual paste engine time only",
+      "oldMs": [
+        7716.3,
+        7552
+      ],
+      "newMs": [
+        1885.2,
+        2173.5
+      ],
+      "relativeReduction": "71–76%; two before and two after observations, not a universal/native guarantee",
+      "visibleEvidence": "Old final page still lacks glyphs at actual completed captures ~12.5/13.3s; new captures completed ~8.1/8.9s show glyphs; no exact paint timestamp",
+      "savedOutputs": 12,
+      "independentReview": "445cc2693c27f101b26c439e3a85c821f4983913",
+      "reviewSHA256": "e59504a22f3faf05b9e0027867be167af5a477bd49b98c57732dd57506475993",
+      "authorEvidence": "aad3400eda328b51248e9fdbe2c3940f50137519"
+    },
+    "publication": false,
+    "coreTests": {
+      "passed": 127,
+      "groups": 13,
+      "failed": 0,
+      "ignored": 0
+    },
+    "qualificationReceiptSHA256": "4b1fcf2264e19cb5f2e3a01eea557b93568383838f8f1e5c2ab8ab2beee21ff5",
+    "productCandidate": {
+      "source": "06463900c679f0c2780006999f639f19dbdde215",
+      "tree": "1a641900267f261000bb933d31d55b801e47613c",
+      "base": "9d58401a8ea582a8c2dfdbc80e4e46a966bb2d23",
+      "branch": "codex/writer-perf-integration-20261210",
+      "pr": 438,
+      "sourceIntakeReview": "PASS_CONDITIONAL_APPLICATION_ACCEPTANCE",
+      "merged": true,
+      "prDraft": false,
+      "main": "588978d5feeaea806c02d41885d23772713409a8"
+    },
+    "platformRuns": {
+      "desktop": 48549927321,
+      "browser": 48549379459,
+      "writerFormats": 48549265768,
+      "documentMatrix": 48549265677,
+      "normalCoreCheck": 48549265953
+    },
+    "standardChecks": {
+      "browserThreeHosts": "PASS_BOTH_ROUTES_RECORDED",
+      "normalCore": "PASS_BYTE_IDENTICAL_TO_QUALIFIED_KERNELS",
+      "writerFormats": "PASS_BOUNDED_RETAINED_DATA_AUDIT",
+      "documentMatrix": "PASS_RECORDED_WITH_KNOWN_PACKAGE_DIFFERENCES",
+      "windowsDesktop": "SUCCESS",
+      "macDesktop": "SUCCESS",
+      "linuxDesktop": "SUCCESS",
+      "allApplicableProjectChecks": "SUCCESS_ON_06463900"
+    },
+    "localAllocation1": {
+      "source": "0b6d98e67f8cd301acc914065d6fa31f2b71a409",
+      "status": "CONSUMED_FAIL_BEFORE_PASTE",
+      "ownedChildPid": 7468,
+      "normalRootExitObserved": true,
+      "browserClosed": true,
+      "serverClosed": true,
+      "B": "NOT_RUN"
+    },
+    "transportFollowup": {
+      "source": "78cc5daa725e0dd54aebce22c1fe777c2e133263",
+      "status": "PASS_SOURCE_PURE_TRANSPORT_CLOSURE_ONLY",
+      "reviewSHA256": "b61b30379850840e2ac1595e2e2978b992df4ebe048a580b56984fa7dfd879a8",
+      "proofCommit": "d58fdf84dbcfa5e7434b8e9147957b56b7c0f291"
+    },
+    "localAllocation2": {
+      "schema": "writer-private-ab-allocation-v1",
+      "source": "78cc5daa725e0dd54aebce22c1fe777c2e133263",
+      "reviewSHA256": "b61b30379850840e2ac1595e2e2978b992df4ebe048a580b56984fa7dfd879a8",
+      "rootKernelReceiptSHA256": "4b1fcf2264e19cb5f2e3a01eea557b93568383838f8f1e5c2ab8ab2beee21ff5",
+      "issuedAtUTC": "2026-12-10T13:42:56.0542614Z",
+      "expiryUTC": "2026-12-10T13:58:00Z",
+      "latestPairStartUTC": "2026-12-10T13:50:00Z",
+      "maxRunMs": 150000,
+      "maxRuns": 4,
+      "firstSequence": [
+        "A",
+        "B"
+      ],
+      "optionalReverseSequence": [
+        "B",
+        "A"
+      ],
+      "reverseConditions": [
+        "first pair identity/data/history/cleanup PASS",
+        "comparison useful",
+        "two full 150s runs plus 120s evidence reserve fit"
+      ],
+      "materializationLimit": 0,
+      "baselineClosureSHA256": "7b1a8346971d5a28313c4ec2dee2d9aa86d8c7ee3c88c99f06a71e6d1f858839",
+      "candidateDirectory": ".local/writer-kernel-ab-allocation1-20261210",
+      "candidateReceipt": ".local/writer-kernel-ab-allocation1-20261210.receipt.json",
+      "nonce": "d5f5ce4e82304b738e65785e51b74a8f",
+      "stopOnFirstFailure": true,
+      "retry": false,
+      "frontendRebuild": false,
+      "vendorChange": false,
+      "nativeGUI": false,
+      "main": false,
+      "publication": false,
+      "operator": "advice/performance chat only",
+      "reusedMaterializationReceiptSHA256": "d8590ab8c8d853af5ea49fd0b5de76de7175ed9fc06f2f05744308b310a73ffc",
+      "hardStopUTC": "2026-12-10T14:45:00Z",
+      "status": "CONSUMED_ALL_FOUR_RUNS_PASS; NO_MORE_RUNS"
+    },
+    "platformLimits": {
+      "mac": "Build/open/render only; strict codesign FAIL for development linker stub; no native edit/save/history/normal CommandQ acceptance",
+      "linux": "Bounded native DEB smoke recorded PASS; retained Writer DOCX independent XML PASS; no large-paste performance or actual normal UI wait0 receipt",
+      "windows": "Qualified installer ready at sole advice operator; actual new native performance NOTRUN at snapshot",
+      "browser": "Three hosts and both supported routes recorded PASS; new large-paste A/B pending"
+    },
+    "windowsNativeComparison": {
+      "status": "BOUNDED_FUNCTIONAL_PASS",
+      "source": "06463900c679f0c2780006999f639f19dbdde215",
+      "tree": "1a641900267f261000bb933d31d55b801e47613c",
+      "installedIdentity": {
+        "path": "C:\\Users\\alper\\AppData\\Local\\OpenAEC Office Dev\\2026-12-10-06463900\\open-office-studio.exe",
+        "bytes": 85120512,
+        "sha256": "6641DD39DE0AFAFAE3A0CFF6E55D541AD397E38F85092029AD0E4CEAA9764967",
+        "fileVersion": "2026.50.1",
+        "signature": "NotSigned",
+        "source": "06463900c679f0c2780006999f639f19dbdde215",
+        "tree": "1a641900267f261000bb933d31d55b801e47613c"
+      },
+      "evidence": "44e7e2a3bd68bea45a3afda7f7a5e364a12e3797",
+      "independentReview": "6e54e6c89c792798e2894f7ccef56f036aaec7c4",
+      "independentAuditSHA256": "bf359ca89df9f3c45975132d088bdaed68abf98ea7f7325ee5eb475fd10b2ff6",
+      "preciseLatency": "INCONCLUSIVE; actual sampling differs",
+      "normalExits": 6,
+      "sourceLimit": "Old22916 original separate path/birthJSON absent; actual operator observation retained as provenance"
+    },
+    "issue437": "OPEN_FOR_QUANTIFIED_NATIVE_LATENCY_AND_PLATFORM_FOLLOWUP"
+  },
+  "ownMonitors": [],
+  "noNewLongWorkAfterUTC": "2026-12-10T14:25:00Z",
+  "cleanup": {
+    "root": "No GUI/capture/native app was opened by root; all owned shell calls and monitors finished",
+    "reviewers": "All three internal reviewers completed with clean pushed proofbranches and no active resources",
+    "ab": "Four distinct owned browser runs exit0/noSignal/noTimeout/rootExitObserved; browser/server closed",
+    "adviceNative": "All six real native lifetimes observed exit0/notforced; final19232 closed; no owned Office/installer/browser/download/job remains",
+    "capture": "Sky/node_repl reset confirmed14:22:24Z; no new capture; yellow border and every helper resource not independently verified",
+    "sharedProcesses": "Not terminated"
+  },
+  "subsequentMain": {
+    "observedAtUTC": "2026-12-10T14:32:35.894Z",
+    "ownTestedMerge": "588978d5feeaea806c02d41885d23772713409a8",
+    "ownTestedHead": "06463900c679f0c2780006999f639f19dbdde215",
+    "ownTestedTree": "1a641900267f261000bb933d31d55b801e47613c",
+    "currentRemoteMain": "6b3affdc39376ae0d99e43db52381f40e791bf4e",
+    "currentRemoteTree": "bc1d5a38051d6f0b07fc5ae8aa7f2a8a23cc416b",
+    "relation": "ahead",
+    "laterChanges": [
+      "src/editors.tsx",
+      "src/samen/kleuren.test.ts",
+      "src/samen/kleuren.ts"
+    ],
+    "laterCommits": [
+      {
+        "sha": "1a201d9512d17129c0f9b38f850108eb63d7ddbe",
+        "message": "Give every co-editing participant a distinct colour\n\nThe engines derive a participant's colour from the random client id and know\neight colours, so two people regularly share one. Keep the colour someone sends\nunless another participant already has it; then take the first free one.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+      },
+      {
+        "sha": "6b3affdc39376ae0d99e43db52381f40e791bf4e",
+        "message": "Merge pull request #440 from OpenAEC-Foundation/claude/samen-eigen-kleur\n\nCo-editing: give every participant a distinct colour"
+      }
+    ],
+    "laterFunctionalResults": "OUTSIDE_THIS_FROZEN_ROUND; NO_RETARGET_OR_REBUILD"
+  },
+  "latestExplicitResume": {
+    "scope": "Main intake/normalPRmerge/safe push only; no GUI/new platform runs/publication",
+    "untilUTC": "2026-12-10T15:00:00Z",
+    "completedBeforeDeadline": true
+  },
+  "finalPushAudit": {
+    "worktrees": 42,
+    "localRefs": 53,
+    "uncommitted": 0,
+    "unresolvedLocalOnly": 0,
+    "extraPushedBranches": [
+      "codex/review-376-20261210",
+      "codex/review-odf-preservation-20261210"
+    ],
+    "additionalMainMerge": false,
+    "main": "6b3affdc39376ae0d99e43db52381f40e791bf4e"
+  }
+}
