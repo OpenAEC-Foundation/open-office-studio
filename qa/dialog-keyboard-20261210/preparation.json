@@ -6,17 +6,17 @@
   "baseTree": "a7c901fc4462c70667e40012f157b606eccea3c0",
   "version": "2026.50.1",
   "checks": {
-    "command": "node --test qa/dialog-keyboard-20261210/contract.checks.mjs",
+    "command": "node --test qa/dialog-keyboard-20261210/contract.checks.mjs qa/dialog-keyboard-20261210/module.checks.mjs",
     "platform": "win32",
-    "passed": 14,
+    "passed": 19,
     "failed": 0,
     "skipped": 0,
-    "kind": "Node source/contract/negative/pure/fake-transport and real temporary Git-history checks; no UI"
+    "kind": "Node canonical/negative/fake-transport/real Git-history and actual synthetic CJS/ESM import checks; no UI"
   },
   "productionBrowser": "NOTRUN",
   "native": "NOTRUN",
   "sourceReview": "PENDING_INTEGRATION_REVIEW",
-  "combinedFrontend": "PENDING_ROOT_FREEZE",
+  "combinedFrontend": "Existing coordinator-frozen app/frontend reused only after separate new QA binding/review; no app retarget/rebuild in this correction",
   "productFinding": "NONE_INFERRED_FROM_PREPARATION",
   "mainChanged": false,
   "ciDispatch": false,
@@ -46,13 +46,43 @@
     },
     {
       "path": "qa/dialog-keyboard-20261210/entry.mjs",
-      "bytes": 7236,
-      "sha256": "6abfaaa94d61a364ed4b40dfa876d8b72bc34932e5604998add962a8f8950074"
+      "bytes": 8320,
+      "sha256": "8348e5d50aca559634e58894166e2144bb41ed301ac8a7e15ec992231b451e21"
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/fixtures/module-cjs.cjs",
+      "bytes": 273,
+      "sha256": "0c339a2d9d3c5b167f57f4f6af495c336e52af1228a1a33c5f513bdea6b04cb6"
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/fixtures/module-esm.mjs",
+      "bytes": 253,
+      "sha256": "5221b0c1147b2886f536680eb74e429b60552370047f4989615ab8a07f0bf45b"
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/fixtures/module-invalid.mjs",
+      "bytes": 141,
+      "sha256": "049bd66e986491b663858dc3c94bf40fa81faf9ce6b9c2fbb934d0b8e25df8dd"
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/module-contract.mjs",
+      "bytes": 1186,
+      "sha256": "5b2619db7cb73a8a56cfc95f64da896c54eee24c8852ba67c4bc6c9155d34385"
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/module-failure-reference.json",
+      "bytes": 1488,
+      "sha256": "09c62ec67086dd751f54d0a223699b30343261b4fa487cc9c09e1f032828c520"
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/module.checks.mjs",
+      "bytes": 2585,
+      "sha256": "22f5fd43fcabd919570c0ad8bb0612c247e3464656a1a6d1b6cd083fb2403e31"
     },
     {
       "path": "qa/dialog-keyboard-20261210/README.md",
-      "bytes": 7284,
-      "sha256": "8829315cfa83079262765b1ea1a425459a288668fa98c0e2020da9c3d3e3ce34"
+      "bytes": 8339,
+      "sha256": "979dba8618a7d04f6b32436ff5cc1bd47ffc629e37c9f10bb327a3780732364a"
     },
     {
       "path": "qa/dialog-keyboard-20261210/request.disabled.json",
@@ -73,11 +103,17 @@
     "HTTP/WS attempts retained; all WS closed before page load without upstream connect",
     "validateRunRequest enforces 2026-12-10T14:45:00Z upper stop bound",
     "Original error string/name/message/stack retained in runner/case/page/cleanup evidence",
-    "Default DISABLED inspection qualifies current HEAD exact18 relevant blobs and records compatibleHead/tree; real history rejects all18 unstaged/staged/committed mutations"
+    "Default DISABLED inspection qualifies current HEAD exact18 relevant blobs and records compatibleHead/tree; real history rejects all18 unstaged/staged/committed mutations",
+    "Separate follow-up QA branch resolves and asserts actual named/default tooling functions before any start; resource attempted/created/closeAttempted/closed and NOT_STARTED case/native NOTRUN evidence"
   ],
   "previousClosure": {
     "commit": "0cf9d4ef02771d258effebc52b9ae2f7e2bc7d16",
     "preparationSha256": "b3747104f0d71538f348d838eee4f4da17245be41e80e8f813ca3ecdfca1e0fd"
   },
-  "sourceCompatibility": "Baseline provenance retained; actual HEAD exact18 blob hashes and relevant staged/unstaged changes qualified separately; unrelated combined deltas do not authorize execution"
+  "sourceCompatibility": "Baseline provenance retained; actual HEAD exact18 blob hashes and relevant staged/unstaged changes qualified separately; unrelated combined deltas do not authorize execution",
+  "previousCompatibleQa": {
+    "commit": "33b195367f3a95e69532d42f2b9872b6a0ce6f42",
+    "preparationSha256": "d2c16b4962ebdf8126a9fb497b369cecd9219d350e5a6af4967def00f3feffac"
+  },
+  "coordinatorActualFailureReference": "module-failure-reference.json"
 }
