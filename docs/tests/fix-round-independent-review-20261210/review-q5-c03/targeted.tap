@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: actual prepareOpener waits public ready, genuinely clicks selected tab, returns handle with zero keys/setters
+ok 1 - actual prepareOpener waits public ready, genuinely clicks selected tab, returns handle with zero keys/setters
+  ---
+  duration_ms: 2.4733
+  type: 'test'
+  ...
+# Subtest: actual prepareOpener rejects dirty/expired preflight before any click or opening key
+ok 2 - actual prepareOpener rejects dirty/expired preflight before any click or opening key
+  ---
+  duration_ms: 1.3333
+  type: 'test'
+  ...
+# Subtest: actual prepareOpener does not reset a consumed readiness clock after waiting
+ok 3 - actual prepareOpener does not reset a consumed readiness clock after waiting
+  ---
+  duration_ms: 0.2701
+  type: 'test'
+  ...
+# Subtest: actual prepareOpener plus actual mark stop dirty transition during readiness before the real tab click
+ok 4 - actual prepareOpener plus actual mark stop dirty transition during readiness before the real tab click
+  ---
+  duration_ms: 0.8639
+  type: 'test'
+  ...
+# Subtest: opener ownership rejects unknown/body/wrong-document/unready/modal/nonvisible focus; unique Docx portal only
+ok 5 - opener ownership rejects unknown/body/wrong-document/unready/modal/nonvisible focus; unique Docx portal only
+  ---
+  duration_ms: 4.1163
+  type: 'test'
+  ...
+# Subtest: actual milestone keeps first dirty transition even if current state became clean again
+ok 6 - actual milestone keeps first dirty transition even if current state became clean again
+  ---
+  duration_ms: 0.4946
+  type: 'test'
+  ...
+# Subtest: C1 extra opener/Tab/public-label source bindings are exact and reject any file/ref mutation
+ok 7 - C1 extra opener/Tab/public-label source bindings are exact and reject any file/ref mutation
+  ---
+  duration_ms: 227.4232
+  type: 'test'
+  ...
+# Subtest: modeled exact Q3 shape: preserve 13 raw controls; sequential checked-group index 1 then checkbox 9
+ok 8 - modeled exact Q3 shape: preserve 13 raw controls; sequential checked-group index 1 then checkbox 9
+  ---
+  duration_ms: 3.9378
+  type: 'test'
+  ...
+# Subtest: custom explicit-controls policy preserves every raw candidate and rejects unknown policy
+ok 9 - custom explicit-controls policy preserves every raw candidate and rejects unknown policy
+  ---
+  duration_ms: 4.1382
+  type: 'test'
+  ...
+# Subtest: missing/ambiguous/ineligible selected radio or open/cross-tree group is never collapsed
+ok 10 - missing/ambiguous/ineligible selected radio or open/cross-tree group is never collapsed
+  ---
+  duration_ms: 2.1293
+  type: 'test'
+  ...
+# Subtest: different form ownership/name, inconsistent group count, positive tabindex and forged radio tag stop
+ok 11 - different form ownership/name, inconsistent group count, positive tabindex and forged radio tag stop
+  ---
+  duration_ms: 0.6897
+  type: 'test'
+  ...
+# Subtest: fresh dual checkout with no control .local creates both output parents, refusing reuse
+ok 12 - fresh dual checkout with no control .local creates both output parents, refusing reuse
+  ---
+  duration_ms: 15.8838
+  type: 'test'
+  ...
+# Subtest: one checkout retains one fresh output directory and refuses relative roots
+ok 13 - one checkout retains one fresh output directory and refuses relative roots
+  ---
+  duration_ms: 8.8139
+  type: 'test'
+  ...
+# Subtest: default keeps all four suites and explicit remainder reuses Writer without rerunning it
+ok 14 - default keeps all four suites and explicit remainder reuses Writer without rerunning it
+  ---
+  duration_ms: 1.1869
+  type: 'test'
+  ...
+# Subtest: no arbitrary suite omission or unknown scope is accepted
+ok 15 - no arbitrary suite omission or unknown scope is accepted
+  ---
+  duration_ms: 0.7637
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 320.6684
