@@ -1,0 +1,414 @@
+{
+  "status": "PASS_AB_SYNTHETIC_DATA_SOURCE_LOADED_HASH_AND_CLOCKS_ONLY",
+  "source": "78cc5daa725e0dd54aebce22c1fe777c2e133263",
+  "harnessSha256": "2d56068868d3e134e1b7468ea8084d49865f0ed09734ee58ddb84700c6585dd4",
+  "materializationReceiptSHA256": "d8590ab8c8d853af5ea49fd0b5de76de7175ed9fc06f2f05744308b310a73ffc",
+  "rootReceiptSHA256": "4b1fcf2264e19cb5f2e3a01eea557b93568383838f8f1e5c2ab8ab2beee21ff5",
+  "priorIndependentProducerReview": {
+    "commit": "910abbbfa846d7a6de8bcceb73c8a008ea276ddf",
+    "auditSha256": "b113340168280a6aba107c0c1804c0b29246b842f0d4549f5d511c8f2c91dc38",
+    "actualLoadedCandidateHashesMatch": true,
+    "contractScope": "Exact real-module import/export names and kinds, reused on identical binary hashes"
+  },
+  "privateNotDistributable": true,
+  "physicalGraphs": {
+    "A": {
+      "files": 1081,
+      "closureSHA256": "7b1a8346971d5a28313c4ec2dee2d9aa86d8c7ee3c88c99f06a71e6d1f858839",
+      "frontendSHA256": "e06980385b852d8cb6606631082f52838fd8f050a5692630056a27fc609af435",
+      "currentPhysicalBytesRehashed": true
+    },
+    "B": {
+      "files": 1081,
+      "closureSHA256": "b8d96dd82a85095e5d3a819c9bc25e11cc7dc481ba9b188ed193f50c6a28fe9b",
+      "frontendSHA256": "e06980385b852d8cb6606631082f52838fd8f050a5692630056a27fc609af435",
+      "currentPhysicalBytesRehashed": true
+    }
+  },
+  "onlyChangedFileNames": [
+    "assets/docx_edit_bg-COoQ_Jvz.wasm",
+    "assets/docx_layout_bg-CCX_Ok5e.wasm"
+  ],
+  "roles": {
+    "A": {
+      "role": "A",
+      "browser": "151.0.7922.34",
+      "resultSha256": "45e7706da7301c4fd4cbae01d7c551e36ae6ed18127190a1a460d693b17113e5",
+      "origin": "http://127.0.0.1:50338/",
+      "outputs": [
+        {
+          "name": "default.docx",
+          "copies": 8,
+          "characters": 60632,
+          "sha256": "1be3473a98f284628c3ce3505154e28a8a24490ce6ecbfabd4ab6dab4be49805",
+          "bytes": 37124,
+          "XMLparts": 16,
+          "paragraphs": 1,
+          "tables": 0
+        },
+        {
+          "name": "default-undo.docx",
+          "copies": 4,
+          "characters": 30316,
+          "sha256": "d277a869552dcd8983c19ceb4a43fa599c5bc4749da51f4a5a059b6dd19efe60",
+          "bytes": 36878,
+          "XMLparts": 16,
+          "paragraphs": 1,
+          "tables": 0
+        },
+        {
+          "name": "default-redo.docx",
+          "copies": 8,
+          "characters": 60632,
+          "sha256": "30f24b94d528583f562ee8ccc49b1fd9b9ddac6c41fe5fb3daf6f46a5c294142",
+          "bytes": 37124,
+          "XMLparts": 16,
+          "paragraphs": 1,
+          "tables": 0
+        }
+      ],
+      "loadedRoles": [
+        {
+          "phase": "loadedKernels",
+          "role": "edit",
+          "sha256": "728af1f684e9a85119f375445a4904388d8cb52c0c41bd9c978f69cb3f105005",
+          "bytes": 24561040,
+          "transport": "public-CDP-actual-response"
+        },
+        {
+          "phase": "loadedKernels",
+          "role": "layout",
+          "sha256": "51bd8fede50dd27a1619e8bcb709fbd51328395d6d3109011fac66a2aed51ec9",
+          "bytes": 4372978,
+          "transport": "public-CDP-actual-response"
+        },
+        {
+          "phase": "reopenedKernels",
+          "role": "edit",
+          "sha256": "728af1f684e9a85119f375445a4904388d8cb52c0c41bd9c978f69cb3f105005",
+          "bytes": 24561040,
+          "transport": "public-CDP-actual-response"
+        },
+        {
+          "phase": "reopenedKernels",
+          "role": "layout",
+          "sha256": "51bd8fede50dd27a1619e8bcb709fbd51328395d6d3109011fac66a2aed51ec9",
+          "bytes": 4372978,
+          "transport": "public-CDP-actual-response"
+        }
+      ],
+      "supervisorRuntimeMs": 88248,
+      "maxRuntimeMs": 150000,
+      "normalOwnedExit": true,
+      "resourceCleanupReported": {
+        "browserClosed": true,
+        "serverClosed": true
+      },
+      "postGraphCheck": {
+        "complete": true,
+        "checkedAtEpochMs": 1796910277903,
+        "materializationReceiptSHA256": "d8590ab8c8d853af5ea49fd0b5de76de7175ed9fc06f2f05744308b310a73ffc",
+        "baselineClosureSHA256": "7b1a8346971d5a28313c4ec2dee2d9aa86d8c7ee3c88c99f06a71e6d1f858839",
+        "candidateClosureSHA256": "b8d96dd82a85095e5d3a819c9bc25e11cc7dc481ba9b188ed193f50c6a28fe9b"
+      },
+      "freshContext": {
+        "retainedSnapshotPages": 15,
+        "sourceAssertedExactBodyText": true,
+        "reexportedFile": "NOT_RETAINED",
+        "newNativeProcess": "NOT_TESTED"
+      }
+    },
+    "B": {
+      "role": "B",
+      "browser": "151.0.7922.34",
+      "resultSha256": "0eed38eb90b9b03e2c53830509847c471193a7b84d1932edb4a2428edfc053be",
+      "origin": "http://127.0.0.1:61529/",
+      "outputs": [
+        {
+          "name": "default.docx",
+          "copies": 8,
+          "characters": 60632,
+          "sha256": "f0802fdac473d48c79ec48e7dc2e4a117df28014287e4f820f684e3a103391d2",
+          "bytes": 37124,
+          "XMLparts": 16,
+          "paragraphs": 1,
+          "tables": 0
+        },
+        {
+          "name": "default-undo.docx",
+          "copies": 4,
+          "characters": 30316,
+          "sha256": "88a95886578201249de5e4faa1d36dcd9917f056d0d7a9ea56a5cb00fcb187ea",
+          "bytes": 36878,
+          "XMLparts": 16,
+          "paragraphs": 1,
+          "tables": 0
+        },
+        {
+          "name": "default-redo.docx",
+          "copies": 8,
+          "characters": 60632,
+          "sha256": "61484dda53cd71a6b7fd3312476b41607457c19c8106f2a327b9ff0300dd631a",
+          "bytes": 37124,
+          "XMLparts": 16,
+          "paragraphs": 1,
+          "tables": 0
+        }
+      ],
+      "loadedRoles": [
+        {
+          "phase": "loadedKernels",
+          "role": "edit",
+          "sha256": "1db32dd84eeae175faba0d3c8cf7b417548bcabb9eff658b4c12161a70336ae1",
+          "bytes": 24563803,
+          "transport": "public-CDP-actual-response"
+        },
+        {
+          "phase": "loadedKernels",
+          "role": "layout",
+          "sha256": "f561f484eae3b4a02f39fb3df7b389c7ca15ba30625a414ab1cd6572dbfdfc81",
+          "bytes": 4373500,
+          "transport": "public-CDP-actual-response"
+        },
+        {
+          "phase": "reopenedKernels",
+          "role": "edit",
+          "sha256": "1db32dd84eeae175faba0d3c8cf7b417548bcabb9eff658b4c12161a70336ae1",
+          "bytes": 24563803,
+          "transport": "public-CDP-actual-response"
+        },
+        {
+          "phase": "reopenedKernels",
+          "role": "layout",
+          "sha256": "f561f484eae3b4a02f39fb3df7b389c7ca15ba30625a414ab1cd6572dbfdfc81",
+          "bytes": 4373500,
+          "transport": "public-CDP-actual-response"
+        }
+      ],
+      "supervisorRuntimeMs": 75575,
+      "maxRuntimeMs": 150000,
+      "normalOwnedExit": true,
+      "resourceCleanupReported": {
+        "browserClosed": true,
+        "serverClosed": true
+      },
+      "postGraphCheck": {
+        "complete": true,
+        "checkedAtEpochMs": 1796910366341,
+        "materializationReceiptSHA256": "d8590ab8c8d853af5ea49fd0b5de76de7175ed9fc06f2f05744308b310a73ffc",
+        "baselineClosureSHA256": "7b1a8346971d5a28313c4ec2dee2d9aa86d8c7ee3c88c99f06a71e6d1f858839",
+        "candidateClosureSHA256": "b8d96dd82a85095e5d3a819c9bc25e11cc7dc481ba9b188ed193f50c6a28fe9b"
+      },
+      "freshContext": {
+        "retainedSnapshotPages": 15,
+        "sourceAssertedExactBodyText": true,
+        "reexportedFile": "NOT_RETAINED",
+        "newNativeProcess": "NOT_TESTED"
+      }
+    },
+    "B-reverse": {
+      "role": "B",
+      "browser": "151.0.7922.34",
+      "resultSha256": "6eec510f9dd40d67e501635da2deafd0a9848670cd4eeef1c292ff7b5d5f72a8",
+      "origin": "http://127.0.0.1:56837/",
+      "outputs": [
+        {
+          "name": "default.docx",
+          "copies": 8,
+          "characters": 60632,
+          "sha256": "d9b4c384e67f2e04d275d69691b4f5550a36660f23455a4284bc9117faec3104",
+          "bytes": 37124,
+          "XMLparts": 16,
+          "paragraphs": 1,
+          "tables": 0
+        },
+        {
+          "name": "default-undo.docx",
+          "copies": 4,
+          "characters": 30316,
+          "sha256": "2f80e49cd9670b76b0f3b212d02eedbe6900dbd2a89ca09d0c4a5e86cfa18afc",
+          "bytes": 36878,
+          "XMLparts": 16,
+          "paragraphs": 1,
+          "tables": 0
+        },
+        {
+          "name": "default-redo.docx",
+          "copies": 8,
+          "characters": 60632,
+          "sha256": "33d60ba9934743afbfd48e1dc5634d53212aea7414c0348224889209b125aea7",
+          "bytes": 37124,
+          "XMLparts": 16,
+          "paragraphs": 1,
+          "tables": 0
+        }
+      ],
+      "loadedRoles": [
+        {
+          "phase": "loadedKernels",
+          "role": "edit",
+          "sha256": "1db32dd84eeae175faba0d3c8cf7b417548bcabb9eff658b4c12161a70336ae1",
+          "bytes": 24563803,
+          "transport": "public-CDP-actual-response"
+        },
+        {
+          "phase": "loadedKernels",
+          "role": "layout",
+          "sha256": "f561f484eae3b4a02f39fb3df7b389c7ca15ba30625a414ab1cd6572dbfdfc81",
+          "bytes": 4373500,
+          "transport": "public-CDP-actual-response"
+        },
+        {
+          "phase": "reopenedKernels",
+          "role": "edit",
+          "sha256": "1db32dd84eeae175faba0d3c8cf7b417548bcabb9eff658b4c12161a70336ae1",
+          "bytes": 24563803,
+          "transport": "public-CDP-actual-response"
+        },
+        {
+          "phase": "reopenedKernels",
+          "role": "layout",
+          "sha256": "f561f484eae3b4a02f39fb3df7b389c7ca15ba30625a414ab1cd6572dbfdfc81",
+          "bytes": 4373500,
+          "transport": "public-CDP-actual-response"
+        }
+      ],
+      "supervisorRuntimeMs": 67075,
+      "maxRuntimeMs": 150000,
+      "normalOwnedExit": true,
+      "resourceCleanupReported": {
+        "browserClosed": true,
+        "serverClosed": true
+      },
+      "postGraphCheck": {
+        "complete": true,
+        "checkedAtEpochMs": 1796910494761,
+        "materializationReceiptSHA256": "d8590ab8c8d853af5ea49fd0b5de76de7175ed9fc06f2f05744308b310a73ffc",
+        "baselineClosureSHA256": "7b1a8346971d5a28313c4ec2dee2d9aa86d8c7ee3c88c99f06a71e6d1f858839",
+        "candidateClosureSHA256": "b8d96dd82a85095e5d3a819c9bc25e11cc7dc481ba9b188ed193f50c6a28fe9b"
+      },
+      "freshContext": {
+        "retainedSnapshotPages": 15,
+        "sourceAssertedExactBodyText": true,
+        "reexportedFile": "NOT_RETAINED",
+        "newNativeProcess": "NOT_TESTED"
+      }
+    },
+    "A-reverse": {
+      "role": "A",
+      "browser": "151.0.7922.34",
+      "resultSha256": "b6ce917db7abf3e1e768e8c06b2657d838baaccb16af98aeb7a657fdcaf3bf91",
+      "origin": "http://127.0.0.1:52361/",
+      "outputs": [
+        {
+          "name": "default.docx",
+          "copies": 8,
+          "characters": 60632,
+          "sha256": "eda4df660d92fa2b941604527681714a68a51c85cc7cfd92e4987045dc3cf832",
+          "bytes": 37124,
+          "XMLparts": 16,
+          "paragraphs": 1,
+          "tables": 0
+        },
+        {
+          "name": "default-undo.docx",
+          "copies": 4,
+          "characters": 30316,
+          "sha256": "40ee78041ec3408c3b037e951c3cd319c740dbd45f0db5965d42f363da7dd467",
+          "bytes": 36878,
+          "XMLparts": 16,
+          "paragraphs": 1,
+          "tables": 0
+        },
+        {
+          "name": "default-redo.docx",
+          "copies": 8,
+          "characters": 60632,
+          "sha256": "763fca3eee6380a31a21e1b35d2c810ed066d23f11e39d193c4feae3ed62cf04",
+          "bytes": 37124,
+          "XMLparts": 16,
+          "paragraphs": 1,
+          "tables": 0
+        }
+      ],
+      "loadedRoles": [
+        {
+          "phase": "loadedKernels",
+          "role": "edit",
+          "sha256": "728af1f684e9a85119f375445a4904388d8cb52c0c41bd9c978f69cb3f105005",
+          "bytes": 24561040,
+          "transport": "public-CDP-actual-response"
+        },
+        {
+          "phase": "loadedKernels",
+          "role": "layout",
+          "sha256": "51bd8fede50dd27a1619e8bcb709fbd51328395d6d3109011fac66a2aed51ec9",
+          "bytes": 4372978,
+          "transport": "public-CDP-actual-response"
+        },
+        {
+          "phase": "reopenedKernels",
+          "role": "edit",
+          "sha256": "728af1f684e9a85119f375445a4904388d8cb52c0c41bd9c978f69cb3f105005",
+          "bytes": 24561040,
+          "transport": "public-CDP-actual-response"
+        },
+        {
+          "phase": "reopenedKernels",
+          "role": "layout",
+          "sha256": "51bd8fede50dd27a1619e8bcb709fbd51328395d6d3109011fac66a2aed51ec9",
+          "bytes": 4372978,
+          "transport": "public-CDP-actual-response"
+        }
+      ],
+      "supervisorRuntimeMs": 79066,
+      "maxRuntimeMs": 150000,
+      "normalOwnedExit": true,
+      "resourceCleanupReported": {
+        "browserClosed": true,
+        "serverClosed": true
+      },
+      "postGraphCheck": {
+        "complete": true,
+        "checkedAtEpochMs": 1796910585090,
+        "materializationReceiptSHA256": "d8590ab8c8d853af5ea49fd0b5de76de7175ed9fc06f2f05744308b310a73ffc",
+        "baselineClosureSHA256": "7b1a8346971d5a28313c4ec2dee2d9aa86d8c7ee3c88c99f06a71e6d1f858839",
+        "candidateClosureSHA256": "b8d96dd82a85095e5d3a819c9bc25e11cc7dc481ba9b188ed193f50c6a28fe9b"
+      },
+      "freshContext": {
+        "retainedSnapshotPages": 15,
+        "sourceAssertedExactBodyText": true,
+        "reexportedFile": "NOT_RETAINED",
+        "newNativeProcess": "NOT_TESTED"
+      }
+    }
+  },
+  "sourceHashes": [
+    {
+      "path": "scripts/meet-writer-paste-diagnostic.mjs",
+      "sha256": "2d56068868d3e134e1b7468ea8084d49865f0ed09734ee58ddb84700c6585dd4"
+    },
+    {
+      "path": "scripts/writer-kernel-ab.mjs",
+      "sha256": "1284cefa1a02068f2facf35121e81c50dba398297702d667a82bb049e2473609"
+    },
+    {
+      "path": "scripts/writer-ab-profile.mjs",
+      "sha256": "9e05a68b5a7b2ec55bc9d945d24a2bbdb069f5491caa9fdf4a762fd462da654c"
+    },
+    {
+      "path": "scripts/writer-ab-network.mjs",
+      "sha256": "280d2e53671466a93336d41ba59108c23e530678c62d09a283af453ff45a269c"
+    },
+    {
+      "path": "scripts/writer-ab-own-command.mjs",
+      "sha256": "dd55b5000d4e5dcfd04d999e503c73f08ad3e582d0220012078a81364f8ff131"
+    }
+  ],
+  "noConcurrentRuns": true,
+  "performanceOrPixels": "NOT_ASSESSED_BY_THIS_REVIEW",
+  "nativeAcceptance": false,
+  "privateBuildNotPR438Bundle": true,
+  "newExecution": false,
+  "newGET": false
+}
