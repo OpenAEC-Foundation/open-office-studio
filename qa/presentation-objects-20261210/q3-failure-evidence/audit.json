@@ -1,0 +1,159 @@
+{
+  "schema": "presentation-q3-original-failure-audit-v1",
+  "artifact": {
+    "id": 16395513048,
+    "size": 1416920,
+    "sha256": "96aec02e7c820cf4285c436477fa64286affa68e8c15493b00c566e744eafff2",
+    "rootCRC": "PASS reported by root; independently re-read whole SHA and every retained own member"
+  },
+  "routes": {
+    "root-presentation": {
+      "source": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+      "tree": "90c6b16b8f63476bc761d431478e44e867229948",
+      "qaSource": "415225292520b34cb2f8d89dd442d8bbfca11f1f",
+      "started": "2026-12-10T10:45:32.968Z",
+      "finished": "2026-12-10T10:45:36.845Z",
+      "passed": false,
+      "cases": [
+        {
+          "name": "preflight-import-save",
+          "passed": true,
+          "sha256": "d6ef99e0189b439d47773a93d6741b0a7e3a46b93c1011baa1e9e6eca3367bdf"
+        },
+        {
+          "name": "preflight-fresh-reimport",
+          "passed": true,
+          "sha256": "d6ef99e0189b439d47773a93d6741b0a7e3a46b93c1011baa1e9e6eca3367bdf"
+        },
+        {
+          "name": "preflight fresh browser context and downloaded PPTX preserve drawing/media",
+          "passed": true
+        }
+      ],
+      "failure": {
+        "message": "AssertionError [ERR_ASSERTION]: Actual hidden slide textarea must receive focus through pointer",
+        "stack": "AssertionError [ERR_ASSERTION]: Actual hidden slide textarea must receive focus through pointer\n    at selectTextA (file:///home/runner/work/open-office-studio/open-office-studio/control/qa/presentation-objects-20261210/cases.mjs:46:5)\n    at async runCases (file:///home/runner/work/open-office-studio/open-office-studio/control/qa/presentation-objects-20261210/cases.mjs:56:5)\n    at async main (file:///home/runner/work/open-office-studio/open-office-studio/control/qa/presentation-objects-20261210/run.mjs:48:5)\n    at async file:///home/runner/work/open-office-studio/open-office-studio/control/qa/presentation-objects-20261210/run.mjs:60:89"
+      },
+      "errors": [],
+      "networkDenied": [],
+      "cleanup": {
+        "browser": true,
+        "server": true,
+        "browserDisconnected": true
+      },
+      "createdContexts": 2,
+      "closedContexts": 2,
+      "inventory": {
+        "01-preflight-import-save.pptx": {
+          "size": 29467,
+          "sha256": "d6ef99e0189b439d47773a93d6741b0a7e3a46b93c1011baa1e9e6eca3367bdf"
+        },
+        "02-preflight-fresh-reimport.pptx": {
+          "size": 29467,
+          "sha256": "d6ef99e0189b439d47773a93d6741b0a7e3a46b93c1011baa1e9e6eca3367bdf"
+        },
+        "drawing-audit.json": {
+          "size": 16089,
+          "sha256": "9315febe767e7aaba15075473b6d7de068715cbd22202806e8a0b2cf4bc3fcbe"
+        },
+        "failure-dom.txt": {
+          "size": 629,
+          "sha256": "dfaa2e96db776d87d65ed4326ad565c0488443f3cd4e064f4702dd87646eeeb9"
+        },
+        "failure.png": {
+          "size": 75169,
+          "sha256": "7cd66356ceaffbedac6ea5a1413a9c9f2f6f4728b7a46fe1c345985c1661e82f"
+        },
+        "report.json": {
+          "size": 89579,
+          "sha256": "cb2ff9ace27df6b846b1a30f01490cc469a140205a26b0ffafa36f5fb513d81b"
+        },
+        "source.pptx": {
+          "size": 29467,
+          "sha256": "5bf589831f66abe2d80b43786c08892badd1c0aa691a9e1009b7d82696f90e8a"
+        }
+      },
+      "independentSavedDrawingMediaChecks": "PASS for both saved checkpoints against original five-object fixture",
+      "viewedScreenshot": true
+    },
+    "hosted-presentation": {
+      "source": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+      "tree": "90c6b16b8f63476bc761d431478e44e867229948",
+      "qaSource": "415225292520b34cb2f8d89dd442d8bbfca11f1f",
+      "started": "2026-12-10T10:46:02.079Z",
+      "finished": "2026-12-10T10:46:05.900Z",
+      "passed": false,
+      "cases": [
+        {
+          "name": "preflight-import-save",
+          "passed": true,
+          "sha256": "d6ef99e0189b439d47773a93d6741b0a7e3a46b93c1011baa1e9e6eca3367bdf"
+        },
+        {
+          "name": "preflight-fresh-reimport",
+          "passed": true,
+          "sha256": "d6ef99e0189b439d47773a93d6741b0a7e3a46b93c1011baa1e9e6eca3367bdf"
+        },
+        {
+          "name": "preflight fresh browser context and downloaded PPTX preserve drawing/media",
+          "passed": true
+        }
+      ],
+      "failure": {
+        "message": "AssertionError [ERR_ASSERTION]: Actual hidden slide textarea must receive focus through pointer",
+        "stack": "AssertionError [ERR_ASSERTION]: Actual hidden slide textarea must receive focus through pointer\n    at selectTextA (file:///home/runner/work/open-office-studio/open-office-studio/control/qa/presentation-objects-20261210/cases.mjs:46:5)\n    at async runCases (file:///home/runner/work/open-office-studio/open-office-studio/control/qa/presentation-objects-20261210/cases.mjs:56:5)\n    at async main (file:///home/runner/work/open-office-studio/open-office-studio/control/qa/presentation-objects-20261210/run.mjs:48:5)\n    at async file:///home/runner/work/open-office-studio/open-office-studio/control/qa/presentation-objects-20261210/run.mjs:60:89"
+      },
+      "errors": [],
+      "networkDenied": [],
+      "cleanup": {
+        "browser": true,
+        "server": true,
+        "browserDisconnected": true
+      },
+      "createdContexts": 2,
+      "closedContexts": 2,
+      "inventory": {
+        "01-preflight-import-save.pptx": {
+          "size": 29467,
+          "sha256": "d6ef99e0189b439d47773a93d6741b0a7e3a46b93c1011baa1e9e6eca3367bdf"
+        },
+        "02-preflight-fresh-reimport.pptx": {
+          "size": 29467,
+          "sha256": "d6ef99e0189b439d47773a93d6741b0a7e3a46b93c1011baa1e9e6eca3367bdf"
+        },
+        "drawing-audit.json": {
+          "size": 16089,
+          "sha256": "9315febe767e7aaba15075473b6d7de068715cbd22202806e8a0b2cf4bc3fcbe"
+        },
+        "failure-dom.txt": {
+          "size": 629,
+          "sha256": "dfaa2e96db776d87d65ed4326ad565c0488443f3cd4e064f4702dd87646eeeb9"
+        },
+        "failure.png": {
+          "size": 75169,
+          "sha256": "7cd66356ceaffbedac6ea5a1413a9c9f2f6f4728b7a46fe1c345985c1661e82f"
+        },
+        "report.json": {
+          "size": 80037,
+          "sha256": "dd2ac3c41e9ad56a61d86764ea781afd89a1fb89653c80130abc36066783194e"
+        },
+        "source.pptx": {
+          "size": 29467,
+          "sha256": "5bf589831f66abe2d80b43786c08892badd1c0aa691a9e1009b7d82696f90e8a"
+        }
+      },
+      "independentSavedDrawingMediaChecks": "PASS for both saved checkpoints against original five-object fixture",
+      "viewedScreenshot": true
+    }
+  },
+  "classification": "QA_PRECONDITION_WRONG_SDK_LANE",
+  "facts": [
+    "Actual source src/editors.tsx uses legacySyncApi.",
+    "Legacy SDK component focuses a DIV role=application with keydown handler Vs, not worker textarea.",
+    "Both viewed PNGs show the intended Shape A text-edit outline and selected BRAVO.",
+    "Original raw did not record activeElement details, so its individual failed predicate was not observed directly.",
+    "No key input/edit/object case was attempted after the false worker-specific focus precondition.",
+    "Both whole route results remain FAIL; functional object cases remain OPEN."
+  ],
+  "proposal": "Only qualify actual legacy stage focus and text-edit bounds; use one real Q keydown for preflight, retain all output/history/group/media oracles. No product change, no retry authority."
+}
