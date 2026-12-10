@@ -1,0 +1,914 @@
+{
+  "status": "PASS_BOUNDED_RETAINED_FORMAT_DATA_WITH_LIMITS",
+  "source": "06463900c679f0c2780006999f639f19dbdde215",
+  "tree": "1a641900267f261000bb933d31d55b801e47613c",
+  "actualCheckout": {
+    "commit": "c45a81eed51a530e5acc8cb6e2112fd191f8ac59",
+    "tree": "1a641900267f261000bb933d31d55b801e47613c",
+    "parents": [
+      "9d58401a8ea582a8c2dfdbc80e4e46a966bb2d23",
+      "06463900c679f0c2780006999f639f19dbdde215"
+    ],
+    "headAPICommitSeparate": true,
+    "jobLogHashes": {
+      "formats": "74d7a7ddac541e578dcf87e3fc762bf4411f126bcf4c555fb641ff24ae4b6d09",
+      "matrix": "c2ee94939a573bd7fbeef9597c14668ac7d4507529e9673d68b76cac0e3aa697"
+    },
+    "sourceTreeEqualsPRHead": true
+  },
+  "kernels": {
+    "edit": {
+      "path": "vendor/tekstengine/docx_edit_bg.wasm",
+      "bytes": 24563803,
+      "sha256": "1db32dd84eeae175faba0d3c8cf7b417548bcabb9eff658b4c12161a70336ae1",
+      "formatsRecordedHash": true,
+      "matrixRecordedLoadRole": true
+    },
+    "layout": {
+      "path": "vendor/tekstengine/docx_layout_bg.wasm",
+      "bytes": 4373500,
+      "sha256": "f561f484eae3b4a02f39fb3df7b389c7ca15ba30625a414ab1cd6572dbfdfc81",
+      "formatsRecordedHash": true,
+      "matrixRecordedLoadRole": true
+    }
+  },
+  "formats": {
+    "api": {
+      "run": 48549265768,
+      "attempt": 1,
+      "job": 149161569203,
+      "jobName": "writer",
+      "conclusion": "success",
+      "artifact": 16407122574,
+      "artifactBytes": 2123395,
+      "artifactSha256": "25146c153839913347745eb0f59239d943e6a85ca072061c9402346e3b165c0f",
+      "expiry": "2027-03-10T12:47:31Z",
+      "jobStarted": "2026-12-10T12:47:34Z",
+      "jobCompleted": "2026-12-10T12:50:25Z"
+    },
+    "totalMembers": 1742,
+    "semanticCaseReports": 15,
+    "conversions": 90,
+    "independentSavedDocxChecks": 30,
+    "independentConvertedOutputChecks": 30,
+    "independentReconvertedDocxTargetChecks": 30,
+    "checks": [
+      {
+        "case": "D1",
+        "format": "odt",
+        "openedDocxSha256": "743059b6495ba88617eab9ef758be3d50fe77acdb1be82909df47c83cf0c8408",
+        "inputSha256": "f8d4b7f3a7cd7bc2dc837b7e5fa5a808240aafd3ca198e79bb7e3d5ab7a8c35b",
+        "sourceSha256": "8c3b490439b2c3f8c89aacb3377e8baf00a86efa3b92f8cc71524a80210b1750",
+        "features": {
+          "{urn:oasis:names:tc:opendocument:xmlns:style:1.0}header": 1,
+          "{urn:oasis:names:tc:opendocument:xmlns:drawing:1.0}image": 1,
+          "{urn:oasis:names:tc:opendocument:xmlns:style:1.0}footer": 1
+        },
+        "checkpoints": [
+          {
+            "edited": false,
+            "savedDocxSha256": "03a4264db3dda517828f14b0a1532bb921dee0ab175629fe73fe893669d5d759",
+            "outputSha256": "a0c2a44fec287b8e2b64b21ecedfc386da75e929bd9560329d3d4c54905b6dd2",
+            "backDocxSha256": "1b1afca0833e5a16a5d98c45f1a32da956ca55a2bbd48f9303dd34359e38ac6d",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 30
+          },
+          {
+            "edited": true,
+            "savedDocxSha256": "c21cf1b1da4333de7b75cb48583d0f3621cc6f9efde85dc5613529d60ae298d7",
+            "outputSha256": "f356fde394b6ede141eee816e6898eed5af9d0a76ed9ae73a6d054e1be72f243",
+            "backDocxSha256": "7251f7886f3cbed48debeda24b861fc40d739a97f52625da00f218f0657d0ec9",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 30
+          }
+        ]
+      },
+      {
+        "case": "D2",
+        "format": "odt",
+        "openedDocxSha256": "ed81b9402ca2a81e930dbd8afe4cdbb34fba72f9428684f9e5b9da401f388120",
+        "inputSha256": "5c68d65a4caf1ed3767f0cfeaf091c0207e47930adbc3e4fd19931f762e118bd",
+        "sourceSha256": "835d38f7cdb8220b4234df5945ce71c00c31f6670fef2851880df4e9e4599be5",
+        "features": {
+          "{urn:oasis:names:tc:opendocument:xmlns:table:1.0}table": 2,
+          "{urn:oasis:names:tc:opendocument:xmlns:drawing:1.0}image": 1
+        },
+        "checkpoints": [
+          {
+            "edited": false,
+            "savedDocxSha256": "decdb17b64a3029b55d302a31adcc9355cbe071dae8f91fcd59f425103240804",
+            "outputSha256": "555ebfaca866d2c4b1199a0405eb1d5d13c2ef8e11a75e6d707bda207a41ec5c",
+            "backDocxSha256": "1055bf8ba4bf752f124e43664bd1e8a0a6398d05c6f3a8503abc675f4006ff3a",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 24
+          },
+          {
+            "edited": true,
+            "savedDocxSha256": "14f147dc7a58faec23f89bf90992efde40cbe4c768c8d27aa4ab9f90506f1931",
+            "outputSha256": "d8f4e5f0ca208df746246d5cf0fedec30a74de70374194aca3d39fc5beb20839",
+            "backDocxSha256": "3c65202c0c90173c8f124302d03fe84e1ca7bb667707662d9cd342d2f34cf6cd",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 24
+          }
+        ]
+      },
+      {
+        "case": "D3",
+        "format": "odt",
+        "openedDocxSha256": "84c1420af8539ccb31eacb6ff31480e80e4bdb54c34629c8bb2ec9a7873c021c",
+        "inputSha256": "664f8ccc77f4fa2f2649495daf56381e64302b85ea02d464ce24a181bf8dd073",
+        "sourceSha256": "0dfbeec8b09694270569ebf19d699bd861385dd51a309e51fc4448c140e51603",
+        "features": {
+          "{urn:oasis:names:tc:opendocument:xmlns:text:1.0}changed-region": 2,
+          "{urn:oasis:names:tc:opendocument:xmlns:office:1.0}annotation": 1,
+          "{urn:oasis:names:tc:opendocument:xmlns:text:1.0}note": 1
+        },
+        "checkpoints": [
+          {
+            "edited": false,
+            "savedDocxSha256": "81a1256bba6b5e1604c22c95117a8938964a7f740068f39aee7931c0ccb2d398",
+            "outputSha256": "1da6f04fa6c44318f12a0bd999008215e194d11e40121f6aab9eddde3a3c7960",
+            "backDocxSha256": "a6939f78fca25ecb59ed16b79831534ce764c2e2581b7c3c5552ac6dc7a9a398",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 28
+          },
+          {
+            "edited": true,
+            "savedDocxSha256": "6938fe2cd5790919e963ee3d002ecdbb91ef26fc0860c1b48ce4e6e7f3ed13e6",
+            "outputSha256": "4c83a1614e53436725c380f0a19d06b0501499a4a085ddfcfabcdc4373e9e2a2",
+            "backDocxSha256": "8ced1a81f7104dcfe9a5fda1d2b27f33fcb32022de88c24f08f8026f3f0758d6",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 28
+          }
+        ]
+      },
+      {
+        "case": "D1",
+        "format": "ott",
+        "openedDocxSha256": "4b19eda10bad69b7395767db839c80f3d86f902c91041601e1790bc194f56507",
+        "inputSha256": "f8d4b7f3a7cd7bc2dc837b7e5fa5a808240aafd3ca198e79bb7e3d5ab7a8c35b",
+        "sourceSha256": "7a6a44db48b573e51744b1eddf5edfbefb7ef9335c55662ffa3dbd9f6d3d9e05",
+        "features": {
+          "{urn:oasis:names:tc:opendocument:xmlns:style:1.0}header": 1,
+          "{urn:oasis:names:tc:opendocument:xmlns:drawing:1.0}image": 1,
+          "{urn:oasis:names:tc:opendocument:xmlns:style:1.0}footer": 1
+        },
+        "checkpoints": [
+          {
+            "edited": false,
+            "savedDocxSha256": "5dc5da222b56c6235328f5d81a1428f1b8445fc678c114583ef131df0fb3d3d5",
+            "outputSha256": "c0a134e8b2452948b451ca3be800d00101a0a5666d03780999149b5cf4f906f5",
+            "backDocxSha256": "1f9b680a17b14667cc99b82766fc14e970320717a39b786006ec3bf0dd461960",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 30
+          },
+          {
+            "edited": true,
+            "savedDocxSha256": "eb8e5135ef4ad19baa5d962a1e1aba4e347285f25b911d836843a1a992e1b69e",
+            "outputSha256": "c23255a12f2f9e71545615231cf2ab91d318f7a26c7376db9d1c584f8b7e3f7d",
+            "backDocxSha256": "90bfcc1c6ed9194b17e4f7845fd456033e2d75b857dc2d6775a30f65d6d04f06",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 30
+          }
+        ]
+      },
+      {
+        "case": "D2",
+        "format": "ott",
+        "openedDocxSha256": "aa2f91d19f8e6a842fc0019ed5c6c05a218e538b1224925cf1ad4d798599a2ae",
+        "inputSha256": "5c68d65a4caf1ed3767f0cfeaf091c0207e47930adbc3e4fd19931f762e118bd",
+        "sourceSha256": "45976cd160374eef1e8b38f6a7f38fb789127d9e7341211fd1f196f974ca77e9",
+        "features": {
+          "{urn:oasis:names:tc:opendocument:xmlns:table:1.0}table": 2,
+          "{urn:oasis:names:tc:opendocument:xmlns:drawing:1.0}image": 1
+        },
+        "checkpoints": [
+          {
+            "edited": false,
+            "savedDocxSha256": "5763476ef406f35a22303bf38b65669208a7864413600578e1e8605f1e4fa7a3",
+            "outputSha256": "c685e6863b9f1043921f8008fe88386c085f2be0895c83aa98cfe3ee8455b7f7",
+            "backDocxSha256": "9e22f863ee8b4318b9ba1e3321f324cff87232fc3ee46b1fc6de6e3c5df67c41",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 24
+          },
+          {
+            "edited": true,
+            "savedDocxSha256": "5ddd756fa14a6afca2ec86f26c8b8b58eb014ca14ca32a5899054f0b39f4ee60",
+            "outputSha256": "7ff91eff4d7ff062ece445ca62204d5462baddf3fb277a6221ab2b6869b2d1a8",
+            "backDocxSha256": "412c94f07efbcb231a53eb5cfc648337cca60298b1d2890daa615477479e9dae",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 24
+          }
+        ]
+      },
+      {
+        "case": "D3",
+        "format": "ott",
+        "openedDocxSha256": "53c9724a94c13b229d19bf62db5f3feb5f369abcb80dfb895fec005c76aaa185",
+        "inputSha256": "664f8ccc77f4fa2f2649495daf56381e64302b85ea02d464ce24a181bf8dd073",
+        "sourceSha256": "683db0fa846fd1f1dc0215b2a674f11d5eedccdffc910be864397d026a757af5",
+        "features": {
+          "{urn:oasis:names:tc:opendocument:xmlns:text:1.0}changed-region": 2,
+          "{urn:oasis:names:tc:opendocument:xmlns:office:1.0}annotation": 1,
+          "{urn:oasis:names:tc:opendocument:xmlns:text:1.0}note": 1
+        },
+        "checkpoints": [
+          {
+            "edited": false,
+            "savedDocxSha256": "628028b8c37034acd4dff911ae0eb3db1cda5fe5be2527288012c75a34504e95",
+            "outputSha256": "b2d0abdd6b11a3e58171cc2b5dcb05269ee5cc647c539b79eb85ff29d332a743",
+            "backDocxSha256": "30c5dda82de3268a47be2bed54cdd0a035502ed25655905a0a26cc810c57e246",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 28
+          },
+          {
+            "edited": true,
+            "savedDocxSha256": "f0a9d62281426e1b90796515ed86f5823c8b5db5559550bee8217f50d0be6b8b",
+            "outputSha256": "e70e4a511ddd6b8004bb6a417e4ab085f6e1f14a7d2b2fab0deccabd3914d276",
+            "backDocxSha256": "c8f5f1cde5609970f4a9308168f91fe5f2ed65269e67f530a1138a6d6c2c430f",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 28
+          }
+        ]
+      },
+      {
+        "case": "D1",
+        "format": "fodt",
+        "openedDocxSha256": "6059eea94dd3f95683b145646ae56b32fbcad8aa358c066e7f03e3295df6dc09",
+        "inputSha256": "f8d4b7f3a7cd7bc2dc837b7e5fa5a808240aafd3ca198e79bb7e3d5ab7a8c35b",
+        "sourceSha256": "cda2ab56f29dcda29fac51c878d4218d6b98c77d45e2855214cf86a991f3dd52",
+        "features": {
+          "{urn:oasis:names:tc:opendocument:xmlns:style:1.0}header": 1,
+          "{urn:oasis:names:tc:opendocument:xmlns:drawing:1.0}image": 1,
+          "{urn:oasis:names:tc:opendocument:xmlns:style:1.0}footer": 1
+        },
+        "checkpoints": [
+          {
+            "edited": false,
+            "savedDocxSha256": "3b7a5ff6ae2176ac8b50b6d93c014cab3aefc891e0b79fb6b5123f59b05f5363",
+            "outputSha256": "b855bb019e6be4834b1d9cada018183e21e9704aebecb4c21d645d04d1226c42",
+            "backDocxSha256": "c3ad43e87faef32e25c77b248ce58e52c213c6fca5558129d88cb67ee51a04b9",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 26
+          },
+          {
+            "edited": true,
+            "savedDocxSha256": "29f086ee68ce73817a9dbeac8306fa513fdc2af5154c5ae346a70f115a57f21f",
+            "outputSha256": "10fd909ed529d7a6284b84a450ea6c8538b88d7e0394b70466a13bcf6b21055a",
+            "backDocxSha256": "72b81e79aa28d89f42b48aa6ffaeeac93137b000fedf0995e3d08564cb8ddf60",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 26
+          }
+        ]
+      },
+      {
+        "case": "D2",
+        "format": "fodt",
+        "openedDocxSha256": "6bae8fa8a9c811b0d6b4c6b59e5f92f891a7f88ce1afc6fd38325364fa32e3a2",
+        "inputSha256": "5c68d65a4caf1ed3767f0cfeaf091c0207e47930adbc3e4fd19931f762e118bd",
+        "sourceSha256": "78b5ac4fad3c24efc93f9f0d31d18591d3fbd3f04c7572c75b70fa15764a43de",
+        "features": {
+          "{urn:oasis:names:tc:opendocument:xmlns:table:1.0}table": 2,
+          "{urn:oasis:names:tc:opendocument:xmlns:drawing:1.0}image": 1
+        },
+        "checkpoints": [
+          {
+            "edited": false,
+            "savedDocxSha256": "2d073a711821aff905f0eecdc74a3b69b2c2c8c654fdb2ef01ba59c657f09318",
+            "outputSha256": "26cc4a1fe018c939f641360479aff0106737ddc8ce6b38cdfe69b7f13e1ab541",
+            "backDocxSha256": "acb98957954f805212cafa56f90dff5a63d1b3a4f35b574f095f6843f3de60e9",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 20
+          },
+          {
+            "edited": true,
+            "savedDocxSha256": "9db7cdae5dc2f4daa0edc19cd3f3f014b7703e97f71785307e186332e8248b1f",
+            "outputSha256": "cf2188b69f196551d03d075144e5aa6c6742436ae1b53b13350ed0a0d4e8162d",
+            "backDocxSha256": "2e31ad072cde729d2c3f4f76df27291da9b5238048e6e5f7753e7df6ee7b4cbd",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 20
+          }
+        ]
+      },
+      {
+        "case": "D3",
+        "format": "fodt",
+        "openedDocxSha256": "10786acc93c03d7bf705c7360acc0d533bb2526901be1281bccab1f2b22ed31f",
+        "inputSha256": "664f8ccc77f4fa2f2649495daf56381e64302b85ea02d464ce24a181bf8dd073",
+        "sourceSha256": "920839b568bf2426a3d85a9b53a2d1f0fa4c341ce4e6cb7b9359c551465eba65",
+        "features": {
+          "{urn:oasis:names:tc:opendocument:xmlns:text:1.0}changed-region": 2,
+          "{urn:oasis:names:tc:opendocument:xmlns:office:1.0}annotation": 1,
+          "{urn:oasis:names:tc:opendocument:xmlns:text:1.0}note": 1
+        },
+        "checkpoints": [
+          {
+            "edited": false,
+            "savedDocxSha256": "7acbdf147fa49113514cb8d7ef4c82ef520939aeb121fa976d0b384db149d834",
+            "outputSha256": "4a15092f11d646057a02a1f74a17735a382bcc89b6412fdbe74c13621ca8fe85",
+            "backDocxSha256": "17f21b7e31e21e58cc844d381b78de384c88b9379fc2100b565e568b75e2a3bd",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 24
+          },
+          {
+            "edited": true,
+            "savedDocxSha256": "34523893d7008224f6a41ec1f70f801224c396554a08c88d2dd50cc929e416eb",
+            "outputSha256": "38cd9bed254497948defcbed62867336902eeb274579be054e79a2504590d4f3",
+            "backDocxSha256": "7a00158a7c858ffec33e3e1b90c9c9bdcd8289a2abbab72db59df8f84f9983c4",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 24
+          }
+        ]
+      },
+      {
+        "case": "D1",
+        "format": "doc",
+        "openedDocxSha256": "6f7708c54f149ec0732dd11bb2019b7476488a91134fe15e026aca597b6faa65",
+        "inputSha256": "f8d4b7f3a7cd7bc2dc837b7e5fa5a808240aafd3ca198e79bb7e3d5ab7a8c35b",
+        "sourceSha256": "0d897dd56fff79690a8f8aa4d56b8c4e395bd2d7bd2d4c7a56e074f643795e7f",
+        "features": {
+          "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}hdr": 1,
+          "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}drawing": 1,
+          "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}ftr": 1
+        },
+        "checkpoints": [
+          {
+            "edited": false,
+            "savedDocxSha256": "2043ece61b9b1d269ea867dbae03ee47183b90bdc708946a9fde45a01dfe28f0",
+            "outputSha256": "6b829d16db8cb39d1d9d78b9576ae767f2d5d314c4cda7235acb3063d96f164e",
+            "backDocxSha256": "676f576a2aa89b78b5b0fe068f20f9f7b4d9102baedb5dc8110fdde8508327d2",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 41
+          },
+          {
+            "edited": true,
+            "savedDocxSha256": "b9749a5d20abe74a3df6843d0ef10e3bcdb6de560622172e628f5a53bbdb3658",
+            "outputSha256": "5945362e73ea922297962bac1864ae737e82e1e7ee90b48875b27123551b136e",
+            "backDocxSha256": "69bf35c5d3499c86f369eff0992c5c902c8760a52c43d63ee5e6c664459b44c8",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 41
+          }
+        ]
+      },
+      {
+        "case": "D2",
+        "format": "doc",
+        "openedDocxSha256": "ceedc26d84dc75bc0dc6fcf94c1350a249a8b3458d3ff0c84079443f485c83fe",
+        "inputSha256": "5c68d65a4caf1ed3767f0cfeaf091c0207e47930adbc3e4fd19931f762e118bd",
+        "sourceSha256": "fc5d9e76b95c33b4e17434f9beb687118b83e53c149f685502da89f70c6ec1f4",
+        "features": {
+          "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}tbl": 2,
+          "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}drawing": 1
+        },
+        "checkpoints": [
+          {
+            "edited": false,
+            "savedDocxSha256": "b460bd12a7260328d96d4b3595ada9a722c4138afed153cf70317cfa19e1e041",
+            "outputSha256": "84eccab83d3e21cb76b689311df83acb7836362b5e3425e8d738923c488f6f55",
+            "backDocxSha256": "d24ecd668e99738e22f8bcc3f426c51b763ca34994d1e6ca929cf001504f80d6",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 32
+          },
+          {
+            "edited": true,
+            "savedDocxSha256": "c979dbbb4446f41101e69fbccab0b54d1dfaefea77bc1d2896c709b26c5de3fc",
+            "outputSha256": "7a54e7882d95bc8d7340cb2377d72feab15bb15dc86c2b11654c8058983ced8f",
+            "backDocxSha256": "e69296585013a6afb0c90c86bee8a02af524629180ab2fac6912039a6fe00dd9",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 32
+          }
+        ]
+      },
+      {
+        "case": "D3",
+        "format": "doc",
+        "openedDocxSha256": "26faedae16536f3b78b4246c042c17396fe22c2ee4710c03d06ea28172fcee4c",
+        "inputSha256": "664f8ccc77f4fa2f2649495daf56381e64302b85ea02d464ce24a181bf8dd073",
+        "sourceSha256": "b0909ba41ee81a4a7d499c010185fd0aa36a54f9c850059e24d2ed1bc87dddac",
+        "features": {
+          "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}ins": 1,
+          "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}del": 1,
+          "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}footnote": 3,
+          "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}comment": 1
+        },
+        "checkpoints": [
+          {
+            "edited": false,
+            "savedDocxSha256": "4cc7c19d7c441900c71bc91f1a05ac23d9a6f368e8e6633bb760cd8f04d4d9c5",
+            "outputSha256": "913de34bd2bb1fbb1f4f31351b7e9c6e913d7cd4b9dc82a7fce42cfc0511bcee",
+            "backDocxSha256": "7f000adc0bdaa9ae710cbaeb13238ecd0ddd11c5bc2e0c0d0755afc1d67d7c1b",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 38
+          },
+          {
+            "edited": true,
+            "savedDocxSha256": "85bf35747f41ff3982b6be072ba0ed2c93ca38852e089eaea8330cce5dddb96b",
+            "outputSha256": "50c8927f32faf8f92683c51e1c32cd536b14d1f049572afd0ab8267e4f6e816b",
+            "backDocxSha256": "6ff4713ba3b886333c6b7a8f1ccc5d3415a86c0fff5e7fd272cc7932347b656c",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 38
+          }
+        ]
+      },
+      {
+        "case": "D1",
+        "format": "dot",
+        "openedDocxSha256": "ed83ac0c9455472f0b3ea3db50e32a37a95183b6a589ad3c490bc8f6d52cbf64",
+        "inputSha256": "f8d4b7f3a7cd7bc2dc837b7e5fa5a808240aafd3ca198e79bb7e3d5ab7a8c35b",
+        "sourceSha256": "c87b093dbb69ffe44733273335dff7fe74e498302ead9c06317fb1043fab4cee",
+        "features": {
+          "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}hdr": 1,
+          "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}drawing": 1,
+          "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}ftr": 1
+        },
+        "checkpoints": [
+          {
+            "edited": false,
+            "savedDocxSha256": "169062a4fe0646cb9d390238d1cc15adf0d184e0ed80866c66178194b11ab45d",
+            "outputSha256": "5b011fdb2048fd1c2829197b5c5df229c15524e41225f4d4cf46d8d8f6d657ca",
+            "backDocxSha256": "e3247632326f3804dd01affb3ebd55375578d2a12146781aa808a920797062fd",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 41
+          },
+          {
+            "edited": true,
+            "savedDocxSha256": "9bdea644e5f9782fcff6103d392e574849f22f96ada6eba3722652b203dddb0f",
+            "outputSha256": "966d577828a82ed11bc2329f6a1e6c1ef35efcef8c86289c6de038c6f2d058ec",
+            "backDocxSha256": "cc55c61187589328f5e456e080553b9e71850acbfa5014e4901534feeb3933f0",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 41
+          }
+        ]
+      },
+      {
+        "case": "D2",
+        "format": "dot",
+        "openedDocxSha256": "02cd109d08566d96e740c47d4de3d8d0c98cf108540d4a9217f3cee8e840a4d5",
+        "inputSha256": "5c68d65a4caf1ed3767f0cfeaf091c0207e47930adbc3e4fd19931f762e118bd",
+        "sourceSha256": "7c63157a8731aeff77c51d7325793b48c10b20f8092ccc3fbe66618f193af423",
+        "features": {
+          "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}tbl": 2,
+          "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}drawing": 1
+        },
+        "checkpoints": [
+          {
+            "edited": false,
+            "savedDocxSha256": "5f4ac87a46219bea0b8009b3e1f314cea2b95920c6a5757b8bd6cae89918989a",
+            "outputSha256": "279de757fbf878459397ca0bde63db46f451dc9ac3306d426042d76aac5943a6",
+            "backDocxSha256": "371ec51f7d8deb39e5ecfa3c1b8c31b56452c7d70c7606286694fb37b065b242",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 32
+          },
+          {
+            "edited": true,
+            "savedDocxSha256": "73e92dc73e176cea334636163db6f0df085a0a2474195df13aff7173be073965",
+            "outputSha256": "83a0fa5fd17127409737cbfe4019ae1337b419bcf8cddb206caa3fe62cc4c58d",
+            "backDocxSha256": "6e1dd42280f985b3ffe5a4329e57612e202516597a52e67b9423b7484e05730b",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 32
+          }
+        ]
+      },
+      {
+        "case": "D3",
+        "format": "dot",
+        "openedDocxSha256": "8b55192d164b41cb48044e4143d1835bc67e808dbd22e707b6d266c1a895d8bf",
+        "inputSha256": "664f8ccc77f4fa2f2649495daf56381e64302b85ea02d464ce24a181bf8dd073",
+        "sourceSha256": "cd2a7aed712e8d913b0ed28e7f930bc88baa797157b16ef13eb6307d217624fb",
+        "features": {
+          "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}ins": 1,
+          "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}del": 1,
+          "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}footnote": 3,
+          "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}comment": 1
+        },
+        "checkpoints": [
+          {
+            "edited": false,
+            "savedDocxSha256": "908bb1693f906c403586b74aaf38dd5bee339124c7959f70baf2a3f37a724deb",
+            "outputSha256": "96bf75cf865cad0a3487187f019c0ec91a15235a838340a7b213abd215bec054",
+            "backDocxSha256": "ebe7f41536ef6d663150dd159a0f8cd5a4a6c3609a360c1096f03a4dc56c1563",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 38
+          },
+          {
+            "edited": true,
+            "savedDocxSha256": "d7971e8c41c4cc91186cc2eb1faa9f213f525f10a143f62d1f64ac57c075429c",
+            "outputSha256": "d75d737202b0094a4c11ffbd8741a8e587f0ce42a0b5fcab2d08a60e43067e02",
+            "backDocxSha256": "81476304b42b18b1b6a1001fa7f7e8d914b704c8ea57621e16eb10df8e63bb23",
+            "normalizedParagraphTextPreserved": true,
+            "boundedFeatureCountsPreserved": true,
+            "reconvertedDocxTargetExactOne": true,
+            "actualXMLPartsParsed": 38
+          }
+        ]
+      }
+    ],
+    "history": "NOT_RUN",
+    "ui": "NOT_RUN"
+  },
+  "matrix": {
+    "api": {
+      "run": 48549265677,
+      "attempt": 1,
+      "job": 149161569077,
+      "jobName": "matrix",
+      "conclusion": "success",
+      "artifact": 16407837790,
+      "artifactBytes": 5595,
+      "artifactSha256": "735de56fdee6f7c41ee237efedeee4cd19c0a3efd486f219b85e4aaf326c43fd",
+      "expiry": "2027-03-10T12:47:31Z",
+      "jobStarted": "2026-12-10T12:47:34Z",
+      "jobCompleted": "2026-12-10T12:48:01Z"
+    },
+    "totalMembers": 3,
+    "rows": 18,
+    "packageStatus": {
+      "afwijkingen": 12,
+      "geen_onverwachte_pakketverschillen": 6
+    },
+    "sameReportedPackageStatusAsHistoricalCanonicalRows": 18,
+    "historicalReportPath": "docs/tests/documentmatrix-2026-11-06/productiekern/rapport.json",
+    "checks": [
+      {
+        "case": "D1",
+        "route": "docx-model (parseDocx/repackDocx)",
+        "action": "noop",
+        "resultSha256": "5f81995c07ee0afed157412414eff348e825a4e9137a88d39d1ba2a1148db5dc",
+        "reopenedReported": true,
+        "packetStatus": "afwijkingen",
+        "unexpectedChangedParts": [
+          "docProps/core.xml",
+          "word/document.xml",
+          "word/footer1.xml",
+          "word/header1.xml"
+        ],
+        "featuresLost": [],
+        "noteFormattingRetainedReported": true,
+        "persistedOutputInArtifact": false
+      },
+      {
+        "case": "D1",
+        "route": "docx-model (parseDocx/repackDocx)",
+        "action": "bewerking",
+        "resultSha256": "c2a017e17dcdbd77e6491ec61f7f8e2e02af9e2a91b193a1b8f8008579f04c30",
+        "reopenedReported": true,
+        "packetStatus": "afwijkingen",
+        "unexpectedChangedParts": [
+          "docProps/core.xml",
+          "word/footer1.xml",
+          "word/header1.xml"
+        ],
+        "featuresLost": [],
+        "noteFormattingRetainedReported": true,
+        "persistedOutputInArtifact": false
+      },
+      {
+        "case": "D1",
+        "route": "docx-editor (YrsSession/saveYrsDocx)",
+        "action": "noop",
+        "resultSha256": "2ce578e1c6cdc46e93ab58cb121b0fc6cbfc329960ca5190781136834c218c4a",
+        "reopenedReported": true,
+        "packetStatus": "afwijkingen",
+        "unexpectedChangedParts": [
+          "docProps/core.xml"
+        ],
+        "featuresLost": [],
+        "noteFormattingRetainedReported": true,
+        "persistedOutputInArtifact": false
+      },
+      {
+        "case": "D1",
+        "route": "docx-editor (YrsSession/saveYrsDocx)",
+        "action": "bewerking",
+        "resultSha256": "78c9730f9aa2ff20db470f63c8ff5ffeb2ad7b76f63fdb9e552087b6f1531d3a",
+        "reopenedReported": true,
+        "packetStatus": "afwijkingen",
+        "unexpectedChangedParts": [
+          "docProps/core.xml"
+        ],
+        "featuresLost": [],
+        "noteFormattingRetainedReported": true,
+        "persistedOutputInArtifact": false
+      },
+      {
+        "case": "D2",
+        "route": "docx-model (parseDocx/repackDocx)",
+        "action": "noop",
+        "resultSha256": "0d9ae0701c0e85c41a68fa8192ec3913e336d0bf5e192ce6acf1a98595ee9ce9",
+        "reopenedReported": true,
+        "packetStatus": "afwijkingen",
+        "unexpectedChangedParts": [
+          "docProps/core.xml",
+          "word/document.xml"
+        ],
+        "featuresLost": [],
+        "noteFormattingRetainedReported": true,
+        "persistedOutputInArtifact": false
+      },
+      {
+        "case": "D2",
+        "route": "docx-model (parseDocx/repackDocx)",
+        "action": "bewerking",
+        "resultSha256": "10a30eef904af398cc7a67f709b74e6f352a7d105f9033a852427cb9c0c67e96",
+        "reopenedReported": true,
+        "packetStatus": "afwijkingen",
+        "unexpectedChangedParts": [
+          "docProps/core.xml"
+        ],
+        "featuresLost": [],
+        "noteFormattingRetainedReported": true,
+        "persistedOutputInArtifact": false
+      },
+      {
+        "case": "D2",
+        "route": "docx-editor (YrsSession/saveYrsDocx)",
+        "action": "noop",
+        "resultSha256": "55b4573a25217bb345dec169545b964f71e80c3eeb8b92d067f2f34a776e9ac5",
+        "reopenedReported": true,
+        "packetStatus": "afwijkingen",
+        "unexpectedChangedParts": [
+          "docProps/core.xml"
+        ],
+        "featuresLost": [],
+        "noteFormattingRetainedReported": true,
+        "persistedOutputInArtifact": false
+      },
+      {
+        "case": "D2",
+        "route": "docx-editor (YrsSession/saveYrsDocx)",
+        "action": "bewerking",
+        "resultSha256": "c86293d7079eaf38c60153327ee96eba0de98c3ab9debe4cd1e7759bb61fcbed",
+        "reopenedReported": true,
+        "packetStatus": "afwijkingen",
+        "unexpectedChangedParts": [
+          "docProps/core.xml"
+        ],
+        "featuresLost": [],
+        "noteFormattingRetainedReported": true,
+        "persistedOutputInArtifact": false
+      },
+      {
+        "case": "D3",
+        "route": "docx-model (parseDocx/repackDocx)",
+        "action": "noop",
+        "resultSha256": "e6d2042232ec67f209e9ac62a2540c6dd9b7e910f1126c41954fb3302b2928bc",
+        "reopenedReported": true,
+        "packetStatus": "afwijkingen",
+        "unexpectedChangedParts": [
+          "docProps/core.xml",
+          "word/footnotes.xml"
+        ],
+        "featuresLost": [],
+        "noteFormattingRetainedReported": true,
+        "persistedOutputInArtifact": false
+      },
+      {
+        "case": "D3",
+        "route": "docx-model (parseDocx/repackDocx)",
+        "action": "bewerking",
+        "resultSha256": "659348ce57f34c8e59d02e2e65f07acd58e2dadd0c7bf8b5a18e10f30f913a3c",
+        "reopenedReported": true,
+        "packetStatus": "afwijkingen",
+        "unexpectedChangedParts": [
+          "docProps/core.xml",
+          "word/footnotes.xml"
+        ],
+        "featuresLost": [],
+        "noteFormattingRetainedReported": true,
+        "persistedOutputInArtifact": false
+      },
+      {
+        "case": "D3",
+        "route": "docx-editor (YrsSession/saveYrsDocx)",
+        "action": "noop",
+        "resultSha256": "1eb15b73751a38be229cf49c154226055645ae8fa9d6b34b13d8a92882c1efee",
+        "reopenedReported": true,
+        "packetStatus": "afwijkingen",
+        "unexpectedChangedParts": [
+          "docProps/core.xml"
+        ],
+        "featuresLost": [],
+        "noteFormattingRetainedReported": true,
+        "persistedOutputInArtifact": false
+      },
+      {
+        "case": "D3",
+        "route": "docx-editor (YrsSession/saveYrsDocx)",
+        "action": "bewerking",
+        "resultSha256": "12ac6e0b17e69a83633bc153b21ac3fc844e8452aff678fa19e0e326821bb0b6",
+        "reopenedReported": true,
+        "packetStatus": "afwijkingen",
+        "unexpectedChangedParts": [
+          "docProps/core.xml"
+        ],
+        "featuresLost": [],
+        "noteFormattingRetainedReported": true,
+        "persistedOutputInArtifact": false
+      },
+      {
+        "case": "P1",
+        "route": "pptx-editor (PresentationHandle)",
+        "action": "noop",
+        "resultSha256": "47fe824f3628fbed155e6333a1f15e8025d6af2f42654d96bfe1b79fba48f9ea",
+        "reopenedReported": true,
+        "packetStatus": "geen_onverwachte_pakketverschillen",
+        "unexpectedChangedParts": [],
+        "featuresLost": [],
+        "noteFormattingRetainedReported": true,
+        "persistedOutputInArtifact": false
+      },
+      {
+        "case": "P1",
+        "route": "pptx-editor (PresentationHandle)",
+        "action": "bewerking",
+        "resultSha256": "e35cb88e2dc557d562b8c5961443a2d542a01eefcfe3e91c591d4671f8544252",
+        "reopenedReported": true,
+        "packetStatus": "geen_onverwachte_pakketverschillen",
+        "unexpectedChangedParts": [],
+        "featuresLost": [],
+        "noteFormattingRetainedReported": true,
+        "persistedOutputInArtifact": false
+      },
+      {
+        "case": "P2",
+        "route": "pptx-editor (PresentationHandle)",
+        "action": "noop",
+        "resultSha256": "c15792e19c500588859f8ef0af3e1dffd206b8fa8efce9f801c8ff2bfdb99ece",
+        "reopenedReported": true,
+        "packetStatus": "geen_onverwachte_pakketverschillen",
+        "unexpectedChangedParts": [],
+        "featuresLost": [],
+        "noteFormattingRetainedReported": true,
+        "persistedOutputInArtifact": false
+      },
+      {
+        "case": "P2",
+        "route": "pptx-editor (PresentationHandle)",
+        "action": "bewerking",
+        "resultSha256": "8789c9bedff6ae57529890876f96994c406be1229fbd36a75f1eaa0ec09665bd",
+        "reopenedReported": true,
+        "packetStatus": "geen_onverwachte_pakketverschillen",
+        "unexpectedChangedParts": [],
+        "featuresLost": [],
+        "noteFormattingRetainedReported": true,
+        "persistedOutputInArtifact": false
+      },
+      {
+        "case": "P3",
+        "route": "pptx-editor (PresentationHandle)",
+        "action": "noop",
+        "resultSha256": "792c10f61b19f2ed4977627b256133e1d903cffb842b3bdd825de44f18a9d60b",
+        "reopenedReported": true,
+        "packetStatus": "geen_onverwachte_pakketverschillen",
+        "unexpectedChangedParts": [],
+        "featuresLost": [],
+        "noteFormattingRetainedReported": true,
+        "persistedOutputInArtifact": false
+      },
+      {
+        "case": "P3",
+        "route": "pptx-editor (PresentationHandle)",
+        "action": "bewerking",
+        "resultSha256": "6e7555683be32197fe62ba0e61272b4e0e033278e4bf15058f0b741addf5e69e",
+        "reopenedReported": true,
+        "packetStatus": "geen_onverwachte_pakketverschillen",
+        "unexpectedChangedParts": [],
+        "featuresLost": [],
+        "noteFormattingRetainedReported": true,
+        "persistedOutputInArtifact": false
+      }
+    ],
+    "independentOutputXML": "NOT_POSSIBLE_OUTPUTS_NOT_UPLOADED",
+    "visual": "NOT_MEASURED",
+    "history": "NOT_RUN"
+  },
+  "sourceHashes": [
+    {
+      "path": ".github/workflows/writer-formaten.yml",
+      "sha256": "63fc0f0633a557145768a8cb9069169cf1fbdaeb9d5e9ea2a25e3f3264d18e68"
+    },
+    {
+      "path": ".github/workflows/documentmatrix.yml",
+      "sha256": "3de8cb32c28fde3e3ebd4f240aa278014bb195aa69ad1f7046da949286f8e841"
+    },
+    {
+      "path": "scripts/test-writer-formaten.ts",
+      "sha256": "1c1d43165e8addc7a2d8957abea2de8e4dc566ee5ad17e1274151c6880a78723"
+    },
+    {
+      "path": "scripts/writer-formaten.config.ts",
+      "sha256": "1192bd2157874ef1bd760640065f6469538b202e61712bf295f3f2f29b76f8cf"
+    },
+    {
+      "path": "scripts/writer-formaatkenmerken.py",
+      "sha256": "97b0fc5ba9356e22f58b86b89b82f7cfc3290b8dbce7e10c5083b603f79e1294"
+    },
+    {
+      "path": "scripts/tekstkern-proef.ts",
+      "sha256": "2aa1925751f3d10b9944d2ee950246a9041e7ce53e0b57f3edf2b655ced1fdc8"
+    },
+    {
+      "path": "scripts/tekstkern-productieproef.mjs",
+      "sha256": "99494f63c88ef6261919aaed23bde795816fbaf426db3bc3f9d7e41003d4caaa"
+    },
+    {
+      "path": "scripts/tekstengine-compatibiliteit.ts",
+      "sha256": "e20a86d5eb0a1fde6ad59002ad6a12f4504dd385e69e485c5d8460b58f28e8b0"
+    },
+    {
+      "path": "scripts/test-matrix-documenten.mjs",
+      "sha256": "5d98c5ba14498a61e9147d203118f022e5c6aa1f8197e3c0e6dbd777d4c35378"
+    },
+    {
+      "path": "scripts/matrix_kenmerken.py",
+      "sha256": "0aa797bf3a88f8111a3d18d9dd1c13bf6610e55b1bb8a0dc76823654a344c59d"
+    },
+    {
+      "path": "scripts/maak-matrixfixtures.py",
+      "sha256": "57f8147fce1b40a769411204ee0339667af87755cfc6fcd9bb31801b58b571c8"
+    },
+    {
+      "path": "src-tauri/src/conversieprofiel.xcu",
+      "sha256": "847721a36ebe27c89fa08ca5fc12f228ae11c8429be77940f80dc82b7ed89e40"
+    },
+    {
+      "path": "docs/tests/documentmatrix-2026-11-06/bron/manifest.json",
+      "sha256": "218567884f4c899d12cd782dbf7058d277bad0ec5191e79d561032459db93341"
+    },
+    {
+      "path": "docs/tests/documentmatrix-2026-11-06/productiekern/rapport.json",
+      "sha256": "a077690fa44a9fecec607a86003967fa1fa99e039d72b9401f953a8dba1aa1ba"
+    },
+    {
+      "path": "package.json",
+      "sha256": "6be8c47c78c4a169013f4df6c2f6629188411a2695211daf0b8ca5bed799466f"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53"
+    }
+  ],
+  "XMLOracleLimits": "Normalized paragraph multiset and bounded structural counts, not whitespace/paragraph order/complete format or visual fidelity.",
+  "localGET": false,
+  "newExecution": false,
+  "newBuild": false,
+  "appSpeedup": "NOT_MEASURED"
+}

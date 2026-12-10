@@ -1,0 +1,351 @@
+matrix	Set up job	﻿2026-12-10T12:47:35.1757028Z Current runner version: '2.338.2'
+matrix	Set up job	2026-12-10T12:47:35.1778580Z ##[group]Runner Image Provisioner
+matrix	Set up job	2026-12-10T12:47:35.1779382Z Hosted Compute Agent
+matrix	Set up job	2026-12-10T12:47:35.1779924Z Version: 20261111.635
+matrix	Set up job	2026-12-10T12:47:35.1780498Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+matrix	Set up job	2026-12-10T12:47:35.1781177Z Build Date: 2026-11-11T01:49:01Z
+matrix	Set up job	2026-12-10T12:47:35.1781792Z Worker ID: {2c6b05f7-e5b6-48df-8c3a-e438a9701c4a}
+matrix	Set up job	2026-12-10T12:47:35.1782394Z Region: westus
+matrix	Set up job	2026-12-10T12:47:35.1782980Z Cloud: Azure
+matrix	Set up job	2026-12-10T12:47:35.1783473Z ##[endgroup]
+matrix	Set up job	2026-12-10T12:47:35.1784897Z ##[group]Operating System
+matrix	Set up job	2026-12-10T12:47:35.1785457Z Ubuntu
+matrix	Set up job	2026-12-10T12:47:35.1786058Z 22.04.5
+matrix	Set up job	2026-12-10T12:47:35.1786592Z LTS
+matrix	Set up job	2026-12-10T12:47:35.1787064Z ##[endgroup]
+matrix	Set up job	2026-12-10T12:47:35.1787582Z ##[group]Runner Image
+matrix	Set up job	2026-12-10T12:47:35.1788132Z Image: ubuntu-22.04
+matrix	Set up job	2026-12-10T12:47:35.1788645Z Version: 20261129.378.1
+matrix	Set up job	2026-12-10T12:47:35.1789632Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20261129.378/images/ubuntu/Ubuntu2204-Readme.md
+matrix	Set up job	2026-12-10T12:47:35.1791119Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20261129.378
+matrix	Set up job	2026-12-10T12:47:35.1791961Z ##[endgroup]
+matrix	Set up job	2026-12-10T12:47:35.1792971Z ##[group]GITHUB_TOKEN Permissions
+matrix	Set up job	2026-12-10T12:47:35.1794570Z Contents: read
+matrix	Set up job	2026-12-10T12:47:35.1795078Z Metadata: read
+matrix	Set up job	2026-12-10T12:47:35.1795847Z ##[endgroup]
+matrix	Set up job	2026-12-10T12:47:35.1797577Z Secret source: Actions
+matrix	Set up job	2026-12-10T12:47:35.1798471Z Cache mode: write
+matrix	Set up job	2026-12-10T12:47:35.1799135Z Prepare workflow directory
+matrix	Set up job	2026-12-10T12:47:35.2056465Z Prepare all required actions
+matrix	Set up job	2026-12-10T12:47:35.2094546Z Getting action download info
+matrix	Set up job	2026-12-10T12:47:35.7059403Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+matrix	Set up job	2026-12-10T12:47:35.9914882Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+matrix	Set up job	2026-12-10T12:47:36.1012267Z Download action repository 'pnpm/action-setup@v4' (SHA:b906affcce14559ad1aafd4ab0e942779e9f58b1)
+matrix	Set up job	2026-12-10T12:47:36.5186482Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+matrix	Set up job	2026-12-10T12:47:36.6165637Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+matrix	Set up job	2026-12-10T12:47:36.8806365Z Complete job name: matrix
+matrix	Run actions/checkout@v4	﻿2026-12-10T12:47:36.9708278Z ##[group]Run actions/checkout@v4
+matrix	Run actions/checkout@v4	2026-12-10T12:47:36.9709449Z with:
+matrix	Run actions/checkout@v4	2026-12-10T12:47:36.9710312Z   repository: OpenAEC-Foundation/open-office-studio
+matrix	Run actions/checkout@v4	2026-12-10T12:47:36.9717441Z   token: ***
+matrix	Run actions/checkout@v4	2026-12-10T12:47:36.9718212Z   ssh-strict: true
+matrix	Run actions/checkout@v4	2026-12-10T12:47:36.9718982Z   ssh-user: git
+matrix	Run actions/checkout@v4	2026-12-10T12:47:36.9719776Z   persist-credentials: true
+matrix	Run actions/checkout@v4	2026-12-10T12:47:36.9720645Z   clean: true
+matrix	Run actions/checkout@v4	2026-12-10T12:47:36.9721512Z   sparse-checkout-cone-mode: true
+matrix	Run actions/checkout@v4	2026-12-10T12:47:36.9722878Z   fetch-depth: 1
+matrix	Run actions/checkout@v4	2026-12-10T12:47:36.9723675Z   fetch-tags: false
+matrix	Run actions/checkout@v4	2026-12-10T12:47:36.9724466Z   show-progress: true
+matrix	Run actions/checkout@v4	2026-12-10T12:47:36.9725258Z   lfs: false
+matrix	Run actions/checkout@v4	2026-12-10T12:47:36.9726186Z   submodules: false
+matrix	Run actions/checkout@v4	2026-12-10T12:47:36.9727031Z   set-safe-directory: true
+matrix	Run actions/checkout@v4	2026-12-10T12:47:36.9727939Z   allow-unsafe-pr-checkout: false
+matrix	Run actions/checkout@v4	2026-12-10T12:47:36.9729208Z ##[endgroup]
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1362023Z Syncing repository: OpenAEC-Foundation/open-office-studio
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1364605Z ##[group]Getting Git version info
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1366201Z Working directory is '/home/runner/work/open-office-studio/open-office-studio'
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1368290Z [command]/usr/bin/git version
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1507926Z git version 2.56.1
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1531451Z ##[endgroup]
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1546290Z Temporarily overriding HOME='/home/runner/work/_temp/bb0f78f9-88ab-4912-a7f0-7c2d599fdd57' before making global git config changes
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1548626Z Adding repository directory to the temporary git global config as a safe directory
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1551625Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-office-studio/open-office-studio
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1597323Z Deleting the contents of '/home/runner/work/open-office-studio/open-office-studio'
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1599733Z ##[group]Initializing the repository
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1601315Z [command]/usr/bin/git init /home/runner/work/open-office-studio/open-office-studio
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1690520Z hint: Using 'master' as the name for the initial branch. This default branch name
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1692343Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1694325Z hint: to use in all of your new repositories, which will suppress this warning,
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1695879Z hint: call:
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1696567Z hint:
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1697444Z hint: 	git config --global init.defaultBranch <name>
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1698649Z hint:
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1699852Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1701422Z hint: 'development'. The just-created branch can be renamed via this command:
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1702670Z hint:
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1703418Z hint: 	git branch -m <name>
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1704637Z hint:
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1706201Z hint: Disable this message with "git config set advice.defaultBranchName false"
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1708332Z Initialized empty Git repository in /home/runner/work/open-office-studio/open-office-studio/.git/
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1712300Z [command]/usr/bin/git remote add origin https://github.com/OpenAEC-Foundation/open-office-studio
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1734253Z ##[endgroup]
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1735907Z ##[group]Disabling automatic garbage collection
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1737464Z [command]/usr/bin/git config --local gc.auto 0
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1765517Z ##[endgroup]
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1766948Z ##[group]Setting up auth
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1770617Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.1799721Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.2073680Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.2103825Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.2313242Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.2342790Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.2569298Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.2611742Z ##[endgroup]
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.2613783Z ##[group]Fetching the repository
+matrix	Run actions/checkout@v4	2026-12-10T12:47:37.2621451Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c45a81eed51a530e5acc8cb6e2112fd191f8ac59:refs/remotes/pull/438/merge
+matrix	Run actions/checkout@v4	2026-12-10T12:47:45.4264766Z From https://github.com/OpenAEC-Foundation/open-office-studio
+matrix	Run actions/checkout@v4	2026-12-10T12:47:45.4265420Z  * [new ref]         c45a81eed51a530e5acc8cb6e2112fd191f8ac59 -> pull/438/merge
+matrix	Run actions/checkout@v4	2026-12-10T12:47:45.4268777Z ##[endgroup]
+matrix	Run actions/checkout@v4	2026-12-10T12:47:45.4269474Z ##[group]Determining the checkout info
+matrix	Run actions/checkout@v4	2026-12-10T12:47:45.4271165Z ##[endgroup]
+matrix	Run actions/checkout@v4	2026-12-10T12:47:45.4311195Z [command]/usr/bin/git sparse-checkout disable
+matrix	Run actions/checkout@v4	2026-12-10T12:47:45.4351697Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+matrix	Run actions/checkout@v4	2026-12-10T12:47:45.4378275Z ##[group]Checking out the ref
+matrix	Run actions/checkout@v4	2026-12-10T12:47:45.4381184Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/438/merge
+matrix	Run actions/checkout@v4	2026-12-10T12:47:46.4780823Z Updating files:  99% (6905/6908)
+matrix	Run actions/checkout@v4	2026-12-10T12:47:46.4781404Z Updating files: 100% (6908/6908)
+matrix	Run actions/checkout@v4	2026-12-10T12:47:46.4781640Z Updating files: 100% (6908/6908), done.
+matrix	Run actions/checkout@v4	2026-12-10T12:47:46.4840763Z Note: switching to 'refs/remotes/pull/438/merge'.
+matrix	Run actions/checkout@v4	2026-12-10T12:47:46.4841061Z 
+matrix	Run actions/checkout@v4	2026-12-10T12:47:46.4841278Z You are in 'detached HEAD' state. You can look around, make experimental
+matrix	Run actions/checkout@v4	2026-12-10T12:47:46.4841744Z changes and commit them, and you can discard any commits you make in this
+matrix	Run actions/checkout@v4	2026-12-10T12:47:46.4842121Z state without impacting any branches by switching back to a branch.
+matrix	Run actions/checkout@v4	2026-12-10T12:47:46.4842379Z 
+matrix	Run actions/checkout@v4	2026-12-10T12:47:46.4842545Z If you want to create a new branch to retain commits you create, you may
+matrix	Run actions/checkout@v4	2026-12-10T12:47:46.4842903Z do so (now or later) by using -c with the switch command. Example:
+matrix	Run actions/checkout@v4	2026-12-10T12:47:46.4843113Z 
+matrix	Run actions/checkout@v4	2026-12-10T12:47:46.4843211Z   git switch -c <new-branch-name>
+matrix	Run actions/checkout@v4	2026-12-10T12:47:46.4843373Z 
+matrix	Run actions/checkout@v4	2026-12-10T12:47:46.4843491Z Or undo this operation with:
+matrix	Run actions/checkout@v4	2026-12-10T12:47:46.4843846Z 
+matrix	Run actions/checkout@v4	2026-12-10T12:47:46.4844202Z   git switch -
+matrix	Run actions/checkout@v4	2026-12-10T12:47:46.4844339Z 
+matrix	Run actions/checkout@v4	2026-12-10T12:47:46.4844587Z Turn off this advice by setting config variable advice.detachedHead to false
+matrix	Run actions/checkout@v4	2026-12-10T12:47:46.4845098Z 
+matrix	Run actions/checkout@v4	2026-12-10T12:47:46.4848475Z HEAD is now at c45a81e Merge 06463900c679f0c2780006999f639f19dbdde215 into 9d58401a8ea582a8c2dfdbc80e4e46a966bb2d23
+matrix	Run actions/checkout@v4	2026-12-10T12:47:46.4946532Z ##[endgroup]
+matrix	Run actions/checkout@v4	2026-12-10T12:47:46.4991006Z [command]/usr/bin/git log -1 --format=%H
+matrix	Run actions/checkout@v4	2026-12-10T12:47:46.5014220Z c45a81eed51a530e5acc8cb6e2112fd191f8ac59
+matrix	Run actions/setup-node@v4	﻿2026-12-10T12:47:46.5257765Z ##[group]Run actions/setup-node@v4
+matrix	Run actions/setup-node@v4	2026-12-10T12:47:46.5258040Z with:
+matrix	Run actions/setup-node@v4	2026-12-10T12:47:46.5258212Z   node-version: 22
+matrix	Run actions/setup-node@v4	2026-12-10T12:47:46.5258401Z   always-auth: false
+matrix	Run actions/setup-node@v4	2026-12-10T12:47:46.5258620Z   check-latest: false
+matrix	Run actions/setup-node@v4	2026-12-10T12:47:46.5260424Z   token: ***
+matrix	Run actions/setup-node@v4	2026-12-10T12:47:46.5260601Z ##[endgroup]
+matrix	Run actions/setup-node@v4	2026-12-10T12:47:46.6522007Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+matrix	Run actions/setup-node@v4	2026-12-10T12:47:46.6526080Z (node:1882) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+matrix	Run actions/setup-node@v4	2026-12-10T12:47:46.6526651Z (Use `node --trace-deprecation ...` to show where the warning was created)
+matrix	Run actions/setup-node@v4	2026-12-10T12:47:46.6528642Z ##[group]Environment details
+matrix	Run actions/setup-node@v4	2026-12-10T12:47:49.7642056Z node: v22.23.5
+matrix	Run actions/setup-node@v4	2026-12-10T12:47:49.7642432Z npm: 10.9.9
+matrix	Run actions/setup-node@v4	2026-12-10T12:47:49.7642673Z yarn: 1.22.22
+matrix	Run actions/setup-node@v4	2026-12-10T12:47:49.7643765Z ##[endgroup]
+matrix	Run pnpm/action-setup@v4	﻿2026-12-10T12:47:49.7779683Z ##[group]Run pnpm/action-setup@v4
+matrix	Run pnpm/action-setup@v4	2026-12-10T12:47:49.7779912Z with:
+matrix	Run pnpm/action-setup@v4	2026-12-10T12:47:49.7780072Z   version: 11.25.0
+matrix	Run pnpm/action-setup@v4	2026-12-10T12:47:49.7780237Z   dest: ~/setup-pnpm
+matrix	Run pnpm/action-setup@v4	2026-12-10T12:47:49.7780412Z   run_install: null
+matrix	Run pnpm/action-setup@v4	2026-12-10T12:47:49.7780576Z   cache: false
+matrix	Run pnpm/action-setup@v4	2026-12-10T12:47:49.7780756Z   cache_dependency_path: pnpm-lock.yaml
+matrix	Run pnpm/action-setup@v4	2026-12-10T12:47:49.7780987Z   package_json_file: package.json
+matrix	Run pnpm/action-setup@v4	2026-12-10T12:47:49.7781190Z   standalone: false
+matrix	Run pnpm/action-setup@v4	2026-12-10T12:47:49.7781357Z ##[endgroup]
+matrix	Run pnpm/action-setup@v4	2026-12-10T12:47:49.9012603Z ##[group]Running self-installer...
+matrix	Run pnpm/action-setup@v4	2026-12-10T12:47:50.2164301Z (node:1926) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+matrix	Run pnpm/action-setup@v4	2026-12-10T12:47:50.2165281Z (Use `node --trace-deprecation ...` to show where the warning was created)
+matrix	Run pnpm/action-setup@v4	2026-12-10T12:47:50.3324943Z Progress: resolved 1, reused 0, downloaded 0, added 0
+matrix	Run pnpm/action-setup@v4	2026-12-10T12:47:50.3389690Z Packages: +1
+matrix	Run pnpm/action-setup@v4	2026-12-10T12:47:50.3390179Z +
+matrix	Run pnpm/action-setup@v4	2026-12-10T12:47:50.6099924Z Progress: resolved 1, reused 0, downloaded 1, added 1, done
+matrix	Run pnpm/action-setup@v4	2026-12-10T12:47:50.6787370Z 
+matrix	Run pnpm/action-setup@v4	2026-12-10T12:47:50.6788064Z dependencies:
+matrix	Run pnpm/action-setup@v4	2026-12-10T12:47:50.6788705Z + pnpm 11.25.0 (12.28.0 is available)
+matrix	Run pnpm/action-setup@v4	2026-12-10T12:47:50.6788953Z 
+matrix	Run pnpm/action-setup@v4	2026-12-10T12:47:50.6808528Z Done in 638ms
+matrix	Run pnpm/action-setup@v4	2026-12-10T12:47:50.6986832Z ##[endgroup]
+matrix	Run pnpm/action-setup@v4	2026-12-10T12:47:50.6994148Z Installation Completed!
+matrix	Run actions/setup-python@v5	﻿2026-12-10T12:47:50.7116771Z ##[group]Run actions/setup-python@v5
+matrix	Run actions/setup-python@v5	2026-12-10T12:47:50.7117001Z with:
+matrix	Run actions/setup-python@v5	2026-12-10T12:47:50.7117168Z   python-version: 3.12
+matrix	Run actions/setup-python@v5	2026-12-10T12:47:50.7117351Z   check-latest: false
+matrix	Run actions/setup-python@v5	2026-12-10T12:47:50.7119131Z   token: ***
+matrix	Run actions/setup-python@v5	2026-12-10T12:47:50.7119312Z   update-environment: true
+matrix	Run actions/setup-python@v5	2026-12-10T12:47:50.7119522Z   allow-prereleases: false
+matrix	Run actions/setup-python@v5	2026-12-10T12:47:50.7119884Z   freethreaded: false
+matrix	Run actions/setup-python@v5	2026-12-10T12:47:50.7120054Z env:
+matrix	Run actions/setup-python@v5	2026-12-10T12:47:50.7120259Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+matrix	Run actions/setup-python@v5	2026-12-10T12:47:50.7120514Z ##[endgroup]
+matrix	Run actions/setup-python@v5	2026-12-10T12:47:50.8400563Z ##[group]Installed versions
+matrix	Run actions/setup-python@v5	2026-12-10T12:47:50.9002322Z (node:1940) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+matrix	Run actions/setup-python@v5	2026-12-10T12:47:50.9003333Z (Use `node --trace-deprecation ...` to show where the warning was created)
+matrix	Run actions/setup-python@v5	2026-12-10T12:47:50.9003850Z Successfully set up CPython (3.12.16)
+matrix	Run actions/setup-python@v5	2026-12-10T12:47:50.9004249Z ##[endgroup]
+matrix	Run pnpm install --frozen-lockfile	﻿2026-12-10T12:47:50.9153082Z ##[group]Run pnpm install --frozen-lockfile
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:50.9153458Z ^[[36;1mpnpm install --frozen-lockfile^[[0m
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:50.9332183Z shell: /usr/bin/bash -e {0}
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:50.9332420Z env:
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:50.9332639Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:50.9332948Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:50.9333321Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:50.9333653Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:50.9333961Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:50.9334265Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:50.9334571Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:50.9334827Z ##[endgroup]
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:51.4684738Z Scope: all 2 workspace projects
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:51.5229242Z ? Verifying lockfile against supply-chain policies (359 entries)...
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:51.5305946Z Lockfile is up to date, resolution step is skipped
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:51.6159243Z Progress: resolved 1, reused 0, downloaded 0, added 0
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:51.6582344Z Packages: +298
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:51.6583179Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:52.6247182Z Progress: resolved 298, reused 0, downloaded 41, added 0
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:53.2907368Z Packages are hard linked from the content-addressable store to the virtual store.
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:53.2908426Z   Content-addressable store is at: /home/runner/setup-pnpm/node_modules/.bin/store/v11
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:53.2909046Z   Virtual store is at:             node_modules/.pnpm
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:53.6267428Z Progress: resolved 298, reused 0, downloaded 115, added 4
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.3102537Z ✓ Lockfile passes supply-chain policies (359 entries in 2.7s)
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.3350060Z Progress: resolved 298, reused 0, downloaded 298, added 298, done
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.4086090Z .../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.5933601Z .../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8248999Z 
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8249508Z dependencies:
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8249871Z + @betteroffice/docx 0.5.1
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8250257Z + @betteroffice/docx-i18n 0.5.1
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8250671Z + @betteroffice/docx-react 0.5.1
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8251032Z + @betteroffice/fonts 0.4.0
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8251385Z + @betteroffice/fonts-cjk 0.4.0
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8251931Z + @betteroffice/pptx 0.5.1
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8252292Z + @betteroffice/pptx-i18n 0.5.1
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8252655Z + @betteroffice/pptx-react 0.5.1
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8253000Z + @betteroffice/xlsx 0.5.1
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8253354Z + @betteroffice/xlsx-i18n 0.5.1
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8253732Z + @betteroffice/xlsx-react 0.5.1
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8254043Z + @fontsource/inter 5.3.0
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8254369Z + @fontsource/space-grotesk 5.3.0
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8254758Z + @tauri-apps/api 2.12.4
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8255137Z + @tauri-apps/plugin-clipboard-manager 2.3.2
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8255508Z + @xmldom/xmldom 0.9.12
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8255953Z + buffer 6.0.3
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8256191Z + events 3.3.0
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8256428Z + fflate 0.8.3
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8256703Z + i18next 26.5.3
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8257353Z + lucide-react 0.468.0
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8265337Z + mathjax-full 3.2.2
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8266136Z + mdast-util-from-markdown 2.1.0
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8266826Z + mdast-util-gfm 3.1.0
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8267270Z + mdb-reader 3.2.0
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8267585Z + micromark-extension-gfm 3.0.0
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8267920Z + process 0.11.10
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8268173Z + react 19.3.1
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8268441Z + react-dom 19.3.1
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8269015Z + react-i18next 17.1.0
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8269330Z + react-markdown 10.1.0
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8269609Z + remark-gfm 4.0.1
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8269861Z + sql.js 1.14.2
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8270521Z + stream-browserify 3.0.0
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8270721Z 
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8270835Z devDependencies:
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8271134Z + @tauri-apps/cli 2.12.3
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8271426Z + @types/node 22.20.5
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8271703Z + @types/react 19.3.0
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8271980Z + @types/react-dom 19.3.0
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8272297Z + @types/sql.js 1.4.11
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8272593Z + playwright 1.62.1
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8272864Z + prettier 3.6.2
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8273148Z + typescript 5.9.3
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8273406Z + vite 7.3.7
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8273653Z + vitest 3.2.7
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8273796Z 
+matrix	Run pnpm install --frozen-lockfile	2026-12-10T12:47:54.8582277Z Done in 3.8s using pnpm v11.25.0
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	﻿2026-12-10T12:47:54.9722557Z ##[group]Run node scripts/test-matrix-documenten.mjs
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:54.9722906Z ^[[36;1mnode scripts/test-matrix-documenten.mjs^[[0m
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:54.9774486Z shell: /usr/bin/bash -e {0}
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:54.9774702Z env:
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:54.9774914Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:54.9775225Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:54.9775568Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:54.9776006Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:54.9776316Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:54.9776626Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:54.9776919Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:54.9777190Z   OOS_MATRIX_ZONDER_CONVERSIE: 1
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:54.9777391Z ##[endgroup]
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:56.7834888Z | Geval | Route | Actie | Pakket | Verdwenen | Toegevoegd | Onverwacht gewijzigd | Verloren kenmerken | Nootopmaak | Tekst | Visueel (max. pixelaandeel) |
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:56.7835930Z |---|---|---|---|---|---|---|---|---|---|---|
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:56.7836691Z | D1 | docx-model (parseDocx/repackDocx) | noop | afwijkingen | 0 | 0 | 4 | — | ok | ok | niet gemeten |
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:56.7837380Z | D1 | docx-model (parseDocx/repackDocx) | bewerking | afwijkingen | 0 | 0 | 3 | — | ok | ok | niet gemeten |
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:56.7838174Z | D1 | docx-editor (YrsSession/saveYrsDocx) | noop | afwijkingen | 0 | 0 | 1 | — | ok | ok | niet gemeten |
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:56.7839035Z | D1 | docx-editor (YrsSession/saveYrsDocx) | bewerking | afwijkingen | 0 | 0 | 1 | — | ok | ok | niet gemeten |
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:56.7839931Z | D2 | docx-model (parseDocx/repackDocx) | noop | afwijkingen | 0 | 0 | 2 | — | ok | ok | niet gemeten |
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:56.7840562Z | D2 | docx-model (parseDocx/repackDocx) | bewerking | afwijkingen | 0 | 0 | 1 | — | ok | ok | niet gemeten |
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:56.7841201Z | D2 | docx-editor (YrsSession/saveYrsDocx) | noop | afwijkingen | 0 | 0 | 1 | — | ok | ok | niet gemeten |
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:56.7841867Z | D2 | docx-editor (YrsSession/saveYrsDocx) | bewerking | afwijkingen | 0 | 0 | 1 | — | ok | ok | niet gemeten |
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:56.7842508Z | D3 | docx-model (parseDocx/repackDocx) | noop | afwijkingen | 0 | 0 | 2 | — | ok | ok | niet gemeten |
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:56.7843135Z | D3 | docx-model (parseDocx/repackDocx) | bewerking | afwijkingen | 0 | 0 | 2 | — | ok | ok | niet gemeten |
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:56.7843807Z | D3 | docx-editor (YrsSession/saveYrsDocx) | noop | afwijkingen | 0 | 0 | 1 | — | ok | ok | niet gemeten |
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:56.7844912Z | D3 | docx-editor (YrsSession/saveYrsDocx) | bewerking | afwijkingen | 0 | 0 | 1 | — | ok | ok | niet gemeten |
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:56.7846087Z | P1 | pptx-editor (PresentationHandle) | noop | geen_onverwachte_pakketverschillen | 0 | 0 | 0 | — | ok | ok | niet gemeten |
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:56.7846893Z | P1 | pptx-editor (PresentationHandle) | bewerking | geen_onverwachte_pakketverschillen | 0 | 0 | 0 | — | ok | ok | niet gemeten |
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:56.7847717Z | P2 | pptx-editor (PresentationHandle) | noop | geen_onverwachte_pakketverschillen | 0 | 0 | 0 | — | ok | ok | niet gemeten |
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:56.7848522Z | P2 | pptx-editor (PresentationHandle) | bewerking | geen_onverwachte_pakketverschillen | 0 | 0 | 0 | — | ok | ok | niet gemeten |
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:56.7849318Z | P3 | pptx-editor (PresentationHandle) | noop | geen_onverwachte_pakketverschillen | 0 | 0 | 0 | — | ok | ok | niet gemeten |
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:56.7850094Z | P3 | pptx-editor (PresentationHandle) | bewerking | geen_onverwachte_pakketverschillen | 0 | 0 | 0 | — | ok | ok | niet gemeten |
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:56.7850455Z 
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:56.7850704Z Volledige-suiteroute: niet gemeten: conversieroute expliciet overgeslagen
+matrix	DOCX- en PPTX-rondgangen met de productiecorrecties	2026-12-10T12:47:56.8128483Z Matrixproef afgerond; rapport in .local/matrix/documenten/rapport.json.
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	﻿2026-12-10T12:47:56.8502508Z ##[group]Run actions/upload-artifact@v4
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:56.8502768Z with:
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:56.8502936Z   name: documentmatrix
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:56.8503131Z   path: .local/matrix/documenten/*.json
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:56.8503349Z   include-hidden-files: true
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:56.8503548Z   if-no-files-found: error
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:56.8503754Z   compression-level: 6
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:56.8503937Z   overwrite: false
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:56.8504103Z env:
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:56.8504307Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:56.8504598Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:56.8504924Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:56.8505270Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:56.8505569Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:56.8506053Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:56.8506346Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:56.8506629Z ##[endgroup]
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:56.9886005Z (node:2006) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:56.9887103Z (Use `node --trace-deprecation ...` to show where the warning was created)
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:56.9936116Z With the provided path, there will be 3 files uploaded
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:56.9939640Z Artifact name is valid!
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:56.9940304Z Root directory input is valid!
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:57.3621478Z Beginning upload of artifact content to blob storage
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:57.3800795Z (node:2006) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:57.6610619Z Uploaded bytes 5595
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:57.7382296Z Finished uploading artifact content to blob storage!
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:57.7383320Z SHA256 digest of uploaded artifact zip is 735de56fdee6f7c41ee237efedeee4cd19c0a3efd486f219b85e4aaf326c43fd
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:57.7384109Z Finalizing artifact upload
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:58.1599759Z Artifact documentmatrix.zip successfully finalized. Artifact ID 16407837790
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:58.1600453Z Artifact documentmatrix has been successfully uploaded! Final size is 5595 bytes. Artifact ID is 16407837790
+matrix	Pakket-, tekst- en nootopmaakrapporten bewaren	2026-12-10T12:47:58.1606481Z Artifact download URL: https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/48549265677/artifacts/16407837790
+matrix	Post Run actions/setup-python@v5	﻿2026-12-10T12:47:58.1773080Z Post job cleanup.
+matrix	Post Run actions/setup-python@v5	2026-12-10T12:47:58.2800296Z (node:2018) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+matrix	Post Run actions/setup-python@v5	2026-12-10T12:47:58.2801000Z (Use `node --trace-deprecation ...` to show where the warning was created)
+matrix	Post Run pnpm/action-setup@v4	﻿2026-12-10T12:47:58.2909505Z Post job cleanup.
+matrix	Post Run pnpm/action-setup@v4	2026-12-10T12:47:58.4115193Z Pruning is unnecessary.
+matrix	Post Run actions/setup-node@v4	﻿2026-12-10T12:47:58.4230729Z Post job cleanup.
+matrix	Post Run actions/setup-node@v4	2026-12-10T12:47:58.5304043Z (node:2034) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+matrix	Post Run actions/setup-node@v4	2026-12-10T12:47:58.5305487Z (Use `node --trace-deprecation ...` to show where the warning was created)
+matrix	Post Run actions/checkout@v4	﻿2026-12-10T12:47:58.5449685Z Post job cleanup.
+matrix	Post Run actions/checkout@v4	2026-12-10T12:47:58.6183739Z [command]/usr/bin/git version
+matrix	Post Run actions/checkout@v4	2026-12-10T12:47:58.6218102Z git version 2.56.1
+matrix	Post Run actions/checkout@v4	2026-12-10T12:47:58.6247153Z Temporarily overriding HOME='/home/runner/work/_temp/c76b598a-742a-4221-818c-88a93fee29c0' before making global git config changes
+matrix	Post Run actions/checkout@v4	2026-12-10T12:47:58.6248270Z Adding repository directory to the temporary git global config as a safe directory
+matrix	Post Run actions/checkout@v4	2026-12-10T12:47:58.6252118Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-office-studio/open-office-studio
+matrix	Post Run actions/checkout@v4	2026-12-10T12:47:58.6286812Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+matrix	Post Run actions/checkout@v4	2026-12-10T12:47:58.6328548Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+matrix	Post Run actions/checkout@v4	2026-12-10T12:47:58.6572713Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+matrix	Post Run actions/checkout@v4	2026-12-10T12:47:58.6596000Z http.https://github.com/.extraheader
+matrix	Post Run actions/checkout@v4	2026-12-10T12:47:58.6605962Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+matrix	Post Run actions/checkout@v4	2026-12-10T12:47:58.6638358Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+matrix	Post Run actions/checkout@v4	2026-12-10T12:47:58.6876211Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+matrix	Post Run actions/checkout@v4	2026-12-10T12:47:58.6907342Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+matrix	Complete job	﻿2026-12-10T12:47:58.7266447Z Cleaning up orphan processes
+matrix	Complete job	2026-12-10T12:47:58.7602011Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, actions/upload-artifact@v4, pnpm/action-setup@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
